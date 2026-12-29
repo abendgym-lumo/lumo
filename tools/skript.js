@@ -54,7 +54,7 @@ function skMc(t, I) {
   /* Vektoren und Brüche als Antworten nebeneinander: untereinander sind sie doppelt so hoch */
   /* Vektoren mit drei Koordinaten sind am Papier nur so breit wie ihre längste Koordinate */
   const breit = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[vek ([^;\]]*);([^;\]]*);([^;\]]*)\]\]/g, (m, p, q, r) => '(' + [p, q, r].map(z => z.trim()).sort((u, v) => v.length - u.length)[0] + ')').replace(/\[\[|\]\]/g, '').length));
-  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
+  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= (breit <= 12 ? 2 : 3)) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, t.platz || 30)}`;
   return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? `<div class="sk-tab${t.opts.filter(x => tplRaw(x, I.vals, {}).length > 74).length > 2 ? ' sk-unten' : ''}">` : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
@@ -308,6 +308,11 @@ function skFest(b) {
     while (w.nextNode()) T.push(w.currentNode);
     T.forEach(n => { const x = umbr(n.data); if (x !== n.data) n.data = x; });
   }
+  /* kurzer Schluss nach Bruch oder Binomialkoeffizient („= −8.“) bleibt in derselben Zeile */
+  b.querySelectorAll('.frac,.binom:not(.vek)').forEach(e => {
+    const n = e.nextSibling, m = n?.nodeType === 3 && !e.closest('table,.rech,svg,.sk-fest') && n.data.match(/^\u00a0[=≈<>≤≥·+−]\u00a0\S{1,12}/); if (!m) return;
+    const f = document.createElement('span'); f.className = 'sk-fest'; e.before(f); f.append(e, m[0]); n.data = n.data.slice(m[0].length);
+  });
   b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
     const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);

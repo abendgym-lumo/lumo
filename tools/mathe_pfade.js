@@ -4721,8 +4721,9 @@
     "typ": "aufgaben",
     "titel": "Übung 2: mittlere Änderungsrate",
     "aufgaben": [
-     "m6-ae-tabelle",
      "m6-ae-abkuehlen",
+     "m6-ae-term",
+     "m6-ae-mittel-deuten",
      "m6-ae-param"
     ]
    },
@@ -4821,7 +4822,6 @@
     "titel": "Übung 4: momentane Änderungsrate",
     "aufgaben": [
      "m6-ae-tangente-ablesen",
-     "m6-ae-fall",
      "m6-ae-limes",
      "m6-d-deuten"
     ]

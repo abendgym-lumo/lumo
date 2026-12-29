@@ -117,7 +117,7 @@ Von a bis b geht es um b − a nach rechts. Der Funktionswert ändert sich dabei
 > Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)).
 > Einheit: Einheit von f pro Einheit von x, zum Beispiel °C pro Stunde.""")
 
-A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-ae-abkuehlen','m6-ae-param'])
+A('Übung 2: mittlere Änderungsrate',['m6-ae-abkuehlen','m6-ae-term','m6-ae-mittel-deuten','m6-ae-param'])
 
 g_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
@@ -211,7 +211,7 @@ In der Formelsammlung stehen andere Buchstaben: x₁ statt b, oder die Intervall
 
 Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s.""")
 
-A('Übung 4: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-fall','m6-ae-limes','m6-d-deuten'])
+A('Übung 4: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-limes','m6-d-deuten'])
 
 T('Das Wichtigste auf einen Blick',"""> | Begriff | Formel | Frage | Am Graphen |
 > | absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |
