@@ -7277,7 +7277,7 @@ function vkStadt(art){const F=vkStadtG(),X=F.X,Y=F.Y;let s=F.s;
   s+=svgL(X(0),Y(5),X(2.7),Y(-0.4),'#1e8449',3,'8 6');s+=abT(X(0.45),Y(5.5),'q',{s:15,c:'#1e8449',a:'start'});
   s+=vkPkt(X,Y,[4,3],'S','#c0392b','r')+vkPkt(X,Y,[2,1],'','#555');
   s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,92,'Radweg q: 2x + y = 5',{s:13,b:1,c:'#1e8449'});
-  s+=svgT(300,130,'q und r sind parallel:',{s:13,c:'#333'})+svgT(300,148,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
+  s+=svgT(300,130,'q und r sind parallel',{s:13,c:'#333'})+svgT(300,148,'und verschieden:',{s:13,c:'#333'})+svgT(300,166,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
   s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
 ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = c (blau). Verändere a und c mit den Reglern: Rechts steht, was beim Lösen des Gleichungssystems herauskommt.',init(box){
   box.classList.add('par');let a=3,c=24;const cid='lgsc'+Math.random().toString(36).slice(2,8);
@@ -7286,7 +7286,7 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
   const c1=animCtl(box);c1.classList.add('par-sl');
   const Sa=animSlider(c1,'a',-3,9,0.5,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
-  [['schneidend',3,24],['normal',-1.5,18],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
+  [['schneidend',3,24],['normal',-1.5,18],['parallel und verschieden',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
   function mal(){const F=vkStadtG(),X=F.X,Y=F.Y,m=6-a,rs=33-c;let s=F.s;
     const fy=x=>(c-a*x)/3,id=m===0&&rs===0;
     s+=`<clipPath id="${cid}"><rect x="${f1(X(-1))}" y="${f1(Y(11))}" width="${f1(X(11)-X(-1))}" height="${f1(Y(-0.4)-Y(11))}"/></clipPath>`;
@@ -7294,7 +7294,7 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
     let txt,st,kurz;
     if(m!==0){const x=rs/m,y=11-2*x,rw=2*a+3===0;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=(rw?vkRW(X,Y,[x,y],[1,-2],[2,1],'#c0392b',13):'')+vkPkt(X,Y,[x,y],'S','#c0392b',rw?'ol':x>8?'ol':'r');
       kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander '+(rw?'im rechten Winkel ':'')+'in S = ('+abZ(x)+' | '+abZ(y)+').'+(rw?' Skalarprodukt der Normalvektoren: −1,5 · 2 + 3 · 1 = 0.':'')}
-    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel.'}
+    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel und verschieden.'}
     else{st='unendlich viele Lösungen';kurz='0 = 0 ist wahr';txt='II ist das Dreifache von I: Beide Gleichungen beschreiben dieselbe Gerade.'}
     const II=(a===0?'':(a===1?'':a===-1?'−':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
     const col=m!==0?'#c0392b':rs!==0?'#d35400':'#1e8449';
@@ -11426,7 +11426,7 @@ const BILDER={
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
- radwege:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
+ radwege:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und verschieden, sie haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
  /* M4 Darstellungsformen von Geraden (patch130) */
  seilbahn:{neben:true,w:250,h:280,mw:250,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
  seilsteigung:{neben:true,w:250,h:280,mw:250,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
@@ -11813,10 +11813,10 @@ const BILDER={
  achsen:{neben:true,w:358,h:260,mw:358,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
  /* M4 Lage zweier Geraden (patch125) */
  zweiboote:{neben:true,w:290,h:300,mw:290,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Vektor r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Vektor v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
- lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
+ lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele und verschiedene Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
   svg:()=>{let s='';const pan=(x0,ti,t2,f)=>{s+=`<rect x="${x0}" y="20" width="168" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>`+f(x0)+svgT(x0+84,196,ti,{s:14,a:'middle',b:1})+svgT(x0+84,216,t2,{s:12,a:'middle',c:'#555'})};
    pan(8,'schneidend','genau ein Punkt S',x=>svgL(x+14,150,x+154,46,'#c0392b',3)+svgL(x+14,62,x+154,138,'#1f4e9e',3)+`<circle cx="${x+84}" cy="98" r="5" fill="#222"/>`+svgT(x+84,84,'S',{s:14,a:'middle',b:1}));
-   pan(196,'parallel','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
+   pan(196,'parallel und verschieden','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
    pan(384,'ident','alle Punkte gemeinsam',x=>svgL(x+14,140,x+154,50,'#c0392b',6)+svgL(x+14,140,x+154,50,'#1f4e9e',2.4,'10 8'));return s}},
  /* M8 Vektoren (patch127): Schreibweise wie in M4 */
  'm8-vadd':{h:270,alt:'Gitter mit drei Vektoren. Blau a gleich 4, 1 vom Ursprung aus. Rot b gleich 1, 2 an der Spitze von a angehängt. Grün die Summe a plus b gleich 5, 3 vom Ursprung zur Spitze von b.',
@@ -12074,7 +12074,7 @@ const BILDER={
  'wk-punkt':{w:260,h:115,mw:260,alt:'Gerade g. Der grüne Punkt Q liegt auf g (Q ∈ g), der rote Punkt R liegt neben g (R ∉ g).',svg:()=>wkSk('wk-punkt')},
  'wk-bewegung':{w:260,h:115,mw:260,alt:'Bewegung auf einer Geraden: Positionen bei t = 0, 1, 2 und 3. Von jeder Position zur nächsten führt derselbe blaue Vektor v, der Weg in einer Zeiteinheit.',svg:()=>wkSk('wk-bewegung')},
  'wk-schneidend':{w:260,h:115,mw:260,alt:'Zwei Geraden g (blau) und h (orange) schneiden einander im Punkt S.',svg:()=>wkSk('wk-schneidend')},
- 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
+ 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele und verschiedene Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
  'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
  'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
  'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
@@ -12114,17 +12114,17 @@ const BILDER={
    s+=vkPkt(X,Y,[1,2],'P','#1f4e9e','ol');
    [['A',2,'ul'],['B',-1,'ul'],['C',0.5,'ol'],['D',3,'ul']].forEach(([n,t,pos])=>{s+=vkPkt(X,Y,g(t),n,'#c0392b',pos)});
    return s}},
- 'lage-pi':{w:480,h:318,mw:480,neben:true,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
+ 'lage-pi':{w:480,h:318,mw:480,neben:true,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel und verschieden, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
   svg:()=>{let s='';const pan=(ox,tit,unten,zweite)=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:26,ox,oy:250,lab:false}),X=F.X,Y=F.Y;let q=F.s;
      q+=svgT(ox,18,tit,{s:14,b:1});
      q+=svgL(X(1.25),Y(0),X(7),Y(7.667),'#1f4e9e',3)+svgT(X(7)-4,Y(7.667)+20,'g',{s:15,b:1,c:'#1f4e9e',a:'end'});
      q+=vkPkt(X,Y,[2,1],'P','#1f4e9e','ul');
      q+=zweite(X,Y);q+=unten.map((u,i)=>svgT(ox,276+18*i,u,{s:13,b:i===2?1:0})).join('');return q};
-   s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#7d3c98',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[2,5],'K','#7d3c98','ol'));
+   s+=pan(14,'parallel und verschieden',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#7d3c98',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[2,5],'K','#7d3c98','ol'));
    s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#7d3c98',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[5,5],'R','#7d3c98','ul'));
    return s}},
  'nv-herleitung':{neben:true,w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Vektor n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Vektor führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
- 'nv-lage':{neben:true,w:306,h:280,mw:306,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
+ 'nv-lage':{neben:true,w:306,h:280,mw:306,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g und von g verschieden. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
  'sechseck-abc':{w:360,h:252,mw:360,alt:'Sechseck A B C D E F, gegenüberliegende Seiten sind parallel und gleich lang. Roter Vektor a von A nach B entlang der unteren Seite, blauer Vektor b von B nach C, grüner Vektor c von C nach D. Die Seiten D E, E F und F A sind grau.',
   svg:()=>{const F=vkGitter({x0:-2.6,x1:5.6,y0:-0.7,y1:4.6,u:40,ox:16,oy:236,lab:false}),X=F.X,Y=F.Y,P={A:[0,0],B:[3,0],C:[5,2],D:[3,4],E:[0,4],F:[-2,2]};let s='';
    s+=`<path d="M${['A','B','C','D','E','F'].map(k=>f1(X(P[k][0]))+','+f1(Y(P[k][1]))).join(' L')} Z" fill="#f3f6fb" stroke="none"/>`;
@@ -13881,7 +13881,7 @@ const SK_FOTO = {
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
-  lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
+  lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
   ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },

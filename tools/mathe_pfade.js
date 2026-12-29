@@ -3178,7 +3178,7 @@
   "v": 6,
   "neu": "Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
-  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3188,12 +3188,12 @@
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n> **Lage zweier Geraden**\n> | Lage | gemein­same Punkte | Richtungs­vektoren |\n> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |\n> | parallel | keiner | parallel und Q ∉ g |\n> | ident | unend­lich viele | parallel und Q ∈ g |\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n> **Lage zweier Geraden**\n> | Lage | gemein­same Punkte | Richtungs­vektoren |\n> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |\n> | parallel und ver­schie­den | keiner | parallel, Q ∉ g |\n> | ident | unend­lich viele | parallel, Q ∈ g |\n> Auch idente Geraden sind zueinander parallel. Haben zwei parallele Geraden keinen gemeinsamen Punkt, sagt man darum „parallel und verschieden“.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
-    "titel": "Parallel oder ident?",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "titel": "Parallel: verschieden oder ident?",
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel. Sind sie verschieden oder sogar ident? Dazu prüft man: Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel und verschieden. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -3230,7 +3230,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel und ver­schie­den | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -3293,7 +3293,7 @@
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |\n\n[[Klick]]\n\nh ist nicht ident mit g: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |\n\n[[Klick]]\n\nh und g sind parallel und verschieden, nicht ident: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Ist die ganze Gleichung ein Vielfaches der anderen, sind sie ident, sonst verschieden.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
    },
    {
     "typ": "aufgaben",
@@ -3395,7 +3395,7 @@
   "v": 6,
   "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel oder ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3418,16 +3418,16 @@
    {
     "typ": "text",
     "titel": "Keine oder unendlich viele Lösungen",
-    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = [[leer 1]]5\n~ I − II: 0 = [[leer 1]]6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:\n\n~ 2 · I: 4x + 2y = 22\n~ II: 4x + 2y = 22\n~ 2 · I − II: 0 = [[leer 2]]0\n\n0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau ein Schnittpunkt\n> **genau eine Lösung**\n> x = …, y = …\n> ~~\n> **parallel**\n> [[Skizze wk-parallel]]\n> kein gemeinsamer Punkt\n> **keine Lösung**\n> falsche Aussage wie 0 = 6\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> alle Punkte gemeinsam\n> **unendlich viele Lösungen**\n> wahre Aussage 0 = 0"
+    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = [[leer 1]]5\n~ I − II: 0 = [[leer 1]]6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und verschieden, sie haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:\n\n~ 2 · I: 4x + 2y = 22\n~ II: 4x + 2y = 22\n~ 2 · I − II: 0 = [[leer 2]]0\n\n0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau ein Schnittpunkt\n> **genau eine Lösung**\n> x = …, y = …\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> kein gemeinsamer Punkt\n> **keine Lösung**\n> falsche Aussage wie 0 = 6\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> alle Punkte gemeinsam\n> **unendlich viele Lösungen**\n> wahre Aussage 0 = 0"
    },
    {
     "typ": "text",
     "titel": "Parameter bestimmen",
-    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p parallel zum Radweg r: 2x + y = 11 ist, mit r ident ist oder normal auf r steht?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel oder ident:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p sogar ident mit r ist, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel, kein gemeinsamer Punkt:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p und der Radweg r: 2x + y = 11 parallel und verschieden sind, ident sind oder normal aufeinander stehen?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p und r dann ident oder verschieden sind, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel und verschieden | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel und verschieden:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Parallel, ident oder normal",
+    "titel": "Übung 2: Parameter bestimmen",
     "aufgaben": [
      "m4-lb-fall",
      "m4-lb-param",
@@ -3439,7 +3439,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel und verschieden |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
    },
    {
     "typ": "aufgaben",
@@ -9264,8 +9264,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 9,
-  "neu": "Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 10,
+  "neu": "Fassung 10: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -9371,7 +9371,7 @@
         "punkt": false
        }
       ],
-      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen."
+      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2: genau eine Lösung. Blau und Rot sind parallel und verschieden: keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele."
      }
     ]
    },
@@ -9665,8 +9665,8 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 8,
-  "neu": "Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 9,
+  "neu": "Fassung 9: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
@@ -9678,7 +9678,7 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme geometrisch",
-    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel, verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
+    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel und verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
     "graphs": [
      {
       "x": "x",
@@ -9712,7 +9712,7 @@
         "pos": "o"
        }
       ],
-      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 ist parallel zu I: kein gemeinsamer Punkt."
+      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 und I sind parallel und verschieden: kein gemeinsamer Punkt."
      }
     ]
    },
@@ -9771,7 +9771,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
+    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel und verschieden | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
    },
    {
     "typ": "aufgaben",
@@ -10363,8 +10363,8 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 8,
+  "neu": "Fassung 8: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
@@ -10381,7 +10381,7 @@
    {
     "typ": "text",
     "titel": "Geraden",
-    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungsvektoren | Lage |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
+    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungs­vektoren | Lage |\n> | parallel, gemein­samer Punkt | ident |\n> | parallel, kein gemein­samer Punkt | parallel und ver­schie­den |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
    },
    {
     "typ": "aufgaben",
