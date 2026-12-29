@@ -183,7 +183,7 @@ function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
-  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−') + (t.eh ? '\u00a0' + t.eh : ''); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */

@@ -1070,18 +1070,19 @@ function textToGraph(s){
 }
 
 /* ---------- Einheiten ---------- */
-const Z=[0,0,0,0,0,0];
-const D=(m=0,kg=0,s=0,A=0,K=0,mol=0)=>[m,kg,s,A,K,mol];
+const Z=[0,0,0,0,0,0,0];
+const D=(m=0,kg=0,s=0,A=0,K=0,mol=0,eur=0)=>[m,kg,s,A,K,mol,eur];
 const JD=D(2,1,-2),PaD=D(-1,1,-2),OhmD=D(2,1,-3,-2),SD=D(0,0,1);
 const U={m:[1,D(1)],g:[1e-3,D(0,1)],s:[1,SD],A:[1,D(0,0,0,1)],K:[1,D(0,0,0,0,1)],mol:[1,D(0,0,0,0,0,1)],
  N:[1,D(1,1,-2)],J:[1,JD],W:[1,D(2,1,-3)],Pa:[1,PaD],Hz:[1,D(0,0,-1)],C:[1,D(0,0,1,1)],V:[1,D(2,1,-3,-1)],
  'Ω':[1,OhmD],Ohm:[1,OhmD],T:[1,D(0,1,-2,-1)],eV:[1.602176634e-19,JD],Wh:[3600,JD],Nm:[1,JD],
  l:[1e-3,D(3)],L:[1e-3,D(3)],bar:[1e5,PaD],h:[3600,SD],min:[60,SD],d:[86400,SD],a:[3.15576e7,SD],Jahr:[3.15576e7,SD],Jahre:[3.15576e7,SD],
  t:[1000,D(0,1)],u:[1.66054e-27,D(0,1)],'°':[Math.PI/180,Z],rad:[1,Z],'%':[0.01,Z],'°C':[1,D(0,0,0,0,1)],
+ '€':[1,D(0,0,0,0,0,0,1)],ct:[0.01,D(0,0,0,0,0,0,1)],Woche:[604800,SD],Monat:[3.15576e7/12,SD],Person:[1,Z],Wolf:[1,Z],'Stück':[1,Z],
  AE:[1.495978707e11,D(1)],Lj:[9.4607e15,D(1)],ly:[9.4607e15,D(1)]};
 const PRE={T:1e12,G:1e9,M:1e6,k:1e3,h:1e2,d:0.1,c:0.01,m:1e-3,u:1e-6,n:1e-9,p:1e-12};
 const PREOK=new Set(['m','g','s','A','K','N','J','W','Pa','Hz','C','V','Ω','Ohm','T','eV','Wh','l','L','bar','mol']);
-const UWORT={sekunde:'s',sekunden:'s',sek:'s',minute:'min',minuten:'min',stunde:'h',stunden:'h',std:'h',tag:'d',tage:'d',tagen:'d',meter:'m',kilometer:'km',zentimeter:'cm',millimeter:'mm',dezimeter:'dm',gramm:'g',kilogramm:'kg',kilo:'kg',tonne:'t',tonnen:'t',newton:'N',kilonewton:'kN',joule:'J',kilojoule:'kJ',watt:'W',kilowatt:'kW',volt:'V',ampere:'A',hertz:'Hz',pascal:'Pa',liter:'l',grad:'°',prozent:'%'};
+const UWORT={euro:'€',eur:'€',cent:'ct',woche:'Woche',wochen:'Woche',monat:'Monat',monate:'Monat',monaten:'Monat',jahr:'Jahr',jahren:'Jahr',jahre:'Jahr',uhr:'h',person:'Person',personen:'Person',leute:'Person',besucher:'Person',wolf:'Wolf','wölfe':'Wolf','wölfen':'Wolf','stück':'Stück',stk:'Stück',metern:'m',litern:'l',sekunde:'s',sekunden:'s',sek:'s',minute:'min',minuten:'min',stunde:'h',stunden:'h',std:'h',tag:'d',tage:'d',tagen:'d',meter:'m',kilometer:'km',zentimeter:'cm',millimeter:'mm',dezimeter:'dm',gramm:'g',kilogramm:'kg',kilo:'kg',tonne:'t',tonnen:'t',newton:'N',kilonewton:'kN',joule:'J',kilojoule:'kJ',watt:'W',kilowatt:'kW',volt:'V',ampere:'A',hertz:'Hz',pascal:'Pa',liter:'l',grad:'°',prozent:'%'};
 function lookupU(n){
   if(U[n])return{f:U[n][0],d:U[n][1].slice()};
   const w=UWORT[n.toLowerCase()];if(w&&w!==n){const r=lookupU(w);if(r)return r}
@@ -1138,13 +1139,13 @@ const termGleich=(f,g)=>{let n=0;const ok=T_PKT.every(z=>{const b=g(z);if(!isFin
 /* patch103: gleich bis auf eine additive Konstante (Stammfunktionen) */
 const termKonst=(f,g)=>{let d=null,n=0;const ok=T_PKT.every(z=>{const b=g(z);if(!isFinite(b))return true;const a=f(z);if(!isFinite(a))return false;n++;const e=a-b;if(d===null){d=e;return true}return Math.abs(e-d)<=1e-6*Math.max(1,Math.abs(a),Math.abs(b))});return ok&&n>=3};
 const termOK=(T,f,g)=>T&&T.k!=='T'?termKonst(f,g):termGleich(f,g);
-function normU(s){return supToCaret(String(s||'')).replace(/[µμ]/g,'u').replace(/[·⋅×]/g,'*').replace(/ohm/gi,'Ω').trim()}
+function normU(s){return supToCaret(String(s||'')).replace(/[µμ]/g,'u').replace(/[·⋅×]/g,'*').replace(/ohm/gi,'Ω').replace(/(^|\s+)(?:pro|je)\s+/gi,'/').trim().replace(/^\//,'1/')}
 function parseUnit(str){
   const s=normU(str);if(!s)return{f:1,d:Z.slice()};
   const tk=[];let i=0;
   while(i<s.length){const c=s[i];
     if(c===' '){i++;continue}
-    if(/[A-Za-zΩ°%]/.test(c)){let j=i;while(j<s.length&&/[A-Za-zΩ°%]/.test(s[j]))j++;const name=s.slice(i,j);let e=null;const m=s.slice(j).match(/^-?\d+/);if(m){e=+m[0];j+=m[0].length}tk.push({t:'id',v:name,e});i=j;continue}
+    if(/[A-Za-zÄÖÜäöüßΩ°%€]/.test(c)){let j=i;while(j<s.length&&/[A-Za-zÄÖÜäöüßΩ°%€]/.test(s[j]))j++;const name=s.slice(i,j);let e=null;const m=s.slice(j).match(/^-?\d+/);if(m){e=+m[0];j+=m[0].length}tk.push({t:'id',v:name,e});i=j;continue}
     if(/\d/.test(c)){const m=s.slice(i).match(/^\d+(\.\d+)?/);tk.push({t:'num',v:+m[0]});i+=m[0].length;continue}
     if(c==='^'){const m=s.slice(i+1).match(/^\s*\(?\s*(-?\d+)\s*\)?/);if(!m)throw 0;tk.push({t:'pow',v:+m[1]});i+=1+m[0].length;continue}
     if('*/()'.includes(c)){tk.push({t:c});i++;continue}
@@ -1163,7 +1164,8 @@ function parseUnit(str){
 }
 const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
 function parseAnswer(raw){
-  let s=supToCaret(String(raw||'').trim().replace(/(^|[^a-z])pi(?![a-z])/gi,'$1π').replace(/−/g,'-').replace(/\u00a0/g,' '));
+  let s=supToCaret(String(raw||'').trim().replace(/(^|[^a-z])pi(?![a-z])/gi,'$1π').replace(/−/g,'-').replace(/\u00a0/g,' ')).replace(/^€\s*(.+)$/,'$1 €');
+  { const hm=s.match(/^(?:[^=]*=)?\s*(\d+)\s*(?:h|std|stunden?)\s*(?:und\s*)?(\d+)\s*(?:min|minuten?)$/i);if(hm)return{x:+hm[1]+hm[2]/60,unit:'h'} }
   const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
   const opStart=m&&/^[*·×⋅\/:+\-^(√π]/.test(m[4].trim());
   if(m&&!opStart){let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);return{x,unit:m[4].trim()}}
@@ -1850,6 +1852,7 @@ function prep(t){
   if(t._p)return t;
   if(t.typ==='luecke')t._lk=lkParts(t.text);
   else if(t.typ==='teile')t.teile.forEach((x,j)=>{x.id=x.id||t.id+'#'+j;x.m=t.m;x.th=t.th;prep(x)});
+  else if(!isCh(t)&&!isOffen(t)&&t.eh){t._u=parseUnit(t.eh);t._disp=t.eh;t._du={f:1,d:t._u.d}}
   else if(!isCh(t)&&!isOffen(t)){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
   t._p=1;return t;
 }
@@ -1893,8 +1896,19 @@ function rechCheck(t,I,input,tol){
   const b=check(u,I,z[z.length-1].replace(/[a-zäöü°€\s]+$/i,''),tol);if(!b.ok)return b;
   if(!passt)return{ok:false,near:true,code:'rechnung',msg:'Das Ergebnis stimmt. '+(rechM||'Die Rechnung dazu passt noch nicht. Verwende die Zahlen aus der Angabe.')};
   return z.slice(1,-1).every(x=>{const v=calcNum(x);return!isFinite(v)||Math.abs(v-I.V)<=1e-6*Math.max(1,Math.abs(I.V))})?b:{ok:false,near:true,code:'rechnung',msg:'Rechnung und Ergebnis stimmen, aber ein Zwischenschritt passt nicht.'}}
+/* patch345: eh = verlangte Einheit; andere passende Einheiten (0,18 m/h statt 18 cm/h) zählen auch */
+function ehCheck(t,I,a,tol){
+  if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl mit Einheit ein.'};
+  const {eh,...o}=t,zahl=x=>check({...o,u:'',std:undefined,_p:0},I,String(x).replace('.',','),tol);
+  if(!a.unit){const b=zahl(a.x);return b.ok?{ok:false,near:true,code:'einheit-fehlt',msg:'Die Zahl stimmt. Gib noch die Einheit dazu an.'}:{...b,msg:b.msg+' Gib auch die Einheit an.'}}
+  if(/^\d/.test(a.unit)&&!/^1\s*\//.test(a.unit))return{ok:false,code:'format',msg:'Schreib Zahlen ohne Leerzeichen (12000 statt 12 000).'};
+  const un=/°C/.test(eh)?a.unit.replace(/grad(\s*celsius)?|°(?!\s*C)/gi,'°C').replace(/°\s+C/g,'°C'):a.unit;let u;
+  try{u=parseUnit(un)}catch(e){return{ok:false,code:'einheit-unbekannt',msg:`Die Einheit „${a.unit}“ kann ich nicht lesen. Beispiele: cm, m/s, € pro Monat.`}}
+  const x=+(a.x*u.f/t._u.f).toPrecision(12);
+  if(!sameDim(u.d,t._u.d)||(eh==='°C'&&!t.diff&&/K/.test(un)))return zahl(a.x).ok?{ok:false,near:true,code:'einheit-falsch',msg:`Die Zahl stimmt, aber „${a.unit}“ ist hier nicht die richtige Einheit. Schau in der Angabe nach, in welchen Einheiten die Größen stehen.`}:{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist hier nicht die richtige Einheit. Überleg, welche Größe gesucht ist.`};
+  return zahl(x)}
 function check(t,I,input,tol){
-  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
+  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -2085,7 +2099,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
   else if(t.bruch&&istBr(t.f))h+=`<div class="ans">${brFeld('ans-'+esc(key),tv,'',"",locked)}</div>`;
-  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std||t.eh?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
@@ -4519,7 +4533,7 @@ const abTicks=(a,b,s)=>{const o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=
 const abNice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),m=r/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 let AB_N=0;
 const ABF={
- sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,6,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:1,r:64,
+ sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,6,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:1,ende:true,
   satz:(x,m)=>x<1e-9?'Beim Keimen (t = 0) wächst die Sonnenblume noch nicht.':x>6-1e-9?'Nach 6 Wochen ist die Sonnenblume ausgewachsen.':`Nach ${abZ(x,2)} ${Math.abs(x-1)<1e-9?'Woche':'Wochen'} wächst die Sonnenblume momentan mit${abGl(m)==' = '?'':' etwa'} ${abZ(m)} cm pro Woche.`,
   k:[1,30,1,24],sol:k=>{const D=9-k/3;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[3];const r=Math.sqrt(D);return[3-r,3+r]},gl:k=>'h′(t) = '+abZ(k)+':  18t − 3t² = '+abZ(k)},
  quad:{knopf:'x² − 4x',f:x=>x*x-4*x,d:x=>2*x-4,fn:'f',v:'x',term:'f(x) = x² − 4x',dterm:'f′(x) = 2x − 4',x:[-1,5,1],y:[-5,6,1],dy:[-6,6,2],x0:1,
@@ -4560,18 +4574,18 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const bG=animBtn(d2,'Ganzen Graphen von f′ zeigen',()=>{ganz=!ganz;bG.setAttribute('aria-pressed',String(ganz));mal()});bG.setAttribute('aria-pressed','false');
   const d3=animCtl(box);abPresets(d3,[['Sonnenblume','sonne'],['x² − 4x','quad'],['x³ − 3x','kub'],['sin(x)','sin']],'sonne',k=>{halt();F=ABF[k];S.i.min=F.x[0];S.i.max=F.x[1];S.set(F.x0)});
-  function mal(){const W=560,L=58,R=F.r||24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
-    const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id:id+'o',ey:F.ey||'f(x)',ex:F.ex||'x'}),
-      o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||'f′(x)',ex:F.ex||'x'});
+  function mal(){const W=560,L=58,R=60,xr=F.x[1]+1,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
+    const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:xr,ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id:id+'o',ey:F.ey||'f(x)',ex:F.ex||'x'}),
+      o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:xr,ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||'f′(x)',ex:F.ex||'x'});
     let s=o1.s+o2.s;const X=o1.X,Y1=o1.Y,Y2=o2.Y;
-    s+=abT(W-R,T1-12,'Graph von '+fn,{a:'end',c:'#1f4e9e',s:15})+abT(W-R,T2-12,'Graph von '+fn+'′ (Steigung von '+fn+')',{a:'end',c:'#c0392b',s:15});
-    s+=abKurve(F.f,X,Y1,F.x[0],F.x[1],id+'o','#1f4e9e',3);
+    s+=abT(W-R,T1-12,'Graph von '+fn,{a:'end',c:'#1f4e9e',s:15});
+    s+=abKurve(F.f,X,Y1,F.x[0],F.ende?F.x[1]:xr,id+'o','#1f4e9e',3);
     if(ganz)s+=abKurve(F.d,X,Y2,F.x[0],F.x[1],id+'u','#c0392b',2.4,'6 5',0.5);
     if(x0>F.x[0]+1e-9)s+=abKurve(F.d,X,Y2,F.x[0],x0,id+'u','#c0392b',3.4);
     s+=abGerade(F,x0,y,m,X,Y1,id+'o','#7d3c98',3);
     s+=abT(W-R-116,T1-12,'Tangente y',{a:'end',c:'#7d3c98',s:15});
-    /* Steigungsdreieck nach rechts mit Δx = 1 (Johannes 23.12.), am rechten Rand weggelassen */
-    const dre=x0+1<=F.x[1]+1e-9;
+    /* Steigungsdreieck immer nach rechts mit Δx = 1 (Johannes 23.12., 29.12.), dafür reicht die Achse bis xr; ohne Dreieck nur, wenn P außerhalb liegt */
+    const dre=Y1(y)>=T1-1&&Y1(y)<=B1+1;
     if(dre){const A=[X(x0),Y1(y)],Bq=[X(x0+1),Y1(y)],C=[X(x0+1),Y1(y+m)];s+=`<g clip-path="url(#${id}o)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
       const eng=m>=0&&A[1]+18>B1-6;s+=eng?abT(Bq[0]+6,A[1]+7,'Δ'+v+' = 1',{a:'start',c:'#1e8449',s:13}):abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δ'+v+' = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,eng?Math.min(A[1]-8,(Bq[1]+C[1])/2+3):Math.max(T1+14,Math.min(B1-6,(Bq[1]+C[1])/2+5)),'Δy = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
     /* Verbindung P – Q, grüne Höhe = Steigung */
@@ -4579,7 +4593,7 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
     s+=`<line x1="${f1(X(x0))}" y1="${f1(py)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
     s+=`<line x1="${f1(X(x0))}" y1="${f1(ax2)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#1e8449" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
     if(Y1(y)>=T1-1&&Y1(y)<=B1+1){s+=abPkt(X(x0),Y1(y),'#8e24aa');s+=abT(X(x0)+(m>0?-10:10),Y1(y)-12,'P',{a:m>0?'end':'start',c:'#8e24aa',s:15})}
-    s+=abPkt(X(x0),qy,'#c0392b');const qt='Q('+abZ(x0,2)+' | '+abZ(m)+')',qw=12+7*qt.length,ql=F.d(x0+0.01)>=m?X(x0)-qw>=L:X(x0)+qw>W;s+=abT(X(x0)+(ql?-12:12),qy-10,qt,{a:ql?'end':'start',c:'#c0392b',s:14});
+    /* Überschrift nach der Verbindungslinie, damit diese nicht durch den Text läuft */s+=abT(W-R,T2-12,'Graph von '+fn+'′ (Steigung von '+fn+')',{a:'end',c:'#c0392b',s:15})+abPkt(X(x0),qy,'#c0392b');const qt='Q('+abZ(x0,2)+' | '+abZ(m)+')',qw=12+7*qt.length,ql=F.d(x0+0.01)>=m?X(x0)-qw>=L:X(x0)+qw>W;const qo=qy<T2+18;/* am oberen Rand rechts daneben, nicht in der Überschrift */s+=abT(X(x0)+(qo?14:ql?-12:12),qo?qy+14:qy-10,qt,{a:ql&&!qo?'end':'start',c:'#c0392b',s:14});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Oben der Graph von ${esc(F.term)} mit der Tangente an der Stelle ${v} = ${abZ(x0,2)}, Steigung ${abZ(m)}. Unten der Graph der Ableitung ${esc(F.dterm)} mit dem Punkt Q(${abZ(x0,2)} | ${abZ(m)}).">${s}</svg>`;
     pf.textContent=fn+'′('+abZ(x0,2)+')'+abGl(m)+abZ(m)+'   (Steigung der Tangente in P)';
     ps.textContent=F.term+'   →   '+F.dterm;
@@ -14200,7 +14214,7 @@ function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
-  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−') + (t.eh ? '\u00a0' + t.eh : ''); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */
