@@ -692,19 +692,21 @@ Jeder Wert zählt so oft, wie er vorkommt:
 [[Klick]]
 
 ~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]
-~ x̄ = [[76 | 20]] = 3,8
+~ = 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]
+~ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2
+~ = 0,2 + 0,6 + 2 + 1
+~ = 3,8
 
-Also kommen die Studierenden im Mittel an 3,8 Abenden. Man kann die Division durch 20 auch auf jeden Summanden verteilen: 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]. Die Brüche [[2 | 20]] = 0,1, [[4 | 20]] = 0,2, … sind genau die relativen Häufigkeiten:
+[[Klick]]
 
-~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2
-~ x̄ = 3,8
+Die Studierenden kommen also im Mittel an 3,8 Abenden. Mit den Summen aus der Tabelle erhält man dasselbe: 76 : 20 = 3,8.
 
-Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).
+Die Zahlen 0,1; 0,2; 0,5 und 0,2 sind die **relativen Häufigkeiten**. Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).
 
 > **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …
 > ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
-> ~ x̄ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
-> ~ x̄ = a₁ · h₁ + a₂ · h₂ + …
+> ~ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
+> ~ = a₁ · h₁ + a₂ · h₂ + …
 > Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.
 
 **Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.""")
@@ -725,9 +727,11 @@ Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten.
 
 ~ x̄ = 1 200 000 € : 500 = 2400 €
 
-Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so: 0,3 · 3000 = 900, 0,68 · 2000 = 1360 und 0,02 · 7000 = 140, also
+Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so:
 
-~ x̄ = 900 + 1360 + 140 = 2400
+~ x̄ = 0,3 · 3000 + 0,68 · 2000 + 0,02 · 7000
+~ = 900 + 1360 + 140
+~ = 2400
 
 > **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …
 > ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
