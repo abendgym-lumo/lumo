@@ -8682,6 +8682,14 @@ function ex2Linse(x,y,col,lacht,op){let o=`<g${op!=null&&op<1?` opacity="${f1(op
   return o+'</g>'}
 /* waagrechte Klammer unter bzw. über einer Strecke von x1 bis x2 auf Höhe y, Text in der Mitte */
 function ex2Klammer(x1,x2,y,t,c,oben){const d=oben?-6:6;return `<path d="M${f1(x1)},${f1(y-d)} L${f1(x1)},${f1(y)} L${f1(x2)},${f1(y)} L${f1(x2)},${f1(y-d)}" fill="none" stroke="${c}" stroke-width="1.8"/>`+abT((x1+x2)/2,y+(oben?-6:17),t,{s:13,c,a:'middle'})}
+function ex5Tab(art){const N='\u00a0',q=(k,z,o,u,c)=>lfPfeilTab(k,z,z.slice(1).map((_,i)=>[i,i+1,o,u,c]));
+  if(art==='lin')return q(['t in Jahren','A(t) in €',86],[['0','20'+N+'000',64],['1','18'+N+'000',64],['2','16'+N+'000',64],['3','14'+N+'000',64]],'+ 1','− 2'+N+'000',LF_B);
+  if(art==='exp')return q(['t in Jahren','B(t) in €',86],[['0','20'+N+'000',64],['1','18'+N+'000',64],['2','16'+N+'200',64],['3','14'+N+'580',64]],'+ 1','· 0,9',LF_R);
+  if(art==='linallg')return q(['x','f(x)',44],[['0','d',44],['1','d + k',60],['2','d + 2 · k',76],['3','d + 3 · k',76]],'+ 1','+ k',LF_B);
+  if(art==='expallg')return q(['x','f(x)',44],[['0','c',44],['1','c · a',60],['2','c · a²',76],['3','c · a³',76]],'+ 1','· a',LF_R);
+  if(art==='mess')return q(['t in h','M(t) in mg',82],[['0','200',55],['1','164',55],['2','134',55],['3','110',55],['4','90',55]],'+ 1','· 0,82',LF_R);
+  return ''
+}
 function ex2Bild(art){let s='';
   if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
   if(art==='tab-koffein')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['5','50',56],['10','25',56],['15','12,5',56]],[[0,1,'+ 5','· 0,5',LF_R],[1,2,'+ 5','· 0,5',LF_R],[2,3,'+ 5','· 0,5',LF_R]]);
@@ -8696,10 +8704,11 @@ function ex2Bild(art){let s='';
     return s}
   if(art==='teilung'){const R=[[0,'0 min','1 000'],[1,'20 min','2 000'],[2,'40 min','4 000'],[3,'60 min','8 000']],x0=212,y0=28,dy=54;
     s+=svgT(10,14,'Zeit',{s:13,b:1})+svgT(84,14,'Bakterien',{s:13,b:1});
-    R.forEach(([i,t,n])=>{const y=y0+dy*i,k=Math.pow(2,i),w=Math.min(26,150/k-4);
+    R.forEach(([i,t,n])=>{const y=y0+dy*i,k=Math.pow(2,i),w=14;
       s+=svgT(10,y+5,t,{s:14})+svgT(84,y+5,n,{s:14,b:1});
       for(let j=0;j<k;j++){const x=x0+(j-(k-1)/2)*(w+5);s+=`<rect x="${f1(x-w/2)}" y="${f1(y-7)}" width="${f1(w)}" height="14" rx="7" fill="#7dcea0" stroke="${LF_G}" stroke-width="1.5"/>`}
       if(i<3){s+=exPfeil(316,y+8,316,y+dy-8,LF_R,2)+abT(322,y+dy/2+5,'· 2',{s:13,c:LF_R,a:'start'})}});
+    s+=svgT(10,y0+dy*3+34,'1 Kreis = 1 000 Bakterien',{s:13,c:'#555'});
     return s}
   if(art==='basis'){const bx=(x,y,t,c)=>`<rect x="${x}" y="${y-17}" width="78" height="30" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>`+svgT(x+39,y+4,t,{s:15,a:'middle',b:1,c});
     s+=svgT(10,16,'In 15 Jahren um 30 % gewachsen:',{s:14,b:1});
@@ -11315,7 +11324,7 @@ const BILDER={
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
  'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
   svg(){return pmKarte('bernoulli',281,'Jakob Bernoulli','1655–1705, Basel (Schweiz)',['Professor für Mathematik in Basel.','Sein Buch „Ars Conjectandi“ (Kunst','des Vermutens) erschien 1713,','acht Jahre nach seinem Tod.'],'Gemälde von Niklaus Bernoulli, 1687 · gemeinfrei · Wikimedia Commons')}},
- 'portraet-euler':{w:440,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
+ 'portraet-euler':{w:490,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
   svg(){return pmKarte('euler',311,'Leonhard Euler','1707–1783, Basel, St. Petersburg, Berlin',['Einer der bedeutendsten Mathematiker.','Er führte die Schreibweisen e und f(x)','ein und machte π bekannt.'],'Pastellbild von J. E. Handmann, 1753 · gemeinfrei · Wikimedia Commons')}},
  /* M5 Grundbegriffe: Glücksrad (patch134) */
  'gluecksrad-3rot':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: 3 Felder sind rot, die anderen 7 hellgrau. Oben zeigt ein Zeiger auf ein Feld. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>({c:[1,4,7].includes(i)?'#e05a4f':'#eceff1'})))},
@@ -11417,23 +11426,28 @@ const BILDER={
  'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
  'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
  'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
- 'ex2-teilung':{w:340,h:212,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
+ 'ex2-teilung':{w:340,h:232,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
  'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
  'ex2-zweiwerte':{w:330,h:290,alt:'Tabelle t und F(t): t = 0: c gesucht; t = 2: 1 800; t = 5: 6 075. Grüner Pfeil von t = 2 nach t = 5: plus 3, rechts mal a hoch 3. Roter Pfeil von t = 2 zurück nach t = 0: minus 2, rechts durch a hoch 2.',svg:()=>ex2Bild('zweiwerte')},
  'ex2-t-tau':{w:330,h:300,alt:'Graph einer fallenden Exponentialfunktion: Masse in Gramm abhängig von der Zeit t in Tagen, von t = 0 bis 10. Gitter in x-Richtung 1 Tag, in y-Richtung 10 g. Der Graph beginnt bei 80 g und geht durch die Gitterpunkte (3 | 40), (6 | 20) und (9 | 10).',svg:()=>ex2Bild('t-tau')},
  'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
  'ex2-lsg-t-tau':{w:330,h:300,alt:'Lösungsskizze: c = 80 auf der senkrechten Achse. Bei 40 = 80 : 2 waagrecht zum Graphen und hinunter: t = 3, die Halbwertszeit. Bei 20 = 80 : 4 ist t = 6, also zwei Halbwertszeiten. Klammern: zweimal τ = 3.',svg:()=>ex2Bild('lsg-t-tau')},
  'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
- 'lg-sparbuch':{w:340,h:300,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
- 'lg-koffein':{w:340,h:300,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
+ 'lg-sparbuch':{w:340,h:300,neben:true,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
+ 'lg-koffein':{w:340,h:300,neben:true,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
  'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, lg 500 ≈ 2,7.',svg:()=>lgBild('strahl')},
- 'ex4-oetzi':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
+ 'ex4-oetzi':{w:340,h:320,neben:true,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
  'ex4-lsg-c14':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden. Rot gestrichelt die Linie bei 70 %, sie schneidet den Graphen bei t ≈ 2,95, also vor etwa 2 950 Jahren.',svg:()=>ex4Bild('lsg-c14')},
- 'ex4-lambda':{w:340,h:300,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
- 'ex4-ehalb':{w:340,h:320,alt:'Graph von N(t) = 80 · e hoch −0,2t für t von 0 bis 14. Bei t ≈ 3,47 ist N(t) = 40, bei t ≈ 6,93 ist N(t) = 20. Unter der Achse zwei Klammern, je eine Halbwertszeit τ ≈ 3,47.',svg:()=>ex4Bild('ehalb')},
- 'ex5-auto':{w:340,h:300,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
- 'ex5-staedte':{w:340,h:300,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
- 'ex5-messwerte':{w:340,h:300,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
+ 'ex4-lambda':{w:340,h:300,neben:true,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
+ 'ex4-ehalb':{w:340,h:320,neben:true,alt:'Graph von N(t) = 80 · e hoch −0,2t für t von 0 bis 14. Bei t ≈ 3,47 ist N(t) = 40, bei t ≈ 6,93 ist N(t) = 20. Unter der Achse zwei Klammern, je eine Halbwertszeit τ ≈ 3,47.',svg:()=>ex4Bild('ehalb')},
+ 'ex5-tab-lin':{w:350,h:152,neben:true,alt:'Tabelle zu Händler A mit blauen Pfeilen. t: 0, 1, 2, 3 Jahre. A(t): 20 000, 18 000, 16 000, 14 000 Euro. Jedes Jahr minus 2 000.',svg:()=>ex5Tab('lin')},
+ 'ex5-tab-exp':{w:350,h:152,neben:true,alt:'Tabelle zu Händler B mit roten Pfeilen. t: 0, 1, 2, 3 Jahre. B(t): 20 000, 18 000, 16 200, 14 580 Euro. Jedes Jahr mal 0,9.',svg:()=>ex5Tab('exp')},
+ 'ex5-tab-linallg':{w:310,h:152,neben:true,alt:'Tabelle zu Lineare Funktion allgemein. x: 0, 1, 2, 3. f(x): d; d plus k; d plus 2 mal k; d plus 3 mal k. Blaue Pfeile: x plus 1, Funktionswert plus k.',svg:()=>ex5Tab('linallg')},
+ 'ex5-tab-expallg':{w:310,h:152,neben:true,alt:'Tabelle zu Exponentialfunktion allgemein. x: 0, 1, 2, 3. f(x): c; c mal a; c mal a hoch 2; c mal a hoch 3. Rote Pfeile: x plus 1, Funktionswert mal a.',svg:()=>ex5Tab('expallg')},
+ 'ex5-tab-mess':{w:365,h:152,neben:true,alt:'Tabelle zu Messwerte mit roten Pfeilen. t: 0 bis 4 Stunden. M(t): 200, 164, 134, 110, 90 mg. Jede Stunde ungefähr mal 0,82.',svg:()=>ex5Tab('mess')},
+ 'ex5-auto':{w:340,h:300,neben:true,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
+ 'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
+ 'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
  'wf-riesenrad':{w:340,h:300,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
  'wf-bogen':{w:300,h:300,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
  'wf-verschoben':{w:350,h:300,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
@@ -13733,9 +13747,9 @@ const SK_FOTO = {
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
-  lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
-  exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
-  exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
+  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
+  exeuler: { neben: true, k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
+  exwette: { neben: true, k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, also um 100 % größer.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
@@ -13952,7 +13966,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte|Halbwertszeit$|Verdopplungszeit$)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-ex-(halbwert|log|zeit|linexp)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {

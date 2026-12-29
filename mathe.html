@@ -7403,7 +7403,7 @@ const BANK=[
  {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = lg 0,1 : lg 0,5 = (−1) : (−0,3010) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = lg 0,1 : lg 0,5 ≈ 3,32.']]},
  {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = lg 1 000 : lg 2 = 3 : 0,3010 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = lg 1 000 : lg 2 ≈ 9,97.'],['0.33','Das ist lg 2 : lg 1 000, verkehrt herum. Richtig ist lg 1 000 : lg 2 ≈ 9,97.']]}],
  hint:'aˣ = b hat die Lösung x = lg b : lg a.'},
-{id:'m4-ex3-rechnung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Welche Rechnung?',text:'Mit welcher Rechnung erhält man die Lösung der Gleichung 1,2ˣ = 5?',
+{id:'m4-ex3-rechnung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Welche Rechnung?',text:'Mit welcher Rechnung erhält man die Lösung der Gleichung 1,2ˣ = 5?',
  opts:['x = lg 5 : lg 1,2','x = lg(5 : 1,2)','x = lg 1,2 : lg 5','x = lg 5 : 1,2','x = 5 : 1,2'],
  fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: lg(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · lg 1,2 = lg 5.','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
  hint:'Wende auf beiden Seiten lg an. Die Hochzahl wird zum Faktor.',
@@ -7420,10 +7420,19 @@ const BANK=[
  hint:'Zuerst durch den Anfangswert 500 dividieren, dann lg anwenden.'},
 {id:'m4-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen mit Anfangswert',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'2ˣ = 25\nx = lg 25 : lg 2 ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
- {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'0,9ˣ = 0,4\nx = lg 0,4 : lg 0,9 ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
+ {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'4 · 2ˣ = 100 | : 4\n2ˣ = 25 | lg\nx = lg 25 : lg 2 ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
+ {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'50 · 0,9ˣ = 20 | : 50\n0,9ˣ = 0,4 | lg\nx = lg 0,4 : lg 0,9 ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
  hint:'Zuerst durch die Zahl vor der Potenz dividieren.'},
-{id:'m4-ex3-umformung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Der erste Schritt',text:'Welcher erste Umformungsschritt ist bei der Gleichung 5 · 1,2ˣ = 30 richtig?',
+{id:'m4-ex3-ohne',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Ohne Anfangswert',
+ text:'Eine Kundin legt Geld mit 3 % Zinsen pro Jahr an. Wie viel, ist nicht bekannt. Runde auf zwei Nachkommastellen.',teile:[
+ {text:'Nach wie vielen Jahren ist das Kapital um 40 % gewachsen?',f:'11.38',u:'',tol:0.0006,pkt:1,lsg:'Der Anfangswert heißt c. Um 40 % gewachsen heißt auf das 1,4-Fache.\nK(t) = c · 1,03ᵗ = 1,4 · c | : c\n1,03ᵗ = 1,4 | lg\nt = lg 1,4 : lg 1,03 ≈ 11,38',err:[['13.33','40 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 1,4.'],['-31','Um 40 % gewachsen heißt auf das 1,4-Fache, nicht auf das 0,4-Fache.']]},
+ {text:'Nach wie vielen Jahren hat es sich verdreifacht?',f:'37.17',u:'',tol:0.0003,pkt:1,lsg:'K(t) = c · 1,03ᵗ = 3 · c | : c\n1,03ᵗ = 3 | lg\nt = lg 3 : lg 1,03 ≈ 37,17',err:[['66.67','200 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 3.']]}],
+ hint:'Nenne den unbekannten Anfangswert c. Beim Dividieren durch c fällt er weg.'},
+{id:'m4-ex3-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Aus 5 · 3ᵗ = 40 folgt t = {{lg 8 : lg 3|lg 40 : lg 15|lg(8 : 3)}}. Allgemein folgt aus c · aᵗ = b: t = {{lg(b : c) : lg a|lg b : lg(c · a)|lg(b : c : a)}}.',
+ fb:['Zuerst durch 5 dividieren: 3ᵗ = 8. Dann t = lg 8 : lg 3.','Zuerst durch c dividieren: aᵗ = b : c. Dann lg anwenden.'],
+ hint:'Die Hochzahl t gehört nur zu 3 und nicht zu 5.',
+ lsg:'5 · 3ᵗ = 40 | : 5\n3ᵗ = 8, also t = lg 8 : lg 3 ≈ 1,89\nc · aᵗ = b | : c\naᵗ = b : c, also t = lg(b : c) : lg a'},
+{id:'m4-ex3-umformung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Der erste Schritt',text:'Welcher erste Umformungsschritt ist bei der Gleichung 5 · 1,2ˣ = 30 richtig?',
  opts:['1,2ˣ = 6','6ˣ = 30','1,2ˣ = 25','5 · 1,2 · x = 30','1,2ˣ = 150'],
  fb:['','5 · 1,2ˣ ist nicht 6ˣ: Die Hochzahl gehört nur zu 1,2.','Die 5 ist ein Faktor. Man dividiert durch 5, statt 5 abzuziehen.','x steht in der Hochzahl, nicht als Faktor.','Man dividiert durch 5, nicht multipliziert: 30 : 5 = 6.'],
  hint:'Die Hochzahl gehört nur zu 1,2. Was macht man mit dem Faktor 5?',
@@ -7500,9 +7509,9 @@ const BANK=[
 /* --- Exponentialfunktionen 4: Zeiten berechnen und die Basis e (v-m4-ex-zeit), Johannes 26.12.2026, 16:37 --- */
 {id:'m4-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',
  text:'Berechne die Halbwertszeit bzw. die Verdopplungszeit. Runde auf zwei Nachkommastellen.',teile:[
- {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'0,9[[^τ]] = 0,5\nτ = lg 0,5 : lg 0,9 ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = lg 0,5 : lg 0,9 ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,9 ≈ 6,58.']]},
- {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'1,03[[^τ]] = 2\nτ = lg 2 : lg 1,03 ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = lg 2 : lg 1,03 ≈ 23,45.']]},
- {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'1,2[[^τ]] = 2\nτ = lg 2 : lg 1,2 ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = lg 2 : lg 1,2 ≈ 3,80.']]}],
+ {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | lg\nτ = lg 0,5 : lg 0,9 ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = lg 0,5 : lg 0,9 ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,9 ≈ 6,58.']]},
+ {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | lg\nτ = lg 2 : lg 1,03 ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = lg 2 : lg 1,03 ≈ 23,45.']]},
+ {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | lg\nτ = lg 2 : lg 1,2 ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = lg 2 : lg 1,2 ≈ 3,80.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2. Der Anfangswert spielt keine Rolle.'},
 {id:'m4-ex4-anzahl',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Bruchteile von Halbwertszeiten',text:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Nach 25 Jahren sind {{2,5|25|15}} Halbwertszeiten vergangen. Es ist noch etwa {{17,7 %|25 %|12,5 %}} der Anfangsmenge vorhanden.',
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
@@ -7514,18 +7523,22 @@ const BANK=[
  fb:['0,5ⁿ = 0,7, also n = lg 0,7 : lg 0,5','Alter = n · 5 730'],
  fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = lg 0,7 : lg 0,5 ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
  hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig.',
- lsg:'0,5ⁿ = 0,7\nn = lg 0,7 : lg 0,5 ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
+ lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | lg\nn = lg 0,7 : lg 0,5 ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
 {id:'m4-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Medikament',
  text:'Jemand nimmt 400 mg eines Medikaments. Der Körper baut pro Stunde 15 % der noch vorhandenen Menge ab.',teile:[
  {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = lg 0,5 : lg 0,85 ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,85 ≈ 4,27.']]},
  {text:'Nach wie vielen Stunden sind nur noch 100 mg im Körper? Runde auf zwei Nachkommastellen.',f:'8.53',u:'',tol:0.0015,pkt:1,lsg:'400 · 0,85ᵗ = 100 | : 400\n0,85ᵗ = 0,25\nt = lg 0,25 : lg 0,85 ≈ 8,53 Stunden',err:[['5','300 mg : 60 mg = 5 wäre ein linearer Abbau. Exponentiell: t = lg 0,25 : lg 0,85 ≈ 8,53.']]},
  {typ:'mc',text:'Warum ist das Ergebnis von b) doppelt so groß wie das von a)?',opts:['100 mg ist ein Viertel von 400 mg, das sind zwei Halbwertszeiten.','Weil 15 % doppelt so viel ist wie 7,5 %.','Weil der Körper in der zweiten Halbwertszeit doppelt so schnell abbaut.','Das ist Zufall und gilt nur ungefähr.','Weil 400 mg doppelt so viel ist wie 200 mg.'],fb:['','Der Prozentsatz bleibt immer 15 %, er hat damit nichts zu tun.','Der Abbau wird nicht schneller: Pro Stunde werden immer 15 % des Rests abgebaut.','Das gilt genau: 0,25 = 0,5², also zwei Halbwertszeiten.','Gesucht sind 100 mg, das ist ein Viertel, nicht die Hälfte.'],pkt:1,lsg:'100 mg = 400 mg · 0,25 = 400 mg · 0,5²: Es sind genau zwei Halbwertszeiten, also 2 · 4,27 ≈ 8,53 Stunden.'}],
  hint:'Abbau um 15 %: Faktor 0,85.'},
-{id:'m4-ex4-verdopplung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Verdopplung in 12 Jahren',text:'Ein Kapital wächst exponentiell und verdoppelt sich in 12 Jahren. Welche Aussage ist richtig?',
+{id:'m4-ex4-verdopplung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Verdopplung in 12 Jahren',text:'Ein Kapital wächst exponentiell und verdoppelt sich in 12 Jahren. Welche Aussage ist richtig?',
  opts:['In 24 Jahren wächst es auf das Vierfache.','In 6 Jahren wächst es um 50 %.','Der Zinssatz beträgt 100 % : 12 ≈ 8,33 % pro Jahr.','In 36 Jahren wächst es auf das Sechsfache.','Bei einem größeren Startkapital dauert die Verdopplung länger.'],
  fb:['','In 6 Jahren wird mit √2 ≈ 1,41 multipliziert, das sind nur etwa 41 %.','Mit 8,33 % wäre es nach 12 Jahren mehr als das 2,6-Fache. Richtig: a = ¹²√2 ≈ 1,0595, also etwa 5,95 %.','36 Jahre sind 3 Verdopplungszeiten: 2³ = 8, also das Achtfache.','Die Verdopplungszeit hängt nicht vom Startkapital ab.'],
  hint:'24 Jahre sind zwei Verdopplungszeiten.',
  lsg:'24 Jahre = 2 Verdopplungszeiten: 2² = 4, also das Vierfache.'},
+{id:'m4-ex4-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Bei f(t) = 20 · 1,1ᵗ hat sich der Anfangswert nach der Zeit t = {{lg 3 : lg 1,1|lg 60 : lg 1,1|3 : 1,1}} verdreifacht. Allgemein hat sich bei f(t) = c · aᵗ mit a > 1 der Anfangswert nach der Zeit t = {{lg 3 : lg a|lg(3 · c) : lg a|3 · lg a}} verdreifacht.',
+ fb:['20 · 1,1ᵗ = 60, also 1,1ᵗ = 3.','c · aᵗ = 3 · c. Beim Dividieren fällt c weg: aᵗ = 3.'],
+ hint:'Verdreifacht heißt f(t) = 3 · c. Dividiere durch den Anfangswert.',
+ lsg:'f(t) = 20 · 1,1ᵗ = 60 | : 20\n1,1ᵗ = 3, also t = lg 3 : lg 1,1 ≈ 11,5\nf(t) = c · aᵗ = 3 · c | : c\naᵗ = 3, also t = lg 3 : lg a'},
 {id:'m4-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Faktor und λ umrechnen',
  text:'Rechne zwischen dem Faktor a und λ um. Runde auf vier Nachkommastellen.',teile:[
  {text:'Schreibe f(t) = 3 · 1,2ᵗ in der Form f(t) = 3 · e[[^λ · t]]. Wie groß ist λ?',f:'0.1823',u:'',tol:0.0004,pkt:1,lsg:'λ = ln 1,2 ≈ 0,1823\nf(t) = 3 · e[[^0,1823 · t]]',err:[['0.182','Fast: Gib λ auf vier Nachkommastellen an: λ = ln 1,2 ≈ 0,1823.'],['0.2','λ ist nicht der Prozentsatz. λ = ln 1,2 ≈ 0,1823.'],['0.0792','Das ist lg 1,2. Für die Basis e braucht man ln: λ = ln 1,2 ≈ 0,1823.']]},
@@ -7534,10 +7547,10 @@ const BANK=[
  hint:'a = e[[^λ]] und λ = ln a.'},
 {id:'m4-ex4-ehalb',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Zerfall in der e-Form',
  text:'Die Masse eines radioaktiven Stoffs wird durch m(t) = 60 · e[[^−0,05 · t]] beschrieben (t in Jahren, m(t) in g).',teile:[
- {text:'Berechne die Halbwertszeit in Jahren. Runde auf zwei Nachkommastellen.',f:'13.86',u:'',tol:0.0005,pkt:1,lsg:'e[[^−0,05 · τ]] = 0,5 | ln\n−0,05 · τ = ln 0,5\nτ = ln 0,5 : (−0,05) ≈ 13,86 Jahre',err:[['10','Das wäre ein linearer Abbau um 5 % pro Jahr. τ = ln 0,5 : (−0,05) ≈ 13,86.'],['-13.86','Die Zeit ist positiv: ln 0,5 und −0,05 sind beide negativ, τ ≈ 13,86.']]},
+ {text:'Berechne die Halbwertszeit in Jahren. Runde auf zwei Nachkommastellen.',f:'13.86',u:'',tol:0.0005,pkt:1,lsg:'m(τ) = 60 · e[[^−0,05 · τ]] = 30 | : 60\ne[[^−0,05 · τ]] = 0,5 | ln\n−0,05 · τ = ln 0,5\nτ = ln 0,5 : (−0,05) ≈ 13,86 Jahre',err:[['10','Das wäre ein linearer Abbau um 5 % pro Jahr. τ = ln 0,5 : (−0,05) ≈ 13,86.'],['-13.86','Die Zeit ist positiv: ln 0,5 und −0,05 sind beide negativ, τ ≈ 13,86.']]},
  {text:'Nach wie vielen Jahren sind nur noch 5 g vorhanden? Runde auf zwei Nachkommastellen.',f:'49.7',u:'',tol:0.0005,pkt:1,lsg:'60 · e[[^−0,05 · t]] = 5 | : 60\ne[[^−0,05 · t]] = [[1 | 12]] | ln\nt = ln([[1 | 12]]) : (−0,05) ≈ 49,70 Jahre',err:[['18.33','Das wäre ein linearer Abbau von 3 g pro Jahr. Exponentiell: t = ln(1 : 12) : (−0,05) ≈ 49,70.']]}],
  hint:'Zuerst durch 60 dividieren, dann ln anwenden: ln(e[[^x]]) = x.'},
-{id:'m4-ex4-euler',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Faktor bei der Basis e',text:'Für f(t) = 2 · e[[^0,1 · t]] ist der Faktor pro Zeiteinheit a = {{e hoch 0,1 ≈ 1,105|0,1|1,1}}. f wächst pro Zeiteinheit um etwa {{10,5 %|10 %|0,1 %}}.',
+{id:'m4-ex4-euler',typ:'luecke',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Faktor bei der Basis e',text:'Für f(t) = 2 · e[[^0,1 · t]] ist der Faktor pro Zeiteinheit a = {{e hoch 0,1 ≈ 1,105|0,1|1,1}}. f wächst pro Zeiteinheit um etwa {{10,5 %|10 %|0,1 %}}.',
  fb:['Es gilt a = e[[^λ]] = e[[^0,1]] ≈ 1,105.','a ≈ 1,105 heißt Wachstum um etwa 10,5 %, nicht genau 10 %.'],
  hint:'a = e[[^λ]].',
  lsg:'a = e[[^0,1]] ≈ 1,1052\nf wächst pro Zeiteinheit um etwa 10,5 %.'},
@@ -7620,17 +7633,22 @@ const BANK=[
  paare:[['Der Wert sinkt jährlich um 5 % des aktuellen Werts.','W(t) = W₀ · 0,95ᵗ'],['Der Wert sinkt jährlich um 5 % des Anfangswerts.','W(t) = W₀ − 0,05 · W₀ · t']],extra:['W(t) = W₀ · 0,05ᵗ','W(t) = W₀ − 0,95 · t'],
  hint:'5 % vom aktuellen Wert: Faktor 0,95. 5 % vom Anfangswert: jedes Jahr derselbe Betrag 0,05 · W₀.',
  lsg:'5 % des aktuellen Werts: exponentiell, W(t) = W₀ · 0,95ᵗ\n5 % des Anfangswerts: linear, jedes Jahr − 0,05 · W₀, also W(t) = W₀ − 0,05 · W₀ · t\nW₀ · 0,05ᵗ hieße: jedes Jahr auf 5 % sinken.'},
-{id:'m4-ex5-erkennen',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 2.6, FA 5.6, FA 1.9',ti:'Signalwörter',text:'Eine Gemeinde wächst jedes Jahr um 250 Einwohner. Das ist ein {{lineares|exponentielles|quadratisches}} Wachstum. Eine andere Gemeinde wächst jedes Jahr um 2,5 %. Das ist ein {{exponentielles|lineares|quadratisches}} Wachstum.',
+{id:'m4-ex5-erkennen',typ:'luecke',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 2.6, FA 5.6, FA 1.9',ti:'Signalwörter',text:'Eine Gemeinde wächst jedes Jahr um 250 Einwohner. Das ist ein {{lineares|exponentielles|quadratisches}} Wachstum. Eine andere Gemeinde wächst jedes Jahr um 2,5 %. Das ist ein {{exponentielles|lineares|quadratisches}} Wachstum.',
  fb:['Jedes Jahr derselbe Betrag: linear.','Jedes Jahr derselbe Prozentsatz, also derselbe Faktor 1,025: exponentiell.'],
  hint:'Fester Betrag: linear. Fester Prozentsatz: exponentiell.',
  lsg:'+ 250 pro Jahr: linear\n+ 2,5 % pro Jahr: exponentiell mit a = 1,025'},
+{id:'m4-ex5-delta',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Änderungen und Quotienten',text:'Für x = 0, 1, 2, 3 sind die Funktionswerte f(x) = 16; 24; 36; 54. Berechne für jeden Schritt die Änderung Δf und den Quotienten der beiden Funktionswerte (neuer Wert : alter Wert).',
+ tab:[['Schritt','Δf','Quotient'],['0 → 1','?8','?1,5'],['1 → 2','?12','?1,5'],['2 → 3','?18','?1,5']],gen:0,
+ fb:['Δf = 24 − 16','24 : 16','Δf = 36 − 24','36 : 24','Δf = 54 − 36','54 : 36'],
+ hint:'Δf = neuer Wert − alter Wert.',
+ lsg:'0 → 1: Δf = 24 − 16 = 8, Quotient 24 : 16 = 1,5\n1 → 2: Δf = 36 − 24 = 12, Quotient 36 : 24 = 1,5\n2 → 3: Δf = 54 − 36 = 18, Quotient 54 : 36 = 1,5\nDie Quotienten sind gleich, also ist f exponentiell: f(x) = 16 · 1,5ˣ'},
 {id:'m4-ex5-ebike',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.2, FA 5.3',ti:'E-Bike',
  text:'Ein E-Bike kostet neu 3 000 €. Modell L: Es verliert jedes Jahr 300 €. Modell E: Es verliert jedes Jahr 15 % seines aktuellen Werts.',teile:[
  {text:'Wie viel ist das E-Bike laut Modell L nach 4 Jahren wert (in €)?',f:'1800',u:'',tol:0.0005,pkt:1,lsg:'3 000 − 4 · 300 = 1 800 €'},
  {text:'Wie viel ist es laut Modell E nach 4 Jahren wert? Runde auf ganze Euro.',f:'1566',u:'',tol:0.0004,pkt:1,lsg:'3 000 · 0,85⁴ ≈ 1 566 €',err:[['1200','Das wären jedes Jahr 15 % des Neupreises, also 450 €. Modell E: 3 000 · 0,85⁴ ≈ 1 566 €.']]},
  {text:'Nach wie vielen Jahren ist das E-Bike laut Modell L nichts mehr wert?',f:'10',u:'',tol:0.001,pkt:1,lsg:'3 000 : 300 = 10 Jahre (bei Modell E wird der Wert nie 0)'}],
  hint:'Modell L: jedes Jahr − 300 €. Modell E: jedes Jahr · 0,85.'},
-{id:'m4-ex5-folge',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.4',ti:'Welche Werte sind exponentiell?',text:'Die Funktionswerte für x = 0, 1, 2, 3 sind angegeben. Welche Werte gehören zu einer Exponentialfunktion?',
+{id:'m4-ex5-folge',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.4',ti:'Welche Werte sind exponentiell?',text:'Die Funktionswerte für x = 0, 1, 2, 3 sind angegeben. Welche Werte gehören zu einer Exponentialfunktion?',
  opts:['2; 6; 18; 54','2; 6; 10; 14','2; 4; 8; 14','2; 3; 6; 11','54; 18; 9; 3'],
  fb:['','Gleiche Differenzen (+ 4): linear.','4 : 2 = 2, 8 : 4 = 2, aber 14 : 8 = 1,75: nicht exponentiell.','Die Quotienten 1,5; 2; 1,83 sind nicht gleich.','18 : 54 = [[1 | 3]], aber 9 : 18 = [[1 | 2]]: nicht exponentiell.'],
  hint:'Bilde die Quotienten aufeinanderfolgender Werte.',
@@ -16147,25 +16165,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-ex-log",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
+  "v": 3,
+  "neu": "Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
   "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
   "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Im ersten Lernpfad haben wir durch Probieren herausgefunden: 20 000 € sind es nach 14 bis 15 Jahren. **Welche Gleichung muss man lösen, um die Zeit genau zu berechnen? Warum hilft keine der bekannten Umformungen?**\n\n[[Klick]]\n\n~ 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\n[[Bild lg-sparbuch]]\n\nDie Unbekannte t steht in der Hochzahl. Bisher hatten wir für jede Rechenart eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**.\n\nIn diesem kurzen Lernpfad lernst du den Zehnerlogarithmus kennen und löst damit Gleichungen, bei denen die Unbekannte in der Hochzahl steht."
+    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Durch Probieren haben wir herausgefunden: Nach 14 bis 15 Jahren sind es 20 000 €. **Mit welcher Gleichung berechnet man die Zeit genau?**\n\n[[Klick]]\n\n[[Bild lg-sparbuch]]\n\n~ K(t) = 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\nDie Unbekannte t steht in der Hochzahl. Für die anderen Rechenarten kennst du schon eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\n[[Klick]]\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**."
    },
    {
     "typ": "text",
     "titel": "Der Zehnerlogarithmus",
-    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3: lg 1 000 = 3. Die Zahl 500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert lg 500 ≈ 2,699, denn 10[[^2,699]] ≈ 500.\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Zahlen zwischen zwei Zehnerpotenzen haben einen Logarithmus zwischen den beiden Hochzahlen.\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nAuf dem Taschenrechner heißt lg meist log.\n\n**Kurz nachgedacht:** **Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10 000 = 10⁴ und 100 000 = 10⁵, also liegt lg 75 000 zwischen 4 und 5 (genau ≈ 4,875). 0,5 liegt zwischen 0,1 = 10⁻¹ und 1 = 10⁰, also liegt lg 0,5 zwischen −1 und 0 (genau ≈ −0,301)."
+    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:\n\n~ lg 1 000 = 3\n\n500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:\n\n~ lg 500 ≈ 2,699\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\n**Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10⁴ und 10⁵, also liegt lg 75 000 zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt lg 0,5 zwischen −1 und 0."
    },
    {
     "typ": "text",
     "titel": "Exponentialgleichungen lösen",
-    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei hilft eine Regel: Die Hochzahl wird zum Faktor.\n\n~ lg(aˣ) = x · lg a\n\nDamit:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €, wie beim Probieren.\n\n**Warum gilt die Regel?** Jede positive Zahl lässt sich als Zehnerpotenz schreiben: 1,05 ≈ 10[[^0,0212]], denn lg 1,05 ≈ 0,0212. Beim Potenzieren werden die Hochzahlen multipliziert: 1,05ᵗ ≈ (10[[^0,0212]])ᵗ = 10[[^0,0212 · t]]. Die Hochzahl von 10 ist also t · lg 1,05, und genau das ist lg(1,05ᵗ).\n\n> **Exponentialgleichung aˣ = b lösen**\n> Auf beiden Seiten lg anwenden, die Hochzahl wird zum Faktor: x · lg a = lg b.\n> ~ x = [[lg b | lg a]]  (a > 0, a ≠ 1, b > 0)\n> In Worten: Logarithmus der rechten Seite durch Logarithmus der Basis.\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05). Man darf die beiden Logarithmen nicht zusammenfassen."
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei wird die Hochzahl zum Faktor:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Beim Logarithmieren wird die Hochzahl zum Faktor:\n> ~ lg(aˣ) = x · lg a\n> Damit gilt für a > 0, a ≠ 1 und b > 0:\n> ~ x = [[lg b | lg a]]\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05).\n\n**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · lg 1,05."
    },
    {
     "typ": "aufgaben",
@@ -16174,34 +16192,33 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-ex3-lg",
      "m4-ex3-zwischen",
      "m4-ex3-loesen",
-     "m4-ex3-rechnung",
      "m4-ex3-sparbuch"
     ]
    },
    {
     "typ": "text",
     "titel": "Gleichungen mit Anfangswert",
-    "text": "Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg, Halbwertszeit 5 Stunden). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper. Beide Logarithmen sind negativ, der Quotient ist positiv.\n\n[[Bild lg-koffein]]\n\n> **Gleichung c · aˣ = b lösen**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]\n> ~ x = [[lg(b : c) | lg a]]\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren."
+    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n[[Bild lg-koffein]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]"
    },
    {
     "typ": "text",
-    "titel": "Der natürliche Logarithmus und Technologie",
-    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im Lernpfad „Zeiten berechnen und die Basis e“. Die Regel gilt genauso, ln(aˣ) = x · ln a:\n\n~ t = [[ln 2 | ln 1,05]] ≈ [[0,6931 | 0,04879]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Für Gleichungen ist es egal, ob man lg oder ln verwendet. Nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n> Beide liefern dieselbe Lösung von aˣ = b.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(1.05^t = 2, t), dann mit ≈ als Dezimalzahl, oder NLöse(1.05^t = 2, t) |\n| TI-Nspire CAS | solve(1.05^t=2,t) |\n\nBeide liefern t ≈ 14,2. Zur Kontrolle kann man auch den Logarithmus zur Basis 1,05 direkt eingeben: in GeoGebra log(1.05, 2), im TI-Nspire mit der Vorlage für den Logarithmus mit Basis."
+    "titel": "Der natürliche Logarithmus",
+    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:\n\n~ t = [[ln 2 | ln 1,05]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Man darf lg oder ln verwenden, nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Gleichungen mit Anfangswert",
     "aufgaben": [
-     "m4-ex3-bakterien",
      "m4-ex3-gleichungen",
-     "m4-ex3-umformung",
-     "m4-ex3-ln"
+     "m4-ex3-ohne",
+     "m4-ex3-ln",
+     "m4-ex3-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
    },
    {
     "typ": "aufgaben",
@@ -16218,25 +16235,30 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-ex-zeit",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
+  "v": 3,
+  "neu": "Fassung 3: Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“, mit Gleichungsketten und ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
   "titel": "Exponentialfunktionen: Zeiten berechnen und die Basis e",
   "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln a, Halbwertszeit in der e-Form, GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. Im Gewebe der Mumie war vereinfacht gesagt noch etwa 53 % des ursprünglichen C-14-Anteils vorhanden. **Wie alt ist der Mann aus dem Eis ungefähr?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären nur noch 50 % übrig. 53 % ist etwas mehr, also ist er etwas jünger als 5 730 Jahre. Genau berechnen wir es im dritten Schritt.\n\nIn diesem Lernpfad berechnest du Halbwertszeiten, Verdopplungszeiten und andere Zeiten mit dem Logarithmus. Dann lernst du die eulersche Zahl e kennen und die Schreibweise f(t) = c · e[[^λ · t]], die auch in der Matura vorkommt."
+    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. In der Mumie waren vereinfacht gesagt noch etwa 53 % des C-14 vorhanden. **Wie lange ist der Mann aus dem Eis ungefähr schon tot?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären nur noch 50 % übrig. 53 % sind etwas mehr, also sind etwas weniger als 5 730 Jahre vergangen. Genau berechnen wir es in diesem Lernpfad."
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit berechnen",
-    "text": "Koffein wird im Körper mit dem Faktor 0,87 pro Stunde abgebaut: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ wurde τ-mal mit 0,87 multipliziert, und das Ergebnis ist die Hälfte. Der Anfangswert 100 spielt dabei keine Rolle:\n\n~ 0,87[[^τ]] = 0,5 | lg\n~ τ · lg 0,87 = lg 0,5 | : lg 0,87\n~ τ = [[lg 0,5 | lg 0,87]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden. Genauso bei Lenas Sparbuch mit dem Faktor 1,05: Die Verdopplungszeit ist τ = lg 2 : lg 1,05 ≈ 14,2 Jahre.\n\n> **Halbwertszeit und Verdopplungszeit aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[lg 0,5 | lg a]]  (0 < a < 1)\n> ~ Verdopplungszeit: τ = [[lg 2 | lg a]]  (a > 1)\n> Statt lg darf man auch ln verwenden. Der Anfangswert c spielt keine Rolle.\n\n**Kurz nachgedacht:** Eine Größe verdoppelt sich alle 6 Jahre. **Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre. Dafür braucht man keinen Taschenrechner."
+    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | lg\n~ τ · lg 0,87 = lg 0,5 | : lg 0,87\n~ τ = [[lg 0,5 | lg 0,87]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | lg\n~ τ · lg 1,05 = lg 2 | : lg 1,05\n~ τ = [[lg 2 | lg 1,05]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
    },
    {
     "typ": "text",
-    "titel": "Wie viele Halbwertszeiten sind vergangen?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen, und wie alt ist er?**\n\n[[Klick]]\n\nNach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig. n muss keine ganze Zahl sein:\n\n~ 0,5ⁿ = 0,53 | lg\n~ n = [[lg 0,53 | lg 0,5]] ≈ 0,916\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren. Im Graphen sind die Jahre in Jahrtausenden angegeben.\n\n[[Bild ex4-oetzi]]\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, so sind n Halbwertszeiten vergangen:\n> ~ 0,5ⁿ = p, also n = [[lg p | lg 0,5]]\n> Die vergangene Zeit ist t = n · τ.\n\nGenauso mit der Verdopplungszeit: Ist eine Größe auf das q-Fache gewachsen, gilt 2ⁿ = q."
+    "titel": "Allgemein: τ aus dem Faktor a",
+    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | lg\n~ τ · lg a = lg 0,5 | : lg a\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[lg 0,5 | lg a]]\n> ~ Verdopplungszeit: τ = [[lg 2 | lg a]]\n> Statt lg darf man auch ln verwenden.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lange ist das her?",
+    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | lg\n~ n · lg 0,5 = lg 0,53 | : lg 0,5\n~ n = [[lg 0,53 | lg 0,5]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
    },
    {
     "typ": "aufgaben",
@@ -16245,8 +16267,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-ex4-tau",
      "m4-ex4-anzahl",
      "m4-ex4-c14",
-     "m4-ex4-medikament",
-     "m4-ex4-verdopplung"
+     "m4-ex4-param"
     ]
    },
    {
@@ -16256,13 +16277,18 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Exponentialfunktionen mit der Basis e",
-    "text": "In der Matura und in den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e: 1,05 = e[[^λ]]. Die Hochzahl λ (Lambda) ist der natürliche Logarithmus von 1,05:\n\n~ λ = ln 1,05 ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\nKontrolle mit dem Taschenrechner: e[[^0,0488]] ≈ 1,05. Für das Koffein mit dem Faktor 0,87 ist λ = ln 0,87 ≈ −0,139, also K(t) = 100 · e[[^−0,139 · t]].\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]] und λ = ln a\n> λ > 0: Wachstum (a > 1). λ < 0: Abnahme (0 < a < 1).\n\n[[Bild ex4-lambda]]\n\nIn der Matura heißt die Funktion f(x) = a · e[[^λ · x]], dort ist a der Anfangswert. Bei Abnahme schreibt man oft auch c · e[[^−λ · t]] mit positivem λ, zum Beispiel beim radioaktiven Zerfall.\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513, das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
+    "titel": "Lenas Sparbuch mit der Basis e",
+    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 1,05 | ln\n~ λ = ln 1,05 ≈ 0,0488\n\n[[Klick]]\n\nDamit ist 1,05ᵗ = (e[[^0,0488]])ᵗ = e[[^0,0488 · t]]:\n\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\n**Und das Koffein mit dem Faktor 0,87?**\n\n[[Klick]]\n\n~ λ = ln 0,87 ≈ −0,139\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\nBeim Koffein ist λ negativ, weil die Menge abnimmt."
    },
    {
     "typ": "text",
-    "titel": "Zeiten in der e-Form berechnen",
-    "text": "Eine radioaktive Probe: N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\nHier hilft ln, denn ln ist der Logarithmus zur Basis e: ln(e[[^x]]) = x.\n\n~ 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln 0,5 | : (−0,2)\n~ τ = [[ln 0,5 | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage. Nach zwei Halbwertszeiten, also nach etwa 6,93 Tagen, sind noch 20 mg da.\n\n[[Bild ex4-ehalb]]\n\n> **Halbwertszeit und Verdopplungszeit bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln 0,5 | λ]]  (λ < 0)\n> ~ Verdopplungszeit: τ = [[ln 2 | λ]]  (λ > 0)\n> Andere Zeiten: Gleichung aufstellen, durch c dividieren, ln anwenden.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(80 e^(-0.2t) = 40, t), dann mit ≈ als Dezimalzahl |\n| TI-Nspire CAS | solve(80·e^(-0.2·t)=40,t) mit der Taste eˣ |\n\nIm TI-Nspire muss e mit der Taste eˣ eingegeben werden, denn der Buchstabe e ist dort eine Variable. In GeoGebra kann man e tippen oder exp(-0.2t) schreiben."
+    "titel": "Allgemein: f(t) = c · e hoch λt",
+    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln a\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513. Das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
+   },
+   {
+    "typ": "text",
+    "titel": "Zeiten mit der Basis e berechnen",
+    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\nHier nimmt man ln, denn ln(e[[^x]]) = x.\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln 0,5 | : (−0,2)\n~ τ = [[ln 0,5 | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> Gleichung aufstellen, durch c dividieren, dann ln anwenden.\n> ~ Halbwertszeit: τ = [[ln 0,5 | λ]]\n> ~ Verdopplungszeit: τ = [[ln 2 | λ]]\n\n**Mit Technologie:** NLöse(80 e^(-0.2t) = 40, t) im CAS von GeoGebra oder solve(80·e^(-0.2·t)=40,t) am TI-Nspire. Dort muss man e mit der Taste eˣ eingeben, der Buchstabe e ist eine Variable."
    },
    {
     "typ": "aufgaben",
@@ -16270,7 +16296,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-ex4-umrechnen",
      "m4-ex4-ehalb",
-     "m4-ex4-euler",
      "m4-ex4-lambda"
     ]
    },
@@ -16294,25 +16319,30 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-ex-linexp",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
+  "v": 3,
+  "neu": "Fassung 3: Tabellen mit Pfeilen, eigener Schritt „Allgemein“, Änderungen Δf und Quotienten vergleichen. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
   "titel": "Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen",
   "beschr": "Taschengeld-Wette (Animation: jeden Tag 10 € mehr gegen jeden Tag doppelt), gleicher Betrag oder gleicher Prozentsatz, „10 % des Neupreises“ gegen „10 % des aktuellen Werts“, Signalwörter, Tabellen prüfen, wann exponentielles Wachstum lineares überholt (GeoGebra, TI-Nspire), Angemessenheit eines Modells bewerten (FA 5.6, FA 2.6). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Taschengeld-Wette für einen Monat: Angebot A gibt am ersten Tag 10 € und jeden Tag 10 € mehr. Angebot B gibt am ersten Tag 1 Cent und jeden Tag doppelt so viel wie am Vortag. **Welches Angebot würdest du nehmen?**\n\n[[Klick]]\n\n[[Animation exwette]]\n\n| Tag | [[+]] A: jeden Tag + 10 € | [[++]] B: jeden Tag · 2 |\n| 1 | 10 € | 0,01 € |\n| 10 | 100 € | 5,12 € |\n| 14 | 140 € | 81,92 € |\n| 15 | 150 € | 163,84 € |\n| 20 | 200 € | 5 242,88 € |\n| 30 | 300 € | 5 368 709,12 € |\n\n[[Klick]]\n\nZwei Wochen lang liegt A vorne, ab Tag 15 bekommt B mehr, und am Ende ist B unvorstellbar weit vorne. A wächst **linear**, B wächst **exponentiell**.\n\nIn diesem Lernpfad unterscheidest du lineares und exponentielles Wachstum, vergleichst beide und entscheidest, welches Modell zu einer Situation passt."
+    "text": "Taschengeld-Wette für einen Monat: Angebot A gibt am ersten Tag 10 € und jeden Tag 10 € mehr. Angebot B gibt am ersten Tag 1 Cent und jeden Tag doppelt so viel wie am Vortag. **Welches Angebot würdest du nehmen?**\n\n[[Klick]]\n\n[[Animation exwette]]\n\n| Tag | [[+]] A: jeden Tag + 10 € | [[++]] B: jeden Tag · 2 |\n| 1 | 10 € | 0,01 € |\n| 10 | 100 € | 5,12 € |\n| 14 | 140 € | 81,92 € |\n| 15 | 150 € | 163,84 € |\n| 20 | 200 € | 5 242,88 € |\n| 30 | 300 € | 5 368 709,12 € |\n\n[[Klick]]\n\nZwei Wochen lang liegt A vorne, ab Tag 15 bekommt B mehr, und am Ende ist B unvorstellbar weit vorne. A wächst **linear**, B wächst **exponentiell**."
    },
    {
     "typ": "text",
     "titel": "Linear oder exponentiell?",
-    "text": "Ein Auto kostet neu 20 000 €. Händler A sagt: „Es verliert jedes Jahr 10 % des Neupreises.“ Händler B sagt: „Es verliert jedes Jahr 10 % seines aktuellen Werts.“ **Ist das nicht dasselbe?**\n\n[[Klick]]\n\nIm ersten Jahr verliert das Auto bei beiden 2 000 €. Danach nicht mehr: Bei A sind es immer 2 000 €, bei B 10 % von immer weniger.\n\n| Jahre | [[+]] A: jedes Jahr − 2 000 € | [[++]] B: jedes Jahr · 0,9 |\n| 0 | 20 000 € | 20 000 € |\n| 1 | 18 000 € | 18 000 € |\n| 2 | 16 000 € | 16 200 € |\n| 3 | 14 000 € | 14 580 € |\n| 5 | 10 000 € | 11 810 € |\n| 10 | 0 € | 6 974 € |\n\n[[Klick]]\n\n[[Bild ex5-auto]]\n\n> **Linear oder exponentiell**\n> Linear: Pro Schritt kommt immer derselbe **Betrag** dazu oder weg. f(x) = k · x + d, der Graph ist eine Gerade.\n> Exponentiell: Pro Schritt wird immer mit demselben **Faktor** multipliziert, es kommt also immer derselbe **Prozentsatz** dazu oder weg. f(x) = c · aˣ.\n\nBei A wird das Auto nach 10 Jahren 0 € wert, danach wäre der Wert sogar negativ. Bei B sinkt der Wert immer weiter, erreicht 0 aber nie."
+    "text": "Ein Auto kostet neu 20 000 €. Händler A sagt: „Es verliert jedes Jahr 10 % des Neupreises.“ Händler B sagt: „Es verliert jedes Jahr 10 % seines aktuellen Werts.“ **Ist das nicht dasselbe?**\n\n[[Klick]]\n\n[[Bild ex5-tab-lin]]\n\n**Händler A:** 10 % des Neupreises sind immer 2 000 €. Jedes Jahr kommt derselbe Betrag weg. Die Abnahme ist linear:\n\n~ A(t) = 20 000 − 2 000 · t\n\n[[Klick]]\n\n[[Bild ex5-tab-exp]]\n\n**Händler B:** Jedes Jahr bleiben 90 % vom Wert des Vorjahrs. Es wird immer mit 0,9 multipliziert. Die Abnahme ist exponentiell:\n\n~ B(t) = 20 000 · 0,9ᵗ\n\n[[Klick]]\n\n**Wie viel ist das Auto nach 10 Jahren wert?**\n\n[[Klick]]\n\n[[Bild ex5-auto]]\n\n~ A(10) = 20 000 − 2 000 · 10 = 0\n~ B(10) = 20 000 · 0,9¹⁰ ≈ 6 974\n\nBei A ist das Auto nach 10 Jahren nichts mehr wert, danach wäre der Wert sogar negativ. Bei B sinkt der Wert immer weiter, erreicht 0 aber nie."
    },
    {
     "typ": "text",
-    "titel": "Linear oder exponentiell aus dem Text erkennen",
-    "text": "Oft steckt das Modell in einer Formulierung. **Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n| „wächst pro Stunde um ein Drittel“ | exponentiell, a = [[4 | 3]] |\n\n[[Klick]]\n\n> **Signalwörter**\n> Prozent vom aktuellen Wert, „verdoppelt sich“, „halbiert sich“: exponentiell.\n> Fester Betrag pro Zeiteinheit, Prozent vom Anfangswert: linear.\n\n**Kurz nachgedacht:** Eine Tabelle zeigt die Werte 6; 9; 13,5; 20,25 für x = 0, 1, 2, 3. **Linear oder exponentiell?**\n\n[[Klick]]\n\nDie Differenzen sind 3; 4,5; 6,75, also nicht gleich. Die Quotienten sind immer 1,5. Die Werte gehören zu einer Exponentialfunktion f(x) = 6 · 1,5ˣ."
+    "titel": "Allgemein: gleicher Betrag oder gleicher Faktor",
+    "text": "**Was passiert mit f(x), wenn x um 1 größer wird?**\n\n[[Klick]]\n\n[[Bild ex5-tab-linallg]]\n\n> **Linear: f(x) = k · x + d**\n> Pro Schritt kommt immer derselbe Betrag k dazu:\n> ~ f(x + 1) = f(x) + k\n\n[[Klick]]\n\n[[Bild ex5-tab-expallg]]\n\n> **Exponentiell: f(x) = c · aˣ**\n> Pro Schritt wird immer mit demselben Faktor a multipliziert:\n> ~ f(x + 1) = f(x) · a\n> Es kommt also immer derselbe Prozentsatz dazu oder weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Am Text und an der Tabelle erkennen",
+    "text": "**Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n\n[[Klick]]\n\n**Und bei dieser Tabelle?**\n\n| x | f(x) |\n| 0 | 8 |\n| 1 | 12 |\n| 2 | 18 |\n| 3 | 27 |\n\n[[Klick]]\n\nMan vergleicht die Änderungen Δf und die Quotienten benachbarter Werte:\n\n| Schritt | [[+]] Δf | [[+]] Quotient |\n| von 0 auf 1 | 12 − 8 = 4 | 12 : 8 = 1,5 |\n| von 1 auf 2 | 18 − 12 = 6 | 18 : 12 = 1,5 |\n| von 2 auf 3 | 27 − 18 = 9 | 27 : 18 = 1,5 |\n\n[[Klick]]\n\nDie Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ.\n\n> **Tabelle mit gleichen Schritten in x**\n> Gleiche Änderungen Δf: linear.\n> Gleiche Quotienten: exponentiell."
    },
    {
     "typ": "aufgaben",
@@ -16320,20 +16350,19 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-ex5-tabelle",
      "m4-ex5-zuord",
-     "m4-ex5-erkennen",
-     "m4-ex5-ebike",
-     "m4-ex5-folge"
+     "m4-ex5-delta",
+     "m4-ex5-ebike"
     ]
    },
    {
     "typ": "text",
     "titel": "Wer überholt wen?",
-    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\nAm Anfang wächst A schneller: 1 500 Einwohner, bei B nur 4 % von 40 000 = 1 600, aber B startet tiefer. Weil B jedes Jahr mit 1,04 multipliziert, wird der jährliche Zuwachs von B immer größer.\n\n| Jahre | [[+]] A: 50 000 + 1 500 · t | [[++]] B: 40 000 · 1,04ᵗ |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\nDie Gleichung 40 000 · 1,04ᵗ = 50 000 + 1 500 · t kann man mit dem Logarithmus allein nicht lösen, weil t einmal in der Hochzahl und einmal als Faktor vorkommt. Hier helfen Technologie oder eine Tabelle: t ≈ 15,3. Nach gut 15 Jahren hat B mehr Einwohner als A.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | NLöse(40000*1.04^t = 50000 + 1500t, t) |\n| TI-Nspire CAS | solve(40000·1.04^t = 50000 + 1500·t, t) |\n| Grafik | beide Graphen zeichnen, Schnittpunkt bestimmen |\n\nDie Werkzeuge liefern auch eine negative Lösung t ≈ −22,1. Sie liegt vor dem Beobachtungsbeginn und ist hier ohne Bedeutung.\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum, egal wie klein der Prozentsatz und wie groß der Vorsprung ist."
+    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\n~ A(t) = 50 000 + 1 500 · t\n~ B(t) = 40 000 · 1,04ᵗ\n\nA hat am Anfang 10 000 Einwohner Vorsprung. Bei B wird aber der jährliche Zuwachs immer größer, weil 4 % von immer mehr genommen werden.\n\n| Jahre | [[+]] A | [[++]] B |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\nNach 16 Jahren hat B zum ersten Mal mehr Einwohner als A.\n\n**Kann man den Zeitpunkt auch berechnen?**\n\n[[Klick]]\n\n~ A(t) = B(t)\n~ 50 000 + 1 500 · t = 40 000 · 1,04ᵗ\n\nHier hilft der Logarithmus nicht, weil t auch außerhalb der Hochzahl vorkommt. Man braucht Technologie: t ≈ 15,3.\n\n**Mit Technologie:** NLöse(50000 + 1500t = 40000*1.04^t, t) im CAS von GeoGebra oder solve(50000+1500·t=40000·1.04^t,t) am TI-Nspire. Die negative Lösung t ≈ −22,1 liegt vor dem Beobachtungsbeginn.\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum."
    },
    {
     "typ": "text",
     "titel": "Welches Modell passt?",
-    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n| t in h | Menge in mg |\n| 0 | 200 |\n| 1 | 164 |\n| 2 | 134 |\n| 3 | 110 |\n| 4 | 90 |\n\n[[Klick]]\n\nDie Differenzen 36, 30, 24, 20 werden kleiner. Die Quotienten sind ungefähr gleich: 164 : 200 = 0,82, 134 : 164 ≈ 0,82, 110 : 134 ≈ 0,82, 90 : 110 ≈ 0,82. Ein exponentielles Modell passt: M(t) = 200 · 0,82ᵗ.\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n[[Bild ex5-messwerte]]\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte? Gleiche Differenzen sprechen für linear, gleiche Quotienten für exponentiell.\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
+    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen: 200, 164, 134, 110 und 90 mg. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n[[Klick]]\n\n[[Bild ex5-tab-mess]]\n\nDie Änderungen ΔM sind −36, −30, −24 und −20, also verschieden. Die Quotienten sind ungefähr gleich:\n\n~ 164 : 200 = 0,82\n~ 134 : 164 ≈ 0,82\n~ 110 : 134 ≈ 0,82\n\nEin exponentielles Modell passt:\n\n~ M(t) = 200 · 0,82ᵗ\n\n[[Klick]]\n\n[[Bild ex5-messwerte]]\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte?\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
    },
    {
     "typ": "aufgaben",
@@ -16341,14 +16370,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-ex5-orte",
      "m4-ex5-modell",
-     "m4-ex5-angemessen",
-     "m4-ex5-schnitt"
+     "m4-ex5-angemessen"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex5-auto]]\n\n| Merkmal | linear | exponentiell |\n| pro Schritt | + k | · a |\n| Gleichung | k · x + d | c · aˣ |\n| Tabelle | gleiche Differenzen | gleiche Quotienten |\n| Abnahme | erreicht 0 | erreicht 0 nie |\n\nExponentielles Wachstum überholt auf lange Sicht jedes lineare Wachstum.\n\n| Aufgabe | Vorgehen |\n| Wann überholt …? | Gleichung mit Technologie lösen oder Tabelle |\n| Modell bewerten | Werte prüfen, Verhalten auf lange Sicht prüfen, Bereich angeben |\n\n**Typische Fehler:** „Um 3 % pro Jahr“ für linear halten. „10 % des Neupreises“ und „10 % des aktuellen Werts“ verwechseln. Ein Modell weit über den Bereich der Daten hinaus verwenden."
+    "text": "[[Bild ex5-auto]]\n\n| Merkmal | linear | exponentiell |\n| pro Schritt | + k | · a |\n| Gleichung | k · x + d | c · aˣ |\n| Tabelle | gleiches Δf | gleicher Quotient |\n| Abnahme | erreicht 0 | erreicht 0 nie |\n\nExponentielles Wachstum überholt auf lange Sicht jedes lineare Wachstum.\n\n| Aufgabe | Vorgehen |\n| Wann überholt …? | Gleichung mit Technologie lösen oder Tabelle |\n| Modell bewerten | Werte prüfen, Verhalten auf lange Sicht prüfen, Bereich angeben |\n\n**Typische Fehler:** „Um 3 % pro Jahr“ für linear halten. „10 % des Neupreises“ und „10 % des aktuellen Werts“ verwechseln. Ein Modell weit über den Bereich der Daten hinaus verwenden."
    },
    {
     "typ": "aufgaben",
@@ -30707,6 +30735,14 @@ function ex2Linse(x,y,col,lacht,op){let o=`<g${op!=null&&op<1?` opacity="${f1(op
   return o+'</g>'}
 /* waagrechte Klammer unter bzw. über einer Strecke von x1 bis x2 auf Höhe y, Text in der Mitte */
 function ex2Klammer(x1,x2,y,t,c,oben){const d=oben?-6:6;return `<path d="M${f1(x1)},${f1(y-d)} L${f1(x1)},${f1(y)} L${f1(x2)},${f1(y)} L${f1(x2)},${f1(y-d)}" fill="none" stroke="${c}" stroke-width="1.8"/>`+abT((x1+x2)/2,y+(oben?-6:17),t,{s:13,c,a:'middle'})}
+function ex5Tab(art){const N='\u00a0',q=(k,z,o,u,c)=>lfPfeilTab(k,z,z.slice(1).map((_,i)=>[i,i+1,o,u,c]));
+  if(art==='lin')return q(['t in Jahren','A(t) in €',86],[['0','20'+N+'000',64],['1','18'+N+'000',64],['2','16'+N+'000',64],['3','14'+N+'000',64]],'+ 1','− 2'+N+'000',LF_B);
+  if(art==='exp')return q(['t in Jahren','B(t) in €',86],[['0','20'+N+'000',64],['1','18'+N+'000',64],['2','16'+N+'200',64],['3','14'+N+'580',64]],'+ 1','· 0,9',LF_R);
+  if(art==='linallg')return q(['x','f(x)',44],[['0','d',44],['1','d + k',60],['2','d + 2 · k',76],['3','d + 3 · k',76]],'+ 1','+ k',LF_B);
+  if(art==='expallg')return q(['x','f(x)',44],[['0','c',44],['1','c · a',60],['2','c · a²',76],['3','c · a³',76]],'+ 1','· a',LF_R);
+  if(art==='mess')return q(['t in h','M(t) in mg',82],[['0','200',55],['1','164',55],['2','134',55],['3','110',55],['4','90',55]],'+ 1','· 0,82',LF_R);
+  return ''
+}
 function ex2Bild(art){let s='';
   if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
   if(art==='tab-koffein')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['5','50',56],['10','25',56],['15','12,5',56]],[[0,1,'+ 5','· 0,5',LF_R],[1,2,'+ 5','· 0,5',LF_R],[2,3,'+ 5','· 0,5',LF_R]]);
@@ -30721,10 +30757,11 @@ function ex2Bild(art){let s='';
     return s}
   if(art==='teilung'){const R=[[0,'0 min','1 000'],[1,'20 min','2 000'],[2,'40 min','4 000'],[3,'60 min','8 000']],x0=212,y0=28,dy=54;
     s+=svgT(10,14,'Zeit',{s:13,b:1})+svgT(84,14,'Bakterien',{s:13,b:1});
-    R.forEach(([i,t,n])=>{const y=y0+dy*i,k=Math.pow(2,i),w=Math.min(26,150/k-4);
+    R.forEach(([i,t,n])=>{const y=y0+dy*i,k=Math.pow(2,i),w=14;
       s+=svgT(10,y+5,t,{s:14})+svgT(84,y+5,n,{s:14,b:1});
       for(let j=0;j<k;j++){const x=x0+(j-(k-1)/2)*(w+5);s+=`<rect x="${f1(x-w/2)}" y="${f1(y-7)}" width="${f1(w)}" height="14" rx="7" fill="#7dcea0" stroke="${LF_G}" stroke-width="1.5"/>`}
       if(i<3){s+=exPfeil(316,y+8,316,y+dy-8,LF_R,2)+abT(322,y+dy/2+5,'· 2',{s:13,c:LF_R,a:'start'})}});
+    s+=svgT(10,y0+dy*3+34,'1 Kreis = 1 000 Bakterien',{s:13,c:'#555'});
     return s}
   if(art==='basis'){const bx=(x,y,t,c)=>`<rect x="${x}" y="${y-17}" width="78" height="30" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>`+svgT(x+39,y+4,t,{s:15,a:'middle',b:1,c});
     s+=svgT(10,16,'In 15 Jahren um 30 % gewachsen:',{s:14,b:1});
@@ -33340,7 +33377,7 @@ const BILDER={
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
  'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
   svg(){return pmKarte('bernoulli',281,'Jakob Bernoulli','1655–1705, Basel (Schweiz)',['Professor für Mathematik in Basel.','Sein Buch „Ars Conjectandi“ (Kunst','des Vermutens) erschien 1713,','acht Jahre nach seinem Tod.'],'Gemälde von Niklaus Bernoulli, 1687 · gemeinfrei · Wikimedia Commons')}},
- 'portraet-euler':{w:440,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
+ 'portraet-euler':{w:490,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
   svg(){return pmKarte('euler',311,'Leonhard Euler','1707–1783, Basel, St. Petersburg, Berlin',['Einer der bedeutendsten Mathematiker.','Er führte die Schreibweisen e und f(x)','ein und machte π bekannt.'],'Pastellbild von J. E. Handmann, 1753 · gemeinfrei · Wikimedia Commons')}},
  /* M5 Grundbegriffe: Glücksrad (patch134) */
  'gluecksrad-3rot':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: 3 Felder sind rot, die anderen 7 hellgrau. Oben zeigt ein Zeiger auf ein Feld. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>({c:[1,4,7].includes(i)?'#e05a4f':'#eceff1'})))},
@@ -33442,23 +33479,28 @@ const BILDER={
  'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
  'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
  'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
- 'ex2-teilung':{w:340,h:212,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
+ 'ex2-teilung':{w:340,h:232,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
  'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
  'ex2-zweiwerte':{w:330,h:290,alt:'Tabelle t und F(t): t = 0: c gesucht; t = 2: 1 800; t = 5: 6 075. Grüner Pfeil von t = 2 nach t = 5: plus 3, rechts mal a hoch 3. Roter Pfeil von t = 2 zurück nach t = 0: minus 2, rechts durch a hoch 2.',svg:()=>ex2Bild('zweiwerte')},
  'ex2-t-tau':{w:330,h:300,alt:'Graph einer fallenden Exponentialfunktion: Masse in Gramm abhängig von der Zeit t in Tagen, von t = 0 bis 10. Gitter in x-Richtung 1 Tag, in y-Richtung 10 g. Der Graph beginnt bei 80 g und geht durch die Gitterpunkte (3 | 40), (6 | 20) und (9 | 10).',svg:()=>ex2Bild('t-tau')},
  'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
  'ex2-lsg-t-tau':{w:330,h:300,alt:'Lösungsskizze: c = 80 auf der senkrechten Achse. Bei 40 = 80 : 2 waagrecht zum Graphen und hinunter: t = 3, die Halbwertszeit. Bei 20 = 80 : 4 ist t = 6, also zwei Halbwertszeiten. Klammern: zweimal τ = 3.',svg:()=>ex2Bild('lsg-t-tau')},
  'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
- 'lg-sparbuch':{w:340,h:300,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
- 'lg-koffein':{w:340,h:300,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
+ 'lg-sparbuch':{w:340,h:300,neben:true,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
+ 'lg-koffein':{w:340,h:300,neben:true,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
  'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, lg 500 ≈ 2,7.',svg:()=>lgBild('strahl')},
- 'ex4-oetzi':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
+ 'ex4-oetzi':{w:340,h:320,neben:true,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
  'ex4-lsg-c14':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden. Rot gestrichelt die Linie bei 70 %, sie schneidet den Graphen bei t ≈ 2,95, also vor etwa 2 950 Jahren.',svg:()=>ex4Bild('lsg-c14')},
- 'ex4-lambda':{w:340,h:300,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
- 'ex4-ehalb':{w:340,h:320,alt:'Graph von N(t) = 80 · e hoch −0,2t für t von 0 bis 14. Bei t ≈ 3,47 ist N(t) = 40, bei t ≈ 6,93 ist N(t) = 20. Unter der Achse zwei Klammern, je eine Halbwertszeit τ ≈ 3,47.',svg:()=>ex4Bild('ehalb')},
- 'ex5-auto':{w:340,h:300,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
- 'ex5-staedte':{w:340,h:300,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
- 'ex5-messwerte':{w:340,h:300,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
+ 'ex4-lambda':{w:340,h:300,neben:true,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
+ 'ex4-ehalb':{w:340,h:320,neben:true,alt:'Graph von N(t) = 80 · e hoch −0,2t für t von 0 bis 14. Bei t ≈ 3,47 ist N(t) = 40, bei t ≈ 6,93 ist N(t) = 20. Unter der Achse zwei Klammern, je eine Halbwertszeit τ ≈ 3,47.',svg:()=>ex4Bild('ehalb')},
+ 'ex5-tab-lin':{w:350,h:152,neben:true,alt:'Tabelle zu Händler A mit blauen Pfeilen. t: 0, 1, 2, 3 Jahre. A(t): 20 000, 18 000, 16 000, 14 000 Euro. Jedes Jahr minus 2 000.',svg:()=>ex5Tab('lin')},
+ 'ex5-tab-exp':{w:350,h:152,neben:true,alt:'Tabelle zu Händler B mit roten Pfeilen. t: 0, 1, 2, 3 Jahre. B(t): 20 000, 18 000, 16 200, 14 580 Euro. Jedes Jahr mal 0,9.',svg:()=>ex5Tab('exp')},
+ 'ex5-tab-linallg':{w:310,h:152,neben:true,alt:'Tabelle zu Lineare Funktion allgemein. x: 0, 1, 2, 3. f(x): d; d plus k; d plus 2 mal k; d plus 3 mal k. Blaue Pfeile: x plus 1, Funktionswert plus k.',svg:()=>ex5Tab('linallg')},
+ 'ex5-tab-expallg':{w:310,h:152,neben:true,alt:'Tabelle zu Exponentialfunktion allgemein. x: 0, 1, 2, 3. f(x): c; c mal a; c mal a hoch 2; c mal a hoch 3. Rote Pfeile: x plus 1, Funktionswert mal a.',svg:()=>ex5Tab('expallg')},
+ 'ex5-tab-mess':{w:365,h:152,neben:true,alt:'Tabelle zu Messwerte mit roten Pfeilen. t: 0 bis 4 Stunden. M(t): 200, 164, 134, 110, 90 mg. Jede Stunde ungefähr mal 0,82.',svg:()=>ex5Tab('mess')},
+ 'ex5-auto':{w:340,h:300,neben:true,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
+ 'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
+ 'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
  'wf-riesenrad':{w:340,h:300,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
  'wf-bogen':{w:300,h:300,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
  'wf-verschoben':{w:350,h:300,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
@@ -35758,9 +35800,9 @@ const SK_FOTO = {
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
-  lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
-  exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
-  exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
+  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
+  exeuler: { neben: true, k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
+  exwette: { neben: true, k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, also um 100 % größer.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
@@ -35977,7 +36019,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte|Halbwertszeit$|Verdopplungszeit$)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-ex-(halbwert|log|zeit|linexp)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
