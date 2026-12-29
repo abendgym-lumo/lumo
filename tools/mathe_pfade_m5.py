@@ -1130,7 +1130,7 @@ if _V3_FERTIG:
 # ---------------------------------------------------------------------------
 # 7  Geraden im Raum (AG 3.4 im R³), Auftrag Johannes 26.12.2026, 16:02
 #    Roter Faden: Paketdrohnen über einem Ort am Land. Drohne A: X = (10 | 0 | 0) + t · (2; 6; 3), t in s, Angaben in m.
-#    Kran K = (28 | 54 | 27) liegt auf der Bahn (t = 9), Storchennest N = (20 | 30 | 18) nicht (3 m darüber).
+#    Kran K = (28 | 54 | 27) liegt auf der Bahn (t = 9), Storchennest N = (20 | 30 | 12) nicht (3 m darunter).
 #    B: X = (5 | 45 | 20) + t · (3; −3; 0) windschief zu A (5 m darüber), C: X = (50 | 24 | 0) + t · (−3; 3; 3) trifft A nach 8 s in S = (26 | 48 | 24).
 # ---------------------------------------------------------------------------
 _s = []
@@ -1216,7 +1216,7 @@ Nach 10 Sekunden ist die Drohne 30 m hoch. Ist die 3. Koordinate des Geschwindig
 
 A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung', 'm5-g3-buchst'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 12). Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
 
 [[Klick]]
 
@@ -1238,9 +1238,9 @@ Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne gena
 
 ~ I: 20 = 10 + 2t, also t = 5
 ~ II: 30 = 6t, also t = 5
-~ III: 18 = 3t, also t = 6
+~ III: 12 = 3t, also t = 4
 
-Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest.
+Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m über dem Nest.
 
 > **Liegt ein Punkt auf einer Geraden?**
 > Den Punkt für X einsetzen und t aus jeder der drei Gleichungen berechnen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
@@ -1405,8 +1405,8 @@ PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Gleichu
 PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (3, 'Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
-             'geraden3d': (2, 'Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
+PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (4, 'Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+             'geraden3d': (3, 'Fassung 3: Vektoren gibst du in mathematischer Schreibweise ein. Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (4, 'Fassung 4: Flaschendeckel statt Reißnagel. Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Wurfversuch). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',

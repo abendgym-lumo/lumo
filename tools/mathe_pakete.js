@@ -1283,8 +1283,8 @@
  {
   "id": "pk-m5-vektoren3d",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Vektoren im Raum",
   "beschr": "Passt zum Lernpfad „Vektoren im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, drei klassische Trainingsaufgaben (Längen, Spat, Seile am Mast), dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).",
   "aufgaben": [
@@ -1304,8 +1304,8 @@
  {
   "id": "pk-m5-geraden3d",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "v": 3,
+  "neu": "Fassung 3: Vektoren gibst du in mathematischer Schreibweise ein. Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
   "titel": "Übung: Geraden im Raum",
   "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
   "aufgaben": [
