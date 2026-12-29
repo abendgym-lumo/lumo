@@ -1058,15 +1058,12 @@ Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.""")
 T('Allgemein: Krümmung und Wendepunkte',"""> **Krümmung:** Für alle x eines Intervalls gilt
 > ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪
 > ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩
-> Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.
 > **Wendepunkte:** Die Grenzen der Intervalle findet man mit
-> ~ f″⁠(x) = 0
+> ~ f″⁠(x) = 0
 > Dort prüft man, ob f″ das Vorzeichen wechselt:
-> | [[=]] Wendepunkt | Wendepunkt |
-> | [[Skizze wp-a]] | [[Skizze wp-b]] |
-> | f″⁠(x) = 0 | f″⁠(x) = 0 |
-> | f″ von + nach − | f″ von − nach + |
-> Ohne Wechsel ist dort kein Wendepunkt.
+> | [[=]] Wendepunkt |
+> | [[Skizze wp]] |
+> Von rechts- zu linksgekrümmt geht es genauso. Ohne Wechsel ist dort kein Wendepunkt.
 > Die y-Koordinate berechnet man mit f, die Steigung im Wendepunkt mit f′.
 
 **Was verraten die Vorzeichen von f′ und f″ zusammen?**
