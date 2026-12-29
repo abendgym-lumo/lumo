@@ -986,10 +986,12 @@ T('Allgemein: Monotonie, Hoch- und Tiefpunkte',"""> **Monotonie:** Für alle x e
 > ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
 > **Hoch- und Tiefpunkte:** Sie sind die Grenzen der Intervalle. Dort ist die Tangente waagrecht:
 > ~ f′⁠(x) = 0
-> Jede Lösung setzt man in die zweite Ableitung ein:
-> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 | f″⁠(x) = 0 |
-> | [[Skizze mo-h]] Hochpunkt | [[Skizze mo-t]] Tiefpunkt | [[Skizze mo-s]] z. B. Sattelpunkt |
-> Bei f″(x) = 0 prüft man, ob f′ das Vorzeichen wechselt. Ohne Wechsel ist dort ein Sattelpunkt.
+> Jede Lösung setzt man in die zweite Ableitung ein. Ihr Vorzeichen entscheidet:
+> | [[=]] Hochpunkt | Tiefpunkt | Sattelpunkt |
+> | [[Skizze mo-h]] | [[Skizze mo-t]] | [[Skizze mo-s]] |
+> | f′⁠(x) = 0 | f′⁠(x) = 0 | f′⁠(x) = 0 |
+> | f″⁠(x) < 0 | f″⁠(x) > 0 | f″⁠(x) = 0 |
+> Bei f″(x) = 0 prüft man, ob f′ das Vorzeichen wechselt. Nur ohne Wechsel ist dort ein Sattelpunkt.
 > Die y-Koordinate berechnet man mit f, nicht mit f′.""")
 
 T('Der Smiley-Trick: Hochpunkt oder Tiefpunkt?',"""**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**
@@ -1080,9 +1082,11 @@ T('Allgemein: Krümmung und Wendepunkte',"""> **Krümmung:** Für alle x eines I
 > Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.
 > **Wendepunkte:** Die Grenzen der Intervalle findet man mit
 > ~ f″⁠(x) = 0
-> Dort prüft man, wie f″ das Vorzeichen wechselt:
-> | [[=]] von + nach − | von − nach + |
-> | [[Skizze wp-a]] Wendepunkt | [[Skizze wp-b]] Wendepunkt |
+> Dort prüft man, ob f″ das Vorzeichen wechselt:
+> | [[=]] Wendepunkt | Wendepunkt |
+> | [[Skizze wp-a]] | [[Skizze wp-b]] |
+> | f″⁠(x) = 0 | f″⁠(x) = 0 |
+> | f″ von + nach − | f″ von − nach + |
 > Ohne Wechsel ist dort kein Wendepunkt.
 > Die y-Koordinate berechnet man mit f, die Steigung im Wendepunkt mit f′.
 
@@ -1112,7 +1116,7 @@ T('Rechenbeispiel: der Wendepunkt der Grippewelle',"""**An welchem Tag wächst d
 
 [[Grafik 1]]
 
-Am schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. Zuerst sucht man die Stelle mit E″(t) = 0:
+Am schnellsten wächst sie am Übergang von der Linkskurve zur Rechtskurve. Dort ist E″(t) = 0:
 
 ~ E″(t) = −12t + 60
 ~~
