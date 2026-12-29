@@ -1028,32 +1028,39 @@ Die zweite Koordinate kommt aus E, nicht aus E′:
 ~ E(10) = −2 · 10³ + 30 · 10²
 ~ = −2000 + 3000 = 1000
 
-Der Hochpunkt ist H(10 | 1000): Am Tag 10 sind die meisten Personen krank, nämlich 1000.""",[g_hoch])
+Der Hochpunkt ist H(10 | 1000).
+
+[[Klick]]
+
+**Monotoniebereiche:**
+
+| Bereich | [0; 10] | [10; 15] |
+| E ist dort | [[+]] streng monoton steigend | [[+]] streng monoton fallend |
+
+[[Klick]]
+
+**Interpretation:** Die Zahl der Erkrankten steigt bis zum Tag 10 und sinkt danach. Am Tag 10 sind die meisten Personen krank, nämlich 1000.""",[g_hoch])
 
 A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
 
 T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.
 
-**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**
+**Wohin musst du lenken?**
 
-[[Animation kruemmung]]
-
-[[Klick]]
-
-Bis Tag 5 lenkst du nach links, danach nach rechts. **Was macht dabei die Steigung E′(t) = −6t² + 60t?**
-
-| t | 2 | 4 | 5 | 6 | 8 |
-| E′(t) | [[+]] 96 | [[+]] 144 | [[+]] 150 | [[+]] 144 | [[+]] 96 |
+[[Animation kurvenfahrt]]
 
 [[Klick]]
 
-In der Linkskurve wird die Steigung immer größer, in der Rechtskurve immer kleiner. Ob E′ zu- oder abnimmt, sagt die Ableitung von E′, also die **zweite Ableitung** von E:
+| | Rechts­kurve ∩ | Links­kurve ∪ |
+| Lenkrad | [[+]] nach rechts | [[+]] nach links |
+| Steigung f′ | [[+]] wird kleiner | [[+]] wird größer |
+| f″ | [[+]] **f″⁠(x) < 0** | [[+]] **f″⁠(x) > 0** |
 
-~ E″(t) = −12t + 60
+[[Klick]]
 
-Für t < 5 ist E″(t) > 0, die Steigung nimmt zu: E ist **linksgekrümmt** in [0; 5]. Für t > 5 ist E″(t) < 0, die Steigung nimmt ab: E ist **rechtsgekrümmt** in [5; 15].
+Die zweite Ableitung f″ sagt, wie sich die Steigung f′ ändert. Wird die Steigung kleiner, ist f″ negativ. Wird sie größer, ist f″ positiv.
 
-Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.""")
+Dazwischen steht das Lenkrad kurz gerade. Dort ist f″(x) = 0, und der Punkt heißt **Wendepunkt**.""")
 
 T('Allgemein: Krümmung und Wendepunkte',"""> **Krümmung:** Für alle x eines Intervalls gilt
 > ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪
@@ -1086,36 +1093,49 @@ g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymi
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Wendetangente','f':'150*x-250','von':2,'bis':8.3,'farbe':'#8e44ad','strich':'7 5'}],
   'marken':[{'x':5,'y':500,'t':'W(5 | 500)','pos':'r'}],
   'neben':True,'unter':'Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150.'}
-T('Rechenbeispiel: der Wendepunkt der Grippewelle',"""**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
+T('Rechenbeispiel: der Wendepunkt der Grippewelle',"""Bei der Grippewelle ist E(t) = −2t³ + 30t², E′(t) = −6t² + 60t und E″(t) = −12t + 60.
+
+**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Am schnellsten wächst sie am Übergang von der Linkskurve zur Rechtskurve. Dort ist E″(t) = 0:
+Gesucht ist der Wendepunkt. Dort ist E″(t) = 0:
 
-~ E″(t) = −12t + 60
-~~
 ~ −12t + 60 = 0 | + 12t
 ~ 60 = 12t | : 12
 ~ t = 5
 
 [[Klick]]
 
-| t | vor 5 | bei 5 | nach 5 |
-| E″⁠(t) | [[+]] + | 0 | [[+]] − |
-| E | [[+]] Links­kurve | [[+]] **Wende­punkt** | [[+]] Rechts­kurve |
-
-[[Klick]]
-
-Die zweite Koordinate kommt aus E, die Steigung aus E′:
+Die y-Koordinate kommt aus E, die Steigung aus E′:
 
 ~ E(5) = −2 · 5³ + 30 · 5²
 ~ = −250 + 750 = 500
+~~
 ~ E′(5) = −6 · 5² + 60 · 5
 ~ = −150 + 300 = 150
 
-Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
+Der Wendepunkt ist W(5 | 500).
+
+[[Klick]]
+
+**Krümmungsbereiche:**
+
+| Bereich | [0; 5] | [5; 15] |
+| Probe | [[+]] E″⁠(0) > 0 | [[+]] E″⁠(10) < 0 |
+| E ist dort | [[+]] links­gekrümmt ∪ | [[+]] rechts­gekrümmt ∩ |
+
+[[Klick]]
+
+**Interpretation:** Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wächst sie langsamer: Die Welle ist gebrochen.
+
+[[Animation kruemmung]]
+
+Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.
+
+[[Klick]]
 
 **Sonderfall Sattelpunkt**
 
@@ -1130,11 +1150,15 @@ Die Tangente ist dort waagrecht, aber f steigt davor und danach. f ist also übe
 
 Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.""",[g_wende])
 
+g_smiley={'x':'x','y':'f(x)','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
+  'kurven':[{'name':'','f':'x^3-3*x','von':-2.15,'bis':0,'farbe':'#d35400'},{'name':'f','f':'x^3-3*x','von':0,'bis':2.15,'farbe':'#1f6fb2','strich':''}],
+  'marken':[{'x':-1,'y':2,'t':'H','pos':'o'},{'x':1,'y':-2,'t':'T','pos':'u'}],
+  'neben':True,'unter':'Der Graph von f mit f(x) = x³ − 3x. Orange: Rechtskurve, blau: Linkskurve.'}
 T('Der Smiley-Trick: Hochpunkt oder Tiefpunkt?',"""**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**
 
-[[Bild kurvenauto]]
+[[Grafik 1]]
 
-Die Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Aus f′(x) = 3x² − 3 = 0 folgt x = −1 oder x = 1. Diese Stellen setzt man in f″(x) = 6x ein:
+Bei f(x) = x³ − 3x folgt aus f′(x) = 3x² − 3 = 0, dass x = −1 oder x = 1 ist. Diese Stellen setzt man in f″(x) = 6x ein:
 
 [[Klick]]
 
@@ -1149,7 +1173,7 @@ Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
 > **Der Smiley-Trick**
 > | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |
 > | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |
-> Das gilt an allen Stellen mit f′(x) = 0.""")
+> Das gilt an allen Stellen mit f′(x) = 0.""",[g_smiley])
 
 T('Der NEW-Trick',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
 

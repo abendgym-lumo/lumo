@@ -548,7 +548,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:calc(86mm*var(--skb,1))}
 #skBlatt .sk-foto.neben{float:right;width:calc(78mm*var(--skb,1));margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
-#skBlatt .sk-foto.neben[data-n="kruemmung"]{width:calc(70mm*var(--skb,1))}
+#skBlatt .sk-foto.neben[data-n="kurvenfahrt"]{width:calc(76mm*var(--skb,1))}
 #skBlatt .sk-foto[data-n="fausfstrich"]~p:not(:has(+.plist)){break-after:auto!important}
 #skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
@@ -18555,7 +18555,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechenbeispiel: der Höhepunkt der Grippewelle",
-    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst sucht man die Stellen mit E′(t) = 0:\n\n~ E′(t) = −6t² + 60t\n~~\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\n[[Klick]]\n\nWelche Art von Punkt liegt dort? Das zeigt die zweite Ableitung E″(t) = −12t + 60:\n\n~ E″(10) = −12 · 10 + 60\n~ = −120 + 60 = −60 < 0\n\nE″(10) ist negativ, also ist bei t = 10 ein **Hochpunkt**. Bei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n[[Klick]]\n\nDie zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nDer Hochpunkt ist H(10 | 1000): Am Tag 10 sind die meisten Personen krank, nämlich 1000.",
+    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst sucht man die Stellen mit E′(t) = 0:\n\n~ E′(t) = −6t² + 60t\n~~\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\n[[Klick]]\n\nWelche Art von Punkt liegt dort? Das zeigt die zweite Ableitung E″(t) = −12t + 60:\n\n~ E″(10) = −12 · 10 + 60\n~ = −120 + 60 = −60 < 0\n\nE″(10) ist negativ, also ist bei t = 10 ein **Hochpunkt**. Bei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n[[Klick]]\n\nDie zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nDer Hochpunkt ist H(10 | 1000).\n\n[[Klick]]\n\n**Monotoniebereiche:**\n\n| Bereich | [0; 10] | [10; 15] |\n| E ist dort | [[+]] streng monoton steigend | [[+]] streng monoton fallend |\n\n[[Klick]]\n\n**Interpretation:** Die Zahl der Erkrankten steigt bis zum Tag 10 und sinkt danach. Am Tag 10 sind die meisten Personen krank, nämlich 1000.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -18607,7 +18607,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Linkskurve oder Rechtskurve? Die Krümmung",
-    "text": "Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Animation kruemmung]]\n\n[[Klick]]\n\nBis Tag 5 lenkst du nach links, danach nach rechts. **Was macht dabei die Steigung E′(t) = −6t² + 60t?**\n\n| t | 2 | 4 | 5 | 6 | 8 |\n| E′(t) | [[+]] 96 | [[+]] 144 | [[+]] 150 | [[+]] 144 | [[+]] 96 |\n\n[[Klick]]\n\nIn der Linkskurve wird die Steigung immer größer, in der Rechtskurve immer kleiner. Ob E′ zu- oder abnimmt, sagt die Ableitung von E′, also die **zweite Ableitung** von E:\n\n~ E″(t) = −12t + 60\n\nFür t < 5 ist E″(t) > 0, die Steigung nimmt zu: E ist **linksgekrümmt** in [0; 5]. Für t > 5 ist E″(t) < 0, die Steigung nimmt ab: E ist **rechtsgekrümmt** in [5; 15].\n\nMit „E″ einblenden“ siehst du den Graphen von E″ in der Animation."
+    "text": "Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.\n\n**Wohin musst du lenken?**\n\n[[Animation kurvenfahrt]]\n\n[[Klick]]\n\n| | Rechts­kurve ∩ | Links­kurve ∪ |\n| Lenkrad | [[+]] nach rechts | [[+]] nach links |\n| Steigung f′ | [[+]] wird kleiner | [[+]] wird größer |\n| f″ | [[+]] **f″⁠(x) < 0** | [[+]] **f″⁠(x) > 0** |\n\n[[Klick]]\n\nDie zweite Ableitung f″ sagt, wie sich die Steigung f′ ändert. Wird die Steigung kleiner, ist f″ negativ. Wird sie größer, ist f″ positiv.\n\nDazwischen steht das Lenkrad kurz gerade. Dort ist f″(x) = 0, und der Punkt heißt **Wendepunkt**."
    },
    {
     "typ": "text",
@@ -18617,7 +18617,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechenbeispiel: der Wendepunkt der Grippewelle",
-    "text": "**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm schnellsten wächst sie am Übergang von der Linkskurve zur Rechtskurve. Dort ist E″(t) = 0:\n\n~ E″(t) = −12t + 60\n~~\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\n[[Klick]]\n\n| t | vor 5 | bei 5 | nach 5 |\n| E″⁠(t) | [[+]] + | 0 | [[+]] − |\n| E | [[+]] Links­kurve | [[+]] **Wende­punkt** | [[+]] Rechts­kurve |\n\n[[Klick]]\n\nDie zweite Koordinate kommt aus E, die Steigung aus E′:\n\n~ E(5) = −2 · 5³ + 30 · 5²\n~ = −250 + 750 = 500\n~ E′(5) = −6 · 5² + 60 · 5\n~ = −150 + 300 = 150\n\nAm Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n**Sonderfall Sattelpunkt**\n\n[[Bild sattel]]\n\nBei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:\n\n~ f′(0) = 3 · 0² = 0\n~ f″(0) = 6 · 0 = 0\n\nDie Tangente ist dort waagrecht, aber f steigt davor und danach. f ist also überall streng monoton steigend und hat keinen Hoch- oder Tiefpunkt.\n\nEin **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.",
+    "text": "Bei der Grippewelle ist E(t) = −2t³ + 30t², E′(t) = −6t² + 60t und E″(t) = −12t + 60.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nGesucht ist der Wendepunkt. Dort ist E″(t) = 0:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\n[[Klick]]\n\nDie y-Koordinate kommt aus E, die Steigung aus E′:\n\n~ E(5) = −2 · 5³ + 30 · 5²\n~ = −250 + 750 = 500\n~~\n~ E′(5) = −6 · 5² + 60 · 5\n~ = −150 + 300 = 150\n\nDer Wendepunkt ist W(5 | 500).\n\n[[Klick]]\n\n**Krümmungsbereiche:**\n\n| Bereich | [0; 5] | [5; 15] |\n| Probe | [[+]] E″⁠(0) > 0 | [[+]] E″⁠(10) < 0 |\n| E ist dort | [[+]] links­gekrümmt ∪ | [[+]] rechts­gekrümmt ∩ |\n\n[[Klick]]\n\n**Interpretation:** Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wächst sie langsamer: Die Welle ist gebrochen.\n\n[[Animation kruemmung]]\n\nMit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.\n\n[[Klick]]\n\n**Sonderfall Sattelpunkt**\n\n[[Bild sattel]]\n\nBei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:\n\n~ f′(0) = 3 · 0² = 0\n~ f″(0) = 6 · 0 = 0\n\nDie Tangente ist dort waagrecht, aber f steigt davor und danach. f ist also überall streng monoton steigend und hat keinen Hoch- oder Tiefpunkt.\n\nEin **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -18660,7 +18660,52 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Smiley-Trick: Hochpunkt oder Tiefpunkt?",
-    "text": "**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**\n\n[[Bild kurvenauto]]\n\nDie Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Aus f′(x) = 3x² − 3 = 0 folgt x = −1 oder x = 1. Diese Stellen setzt man in f″(x) = 6x ein:\n\n[[Klick]]\n\n~ f″(−1) = 6 · (−1) = −6 < 0\n\nDer Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.\n\n~ f″(1) = 6 · 1 = 6 > 0\n\nDer Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.\n\n> **Der Smiley-Trick**\n> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |\n> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |\n> Das gilt an allen Stellen mit f′(x) = 0."
+    "text": "**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**\n\n[[Grafik 1]]\n\nBei f(x) = x³ − 3x folgt aus f′(x) = 3x² − 3 = 0, dass x = −1 oder x = 1 ist. Diese Stellen setzt man in f″(x) = 6x ein:\n\n[[Klick]]\n\n~ f″(−1) = 6 · (−1) = −6 < 0\n\nDer Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.\n\n~ f″(1) = 6 · 1 = 6 > 0\n\nDer Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.\n\n> **Der Smiley-Trick**\n> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |\n> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |\n> Das gilt an allen Stellen mit f′(x) = 0.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -2.5,
+      "xmax": 2.5,
+      "xstep": 0.5,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "",
+        "f": "x^3-3*x",
+        "von": -2.15,
+        "bis": 0,
+        "farbe": "#d35400"
+       },
+       {
+        "name": "f",
+        "f": "x^3-3*x",
+        "von": 0,
+        "bis": 2.15,
+        "farbe": "#1f6fb2",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": -1,
+        "y": 2,
+        "t": "H",
+        "pos": "o"
+       },
+       {
+        "x": 1,
+        "y": -2,
+        "t": "T",
+        "pos": "u"
+       }
+      ],
+      "neben": true,
+      "unter": "Der Graph von f mit f(x) = x³ − 3x. Orange: Rechtskurve, blau: Linkskurve."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -27084,6 +27129,34 @@ function krLenkrad(cx,cy,lenk,r){/* Lenkrad: dreht sich mit dem Lenkwinkel (Anze
 function krSmiley(cx,cy,typ,r){/* Smiley-Trick: typ 1 = lachender Mund ∪ (f″ > 0), −1 = trauriger Mund ∩ (f″ < 0), 0 = gerader Mund */
   r=r||17;const m=typ>0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.22)} Q${f1(cx)} ${f1(cy+r*0.85)} ${f1(cx+r*0.5)} ${f1(cy+r*0.22)}`:typ<0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.62)} Q${f1(cx)} ${f1(cy+r*0.02)} ${f1(cx+r*0.5)} ${f1(cy+r*0.62)}`:`M${f1(cx-r*0.45)} ${f1(cy+r*0.4)} L${f1(cx+r*0.45)} ${f1(cy+r*0.4)}`;
   return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#ffd54f" stroke="#a17700" stroke-width="1.8"/><circle cx="${f1(cx-r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><circle cx="${f1(cx+r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><path d="${m}" fill="none" stroke="#3e2723" stroke-width="${f1(r*0.13)}" stroke-linecap="round"/>`}
+/* patch354: Kurvenfahrt */
+/* Johannes 30.12., 00:28: „die Krümmung ganz ohne Funktionsgleichung und Rechnung erklären - nur mit Bild“.
+   Vor dem Losfahren steht das Bild mit drei Autos da (so auch im Druck), beim Fahren leuchtet das passende Kästchen. */
+ANIM.kurvenfahrt={unter:'Orange: Rechtskurve. Blau: Linkskurve. Im Wendepunkt steht das Lenkrad gerade.',init(box){
+  box.classList.add('par');let x0=null,spiel=null;const A0=-2.15,B0=2.15,W=560,H=342,LI='#1f6fb2',RE='#d35400',WP='#7d3c98',
+    X=x=>280+x*111.6,Y=y=>120-y*27.8,f=x=>x*x*x-3*x,d=x=>3*x*x-3,ang=x=>Math.atan2(-d(x)*27.8,111.6),
+    lenk=x=>Math.max(-0.5,Math.min(0.5,-6*x*27.8/12454.6/Math.pow(1+(d(x)*27.8/111.6)**2,1.5)*110)),art=x=>x<-0.04?0:x>0.04?2:1;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const d2=animCtl(box);d2.classList.add('anim-haupt');
+  const inf=document.createElement('div');inf.className='par-info';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pd);box.appendChild(inf);
+  const bSp=animBtn(d2,'▶ Losfahren',()=>{if(spiel){halt();return}if(x0==null||x0>=B0-1e-9)S.set(A0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(B0,x0+(B0-A0)/8*dt);S.set(v);if(v>=B0){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');bSp.classList.add('pri');
+  const S=animSlider(d2,'Stelle auf der Straße',A0,B0,0.05,A0,v=>['Rechtskurve','Wendepunkt','Linkskurve'][art(v)],v=>{x0=v;mal()});
+  {const tip=document.createElement('span');tip.className='small mut';tip.textContent='oder das Auto ziehen';d2.appendChild(tip)}
+  abZiehen(gd,W,X(A0),W-X(B0),()=>[A0,B0],v=>S.set(v),()=>{if(spiel)halt()});
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Losfahren';bSp.setAttribute('aria-pressed','false');S.i.step='0.05'}
+  const weg=(a,b)=>{let p='';for(let j=0;j<=160;j++){const x=a+(b-a)*j/160;p+=(j?' L':'M')+f1(X(x))+' '+f1(Y(f(x)))}return p},
+    st=(a,b,c,w,q)=>`<path d="${weg(a,b)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${q?` stroke-dasharray="${q}"`:''}/>`;
+  function mal(){const akt=x0==null?-1:art(x0);let s=st(A0,0,RE,30)+st(0,B0,LI,30)+st(A0,B0,'#5f6a72',22)+st(A0,B0,'#fff',1.8,'10 9');
+    [[14,-1,-6,16,RE,'Rechtskurve','f″(x) < 0','Lenkrad nach rechts',0.45,-1],[194,0,0,20,WP,'Wendepunkt','f″(x) = 0','Lenkrad geradeaus',0,0],[374,1,6,16,LI,'Linkskurve','f″(x) > 0','Lenkrad nach links',-0.45,1]].forEach(([bx,q,dx,dy,c,t1,t2,t3,l,smi],i)=>{
+      const mx=bx+86,an=akt<0||akt===i;s+=(akt<0?`<line x1="${mx}" y1="242" x2="${f1(X(q)+dx)}" y2="${f1(Y(f(q))+dy)}" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>`:'')+
+       `<g${an?'':' opacity=".4"'}><rect x="${bx}" y="242" width="172" height="92" rx="10" fill="#fff" stroke="${c}" stroke-width="${akt===i?4.5:2}"/>`+krLenkrad(bx+24,294,akt===i?lenk(x0):l,15)+(smi?krSmiley(bx+148,294,smi,15):'')+svgT(mx,265,t1,{s:19,b:1,a:'middle',c})+svgT(mx,299,t2,{s:18,b:1,a:'middle'})+svgT(mx,327,t3,{s:16.5,a:'middle'})+'</g>'});
+    s+=(x0==null?[-1,0,1]:[x0]).map(x=>krAuto(X(x),Y(f(x)),ang(x),x0==null?-0.45*Math.sign(x):lenk(x),x0==null?1.15:1.3)).join('');
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Eine Straße verläuft wie ein Graph. ${x0==null?'Zuerst kommt eine Rechtskurve (Lenkrad nach rechts, f″(x) < 0, trauriger Smiley), dann der Wendepunkt (Lenkrad geradeaus, f″(x) = 0), dann eine Linkskurve (Lenkrad nach links, f″(x) > 0, lachender Smiley).':'Das Auto fährt gerade '+['durch die Rechtskurve','durch den Wendepunkt','durch die Linkskurve'][akt]+'.'}">${s.replace(/< 0/g,'&lt; 0').replace(/> 0/g,'&gt; 0')}</svg>`;
+    pd.className='par-d '+(akt<0?'':['kein','eins','ok'][akt]);pd.textContent=akt<0?'Drück auf „Losfahren“ und achte auf das Lenkrad.':['Rechtskurve: Die Steigung f′ wird kleiner, also ist f″(x) < 0.','Wendepunkt: Das Lenkrad steht kurz gerade, f″(x) = 0.','Linkskurve: Die Steigung f′ wird größer, also ist f″(x) > 0.'][akt]}
+  mal()}};
+/* Ende patch354 */
 ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph verläuft, von links nach rechts (von oben gesehen). Blau: Linkskurve (linksgekrümmt), orange: Rechtskurve (rechtsgekrümmt). Unten der Graph der Steigung f′: In einer Linkskurve steigt f′, in einer Rechtskurve fällt f′.',init(box){
   box.classList.add('par');const id='ab'+(++AB_N);let F=KRF.grippe,x0=1,mx=1,spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
@@ -36306,7 +36379,8 @@ const SK_FOTO = {
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
-  kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
+  kurvenfahrt: { neben: true, vor: 2 },
+  kruemmung: { nurHinweis: true, /* die Rechnung in 6.8 zeigt den Graphen schon */ sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
   parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
   bedingungen: { neben: true, vor: 3, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
