@@ -50,7 +50,9 @@ function skMc(t, I) {
   const o = I.order.map((k, j) => `<li><span class="sk-kr" aria-hidden="true"></span><span>${rT(tpl(t.opts[k], I.vals, {}))}</span></li>`);
   const pl = t.graph ? '' : skPlatz(t);
   const lang = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[|\]\]/g, '').length));
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? '<div class="sk-tab">' : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
+  /* Vektoren und Brüche als Antworten nebeneinander: untereinander sind sie doppelt so hoch */
+  if (lang <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? `<div class="sk-tab${t.opts.filter(x => tplRaw(x, I.vals, {}).length > 74).length > 2 ? ' sk-unten' : ''}">` : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
@@ -64,7 +66,9 @@ function skFrage(t, I) {
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
-  return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
+  /* Die Zeile für das Ergebnis steht rechts unten im Rechenfeld: spart je Aufgabe fast einen Zentimeter Papier (Johannes, 29.12.) */
+  const pl = (t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t), erg = zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '';
+  return h + (pl && erg ? pl.replace(/<\/div>$/, erg + '</div>') : pl + erg);
 }
 /* Merksätze: der Schritt „Das Wichtigste …“; ohne ihn die Merkboxen der Erklärungen */
 function skMerk(pf) {
@@ -120,7 +124,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg)|tupel|pfeile|rechnen|normal|param|lage|nvform|formen|lgs)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Halbwertszeit mit der Basis e$|Das Skalarprodukt$|Spitze minus Schaft$|Parallelogramm ergänzen$|Subtrahieren$|Drei Kräfte$|Teilungspunkte$|Mehrere Rechenarten kombinieren$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg)|tupel|pfeile|rechnen|normal|param|lage|nvform|formen|lgs)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -236,18 +240,65 @@ function skLeiste() {
     <label class="sk-l">Platz für Rechnung und Notizen <select data-sk="platz">${wahl('kein', 'keiner, ich rechne im Heft')}${wahl('normal', 'normal')}${wahl('viel', 'viel')}</select></label>${S.canTeach ? `<label class="sk-l"><input type="checkbox" data-sk="erg"${SK.erg ? ' checked' : ''}> Ergebnisse klein am Schluss</label>` : ''}</div>
     ${vars ? `<p class="small mut">${S.canTeach ? `Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen die Zahlen aus ${pf.paket ? 'deinem Testmodus' : 'der Präsentation'}. Wer selbst in Lumo druckt, bekommt die eigenen.` : 'Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen deine, dieselben wie am Bildschirm.'}</p>` : ''}`;
 }
-/* Seitenzahl schätzen: Höhe bei Druckbreite, geteilt durch die nutzbare Höhe einer A4-Seite (297 − 24 mm Rand) */
+/* Seitenzahl: so viele Spalten, wie der ausprobierte Umbruch braucht (nur innerhalb von skSeiten) */
+const skAnz = b => { const l = b.getBoundingClientRect().left; return 1 + Math.max(0, ...[...b.querySelectorAll('.sk-lsg,section:last-of-type,section:last-of-type *')].flatMap(e => [...e.getClientRects()].map(r => Math.floor((r.left - l + 2) / ((SK_W + 20) * SK_MM))))); };
 function skZaehle() {
   const b = $('#skBlatt'), o = $('#skSeiten'); if (!b || !o) return;
-  const seite = 273 * 96 / 25.4, top = b.getBoundingClientRect().top + parseFloat(getComputedStyle(b).paddingTop);
-  let n = 1, start = 0;
-  b.querySelectorAll('.sk-titel,.sk-merk,section>h2,.sk-e>*,.sk-zus,:not(.sk-zus)>.sk-q:not(.sk-lang),.sk-lang>*,.sk-lsg').forEach(e => {
-    /* Überschriften bleiben beim nächsten Block, stehen also nie allein am Seitenende */
-    const f = e.matches('h2,.sk-kopf') && e.nextElementSibling, z = f && (f.matches('.sk-lang') ? f.children[1] : f) || e;
-    const y = e.getBoundingClientRect().top - top, u = z.getBoundingClientRect().bottom - top;
-    if (u - start > seite && y > start) { n++; start = y; }
-  });
+  const n = skSeiten(b, () => skAnz(b));
   o.textContent = `ca. ${n} ${n === 1 ? 'Seite' : 'Seiten'}${n > 1 ? `, beidseitig ${Math.ceil(n / 2)} ${n < 3 ? 'Blatt' : 'Blätter'}` : ''}`;
+}
+/* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
+   Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
+function skQuer(b) {
+  b.querySelectorAll('.sk-e .ptab:not(.ttab):not(.atab)').forEach(t => {
+    const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
+    const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
+    for (let j = 0; j < n; j++) { const tr = document.createElement('tr'); R.forEach(r => tr.appendChild(r.cells[j].cloneNode(true))); tb.appendChild(tr); }
+    t.replaceWith(neu);
+    const lang = [...neu.rows].some(r => [...r.cells].some((c, i) => i && c.offsetWidth > 130)); /* Tabellen mit ganzen Sätzen bleiben */
+    if (lang || neu.offsetWidth > neu.parentElement.clientWidth || sec.offsetHeight > h) neu.replaceWith(t);
+  });
+}
+/* Seitenumbruch vorab ausprobieren: Mehrspaltensatz mit Spalten so groß wie eine bedruckte A4-Seite bricht genauso um wie der Druck.
+   f(seite) bekommt eine Funktion, die zu einem Element die Seite liefert, auf der es beginnt. */
+const SK_W = 180.8, SK_H = 273, SK_MM = 96 / 25.4;
+function skSeiten(b, f) {
+  const alt = b.style.cssText; b.style.cssText = `box-sizing:content-box;width:${SK_W}mm;height:${SK_H}mm;columns:${SK_W}mm;column-gap:20mm;column-fill:auto;padding:0;margin:0`;
+  try { return f(e => { const r = e.getClientRects()[0]; return r ? Math.floor((r.left - b.getBoundingClientRect().left + 2) / ((SK_W + 20) * SK_MM)) : 0; }); } finally { b.style.cssText = alt; }
+}
+/* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
+   Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
+function skHalt(b) {
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben', L = [];
+  b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
+  /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
+  b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });
+  const da = new Set(); /* Text, der schon neben einem früheren Bild steht */
+  b.querySelectorAll('section.sk-e:not(.sk-ganz)>:is(' + bild + ')').forEach(f => {
+    let bis = f, unten = R(f).bottom, von = f; const neben = [], vor = f.previousElementSibling;
+    while (bis.nextElementSibling && !bis.nextElementSibling.matches(bild) && R(bis.nextElementSibling).top < unten - 4) { neben.push(bis = bis.nextElementSibling); da.add(bis); }
+    if (vor?.matches('p,.rech') && !da.has(vor)) von = vor;
+    if (von.previousElementSibling?.matches('h2')) von = von.previousElementSibling;
+    if (Math.max(unten, R(bis).bottom) - R(von).top < 200 * SK_MM) L.push({ f, von, bis, neben });
+  });
+  return skSeiten(b, seite => {
+    L.forEach(({ f, von, bis, neben }) => {
+      if (von.parentElement !== f.parentElement) return;
+      const s = seite(f); if (s <= Math.min(seite(von), ...neben.map(seite)) && (!neben.length || seite(neben[0]) <= s)) return;
+      const d = document.createElement('div'); d.className = 'sk-zus sk-ganz sk-zw'; von.before(d);
+      for (let e = von, n; e; e = n) { n = e === bis ? null : e.nextElementSibling; d.append(e); }
+    });
+    return skAnz(b);
+  });
+}
+/* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
+const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
+function skPasst(b) {
+  const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
+  let best = '', n = setz('');
+  if (SK.art === 'skriptum') for (const k of SK_ENG.slice(1)) { const m = setz(k); if (m < n) { n = m; best = k; } }
+  if (best !== SK_ENG[SK_ENG.length - 1] || SK.art !== 'skriptum') setz(best);
 }
 async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
@@ -257,7 +308,8 @@ async function skZeig(leiste) {
   /* Drucken erst, wenn alle Standbilder da sind */
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
-  if (SK?.lauf === lauf) { d.disabled = false; skZaehle(); }
+  await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

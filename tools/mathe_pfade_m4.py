@@ -2642,7 +2642,18 @@ Das Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · s
 
 [[Klick]]
 
-Negativ: Bei 200° liegt P unter der x-Achse.""")
+Negativ: Bei 200° liegt P unter der x-Achse.
+
+**Wie hängen sin α, cos α und tan α zusammen?**
+
+[[Klick]]
+
+Im Bild siehst du ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Katheten sind sin α und cos α (ohne Vorzeichen). Mit dem Satz des Pythagoras folgt:
+
+> **Zusammenhänge**
+> ~ sin²α + cos²α = 1
+> ~ tan α = [[sin α | cos α]]
+> Das gilt für jeden Winkel, beim Tangens muss cos α ≠ 0 sein.""")
 
 T('Das Bogenmaß', """Winkel misst du bisher in Grad. Man kann sie auch mit der Bogenlänge messen, das ist das Bogenmaß.
 
@@ -2680,7 +2691,7 @@ Also ist 360° = 2π.
 ~ α = [[b | r]] | · r
 ~ b = α · r
 
-Je größer der Winkel, desto länger der Bogen. Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.""")
+**Das ist der Vorteil von rad:** Die Bogenlänge ist einfach Winkel mal Radius. Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.""")
 
 T('Grad und Bogenmaß umrechnen', """Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**
 
@@ -2725,7 +2736,7 @@ T('Vom Einheitskreis zur Sinusfunktion', """Jetzt misst du den Drehwinkel x im B
 
 [[Animation wfsinus]]
 
-Der Bogen am Kreis (violett) wird auf der x-Achse abgerollt. Darüber zeichnet man die Höhe von P.
+Am Einheitskreis ist der Bogen genau so lang wie der Winkel x in rad. Deshalb kann man den Bogen (violett) auf der x-Achse abrollen. Darüber zeichnet man die Höhe von P.
 
 | x | [[+]] sin x |
 | 0 | 0 |
@@ -2909,7 +2920,7 @@ T('Allgemein: f(t) = r · sin(ω · t)', """Statt der Amplitude 2 schreibt man r
 > ~ f(t) = r · sin(ω · t)
 > r ist die Amplitude, der größte Funktionswert.
 > ω ist die Anzahl der Schwingungen in [0; 2π].
-> T ist die Periode, die Dauer einer Schwingung:
+> T ist die Periode, die Dauer einer Schwingung, zum Beispiel von einem Berg zum nächsten:
 > ~ T = [[2π | ω]]
 > ~ ω = [[2π | T]]
 
@@ -2918,7 +2929,7 @@ T('Allgemein: f(t) = r · sin(ω · t)', """Statt der Amplitude 2 schreibt man r
 | Bedeutung | Physik | Mathe |
 | Funktion | r · sin(ω · t) | a · sin(b · x) |
 | Amplitude | r | a |
-| Schwingungen in [0; 2π] | ω | b |
+| Anzahl der Schwingungen in [0; 2π] | ω | b |
 | Periode | [[2π | ω]] | [[2π | b]] |""")
 
 T('Was bewirken r und ω?', """In der Animation kannst du r und ω mit den Reglern verändern. **Was passiert mit dem Graphen, wenn ω größer wird? Und was macht r?**
