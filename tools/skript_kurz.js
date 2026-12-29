@@ -65,6 +65,7 @@ const SK_KURZ = {
     ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
     '¶Mit „E″ einblenden“ siehst du den Graphen von E″',
     'Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.',
+    ' Mit „NEW einblenden“ siehst du ihn in der Animation.',
     ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung']
   ],
   'v-m6-zufallsvariable': [
@@ -254,8 +255,8 @@ const SK_FOTO = {
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
-  kruemmung: { neben: true, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
-  kurvendiskussion: { neben: true, k: [], ms: 600, t: 'Oben f, in der Mitte f′, unten f″.' },
+  kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
+  kurvendiskussion: { neben: true, k: ['NEW einblenden'], ms: 600, t: 'Oben f, in der Mitte f′, unten f″, mit dem NEW-Trick.' },
   parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
   bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },

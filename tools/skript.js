@@ -175,6 +175,7 @@ async function skBilder(b) {
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
     f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
@@ -279,7 +280,8 @@ function skSeiten(b, f) {
 /* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
-  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben', L = [];
+  /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });

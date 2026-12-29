@@ -5760,7 +5760,7 @@
   "id": "v-m6-kurvendiskussion",
   "m": 6,
   "v": 11,
-  "neu": "Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "neu": "Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Bildtabelle zu den Vorzeichen von f′ und f″, NEW-Trick als Rechenplan und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -5794,7 +5794,7 @@
    {
     "typ": "text",
     "titel": "Steigt oder fällt? Die Monotonie",
-    "text": "Das Modell der Grippewelle ist\n\n~ E(t) = −2t³ + 30t²\n\nmit 0 ≤ t ≤ 15 (t in Tagen).\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.\n\n[[Klick]]\n\nMan braucht also das Vorzeichen der Ableitung:\n\n~ E′(t) = −6t² + 60t = 6t · (10 − t)\n\nDas ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Zwischen 0 und 10 ist E′(t) > 0, danach ist E′(t) < 0.\n\n[[Klick]]\n\nE ist **streng monoton steigend** in [0; 10] und **streng monoton fallend** in [10; 15]. Die Grenze 10 gehört zu beiden Intervallen."
+    "text": "Das Modell der Grippewelle ist E(t) = −2t³ + 30t² mit 0 ≤ t ≤ 15 (t in Tagen).\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.\n\n[[Klick]]\n\nMan braucht also das Vorzeichen der Ableitung:\n\n~ E′(t) = −6t² + 60t = 6t · (10 − t)\n\nDas ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Zwischen 0 und 10 ist E′(t) > 0, danach ist E′(t) < 0.\n\n[[Klick]]\n\nE ist **streng monoton steigend** in [0; 10] und **streng monoton fallend** in [10; 15]. Die Grenze 10 gehört zu beiden Intervallen."
    },
    {
     "typ": "text",
@@ -5804,7 +5804,7 @@
    {
     "typ": "text",
     "titel": "Hoch- und Tiefpunkte berechnen",
-    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).\n\nBei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.",
+    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das sagt auch der **NEW-Trick** ([[Lernpfad: Graphisch ableiten]]): Extremstelle von E, Nullstelle von E′.\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).\n\nBei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -5827,7 +5827,7 @@
         "f": "1000",
         "von": 6.5,
         "bis": 13.5,
-        "farbe": "#c0392b",
+        "farbe": "#8e44ad",
         "strich": "7 5"
        }
       ],
@@ -5856,17 +5856,22 @@
    {
     "typ": "text",
     "titel": "Linkskurve oder Rechtskurve? Die Krümmung",
-    "text": "Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Animation kruemmung]]\n\n[[Klick]]\n\nBis Tag 5 lenkst du nach links, danach nach rechts. In einer Linkskurve wird die Steigung f′ immer größer, in einer Rechtskurve immer kleiner. Ob f′ zu- oder abnimmt, sagt die Ableitung von f′, also die **zweite Ableitung** f″:\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nFür t < 5 ist E″(t) > 0, für t > 5 ist E″(t) < 0. Also ist E **linksgekrümmt** in [0; 5] und **rechtsgekrümmt** in [5; 15].\n\nMit „E″ einblenden“ siehst du den Graphen von E″ in der Animation."
+    "text": "Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Animation kruemmung]]\n\n[[Klick]]\n\nBis Tag 5 lenkst du nach links, danach nach rechts. **Was macht dabei die Steigung E′(t) = −6t² + 60t?**\n\n| t | 2 | 4 | 5 | 6 | 8 |\n| E′(t) | [[+]] 96 | [[+]] 144 | [[+]] 150 | [[+]] 144 | [[+]] 96 |\n\n[[Klick]]\n\nIn der Linkskurve wird die Steigung immer größer, in der Rechtskurve immer kleiner. Ob E′ zu- oder abnimmt, sagt die Ableitung von E′, also die **zweite Ableitung** von E:\n\n~ E″(t) = −12t + 60\n\nFür t < 5 ist E″(t) > 0, die Steigung nimmt zu: E ist **linksgekrümmt** in [0; 5]. Für t > 5 ist E″(t) < 0, die Steigung nimmt ab: E ist **rechtsgekrümmt** in [5; 15].\n\nMit „E″ einblenden“ siehst du den Graphen von E″ in der Animation."
    },
    {
     "typ": "text",
-    "titel": "Allgemein: Krümmung und Extremstellen",
-    "text": "> **Krümmung:** Für alle x eines Intervalls gilt\n> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪\n> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩\n> Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.\n\n**Woran erkennst du mit f″, ob ein Hochpunkt oder ein Tiefpunkt vorliegt?**\n\n[[Bild kurvenauto]]\n\nDie Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Mit f′(x) = 3x² − 3 = 0 findet man die Extremstellen −1 und 1. Sie werden in f″(x) = 6x eingesetzt:\n\n[[Klick]]\n\n~ f″(−1) = 6 · (−1) = −6 < 0\n\nDer Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.\n\n~ f″(1) = 6 · 1 = 6 > 0\n\nDer Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.\n\n> **Hoch- oder Tiefpunkt?**\n> ~ f′⁠(x₀) = 0 und f″⁠(x₀) < 0    ⇒ Hochpunkt\n> ~ f′⁠(x₀) = 0 und f″⁠(x₀) > 0    ⇒ Tiefpunkt\n> Ist auch f″(x₀) = 0, so muss man den Vorzeichenwechsel von f′ prüfen."
+    "titel": "Allgemein: Krümmung",
+    "text": "> **Krümmung:** Für alle x eines Intervalls gilt\n> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪\n> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩\n> Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.\n\n**Was verraten die Vorzeichen von f′ und f″ zusammen?**\n\n| | f″ > 0 | f″ < 0 |\n| f′ > 0 | [[+]] steigt immer schneller [[Skizze kd-pp]] | [[+]] steigt immer langsamer [[Skizze kd-pn]] |\n| f′ < 0 | [[+]] fällt immer langsamer [[Skizze kd-np]] | [[+]] fällt immer schneller [[Skizze kd-nn]] |\n\n[[Klick]]\n\n**Zurück zur Zeitung vom Tag 6:**\n\n~ E′(6) = 144 > 0\n~ E″(6) = −12 · 6 + 60\n~ = −72 + 60 = −12 < 0\n\nDie Zahl der Erkrankten steigt noch (E′ > 0), aber immer langsamer (E″ < 0). Genau das heißt: „Die Welle ist gebrochen.“"
+   },
+   {
+    "typ": "text",
+    "titel": "Hochpunkt oder Tiefpunkt? f″ entscheidet",
+    "text": "**Woran erkennst du mit f″, ob ein Hochpunkt oder ein Tiefpunkt vorliegt?**\n\n[[Bild kurvenauto]]\n\nDie Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Aus f′(x) = 3x² − 3 = 0 folgt x = −1 oder x = 1. Diese Stellen setzt man in f″(x) = 6x ein:\n\n[[Klick]]\n\n~ f″(−1) = 6 · (−1) = −6 < 0\n\nDer Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.\n\n~ f″(1) = 6 · 1 = 6 > 0\n\nDer Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.\n\n> **Hoch- oder Tiefpunkt an der Stelle x**\n> ~ f′⁠(x) = 0 und f″⁠(x) < 0    ⇒ Hochpunkt\n> ~ f′⁠(x) = 0 und f″⁠(x) > 0    ⇒ Tiefpunkt\n> Ist auch f″(x) = 0, so muss man den Vorzeichenwechsel von f′ prüfen."
    },
    {
     "typ": "text",
     "titel": "Wendepunkte",
-    "text": "**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. An dieser Stelle wechselt E″ das Vorzeichen:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nDer **Wendepunkt** und die Steigung dort sind also:\n\n~ E(5) = −2 · 5³ + 30 · 5² = −250 + 750 = 500\n~ E′(5) = −6 · 5² + 60 · 5 = −150 + 300 = 150\n\nAm Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt.\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n**Sonderfall Sattelpunkt**\n\n[[Grafik 2]]\n\nEin **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente. Dort ist f′(x) = 0 und f″(x) = 0, aber es liegt kein Extremum vor.",
+    "text": "**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. Dort wechselt E″ das Vorzeichen, also ist E″(t) = 0 (NEW-Trick: Wendestelle von E, Nullstelle von E″):\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nDer **Wendepunkt** und die Steigung dort sind also:\n\n~ E(5) = −2 · 5³ + 30 · 5²\n~ = −250 + 750 = 500\n~ E′(5) = −6 · 5² + 60 · 5\n~ = −150 + 300 = 150\n\nAm Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt.\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n**Sonderfall Sattelpunkt**\n\n[[Bild sattel]]\n\nBei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:\n\n~ f′(0) = 3 · 0² = 0\n~ f″(0) = 6 · 0 = 0\n\nDie Tangente ist dort waagrecht, aber f steigt davor und danach. Es gibt also keinen Hoch- oder Tiefpunkt.\n\nEin **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -5903,42 +5908,6 @@
       ],
       "neben": true,
       "unter": "Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150."
-     },
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": -2,
-      "xmax": 2,
-      "xstep": 0.5,
-      "ymin": -6,
-      "ymax": 6,
-      "ystep": 2,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^3",
-        "von": -1.82,
-        "bis": 1.82
-       },
-       {
-        "name": "Tangente",
-        "f": "0",
-        "von": -1.3,
-        "bis": 1.3,
-        "farbe": "#8e44ad",
-        "strich": "7 5"
-       }
-      ],
-      "marken": [
-       {
-        "x": 0,
-        "y": 0,
-        "t": "S(0 | 0)",
-        "pos": "o"
-       }
-      ],
-      "neben": true,
-      "unter": "Sattelpunkt von f(x) = x³: Die Tangente ist waagrecht, aber f steigt davor und danach."
      }
     ]
    },
@@ -5954,12 +5923,12 @@
    {
     "typ": "text",
     "titel": "Mit Technologie",
-    "text": "Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 |\n| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) |\n| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |\n| Koordinaten | f(10), f(5) | f(10), f(5) |\n\nDie GeoGebra-Befehle Extremum(f) und Wendepunkt(f) zeigen die Punkte sofort an. Sie eignen sich gut zum Kontrollieren, ersetzen aber die Rechnung nicht."
+    "text": "Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 |\n| Nullstellen | Löse(f(t)=0, t) | solve(f(t)=0,t) |\n| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) |\n| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |\n| Koordinaten | f(10), f(5) | f(10), f(5) |\n\nDie Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle.\n\nDie GeoGebra-Befehle Extremum(f) und Wendepunkt(f) zeigen die Punkte sofort an. Sie eignen sich gut zum Kontrollieren, ersetzen aber die Rechnung nicht."
    },
    {
     "typ": "text",
     "titel": "Alles zusammen: die Kurvendiskussion",
-    "text": "Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.\n\n[[Animation kurvendiskussion]]\n\n**Wie hängen die drei Graphen zusammen?**\n\n[[Klick]]\n\n| f | f′ | f″ |\n| Extremstelle | Nullstelle | |\n| Wendestelle | Extremstelle | Nullstelle |\n\nDer Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen Hochpunkt und Tiefpunkt, wenn es beide gibt.\n\n**Kann eine Polynomfunktion 3. Grades auch keine Extremstellen haben?**\n\n[[Klick]]\n\nJa, wenn die Gleichung f′(x) = 0 keine Lösung hat. Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Eine Wendestelle hat sie immer.\n\n> **Kurvendiskussion in Schritten**\n> 1. f′ und f″ bestimmen.\n> 2. Extremstellen: f′(x) = 0 lösen, die Art mit f″ oder dem Vorzeichenwechsel von f′ prüfen.\n> 3. Wendestellen: f″(x) = 0 lösen, den Vorzeichenwechsel von f″ prüfen.\n> 4. Die y-Koordinaten mit f berechnen.\n> 5. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren."
+    "text": "Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.\n\n[[Animation kurvendiskussion]]\n\n**Wie hängen die drei Graphen zusammen?**\n\n[[Klick]]\n\nDas zeigt der **NEW-Trick**. Mit „NEW einblenden“ siehst du ihn in der Animation.\n\n| f | **N** | **E** | **W** | | |\n| f′ | | **N** | **E** | **W** | |\n| f″ | | | **N** | **E** | **W** |\n\nDaraus wird ein Rechenplan: Unter dem E von f steht das N von f′, also löst man f′(x) = 0. Unter dem W von f steht das N von f″, also löst man f″(x) = 0.\n\nDer Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen Hochpunkt und Tiefpunkt, wenn es beide gibt.\n\n**Kann eine Polynomfunktion 3. Grades auch keine Extremstellen haben?**\n\n[[Klick]]\n\nJa, wenn die Gleichung f′(x) = 0 keine Lösung hat. Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Eine Wendestelle hat sie immer.\n\n> **Kurvendiskussion in Schritten**\n> 1. f′ und f″ bestimmen.\n> 2. **N**ullstellen: f(x) = 0 lösen.\n> 3. **E**xtremstellen: f′(x) = 0 lösen, die Art mit f″ oder dem Vorzeichenwechsel von f′ prüfen.\n> 4. **W**endestellen: f″(x) = 0 lösen, den Vorzeichenwechsel von f″ prüfen.\n> 5. Die y-Koordinaten mit f berechnen.\n> 6. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren."
    },
    {
     "typ": "text",
@@ -5980,7 +5949,8 @@
         "name": "K",
         "f": "0.02*x^3-1.2*x^2+30*x+200",
         "von": 0,
-        "bis": 50
+        "bis": 50,
+        "at": 150
        }
       ],
       "sekante": {
@@ -6000,7 +5970,7 @@
        "weiter": "Bei {p} t Kies pro Tag kostet eine weitere Tonne ungefähr {m} € zusätzlich."
       },
       "neben": true,
-      "unter": "Blau: die Kosten K(x). Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve."
+      "unter": "Blau: die Kosten K(x). Violett: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve."
      },
      {
       "x": "x in t",
@@ -6051,7 +6021,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Der Kostenverlauf",
-    "text": "> **Kostenverlauf**\n> • **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, also ist K″(x) < 0.\n> • **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, also ist K″(x) > 0.\n> • **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K.\n\nSteigen die Kosten gleichmäßig, so sind die Grenzkosten konstant und K″(x) = 0. Der Kostenverlauf ist dann **linear**."
+    "text": "> **Kostenverlauf**\n> • **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, also ist K″(x) < 0.\n> • **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, also ist K″(x) > 0.\n> • **linear:** Die Kosten steigen gleichmäßig. Die Grenzkosten K′ sind konstant, also ist K″(x) = 0.\n> • **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K."
    },
    {
     "typ": "aufgaben",
@@ -6065,7 +6035,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Eigenschaft | Bedingung | Grippewelle |\n| streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |\n| streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |\n| Hochpunkt | f′ = 0, Wechsel von + nach − (oder f″ < 0) | Tag 10, 1000 Erkrankte |\n| Tiefpunkt | f′ = 0, Wechsel von − nach + (oder f″ > 0) | keiner im Inneren, E(0) = 0 am Rand |\n| linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |\n| rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |\n| Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |\n\n**Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten. Fixkosten K(0), variable Kosten K(x) − K(0), Stückkosten [[K(x) | x]], Grenzkosten K′(x), Gewinn = Erlös − Kosten.\n\n**Typische Fehler bei der Matura:**\n• Die y-Koordinate mit f′ statt mit f berechnen\n• Extremstelle und Wendestelle verwechseln\n• Jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!)\n• Links- und Rechtskrümmung vertauschen\n\n**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0."
+    "text": "| Eigenschaft | Bedingung |\n| streng monoton steigend | f′(x) > 0 |\n| streng monoton fallend | f′(x) < 0 |\n| linksgekrümmt ∪ | f″(x) > 0 |\n| rechtsgekrümmt ∩ | f″(x) < 0 |\n| Hochpunkt [[Skizze kd-h]] | f′ = 0 und f″ < 0 (oder f′ wechselt von + nach −) |\n| Tiefpunkt [[Skizze kd-t]] | f′ = 0 und f″ > 0 (oder f′ wechselt von − nach +) |\n| Wendepunkt [[Skizze kd-w]] | f″ = 0, und f″ wechselt das Vorzeichen |\n| Sattelpunkt [[Skizze kd-s]] | Wendepunkt mit f′ = 0 |\n\n**Rechenplan NEW:** Nullstellen mit f(x) = 0, Extremstellen mit f′(x) = 0, Wendestellen mit f″(x) = 0.\n\n**Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten. Fixkosten K(0), variable Kosten K(x) − K(0), Stückkosten [[K(x) | x]], Grenzkosten K′(x), Gewinn = Erlös − Kosten.\n\n**Typische Fehler bei der Matura:**\n• Die y-Koordinate mit f′ statt mit f berechnen\n• Extremstelle und Wendestelle verwechseln\n• Jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!)\n• Links- und Rechtskrümmung vertauschen\n\n**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0."
    },
    {
     "typ": "aufgaben",
