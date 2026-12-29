@@ -3492,7 +3492,7 @@
    {
     "typ": "text",
     "titel": "Lenas Sparbuch: Was bedeuten 10 000 und 1,05?",
-    "text": "Lenas Sparbuch ist K(t) = 10 000 · 1,05ᵗ. **Wie viel ist nach 0 Jahren darauf?**\n\n[[Klick]]\n\nK(0) = 10 000 · 1,05⁰ = 10 000. **Die Zahl 10 000** ist der Anfangswert: So viel hat Lena eingezahlt.\n\n**Was passiert mit dem Kapital in jedem weiteren Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-lena]]\n\n**Die Zahl 1,05** ist der Faktor pro Jahr: Ein Jahr später ist es 1,05-mal so viel, also um 5 % mehr.\n\nVier Jahre später wurde viermal mit 1,05 multipliziert, also mit 1,05⁴.\n\n**Und wie sieht man die beiden Zahlen im Graphen?**\n\n[[Klick]]\n\n[[Bild ex-k-lena]]\n\nDer Graph beginnt im Punkt (0 | 10 000).\n\nDie Pfeile aus der Tabelle sind hier Bögen. Rot: 1 nach rechts, die Höhe wird mit 1,05 multipliziert. Grün: 4 nach rechts, die Höhe wird mit 1,05⁴ multipliziert."
+    "text": "Lenas Sparbuch ist K(t) = 10 000 · 1,05ᵗ. **Wie viel ist nach 0 Jahren darauf?**\n\n[[Klick]]\n\nK(0) = 10 000 · 1,05⁰ = 10 000. **Die Zahl 10 000** ist der Anfangswert: So viel hat Lena eingezahlt.\n\n**Was passiert mit dem Kapital in jedem weiteren Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-lena]]\n\n**Die Zahl 1,05** ist der Faktor pro Jahr: Ein Jahr später ist es 1,05-mal so viel, also um 5 % mehr.\n\nVier Jahre später wurde viermal mit 1,05 multipliziert, also mit 1,05⁴.\n\n**Und wie sieht man die beiden Zahlen im Graphen?**\n\n[[Klick]]\n\n[[Bild ex-k-lena]]\n\nDer Graph beginnt im Punkt (0 | 10 000).\n\nDie Pfeile aus der Tabelle findest du auch hier. Rot: 1 nach rechts, die Höhe wird mit 1,05 multipliziert. Grün: 4 nach rechts, die Höhe wird mit 1,05⁴ multipliziert."
    },
    {
     "typ": "text",

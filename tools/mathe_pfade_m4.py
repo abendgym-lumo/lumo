@@ -1550,7 +1550,7 @@ Vier Jahre später wurde viermal mit 1,05 multipliziert, also mit 1,05⁴.
 
 Der Graph beginnt im Punkt (0 | 10 000).
 
-Die Pfeile aus der Tabelle sind hier Bögen. Rot: 1 nach rechts, die Höhe wird mit 1,05 multipliziert. Grün: 4 nach rechts, die Höhe wird mit 1,05⁴ multipliziert.""")
+Die Pfeile aus der Tabelle findest du auch hier. Rot: 1 nach rechts, die Höhe wird mit 1,05 multipliziert. Grün: 4 nach rechts, die Höhe wird mit 1,05⁴ multipliziert.""")
 
 T('Vor und zurück in der Tabelle', """**Wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**
 
