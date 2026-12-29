@@ -30182,18 +30182,21 @@ function r3BildSpat(){const K=r3SpatEcken(),{a,b,c}=R3_SP,az=14,el=39,P=r3Fit(Ob
   const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a','#c0392b',0,20);m(K.A,K.D,'b','#1e8449',15,14);m(K.A,K.E,'c','#2e86c1',-14,0);
   Object.entries(K).forEach(([n,p])=>{const q=P(p),cx=P([0.5,3.5,1.5]);const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;s+=r3Pkt(P,p,'#1b2631',3.2)+abT(q[0]+dx/l*15,q[1]+dy/l*15+5,n,{s:15})});
   return s}
-function r3BildMaibaum(){const S=[0,0,8],A=[4,8,0],az=38,el=18,pts=[[0,0,0],[9,0,0],[0,11,0],[0,0,10.4],A,[8,10,0]],P=r3Fit(pts,az,el,[30,34,410,292]);
-  let s=r3Poly(P,[[0,0,0],[8,0,0],[8,10,0],[0,10,0]],'#eaf4e4','#b7d3a8',1);
+function r3BildMaibaum(){const S=[0,0,8],A=[4,8,0],az=38,el=18,pts=[[0,0,0],[9,0,0],[0,11,0],[0,0,10.4],A,[8,10,0],[8,-4.6,0]],P=r3Fit(pts,az,el,[44,30,486,300]);
+  let s=r3Poly(P,[[0,0,0],[8.6,0,0],[8.6,-5,0],[0,-5,0]],'#eaf4e4','#b7d3a8',1)+r3Poly(P,[[0,0,0],[8,0,0],[8,10,0],[0,10,0]],'#eaf4e4','#b7d3a8',1);
   for(let k=2;k<8;k+=2)s+=r3L(P,[k,0,0],[k,10,0],'#d4e6c9',1);for(let k=2;k<10;k+=2)s+=r3L(P,[0,k,0],[8,k,0],'#d4e6c9',1);
-  s+=r3Achsen(P,[9,11.5,10.4]);
+  s+=r3Achsen(P,[9.6,11.5,10.4]);
+  {const O=[0,0,0],B=[8,-4,0],e=[4/Math.sqrt(80),8/Math.sqrt(80)],q=[8/Math.sqrt(80),-4/Math.sqrt(80)],R=2.1,pt=(r,w)=>P([r*(e[0]*Math.cos(w)+q[0]*Math.sin(w)),r*(e[1]*Math.cos(w)+q[1]*Math.sin(w)),0]);
+  s+=r3L(P,O,A,'#c0392b',2,'6 4')+r3L(P,O,B,'#c0392b',2,'6 4')+`<polyline points="${Array.from({length:13},(_,k)=>pt(R,k*Math.PI/24).map(f1).join(',')).join(' ')}" fill="none" stroke="#c0392b" stroke-width="1.6"/>`;
+  const d=pt(R*0.58,Math.PI/4);s+=`<circle cx="${f1(d[0])}" cy="${f1(d[1])}" r="1.9" fill="#c0392b"/>`+r3Pkt(P,B,'#c0392b',4.5)+r3Tx(P,B,'B = (8 | b | 0)',{dx:4,dy:-12,c:'#c0392b'})}
   const o=P([0,0,0]),t=P(S),w=Math.max(4,P.sc*0.22);
   s+=`<rect x="${f1(o[0]-w/2)}" y="${f1(t[1])}" width="${f1(w)}" height="${f1(o[1]-t[1])}" fill="#a0522d" stroke="#6e2c00" stroke-width="1"/>`;
   for(let k=1;k<8;k++){const p=P([0,0,k]);s+=svgL(o[0]-w/2,p[1]+4,o[0]+w/2,p[1]-4,'#f4f6f7',2)}
-  s+=`<ellipse cx="${f1(t[0])}" cy="${f1(P([0,0,7])[1])}" rx="${f1(w*2.6)}" ry="${f1(w*0.9)}" fill="none" stroke="#1e8449" stroke-width="3.2"/>`;
-  s+=r3L(P,S,A,'#7d3c98',2.4)+r3L(P,A,[A[0],0,0],'#95a5a6',1,'4 4')+r3L(P,A,[0,A[1],0],'#95a5a6',1,'4 4');
+  const mk=P([2,4,4]);s+=r3L(P,S,A,'#7d3c98',2.4)+r3L(P,A,[A[0],0,0],'#95a5a6',1,'4 4')+r3L(P,A,[0,A[1],0],'#95a5a6',1,'4 4');
+  s+=svgL(mk[0],mk[1],mk[0],mk[1]+7,'#6e2c00',1.4)+`<circle cx="${f1(mk[0])}" cy="${f1(mk[1]+17)}" r="10" fill="none" stroke="#1e8449" stroke-width="5"/>`+[0,1,2,3,4,5].map(k=>`<circle cx="${f1(mk[0]+10*Math.sin(k*Math.PI/3))}" cy="${f1(mk[1]+17-10*Math.cos(k*Math.PI/3))}" r="1.7" fill="#f7dc6f"/>`).join('')+r3Pkt(P,[2,4,4],'#1e8449',4.5)+r3Tx(P,[2,4,4],'M',{dx:12,dy:-4,a:'start',c:'#1e8449'});
   s+=r3Pkt(P,S,'#7d3c98',4.5)+r3Pkt(P,A,'#7d3c98',4.5)+r3Pkt(P,[0,0,0],'#1b2631',3.5);
-  s+=r3Tx(P,S,'S = (0 | 0 | 8)',{dx:14,dy:-6,a:'start',c:'#7d3c98'})+r3Tx(P,A,'A = (4 | 8 | 0)',{dx:10,dy:20,a:'start',c:'#7d3c98'})+r3Tx(P,[0,0,0],'O',{dx:-12,dy:16});
-  return s+svgT(430,22,'Angaben in Metern',{s:11,a:'end',c:'#555'})}
+  s+=r3Tx(P,S,'S = (0 | 0 | 8)',{dx:14,dy:-6,a:'start',c:'#7d3c98'})+r3Tx(P,A,'A = (4 | 8 | 0)',{dx:10,dy:20,a:'start',c:'#7d3c98'})+r3Tx(P,[0,0,0],'O',{dx:-14,dy:-5});
+  return s+svgT(510,22,'Angaben in Metern',{s:11,a:'end',c:'#555'})}
 function r3BildPyramide(){const A=[0,0,0],B=[12,0,0],C=[12,12,0],D=[0,12,0],S=[6,6,7],az=24,el=17,P=r3Fit([A,B,C,D,S,[14,0,0],[0,14,0],[0,0,9.5]],az,el,[30,36,410,290]);
   let s=r3Poly(P,[A,B,C,D],'#f2f3f4','#95a5a6',1)+r3Achsen(P,[14.5,14.5,9.5]);
   /* hintere Flächen hell, vordere durchsichtig blau */
@@ -33619,7 +33622,7 @@ const BILDER={
  spat:{w:440,h:286,alt:'Ein Spat (Parallelepiped) ABCDEFGH, alle Seitenflächen sind Parallelogramme. Unten liegt ABCD, darüber EFGH, E über A. Von der Ecke A gehen die Kanten a nach B (rot), b nach D (grün) und c nach E (blau) aus.',
   unter:'Spat ABCDEFGH mit den Kanten a, b und c an der Ecke A',
   svg(){return r3BildSpat()}},
- maibaum:{w:440,h:310,alt:'Ein Maibaum steht im Ursprung O und ist 8 m hoch, seine Spitze ist S = (0 | 0 | 8). Ein Seil führt von S schräg hinunter zur Verankerung A = (4 | 8 | 0) am Boden. Achsen x nach vorne, y nach rechts, z nach oben.',
+ maibaum:{w:520,h:330,alt:'Ein Maibaum steht im Ursprung O und ist 8 m hoch, seine Spitze ist S = (0 | 0 | 8). Ein Seil führt von S schräg hinunter zur Verankerung A = (4 | 8 | 0) am Boden. In der Mitte M des Seils hängt ein grüner Kranz. Am Boden sind die Strecken OA und OB zu einer zweiten Verankerung B = (8 | b | 0) rot gestrichelt, sie bilden bei O einen rechten Winkel. Achsen x nach vorne, y nach rechts, z nach oben.',
   unter:'Maibaum mit Spannseil von S zur Verankerung A',
   svg(){return r3BildMaibaum()}},
  glaspyramide:{w:440,h:310,alt:'Eine Glaspyramide mit quadratischer Grundfläche ABCD, 12 m mal 12 m, und der Spitze S genau über der Mitte, 7 m hoch. A liegt im Ursprung, B vorne auf der x-Achse, D rechts auf der y-Achse.',
