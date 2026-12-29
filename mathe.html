@@ -9412,13 +9412,13 @@ const BANK=[
 {id:'m6-ar-kx-cos-param',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1, FA 6.6',ti:'Cosinus mit Parameter',text:'Gegeben ist f(x) = cos(k · x) mit einer Konstanten k > 0. Wie lautet f′(x)?',opts:['f′(x) = −k · sin(k · x)','f′(x) = k · sin(k · x)','f′(x) = −sin(k · x)','f′(x) = −k · sin(x)','f′(x) = −k · cos(k · x)'],fb:['','Das Minus fehlt: (cos x)′ = −sin x.','Der Faktor k aus der Regel für f(k · x) fehlt.','Im Sinus bleibt k · x stehen: Die Ableitung wird an der Stelle k · x genommen.','Aus cos wird beim Ableiten −sin, nicht −cos.'],hint:'(cos x)′ = −sin x, dazu die Regel für f(k · x).',lsg:'(cos x)′ = −sin x\nRegel für f(k · x): f′(x) = k · (−sin(k · x))\n= −k · sin(k · x)'},
 {id:'m6-ar-kx-schwingung',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1, FA 6.6',ti:'Geschwindigkeit einer Schwingung',text:'Ein Körper an einer Feder schwingt auf und ab. Seine Auslenkung ist y(t) = r · sin(ω · t), dabei sind r und ω Konstanten. Welcher Term beschreibt seine Geschwindigkeit v(t) = y′(t)?',opts:['v(t) = r · ω · cos(ω · t)','v(t) = r · cos(ω · t)','v(t) = ω · cos(ω · t)','v(t) = −r · ω · cos(ω · t)','v(t) = r · ω · sin(ω · t)'],fb:['','Der Faktor ω aus der Regel für f(k · x) fehlt.','Der Faktor r bleibt beim Ableiten stehen (Faktorregel).','Ein Minus entsteht erst beim Ableiten von cos, nicht von sin.','Aus sin wird beim Ableiten cos.'],hint:'r bleibt stehen (Faktorregel), (sin x)′ = cos x, dazu die Regel für f(k · x) mit k = ω.',lsg:'Faktorregel: r bleibt stehen.\n(sin x)′ = cos x\nRegel für f(k · x): [sin(ω · t)]′ = ω · cos(ω · t)\nv(t) = r · ω · cos(ω · t)\nAm schnellsten ist der Körper in der Mitte: v = r · ω.'},
 /* --- Mit der Ableitung arbeiten (Johannes 24.12.2026: Umgang mit der Ableitungsfunktion, auch im Kontext; im Lernpfad nur grundlegendes Üben) --- */
-{id:'m6-aa-deuten-sonne',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3',ti:'Wachstum einer Sonnenblume',text:'Die Höhe einer Sonnenblume ist h(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen, 0 ≤ t ≤ 5). Es gilt h′(1) = 15. Welche Aussage beschreibt die Bedeutung von h′(1) = 15 richtig?',opts:['Eine Woche nach dem Keimen wächst die Sonnenblume momentan mit 15 cm pro Woche.','Eine Woche nach dem Keimen ist die Sonnenblume 15 cm hoch.','In der 2. Woche wächst die Sonnenblume genau 15 cm.','In der ersten Woche ist die Sonnenblume im Durchschnitt 15 cm pro Woche gewachsen.','Nach 15 Wochen wächst die Sonnenblume 1 cm pro Woche.'],fb:['','Die Höhe ist h(1) = 9 − 1 = 8 cm. h′(1) ist eine Wachstumsgeschwindigkeit, keine Höhe.','In der 2. Woche wächst sie h(2) − h(1) = 28 − 8 = 20 cm. h′(1) gilt nur für den Augenblick t = 1, danach wird sie schneller.','Das wäre die mittlere Änderungsrate [[h(1) − h(0) | 1 − 0]] = 8 cm pro Woche. h′(1) ist die momentane Änderungsrate.','Vertauscht: In h′(1) = 15 ist 1 der Zeitpunkt und 15 die Wachstumsgeschwindigkeit.'],hint:'h′(1) ist die momentane Änderungsrate der Höhe zum Zeitpunkt t = 1. Einheit: Einheit von h pro Einheit von t.',lsg:'h′(1) ist die momentane Änderungsrate der Höhe zum Zeitpunkt t = 1.\nEinheit: cm pro Woche\nAlso: Eine Woche nach dem Keimen wächst die Sonnenblume momentan mit 15 cm pro Woche.'},
+{id:'m6-aa-deuten-sonne',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3',ti:'Wachstum einer Sonnenblume',text:'Die Höhe einer Sonnenblume ist h(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen, 0 ≤ t ≤ 6). Es gilt h′(2) = 24. Welche Aussage beschreibt die Bedeutung von h′(2) = 24 richtig?',opts:['Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.','Zwei Wochen nach dem Keimen ist die Sonnenblume 24 cm hoch.','In der 3. Woche wächst die Sonnenblume genau 24 cm.','In den ersten 2 Wochen ist die Sonnenblume im Durchschnitt 24 cm pro Woche gewachsen.','Nach 24 Wochen wächst die Sonnenblume 2 cm pro Woche.'],fb:['','Die Höhe ist h(2) = 9 · 2² − 2³ = 28 cm. h′(2) ist eine Wachstumsgeschwindigkeit, keine Höhe.','In der 3. Woche wächst sie h(3) − h(2) = 54 − 28 = 26 cm. h′(2) gilt nur für den Augenblick t = 2, danach wird sie schneller.','Das wäre die mittlere Änderungsrate [[h(2) − h(0) | 2 − 0]] = 14 cm pro Woche. h′(2) ist die momentane Änderungsrate.','Vertauscht: In h′(2) = 24 ist 2 der Zeitpunkt und 24 die Wachstumsgeschwindigkeit.'],hint:'h′(2) ist die momentane Änderungsrate der Höhe zum Zeitpunkt t = 2. Einheit: Einheit von h pro Einheit von t.',lsg:'h′(2) ist die momentane Änderungsrate der Höhe zum Zeitpunkt t = 2.\nEinheit: cm pro Woche\nAlso: Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.'},
 {id:'m6-aa-kosten',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 2.1',ti:'Grenzkosten',text:'Ein Betrieb erzeugt x Stück pro Tag. Die Kosten in € sind K(x) = 0,01x² + 5x + 200. Berechne die Grenzkosten bei 100 Stück und vergleiche sie mit den tatsächlichen Mehrkosten für das 101. Stück. Hochzahlen tippst du mit ^, zum Beispiel x^2.',tab:[['K′(x) =','?T:x:0.02*x+5§0,02x + 5'],['Grenzkosten K′(100) =','?7','€ pro Stück'],['K(100) =','?800','€'],['K(101) =','?807,01','€'],['tatsächliche Mehrkosten K(101) − K(100) =','?7,01','€']],formel:true,fol:{4:'c3-c2'},fb:['(0,01x²)′ = 0,01 · 2x, (5x)′ = 5, die 200 fällt weg.','Setze 100 in K′(x) ein.','Setze 100 in K(x) ein: 0,01 · 100² + 5 · 100 + 200.','Setze 101 in K(x) ein: 0,01 · 101² + 5 · 101 + 200.','Neuer Wert minus alter Wert.'],fe:{0:[['0.01*x+5','(x²)′ = 2x, also (0,01x²)′ = 0,02x.'],['0.02*x+205','Die Fixkosten 200 fallen beim Ableiten weg.']],1:[['800','Das sind die Kosten K(100). Gesucht sind die Grenzkosten K′(100).'],['205','Die 200 fällt beim Ableiten weg: K′(100) = 0,02 · 100 + 5.']],3:[['807','0,01 · 101² = 0,01 · 10 201 = 102,01.']]},hint:'Grenzkosten = K′(x). Die tatsächlichen Mehrkosten sind K(101) − K(100).',lsg:'K′(x) = 0,01 · 2x + 5 = 0,02x + 5\nK′(100) = 0,02 · 100 + 5 = 7 € pro Stück (Grenzkosten)\nK(100) = 0,01 · 100² + 5 · 100 + 200 = 800 €\nK(101) = 0,01 · 101² + 5 · 101 + 200 = 807,01 €\nMehrkosten: 807,01 − 800 = 7,01 €\nDie Grenzkosten von 7 € sind eine sehr gute Näherung für die Kosten des nächsten Stücks.'},
 {id:'m6-aa-param-bakterien',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 2.1',ti:'Wachstum am Anfang',text:'Die Anzahl von Bakterien ist N(t) = N₀ · e[[^kt]] (t in Stunden, N₀ und k sind positive Konstanten). Wie groß ist die momentane Zunahme N′(0) zu Beginn?',opts:['N′(0) = k · N₀','N′(0) = N₀','N′(0) = k','N′(0) = N₀ · e[[^k]]','N′(0) = 0'],fb:['','N(0) = N₀ ist die Anzahl am Anfang. Beim Ableiten kommt der Faktor k dazu (Regel für f(k · x)).','Der Faktor N₀ bleibt beim Ableiten stehen (Faktorregel).','Das ist N(1), die Anzahl nach einer Stunde, ohne Ableitung.','e⁰ = 1, nicht 0: N′(0) = N₀ · k · 1.'],hint:'N′(t) = N₀ · k · e[[^kt]] (Faktorregel und Regel für f(k · x)). Dann t = 0 einsetzen, e⁰ = 1.',lsg:'N′(t) = N₀ · k · e[[^kt]]\nN′(0) = N₀ · k · e⁰ = k · N₀\nBedeutung: Zu Beginn nimmt die Anzahl momentan um k · N₀ Bakterien pro Stunde zu.\nZum Beispiel N₀ = 500 und k = 0,2: 100 Bakterien pro Stunde.'},
 {id:'m6-aa-steigung-minus2',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 2.1, AN 3.1',ti:'Stelle mit vorgegebener Steigung',text:'Gegeben ist f(x) = x² − 4x. An welcher Stelle hat der Graph von f die Steigung −2? Gib auch die y-Koordinate des Punkts an.',tab:[['f′(x) =','?T:x:2*x-4'],['Gleichung f′(x) = −2 gelöst: x =','?1'],['y-Koordinate des Punkts: f(x) =','?-3']],formel:true,fol:{2:'c1^2-4*c1'},fb:['(x²)′ = 2x und (−4x)′ = −4.','Löse 2x − 4 = −2.','Setze x in f(x) = x² − 4x ein, nicht in f′.'],fe:{0:[['2*x-4*x','(−4x)′ = −4: Aus x wird beim Ableiten 1.'],['2*x','(−4x)′ = −4, das fällt nicht weg.']],1:[['3','Bei x = 3 ist die Steigung f′(3) = +2. Löse 2x − 4 = −2: 2x = 2.'],['-1','2x − 4 = −2: auf beiden Seiten + 4, also 2x = 2.']],2:[['-2','−2 ist die Steigung. Gesucht ist der Funktionswert f(1) = 1² − 4 · 1.']]},hint:'Steigung −2 heißt f′(x) = −2. Den Punkt bekommst du danach mit f(x).',lsg:'f′(x) = 2x − 4\n2x − 4 = −2 | + 4\n2x = 2 | : 2\nx = 1\nf(1) = 1² − 4 · 1 = −3, also P(1 | −3)'},
 {id:'m6-aa-strasse',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 3.1',ti:'Steigung einer Straße',text:'Eine Straße führt einen Hang hinauf. Ihr Längsprofil ist h(x) = 0,001x² für 0 ≤ x ≤ 100 (x waagrecht, h Höhe, beides in m). Die Grafik ist überhöht gezeichnet. An welcher Stelle hat die Straße eine Steigung von 12 %? Dezimalzahlen mit Komma.',graph:{x:'x in m',y:'h in m',xmin:0,xmax:100,xstep:10,ymin:0,ymax:12,ystep:2,kurven:[{name:'h',f:'0.001*x^2'}]},tab:[['h′(x) =','?T:x:0.002*x§0,002x'],['12 % als Dezimalzahl =','?0,12'],['Stelle x =','?60','m'],['Höhe h(x) an dieser Stelle =','?3,6','m'],['Steigungswinkel φ ≈','?6,84','°']],formel:true,gen:[0,0,0,0,0.02],fol:{2:'c1/0.002',3:'0.001*c2^2'},fb:['(0,001x²)′ = 0,001 · 2x.','12 % = [[12 | 100]].','Löse h′(x) = 0,12.','Setze x in h(x) ein.','φ = tan⁻¹(0,12), Taschenrechner in Grad (DEG).'],fe:{1:[['12','12 % = [[12 | 100]] = 0,12.']],2:[['6000','Mit 12 statt 0,12 gerechnet: 12 % = 0,12.']],3:[['0.12','Das ist die Steigung. Die Höhe ist h(60) = 0,001 · 60².']],4:[['0.12','Der Winkel ist φ = tan⁻¹(0,12), nicht 0,12.']]},hint:'Steigung = h′(x). 12 % = 0,12. Löse h′(x) = 0,12.',lsg:'h′(x) = 0,002x\n12 % = 0,12\n0,002x = 0,12 | : 0,002\nx = 60 m\nh(60) = 0,001 · 60² = 3,6 m\ntan φ = 0,12, also φ ≈ 6,84°'},
 {id:'m6-aa-param-stelle',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1, AN 3.1',ti:'Stelle mit Steigung k',text:'Gegeben ist f(x) = a · x² mit einer Konstanten a > 0. An welcher Stelle hat der Graph von f die Steigung k?',opts:['x = [[k | 2a]]','x = [[k | a]]','x = 2a · k','x = √([[k | a]])','x = [[2a | k]]'],fb:['','(a · x²)′ = 2a · x, nicht a · x. Aus 2a · x = k folgt x = [[k | 2a]].','Nach x auflösen heißt durch 2a dividieren, nicht mit 2a multiplizieren.','Das ist eine Stelle mit f(x) = k, also mit dem Funktionswert k. Gesucht ist die Steigung: f′(x) = k.','Kehrwert verwechselt: Aus 2a · x = k folgt x = [[k | 2a]].'],hint:'f′(x) = 2a · x. Löse 2a · x = k nach x.',lsg:'f′(x) = 2a · x\n2a · x = k | : 2a\nx = [[k | 2a]]\nProbe mit a = 1 und k = −2: x = −1, und f′(−1) = 2 · (−1) = −2 ✓'},
-{id:'m6-aa-tangente-sonne1',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 3.1',ti:'Gleichmäßig weiterwachsen',text:'Die Sonnenblume mit h(t) = 9t² − t³ (h in cm, t in Wochen) ist nach 1 Woche 8 cm hoch. Stell dir vor, sie wächst ab t = 1 gleichmäßig mit ihrer momentanen Geschwindigkeit weiter. Stelle die Tangente y = k · t + d auf und schätze damit die Höhe nach 2 Wochen.',tab:[['k = h′(1) =','?15'],['d =','?-7'],['Tangente: y =','?T:t:15*t-7'],['geschätzte Höhe nach 2 Wochen =','?23','cm'],['Höhe laut Modell h(2) =','?28','cm']],formel:true,fol:{1:'8-c0',3:'2*c0+c1'},fb:['h′(t) = 18t − 3t², dann t = 1 einsetzen.','Setze P(1 | 8) in y = k · t + d ein: 8 = 15 · 1 + d.','y = k · t + d mit deinen Werten.','Setze t = 2 in die Tangente ein.','Setze t = 2 in h(t) ein.'],fe:{0:[['8','Das ist die Höhe h(1). Gesucht ist die Steigung h′(1).']],1:[['8','d ist nicht h(1). Setze P(1 | 8) ein: 8 = 15 · 1 + d.'],['7','8 = 15 + d, also d = 8 − 15 = −7.']],3:[['30','15 · 2 = 30, aber d = −7 nicht vergessen: 30 − 7.'],['28','Das ist das Modell h(2). Gesucht ist der Wert auf der Tangente.']],4:[['23','Das ist die Tangente. Im Modell: h(2) = 36 − 8.']]},hint:'k = h′(1). d bekommst du aus P(1 | 8): 8 = k · 1 + d.',lsg:'h′(t) = 18t − 3t²\nk = h′(1) = 18 · 1 − 3 · 1² = 15\nP(1 | 8): 8 = 15 · 1 + d | − 15\nd = −7\nTangente: y = 15t − 7\nSchätzung nach 2 Wochen: y = 15 · 2 − 7 = 23 cm\nModell: h(2) = 9 · 2² − 2³ = 36 − 8 = 28 cm\nDie Schätzung ist zu klein, weil die Sonnenblume nach t = 1 noch schneller wird.'},
+{id:'m6-aa-tangente-sonne1',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 3.1',ti:'Gleichmäßig weiterwachsen',text:'Die Sonnenblume mit h(t) = 9t² − t³ (h in cm, t in Wochen) ist nach 2 Wochen 28 cm hoch. Stell dir vor, sie wächst ab t = 2 gleichmäßig mit ihrer momentanen Geschwindigkeit weiter. Stelle die Tangente y = k · t + d auf und schätze damit die Höhe nach 3 Wochen.',tab:[['k = h′(2) =','?24'],['d =','?-20'],['Tangente: y =','?T:t:24*t-20'],['geschätzte Höhe nach 3 Wochen =','?52','cm'],['Höhe laut Modell h(3) =','?54','cm']],formel:true,fol:{1:'28-2*c0',3:'3*c0+c1'},fb:['h′(t) = 18t − 3t², dann t = 2 einsetzen.','Setze P(2 | 28) in y = k · t + d ein: 28 = 24 · 2 + d.','y = k · t + d mit deinen Werten.','Setze t = 3 in die Tangente ein.','Setze t = 3 in h(t) ein.'],fe:{0:[['28','Das ist die Höhe h(2). Gesucht ist die Steigung h′(2).']],1:[['28','d ist nicht h(2). Setze P(2 | 28) ein: 28 = 24 · 2 + d.'],['20','28 = 48 + d, also d = 28 − 48 = −20.']],3:[['72','24 · 3 = 72, aber d = −20 nicht vergessen: 72 − 20.'],['54','Das ist das Modell h(3). Gesucht ist der Wert auf der Tangente.']],4:[['52','Das ist die Tangente. Im Modell: h(3) = 9 · 3² − 3³.']]},hint:'k = h′(2). d bekommst du aus P(2 | 28): 28 = k · 2 + d.',lsg:'h′(t) = 18t − 3t²\nk = h′(2) = 18 · 2 − 3 · 2² = 36 − 12 = 24\nP(2 | 28): 28 = 24 · 2 + d | − 48\nd = −20\nTangente: y = 24t − 20\nSchätzung nach 3 Wochen: y = 24 · 3 − 20 = 52 cm\nModell: h(3) = 9 · 3² − 3³ = 81 − 27 = 54 cm\nDie Schätzung ist zu klein, weil die Sonnenblume nach t = 2 noch schneller wird.'},
 {id:'m6-aa-bakterien',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.3, AN 2.1',ti:'Lineare Näherung eines Wachstums',text:'In einer Nährlösung wachsen Bakterien nach N(t) = 500 · e[[^0,2t]] (t in Stunden). Was wäre, wenn sie ab t = 0 gleichmäßig mit ihrer momentanen Zunahme weiterwüchsen? Stelle die Tangente y = k · t + d an der Stelle 0 auf und vergleiche die lineare Schätzung für t = 1 mit dem Modell.',graph:{x:'t in h',y:'N',xmin:0,xmax:8,xstep:1,ymin:0,ymax:2500,ystep:500,kurven:[{name:'N',f:'500*exp(0.2*x)'}]},tab:[['Steigung k = N′(0) =','?100','Bakterien pro Stunde'],['d =','?500'],['lineare Schätzung für t = 1:','?600'],['Modell N(1), auf eine Nachkommastelle gerundet ≈','?610,7']],formel:true,gen:[0,0,0,0.06],fol:{2:'c0+c1'},fb:['N′(t) = 500 · 0,2 · e[[^0,2t]] = 100 · e[[^0,2t]], dann t = 0 einsetzen.','Die Tangente geht durch P(0 | N(0)) = P(0 | 500).','y = k · 1 + d','N(1) = 500 · e[[^0,2]]'],fe:{0:[['500','Das ist N(0), die Anzahl am Anfang. Gesucht ist die Zunahme N′(0) = 500 · 0,2 · e⁰.'],['0.2','Der Faktor 500 bleibt beim Ableiten stehen: 500 · 0,2 = 100.']],1:[['100','d ist der Wert der Tangente bei t = 0, also N(0) = 500.']],3:[['600','Das ist die Tangente. Im Modell: N(1) = 500 · e[[^0,2]].']]},hint:'Regel für f(k · x): (e[[^0,2t]])′ = 0,2 · e[[^0,2t]]. e⁰ = 1.',lsg:'N′(t) = 500 · 0,2 · e[[^0,2t]] = 100 · e[[^0,2t]]\nk = N′(0) = 100 · e⁰ = 100 Bakterien pro Stunde\nP(0 | 500), also d = 500: y = 100t + 500\nSchätzung für t = 1: 600 Bakterien\nModell: N(1) = 500 · e[[^0,2]] ≈ 610,7\nDie Schätzung ist etwas zu klein, weil die Bakterien immer schneller zunehmen.'},
 {id:'m6-aa-param-tangente',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1, AN 3.1',ti:'Tangente mit Parameter',text:'Gegeben ist f(x) = a · x² mit einer Konstanten a ≠ 0. Welche Gleichung hat die Tangente an den Graphen von f an der Stelle x = 1?',opts:['y = 2a · x − a','y = 2a · x + a','y = 2a · x','y = a · x','y = 3a · x − 2a'],fb:['','Die Steigung 2a stimmt, aber die Gerade geht nicht durch P(1 | a): 2a · 1 + a = 3a.','Die Steigung stimmt, aber d fehlt: Bei x = 1 ergibt sich 2a statt f(1) = a.','Die Gerade geht durch P(1 | a), hat aber die Steigung a. Die Steigung ist f′(1) = 2a.','Die Gerade geht durch P(1 | a), hat aber die Steigung 3a statt f′(1) = 2a.'],hint:'k = f′(1), der Punkt ist P(1 | f(1)) = P(1 | a). Dann d aus a = k · 1 + d.',lsg:'f′(x) = 2a · x, also k = f′(1) = 2a\nP(1 | a): a = 2a · 1 + d | − 2a\nd = −a\nTangente: y = 2a · x − a\nProbe mit a = 1: y = 2x − 1 berührt y = x² im Punkt (1 | 1).'},
 {id:'m6-aa-st-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.1, AN 3.3',ti:'Aussagen über eine Polynomfunktion',text:'Gegeben ist die Funktion f mit f(x) = x³ − 6x² + 9x. Welche zwei Aussagen sind richtig?',opts:['Der Graph von f hat an den Stellen x = 1 und x = 3 eine waagrechte Tangente.','Die Tangente an den Graphen von f an der Stelle x = 0 hat die Gleichung y = 9x.','f′(2) = 2','An der Stelle x = 4 hat der Graph von f die Steigung 4.','Der Graph von f hat an zwei verschiedenen Stellen die Steigung −3.'],fb:['','','f(2) = 8 − 24 + 18 = 2 ist der Funktionswert. Die Steigung ist f′(2) = 3 · 2² − 12 · 2 + 9 = −3.','f(4) = 64 − 96 + 36 = 4 ist der Funktionswert. Die Steigung ist f′(4) = 3 · 4² − 12 · 4 + 9 = 9.','f′(x) = −3 führt auf 3x² − 12x + 12 = 0, also (x − 2)² = 0: nur eine Stelle, x = 2.'],hint:'Zuerst f′(x) bestimmen. Funktionswert f(a) und Steigung f′(a) nicht verwechseln.',lsg:'f′(x) = 3x² − 12x + 9\nf′(x) = 0: x² − 4x + 3 = 0, also x = 1 oder x = 3 ✓\nf(0) = 0 und f′(0) = 9, Tangente y = 9x ✓\nf′(2) = 3 · 2² − 12 · 2 + 9 = −3 (f(2) = 2 ist der Funktionswert)\nf′(4) = 3 · 4² − 12 · 4 + 9 = 9 (f(4) = 4 ist der Funktionswert)\nf′(x) = −3: x² − 4x + 4 = 0, also nur x = 2'},
@@ -18055,21 +18055,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "[[Bild sonnenblume]]\n\nEine junge Sonnenblume wird jede Woche gemessen. In der 2. Woche wächst sie 20 cm, in der 3. Woche 26 cm.\n\n**Wie schnell wächst sie genau 2 Wochen nach dem Keimen?**\n\n[[Klick]]\n\nDas sagen die Messungen nicht genau, denn die Sonnenblume wird ständig schneller. Die Antwort liefert die Ableitung. In diesem Lernpfad beantwortest du damit drei Fragen:\n1. Wie schnell ändert sich etwas genau jetzt?\n2. Wann ändert es sich genau so schnell?\n3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge?"
+    "text": "[[Bild sonnenblume]]\n\nEine junge Sonnenblume wird jede Woche gemessen. In der 1. Woche wächst sie 8 cm, in der 2. Woche 20 cm.\n\n**Wie schnell wächst sie genau 1 Woche nach dem Keimen?**\n\n[[Klick]]\n\nDas sagen die Messungen nicht genau, denn die Sonnenblume wird ständig schneller. Die Antwort liefert die Ableitung. In diesem Lernpfad beantwortest du damit drei Fragen:\n1. Wie schnell ändert sich etwas genau jetzt?\n2. Wann ändert es sich genau so schnell?\n3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge?"
    },
    {
     "typ": "text",
     "titel": "Wie schnell wächst sie genau jetzt?",
-    "text": "Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 2 Wochen?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(2) = 18 · 2 − 3 · 2²\n~ = 36 − 12 = 24 cm pro Woche\n\n**Was bedeutet h′(2) = 24 im Zusammenhang?**\n\n[[Klick]]\n\nZwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche. Das heißt: Würde sie ab jetzt genau so schnell weiterwachsen, kämen jede Woche 24 cm dazu.\n\n**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.\n\n> **f′(x) im Zusammenhang deuten**\n> • f′(x) ist die momentane Änderungsrate von f an der Stelle x.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(x) > 0: f nimmt an der Stelle x zu. f′(x) < 0: f nimmt ab.",
+    "text": "Für die ersten 6 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 6.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 1 Woche?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(1) = 18 · 1 − 3 · 1²\n~ = 18 − 3 = 15 cm pro Woche\n\n**Was bedeutet h′(1) = 15 im Zusammenhang?**\n\n[[Klick]]\n\nEine Woche nach dem Keimen wächst die Sonnenblume momentan mit 15 cm pro Woche. Das heißt: Würde sie ab jetzt genau so schnell weiterwachsen, kämen jede Woche 15 cm dazu.\n\n**Achtung:** Das heißt nicht, dass sie 15 cm hoch ist, denn h(1) = 9 · 1² − 1³ = 8 cm. Es heißt auch nicht, dass sie in der 2. Woche genau 15 cm wächst, denn sie wird ja schneller.\n\n> **f′(x) im Zusammenhang deuten**\n> • f′(x) ist die momentane Änderungsrate von f an der Stelle x.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(x) > 0: f nimmt an der Stelle x zu. f′(x) < 0: f nimmt ab.",
     "graphs": [
      {
       "x": "t in Wochen",
       "y": "h in cm",
       "xmin": 0,
-      "xmax": 4,
+      "xmax": 3,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 80,
+      "ymax": 60,
       "ystep": 10,
       "kurven": [
        {
@@ -18079,9 +18079,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       ],
       "sekante": {
        "modus": "tangente",
-       "b": 2,
+       "b": 1,
        "von": 0,
-       "bis": 3,
+       "bis": 2,
        "schritt": 0.1,
        "var": "t",
        "fn": "h",
@@ -18119,7 +18119,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Stellen mit vorgegebener Steigung",
-    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 24 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 24.**\n\n[[Klick]]\n\nSetze h′(t) = 24:\n\n~ 18t − 3t² = 24 | − 24\n~ −3t² + 18t − 24 = 0 | : (−3)\n~ t² − 6t + 8 = 0\n~ t = 3 ± √(9 − 8)\n~ t = 3 ± 1\n\nEs gibt zwei Zeitpunkte: t₁ = 2 und t₂ = 4. Beide liegen im Bereich 0 ≤ t ≤ 5 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 24, t), am TI-Nspire solve(d(h(t),t)=24,t)."
+    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 15 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 15.**\n\n[[Klick]]\n\nSetze h′(t) = 15:\n\n~ 18t − 3t² = 15 | − 15\n~ −3t² + 18t − 15 = 0 | : (−3)\n~ t² − 6t + 5 = 0\n~ t = 3 ± √(9 − 5)\n~ t = 3 ± 2\n\nEs gibt zwei Zeitpunkte: t₁ = 1 und t₂ = 5. Beide liegen im Bereich 0 ≤ t ≤ 6 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht. Es kann ein Hochpunkt, ein Tiefpunkt oder ein Sattelpunkt sein, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 15, t), am TI-Nspire solve(d(h(t),t)=15,t)."
    },
    {
     "typ": "aufgaben",
@@ -18133,45 +18133,51 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Tangente: gleichmäßig weiter",
-    "text": "Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.\n\n**Wie hoch wäre sie nach 3 Wochen, wenn sie ab t = 2 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 9 · 3² − 3³ = 54 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(2) = 24, und der Punkt P liegt auf der Geraden:\n\n~ 28 = 24 · 2 + d | − 48\n~ d = −20\n\nDie Tangente hat also die Gleichung y = 24t − 20.",
+    "text": "Nach 1 Woche ist die Sonnenblume 8 cm hoch und wächst momentan mit 15 cm pro Woche.\n\n**Wie hoch wäre sie nach 2 Wochen, wenn sie ab t = 1 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 2. Woche 15 cm dazu, sie wäre 23 cm hoch. Ihr Graph verliefe ab P(1 | 8) entlang der **Tangente**. Laut Modell sind es h(2) = 9 · 2² − 2³ = 28 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(1) = 15, und der Punkt P liegt auf der Geraden:\n\n~ 8 = 15 · 1 + d | − 15\n~ d = −7\n\nDie Tangente hat also die Gleichung y = 15t − 7.",
     "graphs": [
      {
       "x": "t in Wochen",
       "y": "h in cm",
       "xmin": 0,
-      "xmax": 5,
+      "xmax": 3,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 120,
-      "ystep": 20,
+      "ymax": 60,
+      "ystep": 10,
       "kurven": [
        {
         "name": "h",
         "f": "9*x^2-x^3"
        },
        {
-        "f": "24*x-20",
-        "von": 0.83,
+        "f": "15*x-7",
+        "von": 0.4667,
         "farbe": "#7d3c98",
         "strich": ""
        }
       ],
       "marken": [
        {
-        "x": 2,
-        "y": 28,
-        "t": "P(2 | 28)",
+        "x": 1,
+        "y": 8,
+        "t": "P(1 | 8)",
         "pos": "ol"
        },
        {
-        "x": 3,
-        "y": 52,
-        "t": "(3 | 52)",
+        "x": 2,
+        "y": 23,
+        "t": "(2 | 23)",
         "pos": "ur"
        },
        {
-        "x": 3.75,
-        "y": 62,
+        "x": 2,
+        "y": 28,
+        "t": "(2 | 28)",
+        "pos": "ol"
+       },
+       {
+        "x": 2.35,
+        "y": 24,
         "t": "Tangente y",
         "pos": "r",
         "punkt": false,
@@ -18179,19 +18185,19 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        }
       ],
       "neben": true,
-      "unter": "Blau: h(t) = 9t² − t³. Lila: die Tangente in P(2 | 28). So ginge es mit gleichbleibend 24 cm pro Woche weiter."
+      "unter": "Blau: h(t) = 9t² − t³. Lila: die Tangente in P(1 | 8). So ginge es mit gleichbleibend 15 cm pro Woche weiter."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Allgemein: Die Tangente",
-    "text": "Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.\n> Beides zusammen in einer Formel:\n> ~ y = f(a) + f′⁠(a) · (x − a)\n\n**Woher kommt die Formel?**\n\n[[Klick]]\n\nVon P aus geht es um x − a nach rechts. Bei der Steigung f′(a) kommt dabei f′(a) · (x − a) zum Funktionswert f(a) dazu.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(2, h), am TI-Nspire tangentLine(h(t),t,2)."
+    "text": "Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.\n> Beides zusammen in einer Formel:\n> ~ y = f(a) + f′⁠(a) · (x − a)\n\n**Woher kommt die Formel?**\n\n[[Klick]]\n\nVon P aus geht es um x − a nach rechts. Bei der Steigung f′(a) kommt dabei f′(a) · (x − a) zum Funktionswert f(a) dazu.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(1, h), am TI-Nspire tangentLine(h(t),t,1)."
    },
    {
     "typ": "text",
     "titel": "Wie gut ist die lineare Näherung?",
-    "text": "Mit der Tangente kann man Funktionswerte in der Nähe von P schätzen. **Wovon hängt es ab, wie gut die Schätzung ist?**\n\n[[Klick]]\n\n[[Animation linearisierung]]\n\nVergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lupe ein.\n\n[[Klick]]\n\n| Schritt ab t = 2 | Δt = 0,5 | Δt = 1 | Δt = 2 |\n| Tangente in cm | [[+]] 40 | [[+]] 52 | [[+]] 76 |\n| Modell in cm | [[+]] 40,625 | [[+]] 54 | [[+]] 80 |\n| Unterschied in cm | [[+]] 0,625 | [[+]] 2 | [[+]] 4 |\n\n[[Klick]]\n\nJe kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Graph fast aus wie eine Gerade, nämlich wie die Tangente.\n\n> **Lineare Näherung** in der Nähe der Stelle a\n> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx\n> Die Änderung ist also ungefähr\n> ~ Δf ≈ f′⁠(a) · Δx"
+    "text": "Mit der Tangente kann man Funktionswerte in der Nähe von P schätzen. **Wovon hängt es ab, wie gut die Schätzung ist?**\n\n[[Klick]]\n\n[[Animation linearisierung]]\n\nVergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lupe ein.\n\n[[Klick]]\n\n| Schritt ab t = 1 | Δt = 0,5 | Δt = 1 | Δt = 2 |\n| Tangente in cm | [[+]] 15,5 | [[+]] 23 | [[+]] 38 |\n| Modell in cm | [[+]] 16,875 | [[+]] 28 | [[+]] 54 |\n| Unterschied in cm | [[+]] 1,375 | [[+]] 5 | [[+]] 16 |\n\n[[Klick]]\n\nJe kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Graph fast aus wie eine Gerade, nämlich wie die Tangente.\n\n> **Lineare Näherung** in der Nähe der Stelle a\n> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx\n> Die Änderung ist also ungefähr\n> ~ Δf ≈ f′⁠(a) · Δx"
    },
    {
     "typ": "aufgaben",
@@ -18204,7 +18210,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Frage | So geht es | Beispiel Sonnenblume |\n> | Wie schnell ändert sich f an der Stelle x? | f′(x) berechnen, Einheit: Einheit von f pro Einheit von x | h′(2) = 24 cm pro Woche |\n> | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 24 bei t = 2 und t = 4 |\n> | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |\n> | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 24t − 20 |\n> | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 24 · 0,5 = 12 cm |\n\n**Typische Fehler bei der Matura:**\n• Den Funktionswert f(x) mit der Ableitung f′(x) verwechseln (Höhe statt Geschwindigkeit)\n• Die momentane mit der mittleren Änderungsrate verwechseln\n• Beim Punkt in f′ statt in f einsetzen\n• Die Einheit vergessen\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Frage | So geht es | Beispiel Sonnenblume |\n> | Wie schnell ändert sich f an der Stelle x? | f′(x) berechnen, Einheit: Einheit von f pro Einheit von x | h′(1) = 15 cm pro Woche |\n> | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 15 bei t = 1 und t = 5 |\n> | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |\n> | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 15t − 7 |\n> | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 15 · 0,5 = 7,5 cm |\n\n**Typische Fehler bei der Matura:**\n• Den Funktionswert f(x) mit der Ableitung f′(x) verwechseln (Höhe statt Geschwindigkeit)\n• Die momentane mit der mittleren Änderungsrate verwechseln\n• Beim Punkt in f′ statt in f einsetzen\n• Die Einheit vergessen\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
    },
    {
     "typ": "aufgaben",
@@ -26766,8 +26772,8 @@ const abTicks=(a,b,s)=>{const o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=
 const abNice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),m=r/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 let AB_N=0;
 const ABF={
- sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,5,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:2,
-  satz:(x,m)=>x<1e-9?'Beim Keimen (t = 0) wächst die Sonnenblume noch nicht.':`Nach ${abZ(x,2)} ${Math.abs(x-1)<1e-9?'Woche':'Wochen'} wächst die Sonnenblume momentan mit${abGl(m)==' = '?'':' etwa'} ${abZ(m)} cm pro Woche.`,
+ sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,6,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:1,r:64,
+  satz:(x,m)=>x<1e-9?'Beim Keimen (t = 0) wächst die Sonnenblume noch nicht.':x>6-1e-9?'Nach 6 Wochen ist die Sonnenblume ausgewachsen.':`Nach ${abZ(x,2)} ${Math.abs(x-1)<1e-9?'Woche':'Wochen'} wächst die Sonnenblume momentan mit${abGl(m)==' = '?'':' etwa'} ${abZ(m)} cm pro Woche.`,
   k:[1,30,1,24],sol:k=>{const D=9-k/3;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[3];const r=Math.sqrt(D);return[3-r,3+r]},gl:k=>'h′(t) = '+abZ(k)+':  18t − 3t² = '+abZ(k)},
  quad:{knopf:'x² − 4x',f:x=>x*x-4*x,d:x=>2*x-4,fn:'f',v:'x',term:'f(x) = x² − 4x',dterm:'f′(x) = 2x − 4',x:[-1,5,1],y:[-5,6,1],dy:[-6,6,2],x0:1,
   k:[-6,6,0.5,-2],sol:k=>[(k+4)/2],gl:k=>'f′(x) = '+abZ(k)+':  2x − 4 = '+abZ(k)},
@@ -26807,7 +26813,7 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const bG=animBtn(d2,'Ganzen Graphen von f′ zeigen',()=>{ganz=!ganz;bG.setAttribute('aria-pressed',String(ganz));mal()});bG.setAttribute('aria-pressed','false');
   const d3=animCtl(box);abPresets(d3,[['Sonnenblume','sonne'],['x² − 4x','quad'],['x³ − 3x','kub'],['sin(x)','sin']],'sonne',k=>{halt();F=ABF[k];S.i.min=F.x[0];S.i.max=F.x[1];S.set(F.x0)});
-  function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
+  function mal(){const W=560,L=58,R=F.r||24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
     const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id:id+'o',ey:F.ey||'f(x)',ex:F.ex||'x'}),
       o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||'f′(x)',ex:F.ex||'x'});
     let s=o1.s+o2.s;const X=o1.X,Y1=o1.Y,Y2=o2.Y;
@@ -26820,13 +26826,13 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
     /* Steigungsdreieck nach rechts mit Δx = 1 (Johannes 23.12.), am rechten Rand weggelassen */
     const dre=x0+1<=F.x[1]+1e-9;
     if(dre){const A=[X(x0),Y1(y)],Bq=[X(x0+1),Y1(y)],C=[X(x0+1),Y1(y+m)];s+=`<g clip-path="url(#${id}o)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
-      s+=abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δ'+v+' = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,Math.max(T1+14,Math.min(B1-6,(Bq[1]+C[1])/2+5)),'Δy = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+      const eng=m>=0&&A[1]+18>B1-6;s+=eng?abT(Bq[0]+6,A[1]+7,'Δ'+v+' = 1',{a:'start',c:'#1e8449',s:13}):abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δ'+v+' = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,eng?Math.min(A[1]-8,(Bq[1]+C[1])/2+3):Math.max(T1+14,Math.min(B1-6,(Bq[1]+C[1])/2+5)),'Δy = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
     /* Verbindung P – Q, grüne Höhe = Steigung */
     const py=Math.max(T1,Math.min(B1,Y1(y))),qy=Math.max(T2,Math.min(B2,Y2(m))),ax2=Y2(Math.min(Math.max(0,F.dy[0]),F.dy[1]));
     s+=`<line x1="${f1(X(x0))}" y1="${f1(py)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
     s+=`<line x1="${f1(X(x0))}" y1="${f1(ax2)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#1e8449" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
     if(Y1(y)>=T1-1&&Y1(y)<=B1+1){s+=abPkt(X(x0),Y1(y),'#8e24aa');s+=abT(X(x0)+(m>0?-10:10),Y1(y)-12,'P',{a:m>0?'end':'start',c:'#8e24aa',s:15})}
-    s+=abPkt(X(x0),qy,'#c0392b');s+=abT(X(x0)+(x0>(F.x[0]+F.x[1])/2?-12:12),qy-10,'Q('+abZ(x0,2)+' | '+abZ(m)+')',{a:x0>(F.x[0]+F.x[1])/2?'end':'start',c:'#c0392b',s:14});
+    s+=abPkt(X(x0),qy,'#c0392b');const qt='Q('+abZ(x0,2)+' | '+abZ(m)+')',qw=12+7*qt.length,ql=F.d(x0+0.01)>=m?X(x0)-qw>=L:X(x0)+qw>W;s+=abT(X(x0)+(ql?-12:12),qy-10,qt,{a:ql?'end':'start',c:'#c0392b',s:14});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Oben der Graph von ${esc(F.term)} mit der Tangente an der Stelle ${v} = ${abZ(x0,2)}, Steigung ${abZ(m)}. Unten der Graph der Ableitung ${esc(F.dterm)} mit dem Punkt Q(${abZ(x0,2)} | ${abZ(m)}).">${s}</svg>`;
     pf.textContent=fn+'′('+abZ(x0,2)+')'+abGl(m)+abZ(m)+'   (Steigung der Tangente in P)';
     ps.textContent=F.term+'   →   '+F.dterm;
@@ -26853,7 +26859,7 @@ ANIM.steigungsuche={unter:'Unten der Graph von f′ und die grüne Gerade y = k.
     const alle=F.sol(k),drin=alle.filter(x=>x>=F.x[0]-1e-9&&x<=F.x[1]+1e-9),raus=alle.filter(x=>!(x>=F.x[0]-1e-9&&x<=F.x[1]+1e-9));
     drin.forEach((x,n)=>{const y=F.f(x);s+=abGerade(F,x,y,k,X,Y1,id+'o','#7d3c98',3)});
     drin.forEach((x,n)=>{const y=F.f(x),py=Y1(y),qy=Y2(k);s+=`<line x1="${f1(X(x))}" y1="${f1(Math.max(T1,Math.min(B1,py)))}" x2="${f1(X(x))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
-      if(py>=T1-1&&py<=B1+1){const li=X(x)<L+90;s+=abPkt(X(x),py,'#8e24aa');s+=abT(X(x)+(li?12:-12),py-12,'P'+(drin.length>1?(n?'₂':'₁'):'')+'('+abZ(x)+' | '+abZ(y)+')',{a:li?'start':'end',c:'#8e24aa',s:14})}
+      if(py>=T1-1&&py<=B1+1){const pt='P'+(drin.length>1?(n?'₂':'₁'):'')+'('+abZ(x)+' | '+abZ(y)+')',li=X(x)-12-6.6*pt.length<L+4;s+=abPkt(X(x),py,'#8e24aa');s+=abT(li?L+5:X(x)-12,py-(li?16:12),pt,{a:li?'start':'end',c:'#8e24aa',s:14})}
       s+=abPkt(X(x),qy,'#1e8449',6)});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)} und Graph der Ableitung mit der Geraden y = ${abZ(k,1)}. ${drin.length?'Steigung '+abZ(k,1)+' an der Stelle '+drin.map(x=>v+' = '+abZ(x)).join(' und '):'Keine Stelle mit dieser Steigung im Bild'}.">${s}</svg>`;
     pf.textContent=F.gl(k);
@@ -26864,14 +26870,14 @@ ANIM.steigungsuche={unter:'Unten der Graph von f′ und die grüne Gerade y = k.
       if(F===ABF.sonne)t=drin.length?('Nach '+drin.map(x=>abZ(x)).join(' und nach ')+' Wochen wächst die Sonnenblume momentan mit '+abZ(k,1)+' cm pro Woche.'):'';
       else t=Math.abs(k)<1e-9?'Waagrechte Tangente bei '+w.join(' und bei ')+'.':'Der Graph hat die Steigung '+abZ(k,1)+' bei '+w.join(' und bei ')+'.';
       if(drin.length===2)t+=' Die beiden Tangenten sind parallel.';
-      if(raus.length){c='eins';t+=' '+raus.map(x=>v+abGl(x)+abZ(x)).join(' und ')+(raus.length>1?' liegen':' liegt')+' außerhalb'+(F===ABF.sonne?' des Modells (0 ≤ t ≤ 5).':' des Bildes.')}
+      if(raus.length){c='eins';t+=' '+raus.map(x=>v+abGl(x)+abZ(x)).join(' und ')+(raus.length>1?' liegen':' liegt')+' außerhalb'+(F===ABF.sonne?' des Modells (0 ≤ t ≤ 6).':' des Bildes.')}
       if(alle.length===1&&F!==ABF.quad)t+=' Nur eine Lösung: Die Gerade y = '+abZ(k,1)+' berührt den Graphen von '+fn+'′ in seinem '+(F===ABF.sonne?'höchsten':'tiefsten')+' Punkt.'}
     pd.className='par-d '+c;pd.textContent=t.trim()}
   mal()}};
 
 const ABL={
- sonne:{knopf:'Sonnenblume ab t = 2',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,a:2,dmax:2,dst:1,x:[0,5,1],y:[0,120,20],ex:'t in Wochen',ey:'h in cm',e:'cm',
-  tg:'y = 24t − 20',was:'Höhe',fn:'h',grund:'Die Tangente schätzt zu wenig: Zwischen t = 2 und t = 4 wächst die Sonnenblume schneller als 24 cm pro Woche.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Woche':' Wochen')},
+ sonne:{knopf:'Sonnenblume ab t = 1',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,a:1,dmax:2,dst:1,x:[0,4,1],y:[0,80,10],ex:'t in Wochen',ey:'h in cm',e:'cm',
+  tg:'y = 15t − 7',was:'Höhe',fn:'h',grund:'Die Tangente schätzt zu wenig: Zwischen t = 1 und t = 3 wächst die Sonnenblume schneller als 15 cm pro Woche.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Woche':' Wochen')},
  bakt:{knopf:'Bakterien ab t = 0',f:t=>500*Math.exp(0.2*t),d:t=>100*Math.exp(0.2*t),a:0,dmax:5,dst:1,x:[0,8,1],y:[0,2500,500],ex:'t in Stunden',ey:'N (Anzahl)',e:'Bakterien',
   tg:'y = 100t + 500',was:'Anzahl',fn:'N',grund:'Die Tangente schätzt zu wenig, weil die Bakterien immer schneller zunehmen.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Stunde':' Stunden')}
 };
@@ -26883,7 +26889,7 @@ ANIM.linearisierung={unter:'Blau das Modell, lila die Tangente in P: So ginge es
   const S=animSlider(d,'Schritt Δt',0,F.dmax,0.1,dt,v=>'Δt = '+abZ(v,1),v=>{dt=v;mal()});
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Lupe:';d2.appendChild(bs);const ZB=[];
   [1,4,16].forEach(q=>{const b=animBtn(d2,'×'+q,()=>{z=q;ZB.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));mal()});b.setAttribute('aria-pressed',String(q===1));b.setAttribute('aria-label','Lupe, '+q+'-fach vergrößert');ZB.push(b)});
-  const d3=animCtl(box);abPresets(d3,[['Sonnenblume ab t = 2','sonne'],['Bakterien ab t = 0','bakt']],'sonne',key=>{F=ABL[key];S.i.max=F.dmax;S.set(F.dst)});
+  const d3=animCtl(box);abPresets(d3,[['Sonnenblume ab t = 1','sonne'],['Bakterien ab t = 0','bakt']],'sonne',key=>{F=ABL[key];S.i.max=F.dmax;S.set(F.dst)});
   function mal(){const W=560,L=66,R=24,T=40,B=330,H=380,a=F.a,ya=F.f(a),m=F.d(a);
     let xa=F.x[0],xb=F.x[1],y0=F.y[0],y1=F.y[1],xs=F.x[2],ys=F.y[2];
     if(z>1){const xr=(xb-xa)/z,yr=(y1-y0)/z;xa=a-xr/2;xb=a+xr/2;y0=ya-yr/2;y1=ya+yr/2;xs=abNice(xr/5);ys=abNice(yr/5)}
@@ -34596,22 +34602,23 @@ const BILDER={
     if(L.n[1]>0)nop.forEach(c=>{s+=noppe(c,L.n,o,'#a93226','#e57368')});
     s+=svgT(cx,170,L.t,{s:15,b:1,a:'middle'})});
    return s}},
- sonnenblume:{neben:true,alt:'Eine junge Sonnenblume, jede Woche gemessen: nach 1 Woche 8 cm, nach 2 Wochen 28 cm, nach 3 Wochen 54 cm, nach 4 Wochen 80 cm, nach 5 Wochen 100 cm. Dazwischen steht, wie viel sie in jeder Woche gewachsen ist: 20 cm, 26 cm, 26 cm und 20 cm.',
+ sonnenblume:{neben:true,alt:'Eine junge Sonnenblume, jede Woche gemessen: nach 1 Woche 8 cm, nach 2 Wochen 28 cm, nach 3 Wochen 54 cm, nach 4 Wochen 80 cm, nach 5 Wochen 100 cm, nach 6 Wochen 108 cm, da blüht sie. Dazwischen steht, wie viel sie in jeder Woche gewachsen ist: 20 cm, 26 cm, 26 cm, 20 cm und 8 cm.',
   unter:'Höhen nach dem Modell h(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen). Grün: so viel ist die Sonnenblume in dieser Woche gewachsen.',
-  svg(){const G=300,k=2,X=[150,230,310,390,470],Hc=[8,28,54,80,100];let zu='',s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
+  svg(){const G=300,k=2,X=[112,187,262,337,412,487],Hc=[8,28,54,80,100,108];let zu='',s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
    s+=`<rect x="20" y="${G}" width="530" height="34" fill="#8d6e63" opacity=".35"/><line x1="20" y1="${G}" x2="550" y2="${G}" stroke="#6d4c41" stroke-width="3"/>`;
    /* Maßstab links */
-   s+=`<line x1="62" y1="${G}" x2="62" y2="${G-120*k}" stroke="#444" stroke-width="2"/>`;for(let c=0;c<=120;c+=20){const y=G-c*k;s+=`<line x1="56" y1="${y}" x2="68" y2="${y}" stroke="#444" stroke-width="2"/>`+svgT(50,y+5,c,{s:13,a:'end'})}s+=svgT(36,G-120*k-12,'cm',{s:13});
+   s+=`<line x1="62" y1="${G}" x2="62" y2="${G-120*k}" stroke="#444" stroke-width="2"/>`;for(let c=0;c<=120;c+=20){const y=G-c*k;s+=`<line x1="56" y1="${y}" x2="68" y2="${y}" stroke="#444" stroke-width="2"/>`+svgT(50,y+5,c,{s:13,a:'end'})}s+=svgT(36,G-120*k-12,'cm',{s:13})+svgT(26,G+22,'Woche',{s:13,c:'#4e342e',b:1});
    const blatt=(x,y,w,r)=>`<path d="M${x} ${y} q${w*0.5} ${-w*0.55} ${w} ${-w*0.1} q${-w*0.45} ${w*0.5} ${-w} ${w*0.1}Z" fill="#43a047" stroke="#2e7d32" stroke-width="1.2" transform="rotate(${r} ${x} ${y})"/>`;
    X.forEach((x,i)=>{const h=Hc[i]*k,top=G-h,w=Math.min(34,10+i*6);
     s+=`<line x1="${x}" y1="${G}" x2="${x}" y2="${top}" stroke="#2e7d32" stroke-width="${2.5+i*0.8}" stroke-linecap="round"/>`;
     const nB=Math.max(1,Math.min(4,Math.round(h/45)));for(let j=0;j<nB;j++){const y=G-h*(0.3+0.6*j/Math.max(1,nB))-4,l=j%2===0;s+=blatt(x,y,w*(1-j*0.12),l?-25:205)}
     s+=blatt(x,top+3,Math.max(8,w*0.55),-60)+blatt(x,top+3,Math.max(8,w*0.55),240);
-    if(i>=3)s+=`<circle cx="${x}" cy="${top-4}" r="${4+i}" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>`;
-    s+=svgT(x,top-(i>=3?16+i:12),Hc[i]+' cm',{s:14,b:1,a:'middle',bg:'#fff'});
-    s+=svgT(x,G+22,(i+1)+(i?' Wochen':' Woche'),{s:13,a:'middle',c:'#4e342e',b:1});
+    if(i===5){for(let q=0;q<12;q++)s+=`<ellipse cx="${x}" cy="${top-20}" rx="4.2" ry="9" fill="#fbc02d" stroke="#f57f17" stroke-width=".8" transform="rotate(${q*30} ${x} ${top-6})"/>`;s+=`<circle cx="${x}" cy="${top-6}" r="9" fill="#6d4c41"/>`}
+    else if(i>=3)s+=`<circle cx="${x}" cy="${top-4}" r="${4+i}" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>`;
+    s+=svgT(x,top-(i===5?36:i>=3?16+i:12),Hc[i]+' cm',{s:14,b:1,a:'middle',bg:'#fff'});
+    s+=svgT(x,G+22,String(i+1),{s:14,a:'middle',c:'#4e342e',b:1});
     if(i){const y0=G-Hc[i-1]*k,xr=x+12;s+=`<line x1="${X[i-1]}" y1="${y0}" x2="${xr+4}" y2="${y0}" stroke="#888" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M${xr-4} ${y0} H${xr+4} M${xr} ${y0} V${top} M${xr-4} ${top} H${xr+4}" stroke="#1e8449" stroke-width="2.5" fill="none"/>`;
-     zu+=svgT(xr+6,(y0+top)/2+5,'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
+     zu+=svgT(xr+6+(i===5?5:0),(y0+top)/2+(i===5?13:5),'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
    return s+zu}},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
@@ -36013,7 +36020,7 @@ const SK_KURZ = {
   ],
   'v-m6-ableitung-anwenden': [
     ['Zieh den Regler langsam von links nach rechts oder drück „Abspielen“. Die grüne', 'Die grüne'],
-    [' **Stell den Regler auf k = 24.**', ' Im Bild ist k = 24.'],
+    [' **Stell den Regler auf k = 15.**', ' Im Bild ist k = 15.'],
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
@@ -36194,7 +36201,7 @@ const SK_FOTO = {
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
   histogramm: { neben: true, t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
-  ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [2], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
+  ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [5], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
@@ -36208,7 +36215,7 @@ const SK_FOTO = {
   'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
   'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
-  steigungsuche: { neben: true, sl: [24], t: 'Wo die Gerade y = 24 den Graphen von h′ schneidet, hat h die Steigung 24.' },
+  steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },

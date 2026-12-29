@@ -5314,21 +5314,21 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "[[Bild sonnenblume]]\n\nEine junge Sonnenblume wird jede Woche gemessen. In der 2. Woche wächst sie 20 cm, in der 3. Woche 26 cm.\n\n**Wie schnell wächst sie genau 2 Wochen nach dem Keimen?**\n\n[[Klick]]\n\nDas sagen die Messungen nicht genau, denn die Sonnenblume wird ständig schneller. Die Antwort liefert die Ableitung. In diesem Lernpfad beantwortest du damit drei Fragen:\n1. Wie schnell ändert sich etwas genau jetzt?\n2. Wann ändert es sich genau so schnell?\n3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge?"
+    "text": "[[Bild sonnenblume]]\n\nEine junge Sonnenblume wird jede Woche gemessen. In der 1. Woche wächst sie 8 cm, in der 2. Woche 20 cm.\n\n**Wie schnell wächst sie genau 1 Woche nach dem Keimen?**\n\n[[Klick]]\n\nDas sagen die Messungen nicht genau, denn die Sonnenblume wird ständig schneller. Die Antwort liefert die Ableitung. In diesem Lernpfad beantwortest du damit drei Fragen:\n1. Wie schnell ändert sich etwas genau jetzt?\n2. Wann ändert es sich genau so schnell?\n3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge?"
    },
    {
     "typ": "text",
     "titel": "Wie schnell wächst sie genau jetzt?",
-    "text": "Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 2 Wochen?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(2) = 18 · 2 − 3 · 2²\n~ = 36 − 12 = 24 cm pro Woche\n\n**Was bedeutet h′(2) = 24 im Zusammenhang?**\n\n[[Klick]]\n\nZwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche. Das heißt: Würde sie ab jetzt genau so schnell weiterwachsen, kämen jede Woche 24 cm dazu.\n\n**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.\n\n> **f′(x) im Zusammenhang deuten**\n> • f′(x) ist die momentane Änderungsrate von f an der Stelle x.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(x) > 0: f nimmt an der Stelle x zu. f′(x) < 0: f nimmt ab.",
+    "text": "Für die ersten 6 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 6.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 1 Woche?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(1) = 18 · 1 − 3 · 1²\n~ = 18 − 3 = 15 cm pro Woche\n\n**Was bedeutet h′(1) = 15 im Zusammenhang?**\n\n[[Klick]]\n\nEine Woche nach dem Keimen wächst die Sonnenblume momentan mit 15 cm pro Woche. Das heißt: Würde sie ab jetzt genau so schnell weiterwachsen, kämen jede Woche 15 cm dazu.\n\n**Achtung:** Das heißt nicht, dass sie 15 cm hoch ist, denn h(1) = 9 · 1² − 1³ = 8 cm. Es heißt auch nicht, dass sie in der 2. Woche genau 15 cm wächst, denn sie wird ja schneller.\n\n> **f′(x) im Zusammenhang deuten**\n> • f′(x) ist die momentane Änderungsrate von f an der Stelle x.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(x) > 0: f nimmt an der Stelle x zu. f′(x) < 0: f nimmt ab.",
     "graphs": [
      {
       "x": "t in Wochen",
       "y": "h in cm",
       "xmin": 0,
-      "xmax": 4,
+      "xmax": 3,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 80,
+      "ymax": 60,
       "ystep": 10,
       "kurven": [
        {
@@ -5338,9 +5338,9 @@
       ],
       "sekante": {
        "modus": "tangente",
-       "b": 2,
+       "b": 1,
        "von": 0,
-       "bis": 3,
+       "bis": 2,
        "schritt": 0.1,
        "var": "t",
        "fn": "h",
@@ -5378,7 +5378,7 @@
    {
     "typ": "text",
     "titel": "Stellen mit vorgegebener Steigung",
-    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 24 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 24.**\n\n[[Klick]]\n\nSetze h′(t) = 24:\n\n~ 18t − 3t² = 24 | − 24\n~ −3t² + 18t − 24 = 0 | : (−3)\n~ t² − 6t + 8 = 0\n~ t = 3 ± √(9 − 8)\n~ t = 3 ± 1\n\nEs gibt zwei Zeitpunkte: t₁ = 2 und t₂ = 4. Beide liegen im Bereich 0 ≤ t ≤ 5 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 24, t), am TI-Nspire solve(d(h(t),t)=24,t)."
+    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 15 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 15.**\n\n[[Klick]]\n\nSetze h′(t) = 15:\n\n~ 18t − 3t² = 15 | − 15\n~ −3t² + 18t − 15 = 0 | : (−3)\n~ t² − 6t + 5 = 0\n~ t = 3 ± √(9 − 5)\n~ t = 3 ± 2\n\nEs gibt zwei Zeitpunkte: t₁ = 1 und t₂ = 5. Beide liegen im Bereich 0 ≤ t ≤ 6 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht. Es kann ein Hochpunkt, ein Tiefpunkt oder ein Sattelpunkt sein, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 15, t), am TI-Nspire solve(d(h(t),t)=15,t)."
    },
    {
     "typ": "aufgaben",
@@ -5392,45 +5392,51 @@
    {
     "typ": "text",
     "titel": "Die Tangente: gleichmäßig weiter",
-    "text": "Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.\n\n**Wie hoch wäre sie nach 3 Wochen, wenn sie ab t = 2 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 9 · 3² − 3³ = 54 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(2) = 24, und der Punkt P liegt auf der Geraden:\n\n~ 28 = 24 · 2 + d | − 48\n~ d = −20\n\nDie Tangente hat also die Gleichung y = 24t − 20.",
+    "text": "Nach 1 Woche ist die Sonnenblume 8 cm hoch und wächst momentan mit 15 cm pro Woche.\n\n**Wie hoch wäre sie nach 2 Wochen, wenn sie ab t = 1 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 2. Woche 15 cm dazu, sie wäre 23 cm hoch. Ihr Graph verliefe ab P(1 | 8) entlang der **Tangente**. Laut Modell sind es h(2) = 9 · 2² − 2³ = 28 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(1) = 15, und der Punkt P liegt auf der Geraden:\n\n~ 8 = 15 · 1 + d | − 15\n~ d = −7\n\nDie Tangente hat also die Gleichung y = 15t − 7.",
     "graphs": [
      {
       "x": "t in Wochen",
       "y": "h in cm",
       "xmin": 0,
-      "xmax": 5,
+      "xmax": 3,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 120,
-      "ystep": 20,
+      "ymax": 60,
+      "ystep": 10,
       "kurven": [
        {
         "name": "h",
         "f": "9*x^2-x^3"
        },
        {
-        "f": "24*x-20",
-        "von": 0.83,
+        "f": "15*x-7",
+        "von": 0.4667,
         "farbe": "#7d3c98",
         "strich": ""
        }
       ],
       "marken": [
        {
-        "x": 2,
-        "y": 28,
-        "t": "P(2 | 28)",
+        "x": 1,
+        "y": 8,
+        "t": "P(1 | 8)",
         "pos": "ol"
        },
        {
-        "x": 3,
-        "y": 52,
-        "t": "(3 | 52)",
+        "x": 2,
+        "y": 23,
+        "t": "(2 | 23)",
         "pos": "ur"
        },
        {
-        "x": 3.75,
-        "y": 62,
+        "x": 2,
+        "y": 28,
+        "t": "(2 | 28)",
+        "pos": "ol"
+       },
+       {
+        "x": 2.35,
+        "y": 24,
         "t": "Tangente y",
         "pos": "r",
         "punkt": false,
@@ -5438,19 +5444,19 @@
        }
       ],
       "neben": true,
-      "unter": "Blau: h(t) = 9t² − t³. Lila: die Tangente in P(2 | 28). So ginge es mit gleichbleibend 24 cm pro Woche weiter."
+      "unter": "Blau: h(t) = 9t² − t³. Lila: die Tangente in P(1 | 8). So ginge es mit gleichbleibend 15 cm pro Woche weiter."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Allgemein: Die Tangente",
-    "text": "Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.\n> Beides zusammen in einer Formel:\n> ~ y = f(a) + f′⁠(a) · (x − a)\n\n**Woher kommt die Formel?**\n\n[[Klick]]\n\nVon P aus geht es um x − a nach rechts. Bei der Steigung f′(a) kommt dabei f′(a) · (x − a) zum Funktionswert f(a) dazu.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(2, h), am TI-Nspire tangentLine(h(t),t,2)."
+    "text": "Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.\n> Beides zusammen in einer Formel:\n> ~ y = f(a) + f′⁠(a) · (x − a)\n\n**Woher kommt die Formel?**\n\n[[Klick]]\n\nVon P aus geht es um x − a nach rechts. Bei der Steigung f′(a) kommt dabei f′(a) · (x − a) zum Funktionswert f(a) dazu.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(1, h), am TI-Nspire tangentLine(h(t),t,1)."
    },
    {
     "typ": "text",
     "titel": "Wie gut ist die lineare Näherung?",
-    "text": "Mit der Tangente kann man Funktionswerte in der Nähe von P schätzen. **Wovon hängt es ab, wie gut die Schätzung ist?**\n\n[[Klick]]\n\n[[Animation linearisierung]]\n\nVergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lupe ein.\n\n[[Klick]]\n\n| Schritt ab t = 2 | Δt = 0,5 | Δt = 1 | Δt = 2 |\n| Tangente in cm | [[+]] 40 | [[+]] 52 | [[+]] 76 |\n| Modell in cm | [[+]] 40,625 | [[+]] 54 | [[+]] 80 |\n| Unterschied in cm | [[+]] 0,625 | [[+]] 2 | [[+]] 4 |\n\n[[Klick]]\n\nJe kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Graph fast aus wie eine Gerade, nämlich wie die Tangente.\n\n> **Lineare Näherung** in der Nähe der Stelle a\n> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx\n> Die Änderung ist also ungefähr\n> ~ Δf ≈ f′⁠(a) · Δx"
+    "text": "Mit der Tangente kann man Funktionswerte in der Nähe von P schätzen. **Wovon hängt es ab, wie gut die Schätzung ist?**\n\n[[Klick]]\n\n[[Animation linearisierung]]\n\nVergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lupe ein.\n\n[[Klick]]\n\n| Schritt ab t = 1 | Δt = 0,5 | Δt = 1 | Δt = 2 |\n| Tangente in cm | [[+]] 15,5 | [[+]] 23 | [[+]] 38 |\n| Modell in cm | [[+]] 16,875 | [[+]] 28 | [[+]] 54 |\n| Unterschied in cm | [[+]] 1,375 | [[+]] 5 | [[+]] 16 |\n\n[[Klick]]\n\nJe kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Graph fast aus wie eine Gerade, nämlich wie die Tangente.\n\n> **Lineare Näherung** in der Nähe der Stelle a\n> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx\n> Die Änderung ist also ungefähr\n> ~ Δf ≈ f′⁠(a) · Δx"
    },
    {
     "typ": "aufgaben",
@@ -5463,7 +5469,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Frage | So geht es | Beispiel Sonnenblume |\n> | Wie schnell ändert sich f an der Stelle x? | f′(x) berechnen, Einheit: Einheit von f pro Einheit von x | h′(2) = 24 cm pro Woche |\n> | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 24 bei t = 2 und t = 4 |\n> | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |\n> | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 24t − 20 |\n> | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 24 · 0,5 = 12 cm |\n\n**Typische Fehler bei der Matura:**\n• Den Funktionswert f(x) mit der Ableitung f′(x) verwechseln (Höhe statt Geschwindigkeit)\n• Die momentane mit der mittleren Änderungsrate verwechseln\n• Beim Punkt in f′ statt in f einsetzen\n• Die Einheit vergessen\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Frage | So geht es | Beispiel Sonnenblume |\n> | Wie schnell ändert sich f an der Stelle x? | f′(x) berechnen, Einheit: Einheit von f pro Einheit von x | h′(1) = 15 cm pro Woche |\n> | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 15 bei t = 1 und t = 5 |\n> | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |\n> | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 15t − 7 |\n> | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 15 · 0,5 = 7,5 cm |\n\n**Typische Fehler bei der Matura:**\n• Den Funktionswert f(x) mit der Ableitung f′(x) verwechseln (Höhe statt Geschwindigkeit)\n• Die momentane mit der mittleren Änderungsrate verwechseln\n• Beim Punkt in f′ statt in f einsetzen\n• Die Einheit vergessen\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
    },
    {
     "typ": "aufgaben",

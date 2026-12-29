@@ -4519,8 +4519,8 @@ const abTicks=(a,b,s)=>{const o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=
 const abNice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),m=r/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 let AB_N=0;
 const ABF={
- sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,5,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:2,
-  satz:(x,m)=>x<1e-9?'Beim Keimen (t = 0) wächst die Sonnenblume noch nicht.':`Nach ${abZ(x,2)} ${Math.abs(x-1)<1e-9?'Woche':'Wochen'} wächst die Sonnenblume momentan mit${abGl(m)==' = '?'':' etwa'} ${abZ(m)} cm pro Woche.`,
+ sonne:{knopf:'Sonnenblume',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,fn:'h',v:'t',term:'h(t) = 9t² − t³',dterm:'h′(t) = 18t − 3t²',x:[0,6,1],y:[0,120,20],dy:[0,30,5],ex:'t in Wochen',ey:'h in cm',edy:'h′ in cm pro Woche',x0:1,r:64,
+  satz:(x,m)=>x<1e-9?'Beim Keimen (t = 0) wächst die Sonnenblume noch nicht.':x>6-1e-9?'Nach 6 Wochen ist die Sonnenblume ausgewachsen.':`Nach ${abZ(x,2)} ${Math.abs(x-1)<1e-9?'Woche':'Wochen'} wächst die Sonnenblume momentan mit${abGl(m)==' = '?'':' etwa'} ${abZ(m)} cm pro Woche.`,
   k:[1,30,1,24],sol:k=>{const D=9-k/3;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[3];const r=Math.sqrt(D);return[3-r,3+r]},gl:k=>'h′(t) = '+abZ(k)+':  18t − 3t² = '+abZ(k)},
  quad:{knopf:'x² − 4x',f:x=>x*x-4*x,d:x=>2*x-4,fn:'f',v:'x',term:'f(x) = x² − 4x',dterm:'f′(x) = 2x − 4',x:[-1,5,1],y:[-5,6,1],dy:[-6,6,2],x0:1,
   k:[-6,6,0.5,-2],sol:k=>[(k+4)/2],gl:k=>'f′(x) = '+abZ(k)+':  2x − 4 = '+abZ(k)},
@@ -4560,7 +4560,7 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const bG=animBtn(d2,'Ganzen Graphen von f′ zeigen',()=>{ganz=!ganz;bG.setAttribute('aria-pressed',String(ganz));mal()});bG.setAttribute('aria-pressed','false');
   const d3=animCtl(box);abPresets(d3,[['Sonnenblume','sonne'],['x² − 4x','quad'],['x³ − 3x','kub'],['sin(x)','sin']],'sonne',k=>{halt();F=ABF[k];S.i.min=F.x[0];S.i.max=F.x[1];S.set(F.x0)});
-  function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
+  function mal(){const W=560,L=58,R=F.r||24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.d(x0),y=F.f(x0),fn=F.fn,v=F.v;
     const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id:id+'o',ey:F.ey||'f(x)',ex:F.ex||'x'}),
       o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||'f′(x)',ex:F.ex||'x'});
     let s=o1.s+o2.s;const X=o1.X,Y1=o1.Y,Y2=o2.Y;
@@ -4573,13 +4573,13 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
     /* Steigungsdreieck nach rechts mit Δx = 1 (Johannes 23.12.), am rechten Rand weggelassen */
     const dre=x0+1<=F.x[1]+1e-9;
     if(dre){const A=[X(x0),Y1(y)],Bq=[X(x0+1),Y1(y)],C=[X(x0+1),Y1(y+m)];s+=`<g clip-path="url(#${id}o)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
-      s+=abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δ'+v+' = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,Math.max(T1+14,Math.min(B1-6,(Bq[1]+C[1])/2+5)),'Δy = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+      const eng=m>=0&&A[1]+18>B1-6;s+=eng?abT(Bq[0]+6,A[1]+7,'Δ'+v+' = 1',{a:'start',c:'#1e8449',s:13}):abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δ'+v+' = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,eng?Math.min(A[1]-8,(Bq[1]+C[1])/2+3):Math.max(T1+14,Math.min(B1-6,(Bq[1]+C[1])/2+5)),'Δy = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
     /* Verbindung P – Q, grüne Höhe = Steigung */
     const py=Math.max(T1,Math.min(B1,Y1(y))),qy=Math.max(T2,Math.min(B2,Y2(m))),ax2=Y2(Math.min(Math.max(0,F.dy[0]),F.dy[1]));
     s+=`<line x1="${f1(X(x0))}" y1="${f1(py)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
     s+=`<line x1="${f1(X(x0))}" y1="${f1(ax2)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#1e8449" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
     if(Y1(y)>=T1-1&&Y1(y)<=B1+1){s+=abPkt(X(x0),Y1(y),'#8e24aa');s+=abT(X(x0)+(m>0?-10:10),Y1(y)-12,'P',{a:m>0?'end':'start',c:'#8e24aa',s:15})}
-    s+=abPkt(X(x0),qy,'#c0392b');s+=abT(X(x0)+(x0>(F.x[0]+F.x[1])/2?-12:12),qy-10,'Q('+abZ(x0,2)+' | '+abZ(m)+')',{a:x0>(F.x[0]+F.x[1])/2?'end':'start',c:'#c0392b',s:14});
+    s+=abPkt(X(x0),qy,'#c0392b');const qt='Q('+abZ(x0,2)+' | '+abZ(m)+')',qw=12+7*qt.length,ql=F.d(x0+0.01)>=m?X(x0)-qw>=L:X(x0)+qw>W;s+=abT(X(x0)+(ql?-12:12),qy-10,qt,{a:ql?'end':'start',c:'#c0392b',s:14});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Oben der Graph von ${esc(F.term)} mit der Tangente an der Stelle ${v} = ${abZ(x0,2)}, Steigung ${abZ(m)}. Unten der Graph der Ableitung ${esc(F.dterm)} mit dem Punkt Q(${abZ(x0,2)} | ${abZ(m)}).">${s}</svg>`;
     pf.textContent=fn+'′('+abZ(x0,2)+')'+abGl(m)+abZ(m)+'   (Steigung der Tangente in P)';
     ps.textContent=F.term+'   →   '+F.dterm;
@@ -4606,7 +4606,7 @@ ANIM.steigungsuche={unter:'Unten der Graph von f′ und die grüne Gerade y = k.
     const alle=F.sol(k),drin=alle.filter(x=>x>=F.x[0]-1e-9&&x<=F.x[1]+1e-9),raus=alle.filter(x=>!(x>=F.x[0]-1e-9&&x<=F.x[1]+1e-9));
     drin.forEach((x,n)=>{const y=F.f(x);s+=abGerade(F,x,y,k,X,Y1,id+'o','#7d3c98',3)});
     drin.forEach((x,n)=>{const y=F.f(x),py=Y1(y),qy=Y2(k);s+=`<line x1="${f1(X(x))}" y1="${f1(Math.max(T1,Math.min(B1,py)))}" x2="${f1(X(x))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
-      if(py>=T1-1&&py<=B1+1){const li=X(x)<L+90;s+=abPkt(X(x),py,'#8e24aa');s+=abT(X(x)+(li?12:-12),py-12,'P'+(drin.length>1?(n?'₂':'₁'):'')+'('+abZ(x)+' | '+abZ(y)+')',{a:li?'start':'end',c:'#8e24aa',s:14})}
+      if(py>=T1-1&&py<=B1+1){const pt='P'+(drin.length>1?(n?'₂':'₁'):'')+'('+abZ(x)+' | '+abZ(y)+')',li=X(x)-12-6.6*pt.length<L+4;s+=abPkt(X(x),py,'#8e24aa');s+=abT(li?L+5:X(x)-12,py-(li?16:12),pt,{a:li?'start':'end',c:'#8e24aa',s:14})}
       s+=abPkt(X(x),qy,'#1e8449',6)});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)} und Graph der Ableitung mit der Geraden y = ${abZ(k,1)}. ${drin.length?'Steigung '+abZ(k,1)+' an der Stelle '+drin.map(x=>v+' = '+abZ(x)).join(' und '):'Keine Stelle mit dieser Steigung im Bild'}.">${s}</svg>`;
     pf.textContent=F.gl(k);
@@ -4617,14 +4617,14 @@ ANIM.steigungsuche={unter:'Unten der Graph von f′ und die grüne Gerade y = k.
       if(F===ABF.sonne)t=drin.length?('Nach '+drin.map(x=>abZ(x)).join(' und nach ')+' Wochen wächst die Sonnenblume momentan mit '+abZ(k,1)+' cm pro Woche.'):'';
       else t=Math.abs(k)<1e-9?'Waagrechte Tangente bei '+w.join(' und bei ')+'.':'Der Graph hat die Steigung '+abZ(k,1)+' bei '+w.join(' und bei ')+'.';
       if(drin.length===2)t+=' Die beiden Tangenten sind parallel.';
-      if(raus.length){c='eins';t+=' '+raus.map(x=>v+abGl(x)+abZ(x)).join(' und ')+(raus.length>1?' liegen':' liegt')+' außerhalb'+(F===ABF.sonne?' des Modells (0 ≤ t ≤ 5).':' des Bildes.')}
+      if(raus.length){c='eins';t+=' '+raus.map(x=>v+abGl(x)+abZ(x)).join(' und ')+(raus.length>1?' liegen':' liegt')+' außerhalb'+(F===ABF.sonne?' des Modells (0 ≤ t ≤ 6).':' des Bildes.')}
       if(alle.length===1&&F!==ABF.quad)t+=' Nur eine Lösung: Die Gerade y = '+abZ(k,1)+' berührt den Graphen von '+fn+'′ in seinem '+(F===ABF.sonne?'höchsten':'tiefsten')+' Punkt.'}
     pd.className='par-d '+c;pd.textContent=t.trim()}
   mal()}};
 
 const ABL={
- sonne:{knopf:'Sonnenblume ab t = 2',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,a:2,dmax:2,dst:1,x:[0,5,1],y:[0,120,20],ex:'t in Wochen',ey:'h in cm',e:'cm',
-  tg:'y = 24t − 20',was:'Höhe',fn:'h',grund:'Die Tangente schätzt zu wenig: Zwischen t = 2 und t = 4 wächst die Sonnenblume schneller als 24 cm pro Woche.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Woche':' Wochen')},
+ sonne:{knopf:'Sonnenblume ab t = 1',f:t=>9*t*t-t*t*t,d:t=>18*t-3*t*t,a:1,dmax:2,dst:1,x:[0,4,1],y:[0,80,10],ex:'t in Wochen',ey:'h in cm',e:'cm',
+  tg:'y = 15t − 7',was:'Höhe',fn:'h',grund:'Die Tangente schätzt zu wenig: Zwischen t = 1 und t = 3 wächst die Sonnenblume schneller als 15 cm pro Woche.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Woche':' Wochen')},
  bakt:{knopf:'Bakterien ab t = 0',f:t=>500*Math.exp(0.2*t),d:t=>100*Math.exp(0.2*t),a:0,dmax:5,dst:1,x:[0,8,1],y:[0,2500,500],ex:'t in Stunden',ey:'N (Anzahl)',e:'Bakterien',
   tg:'y = 100t + 500',was:'Anzahl',fn:'N',grund:'Die Tangente schätzt zu wenig, weil die Bakterien immer schneller zunehmen.',z:t=>abZ(t,2)+(Math.abs(t-1)<1e-9?' Stunde':' Stunden')}
 };
@@ -4636,7 +4636,7 @@ ANIM.linearisierung={unter:'Blau das Modell, lila die Tangente in P: So ginge es
   const S=animSlider(d,'Schritt Δt',0,F.dmax,0.1,dt,v=>'Δt = '+abZ(v,1),v=>{dt=v;mal()});
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Lupe:';d2.appendChild(bs);const ZB=[];
   [1,4,16].forEach(q=>{const b=animBtn(d2,'×'+q,()=>{z=q;ZB.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));mal()});b.setAttribute('aria-pressed',String(q===1));b.setAttribute('aria-label','Lupe, '+q+'-fach vergrößert');ZB.push(b)});
-  const d3=animCtl(box);abPresets(d3,[['Sonnenblume ab t = 2','sonne'],['Bakterien ab t = 0','bakt']],'sonne',key=>{F=ABL[key];S.i.max=F.dmax;S.set(F.dst)});
+  const d3=animCtl(box);abPresets(d3,[['Sonnenblume ab t = 1','sonne'],['Bakterien ab t = 0','bakt']],'sonne',key=>{F=ABL[key];S.i.max=F.dmax;S.set(F.dst)});
   function mal(){const W=560,L=66,R=24,T=40,B=330,H=380,a=F.a,ya=F.f(a),m=F.d(a);
     let xa=F.x[0],xb=F.x[1],y0=F.y[0],y1=F.y[1],xs=F.x[2],ys=F.y[2];
     if(z>1){const xr=(xb-xa)/z,yr=(y1-y0)/z;xa=a-xr/2;xb=a+xr/2;y0=ya-yr/2;y1=ya+yr/2;xs=abNice(xr/5);ys=abNice(yr/5)}
@@ -12349,22 +12349,23 @@ const BILDER={
     if(L.n[1]>0)nop.forEach(c=>{s+=noppe(c,L.n,o,'#a93226','#e57368')});
     s+=svgT(cx,170,L.t,{s:15,b:1,a:'middle'})});
    return s}},
- sonnenblume:{neben:true,alt:'Eine junge Sonnenblume, jede Woche gemessen: nach 1 Woche 8 cm, nach 2 Wochen 28 cm, nach 3 Wochen 54 cm, nach 4 Wochen 80 cm, nach 5 Wochen 100 cm. Dazwischen steht, wie viel sie in jeder Woche gewachsen ist: 20 cm, 26 cm, 26 cm und 20 cm.',
+ sonnenblume:{neben:true,alt:'Eine junge Sonnenblume, jede Woche gemessen: nach 1 Woche 8 cm, nach 2 Wochen 28 cm, nach 3 Wochen 54 cm, nach 4 Wochen 80 cm, nach 5 Wochen 100 cm, nach 6 Wochen 108 cm, da blüht sie. Dazwischen steht, wie viel sie in jeder Woche gewachsen ist: 20 cm, 26 cm, 26 cm, 20 cm und 8 cm.',
   unter:'Höhen nach dem Modell h(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen). Grün: so viel ist die Sonnenblume in dieser Woche gewachsen.',
-  svg(){const G=300,k=2,X=[150,230,310,390,470],Hc=[8,28,54,80,100];let zu='',s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
+  svg(){const G=300,k=2,X=[112,187,262,337,412,487],Hc=[8,28,54,80,100,108];let zu='',s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
    s+=`<rect x="20" y="${G}" width="530" height="34" fill="#8d6e63" opacity=".35"/><line x1="20" y1="${G}" x2="550" y2="${G}" stroke="#6d4c41" stroke-width="3"/>`;
    /* Maßstab links */
-   s+=`<line x1="62" y1="${G}" x2="62" y2="${G-120*k}" stroke="#444" stroke-width="2"/>`;for(let c=0;c<=120;c+=20){const y=G-c*k;s+=`<line x1="56" y1="${y}" x2="68" y2="${y}" stroke="#444" stroke-width="2"/>`+svgT(50,y+5,c,{s:13,a:'end'})}s+=svgT(36,G-120*k-12,'cm',{s:13});
+   s+=`<line x1="62" y1="${G}" x2="62" y2="${G-120*k}" stroke="#444" stroke-width="2"/>`;for(let c=0;c<=120;c+=20){const y=G-c*k;s+=`<line x1="56" y1="${y}" x2="68" y2="${y}" stroke="#444" stroke-width="2"/>`+svgT(50,y+5,c,{s:13,a:'end'})}s+=svgT(36,G-120*k-12,'cm',{s:13})+svgT(26,G+22,'Woche',{s:13,c:'#4e342e',b:1});
    const blatt=(x,y,w,r)=>`<path d="M${x} ${y} q${w*0.5} ${-w*0.55} ${w} ${-w*0.1} q${-w*0.45} ${w*0.5} ${-w} ${w*0.1}Z" fill="#43a047" stroke="#2e7d32" stroke-width="1.2" transform="rotate(${r} ${x} ${y})"/>`;
    X.forEach((x,i)=>{const h=Hc[i]*k,top=G-h,w=Math.min(34,10+i*6);
     s+=`<line x1="${x}" y1="${G}" x2="${x}" y2="${top}" stroke="#2e7d32" stroke-width="${2.5+i*0.8}" stroke-linecap="round"/>`;
     const nB=Math.max(1,Math.min(4,Math.round(h/45)));for(let j=0;j<nB;j++){const y=G-h*(0.3+0.6*j/Math.max(1,nB))-4,l=j%2===0;s+=blatt(x,y,w*(1-j*0.12),l?-25:205)}
     s+=blatt(x,top+3,Math.max(8,w*0.55),-60)+blatt(x,top+3,Math.max(8,w*0.55),240);
-    if(i>=3)s+=`<circle cx="${x}" cy="${top-4}" r="${4+i}" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>`;
-    s+=svgT(x,top-(i>=3?16+i:12),Hc[i]+' cm',{s:14,b:1,a:'middle',bg:'#fff'});
-    s+=svgT(x,G+22,(i+1)+(i?' Wochen':' Woche'),{s:13,a:'middle',c:'#4e342e',b:1});
+    if(i===5){for(let q=0;q<12;q++)s+=`<ellipse cx="${x}" cy="${top-20}" rx="4.2" ry="9" fill="#fbc02d" stroke="#f57f17" stroke-width=".8" transform="rotate(${q*30} ${x} ${top-6})"/>`;s+=`<circle cx="${x}" cy="${top-6}" r="9" fill="#6d4c41"/>`}
+    else if(i>=3)s+=`<circle cx="${x}" cy="${top-4}" r="${4+i}" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>`;
+    s+=svgT(x,top-(i===5?36:i>=3?16+i:12),Hc[i]+' cm',{s:14,b:1,a:'middle',bg:'#fff'});
+    s+=svgT(x,G+22,String(i+1),{s:14,a:'middle',c:'#4e342e',b:1});
     if(i){const y0=G-Hc[i-1]*k,xr=x+12;s+=`<line x1="${X[i-1]}" y1="${y0}" x2="${xr+4}" y2="${y0}" stroke="#888" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M${xr-4} ${y0} H${xr+4} M${xr} ${y0} V${top} M${xr-4} ${top} H${xr+4}" stroke="#1e8449" stroke-width="2.5" fill="none"/>`;
-     zu+=svgT(xr+6,(y0+top)/2+5,'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
+     zu+=svgT(xr+6+(i===5?5:0),(y0+top)/2+(i===5?13:5),'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
    return s+zu}},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
@@ -13766,7 +13767,7 @@ const SK_KURZ = {
   ],
   'v-m6-ableitung-anwenden': [
     ['Zieh den Regler langsam von links nach rechts oder drück „Abspielen“. Die grüne', 'Die grüne'],
-    [' **Stell den Regler auf k = 24.**', ' Im Bild ist k = 24.'],
+    [' **Stell den Regler auf k = 15.**', ' Im Bild ist k = 15.'],
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
@@ -13947,7 +13948,7 @@ const SK_FOTO = {
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
   histogramm: { neben: true, t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
-  ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [2], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
+  ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [5], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
@@ -13961,7 +13962,7 @@ const SK_FOTO = {
   'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
   'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
-  steigungsuche: { neben: true, sl: [24], t: 'Wo die Gerade y = 24 den Graphen von h′ schneidet, hat h die Steigung 24.' },
+  steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
