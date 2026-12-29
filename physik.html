@@ -2064,7 +2064,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked,t)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.gerade?'<p class="small mut gk-tip gk-tip-p">Tippe auf zwei Gitterpunkte, die auf der Geraden liegen. Die Gerade wird dann gezeichnet. Nochmals tippen löscht einen Punkt.</p>':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{}).replace(/\n/g,'<br>')+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -2340,7 +2340,7 @@ function mcCheck(t,key,I,tol){
   if(t.typ==='tabelle'){if(t.pfeile){TVAL[key+'|'+t.id]=tbCells(t).map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});const pz=pfzCheck(t,key);if(pz)return pz}const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?tbFn(x,TT[n]):null);const HC=v.map(tbHatC);
-    const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0&&TT[tb].w){const D=TT.map(T=>T&&T.d||'').join(' '),vk=[TT[tb].v,...TT[tb].w],vs=vk.some(x=>D.includes(x))||!vk.some(x=>D.includes(x.toUpperCase()))?vk:vk.map(x=>x.toUpperCase());return{ok:false,code:'format',msg:`„${v[tb]}“ kann ich nicht lesen. Der Term darf hier nur die Variablen ${vs.slice(0,-1).join(', ')} und ${vs.at(-1)} enthalten.`}}if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
+    const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0&&TT[tb].w){const D=TT.map(T=>T&&T.d||'').join(' '),vk=[TT[tb].v,...TT[tb].w],vs=vk.some(x=>D.includes(x))||!vk.some(x=>D.includes(x.toUpperCase()))?vk:vk.map(x=>x.toUpperCase());return{ok:false,code:'format',msg:`„${v[tb]}“ kann ich nicht lesen. Der Term darf hier nur die Variablen ${vs.slice(0,-1).join(', ')} und ${vs.at(-1)} enthalten.${/x/i.test(v[tb])&&!vs.some(q=>/x/i.test(q))?' Das Malzeichen ist *.':''}`}}if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
     const nums=v.map((x,n)=>TT[n]?0:tbNum(x));const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ kann ich nicht lesen. Trag eine Zahl oder eine Rechnung ein, z. B. 6,1 oder 3*4^2.`};
     const tW=n=>{const T=TT[n],e=tplRaw(T.e,I.vals,{}).replace(/−/g,'-');return z=>{try{return tbEv(e,T,z,I.vals)}catch(_){return NaN}}};
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
@@ -13964,7 +13964,7 @@ function skMc(t, I) {
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
-const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.|Die Vektorpfeile musst du nicht eintippen\.)/g;
+const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g;
 function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
@@ -14269,6 +14269,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK) skZu()
    Der Einstieg ist ein eingebauter Lernpfad ohne Nummer (st.virt), damit sich die Aufgabennummern der echten Lernpfade nicht verschieben. */
 var INF_ID = 'lz-einstieg';
 var INF_MA = window.LZFACH === 'Mathematik';
+/* Bei Aufgaben, in denen man eine Rechnung mit Vektoren eintippt (Johannes, 29.12.: „wie machen sie das Skalarproduktzeichen?“) */
+var INF_TIPP_VEK = [['der Vektor [[→A]]', 'A (ohne Pfeil)'], ['[[→A]] + [[→B]]', 'A+B'], ['[[→A]] · [[→B]] (Skalarprodukt)', 'A*B'], ['2 · [[→A]]', '2*A'], ['Klammern', '( und )']];
+var infVek = t => !!t && t.typ === 'tabelle' && (t.tab || []).flat().some(c => /^\?T:.*\[\[→/.test(String(c)));
 var INF_TIPP = INF_MA
   ? [['2,5', '2,5'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['3² (drei hoch zwei)', '3^2'], ['√16 (Wurzel aus 16)', 'sqrt(16)']]
   : [['2,5', '2,5'], ['5 Meter pro Sekunde', '5 m/s'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['10⁴ (zehn hoch vier)', '10^4']];
@@ -14368,10 +14371,21 @@ function infStudent() {
   ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
-function infTipp(locked) {
+function infTipp(locked, t) {
   if (locked || st.role !== 'schueler' || st.praes) return '';
-  return `<details class="inftipp"><summary>Wie tippe ich das ein?</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${INF_TIPP.map(z => `<tr><td>${esc(z[0])}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table></details>`;
+  const vek = infVek(t);
+  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
 }
+/* Feld für einen Term: aus * wird sofort ·, dann steht es da wie im Heft. Geprüft wird beides gleich. */
+function infMal(e) {
+  const x = e.target;
+  if (e.isComposing || !x.classList?.contains('tbT') || !x.value.includes('*')) return;
+  const p = x.selectionStart;
+  x.value = x.value.replace(/\*/g, '·');
+  if (document.activeElement === x) x.setSelectionRange(p, p);
+}
+document.addEventListener('input', infMal, true);
+document.addEventListener('change', infMal, true);
 
 /* ---------- Lehrkraft: Reiter „Start & Infos“ ---------- */
 function infLehrer() {
