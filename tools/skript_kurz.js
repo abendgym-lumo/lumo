@@ -228,7 +228,6 @@ const SK_FOTO = {
   vielfach: { nurHinweis: true, neben: true, /* die Merkbox zeigt schon dasselbe Bild */ t: 'Grau [[→a]] = [[vek 2; 1]], blau 2 · [[→a]]. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { neben: true, t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
-  pfeil: { neben: true, t: 'Derselbe Vektor an drei Stellen.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
