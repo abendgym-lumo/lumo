@@ -265,7 +265,7 @@ Die Geschwindigkeit ist immer das Doppelte der Zeit:
 
 ~ v(t) = 2 · t
 
-Zu jedem Zeitpunkt gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion. Nach 10 Sekunden sind es v(10) = 20 m/s.""",[g_tan_auto])
+Zu jedem Zeitpunkt gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion. Nach 10 Sekunden sind es v(10) = 2 · 10 = 20 m/s.""",[g_tan_auto])
 
 T('Allgemein: Die Ableitungsfunktion',"""**Warum ist die Ableitung von f(x) = x² genau 2x?**
 
@@ -337,7 +337,7 @@ Der Faktor 5 bleibt beim Ableiten stehen:
 
 ~ v(t) = s′(t) = 5 · 2t = 10t
 
-Nach 2 Sekunden sind es also v(2) = 20 m/s.
+Nach 2 Sekunden sind es also v(2) = 10 · 2 = 20 m/s.
 
 > **Faktorregel**
 > ~ g(x) = k · f(x)    → g′⁠(x) = k · f′⁠(x)
@@ -373,7 +373,7 @@ Jeder Teil wird für sich abgeleitet:
 
 ~ v(t) = s′(t) = 5 + 2t
 
-Nach 3 Sekunden sind es v(3) = 5 + 6 = 11 m/s.
+Nach 3 Sekunden sind es v(3) = 5 + 2 · 3 = 11 m/s.
 
 > **Summenregel**
 > ~ h(x) = f(x) ± g(x)    → h′⁠(x) = f′⁠(x) ± g′⁠(x)
@@ -437,9 +437,10 @@ T('Ableiten mit Technologie',"""Bei der Matura darfst du Technologie verwenden. 
 
 ~ f′(x) = −[[4 | x²]] + [[1 | 2√x]]
 
-Mit x = 4 ergibt das
+Jetzt 4 statt x einsetzen und erst danach ausrechnen:
 
-~ f′(4) = −[[1 | 4]] + [[1 | 4]] = 0
+~ f′(4) = −[[4 | 4²]] + [[1 | 2√4]]
+~ = −[[4 | 16]] + [[1 | 4]] = 0
 
 An der Stelle 4 ist die Tangente waagrecht. Schreib bei der Matura dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise.""")
 
@@ -453,22 +454,29 @@ T('Die Ableitung von f(k · x)',"""**Frage: Ein Video vom Auto an der Ampel läu
 
 [[Grafik 1]]
 
-In Wirklichkeit gilt s(t) = t². Im Video ist nach t Sekunden schon so viel passiert wie sonst nach 2t Sekunden. Der Weg im Video ist also g(t) = s(2t) = (2t)².
+In Wirklichkeit gilt s(t) = t². Im Video ist nach 1 Sekunde schon so viel passiert wie sonst nach 2 Sekunden, nach 3 Sekunden so viel wie sonst nach 6. Für den Weg g(t) im Video heißt das:
+
+~ g(1) = s(2 · 1) = (2 · 1)² = 4 m
+~ g(3) = s(2 · 3) = (2 · 3)² = 36 m
+~ g(t) = s(2 · t) = (2 · t)²
+
+Die Funktion s quadriert alles, was in der Klammer steht. Steht dort 2t, wird das ganze 2t quadriert.
 
 [[Klick]]
 
 **1. Weg: ausmultiplizieren**
 
-~ g(t) = (2t)² = 4t²
-~ g′(t) = 8t
+~ g(t) = (2t)² = 2t · 2t = 4t²
+~ g′(t) = 4 · 2t = 8t
 
 **2. Weg: überlegen**
 
-Nach t Sekunden Video fährt das Auto in Wirklichkeit s′(2t) = 2 · 2t. Im Video sieht alles doppelt so schnell aus:
+Nach 3 Sekunden Video ist das Auto in Wirklichkeit 6 Sekunden unterwegs und fährt s′(6) = 2 · 6 = 12 m/s. Im Video sieht alles doppelt so schnell aus, also 2 · 12 = 24 m/s. Mit t statt 3:
 
-~ g′(t) = 2 · s′(2t) = 2 · 2 · 2t = 8t
+~ s′(2t) = 2 · 2t = 4t
+~ g′(t) = 2 · s′(2t) = 2 · 4t = 8t
 
-Beide Wege ergeben nach 3 Sekunden g′(3) = 24 m/s.
+Beide Wege ergeben nach 3 Sekunden g′(3) = 8 · 3 = 24 m/s.
 
 > **Regel für f(k · x)**
 > ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)
@@ -570,7 +578,8 @@ Dabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.
 [[Klick]]
 
 ~ h′(t) = 18t − 3t²
-~ h′(2) = 36 − 12 = 24 cm pro Woche
+~ h′(2) = 18 · 2 − 3 · 2²
+~ = 36 − 12 = 24 cm pro Woche
 
 **Was bedeutet h′(2) = 24 im Zusammenhang?**
 
@@ -601,7 +610,8 @@ Am höchsten Punkt des Graphen von h′. Das ist eine nach unten offene Parabel:
 
 Ihre Nullstellen sind 0 und 6, der Scheitel liegt in der Mitte bei t = 3. Nach 3 Wochen wächst die Sonnenblume am schnellsten, mit
 
-~ h′(3) = 54 − 27 = 27 cm pro Woche
+~ h′(3) = 18 · 3 − 3 · 3²
+~ = 54 − 27 = 27 cm pro Woche
 
 > **Graph von f und Graph von f′**
 > Die Steigung von f an der Stelle x ist die Höhe des Graphen von f′ an derselben Stelle.""")
@@ -984,7 +994,8 @@ Im Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0:
 
 Bei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:
 
-~ E(10) = −2000 + 3000 = 1000
+~ E(10) = −2 · 10³ + 30 · 10²
+~ = −2000 + 3000 = 1000
 
 Am Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).
 
@@ -1027,11 +1038,11 @@ Die Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Mit f′(x) =
 
 [[Klick]]
 
-~ f″(−1) = −6 < 0
+~ f″(−1) = 6 · (−1) = −6 < 0
 
 Der Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.
 
-~ f″(1) = 6 > 0
+~ f″(1) = 6 · 1 = 6 > 0
 
 Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
 
@@ -1062,8 +1073,8 @@ Am schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht
 
 Der **Wendepunkt** und die Steigung dort sind also:
 
-~ E(5) = −250 + 750 = 500
-~ E′(5) = −150 + 300 = 150
+~ E(5) = −2 · 5³ + 30 · 5² = −250 + 750 = 500
+~ E′(5) = −6 · 5² + 60 · 5 = −150 + 300 = 150
 
 Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
 
@@ -1390,8 +1401,8 @@ Für das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0
 | Information | [[+]] Gleichung | [[++]] eingesetzt |
 | Start am Boden | f(0) = 0 | d = 0 |
 | unten waagrecht | f′(0) = 0 | c = 0 |
-| oben 2 m hoch | f(4) = 2 | 64a + 16b + 4c + d = 2 |
-| oben waagrecht | f′(4) = 0 | 48a + 8b + c = 0 |
+| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |
+| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |
 
 [[Klick]]
 
