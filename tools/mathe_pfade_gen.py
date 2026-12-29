@@ -289,11 +289,6 @@ Das Berechnen von f′ heißt **Ableiten** oder **Differenzieren**.""")
 
 A('Übung 1: Die Ableitung von x³',['m6-ar-tan-x3','m6-ar-muster3'])
 
-g_x3={'x':'x','y':'y','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-16,'ymax':20,'ystep':4,
-  'kurven':[{'name':'f','f':'x^3','von':-2.5,'bis':2.5,'at':170},{'name':'f′','f':'3*x^2','von':-2.55,'bis':2.55,'at':185},
-            {'f':'3*x-2','von':-0.3,'bis':2.4,'farbe':'#7d3c98','strich':'7 5'}],
-  'marken':[{'x':1,'y':1,'t':'','pos':'r'},{'x':1,'y':3,'t':'f′(1) = 3','pos':'ol'},{'x':2,'y':12,'t':'f′(2) = 12','pos':'l'}],
-  'neben':True,'unter':'Blau: f(x) = x³. Rot gestrichelt: f′(x) = 3x². Lila: die Tangente bei x = 1 mit der Steigung f′(1) = 3.'}
 T('Die Potenzregel',"""Zwei Ableitungen kennst du schon:
 
 | f(x) | x² | x³ |
@@ -302,8 +297,6 @@ T('Die Potenzregel',"""Zwei Ableitungen kennst du schon:
 **Frage: Was ist dann wohl die Ableitung von x⁴?**
 
 [[Klick]]
-
-[[Grafik 1]]
 
 Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner:
 
@@ -318,7 +311,7 @@ Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 klein
 
 [[Klick]]
 
-Bei x = x¹ ergibt die Regel 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.""",[g_x3])
+Bei x = x¹ ergibt die Regel 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.""")
 
 A('Übung 2: Potenzregel',['m6-ar-potenz-luecke','m6-ar-x3-wert'])
 
