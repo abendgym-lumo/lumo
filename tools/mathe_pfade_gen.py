@@ -446,44 +446,6 @@ An der Stelle 4 ist die Tangente waagrecht. Schreib bei der Matura dazu, was du 
 
 A('Übung 4: Brüche und Wurzeln',['m6-ar-bruch','m6-ar-wurzel'])
 
-g_video={'x':'t in s','y':'Weg in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':64,'ystep':8,
-  'kurven':[{'name':'s','f':'x^2'},{'name':'g','f':'(2*x)^2','bis':4,'farbe':'#c0392b','strich':''}],
-  'sekante':{'modus':'tangente','kurve':1,'b':3,'von':0.5,'bis':3,'schritt':0.1,'var':'t','fn':'g','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Geschwindigkeit im Video'},
-  'neben':True,'unter':'Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Lila: die Tangente bei t = 3.'}
-T('Die Ableitung von f(k · x)',"""**Frage: Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**
-
-[[Grafik 1]]
-
-In Wirklichkeit gilt s(t) = t². Im Video ist nach 1 Sekunde schon so viel passiert wie sonst nach 2 Sekunden, nach 3 Sekunden so viel wie sonst nach 6. Für den Weg g(t) im Video heißt das:
-
-~ g(1) = s(2 · 1) = (2 · 1)² = 4 m
-~ g(3) = s(2 · 3) = (2 · 3)² = 36 m
-~ g(t) = s(2 · t) = (2 · t)²
-
-Die Funktion s quadriert alles, was in der Klammer steht. Steht dort 2t, wird das ganze 2t quadriert.
-
-[[Klick]]
-
-**1. Weg: ausmultiplizieren**
-
-~ g(t) = (2t)² = 2t · 2t = 4t²
-~ g′(t) = 4 · 2t = 8t
-
-**2. Weg: überlegen**
-
-Nach 3 Sekunden Video ist das Auto in Wirklichkeit 6 Sekunden unterwegs und fährt s′(6) = 2 · 6 = 12 m/s. Im Video sieht alles doppelt so schnell aus, also 2 · 12 = 24 m/s. Mit t statt 3:
-
-~ s′(2t) = 2 · 2t = 4t
-~ g′(t) = 2 · s′(2t) = 2 · 4t = 8t
-
-Beide Wege ergeben nach 3 Sekunden g′(3) = 8 · 3 = 24 m/s.
-
-> **Regel für f(k · x)**
-> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)
-> Die Zahl k vor dem x kommt als Faktor nach vorne.
-
-Wo man nicht ausmultiplizieren kann, braucht man diese Regel: bei eˣ, sin(x) und cos(x).""",[g_video])
-
 g_exp={'x':'x','y':'y','xmin':-2,'xmax':3,'xstep':0.5,'ymin':0,'ymax':10,'ystep':1,
   'kurven':[{'name':'f','f':'exp(x)'}],
   'sekante':{'modus':'tangente','b':1,'von':-1.5,'bis':1.5,'schritt':0.1,'var':'x','fn':'f','bn':'x','was':'Steigung','nk':2},
@@ -513,15 +475,51 @@ Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derse
 Die Steigung von sin(x) ist genau cos(x). Bei x = 0 ist sie 1, beim Hochpunkt ist sie 0.
 
 > **Ableitungen aus der Formelsammlung** (x im Bogenmaß)
-> | f(x) | eˣ | sin(x) | cos(x) |
-> | f′(x) | eˣ | cos(x) | −sin(x) |
+> | f(x) | eˣ | aˣ | sin(x) | cos(x) |
+> | f′(x) | eˣ | ln(a) · aˣ | cos(x) | −sin(x) |
 
-**Mit der Regel für f(k · x):**
+aˣ brauchst du selten, meistens schreibt man die Basis e. Beispiel: (2ˣ)′ = ln(2) · 2ˣ ≈ 0,69 · 2ˣ. Mit a = e bleibt wegen ln(e) = 1 nur eˣ übrig.""",[g_exp,g_sin])
 
-| f(x) | e[[^2x]] | sin(3x) | cos(0,5x) |
-| f′(x) | [[+]] 2 · e[[^2x]] | [[+]] 3 · cos(3x) | [[+]] −0,5 · sin(0,5x) |""",[g_exp,g_sin])
+T('Die Regel für f(k · x)',"""**Frage: Wie leitet man ab, wenn statt x ein Vielfaches von x dasteht, zum Beispiel e[[^2x]] oder sin(3x)?**
 
-A('Übung 5: f(k · x), eˣ, sin und cos',['m6-ar-kx-exp','m6-ar-kx-exp-wert','m6-ar-kx-schwingung'])
+[[Klick]]
+
+> **Regel für f(k · x)**
+> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)
+> Ableiten wie gewohnt, k · x bleibt dabei stehen. Dann die Zahl k als Faktor davor schreiben.
+
+| g(x) | e[[^2x]] | sin(3x) | cos(0,5x) |
+| k | 2 | 3 | 0,5 |
+| g′(x) | [[+]] 2 · e[[^2x]] | [[+]] 3 · cos(3x) | [[+]] −0,5 · sin(0,5x) |""")
+
+g_video={'x':'t in s','y':'Weg in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':64,'ystep':8,
+  'kurven':[{'name':'s','f':'x^2'},{'name':'g','f':'(2*x)^2','bis':4,'farbe':'#c0392b','strich':''}],
+  'sekante':{'modus':'tangente','kurve':1,'b':3,'von':0.5,'bis':3,'schritt':0.1,'var':'t','fn':'g','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Geschwindigkeit im Video'},
+  'neben':True,'unter':'Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Lila: die Tangente bei t = 3.'}
+T('Für Interessierte: Warum kommt k nach vorne?',"""Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor.
+
+**Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**
+
+[[Grafik 1]]
+
+In Wirklichkeit gilt s(t) = t² und s′(t) = 2t.
+
+[[Klick]]
+
+Nach 3 Sekunden Video sieht man das Auto dort, wo es in Wirklichkeit nach 2 · 3 = 6 Sekunden ist. Dort fährt es s′(6) = 2 · 6 = 12 m/s. Im Video sieht alles doppelt so schnell aus:
+
+~ g′(3) = 2 · s′(6) = 2 · 12 = 24 m/s
+
+Die 2 kommt also zweimal vor: in der Klammer, weil das Video schon weiter ist, und davor, weil alles doppelt so schnell aussieht. Zu jeder Zeit t gilt:
+
+~ g(t) = s(2t)
+~ g′(t) = 2 · s′(2t)
+
+**Probe:** Aus s(t) = t² wird g(t) = (2t)² = 4t². Also ist g′(t) = 8t und g′(3) = 8 · 3 = 24 ✓
+
+Die Regel ist ein einfacher Fall der **Kettenregel**.""",[g_video])
+
+A('Übung 5: eˣ, sin, cos und f(k · x)',['m6-ar-kx-exp','m6-ar-kx-exp-wert','m6-ar-kx-schwingung'])
 
 T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispiel |
 > | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |
@@ -529,7 +527,7 @@ T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispie
 > | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |
 > | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |
 > | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |
-> | e-Funktion | f(x) = eˣ | f′(x) = eˣ | (eˣ)′ = eˣ |
+> | Exponentialfunktion | eˣ, aˣ | eˣ, ln(a) · aˣ | (2ˣ)′ = ln(2) · 2ˣ |
 > | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |
 > | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |
 
@@ -2432,7 +2430,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-differenzengleichungen','m':6,'v':2,'neu':'Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
    'titel':'Differenzengleichungen','beschr':'Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.','schritte':differenzengleichungen},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':12,'neu':'Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':12,'neu':'Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},

@@ -4912,7 +4912,7 @@
   "id": "v-m6-ableitungsregeln",
   "m": 6,
   "v": 12,
-  "neu": "Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
+  "neu": "Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
   "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
   "schritte": [
@@ -5156,55 +5156,8 @@
    },
    {
     "typ": "text",
-    "titel": "Die Ableitung von f(k · x)",
-    "text": "**Frage: Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**\n\n[[Grafik 1]]\n\nIn Wirklichkeit gilt s(t) = t². Im Video ist nach 1 Sekunde schon so viel passiert wie sonst nach 2 Sekunden, nach 3 Sekunden so viel wie sonst nach 6. Für den Weg g(t) im Video heißt das:\n\n~ g(1) = s(2 · 1) = (2 · 1)² = 4 m\n~ g(3) = s(2 · 3) = (2 · 3)² = 36 m\n~ g(t) = s(2 · t) = (2 · t)²\n\nDie Funktion s quadriert alles, was in der Klammer steht. Steht dort 2t, wird das ganze 2t quadriert.\n\n[[Klick]]\n\n**1. Weg: ausmultiplizieren**\n\n~ g(t) = (2t)² = 2t · 2t = 4t²\n~ g′(t) = 4 · 2t = 8t\n\n**2. Weg: überlegen**\n\nNach 3 Sekunden Video ist das Auto in Wirklichkeit 6 Sekunden unterwegs und fährt s′(6) = 2 · 6 = 12 m/s. Im Video sieht alles doppelt so schnell aus, also 2 · 12 = 24 m/s. Mit t statt 3:\n\n~ s′(2t) = 2 · 2t = 4t\n~ g′(t) = 2 · s′(2t) = 2 · 4t = 8t\n\nBeide Wege ergeben nach 3 Sekunden g′(3) = 8 · 3 = 24 m/s.\n\n> **Regel für f(k · x)**\n> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)\n> Die Zahl k vor dem x kommt als Faktor nach vorne.\n\nWo man nicht ausmultiplizieren kann, braucht man diese Regel: bei eˣ, sin(x) und cos(x).",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "Weg in m",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 64,
-      "ystep": 8,
-      "kurven": [
-       {
-        "name": "s",
-        "f": "x^2"
-       },
-       {
-        "name": "g",
-        "f": "(2*x)^2",
-        "bis": 4,
-        "farbe": "#c0392b",
-        "strich": ""
-       }
-      ],
-      "sekante": {
-       "modus": "tangente",
-       "kurve": 1,
-       "b": 3,
-       "von": 0.5,
-       "bis": 3,
-       "schritt": 0.1,
-       "var": "t",
-       "fn": "g",
-       "bn": "t",
-       "ex": "s",
-       "ey": "m",
-       "er": "m/s",
-       "was": "Geschwindigkeit im Video"
-      },
-      "neben": true,
-      "unter": "Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Lila: die Tangente bei t = 3."
-     }
-    ]
-   },
-   {
-    "typ": "text",
     "titel": "eˣ, sin und cos ableiten",
-    "text": "**Frage: Gibt es eine Funktion, deren Steigung überall so groß ist wie ihr Funktionswert?**\n\n[[Grafik 1]]\n\nZieh P an verschiedene Stellen und vergleiche die Steigung der Tangente mit dem Funktionswert.\n\n[[Klick]]\n\nBei f(x) = eˣ sind beide immer gleich groß. Die Ableitung von eˣ ist wieder eˣ. Das macht die Zahl e ≈ 2,718 so besonders.\n\n**Und beim Sinus?**\n\n[[Grafik 2]]\n\nZieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.\n\n[[Klick]]\n\nDie Steigung von sin(x) ist genau cos(x). Bei x = 0 ist sie 1, beim Hochpunkt ist sie 0.\n\n> **Ableitungen aus der Formelsammlung** (x im Bogenmaß)\n> | f(x) | eˣ | sin(x) | cos(x) |\n> | f′(x) | eˣ | cos(x) | −sin(x) |\n\n**Mit der Regel für f(k · x):**\n\n| f(x) | e[[^2x]] | sin(3x) | cos(0,5x) |\n| f′(x) | [[+]] 2 · e[[^2x]] | [[+]] 3 · cos(3x) | [[+]] −0,5 · sin(0,5x) |",
+    "text": "**Frage: Gibt es eine Funktion, deren Steigung überall so groß ist wie ihr Funktionswert?**\n\n[[Grafik 1]]\n\nZieh P an verschiedene Stellen und vergleiche die Steigung der Tangente mit dem Funktionswert.\n\n[[Klick]]\n\nBei f(x) = eˣ sind beide immer gleich groß. Die Ableitung von eˣ ist wieder eˣ. Das macht die Zahl e ≈ 2,718 so besonders.\n\n**Und beim Sinus?**\n\n[[Grafik 2]]\n\nZieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.\n\n[[Klick]]\n\nDie Steigung von sin(x) ist genau cos(x). Bei x = 0 ist sie 1, beim Hochpunkt ist sie 0.\n\n> **Ableitungen aus der Formelsammlung** (x im Bogenmaß)\n> | f(x) | eˣ | aˣ | sin(x) | cos(x) |\n> | f′(x) | eˣ | ln(a) · aˣ | cos(x) | −sin(x) |\n\naˣ brauchst du selten, meistens schreibt man die Basis e. Beispiel: (2ˣ)′ = ln(2) · 2ˣ ≈ 0,69 · 2ˣ. Mit a = e bleibt wegen ln(e) = 1 nur eˣ übrig.",
     "graphs": [
      {
       "x": "x",
@@ -5274,8 +5227,60 @@
     ]
    },
    {
+    "typ": "text",
+    "titel": "Die Regel für f(k · x)",
+    "text": "**Frage: Wie leitet man ab, wenn statt x ein Vielfaches von x dasteht, zum Beispiel e[[^2x]] oder sin(3x)?**\n\n[[Klick]]\n\n> **Regel für f(k · x)**\n> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)\n> Ableiten wie gewohnt, k · x bleibt dabei stehen. Dann die Zahl k als Faktor davor schreiben.\n\n| g(x) | e[[^2x]] | sin(3x) | cos(0,5x) |\n| k | 2 | 3 | 0,5 |\n| g′(x) | [[+]] 2 · e[[^2x]] | [[+]] 3 · cos(3x) | [[+]] −0,5 · sin(0,5x) |"
+   },
+   {
+    "typ": "text",
+    "titel": "Für Interessierte: Warum kommt k nach vorne?",
+    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor.\n\n**Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**\n\n[[Grafik 1]]\n\nIn Wirklichkeit gilt s(t) = t² und s′(t) = 2t.\n\n[[Klick]]\n\nNach 3 Sekunden Video sieht man das Auto dort, wo es in Wirklichkeit nach 2 · 3 = 6 Sekunden ist. Dort fährt es s′(6) = 2 · 6 = 12 m/s. Im Video sieht alles doppelt so schnell aus:\n\n~ g′(3) = 2 · s′(6) = 2 · 12 = 24 m/s\n\nDie 2 kommt also zweimal vor: in der Klammer, weil das Video schon weiter ist, und davor, weil alles doppelt so schnell aussieht. Zu jeder Zeit t gilt:\n\n~ g(t) = s(2t)\n~ g′(t) = 2 · s′(2t)\n\n**Probe:** Aus s(t) = t² wird g(t) = (2t)² = 4t². Also ist g′(t) = 8t und g′(3) = 8 · 3 = 24 ✓\n\nDie Regel ist ein einfacher Fall der **Kettenregel**.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "Weg in m",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 64,
+      "ystep": 8,
+      "kurven": [
+       {
+        "name": "s",
+        "f": "x^2"
+       },
+       {
+        "name": "g",
+        "f": "(2*x)^2",
+        "bis": 4,
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "kurve": 1,
+       "b": 3,
+       "von": 0.5,
+       "bis": 3,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "g",
+       "bn": "t",
+       "ex": "s",
+       "ey": "m",
+       "er": "m/s",
+       "was": "Geschwindigkeit im Video"
+      },
+      "neben": true,
+      "unter": "Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Lila: die Tangente bei t = 3."
+     }
+    ]
+   },
+   {
     "typ": "aufgaben",
-    "titel": "Übung 5: f(k · x), eˣ, sin und cos",
+    "titel": "Übung 5: eˣ, sin, cos und f(k · x)",
     "aufgaben": [
      "m6-ar-kx-exp",
      "m6-ar-kx-exp-wert",
@@ -5285,7 +5290,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n> | e-Funktion | f(x) = eˣ | f′(x) = eˣ | (eˣ)′ = eˣ |\n> | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |\n> | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n> | Exponentialfunktion | eˣ, aˣ | eˣ, ln(a) · aˣ | (2ˣ)′ = ln(2) · 2ˣ |\n> | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |\n> | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
    },
    {
     "typ": "aufgaben",
