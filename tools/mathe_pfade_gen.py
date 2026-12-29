@@ -558,11 +558,11 @@ Das sagen die Messungen nicht genau, denn die Sonnenblume wird ständig schnelle
 2. Wann ändert es sich genau so schnell?
 3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge?""")
 
-g_sonne={'x':'t in Wochen','y':'h in cm','xmin':1,'xmax':3.5,'xstep':0.5,'ymin':0,'ymax':70,'ystep':10,
+g_sonne={'x':'t in Wochen','y':'h in cm','xmin':0,'xmax':4,'xstep':1,'ymin':0,'ymax':80,'ystep':10,
   'kurven':[{'name':'h','f':'9*x^2-x^3'}],
-  'sekante':{'modus':'tangente','b':2,'von':1,'bis':2.5,'schritt':0.1,'var':'t','fn':'h','bn':'t','ex':'Woche','ey':'cm','er':'cm pro Woche','was':'Wachstumsgeschwindigkeit',
+  'sekante':{'modus':'tangente','b':2,'von':0,'bis':3,'schritt':0.1,'var':'t','fn':'h','bn':'t','ex':'Woche','ey':'cm','er':'cm pro Woche','was':'Wachstumsgeschwindigkeit',
     'weiter':'Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche.'},
-  'neben':True,'unter':'Ausschnitt rund um P. Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve.'}
+  'neben':True,'unter':'Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve.'}
 T('Wie schnell wächst sie genau jetzt?',"""Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:
 
 ~ h(t) = 9t² − t³
@@ -583,7 +583,7 @@ Dabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.
 
 [[Klick]]
 
-Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.
+Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche. Das heißt: Würde sie ab jetzt genau so schnell weiterwachsen, kämen jede Woche 24 cm dazu.
 
 **Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.
 
