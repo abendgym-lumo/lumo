@@ -966,7 +966,7 @@
   "id": "pk-m4-lage",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "neu": "Fassung 3: Bei „Ident oder verschieden?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -1028,10 +1028,10 @@
  {
   "id": "pk-m4-lgs",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: drei neue Aufgaben mit Parametern (ident, normal, Gerade in Parameterform). „Schnittpunkt mit Parameterform“ und „Gleichungssystem und Lösung“ stehen jetzt in der Aufgabenbank. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parametern (parallel, ident, normal) und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
    "m4-pk-lb-schnitt",
    "m4-pk-lb-einsetzen",
@@ -1041,24 +1041,26 @@
    "m4-pk-lb-2aus5",
    "m4-pk-lb-luecke",
    "m4-pk-lb-param",
-   "m4-pk-lb-zuord",
-   "m4-pk-lb-paramgl",
+   "m4-pk-lb-ident",
+   "m4-pk-lb-normal",
+   "m4-pk-lb-lage",
    "m4-pk-lb-t2"
   ]
  },
  {
   "id": "pk-m4-ex-grundlagen",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "v": 2,
+  "neu": "Fassung 2: Neu sind zwei Aufgaben, bei denen der Anfangswert nicht gegeben ist (Steigende Mieten, Anfangswert gesucht). Die Zweierschritte sind jetzt in der Aufgabenbank.",
   "titel": "Übung: Exponentialfunktionen: Grundlegende Eigenschaften",
-  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: sechs klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, steigende Mieten, Anfangswert gesucht), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
   "aufgaben": [
    "m4-pk-ex1-tabelle",
    "m4-pk-ex1-prozent",
    "m4-pk-ex1-sparbuch",
    "m4-pk-ex1-auto",
-   "m4-pk-ex1-sprung",
+   "m4-pk-ex1-miete",
+   "m4-pk-ex1-rueck",
    "m4-pk-ex1-2aus5",
    "m4-pk-ex1-zuord",
    "m4-pk-ex1-teich"
