@@ -3273,7 +3273,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Die Geradengleichung",
-    "text": "Dieselbe Rechnung mit Buchstaben: Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**\n\n[[Klick]]\n\n~ a · x + b · y = a · p₁ + b · p₂\n\nRechts steht eine Zahl. Man nennt sie c:\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor."
+    "text": "Dieselbe Rechnung mit Buchstaben: Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**\n\n[[Klick]]\n\n~ a · x + b · y = a · p₁ + b · p₂\n\nRechts steht eine Zahl. Man nennt sie c:\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor. Kippt man ihn, erhält man einen Richtungsvektor, zum Beispiel [[vek 4; 3]]."
    },
    {
     "typ": "aufgaben",
@@ -3281,6 +3281,7 @@
     "aufgaben": [
      "m4-nv-aufstellen",
      "m4-nv-ablesen",
+     "m4-nv-richtung",
      "m4-nv-fehlt"
     ]
    },
@@ -3305,7 +3306,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Richtungs­vektor | [[→n]] kippen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
    },
    {
     "typ": "aufgaben",

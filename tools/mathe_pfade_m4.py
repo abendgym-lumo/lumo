@@ -1101,9 +1101,9 @@ Rechts steht eine Zahl. Man nennt sie c:
 > ~ a · x + b · y = c
 > Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].
 
-Umgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor.""")
+Umgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor. Kippt man ihn, erhält man einen Richtungsvektor, zum Beispiel [[vek 4; 3]].""")
 
-A('Übung 1: Normalvektorform und Gleichung', ['m4-nv-aufstellen', 'm4-nv-ablesen', 'm4-nv-fehlt'])
+A('Übung 1: Normalvektorform und Gleichung', ['m4-nv-aufstellen', 'm4-nv-ablesen', 'm4-nv-richtung', 'm4-nv-fehlt'])
 
 T('Eine Gerade zeichnen', """Die Gerade g: x + 2y = 10 soll gezeichnet werden. **Welche zwei Punkte findet man am schnellsten?**
 
@@ -1151,6 +1151,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild nv-herleitung]]
 | Frage | Vorgehen |
 | Normal­vektorform | [[→n]] · X = [[→n]] · P |
 | Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |
+| Richtungs­vektor | [[→n]] kippen |
 | Punkt auf g? | einsetzen, die Gleichung muss stimmen |
 | Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |
 | parallel | Normalvektoren parallel |
