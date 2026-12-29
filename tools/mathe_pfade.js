@@ -5537,7 +5537,7 @@
    {
     "typ": "text",
     "titel": "Den Graphen von f′ skizzieren: vier Schritte",
-    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n**1. Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n\n**2. Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n\n**3. Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n\n**4. Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu in der Kurvendiskussion.",
+    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n1. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n2. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n3. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n4. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu im [[Lernpfad: Kurvendiskussion]].",
     "graphs": [
      {
       "x": "x",
@@ -5629,7 +5629,40 @@
    {
     "typ": "text",
     "titel": "Jetzt zeichnest du",
-    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So eine Stelle heißt **Sattelpunkt** (auch Terrassenpunkt)."
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2,
+      "xstep": 1,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3"
+       },
+       {
+        "name": "f′",
+        "f": "3*x^2",
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 0,
+        "t": "Sattelpunkt",
+        "pos": "ur"
+       }
+      ],
+      "unter": "Blau: f(x) = x³. Rot: f′(x) = 3x²."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -5715,7 +5748,7 @@
    {
     "typ": "text",
     "titel": "Wer ist f, wer ist f′?",
-    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, ohne zu sagen, welcher welcher ist.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
+    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
     "graphs": [
      {
       "x": "x",

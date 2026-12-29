@@ -53,7 +53,7 @@ const SK_KURZ = {
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
-    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.', 'Zeichne den Graphen von f′ selbst.'],
+    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
     ' Zieh den Regler für die Höhe am Start:'
   ],
@@ -248,7 +248,7 @@ const SK_FOTO = {
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
-  fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
+  fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { neben: true, k: [], ms: 600, t: 'Oben f, in der Mitte f′, unten f″.' },

@@ -806,21 +806,21 @@ T('Den Graphen von f′ skizzieren: vier Schritte',"""Das geht bei jeder Funktio
 
 [[Klick]]
 
-**1. Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.
-
-**2. Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.
-
-**3. Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
-
-**4. Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).
+1. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.
+2. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.
+3. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
+4. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).
 
 [[Grafik 2]]
 
 > **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.
 > Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).
 
-Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu in der Kurvendiskussion.""",[g_kub,g_kub2])
+Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu im [[Lernpfad: Kurvendiskussion]].""",[g_kub,g_kub2])
 
+g_x3={'x':'x','y':'y','xmin':-2,'xmax':2,'xstep':1,'ymin':-4,'ymax':4,'ystep':1,
+  'kurven':[{'name':'f','f':'x^3'},{'name':'f′','f':'3*x^2','farbe':'#c0392b','strich':''}],'marken':[{'x':0,'y':0,'t':'Sattelpunkt','pos':'ur'}],
+  'unter':'Blau: f(x) = x³. Rot: f′(x) = 3x².'}
 T('Jetzt zeichnest du',"""Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.
 
 [[Animation fskizze]]
@@ -829,7 +829,9 @@ Probier auch f(x) = x³. **Wo liegt hier der Haken?**
 
 [[Klick]]
 
-Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So eine Stelle heißt **Sattelpunkt** (auch Terrassenpunkt).""")
+Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).
+
+[[Grafik 1]]""",[g_x3])
 
 A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-zuord-f','m6-ga-param'])
 
@@ -890,7 +892,7 @@ Das passt zu den Ableitungsregeln:
 g_wer={'x':'x','y':'y','xmin':-1,'xmax':3.5,'xstep':0.5,'ymin':-2,'ymax':3,'ystep':1,
   'kurven':[{'name':'A','f':'-x^2+2*x','farbe':'#1f4e9e'},{'name':'B','f':'-x^3/3+x^2+1','farbe':'#7d3c98','strich':'7 5'}],
   'neben':True,'unter':'Einer der beiden Graphen ist f, der andere f′.'}
-T('Wer ist f, wer ist f′?',"""Bei der Matura stehen manchmal beide Graphen in einem Bild, ohne zu sagen, welcher welcher ist.
+T('Wer ist f, wer ist f′?',"""Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.
 
 [[Grafik 1]]
 

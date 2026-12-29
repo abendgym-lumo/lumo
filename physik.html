@@ -540,6 +540,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:calc(86mm*var(--skb,1))}
 #skBlatt .sk-foto.neben{float:right;width:calc(78mm*var(--skb,1));margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
+#skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
@@ -1897,6 +1898,8 @@ function rechCheck(t,I,input,tol){
   if(!passt)return{ok:false,near:true,code:'rechnung',msg:'Das Ergebnis stimmt. '+(rechM||'Die Rechnung dazu passt noch nicht. Verwende die Zahlen aus der Angabe.')};
   return z.slice(1,-1).every(x=>{const v=calcNum(x);return!isFinite(v)||Math.abs(v-I.V)<=1e-6*Math.max(1,Math.abs(I.V))})?b:{ok:false,near:true,code:'rechnung',msg:'Rechnung und Ergebnis stimmen, aber ein Zwischenschritt passt nicht.'}}
 /* patch345: eh = verlangte Einheit; andere passende Einheiten (0,18 m/h statt 18 cm/h) zählen auch */
+/* patch346: Uhrzeit 11:30 (Uhr) = 11,5 h; bei eh:'Uhr' darf „Uhr“ auch fehlen */
+const uhrA=(x,eh)=>{const m=String(x||'').match(/^\s*(?:um\s+)?(\d{1,2})([:.])([0-5]\d)\s*(uhr|h)?\s*$/i);if(m&&(m[4]||(eh==='Uhr'&&m[2]===':')))return{x:+m[1]+m[3]/60,unit:'h'};const n=String(x||'').match(/^\s*(?:um\s+)?(\d{1,2})\s*uhr\s*([0-5]\d)\s*$/i);if(n)return{x:+n[1]+n[2]/60,unit:'h'};if(eh!=='Uhr')return null;const a=parseAnswer(String(x||'').replace(/^\s*um\s+/i,''));return a&&{...a,unit:a.unit||'h'}};
 function ehCheck(t,I,a,tol){
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl mit Einheit ein.'};
   const {eh,...o}=t,zahl=x=>check({...o,u:'',std:undefined,_p:0},I,String(x).replace('.',','),tol);
@@ -1908,7 +1911,7 @@ function ehCheck(t,I,a,tol){
   if(!sameDim(u.d,t._u.d)||(eh==='°C'&&!t.diff&&/K/.test(un)))return zahl(a.x).ok?{ok:false,near:true,code:'einheit-falsch',msg:`Die Zahl stimmt, aber „${a.unit}“ ist hier nicht die richtige Einheit. Schau in der Angabe nach, in welchen Einheiten die Größen stehen.`}:{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist hier nicht die richtige Einheit. Überleg, welche Größe gesucht ist.`};
   return zahl(x)}
 function check(t,I,input,tol){
-  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
+  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=(t.eh&&uhrA(input,t.eh))||parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -13785,7 +13788,7 @@ const SK_KURZ = {
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
-    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.', 'Zeichne den Graphen von f′ selbst.'],
+    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
     ' Zieh den Regler für die Höhe am Start:'
   ],
@@ -13980,7 +13983,7 @@ const SK_FOTO = {
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
-  fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
+  fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { neben: true, k: [], ms: 600, t: 'Oben f, in der Mitte f′, unten f″.' },
@@ -14204,7 +14207,7 @@ async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
     const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
-    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); /* neben: Bild rechts, der folgende Text links */
+    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
     f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
   }));
 }

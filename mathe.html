@@ -540,6 +540,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:calc(86mm*var(--skb,1))}
 #skBlatt .sk-foto.neben{float:right;width:calc(78mm*var(--skb,1));margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
+#skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
@@ -9447,7 +9448,7 @@ const BANK=[
  lsg:'f₁ hat waagrechte Tangenten bei x = −1 und x = 1: f₁′ hat dort Nullstellen (B oder D).\nf₁ steigt links von −1, also ist f₁′ dort positiv: B (nach oben offene Parabel).\nf₂ hat bei x = 1 einen Hochpunkt: f₂′(1) = 0 (A oder C).\nf₂ steigt links von 1, also ist f₂′ dort positiv: C (fallende Gerade).\nZur Kontrolle: f₁ hat Grad 3, f₁′ Grad 2. f₂ ist eine Parabel, f₂′ eine Gerade.'},
 {id:'m6-ga-ablesen',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.2',ti:'Was man für die Skizze von f′ braucht',text:'Abgebildet ist der Graph einer Polynomfunktion f dritten Grades mit der Tangente t im Punkt P(1 | −6). Lies ab, was du für eine Skizze des Graphen von f′ brauchst.',
  graph:{x:'x',y:'f(x)',xmin:-2,xmax:4.5,xstep:1,ymin:-24,ymax:12,ystep:6,kurven:[{name:'f',f:'x^3-3*x^2-9*x+5'},{name:'t',f:'-12*x+6',farbe:'#7d3c98',strich:'7 5',von:-0.6,bis:2.4,at:20}],marken:[{x:1,y:-6,t:'P',pos:'r'}]},
- tab:[['Waagrechte Tangente (Nullstelle von f′), kleinere Stelle: x₁ =','?-1'],['größere Stelle: x₂ =','?3'],['Steigung der Tangente t: f′(1) =','?-12'],['Hier fällt f am steilsten (Tiefpunkt von f′): x =','?1']],formel:true,gen:[0.15,0.15,0.6,0.15],
+ tab:[['waagrechte Tangente links: x₁ =','?-1'],['waagrechte Tangente rechts: x₂ =','?3'],['Steigung der Tangente t: f′(1) =','?-12'],['f fällt am steilsten bei x =','?1']],formel:true,gen:[0.15,0.15,0.6,0.15],
  fb:['Im Hochpunkt ist die Tangente waagrecht.','Im Tiefpunkt ist die Tangente waagrecht.','Steigungsdreieck an der Tangente: Sie geht durch (0 | 6) und (1 | −6).','Zwischen Hoch- und Tiefpunkt fällt f. Wo ist der Graph am steilsten?'],
  fe:{0:[['10','10 ist die y-Koordinate des Hochpunkts. Gesucht ist die Stelle x.']],1:[['-22','−22 ist die y-Koordinate des Tiefpunkts. Gesucht ist die Stelle x.']],2:[['-6','−6 ist der Funktionswert f(1), die Höhe von P. Gesucht ist die Steigung der Tangente.'],['12','Die Tangente fällt, die Steigung ist negativ.'],['6','6 ist der Schnittpunkt der Tangente mit der y-Achse. Die Steigung liest du mit einem Steigungsdreieck ab.']],3:[['3','Bei x = 3 ist die Tangente waagrecht: Dort ist f gar nicht steil.'],['-1','Bei x = −1 ist die Tangente waagrecht: Dort ist f gar nicht steil.']]},
  hint:'Waagrechte Tangente heißt f′ = 0. Die Steigung der Tangente ist der Wert von f′ an dieser Stelle.',
@@ -9458,17 +9459,17 @@ const BANK=[
  hint:'Skizziere einen solchen Graphen: links der Hochpunkt, rechts der Tiefpunkt. Wo steigt f, wo fällt f?',
  lsg:'Skizze: f steigt bis a, fällt von a bis c und steigt ab c.\nAlso f′ > 0 für x < a, f′ < 0 zwischen a und c ✓, f′ > 0 für x > c.\nf′ hat Grad 2, die Nullstellen a und c und ist dazwischen negativ: nach oben offene Parabel ✓\nf′(a) = 0, denn im Hochpunkt ist die Tangente waagrecht. b = f(a) ist die Höhe.\nAn der Stelle a hat f′ eine Nullstelle, keinen Hochpunkt.\nDie Nullstellen von f′ sind die Stellen a und c, nicht die y-Koordinaten b und d.'},
 {id:'m6-ga-fstrich-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Vom Graphen von f′ auf f schließen',text:'Abgebildet ist der Graph der Ableitungsfunktion f′ einer Polynomfunktion f, nicht der Graph von f. Welche zwei Aussagen über f sind richtig?',
- graph:{x:'x',y:'f′(x)',xmin:-3.5,xmax:4.5,xstep:1,ymin:-4,ymax:5,ystep:1,kurven:[{name:'f′',f:'0.5*x^2-0.5*x-3',farbe:'#c0392b'}]},
+ graph:{x:'x',y:'f′(x)',xmin:-4,xmax:5,xstep:1,ymin:-4,ymax:5,ystep:1,kurven:[{name:'f′',f:'0.5*x^2-0.5*x-3',farbe:'#c0392b'}]},
  opts:['f ist im Intervall [−2; 3] streng monoton fallend.','f hat an der Stelle x = 3 eine lokale Minimumstelle.','f hat an der Stelle x = −2 eine lokale Minimumstelle.','f hat an der Stelle x = 0,5 eine lokale Extremstelle.','f(0) = −3'],
  fb:['','','Bei x = −2 wechselt f′ von + nach −: f steigt erst und fällt dann. Das ist eine lokale Maximumstelle.','Bei x = 0,5 hat f′ seinen Tiefpunkt, aber f′(0,5) ≠ 0. Dort fällt f am steilsten (Wendestelle), ein Extremum ist das nicht.','Abgelesen ist f′(0) = −3, die Steigung von f an der Stelle 0. Den Funktionswert f(0) kann man aus dem Graphen von f′ nicht ablesen.'],
  hint:'Wo der Graph von f′ unter der x-Achse liegt, fällt f. Bei einer Nullstelle von f′ zählt der Vorzeichenwechsel: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt.',
  lsg:'Zwischen −2 und 3 liegt der Graph von f′ unter der x-Achse: f fällt dort streng monoton ✓\nBei x = 3 wechselt f′ von − nach +: f fällt und steigt dann, lokale Minimumstelle ✓\nBei x = −2 wechselt f′ von + nach −: lokale Maximumstelle, nicht Minimumstelle.\nBei x = 0,5 ist f′ am kleinsten, aber nicht null: keine Extremstelle von f, sondern die steilste Stelle (Wendestelle).\nf′(0) = −3 ist eine Steigung. Wie hoch der Graph von f liegt, sagt f′ nicht.'},
 {id:'m6-ga-sattel',typ:'teile',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.2',ti:'Nullstelle ohne Vorzeichenwechsel',text:'Abgebildet ist der Graph der Ableitungsfunktion f′ einer Polynomfunktion f. Bei x = 0 berührt der Graph von f′ die x-Achse, bei x = 3 schneidet er sie.',
  graph:{x:'x',y:'f′(x)',xmin:-1.5,xmax:4,xstep:0.5,ymin:-4,ymax:4,ystep:1,kurven:[{name:'f′',f:'0.5*x^3-1.5*x^2',farbe:'#c0392b'}]},teile:[
- {text:'An welcher Stelle hat f eine lokale Extremstelle? x =',f:'3',u:'',pkt:1,lsg:'Bei x = 3 wechselt f′ das Vorzeichen (von − nach +).',err:[['0','Bei x = 0 ist zwar f′(0) = 0, aber f′ wechselt dort das Vorzeichen nicht: f fällt vor und nach 0.']]},
+ {text:'An welcher Stelle x hat f ein lokales Extremum?',f:'3',u:'',pkt:1,lsg:'Bei x = 3 wechselt f′ das Vorzeichen (von − nach +).',err:[['0','Bei x = 0 ist zwar f′(0) = 0, aber f′ wechselt dort das Vorzeichen nicht: f fällt vor und nach 0.']]},
  {typ:'mc',text:'Was für eine Extremstelle ist das?',opts:['eine lokale Minimumstelle (Tiefpunkt)','eine lokale Maximumstelle (Hochpunkt)','gar keine, weil f′ dort steigt'],fb:['','Vorher ist f′ < 0 (f fällt), nachher f′ > 0 (f steigt): Das ist ein Tiefpunkt.','Entscheidend ist der Vorzeichenwechsel von f′ an der Nullstelle: von − nach +.'],pkt:1,lsg:'Links von 3 ist f′ < 0, f fällt. Rechts von 3 ist f′ > 0, f steigt.\nAlso hat f bei x = 3 einen Tiefpunkt.'},
  {typ:'mc',text:'Was hat der Graph von f an der Stelle x = 0?',opts:['einen Sattelpunkt: eine waagrechte Tangente, aber kein Extremum','einen Hochpunkt','einen Tiefpunkt','eine Nullstelle'],fb:['','Für einen Hochpunkt müsste f′ von + nach − wechseln. Hier ist f′ links und rechts von 0 negativ.','Für einen Tiefpunkt müsste f′ von − nach + wechseln. Hier ist f′ links und rechts von 0 negativ.','f′(0) = 0 heißt: Die Tangente ist waagrecht. Ob f(0) = 0 ist, sagt der Graph von f′ nicht.'],pkt:1,lsg:'f′(0) = 0: waagrechte Tangente.\nLinks und rechts von 0 ist f′ < 0: f fällt vorher und nachher.\nAlso kein Extremum, sondern ein Sattelpunkt (Terrassenpunkt).'},
- {text:'Im Intervall [0; 3] fällt f an einer Stelle am steilsten. An welcher? x =',f:'2',u:'',pkt:1,lsg:'Zwischen 0 und 3 fällt f am steilsten dort, wo f′ am kleinsten ist: im Tiefpunkt von f′ bei x = 2 (f′(2) = −2).\nDort ist eine Wendestelle von f.',err:[['-2','−2 ist der Wert f′(2), also die Steigung. Gesucht ist die Stelle.'],['3','Bei x = 3 ist f′(3) = 0: Dort ist f gar nicht steil.']]}],
+ {text:'An welcher Stelle x im Intervall [0; 3] fällt f am steilsten?',f:'2',u:'',pkt:1,lsg:'Zwischen 0 und 3 fällt f am steilsten dort, wo f′ am kleinsten ist: im Tiefpunkt von f′ bei x = 2 (f′(2) = −2).\nDort ist eine Wendestelle von f.',err:[['-2','−2 ist der Wert f′(2), also die Steigung. Gesucht ist die Stelle.'],['3','Bei x = 3 ist f′(3) = 0: Dort ist f gar nicht steil.']]}],
  hint:'Für ein Extremum muss f′ das Vorzeichen wechseln. Die steilste Stelle von f ist ein Hoch- oder Tiefpunkt von f′.'},
 {id:'m6-ga-param-linear',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Lineare Ableitungsfunktion mit Parametern',text:'Die Ableitungsfunktion f′ einer Funktion f ist linear: f′(x) = a · x + b mit a < 0 und b > 0. Welche Aussage über f ist richtig?',
  opts:['f hat an der Stelle x = −[[b | a]] eine lokale Maximumstelle.','f hat an der Stelle x = −[[b | a]] eine lokale Minimumstelle.','f hat an der Stelle x = [[b | a]] eine lokale Maximumstelle.','f hat an der Stelle x = −[[a | b]] eine lokale Maximumstelle.','f hat keine lokale Extremstelle, weil der Graph von f′ eine Gerade ist.'],
@@ -9492,10 +9493,10 @@ const BANK=[
  hint:'Prüfe die waagrechten Tangenten eines Graphen: Hat der andere Graph genau dort Nullstellen?',
  lsg:'g hat waagrechte Tangenten bei x = 1 (Hochpunkt) und x = 3 (Tiefpunkt). Genau dort hat h Nullstellen.\nZwischen 1 und 3 fällt g, dort ist h negativ. Links von 1 und rechts von 3 steigt g, dort ist h positiv.\nAlso ist h die Steigung von g: g ist der Graph von f, h der Graph von f′.\nUmgekehrt passt es nicht: h hat bei x = 2 einen Tiefpunkt, g ist dort aber nicht null.'},
 {id:'m6-ga-st-freibad',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.2',ti:'Besucher im Freibad (Kontext)',
- text:'An einem heißen Sommertag öffnet ein Freibad um 8 Uhr und schließt um 18:30 Uhr. Die Funktion B beschreibt die Anzahl der Personen im Bad (t in Stunden nach Mitternacht). Abgebildet ist der Graph der momentanen Änderungsrate B′ in Personen pro Stunde. Modell: B′(t) = −16 · (t − 8) · (t − 15). Gib Uhrzeiten als Zahl ein, z. B. 13,5 für 13:30 Uhr.',
+ text:'An einem heißen Sommertag öffnet ein Freibad um 8 Uhr und schließt um 18:30 Uhr. Die Funktion B beschreibt die Anzahl der Personen im Bad (t in Stunden nach Mitternacht). Abgebildet ist der Graph der momentanen Änderungsrate B′ in Personen pro Stunde. Modell: B′(t) = −16 · (t − 8) · (t − 15).',
  graph:{x:'t in h',y:'B′(t) in Personen pro h',xmin:8,xmax:19,xstep:1,ymin:-600,ymax:300,ystep:100,kurven:[{name:'B′',f:'-16*(x-8)*(x-15)',von:8,bis:18.5,farbe:'#c0392b'}]},teile:[
- {text:'Um wie viel Uhr sind die meisten Personen im Bad?',f:'15',u:'',pkt:1,lsg:'Bis 15 Uhr ist B′ > 0: Es kommen mehr Personen, als gehen.\nAb 15 Uhr ist B′ < 0: Die Anzahl nimmt ab.\nVorzeichenwechsel von + nach −: Um 15 Uhr sind die meisten Personen im Bad.',err:[['11.5','Um 11:30 Uhr kommen pro Stunde am meisten Personen dazu. Die Anzahl wächst aber weiter, solange B′ > 0 ist.'],['8','Um 8 Uhr ist B′(8) = 0: Das Bad sperrt gerade auf.']]},
- {text:'Zu welchem Zeitpunkt wächst die Anzahl der Personen am schnellsten?',f:'11.5',u:'',pkt:1,lsg:'Gesucht ist der Hochpunkt von B′.\nDer Graph von B′ ist eine nach unten offene Parabel mit den Nullstellen 8 und 15.\nDer Scheitel liegt in der Mitte: t = [[8 + 15 | 2]] = 11,5, also um 11:30 Uhr.',err:[['196','196 Personen pro Stunde ist die größte Zunahme. Gesucht ist der Zeitpunkt.'],['15','Um 15 Uhr ist B′(15) = 0: Die Anzahl wächst dort gar nicht mehr.']]},
+ {text:'Um wie viel Uhr sind die meisten Personen im Bad?',f:'15',erg:'15 Uhr',u:'',eh:'Uhr',pkt:1,lsg:'Bis 15 Uhr ist B′ > 0: Es kommen mehr Personen, als gehen.\nAb 15 Uhr ist B′ < 0: Die Anzahl nimmt ab.\nVorzeichenwechsel von + nach −: Um 15 Uhr sind die meisten Personen im Bad.',err:[['11.5','Um 11:30 Uhr kommen pro Stunde am meisten Personen dazu. Die Anzahl wächst aber weiter, solange B′ > 0 ist.'],['8','Um 8 Uhr ist B′(8) = 0: Das Bad sperrt gerade auf.']]},
+ {text:'Um wie viel Uhr wächst die Anzahl der Personen am schnellsten?',f:'11.5',erg:'11:30 Uhr',u:'',eh:'Uhr',pkt:1,lsg:'Gesucht ist der Hochpunkt von B′.\nDer Graph von B′ ist eine nach unten offene Parabel mit den Nullstellen 8 und 15.\nDer Scheitel liegt in der Mitte: t = [[8 + 15 | 2]] = 11,5, also um 11:30 Uhr.',err:[['196','196 Personen pro Stunde ist die größte Zunahme. Gesucht ist der Zeitpunkt.'],['15','Um 15 Uhr ist B′(15) = 0: Die Anzahl wächst dort gar nicht mehr.']]},
  {text:'Berechne B′(10). Gib das Ergebnis mit Einheit an.',f:'160',u:'',eh:'Personen pro Stunde',pkt:1,lsg:'B′(10) = −16 · (10 − 8) · (10 − 15) = −16 · 2 · (−5) = 160\nUm 10 Uhr nimmt die Anzahl der Personen im Bad momentan um 160 Personen pro Stunde zu.',err:[['-160','Vorzeichen: −16 · 2 · (−5) = +160.']]},
  {typ:'mc',text:'Was gilt um 17 Uhr?',opts:['B′(17) < 0: Es verlassen mehr Personen das Bad, als neue kommen.','B(17) < 0: Es sind weniger als null Personen im Bad.','Um 17 Uhr kommen keine Personen mehr ins Bad.','Um 17 Uhr ist das Bad leer.'],fb:['','Negativ ist die Änderungsrate B′(17), nicht die Anzahl B(17).','B′ ist die Bilanz aus Kommen und Gehen. B′ < 0 heißt nur: Es gehen mehr, als kommen.','Die Anzahl nimmt ab, aber leer ist das Bad erst gegen Schluss. Ein negativer Wert von B′ sagt nur, dass es weniger werden.'],pkt:1,lsg:'B′(17) = −16 · (17 − 8) · (17 − 15) = −16 · 9 · 2 = −288 < 0 (auch am Graphen ablesbar).\nDie Anzahl der Personen nimmt um 17 Uhr ab: Es gehen mehr, als kommen.\nWie viele Personen im Bad sind, kann man aus dem Graphen von B′ nicht ablesen.'}],
  hint:'B′ ist die Änderungsrate: B′ > 0 heißt, die Anzahl wächst. Der höchste Stand ist dort, wo B′ von + nach − wechselt. Am schnellsten wächst B im Hochpunkt von B′.'},
@@ -12254,6 +12255,8 @@ function rechCheck(t,I,input,tol){
   if(!passt)return{ok:false,near:true,code:'rechnung',msg:'Das Ergebnis stimmt. '+(rechM||'Die Rechnung dazu passt noch nicht. Verwende die Zahlen aus der Angabe.')};
   return z.slice(1,-1).every(x=>{const v=calcNum(x);return!isFinite(v)||Math.abs(v-I.V)<=1e-6*Math.max(1,Math.abs(I.V))})?b:{ok:false,near:true,code:'rechnung',msg:'Rechnung und Ergebnis stimmen, aber ein Zwischenschritt passt nicht.'}}
 /* patch345: eh = verlangte Einheit; andere passende Einheiten (0,18 m/h statt 18 cm/h) zählen auch */
+/* patch346: Uhrzeit 11:30 (Uhr) = 11,5 h; bei eh:'Uhr' darf „Uhr“ auch fehlen */
+const uhrA=(x,eh)=>{const m=String(x||'').match(/^\s*(?:um\s+)?(\d{1,2})([:.])([0-5]\d)\s*(uhr|h)?\s*$/i);if(m&&(m[4]||(eh==='Uhr'&&m[2]===':')))return{x:+m[1]+m[3]/60,unit:'h'};const n=String(x||'').match(/^\s*(?:um\s+)?(\d{1,2})\s*uhr\s*([0-5]\d)\s*$/i);if(n)return{x:+n[1]+n[2]/60,unit:'h'};if(eh!=='Uhr')return null;const a=parseAnswer(String(x||'').replace(/^\s*um\s+/i,''));return a&&{...a,unit:a.unit||'h'}};
 function ehCheck(t,I,a,tol){
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl mit Einheit ein.'};
   const {eh,...o}=t,zahl=x=>check({...o,u:'',std:undefined,_p:0},I,String(x).replace('.',','),tol);
@@ -12265,7 +12268,7 @@ function ehCheck(t,I,a,tol){
   if(!sameDim(u.d,t._u.d)||(eh==='°C'&&!t.diff&&/K/.test(un)))return zahl(a.x).ok?{ok:false,near:true,code:'einheit-falsch',msg:`Die Zahl stimmt, aber „${a.unit}“ ist hier nicht die richtige Einheit. Schau in der Angabe nach, in welchen Einheiten die Größen stehen.`}:{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist hier nicht die richtige Einheit. Überleg, welche Größe gesucht ist.`};
   return zahl(x)}
 function check(t,I,input,tol){
-  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
+  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=(t.eh&&uhrA(input,t.eh))||parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -18292,7 +18295,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Den Graphen von f′ skizzieren: vier Schritte",
-    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n**1. Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n\n**2. Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n\n**3. Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n\n**4. Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu in der Kurvendiskussion.",
+    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n1. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n2. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n3. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n4. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu im [[Lernpfad: Kurvendiskussion]].",
     "graphs": [
      {
       "x": "x",
@@ -18384,7 +18387,40 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Jetzt zeichnest du",
-    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So eine Stelle heißt **Sattelpunkt** (auch Terrassenpunkt)."
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2,
+      "xstep": 1,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3"
+       },
+       {
+        "name": "f′",
+        "f": "3*x^2",
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 0,
+        "t": "Sattelpunkt",
+        "pos": "ur"
+       }
+      ],
+      "unter": "Blau: f(x) = x³. Rot: f′(x) = 3x²."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -18470,7 +18506,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wer ist f, wer ist f′?",
-    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, ohne zu sagen, welcher welcher ist.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
+    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
     "graphs": [
      {
       "x": "x",
@@ -36038,7 +36074,7 @@ const SK_KURZ = {
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
-    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.', 'Zeichne den Graphen von f′ selbst.'],
+    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
     ' Zieh den Regler für die Höhe am Start:'
   ],
@@ -36233,7 +36269,7 @@ const SK_FOTO = {
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
-  fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
+  fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { neben: true, k: [], ms: 600, t: 'Oben f, in der Mitte f′, unten f″.' },
@@ -36457,7 +36493,7 @@ async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
     const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
-    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); /* neben: Bild rechts, der folgende Text links */
+    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
     f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
   }));
 }
