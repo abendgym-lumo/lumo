@@ -2277,10 +2277,10 @@ TB('Schritt für Schritt',"""Am ersten Morgen (Tag 0) nimmt die Patientin die er
 
 So geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.** Kurz schreibt man xₙ für die Menge am Tag n:
 
-~ x₀ = 100
-~ x₁ = 0,5 · x₀ + 100 = 0,5 · 100 + 100 = 150
-~ x₂ = 0,5 · x₁ + 100 = 0,5 · 150 + 100 = 175
-~ x₃ = 0,5 · x₂ + 100 = 0,5 · 175 + 100 = 187,5
+~ x₀ = 100 mg
+~ x₁ = 0,5 · x₀ + 100 = 0,5 · 100 + 100 = 150 mg
+~ x₂ = 0,5 · x₁ + 100 = 0,5 · 150 + 100 = 175 mg
+~ x₃ = 0,5 · x₂ + 100 = 0,5 · 175 + 100 = 187,5 mg
 
 [[Klick]]
 
@@ -2309,7 +2309,7 @@ Dann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ.
 
 ~ x = 0,5 · x + 100 | − 0,5 · x
 ~ 0,5 · x = 100 | : 0,5
-~ x = 200
+~ x = 200 mg
 
 Bei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz.
 

@@ -1076,12 +1076,12 @@
 
 /* ===== M6 Lernpfad Differenzengleichungen (AN 1.4, Johannes 26.12.2026, 07:38) ===== */
 {id:'m6-dg-chlor',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.4',ti:'Chlor im Pool',text:'Im Wasser eines Pools zerfallen pro Tag 20 % des Chlors. Jeden Abend werden 30 g Chlor nachgefüllt. xₙ ist die Chlormenge in g am Abend des Tages n nach dem Nachfüllen. Es gilt xₙ₊₁ = 0,8 · xₙ + 30 mit x₀ = 100. Berechne x₁, x₂ und x₃.',
- tab:[['','Chlor in g'],['x₁','?110'],['x₂','?118'],['x₃','?124,4']],gen:[0,0,0.05],
+ tab:[['x₁ =','?110','g'],['x₂ =','?118','g'],['x₃ =','?124,4','g']],formel:true,gen:[0,0,0.05],
  fol:{1:'0.8*c0+30',2:'0.8*c1+30'},
  fb:['x₁ = 0,8 · x₀ + 30','x₂ = 0,8 · x₁ + 30','x₃ = 0,8 · x₂ + 30'],
  fe:{0:[['50','Es zerfallen 20 %, also bleiben 80 %: 0,8 · 100. Du hast mit den 20 % gerechnet.'],['130','Du hast den Zerfall vergessen: Von 100 g bleiben 0,8 · 100 = 80 g, dann kommen 30 g dazu.']]},
  hint:'Setze den vorigen Wert ein: x₁ = 0,8 · x₀ + 30, dann x₂ = 0,8 · x₁ + 30.',
- lsg:'x₁ = 0,8 · 100 + 30 = 110\nx₂ = 0,8 · 110 + 30 = 118\nx₃ = 0,8 · 118 + 30 = 124,4\nDie Chlormenge wächst, aber immer langsamer.'},
+ lsg:'x₁ = 0,8 · 100 + 30 = 110 g\nx₂ = 0,8 · 110 + 30 = 118 g\nx₃ = 0,8 · 118 + 30 = 124,4 g\nDie Chlormenge wächst, aber immer langsamer.'},
 {id:'m6-dg-rehe',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Rehe im Revier',text:'Für die Anzahl der Rehe in einem Revier gilt xₙ₊₁ = 1,05 · xₙ − 40. Dabei ist xₙ die Anzahl nach n Jahren. Welche Aussage passt zu dieser Differenzengleichung?',
  opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
  fb:['','1,05 · xₙ heißt 100 % + 5 %: Der Bestand wächst um 5 %.','Dann wäre xₙ₊₁ = 1,05 · (xₙ − 40). In der Gleichung wird zuerst mit 1,05 multipliziert und dann 40 abgezogen.','Die Änderung ist xₙ₊₁ − xₙ = 0,05 · xₙ − 40. Sie hängt vom Bestand ab.','Bei 1\u00a0000 Rehen ist x₁ = 1\u00a0050 − 40 = 1\u00a0010. Gleich bleibt der Bestand, wenn 0,05 · x = 40 ist, also bei 800 Rehen.'],
