@@ -158,3 +158,9 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .plist li{margin:0 0 .8mm;padding-left:1mm;break-inside:avoid;font-size:inherit}
 #skBlatt .merke .plist{font-size:inherit;padding-left:8mm;margin-bottom:1.5mm}
 #skBlatt .sk-e p:has(+.plist){break-after:avoid}
+/* Graphische Ableitungstabelle (M6): kleine Skizzen links, Regel rechts daneben */
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]){float:left;margin:0 6mm 1mm 0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .ptab{margin:0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) :is(th,td){padding:.5mm 1mm;text-align:center}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .tskz{width:25mm;margin:.3mm auto}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"])~.merke{display:flow-root}

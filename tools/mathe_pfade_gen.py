@@ -386,7 +386,41 @@ Nach 3 Sekunden sind es v(3) = 5 + 2 · 3 = 11 m/s.
 ~ f′(x) = 2 · 3x² − 4 · 2x + 3 − 0
 ~ = 6x² − 8x + 3""",[g_summe])
 
-A('Übung 3: Regeln anwenden',['m-d-ableitung','m6-d-potenz','m6-ar-summe','m6-ar-param-abc','m6-ar-param-stelle'])
+T('Höhere Ableitungen: noch einmal ableiten',"""Das Auto von vorhin gibt Gas. Sein Weg ist s(t) = 5t + t², seine Geschwindigkeit v(t) = 5 + 2t.
+
+**Um wie viel wird es in jeder Sekunde schneller?**
+
+[[Klick]]
+
+Auch v ist eine Funktion, man kann sie wieder ableiten:
+
+~ v′(t) = 2
+
+Das Auto wird in jeder Sekunde um 2 m/s schneller. In der Physik heißt das **Beschleunigung**: a = 2 m/s².
+
+| Größe | [[+]] Funktion |
+| Weg | s(t) = 5t + t² |
+| Geschwindigkeit | v(t) = s′⁠(t) = 5 + 2t |
+| Beschleunigung | a(t) = v′⁠(t) = s″⁠(t) = 2 |
+
+[[Klick]]
+
+Jede Zeile ist die Ableitung der Zeile darüber. Die Beschleunigung ist also die **zweite Ableitung** des Weges. Man schreibt s″(t) und sagt „s zwei Strich von t“.
+
+**Genauso bei der Polynomfunktion von vorhin:** f(x) = 2x³ − 4x² + 3x − 7
+
+[[Klick]]
+
+~ f′(x) = 6x² − 8x + 3
+~ f″(x) = 12x − 8
+~ f‴(x) = 12
+
+> **Höhere Ableitungen**
+> Die Ableitung von f′ heißt **zweite Ableitung** f″, die Ableitung von f″ heißt dritte Ableitung f‴.
+> In der Physik ist die Geschwindigkeit die erste und die Beschleunigung die zweite Ableitung des Weges:
+> ~ v(t) = s′⁠(t)  a(t) = v′⁠(t) = s″⁠(t)""")
+
+A('Übung 3: Regeln anwenden',['m-d-ableitung','m6-ar-summe','m6-ar-zweite','m6-ar-param-abc','m6-ar-param-stelle'])
 
 T('Brüche und Wurzeln ableiten',"""Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.
 
@@ -526,12 +560,13 @@ T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispie
 > | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |
 > | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |
 > | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |
+> | Zweite Ableitung | f′(x) | f″(x) | (5 + 2t)′ = 2 |
 > | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |
 > | Exponentialfunktion | eˣ, aˣ | eˣ, ln(a) · aˣ | (2ˣ)′ = ln(2) · 2ˣ |
 > | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |
 > | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |
 
-Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.
+Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit und s″(t) = a(t) die Beschleunigung.
 
 **Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.
 
@@ -808,12 +843,25 @@ T('Den Graphen von f′ skizzieren: fünf Schritte',"""Das geht auch ohne Funkti
 4. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
 5. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0), (1 | 0) und den Tiefpunkt (0 | −3).
 
-[[Bild fskizzefertig]]
+[[Bild fskizzefertig]]""",[g_kub])
+
+T('Die graphische Ableitungstabelle',"""Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**
+
+[[Klick]]
+
+| f | [[+]] f′ | [[+]] f″ | [[+]] f‴ |
+| Grad 3 | Grad 2 | Grad 1 | Grad 0 |
+| [[Skizze ga-p3]] | [[Skizze ga-p2]] | [[Skizze ga-p1]] | [[Skizze ga-p0]] |
+| [[Skizze ga-n3]] | [[Skizze ga-n2]] | [[Skizze ga-n1]] | [[Skizze ga-n0]] |
+
+[[Klick]]
+
+Oben ist die Zahl vor x³ positiv, unten negativ (alles gespiegelt).
 
 > **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.
-> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).""",[g_kub])
+> Grad 3 → Parabel → Gerade → waagrechte Gerade (die Steigung ist konstant).""")
 
-T('Der NEW-Trick',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
+T('Der NEW-Trick',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
 
 [[Klick]]
 
@@ -822,12 +870,13 @@ T('Der NEW-Trick',"""**Welche besonderen Stellen von f und f′ gehören zusamme
 Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle** (W). Mehr dazu im [[Lernpfad: Kurvendiskussion]].
 
 > **Der NEW-Trick**
-> **N**ullstelle, **E**xtremstelle, **W**endestelle: Bei f′ rückt das Wort **NEW** um einen Platz nach rechts.
-> | f | **N** | **E** | **W** | |
-> | f′ | | **N** | **E** | **W** |
+> **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.
+> | f | **N** | **E** | **W** | | |
+> | f′ | | **N** | **E** | **W** | |
+> | f″ | | | **N** | **E** | **W** |
 > Lies senkrecht:
 > • Wo f eine Extremstelle hat (E), hat f′ eine Nullstelle (N).
-> • Wo f eine Wendestelle hat (W), hat f′ eine Extremstelle (E).
+> • Wo f eine Wendestelle hat (W), hat f′ eine Extremstelle (E) und f″ eine Nullstelle (N).
 
 Unter dem N von f steht nichts: Die Nullstellen von f verraten nichts über f′.""")
 
@@ -877,6 +926,7 @@ Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte 
 
 **Typische Fehler bei der Matura:**
 • Den Hochpunkt von f′ für einen Hochpunkt von f halten
+• Nullstellen von f für Nullstellen von f′ halten
 • Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)
 • Den Vorzeichenwechsel nicht prüfen""",[g_hstrich])
 
@@ -920,13 +970,13 @@ Umgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht
 **Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).""",[g_wer])
 
 T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
-| **NEW** | **NEW**, um einen Platz nach rechts gerückt |
+| **NEW** | **NEW**, um einen Platz nach rechts gerückt (bei f″ um zwei) |
 | steigt | liegt über der x-Achse (f′ > 0) |
 | fällt | liegt unter der x-Achse (f′ < 0) |
 | Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |
 | Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |
 | Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |
-| Wendestelle | Hoch- oder Tiefpunkt |
+| Wendestelle | Hoch- oder Tiefpunkt (f″ hat dort eine Nullstelle) |
 | Polynom vom Grad n | Polynom vom Grad n − 1 |
 | nach oben oder unten verschoben | bleibt gleich |
 
@@ -1027,7 +1077,7 @@ T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, der Graph ist e
 
 [[Klick]]
 
-Bis Tag 5 lenkst du nach links, danach nach rechts. In einer Linkskurve wird die Steigung f′ immer größer, in einer Rechtskurve immer kleiner. Ob f′ zu- oder abnimmt, sagt die Ableitung von f′. Sie heißt **zweite Ableitung** f″:
+Bis Tag 5 lenkst du nach links, danach nach rechts. In einer Linkskurve wird die Steigung f′ immer größer, in einer Rechtskurve immer kleiner. Ob f′ zu- oder abnimmt, sagt die Ableitung von f′, also die **zweite Ableitung** f″:
 
 ~ E′(t) = −6t² + 60t
 ~ E″(t) = −12t + 60
@@ -2443,11 +2493,11 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-differenzengleichungen','m':6,'v':2,'neu':'Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
    'titel':'Differenzengleichungen','beschr':'Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.','schritte':differenzengleichungen},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':12,'neu':'Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':12,'neu':'Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Neuer Schritt zu höheren Ableitungen mit der Beschleunigung. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
-  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neuer Schritt mit dem NEW-Trick, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und dem NEW-Trick für f, f′ und f″, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
   {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
