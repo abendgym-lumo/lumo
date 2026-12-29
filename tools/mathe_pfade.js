@@ -3393,9 +3393,9 @@
   "id": "v-m4-lgs",
   "m": 4,
   "v": 6,
-  "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
+  "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter (AG 2.5, AG 3.4). Etwa 40 Minuten.",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel oder ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3422,27 +3422,31 @@
    },
    {
     "typ": "text",
-    "titel": "Lösungsfälle mit Parameter",
-    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist)."
+    "titel": "Parameter bestimmen",
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p parallel zum Radweg r: 2x + y = 11 ist, mit r ident ist oder normal auf r steht?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel oder ident:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p sogar ident mit r ist, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel, kein gemeinsamer Punkt:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Lösungsfälle",
+    "titel": "Übung 2: Parallel, ident oder normal",
     "aufgaben": [
      "m4-lb-fall",
-     "m4-lb-param"
+     "m4-lb-param",
+     "m4-lb-parallel",
+     "m4-lb-ident",
+     "m4-lb-normal"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten."
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-lb-buchst",
+     "m4-lb-st-2aus5",
      "m4-lb-st-laser"
     ]
    }

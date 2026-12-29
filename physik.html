@@ -7284,19 +7284,19 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const c1=animCtl(box);c1.classList.add('par-sl');
-  const Sa=animSlider(c1,'a',0,9,1,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
+  const Sa=animSlider(c1,'a',-3,9,0.5,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
-  [['schneidend',3,24],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
+  [['schneidend',3,24],['normal',-1.5,18],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
   function mal(){const F=vkStadtG(),X=F.X,Y=F.Y,m=6-a,rs=33-c;let s=F.s;
     const fy=x=>(c-a*x)/3,id=m===0&&rs===0;
     s+=`<clipPath id="${cid}"><rect x="${f1(X(-1))}" y="${f1(Y(11))}" width="${f1(X(11)-X(-1))}" height="${f1(Y(-0.4)-Y(11))}"/></clipPath>`;
     s+=`<g clip-path="url(#${cid})">`+svgL(X(-1),Y(13),X(11),Y(-11),'#1e8449',id?6:3.2)+svgL(X(-1),Y(fy(-1)),X(11),Y(fy(11)),'#1f4e9e',2.6,id?'7 6':'')+'</g>';
     let txt,st,kurz;
-    if(m!==0){const x=rs/m,y=11-2*x;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=vkPkt(X,Y,[x,y],'S','#c0392b',x>8?'ol':'r');
-      kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander in S = ('+abZ(x)+' | '+abZ(y)+').'}
+    if(m!==0){const x=rs/m,y=11-2*x,rw=2*a+3===0;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=(rw?vkRW(X,Y,[x,y],[1,-2],[2,1],'#c0392b',13):'')+vkPkt(X,Y,[x,y],'S','#c0392b',rw?'ol':x>8?'ol':'r');
+      kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander '+(rw?'im rechten Winkel ':'')+'in S = ('+abZ(x)+' | '+abZ(y)+').'+(rw?' Skalarprodukt der Normalvektoren: −1,5 · 2 + 3 · 1 = 0.':'')}
     else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel.'}
     else{st='unendlich viele Lösungen';kurz='0 = 0 ist wahr';txt='II ist das Dreifache von I: Beide Gleichungen beschreiben dieselbe Gerade.'}
-    const II=(a===0?'':(a===1?'':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
+    const II=(a===0?'':(a===1?'':a===-1?'−':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
     const col=m!==0?'#c0392b':rs!==0?'#d35400':'#1e8449';
     s+=svgT(300,44,'I: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,68,'II: '+II,{s:13,b:1,c:'#1f4e9e'});
     s+=svgT(300,104,'3 · I − II:',{s:13})+svgT(300,124,lh+' = '+vkZ(rs),{s:13,b:1});

@@ -1422,41 +1422,57 @@ In einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit
 > **unendlich viele Lösungen**
 > wahre Aussage 0 = 0""")
 
-T('Lösungsfälle mit Parameter', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**
+T('Parameter bestimmen', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p parallel zum Radweg r: 2x + y = 11 ist, mit r ident ist oder normal auf r steht?**
 
 [[Klick]]
 
-Man vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.
+Man vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.
+
+**Parallel oder ident:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p sogar ident mit r ist, entscheidet die rechte Seite: 3 · 11 = 33.
+
+[[Klick]]
+
+**Normal:** Das Skalarprodukt der Normalvektoren ist 0:
+
+~ [[vek a; 3]] · [[vek 2; 1]] = 0
+~ 2a + 3 = 0 | − 3
+~ 2a = −3 | : 2
+~ a = −1,5
+
+[[Klick]]
 
 | a und c | [[+]] Lage von p zu r | [[++]] Lösungen |
-| a ≠ 6 | schneidend | genau eine |
 | a = 6, c ≠ 33 | parallel | keine |
 | a = 6, c = 33 | ident | unendlich viele |
+| a ≠ 6 | schneidend | genau eine |
+| a = −1,5 | schneidend im rechten Winkel | genau eine |
 
 [[Klick]]
 
 [[Animation lgsparam]]
 
-Mit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.
+> **Parameter bestimmen**
+> **parallel, kein gemeinsamer Punkt:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.
+> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.
+> **normal:** Das Skalarprodukt der Normalvektoren ist 0.""")
 
-> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).""")
-
-A('Übung 2: Lösungsfälle', ['m4-lb-fall', 'm4-lb-param'])
+A('Übung 2: Parallel, ident oder normal', ['m4-lb-fall', 'm4-lb-param', 'm4-lb-parallel', 'm4-lb-ident', 'm4-lb-normal'])
 
 T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 | Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |
 | genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |
 | keine Lösung | falsche Aussage wie 0 = 6: parallel |
 | unendlich viele | wahre Aussage 0 = 0: ident |
+| normal | Skalarprodukt der Normalvektoren ist 0 |
 
-**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten.""")
+**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen.""")
 
-A('Selbsttest', ['m4-lb-buchst', 'm4-lb-st-laser'])
+A('Selbsttest', ['m4-lb-buchst', 'm4-lb-st-2aus5', 'm4-lb-st-laser'])
 
-PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
-                        'Lösungsfälle mit Parameter (AG 2.5, AG 3.4). Etwa 40 Minuten.',
+                        'Parameter so bestimmen, dass die Geraden parallel oder ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 
@@ -3000,8 +3016,8 @@ for _kurz, _titel, _zus, _ids in [
    'Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m4-pk-df-pgl', 'm4-pk-df-kd', 'm4-pk-df-k1', 'm4-pk-df-k2', 'm4-pk-df-k3', 'm4-pk-df-2aus5', 'm4-pk-df-luecke', 'm4-pk-df-param', 'm4-pk-df-zuord', 'm4-pk-df-normale', 'm4-pk-df-t2']),
   ('lgs', 'Lagebeziehungen und Gleichungssysteme',
-   'Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-k1', 'm4-pk-lb-k2', 'm4-pk-lb-k3', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-zuord', 'm4-pk-lb-t2'])]:
+   'Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parametern (parallel, ident, normal) und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-k1', 'm4-pk-lb-k2', 'm4-pk-lb-k3', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-ident', 'm4-pk-lb-normal', 'm4-pk-lb-lage', 'm4-pk-lb-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
 # Johannes 27.12.: „Vektor“ statt „Pfeil“, neue Titel der Lernpfade 2 und 3, Eingaben als Spaltenvektor bzw. Punkt (patch162)
@@ -3025,7 +3041,7 @@ for _p in PAKETE:
 for _p in PAKETE:
     if _p['id'] == 'pk-m4-lgs':
         _p['v'] = 3
-        _p['neu'] = 'Fassung 3: ohne die Aufgabe „Schnittpunkt mit Parameterform“ (sie steht weiter in der Aufgabenbank). ' + _p['neu']
+        _p['neu'] = 'Fassung 3: drei neue Aufgaben mit Parametern (ident, normal, Gerade in Parameterform). „Schnittpunkt mit Parameterform“ und „Gleichungssystem und Lösung“ stehen jetzt in der Aufgabenbank. ' + _p['neu']
 # Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
 PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Neu sind zwei Aufgaben, bei denen der Anfangswert nicht gegeben ist (Steigende Mieten, Anfangswert gesucht). Die Zweierschritte sind jetzt in der Aufgabenbank.',
                'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',

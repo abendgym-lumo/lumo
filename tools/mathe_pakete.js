@@ -1029,9 +1029,9 @@
   "id": "pk-m4-lgs",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: ohne die Aufgabe „Schnittpunkt mit Parameterform“ (sie steht weiter in der Aufgabenbank). Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "neu": "Fassung 3: drei neue Aufgaben mit Parametern (ident, normal, Gerade in Parameterform). „Schnittpunkt mit Parameterform“ und „Gleichungssystem und Lösung“ stehen jetzt in der Aufgabenbank. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parametern (parallel, ident, normal) und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
    "m4-pk-lb-schnitt",
    "m4-pk-lb-einsetzen",
@@ -1041,7 +1041,9 @@
    "m4-pk-lb-2aus5",
    "m4-pk-lb-luecke",
    "m4-pk-lb-param",
-   "m4-pk-lb-zuord",
+   "m4-pk-lb-ident",
+   "m4-pk-lb-normal",
+   "m4-pk-lb-lage",
    "m4-pk-lb-t2"
   ]
  },
