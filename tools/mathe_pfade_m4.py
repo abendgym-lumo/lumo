@@ -1500,25 +1500,25 @@ PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Beim Präsent
 #     Aufbau wie OneNote M4Normal_Sicherung26 › Exponentialfunktionen (2.12., 4.12., 11.12.): eigene Zahlen außer dem Sparbuch.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.
+T('Worum geht es?', """Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.
 
-**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch? Und nach t Jahren?**
+**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**
 
 [[Klick]]
 
-[[Animation expkapital]]
+[[Bild ex-tab-start]]
 
 Zu den 100 % kommen jedes Jahr 5 % dazu:
 
 ~ 100 % + 5 % = 105 % = 1,05
 
-| Jahr | [[+]] Rechnung | [[++]] Kapital |
-| 0 | Start | 10 000 € |
-| 1 | 10 000 · 1,05 | 10 500 € |
-| 2 | 10 500 · 1,05 | 11 025 € |
-| 3 | 11 025 · 1,05 | 11 576,25 € |
+Das Kapital wird also jedes Jahr mit 1,05 multipliziert.
+
+**Und nach t Jahren?**
 
 [[Klick]]
+
+[[Animation expkapital]]
 
 Nach t Jahren wurde t-mal mit 1,05 multipliziert:
 

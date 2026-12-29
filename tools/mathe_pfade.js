@@ -3487,7 +3487,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch? Und nach t Jahren?**\n\n[[Klick]]\n\n[[Animation expkapital]]\n\nZu den 100 % kommen jedes Jahr 5 % dazu:\n\n~ 100 % + 5 % = 105 % = 1,05\n\n| Jahr | [[+]] Rechnung | [[++]] Kapital |\n| 0 | Start | 10 000 € |\n| 1 | 10 000 · 1,05 | 10 500 € |\n| 2 | 10 500 · 1,05 | 11 025 € |\n| 3 | 11 025 · 1,05 | 11 576,25 € |\n\n[[Klick]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nWeil t im Exponenten (in der Hochzahl) steht, heißt K eine **Exponentialfunktion**."
+    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**\n\n[[Klick]]\n\n[[Bild ex-tab-start]]\n\nZu den 100 % kommen jedes Jahr 5 % dazu:\n\n~ 100 % + 5 % = 105 % = 1,05\n\nDas Kapital wird also jedes Jahr mit 1,05 multipliziert.\n\n**Und nach t Jahren?**\n\n[[Klick]]\n\n[[Animation expkapital]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nWeil t im Exponenten (in der Hochzahl) steht, heißt K eine **Exponentialfunktion**."
    },
    {
     "typ": "text",
