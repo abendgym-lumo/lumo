@@ -4519,7 +4519,7 @@
    {
     "typ": "text",
     "titel": "Gerade durch zwei Punkte",
-    "text": "Eine Drohne soll von der Startrampe P = (10 | 0 | 0) geradlinig zu einem Balkon in Q = (16 | 18 | 9) fliegen. **Wie lautet eine Gleichung der Geraden durch P und Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]]. Man darf ihn kürzen:\n\n~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n\nDas ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfaches des Richtungsvektors passt, zum Beispiel:\n\n~ g: X = [[vek 16; 18; 9]] + t · [[vek −4; −12; −6]]\n\n**Neu im Raum:** Eine Gleichung ohne Parameter wie a · x + b · y = c gibt es für Geraden im Raum nicht.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb3-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
+    "text": "Eine Drohne soll von der Startrampe P = (10 | 0 | 0) geradlinig zu einem Balkon in Q = (16 | 18 | 9) fliegen. **Wie lautet eine Gleichung der Geraden durch P und Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]]. Hier geht es nur um die Gerade, darum darf man ihn kürzen (bei Bewegungsaufgaben nicht):\n\n~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n\nDas ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfaches des Richtungsvektors passt, zum Beispiel:\n\n~ g: X = [[vek 16; 18; 9]] + t · [[vek −4; −12; −6]]\n\n**Neu im Raum:** Eine Gleichung ohne Parameter wie a · x + b · y = c gibt es für Geraden im Raum nicht.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb3-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
    },
    {
     "typ": "text",

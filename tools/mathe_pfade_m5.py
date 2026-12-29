@@ -1173,7 +1173,7 @@ T('Gerade durch zwei Punkte', """Eine Drohne soll von der Startrampe P = (10 | 0
 
 [[Klick]]
 
-Als Richtungsvektor nimmt man [[→PQ]]. Man darf ihn kürzen:
+Als Richtungsvektor nimmt man [[→PQ]]. Hier geht es nur um die Gerade, darum darf man ihn kürzen (bei Bewegungsaufgaben nicht):
 
 ~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]
 ~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
