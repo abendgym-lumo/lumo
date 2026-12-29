@@ -204,17 +204,7 @@ T('Punkte und Vektoren', """**Was ist der Unterschied zwischen dem Punkt (4 | 2)
 | Punkt A = (1 | 2) | ein Ort im Plan |
 | Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |
 
-Punkte und Vektoren schreibt man mit ihren Koordinaten, entweder nebeneinander in einer Zeile oder untereinander in einer Spalte:
-
-| | Zeilenform | Spaltenform |
-| Punkt A | A = (1 | 2) | A = [[vek 1; 2]] |
-| Vektor [[→AB]] | [[→AB]] = (4 | 2) | [[→AB]] = [[vek 4; 2]] |
-
-In Angaben stehen Punkte meist in Zeilenform. Zum Rechnen schreibt man Punkte und Vektoren meist in Spaltenform, dann stehen die Koordinaten schön untereinander.
-
-> **Zeilenform und Spaltenform**
-> Punkte und Vektoren kann man in Zeilenform oder in Spaltenform schreiben. Gerechnet wird meist in Spaltenform:
-> ~ A = (1 | 2) = [[vek 1; 2]]""")
+Zum Rechnen schreibt man auch Punkte meist untereinander, in Spaltenform: A = (1 | 2) = [[vek 1; 2]].""")
 
 T('Vektoren verschieben', """Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**
 
@@ -348,7 +338,6 @@ T('Das Wichtigste auf einen Blick', """[[Bild pp-ueberblick]]
 | Begriff | Bedeutung und Beispiel |
 | Punkt | ein Ort, z. B. A = (1 | 2) |
 | Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |
-| Zeilen- und Spaltenform | A = (1 | 2) = [[vek 1; 2]], gerechnet wird meist in Spaltenform |
 | Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |
 | Spitze minus Schaft | [[→AB]] = B − A |
 | Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |
@@ -361,9 +350,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild pp-ueberblick]]
 
 A('Selbsttest', ['m4-pp-st-luecke', 'm4-pp-st-olauf'])
 
-PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 11, 'neu': 'Fassung 11: Bilder neben dem Text, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
+PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 11, 'neu': 'Fassung 11: Bilder neben dem Text, Zeilen- und Spaltenform nur noch in einem Satz, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
               'titel': 'Punkte und Vektoren',
-              'beschr': 'Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, '
+              'beschr': 'Orientierungslauf im Park: Punkt und Vektor, Vektoren verschieben (Animation), Spitze minus Schaft, '
                         'Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.',
               'schritte': _s})
 
