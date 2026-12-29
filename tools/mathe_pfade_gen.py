@@ -471,7 +471,7 @@ Beide Wege ergeben nach 3 Sekunden g′(3) = 24 m/s.
 
 Wo man nicht ausmultiplizieren kann, braucht man diese Regel: bei eˣ, sin(x) und cos(x).""",[g_video])
 
-g_exp={'x':'x','y':'y','xmin':-2,'xmax':2.5,'xstep':0.5,'ymin':0,'ymax':10,'ystep':1,
+g_exp={'x':'x','y':'y','xmin':-2,'xmax':3,'xstep':0.5,'ymin':0,'ymax':10,'ystep':1,
   'kurven':[{'name':'f','f':'exp(x)'}],
   'sekante':{'modus':'tangente','b':1,'von':-1.5,'bis':1.5,'schritt':0.1,'var':'x','fn':'f','bn':'x','was':'Steigung','nk':2},
   'neben':True,'unter':'Blau: f(x) = eˣ. Bei x = 1 ist der Funktionswert 2,72 und die Steigung auch.'}
