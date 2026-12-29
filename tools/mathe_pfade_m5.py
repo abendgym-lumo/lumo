@@ -1298,7 +1298,7 @@ Drei Gleichungen, aber nur zwei Unbekannte: Man löst zwei davon und prüft mit 
 
 ~ I + II: 10 + 8t = 50, also t = 5
 
-Probe in III: 3 · 5 = 15, aber rechts steht 20. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**: Wo sie sich von oben gesehen kreuzen, ist A 15 m hoch und B 20 m.
+Probe in III: 3 · 5 = 15, aber rechts steht 20. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist A aber 15 m hoch und B 20 m.
 
 [[Klick]]
 
