@@ -535,12 +535,12 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 [[Klick]]
 
 > **Histogramm**
-> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:
-> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]
+> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit H der Klasse:
+> ~ Höhe = [[H | Klassenbreite]]
 
 Die Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.
 
-Es gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075.""")
+Manchmal steht in der Angabe, dass die Fläche die **relative** Häufigkeit h ist. Dann rechnet man genauso mit h statt H, und alle Flächen zusammen ergeben 1.""")
 
 T('Vorsicht: Diagramme können täuschen', """Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**
 
@@ -565,7 +565,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |
 | Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |
 | Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |
-| Histogramm | Fläche = Häufigkeit (absolut oder relativ), Höhe = [[H | Klassenbreite]] bzw. [[h | Klassenbreite]] |
+| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |
 
 **Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen.""")
 
