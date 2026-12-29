@@ -569,7 +569,7 @@ Dabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.
 [[Klick]]
 
 ~ h′(t) = 18t − 3t²
-~ h′(2) = 36 − 12 = 24
+~ h′(2) = 36 − 12 = 24 cm pro Woche
 
 **Was bedeutet h′(2) = 24 im Zusammenhang?**
 
