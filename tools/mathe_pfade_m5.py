@@ -1189,7 +1189,7 @@ Das ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfache
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
-T('Bewegungen im Raum', """Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt sie, und wann ist sie 30 m hoch?**
+T('Bewegungen im Raum', """Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt sie, und wann ist sie 30 m hoch?**
 
 [[Klick]]
 
@@ -1216,7 +1216,7 @@ Nach 10 Sekunden ist die Drohne 30 m hoch. Ist die 3. Koordinate des Geschwindig
 
 A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung', 'm5-g3-buchst'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 12). Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 12). Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
 
 [[Klick]]
 
@@ -1278,19 +1278,19 @@ Dreimal dasselbe t: Q liegt auf g, die Geraden sind **ident**.
 > | schneidend | nicht parallel | ein Punkt |
 > | windschief | nicht parallel | kein Punkt |""")
 
-T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen, B vom Dach einer Lagerhalle, C von einem Feld:
+T('Schneiden oder windschief?', """Drohne A fliegt auf der Geraden g. Gleichzeitig starten zwei weitere Drohnen, B vom Dach einer Lagerhalle (Gerade h), C von einem Feld (Gerade i):
 
-~ A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
-~ B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
-~ C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
+~ h: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
+~ i: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
 
-Keine zwei Richtungsvektoren sind parallel. **Schneiden die Bahnen von B und C die Bahn von A?**
+Keine zwei Richtungsvektoren sind parallel. **Schneiden h und i die Gerade g?**
 
 [[Klick]]
 
 [[Animation zweidrohnen]]
 
-**A und B:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:
+**g und h:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:
 
 ~ I: 10 + 2t = 5 + 3s
 ~ II: 6t = 45 − 3s
@@ -1314,11 +1314,11 @@ Kontrolle, t = 5 und s = 5 in III einsetzen:
 
 ~ III: 3 · 5 = 15 ≠ 20
 
-Die dritte Gleichung stimmt nicht. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist A aber 15 m hoch und B 20 m.
+Die dritte Gleichung stimmt nicht. g und h haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist g aber 15 m hoch und h 20 m.
 
 [[Klick]]
 
-**A und C:**
+**g und i:**
 
 ~ I: 10 + 2t = 50 − 3s
 ~ II: 6t = 24 + 3s
@@ -1329,7 +1329,7 @@ Wieder berechnet man t und s aus I und II:
 ~ I + II: 10 + 8t = 74, also t = 8
 ~ II: 6 · 8 = 24 + 3s, also s = 8
 
-Kontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
+Kontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i schneiden einander:
 
 ~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]
 

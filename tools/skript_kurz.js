@@ -220,7 +220,7 @@ const SK_FOTO = {
   betrag3d: { neben: true, k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Lampe L = (3 | 2 | 3): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 3 m senkrecht hinauf.' },
   spat: { neben: true, k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   drohne3d: { neben: true, k: ['t = 5'], t: 'Die Drohne A nach 5 Sekunden in (20 | 30 | 15). Gestrichelt: der weitere Weg.' },
-  zweidrohnen: { neben: true, k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (grün) von der Seite: Beim roten Strich verläuft die Bahn von B 5 m über der Bahn von A.' },
+  zweidrohnen: { neben: true, k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Drohne A auf g (blau) und Drohne B auf h (grün) von der Seite: Beim roten Strich verläuft h 5 m über g.' },
   'baum-mit': { neben: true, t: 'Mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { nurHinweis: true, /* das Bild am Anfang zeigt schon dasselbe */ k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
