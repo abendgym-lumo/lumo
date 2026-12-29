@@ -286,7 +286,7 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes-main>h3{font-size:1.6em;margin:4px 0 14px}
 .praes .task.rtx,.praes .task{font-size:inherit!important}
 @container (min-width:800px){.praes .rtx .pgraph{width:clamp(420px,48%,1000px)}
-.praes .merke{clear:both}}
+.praes .merke{clear:both}.praes .rtx .pgraph.bild:has(>svg:is([viewBox="0 0 560 646"],[viewBox="0 0 560 438"]))~.merke{clear:none;display:flow-root}}
 .praes .pgraph .pcap{font-size:.72em}.praes .rtx .pgraph.bild:has(>svg[viewBox="0 0 560 646"]){width:min(48%,calc((100vh - 60px - 9.5em)*.867))}
 .praes .pgraph svg{font-size:15px}
 .praes .opts input{font-size:inherit;width:.8em;height:.8em;margin:0;padding:0;flex:none}
@@ -12859,7 +12859,10 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
   'kd-s':sk('Sattelpunkt: Wendepunkt mit waagrechter Tangente',()=>weg(t=>0.5+3.6*(t-0.5)**3,RE,0,0.5)+weg(t=>0.5+3.6*(t-0.5)**3,LI,0.5,1)+svgL(66,57,142,57,V,3,'7 5')+pkt(0.5,0.5,'S',34)),
   sattel:{w:320,h:190,neben:true,alt:'Graph von f(x) = x³ mit dem Sattelpunkt S(0 | 0). Die Tangente ist dort waagrecht. Links von S ist der Graph rechtsgekrümmt, rechts davon linksgekrümmt, er steigt davor und danach.',
    unter:'Der Graph von f(x) = x³ mit dem Sattelpunkt S.',svg:()=>{const X=x=>160+x*84,Y=y=>96-y*22,z=(a,b,c)=>{let p='';for(let i=0;i<=60;i++){const x=a+(b-a)*i/60;p+=(i?' L':'M')+X(x).toFixed(1)+' '+Y(x**3).toFixed(1)}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`};
-    return svgL(8,96,304,96,'#555',1.6)+svgP([[313,96],[303,91],[303,101]],'#555')+svgT(312,114,'x',{s:16,a:'end'})+svgL(160,186,160,14,'#555',1.6)+svgP([[160,4],[155,14],[165,14]],'#555')+svgT(150,16,'f(x)',{s:16,a:'end'})+z(-1.55,0,RE)+z(0,1.55,LI)+svgL(86,96,234,96,V,3.4,'9 6')+`<circle cx="160" cy="96" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`+svgT(150,84,'S(0 | 0)',{s:17,b:1,a:'end',c:V,bg:'#fff'})}}})}
+    return svgL(8,96,304,96,'#555',1.6)+svgP([[313,96],[303,91],[303,101]],'#555')+svgT(312,114,'x',{s:16,a:'end'})+svgL(160,186,160,14,'#555',1.6)+svgP([[160,4],[155,14],[165,14]],'#555')+svgT(150,16,'f(x)',{s:16,a:'end'})+z(-1.55,0,RE)+z(0,1.55,LI)+svgL(86,96,234,96,V,3.4,'9 6')+`<circle cx="160" cy="96" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`+svgT(150,84,'S(0 | 0)',{s:17,b:1,a:'end',c:V,bg:'#fff'})}},
+  ohneextrem:{w:320,h:190,neben:true,alt:'Graph von f(x) = x³ + x, er steigt überall und hat bei 0 die Wendestelle W. Der Graph von f′ ist eine Parabel, die ganz über der x-Achse liegt.',
+   unter:'f hat keine Extremstelle, f′ hat keine Nullstelle.',svg:()=>{const X=x=>160+x*84,Y=y=>112-y*21,z=(g,a,b,c)=>{let p='';for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;p+=(i?' L':'M')+X(x).toFixed(1)+' '+Y(g(x)).toFixed(1)}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`};
+    return svgL(8,112,304,112,'#555',1.6)+svgP([[313,112],[303,107],[303,117]],'#555')+svgT(312,130,'x',{s:16,a:'end'})+svgL(160,186,160,14,'#555',1.6)+svgP([[160,4],[155,14],[165,14]],'#555')+z(x=>3*x*x+1,-1.05,1.05,'#c0392b')+z(x=>x*x*x+x,-1.24,1.33,'#1f4e9e')+svgT(62,32,'f′',{s:18,b:1,a:'end',c:'#c0392b'})+svgT(282,40,'f',{s:18,b:1,c:'#1f4e9e'})+`<circle cx="160" cy="112" r="6.5" fill="#37474f" stroke="#fff" stroke-width="2"/>`+svgT(170,133,'W',{s:17,b:1,c:'#37474f',bg:'#fff'})}}})}
 /* Ende patch350 */
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}
@@ -14049,7 +14052,7 @@ const SK_FOTO = {
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
-  kurvendiskussion: { neben: true, k: ['NEW einblenden'], sl: [1, 0, 3, 0], ms: 600, t: 'f(x) = x³ + 3x: Der Graph von f′ liegt ganz über der x-Achse, also hat f keine Extremstellen. Eine Wendestelle hat f trotzdem.' },
+  kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
   parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
   bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },

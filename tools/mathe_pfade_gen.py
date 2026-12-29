@@ -1225,7 +1225,11 @@ Der Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen
 
 [[Klick]]
 
-Ja, wenn die Gleichung f′(x) = 0 keine Lösung hat. Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Eine Wendestelle hat sie immer.
+[[Bild ohneextrem]]
+
+Ja, zum Beispiel f(x) = x³ + x. Die Ableitung f′(x) = 3x² + 1 ist immer positiv, also hat die Gleichung f′(x) = 0 keine Lösung. Der Graph von f′ liegt ganz über der x-Achse.
+
+Eine Wendestelle hat eine Polynomfunktion 3. Grades trotzdem immer, hier bei x = 0.
 
 > **Kurvendiskussion in Schritten**
 > 1. f′ und f″ bestimmen.
