@@ -1081,7 +1081,7 @@
  hint:'Setze den vorigen Wert ein: x₁ = 0,8 · x₀ + 30, dann x₂ = 0,8 · x₁ + 30.',
  lsg:'x₁ = 0,8 · 100 + 30 = 110\nx₂ = 0,8 · 110 + 30 = 118\nx₃ = 0,8 · 118 + 30 = 124,4\nDie Chlormenge wächst, aber immer langsamer.'},
 {id:'m6-dg-rehe',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Rehe im Revier',text:'Für die Anzahl der Rehe in einem Revier gilt xₙ₊₁ = 1,05 · xₙ − 40. Dabei ist xₙ die Anzahl nach n Jahren. Welche Aussage passt zu dieser Differenzengleichung?',
- opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
+ opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
  fb:['','1,05 · xₙ heißt 100 % + 5 %: Der Bestand wächst um 5 %.','Dann wäre xₙ₊₁ = 1,05 · (xₙ − 40). In der Gleichung wird zuerst mit 1,05 multipliziert und dann 40 abgezogen.','Die Änderung ist xₙ₊₁ − xₙ = 0,05 · xₙ − 40. Sie hängt vom Bestand ab.','Bei 1\u00a0000 Rehen ist x₁ = 1\u00a0050 − 40 = 1\u00a0010. Gleich bleibt der Bestand, wenn 0,05 · x = 40 ist, also bei 800 Rehen.'],
  hint:'1,05 = 1 + 0,05. Achte auf die Reihenfolge: zuerst multiplizieren, dann subtrahieren.',
  lsg:'1,05 · xₙ: Der Bestand wächst um 5 %.\n− 40: Danach werden 40 Rehe erlegt.'},

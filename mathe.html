@@ -10110,7 +10110,7 @@ const BANK=[
  hint:'Setze den vorigen Wert ein: x₁ = 0,8 · x₀ + 30, dann x₂ = 0,8 · x₁ + 30.',
  lsg:'x₁ = 0,8 · 100 + 30 = 110\nx₂ = 0,8 · 110 + 30 = 118\nx₃ = 0,8 · 118 + 30 = 124,4\nDie Chlormenge wächst, aber immer langsamer.'},
 {id:'m6-dg-rehe',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Rehe im Revier',text:'Für die Anzahl der Rehe in einem Revier gilt xₙ₊₁ = 1,05 · xₙ − 40. Dabei ist xₙ die Anzahl nach n Jahren. Welche Aussage passt zu dieser Differenzengleichung?',
- opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
+ opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
  fb:['','1,05 · xₙ heißt 100 % + 5 %: Der Bestand wächst um 5 %.','Dann wäre xₙ₊₁ = 1,05 · (xₙ − 40). In der Gleichung wird zuerst mit 1,05 multipliziert und dann 40 abgezogen.','Die Änderung ist xₙ₊₁ − xₙ = 0,05 · xₙ − 40. Sie hängt vom Bestand ab.','Bei 1\u00a0000 Rehen ist x₁ = 1\u00a0050 − 40 = 1\u00a0010. Gleich bleibt der Bestand, wenn 0,05 · x = 40 ist, also bei 800 Rehen.'],
  hint:'1,05 = 1 + 0,05. Achte auf die Reihenfolge: zuerst multiplizieren, dann subtrahieren.',
  lsg:'1,05 · xₙ: Der Bestand wächst um 5 %.\n− 40: Danach werden 40 Rehe erlegt.'},
@@ -17579,8 +17579,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-differenzengleichungen",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
+  "v": 2,
+  "neu": "Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
   "titel": "Differenzengleichungen",
   "beschr": "Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.",
   "schritte": [
@@ -17592,12 +17592,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Schritt für Schritt",
-    "text": "Am ersten Morgen (Tag 0) nimmt die Patientin die erste Tablette: Im Körper sind 100 mg. **Wie viel Wirkstoff ist am nächsten Morgen direkt nach der Einnahme im Körper?**\n\n[[Klick]]\n\nÜber Nacht wird die Hälfte abgebaut, es bleiben 50 mg. Dazu kommt die neue Tablette: 50 mg + 100 mg = 150 mg.\n\nSo geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.**\n\n| Tag n | Wirkstoff direkt nach der Einnahme in mg |\n| 0 | 100 |\n| 1 | 0,5 · 100 + 100 = 150 |\n| 2 | 0,5 · 150 + 100 = 175 |\n| 3 | 0,5 · 175 + 100 = 187,5 |\n| 4 | 0,5 · 187,5 + 100 = 193,75 |\n\nKurz schreibt man xₙ für die Menge am Tag n. Dann ist xₙ₊₁ (gelesen „x n plus 1“) die Menge am nächsten Tag. x₀ = 100 ist der Startwert.\n\n> **Differenzengleichung**\n> Eine Differenzengleichung sagt, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet:\n> ~ xₙ₊₁ = 0,5 · xₙ + 100\n> Mit dem Startwert, hier x₀ = 100, rechnet man Schritt für Schritt weiter.\n\n**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass sie die Änderung von einem Tag zum nächsten angibt, also die Differenz xₙ₊₁ − xₙ:\n\n~ xₙ₊₁ − xₙ = 100 − 0,5 · xₙ\n\nVon Tag 0 auf Tag 1 kommen 100 − 50 = 50 mg dazu, von Tag 1 auf Tag 2 nur mehr 100 − 75 = 25 mg."
+    "text": "Am ersten Morgen (Tag 0) nimmt die Patientin die erste Tablette: Im Körper sind 100 mg. **Wie viel Wirkstoff ist am nächsten Morgen direkt nach der Einnahme im Körper?**\n\n[[Klick]]\n\nÜber Nacht wird die Hälfte abgebaut, es bleiben 50 mg. Dazu kommt die neue Tablette: 50 mg + 100 mg = 150 mg.\n\nSo geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.** Kurz schreibt man xₙ für die Menge am Tag n:\n\n~ x₀ = 100\n~ x₁ = 0,5 · x₀ + 100 = 0,5 · 100 + 100 = 150\n~ x₂ = 0,5 · x₁ + 100 = 0,5 · 150 + 100 = 175\n~ x₃ = 0,5 · x₂ + 100 = 0,5 · 175 + 100 = 187,5\n\n[[Klick]]\n\nDas Muster gilt für jeden Tag n. Der nächste Tag ist n + 1 (xₙ₊₁ liest man „x n plus 1“):\n\n~ xₙ₊₁ = 0,5 · xₙ + 100\n\n> **Differenzengleichung**\n> Eine Differenzengleichung gibt an, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet, zum Beispiel in der Form\n> ~ xₙ₊₁ = a · xₙ + b\n> Dazu gehört ein Startwert x₀. Damit rechnet man Schritt für Schritt weiter.\n\n**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass links die Änderung von einem Tag zum nächsten steht, also die Differenz xₙ₊₁ − xₙ:\n\n~ xₙ₊₁ − xₙ = 100 − 0,5 · xₙ\n\nJeden Tag kommen 100 mg dazu, und die Hälfte von xₙ wird abgebaut."
    },
    {
     "typ": "text",
     "titel": "Wohin führt das? Das Gleichgewicht",
-    "text": "Die Zunahme wird jeden Tag kleiner: 50 mg, 25 mg, 12,5 mg, … **Gibt es eine Menge, bei der sich gar nichts mehr ändert?**\n\n[[Klick]]\n\nDann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Nenne diesen Wert x und setze ihn ein:\n\n~ x = 0,5 · x + 100 | − 0,5 · x\n~ 0,5 · x = 100 | : 0,5\n~ x = 200\n\nBei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz. So soll es bei einem Medikament auch sein.\n\n> **Gleichgewicht**\n> Ändert sich der Wert nicht mehr, ist xₙ₊₁ = xₙ = x:\n> ~ x = 0,5 · x + 100 ⇒ x = 200\n> Liegt der Faktor vor xₙ zwischen 0 und 1, nähern sich die Werte dem Gleichgewicht.\n\n**Probier es aus:** Was passiert, wenn die Patientin 150 mg pro Tag nimmt (b = 150)? Und wenn ihr Körper über Nacht nur 40 % abbaut (a = 0,6)? Stell es mit den Reglern ein.\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nMit 150 mg pro Tag pendelt sich die Menge bei 300 mg ein. Baut der Körper nur 40 % ab, liegt das Gleichgewicht bei 250 mg: Aus x = 0,6 · x + 100 folgt 0,4 · x = 100."
+    "text": "Die Zunahme wird jeden Tag kleiner: 50 mg, 25 mg, 12,5 mg, … **Gibt es eine Menge, bei der sich gar nichts mehr ändert?**\n\n[[Klick]]\n\n[[Animation differenzen]]\n\nDann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Diesen Wert nennt man x und setzt ihn ein:\n\n~ x = 0,5 · x + 100 | − 0,5 · x\n~ 0,5 · x = 100 | : 0,5\n~ x = 200\n\nBei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz.\n\n> **Gleichgewicht**\n> Im Gleichgewicht ändert sich der Wert nicht mehr: xₙ₊₁ = xₙ = x. Man löst die Gleichung\n> ~ x = a · x + b\n> nach x. Für 0 < a < 1 nähern sich die Werte dem Gleichgewicht.\n\n**Probier es aus:** Was passiert, wenn die Patientin 150 mg pro Tag nimmt (b = 150)? Und wenn ihr Körper über Nacht nur 40 % abbaut (a = 0,6)? Stell es mit den Reglern ein.\n\n[[Klick]]\n\nMit 150 mg pro Tag pendelt sich die Menge bei 300 mg ein. Baut der Körper nur 40 % ab, liegt das Gleichgewicht bei 250 mg: Aus x = 0,6 · x + 100 folgt 0,4 · x = 100."
    },
    {
     "typ": "aufgaben",
@@ -17611,12 +17611,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Linear, exponentiell und dazwischen",
-    "text": "Lineares und exponentielles Wachstum kennst du schon. Auch sie lassen sich als Differenzengleichung schreiben. Der Unterschied steckt in der absoluten und der relativen Änderung (siehe [[Lernpfad: Änderungsraten]]):\n\n| Modell | Gleichung | Was bleibt gleich? |\n| linear | xₙ₊₁ = xₙ + d | Änderung d |\n| exponentiell | xₙ₊₁ = a · xₙ | Faktor a |\n| gemischt | xₙ₊₁ = a · xₙ + b | nichts |\n\nLinear bleibt die absolute Änderung gleich, exponentiell die relative. Beim gemischten Modell hängt die Änderung von xₙ ab.\n\n**Beispiele:** Ins Sparschwein kommen jede Woche 5 €: xₙ₊₁ = xₙ + 5. Bakterien vermehren sich um 10 % pro Stunde: xₙ₊₁ = 1,1 · xₙ. Beim Medikament wird halbiert, und 100 mg kommen dazu: xₙ₊₁ = 0,5 · xₙ + 100.\n\n**Probier es aus:** Wähle in der Animation „linear“, „exponentiell“ und „Abnahme“. Woran erkennst du die Modelle an den Punkten?\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nLinear: Die Punkte liegen auf einer Geraden, die Abstände sind immer gleich. Exponentiell: Die Abstände wachsen oder schrumpfen bei jedem Schritt mit demselben Faktor. Gemischt mit 0 < a < 1: Die Punkte nähern sich dem Gleichgewicht.\n\nBei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ."
+    "text": "Auch lineares und exponentielles Wachstum lassen sich als Differenzengleichung schreiben. **Woran erkennst du die Modelle an den Punkten?**\n\n[[Bild dg-modelle]]\n\n[[Klick]]\n\n| Modell | Gleichung | Merkmal |\n| linear | xₙ₊₁ = xₙ + d | absolute Änderung immer gleich |\n| exponentiell | xₙ₊₁ = a · xₙ | relative Änderung immer gleich |\n| gemischt | xₙ₊₁ = a · xₙ + b | Änderung hängt von xₙ ab |\n\n[[Klick]]\n\nBei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ."
    },
    {
     "typ": "text",
     "titel": "Aus dem Text aufstellen",
-    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Um 10 % mehr: Faktor 1,1. Um 10 % weniger: Faktor 0,9.\n> Feste Mengen dazu oder weg: + b oder − b.\n> Zuerst multiplizieren, dann addieren heißt a · xₙ + b. Auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten."
+    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Zunahme um p %: Faktor a = 1 + [[p | 100]]. Abnahme um p %: Faktor a = 1 − [[p | 100]].\n> Feste Mengen kommen als + b oder − b dazu. Dabei auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten."
    },
    {
     "typ": "aufgaben",
@@ -17630,14 +17630,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | So geht es |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.\n\n**Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen."
+    "text": "| Begriff | Bedeutung |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.\n\n**Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m6-dg-st-2aus5",
-     "m6-dg-st-luecke",
      "m6-dg-st-see"
     ]
    }
@@ -28418,8 +28417,8 @@ function dgBox(box){
     const xs=[x0];for(let k=1;k<=15;k++)xs.push(a*xs[k-1]+b);
     const gl=Math.abs(a-1)>1e-9?b/(1-a):null;
     const zeigeGl=gl!=null&&Math.abs(b)>1e-9&&gl>=0&&gl<=450;
-    if(zeigeGl){q+=`<line x1="${f1(X(0))}" y1="${f1(Y(gl))}" x2="${f1(X(15))}" y2="${f1(Y(gl))}" stroke="#e67e22" stroke-width="2.4" stroke-dasharray="8 5"/>`;
-      q+=abT(X(0)+12,gl>400?Y(gl)+20:Y(gl)-9,'Gleichgewicht '+abZ(gl,1),{a:'start',c:'#b9600f',s:13})}
+    if(zeigeGl){q+=`<line x1="${f1(X(0))}" y1="${f1(Y(gl))}" x2="${f1(X(15))}" y2="${f1(Y(gl))}" stroke="#8e24aa" stroke-width="2.4" stroke-dasharray="8 5"/>`;
+      q+=abT(X(0)+12,gl>400?Y(gl)+20:Y(gl)-9,'Gleichgewicht '+abZ(gl,1),{a:'start',c:'#8e24aa',s:13})}
     let raus=false;
     for(let k=0;k<=N;k++){const v=xs[k];if(v<-1e-9||v>450+1e-9){raus=true;continue}q+=abPkt(X(k),Y(v),k===N?'#c0392b':'#1f4e9e',k===N?7:5.5)}
     const yN=xs[N];if(yN>=0&&yN<=450){const nah=zeigeGl&&Math.abs(Y(yN)-Y(gl))<18,unten=yN>380||(nah&&yN<=gl);q+=abT(X(N)+(N>12?-10:10),Y(yN)+(unten?22:-12),'x'+dgSub(N)+' = '+abZ(yN,1),{a:N>12?'end':'start',c:'#c0392b',s:13})}
@@ -28437,7 +28436,7 @@ function dgBox(box){
     pd.className='par-d ok';pd.textContent=t;
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Punkte x₀ bis x'+dgSub(N)+' für '+term+', x₀ = '+abZ(x0,0)+'. '+t)}">${q}</svg>`}
   mal()}
-ANIM.differenzen={unter:'Stelle a, b und den Startwert x₀ ein. Die Punkte zeigen x₀, x₁, x₂, … Orange gestrichelt: das Gleichgewicht, bei dem sich der Wert nicht mehr ändert.',init(box){dgBox(box)}};
+ANIM.differenzen={unter:'Stelle a, b und den Startwert x₀ ein. Die Punkte zeigen x₀, x₁, x₂, … Violett gestrichelt: das Gleichgewicht, bei dem sich der Wert nicht mehr ändert.',init(box){dgBox(box)}};
 
 /* ---------- patch117: M5 Mehrstufige Zufallsexperimente (WS 2.3, Johannes 26.12., 07:44) ----------
    bmBaum(o): Baumdiagramm von links nach rechts für Bilder und die Simulation baum-mit / baum-ohne.
@@ -30850,6 +30849,10 @@ function aeBild(art){let s='';const ox=58,oy=236,X=x=>ox+x*50,Y=y=>oy-y*40,f=x=>
     s+=ge(0.44*a,0.1,4.7,V,2.8)+exKurve(X,Y,f,0,4.4,0,6,LF_B,3);[4.1,2.9].forEach(q=>{s+=abPkt(X(q),Y(f(q)),LF_R,4.5)});
     s+=abPkt(X(a),Y(fa),'#222',5.5)+abT(X(3.55),Y(fa+1.33)+26,'Tangente',{s:14,a:'start',c:V})+abT(X(2.7),Y(3.6),'Sekanten',{s:14,a:'end',c:LF_R})}
   return s} //aeBild
+function dgModelle(){let s='';[['linear',1,1,1],['exponentiell',1.35,0,1],['gemischt',0.6,3.2,1]].forEach(([n,a,b,x0],k)=>{const ox=22+k*188,oy=150,X=i=>ox+14+i*22,Y=v=>oy-v*13;let v=x0;
+    s+=exPfeil(ox,oy,ox+158,oy,'#333',1.5)+exPfeil(ox,oy,ox,22,'#333',1.5)+abT(ox+158,oy+18,'n',{s:14,a:'end'})+abT(ox+7,28,'xₙ',{s:14,a:'start'})+abT(ox+82,14,n,{s:15,c:LF_B});
+    if(b&&a<1)s+=svgL(ox,Y(b/(1-a)),ox+150,Y(b/(1-a)),'#8e24aa',2,'6 5');
+    for(let i=0;i<=6;i++){s+=abPkt(X(i),Y(v),LF_B,5);v=a*v+b}});return s} //dgModelle
 function exPfeil(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=8,b=0.45;
   return svgL(x1,y1,x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7,c,w||2)+`<path d="M${f1(x2)},${f1(y2)} L${f1(x2-h*Math.cos(a-b))},${f1(y2-h*Math.sin(a-b))} L${f1(x2-h*Math.cos(a+b))},${f1(y2-h*Math.sin(a+b))} Z" fill="${c}"/>`}
 /* gebogener Pfeil am Tabellenrand von Zeile y1 zu Zeile y2, dx < 0 links, dx > 0 rechts */
@@ -33728,6 +33731,7 @@ const BILDER={
  'lf-k-scooter':{w:350,h:257,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 8 Minuten. Der Graph beginnt im Punkt (0 | 1). Rotes Steigungsdreieck von x = 0 bis 1: 1 nach rechts, 0,25 nach oben. Grünes Steigungsdreieck von x = 2 bis 6: 4 nach rechts, 4 mal 0,25 = 1 nach oben.',svg:()=>lfBild('k-scooter')},
  'ae-sekante':{w:390,h:262,neben:true,alt:'Allgemeine Skizze: Der Graph von f geht durch die Punkte (a | f(a)) und (b | f(b)). Rot gestrichelt die Sekante durch beide Punkte. Grün das Steigungsdreieck mit den Seiten b minus a und f(b) minus f(a).',svg:()=>aeBild('sekante')},
  'ae-tangente':{w:330,h:262,neben:true,alt:'Allgemeine Skizze: Der Graph von f und zwei rot gestrichelte Sekanten durch den Punkt (a | f(a)). Der zweite Schnittpunkt rückt immer näher an a heran, die Sekanten nähern sich der violetten Tangente.',svg:()=>aeBild('tangente')},
+ 'dg-modelle':{w:560,h:174,alt:'Drei Punktfolgen über n. Linear: Die Punkte liegen auf einer steigenden Geraden. Exponentiell: Die Abstände werden immer größer. Gemischt: Die Punkte nähern sich von unten der violett gestrichelten Linie des Gleichgewichts.',svg:()=>dgModelle()},
  'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck ab dem Punkt (0 | d): 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
  'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 4. Start im Punkt (0 | 4) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.',svg:()=>lfBild('zeichnen')},
  'lf-achsen':{w:330,h:230,neben:true,alt:'Graph von g(x) = 0,5 · x − 2. Rot der Schnittpunkt mit der senkrechten Achse (0 | −2), grün der Schnittpunkt mit der waagrechten Achse N = (4 | 0).',svg:()=>lfBild('achsen')},
@@ -36075,6 +36079,8 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M6 */
+  differenzen: { neben: true, t: 'Die Punkte zeigen x₀, x₁, x₂, … Violett: das Gleichgewicht.' },
   /* M4 Winkelfunktionen */
   wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },

@@ -2317,48 +2317,50 @@ TB('Schritt für Schritt',"""Am ersten Morgen (Tag 0) nimmt die Patientin die er
 
 Über Nacht wird die Hälfte abgebaut, es bleiben 50 mg. Dazu kommt die neue Tablette: 50 mg + 100 mg = 150 mg.
 
-So geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.**
+So geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.** Kurz schreibt man xₙ für die Menge am Tag n:
 
-| Tag n | Wirkstoff direkt nach der Einnahme in mg |
-| 0 | 100 |
-| 1 | 0,5 · 100 + 100 = 150 |
-| 2 | 0,5 · 150 + 100 = 175 |
-| 3 | 0,5 · 175 + 100 = 187,5 |
-| 4 | 0,5 · 187,5 + 100 = 193,75 |
+~ x₀ = 100
+~ x₁ = 0,5 · x₀ + 100 = 0,5 · 100 + 100 = 150
+~ x₂ = 0,5 · x₁ + 100 = 0,5 · 150 + 100 = 175
+~ x₃ = 0,5 · x₂ + 100 = 0,5 · 175 + 100 = 187,5
 
-Kurz schreibt man xₙ für die Menge am Tag n. Dann ist xₙ₊₁ (gelesen „x n plus 1“) die Menge am nächsten Tag. x₀ = 100 ist der Startwert.
+[[Klick]]
+
+Das Muster gilt für jeden Tag n. Der nächste Tag ist n + 1 (xₙ₊₁ liest man „x n plus 1“):
+
+~ xₙ₊₁ = 0,5 · xₙ + 100
 
 > **Differenzengleichung**
-> Eine Differenzengleichung sagt, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet:
-> ~ xₙ₊₁ = 0,5 · xₙ + 100
-> Mit dem Startwert, hier x₀ = 100, rechnet man Schritt für Schritt weiter.
+> Eine Differenzengleichung gibt an, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet, zum Beispiel in der Form
+> ~ xₙ₊₁ = a · xₙ + b
+> Dazu gehört ein Startwert x₀. Damit rechnet man Schritt für Schritt weiter.
 
-**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass sie die Änderung von einem Tag zum nächsten angibt, also die Differenz xₙ₊₁ − xₙ:
+**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass links die Änderung von einem Tag zum nächsten steht, also die Differenz xₙ₊₁ − xₙ:
 
 ~ xₙ₊₁ − xₙ = 100 − 0,5 · xₙ
 
-Von Tag 0 auf Tag 1 kommen 100 − 50 = 50 mg dazu, von Tag 1 auf Tag 2 nur mehr 100 − 75 = 25 mg.""")
+Jeden Tag kommen 100 mg dazu, und die Hälfte von xₙ wird abgebaut.""")
 
 TB('Wohin führt das? Das Gleichgewicht',"""Die Zunahme wird jeden Tag kleiner: 50 mg, 25 mg, 12,5 mg, … **Gibt es eine Menge, bei der sich gar nichts mehr ändert?**
 
 [[Klick]]
 
-Dann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Nenne diesen Wert x und setze ihn ein:
+[[Animation differenzen]]
+
+Dann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Diesen Wert nennt man x und setzt ihn ein:
 
 ~ x = 0,5 · x + 100 | − 0,5 · x
 ~ 0,5 · x = 100 | : 0,5
 ~ x = 200
 
-Bei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz. So soll es bei einem Medikament auch sein.
+Bei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz.
 
 > **Gleichgewicht**
-> Ändert sich der Wert nicht mehr, ist xₙ₊₁ = xₙ = x:
-> ~ x = 0,5 · x + 100 ⇒ x = 200
-> Liegt der Faktor vor xₙ zwischen 0 und 1, nähern sich die Werte dem Gleichgewicht.
+> Im Gleichgewicht ändert sich der Wert nicht mehr: xₙ₊₁ = xₙ = x. Man löst die Gleichung
+> ~ x = a · x + b
+> nach x. Für 0 < a < 1 nähern sich die Werte dem Gleichgewicht.
 
 **Probier es aus:** Was passiert, wenn die Patientin 150 mg pro Tag nimmt (b = 150)? Und wenn ihr Körper über Nacht nur 40 % abbaut (a = 0,6)? Stell es mit den Reglern ein.
-
-[[Animation differenzen]]
 
 [[Klick]]
 
@@ -2366,26 +2368,20 @@ Mit 150 mg pro Tag pendelt sich die Menge bei 300 mg ein. Baut der Körper nur 4
 
 A('Übung 1',['m6-dg-chlor','m6-dg-rehe','m6-dg-dosis'])
 
-TB('Linear, exponentiell und dazwischen',"""Lineares und exponentielles Wachstum kennst du schon. Auch sie lassen sich als Differenzengleichung schreiben. Der Unterschied steckt in der absoluten und der relativen Änderung (siehe [[Lernpfad: Änderungsraten]]):
+TB('Linear, exponentiell und dazwischen',"""Auch lineares und exponentielles Wachstum lassen sich als Differenzengleichung schreiben. **Woran erkennst du die Modelle an den Punkten?**
 
-| Modell | Gleichung | Was bleibt gleich? |
-| linear | xₙ₊₁ = xₙ + d | Änderung d |
-| exponentiell | xₙ₊₁ = a · xₙ | Faktor a |
-| gemischt | xₙ₊₁ = a · xₙ + b | nichts |
-
-Linear bleibt die absolute Änderung gleich, exponentiell die relative. Beim gemischten Modell hängt die Änderung von xₙ ab.
-
-**Beispiele:** Ins Sparschwein kommen jede Woche 5 €: xₙ₊₁ = xₙ + 5. Bakterien vermehren sich um 10 % pro Stunde: xₙ₊₁ = 1,1 · xₙ. Beim Medikament wird halbiert, und 100 mg kommen dazu: xₙ₊₁ = 0,5 · xₙ + 100.
-
-**Probier es aus:** Wähle in der Animation „linear“, „exponentiell“ und „Abnahme“. Woran erkennst du die Modelle an den Punkten?
-
-[[Animation differenzen]]
+[[Bild dg-modelle]]
 
 [[Klick]]
 
-Linear: Die Punkte liegen auf einer Geraden, die Abstände sind immer gleich. Exponentiell: Die Abstände wachsen oder schrumpfen bei jedem Schritt mit demselben Faktor. Gemischt mit 0 < a < 1: Die Punkte nähern sich dem Gleichgewicht.
+| Modell | Gleichung | Merkmal |
+| linear | xₙ₊₁ = xₙ + d | absolute Änderung immer gleich |
+| exponentiell | xₙ₊₁ = a · xₙ | relative Änderung immer gleich |
+| gemischt | xₙ₊₁ = a · xₙ + b | Änderung hängt von xₙ ab |
 
-Bei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ.""")
+[[Klick]]
+
+Bei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ.""")
 
 TB('Aus dem Text aufstellen',"""In einem Teich leben 1\u00a0000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**
 
@@ -2395,7 +2391,7 @@ Zuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:
 
 ~ xₙ₊₁ = 1,1 · xₙ − 150
 
-Der Startwert ist x₀ = 1\u00a0000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).
+Der Startwert ist x₀ = 1\u00a0000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).
 
 **Kann man auf Dauer jedes Jahr 150 Fische fangen?**
 
@@ -2407,9 +2403,8 @@ Der Startwert ist x₀ = 1\u00a0000. Die Reihenfolge zählt: Würde zuerst gefan
 Der Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1\u00a0500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1\u00a0500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.
 
 > **Differenzengleichung aufstellen**
-> Um 10 % mehr: Faktor 1,1. Um 10 % weniger: Faktor 0,9.
-> Feste Mengen dazu oder weg: + b oder − b.
-> Zuerst multiplizieren, dann addieren heißt a · xₙ + b. Auf die Reihenfolge im Text achten.
+> Zunahme um p %: Faktor a = 1 + [[p | 100]]. Abnahme um p %: Faktor a = 1 − [[p | 100]].
+> Feste Mengen kommen als + b oder − b dazu. Dabei auf die Reihenfolge im Text achten.
 
 **Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**
 
@@ -2421,7 +2416,7 @@ Höchstens so viele, wie dazukommen: 10 % von 1\u00a0000, also 100 Fische pro Ja
 
 A('Übung 2',['m6-dg-kredit','m6-dg-aenderung','m6-dg-param'])
 
-TB('Das Wichtigste auf einen Blick',"""| Was? | So geht es |
+TB('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Differenzen\u00adgleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |
 | Startwert | x₀, damit rechnet man Schritt für Schritt weiter |
 | Änderung pro Schritt | xₙ₊₁ − xₙ |
@@ -2435,13 +2430,13 @@ Technologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire
 
 **Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen.""")
 
-A('Selbsttest',['m6-dg-st-2aus5','m6-dg-st-luecke','m6-dg-st-see'])
+A('Selbsttest',['m6-dg-st-2aus5','m6-dg-st-see'])
 differenzengleichungen=schritte
 
 
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-differenzengleichungen','m':6,'v':1,'neu':'Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
+  {'id':'v-m6-differenzengleichungen','m':6,'v':2,'neu':'Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
    'titel':'Differenzengleichungen','beschr':'Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.','schritte':differenzengleichungen},
   {'id':'v-m6-ableitungsregeln','m':6,'v':11,'neu':'Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 80 Minuten.','schritte':ableitungsregeln},
