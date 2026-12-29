@@ -1564,17 +1564,7 @@ Ein Jahr weiter heißt mal 1,05. Ein Jahr zurück heißt durch 1,05:
 
 Ein Jahr früher hätten 9 523,81 € gereicht.
 
-**Und 3 Jahre früher?**
-
-[[Klick]]
-
-~ 10 000 : 1,05³ ≈ 8 638,38
-
-Statt zu dividieren, kann man auch mit einer negativen Hochzahl multiplizieren. Das ist dasselbe:
-
-| zurück | dividieren | multiplizieren |
-| 1 Jahr | : 1,05 | · 1,05⁻¹ |
-| 3 Jahre | : 1,05³ | · 1,05⁻³ |
+Statt durch 1,05 zu dividieren, kann man auch mit 1,05⁻¹ multiplizieren. Das ist dasselbe.
 
 **Nach 3 Jahren sind 11 576,25 € auf dem Sparbuch. Wie viel ist es nach 10 Jahren?**
 
@@ -1585,6 +1575,8 @@ Vom 3. bis zum 10. Jahr sind es 7 Jahre:
 ~ 11 576,25 · 1,05⁷ ≈ 16 288,95
 
 Nach 10 Jahren sind 16 288,95 € auf dem Sparbuch.
+
+Zurück vom 10. zum 3. Jahr dividiert man durch 1,05⁷ oder multipliziert mit 1,05⁻⁷.
 
 **Nach wie vielen Jahren sind zum ersten Mal mehr als 20 000 € auf dem Sparbuch?**
 
