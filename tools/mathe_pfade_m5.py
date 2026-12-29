@@ -947,13 +947,17 @@ T('Worum geht es?', """Die Spinne Lotti wohnt in der hinteren linken Ecke ihres 
 
 [[Bild zimmer]]
 
-In der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).
+In der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben:
 
-In diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren.""")
+~ F = (4 | 4 | 2)
 
-T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**
+Alles, was du über Vektoren in der Ebene weißt, gilt auch im Raum, nur mit einer Koordinate mehr.""")
+
+T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate von F = (4 | 4 | 2) gehört zu welcher Richtung?**
 
 [[Klick]]
+
+[[Animation raum3d]]
 
 | Achse | Richtung | [[+]] Koordinate von F |
 | x-Achse | nach vorne | 4 |
@@ -962,17 +966,14 @@ T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort geh
 
 [[Klick]]
 
-Zur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
+Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
 
 **Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.
 
-[[Animation raum3d]]
-
 > **Punkte im Raum**
 > [[Bild mb3-punkt]]
-> Ein Punkt im Raum hat drei Koordinaten:
 > ~ P = (p₁ | p₂ | p₃)
-> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0).""")
+> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse.""")
 
 T('Vom Punkt zum Vektor', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**
 
@@ -980,42 +981,41 @@ T('Vom Punkt zum Vektor', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zu
 
 [[Bild zimmer-flug]]
 
-Wie in der Ebene (aus dem Lernpfad **Punkte und Vektoren** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:
+Wie in der Ebene gilt Spitze minus Schaft:
 
 ~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]
 
-| Koordinate | Bedeutung |
-| 1. Koordinate −1 | 1 m nach hinten |
-| 2. Koordinate −2 | 2 m nach links |
-| 3. Koordinate 1 | 1 m hinauf |
+Die Fliege fliegt also 1 m nach hinten, 2 m nach links und 1 m hinauf.
 
 Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 
-~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]
-~ = [[vek 3; 2; 3]] = L
+~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]]
 
 > **Vektor zwischen zwei Punkten**
 > [[Bild mb3-vektor]]
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
-> ~ B = A + [[→AB]] (Punkt plus Vektor)
-> Ein Vektor im Raum hat drei Koordinaten.""")
+> ~ B = A + [[→AB]] (Punkt plus Vektor)""")
 
 T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**
 
 [[Klick]]
 
-Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
-
 [[Animation betrag3d]]
+
+Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
 
 ~ |[[→OG]]| = √(4² + 4²) = √32
 ~ |[[→OF]]| = √(32 + 2²) = √36 = 6
 
-Der Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:
+[[Klick]]
+
+In einem Schritt gerechnet:
+
+~ |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6
+
+Der Faden ist 6 m lang. Genauso erhält man, wie weit die Fliege von F zur Lampe fliegt:
 
 ~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45
-
-Die Fliege fliegt also etwa 2,45 m weit.
 
 > **Länge (Betrag) eines Vektors im Raum**
 > [[Bild mb3-laenge]]
@@ -1032,22 +1032,18 @@ T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m 
 
 Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
 
-Auch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].
-
-**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**
+**Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**
 
 [[Klick]]
 
 Sie ist um die Hälfte von [[→FL]] weitergekommen:
 
 ~ M = F + 0,5 · [[→FL]]
-~ = [[vek 4 − 0,5; 4 − 1; 2 + 0,5]]
-~ = [[vek 3,5; 3; 2,5]]
+~ = [[vek 4; 4; 2]] + 0,5 · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]
 
-Kürzer rechnet man mit dem Mittelwert der Koordinaten:
+Kürzer geht es mit dem Mittelwert der Koordinaten:
 
-~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]]
-~ = [[vek 3,5; 3; 2,5]]
+~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]] = [[vek 3,5; 3; 2,5]]
 
 > **Rechnen mit Vektoren im Raum**
 > Man rechnet Koordinate für Koordinate:
@@ -1062,7 +1058,7 @@ T('Der Spat', """In Lottis Zimmer steht ein Regal, das beim Aufbauen schief gera
 
 [[Animation spat]]
 
-Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
+Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
 
 | Weg | [[+]] Vektor |
 | A nach C | [[→AC]] = [[→a]] + [[→b]] |
@@ -1072,42 +1068,39 @@ Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum s
 
 [[Klick]]
 
-Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
+**Mit Koordinaten:** Für A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]] ist
 
 ~ G = A + [[→a]] + [[→b]] + [[→c]]
-~ = [[vek 3 − 3 − 1; 5 + 1 + 1; 3]]
-~ = [[vek −1; 7; 3]]
+~ = [[vek 3 + 0 − 3 − 1; 0 + 5 + 1 + 1; 0 + 0 + 0 + 3]] = [[vek −1; 7; 3]]
 
 > **Spat (Parallelepiped)**
 > [[Bild mb3-spat]]
-> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus.""")
+> Gegenüberliegende Kanten gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus.""")
 
 T('Parallel oder normal?', """Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**
 
 [[Klick]]
 
-Die Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:
-
 ~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]
 
-[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.
+[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].
 
-~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0
+~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0
 
-Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].
+Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].
 
-Im Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.
+[[Klick]]
+
+**Neu im Raum:** Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Sie sind aber nicht parallel zueinander. Zu einem Vektor gibt es im Raum unendlich viele Richtungen, die normal darauf stehen.
 
 > **Parallel und normal im Raum**
 > [[Bild mb3-parnormal]]
 > [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:
 > ~ [[→b]] = r · [[→a]]
 > [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:
-> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
-> ~ = 0
-> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal.""")
+> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0""")
 
-A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
+A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal', 'm5-v3-buchst'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |
@@ -1121,11 +1114,11 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Richtung des Vektors vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
 
-A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
+A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-param', 'm5-v3-st-maibaum'])
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1138,7 +1131,7 @@ if _V3_FERTIG:
 #    B: X = (5 | 45 | 20) + t · (3; −3; 0) windschief zu A (5 m darüber), C: X = (50 | 24 | 0) + t · (−3; 3; 3) trifft A nach 8 s in S = (26 | 48 | 24).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**
+T('Worum geht es?', """In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt P = (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**
 
 [[Klick]]
 
@@ -1146,15 +1139,17 @@ In 5 Sekunden kommt sie 5-mal so weit:
 
 ~ X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]]
 
-Nach 5 Sekunden ist die Drohne 15 m hoch.
+In diesem Lernpfad prüfst du, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können.""")
 
-In diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können.""")
-
-T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. Die Drohne A startet in (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**
+T('Die Parameterdarstellung im Raum', """Wie in der Ebene beschreibt man die Bahn mit einem Punkt und einem Richtungsvektor. Die Drohne A startet in P = (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**
 
 [[Klick]]
 
 [[Animation drohne3d]]
+
+Für jedes t gilt:
+
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 
 | t in s | [[+]] Ort X der Drohne |
 | 0 | (10 | 0 | 0) |
@@ -1164,172 +1159,204 @@ T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in
 
 [[Klick]]
 
-Für jedes t gilt:
-
-~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
-
 Setzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.
 
 > **Parameterdarstellung einer Geraden im Raum**
 > [[Bild mb3-param]]
-> ~ g: X = P + t · [[→r]]
-> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden.""")
+> ~ g: X = P + t · [[→r]] mit t ∈ ℝ
+> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter.""")
 
-T('Gerade durch zwei Punkte', """Die Drohne A soll ein Paket auf einem Balkon in Q = (16 | 18 | 9) abgeben. **Wie lautet eine Gleichung der Geraden durch die Startrampe P = (10 | 0 | 0) und den Balkon Q?**
+T('Gerade durch zwei Punkte', """Eine Drohne soll von der Startrampe P = (10 | 0 | 0) geradlinig zu einem Balkon in Q = (16 | 18 | 9) fliegen. **Wie lautet eine Gleichung der Geraden durch P und Q?**
 
 [[Klick]]
 
-Als Richtungsvektor nimmt man [[→PQ]] = Q − P:
+Als Richtungsvektor nimmt man [[→PQ]]. Man darf ihn kürzen:
 
-~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]
+~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 
-~ h: X = [[vek 10; 0; 0]] + s · [[vek 6; 18; 9]]
+Das ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfaches des Richtungsvektors passt, zum Beispiel:
 
-Für s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.
+~ g: X = [[vek 16; 18; 9]] + t · [[vek −4; −12; −6]]
 
-Ist h eine andere Gerade als g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:
-
-~ g: X = [[vek 16; 18; 9]] + t · [[vek 2; 6; 3]]
-~ g: X = [[vek 10; 0; 0]] + t · [[vek −4; −12; −6]]
-
-Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.
+**Neu im Raum:** Eine Gleichung ohne Parameter wie a · x + b · y = c gibt es für Geraden im Raum nicht.
 
 > **Gerade durch zwei Punkte A und B**
 > [[Bild mb3-zweipunkte]]
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
-T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
+T('Bewegungen im Raum', """Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt sie, und wann ist sie 30 m hoch?**
 
 [[Klick]]
 
 Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge entspricht der Geschwindigkeit:
 
-~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7
+~ √(2² + 6² + 3²) = √49 = 7
 
-Die Drohne fliegt mit 7 m/s, das sind 25,2 km/h.
+Die Drohne fliegt mit 7 m/s.
 
-Die Höhe steht in der 3. Koordinate: z = 0 + 3 · t.
+[[Klick]]
+
+Die Höhe steht in der 3. Koordinate: 0 + 3t.
 
 ~ 3t = 30 | : 3
 ~ t = 10
 
-Nach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.
-
-| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |
-| positiv | steigt |
-| 0 | fliegt waagrecht |
-| negativ | sinkt |
+Nach 10 Sekunden ist die Drohne 30 m hoch. Ist die 3. Koordinate des Geschwindigkeitsvektors positiv, steigt sie, ist sie negativ, sinkt sie, und bei 0 fliegt sie waagrecht.
 
 > **Bewegung auf einer Geraden**
-> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge entspricht der Geschwindigkeit:
+> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]]:
 > ~ X = P + t · [[→v]]
 > ~ Geschwindigkeit = |[[→v]]|
 > Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
 
-A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung'])
+A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung', 'm5-g3-buchst'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne A fliegt auf X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
+
+[[Klick]]
 
 [[Bild drohnekran]]
 
-[[Klick]]
+Man setzt den Punkt für X ein. Das ergibt drei Gleichungen, eine für jede Koordinate.
 
-Man setzt den Punkt für X ein. Die Vektorgleichung [[vek 28; 54; 27]] = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:
+**Kran K:**
 
-| | Kran K | [[+]] t |
-| I | 28 = 10 + 2t | 9 |
-| II | 54 = 6t | 9 |
-| III | 27 = 3t | 9 |
+~ I: 28 = 10 + 2t, also t = 9
+~ II: 54 = 6t, also t = 9
+~ III: 27 = 3t, also t = 9
 
-[[Klick]]
-
-Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!
-
-| | Nest N | [[+]] t |
-| I | 20 = 10 + 2t | 5 |
-| II | 30 = 6t | 5 |
-| III | 18 = 3t | 6 |
+Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze!
 
 [[Klick]]
 
-Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.
+**Nest N:**
+
+~ I: 20 = 10 + 2t, also t = 5
+~ II: 30 = 6t, also t = 5
+~ III: 18 = 3t, also t = 6
+
+Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest.
 
 > **Liegt ein Punkt auf einer Geraden?**
-> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
+> Den Punkt für X einsetzen und t aus jeder der drei Gleichungen berechnen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
 
-T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel. **Gibt es im Raum noch eine weitere Möglichkeit?**
+T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel oder ident. **Gibt es im Raum noch eine weitere Möglichkeit?**
 
 [[Klick]]
 
 [[Bild lagen3d]]
 
-Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist es bei einer Straße und einer Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.
+Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.
 
-| Lage | Richtungsvektoren und gemeinsame Punkte |
-| ident | parallel, alle Punkte gemeinsam |
-| parallel | parallel, kein gemeinsamer Punkt |
-| schneidend | nicht parallel, genau ein gemeinsamer Punkt |
-| windschief | nicht parallel, kein gemeinsamer Punkt |
+**Beispiel:** Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], die Drohne D auf h: X = [[vek 14; 12; 6]] + s · [[vek −4; −12; −6]]. **Wie liegen g und h zueinander?**
 
-Zwei Beispiele zur Drohne A mit g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]:
+[[Klick]]
 
-Drohne D fliegt auf X = [[vek 14; 12; 6]] + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.
+Die Richtungsvektoren sind parallel:
 
-Drohne E fliegt auf X = [[vek 0; 10; 5]] + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.
+~ [[vek −4; −12; −6]] ∥ [[vek 2; 6; 3]]
 
-> **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**
-> Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.
-> Sind die Richtungsvektoren keine Vielfachen voneinander, schneiden die Geraden einander, oder sie sind windschief.""")
+Den Punkt (14 | 12 | 6) von h setzt man in g ein:
 
-T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:
+~ I: 14 = 10 + 2t, also t = 2
+~ II: 12 = 6t, also t = 2
+~ III: 6 = 3t, also t = 2
 
+Der Punkt liegt auf g, die Geraden sind **ident**: D fliegt A entgegen. Läge der Punkt nicht auf g, wären sie parallel.
+
+> **Lage zweier Geraden im Raum**
+> | Richtungen | gemeinsam | Lage |
+> | parallel | alle Punkte | ident |
+> | parallel | kein Punkt | parallel |
+> | nicht parallel | ein Punkt | schneidend |
+> | nicht parallel | kein Punkt | windschief |""")
+
+T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen, B vom Dach einer Lagerhalle, C von einem Feld:
+
+~ A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 ~ B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
 ~ C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
 
-Keiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**
+Keine zwei Richtungsvektoren sind parallel. **Schneiden die Bahnen von B und C die Bahn von A?**
 
 [[Klick]]
 
 [[Animation zweidrohnen]]
 
-Zum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:
+**A und B:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:
 
-~ [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
-~ = [[vek 5; 45; 20]] + s · [[vek 3; −3; 0]]
+~ I: 10 + 2t = 5 + 3s
+~ II: 6t = 45 − 3s
+~ III: 3t = 20
 
-| | A und B |
-| I | 10 + 2t = 5 + 3s |
-| II | 6t = 45 − 3s |
-| III | 3t = 20 |
+Drei Gleichungen, aber nur zwei Unbekannte: Man löst zwei davon und prüft mit der dritten.
 
-Drei Gleichungen, aber nur zwei Unbekannte. Man löst zwei davon und prüft mit der dritten. I und II addiert ergibt 10 + 8t = 50, also t = 5. Aus II folgt 30 = 45 − 3s, also s = 5.
+~ I + II: 10 + 8t = 50, also t = 5
 
-Probe in III: 3 · 5 = 15, aber rechts steht 20. Die dritte Gleichung stimmt nicht: Es gibt keinen gemeinsamen Punkt. Die Bahnen von A und B sind **windschief**. Von oben sieht es nur so aus, als würden sie sich kreuzen: Dort ist A 15 m hoch und B 20 m.
+Probe in III: 3 · 5 = 15, aber rechts steht 20. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**: Wo sie sich von oben gesehen kreuzen, ist A 15 m hoch und B 20 m.
 
-Jetzt A und C:
+[[Klick]]
 
-| | A und C |
-| I | 10 + 2t = 50 − 3s |
-| II | 6t = 24 + 3s |
-| III | 3t = 3s |
+**A und C:**
 
-Aus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 und s = 8.
+~ I: 10 + 2t = 50 − 3s
+~ II: 6t = 24 + 3s
+~ III: 3t = 3s
+
+Aus III folgt t = s. In I eingesetzt:
+
+~ 10 + 2t = 50 − 3t
+~ 5t = 40, also t = 8 und s = 8
 
 Probe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
 
 ~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]
 
-Weil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.
+Hier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.
 
 > **Schnittpunkt zweier Geraden im Raum**
-> Die Geraden mit verschiedenen Parametern gleichsetzen (t und s). Zwei der drei Gleichungen lösen, mit der dritten prüfen.
-> Stimmt die dritte Gleichung, schneiden die Geraden einander: t in die erste Gerade einsetzen ergibt den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.
-> Messen t und s dieselbe Zeit, stoßen zwei Körper nur zusammen, wenn t = s ist.""")
+> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Zwei der drei Gleichungen lösen, mit der dritten prüfen.
+> Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.""")
 
-A('Übung 2: Punkt und Gerade, Lage, Schnittpunkt', ['m5-g3-liegt', 'm5-g3-lage', 'm5-g3-schnitt', 'm5-g3-windschief'])
+T('Parameter bestimmen', """Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind
+
+~ g: X = [[vek 1; 0; 3]] + t · [[vek 1; 2; −1]]
+~ h: X = [[vek 2; 2; c]] + s · [[vek 3; b; −3]]
+
+**Für welches b sind g und h parallel? Und für welches c sind sie dann ident?**
+
+[[Klick]]
+
+Parallel: Der Richtungsvektor von h ist ein Vielfaches des Richtungsvektors von g. Aus 1 wird 3, also ist es das Dreifache:
+
+~ [[vek 3; b; −3]] = 3 · [[vek 1; 2; −1]], also b = 6
+
+[[Klick]]
+
+Ident: Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.
+
+~ I: 2 = 1 + t, also t = 1
+~ II: 2 = 2t, also t = 1
+~ III: c = 3 − t = 3 − 1 = 2
+
+Für b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel.
+
+**Für welches b stehen die Richtungsvektoren normal aufeinander?**
+
+[[Klick]]
+
+Das Skalarprodukt muss 0 sein:
+
+~ 1 · 3 + 2 · b + (−1) · (−3) = 0
+~ 2b + 6 = 0 | − 6
+~ 2b = −6 | : 2
+~ b = −3""")
+
+A('Übung 2: Punkt und Gerade, Schnittpunkt, Parameter', ['m5-g3-liegt', 'm5-g3-schnitt', 'm5-g3-windschief', 'm5-g3-ident'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 | Parameter­darstellung | X = P + t · [[→r]] |
@@ -1343,12 +1370,12 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 **Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind.""")
 
-A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
+A('Selbsttest', ['m5-g3-st-2aus5', 'm5-g3-st-param', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
-                        'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',
+                        'Lage zweier Geraden (ident, parallel, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.',
               'schritte': _s})
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
@@ -1357,8 +1384,7 @@ PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
 PKV_EIGEN = {'vektoren3d': (3, 'Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
              'geraden3d': (2, 'Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
-             'vektoren3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
-             'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
+             'grundbegriffe': (4, 'Fassung 4: Flaschendeckel statt Reißnagel. Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Wurfversuch). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',

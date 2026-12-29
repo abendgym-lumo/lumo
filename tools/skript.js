@@ -52,7 +52,9 @@ function skMc(t, I) {
   const pl = t.graph ? '' : skPlatz(t);
   const lang = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[|\]\]/g, '').length));
   /* Vektoren und Brüche als Antworten nebeneinander: untereinander sind sie doppelt so hoch */
-  if (lang <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
+  /* Vektoren mit drei Koordinaten sind am Papier nur so breit wie ihre längste Koordinate */
+  const breit = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[vek ([^;\]]*);([^;\]]*);([^;\]]*)\]\]/g, (m, p, q, r) => '(' + [p, q, r].map(z => z.trim()).sort((u, v) => v.length - u.length)[0] + ')').replace(/\[\[|\]\]/g, '').length));
+  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
   return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? `<div class="sk-tab${t.opts.filter(x => tplRaw(x, I.vals, {}).length > 74).length > 2 ? ' sk-unten' : ''}">` : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
