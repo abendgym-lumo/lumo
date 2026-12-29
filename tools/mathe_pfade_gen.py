@@ -278,7 +278,8 @@ Der Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen 
 Rückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.
 
 > **Ableitungsfunktion** f′ (kurz: Ableitung)
-> Sie gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.
+> ~ f′⁠(x) = [[df | dx]] = [[lim b → x]] [[f(b) − f(x) | b − x]]
+> Das ist die momentane Änderungsrate von f an der Stelle x, am Graphen die Steigung der Tangente.
 > Ist s(t) ein Weg, dann ist die Ableitung die Geschwindigkeit:
 > ~ s′⁠(t) = v(t)
 
