@@ -11379,6 +11379,10 @@ const BILDER={
  drohnekran:{neben:true,h:340,alt:'Eine grüne Fläche von 50 m mal 60 m mit Achsen x, y und z. Die Paketdrohne fliegt geradlinig vom Start (10 | 0 | 0) nach rechts und schräg nach oben. Weiter hinten steht ein Kran, seine Spitze ist der Punkt K = (28 | 54 | 27) auf der Bahn. Davor steht eine Kirche, auf der Turmspitze ist ein Storchennest N = (20 | 30 | 12); die Drohne ist nach 5 Sekunden im Punkt (20 | 30 | 15), also 3 m über dem Nest.',
   unter:'Trifft die Drohne die Kranspitze K? Und das Storchennest N auf dem Kirchturm?',
   svg(){return r3BildKran()}},
+ 'lage-pq':{neben:true,w:300,h:150,alt:'Zwei parallele Geraden. Auf g (blau) liegt der bekannte Punkt P, auf h (violett) der bekannte Punkt Q. Q liegt hier nicht auf g.',
+  unter:'P und Q sind die bekannten Punkte von g und h. Liegt Q auch auf g?',
+  svg(){const G='#2e86c1',H='#8e24aa',l=(y,c)=>`<line x1="24" y1="${y}" x2="262" y2="${y-68}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,p=(x,y,t,c,d)=>`<circle cx="${x}" cy="${f1(y-(x-24)*68/238)}" r="4.6" fill="${c}"/>`+abT(x+(d<0?-4:6),y-(x-24)*68/238+d,t,{s:16,a:'middle',c});
+    return l(84,H)+l(136,G)+p(94,136,'P',G,22)+p(172,84,'Q',H,-11)+abT(270,73,'g',{s:16,a:'start',c:G})+abT(270,21,'h',{s:16,a:'start',c:H})}},
  lagen3d:{neben:true,h:340,alt:'Vier Bilder, in jedem zwei Geraden g (blau) und h (violett). Schneidend: Sie haben den Punkt S gemeinsam. Windschief: g verläuft hinter h vorbei und ist dort unterbrochen gezeichnet, es gibt keinen gemeinsamen Punkt. Parallel und verschieden: gleiche Richtung, aber kein gemeinsamer Punkt. Ident: beide Geraden liegen aufeinander.',
   unter:'Die vier Lagen zweier Geraden im Raum. Windschief gibt es nur im Raum: nicht parallel und trotzdem kein Schnittpunkt.',
   svg(){return r3BildLagen()}},

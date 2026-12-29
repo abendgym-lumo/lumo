@@ -1261,13 +1261,15 @@ Die Richtungsvektoren sind parallel:
 
 ~ [[vek −4; −2; −6]] ∥ [[vek 2; 1; 3]]
 
-Liegt der bekannte Punkt (5 | 4 | 6) von h auch auf g, so sind die Geraden **ident**, andernfalls **parallel und verschieden**. Man setzt ihn in g ein:
+[[Bild lage-pq]]
+
+Liegt der bekannte Punkt Q = (5 | 4 | 6) von h auch auf g, so sind die Geraden **ident**, andernfalls **parallel und verschieden**. Man setzt ihn in g ein:
 
 ~ I: 5 = 1 + 2t, also t = 2
 ~ II: 4 = 2 + t, also t = 2
 ~ III: 6 = 3t, also t = 2
 
-Dreimal dasselbe t: Der Punkt liegt auf g, die Geraden sind **ident**.
+Dreimal dasselbe t: Q liegt auf g, die Geraden sind **ident**.
 
 > **Lage zweier Geraden im Raum**
 > | Lage | Richtungen | gemeinsam |
