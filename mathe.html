@@ -16188,16 +16188,22 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\nEine Sprosse höher heißt · 10, eine Sprosse tiefer heißt : 10. **Dividieren durch 10 ist dasselbe wie multiplizieren mit 10⁻¹.** So kommt man auch zu 0,1 = 10⁻¹ und 0,01 = 10⁻².\n\nViele Sprossen kennst du von Einheiten: 1 km = 10³ m, 1 cm = 10⁻² m.\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:\n\n~ log₁₀(1 000) = 3\n\n500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt log₁₀(500) zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:\n\n~ log₁₀(500) ≈ 2,699\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] log₁₀(b) |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> log₁₀(b) beantwortet die Frage: **10 hoch wie viel ist b?** Die Antwort ist eine Hochzahl:\n> ~ log₁₀(b) = x  ⇔  10ˣ = b  (b > 0)\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nIn der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁₀(b).\n\n**Zwischen welchen ganzen Zahlen liegen log₁₀(75 000) und log₁₀(0,5)?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10⁴ und 10⁵, also liegt log₁₀(75 000) zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt log₁₀(0,5) zwischen −1 und 0."
    },
    {
+    "typ": "aufgaben",
+    "titel": "Kurzcheck: Zehnerlogarithmus",
+    "aufgaben": [
+     "m4-ex3-lg",
+     "m4-ex3-zwischen"
+    ]
+   },
+   {
     "typ": "text",
     "titel": "Exponentialgleichungen lösen",
     "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten log₁₀ an. Dabei wird die Hochzahl zum Faktor:\n\n~ 1,05ᵗ = 2 | log₁₀\n~ t · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Beim Logarithmieren wird die Hochzahl zum Faktor:\n> ~ log₁₀(aˣ) = x · log₁₀(a)\n> Damit gilt für a > 0, a ≠ 1 und b > 0:\n> ~ x = [[log₁₀(b) | log₁₀(a)]]\n\n**Typischer Fehler:** [[log₁₀(2) | log₁₀(1,05)]] ist nicht log₁₀(2 : 1,05).\n\n**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05)."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Logarithmus und einfache Gleichungen",
+    "titel": "Übung 1: Einfache Gleichungen",
     "aufgaben": [
-     "m4-ex3-lg",
-     "m4-ex3-zwischen",
      "m4-ex3-loesen",
      "m4-ex3-sparbuch"
     ]

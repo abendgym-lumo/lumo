@@ -2036,6 +2036,8 @@ In der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁
 
 75 000 liegt zwischen 10⁴ und 10⁵, also liegt log₁₀(75 000) zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt log₁₀(0,5) zwischen −1 und 0.""")
 
+A('Kurzcheck: Zehnerlogarithmus', ['m4-ex3-lg', 'm4-ex3-zwischen'])
+
 T('Exponentialgleichungen lösen', """Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**
 
 [[Klick]]
@@ -2060,7 +2062,7 @@ Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jede
 
 **Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05).""")
 
-A('Übung 1: Logarithmus und einfache Gleichungen', ['m4-ex3-lg', 'm4-ex3-zwischen', 'm4-ex3-loesen', 'm4-ex3-sparbuch'])
+A('Übung 1: Einfache Gleichungen', ['m4-ex3-loesen', 'm4-ex3-sparbuch'])
 
 T('Gleichungen mit Anfangswert', """Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**
 
