@@ -1715,12 +1715,12 @@ T('Funktionsgleichung aufstellen: zwei Gleichungen', """Lenas Opa hat auch ein S
 
 [[Bild ex-tab-opa]]
 
-Man macht es wie bei der linearen Funktion: Beide Werte in den Ansatz K(t) = c · aᵗ einsetzen.
+Der Ansatz ist K(t) = c · aᵗ. Man kennt K(2) = 5 202 und K(4) = 5 412,16. Einsetzen ergibt zwei Gleichungen:
 
-~ I: c · a² = 5 202
-~ II: c · a⁴ = 5 412,16
+~ I: K(2) = c · a² = 5 202
+~ II: K(4) = c · a⁴ = 5 412,16
 
-Hier wird nicht subtrahiert, sondern dividiert. Dann fällt c weg:
+Anders als bei der linearen Funktion wird hier nicht subtrahiert, sondern dividiert. Dann fällt c weg:
 
 ~ II : I: a² = [[5 412,16 | 5 202]] = 1,0404 | √
 ~ a = 1,02
@@ -1735,7 +1735,7 @@ Also ist K(t) = 5 000 · 1,02ᵗ. Der Opa hat 5 000 € eingezahlt und bekom
 > **Exponentialfunktion durch zwei Punkte**
 > | Schritt | Was ist zu tun? |
 > | 1. Ansatz | f(x) = c · aˣ anschreiben |
-> | 2. Einsetzen | Jeder Punkt ergibt eine Gleichung |
+> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |
 > | 3. Dividieren | II durch I dividieren, dann fällt c weg |
 > | 4. Lösen | a mit einer Wurzel berechnen, a in I einsetzen, c berechnen |
 
@@ -1745,8 +1745,10 @@ Also ist K(t) = 5 000 · 1,02ᵗ. Der Opa hat 5 000 € eingezahlt und bekom
 
 [[Bild ex-zwei-b]]
 
-~ I: c · a⁻¹ = 6
-~ II: c · a² = 0,75
+P liegt auf dem Graphen, also ist f(−1) = 6. Ebenso ist f(2) = 0,75.
+
+~ I: f(−1) = c · a⁻¹ = 6
+~ II: f(2) = c · a² = 0,75
 
 Von −1 bis 2 sind es 3 Schritte:
 
