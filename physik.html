@@ -7055,11 +7055,11 @@ function vkKiosk(X,Y){const x=X(4),y=Y(3);return`<rect x="${f1(x-17)}" y="${f1(y
 function vkSteg(X,Y,p){const n=[1,2],l=Math.hypot(1,2),e=[p[0]+1.3*n[0]/l,p[1]+1.3*n[1]/l];return svgL(X(p[0]),Y(p[1]),X(e[0]),Y(e[1]),'#a1887f',6)}
 function vkUfer(art){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3];let s=F.s;
   if(art==='ufer'){s+=vkSteg(X,Y,[0,5])+vkSteg(X,Y,[7,1.5]);
-    s+=vkPf(X,Y,P,[5,5],'#c0392b',3.2)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
+    s+=vkPf(X,Y,P,[5,5],'#1e8449',3.2)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#1e8449',b:1,a:'start'});
     s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ur');
     s+=abT(X(9.2),Y(1.75),'Ufer g',{s:13,a:'middle',c:'#6d4c41',b:1});
-    s+=svgT(318,52,'Kiosk P = (4 | 3)',{s:13})+svgT(318,88,'Stege in Richtung',{s:13,c:'#c0392b'});
-    const q=vkSpalte(366,126,['1','2'],'#c0392b',15);s+=vkName(318,132,'n',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(336,132,'=',{s:15})+q.s;
+    s+=svgT(318,52,'Kiosk P = (4 | 3)',{s:13})+svgT(318,88,'Stege in Richtung',{s:13,c:'#1e8449'});
+    const q=vkSpalte(366,126,['1','2'],'#1e8449',15);s+=vkName(318,132,'n',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(336,132,'=',{s:15})+q.s;
     s+=svgT(318,176,'Jeder Steg steht im',{s:13,c:'#333'})+svgT(318,194,'rechten Winkel zum Ufer.',{s:13,c:'#333'})+svgT(318,250,'1 Kästchen = 10 m',{s:12,c:'#555'});return s}
   /* ufer2: Radweg h parallel, Steg s normal */
   s+=svgL(X(-1),Y(3.5),X(8),Y(-1),'#1e8449',3,'9 6');
@@ -7105,9 +7105,9 @@ ANIM.nvform={unter:'Die Gerade g geht durch P = (4 | 3), der Vektor [[→n]] = [
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
   [['(8 | 1)',[8,1]],['(6 | 4)',[6,4]],['(0 | 5)',[0,5]]].forEach(([n,v])=>animBtn(d2,n,()=>setz(v)));
   function mal(){const F=vkNvG(),X=F.X,Y=F.Y,P=[4,3],dx=x-4,dy=y-3,sk=dx+2*dy,auf=sk===0,gl=dx===0&&dy===0;let s=F.s;
-    s+=vkPf(X,Y,P,[5,5],'#c0392b',3)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
-    const c=auf?'#1e8449':'#d35400';
-    if(!gl){s+=vkPf(X,Y,P,[x,y],c,3);if(auf)s+=vkRW(X,Y,P,[1,2],[dx,dy],'#1e8449')}
+    s+=vkPf(X,Y,P,[5,5],'#1e8449',3)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#1e8449',b:1,a:'start'});
+    const c='#c0392b';
+    if(!gl){s+=vkPf(X,Y,P,[x,y],c,3);if(auf)s+=vkRW(X,Y,P,[1,2],[dx,dy],'#222')}
     s+=vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,[x,y],'X',c,x>8?'ol':'or');
     s+=svgT(318,48,'X = ('+vkZ(x)+' | '+vkZ(y)+')',{s:14,b:1,c});
     const q=vkSpalte(372,94,[vkZ(dx),vkZ(dy)],c,15);s+=vkName(318,100,'PX',{s:15,c,b:1,a:'start'})+svgT(346,100,'=',{s:15})+q.s;
@@ -11387,17 +11387,17 @@ const BILDER={
  'zentral':{h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind orange: die beiden Modi.',svg:()=>stZentralBild()},
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
- stadtplan:{h:280,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
- radwege:{h:280,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
+ stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
+ radwege:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
  /* M4 Darstellungsformen von Geraden (patch130) */
- seilbahn:{h:280,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
- seilsteigung:{h:280,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
+ seilbahn:{neben:true,w:250,h:280,mw:250,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
+ seilsteigung:{neben:true,w:250,h:280,mw:250,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
  /* M4 Darstellungsformen: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor (patch142 Teil 14) */
- 'gerade-skizze':{w:420,h:265,alt:'Skizze ohne Maßstab: eine Gerade g mit einem bekannten Punkt P. Von P zeigt ein blauer Vektor r entlang der Geraden, das ist der Richtungsvektor. Ein grüner Vektor n steht im rechten Winkel auf g, das ist der Normalvektor. Ein Bogen mit der Beschriftung kippen führt von r zu n. Gestrichelt zeigt minus n in die Gegenrichtung, auch das ist ein Normalvektor.',svg:()=>vkDfSkizze()},
- 'df-p2g':{w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Von T zeigt der blaue Richtungsvektor 4, 3 entlang von g, der grüne Normalvektor 3, minus 4 steht im rechten Winkel darauf. Rechts: Richtungsvektor 4, 3, gekippt Normalvektor 3, minus 4, Gleichung 3 x minus 4 y gleich 3 mal 0 minus 4 mal 6, also 3 x minus 4 y gleich minus 24.',svg:()=>vkDf('p2g')},
- 'df-g2p':{w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Gegeben ist 3 x minus 4 y gleich minus 24. Grün der Normalvektor 3, minus 4, im rechten Winkel zu g. Gekippt ergibt er den blauen Richtungsvektor 4, 3 entlang von g. Mit x gleich 0 folgt y gleich 6, also T gleich 0, 6. Parameterform X gleich 0, 6 plus t mal 4, 3.',svg:()=>vkDf('g2p')},
- 'kd-richtung':{w:310,h:340,alt:'Gitter mit der Geraden y gleich 0,75 x plus 6. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,75 hinauf, mit dem Vektor 1, 0,75. Ein großes blaues Steigungsdreieck von T gleich 0, 6 aus: 4 nach rechts, 3 hinauf, mit dem Vektor 4, 3. An dessen Spitze steht der grüne Normalvektor 3, minus 4 im rechten Winkel auf g.',svg:()=>vkDf('kd')},
- 'df-parnorm':{w:310,h:340,alt:'Gitter mit dem Seil g: 3 x minus 4 y gleich minus 24 durch T gleich 0, 6. Braun gestrichelt die Materialseilbahn m durch L gleich 2, 7, parallel zu g, beide mit dem blauen Richtungsvektor 4, 3. Rot die Gerade h durch T im rechten Winkel zu g: 4 x plus 3 y gleich 18. Der Richtungsvektor von g ist ein Normalvektor von h.',svg:()=>vkDf('parnorm')},
+ 'gerade-skizze':{neben:true,w:420,h:265,alt:'Skizze ohne Maßstab: eine Gerade g mit einem bekannten Punkt P. Von P zeigt ein blauer Vektor r entlang der Geraden, das ist der Richtungsvektor. Ein grüner Vektor n steht im rechten Winkel auf g, das ist der Normalvektor. Ein Bogen mit der Beschriftung kippen führt von r zu n. Gestrichelt zeigt minus n in die Gegenrichtung, auch das ist ein Normalvektor.',svg:()=>vkDfSkizze()},
+ 'df-p2g':{neben:true,w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Von T zeigt der blaue Richtungsvektor 4, 3 entlang von g, der grüne Normalvektor 3, minus 4 steht im rechten Winkel darauf. Rechts: Richtungsvektor 4, 3, gekippt Normalvektor 3, minus 4, Gleichung 3 x minus 4 y gleich 3 mal 0 minus 4 mal 6, also 3 x minus 4 y gleich minus 24.',svg:()=>vkDf('p2g')},
+ 'df-g2p':{neben:true,w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Gegeben ist 3 x minus 4 y gleich minus 24. Grün der Normalvektor 3, minus 4, im rechten Winkel zu g. Gekippt ergibt er den blauen Richtungsvektor 4, 3 entlang von g. Mit x gleich 0 folgt y gleich 6, also T gleich 0, 6. Parameterform X gleich 0, 6 plus t mal 4, 3.',svg:()=>vkDf('g2p')},
+ 'kd-richtung':{neben:true,w:310,h:340,alt:'Gitter mit der Geraden y gleich 0,75 x plus 6. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,75 hinauf, mit dem Vektor 1, 0,75. Ein großes blaues Steigungsdreieck von T gleich 0, 6 aus: 4 nach rechts, 3 hinauf, mit dem Vektor 4, 3. An dessen Spitze steht der grüne Normalvektor 3, minus 4 im rechten Winkel auf g.',svg:()=>vkDf('kd')},
+ 'df-parnorm':{neben:true,w:310,h:340,alt:'Gitter mit dem Seil g: 3 x minus 4 y gleich minus 24 durch T gleich 0, 6. Braun gestrichelt die Materialseilbahn m durch L gleich 2, 7, parallel zu g, beide mit dem blauen Richtungsvektor 4, 3. Rot die Gerade h durch T im rechten Winkel zu g: 4 x plus 3 y gleich 18. Der Richtungsvektor von g ist ein Normalvektor von h.',svg:()=>vkDf('parnorm')},
  'df-lsg-pgl':{w:300,h:316,alt:'Lösungsskizze: Gitter mit der Geraden g durch P gleich 1, 2. Blau der Richtungsvektor 2, 5 entlang von g, grün der gekippte Normalvektor 5, minus 2 im rechten Winkel. Rechts die Rechnung 5 x minus 2 y gleich 5 mal 1 minus 2 mal 2 gleich 1, auch minus 5 x plus 2 y gleich minus 1 ist richtig.',
   svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[1,2],r:[2,5],n:[5,-2],l:[[-0.2,-1],[3.4,8]],gl:[12,14],rl:[2.2,6.3,'end'],rv:['2','5'],nl:[3.6,2.4],nv:['5','−2'],pp:'ul',
    z:[{t:'Richtungsvektor',v:['2','5'],c:DF_R},{t:'gekippt:',v:['5','−2'],c:DF_N},{t:'5x − 2y = 5 · 1 − 2 · 2'},{t:'5x − 2y = 1',b:1,d:34},{t:'In die andere Richtung gekippt:',c:'#555'},{t:'−5x + 2y = −1, dieselbe Gerade',c:'#555'}]})},
@@ -11770,11 +11770,11 @@ const BILDER={
  'eh-kette':{w:350,h:190,alt:'Drei Reihen. Länge: m, dm, cm, mm, jeweils mal 10. Fläche: m², dm², cm², mm², jeweils mal 100. Raum: m³, dm³, cm³, mm³, jeweils mal 1 000.',svg:()=>ehKette([['Länge','','10',QF_B],['Fläche','²','100',QF_G],['Raum','³','1 000',QF_R]])},
  /* patch209 Bilder Ende */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
- ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
+ ufer:{neben:true,w:306,h:280,mw:306,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein grüner Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
- achsen:{h:260,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
+ achsen:{neben:true,w:358,h:260,mw:358,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
  /* M4 Lage zweier Geraden (patch125) */
- zweiboote:{h:300,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Vektor r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Vektor v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
+ zweiboote:{neben:true,w:290,h:300,mw:290,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Vektor r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Vektor v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
  lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
   svg:()=>{let s='';const pan=(x0,ti,t2,f)=>{s+=`<rect x="${x0}" y="20" width="168" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>`+f(x0)+svgT(x0+84,196,ti,{s:14,a:'middle',b:1})+svgT(x0+84,216,t2,{s:12,a:'middle',c:'#555'})};
    pan(8,'schneidend','genau ein Punkt S',x=>svgL(x+14,150,x+154,46,'#c0392b',3)+svgL(x+14,62,x+154,138,'#1f4e9e',3)+`<circle cx="${x+84}" cy="98" r="5" fill="#222"/>`+svgT(x+84,84,'S',{s:14,a:'middle',b:1}));
@@ -11810,8 +11810,8 @@ const BILDER={
  /* M8 Kurvendiskussion (patch126) */
  'kd-weg':{h:384,alt:'Höhenprofil f von x gleich 0 bis 6 km. Bis zum Gipfel H(4 | 800) ist der Graph grün (f steigt), danach rot (f fällt). Wendepunkt W(2 | 400). Darunter zwei Leisten: f′ ist plus von 0 bis 4, null bei 4 und minus von 4 bis 6. f″ ist plus von 0 bis 2 (linksgekrümmt), null bei 2 und minus von 2 bis 6 (rechtsgekrümmt).',svg:kdWeg},
  /* M4 Geraden in Parameterform (patch124): Segelboot auf dem See, 1 Kästchen = 1 km */
- see:{h:300,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Vektor r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
- boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Insel I gleich 5, 7 liegt neben dem Kurs, die Boje B gleich 11, 13 genau darauf.',svg:()=>vkSee('boje')},
+ see:{neben:true,w:296,h:300,mw:296,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Vektor r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
+ boje:{neben:true,w:298,h:300,mw:298,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Insel I gleich 5, 7 liegt neben dem Kurs, die Boje B gleich 11, 13 genau darauf.',svg:()=>vkSee('boje')},
  /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
  spielfeld:{neben:true,w:330,h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Vektor führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
   svg:()=>vkFeld(false)},
@@ -12040,11 +12040,11 @@ const BILDER={
  'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
  'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
  'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
- 'mb-param':{w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung.',svg:()=>vkMB('mb-param')},
- 'mb-zweipunkte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
- 'mb-zweigl':{w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
- 'mb-kd':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
- 'mb-parnormal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g mit dem blauen Richtungsvektor r, gestrichelt eine Parallele mit demselben r. Die rote Gerade h steht normal auf g, r ist ein Normalvektor von h.',svg:()=>vkMB('mb-parnormal')},
+ 'mb-param':{neben:true,w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung.',svg:()=>vkMB('mb-param')},
+ 'mb-zweipunkte':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
+ 'mb-zweigl':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
+ 'mb-kd':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
+ 'mb-parnormal':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g mit dem blauen Richtungsvektor r, gestrichelt eine Parallele mit demselben r. Die rote Gerade h steht normal auf g, r ist ein Normalvektor von h.',svg:()=>vkMB('mb-parnormal')},
  'mb3-punkt':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Koordinatensystem im Raum mit x-, y- und z-Achse. Vom Ursprung O führt ein Weg zum Punkt P: rot p1 entlang der x-Achse, grün p2 in Richtung der y-Achse, blau p3 hinauf.',svg:()=>vkMB3('mb3-punkt')},
  'mb3-vektor':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Koordinatensystem im Raum mit den Punkten A und B, gestrichelt die Lote zum Boden. Der blaue Vektor AB führt von A nach B.',svg:()=>vkMB3('mb3-vektor')},
  'mb3-laenge':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Quader mit den Kanten a1 (rot), a2 (grün) und a3 (blau). Der lila Vektor a ist die Raumdiagonale. Gestrichelt die Bodendiagonale, rechte Winkel zwischen a1 und a2 sowie zwischen Bodendiagonale und a3.',svg:()=>vkMB3('mb3-laenge')},
@@ -12082,11 +12082,11 @@ const BILDER={
      q+=svgL(X(1.25),Y(0),X(7),Y(7.667),'#1f4e9e',3)+svgT(X(7)-4,Y(7.667)+20,'g',{s:15,b:1,c:'#1f4e9e',a:'end'});
      q+=vkPkt(X,Y,[2,1],'P','#1f4e9e','ul');
      q+=zweite(X,Y);q+=unten.map((u,i)=>svgT(ox,276+18*i,u,{s:13,b:i===2?1:0})).join('');return q};
-   s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#d35400',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[2,5],'K','#d35400','ol'));
-   s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#d35400',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[5,5],'R','#d35400','ul'));
+   s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#7d3c98',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[2,5],'K','#7d3c98','ol'));
+   s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#7d3c98',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[5,5],'R','#7d3c98','ul'));
    return s}},
- 'nv-herleitung':{w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Vektor n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Vektor führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
- 'nv-lage':{h:280,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
+ 'nv-herleitung':{neben:true,w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Vektor n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Vektor führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
+ 'nv-lage':{neben:true,w:306,h:280,mw:306,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
  'sechseck-abc':{w:360,h:252,mw:360,alt:'Sechseck A B C D E F, gegenüberliegende Seiten sind parallel und gleich lang. Roter Vektor a von A nach B entlang der unteren Seite, blauer Vektor b von B nach C, grüner Vektor c von C nach D. Die Seiten D E, E F und F A sind grau.',
   svg:()=>{const F=vkGitter({x0:-2.6,x1:5.6,y0:-0.7,y1:4.6,u:40,ox:16,oy:236,lab:false}),X=F.X,Y=F.Y,P={A:[0,0],B:[3,0],C:[5,2],D:[3,4],E:[0,4],F:[-2,2]};let s='';
    s+=`<path d="M${['A','B','C','D','E','F'].map(k=>f1(X(P[k][0]))+','+f1(Y(P[k][1]))).join(' L')} Z" fill="#f3f6fb" stroke="none"/>`;
@@ -13823,7 +13823,7 @@ const SK_FOTO = {
   zweidrohnen: { k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (orange) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
-  gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
+  gerade: { nurHinweis: true, /* das Bild am Anfang zeigt schon dasselbe */ k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der gelbe Vektor [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
   pfeilkette: { neben: true, k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
   parallelogramm: { neben: true, k: ['▶ Vektor BC kopieren', '▶ Zeig es mir', '▶ Vektor AB kopieren', '▶ Zeig es mir'], t: 'Parallelogramm ABCD: Die Kopie von [[→BC]] beginnt in A und endet in D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]. Probe: Die Kopie von [[→AB]] führt von D nach C.' },
@@ -13835,13 +13835,13 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
-  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
-  seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
-  lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
+  nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
+  seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
+  lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
-  zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
+  zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
   'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },

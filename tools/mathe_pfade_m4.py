@@ -798,11 +798,7 @@ Um 12 Uhr, also 2 Stunden nach 10 Uhr, ist es um 2 · [[→r]] weitergekommen. U
 
 Alle diese Orte liegen auf einer Geraden, dem Kurs des Bootes. In diesem Lernpfad beschreibst du Geraden mit Vektoren, prüfst, ob ein Punkt auf einer Geraden liegt, und löst Bewegungsaufgaben.""")
 
-T('Die Parameterdarstellung', """Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt
-
-~ X = P + t · [[→r]]
-
-**Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**
+T('Die Parameterdarstellung', """Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt X = P + t · [[→r]]. **Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**
 
 [[Klick]]
 
@@ -814,14 +810,14 @@ T('Die Parameterdarstellung', """Statt 2 oder −1 kann man jede Zahl t einsetze
 
 [[Klick]]
 
+[[Animation gerade]]
+
 Zu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch negative Zahlen und Kommazahlen, so erhält man alle Punkte der Geraden g durch P in Richtung [[→r]].
 
 > **Parameterdarstellung einer Geraden**
 > [[Bild mb-param]]
 > ~ g: X = P + t · [[→r]] mit t ∈ ℝ
-> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen.
-
-[[Animation gerade]]""")
+> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen.""")
 
 T('Viele Darstellungen derselben Geraden', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**
 
@@ -902,7 +898,7 @@ Das Boot fährt 5 km/h.
 
 **Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen.""")
 
-A('Übung 2: Punkte und Bewegungen', ['m4-gp-liegt', 'm4-gp-fehlt', 'm4-gp-tempo'])
+A('Übung 2: Punkte und Bewegungen', ['m4-gp-liegt', 'm4-gp-fehlt'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor [[Skizze wk-param]] |
@@ -913,9 +909,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten.""")
 
-A('Selbsttest', ['m4-gp-st-2aus5', 'm4-gp-st-luecke', 'm4-gp-st-drohne'])
+A('Selbsttest', ['m4-gp-buchst', 'm4-gp-st-2aus5', 'm4-gp-st-drohne'])
 
-PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
+PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
               'titel': 'Geraden in Parameterform',
               'beschr': 'Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, '
                         'liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.',
@@ -953,11 +949,11 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 > **Lage zweier Geraden**
 > Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.
 
-Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium**: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]? Du kennst es aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]
+Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?
 
 Beim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander.""")
 
-T('Parallel oder ident?', """Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**
+T('Parallel oder ident?', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**
 
 [[Klick]]
 
@@ -983,7 +979,7 @@ Verschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das 
 
 Gleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung.""")
 
-A('Übung 1: Lage erkennen', ['m4-lg-pruef', 'm4-lg-parallel', 'm4-lg-2aus5'])
+A('Übung 1: Lage erkennen', ['m4-lg-pruef', 'm4-lg-parallel'])
 
 T('Den Schnittpunkt berechnen', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], das Motorboot auf h: X = [[vek 6; 13]] + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**
 
@@ -1019,18 +1015,18 @@ T('Kreuzen oder zusammenstoßen?', """Die Kurse kreuzen sich in S = (8 | 9). **S
 
 [[Klick]]
 
+[[Animation zweiboote]]
+
 t und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.
 
 > **Treffen sich zwei bewegte Objekte?**
-> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.
-
-[[Animation zweiboote]]""")
+> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.""")
 
 T('Schneiden im rechten Winkel', """Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**
 
 [[Klick]]
 
-Man prüft mit dem **Orthogonalitätskriterium**: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:
+Man prüft mit dem **Orthogonalitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:
 
 ~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)
 ~ = 12 − 12 = 0
@@ -1040,9 +1036,7 @@ Die Geraden g und n stehen normal aufeinander. Beim Motorboot ist
 ~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)
 ~ = 6 − 16 = −10
 
-Das Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.
-
-Das Orthogonalitätskriterium kennst du aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]""")
+Das Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.""")
 
 A('Übung 2: Schnittpunkt und Bewegungen', ['m4-lg-schnitt', 'm4-lg-treffen', 'm4-lg-normal'])
 
@@ -1057,9 +1051,9 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 **Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln.""")
 
-A('Selbsttest', ['m4-lg-st-zuord', 'm4-lg-st-luecke', 'm4-lg-st-schiffe'])
+A('Selbsttest', ['m4-lg-buchst', 'm4-lg-st-zuord', 'm4-lg-st-schiffe'])
 
-PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
               'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
@@ -1080,7 +1074,7 @@ T('Worum geht es?', """Am Badesee verläuft das Ufer schnurgerade. Der Kiosk ste
 
 Ja. Durch P gibt es nur eine Gerade, die normal auf [[→n]] steht. Ein Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden.
 
-Bisher hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, zuerst ganz allgemein und ohne Badesee.""")
+Bisher hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor.""")
 
 T('Ein Punkt und ein Normalvektor', """Die Gerade g geht durch P = (4 | 3), der Vektor [[→n]] = [[vek 1; 2]] steht normal auf g. **Probier es aus: Für welche Punkte X ist das Skalarprodukt [[→n]] · [[→PX]] gleich 0?**
 
@@ -1111,21 +1105,7 @@ T('Die Normalvektorform', """Von einer Geraden g kennt man einen Punkt P und ein
 > ~ [[→n]] · X = [[→n]] · P
 > In Worten: Normalvektor mal beliebiger Punkt ist gleich Normalvektor mal bekannter Punkt.""")
 
-T('Die Geradengleichung', """Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**
-
-[[Klick]]
-
-~ a · x + b · y = a · p₁ + b · p₂
-
-Rechts steht eine Zahl. Man nennt sie c:
-
-> **Geradengleichung** einer Geraden in der Ebene
-> ~ a · x + b · y = c
-> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].
-
-Umgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]].""")
-
-T('Ein Beispiel', """**Wie lautet eine Gleichung der Geraden g durch P = (4 | 3) mit dem Normalvektor [[→n]] = [[vek 1; 2]]?**
+T('Vom Punkt und Normalvektor zur Gleichung', """**Wie lautet eine Gleichung der Geraden g durch P = (4 | 3) mit dem Normalvektor [[→n]] = [[vek 1; 2]]?**
 
 [[Klick]]
 
@@ -1141,16 +1121,21 @@ Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen
 
 [[Klick]]
 
-Löst man die Gleichung nach y auf, erhält man die Form y = k · x + d, die du von den linearen Funktionen kennst:
-
-~ x + 2y = 10 | − x
-~ 2y = 10 − x | : 2
-~ y = 5 − 0,5 · x
-~ y = −0,5 · x + 5
-
-Also ist k = −0,5 und d = 5: Die Gerade fällt um 0,5, wenn x um 1 zunimmt, und schneidet die y-Achse bei 5. Als Funktion geschrieben: g(x) = −0,5 · x + 5.
-
 Zurück zum Badesee: Kiosk und Stegrichtung waren genau P = (4 | 3) und [[→n]] = [[vek 1; 2]]. Das Ufer hat also die Gleichung x + 2y = 10.""")
+
+T('Allgemein: Die Geradengleichung', """Dieselbe Rechnung mit Buchstaben: Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**
+
+[[Klick]]
+
+~ a · x + b · y = a · p₁ + b · p₂
+
+Rechts steht eine Zahl. Man nennt sie c:
+
+> **Geradengleichung** einer Geraden in der Ebene
+> ~ a · x + b · y = c
+> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].
+
+Umgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor.""")
 
 A('Übung 1: Normalvektorform und Gleichung', ['m4-nv-aufstellen', 'm4-nv-ablesen', 'm4-nv-fehlt'])
 
@@ -1182,27 +1167,24 @@ Man vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:
 
 | Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |
 | h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |
-| s | [[vek 2; −1]] · [[vek 1; 2]] = 0 | normal |
+| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |
 
 [[Klick]]
 
-Das Skalarprodukt bei s: 2 · 1 + (−1) · 2 = 2 − 2 = 0.
-
-h ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.
+h ist nicht ident mit g: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.
 
 > **Zwei Geraden in Gleichungsform**
 > [[Bild mb-zweigl]]
 > Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.
 > Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander.""")
 
-A('Übung 2: Zeichnen und vergleichen', ['m4-nv-achsen', 'm4-nv-lage', 'm4-nv-param'])
+A('Übung 2: Zeichnen und vergleichen', ['m4-nv-achsen', 'm4-nv-lage'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild nv-herleitung]]
 
 | Frage | Vorgehen |
 | Normal­vektorform | [[→n]] · X = [[→n]] · P |
 | Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |
-| y = k · x + d | Geradengleichung nach y auflösen |
 | Punkt auf g? | einsetzen, die Gleichung muss stimmen |
 | Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |
 | parallel | Normalvektoren parallel |
@@ -1211,9 +1193,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild nv-herleitung]]
 
 **Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen.""")
 
-A('Selbsttest', ['m4-nv-st-zuord', 'm4-nv-st-luecke', 'm4-nv-st-strasse'])
+A('Selbsttest', ['m4-nv-buchst', 'm4-nv-st-strasse'])
 
-PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.',
+PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Zuerst das Zahlenbeispiel, dann die allgemeine Geradengleichung, Normalvektor überall grün, neue Aufgabe „Von Zahlen zu Buchstaben“. Die Form y = k · x + d kommt erst im nächsten Lernpfad. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.',
               'titel': 'Normalvektorform und Geradengleichung',
               'beschr': 'Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, '
                         'Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.',
@@ -1228,7 +1210,7 @@ PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Beim Präs
 #    Materialseilbahn m parallel durch L = (2 | 7): 3x − 4y = −22, y = 0,75x + 5,5.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten:
+T('Worum geht es?', """Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten. Dabei ist x die waagrechte Entfernung und y die Seehöhe, ein Kästchen entspricht 100 m:
 
 | Unterlage | Darstellung |
 | Technik | X = [[vek 0; 6]] + t · [[vek 4; 3]] |
@@ -1250,17 +1232,17 @@ Jede Darstellung verrät etwas anderes auf einen Blick:
 | a · x + b · y = c | einen Normalvektor |
 | y = k · x + d | die Steigung k und den Punkt (0 | d) |
 
-In diesem Lernpfad wechselst du zwischen den drei Darstellungen. Dabei hilft eine kleine Skizze: eine Gerade, ein bekannter Punkt, ein Richtungsvektor und ein Normalvektor. Dann sieht man sofort, wann man kippen muss.
+[[Bild gerade-skizze]]
 
-[[Bild gerade-skizze]]""")
+In diesem Lernpfad wechselst du zwischen den drei Darstellungen. Dabei hilft eine kleine Skizze: eine Gerade, ein bekannter Punkt, ein Richtungsvektor und ein Normalvektor. Dann sieht man sofort, wann man kippen muss.""")
 
 T('Von der Parameterform zur Gleichung', """Die Technik gibt das Seil als X = [[vek 0; 6]] + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**
 
 [[Klick]]
 
-Für die Gleichung braucht man einen Normalvektor. Die Skizze zeigt: Er steht normal auf den Richtungsvektor. Man erhält ihn also, indem man den Richtungsvektor kippt (Koordinaten vertauschen, bei einer das Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:
-
 [[Bild df-p2g]]
+
+Für die Gleichung braucht man einen Normalvektor. Die Skizze zeigt: Er steht normal auf den Richtungsvektor. Man erhält ihn also, indem man den Richtungsvektor kippt (Koordinaten vertauschen, bei einer das Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:
 
 ~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]
 
@@ -1278,27 +1260,27 @@ T('Von der Gleichung zu y = k · x + d', """**Wie steil ist das Seil? Forme die 
 
 [[Klick]]
 
+[[Bild seilsteigung]]
+
 ~ 3x − 4y = −24 | − 3x
 ~ −4y = −3x − 24 | : (−4)
 ~ y = 0,75x + 6
 
 Die Steigung ist k = 0,75: Pro 100 m waagrecht steigt das Seil um 75 m, also um 75 %. Bei x = 0 ist y = d = 6: Die Talstation liegt auf 600 m Seehöhe.
 
-[[Bild seilsteigung]]
-
 > **Von der Gleichung zu y = k · x + d:** nach y umformen. k ist die Steigung, d gibt den Punkt (0 | d) auf der y-Achse an.
 
 Fehlt y in der Gleichung, zum Beispiel x = 5, ist die Gerade parallel zur y-Achse. Sie ist kein Graph einer Funktion und hat keine Darstellung y = k · x + d.""")
 
-A('Übung 1: Gleichung aufstellen und umformen', ['m4-df-pgl', 'm4-df-kd', 'm4-df-zuord'])
+A('Übung 1: Gleichung aufstellen und umformen', ['m4-df-pgl', 'm4-df-kd'])
 
 T('Von y = k · x + d zum Richtungsvektor', """Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**
 
 [[Klick]]
 
-Geht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]].
-
 [[Bild kd-richtung]]
+
+Geht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]].
 
 Bei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:
 
@@ -1306,12 +1288,12 @@ Bei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:
 
 Kippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.
 
+[[Animation seilkd]]
+
 > **Aus y = k · x + d abgelesen**
 > [[Bild mb-kd]]
 > | Punkt | Richtungs­vektor | Normal­vektor |
-> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |
-
-[[Animation seilkd]]""")
+> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |""")
 
 T('Von der Gleichung zur Parameterform', """Im Plan steht nur 3x − 4y = −24. **Wie findet man daraus eine Parameterform?**
 
@@ -1347,13 +1329,14 @@ Parallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und di
 
 Für m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.
 
-Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.
-
 [[Bild df-parnorm]]
 
+Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.
+
+> **Parallele und Normale**
+> [[Bild mb-parnormal]]
 > **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.
-> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.
-> [[Bild mb-parnormal]]""")
+> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.""")
 
 A('Übung 2: Parameterform finden, parallel und normal', ['m4-df-kdparam', 'm4-df-glparam', 'm4-df-normale'])
 
@@ -1369,9 +1352,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild gerade-skizze]]
 
 **Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen.""")
 
-A('Selbsttest', ['m4-df-st-zuord', 'm4-df-st-luecke', 'm4-df-st-lift'])
+A('Selbsttest', ['m4-df-buchst', 'm4-df-st-zuord', 'm4-df-st-lift'])
 
-PFADE.append({'id': 'v-m4-formen', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.',
+PFADE.append({'id': 'v-m4-formen', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.',
               'titel': 'Darstellungsformen von Geraden',
               'beschr': 'Seilbahn in der Seitenansicht: Parameterform, Gleichung a · x + b · y = c und y = k · x + d ineinander umwandeln, '
                         'Steigung und Richtungsvektor, Parallele und Normale durch einen Punkt (AG 3.4, AG 3.5). Etwa 45 Minuten.',
@@ -1422,7 +1405,7 @@ Man kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x
 
 > **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).""")
 
-A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-pruef', 'm4-lb-einsetzen'])
+A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-einsetzen'])
 
 T('Keine oder unendlich viele Lösungen', """Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**
 
@@ -1459,11 +1442,11 @@ Man vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Gerade
 
 [[Klick]]
 
+[[Animation lgsparam]]
+
 Mit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.
 
-> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).
-
-[[Animation lgsparam]]""")
+> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).""")
 
 T('Parameterform trifft Gleichung', """Eine Radfahrerin fährt auf dem Radweg r: X = [[vek 1; 9]] + t · [[vek 1; −2]], t in Minuten. **Nach wie vielen Minuten erreicht sie den Bahnübergang?**
 
@@ -1491,9 +1474,9 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 **Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; t statt des Schnittpunkts angeben.""")
 
-A('Selbsttest', ['m4-lb-st-2aus5', 'm4-lb-st-luecke', 'm4-lb-st-laser'])
+A('Selbsttest', ['m4-lb-buchst', 'm4-lb-st-laser'])
 
-PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
                         'Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.',
