@@ -520,7 +520,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-zus,.sk-q,.sk-neu,#skBlatt h2:has(+.sk-q),#skBlatt *:has(>h2:first-child+.sk-q){clear:both}
 .sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
@@ -7520,10 +7520,9 @@ const BANK=[
 {id:'m4-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',
  text:'Berechne die Halbwertszeit bzw. die Verdopplungszeit. Runde auf zwei Nachkommastellen.',teile:[
  {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | ln\nτ = ln(0,5) : ln(0,9) ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = ln(0,5) : ln(0,9) ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,9) ≈ 6,58.']]},
- {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | ln\nτ = ln(2) : ln(1,03) ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = ln(2) : ln(1,03) ≈ 23,45.']]},
- {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | ln\nτ = ln(2) : ln(1,2) ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = ln(2) : ln(1,2) ≈ 3,80.']]}],
+ {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | ln\nτ = ln(2) : ln(1,03) ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = ln(2) : ln(1,03) ≈ 23,45.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2. Der Anfangswert spielt keine Rolle.'},
-{id:'m4-ex4-anzahl',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Bruchteile von Halbwertszeiten',text:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Nach 25 Jahren sind {{2,5|25|15}} Halbwertszeiten vergangen. Es ist noch etwa {{17,7 %|25 %|12,5 %}} der Anfangsmenge vorhanden.',
+{id:'m4-ex4-anzahl',typ:'luecke',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Bruchteile von Halbwertszeiten',text:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Nach 25 Jahren sind {{2,5|25|15}} Halbwertszeiten vergangen. Es ist noch etwa {{17,7 %|25 %|12,5 %}} der Anfangsmenge vorhanden.',
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
  hint:'Anzahl der Halbwertszeiten = Zeit : τ. Übrig ist der Anteil 0,5ⁿ.',
  lsg:'n = 25 : 10 = 2,5\n0,5[[^2,5]] ≈ 0,177, also noch etwa 17,7 %.'},
@@ -7552,8 +7551,7 @@ const BANK=[
 {id:'m4-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Faktor und λ umrechnen',
  text:'Rechne zwischen dem Faktor a und λ um. Runde auf vier Nachkommastellen.',teile:[
  {text:'Schreibe f(t) = 3 · 1,2ᵗ in der Form f(t) = 3 · e[[^λ · t]]. Wie groß ist λ?',f:'0.1823',u:'',tol:0.0004,pkt:1,lsg:'λ = ln(1,2) ≈ 0,1823\nf(t) = 3 · e[[^0,1823 · t]]',err:[['0.182','Fast: Gib λ auf vier Nachkommastellen an: λ = ln(1,2) ≈ 0,1823.'],['0.2','λ ist nicht der Prozentsatz. λ = ln(1,2) ≈ 0,1823.'],['0.0792','Das ist log₁₀(1,2). Für die Basis e braucht man ln: λ = ln(1,2) ≈ 0,1823.']]},
- {text:'Schreibe g(t) = 5 · e[[^−0,3 · t]] in der Form g(t) = 5 · aᵗ. Wie groß ist a?',f:'0.7408',u:'',tol:0.0002,pkt:1,lsg:'a = e[[^−0,3]] ≈ 0,7408\ng(t) = 5 · 0,7408ᵗ',err:[['0.741','Fast: Gib a auf vier Nachkommastellen an: a = e[[^−0,3]] ≈ 0,7408.'],['0.7','Das wäre eine Abnahme um 30 %. Richtig: a = e[[^−0,3]] ≈ 0,7408.'],['1.3499','Das ist e[[^0,3]]. Das Minus gehört dazu: a = e[[^−0,3]] ≈ 0,7408.']]},
- {text:'Um wie viel Prozent nimmt g(t) pro Zeiteinheit ab? Runde auf zwei Nachkommastellen.',f:'25.92',u:'',tol:0.0006,pkt:1,lsg:'1 − 0,7408 = 0,2592\ng nimmt pro Zeiteinheit um etwa 25,92 % ab.',err:[['30','λ = −0,3 heißt nicht 30 % Abnahme. 1 − e[[^−0,3]] ≈ 0,2592, also 25,92 %.'],['74.08','Auf 74,08 % sinkt g pro Zeiteinheit. Gefragt ist, um wie viel Prozent: 25,92 %.']]}],
+ {text:'Schreibe g(t) = 5 · e[[^−0,3 · t]] in der Form g(t) = 5 · aᵗ. Wie groß ist a?',f:'0.7408',u:'',tol:0.0002,pkt:1,lsg:'a = e[[^−0,3]] ≈ 0,7408\ng(t) = 5 · 0,7408ᵗ',err:[['0.741','Fast: Gib a auf vier Nachkommastellen an: a = e[[^−0,3]] ≈ 0,7408.'],['0.7','Das wäre eine Abnahme um 30 %. Richtig: a = e[[^−0,3]] ≈ 0,7408.'],['1.3499','Das ist e[[^0,3]]. Das Minus gehört dazu: a = e[[^−0,3]] ≈ 0,7408.']]}],
  hint:'a = e[[^λ]] und λ = ln(a).'},
 {id:'m4-ex4-ehalb',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Zerfall in der e-Form',
  text:'Die Masse eines radioaktiven Stoffs wird durch m(t) = 60 · e[[^−0,05 · t]] beschrieben (t in Jahren, m(t) in g).',teile:[
@@ -7564,7 +7562,7 @@ const BANK=[
  fb:['Es gilt a = e[[^λ]] = e[[^0,1]] ≈ 1,105.','a ≈ 1,105 heißt Wachstum um etwa 10,5 %, nicht genau 10 %.'],
  hint:'a = e[[^λ]].',
  lsg:'a = e[[^0,1]] ≈ 1,1052\nf wächst pro Zeiteinheit um etwa 10,5 %.'},
-{id:'m4-ex4-lambda',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'Aussagen über f(t) = c · e^(λt)',text:'Gegeben ist f(t) = c · e[[^λ · t]] mit c > 0. Welche zwei Aussagen sind richtig?',
+{id:'m4-ex4-lambda',typ:'mc',nurTest:true,n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'Aussagen über f(t) = c · e^(λt)',text:'Gegeben ist f(t) = c · e[[^λ · t]] mit c > 0. Welche zwei Aussagen sind richtig?',
  opts:['Für λ < 0 ist f streng monoton fallend.','f(0) = c','Für λ = 0,05 wächst f um genau 5 % pro Zeiteinheit.','Für 0 < λ < 1 ist f streng monoton fallend.','Die Verdopplungszeit ist λ : ln(2).'],
  fb:['λ < 0 heißt a = e[[^λ]] < 1, also Abnahme.','e⁰ = 1, also f(0) = c · 1 = c.','e[[^0,05]] ≈ 1,0513: Das sind 5,13 %, nicht genau 5 %.','Für λ > 0 ist a = e[[^λ]] > 1, f wächst. Verwechsle λ nicht mit dem Faktor a.','Verkehrt herum: Die Verdopplungszeit ist ln(2) : λ.'],
  hint:'Für das Wachstumsverhalten ist das Vorzeichen von λ entscheidend.',
@@ -7574,12 +7572,12 @@ const BANK=[
  fb:['','Das wäre die Lösung von 0,8ᵗ = 25. Richtig ist 50 · 0,8[[^τ]] = 25, also 0,8[[^τ]] = 0,5.','Ohne Logarithmus bekommt man τ nicht aus der Hochzahl.','Verkehrt herum: 0,8[[^τ]] = 0,5 ergibt τ = ln(0,5) : ln(0,8).','Die beiden Logarithmen darf man nicht zusammenfassen.'],
  hint:'Nach der Halbwertszeit ist nur noch die Hälfte da: 0,8[[^τ]] = 0,5.',
  lsg:'50 · 0,8[[^τ]] = 25 | : 50\n0,8[[^τ]] = 0,5\nτ = ln(0,5) : ln(0,8) ≈ 3,11 Stunden'},
-{id:'m4-ex4-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',text:'Welche zwei Aussagen über exponentielle Prozesse sind richtig?',
+{id:'m4-ex4-st-2aus5',typ:'mc',nurTest:true,n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',text:'Welche zwei Aussagen über exponentielle Prozesse sind richtig?',
  opts:['Die Halbwertszeit hängt nicht vom Anfangswert ab.','Verdoppelt sich eine Größe in 5 Jahren, so vervierfacht sie sich in 10 Jahren.','Bei f(t) = c · e[[^−0,1 · t]] ist die Halbwertszeit 0,1 : ln(2).','Nach 1,5 Halbwertszeiten ist noch 25 % der Anfangsmenge vorhanden.','Bei einem Faktor von 1,1 pro Jahr beträgt die Verdopplungszeit 10 Jahre.'],
  fb:['Es gilt a^τ = 0,5, egal wie groß c ist.','10 Jahre sind 2 Verdopplungszeiten: 2² = 4.','Richtig ist τ = ln(0,5) : (−0,1) = ln(2) : 0,1 ≈ 6,93.','0,5[[^1,5]] ≈ 0,354, also noch etwa 35,4 %.','τ = ln(2) : ln(1,1) ≈ 7,27 Jahre, nicht 10.'],
  hint:'Prüfe jede Aussage mit a^τ = 0,5 bzw. a^τ = 2.',
  lsg:'Richtig: Die Halbwertszeit hängt nicht vom Anfangswert ab, und in 2 Verdopplungszeiten wird mit 4 multipliziert.\nBei e[[^−0,1 · t]] ist τ = ln(2) : 0,1 ≈ 6,93. 0,5[[^1,5]] ≈ 35,4 %. Bei a = 1,1 ist τ ≈ 7,27.'},
-{id:'m4-ex4-st-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'e-Form und Faktor',text:'Ordne den beiden Funktionen jeweils die gleiche Funktion aus A bis D zu (Werte gerundet).',
+{id:'m4-ex4-st-zuord',typ:'zuord',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'e-Form und Faktor',text:'Ordne den beiden Funktionen jeweils die gleiche Funktion aus A bis D zu (Werte gerundet).',
  paare:[['f(t) = 3 · e[[^0,4055 · t]]','3 · 1,5ᵗ'],['g(t) = 3 · e[[^−0,6931 · t]]','3 · 0,5ᵗ']],extra:['3 · 0,4055ᵗ','3 · 2ᵗ'],
  hint:'a = e[[^λ]]. Rechne mit dem Taschenrechner nach.',
  lsg:'e[[^0,4055]] ≈ 1,5, also f(t) = 3 · 1,5ᵗ\ne[[^−0,6931]] ≈ 0,5, also g(t) = 3 · 0,5ᵗ\n3 · 0,4055ᵗ verwechselt λ mit a. 3 · 2ᵗ hätte λ = +0,6931.'},
@@ -16276,81 +16274,77 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m4-ex-zeit",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“, mit Gleichungsketten und ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
+  "neu": "Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
   "titel": "Exponentialfunktionen: Zeiten berechnen und die Basis e",
-  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, (FA 5.1, 5.3, 5.5). Etwa 35 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. In der Mumie waren vereinfacht gesagt noch etwa 53 % des C-14 vorhanden. **Wie lange ist der Mann aus dem Eis ungefähr schon tot?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären nur noch 50 % übrig. 53 % sind etwas mehr, also sind etwas weniger als 5 730 Jahre vergangen. Genau berechnen wir es in diesem Lernpfad."
+    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. In der Mumie waren vereinfacht gesagt noch etwa 53 % des C-14 vorhanden. **Wie lange ist der Mann aus dem Eis ungefähr schon tot?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären noch 50 % übrig. 53 % sind etwas mehr, also sind etwas weniger als 5 730 Jahre vergangen. Genau berechnen wir es gleich mit ln."
    },
    {
     "typ": "text",
-    "titel": "Halbwertszeit und Verdopplungszeit berechnen",
-    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | ln\n~ τ · ln(0,87) = ln(0,5) | : ln(0,87)\n~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | ln\n~ τ · ln(1,05) = ln(2) | : ln(1,05)\n~ τ = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
+    "titel": "Halbwertszeit berechnen",
+    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie groß ist die Halbwertszeit τ?**\n\n[[Klick]]\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | ln\n~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98\n\nNach etwa 5 Stunden ist nur noch die Hälfte da."
    },
    {
     "typ": "text",
     "titel": "Allgemein: τ aus dem Faktor a",
-    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | ln\n~ τ · ln(a) = ln(0,5) | : ln(a)\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]\n> ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]\n> Statt ln darf man auch jeden anderen Logarithmus verwenden, zum Beispiel log₁₀.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
+    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | ln\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]\n> ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]"
    },
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | ln\n~ n · ln(0,5) = ln(0,53) | : ln(0,5)\n~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
+    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | ln\n~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Zeiten berechnen",
     "aufgaben": [
      "m4-ex4-tau",
-     "m4-ex4-anzahl",
      "m4-ex4-c14",
      "m4-ex4-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Die eulersche Zahl e",
-    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\nHalbjährlich: 1 € · 1,5² = 2,25 €. Monatlich: 1 € · (1 + [[1 | 12]])¹² ≈ 2,61 €. Je öfter verzinst wird, desto mehr, aber nie mehr als etwa 2,72 €.\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nDie Werte nähern sich einer besonderen Zahl, der **eulerschen Zahl e**.\n\n> **Eulersche Zahl e**\n> ~ e ≈ 2,71828\n> e ist wie π eine irrationale Zahl: Die Nachkommastellen enden nie und wiederholen sich nicht.\n> Auf dem Taschenrechner gibt es die Taste eˣ.\n\n[[Bild portraet-euler]]"
+    "titel": "Woher kommt die Zahl e?",
+    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\nHalbjährlich: 1 € · 1,5² = 2,25 €. Je öfter verzinst wird, desto mehr, aber nie mehr als etwa 2,72 €.\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nDie Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.\n\n[[Bild portraet-euler]]"
    },
    {
     "typ": "text",
-    "titel": "Lenas Sparbuch mit der Basis e",
-    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 1,05 | ln\n~ λ = ln(1,05) ≈ 0,0488\n\n[[Klick]]\n\nDamit ist 1,05ᵗ = (e[[^0,0488]])ᵗ = e[[^0,0488 · t]]:\n\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\n**Und das Koffein mit dem Faktor 0,87?**\n\n[[Klick]]\n\n~ λ = ln(0,87) ≈ −0,139\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\nBeim Koffein ist λ negativ, weil die Menge abnimmt."
+    "titel": "Umschreiben auf die Basis e",
+    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen meist mit der Basis e. **Wie schreibt man Lenas Koffein K(t) = 100 · 0,87ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 0,87 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 0,87 | ln\n~ λ = ln(0,87) ≈ −0,139\n\n[[Klick]]\n\nDamit ist 0,87ᵗ = (e[[^−0,139]])ᵗ = e[[^−0,139 · t]]:\n\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\n**Und Lenas Sparbuch mit dem Faktor 1,05?**\n\n[[Klick]]\n\n~ λ = ln(1,05) ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\nBeim Sparbuch ist λ positiv, weil das Kapital wächst."
    },
    {
     "typ": "text",
     "titel": "Allgemein: f(t) = c · e hoch λt",
-    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513. Das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
+    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513, also 5,13 % Wachstum."
    },
    {
     "typ": "text",
-    "titel": "Zeiten mit der Basis e berechnen",
-    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\nHier nimmt man ln, denn ln(e[[^x]]) = x.\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> Gleichung aufstellen, durch c dividieren, dann ln anwenden.\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]\n\n**Mit Technologie:** NLöse(80 e^(-0.2t) = 40, t) im CAS von GeoGebra oder solve(80·e^(-0.2·t)=40,t) am TI-Nspire. Dort muss man e mit der Taste eˣ eingeben, der Buchstabe e ist eine Variable."
+    "titel": "Halbwertszeit mit der Basis e",
+    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Die Basis e",
     "aufgaben": [
      "m4-ex4-umrechnen",
-     "m4-ex4-ehalb",
-     "m4-ex4-lambda"
+     "m4-ex4-ehalb"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[ln(p) | ln(0,5)]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Anteil p übrig | n = [[ln(p) | ln(0,5)]] Halbwertszeiten, Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-ex4-st-tau",
-     "m4-ex4-st-2aus5",
-     "m4-ex4-st-zuord",
      "m4-ex4-st-jod"
     ]
    }
@@ -36100,7 +36094,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Halbwertszeit mit der Basis e$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {

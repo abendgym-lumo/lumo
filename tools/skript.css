@@ -122,7 +122,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-zus,.sk-q,.sk-neu,#skBlatt h2:has(+.sk-q),#skBlatt *:has(>h2:first-child+.sk-q){clear:both}
 .sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}

@@ -520,7 +520,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-zus,.sk-q,.sk-neu,#skBlatt h2:has(+.sk-q),#skBlatt *:has(>h2:first-child+.sk-q){clear:both}
 .sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
@@ -13998,7 +13998,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Halbwertszeit mit der Basis e$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
