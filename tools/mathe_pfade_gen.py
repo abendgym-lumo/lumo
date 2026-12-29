@@ -273,7 +273,7 @@ T('Allgemein: Die Ableitungsfunktion',"""**Warum ist die Ableitung von f(x) = x�
 
 Der Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:
 
-~ [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x
+~ [[Δf | Δx]] = [[f(b) − f(x) | b − x]] = [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x
 
 Rückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.
 
