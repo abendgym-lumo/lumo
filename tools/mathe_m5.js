@@ -218,7 +218,7 @@
  fe:{1:[['10','Gesucht ist der Anteil: 10 von 25, also 10 : 25.'],['0.25','Sommer ist zwar eine von 4 Jahreszeiten, aber 10 von 25 Antworten: 10 : 25.']],3:[['40','40 % sind der Anteil. Der ganze Kreis hat 360°: 0,4 · 360°.'],['90','Ein Viertel des Kreises wäre 90°. Sommer hat aber 40 % der Antworten.']]},
  hint:'Relative Häufigkeit = absolute Häufigkeit : n. Der ganze Kreis hat 360°.',
  lsg:'n = 6 + 10 + 4 + 5 = 25\nh(Sommer) = [[10 | 25]] = 0,4\nh(Herbst) = [[4 | 25]] = 0,16\nWinkel(Sommer) = 0,4 · 360° = 144°'},
-{id:'m5-st-ordinal',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Welches Merkmal ist ordinal?',text:'Welches der folgenden Merkmale ist ordinal?',
+{id:'m5-st-ordinal',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Welches Merkmal ist ordinal?',text:'Welches der folgenden Merkmale ist ordinal, aber nicht metrisch?',
  opts:['Zufriedenheit mit dem Kursangebot (sehr zufrieden, zufrieden, wenig zufrieden, unzufrieden)','Lieblingsfarbe','Körpergröße in cm','Postleitzahl des Wohnorts','Anzahl der Geschwister'],
  fb:['','Farben haben keine Reihenfolge: nominal.','Mit Körpergrößen kann man sinnvoll rechnen: metrisch.','Postleitzahlen sind zwar Zahlen, sie dienen aber nur zur Unterscheidung: nominal.','Mit Anzahlen kann man sinnvoll rechnen: metrisch.'],
  hint:'Ordinal: Die Ausprägungen haben eine Reihenfolge, aber die Abstände dazwischen sind nicht gleich.',
