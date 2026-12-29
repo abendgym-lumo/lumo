@@ -845,14 +845,14 @@ T('Bewegungsaufgaben', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[
 
 [[Klick]]
 
-In jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:
+In jeder Stunde kommt das Boot um den Vektor [[→r]] weiter. Die Länge dieses Vektors entspricht der Geschwindigkeit:
 
 ~ |[[→r]]| = √(3² + 4²) = √25 = 5
 
-Das Boot fährt 5 km/h.
+Das Boot legt in jeder Stunde 5 km zurück, es fährt also 5 km/h.
 
 > **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**
-> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge ist die Geschwindigkeit:
+> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge entspricht der Geschwindigkeit:
 > ~ X = P + t · [[→v]]
 > ~ Geschwindigkeit = |[[→v]]|
 
