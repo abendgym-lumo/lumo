@@ -1103,7 +1103,7 @@ Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] 
 > [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:
 > ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0""")
 
-A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal', 'm5-v3-buchst'])
+A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-wege', 'm5-v3-mitte', 'm5-v3-normal', 'm5-v3-buchst'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |
@@ -1121,7 +1121,7 @@ A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-param', 'm5-v3-st-maibaum'])
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',

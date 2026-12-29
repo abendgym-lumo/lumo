@@ -4423,7 +4423,7 @@
   "id": "v-m5-vektoren3d",
   "m": 5,
   "v": 6,
-  "neu": "Fassung 6: Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "neu": "Fassung 6: Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
   "titel": "Vektoren im Raum",
   "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -4476,7 +4476,7 @@
     "titel": "Übung 2: Rechnen, Spat, Mittelpunkt, normal",
     "aufgaben": [
      "m5-v3-rechnen",
-     "m5-v3-spat",
+     "m5-v3-wege",
      "m5-v3-mitte",
      "m5-v3-normal",
      "m5-v3-buchst"
