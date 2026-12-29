@@ -8269,7 +8269,7 @@ function lfPfeilTab(kopf,sp,pf){const kw=kopf[2],x0=4,yo=pf.some(q=>q[5]>40)?84:
   pf.forEach(([a,b,o,u,c,hoch])=>{const A=m[a]+(hoch?-3:3),B=m[b]-3,h=hoch||24;
     [[yo-3,-1,o],[yo+2*zh+3,1,u]].forEach(([y,r,t])=>{s+=`<path d="M${f1(A)} ${y} C${f1(A+6)} ${y+r*h} ${f1(B-6)} ${y+r*h} ${f1(B)} ${y+r*4}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
       s+=`<path d="M${f1(B+2)} ${y} l-8.5 ${r*5.5} l8.5 ${r*4.5} z" fill="${c}"/>`;
-      s+=trTx((A+B)/2,r<0?y-h*0.75-6:y+h*0.75+16,t,{s:14,c})})});
+      s+=trTx((A+B)/2,r<0?y-h*0.75-6:y+h*0.75+(/ʰ/.test(t)?21:16),t,{s:14,c})})});
   return s}
 /* ---------- Skizzen ---------- */
 function lfBild(art){let s='';
