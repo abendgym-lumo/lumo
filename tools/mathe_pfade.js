@@ -9369,7 +9369,7 @@
         "punkt": false
        }
       ],
-      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen."
+      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2: genau eine Lösung. Blau und Rot sind parallel und verschieden: keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele."
      }
     ]
    },
@@ -9676,7 +9676,7 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme geometrisch",
-    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel, verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
+    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel und verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
     "graphs": [
      {
       "x": "x",
@@ -9710,7 +9710,7 @@
         "pos": "o"
        }
       ],
-      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 ist parallel zu I: kein gemeinsamer Punkt."
+      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 und I sind parallel und verschieden: kein gemeinsamer Punkt."
      }
     ]
    },
@@ -9769,7 +9769,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
+    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel und verschieden | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
    },
    {
     "typ": "aufgaben",
@@ -10379,7 +10379,7 @@
    {
     "typ": "text",
     "titel": "Geraden",
-    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungsvektoren | Lage |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
+    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungs­vektoren | Lage |\n> | parallel, gemein­samer Punkt | ident |\n> | parallel, kein gemein­samer Punkt | parallel und ver­schie­den |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
    },
    {
     "typ": "aufgaben",

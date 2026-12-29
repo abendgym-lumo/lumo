@@ -244,7 +244,7 @@ g_faelle = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 5, 'ymin': 0, 'ymax': 16, 'x
                        {'f': 'x+5', 'von': -1, 'bis': 5, 'farbe': '#1e8449', 'strich': ''}],
             'marken': [{'x': 2, 'y': 7, 't': 'x = 2', 'pos': 'ur'}, {'x': 3.0, 'y': 12.4, 't': '2x + 5', 'pos': 'ol', 'punkt': False},
                        {'x': 4.15, 'y': 10.5, 't': '2x + 3', 'pos': 'r', 'punkt': False}, {'x': 4.15, 'y': 8.1, 't': 'x + 5', 'pos': 'r', 'punkt': False}],
-            'unter': 'Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen.'}
+            'unter': 'Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2: genau eine Lösung. Blau und Rot sind parallel und verschieden: keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele.'}
 T('Wie viele Lösungen hat eine lineare Gleichung?', """Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**
 
 [[Klick]]
@@ -440,7 +440,7 @@ Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 g_lgs = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 5, 'ymin': -1, 'ymax': 6, 'xstep': 1, 'ystep': 1,
          'kurven': [{'name': 'I', 'f': 'x+1'}, {'name': 'II', 'f': '-x+5'}, {'name': 'III', 'f': 'x-1', 'von': 0}],
          'marken': [{'x': 2, 'y': 3, 't': 'S(2 | 3)', 'pos': 'o'}],
-         'unter': 'I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 ist parallel zu I: kein gemeinsamer Punkt.'}
+         'unter': 'I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 und I sind parallel und verschieden: kein gemeinsamer Punkt.'}
 T('Gleichungssysteme geometrisch', """[[Grafik 1]]
 
 Jede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.
@@ -448,7 +448,7 @@ Jede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des S
 > **Lösungsfälle**
 > | Lage der Geraden | Lösungen |
 > | schneiden einander | genau eine |
-> | parallel, verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |
+> | parallel und verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |
 > | ident | unendlich viele: beim Rechnen 0 = 0 |
 > Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.
 
@@ -486,7 +486,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Das Wichtigste |
 | Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |
 | Lösung | Schnittpunkt der beiden Geraden |
 | schneidend | genau eine Lösung |
-| parallel | keine Lösung |
+| parallel und verschieden | keine Lösung |
 | ident | unendlich viele Lösungen |
 | Schnittpunkt von f und g | f(x) = g(x) |
 
@@ -918,9 +918,9 @@ Im Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] s
 > ~ [[→n]] · X = [[→n]] · P
 > ~ a · x + b · y = c
 > Lage zweier Geraden:
-> | Richtungsvektoren | Lage |
-> | parallel, gemeinsamer Punkt | ident |
-> | parallel, kein gemeinsamer Punkt | parallel |
+> | Richtungs­vektoren | Lage |
+> | parallel, gemein­samer Punkt | ident |
+> | parallel, kein gemein­samer Punkt | parallel und ver­schie­den |
 > | nicht parallel | schneidend, in ℝ³ auch windschief |
 
 **Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?
