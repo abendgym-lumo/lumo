@@ -1058,10 +1058,10 @@ T('Linear oder nicht?', """Gehört diese Tabelle zu einer linearen Funktion?
 
 Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:
 
-| Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |
-| von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |
-| von 2 auf 3: + 1 | von 5 auf 7: + 2 | [[2 | 1]] = 2 |
-| von 3 auf 6: + 3 | von 7 auf 13: + 6 | [[6 | 3]] = 2 |
+| Änderung bei x | [[+]] Änderung bei f(x) | [[+]] Steigung [[Δf | Δx]] |
+| Δx = 2 − 0 = 2 | Δf = 5 − 1 = 4 | [[4 | 2]] = 2 |
+| Δx = 3 − 2 = 1 | Δf = 7 − 5 = 2 | [[2 | 1]] = 2 |
+| Δx = 6 − 3 = 3 | Δf = 13 − 7 = 6 | [[6 | 3]] = 2 |
 
 [[Klick]]
 
@@ -1070,7 +1070,7 @@ Ja. Die Steigung ist überall k = 2, und bei x = 0 steht d = 1. Also ist f(x) = 
 > **Lineare Funktion erkennen**
 > | Darstellung | Woran man sie erkennt |
 > | in Worten | pro Einheit von x immer gleich viel dazu oder weg |
-> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |
+> | Tabelle | [[Δf | Δx]] ist überall gleich |
 > | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |
 > | Graph | eine Gerade, aber keine senkrechte |""")
 
@@ -1225,7 +1225,7 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
               'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, '
                         'dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, '
