@@ -7391,6 +7391,16 @@ const BANK=[
  fb:['4 500 liegt zwischen 1 000 = 10³ und 10 000 = 10⁴.','0,02 liegt zwischen 0,01 = 10⁻² und 0,1 = 10⁻¹.'],
  hint:'Zwischen welchen Zehnerpotenzen liegt die Zahl?',
  lsg:'1 000 < 4 500 < 10 000, also 3 < log₁₀(4 500) < 4 (genau ≈ 3,653).\n0,01 < 0,02 < 0,1, also −2 < log₁₀(0,02) < −1 (genau ≈ −1,699).'},
+{id:'m4-ex3-log2',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1, FA 5.5',ti:'Zweierlogarithmen ohne Taschenrechner',text:'Ergänze die Tabelle ohne Taschenrechner.',
+ tab:[['Zahl b','log₂(b)'],['4','?2'],['32','?5'],['1','?0'],['0,25','?−2'],['?64','6'],['?0.5','−1']],gen:0,
+ fb:['4 = 2²','32 = 2⁵','1 = 2⁰','0,25 = 2⁻²','2⁶ = 64','2⁻¹ = 0,5'],
+ fe:{1:[['16','16 ist die Hälfte von 32. Gefragt ist: 2 hoch wie viel ist 32?']],2:[['1','2¹ = 2, nicht 1. Es gilt 2⁰ = 1.']],3:[['2','Das Vorzeichen fehlt: 2² = 4, aber 2⁻² = 0,25.']],4:[['12','2 · 6 = 12. Gefragt ist 2 hoch 6.']],5:[['-2','2 · (−1) = −2. Gefragt ist 2 hoch −1.']]},
+ hint:'2 hoch wie viel ist b?',
+ lsg:'4 = 2²: log₂(4) = 2\n32 = 2⁵: log₂(32) = 5\n1 = 2⁰: log₂(1) = 0\n0,25 = 2⁻²: log₂(0,25) = −2\nlog₂(b) = 6: b = 2⁶ = 64\nlog₂(b) = −1: b = 2⁻¹ = 0,5'},
+{id:'m4-ex3-basen',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Verschiedene Basen',text:'log₂(20) liegt zwischen {{4 und 5|9 und 11|3 und 4}}. Es gilt log₃(81) = {{4|27|3}}.',
+ fb:['2⁴ = 16 und 2⁵ = 32, und 20 liegt dazwischen.','3⁴ = 81, also log₃(81) = 4.'],
+ hint:'2 hoch wie viel ist 20? 3 hoch wie viel ist 81?',
+ lsg:'2⁴ = 16 < 20 < 32 = 2⁵, also 4 < log₂(20) < 5 (genau ≈ 4,32).\n3⁴ = 81, also log₃(81) = 4.'},
 {id:'m4-ex3-schritt',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Schritt für Schritt: 3ˣ = 50',
  text:'Löse die Gleichung 3ˣ = 50 in Schritten mit dem Taschenrechner.',teile:[
  {text:'Berechne log₁₀(50). Runde auf vier Nachkommastellen.',f:'1.6990',u:'',tol:0.0002,pkt:1,lsg:'log₁₀(50) ≈ 1,6990 (Taste log)',err:[['3.912','Das ist ln(50). Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
@@ -7399,48 +7409,48 @@ const BANK=[
  hint:'3ˣ = 50 | log₁₀, dann x · log₁₀(3) = log₁₀(50), also x = log₁₀(50) : log₁₀(3).'},
 {id:'m4-ex3-loesen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Exponentialgleichungen',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'1,08ˣ = 3',f:'14.27',u:'',tol:0.0006,pkt:1,lsg:'x = log₁₀(3) : log₁₀(1,08) ≈ 14,27',err:[['0.44','Das ist log₁₀(3 : 1,08). Richtig ist log₁₀(3) : log₁₀(1,08) ≈ 14,27.'],['2.78','3 : 1,08 ist ohne Logarithmus. Richtig ist x = log₁₀(3) : log₁₀(1,08) ≈ 14,27.']]},
- {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = log₁₀(0,1) : log₁₀(0,5) = (−1) : (−0,3010) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = log₁₀(0,1) : log₁₀(0,5) ≈ 3,32.']]},
- {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = log₁₀(1 000) : log₁₀(2) = 3 : 0,3010 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = log₁₀(1 000) : log₁₀(2) ≈ 9,97.'],['0.33','Das ist log₁₀(2) : log₁₀(1 000), verkehrt herum. Richtig ist log₁₀(1 000) : log₁₀(2) ≈ 9,97.']]}],
- hint:'aˣ = b hat die Lösung x = log₁₀(b) : log₁₀(a).'},
+ {text:'1,08ˣ = 3',f:'14.27',u:'',tol:0.0006,pkt:1,lsg:'x = ln(3) : ln(1,08) ≈ 14,27',err:[['0.44','Das ist log₁₀(3 : 1,08). Richtig ist ln(3) : ln(1,08) ≈ 14,27.'],['1.02','Das ist ln(3 : 1,08). Richtig ist ln(3) : ln(1,08) ≈ 14,27.'],['2.78','3 : 1,08 ist ohne Logarithmus. Richtig ist x = ln(3) : ln(1,08) ≈ 14,27.']]},
+ {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = ln(0,1) : ln(0,5) = (−2,303) : (−0,693) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = ln(0,1) : ln(0,5) ≈ 3,32.']]},
+ {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = ln(1 000) : ln(2) = 6,908 : 0,693 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = ln(1 000) : ln(2) ≈ 9,97.'],['0.33','Das ist ln(2) : ln(1 000), verkehrt herum. Richtig ist ln(1 000) : ln(2) ≈ 9,97.']]}],
+ hint:'aˣ = b hat die Lösung x = ln(b) : ln(a).'},
 {id:'m4-ex3-rechnung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Welche Rechnung?',text:'Mit welcher Rechnung erhält man die Lösung der Gleichung 1,2ˣ = 5?',
- opts:['x = log₁₀(5) : log₁₀(1,2)','x = log₁₀(5 : 1,2)','x = log₁₀(1,2) : log₁₀(5)','x = log₁₀(5) : 1,2','x = 5 : 1,2'],
- fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: log₁₀(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · log₁₀(1,2) = log₁₀(5).','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
- hint:'Wende auf beiden Seiten log₁₀ an. Die Hochzahl wird zum Faktor.',
- lsg:'1,2ˣ = 5 | log₁₀\nx · log₁₀(1,2) = log₁₀(5)\nx = log₁₀(5) : log₁₀(1,2) ≈ 8,83'},
+ opts:['x = ln(5) : ln(1,2)','x = ln(5 : 1,2)','x = ln(1,2) : ln(5)','x = ln(5) : 1,2','x = 5 : 1,2'],
+ fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: ln(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · ln(1,2) = ln(5).','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
+ hint:'Wende auf beiden Seiten ln an. Die Hochzahl wird zum Faktor.',
+ lsg:'1,2ˣ = 5 | ln\nx · ln(1,2) = ln(5)\nx = ln(5) : ln(1,2) ≈ 8,83'},
 {id:'m4-ex3-sparbuch',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Sparbuch',
  text:'Tom legt 5 000 € mit 2,5 % Zinsen pro Jahr an. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
- {text:'Nach wie vielen Jahren wären es laut K(t) = 5 000 · 1,025ᵗ genau 8 000 €? Runde auf zwei Nachkommastellen.',f:'19.03',u:'',tol:0.0003,pkt:1,lsg:'5 000 · 1,025ᵗ = 8 000 | : 5 000\n1,025ᵗ = 1,6 | log₁₀\nt = log₁₀(1,6) : log₁₀(1,025) ≈ 19,03',err:[['24','Das wären immer 125 € Zinsen pro Jahr, ohne Zinseszins. Mit Zinseszins: t = log₁₀(1,6) : log₁₀(1,025) ≈ 19,03.']]},
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 5 000 · 1,025ᵗ genau 8 000 €? Runde auf zwei Nachkommastellen.',f:'19.03',u:'',tol:0.0003,pkt:1,lsg:'5 000 · 1,025ᵗ = 8 000 | : 5 000\n1,025ᵗ = 1,6 | ln\nt = ln(1,6) : ln(1,025) ≈ 19,03',err:[['24','Das wären immer 125 € Zinsen pro Jahr, ohne Zinseszins. Mit Zinseszins: t = ln(1,6) : ln(1,025) ≈ 19,03.']]},
  {text:'Nach wie vielen ganzen Jahren hat Tom zum ersten Mal mehr als 8 000 €?',f:'20',u:'',tol:0.001,pkt:1,lsg:'Nach 19 Jahren sind es 5 000 · 1,025¹⁹ ≈ 7 993 €, nach 20 Jahren ≈ 8 193 €.\nAlso nach 20 Jahren.',err:[['19','Nach 19 Jahren sind es erst etwa 7 993 €. Die Zinsen kommen am Jahresende, also erst nach 20 Jahren mehr als 8 000 €.']]}],
- hint:'Zuerst durch 5 000 dividieren, dann log₁₀ anwenden.'},
+ hint:'Zuerst durch 5 000 dividieren, dann ln anwenden.'},
 {id:'m4-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterien',
  text:'Eine Bakterienkultur wird durch N(t) = 500 · 1,25ᵗ beschrieben (t in Stunden, N(t) Anzahl der Bakterien).',teile:[
- {text:'Nach wie vielen Stunden sind es 5 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'10.32',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 5 000 | : 500\n1,25ᵗ = 10 | log₁₀\nt = log₁₀(10) : log₁₀(1,25) = 1 : 0,0969 ≈ 10,32',err:[['8','5 000 : 500 : 1,25 = 8 ist ohne Logarithmus. Richtig: 1,25ᵗ = 10, t = log₁₀(10) : log₁₀(1,25) ≈ 10,32.'],['0.9','Das ist log₁₀(10 : 1,25). Richtig ist log₁₀(10) : log₁₀(1,25) ≈ 10,32.']]},
- {text:'Nach wie vielen Stunden sind es 1 Million Bakterien? Runde auf zwei Nachkommastellen.',f:'34.06',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 1 000 000 | : 500\n1,25ᵗ = 2 000 | log₁₀\nt = log₁₀(2 000) : log₁₀(1,25) ≈ 34,06'}],
- hint:'Zuerst durch den Anfangswert 500 dividieren, dann log₁₀ anwenden.'},
+ {text:'Nach wie vielen Stunden sind es 5 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'10.32',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 5 000 | : 500\n1,25ᵗ = 10 | ln\nt = ln(10) : ln(1,25) = 2,303 : 0,223 ≈ 10,32',err:[['8','5 000 : 500 : 1,25 = 8 ist ohne Logarithmus. Richtig: 1,25ᵗ = 10, t = ln(10) : ln(1,25) ≈ 10,32.'],['2.08','Das ist ln(10 : 1,25). Richtig ist ln(10) : ln(1,25) ≈ 10,32.']]},
+ {text:'Nach wie vielen Stunden sind es 1 Million Bakterien? Runde auf zwei Nachkommastellen.',f:'34.06',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 1 000 000 | : 500\n1,25ᵗ = 2 000 | ln\nt = ln(2 000) : ln(1,25) ≈ 34,06'}],
+ hint:'Zuerst durch den Anfangswert 500 dividieren, dann ln anwenden.'},
 {id:'m4-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen mit Anfangswert',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'4 · 2ˣ = 100 | : 4\n2ˣ = 25 | log₁₀\nx = log₁₀(25) : log₁₀(2) ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
- {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'50 · 0,9ˣ = 20 | : 50\n0,9ˣ = 0,4 | log₁₀\nx = log₁₀(0,4) : log₁₀(0,9) ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
+ {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'4 · 2ˣ = 100 | : 4\n2ˣ = 25 | ln\nx = ln(25) : ln(2) ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
+ {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'50 · 0,9ˣ = 20 | : 50\n0,9ˣ = 0,4 | ln\nx = ln(0,4) : ln(0,9) ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
  hint:'Zuerst durch die Zahl vor der Potenz dividieren.'},
 {id:'m4-ex3-ohne',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Ohne Anfangswert',
  text:'Eine Kundin legt Geld mit 3 % Zinsen pro Jahr an. Wie viel, ist nicht bekannt. Runde auf zwei Nachkommastellen.',teile:[
- {text:'Nach wie vielen Jahren ist das Kapital um 40 % gewachsen?',f:'11.38',u:'',tol:0.0006,pkt:1,lsg:'Der Anfangswert heißt c. Um 40 % gewachsen heißt auf das 1,4-Fache.\nK(t) = c · 1,03ᵗ = 1,4 · c | : c\n1,03ᵗ = 1,4 | log₁₀\nt = log₁₀(1,4) : log₁₀(1,03) ≈ 11,38',err:[['13.33','40 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 1,4.'],['-31','Um 40 % gewachsen heißt auf das 1,4-Fache, nicht auf das 0,4-Fache.']]},
- {text:'Nach wie vielen Jahren hat es sich verdreifacht?',f:'37.17',u:'',tol:0.0003,pkt:1,lsg:'K(t) = c · 1,03ᵗ = 3 · c | : c\n1,03ᵗ = 3 | log₁₀\nt = log₁₀(3) : log₁₀(1,03) ≈ 37,17',err:[['66.67','200 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 3.']]}],
+ {text:'Nach wie vielen Jahren ist das Kapital um 40 % gewachsen?',f:'11.38',u:'',tol:0.0006,pkt:1,lsg:'Der Anfangswert heißt c. Um 40 % gewachsen heißt auf das 1,4-Fache.\nK(t) = c · 1,03ᵗ = 1,4 · c | : c\n1,03ᵗ = 1,4 | ln\nt = ln(1,4) : ln(1,03) ≈ 11,38',err:[['13.33','40 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 1,4.'],['-31','Um 40 % gewachsen heißt auf das 1,4-Fache, nicht auf das 0,4-Fache.']]},
+ {text:'Nach wie vielen Jahren hat es sich verdreifacht?',f:'37.17',u:'',tol:0.0003,pkt:1,lsg:'K(t) = c · 1,03ᵗ = 3 · c | : c\n1,03ᵗ = 3 | ln\nt = ln(3) : ln(1,03) ≈ 37,17',err:[['66.67','200 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 3.']]}],
  hint:'Nenne den unbekannten Anfangswert c. Beim Dividieren durch c fällt er weg.'},
-{id:'m4-ex3-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Aus 5 · 3ᵗ = 40 folgt t = {{log₁₀(8) : log₁₀(3)|log₁₀(40) : log₁₀(15)|log₁₀(8 : 3)}}. Allgemein folgt aus c · aᵗ = b: t = {{log₁₀(b : c) : log₁₀(a)|log₁₀(b) : log₁₀(c · a)|log₁₀(b : c : a)}}.',
- fb:['Zuerst durch 5 dividieren: 3ᵗ = 8. Dann t = log₁₀(8) : log₁₀(3).','Zuerst durch c dividieren: aᵗ = b : c. Dann log₁₀ anwenden.'],
+{id:'m4-ex3-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Aus 5 · 3ᵗ = 40 folgt t = {{ln(8) : ln(3)|ln(40) : ln(15)|ln(8 : 3)}}. Allgemein folgt aus c · aᵗ = b: t = {{ln(b : c) : ln(a)|ln(b) : ln(c · a)|ln(b : c : a)}}.',
+ fb:['Zuerst durch 5 dividieren: 3ᵗ = 8. Dann t = ln(8) : ln(3).','Zuerst durch c dividieren: aᵗ = b : c. Dann ln anwenden.'],
  hint:'Die Hochzahl t gehört nur zu 3 und nicht zu 5.',
- lsg:'5 · 3ᵗ = 40 | : 5\n3ᵗ = 8, also t = log₁₀(8) : log₁₀(3) ≈ 1,89\nc · aᵗ = b | : c\naᵗ = b : c, also t = log₁₀(b : c) : log₁₀(a)'},
+ lsg:'5 · 3ᵗ = 40 | : 5\n3ᵗ = 8, also t = ln(8) : ln(3) ≈ 1,89\nc · aᵗ = b | : c\naᵗ = b : c, also t = ln(b : c) : ln(a)'},
 {id:'m4-ex3-umformung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Der erste Schritt',text:'Welcher erste Umformungsschritt ist bei der Gleichung 5 · 1,2ˣ = 30 richtig?',
  opts:['1,2ˣ = 6','6ˣ = 30','1,2ˣ = 25','5 · 1,2 · x = 30','1,2ˣ = 150'],
  fb:['','5 · 1,2ˣ ist nicht 6ˣ: Die Hochzahl gehört nur zu 1,2.','Die 5 ist ein Faktor. Man dividiert durch 5, statt 5 abzuziehen.','x steht in der Hochzahl, nicht als Faktor.','Man dividiert durch 5, nicht multipliziert: 30 : 5 = 6.'],
  hint:'Die Hochzahl gehört nur zu 1,2. Was macht man mit dem Faktor 5?',
- lsg:'5 · 1,2ˣ = 30 | : 5\n1,2ˣ = 6\nx = log₁₀(6) : log₁₀(1,2) ≈ 9,83'},
-{id:'m4-ex3-ln',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Mit ln lösen',text:'Die Gleichung 7ˣ = 30 hat die Lösung x = {{ln(30) : ln(7)|ln(30 : 7)|ln(7) : ln(30)}}. Diese Lösung liegt zwischen {{1 und 2|2 und 3|4 und 5}}.',
- fb:['Mit ln geht es genauso wie mit log₁₀: x = ln(30) : ln(7) = log₁₀(30) : log₁₀(7).','7¹ = 7 und 7² = 49, und 30 liegt dazwischen. Genau: x ≈ 1,748.'],
- hint:'Die Regel x = log₁₀(b) : log₁₀(a) gilt genauso mit ln.',
- lsg:'x = ln(30) : ln(7) ≈ 3,401 : 1,946 ≈ 1,748\n7¹ = 7 < 30 < 49 = 7², also liegt x zwischen 1 und 2.'},
+ lsg:'5 · 1,2ˣ = 30 | : 5\n1,2ˣ = 6\nx = ln(6) : ln(1,2) ≈ 9,83'},
+{id:'m4-ex3-ln',typ:'luecke',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Mit ln lösen',text:'Die Gleichung 7ˣ = 30 hat die Lösung x = {{ln(30) : ln(7)|ln(30 : 7)|ln(7) : ln(30)}}. Diese Lösung liegt zwischen {{1 und 2|2 und 3|4 und 5}}.',
+ fb:['x · ln(7) = ln(30), also x = ln(30) : ln(7).','7¹ = 7 und 7² = 49, und 30 liegt dazwischen. Genau: x ≈ 1,748.'],
+ hint:'Auf beiden Seiten ln anwenden. Die Hochzahl kommt herunter.',
+ lsg:'x = ln(30) : ln(7) ≈ 3,401 : 1,946 ≈ 1,748\n7¹ = 7 < 30 < 49 = 7², also liegt x zwischen 1 und 2.'},
 {id:'m4-ex3-st-lg',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'log₁₀(250)',text:'Welche Aussage über log₁₀(250) ist richtig?',
  opts:['log₁₀(250) liegt zwischen 2 und 3.','log₁₀(250) = 2,5, denn 250 = 2,5 · 100.','log₁₀(250) liegt zwischen 200 und 300.','log₁₀(250) ist negativ, weil 250 keine Zehnerpotenz ist.','log₁₀(250) = 25, denn 250 = 25 · 10.'],
  fb:['','10 hoch 2,5 ≈ 316, nicht 250. Genau ist log₁₀(250) ≈ 2,398.','log₁₀(250) ist eine Hochzahl: 10² = 100 < 250 < 1 000 = 10³, also zwischen 2 und 3.','Negativ ist log₁₀(b) nur für Zahlen zwischen 0 und 1.','10²⁵ ist eine riesige Zahl mit 26 Stellen. log₁₀(250) liegt zwischen 2 und 3.'],
@@ -7450,7 +7460,7 @@ const BANK=[
  opts:['log₁₀(1) = 0','log₁₀(10ˣ) = x für jede reelle Zahl x','log₁₀(−10) = −1','log₁₀(20) = 2 · log₁₀(10)','log₁₀(0) = 0'],
  fb:['10⁰ = 1, also log₁₀(1) = 0.','log₁₀ fragt nach der Hochzahl von 10. Bei 10ˣ ist das x.','Für negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv. log₁₀(0,1) = −1.','2 · log₁₀(10) = 2 = log₁₀(100). log₁₀(20) ≈ 1,301.','10⁰ = 1, nicht 0. Für 0 gibt es keinen Logarithmus.'],
  hint:'log₁₀(b) ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',
- lsg:'Richtig: log₁₀(1) = 0 (denn 10⁰ = 1) und log₁₀(10ˣ) = x.\nlg(−10) und log₁₀(0) gibt es nicht. log₁₀(20) ≈ 1,301, aber 2 · log₁₀(10) = 2.'},
+ lsg:'Richtig: log₁₀(1) = 0 (denn 10⁰ = 1) und log₁₀(10ˣ) = x.\nlog₁₀(−10) und log₁₀(0) gibt es nicht. log₁₀(20) ≈ 1,301, aber 2 · log₁₀(10) = 2.'},
 {id:'m4-ex3-st-luecke',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Ohne Taschenrechner',text:'Bei der Gleichung 2 · 5ˣ = 250 ist der erste Schritt {{5ˣ = 125|10ˣ = 250|5ˣ = 248}}. Die Lösung ist x = {{3|25|50}}.',
  fb:['Durch 2 dividieren: 250 : 2 = 125. Die Hochzahl gehört nur zu 5.','5³ = 125, also x = 3.'],
  hint:'Zuerst durch 2 dividieren. 5 hoch wie viel ist 125?',
@@ -7458,10 +7468,10 @@ const BANK=[
 {id:'m4-ex3-st-oldtimer',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ2',gk:'FA 5.1, FA 5.5',ti:'Oldtimer (Typ 2)',
  text:'Ein Oldtimer ist heute 30 000 € wert. Sein Wert steigt pro Jahr um 4 %. Der Wert wird durch W(t) = 30 000 · 1,04ᵗ beschrieben (t in Jahren ab heute, W(t) in €).',teile:[
  {text:'Wie viel ist der Oldtimer laut Modell in 10 Jahren wert? Runde auf ganze Euro.',f:'44407',u:'',tol:0.0002,pkt:1,lsg:'W(10) = 30 000 · 1,04¹⁰ ≈ 44 407 €',err:[['42000','Das wären immer 1 200 € pro Jahr, ohne Zinseszins. Exponentiell: 30 000 · 1,04¹⁰ ≈ 44 407 €.']]},
- {text:'Nach wie vielen Jahren hat sich der Wert verdoppelt? Runde auf zwei Nachkommastellen.',f:'17.67',u:'',tol:0.0004,pkt:1,lsg:'30 000 · 1,04ᵗ = 60 000 | : 30 000\n1,04ᵗ = 2\nt = log₁₀(2) : log₁₀(1,04) ≈ 17,67',err:[['25','Das wären immer 4 % von 30 000 €, also 1 200 € pro Jahr. Exponentiell: t = log₁₀(2) : log₁₀(1,04) ≈ 17,67.']]},
- {text:'Vor wie vielen Jahren war der Oldtimer laut Modell 20 000 € wert? Runde auf eine Nachkommastelle.',f:'10.3',u:'',tol:0.005,pkt:1,lsg:'30 000 · 1,04ᵗ = 20 000 | : 30 000\n1,04ᵗ = 2 : 3\nt = log₁₀(2 : 3) : log₁₀(1,04) ≈ −10,3\nt ist negativ: Das war vor etwa 10,3 Jahren.',err:[['-10.3','Richtig gerechnet: t ≈ −10,3. Gefragt ist, vor wie vielen Jahren, also 10,3.']]},
+ {text:'Nach wie vielen Jahren hat sich der Wert verdoppelt? Runde auf zwei Nachkommastellen.',f:'17.67',u:'',tol:0.0004,pkt:1,lsg:'30 000 · 1,04ᵗ = 60 000 | : 30 000\n1,04ᵗ = 2\nt = ln(2) : ln(1,04) ≈ 17,67',err:[['25','Das wären immer 4 % von 30 000 €, also 1 200 € pro Jahr. Exponentiell: t = ln(2) : ln(1,04) ≈ 17,67.']]},
+ {text:'Vor wie vielen Jahren war der Oldtimer laut Modell 20 000 € wert? Runde auf eine Nachkommastelle.',f:'10.3',u:'',tol:0.005,pkt:1,lsg:'30 000 · 1,04ᵗ = 20 000 | : 30 000\n1,04ᵗ = 2 : 3\nt = ln(2 : 3) : ln(1,04) ≈ −10,3\nt ist negativ: Das war vor etwa 10,3 Jahren.',err:[['-10.3','Richtig gerechnet: t ≈ −10,3. Gefragt ist, vor wie vielen Jahren, also 10,3.']]},
  {typ:'mc',text:'Mit welcher Gleichung berechnet man, wann der Wert um 50 % gestiegen ist?',opts:['30 000 · 1,04ᵗ = 45 000','30 000 · 1,04ᵗ = 15 000','1,04ᵗ = 50','30 000 · 1,5ᵗ = 45 000','30 000 + 1,04 · t = 45 000'],fb:['','15 000 € wären die Hälfte. Um 50 % gestiegen: 30 000 · 1,5 = 45 000.','50 ist keine Prozentangabe als Faktor. Um 50 % gestiegen heißt auf das 1,5-Fache: 1,04ᵗ = 1,5.','Der Faktor pro Jahr bleibt 1,04. Nur das Ziel ist 45 000 €.','Das Modell ist exponentiell: 30 000 · 1,04ᵗ.'],pkt:1,lsg:'Um 50 % gestiegen: 30 000 · 1,5 = 45 000 €.\n30 000 · 1,04ᵗ = 45 000 (Lösung t ≈ 10,34 Jahre)'}],
- hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann log₁₀ anwenden.'},
+ hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann ln anwenden.'},
 /* Paket pk-m4-ex-log */
 {id:'m4-pk-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1',ti:'Zehnerlogarithmen',text:'Ergänze die Tabelle ohne Taschenrechner.',
  tab:[['Zahl b','log₁₀(b)'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0.01','−2'],['?10','1']],gen:0,
@@ -7471,23 +7481,23 @@ const BANK=[
  lsg:'1 000 000 = 10⁶: log₁₀ = 6\n0,0001 = 10⁻⁴: log₁₀ = −4\nlg 10⁷ = 7\n100 = 10²: log₁₀ = 2\nlg b = −2: b = 0,01\nlg b = 1: b = 10'},
 {id:'m4-pk-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen lösen',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'2ˣ = 40',f:'5.32',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(40) : log₁₀(2) ≈ 5,32\nKontrolle: 2⁵ = 32 < 40 < 64 = 2⁶',err:[['20','40 : 2 ist ohne Logarithmus. Richtig: x = log₁₀(40) : log₁₀(2) ≈ 5,32.'],['1.3','Das ist log₁₀(40 : 2). Richtig ist log₁₀(40) : log₁₀(2) ≈ 5,32.']]},
- {text:'1,5ˣ = 10',f:'5.68',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(10) : log₁₀(1,5) = 1 : 0,1761 ≈ 5,68',err:[['0.18','Das ist log₁₀(1,5) : log₁₀(10), verkehrt herum. Richtig ist log₁₀(10) : log₁₀(1,5) ≈ 5,68.']]},
- {text:'0,8ˣ = 0,2',f:'7.21',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(0,2) : log₁₀(0,8) ≈ 7,21',err:[['-7.21','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 7,21.'],['0.25','0,2 : 0,8 ist ohne Logarithmus. Richtig: x = log₁₀(0,2) : log₁₀(0,8) ≈ 7,21.']]}],
- hint:'aˣ = b hat die Lösung x = log₁₀(b) : log₁₀(a).'},
+ {text:'2ˣ = 40',f:'5.32',u:'',tol:0.001,pkt:1,lsg:'x = ln(40) : ln(2) ≈ 5,32\nKontrolle: 2⁵ = 32 < 40 < 64 = 2⁶',err:[['20','40 : 2 ist ohne Logarithmus. Richtig: x = ln(40) : ln(2) ≈ 5,32.'],['3','Das ist ln(40 : 2). Richtig ist ln(40) : ln(2) ≈ 5,32.']]},
+ {text:'1,5ˣ = 10',f:'5.68',u:'',tol:0.001,pkt:1,lsg:'x = ln(10) : ln(1,5) = 2,303 : 0,405 ≈ 5,68',err:[['0.18','Das ist ln(1,5) : ln(10), verkehrt herum. Richtig ist ln(10) : ln(1,5) ≈ 5,68.']]},
+ {text:'0,8ˣ = 0,2',f:'7.21',u:'',tol:0.001,pkt:1,lsg:'x = ln(0,2) : ln(0,8) ≈ 7,21',err:[['-7.21','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 7,21.'],['0.25','0,2 : 0,8 ist ohne Logarithmus. Richtig: x = ln(0,2) : ln(0,8) ≈ 7,21.']]}],
+ hint:'aˣ = b hat die Lösung x = ln(b) : ln(a).'},
 {id:'m4-pk-ex3-kapital',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Kapital',
  text:'Ein Kapital von 8 000 € wird mit 3 % pro Jahr verzinst. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
- {text:'Nach wie vielen Jahren wären es laut K(t) = 8 000 · 1,03ᵗ genau 12 000 €? Runde auf zwei Nachkommastellen.',f:'13.72',u:'',tol:0.0004,pkt:1,lsg:'8 000 · 1,03ᵗ = 12 000 | : 8 000\n1,03ᵗ = 1,5 | log₁₀\nt = log₁₀(1,5) : log₁₀(1,03) ≈ 13,72',err:[['16.67','Das wären immer 240 € Zinsen pro Jahr, ohne Zinseszins. Richtig: t = log₁₀(1,5) : log₁₀(1,03) ≈ 13,72.']]},
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 8 000 · 1,03ᵗ genau 12 000 €? Runde auf zwei Nachkommastellen.',f:'13.72',u:'',tol:0.0004,pkt:1,lsg:'8 000 · 1,03ᵗ = 12 000 | : 8 000\n1,03ᵗ = 1,5 | ln\nt = ln(1,5) : ln(1,03) ≈ 13,72',err:[['16.67','Das wären immer 240 € Zinsen pro Jahr, ohne Zinseszins. Richtig: t = ln(1,5) : ln(1,03) ≈ 13,72.']]},
  {text:'Nach wie vielen ganzen Jahren sind es zum ersten Mal mehr als 12 000 €?',f:'14',u:'',tol:0.001,pkt:1,lsg:'Nach 13 Jahren: 8 000 · 1,03¹³ ≈ 11 748 €, nach 14 Jahren ≈ 12 101 €.\nAlso nach 14 Jahren.',err:[['13','Nach 13 Jahren sind es erst etwa 11 748 €. Erst nach 14 Jahren sind es mehr als 12 000 €.']]}],
- hint:'Zuerst durch 8 000 dividieren, dann log₁₀ anwenden.'},
+ hint:'Zuerst durch 8 000 dividieren, dann ln anwenden.'},
 {id:'m4-pk-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterienkultur',
  text:'In einer Nährlösung sind zu Beginn 200 Bakterien. Ihre Anzahl wächst pro Stunde um 30 %.',teile:[
  {text:'Wie viele Bakterien sind es nach 5 Stunden? Runde auf ganze Zahlen.',f:'743',u:'',tol:0.002,pkt:1,lsg:'N(t) = 200 · 1,3ᵗ\nN(5) = 200 · 1,3⁵ ≈ 743',err:[['500','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: 200 · 1,3⁵ ≈ 743.']]},
- {text:'Nach wie vielen Stunden sind es 1 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'6.13',u:'',tol:0.001,pkt:1,lsg:'200 · 1,3ᵗ = 1 000 | : 200\n1,3ᵗ = 5 | log₁₀\nt = log₁₀(5) : log₁₀(1,3) ≈ 6,13',err:[['13.33','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: t = log₁₀(5) : log₁₀(1,3) ≈ 6,13.']]}],
+ {text:'Nach wie vielen Stunden sind es 1 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'6.13',u:'',tol:0.001,pkt:1,lsg:'200 · 1,3ᵗ = 1 000 | : 200\n1,3ᵗ = 5 | ln\nt = ln(5) : ln(1,3) ≈ 6,13',err:[['13.33','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: t = ln(5) : ln(1,3) ≈ 6,13.']]}],
  hint:'Wachstum um 30 %: Faktor 1,3. Für die Zeit zuerst durch 200 dividieren.'},
 {id:'m4-pk-ex3-abnahme',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Wertverlust',
  text:'Ein neues Auto kostet 30 000 €. Sein Wert sinkt pro Jahr um 12 %.',teile:[
- {text:'Nach wie vielen Jahren wäre das Auto laut W(t) = 30 000 · 0,88ᵗ genau 10 000 € wert? Runde auf zwei Nachkommastellen.',f:'8.59',u:'',tol:0.0006,pkt:1,lsg:'30 000 · 0,88ᵗ = 10 000 | : 30 000\n0,88ᵗ = 1 : 3 | log₁₀\nt = log₁₀(1 : 3) : log₁₀(0,88) ≈ 8,59',err:[['5.56','Das wären immer 3 600 € Wertverlust pro Jahr. Exponentiell: t = log₁₀(1 : 3) : log₁₀(0,88) ≈ 8,59.'],['-8.59','Beide Logarithmen sind negativ, der Quotient ist positiv: t ≈ 8,59.']]},
+ {text:'Nach wie vielen Jahren wäre das Auto laut W(t) = 30 000 · 0,88ᵗ genau 10 000 € wert? Runde auf zwei Nachkommastellen.',f:'8.59',u:'',tol:0.0006,pkt:1,lsg:'30 000 · 0,88ᵗ = 10 000 | : 30 000\n0,88ᵗ = 1 : 3 | ln\nt = ln(1 : 3) : ln(0,88) ≈ 8,59',err:[['5.56','Das wären immer 3 600 € Wertverlust pro Jahr. Exponentiell: t = ln(1 : 3) : ln(0,88) ≈ 8,59.'],['-8.59','Beide Logarithmen sind negativ, der Quotient ist positiv: t ≈ 8,59.']]},
  {text:'Nach wie vielen ganzen Jahren ist das Auto zum ersten Mal weniger als 10 000 € wert?',f:'9',u:'',tol:0.001,pkt:1,lsg:'Nach 8 Jahren: 30 000 · 0,88⁸ ≈ 10 789 €, nach 9 Jahren ≈ 9 494 €.\nAlso nach 9 Jahren.',err:[['8','Nach 8 Jahren ist das Auto noch etwa 10 789 € wert. Erst nach 9 Jahren weniger als 10 000 €.']]}],
  hint:'Abnahme um 12 %: Faktor 0,88. Zuerst durch 30 000 dividieren.'},
 {id:'m4-pk-ex3-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1, FA 5.5',ti:'Lösungen von Exponentialgleichungen',text:'Welche zwei Aussagen sind richtig?',
@@ -7502,16 +7512,16 @@ const BANK=[
 {id:'m4-pk-ex3-t2',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.3, FA 5.5',ti:'Wachsende Stadt (Typ 2)',
  text:'Eine Stadt hatte Anfang 2025 genau 1,2 Millionen Einwohner. Die Einwohnerzahl wächst pro Jahr um 1,5 %. Sie wird durch E(t) = 1,2 · 1,015ᵗ beschrieben (t in Jahren ab Anfang 2025, E(t) in Millionen).',teile:[
  {text:'Wie viele Millionen Einwohner sagt das Modell für Anfang 2035 voraus? Runde auf drei Nachkommastellen.',f:'1.393',u:'',tol:0.0004,pkt:1,lsg:'E(10) = 1,2 · 1,015¹⁰ ≈ 1,393 Millionen',err:[['1.38','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: 1,2 · 1,015¹⁰ ≈ 1,393.']]},
- {text:'Nach wie vielen Jahren hat die Stadt laut Modell 1,5 Millionen Einwohner? Runde auf eine Nachkommastelle.',f:'15',u:'',tol:0.004,pkt:1,lsg:'1,2 · 1,015ᵗ = 1,5 | : 1,2\n1,015ᵗ = 1,25 | log₁₀\nt = log₁₀(1,25) : log₁₀(1,015) ≈ 15,0\nAlso etwa Anfang 2040.',err:[['16.7','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: t = log₁₀(1,25) : log₁₀(1,015) ≈ 15,0.']]},
+ {text:'Nach wie vielen Jahren hat die Stadt laut Modell 1,5 Millionen Einwohner? Runde auf eine Nachkommastelle.',f:'15',u:'',tol:0.004,pkt:1,lsg:'1,2 · 1,015ᵗ = 1,5 | : 1,2\n1,015ᵗ = 1,25 | ln\nt = ln(1,25) : ln(1,015) ≈ 15,0\nAlso etwa Anfang 2040.',err:[['16.7','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: t = ln(1,25) : ln(1,015) ≈ 15,0.']]},
  {text:'Um wie viel Prozent pro Jahr müsste die Stadt wachsen, damit sie schon Anfang 2035 1,5 Millionen Einwohner hat? Runde auf zwei Nachkommastellen.',f:'2.26',u:'',tol:0.003,pkt:1,lsg:'1,2 · a¹⁰ = 1,5\na¹⁰ = 1,25\na = ¹⁰√1,25 ≈ 1,0226: etwa 2,26 % pro Jahr',err:[['2.5','25 % : 10 = 2,5 % ist zu viel: Mit Zinseszins reicht a = ¹⁰√1,25 ≈ 1,0226, also 2,26 %.']]},
  {typ:'mc',text:'Was gibt der Wert 1,2 · 1,015⁻⁵ ≈ 1,114 im Sachzusammenhang an?',opts:['die Einwohnerzahl Anfang 2020 in Millionen, wenn das Modell auch rückwärts gilt','die Einwohnerzahl Anfang 2030 in Millionen','die Abnahme der Einwohnerzahl in 5 Jahren in Millionen','die jährliche Zunahme der Einwohnerzahl in Millionen','den Zeitpunkt, zu dem die Stadt 1,114 Millionen Einwohner haben wird'],fb:['','2030 wäre t = 5 mit positiver Hochzahl: 1,2 · 1,015⁵.','Das Ergebnis ist eine Einwohnerzahl, keine Abnahme.','Die jährliche Zunahme ist am Anfang 1,5 % von 1,2 Millionen, also 18 000.','t = −5 ist ein Zeitpunkt in der Vergangenheit, das Ergebnis ist eine Einwohnerzahl.'],pkt:1,lsg:'t = −5 ist Anfang 2020. 1,2 · 1,015⁻⁵ ≈ 1,114: Laut Modell hatte die Stadt damals etwa 1,114 Millionen Einwohner.'}],
- hint:'t = 10 ist Anfang 2035. Für die Zeit zuerst durch 1,2 dividieren, dann log₁₀ anwenden.'},
+ hint:'t = 10 ist Anfang 2035. Für die Zeit zuerst durch 1,2 dividieren, dann ln anwenden.'},
 /* --- Exponentialfunktionen 4: Zeiten berechnen und die Basis e (v-m4-ex-zeit), Johannes 26.12.2026, 16:37 --- */
 {id:'m4-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',
  text:'Berechne die Halbwertszeit bzw. die Verdopplungszeit. Runde auf zwei Nachkommastellen.',teile:[
- {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | log₁₀\nτ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58.']]},
- {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | log₁₀\nτ = log₁₀(2) : log₁₀(1,03) ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = log₁₀(2) : log₁₀(1,03) ≈ 23,45.']]},
- {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | log₁₀\nτ = log₁₀(2) : log₁₀(1,2) ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = log₁₀(2) : log₁₀(1,2) ≈ 3,80.']]}],
+ {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | ln\nτ = ln(0,5) : ln(0,9) ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = ln(0,5) : ln(0,9) ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,9) ≈ 6,58.']]},
+ {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | ln\nτ = ln(2) : ln(1,03) ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = ln(2) : ln(1,03) ≈ 23,45.']]},
+ {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | ln\nτ = ln(2) : ln(1,2) ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = ln(2) : ln(1,2) ≈ 3,80.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2. Der Anfangswert spielt keine Rolle.'},
 {id:'m4-ex4-anzahl',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Bruchteile von Halbwertszeiten',text:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Nach 25 Jahren sind {{2,5|25|15}} Halbwertszeiten vergangen. Es ist noch etwa {{17,7 %|25 %|12,5 %}} der Anfangsmenge vorhanden.',
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
@@ -7520,14 +7530,14 @@ const BANK=[
 {id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5 730 Jahre. Wie viele Halbwertszeiten sind vergangen (zwei Nachkommastellen)? Wie alt ist das Holz?',lsgSkizze:{bild:'ex4-lsg-c14'},
  formel:true,tab:[['Anzahl der Halbwertszeiten n ≈','?0.51'],['Alter in Jahren ≈','?2949']],gen:[0.006,30],
  fol:{1:'c0*5730'},
- fb:['0,5ⁿ = 0,7, also n = log₁₀(0,7) : log₁₀(0,5)','Alter = n · 5 730'],
- fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = log₁₀(0,7) : log₁₀(0,5) ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
+ fb:['0,5ⁿ = 0,7, also n = ln(0,7) : ln(0,5)','Alter = n · 5 730'],
+ fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = ln(0,7) : ln(0,5) ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
  hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig.',
- lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | log₁₀\nn = log₁₀(0,7) : log₁₀(0,5) ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
+ lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | ln\nn = ln(0,7) : ln(0,5) ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
 {id:'m4-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Medikament',
  text:'Jemand nimmt 400 mg eines Medikaments. Der Körper baut pro Stunde 15 % der noch vorhandenen Menge ab.',teile:[
- {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = log₁₀(0,5) : log₁₀(0,85) ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,85) ≈ 4,27.']]},
- {text:'Nach wie vielen Stunden sind nur noch 100 mg im Körper? Runde auf zwei Nachkommastellen.',f:'8.53',u:'',tol:0.0015,pkt:1,lsg:'400 · 0,85ᵗ = 100 | : 400\n0,85ᵗ = 0,25\nt = log₁₀(0,25) : log₁₀(0,85) ≈ 8,53 Stunden',err:[['5','300 mg : 60 mg = 5 wäre ein linearer Abbau. Exponentiell: t = log₁₀(0,25) : log₁₀(0,85) ≈ 8,53.']]},
+ {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = ln(0,5) : ln(0,85) ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,85) ≈ 4,27.']]},
+ {text:'Nach wie vielen Stunden sind nur noch 100 mg im Körper? Runde auf zwei Nachkommastellen.',f:'8.53',u:'',tol:0.0015,pkt:1,lsg:'400 · 0,85ᵗ = 100 | : 400\n0,85ᵗ = 0,25\nt = ln(0,25) : ln(0,85) ≈ 8,53 Stunden',err:[['5','300 mg : 60 mg = 5 wäre ein linearer Abbau. Exponentiell: t = ln(0,25) : ln(0,85) ≈ 8,53.']]},
  {typ:'mc',text:'Warum ist das Ergebnis von b) doppelt so groß wie das von a)?',opts:['100 mg ist ein Viertel von 400 mg, das sind zwei Halbwertszeiten.','Weil 15 % doppelt so viel ist wie 7,5 %.','Weil der Körper in der zweiten Halbwertszeit doppelt so schnell abbaut.','Das ist Zufall und gilt nur ungefähr.','Weil 400 mg doppelt so viel ist wie 200 mg.'],fb:['','Der Prozentsatz bleibt immer 15 %, er hat damit nichts zu tun.','Der Abbau wird nicht schneller: Pro Stunde werden immer 15 % des Rests abgebaut.','Das gilt genau: 0,25 = 0,5², also zwei Halbwertszeiten.','Gesucht sind 100 mg, das ist ein Viertel, nicht die Hälfte.'],pkt:1,lsg:'100 mg = 400 mg · 0,25 = 400 mg · 0,5²: Es sind genau zwei Halbwertszeiten, also 2 · 4,27 ≈ 8,53 Stunden.'}],
  hint:'Abbau um 15 %: Faktor 0,85.'},
 {id:'m4-ex4-verdopplung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Verdopplung in 12 Jahren',text:'Ein Kapital wächst exponentiell und verdoppelt sich in 12 Jahren. Welche Aussage ist richtig?',
@@ -7535,10 +7545,10 @@ const BANK=[
  fb:['','In 6 Jahren wird mit √2 ≈ 1,41 multipliziert, das sind nur etwa 41 %.','Mit 8,33 % wäre es nach 12 Jahren mehr als das 2,6-Fache. Richtig: a = ¹²√2 ≈ 1,0595, also etwa 5,95 %.','36 Jahre sind 3 Verdopplungszeiten: 2³ = 8, also das Achtfache.','Die Verdopplungszeit hängt nicht vom Startkapital ab.'],
  hint:'24 Jahre sind zwei Verdopplungszeiten.',
  lsg:'24 Jahre = 2 Verdopplungszeiten: 2² = 4, also das Vierfache.'},
-{id:'m4-ex4-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Bei f(t) = 20 · 1,1ᵗ hat sich der Anfangswert nach der Zeit t = {{log₁₀(3) : log₁₀(1,1)|log₁₀(60) : log₁₀(1,1)|3 : 1,1}} verdreifacht. Allgemein hat sich bei f(t) = c · aᵗ mit a > 1 der Anfangswert nach der Zeit t = {{log₁₀(3) : log₁₀(a)|log₁₀(3 · c) : log₁₀(a)|3 · log₁₀(a)}} verdreifacht.',
+{id:'m4-ex4-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Bei f(t) = 20 · 1,1ᵗ hat sich der Anfangswert nach der Zeit t = {{ln(3) : ln(1,1)|ln(60) : ln(1,1)|3 : 1,1}} verdreifacht. Allgemein hat sich bei f(t) = c · aᵗ mit a > 1 der Anfangswert nach der Zeit t = {{ln(3) : ln(a)|ln(3 · c) : ln(a)|3 · ln(a)}} verdreifacht.',
  fb:['20 · 1,1ᵗ = 60, also 1,1ᵗ = 3.','c · aᵗ = 3 · c. Beim Dividieren fällt c weg: aᵗ = 3.'],
  hint:'Verdreifacht heißt f(t) = 3 · c. Dividiere durch den Anfangswert.',
- lsg:'f(t) = 20 · 1,1ᵗ = 60 | : 20\n1,1ᵗ = 3, also t = log₁₀(3) : log₁₀(1,1) ≈ 11,5\nf(t) = c · aᵗ = 3 · c | : c\naᵗ = 3, also t = log₁₀(3) : log₁₀(a)'},
+ lsg:'f(t) = 20 · 1,1ᵗ = 60 | : 20\n1,1ᵗ = 3, also t = ln(3) : ln(1,1) ≈ 11,5\nf(t) = c · aᵗ = 3 · c | : c\naᵗ = 3, also t = ln(3) : ln(a)'},
 {id:'m4-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Faktor und λ umrechnen',
  text:'Rechne zwischen dem Faktor a und λ um. Runde auf vier Nachkommastellen.',teile:[
  {text:'Schreibe f(t) = 3 · 1,2ᵗ in der Form f(t) = 3 · e[[^λ · t]]. Wie groß ist λ?',f:'0.1823',u:'',tol:0.0004,pkt:1,lsg:'λ = ln(1,2) ≈ 0,1823\nf(t) = 3 · e[[^0,1823 · t]]',err:[['0.182','Fast: Gib λ auf vier Nachkommastellen an: λ = ln(1,2) ≈ 0,1823.'],['0.2','λ ist nicht der Prozentsatz. λ = ln(1,2) ≈ 0,1823.'],['0.0792','Das ist log₁₀(1,2). Für die Basis e braucht man ln: λ = ln(1,2) ≈ 0,1823.']]},
@@ -7560,13 +7570,13 @@ const BANK=[
  hint:'Für das Wachstumsverhalten ist das Vorzeichen von λ entscheidend.',
  lsg:'Richtig: Für λ < 0 fällt f, und f(0) = c · e⁰ = c.\nλ = 0,05 ergibt 5,13 % Wachstum. Für 0 < λ < 1 wächst f. Die Verdopplungszeit ist ln(2) : λ.'},
 {id:'m4-ex4-st-tau',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Rechnung für die Halbwertszeit',text:'Für die Menge eines Stoffs gilt N(t) = 50 · 0,8ᵗ (t in Stunden, N(t) in mg). Mit welcher Rechnung erhält man die Halbwertszeit in Stunden?',
- opts:['τ = log₁₀(0,5) : log₁₀(0,8)','τ = log₁₀(25) : log₁₀(0,8)','τ = 0,5 : 0,8','τ = log₁₀(0,8) : log₁₀(0,5)','τ = log₁₀(0,5 : 0,8)'],
- fb:['','Das wäre die Lösung von 0,8ᵗ = 25. Richtig ist 50 · 0,8[[^τ]] = 25, also 0,8[[^τ]] = 0,5.','Ohne Logarithmus bekommt man τ nicht aus der Hochzahl.','Verkehrt herum: 0,8[[^τ]] = 0,5 ergibt τ = log₁₀(0,5) : log₁₀(0,8).','Die beiden Logarithmen darf man nicht zusammenfassen.'],
+ opts:['τ = ln(0,5) : ln(0,8)','τ = ln(25) : ln(0,8)','τ = 0,5 : 0,8','τ = ln(0,8) : ln(0,5)','τ = ln(0,5 : 0,8)'],
+ fb:['','Das wäre die Lösung von 0,8ᵗ = 25. Richtig ist 50 · 0,8[[^τ]] = 25, also 0,8[[^τ]] = 0,5.','Ohne Logarithmus bekommt man τ nicht aus der Hochzahl.','Verkehrt herum: 0,8[[^τ]] = 0,5 ergibt τ = ln(0,5) : ln(0,8).','Die beiden Logarithmen darf man nicht zusammenfassen.'],
  hint:'Nach der Halbwertszeit ist nur noch die Hälfte da: 0,8[[^τ]] = 0,5.',
- lsg:'50 · 0,8[[^τ]] = 25 | : 50\n0,8[[^τ]] = 0,5\nτ = log₁₀(0,5) : log₁₀(0,8) ≈ 3,11 Stunden'},
+ lsg:'50 · 0,8[[^τ]] = 25 | : 50\n0,8[[^τ]] = 0,5\nτ = ln(0,5) : ln(0,8) ≈ 3,11 Stunden'},
 {id:'m4-ex4-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',text:'Welche zwei Aussagen über exponentielle Prozesse sind richtig?',
  opts:['Die Halbwertszeit hängt nicht vom Anfangswert ab.','Verdoppelt sich eine Größe in 5 Jahren, so vervierfacht sie sich in 10 Jahren.','Bei f(t) = c · e[[^−0,1 · t]] ist die Halbwertszeit 0,1 : ln(2).','Nach 1,5 Halbwertszeiten ist noch 25 % der Anfangsmenge vorhanden.','Bei einem Faktor von 1,1 pro Jahr beträgt die Verdopplungszeit 10 Jahre.'],
- fb:['Es gilt a^τ = 0,5, egal wie groß c ist.','10 Jahre sind 2 Verdopplungszeiten: 2² = 4.','Richtig ist τ = ln(0,5) : (−0,1) = ln(2) : 0,1 ≈ 6,93.','0,5[[^1,5]] ≈ 0,354, also noch etwa 35,4 %.','τ = log₁₀(2) : log₁₀(1,1) ≈ 7,27 Jahre, nicht 10.'],
+ fb:['Es gilt a^τ = 0,5, egal wie groß c ist.','10 Jahre sind 2 Verdopplungszeiten: 2² = 4.','Richtig ist τ = ln(0,5) : (−0,1) = ln(2) : 0,1 ≈ 6,93.','0,5[[^1,5]] ≈ 0,354, also noch etwa 35,4 %.','τ = ln(2) : ln(1,1) ≈ 7,27 Jahre, nicht 10.'],
  hint:'Prüfe jede Aussage mit a^τ = 0,5 bzw. a^τ = 2.',
  lsg:'Richtig: Die Halbwertszeit hängt nicht vom Anfangswert ab, und in 2 Verdopplungszeiten wird mit 4 multipliziert.\nBei e[[^−0,1 · t]] ist τ = ln(2) : 0,1 ≈ 6,93. 0,5[[^1,5]] ≈ 35,4 %. Bei a = 1,1 ist τ ≈ 7,27.'},
 {id:'m4-ex4-st-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'e-Form und Faktor',text:'Ordne den beiden Funktionen jeweils die gleiche Funktion aus A bis D zu (Werte gerundet).',
@@ -7583,13 +7593,13 @@ const BANK=[
 /* Paket pk-m4-ex-zeit */
 {id:'m4-pk-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Verdopplung und Halbierung',
  text:'Runde auf zwei Nachkommastellen.',teile:[
- {text:'Ein Kapital wird mit 2,5 % pro Jahr verzinst (mit Zinseszins). Nach wie vielen Jahren hat es sich verdoppelt?',f:'28.07',u:'',tol:0.0004,pkt:1,lsg:'1,025[[^τ]] = 2\nτ = log₁₀(2) : log₁₀(1,025) ≈ 28,07 Jahre',err:[['40','100 % : 2,5 % = 40 wäre ohne Zinseszins. Mit Zinseszins: τ = log₁₀(2) : log₁₀(1,025) ≈ 28,07.']]},
- {text:'Ein Stoff nimmt pro Stunde um 8 % ab. Wie groß ist seine Halbwertszeit in Stunden?',f:'8.31',u:'',tol:0.001,pkt:1,lsg:'Faktor 0,92\nτ = log₁₀(0,5) : log₁₀(0,92) ≈ 8,31 Stunden',err:[['6.25','50 % : 8 % = 6,25 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,92) ≈ 8,31.']]}],
+ {text:'Ein Kapital wird mit 2,5 % pro Jahr verzinst (mit Zinseszins). Nach wie vielen Jahren hat es sich verdoppelt?',f:'28.07',u:'',tol:0.0004,pkt:1,lsg:'1,025[[^τ]] = 2\nτ = ln(2) : ln(1,025) ≈ 28,07 Jahre',err:[['40','100 % : 2,5 % = 40 wäre ohne Zinseszins. Mit Zinseszins: τ = ln(2) : ln(1,025) ≈ 28,07.']]},
+ {text:'Ein Stoff nimmt pro Stunde um 8 % ab. Wie groß ist seine Halbwertszeit in Stunden?',f:'8.31',u:'',tol:0.001,pkt:1,lsg:'Faktor 0,92\nτ = ln(0,5) : ln(0,92) ≈ 8,31 Stunden',err:[['6.25','50 % : 8 % = 6,25 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,92) ≈ 8,31.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2.'},
 {id:'m4-pk-ex4-c14',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Knochenfunde',
  text:'Die Halbwertszeit von C-14 beträgt 5 730 Jahre.',teile:[
  {text:'In einem Knochen ist noch 25 % des ursprünglichen C-14-Anteils vorhanden. Wie alt ist er in Jahren? (Ohne Taschenrechner)',f:'11460',u:'',tol:0.001,pkt:1,lsg:'25 % = 0,5²: Es sind 2 Halbwertszeiten vergangen.\n2 · 5 730 = 11 460 Jahre',err:[['8595','Das wäre ein linearer Zerfall (in 5 730 Jahren immer 50 % der Anfangsmenge). Exponentiell: 25 % = 0,5², also 2 Halbwertszeiten: 11 460 Jahre.']]},
- {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'0,5ⁿ = 0,4\nn = log₁₀(0,4) : log₁₀(0,5) ≈ 1,32\nt ≈ 1,32 · 5 730 ≈ 7 600 Jahre',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: n = log₁₀(0,4) : log₁₀(0,5) ≈ 1,32, t ≈ 7 600 Jahre.']]}],
+ {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'0,5ⁿ = 0,4\nn = ln(0,4) : ln(0,5) ≈ 1,32\nt ≈ 1,32 · 5 730 ≈ 7 600 Jahre',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: n = ln(0,4) : ln(0,5) ≈ 1,32, t ≈ 7 600 Jahre.']]}],
  hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig. Alter = n · 5 730.'},
 {id:'m4-pk-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'In die andere Form',
  text:'Runde auf vier Nachkommastellen.',teile:[
@@ -7672,7 +7682,7 @@ const BANK=[
 {id:'m4-ex5-schnitt',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.6',ti:'Schnittpunkt mit Technologie',
  text:'Gegeben sind f(t) = 1 000 + 100 · t und g(t) = 500 · 1,1ᵗ für t ≥ 0.',teile:[
  {text:'Ab welchem t ist g(t) größer als f(t)? Bestimme t mit Technologie und runde auf zwei Nachkommastellen.',f:'18.12',u:'',tol:0.0006,pkt:1,lsg:'500 · 1,1ᵗ = 1 000 + 100 · t\nTechnologie: t ≈ 18,12 (die negative Lösung t ≈ −7,57 gilt nicht, weil t ≥ 0)',err:[['-7.57','Die negative Lösung gilt hier nicht, denn t ≥ 0. Gesucht ist t ≈ 18,12.']]},
- {typ:'mc',text:'Warum kann man die Gleichung 500 · 1,1ᵗ = 1 000 + 100 · t nicht nur mit dem Logarithmus lösen?',opts:['Die Unbekannte t steht einmal in der Hochzahl und einmal als Faktor.','Der Logarithmus von 1,1 ist negativ.','Man darf log₁₀ nur bei Gleichungen ohne Anfangswert anwenden.','Die Gleichung hat keine Lösung.','1 000 + 100 · t ist keine Zahl.'],fb:['','log₁₀(1,1) ≈ 0,041 ist positiv, und das wäre auch kein Problem.','Den Anfangswert kann man durch Dividieren entfernen. Das Problem ist das zweite t.','Die Gleichung hat sogar zwei Lösungen.','Doch, für jedes t ist das eine Zahl. Das Problem ist, dass t zweimal vorkommt.'],pkt:1,lsg:'Wendet man log₁₀ an, bleibt log₁₀(1 000 + 100 · t) stehen: t kommt auf beiden Seiten verschieden vor. Darum: Technologie, Tabelle oder Graph.'}],
+ {typ:'mc',text:'Warum kann man die Gleichung 500 · 1,1ᵗ = 1 000 + 100 · t nicht nur mit dem Logarithmus lösen?',opts:['Die Unbekannte t steht einmal in der Hochzahl und einmal als Faktor.','Der Logarithmus von 1,1 ist negativ.','Man darf ln nur bei Gleichungen ohne Anfangswert anwenden.','Die Gleichung hat keine Lösung.','1 000 + 100 · t ist keine Zahl.'],fb:['','ln(1,1) ≈ 0,095 ist positiv, und das wäre auch kein Problem.','Den Anfangswert kann man durch Dividieren entfernen. Das Problem ist das zweite t.','Die Gleichung hat sogar zwei Lösungen.','Doch, für jedes t ist das eine Zahl. Das Problem ist, dass t zweimal vorkommt.'],pkt:1,lsg:'Wendet man ln an, bleibt ln(1 000 + 100 · t) stehen: t kommt auf beiden Seiten verschieden vor. Darum: Technologie, Tabelle oder Graph.'}],
  hint:'GeoGebra: NLöse(500*1.1^t = 1000 + 100t, t). TI-Nspire: solve(500·1.1^t=1000+100·t,t).'},
 {id:'m4-ex5-st-prozent',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3, FA 5.6',ti:'4 % pro Jahr',text:'Eine Größe nimmt pro Jahr um 4 % zu. Welche Aussage ist richtig?',
  opts:['Die jährliche Zunahme wird von Jahr zu Jahr größer.','Die Größe nimmt jedes Jahr um denselben Betrag zu.','Nach 25 Jahren hat sich die Größe genau verdoppelt.','Der Graph ist eine Gerade.','Nach 10 Jahren ist die Größe um genau 40 % gewachsen.'],
@@ -16173,9 +16183,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m4-ex-log",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
+  "neu": "Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
   "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
-  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Regel log₁₀(aˣ) = x · log₁₀(a), Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), GeoGebra und TI-Nspire. Etwa 30 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -16197,8 +16207,31 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
+    "titel": "Logarithmen zu anderen Basen",
+    "text": "Ein Blatt Papier wird immer wieder in der Mitte gefaltet. Nach x Faltungen liegen 2ˣ Lagen übereinander. **Wie oft muss man falten, bis es 16 Lagen sind?**\n\n[[Klick]]\n\nMan fragt: 2 hoch wie viel ist 16? Weil 2⁴ = 16 ist, muss man 4-mal falten. Das ist der Logarithmus zur Basis 2:\n\n~ log₂(16) = 4\n\n| Zahl b | [[+]] als Zweierpotenz | [[++]] log₂(b) |\n| 0,5 | 2⁻¹ | −1 |\n| 1 | 2⁰ | 0 |\n| 2 | 2¹ | 1 |\n| 8 | 2³ | 3 |\n| 1 024 | 2¹⁰ | 10 |\n\n[[Klick]]\n\nGenauso geht es mit jeder anderen Basis: log₃(9) = 2, denn 3² = 9. Und log₅(125) = 3, denn 5³ = 125.\n\n> **Logarithmus zur Basis a**\n> logₐ(b) beantwortet die Frage: **a hoch wie viel ist b?**\n> ~ logₐ(b) = x  ⇔  aˣ = b\n> Die Basis a ist positiv und nicht 1, die Zahl b ist positiv."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurzcheck: Zweierlogarithmus",
+    "aufgaben": [
+     "m4-ex3-log2",
+     "m4-ex3-basen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der natürliche Logarithmus ln",
+    "text": "In den Naturwissenschaften verwendet man meist eine besondere Basis, die **eulersche Zahl** e ≈ 2,718, zum Beispiel beim radioaktiven Zerfall oder beim Wachstum von Bakterien. Woher sie kommt, siehst du im nächsten Lernpfad. **Wie heißt der Logarithmus zur Basis e?**\n\n[[Klick]]\n\nEr heißt **natürlicher Logarithmus** und hat ein eigenes Zeichen und eine eigene Taste am Taschenrechner: ln.\n\n> **Natürlicher Logarithmus**\n> ln(b) beantwortet die Frage: **e hoch wie viel ist b?**\n> ~ ln(b) = logₑ(b)\n> ~ ln(b) = x  ⇔  eˣ = b  (b > 0)\n\n**Wie groß sind ln(e³), ln(e) und ln(1)?**\n\n[[Klick]]\n\n~ ln(e³) = 3\n~ ln(e) = 1, denn e¹ = e\n~ ln(1) = 0, denn e⁰ = 1\n\nAndere Werte liefert der Taschenrechner, zum Beispiel ln(2) ≈ 0,693."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Hochzahl kommt herunter",
+    "text": "**Wie groß sind log₂(8) und log₂(8⁵)?**\n\n[[Klick]]\n\n8 = 2³, also ist log₂(8) = 3. Und 8⁵ = (2³)⁵ = 2¹⁵, denn beim Potenzieren einer Potenz multipliziert man die Hochzahlen:\n\n~ log₂(8⁵) = 5 · 3 = 5 · log₂(8)\n\nDie Hochzahl 5 ist vor den Logarithmus gewandert. **Gilt das auch bei anderen Basen?**\n\n[[Klick]]\n\nJa, zum Beispiel beim Zehnerlogarithmus: 100⁴ = (10²)⁴ = 10⁸.\n\n~ log₁₀(100⁴) = 4 · 2 = 4 · log₁₀(100)\n\n[[Klick]]\n\n> **Regel für alle Logarithmen, egal welche Basis**\n> Die Hochzahl kommt herunter und wird zum Faktor:\n> ~ log₂(aˣ) = x · log₂(a)\n> ~ log₁₀(aˣ) = x · log₁₀(a)\n> ~ ln(aˣ) = x · ln(a)"
+   },
+   {
+    "typ": "text",
     "titel": "Exponentialgleichungen lösen",
-    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten log₁₀ an. Dabei wird die Hochzahl zum Faktor:\n\n~ 1,05ᵗ = 2 | log₁₀\n~ t · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Beim Logarithmieren wird die Hochzahl zum Faktor:\n> ~ log₁₀(aˣ) = x · log₁₀(a)\n> Damit gilt für a > 0, a ≠ 1 und b > 0:\n> ~ x = [[log₁₀(b) | log₁₀(a)]]\n\n**Typischer Fehler:** [[log₁₀(2) | log₁₀(1,05)]] ist nicht log₁₀(2 : 1,05).\n\n**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05)."
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten ln an. Dabei kommt die Hochzahl herunter:\n\n~ 1,05ᵗ = 2 | ln\n~ t · ln(1,05) = ln(2) | : ln(1,05)\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Auf beiden Seiten ln anwenden, die Hochzahl kommt herunter:\n> ~ x · ln(a) = ln(b)\n> ~ x = [[ln(b) | ln(a)]]\n\n**Und mit dem Zehnerlogarithmus?**\n\n[[Klick]]\n\nWeil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:\n\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\n**Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
@@ -16211,12 +16244,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungen mit Anfangswert",
-    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | log₁₀\n~ t · log₁₀(0,8706) = log₁₀(0,1) | : log₁₀(0,8706)\n~ t = [[log₁₀(0,1) | log₁₀(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann log₁₀ anwenden:\n> ~ aˣ = [[b | c]]"
-   },
-   {
-    "typ": "text",
-    "titel": "Der natürliche Logarithmus",
-    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:\n\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Man darf log₁₀ oder ln verwenden, nur mischen darf man nicht.\n\n> **log₁₀ oder ln**\n> ~ x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]]\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
+    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | ln\n~ t · ln(0,8706) = ln(0,1) | : ln(0,8706)\n~ t = [[ln(0,1) | ln(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann ln anwenden:\n> ~ aˣ = [[b | c]]"
    },
    {
     "typ": "aufgaben",
@@ -16224,14 +16252,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-ex3-gleichungen",
      "m4-ex3-ohne",
-     "m4-ex3-ln",
      "m4-ex3-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| log₁₀(b) | Antwort auf die Frage: 10 hoch wie viel ist b? |\n| log₁₀(1 000) = 3 | denn 10³ = 1 000 |\n| log₁₀(1) = 0, log₁₀(0,1) = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln(b) | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | log₁₀(aˣ) = x · log₁₀(a), ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten log₁₀(2) : log₁₀(1,05) zu log₁₀(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. log₁₀ einer negativen Zahl oder von 0 berechnen wollen."
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| log₁₀(b) | 10 hoch wie viel ist b? Beispiel: log₁₀(1 000) = 3 |\n| log₂(b) | 2 hoch wie viel ist b? Beispiel: log₂(16) = 4 |\n| ln(b) | e hoch wie viel ist b? e ≈ 2,718 |\n| Regel für alle Basen | ln(aˣ) = x · ln(a) |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[ln(b) | ln(a)]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten ln(2) : ln(1,05) zu ln(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. Den Logarithmus einer negativen Zahl oder von 0 berechnen wollen."
    },
    {
     "typ": "aufgaben",
@@ -16261,17 +16288,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit berechnen",
-    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | log₁₀\n~ τ · log₁₀(0,87) = log₁₀(0,5) | : log₁₀(0,87)\n~ τ = [[log₁₀(0,5) | log₁₀(0,87)]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | log₁₀\n~ τ · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)\n~ τ = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
+    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | ln\n~ τ · ln(0,87) = ln(0,5) | : ln(0,87)\n~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | ln\n~ τ · ln(1,05) = ln(2) | : ln(1,05)\n~ τ = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
    },
    {
     "typ": "text",
     "titel": "Allgemein: τ aus dem Faktor a",
-    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | log₁₀\n~ τ · log₁₀(a) = log₁₀(0,5) | : log₁₀(a)\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[log₁₀(0,5) | log₁₀(a)]]\n> ~ Verdopplungszeit: τ = [[log₁₀(2) | log₁₀(a)]]\n> Statt log₁₀ darf man auch ln verwenden.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
+    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | ln\n~ τ · ln(a) = ln(0,5) | : ln(a)\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]\n> ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]\n> Statt ln darf man auch jeden anderen Logarithmus verwenden, zum Beispiel log₁₀.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
    },
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | log₁₀\n~ n · log₁₀(0,5) = log₁₀(0,53) | : log₁₀(0,5)\n~ n = [[log₁₀(0,53) | log₁₀(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
+    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | ln\n~ n · ln(0,5) = ln(0,53) | : ln(0,5)\n~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
    },
    {
     "typ": "aufgaben",
@@ -16315,7 +16342,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[log₁₀(0,5) | log₁₀(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[log₁₀(2) | log₁₀(a)]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[log₁₀(p) | log₁₀(0,5)]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[ln(p) | ln(0,5)]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
@@ -36073,7 +36100,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {

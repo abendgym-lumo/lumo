@@ -1972,6 +1972,8 @@ PFADE.append({'id': 'v-m4-ex-halbwert', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabel
 #     („Log nur kurz: wie man mit Log Gleichungen mit der Unbekannten im Exponenten löst, Zehnerlogarithmus schön erklären, sonst nichts
 #     von log/ln“; Lernpfad 3 seiner Aufteilung, möglichst kurz). Aufbau wie OneNote M4Normal_Sicherung26 › 27.11. „1.6 Logarithmen“:
 #     Umkehroperationen 5 + x = 9 → x² = 16 → 2ˣ = 16, Logarithmus = Hochzahl, ln-Variante. Keine Rechenregeln außer log₁₀(aˣ) = x · log₁₀(a).
+#     29.12.2026, 12:44 (Johannes, neue Reihenfolge): Zehnerlogarithmus, Logarithmen zu beliebiger Basis mit Kurzcheck zu log₂, ln,
+#     Hochzahlregel für alle Logarithmen, dann Exponentialgleichungen mit ln.
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Durch Probieren haben wir herausgefunden: Nach 14 bis 15 Jahren sind es 20 000 €. **Mit welcher Gleichung berechnet man die Zeit genau?**
@@ -2038,29 +2040,107 @@ In der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁
 
 A('Kurzcheck: Zehnerlogarithmus', ['m4-ex3-lg', 'm4-ex3-zwischen'])
 
+T('Logarithmen zu anderen Basen', """Ein Blatt Papier wird immer wieder in der Mitte gefaltet. Nach x Faltungen liegen 2ˣ Lagen übereinander. **Wie oft muss man falten, bis es 16 Lagen sind?**
+
+[[Klick]]
+
+Man fragt: 2 hoch wie viel ist 16? Weil 2⁴ = 16 ist, muss man 4-mal falten. Das ist der Logarithmus zur Basis 2:
+
+~ log₂(16) = 4
+
+| Zahl b | [[+]] als Zweierpotenz | [[++]] log₂(b) |
+| 0,5 | 2⁻¹ | −1 |
+| 1 | 2⁰ | 0 |
+| 2 | 2¹ | 1 |
+| 8 | 2³ | 3 |
+| 1 024 | 2¹⁰ | 10 |
+
+[[Klick]]
+
+Genauso geht es mit jeder anderen Basis: log₃(9) = 2, denn 3² = 9. Und log₅(125) = 3, denn 5³ = 125.
+
+> **Logarithmus zur Basis a**
+> logₐ(b) beantwortet die Frage: **a hoch wie viel ist b?**
+> ~ logₐ(b) = x  ⇔  aˣ = b
+> Die Basis a ist positiv und nicht 1, die Zahl b ist positiv.""")
+
+A('Kurzcheck: Zweierlogarithmus', ['m4-ex3-log2', 'm4-ex3-basen'])
+
+T('Der natürliche Logarithmus ln', """In den Naturwissenschaften verwendet man meist eine besondere Basis, die **eulersche Zahl** e ≈ 2,718, zum Beispiel beim radioaktiven Zerfall oder beim Wachstum von Bakterien. Woher sie kommt, siehst du im nächsten Lernpfad. **Wie heißt der Logarithmus zur Basis e?**
+
+[[Klick]]
+
+Er heißt **natürlicher Logarithmus** und hat ein eigenes Zeichen und eine eigene Taste am Taschenrechner: ln.
+
+> **Natürlicher Logarithmus**
+> ln(b) beantwortet die Frage: **e hoch wie viel ist b?**
+> ~ ln(b) = logₑ(b)
+> ~ ln(b) = x  ⇔  eˣ = b  (b > 0)
+
+**Wie groß sind ln(e³), ln(e) und ln(1)?**
+
+[[Klick]]
+
+~ ln(e³) = 3
+~ ln(e) = 1, denn e¹ = e
+~ ln(1) = 0, denn e⁰ = 1
+
+Andere Werte liefert der Taschenrechner, zum Beispiel ln(2) ≈ 0,693.""")
+
+T('Die Hochzahl kommt herunter', """**Wie groß sind log₂(8) und log₂(8⁵)?**
+
+[[Klick]]
+
+8 = 2³, also ist log₂(8) = 3. Und 8⁵ = (2³)⁵ = 2¹⁵, denn beim Potenzieren einer Potenz multipliziert man die Hochzahlen:
+
+~ log₂(8⁵) = 5 · 3 = 5 · log₂(8)
+
+Die Hochzahl 5 ist vor den Logarithmus gewandert. **Gilt das auch bei anderen Basen?**
+
+[[Klick]]
+
+Ja, zum Beispiel beim Zehnerlogarithmus: 100⁴ = (10²)⁴ = 10⁸.
+
+~ log₁₀(100⁴) = 4 · 2 = 4 · log₁₀(100)
+
+[[Klick]]
+
+> **Regel für alle Logarithmen, egal welche Basis**
+> Die Hochzahl kommt herunter und wird zum Faktor:
+> ~ log₂(aˣ) = x · log₂(a)
+> ~ log₁₀(aˣ) = x · log₁₀(a)
+> ~ ln(aˣ) = x · ln(a)""")
+
 T('Exponentialgleichungen lösen', """Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**
 
 [[Klick]]
 
-Man wendet auf beiden Seiten log₁₀ an. Dabei wird die Hochzahl zum Faktor:
+Man wendet auf beiden Seiten ln an. Dabei kommt die Hochzahl herunter:
 
-~ 1,05ᵗ = 2 | log₁₀
-~ t · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)
-~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
+~ 1,05ᵗ = 2 | ln
+~ t · ln(1,05) = ln(2) | : ln(1,05)
+~ t = [[ln(2) | ln(1,05)]] ≈ 14,2
 
-Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.
+Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.
 
 [[Klick]]
 
 > **Exponentialgleichung aˣ = b**
-> Beim Logarithmieren wird die Hochzahl zum Faktor:
-> ~ log₁₀(aˣ) = x · log₁₀(a)
-> Damit gilt für a > 0, a ≠ 1 und b > 0:
-> ~ x = [[log₁₀(b) | log₁₀(a)]]
+> Auf beiden Seiten ln anwenden, die Hochzahl kommt herunter:
+> ~ x · ln(a) = ln(b)
+> ~ x = [[ln(b) | ln(a)]]
 
-**Typischer Fehler:** [[log₁₀(2) | log₁₀(1,05)]] ist nicht log₁₀(2 : 1,05).
+**Und mit dem Zehnerlogarithmus?**
 
-**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05).""")
+[[Klick]]
+
+Weil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:
+
+~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
+
+**Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.
+
+**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire.""")
 
 A('Übung 1: Einfache Gleichungen', ['m4-ex3-loesen', 'm4-ex3-sparbuch'])
 
@@ -2069,9 +2149,9 @@ T('Gleichungen mit Anfangswert', """Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in
 [[Klick]]
 
 ~ K(t) = 100 · 0,8706ᵗ = 10 | : 100
-~ 0,8706ᵗ = 0,1 | log₁₀
-~ t · log₁₀(0,8706) = log₁₀(0,1) | : log₁₀(0,8706)
-~ t = [[log₁₀(0,1) | log₁₀(0,8706)]] ≈ 16,6
+~ 0,8706ᵗ = 0,1 | ln
+~ t · ln(0,8706) = ln(0,1) | : ln(0,8706)
+~ t = [[ln(0,1) | ln(0,8706)]] ≈ 16,6
 
 [[Bild lg-koffein]]
 
@@ -2091,49 +2171,33 @@ Der Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dassel
 ~ 0,8706ᵗ = 0,1
 
 > **Gleichung c · aˣ = b**
-> Zuerst durch c dividieren, dann log₁₀ anwenden:
+> Zuerst durch c dividieren, dann ln anwenden:
 > ~ aˣ = [[b | c]]""")
 
-T('Der natürliche Logarithmus', """Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**
-
-[[Klick]]
-
-ln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:
-
-~ t = [[ln(2) | ln(1,05)]] ≈ 14,2
-
-Das Ergebnis ist dasselbe. Man darf log₁₀ oder ln verwenden, nur mischen darf man nicht.
-
-> **log₁₀ oder ln**
-> ~ x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]]
-
-**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire.""")
-
-A('Übung 2: Gleichungen mit Anfangswert', ['m4-ex3-gleichungen', 'm4-ex3-ohne', 'm4-ex3-ln', 'm4-ex3-param'])
+A('Übung 2: Gleichungen mit Anfangswert', ['m4-ex3-gleichungen', 'm4-ex3-ohne', 'm4-ex3-param'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild lg-strahl]]
 
 | Begriff | Bedeutung |
-| log₁₀(b) | Antwort auf die Frage: 10 hoch wie viel ist b? |
-| log₁₀(1 000) = 3 | denn 10³ = 1 000 |
-| log₁₀(1) = 0, log₁₀(0,1) = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |
-| ln(b) | Logarithmus zur Basis e ≈ 2,718 |
-| Regel | log₁₀(aˣ) = x · log₁₀(a), ebenso mit ln |
+| log₁₀(b) | 10 hoch wie viel ist b? Beispiel: log₁₀(1 000) = 3 |
+| log₂(b) | 2 hoch wie viel ist b? Beispiel: log₂(16) = 4 |
+| ln(b) | e hoch wie viel ist b? e ≈ 2,718 |
+| Regel für alle Basen | ln(aˣ) = x · ln(a) |
 
 | Gleichung | Lösung |
-| aˣ = b | x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]] |
-| c · aˣ = b | zuerst durch c dividieren, dann wie oben |
+| aˣ = b | x = [[ln(b) | ln(a)]] |
+| c · aˣ = b | zuerst durch c dividieren, dann wie oben |
 
 [[Bild lg-sparbuch]]
 
-**Typische Fehler:** Den Quotienten log₁₀(2) : log₁₀(1,05) zu log₁₀(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. log₁₀ einer negativen Zahl oder von 0 berechnen wollen.""")
+**Typische Fehler:** Den Quotienten ln(2) : ln(1,05) zu ln(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. Den Logarithmus einer negativen Zahl oder von 0 berechnen wollen.""")
 
 A('Selbsttest', ['m4-ex3-st-lg', 'm4-ex3-st-2aus5', 'm4-ex3-st-luecke', 'm4-ex3-st-oldtimer'])
 
-PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.',
+PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.',
               'titel': 'Exponentialfunktionen: Logarithmus und Exponentialgleichungen',
               'beschr': 'Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, '
-                        'Regel log₁₀(aˣ) = x · log₁₀(a), Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, '
+                        'Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), '
                         'GeoGebra und TI-Nspire. Etwa 30 Minuten.',
               'schritte': _s})
 
@@ -2157,9 +2221,9 @@ T('Halbwertszeit und Verdopplungszeit berechnen', """Lenas Koffein nimmt pro Stu
 Nach der Halbwertszeit τ sind noch 50 mg da:
 
 ~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100
-~ 0,87[[^τ]] = 0,5 | log₁₀
-~ τ · log₁₀(0,87) = log₁₀(0,5) | : log₁₀(0,87)
-~ τ = [[log₁₀(0,5) | log₁₀(0,87)]] ≈ 4,98
+~ 0,87[[^τ]] = 0,5 | ln
+~ τ · ln(0,87) = ln(0,5) | : ln(0,87)
+~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98
 
 Die Halbwertszeit beträgt etwa 5 Stunden.
 
@@ -2170,9 +2234,9 @@ Die Halbwertszeit beträgt etwa 5 Stunden.
 [[Klick]]
 
 ~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000
-~ 1,05[[^τ]] = 2 | log₁₀
-~ τ · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)
-~ τ = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
+~ 1,05[[^τ]] = 2 | ln
+~ τ · ln(1,05) = ln(2) | : ln(1,05)
+~ τ = [[ln(2) | ln(1,05)]] ≈ 14,2
 
 Die Verdopplungszeit beträgt etwa 14,2 Jahre.""")
 
@@ -2185,13 +2249,13 @@ T('Allgemein: τ aus dem Faktor a', """**Hängt die Halbwertszeit vom Anfangswer
 Nein. Der Anfangswert c fällt beim Dividieren weg:
 
 ~ f(τ) = c · a[[^τ]] = 0,5 · c | : c
-~ a[[^τ]] = 0,5 | log₁₀
-~ τ · log₁₀(a) = log₁₀(0,5) | : log₁₀(a)
+~ a[[^τ]] = 0,5 | ln
+~ τ · ln(a) = ln(0,5) | : ln(a)
 
 > **τ aus dem Faktor a**
-> ~ Halbwertszeit: τ = [[log₁₀(0,5) | log₁₀(a)]]
-> ~ Verdopplungszeit: τ = [[log₁₀(2) | log₁₀(a)]]
-> Statt log₁₀ darf man auch ln verwenden.
+> ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]
+> ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]
+> Statt ln darf man auch jeden anderen Logarithmus verwenden, zum Beispiel log₁₀.
 
 **Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**
 
@@ -2208,9 +2272,9 @@ T('Wie lange ist das her?', """Zurück zum Mann aus dem Eis: Halbwertszeit 5 73
 Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:
 
 ~ c · 0,5ⁿ = 0,53 · c | : c
-~ 0,5ⁿ = 0,53 | log₁₀
-~ n · log₁₀(0,5) = log₁₀(0,53) | : log₁₀(0,5)
-~ n = [[log₁₀(0,53) | log₁₀(0,5)]] ≈ 0,916
+~ 0,5ⁿ = 0,53 | ln
+~ n · ln(0,5) = ln(0,53) | : ln(0,5)
+~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916
 
 [[Klick]]
 
@@ -2321,9 +2385,9 @@ A('Übung 2: Die Basis e', ['m4-ex4-umrechnen', 'm4-ex4-ehalb', 'm4-ex4-lambda']
 T('Das Wichtigste auf einen Blick', """[[Bild ex4-ehalb]]
 
 | gesucht | Rechnung |
-| Halbwertszeit bei c · aˣ | τ = [[log₁₀(0,5) | log₁₀(a)]] |
-| Verdopplungszeit bei c · aˣ | τ = [[log₁₀(2) | log₁₀(a)]] |
-| vergangene Halbwertszeiten, Anteil p übrig | n = [[log₁₀(p) | log₁₀(0,5)]], Zeit t = n · τ |
+| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |
+| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |
+| vergangene Halbwertszeiten, Anteil p übrig | n = [[ln(p) | ln(0,5)]], Zeit t = n · τ |
 | Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |
 | Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |
 
