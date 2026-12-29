@@ -293,6 +293,13 @@ function skHalt(b) {
     return skAnz(b);
   });
 }
+/* Kein Zeilenumbruch zwischen Zahl, Malpunkt und Vektor: „t · r“ bleibt im Fließtext beisammen */
+function skFest(b) {
+  b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
+    const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
+    const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
+  });
+}
 /* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
@@ -303,7 +310,7 @@ function skPasst(b) {
 }
 async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
-  const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt();
+  const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt(); skFest(b);
   document.title = skName();
   skZaehle();
   /* Drucken erst, wenn alle Standbilder da sind */

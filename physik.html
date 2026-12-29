@@ -547,6 +547,7 @@ body.skript-an>*:not(#skript){display:none!important}
 /* Stufen aus skPasst (tools/skript.js): Bilder am Rand und Abstände etwas kleiner, nur wenn dadurch eine Seite wegfällt */
 #skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
 #skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
+#skBlatt .sk-fest{white-space:nowrap}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -12089,7 +12090,7 @@ const BILDER={
    s+=vkPkt(X,Y,[1,2],'P','#1f4e9e','ol');
    [['A',2,'ul'],['B',-1,'ul'],['C',0.5,'ol'],['D',3,'ul']].forEach(([n,t,pos])=>{s+=vkPkt(X,Y,g(t),n,'#c0392b',pos)});
    return s}},
- 'lage-pi':{w:480,h:318,mw:480,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
+ 'lage-pi':{w:480,h:318,mw:480,neben:true,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
   svg:()=>{let s='';const pan=(ox,tit,unten,zweite)=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:26,ox,oy:250,lab:false}),X=F.X,Y=F.Y;let q=F.s;
      q+=svgT(ox,18,tit,{s:14,b:1});
      q+=svgL(X(1.25),Y(0),X(7),Y(7.667),'#1f4e9e',3)+svgT(X(7)-4,Y(7.667)+20,'g',{s:15,b:1,c:'#1f4e9e',a:'end'});
@@ -14204,6 +14205,13 @@ function skHalt(b) {
     return skAnz(b);
   });
 }
+/* Kein Zeilenumbruch zwischen Zahl, Malpunkt und Vektor: „t · r“ bleibt im Fließtext beisammen */
+function skFest(b) {
+  b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
+    const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
+    const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
+  });
+}
 /* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
@@ -14214,7 +14222,7 @@ function skPasst(b) {
 }
 async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
-  const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt();
+  const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt(); skFest(b);
   document.title = skName();
   skZaehle();
   /* Drucken erst, wenn alle Standbilder da sind */

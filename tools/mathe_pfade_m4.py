@@ -626,12 +626,16 @@ Parallele Vektoren entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Vek
 
 ~ [[vek 12; 9]] = 3 · [[vek 4; 3]]
 
-Beide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.
+Beide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg. Dafür gibt es das Zeichen ∥:
+
+~ [[vek 12; 9]] ∥ [[vek 4; 3]]
+
+So schreibt man es auch an, wenn man einen Vektor kürzt: Hier wurden beide Koordinaten durch 3 dividiert. Der Vektor wird kürzer, seine Richtung bleibt gleich.
 
 > **Parallelitätskriterium**
 > [[Bild mb-parallel]]
-> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit
-> ~ [[→b]] = r · [[→a]]
+> ~ [[→a]] ∥ [[→b]] genau dann, wenn [[→b]] = r · [[→a]]
+> r ist eine Zahl ungleich 0. Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ∥ bedeutet „ist parallel zu“.
 
 | Vektor | [[+]] Vergleich mit [[→w]] | [[+]] parallel? |
 | [[vek 12; 9]] | 3 · [[→w]] | ja |
@@ -705,7 +709,7 @@ T('Das Spielfeld abstecken', """Die Pflöcke A = (8 | 2) und B = (20 | 11) stehe
 [[Klick]]
 
 | Schritt | [[+]] Rechnung |
-| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |
+| Richtung kürzen | [[→AB]] = [[vek 12; 9]] ∥ [[vek 4; 3]] |
 | nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |
 | Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |
 | auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |
@@ -724,7 +728,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ln-ueberblick]]
 
 | Begriff | Bedeutung und Beispiel |
 | Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |
-| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |
+| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]], kurz [[vek 12; 9]] ∥ [[vek 4; 3]] |
 | normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |
 | Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern, z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] und [[vek 4; 3]] ⊥ [[vek 3; −4]] |
 | Normalvektor | ein Vektor, der normal auf [[→a]] steht |
@@ -792,7 +796,9 @@ Ja. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als
 
 [[Klick]]
 
-Alle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.
+Alle drei beschreiben dieselbe Gerade. Nur passt t dann nicht mehr zur Uhrzeit.
+
+Kennt man nur die Punkte P und Q, nimmt man [[→PQ]] als Richtungsvektor. Man darf ihn kürzen: [[→PQ]] = [[vek 6; 8]] ∥ [[vek 3; 4]].
 
 > **Gerade durch zwei Punkte A und B**
 > [[Bild mb-zweipunkte]]
@@ -901,13 +907,11 @@ T('Drei mögliche Lagen', """**Wie können zwei Geraden in der Ebene zueinander 
 
 Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:
 
-| Lage | So erkennt man sie |
-| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |
-| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |
-| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |
-
 > **Lage zweier Geraden**
-> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.
+> | Lage | gemein­same Punkte | Richtungs­vektoren |
+> | schneidend | genau einer | nicht parallel |
+> | parallel | keiner | parallel und Q ∉ g |
+> | ident | unendlich viele | parallel und Q ∈ g |
 
 Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?
 
@@ -1011,7 +1015,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 **Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln.""")
 
-A('Selbsttest', ['m4-lg-buchst', 'm4-lg-st-zuord', 'm4-lg-st-schiffe'])
+A('Selbsttest', ['m4-lg-buchst', 'm4-lg-st-schiffe'])
 
 PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
@@ -1240,13 +1244,13 @@ T('Von y = k · x + d zum Richtungsvektor', """Im Prospekt steht nur y = 0,75x +
 
 [[Bild kd-richtung]]
 
-Geht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]].
+Geht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor. Multipliziert man mit 4, fällt die Kommazahl weg: [[vek 1; 0,75]] ∥ [[vek 4; 3]].
 
 Bei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:
 
 ~ X = [[vek 0; 6]] + t · [[vek 1; 0,75]]
 
-Kippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.
+Kippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]] ∥ [[vek 3; −4]], wie im Plan.
 
 [[Animation seilkd]]
 
@@ -1291,7 +1295,10 @@ Für m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.
 
 [[Bild df-parnorm]]
 
-Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.
+Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Geht h durch T = (0 | 6), gilt für h:
+
+~ [[vek 4; 3]] · [[vek x; y]] = [[vek 4; 3]] · [[vek 0; 6]]
+~ 4x + 3y = 18
 
 > **Parallele und Normale**
 > [[Bild mb-parnormal]]
@@ -1381,7 +1388,13 @@ Subtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:
 
 0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.
 
-In einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.
+In einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:
+
+~ 2 · I: 4x + 2y = 22
+~ II: 4x + 2y = 22
+~ 2 · I − II: 0 = 0
+
+0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.
 
 > **Lösungsfälle**
 > | Lage | Lösungen beim Rechnen |
