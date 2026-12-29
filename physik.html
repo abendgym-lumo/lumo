@@ -7718,7 +7718,7 @@ function r3Spinne(x,y,s){s=s||1;let o='';const L=(a,b,c,d)=>o+=`<polyline points
 function r3Fliege(x,y,s){s=s||1;return`<ellipse cx="${f1(x-5*s)}" cy="${f1(y-5*s)}" rx="${f1(6*s)}" ry="${f1(3.4*s)}" transform="rotate(-30 ${f1(x-5*s)} ${f1(y-5*s)})" fill="#d6eaf8" fill-opacity=".85" stroke="#85929e" stroke-width="${f1(0.8*s)}"/>`+
   `<ellipse cx="${f1(x+5*s)}" cy="${f1(y-5*s)}" rx="${f1(6*s)}" ry="${f1(3.4*s)}" transform="rotate(30 ${f1(x+5*s)} ${f1(y-5*s)})" fill="#d6eaf8" fill-opacity=".85" stroke="#85929e" stroke-width="${f1(0.8*s)}"/>`+
   `<ellipse cx="${f1(x)}" cy="${f1(y+1*s)}" rx="${f1(3.6*s)}" ry="${f1(5.4*s)}" fill="#34495e"/><circle cx="${f1(x-2*s)}" cy="${f1(y-4*s)}" r="${f1(2*s)}" fill="#c0392b"/><circle cx="${f1(x+2*s)}" cy="${f1(y-4*s)}" r="${f1(2*s)}" fill="#c0392b"/>`}
-function r3Drohne(x,y,s,col){s=s||1;col=col||'#2e86c1';let o=`<line x1="${f1(x)}" y1="${f1(y+3*s)}" x2="${f1(x)}" y2="${f1(y+8*s)}" stroke="#555" stroke-width="${f1(1*s)}"/><rect x="${f1(x-4*s)}" y="${f1(y+8*s)}" width="${f1(8*s)}" height="${f1(6*s)}" fill="#d4a373" stroke="#8d5524" stroke-width="${f1(0.9*s)}"/>`;
+function r3Drohne(x,y,s,col){s=s||1;col=col||'#2e86c1';let o='';/* patch315 */
   [[-11,-1],[11,-1]].forEach(([dx,dy])=>{o+=svgL(x,y,x+dx*s,y+dy*s,'#333',2.2*s)+`<ellipse cx="${f1(x+dx*s)}" cy="${f1(y+(dy-2.2)*s)}" rx="${f1(7*s)}" ry="${f1(1.6*s)}" fill="#aeb6bf" fill-opacity=".9"/>`});
   return o+`<rect x="${f1(x-5.5*s)}" y="${f1(y-3*s)}" width="${f1(11*s)}" height="${f1(6*s)}" rx="${f1(2.5*s)}" fill="${col}" stroke="#1b2631" stroke-width="${f1(0.9*s)}"/>`}
 function r3Bumm(x,y,s){s=s||1;let p='';for(let k=0;k<16;k++){const a=k*Math.PI/8,r=(k%2?11:22)*s;p+=(k?' ':'')+f1(x+r*Math.cos(a))+','+f1(y+r*Math.sin(a))}
@@ -7860,7 +7860,7 @@ ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt
     const [p0,p1]=r3Bahn(D,0,10);s+=r3Schatten(P,p0,p1)+r3L(P,p0,p1,D.c,1.8,'6 5')+r3L(P,p0,X,D.c,3)+r3Pkt(P,D.P,D.c,4);
     const q0=P(D.P);s+=abT(q0[0]-10,q0[1]-8,'P',{s:20,a:'end',c:D.c});
     s+=r3DrohneAn(P,X,D.c,'');if(t>0){const q=P(X);s+=abT(Math.max(q[0]-4,P([0,0,0])[0]+200),q[1]-22,'X('+abZ(t)+') = '+r3P(X),{s:20,a:'end',c:D.c})}
-    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Paketdrohne nach ${abZ(t)} Sekunden im Punkt ${r3P(X)}, ${abZ(X[2])} m hoch.">${s}</svg>`;
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Drohne nach ${abZ(t)} Sekunden im Punkt ${r3P(X)}, ${abZ(X[2])} m hoch.">${s}</svg>`;
     pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=t>0?`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`:'Die Drohne steht am Start. Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher.'}
   const c=animCtl(box);const sl=animSlider(c,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
   animBtn(c,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,2));
@@ -11376,7 +11376,7 @@ const BILDER={
  'zimmer-flug':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer. Ein lila Vektor führt von der Fliege im Punkt F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) an der Decke.',
   unter:'Die Fliege fliegt von F zur Lampe L.',
   svg(){return r3BildZimmer(true)}},
- drohnekran:{neben:true,h:340,alt:'Eine grüne Fläche von 50 m mal 60 m mit Achsen x, y und z. Die Paketdrohne fliegt geradlinig vom Start (10 | 0 | 0) nach rechts und schräg nach oben. Weiter hinten steht ein Kran, seine Spitze ist der Punkt K = (28 | 54 | 27) auf der Bahn. Davor steht eine Kirche, auf der Turmspitze ist ein Storchennest N = (20 | 30 | 12); die Drohne ist nach 5 Sekunden im Punkt (20 | 30 | 15), also 3 m über dem Nest.',
+ drohnekran:{neben:true,h:340,alt:'Eine grüne Fläche von 50 m mal 60 m mit Achsen x, y und z. Die Drohne fliegt geradlinig vom Start (10 | 0 | 0) nach rechts und schräg nach oben. Weiter hinten steht ein Kran, seine Spitze ist der Punkt K = (28 | 54 | 27) auf der Bahn. Davor steht eine Kirche, auf der Turmspitze ist ein Storchennest N = (20 | 30 | 12); die Drohne ist nach 5 Sekunden im Punkt (20 | 30 | 15), also 3 m über dem Nest.',
   unter:'Trifft die Drohne die Kranspitze K? Und das Storchennest N auf dem Kirchturm?',
   svg(){return r3BildKran()}},
  'lage-pq':{neben:true,w:300,h:150,alt:'Zwei parallele Geraden. Auf g (blau) liegt der bekannte Punkt P, auf h (violett) der bekannte Punkt Q. Q liegt hier nicht auf g.',
