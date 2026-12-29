@@ -849,17 +849,11 @@ T('Die graphische Ableitungstabelle',"""Aus Grad 3 wurde eine Parabel. **Wie geh
 
 [[Klick]]
 
-| f | [[+]] f′ | [[+]] f″ | [[+]] f‴ |
-| Grad 3 | Grad 2 | Grad 1 | Grad 0 |
-| [[Skizze ga-p3]] | [[Skizze ga-p2]] | [[Skizze ga-p1]] | [[Skizze ga-p0]] |
-| [[Skizze ga-n3]] | [[Skizze ga-n2]] | [[Skizze ga-n1]] | [[Skizze ga-n0]] |
-
-[[Klick]]
-
-Oben ist die Zahl vor x³ positiv, unten negativ (alles gespiegelt).
-
-> **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.
-> Grad 3 → Parabel → Gerade → waagrechte Gerade (die Steigung ist konstant).""")
+| | Zahl vor x³ positiv | Zahl vor x³ negativ | |
+| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] | [[Skizze pfeil-grad]] |
+| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] | [[++]] [[Skizze pfeil-grad]] |
+| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] | [[++]] [[Skizze pfeil-grad]] |
+| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] | |""")
 
 T('Besondere Stellen von f und f′',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
 
@@ -1464,9 +1458,9 @@ In I eingesetzt ergibt sich:
 Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.
 
 > **Zwei Parameter: zwei Gleichungen**
-> | Funktionstyp | Gleichungen | fällt weg |
-> | k · x + d | subtrahieren | d |
-> | c · aˣ | dividieren | c |""",[g_bakt])
+> | Funktion | Gleichungen I und II |
+> | k · x + d | subtrahieren, d fällt weg |
+> | c · aˣ | dividieren, c fällt weg |""",[g_bakt])
 
 g_tor={'x':'x in m','y':'f(x) in m','xmin':-4,'xmax':4,'xstep':1,'ymin':0,'ymax':5,'ystep':1,
   'kurven':[{'name':'f','f':'-0.5*x^2+4.5','von':-3,'bis':3},{'name':'Lkw','p':[[-1.25,0],[-1.25,4],[1.25,4],[1.25,0]],'farbe':'#c0392b'}],
@@ -1492,7 +1486,8 @@ Der Scheitel S(0 | 4,5) liefert sofort c = 4,5.
 
 Der rechte Fuß (3 | 0) liefert a:
 
-~ a · 9 + 4,5 = 0 | − 4,5
+~ a · 3² + 4,5 = 0
+~ 9a + 4,5 = 0 | − 4,5
 ~ 9a = −4,5 | : 9
 ~ a = −0,5
 
@@ -1503,10 +1498,10 @@ Der Lkw reicht von x = −1,25 bis x = 1,25:
 Dort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.
 
 > **Symmetrie ausnutzen**
-> | symmetrisch | zur y-Achse | zum Ursprung |
-> | Graph | [[Skizze sy-g]] | [[Skizze sy-u]] |
-> | Hochzahlen | nur gerade | nur ungerade |
-> | Beispiele | a · x² + c, a · x⁴ + b · x² + c | a · x³ + c · x |""",[g_tor])
+> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |
+> | [[Skizze sy-g]] | [[Skizze sy-u]] |
+> | nur gerade Hochzahlen | nur ungerade Hochzahlen |
+> | a · x⁴ + b · x² + c | a · x³ + c · x |""",[g_tor])
 
 A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-algen','m6-fa-bruecke'])
 
@@ -1518,22 +1513,29 @@ T('Bedingungen mit der Ableitung',"""Eine Skaterampe soll 4 m lang und 2 m hoch 
 
 [[Klick]]
 
-Für das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:
+Man legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.
+
+| Information | [[+]] Gleichung |
+| Start am Boden | f(0) = 0 |
+| unten waagrecht | f′(0) = 0 |
+| oben 2 m hoch | f(4) = 2 |
+| oben waagrecht | f′(4) = 0 |
+
+[[Klick]]
+
+Vier Gleichungen reichen für vier Parameter, also für eine Polynomfunktion 3. Grades:
 
 ~ f(x) = a · x³ + b · x² + c · x + d
 ~ f′(x) = 3a · x² + 2b · x + c
 
-„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.
-
-| Information | [[+]] Gleichung | [[++]] eingesetzt |
-| Start am Boden | f(0) = 0 | d = 0 |
-| unten waagrecht | f′(0) = 0 | c = 0 |
-| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |
-| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |
-
 [[Klick]]
 
-Mit c = 0 und d = 0 bleiben zwei Gleichungen:
+Aus f(0) = 0 folgt d = 0, aus f′(0) = 0 folgt c = 0. Die anderen beiden Gleichungen lauten dann:
+
+~ I: a · 4³ + b · 4² = 2
+~ II: 3a · 4² + 2b · 4 = 0
+
+Ausgerechnet:
 
 ~ I: 64a + 16b = 2
 ~ II: 48a + 8b = 0
@@ -1582,37 +1584,35 @@ Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.
 
 > **Tipps**
 > • Das Mal-Zeichen nie weglassen: a*x, nicht ax.
-> • So viele Bedingungen eingeben, wie es Parameter gibt.
 > • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
 
-**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0).
+**Probier es aus:** Welche Polynomfunktion 3. Grades hat den Hochpunkt H(−1 | 4) und den Tiefpunkt T(1 | 0)?
 
 [[Klick]]
 
-Die vier Bedingungen sind
+Jeder Punkt liefert zwei Bedingungen:
 
-~ f(−1) = 4
-~ f′(−1) = 0
-~ f(1) = 0
-~ f′(1) = 0
+| Punkt | liegt auf dem Graphen | waagrechte Tangente |
+| H(−1 | 4) | f(−1) = 4 | f′(−1) = 0 |
+| T(1 | 0) | f(1) = 0 | f′(1) = 0 |
 
 Man erhält f(x) = x³ − 3x + 2.""")
 
-A('Übung 3: Bedingungen und Technologie',['m6-fa-zuord','m6-fa-symm3','m6-fa-tech'])
+A('Übung 3: Bedingungen und Technologie',['m6-fa-symm3','m6-fa-tech'])
 
-T('Das Wichtigste auf einen Blick',"""| Funktionstyp | Parameter | so findest du sie |
-| k · x, k · √x, [[c | x]] | 1 | einen Punkt einsetzen |
-| k · x + d (linear) | 2 | zwei Punkte, Gleichungen subtrahieren |
-| c · aˣ (exponentiell) | 2 | zwei Punkte, Gleichungen dividieren |
-| a · x² + c (symmetrisch) | 2 | Scheitel und ein weiterer Punkt |
-| a · x³ + b · x² + c · x + d | 4 | vier Bedingungen, auch mit f′ und f″ |
+T('Das Wichtigste auf einen Blick',"""| Funktion | so findest du die Parameter |
+| k · x, k · √x, [[c | x]] | einen Punkt einsetzen |
+| k · x + d (linear) | zwei Punkte, Gleichungen subtrahieren |
+| c · aˣ (exponentiell) | zwei Punkte, Gleichungen dividieren |
+| a · x² + c (symmetrisch) | Scheitel und ein weiterer Punkt |
+| a · x³ + b · x² + c · x + d | vier Bedingungen, auch mit f′ und f″ |
 
 | Information | Gleichung |
 | Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |
 | schneidet die y-Achse bei 3 | f(0) = 3 |
 | Nullstelle bei 4 | f(4) = 0 |
 | Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |
-| Steigung 3 an der Stelle 1 | f′(1) = 3 |
+| Steigung 3 an der Stelle 5 | f′(5) = 3 |
 | Wendestelle bei 2 | f″(2) = 0 |
 
 **Typische Fehler:**

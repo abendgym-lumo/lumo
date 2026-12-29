@@ -310,6 +310,11 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
 .praes-dots button[aria-current=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ptab:has(.tpf) tr>:last-child{position:relative;border-style:hidden hidden hidden solid;background:none;padding:0}.ptab td:has(.tpf)::before{content:'';display:block;width:15em}
+.tpf{position:absolute;left:14px;right:0;top:50%;height:100%;display:flex;align-items:center;gap:12px;text-align:left;font-weight:600;color:#2c3e7a;line-height:1.3}
+.tpf i{flex:none;box-sizing:border-box;width:22px;height:calc(100% - 30px);border:3px solid #2c3e7a;border-left:0;border-radius:0 18px 18px 0;position:relative}.tpf i::after{content:'';position:absolute;left:-10px;bottom:-8.5px;border:7px solid transparent;border-right:11px solid #2c3e7a;border-left:0}
+.praes .ptab:has(.tpf) .tskz{max-width:min(170px,17vh)}
+@media (max-width:600px){.ptab td:has(.tpf)::before{width:6em}.ptab:has(.tpf) :is(th,td){padding-left:4px;padding-right:4px}.tpf{gap:7px;font-size:.86em}.tpf i{width:14px}}
 
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--mut:#5b6275;--pan:#f5f6fa;--pan2:#e7e9f2;--line:#dfe2ec;--acc:#2c3e7a;--band:#1d2b53;--gold:#ffd166}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff}
@@ -560,14 +565,20 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .merke .plist{font-size:inherit;padding-left:8mm;margin-bottom:1.5mm}
 #skBlatt .sk-e p:has(+.plist){break-after:avoid}
 /* Tabellen mit kleinen Skizzen (M6: graphische Ableitungstabelle, Vorzeichen von f′ und f″): links, der Text rechts daneben */
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])){float:left;margin:0 6mm 1mm 0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) .ptab{margin:0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) :is(th,td){padding:.5mm 1mm;text-align:center}
-#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .tskz{width:25mm;margin:1mm auto .8mm}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]){float:left;margin:0 6mm 1mm 0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .ptab{margin:0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) :is(th,td){padding:.5mm 1mm;text-align:center}
+#skBlatt .sk-e .scroll:has(.tpf) .tskz{width:21mm;margin:.6mm auto .5mm}
+#skBlatt .sk-e .scroll:has(.tpf) :is(th,td){padding:.5mm 3mm;text-align:center}#skBlatt .sk-e .scroll:has(.tpf) th:first-child{white-space:nowrap;text-align:left}
+#skBlatt .sk-e .scroll:has(.tpf) tr>:last-child{padding:0}#skBlatt .ptab td:has(.tpf)::before{width:50mm}
+#skBlatt .tpf{left:2mm;gap:2.5mm}#skBlatt .tpf i{width:4.5mm;height:calc(100% - 5mm);border-width:.6mm;border-left:0;border-radius:0 3.5mm 3.5mm 0}#skBlatt .tpf i::after{left:-2mm;bottom:-1.55mm;border-width:1.25mm;border-right-width:2.2mm;border-left:0}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .tskz{width:23mm;margin:.3mm auto}
 #skBlatt .ptab tr:has(td .tskz){border-top:.7mm solid #2c3e7a}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))~.merke{display:flow-root}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"])~.merke{display:flow-root}
 #skBlatt .sk-e .graph.gneben:has(svg[viewBox="0 0 320 190"]){width:52mm}
+/* M6 Aufsuchen von Funktionen: Skizzen zur Symmetrie kompakt */
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) .tskz{width:26mm;margin:.6mm auto}
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) :is(th,td){text-align:center}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -5125,7 +5136,7 @@ ANIM.bedingungen={unter:'Schalte die Bedingungen ein. Gezeigt werden einige Funk
     const fx=q=>x=>{const u=x/S;return q.reduce((s,v)=>s*u+v,0)},dx=q=>x=>{const u=x/S;let s=0;q.forEach((v,j)=>{const k=n-j;if(k>0)s+=k*v*Math.pow(u,k-1)/S});return s};
     const zeig=eins?[qs[0]]:qs;
     if(eins&&F.fuell){const a=F.fuell[0],b=F.fuell[1],f=fx(qs[0]);let pth=`M${f1(o.X(a))} ${f1(o.Y(0))}`;for(let j=0;j<=80;j++){const x=a+(b-a)*j/80;pth+=` L${f1(o.X(x))} ${f1(o.Y(f(x)))}`}pth+=` L${f1(o.X(b))} ${f1(o.Y(0))} Z`;s+=`<path d="${pth}" fill="#d7a86e" opacity=".55" clip-path="url(#${id})"/>`}
-    const cols=['#1f4e9e','#8e44ad','#16a085','#d35400','#7f8c8d','#c0392b'];
+    const cols=['#1f4e9e','#8e44ad','#16a085','#d35400','#7f8c8d','#5d4037'];
     zeig.forEach((q,i)=>{s+=abKurve(fx(q),o.X,o.Y,F.x[0],F.x[1],id,eins?'#1f4e9e':cols[i%cols.length],eins?4:2.4,null,eins?null:0.85)});
     /* Bedingungen einzeichnen: Punkte, waagrechte oder schräge Tangentenstücke */
     ak.forEach(b=>{if(b.t===0)s+=abPkt(o.X(b.x),o.Y(b.y),'#222',6.5);
@@ -11444,7 +11455,7 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
 function richInline(t){const SK=[];t=String(t??'').replace(/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,(m,n)=>{SK.push(n.toLowerCase());return'\u0003'+(SK.length-1)+'\u0003'});/* patch174 */
   const h=rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())).replace(/\[\[leer ([^\[\]|]+)\]\]/g,'<span class="lzp" aria-hidden="true">$1</span>'));return SK.length?h.replace(/\u0003(\d+)\u0003/g,(m,i)=>skzHTML(SK[+i])):h}
 /* patch174 (Johannes 27.12., 21:06/21:11): kleine Skizze in einer Tabellenzeile von „Das Wichtigste“ */
-function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"${b.mw?` style="max-width:${b.mw}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
+function skzHTML(n){if(n==='pfeil-grad')return'<span class="tpf"><i></i><span>Grad wird um 1 kleiner</span></span>';const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"${b.mw?` style="max-width:${b.mw}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
@@ -12879,14 +12890,14 @@ function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
-  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
       const mk=c=>(c.match(/^\[\[(\+\+?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[\+\+?\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
       const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${umbrZ(richInline(ohne(c)))}</span>`:umbrZ(richInline(ohne(c)))};
-      const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+      const gl=/^\s*\|\s*\[\[=\]\]/.test(ls[0]);if(gl)ls=[ls[0].replace('[[=]]',''),...ls.slice(1)];const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||(j===0&&!gl)?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
-  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
@@ -13879,6 +13890,7 @@ const SK_KURZ = {
   ],
   'v-m6-funktionen-aufsuchen': [
     '¶Stelle mit dem Regler k so ein, dass der Graph',
+    '¶Jeder Punkt liefert zwei Bedingungen:',
     ['Man muss aber nicht probieren: Man kann die Gleichung lösen.', 'Man muss nicht probieren: Man kann die Gleichung lösen.']
   ],
   'v-m6-kombinatorik': [
@@ -14061,7 +14073,7 @@ const SK_FOTO = {
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
   parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
-  bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
+  bedingungen: { neben: true, vor: 3, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
@@ -14388,7 +14400,7 @@ function skSeiten(b, f) {
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
   /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
-  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))', L = [];
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg[aria-label^="Graph steigt immer schneller"])', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });

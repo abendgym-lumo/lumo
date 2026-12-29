@@ -281,7 +281,7 @@ function skSeiten(b, f) {
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
   /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
-  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))', L = [];
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg[aria-label^="Graph steigt immer schneller"])', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });

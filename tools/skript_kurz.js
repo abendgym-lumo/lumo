@@ -75,6 +75,7 @@ const SK_KURZ = {
   ],
   'v-m6-funktionen-aufsuchen': [
     '¶Stelle mit dem Regler k so ein, dass der Graph',
+    '¶Jeder Punkt liefert zwei Bedingungen:',
     ['Man muss aber nicht probieren: Man kann die Gleichung lösen.', 'Man muss nicht probieren: Man kann die Gleichung lösen.']
   ],
   'v-m6-kombinatorik': [
@@ -257,7 +258,7 @@ const SK_FOTO = {
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
   parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
-  bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
+  bedingungen: { neben: true, vor: 3, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },

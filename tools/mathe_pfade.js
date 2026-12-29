@@ -5582,7 +5582,7 @@
    {
     "typ": "text",
     "titel": "Die graphische Ableitungstabelle",
-    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| f | [[+]] f′ | [[+]] f″ | [[+]] f‴ |\n| Grad 3 | Grad 2 | Grad 1 | Grad 0 |\n| [[Skizze ga-p3]] | [[Skizze ga-p2]] | [[Skizze ga-p1]] | [[Skizze ga-p0]] |\n| [[Skizze ga-n3]] | [[Skizze ga-n2]] | [[Skizze ga-n1]] | [[Skizze ga-n0]] |\n\n[[Klick]]\n\nOben ist die Zahl vor x³ positiv, unten negativ (alles gespiegelt).\n\n> **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.\n> Grad 3 → Parabel → Gerade → waagrechte Gerade (die Steigung ist konstant)."
+    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| | Zahl vor x³ positiv | Zahl vor x³ negativ | |\n| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] | [[Skizze pfeil-grad]] |\n| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] | |"
    },
    {
     "typ": "text",
@@ -6242,7 +6242,7 @@
    {
     "typ": "text",
     "titel": "Zwei Parameter: Exponentialfunktion",
-    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktionstyp | Gleichungen | fällt weg |\n> | k · x + d | subtrahieren | d |\n> | c · aˣ | dividieren | c |",
+    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktion | Gleichungen I und II |\n> | k · x + d | subtrahieren, d fällt weg |\n> | c · aˣ | dividieren, c fällt weg |",
     "graphs": [
      {
       "x": "t in h",
@@ -6289,7 +6289,7 @@
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 9 + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | symmetrisch | zur y-Achse | zum Ursprung |\n> | Graph | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | Hochzahlen | nur gerade | nur ungerade |\n> | Beispiele | a · x² + c, a · x⁴ + b · x² + c | a · x³ + c · x |",
+    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 3² + 4,5 = 0\n~ 9a + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
@@ -6372,7 +6372,7 @@
    {
     "typ": "text",
     "titel": "Bedingungen mit der Ableitung",
-    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nFür das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung | [[++]] eingesetzt |\n| Start am Boden | f(0) = 0 | d = 0 |\n| unten waagrecht | f′(0) = 0 | c = 0 |\n| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |\n| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |\n\n[[Klick]]\n\nMit c = 0 und d = 0 bleiben zwei Gleichungen:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a + 16 · (−6a) = 2\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
+    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nMan legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung |\n| Start am Boden | f(0) = 0 |\n| unten waagrecht | f′(0) = 0 |\n| oben 2 m hoch | f(4) = 2 |\n| oben waagrecht | f′(4) = 0 |\n\n[[Klick]]\n\nVier Gleichungen reichen für vier Parameter, also für eine Polynomfunktion 3. Grades:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n[[Klick]]\n\nAus f(0) = 0 folgt d = 0, aus f′(0) = 0 folgt c = 0. Die anderen beiden Gleichungen lauten dann:\n\n~ I: a · 4³ + b · 4² = 2\n~ II: 3a · 4² + 2b · 4 = 0\n\nAusgerechnet:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a + 16 · (−6a) = 2\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
    },
    {
     "typ": "text",
@@ -6382,13 +6382,12 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme mit Technologie",
-    "text": "Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.\n\n**GeoGebra** (CAS)\n1. f(x) := a*x^3+b*x^2+c*x+d\n2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n\n**TI-Nspire CAS**\n1. f(x):=a*x^3+b*x^2+c*x+d\n2. f1(x):=d(f(x),x) (f1 steht für f′)\n3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})\n\nBeide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.\n\n> **Tipps**\n> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.\n> • So viele Bedingungen eingeben, wie es Parameter gibt.\n> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).\n\n**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0).\n\n[[Klick]]\n\nDie vier Bedingungen sind\n\n~ f(−1) = 4\n~ f′(−1) = 0\n~ f(1) = 0\n~ f′(1) = 0\n\nMan erhält f(x) = x³ − 3x + 2."
+    "text": "Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.\n\n**GeoGebra** (CAS)\n1. f(x) := a*x^3+b*x^2+c*x+d\n2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n\n**TI-Nspire CAS**\n1. f(x):=a*x^3+b*x^2+c*x+d\n2. f1(x):=d(f(x),x) (f1 steht für f′)\n3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})\n\nBeide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.\n\n> **Tipps**\n> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.\n> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).\n\n**Probier es aus:** Welche Polynomfunktion 3. Grades hat den Hochpunkt H(−1 | 4) und den Tiefpunkt T(1 | 0)?\n\n[[Klick]]\n\nJeder Punkt liefert zwei Bedingungen:\n\n| Punkt | liegt auf dem Graphen | waagrechte Tangente |\n| H(−1 | 4) | f(−1) = 4 | f′(−1) = 0 |\n| T(1 | 0) | f(1) = 0 | f′(1) = 0 |\n\nMan erhält f(x) = x³ − 3x + 2."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Bedingungen und Technologie",
     "aufgaben": [
-     "m6-fa-zuord",
      "m6-fa-symm3",
      "m6-fa-tech"
     ]
@@ -6396,7 +6395,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Funktionstyp | Parameter | so findest du sie |\n| k · x, k · √x, [[c | x]] | 1 | einen Punkt einsetzen |\n| k · x + d (linear) | 2 | zwei Punkte, Gleichungen subtrahieren |\n| c · aˣ (exponentiell) | 2 | zwei Punkte, Gleichungen dividieren |\n| a · x² + c (symmetrisch) | 2 | Scheitel und ein weiterer Punkt |\n| a · x³ + b · x² + c · x + d | 4 | vier Bedingungen, auch mit f′ und f″ |\n\n| Information | Gleichung |\n| Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |\n| schneidet die y-Achse bei 3 | f(0) = 3 |\n| Nullstelle bei 4 | f(4) = 0 |\n| Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |\n| Steigung 3 an der Stelle 1 | f′(1) = 3 |\n| Wendestelle bei 2 | f″(2) = 0 |\n\n**Typische Fehler:**\n• Beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen\n• x und y vertauschen (f(5) = 2 statt f(2) = 5)\n• Weniger Gleichungen als Parameter\n• Bei Exponentialfunktionen subtrahieren statt dividieren\n• Am Rechner „ax“ ohne Mal-Zeichen"
+    "text": "| Funktion | so findest du die Parameter |\n| k · x, k · √x, [[c | x]] | einen Punkt einsetzen |\n| k · x + d (linear) | zwei Punkte, Gleichungen subtrahieren |\n| c · aˣ (exponentiell) | zwei Punkte, Gleichungen dividieren |\n| a · x² + c (symmetrisch) | Scheitel und ein weiterer Punkt |\n| a · x³ + b · x² + c · x + d | vier Bedingungen, auch mit f′ und f″ |\n\n| Information | Gleichung |\n| Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |\n| schneidet die y-Achse bei 3 | f(0) = 3 |\n| Nullstelle bei 4 | f(4) = 0 |\n| Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |\n| Steigung 3 an der Stelle 5 | f′(5) = 3 |\n| Wendestelle bei 2 | f″(2) = 0 |\n\n**Typische Fehler:**\n• Beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen\n• x und y vertauschen (f(5) = 2 statt f(2) = 5)\n• Weniger Gleichungen als Parameter\n• Bei Exponentialfunktionen subtrahieren statt dividieren\n• Am Rechner „ax“ ohne Mal-Zeichen"
    },
    {
     "typ": "aufgaben",

@@ -160,11 +160,17 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .merke .plist{font-size:inherit;padding-left:8mm;margin-bottom:1.5mm}
 #skBlatt .sk-e p:has(+.plist){break-after:avoid}
 /* Tabellen mit kleinen Skizzen (M6: graphische Ableitungstabelle, Vorzeichen von f′ und f″): links, der Text rechts daneben */
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])){float:left;margin:0 6mm 1mm 0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) .ptab{margin:0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) :is(th,td){padding:.5mm 1mm;text-align:center}
-#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .tskz{width:25mm;margin:1mm auto .8mm}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]){float:left;margin:0 6mm 1mm 0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .ptab{margin:0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) :is(th,td){padding:.5mm 1mm;text-align:center}
+#skBlatt .sk-e .scroll:has(.tpf) .tskz{width:21mm;margin:.6mm auto .5mm}
+#skBlatt .sk-e .scroll:has(.tpf) :is(th,td){padding:.5mm 3mm;text-align:center}#skBlatt .sk-e .scroll:has(.tpf) th:first-child{white-space:nowrap;text-align:left}
+#skBlatt .sk-e .scroll:has(.tpf) tr>:last-child{padding:0}#skBlatt .ptab td:has(.tpf)::before{width:50mm}
+#skBlatt .tpf{left:2mm;gap:2.5mm}#skBlatt .tpf i{width:4.5mm;height:calc(100% - 5mm);border-width:.6mm;border-left:0;border-radius:0 3.5mm 3.5mm 0}#skBlatt .tpf i::after{left:-2mm;bottom:-1.55mm;border-width:1.25mm;border-right-width:2.2mm;border-left:0}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .tskz{width:23mm;margin:.3mm auto}
 #skBlatt .ptab tr:has(td .tskz){border-top:.7mm solid #2c3e7a}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))~.merke{display:flow-root}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"])~.merke{display:flow-root}
 #skBlatt .sk-e .graph.gneben:has(svg[viewBox="0 0 320 190"]){width:52mm}
+/* M6 Aufsuchen von Funktionen: Skizzen zur Symmetrie kompakt */
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) .tskz{width:26mm;margin:.6mm auto}
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) :is(th,td){text-align:center}

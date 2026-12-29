@@ -310,6 +310,11 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
 .praes-dots button[aria-current=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ptab:has(.tpf) tr>:last-child{position:relative;border-style:hidden hidden hidden solid;background:none;padding:0}.ptab td:has(.tpf)::before{content:'';display:block;width:15em}
+.tpf{position:absolute;left:14px;right:0;top:50%;height:100%;display:flex;align-items:center;gap:12px;text-align:left;font-weight:600;color:#2c3e7a;line-height:1.3}
+.tpf i{flex:none;box-sizing:border-box;width:22px;height:calc(100% - 30px);border:3px solid #2c3e7a;border-left:0;border-radius:0 18px 18px 0;position:relative}.tpf i::after{content:'';position:absolute;left:-10px;bottom:-8.5px;border:7px solid transparent;border-right:11px solid #2c3e7a;border-left:0}
+.praes .ptab:has(.tpf) .tskz{max-width:min(170px,17vh)}
+@media (max-width:600px){.ptab td:has(.tpf)::before{width:6em}.ptab:has(.tpf) :is(th,td){padding-left:4px;padding-right:4px}.tpf{gap:7px;font-size:.86em}.tpf i{width:14px}}
 
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--mut:#5b6275;--pan:#f5f6fa;--pan2:#e7e9f2;--line:#dfe2ec;--acc:#2c3e7a;--band:#1d2b53;--gold:#ffd166}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff}
@@ -560,14 +565,20 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .merke .plist{font-size:inherit;padding-left:8mm;margin-bottom:1.5mm}
 #skBlatt .sk-e p:has(+.plist){break-after:avoid}
 /* Tabellen mit kleinen Skizzen (M6: graphische Ableitungstabelle, Vorzeichen von f′ und f″): links, der Text rechts daneben */
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])){float:left;margin:0 6mm 1mm 0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) .ptab{margin:0}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"])) :is(th,td){padding:.5mm 1mm;text-align:center}
-#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .tskz{width:25mm;margin:1mm auto .8mm}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]){float:left;margin:0 6mm 1mm 0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .ptab{margin:0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) :is(th,td){padding:.5mm 1mm;text-align:center}
+#skBlatt .sk-e .scroll:has(.tpf) .tskz{width:21mm;margin:.6mm auto .5mm}
+#skBlatt .sk-e .scroll:has(.tpf) :is(th,td){padding:.5mm 3mm;text-align:center}#skBlatt .sk-e .scroll:has(.tpf) th:first-child{white-space:nowrap;text-align:left}
+#skBlatt .sk-e .scroll:has(.tpf) tr>:last-child{padding:0}#skBlatt .ptab td:has(.tpf)::before{width:50mm}
+#skBlatt .tpf{left:2mm;gap:2.5mm}#skBlatt .tpf i{width:4.5mm;height:calc(100% - 5mm);border-width:.6mm;border-left:0;border-radius:0 3.5mm 3.5mm 0}#skBlatt .tpf i::after{left:-2mm;bottom:-1.55mm;border-width:1.25mm;border-right-width:2.2mm;border-left:0}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .tskz{width:23mm;margin:.3mm auto}
 #skBlatt .ptab tr:has(td .tskz){border-top:.7mm solid #2c3e7a}
-#skBlatt .sk-e .scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))~.merke{display:flow-root}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"])~.merke{display:flow-root}
 #skBlatt .sk-e .graph.gneben:has(svg[viewBox="0 0 320 190"]){width:52mm}
+/* M6 Aufsuchen von Funktionen: Skizzen zur Symmetrie kompakt */
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) .tskz{width:26mm;margin:.6mm auto}
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) :is(th,td){text-align:center}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -9468,10 +9479,10 @@ const BANK=[
  fe:{0:[['3','3 ist der Grad von f. Beim Ableiten wird er um 1 kleiner.']],1:[['10','10 ist die y-Koordinate des Hochpunkts. Gesucht ist die Stelle x.']],2:[['-22','−22 ist die y-Koordinate des Tiefpunkts. Gesucht ist die Stelle x.']],3:[['-6','−6 ist der Funktionswert f(1), die Höhe von P. Gesucht ist die Steigung der Tangente.'],['12','Die Tangente fällt, die Steigung ist negativ.'],['6','6 ist der Schnittpunkt der Tangente mit der y-Achse. Die Steigung liest du mit einem Steigungsdreieck ab.']],4:[['3','Bei x = 3 ist die Tangente waagrecht: Dort ist f gar nicht steil.'],['-1','Bei x = −1 ist die Tangente waagrecht: Dort ist f gar nicht steil.']]},
  hint:'Waagrechte Tangente heißt f′ = 0. Die Steigung der Tangente ist der Wert von f′ an dieser Stelle.',
  lsg:'Grad: f hat den Grad 3, also hat f′ den Grad 2. Der Graph von f′ ist eine Parabel.\nWaagrechte Tangenten: im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 3. Dort hat f′ Nullstellen.\nDie Tangente t geht durch (0 | 6) und (1 | −6): Steigung [[−12 | 1]] = −12, also f′(1) = −12.\nZwischen −1 und 3 fällt f, am steilsten bei x = 1. Dort hat f′ seinen Tiefpunkt (1 | −12).\nDie Parabel ist nach oben offen, hat die Nullstellen −1 und 3 und den Scheitel (1 | −12).'},
-{id:'m6-ga-param',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Hochpunkt und Tiefpunkt allgemein',text:'Der Graph einer Polynomfunktion f dritten Grades hat genau einen Hochpunkt H(a | b) und genau einen Tiefpunkt T(c | d) mit a < c. Welche zwei Aussagen über die Ableitungsfunktion f′ sind richtig?',
+{id:'m6-ga-param',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Hochpunkt und Tiefpunkt allgemein',text:'Der Graph einer Polynomfunktion f dritten Grades hat genau einen Hochpunkt H(a | b) und genau einen Tiefpunkt T(c | d) mit a < c. Skizziere zuerst die Situation. Welche zwei Aussagen über die Ableitungsfunktion f′ sind richtig?',
  opts:['f′(x) < 0 für alle x mit a < x < c','Der Graph von f′ ist eine nach oben offene Parabel.','f′(a) = b','Der Graph von f′ hat an der Stelle a einen Hochpunkt.','f′ hat die Nullstellen b und d.'],
  fb:['','','b ist der Funktionswert f(a). Im Hochpunkt ist die Tangente waagrecht, also f′(a) = 0.','An der Stelle a hat f′ eine Nullstelle. Ein Hochpunkt von f ist kein Hochpunkt von f′.','b und d sind y-Koordinaten. Die Nullstellen von f′ sind die Stellen a und c.'],
- hint:'Skizziere einen solchen Graphen: links der Hochpunkt, rechts der Tiefpunkt. Wo steigt f, wo fällt f?',
+ hint:'In der Skizze liegt links der Hochpunkt und rechts der Tiefpunkt. Wo steigt f, wo fällt f?',
  lsg:'Skizze: f steigt bis a, fällt von a bis c und steigt ab c.\nAlso f′ > 0 für x < a, f′ < 0 zwischen a und c ✓, f′ > 0 für x > c.\nf′ hat Grad 2, die Nullstellen a und c und ist dazwischen negativ: nach oben offene Parabel ✓\nf′(a) = 0, denn im Hochpunkt ist die Tangente waagrecht. b = f(a) ist die Höhe.\nAn der Stelle a hat f′ eine Nullstelle, keinen Hochpunkt.\nDie Nullstellen von f′ sind die Stellen a und c, nicht die y-Koordinaten b und d.'},
 {id:'m6-ga-fstrich-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Vom Graphen von f′ auf f schließen',text:'Abgebildet ist der Graph der Ableitungsfunktion f′ einer Polynomfunktion f, nicht der Graph von f. Welche zwei Aussagen über f sind richtig?',
  graph:{x:'x',y:'f′(x)',xmin:-4,xmax:5,xstep:1,ymin:-4,ymax:5,ystep:1,kurven:[{name:'f′',f:'0.5*x^2-0.5*x-3',farbe:'#c0392b'}]},
@@ -9611,7 +9622,7 @@ const BANK=[
  fb:['','Eine Pumpe mehr spart nicht einfach eine Stunde: t(4) = [[24 | 4]] = 6.','Doppelt so viele Pumpen brauchen halb so lang: t(6) = [[24 | 6]] = 4.','Aus [[c | 3]] = 8 folgt c = 24, also t(n) = [[24 | n]].','Das wäre direkt proportional: Mehr Pumpen würden länger brauchen.'],
  hint:'Setze n = 3 und t = 8 in t(n) = [[c | n]] ein und berechne c.',
  lsg:'t(3) = 8: [[c | 3]] = 8 | · 3\nc = 24, also t(n) = [[24 | n]]\nt(4) = [[24 | 4]] = 6: Mit 4 Pumpen dauert es 6 Stunden.\nt(6) = 4, nicht 3.'},
-{id:'m6-fa-param-k',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'Ein Punkt mit Parametern',text:'Der Graph der Funktion f mit f(x) = k · √x geht durch den Punkt P(a | b) mit a > 0. Welcher Ausdruck gibt k an?',
+{id:'m6-fa-param-k',typ:'mc',platz:15,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'Ein Punkt mit Parametern',text:'Der Graph der Funktion f mit f(x) = k · √x geht durch den Punkt P(a | b) mit a > 0. Welcher Ausdruck gibt k an?',
  opts:['k = [[b | √a]]','k = [[√a | b]]','k = [[b | a]]','k = b · √a','k = [[b² | a]]'],
  fb:['','Kehrwert: Aus k · √a = b folgt k = b : √a.','Die Wurzel fehlt: Eingesetzt wird √a, nicht a.','Du hast mit √a multipliziert statt dividiert.','Das ist k². Ziehst du die Wurzel, bekommst du k = [[b | √a]].'],
  hint:'Punkt einsetzen heißt f(a) = b.',
@@ -9661,7 +9672,7 @@ const BANK=[
  fe:{0:[['-5','Prüfe f′(1) = −3: Die Steigung −3 gehört zu f′, nicht zu f.']],1:[['15','Vorzeichen: Aus 6a + 2b = 0 folgt b = −3a.']]},
  hint:'Vier Bedingungen: f(0) = 0, f(1) = 2, f″(1) = 0, f′(1) = −3. In GeoGebra (CAS): Löse({f(0) = 0, f(1) = 2, f\'\'(1) = 0, f\'(1) = -3}, {a, b, c, d}).',
  lsg:'Ansatz: f(x) = a · x³ + b · x² + c · x + d\nf′(x) = 3a · x² + 2b · x + c, f″(x) = 6a · x + 2b\nf(0) = 0: d = 0\nf(1) = 2: a + b + c + d = 2\nf″(1) = 0: 6a + 2b = 0\nf′(1) = −3: 3a + 2b + c = −3\nGeoGebra CAS: f(x) := a*x^3 + b*x^2 + c*x + d, dann Löse({f(0) = 0, f(1) = 2, f\'\'(1) = 0, f\'(1) = -3}, {a, b, c, d})\nTI-Nspire CAS: Define f1(x)=derivative(f(x),x) und Define f2(x)=derivative(f(x),x,2), dann solve(f(0)=0 and f(1)=2 and f2(1)=0 and f1(1)=-3,{a,b,c,d})\nErgebnis: a = 5, b = −15, c = 12, d = 0, also f(x) = 5x³ − 15x² + 12x'},
-{id:'m6-fa-st-param',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'FA 4.3',ti:'Ein Bogen mit Parametern',text:'Ein parabelförmiger Bogen ist unten 2w breit und in der Mitte h hoch (w > 0, h > 0). Die y-Achse liegt in der Symmetrieachse, der Boden auf der x-Achse. Welche Funktion beschreibt den Bogen?',
+{id:'m6-fa-st-param',typ:'mc',platz:35,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'FA 4.3',ti:'Ein Bogen mit Parametern',text:'Ein parabelförmiger Bogen ist unten 2w breit und in der Mitte h hoch (w > 0, h > 0). Die y-Achse liegt in der Symmetrieachse, der Boden auf der x-Achse. Skizziere zuerst die Situation. Welche Funktion beschreibt den Bogen?',
  opts:['f(x) = −[[h | w²]] · x² + h','f(x) = [[h | w²]] · x² + h','f(x) = −[[h | w]] · x² + h','f(x) = −[[h | 4w²]] · x² + h','f(x) = −[[w² | h]] · x² + h'],
  fb:['','Mit a > 0 wäre die Parabel nach oben offen. Ein Bogen ist nach unten offen.','x² nicht vergessen: f(w) = a · w² + h = 0.','Der Fuß liegt bei x = w (halbe Breite), nicht bei 2w.','Kehrwert: Aus a · w² = −h folgt a = −[[h | w²]].'],
  hint:'Scheitel (0 | h), rechter Fuß (w | 0).',
@@ -9676,9 +9687,9 @@ const BANK=[
  graph:{x:'t',y:'T(t)',xmin:0,xmax:9,xstep:1,ymin:0,ymax:30,ystep:5,xticks:[],yticks:[],kurven:[{name:'T',f:'-0.0625*x^3+0.75*x^2+10',von:0,bis:8}],marken:[{x:0,y:10,t:'6 Uhr, 10 °C',pos:'r'},{x:8,y:26,t:'14 Uhr, 26 °C',pos:'o'}]},teile:[
  {typ:'mc',text:'Welche Bedingungen liefert der Tiefpunkt um 6 Uhr?',opts:['T(0) = 10 und T′(0) = 0','T(6) = 10 und T′(6) = 0','T(0) = 10 und T″(0) = 0','T(10) = 0 und T′(0) = 0'],fb:['','t zählt ab 6 Uhr: 6 Uhr ist t = 0.','T″(0) = 0 wäre eine Wendestelle. Im Tiefpunkt ist die Tangente waagrecht: T′(0) = 0.','x und y vertauscht: Um t = 0 ist T = 10, also T(0) = 10.'],pkt:1,lsg:'6 Uhr ist t = 0.\nDer Tiefpunkt (0 | 10) liegt auf dem Graphen: T(0) = 10, also d = 10.\nDort ist die Tangente waagrecht: T′(0) = 0, also c = 0.'},
  {text:'Stelle mit dem Hochpunkt um 14 Uhr zwei weitere Gleichungen auf und berechne a.',f:'-0.0625',u:'',pkt:1,lsg:'14 Uhr ist t = 8.\nT(8) = 26: a · 8³ + b · 8² + 10 = 26, also 512a + 64b = 16 (I)\nT′(t) = 3a · t² + 2b · t + c, T′(8) = 0: 3a · 8² + 2b · 8 = 0, also 192a + 16b = 0 (II)\nAus (II): b = −12a\nIn (I): 512a − 768a = 16\n−256a = 16 | : (−256)\na = −0,0625',err:[['0.0625','Vorzeichen prüfen: −256a = 16 ergibt a = −0,0625.'],['-0.011662','t zählt ab 6 Uhr: 14 Uhr ist t = 8, nicht 14.']]},
- {text:'Berechne b.',f:'0.75',u:'',pkt:1,lsg:'b = −12 · a = −12 · (−0,0625) = 0,75\nAlso T(t) = −0,0625 · t³ + 0,75 · t² + 10\nProbe: T(8) = −0,0625 · 8³ + 0,75 · 8² + 10 = −32 + 48 + 10 = 26',err:[['-0.75','b = −12 · a = −12 · (−0,0625): minus mal minus ergibt plus.']]},
- {text:'Zu welchem Zeitpunkt t steigt die Temperatur am stärksten? Gib t mit Einheit an.',f:'4',u:'',eh:'h',pkt:1,lsg:'Am stärksten steigt T dort, wo T′ am größten ist: an der Wendestelle.\nT″(t) = −0,375 · t + 1,5 = 0\nt = 4 h, also um 10 Uhr',err:[['10','10 Uhr stimmt, gefragt ist aber t (Stunden nach 6 Uhr): t = 4.'],['8','Bei t = 8 ist der Hochpunkt: Dort steigt die Temperatur nicht mehr.']]},
- {text:'Wie schnell steigt die Temperatur zu diesem Zeitpunkt? Gib das Ergebnis mit Einheit an.',f:'3',u:'',eh:'°C pro Stunde',pkt:1,lsg:'T′(t) = −0,1875 · t² + 1,5 · t\nT′(4) = −0,1875 · 4² + 1,5 · 4 = −3 + 6 = 3 °C pro Stunde\nUm 10 Uhr steigt die Temperatur um rund 3 °C pro Stunde.',err:[['18','Das ist die Temperatur T(4) = −4 + 12 + 10 = 18 °C. Gesucht ist die Änderungsrate T′(4).']]},
+ {platz:14,text:'Berechne b.',f:'0.75',u:'',pkt:1,lsg:'b = −12 · a = −12 · (−0,0625) = 0,75\nAlso T(t) = −0,0625 · t³ + 0,75 · t² + 10\nProbe: T(8) = −0,0625 · 8³ + 0,75 · 8² + 10 = −32 + 48 + 10 = 26',err:[['-0.75','b = −12 · a = −12 · (−0,0625): minus mal minus ergibt plus.']]},
+ {platz:21,text:'Zu welchem Zeitpunkt t steigt die Temperatur am stärksten? Gib t mit Einheit an.',f:'4',u:'',eh:'h',pkt:1,lsg:'Am stärksten steigt T dort, wo T′ am größten ist: an der Wendestelle.\nT″(t) = −0,375 · t + 1,5 = 0\nt = 4 h, also um 10 Uhr',err:[['10','10 Uhr stimmt, gefragt ist aber t (Stunden nach 6 Uhr): t = 4.'],['8','Bei t = 8 ist der Hochpunkt: Dort steigt die Temperatur nicht mehr.']]},
+ {platz:14,text:'Wie schnell steigt die Temperatur zu diesem Zeitpunkt? Gib das Ergebnis mit Einheit an.',f:'3',u:'',eh:'°C pro Stunde',pkt:1,lsg:'T′(t) = −0,1875 · t² + 1,5 · t\nT′(4) = −0,1875 · 4² + 1,5 · 4 = −3 + 6 = 3 °C pro Stunde\nUm 10 Uhr steigt die Temperatur um rund 3 °C pro Stunde.',err:[['18','Das ist die Temperatur T(4) = −4 + 12 + 10 = 18 °C. Gesucht ist die Änderungsrate T′(4).']]},
  {typ:'mc',text:'Darf man mit dem Modell auch die Temperatur um 20 Uhr berechnen?',opts:['Nein: T(14) = −14,5, das Modell gilt nur für 0 ≤ t ≤ 8.','Ja, weil T als Polynomfunktion für alle t definiert ist.','Ja: Um 20 Uhr hat es wieder 10 °C, weil der Graph symmetrisch zum Hochpunkt ist.','Nein, weil T′(14) = 0 ist.'],fb:['','Definiert ist T überall, aber nach 14 Uhr fällt der Graph immer steiler: T(14) = −14,5 °C ist an einem Sommertag unrealistisch.','Eine Polynomfunktion 3. Grades ist nicht symmetrisch zu ihrem Hochpunkt. T(14) = −14,5.','T′(14) = −0,1875 · 196 + 21 = −15,75, nicht 0.'],pkt:1,lsg:'20 Uhr ist t = 14.\nT(14) = −0,0625 · 14³ + 0,75 · 14² + 10 = −171,5 + 147 + 10 = −14,5 °C\nDas ist unrealistisch: Das Modell beschreibt nur den Vormittag bis 14 Uhr (0 ≤ t ≤ 8).'}],
  hint:'t zählt ab 6 Uhr. Tiefpunkt und Hochpunkt liefern je zwei Gleichungen: T(…) = … und T′(…) = 0.'},
 /* ===== M6 Aufgabenpakete (Hausübungen zu den Lernpfaden, 25.12.2026) ===== */
@@ -18355,7 +18366,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die graphische Ableitungstabelle",
-    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| f | [[+]] f′ | [[+]] f″ | [[+]] f‴ |\n| Grad 3 | Grad 2 | Grad 1 | Grad 0 |\n| [[Skizze ga-p3]] | [[Skizze ga-p2]] | [[Skizze ga-p1]] | [[Skizze ga-p0]] |\n| [[Skizze ga-n3]] | [[Skizze ga-n2]] | [[Skizze ga-n1]] | [[Skizze ga-n0]] |\n\n[[Klick]]\n\nOben ist die Zahl vor x³ positiv, unten negativ (alles gespiegelt).\n\n> **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.\n> Grad 3 → Parabel → Gerade → waagrechte Gerade (die Steigung ist konstant)."
+    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| | Zahl vor x³ positiv | Zahl vor x³ negativ | |\n| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] | [[Skizze pfeil-grad]] |\n| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] | |"
    },
    {
     "typ": "text",
@@ -19015,7 +19026,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zwei Parameter: Exponentialfunktion",
-    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktionstyp | Gleichungen | fällt weg |\n> | k · x + d | subtrahieren | d |\n> | c · aˣ | dividieren | c |",
+    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktion | Gleichungen I und II |\n> | k · x + d | subtrahieren, d fällt weg |\n> | c · aˣ | dividieren, c fällt weg |",
     "graphs": [
      {
       "x": "t in h",
@@ -19062,7 +19073,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 9 + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | symmetrisch | zur y-Achse | zum Ursprung |\n> | Graph | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | Hochzahlen | nur gerade | nur ungerade |\n> | Beispiele | a · x² + c, a · x⁴ + b · x² + c | a · x³ + c · x |",
+    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 3² + 4,5 = 0\n~ 9a + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
@@ -19145,7 +19156,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Bedingungen mit der Ableitung",
-    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nFür das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung | [[++]] eingesetzt |\n| Start am Boden | f(0) = 0 | d = 0 |\n| unten waagrecht | f′(0) = 0 | c = 0 |\n| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |\n| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |\n\n[[Klick]]\n\nMit c = 0 und d = 0 bleiben zwei Gleichungen:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a + 16 · (−6a) = 2\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
+    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nMan legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung |\n| Start am Boden | f(0) = 0 |\n| unten waagrecht | f′(0) = 0 |\n| oben 2 m hoch | f(4) = 2 |\n| oben waagrecht | f′(4) = 0 |\n\n[[Klick]]\n\nVier Gleichungen reichen für vier Parameter, also für eine Polynomfunktion 3. Grades:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n[[Klick]]\n\nAus f(0) = 0 folgt d = 0, aus f′(0) = 0 folgt c = 0. Die anderen beiden Gleichungen lauten dann:\n\n~ I: a · 4³ + b · 4² = 2\n~ II: 3a · 4² + 2b · 4 = 0\n\nAusgerechnet:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a + 16 · (−6a) = 2\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
    },
    {
     "typ": "text",
@@ -19155,13 +19166,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungssysteme mit Technologie",
-    "text": "Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.\n\n**GeoGebra** (CAS)\n1. f(x) := a*x^3+b*x^2+c*x+d\n2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n\n**TI-Nspire CAS**\n1. f(x):=a*x^3+b*x^2+c*x+d\n2. f1(x):=d(f(x),x) (f1 steht für f′)\n3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})\n\nBeide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.\n\n> **Tipps**\n> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.\n> • So viele Bedingungen eingeben, wie es Parameter gibt.\n> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).\n\n**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0).\n\n[[Klick]]\n\nDie vier Bedingungen sind\n\n~ f(−1) = 4\n~ f′(−1) = 0\n~ f(1) = 0\n~ f′(1) = 0\n\nMan erhält f(x) = x³ − 3x + 2."
+    "text": "Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.\n\n**GeoGebra** (CAS)\n1. f(x) := a*x^3+b*x^2+c*x+d\n2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n\n**TI-Nspire CAS**\n1. f(x):=a*x^3+b*x^2+c*x+d\n2. f1(x):=d(f(x),x) (f1 steht für f′)\n3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})\n\nBeide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.\n\n> **Tipps**\n> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.\n> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).\n\n**Probier es aus:** Welche Polynomfunktion 3. Grades hat den Hochpunkt H(−1 | 4) und den Tiefpunkt T(1 | 0)?\n\n[[Klick]]\n\nJeder Punkt liefert zwei Bedingungen:\n\n| Punkt | liegt auf dem Graphen | waagrechte Tangente |\n| H(−1 | 4) | f(−1) = 4 | f′(−1) = 0 |\n| T(1 | 0) | f(1) = 0 | f′(1) = 0 |\n\nMan erhält f(x) = x³ − 3x + 2."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Bedingungen und Technologie",
     "aufgaben": [
-     "m6-fa-zuord",
      "m6-fa-symm3",
      "m6-fa-tech"
     ]
@@ -19169,7 +19179,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Funktionstyp | Parameter | so findest du sie |\n| k · x, k · √x, [[c | x]] | 1 | einen Punkt einsetzen |\n| k · x + d (linear) | 2 | zwei Punkte, Gleichungen subtrahieren |\n| c · aˣ (exponentiell) | 2 | zwei Punkte, Gleichungen dividieren |\n| a · x² + c (symmetrisch) | 2 | Scheitel und ein weiterer Punkt |\n| a · x³ + b · x² + c · x + d | 4 | vier Bedingungen, auch mit f′ und f″ |\n\n| Information | Gleichung |\n| Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |\n| schneidet die y-Achse bei 3 | f(0) = 3 |\n| Nullstelle bei 4 | f(4) = 0 |\n| Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |\n| Steigung 3 an der Stelle 1 | f′(1) = 3 |\n| Wendestelle bei 2 | f″(2) = 0 |\n\n**Typische Fehler:**\n• Beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen\n• x und y vertauschen (f(5) = 2 statt f(2) = 5)\n• Weniger Gleichungen als Parameter\n• Bei Exponentialfunktionen subtrahieren statt dividieren\n• Am Rechner „ax“ ohne Mal-Zeichen"
+    "text": "| Funktion | so findest du die Parameter |\n| k · x, k · √x, [[c | x]] | einen Punkt einsetzen |\n| k · x + d (linear) | zwei Punkte, Gleichungen subtrahieren |\n| c · aˣ (exponentiell) | zwei Punkte, Gleichungen dividieren |\n| a · x² + c (symmetrisch) | Scheitel und ein weiterer Punkt |\n| a · x³ + b · x² + c · x + d | vier Bedingungen, auch mit f′ und f″ |\n\n| Information | Gleichung |\n| Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |\n| schneidet die y-Achse bei 3 | f(0) = 3 |\n| Nullstelle bei 4 | f(4) = 0 |\n| Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |\n| Steigung 3 an der Stelle 5 | f′(5) = 3 |\n| Wendestelle bei 2 | f″(2) = 0 |\n\n**Typische Fehler:**\n• Beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen\n• x und y vertauschen (f(5) = 2 statt f(2) = 5)\n• Weniger Gleichungen als Parameter\n• Bei Exponentialfunktionen subtrahieren statt dividieren\n• Am Rechner „ax“ ohne Mal-Zeichen"
    },
    {
     "typ": "aufgaben",
@@ -27366,7 +27376,7 @@ ANIM.bedingungen={unter:'Schalte die Bedingungen ein. Gezeigt werden einige Funk
     const fx=q=>x=>{const u=x/S;return q.reduce((s,v)=>s*u+v,0)},dx=q=>x=>{const u=x/S;let s=0;q.forEach((v,j)=>{const k=n-j;if(k>0)s+=k*v*Math.pow(u,k-1)/S});return s};
     const zeig=eins?[qs[0]]:qs;
     if(eins&&F.fuell){const a=F.fuell[0],b=F.fuell[1],f=fx(qs[0]);let pth=`M${f1(o.X(a))} ${f1(o.Y(0))}`;for(let j=0;j<=80;j++){const x=a+(b-a)*j/80;pth+=` L${f1(o.X(x))} ${f1(o.Y(f(x)))}`}pth+=` L${f1(o.X(b))} ${f1(o.Y(0))} Z`;s+=`<path d="${pth}" fill="#d7a86e" opacity=".55" clip-path="url(#${id})"/>`}
-    const cols=['#1f4e9e','#8e44ad','#16a085','#d35400','#7f8c8d','#c0392b'];
+    const cols=['#1f4e9e','#8e44ad','#16a085','#d35400','#7f8c8d','#5d4037'];
     zeig.forEach((q,i)=>{s+=abKurve(fx(q),o.X,o.Y,F.x[0],F.x[1],id,eins?'#1f4e9e':cols[i%cols.length],eins?4:2.4,null,eins?null:0.85)});
     /* Bedingungen einzeichnen: Punkte, waagrechte oder schräge Tangentenstücke */
     ak.forEach(b=>{if(b.t===0)s+=abPkt(o.X(b.x),o.Y(b.y),'#222',6.5);
@@ -33685,7 +33695,7 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
 function richInline(t){const SK=[];t=String(t??'').replace(/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,(m,n)=>{SK.push(n.toLowerCase());return'\u0003'+(SK.length-1)+'\u0003'});/* patch174 */
   const h=rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())).replace(/\[\[leer ([^\[\]|]+)\]\]/g,'<span class="lzp" aria-hidden="true">$1</span>'));return SK.length?h.replace(/\u0003(\d+)\u0003/g,(m,i)=>skzHTML(SK[+i])):h}
 /* patch174 (Johannes 27.12., 21:06/21:11): kleine Skizze in einer Tabellenzeile von „Das Wichtigste“ */
-function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"${b.mw?` style="max-width:${b.mw}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
+function skzHTML(n){if(n==='pfeil-grad')return'<span class="tpf"><i></i><span>Grad wird um 1 kleiner</span></span>';const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"${b.mw?` style="max-width:${b.mw}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
@@ -35120,14 +35130,14 @@ function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
-  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
       const mk=c=>(c.match(/^\[\[(\+\+?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[\+\+?\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
       const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${umbrZ(richInline(ohne(c)))}</span>`:umbrZ(richInline(ohne(c)))};
-      const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+      const gl=/^\s*\|\s*\[\[=\]\]/.test(ls[0]);if(gl)ls=[ls[0].replace('[[=]]',''),...ls.slice(1)];const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||(j===0&&!gl)?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
-  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
@@ -36120,6 +36130,7 @@ const SK_KURZ = {
   ],
   'v-m6-funktionen-aufsuchen': [
     '¶Stelle mit dem Regler k so ein, dass der Graph',
+    '¶Jeder Punkt liefert zwei Bedingungen:',
     ['Man muss aber nicht probieren: Man kann die Gleichung lösen.', 'Man muss nicht probieren: Man kann die Gleichung lösen.']
   ],
   'v-m6-kombinatorik': [
@@ -36302,7 +36313,7 @@ const SK_FOTO = {
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
   parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
-  bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
+  bedingungen: { neben: true, vor: 3, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
@@ -36629,7 +36640,7 @@ function skSeiten(b, f) {
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
   /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
-  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg:is([aria-label^="Funktion vom Grad 3"],[aria-label^="Graph steigt immer schneller"]))', L = [];
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg[aria-label^="Graph steigt immer schneller"])', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });
