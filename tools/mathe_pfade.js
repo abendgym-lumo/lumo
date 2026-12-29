@@ -2987,8 +2987,9 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Kräfte, Kombinieren, Vielecke",
+    "titel": "Übung 2: Wege im Muster, Kräfte, Kombinieren",
     "aufgaben": [
+     "m4-rp-wege",
      "m4-rp-kraefte",
      "m4-rp-kombi",
      "m4-rp-sechseck"

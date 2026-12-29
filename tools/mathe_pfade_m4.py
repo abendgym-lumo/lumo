@@ -504,7 +504,7 @@ Ein anderer Weg führt zum selben Ergebnis. Von A über F, E, D und C nach G und
 > **Vektoren im Parkettmuster**
 > Man geht entlang der Seiten und zählt, wie oft man [[→u]], [[→v]] und [[→w]] geht. Eine Seite gegen ihre Richtung zählt mit Minus. Jeder Weg zwischen denselben zwei Punkten ergibt denselben Vektor.""")
 
-A('Übung 2: Kräfte, Kombinieren, Vielecke', ['m4-rp-kraefte', 'm4-rp-kombi', 'm4-rp-sechseck'])
+A('Übung 2: Wege im Muster, Kräfte, Kombinieren', ['m4-rp-wege', 'm4-rp-kraefte', 'm4-rp-kombi', 'm4-rp-sechseck'])
 
 T('Der Mittelpunkt einer Strecke', """Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**
 
