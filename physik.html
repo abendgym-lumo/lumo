@@ -819,7 +819,7 @@ function graphSVG(g,vals,opt){
   (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y);if(m.punkt!==false){o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;OBS.push([px,py,3])}});
   (g.marken||[]).forEach(m=>{if(!m.t)return;const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o',D={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']};
     const ks=[pos,...Object.keys(D).filter(k=>k!==pos)],c=[];[1,1.7,2.6].forEach(f=>ks.forEach(k=>{const d=D[k]||D.o;c.push([px+d[0]*f,py+(d[1]>0?d[1]+(f-1)*14:d[1]*f),d[2]])}));
-    LBL.push({t:m.t,s:14,col:'#222',c})});
+    LBL.push({t:m.t,s:14,col:m.farbe||'#222',c})});
   /* Beschriftungen setzen: Kandidat mit den wenigsten Kurvenpunkten im Textfeld, ohne Überlappung mit anderen Texten */
   {const PL=[[4,2,8+7.8*String(g.y||'').length,20],[W-R-7.8*String(g.x||'').length,Hh-22,W-R,Hh-4],g.yrev?[L-30,T-24,W-R+20,T-6]:[L-30,Hh-B+5,W-R+20,Hh-B+23],[0,T-8,L-3,Hh-B+8]];
    const bb=(c,t,s)=>{const w=0.6*s*String(t).length;const a=c[2]==='end'?c[0]-w:c[2]==='middle'?c[0]-w/2:c[0];return[a,c[1]-0.78*s,a+w,c[1]+0.22*s]};
@@ -12351,7 +12351,7 @@ const BILDER={
    return s}},
  sonnenblume:{neben:true,alt:'Eine junge Sonnenblume, jede Woche gemessen: nach 1 Woche 8 cm, nach 2 Wochen 28 cm, nach 3 Wochen 54 cm, nach 4 Wochen 80 cm, nach 5 Wochen 100 cm. Dazwischen steht, wie viel sie in jeder Woche gewachsen ist: 20 cm, 26 cm, 26 cm und 20 cm.',
   unter:'Höhen nach dem Modell h(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen). Grün: so viel ist die Sonnenblume in dieser Woche gewachsen.',
-  svg(){const G=300,k=2,X=[150,230,310,390,470],Hc=[8,28,54,80,100];let s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
+  svg(){const G=300,k=2,X=[150,230,310,390,470],Hc=[8,28,54,80,100];let zu='',s=svgT(16,26,'Eine junge Sonnenblume wächst',{s:18,b:1});
    s+=`<rect x="20" y="${G}" width="530" height="34" fill="#8d6e63" opacity=".35"/><line x1="20" y1="${G}" x2="550" y2="${G}" stroke="#6d4c41" stroke-width="3"/>`;
    /* Maßstab links */
    s+=`<line x1="62" y1="${G}" x2="62" y2="${G-120*k}" stroke="#444" stroke-width="2"/>`;for(let c=0;c<=120;c+=20){const y=G-c*k;s+=`<line x1="56" y1="${y}" x2="68" y2="${y}" stroke="#444" stroke-width="2"/>`+svgT(50,y+5,c,{s:13,a:'end'})}s+=svgT(36,G-120*k-12,'cm',{s:13});
@@ -12362,10 +12362,10 @@ const BILDER={
     s+=blatt(x,top+3,Math.max(8,w*0.55),-60)+blatt(x,top+3,Math.max(8,w*0.55),240);
     if(i>=3)s+=`<circle cx="${x}" cy="${top-4}" r="${4+i}" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>`;
     s+=svgT(x,top-(i>=3?16+i:12),Hc[i]+' cm',{s:14,b:1,a:'middle',bg:'#fff'});
-    s+=svgT(x,G+22,(i+1)+(i?' Wochen':' Woche'),{s:13,a:'middle',c:'#fff',b:1});
+    s+=svgT(x,G+22,(i+1)+(i?' Wochen':' Woche'),{s:13,a:'middle',c:'#4e342e',b:1});
     if(i){const y0=G-Hc[i-1]*k,xr=x+12;s+=`<line x1="${X[i-1]}" y1="${y0}" x2="${xr+4}" y2="${y0}" stroke="#888" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M${xr-4} ${y0} H${xr+4} M${xr} ${y0} V${top} M${xr-4} ${top} H${xr+4}" stroke="#1e8449" stroke-width="2.5" fill="none"/>`;
-     s+=svgT(xr+6,(y0+top)/2+5,'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
-   return s}},
+     zu+=svgT(xr+6,(y0+top)/2+5,'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
+   return s+zu}},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Mal 100 ergibt die Steigung in Prozent.',
   svg(){const X=x=>70+x*4.4,Y=h=>292-h*15;let s=svgT(16,26,'Wie steil ist die Straße?',{s:18,b:1});
@@ -14195,6 +14195,7 @@ async function skBilder(b) {
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  if (t.erg) return t.erg; /* eigener Text für die Ergebnisliste, z. B. ≈ 13,3 h statt 40/3 */
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */

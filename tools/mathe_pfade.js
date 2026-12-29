@@ -5319,7 +5319,7 @@
    {
     "typ": "text",
     "titel": "Wie schnell wächst sie genau jetzt?",
-    "text": "Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 2 Wochen?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(2) = 18 · 2 − 3 · 2²\n~ = 36 − 12 = 24 cm pro Woche\n\n**Was bedeutet h′(2) = 24 im Zusammenhang?**\n\n[[Klick]]\n\nZwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.\n\n**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.\n\n> **f′(a) im Zusammenhang deuten**\n> • f′(a) ist die momentane Änderungsrate von f an der Stelle a.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(a) > 0: f nimmt an der Stelle a zu. f′(a) < 0: f nimmt ab.",
+    "text": "Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\n\n~ h(t) = 9t² − t³\n\nDabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.\n\n[[Grafik 1]]\n\n**Wie schnell wächst die Sonnenblume nach genau 2 Wochen?**\n\n[[Klick]]\n\n~ h′(t) = 18t − 3t²\n~ h′(2) = 18 · 2 − 3 · 2²\n~ = 36 − 12 = 24 cm pro Woche\n\n**Was bedeutet h′(2) = 24 im Zusammenhang?**\n\n[[Klick]]\n\nZwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.\n\n**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.\n\n> **f′(a) im Zusammenhang deuten**\n> • f′(a) ist die momentane Änderungsrate von f an der Stelle a.\n> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.\n> • f′(a) > 0: f nimmt an der Stelle a zu. f′(a) < 0: f nimmt ab.",
     "graphs": [
      {
       "x": "t in Wochen",
@@ -5364,7 +5364,7 @@
    {
     "typ": "text",
     "titel": "Was bedeutet f′ in anderen Zusammenhängen?",
-    "text": "Die Ableitung ist immer eine momentane Änderungsrate. Was das genau heißt, hängt vom Zusammenhang ab:\n\n| Funktion | [[+]] f′ bedeutet | [[++]] Einheit von f′ |\n| Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |\n| Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |\n| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |\n| Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |\n| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |\n\n[[Klick]]\n\n[[Bild strasse]]\n\n**V(t) ist die Wassermenge in einem Becken in Litern, t in Minuten. Was bedeutet V′(10) = −8?**\n\n[[Klick]]\n\nNach 10 Minuten nimmt die Wassermenge momentan um 8 Liter pro Minute ab.\n\n**K(x) sind die Kosten in € für x Stück. Was bedeutet K′(100) = 7?**\n\n[[Klick]]\n\nBei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück kostet also ungefähr 7 € zusätzlich.\n\n**h(x) ist die Höhe einer Straße in m. Was bedeutet h′(60) = 0,12?**\n\n[[Klick]]\n\nAn der Stelle x = 60 m hat die Straße eine Steigung von 12 %."
+    "text": "Die Ableitung ist immer eine momentane Änderungsrate. Was das genau heißt, hängt vom Zusammenhang ab:\n\n| Funktion | [[+]] f′ bedeutet | [[++]] Einheit von f′ |\n| Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |\n| Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |\n| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |\n| Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |\n| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |\n\n[[Klick]]\n\n[[Bild strasse]]\n\n**V(t) ist die Wassermenge in einem Becken in Litern, t in Minuten. Was bedeutet V′(10) = −8?**\n\n[[Klick]]\n\nNach 10 Minuten nimmt die Wassermenge momentan um 8 Liter pro Minute ab.\n\n**K(x) sind die Kosten in € für x Stück. Was bedeutet K′(100) = 7?**\n\n[[Klick]]\n\nBei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück kostet also ungefähr 7 € zusätzlich.\n\n**h(x) ist die Höhe einer Straße in m. Was bedeutet h′(60) = 0,12?**\n\n[[Klick]]\n\nAn der Stelle x = 60 m hat die Straße eine Steigung von 12 %."
    },
    {
     "typ": "aufgaben",
@@ -5392,7 +5392,7 @@
    {
     "typ": "text",
     "titel": "Die Tangente: gleichmäßig weiter",
-    "text": "Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.\n\n**Wie hoch wäre sie nach 3 Wochen, wenn sie ab t = 2 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 54 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(2) = 24, und der Punkt P liegt auf der Geraden:\n\n~ 28 = 24 · 2 + d | − 48\n~ d = −20\n\nDie Tangente hat also die Gleichung y = 24t − 20.",
+    "text": "Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.\n\n**Wie hoch wäre sie nach 3 Wochen, wenn sie ab t = 2 gleichmäßig weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 9 · 3² − 3³ = 54 cm, denn in Wirklichkeit wird sie schneller.\n\n**Welche Gleichung hat diese Tangente?**\n\n[[Klick]]\n\nEine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(2) = 24, und der Punkt P liegt auf der Geraden:\n\n~ 28 = 24 · 2 + d | − 48\n~ d = −20\n\nDie Tangente hat also die Gleichung y = 24t − 20.",
     "graphs": [
      {
       "x": "t in Wochen",
@@ -5429,11 +5429,12 @@
         "pos": "ur"
        },
        {
-        "x": 4.2,
-        "y": 66,
+        "x": 3.75,
+        "y": 62,
         "t": "Tangente y",
         "pos": "r",
-        "punkt": false
+        "punkt": false,
+        "farbe": "#7d3c98"
        }
       ],
       "neben": true,

@@ -179,6 +179,7 @@ async function skBilder(b) {
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  if (t.erg) return t.erg; /* eigener Text für die Ergebnisliste, z. B. ≈ 13,3 h statt 40/3 */
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */

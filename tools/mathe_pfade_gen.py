@@ -585,7 +585,7 @@ Dabei ist h in cm und t in Wochen nach dem Keimen, 0 ≤ t ≤ 5.
 
 Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche.
 
-**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.
+**Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.
 
 > **f′(a) im Zusammenhang deuten**
 > • f′(a) ist die momentane Änderungsrate von f an der Stelle a.
@@ -619,9 +619,9 @@ T('Was bedeutet f′ in anderen Zusammenhängen?',"""Die Ableitung ist immer ein
 | Funktion | [[+]] f′ bedeutet | [[++]] Einheit von f′ |
 | Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |
 | Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |
-| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |
+| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |
 | Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |
-| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |
+| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |
 
 [[Klick]]
 
@@ -679,7 +679,7 @@ A('Übung 2: Stellen mit vorgegebener Steigung',['m6-aa-steigung-minus2','m6-aa-
 
 g_tan24={'x':'t in Wochen','y':'h in cm','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':120,'ystep':20,
   'kurven':[{'name':'h','f':'9*x^2-x^3'},{'f':'24*x-20','von':0.83,'farbe':'#7d3c98','strich':''}],
-  'marken':[{'x':2,'y':28,'t':'P(2 | 28)','pos':'ol'},{'x':3,'y':52,'t':'(3 | 52)','pos':'ur'},{'x':4.2,'y':66,'t':'Tangente y','pos':'r','punkt':False}],
+  'marken':[{'x':2,'y':28,'t':'P(2 | 28)','pos':'ol'},{'x':3,'y':52,'t':'(3 | 52)','pos':'ur'},{'x':3.75,'y':62,'t':'Tangente y','pos':'r','punkt':False,'farbe':'#7d3c98'}],
   'neben':True,'unter':'Blau: h(t) = 9t² − t³. Lila: die Tangente in P(2 | 28). So ginge es mit gleichbleibend 24 cm pro Woche weiter.'}
 T('Die Tangente: gleichmäßig weiter',"""Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.
 
@@ -689,7 +689,7 @@ T('Die Tangente: gleichmäßig weiter',"""Nach 2 Wochen ist die Sonnenblume 28 c
 
 [[Grafik 1]]
 
-Dann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 54 cm, denn in Wirklichkeit wird sie schneller.
+Dann kämen in der 3. Woche 24 cm dazu, sie wäre 52 cm hoch. Ihr Graph verliefe ab P(2 | 28) entlang der **Tangente**. Laut Modell sind es h(3) = 9 · 3² − 3³ = 54 cm, denn in Wirklichkeit wird sie schneller.
 
 **Welche Gleichung hat diese Tangente?**
 
