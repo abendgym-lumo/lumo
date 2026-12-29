@@ -1709,5 +1709,100 @@
    "m7-pk-nv-reaktion",
    "m7-pk-nv-param"
   ]
+ },
+ {
+  "id": "pk-u1-daten",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Übung: Daten sammeln und darstellen",
+  "beschr": "Passt zum Lernpfad „Daten sammeln und darstellen“. Die ersten drei Aufgaben sind Basis, dann kommen vier zum Trainieren und zwei zum Knobeln. Hausübung für etwa eine Woche, ohne Taschenrechner.",
+  "aufgaben": [
+   "u1-pk-da-wuerfel",
+   "u1-pk-da-zuord",
+   "u1-pk-da-tore",
+   "u1-pk-da-jause",
+   "u1-pk-da-schnee",
+   "u1-pk-da-hoehe",
+   "u1-pk-da-saft",
+   "u1-pk-da-getraenke",
+   "u1-pk-da-geschwister"
+  ]
+ },
+ {
+  "id": "pk-u1-zahlen",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Übung: Große Zahlen und Stellenwerte",
+  "beschr": "Passt zum Lernpfad „Große Zahlen und Stellenwerte“. Die ersten drei Aufgaben sind Basis, dann kommen vier zum Trainieren und zwei zum Knobeln. Hausübung für etwa eine Woche, ohne Taschenrechner.",
+  "aufgaben": [
+   "u1-pk-gz-lesen",
+   "u1-pk-gz-nachbar",
+   "u1-pk-gz-rom",
+   "u1-pk-gz-strahl",
+   "u1-pk-gz-stadion",
+   "u1-pk-gz-milliarde",
+   "u1-pk-gz-zweimal",
+   "u1-pk-gz-schloss",
+   "u1-pk-gz-zwei"
+  ]
+ },
+ {
+  "id": "pk-u1-plusminus",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Übung: Addieren und Subtrahieren",
+  "beschr": "Passt zum Lernpfad „Addieren und Subtrahieren“. Die ersten drei Aufgaben sind Basis, dann kommen vier zum Trainieren und zwei zum Knobeln. Hausübung für etwa eine Woche, ohne Taschenrechner.",
+  "aufgaben": [
+   "u1-pk-pm-kopf",
+   "u1-pk-pm-probe",
+   "u1-pk-pm-ueberschlag",
+   "u1-pk-pm-schriftlich",
+   "u1-pk-pm-geschickt",
+   "u1-pk-pm-gleich",
+   "u1-pk-pm-rad",
+   "u1-pk-pm-quadrat",
+   "u1-pk-pm-ziffern"
+  ]
+ },
+ {
+  "id": "pk-u1-maldurch",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Übung: Multiplizieren und Dividieren",
+  "beschr": "Passt zum Lernpfad „Multiplizieren und Dividieren“. Die ersten drei Aufgaben sind Basis, dann kommen vier zum Trainieren und zwei zum Knobeln. Hausübung für etwa eine Woche, ohne Taschenrechner.",
+  "aufgaben": [
+   "u1-pk-md-reihen",
+   "u1-pk-md-nullen",
+   "u1-pk-md-woerter",
+   "u1-pk-md-schriftlich",
+   "u1-pk-md-stellen",
+   "u1-pk-md-gleich",
+   "u1-pk-md-eier",
+   "u1-pk-md-reste",
+   "u1-pk-md-rechtecke"
+  ]
+ },
+ {
+  "id": "pk-u1-vorrang",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Übung: Vorrang, Klammern und Rechengesetze",
+  "beschr": "Passt zum Lernpfad „Vorrang, Klammern und Rechengesetze“. Die ersten drei Aufgaben sind Basis, dann kommen vier zum Trainieren und zwei zum Knobeln. Hausübung für etwa eine Woche, ohne Taschenrechner.",
+  "aufgaben": [
+   "u1-pk-vr-serie",
+   "u1-pk-vr-worte",
+   "u1-pk-vr-gesetze",
+   "u1-pk-vr-lang",
+   "u1-pk-vr-ida",
+   "u1-pk-vr-verteilen",
+   "u1-pk-vr-kuchen",
+   "u1-pk-vr-kaestchen",
+   "u1-pk-vr-gross"
+  ]
  }
 ]

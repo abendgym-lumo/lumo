@@ -151,3 +151,4 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
 #skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
 #skBlatt .sk-fest{white-space:nowrap}
+#skBlatt .sk-aufd{display:block;min-width:55mm;height:9mm}

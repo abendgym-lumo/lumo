@@ -57,6 +57,9 @@ bank = bank[:bank.rindex("\n];")] + ",\n" + _m7.rstrip(",") + "\n];"
 # Matura-Wiederholung M8 (eigene Datei) ans Ende der Bank
 _m8 = pathlib.Path("tools/mathe_m8.js").read_text(encoding="utf-8").strip()
 bank = bank[:bank.rindex("\n];")] + ",\n" + _m8.rstrip(",") + "\n];"
+# Unterstufe (eigene Datei je Klasse) ganz ans Ende
+_u1 = pathlib.Path("tools/mathe_u1.js").read_text(encoding="utf-8").strip()
+bank = bank[:bank.rindex("\n];")] + ",\n" + _u1.rstrip(",") + "\n];"
 out = out[:a] + bank + out[b:]
 
 # Eigener Speicherbereich, damit sich Physik- und Mathe-Daten nicht mischen

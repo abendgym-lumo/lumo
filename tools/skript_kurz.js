@@ -5,6 +5,8 @@
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-u1-daten': ['¶**Zuerst ausprobieren:**', '¶**Dann Detektiv spielen:**'],
+  'v-u1-zahlen': ['¶Dann löst du die **Aufträge**', '¶Hier hat der Strahl fast keine Striche.', '¶**Zu zweit:** Eine Person sagt, wo der Zeiger'],
   'v-m2-zehner': ['¶**Überblick:**', '¶[[Bild eh-kette]]'],
   'v-m2-potenzen': [
     ['** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.', '** Kürze wieder und schau, was übrig bleibt.']
@@ -295,5 +297,20 @@ const SK_FOTO = {
   magnetfeld: { ms: 4000 },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
-  ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }
+  ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' },
+  /* Unterstufe, 1. Klasse (tx = Text ohne Bild: die Aufgabe des Spiels für Papier) */
+  usumfrage: { nurHinweis: true /* Strichliste und Diagramme stehen schon in den Schritten davor */ },
+  usstellen: { neben: true, t: 'Stellenwerttafel mit der Zahl 304: 3 Hunderter, 0 Zehner, 4 Einer.' },
+  ustreffer: { nurHinweis: true },
+  usrunden: { neben: true, t: 'Der Berg steht zwischen 3 400 und 3 500. Die Kugel liegt bei 3 467.' },
+  ussprung: { neben: true, k: ['+ 10', '+ 10', '+ 10', '+ 10', '− 1', '− 1'], t: 'Sechs Sprünge von 47 bis 85: viermal 10 nach rechts, zweimal 1 nach links.' },
+  usplus: { neben: true, k: ['▶ Nächster', '▶ Nächster', '▶ Nächster'], auch: { k: ['Zu Minus', '▶ Nächster', '▶ Nächster', '▶ Nächster'] }, t: 'Oben addieren, unten subtrahieren: von rechts nach links, Spalte für Spalte. Die kleine 1 ist der Übertrag.' },
+  usmal: { neben: true, k: Array(9).fill('▶ Nächster'), t: 'Zuerst mal 2 Zehner, dann mal 6 Einer, dann zusammenzählen. Die graue Null zeigt, dass die erste Zeile Zehner sind.' },
+  usdurch: { neben: true, k: Array(6).fill('▶ Nächster'), auch: { k: ['Andere', 'Andere', ...Array(6).fill('▶ Nächster')] }, t: 'Oben geht die Rechnung ohne Rest auf. Unten passt die 6 nicht in die 5: Im Ergebnis steht eine 0.' },
+  usziel: { tx: 'Beispiel: Deine Ziffern sind 2, 3, 5, 6, 8 und 9.' },
+  uspunkte: { neben: true, sl: [7, 8, 5], t: '7 Reihen mit je 8 Punkten, geteilt nach 5 Punkten.' },
+  usjagd: { tx: 'Beginne mit 12 Punkten. Nimm danach 16, 24 und 17 Punkte.' },
+  usteilen: { neben: true, k: ['▶ Verteilen'], t: '20 Kekse sind an 4 Kinder verteilt.' },
+  usklammer: { tx: 'Die Rechnung heißt 8 − 2 · 3 + 1. Die Ziele sind 19, 0, 24 und 1.' },
+  uszielzahl: { tx: 'Beispiel: Mach aus 2, 3, 4 und 6 die Zahl 30.' }
 };

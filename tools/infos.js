@@ -21,7 +21,11 @@ var INF_T = [
         tab: [['ein Viertel', '?0,25'], ['3² (drei hoch zwei)', '?9'], ['√16 (Wurzel aus 16)', '?4']], fb: ['Tipp 1/4 oder 0,25.', 'Tipp 3^2. Das Zeichen ^ heißt „hoch“.', 'Tipp sqrt(16) oder gleich das Ergebnis.'],
         hint: 'Bruch: 1/4, Hochzahl: 3^2, Wurzel: sqrt(16)', lsg: '1/4 = 0,25 und 3^2 = 9 und sqrt(16) = 4. Lumo nimmt die Rechnung und das Ergebnis.' }
     : { id: 'lz-e-form', th: '', ti: 'Ein Ergebnis mit Einheit eintippen', text: 'Ein Fahrrad fährt {s} m in 4 s. Wie schnell ist es? Tipp Zahl und Einheit ein. Hilfe findest du unter „Wie tippe ich das ein?“.', vars: { s: { w: [20, 24, 40] } }, f: 's/4', u: 'm/s', std: 'm/s',
-        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' }
+        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' },
+  /* Unterstufe (29.12.2026): nur Zahlen, keine Brüche, Hochzahlen und Wurzeln */
+  { id: 'lz-e-form1', typ: 'tabelle', sek: 1, th: '', ti: 'Zahlen eintippen', text: 'Schreib diese Zahlen mit Ziffern.',
+    tab: [['zwölf', '?12'], ['zweihundert', '?200'], ['tausend', '?1\u00a0000']], gen: 0, fb: ['Tipp 12.', 'Tipp 200.', 'Tipp 1000 oder 1 000. Beides ist richtig.'],
+    hint: 'Klick in ein Feld und tipp die Zahl ein.', lsg: '12, 200 und 1\u00a0000. Große Zahlen darfst du mit oder ohne Abstand schreiben.' }
 ];
 
 function infPfad(kl) {
@@ -35,7 +39,7 @@ function infPfad(kl) {
 | „Weiter“ | Du kommst zum nächsten Schritt. |
 
 **Jetzt du:** Klick unten zuerst auf „Verstanden“ und dann auf „Weiter“.`),
-    A('Antworten und prüfen', ['lz-e-falsch', 'lz-e-form']),
+    A('Antworten und prüfen', ['lz-e-falsch', kSek(klasseById(kl)) === 1 ? 'lz-e-form1' : 'lz-e-form']),
     T('Hilfe holen und abgeben', `**Fehler gehören dazu.** Wenn du nicht weiterkommst:
 
 | Knopf | Das bekommst du |
@@ -106,10 +110,12 @@ function infStudent() {
   ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
+var INF_TIPP_U = [['3 · 4', '3*4'], ['12 : 4', '12:4'], ['die ganze Zeile', '3*4+2=14']];
 function infTipp(locked, t) {
   if (locked || st.role !== 'schueler' || st.praes) return '';
+  const sek1 = tSek(t) === 1; if (sek1 && !t.rech && t.m === 1) return ''; /* 1. Klasse: Es werden nur Zahlen eingetippt */
   const vek = infVek(t);
-  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
+  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : sek1 && t.m === 1 ? INF_TIPP_U : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
 }
 /* Feld für einen Term: aus * wird sofort ·, dann steht es da wie im Heft. Geprüft wird beides gleich. */
 function infMal(e) {

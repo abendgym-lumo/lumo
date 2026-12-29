@@ -11681,5 +11681,439 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-u1-daten",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Daten sammeln und darstellen",
+  "beschr": "Eine Umfrage auswerten: Urliste, Strichliste und absolute Häufigkeit, dann Säulendiagramm, Balkendiagramm und Piktogramm. Mit Umfrage-Baukasten und Rätsel „Diagramm-Detektiv“. Etwa 100 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die 1B plant ihre Station beim Sportfest. Jedes Kind schreibt **eine** Sportart auf einen Zettel. Das steht auf den Zetteln:\n\nFußball, Tanzen, Schwimmen, Fußball, Klettern, Radfahren, Fußball, Schwimmen, Klettern, Fußball, Schwimmen, Tanzen, Fußball, Klettern, Fußball, Schwimmen, Schwimmen, Klettern, Fußball, Radfahren, Klettern, Schwimmen, Tanzen, Fußball\n\n**Welche Sportart ist am beliebtesten? Schätz, ohne zu zählen.**\n\n[[Klick]]\n\nSo eine ungeordnete Sammlung heißt **Urliste**. Da sieht man nichts auf einen Blick. In diesem Lernpfad bringst du Ordnung hinein und machst ein Bild daraus."
+   },
+   {
+    "typ": "text",
+    "titel": "Strichliste und Häufigkeit",
+    "text": "Geh die Urliste der Reihe nach durch. Für jeden Zettel machst du **einen Strich**. Der fünfte Strich geht quer. So entstehen Fünferpäckchen, und du zählst schneller.\n\n[[Klick]]\n\n[[Bild us-strich]]\n\nFußball kommt 8-mal vor. Man sagt: Die **absolute Häufigkeit** von Fußball ist 8.\n\n[[Klick]]\n\n**Summencheck:** Zähl alle Häufigkeiten zusammen.\n\n~ 8 + 6 + 5 + 3 + 2 = 24\n\nIn der 1B sind 24 Kinder. Kein Zettel ist verloren gegangen.\n\n[[Klick]]\n\n> **Die absolute Häufigkeit** sagt, wie oft eine Antwort vorkommt.\n> Die Summe aller Häufigkeiten ist die Anzahl aller Antworten."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Bild sagt mehr",
+    "text": "Aus den Häufigkeiten kannst du ein Diagramm zeichnen. Dafür gibt es mehrere Möglichkeiten.\n\n[[Spalten]]\n\n**Säulendiagramm:** Die Säulen stehen.\n\n[[Bild us-saeulen]]\n\n[[Spalte]]\n\n**Balkendiagramm:** Die Balken liegen.\n\n[[Bild us-balken]]\n\n[[/Spalten]]\n\n**Lies ab:** Wie viele Stimmen hat Klettern? Um wie viele Stimmen ist Schwimmen beliebter als Tanzen?\n\n[[Klick]]\n\nKlettern hat 5 Stimmen: Die Säule endet zwischen 4 und 6. Schwimmen hat um 6 − 3 = 3 Stimmen mehr als Tanzen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Piktogramm",
+    "text": "Ein **Piktogramm** ist ein Diagramm aus kleinen Bildern.\n\n[[Bild us-pikto]]\n\nEin ganzer Kreis steht für 2 Stimmen. **Wofür steht ein halber Kreis?**\n\n[[Klick]]\n\nEin halber Kreis steht für 1 Stimme. Klettern hat 2 ganze Kreise und einen halben:\n\n~ 2 · 2 + 1 = 5\n\n[[Klick]]\n\n> **So wird ein Diagramm gut:**\n> Es hat eine Überschrift, und man sieht, was gezählt wurde.\n> Die Achse beginnt bei 0 und geht in gleich großen Schritten weiter.\n> Alle Säulen sind gleich breit. Bei einem Piktogramm steht dabei, was ein Bild bedeutet."
+   },
+   {
+    "typ": "text",
+    "titel": "Probier es aus",
+    "text": "[[Animation usumfrage]]\n\n**Zuerst ausprobieren:** Bau das Ergebnis der 1B nach: 8, 6, 5, 3 und 2 Stimmen. Was ändert sich, wenn du zwischen Säulen und Balken wechselst?\n\n**Dann Detektiv spielen:** Starte das Rätsel. Du kennst nur die Hinweise. Wie viele Stimmen hat jede Sportart?\n\n[[Klick]]\n\n**Eure eigene Umfrage:** Überlegt euch eine Frage mit höchstens fünf Antworten, zum Beispiel: Welches Obst magst du am liebsten? Jedes Kind hat genau eine Stimme. Macht im Heft eine Strichliste und zeichnet ein Säulendiagramm. Nehmt für jedes Kind ein Kästchen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "u1-da-1-strich",
+     "u1-da-1-begriffe",
+     "u1-da-1-tiere",
+     "u1-da-1-eis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Finde den Fehler",
+    "text": "Emil hat 22 Kinder nach ihrem Haustier gefragt: Hund 6, Katze 9, Hamster 4, Fische 3. So sieht sein Diagramm aus:\n\n[[Bild us-fehler]]\n\n**Was hat Emil falsch gemacht? Such mindestens zwei Fehler.**\n\n[[Klick]]\n\n| Schau auf … | [[?]] Fehler |\n| die Achse | Die Schritte sind verschieden: 0, 2, 4, 5, 10. So kann man die Höhen nicht vergleichen. |\n| die Breite der Säulen | Eine Säule ist breiter. Hamster sieht wichtiger aus, als er ist. |\n| die Überschrift | Sie fehlt. Niemand weiß, was gezählt wurde. |\n\n[[Klick]]\n\n**Im Heft:** Zeichne das Diagramm richtig. Welche Schritte nimmst du für die Achse?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "u1-da-2-schulweg",
+     "u1-da-2-regen",
+     "u1-da-2-achse",
+     "u1-da-2-obst"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Wort | Bedeutung |\n| Urliste | alle Antworten, noch ungeordnet |\n| Strichliste | ein Strich pro Antwort, in Fünferpäckchen |\n| absolute Häufigkeit | wie oft eine Antwort vorkommt |\n| Säulendiagramm | Säulen stehen |\n| Balkendiagramm | Balken liegen |\n| Piktogramm | kleine Bilder, jedes steht für eine bestimmte Anzahl |\n\n**Typische Fehler:** auf den Summencheck vergessen; die Achse nicht in gleichen Schritten beschriften; beim Piktogramm nur die Bilder zählen und nicht schauen, wofür ein Bild steht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "u1-da-st-liste",
+     "u1-da-st-buecher",
+     "u1-da-st-luecke",
+     "u1-da-st-faecher",
+     "u1-da-st-ausflug"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-u1-zahlen",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Große Zahlen und Stellenwerte",
+  "beschr": "Zahlen bis zur Milliarde lesen und schreiben, Stellenwerttafel, Zahlenstrahl, vergleichen, runden und römische Zahlen. Mit Plättchen-Tafel, Rundungsberg und dem Spiel „Triff die Zahl“. Etwa 150 Minuten.",
+  "schritte": [
+   {
+    "typ": "aufgaben",
+    "titel": "Startcheck",
+    "aufgaben": [
+     "u1-gz-0-start"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "[[Bild us-mond]]\n\nDer Mond ist etwa 384 400 km von der Erde entfernt. **Wie liest du diese Zahl? Und wie viel ist die Ziffer 8 hier wert?**\n\n[[Klick]]\n\nMan liest: **dreihundert­vierundachtzig­tausend­vierhundert**. Der Trick: Teil die Zahl von rechts in Dreierpäckchen.\n\n| 384 | 400 |\n| Tausender | Hunderter, Zehner, Einer |\n\n[[Klick]]\n\nDie 8 ist hier 80 000 wert. Die beiden Vierer sehen gleich aus. Der linke ist aber 4 000 wert, der rechte nur 400. **Es kommt darauf an, wo eine Ziffer steht.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Stellenwerttafel",
+    "text": "[[Animation usstellen]]\n\n**Forscherfragen:** Leg die Plättchen am Bildschirm oder zeichne die Tafel ins Heft.\n\n| Frage | [[?]] Antwort |\n| Wie viele Plättchen brauchst du für 304? | [[?]] 3 + 0 + 4 = 7 |\n| Du nimmst ein Plättchen von den Hundertern und legst es zu den Zehnern. Was passiert? | [[?]] Die Zahl wird um 90 kleiner. |\n| Du legst zehn Plättchen zu den Einern. Was kannst du tun? | [[?]] Bündeln: 10 Einer sind 1 Zehner. |\n\n[[Klick]]\n\nDann löst du die **Aufträge** im Werkzeug."
+   },
+   {
+    "typ": "text",
+    "titel": "Unser Zahlensystem",
+    "text": "> **Stellenwertsystem:** Zehn Stück von einer Stelle ergeben ein Stück von der nächsten Stelle links.\n> Eine Ziffer ist umso mehr wert, je weiter links sie steht. Leere Stellen bekommen eine 0.\n\n[[Klick]]\n\n| Stelle | Wert |\n| E: Einer | 1 |\n| Z: Zehner | 10 |\n| H: Hunderter | 100 |\n| T: Tausender | 1 000 |\n| ZT: Zehntausender | 10 000 |\n| HT: Hunderttausender | 100 000 |\n| M: Million | 1 000 000 |\n\n[[Klick]]\n\n**Und noch größer?** 1 000 Millionen sind eine **Milliarde**: 1 000 000 000. Auf der Erde leben etwa 8 Milliarden Menschen.\n\n[[Klick]]\n\nZerleg eine Zahl nach ihren Stellen. So siehst du, wie viel jede Ziffer wert ist:\n\n~ 30 407 = 30 000 + 400 + 7"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "u1-gz-1-schreiben",
+     "u1-gz-1-stelle",
+     "u1-gz-1-zerlegen",
+     "u1-gz-1-plaettchen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Zahlenstrahl",
+    "text": "Auf dem Zahlenstrahl hat jede Zahl ihren Platz. **Weiter rechts heißt größer.**\n\n[[Bild us-strahlk]]\n\nFür „ist kleiner als“ schreibt man **<**, für „ist größer als“ schreibt man **>**. Die Spitze zeigt immer zur kleineren Zahl.\n\n~ 300 < 800\n~ 800 > 300\n\n[[Klick]]\n\n**Welche Zahl ist größer: 9 080 oder 8 900?**\n\n[[Klick]]\n\nVergleich zuerst die Stelle ganz links: 9 Tausender sind mehr als 8 Tausender. Also ist 9 080 > 8 900. Sind die Ziffern gleich, gehst du eine Stelle weiter nach rechts."
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Triff die Zahl",
+    "text": "[[Animation ustreffer]]\n\nHier hat der Strahl fast keine Striche. Du musst **schätzen**. Fünf Runden, jede bringt höchstens 10 Punkte.\n\n**Zu zweit:** Eine Person sagt, wo der Zeiger hin soll, die andere bewegt ihn. Danach tauscht ihr. Wer schafft mehr als 40 Punkte?\n\n[[Klick]]\n\n**Ohne Bildschirm:** Zeichnet einen 10 cm langen Strahl von 0 bis 1 000. Eine Person nennt eine Zahl, die andere zeigt darauf. Dann messt ihr nach: 1 cm ist 100 wert."
+   },
+   {
+    "typ": "text",
+    "titel": "Runden",
+    "text": "Du erzählst: „Beim Lauf waren 3 467 Leute dabei.“ Oft genügt es ungefähr. **Welcher Hunderter liegt näher bei 3 467?**\n\n[[Klick]]\n\n[[Animation usrunden]]\n\nDie Kugel rollt zu 3 500. Das ist der nähere Hunderter. Man schreibt **≈** und liest „ungefähr gleich“:\n\n~ 3 467 ≈ 3 500\n\n[[Klick]]\n\n> **Runden:** Schau auf die Ziffer **rechts neben** der Stelle, auf die du rundest.\n> 0, 1, 2, 3, 4: abrunden\n> 5, 6, 7, 8, 9: aufrunden\n\n[[Klick]]\n\n| 3 467 gerundet auf | [[+]] schau auf | [[+]] Ergebnis |\n| Zehner | [[+]] 7 Einer | [[+]] 3 470 |\n| Hunderter | [[+]] 6 Zehner | [[+]] 3 500 |\n| Tausender | [[+]] 4 Hunderter | [[+]] 3 000 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Römische Zahlen",
+    "text": "An alten Häusern und auf manchen Uhren stehen römische Zahlen. Die Römer hatten keine Stellen und keine Null. Sie hatten **Zeichen**:\n\n| I | V | X | L | C | D | M |\n| 1 | 5 | 10 | 50 | 100 | 500 | 1 000 |\n\n[[Klick]]\n\nSteht ein kleineres Zeichen **rechts**, wird es dazugezählt. Steht es **links**, wird es abgezogen.\n\n| Zahl | [[+]] Rechnung | [[+]] Wert |\n| XII | [[+]] 10 + 1 + 1 | [[+]] 12 |\n| IX | [[+]] 10 − 1 | [[+]] 9 |\n| XLVI | [[+]] 40 + 5 + 1 | [[+]] 46 |\n\n[[Klick]]\n\n**Warum schreiben wir heute nicht mehr so?** Versuch einmal, XLVI + XIV untereinander zu addieren. Mit Stellen und der Null geht das Rechnen viel leichter: 46 + 14 = 60.\n\n[[Klick]]\n\n**Für Interessierte:** Schreib dein Geburtsjahr mit römischen Zahlen. 2015 = 2000 + 10 + 5 wird zu MMXV."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "u1-gz-2-strahl",
+     "u1-gz-2-ordnen",
+     "u1-gz-2-runden",
+     "u1-gz-2-schranken",
+     "u1-gz-2-sinnvoll",
+     "u1-gz-2-rom"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Merke |\n| Große Zahlen lesen | von rechts in Dreierpäckchen teilen |\n| Stellenwert | 10 Einer = 1 Zehner, 10 Zehner = 1 Hunderter, … |\n| Million, Milliarde | 1 000 000 und 1 000 000 000 |\n| < und > | Die Spitze zeigt zur kleineren Zahl. |\n| Runden | Ziffer rechts daneben: 0 bis 4 ab, 5 bis 9 auf |\n| Römische Zahlen | rechts dazuzählen, links abziehen |\n\n**Typische Fehler:** leere Stellen vergessen (siebentausend­fünfzehn ist 7 015, nicht 715); in mehreren Schritten runden; beim Zahlenstrahl nicht schauen, wie viel ein Strich wert ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "u1-gz-st-schreiben",
+     "u1-gz-st-strahl",
+     "u1-gz-st-luecke",
+     "u1-gz-st-ziffern",
+     "u1-gz-st-gerundet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-u1-plusminus",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Addieren und Subtrahieren",
+  "beschr": "Bedeutungen von plus und minus, Kopfrechnen in Sprüngen, Fachwörter und Probe, schriftlich rechnen mit Überschlag, geschickt verändern. Mit Sprüngen am Zahlenstrahl und dem Spiel „Triff 1 000“. Etwa 150 Minuten.",
+  "schritte": [
+   {
+    "typ": "aufgaben",
+    "titel": "Startcheck",
+    "aufgaben": [
+     "u1-pm-0-start"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Sara und Luka sammeln Sticker. Sara hat 47, Luka hat 85.\n\n[[Bild us-sticker]]\n\n**Wie viele Sticker fehlen Sara, damit sie gleich viele hat wie Luka? Wie rechnest du?**\n\n[[Klick]]\n\nDie Antwort ist 38. Es gibt mehrere Wege, sich das vorzustellen:\n\n| So denkst du | So schreibst du |\n| **Ergänzen:** Was fehlt von 47 auf 85? | 47 + 38 = 85 |\n| **Unterschied:** Wie weit liegen 47 und 85 auseinander? | 85 − 47 = 38 |\n| **Abziehen:** Luka verschenkt 47. Was bleibt? | 85 − 47 = 38 |\n\n[[Klick]]\n\nMinus heißt also nicht immer „weg“. Such dir den Weg aus, der gerade am besten passt."
+   },
+   {
+    "typ": "text",
+    "titel": "Sprünge am Zahlenstrahl",
+    "text": "[[Animation ussprung]]\n\n**Mit möglichst wenigen Sprüngen ans Ziel:** Du darfst um 1 oder um 10 springen, vorwärts und rückwärts. Wie viele Sprünge brauchst du von 47 bis 85?\n\n[[Klick]]\n\nEs geht mit 6 Sprüngen: viermal 10 vor und zweimal 1 zurück.\n\n~ 47 + 10 + 10 + 10 + 10 − 1 − 1 = 85\n\n[[Klick]]\n\nDas hilft beim **Kopfrechnen**: zuerst ein großer Sprung, dann verbessern.\n\n~ 47 + 38 = 47 + 40 − 2 = 87 − 2 = 85"
+   },
+   {
+    "typ": "text",
+    "titel": "Fachwörter und Umkehrung",
+    "text": "| Rechnung | Fachwörter |\n| 47 + 38 = 85 | Summand + Summand = **Summe** |\n| 85 − 47 = 38 | Minuend − Subtrahend = **Differenz** |\n\n[[Klick]]\n\nAddieren und Subtrahieren sind **Umkehrungen**. Was das eine tut, macht das andere rückgängig. So kannst du jede Rechnung kontrollieren. Das heißt **Probe**.\n\n~ 85 − 47 = 38\n~ Probe: 38 + 47 = 85\n\n[[Klick]]\n\n**Ich denke mir eine Zahl. Wenn ich 40 abziehe, bleibt 43. Welche Zahl ist es?**\n\n[[Klick]]\n\nUmkehren: 43 + 40 = 83. Die Zahl ist 83.\n\n[[Klick]]\n\n> **Probe beim Subtrahieren:** Differenz + Subtrahend = Minuend"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "u1-pm-1-kopf",
+     "u1-pm-1-begriffe",
+     "u1-pm-1-deuten",
+     "u1-pm-1-umkehr"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Schriftlich rechnen",
+    "text": "Große Zahlen rechnest du schriftlich. Schreib die Zahlen stellengerecht untereinander: Einer unter Einer, Zehner unter Zehner.\n\n[[Animation usplus]]\n\nMach **zuerst einen Überschlag**. Dann weißt du ungefähr, was herauskommen muss.\n\n[[Klick]]\n\n**Beim Subtrahieren** fragst du in jeder Spalte: Wie viel fehlt von unten nach oben? Geht das nicht, hol dir oben 10 dazu und merk dir 1 für die nächste Spalte.\n\n[[Klick]]\n\nHast du das Subtrahieren in der Volksschule anders gelernt? Dein Weg ist auch richtig. Wichtig ist, dass du ihn sicher kannst.\n\n[[Klick]]\n\n> **In dieser Reihenfolge:** Überschlag, genau rechnen, Probe oder Vergleich mit dem Überschlag."
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "**Sind 603 − 298 und 605 − 300 gleich viel?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\n[[Bild us-diff]]\n\nJa. Beide Zahlen werden um 2 größer. Der **Unterschied** bleibt gleich. Und 605 − 300 kannst du im Kopf:\n\n~ 603 − 298 = 605 − 300 = 305\n\n[[Klick]]\n\n**Und beim Addieren?** Hier soll 398 zu einer runden Zahl werden:\n\n~ 398 + 257 = 400 + 255 = 655\n\n398 wird um 2 größer. Damit die Summe gleich bleibt, muss 257 um 2 **kleiner** werden.\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> beim Addieren: wenn eine Zahl größer und die andere um gleich viel kleiner wird.\n> beim Subtrahieren: wenn beide Zahlen um gleich viel größer oder kleiner werden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "u1-pm-2-schriftlich",
+     "u1-pm-2-fehler",
+     "u1-pm-2-geschickt",
+     "u1-pm-2-wirkung",
+     "u1-pm-2-zug"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Triff 1 000",
+    "text": "[[Animation usziel]]\n\nAus sechs Ziffern werden zwei dreistellige Zahlen. Ihre Summe soll möglichst nahe bei 1 000 liegen. Wer kommt näher heran?\n\n[[Klick]]\n\n**Überleg:** Welche Ziffern gehören zu den Hundertern? Warum ist die Reihenfolge der beiden Zahlen egal?\n\n[[Klick]]\n\n**Auf Papier:** Schreibt die Ziffern 1 bis 9 auf Zettel und zieht sechs davon. Alle rechnen mit denselben Ziffern. Dann vergleicht ihr. Danach spielt ihr mit Minus: Die Differenz soll möglichst nahe bei 100 liegen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Merke |\n| Summe | Summand + Summand |\n| Differenz | Minuend − Subtrahend |\n| Probe | Differenz + Subtrahend = Minuend |\n| Schriftlich | Überschlag, genau rechnen, Probe |\n| Geschickt addieren | 398 + 257 = 400 + 255 |\n| Geschickt subtrahieren | 603 − 298 = 605 − 300 |\n\n**Typische Fehler:** den Übertrag vergessen; in einer Spalte einfach die kleinere von der größeren Ziffer abziehen; die Zahlen nicht stellengerecht untereinander schreiben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "u1-pm-st-kopf",
+     "u1-pm-st-schriftlich",
+     "u1-pm-st-begriff",
+     "u1-pm-st-buch",
+     "u1-pm-st-mauer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-u1-maldurch",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Multiplizieren und Dividieren",
+  "beschr": "Punktmuster, Teilen und Messen, Rest, schriftlich multiplizieren und dividieren, geschickt verändern. Mit Keks-Verteiler und dem Spiel „Rechteck-Jagd“. Etwa 200 Minuten.",
+  "schritte": [
+   {
+    "typ": "aufgaben",
+    "titel": "Startcheck",
+    "aufgaben": [
+     "u1-md-0-start"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Für die Schulaufführung stehen 7 Reihen mit je 8 Sesseln im Turnsaal.\n\n[[Bild us-sessel]]\n\n**Wie viele Sessel sind es? Wie findest du das schnell heraus?**\n\n[[Klick]]\n\nMan könnte siebenmal 8 zusammenzählen. Kürzer ist **mal**:\n\n~ 8 + 8 + 8 + 8 + 8 + 8 + 8 = 7 · 8 = 56\n\n[[Klick]]\n\nMal hilft auch beim **Vervielfachen**: Lena ist 6 Jahre alt. Ihre Oma ist zehnmal so alt.\n\n~ 10 · 6 = 60\n\nAls Malzeichen schreibt man einen Punkt in die Mitte: 7 · 8"
+   },
+   {
+    "typ": "text",
+    "titel": "Punktmuster",
+    "text": "[[Animation uspunkte]]\n\n**Forscherfragen:**\n\n| Frage | [[?]] Antwort |\n| Stell 4 Reihen mit je 7 Punkten ein und dreh das Muster. Was ändert sich? | [[?]] Die Anzahl bleibt 28: 4 · 7 = 7 · 4 |\n| Stell 7 Reihen mit je 8 Punkten ein. Setz den Strich nach 5. Welche zwei Rechnungen siehst du? | [[?]] 7 · 5 + 7 · 3 = 35 + 21 = 56 |\n\n[[Klick]]\n\nSchwierige Malrechnungen kannst du also in zwei leichte zerlegen. **Probier es mit 6 · 14.**\n\n[[Klick]]\n\n~ 6 · 14 = 6 · 10 + 6 · 4 = 60 + 24 = 84"
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Rechteck-Jagd",
+    "text": "[[Animation usjagd]]\n\nSuch **alle** Rechtecke mit der gesuchten Anzahl von Punkten. Gedrehte Rechtecke zählen nur einmal.\n\n[[Klick]]\n\n**Zum Nachdenken:** Bei 17 Punkten geht nur eine einzige Reihe. Bei 16 Punkten gibt es ein besonderes Rechteck. Welches?\n\n[[Klick]]\n\nBei 16 geht auch 4 · 4. Das ist ein Quadrat. Zahlen wie 17, die sich nur zu einer Reihe legen lassen, lernst du nächstes Jahr genauer kennen.\n\n[[Klick]]\n\n**Auf Papier:** Zeichne die Rechtecke ins Karoheft. Ein Punkt ist ein Kästchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilen und Messen",
+    "text": "[[Animation usteilen]]\n\n20 : 4 kann zwei verschiedene Fragen beantworten:\n\n| | Teilen | Messen |\n| Geschichte | 20 Kekse für 4 Kinder | 20 Kekse, je 4 in ein Sackerl |\n| Frage | Wie viele bekommt jedes Kind? | Wie viele Sackerl werden es? |\n| Rechnung | 20 : 4 = 5 | 20 : 4 = 5 |\n\n[[Klick]]\n\n**Und wenn es nicht aufgeht?** Verteil 23 Kekse an 4 Kinder.\n\n[[Klick]]\n\nJedes Kind bekommt 5 Kekse, 3 bleiben übrig. Der Rest ist immer kleiner als die Zahl, durch die du dividierst.\n\n~ 23 : 4 = 5, Rest 3\n~ Probe: 5 · 4 + 3 = 23"
+   },
+   {
+    "typ": "text",
+    "titel": "Fachwörter, 0 und 1",
+    "text": "| Rechnung | Fachwörter |\n| 7 · 8 = 56 | Faktor · Faktor = **Produkt** |\n| 56 : 8 = 7 | Dividend : Divisor = **Quotient** |\n\n[[Klick]]\n\nMultiplizieren und Dividieren sind **Umkehrungen**: 56 : 8 = 7, denn 7 · 8 = 56.\n\n[[Klick]]\n\n**Was ist 0 : 5? Und was ist 5 : 0?** Mach jeweils die Probe.\n\n[[Klick]]\n\n| Rechnung | Probe |\n| 0 : 5 = 0 | 0 · 5 = 0 stimmt. |\n| 5 : 0 = ? | Welche Zahl mal 0 ist 5? Keine. |\n\n> **Durch 0 kann man nicht dividieren.**"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "u1-md-1-zehner",
+     "u1-md-1-begriffe",
+     "u1-md-1-teilen",
+     "u1-md-1-rest",
+     "u1-md-1-bus"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Schriftlich multiplizieren",
+    "text": "**Wie viel ist 347 · 26?** Zerleg die 26 in 20 und 6. Dann rechnest du zweimal und zählst zusammen.\n\n~ 347 · 26 = 347 · 20 + 347 · 6\n\n[[Klick]]\n\n[[Animation usmal]]\n\nDie erste Zeile gehört zu den **Zehnern**. Darum endet sie auf 0. Viele lassen diese Null weg und rücken dafür ein. Beides ist richtig.\n\n[[Klick]]\n\n**Überschlag:** Runde beide Zahlen: 300 · 30 = 9 000. Das genaue Ergebnis 9 022 passt dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Schriftlich dividieren",
+    "text": "Beim Dividieren beginnst du **links**, bei der größten Stelle.\n\n[[Animation usdurch]]\n\n[[Klick]]\n\n> **Immer dieselben drei Schritte:**\n> 1. Wie oft passt der Divisor hinein?\n> 2. Rest anschreiben.\n> 3. Nächste Ziffer herunterholen.\n\n[[Klick]]\n\n**Vorsicht bei der Null:** Passt der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.\n\n[[Klick]]\n\nMach immer die **Probe**: Ergebnis mal Divisor plus Rest.\n\n~ 209 · 6 + 2 = 1 254 + 2 = 1 256"
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "**5 · 18 oder 10 · 9: Was ist mehr?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\nBeides ist 90. Die 5 wird verdoppelt, die 18 wird halbiert. Das Produkt bleibt gleich:\n\n~ 5 · 18 = 10 · 9 = 90\n\n[[Klick]]\n\n**Und beim Dividieren?** 12 Kekse für 4 Kinder oder 24 Kekse für 8 Kinder: Wo bekommt jedes Kind mehr?\n\n[[Klick]]\n\nJedes Kind bekommt gleich viel. Hier werden beide Zahlen verdoppelt:\n\n~ 12 : 4 = 24 : 8 = 3\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> beim Multiplizieren: wenn eine Zahl verdoppelt und die andere halbiert wird.\n> beim Dividieren: wenn beide Zahlen verdoppelt oder beide halbiert werden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "u1-md-2-mal",
+     "u1-md-2-durch",
+     "u1-md-2-null",
+     "u1-md-2-wirkung",
+     "u1-md-2-museum"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Merke |\n| Produkt | Faktor · Faktor |\n| Quotient | Dividend : Divisor |\n| Teilen | Wie viel bekommt jeder Teil? |\n| Messen | Wie oft passt es hinein? |\n| Probe mit Rest | Ergebnis · Divisor + Rest = Dividend |\n| Durch 0 | geht nicht |\n\n**Typische Fehler:** beim schriftlichen Multiplizieren die Zehnerzeile nicht einrücken; beim Dividieren die 0 im Ergebnis vergessen; den Rest in der Geschichte nicht beachten, zum Beispiel beim letzten Bus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "u1-md-st-kopf",
+     "u1-md-st-schriftlich",
+     "u1-md-st-lift",
+     "u1-md-st-null",
+     "u1-md-st-denk"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-u1-vorrang",
+  "sek": 1,
+  "m": 1,
+  "v": 1,
+  "titel": "Vorrang, Klammern und Rechengesetze",
+  "beschr": "Punkt vor Strich, Klammern, Rechnungen in Worten, Vertauschungs-, Verbindungs- und Verteilungsgesetz. Mit den Spielen „Klammern setzen“ und „Zielzahl“. Etwa 150 Minuten.",
+  "schritte": [
+   {
+    "typ": "aufgaben",
+    "titel": "Startcheck",
+    "aufgaben": [
+     "u1-vr-0-start"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Du gehst ins Kino. Der Eintritt kostet 8 €. Dazu kaufst du 3 Sackerl Popcorn um je 4 €.\n\n[[Bild us-kino]]\n\n~ 8 + 3 · 4 = ?\n\nZwei Kinder rechnen. Anna sagt **20**, Bruno sagt **44**. **Wer hat recht?**\n\n[[Klick]]\n\nAnna hat recht. Das Popcorn kostet 3 · 4 = 12 €, dazu kommt der Eintritt.\n\n~ 8 + 3 · 4 = 8 + 12 = 20\n\nBruno hat zuerst 8 + 3 gerechnet. Aber 11-mal Popcorn hast du nicht gekauft."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkt vor Strich",
+    "text": "Damit alle dasselbe Ergebnis bekommen, haben die Menschen eine **Reihenfolge** vereinbart.\n\n[[Klick]]\n\n> **Reihenfolge beim Rechnen**\n> 1. Was in der Klammer steht\n> 2. Mal und Durch (Punktrechnung)\n> 3. Plus und Minus (Strichrechnung)\n> Bei gleichem Rang rechnest du von links nach rechts.\n\n[[Klick]]\n\nSchreib jeden Schritt in eine neue Zeile. Was noch nicht dran ist, schreibst du unverändert ab:\n\n~ 50 − (8 + 4) · 3\n~ = 50 − 12 · 3\n~ = 50 − 36\n~ = 14\n\n[[Klick]]\n\n**Zwei Klammern?** Beginn mit der **inneren**:\n\n~ 2 · (20 − (4 + 3))\n~ = 2 · (20 − 7)\n~ = 2 · 13\n~ = 26"
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Klammern setzen",
+    "text": "[[Animation usklammer]]\n\nEine Rechnung, viele Ergebnisse. **Setz Klammern und triff alle Ziele.**\n\n[[Klick]]\n\n**Zum Nachdenken:** Manche Klammern ändern nichts. Findest du eine?\n\n[[Klick]]\n\n8 − (2 · 3) + 1 ist dasselbe wie 8 − 2 · 3 + 1. Mal kommt ohnehin vor Minus. So eine Klammer kannst du weglassen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "u1-vr-1-kette",
+     "u1-vr-1-zuerst",
+     "u1-vr-1-serie",
+     "u1-vr-1-klammer"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Worten rechnen",
+    "text": "**Wie schreibst du das als Rechnung?** Multipliziere die Summe von 6 und 4 mit 3.\n\n[[Klick]]\n\nZuerst brauchst du die Summe. Darum bekommt sie eine Klammer:\n\n~ (6 + 4) · 3 = 10 · 3 = 30\n\n[[Klick]]\n\n| In Worten | [[+]] Als Rechnung |\n| Addiere zu 6 das Produkt von 4 und 3. | [[+]] 6 + 4 · 3 = 18 |\n| Subtrahiere von 20 die Summe von 5 und 8. | [[+]] 20 − (5 + 8) = 7 |\n| Dividiere die Differenz von 30 und 6 durch 4. | [[+]] (30 − 6) : 4 = 6 |\n\n[[Klick]]\n\n**Zu zweit:** Eine Person sagt eine Rechnung in Worten, die andere schreibt sie auf. Kommt ihr auf dasselbe Ergebnis?"
+   },
+   {
+    "typ": "text",
+    "titel": "Geschickt rechnen",
+    "text": "**Rechne im Kopf: 27 + 58 + 73**\n\n[[Klick]]\n\nMit einem Trick geht es schnell. Such Zahlen, die gut zusammenpassen:\n\n~ 27 + 58 + 73 = 27 + 73 + 58\n~ = 100 + 58\n~ = 158\n\n[[Klick]]\n\nBeim Multiplizieren geht das auch:\n\n~ 4 · 17 · 25 = 4 · 25 · 17 = 100 · 17 = 1 700\n\n[[Klick]]\n\n> **Vertauschungsgesetz:** Beim Addieren und beim Multiplizieren darfst du die Reihenfolge tauschen.\n> ~ a + b = b + a\n> ~ a · b = b · a\n> **Verbindungsgesetz:** Du darfst auch frei wählen, was du zuerst zusammenfasst.\n> ~ (a + b) + c = a + (b + c)\n> ~ (a · b) · c = a · (b · c)\n\nDie Buchstaben a, b und c stehen für irgendwelche Zahlen.\n\n[[Klick]]\n\n**Vorsicht:** Bei minus und durch gilt das nicht. 8 − 5 ist nicht dasselbe wie 5 − 8."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Verteilungsgesetz",
+    "text": "**Wie viel ist 7 · 23?** Zerleg 23 in 20 + 3 und multiplizier **beide** Teile mit 7:\n\n~ 7 · 23 = 7 · (20 + 3)\n~ = 7 · 20 + 7 · 3\n~ = 140 + 21\n~ = 161\n\n[[Klick]]\n\nDas Rechteck zeigt, warum das stimmt. Die ganze Fläche ist so groß wie beide Teile zusammen.\n\n> [[Bild mb-us-verteil]]\n> **Verteilungsgesetz**\n> ~ a · (b + c) = a · b + a · c\n\n[[Klick]]\n\n**Es geht auch umgekehrt.** 6 Dreizehner und 4 Dreizehner sind zusammen 10 Dreizehner:\n\n~ 6 · 13 + 4 · 13 = (6 + 4) · 13\n~ = 10 · 13\n~ = 130\n\n[[Klick]]\n\n**Und mit minus:** 99 ist um 1 weniger als 100.\n\n~ 7 · 99 = 7 · 100 − 7 · 1 = 700 − 7 = 693"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "u1-vr-2-worte",
+     "u1-vr-2-gesetz",
+     "u1-vr-2-geschickt",
+     "u1-vr-2-tauschen",
+     "u1-vr-2-papier"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Zielzahl",
+    "text": "[[Animation uszielzahl]]\n\nDu hast vier Zahlen und ein Ziel. Jede Zahl wird **genau einmal** verwendet. Erlaubt sind +, −, · und :.\n\n[[Klick]]\n\nSchreib deinen Weg als **eine einzige Rechnung** auf. Brauchst du Klammern? Dann vergleicht: Gibt es verschiedene Wege zum selben Ziel?\n\n[[Klick]]\n\n**Auf Papier:** Würfelt viermal. Wer findet mit den vier Zahlen eine Rechnung, deren Ergebnis möglichst nahe bei 50 liegt?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Merke |\n| Reihenfolge | Klammer, dann mal und durch, dann plus und minus |\n| Gleicher Rang | von links nach rechts |\n| Vertauschen | nur bei plus und bei mal |\n| Verbinden | nur bei plus und bei mal |\n| Verteilen | 7 · (20 + 3) = 7 · 20 + 7 · 3 |\n\n**Typische Fehler:** einfach von links nach rechts rechnen, obwohl ein Mal dabei ist; beim Verteilen nur die erste Zahl in der Klammer multiplizieren; eine Kette wie 3 · 4 = 12 + 8 = 20 schreiben (3 · 4 ist nicht 20)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "u1-vr-st-serie",
+     "u1-vr-st-fehler",
+     "u1-vr-st-worte",
+     "u1-vr-st-kino",
+     "u1-vr-st-ziel"
+    ]
+   }
+  ]
  }
 ]
