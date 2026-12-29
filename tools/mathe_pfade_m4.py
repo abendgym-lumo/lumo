@@ -2231,26 +2231,30 @@ Nein. Der Anfangswert c fällt beim Dividieren weg:
 > ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]
 > ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]""")
 
-T('Wie lange ist das her?', """Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**
+T('Wie lange ist das her?', """Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**
 
 [[Klick]]
 
 [[Bild ex4-oetzi]]
 
-Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:
+Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.
 
-~ c · 0,5ⁿ = 0,53 · c | : c
-~ 0,5ⁿ = 0,53 | ln
-~ n · ln(0,5) = ln(0,53) | : ln(0,5)
-~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916
+**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.
+
+~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c
+~ a[[^5,73]] = 0,5 | [[^5,73]]√
+~ a = [[^5,73]]√0,5 ≈ 0,8861
 
 [[Klick]]
 
-Es ist knapp eine Halbwertszeit vergangen:
+**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.
 
-~ t ≈ 0,916 · 5 730 ≈ 5 250
+~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c
+~ 0,8861ᵗ = 0,53 | ln
+~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)
+~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25
 
-Der Mann aus dem Eis starb vor etwa 5 250 Jahren.""")
+Der Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren.""")
 
 A('Übung 1: Zeiten berechnen', ['m4-ex4-tau', 'm4-ex4-c14', 'm4-ex4-param'])
 
@@ -2340,7 +2344,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex4-ehalb]]
 | gesucht | Rechnung |
 | Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |
 | Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |
-| Anteil p übrig | n = [[ln(p) | ln(0,5)]] Halbwertszeiten, Zeit t = n · τ |
+| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |
 | Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |
 | Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |
 

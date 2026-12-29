@@ -3750,7 +3750,7 @@
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | ln\n~ n · ln(0,5) = ln(0,53) | : ln(0,5)\n~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren."
+    "text": "Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.\n\n**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.\n\n~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c\n~ a[[^5,73]] = 0,5 | [[^5,73]]√\n~ a = [[^5,73]]√0,5 ≈ 0,8861\n\n[[Klick]]\n\n**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.\n\n~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c\n~ 0,8861ᵗ = 0,53 | ln\n~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)\n~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25\n\nDer Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren."
    },
    {
     "typ": "aufgaben",
@@ -3792,7 +3792,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Anteil p übrig | n = [[ln(p) | ln(0,5)]] Halbwertszeiten, Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",

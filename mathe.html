@@ -7572,13 +7572,12 @@ const BANK=[
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
  hint:'Anzahl der Halbwertszeiten = Zeit : τ. Übrig ist der Anteil 0,5ⁿ.',
  lsg:'n = 25 : 10 = 2,5\n0,5[[^2,5]] ≈ 0,177, also noch etwa 17,7 %.'},
-{id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5 730 Jahre. Wie viele Halbwertszeiten sind vergangen (zwei Nachkommastellen)? Wie alt ist das Holz?',lsgSkizze:{bild:'ex4-lsg-c14'},
- formel:true,tab:[['Anzahl der Halbwertszeiten n ≈','?0.51'],['Alter in Jahren ≈','?2949']],gen:[0.006,30],
- fol:{1:'c0*5730'},
- fb:['0,5ⁿ = 0,7, also n = ln(0,7) : ln(0,5)','Alter = n · 5 730'],
- fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = ln(0,7) : ln(0,5) ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
- hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig.',
- lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | ln\nn · ln(0,5) = ln(0,7) | : ln(0,5)\nn = ln(0,7) : ln(0,5) ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
+{id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5,73 Jahrtausende. Berechne zuerst den Faktor a pro Jahrtausend (vier Nachkommastellen) und daraus das Alter (zwei Nachkommastellen).',lsgSkizze:{bild:'ex4-lsg-c14'},
+ formel:true,tab:[['Faktor a ≈','?0,8861'],['Alter in Jahrtausenden ≈','?2,95']],gen:[0.0002,0.02],
+ fb:['c · a[[^5,73]] = 0,5 · c, also a = [[^5,73]]√0,5','0,8861ᵗ = 0,7, dann ln auf beiden Seiten'],
+ fe:{0:[['0.5','0,5 ist der Faktor für eine ganze Halbwertszeit. Pro Jahrtausend: a[[^5,73]] = 0,5, also a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.0873','0,5 : 5,73 wäre linear gerechnet. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.9127','Eine gleichmäßige Abnahme um 50 % : 5,73 wäre linear. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.']],1:[['9.95','Übrig sind 70 %, nicht 30 %: 0,8861ᵗ = 0,7.'],['3.44','0,3 : 0,5 · 5,73 wäre linear gerechnet. Richtig: t = ln(0,7) : ln(0,8861) ≈ 2,95.']]},
+ hint:'Zuerst a aus der Halbwertszeit: Nach 5,73 Jahrtausenden ist noch die Hälfte da. Dann c · aᵗ = 0,7 · c nach t lösen.',
+ lsg:'c · a[[^5,73]] = 0,5 · c | : c\na[[^5,73]] = 0,5 | [[^5,73]]√\na = [[^5,73]]√0,5 ≈ 0,8861\nc · 0,8861ᵗ = 0,7 · c | : c\n0,8861ᵗ = 0,7 | ln\nt · ln(0,8861) = ln(0,7) | : ln(0,8861)\nt = ln(0,7) : ln(0,8861) ≈ 2,95\nDas Holz ist etwa 2,95 Jahrtausende alt, also rund 2 950 Jahre.'},
 {id:'m4-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Medikament',
  text:'Jemand nimmt 400 mg eines Medikaments. Der Körper baut pro Stunde 15 % der noch vorhandenen Menge ab.',teile:[
  {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = ln(0,5) : ln(0,85) ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,85) ≈ 4,27.']]},
@@ -7643,8 +7642,8 @@ const BANK=[
 {id:'m4-pk-ex4-c14',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Knochenfunde',
  text:'Die Halbwertszeit von C-14 beträgt 5 730 Jahre.',teile:[
  {text:'In einem Knochen ist noch 25 % des ursprünglichen C-14-Anteils vorhanden. Wie alt ist er in Jahren? (Ohne Taschenrechner)',f:'11460',u:'',tol:0.001,pkt:1,lsg:'25 % = 0,5²: Es sind 2 Halbwertszeiten vergangen.\n2 · 5 730 = 11 460 Jahre',err:[['8595','Das wäre ein linearer Zerfall (in 5 730 Jahren immer 50 % der Anfangsmenge). Exponentiell: 25 % = 0,5², also 2 Halbwertszeiten: 11 460 Jahre.']]},
- {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'0,5ⁿ = 0,4\nn = ln(0,4) : ln(0,5) ≈ 1,32\nt ≈ 1,32 · 5 730 ≈ 7 600 Jahre',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: n = ln(0,4) : ln(0,5) ≈ 1,32, t ≈ 7 600 Jahre.']]}],
- hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig. Alter = n · 5 730.'},
+ {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'t in Jahrtausenden: a[[^5,73]] = 0,5, also a = [[^5,73]]√0,5 ≈ 0,8861\nc · 0,8861ᵗ = 0,4 · c | : c\n0,8861ᵗ = 0,4 | ln\nt · ln(0,8861) = ln(0,4) | : ln(0,8861)\nt = ln(0,4) : ln(0,8861) ≈ 7,6\nDer Knochen ist etwa 7 600 Jahre alt.',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: zuerst a = [[^5,73]]√0,5 ≈ 0,8861 pro Jahrtausend, dann 0,8861ᵗ = 0,4 ergibt t ≈ 7,6 Jahrtausende.']]}],
+ hint:'Bei 25 % hilft Halbieren: 100 %, 50 %, 25 %. Bei 40 % zuerst den Faktor a pro Jahrtausend aus der Halbwertszeit 5,73 berechnen, dann aᵗ = 0,4 lösen.'},
 {id:'m4-pk-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'In die andere Form',
  text:'Runde auf vier Nachkommastellen.',teile:[
  {text:'K(t) = 1 000 · 1,08ᵗ soll als K(t) = 1 000 · e[[^λ · t]] geschrieben werden. Wie groß ist λ?',f:'0.077',u:'',tol:0.0008,pkt:1,lsg:'λ = ln(1,08) ≈ 0,0770',err:[['0.08','λ ist nicht der Prozentsatz: λ = ln(1,08) ≈ 0,0770.']]},
@@ -16330,7 +16329,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | ln\n~ n · ln(0,5) = ln(0,53) | : ln(0,5)\n~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren."
+    "text": "Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.\n\n**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.\n\n~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c\n~ a[[^5,73]] = 0,5 | [[^5,73]]√\n~ a = [[^5,73]]√0,5 ≈ 0,8861\n\n[[Klick]]\n\n**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.\n\n~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c\n~ 0,8861ᵗ = 0,53 | ln\n~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)\n~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25\n\nDer Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren."
    },
    {
     "typ": "aufgaben",
@@ -16372,7 +16371,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Anteil p übrig | n = [[ln(p) | ln(0,5)]] Halbwertszeiten, Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
