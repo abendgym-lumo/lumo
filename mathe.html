@@ -6604,22 +6604,22 @@ const BANK=[
  {text:'Das Schiff überquert die y-Achse. Berechne die y-Koordinate dieses Punktes.',f:'18',u:'',tol:0.002,pkt:1,lsg:'Auf der y-Achse ist x = 0: 0 = 12 − 6t ergibt t = 2\ny = 2 + 8 · 2 = 18',err:[['2','Das ist der Parameter t. y = 2 + 8 · 2 = 18.']]}],
  hint:'Geschwindigkeit: Länge des Richtungsvektors. Auf der y-Achse ist die x-Koordinate 0.'},
 /* --- Lernpfad „Lage zweier Geraden“ (v-m4-lage): Segelboot und Motorboot, Übungen mit eigenen Kontexten --- */
-{id:'m4-lg-pruef',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Parallel oder ident prüfen',
+{id:'m4-lg-pruef',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Parallel: verschieden oder ident?',
  text:'Gegeben ist g: X = [[vek 1; 2]] + t · [[vek 2; 3]]. Die Geraden h₁: X = [[vek 5; 5]] + s · [[vek 4; 6]] und h₂: X = [[vek 7; 11]] + s · [[vek −2; −3]] haben zu g parallele Richtungsvektoren. Prüfe, ob der angegebene Punkt von h₁ bzw. h₂ auf g liegt, und gib die Lage an.',teile:[
  {typ:'tabelle',text:'Setze die Punkte in g ein und berechne t aus beiden Koordinaten.',pkt:2,tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(5 | 5) von h₁','?2','?1'],['(7 | 11) von h₂','?3','?3']],gen:0,
  fb:['5 = 1 + 2t, also 2t = 4','5 = 2 + 3t, also 3t = 3','7 = 1 + 2t, also 2t = 6','11 = 2 + 3t, also 3t = 9'],
  fe:{0:[['3','Aus 5 = 1 + 2t folgt 4 = 2t, also t = 2.'],['5','Das ist die Koordinate des Punktes. Gesucht ist t aus 5 = 1 + 2t.']],1:[['5','Das ist die Koordinate des Punktes. Gesucht ist t aus 5 = 2 + 3t.']],2:[['4','Aus 7 = 1 + 2t folgt 6 = 2t, also t = 3.']]},
   hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.'},
- {typ:'mc',text:'Wie liegen h₁ und h₂ zu g?',pkt:1,opts:['h₁: parallel, kein gemeinsamer Punkt; h₂: ident, alle Punkte gemeinsam','h₁: ident, alle Punkte gemeinsam; h₂: parallel, kein gemeinsamer Punkt','h₁: schneidend, ein Schnittpunkt; h₂: ident, alle Punkte gemeinsam','h₁: ident, alle Punkte gemeinsam; h₂: ident, alle Punkte gemeinsam'],
+ {typ:'mc',text:'Wie liegen h₁ und h₂ zu g?',pkt:1,opts:['h₁: parallel und verschieden, kein gemeinsamer Punkt; h₂: ident, alle Punkte gemeinsam','h₁: ident, alle Punkte gemeinsam; h₂: parallel und verschieden, kein gemeinsamer Punkt','h₁: schneidend, ein Schnittpunkt; h₂: ident, alle Punkte gemeinsam','h₁: ident, alle Punkte gemeinsam; h₂: ident, alle Punkte gemeinsam'],
   fb:['','Umgekehrt: Bei h₁ ergeben die Koordinaten verschiedene Werte (t = 2 und t = 1), bei h₂ beide t = 3.','Die Richtungsvektoren sind parallel: [[vek 4; 6]] = 2 · [[vek 2; 3]]. Solche Geraden schneiden einander nicht in genau einem Punkt.','Bei h₁ ergeben die Koordinaten verschiedene Werte: t = 2 und t = 1. Der Punkt (5 | 5) liegt also nicht auf g.'],
-  lsg:'h₁: verschiedene t, also (5 | 5) ∉ g, parallel und nicht ident (kein Schnittpunkt).\nh₂: gleiches t, also (7 | 11) ∈ g, ident (alle Punkte gemeinsam).'}],
+  lsg:'h₁: verschiedene t, also (5 | 5) ∉ g, parallel und verschieden (kein gemeinsamer Punkt).\nh₂: gleiches t, also (7 | 11) ∈ g, ident (alle Punkte gemeinsam).'}],
  hint:'Punkt für X in g einsetzen: Aus jeder Koordinate erhältst du ein t. Gleiches t heißt: Der Punkt liegt auf g, die Geraden sind ident.',
- lsg:'h₁: 5 = 1 + 2t ergibt t = 2, 5 = 2 + 3t ergibt t = 1. Verschiedene t: (5 | 5) liegt nicht auf g. h₁ ist parallel zu g, aber nicht ident.\nh₂: 7 = 1 + 2t ergibt t = 3, 11 = 2 + 3t ergibt t = 3. Gleiches t: (7 | 11) liegt auf g. h₂ ist ident mit g.'},
-{id:'m4-lg-parallel',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Parallel, aber nicht ident',text:'Welche Gerade ist parallel zu g: X = [[vek 1; 2]] + t · [[vek 3; −1]], aber nicht ident mit g?',
+ lsg:'h₁: 5 = 1 + 2t ergibt t = 2, 5 = 2 + 3t ergibt t = 1. Verschiedene t: (5 | 5) liegt nicht auf g. h₁ und g sind parallel und verschieden.\nh₂: 7 = 1 + 2t ergibt t = 3, 11 = 2 + 3t ergibt t = 3. Gleiches t: (7 | 11) liegt auf g. h₂ ist ident mit g.'},
+{id:'m4-lg-parallel',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Parallel und verschieden',text:'Welche Gerade ist parallel zu g: X = [[vek 1; 2]] + t · [[vek 3; −1]] und von g verschieden?',
  opts:['X = [[vek 4; 2]] + s · [[vek −6; 2]]','X = [[vek 4; 1]] + s · [[vek 6; −2]]','X = [[vek 1; 2]] + s · [[vek 1; 3]]','X = [[vek 0; 0]] + s · [[vek 3; 1]]','X = [[vek 7; 0]] + s · [[vek −3; 1]]'],
  fb:['','(4 | 1) liegt auf g (t = 1). Mit dem parallelen Richtungsvektor sind die Geraden ident.','[[vek 1; 3]] ist kein Vielfaches von [[vek 3; −1]]. Diese Gerade schneidet g, sogar im rechten Winkel.','[[vek 3; 1]] ist kein Vielfaches von [[vek 3; −1]]. Diese Gerade schneidet g.','(7 | 0) liegt auf g (t = 2). Mit dem parallelen Richtungsvektor sind die Geraden ident.'],
  hint:'Zuerst: Ist der Richtungsvektor ein Vielfaches von [[vek 3; −1]]? Dann: Liegt der Punkt auf g?',
- lsg:'[[vek −6; 2]] = −2 · [[vek 3; −1]]: parallele Richtungsvektoren\n(4 | 2): 4 = 1 + 3t ergibt t = 1, 2 = 2 − t ergibt t = 0. Verschiedene t: Der Punkt liegt nicht auf g.\nDie Geraden sind parallel und nicht ident.'},
+ lsg:'[[vek −6; 2]] = −2 · [[vek 3; −1]]: parallele Richtungsvektoren\n(4 | 2): 4 = 1 + 3t ergibt t = 1, 2 = 2 − t ergibt t = 0. Verschiedene t: Der Punkt liegt nicht auf g.\nDie Geraden sind parallel und verschieden.'},
 {id:'m4-lg-2aus5',typ:'mc',n:2,nurTest:true,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Aussagen über zwei Geraden',text:'Gegeben sind zwei Geraden in der Ebene, g: X = P + t · [[→a]] und h: X = Q + s · [[→b]]. Welche zwei Aussagen sind richtig?',
  opts:['Ist [[→b]] kein Vielfaches von [[→a]], so schneiden g und h einander in genau einem Punkt.','Ist [[→b]] = −3 · [[→a]] und liegt Q auf g, so sind g und h ident.','Ist [[→b]] = 2 · [[→a]], so sind g und h ident.','Ist [[→a]] · [[→b]] = 0, so sind g und h parallel.','Liegt P nicht auf h, so haben g und h keinen gemeinsamen Punkt.'],
  fb:['','','Parallele Richtungsvektoren reichen nicht. Ein Punkt von h muss auch auf g liegen, sonst sind die Geraden parallel und verschieden.','Skalarprodukt 0 heißt: Die Richtungsvektoren stehen normal aufeinander. Die Geraden schneiden einander im rechten Winkel.','P kann ein anderer Punkt von g sein als der Schnittpunkt. Schneidende Geraden haben genau einen gemeinsamen Punkt.'],
@@ -6632,7 +6632,7 @@ const BANK=[
  hint:'I mal 2 ergibt 2 + 4t = 8 + 2s. Addiere II, dann fällt s weg. t in g einsetzen.',
  lsg:'I · 2: 2 + 4t = 8 + 2s\nII: 1 + t = 5 − 2s\nI + II: 3 + 5t = 13, also 5t = 10 und t = 2\ns aus I: 1 + 2 · 2 = 4 + s, also s = 1\nS = [[vek 1; 1]] + 2 · [[vek 2; 1]] = [[vek 5; 3]]\nProbe mit h: [[vek 4; 5]] + 1 · [[vek 1; −2]] = [[vek 5; 3]] ✓'},
 {id:'m4-lg-treffen',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Zusammenstoß?',text:'Zwei Boote fahren geradlinig. Ihre Orte t Stunden nach 8 Uhr sind A: X = [[vek 1; 2]] + t · [[vek 2; 1]] und B: X = [[vek 9; 0]] + t · [[vek −2; 2]] (Angaben in km). Welche Aussage ist richtig?',
- opts:['Die Boote stoßen um 10 Uhr in (5 | 4) zusammen.','Die Kurse kreuzen sich, aber die Boote sind zu verschiedenen Zeiten im Kreuzungspunkt.','Die Kurse sind parallel, die Boote können sich nicht treffen.','Die Boote stoßen um 9 Uhr in (3 | 3) zusammen.','Die Boote stoßen um 12 Uhr zusammen.'],
+ opts:['Die Boote stoßen um 10 Uhr in (5 | 4) zusammen.','Die Kurse kreuzen sich, aber die Boote sind zu verschiedenen Zeiten im Kreuzungspunkt.','Die Kurse sind parallel und verschieden, die Boote können sich nicht treffen.','Die Boote stoßen um 9 Uhr in (3 | 3) zusammen.','Die Boote stoßen um 12 Uhr zusammen.'],
  fb:['','Hier messen beide Gleichungen dieselbe Zeit t. Aus beiden Koordinaten folgt t = 2: Beide Boote sind zur selben Zeit am selben Ort.','[[vek −2; 2]] ist kein Vielfaches von [[vek 2; 1]].','Um 9 Uhr (t = 1) ist A in (3 | 3), B aber in (7 | 2).','Aus 1 + 2t = 9 − 2t folgt 4t = 8, also t = 2, das ist 10 Uhr.'],
  hint:'Beide Boote verwenden dieselbe Zeit t. Setze die Orte gleich und prüfe, ob beide Koordinaten dasselbe t ergeben.',
  lsg:'1 + 2t = 9 − 2t ergibt t = 2\n2 + t = 0 + 2t ergibt t = 2 ✓\nUm 10 Uhr sind beide in [[vek 1; 2]] + 2 · [[vek 2; 1]] = [[vek 5; 4]]: Die Boote stoßen zusammen.'},
@@ -6641,15 +6641,15 @@ const BANK=[
  fb:['','[[vek 3; −2]] · [[vek 2; −3]] = 6 + 6 = 12 ≠ 0. Nur Koordinaten vertauschen reicht nicht, ein Vorzeichen muss sich ändern.','[[vek 3; −2]] · [[vek 3; 2]] = 9 − 4 = 5 ≠ 0','[[vek 6; −4]] = 2 · [[vek 3; −2]] und (5 | −1) liegt auf g (t = 1). Das ist g selbst.','[[vek 3; −2]] · [[vek −3; −2]] = −9 + 4 = −5 ≠ 0'],
  hint:'Rechter Winkel: Das Skalarprodukt der Richtungsvektoren ist 0.',
  lsg:'[[vek 3; −2]] · [[vek 2; 3]] = 6 − 6 = 0\nDie Richtungsvektoren stehen normal aufeinander, die Geraden schneiden einander im rechten Winkel.'},
-{id:'m4-lg-buchst',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Von Zahlen zu Buchstaben',text:'Gegeben ist g: X = [[vek 1; 2]] + t · [[vek u; v]] mit Zahlen u und v ungleich 0. Welche Gerade ist sicher parallel zu g oder ident mit g?',
+{id:'m4-lg-buchst',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Von Zahlen zu Buchstaben',text:'Gegeben ist g: X = [[vek 1; 2]] + t · [[vek u; v]] mit Zahlen u und v ungleich 0. Welche Gerade ist sicher parallel zu g?',
  opts:['X = [[vek 0; 0]] + s · [[vek −2u; −2v]]','X = [[vek 1; 2]] + s · [[vek −v; u]]','X = [[vek 1; 2]] + s · [[vek u; −v]]','X = [[vek 0; 0]] + s · [[vek u + 1; v + 1]]','X = [[vek u; v]] + s · [[vek 1; 2]]'],
  fb:['','Skalarprodukt: −uv + uv = 0. Diese Gerade steht normal auf g.','Nur eine Koordinate hat das Vorzeichen gewechselt. Das ist kein Vielfaches von [[vek u; v]].','Addieren ergibt im Allgemeinen kein Vielfaches: Aus [[vek 1; 2]] wird zum Beispiel [[vek 2; 3]].','Punkt und Richtungsvektor sind vertauscht.'],
  hint:'Parallel heißt: Der Richtungsvektor ist ein Vielfaches von [[vek u; v]].',
  lsg:'[[vek −2u; −2v]] = −2 · [[vek u; v]], also parallele Richtungsvektoren'},
 {id:'m4-lg-st-zuord',typ:'zuord',nurTest:true,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Lage zu g',text:'Gegeben ist g: X = [[vek 0; 1]] + t · [[vek 2; 1]]. Ordne den beiden Lagen jeweils die passende Gerade aus A bis D zu.',
- paare:[['ident mit g','X = [[vek 4; 3]] + s · [[vek −4; −2]]'],['parallel zu g, aber nicht ident','X = [[vek 2; 0]] + s · [[vek 6; 3]]']],extra:['X = [[vek 0; 1]] + s · [[vek 1; 2]]','X = [[vek 2; 2]] + s · [[vek −1; 2]]'],
+ paare:[['ident mit g','X = [[vek 4; 3]] + s · [[vek −4; −2]]'],['parallel zu g und verschieden von g','X = [[vek 2; 0]] + s · [[vek 6; 3]]']],extra:['X = [[vek 0; 1]] + s · [[vek 1; 2]]','X = [[vek 2; 2]] + s · [[vek −1; 2]]'],
  hint:'Ist der Richtungsvektor ein Vielfaches von [[vek 2; 1]]? Wenn ja: Liegt der Punkt auf g?',
- lsg:'[[vek −4; −2]] = −2 · [[vek 2; 1]], (4 | 3) liegt auf g (t = 2): ident\n[[vek 6; 3]] = 3 · [[vek 2; 1]], (2 | 0) liegt nicht auf g (t = 1 und t = −1): parallel, nicht ident\nDie beiden anderen Geraden schneiden g, denn ihre Richtungsvektoren sind keine Vielfachen von [[vek 2; 1]].'},
+ lsg:'[[vek −4; −2]] = −2 · [[vek 2; 1]], (4 | 3) liegt auf g (t = 2): ident\n[[vek 6; 3]] = 3 · [[vek 2; 1]], (2 | 0) liegt nicht auf g (t = 1 und t = −1): parallel und verschieden\nDie beiden anderen Geraden schneiden g, denn ihre Richtungsvektoren sind keine Vielfachen von [[vek 2; 1]].'},
 {id:'m4-lg-st-luecke',typ:'luecke',nurTest:true,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Schneidende Geraden',text:'Die Geraden g: X = [[vek 1; 0]] + t · [[vek 1; 2]] und h: X = [[vek 0; 4]] + s · [[vek 1; −1]] schneiden einander, weil {{die Richtungsvektoren nicht parallel sind|die Punkte verschieden sind|die Parameter verschieden heißen}}. Der Schnittpunkt hat die x-Koordinate {{2|1|3}}.',
  fb:['[[vek 1; −1]] ist kein Vielfaches von [[vek 1; 2]]. Verschiedene Punkte oder Buchstaben sagen nichts über die Lage aus.','I: 1 + t = s und II: 2t = 4 − s addiert ergeben 1 + 3t = 4, also t = 1 und s = 2. Der Schnittpunkt ist (2 | 2).'],
  lsg:'Die Richtungsvektoren sind nicht parallel: genau ein Schnittpunkt.\nI: 1 + t = s\nII: 2t = 4 − s\nI + II: 1 + 3t = 4, also 3t = 3 und t = 1\nS = [[vek 1; 0]] + 1 · [[vek 1; 2]] = [[vek 2; 2]]'},
@@ -6661,15 +6661,15 @@ const BANK=[
  {text:'Berechne den Abstand der beiden Schiffe um 11 Uhr in km. Runde auf zwei Nachkommastellen.',f:'sqrt(20)',u:'',dez:2,pkt:1,lsg:'Fähre um 11 Uhr (t = 2): (8 | 6)\nFrachter um 11 Uhr (s = 2): [[vek 14 − 4; −6 + 8]] = [[vek 10; 2]]\nAbstand: √((10 − 8)² + (2 − 6)²) = √20 ≈ {=ERG} km',err:[['20','Noch die Wurzel ziehen: √20 ≈ 4,47.'],['6','Nicht die Koordinatendifferenzen addieren: √(2² + 4²) = √20.']]}],
  hint:'Rechter Winkel: Skalarprodukt der Richtungsvektoren. Schnittpunkt: gleichsetzen. Zusammenstoß: Sind beide zur selben Uhrzeit in S? Abstand: Länge des Vektors zwischen den beiden Orten.'},
 /* --- Übung: Lage zweier Geraden (Aufgabenpaket) --- */
-{id:'m4-pk-lg-pruef',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = [[vek 2; −1]] + t · [[vek 1; 3]]. Die Geraden h₁: X = [[vek 4; 5]] + s · [[vek −2; −6]] und h₂: X = [[vek 5; 5]] + s · [[vek 3; 9]] haben zu g parallele Richtungsvektoren. Wie liegen h₁ und h₂ zu g? Beantworte zum Schluss die Frage.',teile:[
+{id:'m4-pk-lg-pruef',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Ident oder verschieden?',text:'Gegeben ist g: X = [[vek 2; −1]] + t · [[vek 1; 3]]. Die Geraden h₁: X = [[vek 4; 5]] + s · [[vek −2; −6]] und h₂: X = [[vek 5; 5]] + s · [[vek 3; 9]] haben zu g parallele Richtungsvektoren. Wie liegen h₁ und h₂ zu g? Beantworte zum Schluss die Frage.',teile:[
  {typ:'tabelle',text:'Prüfe, ob der angegebene Punkt auf g liegt. Berechne dafür t aus beiden Koordinaten.',pkt:2,tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(4 | 5) von h₁','?2','?2'],['(5 | 5) von h₂','?3','?2']],gen:0,
  fe:{1:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']],3:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']]},
   hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.'},
- {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['h₁ ist ident mit g, h₂ ist parallel zu g (nicht ident).','h₁ ist parallel zu g (nicht ident), h₂ ist ident mit g.','h₁ und h₂ sind beide ident mit g.','h₁ und h₂ sind beide parallel zu g, aber nicht ident.'],
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['h₁ ist ident mit g, h₂ ist parallel zu g und verschieden von g.','h₁ ist parallel zu g und verschieden von g, h₂ ist ident mit g.','h₁ und h₂ sind beide ident mit g.','h₁ und h₂ sind beide parallel zu g und verschieden von g.'],
   fb:['','Umgekehrt: Der Punkt von h₁ ergibt zweimal t = 2, liegt also auf g.','Der Punkt von h₂ ergibt verschiedene t (3 und 2), er liegt nicht auf g.','Der Punkt von h₁ ergibt zweimal t = 2, er liegt auf g. Dann ist h₁ ident mit g.'],
-  lsg:'h₁ ist ident mit g, h₂ ist parallel zu g, aber nicht ident.'}],
+  lsg:'h₁ ist ident mit g, h₂ ist parallel zu g und verschieden von g.'}],
  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.',
- lsg:'h₁: t = 2 aus beiden Koordinaten. (4 | 5) liegt auf g: h₁ ist ident mit g.\nh₂: t = 3 und t = 2. (5 | 5) liegt nicht auf g: h₂ ist parallel zu g, aber nicht ident.'},
+ lsg:'h₁: t = 2 aus beiden Koordinaten. (4 | 5) liegt auf g: h₁ ist ident mit g.\nh₂: t = 3 und t = 2. (5 | 5) liegt nicht auf g: h₂ ist parallel zu g und verschieden von g.'},
 {id:'m4-pk-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt',text:'Berechne den Schnittpunkt S der Geraden g: X = [[vek 0; 3]] + t · [[vek 1; 1]] und h: X = [[vek 6; 1]] + s · [[vek −1; 1]].',
  tab:[['','Wert'],['Parameter t','?2'],['Parameter s','?4'],['x-Koordinate von S','?2'],['y-Koordinate von S','?5']],gen:0,fol:{2:'c0',3:'3+c0'},
  fe:{2:[['4','Das ist s. In g gehört t = 2: x = 0 + 2 = 2.']],3:[['7','In g gehört t = 2: y = 3 + 2 = 5.']]},
@@ -6677,7 +6677,7 @@ const BANK=[
  lsg:'I: t = 6 − s\nII: 3 + t = 1 + s\nI + II: 3 + 2t = 7, also 2t = 4 und t = 2\ns aus I: 2 = 6 − s, also s = 4\nS = [[vek 0; 3]] + 2 · [[vek 1; 1]] = [[vek 2; 5]]\nProbe mit h: [[vek 6; 1]] + 4 · [[vek −1; 1]] = [[vek 2; 5]] ✓'},
 {id:'m4-pk-lg-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Genau ein Schnittpunkt',text:'Welche zwei Geraden schneiden die Gerade g: X = [[vek 1; 1]] + t · [[vek 2; −4]] in genau einem Punkt?',
  opts:['X = [[vek 0; 0]] + s · [[vek 1; 2]]','X = [[vek 3; −3]] + s · [[vek 2; 1]]','X = [[vek 0; 0]] + s · [[vek −1; 2]]','X = [[vek 2; −1]] + s · [[vek 1; −2]]','X = [[vek 1; 1]] + s · [[vek −4; 8]]'],
- fb:['','','[[vek −1; 2]] ist ein Vielfaches von [[vek 2; −4]], und (0 | 0) liegt nicht auf g: parallel, kein gemeinsamer Punkt.','[[vek 1; −2]] ist ein Vielfaches von [[vek 2; −4]], und (2 | −1) liegt auf g (t = 0,5): ident.','[[vek −4; 8]] = −2 · [[vek 2; −4]], und der Punkt ist derselbe: ident.'],
+ fb:['','','[[vek −1; 2]] ist ein Vielfaches von [[vek 2; −4]], und (0 | 0) liegt nicht auf g: parallel und verschieden, kein gemeinsamer Punkt.','[[vek 1; −2]] ist ein Vielfaches von [[vek 2; −4]], und (2 | −1) liegt auf g (t = 0,5): ident.','[[vek −4; 8]] = −2 · [[vek 2; −4]], und der Punkt ist derselbe: ident.'],
  hint:'Genau ein Schnittpunkt heißt: Der Richtungsvektor ist kein Vielfaches von [[vek 2; −4]].',
  lsg:'[[vek 1; 2]] und [[vek 2; 1]] sind keine Vielfachen von [[vek 2; −4]] = 2 · [[vek 1; −2]].\nDiese beiden Geraden schneiden g in genau einem Punkt.'},
 {id:'m4-pk-lg-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident für einen Parameter',text:'Die Geraden g: X = [[vek 3; 1]] + t · [[vek 2; −1]] und h: X = [[vek 1; a]] + s · [[vek −4; 2]] sind für a = {{2|1|0}} ident. Für alle anderen Werte von a sind sie {{parallel und verschieden|schneidend|normal zueinander}}.',
@@ -6782,7 +6782,7 @@ const BANK=[
  fb:['','','2 · 2 + 3 · 3 = 13 ≠ 12','2 · 6 + 3 · 1 = 15 ≠ 12','2 · 0 + 3 · 6 = 18 ≠ 12. Der Schnittpunkt mit der y-Achse ist (0 | 4).'],
  hint:'Koordinaten einsetzen: Die Gleichung muss stimmen.',
  lsg:'(3 | 2): 6 + 6 = 12 ✓\n(−3 | 6): −6 + 18 = 12 ✓'},
-{id:'m4-pk-nv-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident oder parallel',text:'Die Geraden g: x − 2y = 4 und h: 3x − 6y = c sind für c = {{12|4|8}} ident. Für c = 0 sind sie {{parallel und verschieden|schneidend|normal zueinander}}.',
+{id:'m4-pk-nv-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident oder verschieden',text:'Die Geraden g: x − 2y = 4 und h: 3x − 6y = c sind für c = {{12|4|8}} ident. Für c = 0 sind sie {{parallel und verschieden|schneidend|normal zueinander}}.',
  fb:['Die Gleichung von h ist das Dreifache der Gleichung von g, wenn c = 3 · 4 = 12 ist.','Die Normalvektoren [[vek 1; −2]] und [[vek 3; −6]] sind parallel. Mit c = 0 ist h: x − 2y = 0, also nicht ident mit g.'],
  lsg:'3 · (x − 2y) = 3 · 4 ergibt 3x − 6y = 12: ident für c = 12\nc = 0: parallele Normalvektoren, aber x − 2y = 0 statt 4: parallel und verschieden'},
 {id:'m4-pk-nv-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Parallel für welches k?',text:'Für welchen Wert von k sind die Geraden g: 4x − k · y = 3 und h: 2x + 3y = 7 parallel?',
@@ -6920,14 +6920,14 @@ const BANK=[
  lsg:'3x + (2x − 1) = 14\n5x − 1 = 14, also 5x = 15 und x = 3',
  err:[['2.6','Vorzeichen: 3x + 2x − 1 = 14 ergibt 5x = 15, also x = 3.'],['5','Das ist die y-Koordinate: y = 2 · 3 − 1 = 5. Gefragt ist x = 3.']]},
 {id:'m4-lb-fall',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Lösungsfälle',text:'Ordne den beiden Gleichungssystemen jeweils die passende Aussage aus A bis D zu.',
- paare:[['I: x + 2y = 4, II: 2x + 4y = 8','unendlich viele Lösungen, die Geraden sind ident'],['I: x + 2y = 4, II: 2x + 4y = 6','keine Lösung, die Geraden sind parallel']],extra:['genau eine Lösung, die Geraden schneiden einander','genau eine Lösung, die Geraden sind parallel'],
+ paare:[['I: x + 2y = 4, II: 2x + 4y = 8','unendlich viele Lösungen, die Geraden sind ident'],['I: x + 2y = 4, II: 2x + 4y = 6','keine Lösung, die Geraden sind parallel und verschieden']],extra:['genau eine Lösung, die Geraden schneiden einander','genau eine Lösung, die Geraden sind parallel und verschieden'],
  hint:'Vergleiche die Normalvektoren und prüfe, ob die ganze Gleichung ein Vielfaches ist.',
- lsg:'2x + 4y = 8 ist das Doppelte von x + 2y = 4: ident, unendlich viele Lösungen\n2x + 4y = 6: Normalvektoren Vielfache, aber 2 · 4 = 8 und nicht 6: parallel, keine Lösung'},
+ lsg:'2x + 4y = 8 ist das Doppelte von x + 2y = 4: ident, unendlich viele Lösungen\n2x + 4y = 6: Normalvektoren Vielfache, aber 2 · 4 = 8 und nicht 6: parallel und verschieden, keine Lösung'},
 {id:'m4-lb-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Keine Lösung für welches a?',text:'Für welchen Wert von a hat das Gleichungssystem I: 3x − y = 2, II: a · x + 2y = 7 keine Lösung?',
  f:'-6',u:'',tol:0.002,
- hint:'Keine Lösung heißt: Die Geraden sind parallel, die Normalvektoren [[vek 3; −1]] und [[vek a; 2]] sind Vielfache.',
- lsg:'[[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6\nProbe: −2 · I ergibt −6x + 2y = −4 und nicht 7: parallel, keine Lösung',
- err:[['6','Vorzeichen: [[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6.'],['2/3','Bei a = [[2 | 3]] stehen die Normalvektoren normal aufeinander. Keine Lösung heißt parallel.']]},
+ hint:'Keine Lösung heißt: Die Geraden sind parallel und verschieden. Die Normalvektoren [[vek 3; −1]] und [[vek a; 2]] sind also Vielfache.',
+ lsg:'[[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6\nProbe: −2 · I ergibt −6x + 2y = −4 und nicht 7: parallel und verschieden, keine Lösung',
+ err:[['6','Vorzeichen: [[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6.'],['2/3','Bei a = [[2 | 3]] stehen die Normalvektoren normal aufeinander. Keine Lösung heißt: parallel und verschieden.']]},
 {id:'m4-lb-parallel',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Parallel für welches b?',text:'Gegeben ist die Gerade g: X = [[vek 1; 2]] + t · [[vek 2; −1]]. Die Gerade h hat die Gleichung 3x + b · y = 10. Für welchen Wert von b sind g und h parallel?',
  f:'6',u:'',tol:0.002,
  hint:'Kippe den Richtungsvektor von g. Das ergibt einen Normalvektor von g. Der Normalvektor [[vek 3; b]] von h muss dazu parallel sein.',
@@ -6936,7 +6936,7 @@ const BANK=[
 {id:'m4-lb-ident',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Ident für welche b und c?',text:'Gegeben sind die Geraden g: 2x − 3y = 5 und h: 6x + b · y = c. Bestimme die Zahlen b und c so, dass g und h ident sind.',
  formel:true,tab:[['b =','?−9'],['c =','?15']],gen:0,
  fb:['Aus 2x wird 6x: Die Gleichung von h ist das Dreifache der Gleichung von g. Also b = 3 · (−3).','Auch die rechte Seite verdreifachen: c = 3 · 5.'],
- fe:{0:[['9','Vorzeichen: b = 3 · (−3) = −9.'],['4','Mit b = 4 stehen die Geraden normal aufeinander. Ident heißt: Die ganze Gleichung ist ein Vielfaches.'],['-3','2x wurde verdreifacht. Dann muss man auch −3 verdreifachen.']],1:[['5','Mit c = 5 wären die Geraden parallel, aber nicht ident. Auch die rechte Seite verdreifachen.']]},
+ fe:{0:[['9','Vorzeichen: b = 3 · (−3) = −9.'],['4','Mit b = 4 stehen die Geraden normal aufeinander. Ident heißt: Die ganze Gleichung ist ein Vielfaches.'],['-3','2x wurde verdreifacht. Dann muss man auch −3 verdreifachen.']],1:[['5','Mit c = 5 wären die Geraden parallel und verschieden, nicht ident. Auch die rechte Seite verdreifachen.']]},
  hint:'Ident heißt: Die ganze Gleichung von h ist ein Vielfaches der Gleichung von g. Vergleiche 2x mit 6x.',
  lsg:'6x = 3 · 2x, also h: 3 · (2x − 3y) = 3 · 5\n6x − 9y = 15\nb = −9 und c = 15'},
 {id:'m4-lb-normal',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Rechter Winkel für welches a?',text:'Für welchen Wert von a schneiden die Geraden g: 3x + 2y = 7 und h: a · x − 6y = 1 einander im rechten Winkel?',
@@ -6966,7 +6966,7 @@ const BANK=[
  text:'Bei einer Lasershow werden Laserstrahlen über die Bühne gelenkt (Draufsicht, Angaben in m). Strahl 1 verläuft entlang g: x − 2y = −2, Strahl 2 entlang h: 3x + 2y = 18.',teile:[
  {text:'Die beiden Strahlen kreuzen einander im Punkt S. Berechne die x-Koordinate von S.',f:'4',u:'',tol:0.002,pkt:1,lsg:'I + II: 4x = 16, also x = 4',err:[['16','Das ist 4x. Noch durch 4 dividieren: x = 4.'],['3','Das ist die y-Koordinate von S.']]},
  {text:'Berechne die y-Koordinate von S.',f:'3',u:'',tol:0.002,pkt:1,lsg:'4 − 2y = −2, also −2y = −6 und y = 3\nS = (4 | 3)',err:[['-3','Vorzeichen: −2y = −6 ergibt y = 3.'],['4','Das ist die x-Koordinate von S.']]},
- {typ:'mc',text:'Strahl 3 verläuft entlang x − 2y = 6. Welche Aussage ist richtig?',opts:['Strahl 3 ist parallel zu Strahl 1, die beiden treffen einander nie.','Strahl 3 kreuzt Strahl 1 im Punkt S.','Strahl 3 ist mit Strahl 1 ident.','Strahl 3 steht normal auf Strahl 1.'],fb:['','S liegt nicht auf Strahl 3: 4 − 2 · 3 = −2 und nicht 6.','Die rechten Seiten −2 und 6 passen nicht zusammen: Die Gleichungen sind keine Vielfachen.','Beide haben den Normalvektor [[vek 1; −2]]: Die Strahlen sind parallel.'],pkt:1,lsg:'Gleicher Normalvektor [[vek 1; −2]], aber −2 ≠ 6: parallel, kein gemeinsamer Punkt'},
+ {typ:'mc',text:'Strahl 3 verläuft entlang x − 2y = 6. Welche Aussage ist richtig?',opts:['Strahl 3 ist parallel zu Strahl 1, die beiden treffen einander nie.','Strahl 3 kreuzt Strahl 1 im Punkt S.','Strahl 3 ist mit Strahl 1 ident.','Strahl 3 steht normal auf Strahl 1.'],fb:['','S liegt nicht auf Strahl 3: 4 − 2 · 3 = −2 und nicht 6.','Die rechten Seiten −2 und 6 passen nicht zusammen: Die Gleichungen sind keine Vielfachen.','Beide haben den Normalvektor [[vek 1; −2]]: Die Strahlen sind parallel.'],pkt:1,lsg:'Gleicher Normalvektor [[vek 1; −2]], aber −2 ≠ 6: parallel und verschieden, kein gemeinsamer Punkt'},
  {text:'Strahl 2 wird gedreht und verläuft dann entlang a · x + 2y = 18. Für welchen Wert von a ist er parallel zu Strahl 1?',f:'-1',u:'',tol:0.002,pkt:1,lsg:'[[vek a; 2]] = −1 · [[vek 1; −2]] = [[vek −1; 2]], also a = −1',err:[['1','Vorzeichen: [[vek a; 2]] = −1 · [[vek 1; −2]] = [[vek −1; 2]], also a = −1.'],['4','Bei a = 4 stehen die Normalvektoren normal aufeinander (4 − 4 = 0). Parallel heißt: Vielfaches.']]},
  {text:'Für welchen Wert von a kreuzt der gedrehte Strahl a · x + 2y = 18 den Strahl 1 im rechten Winkel?',f:'4',u:'',tol:0.002,pkt:1,lsg:'[[vek a; 2]] · [[vek 1; −2]] = a − 4 = 0, also a = 4',err:[['-1','Bei a = −1 sind die Strahlen parallel. Rechter Winkel heißt: Skalarprodukt 0.'],['-4','Vorzeichen: a − 4 = 0 ergibt a = 4.']]}],
  hint:'Addieren: y fällt weg. Parallel: Die Normalvektoren sind Vielfache. Rechter Winkel: Das Skalarprodukt der Normalvektoren ist 0.'},
@@ -6987,17 +6987,17 @@ const BANK=[
  hint:'Keine Lösung: Die linken Seiten sind Vielfache, die rechten Seiten passen nicht dazu.',
  lsg:'x + y = 3 und x + y = 5: 0 = 2, falsch\n2 · I = 4x − 2y = 2 und nicht 3: 0 = 1, falsch'},
 {id:'m4-pk-lb-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Lösungsfälle mit c',text:'Das Gleichungssystem I: 3x + 2y = 6, II: 6x + 4y = c hat für c = 12 {{unendlich viele Lösungen|keine Lösung|genau eine Lösung}}. Für c = 10 hat es {{keine Lösung|unendlich viele Lösungen|genau eine Lösung}}.',
- fb:['Für c = 12 ist II das Doppelte von I: Die Geraden sind ident.','Für c = 10 ergibt 2 · I − II die falsche Aussage 0 = 2: Die Geraden sind parallel.'],
+ fb:['Für c = 12 ist II das Doppelte von I: Die Geraden sind ident.','Für c = 10 ergibt 2 · I − II die falsche Aussage 0 = 2: Die Geraden sind parallel und verschieden.'],
  lsg:'c = 12: II = 2 · I, unendlich viele Lösungen\nc = 10: 2 · I − II ergibt 0 = 2, keine Lösung'},
 {id:'m4-pk-lb-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Unlösbar für welches b?',text:'Für welchen Wert von b hat das Gleichungssystem I: 2x + 5y = 1, II: 4x + b · y = 3 keine Lösung?',
  f:'10',u:'',tol:0.002,
  hint:'Keine Lösung: Die Normalvektoren [[vek 2; 5]] und [[vek 4; b]] sind Vielfache.',
  lsg:'[[vek 4; b]] = 2 · [[vek 2; 5]] = [[vek 4; 10]], also b = 10\nProbe: 2 · I ergibt 4x + 10y = 2 und nicht 3: keine Lösung',
- err:[['5','Die Normalvektoren müssen Vielfache sein: [[vek 4; b]] = 2 · [[vek 2; 5]], also b = 10.'],['-1.6','Bei b = −1,6 stehen die Normalvektoren normal aufeinander. Keine Lösung heißt parallel.']]},
+ err:[['5','Die Normalvektoren müssen Vielfache sein: [[vek 4; b]] = 2 · [[vek 2; 5]], also b = 10.'],['-1.6','Bei b = −1,6 stehen die Normalvektoren normal aufeinander. Keine Lösung heißt: parallel und verschieden.']]},
 {id:'m4-pk-lb-ident',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Unendlich viele Lösungen',text:'Das Gleichungssystem I: 5x − 2y = 3, II: a · x + 6y = c hat unendlich viele Lösungen. Bestimme a und c.',
  formel:true,tab:[['a =','?−15'],['c =','?−9']],gen:0,
  fb:['Aus −2y wird 6y: II ist das (−3)-Fache von I. Also a = −3 · 5.','Auch die rechte Seite mal −3: c = −3 · 3.'],
- fe:{0:[['15','Vorzeichen: Aus −2 wird 6 durch · (−3), also a = −3 · 5 = −15.']],1:[['9','Vorzeichen: c = −3 · 3 = −9.'],['3','Mit c = 3 wären die Geraden parallel, aber nicht ident. Auch die rechte Seite mal −3 nehmen.']]},
+ fe:{0:[['15','Vorzeichen: Aus −2 wird 6 durch · (−3), also a = −3 · 5 = −15.']],1:[['9','Vorzeichen: c = −3 · 3 = −9.'],['3','Mit c = 3 wären die Geraden parallel und verschieden, nicht ident. Auch die rechte Seite mal −3 nehmen.']]},
  hint:'Unendlich viele Lösungen: II ist ein Vielfaches von I. Vergleiche −2y mit 6y.',
  lsg:'6y = −3 · (−2y), also II = −3 · I\n−15x + 6y = −9\na = −15 und c = −9'},
 {id:'m4-pk-lb-normal',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5, FA 2.2',ti:'Normal für welches k?',text:'Für welchen Wert von k steht die Gerade h: k · x + 4y = 3 normal auf die Gerade g: y = 2x + 1?',
@@ -7012,7 +7012,7 @@ const BANK=[
   fe:{0:[['-0.5','Mit b = −0,5 steht h normal auf g. Ident heißt: gleicher Normalvektor und ein gemeinsamer Punkt.'],['-1','Das ist die Koordinate des Richtungsvektors. Für die Gleichung braucht man den Normalvektor.']]},
   lsg:'Richtungsvektor [[vek 2; −1]] kippen: Normalvektor [[vek 1; 2]], also b = 2\nPunkt (3 | 1) einsetzen: 3 + 2 · 1 = 5, also c = 5'},
  {text:'Für welchen Wert von b schneiden g und h einander im rechten Winkel?',f:'-0.5',u:'',tol:0.002,pkt:1,lsg:'h steht normal auf g, wenn der Richtungsvektor von g ein Normalvektor von h ist:\n[[vek 1; b]] ist ein Vielfaches von [[vek 2; −1]]\n[[vek 1; b]] = 0,5 · [[vek 2; −1]] = [[vek 1; −0,5]], also b = −0,5',
-  err:[['2','Bei b = 2 sind g und h parallel oder ident. Im rechten Winkel: [[vek 1; b]] ist ein Vielfaches des Richtungsvektors von g.'],['0.5','Vorzeichen: [[vek 1; b]] = 0,5 · [[vek 2; −1]], also b = −0,5.'],['-1','Vor x steht 1, nicht 2: [[vek 1; b]] = 0,5 · [[vek 2; −1]], also b = −0,5.']]}],
+  err:[['2','Bei b = 2 sind g und h parallel (für c = 5 sogar ident). Im rechten Winkel: [[vek 1; b]] ist ein Vielfaches des Richtungsvektors von g.'],['0.5','Vorzeichen: [[vek 1; b]] = 0,5 · [[vek 2; −1]], also b = −0,5.'],['-1','Vor x steht 1, nicht 2: [[vek 1; b]] = 0,5 · [[vek 2; −1]], also b = −0,5.']]}],
  hint:'[[vek 1; b]] ist ein Normalvektor von h. Vergleiche ihn mit dem Richtungsvektor von g.'},
 {id:'m4-pk-lb-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem und Lösung',text:'Ordne den beiden Gleichungssystemen jeweils die passende Aussage aus A bis D zu.',
  paare:[['I: x + y = 3, II: x − y = 1','genau eine Lösung: x = 2, y = 1'],['I: x + y = 3, II: 3x + 3y = 9','unendlich viele Lösungen']],extra:['keine Lösung','genau eine Lösung: x = 1, y = 2'],
@@ -7028,7 +7028,7 @@ const BANK=[
  {typ:'mc',text:'Welches Gleichungssystem beschreibt die Kosten der beiden Anbieter?',opts:['I: y = 0,3x + 5, II: y = 0,2x + 9','I: y = 5x + 0,3, II: y = 9x + 0,2','I: y = 0,3x + 9, II: y = 0,2x + 5','I: x = 0,3y + 5, II: x = 0,2y + 9'],fb:['','Grundgebühr und Preis pro km sind vertauscht: Die Grundgebühr ist d, der Preis pro km ist k.','Die Grundgebühren sind vertauscht: A kostet 5 €, B 9 € Grundgebühr.','x und y sind vertauscht: Die Kosten y hängen von der Strecke x ab.'],pkt:1,lsg:'Kosten = Preis pro km · x + Grundgebühr\nA: y = 0,3x + 5, B: y = 0,2x + 9'},
  {text:'Berechne, bei wie vielen gefahrenen Kilometern beide gleich viel kosten.',f:'40',u:'',tol:0.002,pkt:1,lsg:'0,3x + 5 = 0,2x + 9\n0,1x = 4, also x = 40 km',err:[['4','0,1x = 4 ergibt x = 40, nicht 4.'],['17','Das sind die Kosten in Euro. Gefragt ist die Strecke: 40 km.']]},
  {text:'Berechne die Kosten in Euro für diese Strecke.',f:'17',u:'',tol:0.002,pkt:1,lsg:'0,3 · 40 + 5 = 17\nProbe: 0,2 · 40 + 9 = 17',err:[['40','Das ist die Strecke in km. Kosten: 0,3 · 40 + 5 = 17 €.']]},
- {typ:'mc',text:'Anbieter C verlangt 6 € Grundgebühr und 0,20 € pro km. Welche Aussage über B und C ist richtig?',opts:['Die Geraden von B und C sind parallel: C ist immer um 3 € billiger als B.','Die Geraden von B und C schneiden einander bei 30 km.','B und C kosten bei 40 km gleich viel.','Die Geraden von B und C sind ident.'],fb:['','B und C haben dieselbe Steigung 0,2: Die Geraden schneiden einander nie.','Bei 40 km kostet B 17 €, C aber 14 €.','Die Grundgebühren 9 € und 6 € sind verschieden: parallel, nicht ident.'],pkt:1,lsg:'B: y = 0,2x + 9, C: y = 0,2x + 6\nGleiche Steigung, verschiedenes d: parallel, C ist immer um 3 € billiger.'}],
+ {typ:'mc',text:'Anbieter C verlangt 6 € Grundgebühr und 0,20 € pro km. Welche Aussage über B und C ist richtig?',opts:['Die Geraden von B und C sind parallel: C ist immer um 3 € billiger als B.','Die Geraden von B und C schneiden einander bei 30 km.','B und C kosten bei 40 km gleich viel.','Die Geraden von B und C sind ident.'],fb:['','B und C haben dieselbe Steigung 0,2: Die Geraden schneiden einander nie.','Bei 40 km kostet B 17 €, C aber 14 €.','Die Grundgebühren 9 € und 6 € sind verschieden: Die Geraden sind parallel und verschieden, nicht ident.'],pkt:1,lsg:'B: y = 0,2x + 9, C: y = 0,2x + 6\nGleiche Steigung, verschiedenes d: parallel und verschieden, C ist immer um 3 € billiger.'}],
  hint:'Kosten = Preis pro km · Strecke + Grundgebühr. Gleich viel kosten heißt gleichsetzen. Gleiche Steigung heißt parallel.'},
 /* --- Klassische Trainingsaufgaben für die M4-Pakete (Johannes 26.12.2026: bis M5 klassische Schularbeiten, „Ja bitte! Ergänze!“) --- */
 {id:'m4-pk-vt-k1',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Rechentraining',text:'Gegeben sind [[→a]] = [[vek 2; −3]] und [[→b]] = [[vek −1; 4]]. Berechne a) [[→a]] + [[→b]]; b) [[→a]] − [[→b]]; c) 3 · [[→a]]; d) 2 · [[→a]] − 3 · [[→b]].',
@@ -15849,7 +15849,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "v": 6,
   "neu": "Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
-  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -15859,12 +15859,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n> **Lage zweier Geraden**\n> | Lage | gemein­same Punkte | Richtungs­vektoren |\n> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |\n> | parallel | keiner | parallel und Q ∉ g |\n> | ident | unend­lich viele | parallel und Q ∈ g |\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n> **Lage zweier Geraden**\n> | Lage | gemein­same Punkte | Richtungs­vektoren |\n> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |\n> | parallel und ver­schie­den | keiner | parallel, Q ∉ g |\n> | ident | unend­lich viele | parallel, Q ∈ g |\n> Auch idente Geraden sind zueinander parallel. Haben zwei parallele Geraden keinen gemeinsamen Punkt, sagt man darum „parallel und verschieden“.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
-    "titel": "Parallel oder ident?",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "titel": "Parallel: verschieden oder ident?",
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel. Sind sie verschieden oder sogar ident? Dazu prüft man: Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel und verschieden. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -15901,7 +15901,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel und ver­schie­den | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -15964,7 +15964,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |\n\n[[Klick]]\n\nh ist nicht ident mit g: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |\n\n[[Klick]]\n\nh und g sind parallel und verschieden, nicht ident: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Ist die ganze Gleichung ein Vielfaches der anderen, sind sie ident, sonst verschieden.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
    },
    {
     "typ": "aufgaben",
@@ -16066,7 +16066,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "v": 6,
   "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel oder ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -16089,16 +16089,16 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Keine oder unendlich viele Lösungen",
-    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = [[leer 1]]5\n~ I − II: 0 = [[leer 1]]6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:\n\n~ 2 · I: 4x + 2y = 22\n~ II: 4x + 2y = 22\n~ 2 · I − II: 0 = [[leer 2]]0\n\n0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau ein Schnittpunkt\n> **genau eine Lösung**\n> x = …, y = …\n> ~~\n> **parallel**\n> [[Skizze wk-parallel]]\n> kein gemeinsamer Punkt\n> **keine Lösung**\n> falsche Aussage wie 0 = 6\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> alle Punkte gemeinsam\n> **unendlich viele Lösungen**\n> wahre Aussage 0 = 0"
+    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = [[leer 1]]5\n~ I − II: 0 = [[leer 1]]6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und verschieden, sie haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:\n\n~ 2 · I: 4x + 2y = 22\n~ II: 4x + 2y = 22\n~ 2 · I − II: 0 = [[leer 2]]0\n\n0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau ein Schnittpunkt\n> **genau eine Lösung**\n> x = …, y = …\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> kein gemeinsamer Punkt\n> **keine Lösung**\n> falsche Aussage wie 0 = 6\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> alle Punkte gemeinsam\n> **unendlich viele Lösungen**\n> wahre Aussage 0 = 0"
    },
    {
     "typ": "text",
     "titel": "Parameter bestimmen",
-    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p parallel zum Radweg r: 2x + y = 11 ist, mit r ident ist oder normal auf r steht?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel oder ident:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p sogar ident mit r ist, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel, kein gemeinsamer Punkt:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p und der Radweg r: 2x + y = 11 parallel und verschieden sind, ident sind oder normal aufeinander stehen?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p und r dann ident oder verschieden sind, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel und verschieden | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel und verschieden:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Parallel, ident oder normal",
+    "titel": "Übung 2: Parameter bestimmen",
     "aufgaben": [
      "m4-lb-fall",
      "m4-lb-param",
@@ -16110,7 +16110,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel und verschieden |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
    },
    {
     "typ": "aufgaben",
@@ -25321,7 +25321,7 @@ const PK_VORLAGEN=[
   "id": "pk-m4-lage",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "neu": "Fassung 3: Bei „Ident oder verschieden?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -29459,7 +29459,7 @@ function vkStadt(art){const F=vkStadtG(),X=F.X,Y=F.Y;let s=F.s;
   s+=svgL(X(0),Y(5),X(2.7),Y(-0.4),'#1e8449',3,'8 6');s+=abT(X(0.45),Y(5.5),'q',{s:15,c:'#1e8449',a:'start'});
   s+=vkPkt(X,Y,[4,3],'S','#c0392b','r')+vkPkt(X,Y,[2,1],'','#555');
   s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,92,'Radweg q: 2x + y = 5',{s:13,b:1,c:'#1e8449'});
-  s+=svgT(300,130,'q und r sind parallel:',{s:13,c:'#333'})+svgT(300,148,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
+  s+=svgT(300,130,'q und r sind parallel',{s:13,c:'#333'})+svgT(300,148,'und verschieden:',{s:13,c:'#333'})+svgT(300,166,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
   s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
 ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = c (blau). Verändere a und c mit den Reglern: Rechts steht, was beim Lösen des Gleichungssystems herauskommt.',init(box){
   box.classList.add('par');let a=3,c=24;const cid='lgsc'+Math.random().toString(36).slice(2,8);
@@ -29468,7 +29468,7 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
   const c1=animCtl(box);c1.classList.add('par-sl');
   const Sa=animSlider(c1,'a',-3,9,0.5,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
-  [['schneidend',3,24],['normal',-1.5,18],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
+  [['schneidend',3,24],['normal',-1.5,18],['parallel und verschieden',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
   function mal(){const F=vkStadtG(),X=F.X,Y=F.Y,m=6-a,rs=33-c;let s=F.s;
     const fy=x=>(c-a*x)/3,id=m===0&&rs===0;
     s+=`<clipPath id="${cid}"><rect x="${f1(X(-1))}" y="${f1(Y(11))}" width="${f1(X(11)-X(-1))}" height="${f1(Y(-0.4)-Y(11))}"/></clipPath>`;
@@ -29476,7 +29476,7 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
     let txt,st,kurz;
     if(m!==0){const x=rs/m,y=11-2*x,rw=2*a+3===0;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=(rw?vkRW(X,Y,[x,y],[1,-2],[2,1],'#c0392b',13):'')+vkPkt(X,Y,[x,y],'S','#c0392b',rw?'ol':x>8?'ol':'r');
       kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander '+(rw?'im rechten Winkel ':'')+'in S = ('+abZ(x)+' | '+abZ(y)+').'+(rw?' Skalarprodukt der Normalvektoren: −1,5 · 2 + 3 · 1 = 0.':'')}
-    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel.'}
+    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel und verschieden.'}
     else{st='unendlich viele Lösungen';kurz='0 = 0 ist wahr';txt='II ist das Dreifache von I: Beide Gleichungen beschreiben dieselbe Gerade.'}
     const II=(a===0?'':(a===1?'':a===-1?'−':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
     const col=m!==0?'#c0392b':rs!==0?'#d35400':'#1e8449';
@@ -33585,7 +33585,7 @@ const BILDER={
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
- radwege:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
+ radwege:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und verschieden, sie haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
  /* M4 Darstellungsformen von Geraden (patch130) */
  seilbahn:{neben:true,w:250,h:280,mw:250,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
  seilsteigung:{neben:true,w:250,h:280,mw:250,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
@@ -33972,10 +33972,10 @@ const BILDER={
  achsen:{neben:true,w:358,h:260,mw:358,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
  /* M4 Lage zweier Geraden (patch125) */
  zweiboote:{neben:true,w:290,h:300,mw:290,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Vektor r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Vektor v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
- lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
+ lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele und verschiedene Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
   svg:()=>{let s='';const pan=(x0,ti,t2,f)=>{s+=`<rect x="${x0}" y="20" width="168" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>`+f(x0)+svgT(x0+84,196,ti,{s:14,a:'middle',b:1})+svgT(x0+84,216,t2,{s:12,a:'middle',c:'#555'})};
    pan(8,'schneidend','genau ein Punkt S',x=>svgL(x+14,150,x+154,46,'#c0392b',3)+svgL(x+14,62,x+154,138,'#1f4e9e',3)+`<circle cx="${x+84}" cy="98" r="5" fill="#222"/>`+svgT(x+84,84,'S',{s:14,a:'middle',b:1}));
-   pan(196,'parallel','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
+   pan(196,'parallel und verschieden','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
    pan(384,'ident','alle Punkte gemeinsam',x=>svgL(x+14,140,x+154,50,'#c0392b',6)+svgL(x+14,140,x+154,50,'#1f4e9e',2.4,'10 8'));return s}},
  /* M8 Vektoren (patch127): Schreibweise wie in M4 */
  'm8-vadd':{h:270,alt:'Gitter mit drei Vektoren. Blau a gleich 4, 1 vom Ursprung aus. Rot b gleich 1, 2 an der Spitze von a angehängt. Grün die Summe a plus b gleich 5, 3 vom Ursprung zur Spitze von b.',
@@ -34233,7 +34233,7 @@ const BILDER={
  'wk-punkt':{w:260,h:115,mw:260,alt:'Gerade g. Der grüne Punkt Q liegt auf g (Q ∈ g), der rote Punkt R liegt neben g (R ∉ g).',svg:()=>wkSk('wk-punkt')},
  'wk-bewegung':{w:260,h:115,mw:260,alt:'Bewegung auf einer Geraden: Positionen bei t = 0, 1, 2 und 3. Von jeder Position zur nächsten führt derselbe blaue Vektor v, der Weg in einer Zeiteinheit.',svg:()=>wkSk('wk-bewegung')},
  'wk-schneidend':{w:260,h:115,mw:260,alt:'Zwei Geraden g (blau) und h (orange) schneiden einander im Punkt S.',svg:()=>wkSk('wk-schneidend')},
- 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
+ 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele und verschiedene Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
  'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
  'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
  'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
@@ -34273,17 +34273,17 @@ const BILDER={
    s+=vkPkt(X,Y,[1,2],'P','#1f4e9e','ol');
    [['A',2,'ul'],['B',-1,'ul'],['C',0.5,'ol'],['D',3,'ul']].forEach(([n,t,pos])=>{s+=vkPkt(X,Y,g(t),n,'#c0392b',pos)});
    return s}},
- 'lage-pi':{w:480,h:318,mw:480,neben:true,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
+ 'lage-pi':{w:480,h:318,mw:480,neben:true,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel und verschieden, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
   svg:()=>{let s='';const pan=(ox,tit,unten,zweite)=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:26,ox,oy:250,lab:false}),X=F.X,Y=F.Y;let q=F.s;
      q+=svgT(ox,18,tit,{s:14,b:1});
      q+=svgL(X(1.25),Y(0),X(7),Y(7.667),'#1f4e9e',3)+svgT(X(7)-4,Y(7.667)+20,'g',{s:15,b:1,c:'#1f4e9e',a:'end'});
      q+=vkPkt(X,Y,[2,1],'P','#1f4e9e','ul');
      q+=zweite(X,Y);q+=unten.map((u,i)=>svgT(ox,276+18*i,u,{s:13,b:i===2?1:0})).join('');return q};
-   s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#7d3c98',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[2,5],'K','#7d3c98','ol'));
+   s+=pan(14,'parallel und verschieden',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#7d3c98',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[2,5],'K','#7d3c98','ol'));
    s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#7d3c98',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#7d3c98',a:'start'})+vkPkt(X,Y,[5,5],'R','#7d3c98','ul'));
    return s}},
  'nv-herleitung':{neben:true,w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Vektor n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Vektor führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
- 'nv-lage':{neben:true,w:306,h:280,mw:306,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
+ 'nv-lage':{neben:true,w:306,h:280,mw:306,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g und von g verschieden. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
  'sechseck-abc':{w:360,h:252,mw:360,alt:'Sechseck A B C D E F, gegenüberliegende Seiten sind parallel und gleich lang. Roter Vektor a von A nach B entlang der unteren Seite, blauer Vektor b von B nach C, grüner Vektor c von C nach D. Die Seiten D E, E F und F A sind grau.',
   svg:()=>{const F=vkGitter({x0:-2.6,x1:5.6,y0:-0.7,y1:4.6,u:40,ox:16,oy:236,lab:false}),X=F.X,Y=F.Y,P={A:[0,0],B:[3,0],C:[5,2],D:[3,4],E:[0,4],F:[-2,2]};let s='';
    s+=`<path d="M${['A','B','C','D','E','F'].map(k=>f1(X(P[k][0]))+','+f1(Y(P[k][1]))).join(' L')} Z" fill="#f3f6fb" stroke="none"/>`;
@@ -36035,7 +36035,7 @@ const SK_FOTO = {
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
-  lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
+  lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },

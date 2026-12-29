@@ -910,18 +910,19 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 > **Lage zweier Geraden**
 > | Lage | gemein­same Punkte | Richtungs­vektoren |
 > | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |
-> | parallel | keiner | parallel und Q ∉ g |
-> | ident | unend­lich viele | parallel und Q ∈ g |
+> | parallel und ver­schie­den | keiner | parallel, Q ∉ g |
+> | ident | unend­lich viele | parallel, Q ∈ g |
+> Auch idente Geraden sind zueinander parallel. Haben zwei parallele Geraden keinen gemeinsamen Punkt, sagt man darum „parallel und verschieden“.
 
 Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?
 
 Beim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander.""")
 
-T('Parallel oder ident?', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**
+T('Parallel: verschieden oder ident?', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**
 
 [[Klick]]
 
-Nach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?
+Nach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel. Sind sie verschieden oder sogar ident? Dazu prüft man: Liegt der bekannte Punkt der anderen Geraden auch auf g?
 
 [[Bild lage-pi]]
 
@@ -931,7 +932,7 @@ Nach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[ve
 ~ 2 = 2 + 3t, also t = 0
 ~ 5 = 1 + 4t, also t = 1
 
-Verschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.
+Verschiedene t: K ∉ g. Die Kurse k und g sind parallel und verschieden. Das Kajak kreuzt den Kurs des Segelboots nie.
 
 [[Klick]]
 
@@ -1009,7 +1010,7 @@ A('Übung 2: Schnittpunkt und Bewegungen', ['m4-lg-schnitt', 'm4-lg-treffen', 'm
 T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 | Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |
 | schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |
-| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |
+| parallel und ver­schie­den | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |
 | ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |
 | Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |
 | rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |
@@ -1021,7 +1022,7 @@ A('Selbsttest', ['m4-lg-buchst', 'm4-lg-st-schiffe'])
 
 PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
-              'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
+              'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
               'schritte': _s})
 
@@ -1137,11 +1138,11 @@ Man vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:
 
 [[Klick]]
 
-h ist nicht ident mit g: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.
+h und g sind parallel und verschieden, nicht ident: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.
 
 > **Zwei Geraden in Gleichungsform**
 > [[Bild mb-zweigl]]
-> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.
+> Parallele Normalvektoren: Die Geraden sind parallel. Ist die ganze Gleichung ein Vielfaches der anderen, sind sie ident, sonst verschieden.
 > Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander.""")
 
 A('Übung 2: Zeichnen und vergleichen', ['m4-nv-achsen', 'm4-nv-lage'])
@@ -1392,7 +1393,7 @@ Subtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:
 ~ II: 2x + y = [[leer 1]]5
 ~ I − II: 0 = [[leer 1]]6
 
-0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.
+0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und verschieden, sie haben keinen gemeinsamen Punkt.
 
 In einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:
 
@@ -1410,7 +1411,7 @@ In einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit
 > **genau eine Lösung**
 > x = …, y = …
 > ~~
-> **parallel**
+> **parallel und verschieden**
 > [[Skizze wk-parallel]]
 > kein gemeinsamer Punkt
 > **keine Lösung**
@@ -1422,13 +1423,13 @@ In einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit
 > **unendlich viele Lösungen**
 > wahre Aussage 0 = 0""")
 
-T('Parameter bestimmen', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p parallel zum Radweg r: 2x + y = 11 ist, mit r ident ist oder normal auf r steht?**
+T('Parameter bestimmen', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p und der Radweg r: 2x + y = 11 parallel und verschieden sind, ident sind oder normal aufeinander stehen?**
 
 [[Klick]]
 
 Man vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.
 
-**Parallel oder ident:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p sogar ident mit r ist, entscheidet die rechte Seite: 3 · 11 = 33.
+**Parallel:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p und r dann ident oder verschieden sind, entscheidet die rechte Seite: 3 · 11 = 33.
 
 [[Klick]]
 
@@ -1442,7 +1443,7 @@ Man vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.
 [[Klick]]
 
 | a und c | [[+]] Lage von p zu r | [[++]] Lösungen |
-| a = 6, c ≠ 33 | parallel | keine |
+| a = 6, c ≠ 33 | parallel und verschieden | keine |
 | a = 6, c = 33 | ident | unendlich viele |
 | a ≠ 6 | schneidend | genau eine |
 | a = −1,5 | schneidend im rechten Winkel | genau eine |
@@ -1452,16 +1453,16 @@ Man vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.
 [[Animation lgsparam]]
 
 > **Parameter bestimmen**
-> **parallel, kein gemeinsamer Punkt:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.
+> **parallel und verschieden:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.
 > **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.
 > **normal:** Das Skalarprodukt der Normalvektoren ist 0.""")
 
-A('Übung 2: Parallel, ident oder normal', ['m4-lb-fall', 'm4-lb-param', 'm4-lb-parallel', 'm4-lb-ident', 'm4-lb-normal'])
+A('Übung 2: Parameter bestimmen', ['m4-lb-fall', 'm4-lb-param', 'm4-lb-parallel', 'm4-lb-ident', 'm4-lb-normal'])
 
 T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 | Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |
 | genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |
-| keine Lösung | falsche Aussage wie 0 = 6: parallel |
+| keine Lösung | falsche Aussage wie 0 = 6: parallel und verschieden |
 | unendlich viele | wahre Aussage 0 = 0: ident |
 | normal | Skalarprodukt der Normalvektoren ist 0 |
 
@@ -1472,7 +1473,7 @@ A('Selbsttest', ['m4-lb-buchst', 'm4-lb-st-2aus5', 'm4-lb-st-laser'])
 PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
-                        'Parameter so bestimmen, dass die Geraden parallel oder ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.',
+                        'Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 
@@ -3036,7 +3037,7 @@ for _p in PAKETE:
 for _p in PAKETE:
     if _p['id'] == 'pk-m4-lage':
         _p['v'] = 3
-        _p['neu'] = 'Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. ' + _p['neu']
+        _p['neu'] = 'Fassung 3: Bei „Ident oder verschieden?“ beantwortest du zum Schluss die Frage. ' + _p['neu']
 # Johannes 29.12., 15:25: Schnittpunkt mit Parameterform und Gleichung kommt bei der Matura nicht vor, Aufgabe nur in der Bank
 for _p in PAKETE:
     if _p['id'] == 'pk-m4-lgs':
