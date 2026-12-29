@@ -4958,7 +4958,7 @@
        "weiter": "Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Es käme in jeder Sekunde {m} m weiter."
       },
       "neben": true,
-      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck mit Δt und Δy. Zieh P entlang der Kurve."
      }
     ]
    },
@@ -5139,36 +5139,7 @@
    {
     "typ": "text",
     "titel": "Brüche und Wurzeln ableiten",
-    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.\n\n**Beispiel 1: f(x) = [[1 | x]]**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ f(x) = [[1 | x]] = x⁻¹\n~ f′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2. Die Ableitung ist immer negativ, der Graph fällt überall.\n\n**Beispiel 2: g(x) = √x**\n\n[[Klick]]\n\n~ g(x) = √x = x[[^½]]\n~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½. Je größer x ist, desto kleiner ist die Ableitung: Der Graph wird immer flacher.\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und ⁿ√x = x[[^1/n]]\n\nIn der Formelsammlung steht die Regel genau so, mit q statt n.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 4,
-      "ystep": 0.5,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "1/x",
-        "von": 0.25,
-        "bis": 9
-       },
-       {
-        "name": "g",
-        "f": "sqrt(x)",
-        "von": 0,
-        "bis": 9,
-        "strich": ""
-       }
-      ],
-      "neben": true,
-      "unter": "Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher."
-     }
-    ]
+    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.\n\n**Beispiel 1: f(x) = [[1 | x]]**\n\n[[Klick]]\n\n~ f(x) = [[1 | x]] = x⁻¹\n~ f′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2.\n\n**Beispiel 2: g(x) = √x**\n\n[[Klick]]\n\n~ g(x) = √x = x[[^½]]\n~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½.\n\n**Beispiel 3: h(x) = ³√(x²)**\n\n[[Klick]]\n\n~ h(x) = ³√(x²) = x[[^2/3]]\n~ h′(x) = [[2 | 3]] · x[[^−1/3]] = [[2 | 3 · ³√x]]\n\nDie neue Hochzahl ist [[2 | 3]] − 1 = −[[1 | 3]].\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Zuerst als Potenz schreiben:\n> ~ [[1 | xⁿ]] = x⁻ⁿ      ⁿ√x = x[[^1/n]]      ⁿ√(xᵐ) = x[[^m/n]]\n\nIn der Formelsammlung steht die Regel genau so, mit q statt n."
    },
    {
     "typ": "text",
@@ -5376,7 +5347,7 @@
        "weiter": "Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche."
       },
       "neben": true,
-      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
      }
     ]
    },
@@ -5455,7 +5426,7 @@
        {
         "x": 4.2,
         "y": 66,
-        "t": "Tangente",
+        "t": "Tangente y",
         "pos": "r",
         "punkt": false
        }
@@ -5690,6 +5661,43 @@
      "m6-ga-fstrich-2aus5",
      "m6-ga-sattel",
      "m6-ga-param-linear"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne waagrechte Tangente: Bruch und Wurzel",
+    "text": "Nicht jeder Graph hat eine waagrechte Tangente.\n\n**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n• f fällt überall: Der Graph von f′ liegt unter der x-Achse.\n• g steigt überall: Der Graph von g′ liegt über der x-Achse.\n• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.\n\nDas passt zu den Ableitungsregeln:\n\n~ f′(x) = −[[1 | x²]] ist immer negativ\n~ g′(x) = [[1 | 2√x]] ist immer positiv",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "1/x",
+        "von": 0.25,
+        "bis": 6,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "name": "g",
+        "f": "sqrt(x)",
+        "von": 0,
+        "bis": 6,
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "neben": true,
+      "unter": "Blau: f(x) = 1/x. Grün: die Wurzelfunktion g."
+     }
     ]
    },
    {

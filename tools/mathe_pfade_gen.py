@@ -243,7 +243,7 @@ g_tan_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax
   'kurven':[{'name':'s','f':'x^2'}],
   'sekante':{'modus':'tangente','b':3,'von':0,'bis':5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Momentane Geschwindigkeit',
     'weiter':'Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Es käme in jeder Sekunde {m} m weiter.'},
-  'neben':True,'unter':'Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve.'}
+  'neben':True,'unter':'Blau: der Weg s(t) = t². Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck mit Δt und Δy. Zieh P entlang der Kurve.'}
 T('Die Ableitungsfunktion',"""Das Auto fährt an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t in Sekunden).
 
 **Frage: Wie schnell ist es 1, 2, 3, 4 und 5 Sekunden nach dem Start?**
@@ -388,21 +388,16 @@ Nach 3 Sekunden sind es v(3) = 5 + 6 = 11 m/s.
 
 A('Übung 3: Regeln anwenden',['m-d-ableitung','m6-d-potenz','m6-ar-summe','m6-ar-param-abc','m6-ar-param-stelle'])
 
-g_bruchwurzel={'x':'x','y':'y','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':4,'ystep':0.5,
-  'kurven':[{'name':'f','f':'1/x','von':0.25,'bis':9},{'name':'g','f':'sqrt(x)','von':0,'bis':9,'strich':''}],
-  'neben':True,'unter':'Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher.'}
 T('Brüche und Wurzeln ableiten',"""Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.
 
 **Beispiel 1: f(x) = [[1 | x]]**
 
 [[Klick]]
 
-[[Grafik 1]]
-
 ~ f(x) = [[1 | x]] = x⁻¹
 ~ f′(x) = −1 · x⁻² = −[[1 | x²]]
 
-Die neue Hochzahl ist −1 − 1 = −2. Die Ableitung ist immer negativ, der Graph fällt überall.
+Die neue Hochzahl ist −1 − 1 = −2.
 
 **Beispiel 2: g(x) = √x**
 
@@ -411,13 +406,23 @@ Die neue Hochzahl ist −1 − 1 = −2. Die Ableitung ist immer negativ, der Gr
 ~ g(x) = √x = x[[^½]]
 ~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]
 
-Die neue Hochzahl ist ½ − 1 = −½. Je größer x ist, desto kleiner ist die Ableitung: Der Graph wird immer flacher.
+Die neue Hochzahl ist ½ − 1 = −½.
+
+**Beispiel 3: h(x) = ³√(x²)**
+
+[[Klick]]
+
+~ h(x) = ³√(x²) = x[[^2/3]]
+~ h′(x) = [[2 | 3]] · x[[^−1/3]] = [[2 | 3 · ³√x]]
+
+Die neue Hochzahl ist [[2 | 3]] − 1 = −[[1 | 3]].
 
 > **Potenzregel für alle Hochzahlen**
 > ~ (x[[^q]])′ = q · x[[^q − 1]]
-> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und ⁿ√x = x[[^1/n]]
+> Zuerst als Potenz schreiben:
+> ~ [[1 | xⁿ]] = x⁻ⁿ      ⁿ√x = x[[^1/n]]      ⁿ√(xᵐ) = x[[^m/n]]
 
-In der Formelsammlung steht die Regel genau so, mit q statt n.""",[g_bruchwurzel])
+In der Formelsammlung steht die Regel genau so, mit q statt n.""")
 
 T('Ableiten mit Technologie',"""Bei der Matura darfst du Technologie verwenden. Die Regeln brauchst du trotzdem, zum Kontrollieren und um das Ergebnis zu verstehen.
 
@@ -551,7 +556,7 @@ g_sonne={'x':'t in Wochen','y':'h in cm','xmin':0,'xmax':5,'xstep':1,'ymin':0,'y
   'kurven':[{'name':'h','f':'9*x^2-x^3'}],
   'sekante':{'modus':'tangente','b':2,'von':0,'bis':5,'schritt':0.1,'var':'t','fn':'h','bn':'t','ex':'Woche','ey':'cm','er':'cm pro Woche','was':'Wachstumsgeschwindigkeit',
     'weiter':'Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche.'},
-  'neben':True,'unter':'Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve.'}
+  'neben':True,'unter':'Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve.'}
 T('Wie schnell wächst sie genau jetzt?',"""Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:
 
 ~ h(t) = 9t² − t³
@@ -666,7 +671,7 @@ A('Übung 2: Stellen mit vorgegebener Steigung',['m6-aa-steigung-minus2','m6-aa-
 
 g_tan24={'x':'t in Wochen','y':'h in cm','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':120,'ystep':20,
   'kurven':[{'name':'h','f':'9*x^2-x^3'},{'f':'24*x-20','von':0.83,'farbe':'#7d3c98','strich':''}],
-  'marken':[{'x':2,'y':28,'t':'P(2 | 28)','pos':'ol'},{'x':3,'y':52,'t':'(3 | 52)','pos':'ur'},{'x':4.2,'y':66,'t':'Tangente','pos':'r','punkt':False}],
+  'marken':[{'x':2,'y':28,'t':'P(2 | 28)','pos':'ol'},{'x':3,'y':52,'t':'(3 | 52)','pos':'ur'},{'x':4.2,'y':66,'t':'Tangente y','pos':'r','punkt':False}],
   'neben':True,'unter':'Blau: h(t) = 9t² − t³. Lila: die Tangente in P(2 | 28). So ginge es mit gleichbleibend 24 cm pro Woche weiter.'}
 T('Die Tangente: gleichmäßig weiter',"""Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.
 
@@ -856,6 +861,26 @@ Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte 
 • Den Vorzeichenwechsel nicht prüfen""",[g_hstrich])
 
 A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-param-linear'])
+
+g_ohnetan={'x':'x','y':'y','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':4,'ystep':1,
+  'kurven':[{'name':'f','f':'1/x','von':0.25,'bis':6,'farbe':'#1f4e9e','strich':''},{'name':'g','f':'sqrt(x)','von':0,'bis':6,'farbe':'#1e8449','strich':''}],
+  'neben':True,'unter':'Blau: f(x) = 1/x. Grün: die Wurzelfunktion g.'}
+T('Ohne waagrechte Tangente: Bruch und Wurzel',"""Nicht jeder Graph hat eine waagrechte Tangente.
+
+**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+• f fällt überall: Der Graph von f′ liegt unter der x-Achse.
+• g steigt überall: Der Graph von g′ liegt über der x-Achse.
+• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.
+
+Das passt zu den Ableitungsregeln:
+
+~ f′(x) = −[[1 | x²]] ist immer negativ
+~ g′(x) = [[1 | 2√x]] ist immer positiv""",[g_ohnetan])
 
 g_wer={'x':'x','y':'y','xmin':-1,'xmax':3.5,'xstep':0.5,'ymin':-2,'ymax':3,'ystep':1,
   'kurven':[{'name':'A','f':'-x^2+2*x','farbe':'#1f4e9e'},{'name':'B','f':'-x^3/3+x^2+1','farbe':'#7d3c98','strich':'7 5'}],

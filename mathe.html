@@ -876,7 +876,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
     const L=Math.hypot(X(xb)-X(xa),Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))||1,ux=(X(xb)-X(xa))/L,uy=(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))/L,sg=e===ends[1]?-1:1;
     const cx=e.px+sg*ux*Math.min(52,L/3),cy=e.py+sg*uy*Math.min(52,L/3);const xm=x0+(cx-58)/(560-58-24)*(x1-x0);
     const below=F(xm)>=fp+m*(xm-p)-1e-9;let nx=-uy,ny=ux;if((ny>0)!==below){nx=-nx;ny=-ny}const dd=36*Math.abs(uy)+9*Math.abs(ux)+6;
-    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente','middle']))})}
+    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente y','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente y','middle']))})}
   /* Nach rechts: erst waagrecht, dann senkrecht. Nach links (am rechten Rand): erst senkrecht, dann waagrecht, damit das Dreieck unter der Tangente liegt.
      Beschriftet werden Breite und Höhe von links nach rechts gelesen: Δx = |d|, Δf = m · |d| */
   const D=Math.abs(d),hy=d>0?fp:fq,vx=d>0?q:p;
@@ -9377,7 +9377,7 @@ const BANK=[
 {id:'m6-ae-sek-tab',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Auto an der Ampel',text:'Ein Auto fährt an der Ampel los. Nach t Sekunden hat es den Weg s(t) = t² zurückgelegt (s in Metern). Wie schnell ist es genau 3 Sekunden nach dem Start? Stell dazu den Punkt B nacheinander auf die Zeitpunkte b aus der Tabelle und trag jeweils die mittlere Geschwindigkeit im Zeitintervall [3; b] ein. Werte wie 3,01 tippst du im Feld b ein.',papier:'Ein Auto fährt an der Ampel los. Nach t Sekunden hat es den Weg s(t) = t² zurückgelegt (s in Metern). Berechne die mittlere Geschwindigkeit im Zeitintervall [3; b]. Welcher Zahl nähern sich die Ergebnisse?',graph:{x:'t in s',y:'s in m',xmin:0,xmax:6,xstep:1,ymin:0,ymax:36,ystep:4,kurven:[{name:'s',f:'x^2'}],sekante:{a:3,b:5,von:0,bis:6,schritt:0.1,var:'t',fn:'s',ex:'s',ey:'m',er:'m/s',was:'Mittlere Geschwindigkeit im Zeitintervall'}},tab:[['b in s','5','4','3,5','3,1','3,01'],['mittlere Geschwindigkeit in m/s','?8','?7','?6,5','?6,1','?6,01']],hint:'Unter dem Graphen steht für jedes b die Rechnung und das Ergebnis. Den Wert 3,01 kannst du nicht ziehen, den tippst du im Feld b ein.',lsg:'Mittlere Geschwindigkeit = [[s(b) − s(3) | b − 3]]. Zum Beispiel für b = 4: [[16 m − 9 m | 4 s − 3 s]] = 7 m/s. Je näher b an 3 liegt, desto näher liegt das Ergebnis bei 6 m/s.'},
 {id:'m6-ae-tacho',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Was zeigt der Tacho?',text:'Das Auto von vorhin: s(t) = t² (s in Metern, t in Sekunden). In den Zeitintervallen [3; 4], [3; 3,1] und [3; 3,01] beträgt die mittlere Geschwindigkeit 7 m/s, 6,1 m/s und 6,01 m/s. Welche Geschwindigkeit zeigt der Tacho genau 3 Sekunden nach dem Start? Gib das Ergebnis in m/s an.',f:'6',u:'m/s',std:'m/s',gr:'eine Geschwindigkeit',tol:0.001,hint:'Welcher Zahl kommen 7; 6,1; 6,01; … immer näher?',lsg:'Die mittleren Geschwindigkeiten 8; 7; 6,5; 6,1; 6,01 … nähern sich 6 m/s. Genau 3 Sekunden nach dem Start fährt das Auto also mit 6 m/s. Das sind 6 · 3,6 = 21,6 km/h.',err:[['6.01','6,01 m/s ist noch eine mittlere Geschwindigkeit, nämlich über 0,01 Sekunden. Gesucht ist die Zahl, der sich die Ergebnisse immer weiter nähern.'],['6.1','6,1 m/s ist die mittlere Geschwindigkeit im Intervall [3; 3,1]. Mach das Intervall noch kürzer.'],['7','7 m/s ist die mittlere Geschwindigkeit im Intervall [3; 4]. Mach das Intervall kürzer.'],['9','9 ist der Weg s(3) in Metern, keine Geschwindigkeit.'],['3','Das ist die mittlere Geschwindigkeit seit dem Start: 9 m in 3 s. Das Auto wird aber immer schneller.']]},
 {id:'m6-ae-fall',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Fallender Stein: Geschwindigkeit nach 2 s',text:'Ein Stein fällt von einer Brücke. Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen. Es gilt s(2) = 20, s(3) = 45, s(2,1) = 22,05 und s(2,01) = 20,2005. Berechne die mittleren Geschwindigkeiten in den Zeitintervallen. Welcher Zahl nähern sie sich? Trag diese Zahl in die letzte Spalte ein.',tab:[['Zeitintervall in s','[2; 3]','[2; 2,1]','[2; 2,01]','genau bei t = 2'],['Geschwindigkeit in m/s','?25','?20,5','?20,05','?20']],fb:['Teile s(3) − s(2) durch die Zeit 3 − 2 = 1.','Rechne (22,05 − 20) : 0,1. Durch 0,1 teilen heißt: Komma eine Stelle nach rechts.','Rechne (20,2005 − 20) : 0,01. Durch 0,01 teilen heißt: Komma zwei Stellen nach rechts.','Schau, welcher Zahl sich 25; 20,5; 20,05 nähern.'],hint:'Mittlere Geschwindigkeit = (s(b) − s(2)) : (b − 2). Durch 0,1 teilen heißt: Komma eine Stelle nach rechts.',lsg:'[2; 3]: [[45 − 20 | 1]] = 25 m/s. [2; 2,1]: [[2,05 | 0,1]] = 20,5 m/s. [2; 2,01]: [[0,2005 | 0,01]] = 20,05 m/s. Die Werte nähern sich 20 m/s. Das passt zur Physik: Im freien Fall ist v = g · t = 10 m/s² · 2 s = 20 m/s.'},
-{id:'m6-ae-tangente-ablesen',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Tangentensteigung ablesen',text:'Abgebildet ist der Graph von f mit f(x) = 0,5 · x² + 1 und die Tangente y = k · x + d an der Stelle 2 (lila). Lies am grünen Steigungsdreieck Δx und Δy ab und bestimme die Steigung der Tangente. Das ist die momentane Änderungsrate f′(2).',graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:10,ystep:1,kurven:[{name:'f',f:'0.5*x^2+1',bis:4.2},{p:[]},{p:[[2,3],[3,3],[3,5]]},{name:'Tangente',f:'2*x-1',von:0.5,bis:5,at:150}],marken:[{x:2,y:3,t:'(2 | 3)',pos:'ol'},{x:2.5,y:3,t:'Δx',pos:'u',punkt:false},{x:3,y:4,t:'Δy',pos:'r',punkt:false}]},tab:[['Δx (nach rechts) =','?1'],['Δy (nach oben) =','?2'],['Steigung der Tangente: k = [[Δy | Δx]] =','?2']],formel:true,fol:{2:'c1/c0'},fb:['Zähle die Kästchen, um die das Dreieck nach rechts geht.','Zähle die Kästchen, um die das Dreieck nach oben geht.','Steigung = Höhe durch Breite, also Δy : Δx.'],fe:{2:[['3','3 ist der Funktionswert f(2). Gesucht ist die Steigung der Tangente.'],['c0/c1','Umgekehrt: Steigung = Höhe durch Breite, also Δy : Δx.']]},hint:'Steigung = Höhe des Dreiecks durch Breite des Dreiecks.',lsg:'Das Steigungsdreieck geht Δx = 1 nach rechts und Δy = 2 nach oben. k = [[2 | 1]] = 2, also ist die momentane Änderungsrate f′(2) = 2.'},
+{id:'m6-ae-tangente-ablesen',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Tangentensteigung ablesen',text:'Abgebildet ist der Graph von f mit f(x) = 0,5 · x² + 1 und die Tangente y = k · x + d an der Stelle 2 (lila). Lies am grünen Steigungsdreieck Δx und Δy ab und bestimme die Steigung der Tangente. Das ist die momentane Änderungsrate f′(2).',graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:10,ystep:1,kurven:[{name:'f',f:'0.5*x^2+1',bis:4.2},{p:[]},{p:[[2,3],[3,3],[3,5]]},{name:'Tangente y',f:'2*x-1',von:0.5,bis:5,at:150}],marken:[{x:2,y:3,t:'(2 | 3)',pos:'ol'},{x:2.5,y:3,t:'Δx',pos:'u',punkt:false},{x:3,y:4,t:'Δy',pos:'r',punkt:false}]},tab:[['Δx (nach rechts) =','?1'],['Δy (nach oben) =','?2'],['Steigung der Tangente: k = [[Δy | Δx]] =','?2']],formel:true,fol:{2:'c1/c0'},fb:['Zähle die Kästchen, um die das Dreieck nach rechts geht.','Zähle die Kästchen, um die das Dreieck nach oben geht.','Steigung = Höhe durch Breite, also Δy : Δx.'],fe:{2:[['3','3 ist der Funktionswert f(2). Gesucht ist die Steigung der Tangente.'],['c0/c1','Umgekehrt: Steigung = Höhe durch Breite, also Δy : Δx.']]},hint:'Steigung = Höhe des Dreiecks durch Breite des Dreiecks.',lsg:'Das Steigungsdreieck geht Δx = 1 nach rechts und Δy = 2 nach oben. k = [[2 | 1]] = 2, also ist die momentane Änderungsrate f′(2) = 2.'},
 {id:'m6-ae-limes',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',format:'typ1',gk:'AN 1.2',ti:'Grenzwert deuten',text:'Für eine Funktion f gilt [[lim b → 4]] [[f(b) − f(4) | b − 4]] = 3. Welche Aussage ist richtig?',opts:['Die Tangente an den Graphen von f an der Stelle 4 hat die Steigung 3, also f′(4) = 3.','Der Funktionswert an der Stelle 4 ist 3, also f(4) = 3.','Die Sekante durch die Punkte (3 | f(3)) und (4 | f(4)) hat die Steigung 3.','Man setzt b = 4 ein und erhält 3.','Der Graph von f hat an der Stelle 4 einen Hochpunkt.'],fb:['','Der Grenzwert ist eine Steigung, kein Funktionswert. f(4) kann eine ganz andere Zahl sein.','Das wäre die mittlere Änderungsrate im festen Intervall [3; 4]. Beim Grenzwert rückt b immer näher an 4 heran.','Mit b = 4 steht im Nenner 4 − 4 = 0. Durch 0 kann man nicht dividieren. Darum braucht man den Grenzwert.','An einem Hochpunkt ist die Tangente waagrecht, also f′(4) = 0 und nicht 3.'],hint:'lim heißt: b rückt immer näher an 4 heran. Was wird dabei aus der Sekante?',lsg:'Der Grenzwert der Sekantensteigungen ist die Steigung der Tangente an der Stelle 4, also die momentane Änderungsrate f′(4) = 3.'},
 {id:'m6-ar-tan-tab',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 3.1',ti:'Tangente verschieben: Geschwindigkeit des Autos',text:'Das Auto fährt an der Ampel los: s(t) = t² (s in Metern, t in Sekunden). Zieh den Punkt P auf die Zeitpunkte aus der Tabelle oder tippe t ein. Trag jeweils die momentane Geschwindigkeit v(t) ein. Das ist die Steigung der Tangente: Lies am grünen Steigungsdreieck Δt und Δy ab und rechne v = [[Δy | Δt]].',graph:{x:'t in s',y:'s in m',xmin:0,xmax:6,xstep:1,ymin:0,ymax:36,ystep:4,kurven:[{name:'s',f:'x^2'}],sekante:{modus:'tangente',b:3,von:0,bis:5,schritt:0.1,var:'t',fn:'s',ab:'v',bn:'t',ex:'s',ey:'m',er:'m/s',was:'Momentane Geschwindigkeit',selbst:true}},tab:[['t in s','1','2','4','5'],['v(t) in m/s','?2','?4','?8','?10']],hint:'Zieh P zum Beispiel auf t = 2. Das grüne Steigungsdreieck geht 2 s nach rechts und 8 m nach oben. Dann ist v(2) = 8 m : 2 s = 4 m/s.',lsg:'v(1) = 2, v(2) = 4, v(4) = 8 und v(5) = 10 (in m/s). Dazu kommt v(3) = 6 aus dem Lernpfad Änderungsraten.'},
 {id:'m6-ar-muster',typ:'mc',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 3.1',ti:'Formel für die Geschwindigkeit finden',text:'Für das Auto mit s(t) = t² hast du gefunden: v(1) = 2, v(2) = 4, v(3) = 6, v(4) = 8 und v(5) = 10. Welche Formel passt?',opts:['v(t) = 2t','v(t) = t²','v(t) = t + 2','v(t) = 2'],fb:['','Das ist der Weg s(t) selbst. Bei t = 3 ergibt t² den Wert 9, die Geschwindigkeit ist aber 6.','Passt bei t = 2, aber bei t = 3 wäre es 5 statt 6.','Die Geschwindigkeit ist nicht immer gleich: Das Auto wird immer schneller.'],hint:'Vergleiche t und v(t): Was musst du mit t tun, um v(t) zu bekommen?',lsg:'Die Geschwindigkeit ist immer doppelt so groß wie die Zeit: v(t) = s′(t) = 2t.'},
@@ -17699,7 +17699,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        "weiter": "Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Es käme in jeder Sekunde {m} m weiter."
       },
       "neben": true,
-      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck mit Δt und Δy. Zieh P entlang der Kurve."
      }
     ]
    },
@@ -17880,36 +17880,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Brüche und Wurzeln ableiten",
-    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.\n\n**Beispiel 1: f(x) = [[1 | x]]**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ f(x) = [[1 | x]] = x⁻¹\n~ f′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2. Die Ableitung ist immer negativ, der Graph fällt überall.\n\n**Beispiel 2: g(x) = √x**\n\n[[Klick]]\n\n~ g(x) = √x = x[[^½]]\n~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½. Je größer x ist, desto kleiner ist die Ableitung: Der Graph wird immer flacher.\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und ⁿ√x = x[[^1/n]]\n\nIn der Formelsammlung steht die Regel genau so, mit q statt n.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 4,
-      "ystep": 0.5,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "1/x",
-        "von": 0.25,
-        "bis": 9
-       },
-       {
-        "name": "g",
-        "f": "sqrt(x)",
-        "von": 0,
-        "bis": 9,
-        "strich": ""
-       }
-      ],
-      "neben": true,
-      "unter": "Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher."
-     }
-    ]
+    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.\n\n**Beispiel 1: f(x) = [[1 | x]]**\n\n[[Klick]]\n\n~ f(x) = [[1 | x]] = x⁻¹\n~ f′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2.\n\n**Beispiel 2: g(x) = √x**\n\n[[Klick]]\n\n~ g(x) = √x = x[[^½]]\n~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½.\n\n**Beispiel 3: h(x) = ³√(x²)**\n\n[[Klick]]\n\n~ h(x) = ³√(x²) = x[[^2/3]]\n~ h′(x) = [[2 | 3]] · x[[^−1/3]] = [[2 | 3 · ³√x]]\n\nDie neue Hochzahl ist [[2 | 3]] − 1 = −[[1 | 3]].\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Zuerst als Potenz schreiben:\n> ~ [[1 | xⁿ]] = x⁻ⁿ      ⁿ√x = x[[^1/n]]      ⁿ√(xᵐ) = x[[^m/n]]\n\nIn der Formelsammlung steht die Regel genau so, mit q statt n."
    },
    {
     "typ": "text",
@@ -18117,7 +18088,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        "weiter": "Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche."
       },
       "neben": true,
-      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
      }
     ]
    },
@@ -18196,7 +18167,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        {
         "x": 4.2,
         "y": 66,
-        "t": "Tangente",
+        "t": "Tangente y",
         "pos": "r",
         "punkt": false
        }
@@ -18431,6 +18402,43 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ga-fstrich-2aus5",
      "m6-ga-sattel",
      "m6-ga-param-linear"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne waagrechte Tangente: Bruch und Wurzel",
+    "text": "Nicht jeder Graph hat eine waagrechte Tangente.\n\n**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n• f fällt überall: Der Graph von f′ liegt unter der x-Achse.\n• g steigt überall: Der Graph von g′ liegt über der x-Achse.\n• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.\n\nDas passt zu den Ableitungsregeln:\n\n~ f′(x) = −[[1 | x²]] ist immer negativ\n~ g′(x) = [[1 | 2√x]] ist immer positiv",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "1/x",
+        "von": 0.25,
+        "bis": 6,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "name": "g",
+        "f": "sqrt(x)",
+        "von": 0,
+        "bis": 6,
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "neben": true,
+      "unter": "Blau: f(x) = 1/x. Grün: die Wurzelfunktion g."
+     }
     ]
    },
    {
@@ -26802,6 +26810,7 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
     if(ganz)s+=abKurve(F.d,X,Y2,F.x[0],F.x[1],id+'u','#c0392b',2.4,'6 5',0.5);
     if(x0>F.x[0]+1e-9)s+=abKurve(F.d,X,Y2,F.x[0],x0,id+'u','#c0392b',3.4);
     s+=abGerade(F,x0,y,m,X,Y1,id+'o','#7d3c98',3);
+    s+=abT(W-R-116,T1-12,'Tangente y',{a:'end',c:'#7d3c98',s:15});
     /* Steigungsdreieck nach rechts mit Δx = 1 (Johannes 23.12.), am rechten Rand weggelassen */
     const dre=x0+1<=F.x[1]+1e-9;
     if(dre){const A=[X(x0),Y1(y)],Bq=[X(x0+1),Y1(y)],C=[X(x0+1),Y1(y+m)];s+=`<g clip-path="url(#${id}o)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;

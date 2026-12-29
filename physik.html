@@ -876,7 +876,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
     const L=Math.hypot(X(xb)-X(xa),Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))||1,ux=(X(xb)-X(xa))/L,uy=(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))/L,sg=e===ends[1]?-1:1;
     const cx=e.px+sg*ux*Math.min(52,L/3),cy=e.py+sg*uy*Math.min(52,L/3);const xm=x0+(cx-58)/(560-58-24)*(x1-x0);
     const below=F(xm)>=fp+m*(xm-p)-1e-9;let nx=-uy,ny=ux;if((ny>0)!==below){nx=-nx;ny=-ny}const dd=36*Math.abs(uy)+9*Math.abs(ux)+6;
-    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente','middle']))})}
+    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente y','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente y','middle']))})}
   /* Nach rechts: erst waagrecht, dann senkrecht. Nach links (am rechten Rand): erst senkrecht, dann waagrecht, damit das Dreieck unter der Tangente liegt.
      Beschriftet werden Breite und Höhe von links nach rechts gelesen: Δx = |d|, Δf = m · |d| */
   const D=Math.abs(d),hy=d>0?fp:fq,vx=d>0?q:p;
@@ -4569,6 +4569,7 @@ ANIM.ableitungsgraph={unter:'Oben der Graph von f mit der Tangente im Punkt P un
     if(ganz)s+=abKurve(F.d,X,Y2,F.x[0],F.x[1],id+'u','#c0392b',2.4,'6 5',0.5);
     if(x0>F.x[0]+1e-9)s+=abKurve(F.d,X,Y2,F.x[0],x0,id+'u','#c0392b',3.4);
     s+=abGerade(F,x0,y,m,X,Y1,id+'o','#7d3c98',3);
+    s+=abT(W-R-116,T1-12,'Tangente y',{a:'end',c:'#7d3c98',s:15});
     /* Steigungsdreieck nach rechts mit Δx = 1 (Johannes 23.12.), am rechten Rand weggelassen */
     const dre=x0+1<=F.x[1]+1e-9;
     if(dre){const A=[X(x0),Y1(y)],Bq=[X(x0+1),Y1(y)],C=[X(x0+1),Y1(y+m)];s+=`<g clip-path="url(#${id}o)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
