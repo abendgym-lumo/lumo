@@ -1691,7 +1691,9 @@ Bei f wird bei jedem Schritt mit demselben Faktor multipliziert:
 
 ~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5
 
-f ist exponentiell mit c = f(0) = 2 und a = 1,5:
+Die ganze Höhe wird mit 1,5 multipliziert (grün), das ist ein Zuwachs um 50 % (rot).
+
+f ist exponentiell mit c = f(0) = 2 und a = 1,5:
 
 ~ f(x) = 2 · 1,5ˣ
 

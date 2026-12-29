@@ -3527,7 +3527,7 @@
    {
     "typ": "text",
     "titel": "Exponentiell oder linear?",
-    "text": "Zwei Funktionen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche ist exponentiell, welche ist linear? Wie lauten die Gleichungen?**\n\n[[Klick]]\n\n[[Bild ex-ablesen]]\n\nBei f wird bei jedem Schritt mit demselben Faktor multipliziert:\n\n~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5\n\nf ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt bei jedem Schritt 1 dazu. g ist linear mit d = 2 und k = 1:\n\n~ g(x) = x + 2\n\n> **Exponentiell oder linear?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start | d = f(0) | c = f(0) |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n> | gleich bleibt | Differenz | Quotient |"
+    "text": "Zwei Funktionen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche ist exponentiell, welche ist linear? Wie lauten die Gleichungen?**\n\n[[Klick]]\n\n[[Bild ex-ablesen]]\n\nBei f wird bei jedem Schritt mit demselben Faktor multipliziert:\n\n~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5\n\nDie ganze Höhe wird mit 1,5 multipliziert (grün), das ist ein Zuwachs um 50 % (rot).\n\nf ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt bei jedem Schritt 1 dazu. g ist linear mit d = 2 und k = 1:\n\n~ g(x) = x + 2\n\n> **Exponentiell oder linear?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start | d = f(0) | c = f(0) |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n> | gleich bleibt | Differenz | Quotient |"
    },
    {
     "typ": "text",

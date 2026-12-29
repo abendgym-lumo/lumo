@@ -15979,7 +15979,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Exponentiell oder linear?",
-    "text": "Zwei Funktionen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche ist exponentiell, welche ist linear? Wie lauten die Gleichungen?**\n\n[[Klick]]\n\n[[Bild ex-ablesen]]\n\nBei f wird bei jedem Schritt mit demselben Faktor multipliziert:\n\n~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5\n\nf ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt bei jedem Schritt 1 dazu. g ist linear mit d = 2 und k = 1:\n\n~ g(x) = x + 2\n\n> **Exponentiell oder linear?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start | d = f(0) | c = f(0) |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n> | gleich bleibt | Differenz | Quotient |"
+    "text": "Zwei Funktionen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche ist exponentiell, welche ist linear? Wie lauten die Gleichungen?**\n\n[[Klick]]\n\n[[Bild ex-ablesen]]\n\nBei f wird bei jedem Schritt mit demselben Faktor multipliziert:\n\n~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5\n\nDie ganze Höhe wird mit 1,5 multipliziert (grün), das ist ein Zuwachs um 50 % (rot).\n\nf ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt bei jedem Schritt 1 dazu. g ist linear mit d = 2 und k = 1:\n\n~ g(x) = x + 2\n\n> **Exponentiell oder linear?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start | d = f(0) | c = f(0) |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n> | gleich bleibt | Differenz | Quotient |"
    },
    {
     "typ": "text",
@@ -30539,12 +30539,14 @@ function exBild(art){let s='';
     s+=abT(X(2.35),Y(2.75),'f(x) = 2ˣ',{s:14,c:LF_B,a:'start'})+abT(X(2.35),Y(2.75)+18,'a = 2 > 1',{s:13,c:LF_B,a:'start'});
     s+=abT(X(-2.9),Y(3.35),'g(x) = 4 · 0,5ˣ',{s:14,c:LF_R,a:'start'})+abT(X(-2.9),Y(3.35)+18,'0 < a = 0,5 < 1',{s:13,c:LF_R,a:'start'});
     return s}
-  if(art==='ablesen'){const F=lfAx({x0:-2,x1:4,y0:0,y1:11,ux:46,uy:22,ox:32,oy:262,gx:1,gy:1,lx:1,ly:2,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;const f=x=>2*Math.pow(1.5,x);
-    for(let n=0;n<3;n++){s+=svgL(X(n),Y(f(n)),X(n+1),Y(f(n)),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(f(n)),X(n+1),Y(f(n+1))+2,LF_R,2.4)+abT(X(n+1)+6,(Y(f(n))+Y(f(n+1)))/2+5,'· 1,5',{s:14,c:LF_R,a:'start'})}
-    s+=exKurve(X,Y,f,-2,4,0,11,LF_B);
+  if(art==='ablesen'){const F=lfAx({x0:-1,x1:4,y0:0,y1:11,ux:56,uy:22,ox:32,oy:262,gx:1,gy:1,lx:1,ly:2,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;const f=x=>2*Math.pow(1.5,x);
+    for(let n=0;n<3;n++){s+=svgL(X(n),Y(f(n)),X(n+1),Y(f(n)),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(f(n)),X(n+1),Y(f(n+1))+2,LF_R,2.4)+abT(X(n+1)+6,(Y(f(n))+Y(f(n+1)))/2+5,'+ 50 %',{s:12,c:LF_R,a:'start'})}
+    s+=exKurve(X,Y,f,-1,4,0,11,LF_B);
+    for(let n=0;n<=3;n++)s+=svgL(X(n),Y(0),X(n),Y(n?f(n-1):f(n)),LF_G,2.6);
+    for(let n=0;n<3;n++){const xa=X(n),ya=Y(f(n))-6,xb=X(n+1),yb=Y(f(n+1))-7,yt=yb-26;s+=`<path d="M${f1(xa)} ${f1(ya)} C${f1(xa)} ${f1(yt)} ${f1(xb)} ${f1(yt)} ${f1(xb)} ${f1(yb-6)}" fill="none" stroke="${LF_G}" stroke-width="2.2"/><path d="M${f1(xb)} ${f1(yb)} l-4.5 -9 h9 z" fill="${LF_G}"/>`+abT((xa+xb)/2,yb-24,'· 1,5',{s:14,c:LF_G})}
     for(let n=0;n<=3;n++)s+=lfP(X,Y,[n,f(n)],'#222',4.4);
-    s+=abT(X(0)-10,Y(2)-14,'c = f(0) = 2',{s:14,a:'end'});
-    s+=abT(X(1.0),Y(9.6),'f(x) = 2 · 1,5ˣ',{s:14,c:LF_B,a:'start'});
+    s+=abT(X(0)-10,Y(2)-14,'c = 2',{s:14,a:'end'});
+    s+=abT(X(0.25),Y(10.1),'f(x) = 2 · 1,5ˣ',{s:14,c:LF_B,a:'start'});
     return s}
   if(art==='aufum'){const x0=30,W=270,p=0.47;
     s+=svgT(x0,22,'Neuwert: 100 %',{s:14,b:1});
@@ -30617,7 +30619,7 @@ ANIM.expkapital={unter:'10 000 € werden mit 5 % pro Jahr verzinst, die Zinsen 
   const c=animCtl(box);const bt=animBtn(c,'▶ Jahr für Jahr',los);bt.classList.add('pri');
   mal();text()}};
 /* ---------- Animation: Was bewirken c und a? ---------- */
-ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern. Der Punkt zeigt c auf der senkrechten Achse, die roten Pfeile zeigen: Ein Schritt nach rechts heißt mal a.',init(box){
+ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern. Der Punkt zeigt c auf der senkrechten Achse, die roten Pfeile zeigen, um wie viel Prozent sich f(x) bei einem Schritt nach rechts ändert.',init(box){
   box.classList.add('par');let c=1,a=2;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
@@ -30628,7 +30630,7 @@ ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern
   [['Wachstum',1,2],['Abnahme',6,0.5],['schnelles Wachstum',0.5,3],['a = 1',3,1]].forEach(([n,u,v])=>animBtn(c2,n,()=>{Sc.set(u);Sa.set(v)}));
   function mal(){const F=lfAx({x0:-3,x1:4,y0:0,y1:8,ux:40,uy:35,ox:30,oy:300,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;let s=F.s;const f=x=>c*Math.pow(a,x),eins=Math.abs(a-1)<1e-9;
     for(let n=0;n<3;n++){const y0=f(n),y1=f(n+1);if(y1>8||y0>8||Math.abs(Y(y1)-Y(y0))<12)break;
-      s+=svgL(X(n),Y(y0),X(n+1),Y(y0),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(y0),X(n+1),Y(y1)+(y1>y0?2:-2),LF_R,2.4)+abT(X(n+1)+6,(Y(y0)+Y(y1))/2+5,'· '+abZ(a),{s:14,c:LF_R,a:'start'})}
+      s+=svgL(X(n),Y(y0),X(n+1),Y(y0),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(y0),X(n+1),Y(y1)+(y1>y0?2:-2),LF_R,2.4)+abT(X(n+1)+6,(Y(y0)+Y(y1))/2+5,(a>1?'+ ':'− ')+abZ(Math.abs(Math.round((a-1)*100)))+' %',{s:14,c:LF_R,a:'start'})}
     s+=exKurve(X,Y,f,-3,4,0,8,LF_B,3);
     s+=lfP(X,Y,[0,c],'#222',4)+abT(X(0)-8,Y(c)-8,'c = '+abZ(c),{s:14,a:'end'});
     const term=(c===1?'':abZ(c)+' · ')+abZ(a)+'ˣ',p=Math.round((a-1)*100);
@@ -33373,7 +33375,7 @@ const BILDER={
  'ex-zwei-b':{w:312,h:292,neben:true,alt:'Fallende Exponentialfunktion durch P = (−1 | 6) und Q = (2 | 0,75). Sie schneidet die senkrechte Achse bei c = 3.',svg:()=>exBild2('zwei-b')},
  'ex-tabelle':{w:330,h:318,neben:true,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links rote Pfeile +1 nach unten, rechts mal 1,05. Von 0 nach −1 violett: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
  'ex-graphen':{w:340,h:308,neben:true,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
- 'ex-ablesen':{w:330,h:300,neben:true,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
+ 'ex-ablesen':{w:330,h:300,neben:true,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Grüne Bögen von Punkt zu Punkt: Die ganze Höhe wird mit 1,5 multipliziert. Rote Pfeile zeigen den Zuwachs: plus 50 Prozent. c = 2.',svg:()=>exBild('ablesen')},
  'ex-aufum':{w:330,h:190,neben:true,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
  'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
@@ -35697,7 +35699,7 @@ const SK_FOTO = {
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
-  expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
+  expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, also um 100 % größer.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
   lftarif: { k: ['▶ Losfahren'], neben: true, t: 'Tarif A (rot gestrichelt) und Tarif B (blau) für 0 bis 200 km.' },
