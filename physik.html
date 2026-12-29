@@ -882,7 +882,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
   /* Reihenfolge: zuerst das Steigungsdreieck (Beschriftung nah an den Seiten), dann P, dann „Tangente“ */
   const xT=`Δ${v} = ${sekN(D)}${S.ex?' '+S.ex:''}`,mx=(X(p)+X(q))/2;
   o+=L2(m>=0?[[mx,Y(hy)+20,xT,'middle'],[mx,Y(hy)-10,xT,'middle'],[mx,Y(hy)+36,xT,'middle'],[mx,Y(hy)+50,xT,'middle']]:[[mx,Y(hy)-10,xT,'middle'],[mx,Y(hy)+20,xT,'middle'],[mx,Y(hy)-26,xT,'middle'],[mx,Y(hy)-40,xT,'middle']],'#1e8449');
-  const re=X(vx)<465,dfT=`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`,my=(Y(fp)+Y(fq))/2+5,ya=Math.min(Y(fp),Y(fq)),yb=Math.max(Y(fp),Y(fq));
+  const re=X(vx)<465,dfT=`Δ${fn} = ${sekN(S.nk!=null?+(m*D).toFixed(S.nk):m*D)}${S.ey?' '+S.ey:''}`,my=(Y(fp)+Y(fq))/2+5,ya=Math.min(Y(fp),Y(fq)),yb=Math.max(Y(fp),Y(fq));
   const sR=[my,ya+16,yb-4].map(y=>[X(vx)+10,y,dfT,'start']),sL=[my,ya+16,yb-4].map(y=>[X(vx)-10,y,dfT,'end']);
   if(Math.abs(Y(fq)-Y(fp))>20)o+=L2(re?[...sR,...sL,[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']]:[[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],...sL,[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']],'#1e8449');
   const pT=`P(${sekN(p)} | ${S.nk!=null?sekN(+(+fp).toFixed(S.nk)):sekN(fp)})`,pl=X(p)<100,sa=pl?1:-1,an=pl?'start':'end',ab=pl?'end':'start';
@@ -1026,7 +1026,7 @@ document.addEventListener('pointerup',e=>einEnd(e,true));document.addEventListen
 document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if(!box)return;const id=box.dataset.gk,G=GK[id];if(!G||G.locked)return;const svg=box.querySelector('svg'),r=svg?.getBoundingClientRect();if(!r?.width)return;
   let px=(e.clientX-r.left)/r.width*560,py=(e.clientY-r.top)/r.height*340;if(px<50||px>544||py<28||py>298)return;px=Math.max(58,Math.min(536,px));py=Math.max(36,Math.min(290,py));const S=gSkala(G.t.graph);if(G.t.punkte){pkToggle(id,[S.iX(px),S.iY(py)]);delete GKC[id];pkZeig(id);return}TVAL[id]=[S.iX(px),S.iY(py)];LKSEL[id]={st:'neu'};box.innerHTML=klickSVG(id)});
 const sekSnap=(S,a,b)=>!!S.grenz&&Math.abs(b-a)<1e-9;
-function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
+function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=v=>sekN(S.nk!=null?+(+v).toFixed(S.nk):v);if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
   const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
   const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${S.nk!=null?n(+(+fp).toFixed(S.nk)):n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
   /* selbst:true (Übung): Lumo zeichnet das Steigungsdreieck, die Lernenden lesen ab und rechnen selbst */
@@ -13716,9 +13716,9 @@ const SK_KURZ = {
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
   ],
   'v-m6-ableitungsregeln': [
-    ' Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.',
-    '¶Im nächsten Schritt suchst du mit dem Werkzeug',
-    ['**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', '**Und beim Sinus?** Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
+    ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
+    '¶Zieh P an verschiedene Stellen und vergleiche',
+    ['Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', 'Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
   ],
   'v-m6-ableitung-anwenden': [
     ['**Zieh P auf t = 2. Wie steil ist die Tangente dort?**', '**Wie steil ist die Tangente an der Stelle t = 2?**'],

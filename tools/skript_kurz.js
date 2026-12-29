@@ -43,9 +43,9 @@ const SK_KURZ = {
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
   ],
   'v-m6-ableitungsregeln': [
-    ' Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.',
-    '¶Im nächsten Schritt suchst du mit dem Werkzeug',
-    ['**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', '**Und beim Sinus?** Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
+    ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
+    '¶Zieh P an verschiedene Stellen und vergleiche',
+    ['Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', 'Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
   ],
   'v-m6-ableitung-anwenden': [
     ['**Zieh P auf t = 2. Wie steil ist die Tangente dort?**', '**Wie steil ist die Tangente an der Stelle t = 2?**'],

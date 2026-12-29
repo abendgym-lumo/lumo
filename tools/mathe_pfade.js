@@ -4911,20 +4911,20 @@
  {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
-  "v": 11,
-  "neu": "Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
+  "v": 12,
+  "neu": "Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
-  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 80 Minuten.",
+  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Im [[Lernpfad: Änderungsraten]] hast du ausgerechnet, wie schnell das Auto an der Ampel 3 Sekunden nach dem Start fährt: 6 m/s. Dafür hast du die Sekante immer näher an die Tangente geschoben.\n\n**Frage: Und wie schnell fährt es nach 4 Sekunden? Nach 10 Sekunden? Musst du jedes Mal von vorne anfangen?**\n\n[[Klick]]\n\nZum Glück nicht. In diesem Lernpfad findest du heraus:\n1. Die Ableitung ist selbst eine Funktion: die **Ableitungsfunktion** f′.\n2. Für Potenzen wie x², x³ oder x⁵ gibt es eine einfache Regel.\n3. Mit drei weiteren Regeln leitest du jede Polynomfunktion in einer Zeile ab.\n4. Auch eˣ, sin(x) und cos(x) lassen sich ableiten, mit einer letzten Regel sogar e[[^2x]] oder sin(3x).\n\nAm Ende weißt du zum Beispiel sofort, wie schnell ein fallender Stein nach 2 Sekunden ist."
+    "text": "Im [[Lernpfad: Änderungsraten]] hast du ausgerechnet, wie schnell das Auto an der Ampel 3 Sekunden nach dem Start fährt: 6 m/s.\n\n**Frage: Und nach 4 Sekunden? Nach 10 Sekunden? Musst du jedes Mal von vorne anfangen?**\n\n[[Klick]]\n\nZum Glück nicht. Die Ableitung ist selbst eine Funktion, und für sie gibt es einfache Regeln. Damit leitest du jede Polynomfunktion in einer Zeile ab, danach auch Brüche, Wurzeln, eˣ, sin(x) und cos(x)."
    },
    {
     "typ": "text",
     "titel": "Die Ableitungsfunktion",
-    "text": "**Frage: Wie schnell ist das Auto 1, 2, 3, 4 und 5 Sekunden nach dem Start?**\n\nDas Auto fährt wieder an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t in Sekunden). Die Geschwindigkeit in einem Augenblick ist die Steigung der Tangente. Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach rechts und Δs Meter nach oben. Die Geschwindigkeit ist [[Δs | Δt]], zum Beispiel bei t = 2: [[8 m | 2 s]] = 4 m/s.\n\n**Was bedeutet die Tangente?**\n\n[[Klick]]\n\nWürde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann verliefe sein Weg-Zeit-Graph ab P entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.\n\n**Achtung:** Die Tangente zeigt nicht, wohin das Auto fährt. Sie liegt im Weg-Zeit-Diagramm. Das Auto fährt die ganze Zeit auf derselben geraden Straße.\n\n**Was fällt dir auf?**\n\n[[Klick]]\n\nJe später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)\n\n> **Ableitungsfunktion:** f′ gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.\n> Ist s(t) ein Weg, dann ist die Ableitung die Geschwindigkeit:\n> ~ s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**, f′ heißt kurz die **Ableitung**.\n\nIm nächsten Schritt suchst du mit dem Werkzeug die Formel für v(t). Danach machst du dasselbe für x³.",
+    "text": "Das Auto fährt an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t in Sekunden).\n\n**Frage: Wie schnell ist es 1, 2, 3, 4 und 5 Sekunden nach dem Start?**\n\n[[Grafik 1]]\n\nDie momentane Geschwindigkeit ist die Steigung der Tangente. Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.\n\n[[Klick]]\n\n| t in s | 1 | 2 | 3 | 4 | 5 |\n| v(t) in m/s | [[+]] 2 | [[+]] 4 | [[+]] 6 | [[+]] 8 | [[+]] 10 |\n\n**Welche Formel passt zur Tabelle?**\n\n[[Klick]]\n\nDie Geschwindigkeit ist immer das Doppelte der Zeit:\n\n~ v(t) = 2 · t\n\nZu jedem Zeitpunkt gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion. Nach 10 Sekunden sind es v(10) = 20 m/s.",
     "graphs": [
      {
       "x": "t in s",
@@ -4957,16 +4957,20 @@
        "was": "Momentane Geschwindigkeit",
        "weiter": "Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Es käme in jeder Sekunde {m} m weiter."
       },
-      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck mit Δt (nach rechts) und Δs (nach oben). Zieh P entlang der Kurve."
+      "neben": true,
+      "unter": "Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
      }
     ]
    },
    {
+    "typ": "text",
+    "titel": "Allgemein: Die Ableitungsfunktion",
+    "text": "**Warum ist die Ableitung von f(x) = x² genau 2x?**\n\n[[Klick]]\n\nDer Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:\n\n~ [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]]\n~ = b + x\n\nRückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.\n\n> **Ableitungsfunktion** f′ (kurz: Ableitung)\n> Sie gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.\n> Ist s(t) ein Weg, dann ist die Ableitung die Geschwindigkeit:\n> ~ s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**."
+   },
+   {
     "typ": "aufgaben",
-    "titel": "Übung 1: Muster entdecken",
+    "titel": "Übung 1: Die Ableitung von x³",
     "aufgaben": [
-     "m6-ar-tan-tab",
-     "m6-ar-muster",
      "m6-ar-tan-x3",
      "m6-ar-muster3"
     ]
@@ -4974,7 +4978,7 @@
    {
     "typ": "text",
     "titel": "Die Potenzregel",
-    "text": "In der Übung hast du zwei Muster gefunden:\n\n| f(x) | x² | x³ |\n| f′(x) | 2 · x | 3 · x² |\n\n**Frage: Was ist dann wohl die Ableitung von x⁴?**\n\n[[Klick]]\n\nSchau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner. Also ist (x⁴)′ = 4 · x³.\n\n> **Potenzregel**\n> ~ f(x) = xⁿ    → f′⁠(x) = n · xⁿ⁻¹\n> Hochzahl als Faktor nach vorne, neue Hochzahl um 1 kleiner. Beispiel: (x⁴)′ = 4x³\n\n[[Grafik 1]]\n\nIm Bild siehst du f und f′ gemeinsam. Die rote Kurve zeigt an jeder Stelle, wie steil die blaue ist.\n\nIn der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt dort auch für Hochzahlen wie −1 oder ½. Wie das geht, kommt nach Übung 3.\n\n| f(x) | x⁵ | x¹⁰ | x² | x |\n| f′(x) | [[+]] 5x⁴ | [[+]] 10x⁹ | [[+]] 2x | [[+]] 1 |\n\n[[Klick]]\n\n**Und warum ist (x)′ = 1?**\n\n[[Klick]]\n\nx ist x¹. Nach der Regel ergibt das 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.",
+    "text": "Zwei Ableitungen kennst du schon:\n\n| f(x) | x² | x³ |\n| f′(x) | 2 · x | 3 · x² |\n\n**Frage: Was ist dann wohl die Ableitung von x⁴?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner:\n\n~ (x⁴)′ = 4 · x³\n\n> **Potenzregel**\n> ~ f(x) = xⁿ    → f′⁠(x) = n · xⁿ⁻¹\n> Hochzahl als Faktor nach vorne, neue Hochzahl um 1 kleiner.\n\n| f(x) | x⁵ | x¹⁰ | x |\n| f′(x) | [[+]] 5x⁴ | [[+]] 10x⁹ | [[+]] 1 |\n\n[[Klick]]\n\nBei x = x¹ ergibt die Regel 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.",
     "graphs": [
      {
       "x": "x",
@@ -5028,7 +5032,8 @@
         "pos": "l"
        }
       ],
-      "unter": "Blau: f(x) = x³. Rot gestrichelt: die Ableitung f′(x) = 3x². Lila: die Tangente an f bei x = 1, sie hat die Steigung 3 = f′(1). Wo f steil ist, ist f′ groß. Bei x = 0 ist die Tangente an f waagrecht, dort ist f′(0) = 0."
+      "neben": true,
+      "unter": "Blau: f(x) = x³. Rot gestrichelt: f′(x) = 3x². Lila: die Tangente bei x = 1 mit der Steigung f′(1) = 3."
      }
     ]
    },
@@ -5037,14 +5042,13 @@
     "titel": "Übung 2: Potenzregel",
     "aufgaben": [
      "m6-ar-potenz-luecke",
-     "m6-ar-x3-wert",
-     "m-d-steigung"
+     "m6-ar-x3-wert"
     ]
    },
    {
     "typ": "text",
     "titel": "Faktoren und Konstanten",
-    "text": "**Frage: Wie schnell ist ein fallender Stein nach 2 Sekunden?**\nEin Stein fällt von einer Brücke. Mit g ≈ 10 m/s² ist er nach t Sekunden s(t) = 5 · t² Meter tief gefallen.\n\n[[Klick]]\n\nIm Lernpfad Änderungsraten hast du das mit immer kürzeren Intervallen bestimmt: 20 m/s. Jetzt geht es in einer Zeile:\n\nv(t) = s′(t) = 5 · 2t = 10t, also v(2) = 10 · 2 = 20 m/s\n\n[[Grafik 1]]\n\nDer Faktor 5 bleibt beim Ableiten einfach stehen.\n\n> **Faktorregel**\n> ~ g(x) = k · f(x)    → g′⁠(x) = k · f′⁠(x)\n> Ein Faktor bleibt beim Ableiten stehen. Beispiel: (5t²)′ = 5 · 2t = 10t\n\nAus der Physik kennst du das Ergebnis: v = g · t ≈ 10 · t.\n\n**Frage: Was ändert sich, wenn ein Auto 10 m weiter vorne startet?**\nAuto A fährt an der Ampel los: s(t) = t². Auto B startet zur gleichen Zeit 10 m weiter vorne: s(t) = t² + 10. Auto B ist immer 10 m voraus. Ist es deshalb auch schneller?\n\n[[Klick]]\n\n[[Grafik 2]]\n\nNein. Der Graph von B ist nur um 10 nach oben verschoben. Die Tangenten bei t = 3 sind parallel, beide Autos fahren gerade 6 m/s.\n\n> **Konstante**\n> ~ f(x) = k    → f′⁠(x) = 0\n> Eine Zahl ohne x fällt beim Ableiten weg. Am Graphen: Die waagrechte Gerade y = k hat überall die Steigung 0.",
+    "text": "**Frage: Wie schnell ist ein fallender Stein nach 2 Sekunden?**\n\n[[Grafik 1]]\n\nNach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen (mit g ≈ 10 m/s²).\n\n[[Klick]]\n\nDer Faktor 5 bleibt beim Ableiten stehen:\n\n~ v(t) = s′(t) = 5 · 2t\n~ = 10t\n\nNach 2 Sekunden sind es also v(2) = 20 m/s.\n\n> **Faktorregel**\n> ~ g(x) = k · f(x)    → g′⁠(x) = k · f′⁠(x)\n> Ein Faktor bleibt beim Ableiten stehen.\n\n**Frage: Auto A startet an der Ampel, Auto B gleichzeitig 10 m weiter vorne. Ist B deshalb auch schneller?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nNein. Der Graph von B ist nur um 10 nach oben verschoben, die Tangenten sind parallel. Der Summand 10 fällt beim Ableiten weg:\n\n~ (t² + 10)′ = 2t\n\n> **Konstante**\n> ~ f(x) = k    → f′⁠(x) = 0\n> Eine Zahl ohne x fällt beim Ableiten weg. Am Graphen: Die waagrechte Gerade y = k hat überall die Steigung 0.",
     "graphs": [
      {
       "x": "t in s",
@@ -5078,7 +5082,8 @@
        "was": "Geschwindigkeit des Steins",
        "weiter": "Würde der Stein ab t = {p} s nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Er fiele in jeder Sekunde {m} m weiter."
       },
-      "unter": "Blau: der Fallweg s(t) = 5 · t². Zieh P und vergleiche mit v(t) = 10t: bei t = 1 sind es 10 m/s, bei t = 2 sind es 20 m/s."
+      "neben": true,
+      "unter": "Blau: der Fallweg s(t) = 5 · t². Lila: die Tangente bei t = 2. Zieh P und vergleiche mit v(t) = 10t."
      },
      {
       "x": "t in s",
@@ -5132,14 +5137,15 @@
         "pos": "ol"
        }
       ],
-      "unter": "Blau: Auto A mit s(t) = t². Rot: Auto B mit s(t) = t² + 10, startet 10 m weiter vorne. Lila: die Tangenten bei t = 3. Sie sind parallel, beide haben die Steigung 6."
+      "neben": true,
+      "unter": "Blau: s(t) = t². Rot: s(t) = t² + 10. Die Tangenten bei t = 3 sind parallel."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Die Summenregel",
-    "text": "**Frage: Ein Auto fährt mit 5 m/s über die Haltelinie, als die Ampel grün wird, und gibt dann Gas. Wie schnell ist es nach 3 Sekunden?**\nSein Weg setzt sich aus zwei Teilen zusammen: 5 · t vom gleichmäßigen Fahren und t² vom Gasgeben.\ns(t) = 5t + t²\n\n[[Grafik 1]]\n\n[[Klick]]\n\nJeder Teil wird für sich abgeleitet, dann wird addiert:\nv(t) = s′(t) = 5 + 2t, also v(3) = 5 + 6 = 11 m/s\n\n> **Summenregel**\n> ~ h(x) = f(x) ± g(x)    → h′⁠(x) = f′⁠(x) ± g′⁠(x)\n> Jeder Teil wird für sich abgeleitet, auch bei Differenzen. Beispiel: (5t + t²)′ = 5 + 2t\n\n**Alle Regeln zusammen.** Jetzt kannst du jede Polynomfunktion ableiten, Teil für Teil:\nf(x) = 2x³ − 4x² + 3x − 7\n\n| Teil | 2x³ | − 4x² | + 3x | − 7 |\n| Ableitung | [[+]] 2 · 3x² = 6x² | [[+]] − 4 · 2x = − 8x | [[+]] + 3 | [[+]] 0 |\n\n[[Klick]]\n\nf′(x) = 6x² − 8x + 3\n\n**Tipp:** Erst die Potenzregel anwenden, dann mit dem Faktor davor multiplizieren. Zahlen ohne x fallen weg.",
+    "text": "**Frage: Ein Auto fährt mit 5 m/s über die Haltelinie und gibt dann Gas. Wie schnell ist es nach 3 Sekunden?**\n\n[[Grafik 1]]\n\nSein Weg setzt sich aus zwei Teilen zusammen, 5t vom gleichmäßigen Fahren und t² vom Gasgeben: s(t) = 5t + t².\n\n[[Klick]]\n\nJeder Teil wird für sich abgeleitet:\n\n~ v(t) = s′(t) = 5 + 2t\n\nNach 3 Sekunden sind es v(3) = 5 + 6 = 11 m/s.\n\n> **Summenregel**\n> ~ h(x) = f(x) ± g(x)    → h′⁠(x) = f′⁠(x) ± g′⁠(x)\n> Jeder Teil wird für sich abgeleitet, auch bei Differenzen.\n\n**Alle Regeln zusammen:** Leite f(x) = 2x³ − 4x² + 3x − 7 ab.\n\n[[Klick]]\n\n~ f′(x) = 2 · 3x² − 4 · 2x + 3 − 0\n~ = 6x² − 8x + 3",
     "graphs": [
      {
       "x": "t in s",
@@ -5171,7 +5177,8 @@
        "er": "m/s",
        "was": "Momentane Geschwindigkeit"
       },
-      "unter": "Blau: s(t) = 5t + t². Zieh P auf t = 3 und vergleiche mit der Rechnung: v(3) = 11 m/s."
+      "neben": true,
+      "unter": "Blau: s(t) = 5t + t². Zieh P auf t = 3 und vergleiche mit der Rechnung."
      }
     ]
    },
@@ -5179,34 +5186,23 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Regeln anwenden",
     "aufgaben": [
-     "m6-ar-faktor-fall",
-     "m6-ar-konstante",
-     "m6-ar-summe",
      "m-d-ableitung",
-     "m6-d-zuord",
-     "m6-d-potenz"
-    ]
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 4: Mit Parametern",
-    "aufgaben": [
-     "m6-ar-param-fall",
+     "m6-d-potenz",
+     "m6-ar-summe",
      "m6-ar-param-abc",
-     "m6-ar-param-wert",
      "m6-ar-param-stelle"
     ]
    },
    {
     "typ": "text",
     "titel": "Brüche und Wurzeln ableiten",
-    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Der Trick: Schreib die Funktion zuerst als Potenz.\n\n| Funktion | [[1 | x]] | [[1 | x²]] | √x | ³√x | ⁿ√x |\n| als Potenz | [[+]] x⁻¹ | [[+]] x⁻² | [[+]] x[[^½]] | [[+]] x[[^1/3]] | [[+]] x[[^1/n]] |\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Was ist dann die Ableitung von f(x) = [[1 | x]]?**\n\n[[Klick]]\n\nf(x) = [[1 | x]] = x⁻¹\nf′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2. Das passt zum Graphen: f fällt überall, also ist f′(x) immer negativ.\n\n**Und die Ableitung von g(x) = √x?**\n\n[[Klick]]\n\ng(x) = √x = x[[^½]]\ng′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½, und die negative Hochzahl wird wieder ein Bruch. g steigt, aber immer flacher: g′(x) wird kleiner, je größer x ist.\n\n**Und bei der dritten Wurzel, h(x) = ³√x?**\n\n[[Klick]]\n\nh(x) = ³√x = x[[^1/3]]\nh′(x) = [[1 | 3]] · x[[^−2/3]]\n\nDie neue Hochzahl ist [[1 | 3]] − 1 = −[[2 | 3]]. Genauso geht jede Wurzel: ⁿ√x = x[[^1/n]] und ⁿ√(xᵐ) = x[[^m/n]].\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Sie gilt auch für q = −1, −2, ½ … Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]] und ⁿ√x = x[[^1/n]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]\n\n**Matura-Tipp:** Solche Ableitungen kommen selten vor, und mit Technologie geht es schneller. Merk dir vor allem den Trick: Bruch oder Wurzel zuerst als Potenz schreiben.",
+    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Schreib die Funktion dafür zuerst als Potenz.\n\n**Beispiel 1: f(x) = [[1 | x]]**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ f(x) = [[1 | x]] = x⁻¹\n~ f′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2. Die Ableitung ist immer negativ, der Graph fällt überall.\n\n**Beispiel 2: g(x) = √x**\n\n[[Klick]]\n\n~ g(x) = √x = x[[^½]]\n~ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½. Je größer x ist, desto kleiner ist die Ableitung: Der Graph wird immer flacher.\n\n> **Potenzregel für alle Hochzahlen**\n> ~ (x[[^q]])′ = q · x[[^q − 1]]\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und ⁿ√x = x[[^1/n]]\n\nIn der Formelsammlung steht die Regel genau so, mit q statt n.",
     "graphs": [
      {
       "x": "x",
       "y": "y",
       "xmin": 0,
-      "xmax": 9,
+      "xmax": 6,
       "xstep": 1,
       "ymin": 0,
       "ymax": 4,
@@ -5226,6 +5222,7 @@
         "strich": ""
        }
       ],
+      "neben": true,
       "unter": "Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher."
      }
     ]
@@ -5233,21 +5230,20 @@
    {
     "typ": "text",
     "titel": "Ableiten mit Technologie",
-    "text": "Bei der Matura darfst du Technologie verwenden, dann ist eine Ableitung eine Zeile. Die Regeln brauchst du trotzdem: zum Kontrollieren und um das Ergebnis zu verstehen.\n\n**GeoGebra** (Eingabezeile oder CAS, englisch Derivative): Hochzahlen mit ^, Wurzeln mit sqrt, Dezimalzahlen mit Punkt.\n\n| Eingabe | Ergebnis |\n| Ableitung(2x^3 - 5x + 7) | 6x² − 5 |\n| f(x) = 2x^3 - 5x + 7, dann f'(x) | f′(x) = 6x² − 5 |\n| f'(2) | 19, die Steigung an der Stelle 2 |\n| Ableitung(1/x) | −[[1 | x²]] |\n| Ableitung(sqrt(x)) | [[1 | 2√x]] |\n\n**TI-Nspire CAS** (Calculator): Im Menü Analysis die Vorlage Ableitung wählen oder d(2x^3 - 5x + 7, x) tippen, das liefert 6x² − 5. Den Wert an einer Stelle bekommst du mit dem senkrechten Strich (gelesen „mit“): d(2x^3 - 5x + 7, x) | x = 2 ergibt 19.\n\n**Probier es aus:** Leite f(x) = [[4 | x]] + √x mit Technologie ab. Wie steil ist der Graph an der Stelle x = 4?\n\n[[Klick]]\n\nGeoGebra: f(x) = 4/x + sqrt(x), dann f'(x) und f'(4)\nf′(x) = −[[4 | x²]] + [[1 | 2√x]]\nf′(4) = −[[4 | 16]] + [[1 | 4]] = 0\n\nAn der Stelle 4 ist die Tangente waagrecht. Händisch geht das auch: [[4 | x]] = 4x⁻¹ und √x = x[[^½]].\n\n**Tipp:** Schreib zur Technologie-Lösung kurz dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise, z. B. f′(4) = 0."
+    "text": "Bei der Matura darfst du Technologie verwenden. Die Regeln brauchst du trotzdem, zum Kontrollieren und um das Ergebnis zu verstehen.\n\n**Beispiel:** Wie steil ist der Graph von f(x) = [[4 | x]] + √x an der Stelle x = 4?\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Funktion | f(x) := 4/x + sqrt(x) | f(x):=4/x+√(x) |\n| Ableitung | f'(x) | d(f(x),x) |\n| Steigung bei 4 | f'(4) | d(f(x),x)∣x=4 |\n\n[[Klick]]\n\n~ f′(x) = −[[4 | x²]] + [[1 | 2√x]]\n\nMit x = 4 ergibt das\n\n~ f′(4) = −[[1 | 4]] + [[1 | 4]] = 0\n\nAn der Stelle 4 ist die Tangente waagrecht. Schreib bei der Matura dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 5: Brüche und Wurzeln",
+    "titel": "Übung 4: Brüche und Wurzeln",
     "aufgaben": [
      "m6-ar-bruch",
-     "m6-ar-wurzel",
-     "m6-ar-nwurzel"
+     "m6-ar-wurzel"
     ]
    },
    {
     "typ": "text",
     "titel": "Die Ableitung von f(k · x)",
-    "text": "**Frage: Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**\nDas Auto fährt wieder s(t) = t². Im Video ist nach t Sekunden schon so viel passiert wie in Wirklichkeit nach 2 · t Sekunden. Der Weg im Video ist also g(t) = s(2t) = (2t)².\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**1. Weg: ausmultiplizieren.** g(t) = (2t)² = 4t², also g′(t) = 8t. Nach 3 Sekunden: g′(3) = 8 · 3 = 24 m/s.\n\n**2. Weg: überlegen.** Nach 3 Sekunden Video sind in Wirklichkeit 2 · 3 = 6 Sekunden vergangen. Dann fährt das Auto s′(6) = 2 · 6 = 12 m/s. Im Video läuft alles doppelt so schnell ab, das Auto sieht also 2 · 12 = 24 m/s schnell aus.\n\nBeide Wege geben dasselbe. Der 2. Weg ist eine Regel: zuerst die Ableitung an der Stelle 2t, dann mal 2.\ng′(t) = 2 · s′(2t) = 2 · 2 · (2t) = 8t\n\n> **Regel für f(k · x)**\n> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)\n> Die Zahl k vor dem x kommt als Faktor nach vorne. Beispiel: [(3x)²]′ = 3 · 2 · (3x) = 18x\n> Probe: (3x)² = 9x², und (9x²)′ = 18x.\n\n**Wozu die Regel, wenn man auch ausmultiplizieren kann?**\n\n[[Klick]]\n\nBei eˣ, sin(x) und cos(x) geht das nicht. Dort brauchst du sie, gleich im nächsten Schritt.",
+    "text": "**Frage: Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**\n\n[[Grafik 1]]\n\nIn Wirklichkeit gilt s(t) = t². Im Video ist nach t Sekunden schon so viel passiert wie sonst nach 2t Sekunden. Der Weg im Video ist also g(t) = s(2t) = (2t)².\n\n[[Klick]]\n\n**1. Weg: ausmultiplizieren**\n\n~ g(t) = (2t)² = 4t²\n~ g′(t) = 8t\n\n**2. Weg: überlegen**\n\nNach t Sekunden Video fährt das Auto in Wirklichkeit s′(2t) = 2 · 2t. Im Video sieht alles doppelt so schnell aus:\n\n~ g′(t) = 2 · s′(2t) = 2 · 2 · 2t\n~ = 8t\n\nBeide Wege ergeben nach 3 Sekunden g′(3) = 24 m/s.\n\n> **Regel für f(k · x)**\n> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)\n> Die Zahl k vor dem x kommt als Faktor nach vorne.\n\nWo man nicht ausmultiplizieren kann, braucht man diese Regel: bei eˣ, sin(x) und cos(x).",
     "graphs": [
      {
       "x": "t in s",
@@ -5286,14 +5282,15 @@
        "er": "m/s",
        "was": "Geschwindigkeit im Video"
       },
-      "unter": "Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Zieh P auf dem roten Graphen: Bei t = 3 ist die Tangente 24 m/s steil."
+      "neben": true,
+      "unter": "Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Lila: die Tangente bei t = 3."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "eˣ, sin und cos ableiten",
-    "text": "**Frage: Gibt es eine Funktion, deren Steigung überall genau so groß ist wie ihr Funktionswert?**\n\n[[Grafik 1]]\n\n**Probier es aus:** Zieh P an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Funktionswert f(x).\n\n[[Klick]]\n\nBei f(x) = eˣ sind beide immer gleich groß: Die Ableitung von eˣ ist wieder eˣ. Das macht die Zahl e ≈ 2,718 so besonders. Den Buchstaben e für diese Zahl hat Leonhard Euler eingeführt.\n\n[[Bild portraet-euler]]\n\n**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.\n\n[[Grafik 2]]\n\n[[Klick]]\n\nDie Steigung von sin(x) ist genau cos(x). Bei x = 0 steigt der Sinus am steilsten, mit der Steigung 1 = cos(0). Bei x = [[π | 2]] ≈ 1,57 liegt sein Hochpunkt, dort ist die Steigung 0 = cos([[π | 2]]).\n\n> **Ableitungen aus der Formelsammlung:**\n> | f(x) | f′(x) |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> x im Bogenmaß (am Taschenrechner RAD).\n\n**Jetzt mit der Regel für f(k · x):**\n• (e[[^2x]])′ = 2 · e[[^2x]]\n• [sin(3x)]′ = 3 · cos(3x)\n• [cos(0,5x)]′ = −0,5 · sin(0,5x)\n\n**Aus der Physik:** Ein Körper an einer Feder schwingt auf und ab: y(t) = r · sin(ω · t). **Wie schnell ist er?**\n\n[[Klick]]\n\nv(t) = y′(t) = r · ω · cos(ω · t)\nDer Faktor r bleibt stehen (Faktorregel), ω kommt durch die Regel für f(k · x) dazu. Am schnellsten ist der Körper in der Mitte, dort ist er r · ω schnell.",
+    "text": "**Frage: Gibt es eine Funktion, deren Steigung überall so groß ist wie ihr Funktionswert?**\n\n[[Grafik 1]]\n\nZieh P an verschiedene Stellen und vergleiche die Steigung der Tangente mit dem Funktionswert.\n\n[[Klick]]\n\nBei f(x) = eˣ sind beide immer gleich groß. Die Ableitung von eˣ ist wieder eˣ. Das macht die Zahl e ≈ 2,718 so besonders.\n\n**Und beim Sinus?**\n\n[[Grafik 2]]\n\nZieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.\n\n[[Klick]]\n\nDie Steigung von sin(x) ist genau cos(x). Bei x = 0 ist sie 1, beim Hochpunkt ist sie 0.\n\n> **Ableitungen aus der Formelsammlung** (x im Bogenmaß)\n> | f(x) | eˣ | sin(x) | cos(x) |\n> | f′(x) | eˣ | cos(x) | −sin(x) |\n\n**Mit der Regel für f(k · x):**\n\n| f(x) | e[[^2x]] | sin(3x) | cos(0,5x) |\n| f′(x) | [[+]] 2 · e[[^2x]] | [[+]] 3 · cos(3x) | [[+]] −0,5 · sin(0,5x) |",
     "graphs": [
      {
       "x": "x",
@@ -5319,9 +5316,11 @@
        "var": "x",
        "fn": "f",
        "bn": "x",
-       "was": "Steigung"
+       "was": "Steigung",
+       "nk": 2
       },
-      "unter": "Blau: f(x) = eˣ. Zieh P und vergleiche die Steigung der Tangente mit dem Funktionswert, der zweiten Koordinate von P."
+      "neben": true,
+      "unter": "Blau: f(x) = eˣ. Bei x = 1 ist der Funktionswert 2,72 und die Steigung auch."
      },
      {
       "x": "x",
@@ -5355,18 +5354,17 @@
        "bn": "x",
        "was": "Steigung von sin"
       },
-      "unter": "Blau: sin(x), rot gestrichelt: cos(x), x im Bogenmaß. Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle."
+      "neben": true,
+      "unter": "Blau: sin(x). Rot gestrichelt: cos(x). Lila: die Tangente bei x = 0 mit der Steigung 1 = cos(0)."
      }
     ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 6: f(k · x), eˣ, sin und cos",
+    "titel": "Übung 5: f(k · x), eˣ, sin und cos",
     "aufgaben": [
-     "m6-ar-kx-zwei-wege",
      "m6-ar-kx-exp",
      "m6-ar-kx-exp-wert",
-     "m6-ar-kx-cos-param",
      "m6-ar-kx-schwingung"
     ]
    },
