@@ -621,7 +621,7 @@ T('Was bedeutet f′ in anderen Zusammenhängen?',"""Die Ableitung ist immer ein
 | Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |
 | Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |
 | Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |
-| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |
+| Höhe h(x) einer Straße, beides in m | Steigung, zum Beispiel 0,12 = 12 % | m pro m |
 
 [[Klick]]
 
@@ -643,7 +643,7 @@ Bei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück 
 
 [[Klick]]
 
-An der Stelle x = 60 m hat die Straße eine Steigung von 12 %.""")
+An der Stelle x = 60 m hat die Straße eine Steigung von 0,12 = 12 %.""")
 
 A('Übung 1: Ableitung berechnen und deuten',['m6-aa-deuten-sonne','m6-aa-kosten','m6-aa-param-bakterien'])
 

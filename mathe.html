@@ -18105,7 +18105,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Was bedeutet f′ in anderen Zusammenhängen?",
-    "text": "Die Ableitung ist immer eine momentane Änderungsrate. Was das genau heißt, hängt vom Zusammenhang ab:\n\n| Funktion | [[+]] f′ bedeutet | [[++]] Einheit von f′ |\n| Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |\n| Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |\n| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |\n| Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |\n| Höhe h(x) einer Straße, beides in m | Steigung, mal 100 in Prozent | m pro m |\n\n[[Klick]]\n\n[[Bild strasse]]\n\n**V(t) ist die Wassermenge in einem Becken in Litern, t in Minuten. Was bedeutet V′(10) = −8?**\n\n[[Klick]]\n\nNach 10 Minuten nimmt die Wassermenge momentan um 8 Liter pro Minute ab.\n\n**K(x) sind die Kosten in € für x Stück. Was bedeutet K′(100) = 7?**\n\n[[Klick]]\n\nBei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück kostet also ungefähr 7 € zusätzlich.\n\n**h(x) ist die Höhe einer Straße in m. Was bedeutet h′(60) = 0,12?**\n\n[[Klick]]\n\nAn der Stelle x = 60 m hat die Straße eine Steigung von 12 %."
+    "text": "Die Ableitung ist immer eine momentane Änderungsrate. Was das genau heißt, hängt vom Zusammenhang ab:\n\n| Funktion | [[+]] f′ bedeutet | [[++]] Einheit von f′ |\n| Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |\n| Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |\n| Wassermenge V(t) in Litern, t in Minuten | Zufluss (V′ < 0: Abfluss) | Liter pro Minute |\n| Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |\n| Höhe h(x) einer Straße, beides in m | Steigung, zum Beispiel 0,12 = 12 % | m pro m |\n\n[[Klick]]\n\n[[Bild strasse]]\n\n**V(t) ist die Wassermenge in einem Becken in Litern, t in Minuten. Was bedeutet V′(10) = −8?**\n\n[[Klick]]\n\nNach 10 Minuten nimmt die Wassermenge momentan um 8 Liter pro Minute ab.\n\n**K(x) sind die Kosten in € für x Stück. Was bedeutet K′(100) = 7?**\n\n[[Klick]]\n\nBei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück kostet also ungefähr 7 € zusätzlich.\n\n**h(x) ist die Höhe einer Straße in m. Was bedeutet h′(60) = 0,12?**\n\n[[Klick]]\n\nAn der Stelle x = 60 m hat die Straße eine Steigung von 0,12 = 12 %."
    },
    {
     "typ": "aufgaben",
@@ -34614,14 +34614,14 @@ const BILDER={
      zu+=svgT(xr+6,(y0+top)/2+5,'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
    return s+zu}},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
-  unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Mal 100 ergibt die Steigung in Prozent.',
+  unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
   svg(){const X=x=>70+x*4.4,Y=h=>292-h*15;let s=svgT(16,26,'Wie steil ist die Straße?',{s:18,b:1});
    let p='',q='';for(let x=0;x<=100;x+=2){p+=(p?' L':'M')+X(x).toFixed(1)+' '+Y(0.001*x*x).toFixed(1)}
    q=p+` L${X(100)} 320 L${X(0)} 320 Z`;s+=`<path d="${q}" fill="#c5e1a5" opacity=".7"/><path d="${p}" fill="none" stroke="#546e7a" stroke-width="12" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="10 9"/>`;
    const a=60,ha=0.001*a*a,m=0.002*a,T=x=>ha+m*(x-a);
    s+=`<line x1="${X(28)}" y1="${Y(T(28)).toFixed(1)}" x2="${X(96)}" y2="${Y(T(96)).toFixed(1)}" stroke="#7d3c98" stroke-width="3"/>`;
    s+=`<polyline points="${X(a)},${Y(ha).toFixed(1)} ${X(a+25)},${Y(ha).toFixed(1)} ${X(a+25)},${Y(T(a+25)).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/>`;
-   s+=svgT(X(a+12.5),Y(ha)+20,'25 m waagrecht',{s:13,b:1,a:'middle',c:'#1e8449',bg:'#fff'})+svgT(X(a+25)+8,(Y(ha)+Y(T(a+25)))/2+5,'3 m hinauf',{s:13,b:1,c:'#1e8449',bg:'#fff'});
+   s+=svgT(X(a)+7,Y(ha)+20,'25 m waagrecht',{s:13,b:1,c:'#1e8449',bg:'#fff'})+svgT(X(a+25)+8,(Y(ha)+Y(T(a+25)))/2+5,'3 m hinauf',{s:13,b:1,c:'#1e8449',bg:'#fff'});
    /* Auto auf der Tangente */
    const xa=48,ang=-Math.atan(0.002*xa*15/4.4)*180/Math.PI,cx=X(xa),cy=Y(0.001*xa*xa)-6;
    s+=`<g transform="rotate(${ang.toFixed(1)} ${cx} ${cy})"><rect x="${cx-22}" y="${cy-16}" width="44" height="13" rx="4" fill="#c0392b"/><path d="M${cx-12} ${cy-16} l5 -9 h14 l5 9 Z" fill="#c0392b"/><path d="M${cx-9} ${cy-17} l4 -6 h4 v6 Z M${cx+2} ${cy-17} v-6 h3 l4 6 Z" fill="#e3f2fd"/><circle cx="${cx-13}" cy="${cy-2}" r="5" fill="#263238"/><circle cx="${cx+13}" cy="${cy-2}" r="5" fill="#263238"/></g>`;
