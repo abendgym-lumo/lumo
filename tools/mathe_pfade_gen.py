@@ -702,19 +702,15 @@ Eine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(1) = 15,
 
 Die Tangente hat also die Gleichung y = 15t − 7.""",[g_tan1])
 
-T('Allgemein: Die Tangente',"""Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.
+T('Allgemein: Die Tangente',"""Die Tangente ist eine Gerade, von der man die Steigung und einen Punkt kennt. Solche Geraden stellst du schon seit M3 auf (siehe [[Lernpfad: Lineare Funktionen: k und d]]). Neu ist nur, dass die Steigung von der Ableitung kommt.
+
+Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.
 
 > **Tangente an f an der Stelle a**
 > ~ y = k · x + d
-> Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.
-> Beides zusammen in einer Formel:
-> ~ y = f(a) + f′⁠(a) · (x − a)
-
-**Woher kommt die Formel?**
-
-[[Klick]]
-
-Von P aus geht es um x − a nach rechts. Bei der Steigung f′(a) kommt dabei f′(a) · (x − a) zum Funktionswert f(a) dazu.
+> 1. Steigung k = f′(a) berechnen.
+> 2. Punkt P(a | f(a)) berechnen.
+> 3. k und P in y = k · x + d einsetzen und d ausrechnen.
 
 **Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(1, h), am TI-Nspire tangentLine(h(t),t,1).""")
 
@@ -738,9 +734,8 @@ Vergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lu
 Je kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Graph fast aus wie eine Gerade, nämlich wie die Tangente.
 
 > **Lineare Näherung** in der Nähe der Stelle a
-> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx
-> Die Änderung ist also ungefähr
-> ~ Δf ≈ f′⁠(a) · Δx""")
+> ~ Δf ≈ f′⁠(a) · Δx
+> In Worten: Die Änderung ist ungefähr Steigung mal Schritt.""")
 
 A('Übung 3: Tangente und lineare Näherung',['m6-aa-tangente-sonne1','m6-aa-param-tangente'])
 
