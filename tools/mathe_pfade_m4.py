@@ -411,7 +411,7 @@ Die Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwä
 
 [[Bild diff-gegen]]
 
-**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie in der Merkbox, nur verschoben.""")
+**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie von der Spitze von [[→b]] zur Spitze von [[→a]] (gestrichelt), nur verschoben.""")
 
 A('Übung 1: Vielfache und Subtrahieren', ['m4-rp-gitter', 'm4-rp-zeichnen', 'm4-rp-param'])
 

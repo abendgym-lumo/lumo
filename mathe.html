@@ -15563,7 +15563,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Subtrahieren",
-    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> [[Bild mb-subtrahieren]]\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]].\n\n[[Bild diff-gegen]]\n\n**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie in der Merkbox, nur verschoben."
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> [[Bild mb-subtrahieren]]\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]].\n\n[[Bild diff-gegen]]\n\n**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie von der Spitze von [[→b]] zur Spitze von [[→a]] (gestrichelt), nur verschoben."
    },
    {
     "typ": "aufgaben",
@@ -34004,16 +34004,16 @@ const BILDER={
    s+=vkName(X(1.5)-10,Y(2)-4,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2.5),Y(-0.5)+22,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.2),Y(1.1),'F₁',{s:15,c:'#c0392b',b:1})+svgT(X(5.2)+18,Y(1.1),'+',{s:15,a:'middle',c:'#c0392b'})+vkName(X(5.2)+36,Y(1.1),'F₂',{s:15,c:'#c0392b',b:1});
    s+=svgT(24,246,'1 Kästchen = 10 N',{s:13,c:'#555'});return s}},
  /* M4 Rechnen mit Pfeilen (patch142): Subtrahieren als Gegenvektor anhängen und als zweite Diagonale; mehrere Kräfte aneinanderhängen */
- 'diff-gegen':{neben:true,w:230,h:215,mw:230,alt:'Der Vektor a minus b entsteht, wenn man b umdreht und den Gegenvektor minus b an die Spitze von a hängt.',
+ 'diff-gegen':{neben:true,w:230,h:215,mw:230,alt:'Der Vektor a minus b entsteht, wenn man b umdreht und den Gegenvektor minus b an die Spitze von a hängt. Gestrichelt derselbe Vektor a minus b von der Spitze von b zur Spitze von a.',
   svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
    const L=(ox,oy)=>[x=>ox+x*u,y=>oy-y*u];
    const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
    const zwei=(x,y,t1,op,t2,c)=>nm(x,y,t1,c,{a:'start'})+svgT(x+18,y,op,{s:16,c,a:'start'})+nm(x+32,y,t2,c,{a:'start'});
    let [X,Y]=L(40,130);
    
-   s+=vkPf(X,Y,[0,0],b,cg,2,'5 4',0.55)+nm(X(0.5)-8,Y(1.5),'b',cg,{a:'end'});
+   s+=vkPf(X,Y,[0,0],b,cg,2,'5 4',0.55)+nm(X(0.5)-8,Y(1.5),'b',cg,{a:'end'})+/*266*/vkPf(X,Y,b,a,cd,2.6,'6 4',0.75)+zwei(X(2.5)+6,Y(2)-8,'a','−','b',cd);
    s+=vkPf(X,Y,[0,0],[a[0]-b[0],a[1]-b[1]],cd,3.6)+vkPf(X,Y,[0,0],a,cb,3.4)+vkPf(X,Y,a,[a[0]-b[0],a[1]-b[1]],cg,3.4);
-   s+=nm(X(2),Y(0.5)-12,'a',cb)+svgT(X(3.5)+12,Y(-0.5)+4,'−',{s:16,c:'#8a6d00',a:'start'})+nm(X(3.5)+24,Y(-0.5)+4,'b',cg,{a:'start'})+zwei(X(1)-10,Y(-1)+26,'a','−','b',cd)+vkPkt(X,Y,[0,0],'','#222');
+   s+=nm(X(2),Y(0.5)-12,'a',cb)+svgT(X(3.5)+12,Y(-0.5)+4,'−',{s:16,c:'#8a6d00',a:'start'})+nm(X(3.5)+24,Y(-0.5)+4,'b',cg,{a:'start'})+zwei(X(1)-26,Y(-1)+28,'a','−','b',cd)+vkPkt(X,Y,[0,0],'','#222');
    return s}},
  'diff-diag':{neben:true,w:240,h:190,mw:240,alt:'Parallelogramm ABCD mit a gleich Vektor AB und b gleich Vektor AD. Die grüne Diagonale von A nach C ist a plus b, die rote Diagonale von D nach B ist a minus b.',
   svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
