@@ -629,7 +629,13 @@ T('Der Median', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24,
 
 Bei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.
 
-Bei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.
+**Und bei einer ungeraden Anzahl?** Sieben Lehrkräfte brauchen 18, 5, 25, 12, 40, 10 und 20 Minuten.
+
+[[Klick]]
+
+[[Bild median-ungerade]]
+
+Zuerst ordnen: 5, 10, 12, 18, 20, 25, 40. Jetzt gibt es genau einen mittleren Wert, den 4. Der Median ist 18 min.
 
 > **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.
 

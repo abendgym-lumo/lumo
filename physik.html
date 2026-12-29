@@ -7321,6 +7321,10 @@ function stZentralBild(){const X=x=>40+x*8,y=120;let s=stAchse(X,0,60,10,y,'Anfa
   s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#8e24aa':null);
   s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,25,'Mittel 25','#c0392b',true);
   s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#8e24aa'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#8e24aa',a:'start'});return s}
+function stMedianUng(){const w=36,x0=24,y=14;let s='';
+  [5,10,12,18,20,25,40].forEach((v,i)=>{const x=x0+i*w,m=i===3;s+=`<rect x="${x}" y="${y}" width="${w-4}" height="32" rx="3" fill="${m?'#1e8449':'#eaf2f8'}" stroke="${m?'#145a32':'#aed6f1'}"/>`+svgT(x+(w-4)/2,y+22,String(v),{s:16,a:'middle',b:m?1:0,c:m?'#fff':'#1b2631'})});
+  const kl=(a,b)=>`<path d="M${a},${y+38} v6 H${b} v-6" fill="none" stroke="#555" stroke-width="1.4"/>`+svgT((a+b)/2,y+62,'3 Werte',{s:14,a:'middle',c:'#555'});
+  s+=kl(x0,x0+3*w-4)+kl(x0+4*w,x0+7*w-4)+svgT(x0+3*w+(w-4)/2,y+98,'Median = 18',{s:16,a:'middle',b:1,c:'#1e8449'});return s}
 function stMedianListe(){const w=26,x0=20,y=46;let s='';
   ST_ZEIT.forEach((v,i)=>{const x=x0+i*w,m=i===9||i===10;s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${m?'#1e8449':'#eaf2f8'}" stroke="${m?'#145a32':'#aed6f1'}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',b:m?1:0,c:m?'#fff':'#1b2631'})});
   const kl=(a,b,yy,t)=>`<path d="M${a},${yy} q0,8 8,8 H${(a+b)/2-6} q6,0 6,8 q0,-8 6,-8 H${b-8} q8,0 8,-8" fill="none" stroke="#555" stroke-width="1.4"/>`+svgT((a+b)/2,yy+32,t,{s:12,a:'middle',c:'#555'});
@@ -11400,6 +11404,7 @@ const BILDER={
  'boxvergleich':{neben:true,h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
  /* M5 Mittelwert, Median und Modus (patch132) */
  'zentral':{neben:true,h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind violett: die beiden Modi.',svg:()=>stZentralBild()},
+ 'median-ungerade':{neben:true,w:300,h:132,mw:300,alt:'Sieben Anfahrtszeiten geordnet in einer Reihe: 5, 10, 12, 18, 20, 25, 40. Der vierte Wert 18 ist grün hervorgehoben, links und rechts davon stehen je 3 Werte. Median gleich 18.',svg:()=>stMedianUng()},
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
