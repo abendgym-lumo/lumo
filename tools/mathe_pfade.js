@@ -5491,7 +5491,7 @@
   "id": "v-m6-graphisch-ableiten",
   "m": 6,
   "v": 2,
-  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.",
+  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.",
   "titel": "Graphisch ableiten",
   "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
   "schritte": [
@@ -5592,7 +5592,7 @@
    {
     "typ": "text",
     "titel": "Jetzt zeichnest du",
-    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]",
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]\n\n**Kontrolle mit Technologie:** in GeoGebra mit Ableitung(f), am TI-Nspire mit f2(x) = d/dx(f1(x)).",
     "graphs": [
      {
       "x": "x",
@@ -5633,7 +5633,8 @@
     "aufgaben": [
      "m6-ga-ablesen",
      "m6-ga-param",
-     "m6-ga-zuord-f"
+     "m6-ga-zuord-f",
+     "m6-ga-zuord-wurzel"
     ]
    },
    {
@@ -5668,76 +5669,7 @@
     "aufgaben": [
      "m6-ga-fstrich-2aus5",
      "m6-ga-sattel",
-     "m6-ga-param-linear"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Ohne waagrechte Tangente: Bruch und Wurzel",
-    "text": "Nicht jeder Graph hat eine waagrechte Tangente.\n\n**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n• f fällt überall: Der Graph von f′ liegt unter der x-Achse.\n• g steigt überall: Der Graph von g′ liegt über der x-Achse.\n• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.\n\nDas passt zu den Ableitungsregeln:\n\n~ f′(x) = −[[1 | x²]] ist immer negativ\n~ g′(x) = [[1 | 2√x]] ist immer positiv",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 4,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "1/x",
-        "von": 0.25,
-        "bis": 6,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "name": "g",
-        "f": "sqrt(x)",
-        "von": 0,
-        "bis": 6,
-        "farbe": "#1e8449",
-        "strich": ""
-       }
-      ],
-      "neben": true,
-      "unter": "Blau: f(x) = 1/x. Grün: die Wurzelfunktion g."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Wer ist f, wer ist f′?",
-    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -1,
-      "xmax": 3.5,
-      "xstep": 0.5,
-      "ymin": -2,
-      "ymax": 3,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "A",
-        "f": "-x^2+2*x",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "name": "B",
-        "f": "-x^3/3+x^2+1",
-        "farbe": "#7d3c98",
-        "strich": "7 5"
-       }
-      ],
-      "neben": true,
-      "unter": "Einer der beiden Graphen ist f, der andere f′."
-     }
+     "m6-ga-wer"
     ]
    },
    {
@@ -5750,7 +5682,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m6-ga-st-zuord",
-     "m6-ga-st-wer",
      "m6-ga-st-freibad"
     ]
    }

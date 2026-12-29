@@ -882,9 +882,11 @@ Probier auch f(x) = x³. **Wo liegt hier der Haken?**
 
 Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).
 
-[[Grafik 1]]""",[g_x3])
+[[Grafik 1]]
 
-A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-param','m6-ga-zuord-f'])
+**Kontrolle mit Technologie:** in GeoGebra mit Ableitung(f), am TI-Nspire mit f2(x) = d/dx(f1(x)).""",[g_x3])
+
+A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-param','m6-ga-zuord-f','m6-ga-zuord-wurzel'])
 
 g_hstrich={'x':'x in km','y':'h′ in m pro km','xmin':0,'xmax':6,'xstep':1,'ymin':-90,'ymax':90,'ystep':30,
   'kurven':[{'name':'h′','f':'-15*(x-1)*(x-5)','farbe':'#c0392b'}],
@@ -923,44 +925,7 @@ Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte 
 • Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)
 • Den Vorzeichenwechsel nicht prüfen""",[g_hstrich])
 
-A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-param-linear'])
-
-g_ohnetan={'x':'x','y':'y','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':4,'ystep':1,
-  'kurven':[{'name':'f','f':'1/x','von':0.25,'bis':6,'farbe':'#1f4e9e','strich':''},{'name':'g','f':'sqrt(x)','von':0,'bis':6,'farbe':'#1e8449','strich':''}],
-  'neben':True,'unter':'Blau: f(x) = 1/x. Grün: die Wurzelfunktion g.'}
-T('Ohne waagrechte Tangente: Bruch und Wurzel',"""Nicht jeder Graph hat eine waagrechte Tangente.
-
-**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**
-
-[[Grafik 1]]
-
-[[Klick]]
-
-• f fällt überall: Der Graph von f′ liegt unter der x-Achse.
-• g steigt überall: Der Graph von g′ liegt über der x-Achse.
-• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.
-
-Das passt zu den Ableitungsregeln:
-
-~ f′(x) = −[[1 | x²]] ist immer negativ
-~ g′(x) = [[1 | 2√x]] ist immer positiv""",[g_ohnetan])
-
-g_wer={'x':'x','y':'y','xmin':-1,'xmax':3.5,'xstep':0.5,'ymin':-2,'ymax':3,'ystep':1,
-  'kurven':[{'name':'A','f':'-x^2+2*x','farbe':'#1f4e9e'},{'name':'B','f':'-x^3/3+x^2+1','farbe':'#7d3c98','strich':'7 5'}],
-  'neben':True,'unter':'Einer der beiden Graphen ist f, der andere f′.'}
-T('Wer ist f, wer ist f′?',"""Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.
-
-[[Grafik 1]]
-
-**Welcher Graph gehört zu f, welcher zu f′?**
-
-[[Klick]]
-
-Prüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.
-
-Umgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.
-
-**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).""",[g_wer])
+A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-wer'])
 
 T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
 | steigt | liegt über der x-Achse (f′ > 0) |
@@ -976,7 +941,7 @@ T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
 
 **Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″.""")
 
-A('Selbsttest',['m6-ga-st-zuord','m6-ga-st-wer','m6-ga-st-freibad'])
+A('Selbsttest',['m6-ga-st-zuord','m6-ga-st-freibad'])
 graphisch_ableiten=schritte
 
 # ================= Lernpfad 5: Kurvendiskussion (M6) =================
@@ -2566,7 +2531,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
-  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
   {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Bildtabelle zu den Vorzeichen von f′ und f″, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
@@ -2605,14 +2570,14 @@ for _kurz, _titel, _ids in [
   ('differenzengleichungen', 'Differenzengleichungen', ['m6-pk-dg-werte', 'm6-pk-dg-messwerte', 'm6-pk-dg-2aus5', 'm6-pk-dg-zuord', 'm6-pk-dg-tee', 'm6-pk-dg-hirsche', 'm6-pk-dg-kredit']),
   ('ableitungsregeln', 'Ableitungsregeln', ['m6-pk-ar-ableiten', 'm6-pk-ar-wert', 'm6-pk-ar-2aus5', 'm6-pk-ar-zuord', 'm6-pk-ar-sin', 'm6-pk-ar-luecke', 'm6-pk-ar-bruch', 'm6-pk-ar-ski', 'm6-pk-ar-efkt']),
   ('ableitung-anwenden', 'Mit der Ableitung arbeiten', ['m6-d-tangente', 'm6-w-deuten', 'm6-pk-aa-teich', 'm6-pk-aa-stelle', 'm6-pk-aa-tangente', 'm6-pk-aa-naeherung', 'm6-pk-aa-k', 'm6-pk-aa-getraenk', 'm6-pk-aa-param']),
-  ('graphisch-ableiten', 'Graphisch ableiten', ['m6-pk-ga-luecke', 'm6-pk-ga-ablesen', 'm6-d-fstrich-graph', 'm6-pk-ga-zuord', 'm6-pk-ga-2aus5', 'm6-pk-ga-wende', 'm6-pk-ga-gleich', 'm6-pk-ga-stausee']),
+  ('graphisch-ableiten', 'Graphisch ableiten', ['m6-pk-ga-luecke', 'm6-pk-ga-ablesen', 'm6-d-fstrich-graph', 'm6-pk-ga-zuord', 'm6-pk-ga-zuord-exp', 'm6-pk-ga-2aus5', 'm6-pk-ga-wende', 'm6-pk-ga-gleich', 'm6-pk-ga-stausee']),
   ('kurvendiskussion', 'Kurvendiskussion', ['m6-d-kruemmung', 'm6-d-hochpunkt', 'm6-pk-kd-2aus5', 'm6-pk-kd-zuord', 'm6-pk-kd-param', 'm6-pk-kd-x4', 'm6-pk-kd-blutzucker', 'm6-pk-kd-kosten', 'm6-pk-kd-skipiste', 'm6-pk-kd-param-t2']),
   ('funktionen-aufsuchen', 'Aufsuchen von Funktionen', ['m6-pk-af-prop', 'm6-pk-af-handwerker', 'm6-pk-af-gewitter', 'm6-pk-af-bakterien', 'm6-pk-af-symm', 'm6-pk-af-zuord', 'm6-pk-af-erloes', 'm6-pk-af-radweg', 'm6-pk-af-t2']),
   ('zufallsvariable', 'Zufallsvariable und Wahrscheinlichkeitsverteilung', ['m6-pk-zv-muenzen', 'm6-v-stab', 'm6-pk-zv-wuerfel123', 'm6-pk-zv-2aus5', 'm6-pk-zv-zuord', 'm6-pk-zv-luecke', 'm6-pk-zv-werte', 'm6-pk-zv-wuerfeln', 'm6-pk-zv-rad']),
   ('erwartungswert', 'Erwartungswert, Varianz und Standardabweichung', ['m6-v-fair', 'm6-v-erwartung', 'm6-v-wuerfel-2aus5', 'm6-pk-ew-spielwuerfel', 'm6-pk-ew-transform', 'm6-pk-ew-sigma', 'm6-pk-ew-fair', 'm6-pk-ew-quiz', 'm6-pk-ew-lotterie']),
   ('kombinatorik', 'Kombinatorik: Fakultät und Binomialkoeffizient', ['m6-f-kuerzen', 'm6-f-auswahl', 'm6-f-team', 'm6-pk-kb-zuord', 'm6-pk-kb-2aus5', 'm6-pk-kb-lotto', 'm6-pk-kb-fuenf', 'm6-pk-kb-antwort', 'm6-pk-kb-pizza']),
   ('binomialverteilung', 'Binomialverteilung', ['m6-b-genau', 'm6-b-mindestens', 'm6-pk-bv-1aus5', 'm6-pk-bv-2aus5', 'm6-pk-bv-zuord', 'm6-pk-bv-luecke', 'm6-pk-bv-retour', 'm6-pk-bv-kino', 'm6-pk-bv-param'])]:
-    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6, 'neu': PKNEU_M6, 'titel': 'Übung: ' + _titel,
+    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6 + (_kurz == 'graphisch-ableiten'), 'neu': ('Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. ' if _kurz == 'graphisch-ableiten' else '') + PKNEU_M6, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, '
                                 'dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.', 'aufgaben': _ids})
 # M7: Aufgabenpakete zu jedem Lernpfad, Johannes 25.12.2026, 23:03 („jeder von uns erstellte Lernpfad ein passendes Übungspaket“),

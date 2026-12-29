@@ -503,6 +503,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
 #skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:calc(74mm*var(--skb,1))}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Oben der Graph von f, darunter der Graph von f′. In den Extremstellen"]){width:calc(70mm*var(--skb,1))}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
 #skBlatt .sk-foto{margin:.5mm auto 2mm;width:calc(90mm*var(--skb,1));break-inside:avoid}
@@ -9472,7 +9473,7 @@ const BANK=[
  vor:true,paare:[['ist die Ableitung von f₁','B'],['ist die Ableitung von f₂','C']],extra:['A','D'],
  hint:'Suche zuerst die waagrechten Tangenten: Dort hat f′ Nullstellen. Prüfe dann: Wo f steigt, liegt der Graph von f′ über der x-Achse.',
  lsg:'f₁ hat waagrechte Tangenten bei x = −1 und x = 1: f₁′ hat dort Nullstellen (B oder D).\nf₁ steigt links von −1, also ist f₁′ dort positiv: B (nach oben offene Parabel).\nf₂ hat bei x = 1 einen Hochpunkt: f₂′(1) = 0 (A oder C).\nf₂ steigt links von 1, also ist f₂′ dort positiv: C (fallende Gerade).\nZur Kontrolle: f₁ hat Grad 3, f₁′ Grad 2. f₂ ist eine Parabel, f₂′ eine Gerade.'},
-{id:'m6-ga-ablesen',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.2',ti:'Was man für die Skizze von f′ braucht',text:'Abgebildet ist der Graph einer Polynomfunktion f dritten Grades mit der Tangente t im Punkt P(1 | −6). Lies ab, was du für eine Skizze des Graphen von f′ brauchst.',
+{id:'m6-ga-ablesen',typ:'tabelle',platz:6,m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.2',ti:'Was man für die Skizze von f′ braucht',text:'Abgebildet ist der Graph einer Polynomfunktion f dritten Grades mit der Tangente t im Punkt P(1 | −6). Lies ab, was du für eine Skizze des Graphen von f′ brauchst.',
  graph:{x:'x',y:'f(x)',xmin:-2,xmax:4.5,xstep:1,ymin:-24,ymax:12,ystep:6,kurven:[{name:'f',f:'x^3-3*x^2-9*x+5'},{name:'t',f:'-12*x+6',farbe:'#7d3c98',strich:'7 5',von:-0.6,bis:2.4,at:20}],marken:[{x:1,y:-6,t:'P',pos:'r'}]},
  tab:[['Grad von f′ =','?2'],['waagrechte Tangente links: x₁ =','?-1'],['waagrechte Tangente rechts: x₂ =','?3'],['Steigung der Tangente t: f′(1) =','?-12'],['f fällt am steilsten bei x =','?1']],formel:true,gen:[0,0.15,0.15,0.6,0.15],
  fb:['Beim Ableiten wird der Grad um 1 kleiner.','Im Hochpunkt ist die Tangente waagrecht.','Im Tiefpunkt ist die Tangente waagrecht.','Steigungsdreieck an der Tangente: Sie geht durch (0 | 6) und (1 | −6).','Zwischen Hoch- und Tiefpunkt fällt f. Wo ist der Graph am steilsten?'],
@@ -9502,6 +9503,20 @@ const BANK=[
  fb:['','f′ fällt (a < 0): Links der Nullstelle ist f′ > 0, rechts f′ < 0. f steigt also erst und fällt dann.','Löse a · x + b = 0: a · x = −b, also x = −[[b | a]].','Löse nach x auf: a · x = −b, dann durch a dividieren.','f′ hat eine Nullstelle mit Vorzeichenwechsel, also hat f dort eine Extremstelle. f selbst ist eine Parabel.'],
  hint:'Setze f′(x) = 0 und löse nach x. Dann: Wechselt f′ dort von + nach − oder von − nach +? Eine kleine Skizze der fallenden Geraden hilft.',
  lsg:'f′(x) = 0: a · x + b = 0 | − b\na · x = −b | : a\nx = −[[b | a]] (positiv, weil a < 0 und b > 0)\nf′ ist eine fallende Gerade (a < 0): links der Nullstelle f′ > 0, rechts f′ < 0.\nf steigt und fällt dann: lokale Maximumstelle bei x = −[[b | a]].\nf ist eine nach unten offene Parabel, ihr Scheitel ist der Hochpunkt.'},
+{id:'m6-ga-zuord-wurzel',typ:'zuord',platz:14,fest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Graphen ohne waagrechte Tangente',text:'Abgebildet sind die Graphen zweier Funktionen f₁ und f₂ für x > 0 und vier weitere Graphen A bis D. Ordne den Graphen von f₁ und f₂ jeweils den Graphen ihrer Ableitungsfunktion aus A bis D zu.',
+ bilder:[{t:'f₁',alt:'fällt überall und wird immer flacher',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₁(x)',kurven:[{f:'1/x',von:0.334,bis:5}]}},
+  {t:'f₂',alt:'steigt überall und wird immer flacher',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₂(x)',kurven:[{f:'sqrt(x)',von:0,bis:5}]}},
+  {t:'A',alt:'liegt über der x-Achse und nähert sich ihr',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'1/(2*sqrt(x))',von:0.028,bis:5,farbe:'#c0392b'}]}},
+  {t:'B',alt:'liegt über der x-Achse und steigt',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'0.1*x^2',von:0,bis:5,farbe:'#c0392b'}]}},
+  {t:'C',alt:'liegt unter der x-Achse und fällt',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'-0.1*x^2',von:0,bis:5,farbe:'#c0392b'}]}},
+  {t:'D',alt:'liegt unter der x-Achse und nähert sich ihr',g:{xmin:0,xmax:5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'-1/x^2',von:0.578,bis:5,farbe:'#c0392b'}]}}],
+ vor:true,paare:[['ist die Ableitung von f₁','D'],['ist die Ableitung von f₂','A']],extra:['B','C'],
+ hint:'Steigt oder fällt der Graph? Wird er steiler oder flacher?',
+ lsg:'f₁ fällt überall, also ist f₁′ immer negativ: C oder D.\nf₁ wird immer flacher, die Steigung nähert sich 0: D.\nf₂ steigt überall, also ist f₂′ immer positiv: A oder B.\nf₂ wird immer flacher, die Steigung nähert sich 0: A.\nDas passt zu den Ableitungsregeln: Für f₁(x) = [[1 | x]] ist f₁′(x) = −[[1 | x²]], für f₂(x) = √x ist f₂′(x) = [[1 | 2√x]].'},
+{id:'m6-ga-wer',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Wer ist f, wer ist f′?',text:'Einer der beiden Graphen A und B gehört zu einer Polynomfunktion f, der andere zu ihrer Ableitungsfunktion f′. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Der Graph von f′ ist {{A|B}}, denn {{A hat dort Nullstellen, wo B waagrechte Tangenten hat|B hat dort Nullstellen, wo A waagrechte Tangenten hat|A und B schneiden einander}}.',
+ graph:{x:'x',y:'y',xmin:-1,xmax:3.5,xstep:0.5,ymin:-2,ymax:3,ystep:1,kurven:[{name:'A',f:'-x^2+2*x'},{name:'B',f:'-x^3/3+x^2+1',farbe:'#7d3c98',strich:'7 5'}]},
+ hint:'Suche die waagrechten Tangenten eines Graphen. Hat der andere Graph genau dort Nullstellen?',
+ lsg:'B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen.\nZwischen 0 und 2 steigt B, dort liegt A über der x-Achse.\nAlso ist A der Graph von f′ und B der Graph von f.\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.'},
 {id:'m6-ga-st-zuord',typ:'zuord',fest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Vom Graphen von f′ zum Graphen von f',text:'Abgebildet sind die Graphen der Ableitungsfunktionen f₁′ und f₂′ zweier Polynomfunktionen f₁ und f₂ und vier Graphen A bis D. Ordne den Ableitungsfunktionen jeweils einen passenden Graphen ihrer Funktion f₁ bzw. f₂ aus A bis D zu.',
  bilder:[{t:'f₁′',alt:'steigende Gerade durch den Ursprung',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₁′(x)',kurven:[{f:'2*x',farbe:'#c0392b'}]}},
   {t:'f₂′',alt:'nach unten offene Parabel mit den Nullstellen −1 und 1, Scheitel (0 | 1)',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₂′(x)',kurven:[{f:'-x^2+1',farbe:'#c0392b'}]}},
@@ -9848,6 +9863,16 @@ const BANK=[
  paare:[['f hat bei x = −1 einen Hochpunkt und bei x = 1 einen Tiefpunkt.','A'],['f ist eine nach unten offene Parabel mit dem Scheitel bei x = 1.','C']],extra:['B','D'],
  hint:'Wo f steigt, ist f′ positiv. An Hoch- und Tiefpunkten hat f′ Nullstellen mit Vorzeichenwechsel.',
  lsg:'Hochpunkt bei −1, Tiefpunkt bei 1: f′ ist + vor −1, − zwischen −1 und 1, + nach 1. Das ist die nach oben offene Parabel A.\nNach unten offene Parabel mit Scheitel bei 1: f steigt bis 1 und fällt danach. f′ ist eine Gerade, positiv vor 1 und negativ danach: die fallende Gerade C.\nB gehört zu einem f mit Tiefpunkt bei −1 und Hochpunkt bei 1, D zu einer nach oben offenen Parabel.'},
+{id:'m6-pk-ga-zuord-exp',typ:'zuord',fest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Wachstum und Abnahme',text:'Abgebildet sind die Graphen zweier Exponentialfunktionen f₁ und f₂ und vier weitere Graphen A bis D. Ordne den Graphen von f₁ und f₂ jeweils den Graphen ihrer Ableitungsfunktion aus A bis D zu.',
+ bilder:[{t:'f₁',alt:'steigt überall und wird immer steiler',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₁(x)',kurven:[{f:'0.5*2.718^x',von:-2.5,bis:1.79}]}},
+  {t:'f₂',alt:'fällt überall und wird immer flacher',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',y:'f₂(x)',kurven:[{f:'0.5*2.718^(-x)',von:-1.79,bis:2.5}]}},
+  {t:'A',alt:'liegt unter der x-Achse und fällt immer steiler',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'-0.5*2.718^x',von:-2.5,bis:1.79,farbe:'#c0392b'}]}},
+  {t:'B',alt:'liegt unter der x-Achse und nähert sich ihr nach rechts',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'-0.5*2.718^(-x)',von:-1.79,bis:2.5,farbe:'#c0392b'}]}},
+  {t:'C',alt:'liegt über der x-Achse und steigt immer steiler',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'0.5*2.718^x',von:-2.5,bis:1.79,farbe:'#c0392b'}]}},
+  {t:'D',alt:'liegt über der x-Achse und nähert sich ihr nach rechts',g:{xmin:-2.5,xmax:2.5,ymin:-3,ymax:3,xstep:1,ystep:1,x:'x',kurven:[{f:'0.5*2.718^(-x)',von:-1.79,bis:2.5,farbe:'#c0392b'}]}}],
+ vor:true,paare:[['ist die Ableitung von f₁','C'],['ist die Ableitung von f₂','B']],extra:['A','D'],
+ hint:'Steigt oder fällt der Graph? Wird er steiler oder flacher?',
+ lsg:'f₁ steigt überall und wird immer steiler: f₁′ ist positiv und wird immer größer, also C.\nf₂ fällt überall und wird immer flacher: f₂′ ist negativ und nähert sich 0, also B.\nZur Kontrolle: Die Ableitung von eˣ ist wieder eˣ. Der Graph von f₁′ sieht deshalb aus wie der Graph von f₁.'},
 {id:'m6-pk-ga-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Vom Graphen von f auf f′ schließen',text:'Abgebildet ist der Graph einer Polynomfunktion f vom Grad 3. Welche zwei Aussagen über die Ableitungsfunktion f′ sind richtig?',
  graph:{x:'x',y:'f(x)',xmin:-3,xmax:5,xstep:1,ymin:-8,ymax:5,ystep:1,kurven:[{name:'f',f:'x^3/3-x^2-3*x+2',von:-3,bis:5}]},
  opts:['f′(0) < 0','f′ hat an der Stelle x = 1 ihren kleinsten Wert.','f′(−2) < 0','f′(3) = −7','f′ ist im Intervall [−1; 3] positiv.'],
@@ -18275,7 +18300,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m6-graphisch-ableiten",
   "m": 6,
   "v": 2,
-  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.",
+  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.",
   "titel": "Graphisch ableiten",
   "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
   "schritte": [
@@ -18376,7 +18401,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Jetzt zeichnest du",
-    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]",
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]\n\n**Kontrolle mit Technologie:** in GeoGebra mit Ableitung(f), am TI-Nspire mit f2(x) = d/dx(f1(x)).",
     "graphs": [
      {
       "x": "x",
@@ -18417,7 +18442,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m6-ga-ablesen",
      "m6-ga-param",
-     "m6-ga-zuord-f"
+     "m6-ga-zuord-f",
+     "m6-ga-zuord-wurzel"
     ]
    },
    {
@@ -18452,76 +18478,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m6-ga-fstrich-2aus5",
      "m6-ga-sattel",
-     "m6-ga-param-linear"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Ohne waagrechte Tangente: Bruch und Wurzel",
-    "text": "Nicht jeder Graph hat eine waagrechte Tangente.\n\n**Wie verlaufen f′ und g′ für f(x) = [[1 | x]] und g(x) = √x (x > 0)?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n• f fällt überall: Der Graph von f′ liegt unter der x-Achse.\n• g steigt überall: Der Graph von g′ liegt über der x-Achse.\n• Beide Graphen werden immer flacher: f′ und g′ nähern sich dem Wert 0.\n\nDas passt zu den Ableitungsregeln:\n\n~ f′(x) = −[[1 | x²]] ist immer negativ\n~ g′(x) = [[1 | 2√x]] ist immer positiv",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 4,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "1/x",
-        "von": 0.25,
-        "bis": 6,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "name": "g",
-        "f": "sqrt(x)",
-        "von": 0,
-        "bis": 6,
-        "farbe": "#1e8449",
-        "strich": ""
-       }
-      ],
-      "neben": true,
-      "unter": "Blau: f(x) = 1/x. Grün: die Wurzelfunktion g."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Wer ist f, wer ist f′?",
-    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, und man muss herausfinden, welcher zu f gehört.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -1,
-      "xmax": 3.5,
-      "xstep": 0.5,
-      "ymin": -2,
-      "ymax": 3,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "A",
-        "f": "-x^2+2*x",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "name": "B",
-        "f": "-x^3/3+x^2+1",
-        "farbe": "#7d3c98",
-        "strich": "7 5"
-       }
-      ],
-      "neben": true,
-      "unter": "Einer der beiden Graphen ist f, der andere f′."
-     }
+     "m6-ga-wer"
     ]
    },
    {
@@ -18534,7 +18491,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m6-ga-st-zuord",
-     "m6-ga-st-wer",
      "m6-ga-st-freibad"
     ]
    }
@@ -25857,8 +25813,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m6-graphisch-ableiten",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Graphisch ableiten",
   "beschr": "Passt zum Lernpfad „Graphisch ableiten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -25866,6 +25822,7 @@ const PK_VORLAGEN=[
    "m6-pk-ga-ablesen",
    "m6-d-fstrich-graph",
    "m6-pk-ga-zuord",
+   "m6-pk-ga-zuord-exp",
    "m6-pk-ga-2aus5",
    "m6-pk-ga-wende",
    "m6-pk-ga-gleich",
@@ -27403,7 +27360,7 @@ const ZVF={
  rad:{knopf:'Glücksrad',vb:'drehen',ger:['Drehung','Drehungen','Drehungen'],w:[0,3,6],z:[3,2,1],nen:6,xl:'Auszahlung in €',spur:6,sname:'Treffer auf 6 €',stext:'das Feld 6 €',ym:1,dev:'rad',einh:' €'},
  radB:{knopf:'Glücksrad B',vb:'drehen',ger:['Drehung','Drehungen','Drehungen'],w:[0,12],z:[5,1],nen:6,xl:'Auszahlung in €',spur:12,sname:'Treffer auf 12 €',stext:'das Feld 12 €',ym:1,dev:'rad',einh:' €'}
 };
-const ZV_FARBE={0:'#d5d8dc',3:'#aed6f1',6:'#f8c471',12:'#f1948a'};
+const ZV_FARBE={0:'#d5d8dc',3:'#aed6f1',6:'#f8c471',12:'#d2b4de'};
 const zvMu=F=>F.w.reduce((s,w,i)=>s+w*F.z[i],0)/F.nen;
 const zvSig=F=>{const m=zvMu(F);return Math.sqrt(F.w.reduce((s,w,i)=>s+(w-m)*(w-m)*F.z[i],0)/F.nen)};
 const zvFr=(z,n)=>richInline(`[[${z} | ${n}]]`);
@@ -35123,6 +35080,12 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
  BILDER['sy-g']={w:200,h:136,mw:150,alt:'Parabel, die symmetrisch zur y-Achse ist: Die linke Hälfte ist das Spiegelbild der rechten.',svg:()=>ax(V)+weg(x=>1.9-0.95*x*x)+svgL(X(-1.1),Y(0.75),X(1.1),Y(0.75),V,2.5,'6 4')+pk(-1.1,0.75)+pk(1.1,0.75)};
  BILDER['sy-u']={w:200,h:136,mw:150,alt:'Graph vom Grad 3, der symmetrisch zum Ursprung ist: Dreht man ihn um 180 Grad um den Ursprung, so entsteht derselbe Graph.',svg:()=>ax()+weg(x=>0.75*x*x*x-2.1*x)+svgL(X(-1),Y(1.35),X(1),Y(-1.35),V,2.5,'6 4')+pk(-1,1.35)+pk(1,-1.35)+pk(0,0)};}
 /* Ende patch351 */
+/* patch352: Skizzen Verteilungen */
+{const X=i=>24+i*25.3,st=(i,h,c)=>`<rect x="${(X(i)-7).toFixed(1)}" y="${64-h}" width="14" height="${h}" fill="${c}"/>`,H=[14,26,38,50,38,26,14],bl='#1f4e9e',gr='#cdd3dd',
+  bild=(von,bis,m)=>()=>H.map((h,i)=>st(i,h,i>=von&&i<=bis?bl:gr)).join('')+svgL(4,64,196,64,'#555',2)+m.map(([i,t])=>svgT(X(i),83,t,{s:19,b:1,a:'middle'})).join('');
+ [['le','höchstens a: alle Werte bis a, a gehört dazu',0,2,[[2,'a']]],['lt','weniger als a: alle Werte unter a, a gehört nicht dazu',0,1,[[2,'a']]],['ge','mindestens a: alle Werte ab a, a gehört dazu',2,6,[[2,'a']]],['gt','mehr als a: alle Werte über a, a gehört nicht dazu',3,6,[[2,'a']]],['von','von a bis b: a, b und alle Werte dazwischen',2,5,[[2,'a'],[5,'b']]]].forEach(([n,alt,v,b,m])=>{BILDER['zv-'+n]={w:200,h:88,mw:120,alt:'Stabdiagramm, '+alt,svg:bild(v,b,m)}});
+ [['k','Kleine Streuung: Die hohen Stäbe liegen nahe beim Erwartungswert μ',[2,8,30,50,30,8,2]],['g','Große Streuung: Auch weit weg vom Erwartungswert μ gibt es hohe Stäbe',[26,21,16,12,16,21,26]]].forEach(([n,alt,h])=>{BILDER['st-'+n]={w:200,h:88,mw:150,alt,svg:()=>h.map((y,i)=>st(i,y,bl)).join('')+svgL(4,64,196,64,'#555',2)+svgL(X(3),4,X(3),64,'#8e24aa',2.5,'5 4')+svgT(X(3),83,'μ',{s:19,b:1,a:'middle',c:'#8e24aa'})}})}
+/* Ende patch352 */
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}

@@ -503,6 +503,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
 #skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:calc(74mm*var(--skb,1))}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Oben der Graph von f, darunter der Graph von f′. In den Extremstellen"]){width:calc(70mm*var(--skb,1))}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
 #skBlatt .sk-foto{margin:.5mm auto 2mm;width:calc(90mm*var(--skb,1));break-inside:avoid}
@@ -5163,7 +5164,7 @@ const ZVF={
  rad:{knopf:'Glücksrad',vb:'drehen',ger:['Drehung','Drehungen','Drehungen'],w:[0,3,6],z:[3,2,1],nen:6,xl:'Auszahlung in €',spur:6,sname:'Treffer auf 6 €',stext:'das Feld 6 €',ym:1,dev:'rad',einh:' €'},
  radB:{knopf:'Glücksrad B',vb:'drehen',ger:['Drehung','Drehungen','Drehungen'],w:[0,12],z:[5,1],nen:6,xl:'Auszahlung in €',spur:12,sname:'Treffer auf 12 €',stext:'das Feld 12 €',ym:1,dev:'rad',einh:' €'}
 };
-const ZV_FARBE={0:'#d5d8dc',3:'#aed6f1',6:'#f8c471',12:'#f1948a'};
+const ZV_FARBE={0:'#d5d8dc',3:'#aed6f1',6:'#f8c471',12:'#d2b4de'};
 const zvMu=F=>F.w.reduce((s,w,i)=>s+w*F.z[i],0)/F.nen;
 const zvSig=F=>{const m=zvMu(F);return Math.sqrt(F.w.reduce((s,w,i)=>s+(w-m)*(w-m)*F.z[i],0)/F.nen)};
 const zvFr=(z,n)=>richInline(`[[${z} | ${n}]]`);
@@ -12883,6 +12884,12 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
  BILDER['sy-g']={w:200,h:136,mw:150,alt:'Parabel, die symmetrisch zur y-Achse ist: Die linke Hälfte ist das Spiegelbild der rechten.',svg:()=>ax(V)+weg(x=>1.9-0.95*x*x)+svgL(X(-1.1),Y(0.75),X(1.1),Y(0.75),V,2.5,'6 4')+pk(-1.1,0.75)+pk(1.1,0.75)};
  BILDER['sy-u']={w:200,h:136,mw:150,alt:'Graph vom Grad 3, der symmetrisch zum Ursprung ist: Dreht man ihn um 180 Grad um den Ursprung, so entsteht derselbe Graph.',svg:()=>ax()+weg(x=>0.75*x*x*x-2.1*x)+svgL(X(-1),Y(1.35),X(1),Y(-1.35),V,2.5,'6 4')+pk(-1,1.35)+pk(1,-1.35)+pk(0,0)};}
 /* Ende patch351 */
+/* patch352: Skizzen Verteilungen */
+{const X=i=>24+i*25.3,st=(i,h,c)=>`<rect x="${(X(i)-7).toFixed(1)}" y="${64-h}" width="14" height="${h}" fill="${c}"/>`,H=[14,26,38,50,38,26,14],bl='#1f4e9e',gr='#cdd3dd',
+  bild=(von,bis,m)=>()=>H.map((h,i)=>st(i,h,i>=von&&i<=bis?bl:gr)).join('')+svgL(4,64,196,64,'#555',2)+m.map(([i,t])=>svgT(X(i),83,t,{s:19,b:1,a:'middle'})).join('');
+ [['le','höchstens a: alle Werte bis a, a gehört dazu',0,2,[[2,'a']]],['lt','weniger als a: alle Werte unter a, a gehört nicht dazu',0,1,[[2,'a']]],['ge','mindestens a: alle Werte ab a, a gehört dazu',2,6,[[2,'a']]],['gt','mehr als a: alle Werte über a, a gehört nicht dazu',3,6,[[2,'a']]],['von','von a bis b: a, b und alle Werte dazwischen',2,5,[[2,'a'],[5,'b']]]].forEach(([n,alt,v,b,m])=>{BILDER['zv-'+n]={w:200,h:88,mw:120,alt:'Stabdiagramm, '+alt,svg:bild(v,b,m)}});
+ [['k','Kleine Streuung: Die hohen Stäbe liegen nahe beim Erwartungswert μ',[2,8,30,50,30,8,2]],['g','Große Streuung: Auch weit weg vom Erwartungswert μ gibt es hohe Stäbe',[26,21,16,12,16,21,26]]].forEach(([n,alt,h])=>{BILDER['st-'+n]={w:200,h:88,mw:150,alt,svg:()=>h.map((y,i)=>st(i,y,bl)).join('')+svgL(4,64,196,64,'#555',2)+svgL(X(3),4,X(3),64,'#8e24aa',2.5,'5 4')+svgT(X(3),83,'μ',{s:19,b:1,a:'middle',c:'#8e24aa'})}})}
+/* Ende patch352 */
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
