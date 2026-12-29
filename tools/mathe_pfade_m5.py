@@ -884,7 +884,8 @@ T('Varianz und Standardabweichung', """Max braucht mit dem Bus 23, 17, 21, 19 un
 
 Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:
 
-~ s² = 20 : 5 = 4
+~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]
+~ = [[20 | 5]] = 4
 
 Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.
 
