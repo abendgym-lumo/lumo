@@ -794,11 +794,7 @@ Bis km 2 geht es bergauf: h′ > 0. Am Gipfel (km 2) und im Tal (km 6) ist die T
 g_kub={'x':'x','y':'f(x)','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
   'kurven':[{'name':'f','f':'x^3-3*x'}],'marken':[{'x':-1,'y':2,'t':'H','pos':'o'},{'x':1,'y':-2,'t':'T','pos':'u'}],
   'neben':True,'unter':'Nur der Graph von f ist gegeben, kein Funktionsterm.'}
-g_kub2={'x':'x','y':'y','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
-  'kurven':[{'name':'f','f':'x^3-3*x','farbe':'#9aa9c7'},{'name':'t','f':'-3*x','farbe':'#7d3c98','strich':'6 5','von':-1.2,'bis':1.2},{'name':'f′','f':'3*x^2-3','farbe':'#c0392b','strich':''}],
-  'marken':[{'x':-1,'y':0,'t':'','pos':'ol'},{'x':1,'y':0,'t':'','pos':'or'},{'x':0,'y':-3,'t':'Tiefpunkt von f′','pos':'ur'}],
-  'neben':True,'unter':'Hellblau: f. Lila: die Tangente t an der Stelle 0 mit der Steigung −3. Rot: der skizzierte Graph von f′.'}
-T('Den Graphen von f′ skizzieren: vier Schritte',"""Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:
+T('Den Graphen von f′ skizzieren: fünf Schritte',"""Das geht auch ohne Funktionsterm. Gegeben ist nur der Graph einer Polynomfunktion f vom Grad 3:
 
 [[Grafik 1]]
 
@@ -806,17 +802,34 @@ T('Den Graphen von f′ skizzieren: vier Schritte',"""Das geht bei jeder Funktio
 
 [[Klick]]
 
-1. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.
-2. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.
-3. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
-4. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).
+1. **Grad überlegen:** f hat den Grad 3, also hat f′ den Grad 2. Der Graph von f′ ist eine Parabel.
+2. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.
+3. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.
+4. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
+5. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0), (1 | 0) und den Tiefpunkt (0 | −3).
 
-[[Grafik 2]]
+[[Bild fskizzefertig]]
 
-> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.
-> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).
+> **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.
+> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).""",[g_kub])
 
-Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu im [[Lernpfad: Kurvendiskussion]].""",[g_kub,g_kub2])
+T('Der NEW-Trick',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
+
+[[Klick]]
+
+[[Bild newtrick]]
+
+Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle** (W). Mehr dazu im [[Lernpfad: Kurvendiskussion]].
+
+> **Der NEW-Trick**
+> **N**ullstelle, **E**xtremstelle, **W**endestelle: Bei f′ rückt das Wort **NEW** um einen Platz nach rechts.
+> | f | **N** | **E** | **W** | |
+> | f′ | | **N** | **E** | **W** |
+> Lies senkrecht:
+> • Wo f eine Extremstelle hat (E), hat f′ eine Nullstelle (N).
+> • Wo f eine Wendestelle hat (W), hat f′ eine Extremstelle (E).
+
+Unter dem N von f steht nichts: Die Nullstellen von f verraten nichts über f′.""")
 
 g_x3={'x':'x','y':'y','xmin':-2,'xmax':2,'xstep':1,'ymin':-4,'ymax':4,'ystep':1,
   'kurven':[{'name':'f','f':'x^3'},{'name':'f′','f':'3*x^2','farbe':'#c0392b','strich':''}],'marken':[{'x':0,'y':0,'t':'Sattelpunkt','pos':'ur'}],
@@ -833,7 +846,7 @@ Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph lin
 
 [[Grafik 1]]""",[g_x3])
 
-A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-zuord-f','m6-ga-param'])
+A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-param','m6-ga-zuord-f'])
 
 g_hstrich={'x':'x in km','y':'h′ in m pro km','xmin':0,'xmax':6,'xstep':1,'ymin':-90,'ymax':90,'ystep':30,
   'kurven':[{'name':'h′','f':'-15*(x-1)*(x-5)','farbe':'#c0392b'}],
@@ -907,6 +920,7 @@ Umgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht
 **Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).""",[g_wer])
 
 T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
+| **NEW** | **NEW**, um einen Platz nach rechts gerückt |
 | steigt | liegt über der x-Achse (f′ > 0) |
 | fällt | liegt unter der x-Achse (f′ < 0) |
 | Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |
@@ -916,7 +930,7 @@ T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
 | Polynom vom Grad n | Polynom vom Grad n − 1 |
 | nach oben oder unten verschoben | bleibt gleich |
 
-**So gehst du vor:** zuerst die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).
+**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).
 
 **Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″.""")
 
@@ -2433,11 +2447,11 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
-  {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neuer Schritt mit dem NEW-Trick, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
   {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
-  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':2,
+  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, Einsetzen und Ausrechnen in getrennten Schritten, Bilder neben dem Text, weniger Aufgaben.',
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Merkboxen allgemein statt mit Beispielzahlen, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',

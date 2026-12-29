@@ -53,9 +53,11 @@ const SK_KURZ = {
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
+    '¶[[Bild fskizzefertig]]',
     ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
-    ' Zieh den Regler für die Höhe am Start:'
+    ' Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]',
+    ['nur den Graphen der Steigung h′:\n\n[[Grafik 1]]', 'nur den Graphen der Steigung h′, im Bild oben:\n\n[[Animation fausfstrich]]']
   ],
   'v-m6-kurvendiskussion': [
     ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],

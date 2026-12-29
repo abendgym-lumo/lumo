@@ -5485,7 +5485,8 @@
  {
   "id": "v-m6-graphisch-ableiten",
   "m": 6,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neuer Schritt mit dem NEW-Trick, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.",
   "titel": "Graphisch ableiten",
   "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
   "schritte": [
@@ -5536,8 +5537,8 @@
    },
    {
     "typ": "text",
-    "titel": "Den Graphen von f′ skizzieren: vier Schritte",
-    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n1. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n2. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n3. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n4. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu im [[Lernpfad: Kurvendiskussion]].",
+    "titel": "Den Graphen von f′ skizzieren: fünf Schritte",
+    "text": "Das geht auch ohne Funktionsterm. Gegeben ist nur der Graph einer Polynomfunktion f vom Grad 3:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n1. **Grad überlegen:** f hat den Grad 3, also hat f′ den Grad 2. Der Graph von f′ ist eine Parabel.\n2. **Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n3. **Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n4. **Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n5. **Verbinden:** eine nach oben offene Parabel durch (−1 | 0), (1 | 0) und den Tiefpunkt (0 | −3).\n\n[[Bild fskizzefertig]]\n\n> **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).",
     "graphs": [
      {
       "x": "x",
@@ -5570,61 +5571,13 @@
       ],
       "neben": true,
       "unter": "Nur der Graph von f ist gegeben, kein Funktionsterm."
-     },
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -2.5,
-      "xmax": 2.5,
-      "xstep": 0.5,
-      "ymin": -4,
-      "ymax": 4,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^3-3*x",
-        "farbe": "#9aa9c7"
-       },
-       {
-        "name": "t",
-        "f": "-3*x",
-        "farbe": "#7d3c98",
-        "strich": "6 5",
-        "von": -1.2,
-        "bis": 1.2
-       },
-       {
-        "name": "f′",
-        "f": "3*x^2-3",
-        "farbe": "#c0392b",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": -1,
-        "y": 0,
-        "t": "",
-        "pos": "ol"
-       },
-       {
-        "x": 1,
-        "y": 0,
-        "t": "",
-        "pos": "or"
-       },
-       {
-        "x": 0,
-        "y": -3,
-        "t": "Tiefpunkt von f′",
-        "pos": "ur"
-       }
-      ],
-      "neben": true,
-      "unter": "Hellblau: f. Lila: die Tangente t an der Stelle 0 mit der Steigung −3. Rot: der skizzierte Graph von f′."
      }
     ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der NEW-Trick",
+    "text": "**Welche besonderen Stellen von f und f′ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick]]\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle** (W). Mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Bei f′ rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | |\n> | f′ | | **N** | **E** | **W** |\n> Lies senkrecht:\n> • Wo f eine Extremstelle hat (E), hat f′ eine Nullstelle (N).\n> • Wo f eine Wendestelle hat (W), hat f′ eine Extremstelle (E).\n\nUnter dem N von f steht nichts: Die Nullstellen von f verraten nichts über f′."
    },
    {
     "typ": "text",
@@ -5669,8 +5622,8 @@
     "titel": "Übung 1: Vom Graphen von f zum Graphen von f′",
     "aufgaben": [
      "m6-ga-ablesen",
-     "m6-ga-zuord-f",
-     "m6-ga-param"
+     "m6-ga-param",
+     "m6-ga-zuord-f"
     ]
    },
    {
@@ -5780,7 +5733,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Graph von f | Graph von f′ |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| Wendestelle | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
+    "text": "| Graph von f | Graph von f′ |\n| **NEW** | **NEW**, um einen Platz nach rechts gerückt |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| Wendestelle | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
    },
    {
     "typ": "aufgaben",
@@ -6118,7 +6071,7 @@
  {
   "id": "v-m6-funktionen-aufsuchen",
   "m": 6,
-  "v": 2,
+  "v": 3,
   "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Aufsuchen von Funktionen",
   "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
