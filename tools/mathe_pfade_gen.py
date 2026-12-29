@@ -861,22 +861,19 @@ Oben ist die Zahl vor x³ positiv, unten negativ (alles gespiegelt).
 > **Grad um 1 kleiner:** Hat die Polynomfunktion f den Grad n, dann hat f′ den Grad n − 1.
 > Grad 3 → Parabel → Gerade → waagrechte Gerade (die Steigung ist konstant).""")
 
-T('Der NEW-Trick',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
+T('Besondere Stellen von f und f′',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
 
 [[Klick]]
 
 [[Bild newtrick]]
 
 • In den Extremstellen von f ist die Tangente waagrecht, die Steigung ist 0. Dort hat f′ eine **Nullstelle**.
-• Wo es am steilsten bergab oder bergauf geht, ist die Steigung extrem. Dort hat f′ eine **Extremstelle**. So eine Stelle von f nennen wir **Wendestelle**, mehr dazu im [[Lernpfad: Kurvendiskussion]].
+• Wo es am steilsten bergauf oder bergab geht, ist die Steigung extrem. Dort hat f′ eine **Extremstelle**. So eine Stelle von f nennen wir **Wendestelle**, mehr dazu im [[Lernpfad: Kurvendiskussion]].
 
-> **Der NEW-Trick**
-> **N**ullstelle, **E**xtremstelle, **W**endestelle: Bei f′ rückt das Wort **NEW** um einen Platz nach rechts.
-> | f | **N** | **E** | **W** | |
-> | f′ | | **N** | **E** | **W** |
-> Lies senkrecht: Unter dem E von f steht das N von f′, unter dem W von f steht das E von f′.
-
-Unter dem N von f steht nichts: Die Nullstellen von f verraten nichts über f′.""")
+> **Besondere Stellen**
+> | Graph von f | Graph von f′ |
+> | Extremstelle | Nullstelle |
+> | extreme Steigung (Wendestelle) | Extremstelle |""")
 
 g_x3={'x':'x','y':'y','xmin':-2,'xmax':2,'xstep':1,'ymin':-4,'ymax':4,'ystep':1,
   'kurven':[{'name':'f','f':'x^3'},{'name':'f′','f':'3*x^2','farbe':'#c0392b','strich':''}],'marken':[{'x':0,'y':0,'t':'Sattelpunkt','pos':'ur'}],
@@ -972,7 +969,6 @@ Umgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht
 **Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).""",[g_wer])
 
 T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
-| **NEW** | **NEW**, um einen Platz nach rechts gerückt |
 | steigt | liegt über der x-Achse (f′ > 0) |
 | fällt | liegt unter der x-Achse (f′ < 0) |
 | Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |
@@ -1045,7 +1041,7 @@ T('Hoch- und Tiefpunkte berechnen',"""**An welchem Tag sind die meisten Personen
 
 [[Grafik 1]]
 
-Im Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das sagt auch der **NEW-Trick** ([[Lernpfad: Graphisch ableiten]]): Extremstelle von E, Nullstelle von E′.
+Im Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das kennst du aus dem [[Lernpfad: Graphisch ableiten]]: Wo E eine Extremstelle hat, hat E′ eine Nullstelle.
 
 ~ −6t² + 60t = 0 | herausheben
 ~ 6t · (10 − t) = 0
@@ -1175,13 +1171,13 @@ Die Tangente ist dort waagrecht, aber f steigt davor und danach. Es gibt also ke
 
 Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.""",[g_wende])
 
-T('Der NEW-Trick mit f″',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
+T('Der NEW-Trick',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
 
 [[Klick]]
 
 [[Bild newtrick3]]
 
-Für f und f′ kennst du den NEW-Trick schon. Bei f″ geht es genauso weiter:
+Unter jeder Extremstelle von f liegt eine Nullstelle von f′, unter jeder Wendestelle von f eine Extremstelle von f′. Bei f′ und f″ geht es genauso weiter. Das merkt man sich mit einem Wort:
 
 > **Der NEW-Trick**
 > **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.
@@ -1361,7 +1357,7 @@ Man muss aber nicht probieren: Man kann die Gleichung lösen.
 
 > **Funktionen aufsuchen**
 > 1. Den Funktionstyp mit Parametern aufschreiben.
-> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x₀ | y₀) auf dem Graphen, so ist f(x₀) = y₀.
+> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x | y) auf dem Graphen, so ist f(x) = y.
 > 3. Man braucht so viele Gleichungen wie Parameter.
 > 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen.""")
 
@@ -1373,7 +1369,7 @@ g_fahrt={'x':'v in km/h','y':'t(v) in h','xmin':0,'xmax':150,'xstep':30,'ymin':0
   'kurven':[{'name':'t','f':'180/x','von':25,'bis':150}],
   'marken':[{'x':90,'y':2,'t':'(90 | 2)','pos':'o'},{'x':120,'y':1.5,'t':'(120 | 1,5)','pos':'o'}],
   'neben':True,'unter':'Doppelt so schnell heißt halb so lang.'}
-T('Ein Parameter: Wurzel und Hyperbel',"""Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
+T('Ein Parameter: Wurzelfunktion',"""Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
 
 **Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**
 
@@ -1393,17 +1389,15 @@ Dann T(l) = 1 setzen:
 ~ √l = 0,5 | quadrieren
 ~ l = 0,25
 
-Das Pendel muss 25 cm lang sein.
+Das Pendel muss 25 cm lang sein.""",[g_pendel])
 
-[[Klick]]
-
-Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].
+T('Ein Parameter: indirekt proportional',"""Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].
 
 **Wie lange dauert die Fahrt mit 120 km/h?**
 
 [[Klick]]
 
-[[Grafik 2]]
+[[Grafik 1]]
 
 Zuerst c aus t(90) = 2:
 
@@ -1414,7 +1408,7 @@ Dann v = 120 einsetzen:
 
 ~ t(120) = [[180 | 120]] = 1,5
 
-Die Fahrt dauert 1,5 Stunden.""",[g_pendel,g_fahrt])
+Die Fahrt dauert 1,5 Stunden.""",[g_fahrt])
 
 A('Übung 1: Ein Parameter',['m6-fa-sicht','m6-fa-pumpen','m6-fa-param-k'])
 
@@ -1426,7 +1420,7 @@ g_bakt={'x':'t in h','y':'N(t)','xmin':0,'xmax':4,'xstep':1,'ymin':0,'ymax':3000
   'kurven':[{'name':'N','f':'300*2^x','von':0,'bis':4}],
   'marken':[{'x':1,'y':600,'t':'(1 | 600)','pos':'ol'},{'x':3,'y':2400,'t':'(3 | 2400)','pos':'ol'},{'x':0,'y':300,'t':'Anfang: 300','pos':'r'}],
   'neben':True,'unter':'N(t) = 300 · 2ᵗ'}
-T('Zwei Parameter: zwei Informationen',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
+T('Zwei Parameter: lineare Funktion',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
 
 **Wie hoch sind die Grundgebühr und der Preis pro km?**
 
@@ -1441,28 +1435,38 @@ Der Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:
 ~ II − I: 6k[[leer  + d]] = 9
 ~ k = 1,5
 
-In I eingesetzt ergibt sich 6 + d = 11, also d = 5. Die Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.
+In I eingesetzt ergibt sich:
 
-[[Klick]]
+~ 4 · 1,5 + d = 11
+~ 6 + d = 11 | − 6
+~ d = 5
 
-Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.
+Die Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.""",[g_taxi])
+
+T('Zwei Parameter: Exponentialfunktion',"""Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.
 
 **Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**
 
 [[Klick]]
 
-[[Grafik 2]]
+[[Grafik 1]]
 
 ~ I: c · a = 600
 ~ II: c · a³ = 2400
 ~ II : I: a² = 4
 ~ a = 2
 
-In I eingesetzt ergibt sich c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.
+In I eingesetzt ergibt sich:
+
+~ c · 2 = 600 | : 2
+~ c = 300
+
+Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.
 
 > **Zwei Parameter: zwei Gleichungen**
-> Lineare Funktion k · x + d: die Gleichungen subtrahieren, d fällt weg.
-> Exponentialfunktion c · aˣ: die Gleichungen dividieren, c fällt weg.""",[g_taxi,g_bakt])
+> | Funktionstyp | Gleichungen | fällt weg |
+> | k · x + d | subtrahieren | d |
+> | c · aˣ | dividieren | c |""",[g_bakt])
 
 g_tor={'x':'x in m','y':'f(x) in m','xmin':-4,'xmax':4,'xstep':1,'ymin':0,'ymax':5,'ystep':1,
   'kurven':[{'name':'f','f':'-0.5*x^2+4.5','von':-3,'bis':3},{'name':'Lkw','p':[[-1.25,0],[-1.25,4],[1.25,4],[1.25,0]],'farbe':'#c0392b'}],
@@ -1492,15 +1496,17 @@ Der rechte Fuß (3 | 0) liefert a:
 ~ 9a = −4,5 | : 9
 ~ a = −0,5
 
-Der Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur noch so hoch:
+Der Lkw reicht von x = −1,25 bis x = 1,25:
 
-~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72 m
+~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72
 
-Der 4 m hohe Lkw passt also nicht durch.
+Dort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.
 
 > **Symmetrie ausnutzen**
-> Symmetrisch zur y-Achse: nur gerade Hochzahlen, z. B. a · x² + c oder a · x⁴ + b · x² + c
-> Symmetrisch zum Ursprung: nur ungerade Hochzahlen, z. B. a · x³ + c · x""",[g_tor])
+> | symmetrisch | zur y-Achse | zum Ursprung |
+> | Graph | [[Skizze sy-g]] | [[Skizze sy-u]] |
+> | Hochzahlen | nur gerade | nur ungerade |
+> | Beispiele | a · x² + c, a · x⁴ + b · x² + c | a · x³ + c · x |""",[g_tor])
 
 A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-algen','m6-fa-bruecke'])
 
@@ -1534,21 +1540,24 @@ Mit c = 0 und d = 0 bleiben zwei Gleichungen:
 
 Aus II folgt b = −6a. In I eingesetzt:
 
+~ 64a + 16 · (−6a) = 2
 ~ 64a − 96a = 2
 ~ −32a = 2 | : (−32)
 ~ a = −0,0625
 
-Daraus folgt b = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².""")
+Daraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².""")
 
 T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen übersetzen**
 > | Eigenschaft des Graphen | Gleichung |
-> | Punkt P(x₀ | y₀) | f(x₀) = y₀ |
-> | Nullstelle x₀ | f(x₀) = 0 |
-> | Steigung k an der Stelle x₀ | f′(x₀) = k |
-> | Extremstelle x₀ (waagrechte Tangente) | f′(x₀) = 0 |
-> | Wendestelle x₀ | f″(x₀) = 0 |
+> | Punkt P(x | y) | f(x) = y |
+> | Steigung k an der Stelle x | f′(x) = k |
+> | Nullstelle x | f(x) = 0 |
+> | Extremstelle x (waagrechte Tangente) | f′(x) = 0 |
+> | Wendestelle x | f″(x) = 0 |
 
-Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen: eine für den Punkt und eine für die Ableitung.
+Nullstelle, Extremstelle, Wendestelle: Das ist der **NEW-Trick** aus dem [[Lernpfad: Kurvendiskussion]].
+
+Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen, zum Beispiel der Hochpunkt H(1 | 4): f(1) = 4 für den Punkt und f′(1) = 0 für die waagrechte Tangente.
 
 **Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**
 
@@ -2557,11 +2566,11 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
-  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und dem NEW-Trick, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
   {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Bildtabelle zu den Vorzeichen von f′ und f″, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
-  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, Einsetzen und Ausrechnen in getrennten Schritten, Bilder neben dem Text, weniger Aufgaben.',
+  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, jedes Beispiel in einem eigenen Schritt, Einsetzen und Ausrechnen in getrennten Schritten, Bildtabelle zur Symmetrie, Bilder neben dem Text, weniger Aufgaben.',
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Merkboxen allgemein statt mit Beispielzahlen, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',

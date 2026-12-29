@@ -174,7 +174,7 @@ async function skBilder(b) {
     const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
-    f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    f.innerHTML = h + `<figcaption>${h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
     for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }

@@ -5491,7 +5491,7 @@
   "id": "v-m6-graphisch-ableiten",
   "m": 6,
   "v": 2,
-  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und dem NEW-Trick, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.",
+  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neuer Schritt zu Bruch- und Wurzelfunktion.",
   "titel": "Graphisch ableiten",
   "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
   "schritte": [
@@ -5586,8 +5586,8 @@
    },
    {
     "typ": "text",
-    "titel": "Der NEW-Trick",
-    "text": "**Welche besonderen Stellen von f und f′ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick]]\n\n• In den Extremstellen von f ist die Tangente waagrecht, die Steigung ist 0. Dort hat f′ eine **Nullstelle**.\n• Wo es am steilsten bergab oder bergauf geht, ist die Steigung extrem. Dort hat f′ eine **Extremstelle**. So eine Stelle von f nennen wir **Wendestelle**, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Bei f′ rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | |\n> | f′ | | **N** | **E** | **W** |\n> Lies senkrecht: Unter dem E von f steht das N von f′, unter dem W von f steht das E von f′.\n\nUnter dem N von f steht nichts: Die Nullstellen von f verraten nichts über f′."
+    "titel": "Besondere Stellen von f und f′",
+    "text": "**Welche besonderen Stellen von f und f′ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick]]\n\n• In den Extremstellen von f ist die Tangente waagrecht, die Steigung ist 0. Dort hat f′ eine **Nullstelle**.\n• Wo es am steilsten bergauf oder bergab geht, ist die Steigung extrem. Dort hat f′ eine **Extremstelle**. So eine Stelle von f nennen wir **Wendestelle**, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n> **Besondere Stellen**\n> | Graph von f | Graph von f′ |\n> | Extremstelle | Nullstelle |\n> | extreme Steigung (Wendestelle) | Extremstelle |"
    },
    {
     "typ": "text",
@@ -5743,7 +5743,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Graph von f | Graph von f′ |\n| **NEW** | **NEW**, um einen Platz nach rechts gerückt |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| extreme Steigung (Wendestelle) | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
+    "text": "| Graph von f | Graph von f′ |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| extreme Steigung (Wendestelle) | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
    },
    {
     "typ": "aufgaben",
@@ -5804,7 +5804,7 @@
    {
     "typ": "text",
     "titel": "Hoch- und Tiefpunkte berechnen",
-    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das sagt auch der **NEW-Trick** ([[Lernpfad: Graphisch ableiten]]): Extremstelle von E, Nullstelle von E′.\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).\n\nBei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.",
+    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das kennst du aus dem [[Lernpfad: Graphisch ableiten]]: Wo E eine Extremstelle hat, hat E′ eine Nullstelle.\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0\n~ t₁ = 0,  t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 10³ + 30 · 10²\n~ = −2000 + 3000 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).\n\nBei t = 0 beginnt das Modell, dort ist nur der Rand.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -5913,8 +5913,8 @@
    },
    {
     "typ": "text",
-    "titel": "Der NEW-Trick mit f″",
-    "text": "**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick3]]\n\nFür f und f′ kennst du den NEW-Trick schon. Bei f″ geht es genauso weiter:\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | | |\n> | f′ | | **N** | **E** | **W** | |\n> | f″ | | | **N** | **E** | **W** |\n> Lies senkrecht und such das N:\n> • Unter dem E von f steht ein N bei f′. Für die Extremstellen löst man also f′(x) = 0.\n> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0.\n\nOb dort wirklich eine Extremstelle oder eine Wendestelle ist, zeigt erst der Vorzeichenwechsel."
+    "titel": "Der NEW-Trick",
+    "text": "**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick3]]\n\nUnter jeder Extremstelle von f liegt eine Nullstelle von f′, unter jeder Wendestelle von f eine Extremstelle von f′. Bei f′ und f″ geht es genauso weiter. Das merkt man sich mit einem Wort:\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | | |\n> | f′ | | **N** | **E** | **W** | |\n> | f″ | | | **N** | **E** | **W** |\n> Lies senkrecht und such das N:\n> • Unter dem E von f steht ein N bei f′. Für die Extremstellen löst man also f′(x) = 0.\n> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0.\n\nOb dort wirklich eine Extremstelle oder eine Wendestelle ist, zeigt erst der Vorzeichenwechsel."
    },
    {
     "typ": "aufgaben",
@@ -6099,12 +6099,12 @@
    {
     "typ": "text",
     "titel": "Allgemein: So viele Gleichungen wie Parameter",
-    "text": "Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.\n\n[[Animation parameterwahl]]\n\nStelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Der Punkt wird grün, wenn die Gleichung unter dem Graphen stimmt.\n\n[[Klick]]\n\nMan muss aber nicht probieren: Man kann die Gleichung lösen.\n\n> **Funktionen aufsuchen**\n> 1. Den Funktionstyp mit Parametern aufschreiben.\n> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x₀ | y₀) auf dem Graphen, so ist f(x₀) = y₀.\n> 3. Man braucht so viele Gleichungen wie Parameter.\n> 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen."
+    "text": "Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.\n\n[[Animation parameterwahl]]\n\nStelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Der Punkt wird grün, wenn die Gleichung unter dem Graphen stimmt.\n\n[[Klick]]\n\nMan muss aber nicht probieren: Man kann die Gleichung lösen.\n\n> **Funktionen aufsuchen**\n> 1. Den Funktionstyp mit Parametern aufschreiben.\n> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x | y) auf dem Graphen, so ist f(x) = y.\n> 3. Man braucht so viele Gleichungen wie Parameter.\n> 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen."
    },
    {
     "typ": "text",
-    "titel": "Ein Parameter: Wurzel und Hyperbel",
-    "text": "Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.\n\n**Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.\n\n[[Klick]]\n\nEin Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].\n\n**Wie lange dauert die Fahrt mit 120 km/h?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nZuerst c aus t(90) = 2:\n\n~ [[c | 90]] = 2 | · 90\n~ c = 180\n\nDann v = 120 einsetzen:\n\n~ t(120) = [[180 | 120]] = 1,5\n\nDie Fahrt dauert 1,5 Stunden.",
+    "titel": "Ein Parameter: Wurzelfunktion",
+    "text": "Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.\n\n**Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.",
     "graphs": [
      {
       "x": "l in m",
@@ -6139,7 +6139,14 @@
       ],
       "neben": true,
       "unter": "Dauer einer Schwingung in Abhängigkeit von der Länge des Pendels."
-     },
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Parameter: indirekt proportional",
+    "text": "Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].\n\n**Wie lange dauert die Fahrt mit 120 km/h?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst c aus t(90) = 2:\n\n~ [[c | 90]] = 2 | · 90\n~ c = 180\n\nDann v = 120 einsetzen:\n\n~ t(120) = [[180 | 120]] = 1,5\n\nDie Fahrt dauert 1,5 Stunden.",
+    "graphs": [
      {
       "x": "v in km/h",
       "y": "t(v) in h",
@@ -6187,8 +6194,8 @@
    },
    {
     "typ": "text",
-    "titel": "Zwei Parameter: zwei Informationen",
-    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:\n\n~ I: 4k + d = 11\n~ II: 10k + d = 20\n~ II − I: 6k[[leer  + d]] = 9\n~ k = 1,5\n\nIn I eingesetzt ergibt sich 6 + d = 11, also d = 5. Die Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.\n\n[[Klick]]\n\nEine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> Lineare Funktion k · x + d: die Gleichungen subtrahieren, d fällt weg.\n> Exponentialfunktion c · aˣ: die Gleichungen dividieren, c fällt weg.",
+    "titel": "Zwei Parameter: lineare Funktion",
+    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:\n\n~ I: 4k + d = 11\n~ II: 10k + d = 20\n~ II − I: 6k[[leer  + d]] = 9\n~ k = 1,5\n\nIn I eingesetzt ergibt sich:\n\n~ 4 · 1,5 + d = 11\n~ 6 + d = 11 | − 6\n~ d = 5\n\nDie Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.",
     "graphs": [
      {
       "x": "x in km",
@@ -6229,7 +6236,14 @@
       ],
       "neben": true,
       "unter": "P(x) = 1,5 · x + 5"
-     },
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Parameter: Exponentialfunktion",
+    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktionstyp | Gleichungen | fällt weg |\n> | k · x + d | subtrahieren | d |\n> | c · aˣ | dividieren | c |",
+    "graphs": [
      {
       "x": "t in h",
       "y": "N(t)",
@@ -6275,7 +6289,7 @@
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 9 + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur noch so hoch:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72 m\n\nDer 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> Symmetrisch zur y-Achse: nur gerade Hochzahlen, z. B. a · x² + c oder a · x⁴ + b · x² + c\n> Symmetrisch zum Ursprung: nur ungerade Hochzahlen, z. B. a · x³ + c · x",
+    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 9 + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | symmetrisch | zur y-Achse | zum Ursprung |\n> | Graph | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | Hochzahlen | nur gerade | nur ungerade |\n> | Beispiele | a · x² + c, a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
@@ -6358,12 +6372,12 @@
    {
     "typ": "text",
     "titel": "Bedingungen mit der Ableitung",
-    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nFür das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung | [[++]] eingesetzt |\n| Start am Boden | f(0) = 0 | d = 0 |\n| unten waagrecht | f′(0) = 0 | c = 0 |\n| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |\n| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |\n\n[[Klick]]\n\nMit c = 0 und d = 0 bleiben zwei Gleichungen:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
+    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.\n\n[[Bild skaterampe]]\n\n**Welche Gleichungen stecken in dieser Beschreibung?**\n\n[[Klick]]\n\nFür das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n~ f′(x) = 3a · x² + 2b · x + c\n\n„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung | [[++]] eingesetzt |\n| Start am Boden | f(0) = 0 | d = 0 |\n| unten waagrecht | f′(0) = 0 | c = 0 |\n| oben 2 m hoch | f(4) = 2 | a · 4³ + b · 4² + c · 4 + d = 2 |\n| oben waagrecht | f′(4) = 0 | 3a · 4² + 2b · 4 + c = 0 |\n\n[[Klick]]\n\nMit c = 0 und d = 0 bleiben zwei Gleichungen:\n\n~ I: 64a + 16b = 2\n~ II: 48a + 8b = 0\n\nAus II folgt b = −6a. In I eingesetzt:\n\n~ 64a + 16 · (−6a) = 2\n~ 64a − 96a = 2\n~ −32a = 2 | : (−32)\n~ a = −0,0625\n\nDaraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x²."
    },
    {
     "typ": "text",
     "titel": "Allgemein: Eigenschaften als Gleichungen",
-    "text": "> **Eigenschaften in Gleichungen übersetzen**\n> | Eigenschaft des Graphen | Gleichung |\n> | Punkt P(x₀ | y₀) | f(x₀) = y₀ |\n> | Nullstelle x₀ | f(x₀) = 0 |\n> | Steigung k an der Stelle x₀ | f′(x₀) = k |\n> | Extremstelle x₀ (waagrechte Tangente) | f′(x₀) = 0 |\n> | Wendestelle x₀ | f″(x₀) = 0 |\n\nEin Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen: eine für den Punkt und eine für die Ableitung.\n\n**Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**\n\n[[Klick]]\n\n[[Animation bedingungen]]\n\nMit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion."
+    "text": "> **Eigenschaften in Gleichungen übersetzen**\n> | Eigenschaft des Graphen | Gleichung |\n> | Punkt P(x | y) | f(x) = y |\n> | Steigung k an der Stelle x | f′(x) = k |\n> | Nullstelle x | f(x) = 0 |\n> | Extremstelle x (waagrechte Tangente) | f′(x) = 0 |\n> | Wendestelle x | f″(x) = 0 |\n\nNullstelle, Extremstelle, Wendestelle: Das ist der **NEW-Trick** aus dem [[Lernpfad: Kurvendiskussion]].\n\nEin Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen, zum Beispiel der Hochpunkt H(1 | 4): f(1) = 4 für den Punkt und f′(1) = 0 für die waagrechte Tangente.\n\n**Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**\n\n[[Klick]]\n\n[[Animation bedingungen]]\n\nMit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion."
    },
    {
     "typ": "text",

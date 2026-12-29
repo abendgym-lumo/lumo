@@ -11463,11 +11463,11 @@ const newBild=neu=>{const X=x=>50+(x+2.5)*98,Y1=y=>114-y*22,Y2=y=>340-y*22,f=x=>
   [[-1,V],[0,G],[1,V]].forEach(([x,c])=>{s+=`<line x1="${X(x)}" y1="${Y1(f(x))}" x2="${X(x)}" y2="${neu>1&&!x?Y3(0):Y2(d(x))}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/>`});
   s+=kurve(f,Y1,'#1f4e9e','nbo')+kurve(d,Y2,'#c0392b','nbu')+(neu>1?kurve(e,Y3,'#1e8449','nbz')+svgT(528,Y3(12)-9,'Graph von f″',{s:15,b:1,a:'end',c:'#1e8449'}):'');
   if(!neu)s+=`<line x1="${X(-0.86)}" y1="${Y1(2.58)}" x2="${X(1.25)}" y2="${Y1(-3.75)}" stroke="#7d3c98" stroke-width="2.4"/>`+svgT(X(0)+12,Y1(3)+4,'Tangente mit Steigung −3',{s:14,b:1,c:'#7d3c98',bg:'#fff'});
-  if(neu===1)s+=[[-1,2],[1,-2]].map(([x,y])=>`<line x1="${X(x-0.42)}" y1="${Y1(y)}" x2="${X(x+0.42)}" y2="${Y1(y)}" stroke="${V}" stroke-width="2.6"/>`).join('')+svgT(X(-1)-20,Y1(2)-18,'Steigung 0',{s:14,b:1,a:'end',c:V,bg:'#fff'})+svgT(X(1)+45,Y1(-2)+23,'Steigung 0',{s:14,b:1,c:V,bg:'#fff'})+svgT(X(0)+46,Y1(0)-15,'am steilsten',{s:14,b:1,c:G,bg:'#fff'})+svgT(X(0)+10,Y2(-3)+18,'kleinste Steigung',{s:14,b:1,c:G,bg:'#fff'});
+  if(neu===1)s+=[[-1,2],[1,-2]].map(([x,y])=>`<line x1="${X(x-0.42)}" y1="${Y1(y)}" x2="${X(x+0.42)}" y2="${Y1(y)}" stroke="${V}" stroke-width="2.6"/>`).join('')+svgT(X(-1),Y1(2)-12,'Steigung 0',{s:15,b:1,a:'middle',c:V,bg:'#fff'})+svgT(X(1),Y1(-2)+23,'Steigung 0',{s:15,b:1,a:'middle',c:V,bg:'#fff'})+svgT(X(0)+14,Y1(0)-13,'am steilsten',{s:15,b:1,c:G,bg:'#fff'})+svgT(X(-1)+9,Y2(0)-10,'Nullstelle',{s:15,b:1,c:V,bg:'#fff'})+svgT(X(1)-9,Y2(0)-10,'Nullstelle',{s:15,b:1,a:'end',c:V,bg:'#fff'})+svgT(X(0)+12,Y2(-3)+18,'Extremstelle',{s:15,b:1,c:G,bg:'#fff'});
   s+=svgT(528,Y1(4)-9,'Graph von f',{s:15,b:1,a:'end',c:'#1f4e9e'})+svgT(528,Y2(4)-9,'Graph von f′',{s:15,b:1,a:'end',c:'#c0392b'});
   [[-1,V],[0,G],[1,V]].forEach(([x,c])=>{s+=pk(X(x),Y1(f(x)),c)+pk(X(x),Y2(d(x)),c)});
-  if(neu)s+=(neu>1?pk(X(0),Y3(0),G)+bd(X(0)-27,Y3(0)-20,'N',G):'')+bd(X(-1),Y1(2)-24,'E',V)+bd(X(1)+25,Y1(-2)+17,'E',V)+bd(X(0)+27,Y1(0)-20,'W',G)+bd(X(-1)+26,Y2(0)-20,'N',V)+bd(X(1)-26,Y2(0)-20,'N',V)+bd(X(0)+27,Y2(-3)-22,'E',G);
-  else s+=svgT(X(-1),Y1(2)-12,'H',{s:14,b:1,a:'middle'})+svgT(X(1)+10,Y1(-2)+18,'T',{s:14,b:1})+svgT(X(-1)+9,Y2(0)-10,'(−1 | 0)',{s:14,b:1,bg:'#fff'})+svgT(X(1)-9,Y2(0)-10,'(1 | 0)',{s:14,b:1,a:'end',bg:'#fff'})+svgT(X(0)+12,Y2(-3)+17,'(0 | −3)',{s:14,b:1,bg:'#fff'});
+  if(neu>1)s+=pk(X(0),Y3(0),G)+bd(X(0)-27,Y3(0)-20,'N',G)+bd(X(-1),Y1(2)-24,'E',V)+bd(X(1)+25,Y1(-2)+17,'E',V)+bd(X(0)+27,Y1(0)-20,'W',G)+bd(X(-1)+26,Y2(0)-20,'N',V)+bd(X(1)-26,Y2(0)-20,'N',V)+bd(X(0)+27,Y2(-3)-22,'E',G);
+  if(!neu)s+=svgT(X(-1),Y1(2)-12,'H',{s:14,b:1,a:'middle'})+svgT(X(1)+10,Y1(-2)+18,'T',{s:14,b:1})+svgT(X(-1)+9,Y2(0)-10,'(−1 | 0)',{s:14,b:1,bg:'#fff'})+svgT(X(1)-9,Y2(0)-10,'(1 | 0)',{s:14,b:1,a:'end',bg:'#fff'})+svgT(X(0)+12,Y2(-3)+17,'(0 | −3)',{s:14,b:1,bg:'#fff'});
   return s};
 const BILDER={
  /* patch177: Glücksrad für das faire Spiel in M8 */
@@ -12416,7 +12416,7 @@ const BILDER={
      zu+=svgT(xr+6+(i===5?5:0),(y0+top)/2+(i===5?13:5),'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
    return s+zu}},
  fskizzefertig:{neben:true,h:438,alt:'Oben der Graph von f mit dem Hochpunkt bei x = −1, dem Tiefpunkt bei x = 1 und der Tangente an der Stelle 0 mit der Steigung −3. Darunter der Graph von f′: eine nach oben offene Parabel mit den Nullstellen −1 und 1 und dem Tiefpunkt (0 | −3).',unter:'Oben f, darunter die fertige Skizze von f′.',svg:()=>newBild(0)},
- newtrick:{neben:true,h:438,alt:'Oben der Graph von f, darunter der Graph von f′. In den Extremstellen E von f bei −1 und 1 ist die Steigung 0, darunter liegen die Nullstellen N von f′. In der Wendestelle W von f bei 0 fällt f am steilsten, darunter liegt die Extremstelle E von f′ mit der kleinsten Steigung.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′.',svg:()=>newBild(1)},
+ newtrick:{neben:true,h:438,alt:'Oben der Graph von f, darunter der Graph von f′. In den Extremstellen von f bei −1 und 1 ist die Steigung 0, darunter liegen die Nullstellen von f′. Bei 0 fällt f am steilsten, darunter liegt die Extremstelle von f′.',unter:'Wo f waagrecht verläuft, hat f′ eine Nullstelle. Wo f am steilsten ist, hat f′ eine Extremstelle.',svg:()=>newBild(1)},
  newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
@@ -12864,6 +12864,14 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
    unter:'f hat keine Extremstelle, f′ hat keine Nullstelle.',svg:()=>{const X=x=>160+x*84,Y=y=>112-y*21,z=(g,a,b,c)=>{let p='';for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;p+=(i?' L':'M')+X(x).toFixed(1)+' '+Y(g(x)).toFixed(1)}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`};
     return svgL(8,112,304,112,'#555',1.6)+svgP([[313,112],[303,107],[303,117]],'#555')+svgT(312,130,'x',{s:16,a:'end'})+svgL(160,186,160,14,'#555',1.6)+svgP([[160,4],[155,14],[165,14]],'#555')+z(x=>3*x*x+1,-1.05,1.05,'#c0392b')+z(x=>x*x*x+x,-1.24,1.33,'#1f4e9e')+svgT(62,32,'f′',{s:18,b:1,a:'end',c:'#c0392b'})+svgT(282,40,'f',{s:18,b:1,c:'#1f4e9e'})+`<circle cx="160" cy="112" r="6.5" fill="#37474f" stroke="#fff" stroke-width="2"/>`+svgT(170,133,'W',{s:17,b:1,c:'#37474f',bg:'#fff'})}}})}
 /* Ende patch350 */
+/* patch351: Skizzen zur Symmetrie */
+{const V='#8e24aa',B='#1f4e9e',X=x=>100+x*42,Y=y=>70-y*24,
+  ax=(mitY)=>svgL(3,70,194,70,'#555',2)+svgP([[199,70],[190,65],[190,75]],'#555')+svgL(100,134,100,8,mitY||'#555',mitY?4:2)+svgP([[100,1],[95,10],[105,10]],mitY||'#555'),
+  weg=g=>{let p='',an=0;for(let i=0;i<=176;i++){const x=-2.2+i*0.025,y=g(x);if(Math.abs(y)>2.55){an=0;continue}p+=(an?' L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);an=1}return`<path d="${p}" fill="none" stroke="${B}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`},
+  pk=(x,y)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`;
+ BILDER['sy-g']={w:200,h:136,mw:150,alt:'Parabel, die symmetrisch zur y-Achse ist: Die linke Hälfte ist das Spiegelbild der rechten.',svg:()=>ax(V)+weg(x=>1.9-0.95*x*x)+svgL(X(-1.1),Y(0.75),X(1.1),Y(0.75),V,2.5,'6 4')+pk(-1.1,0.75)+pk(1.1,0.75)};
+ BILDER['sy-u']={w:200,h:136,mw:150,alt:'Graph vom Grad 3, der symmetrisch zum Ursprung ist: Dreht man ihn um 180 Grad um den Ursprung, so entsteht derselbe Graph.',svg:()=>ax()+weg(x=>0.75*x*x*x-2.1*x)+svgL(X(-1),Y(1.35),X(1),Y(-1.35),V,2.5,'6 4')+pk(-1,1.35)+pk(1,-1.35)+pk(0,0)};}
+/* Ende patch351 */
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
@@ -13850,7 +13858,6 @@ const SK_KURZ = {
   ],
   'v-m6-graphisch-ableiten': [
     '¶[[Bild fskizzefertig]]',
-    '¶Unter dem N von f steht nichts:',
     ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
     ' Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]',
@@ -14053,7 +14060,7 @@ const SK_FOTO = {
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
-  parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
+  parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
   bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
@@ -14274,7 +14281,7 @@ async function skBilder(b) {
     const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
-    f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    f.innerHTML = h + `<figcaption>${h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
     for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }
