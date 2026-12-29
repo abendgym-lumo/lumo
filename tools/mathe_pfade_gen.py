@@ -587,10 +587,10 @@ Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche
 
 **Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 9 · 2² − 2³ = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.
 
-> **f′(a) im Zusammenhang deuten**
-> • f′(a) ist die momentane Änderungsrate von f an der Stelle a.
+> **f′(x) im Zusammenhang deuten**
+> • f′(x) ist die momentane Änderungsrate von f an der Stelle x.
 > • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.
-> • f′(a) > 0: f nimmt an der Stelle a zu. f′(a) < 0: f nimmt ab.""",[g_sonne])
+> • f′(x) > 0: f nimmt an der Stelle x zu. f′(x) < 0: f nimmt ab.""",[g_sonne])
 
 T('Wann wächst sie am schnellsten?',"""Zu jedem Zeitpunkt t gehört genau eine Wachstumsgeschwindigkeit h′(t). Auch h′ hat also einen Graphen.
 
@@ -702,7 +702,9 @@ Eine Gerade hat die Gleichung y = k · t + d. Die Steigung ist k = h′(2) = 24,
 
 Die Tangente hat also die Gleichung y = 24t − 20.""",[g_tan24])
 
-T('Allgemein: Die Tangente',"""> **Tangente an f an der Stelle a**
+T('Allgemein: Die Tangente',"""Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.
+
+> **Tangente an f an der Stelle a**
 > ~ y = k · x + d
 > Die Steigung ist k = f′(a). Den Wert d bekommt man, indem man den Punkt P(a | f(a)) einsetzt.
 > Beides zusammen in einer Formel:
@@ -743,14 +745,14 @@ Je kleiner der Schritt, desto besser die Schätzung. Ganz nah bei P sieht der Gr
 A('Übung 3: Tangente und lineare Näherung',['m6-aa-tangente-sonne1','m6-aa-param-tangente'])
 
 T('Das Wichtigste auf einen Blick',"""> | Frage | So geht es | Beispiel Sonnenblume |
-> | Wie schnell ändert sich f an der Stelle a? | f′(a) berechnen, Einheit: Einheit von f pro Einheit von x | h′(2) = 24 cm pro Woche |
+> | Wie schnell ändert sich f an der Stelle x? | f′(x) berechnen, Einheit: Einheit von f pro Einheit von x | h′(2) = 24 cm pro Woche |
 > | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 24 bei t = 2 und t = 4 |
 > | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |
 > | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 24t − 20 |
 > | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 24 · 0,5 = 12 cm |
 
 **Typische Fehler bei der Matura:**
-• Den Funktionswert f(a) mit der Ableitung f′(a) verwechseln (Höhe statt Geschwindigkeit)
+• Den Funktionswert f(x) mit der Ableitung f′(x) verwechseln (Höhe statt Geschwindigkeit)
 • Die momentane mit der mittleren Änderungsrate verwechseln
 • Beim Punkt in f′ statt in f einsetzen
 • Die Einheit vergessen
