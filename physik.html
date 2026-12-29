@@ -13938,6 +13938,7 @@ function skBtn(pf, cls) {
 const SK_NOTIZ = 15;
 function skMm(t) {
   if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
+  if (t.platz) return t.platz; /* mm, wenn eine Aufgabe mehr Rechenplatz braucht als üblich */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return (t.tab || []).flat().some(c => /^\?T:.*\[\[→/.test(c)) ? 30 : 20; /* mit Spaltenvektoren rechnen braucht mehr Höhe */
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */

@@ -6754,11 +6754,16 @@ const BANK=[
  lsg:'3 · 2 − 1 = 5, also 3x − y = 5\n[[vek 1; 3]] · [[vek 3; −1]] = 0: ein Richtungsvektor von g'},
 {id:'m4-nv-st-strasse',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.4, AG 3.5',ti:'Straße und Schutzweg (Typ 2)',
  text:'Auf einem Stadtplan (Angaben in Kästchen, 1 Kästchen = 10 m) verläuft eine gerade Straße entlang der Geraden g: 3x + 4y = 48.',teile:[
- {typ:'mc',text:'Welcher Vektor zeigt im rechten Winkel zur Straße?',opts:['[[vek 3; 4]]','[[vek 4; −3]]','[[vek 4; 3]]','[[vek 48; 0]]'],fb:['','[[vek 4; −3]] ist ein Richtungsvektor, er zeigt entlang der Straße.','[[vek 4; 3]] ist kein Vielfaches von [[vek 3; 4]].','48 ist die rechte Seite der Gleichung und gehört nicht zum Normalvektor.'],pkt:1,lsg:'Die Zahlen vor x und y bilden einen Normalvektor: [[vek 3; 4]]'},
+ {typ:'mc',text:'Welcher Vektor zeigt im rechten Winkel zur Straße?',opts:['[[vek 6; 8]]','[[vek 8; −6]]','[[vek 8; 6]]','[[vek −6; 8]]'],fb:['','[[vek 8; −6]] ∥ [[vek 4; −3]] ist ein Richtungsvektor, er zeigt entlang der Straße.','[[vek 8; 6]] ∥ [[vek 4; 3]]: Die Koordinaten des Normalvektors [[vek 3; 4]] sind vertauscht.','[[vek −6; 8]] ∥ [[vek −3; 4]]: Beim Normalvektor [[vek 3; 4]] haben beide Koordinaten dasselbe Vorzeichen.'],pkt:1,lsg:'Die Zahlen vor x und y bilden einen Normalvektor: [[vek 3; 4]]\nJedes Vielfache davon ist auch ein Normalvektor: [[vek 6; 8]] ∥ [[vek 3; 4]]'},
  {text:'Berechne die x-Koordinate des Punktes, in dem die Straße die x-Achse schneidet.',f:'16',u:'',tol:0.002,pkt:1,lsg:'Auf der x-Achse ist y = 0: 3x = 48, also x = 16',err:[['12','Das ist der Schnittpunkt mit der y-Achse. Auf der x-Achse ist y = 0: 3x = 48, x = 16.']]},
  {text:'Die Schule S = (8 | y) liegt an der Straße. Berechne y.',f:'6',u:'',tol:0.002,pkt:1,lsg:'3 · 8 + 4y = 48\n24 + 4y = 48, also 4y = 24 und y = 6',err:[['24','Das ist 4y. Noch durch 4 dividieren: y = 6.'],['18','3 · 8 = 24 muss man abziehen: 4y = 48 − 24 = 24, y = 6.']]},
- {text:'Vor der Schule wird ein Schutzweg im rechten Winkel zur Straße markiert. Er liegt auf der Geraden 4x − 3y = c. Berechne c.',f:'14',u:'',tol:0.002,pkt:1,lsg:'Der Schutzweg geht durch S = (8 | 6).\nc = 4 · 8 − 3 · 6 = 32 − 18 = 14\nProbe: [[vek 4; −3]] · [[vek 3; 4]] = 12 − 12 = 0, der Schutzweg steht normal auf die Straße.',err:[['50','−3 · 6 = −18: c = 32 − 18 = 14.'],['0','Den Punkt S einsetzen: c = 4 · 8 − 3 · 6 = 14.']]}],
- hint:'Die Zahlen vor x und y bilden einen Normalvektor. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
+ {typ:'tabelle',text:'Vor der Schule S wird ein Schutzweg im rechten Winkel zur Straße markiert. Er liegt auf einer Geraden h. Stelle eine Gleichung von h auf.',pkt:2,platz:45,formel:true,fluss:true,
+  tab:[['h:','?4','· x + (','?−3',') · y =','?14']],gen:0,fol:{2:'8*c0+6*c1'},vf:[[0,1]],
+  fb:['Kippe den Normalvektor der Straße [[vek 3; 4]]: Koordinaten vertauschen und bei einer das Vorzeichen ändern. Das ergibt einen Normalvektor von h.','Kippe den Normalvektor der Straße [[vek 3; 4]]: Koordinaten vertauschen und bei einer das Vorzeichen ändern. Das ergibt einen Normalvektor von h.','Setze den Punkt S = (8 | 6) in die linke Seite deiner Gleichung ein.'],
+  fe:{0:[['3','Das gehört zum Normalvektor der Straße. Damit wäre h parallel zur Straße, nicht normal dazu. Kippe den Vektor.']],1:[['4','Das gehört zum Normalvektor der Straße. Damit wäre h parallel zur Straße, nicht normal dazu. Kippe den Vektor.'],['3','Beim Kippen auch ein Vorzeichen ändern: [[vek 3; 4]] · [[vek 4; 3]] = 24, nicht 0.']],2:[['50','−3 · 6 = −18, also 32 − 18 = 14.'],['48','Das ist die rechte Seite der Straße. Setze den Punkt S = (8 | 6) ein.']]},
+  hint:'Welcher Vektor steht normal auf h? Er zeigt entlang der Straße. Dann den Punkt S einsetzen.',
+  lsg:'Ein Normalvektor von h zeigt entlang der Straße. Man erhält ihn, indem man [[vek 3; 4]] kippt: [[vek 4; −3]]\nh geht durch S = (8 | 6): [[vek 4; −3]] · [[vek x; y]] = [[vek 4; −3]] · [[vek 8; 6]]\n4x − 3y = 32 − 18 = 14\nJedes Vielfache dieser Gleichung ist auch richtig, zum Beispiel −4x + 3y = −14.'}],
+ hint:'Die Zahlen vor x und y bilden einen Normalvektor, jedes Vielfache davon auch. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
 /* --- Übung: Normalvektorform und Geradengleichung (Aufgabenpaket) --- */
 {id:'m4-pk-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden durch P = (−1 | 4) mit dem Normalvektor [[→n]] = [[vek 2; 5]] auf. Die Gleichung hat die Form a · x + b · y = c.',
  tab:[['','Zahl'],['a (vor x)','?2'],['b (vor y)','?5'],['c = [[→n]] · P','?18']],gen:0,
@@ -36079,6 +36084,7 @@ function skBtn(pf, cls) {
 const SK_NOTIZ = 15;
 function skMm(t) {
   if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
+  if (t.platz) return t.platz; /* mm, wenn eine Aufgabe mehr Rechenplatz braucht als üblich */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return (t.tab || []).flat().some(c => /^\?T:.*\[\[→/.test(c)) ? 30 : 20; /* mit Spaltenvektoren rechnen braucht mehr Höhe */
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
