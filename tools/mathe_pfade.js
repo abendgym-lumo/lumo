@@ -4227,7 +4227,6 @@
     "aufgaben": [
      "m5-st-tabelle",
      "m5-st-ordinal",
-     "m5-st-kreis",
      "m5-st-buchst"
     ]
    },
