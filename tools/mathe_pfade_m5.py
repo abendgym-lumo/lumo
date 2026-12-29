@@ -715,26 +715,21 @@ T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro m
 
 [[Klick]]
 
-Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:
+Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:
 
-| Gruppe | Anzahl · Mittel | [[+]] Summe in € |
-| Büro | 150 · 3000 | 450 000 |
-| Produktion | 340 · 2000 | 680 000 |
-| Führung | 10 · 7000 | 70 000 |
-| alle | 500 | 1 200 000 |
-
-[[Klick]]
-
-~ x̄ = 1 200 000 € : 500 = 2400 €
-
-Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so:
-
-~ x̄ = 0,3 · 3000 + 0,68 · 2000 + 0,02 · 7000
+~ x̄ = [[150 · 3000 + 340 · 2000 + 10 · 7000 | 500]]
+~ = [[150 | 500]] · 3000 + [[340 | 500]] · 2000 + [[10 | 500]] · 7000
+~ = 0,3 · 3000 + 0,68 · 2000 + 0,02 · 7000
 ~ = 900 + 1360 + 140
 ~ = 2400
 
-> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …
-> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
+[[Klick]]
+
+Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.
+
+> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen (zusammen n) und den Gruppenmitteln x̄₁, x̄₂, …
+> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n]]
+> ~ = [[n₁ | n]] · x̄₁ + [[n₂ | n]] · x̄₂ + …
 > Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel.""")
 
 A('Übung 2: Ausreißer und gewichtetes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
