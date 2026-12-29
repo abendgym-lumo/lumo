@@ -1245,7 +1245,7 @@ Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (2
 > **Liegt ein Punkt auf einer Geraden?**
 > Den Punkt für X einsetzen und t aus jeder der drei Gleichungen berechnen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
 
-T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel oder ident. **Gibt es im Raum noch eine weitere Möglichkeit?**
+T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel und verschieden, oder sie sind ident. **Gibt es im Raum noch eine weitere Möglichkeit?**
 
 [[Klick]]
 
@@ -1253,26 +1253,26 @@ T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden ein
 
 Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die darüber führt. Solche Geraden heißen **windschief**.
 
-**Beispiel:** Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], die Drohne D auf h: X = [[vek 14; 12; 6]] + s · [[vek −4; −12; −6]]. **Wie liegen g und h zueinander?**
+**Beispiel:** Gegeben sind g: X = [[vek 1; 2; 0]] + t · [[vek 2; 1; 3]] und h: X = [[vek 5; 4; 6]] + s · [[vek −4; −2; −6]]. **Wie liegen g und h zueinander?**
 
 [[Klick]]
 
 Die Richtungsvektoren sind parallel:
 
-~ [[vek −4; −12; −6]] ∥ [[vek 2; 6; 3]]
+~ [[vek −4; −2; −6]] ∥ [[vek 2; 1; 3]]
 
-Den Punkt (14 | 12 | 6) von h setzt man in g ein:
+Daher gibt es nur zwei Möglichkeiten: **parallel und verschieden** oder **ident**. Man prüft, ob sie ident sind. Dazu setzt man den bekannten Punkt (5 | 4 | 6) von h in g ein:
 
-~ I: 14 = 10 + 2t, also t = 2
-~ II: 12 = 6t, also t = 2
+~ I: 5 = 1 + 2t, also t = 2
+~ II: 4 = 2 + t, also t = 2
 ~ III: 6 = 3t, also t = 2
 
-Der Punkt liegt auf g, die Geraden sind **ident**: D fliegt A entgegen. Läge der Punkt nicht auf g, wären sie parallel.
+Der Punkt liegt auf g, die Geraden sind **ident**. Läge der Punkt nicht auf g, wären sie parallel und verschieden.
 
 > **Lage zweier Geraden im Raum**
 > | Lage | Richtungen | gemeinsam |
 > | ident | parallel | alle Punkte |
-> | parallel | parallel | kein Punkt |
+> | parallel und verschieden | parallel | kein Punkt |
 > | schneidend | nicht parallel | ein Punkt |
 > | windschief | nicht parallel | kein Punkt |""")
 
@@ -1346,7 +1346,7 @@ Ident: Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.
 ~ II: 2 = 2t, also t = 1
 ~ III: c = 3 − t = 3 − 1 = 2
 
-Für b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel.
+Für b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel und verschieden.
 
 **Für welches b stehen die Richtungsvektoren normal aufeinander?**
 
@@ -1367,7 +1367,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 | Strecke AB | dazu 0 ≤ t ≤ 1 |
 | Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |
 | Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |
-| ident oder parallel? | Punkt einsetzen |
+| ident oder verschieden? | Punkt einsetzen |
 | schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |
 | Zusammenstoß | selber Ort, selbe Zeit (t = s) |
 
@@ -1378,7 +1378,7 @@ A('Selbsttest', ['m5-g3-st-2aus5', 'm5-g3-st-param', 'm5-g3-st-berg'])
 PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
-                        'Lage zweier Geraden (ident, parallel, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.',
+                        'Lage zweier Geraden (ident, parallel und verschieden, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.',
               'schritte': _s})
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
