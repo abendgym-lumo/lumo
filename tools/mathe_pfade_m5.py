@@ -676,7 +676,7 @@ Geordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Med
 > | ordinal | Median, Modus |
 > | metrisch | Mittel, Median, Modus; bei Ausreißern eher der Median |""")
 
-T('Mittel aus einer Häufigkeitstabelle', """Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**
+T('Das gewichtete Mittel', """Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**
 
 [[Klick]]
 
@@ -701,17 +701,19 @@ Jeder Wert zählt so oft, wie er vorkommt:
 
 Die Studierenden kommen also im Mittel an 3,8 Abenden. Mit den Summen aus der Tabelle erhält man dasselbe: 76 : 20 = 3,8.
 
-Die Zahlen 0,1; 0,2; 0,5 und 0,2 sind die **relativen Häufigkeiten**. Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).
+Die Zahlen 0,1; 0,2; 0,5 und 0,2 sind die **relativen Häufigkeiten**. Jeder Wert wird mit seinem Anteil gewichtet. Darum heißt x̄ **gewichtetes arithmetisches Mittel** (auch gewogenes Mittel).
 
-> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …
+> **Gewichtetes Mittel** der Werte a₁, a₂, … mit den absoluten Häufigkeiten H₁, H₂, …
 > ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
 > ~ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
 > ~ = a₁ · h₁ + a₂ · h₂ + …
 > Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.
 
-**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.""")
+**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.
 
-T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**
+[[Klick]]
+
+**Genauso rechnet man mit Gruppen.** In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**
 
 [[Klick]]
 
@@ -727,10 +729,7 @@ Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten.
 
 Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.
 
-> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen (zusammen n) und den Gruppenmitteln x̄₁, x̄₂, …
-> ~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]
-> ~ = x̄₁ · [[n₁ | n]] + x̄₂ · [[n₂ | n]] + …
-> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel.""")
+Die Werte sind hier die Mittel der Gruppen, die Häufigkeiten sind die Gruppengrößen. Nur bei gleich großen Gruppen darf man die Gruppenmittel einfach mitteln.""")
 
 A('Übung 2: Ausreißer und gewichtetes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
 
@@ -740,17 +739,12 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Modus | häufigste Ausprägung, z. B. Bus |
 | Ausreißer | verändern das Mittel stark, den Median kaum |
 | Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |
-| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |
-| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |
+| gewichtetes Mittel | jeder Wert zählt so oft, wie er vorkommt; jede Gruppe zählt nach ihrer Größe |
 
-Mittel aus einer Häufigkeitstabelle:
+Gewichtetes Mittel:
 
 ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
 ~ = a₁ · h₁ + a₂ · h₂ + …
-
-Gewichtetes Mittel aus Gruppen (zusammen n Personen):
-
-~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]
 
 **Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
 
