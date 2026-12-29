@@ -1305,8 +1305,8 @@ Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvekto
 
 > **Parallele und Normale**
 > [[Bild mb-parnormal]]
-> **Parallel zu g:** paralleler Richtungsvektor, paralleler Normalvektor, dieselbe Steigung.
-> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.""")
+> **m ist parallel zu g:** paralleler Richtungsvektor, paralleler Normalvektor, dieselbe Steigung.
+> **h ist normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.""")
 
 A('Übung 2: Parameterform finden, parallel und normal', ['m4-df-kdparam', 'm4-df-glparam', 'm4-df-normale'])
 
