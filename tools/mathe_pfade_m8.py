@@ -1518,7 +1518,7 @@ Saras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlich
 > Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:
 > ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
 > Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:
-> ~ s = √s²
+> ~ s = √(s²)
 > Je größer s ist, desto stärker streuen die Werte um x̄.
 
 **Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?
@@ -1543,7 +1543,7 @@ T('Das Wichtigste auf einen Blick', """| Kennzahl | Bedeutung |
 | Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |
 | Spannweite | Max − Min |
 | Quartils­abstand | q₃ − q₁ |
-| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |
+| Standard­abweichung | s = √(s²), s² = Mittel der quadrierten Abweichungen von x̄ |
 | alle Werte plus c | x̄ + c, s bleibt gleich |
 | alle Werte mal c | x̄ · c, s · c |
 
