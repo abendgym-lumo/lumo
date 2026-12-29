@@ -4585,34 +4585,34 @@
  {
   "id": "v-m6-aenderungsraten",
   "m": 6,
-  "v": 11,
-  "neu": "Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
+  "v": 12,
+  "neu": "Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
   "titel": "Änderungsraten",
-  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.",
+  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\n[[Klick]]\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differenzialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast."
+    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\n[[Klick]]\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differenzialrechnung."
    },
    {
     "typ": "text",
     "titel": "Absolute und relative Änderung",
-    "text": "Ein Monatsticket kostete bisher 40 €. Jetzt kostet es 50 €.\n\n**Frage 1: Um wie viel Euro ist das Ticket teurer geworden?**\n\n[[Klick]]\n\n50 € − 40 € = 10 €\nDas ist die **absolute Änderung**. Sie hat dieselbe Einheit wie die Größe selbst, hier Euro.\n\n**Frage 2: Um wie viel Prozent ist das Ticket teurer geworden?**\n\n[[Klick]]\n\nDazu vergleichst du die 10 € mit dem alten Preis: [[10 € | 40 €]] = 0,25 = 25 %\nDas ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in Prozent an.\n\n> **Absolute und relative Änderung**\n> ~ absolute Änderung = neuer Wert − alter Wert\n> Die absolute Änderung hat dieselbe Einheit wie die Größe, hier €.\n> ~ relative Änderung = [[neuer Wert − alter Wert | alter Wert]]\n> Die relative Änderung hat keine Einheit, meist gibt man sie in % an.\n\n**Warum braucht man beide?**\n\n[[Klick]]\n\n10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € wären es nur [[10 € | 400 €]] = 2,5 %. Die relative Änderung macht Änderungen vergleichbar.\n\n**Und umgekehrt?** Das Ticket wird wieder billiger, von 50 € auf 40 €.\n\n[[Klick]]\n\n| | vorher | nachher | [[+]] absolute Änderung | [[+]] relative Änderung |\n| teurer | 40 € | 50 € | +10 € | [[10 | 40]] = +25 % |\n| billiger | 50 € | 40 € | −10 € | [[−10 | 50]] = −20 % |\n\n[[Klick]]\n\nDas Minus zeigt die Abnahme. **Aber warum −20 % und nicht −25 %?**\n\n[[Klick]]\n\nJetzt ist 50 € der Anfangswert. Geteilt wird immer durch den Anfangswert."
+    "text": "Ein Monatsticket kostete bisher 40 €. Jetzt kostet es 50 €.\n\n**Frage 1: Um wie viel Euro ist das Ticket teurer geworden?**\n\n[[Klick]]\n\n50 € − 40 € = 10 €\nDas ist die **absolute Änderung**. Sie hat dieselbe Einheit wie die Größe selbst, hier Euro.\n\n**Frage 2: Um wie viel Prozent ist das Ticket teurer geworden?**\n\n[[Klick]]\n\nDazu vergleichst du die 10 € mit dem alten Preis: [[10 € | 40 €]] = 0,25 = 25 %\nDas ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in Prozent an.\n\n> **Absolute und relative Änderung**\n> ~ absolute Änderung = neuer Wert − alter Wert\n> Die absolute Änderung hat dieselbe Einheit wie die Größe.\n> ~ relative Änderung = [[neuer Wert − alter Wert | alter Wert]]\n> Die relative Änderung hat keine Einheit, meist gibt man sie in % an.\n\n**Warum braucht man beide?**\n\n[[Klick]]\n\n10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € wären es nur [[10 € | 400 €]] = 2,5 %. Die relative Änderung macht Änderungen vergleichbar.\n\n**Und umgekehrt?** Das Ticket wird wieder billiger, von 50 € auf 40 €.\n\n[[Klick]]\n\n| | vorher | nachher | [[+]] absolute Änderung | [[+]] relative Änderung |\n| teurer | 40 € | 50 € | +10 € | [[10 | 40]] = +25 % |\n| billiger | 50 € | 40 € | −10 € | [[−10 | 50]] = −20 % |\n\n[[Klick]]\n\nDas Minus zeigt die Abnahme. **Aber warum −20 % und nicht −25 %?**\n\n[[Klick]]\n\nJetzt ist 50 € der Anfangswert. Geteilt wird immer durch den Anfangswert."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: absolut und relativ",
     "aufgaben": [
-     "m6-ae-absolut",
      "m6-ae-relativ",
-     "m6-ae-luecke"
+     "m6-ae-luecke",
+     "m6-ae-buchst"
     ]
    },
    {
     "typ": "text",
-    "titel": "Mittlere Änderungsrate (Differenzenquotient)",
-    "text": "An einem Frühlingstag wird jede Stunde die Temperatur gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n\n[[Klick]]\n\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:\n[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde\n\n[[Grafik 1]]\n\n**Was heißt „im Mittel“?**\n\n[[Klick]]\n\nIn der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.\n\n**Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. In unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2\n\n> **Mittlere Änderungsrate (Differenzenquotient)** von f im Intervall [a; b]:\n> ~ [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)). Einheit: „Einheit von f pro Einheit von x“, hier °C pro Stunde.",
+    "titel": "Mittlere Änderungsrate",
+    "text": "An einem Frühlingstag wird jede Stunde die Temperatur T gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| T in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging. Darum teilst du durch die vergangene Zeit:\n\n~ [[T(12) − T(8) | 12 − 8]] = [[18 − 10 | 4]]\n~ = [[8 | 4]] = 2 °C pro Stunde\n\nDas ist die **mittlere Änderungsrate** der Temperatur zwischen 8 und 12 Uhr.\n\n**Was heißt „mittlere“?**\n\n[[Klick]]\n\nBis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade durch die beiden Messpunkte, die **Sekante**: Sie steigt in jeder Stunde um 2 °C.",
     "graphs": [
      {
       "x": "Uhrzeit",
@@ -4707,26 +4707,29 @@
         "punkt": false
        }
       ],
-      "unter": "Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Grün: Steigungsdreieck, 4 h nach rechts und 8 °C nach oben. Die Sekante steigt gleichmäßig um 2 °C pro Stunde."
+      "neben": true,
+      "unter": "Blau: gemessene Temperatur. Rot: Sekante. Grün: Steigungsdreieck."
      }
     ]
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Der Differenzenquotient",
+    "text": "Für eine Funktion f vergleicht man die Funktionswerte an zwei Stellen a und b.\n\n[[Bild ae-sekante]]\n\nVon a bis b geht es um b − a nach rechts. Der Funktionswert ändert sich dabei um f(b) − f(a). Wie bei jeder Geraden ist die Steigung der Sekante „Höhe durch Breite“.\n\n> **Mittlere Änderungsrate (Differenzenquotient)** von f im Intervall [a; b]:\n> ~ [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)).\n> Einheit: Einheit von f pro Einheit von x, zum Beispiel °C pro Stunde."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: mittlere Änderungsrate",
     "aufgaben": [
      "m6-ae-tabelle",
-     "m6-d-mittlere",
-     "m6-ae-sekante",
      "m6-ae-abkuehlen",
-     "m6-ae-einheit",
      "m6-ae-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Momentane Änderungsrate: Wie schnell genau jetzt?",
-    "text": "Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.\n\n**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**\n\n[[Klick]]\n\nVielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die 90 km/h sind eine mittlere Geschwindigkeit für zwei Stunden. Der Tacho zeigt die Geschwindigkeit in einem Augenblick: die **momentane Geschwindigkeit**.\n\n**Kann man die ausrechnen?**\n\n[[Klick]]\n\nWir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:\n\n| t in s | 0 | 1 | 2 | 3 | 4 | 5 |\n| s in m | 0 | 1 | 4 | 9 | 16 | 25 |\n\nDer Weg ist also s(t) = t².\n\n[[Grafik 1]]\n\n**Wie schnell ist das Auto genau 3 Sekunden nach dem Start?**\n\n[[Klick]]\n\nEin erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:\n[[s(5) − s(3) | 5 − 3]] = [[25 m − 9 m | 5 s − 3 s]] = [[16 m | 2 s]] = 8 m/s\nDas ist aber ein Durchschnitt über 2 Sekunden, und das Auto wird in dieser Zeit immer schneller. Genau bei 3 s ist es also langsamer als 8 m/s.\n\n**Idee:** Mach das Zeitintervall immer kürzer, also [3; 4], [3; 3,5], [3; 3,1] … Dann wird die mittlere Geschwindigkeit der momentanen immer ähnlicher. Im nächsten Schritt probierst du das selbst aus.",
+    "titel": "Wie schnell genau jetzt?",
+    "text": "Ein Auto fährt an der Ampel los und wird dabei immer schneller. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:\n\n| t in s | 0 | 1 | 2 | 3 | 4 | 5 |\n| s in m | 0 | 1 | 4 | 9 | 16 | 25 |\n\nDer Weg ist also s(t) = t².\n\n**Frage: Was zeigt der Tacho genau 3 Sekunden nach dem Start?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Tacho zeigt die Geschwindigkeit in einem Augenblick, die **momentane Geschwindigkeit**. Ein erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:\n\n~ [[s(5) − s(3) | 5 − 3]] = [[25 − 9 | 2]]\n~ = [[16 | 2]] = 8 m/s\n\nDas ist ein Mittelwert über 2 Sekunden. Das Auto wird in dieser Zeit immer schneller, also fährt es bei t = 3 noch langsamer als 8 m/s.\n\n**Wie kommt man näher an den Augenblick heran?**\n\n[[Klick]]\n\nMan macht das Zeitintervall immer kürzer: [3; 4], [3; 3,5], [3; 3,1] … Probier es in der Übung selbst aus.",
     "graphs": [
      {
       "x": "t in s",
@@ -4756,22 +4759,22 @@
        "er": "m/s",
        "was": "Mittlere Geschwindigkeit im Zeitintervall"
       },
-      "unter": "Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den orangen Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit."
+      "neben": true,
+      "unter": "Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den violetten Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit."
      }
     ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung: Sekante verschieben",
+    "titel": "Übung 3: Das Intervall wird immer kürzer",
     "aufgaben": [
-     "m6-ae-sek-tab",
-     "m6-ae-tacho"
+     "m6-ae-sek-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Vom Mittelwert zum Augenblick: der Grenzwert",
-    "text": "In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | [[+]] 8 | [[+]] 7 | [[+]] 6,1 | [[+]] 6,01 | [[+]] 6,001 |\n\n[[Klick]]\n\nGenau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\n\n[[Klick]]\n\nDann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):\n\nv(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Und am Graphen?**\n\n[[Klick]]\n\nRückt B immer näher an A heran, dreht sich die Sekante. Solange B ≠ A ist, bleibt sie eine Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.\n\n[[Grafik 1]]\n\n**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.\n\n> **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:\n> ~ f′⁠(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).\n\nIn der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:\nf′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\nManche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.\n\n**Was bedeutet f′(a) im Kontext?**\n\n[[Klick]]\n\nBeim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.\n\n**Geht das auch schneller?**\n\n[[Klick]]\n\nJedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].",
+    "titel": "Der Grenzwert",
+    "text": "Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s:\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | [[+]] 8 | [[+]] 7 | [[+]] 6,1 | [[+]] 6,01 | [[+]] 6,001 |\n\n[[Klick]]\n\nGenau 3 Sekunden nach dem Start zeigt der Tacho also **6 m/s**, das sind 6 · 3,6 = 21,6 km/h.\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\n\n[[Klick]]\n\nDann stünde da [[0 | 0]], und durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei beliebig nahe kommen, heißt **Grenzwert** oder **Limes**:\n\n~ v(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Kann man das auch ohne Tabelle ausrechnen?**\n\n[[Klick]]\n\nJa, mit der binomischen Formel b² − 9 = (b − 3) · (b + 3) kann man kürzen:\n\n~ [[b² − 9 | b − 3]] = [[(b − 3) · (b + 3) | b − 3]]\n~ = b + 3\n\nRückt b an 3 heran, nähert sich b + 3 der Zahl 6.\n\n**Und am Graphen?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nRückt B immer näher an A heran, dreht sich die Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.",
     "graphs": [
      {
       "x": "t in s",
@@ -4803,18 +4806,23 @@
        "was": "Mittlere Geschwindigkeit im Zeitintervall",
        "grenz": true
       },
-      "unter": "Zieh B immer näher an A: Die Sekante dreht sich und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Grenzlage: die Tangente, mit dem Limes geschrieben."
+      "neben": true,
+      "unter": "Rückt B näher an A, dreht sich die Sekante und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Tangente."
      }
     ]
    },
    {
+    "typ": "text",
+    "titel": "Allgemein: Der Differenzialquotient",
+    "text": "Das geht genauso bei anderen Funktionen f und an jeder Stelle a, an der der Graph eine Tangente hat. Der Grenzwert heißt dann **momentane Änderungsrate** oder **Differenzialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“.\n\n[[Bild ae-tangente]]\n\n> **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:\n> ~ f′⁠(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).\n> Einheit: wie bei der mittleren Änderungsrate.\n\nIn der Formelsammlung stehen andere Buchstaben: x₁ statt b, oder die Intervalllänge Δx:\n\n~ f′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]\n~ f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\n\n**Was bedeutet s′(3) = 6 beim Auto?**\n\n[[Klick]]\n\nGenau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s."
+   },
+   {
     "typ": "aufgaben",
-    "titel": "Übung 3: momentane Änderungsrate",
+    "titel": "Übung 4: momentane Änderungsrate",
     "aufgaben": [
      "m6-ae-tangente-ablesen",
      "m6-ae-fall",
      "m6-ae-limes",
-     "m6-ae-mittel-momentan",
      "m6-d-deuten"
     ]
    },

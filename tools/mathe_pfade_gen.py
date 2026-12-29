@@ -23,7 +23,7 @@ In diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:
 3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)
 4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)
 
-Die momentane Änderungsrate ist die Grundidee der Differenzialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast.""")
+Die momentane Änderungsrate ist die Grundidee der Differenzialrechnung.""")
 
 T('Absolute und relative Änderung',"""Ein Monatsticket kostete bisher 40 €. Jetzt kostet es 50 €.
 
@@ -43,7 +43,7 @@ Das ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in
 
 > **Absolute und relative Änderung**
 > ~ absolute Änderung = neuer Wert − alter Wert
-> Die absolute Änderung hat dieselbe Einheit wie die Größe, hier €.
+> Die absolute Änderung hat dieselbe Einheit wie die Größe.
 > ~ relative Änderung = [[neuer Wert − alter Wert | alter Wert]]
 > Die relative Änderung hat keine Einheit, meist gibt man sie in % an.
 
@@ -69,135 +69,144 @@ Das Minus zeigt die Abnahme. **Aber warum −20 % und nicht −25 %?**
 
 Jetzt ist 50 € der Anfangswert. Geteilt wird immer durch den Anfangswert.""")
 
-A('Übung 1: absolut und relativ',['m6-ae-absolut','m6-ae-relativ','m6-ae-luecke'])
+A('Übung 1: absolut und relativ',['m6-ae-relativ','m6-ae-luecke','m6-ae-buchst'])
 
 g_temp={'x':'Uhrzeit','y':'T in °C','xmin':7,'xmax':13,'xstep':1,'ymin':8,'ymax':20,'ystep':2,
   'kurven':[{'p':[[8,10],[9,11],[10,12],[11,15],[12,18]],'punkte':True},{'name':'Sekante','p':[[7.5,9],[12.5,19]]},{'p':[[8,10],[12,10],[12,18]]}],
   'marken':[{'x':8,'y':10,'t':'(8 | 10)','pos':'ol'},{'x':12,'y':18,'t':'(12 | 18)','pos':'ol'},{'x':10,'y':10,'t':'4 h','pos':'u','punkt':False},{'x':12,'y':14,'t':'8 °C','pos':'r','punkt':False}],
-  'unter':'Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Grün: Steigungsdreieck, 4 h nach rechts und 8 °C nach oben. Die Sekante steigt gleichmäßig um 2 °C pro Stunde.'}
-T('Mittlere Änderungsrate (Differenzenquotient)',"""An einem Frühlingstag wird jede Stunde die Temperatur gemessen:
+  'neben':True,'unter':'Blau: gemessene Temperatur. Rot: Sekante. Grün: Steigungsdreieck.'}
+T('Mittlere Änderungsrate',"""An einem Frühlingstag wird jede Stunde die Temperatur T gemessen:
 
 | Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |
-| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |
+| T in °C | 10 | 11 | 12 | 15 | 18 |
 
 **Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**
 
 [[Klick]]
 
-„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:
-[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde
-
 [[Grafik 1]]
 
-**Was heißt „im Mittel“?**
+„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging. Darum teilst du durch die vergangene Zeit:
+
+~ [[T(12) − T(8) | 12 − 8]] = [[18 − 10 | 4]]
+~ = [[8 | 4]] = 2 °C pro Stunde
+
+Das ist die **mittlere Änderungsrate** der Temperatur zwischen 8 und 12 Uhr.
+
+**Was heißt „mittlere“?**
 
 [[Klick]]
 
-In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.
+Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade durch die beiden Messpunkte, die **Sekante**: Sie steigt in jeder Stunde um 2 °C.""",[g_temp])
 
-**Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. In unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2
+T('Allgemein: Der Differenzenquotient',"""Für eine Funktion f vergleicht man die Funktionswerte an zwei Stellen a und b.
+
+[[Bild ae-sekante]]
+
+Von a bis b geht es um b − a nach rechts. Der Funktionswert ändert sich dabei um f(b) − f(a). Wie bei jeder Geraden ist die Steigung der Sekante „Höhe durch Breite“.
 
 > **Mittlere Änderungsrate (Differenzenquotient)** von f im Intervall [a; b]:
-> ~ [[f(b) − f(a) | b − a]]
-> Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)). Einheit: „Einheit von f pro Einheit von x“, hier °C pro Stunde.""",[g_temp])
+> ~ [[f(b) − f(a) | b − a]]
+> Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)).
+> Einheit: Einheit von f pro Einheit von x, zum Beispiel °C pro Stunde.""")
 
-A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-d-mittlere','m6-ae-sekante','m6-ae-abkuehlen','m6-ae-einheit','m6-ae-param'])
+A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-ae-abkuehlen','m6-ae-param'])
 
 g_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
   'sekante':{'a':3,'b':5,'von':0,'bis':6,'schritt':0.1,'var':'t','fn':'s','ex':'s','ey':'m','er':'m/s','was':'Mittlere Geschwindigkeit im Zeitintervall'},
-  'unter':'Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den orangen Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit.'}
-T('Momentane Änderungsrate: Wie schnell genau jetzt?',"""Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.
-
-**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**
-
-[[Klick]]
-
-Vielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die 90 km/h sind eine mittlere Geschwindigkeit für zwei Stunden. Der Tacho zeigt die Geschwindigkeit in einem Augenblick: die **momentane Geschwindigkeit**.
-
-**Kann man die ausrechnen?**
-
-[[Klick]]
-
-Wir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:
+  'neben':True,'unter':'Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den violetten Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit.'}
+T('Wie schnell genau jetzt?',"""Ein Auto fährt an der Ampel los und wird dabei immer schneller. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:
 
 | t in s | 0 | 1 | 2 | 3 | 4 | 5 |
 | s in m | 0 | 1 | 4 | 9 | 16 | 25 |
 
 Der Weg ist also s(t) = t².
 
-[[Grafik 1]]
-
-**Wie schnell ist das Auto genau 3 Sekunden nach dem Start?**
+**Frage: Was zeigt der Tacho genau 3 Sekunden nach dem Start?**
 
 [[Klick]]
 
-Ein erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:
-[[s(5) − s(3) | 5 − 3]] = [[25 m − 9 m | 5 s − 3 s]] = [[16 m | 2 s]] = 8 m/s
-Das ist aber ein Durchschnitt über 2 Sekunden, und das Auto wird in dieser Zeit immer schneller. Genau bei 3 s ist es also langsamer als 8 m/s.
+[[Grafik 1]]
 
-**Idee:** Mach das Zeitintervall immer kürzer, also [3; 4], [3; 3,5], [3; 3,1] … Dann wird die mittlere Geschwindigkeit der momentanen immer ähnlicher. Im nächsten Schritt probierst du das selbst aus.""",[g_auto])
+Der Tacho zeigt die Geschwindigkeit in einem Augenblick, die **momentane Geschwindigkeit**. Ein erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:
 
-A('Übung: Sekante verschieben',['m6-ae-sek-tab','m6-ae-tacho'])
+~ [[s(5) − s(3) | 5 − 3]] = [[25 − 9 | 2]]
+~ = [[16 | 2]] = 8 m/s
 
-g_tan={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':30,'ystep':5,
-  'kurven':[{'name':'s','f':'x^2','von':0,'bis':5.4},{'f':'8*x-15','von':2,'bis':5.5},{'f':'7*x-12','von':2,'bis':5.7},{'f':'6*x-9','von':1.5,'bis':6}],
-  'marken':[{'x':3,'y':9,'t':'(3 | 9)','pos':'r'},{'x':5,'y':25,'punkt':True},{'x':4,'y':16,'punkt':True}],
-  'unter':'Blau: s(t) = t². Rot gestrichelt: Sekante von 3 s bis 5 s (Steigung 8). Grün gepunktet: Sekante von 3 s bis 4 s (Steigung 7). Lila: Tangente bei t = 3 (Steigung 6). Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente.'}
+Das ist ein Mittelwert über 2 Sekunden. Das Auto wird in dieser Zeit immer schneller, also fährt es bei t = 3 noch langsamer als 8 m/s.
+
+**Wie kommt man näher an den Augenblick heran?**
+
+[[Klick]]
+
+Man macht das Zeitintervall immer kürzer: [3; 4], [3; 3,5], [3; 3,1] … Probier es in der Übung selbst aus.""",[g_auto])
+
+A('Übung 3: Das Intervall wird immer kürzer',['m6-ae-sek-tab'])
+
 g_grenz={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
   'sekante':{'a':3,'b':4,'von':0,'bis':6,'schritt':0.1,'var':'t','fn':'s','ab':'v','ex':'s','ey':'m','er':'m/s','was':'Mittlere Geschwindigkeit im Zeitintervall','grenz':True},
-  'unter':'Zieh B immer näher an A: Die Sekante dreht sich und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Grenzlage: die Tangente, mit dem Limes geschrieben.'}
-T('Vom Mittelwert zum Augenblick: der Grenzwert',"""In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.
+  'neben':True,'unter':'Rückt B näher an A, dreht sich die Sekante und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Tangente.'}
+T('Der Grenzwert',"""Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s:
 
 | Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |
 | mittlere Geschwindigkeit in m/s | [[+]] 8 | [[+]] 7 | [[+]] 6,1 | [[+]] 6,01 | [[+]] 6,001 |
 
 [[Klick]]
 
-Genau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.
+Genau 3 Sekunden nach dem Start zeigt der Tacho also **6 m/s**, das sind 6 · 3,6 = 21,6 km/h.
 
 **Frage: Warum setzt man nicht einfach b = 3 ein?**
 
 [[Klick]]
 
-Dann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):
+Dann stünde da [[0 | 0]], und durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei beliebig nahe kommen, heißt **Grenzwert** oder **Limes**:
 
-v(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s
+~ v(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s
 
 Gelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.
+
+**Kann man das auch ohne Tabelle ausrechnen?**
+
+[[Klick]]
+
+Ja, mit der binomischen Formel b² − 9 = (b − 3) · (b + 3) kann man kürzen:
+
+~ [[b² − 9 | b − 3]] = [[(b − 3) · (b + 3) | b − 3]]
+~ = b + 3
+
+Rückt b an 3 heran, nähert sich b + 3 der Zahl 6.
 
 **Und am Graphen?**
 
 [[Klick]]
 
-Rückt B immer näher an A heran, dreht sich die Sekante. Solange B ≠ A ist, bleibt sie eine Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.
-
 [[Grafik 1]]
 
-**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.
+Rückt B immer näher an A heran, dreht sich die Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.""",[g_grenz])
+
+T('Allgemein: Der Differenzialquotient',"""Das geht genauso bei anderen Funktionen f und an jeder Stelle a, an der der Graph eine Tangente hat. Der Grenzwert heißt dann **momentane Änderungsrate** oder **Differenzialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“.
+
+[[Bild ae-tangente]]
 
 > **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:
-> ~ f′⁠(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
+> ~ f′⁠(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
 > Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).
+> Einheit: wie bei der mittleren Änderungsrate.
 
-In der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:
-f′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]
-Manche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.
+In der Formelsammlung stehen andere Buchstaben: x₁ statt b, oder die Intervalllänge Δx:
 
-**Was bedeutet f′(a) im Kontext?**
+~ f′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]
+~ f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]
 
-[[Klick]]
-
-Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.
-
-**Geht das auch schneller?**
+**Was bedeutet s′(3) = 6 beim Auto?**
 
 [[Klick]]
 
-Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].""",[g_grenz])
+Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s.""")
 
-A('Übung 3: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-fall','m6-ae-limes','m6-ae-mittel-momentan','m6-d-deuten'])
+A('Übung 4: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-fall','m6-ae-limes','m6-d-deuten'])
 
 T('Das Wichtigste auf einen Blick',"""> | Begriff | Formel | Frage | Am Graphen |
 > | absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |
@@ -2430,8 +2439,8 @@ A('Selbsttest',['m6-dg-st-2aus5','m6-dg-st-luecke','m6-dg-st-see'])
 differenzengleichungen=schritte
 
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':11,'neu':'Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
-   'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+   'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-differenzengleichungen','m':6,'v':1,'neu':'Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
    'titel':'Differenzengleichungen','beschr':'Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.','schritte':differenzengleichungen},
   {'id':'v-m6-ableitungsregeln','m':6,'v':11,'neu':'Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
