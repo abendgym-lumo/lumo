@@ -3594,7 +3594,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Faktor aus τ",
-    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\n[[Bild ex2-tau-allg]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
@@ -3622,8 +3622,7 @@
     "titel": "Übung 2: Ablesen und Faktor bestimmen",
     "aufgaben": [
      "m4-ex2-graph",
-     "m4-ex2-gewachsen",
-     "m4-ex2-steinbock"
+     "m4-ex2-gewachsen"
     ]
    },
    {

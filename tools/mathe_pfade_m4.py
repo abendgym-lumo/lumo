@@ -1890,6 +1890,8 @@ T('Allgemein: Faktor aus τ', """**Braucht man den Anfangswert, um a zu berechne
 
 [[Bild ex2-tab-tau]]
 
+[[Bild ex2-tau-allg]]
+
 Nein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:
 
 ~ f(τ) = c · a[[^τ]] = 0,5 · c | : c
@@ -1949,7 +1951,7 @@ Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % me
 > ~ aʰ = q
 > Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6.""")
 
-A('Übung 2: Ablesen und Faktor bestimmen', ['m4-ex2-graph', 'm4-ex2-gewachsen', 'm4-ex2-steinbock'])
+A('Übung 2: Ablesen und Faktor bestimmen', ['m4-ex2-graph', 'm4-ex2-gewachsen'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild ex2-tab-tau]]
 

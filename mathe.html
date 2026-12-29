@@ -7298,7 +7298,7 @@ const BANK=[
  fb:['','Das verteilt die 20 % gleichmäßig auf die Jahre. Exponentiell muss a⁴ = 0,8 gelten.','Gesunken um 20 % heißt: 80 % bleiben. Es gilt a⁴ = 0,8, nicht 0,2.','In 4 Jahren wird viermal mit a multipliziert, nicht durch 4 dividiert: a⁴ = 0,8.','0,8⁴ wäre der Faktor für 16 Jahre, wenn der Wert alle 4 Jahre um 20 % sinkt.'],
  hint:'Um 20 % gesunken: Welcher Anteil bleibt? In 4 Jahren wird viermal mit a multipliziert.',
  lsg:'Um 20 % gesunken: auf 80 %, q = 0,8.\na⁴ = 0,8, also a = ⁴√0,8 ≈ 0,9457 (pro Jahr etwa −5,4 %).'},
-{id:'m4-ex2-steinbock',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Steinböcke',
+{id:'m4-ex2-steinbock',nurTest:true,typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Steinböcke',
  text:'In einem Schutzgebiet wurden im Jahr 2020 genau 120 Steinböcke gezählt, im Jahr 2024 waren es 175. Nimm exponentielles Wachstum an und wähle t = 0 für das Jahr 2020 (t in Jahren).',teile:[
  {text:'Wie groß ist der Faktor a pro Jahr? Runde auf vier Nachkommastellen.',f:'1.0989',u:'',tol:0.0002,pkt:1,lsg:'2024 ist t = 4:\nN(4) = 120 · a⁴ = 175 | : 120\na⁴ = 175 : 120 ≈ 1,4583\na = ⁴√1,4583 ≈ 1,0989',err:[['1.1','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,0989. Mit 1,1 wird die Vorhersage in b) ungenau.'],['1.4583','1,4583 ist der Faktor für 4 Jahre. Pro Jahr: a = ⁴√1,4583 ≈ 1,0989.'],['1.1146','Das ist 1 + 0,4583 : 4. Richtig: a⁴ = 1,4583, a = ⁴√1,4583 ≈ 1,0989.']]},
  {text:'Wie viele Steinböcke sagt das Modell für 2030 voraus? Runde auf eine ganze Zahl.',f:'308',u:'',tol:0.004,pkt:1,lsg:'2030 ist t = 10:\nN(10) = 120 · 1,0989¹⁰ ≈ 308\nDas Modell sagt etwa 308 Steinböcke voraus.',err:[['258','Das wäre ein lineares Wachstum mit 13,75 Tieren pro Jahr. Exponentiell: 120 · 1,0989¹⁰ ≈ 308.']]},
@@ -16112,7 +16112,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Allgemein: Faktor aus τ",
-    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\n[[Bild ex2-tau-allg]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
@@ -16140,8 +16140,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Ablesen und Faktor bestimmen",
     "aufgaben": [
      "m4-ex2-graph",
-     "m4-ex2-gewachsen",
-     "m4-ex2-steinbock"
+     "m4-ex2-gewachsen"
     ]
    },
    {
@@ -30744,6 +30743,14 @@ function ex5Tab(art){const N='\u00a0',q=(k,z,o,u,c)=>lfPfeilTab(k,z,z.slice(1).m
   return ''
 }
 function ex2Bild(art){let s='';
+  if(art==='tau-allg'){const ox=74,oy=234,X=t=>ox+t*68,Y=y=>oy-y*190,f=t=>Math.pow(0.5,t);
+    s+=exPfeil(ox,oy,ox+290,oy,'#333',1.5)+exPfeil(ox,oy,ox,14,'#333',1.5)+abT(ox+288,oy+20,'t',{s:15,a:'end'})+abT(ox+8,20,'f(t)',{s:15,a:'start'})+abT(ox-8,oy+18,'0',{s:14,a:'end'});
+    ['c','0,5 · c','0,25 · c','0,125 · c'].forEach((t,n)=>{const y=Y(f(n));s+=svgL(ox-4,y,ox+4,y,'#333',1.5)+abT(ox-7,y+5,t,{s:13,a:'end'});if(n)s+=`<line x1="${ox}" y1="${f1(y)}" x2="${f1(X(n))}" y2="${f1(y)}" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>`+abT(X(n),oy+20,(n>1?n:'')+'τ',{s:15,a:'middle'})});
+    for(let n=0;n<=3;n++)s+=svgL(X(n),oy,X(n),Y(f(n)),LF_R,3);
+    s+=exKurve(X,Y,f,0,4,0,1,LF_B,3);
+    for(let n=0;n<3;n++)s+=exHupf(X,Y,[n,f(n)],[n+1,f(n+1)],n?22:2,LF_R,'+ τ','· 0,5',{yw:oy-6,dx:n?6:38});
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[n,f(n)]);
+    return s} //tau-allg
   if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
   if(art==='tab-koffein')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['5','50',56],['10','25',56],['15','12,5',56]],[[0,1,'+ 5','· 0,5',LF_R],[1,2,'+ 5','· 0,5',LF_R],[2,3,'+ 5','· 0,5',LF_R]]);
   if(art==='tab-koffa')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['1','100 · a',66],['…','…',46],['5','50',50]],[[0,1,'+ 1','· a',LF_R,20],[0,3,'+ 5','· a⁵',LF_G,78]]);
@@ -33478,6 +33485,7 @@ const BILDER={
  'ex2-tab-koffa':{w:310,h:230,neben:true,alt:'Tabelle zum Koffein mit dem Faktor a. t = 0: 100; t = 1: 100 mal a; t = 5: 50. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 5: plus 5, mal a hoch 5.',svg:()=>ex2Bild('tab-koffa')},
  'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
  'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
+ 'ex2-tau-allg':{w:374,h:266,neben:true,alt:'Allgemeiner Graph zur Halbwertszeit: Er fällt von c bei t = 0 auf 0,5 mal c bei tau, 0,25 mal c bei 2 tau und 0,125 mal c bei 3 tau. Rot: waagrechte Pfeile plus tau zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('tau-allg')},
  'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
  'ex2-teilung':{w:340,h:232,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
  'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
