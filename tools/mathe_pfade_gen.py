@@ -1209,10 +1209,12 @@ Eine Wendestelle hat eine Polynomfunktion 3. Grades trotzdem immer, hier bei x =
 > **Kurvendiskussion in Schritten**
 > 1. f′ und f″ bestimmen.
 > 2. **N**ullstellen: f(x) = 0 lösen.
-> 3. **E**xtremstellen: f′(x) = 0 lösen, die Art mit f″ oder dem Vorzeichenwechsel von f′ prüfen.
-> 4. **W**endestellen: f″(x) = 0 lösen, den Vorzeichenwechsel von f″ prüfen.
+> 3. **E**xtremstellen: f′(x) = 0 lösen, jede Lösung in f″(x) einsetzen:
+> | [[=]] f″⁠(x) < 0 [[Skizze smi-t]] | f″⁠(x) > 0 [[Skizze smi-l]] |
+> | Hochpunkt | Tiefpunkt |
+> 4. **W**endestellen: f″(x) = 0 lösen, eventuell den Vorzeichenwechsel von f″ prüfen (bei Grad 3 nicht nötig).
 > 5. Die y-Koordinaten mit f berechnen.
-> 6. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren.""")
+> 6. Monotoniebereiche und Krümmungsbereiche angeben, den Graphen skizzieren.""")
 
 g_kosten_tan={'x':'x in t','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':1200,'ystep':200,
   'kurven':[{'name':'K','f':'0.02*x^3-1.2*x^2+30*x+200','von':0,'bis':50,'at':150}],
