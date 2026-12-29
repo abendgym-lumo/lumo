@@ -1294,11 +1294,25 @@ Keine zwei Richtungsvektoren sind parallel. **Schneiden die Bahnen von B und C d
 ~ II: 6t = 45 − 3s
 ~ III: 3t = 20
 
-Drei Gleichungen, aber nur zwei Unbekannte: Man löst zwei davon und prüft mit der dritten.
+Drei Gleichungen, aber nur zwei Unbekannte: Aus I und II berechnet man t und s, III dient zur Kontrolle.
 
-~ I + II: 10 + 8t = 50, also t = 5
+~ I: 10 + 2t = 5 + 3s
+~ II: 6t = 45 − 3s
+~ I + II: 10 + 8t = 50 | − 10
+~ 8t = 40 | : 8
+~ t = 5
 
-Probe in III: 3 · 5 = 15, aber rechts steht 20. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist A aber 15 m hoch und B 20 m.
+t = 5 in II einsetzen:
+
+~ 6 · 5 = 45 − 3s | − 45
+~ −15 = −3s | : (−3)
+~ 5 = s
+
+Kontrolle, t = 5 und s = 5 in III einsetzen:
+
+~ III: 3 · 5 = 15 ≠ 20
+
+Die dritte Gleichung stimmt nicht. Die Bahnen haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist A aber 15 m hoch und B 20 m.
 
 [[Klick]]
 
@@ -1308,12 +1322,12 @@ Probe in III: 3 · 5 = 15, aber rechts steht 20. Die Bahnen haben keinen gemeins
 ~ II: 6t = 24 + 3s
 ~ III: 3t = 3s
 
-Aus III folgt t = s. In I eingesetzt:
+Wieder berechnet man t und s aus I und II:
 
-~ 10 + 2t = 50 − 3t
-~ 5t = 40, also t = 8 und s = 8
+~ I + II: 10 + 8t = 74, also t = 8
+~ II: 6 · 8 = 24 + 3s, also s = 8
 
-Probe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
+Kontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
 
 ~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]
 
@@ -1322,7 +1336,7 @@ Hier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 S
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.
 
 > **Schnittpunkt zweier Geraden im Raum**
-> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Zwei der drei Gleichungen lösen, mit der dritten prüfen.
+> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).
 > Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.""")
 
 T('Parameter bestimmen', """Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind
