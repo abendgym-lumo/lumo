@@ -1628,9 +1628,9 @@ T('Prozent und Faktor', """Ein Auto verliert jedes Jahr 14 % seines Werts. **Mi
 
 [[Bild ex-aufum]]
 
-~ 0,86⁵ ≈ 0,47
+~ W(5) = c · 0,86⁵ ≈ 0,47 · c
 
-Der Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.
+Der Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %. Den Neuwert c muss man dafür nicht kennen.
 
 > **Prozent und Faktor**
 > | Änderung pro Schritt | Faktor |
@@ -1665,7 +1665,7 @@ T('Was bewirken c und a?', """In der Animation kannst du c und a mit den Reglern
 
 Nein. Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen.""")
 
-A('Übung 1: Tabelle, Faktor und Parameter', ['m4-ex1-tabelle', 'm4-ex1-aufum', 'm4-ex1-abnahme', 'm4-ex1-param'])
+A('Übung 1: Tabelle, Faktor und Parameter', ['m4-ex1-tabelle', 'm4-ex1-aufum', 'm4-ex1-abnahme', 'm4-ex1-ohne', 'm4-ex1-param'])
 
 T('Exponentiell oder linear?', """Zwei Funktionen:
 
@@ -1756,7 +1756,7 @@ Also ist f(x) = 3 · 0,5ˣ.
 
 **Mit Technologie:** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a}) im CAS von GeoGebra oder solve(c*a^2=5202 and c*a^4=5412.16,{c,a}) am TI-Nspire. Beide zeigen auch die negative Lösung für a.""")
 
-A('Übung 2: Erkennen, ablesen, aufstellen', ['m4-ex1-pruefen', 'm4-ex1-ablesen', 'm4-ex1-zweipunkte'])
+A('Übung 2: Erkennen, ablesen, aufstellen', ['m4-ex1-pruefen', 'm4-ex1-ablesen', 'm4-ex1-start', 'm4-ex1-zweipunkte'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild ex-allg]]
 
@@ -2933,11 +2933,11 @@ for _p in PAKETE:
         _p['v'] = 3
         _p['neu'] = 'Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. ' + _p['neu']
 # Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
-PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Neu sind zwei Aufgaben, bei denen der Anfangswert nicht gegeben ist (Steigende Mieten, Anfangswert gesucht). Die Zweierschritte sind jetzt in der Aufgabenbank.',
                'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',
-               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
-                         '(Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.',
-               'aufgaben': ['m4-pk-ex1-tabelle', 'm4-pk-ex1-prozent', 'm4-pk-ex1-sparbuch', 'm4-pk-ex1-auto', 'm4-pk-ex1-sprung', 'm4-pk-ex1-2aus5', 'm4-pk-ex1-zuord', 'm4-pk-ex1-teich']})
+               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: sechs klassische Trainingsaufgaben '
+                         '(Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, steigende Mieten, Anfangswert gesucht), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.',
+               'aufgaben': ['m4-pk-ex1-tabelle', 'm4-pk-ex1-prozent', 'm4-pk-ex1-sparbuch', 'm4-pk-ex1-auto', 'm4-pk-ex1-miete', 'm4-pk-ex1-rueck', 'm4-pk-ex1-2aus5', 'm4-pk-ex1-zuord', 'm4-pk-ex1-teich']})
 PAKETE.append({'id': 'pk-m4-ex-halbwert', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
                'titel': 'Übung: Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen',
                'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '

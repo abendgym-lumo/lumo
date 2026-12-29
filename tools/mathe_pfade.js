@@ -3507,7 +3507,7 @@
    {
     "typ": "text",
     "titel": "Prozent und Faktor",
-    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\n**Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n[[Bild ex-aufum]]\n\n~ 0,86⁵ ≈ 0,47\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n**Welcher Faktor gehört zu diesen Änderungen?**\n\n| Änderung pro Schritt | [[+]] Faktor a |\n| + 3 % | 1,03 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 3 % | 0,97 |\n| − 50 % (Halbierung) | 0,5 |"
+    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\n**Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n[[Bild ex-aufum]]\n\n~ W(5) = c · 0,86⁵ ≈ 0,47 · c\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %. Den Neuwert c muss man dafür nicht kennen.\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n**Welcher Faktor gehört zu diesen Änderungen?**\n\n| Änderung pro Schritt | [[+]] Faktor a |\n| + 3 % | 1,03 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 3 % | 0,97 |\n| − 50 % (Halbierung) | 0,5 |"
    },
    {
     "typ": "text",
@@ -3521,6 +3521,7 @@
      "m4-ex1-tabelle",
      "m4-ex1-aufum",
      "m4-ex1-abnahme",
+     "m4-ex1-ohne",
      "m4-ex1-param"
     ]
    },
@@ -3540,6 +3541,7 @@
     "aufgaben": [
      "m4-ex1-pruefen",
      "m4-ex1-ablesen",
+     "m4-ex1-start",
      "m4-ex1-zweipunkte"
     ]
    },

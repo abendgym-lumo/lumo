@@ -1049,16 +1049,17 @@
  {
   "id": "pk-m4-ex-grundlagen",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "v": 2,
+  "neu": "Fassung 2: Neu sind zwei Aufgaben, bei denen der Anfangswert nicht gegeben ist (Steigende Mieten, Anfangswert gesucht). Die Zweierschritte sind jetzt in der Aufgabenbank.",
   "titel": "Übung: Exponentialfunktionen: Grundlegende Eigenschaften",
-  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: sechs klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, steigende Mieten, Anfangswert gesucht), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
   "aufgaben": [
    "m4-pk-ex1-tabelle",
    "m4-pk-ex1-prozent",
    "m4-pk-ex1-sparbuch",
    "m4-pk-ex1-auto",
-   "m4-pk-ex1-sprung",
+   "m4-pk-ex1-miete",
+   "m4-pk-ex1-rueck",
    "m4-pk-ex1-2aus5",
    "m4-pk-ex1-zuord",
    "m4-pk-ex1-teich"
