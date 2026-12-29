@@ -994,27 +994,6 @@ T('Allgemein: Monotonie, Hoch- und Tiefpunkte',"""> **Monotonie:** Für alle x e
 > Bei f″(x) = 0 prüft man, ob f′ das Vorzeichen wechselt. Nur ohne Wechsel ist dort ein Sattelpunkt.
 > Die y-Koordinate berechnet man mit f, nicht mit f′.""")
 
-T('Der Smiley-Trick: Hochpunkt oder Tiefpunkt?',"""**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**
-
-[[Bild kurvenauto]]
-
-Die Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Aus f′(x) = 3x² − 3 = 0 folgt x = −1 oder x = 1. Diese Stellen setzt man in f″(x) = 6x ein:
-
-[[Klick]]
-
-~ f″(−1) = 6 · (−1) = −6 < 0
-
-Der Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.
-
-~ f″(1) = 6 · 1 = 6 > 0
-
-Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
-
-> **Der Smiley-Trick**
-> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |
-> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |
-> Das gilt an allen Stellen mit f′(x) = 0.""")
-
 g_hoch={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Tangente','f':'1000','von':6.5,'bis':13.5,'farbe':'#8e44ad','strich':'7 5'}],
   'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'u'}],
@@ -1040,7 +1019,7 @@ Welche Art von Punkt liegt dort? Das zeigt die zweite Ableitung E″(t) = −12t
 ~ E″(10) = −12 · 10 + 60
 ~ = −120 + 60 = −60 < 0
 
-Der Mund ist traurig ∩, bei t = 10 ist also ein **Hochpunkt**. Bei t = 0 beginnt das Modell, dort ist nur der Rand.
+E″(10) ist negativ, also ist bei t = 10 ein **Hochpunkt**. Bei t = 0 beginnt das Modell, dort ist nur der Rand.
 
 [[Klick]]
 
@@ -1153,6 +1132,27 @@ Bei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:
 Die Tangente ist dort waagrecht, aber f steigt davor und danach. f ist also überall streng monoton steigend und hat keinen Hoch- oder Tiefpunkt.
 
 Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.""",[g_wende])
+
+T('Der Smiley-Trick: Hochpunkt oder Tiefpunkt?',"""**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**
+
+[[Bild kurvenauto]]
+
+Die Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Aus f′(x) = 3x² − 3 = 0 folgt x = −1 oder x = 1. Diese Stellen setzt man in f″(x) = 6x ein:
+
+[[Klick]]
+
+~ f″(−1) = 6 · (−1) = −6 < 0
+
+Der Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.
+
+~ f″(1) = 6 · 1 = 6 > 0
+
+Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
+
+> **Der Smiley-Trick**
+> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |
+> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |
+> Das gilt an allen Stellen mit f′(x) = 0.""")
 
 T('Der NEW-Trick',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
 
