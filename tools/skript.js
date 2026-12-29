@@ -26,7 +26,7 @@ const SK_NOTIZ = 15;
 function skMm(t) {
   if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
-  if (t.typ === 'tabelle') return 20;
+  if (t.typ === 'tabelle') return (t.tab || []).flat().some(c => /^\?T:.*\[\[→/.test(c)) ? 30 : 20; /* mit Spaltenvektoren rechnen braucht mehr Höhe */
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
   if (t.typ === 'mc') return window.LZFACH === 'Mathematik' || t.opts.every(o => /\d/.test(o) && o.length < 20) ? 20 : SK_NOTIZ;
   if (t.typ === 'zuord') return window.LZFACH === 'Mathematik' ? 20 : SK_NOTIZ;
@@ -57,11 +57,12 @@ function skMc(t, I) {
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
+const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.|Die Vektorpfeile musst du nicht eintippen\.)/g;
 function skFrage(t, I) {
   prep(t);
-  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
+  if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(skTipp, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
