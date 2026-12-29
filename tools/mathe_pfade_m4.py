@@ -2968,30 +2968,6 @@ Die Funktionsgleichung lautet:
 ~ b = [[2π | 4π]] = 0,5
 ~ f(x) = 4 · sin(0,5x)""")
 
-T('Netzspannung', """Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**
-
-[[Klick]]
-
-[[Bild wf-netz]]
-
-Die Amplitude ist 325, die höchste Spannung ist also 325 V. Aus ω = 100π folgt:
-
-~ T = [[2π | 100π]] = 0,02
-
-Eine Schwingung dauert 0,02 s = 20 ms. In einer Sekunde sind das 1 : 0,02 = 50 Schwingungen, die bekannten 50 Hertz.
-
-[[Klick]]
-
-**Wie groß ist die Spannung nach 3 ms?**
-
-[[Klick]]
-
-~ u(0,003) = 325 · sin(100π · 0,003) ≈ 262,9
-
-Nach 3 ms sind es etwa 262,9 V.
-
-**Mit Technologie:** Im CAS von GeoGebra u(t) := 325 sin(100 π t) eingeben, dann u(0.003) und ≈. Am TI-Nspire Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter, Winkel auf Bogenmaß.""")
-
 A('Übung 2: Ablesen und Kontexte', ['m4-wf3-ablesen', 'm4-wf4-ab', 'm4-wf4-riesenrad', 'm4-wf4-2aus5'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild wf-allg]]
@@ -3011,10 +2987,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild wf-allg]]
 
 A('Selbsttest', ['m4-wf-st2-ablesen', 'm4-wf-st2-2aus5', 'm4-wf-st2-luecke', 'm4-wf-st2-feder'])
 
-PFADE.append({'id': 'v-m4-wf-allg', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Federpendel als durchgehendes Beispiel, danach eigener Schritt „Allgemein“ mit Graph, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.',
+PFADE.append({'id': 'v-m4-wf-allg', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Federpendel als durchgehendes Beispiel, danach eigener Schritt „Allgemein“ mit Graph, weniger Aufgaben, ohne Netzspannung. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.',
               'titel': 'Winkelfunktionen: Allgemeine Sinusfunktion',
               'beschr': 'Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω '
-                        '(Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire '
+                        '(Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x) '
                         '(FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.',
               'schritte': _s})
 

@@ -93,12 +93,12 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
-#skBlatt .sk-e .graph{float:none;width:90mm;margin:.5mm auto 2mm;break-inside:avoid}
+#skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
 #skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:calc(74mm*var(--skb,1))}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
-#skBlatt .sk-foto{margin:.5mm auto 2mm;width:90mm;break-inside:avoid}
+#skBlatt .sk-foto{margin:.5mm auto 2mm;width:calc(90mm*var(--skb,1));break-inside:avoid}
 #skBlatt .sk-foto.leer{width:auto;margin:0}
 #skBlatt .rsp .sk-foto{width:100%;max-width:92mm}
 #skBlatt .sk-foto svg,#skBlatt .sk-foto img{width:100%;height:auto;display:block;border:1px solid #c9ccd6;border-radius:1.5mm;box-sizing:border-box;background:#fff}
