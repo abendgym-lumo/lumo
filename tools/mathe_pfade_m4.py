@@ -909,9 +909,9 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 
 > **Lage zweier Geraden**
 > | Lage | gemein­same Punkte | Richtungs­vektoren |
-> | schneidend | genau einer | nicht parallel |
+> | schnei­dend | genau einer | nicht parallel |
 > | parallel | keiner | parallel und Q ∉ g |
-> | ident | unendlich viele | parallel und Q ∈ g |
+> | ident | unend­lich viele | parallel und Q ∈ g |
 
 Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?
 
