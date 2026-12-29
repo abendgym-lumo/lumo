@@ -151,8 +151,6 @@ T('Was bedeutet welche Rechnung?', """Mit [[→M]], [[→D]] und [[→P]] kann m
 
 [[Klick]]
 
-Die Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 35 · 2 + 20 · 1 + 10 · 3 = 70 + 20 + 30 = 120, und 131 + 120 = 251.
-
 > **Vektor oder Zahl?**
 > | Rechnung | Ergebnis |
 > | Vektor + Vektor | ein Vektor |
@@ -160,7 +158,7 @@ Die Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[�
 > | Zahl · Vektor | ein Vektor |
 > | Vektor · Vektor (Skalarprodukt) | eine Zahl |""")
 
-A('Übung 2: Skalarprodukt und Deuten', ['m4-vt-skalar', 'm4-vt-einnahmen', 'm4-vt-zuord'])
+A('Übung 2: Skalarprodukt und Deuten', ['m4-vt-skalar', 'm4-vt-param'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |
@@ -173,9 +171,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren.""")
 
-A('Selbsttest', ['m4-vt-st-2aus5', 'm4-vt-st-luecke', 'm4-vt-st-theater'])
+A('Selbsttest', ['m4-vt-st-2aus5', 'm4-vt-st-theater'])
 
-PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.',
+PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Kassabon neben dem Text, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.',
               'titel': 'Vektoren als Zahlentupel',
               'beschr': 'Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, '
                         'Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.',
@@ -252,7 +250,7 @@ In die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]
 > ~ [[→BA]] = −[[→AB]]
 > Der Gegenvektor [[→BA]] führt von B zurück nach A. Er ist gleich lang und parallel wie [[→AB]], zeigt aber in die Gegenrichtung.""")
 
-A('Übung 1: Vektoren ablesen und berechnen', ['m4-pp-ablesen', 'm4-pp-spitze', 'm4-pp-gegen'])
+A('Übung 1: Vektoren ablesen und berechnen', ['m4-pp-ablesen', 'm4-pp-spitze', 'm4-pp-param'])
 
 T('Punkt plus Vektor', """Beim Posten C = (4 | 7) steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**
 
@@ -361,9 +359,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild pp-ueberblick]]
 
 **Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen.""")
 
-A('Selbsttest', ['m4-pp-st-zuord', 'm4-pp-st-luecke', 'm4-pp-st-olauf'])
+A('Selbsttest', ['m4-pp-st-luecke', 'm4-pp-st-olauf'])
 
-PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 10, 'neu': 'Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
+PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 11, 'neu': 'Fassung 11: Bilder neben dem Text, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
               'titel': 'Punkte und Vektoren',
               'beschr': 'Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, '
                         'Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -384,11 +382,53 @@ T('Worum geht es?', """Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in
 
 [[Bild faehre]]
 
-[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die beiden Vektoren aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:
+[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. Im Bild ist 1 Kästchen 1 m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die beiden Vektoren aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:
 
 ~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]
 
-Geschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Vektoren: addieren, vervielfachen, subtrahieren, kombinieren und Punkte auf einer Strecke bestimmen.""")
+Geschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Vektoren: addieren, vervielfachen, subtrahieren und kombinieren. Am Ende bestimmst du Punkte auf einer Strecke.""")
+
+T('Vielfache von Vektoren', """Die Fähre kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**
+
+[[Klick]]
+
+~ 10 · [[→v]] = [[vek 10 · 2; 10 · 3]] = [[vek 20; 30]]
+
+Die Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Vektor 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.
+
+> **Vielfaches r · [[→a]]**
+> [[Bild mb-vielfach]]
+> r · [[→a]] ist immer parallel zu [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um. Für r = 0 entsteht der Nullvektor.
+
+[[Animation vielfach]]
+
+| r > 0: gleiche Richtung | r < 0: Gegenrichtung |
+| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |
+| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |
+| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |""")
+
+T('Subtrahieren', """Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**
+
+[[Klick]]
+
+[[Bild quer]]
+
+Es muss [[→b]] + [[→s]] = [[→v]] gelten. Also:
+
+~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]
+
+Die Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.
+
+> **Subtrahieren**
+> [[Bild mb-subtrahieren]]
+> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])
+> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]].
+
+[[Bild diff-gegen]]
+
+**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie in der Merkbox, nur verschoben.""")
+
+A('Übung 1: Vielfache und Subtrahieren', ['m4-rp-gitter', 'm4-rp-zeichnen', 'm4-rp-param'])
 
 T('Die Parallelogrammregel', """Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**
 
@@ -406,7 +446,18 @@ Der Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.
 > [[Bild mb-pgregel]]
 > Beginnen [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.
 
-Auch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck.""")
+[[Klick]]
+
+**Und was ist die zweite Diagonale?**
+
+[[Klick]]
+
+[[Bild diff-diag]]
+
+Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen:
+
+~ [[→AC]] = [[→a]] + [[→b]]
+~ [[→DB]] = [[→a]] − [[→b]]""")
 
 T('Drei Kräfte', """Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein Kästchen 100 N, also [[→F₁]] = [[vek 100; 300]], [[→F₂]] = [[vek 400; 100]] und [[→F₃]] = [[vek 100; −300]] (in N). **Wie bestimmt man die Gesamtkraft zeichnerisch und rechnerisch?**
 
@@ -426,50 +477,6 @@ Beides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach 
 > **Mehrere Vektoren addieren**
 > [[Bild mb-mehrere]]
 > Zeichnerisch: alle Vektoren aneinanderhängen, die Summe führt vom Schaft des ersten zur Spitze des letzten. Rechnerisch: Koordinate für Koordinate addieren.""")
-
-T('Vielfache von Vektoren', """Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**
-
-[[Klick]]
-
-~ 10 · [[→v]] = [[vek 10 · 2; 10 · 3]] = [[vek 20; 30]]
-
-Die Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Vektor 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.
-
-> **Vielfaches r · [[→a]]**
-> [[Bild mb-vielfach]]
-> r · [[→a]] ist immer parallel zu [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.
-
-| r > 0: gleiche Richtung | r < 0: Gegenrichtung |
-| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |
-| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |
-| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |
-
-Für r = 0 entsteht der Nullvektor.
-
-[[Animation vielfach]]""")
-
-A('Übung 1: Parallelogrammregel, mehrere Kräfte und Vielfache', ['m4-rp-kraefte', 'm4-rp-vielfach', 'm4-rp-gitter'])
-
-T('Subtrahieren', """Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**
-
-[[Klick]]
-
-[[Bild quer]]
-
-Es muss [[→b]] + [[→s]] = [[→v]] gelten. Also:
-
-~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]
-
-Die Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.
-
-> **Subtrahieren**
-> [[Bild mb-subtrahieren]]
-> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])
-> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.
-
-[[Bild differenz2]]
-
-Links: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen.""")
 
 T('Mehrere Rechenarten kombinieren', """Gegeben sind [[→a]] = [[vek 4; 1]], [[→b]] = [[vek 1; −2]] und [[→c]] = [[vek −2; −1]]. **Wie bestimmt man [[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch und rechnerisch?**
 
@@ -512,7 +519,7 @@ Ein anderer Weg führt zum selben Ergebnis. Von A über F, E, D und C nach G und
 > **Vektoren im Parkettmuster**
 > Man geht entlang der Seiten und zählt, wie oft man [[→u]], [[→v]] und [[→w]] geht. Eine Seite gegen ihre Richtung zählt mit Minus. Jeder Weg zwischen denselben zwei Punkten ergibt denselben Vektor.""")
 
-A('Übung 2: Subtrahieren, Kombinieren, Parkettmuster', ['m4-rp-zeichnen', 'm4-rp-kombi', 'm4-rp-sechseck', 'm4-rp-parkett'])
+A('Übung 2: Kräfte, Kombinieren, Vielecke', ['m4-rp-kraefte', 'm4-rp-kombi', 'm4-rp-sechseck'])
 
 T('Der Mittelpunkt einer Strecke', """Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**
 
@@ -549,6 +556,8 @@ T('Teilungspunkte', """Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0)
 
 [[Klick]]
 
+[[Animation teilung]]
+
 Nach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:
 
 ~ T = A + 0,25 · [[→AB]] = [[vek 20; 0]] + [[vek 20; 30]] = [[vek 40; 30]]
@@ -559,8 +568,6 @@ Der Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jede
 > [[Bild mb-teilung]]
 > ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1
 > t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.
-
-[[Animation teilung]]
 
 **Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden.""")
 
@@ -606,9 +613,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 
 **Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem t die Richtung nicht umdrehen.""")
 
-A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-luecke', 'm4-rp-st-faehre'])
+A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-faehre'])
 
-PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
+PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
               'titel': 'Rechnen mit Vektoren',
               'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, '
                         'a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation, Zahl t zu einem Punkt (AG 3.3). Etwa 55 Minuten.',
@@ -764,9 +771,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild ln-ueberblick]]
 
 **Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal.""")
 
-A('Selbsttest', ['m4-ln-st-zuord', 'm4-ln-st-luecke', 'm4-ln-st-robot'])
+A('Selbsttest', ['m4-ln-st-zuord', 'm4-ln-buchst', 'm4-ln-st-robot'])
 
-PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 9, 'neu': 'Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
+PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 10, 'neu': 'Fassung 10: Bilder neben dem Text, Farben wie in den Merkboxen, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
               'titel': 'Länge, Parallelität und Orthogonalität',
               'beschr': 'Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 '
                         'mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.',

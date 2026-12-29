@@ -521,7 +521,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
 .sk-zus,.sk-q,.sk-neu,#skBlatt h2:has(+.sk-q),#skBlatt *:has(>h2:first-child+.sk-q){clear:both}
-.sk-ganz{display:flow-root;break-inside:avoid}
+.sk-ganz{display:inline-block;width:100%;vertical-align:top;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
@@ -529,6 +529,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto.neben~.merke{clear:both}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
+#skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}
 /* Gerade zeichnen: zwei Aufgaben nebeneinander */
 #skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
@@ -6453,8 +6454,8 @@ function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='
     s+=vkRW(F.X,F.Y,O,a,b,cr,13)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,b),cb);
     s+=mbN(F.X(5.8)+6,F.Y(1.6)+22,['→a'],ca,'start')+mbN(F.X(2.6)-10,F.Y(2.4)+6,['→b'],cbt,'end')+pk(F,O,'','');return s}
   if(n==='mb-kipp'){const F=mbF(28,10,196),O=[4.6,3.0],a=[3.2,1.5],L=[-a[1],a[0]],R=[a[1],-a[0]];
-    s+=vkRW(F.X,F.Y,O,a,L,'#555',11)+vkRW(F.X,F.Y,O,a,R,'#555',11)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,L),cb)+pf(F,O,ad(O,R),cr)+pk(F,O,'','');
-    const q1=vkSpalte(F.X(7.8)+30,F.Y(4.5),['a₁','a₂'],ca,14),q2=vkSpalte(F.X(3.1)-30,F.Y(6.0)+8,['−a₂','a₁'],cbt,14),q3=vkSpalte(F.X(6.1)+32,F.Y(0.6),['a₂','−a₁'],cr,14);
+    s+=vkRW(F.X,F.Y,O,a,L,'#555',11)+vkRW(F.X,F.Y,O,a,R,'#555',11)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,L),cb)+pf(F,O,ad(O,R),cv)+pk(F,O,'','');
+    const q1=vkSpalte(F.X(7.8)+30,F.Y(4.5),['a₁','a₂'],ca,14),q2=vkSpalte(F.X(3.1)-30,F.Y(6.0)+8,['−a₂','a₁'],cbt,14),q3=vkSpalte(F.X(6.1)+32,F.Y(0.6),['a₂','−a₁'],cv,14);
     s+=q1.s+q2.s+q3.s;return s}
   if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);/* patch174: t-Werte an den Punkten (Johannes 27.12., 20:58) */
     s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
@@ -6530,18 +6531,18 @@ ANIM.pfeilkette={unter:'Beide Gruppen starten im Posten A = (1 | 2). Der Knopf z
   const TX=[['Start in A = (1 | 2)','Gruppe 1 läuft in zwei Stücken mit einem Richtungswechsel, Gruppe 2 geradlinig. Kommen beide am selben Punkt an?'],
     ['B = [[vek 1; 2]] + [[vek 4; 2]] = [[vek 5; 4]]','Gruppe 1 läuft das erste Stück bis zum Posten B (blauer Vektor).'],
     ['C = [[vek 5; 4]] + [[vek −1; 3]] = [[vek 4; 7]]','Nach dem Richtungswechsel beginnt der gelbe Vektor an der Spitze des blauen.'],
-    ['[[vek 1; 2]] + [[vek 3; 5]] = [[vek 4; 7]] = C','Gruppe 2 läuft geradlinig (roter Vektor) und kommt auch in C an. Der rote Vektor ist die Summe der beiden anderen.'],
+    ['[[vek 1; 2]] + [[vek 3; 5]] = [[vek 4; 7]] = C','Gruppe 2 läuft geradlinig (grüner Vektor) und kommt auch in C an. Der grüne Vektor ist die Summe der beiden anderen.'],
     ['[[→AB]] + [[→BC]] + [[→CA]] = [[vek 0; 0]]','Wer von C wieder nach A zurückläuft, hat insgesamt keine Verschiebung: Die geschlossene Kette ergibt den Nullvektor.']];
   const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:36,ox:150,oy:310}),X=F.X,Y=F.Y;
   function mal(){let s=F.s;
-    if(st>=3)s+=vkPf(X,Y,A,C,'#c0392b',3.6,null,st===4?0.35:1);
+    if(st>=3)s+=vkPf(X,Y,A,C,'#1e8449',3.6,null,st===4?0.35:1);
     if(st>=1)s+=vkPf(X,Y,A,B,'#1f4e9e',3.4);
     if(st>=2)s+=vkPf(X,Y,B,C,'#b7950b',3.4);
     if(st===4)s+=vkPf(X,Y,C,A,'#7d3c98',3.2,'8 5');
     s+=vkPkt(X,Y,A,'A','#222','ul')+(st>=1?vkPkt(X,Y,B,'B','#222','r'):'')+(st>=2?vkPkt(X,Y,C,'C','#222','o'):'');
     if(st>=1)s+=vkName(X(3)+4,Y(3)+26,'AB',{s:15,c:'#1f4e9e',b:1});
     if(st>=2)s+=vkName(X(4.5)+22,Y(5.5)+4,'BC',{s:15,c:'#8a6d00',b:1});
-    if(st===3)s+=vkName(X(2.5)-24,Y(4.5)-6,'AC',{s:15,c:'#c0392b',b:1});
+    if(st===3)s+=vkName(X(2.5)-24,Y(4.5)-6,'AC',{s:15,c:'#1e8449',b:1});
     if(st===4)s+=vkName(X(2.5)-24,Y(4.5)-6,'CA',{s:15,c:'#7d3c98',b:1});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][0].replace(/\[\[|\]\]|→|vek /g,'')+'. '+TX[st][1])}">${s}</svg>`;
     pf.innerHTML=richInline(TX[st][0]);pd.textContent=TX[st][1]}
@@ -6842,7 +6843,7 @@ function vkBild162(n){let s='';const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cc=
 function vkRW(X,Y,P,d1,d2,c,s){s=(s||13)*1.3;const p=[X(P[0]),Y(P[1])],e=d=>{const x=X(P[0]+d[0])-p[0],y=Y(P[1]+d[1])-p[1],l=Math.hypot(x,y)||1;return[x/l*s,y/l*s]};return rwBogen(p,e(d1),e(d2),c||'#222',1.6,2)}
 const vkKl=v=>v<0?'('+vkZ(v)+')':vkZ(v);
 
-ANIM.normal={unter:'Der graue Vektor ist [[→a]] = [[vek 4; 2]], der rote [[→b]]. Beide beginnen im Ursprung. Zieh den roten Vektor mit der Maus oder dem Finger, tippe auf einen Gitterpunkt oder nimm die Pfeiltasten.',init(box){
+ANIM.normal={unter:'Der blaue Vektor ist [[→a]] = [[vek 4; 2]], der gelbe [[→b]]. Beide beginnen im Ursprung. Zieh den gelben Vektor mit der Maus oder dem Finger, tippe auf einen Gitterpunkt oder nimm die Pfeiltasten.',init(box){
   box.classList.add('par');const a=[4,2],G={x0:-5,x1:7,y0:-4,y1:6,u:30,ox:50,oy:322};let b=[1,3];
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -6854,14 +6855,14 @@ ANIM.normal={unter:'Der graue Vektor ist [[→a]] = [[vek 4; 2]], der rote [[→
   const nm=(P,t,c)=>{const l=Math.hypot(P[0],P[1])||1,ex=P[0]/l,ey=P[1]/l;return vkName(X(P[0])+ex*18+(ex<-0.3?-4:ex>0.3?4:0),Y(P[1])-ey*18+7,t,{s:16,c,b:1,a:ex<-0.3?'end':ex>0.3?'start':'middle'})};
   function mal(){let s=F.s;const sk=a[0]*b[0]+a[1]*b[1],null0=b[0]===0&&b[1]===0;
     if(sk===0&&!null0)s+=vkRW(X,Y,O,a,b,'#c0392b',15);
-    s+=vkPf(X,Y,O,a,'#555',3.2);if(!null0)s+=vkPf(X,Y,O,b,'#c0392b',3.6);s+=vkPkt(X,Y,O,'','#222');
-    s+=nm(a,'a','#555');if(!null0)s+=nm(b,'b','#c0392b');
-    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Vektor a gleich (4; 2) in grau und Vektor b gleich (${vkZ(b[0])}; ${vkZ(b[1])}) in rot, beide im Ursprung${sk===0&&!null0?', mit Zeichen für den rechten Winkel':''}" style="touch-action:manipulation">${s}</svg>`;
+    s+=vkPf(X,Y,O,a,'#1f4e9e',3.2);if(!null0)s+=vkPf(X,Y,O,b,'#b7950b',3.6);s+=vkPkt(X,Y,O,'','#222');
+    s+=nm(a,'a','#1f4e9e');if(!null0)s+=nm(b,'b','#8a6d00');
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Vektor a gleich (4; 2) in blau und Vektor b gleich (${vkZ(b[0])}; ${vkZ(b[1])}) in gelb, beide im Ursprung${sk===0&&!null0?', mit Zeichen für den rechten Winkel':''}" style="touch-action:manipulation">${s}</svg>`;
     pf.innerHTML=richInline(`[[→a]] · [[→b]] = 4 · ${vkKl(b[0])} + 2 · ${vkKl(b[1])} = ${vkZ(sk)}`);
     pd.innerHTML=richInline(null0?'[[→b]] ist der Nullvektor. Er hat keine Richtung, darum gibt es auch keinen Winkel.':sk===0?'Das Skalarprodukt ist 0: Die Vektoren stehen normal aufeinander, sie bilden einen rechten Winkel.':
       `Das Skalarprodukt ist ${vkZ(sk)}, nicht 0: Die Vektoren bilden keinen rechten Winkel.`);}
   let off=null;
-  vkZieh(gd,{label:'Gitter mit den Vektoren a und b. Zieh den roten Vektor b, tippe auf einen Gitterpunkt oder verändere b mit den Pfeiltasten.',ort:e=>vkOrt(gd,e,G),
+  vkZieh(gd,{label:'Gitter mit den Vektoren a und b. Zieh den gelben Vektor b, tippe auf einen Gitterpunkt oder verändere b mit den Pfeiltasten.',ort:e=>vkOrt(gd,e,G),
     griff:e=>{const p=vkSvg(gd,e);return!!p&&vkNah(p,[X(0.3*b[0]),Y(0.3*b[1])],[X(b[0]),Y(b[1])],vkTol(gd))},
     start:q=>{off=[q[0]-b[0],q[1]-b[1]]},zieh:q=>setz([Math.round(q[0]-off[0]),Math.round(q[1]-off[1])]),
     tipp:q=>setz([Math.round(q[0]),Math.round(q[1])]),taste:(dx,dy)=>setz([b[0]+dx,b[1]+dy])});
@@ -11812,11 +11813,11 @@ const BILDER={
  see:{h:300,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Vektor r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
  boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Insel I gleich 5, 7 liegt neben dem Kurs, die Boje B gleich 11, 13 genau darauf.',svg:()=>vkSee('boje')},
  /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
- spielfeld:{h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Vektor führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
+ spielfeld:{neben:true,w:330,h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Vektor führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
   svg:()=>vkFeld(false)},
- spielfeld2:{h:300,alt:'Das fertige Spielfeld: Rechteck mit A gleich 8, 2, B gleich 20, 11, C gleich 14, 19 und D gleich 2, 10. Der blaue Vektor AB ist 15 Meter lang, der gelbe Vektor AD gleich minus 6, 8 ist 10 Meter lang. Bei A ist ein rechter Winkel eingezeichnet.',
+ spielfeld2:{neben:true,w:330,h:300,alt:'Das fertige Spielfeld: Rechteck mit A gleich 8, 2, B gleich 20, 11, C gleich 14, 19 und D gleich 2, 10. Der blaue Vektor AB ist 15 Meter lang, der gelbe Vektor AD gleich minus 6, 8 ist 10 Meter lang. Bei A ist ein rechter Winkel eingezeichnet.',
   svg:()=>vkFeld(true)},
- laenge:{h:270,alt:'Der Vektor von A nach B mit den Koordinaten 12, 9. Gestrichelt 12 Meter nach rechts und 9 Meter nach oben. Zusammen mit dem Vektor entsteht ein rechtwinkeliges Dreieck.',
+ laenge:{neben:true,w:345,h:270,alt:'Der Vektor von A nach B mit den Koordinaten 12, 9. Gestrichelt 12 Meter nach rechts und 9 Meter nach oben. Zusammen mit dem Vektor entsteht ein rechtwinkeliges Dreieck.',
   svg:()=>{const F=vkGitter({x0:7,x1:21,y0:1,y1:12,u:20,ox:30,oy:250,lab:false}),X=F.X,Y=F.Y,A=[8,2],B=[20,11],E=[20,2];let s=F.s;
    s+=`<polygon points="${[A,E,B].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".8"/>`;
    s+=svgL(X(A[0]),Y(A[1]),X(E[0]),Y(E[1]),'#d35400',2.4,'7 5')+svgL(X(E[0]),Y(E[1]),X(B[0]),Y(B[1]),'#d35400',2.4,'7 5')+vkRW(X,Y,E,[-1,0],[0,1],'#a04000');
@@ -11825,29 +11826,27 @@ const BILDER={
    const q=vkSpalte(470,128,['12','9'],'#1f4e9e',15);
    s+=vkName(390,134,'AB',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(424,134,'=',{s:16})+q.s;
    s+=svgT(390,196,'12 m nach rechts,',{s:13,c:'#333'})+svgT(390,214,'9 m nach oben',{s:13,c:'#333'});return s}},
- normdreieck:{h:250,alt:'Die Vektoren a gleich 4, 2 und b gleich minus 1, 2 beginnen im selben Punkt und bilden einen rechten Winkel. Ein gestrichelter Vektor b minus a verbindet die Spitze von a mit der Spitze von b. So entsteht ein rechtwinkeliges Dreieck.',
+ normdreieck:{neben:true,w:385,h:250,alt:'Die Vektoren a gleich 4, 2 und b gleich minus 1, 2 beginnen im selben Punkt und bilden einen rechten Winkel. Ein gestrichelter Vektor b minus a verbindet die Spitze von a mit der Spitze von b. So entsteht ein rechtwinkeliges Dreieck.',
   svg:()=>{const F=vkGitter({x0:-2,x1:5,y0:-1,y1:3,u:46,ox:40,oy:220,lab:false}),X=F.X,Y=F.Y,O=[0,0],a=[4,2],b=[-1,2];let s=F.s;
    s+=`<polygon points="${[O,a,b].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
-   s+=vkRW(X,Y,O,a,b,'#222',15)+vkPf(X,Y,a,b,'#b7950b',3,'8 5')+vkPf(X,Y,O,a,'#555',3.6)+vkPf(X,Y,O,b,'#c0392b',3.6)+vkPkt(X,Y,O,'','#222');
-   s+=vkName(X(2.4)+6,Y(1.2)+20,'a',{s:17,c:'#555',b:1,a:'start'})+vkName(X(-0.5)-10,Y(1)+4,'b',{s:17,c:'#c0392b',b:1,a:'end'});
-   s+=vkName(X(1.2),Y(2)-12,'b',{s:17,c:'#8a6d00',b:1,a:'end'})+svgT(X(1.2)+4,Y(2)-12,'−',{s:17,c:'#8a6d00',b:1})+vkName(X(1.2)+20,Y(2)-12,'a',{s:17,c:'#8a6d00',b:1,a:'start'});
+   s+=vkRW(X,Y,O,a,b,'#222',15)+vkPf(X,Y,a,b,'#c0392b',3,'8 5')+vkPf(X,Y,O,a,'#1f4e9e',3.6)+vkPf(X,Y,O,b,'#b7950b',3.6)+vkPkt(X,Y,O,'','#222');
+   s+=vkName(X(2.4)+6,Y(1.2)+20,'a',{s:17,c:'#1f4e9e',b:1,a:'start'})+vkName(X(-0.5)-10,Y(1)+4,'b',{s:17,c:'#8a6d00',b:1,a:'end'});
+   s+=vkName(X(1.2),Y(2)-12,'b',{s:17,c:'#c0392b',b:1,a:'end'})+svgT(X(1.2)+4,Y(2)-12,'−',{s:17,c:'#c0392b',b:1})+vkName(X(1.2)+20,Y(2)-12,'a',{s:17,c:'#c0392b',b:1,a:'start'});
    s+=svgT(400,90,'Rechter Winkel',{s:14})+svgT(400,112,'zwischen',{s:14})+vkName(464,112,'a',{s:15,c:'#555',a:'start'})+svgT(480,112,'und',{s:14})+vkName(510,112,'b',{s:15,c:'#c0392b',a:'start'})+svgT(400,150,'Die gestrichelte Seite',{s:13,c:'#555'})+svgT(400,168,'liegt ihm gegenüber.',{s:13,c:'#555'});return s}},
- kipp:{h:300,alt:'Kippregel: Der blaue Vektor w gleich 4, 3 beginnt im Ursprung. Um 90 Grad nach links gekippt ergibt sich der gelbe Vektor minus 3, 4, nach rechts gekippt der rote Vektor 3, minus 4. Beide bilden mit w einen rechten Winkel.',
+ kipp:{neben:true,w:330,h:300,alt:'Kippregel: Der blaue Vektor w gleich 4, 3 beginnt im Ursprung. Um 90 Grad nach links gekippt ergibt sich der gelbe Vektor minus 3, 4, nach rechts gekippt der violette Vektor 3, minus 4. Beide bilden mit w einen rechten Winkel.',
   svg:()=>{const F=vkGitter({x0:-4,x1:5,y0:-5,y1:5,u:26,ox:30,oy:285,lab:false}),X=F.X,Y=F.Y,O=[0,0],a=[4,3],l=[-3,4],r=[3,-4];let s=F.s;
-   s+=vkRW(X,Y,O,a,l,'#8a6d00',17)+vkRW(X,Y,O,a,r,'#c0392b',17);
-   s+=vkPf(X,Y,O,a,'#1f4e9e',3.6)+vkPf(X,Y,O,l,'#b7950b',3.6)+vkPf(X,Y,O,r,'#c0392b',3.6)+vkPkt(X,Y,O,'','#222');
-   s+=vkName(X(4)+8,Y(3)+4,'w',{s:17,c:'#1f4e9e',b:1,a:'start'});
-   const zl=(y,n,c,v,t)=>{let o=(n?vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16}):'');const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(400,y+6,t,{s:13,c:'#333'})};
-   s+=zl(70,'w','#1f4e9e',['4','3'],'Ausgangsvektor')+zl(150,'','#8a6d00',['−3','4'],'nach links gekippt')+zl(230,'','#c0392b',['3','−4'],'nach rechts gekippt');
-   s+=svgT(318,275,'Koordinaten vertauschen, bei einer',{s:12,c:'#555'})+svgT(318,291,'das Vorzeichen ändern',{s:12,c:'#555'});return s}},
+   s+=vkRW(X,Y,O,a,l,'#8a6d00',17)+vkRW(X,Y,O,a,r,'#7d3c98',17);
+   s+=vkPf(X,Y,O,a,'#1f4e9e',3.6)+vkPf(X,Y,O,l,'#b7950b',3.6)+vkPf(X,Y,O,r,'#7d3c98',3.6)+vkPkt(X,Y,O,'','#222');
+   const q1=vkSpalte(X(4)+38,Y(3)-14,['4','3'],'#1f4e9e',15),q2=vkSpalte(X(-3)+50,Y(4)-2,['−3','4'],'#8a6d00',15),q3=vkSpalte(X(3)+34,Y(-4),['3','−4'],'#7d3c98',15);
+   s+=vkName(X(2)-4,Y(1.5)-12,'w',{s:17,c:'#1f4e9e',b:1,a:'end'})+q1.s+q2.s+q3.s;return s}},
  /* M4 Rechnen mit Pfeilen (patch122): Fähre auf dem Fluss, 1 Kästchen = 1 m/s */
- faehre:{h:300,alt:'Fähre auf einem Fluss. Vom Anleger A zeigt ein gelber Vektor b, die eigene Geschwindigkeit 0, 3 Meter pro Sekunde quer über den Fluss. An seiner Spitze hängt ein blauer Vektor s, die Strömung 2, 0. Der rote Vektor v von A zur Spitze von s ist die tatsächliche Geschwindigkeit 2, 3.',
+ faehre:{neben:true,w:300,h:300,alt:'Fähre auf einem Fluss. Vom Anleger A zeigt ein gelber Vektor b, die eigene Geschwindigkeit 0, 3 Meter pro Sekunde quer über den Fluss. An seiner Spitze hängt ein blauer Vektor s, die Strömung 2, 0. Der grüne Vektor v von A zur Spitze von s ist die tatsächliche Geschwindigkeit 2, 3.',
   svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:0,x1:4,y0:0,y1:4,u:52,ox:70,oy:258,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
-   s+=vkPf(X,Y,A,[2,3],'#c0392b',3.6)+vkPf(X,Y,A,[0,3],'#b7950b',3.6)+vkPf(X,Y,[0,3],[2,3],'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
-   s+=vkName(X(0)-12,Y(1.6),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(3)-12,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+14,Y(1.5)+6,'v',{s:17,c:'#c0392b',a:'start',b:1});
+   s+=vkPf(X,Y,A,[2,3],'#1e8449',3.6)+vkPf(X,Y,A,[0,3],'#b7950b',3.6)+vkPf(X,Y,[0,3],[2,3],'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
+   s+=vkName(X(0)-12,Y(1.6),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(3)-12,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+14,Y(1.5)+6,'v',{s:17,c:'#1e8449',a:'start',b:1});
    const zl=(y,n,c,v,t)=>{let o=vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16});const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(394,y+6,t,{s:13,c:'#333'})};
    s+=svgT(318,52,'1 Kästchen = 1 m/s',{s:12,c:'#555'});
-   s+=zl(96,'b','#8a6d00',['0','3'],'eigene Geschwindigkeit')+zl(166,'s','#1f4e9e',['2','0'],'Strömung')+zl(236,'v','#c0392b',['2','3'],'tatsächlich');return s}},
+   s+=zl(96,'b','#8a6d00',['0','3'],'eigene Geschwindigkeit')+zl(166,'s','#1f4e9e',['2','0'],'Strömung')+zl(236,'v','#1e8449',['2','3'],'tatsächlich');return s}},
  paregel:{h:300,alt:'Parallelogrammregel: Die Pfeile b gleich minus 1, 3 (schräg gegen die Strömung) und s gleich 2, 0 beginnen beide im Anleger A. Gestrichelte Kopien ergänzen sie zu einem schiefen Parallelogramm. Die Diagonale von A aus ist b plus s gleich v gleich 1, 3.',
   svg:()=>{let s='';const F=vkGitter({x0:-2,x1:3,y0:0,y1:4,u:52,ox:24,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0],b=[-1,3],sv=[2,0],v=[1,3];
    s+=`<polygon points="${[A,sv,v,b].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
@@ -11864,6 +11863,29 @@ const BILDER={
    s+=vkName(X(1.5)-10,Y(2)-4,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2.5),Y(-0.5)+22,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.2),Y(1.1),'F₁',{s:15,c:'#c0392b',b:1})+svgT(X(5.2)+18,Y(1.1),'+',{s:15,a:'middle',c:'#c0392b'})+vkName(X(5.2)+36,Y(1.1),'F₂',{s:15,c:'#c0392b',b:1});
    s+=svgT(24,246,'1 Kästchen = 10 N',{s:13,c:'#555'});return s}},
  /* M4 Rechnen mit Pfeilen (patch142): Subtrahieren als Gegenvektor anhängen und als zweite Diagonale; mehrere Kräfte aneinanderhängen */
+ 'diff-gegen':{neben:true,w:230,h:215,mw:230,alt:'Der Vektor a minus b entsteht, wenn man b umdreht und den Gegenvektor minus b an die Spitze von a hängt.',
+  svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
+   const L=(ox,oy)=>[x=>ox+x*u,y=>oy-y*u];
+   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
+   const zwei=(x,y,t1,op,t2,c)=>nm(x,y,t1,c,{a:'start'})+svgT(x+18,y,op,{s:16,c,a:'start'})+nm(x+32,y,t2,c,{a:'start'});
+   let [X,Y]=L(40,130);
+   
+   s+=vkPf(X,Y,[0,0],b,cg,2,'5 4',0.55)+nm(X(0.5)-8,Y(1.5),'b',cg,{a:'end'});
+   s+=vkPf(X,Y,[0,0],[a[0]-b[0],a[1]-b[1]],cd,3.6)+vkPf(X,Y,[0,0],a,cb,3.4)+vkPf(X,Y,a,[a[0]-b[0],a[1]-b[1]],cg,3.4);
+   s+=nm(X(2),Y(0.5)-12,'a',cb)+svgT(X(3.5)+12,Y(-0.5)+4,'−',{s:16,c:'#8a6d00',a:'start'})+nm(X(3.5)+24,Y(-0.5)+4,'b',cg,{a:'start'})+zwei(X(1)-10,Y(-1)+26,'a','−','b',cd)+vkPkt(X,Y,[0,0],'','#222');
+   return s}},
+ 'diff-diag':{neben:true,w:240,h:190,mw:240,alt:'Parallelogramm ABCD mit a gleich Vektor AB und b gleich Vektor AD. Die grüne Diagonale von A nach C ist a plus b, die rote Diagonale von D nach B ist a minus b.',
+  svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
+   const L=(ox,oy)=>[x=>ox+x*u,y=>oy-y*u];
+   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
+   const zwei=(x,y,t1,op,t2,c)=>nm(x,y,t1,c,{a:'start'})+svgT(x+18,y,op,{s:16,c,a:'start'})+nm(x+32,y,t2,c,{a:'start'});
+   let [X,Y]=L(40,150);const A=[0,0],B=a,D=b,C=[a[0]+b[0],a[1]+b[1]];
+   
+   s+=`<polygon points="${[A,B,C,D].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#f4f6f7"/>`;
+   s+=vkPf(X,Y,D,C,cb,2,'6 4')+vkPf(X,Y,B,C,cg,2,'6 4')+vkPf(X,Y,A,B,cb,3)+vkPf(X,Y,A,D,cg,3)+vkPf(X,Y,A,C,cs,3.4)+vkPf(X,Y,D,B,cd,3.4);
+   s+=vkPkt(X,Y,A,'A','#222','ul')+vkPkt(X,Y,B,'B','#222','ur')+vkPkt(X,Y,C,'C','#222','or')+vkPkt(X,Y,D,'D','#222','ol');
+   s+=nm(X(2),Y(0.5)+24,'a',cb)+nm(X(0.5)-10,Y(1.5),'b',cg,{a:'end'});
+   return s}},
  differenz2:{h:262,alt:'Links: Der Vektor a minus b entsteht, wenn man b umdreht und den Gegenvektor minus b an die Spitze von a hängt. Rechts: Parallelogramm ABCD mit a gleich Vektor AB und b gleich Vektor AD. Die Diagonale von A nach C ist a plus b, die Diagonale von D nach B ist a minus b.',
   svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
    const L=(ox,oy)=>[x=>ox+x*u,y=>oy-y*u];
@@ -11882,7 +11904,7 @@ const BILDER={
    s+=nm(X(2),Y(0.5)+24,'a',cb)+nm(X(0.5)-10,Y(1.5),'b',cg,{a:'end'})+svgT(290,222,'grün:',{s:13,c:cs,b:1})+zwei(334,222,'a','+','b',cs)+svgT(388,222,'von A nach C',{s:13,c:'#333'})+svgT(290,246,'rot:',{s:13,c:cd,b:1})+zwei(334,246,'a','−','b',cd)+svgT(388,246,'von D nach B',{s:13,c:'#333'});
    return s}},
  kraefte3:{h:250,alt:'Links: Drei Kräfte F1, F2 und F3 greifen im Punkt P an. Rechts: Dieselben drei Vektoren aneinandergehängt. Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Vektors.',
-  svg:()=>{let s='';const u=27,c1='#b7950b',c2='#1f4e9e',c3='#8e44ad',cg='#c0392b',f1v=[1,3],f2v=[4,1],f3v=[1,-3];
+  svg:()=>{let s='';const u=27,c1='#b7950b',c2='#1f4e9e',c3='#8e44ad',cg='#1e8449',f1v=[1,3],f2v=[4,1],f3v=[1,-3];
    const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
    let ox=48,oy=142,X=x=>ox+x*u,Y=y=>oy-y*u;
    s+=svgT(20,24,'Drei Kräfte ziehen in P',{s:14});
@@ -11896,7 +11918,7 @@ const BILDER={
    s+=nm(X(0.5)-8,Y(1.8),'F₁',c1,{a:'end'})+nm(X(3),Y(3.5)+24,'F₂',c2)+nm(X(5.5)+10,Y(2.5),'F₃',c3,{a:'start'})+nm(X(3.2),Y(0.55)+24,'F',cg)+svgT(X(3.2)+8,Y(0.55)+30,'ges',{s:11,c:cg,a:'start'});
    return s}},
  /* M4 Parallelogrammregel (patch142, Idee Johannes 26.12.): Tanker von zwei Schleppbooten gezogen, 1 Kästchen = 100 kN */
- tanker:{w:470,h:262,alt:'Draufsicht: Ein Tanker liegt links, sein Bug ist der Punkt P. Zwei Schleppboote ziehen an Seilen: F1 gleich 300, 200 schräg nach oben, F2 gleich 400, minus 100 leicht nach unten. Gestrichelte Kopien ergänzen die Kraftvektoren zu einem Parallelogramm. Die Gesamtkraft F gleich 700, 100 ist die rote Diagonale von P aus. Ein Kästchen entspricht 100 kN.',
+ tanker:{neben:true,w:470,h:262,alt:'Draufsicht: Ein Tanker liegt links, sein Bug ist der Punkt P. Zwei Schleppboote ziehen an Seilen: F1 gleich 300, 200 schräg nach oben, F2 gleich 400, minus 100 leicht nach unten. Gestrichelte Kopien ergänzen die Kraftvektoren zu einem Parallelogramm. Die Gesamtkraft F gleich 700, 100 ist die grüne Diagonale von P aus. Ein Kästchen entspricht 100 kN.',
   svg:()=>{let s='';const u=34,ox=176,oy=150,X=x=>ox+x*u,Y=y=>oy-y*u,P=[0,0],F1=[3,2],F2=[4,-1],F=[7,1];
    for(let x=-5;x<=8;x++)s+=svgL(X(x),Y(-3),X(x),Y(4),'#eef2f4',1);for(let y=-3;y<=4;y++)s+=svgL(X(-5),Y(y),X(8),Y(y),'#eef2f4',1);
    const pts=a=>a.map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ');
@@ -11906,20 +11928,20 @@ const BILDER={
      return svgL(X(0),Y(0),X(p[0]-ux*0.45),Y(p[1]-uy*0.45),'#7f8c8d',1.3,'3 3')+`<polygon points="${pts([q(-0.45,0.22),q(0.2,0.22),q(0.5,0),q(0.2,-0.22),q(-0.45,-0.22)])}" fill="#e67e22" stroke="#a04000" stroke-width="1.2"/>`};
    s+=boot([F1[0]*1.45,F1[1]*1.45],F1)+boot([F2[0]*1.38,F2[1]*1.38],F2);
    s+=`<polygon points="${pts([P,F1,F,F2])}" fill="#fdebd0" opacity=".55"/>`;
-   s+=vkPf(X,Y,F1,F,'#1f4e9e',2.2,'7 5')+vkPf(X,Y,F2,F,'#b7950b',2.2,'7 5')+vkPf(X,Y,P,F,'#c0392b',3.8)+vkPf(X,Y,P,F1,'#b7950b',3.4)+vkPf(X,Y,P,F2,'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','o');
-   s+=vkName(X(1.5)-8,Y(1)-10,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2),Y(-0.5)+24,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.4),Y(0.77)+26,'F',{s:16,c:'#c0392b',b:1});
+   s+=vkPf(X,Y,F1,F,'#1f4e9e',2.2,'7 5')+vkPf(X,Y,F2,F,'#b7950b',2.2,'7 5')+vkPf(X,Y,P,F,'#1e8449',3.8)+vkPf(X,Y,P,F1,'#b7950b',3.4)+vkPf(X,Y,P,F2,'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','o');
+   s+=vkName(X(1.5)-8,Y(1)-10,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2),Y(-0.5)+24,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.4),Y(0.77)+26,'F',{s:16,c:'#1e8449',b:1});
    s+=svgT(X(-5),254,'1 Kästchen = 100 kN',{s:13,c:'#555'});return s}},
- quer:{h:300,alt:'Die Fähre soll genau quer fahren. Vom Anleger A zeigt der rote Vektor v gleich 0, 4 nach oben, der blaue Vektor s gleich 2, 0 nach rechts. Der gelbe Vektor v minus s führt von der Spitze von s zur Spitze von v. Gestrichelt dieselbe Richtung von A aus: Die Fähre steuert schräg gegen die Strömung.',
+ quer:{neben:true,w:308,h:300,alt:'Die Fähre soll genau quer fahren. Vom Anleger A zeigt der grüne Vektor v gleich 0, 4 nach oben, der blaue Vektor s gleich 2, 0 nach rechts. Der gelbe Vektor v minus s führt von der Spitze von s zur Spitze von v. Gestrichelt dieselbe Richtung von A aus: Die Fähre steuert schräg gegen die Strömung.',
   svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:-2,x1:3,y0:0,y1:4,u:50,ox:40,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
-   s+=vkPf(X,Y,A,[-2,4],'#b7950b',2.6,'7 5')+vkPf(X,Y,A,[0,4],'#c0392b',3.6)+vkPf(X,Y,A,[2,0],'#1f4e9e',3.6)+vkPf(X,Y,[2,0],[0,4],'#b7950b',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
-   s+=vkName(X(0)-10,Y(2.4),'v',{s:17,c:'#c0392b',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+12,Y(2),'b',{s:17,c:'#8a6d00',a:'start',b:1});
+   s+=vkPf(X,Y,A,[-2,4],'#b7950b',2.6,'7 5')+vkPf(X,Y,A,[0,4],'#1e8449',3.6)+vkPf(X,Y,A,[2,0],'#1f4e9e',3.6)+vkPf(X,Y,[2,0],[0,4],'#b7950b',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
+   s+=vkName(X(0)-10,Y(2.4),'v',{s:17,c:'#1e8449',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+12,Y(2),'b',{s:17,c:'#8a6d00',a:'start',b:1});
    s+=svgT(318,52,'gewünscht: genau quer',{s:14});
    const zl=(y,n,c,v,t)=>{let o=vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16});const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(396,y+6,t,{s:13,c:'#333'})};
-   s+=zl(100,'v','#c0392b',['0','4'],'gewünscht')+zl(166,'s','#1f4e9e',['2','0'],'Strömung');
-   s+=vkName(324,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(344,222,'=',{s:18,a:'middle'})+vkName(364,222,'v',{s:18,c:'#c0392b',b:1})+svgT(384,222,'−',{s:18,a:'middle'})+vkName(404,222,'s',{s:18,c:'#1f4e9e',b:1});
+   s+=zl(100,'v','#1e8449',['0','4'],'gewünscht')+zl(166,'s','#1f4e9e',['2','0'],'Strömung');
+   s+=vkName(324,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(344,222,'=',{s:18,a:'middle'})+vkName(364,222,'v',{s:18,c:'#1e8449',b:1})+svgT(384,222,'−',{s:18,a:'middle'})+vkName(404,222,'s',{s:18,c:'#1f4e9e',b:1});
    s+=svgT(318,252,'Die Fähre steuert schräg',{s:13,c:'#555'})+svgT(318,270,'gegen die Strömung.',{s:13,c:'#555'});return s}},
  /* M4 Punkte und Pfeile (patch121): Orientierungslauf im Park, 1 Kästchen = 100 m */
- olauf:{h:300,alt:'Plan vom Park mit Koordinatengitter. Eingang O im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). Ein blauer Vektor führt von A nach B, gestrichelt 4 Kästchen nach rechts und 2 nach oben. Daneben der Vektor 4, 2.',
+ olauf:{neben:true,w:352,h:300,alt:'Plan vom Park mit Koordinatengitter. Eingang O im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). Ein blauer Vektor führt von A nach B, gestrichelt 4 Kästchen nach rechts und 2 nach oben. Daneben der Vektor 4, 2.',
   svg:()=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:6,u:38,ox:40,oy:270}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4];
    s+=svgL(X(1),Y(2),X(5),Y(2),'#d35400',2,'6 4')+svgL(X(5),Y(2),X(5),Y(4),'#d35400',2,'6 4');
    s+=abT(X(3),Y(2)+18,'4 nach rechts',{s:13,c:'#a04000'})+abT(X(5)+8,Y(3)+5,'2 nach oben',{s:13,a:'start',c:'#a04000'});
@@ -11928,7 +11950,7 @@ const BILDER={
    s+=svgT(400,140,'Weg von A nach B:',{s:14});const v=vkSpalte(440,182,['4','2'],'#1f4e9e',17);s+=v.s;
    s+=svgT(400,240,'4 nach rechts,',{s:13,c:'#555'})+svgT(400,258,'2 nach oben',{s:13,c:'#555'});return s}},
  /* M4 Punkte und Pfeile (patch142): Fliesenmuster aus Sechsecken mit den Seitenvektoren u, v, w; Überblick für das Wichtigste */
- parkett:{w:470,h:352,alt:'Fliesenmuster aus drei gleichen Sechsecken im Koordinatensystem. Erstes Sechseck A (1 | 2), B (3 | 1), C (5 | 2), D, E, F (1 | 4). Rechts daneben ein Sechseck mit den Ecken C, G, H, I, K, D, darüber eines mit E, D, K, L, M, N. Gleiche Seiten in gleicher Richtung sind gleich gefärbt: u von A nach B, v von B nach C, w von A nach F.',
+ parkett:{neben:true,w:470,h:352,alt:'Fliesenmuster aus drei gleichen Sechsecken im Koordinatensystem. Erstes Sechseck A (1 | 2), B (3 | 1), C (5 | 2), D, E, F (1 | 4). Rechts daneben ein Sechseck mit den Ecken C, G, H, I, K, D, darüber eines mit E, D, K, L, M, N. Gleiche Seiten in gleicher Richtung sind gleich gefärbt: u von A nach B, v von B nach C, w von A nach F.',
   svg:()=>{const F=vkGitter({x0:0,x1:10,y0:0,y1:9,u:34,ox:40,oy:326}),X=F.X,Y=F.Y;let s=F.s;
    const u=[2,-1],v=[2,1],w=[0,2],ad=(p,q)=>[p[0]+q[0],p[1]+q[1]];
    const hex=P0=>{const p1=P0,p2=ad(p1,u),p3=ad(p2,v),p4=ad(p3,w),p5=ad(p4,[-2,1]),p6=ad(p5,[-2,-1]);return[p1,p2,p3,p4,p5,p6]};
@@ -11944,9 +11966,9 @@ const BILDER={
    s+=vkPf(X,Y,[0,0],[4,2],'#1f4e9e',3)+vkPkt(X,Y,[0,0],'A','#222','ul')+vkPkt(X,Y,[4,2],'B','#222','o');
    s+=vkName(30,178,'AB',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(62,178,'= B − A',{s:16,a:'start'});
    [X,Y]=L(175,140,26);s+=svgT(175,22,'Aneinanderhängen',{s:15,b:1});
-   s+=vkPf(X,Y,[0,0],[1,3.4],'#c0392b',3)+vkPf(X,Y,[0,0],[3,1],'#1f4e9e',3)+vkPf(X,Y,[3,1],[1,3.4],'#b7950b',3);
+   s+=vkPf(X,Y,[0,0],[1,3.4],'#1e8449',3)+vkPf(X,Y,[0,0],[3,1],'#1f4e9e',3)+vkPf(X,Y,[3,1],[1,3.4],'#b7950b',3);
    s+=vkName(X(1.6),Y(0.5)+20,'a',{s:16,c:'#1f4e9e',b:1})+vkName(X(2.3)+12,Y(2.4),'b',{s:16,c:'#8a6d00',b:1,a:'start'});
-   s+=vkName(180,178,'a',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(197,178,'+',{s:16,c:'#c0392b',a:'start'})+vkName(214,178,'b',{s:16,c:'#c0392b',b:1,a:'start'});
+   s+=vkName(180,178,'a',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(197,178,'+',{s:16,c:'#1e8449',a:'start'})+vkName(214,178,'b',{s:16,c:'#1e8449',b:1,a:'start'});
    [X,Y]=L(330,140,26);s+=svgT(330,22,'Parallelogramm',{s:15,b:1});const A=[0,0],B=[3.5,0.5],C=[4.5,3.4],D=[1,2.9];
    s+=`<polygon points="${[A,B,C,D].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
    s+=vkPf(X,Y,B,C,'#b7950b',3)+vkPf(X,Y,A,D,'#b7950b',3,'6 4')+svgL(X(A[0]),Y(A[1]),X(B[0]),Y(B[1]),'#999',1.4)+svgL(X(D[0]),Y(D[1]),X(C[0]),Y(C[1]),'#999',1.4);
@@ -11963,10 +11985,10 @@ const BILDER={
    s+=vkName(20,180,'a',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(36,180,'+',{s:16,c:'#1e8449',a:'start'})+vkName(51,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(67,180,'grün',{s:15,c:'#1e8449',a:'start'});
    s+=vkName(20,204,'a',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(36,204,'−',{s:16,c:'#c0392b',a:'start'})+vkName(51,204,'b',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(67,204,'rot',{s:15,c:'#c0392b',a:'start'});
    [X,Y]=L(180,140,26);s+=svgT(180,22,'Vielfache',{s:15,b:1});
-   s+=vkPf(X,Y,[0,2.6],[2,3.6],'#1f4e9e',3)+vkPf(X,Y,[0,1.1],[4,3.1],'#1f4e9e',3)+vkPf(X,Y,[4.6,1.2],[2.6,0.2],'#c0392b',3);
+   s+=vkPf(X,Y,[0,2.6],[2,3.6],'#1f4e9e',3)+vkPf(X,Y,[0,1.1],[4,3.1],'#1f4e9e',3)+vkPf(X,Y,[4.6,1.2],[2.6,0.2],'#7d3c98',3);
    s+=vkName(X(0.8),Y(3.0)-10,'a',{s:16,c:'#1f4e9e',b:1});
    s+=svgT(X(2.6)-8,Y(2.4)+27,'2 ·',{s:16,c:'#1f4e9e',a:'end'})+vkName(X(2.6)-4,Y(2.4)+27,'a',{s:16,c:'#1f4e9e',b:1,a:'start'});
-   s+=svgT(X(3.9)+6,Y(0.7)+22,'−',{s:16,c:'#c0392b',a:'start'})+vkName(X(3.9)+16,Y(0.7)+22,'a',{s:16,c:'#c0392b',b:1,a:'start'});
+   s+=svgT(X(3.9)+6,Y(0.7)+22,'−',{s:16,c:'#7d3c98',a:'start'})+vkName(X(3.9)+16,Y(0.7)+22,'a',{s:16,c:'#7d3c98',b:1,a:'start'});
    s+=svgT(180,180,'parallel,',{s:15,a:'start'})+svgT(180,204,'|r|-mal so lang',{s:15,a:'start'});
    [X,Y]=L(345,140,26);s+=svgT(345,22,'Mittelpunkt',{s:15,b:1});
    const P=[0,0.4],Q=[4.4,3.2],M=[2.2,1.8];
@@ -11994,20 +12016,20 @@ const BILDER={
    s+=vkName(X(3)+4,Y(1)+20,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+vkName(X(0.6)-8,Y(2.2),'b',{s:16,c:'#1e8449',b:1,a:'end'});
    s+=vkName(345,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(362,180,'·',{s:16,a:'start'})+vkName(373,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(389,180,'= 0',{s:16,a:'start'});return s}},
  /* M4 Vektoren (patch162, Wünsche Johannes 27.12.): Gegenvektor, Lösungsskizzen, a − 2b + c, Weg im Parkettmuster */
- 'mb-verschieben':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: derselbe blaue Vektor a an drei Stellen, alle gleich lang, parallel und gleich gerichtet.',svg:()=>vkMB('mb-verschieben')},
- 'mb-punktplus':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Punkte A und B, der blaue Vektor AB führt von A nach B.',svg:()=>vkMB('mb-punktplus')},
- 'mb-addieren':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daran angehängt Vektor BC in gelb, die grüne Summe AC führt von A direkt nach C.',svg:()=>vkMB('mb-addieren')},
- 'mb-parallelogramm':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Parallelogramm ABCD gegen den Uhrzeigersinn. Die gegenüberliegenden Seiten AB und DC sind derselbe blaue Vektor, AD und BC derselbe gelbe Vektor. D ist rot.',svg:()=>vkMB('mb-parallelogramm')},
- 'mb-pgregel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt, gestrichelt zum Parallelogramm ergänzt. Die grüne Diagonale aus diesem Punkt ist a plus b.',svg:()=>vkMB('mb-pgregel')},
- 'mb-mehrere':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a, b und c aneinandergehängt, die grüne Summe a plus b plus c führt vom Schaft von a zur Spitze von c.',svg:()=>vkMB('mb-mehrere')},
- 'mb-vielfach':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: der blaue Vektor a, darunter 2 mal a, parallel und doppelt so lang, und in violett minus a, gleich lang, aber in die Gegenrichtung.',svg:()=>vkMB('mb-vielfach')},
- 'mb-subtrahieren':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt. Der rote Vektor a minus b führt von der Spitze von b zur Spitze von a, die zweite Diagonale des gestrichelten Parallelogramms.',svg:()=>vkMB('mb-subtrahieren')},
- 'mb-mitte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB von A nach B, der Mittelpunkt M in rot genau in der Mitte.',svg:()=>vkMB('mb-mitte')},
- 'mb-teilung':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daneben in grün t mal AB von A bis zum Punkt X auf der Strecke.',svg:()=>vkMB('mb-teilung')},
- 'mb-laenge':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a als Hypotenuse eines rechtwinkeligen Dreiecks mit den Katheten a1 waagrecht und a2 senkrecht.',svg:()=>vkMB('mb-laenge')},
- 'mb-parallel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a in blau und darunter der parallele, längere Vektor b gleich r mal a in gelb.',svg:()=>vkMB('mb-parallel')},
- 'mb-normal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt und bilden einen rechten Winkel.',svg:()=>vkMB('mb-normal')},
- 'mb-kipp':{w:300,h:210,mw:300,alt:'Allgemeine Skizze: Vektor a mit den Koordinaten a1 und a2 in blau. Nach links gekippt der gelbe Vektor mit minus a2 und a1, nach rechts gekippt der rote Vektor mit a2 und minus a1. Beide stehen normal auf a.',svg:()=>vkMB('mb-kipp')},
+ 'mb-verschieben':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: derselbe blaue Vektor a an drei Stellen, alle gleich lang, parallel und gleich gerichtet.',svg:()=>vkMB('mb-verschieben')},
+ 'mb-punktplus':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Punkte A und B, der blaue Vektor AB führt von A nach B.',svg:()=>vkMB('mb-punktplus')},
+ 'mb-addieren':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daran angehängt Vektor BC in gelb, die grüne Summe AC führt von A direkt nach C.',svg:()=>vkMB('mb-addieren')},
+ 'mb-parallelogramm':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Parallelogramm ABCD gegen den Uhrzeigersinn. Die gegenüberliegenden Seiten AB und DC sind derselbe blaue Vektor, AD und BC derselbe gelbe Vektor. D ist rot.',svg:()=>vkMB('mb-parallelogramm')},
+ 'mb-pgregel':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt, gestrichelt zum Parallelogramm ergänzt. Die grüne Diagonale aus diesem Punkt ist a plus b.',svg:()=>vkMB('mb-pgregel')},
+ 'mb-mehrere':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: a, b und c aneinandergehängt, die grüne Summe a plus b plus c führt vom Schaft von a zur Spitze von c.',svg:()=>vkMB('mb-mehrere')},
+ 'mb-vielfach':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: der blaue Vektor a, darunter 2 mal a, parallel und doppelt so lang, und in violett minus a, gleich lang, aber in die Gegenrichtung.',svg:()=>vkMB('mb-vielfach')},
+ 'mb-subtrahieren':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt. Der rote Vektor a minus b führt von der Spitze von b zur Spitze von a, die zweite Diagonale des gestrichelten Parallelogramms.',svg:()=>vkMB('mb-subtrahieren')},
+ 'mb-mitte':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB von A nach B, der Mittelpunkt M in rot genau in der Mitte.',svg:()=>vkMB('mb-mitte')},
+ 'mb-teilung':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daneben in grün t mal AB von A bis zum Punkt X auf der Strecke.',svg:()=>vkMB('mb-teilung')},
+ 'mb-laenge':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a als Hypotenuse eines rechtwinkeligen Dreiecks mit den Katheten a1 waagrecht und a2 senkrecht.',svg:()=>vkMB('mb-laenge')},
+ 'mb-parallel':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a in blau und darunter der parallele, längere Vektor b gleich r mal a in gelb.',svg:()=>vkMB('mb-parallel')},
+ 'mb-normal':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt und bilden einen rechten Winkel.',svg:()=>vkMB('mb-normal')},
+ 'mb-kipp':{neben:true,w:300,h:210,mw:300,alt:'Allgemeine Skizze: Vektor a mit den Koordinaten a1 und a2 in blau. Nach links gekippt der gelbe Vektor mit minus a2 und a1, nach rechts gekippt der violette Vektor mit a2 und minus a1. Beide stehen normal auf a.',svg:()=>vkMB('mb-kipp')},
  'wk-param':{w:260,h:115,mw:260,alt:'Gerade g mit dem Punkt P und dem blauen Richtungsvektor r, der in P beginnt.',svg:()=>wkSk('wk-param')},
  'wk-strecke':{w:260,h:115,mw:260,alt:'Gerade durch A und B, gestrichelt. Nur die Strecke von A (t = 0) bis B (t = 1) ist dick orange gezeichnet.',svg:()=>wkSk('wk-strecke')},
  'wk-eindeutig':{w:260,h:115,mw:260,alt:'Dieselbe Gerade zweimal beschrieben: mit dem Punkt P und dem Richtungsvektor r (blau) oder mit dem Punkt Q und dem Vektor 2 · r (grün).',svg:()=>wkSk('wk-eindeutig')},
@@ -12037,13 +12059,13 @@ const BILDER={
  'mb-tr-raum':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
  'rp-kraefte-lsg':{w:360,h:300,mw:360,alt:'Lösungsskizze im Gitter, 1 Kästchen 10 Newton: An der Kiste im Ursprung beginnt F1 (blau) bis (3 | 1), daran hängt F2 (gelb) bis (2 | 5), daran F3 (grün) bis (4 | 3). Die rote Gesamtkraft F führt von der Kiste direkt nach (4 | 3), das ist (40; 30). Gestrichelt violett F4 in die Gegenrichtung bis (−4 | −3).',svg:()=>vkLsg173('rp-kraefte-lsg')},
  'rp-boot-lsg':{w:290,h:300,mw:290,alt:'Lösungsskizze im Gitter, 1 Kästchen 100 m: Von der Boje B (2 | 1) führt u (blau) nach (7 | 4), daran hängt v (gelb) bis zum Ziel Z (5 | 8). Der rote Vektor BZ führt direkt von B nach Z, das ist (3; 7).',svg:()=>vkLsg173('rp-boot-lsg')},
- 'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
+ 'vek-allg':{neben:true,w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
  gegenvektor:{w:370,h:262,mw:370,alt:'Die Punkte B (5 | 4) und C (4 | 7). Der gelbe Vektor BC führt von B nach C, der violette Vektor CB von C nach B. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen. BC gleich C minus B gleich (−1; 3), CB gleich B minus C gleich (1; −3), also CB gleich minus BC.',svg:()=>vkBild162('gegenvektor')},
  'pp-para-lsg':{w:390,h:262,mw:390,alt:'Lösungsskizze: Parallelogramm ABCD mit A (−1 | 1), C (6 | 3) und D (1 | 4). Der blaue Vektor DC wird an A angehängt (gestrichelt) und endet im gesuchten Eckpunkt B (4 | 0).',svg:()=>vkBild162('pp-para-lsg')},
  'rp-diag-lsg':{w:400,h:246,mw:400,alt:'Lösungsskizze: Parallelogramm ABCD aus a gleich Vektor AB und b gleich Vektor AD, beide beginnen in A. Die grüne Diagonale von A nach C ist a plus b. Die rote Diagonale von D nach B, also von der Spitze von b zur Spitze von a, ist a minus b.',svg:()=>vkBild162('rp-diag-lsg')},
  'rp-kombi':{w:380,h:290,mw:380,alt:'Gitter von 0 bis 8 und 0 bis 6 mit drei Vektoren: a von (1 | 3) nach (4 | 5), b von (5 | 5) nach (7 | 4), c von (7 | 3) nach (6 | 1).',svg:()=>vkBild162('rp-kombi')},
  'rp-kombi-lsg':{w:380,h:290,mw:380,alt:'Lösungsskizze: Ab S (4 | 1) hängen aneinander: a bis (7 | 3), minus b bis (5 | 4), noch einmal minus b bis (3 | 5) und c bis (2 | 3). Der rote Ergebnisvektor führt von S (4 | 1) nach (2 | 3), das ist (−2; 2).',svg:()=>vkBild162('rp-kombi-lsg')},
- 'parkett-weg':{w:470,h:352,alt:'Parkettmuster aus drei gleichen Sechsecken mit den Ecken A bis N. Von A nach H führt ein Weg entlang der Seiten über B, C und G: u, v, u, v. Der rote gestrichelte Vektor AH führt geradlinig von A nach H.',svg:()=>vkBild162('parkett-weg')},
+ 'parkett-weg':{neben:true,w:470,h:352,alt:'Parkettmuster aus drei gleichen Sechsecken mit den Ecken A bis N. Von A nach H führt ein Weg entlang der Seiten über B, C und G: u, v, u, v. Der rote gestrichelte Vektor AH führt geradlinig von A nach H.',svg:()=>vkBild162('parkett-weg')},
  'pz-sd1':{w:412,h:366,mw:412,alt:'Gitter von 0 bis 9 und 0 bis 8. Vektor a von (1 | 1) nach (6 | 3), Vektor b von (7 | 4) nach (5 | 7).',svg:()=>pfzSVG(PFZ_SD1,null)},
  'pz-sd1-lsg':{w:412,h:366,mw:412,alt:'Lösung: b hängt an der Spitze von a, von (6 | 3) nach (4 | 6). Grüner Vektor a + b von (1 | 1) nach (4 | 6). Gestrichelt −b von (6 | 3) nach (8 | 0), roter Vektor a − b von (1 | 1) nach (8 | 0).',svg:()=>pfzSVG(PFZ_SD1,null,{lsg:1})},
  'gp-param':{w:430,h:292,mw:430,alt:'Gitter. Gerade g durch P = (1 | 2) mit Richtungsvektor r = (2; 1). Auf g sind die Punkte A = (5 | 4), B = (−1 | 1), C = (2 | 2,5) und D = (7 | 5) markiert.',
@@ -12098,7 +12120,7 @@ const BILDER={
    const y=150;let x=290;s+=svgT(x,y+6,'D = (1 | 2) +',{s:16});x+=124;const b=vkSpalte(x,y,['−1','3'],'#b7950b',17);s+=b.s;x+=b.w/2+6;s+=svgT(x,y+6,'= (0 | 5)',{s:16});
    s+=svgT(290,226,'blau: A nach B und D nach C',{s:13,c:'#1f4e9e',b:1})+svgT(290,246,'gelb: B nach C und A nach D',{s:13,c:'#8a6d00',b:1});return s}},
  /* M4 Vektoren als Zahlentupel (patch120) */
- kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt in einer Zeile 40 mal 2 plus 15 mal 1 plus 12 mal 3, das ist 80 plus 15 plus 36 gleich 131, eine Zahl.',
+ kassabon:{neben:true,h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt in einer Zeile 40 mal 2 plus 15 mal 1 plus 12 mal 3, das ist 80 plus 15 plus 36 gleich 131, eine Zahl.',
   svg:()=>{let s='';const kl=(x,y1,y2,r)=>`<path d="M${f1(x+(r?-7:7))},${f1(y1)} Q${f1(x+(r?5:-5))},${f1((y1+y2)/2)} ${f1(x+(r?-7:7))},${f1(y2)}" fill="none" stroke="#222" stroke-width="1.8"/>`;
    /* Bon */
    const bx=14,by=16,bw=246,bh=226;let zz=`M${bx},${by} H${bx+bw} V${by+bh}`;for(let i=0;i<12;i++){const x0=bx+bw-i*bw/12;zz+=` L${f1(x0-bw/24)},${by+bh-7} L${f1(x0-bw/12)},${by+bh}`}zz+=' Z';
@@ -13802,14 +13824,14 @@ const SK_FOTO = {
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
-  normal: { k: 'b = (−1; 2)', t: 'Der rote Vektor [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
-  pfeilkette: { k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
-  parallelogramm: { k: ['▶ Vektor BC kopieren', '▶ Zeig es mir', '▶ Vektor AB kopieren', '▶ Zeig es mir'], t: 'Parallelogramm ABCD: Die Kopie von [[→BC]] beginnt in A und endet in D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]. Probe: Die Kopie von [[→AB]] führt von D nach C.' },
-  kombi: { k: ['▶ Mit a beginnen', '▶ −b anhängen', '▶ Noch einmal −b', '▶ c anhängen', '▶ Ergebnis zeigen'], t: '[[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch: [[→a]], zweimal −[[→b]] und [[→c]] aneinandergehängt. Das Ergebnis führt vom Startpunkt S zur Spitze des letzten Vektors: [[vek 4 − 2 − 2; 1 + 4 − 1]] = [[vek 0; 4]].' },
-  vielfach: { t: 'Der graue Vektor ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
-  teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
-  spitzeschaft: { k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Vektor [[→BC]] = [[vek −1; 3]] führt von B = (5 | 4) nach C = (4 | 7): 1 Kästchen nach links und 3 nach oben. Etwas versetzt daneben der Gegenvektor [[→CB]] = [[vek 1; −3]]: gleich lang, parallel, Gegenrichtung.' },
-  pfeil: { t: 'Der Vektor [[vek 4; 2]] an drei Stellen: Verschoben bleibt er derselbe Vektor. Jede Kopie geht 4 Kästchen nach rechts und 2 nach oben, alle sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
+  normal: { k: 'b = (−1; 2)', t: 'Der gelbe Vektor [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
+  pfeilkette: { neben: true, k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
+  parallelogramm: { neben: true, k: ['▶ Vektor BC kopieren', '▶ Zeig es mir', '▶ Vektor AB kopieren', '▶ Zeig es mir'], t: 'Parallelogramm ABCD: Die Kopie von [[→BC]] beginnt in A und endet in D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]. Probe: Die Kopie von [[→AB]] führt von D nach C.' },
+  kombi: { neben: true, k: ['▶ Mit a beginnen', '▶ −b anhängen', '▶ Noch einmal −b', '▶ c anhängen', '▶ Ergebnis zeigen'], t: '[[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch: [[→a]], zweimal −[[→b]] und [[→c]] aneinandergehängt. Das Ergebnis führt vom Startpunkt S zur Spitze des letzten Vektors: [[vek 4 − 2 − 2; 1 + 4 − 1]] = [[vek 0; 4]].' },
+  vielfach: { nurHinweis: true, neben: true, /* die Merkbox zeigt schon dasselbe Bild */ t: 'Der graue Vektor ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
+  teilung: { neben: true, t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
+  spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Vektor [[→BC]] = [[vek −1; 3]] führt von B = (5 | 4) nach C = (4 | 7): 1 Kästchen nach links und 3 nach oben. Etwas versetzt daneben der Gegenvektor [[→CB]] = [[vek 1; −3]]: gleich lang, parallel, Gegenrichtung.' },
+  pfeil: { neben: true, t: 'Der Vektor [[vek 4; 2]] an drei Stellen: Verschoben bleibt er derselbe Vektor. Jede Kopie geht 4 Kästchen nach rechts und 2 nach oben, alle sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
@@ -13998,7 +14020,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Halbwertszeit mit der Basis e$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg)|tupel|pfeile|rechnen|normal|param|lage|nvform|formen|lgs)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Halbwertszeit mit der Basis e$|Das Skalarprodukt$|Spitze minus Schaft$|Parallelogramm ergänzen$|Subtrahieren$|Drei Kräfte$|Teilungspunkte$|Mehrere Rechenarten kombinieren$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -14041,7 +14063,7 @@ const skBildText = n => SK_FOTO[n]?.t ?? skOhneBed(ANIM[n].unter);
 /* Animationen im Blatt durch ihr Standbild ersetzen; Pfeil und Nummer sagen, wo die Animation in Lumo ist */
 async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
-    const n = el.dataset.anim, h = await skFoto(n); if (!el.isConnected) return;
+    const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); /* neben: Bild rechts, der folgende Text links */
     f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
