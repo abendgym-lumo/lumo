@@ -13,7 +13,7 @@ const SK_KURZ = {
     ['In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange', '**Wie lange']
   ],
   'v-m4-ex-grundlagen': [
-    ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
+    ['In der Animation kannst du c und a mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du a veränderst?', '**Was passiert mit dem Graphen, wenn man a verändert?']
   ],
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst?', '**Was passiert mit dem Graphen, wenn man k verändert?']
@@ -196,13 +196,13 @@ const SK_FOTO = {
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, neben: true, t: 'f(x) = xᶻ, hier z = 3. In Lumo kannst du z verändern.' },
   potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
-  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
+  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
-  expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
+  expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
   lftarif: { k: ['▶ Losfahren'], neben: true, t: 'Tarif A (rot gestrichelt) und Tarif B (blau) für 0 bis 200 km.' },

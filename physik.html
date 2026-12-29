@@ -8554,8 +8554,8 @@ function exBild(art){let s='';
     s+=svgL(xm,top,xm,top+hh+rh*R.length,'#666',1);
     s+=svgT((xa+xm)/2,top+22,'t',{s:15,a:'middle',b:1})+svgT((xm+xb)/2,top+22,'K(t) in €',{s:14,a:'middle',b:1});
     R.forEach((r,i)=>{s+=svgT((xa+xm)/2,yc(i)+5,r[0],{s:15,a:'middle',b:i===1?1:0})+svgT((xm+xb)/2,yc(i)+5,r[1],{s:15,a:'middle',b:i===1?1:0})});
-    for(let i=1;i<4;i++)s+=exBogen(xa-2,yc(i)+4,yc(i+1)-4,-22,LF_B,'+1')+exBogen(xb+2,yc(i)+4,yc(i+1)-4,22,LF_B,'· 1,05');
-    s+=exBogen(xa-2,yc(1)-4,yc(0)+4,-22,LF_R,'−1')+exBogen(xb+2,yc(1)-4,yc(0)+4,22,LF_R,': 1,05');
+    for(let i=1;i<4;i++)s+=exBogen(xa-2,yc(i)+4,yc(i+1)-4,-22,LF_R,'+1')+exBogen(xb+2,yc(i)+4,yc(i+1)-4,22,LF_R,'· 1,05');
+    s+=exBogen(xa-2,yc(1)-4,yc(0)+4,-22,'#8e24aa','−1')+exBogen(xb+2,yc(1)-4,yc(0)+4,22,'#8e24aa',': 1,05');
     s+=exBogen(xa-2,yc(4)+4,yc(6)-4,-30,LF_G,'+7')+exBogen(xb+2,yc(4)+4,yc(6)-4,30,LF_G,'· 1,05⁷');
     return s}
   if(art==='graphen'){const F=lfAx({x0:-3,x1:4,y0:0,y1:9,ux:40,uy:28,ox:32,oy:270,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
@@ -8585,6 +8585,36 @@ function exBild(art){let s='';
   if(art==='t-graph2'){const F=lfAx({x0:-2,x1:4,y0:0,y1:9,ux:46,uy:26,ox:30,oy:256,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=exKurve(X,Y,x=>0.5*Math.pow(2,x),-2,4,0,9,LF_B)+abT(X(2.4)-8,Y(0.5*Math.pow(2,2.4))-6,'f',{s:15,c:LF_B,a:'end'});return s}
   return s}
+/* p250 anfang */
+/* Bogen über dem Graphen von Punkt p nach q, Text darüber: oben + Schritt, darunter der Faktor */
+function exHupf(X,Y,p,q,h,c,t1,t2,o){o=o||{};const a=[X(p[0]),Y(p[1])-6],b=[X(q[0]),Y(q[1])-7],yt=Math.min(a[1],b[1])-h,mx=(a[0]+b[0])/2;
+  let r=`<path d="M${f1(a[0])} ${f1(a[1])} C${f1(a[0])} ${f1(yt)} ${f1(b[0])} ${f1(yt)} ${f1(b[0])} ${f1(b[1]-6)}" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M${f1(b[0])} ${f1(b[1])} l-4.5 -9 h9 z" fill="${c}"/>`;
+  const ym=(a[1]+b[1]-6)/8+yt*0.75;return r+abT(mx+(o.dx||0),ym-24,t1,{s:14,c})+abT(mx+(o.dx||0),ym-8,t2,{s:14,c})}
+function exBild2(art){let s='';
+  if(art==='tab-lena')return lfPfeilTab(['t in Jahren','K(t) in €',86],[['0','10\u00a0000',56],['1','10\u00a0500',56],['2','11\u00a0025',56],['…','…',22],['6','13\u00a0400,96',76]],[[0,1,'+ 1','· 1,05',LF_R],[2,4,'+ 4','· 1,05⁴',LF_G]]);
+  if(art==='tab-allg')return lfPfeilTab(['x','f(x)',40],[['0','c',30],['1','c · a',44],['…','…',26],['x','f(x)',44],['x + 1','f(x + 1)',66],['x + h','f(x + h)',68]],[[0,1,'+ 1','· a',LF_R],[3,4,'+ 1','· a',LF_R,20],[3,5,'+ h','· aʰ',LF_G,78]]);
+  if(art==='tab-opa')return lfPfeilTab(['t in Jahren','K(t) in €',86],[['0','c = ?',46],['1','…',24],['2','5\u00a0202',56],['3','…',24],['4','5\u00a0412,16',74]],[[2,4,'+ 2','· a²',LF_G]]);
+  if(art==='k-lena'){const F=lfAx({x0:0,x1:8,y0:0,y1:18000,ux:36,uy:0.0104,ox:56,oy:212,gx:1,gy:2000,lx:1,ly:4000,xn:'t in Jahren',yn:'K(t) in €'}),X=F.X,Y=F.Y;s=F.s;const f=t=>10000*Math.pow(1.05,t);
+    [[0,LF_R],[1,LF_R],[2,LF_G],[6,LF_G]].forEach(([t,c])=>s+=svgL(X(t),Y(0),X(t),Y(f(t)),c,3));
+    s+=exKurve(X,Y,f,0,8,0,18000,LF_B)+abT(X(7.6),Y(f(7.6))-12,'K',{s:15,c:LF_B});
+    s+=exHupf(X,Y,[0,f(0)],[1,f(1)],26,LF_R,'+ 1','· 1,05',{dx:9})+exHupf(X,Y,[2,f(2)],[6,f(6)],30,LF_G,'+ 4','· 1,05⁴');
+    [0,1,2,6].forEach(t=>s+=lfP(X,Y,[t,f(t)]));
+    return s}
+  if(art==='allg'){const W=330,ox=44,oy=236,X=x=>ox+x*30,Y=y=>oy-y*30,c=1.5,a=1.17,f=x=>c*Math.pow(a,x),x1=4,x2=7.4;
+    s+=svgL(ox-20,oy,W-10,oy,'#222',1.4)+`<path d="M${W-5},${oy} l-8,-4 v8 z" fill="#222"/>`+svgL(ox,oy+16,ox,14,'#222',1.4)+`<path d="M${ox},9 l-4,8 h8 z" fill="#222"/>`;
+    s+=svgT(W-8,oy+34,'x',{s:14,a:'end'})+svgT(ox+8,18,'f(x)',{s:14});
+    [[0,LF_R],[1,LF_R],[x1,LF_G],[x2,LF_G]].forEach(([x,k])=>s+=svgL(X(x),Y(0),X(x),Y(f(x)),k,3));
+    s+=exKurve(X,Y,f,-0.6,8.9,0,7,LF_B)+abT(X(8.5)+4,Y(f(8.5))-14,'f',{s:15,c:LF_B});
+    s+=exHupf(X,Y,[0,c],[1,f(1)],26,LF_R,'+ 1','· a',{dx:5})+exHupf(X,Y,[x1,f(x1)],[x2,f(x2)],26,LF_G,'+ h','· aʰ');
+    [0,1,x1,x2].forEach(x=>s+=lfP(X,Y,[x,f(x)]));
+    s+=abT(ox-8,Y(c)+5,'c',{s:15,a:'end'})+svgT(X(1),oy+17,'1',{s:14,a:'middle'})+svgT(X(x1),oy+17,'x',{s:14,a:'middle'})+svgT(X(x2),oy+17,'x + h',{s:14,a:'middle'});
+    return s}
+  if(art==='zwei-b'){const F=lfAx({x0:-3,x1:4,y0:0,y1:8,ux:36,uy:28,ox:22,oy:252,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;const f=x=>3*Math.pow(0.5,x);
+    s+=exKurve(X,Y,f,-3,4,0,8,LF_B)+lfP(X,Y,[-1,6])+lfP(X,Y,[2,0.75])+lfP(X,Y,[0,3],LF_B,3.8);
+    s+=abT(X(-1)-8,Y(6)+5,'P = (−1 | 6)',{s:14,a:'end'})+abT(X(2)+2,Y(0.75)-14,'Q = (2 | 0,75)',{s:14,a:'start'})+abT(X(0)+9,Y(3)-4,'c = 3',{s:14,c:LF_B,a:'start'});
+    return s}
+  return s}
+/* p250 ende */
 /* ---------- Animation: Sparbuch Jahr für Jahr ---------- */
 ANIM.expkapital={unter:'10 000 € werden mit 5 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Jedes Jahr kommt ein Punkt dazu. Grau gestrichelt: so viel wäre es, wenn es jedes Jahr nur 500 € Zinsen gäbe (ohne Zinseszins).',init(box){
   box.classList.add('par');
@@ -8632,7 +8662,7 @@ ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern
     pf.textContent='f(x) = '+term;
     ps.textContent=eins?'a = 1: Pro Schritt wird mit 1 multipliziert, f(x) = '+abZ(c)+' bleibt immer gleich.':a>1?`a = ${abZ(a)} > 1: Wachstum. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Plus von ${abZ(p)}\u00a0%.`:`a = ${abZ(a)} < 1: Abnahme. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Minus von ${abZ(-p)}\u00a0%.`;
     pd.className='par-d '+(eins?'lin':a>1?'ok':'kein');
-    pd.innerHTML=richInline(`c = ${abZ(c)}: Der Graph schneidet die senkrechte Achse im Punkt (0\u00a0|\u00a0${abZ(c)}). Die x-Achse erreicht er nie.`)}
+    pd.innerHTML=richInline(`c = ${abZ(c)}: Der Graph schneidet die senkrechte Achse bei ${abZ(c)}. Die x-Achse erreicht er nie.`)}
   mal()}};
 
 /* ---------- patch146: M4 Exponentialfunktionen, Lernpfad 2 „Halbwertszeit, Verdopplungszeit und Faktor bestimmen“ (Johannes 26.12., 16:37) ----------
@@ -11359,10 +11389,16 @@ const BILDER={
  'lf2-lsg-tanks':{w:350,h:300,alt:'Lösungsskizze: Becken 1 (rot, fällt von 800 L, leer nach 32 min) und Becken 2 (blau gestrichelt, steigt von 200 L) schneiden einander in S = (15 | 425).',svg:()=>lf2Bild('lsg-tanks')},
  'lf2-lsg-rad':{w:350,h:300,alt:'Lösungsskizze: Tarif S (rot gestrichelt, 4 · x, durch den Ursprung) und Tarif T (blau, 2,5 · x + 9) schneiden einander in S = (6 | 24). Rechts davon ist Tarif T billiger.',svg:()=>lf2Bild('lsg-rad')},
  'lf2-lsg-kerzen':{w:350,h:300,alt:'Lösungsskizze: Kerze 1 (rot, 24 − 1,5 · t, abgebrannt nach 16 h) und Kerze 2 (blau gestrichelt, 18 − 0,9 · t, abgebrannt nach 20 h) schneiden einander in S = (10 | 9).',svg:()=>lf2Bild('lsg-kerzen')},
- 'ex-tabelle':{w:330,h:318,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links Pfeile +1 nach unten, rechts Pfeile mal 1,05. Von 0 nach −1 rot: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
- 'ex-graphen':{w:340,h:300,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
- 'ex-ablesen':{w:330,h:300,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
- 'ex-aufum':{w:330,h:190,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
+ 'ex-tab-lena':{w:360,h:162,neben:true,alt:'Tabelle zu Lenas Sparbuch mit Pfeilen. Zeit t in Jahren: 0, 1, 2, …, 6. Kapital K(t) in Euro: 10 000; 10 500; 11 025; …; 13 400,96. Roter Pfeil von 0 auf 1: t plus 1, Kapital mal 1,05. Grüner Pfeil von 2 auf 6: t plus 4, Kapital mal 1,05 hoch 4.',svg:()=>exBild2('tab-lena')},
+ 'ex-k-lena':{w:360,h:248,neben:true,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für 0 bis 8 Jahre. Er beginnt im Punkt (0 | 10 000). Roter Bogen von t = 0 bis 1: plus 1, mal 1,05. Grüner Bogen von t = 2 bis 6: plus 4, mal 1,05 hoch 4.',svg:()=>exBild2('k-lena')},
+ 'ex-allg':{w:330,h:276,neben:true,alt:'Allgemeine Skizze einer steigenden Exponentialfunktion f ohne Zahlen. Der Graph schneidet die senkrechte Achse bei c. Roter Bogen von 0 bis 1: plus 1, Funktionswert mal a. Grüner Bogen von x bis x + h: plus h, Funktionswert mal a hoch h.',svg:()=>exBild2('allg')},
+ 'ex-tab-allg':{w:326,h:230,neben:true,alt:'Allgemeine Tabelle einer Exponentialfunktion mit Pfeilen. x: 0, 1, …, x, x + 1, x + h. f(x): c, c mal a, …, f(x), f(x + 1), f(x + h). Rote Pfeile: x plus 1, Funktionswert mal a. Grüner Pfeil: x plus h, Funktionswert mal a hoch h.',svg:()=>exBild2('tab-allg')},
+ 'ex-tab-opa':{w:320,h:162,neben:true,alt:'Tabelle zum Sparbuch von Lenas Opa. t = 0: c unbekannt; t = 2: 5 202 Euro; t = 4: 5 412,16 Euro. Grüner Pfeil von 2 auf 4: t plus 2, Kapital mal a hoch 2.',svg:()=>exBild2('tab-opa')},
+ 'ex-zwei-b':{w:312,h:292,neben:true,alt:'Fallende Exponentialfunktion durch P = (−1 | 6) und Q = (2 | 0,75). Sie schneidet die senkrechte Achse bei c = 3.',svg:()=>exBild2('zwei-b')},
+ 'ex-tabelle':{w:330,h:318,neben:true,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links rote Pfeile +1 nach unten, rechts mal 1,05. Von 0 nach −1 violett: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
+ 'ex-graphen':{w:340,h:300,neben:true,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
+ 'ex-ablesen':{w:330,h:300,neben:true,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
+ 'ex-aufum':{w:330,h:190,neben:true,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
  'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
  'ex2-koffein':{w:340,h:300,alt:'Koffein im Körper nach einer Tasse Kaffee: Graph von 100 mg fallend. Nach 5 Stunden 50 mg, nach 10 Stunden 25 mg, nach 15 Stunden 12,5 mg. Grüne Klammern über der Zeitachse: jeweils 5 Stunden, die Halbwertszeit.',svg:()=>ex2Bild('koffein')},
@@ -13496,7 +13532,7 @@ const SK_KURZ = {
     ['In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange', '**Wie lange']
   ],
   'v-m4-ex-grundlagen': [
-    ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
+    ['In der Animation kannst du c und a mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du a veränderst?', '**Was passiert mit dem Graphen, wenn man a verändert?']
   ],
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst?', '**Was passiert mit dem Graphen, wenn man k verändert?']
@@ -13679,13 +13715,13 @@ const SK_FOTO = {
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, neben: true, t: 'f(x) = xᶻ, hier z = 3. In Lumo kannst du z verändern.' },
   potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
-  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
+  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
-  expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
+  expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
   lftarif: { k: ['▶ Losfahren'], neben: true, t: 'Tarif A (rot gestrichelt) und Tarif B (blau) für 0 bis 200 km.' },
@@ -13901,7 +13937,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
