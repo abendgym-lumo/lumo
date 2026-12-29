@@ -5324,12 +5324,12 @@
      {
       "x": "t in Wochen",
       "y": "h in cm",
-      "xmin": 0,
-      "xmax": 5,
-      "xstep": 1,
+      "xmin": 1,
+      "xmax": 3.5,
+      "xstep": 0.5,
       "ymin": 0,
-      "ymax": 120,
-      "ystep": 20,
+      "ymax": 70,
+      "ystep": 10,
       "kurven": [
        {
         "name": "h",
@@ -5339,8 +5339,8 @@
       "sekante": {
        "modus": "tangente",
        "b": 2,
-       "von": 0,
-       "bis": 5,
+       "von": 1,
+       "bis": 2.5,
        "schritt": 0.1,
        "var": "t",
        "fn": "h",
@@ -5352,7 +5352,7 @@
        "weiter": "Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche."
       },
       "neben": true,
-      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+      "unter": "Ausschnitt rund um P. Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente y im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
      }
     ]
    },
