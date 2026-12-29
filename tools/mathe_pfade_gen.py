@@ -2349,7 +2349,7 @@ Zuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:
 
 ~ xₙ₊₁ = 1,1 · xₙ − 150
 
-Der Startwert ist x₀ = 1\u00a0000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).
+Der Startwert ist x₀ = 1\u00a0000.
 
 **Kann man auf Dauer jedes Jahr 150 Fische fangen?**
 
