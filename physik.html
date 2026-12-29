@@ -7813,7 +7813,7 @@ ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Lampe L = (3 |
 const R3_SP={A:[3,0,0],a:[0,5,0],b:[-3,1,0],c:[-1,1,3]};
 function r3SpatEcken(){const {A,a,b,c}=R3_SP,B=r3Add(A,a),C=r3Add(B,b),D=r3Add(A,b);return{A,B,C,D,E:r3Add(A,c),F:r3Add(B,c),G:r3Add(C,c),H:r3Add(D,c)}}
 ANIM.spat={unter:'Ein Spat (Parallelepiped) aus den Kanten a (rot), b (grün) und c (blau). Wähle einen Weg: Er setzt sich aus Kanten zusammen, und der lila Vektor ist ihre Summe.',init(box){
-  box.classList.add('par');let w=0,az=32,el=22;
+  box.classList.add('par');let w=0,az=14,el=39;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const K=r3SpatEcken(),{a,b,c}=R3_SP,CO={a:'#c0392b',b:'#1e8449',c:'#2e86c1'},neg=v=>v.map(x=>-x);
@@ -7824,8 +7824,8 @@ ANIM.spat={unter:'Ein Spat (Parallelepiped) aus den Kanten a (rot), b (grün) un
   function mal(){const pts=Object.values(K);const P=r3Fit(pts,az,el,[60,30,500,310]);let s=r3Spat(P,K.A,a,b,c,'#566573',1.8);
     /* Grundkanten a, b, c an A */
     if(!w){s+=r3Pf(P,K.A,K.B,CO.a,3.2)+r3Pf(P,K.A,K.D,CO.b,3.2)+r3Pf(P,K.A,K.E,CO.c,3.2);
-      const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a',CO.a,0,20);m(K.A,K.D,'b',CO.b,-14,-6);m(K.A,K.E,'c',CO.c,-14,0)}
-    else{const [p,q,st]=W[w];let cur=K[p];st.forEach(([n,v])=>{const nx=r3Add(cur,v),k=n.replace('−',''),u=P(cur),z=P(nx);s+=r3Pf(P,cur,nx,CO[k],3.2,n.startsWith('−')?'7 4':'');s+=vkName((u[0]+z[0])/2+10,(u[1]+z[1])/2-8,n,{s:16,c:CO[k]});cur=nx});
+      const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a',CO.a,0,20);m(K.A,K.D,'b',CO.b,15,14);m(K.A,K.E,'c',CO.c,-14,0)}
+    else{const [p,q,st]=W[w];let cur=K[p];st.forEach(([n,v])=>{const nx=r3Add(cur,v),k=n.replace('−',''),u=P(cur),z=P(nx);s+=r3Pf(P,cur,nx,CO[k],3.2,n.startsWith('−')?'7 4':'');const mi=P([0.5,3.5,1.5]),ln=Math.hypot(z[0]-u[0],z[1]-u[1])||1;let nx1=-(z[1]-u[1])/ln,ny1=(z[0]-u[0])/ln;if(nx1*((u[0]+z[0])/2-mi[0])+ny1*((u[1]+z[1])/2-mi[1])<0){nx1=-nx1;ny1=-ny1}s+=vkName((u[0]+z[0])/2+nx1*(n.length>1?26:17),(u[1]+z[1])/2+ny1*17+5,n,{s:16,c:CO[k]});cur=nx});
       s+=r3Pf(P,K[p],K[q],'#7d3c98',3.6)}
     Object.entries(K).forEach(([n,p])=>{const q=P(p),cx=P([0.5,3.5,1.5]);const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;s+=r3Pkt(P,p,'#1b2631',3.2)+abT(q[0]+dx/l*15,q[1]+dy/l*15+5,n,{s:15})});
     const tx=w?W[w][4]:'Die Kanten a, b und c an der Ecke A bestimmen den ganzen Spat. Gegenüberliegende Kanten sind gleich lang und parallel.';
@@ -7931,9 +7931,9 @@ function r3BildLagen(){let s='';const Fx=[[10,10],[290,10],[10,175],[290,175]];
 /* Bilder für Aufgaben (M5 Vektoren im Raum): Spat mit a, b, c; Maibaum mit Seil; Glaspyramide */
 function r3Achsen(P,L,o){o=o||{};let s='';const ax=[[[L[0],0,0],'x'],[[0,L[1],0],'y'],[[0,0,L[2]],'z']];
   ax.forEach(([q,n],i)=>{s+=r3Pf(P,[0,0,0],q,'#1b2631',1.5);const p=P(q);s+=abT(p[0]+(i===0?-6:i===1?12:0),p[1]+(i===0?16:i===1?5:-8),n,{s:15})});return s}
-function r3BildSpat(){const K=r3SpatEcken(),{a,b,c}=R3_SP,az=32,el=22,P=r3Fit(Object.values(K),az,el,[50,24,390,262]);let s=r3Spat(P,K.A,a,b,c,'#566573',1.8);
+function r3BildSpat(){const K=r3SpatEcken(),{a,b,c}=R3_SP,az=14,el=39,P=r3Fit(Object.values(K),az,el,[50,24,390,262]);let s=r3Spat(P,K.A,a,b,c,'#566573',1.8);
   s+=r3Pf(P,K.A,K.B,'#c0392b',3.2)+r3Pf(P,K.A,K.D,'#1e8449',3.2)+r3Pf(P,K.A,K.E,'#2e86c1',3.2);
-  const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a','#c0392b',0,20);m(K.A,K.D,'b','#1e8449',-14,-6);m(K.A,K.E,'c','#2e86c1',-14,0);
+  const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a','#c0392b',0,20);m(K.A,K.D,'b','#1e8449',15,14);m(K.A,K.E,'c','#2e86c1',-14,0);
   Object.entries(K).forEach(([n,p])=>{const q=P(p),cx=P([0.5,3.5,1.5]);const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;s+=r3Pkt(P,p,'#1b2631',3.2)+abT(q[0]+dx/l*15,q[1]+dy/l*15+5,n,{s:15})});
   return s}
 function r3BildMaibaum(){const S=[0,0,8],A=[4,8,0],az=38,el=18,pts=[[0,0,0],[9,0,0],[0,11,0],[0,0,10.4],A,[8,10,0]],P=r3Fit(pts,az,el,[30,34,410,292]);
