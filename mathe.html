@@ -8460,7 +8460,7 @@ const BANK=[
 {id:'m5-zm-ausreisser',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Gehälter in einer Firma',text:'In einer kleinen Firma verdienen neun Angestellte je 2 400 € im Monat, die Chefin verdient 12 000 €. Welche zwei Aussagen sind richtig?',
  opts:['Der Median der zehn Gehälter beträgt 2 400 €.','Das arithmetische Mittel der zehn Gehälter beträgt 3 360 €.','Das arithmetische Mittel beschreibt ein typisches Gehalt besser als der Median.','Steigt das Gehalt der Chefin, steigt auch der Median.','Arithmetisches Mittel und Median sind gleich groß.'],
  fb:['','','Neun von zehn verdienen viel weniger als 3 360 €. Wegen des Ausreißers passt der Median besser.','Der Median hängt nur von den mittleren Werten ab, und die bleiben 2 400 €.','Das Mittel ist 3 360 €, der Median 2 400 €.'],
- hint:'Mittel: (9 · 2 400 + 12 000) : 10. Median: die beiden mittleren Werte der geordneten Liste.',
+ hint:'Mittel: (2 400 · 9 + 12 000) : 10. Median: die beiden mittleren Werte der geordneten Liste.',
  lsg:'Mittel: (21 600 + 12 000) : 10 = 3 360 €\nMedian: Der 5. und 6. Wert sind 2 400 €, also 2 400 €.'},
 {id:'m5-zm-gewichtet',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Personen pro Auto',text:'Bei einer Verkehrszählung wurde notiert, wie viele Personen in einem Auto sitzen: 12 Autos mit 1 Person, 5 Autos mit 2 Personen, 2 Autos mit 3 Personen und 1 Auto mit 4 Personen. Berechne die mittlere Anzahl der Personen pro Auto.',
  f:'1.6',u:'',tol:0.002,
@@ -8469,9 +8469,9 @@ const BANK=[
  err:[['2.5','(1 + 2 + 3 + 4) : 4 zählt jeden Wert nur einmal. Richtig: 32 Personen : 20 Autos = 1,6.'],['8','Durch die Anzahl der Autos dividieren, also durch 20: 32 : 20 = 1,6.']]},
 {id:'m5-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittleres Alter zweier Kurse',text:'In Kurs A mit 10 Studierenden beträgt das mittlere Alter 24 Jahre, in Kurs B mit 15 Studierenden 34 Jahre. Berechne das mittlere Alter aller 25 Studierenden.',
  f:'30',u:'',tol:0.002,
- hint:'Rechne über die Summen: n · x̄ für jeden Kurs.',
- lsg:'(10 · 24 + 15 · 34) : 25 = (240 + 510) : 25 = 750 : 25 = 30 Jahre',
- err:[['29','(24 + 34) : 2 = 29 stimmt nur bei gleich großen Kursen. Richtig: (10 · 24 + 15 · 34) : 25 = 30.']]},
+ hint:'Rechne über die Summen: x̄ · n für jeden Kurs.',
+ lsg:'(24 · 10 + 34 · 15) : 25 = (240 + 510) : 25 = 750 : 25 = 30 Jahre',
+ err:[['29','(24 + 34) : 2 = 29 stimmt nur bei gleich großen Kursen. Richtig: (24 · 10 + 34 · 15) : 25 = 30.']]},
 {id:'m5-zm-st-zuord',typ:'zuord',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Passendes Zentralmaß',text:'Ordne den beiden Situationen jeweils die passende Aussage aus A bis D zu.',
  paare:[['Die Lieblingsfarben von 30 Personen sollen mit einer Kennzahl beschrieben werden.','Nur der Modus ist sinnvoll, weil das Merkmal nominal ist.'],['Die Monatsmieten in einem Wohnhaus sollen beschrieben werden. Eine Penthouse-Wohnung kostet viel mehr als alle anderen.','Der Median ist besser geeignet, weil er gegen Ausreißer unempfindlich ist.']],
  extra:['Nur das arithmetische Mittel ist sinnvoll, weil das Merkmal ordinal ist.','Das arithmetische Mittel ist besser geeignet, weil es gegen Ausreißer unempfindlich ist.'],
@@ -8482,10 +8482,10 @@ const BANK=[
  lsg:'Median: der 3. Wert, also 3\nMittel: (2 + 3 + 3 + 4 + 8) : 5 = 20 : 5 = 4'},
 {id:'m5-zm-st-gewichtet',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Notenschnitt zweier Kurse (Typ 2)',
  text:'Zwei Kurse schreiben dieselbe Schularbeit. Kurs A hat 24 Studierende und den Notenschnitt 2,5. Kurs B hat 16 Studierende und den Notenschnitt 3,0.',teile:[
- {text:'Berechne den Notenschnitt aller 40 Studierenden.',f:'2.7',u:'',tol:0.002,pkt:1,lsg:'Summe aller Noten: 24 · 2,5 + 16 · 3,0 = 60 + 48 = 108\nx̄ = 108 : 40 = 2,7',err:[['2.75','2,75 ist das Mittel der beiden Notenschnitte. Kurs A ist größer und zählt mehr: (24 · 2,5 + 16 · 3,0) : 40 = 2,7.']]},
+ {text:'Berechne den Notenschnitt aller 40 Studierenden.',f:'2.7',u:'',tol:0.002,pkt:1,lsg:'Summe aller Noten: 2,5 · 24 + 3,0 · 16 = 60 + 48 = 108\nx̄ = 108 : 40 = 2,7',err:[['2.75','2,75 ist das Mittel der beiden Notenschnitte. Kurs A ist größer und zählt mehr: (2,5 · 24 + 3,0 · 16) : 40 = 2,7.']]},
  {typ:'mc',text:'Jemand behauptet: „Der Gesamtschnitt ist (2,5 + 3,0) : 2 = 2,75.“ Welche Aussage dazu ist richtig?',opts:['Das stimmt nicht, weil Kurs A mehr Studierende hat und darum stärker ins Gewicht fällt.','Das stimmt, weil beide Kurse dieselbe Schularbeit geschrieben haben.','Das stimmt nicht, weil der Gesamtschnitt immer kleiner als beide Kursschnitte ist.','Das stimmt, weil man Mittelwerte von Gruppen immer einfach mitteln darf.'],fb:['','Dieselbe Schularbeit ändert nichts daran, dass Kurs A mehr Noten beiträgt.','Der Gesamtschnitt liegt immer zwischen den beiden Kursschnitten.','Nur bei gleich großen Gruppen darf man die Gruppenmittel einfach mitteln.'],pkt:1,lsg:'Kurs A hat 24, Kurs B nur 16 Studierende. Darum zählt der Schnitt von Kurs A mehr, das gewichtete Mittel ist 2,7.'},
  {text:'Ein dritter Kurs C mit 10 Studierenden schreibt dieselbe Schularbeit. Der Notenschnitt aller 50 Studierenden beträgt dann 2,8. Berechne den Notenschnitt von Kurs C.',f:'3.2',u:'',tol:0.002,pkt:1,lsg:'Summe aller 50 Noten: 50 · 2,8 = 140\nSumme von Kurs C: 140 − 108 = 32\nNotenschnitt von Kurs C: 32 : 10 = 3,2',err:[['2.9','So wären alle drei Kurse gleich groß. Rechne mit den Summen: 50 · 2,8 − 108 = 32, also 32 : 10 = 3,2.'],['32','32 ist die Summe der Noten von Kurs C. Der Notenschnitt ist 32 : 10 = 3,2.']]}],
- hint:'Gewichtetes Mittel: Summe = Anzahl · Mittel für jede Gruppe, dann alle Summen addieren und durch die Gesamtanzahl dividieren.'},
+ hint:'Gewichtetes Mittel: Summe = Mittel · Anzahl für jede Gruppe, dann alle Summen addieren und durch die Gesamtanzahl dividieren.'},
 {id:'m5-zm-st-pizza',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Lieferzeiten (Typ 2)',
  text:'Ein Pizzaservice hat an 9 Abenden die Lieferzeit einer Bestellung notiert, geordnet in Minuten: 22, 25, 25, 28, 30, 31, 33, 35, 68.',teile:[
  {text:'Berechne das arithmetische Mittel der Lieferzeiten.',f:'33',u:'',tol:0.002,pkt:1,lsg:'Summe: 297\nx̄ = 297 : 9 = 33 Minuten',err:[['30','30 ist der Median. Das Mittel ist 297 : 9 = 33.']]},
@@ -8523,8 +8523,8 @@ const BANK=[
  lsg:'Mittel: 20 : 5 = 4\nMedian: der 3. Wert, also 3\n(1 ist der Modus.)'},
 {id:'m5-pk-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Gesamtdurchschnitt zweier Kurse',text:'Bei einem Test erreichten die 20 Studierenden von Kurs A im Mittel 72 Punkte, die 30 Studierenden von Kurs B im Mittel 62 Punkte. Berechne das Mittel aller 50 Studierenden.',
  f:'66',u:'',tol:0.002,
- hint:'Über die Summen rechnen: 20 · 72 und 30 · 62.',
- lsg:'(20 · 72 + 30 · 62) : 50 = (1 440 + 1 860) : 50 = 3 300 : 50 = 66 Punkte',
+ hint:'Über die Summen rechnen: 72 · 20 und 62 · 30.',
+ lsg:'(72 · 20 + 62 · 30) : 50 = (1 440 + 1 860) : 50 = 3 300 : 50 = 66 Punkte',
  err:[['67','(72 + 62) : 2 = 67 stimmt nur bei gleich großen Kursen. Richtig: 3 300 : 50 = 66.']]},
 {id:'m5-pk-zm-t2',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Fitnessstudio (Typ 2)',
  text:'Ein Fitnessstudio zählt an sieben Tagen die Besucherinnen und Besucher: 40, 55, 48, 52, 60, 45 und 120. Am letzten Tag war ein Tag der offenen Tür.',teile:[
@@ -17044,7 +17044,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das gewichtete Mittel",
-    "text": "In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**\n\n[[Klick]]\n\nNein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:\n\n~ x̄ = [[150 · 3000 + 340 · 2000 + 10 · 7000 | 500]]\n~ = [[150 | 500]] · 3000 + [[340 | 500]] · 2000 + [[10 | 500]] · 7000\n~ = 0,3 · 3000 + 0,68 · 2000 + 0,02 · 7000\n~ = 900 + 1360 + 140\n~ = 2400\n\n[[Klick]]\n\nDas mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.\n\n> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen (zusammen n) und den Gruppenmitteln x̄₁, x̄₂, …\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n]]\n> ~ = [[n₁ | n]] · x̄₁ + [[n₂ | n]] · x̄₂ + …\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel."
+    "text": "In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**\n\n[[Klick]]\n\nNein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:\n\n~ x̄ = [[3000 · 150 + 2000 · 340 + 7000 · 10 | 500]]\n~ = 3000 · [[150 | 500]] + 2000 · [[340 | 500]] + 7000 · [[10 | 500]]\n~ = 3000 · 0,3 + 2000 · 0,68 + 7000 · 0,02\n~ = 900 + 1360 + 140\n~ = 2400\n\n[[Klick]]\n\nDas mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.\n\n> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen (zusammen n) und den Gruppenmitteln x̄₁, x̄₂, …\n> ~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]\n> ~ = x̄₁ · [[n₁ | n]] + x̄₂ · [[n₂ | n]] + …\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel."
    },
    {
     "typ": "aufgaben",
@@ -17058,7 +17058,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |\n| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |\n\nMittel aus einer Häufigkeitstabelle:\n\n~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n~ x̄ = a₁ · h₁ + a₂ · h₂ + …\n\nGewichtetes Mittel aus Gruppen:\n\n~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |\n| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |\n\nMittel aus einer Häufigkeitstabelle:\n\n~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n~ = a₁ · h₁ + a₂ · h₂ + …\n\nGewichtetes Mittel aus Gruppen (zusammen n Personen):\n\n~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
    },
    {
     "typ": "aufgaben",

@@ -717,9 +717,9 @@ T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro m
 
 Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:
 
-~ x̄ = [[150 · 3000 + 340 · 2000 + 10 · 7000 | 500]]
-~ = [[150 | 500]] · 3000 + [[340 | 500]] · 2000 + [[10 | 500]] · 7000
-~ = 0,3 · 3000 + 0,68 · 2000 + 0,02 · 7000
+~ x̄ = [[3000 · 150 + 2000 · 340 + 7000 · 10 | 500]]
+~ = 3000 · [[150 | 500]] + 2000 · [[340 | 500]] + 7000 · [[10 | 500]]
+~ = 3000 · 0,3 + 2000 · 0,68 + 7000 · 0,02
 ~ = 900 + 1360 + 140
 ~ = 2400
 
@@ -728,8 +728,8 @@ Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten.
 Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.
 
 > **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen (zusammen n) und den Gruppenmitteln x̄₁, x̄₂, …
-> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n]]
-> ~ = [[n₁ | n]] · x̄₁ + [[n₂ | n]] · x̄₂ + …
+> ~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]
+> ~ = x̄₁ · [[n₁ | n]] + x̄₂ · [[n₂ | n]] + …
 > Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel.""")
 
 A('Übung 2: Ausreißer und gewichtetes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
@@ -746,11 +746,11 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 Mittel aus einer Häufigkeitstabelle:
 
 ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
-~ x̄ = a₁ · h₁ + a₂ · h₂ + …
+~ = a₁ · h₁ + a₂ · h₂ + …
 
-Gewichtetes Mittel aus Gruppen:
+Gewichtetes Mittel aus Gruppen (zusammen n Personen):
 
-~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
+~ x̄ = [[x̄₁ · n₁ + x̄₂ · n₂ + … | n]]
 
 **Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
 
