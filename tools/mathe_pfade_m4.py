@@ -1971,7 +1971,7 @@ PFADE.append({'id': 'v-m4-ex-halbwert', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabel
 # 12  Exponentialfunktionen 3: Logarithmus, Exponentialgleichungen lösen (FA 5.5 Werkzeug, AG 2.1 Anmerkung), Johannes 26.12.2026, 16:37
 #     („Log nur kurz: wie man mit Log Gleichungen mit der Unbekannten im Exponenten löst, Zehnerlogarithmus schön erklären, sonst nichts
 #     von log/ln“; Lernpfad 3 seiner Aufteilung, möglichst kurz). Aufbau wie OneNote M4Normal_Sicherung26 › 27.11. „1.6 Logarithmen“:
-#     Umkehroperationen 5 + x = 9 → x² = 16 → 2ˣ = 16, Logarithmus = Hochzahl, ln-Variante. Keine Rechenregeln außer lg(aˣ) = x · lg a.
+#     Umkehroperationen 5 + x = 9 → x² = 16 → 2ˣ = 16, Logarithmus = Hochzahl, ln-Variante. Keine Rechenregeln außer log₁₀(aˣ) = x · log₁₀(a).
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Durch Probieren haben wir herausgefunden: Nach 14 bis 15 Jahren sind es 20 000 €. **Mit welcher Gleichung berechnet man die Zeit genau?**
@@ -2001,15 +2001,19 @@ T('Der Zehnerlogarithmus', """In der Animation steht jede Zahl auf ihrer Höhe a
 
 [[Animation lgleiter]]
 
+Eine Sprosse höher heißt · 10, eine Sprosse tiefer heißt : 10. **Dividieren durch 10 ist dasselbe wie multiplizieren mit 10⁻¹.** So kommt man auch zu 0,1 = 10⁻¹ und 0,01 = 10⁻².
+
+Viele Sprossen kennst du von Einheiten: 1 km = 10³ m, 1 cm = 10⁻² m.
+
 10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:
 
-~ lg 1 000 = 3
+~ log₁₀(1 000) = 3
 
-500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:
+500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt log₁₀(500) zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:
 
-~ lg 500 ≈ 2,699
+~ log₁₀(500) ≈ 2,699
 
-| Zahl b | [[+]] als Zehnerpotenz | [[++]] lg b |
+| Zahl b | [[+]] als Zehnerpotenz | [[++]] log₁₀(b) |
 | 0,01 | 10⁻² | −2 |
 | 0,1 | 10⁻¹ | −1 |
 | 1 | 10⁰ | 0 |
@@ -2020,25 +2024,27 @@ T('Der Zehnerlogarithmus', """In der Animation steht jede Zahl auf ihrer Höhe a
 [[Klick]]
 
 > **Zehnerlogarithmus**
-> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:
-> ~ lg b = x  ⇔  10ˣ = b  (b > 0)
+> log₁₀(b) beantwortet die Frage: **10 hoch wie viel ist b?** Die Antwort ist eine Hochzahl:
+> ~ log₁₀(b) = x  ⇔  10ˣ = b  (b > 0)
 > Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.
 
-**Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**
+In der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁₀(b).
+
+**Zwischen welchen ganzen Zahlen liegen log₁₀(75 000) und log₁₀(0,5)?**
 
 [[Klick]]
 
-75 000 liegt zwischen 10⁴ und 10⁵, also liegt lg 75 000 zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt lg 0,5 zwischen −1 und 0.""")
+75 000 liegt zwischen 10⁴ und 10⁵, also liegt log₁₀(75 000) zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt log₁₀(0,5) zwischen −1 und 0.""")
 
 T('Exponentialgleichungen lösen', """Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**
 
 [[Klick]]
 
-Man wendet auf beiden Seiten lg an. Dabei wird die Hochzahl zum Faktor:
+Man wendet auf beiden Seiten log₁₀ an. Dabei wird die Hochzahl zum Faktor:
 
-~ 1,05ᵗ = 2 | lg
-~ t · lg 1,05 = lg 2 | : lg 1,05
-~ t = [[lg 2 | lg 1,05]] ≈ 14,2
+~ 1,05ᵗ = 2 | log₁₀
+~ t · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)
+~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
 
 Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.
 
@@ -2046,13 +2052,13 @@ Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jede
 
 > **Exponentialgleichung aˣ = b**
 > Beim Logarithmieren wird die Hochzahl zum Faktor:
-> ~ lg(aˣ) = x · lg a
+> ~ log₁₀(aˣ) = x · log₁₀(a)
 > Damit gilt für a > 0, a ≠ 1 und b > 0:
-> ~ x = [[lg b | lg a]]
+> ~ x = [[log₁₀(b) | log₁₀(a)]]
 
-**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05).
+**Typischer Fehler:** [[log₁₀(2) | log₁₀(1,05)]] ist nicht log₁₀(2 : 1,05).
 
-**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · lg 1,05.""")
+**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05).""")
 
 A('Übung 1: Logarithmus und einfache Gleichungen', ['m4-ex3-lg', 'm4-ex3-zwischen', 'm4-ex3-loesen', 'm4-ex3-sparbuch'])
 
@@ -2060,12 +2066,12 @@ T('Gleichungen mit Anfangswert', """Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in
 
 [[Klick]]
 
-[[Bild lg-koffein]]
-
 ~ K(t) = 100 · 0,8706ᵗ = 10 | : 100
-~ 0,8706ᵗ = 0,1 | lg
-~ t · lg 0,8706 = lg 0,1 | : lg 0,8706
-~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6
+~ 0,8706ᵗ = 0,1 | log₁₀
+~ t · log₁₀(0,8706) = log₁₀(0,1) | : log₁₀(0,8706)
+~ t = [[log₁₀(0,1) | log₁₀(0,8706)]] ≈ 16,6
+
+[[Bild lg-koffein]]
 
 Nach etwa 16,6 Stunden sind nur noch 10 mg im Körper.
 
@@ -2083,7 +2089,7 @@ Der Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dassel
 ~ 0,8706ᵗ = 0,1
 
 > **Gleichung c · aˣ = b**
-> Zuerst durch c dividieren, dann lg anwenden:
+> Zuerst durch c dividieren, dann log₁₀ anwenden:
 > ~ aˣ = [[b | c]]""")
 
 T('Der natürliche Logarithmus', """Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**
@@ -2092,12 +2098,12 @@ T('Der natürliche Logarithmus', """Auf dem Taschenrechner gibt es neben log auc
 
 ln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:
 
-~ t = [[ln 2 | ln 1,05]] ≈ 14,2
+~ t = [[ln(2) | ln(1,05)]] ≈ 14,2
 
-Das Ergebnis ist dasselbe. Man darf lg oder ln verwenden, nur mischen darf man nicht.
+Das Ergebnis ist dasselbe. Man darf log₁₀ oder ln verwenden, nur mischen darf man nicht.
 
-> **lg oder ln**
-> ~ x = [[lg b | lg a]] = [[ln b | ln a]]
+> **log₁₀ oder ln**
+> ~ x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]]
 
 **Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire.""")
 
@@ -2106,32 +2112,32 @@ A('Übung 2: Gleichungen mit Anfangswert', ['m4-ex3-gleichungen', 'm4-ex3-ohne',
 T('Das Wichtigste auf einen Blick', """[[Bild lg-strahl]]
 
 | Begriff | Bedeutung |
-| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |
-| lg 1 000 = 3 | denn 10³ = 1 000 |
-| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |
-| ln b | Logarithmus zur Basis e ≈ 2,718 |
-| Regel | lg(aˣ) = x · lg a, ebenso mit ln |
+| log₁₀(b) | Antwort auf die Frage: 10 hoch wie viel ist b? |
+| log₁₀(1 000) = 3 | denn 10³ = 1 000 |
+| log₁₀(1) = 0, log₁₀(0,1) = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |
+| ln(b) | Logarithmus zur Basis e ≈ 2,718 |
+| Regel | log₁₀(aˣ) = x · log₁₀(a), ebenso mit ln |
 
 | Gleichung | Lösung |
-| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |
+| aˣ = b | x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]] |
 | c · aˣ = b | zuerst durch c dividieren, dann wie oben |
 
 [[Bild lg-sparbuch]]
 
-**Typische Fehler:** Den Quotienten lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen.""")
+**Typische Fehler:** Den Quotienten log₁₀(2) : log₁₀(1,05) zu log₁₀(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. log₁₀ einer negativen Zahl oder von 0 berechnen wollen.""")
 
 A('Selbsttest', ['m4-ex3-st-lg', 'm4-ex3-st-2aus5', 'm4-ex3-st-luecke', 'm4-ex3-st-oldtimer'])
 
-PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.',
+PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.',
               'titel': 'Exponentialfunktionen: Logarithmus und Exponentialgleichungen',
-              'beschr': 'Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, '
-                        'Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, '
+              'beschr': 'Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, '
+                        'Regel log₁₀(aˣ) = x · log₁₀(a), Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, '
                         'GeoGebra und TI-Nspire. Etwa 30 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
 # 13  Exponentialfunktionen 4: Zeiten berechnen und die Basis e (FA 5.1, 5.3, 5.5), Johannes 26.12.2026, 16:37 (Lernpfad 4 seiner Aufteilung
-#     „Berechnung von Zeiten und e-Basis“). Aufbau wie OneNote M4Normal_Sicherung26 › 18.12. (τ = ln 0,5 : ln a, ln 2 : ln a, C-14) und
+#     „Berechnung von Zeiten und e-Basis“). Aufbau wie OneNote M4Normal_Sicherung26 › 18.12. (τ = ln(0,5) : ln(a), ln(2) : ln(a), C-14) und
 #     8.1. (C-14 in Jahrtausenden, eulersche Zahl e, N₀ · e^(λt), N₀ · e^(−λt), Umrechnen a ↔ λ). Eigene Kontexte und Zahlen.
 #     (eˣ)′ = eˣ kommt beim Differenzieren (Johannes 26.12., 16:39).
 # ---------------------------------------------------------------------------
@@ -2149,9 +2155,9 @@ T('Halbwertszeit und Verdopplungszeit berechnen', """Lenas Koffein nimmt pro Stu
 Nach der Halbwertszeit τ sind noch 50 mg da:
 
 ~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100
-~ 0,87[[^τ]] = 0,5 | lg
-~ τ · lg 0,87 = lg 0,5 | : lg 0,87
-~ τ = [[lg 0,5 | lg 0,87]] ≈ 4,98
+~ 0,87[[^τ]] = 0,5 | log₁₀
+~ τ · log₁₀(0,87) = log₁₀(0,5) | : log₁₀(0,87)
+~ τ = [[log₁₀(0,5) | log₁₀(0,87)]] ≈ 4,98
 
 Die Halbwertszeit beträgt etwa 5 Stunden.
 
@@ -2162,9 +2168,9 @@ Die Halbwertszeit beträgt etwa 5 Stunden.
 [[Klick]]
 
 ~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000
-~ 1,05[[^τ]] = 2 | lg
-~ τ · lg 1,05 = lg 2 | : lg 1,05
-~ τ = [[lg 2 | lg 1,05]] ≈ 14,2
+~ 1,05[[^τ]] = 2 | log₁₀
+~ τ · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)
+~ τ = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
 
 Die Verdopplungszeit beträgt etwa 14,2 Jahre.""")
 
@@ -2177,13 +2183,13 @@ T('Allgemein: τ aus dem Faktor a', """**Hängt die Halbwertszeit vom Anfangswer
 Nein. Der Anfangswert c fällt beim Dividieren weg:
 
 ~ f(τ) = c · a[[^τ]] = 0,5 · c | : c
-~ a[[^τ]] = 0,5 | lg
-~ τ · lg a = lg 0,5 | : lg a
+~ a[[^τ]] = 0,5 | log₁₀
+~ τ · log₁₀(a) = log₁₀(0,5) | : log₁₀(a)
 
 > **τ aus dem Faktor a**
-> ~ Halbwertszeit: τ = [[lg 0,5 | lg a]]
-> ~ Verdopplungszeit: τ = [[lg 2 | lg a]]
-> Statt lg darf man auch ln verwenden.
+> ~ Halbwertszeit: τ = [[log₁₀(0,5) | log₁₀(a)]]
+> ~ Verdopplungszeit: τ = [[log₁₀(2) | log₁₀(a)]]
+> Statt log₁₀ darf man auch ln verwenden.
 
 **Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**
 
@@ -2200,9 +2206,9 @@ T('Wie lange ist das her?', """Zurück zum Mann aus dem Eis: Halbwertszeit 5 73
 Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:
 
 ~ c · 0,5ⁿ = 0,53 · c | : c
-~ 0,5ⁿ = 0,53 | lg
-~ n · lg 0,5 = lg 0,53 | : lg 0,5
-~ n = [[lg 0,53 | lg 0,5]] ≈ 0,916
+~ 0,5ⁿ = 0,53 | log₁₀
+~ n · log₁₀(0,5) = log₁₀(0,53) | : log₁₀(0,5)
+~ n = [[log₁₀(0,53) | log₁₀(0,5)]] ≈ 0,916
 
 [[Klick]]
 
@@ -2252,7 +2258,7 @@ T('Lenas Sparbuch mit der Basis e', """In den Naturwissenschaften schreibt man E
 Man schreibt den Faktor 1,05 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):
 
 ~ e[[^λ]] = 1,05 | ln
-~ λ = ln 1,05 ≈ 0,0488
+~ λ = ln(1,05) ≈ 0,0488
 
 [[Klick]]
 
@@ -2264,7 +2270,7 @@ Damit ist 1,05ᵗ = (e[[^0,0488]])ᵗ = e[[^0,0488 · t]]:
 
 [[Klick]]
 
-~ λ = ln 0,87 ≈ −0,139
+~ λ = ln(0,87) ≈ −0,139
 ~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]
 
 Beim Koffein ist λ negativ, weil die Menge abnimmt.""")
@@ -2278,7 +2284,7 @@ T('Allgemein: f(t) = c · e hoch λt', """**Woran erkennt man Wachstum und Abnah
 > **Exponentialfunktion mit der Basis e**
 > ~ f(t) = c · e[[^λ · t]]
 > ~ a = e[[^λ]]
-> ~ λ = ln a
+> ~ λ = ln(a)
 > λ > 0: Wachstum (a > 1)
 > λ < 0: Abnahme (0 < a < 1)
 
@@ -2294,8 +2300,8 @@ Hier nimmt man ln, denn ln(e[[^x]]) = x.
 
 ~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80
 ~ e[[^−0,2 · τ]] = 0,5 | ln
-~ −0,2 · τ = ln 0,5 | : (−0,2)
-~ τ = [[ln 0,5 | −0,2]] ≈ 3,47
+~ −0,2 · τ = ln(0,5) | : (−0,2)
+~ τ = [[ln(0,5) | −0,2]] ≈ 3,47
 
 Die Halbwertszeit beträgt etwa 3,47 Tage.
 
@@ -2303,8 +2309,8 @@ Die Halbwertszeit beträgt etwa 3,47 Tage.
 
 > **Zeiten bei c · e[[^λ · t]]**
 > Gleichung aufstellen, durch c dividieren, dann ln anwenden.
-> ~ Halbwertszeit: τ = [[ln 0,5 | λ]]
-> ~ Verdopplungszeit: τ = [[ln 2 | λ]]
+> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]
+> ~ Verdopplungszeit: τ = [[ln(2) | λ]]
 
 **Mit Technologie:** NLöse(80 e^(-0.2t) = 40, t) im CAS von GeoGebra oder solve(80·e^(-0.2·t)=40,t) am TI-Nspire. Dort muss man e mit der Taste eˣ eingeben, der Buchstabe e ist eine Variable.""")
 
@@ -2313,16 +2319,16 @@ A('Übung 2: Die Basis e', ['m4-ex4-umrechnen', 'm4-ex4-ehalb', 'm4-ex4-lambda']
 T('Das Wichtigste auf einen Blick', """[[Bild ex4-ehalb]]
 
 | gesucht | Rechnung |
-| Halbwertszeit bei c · aˣ | τ = [[lg 0,5 | lg a]] |
-| Verdopplungszeit bei c · aˣ | τ = [[lg 2 | lg a]] |
-| vergangene Halbwertszeiten, Anteil p übrig | n = [[lg p | lg 0,5]], Zeit t = n · τ |
-| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln 0,5 | λ]] |
-| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln 2 | λ]] |
+| Halbwertszeit bei c · aˣ | τ = [[log₁₀(0,5) | log₁₀(a)]] |
+| Verdopplungszeit bei c · aˣ | τ = [[log₁₀(2) | log₁₀(a)]] |
+| vergangene Halbwertszeiten, Anteil p übrig | n = [[log₁₀(p) | log₁₀(0,5)]], Zeit t = n · τ |
+| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |
+| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |
 
 | Begriff | Bedeutung |
 | e | eulersche Zahl, e ≈ 2,71828, irrational |
 | f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |
-| a ↔ λ | a = e[[^λ]], λ = ln a |
+| a ↔ λ | a = e[[^λ]], λ = ln(a) |
 | λ > 0, λ < 0 | Wachstum, Abnahme |
 
 **Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden.""")
@@ -2332,7 +2338,7 @@ A('Selbsttest', ['m4-ex4-st-tau', 'm4-ex4-st-2aus5', 'm4-ex4-st-zuord', 'm4-ex4-
 PFADE.append({'id': 'v-m4-ex-zeit', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“, mit Gleichungsketten und ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.',
               'titel': 'Exponentialfunktionen: Zeiten berechnen und die Basis e',
               'beschr': 'Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), '
-                        'eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln a, Halbwertszeit in der e-Form, '
+                        'eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, '
                         'GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.',
               'schritte': _s})
 
@@ -2547,13 +2553,21 @@ PFADE.append({'id': 'v-m4-ex-linexp', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabelle
 _s = []
 T('Worum geht es?', """Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**
 
+[[Klick]]
+
 [[Bild wf-riesenrad]]
+
+Die Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150° = 30° ein:
+
+~ h = 30 · sin 30° = 15
+
+Die Gondel ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:
+
+~ h = 30 · sin 150° = 15
 
 [[Klick]]
 
-Bei 30° hilft das rechtwinkelige Dreieck mit der Speiche als Hypotenuse: h = 30 · sin 30° = 15 m. Nach 150° ist die Gondel auf der anderen Seite, aber genauso hoch wie bei 30°, denn die Speiche schließt dort mit der Achse ebenfalls 30° ein. Also ist die Gondel wieder 15 m über der Achse, und tatsächlich liefert der Taschenrechner 30 · sin 150° = 15.
-
-| Drehwinkel | [[+]] Höhe über der Achse |
+| Drehwinkel | [[+]] Höhe |
 | 0° | 0 m |
 | 30° | 15 m |
 | 90° | 30 m |
@@ -2562,77 +2576,81 @@ Bei 30° hilft das rechtwinkelige Dreieck mit der Speiche als Hypotenuse: h = 
 | 270° | −30 m |
 | 360° | 0 m |
 
-[[Klick]]
+Bei 270° ist die Gondel 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne.""")
 
-Bei 270° ist die Gondel ganz unten, 30 m unter der Achse. Das schreiben wir als −30 m. Nach 360° beginnt alles von vorne.
-
-In diesem Lernpfad lernst du, was sin und cos für beliebige Winkel bedeuten, wie man Winkel im **Bogenmaß** misst und wie daraus die **Sinusfunktion** und die **Cosinusfunktion** entstehen.""")
-
-T('Sinus und Cosinus am Einheitskreis', """Ein rechtwinkeliges Dreieck hat keinen Winkel von 150°. **Was bedeutet dann sin 150°?**
+T('Sinus und Cosinus am Einheitskreis', """Den Einheitskreis kennst du aus M3: ein Kreis mit Radius 1. **Wo liest man dort sin 150° und cos 150° ab?**
 
 [[Klick]]
 
 [[Animation einheitskreis]]
 
-Man nimmt einen Kreis mit Radius 1, den **Einheitskreis**. Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Zu jedem Winkel gehört ein Punkt P am Kreis.
-
-Für Winkel zwischen 0° und 90° gibt es ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Gegenkathete von α ist dann sin α, die Ankathete ist cos α. Also ist P = (cos α | sin α). Genau so legt man sin und cos für **jeden** Winkel fest.
+Der Winkel α beginnt an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Er führt zum Punkt P am Kreis.
 
 > **Sinus und Cosinus am Einheitskreis**
-> P = (cos α | sin α)
-> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate des Punktes P am Einheitskreis.
+> P = (cos α | sin α)
+> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate von P.
 
-| α | [[+]] cos α | [[++]] sin α |
-| 0° | 1 | 0 |
-| 90° | 0 | 1 |
-| 180° | −1 | 0 |
-| 270° | 0 | −1 |
-| 360° | 1 | 0 |
+Das Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.
+
+**Ist sin 200° positiv oder negativ?**
 
 [[Klick]]
 
-Das Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.
+Negativ: Bei 200° liegt P unter der x-Achse.""")
 
-**Kurz nachgedacht:** Ist sin 200° positiv oder negativ?
-
-[[Klick]]
-
-Negativ: Bei 200° liegt P im 3. Quadranten, also unter der x-Achse.""")
-
-T('Das Bogenmaß', """Winkel misst du bisher in Grad. Die Zahl 360 für eine ganze Umdrehung ist aber willkürlich gewählt. **Kann man einen Winkel auch mit einer Länge messen?**
+T('Das Bogenmaß', """Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**
 
 [[Klick]]
 
 [[Animation wfschnur]]
 
-Ein Marienkäfer legt am Kreis Schnurstücke ab, jedes genau so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2 und so weiter. Um den ganzen Kreis passen 6 Stücke und noch ein kleiner Rest: genau 2π ≈ 6,28 Stücke, weil der Umfang 2π · r ist.
+Ein Marienkäfer legt am Kreis Schnurstücke ab, jedes so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2. Rundherum passen 2π ≈ 6,28 Stücke, denn der Umfang ist 2π · r.
 
-[[Bild wf-bogen]]
+[[Klick]]
+
+**Die Gondel (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**
+
+[[Klick]]
+
+Der Radius passt zweimal in den Bogen:
+
+~ α = [[60 | 30]] = 2""")
+
+T('Allgemein: Winkel im Bogenmaß', """[[Bild wf-bogen]]
 
 > **Bogenmaß**
 > ~ α = [[b | r]]
-> Der Winkel im Bogenmaß gibt an, wie oft der Radius in den Bogen passt: Bogenlänge geteilt durch Radius.
-> Am Einheitskreis (r = 1) ist der Winkel im Bogenmaß gleich der Länge des Bogens.
+> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.
 > ~ 360° = 2π
 
-Die Einheit heißt Radiant (rad). Meist lässt man sie weg: Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.
+Umgeformt: Je größer der Winkel, desto länger der Bogen.
 
-**Kurz nachgedacht:** Wie viel Grad ist der Winkel 1 ungefähr?
+~ α = [[b | r]] | · r
+~ b = α · r
+
+Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.
+
+Die Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.""")
+
+T('Grad und Bogenmaß umrechnen', """Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**
 
 [[Klick]]
 
-360° : 2π ≈ 57,3°. Der Winkel 1 ist also etwas kleiner als 60°.""")
+[[Bild wf-umrechnen]]
 
-T('Grad und Bogenmaß umrechnen', """Ein runder Kuchen wird in 6 gleich große Stücke geschnitten. **Wie groß ist der Winkel eines Stücks in Grad und im Bogenmaß?**
+~ 150° · [[π | 180°]] = [[5π | 6]] ≈ 2,62
+
+**Wie viel Grad hat der Winkel 2?**
 
 [[Klick]]
 
-360° : 6 = 60° und 2π : 6 = [[π | 3]] ≈ 1,05.
+~ 2 · [[180° | π]] ≈ 114,6°
 
-Weil 180° dasselbe ist wie π, kannst du jeden Winkel umrechnen:
+[[Klick]]
+
+Diese Winkel kommen oft vor:
 
 | Grad | [[+]] Bogenmaß |
-| 0° | 0 |
 | 30° | [[π | 6]] ≈ 0,52 |
 | 45° | [[π | 4]] ≈ 0,79 |
 | 60° | [[π | 3]] ≈ 1,05 |
@@ -2641,18 +2659,15 @@ Weil 180° dasselbe ist wie π, kannst du jeden Winkel umrechnen:
 | 270° | [[3π | 2]] ≈ 4,71 |
 | 360° | 2π ≈ 6,28 |
 
+**Welchen Weg legt die Gondel bei der Drehung um 150° zurück?**
+
 [[Klick]]
 
-> **Umrechnen**
-> ~ Bogenmaß = Grad · [[π | 180°]]
-> ~ Grad = Bogenmaß · [[180° | π]]
-> In Worten: 180° entsprechen π. Von Grad ins Bogenmaß multipliziert man mit π und dividiert durch 180°, vom Bogenmaß in Grad umgekehrt.
+~ b = α · r = [[5π | 6]] · 30 ≈ 78,5
 
-Ein Beispiel in die andere Richtung: 2,5 im Bogenmaß sind 2,5 · [[180° | π]] ≈ 143,2°.
+Sie legt etwa 78,5 m zurück.""")
 
-Am Taschenrechner stellst du dafür den Modus ein: DEG für Grad, RAD für Bogenmaß.""")
-
-A('Übung 1: Bogenmaß', ['m4-wf1-tabelle', 'm4-wf1-pizza', 'm4-wf1-rad', 'm4-wf1-zuord', 'm4-wf1-luecke'])
+A('Übung 1: Bogenmaß', ['m4-wf1-tabelle', 'm4-wf1-pizza', 'm4-wf1-param'])
 
 T('Vom Einheitskreis zur Sinusfunktion', """Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**
 
@@ -2660,31 +2675,31 @@ T('Vom Einheitskreis zur Sinusfunktion', """Jetzt misst du den Drehwinkel x im B
 
 [[Animation wfsinus]]
 
-Der Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).
+Der Bogen am Kreis (violett) wird auf der x-Achse abgerollt. Darüber zeichnet man die Höhe von P.
 
 | x | [[+]] sin x |
 | 0 | 0 |
-| [[π | 6]] ≈ 0,52 | 0,5 |
-| [[π | 2]] ≈ 1,57 | 1 |
-| [[5π | 6]] ≈ 2,62 | 0,5 |
-| π ≈ 3,14 | 0 |
-| [[3π | 2]] ≈ 4,71 | −1 |
-| 2π ≈ 6,28 | 0 |
+| [[π | 6]] | 0,5 |
+| [[π | 2]] | 1 |
+| [[5π | 6]] | 0,5 |
+| π | 0 |
+| [[3π | 2]] | −1 |
+| 2π | 0 |
 
 [[Klick]]
 
 > **Sinusfunktion**
 > ~ f(x) = sin(x)
-> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.
-> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].
+> Zu jedem Winkel x im Bogenmaß gehört die y-Koordinate von P am Einheitskreis.
+> Alle Werte liegen zwischen −1 und 1.
 
-**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?
+**Für welche x zwischen 0 und 2π ist sin x negativ?**
 
 [[Klick]]
 
-Für π < x < 2π: Dort liegt P unter der x-Achse.""")
+Für π < x < 2π: Dort liegt P unter der x-Achse.""")
 
-T('Die Cosinusfunktion', """Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**
+T('Die Cosinusfunktion', """Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus?**
 
 [[Klick]]
 
@@ -2692,52 +2707,50 @@ T('Die Cosinusfunktion', """Statt der Höhe kannst du auch die x-Koordinate von 
 
 | x | [[+]] cos x |
 | 0 | 1 |
-| [[π | 2]] ≈ 1,57 | 0 |
-| π ≈ 3,14 | −1 |
-| [[3π | 2]] ≈ 4,71 | 0 |
-| 2π ≈ 6,28 | 1 |
+| [[π | 2]] | 0 |
+| π | −1 |
+| [[3π | 2]] | 0 |
+| 2π | 1 |
 
 [[Klick]]
 
-Der Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.
+**Was hat der Cosinus mit dem Sinus zu tun?**
+
+[[Klick]]
 
 [[Bild wf-verschoben]]
 
+Beide Graphen haben dieselbe Form. Der Sinus erreicht den Wert 1 bei [[π | 2]], der Cosinus schon bei 0.
+
 > **Cosinus und Sinus**
 > ~ cos(x) = sin(x + [[π | 2]])
-> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.
+> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.""")
 
-**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?
-
-[[Klick]]
-
-Bei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0.""")
-
-T('Periode 2π und Werte mit Technologie', """Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**
+T('Die Periode 2π', """Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**
 
 [[Klick]]
 
 [[Bild wf-periode]]
 
-Nach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch** mit der **Periode** 2π.
+Nach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.
 
 > **Periode 2π**
 > ~ sin(x + 2π) = sin(x)
 > ~ cos(x + 2π) = cos(x)
-> Nach einer ganzen Umdrehung, also nach 2π, wiederholen sich alle Werte.
 
-Werte wie sin(2) berechnest du mit Technologie. Wichtig: Es muss im Bogenmaß gerechnet werden.
+[[Klick]]
 
-| Werkzeug | So geht es |
-| GeoGebra CAS | sin(2) eingeben, dann ≈ drücken. Ohne Gradzeichen rechnet GeoGebra im Bogenmaß, mit Gradzeichen in Grad. |
-| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Bogenmaß stellen. sin(2) mit ctrl + enter als Dezimalzahl. |
-| Taschen­rechner | Modus RAD einstellen. |
+**Wie hoch über der Achse ist die Gondel beim Drehwinkel x = 2?**
 
-Ergebnis: sin(2) ≈ 0,909.
+[[Klick]]
 
-**Typischer Fehler:** Der Rechner steht auf Grad. Dann kommt sin(2°) ≈ 0,035 heraus.""")
+~ h(2) = 30 · sin(2) ≈ 27,28
 
-A('Übung 2: Sinus und Cosinus', ['m4-wf2-werte', 'm4-wf2-graph', 'm4-wf2-rechner', 'm4-wf2-riesenrad', 'm4-wf2-2aus5'])
+Sie ist etwa 27,28 m über der Achse.
+
+**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein.""")
+
+A('Übung 2: Sinus und Cosinus', ['m4-wf2-werte', 'm4-wf2-graph', 'm4-wf2-riesenrad'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild wf-ueberblick]]
 
@@ -2759,7 +2772,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild wf-ueberblick]]
 
 A('Selbsttest', ['m4-wf-st-bogen', 'm4-wf-st-zuord', 'm4-wf-st-luecke', 'm4-wf-st-ventil'])
 
-PFADE.append({'id': 'v-m4-wf-grund', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.',
+PFADE.append({'id': 'v-m4-wf-grund', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.',
               'titel': 'Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion',
               'beschr': 'Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, '
                         'Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire '
@@ -2773,157 +2786,157 @@ PFADE.append({'id': 'v-m4-wf-grund', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Beim Pr�
 #     Physik r · sin(ω · t), Mathematik a · sin(b · x)). Kein Hinweis auf A der Formelsammlung (Johannes 27.12., 11:31). Eigene Kontexte und Zahlen.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**
+T('Worum geht es?', """Ein Körper hängt an einer Feder und schwingt auf und ab, 2 cm nach oben und 2 cm nach unten. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**
 
 [[Klick]]
 
 [[Animation wffeder]]
 
-Es entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):
+Es entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab:
 
-| t in s | f(t) in cm |
+~ f(t) = 2 · sin(t)
+
+| t in s | [[+]] f(t) in cm |
 | 0 | 0 |
-| [[π | 4]] ≈ 0,79 | 2 |
-| [[π | 2]] ≈ 1,57 | 0 |
-| [[3π | 4]] ≈ 2,36 | −2 |
-| π ≈ 3,14 | 0 |
+| [[π | 2]] | 2 |
+| π | 0 |
+| [[3π | 2]] | −2 |
+| 2π | 0 |
 
-Nach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.
+Nach 2π ≈ 6,28 Sekunden ist eine Schwingung fertig, dann beginnt alles von vorne.""")
 
-In diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest.""")
-
-T('Die Amplitude r', """Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**
+T('Weiter ausgelenkt', """Der Körper wird 3 cm statt 2 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**
 
 [[Klick]]
 
 [[Bild wf-amplitude]]
 
-| t | sin(t) | [[+]] 3 · sin(t) |
+| t | 2 · sin(t) | [[+]] 3 · sin(t) |
 | 0 | 0 | 0 |
-| [[π | 2]] | 1 | 3 |
+| [[π | 2]] | 2 | 3 |
 | π | 0 | 0 |
-| [[3π | 2]] | −1 | −3 |
+| [[3π | 2]] | −2 | −3 |
 | 2π | 0 | 0 |
 
 [[Klick]]
 
-Jeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.
+Die Kurve wird höher und tiefer. Die Nullstellen und die Dauer einer Schwingung bleiben gleich.
 
-> **Amplitude**
-> ~ f(t) = r · sin(t)
-> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.
-> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.
+Die größte Auslenkung heißt **Amplitude**: zuerst 2 cm, dann 3 cm.""")
 
-**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?
+T('Schneller schwingen', """Mit einer härteren Feder schwingt der Körper schneller: g(t) = 2 · sin(2t). **Wie lange dauert jetzt eine Schwingung?**
 
 [[Klick]]
 
-Halb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich.""")
+[[Bild wf-omega]]
 
-T('ω und die Periode T', """Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**
-
-[[Klick]]
-
-| t | [[+]] 2t | [[++]] sin(2t) |
+| t | [[+]] 2t | [[++]] 2 · sin(2t) |
 | 0 | 0 | 0 |
-| [[π | 4]] | [[π | 2]] | 1 |
+| [[π | 4]] | [[π | 2]] | 2 |
 | [[π | 2]] | π | 0 |
-| [[3π | 4]] | [[3π | 2]] | −1 |
+| [[3π | 4]] | [[3π | 2]] | −2 |
 | π | 2π | 0 |
 
 [[Klick]]
 
-Bei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.
+Eine Schwingung ist fertig, wenn in der Klammer 2π steht. Die Dauer T heißt **Periode**:
 
-[[Animation wfparam]]
+~ 2 · T = 2π | : 2
+~ T = π ≈ 3,14
 
-> **Kreisfrequenz ω und Periode T**
-> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.
-> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.
-> ~ T = [[2π | ω]]
-> ~ ω = [[2π | T]]
+Eine Schwingung dauert nur noch etwa 3,14 s. Im Intervall [0; 2π] liegen jetzt zwei Schwingungen statt einer.""")
 
-ω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).
-
-**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?
+T('Allgemein: f(t) = r · sin(ω · t)', """Statt der Amplitude 2 schreibt man r, statt der Zahl vor t schreibt man ω (griechisch „omega“). **Wie lange dauert dann eine Schwingung?**
 
 [[Klick]]
 
-T = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung.""")
+[[Bild wf-allg]]
 
-A('Übung 1: Amplitude, ω und Periode', ['m4-wf3-tabelle', 'm4-wf3-ablesen', 'm4-wf3-periode', 'm4-wf3-zuord', 'm4-wf3-luecke'])
+~ ω · T = 2π | : ω
+~ T = [[2π | ω]]
 
-T('Parameter aus dem Graphen ablesen', """Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**
+> **Allgemeine Sinusfunktion**
+> ~ f(t) = r · sin(ω · t)
+> r ist die Amplitude, der größte Funktionswert.
+> ω ist die Anzahl der Schwingungen in [0; 2π].
+> T ist die Periode, die Dauer einer Schwingung:
+> ~ T = [[2π | ω]]
+> ~ ω = [[2π | T]]
+
+ω heißt in der Physik Kreisfrequenz. In der Mathematik schreibt man meist x statt t und andere Buchstaben für die Parameter. Gemeint ist dasselbe:
+
+| Bedeutung | Physik | Mathe |
+| Funktion | r · sin(ω · t) | a · sin(b · x) |
+| Amplitude | r | a |
+| Schwingungen in [0; 2π] | ω | b |
+| Periode | [[2π | ω]] | [[2π | b]] |""")
+
+T('Was bewirken r und ω?', """In der Animation kannst du r und ω mit den Reglern verändern. **Was passiert mit dem Graphen, wenn ω größer wird? Und was macht r?**
+
+[[Klick]]
+
+[[Animation wfparam]]
+
+> **Wirkung von r und ω**
+> Großes r: Der Graph wird in y-Richtung gestreckt.
+> Großes ω: Der Graph wird in t-Richtung gestaucht. Je größer ω, desto kürzer dauert eine Schwingung.""")
+
+A('Übung 1: Amplitude, ω und Periode', ['m4-wf3-tabelle', 'm4-wf3-periode', 'm4-wf3-param'])
+
+T('Parameter aus dem Graphen ablesen', """Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**
 
 [[Bild wf-ablesen]]
 
 [[Klick]]
 
-| Was ablesen? | [[+]] Ergebnis |
-| höchster Funktionswert | a = 1,5 |
-| Schwingungen in [0; 2π] | b = 2 |
-| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |
+Der höchste Funktionswert ist 1,5, also ist a = 1,5.
+
+Im Intervall [0; 2π] liegen zwei Schwingungen, also ist b = 2. Kontrolle: Eine Schwingung dauert π.
+
+~ b = [[2π | T]] = [[2π | π]] = 2
+
+Die Funktionsgleichung lautet:
+
+~ f(x) = 1,5 · sin(2x)
+
+**Ein anderer Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?**
 
 [[Klick]]
 
-Also ist f(x) = 1,5 · sin(2x).
+~ a = 4
+~ b = [[2π | 4π]] = 0,5
+~ f(x) = 4 · sin(0,5x)""")
 
-In der Physik schreibt man die Zeit t und die Parameter r und ω:
-
-~ f(t) = r · sin(ω · t)
-
-In der Mathematik schreibt man meist x und die Parameter a und b:
-
-~ f(x) = a · sin(b · x)
-
-Gemeint ist dasselbe:
-
-| Bedeutung | Physik | Mathe |
-| größter Funktionswert (Amplitude) | r | a |
-| Schwingungen in [0; 2π] | ω | b |
-| Periode | [[2π | ω]] | [[2π | b]] |
-
-**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?
-
-[[Klick]]
-
-a = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x).""")
-
-T('Netzspannung', """Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**
+T('Netzspannung', """Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**
 
 [[Klick]]
 
 [[Bild wf-netz]]
 
-| Frage | [[+]] Antwort |
-| höchste Spannung | Amplitude 325 V |
-| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |
-| Schwingungen pro Sekunde | 1 : 0,02 = 50 |
+Die Amplitude ist 325, die höchste Spannung ist also 325 V. Aus ω = 100π folgt:
+
+~ T = [[2π | 100π]] = 0,02
+
+Eine Schwingung dauert 0,02 s = 20 ms. In einer Sekunde sind das 1 : 0,02 = 50 Schwingungen, die bekannten 50 Hertz.
 
 [[Klick]]
 
-Die 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.
-
-Werte berechnest du mit Technologie, wieder im Bogenmaß:
-
-| Werkzeug | So geht es |
-| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |
-| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |
-
-Nach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.
-
-**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?
+**Wie groß ist die Spannung nach 3 ms?**
 
 [[Klick]]
 
-Nach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1.""")
+~ u(0,003) = 325 · sin(100π · 0,003) ≈ 262,9
 
-A('Übung 2: Ablesen und Kontexte', ['m4-wf4-ab', 'm4-wf4-riesenrad', 'm4-wf4-schaukel', 'm4-wf4-2aus5'])
+Nach 3 ms sind es etwa 262,9 V.
 
-T('Das Wichtigste auf einen Blick', """[[Bild wf-allg-ueberblick]]
+**Mit Technologie:** Im CAS von GeoGebra u(t) := 325 sin(100 π t) eingeben, dann u(0.003) und ≈. Am TI-Nspire Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter, Winkel auf Bogenmaß.""")
+
+A('Übung 2: Ablesen und Kontexte', ['m4-wf3-ablesen', 'm4-wf4-ab', 'm4-wf4-riesenrad', 'm4-wf4-2aus5'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild wf-allg]]
 
 | Parameter | Bedeutung |
-| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |
+| r (a) | Amplitude, größter Funktionswert |
 | ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |
 
 ~ T = [[2π | ω]]
@@ -2937,7 +2950,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild wf-allg-ueberblick]]
 
 A('Selbsttest', ['m4-wf-st2-ablesen', 'm4-wf-st2-2aus5', 'm4-wf-st2-luecke', 'm4-wf-st2-feder'])
 
-PFADE.append({'id': 'v-m4-wf-allg', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.',
+PFADE.append({'id': 'v-m4-wf-allg', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Federpendel als durchgehendes Beispiel, danach eigener Schritt „Allgemein“ mit Graph, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.',
               'titel': 'Winkelfunktionen: Allgemeine Sinusfunktion',
               'beschr': 'Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω '
                         '(Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire '

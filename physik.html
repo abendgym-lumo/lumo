@@ -8825,43 +8825,44 @@ function lgBild(art){let s='';
     s+=abT(X(4.2),Y(100*Math.pow(0.8706,4.2))-14,'K(t) = 100 · 0,8706ᵗ',{s:13,c:LF_B,a:'start'});
     return s}
   if(art==='strahl'){const x0=24,dx=48,E=[-2,-1,0,1,2,3,4],Z=['0,01','0,1','1','10','100','1 000','10 000'],X=e=>x0+(e+2)*dx;
-    s+=svgT(8,22,'Zahl b',{s:13,b:1})+svgT(8,146,'lg b',{s:13,b:1});
+    s+=svgT(8,22,'Zahl b',{s:13,b:1})+svgT(8,146,'log₁₀(b)',{s:13,b:1});
     s+=svgL(X(-2)-10,58,X(4)+16,58,'#333',1.6)+svgL(X(-2)-10,98,X(4)+16,98,'#333',1.6);
     E.forEach((e,i)=>{s+=svgL(X(e),52,X(e),64,'#333',1.6)+svgL(X(e),92,X(e),104,'#333',1.6)+svgT(X(e),46,Z[i],{s:13,a:'middle'})+svgT(X(e),122,abZ(e,0),{s:14,a:'middle',b:1});
       if(i<E.length-1)s+=exPfeil(X(e)+8,72,X(e+1)-8,72,LF_R,1.6)+abT(X(e)+dx/2,86,'· 10',{s:11,c:LF_R,a:'middle'})});
     const k=Math.log10(500);s+=svgL(X(k),58,X(k),66,LF_B,2.2)+svgL(X(k),90,X(k),98,LF_B,2.2)+`<circle cx="${f1(X(k))}" cy="58" r="4.5" fill="${LF_B}"/><circle cx="${f1(X(k))}" cy="98" r="4.5" fill="${LF_B}"/>`;
-    s+=abT(X(k),146,'500 → lg 500 ≈ 2,7',{s:13,c:LF_B,a:'middle'});
+    s+=abT(X(k),146,'500 → log₁₀(500) ≈ 2,7',{s:13,c:LF_B,a:'middle'});
     return s}
   return s}
 /* ---------- Animation: die Zehnerleiter ---------- */
-ANIM.lgleiter={unter:'Die Zehnerleiter: Jede Sprosse höher heißt mal 10. Stell mit dem Regler eine Zahl b ein. Der Kletterer steht auf der Höhe lg b, also bei der Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',init(box){
+ANIM.lgleiter={unter:'Die Zehnerleiter: Jede Sprosse höher heißt mal 10, jede Sprosse tiefer durch 10. Stell mit dem Regler eine Zahl b ein. Der Kletterer steht auf der Höhe log₁₀(b), also bei der Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',init(box){
   box.classList.add('par');let k=Math.log10(500);
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
   const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d ok';inf.append(pf,ps,pd);box.appendChild(inf);
   const c1=animCtl(box);c1.classList.add('par-sl');
-  const Sk=animSlider(c1,'Zahl b',-2,5,0.001,k,v=>'b = '+lgZahl(Math.pow(10,+v)),v=>{k=+v;mal()});
+  const Sk=animSlider(c1,'Zahl b',-6,6,0.001,k,v=>'b = '+lgZahl(Math.pow(10,+v)),v=>{k=+v;mal()});
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
   [['1 000',3],['500',Math.log10(500)],['2',Math.log10(2)],['0,1',-1],['75 000',Math.log10(75000)]].forEach(([n,v])=>animBtn(c2,n,()=>Sk.set(v)));
-  const Z=['0,01','0,1','1','10','100','1\u00a0000','10\u00a0000','100\u00a0000'],H=['10⁻²','10⁻¹','10⁰','10¹','10²','10³','10⁴','10⁵'];
-  function mal(){const Y=e=>318-(e+2)*41,xl=88,xr=130,xm=(xl+xr)/2;let s='';
-    s+=svgT(xl-10,18,'Zahl',{s:14,b:1,a:'end'})+svgT(xr+10,18,'Hochzahl',{s:14,b:1,a:'start'});
-    s+=svgL(xl,Y(-2)+14,xl,Y(5)-10,'#8d6e63',5)+svgL(xr,Y(-2)+14,xr,Y(5)-10,'#8d6e63',5);
-    for(let e=-2;e<=5;e++){s+=svgL(xl,Y(e),xr,Y(e),'#a1887f',4)+svgT(xl-10,Y(e)+5,Z[e+2],{s:15,a:'end'})+svgT(xr+10,Y(e)+5,H[e+2],{s:15,a:'start'});
-      if(e<5)s+=abT(xr+52,Y(e)-15,'· 10',{s:12,c:LF_R,a:'start'})+exPfeil(xr+46,Y(e)-6,xr+46,Y(e+1)+6,LF_R,1.4)}
+  const Z=['0,000001','0,00001','0,0001','0,001','0,01','0,1','1','10','100','1\u00a0000','10\u00a0000','100\u00a0000','1\u00a0000\u00a0000'],H=['10⁻⁶','10⁻⁵','10⁻⁴','10⁻³','10⁻²','10⁻¹','10⁰','10¹','10²','10³','10⁴','10⁵','10⁶'];
+  const VS={6:['Mega (M)','1 MW = 1\u00a0000\u00a0000 W'],3:['Kilo (k)','1 km = 1\u00a0000 m'],'-1':['Dezi (d)','1 dm = 0,1 m'],'-2':['Zenti (c)','1 cm = 0,01 m'],'-3':['Milli (m)','1 mm = 0,001 m'],'-6':['Mikro (µ)','1 µm = 0,000001 m']};
+  function mal(){const Y=e=>396-(e+6)*26,xl=122,xr=162,xm=(xl+xr)/2,VI='#8e24aa';let s='';
     const y=Y(k),b=Math.pow(10,k),ganz=Math.abs(k-Math.round(k))<0.0006;
+    s+=`<rect x="58" y="4" width="234" height="30" rx="8" fill="#eef4fb" stroke="${LF_B}" stroke-width="1.6"/>`+svgT(175,24,'b = '+lgZahl(b)+',  log₁₀(b) '+(ganz?'= ':'≈ ')+abZ(ganz?Math.round(k):k,2),{s:15,b:1,c:LF_B,a:'middle'});
+    s+=svgT(xl-10,58,'Zahl',{s:14,b:1,a:'end'})+svgT(xr+10,58,'Hochzahl',{s:14,b:1,a:'start'})+svgT(262,58,'Vorsilbe',{s:14,b:1,a:'start'});
+    s+=svgL(xl,Y(-6)+10,xl,Y(6)-10,'#8d6e63',5)+svgL(xr,Y(-6)+10,xr,Y(6)-10,'#8d6e63',5);
+    for(let e=-6;e<=6;e++){s+=svgL(xl,Y(e),xr,Y(e),'#a1887f',4)+svgT(xl-10,Y(e)+5,Z[e+6],{s:14,a:'end'})+svgT(xr+10,Y(e)+5,H[e+6],{s:14,a:'start'});
+      if(VS[e])s+=svgT(262,Y(e)+5,VS[e][0],{s:14,b:1,a:'start',c:LF_G});
+      if(e<6)s+=abT(224,Y(e)-9,'· 10',{s:11,c:LF_R,a:'start'})+exPfeil(218,Y(e)-4,218,Y(e+1)+5,LF_R,1.4)+abT(27,Y(e)-9,': 10',{s:11,c:VI,a:'end'})+exPfeil(33,Y(e+1)+4,33,Y(e)-5,VI,1.4)}
     s+=svgL(xl-4,y,xr+4,y,LF_B,2.4,'5 3');
     /* Kletterer */
-    s+=`<g stroke="${LF_R}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${f1(xm)},${f1(y-6)} L${f1(xm)},${f1(y+10)}"/><path d="M${f1(xm)},${f1(y-2)} L${f1(xl+2)},${f1(y-9)} M${f1(xm)},${f1(y-2)} L${f1(xr-2)},${f1(y-9)}"/><path d="M${f1(xm)},${f1(y+10)} L${f1(xm-8)},${f1(y+21)} M${f1(xm)},${f1(y+10)} L${f1(xm+8)},${f1(y+21)}"/></g>`;
+    s+=`<g stroke="${LF_R}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${f1(xm)},${f1(y-6)} L${f1(xm)},${f1(y+10)}"/><path d="M${f1(xm)},${f1(y-2)} L${f1(xl+2)},${f1(y-9)} M${f1(xm)},${f1(y-2)} L${f1(xr-2)},${f1(y-9)}"/><path d="M${f1(xm)},${f1(y+10)} L${f1(xm-8)},${f1(y+20)} M${f1(xm)},${f1(y+10)} L${f1(xm+8)},${f1(y+20)}"/></g>`;
     s+=`<circle cx="${f1(xm)}" cy="${f1(y-15)}" r="8.5" fill="#ffe0b2" stroke="#6d4c41" stroke-width="1.5"/><circle cx="${f1(xm-3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><circle cx="${f1(xm+3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><path d="M${f1(xm-3.5)},${f1(y-12.5)} Q${f1(xm)},${f1(y-9.5)} ${f1(xm+3.5)},${f1(y-12.5)}" fill="none" stroke="#333" stroke-width="1.2"/>`;
-    const yb=Math.max(30,Math.min(312,y));
-    s+=`<rect x="214" y="${f1(yb-24)}" width="112" height="48" rx="8" fill="#eef4fb" stroke="${LF_B}" stroke-width="1.6"/>`+svgT(222,yb-4,'b = '+lgZahl(b),{s:15,b:1,c:LF_B})+svgT(222,yb+17,(ganz?'lg b = ':'lg b ≈ ')+abZ(ganz?Math.round(k):k,2),{s:15,b:1,c:LF_B});
-    const al=`Zehnerleiter. Die Zahl ${lgZahl(b)} steht auf der Höhe ${abZ(k,2)}, also lg ${lgZahl(b)} ≈ ${abZ(k,2)}.`;
-    gd.innerHTML=`<svg viewBox="0 0 332 340" width="332" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    const al=`Zehnerleiter von 10 hoch −6 bis 10 hoch 6 mit den Vorsilben Mikro, Milli, Zenti, Dezi, Kilo und Mega. Die Zahl ${lgZahl(b)} steht auf der Höhe ${abZ(k,2)}, also log₁₀(${lgZahl(b)}) ≈ ${abZ(k,2)}.`;
+    gd.innerHTML=`<svg viewBox="0 0 350 424" width="350" height="424" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
     const z=lgZahl(b),u=Math.floor(k+1e-9);
-    pf.textContent=ganz?`lg ${z} = ${abZ(Math.round(k),0)}`:`lg ${z} ≈ ${abZ(k,2)}`;
-    ps.textContent=ganz?`${z} = 10 hoch ${abZ(Math.round(k),0)}: Die Zahl steht genau auf einer Sprosse.`:`10 hoch ${abZ(k,2)} ≈ ${z}. Die Zahl liegt zwischen ${Z[u+2]} und ${Z[u+3]}, darum liegt lg ${z} zwischen ${abZ(u,0)} und ${abZ(u+1,0)}.`;
-    pd.textContent='Jede Sprosse höher heißt mal 10. Der Logarithmus lg b sagt, auf welcher Höhe b auf der Zehnerleiter steht.'}
+    pf.textContent=ganz?`log₁₀(${z}) = ${abZ(Math.round(k),0)}`:`log₁₀(${z}) ≈ ${abZ(k,2)}`;
+    ps.textContent=ganz?`${z} = 10 hoch ${abZ(Math.round(k),0)}: Die Zahl steht genau auf einer Sprosse.${VS[Math.round(k)]?' Vorsilbe '+VS[Math.round(k)][0]+': '+VS[Math.round(k)][1]+'.':''}`:`10 hoch ${abZ(k,2)} ≈ ${z}. Die Zahl liegt zwischen ${Z[u+6]} und ${Z[u+7]}, darum liegt log₁₀(${z}) zwischen ${abZ(u,0)} und ${abZ(u+1,0)}.`;
+    pd.textContent='Jede Sprosse höher heißt mal 10, jede Sprosse tiefer durch 10 (dasselbe wie mal 10⁻¹). Der Logarithmus log₁₀(b) sagt, auf welcher Höhe b auf der Zehnerleiter steht.'}
   mal()}};
 
 /* ---------- patch148: M4 Exponentialfunktionen, Lernpfad 4 „Zeiten berechnen und die Basis e“ (Johannes 26.12., 16:37) ----------
@@ -8976,7 +8977,7 @@ ANIM.exwette={unter:'Taschengeld-Wette für 30 Tage: Angebot A beginnt mit 10 �
    Cosinusfunktion aus dem Einheitskreis heraus entwickeln, mit Animation; Aufbau wie OneNote M4Normal_Sicherung26 › Trigonometrische
    Funktionen, 13. und 15. Jänner). Eigene Bilder und Zahlen. ANIM.wfschnur (Radius als Schnur um den Kreis), ANIM.wfsinus und
    ANIM.wfcosinus (Punkt am Einheitskreis, der Kreis wird auf der x-Achse abgerollt), Bilder wf-… */
-const WF_S='#c0392b',WF_C='#1f4e9e',WF_G='#1e8449',WF_O='#e67e22',WF_V='#7d3c98';
+const WF_S='#c0392b',WF_C='#1f4e9e',WF_G='#1e8449',WF_O='#e67e22',WF_V='#8e24aa';
 const wfT=(x,y,t,o)=>{o=o||{};return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||13}" text-anchor="${o.a||'middle'}"${o.b?' font-weight="700"':''} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.h==null?3.5:o.h}">${esc(t)}</text>`};
 /* k · π / n als Bruch: Zähler über dem Strich, Nenner darunter; y ist die Oberkante */
 function wfPi(x,y,z,n,o){o=o||{};const s=o.s||12,c=o.c||'#555',g=(a,b)=>b?g(b,a%b):a,k=g(Math.abs(z),n)||1;z/=k;n/=k;
@@ -9004,7 +9005,7 @@ function wfRoll(x,art,o){o=o||{};const R=35,cx=46,cy=104,P2=2*Math.PI;let s='';
   s+=svgL(cx-R-8,cy,cx+R+8,cy,'#888',1.2)+svgL(cx,cy+R+8,cx,cy-R-8,'#888',1.2)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#777" stroke-width="1.8"/>`;
   const c=Math.cos(x),si=Math.sin(x),px=cx+R*c,py=cy-R*si,sin=art==='sin'||art==='beide',cos=art==='cos'||art==='beide';
   /* Winkel x als Bogen am Kreis und als Strecke auf der x-Achse */
-  if(x>0.005){s+=`<path d="${wfBog(cx,cy,R,0,Math.min(x,P2-0.0001))}" fill="none" stroke="${WF_O}" stroke-width="4.5"/>`+svgL(X(0),Y(0),X(x),Y(0),WF_O,4.5)}
+  if(x>0.005){s+=`<path d="${wfBog(cx,cy,R,0,Math.min(x,P2-0.0001))}" fill="none" stroke="${WF_V}" stroke-width="4.5"/>`+svgL(X(0),Y(0),X(x),Y(0),WF_V,4.5)}
   /* Spur der Graphen */
   if(cos)s+=wfKurve(X,Y,Math.cos,0,o.voll?P2:x,WF_C,3);
   if(sin)s+=wfKurve(X,Y,Math.sin,0,o.voll?P2:x,WF_S,3);
@@ -9022,7 +9023,7 @@ function wfRoll(x,art,o){o=o||{};const R=35,cx=46,cy=104,P2=2*Math.PI;let s='';
   if(o.leg){s+=wfT(X(Math.PI/2),Y(1)-7,'sin x',{s:13,b:1,c:WF_S})+wfT(X(P2)+2,Y(1)-7,'cos x',{s:13,b:1,c:WF_C,a:'end'})}
   return s}
 function wfRollAnim(art){const nm=art==='sin'?'Sinus':'Cosinus',wert=art==='sin'?'Höhe':'x-Koordinate';
-  return{unter:art==='sin'?'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Der orange Bogen ist der Winkel x im Bogenmaß. Rechts ist er gleich lang auf der x-Achse abgetragen: Der Kreis wird abgerollt. Die Höhe von P (rot) ist sin x, sie wird über x aufgezeichnet.'
+  return{unter:art==='sin'?'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Der violette Bogen ist der Winkel x im Bogenmaß. Rechts ist er gleich lang auf der x-Achse abgetragen: Der Kreis wird abgerollt. Die Höhe von P (rot) ist sin x, sie wird über x aufgezeichnet.'
       :'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Die x-Koordinate von P (blau) ist cos x. Rechts wird sie über dem Winkel x aufgetragen: So entsteht der Graph der Cosinusfunktion.',
     init(box){box.classList.add('par');const P2=2*Math.PI;let x=0,lauf=false,fertig=false,still=false;
       const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -9062,7 +9063,7 @@ ANIM.wfschnur={unter:'Ein Marienkäfer legt eine Schnur, die so lang ist wie der
     /* Radius (grün) */
     s+=svgL(cx,cy,cx+R,cy,WF_G,3.5)+wfT(cx+R/2,cy+18,'r',{s:16,b:1,c:WF_G});
     /* Schnurstücke */
-    for(let k=0;k<7;k++){const a0=k,a1=Math.min(k+1,m,P2);if(a1<=a0)break;const col=k===6?WF_V:k%2?WF_O:WF_S;
+    for(let k=0;k<7;k++){const a0=k,a1=Math.min(k+1,m,P2);if(a1<=a0)break;const col=k===6?WF_V:k%2?WF_C:WF_S;
       s+=`<path d="${wfBog(cx,cy,R,a0,a1)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="butt"/>`;
       if(a1>=a0+0.999||(k===6&&m>=P2)){const am=(a0+a1)/2,[lx,ly]=pt(am,R+20);s+=k===6?wfT(lx-4,ly+2,'Rest',{s:13,b:1,c:col,a:'start'})+wfT(lx-4,ly+18,'≈ 0,28',{s:13,b:1,c:col,a:'start'}):wfT(lx,ly+5,String(k+1),{s:16,b:1,c:col})}}
     /* erstes Stück: Winkel 1 im Bogenmaß */
@@ -9097,9 +9098,9 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=svgL(cx-R-18,cy,cx+R+26,cy,'#444',1.4,'6 4')+wfT(cx+R+26,cy-7,'Achse',{s:12,a:'end',c:'#444'});
     const [gx,gy]=pt(a);
     /* Winkel ab der Waagrechten (rechts) gegen den Uhrzeigersinn */
-    s+=`<path d="${wfBog(cx,cy,30,0,a-0.12)}" fill="none" stroke="${WF_O}" stroke-width="2.4"/>`;
-    {const [ex,ey]=pt(a,30),[bx,by]=pt(a-0.22,30);s+=wPfeilS([ex,ey],[bx,by],4.5,WF_O)}
-    s+=wfT(cx+46*Math.cos(1.25),cy-46*Math.sin(1.25)+4,'150°',{s:14,b:1,c:'#b35900'});
+    s+=`<path d="${wfBog(cx,cy,30,0,a-0.12)}" fill="none" stroke="${WF_V}" stroke-width="2.4"/>`;
+    {const [ex,ey]=pt(a,30),[bx,by]=pt(a-0.22,30);s+=wPfeilS([ex,ey],[bx,by],4.5,WF_V)}
+    s+=wfT(cx+46*Math.cos(1.25),cy-46*Math.sin(1.25)+4,'150°',{s:14,b:1,c:WF_V});
     s+=svgL(cx,cy,gx,gy,WF_G,3)+wfT((cx+gx)/2+4,(cy+gy)/2+18,'30 m',{s:13,b:1,c:WF_G});
     s+=svgL(gx,gy,gx,gy+6,'#333',1.6)+`<rect x="${f1(gx-9)}" y="${f1(gy+6)}" width="18" height="13" rx="3" fill="#f4b400" stroke="#333" stroke-width="1.4" opacity=".85"/>`;
     s+=svgL(gx,cy,gx,gy,WF_S,4)+wfT(gx-12,(cy+gy)/2+9,'h',{s:16,b:1,c:WF_S,a:'end'})+`<circle cx="${f1(gx)}" cy="${f1(gy)}" r="3.5" fill="#111"/>`;
@@ -9108,7 +9109,7 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     return s}
   if(art==='bogen'){const cx=150,cy=150,R=110,a=1.2,pt=(w,r)=>[cx+(r||R)*Math.cos(w),cy-(r||R)*Math.sin(w)],[ax,ay]=pt(a);
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#999" stroke-width="2"/>`;
-    s+=`<path d="M${cx} ${cy} L${cx+R} ${cy} ${wfBog(cx,cy,R,0,a).replace(/^M[^A]*/,'')} Z" fill="rgba(230,126,34,.10)"/>`;
+    s+=`<path d="M${cx} ${cy} L${cx+R} ${cy} ${wfBog(cx,cy,R,0,a).replace(/^M[^A]*/,'')} Z" fill="rgba(142,36,170,.07)"/>`;
     s+=svgL(cx,cy,cx+R,cy,WF_G,3.5)+svgL(cx,cy,ax,ay,WF_G,3.5)+wfT(cx+R/2,cy+20,'r',{s:17,b:1,c:WF_G})+wfT((cx+ax)/2-12,(cy+ay)/2+2,'r',{s:17,b:1,c:WF_G,a:'end'});
     s+=`<path d="${wfBog(cx,cy,R,0,a)}" fill="none" stroke="${WF_S}" stroke-width="6"/>`;
     {const [lx,ly]=pt(a/2,R+18);s+=wfT(lx+2,ly+6,'b',{s:18,b:1,c:WF_S,a:'start'})}
@@ -9126,8 +9127,8 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=wfT(X(2.35)+6,Y(0.92),'sin x',{s:14,b:1,c:WF_S,a:'start'})+wfT(X(5.45),Y(0.98),'cos x',{s:14,b:1,c:WF_C,a:'end'});
     return s}
   if(art==='periode'){const F=wfAx({xa:-0.15,xb:4*Math.PI+0.2,y0:-1.35,y1:1.6,ux:24.5,uy:62,ox:22,oy:236,n:1,lu:240,xn:'x'}),X=F.X,Y=F.Y;s+=F.s;
-    s+=wfKurve(X,Y,Math.sin,0,P2,WF_S,3.2)+wfKurve(X,Y,Math.sin,P2,4*Math.PI,WF_O,3.2)+wfKurve(X,Y,Math.sin,-0.15,0,WF_S,3.2,'4 4')+wfKurve(X,Y,Math.sin,4*Math.PI,4*Math.PI+0.2,WF_O,3.2,'4 4');
-    s+=ex2Klammer(X(0),X(P2),Y(1)-14,'1. Runde: 2π',WF_S,true)+ex2Klammer(X(P2),X(4*Math.PI),Y(1)-14,'2. Runde: 2π',WF_O,true);
+    s+=wfKurve(X,Y,Math.sin,0,P2,WF_S,3.2)+wfKurve(X,Y,Math.sin,P2,4*Math.PI,WF_V,3.2)+wfKurve(X,Y,Math.sin,-0.15,0,WF_S,3.2,'4 4')+wfKurve(X,Y,Math.sin,4*Math.PI,4*Math.PI+0.2,WF_V,3.2,'4 4');
+    s+=ex2Klammer(X(0),X(P2),Y(1)-14,'1. Runde: 2π',WF_S,true)+ex2Klammer(X(P2),X(4*Math.PI),Y(1)-14,'2. Runde: 2π',WF_V,true);
     s+=lfP(X,Y,[1,Math.sin(1)],'#222',4)+lfP(X,Y,[1+P2,Math.sin(1)],'#222',4)+svgL(X(1),Y(Math.sin(1)),X(1+P2),Y(Math.sin(1)),'#555',1.4,'4 4');
     s+=wfT(X(1+Math.PI),Y(Math.sin(1))-6,'gleiche Höhe',{s:12,b:1,c:'#444'});
     return s}
@@ -9139,8 +9140,8 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#555" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="5" fill="#333"/>`;
     s+=svgL(cx-R-20,cy,cx+R+20,cy,'#444',1.3,'6 4')+svgL(10,cy+R+4,330,cy+R+4,'#6b7a3a',3)+exPfeil(250,cy+R+24,320,cy+R+24,'#333',2)+wfT(285,cy+R+18,'Fahrtrichtung',{s:12,c:'#333'});
     const a=2,[vx,vy]=[cx-R*Math.cos(a),cy-R*Math.sin(a)];
-    s+=`<path d="M${cx-R+14} ${cy} A${R-14} ${R-14} 0 0 1 ${f1(cx-(R-14)*Math.cos(a))} ${f1(cy-(R-14)*Math.sin(a))}" fill="none" stroke="${WF_O}" stroke-width="2.6"/>`;
-    s+=wfT(cx-(R-34)*Math.cos(1),cy-(R-34)*Math.sin(1)+5,'x = 2',{s:13,b:1,c:'#b35900'});
+    s+=`<path d="M${cx-R+14} ${cy} A${R-14} ${R-14} 0 0 1 ${f1(cx-(R-14)*Math.cos(a))} ${f1(cy-(R-14)*Math.sin(a))}" fill="none" stroke="${WF_V}" stroke-width="2.6"/>`;
+    s+=wfT(cx-(R-34)*Math.cos(1),cy-(R-34)*Math.sin(1)+5,'x = 2',{s:13,b:1,c:WF_V});
     s+=svgL(cx,cy,vx,vy,WF_G,2.4)+svgL(vx,cy,vx,vy,WF_S,4)+wfT(vx+8,(cy+vy)/2+5,'h',{s:16,b:1,c:WF_S,a:'start'})+`<circle cx="${f1(vx)}" cy="${f1(vy)}" r="5" fill="#111"/>`+wfT(vx+8,vy-6,'Ventil',{s:12,b:1,a:'start'});
     s+=`<circle cx="${cx-R}" cy="${cy}" r="4" fill="none" stroke="#111" stroke-width="1.6"/>`+wfT(cx-R-6,cy+18,'Start',{s:12,a:'end',c:'#444'});
     s+=wfT(8,22,'Rad dreht im Uhrzeigersinn',{s:13,b:1,a:'start'});
@@ -9163,7 +9164,7 @@ function wfTtxt(w){const T=2*Math.PI/w,q=2/w;const nice=Math.abs(q*4-Math.round(
   return (N===1?pz:pz+'/'+N)+' ≈ '+abZ(T,2)}
 /* ---------- Animation: Federpendel schreibt auf einen Papierstreifen ---------- */
 ANIM.wffeder={unter:'Ein Körper schwingt an einer Feder auf und ab. Sein Stift schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. So entsteht die Auslenkung f(t) = r · sin(ω · t) abhängig von der Zeit t. Jede Schwingung hat eine andere Farbe.',init(box){
-  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=2,t=0,lauf=false,fertig=false,still=false;
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=1,t=0,lauf=false,fertig=false,still=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const Y=v=>Y0-v*uy;
@@ -9235,6 +9236,26 @@ ANIM.wfparam={unter:'f(t) = r · sin(ω · t): r ist die Amplitude (größter We
   mal()}};
 /* ---------- Bilder ---------- */
 function wfBild2(art){let s='';const P2=2*Math.PI;
+/*wf257*/
+  if(art==='umrechnen'){const box=(x,a,b)=>`<rect x="${x}" y="52" width="96" height="60" rx="8" fill="#eef2ff" stroke="#2a3f7a" stroke-width="1.5"/>`+wfT(x+48,76,a,{s:14,c:'#222',h:0})+wfT(x+48,101,b,{s:19,b:1,c:'#222',h:0});
+    const br=(x,y,z,n,c)=>wfT(x-15,y+5,'·',{s:18,b:1,c})+wfT(x+6,y-5,z,{s:14,b:1,c})+svgL(x-10,y,x+22,y,c,1.5)+wfT(x+6,y+15,n,{s:14,b:1,c});
+    s+=box(6,'Grad','180°')+box(218,'Bogenmaß','π')+exPfeil(106,70,214,70,WF_S,2.4)+exPfeil(214,96,106,96,WF_C,2.4)+br(156,42,'π','180°',WF_S)+br(156,122,'180°','π',WF_C);
+    return s}
+  if(art==='omega'){const F=wfAx({xa:0,xb:P2+0.15,y0:-2.4,y1:3.5,ux:46,uy:36,ox:34,oy:252,lu:256,xn:'t',yl:[2,1,-1,-2],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>2*Math.sin(2*t),0,P2,WF_S,3.2);
+    s+=ex2Klammer(X(0),X(Math.PI),Y(2.3),'T = π',WF_S,true)+ex2Klammer(X(0),X(P2),Y(2.95),'T = 2π',WF_C,true);
+    s+=wfT(8,16,'2 · sin(t)',{s:13,b:1,a:'start',c:WF_C})+wfT(100,16,'2 · sin(2t)',{s:13,b:1,a:'start',c:WF_S});
+    return s}
+  if(art==='allg'){const ox=40,oy=130,A=78,TT=190,X=t=>ox+t*TT,Y=y=>oy-y*A;
+    s+=exPfeil(ox-8,oy,ox+300,oy,'#333',1.5)+exPfeil(ox,oy+A+18,ox,18,'#333',1.5)+wfT(ox+298,oy-9,'t',{s:15,b:1,a:'end'})+wfT(ox+8,24,'f(t)',{s:15,b:1,a:'start'});
+    s+=svgL(ox,Y(1),X(1.45),Y(1),'#999',1,'4 4')+svgL(ox,Y(-1),X(1.45),Y(-1),'#999',1,'4 4')+svgL(X(1),Y(0),X(1),Y(-1)+34,'#999',1,'4 4');
+    s+=wfKurve(X,Y,t=>Math.sin(P2*t),0,1.45,WF_C,3.2);
+    [[1,'r'],[-1,'−r']].forEach(([v,t])=>s+=svgL(ox-4,Y(v),ox+4,Y(v),'#333',1.5)+wfT(ox-8,Y(v)+5,t,{s:15,b:1,a:'end'}));
+    s+=svgL(X(1),oy-4,X(1),oy+4,'#333',1.5)+wfT(X(1)+9,oy+19,'T',{s:15,b:1,a:'start'})+wfT(ox-8,oy+18,'0',{s:14,b:1,a:'end'});
+    s+=exPfeil(X(0.25),oy,X(0.25),Y(1)+4,WF_S,2.4)+wfT(X(0.25)+8,Y(0.45),'r',{s:15,b:1,a:'start',c:WF_S});
+    {const y=Y(-1)+26;s+=exPfeil(X(0.5),y,X(1)-1,y,WF_S,2.2)+exPfeil(X(0.5),y,ox+1,y,WF_S,2.2)+wfT(X(0.5),y-6,'Periode T',{s:14,b:1,c:WF_S})}
+    return s}
+/*wf257e*/
   if(art==='amplitude'){const F=wfAx({xa:0,xb:P2+0.15,y0:-3.4,y1:3.5,ux:46,uy:34,ox:34,oy:272,lu:276,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
     s+=wfKurve(X,Y,Math.sin,0,P2,'#8a93a5',2.2,'5 4')+wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>3*Math.sin(t),0,P2,WF_S,3.2);
     [[2,WF_C],[3,WF_S]].forEach(([v,c])=>{s+=svgL(X(0),Y(v),X(Math.PI/2),Y(v),c,1.4,'4 4')+lfP(X,Y,[Math.PI/2,v],c,4)});
@@ -9260,7 +9281,7 @@ function wfBild2(art){let s='';const P2=2*Math.PI;
     s+=wfT(X(0)-4,Y(-380)+16,'0',{s:12,c:'#555',h:3,a:'end'});
     [325,-325].forEach(v=>{s+=svgL(X(0)-3,Y(v),X(0)+3,Y(v),'#222',1.2)+wfT(X(0)-6,Y(v)+4,(v<0?'−':'')+'325',{s:12,a:'end',c:'#555',h:3})});
     s+=wfWellen(X,Y,325,P2/20,0,40,WF_C,WF_O,3.2);
-    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(3)+8,Y(u3)+18,'(3 | 263)',{s:12,b:1,a:'start',c:'#111'});
+    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(0)-6,Y(u3)+4,'263',{s:12,b:1,a:'end',c:'#111',h:3})+wfT(X(3),Y(0)+15,'3',{s:12,b:1,c:'#111',h:3});
     s+=svgL(X(0),Y(325),X(5),Y(325),WF_S,1.3,'4 4')+ex2Klammer(X(20),X(40),Y(372),'T = 20 ms',WF_O,true);
     s+=wfT(X(41)+6,Y(0)-8,'t in ms',{s:13,a:'end',c:'#222'})+wfT(X(0)+8,Y(400)-2,'u in V',{s:13,a:'start',c:'#222'});
     return s}
@@ -11443,7 +11464,7 @@ const BILDER={
  'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
  'lg-sparbuch':{w:340,h:300,neben:true,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
  'lg-koffein':{w:340,h:300,neben:true,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
- 'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, lg 500 ≈ 2,7.',svg:()=>lgBild('strahl')},
+ 'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, log₁₀(500) ≈ 2,7.',svg:()=>lgBild('strahl')},
  'ex4-oetzi':{w:340,h:320,neben:true,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
  'ex4-lsg-c14':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden. Rot gestrichelt die Linie bei 70 %, sie schneidet den Graphen bei t ≈ 2,95, also vor etwa 2 950 Jahren.',svg:()=>ex4Bild('lsg-c14')},
  'ex4-lambda':{w:340,h:300,neben:true,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
@@ -11456,18 +11477,21 @@ const BILDER={
  'ex5-auto':{w:340,h:300,neben:true,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
  'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
  'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
- 'wf-riesenrad':{w:340,h:300,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
- 'wf-bogen':{w:300,h:300,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
- 'wf-verschoben':{w:350,h:300,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
- 'wf-periode':{w:350,h:280,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π orange und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
- 'wf-ueberblick':{w:350,h:196,alt:'Einheitskreis mit dem Punkt P beim Winkel x ≈ 2,09 (120 Grad): sin x ist die y-Koordinate (rot), cos x die x-Koordinate (blau). Rechts die Graphen von sin x (rot) und cos x (blau) von 0 bis 2π, der orange Bogen am Kreis ist so lang wie die orange Strecke auf der x-Achse.',svg:()=>wfBild('ueberblick')},
+ 'wf-riesenrad':{w:340,h:300,neben:true,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
+ 'wf-bogen':{w:300,h:300,neben:true,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
+ 'wf-verschoben':{w:350,h:300,neben:true,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
+ 'wf-periode':{w:350,h:280,neben:true,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π violett und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
+ 'wf-ueberblick':{w:350,h:196,alt:'Einheitskreis mit dem Punkt P beim Winkel x ≈ 2,09 (120 Grad): sin x ist die y-Koordinate (rot), cos x die x-Koordinate (blau). Rechts die Graphen von sin x (rot) und cos x (blau) von 0 bis 2π, der violette Bogen am Kreis ist so lang wie die violette Strecke auf der x-Achse.',svg:()=>wfBild('ueberblick')},
  'wf-t-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei x = 0 mit dem Wert 1, hat Nullstellen bei π/2 und 3π/2, den Wert −1 bei π und endet bei 2π wieder mit 1.',svg:()=>wfBild('t-welche')},
  'wf-pk-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei 0 mit dem Wert 0 und fällt, hat bei π/2 den Wert −1, bei π eine Nullstelle, bei 3π/2 den Wert 1 und endet bei 2π mit 0.',svg:()=>wfBild('pk-welche')},
  'wf-ventil':{w:340,h:290,alt:'Fahrradrad, das nach rechts rollt und sich dabei im Uhrzeigersinn dreht. Das Ventil startet hinten auf Höhe der Achse und ist nach einer Drehung um x = 2 rechts oben. Seine Höhe h über der Achse ist rot eingezeichnet.',svg:()=>wfBild('ventil')},
- 'wf-amplitude':{w:350,h:304,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
- 'wf-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
+ 'wf-umrechnen':{w:320,h:146,neben:true,alt:'Umrechnen: 180 Grad entsprechen π im Bogenmaß. Roter Pfeil von Grad ins Bogenmaß: mal π durch 180 Grad. Blauer Pfeil zurück: mal 180 Grad durch π.',svg:()=>wfBild2('umrechnen')},
+ 'wf-omega':{w:350,h:284,neben:true,alt:'Graphen von 2 · sin(t) (blau) und 2 · sin(2t) (rot) von 0 bis 2π. Beide schwanken zwischen −2 und 2. Die blaue Schwingung dauert 2π, die rote nur π.',svg:()=>wfBild2('omega')},
+ 'wf-allg':{w:350,h:246,neben:true,alt:'Allgemeiner Graph von f(t) = r · sin(ω · t). Auf der senkrechten Achse sind r und −r markiert, auf der waagrechten Achse die Periode T, nach der eine Schwingung fertig ist.',svg:()=>wfBild2('allg')},
+ 'wf-amplitude':{w:350,h:304,neben:true,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
+ 'wf-ablesen':{w:350,h:282,neben:true,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
  'wf-allg-ueberblick':{w:350,h:294,alt:'Graph von f(t) = r · sin(ω · t) mit r = 2 und ω = 2 von 0 bis 2π. Ein Pfeil von der t-Achse bis zum höchsten Wert zeigt die Amplitude r. Eine Klammer von 0 bis π zeigt die Periode T. Die erste Schwingung ist blau, die zweite orange.',svg:()=>wfBild2('allg-ueberblick')},
- 'wf-netz':{w:350,h:286,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
+ 'wf-netz':{w:350,h:286,neben:true,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
  'wf-t-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(t) = r · sin(ω · t) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2,5, der tiefste −2,5. Im Intervall passen drei ganze Schwingungen, Nullstellen bei allen Vielfachen von π/3.',svg:()=>wfBild2('t-ablesen')},
  'wf-t-ab':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 4π mit Gitter. Der höchste Wert 1,5 wird bei π angenommen, der tiefste Wert −1,5 bei 3π. Nullstellen bei 0, 2π und 4π: Eine Schwingung dauert 4π.',svg:()=>wfBild2('t-ab')},
  'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
@@ -13706,11 +13730,11 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M4 Winkelfunktionen */
-  wfschnur: { k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
-  wfsinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
-  wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
-  wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
-  wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
+  wfschnur: { neben: true, k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
+  wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
+  wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
+  wffeder: { neben: true, k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm hat auf den Papierstreifen die Kurve f(t) = 2 · sin(t) geschrieben. Eine Schwingung dauert 2π ≈ 6,28 s.' },
+  wfparam: { neben: true, k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
   trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
@@ -13755,7 +13779,7 @@ const SK_FOTO = {
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
-  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
+  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist log₁₀(500) ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { neben: true, k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { neben: true, k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, also um 100 % größer.' },
@@ -13836,7 +13860,7 @@ const SK_FOTO = {
   quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
   nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
   /* M8 */
-  einheitskreis: { ohne: '2. Quadrant' },
+  einheitskreis: { neben: true, ohne: '2. Quadrant' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
@@ -13974,7 +13998,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-ex-(halbwert|log|zeit|linexp)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {

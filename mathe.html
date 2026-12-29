@@ -7382,75 +7382,75 @@ const BANK=[
  hint:'Verdopplungszeit 3 Stunden. Für den Faktor pro Stunde gilt a³ = 2.'},
 /* --- Exponentialfunktionen 3: Logarithmus und Exponentialgleichungen (v-m4-ex-log), Johannes 26.12.2026, 16:37 („Log nur kurz“) --- */
 {id:'m4-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1, FA 5.5',ti:'Logarithmen ohne Taschenrechner',text:'Ergänze die Tabelle ohne Taschenrechner. Schreibe die Zahl b dazu als Zehnerpotenz.',
- tab:[['Zahl b','lg b'],['10 000','?4'],['0,001','?−3'],['1','?0'],['100 000','?5'],['?0.1','−1'],['?1000000','6']],gen:0,
+ tab:[['Zahl b','log₁₀(b)'],['10 000','?4'],['0,001','?−3'],['1','?0'],['100 000','?5'],['?0.1','−1'],['?1000000','6']],gen:0,
  fb:['10 000 = 10⁴','0,001 = 10⁻³','1 = 10⁰','100 000 = 10⁵','10⁻¹ = 0,1','10⁶ = 1 000 000'],
- fe:{1:[['3','Das Vorzeichen fehlt: 0,001 = 10⁻³, also lg 0,001 = −3.']],2:[['1','10¹ = 10, nicht 1. Es gilt 10⁰ = 1, also lg 1 = 0.']],4:[['-10','lg b = −1 heißt 10⁻¹ = b, also b = 0,1.']]},
+ fe:{1:[['3','Das Vorzeichen fehlt: 0,001 = 10⁻³, also log₁₀(0,001) = −3.']],2:[['1','10¹ = 10, nicht 1. Es gilt 10⁰ = 1, also log₁₀(1) = 0.']],4:[['-10','log₁₀(b) = −1 heißt 10⁻¹ = b, also b = 0,1.']]},
  hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
- lsg:'10 000 = 10⁴: lg 10 000 = 4\n0,001 = 10⁻³: lg 0,001 = −3\n1 = 10⁰: lg 1 = 0\n100 000 = 10⁵: lg 100 000 = 5\nlg b = −1: b = 10⁻¹ = 0,1\nlg b = 6: b = 10⁶ = 1 000 000'},
-{id:'m4-ex3-zwischen',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwischen welchen Zahlen?',text:'lg 4 500 liegt zwischen {{3 und 4|4 und 5|2 und 3}}, lg 0,02 liegt zwischen {{−2 und −1|−1 und 0|1 und 2}}.',
+ lsg:'10 000 = 10⁴: log₁₀(10 000) = 4\n0,001 = 10⁻³: log₁₀(0,001) = −3\n1 = 10⁰: log₁₀(1) = 0\n100 000 = 10⁵: log₁₀(100 000) = 5\nlg b = −1: b = 10⁻¹ = 0,1\nlg b = 6: b = 10⁶ = 1 000 000'},
+{id:'m4-ex3-zwischen',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwischen welchen Zahlen?',text:'log₁₀(4 500) liegt zwischen {{3 und 4|4 und 5|2 und 3}}, log₁₀(0,02) liegt zwischen {{−2 und −1|−1 und 0|1 und 2}}.',
  fb:['4 500 liegt zwischen 1 000 = 10³ und 10 000 = 10⁴.','0,02 liegt zwischen 0,01 = 10⁻² und 0,1 = 10⁻¹.'],
  hint:'Zwischen welchen Zehnerpotenzen liegt die Zahl?',
- lsg:'1 000 < 4 500 < 10 000, also 3 < lg 4 500 < 4 (genau ≈ 3,653).\n0,01 < 0,02 < 0,1, also −2 < lg 0,02 < −1 (genau ≈ −1,699).'},
+ lsg:'1 000 < 4 500 < 10 000, also 3 < log₁₀(4 500) < 4 (genau ≈ 3,653).\n0,01 < 0,02 < 0,1, also −2 < log₁₀(0,02) < −1 (genau ≈ −1,699).'},
 {id:'m4-ex3-schritt',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Schritt für Schritt: 3ˣ = 50',
  text:'Löse die Gleichung 3ˣ = 50 in Schritten mit dem Taschenrechner.',teile:[
- {text:'Berechne lg 50. Runde auf vier Nachkommastellen.',f:'1.6990',u:'',tol:0.0002,pkt:1,lsg:'lg 50 ≈ 1,6990 (Taste log)',err:[['3.912','Das ist ln 50. Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
- {text:'Berechne lg 3. Runde auf vier Nachkommastellen.',f:'0.4771',u:'',tol:0.0003,pkt:1,lsg:'lg 3 ≈ 0,4771',err:[['1.0986','Das ist ln 3. Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
- {text:'Berechne x = lg 50 : lg 3. Runde auf drei Nachkommastellen.',f:'3.561',u:'',tol:0.0004,pkt:1,lsg:'x = lg 50 : lg 3 ≈ 1,6990 : 0,4771 ≈ 3,561\nProbe: 3 hoch 3,561 ≈ 50',err:[['1.222','Das ist lg(50 : 3). Richtig ist lg 50 : lg 3 ≈ 3,561.'],['16.667','50 : 3 ist ohne Logarithmus. Richtig ist x = lg 50 : lg 3 ≈ 3,561.']]}],
- hint:'3ˣ = 50 | lg, dann x · lg 3 = lg 50, also x = lg 50 : lg 3.'},
+ {text:'Berechne log₁₀(50). Runde auf vier Nachkommastellen.',f:'1.6990',u:'',tol:0.0002,pkt:1,lsg:'log₁₀(50) ≈ 1,6990 (Taste log)',err:[['3.912','Das ist ln(50). Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
+ {text:'Berechne log₁₀(3). Runde auf vier Nachkommastellen.',f:'0.4771',u:'',tol:0.0003,pkt:1,lsg:'log₁₀(3) ≈ 0,4771',err:[['1.0986','Das ist ln(3). Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
+ {text:'Berechne x = log₁₀(50) : log₁₀(3). Runde auf drei Nachkommastellen.',f:'3.561',u:'',tol:0.0004,pkt:1,lsg:'x = log₁₀(50) : log₁₀(3) ≈ 1,6990 : 0,4771 ≈ 3,561\nProbe: 3 hoch 3,561 ≈ 50',err:[['1.222','Das ist log₁₀(50 : 3). Richtig ist log₁₀(50) : log₁₀(3) ≈ 3,561.'],['16.667','50 : 3 ist ohne Logarithmus. Richtig ist x = log₁₀(50) : log₁₀(3) ≈ 3,561.']]}],
+ hint:'3ˣ = 50 | log₁₀, dann x · log₁₀(3) = log₁₀(50), also x = log₁₀(50) : log₁₀(3).'},
 {id:'m4-ex3-loesen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Exponentialgleichungen',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'1,08ˣ = 3',f:'14.27',u:'',tol:0.0006,pkt:1,lsg:'x = lg 3 : lg 1,08 ≈ 14,27',err:[['0.44','Das ist lg(3 : 1,08). Richtig ist lg 3 : lg 1,08 ≈ 14,27.'],['2.78','3 : 1,08 ist ohne Logarithmus. Richtig ist x = lg 3 : lg 1,08 ≈ 14,27.']]},
- {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = lg 0,1 : lg 0,5 = (−1) : (−0,3010) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = lg 0,1 : lg 0,5 ≈ 3,32.']]},
- {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = lg 1 000 : lg 2 = 3 : 0,3010 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = lg 1 000 : lg 2 ≈ 9,97.'],['0.33','Das ist lg 2 : lg 1 000, verkehrt herum. Richtig ist lg 1 000 : lg 2 ≈ 9,97.']]}],
- hint:'aˣ = b hat die Lösung x = lg b : lg a.'},
+ {text:'1,08ˣ = 3',f:'14.27',u:'',tol:0.0006,pkt:1,lsg:'x = log₁₀(3) : log₁₀(1,08) ≈ 14,27',err:[['0.44','Das ist log₁₀(3 : 1,08). Richtig ist log₁₀(3) : log₁₀(1,08) ≈ 14,27.'],['2.78','3 : 1,08 ist ohne Logarithmus. Richtig ist x = log₁₀(3) : log₁₀(1,08) ≈ 14,27.']]},
+ {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = log₁₀(0,1) : log₁₀(0,5) = (−1) : (−0,3010) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = log₁₀(0,1) : log₁₀(0,5) ≈ 3,32.']]},
+ {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = log₁₀(1 000) : log₁₀(2) = 3 : 0,3010 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = log₁₀(1 000) : log₁₀(2) ≈ 9,97.'],['0.33','Das ist log₁₀(2) : log₁₀(1 000), verkehrt herum. Richtig ist log₁₀(1 000) : log₁₀(2) ≈ 9,97.']]}],
+ hint:'aˣ = b hat die Lösung x = log₁₀(b) : log₁₀(a).'},
 {id:'m4-ex3-rechnung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Welche Rechnung?',text:'Mit welcher Rechnung erhält man die Lösung der Gleichung 1,2ˣ = 5?',
- opts:['x = lg 5 : lg 1,2','x = lg(5 : 1,2)','x = lg 1,2 : lg 5','x = lg 5 : 1,2','x = 5 : 1,2'],
- fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: lg(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · lg 1,2 = lg 5.','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
- hint:'Wende auf beiden Seiten lg an. Die Hochzahl wird zum Faktor.',
- lsg:'1,2ˣ = 5 | lg\nx · lg 1,2 = lg 5\nx = lg 5 : lg 1,2 ≈ 8,83'},
+ opts:['x = log₁₀(5) : log₁₀(1,2)','x = log₁₀(5 : 1,2)','x = log₁₀(1,2) : log₁₀(5)','x = log₁₀(5) : 1,2','x = 5 : 1,2'],
+ fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: log₁₀(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · log₁₀(1,2) = log₁₀(5).','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
+ hint:'Wende auf beiden Seiten log₁₀ an. Die Hochzahl wird zum Faktor.',
+ lsg:'1,2ˣ = 5 | log₁₀\nx · log₁₀(1,2) = log₁₀(5)\nx = log₁₀(5) : log₁₀(1,2) ≈ 8,83'},
 {id:'m4-ex3-sparbuch',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Sparbuch',
  text:'Tom legt 5 000 € mit 2,5 % Zinsen pro Jahr an. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
- {text:'Nach wie vielen Jahren wären es laut K(t) = 5 000 · 1,025ᵗ genau 8 000 €? Runde auf zwei Nachkommastellen.',f:'19.03',u:'',tol:0.0003,pkt:1,lsg:'5 000 · 1,025ᵗ = 8 000 | : 5 000\n1,025ᵗ = 1,6 | lg\nt = lg 1,6 : lg 1,025 ≈ 19,03',err:[['24','Das wären immer 125 € Zinsen pro Jahr, ohne Zinseszins. Mit Zinseszins: t = lg 1,6 : lg 1,025 ≈ 19,03.']]},
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 5 000 · 1,025ᵗ genau 8 000 €? Runde auf zwei Nachkommastellen.',f:'19.03',u:'',tol:0.0003,pkt:1,lsg:'5 000 · 1,025ᵗ = 8 000 | : 5 000\n1,025ᵗ = 1,6 | log₁₀\nt = log₁₀(1,6) : log₁₀(1,025) ≈ 19,03',err:[['24','Das wären immer 125 € Zinsen pro Jahr, ohne Zinseszins. Mit Zinseszins: t = log₁₀(1,6) : log₁₀(1,025) ≈ 19,03.']]},
  {text:'Nach wie vielen ganzen Jahren hat Tom zum ersten Mal mehr als 8 000 €?',f:'20',u:'',tol:0.001,pkt:1,lsg:'Nach 19 Jahren sind es 5 000 · 1,025¹⁹ ≈ 7 993 €, nach 20 Jahren ≈ 8 193 €.\nAlso nach 20 Jahren.',err:[['19','Nach 19 Jahren sind es erst etwa 7 993 €. Die Zinsen kommen am Jahresende, also erst nach 20 Jahren mehr als 8 000 €.']]}],
- hint:'Zuerst durch 5 000 dividieren, dann lg anwenden.'},
+ hint:'Zuerst durch 5 000 dividieren, dann log₁₀ anwenden.'},
 {id:'m4-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterien',
  text:'Eine Bakterienkultur wird durch N(t) = 500 · 1,25ᵗ beschrieben (t in Stunden, N(t) Anzahl der Bakterien).',teile:[
- {text:'Nach wie vielen Stunden sind es 5 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'10.32',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 5 000 | : 500\n1,25ᵗ = 10 | lg\nt = lg 10 : lg 1,25 = 1 : 0,0969 ≈ 10,32',err:[['8','5 000 : 500 : 1,25 = 8 ist ohne Logarithmus. Richtig: 1,25ᵗ = 10, t = lg 10 : lg 1,25 ≈ 10,32.'],['0.9','Das ist lg(10 : 1,25). Richtig ist lg 10 : lg 1,25 ≈ 10,32.']]},
- {text:'Nach wie vielen Stunden sind es 1 Million Bakterien? Runde auf zwei Nachkommastellen.',f:'34.06',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 1 000 000 | : 500\n1,25ᵗ = 2 000 | lg\nt = lg 2 000 : lg 1,25 ≈ 34,06'}],
- hint:'Zuerst durch den Anfangswert 500 dividieren, dann lg anwenden.'},
+ {text:'Nach wie vielen Stunden sind es 5 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'10.32',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 5 000 | : 500\n1,25ᵗ = 10 | log₁₀\nt = log₁₀(10) : log₁₀(1,25) = 1 : 0,0969 ≈ 10,32',err:[['8','5 000 : 500 : 1,25 = 8 ist ohne Logarithmus. Richtig: 1,25ᵗ = 10, t = log₁₀(10) : log₁₀(1,25) ≈ 10,32.'],['0.9','Das ist log₁₀(10 : 1,25). Richtig ist log₁₀(10) : log₁₀(1,25) ≈ 10,32.']]},
+ {text:'Nach wie vielen Stunden sind es 1 Million Bakterien? Runde auf zwei Nachkommastellen.',f:'34.06',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 1 000 000 | : 500\n1,25ᵗ = 2 000 | log₁₀\nt = log₁₀(2 000) : log₁₀(1,25) ≈ 34,06'}],
+ hint:'Zuerst durch den Anfangswert 500 dividieren, dann log₁₀ anwenden.'},
 {id:'m4-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen mit Anfangswert',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'4 · 2ˣ = 100 | : 4\n2ˣ = 25 | lg\nx = lg 25 : lg 2 ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
- {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'50 · 0,9ˣ = 20 | : 50\n0,9ˣ = 0,4 | lg\nx = lg 0,4 : lg 0,9 ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
+ {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'4 · 2ˣ = 100 | : 4\n2ˣ = 25 | log₁₀\nx = log₁₀(25) : log₁₀(2) ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
+ {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'50 · 0,9ˣ = 20 | : 50\n0,9ˣ = 0,4 | log₁₀\nx = log₁₀(0,4) : log₁₀(0,9) ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
  hint:'Zuerst durch die Zahl vor der Potenz dividieren.'},
 {id:'m4-ex3-ohne',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Ohne Anfangswert',
  text:'Eine Kundin legt Geld mit 3 % Zinsen pro Jahr an. Wie viel, ist nicht bekannt. Runde auf zwei Nachkommastellen.',teile:[
- {text:'Nach wie vielen Jahren ist das Kapital um 40 % gewachsen?',f:'11.38',u:'',tol:0.0006,pkt:1,lsg:'Der Anfangswert heißt c. Um 40 % gewachsen heißt auf das 1,4-Fache.\nK(t) = c · 1,03ᵗ = 1,4 · c | : c\n1,03ᵗ = 1,4 | lg\nt = lg 1,4 : lg 1,03 ≈ 11,38',err:[['13.33','40 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 1,4.'],['-31','Um 40 % gewachsen heißt auf das 1,4-Fache, nicht auf das 0,4-Fache.']]},
- {text:'Nach wie vielen Jahren hat es sich verdreifacht?',f:'37.17',u:'',tol:0.0003,pkt:1,lsg:'K(t) = c · 1,03ᵗ = 3 · c | : c\n1,03ᵗ = 3 | lg\nt = lg 3 : lg 1,03 ≈ 37,17',err:[['66.67','200 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 3.']]}],
+ {text:'Nach wie vielen Jahren ist das Kapital um 40 % gewachsen?',f:'11.38',u:'',tol:0.0006,pkt:1,lsg:'Der Anfangswert heißt c. Um 40 % gewachsen heißt auf das 1,4-Fache.\nK(t) = c · 1,03ᵗ = 1,4 · c | : c\n1,03ᵗ = 1,4 | log₁₀\nt = log₁₀(1,4) : log₁₀(1,03) ≈ 11,38',err:[['13.33','40 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 1,4.'],['-31','Um 40 % gewachsen heißt auf das 1,4-Fache, nicht auf das 0,4-Fache.']]},
+ {text:'Nach wie vielen Jahren hat es sich verdreifacht?',f:'37.17',u:'',tol:0.0003,pkt:1,lsg:'K(t) = c · 1,03ᵗ = 3 · c | : c\n1,03ᵗ = 3 | log₁₀\nt = log₁₀(3) : log₁₀(1,03) ≈ 37,17',err:[['66.67','200 : 3 ist ohne Zinseszins gerechnet. Richtig ist 1,03ᵗ = 3.']]}],
  hint:'Nenne den unbekannten Anfangswert c. Beim Dividieren durch c fällt er weg.'},
-{id:'m4-ex3-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Aus 5 · 3ᵗ = 40 folgt t = {{lg 8 : lg 3|lg 40 : lg 15|lg(8 : 3)}}. Allgemein folgt aus c · aᵗ = b: t = {{lg(b : c) : lg a|lg b : lg(c · a)|lg(b : c : a)}}.',
- fb:['Zuerst durch 5 dividieren: 3ᵗ = 8. Dann t = lg 8 : lg 3.','Zuerst durch c dividieren: aᵗ = b : c. Dann lg anwenden.'],
+{id:'m4-ex3-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Aus 5 · 3ᵗ = 40 folgt t = {{log₁₀(8) : log₁₀(3)|log₁₀(40) : log₁₀(15)|log₁₀(8 : 3)}}. Allgemein folgt aus c · aᵗ = b: t = {{log₁₀(b : c) : log₁₀(a)|log₁₀(b) : log₁₀(c · a)|log₁₀(b : c : a)}}.',
+ fb:['Zuerst durch 5 dividieren: 3ᵗ = 8. Dann t = log₁₀(8) : log₁₀(3).','Zuerst durch c dividieren: aᵗ = b : c. Dann log₁₀ anwenden.'],
  hint:'Die Hochzahl t gehört nur zu 3 und nicht zu 5.',
- lsg:'5 · 3ᵗ = 40 | : 5\n3ᵗ = 8, also t = lg 8 : lg 3 ≈ 1,89\nc · aᵗ = b | : c\naᵗ = b : c, also t = lg(b : c) : lg a'},
+ lsg:'5 · 3ᵗ = 40 | : 5\n3ᵗ = 8, also t = log₁₀(8) : log₁₀(3) ≈ 1,89\nc · aᵗ = b | : c\naᵗ = b : c, also t = log₁₀(b : c) : log₁₀(a)'},
 {id:'m4-ex3-umformung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Der erste Schritt',text:'Welcher erste Umformungsschritt ist bei der Gleichung 5 · 1,2ˣ = 30 richtig?',
  opts:['1,2ˣ = 6','6ˣ = 30','1,2ˣ = 25','5 · 1,2 · x = 30','1,2ˣ = 150'],
  fb:['','5 · 1,2ˣ ist nicht 6ˣ: Die Hochzahl gehört nur zu 1,2.','Die 5 ist ein Faktor. Man dividiert durch 5, statt 5 abzuziehen.','x steht in der Hochzahl, nicht als Faktor.','Man dividiert durch 5, nicht multipliziert: 30 : 5 = 6.'],
  hint:'Die Hochzahl gehört nur zu 1,2. Was macht man mit dem Faktor 5?',
- lsg:'5 · 1,2ˣ = 30 | : 5\n1,2ˣ = 6\nx = lg 6 : lg 1,2 ≈ 9,83'},
-{id:'m4-ex3-ln',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Mit ln lösen',text:'Die Gleichung 7ˣ = 30 hat die Lösung x = {{ln 30 : ln 7|ln(30 : 7)|ln 7 : ln 30}}. Diese Lösung liegt zwischen {{1 und 2|2 und 3|4 und 5}}.',
- fb:['Mit ln geht es genauso wie mit lg: x = ln 30 : ln 7 = lg 30 : lg 7.','7¹ = 7 und 7² = 49, und 30 liegt dazwischen. Genau: x ≈ 1,748.'],
- hint:'Die Regel x = lg b : lg a gilt genauso mit ln.',
- lsg:'x = ln 30 : ln 7 ≈ 3,401 : 1,946 ≈ 1,748\n7¹ = 7 < 30 < 49 = 7², also liegt x zwischen 1 und 2.'},
-{id:'m4-ex3-st-lg',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'lg 250',text:'Welche Aussage über lg 250 ist richtig?',
- opts:['lg 250 liegt zwischen 2 und 3.','lg 250 = 2,5, denn 250 = 2,5 · 100.','lg 250 liegt zwischen 200 und 300.','lg 250 ist negativ, weil 250 keine Zehnerpotenz ist.','lg 250 = 25, denn 250 = 25 · 10.'],
- fb:['','10 hoch 2,5 ≈ 316, nicht 250. Genau ist lg 250 ≈ 2,398.','lg 250 ist eine Hochzahl: 10² = 100 < 250 < 1 000 = 10³, also zwischen 2 und 3.','Negativ ist lg b nur für Zahlen zwischen 0 und 1.','10²⁵ ist eine riesige Zahl mit 26 Stellen. lg 250 liegt zwischen 2 und 3.'],
+ lsg:'5 · 1,2ˣ = 30 | : 5\n1,2ˣ = 6\nx = log₁₀(6) : log₁₀(1,2) ≈ 9,83'},
+{id:'m4-ex3-ln',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Mit ln lösen',text:'Die Gleichung 7ˣ = 30 hat die Lösung x = {{ln(30) : ln(7)|ln(30 : 7)|ln(7) : ln(30)}}. Diese Lösung liegt zwischen {{1 und 2|2 und 3|4 und 5}}.',
+ fb:['Mit ln geht es genauso wie mit log₁₀: x = ln(30) : ln(7) = log₁₀(30) : log₁₀(7).','7¹ = 7 und 7² = 49, und 30 liegt dazwischen. Genau: x ≈ 1,748.'],
+ hint:'Die Regel x = log₁₀(b) : log₁₀(a) gilt genauso mit ln.',
+ lsg:'x = ln(30) : ln(7) ≈ 3,401 : 1,946 ≈ 1,748\n7¹ = 7 < 30 < 49 = 7², also liegt x zwischen 1 und 2.'},
+{id:'m4-ex3-st-lg',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'log₁₀(250)',text:'Welche Aussage über log₁₀(250) ist richtig?',
+ opts:['log₁₀(250) liegt zwischen 2 und 3.','log₁₀(250) = 2,5, denn 250 = 2,5 · 100.','log₁₀(250) liegt zwischen 200 und 300.','log₁₀(250) ist negativ, weil 250 keine Zehnerpotenz ist.','log₁₀(250) = 25, denn 250 = 25 · 10.'],
+ fb:['','10 hoch 2,5 ≈ 316, nicht 250. Genau ist log₁₀(250) ≈ 2,398.','log₁₀(250) ist eine Hochzahl: 10² = 100 < 250 < 1 000 = 10³, also zwischen 2 und 3.','Negativ ist log₁₀(b) nur für Zahlen zwischen 0 und 1.','10²⁵ ist eine riesige Zahl mit 26 Stellen. log₁₀(250) liegt zwischen 2 und 3.'],
  hint:'Zwischen welchen Zehnerpotenzen liegt 250?',
- lsg:'100 = 10² < 250 < 10³ = 1 000, also 2 < lg 250 < 3 (genau ≈ 2,398).'},
-{id:'m4-ex3-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Aussagen über lg',text:'Welche zwei Aussagen sind richtig?',
- opts:['lg 1 = 0','lg(10ˣ) = x für jede reelle Zahl x','lg(−10) = −1','lg 20 = 2 · lg 10','lg 0 = 0'],
- fb:['10⁰ = 1, also lg 1 = 0.','lg fragt nach der Hochzahl von 10. Bei 10ˣ ist das x.','Für negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv. lg 0,1 = −1.','2 · lg 10 = 2 = lg 100. lg 20 ≈ 1,301.','10⁰ = 1, nicht 0. Für 0 gibt es keinen Logarithmus.'],
- hint:'lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',
- lsg:'Richtig: lg 1 = 0 (denn 10⁰ = 1) und lg(10ˣ) = x.\nlg(−10) und lg 0 gibt es nicht. lg 20 ≈ 1,301, aber 2 · lg 10 = 2.'},
+ lsg:'100 = 10² < 250 < 10³ = 1 000, also 2 < log₁₀(250) < 3 (genau ≈ 2,398).'},
+{id:'m4-ex3-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Aussagen über log₁₀',text:'Welche zwei Aussagen sind richtig?',
+ opts:['log₁₀(1) = 0','log₁₀(10ˣ) = x für jede reelle Zahl x','log₁₀(−10) = −1','log₁₀(20) = 2 · log₁₀(10)','log₁₀(0) = 0'],
+ fb:['10⁰ = 1, also log₁₀(1) = 0.','log₁₀ fragt nach der Hochzahl von 10. Bei 10ˣ ist das x.','Für negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv. log₁₀(0,1) = −1.','2 · log₁₀(10) = 2 = log₁₀(100). log₁₀(20) ≈ 1,301.','10⁰ = 1, nicht 0. Für 0 gibt es keinen Logarithmus.'],
+ hint:'log₁₀(b) ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',
+ lsg:'Richtig: log₁₀(1) = 0 (denn 10⁰ = 1) und log₁₀(10ˣ) = x.\nlg(−10) und log₁₀(0) gibt es nicht. log₁₀(20) ≈ 1,301, aber 2 · log₁₀(10) = 2.'},
 {id:'m4-ex3-st-luecke',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Ohne Taschenrechner',text:'Bei der Gleichung 2 · 5ˣ = 250 ist der erste Schritt {{5ˣ = 125|10ˣ = 250|5ˣ = 248}}. Die Lösung ist x = {{3|25|50}}.',
  fb:['Durch 2 dividieren: 250 : 2 = 125. Die Hochzahl gehört nur zu 5.','5³ = 125, also x = 3.'],
  hint:'Zuerst durch 2 dividieren. 5 hoch wie viel ist 125?',
@@ -7458,43 +7458,43 @@ const BANK=[
 {id:'m4-ex3-st-oldtimer',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ2',gk:'FA 5.1, FA 5.5',ti:'Oldtimer (Typ 2)',
  text:'Ein Oldtimer ist heute 30 000 € wert. Sein Wert steigt pro Jahr um 4 %. Der Wert wird durch W(t) = 30 000 · 1,04ᵗ beschrieben (t in Jahren ab heute, W(t) in €).',teile:[
  {text:'Wie viel ist der Oldtimer laut Modell in 10 Jahren wert? Runde auf ganze Euro.',f:'44407',u:'',tol:0.0002,pkt:1,lsg:'W(10) = 30 000 · 1,04¹⁰ ≈ 44 407 €',err:[['42000','Das wären immer 1 200 € pro Jahr, ohne Zinseszins. Exponentiell: 30 000 · 1,04¹⁰ ≈ 44 407 €.']]},
- {text:'Nach wie vielen Jahren hat sich der Wert verdoppelt? Runde auf zwei Nachkommastellen.',f:'17.67',u:'',tol:0.0004,pkt:1,lsg:'30 000 · 1,04ᵗ = 60 000 | : 30 000\n1,04ᵗ = 2\nt = lg 2 : lg 1,04 ≈ 17,67',err:[['25','Das wären immer 4 % von 30 000 €, also 1 200 € pro Jahr. Exponentiell: t = lg 2 : lg 1,04 ≈ 17,67.']]},
- {text:'Vor wie vielen Jahren war der Oldtimer laut Modell 20 000 € wert? Runde auf eine Nachkommastelle.',f:'10.3',u:'',tol:0.005,pkt:1,lsg:'30 000 · 1,04ᵗ = 20 000 | : 30 000\n1,04ᵗ = 2 : 3\nt = lg(2 : 3) : lg 1,04 ≈ −10,3\nt ist negativ: Das war vor etwa 10,3 Jahren.',err:[['-10.3','Richtig gerechnet: t ≈ −10,3. Gefragt ist, vor wie vielen Jahren, also 10,3.']]},
+ {text:'Nach wie vielen Jahren hat sich der Wert verdoppelt? Runde auf zwei Nachkommastellen.',f:'17.67',u:'',tol:0.0004,pkt:1,lsg:'30 000 · 1,04ᵗ = 60 000 | : 30 000\n1,04ᵗ = 2\nt = log₁₀(2) : log₁₀(1,04) ≈ 17,67',err:[['25','Das wären immer 4 % von 30 000 €, also 1 200 € pro Jahr. Exponentiell: t = log₁₀(2) : log₁₀(1,04) ≈ 17,67.']]},
+ {text:'Vor wie vielen Jahren war der Oldtimer laut Modell 20 000 € wert? Runde auf eine Nachkommastelle.',f:'10.3',u:'',tol:0.005,pkt:1,lsg:'30 000 · 1,04ᵗ = 20 000 | : 30 000\n1,04ᵗ = 2 : 3\nt = log₁₀(2 : 3) : log₁₀(1,04) ≈ −10,3\nt ist negativ: Das war vor etwa 10,3 Jahren.',err:[['-10.3','Richtig gerechnet: t ≈ −10,3. Gefragt ist, vor wie vielen Jahren, also 10,3.']]},
  {typ:'mc',text:'Mit welcher Gleichung berechnet man, wann der Wert um 50 % gestiegen ist?',opts:['30 000 · 1,04ᵗ = 45 000','30 000 · 1,04ᵗ = 15 000','1,04ᵗ = 50','30 000 · 1,5ᵗ = 45 000','30 000 + 1,04 · t = 45 000'],fb:['','15 000 € wären die Hälfte. Um 50 % gestiegen: 30 000 · 1,5 = 45 000.','50 ist keine Prozentangabe als Faktor. Um 50 % gestiegen heißt auf das 1,5-Fache: 1,04ᵗ = 1,5.','Der Faktor pro Jahr bleibt 1,04. Nur das Ziel ist 45 000 €.','Das Modell ist exponentiell: 30 000 · 1,04ᵗ.'],pkt:1,lsg:'Um 50 % gestiegen: 30 000 · 1,5 = 45 000 €.\n30 000 · 1,04ᵗ = 45 000 (Lösung t ≈ 10,34 Jahre)'}],
- hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann lg anwenden.'},
+ hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann log₁₀ anwenden.'},
 /* Paket pk-m4-ex-log */
 {id:'m4-pk-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1',ti:'Zehnerlogarithmen',text:'Ergänze die Tabelle ohne Taschenrechner.',
- tab:[['Zahl b','lg b'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0.01','−2'],['?10','1']],gen:0,
+ tab:[['Zahl b','log₁₀(b)'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0.01','−2'],['?10','1']],gen:0,
  fb:['1 000 000 = 10⁶','0,0001 = 10⁻⁴','Die Hochzahl ist der Logarithmus.','100 = 10²','10⁻² = 0,01','10¹ = 10'],
- fe:{1:[['4','Das Vorzeichen fehlt: 0,0001 = 10⁻⁴, also lg 0,0001 = −4.'],['-3','Zähle die Stellen nach dem Komma: 0,0001 = 10⁻⁴.']],4:[['-100','lg b = −2 heißt 10⁻² = b, also b = 0,01.']]},
+ fe:{1:[['4','Das Vorzeichen fehlt: 0,0001 = 10⁻⁴, also log₁₀(0,0001) = −4.'],['-3','Zähle die Stellen nach dem Komma: 0,0001 = 10⁻⁴.']],4:[['-100','log₁₀(b) = −2 heißt 10⁻² = b, also b = 0,01.']]},
  hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
- lsg:'1 000 000 = 10⁶: lg = 6\n0,0001 = 10⁻⁴: lg = −4\nlg 10⁷ = 7\n100 = 10²: lg = 2\nlg b = −2: b = 0,01\nlg b = 1: b = 10'},
+ lsg:'1 000 000 = 10⁶: log₁₀ = 6\n0,0001 = 10⁻⁴: log₁₀ = −4\nlg 10⁷ = 7\n100 = 10²: log₁₀ = 2\nlg b = −2: b = 0,01\nlg b = 1: b = 10'},
 {id:'m4-pk-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen lösen',
  text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
- {text:'2ˣ = 40',f:'5.32',u:'',tol:0.001,pkt:1,lsg:'x = lg 40 : lg 2 ≈ 5,32\nKontrolle: 2⁵ = 32 < 40 < 64 = 2⁶',err:[['20','40 : 2 ist ohne Logarithmus. Richtig: x = lg 40 : lg 2 ≈ 5,32.'],['1.3','Das ist lg(40 : 2). Richtig ist lg 40 : lg 2 ≈ 5,32.']]},
- {text:'1,5ˣ = 10',f:'5.68',u:'',tol:0.001,pkt:1,lsg:'x = lg 10 : lg 1,5 = 1 : 0,1761 ≈ 5,68',err:[['0.18','Das ist lg 1,5 : lg 10, verkehrt herum. Richtig ist lg 10 : lg 1,5 ≈ 5,68.']]},
- {text:'0,8ˣ = 0,2',f:'7.21',u:'',tol:0.001,pkt:1,lsg:'x = lg 0,2 : lg 0,8 ≈ 7,21',err:[['-7.21','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 7,21.'],['0.25','0,2 : 0,8 ist ohne Logarithmus. Richtig: x = lg 0,2 : lg 0,8 ≈ 7,21.']]}],
- hint:'aˣ = b hat die Lösung x = lg b : lg a.'},
+ {text:'2ˣ = 40',f:'5.32',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(40) : log₁₀(2) ≈ 5,32\nKontrolle: 2⁵ = 32 < 40 < 64 = 2⁶',err:[['20','40 : 2 ist ohne Logarithmus. Richtig: x = log₁₀(40) : log₁₀(2) ≈ 5,32.'],['1.3','Das ist log₁₀(40 : 2). Richtig ist log₁₀(40) : log₁₀(2) ≈ 5,32.']]},
+ {text:'1,5ˣ = 10',f:'5.68',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(10) : log₁₀(1,5) = 1 : 0,1761 ≈ 5,68',err:[['0.18','Das ist log₁₀(1,5) : log₁₀(10), verkehrt herum. Richtig ist log₁₀(10) : log₁₀(1,5) ≈ 5,68.']]},
+ {text:'0,8ˣ = 0,2',f:'7.21',u:'',tol:0.001,pkt:1,lsg:'x = log₁₀(0,2) : log₁₀(0,8) ≈ 7,21',err:[['-7.21','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 7,21.'],['0.25','0,2 : 0,8 ist ohne Logarithmus. Richtig: x = log₁₀(0,2) : log₁₀(0,8) ≈ 7,21.']]}],
+ hint:'aˣ = b hat die Lösung x = log₁₀(b) : log₁₀(a).'},
 {id:'m4-pk-ex3-kapital',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Kapital',
  text:'Ein Kapital von 8 000 € wird mit 3 % pro Jahr verzinst. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
- {text:'Nach wie vielen Jahren wären es laut K(t) = 8 000 · 1,03ᵗ genau 12 000 €? Runde auf zwei Nachkommastellen.',f:'13.72',u:'',tol:0.0004,pkt:1,lsg:'8 000 · 1,03ᵗ = 12 000 | : 8 000\n1,03ᵗ = 1,5 | lg\nt = lg 1,5 : lg 1,03 ≈ 13,72',err:[['16.67','Das wären immer 240 € Zinsen pro Jahr, ohne Zinseszins. Richtig: t = lg 1,5 : lg 1,03 ≈ 13,72.']]},
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 8 000 · 1,03ᵗ genau 12 000 €? Runde auf zwei Nachkommastellen.',f:'13.72',u:'',tol:0.0004,pkt:1,lsg:'8 000 · 1,03ᵗ = 12 000 | : 8 000\n1,03ᵗ = 1,5 | log₁₀\nt = log₁₀(1,5) : log₁₀(1,03) ≈ 13,72',err:[['16.67','Das wären immer 240 € Zinsen pro Jahr, ohne Zinseszins. Richtig: t = log₁₀(1,5) : log₁₀(1,03) ≈ 13,72.']]},
  {text:'Nach wie vielen ganzen Jahren sind es zum ersten Mal mehr als 12 000 €?',f:'14',u:'',tol:0.001,pkt:1,lsg:'Nach 13 Jahren: 8 000 · 1,03¹³ ≈ 11 748 €, nach 14 Jahren ≈ 12 101 €.\nAlso nach 14 Jahren.',err:[['13','Nach 13 Jahren sind es erst etwa 11 748 €. Erst nach 14 Jahren sind es mehr als 12 000 €.']]}],
- hint:'Zuerst durch 8 000 dividieren, dann lg anwenden.'},
+ hint:'Zuerst durch 8 000 dividieren, dann log₁₀ anwenden.'},
 {id:'m4-pk-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterienkultur',
  text:'In einer Nährlösung sind zu Beginn 200 Bakterien. Ihre Anzahl wächst pro Stunde um 30 %.',teile:[
  {text:'Wie viele Bakterien sind es nach 5 Stunden? Runde auf ganze Zahlen.',f:'743',u:'',tol:0.002,pkt:1,lsg:'N(t) = 200 · 1,3ᵗ\nN(5) = 200 · 1,3⁵ ≈ 743',err:[['500','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: 200 · 1,3⁵ ≈ 743.']]},
- {text:'Nach wie vielen Stunden sind es 1 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'6.13',u:'',tol:0.001,pkt:1,lsg:'200 · 1,3ᵗ = 1 000 | : 200\n1,3ᵗ = 5 | lg\nt = lg 5 : lg 1,3 ≈ 6,13',err:[['13.33','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: t = lg 5 : lg 1,3 ≈ 6,13.']]}],
+ {text:'Nach wie vielen Stunden sind es 1 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'6.13',u:'',tol:0.001,pkt:1,lsg:'200 · 1,3ᵗ = 1 000 | : 200\n1,3ᵗ = 5 | log₁₀\nt = log₁₀(5) : log₁₀(1,3) ≈ 6,13',err:[['13.33','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: t = log₁₀(5) : log₁₀(1,3) ≈ 6,13.']]}],
  hint:'Wachstum um 30 %: Faktor 1,3. Für die Zeit zuerst durch 200 dividieren.'},
 {id:'m4-pk-ex3-abnahme',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Wertverlust',
  text:'Ein neues Auto kostet 30 000 €. Sein Wert sinkt pro Jahr um 12 %.',teile:[
- {text:'Nach wie vielen Jahren wäre das Auto laut W(t) = 30 000 · 0,88ᵗ genau 10 000 € wert? Runde auf zwei Nachkommastellen.',f:'8.59',u:'',tol:0.0006,pkt:1,lsg:'30 000 · 0,88ᵗ = 10 000 | : 30 000\n0,88ᵗ = 1 : 3 | lg\nt = lg(1 : 3) : lg 0,88 ≈ 8,59',err:[['5.56','Das wären immer 3 600 € Wertverlust pro Jahr. Exponentiell: t = lg(1 : 3) : lg 0,88 ≈ 8,59.'],['-8.59','Beide Logarithmen sind negativ, der Quotient ist positiv: t ≈ 8,59.']]},
+ {text:'Nach wie vielen Jahren wäre das Auto laut W(t) = 30 000 · 0,88ᵗ genau 10 000 € wert? Runde auf zwei Nachkommastellen.',f:'8.59',u:'',tol:0.0006,pkt:1,lsg:'30 000 · 0,88ᵗ = 10 000 | : 30 000\n0,88ᵗ = 1 : 3 | log₁₀\nt = log₁₀(1 : 3) : log₁₀(0,88) ≈ 8,59',err:[['5.56','Das wären immer 3 600 € Wertverlust pro Jahr. Exponentiell: t = log₁₀(1 : 3) : log₁₀(0,88) ≈ 8,59.'],['-8.59','Beide Logarithmen sind negativ, der Quotient ist positiv: t ≈ 8,59.']]},
  {text:'Nach wie vielen ganzen Jahren ist das Auto zum ersten Mal weniger als 10 000 € wert?',f:'9',u:'',tol:0.001,pkt:1,lsg:'Nach 8 Jahren: 30 000 · 0,88⁸ ≈ 10 789 €, nach 9 Jahren ≈ 9 494 €.\nAlso nach 9 Jahren.',err:[['8','Nach 8 Jahren ist das Auto noch etwa 10 789 € wert. Erst nach 9 Jahren weniger als 10 000 €.']]}],
  hint:'Abnahme um 12 %: Faktor 0,88. Zuerst durch 30 000 dividieren.'},
 {id:'m4-pk-ex3-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1, FA 5.5',ti:'Lösungen von Exponentialgleichungen',text:'Welche zwei Aussagen sind richtig?',
- opts:['Die Gleichung 4ˣ = 64 hat die Lösung x = 3.','Die Lösung der Gleichung 0,5ˣ = 8 ist negativ.','Die Gleichung 2ˣ = −4 hat die Lösung x = −2.','Es gilt lg 50 : lg 2 = lg 25.','Die Lösung der Gleichung 10ˣ = 0,5 ist positiv.'],
- fb:['4³ = 64.','0,5⁻³ = 2³ = 8, also x = −3.','2ˣ ist immer positiv, die Gleichung hat keine Lösung. 2⁻² = 0,25.','Man darf die Logarithmen nicht zusammenfassen: lg 50 : lg 2 ≈ 5,64, lg 25 ≈ 1,40.','0,5 liegt zwischen 0 und 1, darum ist lg 0,5 ≈ −0,30 negativ.'],
+ opts:['Die Gleichung 4ˣ = 64 hat die Lösung x = 3.','Die Lösung der Gleichung 0,5ˣ = 8 ist negativ.','Die Gleichung 2ˣ = −4 hat die Lösung x = −2.','Es gilt log₁₀(50) : log₁₀(2) = log₁₀(25).','Die Lösung der Gleichung 10ˣ = 0,5 ist positiv.'],
+ fb:['4³ = 64.','0,5⁻³ = 2³ = 8, also x = −3.','2ˣ ist immer positiv, die Gleichung hat keine Lösung. 2⁻² = 0,25.','Man darf die Logarithmen nicht zusammenfassen: log₁₀(50) : log₁₀(2) ≈ 5,64, log₁₀(25) ≈ 1,40.','0,5 liegt zwischen 0 und 1, darum ist log₁₀(0,5) ≈ −0,30 negativ.'],
  hint:'Prüfe mit Zehnerpotenzen oder durch Einsetzen.',
- lsg:'Richtig: 4³ = 64, und 0,5⁻³ = 8 (Lösung x = −3).\n2ˣ = −4 hat keine Lösung. lg 50 : lg 2 ≈ 5,64 ≠ lg 25. 10ˣ = 0,5 hat die negative Lösung x ≈ −0,30.'},
+ lsg:'Richtig: 4³ = 64, und 0,5⁻³ = 8 (Lösung x = −3).\n2ˣ = −4 hat keine Lösung. log₁₀(50) : log₁₀(2) ≈ 5,64 ≠ log₁₀(25). 10ˣ = 0,5 hat die negative Lösung x ≈ −0,30.'},
 {id:'m4-pk-ex3-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1, FA 5.5',ti:'Gleichung und Lösung',text:'Ordne den beiden Gleichungen jeweils die passende Lösung aus A bis D zu.',
  paare:[['0,5ˣ = 8','x = −3'],['10ˣ = 0,01','x = −2']],extra:['x = 3','x = 2'],
  hint:'Schreibe die rechte Seite als Potenz derselben Basis.',
@@ -7502,16 +7502,16 @@ const BANK=[
 {id:'m4-pk-ex3-t2',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.3, FA 5.5',ti:'Wachsende Stadt (Typ 2)',
  text:'Eine Stadt hatte Anfang 2025 genau 1,2 Millionen Einwohner. Die Einwohnerzahl wächst pro Jahr um 1,5 %. Sie wird durch E(t) = 1,2 · 1,015ᵗ beschrieben (t in Jahren ab Anfang 2025, E(t) in Millionen).',teile:[
  {text:'Wie viele Millionen Einwohner sagt das Modell für Anfang 2035 voraus? Runde auf drei Nachkommastellen.',f:'1.393',u:'',tol:0.0004,pkt:1,lsg:'E(10) = 1,2 · 1,015¹⁰ ≈ 1,393 Millionen',err:[['1.38','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: 1,2 · 1,015¹⁰ ≈ 1,393.']]},
- {text:'Nach wie vielen Jahren hat die Stadt laut Modell 1,5 Millionen Einwohner? Runde auf eine Nachkommastelle.',f:'15',u:'',tol:0.004,pkt:1,lsg:'1,2 · 1,015ᵗ = 1,5 | : 1,2\n1,015ᵗ = 1,25 | lg\nt = lg 1,25 : lg 1,015 ≈ 15,0\nAlso etwa Anfang 2040.',err:[['16.7','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: t = lg 1,25 : lg 1,015 ≈ 15,0.']]},
+ {text:'Nach wie vielen Jahren hat die Stadt laut Modell 1,5 Millionen Einwohner? Runde auf eine Nachkommastelle.',f:'15',u:'',tol:0.004,pkt:1,lsg:'1,2 · 1,015ᵗ = 1,5 | : 1,2\n1,015ᵗ = 1,25 | log₁₀\nt = log₁₀(1,25) : log₁₀(1,015) ≈ 15,0\nAlso etwa Anfang 2040.',err:[['16.7','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: t = log₁₀(1,25) : log₁₀(1,015) ≈ 15,0.']]},
  {text:'Um wie viel Prozent pro Jahr müsste die Stadt wachsen, damit sie schon Anfang 2035 1,5 Millionen Einwohner hat? Runde auf zwei Nachkommastellen.',f:'2.26',u:'',tol:0.003,pkt:1,lsg:'1,2 · a¹⁰ = 1,5\na¹⁰ = 1,25\na = ¹⁰√1,25 ≈ 1,0226: etwa 2,26 % pro Jahr',err:[['2.5','25 % : 10 = 2,5 % ist zu viel: Mit Zinseszins reicht a = ¹⁰√1,25 ≈ 1,0226, also 2,26 %.']]},
  {typ:'mc',text:'Was gibt der Wert 1,2 · 1,015⁻⁵ ≈ 1,114 im Sachzusammenhang an?',opts:['die Einwohnerzahl Anfang 2020 in Millionen, wenn das Modell auch rückwärts gilt','die Einwohnerzahl Anfang 2030 in Millionen','die Abnahme der Einwohnerzahl in 5 Jahren in Millionen','die jährliche Zunahme der Einwohnerzahl in Millionen','den Zeitpunkt, zu dem die Stadt 1,114 Millionen Einwohner haben wird'],fb:['','2030 wäre t = 5 mit positiver Hochzahl: 1,2 · 1,015⁵.','Das Ergebnis ist eine Einwohnerzahl, keine Abnahme.','Die jährliche Zunahme ist am Anfang 1,5 % von 1,2 Millionen, also 18 000.','t = −5 ist ein Zeitpunkt in der Vergangenheit, das Ergebnis ist eine Einwohnerzahl.'],pkt:1,lsg:'t = −5 ist Anfang 2020. 1,2 · 1,015⁻⁵ ≈ 1,114: Laut Modell hatte die Stadt damals etwa 1,114 Millionen Einwohner.'}],
- hint:'t = 10 ist Anfang 2035. Für die Zeit zuerst durch 1,2 dividieren, dann lg anwenden.'},
+ hint:'t = 10 ist Anfang 2035. Für die Zeit zuerst durch 1,2 dividieren, dann log₁₀ anwenden.'},
 /* --- Exponentialfunktionen 4: Zeiten berechnen und die Basis e (v-m4-ex-zeit), Johannes 26.12.2026, 16:37 --- */
 {id:'m4-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',
  text:'Berechne die Halbwertszeit bzw. die Verdopplungszeit. Runde auf zwei Nachkommastellen.',teile:[
- {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | lg\nτ = lg 0,5 : lg 0,9 ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = lg 0,5 : lg 0,9 ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,9 ≈ 6,58.']]},
- {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | lg\nτ = lg 2 : lg 1,03 ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = lg 2 : lg 1,03 ≈ 23,45.']]},
- {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | lg\nτ = lg 2 : lg 1,2 ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = lg 2 : lg 1,2 ≈ 3,80.']]}],
+ {text:'N(t) = 200 · 0,9ᵗ (t in Tagen): Halbwertszeit in Tagen',f:'6.58',u:'',tol:0.001,pkt:1,lsg:'N(τ) = 200 · 0,9[[^τ]] = 100 | : 200\n0,9[[^τ]] = 0,5 | log₁₀\nτ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58 Tage',err:[['100','Das ist die Hälfte des Anfangswerts. Gesucht ist die Zeit: τ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58.'],['5','50 % : 10 % = 5 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,9) ≈ 6,58.']]},
+ {text:'K(t) = 3 000 · 1,03ᵗ (t in Jahren): Verdopplungszeit in Jahren',f:'23.45',u:'',tol:0.0005,pkt:1,lsg:'K(τ) = 3 000 · 1,03[[^τ]] = 6 000 | : 3 000\n1,03[[^τ]] = 2 | log₁₀\nτ = log₁₀(2) : log₁₀(1,03) ≈ 23,45 Jahre',err:[['33.33','100 % : 3 % ≈ 33,33 wäre ohne Zinseszins. Exponentiell: τ = log₁₀(2) : log₁₀(1,03) ≈ 23,45.']]},
+ {text:'f(t) = 5 · 1,2ᵗ (t in Stunden): Verdopplungszeit in Stunden',f:'3.8',u:'',tol:0.002,pkt:1,lsg:'f(τ) = 5 · 1,2[[^τ]] = 10 | : 5\n1,2[[^τ]] = 2 | log₁₀\nτ = log₁₀(2) : log₁₀(1,2) ≈ 3,80 Stunden',err:[['5','100 % : 20 % = 5 wäre ein lineares Wachstum. Exponentiell: τ = log₁₀(2) : log₁₀(1,2) ≈ 3,80.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2. Der Anfangswert spielt keine Rolle.'},
 {id:'m4-ex4-anzahl',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Bruchteile von Halbwertszeiten',text:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Nach 25 Jahren sind {{2,5|25|15}} Halbwertszeiten vergangen. Es ist noch etwa {{17,7 %|25 %|12,5 %}} der Anfangsmenge vorhanden.',
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
@@ -7520,14 +7520,14 @@ const BANK=[
 {id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5 730 Jahre. Wie viele Halbwertszeiten sind vergangen (zwei Nachkommastellen)? Wie alt ist das Holz?',lsgSkizze:{bild:'ex4-lsg-c14'},
  formel:true,tab:[['Anzahl der Halbwertszeiten n ≈','?0.51'],['Alter in Jahren ≈','?2949']],gen:[0.006,30],
  fol:{1:'c0*5730'},
- fb:['0,5ⁿ = 0,7, also n = lg 0,7 : lg 0,5','Alter = n · 5 730'],
- fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = lg 0,7 : lg 0,5 ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
+ fb:['0,5ⁿ = 0,7, also n = log₁₀(0,7) : log₁₀(0,5)','Alter = n · 5 730'],
+ fe:{0:[['0.3','0,3 ist der zerfallene Anteil. Übrig sind 70 %: 0,5ⁿ = 0,7, n ≈ 0,51.'],['1.4','Das ist 0,7 : 0,5. Richtig: n = log₁₀(0,7) : log₁₀(0,5) ≈ 0,51.']],1:[['1719','30 % von 5 730 wäre linear gerechnet. Richtig: 0,51 · 5 730 ≈ 2 950 Jahre.']]},
  hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig.',
- lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | lg\nn = lg 0,7 : lg 0,5 ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
+ lsg:'c · 0,5ⁿ = 0,7 · c | : c\n0,5ⁿ = 0,7 | log₁₀\nn = log₁₀(0,7) : log₁₀(0,5) ≈ 0,51\nt ≈ 0,5146 · 5 730 ≈ 2 950 Jahre'},
 {id:'m4-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Medikament',
  text:'Jemand nimmt 400 mg eines Medikaments. Der Körper baut pro Stunde 15 % der noch vorhandenen Menge ab.',teile:[
- {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = lg 0,5 : lg 0,85 ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,85 ≈ 4,27.']]},
- {text:'Nach wie vielen Stunden sind nur noch 100 mg im Körper? Runde auf zwei Nachkommastellen.',f:'8.53',u:'',tol:0.0015,pkt:1,lsg:'400 · 0,85ᵗ = 100 | : 400\n0,85ᵗ = 0,25\nt = lg 0,25 : lg 0,85 ≈ 8,53 Stunden',err:[['5','300 mg : 60 mg = 5 wäre ein linearer Abbau. Exponentiell: t = lg 0,25 : lg 0,85 ≈ 8,53.']]},
+ {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = log₁₀(0,5) : log₁₀(0,85) ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,85) ≈ 4,27.']]},
+ {text:'Nach wie vielen Stunden sind nur noch 100 mg im Körper? Runde auf zwei Nachkommastellen.',f:'8.53',u:'',tol:0.0015,pkt:1,lsg:'400 · 0,85ᵗ = 100 | : 400\n0,85ᵗ = 0,25\nt = log₁₀(0,25) : log₁₀(0,85) ≈ 8,53 Stunden',err:[['5','300 mg : 60 mg = 5 wäre ein linearer Abbau. Exponentiell: t = log₁₀(0,25) : log₁₀(0,85) ≈ 8,53.']]},
  {typ:'mc',text:'Warum ist das Ergebnis von b) doppelt so groß wie das von a)?',opts:['100 mg ist ein Viertel von 400 mg, das sind zwei Halbwertszeiten.','Weil 15 % doppelt so viel ist wie 7,5 %.','Weil der Körper in der zweiten Halbwertszeit doppelt so schnell abbaut.','Das ist Zufall und gilt nur ungefähr.','Weil 400 mg doppelt so viel ist wie 200 mg.'],fb:['','Der Prozentsatz bleibt immer 15 %, er hat damit nichts zu tun.','Der Abbau wird nicht schneller: Pro Stunde werden immer 15 % des Rests abgebaut.','Das gilt genau: 0,25 = 0,5², also zwei Halbwertszeiten.','Gesucht sind 100 mg, das ist ein Viertel, nicht die Hälfte.'],pkt:1,lsg:'100 mg = 400 mg · 0,25 = 400 mg · 0,5²: Es sind genau zwei Halbwertszeiten, also 2 · 4,27 ≈ 8,53 Stunden.'}],
  hint:'Abbau um 15 %: Faktor 0,85.'},
 {id:'m4-ex4-verdopplung',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Verdopplung in 12 Jahren',text:'Ein Kapital wächst exponentiell und verdoppelt sich in 12 Jahren. Welche Aussage ist richtig?',
@@ -7535,19 +7535,19 @@ const BANK=[
  fb:['','In 6 Jahren wird mit √2 ≈ 1,41 multipliziert, das sind nur etwa 41 %.','Mit 8,33 % wäre es nach 12 Jahren mehr als das 2,6-Fache. Richtig: a = ¹²√2 ≈ 1,0595, also etwa 5,95 %.','36 Jahre sind 3 Verdopplungszeiten: 2³ = 8, also das Achtfache.','Die Verdopplungszeit hängt nicht vom Startkapital ab.'],
  hint:'24 Jahre sind zwei Verdopplungszeiten.',
  lsg:'24 Jahre = 2 Verdopplungszeiten: 2² = 4, also das Vierfache.'},
-{id:'m4-ex4-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Bei f(t) = 20 · 1,1ᵗ hat sich der Anfangswert nach der Zeit t = {{lg 3 : lg 1,1|lg 60 : lg 1,1|3 : 1,1}} verdreifacht. Allgemein hat sich bei f(t) = c · aᵗ mit a > 1 der Anfangswert nach der Zeit t = {{lg 3 : lg a|lg(3 · c) : lg a|3 · lg a}} verdreifacht.',
+{id:'m4-ex4-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Bei f(t) = 20 · 1,1ᵗ hat sich der Anfangswert nach der Zeit t = {{log₁₀(3) : log₁₀(1,1)|log₁₀(60) : log₁₀(1,1)|3 : 1,1}} verdreifacht. Allgemein hat sich bei f(t) = c · aᵗ mit a > 1 der Anfangswert nach der Zeit t = {{log₁₀(3) : log₁₀(a)|log₁₀(3 · c) : log₁₀(a)|3 · log₁₀(a)}} verdreifacht.',
  fb:['20 · 1,1ᵗ = 60, also 1,1ᵗ = 3.','c · aᵗ = 3 · c. Beim Dividieren fällt c weg: aᵗ = 3.'],
  hint:'Verdreifacht heißt f(t) = 3 · c. Dividiere durch den Anfangswert.',
- lsg:'f(t) = 20 · 1,1ᵗ = 60 | : 20\n1,1ᵗ = 3, also t = lg 3 : lg 1,1 ≈ 11,5\nf(t) = c · aᵗ = 3 · c | : c\naᵗ = 3, also t = lg 3 : lg a'},
+ lsg:'f(t) = 20 · 1,1ᵗ = 60 | : 20\n1,1ᵗ = 3, also t = log₁₀(3) : log₁₀(1,1) ≈ 11,5\nf(t) = c · aᵗ = 3 · c | : c\naᵗ = 3, also t = log₁₀(3) : log₁₀(a)'},
 {id:'m4-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Faktor und λ umrechnen',
  text:'Rechne zwischen dem Faktor a und λ um. Runde auf vier Nachkommastellen.',teile:[
- {text:'Schreibe f(t) = 3 · 1,2ᵗ in der Form f(t) = 3 · e[[^λ · t]]. Wie groß ist λ?',f:'0.1823',u:'',tol:0.0004,pkt:1,lsg:'λ = ln 1,2 ≈ 0,1823\nf(t) = 3 · e[[^0,1823 · t]]',err:[['0.182','Fast: Gib λ auf vier Nachkommastellen an: λ = ln 1,2 ≈ 0,1823.'],['0.2','λ ist nicht der Prozentsatz. λ = ln 1,2 ≈ 0,1823.'],['0.0792','Das ist lg 1,2. Für die Basis e braucht man ln: λ = ln 1,2 ≈ 0,1823.']]},
+ {text:'Schreibe f(t) = 3 · 1,2ᵗ in der Form f(t) = 3 · e[[^λ · t]]. Wie groß ist λ?',f:'0.1823',u:'',tol:0.0004,pkt:1,lsg:'λ = ln(1,2) ≈ 0,1823\nf(t) = 3 · e[[^0,1823 · t]]',err:[['0.182','Fast: Gib λ auf vier Nachkommastellen an: λ = ln(1,2) ≈ 0,1823.'],['0.2','λ ist nicht der Prozentsatz. λ = ln(1,2) ≈ 0,1823.'],['0.0792','Das ist log₁₀(1,2). Für die Basis e braucht man ln: λ = ln(1,2) ≈ 0,1823.']]},
  {text:'Schreibe g(t) = 5 · e[[^−0,3 · t]] in der Form g(t) = 5 · aᵗ. Wie groß ist a?',f:'0.7408',u:'',tol:0.0002,pkt:1,lsg:'a = e[[^−0,3]] ≈ 0,7408\ng(t) = 5 · 0,7408ᵗ',err:[['0.741','Fast: Gib a auf vier Nachkommastellen an: a = e[[^−0,3]] ≈ 0,7408.'],['0.7','Das wäre eine Abnahme um 30 %. Richtig: a = e[[^−0,3]] ≈ 0,7408.'],['1.3499','Das ist e[[^0,3]]. Das Minus gehört dazu: a = e[[^−0,3]] ≈ 0,7408.']]},
  {text:'Um wie viel Prozent nimmt g(t) pro Zeiteinheit ab? Runde auf zwei Nachkommastellen.',f:'25.92',u:'',tol:0.0006,pkt:1,lsg:'1 − 0,7408 = 0,2592\ng nimmt pro Zeiteinheit um etwa 25,92 % ab.',err:[['30','λ = −0,3 heißt nicht 30 % Abnahme. 1 − e[[^−0,3]] ≈ 0,2592, also 25,92 %.'],['74.08','Auf 74,08 % sinkt g pro Zeiteinheit. Gefragt ist, um wie viel Prozent: 25,92 %.']]}],
- hint:'a = e[[^λ]] und λ = ln a.'},
+ hint:'a = e[[^λ]] und λ = ln(a).'},
 {id:'m4-ex4-ehalb',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Zerfall in der e-Form',
  text:'Die Masse eines radioaktiven Stoffs wird durch m(t) = 60 · e[[^−0,05 · t]] beschrieben (t in Jahren, m(t) in g).',teile:[
- {text:'Berechne die Halbwertszeit in Jahren. Runde auf zwei Nachkommastellen.',f:'13.86',u:'',tol:0.0005,pkt:1,lsg:'m(τ) = 60 · e[[^−0,05 · τ]] = 30 | : 60\ne[[^−0,05 · τ]] = 0,5 | ln\n−0,05 · τ = ln 0,5\nτ = ln 0,5 : (−0,05) ≈ 13,86 Jahre',err:[['10','Das wäre ein linearer Abbau um 5 % pro Jahr. τ = ln 0,5 : (−0,05) ≈ 13,86.'],['-13.86','Die Zeit ist positiv: ln 0,5 und −0,05 sind beide negativ, τ ≈ 13,86.']]},
+ {text:'Berechne die Halbwertszeit in Jahren. Runde auf zwei Nachkommastellen.',f:'13.86',u:'',tol:0.0005,pkt:1,lsg:'m(τ) = 60 · e[[^−0,05 · τ]] = 30 | : 60\ne[[^−0,05 · τ]] = 0,5 | ln\n−0,05 · τ = ln(0,5)\nτ = ln(0,5) : (−0,05) ≈ 13,86 Jahre',err:[['10','Das wäre ein linearer Abbau um 5 % pro Jahr. τ = ln(0,5) : (−0,05) ≈ 13,86.'],['-13.86','Die Zeit ist positiv: ln(0,5) und −0,05 sind beide negativ, τ ≈ 13,86.']]},
  {text:'Nach wie vielen Jahren sind nur noch 5 g vorhanden? Runde auf zwei Nachkommastellen.',f:'49.7',u:'',tol:0.0005,pkt:1,lsg:'60 · e[[^−0,05 · t]] = 5 | : 60\ne[[^−0,05 · t]] = [[1 | 12]] | ln\nt = ln([[1 | 12]]) : (−0,05) ≈ 49,70 Jahre',err:[['18.33','Das wäre ein linearer Abbau von 3 g pro Jahr. Exponentiell: t = ln(1 : 12) : (−0,05) ≈ 49,70.']]}],
  hint:'Zuerst durch 60 dividieren, dann ln anwenden: ln(e[[^x]]) = x.'},
 {id:'m4-ex4-euler',typ:'luecke',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Faktor bei der Basis e',text:'Für f(t) = 2 · e[[^0,1 · t]] ist der Faktor pro Zeiteinheit a = {{e hoch 0,1 ≈ 1,105|0,1|1,1}}. f wächst pro Zeiteinheit um etwa {{10,5 %|10 %|0,1 %}}.',
@@ -7555,60 +7555,60 @@ const BANK=[
  hint:'a = e[[^λ]].',
  lsg:'a = e[[^0,1]] ≈ 1,1052\nf wächst pro Zeiteinheit um etwa 10,5 %.'},
 {id:'m4-ex4-lambda',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'Aussagen über f(t) = c · e^(λt)',text:'Gegeben ist f(t) = c · e[[^λ · t]] mit c > 0. Welche zwei Aussagen sind richtig?',
- opts:['Für λ < 0 ist f streng monoton fallend.','f(0) = c','Für λ = 0,05 wächst f um genau 5 % pro Zeiteinheit.','Für 0 < λ < 1 ist f streng monoton fallend.','Die Verdopplungszeit ist λ : ln 2.'],
- fb:['λ < 0 heißt a = e[[^λ]] < 1, also Abnahme.','e⁰ = 1, also f(0) = c · 1 = c.','e[[^0,05]] ≈ 1,0513: Das sind 5,13 %, nicht genau 5 %.','Für λ > 0 ist a = e[[^λ]] > 1, f wächst. Verwechsle λ nicht mit dem Faktor a.','Verkehrt herum: Die Verdopplungszeit ist ln 2 : λ.'],
+ opts:['Für λ < 0 ist f streng monoton fallend.','f(0) = c','Für λ = 0,05 wächst f um genau 5 % pro Zeiteinheit.','Für 0 < λ < 1 ist f streng monoton fallend.','Die Verdopplungszeit ist λ : ln(2).'],
+ fb:['λ < 0 heißt a = e[[^λ]] < 1, also Abnahme.','e⁰ = 1, also f(0) = c · 1 = c.','e[[^0,05]] ≈ 1,0513: Das sind 5,13 %, nicht genau 5 %.','Für λ > 0 ist a = e[[^λ]] > 1, f wächst. Verwechsle λ nicht mit dem Faktor a.','Verkehrt herum: Die Verdopplungszeit ist ln(2) : λ.'],
  hint:'Für das Wachstumsverhalten ist das Vorzeichen von λ entscheidend.',
- lsg:'Richtig: Für λ < 0 fällt f, und f(0) = c · e⁰ = c.\nλ = 0,05 ergibt 5,13 % Wachstum. Für 0 < λ < 1 wächst f. Die Verdopplungszeit ist ln 2 : λ.'},
+ lsg:'Richtig: Für λ < 0 fällt f, und f(0) = c · e⁰ = c.\nλ = 0,05 ergibt 5,13 % Wachstum. Für 0 < λ < 1 wächst f. Die Verdopplungszeit ist ln(2) : λ.'},
 {id:'m4-ex4-st-tau',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Rechnung für die Halbwertszeit',text:'Für die Menge eines Stoffs gilt N(t) = 50 · 0,8ᵗ (t in Stunden, N(t) in mg). Mit welcher Rechnung erhält man die Halbwertszeit in Stunden?',
- opts:['τ = lg 0,5 : lg 0,8','τ = lg 25 : lg 0,8','τ = 0,5 : 0,8','τ = lg 0,8 : lg 0,5','τ = lg(0,5 : 0,8)'],
- fb:['','Das wäre die Lösung von 0,8ᵗ = 25. Richtig ist 50 · 0,8[[^τ]] = 25, also 0,8[[^τ]] = 0,5.','Ohne Logarithmus bekommt man τ nicht aus der Hochzahl.','Verkehrt herum: 0,8[[^τ]] = 0,5 ergibt τ = lg 0,5 : lg 0,8.','Die beiden Logarithmen darf man nicht zusammenfassen.'],
+ opts:['τ = log₁₀(0,5) : log₁₀(0,8)','τ = log₁₀(25) : log₁₀(0,8)','τ = 0,5 : 0,8','τ = log₁₀(0,8) : log₁₀(0,5)','τ = log₁₀(0,5 : 0,8)'],
+ fb:['','Das wäre die Lösung von 0,8ᵗ = 25. Richtig ist 50 · 0,8[[^τ]] = 25, also 0,8[[^τ]] = 0,5.','Ohne Logarithmus bekommt man τ nicht aus der Hochzahl.','Verkehrt herum: 0,8[[^τ]] = 0,5 ergibt τ = log₁₀(0,5) : log₁₀(0,8).','Die beiden Logarithmen darf man nicht zusammenfassen.'],
  hint:'Nach der Halbwertszeit ist nur noch die Hälfte da: 0,8[[^τ]] = 0,5.',
- lsg:'50 · 0,8[[^τ]] = 25 | : 50\n0,8[[^τ]] = 0,5\nτ = lg 0,5 : lg 0,8 ≈ 3,11 Stunden'},
+ lsg:'50 · 0,8[[^τ]] = 25 | : 50\n0,8[[^τ]] = 0,5\nτ = log₁₀(0,5) : log₁₀(0,8) ≈ 3,11 Stunden'},
 {id:'m4-ex4-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Halbwertszeit und Verdopplungszeit',text:'Welche zwei Aussagen über exponentielle Prozesse sind richtig?',
- opts:['Die Halbwertszeit hängt nicht vom Anfangswert ab.','Verdoppelt sich eine Größe in 5 Jahren, so vervierfacht sie sich in 10 Jahren.','Bei f(t) = c · e[[^−0,1 · t]] ist die Halbwertszeit 0,1 : ln 2.','Nach 1,5 Halbwertszeiten ist noch 25 % der Anfangsmenge vorhanden.','Bei einem Faktor von 1,1 pro Jahr beträgt die Verdopplungszeit 10 Jahre.'],
- fb:['Es gilt a^τ = 0,5, egal wie groß c ist.','10 Jahre sind 2 Verdopplungszeiten: 2² = 4.','Richtig ist τ = ln 0,5 : (−0,1) = ln 2 : 0,1 ≈ 6,93.','0,5[[^1,5]] ≈ 0,354, also noch etwa 35,4 %.','τ = lg 2 : lg 1,1 ≈ 7,27 Jahre, nicht 10.'],
+ opts:['Die Halbwertszeit hängt nicht vom Anfangswert ab.','Verdoppelt sich eine Größe in 5 Jahren, so vervierfacht sie sich in 10 Jahren.','Bei f(t) = c · e[[^−0,1 · t]] ist die Halbwertszeit 0,1 : ln(2).','Nach 1,5 Halbwertszeiten ist noch 25 % der Anfangsmenge vorhanden.','Bei einem Faktor von 1,1 pro Jahr beträgt die Verdopplungszeit 10 Jahre.'],
+ fb:['Es gilt a^τ = 0,5, egal wie groß c ist.','10 Jahre sind 2 Verdopplungszeiten: 2² = 4.','Richtig ist τ = ln(0,5) : (−0,1) = ln(2) : 0,1 ≈ 6,93.','0,5[[^1,5]] ≈ 0,354, also noch etwa 35,4 %.','τ = log₁₀(2) : log₁₀(1,1) ≈ 7,27 Jahre, nicht 10.'],
  hint:'Prüfe jede Aussage mit a^τ = 0,5 bzw. a^τ = 2.',
- lsg:'Richtig: Die Halbwertszeit hängt nicht vom Anfangswert ab, und in 2 Verdopplungszeiten wird mit 4 multipliziert.\nBei e[[^−0,1 · t]] ist τ = ln 2 : 0,1 ≈ 6,93. 0,5[[^1,5]] ≈ 35,4 %. Bei a = 1,1 ist τ ≈ 7,27.'},
+ lsg:'Richtig: Die Halbwertszeit hängt nicht vom Anfangswert ab, und in 2 Verdopplungszeiten wird mit 4 multipliziert.\nBei e[[^−0,1 · t]] ist τ = ln(2) : 0,1 ≈ 6,93. 0,5[[^1,5]] ≈ 35,4 %. Bei a = 1,1 ist τ ≈ 7,27.'},
 {id:'m4-ex4-st-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'e-Form und Faktor',text:'Ordne den beiden Funktionen jeweils die gleiche Funktion aus A bis D zu (Werte gerundet).',
  paare:[['f(t) = 3 · e[[^0,4055 · t]]','3 · 1,5ᵗ'],['g(t) = 3 · e[[^−0,6931 · t]]','3 · 0,5ᵗ']],extra:['3 · 0,4055ᵗ','3 · 2ᵗ'],
  hint:'a = e[[^λ]]. Rechne mit dem Taschenrechner nach.',
  lsg:'e[[^0,4055]] ≈ 1,5, also f(t) = 3 · 1,5ᵗ\ne[[^−0,6931]] ≈ 0,5, also g(t) = 3 · 0,5ᵗ\n3 · 0,4055ᵗ verwechselt λ mit a. 3 · 2ᵗ hätte λ = +0,6931.'},
 {id:'m4-ex4-st-jod',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ2',gk:'FA 5.3, FA 5.5',ti:'Iod in der Schilddrüse (Typ 2)',
  text:'Bei einer Untersuchung wird radioaktives Iod-131 verabreicht. Die Menge in der Schilddrüse wird durch N(t) = N₀ · e[[^−0,0862 · t]] beschrieben (t in Tagen). Dabei wird nur der radioaktive Zerfall berücksichtigt.',teile:[
- {text:'Berechne die Halbwertszeit von Iod-131 in Tagen. Runde auf zwei Nachkommastellen.',f:'8.04',u:'',tol:0.0008,pkt:1,lsg:'e[[^−0,0862 · τ]] = 0,5\nτ = ln 0,5 : (−0,0862) ≈ 8,04 Tage',err:[['11.6','Das ist 1 : 0,0862. Richtig: τ = ln 0,5 : (−0,0862) ≈ 8,04.']]},
- {text:'Nach wie vielen Tagen ist nur noch 1 % der Anfangsmenge vorhanden? Runde auf eine Nachkommastelle.',f:'53.4',u:'',tol:0.002,pkt:1,lsg:'e[[^−0,0862 · t]] = 0,01 | ln\nt = ln 0,01 : (−0,0862) ≈ 53,4 Tage',err:[['11.5','Das wäre ein linearer Abbau um 8,62 % der Anfangsmenge pro Tag. Exponentiell: t = ln 0,01 : (−0,0862) ≈ 53,4.']]},
+ {text:'Berechne die Halbwertszeit von Iod-131 in Tagen. Runde auf zwei Nachkommastellen.',f:'8.04',u:'',tol:0.0008,pkt:1,lsg:'e[[^−0,0862 · τ]] = 0,5\nτ = ln(0,5) : (−0,0862) ≈ 8,04 Tage',err:[['11.6','Das ist 1 : 0,0862. Richtig: τ = ln(0,5) : (−0,0862) ≈ 8,04.']]},
+ {text:'Nach wie vielen Tagen ist nur noch 1 % der Anfangsmenge vorhanden? Runde auf eine Nachkommastelle.',f:'53.4',u:'',tol:0.002,pkt:1,lsg:'e[[^−0,0862 · t]] = 0,01 | ln\nt = ln(0,01) : (−0,0862) ≈ 53,4 Tage',err:[['11.5','Das wäre ein linearer Abbau um 8,62 % der Anfangsmenge pro Tag. Exponentiell: t = ln(0,01) : (−0,0862) ≈ 53,4.']]},
  {text:'Um wie viel Prozent nimmt die Menge pro Tag ab? Runde auf zwei Nachkommastellen.',f:'8.26',u:'',tol:0.0008,pkt:1,lsg:'a = e[[^−0,0862]] ≈ 0,9174\n1 − 0,9174 = 0,0826: etwa 8,26 % pro Tag',err:[['8.62','λ ist nicht der Prozentsatz: 1 − e[[^−0,0862]] ≈ 8,26 %.']]},
  {typ:'mc',text:'Was gibt der Wert N(16) : N₀ ≈ 0,25 an?',opts:['Nach 16 Tagen ist noch etwa ein Viertel der Anfangsmenge vorhanden.','Nach 16 Tagen ist ein Viertel der Anfangsmenge zerfallen.','Pro Tag zerfällt ein Viertel der Menge.','Nach 0,25 Tagen ist die Hälfte zerfallen.','Die Halbwertszeit beträgt 16 Tage.'],fb:['','Zerfallen sind etwa drei Viertel, übrig ist ein Viertel.','Pro Tag zerfallen etwa 8,26 %.','Der Quotient ist ein Anteil, keine Zeit.','16 Tage sind etwa zwei Halbwertszeiten, darum ist noch ein Viertel da.'],pkt:1,lsg:'N(16) : N₀ = e[[^−0,0862 · 16]] ≈ 0,25: Nach 16 Tagen (etwa 2 Halbwertszeiten) ist noch ein Viertel vorhanden.'}],
  hint:'Für die Halbwertszeit gilt e[[^−0,0862 · τ]] = 0,5. Der Anfangswert N₀ kürzt sich weg.'},
 /* Paket pk-m4-ex-zeit */
 {id:'m4-pk-ex4-tau',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Verdopplung und Halbierung',
  text:'Runde auf zwei Nachkommastellen.',teile:[
- {text:'Ein Kapital wird mit 2,5 % pro Jahr verzinst (mit Zinseszins). Nach wie vielen Jahren hat es sich verdoppelt?',f:'28.07',u:'',tol:0.0004,pkt:1,lsg:'1,025[[^τ]] = 2\nτ = lg 2 : lg 1,025 ≈ 28,07 Jahre',err:[['40','100 % : 2,5 % = 40 wäre ohne Zinseszins. Mit Zinseszins: τ = lg 2 : lg 1,025 ≈ 28,07.']]},
- {text:'Ein Stoff nimmt pro Stunde um 8 % ab. Wie groß ist seine Halbwertszeit in Stunden?',f:'8.31',u:'',tol:0.001,pkt:1,lsg:'Faktor 0,92\nτ = lg 0,5 : lg 0,92 ≈ 8,31 Stunden',err:[['6.25','50 % : 8 % = 6,25 wäre ein linearer Abbau. Exponentiell: τ = lg 0,5 : lg 0,92 ≈ 8,31.']]}],
+ {text:'Ein Kapital wird mit 2,5 % pro Jahr verzinst (mit Zinseszins). Nach wie vielen Jahren hat es sich verdoppelt?',f:'28.07',u:'',tol:0.0004,pkt:1,lsg:'1,025[[^τ]] = 2\nτ = log₁₀(2) : log₁₀(1,025) ≈ 28,07 Jahre',err:[['40','100 % : 2,5 % = 40 wäre ohne Zinseszins. Mit Zinseszins: τ = log₁₀(2) : log₁₀(1,025) ≈ 28,07.']]},
+ {text:'Ein Stoff nimmt pro Stunde um 8 % ab. Wie groß ist seine Halbwertszeit in Stunden?',f:'8.31',u:'',tol:0.001,pkt:1,lsg:'Faktor 0,92\nτ = log₁₀(0,5) : log₁₀(0,92) ≈ 8,31 Stunden',err:[['6.25','50 % : 8 % = 6,25 wäre ein linearer Abbau. Exponentiell: τ = log₁₀(0,5) : log₁₀(0,92) ≈ 8,31.']]}],
  hint:'Halbwertszeit: a^τ = 0,5. Verdopplungszeit: a^τ = 2.'},
 {id:'m4-pk-ex4-c14',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Knochenfunde',
  text:'Die Halbwertszeit von C-14 beträgt 5 730 Jahre.',teile:[
  {text:'In einem Knochen ist noch 25 % des ursprünglichen C-14-Anteils vorhanden. Wie alt ist er in Jahren? (Ohne Taschenrechner)',f:'11460',u:'',tol:0.001,pkt:1,lsg:'25 % = 0,5²: Es sind 2 Halbwertszeiten vergangen.\n2 · 5 730 = 11 460 Jahre',err:[['8595','Das wäre ein linearer Zerfall (in 5 730 Jahren immer 50 % der Anfangsmenge). Exponentiell: 25 % = 0,5², also 2 Halbwertszeiten: 11 460 Jahre.']]},
- {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'0,5ⁿ = 0,4\nn = lg 0,4 : lg 0,5 ≈ 1,32\nt ≈ 1,32 · 5 730 ≈ 7 600 Jahre',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: n = lg 0,4 : lg 0,5 ≈ 1,32, t ≈ 7 600 Jahre.']]}],
+ {text:'In einem anderen Knochen ist noch 40 % vorhanden. Wie alt ist er? Runde auf Hunderter.',f:'7600',u:'',tol:0.007,pkt:1,lsg:'0,5ⁿ = 0,4\nn = log₁₀(0,4) : log₁₀(0,5) ≈ 1,32\nt ≈ 1,32 · 5 730 ≈ 7 600 Jahre',err:[['6876','Das wäre ein linearer Zerfall. Exponentiell: n = log₁₀(0,4) : log₁₀(0,5) ≈ 1,32, t ≈ 7 600 Jahre.']]}],
  hint:'Nach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig. Alter = n · 5 730.'},
 {id:'m4-pk-ex4-umrechnen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'In die andere Form',
  text:'Runde auf vier Nachkommastellen.',teile:[
- {text:'K(t) = 1 000 · 1,08ᵗ soll als K(t) = 1 000 · e[[^λ · t]] geschrieben werden. Wie groß ist λ?',f:'0.077',u:'',tol:0.0008,pkt:1,lsg:'λ = ln 1,08 ≈ 0,0770',err:[['0.08','λ ist nicht der Prozentsatz: λ = ln 1,08 ≈ 0,0770.']]},
+ {text:'K(t) = 1 000 · 1,08ᵗ soll als K(t) = 1 000 · e[[^λ · t]] geschrieben werden. Wie groß ist λ?',f:'0.077',u:'',tol:0.0008,pkt:1,lsg:'λ = ln(1,08) ≈ 0,0770',err:[['0.08','λ ist nicht der Prozentsatz: λ = ln(1,08) ≈ 0,0770.']]},
  {text:'N(t) = 200 · e[[^−0,05 · t]] soll als N(t) = 200 · aᵗ geschrieben werden. Wie groß ist a?',f:'0.9512',u:'',tol:0.0002,pkt:1,lsg:'a = e[[^−0,05]] ≈ 0,9512 (Abnahme um 4,88 % pro Zeiteinheit)',err:[['0.951','Fast: Gib a auf vier Nachkommastellen an: a = e[[^−0,05]] ≈ 0,9512.'],['0.95','0,95 wäre eine Abnahme um genau 5 %. Richtig: a = e[[^−0,05]] ≈ 0,9512.']]}],
- hint:'a = e[[^λ]] und λ = ln a.'},
+ hint:'a = e[[^λ]] und λ = ln(a).'},
 {id:'m4-pk-ex4-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterien in der e-Form',
  text:'Eine Bakterienkultur wächst nach N(t) = 500 · e[[^0,35 · t]] (t in Stunden). Runde auf zwei Nachkommastellen.',teile:[
- {text:'Berechne die Verdopplungszeit in Stunden.',f:'1.98',u:'',tol:0.003,pkt:1,lsg:'e[[^0,35 · τ]] = 2\nτ = ln 2 : 0,35 ≈ 1,98 Stunden',err:[['2.86','Das ist 1 : 0,35. Richtig: τ = ln 2 : 0,35 ≈ 1,98.']]},
- {text:'Nach wie vielen Stunden sind es 20 000 Bakterien?',f:'10.54',u:'',tol:0.0006,pkt:1,lsg:'500 · e[[^0,35 · t]] = 20 000 | : 500\ne[[^0,35 · t]] = 40 | ln\nt = ln 40 : 0,35 ≈ 10,54 Stunden'}],
+ {text:'Berechne die Verdopplungszeit in Stunden.',f:'1.98',u:'',tol:0.003,pkt:1,lsg:'e[[^0,35 · τ]] = 2\nτ = ln(2) : 0,35 ≈ 1,98 Stunden',err:[['2.86','Das ist 1 : 0,35. Richtig: τ = ln(2) : 0,35 ≈ 1,98.']]},
+ {text:'Nach wie vielen Stunden sind es 20 000 Bakterien?',f:'10.54',u:'',tol:0.0006,pkt:1,lsg:'500 · e[[^0,35 · t]] = 20 000 | : 500\ne[[^0,35 · t]] = 40 | ln\nt = ln(40) : 0,35 ≈ 10,54 Stunden'}],
  hint:'Zuerst durch 500 dividieren, dann ln anwenden.'},
 {id:'m4-pk-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.3, FA 5.5',ti:'Medikament mit bekannter Halbwertszeit',
  text:'Ein Medikament hat im Körper eine Halbwertszeit von 6 Stunden. Jemand nimmt 300 mg.',teile:[
- {text:'Wie groß ist λ in N(t) = 300 · e[[^λ · t]] (t in Stunden)? Runde auf vier Nachkommastellen.',f:'-0.1155',u:'',tol:0.0005,pkt:1,lsg:'e[[^6λ]] = 0,5\n6λ = ln 0,5\nλ = ln 0,5 : 6 ≈ −0,1155',err:[['-0.116','Fast: Gib λ auf vier Nachkommastellen an: λ = ln 0,5 : 6 ≈ −0,1155.'],['0.1155','Bei Abnahme ist λ negativ: λ = ln 0,5 : 6 ≈ −0,1155.']]},
+ {text:'Wie groß ist λ in N(t) = 300 · e[[^λ · t]] (t in Stunden)? Runde auf vier Nachkommastellen.',f:'-0.1155',u:'',tol:0.0005,pkt:1,lsg:'e[[^6λ]] = 0,5\n6λ = ln(0,5)\nλ = ln(0,5) : 6 ≈ −0,1155',err:[['-0.116','Fast: Gib λ auf vier Nachkommastellen an: λ = ln(0,5) : 6 ≈ −0,1155.'],['0.1155','Bei Abnahme ist λ negativ: λ = ln(0,5) : 6 ≈ −0,1155.']]},
  {text:'Nach wie vielen Stunden sind weniger als 20 mg im Körper? Runde auf eine Nachkommastelle.',f:'23.4',u:'',tol:0.002,pkt:1,lsg:'300 · e[[^−0,1155 · t]] = 20 | : 300\ne[[^−0,1155 · t]] = [[1 | 15]] | ln\nt = ln([[1 | 15]]) : (−0,1155) ≈ 23,4 Stunden'}],
  hint:'Nach 6 Stunden ist die Hälfte da: e[[^6λ]] = 0,5.'},
 {id:'m4-pk-ex4-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3, FA 5.5',ti:'Die Basis e',text:'Welche zwei Aussagen sind richtig?',
- opts:['e ist eine irrationale Zahl.','f(t) = 4 · e[[^−0,2 · t]] beschreibt eine Abnahme.','e ist ungefähr 3,14.','Bei f(t) = c · e[[^λ · t]] ist λ der Faktor pro Zeiteinheit.','f(t) = 2 · e[[^0,3 · t]] hat die Halbwertszeit ln 0,5 : 0,3.'],
- fb:['e ≈ 2,71828… hat unendlich viele Nachkommastellen ohne Wiederholung.','λ = −0,2 < 0, also a = e[[^−0,2]] ≈ 0,82 < 1.','3,14 ist π. e ≈ 2,718.','Der Faktor ist a = e[[^λ]], nicht λ.','λ > 0: f wächst, es gibt keine Halbwertszeit, sondern eine Verdopplungszeit ln 2 : 0,3.'],
+ opts:['e ist eine irrationale Zahl.','f(t) = 4 · e[[^−0,2 · t]] beschreibt eine Abnahme.','e ist ungefähr 3,14.','Bei f(t) = c · e[[^λ · t]] ist λ der Faktor pro Zeiteinheit.','f(t) = 2 · e[[^0,3 · t]] hat die Halbwertszeit ln(0,5) : 0,3.'],
+ fb:['e ≈ 2,71828… hat unendlich viele Nachkommastellen ohne Wiederholung.','λ = −0,2 < 0, also a = e[[^−0,2]] ≈ 0,82 < 1.','3,14 ist π. e ≈ 2,718.','Der Faktor ist a = e[[^λ]], nicht λ.','λ > 0: f wächst, es gibt keine Halbwertszeit, sondern eine Verdopplungszeit ln(2) : 0,3.'],
  hint:'a = e[[^λ]]. λ < 0 heißt Abnahme.',
  lsg:'Richtig: e ist irrational, und λ = −0,2 < 0 beschreibt eine Abnahme.\ne ≈ 2,718, der Faktor ist e[[^λ]], und bei λ > 0 gibt es eine Verdopplungszeit.'},
 {id:'m4-pk-ex4-luecke',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Zeit aus dem Anteil',text:'Von einem Stoff mit der Halbwertszeit 4 Stunden ist noch 12,5 % übrig. Es sind {{3|8|4}} Halbwertszeiten vergangen, also {{12 Stunden|32 Stunden|3 Stunden}}.',
@@ -7618,9 +7618,9 @@ const BANK=[
 {id:'m4-pk-ex4-t2',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.3, FA 5.5',ti:'Licht unter Wasser (Typ 2)',
  text:'In einem See nimmt die Lichtstärke mit der Tiefe ab. Für den Anteil des Lichts an der Oberfläche gilt I(x) = e[[^−0,25 · x]] (x Tiefe in m).',teile:[
  {text:'Wie viel Prozent des Lichts kommen in 4 m Tiefe an? Runde auf eine Nachkommastelle.',f:'36.8',u:'',tol:0.002,pkt:1,lsg:'I(4) = e[[^−1]] ≈ 0,368, also etwa 36,8 %',err:[['0','Das wäre ein linearer Abbau um 25 % pro Meter. Exponentiell: e[[^−1]] ≈ 36,8 %.']]},
- {text:'In welcher Tiefe kommt nur noch 1 % des Lichts an? Runde auf eine Nachkommastelle.',f:'18.4',u:'',tol:0.003,pkt:1,lsg:'e[[^−0,25 · x]] = 0,01 | ln\nx = ln 0,01 : (−0,25) ≈ 18,4 m'},
- {text:'In welcher Tiefe kommt nur noch die Hälfte des Lichts an? Runde auf zwei Nachkommastellen.',f:'2.77',u:'',tol:0.002,pkt:1,lsg:'x = ln 0,5 : (−0,25) ≈ 2,77 m',err:[['2','Das wäre ein linearer Abbau um 25 % pro Meter. Exponentiell: x = ln 0,5 : (−0,25) ≈ 2,77.']]},
- {typ:'mc',text:'In einem trüberen See gilt I(x) = e[[^−0,6 · x]]. Welche Aussage ist richtig?',opts:['Das Licht nimmt dort mit der Tiefe schneller ab.','Das Licht nimmt dort mit der Tiefe langsamer ab.','Dort kommt an der Oberfläche weniger Licht an.','In jeder Tiefe kommt dort mehr Licht an.','Die Halbwertstiefe ist dort größer.'],fb:['','Der Faktor e[[^−0,6]] ≈ 0,55 pro Meter ist kleiner als e[[^−0,25]] ≈ 0,78: Das Licht nimmt schneller ab.','An der Oberfläche ist I(0) = e⁰ = 1 in beiden Seen.','Für x > 0 ist e[[^−0,6 · x]] kleiner als e[[^−0,25 · x]].','Die Halbwertstiefe ln 0,5 : (−0,6) ≈ 1,16 m ist kleiner.'],pkt:1,lsg:'Je kleiner λ (stärker negativ), desto schneller die Abnahme: e[[^−0,6]] ≈ 0,55 < e[[^−0,25]] ≈ 0,78 pro Meter.'}],
+ {text:'In welcher Tiefe kommt nur noch 1 % des Lichts an? Runde auf eine Nachkommastelle.',f:'18.4',u:'',tol:0.003,pkt:1,lsg:'e[[^−0,25 · x]] = 0,01 | ln\nx = ln(0,01) : (−0,25) ≈ 18,4 m'},
+ {text:'In welcher Tiefe kommt nur noch die Hälfte des Lichts an? Runde auf zwei Nachkommastellen.',f:'2.77',u:'',tol:0.002,pkt:1,lsg:'x = ln(0,5) : (−0,25) ≈ 2,77 m',err:[['2','Das wäre ein linearer Abbau um 25 % pro Meter. Exponentiell: x = ln(0,5) : (−0,25) ≈ 2,77.']]},
+ {typ:'mc',text:'In einem trüberen See gilt I(x) = e[[^−0,6 · x]]. Welche Aussage ist richtig?',opts:['Das Licht nimmt dort mit der Tiefe schneller ab.','Das Licht nimmt dort mit der Tiefe langsamer ab.','Dort kommt an der Oberfläche weniger Licht an.','In jeder Tiefe kommt dort mehr Licht an.','Die Halbwertstiefe ist dort größer.'],fb:['','Der Faktor e[[^−0,6]] ≈ 0,55 pro Meter ist kleiner als e[[^−0,25]] ≈ 0,78: Das Licht nimmt schneller ab.','An der Oberfläche ist I(0) = e⁰ = 1 in beiden Seen.','Für x > 0 ist e[[^−0,6 · x]] kleiner als e[[^−0,25 · x]].','Die Halbwertstiefe ln(0,5) : (−0,6) ≈ 1,16 m ist kleiner.'],pkt:1,lsg:'Je kleiner λ (stärker negativ), desto schneller die Abnahme: e[[^−0,6]] ≈ 0,55 < e[[^−0,25]] ≈ 0,78 pro Meter.'}],
  hint:'Für die Tiefe: Gleichung aufstellen und ln anwenden.'},
 /* --- Exponentialfunktionen 5: Lineares und exponentielles Wachstum vergleichen (v-m4-ex-linexp), Johannes 26.12.2026, 16:37 --- */
 {id:'m4-ex5-tabelle',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Plus 6 oder mal 1,5',text:'Beide Größen starten bei 12. Die eine wächst pro Schritt um 6, die andere pro Schritt mit dem Faktor 1,5. Ergänze die Tabelle.',
@@ -7672,7 +7672,7 @@ const BANK=[
 {id:'m4-ex5-schnitt',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.6',ti:'Schnittpunkt mit Technologie',
  text:'Gegeben sind f(t) = 1 000 + 100 · t und g(t) = 500 · 1,1ᵗ für t ≥ 0.',teile:[
  {text:'Ab welchem t ist g(t) größer als f(t)? Bestimme t mit Technologie und runde auf zwei Nachkommastellen.',f:'18.12',u:'',tol:0.0006,pkt:1,lsg:'500 · 1,1ᵗ = 1 000 + 100 · t\nTechnologie: t ≈ 18,12 (die negative Lösung t ≈ −7,57 gilt nicht, weil t ≥ 0)',err:[['-7.57','Die negative Lösung gilt hier nicht, denn t ≥ 0. Gesucht ist t ≈ 18,12.']]},
- {typ:'mc',text:'Warum kann man die Gleichung 500 · 1,1ᵗ = 1 000 + 100 · t nicht nur mit dem Logarithmus lösen?',opts:['Die Unbekannte t steht einmal in der Hochzahl und einmal als Faktor.','Der Logarithmus von 1,1 ist negativ.','Man darf lg nur bei Gleichungen ohne Anfangswert anwenden.','Die Gleichung hat keine Lösung.','1 000 + 100 · t ist keine Zahl.'],fb:['','lg 1,1 ≈ 0,041 ist positiv, und das wäre auch kein Problem.','Den Anfangswert kann man durch Dividieren entfernen. Das Problem ist das zweite t.','Die Gleichung hat sogar zwei Lösungen.','Doch, für jedes t ist das eine Zahl. Das Problem ist, dass t zweimal vorkommt.'],pkt:1,lsg:'Wendet man lg an, bleibt lg(1 000 + 100 · t) stehen: t kommt auf beiden Seiten verschieden vor. Darum: Technologie, Tabelle oder Graph.'}],
+ {typ:'mc',text:'Warum kann man die Gleichung 500 · 1,1ᵗ = 1 000 + 100 · t nicht nur mit dem Logarithmus lösen?',opts:['Die Unbekannte t steht einmal in der Hochzahl und einmal als Faktor.','Der Logarithmus von 1,1 ist negativ.','Man darf log₁₀ nur bei Gleichungen ohne Anfangswert anwenden.','Die Gleichung hat keine Lösung.','1 000 + 100 · t ist keine Zahl.'],fb:['','log₁₀(1,1) ≈ 0,041 ist positiv, und das wäre auch kein Problem.','Den Anfangswert kann man durch Dividieren entfernen. Das Problem ist das zweite t.','Die Gleichung hat sogar zwei Lösungen.','Doch, für jedes t ist das eine Zahl. Das Problem ist, dass t zweimal vorkommt.'],pkt:1,lsg:'Wendet man log₁₀ an, bleibt log₁₀(1 000 + 100 · t) stehen: t kommt auf beiden Seiten verschieden vor. Darum: Technologie, Tabelle oder Graph.'}],
  hint:'GeoGebra: NLöse(500*1.1^t = 1000 + 100t, t). TI-Nspire: solve(500·1.1^t=1000+100·t,t).'},
 {id:'m4-ex5-st-prozent',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3, FA 5.6',ti:'4 % pro Jahr',text:'Eine Größe nimmt pro Jahr um 4 % zu. Welche Aussage ist richtig?',
  opts:['Die jährliche Zunahme wird von Jahr zu Jahr größer.','Die Größe nimmt jedes Jahr um denselben Betrag zu.','Nach 25 Jahren hat sich die Größe genau verdoppelt.','Der Graph ist eine Gerade.','Nach 10 Jahren ist die Größe um genau 40 % gewachsen.'],
@@ -7750,18 +7750,22 @@ const BANK=[
  {text:'Wie groß ist der Winkel eines Stücks im Bogenmaß? Runde auf zwei Nachkommastellen.',f:'0.785',u:'',tol:0.008,pkt:1,lsg:'2π : 8 = [[π | 4]] ≈ 0,79',err:[['45','Das ist der Winkel in Grad. Im Bogenmaß: [[π | 4]] ≈ 0,79.']]},
  {text:'Wie lang ist der Rand eines Stücks (in cm)? Runde auf zwei Nachkommastellen.',f:'12.566',u:'',tol:0.0008,pkt:1,lsg:'b = α · r = [[π | 4]] · 16 ≈ 12,57 cm',err:[['25.13','Der Radius ist 16 cm, nicht 32 cm: b = [[π | 4]] · 16 ≈ 12,57 cm.']]}],
  hint:'α = 2π : 8. Aus α = [[b | r]] folgt b = α · r mit r = 16 cm.'},
-{id:'m4-wf1-rad',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1',ti:'Fahrradreifen',
+{id:'m4-wf1-rad',typ:'teile',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1',ti:'Fahrradreifen',
  text:'Ein Fahrradreifen hat einen Radius von 35 cm.',teile:[
  {text:'Das Rad dreht sich um den Winkel 2,4 (im Bogenmaß). Welche Strecke legt ein Punkt am Reifen zurück (in cm)?',f:'84',u:'',tol:0.002,pkt:1,lsg:'b = α · r = 2,4 · 35 = 84 cm'},
  {text:'Wie viel Grad sind 2,4 im Bogenmaß? Runde auf eine Nachkommastelle.',f:'137.51',u:'',tol:0.0006,pkt:1,lsg:'2,4 · [[180° | π]] ≈ 137,5°',err:[['0.042','Das wären 2,4° im Bogenmaß. Hier ist das Bogenmaß gegeben: 2,4 · [[180° | π]] ≈ 137,5°.']]},
  {text:'Das Fahrrad fährt 10 m weit. Um welchen Winkel (im Bogenmaß) dreht sich das Rad? Runde auf zwei Nachkommastellen.',f:'28.571',u:'',tol:0.0004,pkt:1,lsg:'α = [[b | r]] = [[1 000 cm | 35 cm]] ≈ 28,57',err:[['0.286','Rechne in derselben Einheit: 10 m = 1 000 cm, α = 1 000 : 35 ≈ 28,57.']]},
  {text:'Wie viele Umdrehungen sind das? Runde auf zwei Nachkommastellen.',f:'4.547',u:'',tol:0.002,pkt:1,lsg:'28,57 : 2π ≈ 4,55 Umdrehungen'}],
  hint:'b = α · r. Eine Umdrehung ist 2π.'},
-{id:'m4-wf1-zuord',typ:'zuord',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1',ti:'Winkel im Bogenmaß',text:'Ordne den beiden Winkeln jeweils den passenden Winkel im Bogenmaß aus A bis D zu.',
+{id:'m4-wf1-param',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1',ti:'Von Zahlen zu Buchstaben',text:'Ein Kreis hat den Radius 5 cm. Zu einem Bogen von 15 cm gehört im Bogenmaß der Winkel {{3|75|π/3}}. Allgemein gehört zum Winkel α (im Bogenmaß) und zum Radius r die Bogenlänge {{α · r|α : r|2π · r}}.',
+ fb:['Wie oft passt der Radius in den Bogen? 15 : 5 = 3.','Der Radius passt α-mal in den Bogen, also b = α · r.'],
+ hint:'Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.',
+ lsg:'α = [[b | r]] = [[15 | 5]] = 3\nα = [[b | r]] | · r\nb = α · r'},
+{id:'m4-wf1-zuord',typ:'zuord',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1',ti:'Winkel im Bogenmaß',text:'Ordne den beiden Winkeln jeweils den passenden Winkel im Bogenmaß aus A bis D zu.',
  paare:[['45°','[[π | 4]]'],['270°','[[3π | 2]]']],extra:['[[π | 45]]','[[2π | 3]]'],
  hint:'180° = π. Wie viele Viertel von π sind 45°?',
  lsg:'45° = 45 · [[π | 180]] = [[π | 4]]\n270° = 270 · [[π | 180]] = [[3π | 2]]\n[[2π | 3]] sind 120°. [[π | 45]] wäre nur 4°.'},
-{id:'m4-wf1-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1',ti:'Was ist das Bogenmaß?',text:'Am Einheitskreis ist der Winkel im Bogenmaß genau {{die Länge des zugehörigen Bogens|der Radius|die Fläche des Kreissektors}}. Ein Winkel von 1 im Bogenmaß ist {{etwas kleiner als 60°|genau 1°|größer als 90°}}.',
+{id:'m4-wf1-luecke',typ:'luecke',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1',ti:'Was ist das Bogenmaß?',text:'Am Einheitskreis ist der Winkel im Bogenmaß genau {{die Länge des zugehörigen Bogens|der Radius|die Fläche des Kreissektors}}. Ein Winkel von 1 im Bogenmaß ist {{etwas kleiner als 60°|genau 1°|größer als 90°}}.',
  fb:['α = [[b | r]], mit r = 1 ist α = b.','1 · [[180° | π]] ≈ 57,3°'],
  hint:'α = [[b | r]] und 180° = π ≈ 3,14.',
  lsg:'Am Einheitskreis (r = 1) ist α = b, also die Bogenlänge.\n1 entspricht [[180° | π]] ≈ 57,3°.'},
@@ -7774,7 +7778,7 @@ const BANK=[
  fb:['','sin(0) = 0, aber der Graph beginnt bei 1.','−sin(0) = 0, aber der Graph beginnt bei 1.','−cos(0) = −1, der Graph beginnt aber bei 1.','sin(0 + π) = 0, der Graph beginnt aber bei 1.'],
  hint:'Lies f(0) ab und vergleiche mit sin(0) = 0 und cos(0) = 1.',
  lsg:'f(0) = 1, Tiefpunkt bei π, Nullstellen bei [[π | 2]] und [[3π | 2]]: f(x) = cos(x).'},
-{id:'m4-wf2-rechner',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Mit Technologie',
+{id:'m4-wf2-rechner',typ:'teile',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Mit Technologie',
  text:'Berechne mit Technologie (Bogenmaß!). Runde auf drei Nachkommastellen.',teile:[
  {text:'sin(2) = ?',f:'0.9093',u:'',tol:0.0012,pkt:1,lsg:'sin(2) ≈ 0,909',err:[['0.0349','Dein Rechner steht auf Grad: Das ist sin(2°). Stell auf Bogenmaß (RAD): sin(2) ≈ 0,909.']]},
  {text:'cos(4) = ?',f:'-0.6536',u:'',tol:0.0016,pkt:1,lsg:'cos(4) ≈ −0,654',err:[['0.9976','Das ist cos(4°). Im Bogenmaß: cos(4) ≈ −0,654.']]},
@@ -7786,7 +7790,7 @@ const BANK=[
  {text:'Berechne h(4) (in m) auf zwei Nachkommastellen.',f:'-22.704',u:'',tol:0.0004,pkt:1,lsg:'h(4) = 30 · sin(4) ≈ −22,70 m: Die Gondel ist 22,70 m unter der Achse.'},
  {typ:'mc',text:'Was bedeutet h(x + 2π) = h(x) für die Gondel?',opts:['Nach jeder ganzen Umdrehung ist die Gondel wieder gleich hoch.','Die Gondel ist nach 2π Metern wieder am Start.','Die Höhe verdoppelt sich nach jeder Runde.','Die Gondel ist nie höher als 2π m.','Nach einer halben Umdrehung ist die Gondel wieder gleich hoch.'],fb:['','x ist ein Winkel, keine Strecke in Metern.','Die Höhe bleibt zwischen −30 m und 30 m.','Die größte Höhe über der Achse ist 30 m.','Nach einer halben Umdrehung ist die Gondel auf der anderen Seite: h(x + π) = −h(x).'],pkt:1,lsg:'2π ist eine ganze Umdrehung. Danach wiederholen sich alle Höhen: h ist periodisch mit der Periode 2π.'}],
  hint:'Rechner auf Bogenmaß stellen. 2π ist eine ganze Umdrehung.'},
-{id:'m4-wf2-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.4, FA 6.5',ti:'Sinus und Cosinus',text:'Welche zwei Aussagen sind für alle reellen Zahlen x richtig?',
+{id:'m4-wf2-2aus5',typ:'mc',n:2,nurTest:true,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.4, FA 6.5',ti:'Sinus und Cosinus',text:'Welche zwei Aussagen sind für alle reellen Zahlen x richtig?',
  opts:['sin(x + 2π) = sin(x)','cos(x) = sin(x + [[π | 2]])','sin(x + π) = sin(x)','cos(x) = sin(x − [[π | 2]])','−1 < sin(x) < 1'],
  fb:['Periode 2π.','Der Cosinus-Graph ist der um [[π | 2]] nach links verschobene Sinus-Graph.','Nach einer halben Runde ändert sich das Vorzeichen: sin(x + π) = −sin(x).','Das wäre eine Verschiebung nach rechts. Zum Beispiel x = 0: cos(0) = 1, aber sin(−[[π | 2]]) = −1.','sin([[π | 2]]) = 1, die Werte 1 und −1 werden angenommen.'],
  hint:'Denk an den Einheitskreis und an die Verschiebung um [[π | 2]].',
@@ -7867,7 +7871,7 @@ const BANK=[
  fe:{1:[['2.094','Das ist die Periode. ω ist die Anzahl der Schwingungen im Intervall [0; 2π]: 3.']],2:[['3','Das ist ω. Die Periode ist T = 2π : 3 ≈ 2,09.']]},
  hint:'r: höchster Funktionswert. ω: Wie viele Schwingungen liegen zwischen 0 und 2π? T = 2π : ω.',
  lsg:'r = 2,5 (höchster Wert)\nω = 3 (drei Schwingungen in [0; 2π])\nT = [[2π | 3]] ≈ 2,09'},
-{id:'m4-wf3-zuord',typ:'zuord',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Amplitude und Periode',text:'Ordne den beiden Funktionen jeweils die passende Beschreibung ihres Graphen aus A bis D zu.',
+{id:'m4-wf3-zuord',typ:'zuord',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Amplitude und Periode',text:'Ordne den beiden Funktionen jeweils die passende Beschreibung ihres Graphen aus A bis D zu.',
  paare:[['f(t) = 2 · sin(t)','Amplitude 2, Periode 2π'],['f(t) = sin(2t)','Amplitude 1, Periode π']],extra:['Amplitude 2, Periode π','Amplitude 1, Periode 4π'],
  hint:'Die Zahl vor dem Sinus ist die Amplitude. Die Periode ist 2π : ω.',
  lsg:'2 · sin(t): Amplitude 2, Periode 2π : 1 = 2π\nsin(2t): Amplitude 1, Periode 2π : 2 = π\n„Amplitude 2, Periode π“ gehört zu 2 · sin(2t), „Amplitude 1, Periode 4π“ zu sin(0,5t).'},
@@ -7877,7 +7881,11 @@ const BANK=[
  {text:'Bei einer anderen Schwingung ist ω = 5. Wie lange dauert eine Schwingung (in s, zwei Nachkommastellen)?',f:'1.2566',u:'',tol:0.004,pkt:1,lsg:'T = [[2π | 5]] ≈ 1,26 s',err:[['31.42','Das ist 2π · 5. Richtig: T = 2π : 5 ≈ 1,26 s.'],['0.796','Das ist 5 : 2π. Richtig: T = 2π : 5 ≈ 1,26 s.']]},
  {typ:'mc',text:'ω wird verdoppelt. Was passiert mit der Periode T?',opts:['T wird halb so groß.','T wird doppelt so groß.','T bleibt gleich.','T wird 4-mal so groß.','T wird um 2 kleiner.'],fb:['','Größeres ω heißt mehr Schwingungen in derselben Zeit, also kürzere Schwingungen.','T = 2π : ω hängt von ω ab.','T = 2π : ω, mit doppeltem ω ist T halb so groß.','T wird durch 2 geteilt, nicht um 2 verkleinert.'],pkt:1,lsg:'T = [[2π | 2ω]] = [[1 | 2]] · [[2π | ω]]: Die Periode wird halb so groß.'}],
  hint:'T = 2π : ω und ω = 2π : T.'},
-{id:'m4-wf3-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Wirkung der Parameter',text:'Der Graph von g(t) = 3 · sin(t) entsteht aus dem Graphen von sin(t) durch {{Strecken in y-Richtung|Strecken in t-Richtung|Verschieben nach oben}}. Der Graph von h(t) = sin(3t) entsteht aus dem Graphen von sin(t) durch {{Stauchen in t-Richtung|Strecken in y-Richtung|Verschieben nach links}}.',
+{id:'m4-wf3-param',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Von Zahlen zu Buchstaben',text:'Die Schwingung f(t) = 4 · sin(5t) hat den kleinsten Funktionswert {{−4|0|−5}} und die Periode {{2π/5|5|10π}}. Allgemein hat f(t) = r · sin(ω · t) mit r > 0 und ω > 0 den kleinsten Funktionswert {{−r|0|−ω}} und die Periode {{2π/ω|ω|2π · ω}}.',
+ fb:['Der Sinus liegt zwischen −1 und 1, mal 4 also zwischen −4 und 4.','Eine Schwingung ist fertig, wenn 5 · T = 2π ist.','Der kleinste Wert des Sinus ist −1, mal r ergibt −r.','Aus ω · T = 2π folgt T = 2π : ω.'],
+ hint:'Zwischen welchen Werten liegt der Sinus? Wann steht in der Klammer 2π?',
+ lsg:'kleinster Wert: 4 · (−1) = −4\n5 · T = 2π | : 5\nT = [[2π | 5]]\nAllgemein: kleinster Wert −r, Periode T = [[2π | ω]]'},
+{id:'m4-wf3-luecke',typ:'luecke',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Wirkung der Parameter',text:'Der Graph von g(t) = 3 · sin(t) entsteht aus dem Graphen von sin(t) durch {{Strecken in y-Richtung|Strecken in t-Richtung|Verschieben nach oben}}. Der Graph von h(t) = sin(3t) entsteht aus dem Graphen von sin(t) durch {{Stauchen in t-Richtung|Strecken in y-Richtung|Verschieben nach links}}.',
  fb:['Alle Funktionswerte werden mit 3 multipliziert.','In [0; 2π] liegen jetzt 3 Schwingungen, jede ist nur ein Drittel so lang.'],
  hint:'Was ändert sich: die Höhe der Werte oder die Länge einer Schwingung?',
  lsg:'3 · sin(t): Werte mal 3, also Strecken in y-Richtung (Amplitude 3).\nsin(3t): drei Schwingungen in [0; 2π], also Stauchen in t-Richtung (Periode [[2π | 3]]).'},
@@ -7893,7 +7901,7 @@ const BANK=[
  {text:'Wie hoch über der Achse ist die Gondel nach 2 Minuten (in m, zwei Nachkommastellen)?',f:'28.5317',u:'',tol:0.0004,pkt:1,lsg:'h(2) = 30 · sin([[π | 5]] · 2) = 30 · sin(0,4π) ≈ 28,53 m',err:[['0.658','Dein Rechner steht auf Grad. Im Bogenmaß: 30 · sin(0,4π) ≈ 28,53 m.']]},
  {text:'Nach wie vielen Minuten ist die Gondel zum ersten Mal ganz unten?',f:'7.5',u:'',tol:0.001,pkt:1,lsg:'Nach drei Vierteln einer Umdrehung: [[3 | 4]] · 10 = 7,5 min. Probe: h(7,5) = 30 · sin(1,5π) = −30.',err:[['5','Nach 5 Minuten (halbe Umdrehung) ist die Gondel wieder auf Höhe der Achse. Ganz unten ist sie nach drei Vierteln: 7,5 min.']]}],
  hint:'Eine Umdrehung (2π) dauert 10 Minuten. Rechner auf Bogenmaß.'},
-{id:'m4-wf4-schaukel',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.3',ti:'Schaukel',
+{id:'m4-wf4-schaukel',typ:'teile',nurTest:true,m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.3',ti:'Schaukel',
  text:'Für die Auslenkung einer Schaukel aus der Ruhelage gilt vereinfacht s(t) = 1,2 · sin(2t) (s in m, t in s).',teile:[
  {text:'Wie weit schwingt die Schaukel höchstens aus der Ruhelage (in m)?',f:'1.2',u:'',tol:0.001,pkt:1,lsg:'Amplitude 1,2 m'},
  {text:'Wie lange dauert eine ganze Schwingung (in s, zwei Nachkommastellen)?',f:'3.1416',u:'',tol:0.003,pkt:1,lsg:'T = [[2π | 2]] = π ≈ 3,14 s',err:[['12.566','Das ist 2π · 2. Richtig: T = 2π : 2 = π ≈ 3,14 s.']]},
@@ -16165,9 +16173,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m4-ex-log",
   "m": 4,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
+  "neu": "Fassung 3: Kürzer, mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
   "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
-  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Regel log₁₀(aˣ) = x · log₁₀(a), Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -16177,12 +16185,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Zehnerlogarithmus",
-    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:\n\n~ lg 1 000 = 3\n\n500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:\n\n~ lg 500 ≈ 2,699\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\n**Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10⁴ und 10⁵, also liegt lg 75 000 zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt lg 0,5 zwischen −1 und 0."
+    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\nEine Sprosse höher heißt · 10, eine Sprosse tiefer heißt : 10. **Dividieren durch 10 ist dasselbe wie multiplizieren mit 10⁻¹.** So kommt man auch zu 0,1 = 10⁻¹ und 0,01 = 10⁻².\n\nViele Sprossen kennst du von Einheiten: 1 km = 10³ m, 1 cm = 10⁻² m.\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:\n\n~ log₁₀(1 000) = 3\n\n500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt log₁₀(500) zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:\n\n~ log₁₀(500) ≈ 2,699\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] log₁₀(b) |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> log₁₀(b) beantwortet die Frage: **10 hoch wie viel ist b?** Die Antwort ist eine Hochzahl:\n> ~ log₁₀(b) = x  ⇔  10ˣ = b  (b > 0)\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nIn der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁₀(b).\n\n**Zwischen welchen ganzen Zahlen liegen log₁₀(75 000) und log₁₀(0,5)?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10⁴ und 10⁵, also liegt log₁₀(75 000) zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt log₁₀(0,5) zwischen −1 und 0."
    },
    {
     "typ": "text",
     "titel": "Exponentialgleichungen lösen",
-    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei wird die Hochzahl zum Faktor:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Beim Logarithmieren wird die Hochzahl zum Faktor:\n> ~ lg(aˣ) = x · lg a\n> Damit gilt für a > 0, a ≠ 1 und b > 0:\n> ~ x = [[lg b | lg a]]\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05).\n\n**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · lg 1,05."
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten log₁₀ an. Dabei wird die Hochzahl zum Faktor:\n\n~ 1,05ᵗ = 2 | log₁₀\n~ t · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Beim Logarithmieren wird die Hochzahl zum Faktor:\n> ~ log₁₀(aˣ) = x · log₁₀(a)\n> Damit gilt für a > 0, a ≠ 1 und b > 0:\n> ~ x = [[log₁₀(b) | log₁₀(a)]]\n\n**Typischer Fehler:** [[log₁₀(2) | log₁₀(1,05)]] ist nicht log₁₀(2 : 1,05).\n\n**Warum gilt die Regel?** Jede positive Zahl ist eine Zehnerpotenz: 1,05 ≈ 10[[^0,0212]]. Beim Potenzieren werden die Hochzahlen multipliziert, also 1,05ᵗ ≈ 10[[^0,0212 · t]]. Die Hochzahl von 10 ist damit t · log₁₀(1,05)."
    },
    {
     "typ": "aufgaben",
@@ -16197,12 +16205,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungen mit Anfangswert",
-    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n[[Bild lg-koffein]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]"
+    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | log₁₀\n~ t · log₁₀(0,8706) = log₁₀(0,1) | : log₁₀(0,8706)\n~ t = [[log₁₀(0,1) | log₁₀(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann log₁₀ anwenden:\n> ~ aˣ = [[b | c]]"
    },
    {
     "typ": "text",
     "titel": "Der natürliche Logarithmus",
-    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:\n\n~ t = [[ln 2 | ln 1,05]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Man darf lg oder ln verwenden, nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
+    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im nächsten Lernpfad. Auch hier wird die Hochzahl zum Faktor:\n\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Man darf log₁₀ oder ln verwenden, nur mischen darf man nicht.\n\n> **log₁₀ oder ln**\n> ~ x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]]\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
@@ -16217,7 +16225,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| log₁₀(b) | Antwort auf die Frage: 10 hoch wie viel ist b? |\n| log₁₀(1 000) = 3 | denn 10³ = 1 000 |\n| log₁₀(1) = 0, log₁₀(0,1) = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln(b) | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | log₁₀(aˣ) = x · log₁₀(a), ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[log₁₀(b) | log₁₀(a)]] = [[ln(b) | ln(a)]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten log₁₀(2) : log₁₀(1,05) zu log₁₀(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. log₁₀ einer negativen Zahl oder von 0 berechnen wollen."
    },
    {
     "typ": "aufgaben",
@@ -16237,7 +16245,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "v": 3,
   "neu": "Fassung 3: Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“, mit Gleichungsketten und ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
   "titel": "Exponentialfunktionen: Zeiten berechnen und die Basis e",
-  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln a, Halbwertszeit in der e-Form, GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -16247,17 +16255,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit berechnen",
-    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | lg\n~ τ · lg 0,87 = lg 0,5 | : lg 0,87\n~ τ = [[lg 0,5 | lg 0,87]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | lg\n~ τ · lg 1,05 = lg 2 | : lg 1,05\n~ τ = [[lg 2 | lg 1,05]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
+    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ sind noch 50 mg da:\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | log₁₀\n~ τ · log₁₀(0,87) = log₁₀(0,5) | : log₁₀(0,87)\n~ τ = [[log₁₀(0,5) | log₁₀(0,87)]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden.\n\n[[Klick]]\n\n**Und wie lange dauert es, bis sich das Kapital auf Lenas Sparbuch verdoppelt?**\n\n[[Klick]]\n\n~ K(τ) = 10 000 · 1,05[[^τ]] = 20 000 | : 10 000\n~ 1,05[[^τ]] = 2 | log₁₀\n~ τ · log₁₀(1,05) = log₁₀(2) | : log₁₀(1,05)\n~ τ = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\nDie Verdopplungszeit beträgt etwa 14,2 Jahre."
    },
    {
     "typ": "text",
     "titel": "Allgemein: τ aus dem Faktor a",
-    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | lg\n~ τ · lg a = lg 0,5 | : lg a\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[lg 0,5 | lg a]]\n> ~ Verdopplungszeit: τ = [[lg 2 | lg a]]\n> Statt lg darf man auch ln verwenden.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
+    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | log₁₀\n~ τ · log₁₀(a) = log₁₀(0,5) | : log₁₀(a)\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[log₁₀(0,5) | log₁₀(a)]]\n> ~ Verdopplungszeit: τ = [[log₁₀(2) | log₁₀(a)]]\n> Statt log₁₀ darf man auch ln verwenden.\n\n**Eine Größe verdoppelt sich alle 6 Jahre. Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre."
    },
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | lg\n~ n · lg 0,5 = lg 0,53 | : lg 0,5\n~ n = [[lg 0,53 | lg 0,5]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
+    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen? Wie viele Jahre sind das?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Halbwertszeiten ist sie n-mal halbiert:\n\n~ c · 0,5ⁿ = 0,53 · c | : c\n~ 0,5ⁿ = 0,53 | log₁₀\n~ n · log₁₀(0,5) = log₁₀(0,53) | : log₁₀(0,5)\n~ n = [[log₁₀(0,53) | log₁₀(0,5)]] ≈ 0,916\n\n[[Klick]]\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren.\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, dann gilt für die Anzahl n der Halbwertszeiten:\n> ~ 0,5ⁿ = p\n> Die vergangene Zeit ist t = n · τ."
    },
    {
     "typ": "aufgaben",
@@ -16277,17 +16285,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Lenas Sparbuch mit der Basis e",
-    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 1,05 | ln\n~ λ = ln 1,05 ≈ 0,0488\n\n[[Klick]]\n\nDamit ist 1,05ᵗ = (e[[^0,0488]])ᵗ = e[[^0,0488 · t]]:\n\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\n**Und das Koffein mit dem Faktor 0,87?**\n\n[[Klick]]\n\n~ λ = ln 0,87 ≈ −0,139\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\nBeim Koffein ist λ negativ, weil die Menge abnimmt."
+    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 1,05 | ln\n~ λ = ln(1,05) ≈ 0,0488\n\n[[Klick]]\n\nDamit ist 1,05ᵗ = (e[[^0,0488]])ᵗ = e[[^0,0488 · t]]:\n\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\n**Und das Koffein mit dem Faktor 0,87?**\n\n[[Klick]]\n\n~ λ = ln(0,87) ≈ −0,139\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\nBeim Koffein ist λ negativ, weil die Menge abnimmt."
    },
    {
     "typ": "text",
     "titel": "Allgemein: f(t) = c · e hoch λt",
-    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln a\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513. Das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
+    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513. Das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
    },
    {
     "typ": "text",
     "titel": "Zeiten mit der Basis e berechnen",
-    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\nHier nimmt man ln, denn ln(e[[^x]]) = x.\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln 0,5 | : (−0,2)\n~ τ = [[ln 0,5 | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> Gleichung aufstellen, durch c dividieren, dann ln anwenden.\n> ~ Halbwertszeit: τ = [[ln 0,5 | λ]]\n> ~ Verdopplungszeit: τ = [[ln 2 | λ]]\n\n**Mit Technologie:** NLöse(80 e^(-0.2t) = 40, t) im CAS von GeoGebra oder solve(80·e^(-0.2·t)=40,t) am TI-Nspire. Dort muss man e mit der Taste eˣ eingeben, der Buchstabe e ist eine Variable."
+    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\nHier nimmt man ln, denn ln(e[[^x]]) = x.\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> Gleichung aufstellen, durch c dividieren, dann ln anwenden.\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]\n\n**Mit Technologie:** NLöse(80 e^(-0.2t) = 40, t) im CAS von GeoGebra oder solve(80·e^(-0.2·t)=40,t) am TI-Nspire. Dort muss man e mit der Taste eˣ eingeben, der Buchstabe e ist eine Variable."
    },
    {
     "typ": "aufgaben",
@@ -16301,7 +16309,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[lg 0,5 | lg a]] |\n| Verdopplungszeit bei c · aˣ | τ = [[lg 2 | lg a]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[lg p | lg 0,5]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln 0,5 | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln 2 | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln a |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[log₁₀(0,5) | log₁₀(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[log₁₀(2) | log₁₀(a)]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[log₁₀(p) | log₁₀(0,5)]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
@@ -16392,30 +16400,35 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-wf-grund",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
+  "v": 3,
+  "neu": "Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
   "titel": "Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
   "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**\n\n[[Bild wf-riesenrad]]\n\n[[Klick]]\n\nBei 30° hilft das rechtwinkelige Dreieck mit der Speiche als Hypotenuse: h = 30 · sin 30° = 15 m. Nach 150° ist die Gondel auf der anderen Seite, aber genauso hoch wie bei 30°, denn die Speiche schließt dort mit der Achse ebenfalls 30° ein. Also ist die Gondel wieder 15 m über der Achse, und tatsächlich liefert der Taschenrechner 30 · sin 150° = 15.\n\n| Drehwinkel | [[+]] Höhe über der Achse |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\n[[Klick]]\n\nBei 270° ist die Gondel ganz unten, 30 m unter der Achse. Das schreiben wir als −30 m. Nach 360° beginnt alles von vorne.\n\nIn diesem Lernpfad lernst du, was sin und cos für beliebige Winkel bedeuten, wie man Winkel im **Bogenmaß** misst und wie daraus die **Sinusfunktion** und die **Cosinusfunktion** entstehen."
+    "text": "Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**\n\n[[Klick]]\n\n[[Bild wf-riesenrad]]\n\nDie Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150° = 30° ein:\n\n~ h = 30 · sin 30° = 15\n\nDie Gondel ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:\n\n~ h = 30 · sin 150° = 15\n\n[[Klick]]\n\n| Drehwinkel | [[+]] Höhe |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\nBei 270° ist die Gondel 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne."
    },
    {
     "typ": "text",
     "titel": "Sinus und Cosinus am Einheitskreis",
-    "text": "Ein rechtwinkeliges Dreieck hat keinen Winkel von 150°. **Was bedeutet dann sin 150°?**\n\n[[Klick]]\n\n[[Animation einheitskreis]]\n\nMan nimmt einen Kreis mit Radius 1, den **Einheitskreis**. Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Zu jedem Winkel gehört ein Punkt P am Kreis.\n\nFür Winkel zwischen 0° und 90° gibt es ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Gegenkathete von α ist dann sin α, die Ankathete ist cos α. Also ist P = (cos α | sin α). Genau so legt man sin und cos für **jeden** Winkel fest.\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate des Punktes P am Einheitskreis.\n\n| α | [[+]] cos α | [[++]] sin α |\n| 0° | 1 | 0 |\n| 90° | 0 | 1 |\n| 180° | −1 | 0 |\n| 270° | 0 | −1 |\n| 360° | 1 | 0 |\n\n[[Klick]]\n\nDas Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.\n\n**Kurz nachgedacht:** Ist sin 200° positiv oder negativ?\n\n[[Klick]]\n\nNegativ: Bei 200° liegt P im 3. Quadranten, also unter der x-Achse."
+    "text": "Den Einheitskreis kennst du aus M3: ein Kreis mit Radius 1. **Wo liest man dort sin 150° und cos 150° ab?**\n\n[[Klick]]\n\n[[Animation einheitskreis]]\n\nDer Winkel α beginnt an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Er führt zum Punkt P am Kreis.\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate von P.\n\nDas Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.\n\n**Ist sin 200° positiv oder negativ?**\n\n[[Klick]]\n\nNegativ: Bei 200° liegt P unter der x-Achse."
    },
    {
     "typ": "text",
     "titel": "Das Bogenmaß",
-    "text": "Winkel misst du bisher in Grad. Die Zahl 360 für eine ganze Umdrehung ist aber willkürlich gewählt. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nEin Marienkäfer legt am Kreis Schnurstücke ab, jedes genau so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2 und so weiter. Um den ganzen Kreis passen 6 Stücke und noch ein kleiner Rest: genau 2π ≈ 6,28 Stücke, weil der Umfang 2π · r ist.\n\n[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Der Winkel im Bogenmaß gibt an, wie oft der Radius in den Bogen passt: Bogenlänge geteilt durch Radius.\n> Am Einheitskreis (r = 1) ist der Winkel im Bogenmaß gleich der Länge des Bogens.\n> ~ 360° = 2π\n\nDie Einheit heißt Radiant (rad). Meist lässt man sie weg: Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.\n\n**Kurz nachgedacht:** Wie viel Grad ist der Winkel 1 ungefähr?\n\n[[Klick]]\n\n360° : 2π ≈ 57,3°. Der Winkel 1 ist also etwas kleiner als 60°."
+    "text": "Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nEin Marienkäfer legt am Kreis Schnurstücke ab, jedes so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2. Rundherum passen 2π ≈ 6,28 Stücke, denn der Umfang ist 2π · r.\n\n[[Klick]]\n\n**Die Gondel (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\nDer Radius passt zweimal in den Bogen:\n\n~ α = [[60 | 30]] = 2"
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Winkel im Bogenmaß",
+    "text": "[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.\n> ~ 360° = 2π\n\nUmgeformt: Je größer der Winkel, desto länger der Bogen.\n\n~ α = [[b | r]] | · r\n~ b = α · r\n\nAm Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.\n\nDie Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint."
    },
    {
     "typ": "text",
     "titel": "Grad und Bogenmaß umrechnen",
-    "text": "Ein runder Kuchen wird in 6 gleich große Stücke geschnitten. **Wie groß ist der Winkel eines Stücks in Grad und im Bogenmaß?**\n\n[[Klick]]\n\n360° : 6 = 60° und 2π : 6 = [[π | 3]] ≈ 1,05.\n\nWeil 180° dasselbe ist wie π, kannst du jeden Winkel umrechnen:\n\n| Grad | [[+]] Bogenmaß |\n| 0° | 0 |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n[[Klick]]\n\n> **Umrechnen**\n> ~ Bogenmaß = Grad · [[π | 180°]]\n> ~ Grad = Bogenmaß · [[180° | π]]\n> In Worten: 180° entsprechen π. Von Grad ins Bogenmaß multipliziert man mit π und dividiert durch 180°, vom Bogenmaß in Grad umgekehrt.\n\nEin Beispiel in die andere Richtung: 2,5 im Bogenmaß sind 2,5 · [[180° | π]] ≈ 143,2°.\n\nAm Taschenrechner stellst du dafür den Modus ein: DEG für Grad, RAD für Bogenmaß."
+    "text": "Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**\n\n[[Klick]]\n\n[[Bild wf-umrechnen]]\n\n~ 150° · [[π | 180°]] = [[5π | 6]] ≈ 2,62\n\n**Wie viel Grad hat der Winkel 2?**\n\n[[Klick]]\n\n~ 2 · [[180° | π]] ≈ 114,6°\n\n[[Klick]]\n\nDiese Winkel kommen oft vor:\n\n| Grad | [[+]] Bogenmaß |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n**Welchen Weg legt die Gondel bei der Drehung um 150° zurück?**\n\n[[Klick]]\n\n~ b = α · r = [[5π | 6]] · 30 ≈ 78,5\n\nSie legt etwa 78,5 m zurück."
    },
    {
     "typ": "aufgaben",
@@ -16423,25 +16436,23 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-wf1-tabelle",
      "m4-wf1-pizza",
-     "m4-wf1-rad",
-     "m4-wf1-zuord",
-     "m4-wf1-luecke"
+     "m4-wf1-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Vom Einheitskreis zur Sinusfunktion",
-    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | [[+]] sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n[[Klick]]\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
+    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (violett) wird auf der x-Achse abgerollt. Darüber zeichnet man die Höhe von P.\n\n| x | [[+]] sin x |\n| 0 | 0 |\n| [[π | 6]] | 0,5 |\n| [[π | 2]] | 1 |\n| [[5π | 6]] | 0,5 |\n| π | 0 |\n| [[3π | 2]] | −1 |\n| 2π | 0 |\n\n[[Klick]]\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Zu jedem Winkel x im Bogenmaß gehört die y-Koordinate von P am Einheitskreis.\n> Alle Werte liegen zwischen −1 und 1.\n\n**Für welche x zwischen 0 und 2π ist sin x negativ?**\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Cosinusfunktion",
-    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | [[+]] cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\n[[Klick]]\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
+    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | [[+]] cos x |\n| 0 | 1 |\n| [[π | 2]] | 0 |\n| π | −1 |\n| [[3π | 2]] | 0 |\n| 2π | 1 |\n\n[[Klick]]\n\n**Was hat der Cosinus mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Bild wf-verschoben]]\n\nBeide Graphen haben dieselbe Form. Der Sinus erreicht den Wert 1 bei [[π | 2]], der Cosinus schon bei 0.\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion."
    },
    {
     "typ": "text",
-    "titel": "Periode 2π und Werte mit Technologie",
-    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch** mit der **Periode** 2π.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n> Nach einer ganzen Umdrehung, also nach 2π, wiederholen sich alle Werte.\n\nWerte wie sin(2) berechnest du mit Technologie. Wichtig: Es muss im Bogenmaß gerechnet werden.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(2) eingeben, dann ≈ drücken. Ohne Gradzeichen rechnet GeoGebra im Bogenmaß, mit Gradzeichen in Grad. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Bogenmaß stellen. sin(2) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus RAD einstellen. |\n\nErgebnis: sin(2) ≈ 0,909.\n\n**Typischer Fehler:** Der Rechner steht auf Grad. Dann kommt sin(2°) ≈ 0,035 heraus."
+    "titel": "Die Periode 2π",
+    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Gondel beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein."
    },
    {
     "typ": "aufgaben",
@@ -16449,9 +16460,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-wf2-werte",
      "m4-wf2-graph",
-     "m4-wf2-rechner",
-     "m4-wf2-riesenrad",
-     "m4-wf2-2aus5"
+     "m4-wf2-riesenrad"
     ]
    },
    {
@@ -16474,61 +16483,69 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-wf-allg",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
+  "v": 3,
+  "neu": "Fassung 3: Federpendel als durchgehendes Beispiel, danach eigener Schritt „Allgemein“ mit Graph, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
   "titel": "Winkelfunktionen: Allgemeine Sinusfunktion",
   "beschr": "Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω (Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):\n\n| t in s | f(t) in cm |\n| 0 | 0 |\n| [[π | 4]] ≈ 0,79 | 2 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| [[3π | 4]] ≈ 2,36 | −2 |\n| π ≈ 3,14 | 0 |\n\nNach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.\n\nIn diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest."
+    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab, 2 cm nach oben und 2 cm nach unten. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab:\n\n~ f(t) = 2 · sin(t)\n\n| t in s | [[+]] f(t) in cm |\n| 0 | 0 |\n| [[π | 2]] | 2 |\n| π | 0 |\n| [[3π | 2]] | −2 |\n| 2π | 0 |\n\nNach 2π ≈ 6,28 Sekunden ist eine Schwingung fertig, dann beginnt alles von vorne."
    },
    {
     "typ": "text",
-    "titel": "Die Amplitude r",
-    "text": "Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | sin(t) | [[+]] 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 1 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −1 | −3 |\n| 2π | 0 | 0 |\n\n[[Klick]]\n\nJeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\n> **Amplitude**\n> ~ f(t) = r · sin(t)\n> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.\n> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.\n\n**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?\n\n[[Klick]]\n\nHalb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich."
+    "titel": "Weiter ausgelenkt",
+    "text": "Der Körper wird 3 cm statt 2 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | 2 · sin(t) | [[+]] 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 2 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −2 | −3 |\n| 2π | 0 | 0 |\n\n[[Klick]]\n\nDie Kurve wird höher und tiefer. Die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\nDie größte Auslenkung heißt **Amplitude**: zuerst 2 cm, dann 3 cm."
    },
    {
     "typ": "text",
-    "titel": "ω und die Periode T",
-    "text": "Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**\n\n[[Klick]]\n\n| t | [[+]] 2t | [[++]] sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 1 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −1 |\n| π | 2π | 0 |\n\n[[Klick]]\n\nBei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.\n\n[[Animation wfparam]]\n\n> **Kreisfrequenz ω und Periode T**\n> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.\n> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).\n\n**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?\n\n[[Klick]]\n\nT = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung."
+    "titel": "Schneller schwingen",
+    "text": "Mit einer härteren Feder schwingt der Körper schneller: g(t) = 2 · sin(2t). **Wie lange dauert jetzt eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-omega]]\n\n| t | [[+]] 2t | [[++]] 2 · sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 2 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −2 |\n| π | 2π | 0 |\n\n[[Klick]]\n\nEine Schwingung ist fertig, wenn in der Klammer 2π steht. Die Dauer T heißt **Periode**:\n\n~ 2 · T = 2π | : 2\n~ T = π ≈ 3,14\n\nEine Schwingung dauert nur noch etwa 3,14 s. Im Intervall [0; 2π] liegen jetzt zwei Schwingungen statt einer."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: f(t) = r · sin(ω · t)",
+    "text": "Statt der Amplitude 2 schreibt man r, statt der Zahl vor t schreibt man ω (griechisch „omega“). **Wie lange dauert dann eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-allg]]\n\n~ ω · T = 2π | : ω\n~ T = [[2π | ω]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> r ist die Amplitude, der größte Funktionswert.\n> ω ist die Anzahl der Schwingungen in [0; 2π].\n> T ist die Periode, die Dauer einer Schwingung:\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik Kreisfrequenz. In der Mathematik schreibt man meist x statt t und andere Buchstaben für die Parameter. Gemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| Funktion | r · sin(ω · t) | a · sin(b · x) |\n| Amplitude | r | a |\n| Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was bewirken r und ω?",
+    "text": "In der Animation kannst du r und ω mit den Reglern verändern. **Was passiert mit dem Graphen, wenn ω größer wird? Und was macht r?**\n\n[[Klick]]\n\n[[Animation wfparam]]\n\n> **Wirkung von r und ω**\n> Großes r: Der Graph wird in y-Richtung gestreckt.\n> Großes ω: Der Graph wird in t-Richtung gestaucht. Je größer ω, desto kürzer dauert eine Schwingung."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Amplitude, ω und Periode",
     "aufgaben": [
      "m4-wf3-tabelle",
-     "m4-wf3-ablesen",
      "m4-wf3-periode",
-     "m4-wf3-zuord",
-     "m4-wf3-luecke"
+     "m4-wf3-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Parameter aus dem Graphen ablesen",
-    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\n| Was ablesen? | [[+]] Ergebnis |\n| höchster Funktionswert | a = 1,5 |\n| Schwingungen in [0; 2π] | b = 2 |\n| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |\n\n[[Klick]]\n\nAlso ist f(x) = 1,5 · sin(2x).\n\nIn der Physik schreibt man die Zeit t und die Parameter r und ω:\n\n~ f(t) = r · sin(ω · t)\n\nIn der Mathematik schreibt man meist x und die Parameter a und b:\n\n~ f(x) = a · sin(b · x)\n\nGemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| größter Funktionswert (Amplitude) | r | a |\n| Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |\n\n**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?\n\n[[Klick]]\n\na = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x)."
+    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\nDer höchste Funktionswert ist 1,5, also ist a = 1,5.\n\nIm Intervall [0; 2π] liegen zwei Schwingungen, also ist b = 2. Kontrolle: Eine Schwingung dauert π.\n\n~ b = [[2π | T]] = [[2π | π]] = 2\n\nDie Funktionsgleichung lautet:\n\n~ f(x) = 1,5 · sin(2x)\n\n**Ein anderer Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?**\n\n[[Klick]]\n\n~ a = 4\n~ b = [[2π | 4π]] = 0,5\n~ f(x) = 4 · sin(0,5x)"
    },
    {
     "typ": "text",
     "titel": "Netzspannung",
-    "text": "Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-netz]]\n\n| Frage | [[+]] Antwort |\n| höchste Spannung | Amplitude 325 V |\n| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |\n| Schwingungen pro Sekunde | 1 : 0,02 = 50 |\n\n[[Klick]]\n\nDie 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.\n\nWerte berechnest du mit Technologie, wieder im Bogenmaß:\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |\n| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |\n\nNach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.\n\n**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?\n\n[[Klick]]\n\nNach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1."
+    "text": "Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-netz]]\n\nDie Amplitude ist 325, die höchste Spannung ist also 325 V. Aus ω = 100π folgt:\n\n~ T = [[2π | 100π]] = 0,02\n\nEine Schwingung dauert 0,02 s = 20 ms. In einer Sekunde sind das 1 : 0,02 = 50 Schwingungen, die bekannten 50 Hertz.\n\n[[Klick]]\n\n**Wie groß ist die Spannung nach 3 ms?**\n\n[[Klick]]\n\n~ u(0,003) = 325 · sin(100π · 0,003) ≈ 262,9\n\nNach 3 ms sind es etwa 262,9 V.\n\n**Mit Technologie:** Im CAS von GeoGebra u(t) := 325 sin(100 π t) eingeben, dann u(0.003) und ≈. Am TI-Nspire Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter, Winkel auf Bogenmaß."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Ablesen und Kontexte",
     "aufgaben": [
+     "m4-wf3-ablesen",
      "m4-wf4-ab",
      "m4-wf4-riesenrad",
-     "m4-wf4-schaukel",
      "m4-wf4-2aus5"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild wf-allg-ueberblick]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
+    "text": "[[Bild wf-allg]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
    },
    {
     "typ": "aufgaben",
@@ -30877,43 +30894,44 @@ function lgBild(art){let s='';
     s+=abT(X(4.2),Y(100*Math.pow(0.8706,4.2))-14,'K(t) = 100 · 0,8706ᵗ',{s:13,c:LF_B,a:'start'});
     return s}
   if(art==='strahl'){const x0=24,dx=48,E=[-2,-1,0,1,2,3,4],Z=['0,01','0,1','1','10','100','1 000','10 000'],X=e=>x0+(e+2)*dx;
-    s+=svgT(8,22,'Zahl b',{s:13,b:1})+svgT(8,146,'lg b',{s:13,b:1});
+    s+=svgT(8,22,'Zahl b',{s:13,b:1})+svgT(8,146,'log₁₀(b)',{s:13,b:1});
     s+=svgL(X(-2)-10,58,X(4)+16,58,'#333',1.6)+svgL(X(-2)-10,98,X(4)+16,98,'#333',1.6);
     E.forEach((e,i)=>{s+=svgL(X(e),52,X(e),64,'#333',1.6)+svgL(X(e),92,X(e),104,'#333',1.6)+svgT(X(e),46,Z[i],{s:13,a:'middle'})+svgT(X(e),122,abZ(e,0),{s:14,a:'middle',b:1});
       if(i<E.length-1)s+=exPfeil(X(e)+8,72,X(e+1)-8,72,LF_R,1.6)+abT(X(e)+dx/2,86,'· 10',{s:11,c:LF_R,a:'middle'})});
     const k=Math.log10(500);s+=svgL(X(k),58,X(k),66,LF_B,2.2)+svgL(X(k),90,X(k),98,LF_B,2.2)+`<circle cx="${f1(X(k))}" cy="58" r="4.5" fill="${LF_B}"/><circle cx="${f1(X(k))}" cy="98" r="4.5" fill="${LF_B}"/>`;
-    s+=abT(X(k),146,'500 → lg 500 ≈ 2,7',{s:13,c:LF_B,a:'middle'});
+    s+=abT(X(k),146,'500 → log₁₀(500) ≈ 2,7',{s:13,c:LF_B,a:'middle'});
     return s}
   return s}
 /* ---------- Animation: die Zehnerleiter ---------- */
-ANIM.lgleiter={unter:'Die Zehnerleiter: Jede Sprosse höher heißt mal 10. Stell mit dem Regler eine Zahl b ein. Der Kletterer steht auf der Höhe lg b, also bei der Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',init(box){
+ANIM.lgleiter={unter:'Die Zehnerleiter: Jede Sprosse höher heißt mal 10, jede Sprosse tiefer durch 10. Stell mit dem Regler eine Zahl b ein. Der Kletterer steht auf der Höhe log₁₀(b), also bei der Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',init(box){
   box.classList.add('par');let k=Math.log10(500);
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
   const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d ok';inf.append(pf,ps,pd);box.appendChild(inf);
   const c1=animCtl(box);c1.classList.add('par-sl');
-  const Sk=animSlider(c1,'Zahl b',-2,5,0.001,k,v=>'b = '+lgZahl(Math.pow(10,+v)),v=>{k=+v;mal()});
+  const Sk=animSlider(c1,'Zahl b',-6,6,0.001,k,v=>'b = '+lgZahl(Math.pow(10,+v)),v=>{k=+v;mal()});
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
   [['1 000',3],['500',Math.log10(500)],['2',Math.log10(2)],['0,1',-1],['75 000',Math.log10(75000)]].forEach(([n,v])=>animBtn(c2,n,()=>Sk.set(v)));
-  const Z=['0,01','0,1','1','10','100','1\u00a0000','10\u00a0000','100\u00a0000'],H=['10⁻²','10⁻¹','10⁰','10¹','10²','10³','10⁴','10⁵'];
-  function mal(){const Y=e=>318-(e+2)*41,xl=88,xr=130,xm=(xl+xr)/2;let s='';
-    s+=svgT(xl-10,18,'Zahl',{s:14,b:1,a:'end'})+svgT(xr+10,18,'Hochzahl',{s:14,b:1,a:'start'});
-    s+=svgL(xl,Y(-2)+14,xl,Y(5)-10,'#8d6e63',5)+svgL(xr,Y(-2)+14,xr,Y(5)-10,'#8d6e63',5);
-    for(let e=-2;e<=5;e++){s+=svgL(xl,Y(e),xr,Y(e),'#a1887f',4)+svgT(xl-10,Y(e)+5,Z[e+2],{s:15,a:'end'})+svgT(xr+10,Y(e)+5,H[e+2],{s:15,a:'start'});
-      if(e<5)s+=abT(xr+52,Y(e)-15,'· 10',{s:12,c:LF_R,a:'start'})+exPfeil(xr+46,Y(e)-6,xr+46,Y(e+1)+6,LF_R,1.4)}
+  const Z=['0,000001','0,00001','0,0001','0,001','0,01','0,1','1','10','100','1\u00a0000','10\u00a0000','100\u00a0000','1\u00a0000\u00a0000'],H=['10⁻⁶','10⁻⁵','10⁻⁴','10⁻³','10⁻²','10⁻¹','10⁰','10¹','10²','10³','10⁴','10⁵','10⁶'];
+  const VS={6:['Mega (M)','1 MW = 1\u00a0000\u00a0000 W'],3:['Kilo (k)','1 km = 1\u00a0000 m'],'-1':['Dezi (d)','1 dm = 0,1 m'],'-2':['Zenti (c)','1 cm = 0,01 m'],'-3':['Milli (m)','1 mm = 0,001 m'],'-6':['Mikro (µ)','1 µm = 0,000001 m']};
+  function mal(){const Y=e=>396-(e+6)*26,xl=122,xr=162,xm=(xl+xr)/2,VI='#8e24aa';let s='';
     const y=Y(k),b=Math.pow(10,k),ganz=Math.abs(k-Math.round(k))<0.0006;
+    s+=`<rect x="58" y="4" width="234" height="30" rx="8" fill="#eef4fb" stroke="${LF_B}" stroke-width="1.6"/>`+svgT(175,24,'b = '+lgZahl(b)+',  log₁₀(b) '+(ganz?'= ':'≈ ')+abZ(ganz?Math.round(k):k,2),{s:15,b:1,c:LF_B,a:'middle'});
+    s+=svgT(xl-10,58,'Zahl',{s:14,b:1,a:'end'})+svgT(xr+10,58,'Hochzahl',{s:14,b:1,a:'start'})+svgT(262,58,'Vorsilbe',{s:14,b:1,a:'start'});
+    s+=svgL(xl,Y(-6)+10,xl,Y(6)-10,'#8d6e63',5)+svgL(xr,Y(-6)+10,xr,Y(6)-10,'#8d6e63',5);
+    for(let e=-6;e<=6;e++){s+=svgL(xl,Y(e),xr,Y(e),'#a1887f',4)+svgT(xl-10,Y(e)+5,Z[e+6],{s:14,a:'end'})+svgT(xr+10,Y(e)+5,H[e+6],{s:14,a:'start'});
+      if(VS[e])s+=svgT(262,Y(e)+5,VS[e][0],{s:14,b:1,a:'start',c:LF_G});
+      if(e<6)s+=abT(224,Y(e)-9,'· 10',{s:11,c:LF_R,a:'start'})+exPfeil(218,Y(e)-4,218,Y(e+1)+5,LF_R,1.4)+abT(27,Y(e)-9,': 10',{s:11,c:VI,a:'end'})+exPfeil(33,Y(e+1)+4,33,Y(e)-5,VI,1.4)}
     s+=svgL(xl-4,y,xr+4,y,LF_B,2.4,'5 3');
     /* Kletterer */
-    s+=`<g stroke="${LF_R}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${f1(xm)},${f1(y-6)} L${f1(xm)},${f1(y+10)}"/><path d="M${f1(xm)},${f1(y-2)} L${f1(xl+2)},${f1(y-9)} M${f1(xm)},${f1(y-2)} L${f1(xr-2)},${f1(y-9)}"/><path d="M${f1(xm)},${f1(y+10)} L${f1(xm-8)},${f1(y+21)} M${f1(xm)},${f1(y+10)} L${f1(xm+8)},${f1(y+21)}"/></g>`;
+    s+=`<g stroke="${LF_R}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${f1(xm)},${f1(y-6)} L${f1(xm)},${f1(y+10)}"/><path d="M${f1(xm)},${f1(y-2)} L${f1(xl+2)},${f1(y-9)} M${f1(xm)},${f1(y-2)} L${f1(xr-2)},${f1(y-9)}"/><path d="M${f1(xm)},${f1(y+10)} L${f1(xm-8)},${f1(y+20)} M${f1(xm)},${f1(y+10)} L${f1(xm+8)},${f1(y+20)}"/></g>`;
     s+=`<circle cx="${f1(xm)}" cy="${f1(y-15)}" r="8.5" fill="#ffe0b2" stroke="#6d4c41" stroke-width="1.5"/><circle cx="${f1(xm-3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><circle cx="${f1(xm+3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><path d="M${f1(xm-3.5)},${f1(y-12.5)} Q${f1(xm)},${f1(y-9.5)} ${f1(xm+3.5)},${f1(y-12.5)}" fill="none" stroke="#333" stroke-width="1.2"/>`;
-    const yb=Math.max(30,Math.min(312,y));
-    s+=`<rect x="214" y="${f1(yb-24)}" width="112" height="48" rx="8" fill="#eef4fb" stroke="${LF_B}" stroke-width="1.6"/>`+svgT(222,yb-4,'b = '+lgZahl(b),{s:15,b:1,c:LF_B})+svgT(222,yb+17,(ganz?'lg b = ':'lg b ≈ ')+abZ(ganz?Math.round(k):k,2),{s:15,b:1,c:LF_B});
-    const al=`Zehnerleiter. Die Zahl ${lgZahl(b)} steht auf der Höhe ${abZ(k,2)}, also lg ${lgZahl(b)} ≈ ${abZ(k,2)}.`;
-    gd.innerHTML=`<svg viewBox="0 0 332 340" width="332" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    const al=`Zehnerleiter von 10 hoch −6 bis 10 hoch 6 mit den Vorsilben Mikro, Milli, Zenti, Dezi, Kilo und Mega. Die Zahl ${lgZahl(b)} steht auf der Höhe ${abZ(k,2)}, also log₁₀(${lgZahl(b)}) ≈ ${abZ(k,2)}.`;
+    gd.innerHTML=`<svg viewBox="0 0 350 424" width="350" height="424" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
     const z=lgZahl(b),u=Math.floor(k+1e-9);
-    pf.textContent=ganz?`lg ${z} = ${abZ(Math.round(k),0)}`:`lg ${z} ≈ ${abZ(k,2)}`;
-    ps.textContent=ganz?`${z} = 10 hoch ${abZ(Math.round(k),0)}: Die Zahl steht genau auf einer Sprosse.`:`10 hoch ${abZ(k,2)} ≈ ${z}. Die Zahl liegt zwischen ${Z[u+2]} und ${Z[u+3]}, darum liegt lg ${z} zwischen ${abZ(u,0)} und ${abZ(u+1,0)}.`;
-    pd.textContent='Jede Sprosse höher heißt mal 10. Der Logarithmus lg b sagt, auf welcher Höhe b auf der Zehnerleiter steht.'}
+    pf.textContent=ganz?`log₁₀(${z}) = ${abZ(Math.round(k),0)}`:`log₁₀(${z}) ≈ ${abZ(k,2)}`;
+    ps.textContent=ganz?`${z} = 10 hoch ${abZ(Math.round(k),0)}: Die Zahl steht genau auf einer Sprosse.${VS[Math.round(k)]?' Vorsilbe '+VS[Math.round(k)][0]+': '+VS[Math.round(k)][1]+'.':''}`:`10 hoch ${abZ(k,2)} ≈ ${z}. Die Zahl liegt zwischen ${Z[u+6]} und ${Z[u+7]}, darum liegt log₁₀(${z}) zwischen ${abZ(u,0)} und ${abZ(u+1,0)}.`;
+    pd.textContent='Jede Sprosse höher heißt mal 10, jede Sprosse tiefer durch 10 (dasselbe wie mal 10⁻¹). Der Logarithmus log₁₀(b) sagt, auf welcher Höhe b auf der Zehnerleiter steht.'}
   mal()}};
 
 /* ---------- patch148: M4 Exponentialfunktionen, Lernpfad 4 „Zeiten berechnen und die Basis e“ (Johannes 26.12., 16:37) ----------
@@ -31028,7 +31046,7 @@ ANIM.exwette={unter:'Taschengeld-Wette für 30 Tage: Angebot A beginnt mit 10 �
    Cosinusfunktion aus dem Einheitskreis heraus entwickeln, mit Animation; Aufbau wie OneNote M4Normal_Sicherung26 › Trigonometrische
    Funktionen, 13. und 15. Jänner). Eigene Bilder und Zahlen. ANIM.wfschnur (Radius als Schnur um den Kreis), ANIM.wfsinus und
    ANIM.wfcosinus (Punkt am Einheitskreis, der Kreis wird auf der x-Achse abgerollt), Bilder wf-… */
-const WF_S='#c0392b',WF_C='#1f4e9e',WF_G='#1e8449',WF_O='#e67e22',WF_V='#7d3c98';
+const WF_S='#c0392b',WF_C='#1f4e9e',WF_G='#1e8449',WF_O='#e67e22',WF_V='#8e24aa';
 const wfT=(x,y,t,o)=>{o=o||{};return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||13}" text-anchor="${o.a||'middle'}"${o.b?' font-weight="700"':''} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.h==null?3.5:o.h}">${esc(t)}</text>`};
 /* k · π / n als Bruch: Zähler über dem Strich, Nenner darunter; y ist die Oberkante */
 function wfPi(x,y,z,n,o){o=o||{};const s=o.s||12,c=o.c||'#555',g=(a,b)=>b?g(b,a%b):a,k=g(Math.abs(z),n)||1;z/=k;n/=k;
@@ -31056,7 +31074,7 @@ function wfRoll(x,art,o){o=o||{};const R=35,cx=46,cy=104,P2=2*Math.PI;let s='';
   s+=svgL(cx-R-8,cy,cx+R+8,cy,'#888',1.2)+svgL(cx,cy+R+8,cx,cy-R-8,'#888',1.2)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#777" stroke-width="1.8"/>`;
   const c=Math.cos(x),si=Math.sin(x),px=cx+R*c,py=cy-R*si,sin=art==='sin'||art==='beide',cos=art==='cos'||art==='beide';
   /* Winkel x als Bogen am Kreis und als Strecke auf der x-Achse */
-  if(x>0.005){s+=`<path d="${wfBog(cx,cy,R,0,Math.min(x,P2-0.0001))}" fill="none" stroke="${WF_O}" stroke-width="4.5"/>`+svgL(X(0),Y(0),X(x),Y(0),WF_O,4.5)}
+  if(x>0.005){s+=`<path d="${wfBog(cx,cy,R,0,Math.min(x,P2-0.0001))}" fill="none" stroke="${WF_V}" stroke-width="4.5"/>`+svgL(X(0),Y(0),X(x),Y(0),WF_V,4.5)}
   /* Spur der Graphen */
   if(cos)s+=wfKurve(X,Y,Math.cos,0,o.voll?P2:x,WF_C,3);
   if(sin)s+=wfKurve(X,Y,Math.sin,0,o.voll?P2:x,WF_S,3);
@@ -31074,7 +31092,7 @@ function wfRoll(x,art,o){o=o||{};const R=35,cx=46,cy=104,P2=2*Math.PI;let s='';
   if(o.leg){s+=wfT(X(Math.PI/2),Y(1)-7,'sin x',{s:13,b:1,c:WF_S})+wfT(X(P2)+2,Y(1)-7,'cos x',{s:13,b:1,c:WF_C,a:'end'})}
   return s}
 function wfRollAnim(art){const nm=art==='sin'?'Sinus':'Cosinus',wert=art==='sin'?'Höhe':'x-Koordinate';
-  return{unter:art==='sin'?'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Der orange Bogen ist der Winkel x im Bogenmaß. Rechts ist er gleich lang auf der x-Achse abgetragen: Der Kreis wird abgerollt. Die Höhe von P (rot) ist sin x, sie wird über x aufgezeichnet.'
+  return{unter:art==='sin'?'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Der violette Bogen ist der Winkel x im Bogenmaß. Rechts ist er gleich lang auf der x-Achse abgetragen: Der Kreis wird abgerollt. Die Höhe von P (rot) ist sin x, sie wird über x aufgezeichnet.'
       :'Der Punkt P läuft gegen den Uhrzeigersinn um den Einheitskreis. Die x-Koordinate von P (blau) ist cos x. Rechts wird sie über dem Winkel x aufgetragen: So entsteht der Graph der Cosinusfunktion.',
     init(box){box.classList.add('par');const P2=2*Math.PI;let x=0,lauf=false,fertig=false,still=false;
       const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -31114,7 +31132,7 @@ ANIM.wfschnur={unter:'Ein Marienkäfer legt eine Schnur, die so lang ist wie der
     /* Radius (grün) */
     s+=svgL(cx,cy,cx+R,cy,WF_G,3.5)+wfT(cx+R/2,cy+18,'r',{s:16,b:1,c:WF_G});
     /* Schnurstücke */
-    for(let k=0;k<7;k++){const a0=k,a1=Math.min(k+1,m,P2);if(a1<=a0)break;const col=k===6?WF_V:k%2?WF_O:WF_S;
+    for(let k=0;k<7;k++){const a0=k,a1=Math.min(k+1,m,P2);if(a1<=a0)break;const col=k===6?WF_V:k%2?WF_C:WF_S;
       s+=`<path d="${wfBog(cx,cy,R,a0,a1)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="butt"/>`;
       if(a1>=a0+0.999||(k===6&&m>=P2)){const am=(a0+a1)/2,[lx,ly]=pt(am,R+20);s+=k===6?wfT(lx-4,ly+2,'Rest',{s:13,b:1,c:col,a:'start'})+wfT(lx-4,ly+18,'≈ 0,28',{s:13,b:1,c:col,a:'start'}):wfT(lx,ly+5,String(k+1),{s:16,b:1,c:col})}}
     /* erstes Stück: Winkel 1 im Bogenmaß */
@@ -31149,9 +31167,9 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=svgL(cx-R-18,cy,cx+R+26,cy,'#444',1.4,'6 4')+wfT(cx+R+26,cy-7,'Achse',{s:12,a:'end',c:'#444'});
     const [gx,gy]=pt(a);
     /* Winkel ab der Waagrechten (rechts) gegen den Uhrzeigersinn */
-    s+=`<path d="${wfBog(cx,cy,30,0,a-0.12)}" fill="none" stroke="${WF_O}" stroke-width="2.4"/>`;
-    {const [ex,ey]=pt(a,30),[bx,by]=pt(a-0.22,30);s+=wPfeilS([ex,ey],[bx,by],4.5,WF_O)}
-    s+=wfT(cx+46*Math.cos(1.25),cy-46*Math.sin(1.25)+4,'150°',{s:14,b:1,c:'#b35900'});
+    s+=`<path d="${wfBog(cx,cy,30,0,a-0.12)}" fill="none" stroke="${WF_V}" stroke-width="2.4"/>`;
+    {const [ex,ey]=pt(a,30),[bx,by]=pt(a-0.22,30);s+=wPfeilS([ex,ey],[bx,by],4.5,WF_V)}
+    s+=wfT(cx+46*Math.cos(1.25),cy-46*Math.sin(1.25)+4,'150°',{s:14,b:1,c:WF_V});
     s+=svgL(cx,cy,gx,gy,WF_G,3)+wfT((cx+gx)/2+4,(cy+gy)/2+18,'30 m',{s:13,b:1,c:WF_G});
     s+=svgL(gx,gy,gx,gy+6,'#333',1.6)+`<rect x="${f1(gx-9)}" y="${f1(gy+6)}" width="18" height="13" rx="3" fill="#f4b400" stroke="#333" stroke-width="1.4" opacity=".85"/>`;
     s+=svgL(gx,cy,gx,gy,WF_S,4)+wfT(gx-12,(cy+gy)/2+9,'h',{s:16,b:1,c:WF_S,a:'end'})+`<circle cx="${f1(gx)}" cy="${f1(gy)}" r="3.5" fill="#111"/>`;
@@ -31160,7 +31178,7 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     return s}
   if(art==='bogen'){const cx=150,cy=150,R=110,a=1.2,pt=(w,r)=>[cx+(r||R)*Math.cos(w),cy-(r||R)*Math.sin(w)],[ax,ay]=pt(a);
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#999" stroke-width="2"/>`;
-    s+=`<path d="M${cx} ${cy} L${cx+R} ${cy} ${wfBog(cx,cy,R,0,a).replace(/^M[^A]*/,'')} Z" fill="rgba(230,126,34,.10)"/>`;
+    s+=`<path d="M${cx} ${cy} L${cx+R} ${cy} ${wfBog(cx,cy,R,0,a).replace(/^M[^A]*/,'')} Z" fill="rgba(142,36,170,.07)"/>`;
     s+=svgL(cx,cy,cx+R,cy,WF_G,3.5)+svgL(cx,cy,ax,ay,WF_G,3.5)+wfT(cx+R/2,cy+20,'r',{s:17,b:1,c:WF_G})+wfT((cx+ax)/2-12,(cy+ay)/2+2,'r',{s:17,b:1,c:WF_G,a:'end'});
     s+=`<path d="${wfBog(cx,cy,R,0,a)}" fill="none" stroke="${WF_S}" stroke-width="6"/>`;
     {const [lx,ly]=pt(a/2,R+18);s+=wfT(lx+2,ly+6,'b',{s:18,b:1,c:WF_S,a:'start'})}
@@ -31178,8 +31196,8 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=wfT(X(2.35)+6,Y(0.92),'sin x',{s:14,b:1,c:WF_S,a:'start'})+wfT(X(5.45),Y(0.98),'cos x',{s:14,b:1,c:WF_C,a:'end'});
     return s}
   if(art==='periode'){const F=wfAx({xa:-0.15,xb:4*Math.PI+0.2,y0:-1.35,y1:1.6,ux:24.5,uy:62,ox:22,oy:236,n:1,lu:240,xn:'x'}),X=F.X,Y=F.Y;s+=F.s;
-    s+=wfKurve(X,Y,Math.sin,0,P2,WF_S,3.2)+wfKurve(X,Y,Math.sin,P2,4*Math.PI,WF_O,3.2)+wfKurve(X,Y,Math.sin,-0.15,0,WF_S,3.2,'4 4')+wfKurve(X,Y,Math.sin,4*Math.PI,4*Math.PI+0.2,WF_O,3.2,'4 4');
-    s+=ex2Klammer(X(0),X(P2),Y(1)-14,'1. Runde: 2π',WF_S,true)+ex2Klammer(X(P2),X(4*Math.PI),Y(1)-14,'2. Runde: 2π',WF_O,true);
+    s+=wfKurve(X,Y,Math.sin,0,P2,WF_S,3.2)+wfKurve(X,Y,Math.sin,P2,4*Math.PI,WF_V,3.2)+wfKurve(X,Y,Math.sin,-0.15,0,WF_S,3.2,'4 4')+wfKurve(X,Y,Math.sin,4*Math.PI,4*Math.PI+0.2,WF_V,3.2,'4 4');
+    s+=ex2Klammer(X(0),X(P2),Y(1)-14,'1. Runde: 2π',WF_S,true)+ex2Klammer(X(P2),X(4*Math.PI),Y(1)-14,'2. Runde: 2π',WF_V,true);
     s+=lfP(X,Y,[1,Math.sin(1)],'#222',4)+lfP(X,Y,[1+P2,Math.sin(1)],'#222',4)+svgL(X(1),Y(Math.sin(1)),X(1+P2),Y(Math.sin(1)),'#555',1.4,'4 4');
     s+=wfT(X(1+Math.PI),Y(Math.sin(1))-6,'gleiche Höhe',{s:12,b:1,c:'#444'});
     return s}
@@ -31191,8 +31209,8 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#555" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="5" fill="#333"/>`;
     s+=svgL(cx-R-20,cy,cx+R+20,cy,'#444',1.3,'6 4')+svgL(10,cy+R+4,330,cy+R+4,'#6b7a3a',3)+exPfeil(250,cy+R+24,320,cy+R+24,'#333',2)+wfT(285,cy+R+18,'Fahrtrichtung',{s:12,c:'#333'});
     const a=2,[vx,vy]=[cx-R*Math.cos(a),cy-R*Math.sin(a)];
-    s+=`<path d="M${cx-R+14} ${cy} A${R-14} ${R-14} 0 0 1 ${f1(cx-(R-14)*Math.cos(a))} ${f1(cy-(R-14)*Math.sin(a))}" fill="none" stroke="${WF_O}" stroke-width="2.6"/>`;
-    s+=wfT(cx-(R-34)*Math.cos(1),cy-(R-34)*Math.sin(1)+5,'x = 2',{s:13,b:1,c:'#b35900'});
+    s+=`<path d="M${cx-R+14} ${cy} A${R-14} ${R-14} 0 0 1 ${f1(cx-(R-14)*Math.cos(a))} ${f1(cy-(R-14)*Math.sin(a))}" fill="none" stroke="${WF_V}" stroke-width="2.6"/>`;
+    s+=wfT(cx-(R-34)*Math.cos(1),cy-(R-34)*Math.sin(1)+5,'x = 2',{s:13,b:1,c:WF_V});
     s+=svgL(cx,cy,vx,vy,WF_G,2.4)+svgL(vx,cy,vx,vy,WF_S,4)+wfT(vx+8,(cy+vy)/2+5,'h',{s:16,b:1,c:WF_S,a:'start'})+`<circle cx="${f1(vx)}" cy="${f1(vy)}" r="5" fill="#111"/>`+wfT(vx+8,vy-6,'Ventil',{s:12,b:1,a:'start'});
     s+=`<circle cx="${cx-R}" cy="${cy}" r="4" fill="none" stroke="#111" stroke-width="1.6"/>`+wfT(cx-R-6,cy+18,'Start',{s:12,a:'end',c:'#444'});
     s+=wfT(8,22,'Rad dreht im Uhrzeigersinn',{s:13,b:1,a:'start'});
@@ -31215,7 +31233,7 @@ function wfTtxt(w){const T=2*Math.PI/w,q=2/w;const nice=Math.abs(q*4-Math.round(
   return (N===1?pz:pz+'/'+N)+' ≈ '+abZ(T,2)}
 /* ---------- Animation: Federpendel schreibt auf einen Papierstreifen ---------- */
 ANIM.wffeder={unter:'Ein Körper schwingt an einer Feder auf und ab. Sein Stift schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. So entsteht die Auslenkung f(t) = r · sin(ω · t) abhängig von der Zeit t. Jede Schwingung hat eine andere Farbe.',init(box){
-  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=2,t=0,lauf=false,fertig=false,still=false;
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=1,t=0,lauf=false,fertig=false,still=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const Y=v=>Y0-v*uy;
@@ -31287,6 +31305,26 @@ ANIM.wfparam={unter:'f(t) = r · sin(ω · t): r ist die Amplitude (größter We
   mal()}};
 /* ---------- Bilder ---------- */
 function wfBild2(art){let s='';const P2=2*Math.PI;
+/*wf257*/
+  if(art==='umrechnen'){const box=(x,a,b)=>`<rect x="${x}" y="52" width="96" height="60" rx="8" fill="#eef2ff" stroke="#2a3f7a" stroke-width="1.5"/>`+wfT(x+48,76,a,{s:14,c:'#222',h:0})+wfT(x+48,101,b,{s:19,b:1,c:'#222',h:0});
+    const br=(x,y,z,n,c)=>wfT(x-15,y+5,'·',{s:18,b:1,c})+wfT(x+6,y-5,z,{s:14,b:1,c})+svgL(x-10,y,x+22,y,c,1.5)+wfT(x+6,y+15,n,{s:14,b:1,c});
+    s+=box(6,'Grad','180°')+box(218,'Bogenmaß','π')+exPfeil(106,70,214,70,WF_S,2.4)+exPfeil(214,96,106,96,WF_C,2.4)+br(156,42,'π','180°',WF_S)+br(156,122,'180°','π',WF_C);
+    return s}
+  if(art==='omega'){const F=wfAx({xa:0,xb:P2+0.15,y0:-2.4,y1:3.5,ux:46,uy:36,ox:34,oy:252,lu:256,xn:'t',yl:[2,1,-1,-2],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>2*Math.sin(2*t),0,P2,WF_S,3.2);
+    s+=ex2Klammer(X(0),X(Math.PI),Y(2.3),'T = π',WF_S,true)+ex2Klammer(X(0),X(P2),Y(2.95),'T = 2π',WF_C,true);
+    s+=wfT(8,16,'2 · sin(t)',{s:13,b:1,a:'start',c:WF_C})+wfT(100,16,'2 · sin(2t)',{s:13,b:1,a:'start',c:WF_S});
+    return s}
+  if(art==='allg'){const ox=40,oy=130,A=78,TT=190,X=t=>ox+t*TT,Y=y=>oy-y*A;
+    s+=exPfeil(ox-8,oy,ox+300,oy,'#333',1.5)+exPfeil(ox,oy+A+18,ox,18,'#333',1.5)+wfT(ox+298,oy-9,'t',{s:15,b:1,a:'end'})+wfT(ox+8,24,'f(t)',{s:15,b:1,a:'start'});
+    s+=svgL(ox,Y(1),X(1.45),Y(1),'#999',1,'4 4')+svgL(ox,Y(-1),X(1.45),Y(-1),'#999',1,'4 4')+svgL(X(1),Y(0),X(1),Y(-1)+34,'#999',1,'4 4');
+    s+=wfKurve(X,Y,t=>Math.sin(P2*t),0,1.45,WF_C,3.2);
+    [[1,'r'],[-1,'−r']].forEach(([v,t])=>s+=svgL(ox-4,Y(v),ox+4,Y(v),'#333',1.5)+wfT(ox-8,Y(v)+5,t,{s:15,b:1,a:'end'}));
+    s+=svgL(X(1),oy-4,X(1),oy+4,'#333',1.5)+wfT(X(1)+9,oy+19,'T',{s:15,b:1,a:'start'})+wfT(ox-8,oy+18,'0',{s:14,b:1,a:'end'});
+    s+=exPfeil(X(0.25),oy,X(0.25),Y(1)+4,WF_S,2.4)+wfT(X(0.25)+8,Y(0.45),'r',{s:15,b:1,a:'start',c:WF_S});
+    {const y=Y(-1)+26;s+=exPfeil(X(0.5),y,X(1)-1,y,WF_S,2.2)+exPfeil(X(0.5),y,ox+1,y,WF_S,2.2)+wfT(X(0.5),y-6,'Periode T',{s:14,b:1,c:WF_S})}
+    return s}
+/*wf257e*/
   if(art==='amplitude'){const F=wfAx({xa:0,xb:P2+0.15,y0:-3.4,y1:3.5,ux:46,uy:34,ox:34,oy:272,lu:276,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
     s+=wfKurve(X,Y,Math.sin,0,P2,'#8a93a5',2.2,'5 4')+wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>3*Math.sin(t),0,P2,WF_S,3.2);
     [[2,WF_C],[3,WF_S]].forEach(([v,c])=>{s+=svgL(X(0),Y(v),X(Math.PI/2),Y(v),c,1.4,'4 4')+lfP(X,Y,[Math.PI/2,v],c,4)});
@@ -31312,7 +31350,7 @@ function wfBild2(art){let s='';const P2=2*Math.PI;
     s+=wfT(X(0)-4,Y(-380)+16,'0',{s:12,c:'#555',h:3,a:'end'});
     [325,-325].forEach(v=>{s+=svgL(X(0)-3,Y(v),X(0)+3,Y(v),'#222',1.2)+wfT(X(0)-6,Y(v)+4,(v<0?'−':'')+'325',{s:12,a:'end',c:'#555',h:3})});
     s+=wfWellen(X,Y,325,P2/20,0,40,WF_C,WF_O,3.2);
-    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(3)+8,Y(u3)+18,'(3 | 263)',{s:12,b:1,a:'start',c:'#111'});
+    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(0)-6,Y(u3)+4,'263',{s:12,b:1,a:'end',c:'#111',h:3})+wfT(X(3),Y(0)+15,'3',{s:12,b:1,c:'#111',h:3});
     s+=svgL(X(0),Y(325),X(5),Y(325),WF_S,1.3,'4 4')+ex2Klammer(X(20),X(40),Y(372),'T = 20 ms',WF_O,true);
     s+=wfT(X(41)+6,Y(0)-8,'t in ms',{s:13,a:'end',c:'#222'})+wfT(X(0)+8,Y(400)-2,'u in V',{s:13,a:'start',c:'#222'});
     return s}
@@ -33495,7 +33533,7 @@ const BILDER={
  'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
  'lg-sparbuch':{w:340,h:300,neben:true,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
  'lg-koffein':{w:340,h:300,neben:true,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
- 'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, lg 500 ≈ 2,7.',svg:()=>lgBild('strahl')},
+ 'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, log₁₀(500) ≈ 2,7.',svg:()=>lgBild('strahl')},
  'ex4-oetzi':{w:340,h:320,neben:true,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden, von 100 % bei t = 0 fallend. Halbwertszeit 5,73 Jahrtausende, unter der Achse als Klammern 1 τ und 2 τ. Rot gestrichelt die Linie bei 53 %, sie schneidet den Graphen bei t ≈ 5,25.',svg:()=>ex4Bild('oetzi')},
  'ex4-lsg-c14':{w:340,h:320,alt:'Graph des C-14-Anteils in Prozent abhängig von der Zeit t in Jahrtausenden. Rot gestrichelt die Linie bei 70 %, sie schneidet den Graphen bei t ≈ 2,95, also vor etwa 2 950 Jahren.',svg:()=>ex4Bild('lsg-c14')},
  'ex4-lambda':{w:340,h:300,neben:true,alt:'Graphen von f(t) = 2 · e hoch 0,3t (steigend, blau) und g(t) = 2 · e hoch −0,3t (fallend, rot) für t von −5 bis 5. Beide schneiden die senkrechte Achse im Punkt (0 | 2).',svg:()=>ex4Bild('lambda')},
@@ -33508,18 +33546,21 @@ const BILDER={
  'ex5-auto':{w:340,h:300,neben:true,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
  'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
  'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
- 'wf-riesenrad':{w:340,h:300,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
- 'wf-bogen':{w:300,h:300,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
- 'wf-verschoben':{w:350,h:300,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
- 'wf-periode':{w:350,h:280,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π orange und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
- 'wf-ueberblick':{w:350,h:196,alt:'Einheitskreis mit dem Punkt P beim Winkel x ≈ 2,09 (120 Grad): sin x ist die y-Koordinate (rot), cos x die x-Koordinate (blau). Rechts die Graphen von sin x (rot) und cos x (blau) von 0 bis 2π, der orange Bogen am Kreis ist so lang wie die orange Strecke auf der x-Achse.',svg:()=>wfBild('ueberblick')},
+ 'wf-riesenrad':{w:340,h:300,neben:true,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
+ 'wf-bogen':{w:300,h:300,neben:true,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
+ 'wf-verschoben':{w:350,h:300,neben:true,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
+ 'wf-periode':{w:350,h:280,neben:true,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π violett und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
+ 'wf-ueberblick':{w:350,h:196,alt:'Einheitskreis mit dem Punkt P beim Winkel x ≈ 2,09 (120 Grad): sin x ist die y-Koordinate (rot), cos x die x-Koordinate (blau). Rechts die Graphen von sin x (rot) und cos x (blau) von 0 bis 2π, der violette Bogen am Kreis ist so lang wie die violette Strecke auf der x-Achse.',svg:()=>wfBild('ueberblick')},
  'wf-t-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei x = 0 mit dem Wert 1, hat Nullstellen bei π/2 und 3π/2, den Wert −1 bei π und endet bei 2π wieder mit 1.',svg:()=>wfBild('t-welche')},
  'wf-pk-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei 0 mit dem Wert 0 und fällt, hat bei π/2 den Wert −1, bei π eine Nullstelle, bei 3π/2 den Wert 1 und endet bei 2π mit 0.',svg:()=>wfBild('pk-welche')},
  'wf-ventil':{w:340,h:290,alt:'Fahrradrad, das nach rechts rollt und sich dabei im Uhrzeigersinn dreht. Das Ventil startet hinten auf Höhe der Achse und ist nach einer Drehung um x = 2 rechts oben. Seine Höhe h über der Achse ist rot eingezeichnet.',svg:()=>wfBild('ventil')},
- 'wf-amplitude':{w:350,h:304,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
- 'wf-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
+ 'wf-umrechnen':{w:320,h:146,neben:true,alt:'Umrechnen: 180 Grad entsprechen π im Bogenmaß. Roter Pfeil von Grad ins Bogenmaß: mal π durch 180 Grad. Blauer Pfeil zurück: mal 180 Grad durch π.',svg:()=>wfBild2('umrechnen')},
+ 'wf-omega':{w:350,h:284,neben:true,alt:'Graphen von 2 · sin(t) (blau) und 2 · sin(2t) (rot) von 0 bis 2π. Beide schwanken zwischen −2 und 2. Die blaue Schwingung dauert 2π, die rote nur π.',svg:()=>wfBild2('omega')},
+ 'wf-allg':{w:350,h:246,neben:true,alt:'Allgemeiner Graph von f(t) = r · sin(ω · t). Auf der senkrechten Achse sind r und −r markiert, auf der waagrechten Achse die Periode T, nach der eine Schwingung fertig ist.',svg:()=>wfBild2('allg')},
+ 'wf-amplitude':{w:350,h:304,neben:true,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
+ 'wf-ablesen':{w:350,h:282,neben:true,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
  'wf-allg-ueberblick':{w:350,h:294,alt:'Graph von f(t) = r · sin(ω · t) mit r = 2 und ω = 2 von 0 bis 2π. Ein Pfeil von der t-Achse bis zum höchsten Wert zeigt die Amplitude r. Eine Klammer von 0 bis π zeigt die Periode T. Die erste Schwingung ist blau, die zweite orange.',svg:()=>wfBild2('allg-ueberblick')},
- 'wf-netz':{w:350,h:286,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
+ 'wf-netz':{w:350,h:286,neben:true,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
  'wf-t-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(t) = r · sin(ω · t) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2,5, der tiefste −2,5. Im Intervall passen drei ganze Schwingungen, Nullstellen bei allen Vielfachen von π/3.',svg:()=>wfBild2('t-ablesen')},
  'wf-t-ab':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 4π mit Gitter. Der höchste Wert 1,5 wird bei π angenommen, der tiefste Wert −1,5 bei 3π. Nullstellen bei 0, 2π und 4π: Eine Schwingung dauert 4π.',svg:()=>wfBild2('t-ab')},
  'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
@@ -35758,11 +35799,11 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M4 Winkelfunktionen */
-  wfschnur: { k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
-  wfsinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
-  wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
-  wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
-  wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
+  wfschnur: { neben: true, k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
+  wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
+  wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
+  wffeder: { neben: true, k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm hat auf den Papierstreifen die Kurve f(t) = 2 · sin(t) geschrieben. Eine Schwingung dauert 2π ≈ 6,28 s.' },
+  wfparam: { neben: true, k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
   trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
@@ -35807,7 +35848,7 @@ const SK_FOTO = {
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
   exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
-  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
+  lgleiter: { neben: true, k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist log₁₀(500) ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { neben: true, k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { neben: true, k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', neben: true, t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, also um 100 % größer.' },
@@ -35888,7 +35929,7 @@ const SK_FOTO = {
   quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
   nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
   /* M8 */
-  einheitskreis: { ohne: '2. Quadrant' },
+  einheitskreis: { neben: true, ohne: '2. Quadrant' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
@@ -36026,7 +36067,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-ex-(halbwert|log|zeit|linexp)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg))$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Das Bogenmaß$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
