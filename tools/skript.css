@@ -90,6 +90,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}
+#skBlatt .sk-e .merke .ptab td:has(>b:only-child){text-align:center}
 #skBlatt .sk-e .scroll{break-inside:avoid}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}

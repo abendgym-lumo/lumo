@@ -209,7 +209,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .task .atx{display:block}
 .task .atab{margin:8px 0}
 .pgraph{margin:8px 0 14px}
-.tskz{display:block;max-width:190px;margin:6px auto 2px}.tskz svg{display:block;width:100%;height:auto}.ptab tr:has(td .tskz){border-top:3px solid #2c3e7a}.ptab tr:has(td .tskz) .tskz:first-child{margin:10px auto 8px}
+.tskz{display:block;max-width:190px;margin:6px auto 2px}.tskz svg{display:block;width:100%;height:auto}.ptab tr:has(td .tskz){border-top:3px solid #2c3e7a}.ptab tr:has(td .tskz) .tskz:first-child{margin:10px auto 8px}.ptab:has(td .tskz) :is(th,td){text-align:center}@media (min-width:700px){.ptab tr:not(:has(td .tskz))>th:has(>.tskz){white-space:nowrap}.ptab tr:not(:has(td .tskz))>th>.tskz{display:inline-block;vertical-align:middle;width:120px;margin:2px 0 2px 14px}}
 .anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#17703d;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
 @media(min-width:900px){.tevor{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding-right:4px}}
 .tevor:focus-visible{outline:3px solid #1f4e9e;outline-offset:2px}
@@ -490,6 +490,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}
+#skBlatt .sk-e .merke .ptab td:has(>b:only-child){text-align:center}
 #skBlatt .sk-e .scroll{break-inside:avoid}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}
@@ -4956,6 +4957,7 @@ ANIM.kurvendiskussion={unter:'Oben der Graph von f mit Hochpunkt H, Tiefpunkt T 
     pk.forEach(p=>{if(p.x<-4||p.x>4)return;const y0=Y[0](Math.max(-10,Math.min(10,p.y)));s+=`<line x1="${f1(X(p.x))}" y1="${f1(y0)}" x2="${f1(X(p.x))}" y2="${f1(Y[1](0))}" stroke="${cE}" stroke-width="1.3" stroke-dasharray="4 4"/>`+abPkt(X(p.x),Y[1](0),nw&&p.t!=='S'?cE:'#c0392b',5)+(p.t==='S'?'':bd(X(p.x)+(ex.length<2?22:(p.x===ex[0]?1:-1)*(innen?22:-22)),Y[1](0)+(ex.length<2?(b>0?19:-19):innen?-19*auf:19*auf),'N',cE));
       if(vis(p.y,0))s+=abPkt(X(p.x),Y[0](p.y),nw&&p.t!=='S'?cE:p.t==='S'?cW:'#1f4e9e',6.5)+(nw&&p.t!=='S'?bd(X(p.x),Y[0](p.y)+(p.t==='H'?-23:23),'E',cE):abT(X(p.x),Y[0](p.y)+(p.t==='H'?-12:22),p.t,{s:14}))});
     wp.forEach(p=>{if(p.x<-4||p.x>4)return;const y0=Y[0](Math.max(-10,Math.min(10,p.y)));s+=`<line x1="${f1(X(p.x))}" y1="${f1(y0)}" x2="${f1(X(p.x))}" y2="${f1(Y[2](0))}" stroke="${cW}" stroke-width="1.3" stroke-dasharray="2 4"/>`+abPkt(X(p.x),Y[2](0),nw?cW:'#1e8449',5)+bd(X(p.x)-22*auf,Y[2](0)-19,'N',cW)+(nw&&vis(f1d(p.x),1)?abPkt(X(p.x),Y[1](f1d(p.x)),cW,5)+bd(X(p.x)+22,Y[1](f1d(p.x))+19*auf,'E',cW):'');
+      if(nw&&vis(p.y,0)&&pk.some(q=>q.t==='S'))s+=bd(X(p.x)+24,Y[0](p.y)+19*auf,'W',cW);
       if(vis(p.y,0)&&!pk.some(q=>q.t==='S'))s+=abPkt(X(p.x),Y[0](p.y),cW,6)+(nw?bd(X(p.x)+22,Y[0](p.y)+(f1d(p.x)*a<=0?-17:17)*auf,'W',cW):abT(X(p.x)+9,Y[0](p.y)+5,'W',{a:'start',c:'#7d3c98',s:14}))});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graphen von f, f′ und f″ untereinander für f(x) = ${esc(kdTerm([a,b,c,dd],'x'))}.">${s}</svg>`;
     const P2=p=>'('+abZ(p.x,2)+' | '+abZ(p.y,2)+')';
@@ -6747,7 +6749,7 @@ ANIM.teilung={unter:'Die Fähre fährt 40 Sekunden lang von A nach B. X = A + t 
 const UB_OP='=≈<>≤≥≠·+−:∥~∈→⇒',UB_REL=/^(?:[=≈<>≤≥≠~∥→⇒]|&lt;|&gt;)$/;
 function umbr(t){
   const N='\u00a0',J='\u2060',fest=x=>x.replace(/ /g,N).replace(/\|(?!\u2060)/g,'|'+J);
-  t=t.replace(/(^|[^A-Za-zÄÖÜäöüß0-9])([A-Za-zÄÖÜαβγ0-9]{1,2}|[A-Z][₀-₉]?)-(?=[A-Za-zÄÖÜäöüß])/g,'$1$2-'+J);
+  t=t.replace(/(^|[^A-Za-zÄÖÜäöüß0-9])([A-Za-zÄÖÜαβγ0-9]{1,2}|NEW|[A-Z][₀-₉]?)-(?=[A-Za-zÄÖÜäöüß])/g,'$1$2-'+J);
   t=t.replace(/([′″])\(/g,'$1'+J+'(');
   if(/Löse\(|solve\(|:=|Binomial\(/.test(t))return t;
   t=t.replace(/\((?:[^()|\s]|\([^()\s]*\))+(?:[ \u00a0]\|[ \u00a0](?:[^()|\s]|\([^()\s]*\))+){1,2}\)/g,fest)
@@ -11442,7 +11444,7 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
 function richInline(t){const SK=[];t=String(t??'').replace(/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,(m,n)=>{SK.push(n.toLowerCase());return'\u0003'+(SK.length-1)+'\u0003'});/* patch174 */
   const h=rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())).replace(/\[\[leer ([^\[\]|]+)\]\]/g,'<span class="lzp" aria-hidden="true">$1</span>'));return SK.length?h.replace(/\u0003(\d+)\u0003/g,(m,i)=>skzHTML(SK[+i])):h}
 /* patch174 (Johannes 27.12., 21:06/21:11): kleine Skizze in einer Tabellenzeile von „Das Wichtigste“ */
-function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
+function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"${b.mw?` style="max-width:${b.mw}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
@@ -11456,14 +11458,15 @@ const newBild=neu=>{const X=x=>50+(x+2.5)*98,Y1=y=>114-y*22,Y2=y=>340-y*22,f=x=>
   const feld=(Y,ey,m=4,st=2)=>{let r='';for(let x=-2;x<=2;x++)r+=`<line x1="${X(x)}" y1="${Y(m)}" x2="${X(x)}" y2="${Y(-m)}" stroke="#e3e3e3"/>`;for(let y=-m;y<=m;y+=st)r+=`<line x1="50" y1="${Y(y)}" x2="540" y2="${Y(y)}" stroke="#e3e3e3"/>`+svgT(44,Y(y)+5,String(y).replace('-','−'),{s:13,a:'end'});
     return r+`<line x1="50" y1="${Y(0)}" x2="546" y2="${Y(0)}" stroke="#222" stroke-width="1.5"/><line x1="${X(0)}" y1="${Y(-m)}" x2="${X(0)}" y2="${Y(m)-6}" stroke="#222" stroke-width="1.5"/>`+[-2,-1,1,2].map(x=>svgT(X(x)+(x<0?-5:5),Y(0)+16,String(x).replace('-','−'),{s:13,a:x<0?'end':'start',bg:'#fff'})).join('')+svgT(546,Y(0)-6,'x',{s:13,a:'end'})+svgT(50,Y(m)-13,ey,{s:13,a:'middle'})};
   const kurve=(g,Y,c,id)=>{let p='';for(let i=0;i<=200;i++){const x=-2.5+i*0.025;p+=(p?' L':'M')+X(x).toFixed(1)+' '+Y(g(x)).toFixed(1)}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="3" clip-path="url(#${id})"/>`};
-  s+=feld(Y1,'f(x)')+feld(Y2,'f′(x)')+(neu?feld(Y3,'f″(x)',12,6):'');
+  s+=feld(Y1,'f(x)')+feld(Y2,'f′(x)')+(neu>1?feld(Y3,'f″(x)',12,6):'');
   const V='#8e24aa',G='#37474f',bd=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/>`+svgT(x,y+6,t,{s:17,b:1,a:'middle',c:'#fff'}),pk=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-  [[-1,V],[0,G],[1,V]].forEach(([x,c])=>{s+=`<line x1="${X(x)}" y1="${Y1(f(x))}" x2="${X(x)}" y2="${neu&&!x?Y3(0):Y2(d(x))}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/>`});
-  s+=kurve(f,Y1,'#1f4e9e','nbo')+kurve(d,Y2,'#c0392b','nbu')+(neu?kurve(e,Y3,'#1e8449','nbz')+svgT(528,Y3(12)-9,'Graph von f″',{s:15,b:1,a:'end',c:'#1e8449'}):'');
+  [[-1,V],[0,G],[1,V]].forEach(([x,c])=>{s+=`<line x1="${X(x)}" y1="${Y1(f(x))}" x2="${X(x)}" y2="${neu>1&&!x?Y3(0):Y2(d(x))}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/>`});
+  s+=kurve(f,Y1,'#1f4e9e','nbo')+kurve(d,Y2,'#c0392b','nbu')+(neu>1?kurve(e,Y3,'#1e8449','nbz')+svgT(528,Y3(12)-9,'Graph von f″',{s:15,b:1,a:'end',c:'#1e8449'}):'');
   if(!neu)s+=`<line x1="${X(-0.86)}" y1="${Y1(2.58)}" x2="${X(1.25)}" y2="${Y1(-3.75)}" stroke="#7d3c98" stroke-width="2.4"/>`+svgT(X(0)+12,Y1(3)+4,'Tangente mit Steigung −3',{s:14,b:1,c:'#7d3c98',bg:'#fff'});
+  if(neu===1)s+=[[-1,2],[1,-2]].map(([x,y])=>`<line x1="${X(x-0.42)}" y1="${Y1(y)}" x2="${X(x+0.42)}" y2="${Y1(y)}" stroke="${V}" stroke-width="2.6"/>`).join('')+svgT(X(-1)-20,Y1(2)-18,'Steigung 0',{s:14,b:1,a:'end',c:V,bg:'#fff'})+svgT(X(1)+45,Y1(-2)+23,'Steigung 0',{s:14,b:1,c:V,bg:'#fff'})+svgT(X(0)+46,Y1(0)-15,'am steilsten',{s:14,b:1,c:G,bg:'#fff'})+svgT(X(0)+10,Y2(-3)+18,'kleinste Steigung',{s:14,b:1,c:G,bg:'#fff'});
   s+=svgT(528,Y1(4)-9,'Graph von f',{s:15,b:1,a:'end',c:'#1f4e9e'})+svgT(528,Y2(4)-9,'Graph von f′',{s:15,b:1,a:'end',c:'#c0392b'});
   [[-1,V],[0,G],[1,V]].forEach(([x,c])=>{s+=pk(X(x),Y1(f(x)),c)+pk(X(x),Y2(d(x)),c)});
-  if(neu)s+=pk(X(0),Y3(0),G)+bd(X(0)-27,Y3(0)-20,'N',G)+bd(X(-1),Y1(2)-24,'E',V)+bd(X(1)+25,Y1(-2)+17,'E',V)+bd(X(0)+27,Y1(0)-20,'W',G)+bd(X(-1)+26,Y2(0)-20,'N',V)+bd(X(1)-26,Y2(0)-20,'N',V)+bd(X(0)+27,Y2(-3)-22,'E',G);
+  if(neu)s+=(neu>1?pk(X(0),Y3(0),G)+bd(X(0)-27,Y3(0)-20,'N',G):'')+bd(X(-1),Y1(2)-24,'E',V)+bd(X(1)+25,Y1(-2)+17,'E',V)+bd(X(0)+27,Y1(0)-20,'W',G)+bd(X(-1)+26,Y2(0)-20,'N',V)+bd(X(1)-26,Y2(0)-20,'N',V)+bd(X(0)+27,Y2(-3)-22,'E',G);
   else s+=svgT(X(-1),Y1(2)-12,'H',{s:14,b:1,a:'middle'})+svgT(X(1)+10,Y1(-2)+18,'T',{s:14,b:1})+svgT(X(-1)+9,Y2(0)-10,'(−1 | 0)',{s:14,b:1,bg:'#fff'})+svgT(X(1)-9,Y2(0)-10,'(1 | 0)',{s:14,b:1,a:'end',bg:'#fff'})+svgT(X(0)+12,Y2(-3)+17,'(0 | −3)',{s:14,b:1,bg:'#fff'});
   return s};
 const BILDER={
@@ -12413,7 +12416,8 @@ const BILDER={
      zu+=svgT(xr+6+(i===5?5:0),(y0+top)/2+(i===5?13:5),'+'+(Hc[i]-Hc[i-1])+' cm',{s:13,b:1,c:'#1e8449',bg:'#fff'})}});
    return s+zu}},
  fskizzefertig:{neben:true,h:438,alt:'Oben der Graph von f mit dem Hochpunkt bei x = −1, dem Tiefpunkt bei x = 1 und der Tangente an der Stelle 0 mit der Steigung −3. Darunter der Graph von f′: eine nach oben offene Parabel mit den Nullstellen −1 und 1 und dem Tiefpunkt (0 | −3).',unter:'Oben f, darunter die fertige Skizze von f′.',svg:()=>newBild(0)},
- newtrick:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(1)},
+ newtrick:{neben:true,h:438,alt:'Oben der Graph von f, darunter der Graph von f′. In den Extremstellen E von f bei −1 und 1 ist die Steigung 0, darunter liegen die Nullstellen N von f′. In der Wendestelle W von f bei 0 fällt f am steilsten, darunter liegt die Extremstelle E von f′ mit der kleinsten Steigung.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′.',svg:()=>newBild(1)},
+ newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
   svg(){const X=x=>70+x*4.4,Y=h=>292-h*15;let s=svgT(16,26,'Wie steil ist die Straße?',{s:18,b:1});
@@ -12843,7 +12847,7 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
   ax=svgL(8,106,188,106,'#777',2)+svgP([[195,106],[186,101],[186,111]],'#777')+svgL(18,114,18,12,'#777',2)+svgP([[18,3],[13,13],[23,13]],'#777'),
   weg=(f,c,a=0,b=1,w=6)=>{let p='';for(let i=0;i<=40;i++){const t=a+(b-a)*i/40;p+=(i?' L':'M')+(30+148*t).toFixed(1)+' '+(98-82*f(t)).toFixed(1)}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`},
   pkt=(t,y,n,dy)=>{const x=30+148*t,Y=98-82*y;return`<circle cx="${x}" cy="${Y}" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`+svgT(x,Y+dy,n,{s:25,b:1,a:'middle',c:V,bg:'#fff'})},
-  sk=(alt,z)=>({w:200,h:118,alt,svg:()=>ax+z()});
+  sk=(alt,z)=>({w:200,h:118,mw:150,alt,svg:()=>ax+z()});
  Object.assign(BILDER,{
   'kd-pp':sk('Graph steigt immer schneller: Linkskurve',()=>weg(t=>t*t,LI)),
   'kd-pn':sk('Graph steigt immer langsamer: Rechtskurve',()=>weg(t=>1-(1-t)**2,RE)),
@@ -13843,7 +13847,6 @@ const SK_KURZ = {
   ],
   'v-m6-graphisch-ableiten': [
     '¶[[Bild fskizzefertig]]',
-    ' Mehr dazu im [[Lernpfad: Kurvendiskussion]].',
     '¶Unter dem N von f steht nichts:',
     ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
@@ -13851,10 +13854,11 @@ const SK_KURZ = {
     ['nur den Graphen der Steigung h′:\n\n[[Grafik 1]]', 'nur den Graphen der Steigung h′, im Bild oben:\n\n[[Animation fausfstrich]]']
   ],
   'v-m6-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
+    ['Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.', 'Wo die Zahl wächst, ist die Steigung E′(t) positiv. Wo sie abnimmt, ist die Steigung negativ.'],
     '¶Mit „E″ einblenden“ siehst du den Graphen von E″',
     'Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.',
-    ' Mit „NEW einblenden“ siehst du ihn in der Animation.',
+    '¶**Passt der NEW-Trick auch bei anderen Funktionen?**',
+    '¶Ja. Drück „NEW einblenden“',
     ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung']
   ],
   'v-m6-zufallsvariable': [
@@ -14045,7 +14049,7 @@ const SK_FOTO = {
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
-  kurvendiskussion: { neben: true, k: ['NEW einblenden'], ms: 600, t: 'Oben f, in der Mitte f′, unten f″, mit dem NEW-Trick.' },
+  kurvendiskussion: { neben: true, k: ['NEW einblenden'], sl: [1, 0, 3, 0], ms: 600, t: 'f(x) = x³ + 3x: Der Graph von f′ liegt ganz über der x-Achse, also hat f keine Extremstellen. Eine Wendestelle hat f trotzdem.' },
   parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
   bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
@@ -14207,7 +14211,7 @@ function skPapier(pf, s) {
 function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
-  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)( →)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
+  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
     .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`); /* „k < 1“ bricht nicht um */
 }
 /* Bildtexte ohne Bedienungshinweise (Zieh …, Drück …) */

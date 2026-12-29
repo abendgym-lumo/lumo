@@ -54,7 +54,6 @@ const SK_KURZ = {
   ],
   'v-m6-graphisch-ableiten': [
     '¶[[Bild fskizzefertig]]',
-    ' Mehr dazu im [[Lernpfad: Kurvendiskussion]].',
     '¶Unter dem N von f steht nichts:',
     ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
@@ -62,10 +61,11 @@ const SK_KURZ = {
     ['nur den Graphen der Steigung h′:\n\n[[Grafik 1]]', 'nur den Graphen der Steigung h′, im Bild oben:\n\n[[Animation fausfstrich]]']
   ],
   'v-m6-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
+    ['Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.', 'Wo die Zahl wächst, ist die Steigung E′(t) positiv. Wo sie abnimmt, ist die Steigung negativ.'],
     '¶Mit „E″ einblenden“ siehst du den Graphen von E″',
     'Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.',
-    ' Mit „NEW einblenden“ siehst du ihn in der Animation.',
+    '¶**Passt der NEW-Trick auch bei anderen Funktionen?**',
+    '¶Ja. Drück „NEW einblenden“',
     ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung']
   ],
   'v-m6-zufallsvariable': [
@@ -256,7 +256,7 @@ const SK_FOTO = {
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
   monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
   kruemmung: { neben: true, vor: 2, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
-  kurvendiskussion: { neben: true, k: ['NEW einblenden'], ms: 600, t: 'Oben f, in der Mitte f′, unten f″, mit dem NEW-Trick.' },
+  kurvendiskussion: { neben: true, k: ['NEW einblenden'], sl: [1, 0, 3, 0], ms: 600, t: 'f(x) = x³ + 3x: Der Graph von f′ liegt ganz über der x-Achse, also hat f keine Extremstellen. Eine Wendestelle hat f trotzdem.' },
   parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
   bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
   wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
