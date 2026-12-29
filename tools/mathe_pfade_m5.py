@@ -1261,13 +1261,13 @@ Die Richtungsvektoren sind parallel:
 
 ~ [[vek −4; −2; −6]] ∥ [[vek 2; 1; 3]]
 
-Daher gibt es nur zwei Möglichkeiten: **parallel und verschieden** oder **ident**. Man prüft, ob sie ident sind. Dazu setzt man den bekannten Punkt (5 | 4 | 6) von h in g ein:
+Liegt der bekannte Punkt (5 | 4 | 6) von h auch auf g, so sind die Geraden **ident**, andernfalls **parallel und verschieden**. Man setzt ihn in g ein:
 
 ~ I: 5 = 1 + 2t, also t = 2
 ~ II: 4 = 2 + t, also t = 2
 ~ III: 6 = 3t, also t = 2
 
-Der Punkt liegt auf g, die Geraden sind **ident**. Läge der Punkt nicht auf g, wären sie parallel und verschieden.
+Dreimal dasselbe t: Der Punkt liegt auf g, die Geraden sind **ident**.
 
 > **Lage zweier Geraden im Raum**
 > | Lage | Richtungen | gemeinsam |
