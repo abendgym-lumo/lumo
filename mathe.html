@@ -26489,7 +26489,7 @@ function abFeld(o){const {W,L,R,T,B,xa,xb,ya,yb,xs,ys,id}=o,X=x=>L+(x-xa)/(xb-xa
   return{s,X,Y}}
 function abKurve(F,X,Y,a,b,id,col,w,da,op){let p='';const N=320;for(let j=0;j<=N;j++){const x=a+(b-a)*j/N,y=F(x);if(!isFinite(y))continue;p+=(p?' L':'M')+f1(X(x))+' '+f1(Math.max(-2000,Math.min(4000,Y(y))))}
   return p?`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${da?` stroke-dasharray="${da}"`:''}${op?` opacity="${op}"`:''} clip-path="url(#${id})"/>`:''}
-const abT=(x,y,t,o)=>{o=o||{};return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}" font-weight="700" fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`};
+const abT=(x,y,t,o)=>{o=o||{};return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}" font-weight="700" fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${trHo(esc(t))}</text>`};
 const abPkt=(x,y,c,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||7}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
 /* Gerade durch (x,y) mit Steigung m über das ganze Feld */
 const abGerade=(F,x,y,m,X,Y,id,col,w,da)=>{const a=F.x[0]-(F.x[1]-F.x[0]),b=F.x[1]+(F.x[1]-F.x[0]);return`<line x1="${f1(X(a))}" y1="${f1(Y(y+m*(a-x)))}" x2="${f1(X(b))}" y2="${f1(Y(y+m*(b-x)))}" stroke="${col}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''} clip-path="url(#${id})"/>`};
@@ -30549,7 +30549,7 @@ function exBild(art){let s='';
   if(art==='aufum'){const x0=30,W=270,p=0.47;
     s+=svgT(x0,22,'Neuwert: 100 %',{s:14,b:1});
     s+=`<rect x="${x0}" y="30" width="${W}" height="30" rx="3" fill="${LF_B}"/>`;
-    s+=svgT(x0,96,'nach 5 Jahren: 0,86⁵ ≈ 0,47',{s:14,b:1});
+    s+=abT(x0,96,'nach 5 Jahren: 0,86⁵ ≈ 0,47',{s:14,a:'start'});
     s+=`<rect x="${x0}" y="104" width="${f1(W*p)}" height="30" rx="3" fill="${LF_B}"/><rect x="${f1(x0+W*p)}" y="104" width="${f1(W*(1-p))}" height="30" rx="3" fill="#fff" stroke="${LF_R}" stroke-width="2" stroke-dasharray="6 4"/>`;
     s+=svgT(x0+W*p/2,124,'47 %',{s:15,a:'middle',b:1,c:'#fff'})+svgT(x0+W*p+W*(1-p)/2,124,'53 %',{s:15,a:'middle',b:1,c:LF_R});
     s+=abT(x0,156,'auf 47 % gesunken',{s:14,c:LF_B,a:'start'})+abT(x0+W,178,'um 53 % gesunken',{s:14,c:LF_R,a:'end'});
@@ -31223,8 +31223,8 @@ const TR_AK='#1f4e9e',TR_GK='#c0392b',TR_HY='#1e8449';
 const WZ_R=/√(?:\(([^)]*)\)|([\p{L}\d]+))/gu;
 const trWz=(t,ueber)=>esc(t).replace(WZ_R,(m,k,e)=>`<tspan font-size="1.2em">√</tspan><tspan${ueber?' text-decoration="overline"':''}>${k||e}</tspan>`);
 /* patch208: ⁻⁴ als hochgestellter Text */
-const HO_Z='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ',HO_N='0123456789−+nkm';
-const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`).replace(/ₛ/g,'<tspan dx=".05em" dy=".3em" font-size=".75em">s</tspan><tspan dy="-.225em">​</tspan>');
+const HO_Z='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐˣᵗʰᶻ',HO_N='0123456789−+nkmxthz';
+const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐˣᵗʰᶻ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx="${/[ˣᵗʰᶻ]/.test(m)?.06:.18}em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`).replace(/ₛ/g,'<tspan dx=".05em" dy=".3em" font-size=".75em">s</tspan><tspan dy="-.225em">​</tspan>');
 const trTx=(x,y,t,o)=>{o=o||{};if(String(t).includes('√')&&!o.wz)return trTx(x,y,t,{...o,wz:1})+trTx(x,y,t,{...o,wz:2});const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
   return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${trHo(o.wz?trWz(t,o.wz===2):esc(t))}</text>`};
 /* Bruch mit Bruchstrich, Mitte bei x, Bruchstrich bei y */
@@ -33372,7 +33372,7 @@ const BILDER={
  'ex-tab-opa':{w:320,h:152,neben:true,alt:'Tabelle zum Sparbuch von Lenas Opa. t = 0: c unbekannt; t = 2: 5 202 Euro; t = 4: 5 412,16 Euro. Grüner Pfeil von 2 auf 4: t plus 2, Kapital mal a hoch 2.',svg:()=>exBild2('tab-opa')},
  'ex-zwei-b':{w:312,h:292,neben:true,alt:'Fallende Exponentialfunktion durch P = (−1 | 6) und Q = (2 | 0,75). Sie schneidet die senkrechte Achse bei c = 3.',svg:()=>exBild2('zwei-b')},
  'ex-tabelle':{w:330,h:318,neben:true,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links rote Pfeile +1 nach unten, rechts mal 1,05. Von 0 nach −1 violett: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
- 'ex-graphen':{w:340,h:300,neben:true,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
+ 'ex-graphen':{w:340,h:308,neben:true,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
  'ex-ablesen':{w:330,h:300,neben:true,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
  'ex-aufum':{w:330,h:190,neben:true,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
