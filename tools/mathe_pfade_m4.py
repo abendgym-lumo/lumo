@@ -1285,7 +1285,7 @@ T('Parallele und Normale', """Für den Transport von Baumaterial wird eine Mater
 
 [[Klick]]
 
-Parallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und dieselbe Steigung. Nur der Punkt ändert sich:
+Parallele Geraden haben parallele Richtungsvektoren, parallele Normalvektoren und dieselbe Steigung. Am einfachsten übernimmt man die Vektoren von g, nur der Punkt ändert sich:
 
 | Darstellung | Seil g | [[+]] Material­seilbahn m |
 | Parameter­form | [[vek 0; 6]] + t · [[vek 4; 3]] | [[vek 2; 7]] + t · [[vek 4; 3]] |
@@ -1305,7 +1305,7 @@ Bei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvekto
 
 > **Parallele und Normale**
 > [[Bild mb-parnormal]]
-> **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.
+> **Parallel zu g:** paralleler Richtungsvektor, paralleler Normalvektor, dieselbe Steigung.
 > **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.""")
 
 A('Übung 2: Parameterform finden, parallel und normal', ['m4-df-kdparam', 'm4-df-glparam', 'm4-df-normale'])
@@ -1317,7 +1317,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild gerade-skizze]]
 | Gleichung → y = k · x + d | nach y umformen |
 | y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |
 | Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |
-| parallel | gleiche Vektoren und Steigung |
+| parallel | parallele Vektoren, gleiche Steigung |
 | normal | [[→r]] von g ist [[→n]] von h |
 
 **Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen.""")
