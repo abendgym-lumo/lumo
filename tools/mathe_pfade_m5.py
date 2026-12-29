@@ -882,7 +882,7 @@ T('Varianz und Standardabweichung', """Max braucht mit dem Bus 23, 17, 21, 19 un
 
 [[Klick]]
 
-Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:
+Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel dieser **Abweichungsquadrate** heißt **empirische Varianz** s²:
 
 ~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]
 ~ = [[20 | 5]] = 4
@@ -891,7 +891,7 @@ Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empi
 
 > **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄
 > ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
-> ~ s = √s²
+> ~ s = √(s²)
 
 In der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².
 
@@ -919,15 +919,15 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |
 | Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |
 | Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |
-| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |
-| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |
+| empirische Varianz s² | Mittel der Abweichungs­quadrate, z. B. Max: 20 : 5 = 4 |
+| empirische Standard­abweichung s | √(s²), in der Einheit der Daten, z. B. Max: 2 min |
 | alle Werte + c | s bleibt gleich |
 | alle Werte · k | s wird k-mal so groß |
 
 Die Formeln aus der Formelsammlung:
 
 ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
-~ s = √s²
+~ s = √(s²)
 
 **Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen.""")
 
