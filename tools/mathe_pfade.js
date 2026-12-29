@@ -3557,6 +3557,7 @@
      "m4-ex1-st-deuten",
      "m4-ex1-st-2aus5",
      "m4-ex1-st-luecke",
+     "m4-ex1-st-ebike",
      "m4-ex1-st-medikament"
     ]
    }

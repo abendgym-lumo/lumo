@@ -1777,7 +1777,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex-allg]]
 
 **Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse.""")
 
-A('Selbsttest', ['m4-ex1-st-deuten', 'm4-ex1-st-2aus5', 'm4-ex1-st-luecke', 'm4-ex1-st-medikament'])
+A('Selbsttest', ['m4-ex1-st-deuten', 'm4-ex1-st-2aus5', 'm4-ex1-st-luecke', 'm4-ex1-st-ebike', 'm4-ex1-st-medikament'])
 
 PFADE.append({'id': 'v-m4-ex-grundlagen', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.',
               'titel': 'Exponentialfunktionen: Grundlegende Eigenschaften',

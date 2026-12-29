@@ -1129,6 +1129,12 @@
  fb:['Pro Schritt wird mit a < 1 multipliziert: Die Funktionswerte werden kleiner.','Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Die x-Achse ist Asymptote.'],
  hint:'Was passiert mit einer positiven Zahl, wenn man sie immer wieder mit 0,5 multipliziert?',
  lsg:'0 < a < 1: Pro Schritt wird f(x) kleiner, der Graph fällt.\nf(x) bleibt immer positiv, der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie (Asymptote).'},
+{id:'m4-ex1-st-ebike',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Neupreis gesucht',text:'Ein E-Bike verliert jedes Jahr 20 % seines Werts. Nach 2 Jahren ist es noch 1 600 € wert. Wie viel hat es neu gekostet?',
+ formel:true,tab:[['W(2) = c · a² =','?1600'],['a =','?0,8'],['c =','?2500']],gen:0,
+ fb:['Der Wert nach 2 Jahren ist gegeben.','100 % − 20 % = 80 %','1 600 : 0,8²'],
+ fe:{1:[['0.2','0,2 sind die 20 %, die wegfallen. Es bleiben 80 %, also a = 0,8.'],['1.2','Der Wert sinkt: 100 % − 20 % = 80 %, also a = 0,8.']],2:[['1024','Du hast mit 0,8² multipliziert. Das ist der Wert nach 4 Jahren. Zurück heißt dividieren.'],['2240','Nicht 40 % dazuzählen: Zurück heißt durch 0,8² dividieren.'],['2304','Zurück heißt durch 0,8 dividieren, nicht mit 1,2 multiplizieren.'],['2000','Das ist der Wert nach 1 Jahr. Dividiere noch einmal durch 0,8.']]},
+ hint:'Der Neupreis c ist unbekannt. Nach 2 Jahren ist der Wert c · a².',
+ lsg:'a = 0,8\nW(2) = c · 0,8² = 1 600 | : 0,8²\nc = 1 600 : 0,64 = 2 500\nDas E-Bike hat neu 2 500 € gekostet.'},
 {id:'m4-ex1-st-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.2, FA 5.3',ti:'Medikament im Blut (Typ 2)',
  text:'Eine Person bekommt um 9 Uhr ein Medikament. Der Körper baut pro Stunde 30 % der vorhandenen Menge ab. Um 13 Uhr werden im Blut noch 48 mg gemessen.',teile:[
  {text:'Mit welchem Faktor wird die Menge pro Stunde multipliziert?',f:'0.7',u:'',tol:0.001,pkt:1,lsg:'100 % − 30 % = 70 % = 0,7',err:[['0.3','0,3 sind die 30 %, die abgebaut werden. Es bleiben 70 %, der Faktor ist 0,7.'],['1.3','Abbau heißt Abnahme: 100 % − 30 % = 70 %, also 0,7.']]},
