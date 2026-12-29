@@ -38,7 +38,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-mc.sk-2{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
 .sk-mc li{display:flex;gap:2mm;align-items:baseline;padding:.5mm 0;margin:0}
 .sk-kr{flex:none;width:3.2mm;height:3.2mm;border:1px solid #14151c}
-#skBlatt .graph{float:right;width:82mm;max-width:none;margin:0 0 2mm 5mm}
+#skBlatt .graph{float:right;width:calc(82mm*var(--skb,1));max-width:none;margin:0 0 2mm 5mm}
 #skBlatt .graph svg{border:0;border-radius:0}
 #skBlatt .graph svg text{font-size:16px}
 #skBlatt .isek-ctl,#skBlatt .isek-out{display:none}
@@ -50,11 +50,18 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-bst{display:inline-block;width:5mm;height:5mm;vertical-align:middle;margin-right:1mm}
 .sk-tab{display:flex;flex-wrap:wrap;gap:0 4mm;margin-top:1.5mm}
 .sk-tab .sk-platz{flex:1 1 50mm;margin:1.5mm 0}
+/* Notizfeld neben den Antworten, einzelne lange Antworten brechen um; bei mehreren langen steht es darunter */
+.sk-tab:not(.sk-unten):has(>.sk-mc){flex-wrap:nowrap}.sk-tab:not(.sk-unten):has(>.sk-mc)>.sk-platz{flex:1 1 38mm;min-width:38mm}.sk-unten>.sk-platz{flex:1 1 100%}
 .sk-tab .sk-mc{flex:0 1 auto;max-width:100%}
+.sk-mc.sk-reihe{display:flex;flex-wrap:wrap;gap:1mm 9mm;align-items:center}
 .sk-ein>div:first-child{flex:1 1 90mm}
 .sk-tab.sk-ein .sk-platz{flex:0 0 30mm;margin:0}
 .sk-erg{margin-top:2.5mm}
 .sk-erg span{display:inline-block;width:55mm;border-bottom:1px solid #14151c}
+.sk-platz:has(>.sk-erg){display:flex;justify-content:flex-end;align-items:flex-end}
+.sk-platz>.sk-erg{margin:0;padding:1.5mm 2mm 1.5mm 2.5mm;background:#fff;border:solid #cdd5e4;border-width:1px 0 0 1px;line-height:1.2}
+.sk-platz>.sk-erg span{width:38mm}
+#skBlatt .ptab.sk-quer th,#skBlatt .ptab.sk-quer td{white-space:nowrap;text-align:center}#skBlatt .ptab.sk-quer th:first-child{text-align:left}
 #skBlatt .gmulti{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 3mm;margin:1mm 0;max-width:none}
 #skBlatt .gmulti:has(>:nth-child(5)){grid-template-columns:repeat(3,1fr)}
 #skBlatt .gm{margin:0;min-width:0;break-inside:avoid}
@@ -79,6 +86,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e p{margin:0 0 1.8mm;break-inside:avoid;font-size:inherit}
 #skBlatt .sk-e .merke{background:#eef3ff;border:1.2px solid #2c3e7a;border-radius:2mm;padding:2mm 4mm 1mm;margin:2.5mm 0 3mm;break-inside:avoid;clear:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #skBlatt .sk-e .rech{margin:.5mm 0 2mm 4mm;break-inside:avoid;overflow:visible}
+#skBlatt .sk-e .rech:has(+.rech){margin-right:18mm}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}
@@ -86,11 +94,12 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
-#skBlatt .sk-e .graph{float:none;width:90mm;margin:.5mm auto 2mm;break-inside:avoid}
-#skBlatt .sk-e .graph.gneben{float:right;width:82mm;margin:0 0 2mm 5mm}
+#skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
+#skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:calc(74mm*var(--skb,1))}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
-#skBlatt .sk-foto{margin:.5mm auto 2mm;width:90mm;break-inside:avoid}
+#skBlatt .sk-foto{margin:.5mm auto 2mm;width:calc(90mm*var(--skb,1));break-inside:avoid}
 #skBlatt .sk-foto.leer{width:auto;margin:0}
 #skBlatt .rsp .sk-foto{width:100%;max-width:92mm}
 #skBlatt .sk-foto svg,#skBlatt .sk-foto img{width:100%;height:auto;display:block;border:1px solid #c9ccd6;border-radius:1.5mm;box-sizing:border-box;background:#fff}
@@ -99,7 +108,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt p:has(.wz){padding-top:2px}
 #skBlatt figcaption b{color:#1f5f9e;white-space:nowrap}
 .sk-foto0{position:absolute;left:-10000px;top:0;width:560px}
-#skBlatt .sk-e p:has(>b:only-child:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
+#skBlatt .sk-e p:has(>b:only-child:last-child):not(:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
 #skBlatt .sk-lsg{border-top:1.5px solid #1d2b53;margin-top:5mm;font-size:8.5pt;break-inside:avoid}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}
@@ -122,16 +131,23 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q,.sk-neu{clear:both}
-.sk-ganz{display:flow-root;break-inside:avoid}
+.sk-zus,.sk-q,.sk-neu,#skBlatt h2:has(+.sk-q),#skBlatt *:has(>h2:first-child+.sk-q){clear:both}
+.sk-ganz{display:inline-block;box-sizing:border-box;width:100%;vertical-align:top;break-inside:avoid}
+/* Mehrere sk-ganz hintereinander sind für Chromium Zeilen eines Absatzes: Ohne diese Regel müssten immer zwei davon auf derselben Seite stehen */
+#skBlatt :has(>.sk-ganz){orphans:1;widows:1}#skBlatt :has(>.sk-ganz)>*{orphans:2;widows:2}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
-#skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
-#skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
-#skBlatt .sk-foto.neben{float:right;width:78mm;margin:0 0 2mm 6mm}
+#skBlatt .sk-e .merke .graph.gneben{width:calc(64mm*var(--skb,1));margin:0 0 1mm 4mm}
+#skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:calc(86mm*var(--skb,1))}
+#skBlatt .sk-foto.neben{float:right;width:calc(78mm*var(--skb,1));margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
+#skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}
 /* Gerade zeichnen: zwei Aufgaben nebeneinander */
 #skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
 #skBlatt .sk-halb .graph{float:none;width:100%;margin:1mm 0 0}
+/* Stufen aus skPasst (tools/skript.js): Bilder am Rand und Abstände etwas kleiner, nur wenn dadurch eine Seite wegfällt */
+#skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
+#skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
+#skBlatt .sk-fest{white-space:nowrap}

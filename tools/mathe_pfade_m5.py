@@ -63,7 +63,7 @@ T('Worum geht es?', """Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensum
 
 [[Klick]]
 
-Für die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man Wahrscheinlichkeiten richtig begründet, lernst du hier Schritt für Schritt: zuerst die Begriffe an einem Würfel, dann die Laplace-Wahrscheinlichkeit, dann Toms zwei Würfel und zum Schluss, was man tut, wenn man nicht abzählen kann.""")
+Für die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man es richtig rechnet, lernst du hier zuerst an einem Würfel, dann an Toms zwei Würfeln.""")
 
 T('Zufallsexperiment und Grundraum', """Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**
 
@@ -79,14 +79,14 @@ Alle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. 
 > **Grundraum**
 > Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. |Ω| ist die Anzahl seiner Elemente.
 
-Weitere Zufallsexperimente vom Spieleabend:
+[[Bild zufallsgeraete]]
 
-| Zufallsexperiment | [[+]] Grundraum Ω | [[++]] |Ω| |
-| Münze werfen | {Kopf, Zahl} | 2 |
-| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |
-| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |
+Weitere Zufallsexperimente vom Spieleabend: eine Münze werfen, ein Glücksrad mit den Feldern 1 bis 8 drehen, einen Spielstein aus einem Säckchen ziehen.
 
-[[Bild zufallsgeraete]]""")
+| Experiment | [[+]] Ω | [[++]] |Ω| |
+| Münze | {Kopf, Zahl} | 2 |
+| Glücksrad | {1, 2, …, 8} | 8 |
+| Säckchen | {rot, blau, gelb} | 3 |""")
 
 T('Ereignisse', """Bei einem Brettspiel darfst du nur starten, wenn du eine **gerade Zahl** würfelst. **Welche Ausgänge sind dafür günstig?**
 
@@ -118,9 +118,9 @@ T('Die Laplace-Wahrscheinlichkeit', """Bei einem fairen Würfel ist keine Augenz
 
 ~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %
 
-P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
-
 [[Bild portraet-laplace]]
+
+P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
 
 > **Laplace-Wahrscheinlichkeit**
 > Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:
@@ -155,10 +155,13 @@ T('Zurück zu Tom: zwei Würfel', """Jetzt kannst du Tom antworten. Die Augensum
 
 Zu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:
 
-~ Ω = {(1, 1), (1, 2), …, (6, 6)}
-~ |Ω| = 36
+[[Bild augenpaare-n]]
 
-[[Bild augenpaare]]
+~ Ω = {(1, 1), (1, 2), (1, 3), …, (1, 6),
+~ [[leer {]](2, 1), (2, 2), (2, 3), …, (2, 6),
+~ [[leer {]]…
+~ [[leer {]](6, 1), (6, 2), (6, 3), …, (6, 6)}
+~ |Ω| = 36
 
 Die Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:
 
@@ -173,7 +176,7 @@ Damit gilt:
 
 Tom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide.""")
 
-A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch', 'm5-gb-laplace'])
+A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch'])
 
 T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er auf den Noppen, also mit den Noppen nach unten?**
 
@@ -194,14 +197,14 @@ Abzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und
 
 Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
 
-Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35. Das passt zur Physik: Auf den Noppen liegt der Schwerpunkt am tiefsten, weil die Oberseite mit den Noppen schwerer ist als die hohle Unterseite. Mit einem anderen Baustein oder einer anderen Unterlage kann der Wert etwas anders ausfallen.
+Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35.
 
 > **Relative Häufigkeit**
 > Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit
 > ~ h = [[k | n]]
 > Bei vielen Versuchen ist h ein guter Schätzwert für die Wahrscheinlichkeit P dieses Ausgangs.""")
 
-T('Das Gesetz der großen Zahlen', """Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
+T('Das Gesetz der großen Zahlen', """Bei Toms zwei Würfeln kennt man die Wahrscheinlichkeit: P(A₇) = [[1 | 6]] ≈ 0,167. **Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
 
 [[Animation augensumme]]
 
@@ -230,9 +233,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** „günstige durch mögliche“ rechnen, obwohl die Ausgänge nicht gleich wahrscheinlich sind (Farben, Augensummen); (3, 4) und (4, 3) nur einmal zählen; die relative Häufigkeit aus wenigen Versuchen für die Wahrscheinlichkeit halten; glauben, ein Ergebnis sei „fällig“.""")
 
-A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
+A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-steine', 'm5-gb-st-wuerfelspiel'])
 
-PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe im Selbsttest (Anzahl der Steine gesucht). Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
               'titel': 'Grundbegriffe der Wahrscheinlichkeit',
               'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
                         'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '
@@ -247,9 +250,9 @@ PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Bei
 #    unvollständiger Baum mit drei Stufen → Gegenereignis zuletzt.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**
+T('Worum geht es?', """[[Bild schuessel]]
 
-[[Bild schuessel]]
+Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**
 
 [[Klick]]
 
@@ -259,7 +262,7 @@ T('Worum geht es?', """Beim Schulfest gibt es einen Stand mit einer Schüssel vo
 
 [[Animation gummiziehen]]
 
-Solche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen.""")
+Solche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. Man rechnet sie mit einem **Baumdiagramm**.""")
 
 T('Das Baumdiagramm und die Multiplikationsregel', """Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**
 
@@ -326,28 +329,33 @@ Tom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusamme
 ~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1
 
 > **Ziehen ohne Zurücklegen**
-> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.
+> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.""")
 
-**Mehr als zwei Farben:** In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**
+T('Mehr als zwei Farben', """In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**
 
 [[Klick]]
 
-Mit allen drei Farben hat der Baum schon 9 Pfade:
-
 [[Bild baum-3farben]]
 
-Für „zwei rote“ zählt aber nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade:
-
-[[Bild baum-rot-nichtrot]]
+Mit allen drei Farben hat der Baum schon 9 Pfade. Für „zwei rote“ braucht man nur einen davon:
 
 ~ P(r, r) = 0,2 · 0,2 = 0,04
 
-Beide Bäume liefern dasselbe Ergebnis, der zweite ist viel einfacher.
+**Und genau eine rote?** Dafür wären es im großen Baum vier Pfade.
+
+[[Klick]]
+
+[[Bild baum-rot-nichtrot]]
+
+Hier zählt nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ (n) zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade, zwei davon gehören zu „genau eine rote“:
+
+~ P(genau eine rote) = P(r, n) + P(n, r)
+~ = 0,2 · 0,8 + 0,8 · 0,2 = 0,32
 
 > **Tipp bei mehr als zwei Farben**
 > Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste.""")
 
-A('Übung 2: Additionsregel und ohne Zurücklegen', ['m5-mz-genau1', 'm5-mz-ohne', 'm5-mz-luecke'])
+A('Übung 2: Additionsregel und ohne Zurücklegen', ['m5-mz-genau1', 'm5-mz-ohne'])
 
 T('Drei Stufen: der unvollständige Baum', """Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**
 
@@ -355,9 +363,9 @@ T('Drei Stufen: der unvollständige Baum', """Nora spielt noch an drei Ständen.
 
 **Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.
 
-Ein vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:
-
 [[Bild baum-fest]]
+
+Ein vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:
 
 ~ P(genau zwei Gewinne) = P(G, G, N) + P(G, N, G) + P(N, G, G)
 ~ = 0,16 + 0,06 + 0,04 = 0,26
@@ -377,11 +385,7 @@ Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einzi
 
 ~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24
 
-Alle 8 Pfade zusammen ergeben 1:
-
-~ 0,04 + 0,16 + 0,06 + 0,24 + 0,04 + 0,16 + 0,06 + 0,24 = 1
-
-Also gilt
+Alle 8 Pfade zusammen ergeben 1. Also gilt:
 
 ~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76
 
@@ -398,7 +402,7 @@ Also gilt
 
 **Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein.""")
 
-A('Übung 3: Drei Stufen und Gegenereignis', ['m5-mz-sechser', 'm5-mz-muenze3', 'm5-mz-rueckwaerts'])
+A('Übung 3: Drei Stufen und Gegenereignis', ['m5-mz-sechser', 'm5-mz-muenze3', 'm5-mz-gegen-p', 'm5-mz-rueckwaerts'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |
@@ -410,9 +414,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2).""")
 
-A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-luecke', 'm5-mz-st-ampel'])
+A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-ampel'])
 
-PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
+PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 7, 'neu': 'Fassung 7: Bilder neben dem Text, „Mehr als zwei Farben“ ist ein eigener Schritt mit „genau eine rote“, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Gegenereignis. Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
               'titel': 'Mehrstufige Zufallsexperimente',
               'beschr': 'Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, '
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',
@@ -433,12 +437,7 @@ Bus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus
 
 [[Klick]]
 
-Genau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:
-
-| Aufgabe | bei Lea |
-| Daten erheben | 20 Studierende befragen |
-| Daten auswerten | zählen und Anteile berechnen |
-| Daten darstellen | Tabellen und Diagramme |""")
+Genau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Lea wertet sie aus, indem sie zählt und Anteile berechnet. Dann stellt sie die Ergebnisse in Tabellen und Diagrammen dar.""")
 
 T('Merkmale und Ausprägungen', """Lea fragt noch mehr: nach der Zufriedenheit mit dem Stundenplan und nach der Anfahrtszeit in Minuten. **Kann man mit allen Antworten gleich gut rechnen?**
 
@@ -459,12 +458,14 @@ T('Die Häufigkeitstabelle', """Lea zählt die Antworten aus der Urliste. **Wie 
 
 [[Klick]]
 
+7 von 20 kommen mit dem Bus, das ist ein Anteil von [[7 | 20]] = 0,35 = 35 %. Ebenso rechnet Lea bei den anderen Verkehrsmitteln:
+
 | Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |
-| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |
-| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |
-| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |
-| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |
-| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |
+| Bus | 7 | 0,35 = 35 % |
+| Auto | 5 | 0,25 = 25 % |
+| Rad | 4 | 0,2 = 20 % |
+| Zug | 3 | 0,15 = 15 % |
+| zu Fuß | 1 | 0,05 = 5 % |
 | Summe | n = 20 | 1 = 100 % |
 
 [[Klick]]
@@ -495,7 +496,7 @@ Im Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 36
 
 Im Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang.""")
 
-A('Übung 1: Häufigkeiten und Diagramme', ['m5-st-tabelle', 'm5-st-ordinal', 'm5-st-kreis'])
+A('Übung 1: Häufigkeiten und Diagramme', ['m5-st-tabelle', 'm5-st-ordinal', 'm5-st-buchst'])
 
 T('Metrische Daten: das Stängel-Blatt-Diagramm', """Jetzt zur Anfahrtszeit. Leas Urliste in Minuten:
 
@@ -521,6 +522,8 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 
 [[Klick]]
 
+[[Animation histogramm]]
+
 | Klasse | H | Breite | Höhe = H : Breite |
 | [0; 10[ | 2 | 10 | [[+]] 0,2 |
 | [10; 20[ | 5 | 10 | [[+]] 0,5 |
@@ -531,15 +534,13 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 
 [[Klick]]
 
-[[Animation histogramm]]
-
 > **Histogramm**
-> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:
-> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]
+> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit H der Klasse:
+> ~ Höhe = [[H | Klassenbreite]]
 
 Die Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.
 
-Es gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075.""")
+Manchmal steht in der Angabe, dass die Fläche die **relative** Häufigkeit h ist. Dann rechnet man genauso mit h statt H, und alle Flächen zusammen ergeben 1.""")
 
 T('Vorsicht: Diagramme können täuschen', """Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**
 
@@ -564,13 +565,13 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |
 | Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |
 | Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |
-| Histogramm | Fläche = Häufigkeit (absolut oder relativ), Höhe = [[H | Klassenbreite]] bzw. [[h | Klassenbreite]] |
+| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |
 
 **Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen.""")
 
-A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-luecke', 'm5-st-st-handy'])
+A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-handy'])
 
-PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
+PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, kürzere Tabellen, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Kreisdiagramm. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
               'titel': 'Daten darstellen',
               'beschr': 'Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, '
                         'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
@@ -598,9 +599,7 @@ Es gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie d
 | Zentralmaß | bei Lea | Idee |
 | arithmetisches Mittel | 25 min | gerecht aufteilen |
 | Median | 24,5 min | Mitte der geordneten Liste |
-| Modus | 15 min und 25 min | häufigster Wert |
-
-In diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt.""")
+| Modus | 15 min und 25 min | häufigster Wert |""")
 
 T('Das arithmetische Mittel', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.
 
@@ -630,25 +629,31 @@ T('Der Median', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24,
 
 Bei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.
 
-Bei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.
+**Und bei einer ungeraden Anzahl?** Sieben Lehrkräfte brauchen 18, 5, 25, 12, 40, 10 und 20 Minuten.
+
+[[Klick]]
+
+[[Bild median-ungerade]]
+
+Zuerst ordnen: 5, 10, 12, 18, 20, 25, 40. Jetzt gibt es genau einen mittleren Wert, den 4. Der Median ist 18 min.
 
 > **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.
 
 In der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“.""")
 
-A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe'])
+A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe', 'm5-zm-buchst'])
 
 T('Ausreißer', """Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**
 
 [[Klick]]
 
+[[Animation ausreisser]]
+
 Die Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.
 
 Ein Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.
 
-> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.
-
-[[Animation ausreisser]]""")
+> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.""")
 
 T('Der Modus und die Wahl des Zentralmaßes', """Lea hat auch nach dem Verkehrsmittel gefragt (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und nach der Zufriedenheit mit dem Buffet. **Welches Zentralmaß passt zu welchem Merkmal?**
 
@@ -671,7 +676,7 @@ Geordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Med
 > | ordinal | Median, Modus |
 > | metrisch | Mittel, Median, Modus; bei Ausreißern eher der Median |""")
 
-T('Mittel aus einer Häufigkeitstabelle', """Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**
+T('Das gewichtete Mittel', """Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**
 
 [[Klick]]
 
@@ -687,46 +692,44 @@ Jeder Wert zählt so oft, wie er vorkommt:
 [[Klick]]
 
 ~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]
-~ x̄ = [[76 | 20]] = 3,8
+~ = 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]
+~ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2
+~ = 0,2 + 0,6 + 2 + 1
+~ = 3,8
 
-Also kommen die Studierenden im Mittel an 3,8 Abenden. Man kann die Division durch 20 auch auf jeden Summanden verteilen: 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]. Die Brüche [[2 | 20]] = 0,1, [[4 | 20]] = 0,2, … sind genau die relativen Häufigkeiten:
+[[Klick]]
 
-~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2
-~ x̄ = 3,8
+Die Studierenden kommen also im Mittel an 3,8 Abenden. Mit den Summen aus der Tabelle erhält man dasselbe: 76 : 20 = 3,8.
 
-Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).
+Die Zahlen 0,1; 0,2; 0,5 und 0,2 sind die **relativen Häufigkeiten**. Jeder Wert wird mit seinem Anteil gewichtet. Darum heißt x̄ **gewichtetes arithmetisches Mittel** (auch gewogenes Mittel).
 
-> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …
+> **Gewichtetes Mittel** der Werte a₁, a₂, … mit den absoluten Häufigkeiten H₁, H₂, …
 > ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
-> ~ x̄ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
-> ~ x̄ = a₁ · h₁ + a₂ · h₂ + …
+> ~ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
+> ~ = a₁ · h₁ + a₂ · h₂ + …
 > Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.
 
-**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.""")
-
-T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**
+**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.
 
 [[Klick]]
 
-Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:
-
-| Gruppe | Anzahl · Mittel | [[+]] Summe in € |
-| Büro | 150 · 3000 | 450 000 |
-| Produktion | 340 · 2000 | 680 000 |
-| Führung | 10 · 7000 | 70 000 |
-| alle | 500 | 1 200 000 |
+**Genauso rechnet man mit Gruppen.** In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**
 
 [[Klick]]
 
-~ x̄ = 1 200 000 € : 500 = 2400 €
+Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:
 
-Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so: 0,3 · 3000 = 900, 0,68 · 2000 = 1360 und 0,02 · 7000 = 140, also
+~ x̄ = [[3000 · 150 + 2000 · 340 + 7000 · 10 | 500]]
+~ = 3000 · [[150 | 500]] + 2000 · [[340 | 500]] + 7000 · [[10 | 500]]
+~ = 3000 · 0,3 + 2000 · 0,68 + 7000 · 0,02
+~ = 900 + 1360 + 140
+~ = 2400
 
-~ x̄ = 900 + 1360 + 140 = 2400
+[[Klick]]
 
-> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …
-> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
-> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel.""")
+Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.
+
+Die Werte sind hier die Mittel der Gruppen, die Häufigkeiten sind die Gruppengrößen. Nur bei gleich großen Gruppen darf man die Gruppenmittel einfach mitteln.""")
 
 A('Übung 2: Ausreißer und gewichtetes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
 
@@ -736,23 +739,18 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Modus | häufigste Ausprägung, z. B. Bus |
 | Ausreißer | verändern das Mittel stark, den Median kaum |
 | Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |
-| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |
-| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |
+| gewichtetes Mittel | jeder Wert zählt so oft, wie er vorkommt; jede Gruppe zählt nach ihrer Größe |
 
-Mittel aus einer Häufigkeitstabelle:
+Gewichtetes Mittel:
 
 ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
-~ x̄ = a₁ · h₁ + a₂ · h₂ + …
-
-Gewichtetes Mittel aus Gruppen:
-
-~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
+~ = a₁ · h₁ + a₂ · h₂ + …
 
 **Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
 
-A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
+A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
 
-PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
               'titel': 'Mittelwert, Median und Modus',
               'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
                         'gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -783,9 +781,7 @@ Max' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel
 | Streuungsmaß | misst |
 | Spannweite | Abstand vom kleinsten zum größten Wert |
 | Quartilsabstand | Breite der mittleren Hälfte der Werte |
-| Standardabweichung | typische Abweichung vom Mittel |
-
-In diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen.""")
+| Standardabweichung | typische Abweichung vom Mittel |""")
 
 T('Die Spannweite', """Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, Sara mit dem Auto 32, 8, 24, 16 und 20 min. **Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**
 
@@ -835,9 +831,9 @@ T('Der Boxplot', """Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min,
 
 [[Klick]]
 
-Sie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.
-
 [[Animation boxplot]]
+
+Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.
 
 > **Boxplot lesen**
 > | Teil | Bedeutung |
@@ -886,60 +882,58 @@ T('Varianz und Standardabweichung', """Max braucht mit dem Bus 23, 17, 21, 19 un
 
 [[Klick]]
 
-Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:
+Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel dieser **Abweichungsquadrate** heißt **empirische Varianz** s²:
 
-~ s² = 20 : 5 = 4
+~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]
+~ = [[20 | 5]] = 4
 
 Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.
 
 > **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄
 > ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
-> ~ s = √s²
+> ~ s = √(s²)
 
-So heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.
+In der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².
 
-**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.
-
-**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint.""")
+**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will.""")
 
 T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**
 
 [[Klick]]
 
+[[Bild verschieben]]
+
 Das Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.
 
 Bei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.
-
-[[Bild verschieben]]
 
 > **Alle Werte verändern** (k > 0)
 > | Änderung | x̄ | s | s² |
 > | alle Werte + c | + c | gleich | gleich |
 > | alle Werte · k | · k | · k | · k² |""")
 
-A('Übung 2: Streuung berechnen und vergleichen', ['m5-sb-varianz', 'm5-sb-transform', 'm5-sb-vergleich'])
+A('Übung 2: Streuung berechnen und vergleichen', ['m5-sb-varianz', 'm5-sb-buchst', 'm5-sb-vergleich'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |
 | Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |
 | Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |
 | Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |
-| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |
-| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |
-| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |
+| empirische Varianz s² | Mittel der Abweichungs­quadrate, z. B. Max: 20 : 5 = 4 |
+| empirische Standard­abweichung s | √(s²), in der Einheit der Daten, z. B. Max: 2 min |
 | alle Werte + c | s bleibt gleich |
 | alle Werte · k | s wird k-mal so groß |
 
 Die Formeln aus der Formelsammlung:
 
 ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
-~ s = √s²
+~ s = √(s²)
 
 **Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen.""")
 
-A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-luecke', 'm5-sb-st-kassen'])
+A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-fehlt', 'm5-sb-st-kassen'])
 
-PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
+PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
               'titel': 'Streuung und Boxplot',
               'beschr': 'Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, '
                         'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -956,13 +950,17 @@ T('Worum geht es?', """Die Spinne Lotti wohnt in der hinteren linken Ecke ihres 
 
 [[Bild zimmer]]
 
-In der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).
+In der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben:
 
-In diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren.""")
+~ F = (4 | 4 | 2)
 
-T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**
+Alles, was du über Vektoren in der Ebene weißt, gilt auch im Raum, nur mit einer Koordinate mehr.""")
+
+T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate von F = (4 | 4 | 2) gehört zu welcher Richtung?**
 
 [[Klick]]
+
+[[Animation raum3d]]
 
 | Achse | Richtung | [[+]] Koordinate von F |
 | x-Achse | nach vorne | 4 |
@@ -971,17 +969,14 @@ T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort geh
 
 [[Klick]]
 
-Zur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
+Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
 
 **Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.
 
-[[Animation raum3d]]
-
 > **Punkte im Raum**
 > [[Bild mb3-punkt]]
-> Ein Punkt im Raum hat drei Koordinaten:
 > ~ P = (p₁ | p₂ | p₃)
-> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0).""")
+> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse.""")
 
 T('Vom Punkt zum Vektor', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**
 
@@ -989,42 +984,41 @@ T('Vom Punkt zum Vektor', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zu
 
 [[Bild zimmer-flug]]
 
-Wie in der Ebene (aus dem Lernpfad **Punkte und Vektoren** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:
+Wie in der Ebene gilt Spitze minus Schaft:
 
 ~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]
 
-| Koordinate | Bedeutung |
-| 1. Koordinate −1 | 1 m nach hinten |
-| 2. Koordinate −2 | 2 m nach links |
-| 3. Koordinate 1 | 1 m hinauf |
+Die Fliege fliegt also 1 m nach hinten, 2 m nach links und 1 m hinauf.
 
 Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 
-~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]
-~ = [[vek 3; 2; 3]] = L
+~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]]
 
 > **Vektor zwischen zwei Punkten**
 > [[Bild mb3-vektor]]
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
-> ~ B = A + [[→AB]] (Punkt plus Vektor)
-> Ein Vektor im Raum hat drei Koordinaten.""")
+> ~ B = A + [[→AB]] (Punkt plus Vektor)""")
 
-T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**
+T('Wie lang ist der Faden?', """Bei der Lampe schwirren am Abend die meisten Fliegen. Lotti spannt darum einen Faden von ihrer Ecke O direkt zur Lampe L = (3 | 2 | 3). **Wie lang muss der Faden sein?**
 
 [[Klick]]
 
-Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
-
 [[Animation betrag3d]]
 
-~ |[[→OG]]| = √(4² + 4²) = √32
-~ |[[→OF]]| = √(32 + 2²) = √36 = 6
+Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (3 | 2 | 0) unter der Lampe, dann von G senkrecht hinauf zu L. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
 
-Der Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:
+~ |[[→OG]]| = √(3² + 2²) = √13
+~ |[[→OL]]| = √(13 + 3²) = √22 ≈ 4,69
+
+[[Klick]]
+
+In einem Schritt gerechnet:
+
+~ |[[→OL]]| = √(3² + 2² + 3²) = √22 ≈ 4,69
+
+Der Faden ist rund 4,7 m lang. Genauso erhält man, wie weit die Fliege von F zur Lampe fliegt:
 
 ~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45
-
-Die Fliege fliegt also etwa 2,45 m weit.
 
 > **Länge (Betrag) eines Vektors im Raum**
 > [[Bild mb3-laenge]]
@@ -1039,24 +1033,20 @@ T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m 
 
 ~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]
 
-Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
+Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Weg nur √(4² + 4² + 2²) = 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
 
-Auch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].
-
-**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**
+**Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**
 
 [[Klick]]
 
 Sie ist um die Hälfte von [[→FL]] weitergekommen:
 
 ~ M = F + 0,5 · [[→FL]]
-~ = [[vek 4 − 0,5; 4 − 1; 2 + 0,5]]
-~ = [[vek 3,5; 3; 2,5]]
+~ = [[vek 4; 4; 2]] + 0,5 · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]
 
-Kürzer rechnet man mit dem Mittelwert der Koordinaten:
+Kürzer geht es mit dem Mittelwert der Koordinaten:
 
-~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]]
-~ = [[vek 3,5; 3; 2,5]]
+~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]] = [[vek 3,5; 3; 2,5]]
 
 > **Rechnen mit Vektoren im Raum**
 > Man rechnet Koordinate für Koordinate:
@@ -1065,13 +1055,13 @@ Kürzer rechnet man mit dem Mittelwert der Koordinaten:
 > Mittelpunkt der Strecke AB:
 > ~ M = (A + B) : 2""")
 
-T('Der Spat', """In Lottis Zimmer steht ein Regal, das beim Aufbauen schief geraten ist: Alle sechs Seitenflächen sind Parallelogramme statt Rechtecke. So ein schiefer Quader heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**
+T('Der Spat', """Ein schiefer Quader, bei dem alle sechs Seitenflächen Parallelogramme sind, heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**
 
 [[Klick]]
 
 [[Animation spat]]
 
-Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
+Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
 
 | Weg | [[+]] Vektor |
 | A nach C | [[→AC]] = [[→a]] + [[→b]] |
@@ -1081,42 +1071,39 @@ Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum s
 
 [[Klick]]
 
-Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
+**Mit Koordinaten:** Für A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]] ist
 
 ~ G = A + [[→a]] + [[→b]] + [[→c]]
-~ = [[vek 3 − 3 − 1; 5 + 1 + 1; 3]]
-~ = [[vek −1; 7; 3]]
+~ = [[vek 3 + 0 − 3 − 1; 0 + 5 + 1 + 1; 0 + 0 + 0 + 3]] = [[vek −1; 7; 3]]
 
 > **Spat (Parallelepiped)**
 > [[Bild mb3-spat]]
-> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus.""")
+> Gegenüberliegende Kanten gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus.""")
 
-T('Parallel oder normal?', """Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**
+T('Parallel oder normal?', """Gegeben sind [[→a]] = [[vek 2; −1; 2]], [[→b]] = [[vek −4; 2; −4]] und [[→c]] = [[vek 1; 4; 1]]. **Welcher Vektor ist parallel zu [[→a]], welcher steht normal auf [[→a]]?**
 
 [[Klick]]
 
-Die Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:
-
 ~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]
 
-[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.
+[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].
 
-~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0
+~ [[→a]] · [[→c]] = [[vek 2; −1; 2]] · [[vek 1; 4; 1]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0
 
-Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].
+Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].
 
-Im Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.
+[[Klick]]
+
+**Neu im Raum:** Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Sie sind aber nicht parallel zueinander. Zu einem Vektor gibt es im Raum unendlich viele Richtungen, die normal darauf stehen.
 
 > **Parallel und normal im Raum**
 > [[Bild mb3-parnormal]]
 > [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:
 > ~ [[→b]] = r · [[→a]]
 > [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:
-> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
-> ~ = 0
-> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal.""")
+> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0""")
 
-A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
+A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-wege', 'm5-v3-mitte', 'm5-v3-normal', 'm5-v3-buchst'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |
@@ -1130,11 +1117,11 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Richtung des Vektors vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
 
-A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
+A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-param', 'm5-v3-st-maibaum'])
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1143,11 +1130,11 @@ if _V3_FERTIG:
 # ---------------------------------------------------------------------------
 # 7  Geraden im Raum (AG 3.4 im R³), Auftrag Johannes 26.12.2026, 16:02
 #    Roter Faden: Paketdrohnen über einem Ort am Land. Drohne A: X = (10 | 0 | 0) + t · (2; 6; 3), t in s, Angaben in m.
-#    Kran K = (28 | 54 | 27) liegt auf der Bahn (t = 9), Storchennest N = (20 | 30 | 18) nicht (3 m darüber).
+#    Kran K = (28 | 54 | 27) liegt auf der Bahn (t = 9), Storchennest N = (20 | 30 | 12) nicht (3 m darunter).
 #    B: X = (5 | 45 | 20) + t · (3; −3; 0) windschief zu A (5 m darüber), C: X = (50 | 24 | 0) + t · (−3; 3; 3) trifft A nach 8 s in S = (26 | 48 | 24).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**
+T('Worum geht es?', """In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt P = (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**
 
 [[Klick]]
 
@@ -1155,15 +1142,17 @@ In 5 Sekunden kommt sie 5-mal so weit:
 
 ~ X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]]
 
-Nach 5 Sekunden ist die Drohne 15 m hoch.
+In diesem Lernpfad prüfst du, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können.""")
 
-In diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können.""")
-
-T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. Die Drohne A startet in (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**
+T('Die Parameterdarstellung im Raum', """Wie in der Ebene beschreibt man die Bahn mit einem Punkt und einem Richtungsvektor. Die Drohne A startet in P = (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**
 
 [[Klick]]
 
 [[Animation drohne3d]]
+
+Für jedes t gilt:
+
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 
 | t in s | [[+]] Ort X der Drohne |
 | 0 | (10 | 0 | 0) |
@@ -1173,172 +1162,227 @@ T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in
 
 [[Klick]]
 
-Für jedes t gilt:
-
-~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
-
 Setzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.
 
 > **Parameterdarstellung einer Geraden im Raum**
 > [[Bild mb3-param]]
-> ~ g: X = P + t · [[→r]]
-> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden.""")
+> ~ g: X = P + t · [[→r]] mit t ∈ ℝ
+> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter.""")
 
-T('Gerade durch zwei Punkte', """Die Drohne A soll ein Paket auf einem Balkon in Q = (16 | 18 | 9) abgeben. **Wie lautet eine Gleichung der Geraden durch die Startrampe P = (10 | 0 | 0) und den Balkon Q?**
+T('Gerade durch zwei Punkte', """Eine Drohne soll von der Startrampe P = (10 | 0 | 0) geradlinig zu einem Balkon in Q = (16 | 18 | 9) fliegen. **Wie lautet eine Gleichung der Geraden durch P und Q?**
 
 [[Klick]]
 
-Als Richtungsvektor nimmt man [[→PQ]] = Q − P:
+Als Richtungsvektor nimmt man [[→PQ]]. Hier geht es nur um die Gerade, darum darf man ihn kürzen (bei Bewegungsaufgaben nicht):
 
-~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]
+~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 
-~ h: X = [[vek 10; 0; 0]] + s · [[vek 6; 18; 9]]
+Das ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfaches des Richtungsvektors passt, zum Beispiel:
 
-Für s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.
+~ g: X = [[vek 16; 18; 9]] + t · [[vek −4; −12; −6]]
 
-Ist h eine andere Gerade als g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:
-
-~ g: X = [[vek 16; 18; 9]] + t · [[vek 2; 6; 3]]
-~ g: X = [[vek 10; 0; 0]] + t · [[vek −4; −12; −6]]
-
-Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.
+**Neu im Raum:** Eine Gleichung ohne Parameter wie a · x + b · y = c gibt es für Geraden im Raum nicht.
 
 > **Gerade durch zwei Punkte A und B**
 > [[Bild mb3-zweipunkte]]
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
-T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
+T('Bewegungen im Raum', """Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt sie, und wann ist sie 30 m hoch?**
 
 [[Klick]]
 
-In X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:
+Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge entspricht der Geschwindigkeit:
 
-~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7
+~ √(2² + 6² + 3²) = √49 = 7
 
-Die Drohne fliegt mit 7 m/s, das sind 25,2 km/h.
+Die Drohne fliegt mit 7 m/s.
 
-Die Höhe steht in der 3. Koordinate: z = 0 + 3 · t.
+[[Klick]]
+
+Die Höhe steht in der 3. Koordinate: 0 + 3t.
 
 ~ 3t = 30 | : 3
 ~ t = 10
 
-Nach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.
-
-| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |
-| positiv | steigt |
-| 0 | fliegt waagrecht |
-| negativ | sinkt |
+Nach 10 Sekunden ist die Drohne 30 m hoch. Ist die 3. Koordinate des Geschwindigkeitsvektors positiv, steigt sie, ist sie negativ, sinkt sie, und bei 0 fliegt sie waagrecht.
 
 > **Bewegung auf einer Geraden**
-> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge ist die Geschwindigkeit:
+> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]]:
 > ~ X = P + t · [[→v]]
 > ~ Geschwindigkeit = |[[→v]]|
 > Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
 
-A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung'])
+A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung', 'm5-g3-buchst'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 12). Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**
+
+[[Klick]]
 
 [[Bild drohnekran]]
 
-[[Klick]]
+Man setzt den Punkt für X ein. Das ergibt drei Gleichungen, eine für jede Koordinate.
 
-Man setzt den Punkt für X ein. Die Vektorgleichung [[vek 28; 54; 27]] = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:
+**Kran K:**
 
-| | Kran K | [[+]] t |
-| I | 28 = 10 + 2t | 9 |
-| II | 54 = 6t | 9 |
-| III | 27 = 3t | 9 |
+~ I: 28 = 10 + 2t, also t = 9
+~ II: 54 = 6t, also t = 9
+~ III: 27 = 3t, also t = 9
 
-[[Klick]]
-
-Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!
-
-| | Nest N | [[+]] t |
-| I | 20 = 10 + 2t | 5 |
-| II | 30 = 6t | 5 |
-| III | 18 = 3t | 6 |
+Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze!
 
 [[Klick]]
 
-Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.
+**Nest N:**
+
+~ I: 20 = 10 + 2t, also t = 5
+~ II: 30 = 6t, also t = 5
+~ III: 12 = 3t, also t = 4
+
+Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m über dem Nest.
 
 > **Liegt ein Punkt auf einer Geraden?**
-> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
+> Den Punkt für X einsetzen und t aus jeder der drei Gleichungen berechnen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht.""")
 
-T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel. **Gibt es im Raum noch eine weitere Möglichkeit?**
+T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden einander, oder sie sind parallel und verschieden, oder sie sind ident. **Gibt es im Raum noch eine weitere Möglichkeit?**
 
 [[Klick]]
 
 [[Bild lagen3d]]
 
-Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist es bei einer Straße und einer Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.
+Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die darüber führt. Solche Geraden heißen **windschief**.
 
-| Lage | Richtungsvektoren und gemeinsame Punkte |
-| ident | parallel, alle Punkte gemeinsam |
-| parallel | parallel, kein gemeinsamer Punkt |
-| schneidend | nicht parallel, genau ein gemeinsamer Punkt |
-| windschief | nicht parallel, kein gemeinsamer Punkt |
+**Beispiel:** Gegeben sind g: X = [[vek 1; 2; 0]] + t · [[vek 2; 1; 3]] und h: X = [[vek 5; 4; 6]] + s · [[vek −4; −2; −6]]. **Wie liegen g und h zueinander?**
 
-Zwei Beispiele zur Drohne A mit g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]:
+[[Klick]]
 
-Drohne D fliegt auf X = [[vek 14; 12; 6]] + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.
+Die Richtungsvektoren sind parallel:
 
-Drohne E fliegt auf X = [[vek 0; 10; 5]] + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.
+~ [[vek −4; −2; −6]] ∥ [[vek 2; 1; 3]]
 
-> **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**
-> Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.
-> Sind die Richtungsvektoren keine Vielfachen voneinander, schneiden die Geraden einander, oder sie sind windschief.""")
+[[Bild lage-pq]]
 
-T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:
+Liegt der bekannte Punkt Q = (5 | 4 | 6) von h auch auf g, so sind die Geraden **ident**, andernfalls **parallel und verschieden**. Man setzt ihn in g ein:
 
-~ B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
-~ C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
+~ I: 5 = 1 + 2t, also t = 2
+~ II: 4 = 2 + t, also t = 2
+~ III: 6 = 3t, also t = 2
 
-Keiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**
+Dreimal dasselbe t: Q liegt auf g, die Geraden sind **ident**.
+
+> **Lage zweier Geraden im Raum**
+> | Lage | Richtungen | gemeinsam |
+> | ident | parallel | alle Punkte |
+> | parallel und verschieden | parallel | kein Punkt |
+> | schneidend | nicht parallel | ein Punkt |
+> | windschief | nicht parallel | kein Punkt |""")
+
+T('Schneiden oder windschief?', """Drohne A fliegt auf der Geraden g. Gleichzeitig starten zwei weitere Drohnen, B vom Dach einer Lagerhalle (Gerade h), C von einem Feld (Gerade i):
+
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
+~ h: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
+~ i: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
+
+Keine zwei Richtungsvektoren sind parallel. **Schneiden h und i die Gerade g?**
 
 [[Klick]]
 
 [[Animation zweidrohnen]]
 
-Zum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:
+**g und h:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:
 
-~ [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
-~ = [[vek 5; 45; 20]] + s · [[vek 3; −3; 0]]
+~ I: 10 + 2t = 5 + 3s
+~ II: 6t = 45 − 3s
+~ III: 3t = 20
 
-| | A und B |
-| I | 10 + 2t = 5 + 3s |
-| II | 6t = 45 − 3s |
-| III | 3t = 20 |
+Drei Gleichungen, aber nur zwei Unbekannte: Aus I und II berechnet man t und s, III dient zur Kontrolle.
 
-Drei Gleichungen, aber nur zwei Unbekannte. Man löst zwei davon und prüft mit der dritten. I und II addiert ergibt 10 + 8t = 50, also t = 5. Aus II folgt 30 = 45 − 3s, also s = 5.
+~ I: 10 + 2t = 5 + 3s
+~ II: 6t = 45 − 3s
+~ I + II: 10 + 8t = 50 | − 10
+~ 8t = 40 | : 8
+~ t = 5
 
-Probe in III: 3 · 5 = 15, aber rechts steht 20. Die dritte Gleichung stimmt nicht: Es gibt keinen gemeinsamen Punkt. Die Bahnen von A und B sind **windschief**. Von oben sieht es nur so aus, als würden sie sich kreuzen: Dort ist A 15 m hoch und B 20 m.
+t = 5 in II einsetzen:
 
-Jetzt A und C:
+~ 6 · 5 = 45 − 3s | − 45
+~ −15 = −3s | : (−3)
+~ 5 = s
 
-| | A und C |
-| I | 10 + 2t = 50 − 3s |
-| II | 6t = 24 + 3s |
-| III | 3t = 3s |
+Kontrolle, t = 5 und s = 5 in III einsetzen:
 
-Aus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 und s = 8.
+~ III: 3 · 5 = 15 ≠ 20
 
-Probe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
+Die dritte Gleichung stimmt nicht. g und h haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist g aber 15 m hoch und h 20 m.
+
+[[Klick]]
+
+**g und i:**
+
+~ I: 10 + 2t = 50 − 3s
+~ II: 6t = 24 + 3s
+~ III: 3t = 3s
+
+Wieder berechnet man t und s aus I und II:
+
+~ I + II: 10 + 8t = 74, also t = 8
+~ II: 6 · 8 = 24 + 3s, also s = 8
+
+Kontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i schneiden einander:
 
 ~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]
 
-Weil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.
+Hier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.
 
 > **Schnittpunkt zweier Geraden im Raum**
-> Die Geraden mit verschiedenen Parametern gleichsetzen (t und s). Zwei der drei Gleichungen lösen, mit der dritten prüfen.
-> Stimmt die dritte Gleichung, schneiden die Geraden einander: t in die erste Gerade einsetzen ergibt den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.
-> Messen t und s dieselbe Zeit, stoßen zwei Körper nur zusammen, wenn t = s ist.""")
+> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).
+> Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.""")
 
-A('Übung 2: Punkt und Gerade, Lage, Schnittpunkt', ['m5-g3-liegt', 'm5-g3-lage', 'm5-g3-schnitt', 'm5-g3-windschief'])
+T('Parameter bestimmen', """Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind
+
+~ g: X = [[vek 1; 0; 3]] + t · [[vek 1; 2; −1]]
+~ h: X = [[vek 2; 2; c]] + s · [[vek 3; b; −3]]
+
+**Für welches b sind g und h parallel? Und für welches c sind sie dann ident?**
+
+[[Klick]]
+
+**Parallel:** Nach dem Parallelitätskriterium ist ein Richtungsvektor ein Vielfaches des anderen:
+
+~ [[vek 3; b; −3]] = r · [[vek 1; 2; −1]]
+
+~ I: 3 = r · 1, also r = 3
+~ II: b = r · 2 = 3 · 2 = 6
+~ III: −3 = r · (−1) = 3 · (−1) ✓
+
+Mit r = 3 passt auch die dritte Gleichung. Für b = 6 sind g und h parallel.
+
+[[Klick]]
+
+**Ident:** Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.
+
+~ I: 2 = 1 + t, also t = 1
+~ II: 2 = 2t, also t = 1
+~ III: c = 3 − t = 3 − 1 = 2
+
+Für b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel und verschieden.
+
+**Für welches b stehen die Richtungsvektoren normal aufeinander?**
+
+[[Klick]]
+
+Das Skalarprodukt muss 0 sein:
+
+~ [[vek 1; 2; −1]] · [[vek 3; b; −3]] = 0
+~ 1 · 3 + 2 · b + (−1) · (−3) = 0
+~ 2b + 6 = 0 | − 6
+~ 2b = −6 | : 2
+~ b = −3""")
+
+A('Übung 2: Punkt und Gerade, Schnittpunkt, Parameter', ['m5-g3-liegt', 'm5-g3-schnitt', 'm5-g3-windschief', 'm5-g3-ident'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 | Parameter­darstellung | X = P + t · [[→r]] |
@@ -1346,28 +1390,27 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 | Strecke AB | dazu 0 ≤ t ≤ 1 |
 | Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |
 | Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |
-| ident oder parallel? | Punkt einsetzen |
+| ident oder verschieden? | Punkt einsetzen |
 | schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |
 | Zusammenstoß | selber Ort, selbe Zeit (t = s) |
 
 **Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind.""")
 
-A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
+A('Selbsttest', ['m5-g3-st-2aus5', 'm5-g3-st-param', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
-                        'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',
+                        'Lage zweier Geraden (ident, parallel und verschieden, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.',
               'schritte': _s})
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'vektoren3d': (3, 'Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
-             'geraden3d': (2, 'Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
-             'vektoren3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
-             'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
+PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (4, 'Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+             'geraden3d': (3, 'Fassung 3: Vektoren gibst du in mathematischer Schreibweise ein. Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
+             'grundbegriffe': (4, 'Fassung 4: Flaschendeckel statt Reißnagel. Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Wurfversuch). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
@@ -1376,8 +1419,8 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-k1', 'm5-pk-mz-k2', 'm5-pk-mz-k3', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
   ('daten', 'Daten darstellen',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
+   'Hausübung für etwa eine Woche: drei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-st-kreis', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
   ('zentral', 'Mittelwert, Median und Modus',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians und zum gewichteten Mittel und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-k1', 'm5-pk-zm-k2', 'm5-pk-zm-k3', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),

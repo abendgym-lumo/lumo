@@ -2789,8 +2789,8 @@
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
+  "v": 6,
+  "neu": "Fassung 6: Kassabon neben dem Text, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, bei den Theaterkarten zuerst die Rechnung mit Vektoren anschreiben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -2831,15 +2831,14 @@
    {
     "typ": "text",
     "titel": "Was bedeutet welche Rechnung?",
-    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | [[+]] Ergebnis | [[++]] Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\n[[Klick]]\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 35 · 2 + 20 · 1 + 10 · 3 = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> | Rechnung | Ergebnis |\n> | Vektor + Vektor | ein Vektor |\n> | Vektor − Vektor | ein Vektor |\n> | Zahl · Vektor | ein Vektor |\n> | Vektor · Vektor (Skalarprodukt) | eine Zahl |"
+    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | [[+]] Ergebnis | [[++]] Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\n[[Klick]]\n\n> **Vektor oder Zahl?**\n> | Rechnung | Ergebnis |\n> | Vektor + Vektor | ein Vektor |\n> | Vektor − Vektor | ein Vektor |\n> | Zahl · Vektor | ein Vektor |\n> | Vektor · Vektor (Skalarprodukt) | eine Zahl |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Skalarprodukt und Deuten",
     "aufgaben": [
      "m4-vt-skalar",
-     "m4-vt-einnahmen",
-     "m4-vt-zuord"
+     "m4-vt-param"
     ]
    },
    {
@@ -2852,7 +2851,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-vt-st-2aus5",
-     "m4-vt-st-luecke",
      "m4-vt-st-theater"
     ]
    }
@@ -2861,10 +2859,10 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 10,
-  "neu": "Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 11,
+  "neu": "Fassung 11: Bilder neben dem Text, Zeilen- und Spaltenform nur noch in einem Satz, Verschieben gleich bei „Punkte und Vektoren“, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Vektoren",
-  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Vektoren verschieben, Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2874,12 +2872,7 @@
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nPunkte und Vektoren schreibt man mit ihren Koordinaten, entweder nebeneinander in einer Zeile oder untereinander in einer Spalte:\n\n| | Zeilenform | Spaltenform |\n| Punkt A | A = (1 | 2) | A = [[vek 1; 2]] |\n| Vektor [[→AB]] | [[→AB]] = (4 | 2) | [[→AB]] = [[vek 4; 2]] |\n\nIn Angaben stehen Punkte meist in Zeilenform. Zum Rechnen schreibt man Punkte und Vektoren meist in Spaltenform, dann stehen die Koordinaten schön untereinander.\n\n> **Zeilenform und Spaltenform**\n> Punkte und Vektoren kann man in Zeilenform oder in Spaltenform schreiben. Gerechnet wird meist in Spaltenform:\n> ~ A = (1 | 2) = [[vek 1; 2]]"
-   },
-   {
-    "typ": "text",
-    "titel": "Vektoren verschieben",
-    "text": "Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n[[Animation pfeil]]\n\nJa. Ein Vektor beginnt im **Schaft** und endet in der **Spitze**. Wo man ihn einzeichnet, spielt keine Rolle: Man darf einen Vektor beliebig verschieben, es bleibt derselbe Vektor. Es zählt nur, wie weit es nach rechts oder links und wie weit nach oben oder unten geht.\n\n> **Vektoren verschieben**\n> [[Bild mb-verschieben]]\n> Verschiebt man einen Vektor, bleibt er derselbe Vektor. Gleich lange, parallele und gleich gerichtete Vektoren sind also gleich."
+    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nZum Rechnen schreibt man auch Punkte meist untereinander, in Spaltenform: A = (1 | 2) = [[vek 1; 2]].\n\n[[Klick]]\n\n[[Bild mb-verschieben]]\n\nEin Vektor beginnt im **Schaft** und endet in der **Spitze**. Wo man ihn einzeichnet, spielt keine Rolle: Man darf einen Vektor beliebig verschieben, es bleibt derselbe Vektor.\n\nIm Bild ist dreimal derselbe Vektor [[→a]] eingezeichnet: gleich lang, parallel und gleich gerichtet."
    },
    {
     "typ": "text",
@@ -2892,7 +2885,7 @@
     "aufgaben": [
      "m4-pp-ablesen",
      "m4-pp-spitze",
-     "m4-pp-gegen"
+     "m4-pp-param"
     ]
    },
    {
@@ -2928,13 +2921,12 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Zeilen- und Spaltenform | A = (1 | 2) = [[vek 1; 2]], gerechnet wird meist in Spaltenform |\n| Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Vektoren aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Vektoren aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m4-pp-st-zuord",
      "m4-pp-st-luecke",
      "m4-pp-st-olauf"
     ]
@@ -2944,44 +2936,44 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 7,
-  "neu": "Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
+  "v": 8,
+  "neu": "Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
   "titel": "Rechnen mit Vektoren",
-  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation, Zahl t zu einem Punkt (AG 3.3). Etwa 55 Minuten.",
+  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation (AG 3.3). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in jeder Sekunde 3 m quer über den Fluss. Gleichzeitig treibt die Strömung sie in jeder Sekunde 2 m flussabwärts. **In welche Richtung bewegt sich die Fähre wirklich?**\n\n[[Klick]]\n\n[[Bild faehre]]\n\n[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die beiden Vektoren aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:\n\n~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]\n\nGeschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Vektoren: addieren, vervielfachen, subtrahieren, kombinieren und Punkte auf einer Strecke bestimmen."
+    "text": "Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in jeder Sekunde 3 m quer über den Fluss. Gleichzeitig treibt die Strömung sie in jeder Sekunde 2 m flussabwärts. **In welche Richtung bewegt sich die Fähre wirklich?**\n\n[[Klick]]\n\n[[Bild faehre]]\n\n[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. Im Bild ist 1 Kästchen 1 m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die beiden Vektoren aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:\n\n~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]\n\nGeschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Vektoren: addieren, vervielfachen, subtrahieren und kombinieren. Am Ende bestimmst du Punkte auf einer Strecke."
+   },
+   {
+    "typ": "text",
+    "titel": "Vielfache von Vektoren",
+    "text": "Die Fähre kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 10 · 2; 10 · 3]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Vektor 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> [[Bild mb-vielfach]]\n> r · [[→a]] ist immer parallel zu [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um. Für r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |"
+   },
+   {
+    "typ": "text",
+    "titel": "Subtrahieren",
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> [[Bild mb-subtrahieren]]\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]].\n\n[[Bild diff-gegen]]\n\n**So zeichnet man [[→a]] − [[→b]] mit dem Gegenvektor:** Man dreht [[→b]] um und hängt −[[→b]] an die Spitze von [[→a]]. Das Ergebnis führt vom Schaft von [[→a]] zur Spitze von −[[→b]]. Es ist derselbe Vektor wie von der Spitze von [[→b]] zur Spitze von [[→a]] (gestrichelt), nur verschoben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vielfache und Subtrahieren",
+    "aufgaben": [
+     "m4-rp-gitter",
+     "m4-rp-zeichnen",
+     "m4-rp-param"
+    ]
    },
    {
     "typ": "text",
     "titel": "Die Parallelogrammregel",
-    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man beide Vektoren von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind derselbe Vektor, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> [[Bild mb-pgregel]]\n> Beginnen [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nAuch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck."
+    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man beide Vektoren von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind derselbe Vektor, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> [[Bild mb-pgregel]]\n> Beginnen [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\n[[Klick]]\n\n**Und was ist die zweite Diagonale?**\n\n[[Klick]]\n\n[[Bild diff-diag]]\n\nIm Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen:\n\n~ [[→AC]] = [[→a]] + [[→b]]\n~ [[→DB]] = [[→a]] − [[→b]]"
    },
    {
     "typ": "text",
     "titel": "Drei Kräfte",
     "text": "Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein Kästchen 100 N, also [[→F₁]] = [[vek 100; 300]], [[→F₂]] = [[vek 400; 100]] und [[→F₃]] = [[vek 100; −300]] (in N). **Wie bestimmt man die Gesamtkraft zeichnerisch und rechnerisch?**\n\n[[Klick]]\n\n[[Bild kraefte3]]\n\n**Zeichnerisch:** Man hängt alle drei Vektoren aneinander. Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Vektors.\n\n**Rechnerisch:** Man addiert Koordinate für Koordinate:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]\n~ = [[vek 100 + 400 + 100; 300 + 100 − 300]] = [[vek 600; 100]]\n\nBeides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben.\n\n> **Mehrere Vektoren addieren**\n> [[Bild mb-mehrere]]\n> Zeichnerisch: alle Vektoren aneinanderhängen, die Summe führt vom Schaft des ersten zur Spitze des letzten. Rechnerisch: Koordinate für Koordinate addieren."
-   },
-   {
-    "typ": "text",
-    "titel": "Vielfache von Vektoren",
-    "text": "Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 10 · 2; 10 · 3]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Vektor 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> [[Bild mb-vielfach]]\n> r · [[→a]] ist immer parallel zu [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |\n\nFür r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]"
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 1: Parallelogrammregel, mehrere Kräfte und Vielfache",
-    "aufgaben": [
-     "m4-rp-kraefte",
-     "m4-rp-vielfach",
-     "m4-rp-gitter"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Subtrahieren",
-    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> [[Bild mb-subtrahieren]]\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.\n\n[[Bild differenz2]]\n\nLinks: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen."
    },
    {
     "typ": "text",
@@ -2995,12 +2987,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Subtrahieren, Kombinieren, Parkettmuster",
+    "titel": "Übung 2: Wege im Muster, Kräfte, Kombinieren",
     "aufgaben": [
-     "m4-rp-zeichnen",
+     "m4-rp-wege",
+     "m4-rp-kraefte",
      "m4-rp-kombi",
-     "m4-rp-sechseck",
-     "m4-rp-parkett"
+     "m4-rp-sechseck"
     ]
    },
    {
@@ -3011,33 +3003,26 @@
    {
     "typ": "text",
     "titel": "Teilungspunkte",
-    "text": "Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = [[vek 20; 0]] + [[vek 20; 30]] = [[vek 40; 30]]\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> [[Bild mb-teilung]]\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n[[Animation teilung]]\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
-   },
-   {
-    "typ": "text",
-    "titel": "Punkt gegeben, Zahl gesucht",
-    "text": "Ein Fahrgast fotografiert die Fähre im Punkt X = (80 | 90), Angaben in m. Die Fähre fährt wieder von A = (20 | 0) nach B = (100 | 120). **Für welche Zahl t gilt X = A + t · [[→AB]]? Und für welche Zahl r gilt X = B + r · [[→AB]]?**\n\n[[Klick]]\n\nVon A aus: Der Vektor [[→AX]] muss ein Vielfaches von [[→AB]] = [[vek 80; 120]] sein.\n\n~ [[→AX]] = X − A = [[vek 80 − 20; 90 − 0]] = [[vek 60; 90]]\n~ [[vek 60; 90]] = t · [[vek 80; 120]]\n\nJede Koordinate ergibt dieselbe Zahl: 60 : 80 = 0,75 und 90 : 120 = 0,75. Also t = 0,75: Die Fähre hat drei Viertel des Weges geschafft, nach 30 Sekunden.\n\nVon B aus muss man gegen die Fahrtrichtung zurückgehen. Darum ist die Zahl negativ:\n\n~ [[→BX]] = X − B = [[vek 80 − 100; 90 − 120]] = [[vek −20; −30]]\n~ [[vek −20; −30]] = r · [[vek 80; 120]]\n\n−20 : 80 = −0,25 und −30 : 120 = −0,25, also r = −0,25. X liegt ein Viertel von [[→AB]] vor B.\n\n> **Zahl zu einem gegebenen Punkt**\n> ~ X = A + t · [[→AB]] heißt [[→AX]] = t · [[→AB]]\n> Man dividiert jede Koordinate von [[→AX]] durch die passende Koordinate von [[→AB]]. Kommt beide Male dieselbe Zahl heraus, ist das t. Ein negatives t heißt: in die Gegenrichtung von [[→AB]].\n\nKommen zwei verschiedene Zahlen heraus, liegt der Punkt nicht auf der Geraden durch A und B."
+    "text": "Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\n[[Animation teilung]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = [[vek 20; 0]] + [[vek 20; 30]] = [[vek 40; 30]]\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> [[Bild mb-teilung]]\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Mittelpunkt, Teilungspunkte, Zahl gesucht",
+    "titel": "Übung 3: Mittelpunkt und Teilungspunkte",
     "aufgaben": [
      "m4-rp-mitte",
-     "m4-rp-teilung",
-     "m4-rp-umkehr"
+     "m4-rp-teilung"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild rp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Parallelogramm­regel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Mehrere Vektoren | aneinander­hängen; rechnerisch Koordinate für Koordinate |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Kombinieren | z. B. [[→a]] − 2 · [[→b]] + [[→c]]: zweimal −[[→b]] anhängen, rechnerisch zuerst die Vielfachen |\n| Parkettmuster | Weg entlang der Seiten, gegen die Richtung mit Minus, z. B. [[→AH]] = 2 · [[→u]] + 2 · [[→v]] |\n| Mittelpunkt | M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B) |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| Zahl gesucht | [[→AX]] = t · [[→AB]]: Koordinaten dividieren, beide Male dieselbe Zahl |\n| im Kontext | Geschwindig­keiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem t die Richtung nicht umdrehen."
+    "text": "[[Bild rp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Parallelogramm­regel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Mehrere Vektoren | aneinander­hängen; rechnerisch Koordinate für Koordinate |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Kombinieren | z. B. [[→a]] − 2 · [[→b]] + [[→c]]: zweimal −[[→b]] anhängen, rechnerisch zuerst die Vielfachen |\n| Parkettmuster | Weg entlang der Seiten, gegen die Richtung mit Minus, z. B. [[→AH]] = 2 · [[→u]] + 2 · [[→v]] |\n| Mittelpunkt | M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B) |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindig­keiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-rp-st-2aus5",
-     "m4-rp-st-luecke",
      "m4-rp-st-faehre"
     ]
    }
@@ -3046,8 +3031,8 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 9,
-  "neu": "Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 10,
+  "neu": "Fassung 10: Bilder neben dem Text, Farben wie in den Merkboxen, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -3064,7 +3049,7 @@
    {
     "typ": "text",
     "titel": "Parallele Vektoren",
-    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Vektoren entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Vektoren]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> [[Bild mb-parallel]]\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | [[+]] Vergleich mit [[→w]] | [[+]] parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
+    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Vektoren entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Vektoren]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg. Dafür gibt es das Zeichen ∥:\n\n~ [[vek 12; 9]] ∥ [[vek 4; 3]]\n\nSo schreibt man es auch an, wenn man einen Vektor kürzt: Hier wurden beide Koordinaten durch 3 dividiert. Der Vektor wird kürzer, seine Richtung bleibt gleich.\n\n> **Parallelitätskriterium**\n> [[Bild mb-parallel]]\n> ~ [[→a]] ∥ [[→b]] genau dann, wenn [[→b]] = r · [[→a]]\n> r ist eine Zahl ungleich 0. Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ∥ bedeutet „ist parallel zu“.\n\n| Vektor | [[+]] Vergleich mit [[→w]] | [[+]] parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
    },
    {
     "typ": "aufgaben",
@@ -3093,7 +3078,7 @@
    {
     "typ": "text",
     "titel": "Das Spielfeld abstecken",
-    "text": "Die Pflöcke A = (8 | 2) und B = (20 | 11) stehen, [[→AB]] = [[vek 12; 9]] ist 15 m lang. Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | [[+]] Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = [[vek 8 − 6; 2 + 8]] = [[vek 2; 10]] |\n| Pflock C | C = B + [[→AD]] = [[vek 20 − 6; 11 + 8]] = [[vek 14; 19]] |\n\n[[Klick]]\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = [[vek 2 + 12; 10 + 9]] = [[vek 14; 19]]."
+    "text": "Die Pflöcke A = (8 | 2) und B = (20 | 11) stehen, [[→AB]] = [[vek 12; 9]] ist 15 m lang. Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | [[+]] Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] ∥ [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = [[vek 8 − 6; 2 + 8]] = [[vek 2; 10]] |\n| Pflock C | C = B + [[→AD]] = [[vek 20 − 6; 11 + 8]] = [[vek 14; 19]] |\n\n[[Klick]]\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = [[vek 2 + 12; 10 + 9]] = [[vek 14; 19]]."
    },
    {
     "typ": "aufgaben",
@@ -3107,14 +3092,14 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ln-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern, z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] und [[vek 4; 3]] ⊥ [[vek 3; −4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+    "text": "[[Bild ln-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]], kurz [[vek 12; 9]] ∥ [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern, z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] und [[vek 4; 3]] ⊥ [[vek 3; −4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-ln-st-zuord",
-     "m4-ln-st-luecke",
+     "m4-ln-buchst",
      "m4-ln-st-robot"
     ]
    }
@@ -3123,8 +3108,8 @@
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 7,
-  "neu": "Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 8,
+  "neu": "Fassung 8: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -3136,12 +3121,12 @@
    {
     "typ": "text",
     "titel": "Die Parameterdarstellung",
-    "text": "Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt\n\n~ X = P + t · [[→r]]\n\n**Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**\n\n[[Klick]]\n\n| t | [[+]] Uhrzeit | [[++]] Punkt X |\n| −1 | 9 Uhr | (−1 | −3) |\n| 0 | 10 Uhr | (2 | 1) = P |\n| 1,5 | 11:30 Uhr | (6,5 | 7) |\n| 2 | 12 Uhr | (8 | 9) |\n\n[[Klick]]\n\nZu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch negative Zahlen und Kommazahlen, so erhält man alle Punkte der Geraden g durch P in Richtung [[→r]].\n\n> **Parameterdarstellung einer Geraden**\n> [[Bild mb-param]]\n> ~ g: X = P + t · [[→r]] mit t ∈ ℝ\n> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen.\n\n[[Animation gerade]]"
+    "text": "Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt X = P + t · [[→r]]. **Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**\n\n[[Klick]]\n\n| t | [[+]] Uhrzeit | [[++]] Punkt X |\n| −1 | 9 Uhr | (−1 | −3) |\n| 0 | 10 Uhr | (2 | 1) = P |\n| 1,5 | 11:30 Uhr | (6,5 | 7) |\n| 2 | 12 Uhr | (8 | 9) |\n\n[[Klick]]\n\n[[Animation gerade]]\n\nZu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch negative Zahlen und Kommazahlen, so erhält man alle Punkte der Geraden g durch P in Richtung [[→r]].\n\n> **Parameterdarstellung einer Geraden**\n> [[Bild mb-param]]\n> ~ g: X = P + t · [[→r]] mit t ∈ ℝ\n> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen."
    },
    {
     "typ": "text",
     "titel": "Viele Darstellungen derselben Geraden",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | [[+]] verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\n[[Klick]]\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Vektoren]]."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | [[+]] verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\n[[Klick]]\n\nAlle drei beschreiben dieselbe Gerade. Nur passt t dann nicht mehr zur Uhrzeit.\n\nKennt man nur die Punkte P und Q, nimmt man [[→PQ]] als Richtungsvektor. Man darf ihn kürzen: [[→PQ]] = [[vek 6; 8]] ∥ [[vek 3; 4]].\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Vektoren]]."
    },
    {
     "typ": "aufgaben",
@@ -3161,15 +3146,14 @@
    {
     "typ": "text",
     "titel": "Bewegungsaufgaben",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde kommt das Boot um den Vektor [[→r]] weiter. Die Länge dieses Vektors entspricht der Geschwindigkeit:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot legt in jeder Stunde 5 km zurück, es fährt also 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge entspricht der Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Punkte und Bewegungen",
     "aufgaben": [
      "m4-gp-liegt",
-     "m4-gp-fehlt",
-     "m4-gp-tempo"
+     "m4-gp-fehlt"
     ]
    },
    {
@@ -3181,8 +3165,8 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
+     "m4-gp-buchst",
      "m4-gp-st-2aus5",
-     "m4-gp-st-luecke",
      "m4-gp-st-drohne"
     ]
    }
@@ -3191,10 +3175,10 @@
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
+  "v": 6,
+  "neu": "Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
-  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3204,36 +3188,35 @@
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium**: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]? Du kennst es aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n> **Lage zweier Geraden**\n> | Lage | gemein­same Punkte | Richtungs­vektoren |\n> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |\n> | parallel und ver­schie­den | keiner | parallel, Q ∉ g |\n> | ident | unend­lich viele | parallel, Q ∈ g |\n> Auch idente Geraden sind zueinander parallel. Haben zwei parallele Geraden keinen gemeinsamen Punkt, sagt man darum „parallel und verschieden“.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]?\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
-    "titel": "Parallel oder ident?",
-    "text": "Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "titel": "Parallel: verschieden oder ident?",
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], ein Kajak auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese beiden Kurse zum Kurs des Segelboots?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel. Sind sie verschieden oder sogar ident? Dazu prüft man: Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel und verschieden. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Lage erkennen",
     "aufgaben": [
      "m4-lg-pruef",
-     "m4-lg-parallel",
-     "m4-lg-2aus5"
+     "m4-lg-parallel"
     ]
    },
    {
     "typ": "text",
     "titel": "Den Schnittpunkt berechnen",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], das Motorboot auf h: X = [[vek 6; 13]] + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ [[vek 2; 1]] + t · [[vek 3; 4]] = [[vek 6; 13]] + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Man schreibt beide so untereinander, wie sie dastehen:\n\n~ I: 2 + 3t = 6 + 2s | · 2\n~ II: 1 + 4t = 13 − 4s\n\nNach · 2 steht in I +4s und in II −4s. Addiert man die beiden Gleichungen, fällt s weg:\n\n~ I: 4 + 6t = 12 + 4s\n~ II: 1 + 4t = 13 − 4s\n~ I + II: 5 + 10t = 25 | − 5\n~ 10t = 20 | : 10\n~ t = 2\n\nt = 2 in g einsetzen:\n\n~ S = [[vek 2; 1]] + 2 · [[vek 3; 4]] = [[vek 8; 9]]\n\nProbe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Eingesetzt in h: [[vek 6; 13]] + 1 · [[vek 2; −4]] = [[vek 8; 9]] ✓\n\n> **Schnittpunkt zweier Geraden**\n> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], das Motorboot auf h: X = [[vek 6; 13]] + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ [[vek 2; 1]] + t · [[vek 3; 4]] = [[vek 6; 13]] + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Man schreibt beide so untereinander, wie sie dastehen:\n\n~ I: 2 + 3t = 6 + 2s | · 2\n~ II: 1 + 4t = 13 − 4s\n\nNach · 2 steht in I +4s und in II −4s. Addiert man die beiden Gleichungen, fällt s weg:\n\n~ I: 4 + [[leer 1]]6t = 12 + 4s\n~ II: 1 + [[leer 1]]4t = 13 − 4s\n~ I + II: 5 + 10t = 25 | − 5\n~ 10t = 20 | : 10\n~ t = 2\n\nt = 2 in g einsetzen:\n\n~ S = [[vek 2; 1]] + 2 · [[vek 3; 4]] = [[vek 8; 9]]\n\nProbe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Eingesetzt in h: [[vek 6; 13]] + 1 · [[vek 2; −4]] = [[vek 8; 9]] ✓\n\n> **Schnittpunkt zweier Geraden**\n> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.\n\n**Mit Technologie:** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s}) im CAS von GeoGebra oder solve(2+3t=6+2s and 1+4t=13-4s,{t,s}) am TI-Nspire liefert t = 2 und s = 1. Gibt es keinen Schnittpunkt, zeigt GeoGebra { } und der TI-Nspire „false“."
    },
    {
     "typ": "text",
     "titel": "Kreuzen oder zusammenstoßen?",
-    "text": "Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**\n\n[[Klick]]\n\nt und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.\n\n> **Treffen sich zwei bewegte Objekte?**\n> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.\n\n[[Animation zweiboote]]"
+    "text": "Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**\n\n[[Klick]]\n\n[[Animation zweiboote]]\n\nt und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.\n\n> **Treffen sich zwei bewegte Objekte?**\n> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist."
    },
    {
     "typ": "text",
     "titel": "Schneiden im rechten Winkel",
-    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan prüft mit dem **Orthogonalitätskriterium**: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)\n~ = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist\n\n~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)\n~ = 6 − 16 = −10\n\nDas Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.\n\nDas Orthogonalitätskriterium kennst du aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]"
+    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan prüft mit dem **Orthogonalitätskriterium** aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)\n~ = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist\n\n~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)\n~ = 6 − 16 = −10\n\nDas Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel."
    },
    {
     "typ": "aufgaben",
@@ -3247,14 +3230,13 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel und ver­schie­den | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m4-lg-st-zuord",
-     "m4-lg-st-luecke",
+     "m4-lg-buchst",
      "m4-lg-st-schiffe"
     ]
    }
@@ -3263,15 +3245,15 @@
  {
   "id": "v-m4-nvform",
   "m": 4,
-  "v": 7,
-  "neu": "Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.",
+  "v": 8,
+  "neu": "Fassung 8: Zuerst das Zahlenbeispiel, dann die allgemeine Geradengleichung, Normalvektor überall grün, neue Aufgabe „Von Zahlen zu Buchstaben“. Die Form y = k · x + d kommt erst im nächsten Lernpfad. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht am Ufer im Punkt P = (4 | 3). Alle Badestege stehen im rechten Winkel zum Ufer, in Richtung [[→n]] = [[vek 1; 2]]. **Legen der Kiosk und die Richtung der Stege das Ufer schon fest?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nJa. Durch P gibt es nur eine Gerade, die normal auf [[→n]] steht. Ein Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden.\n\nBisher hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, zuerst ganz allgemein und ohne Badesee."
+    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht am Ufer im Punkt P = (4 | 3). Alle Badestege stehen im rechten Winkel zum Ufer, in Richtung [[→n]] = [[vek 1; 2]]. **Legen der Kiosk und die Richtung der Stege das Ufer schon fest?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nJa. Durch P gibt es nur eine Gerade, die normal auf [[→n]] steht. Ein Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden.\n\nBisher hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor."
    },
    {
     "typ": "text",
@@ -3285,13 +3267,13 @@
    },
    {
     "typ": "text",
-    "titel": "Die Geradengleichung",
-    "text": "Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**\n\n[[Klick]]\n\n~ a · x + b · y = a · p₁ + b · p₂\n\nRechts steht eine Zahl. Man nennt sie c:\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+    "titel": "Vom Punkt und Normalvektor zur Gleichung",
+    "text": "**Wie lautet eine Gleichung der Geraden g durch P = (4 | 3) mit dem Normalvektor [[→n]] = [[vek 1; 2]]?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 1 · 4 + 2 · 3\n~ x + 2y = 10\n\nEin Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | [[+]] einsetzen | [[++]] auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n[[Klick]]\n\nZurück zum Badesee: Kiosk und Stegrichtung waren genau P = (4 | 3) und [[→n]] = [[vek 1; 2]]. Das Ufer hat also die Gleichung x + 2y = 10."
    },
    {
     "typ": "text",
-    "titel": "Ein Beispiel",
-    "text": "**Wie lautet eine Gleichung der Geraden g durch P = (4 | 3) mit dem Normalvektor [[→n]] = [[vek 1; 2]]?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 1 · 4 + 2 · 3\n~ x + 2y = 10\n\nEin Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | [[+]] einsetzen | [[++]] auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n[[Klick]]\n\nLöst man die Gleichung nach y auf, erhält man die Form y = k · x + d, die du von den linearen Funktionen kennst:\n\n~ x + 2y = 10 | − x\n~ 2y = 10 − x | : 2\n~ y = 5 − 0,5 · x\n~ y = −0,5 · x + 5\n\nAlso ist k = −0,5 und d = 5: Die Gerade fällt um 0,5, wenn x um 1 zunimmt, und schneidet die y-Achse bei 5. Als Funktion geschrieben: g(x) = −0,5 · x + 5.\n\nZurück zum Badesee: Kiosk und Stegrichtung waren genau P = (4 | 3) und [[→n]] = [[vek 1; 2]]. Das Ufer hat also die Gleichung x + 2y = 10."
+    "titel": "Allgemein: Die Geradengleichung",
+    "text": "Dieselbe Rechnung mit Buchstaben: Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**\n\n[[Klick]]\n\n~ a · x + b · y = a · p₁ + b · p₂\n\nRechts steht eine Zahl. Man nennt sie c:\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor. Bei 3x − 4y = 7 ist [[vek 3; −4]] ein Normalvektor. Kippt man ihn, erhält man einen Richtungsvektor, zum Beispiel [[vek 4; 3]]."
    },
    {
     "typ": "aufgaben",
@@ -3299,6 +3281,7 @@
     "aufgaben": [
      "m4-nv-aufstellen",
      "m4-nv-ablesen",
+     "m4-nv-richtung",
      "m4-nv-fehlt"
     ]
    },
@@ -3310,28 +3293,26 @@
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 0 | normal |\n\n[[Klick]]\n\nDas Skalarprodukt bei s: 2 · 1 + (−1) · 2 = 2 − 2 = 0.\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | [[+]] Vergleich der Normalvektoren | [[++]] Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 2 − 2 = 0 | normal |\n\n[[Klick]]\n\nh und g sind parallel und verschieden, nicht ident: Die Hälfte der Gleichung von h ist x + 2y = 6, nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> [[Bild mb-zweigl]]\n> Parallele Normalvektoren: Die Geraden sind parallel. Ist die ganze Gleichung ein Vielfaches der anderen, sind sie ident, sonst verschieden.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Zeichnen und vergleichen",
     "aufgaben": [
      "m4-nv-achsen",
-     "m4-nv-lage",
-     "m4-nv-param"
+     "m4-nv-lage"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Richtungs­vektor | [[→n]] kippen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m4-nv-st-zuord",
-     "m4-nv-st-luecke",
+     "m4-nv-buchst",
      "m4-nv-st-strasse"
     ]
    }
@@ -3340,39 +3321,38 @@
  {
   "id": "v-m4-formen",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
+  "v": 6,
+  "neu": "Fassung 6: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
   "titel": "Darstellungsformen von Geraden",
   "beschr": "Seilbahn in der Seitenansicht: Parameterform, Gleichung a · x + b · y = c und y = k · x + d ineinander umwandeln, Steigung und Richtungsvektor, Parallele und Normale durch einen Punkt (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten:\n\n| Unterlage | Darstellung |\n| Technik | X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n| Plan | 3x − 4y = −24 |\n| Prospekt | y = 0,75x + 6 |\n\n**Beschreiben alle drei dasselbe Seil?**\n\n[[Klick]]\n\n[[Bild seilbahn]]\n\nJa. Die Bergstation B = (8 | 12) erfüllt alle drei: Mit t = 2 ergibt sich [[vek 0; 6]] + 2 · [[vek 4; 3]] = [[vek 8; 12]], im Plan ist 3 · 8 − 4 · 12 = −24 und im Prospekt 0,75 · 8 + 6 = 12. Auch T = (0 | 6) erfüllt alle drei. Zwei gemeinsame Punkte bedeuten: dieselbe Gerade.\n\nJede Darstellung verrät etwas anderes auf einen Blick:\n\n| Darstellung | sieht man direkt |\n| X = P + t · [[→r]] | einen Punkt und einen Richtungsvektor |\n| a · x + b · y = c | einen Normalvektor |\n| y = k · x + d | die Steigung k und den Punkt (0 | d) |\n\nIn diesem Lernpfad wechselst du zwischen den drei Darstellungen. Dabei hilft eine kleine Skizze: eine Gerade, ein bekannter Punkt, ein Richtungsvektor und ein Normalvektor. Dann sieht man sofort, wann man kippen muss.\n\n[[Bild gerade-skizze]]"
+    "text": "Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten. Dabei ist x die waagrechte Entfernung und y die Seehöhe, ein Kästchen entspricht 100 m:\n\n| Unterlage | Darstellung |\n| Technik | X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n| Plan | 3x − 4y = −24 |\n| Prospekt | y = 0,75x + 6 |\n\n**Beschreiben alle drei dasselbe Seil?**\n\n[[Klick]]\n\n[[Bild seilbahn]]\n\nJa. Die Bergstation B = (8 | 12) erfüllt alle drei: Mit t = 2 ergibt sich [[vek 0; 6]] + 2 · [[vek 4; 3]] = [[vek 8; 12]], im Plan ist 3 · 8 − 4 · 12 = −24 und im Prospekt 0,75 · 8 + 6 = 12. Auch T = (0 | 6) erfüllt alle drei. Zwei gemeinsame Punkte bedeuten: dieselbe Gerade.\n\nJede Darstellung verrät etwas anderes auf einen Blick:\n\n| Darstellung | sieht man direkt |\n| X = P + t · [[→r]] | einen Punkt und einen Richtungsvektor |\n| a · x + b · y = c | einen Normalvektor |\n| y = k · x + d | die Steigung k und den Punkt (0 | d) |\n\n[[Bild gerade-skizze]]\n\nIn diesem Lernpfad wechselst du zwischen den drei Darstellungen. Dabei hilft eine kleine Skizze: eine Gerade, ein bekannter Punkt, ein Richtungsvektor und ein Normalvektor. Dann sieht man sofort, wann man kippen muss."
    },
    {
     "typ": "text",
     "titel": "Von der Parameterform zur Gleichung",
-    "text": "Die Technik gibt das Seil als X = [[vek 0; 6]] + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**\n\n[[Klick]]\n\nFür die Gleichung braucht man einen Normalvektor. Die Skizze zeigt: Er steht normal auf den Richtungsvektor. Man erhält ihn also, indem man den Richtungsvektor kippt (Koordinaten vertauschen, bei einer das Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n[[Bild df-p2g]]\n\n~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]\n\nDann setzt man den Punkt T = (0 | 6) in die Normalvektorform ein, wie im [[Lernpfad: Normalvektorform und Geradengleichung]]:\n\n~ [[vek 3; −4]] · [[vek x; y]] = [[vek 3; −4]] · [[vek 0; 6]]\n~ 3x − 4y = −24\n\nIn welche Richtung man kippt, ist egal: Mit [[vek −3; 4]] erhält man −3x + 4y = 24. Das ist dieselbe Gleichung, nur mit −1 multipliziert.\n\n> **Von der Parameterform zur Gleichung:** den Richtungsvektor kippen, das ergibt einen Normalvektor [[→n]]. Dann ausrechnen:\n> ~ [[→n]] · X = [[→n]] · P"
+    "text": "Die Technik gibt das Seil als X = [[vek 0; 6]] + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**\n\n[[Klick]]\n\n[[Bild df-p2g]]\n\nFür die Gleichung braucht man einen Normalvektor. Die Skizze zeigt: Er steht normal auf den Richtungsvektor. Man erhält ihn also, indem man den Richtungsvektor kippt (Koordinaten vertauschen, bei einer das Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]\n\nDann setzt man den Punkt T = (0 | 6) in die Normalvektorform ein, wie im [[Lernpfad: Normalvektorform und Geradengleichung]]:\n\n~ [[vek 3; −4]] · [[vek x; y]] = [[vek 3; −4]] · [[vek 0; 6]]\n~ 3x − 4y = −24\n\nIn welche Richtung man kippt, ist egal: Mit [[vek −3; 4]] erhält man −3x + 4y = 24. Das ist dieselbe Gleichung, nur mit −1 multipliziert.\n\n> **Von der Parameterform zur Gleichung:** den Richtungsvektor kippen, das ergibt einen Normalvektor [[→n]]. Dann ausrechnen:\n> ~ [[→n]] · X = [[→n]] · P"
    },
    {
     "typ": "text",
     "titel": "Von der Gleichung zu y = k · x + d",
-    "text": "**Wie steil ist das Seil? Forme die Gleichung 3x − 4y = −24 nach y um.**\n\n[[Klick]]\n\n~ 3x − 4y = −24 | − 3x\n~ −4y = −3x − 24 | : (−4)\n~ y = 0,75x + 6\n\nDie Steigung ist k = 0,75: Pro 100 m waagrecht steigt das Seil um 75 m, also um 75 %. Bei x = 0 ist y = d = 6: Die Talstation liegt auf 600 m Seehöhe.\n\n[[Bild seilsteigung]]\n\n> **Von der Gleichung zu y = k · x + d:** nach y umformen. k ist die Steigung, d gibt den Punkt (0 | d) auf der y-Achse an.\n\nFehlt y in der Gleichung, zum Beispiel x = 5, ist die Gerade parallel zur y-Achse. Sie ist kein Graph einer Funktion und hat keine Darstellung y = k · x + d."
+    "text": "**Wie steil ist das Seil? Forme die Gleichung 3x − 4y = −24 nach y um.**\n\n[[Klick]]\n\n[[Bild seilsteigung]]\n\n~ 3x − 4y = −24 | − 3x\n~ −4y = −3x − 24 | : (−4)\n~ y = 0,75x + 6\n\nDie Steigung ist k = 0,75: Pro 100 m waagrecht steigt das Seil um 75 m, also um 75 %. Bei x = 0 ist y = d = 6: Die Talstation liegt auf 600 m Seehöhe.\n\n> **Von der Gleichung zu y = k · x + d:** nach y umformen. k ist die Steigung, d gibt den Punkt (0 | d) auf der y-Achse an.\n\nFehlt y in der Gleichung, zum Beispiel x = 5, ist die Gerade parallel zur y-Achse. Sie ist kein Graph einer Funktion und hat keine Darstellung y = k · x + d."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Gleichung aufstellen und umformen",
     "aufgaben": [
      "m4-df-pgl",
-     "m4-df-kd",
-     "m4-df-zuord"
+     "m4-df-kd"
     ]
    },
    {
     "typ": "text",
     "titel": "Von y = k · x + d zum Richtungsvektor",
-    "text": "Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**\n\n[[Klick]]\n\nGeht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]].\n\n[[Bild kd-richtung]]\n\nBei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:\n\n~ X = [[vek 0; 6]] + t · [[vek 1; 0,75]]\n\nKippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.\n\n> **Aus y = k · x + d abgelesen**\n> [[Bild mb-kd]]\n> | Punkt | Richtungs­vektor | Normal­vektor |\n> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |\n\n[[Animation seilkd]]"
+    "text": "Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**\n\n[[Klick]]\n\n[[Bild kd-richtung]]\n\nGeht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor. Multipliziert man mit 4, fällt die Kommazahl weg: [[vek 1; 0,75]] ∥ [[vek 4; 3]].\n\nBei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:\n\n~ X = [[vek 0; 6]] + t · [[vek 1; 0,75]]\n\nKippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]] ∥ [[vek 3; −4]], wie im Plan.\n\n[[Animation seilkd]]\n\n> **Aus y = k · x + d abgelesen**\n> [[Bild mb-kd]]\n> | Punkt | Richtungs­vektor | Normal­vektor |\n> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |"
    },
    {
     "typ": "text",
@@ -3382,7 +3362,7 @@
    {
     "typ": "text",
     "titel": "Parallele und Normale",
-    "text": "Für den Transport von Baumaterial wird eine Materialseilbahn m parallel zum Seil g gebaut. Sie beginnt beim Lager L = (2 | 7). **Wie lautet m in allen drei Darstellungen?**\n\n[[Klick]]\n\nParallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und dieselbe Steigung. Nur der Punkt ändert sich:\n\n| Darstellung | Seil g | [[+]] Material­seilbahn m |\n| Parameter­form | [[vek 0; 6]] + t · [[vek 4; 3]] | [[vek 2; 7]] + t · [[vek 4; 3]] |\n| Gleichung | 3x − 4y = −24 | 3x − 4y = −22 |\n| k und d | y = 0,75x + 6 | y = 0,75x + 5,5 |\n\n[[Klick]]\n\nFür m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.\n\nBei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.\n\n[[Bild df-parnorm]]\n\n> **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.\n> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h.\n> [[Bild mb-parnormal]]"
+    "text": "Für den Transport von Baumaterial wird eine Materialseilbahn m parallel zum Seil g gebaut. Sie beginnt beim Lager L = (2 | 7). **Wie lautet m in allen drei Darstellungen?**\n\n[[Klick]]\n\nParallele Geraden haben parallele Richtungsvektoren, parallele Normalvektoren und dieselbe Steigung. Am einfachsten übernimmt man die Vektoren von g, nur der Punkt ändert sich:\n\n| Darstellung | Seil g | [[+]] Material­seilbahn m |\n| Parameter­form | [[vek 0; 6]] + t · [[vek 4; 3]] | [[vek 2; 7]] + t · [[vek 4; 3]] |\n| Gleichung | 3x − 4y = −24 | 3x − 4y = −22 |\n| k und d | y = 0,75x + 6 | y = 0,75x + 5,5 |\n\n[[Klick]]\n\nFür m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.\n\n[[Bild df-parnorm]]\n\nBei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Geht h durch T = (0 | 6), gilt für h:\n\n~ [[vek 4; 3]] · [[vek x; y]] = [[vek 4; 3]] · [[vek 0; 6]]\n~ 4x + 3y = 18\n\n> **Parallele und Normale**\n> [[Bild mb-parnormal]]\n> **m ist parallel zu g:** paralleler Richtungsvektor, paralleler Normalvektor, dieselbe Steigung.\n> **h ist normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h."
    },
    {
     "typ": "aufgaben",
@@ -3396,14 +3376,14 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild gerade-skizze]]\n\n| von … zu … | so geht es |\n| Parameter­form → Gleichung | [[→r]] kippen ergibt [[→n]], dann [[→n]] · X = [[→n]] · P |\n| Gleichung → y = k · x + d | nach y umformen |\n| y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |\n| Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |\n| parallel | gleiche Vektoren und Steigung |\n| normal | [[→r]] von g ist [[→n]] von h |\n\n**Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen."
+    "text": "[[Bild gerade-skizze]]\n\n| von … zu … | so geht es |\n| Parameter­form → Gleichung | [[→r]] kippen ergibt [[→n]], dann [[→n]] · X = [[→n]] · P |\n| Gleichung → y = k · x + d | nach y umformen |\n| y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |\n| Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |\n| parallel | parallele Vektoren, gleiche Steigung |\n| normal | [[→r]] von g ist [[→n]] von h |\n\n**Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
+     "m4-df-buchst",
      "m4-df-st-zuord",
-     "m4-df-st-luecke",
      "m4-df-st-lift"
     ]
    }
@@ -3412,65 +3392,61 @@
  {
   "id": "v-m4-lgs",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
+  "v": 6,
+  "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
-  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**\n\n[[Klick]]\n\n[[Bild stadtplan]]\n\nDer Bahnübergang S liegt auf beiden Geraden. Seine Koordinaten erfüllen also beide Gleichungen zugleich. Zusammen bilden die beiden Gleichungen ein **lineares Gleichungssystem** mit den Variablen x und y:\n\n~ I: x − y = 1\n~ II: 2x + y = 11\n\nAus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.\n\nIn diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch."
+    "text": "Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**\n\n[[Klick]]\n\n[[Bild stadtplan]]\n\nDer Bahnübergang S liegt auf beiden Geraden. Seine Koordinaten erfüllen also beide Gleichungen zugleich. Zusammen bilden die beiden Gleichungen ein **lineares Gleichungssystem** mit den Variablen x und y:\n\n~ I: x − y = [[leer 1]]1\n~ II: 2x + y = 11\n\nAus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.\n\nIn diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch."
    },
    {
     "typ": "text",
     "titel": "Das Gleichungssystem lösen",
-    "text": "Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nAddiert man die beiden Gleichungen, fällt y weg:\n\n~ I + II: 3x = 12 | : 3\n~ x = 4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y)."
+    "text": "Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nMan schreibt die beiden Gleichungen genau untereinander und addiert sie. Dabei fällt y weg:\n\n~ I: x − y = [[leer 1]]1\n~ II: 2x + y = 11\n~ I + II: 3x[[leer  + y]] = 12 | : 3\n~ x[[leer  + y]] = [[leer 1]]4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).\n\n**Mit Technologie:** Löse({x - y = 1, 2x + y = 11}, {x, y}) im CAS von GeoGebra oder solve(x-y=1 and 2x+y=11,{x,y}) am TI-Nspire liefert x = 4 und y = 3."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Schnittpunkte berechnen",
     "aufgaben": [
      "m4-lb-schnitt",
-     "m4-lb-pruef",
      "m4-lb-einsetzen"
     ]
    },
    {
     "typ": "text",
     "titel": "Keine oder unendlich viele Lösungen",
-    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen beim Rechnen |\n> | schneidend | genau eine: x = …, y = … |\n> | parallel | keine: falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele: wahre Aussage 0 = 0 |"
+    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = [[leer 1]]5\n~ I − II: 0 = [[leer 1]]6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und verschieden, sie haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht der Radweg r als 4x + 2y = 22. Man multipliziert I mit 2 und subtrahiert:\n\n~ 2 · I: 4x + 2y = 22\n~ II: 4x + 2y = 22\n~ 2 · I − II: 0 = [[leer 2]]0\n\n0 = 0 ist eine wahre Aussage: Das System hat **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau ein Schnittpunkt\n> **genau eine Lösung**\n> x = …, y = …\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> kein gemeinsamer Punkt\n> **keine Lösung**\n> falsche Aussage wie 0 = 6\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> alle Punkte gemeinsam\n> **unendlich viele Lösungen**\n> wahre Aussage 0 = 0"
    },
    {
     "typ": "text",
-    "titel": "Lösungsfälle mit Parameter",
-    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\n[[Klick]]\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).\n\n[[Animation lgsparam]]"
-   },
-   {
-    "typ": "text",
-    "titel": "Parameterform trifft Gleichung",
-    "text": "Eine Radfahrerin fährt auf dem Radweg r: X = [[vek 1; 9]] + t · [[vek 1; −2]], t in Minuten. **Nach wie vielen Minuten erreicht sie den Bahnübergang?**\n\n[[Klick]]\n\nEin Punkt der Parameterform hat die Koordinaten x = 1 + t und y = 9 − 2t. Diese setzt man in die Gleichung der Bahnlinie b: x − y = 1 ein:\n\n~ (1 + t) − (9 − 2t) = 1 | vereinfachen\n~ 3t − 8 = 1 | + 8\n~ 3t = 9 | : 3\n~ t = 3\n\nNach 3 Minuten erreicht sie den Bahnübergang: [[vek 1; 9]] + 3 · [[vek 1; −2]] = [[vek 4; 3]] = S.\n\n> **Parameterform und Gleichung:** x und y aus der Parameterform in die Gleichung einsetzen, nach t lösen und t in die Parameterform einsetzen."
+    "titel": "Parameter bestimmen",
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Wie muss man a und c wählen, damit p und der Radweg r: 2x + y = 11 parallel und verschieden sind, ident sind oder normal aufeinander stehen?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren [[vek a; 3]] von p und [[vek 2; 1]] von r.\n\n**Parallel:** Der eine Normalvektor ist ein Vielfaches des anderen. Wegen 3 = 3 · 1 muss auch a = 3 · 2 = 6 sein. Ob p und r dann ident oder verschieden sind, entscheidet die rechte Seite: 3 · 11 = 33.\n\n[[Klick]]\n\n**Normal:** Das Skalarprodukt der Normalvektoren ist 0:\n\n~ [[vek a; 3]] · [[vek 2; 1]] = 0\n~ 2a + 3 = 0 | − 3\n~ 2a = −3 | : 2\n~ a = −1,5\n\n[[Klick]]\n\n| a und c | [[+]] Lage von p zu r | [[++]] Lösungen |\n| a = 6, c ≠ 33 | parallel und verschieden | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n| a ≠ 6 | schneidend | genau eine |\n| a = −1,5 | schneidend im rechten Winkel | genau eine |\n\n[[Klick]]\n\n[[Animation lgsparam]]\n\n> **Parameter bestimmen**\n> **parallel und verschieden:** Die Normalvektoren sind Vielfache, die rechten Seiten passen nicht dazu.\n> **ident:** Die ganze Gleichung ist ein Vielfaches der anderen, auch die rechte Seite.\n> **normal:** Das Skalarprodukt der Normalvektoren ist 0."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Lösungsfälle und Parameterform",
+    "titel": "Übung 2: Parameter bestimmen",
     "aufgaben": [
      "m4-lb-fall",
      "m4-lb-param",
-     "m4-lb-paramgl"
+     "m4-lb-parallel",
+     "m4-lb-ident",
+     "m4-lb-normal"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| Parameterform und Gleichung | x und y einsetzen, nach t lösen |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; t statt des Schnittpunkts angeben."
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel und verschieden |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| normal | Skalarprodukt der Normalvektoren ist 0 |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; bei identen Geraden nur die linke Seite vervielfachen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
+     "m4-lb-buchst",
      "m4-lb-st-2aus5",
-     "m4-lb-st-luecke",
      "m4-lb-st-laser"
     ]
    }
@@ -3479,66 +3455,76 @@
  {
   "id": "v-m4-ex-grundlagen",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
+  "v": 3,
+  "neu": "Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
   "titel": "Exponentialfunktionen: Grundlegende Eigenschaften",
-  "beschr": "Lenas Sparbuch (10 000 €, 5 % p. a.): Tabelle vorwärts und zurück (· 1,05, · 1,05ʰ, : 1,05), Funktionsgleichung K(t) = 10 000 · 1,05ᵗ, allgemein f(x) = c · aˣ mit Anfangswert c und Faktor a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Graphen für a > 1 und 0 < a < 1 mit Reglern, Asymptote, exponentiell oder linear erkennen, c und a ablesen (FA 5.1–5.4). Etwa 45 Minuten.",
+  "beschr": "Lenas Sparbuch (10 000 €, 5 % p. a.): zuerst Anfangswert und Faktor in Tabelle und Graph, vor und zurück rechnen, dann allgemein f(x) = c · aˣ mit f(x + 1) = f(x) · a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Wirkung von c und a mit Reglern, Asymptote, exponentiell oder linear, Gleichung aus zwei Punkten (FA 5.1–5.4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**\n\n[[Klick]]\n\nNach 1 Jahr: 10 000 € + 5 % von 10 000 € = 10 000 € + 500 € = 10 500 €. Schneller geht es mit einem Faktor:\n\n~ 100 % + 5 % = 105 % = 1,05\n\n| Jahr | [[+]] Rechnung | [[++]] Kapital |\n| 0 | Start | 10 000 € |\n| 1 | 10 000 · 1,05 | 10 500 € |\n| 2 | 10 500 · 1,05 | 11 025 € |\n| 3 | 11 025 · 1,05 | 11 576,25 € |\n\n[[Klick]]\n\nJedes Jahr wird das Kapital mit 1,05 multipliziert. Die Zinsen werden dabei jedes Jahr mehr: 500 €, 525 €, 551,25 €.\n\n[[Animation expkapital]]\n\nIn diesem Lernpfad lernst du solche **Exponentialfunktionen** kennen: wie man in der Tabelle vor und zurück rechnet, was die Zahlen in der Gleichung bedeuten und wie die Graphen aussehen."
+    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**\n\n[[Klick]]\n\n[[Bild ex-tab-start]]\n\nZu den 100 % kommen jedes Jahr 5 % dazu:\n\n~ 100 % + 5 % = 105 % = 1,05\n\nDas Kapital wird also jedes Jahr mit 1,05 multipliziert.\n\n**Und nach t Jahren?**\n\n[[Klick]]\n\n[[Animation expkapital]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nWeil t im Exponenten (in der Hochzahl) steht, heißt K eine **Exponentialfunktion**."
+   },
+   {
+    "typ": "text",
+    "titel": "Lenas Sparbuch: Was bedeuten 10 000 und 1,05?",
+    "text": "Lenas Sparbuch ist K(t) = 10 000 · 1,05ᵗ. **Wie viel ist nach 0 Jahren darauf?**\n\n[[Klick]]\n\nK(0) = 10 000 · 1,05⁰ = 10 000. **Die Zahl 10 000** ist der Anfangswert: So viel hat Lena eingezahlt.\n\n**Was passiert mit dem Kapital in jedem weiteren Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-lena]]\n\n**Die Zahl 1,05** ist der Faktor pro Jahr: Ein Jahr später ist es 1,05-mal so viel, also um 5 % mehr.\n\nVier Jahre später wurde viermal mit 1,05 multipliziert, also mit 1,05⁴.\n\n**Und wie sieht man die beiden Zahlen im Graphen?**\n\n[[Klick]]\n\n[[Bild ex-k-lena]]\n\nDer Graph beginnt im Punkt (0 | 10 000).\n\nDie Pfeile aus der Tabelle findest du auch hier. Rot: 1 nach rechts, die Höhe wird mit 1,05 multipliziert. Grün: 4 nach rechts, die Höhe wird mit 1,05⁴ multipliziert."
    },
    {
     "typ": "text",
     "titel": "Vor und zurück in der Tabelle",
-    "text": "Lenas Sparbuch: 10 000 €, 5 % Zinsen pro Jahr, also jedes Jahr · 1,05. **Wie viel ist nach 10 Jahren auf dem Sparbuch? Und wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**\n\n[[Klick]]\n\n[[Bild ex-tabelle]]\n\nEin Jahr weiter heißt einmal · 1,05. Zehn Jahre weiter heißt zehnmal · 1,05, also · 1,05¹⁰:\n\n~ 10 000 · 1,05¹⁰ ≈ 16 288,95\n\nNach 10 Jahren sind 16 288,95 € auf dem Sparbuch. Man kann auch vom 3. Jahr aus weiterrechnen: Bis zum 10. Jahr sind es 7 Jahre, also 11 576,25 · 1,05⁷ ≈ 16 288,95.\n\nEin Jahr zurück heißt durch 1,05 dividieren:\n\n~ 10 000 : 1,05 ≈ 9 523,81\n\nEin Jahr früher hätten 9 523,81 € gereicht.\n\n> **Vor und zurück rechnen**\n> Wird eine Größe pro Schritt mit dem Faktor a multipliziert, gilt:\n> | Schritt | Rechnung |\n> | 1 Schritt weiter | · a |\n> | h Schritte weiter | · aʰ |\n> | 1 Schritt zurück | : a |\n> | h Schritte zurück | : aʰ |\n> In Worten: In gleich großen Schritten wird immer mit demselben Faktor multipliziert. Zurück wird durch diesen Faktor dividiert.\n\n**Kurz nachgedacht:** Lenas Sparbuch, 10 000 € mit 5 % pro Jahr. **In welchem Jahr sind zum ersten Mal mehr als 20 000 € darauf?**\n\n[[Klick]]\n\nProbieren mit dem Rechner: 10 000 · 1,05¹⁴ ≈ 19 799,32 und 10 000 · 1,05¹⁵ ≈ 20 789,28. Nach 15 Jahren sind es zum ersten Mal mehr als 20 000 €. Wie man so eine Zeit genau ausrechnet, lernst du im Lernpfad zum Logarithmus."
+    "text": "**Wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**\n\n[[Klick]]\n\n[[Bild ex-tabelle]]\n\nEin Jahr weiter heißt mal 1,05. Ein Jahr zurück heißt durch 1,05:\n\n~ 10 000 : 1,05 ≈ 9 523,81\n\nEin Jahr früher hätten 9 523,81 € gereicht.\n\nStatt durch 1,05 zu dividieren, kann man auch mit 1,05⁻¹ multiplizieren. Das ist dasselbe.\n\n**Nach 3 Jahren sind 11 576,25 € auf dem Sparbuch. Wie viel ist es nach 10 Jahren?**\n\n[[Klick]]\n\nVom 3. bis zum 10. Jahr sind es 7 Jahre:\n\n~ 11 576,25 · 1,05⁷ ≈ 16 288,95\n\nNach 10 Jahren sind 16 288,95 € auf dem Sparbuch.\n\nZurück vom 10. zum 3. Jahr dividiert man durch 1,05⁷ oder multipliziert mit 1,05⁻⁷.\n\n**Nach wie vielen Jahren sind zum ersten Mal mehr als 20 000 € auf dem Sparbuch?**\n\n[[Klick]]\n\nDurch Probieren mit dem Rechner:\n\n~ K(14) = 10 000 · 1,05¹⁴ ≈ 19 799,32\n~ K(15) = 10 000 · 1,05¹⁵ ≈ 20 789,28\n\nNach 15 Jahren sind es zum ersten Mal mehr als 20 000 €. Wie man so eine Zeit ausrechnet, lernst du im Lernpfad zum Logarithmus."
    },
    {
     "typ": "text",
-    "titel": "Die Funktionsgleichung",
-    "text": "Lenas Sparbuch: Start 10 000 €, jedes Jahr · 1,05. **Wie lautet eine Formel für das Kapital K(t) nach t Jahren?**\n\n[[Klick]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nProbe: K(3) = 10 000 · 1,05³ = 11 576,25 ✓, wie in der Tabelle. Die Variable t steht im Exponenten, also in der Hochzahl. Darum heißt so eine Funktion **Exponentialfunktion**.\n\n> **Exponentialfunktion**\n> Eine Funktion f mit\n> ~ f(x) = c · aˣ  (c ≠ 0, a > 0)\n> heißt Exponentialfunktion.\n> | Parameter | Bedeutung |\n> | c = f(0) | Funktionswert an der Stelle 0, der Anfangswert |\n> | a | Faktor, mit dem f(x) multipliziert wird, wenn x um 1 größer wird |\n> In Formeln: f(x + 1) = f(x) · a und f(x + h) = f(x) · aʰ.\n\nBei Lenas Sparbuch ist c = 10 000 € das Startkapital und a = 1,05 der Faktor pro Jahr.\n\n| | linear | exponentiell |\n| Gleichung | k · x + d | c · aˣ |\n| Startwert | d = f(0) | c = f(0) |\n| 1 nach rechts | + k | · a |\n| h nach rechts | + h · k | · aʰ |\n\n**Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor. Die Bedeutung ist gleich, nur die Buchstaben sind andere."
+    "titel": "Allgemein: f(x) = c · aˣ",
+    "text": "Lenas Sparbuch war ein Beispiel. **Jede Exponentialfunktion ist so gebaut. Statt 10 000 schreibt man c, statt 1,05 schreibt man a.**\n\n[[Klick]]\n\n> **Exponentialfunktion**\n> [[Bild ex-allg]]\n> ~ f(x) = c · aˣ\n> Dabei ist c ≠ 0 und a > 0.\n> **c** ist der Anfangswert. Der Graph schneidet die senkrechte Achse im Punkt (0 | c).\n> ~ c = f(0)\n> **a** ist der Faktor, mit dem f(x) multipliziert wird, wenn x um 1 größer wird.\n> ~ a = [[f(x + 1) | f(x)]]\n\n**Was passiert mit f(x), wenn x um 1 oder um h größer wird?**\n\n[[Klick]]\n\n[[Bild ex-tab-allg]]\n\n> **Wenn x größer wird**\n> Wird x um 1 größer, wird f(x) mit a multipliziert:\n> ~ f(x + 1) = f(x) · a\n> Wird x um h größer, wird f(x) mit aʰ multipliziert:\n> ~ f(x + h) = f(x) · aʰ\n> Geht man in der Tabelle um h zurück, dividiert man durch aʰ. Das ist dasselbe wie mal a⁻ʰ:\n> ~ f(x − h) = f(x) : aʰ = f(x) · a⁻ʰ"
    },
    {
     "typ": "text",
     "titel": "Prozent und Faktor",
-    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert? Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\nJedes Jahr wird der Wert mit 0,86 multipliziert. Nach 5 Jahren:\n\n~ 0,86⁵ ≈ 0,47\n\n[[Bild ex-aufum]]\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.\n\n| Änderung pro Schritt | [[+]] Faktor a |\n| + 5 % | 1,05 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 14 % | 0,86 |\n| − 50 % (Halbierung) | 0,5 |\n\n[[Klick]]\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n> „Sinkt auf 47 %“ heißt: 47 % sind noch da. „Sinkt um 47 %“ heißt: 47 % sind weg, 53 % bleiben.\n\n**Typischer Fehler:** Eine Abnahme um 14 % hat nicht den Faktor 0,14, sondern 0,86."
+    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\n**Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n[[Bild ex-aufum]]\n\n~ W(5) = c · 0,86⁵ ≈ 0,47 · c\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %. Den Neuwert c muss man dafür nicht kennen.\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n**Welcher Faktor gehört zu diesen Änderungen?**\n\n| Änderung pro Schritt | [[+]] Faktor a |\n| + 3 % | 1,03 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 3 % | 0,97 |\n| − 50 % (Halbierung) | 0,5 |"
    },
    {
     "typ": "text",
-    "titel": "Graphen von Exponentialfunktionen",
-    "text": "In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht der Graph aus, wenn a größer als 1 ist, und wie, wenn a zwischen 0 und 1 liegt? Kann der Graph die x-Achse erreichen?**\n\n[[Klick]]\n\n[[Animation expca]]\n\n[[Bild ex-graphen]]\n\n| Parameter | Graph |\n| a > 1 | steigt immer schneller: exponentielles Wachstum |\n| 0 < a < 1 | fällt immer langsamer: exponentielle Abnahme |\n| a = 1 | waagrecht, f(x) = c bleibt immer gleich |\n| c | Schnittpunkt (0 | c) mit der senkrechten Achse |\n\nFür c > 0 sind alle Funktionswerte positiv: Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen.\n\n> **Graphen von f(x) = c · aˣ mit c > 0**\n> a > 1: Der Graph steigt. 0 < a < 1: Der Graph fällt.\n> Der Graph schneidet die senkrechte Achse im Punkt (0 | c). Die x-Achse schneidet er nie, sie ist Asymptote.\n> Alle Funktionswerte sind positiv."
+    "titel": "Was bewirken c und a?",
+    "text": "In der Animation kannst du c und a mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du a veränderst? Und was macht c?**\n\n[[Animation expca]]\n\n[[Klick]]\n\n> **Wirkung von c und a (für c > 0)**\n> | Parameter | Wirkung auf den Graphen |\n> | a > 1 | Der Graph steigt immer schneller (exponentielles Wachstum). |\n> | 0 < a < 1 | Der Graph fällt immer langsamer (exponentielle Abnahme). |\n> | a = 1 | Der Graph ist waagrecht. |\n> | c | Der Graph schneidet die senkrechte Achse im Punkt (0 | c). |\n\n**Kann der Graph die x-Achse erreichen?**\n\n[[Klick]]\n\nNein. Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Tabelle, Faktor und Graph",
+    "titel": "Übung 1: Tabelle, Faktor und Parameter",
     "aufgaben": [
      "m4-ex1-tabelle",
-     "m4-ex1-faktor",
-     "m4-ex1-abnahme",
      "m4-ex1-aufum",
-     "m4-ex1-sparbuch"
+     "m4-ex1-abnahme",
+     "m4-ex1-ohne",
+     "m4-ex1-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Exponentiell oder nicht?",
-    "text": "Zwei Messreihen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche gehört zu einer Exponentialfunktion? Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nBei f wird von Schritt zu Schritt mit demselben Faktor multipliziert: 3 : 2 = 4,5 : 3 = 6,75 : 4,5 = 1,5. f ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt immer 1 dazu, die Quotienten 1,5; 1,33; 1,25 sind verschieden. g ist linear: g(x) = x + 2.\n\n[[Bild ex-ablesen]]\n\n> **Exponentiell oder linear?**\n> Gleich große x-Schritte und immer derselbe Quotient [[f(x + 1) | f(x)]]: exponentiell, der Quotient ist a.\n> Gleich große x-Schritte und immer dieselbe Differenz: linear, die Differenz ist k.\n> Aus dem Graphen: c = f(0) ablesen, dann a = f(1) : f(0).\n\n**Achtung bei größeren Schritten:** Eine Exponentialfunktion hat f(0) = 5 und f(2) = 20. **Wie groß ist a?**\n\n[[Klick]]\n\nVon x = 0 nach x = 2 sind es zwei Schritte, also wird mit a² multipliziert:\n\n~ a² = 20 : 5 = 4, also a = 2\n\nNicht a = 4: Das wäre der Faktor für zwei Schritte. Probe: f(2) = 5 · 2² = 20 ✓"
+    "titel": "Exponentiell oder linear?",
+    "text": "Zwei Funktionen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche ist exponentiell, welche ist linear? Wie lauten die Gleichungen?**\n\n[[Klick]]\n\n[[Bild ex-ablesen]]\n\nBei f wird bei jedem Schritt mit demselben Faktor multipliziert:\n\n~ [[3 | 2]] = [[4,5 | 3]] = [[6,75 | 4,5]] = 1,5\n\nDie ganze Höhe wird mit 1,5 multipliziert (grün), das ist ein Zuwachs um 50 % (rot).\n\nf ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt bei jedem Schritt 1 dazu. g ist linear mit d = 2 und k = 1:\n\n~ g(x) = x + 2\n\n> **Exponentiell oder linear?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start | d = f(0) | c = f(0) |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n> | gleich bleibt | Differenz | Quotient |"
+   },
+   {
+    "typ": "text",
+    "titel": "Funktionsgleichung aufstellen: zwei Gleichungen",
+    "text": "Lenas Opa hat auch ein Sparbuch mit festem Zinssatz. Nach 2 Jahren sind 5 202 € darauf, nach 4 Jahren 5 412,16 €. **Wie viel hat er eingezahlt, und wie viel Prozent Zinsen bekommt er pro Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-opa]]\n\nDer Ansatz ist K(t) = c · aᵗ. Man kennt K(2) = 5 202 und K(4) = 5 412,16. Einsetzen ergibt zwei Gleichungen:\n\n~ I: K(2) = c · a² = 5 202\n~ II: K(4) = c · a⁴ = 5 412,16\n\nAnders als bei der linearen Funktion wird hier nicht subtrahiert, sondern dividiert. Dann fällt c weg:\n\n~ II : I: a² = [[5 412,16 | 5 202]] = 1,0404 | √\n~ a = 1,02\n\nDie negative Lösung a = −1,02 passt nicht, denn a > 0. Jetzt a in I einsetzen:\n\n~ c · 1,02² = 5 202 | : 1,02²\n~ c = 5 000\n\nAlso ist K(t) = 5 000 · 1,02ᵗ. Der Opa hat 5 000 € eingezahlt und bekommt 2 % Zinsen pro Jahr.\n\n> **Exponentialfunktion durch zwei Punkte**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | f(x) = c · aˣ anschreiben |\n> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |\n> | 3. Dividieren | II durch I dividieren, dann fällt c weg |\n> | 4. Lösen | a mit einer Wurzel berechnen, a in I einsetzen, c berechnen |\n\n**Der Graph einer Exponentialfunktion geht durch P = (−1 | 6) und Q = (2 | 0,75). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild ex-zwei-b]]\n\nP liegt auf dem Graphen, also ist f(−1) = 6. Ebenso ist f(2) = 0,75.\n\n~ I: f(−1) = c · a⁻¹ = 6\n~ II: f(2) = c · a² = 0,75\n\nVon −1 bis 2 sind es 3 Schritte:\n\n~ II : I: a³ = [[0,75 | 6]] = 0,125 | ³√\n~ a = 0,5\n\na in II einsetzen:\n\n~ c · 0,5² = 0,75 | : 0,25\n~ c = 3\n\nAlso ist f(x) = 3 · 0,5ˣ.\n\n**Mit Technologie:** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a}) im CAS von GeoGebra oder solve(c*a^2=5202 and c*a^4=5412.16,{c,a}) am TI-Nspire. Beide zeigen auch die negative Lösung für a."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Erkennen und ablesen",
+    "titel": "Übung 2: Erkennen, ablesen, aufstellen",
     "aufgaben": [
      "m4-ex1-pruefen",
      "m4-ex1-ablesen",
-     "m4-ex1-gleichung",
-     "m4-ex1-sprung"
+     "m4-ex1-start",
+     "m4-ex1-zweipunkte"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex-tabelle]]\n\n| Begriff | Bedeutung |\n| f(x) = c · aˣ | Exponentialfunktion, c ≠ 0, a > 0 |\n| c = f(0) | Anfangswert, Schnittpunkt (0 | c) mit der senkrechten Achse |\n| a | Faktor pro Schritt: f(x + 1) = f(x) · a, f(x + h) = f(x) · aʰ |\n| Zunahme um p % | a = 1 + [[p | 100]] > 1 |\n| Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n[[Bild ex-graphen]]\n\n| Aufgabe | Vorgehen |\n| h Schritte vorwärts | · aʰ |\n| h Schritte zurück | : aʰ |\n| exponentiell erkennen | gleich große x-Schritte, immer derselbe Quotient |\n| c und a ablesen | c = f(0), a = f(1) : f(0) |\n\n**Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse."
+    "text": "[[Bild ex-allg]]\n\n| Begriff | Bedeutung |\n| c = f(0) | Anfangswert. Im Graphen: Schnittpunkt (0 | c) mit der senkrechten Achse |\n| a | Faktor, wenn x um 1 größer wird: f(x + 1) = f(x) · a |\n| aʰ | Faktor, wenn x um h größer wird: f(x + h) = f(x) · aʰ |\n| Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n| Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n[[Bild ex-graphen]]\n\n| Aufgabe | Vorgehen |\n| um h zurückrechnen | durch aʰ dividieren oder mit a⁻ʰ multiplizieren |\n| exponentiell erkennen | gleiche x-Schritte, immer derselbe Quotient |\n| c und a ablesen | c = f(0), a = f(1) : f(0) |\n| Gleichung aus zwei Punkten | beide in f(x) = c · aˣ einsetzen und die Gleichungen dividieren |\n\n**Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse."
    },
    {
     "typ": "aufgaben",
@@ -3547,6 +3533,7 @@
      "m4-ex1-st-deuten",
      "m4-ex1-st-2aus5",
      "m4-ex1-st-luecke",
+     "m4-ex1-st-ebike",
      "m4-ex1-st-medikament"
     ]
    }
@@ -3555,72 +3542,69 @@
  {
   "id": "v-m4-ex-halbwert",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
+  "v": 3,
+  "neu": "Fassung 3: Tabellen mit Pfeilen, zuerst das Zahlenbeispiel und dann allgemein, mehr Aufgaben ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
   "titel": "Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen",
-  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien), nach n Halbwertszeiten 0,5ⁿ, Faktor a aus τ (a = ⁵√0,5), Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ und aus zwei Werten (Tabelle zurückrechnen oder zwei Gleichungen dividieren), mit GeoGebra und TI-Nspire (FA 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien) in Tabelle und Graph, Faktor a aus τ, zuerst mit Zahlen und dann allgemein, Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ ohne Anfangswert (FA 5.3, 5.5). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf landet ungefähr die Hälfte mit dem Gesicht nach oben. Es bleibt also jedes Mal ungefähr die Hälfte übrig:\n\n| Würfe | übrig (ungefähr) |\n| 0 | 128 |\n| 1 | 64 |\n| 2 | 32 |\n| 3 | 16 |\n| ⋮ | ⋮ |\n| 7 | 1 |\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine, denn 128 · 0,5⁷ = 1. Die Anzahl halbiert sich bei jedem Wurf: Die **Halbwertszeit** beträgt 1 Wurf. Beim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab.\n\nIn diesem Lernpfad lernst du Halbwertszeit und Verdopplungszeit kennen und bestimmst den Faktor a aus Angaben wie „in 15 Jahren um 30 % gewachsen“."
+    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf bleibt ungefähr die Hälfte übrig:\n\n[[Bild ex2-tab-linsen]]\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine.\n\nBeim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab."
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit",
-    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Vereinfacht gilt: Der Körper baut das Koffein so ab, dass sich die Menge alle 5 Stunden halbiert. **Wie viel Koffein ist nach 10 und nach 15 Stunden noch im Körper? Wer um 14 Uhr Kaffee trinkt: Wie viel ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\n| Zeit seit dem Kaffee | [[+]] Koffein |\n| 0 h | 100 mg |\n| 5 h | 50 mg |\n| 10 h | 25 mg |\n| 15 h | 12,5 mg |\n\n[[Klick]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden, also 2 Halbwertszeiten. Ein Viertel ist noch da: 25 mg.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da: nach 2 Halbwertszeiten ein Viertel, nach 3 ein Achtel.\n\nStatt τ (griechisch „tau“) schreibt man oft auch T oder T½.\n\n**Kurz nachgedacht:** Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist: 100 mg → 50 mg → 25 mg. Eine exponentiell abnehmende Größe wird nie ganz null, ihr Graph kommt der Zeitachse nur immer näher."
+    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Die Menge halbiert sich ungefähr alle 5 Stunden. **Lena trinkt um 14 Uhr Kaffee. Wie viel Koffein ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffein]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden. Die Menge wird also zweimal halbiert:\n\n~ K(10) = 100 · 0,5² = 25\n\nUm Mitternacht sind noch 25 mg da, ein Viertel.\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\nDie 5 Stunden heißen **Halbwertszeit**. Man schreibt dafür τ (griechisch „tau“), manchmal auch T.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da.\n\n**Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist. Null wird die Menge nie, der Graph kommt der Zeitachse nur immer näher."
    },
    {
     "typ": "text",
     "titel": "Verdopplungszeit",
-    "text": "Bakterien vermehren sich unter guten Bedingungen sehr schnell: Manche Arten teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten: 1 000 · 2³ = 8 000. 2 Stunden sind 6 Verdopplungszeiten: 1 000 · 2⁶ = 64 000.\n\n250 ist ein Viertel von 1 000. Zwei Verdopplungszeiten früher, also 40 Minuten vorher, waren es 250 Bakterien.\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen.\n\n| Zeit | [[+]] Faktor |\n| τ | · 2 |\n| 2 τ | · 4 |\n| 3 τ | · 8 |\n| 10 τ | · 1 024 |\n\n[[Klick]]\n\nNach 10 Verdopplungszeiten ist eine Größe schon über tausendmal so groß. So schnell wächst exponentielles Wachstum."
+    "text": "Manche Bakterien teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten:\n\n~ 1 000 · 2³ = 8 000\n\n2 Stunden sind 6 Verdopplungszeiten:\n\n~ 1 000 · 2⁶ = 64 000\n\n250 ist ein Viertel von 1 000. Das war zwei Verdopplungszeiten früher, also vor 40 Minuten:\n\n~ 1 000 · 2⁻² = 250\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen."
    },
    {
     "typ": "text",
-    "titel": "Vom τ zum Faktor a",
-    "text": "Koffein: Start 100 mg, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\nIn 5 Stunden wird fünfmal mit a multipliziert. Insgesamt muss die Hälfte herauskommen:\n\n~ a⁵ = 0,5\n~ a = ⁵√0,5 ≈ 0,8706\n\nPro Stunde wird die Menge mit 0,8706 multipliziert. Sie nimmt also um etwa 13 % ab:\n\n~ K(t) = 100 · 0,8706ᵗ  (t in h, K(t) in mg)\n\nProbe: K(5) = 100 · 0,8706⁵ ≈ 50 ✓\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wäre K(5) = 100 · 0,9⁵ ≈ 59 mg und nicht 50 mg.\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Faktor a |\n> | Halbwertszeit τ | a^τ = 0,5, also a = τ-te Wurzel aus 0,5 |\n> | Verdopplungszeit τ | a^τ = 2, also a = τ-te Wurzel aus 2 |\n> In Worten: In der Zeit τ wird τ-mal mit a multipliziert. Insgesamt muss die Hälfte (das Doppelte) herauskommen.\n\n**Mit Technologie:** Wurzeln wie ⁵√0,5 rechnet man als Hochzahl 1/5.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(a^5 = 0.5, a), schneller: 0.5^(1/5) |\n| TI-Nspire CAS | solve(a^5=0.5,a), schneller: 0.5^(1/5) |\n\nBeide liefern a ≈ 0,8706. Bei einer geraden Hochzahl wie a² = 4 zeigt der Rechner auch eine negative Lösung. Die passt nicht, denn a > 0."
+    "titel": "Von der Halbwertszeit zum Faktor a",
+    "text": "Lenas Koffein: 100 mg am Anfang, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffa]]\n\nDer Ansatz ist K(t) = 100 · aᵗ. Nach 5 Stunden sind 50 mg da:\n\n~ K(5) = 100 · a⁵ = 50 | : 100\n~ a⁵ = 0,5 | ⁵√\n~ a = ⁵√0,5 ≈ 0,8706\n\n[[Klick]]\n\nPro Stunde bleiben etwa 87 %, die Menge nimmt also um etwa 13 % ab.\n\n~ K(t) = 100 · 0,8706ᵗ\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wären nach 5 Stunden noch 100 · 0,9⁵ ≈ 59 mg da und nicht 50 mg."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Faktor aus τ",
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\n[[Bild ex2-tau-allg]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Halbwertszeit und Verdopplungszeit",
     "aufgaben": [
-     "m4-ex2-jod",
      "m4-ex2-anteil",
+     "m4-ex2-jod",
+     "m4-ex2-start",
      "m4-ex2-faktor",
-     "m4-ex2-bakterien",
-     "m4-ex2-deuten"
+     "m4-ex2-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit im Graphen",
-    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei c : 2 waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert c : 4, bei 3τ ist er c : 8.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
+    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei 0,5 · c waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert 0,25 · c.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
    },
    {
     "typ": "text",
     "titel": "Faktor aus einer Gesamtänderung",
-    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist die Einwohnerzahl pro Jahr gewachsen?**\n\n[[Klick]]\n\nUm 30 % gewachsen heißt: auf 130 %, also auf das 1,3-Fache. In 15 Jahren wird 15-mal mit a multipliziert:\n\n~ a¹⁵ = 1,3\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Bild ex2-basis]]\n\n**Typischer Fehler:** 30 % : 15 = 2 % pro Jahr. Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten insgesamt auf das q-Fache, gilt\n> ~ aʰ = q, also a = ʰ√q\n> Zuerst die Gesamtänderung als Faktor q schreiben: um 30 % mehr ergibt q = 1,3, um 40 % weniger ergibt q = 0,6."
-   },
-   {
-    "typ": "text",
-    "titel": "Faktor aus zwei Werten",
-    "text": "Mias Video-Kanal wächst exponentiell. 2 Wochen nach dem Start hat er 1 800 Follower, 5 Wochen nach dem Start 6 075. **Mit welchem Faktor wächst die Zahl pro Woche? Wie viele Follower hatte der Kanal beim Start?**\n\n[[Klick]]\n\n[[Bild ex2-zweiwerte]]\n\nVon Woche 2 bis Woche 5 sind es 3 Wochen, also wird dreimal mit a multipliziert:\n\n~ a³ = 6 075 : 1 800 = 3,375\n~ a = ³√3,375 = 1,5\n\nPro Woche wächst die Zahl um 50 %. Zurück zum Start sind es 2 Wochen, also zweimal durch a dividieren:\n\n~ c = 1 800 : 1,5² = 800\n~ F(t) = 800 · 1,5ᵗ  (t in Wochen)\n\nProbe: F(5) = 800 · 1,5⁵ = 6 075 ✓\n\n**Dasselbe mit zwei Gleichungen:** Beide Werte in F(t) = c · aᵗ einsetzen und die zweite Gleichung durch die erste dividieren. Dabei fällt c weg:\n\n~ I: c · a² = 1 800\n~ II: c · a⁵ = 6 075\n~ II : I: a³ = 3,375, also a = 1,5\n\nDann a in I einsetzen: c · 2,25 = 1 800, also c = 800.\n\n> **Exponentialfunktion aus zwei Werten**\n> | Schritt | Rechnung im Beispiel |\n> | Abstand der beiden Stellen | 5 − 2 = 3 |\n> | Quotient der Werte ist a hoch Abstand | a³ = 6 075 : 1 800 |\n> | a als Wurzel | a = ³√3,375 = 1,5 |\n> | zurück zur Stelle 0 | c = 1 800 : 1,5² = 800 |\n> Bei Jahreszahlen zuerst festlegen, welches Jahr t = 0 ist, zum Beispiel 2020."
+    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist sie pro Jahr gewachsen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-pop]]\n\nDer Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren sind es 130 % von c.\n\n~ N(15) = c · a¹⁵ = 1,3 · c | : c\n~ a¹⁵ = 1,3 | ¹⁵√\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten auf das q‑Fache, dann gilt\n> ~ aʰ = q\n> Den Anfangswert c braucht man dafür nicht, er fällt beim Dividieren weg.\n> Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Ablesen und Faktor bestimmen",
     "aufgaben": [
      "m4-ex2-graph",
-     "m4-ex2-gewachsen",
-     "m4-ex2-zweiwerte",
-     "m4-ex2-fehler",
-     "m4-ex2-steinbock"
+     "m4-ex2-gewachsen"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex2-koffein]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n[[Bild ex2-zweiwerte]]\n\n| gegeben | Faktor a |\n| Halbwertszeit τ | a^τ = 0,5, a = τ-te Wurzel aus 0,5 |\n| Verdopplungszeit τ | a^τ = 2, a = τ-te Wurzel aus 2 |\n| in h Schritten auf das q-Fache | aʰ = q, a = ʰ√q |\n| zwei Werte im Abstand h | aʰ = Quotient der Werte, dann zurück zu c |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen. Die negative Lösung von a² = … nehmen."
+    "text": "[[Bild ex2-tab-tau]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n| gegeben | Gleichung für a |\n| Halbwertszeit τ | a[[^τ]] = 0,5 |\n| Verdopplungszeit τ | a[[^τ]] = 2 |\n| in h Schritten auf das q-Fache | aʰ = q |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Bei „in 15 Jahren um 30 % gewachsen“ einfach 30 % : 15 = 2 % pro Jahr rechnen. Richtig ist a¹⁵ = 1,3. Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen."
    },
    {
     "typ": "aufgaben",
@@ -3629,6 +3613,7 @@
      "m4-ex2-st-tau",
      "m4-ex2-st-2aus5",
      "m4-ex2-st-luecke",
+     "m4-ex2-st-start",
      "m4-ex2-st-luftdruck"
     ]
    }
@@ -3637,61 +3622,83 @@
  {
   "id": "v-m4-ex-log",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
   "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
-  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), GeoGebra und TI-Nspire. Etwa 30 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Im ersten Lernpfad haben wir durch Probieren herausgefunden: 20 000 € sind es nach 14 bis 15 Jahren. **Welche Gleichung muss man lösen, um die Zeit genau zu berechnen? Warum hilft keine der bekannten Umformungen?**\n\n[[Klick]]\n\n~ 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\n[[Bild lg-sparbuch]]\n\nDie Unbekannte t steht in der Hochzahl. Bisher hatten wir für jede Rechenart eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**.\n\nIn diesem kurzen Lernpfad lernst du den Zehnerlogarithmus kennen und löst damit Gleichungen, bei denen die Unbekannte in der Hochzahl steht."
+    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Durch Probieren haben wir herausgefunden: Nach 14 bis 15 Jahren sind es 20 000 €. **Mit welcher Gleichung berechnet man die Zeit genau?**\n\n[[Klick]]\n\n[[Bild lg-sparbuch]]\n\n~ K(t) = 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\nDie Unbekannte t steht in der Hochzahl. Für die anderen Rechenarten kennst du schon eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\n[[Klick]]\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**."
    },
    {
     "typ": "text",
     "titel": "Der Zehnerlogarithmus",
-    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3: lg 1 000 = 3. Die Zahl 500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert lg 500 ≈ 2,699, denn 10[[^2,699]] ≈ 500.\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Zahlen zwischen zwei Zehnerpotenzen haben einen Logarithmus zwischen den beiden Hochzahlen.\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nAuf dem Taschenrechner heißt lg meist log.\n\n**Kurz nachgedacht:** **Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10 000 = 10⁴ und 100 000 = 10⁵, also liegt lg 75 000 zwischen 4 und 5 (genau ≈ 4,875). 0,5 liegt zwischen 0,1 = 10⁻¹ und 1 = 10⁰, also liegt lg 0,5 zwischen −1 und 0 (genau ≈ −0,301)."
+    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\nEine Sprosse höher heißt · 10, eine Sprosse tiefer heißt : 10. **Dividieren durch 10 ist dasselbe wie multiplizieren mit 10⁻¹.** So kommt man auch zu 0,1 = 10⁻¹ und 0,01 = 10⁻².\n\nViele Sprossen kennst du von Einheiten: 1 km = 10³ m, 1 cm = 10⁻² m.\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3:\n\n~ log₁₀(1 000) = 3\n\n500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt log₁₀(500) zwischen 2 und 3. Der Taschenrechner (Taste log) liefert:\n\n~ log₁₀(500) ≈ 2,699\n\n| Zahl b | [[+]] als Zehnerpotenz | [[++]] log₁₀(b) |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n[[Klick]]\n\n> **Zehnerlogarithmus**\n> log₁₀(b) beantwortet die Frage: **10 hoch wie viel ist b?** Die Antwort ist eine Hochzahl:\n> ~ log₁₀(b) = x  ⇔  10ˣ = b  (b > 0)\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nIn der Formelsammlung findest du dafür auch die Kurzschreibweise lg(b) = log₁₀(b).\n\n**Zwischen welchen ganzen Zahlen liegen log₁₀(75 000) und log₁₀(0,5)?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10⁴ und 10⁵, also liegt log₁₀(75 000) zwischen 4 und 5. 0,5 liegt zwischen 10⁻¹ und 10⁰, also liegt log₁₀(0,5) zwischen −1 und 0."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurzcheck: Zehnerlogarithmus",
+    "aufgaben": [
+     "m4-ex3-lg",
+     "m4-ex3-zwischen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Logarithmen zu anderen Basen",
+    "text": "Ein Blatt Papier wird immer wieder in der Mitte gefaltet. Nach x Faltungen liegen 2ˣ Lagen übereinander. **Wie oft muss man falten, bis es 16 Lagen sind?**\n\n[[Klick]]\n\nMan fragt: 2 hoch wie viel ist 16? Weil 2⁴ = 16 ist, muss man 4-mal falten. Das ist der Logarithmus zur Basis 2:\n\n~ log₂(16) = 4\n\n| Zahl b | [[+]] als Zweierpotenz | [[++]] log₂(b) |\n| 0,5 | 2⁻¹ | −1 |\n| 1 | 2⁰ | 0 |\n| 2 | 2¹ | 1 |\n| 8 | 2³ | 3 |\n| 1 024 | 2¹⁰ | 10 |\n\n[[Klick]]\n\nGenauso geht es mit jeder anderen Basis: log₃(9) = 2, denn 3² = 9. Und log₅(125) = 3, denn 5³ = 125.\n\n> **Logarithmus zur Basis a**\n> logₐ(b) beantwortet die Frage: **a hoch wie viel ist b?**\n> ~ logₐ(b) = x  ⇔  aˣ = b\n> Die Basis a ist positiv und nicht 1, die Zahl b ist positiv."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurzcheck: Zweierlogarithmus",
+    "aufgaben": [
+     "m4-ex3-log2",
+     "m4-ex3-basen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der natürliche Logarithmus ln",
+    "text": "In den Naturwissenschaften verwendet man meist eine besondere Basis, die **eulersche Zahl** e ≈ 2,718, zum Beispiel beim radioaktiven Zerfall oder beim Wachstum von Bakterien. Woher sie kommt, siehst du im nächsten Lernpfad. **Wie heißt der Logarithmus zur Basis e?**\n\n[[Klick]]\n\nEr heißt **natürlicher Logarithmus** und hat ein eigenes Zeichen und eine eigene Taste am Taschenrechner: ln.\n\n> **Natürlicher Logarithmus**\n> ln(b) beantwortet die Frage: **e hoch wie viel ist b?**\n> ~ ln(b) = logₑ(b)\n> ~ ln(b) = x  ⇔  eˣ = b  (b > 0)\n\n**Wie groß sind ln(e³), ln(e) und ln(1)?**\n\n[[Klick]]\n\n~ ln(e³) = 3\n~ ln(e) = 1, denn e¹ = e\n~ ln(1) = 0, denn e⁰ = 1\n\nAndere Werte liefert der Taschenrechner, zum Beispiel ln(2) ≈ 0,693."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Hochzahl kommt herunter",
+    "text": "**Wie groß sind log₂(8) und log₂(8⁵)?**\n\n[[Klick]]\n\n8 = 2³, also ist log₂(8) = 3. Und 8⁵ = (2³)⁵ = 2¹⁵, denn beim Potenzieren einer Potenz multipliziert man die Hochzahlen:\n\n~ log₂(8⁵) = 5 · 3 = 5 · log₂(8)\n\nDie Hochzahl 5 ist vor den Logarithmus gewandert. **Gilt das auch bei anderen Basen?**\n\n[[Klick]]\n\nJa, zum Beispiel beim Zehnerlogarithmus: 100⁴ = (10²)⁴ = 10⁸.\n\n~ log₁₀(100⁴) = 4 · 2 = 4 · log₁₀(100)\n\n[[Klick]]\n\n> **Regel für alle Logarithmen, egal welche Basis**\n> Die Hochzahl kommt herunter und wird zum Faktor:\n> ~ log₂(aˣ) = x · log₂(a)\n> ~ log₁₀(aˣ) = x · log₁₀(a)\n> ~ ln(aˣ) = x · ln(a)"
    },
    {
     "typ": "text",
     "titel": "Exponentialgleichungen lösen",
-    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei hilft eine Regel: Die Hochzahl wird zum Faktor.\n\n~ lg(aˣ) = x · lg a\n\nDamit:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €, wie beim Probieren.\n\n**Warum gilt die Regel?** Jede positive Zahl lässt sich als Zehnerpotenz schreiben: 1,05 ≈ 10[[^0,0212]], denn lg 1,05 ≈ 0,0212. Beim Potenzieren werden die Hochzahlen multipliziert: 1,05ᵗ ≈ (10[[^0,0212]])ᵗ = 10[[^0,0212 · t]]. Die Hochzahl von 10 ist also t · lg 1,05, und genau das ist lg(1,05ᵗ).\n\n> **Exponentialgleichung aˣ = b lösen**\n> Auf beiden Seiten lg anwenden, die Hochzahl wird zum Faktor: x · lg a = lg b.\n> ~ x = [[lg b | lg a]]  (a > 0, a ≠ 1, b > 0)\n> In Worten: Logarithmus der rechten Seite durch Logarithmus der Basis.\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05). Man darf die beiden Logarithmen nicht zusammenfassen."
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten ln an. Dabei kommt die Hochzahl herunter:\n\n~ 1,05ᵗ = 2 | ln\n~ t · ln(1,05) = ln(2) | : ln(1,05)\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Auf beiden Seiten ln anwenden, die Hochzahl kommt herunter:\n> ~ x · ln(a) = ln(b)\n> ~ x = [[ln(b) | ln(a)]]\n\n**Und mit dem Zehnerlogarithmus?**\n\n[[Klick]]\n\nWeil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:\n\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\n**Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Logarithmus und einfache Gleichungen",
+    "titel": "Übung 1: Einfache Gleichungen",
     "aufgaben": [
-     "m4-ex3-lg",
-     "m4-ex3-zwischen",
      "m4-ex3-loesen",
-     "m4-ex3-rechnung",
      "m4-ex3-sparbuch"
     ]
    },
    {
     "typ": "text",
     "titel": "Gleichungen mit Anfangswert",
-    "text": "Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg, Halbwertszeit 5 Stunden). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper. Beide Logarithmen sind negativ, der Quotient ist positiv.\n\n[[Bild lg-koffein]]\n\n> **Gleichung c · aˣ = b lösen**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]\n> ~ x = [[lg(b : c) | lg a]]\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren."
-   },
-   {
-    "typ": "text",
-    "titel": "Der natürliche Logarithmus und Technologie",
-    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im Lernpfad „Zeiten berechnen und die Basis e“. Die Regel gilt genauso, ln(aˣ) = x · ln a:\n\n~ t = [[ln 2 | ln 1,05]] ≈ [[0,6931 | 0,04879]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Für Gleichungen ist es egal, ob man lg oder ln verwendet. Nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n> Beide liefern dieselbe Lösung von aˣ = b.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(1.05^t = 2, t), dann mit ≈ als Dezimalzahl, oder NLöse(1.05^t = 2, t) |\n| TI-Nspire CAS | solve(1.05^t=2,t) |\n\nBeide liefern t ≈ 14,2. Zur Kontrolle kann man auch den Logarithmus zur Basis 1,05 direkt eingeben: in GeoGebra log(1.05, 2), im TI-Nspire mit der Vorlage für den Logarithmus mit Basis."
+    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Was bedeutet 0,8706? Und wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\nPro Stunde bleiben etwa 87,1 % übrig. Das heißt, dass pro Stunde etwa 12,9 % abgebaut werden.\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | ln\n~ t · ln(0,8706) = ln(0,1) | : ln(0,8706)\n~ t = [[ln(0,1) | ln(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann ln anwenden:\n> ~ aˣ = [[b | c]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Gleichungen mit Anfangswert",
     "aufgaben": [
-     "m4-ex3-bakterien",
      "m4-ex3-gleichungen",
-     "m4-ex3-umformung",
-     "m4-ex3-ln"
+     "m4-ex3-ohne",
+     "m4-ex3-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| log₁₀(b) | 10 hoch wie viel ist b? Beispiel: log₁₀(1 000) = 3 |\n| log₂(b) | 2 hoch wie viel ist b? Beispiel: log₂(16) = 4 |\n| ln(b) | e hoch wie viel ist b? e ≈ 2,718 |\n| Regel für alle Basen | ln(aˣ) = x · ln(a) |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[ln(b) | ln(a)]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** Den Quotienten ln(2) : ln(1,05) zu ln(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. Den Logarithmus einer negativen Zahl oder von 0 berechnen wollen."
    },
    {
     "typ": "aufgaben",
@@ -3708,74 +3715,78 @@
  {
   "id": "v-m4-ex-zeit",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
+  "v": 3,
+  "neu": "Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
   "titel": "Exponentialfunktionen: Zeiten berechnen und die Basis e",
-  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln a, Halbwertszeit in der e-Form, GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, (FA 5.1, 5.3, 5.5). Etwa 35 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. Im Gewebe der Mumie war vereinfacht gesagt noch etwa 53 % des ursprünglichen C-14-Anteils vorhanden. **Wie alt ist der Mann aus dem Eis ungefähr?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären nur noch 50 % übrig. 53 % ist etwas mehr, also ist er etwas jünger als 5 730 Jahre. Genau berechnen wir es im dritten Schritt.\n\nIn diesem Lernpfad berechnest du Halbwertszeiten, Verdopplungszeiten und andere Zeiten mit dem Logarithmus. Dann lernst du die eulersche Zahl e kennen und die Schreibweise f(t) = c · e[[^λ · t]], die auch in der Matura vorkommt."
+    "text": "1991 fanden Wanderer in den Ötztaler Alpen eine Gletschermumie, den „Mann aus dem Eis“. Lebende Organismen enthalten einen festen Anteil an radioaktivem Kohlenstoff C-14. Nach dem Tod zerfällt C-14 mit einer Halbwertszeit von etwa 5 730 Jahren. In der Mumie waren vereinfacht gesagt noch etwa 53 % des C-14 vorhanden. **Wie lange ist der Mann aus dem Eis ungefähr schon tot?**\n\n[[Klick]]\n\nNach einer Halbwertszeit wären noch 50 % übrig. 53 % sind etwas mehr, also sind etwas weniger als 5 730 Jahre vergangen. Genau berechnen wir es gleich mit ln."
    },
    {
     "typ": "text",
-    "titel": "Halbwertszeit und Verdopplungszeit berechnen",
-    "text": "Koffein wird im Körper mit dem Faktor 0,87 pro Stunde abgebaut: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie lange dauert es, bis nur noch die Hälfte da ist?**\n\n[[Klick]]\n\nNach der Halbwertszeit τ wurde τ-mal mit 0,87 multipliziert, und das Ergebnis ist die Hälfte. Der Anfangswert 100 spielt dabei keine Rolle:\n\n~ 0,87[[^τ]] = 0,5 | lg\n~ τ · lg 0,87 = lg 0,5 | : lg 0,87\n~ τ = [[lg 0,5 | lg 0,87]] ≈ 4,98\n\nDie Halbwertszeit beträgt etwa 5 Stunden. Genauso bei Lenas Sparbuch mit dem Faktor 1,05: Die Verdopplungszeit ist τ = lg 2 : lg 1,05 ≈ 14,2 Jahre.\n\n> **Halbwertszeit und Verdopplungszeit aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[lg 0,5 | lg a]]  (0 < a < 1)\n> ~ Verdopplungszeit: τ = [[lg 2 | lg a]]  (a > 1)\n> Statt lg darf man auch ln verwenden. Der Anfangswert c spielt keine Rolle.\n\n**Kurz nachgedacht:** Eine Größe verdoppelt sich alle 6 Jahre. **Wie lange dauert es, bis sie auf das 8-Fache gewachsen ist?**\n\n[[Klick]]\n\n8 = 2³, also braucht es 3 Verdopplungszeiten: 3 · 6 = 18 Jahre. Dafür braucht man keinen Taschenrechner."
+    "titel": "Halbwertszeit berechnen",
+    "text": "Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) = 100 · 0,87ᵗ (t in Stunden, K(t) in mg). **Wie groß ist die Halbwertszeit τ?**\n\n[[Klick]]\n\n~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100\n~ 0,87[[^τ]] = 0,5 | ln\n~ τ · ln(0,87) = ln(0,5) | : ln(0,87)\n~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98\n\nNach etwa 5 Stunden ist nur noch die Hälfte da."
    },
    {
     "typ": "text",
-    "titel": "Wie viele Halbwertszeiten sind vergangen?",
-    "text": "Zurück zum Mann aus dem Eis: Halbwertszeit 5 730 Jahre, noch 53 % C-14 übrig. **Wie viele Halbwertszeiten sind vergangen, und wie alt ist er?**\n\n[[Klick]]\n\nNach n Halbwertszeiten ist der Anteil 0,5ⁿ übrig. n muss keine ganze Zahl sein:\n\n~ 0,5ⁿ = 0,53 | lg\n~ n = [[lg 0,53 | lg 0,5]] ≈ 0,916\n\nEs ist knapp eine Halbwertszeit vergangen:\n\n~ t ≈ 0,916 · 5 730 ≈ 5 250\n\nDer Mann aus dem Eis starb vor etwa 5 250 Jahren. Im Graphen sind die Jahre in Jahrtausenden angegeben.\n\n[[Bild ex4-oetzi]]\n\n> **Zeit aus der Halbwertszeit**\n> Ist noch der Anteil p übrig, so sind n Halbwertszeiten vergangen:\n> ~ 0,5ⁿ = p, also n = [[lg p | lg 0,5]]\n> Die vergangene Zeit ist t = n · τ.\n\nGenauso mit der Verdopplungszeit: Ist eine Größe auf das q-Fache gewachsen, gilt 2ⁿ = q."
+    "titel": "Allgemein: τ aus dem Faktor a",
+    "text": "**Hängt die Halbwertszeit vom Anfangswert ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Der Anfangswert c fällt beim Dividieren weg:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5 | ln\n~ τ · ln(a) = ln(0,5) | : ln(a)\n\n> **τ aus dem Faktor a**\n> ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]\n> ~ Verdopplungszeit: τ = [[ln(2) | ln(a)]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lange ist das her?",
+    "text": "Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.\n\n**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.\n\n~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c\n~ a[[^5,73]] = 0,5 | [[^5,73]]√\n~ a = [[^5,73]]√0,5 ≈ 0,8861\n\n**Was bedeutet 0,8861?**\n\n[[Klick]]\n\nPro Jahrtausend bleiben etwa 88,6 % übrig. Das heißt, dass pro Jahrtausend etwa 11,4 % abgebaut werden.\n\n[[Klick]]\n\n**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.\n\n~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c\n~ 0,8861ᵗ = 0,53 | ln\n~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)\n~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25\n\nDer Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Zeiten berechnen",
     "aufgaben": [
      "m4-ex4-tau",
-     "m4-ex4-anzahl",
      "m4-ex4-c14",
-     "m4-ex4-medikament",
-     "m4-ex4-verdopplung"
+     "m4-ex4-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Die eulersche Zahl e",
-    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\nHalbjährlich: 1 € · 1,5² = 2,25 €. Monatlich: 1 € · (1 + [[1 | 12]])¹² ≈ 2,61 €. Je öfter verzinst wird, desto mehr, aber nie mehr als etwa 2,72 €.\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nDie Werte nähern sich einer besonderen Zahl, der **eulerschen Zahl e**.\n\n> **Eulersche Zahl e**\n> ~ e ≈ 2,71828\n> e ist wie π eine irrationale Zahl: Die Nachkommastellen enden nie und wiederholen sich nicht.\n> Auf dem Taschenrechner gibt es die Taste eˣ.\n\n[[Bild portraet-euler]]"
+    "titel": "Für Interessierte: Woher kommt die Zahl e?",
+    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\n**Halbjährlich:** Nach 6 Monaten kommen 50 % dazu, das ist der Faktor 1,5. Nach 12 Monaten kommen wieder 50 % dazu, jetzt auch von den Zinsen:\n\n~ nach 6 Monaten: 1 € · 1,5 = 1,50 €\n~ nach 12 Monaten: 1,50 € · 1,5 = 1 € · 1,5² = 2,25 €\n\n[[Klick]]\n\n**Monatlich:** 100 % : 12 ≈ 8,33 % pro Monat, also zwölfmal der Faktor 1,0833:\n\n~ 1 € · 1,0833¹² ≈ 2,61 €\n\n[[Klick]]\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nNein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.\n\n[[Bild portraet-euler]]"
    },
    {
     "typ": "text",
-    "titel": "Exponentialfunktionen mit der Basis e",
-    "text": "In der Matura und in den Naturwissenschaften schreibt man Exponentialfunktionen oft mit der Basis e. **Wie schreibt man Lenas K(t) = 10 000 · 1,05ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 1,05 als Potenz von e: 1,05 = e[[^λ]]. Die Hochzahl λ (Lambda) ist der natürliche Logarithmus von 1,05:\n\n~ λ = ln 1,05 ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\nKontrolle mit dem Taschenrechner: e[[^0,0488]] ≈ 1,05. Für das Koffein mit dem Faktor 0,87 ist λ = ln 0,87 ≈ −0,139, also K(t) = 100 · e[[^−0,139 · t]].\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]] und λ = ln a\n> λ > 0: Wachstum (a > 1). λ < 0: Abnahme (0 < a < 1).\n\n[[Bild ex4-lambda]]\n\nIn der Matura heißt die Funktion f(x) = a · e[[^λ · x]], dort ist a der Anfangswert. Bei Abnahme schreibt man oft auch c · e[[^−λ · t]] mit positivem λ, zum Beispiel beim radioaktiven Zerfall.\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513, das ist ein Wachstum um 5,13 % pro Zeiteinheit, nicht um 5 %."
+    "titel": "Umschreiben auf die Basis e",
+    "text": "In den Naturwissenschaften ist die Basis e üblich. **Wie schreibt man damit K(t) = 100 · 0,87ᵗ?**\n\n[[Klick]]\n\nMan schreibt den Faktor 0,87 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 0,87 | ln\n~ λ = ln(0,87) ≈ −0,139\n\n[[Klick]]\n\nDamit ist 0,87ᵗ = (e[[^−0,139]])ᵗ = e[[^−0,139 · t]]:\n\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\n**Und Lenas Sparbuch mit dem Faktor 1,05?**\n\n[[Klick]]\n\n~ λ = ln(1,05) ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]"
    },
    {
     "typ": "text",
-    "titel": "Zeiten in der e-Form berechnen",
-    "text": "Eine radioaktive Probe: N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\nHier hilft ln, denn ln ist der Logarithmus zur Basis e: ln(e[[^x]]) = x.\n\n~ 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln 0,5 | : (−0,2)\n~ τ = [[ln 0,5 | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage. Nach zwei Halbwertszeiten, also nach etwa 6,93 Tagen, sind noch 20 mg da.\n\n[[Bild ex4-ehalb]]\n\n> **Halbwertszeit und Verdopplungszeit bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln 0,5 | λ]]  (λ < 0)\n> ~ Verdopplungszeit: τ = [[ln 2 | λ]]  (λ > 0)\n> Andere Zeiten: Gleichung aufstellen, durch c dividieren, ln anwenden.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(80 e^(-0.2t) = 40, t), dann mit ≈ als Dezimalzahl |\n| TI-Nspire CAS | solve(80·e^(-0.2·t)=40,t) mit der Taste eˣ |\n\nIm TI-Nspire muss e mit der Taste eˣ eingegeben werden, denn der Buchstabe e ist dort eine Variable. In GeoGebra kann man e tippen oder exp(-0.2t) schreiben."
+    "titel": "Allgemein: f(t) = c · e hoch λt",
+    "text": "**Woran erkennt man Wachstum und Abnahme?**\n\n[[Klick]]\n\n[[Bild ex4-lambda]]\n\n> **Exponentialfunktion mit der Basis e**\n> ~ f(t) = c · e[[^λ · t]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum (a > 1)\n> λ < 0: Abnahme (0 < a < 1)\n\n**Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513, also 5,13 % Wachstum."
+   },
+   {
+    "typ": "text",
+    "titel": "Halbwertszeit mit der Basis e",
+    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist τ?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage. Und pro Tag zerfallen etwa 18,1 %, denn a = e[[^−0,2]] ≈ 0,8187.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Die Basis e",
     "aufgaben": [
      "m4-ex4-umrechnen",
-     "m4-ex4-ehalb",
-     "m4-ex4-euler",
-     "m4-ex4-lambda"
+     "m4-ex4-ehalb"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[lg 0,5 | lg a]] |\n| Verdopplungszeit bei c · aˣ | τ = [[lg 2 | lg a]] |\n| vergangene Halbwertszeiten, Anteil p übrig | n = [[lg p | lg 0,5]], Zeit t = n · τ |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln 0,5 | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln 2 | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln a |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Im TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Abnahme pro Zeiteinheit in Prozent | a = 0,8861: 88,6 % bleiben, also 11,4 % weniger |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m4-ex4-st-tau",
-     "m4-ex4-st-2aus5",
-     "m4-ex4-st-zuord",
      "m4-ex4-st-jod"
     ]
    }
@@ -3784,25 +3795,30 @@
  {
   "id": "v-m4-ex-linexp",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
+  "v": 3,
+  "neu": "Fassung 3: Tabellen mit Pfeilen, eigener Schritt „Allgemein“, Änderungen Δf und Quotienten vergleichen. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
   "titel": "Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen",
   "beschr": "Taschengeld-Wette (Animation: jeden Tag 10 € mehr gegen jeden Tag doppelt), gleicher Betrag oder gleicher Prozentsatz, „10 % des Neupreises“ gegen „10 % des aktuellen Werts“, Signalwörter, Tabellen prüfen, wann exponentielles Wachstum lineares überholt (GeoGebra, TI-Nspire), Angemessenheit eines Modells bewerten (FA 5.6, FA 2.6). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Taschengeld-Wette für einen Monat: Angebot A gibt am ersten Tag 10 € und jeden Tag 10 € mehr. Angebot B gibt am ersten Tag 1 Cent und jeden Tag doppelt so viel wie am Vortag. **Welches Angebot würdest du nehmen?**\n\n[[Klick]]\n\n[[Animation exwette]]\n\n| Tag | [[+]] A: jeden Tag + 10 € | [[++]] B: jeden Tag · 2 |\n| 1 | 10 € | 0,01 € |\n| 10 | 100 € | 5,12 € |\n| 14 | 140 € | 81,92 € |\n| 15 | 150 € | 163,84 € |\n| 20 | 200 € | 5 242,88 € |\n| 30 | 300 € | 5 368 709,12 € |\n\n[[Klick]]\n\nZwei Wochen lang liegt A vorne, ab Tag 15 bekommt B mehr, und am Ende ist B unvorstellbar weit vorne. A wächst **linear**, B wächst **exponentiell**.\n\nIn diesem Lernpfad unterscheidest du lineares und exponentielles Wachstum, vergleichst beide und entscheidest, welches Modell zu einer Situation passt."
+    "text": "Taschengeld-Wette für einen Monat: Angebot A gibt am ersten Tag 10 € und jeden Tag 10 € mehr. Angebot B gibt am ersten Tag 1 Cent und jeden Tag doppelt so viel wie am Vortag. **Welches Angebot würdest du nehmen?**\n\n[[Klick]]\n\n[[Animation exwette]]\n\n| Tag | [[+]] A: jeden Tag + 10 € | [[++]] B: jeden Tag · 2 |\n| 1 | 10 € | 0,01 € |\n| 10 | 100 € | 5,12 € |\n| 14 | 140 € | 81,92 € |\n| 15 | 150 € | 163,84 € |\n| 20 | 200 € | 5 242,88 € |\n| 30 | 300 € | 5 368 709,12 € |\n\n[[Klick]]\n\nZwei Wochen lang liegt A vorne, ab Tag 15 bekommt B mehr, und am Ende ist B unvorstellbar weit vorne. A wächst **linear**, B wächst **exponentiell**."
    },
    {
     "typ": "text",
     "titel": "Linear oder exponentiell?",
-    "text": "Ein Auto kostet neu 20 000 €. Händler A sagt: „Es verliert jedes Jahr 10 % des Neupreises.“ Händler B sagt: „Es verliert jedes Jahr 10 % seines aktuellen Werts.“ **Ist das nicht dasselbe?**\n\n[[Klick]]\n\nIm ersten Jahr verliert das Auto bei beiden 2 000 €. Danach nicht mehr: Bei A sind es immer 2 000 €, bei B 10 % von immer weniger.\n\n| Jahre | [[+]] A: jedes Jahr − 2 000 € | [[++]] B: jedes Jahr · 0,9 |\n| 0 | 20 000 € | 20 000 € |\n| 1 | 18 000 € | 18 000 € |\n| 2 | 16 000 € | 16 200 € |\n| 3 | 14 000 € | 14 580 € |\n| 5 | 10 000 € | 11 810 € |\n| 10 | 0 € | 6 974 € |\n\n[[Klick]]\n\n[[Bild ex5-auto]]\n\n> **Linear oder exponentiell**\n> Linear: Pro Schritt kommt immer derselbe **Betrag** dazu oder weg. f(x) = k · x + d, der Graph ist eine Gerade.\n> Exponentiell: Pro Schritt wird immer mit demselben **Faktor** multipliziert, es kommt also immer derselbe **Prozentsatz** dazu oder weg. f(x) = c · aˣ.\n\nBei A wird das Auto nach 10 Jahren 0 € wert, danach wäre der Wert sogar negativ. Bei B sinkt der Wert immer weiter, erreicht 0 aber nie."
+    "text": "Ein Auto kostet neu 20 000 €. Händler A sagt: „Es verliert jedes Jahr 10 % des Neupreises.“ Händler B sagt: „Es verliert jedes Jahr 10 % seines aktuellen Werts.“ **Ist das nicht dasselbe?**\n\n[[Klick]]\n\n[[Bild ex5-tab-lin]]\n\n**Händler A:** 10 % des Neupreises sind immer 2 000 €. Jedes Jahr kommt derselbe Betrag weg. Die Abnahme ist linear:\n\n~ A(t) = 20 000 − 2 000 · t\n\n[[Klick]]\n\n[[Bild ex5-tab-exp]]\n\n**Händler B:** Jedes Jahr bleiben 90 % vom Wert des Vorjahrs. Es wird immer mit 0,9 multipliziert. Die Abnahme ist exponentiell:\n\n~ B(t) = 20 000 · 0,9ᵗ\n\n[[Klick]]\n\n**Wie viel ist das Auto nach 10 Jahren wert?**\n\n[[Klick]]\n\n[[Bild ex5-auto]]\n\n~ A(10) = 20 000 − 2 000 · 10 = 0\n~ B(10) = 20 000 · 0,9¹⁰ ≈ 6 974\n\nBei A ist das Auto nach 10 Jahren nichts mehr wert, danach wäre der Wert sogar negativ. Bei B sinkt der Wert immer weiter, erreicht 0 aber nie."
    },
    {
     "typ": "text",
-    "titel": "Linear oder exponentiell aus dem Text erkennen",
-    "text": "Oft steckt das Modell in einer Formulierung. **Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n| „wächst pro Stunde um ein Drittel“ | exponentiell, a = [[4 | 3]] |\n\n[[Klick]]\n\n> **Signalwörter**\n> Prozent vom aktuellen Wert, „verdoppelt sich“, „halbiert sich“: exponentiell.\n> Fester Betrag pro Zeiteinheit, Prozent vom Anfangswert: linear.\n\n**Kurz nachgedacht:** Eine Tabelle zeigt die Werte 6; 9; 13,5; 20,25 für x = 0, 1, 2, 3. **Linear oder exponentiell?**\n\n[[Klick]]\n\nDie Differenzen sind 3; 4,5; 6,75, also nicht gleich. Die Quotienten sind immer 1,5. Die Werte gehören zu einer Exponentialfunktion f(x) = 6 · 1,5ˣ."
+    "titel": "Allgemein: gleicher Betrag oder gleicher Faktor",
+    "text": "**Was passiert mit f(x), wenn x um 1 größer wird?**\n\n[[Klick]]\n\n[[Bild ex5-tab-linallg]]\n\n> **Linear: f(x) = k · x + d**\n> Pro Schritt kommt immer derselbe Betrag k dazu:\n> ~ f(x + 1) = f(x) + k\n\n[[Klick]]\n\n[[Bild ex5-tab-expallg]]\n\n> **Exponentiell: f(x) = c · aˣ**\n> Pro Schritt wird immer mit demselben Faktor a multipliziert:\n> ~ f(x + 1) = f(x) · a\n> Es kommt also immer derselbe Prozentsatz dazu oder weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Am Text und an der Tabelle erkennen",
+    "text": "**Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell, τ = 5 Jahre (a⁵ = 2) |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear, k = −0,08 · d (d = f(0), Anfangswert) |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n\n[[Klick]]\n\n**Und bei dieser Tabelle?**\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 8 | 12 | 18 | 27 |\n\n[[Klick]]\n\nMan vergleicht die Änderungen Δf und die Quotienten benachbarter Werte:\n\n| Schritt | [[+]] Δf = f(x + 1) − f(x) | [[+]] Quotient [[f(x + 1) | f(x)]] |\n| von 0 auf 1 | 12 − 8 = 4 | 12 : 8 = 1,5 |\n| von 1 auf 2 | 18 − 12 = 6 | 18 : 12 = 1,5 |\n| von 2 auf 3 | 27 − 18 = 9 | 27 : 18 = 1,5 |\n\n[[Klick]]\n\nDie Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ. Pro Schritt kommen 50 % dazu.\n\n> **Tabelle mit gleichen Schritten in x**\n> Gleiche Änderungen Δf = f(x + 1) − f(x): linear.\n> Gleiche Quotienten [[f(x + 1) | f(x)]]: exponentiell."
    },
    {
     "typ": "aufgaben",
@@ -3810,20 +3826,19 @@
     "aufgaben": [
      "m4-ex5-tabelle",
      "m4-ex5-zuord",
-     "m4-ex5-erkennen",
-     "m4-ex5-ebike",
-     "m4-ex5-folge"
+     "m4-ex5-delta",
+     "m4-ex5-ebike"
     ]
    },
    {
     "typ": "text",
     "titel": "Wer überholt wen?",
-    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\nAm Anfang wächst A schneller: 1 500 Einwohner, bei B nur 4 % von 40 000 = 1 600, aber B startet tiefer. Weil B jedes Jahr mit 1,04 multipliziert, wird der jährliche Zuwachs von B immer größer.\n\n| Jahre | [[+]] A: 50 000 + 1 500 · t | [[++]] B: 40 000 · 1,04ᵗ |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\nDie Gleichung 40 000 · 1,04ᵗ = 50 000 + 1 500 · t kann man mit dem Logarithmus allein nicht lösen, weil t einmal in der Hochzahl und einmal als Faktor vorkommt. Hier helfen Technologie oder eine Tabelle: t ≈ 15,3. Nach gut 15 Jahren hat B mehr Einwohner als A.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | NLöse(40000*1.04^t = 50000 + 1500t, t) |\n| TI-Nspire CAS | solve(40000·1.04^t = 50000 + 1500·t, t) |\n| Grafik | beide Graphen zeichnen, Schnittpunkt bestimmen |\n\nDie Werkzeuge liefern auch eine negative Lösung t ≈ −22,1. Sie liegt vor dem Beobachtungsbeginn und ist hier ohne Bedeutung.\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum, egal wie klein der Prozentsatz und wie groß der Vorsprung ist."
+    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\n~ A(t) = 50 000 + 1 500 · t\n~ B(t) = 40 000 · 1,04ᵗ\n\nA hat am Anfang 10 000 Einwohner Vorsprung. Bei B wird aber der jährliche Zuwachs immer größer, weil 4 % von immer mehr genommen werden.\n\n| Jahre | [[+]] A | [[++]] B |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\nNach 16 Jahren hat B zum ersten Mal mehr Einwohner als A.\n\n**Kann man den Zeitpunkt auch berechnen?**\n\n[[Klick]]\n\n~ A(t) = B(t)\n~ 50 000 + 1 500 · t = 40 000 · 1,04ᵗ\n\nHier hilft der Logarithmus nicht, weil t auch außerhalb der Hochzahl vorkommt. Man braucht Technologie: t ≈ 15,3.\n\n**Mit Technologie:** NLöse(50000 + 1500t = 40000*1.04^t, t) im CAS von GeoGebra oder solve(50000+1500·t=40000·1.04^t,t) am TI-Nspire. Die negative Lösung t ≈ −22,1 liegt vor dem Beobachtungsbeginn.\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum."
    },
    {
     "typ": "text",
     "titel": "Welches Modell passt?",
-    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n| t in h | Menge in mg |\n| 0 | 200 |\n| 1 | 164 |\n| 2 | 134 |\n| 3 | 110 |\n| 4 | 90 |\n\n[[Klick]]\n\nDie Differenzen 36, 30, 24, 20 werden kleiner. Die Quotienten sind ungefähr gleich: 164 : 200 = 0,82, 134 : 164 ≈ 0,82, 110 : 134 ≈ 0,82, 90 : 110 ≈ 0,82. Ein exponentielles Modell passt: M(t) = 200 · 0,82ᵗ.\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n[[Bild ex5-messwerte]]\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte? Gleiche Differenzen sprechen für linear, gleiche Quotienten für exponentiell.\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
+    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen: 200, 164, 134, 110 und 90 mg. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n[[Klick]]\n\n[[Bild ex5-tab-mess]]\n\nDie Änderungen ΔM sind −36, −30, −24 und −20, also verschieden. Die Quotienten sind ungefähr gleich:\n\n~ 164 : 200 = 0,82\n~ 134 : 164 ≈ 0,82\n~ 110 : 134 ≈ 0,82\n\nEin exponentielles Modell passt:\n\n~ M(t) = 200 · 0,82ᵗ\n\n**Was bedeutet 0,82?**\n\n[[Klick]]\n\nPro Stunde bleiben etwa 82 % übrig. Das heißt, dass pro Stunde etwa 18 % abgebaut werden.\n\n[[Klick]]\n\n[[Bild ex5-messwerte]]\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte?\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
    },
    {
     "typ": "aufgaben",
@@ -3831,14 +3846,13 @@
     "aufgaben": [
      "m4-ex5-orte",
      "m4-ex5-modell",
-     "m4-ex5-angemessen",
-     "m4-ex5-schnitt"
+     "m4-ex5-angemessen"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex5-auto]]\n\n| Merkmal | linear | exponentiell |\n| pro Schritt | + k | · a |\n| Gleichung | k · x + d | c · aˣ |\n| Tabelle | gleiche Differenzen | gleiche Quotienten |\n| Abnahme | erreicht 0 | erreicht 0 nie |\n\nExponentielles Wachstum überholt auf lange Sicht jedes lineare Wachstum.\n\n| Aufgabe | Vorgehen |\n| Wann überholt …? | Gleichung mit Technologie lösen oder Tabelle |\n| Modell bewerten | Werte prüfen, Verhalten auf lange Sicht prüfen, Bereich angeben |\n\n**Typische Fehler:** „Um 3 % pro Jahr“ für linear halten. „10 % des Neupreises“ und „10 % des aktuellen Werts“ verwechseln. Ein Modell weit über den Bereich der Daten hinaus verwenden."
+    "text": "[[Bild ex5-auto]]\n\n| Merkmal | linear | exponentiell |\n| pro Schritt | + k | · a |\n| Gleichung | k · x + d | c · aˣ |\n| Tabelle | gleiches Δf | gleicher Quotient |\n| Abnahme | erreicht 0 | erreicht 0 nie |\n\nExponentielles Wachstum überholt auf lange Sicht jedes lineare Wachstum.\n\n| Aufgabe | Vorgehen |\n| Wann überholt …? | Gleichung mit Technologie lösen oder Tabelle |\n| Modell bewerten | Werte prüfen, Verhalten auf lange Sicht prüfen, Bereich angeben |\n\n**Typische Fehler:** „Um 3 % pro Jahr“ für linear halten. „10 % des Neupreises“ und „10 % des aktuellen Werts“ verwechseln. Ein Modell weit über den Bereich der Daten hinaus verwenden."
    },
    {
     "typ": "aufgaben",
@@ -3855,30 +3869,30 @@
  {
   "id": "v-m4-wf-grund",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
+  "v": 3,
+  "neu": "Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
   "titel": "Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
-  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
+  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Bogenlänge durch Radius, Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**\n\n[[Bild wf-riesenrad]]\n\n[[Klick]]\n\nBei 30° hilft das rechtwinkelige Dreieck mit der Speiche als Hypotenuse: h = 30 · sin 30° = 15 m. Nach 150° ist die Gondel auf der anderen Seite, aber genauso hoch wie bei 30°, denn die Speiche schließt dort mit der Achse ebenfalls 30° ein. Also ist die Gondel wieder 15 m über der Achse, und tatsächlich liefert der Taschenrechner 30 · sin 150° = 15.\n\n| Drehwinkel | [[+]] Höhe über der Achse |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\n[[Klick]]\n\nBei 270° ist die Gondel ganz unten, 30 m unter der Achse. Das schreiben wir als −30 m. Nach 360° beginnt alles von vorne.\n\nIn diesem Lernpfad lernst du, was sin und cos für beliebige Winkel bedeuten, wie man Winkel im **Bogenmaß** misst und wie daraus die **Sinusfunktion** und die **Cosinusfunktion** entstehen."
+    "text": "Ein Riesenrad hat einen Radius von 30 m. Am Rand leuchtet eine Lampe. Sie startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Lampe nach einer Drehung um 150°?**\n\n[[Klick]]\n\n[[Bild wf-riesenrad]]\n\nDie Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150° = 30° ein:\n\n~ h = 30 · sin 30° = 15\n\nDie Lampe ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:\n\n~ h = 30 · sin 150° = 15\n\n[[Klick]]\n\n| Drehwinkel | [[+]] Höhe |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\nBei 270° ist die Lampe 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne."
    },
    {
     "typ": "text",
     "titel": "Sinus und Cosinus am Einheitskreis",
-    "text": "Ein rechtwinkeliges Dreieck hat keinen Winkel von 150°. **Was bedeutet dann sin 150°?**\n\n[[Klick]]\n\n[[Animation einheitskreis]]\n\nMan nimmt einen Kreis mit Radius 1, den **Einheitskreis**. Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Zu jedem Winkel gehört ein Punkt P am Kreis.\n\nFür Winkel zwischen 0° und 90° gibt es ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Gegenkathete von α ist dann sin α, die Ankathete ist cos α. Also ist P = (cos α | sin α). Genau so legt man sin und cos für **jeden** Winkel fest.\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate des Punktes P am Einheitskreis.\n\n| α | [[+]] cos α | [[++]] sin α |\n| 0° | 1 | 0 |\n| 90° | 0 | 1 |\n| 180° | −1 | 0 |\n| 270° | 0 | −1 |\n| 360° | 1 | 0 |\n\n[[Klick]]\n\nDas Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.\n\n**Kurz nachgedacht:** Ist sin 200° positiv oder negativ?\n\n[[Klick]]\n\nNegativ: Bei 200° liegt P im 3. Quadranten, also unter der x-Achse."
+    "text": "Den Einheitskreis kennst du aus M3: ein Kreis mit Radius 1. **Wo liest man dort sin 150° und cos 150° ab?**\n\n[[Klick]]\n\n[[Animation einheitskreis]]\n\nDer Winkel α beginnt an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Er führt zum Punkt P am Kreis.\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate von P.\n\nDas Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.\n\n**Ist sin 200° positiv oder negativ?**\n\n[[Klick]]\n\nNegativ: Bei 200° liegt P unter der x-Achse.\n\n**Wie hängen sin α, cos α und tan α zusammen?**\n\n[[Klick]]\n\nIm Bild siehst du ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Katheten sind sin α und cos α (ohne Vorzeichen). Mit dem Satz des Pythagoras folgt:\n\n> **Zusammenhänge**\n> ~ sin²α + cos²α = 1\n> ~ tan α = [[sin α | cos α]]\n> Das gilt für jeden Winkel, beim Tangens muss cos α ≠ 0 sein."
    },
    {
     "typ": "text",
     "titel": "Das Bogenmaß",
-    "text": "Winkel misst du bisher in Grad. Die Zahl 360 für eine ganze Umdrehung ist aber willkürlich gewählt. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nEin Marienkäfer legt am Kreis Schnurstücke ab, jedes genau so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2 und so weiter. Um den ganzen Kreis passen 6 Stücke und noch ein kleiner Rest: genau 2π ≈ 6,28 Stücke, weil der Umfang 2π · r ist.\n\n[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Der Winkel im Bogenmaß gibt an, wie oft der Radius in den Bogen passt: Bogenlänge geteilt durch Radius.\n> Am Einheitskreis (r = 1) ist der Winkel im Bogenmaß gleich der Länge des Bogens.\n> ~ 360° = 2π\n\nDie Einheit heißt Radiant (rad). Meist lässt man sie weg: Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.\n\n**Kurz nachgedacht:** Wie viel Grad ist der Winkel 1 ungefähr?\n\n[[Klick]]\n\n360° : 2π ≈ 57,3°. Der Winkel 1 ist also etwas kleiner als 60°."
+    "text": "Winkel misst du bisher in Grad. Man kann sie auch mit der Bogenlänge messen, das ist das Bogenmaß.\n\n[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.\n\nDie Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.\n\n**Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\n~ α = [[b | r]] = [[60 | 30]] = 2\n\n**Wie groß ist der volle Winkel 360° im Bogenmaß?**\n\n[[Klick]]\n\nBeim vollen Winkel ist der Bogen b der ganze Kreis. Seine Länge ist der Umfang u = 2 · r · π:\n\n~ b = u = 2 · r · π\n~ α = [[b | r]] = [[2 · r · π | r]] = 2π\n\nAlso ist 360° = 2π.\n\n[[Klick]]\n\n**Wie berechnet man die Bogenlänge b, wenn man den Winkel kennt?**\n\n[[Klick]]\n\n~ α = [[b | r]] | · r\n~ b = α · r\n\n**Das ist der Vorteil von rad:** Die Bogenlänge ist einfach Winkel mal Radius. Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge."
    },
    {
     "typ": "text",
     "titel": "Grad und Bogenmaß umrechnen",
-    "text": "Ein runder Kuchen wird in 6 gleich große Stücke geschnitten. **Wie groß ist der Winkel eines Stücks in Grad und im Bogenmaß?**\n\n[[Klick]]\n\n360° : 6 = 60° und 2π : 6 = [[π | 3]] ≈ 1,05.\n\nWeil 180° dasselbe ist wie π, kannst du jeden Winkel umrechnen:\n\n| Grad | [[+]] Bogenmaß |\n| 0° | 0 |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n[[Klick]]\n\n> **Umrechnen**\n> ~ Bogenmaß = Grad · [[π | 180°]]\n> ~ Grad = Bogenmaß · [[180° | π]]\n> In Worten: 180° entsprechen π. Von Grad ins Bogenmaß multipliziert man mit π und dividiert durch 180°, vom Bogenmaß in Grad umgekehrt.\n\nEin Beispiel in die andere Richtung: 2,5 im Bogenmaß sind 2,5 · [[180° | π]] ≈ 143,2°.\n\nAm Taschenrechner stellst du dafür den Modus ein: DEG für Grad, RAD für Bogenmaß."
+    "text": "Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**\n\n[[Klick]]\n\n[[Bild wf-umrechnen]]\n\n~ 150° · [[π | 180°]] = [[5π | 6]] ≈ 2,62\n\n**Wie viel Grad hat der Winkel 2?**\n\n[[Klick]]\n\n~ 2 · [[180° | π]] ≈ 114,6°\n\n[[Klick]]\n\nDiese Winkel kommen oft vor:\n\n| Grad | [[+]] Bogenmaß |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n**Welchen Weg legt die Lampe bei der Drehung um 150° zurück?**\n\n[[Klick]]\n\n~ b = α · r = [[5π | 6]] · 30 ≈ 78,5\n\nSie legt etwa 78,5 m zurück."
    },
    {
     "typ": "aufgaben",
@@ -3886,25 +3900,23 @@
     "aufgaben": [
      "m4-wf1-tabelle",
      "m4-wf1-pizza",
-     "m4-wf1-rad",
-     "m4-wf1-zuord",
-     "m4-wf1-luecke"
+     "m4-wf1-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Vom Einheitskreis zur Sinusfunktion",
-    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | [[+]] sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n[[Klick]]\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
+    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nAm Einheitskreis ist der Bogen genau so lang wie der Winkel x in rad. Deshalb kann man den Bogen (violett) auf der x-Achse abrollen. Darüber zeichnet man die Höhe von P.\n\n| x | [[+]] sin x |\n| 0 | 0 |\n| [[π | 6]] | 0,5 |\n| [[π | 2]] | 1 |\n| [[5π | 6]] | 0,5 |\n| π | 0 |\n| [[3π | 2]] | −1 |\n| 2π | 0 |\n\n[[Klick]]\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Zu jedem Winkel x im Bogenmaß gehört die y-Koordinate von P am Einheitskreis.\n> Alle Werte liegen zwischen −1 und 1.\n\n**Für welche x zwischen 0 und 2π ist sin x negativ?**\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Cosinusfunktion",
-    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | [[+]] cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\n[[Klick]]\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
+    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | [[+]] cos x |\n| 0 | 1 |\n| [[π | 2]] | 0 |\n| π | −1 |\n| [[3π | 2]] | 0 |\n| 2π | 1 |\n\n[[Klick]]\n\n**Was hat der Cosinus mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Bild wf-verschoben]]\n\nBeide Graphen haben dieselbe Form. Der Sinus erreicht den Wert 1 bei [[π | 2]], der Cosinus schon bei 0.\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion."
    },
    {
     "typ": "text",
-    "titel": "Periode 2π und Werte mit Technologie",
-    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch** mit der **Periode** 2π.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n> Nach einer ganzen Umdrehung, also nach 2π, wiederholen sich alle Werte.\n\nWerte wie sin(2) berechnest du mit Technologie. Wichtig: Es muss im Bogenmaß gerechnet werden.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(2) eingeben, dann ≈ drücken. Ohne Gradzeichen rechnet GeoGebra im Bogenmaß, mit Gradzeichen in Grad. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Bogenmaß stellen. sin(2) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus RAD einstellen. |\n\nErgebnis: sin(2) ≈ 0,909.\n\n**Typischer Fehler:** Der Rechner steht auf Grad. Dann kommt sin(2°) ≈ 0,035 heraus."
+    "titel": "Die Periode 2π",
+    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Lampe?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Lampe beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein."
    },
    {
     "typ": "aufgaben",
@@ -3912,9 +3924,7 @@
     "aufgaben": [
      "m4-wf2-werte",
      "m4-wf2-graph",
-     "m4-wf2-rechner",
-     "m4-wf2-riesenrad",
-     "m4-wf2-2aus5"
+     "m4-wf2-riesenrad"
     ]
    },
    {
@@ -3937,61 +3947,64 @@
  {
   "id": "v-m4-wf-allg",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
+  "v": 3,
+  "neu": "Fassung 3: Federpendel als durchgehendes Beispiel, danach eigener Schritt „Allgemein“ mit Graph, weniger Aufgaben, ohne Netzspannung. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
   "titel": "Winkelfunktionen: Allgemeine Sinusfunktion",
-  "beschr": "Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω (Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.",
+  "beschr": "Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω (Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x) (FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):\n\n| t in s | f(t) in cm |\n| 0 | 0 |\n| [[π | 4]] ≈ 0,79 | 2 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| [[3π | 4]] ≈ 2,36 | −2 |\n| π ≈ 3,14 | 0 |\n\nNach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.\n\nIn diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest."
+    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab, 2 cm nach oben und 2 cm nach unten. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab:\n\n~ f(t) = 2 · sin(t)\n\n| t in s | [[+]] f(t) in cm |\n| 0 | 0 |\n| [[π | 2]] | 2 |\n| π | 0 |\n| [[3π | 2]] | −2 |\n| 2π | 0 |\n\nNach 2π ≈ 6,28 Sekunden ist eine Schwingung fertig, dann beginnt alles von vorne."
    },
    {
     "typ": "text",
-    "titel": "Die Amplitude r",
-    "text": "Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | sin(t) | [[+]] 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 1 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −1 | −3 |\n| 2π | 0 | 0 |\n\n[[Klick]]\n\nJeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\n> **Amplitude**\n> ~ f(t) = r · sin(t)\n> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.\n> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.\n\n**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?\n\n[[Klick]]\n\nHalb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich."
+    "titel": "Weiter ausgelenkt",
+    "text": "Der Körper wird 3 cm statt 2 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | 2 · sin(t) | [[+]] 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 2 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −2 | −3 |\n| 2π | 0 | 0 |\n\n[[Klick]]\n\nDie Kurve wird höher und tiefer. Die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\nDie größte Auslenkung heißt **Amplitude**: zuerst 2 cm, dann 3 cm."
    },
    {
     "typ": "text",
-    "titel": "ω und die Periode T",
-    "text": "Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**\n\n[[Klick]]\n\n| t | [[+]] 2t | [[++]] sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 1 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −1 |\n| π | 2π | 0 |\n\n[[Klick]]\n\nBei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.\n\n[[Animation wfparam]]\n\n> **Kreisfrequenz ω und Periode T**\n> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.\n> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).\n\n**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?\n\n[[Klick]]\n\nT = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung."
+    "titel": "Schneller schwingen",
+    "text": "Mit einer härteren Feder schwingt der Körper schneller: g(t) = 2 · sin(2t). **Wie lange dauert jetzt eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-omega]]\n\n| t | [[+]] 2t | [[++]] 2 · sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 2 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −2 |\n| π | 2π | 0 |\n\n[[Klick]]\n\nEine Schwingung ist fertig, wenn in der Klammer 2π steht. Die Dauer T heißt **Periode**:\n\n~ 2 · T = 2π | : 2\n~ T = π ≈ 3,14\n\nEine Schwingung dauert nur noch etwa 3,14 s. Im Intervall [0; 2π] liegen jetzt zwei Schwingungen statt einer."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: f(t) = r · sin(ω · t)",
+    "text": "Statt der Amplitude 2 schreibt man r, statt der Zahl vor t schreibt man ω (griechisch „omega“). **Wie lange dauert dann eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-allg]]\n\n~ ω · T = 2π | : ω\n~ T = [[2π | ω]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> r ist die Amplitude, der größte Funktionswert.\n> ω ist die Anzahl der Schwingungen in [0; 2π].\n> T ist die Periode, die Dauer einer Schwingung, zum Beispiel von einem Berg zum nächsten:\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik Kreisfrequenz. In der Mathematik schreibt man meist x statt t und andere Buchstaben für die Parameter. Gemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| Funktion | r · sin(ω · t) | a · sin(b · x) |\n| Amplitude | r | a |\n| Anzahl der Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was bewirken r und ω?",
+    "text": "In der Animation kannst du r und ω mit den Reglern verändern. **Was passiert mit dem Graphen, wenn ω größer wird? Und was macht r?**\n\n[[Klick]]\n\n[[Animation wfparam]]\n\n> **Wirkung von r und ω**\n> Großes r: Der Graph wird in y-Richtung gestreckt.\n> Großes ω: Der Graph wird in t-Richtung gestaucht. Je größer ω, desto kürzer dauert eine Schwingung."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Amplitude, ω und Periode",
     "aufgaben": [
      "m4-wf3-tabelle",
-     "m4-wf3-ablesen",
      "m4-wf3-periode",
-     "m4-wf3-zuord",
-     "m4-wf3-luecke"
+     "m4-wf3-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Parameter aus dem Graphen ablesen",
-    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\n| Was ablesen? | [[+]] Ergebnis |\n| höchster Funktionswert | a = 1,5 |\n| Schwingungen in [0; 2π] | b = 2 |\n| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |\n\n[[Klick]]\n\nAlso ist f(x) = 1,5 · sin(2x).\n\nIn der Physik schreibt man die Zeit t und die Parameter r und ω:\n\n~ f(t) = r · sin(ω · t)\n\nIn der Mathematik schreibt man meist x und die Parameter a und b:\n\n~ f(x) = a · sin(b · x)\n\nGemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| größter Funktionswert (Amplitude) | r | a |\n| Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |\n\n**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?\n\n[[Klick]]\n\na = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x)."
-   },
-   {
-    "typ": "text",
-    "titel": "Netzspannung",
-    "text": "Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-netz]]\n\n| Frage | [[+]] Antwort |\n| höchste Spannung | Amplitude 325 V |\n| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |\n| Schwingungen pro Sekunde | 1 : 0,02 = 50 |\n\n[[Klick]]\n\nDie 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.\n\nWerte berechnest du mit Technologie, wieder im Bogenmaß:\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |\n| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |\n\nNach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.\n\n**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?\n\n[[Klick]]\n\nNach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1."
+    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\nDer höchste Funktionswert ist 1,5, also ist a = 1,5.\n\nIm Intervall [0; 2π] liegen zwei Schwingungen, also ist b = 2. Kontrolle: Eine Schwingung dauert π.\n\n~ b = [[2π | T]] = [[2π | π]] = 2\n\nDie Funktionsgleichung lautet:\n\n~ f(x) = 1,5 · sin(2x)\n\n**Ein anderer Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?**\n\n[[Klick]]\n\n~ a = 4\n~ b = [[2π | 4π]] = 0,5\n~ f(x) = 4 · sin(0,5x)"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Ablesen und Kontexte",
     "aufgaben": [
+     "m4-wf3-ablesen",
      "m4-wf4-ab",
      "m4-wf4-riesenrad",
-     "m4-wf4-schaukel",
      "m4-wf4-2aus5"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild wf-allg-ueberblick]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
+    "text": "[[Bild wf-allg]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
    },
    {
     "typ": "aufgaben",
@@ -4008,20 +4021,20 @@
  {
   "id": "v-m5-grundbegriffe",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe im Selbsttest (Anzahl der Steine gesucht). Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.",
   "titel": "Grundbegriffe der Wahrscheinlichkeit",
   "beschr": "Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), relative Häufigkeit am Klemmbaustein und Gesetz der großen Zahlen mit Würfel-Simulation. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensumme 7 wirft, bekommt einen Bonus. Tom überlegt: „Die Augensumme kann 2, 3, … oder 12 sein, das sind 11 Möglichkeiten. Also ist die Wahrscheinlichkeit für die 7 genau [[1 | 11]].“\n\n**Hat Tom recht?**\n\n[[Klick]]\n\nFür die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man Wahrscheinlichkeiten richtig begründet, lernst du hier Schritt für Schritt: zuerst die Begriffe an einem Würfel, dann die Laplace-Wahrscheinlichkeit, dann Toms zwei Würfel und zum Schluss, was man tut, wenn man nicht abzählen kann."
+    "text": "Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensumme 7 wirft, bekommt einen Bonus. Tom überlegt: „Die Augensumme kann 2, 3, … oder 12 sein, das sind 11 Möglichkeiten. Also ist die Wahrscheinlichkeit für die 7 genau [[1 | 11]].“\n\n**Hat Tom recht?**\n\n[[Klick]]\n\nFür die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man es richtig rechnet, lernst du hier zuerst an einem Würfel, dann an Toms zwei Würfeln."
    },
    {
     "typ": "text",
     "titel": "Zufallsexperiment und Grundraum",
-    "text": "Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**\n\n[[Klick]]\n\nVorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.\n\nAlle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“. Beim Würfel ist\n\n~ Ω = {1, 2, 3, 4, 5, 6}\n~ |Ω| = 6\n\n> **Grundraum**\n> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. |Ω| ist die Anzahl seiner Elemente.\n\nWeitere Zufallsexperimente vom Spieleabend:\n\n| Zufallsexperiment | [[+]] Grundraum Ω | [[++]] |Ω| |\n| Münze werfen | {Kopf, Zahl} | 2 |\n| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |\n| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |\n\n[[Bild zufallsgeraete]]"
+    "text": "Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**\n\n[[Klick]]\n\nVorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.\n\nAlle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“. Beim Würfel ist\n\n~ Ω = {1, 2, 3, 4, 5, 6}\n~ |Ω| = 6\n\n> **Grundraum**\n> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. |Ω| ist die Anzahl seiner Elemente.\n\n[[Bild zufallsgeraete]]\n\nWeitere Zufallsexperimente vom Spieleabend: eine Münze werfen, ein Glücksrad mit den Feldern 1 bis 8 drehen, einen Spielstein aus einem Säckchen ziehen.\n\n| Experiment | [[+]] Ω | [[++]] |Ω| |\n| Münze | {Kopf, Zahl} | 2 |\n| Glücksrad | {1, 2, …, 8} | 8 |\n| Säckchen | {rot, blau, gelb} | 3 |"
    },
    {
     "typ": "text",
@@ -4031,7 +4044,7 @@
    {
     "typ": "text",
     "titel": "Die Laplace-Wahrscheinlichkeit",
-    "text": "Bei einem fairen Würfel ist keine Augenzahl bevorzugt: Alle sechs Ausgänge sind **gleich wahrscheinlich**. **Wie wahrscheinlich ist dann eine gerade Zahl?**\n\n[[Klick]]\n\n3 der 6 gleich wahrscheinlichen Ausgänge sind günstig:\n\n~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %\n\nP steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.\n\n[[Bild portraet-laplace]]\n\n> **Laplace-Wahrscheinlichkeit**\n> Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:\n> ~ P(E) = [[|E| | |Ω|]] = [[Anzahl der günstigen Ausgänge | Anzahl der möglichen Ausgänge]]\n> Jede Wahrscheinlichkeit liegt zwischen 0 und 1, also zwischen 0 % und 100 %. Das sichere Ereignis hat die Wahrscheinlichkeit 1, das unmögliche 0.\n\n**Probier es aus:** Wie wahrscheinlich ist eine Primzahl? Und mindestens 5?\n\n[[Klick]]\n\n~ P(Primzahl) = [[3 | 6]] = 0,5\n~ P(mindestens 5) = [[2 | 6]] = [[1 | 3]] ≈ 33,3 %"
+    "text": "Bei einem fairen Würfel ist keine Augenzahl bevorzugt: Alle sechs Ausgänge sind **gleich wahrscheinlich**. **Wie wahrscheinlich ist dann eine gerade Zahl?**\n\n[[Klick]]\n\n3 der 6 gleich wahrscheinlichen Ausgänge sind günstig:\n\n~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %\n\n[[Bild portraet-laplace]]\n\nP steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.\n\n> **Laplace-Wahrscheinlichkeit**\n> Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:\n> ~ P(E) = [[|E| | |Ω|]] = [[Anzahl der günstigen Ausgänge | Anzahl der möglichen Ausgänge]]\n> Jede Wahrscheinlichkeit liegt zwischen 0 und 1, also zwischen 0 % und 100 %. Das sichere Ereignis hat die Wahrscheinlichkeit 1, das unmögliche 0.\n\n**Probier es aus:** Wie wahrscheinlich ist eine Primzahl? Und mindestens 5?\n\n[[Klick]]\n\n~ P(Primzahl) = [[3 | 6]] = 0,5\n~ P(mindestens 5) = [[2 | 6]] = [[1 | 3]] ≈ 33,3 %"
    },
    {
     "typ": "aufgaben",
@@ -4050,26 +4063,25 @@
    {
     "typ": "text",
     "titel": "Zurück zu Tom: zwei Würfel",
-    "text": "Jetzt kannst du Tom antworten. Die Augensummen 2 bis 12 sind **nicht** gleich wahrscheinlich. Gleich wahrscheinlich sind aber die **Paare**: Ein roter und ein blauer Würfel zeigen zum Beispiel (3, 4), also rot 3 und blau 4. **Wie viele solche Paare gibt es?**\n\n[[Klick]]\n\nZu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:\n\n~ Ω = {(1, 1), (1, 2), …, (6, 6)}\n~ |Ω| = 36\n\n[[Bild augenpaare]]\n\nDie Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:\n\n| Ereignis als Menge | Anzahl |\n| A₇ = {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)} | 6 |\n| A₁₂ = {(6, 6)} | 1 |\n\nDamit gilt:\n\n~ P(A₇) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %\n~ P(A₁₂) = [[1 | 36]] ≈ 2,8 %\n\nTom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide."
+    "text": "Jetzt kannst du Tom antworten. Die Augensummen 2 bis 12 sind **nicht** gleich wahrscheinlich. Gleich wahrscheinlich sind aber die **Paare**: Ein roter und ein blauer Würfel zeigen zum Beispiel (3, 4), also rot 3 und blau 4. **Wie viele solche Paare gibt es?**\n\n[[Klick]]\n\nZu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:\n\n[[Bild augenpaare-n]]\n\n~ Ω = {(1, 1), (1, 2), (1, 3), …, (1, 6),\n~ [[leer {]](2, 1), (2, 2), (2, 3), …, (2, 6),\n~ [[leer {]]…\n~ [[leer {]](6, 1), (6, 2), (6, 3), …, (6, 6)}\n~ |Ω| = 36\n\nDie Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:\n\n| Ereignis als Menge | Anzahl |\n| A₇ = {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)} | 6 |\n| A₁₂ = {(6, 6)} | 1 |\n\nDamit gilt:\n\n~ P(A₇) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %\n~ P(A₁₂) = [[1 | 36]] ≈ 2,8 %\n\nTom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Zwei Würfel",
     "aufgaben": [
      "m5-gb-summe10",
-     "m5-gb-pasch",
-     "m5-gb-laplace"
+     "m5-gb-pasch"
     ]
    },
    {
     "typ": "text",
     "titel": "Wenn man nicht abzählen kann",
-    "text": "Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er auf den Noppen, also mit den Noppen nach unten?**\n\n[[Bild baustein]]\n\n[[Klick]]\n\nAbzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:\n\n| Lage | Anzahl | [[+]] relative Häufigkeit |\n| Noppen oben | 14 | 0,28 |\n| Noppen unten | 17 | 0,34 |\n| lange Seite | 15 | 0,30 |\n| kurze Seite | 4 | 0,08 |\n| Summe | 50 | 1 |\n\n[[Klick]]\n\nDie **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.\n\nMia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35. Das passt zur Physik: Auf den Noppen liegt der Schwerpunkt am tiefsten, weil die Oberseite mit den Noppen schwerer ist als die hohle Unterseite. Mit einem anderen Baustein oder einer anderen Unterlage kann der Wert etwas anders ausfallen.\n\n> **Relative Häufigkeit**\n> Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit\n> ~ h = [[k | n]]\n> Bei vielen Versuchen ist h ein guter Schätzwert für die Wahrscheinlichkeit P dieses Ausgangs."
+    "text": "Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er auf den Noppen, also mit den Noppen nach unten?**\n\n[[Bild baustein]]\n\n[[Klick]]\n\nAbzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:\n\n| Lage | Anzahl | [[+]] relative Häufigkeit |\n| Noppen oben | 14 | 0,28 |\n| Noppen unten | 17 | 0,34 |\n| lange Seite | 15 | 0,30 |\n| kurze Seite | 4 | 0,08 |\n| Summe | 50 | 1 |\n\n[[Klick]]\n\nDie **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.\n\nMia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35.\n\n> **Relative Häufigkeit**\n> Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit\n> ~ h = [[k | n]]\n> Bei vielen Versuchen ist h ein guter Schätzwert für die Wahrscheinlichkeit P dieses Ausgangs."
    },
    {
     "typ": "text",
     "titel": "Das Gesetz der großen Zahlen",
-    "text": "Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.\n\n[[Animation augensumme]]\n\n[[Klick]]\n\nNach 10 Würfen springt die relative Häufigkeit noch wild. Nach 1 000 Würfen liegt sie meist nahe bei 0,167, aber fast nie genau darauf.\n\n> **Gesetz der großen Zahlen**\n> Bei sehr vielen Versuchen pendelt sich die relative Häufigkeit h bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen\n> ~ P ≈ h\n> und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\nBeim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,35 = 350-mal auf den Noppen.\n\n**Denkfalle:** Kam lange keine 7, ist sie trotzdem nicht „fällig“. Die Würfel haben kein Gedächtnis."
+    "text": "Bei Toms zwei Würfeln kennt man die Wahrscheinlichkeit: P(A₇) = [[1 | 6]] ≈ 0,167. **Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.\n\n[[Animation augensumme]]\n\n[[Klick]]\n\nNach 10 Würfen springt die relative Häufigkeit noch wild. Nach 1 000 Würfen liegt sie meist nahe bei 0,167, aber fast nie genau darauf.\n\n> **Gesetz der großen Zahlen**\n> Bei sehr vielen Versuchen pendelt sich die relative Häufigkeit h bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen\n> ~ P ≈ h\n> und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\nBeim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,35 = 350-mal auf den Noppen.\n\n**Denkfalle:** Kam lange keine 7, ist sie trotzdem nicht „fällig“. Die Würfel haben kein Gedächtnis."
    },
    {
     "typ": "aufgaben",
@@ -4090,7 +4102,7 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-gb-st-2aus5",
-     "m5-gb-st-luecke",
+     "m5-gb-st-steine",
      "m5-gb-st-wuerfelspiel"
     ]
    }
@@ -4099,15 +4111,15 @@
  {
   "id": "v-m5-mehrstufig",
   "m": 5,
-  "v": 6,
-  "neu": "Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "v": 7,
+  "neu": "Fassung 7: Bilder neben dem Text, „Mehr als zwei Farben“ ist ein eigener Schritt mit „genau eine rote“, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Gegenereignis. Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\n**Probier es aus:** Klick dich zuerst Zug für Zug durch ein Spiel und schau Nora zu. Dann spiel 100-mal: Kommst du auch auf etwa 40 Spiele mit rotem erstem Gummibärli und etwa 16 mit Preis?\n\n[[Animation gummiziehen]]\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
+    "text": "[[Bild schuessel]]\n\nBeim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\n**Probier es aus:** Klick dich zuerst Zug für Zug durch ein Spiel und schau Nora zu. Dann spiel 100-mal: Kommst du auch auf etwa 40 Spiele mit rotem erstem Gummibärli und etwa 16 mit Preis?\n\n[[Animation gummiziehen]]\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. Man rechnet sie mit einem **Baumdiagramm**."
    },
    {
     "typ": "text",
@@ -4131,26 +4143,30 @@
    {
     "typ": "text",
     "titel": "Ohne Zurücklegen",
-    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n**Klick dich Zug für Zug durch Toms Spiel:** Schau, was nach dem ersten Zug in der Schüssel fehlt.\n\n[[Animation baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusammen ergeben 1.\n\n~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Mehr als zwei Farben:** In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**\n\n[[Klick]]\n\nMit allen drei Farben hat der Baum schon 9 Pfade:\n\n[[Bild baum-3farben]]\n\nFür „zwei rote“ zählt aber nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade:\n\n[[Bild baum-rot-nichtrot]]\n\n~ P(r, r) = 0,2 · 0,2 = 0,04\n\nBeide Bäume liefern dasselbe Ergebnis, der zweite ist viel einfacher.\n\n> **Tipp bei mehr als zwei Farben**\n> Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste."
+    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n**Klick dich Zug für Zug durch Toms Spiel:** Schau, was nach dem ersten Zug in der Schüssel fehlt.\n\n[[Animation baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusammen ergeben 1.\n\n~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch."
+   },
+   {
+    "typ": "text",
+    "titel": "Mehr als zwei Farben",
+    "text": "In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**\n\n[[Klick]]\n\n[[Bild baum-3farben]]\n\nMit allen drei Farben hat der Baum schon 9 Pfade. Für „zwei rote“ braucht man nur einen davon:\n\n~ P(r, r) = 0,2 · 0,2 = 0,04\n\n**Und genau eine rote?** Dafür wären es im großen Baum vier Pfade.\n\n[[Klick]]\n\n[[Bild baum-rot-nichtrot]]\n\nHier zählt nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ (n) zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade, zwei davon gehören zu „genau eine rote“:\n\n~ P(genau eine rote) = P(r, n) + P(n, r)\n~ = 0,2 · 0,8 + 0,8 · 0,2 = 0,32\n\n> **Tipp bei mehr als zwei Farben**\n> Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Additionsregel und ohne Zurücklegen",
     "aufgaben": [
      "m5-mz-genau1",
-     "m5-mz-ohne",
-     "m5-mz-luecke"
+     "m5-mz-ohne"
     ]
    },
    {
     "typ": "text",
     "titel": "Drei Stufen: der unvollständige Baum",
-    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n[[Bild baum-fest]]\n\n~ P(genau zwei Gewinne) = P(G, G, N) + P(G, N, G) + P(N, G, G)\n~ = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
+    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\n[[Bild baum-fest]]\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n~ P(genau zwei Gewinne) = P(G, G, N) + P(G, N, G) + P(N, G, G)\n~ = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
    },
    {
     "typ": "text",
     "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne. Im vollständigen Baum sind das 7 der 8 Pfade:\n\n[[Bild baum-fest-voll]]\n\nViel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad, als Menge {(N, N, N)}:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle 8 Pfade zusammen ergeben 1:\n\n~ 0,04 + 0,16 + 0,06 + 0,24 + 0,04 + 0,16 + 0,06 + 0,24 = 1\n\nAlso gilt\n\n~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | [[+]] Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n[[Klick]]\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
+    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne. Im vollständigen Baum sind das 7 der 8 Pfade:\n\n[[Bild baum-fest-voll]]\n\nViel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad, als Menge {(N, N, N)}:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle 8 Pfade zusammen ergeben 1. Also gilt:\n\n~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | [[+]] Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n[[Klick]]\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
    },
    {
     "typ": "aufgaben",
@@ -4158,6 +4174,7 @@
     "aufgaben": [
      "m5-mz-sechser",
      "m5-mz-muenze3",
+     "m5-mz-gegen-p",
      "m5-mz-rueckwaerts"
     ]
    },
@@ -4171,7 +4188,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-mz-st-2aus5",
-     "m5-mz-st-luecke",
      "m5-mz-st-ampel"
     ]
    }
@@ -4180,15 +4196,15 @@
  {
   "id": "v-m5-daten",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, kürzere Tabellen, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Kreisdiagramm. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
   "titel": "Daten darstellen",
   "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:\n\n| Aufgabe | bei Lea |\n| Daten erheben | 20 Studierende befragen |\n| Daten auswerten | zählen und Anteile berechnen |\n| Daten darstellen | Tabellen und Diagramme |"
+    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Lea wertet sie aus, indem sie zählt und Anteile berechnet. Dann stellt sie die Ergebnisse in Tabellen und Diagrammen dar."
    },
    {
     "typ": "text",
@@ -4198,7 +4214,7 @@
    {
     "typ": "text",
     "titel": "Die Häufigkeitstabelle",
-    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |\n| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |\n| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |\n| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |\n| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
+    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n7 von 20 kommen mit dem Bus, das ist ein Anteil von [[7 | 20]] = 0,35 = 35 %. Ebenso rechnet Lea bei den anderen Verkehrsmitteln:\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | 0,35 = 35 % |\n| Auto | 5 | 0,25 = 25 % |\n| Rad | 4 | 0,2 = 20 % |\n| Zug | 3 | 0,15 = 15 % |\n| zu Fuß | 1 | 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
    },
    {
     "typ": "text",
@@ -4211,7 +4227,7 @@
     "aufgaben": [
      "m5-st-tabelle",
      "m5-st-ordinal",
-     "m5-st-kreis"
+     "m5-st-buchst"
     ]
    },
    {
@@ -4222,7 +4238,7 @@
    {
     "typ": "text",
     "titel": "Klassen und Histogramm",
-    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit H der Klasse:\n> ~ Höhe = [[H | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nManchmal steht in der Angabe, dass die Fläche die **relative** Häufigkeit h ist. Dann rechnet man genauso mit h statt H, und alle Flächen zusammen ergeben 1."
    },
    {
     "typ": "text",
@@ -4241,14 +4257,13 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = Häufigkeit (absolut oder relativ), Höhe = [[H | Klassenbreite]] bzw. [[h | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-st-st-2aus5",
-     "m5-st-st-luecke",
      "m5-st-st-handy"
     ]
    }
@@ -4257,15 +4272,15 @@
  {
   "id": "v-m5-zentral",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
   "titel": "Mittelwert, Median und Modus",
   "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |\n\nIn diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt."
+    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |"
    },
    {
     "typ": "text",
@@ -4275,7 +4290,7 @@
    {
     "typ": "text",
     "titel": "Der Median",
-    "text": "Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.\n\n**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\nBei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.\n\n> **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.\n\nIn der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“."
+    "text": "Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.\n\n**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\n**Und bei einer ungeraden Anzahl?** Sieben Lehrkräfte brauchen 18, 5, 25, 12, 40, 10 und 20 Minuten.\n\n[[Klick]]\n\n[[Bild median-ungerade]]\n\nZuerst ordnen: 5, 10, 12, 18, 20, 25, 40. Jetzt gibt es genau einen mittleren Wert, den 4. Der Median ist 18 min.\n\n> **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.\n\nIn der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“."
    },
    {
     "typ": "aufgaben",
@@ -4283,13 +4298,14 @@
     "aufgaben": [
      "m5-zm-mittel",
      "m5-zm-median",
-     "m5-zm-summe"
+     "m5-zm-summe",
+     "m5-zm-buchst"
     ]
    },
    {
     "typ": "text",
     "titel": "Ausreißer",
-    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\n[[Animation ausreisser]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum."
    },
    {
     "typ": "text",
@@ -4298,13 +4314,8 @@
    },
    {
     "typ": "text",
-    "titel": "Mittel aus einer Häufigkeitstabelle",
-    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | [[+]] a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| Summe | 20 | 76 |\n\n[[Klick]]\n\n~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]\n~ x̄ = [[76 | 20]] = 3,8\n\nAlso kommen die Studierenden im Mittel an 3,8 Abenden. Man kann die Division durch 20 auch auf jeden Summanden verteilen: 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]. Die Brüche [[2 | 20]] = 0,1, [[4 | 20]] = 0,2, … sind genau die relativen Häufigkeiten:\n\n~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2\n~ x̄ = 3,8\n\nJeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).\n\n> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n> ~ x̄ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …\n> ~ x̄ = a₁ · h₁ + a₂ · h₂ + …\n> Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt."
-   },
-   {
-    "typ": "text",
     "titel": "Das gewichtete Mittel",
-    "text": "In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**\n\n[[Klick]]\n\nNein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:\n\n| Gruppe | Anzahl · Mittel | [[+]] Summe in € |\n| Büro | 150 · 3000 | 450 000 |\n| Produktion | 340 · 2000 | 680 000 |\n| Führung | 10 · 7000 | 70 000 |\n| alle | 500 | 1 200 000 |\n\n[[Klick]]\n\n~ x̄ = 1 200 000 € : 500 = 2400 €\n\nDas mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so: 0,3 · 3000 = 900, 0,68 · 2000 = 1360 und 0,02 · 7000 = 140, also\n\n~ x̄ = 900 + 1360 + 140 = 2400\n\n> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel."
+    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | [[+]] a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| Summe | 20 | 76 |\n\n[[Klick]]\n\n~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]\n~ = 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]\n~ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2\n~ = 0,2 + 0,6 + 2 + 1\n~ = 3,8\n\n[[Klick]]\n\nDie Studierenden kommen also im Mittel an 3,8 Abenden. Mit den Summen aus der Tabelle erhält man dasselbe: 76 : 20 = 3,8.\n\nDie Zahlen 0,1; 0,2; 0,5 und 0,2 sind die **relativen Häufigkeiten**. Jeder Wert wird mit seinem Anteil gewichtet. Darum heißt x̄ **gewichtetes arithmetisches Mittel** (auch gewogenes Mittel).\n\n> **Gewichtetes Mittel** der Werte a₁, a₂, … mit den absoluten Häufigkeiten H₁, H₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n> ~ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …\n> ~ = a₁ · h₁ + a₂ · h₂ + …\n> Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.\n\n[[Klick]]\n\n**Genauso rechnet man mit Gruppen.** In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**\n\n[[Klick]]\n\nNein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man addiert alle Gehälter und dividiert durch 500:\n\n~ x̄ = [[3000 · 150 + 2000 · 340 + 7000 · 10 | 500]]\n~ = 3000 · [[150 | 500]] + 2000 · [[340 | 500]] + 7000 · [[10 | 500]]\n~ = 3000 · 0,3 + 2000 · 0,68 + 7000 · 0,02\n~ = 900 + 1360 + 140\n~ = 2400\n\n[[Klick]]\n\nDas mittlere Gehalt ist 2400 €, nicht 4000 €. Die Führungskräfte sind nur 2 % der Beschäftigten, ihre hohen Gehälter fallen kaum ins Gewicht.\n\nDie Werte sind hier die Mittel der Gruppen, die Häufigkeiten sind die Gruppengrößen. Nur bei gleich großen Gruppen darf man die Gruppenmittel einfach mitteln."
    },
    {
     "typ": "aufgaben",
@@ -4318,14 +4329,13 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |\n| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |\n\nMittel aus einer Häufigkeitstabelle:\n\n~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n~ x̄ = a₁ · h₁ + a₂ · h₂ + …\n\nGewichtetes Mittel aus Gruppen:\n\n~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| gewichtetes Mittel | jeder Wert zählt so oft, wie er vorkommt; jede Gruppe zählt nach ihrer Größe |\n\nGewichtetes Mittel:\n\n~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n~ = a₁ · h₁ + a₂ · h₂ + …\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-zm-st-zuord",
-     "m5-zm-st-luecke",
      "m5-zm-st-gewichtet",
      "m5-zm-st-pizza"
     ]
@@ -4335,15 +4345,15 @@
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |\n\nIn diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen."
+    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |"
    },
    {
     "typ": "text",
@@ -4358,7 +4368,7 @@
    {
     "typ": "text",
     "titel": "Der Boxplot",
-    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
+    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\n[[Animation boxplot]]\n\nÜber einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
    },
    {
     "typ": "aufgaben",
@@ -4377,33 +4387,33 @@
    {
     "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nSo heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.\n\n**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.\n\n**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel dieser **Abweichungsquadrate** heißt **empirische Varianz** s²:\n\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n\nIn der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².\n\n**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will."
    },
    {
     "typ": "text",
     "titel": "Werte verschieben und strecken",
-    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n[[Bild verschieben]]\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
+    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\n[[Bild verschieben]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Streuung berechnen und vergleichen",
     "aufgaben": [
      "m5-sb-varianz",
-     "m5-sb-transform",
+     "m5-sb-buchst",
      "m5-sb-vergleich"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der Abweichungs­quadrate, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √(s²), in der Einheit der Daten, z. B. Max: 2 min |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √(s²)\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-sb-st-zuord",
-     "m5-sb-st-luecke",
+     "m5-sb-st-fehlt",
      "m5-sb-st-kassen"
     ]
    }
@@ -4412,30 +4422,30 @@
  {
   "id": "v-m5-vektoren3d",
   "m": 5,
-  "v": 5,
-  "neu": "Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "v": 6,
+  "neu": "Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
   "titel": "Vektoren im Raum",
   "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Die Spinne Lotti wohnt in der hinteren linken Ecke ihres Zimmers, ganz unten am Boden. Mitten im Zimmer schwirrt eine Fliege. **Wie kann Lotti mit Zahlen genau angeben, wo die Fliege ist?**\n\n[[Klick]]\n\n[[Bild zimmer]]\n\nIn der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).\n\nIn diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren."
+    "text": "Die Spinne Lotti wohnt in der hinteren linken Ecke ihres Zimmers, ganz unten am Boden. Mitten im Zimmer schwirrt eine Fliege. **Wie kann Lotti mit Zahlen genau angeben, wo die Fliege ist?**\n\n[[Klick]]\n\n[[Bild zimmer]]\n\nIn der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben:\n\n~ F = (4 | 4 | 2)\n\nAlles, was du über Vektoren in der Ebene weißt, gilt auch im Raum, nur mit einer Koordinate mehr."
    },
    {
     "typ": "text",
     "titel": "Punkte im Raum",
-    "text": "Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**\n\n[[Klick]]\n\n| Achse | Richtung | [[+]] Koordinate von F |\n| x-Achse | nach vorne | 4 |\n| y-Achse | nach rechts | 4 |\n| z-Achse | nach oben | 2 |\n\n[[Klick]]\n\nZur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.\n\n**Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.\n\n[[Animation raum3d]]\n\n> **Punkte im Raum**\n> [[Bild mb3-punkt]]\n> Ein Punkt im Raum hat drei Koordinaten:\n> ~ P = (p₁ | p₂ | p₃)\n> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0)."
+    "text": "Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate von F = (4 | 4 | 2) gehört zu welcher Richtung?**\n\n[[Klick]]\n\n[[Animation raum3d]]\n\n| Achse | Richtung | [[+]] Koordinate von F |\n| x-Achse | nach vorne | 4 |\n| y-Achse | nach rechts | 4 |\n| z-Achse | nach oben | 2 |\n\n[[Klick]]\n\nDirekt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.\n\n**Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.\n\n> **Punkte im Raum**\n> [[Bild mb3-punkt]]\n> ~ P = (p₁ | p₂ | p₃)\n> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse."
    },
    {
     "typ": "text",
     "titel": "Vom Punkt zum Vektor",
-    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene (aus dem Lernpfad **Punkte und Vektoren** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\n| Koordinate | Bedeutung |\n| 1. Koordinate −1 | 1 m nach hinten |\n| 2. Koordinate −2 | 2 m nach links |\n| 3. Koordinate 1 | 1 m hinauf |\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]\n~ = [[vek 3; 2; 3]] = L\n\n> **Vektor zwischen zwei Punkten**\n> [[Bild mb3-vektor]]\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)\n> Ein Vektor im Raum hat drei Koordinaten."
+    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene gilt Spitze minus Schaft:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\nDie Fliege fliegt also 1 m nach hinten, 2 m nach links und 1 m hinauf.\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]]\n\n> **Vektor zwischen zwei Punkten**\n> [[Bild mb3-vektor]]\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)"
    },
    {
     "typ": "text",
     "titel": "Wie lang ist der Faden?",
-    "text": "Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**\n\n[[Klick]]\n\nZwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.\n\n[[Animation betrag3d]]\n\n~ |[[→OG]]| = √(4² + 4²) = √32\n~ |[[→OF]]| = √(32 + 2²) = √36 = 6\n\nDer Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:\n\n~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45\n\nDie Fliege fliegt also etwa 2,45 m weit.\n\n> **Länge (Betrag) eines Vektors im Raum**\n> [[Bild mb3-laenge]]\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> Der Abstand zweier Punkte A und B ist die Länge von [[→AB]]."
+    "text": "Bei der Lampe schwirren am Abend die meisten Fliegen. Lotti spannt darum einen Faden von ihrer Ecke O direkt zur Lampe L = (3 | 2 | 3). **Wie lang muss der Faden sein?**\n\n[[Klick]]\n\n[[Animation betrag3d]]\n\nZwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (3 | 2 | 0) unter der Lampe, dann von G senkrecht hinauf zu L. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.\n\n~ |[[→OG]]| = √(3² + 2²) = √13\n~ |[[→OL]]| = √(13 + 3²) = √22 ≈ 4,69\n\n[[Klick]]\n\nIn einem Schritt gerechnet:\n\n~ |[[→OL]]| = √(3² + 2² + 3²) = √22 ≈ 4,69\n\nDer Faden ist rund 4,7 m lang. Genauso erhält man, wie weit die Fliege von F zur Lampe fliegt:\n\n~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45\n\n> **Länge (Betrag) eines Vektors im Raum**\n> [[Bild mb3-laenge]]\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> Der Abstand zweier Punkte A und B ist die Länge von [[→AB]]."
    },
    {
     "typ": "aufgaben",
@@ -4449,26 +4459,27 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Vektoren aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\nAuch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].\n\n**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + 0,5 · [[→FL]]\n~ = [[vek 4 − 0,5; 4 − 1; 2 + 0,5]]\n~ = [[vek 3,5; 3; 2,5]]\n\nKürzer rechnet man mit dem Mittelwert der Koordinaten:\n\n~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]]\n~ = [[vek 3,5; 3; 2,5]]\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = (A + B) : 2"
+    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Vektoren aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Weg nur √(4² + 4² + 2²) = 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\n**Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + 0,5 · [[→FL]]\n~ = [[vek 4; 4; 2]] + 0,5 · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]\n\nKürzer geht es mit dem Mittelwert der Koordinaten:\n\n~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]] = [[vek 3,5; 3; 2,5]]\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = (A + B) : 2"
    },
    {
     "typ": "text",
     "titel": "Der Spat",
-    "text": "In Lottis Zimmer steht ein Regal, das beim Aufbauen schief geraten ist: Alle sechs Seitenflächen sind Parallelogramme statt Rechtecke. So ein schiefer Quader heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**\n\n[[Klick]]\n\n[[Animation spat]]\n\nGegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.\n\n| Weg | [[+]] Vektor |\n| A nach C | [[→AC]] = [[→a]] + [[→b]] |\n| A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |\n| H nach F | [[→HF]] = [[→a]] − [[→b]] |\n| E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |\n\n[[Klick]]\n\nHier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist\n\n~ G = A + [[→a]] + [[→b]] + [[→c]]\n~ = [[vek 3 − 3 − 1; 5 + 1 + 1; 3]]\n~ = [[vek −1; 7; 3]]\n\n> **Spat (Parallelepiped)**\n> [[Bild mb3-spat]]\n> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus."
+    "text": "Ein schiefer Quader, bei dem alle sechs Seitenflächen Parallelogramme sind, heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**\n\n[[Klick]]\n\n[[Animation spat]]\n\nGegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.\n\n| Weg | [[+]] Vektor |\n| A nach C | [[→AC]] = [[→a]] + [[→b]] |\n| A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |\n| H nach F | [[→HF]] = [[→a]] − [[→b]] |\n| E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |\n\n[[Klick]]\n\n**Mit Koordinaten:** Für A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]] ist\n\n~ G = A + [[→a]] + [[→b]] + [[→c]]\n~ = [[vek 3 + 0 − 3 − 1; 0 + 5 + 1 + 1; 0 + 0 + 0 + 3]] = [[vek −1; 7; 3]]\n\n> **Spat (Parallelepiped)**\n> [[Bild mb3-spat]]\n> Gegenüberliegende Kanten gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus."
    },
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**\n\n[[Klick]]\n\nDie Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.\n\n~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].\n\nIm Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[Bild mb3-parnormal]]\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~ = 0\n> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal."
+    "text": "Gegeben sind [[→a]] = [[vek 2; −1; 2]], [[→b]] = [[vek −4; 2; −4]] und [[→c]] = [[vek 1; 4; 1]]. **Welcher Vektor ist parallel zu [[→a]], welcher steht normal auf [[→a]]?**\n\n[[Klick]]\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].\n\n~ [[→a]] · [[→c]] = [[vek 2; −1; 2]] · [[vek 1; 4; 1]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].\n\n[[Klick]]\n\n**Neu im Raum:** Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Sie sind aber nicht parallel zueinander. Zu einem Vektor gibt es im Raum unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[Bild mb3-parnormal]]\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Rechnen, Spat, Mittelpunkt, normal",
     "aufgaben": [
      "m5-v3-rechnen",
-     "m5-v3-spat",
+     "m5-v3-wege",
      "m5-v3-mitte",
-     "m5-v3-normal"
+     "m5-v3-normal",
+     "m5-v3-buchst"
     ]
    },
    {
@@ -4480,9 +4491,8 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m5-v3-st-serie",
      "m5-v3-st-2aus5",
-     "m5-v3-st-luecke",
+     "m5-v3-st-param",
      "m5-v3-st-maibaum"
     ]
    }
@@ -4491,30 +4501,30 @@
  {
   "id": "v-m5-geraden3d",
   "m": 5,
-  "v": 5,
-  "neu": "Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "v": 6,
+  "neu": "Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
   "titel": "Geraden im Raum",
-  "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.",
+  "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel und verschieden, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**\n\n[[Klick]]\n\nIn 5 Sekunden kommt sie 5-mal so weit:\n\n~ X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]]\n\nNach 5 Sekunden ist die Drohne 15 m hoch.\n\nIn diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können."
+    "text": "In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt P = (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**\n\n[[Klick]]\n\nIn 5 Sekunden kommt sie 5-mal so weit:\n\n~ X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]]\n\nIn diesem Lernpfad prüfst du, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können."
    },
    {
     "typ": "text",
     "titel": "Die Parameterdarstellung im Raum",
-    "text": "Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. Die Drohne A startet in (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\n| t in s | [[+]] Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\n[[Klick]]\n\nFür jedes t gilt:\n\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> [[Bild mb3-param]]\n> ~ g: X = P + t · [[→r]]\n> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden."
+    "text": "Wie in der Ebene beschreibt man die Bahn mit einem Punkt und einem Richtungsvektor. Die Drohne A startet in P = (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\nFür jedes t gilt:\n\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n\n| t in s | [[+]] Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\n[[Klick]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> [[Bild mb3-param]]\n> ~ g: X = P + t · [[→r]] mit t ∈ ℝ\n> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter."
    },
    {
     "typ": "text",
     "titel": "Gerade durch zwei Punkte",
-    "text": "Die Drohne A soll ein Paket auf einem Balkon in Q = (16 | 18 | 9) abgeben. **Wie lautet eine Gleichung der Geraden durch die Startrampe P = (10 | 0 | 0) und den Balkon Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]] = Q − P:\n\n~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]\n\n~ h: X = [[vek 10; 0; 0]] + s · [[vek 6; 18; 9]]\n\nFür s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.\n\nIst h eine andere Gerade als g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:\n\n~ g: X = [[vek 16; 18; 9]] + t · [[vek 2; 6; 3]]\n~ g: X = [[vek 10; 0; 0]] + t · [[vek −4; −12; −6]]\n\nEine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb3-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
+    "text": "Eine Drohne soll von der Startrampe P = (10 | 0 | 0) geradlinig zu einem Balkon in Q = (16 | 18 | 9) fliegen. **Wie lautet eine Gleichung der Geraden durch P und Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]]. Hier geht es nur um die Gerade, darum darf man ihn kürzen (bei Bewegungsaufgaben nicht):\n\n~ [[→PQ]] = Q − P = [[vek 6; 18; 9]] ∥ [[vek 2; 6; 3]]\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n\nDas ist genau die Bahn der Drohne A. Auch der Punkt Q oder ein anderes Vielfaches des Richtungsvektors passt, zum Beispiel:\n\n~ g: X = [[vek 16; 18; 9]] + t · [[vek −4; −12; −6]]\n\n**Neu im Raum:** Eine Gleichung ohne Parameter wie a · x + b · y = c gibt es für Geraden im Raum nicht.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb3-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
    },
    {
     "typ": "text",
     "titel": "Bewegungen im Raum",
-    "text": "Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n> Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+    "text": "Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt sie, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nDer Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge entspricht der Geschwindigkeit:\n\n~ √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s.\n\n[[Klick]]\n\nDie Höhe steht in der 3. Koordinate: 0 + 3t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch. Ist die 3. Koordinate des Geschwindigkeitsvektors positiv, steigt sie, ist sie negativ, sinkt sie, und bei 0 fliegt sie waagrecht.\n\n> **Bewegung auf einer Geraden**\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]]:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n> Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
    },
    {
     "typ": "aufgaben",
@@ -4522,46 +4532,51 @@
     "aufgaben": [
      "m5-g3-punkte",
      "m5-g3-zwei",
-     "m5-g3-landung"
+     "m5-g3-landung",
+     "m5-g3-buchst"
     ]
    },
    {
     "typ": "text",
     "titel": "Liegt der Punkt auf der Geraden?",
-    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**\n\n[[Bild drohnekran]]\n\n[[Klick]]\n\nMan setzt den Punkt für X ein. Die Vektorgleichung [[vek 28; 54; 27]] = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:\n\n| | Kran K | [[+]] t |\n| I | 28 = 10 + 2t | 9 |\n| II | 54 = 6t | 9 |\n| III | 27 = 3t | 9 |\n\n[[Klick]]\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!\n\n| | Nest N | [[+]] t |\n| I | 20 = 10 + 2t | 5 |\n| II | 30 = 6t | 5 |\n| III | 18 = 3t | 6 |\n\n[[Klick]]\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
+    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 12). Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt sie in den Kran oder ins Nest?**\n\n[[Klick]]\n\n[[Bild drohnekran]]\n\nMan setzt den Punkt für X ein. Das ergibt drei Gleichungen, eine für jede Koordinate.\n\n**Kran K:**\n\n~ I: 28 = 10 + 2t, also t = 9\n~ II: 54 = 6t, also t = 9\n~ III: 27 = 3t, also t = 9\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze!\n\n[[Klick]]\n\n**Nest N:**\n\n~ I: 20 = 10 + 2t, also t = 5\n~ II: 30 = 6t, also t = 5\n~ III: 12 = 3t, also t = 4\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m über dem Nest.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und t aus jeder der drei Gleichungen berechnen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
    },
    {
     "typ": "text",
     "titel": "Wie können zwei Geraden liegen?",
-    "text": "In der Ebene schneiden zwei Geraden einander, oder sie sind parallel. **Gibt es im Raum noch eine weitere Möglichkeit?**\n\n[[Klick]]\n\n[[Bild lagen3d]]\n\nJa: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist es bei einer Straße und einer Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.\n\n| Lage | Richtungsvektoren und gemeinsame Punkte |\n| ident | parallel, alle Punkte gemeinsam |\n| parallel | parallel, kein gemeinsamer Punkt |\n| schneidend | nicht parallel, genau ein gemeinsamer Punkt |\n| windschief | nicht parallel, kein gemeinsamer Punkt |\n\nZwei Beispiele zur Drohne A mit g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]:\n\nDrohne D fliegt auf X = [[vek 14; 12; 6]] + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.\n\nDrohne E fliegt auf X = [[vek 0; 10; 5]] + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.\n\n> **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**\n> Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.\n> Sind die Richtungsvektoren keine Vielfachen voneinander, schneiden die Geraden einander, oder sie sind windschief."
+    "text": "In der Ebene schneiden zwei Geraden einander, oder sie sind parallel und verschieden, oder sie sind ident. **Gibt es im Raum noch eine weitere Möglichkeit?**\n\n[[Klick]]\n\n[[Bild lagen3d]]\n\nJa: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die darüber führt. Solche Geraden heißen **windschief**.\n\n**Beispiel:** Gegeben sind g: X = [[vek 1; 2; 0]] + t · [[vek 2; 1; 3]] und h: X = [[vek 5; 4; 6]] + s · [[vek −4; −2; −6]]. **Wie liegen g und h zueinander?**\n\n[[Klick]]\n\nDie Richtungsvektoren sind parallel:\n\n~ [[vek −4; −2; −6]] ∥ [[vek 2; 1; 3]]\n\n[[Bild lage-pq]]\n\nLiegt der bekannte Punkt Q = (5 | 4 | 6) von h auch auf g, so sind die Geraden **ident**, andernfalls **parallel und verschieden**. Man setzt ihn in g ein:\n\n~ I: 5 = 1 + 2t, also t = 2\n~ II: 4 = 2 + t, also t = 2\n~ III: 6 = 3t, also t = 2\n\nDreimal dasselbe t: Q liegt auf g, die Geraden sind **ident**.\n\n> **Lage zweier Geraden im Raum**\n> | Lage | Richtungen | gemeinsam |\n> | ident | parallel | alle Punkte |\n> | parallel und verschieden | parallel | kein Punkt |\n> | schneidend | nicht parallel | ein Punkt |\n> | windschief | nicht parallel | kein Punkt |"
    },
    {
     "typ": "text",
     "titel": "Schneiden oder windschief?",
-    "text": "Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:\n\n~ B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]\n~ C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]\n\nKeiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\nZum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:\n\n~ [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n~ = [[vek 5; 45; 20]] + s · [[vek 3; −3; 0]]\n\n| | A und B |\n| I | 10 + 2t = 5 + 3s |\n| II | 6t = 45 − 3s |\n| III | 3t = 20 |\n\nDrei Gleichungen, aber nur zwei Unbekannte. Man löst zwei davon und prüft mit der dritten. I und II addiert ergibt 10 + 8t = 50, also t = 5. Aus II folgt 30 = 45 − 3s, also s = 5.\n\nProbe in III: 3 · 5 = 15, aber rechts steht 20. Die dritte Gleichung stimmt nicht: Es gibt keinen gemeinsamen Punkt. Die Bahnen von A und B sind **windschief**. Von oben sieht es nur so aus, als würden sie sich kreuzen: Dort ist A 15 m hoch und B 20 m.\n\nJetzt A und C:\n\n| | A und C |\n| I | 10 + 2t = 50 − 3s |\n| II | 6t = 24 + 3s |\n| III | 3t = 3s |\n\nAus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 und s = 8.\n\nProbe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:\n\n~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]\n\nWeil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern gleichsetzen (t und s). Zwei der drei Gleichungen lösen, mit der dritten prüfen.\n> Stimmt die dritte Gleichung, schneiden die Geraden einander: t in die erste Gerade einsetzen ergibt den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.\n> Messen t und s dieselbe Zeit, stoßen zwei Körper nur zusammen, wenn t = s ist."
+    "text": "Drohne A fliegt auf der Geraden g. Gleichzeitig starten zwei weitere Drohnen, B vom Dach einer Lagerhalle (Gerade h), C von einem Feld (Gerade i):\n\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n~ h: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]\n~ i: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]\n\nKeine zwei Richtungsvektoren sind parallel. **Schneiden h und i die Gerade g?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\n**g und h:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ III: 3t = 20\n\nDrei Gleichungen, aber nur zwei Unbekannte: Aus I und II berechnet man t und s, III dient zur Kontrolle.\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ I + II: 10 + 8t = 50 | − 10\n~ 8t = 40 | : 8\n~ t = 5\n\nt = 5 in II einsetzen:\n\n~ 6 · 5 = 45 − 3s | − 45\n~ −15 = −3s | : (−3)\n~ 5 = s\n\nKontrolle, t = 5 und s = 5 in III einsetzen:\n\n~ III: 3 · 5 = 15 ≠ 20\n\nDie dritte Gleichung stimmt nicht. g und h haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist g aber 15 m hoch und h 20 m.\n\n[[Klick]]\n\n**g und i:**\n\n~ I: 10 + 2t = 50 − 3s\n~ II: 6t = 24 + 3s\n~ III: 3t = 3s\n\nWieder berechnet man t und s aus I und II:\n\n~ I + II: 10 + 8t = 74, also t = 8\n~ II: 6 · 8 = 24 + 3s, also s = 8\n\nKontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i schneiden einander:\n\n~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]\n\nHier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).\n> Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief."
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter bestimmen",
+    "text": "Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind\n\n~ g: X = [[vek 1; 0; 3]] + t · [[vek 1; 2; −1]]\n~ h: X = [[vek 2; 2; c]] + s · [[vek 3; b; −3]]\n\n**Für welches b sind g und h parallel? Und für welches c sind sie dann ident?**\n\n[[Klick]]\n\n**Parallel:** Nach dem Parallelitätskriterium ist ein Richtungsvektor ein Vielfaches des anderen:\n\n~ [[vek 3; b; −3]] = r · [[vek 1; 2; −1]]\n\n~ I: 3 = r · 1, also r = 3\n~ II: b = r · 2 = 3 · 2 = 6\n~ III: −3 = r · (−1) = 3 · (−1) ✓\n\nMit r = 3 passt auch die dritte Gleichung. Für b = 6 sind g und h parallel.\n\n[[Klick]]\n\n**Ident:** Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.\n\n~ I: 2 = 1 + t, also t = 1\n~ II: 2 = 2t, also t = 1\n~ III: c = 3 − t = 3 − 1 = 2\n\nFür b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel und verschieden.\n\n**Für welches b stehen die Richtungsvektoren normal aufeinander?**\n\n[[Klick]]\n\nDas Skalarprodukt muss 0 sein:\n\n~ [[vek 1; 2; −1]] · [[vek 3; b; −3]] = 0\n~ 1 · 3 + 2 · b + (−1) · (−3) = 0\n~ 2b + 6 = 0 | − 6\n~ 2b = −6 | : 2\n~ b = −3"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Punkt und Gerade, Lage, Schnittpunkt",
+    "titel": "Übung 2: Punkt und Gerade, Schnittpunkt, Parameter",
     "aufgaben": [
      "m5-g3-liegt",
-     "m5-g3-lage",
      "m5-g3-schnitt",
-     "m5-g3-windschief"
+     "m5-g3-windschief",
+     "m5-g3-ident"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung |\n| Parameter­darstellung | X = P + t · [[→r]] |\n| Gerade durch A und B | X = A + t · [[→AB]] |\n| Strecke AB | dazu 0 ≤ t ≤ 1 |\n| Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |\n| Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |\n| ident oder parallel? | Punkt einsetzen |\n| schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |\n| Zusammenstoß | selber Ort, selbe Zeit (t = s) |\n\n**Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind."
+    "text": "| Begriff | Bedeutung |\n| Parameter­darstellung | X = P + t · [[→r]] |\n| Gerade durch A und B | X = A + t · [[→AB]] |\n| Strecke AB | dazu 0 ≤ t ≤ 1 |\n| Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |\n| Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |\n| ident oder verschieden? | Punkt einsetzen |\n| schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |\n| Zusammenstoß | selber Ort, selbe Zeit (t = s) |\n\n**Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m5-g3-st-serie",
      "m5-g3-st-2aus5",
-     "m5-g3-st-luecke",
+     "m5-g3-st-param",
      "m5-g3-st-berg"
     ]
    }
@@ -9249,8 +9264,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 9,
-  "neu": "Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 10,
+  "neu": "Fassung 10: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -9356,7 +9371,7 @@
         "punkt": false
        }
       ],
-      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen."
+      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2: genau eine Lösung. Blau und Rot sind parallel und verschieden: keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele."
      }
     ]
    },
@@ -9650,8 +9665,8 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 8,
-  "neu": "Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 9,
+  "neu": "Fassung 9: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
@@ -9663,7 +9678,7 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme geometrisch",
-    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel, verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
+    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> **Lösungsfälle**\n> | Lage der Geraden | Lösungen |\n> | schneiden einander | genau eine |\n> | parallel und verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |\n> | ident | unendlich viele: beim Rechnen 0 = 0 |\n> Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
     "graphs": [
      {
       "x": "x",
@@ -9697,7 +9712,7 @@
         "pos": "o"
        }
       ],
-      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 ist parallel zu I: kein gemeinsamer Punkt."
+      "unter": "I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 und I sind parallel und verschieden: kein gemeinsamer Punkt."
      }
     ]
    },
@@ -9756,7 +9771,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
+    "text": "| Thema | Das Wichtigste |\n| Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |\n| Lösung | Schnittpunkt der beiden Geraden |\n| schneidend | genau eine Lösung |\n| parallel und verschieden | keine Lösung |\n| ident | unendlich viele Lösungen |\n| Schnittpunkt von f und g | f(x) = g(x) |\n\n**Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis."
    },
    {
     "typ": "aufgaben",
@@ -10348,8 +10363,8 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 8,
+  "neu": "Fassung 8: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
@@ -10366,7 +10381,7 @@
    {
     "typ": "text",
     "titel": "Geraden",
-    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungsvektoren | Lage |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
+    "text": "[[Bild m8-gerade]]\n\nIm Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2) ergibt die Normalvektorform −x + 2y = −1 + 4 = 3.\n\n> **Geraden**\n> Parameterform (in ℝ² und ℝ³), mit Punkt P und Richtungsvektor [[→r]]:\n> ~ X = P + t · [[→r]]\n> Normalvektorform (nur in ℝ²), mit Normalvektor [[→n]] = [[vek a; b]]:\n> ~ [[→n]] · X = [[→n]] · P\n> ~ a · x + b · y = c\n> Lage zweier Geraden:\n> | Richtungs­vektoren | Lage |\n> | parallel, gemein­samer Punkt | ident |\n> | parallel, kein gemein­samer Punkt | parallel und ver­schie­den |\n> | nicht parallel | schneidend, in ℝ³ auch windschief |\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
    },
    {
     "typ": "aufgaben",
@@ -11241,7 +11256,7 @@
    {
     "typ": "text",
     "titel": "Streuung: Standardabweichung",
-    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √s²\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √(s²)\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
    },
    {
     "typ": "aufgaben",
@@ -11256,7 +11271,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
+    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √(s²), s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
    },
    {
     "typ": "aufgaben",

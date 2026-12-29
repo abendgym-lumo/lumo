@@ -4,6 +4,9 @@
    Der Einstieg ist ein eingebauter Lernpfad ohne Nummer (st.virt), damit sich die Aufgabennummern der echten Lernpfade nicht verschieben. */
 var INF_ID = 'lz-einstieg';
 var INF_MA = window.LZFACH === 'Mathematik';
+/* Bei Aufgaben, in denen man eine Rechnung mit Vektoren eintippt (Johannes, 29.12.: „wie machen sie das Skalarproduktzeichen?“) */
+var INF_TIPP_VEK = [['der Vektor [[→A]]', 'A (ohne Pfeil)'], ['[[→A]] + [[→B]]', 'A+B'], ['[[→A]] · [[→B]] (Skalarprodukt)', 'A*B'], ['2 · [[→A]]', '2*A'], ['Klammern', '( und )']];
+var infVek = t => !!t && t.typ === 'tabelle' && (t.tab || []).flat().some(c => /^\?T:.*\[\[→/.test(String(c)));
 var INF_TIPP = INF_MA
   ? [['2,5', '2,5'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['3² (drei hoch zwei)', '3^2'], ['√16 (Wurzel aus 16)', 'sqrt(16)']]
   : [['2,5', '2,5'], ['5 Meter pro Sekunde', '5 m/s'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['10⁴ (zehn hoch vier)', '10^4']];
@@ -103,10 +106,21 @@ function infStudent() {
   ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
-function infTipp(locked) {
+function infTipp(locked, t) {
   if (locked || st.role !== 'schueler' || st.praes) return '';
-  return `<details class="inftipp"><summary>Wie tippe ich das ein?</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${INF_TIPP.map(z => `<tr><td>${esc(z[0])}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table></details>`;
+  const vek = infVek(t);
+  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
 }
+/* Feld für einen Term: aus * wird sofort ·, dann steht es da wie im Heft. Geprüft wird beides gleich. */
+function infMal(e) {
+  const x = e.target;
+  if (e.isComposing || !x.classList?.contains('tbT') || !x.value.includes('*')) return;
+  const p = x.selectionStart;
+  x.value = x.value.replace(/\*/g, '·');
+  if (document.activeElement === x) x.setSelectionRange(p, p);
+}
+document.addEventListener('input', infMal, true);
+document.addEventListener('change', infMal, true);
 
 /* ---------- Lehrkraft: Reiter „Start & Infos“ ---------- */
 function infLehrer() {

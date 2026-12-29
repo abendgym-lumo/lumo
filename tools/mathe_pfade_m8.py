@@ -244,7 +244,7 @@ g_faelle = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 5, 'ymin': 0, 'ymax': 16, 'x
                        {'f': 'x+5', 'von': -1, 'bis': 5, 'farbe': '#1e8449', 'strich': ''}],
             'marken': [{'x': 2, 'y': 7, 't': 'x = 2', 'pos': 'ur'}, {'x': 3.0, 'y': 12.4, 't': '2x + 5', 'pos': 'ol', 'punkt': False},
                        {'x': 4.15, 'y': 10.5, 't': '2x + 3', 'pos': 'r', 'punkt': False}, {'x': 4.15, 'y': 8.1, 't': 'x + 5', 'pos': 'r', 'punkt': False}],
-            'unter': 'Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen.'}
+            'unter': 'Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2: genau eine Lösung. Blau und Rot sind parallel und verschieden: keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele.'}
 T('Wie viele Lösungen hat eine lineare Gleichung?', """Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**
 
 [[Klick]]
@@ -307,8 +307,8 @@ A(TK, ['m8-ag-kontext-lampen', 'm8-ag-gl-tr-taxi', 'm8-ag-ungl-tr-feier', 'm8-ag
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz', 'm8-ag-mt-ungl-param', 'm8-ag-mt-t2-fest'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=9,
-     neu='Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=10,
+     neu='Fassung 10: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -440,7 +440,7 @@ Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 g_lgs = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 5, 'ymin': -1, 'ymax': 6, 'xstep': 1, 'ystep': 1,
          'kurven': [{'name': 'I', 'f': 'x+1'}, {'name': 'II', 'f': '-x+5'}, {'name': 'III', 'f': 'x-1', 'von': 0}],
          'marken': [{'x': 2, 'y': 3, 't': 'S(2 | 3)', 'pos': 'o'}],
-         'unter': 'I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 ist parallel zu I: kein gemeinsamer Punkt.'}
+         'unter': 'I: y = x + 1 und II: y = −x + 5 schneiden einander in S(2 | 3). III: y = x − 1 und I sind parallel und verschieden: kein gemeinsamer Punkt.'}
 T('Gleichungssysteme geometrisch', """[[Grafik 1]]
 
 Jede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.
@@ -448,7 +448,7 @@ Jede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des S
 > **Lösungsfälle**
 > | Lage der Geraden | Lösungen |
 > | schneiden einander | genau eine |
-> | parallel, verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |
+> | parallel und verschieden | keine: beim Rechnen eine falsche Aussage wie 0 = 4 |
 > | ident | unendlich viele: beim Rechnen 0 = 0 |
 > Ident sind die Geraden, wenn eine Gleichung ein Vielfaches der anderen ist.
 
@@ -486,7 +486,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Das Wichtigste |
 | Lösen | Einsetzen, Gleichsetzen oder Addieren, dann Probe |
 | Lösung | Schnittpunkt der beiden Geraden |
 | schneidend | genau eine Lösung |
-| parallel | keine Lösung |
+| parallel und verschieden | keine Lösung |
 | ident | unendlich viele Lösungen |
 | Schnittpunkt von f und g | f(x) = g(x) |
 
@@ -496,8 +496,8 @@ A(TK, ['m8-ag-kontext-alm', 'm8-ag-lgs-tr-bad', 'm8-ag-lgs-tr-tarife', 'm8-ag-lg
 A(MT, ['m8-ag-lgs-theater', 'm8-ag-lgs-graph', 'm8-ag-lgs-param', 'm8-ag-lgs-loesung', 'm8-fa-schnitt-deuten', 'm8-fa-schnitt-ausserhalb', 'm8-ag-mt-lgs-2aus5', 'm8-ag-mt-t2-konzert'])
 PFAD('lgs', 'Lineare Gleichungssysteme',
      'Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.',
-     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=8,
-     neu='Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=9,
+     neu='Fassung 9: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 5 Quadratische Gleichungen und Funktionen
 g_wurf = {'x': 't in s', 'y': 'h in m', 'xmin': 0, 'xmax': 4.5, 'ymin': 0, 'ymax': 25, 'xstep': 0.5, 'ystep': 5,
@@ -918,9 +918,9 @@ Im Bild: g: X = (1 | 2) + t · [[vek 2; 1]]. [[→n]] = [[vek −1; 2]] s
 > ~ [[→n]] · X = [[→n]] · P
 > ~ a · x + b · y = c
 > Lage zweier Geraden:
-> | Richtungsvektoren | Lage |
-> | parallel, gemeinsamer Punkt | ident |
-> | parallel, kein gemeinsamer Punkt | parallel |
+> | Richtungs­vektoren | Lage |
+> | parallel, gemein­samer Punkt | ident |
+> | parallel, kein gemein­samer Punkt | parallel und ver­schie­den |
 > | nicht parallel | schneidend, in ℝ³ auch windschief |
 
 **Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?
@@ -945,8 +945,8 @@ A(TK, ['m8-ag-kontext-billard', 'm8-ag-vek-tr-kurse', 'm8-ag-ger-tr-boot', 'm8-a
 A(MT, ['m8-ag-vek-deuten', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-ger-lage', 'm8-ag-ger-punkt', 'm8-ag-mt-vek-dreieck', 'm8-ag-mt-t2-schiffe'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.',
-     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=7,
-     neu='Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
+     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=8,
+     neu='Fassung 8: Bei Geraden ohne gemeinsamen Punkt steht jetzt „parallel und verschieden“, weil auch idente Geraden parallel sind. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
      pkv=4, pkneu='Fassung 4: ohne „Ortsvektor“ in einer Rückmeldung der Glaspyramide. Fassung 3: Schreibweise wie in M4 (Spaltenvektoren), Glaspyramide ohne Winkelformel (der Maturakatalog verlangt beim Skalarprodukt geometrisch nur a · b = 0). ' + PKNEU)
 
 # ---------------------------------------------------------------- 9 Trigonometrie und Sinusfunktion
@@ -1518,7 +1518,7 @@ Saras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlich
 > Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:
 > ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
 > Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:
-> ~ s = √s²
+> ~ s = √(s²)
 > Je größer s ist, desto stärker streuen die Werte um x̄.
 
 **Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?
@@ -1543,7 +1543,7 @@ T('Das Wichtigste auf einen Blick', """| Kennzahl | Bedeutung |
 | Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |
 | Spannweite | Max − Min |
 | Quartils­abstand | q₃ − q₁ |
-| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |
+| Standard­abweichung | s = √(s²), s² = Mittel der quadrierten Abweichungen von x̄ |
 | alle Werte plus c | x̄ + c, s bleibt gleich |
 | alle Werte mal c | x̄ · c, s · c |
 
