@@ -1622,9 +1622,7 @@ T('Allgemein: f(x) = c · aˣ', """Lenas Sparbuch war ein Beispiel. **Jede Expo
 > Wird x um h größer, wird f(x) mit aʰ multipliziert:
 > ~ f(x + h) = f(x) · aʰ
 > Geht man in der Tabelle um h zurück, dividiert man durch aʰ. Das ist dasselbe wie mal a⁻ʰ:
-> ~ f(x − h) = f(x) : aʰ = f(x) · a⁻ʰ
-
-**Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor.""")
+> ~ f(x − h) = f(x) : aʰ = f(x) · a⁻ʰ""")
 
 T('Prozent und Faktor', """Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert?**
 
