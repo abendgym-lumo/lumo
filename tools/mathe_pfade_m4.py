@@ -2644,39 +2644,43 @@ Das Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · s
 
 Negativ: Bei 200° liegt P unter der x-Achse.""")
 
-T('Das Bogenmaß', """Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**
+T('Das Bogenmaß', """Winkel misst du bisher in Grad. Man kann sie auch mit der Bogenlänge messen, das ist das Bogenmaß.
 
-[[Klick]]
+[[Bild wf-bogen]]
 
-[[Animation wfschnur]]
+> **Bogenmaß**
+> ~ α = [[b | r]]
+> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.
 
-Man misst den Kreis mit einer Schnur ab, die so lang ist wie der Radius. Passt die Schnur einmal in den Bogen, dann ist der Winkel 1. Passt sie zweimal, dann ist der Winkel 2. Rundherum passt sie 2π ≈ 6,28-mal, denn der Umfang ist 2π · r.
-
-[[Klick]]
+Die Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.
 
 **Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**
 
 [[Klick]]
 
-Der Radius passt zweimal in den Bogen:
+~ α = [[b | r]] = [[60 | 30]] = 2
 
-~ α = [[60 | 30]] = 2""")
+**Wie groß ist der volle Winkel 360° im Bogenmaß?**
 
-T('Allgemein: Winkel im Bogenmaß', """[[Bild wf-bogen]]
+[[Klick]]
 
-> **Bogenmaß**
-> ~ α = [[b | r]]
-> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.
-> ~ 360° = 2π
+Beim vollen Winkel ist der Bogen b der ganze Kreis. Seine Länge ist der Umfang u = 2 · r · π:
 
-Umgeformt: Je größer der Winkel, desto länger der Bogen.
+~ b = u = 2 · r · π
+~ α = [[b | r]] = [[2 · r · π | r]] = 2π
+
+Also ist 360° = 2π.
+
+[[Klick]]
+
+**Wie berechnet man die Bogenlänge b, wenn man den Winkel kennt?**
+
+[[Klick]]
 
 ~ α = [[b | r]] | · r
 ~ b = α · r
 
-Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.
-
-Die Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.""")
+Je größer der Winkel, desto länger der Bogen. Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.""")
 
 T('Grad und Bogenmaß umrechnen', """Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**
 
@@ -2820,7 +2824,7 @@ A('Selbsttest', ['m4-wf-st-bogen', 'm4-wf-st-zuord', 'm4-wf-st-luecke', 'm4-wf-s
 
 PFADE.append({'id': 'v-m4-wf-grund', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.',
               'titel': 'Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion',
-              'beschr': 'Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, '
+              'beschr': 'Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Bogenlänge durch Radius, Grad und Bogenmaß umrechnen, '
                         'Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire '
                         '(FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.',
               'schritte': _s})

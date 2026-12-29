@@ -16465,7 +16465,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "v": 3,
   "neu": "Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
   "titel": "Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
-  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
+  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Bogenlänge durch Radius, Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -16480,12 +16480,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Bogenmaß",
-    "text": "Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nMan misst den Kreis mit einer Schnur ab, die so lang ist wie der Radius. Passt die Schnur einmal in den Bogen, dann ist der Winkel 1. Passt sie zweimal, dann ist der Winkel 2. Rundherum passt sie 2π ≈ 6,28-mal, denn der Umfang ist 2π · r.\n\n[[Klick]]\n\n**Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\nDer Radius passt zweimal in den Bogen:\n\n~ α = [[60 | 30]] = 2"
-   },
-   {
-    "typ": "text",
-    "titel": "Allgemein: Winkel im Bogenmaß",
-    "text": "[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.\n> ~ 360° = 2π\n\nUmgeformt: Je größer der Winkel, desto länger der Bogen.\n\n~ α = [[b | r]] | · r\n~ b = α · r\n\nAm Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge.\n\nDie Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint."
+    "text": "Winkel misst du bisher in Grad. Man kann sie auch mit der Bogenlänge messen, das ist das Bogenmaß.\n\n[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Winkel = Bogenlänge durch Radius. Das Bogenmaß gibt an, wie oft der Radius in den Bogen passt.\n\nDie Einheit heißt Radiant (rad), meist lässt man sie weg. Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.\n\n**Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\n~ α = [[b | r]] = [[60 | 30]] = 2\n\n**Wie groß ist der volle Winkel 360° im Bogenmaß?**\n\n[[Klick]]\n\nBeim vollen Winkel ist der Bogen b der ganze Kreis. Seine Länge ist der Umfang u = 2 · r · π:\n\n~ b = u = 2 · r · π\n~ α = [[b | r]] = [[2 · r · π | r]] = 2π\n\nAlso ist 360° = 2π.\n\n[[Klick]]\n\n**Wie berechnet man die Bogenlänge b, wenn man den Winkel kennt?**\n\n[[Klick]]\n\n~ α = [[b | r]] | · r\n~ b = α · r\n\nJe größer der Winkel, desto länger der Bogen. Am Einheitskreis ist r = 1, dort ist der Winkel genau so groß wie die Bogenlänge."
    },
    {
     "typ": "text",
@@ -31245,7 +31240,6 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     s+=`<path d="${wfBog(cx,cy,34,0,a-0.14)}" fill="none" stroke="#b7791f" stroke-width="2.4"/>`;
     {const [ex,ey]=pt(a,34),[bx,by]=pt(a-0.26,34);s+=wPfeilS([ex,ey],[bx,by],4.5,'#b7791f')}
     s+=wfT(cx+50*Math.cos(a/2),cy-50*Math.sin(a/2)+6,'α',{s:18,b:1,c:'#7a4a00'})+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#222"/>`;
-    s+=wfT(8,288,'Bogenlänge b, Radius r:  α = b : r',{s:14,b:1,a:'start'});
     return s}
   if(art==='verschoben'){const F=wfAx({xa:-Math.PI/2-0.25,xb:P2+0.15,y0:-1.4,y1:1.55,ux:40,uy:70,ox:16,oy:262,lu:266,xn:'x'}),X=F.X,Y=F.Y;s+=F.s;
     s+=wfKurve(X,Y,Math.sin,-Math.PI/2-0.25,P2+0.1,WF_S,3)+wfKurve(X,Y,Math.cos,-Math.PI/2-0.25,P2+0.1,WF_C,3);
@@ -31366,9 +31360,9 @@ ANIM.wfparam={unter:'f(t) = r · sin(ω · t): r ist die Amplitude (größter We
 /* ---------- Bilder ---------- */
 function wfBild2(art){let s='';const P2=2*Math.PI;
 /*wf257*/
-  if(art==='umrechnen'){const box=(x,a,b)=>`<rect x="${x}" y="52" width="96" height="60" rx="8" fill="#eef2ff" stroke="#2a3f7a" stroke-width="1.5"/>`+wfT(x+48,76,a,{s:14,c:'#222',h:0})+wfT(x+48,101,b,{s:19,b:1,c:'#222',h:0});
+  if(art==='umrechnen'){const box=(x,a,b)=>`<rect x="${x}" y="52" width="106" height="60" rx="8" fill="#eef2ff" stroke="#2a3f7a" stroke-width="1.5"/>`+wfT(x+53,77,a,{s:17,b:1,c:'#222',h:0})+wfT(x+53,101,b,{s:15,c:'#222',h:0});
     const br=(x,y,z,n,c)=>wfT(x-15,y+5,'·',{s:18,b:1,c})+wfT(x+6,y-5,z,{s:14,b:1,c})+svgL(x-10,y,x+22,y,c,1.5)+wfT(x+6,y+15,n,{s:14,b:1,c});
-    s+=box(6,'Grad','180°')+box(218,'Bogenmaß','π')+exPfeil(106,70,214,70,WF_S,2.4)+exPfeil(214,96,106,96,WF_C,2.4)+br(156,42,'π','180°',WF_S)+br(156,122,'180°','π',WF_C);
+    s+=box(3,'α in Grad','z. B. 180°')+box(211,'α in rad','z. B. π')+exPfeil(112,70,208,70,WF_S,2.4)+exPfeil(208,96,112,96,WF_C,2.4)+br(156,42,'π','180°',WF_S)+br(156,122,'180°','π',WF_C);
     return s}
   if(art==='omega'){const F=wfAx({xa:0,xb:P2+0.15,y0:-2.4,y1:3.5,ux:46,uy:36,ox:34,oy:252,lu:256,xn:'t',yl:[2,1,-1,-2],gy:1}),X=F.X,Y=F.Y;s+=F.s;
     s+=wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>2*Math.sin(2*t),0,P2,WF_S,3.2);
@@ -33607,14 +33601,14 @@ const BILDER={
  'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
  'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
  'wf-riesenrad':{w:340,h:300,neben:true,alt:'Riesenrad mit Radius 30 m. Eine Lampe am Rand hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
- 'wf-bogen':{w:300,h:300,neben:true,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
+ 'wf-bogen':{w:300,h:270,neben:true,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
  'wf-verschoben':{w:350,h:300,neben:true,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
  'wf-periode':{w:350,h:280,neben:true,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π violett und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
  'wf-ueberblick':{w:350,h:196,alt:'Einheitskreis mit dem Punkt P beim Winkel x ≈ 2,09 (120 Grad): sin x ist die y-Koordinate (rot), cos x die x-Koordinate (blau). Rechts die Graphen von sin x (rot) und cos x (blau) von 0 bis 2π, der violette Bogen am Kreis ist so lang wie die violette Strecke auf der x-Achse.',svg:()=>wfBild('ueberblick')},
  'wf-t-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei x = 0 mit dem Wert 1, hat Nullstellen bei π/2 und 3π/2, den Wert −1 bei π und endet bei 2π wieder mit 1.',svg:()=>wfBild('t-welche')},
  'wf-pk-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei 0 mit dem Wert 0 und fällt, hat bei π/2 den Wert −1, bei π eine Nullstelle, bei 3π/2 den Wert 1 und endet bei 2π mit 0.',svg:()=>wfBild('pk-welche')},
  'wf-ventil':{w:340,h:290,alt:'Fahrradrad, das nach rechts rollt und sich dabei im Uhrzeigersinn dreht. Das Ventil startet hinten auf Höhe der Achse und ist nach einer Drehung um x = 2 rechts oben. Seine Höhe h über der Achse ist rot eingezeichnet.',svg:()=>wfBild('ventil')},
- 'wf-umrechnen':{w:320,h:146,neben:true,alt:'Umrechnen: 180 Grad entsprechen π im Bogenmaß. Roter Pfeil von Grad ins Bogenmaß: mal π durch 180 Grad. Blauer Pfeil zurück: mal 180 Grad durch π.',svg:()=>wfBild2('umrechnen')},
+ 'wf-umrechnen':{w:320,h:146,neben:true,alt:'Umrechnen eines Winkels α: 180 Grad entsprechen π im Bogenmaß. Roter Pfeil von Grad ins Bogenmaß: mal π durch 180 Grad. Blauer Pfeil zurück: mal 180 Grad durch π.',svg:()=>wfBild2('umrechnen')},
  'wf-omega':{w:350,h:284,neben:true,alt:'Graphen von 2 · sin(t) (blau) und 2 · sin(2t) (rot) von 0 bis 2π. Beide schwanken zwischen −2 und 2. Die blaue Schwingung dauert 2π, die rote nur π.',svg:()=>wfBild2('omega')},
  'wf-allg':{w:350,h:246,neben:true,alt:'Allgemeiner Graph von f(t) = r · sin(ω · t). Auf der senkrechten Achse sind r und −r markiert, auf der waagrechten Achse die Periode T, nach der eine Schwingung fertig ist.',svg:()=>wfBild2('allg')},
  'wf-amplitude':{w:350,h:304,neben:true,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
@@ -35880,7 +35874,6 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M4 Winkelfunktionen */
-  wfschnur: { neben: true, k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
   wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
   wffeder: { neben: true, k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm hat auf den Papierstreifen die Kurve f(t) = 2 · sin(t) geschrieben. Eine Schwingung dauert 2π ≈ 6,28 s.' },
@@ -36148,7 +36141,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg)|tupel|pfeile|rechnen|normal|param|lage|nvform|formen|lgs)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Das Bogenmaß$|Halbwertszeit mit der Basis e$|Das Skalarprodukt$|Spitze minus Schaft$|Parallelogramm ergänzen$|Subtrahieren$|Drei Kräfte$|Teilungspunkte$|Mehrere Rechenarten kombinieren$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^v-m4-(ex-(halbwert|log|zeit|linexp)|wf-(grund|allg)|tupel|pfeile|rechnen|normal|param|lage|nvform|formen|lgs)$/.test(pf.id) || /^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$|Linear oder exponentiell\?$|Wer überholt wen\?$|Allgemein: gleicher Betrag|Der Zehnerlogarithmus$|Gleichungen mit Anfangswert$|Die Hochzahl kommt herunter$|Halbwertszeit mit der Basis e$|Das Skalarprodukt$|Spitze minus Schaft$|Parallelogramm ergänzen$|Subtrahieren$|Drei Kräfte$|Teilungspunkte$|Mehrere Rechenarten kombinieren$|Die Periode 2π$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {

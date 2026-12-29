@@ -150,7 +150,6 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M4 Winkelfunktionen */
-  wfschnur: { neben: true, k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
   wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
   wffeder: { neben: true, k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm hat auf den Papierstreifen die Kurve f(t) = 2 · sin(t) geschrieben. Eine Schwingung dauert 2π ≈ 6,28 s.' },
