@@ -1334,13 +1334,19 @@ T('Parameter bestimmen', """Bei der Matura ist in den Gleichungen oft eine Zahl 
 
 [[Klick]]
 
-Parallel: Der Richtungsvektor von h ist ein Vielfaches des Richtungsvektors von g. Aus 1 wird 3, also ist es das Dreifache:
+**Parallel:** Nach dem Parallelitätskriterium ist ein Richtungsvektor ein Vielfaches des anderen:
 
-~ [[vek 3; b; −3]] = 3 · [[vek 1; 2; −1]], also b = 6
+~ [[vek 3; b; −3]] = r · [[vek 1; 2; −1]]
+
+~ I: 3 = r · 1, also r = 3
+~ II: b = r · 2 = 3 · 2 = 6
+~ III: −3 = r · (−1) = 3 · (−1) ✓
+
+Mit r = 3 passt auch die dritte Gleichung. Für b = 6 sind g und h parallel.
 
 [[Klick]]
 
-Ident: Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.
+**Ident:** Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.
 
 ~ I: 2 = 1 + t, also t = 1
 ~ II: 2 = 2t, also t = 1
