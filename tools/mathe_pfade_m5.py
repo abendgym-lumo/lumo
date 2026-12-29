@@ -1251,7 +1251,7 @@ T('Wie können zwei Geraden liegen?', """In der Ebene schneiden zwei Geraden ein
 
 [[Bild lagen3d]]
 
-Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.
+Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein, wie eine Straße und eine Brücke, die darüber führt. Solche Geraden heißen **windschief**.
 
 **Beispiel:** Die Drohne A fliegt auf g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], die Drohne D auf h: X = [[vek 14; 12; 6]] + s · [[vek −4; −12; −6]]. **Wie liegen g und h zueinander?**
 
