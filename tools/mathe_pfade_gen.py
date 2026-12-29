@@ -279,9 +279,9 @@ Rückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.
 
 > **Ableitungsfunktion** f′ (kurz: Ableitung)
 > ~ f′⁠(x) = [[df | dx]] = [[lim b → x]] [[f(b) − f(x) | b − x]]
-> Das ist die momentane Änderungsrate von f an der Stelle x, am Graphen die Steigung der Tangente.
-> Ist s(t) ein Weg, dann ist die Ableitung die Geschwindigkeit:
-> ~ s′⁠(t) = v(t)
+> Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht
+> • geometrisch: der Steigung der Tangente an der Stelle x
+> • bei Bewegungen: der Geschwindigkeit zum Zeitpunkt t, also s′⁠(t) = v(t)
 
 Das Berechnen von f′ heißt **Ableiten** oder **Differenzieren**.""")
 
