@@ -1267,11 +1267,11 @@ Den Punkt (14 | 12 | 6) von h setzt man in g ein:
 Der Punkt liegt auf g, die Geraden sind **ident**: D fliegt A entgegen. Läge der Punkt nicht auf g, wären sie parallel.
 
 > **Lage zweier Geraden im Raum**
-> | Richtungen | gemeinsam | Lage |
-> | parallel | alle Punkte | ident |
-> | parallel | kein Punkt | parallel |
-> | nicht parallel | ein Punkt | schneidend |
-> | nicht parallel | kein Punkt | windschief |""")
+> | Lage | Richtungen | gemeinsam |
+> | ident | parallel | alle Punkte |
+> | parallel | parallel | kein Punkt |
+> | schneidend | nicht parallel | ein Punkt |
+> | windschief | nicht parallel | kein Punkt |""")
 
 T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen, B vom Dach einer Lagerhalle, C von einem Feld:
 
