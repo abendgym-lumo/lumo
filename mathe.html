@@ -17706,7 +17706,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Allgemein: Die Ableitungsfunktion",
-    "text": "**Warum ist die Ableitung von f(x) = x² genau 2x?**\n\n[[Klick]]\n\nDer Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:\n\n~ [[Δf | Δx]] = [[f(b) − f(x) | b − x]] = [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x\n\nRückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.\n\n> **Ableitungsfunktion** f′ (kurz: Ableitung)\n> ~ f′⁠(x) = [[lim b → x]] [[f(b) − f(x) | b − x]] = [[df | dx]] (x)\n> Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht\n> • geometrisch: der Steigung der Tangente an der Stelle x\n> • bei Bewegungen: der Geschwindigkeit zum Zeitpunkt t, also s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**."
+    "text": "**Warum ist die Ableitung von f(x) = x² genau 2x?**\n\n[[Klick]]\n\nDer Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:\n\n~ [[Δf | Δx]] = [[f(b) − f(x) | b − x]] = [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x\n\nRückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.\n\n[[Bild ar-ableitung]]\n\n> **Ableitungsfunktion** f′ (kurz: Ableitung)\n> ~ f′⁠(x) = [[lim b → x]] [[f(b) − f(x) | b − x]] = [[df | dx]] (x)\n> Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht\n> • geometrisch: der Steigung der Tangente an der Stelle x\n> • bei Bewegungen: der Geschwindigkeit zum Zeitpunkt t, also s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**."
    },
    {
     "typ": "aufgaben",
@@ -30920,6 +30920,13 @@ function dgModelle(){let s='';[['linear',1,1,1],['exponentiell',1.35,0,1],['gemi
     s+=exPfeil(ox,oy,ox+158,oy,'#333',1.5)+exPfeil(ox,oy,ox,22,'#333',1.5)+abT(ox+158,oy+18,'n',{s:14,a:'end'})+abT(ox+7,28,'xₙ',{s:14,a:'start'})+abT(ox+82,14,n,{s:15,c:LF_B});
     if(b&&a<1)s+=svgL(ox,Y(b/(1-a)),ox+150,Y(b/(1-a)),'#8e24aa',2,'6 5');
     for(let i=0;i<=6;i++){s+=abPkt(X(i),Y(v),LF_B,5);v=a*v+b}});return s} //dgModelle
+function arAbl(){let s='';const ox=48,oy=226,X=x=>ox+x*56,Y=y=>oy-y*42,f=x=>0.6+0.22*x*x,a=1.4,b=3.6,fa=f(a),fb=f(b),V='#8e24aa',ge=(m,x0,x1,c,w,d)=>svgL(X(x0),Y(fa+m*(x0-a)),X(x1),Y(fa+m*(x1-a)),c,w,d);
+  s+=exPfeil(ox,oy,ox+262,oy,'#333',1.5)+exPfeil(ox,oy,ox,14,'#333',1.5);
+  [[a,fa,'x','f(x)'],[b,fb,'b','f(b)']].forEach(([x,y,tx,ty])=>{s+=svgL(X(x),oy,X(x),Y(y),'#999',1,'4 4')+svgL(ox,Y(y),X(x),Y(y),'#999',1,'4 4')+abT(X(x),oy+20,tx,{s:15})+abT(ox-6,Y(y)+5,ty,{s:14,a:'end'})});
+  s+=exPfeil(X(b)-14,oy+15,X(a)+14,oy+15,LF_R,1.6);
+  s+=ge((fb-fa)/(b-a),0.75,4.05,LF_R,2,'7 5')+ge(0.44*a,0.1,4.4,V,2.8)+exKurve(X,Y,f,0,4.1,0,6,LF_B,3);
+  s+=abPkt(X(a),Y(fa),'#222',5.5)+abPkt(X(b),Y(fb),LF_R,5)+abT(X(3.6)+6,Y(fa+0.616*2.2)+24,'Tangente',{s:14,a:'start',c:V})+abT(X(2.55),Y(2.75),'Sekante',{s:14,a:'end',c:LF_R})+abT(X(4.1)+6,Y(f(4.1))+6,'f',{s:15,a:'start',c:LF_B});
+  return s} //arAbl
 function exPfeil(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=8,b=0.45;
   return svgL(x1,y1,x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7,c,w||2)+`<path d="M${f1(x2)},${f1(y2)} L${f1(x2-h*Math.cos(a-b))},${f1(y2-h*Math.sin(a-b))} L${f1(x2-h*Math.cos(a+b))},${f1(y2-h*Math.sin(a+b))} Z" fill="${c}"/>`}
 /* gebogener Pfeil am Tabellenrand von Zeile y1 zu Zeile y2, dx < 0 links, dx > 0 rechts */
@@ -33799,6 +33806,7 @@ const BILDER={
  'ae-sekante':{w:390,h:262,neben:true,alt:'Allgemeine Skizze: Der Graph von f geht durch die Punkte (a | f(a)) und (b | f(b)). Rot gestrichelt die Sekante durch beide Punkte. Grün das Steigungsdreieck mit den Seiten b minus a und f(b) minus f(a).',svg:()=>aeBild('sekante')},
  'ae-tangente':{w:330,h:262,neben:true,alt:'Allgemeine Skizze: Der Graph von f und zwei rot gestrichelte Sekanten durch den Punkt (a | f(a)). Der zweite Schnittpunkt rückt immer näher an a heran, die Sekanten nähern sich der violetten Tangente.',svg:()=>aeBild('tangente')},
  'dg-modelle':{w:560,h:174,alt:'Drei Punktfolgen über n. Linear: Die Punkte liegen auf einer steigenden Geraden. Exponentiell: Die Abstände werden immer größer. Gemischt: Die Punkte nähern sich von unten der violett gestrichelten Linie des Gleichgewichts.',svg:()=>dgModelle()},
+ 'ar-ableitung':{w:330,h:254,neben:true,alt:'Allgemeine Skizze: Der Graph von f mit den Punkten (x | f(x)) und (b | f(b)). Rot gestrichelt die Sekante durch beide Punkte. Ein roter Pfeil zeigt, dass b an x heranrückt. Dabei nähert sich die Sekante der violetten Tangente an der Stelle x.',svg:()=>arAbl()},
  'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck ab dem Punkt (0 | d): 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
  'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 4. Start im Punkt (0 | 4) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.',svg:()=>lfBild('zeichnen')},
  'lf-achsen':{w:330,h:230,neben:true,alt:'Graph von g(x) = 0,5 · x − 2. Rot der Schnittpunkt mit der senkrechten Achse (0 | −2), grün der Schnittpunkt mit der waagrechten Achse N = (4 | 0).',svg:()=>lfBild('achsen')},

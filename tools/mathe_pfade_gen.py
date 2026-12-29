@@ -277,6 +277,8 @@ Der Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen 
 
 Rückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.
 
+[[Bild ar-ableitung]]
+
 > **Ableitungsfunktion** f′ (kurz: Ableitung)
 > ~ f′⁠(x) = [[lim b → x]] [[f(b) − f(x) | b − x]] = [[df | dx]] (x)
 > Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht

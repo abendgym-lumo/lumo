@@ -4965,7 +4965,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Die Ableitungsfunktion",
-    "text": "**Warum ist die Ableitung von f(x) = x² genau 2x?**\n\n[[Klick]]\n\nDer Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:\n\n~ [[Δf | Δx]] = [[f(b) − f(x) | b − x]] = [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x\n\nRückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.\n\n> **Ableitungsfunktion** f′ (kurz: Ableitung)\n> ~ f′⁠(x) = [[lim b → x]] [[f(b) − f(x) | b − x]] = [[df | dx]] (x)\n> Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht\n> • geometrisch: der Steigung der Tangente an der Stelle x\n> • bei Bewegungen: der Geschwindigkeit zum Zeitpunkt t, also s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**."
+    "text": "**Warum ist die Ableitung von f(x) = x² genau 2x?**\n\n[[Klick]]\n\nDer Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:\n\n~ [[Δf | Δx]] = [[f(b) − f(x) | b − x]] = [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x\n\nRückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.\n\n[[Bild ar-ableitung]]\n\n> **Ableitungsfunktion** f′ (kurz: Ableitung)\n> ~ f′⁠(x) = [[lim b → x]] [[f(b) − f(x) | b − x]] = [[df | dx]] (x)\n> Das ist die momentane Änderungsrate von f an der Stelle x. Sie entspricht\n> • geometrisch: der Steigung der Tangente an der Stelle x\n> • bei Bewegungen: der Geschwindigkeit zum Zeitpunkt t, also s′⁠(t) = v(t)\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**."
    },
    {
     "typ": "aufgaben",
