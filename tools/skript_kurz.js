@@ -59,21 +59,19 @@ const SK_KURZ = {
   ],
   'v-m6-kurvendiskussion': [
     ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
-    ' Probier es in der Animation mit dem Knopf x³ aus.',
-    '¶Mit den Reglern änderst du die Funktion',
-    'Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.',
-    ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung'],
-    ' Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.'
+    '¶Mit „E″ einblenden“ siehst du den Graphen von E″',
+    'Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.',
+    ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung']
   ],
   'v-m6-zufallsvariable': [
-    ' Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt.',
     ' Würfle 10-mal, dann 100-mal, dann 1000-mal.'
   ],
   'v-m6-erwartungswert': [
     ' Drehe beide je 100-mal und vergleiche die Kurven ganz unten.'
   ],
   'v-m6-funktionen-aufsuchen': [
-    ['Unter dem Graphen steht die Gleichung mit den eingestellten Zahlen. Der Punkt wird **genau dann** grün, wenn die Gleichung stimmt. Darum muss man', 'Der Punkt liegt **genau dann** auf dem Graphen, wenn die Gleichung stimmt. Darum muss man']
+    '¶Stelle mit dem Regler k so ein, dass der Graph',
+    ['Man muss aber nicht probieren: Man kann die Gleichung lösen.', 'Man muss nicht probieren: Man kann die Gleichung lösen.']
   ],
   'v-m6-kombinatorik': [
     ' Stell in der Simulation k = 2 ein.',
@@ -252,13 +250,14 @@ const SK_FOTO = {
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
   fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
-  monotonie: { sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt. Darunter die Vorzeichenleiste der Ableitung.' },
-  kruemmung: { sl: [3] },
-  parameterwahl: { sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
-  bedingungen: { k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0. Erst wenn es so viele Bedingungen wie Parameter gibt, bleibt genau eine Funktion übrig.' },
-  wuerfeln: { k: '1 000-mal', t: 'Nach 1000 Würfen: Die relativen Häufigkeiten (blau) liegen nahe bei den Wahrscheinlichkeiten (schwarz). Unten nähert sich die relative Häufigkeit der Sechser der Wahrscheinlichkeit an.' },
-  augensumme: { neben: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
-  mittelwert: { k: '1 000-mal', t: 'Nach 1000 Drehungen: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz). Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
+  monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
+  kruemmung: { neben: true, sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
+  kurvendiskussion: { neben: true, k: [], ms: 600, t: 'Oben f, in der Mitte f′, unten f″.' },
+  parameterwahl: { neben: true, sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
+  bedingungen: { neben: true, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
+  wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
+  augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
+  mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
   'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
   auswahl: { k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams. Jedes Team kommt gleich oft vor.' },

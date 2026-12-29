@@ -892,7 +892,7 @@ graphisch_ableiten=schritte
 schritte=[]
 g_grippe={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15}],
-  'unter':'Modell einer Grippewelle: E(t) = −2t³ + 30t² ist die Zahl der Erkrankten, t die Zeit in Tagen nach dem Ausbruch (0 ≤ t ≤ 15).'}
+  'neben':True,'unter':'Modell einer Grippewelle: E(t) ist die Zahl der Erkrankten t Tage nach dem Ausbruch.'}
 T('Worum geht es?',"""[[Grafik 1]]
 
 In einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“
@@ -901,196 +901,185 @@ In einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Di
 
 [[Klick]]
 
-Nein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.
+Nein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer.
 
-Solche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:
-1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)
-2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)
-3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)
-4. Wo liegen Wendepunkte? (mit f″)
-5. Wann wird jede weitere Tonne billiger, wann teurer? (Kosten, mit K″)
+Solche Eigenschaften eines Graphen kannst du mit den Ableitungen berechnen: wo er steigt oder fällt, wo Hoch- und Tiefpunkte liegen und wo sich seine Krümmung ändert. Das heißt **Kurvendiskussion**.""",[g_grippe])
 
-Das Ablesen aus Graphen kennst du schon aus dem [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.""",[g_grippe])
+T('Steigt oder fällt? Die Monotonie',"""Das Modell der Grippewelle ist
 
-g_mono={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
-  'kurven':[{'name':'E steigt','f':'-2*x^3+30*x^2','von':0,'bis':10,'farbe':'#1e8449','strich':'','at':120},{'name':'E fällt','f':'-2*x^3+30*x^2','von':10,'bis':15,'farbe':'#c0392b','strich':''}],
-  'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'o'}],
-  'unter':'Grün: E steigt, E′(t) > 0. Rot: E fällt, E′(t) < 0. Dazwischen der Hochpunkt.'}
-T('Steigt oder fällt? Die Monotonie',"""Die Zahl der Erkrankten E(t) = −2t³ + 30t² wächst, solange ihre Änderungsrate E′(t) positiv ist.
+~ E(t) = −2t³ + 30t²
+
+mit 0 ≤ t ≤ 15 (t in Tagen).
 
 **In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**
 
-[[Klick]]
-
 [[Animation monotonie]]
 
-Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).
+Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.
 
 [[Klick]]
 
-E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also bis Tag 10 und nimmt danach ab. Mathematisch geschrieben:
+Man braucht also das Vorzeichen der Ableitung:
 
-**E ist streng monoton steigend in [0; 10] und streng monoton fallend in [10; 15].**
+~ E′(t) = −6t² + 60t
+~ = 6t · (10 − t)
 
-**Gehört 10 zu beiden Intervallen?** Ja. Monotonie vergleicht immer zwei Stellen eines Intervalls: Für t₁ < t₂ aus [0; 10] gilt E(t₁) < E(t₂), auch für t₂ = 10. An der einzelnen Stelle 10 steigt oder fällt nichts. Auch (0; 10) ist richtig, aber nicht das größte Intervall. Die Matura-Lösungen schreiben die Grenzen mit, etwa „im Intervall [−1; 1] streng monoton steigend“.
+Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Zwischen 0 und 10 ist E′(t) > 0, danach ist E′(t) < 0.
 
-**Probier es aus:** Drück in der Animation „E′ einblenden“. Wo der Graph von E′ die t-Achse schneidet, liegt eine waagrechte Tangente von E.
+[[Klick]]
 
-> **Monotonie:** Für alle x eines Intervalls gilt
-> ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend
-> ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
-> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs). Eine Grenze gehört zu beiden Nachbarintervallen.
+E ist **streng monoton steigend** in [0; 10] und **streng monoton fallend** in [10; 15]. Die Grenze 10 gehört zu beiden Intervallen.""")
 
-**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus.""")
+T('Allgemein: Monotonie',"""> **Monotonie:** Für alle x eines Intervalls gilt
+> ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend
+> ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
+> Die Grenzen der Intervalle findest du mit f′(x) = 0.
+
+**Achtung:** Eine einzelne Stelle mit waagrechter Tangente stört nicht. So ist f(x) = x³ überall streng monoton steigend, obwohl f′(0) = 0 ist.""")
 
 g_hoch={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Tangente','f':'1000','von':6.5,'bis':13.5,'farbe':'#c0392b','strich':'7 5'}],
   'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'u'}],
-  'unter':'Im Hochpunkt ist die Tangente waagrecht: E′(10) = 0.'}
-T('Hoch- und Tiefpunkte berechnen',"""Bei der Grippewelle ist E(t) = −2t³ + 30t² die Zahl der Erkrankten am Tag t (0 ≤ t ≤ 15). **An welchem Tag sind die meisten Personen krank, und wie viele sind es?**
+  'neben':True,'unter':'Im Hochpunkt ist die Tangente waagrecht: E′(10) = 0.'}
+T('Hoch- und Tiefpunkte berechnen',"""**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Im Hochpunkt ist die Tangente waagrecht. Mit E′(t) = −6t² + 60t heißt das E′(t) = 0:
+Im Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0:
 
 ~ −6t² + 60t = 0 | herausheben
-~ 6t · (10 − t) = 0 | Produkt-Null-Satz
-~ t₁ = 0 oder t₂ = 10
+~ 6t · (10 − t) = 0
+~ t₁ = 0,  t₂ = 10
 
-Bei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:
+Bei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:
 
-~ E(10) = −2 · 1000 + 30 · 100 = 1000
+~ E(10) = −2000 + 3000 = 1000
 
-Am Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).
+Am Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).
 
-Und t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.
+Bei t = 0 beginnt das Modell, dort ist nur der Rand.
 
 > **Lokale Extremstellen berechnen**
-> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.
-> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.
-> 3. Die y-Koordinate mit f berechnen, nicht mit f′.
-
-**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.
-
-**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).
-
-**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.""",[g_hoch])
+> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.
+> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.
+> 3. Die y-Koordinate mit f berechnen, nicht mit f′.""",[g_hoch])
 
 A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
 
-T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.
+T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, der Graph ist eine Straße, und du fährst sie von links nach rechts.
 
 **Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**
 
-[[Klick]]
-
 [[Animation kruemmung]]
 
-Bis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.
+[[Klick]]
 
-Ob f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.
+Bis Tag 5 lenkst du nach links, danach nach rechts. In einer Linkskurve wird die Steigung f′ immer größer, in einer Rechtskurve immer kleiner. Ob f′ zu- oder abnimmt, sagt die Ableitung von f′. Sie heißt **zweite Ableitung** f″:
 
 ~ E′(t) = −6t² + 60t
 ~ E″(t) = −12t + 60
 
-E″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Kurz: **E ist linksgekrümmt in [0; 5] und rechtsgekrümmt in [5; 15].** Die Wendestelle 5 gehört wie bei der Monotonie zu beiden Intervallen. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.
+Für t < 5 ist E″(t) > 0, für t > 5 ist E″(t) < 0. Also ist E **linksgekrümmt** in [0; 5] und **rechtsgekrümmt** in [5; 15].
 
-> **Krümmung:** Für alle x eines Intervalls gilt
-> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt, f′ steigt
-> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt, f′ fällt
-> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve.""")
+Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.""")
 
-T('Mit dem Auto durch die Kurven',"""Eine Straße verläuft wie der Graph von f(x) = x³ − 3x: zuerst eine Rechtskurve, dann eine Linkskurve.
+T('Allgemein: Krümmung und Extremstellen',"""> **Krümmung:** Für alle x eines Intervalls gilt
+> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪
+> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩
+> Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.
 
-**Wie dreht die Fahrerin das Lenkrad? Gibt es eine Stelle, an der es gerade steht?**
-
-[[Klick]]
+**Woran erkennst du mit f″, ob ein Hochpunkt oder ein Tiefpunkt vorliegt?**
 
 [[Bild kurvenauto]]
 
-In der Rechtskurve ist f″(x) < 0, das Lenkrad ist nach rechts gedreht. In der Linkskurve ist f″(x) > 0, das Lenkrad ist nach links gedreht. Dazwischen gibt es eine Stelle ohne Kurve: Das Lenkrad steht kurz gerade, weil die Krümmung wechselt. Dort ist f″(x) = 0. Diese Stelle heißt **Wendestelle**, der Punkt auf dem Graphen **Wendepunkt**.
-
-> **Smiley-Trick**
-> f″ > 0 ist positiv, der Mund lacht ∪: Der Graph ist eine Linkskurve.
-> f″ < 0 ist negativ, der Mund ist traurig ∩: Der Graph ist eine Rechtskurve.
-
-**Hochpunkt oder Tiefpunkt: Wie erkennst du das mit f″, ohne den Graphen zu sehen?**
+Die Straße im Bild verläuft wie der Graph von f(x) = x³ − 3x. Mit f′(x) = 3x² − 3 = 0 findet man die Extremstellen −1 und 1. Sie werden in f″(x) = 6x eingesetzt:
 
 [[Klick]]
 
-Mit f′(x) = 3x² − 3 = 0 liegen die Extremstellen bei x = −1 und x = 1. Setze sie in f″(x) = 6x ein:
+~ f″(−1) = −6 < 0
 
-~ f″(−1) = 6 · (−1) = −6 < 0
-~ f″(1) = 6 · 1 = 6 > 0
+Der Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.
 
-Bei x = −1 ist eine Rechtskurve, der Mund ist traurig ∩: Oben auf dem ∩ liegt der **Hochpunkt** H(−1 | 2). Bei x = 1 ist eine Linkskurve, der Mund lacht ∪: Unten im ∪ liegt der **Tiefpunkt** T(1 | −2).
+~ f″(1) = 6 > 0
 
-> **Hoch- oder Tiefpunkt? Die zweite Ableitung entscheidet**
-> ~ f′⁠(x₀) = 0 und f″⁠(x₀) < 0    ⇒ Hochpunkt (Rechtskurve ∩)
-> ~ f′⁠(x₀) = 0 und f″⁠(x₀) > 0    ⇒ Tiefpunkt (Linkskurve ∪)
-> f′(x₀) = 0 und f″(x₀) = 0: Das entscheidet nichts. Prüfe den Vorzeichenwechsel von f′ (bei x³ ist an der Stelle 0 ein Sattelpunkt, bei x⁴ ein Tiefpunkt).
+Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
 
-Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.""")
+> **Hoch- oder Tiefpunkt?**
+> ~ f′⁠(x₀) = 0 und f″⁠(x₀) < 0    ⇒ Hochpunkt
+> ~ f′⁠(x₀) = 0 und f″⁠(x₀) > 0    ⇒ Tiefpunkt
+> Ist auch f″(x₀) = 0, so muss man den Vorzeichenwechsel von f′ prüfen.""")
 
 g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Wendetangente','f':'150*x-250','von':2,'bis':8.3,'farbe':'#8e44ad','strich':'7 5'}],
   'marken':[{'x':5,'y':500,'t':'W(5 | 500)','pos':'r'}],
-  'unter':'Im Wendepunkt W steigt der Graph am steilsten: Die Wendetangente hat die Steigung E′(5) = 150.'}
+  'neben':True,'unter':'Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150.'}
 g_sattel={'x':'x','y':'f(x)','xmin':-2,'xmax':2,'xstep':0.5,'ymin':-6,'ymax':6,'ystep':2,
   'kurven':[{'name':'f','f':'x^3','von':-1.82,'bis':1.82},{'name':'Tangente','f':'0','von':-1.3,'bis':1.3,'farbe':'#8e44ad','strich':'7 5'}],
   'marken':[{'x':0,'y':0,'t':'S(0 | 0)','pos':'o'}],
-  'unter':'Sattelpunkt von f(x) = x³: Die Tangente in S ist waagrecht, aber f steigt davor und danach.'}
-T('Wendepunkte',"""Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.
-
-**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
+  'neben':True,'unter':'Sattelpunkt von f(x) = x³: Die Tangente ist waagrecht, aber f steigt davor und danach.'}
+T('Wendepunkte',"""**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
 
 [[Klick]]
 
-Gesucht ist der Hochpunkt von E′, also eine Nullstelle von E″(t) = −12t + 60:
+[[Grafik 1]]
+
+Am schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. An dieser Stelle wechselt E″ das Vorzeichen:
 
 ~ −12t + 60 = 0 | + 12t
 ~ 60 = 12t | : 12
 ~ t = 5
 
-E″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.
+Der **Wendepunkt** und die Steigung dort sind also:
 
 ~ E(5) = −250 + 750 = 500
 ~ E′(5) = −150 + 300 = 150
 
-[[Grafik 1]]
-
-Wendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
+Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
 
 > **Wendestellen berechnen**
 > 1. f″(x) = 0 lösen.
-> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).
+> 2. Prüfen, ob f″ dort das Vorzeichen wechselt.
 > 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.
+
+**Sonderfall Sattelpunkt**
 
 [[Grafik 2]]
 
-**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum: f steigt davor und danach. Links von 0 ist der Graph rechtsgekrümmt, rechts davon linksgekrümmt, und f″(0) = 0.
-
-**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.
-
-**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.
-
-**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.""",[g_wende,g_sattel])
+Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente. Dort ist f′(x) = 0 und f″(x) = 0, aber es liegt kein Extremum vor.""",[g_wende,g_sattel])
 
 A('Übung 2: Krümmung und Wendepunkte',['m6-kd-wende','m6-kd-kruemmung','m6-kd-param-wende'])
+
+T('Mit Technologie',"""Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:
+
+| | GeoGebra (CAS) | TI-Nspire CAS |
+| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 |
+| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) |
+| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |
+| Koordinaten | f(10), f(5) | f(10), f(5) |
+
+Die GeoGebra-Befehle Extremum(f) und Wendepunkt(f) zeigen die Punkte sofort an. Sie eignen sich gut zum Kontrollieren, ersetzen aber die Rechnung nicht.""")
 
 T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.
 
 [[Animation kurvendiskussion]]
 
-**Probier es aus:** Stelle b und c so ein, dass f gar keine Extremstellen hat. Und was fällt dir am Wendepunkt auf, wenn es einen Hoch- und einen Tiefpunkt gibt?
+**Wie hängen die drei Graphen zusammen?**
 
 [[Klick]]
 
-Keine Extremstellen gibt es, wenn f′(x) = 0 keine Lösung hat: Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Gibt es einen Hoch- und einen Tiefpunkt, liegt der Wendepunkt genau in der Mitte dazwischen. Der Graph einer Polynomfunktion 3. Grades ist punktsymmetrisch zu seinem Wendepunkt.
+| f | f′ | f″ |
+| Extremstelle | Nullstelle | |
+| Wendestelle | Extremstelle | Nullstelle |
 
-**Die Art einer Extremstelle** prüfst du mit f″ wie beim Auto: Bei der Grippewelle ist E″(10) = −60 < 0, eine Rechtskurve, also ein Hochpunkt.
+Der Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen Hochpunkt und Tiefpunkt, wenn es beide gibt.
+
+**Kann eine Polynomfunktion 3. Grades auch keine Extremstellen haben?**
+
+[[Klick]]
+
+Ja, wenn die Gleichung f′(x) = 0 keine Lösung hat. Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Eine Wendestelle hat sie immer.
 
 > **Kurvendiskussion in Schritten**
 > 1. f′ und f″ bestimmen.
@@ -1103,12 +1092,12 @@ g_kosten_tan={'x':'x in t','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin
   'kurven':[{'name':'K','f':'0.02*x^3-1.2*x^2+30*x+200','von':0,'bis':50}],
   'sekante':{'modus':'tangente','b':5,'von':0,'bis':40,'schritt':0.5,'dx':10,'var':'x','fn':'K','bn':'x','ex':'t','ey':'€','er':'€ pro t','was':'Grenzkosten',
     'weiter':'Bei {p} t Kies pro Tag kostet eine weitere Tonne ungefähr {m} € zusätzlich.'},
-  'unter':'Blau: die Kosten K(x) für x Tonnen Kies pro Tag. Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve.'}
+  'neben':True,'unter':'Blau: die Kosten K(x). Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve.'}
 g_kosten={'x':'x in t','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':1200,'ystep':200,
   'kurven':[{'name':'degressiv','f':'0.02*x^3-1.2*x^2+30*x+200','von':0,'bis':20,'farbe':'#d35400','strich':''},{'name':'progressiv','f':'0.02*x^3-1.2*x^2+30*x+200','von':20,'bis':50,'farbe':'#1f6fb2','strich':''}],
   'marken':[{'x':20,'y':480,'t':'Kostenkehre (20 | 480)','pos':'u'},{'x':0,'y':200,'t':'Fixkosten 200 €','pos':'r'}],
-  'unter':'Orange: degressiv, die Kosten steigen immer langsamer (Rechtskurve). Blau: progressiv, sie steigen immer schneller (Linkskurve). Dazwischen liegt die Kostenkehre.'}
-T('Kosten: degressiv oder progressiv?',"""Ein kleines Kieswerk baggert Kies ab und wäscht ihn. Die Kosten in Euro für x Tonnen Kies pro Tag sind K(x) = 0,02x³ − 1,2x² + 30x + 200 (0 ≤ x ≤ 50). Die Menge x kann jeden Wert annehmen, zum Beispiel 12,5 t, darum passt eine Funktion ohne Lücken. Die 200 € sind **Fixkosten** wie Pacht und Bagger: Sie fallen auch an, wenn an einem Tag gar kein Kies abgebaut wird.
+  'neben':True,'unter':'Orange: degressiv (Rechtskurve). Blau: progressiv (Linkskurve).'}
+T('Kosten: degressiv oder progressiv?',"""Ein Kieswerk hat bei x Tonnen Kies pro Tag die Kosten K(x) = 0,02x³ − 1,2x² + 30x + 200 (in €, 0 ≤ x ≤ 50). Die 200 € sind **Fixkosten**, sie fallen auch ohne Produktion an.
 
 **Kostet jede weitere Tonne gleich viel?**
 
@@ -1118,43 +1107,38 @@ Zieh P entlang der Kurve. Die Steigung der Tangente ist K′(x). Sie heißt **Gr
 
 [[Klick]]
 
-| Kies pro Tag x in t | 0 | 10 | 20 | 30 | 40 |
-| Grenzkosten K′(x) in € pro t | 30 | 12 | 6 | 12 | 30 |
+| x in t | 0 | 10 | 20 | 30 | 40 |
+| K′(x) in € pro t | [[+]] 30 | [[+]] 12 | [[+]] 6 | [[+]] 12 | [[+]] 30 |
 
-Nein. Die Kosten steigen immer, aber bis 20 t kostet jede weitere Tonne weniger: Bagger und Waschanlage laufen sowieso, sie werden immer besser ausgelastet. Danach kostet jede weitere Tonne mehr: Es braucht Überstunden, und die Anlage läuft an ihrer Grenze.
+Nein. Bis 20 t kostet jede weitere Tonne weniger, danach kostet sie mehr.
+
+**Wie berechnet man die Stelle, an der sich das ändert?**
+
+[[Klick]]
 
 [[Grafik 2]]
 
-> **Kostenverlauf**
-> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, K″(x) < 0, der Graph ist rechtsgekrümmt.
-> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, K″(x) > 0, der Graph ist linksgekrümmt.
-> **Kostenkehre:** der Wendepunkt von K, also K″(x) = 0. Dort sind die Grenzkosten am kleinsten.
-
-**Wo liegt die Kostenkehre des Kieswerks, und wie viel kostet dort eine weitere Tonne?**
-
-[[Klick]]
+Dort sind die Grenzkosten am kleinsten, es ist also die Wendestelle von K:
 
 ~ K′(x) = 0,06x² − 2,4x + 30
 ~ K″(x) = 0,12x − 2,4
 
-Die Kostenkehre ist die Nullstelle von K″:
+Nullsetzen der zweiten Ableitung ergibt
 
 ~ 0,12x − 2,4 = 0 | + 2,4
 ~ 0,12x = 2,4 | : 0,12
 ~ x = 20
 
-K″ wechselt bei x = 20 das Vorzeichen. Jetzt noch die Kosten und die Grenzkosten an dieser Stelle:
+Bei 20 t sind die Kosten K(20) = 480 €. Eine weitere Tonne kostet dort nur etwa K′(20) = 6 €.""",[g_kosten_tan,g_kosten])
 
-~ K(20) = 160 − 480 + 600 + 200 = 480
-~ K′(20) = 24 − 48 + 30 = 6
+T('Allgemein: Der Kostenverlauf',"""> **Kostenverlauf**
+> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, also ist K″(x) < 0.
+> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, also ist K″(x) > 0.
+> **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K.
 
-Die Kostenkehre liegt bei (20 | 480): 20 t Kies kosten zusammen 480 €. Eine weitere Tonne kostet dort nur ungefähr 6 €, so wenig wie bei keiner anderen Menge.
+Steigen die Kosten gleichmäßig, so sind die Grenzkosten konstant und K″(x) = 0. Der Kostenverlauf ist dann **linear**.""")
 
-**Mit dem Auto:** Auf der Kostenstraße fährst du zuerst eine Rechtskurve (degressiv). In der Kostenkehre steht das Lenkrad kurz gerade, danach kommt eine Linkskurve (progressiv).
-
-Steigen die Kosten gleichmäßig, etwa bei K(x) = 10x + 200, kostet jede weitere Tonne gleich viel, nämlich 10 €. Dann ist K″(x) = 0, der Kostenverlauf ist **linear**: weder degressiv noch progressiv.""",[g_kosten_tan,g_kosten])
-
-A('Übung 3: Kosten',['m6-kd-kosten-deuten','m6-kd-kosten-begriffe','m6-kd-kosten-kehre','m6-kd-kosten-graph'])
+A('Übung 3: Kosten',['m6-kd-kosten-deuten','m6-kd-kosten-begriffe','m6-kd-kosten-graph'])
 
 T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
 | streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |
@@ -1182,7 +1166,7 @@ schritte=[]
 g_apfel={'x':'x in kg','y':'P(x) in €','xmin':0,'xmax':10,'xstep':1,'ymin':0,'ymax':14,'ystep':2,
   'kurven':[{'name':'P','f':'1.25*x','von':0,'bis':10}],
   'marken':[{'x':8,'y':10,'t':'(8 | 10)','pos':'ol'}],
-  'unter':'P(x) = 1,25 · x: eine Gerade durch den Ursprung und durch den Punkt (8 | 10).'}
+  'neben':True,'unter':'P(x) = 1,25 · x: eine Gerade durch den Ursprung und den Punkt (8 | 10).'}
 T('Worum geht es?',"""Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.
 
 **Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**
@@ -1191,47 +1175,40 @@ T('Worum geht es?',"""Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist di
 
 [[Grafik 1]]
 
-Direkt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Die Information „8 kg kosten 10 €“ ist der Punkt (8 | 10), also P(8) = 10:
+Direkt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Aus „8 kg kosten 10 €“ folgt P(8) = 10:
 
 ~ k · 8 = 10 | : 8
 ~ k = 1,25
 
-Also P(x) = 1,25 · x: Ein Kilogramm kostet 1,25 €, 3 kg kosten P(3) = 3,75 €.
+Also ist P(x) = 1,25 · x. Ein Kilogramm kostet 1,25 €.
 
-Das ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter nicht. Jede Information wird zu einer Gleichung für die Parameter. In diesem Lernpfad:
-1. ein Parameter: k · x, k · √x und [[c | x]]
-2. zwei Parameter: lineare Funktionen und Exponentialfunktionen
-3. Symmetrie ausnutzen: a · x² + c
-4. Bedingungen mit der Ableitung, zum Beispiel eine waagrechte Tangente
-5. Gleichungssysteme mit GeoGebra und TI-Nspire lösen
+Das ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter sind gesucht. Jede Information wird zu einer Gleichung.""",[g_apfel])
 
-Wie man Hoch- und Wendepunkte berechnet, kennst du aus dem [[Lernpfad: Kurvendiskussion]]. Hier geht es umgekehrt: Aus den Eigenschaften wird die Funktion.""",[g_apfel])
-
-T('Ein Parameter verändert den Graphen',"""Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.
-
-**Probier es aus:** Stelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Bei c · aˣ und a · x² + c gibt es zwei Regler.
-
-[[Klick]]
+T('Allgemein: So viele Gleichungen wie Parameter',"""Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.
 
 [[Animation parameterwahl]]
 
-Unter dem Graphen steht die Gleichung mit den eingestellten Zahlen. Der Punkt wird **genau dann** grün, wenn die Gleichung stimmt. Darum muss man nicht probieren: Man kann die Gleichung lösen.
+Stelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Der Punkt wird grün, wenn die Gleichung unter dem Graphen stimmt.
 
-> **Grundprinzip: Funktionen aufsuchen**
-> 1. Den Funktionstyp mit Parametern aufschreiben, zum Beispiel f(x) = k · √x.
-> 2. Jede Information als Gleichung schreiben: Punkt (x | y) einsetzen heißt f(x) = y.
+[[Klick]]
+
+Man muss aber nicht probieren: Man kann die Gleichung lösen.
+
+> **Funktionen aufsuchen**
+> 1. Den Funktionstyp mit Parametern aufschreiben.
+> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x₀ | y₀) auf dem Graphen, so ist f(x₀) = y₀.
 > 3. Man braucht so viele Gleichungen wie Parameter.
 > 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen.""")
 
 g_pendel={'x':'l in m','y':'T(l) in s','xmin':0,'xmax':3,'xstep':0.5,'ymin':0,'ymax':4,'ystep':1,
   'kurven':[{'name':'T','f':'2*sqrt(x)','von':0,'bis':3}],
   'marken':[{'x':2.25,'y':3,'t':'(2,25 | 3)','pos':'ol'},{'x':0.25,'y':1,'t':'(0,25 | 1)','pos':'r'}],
-  'unter':'T(l) = 2 · √l: Ein 2,25 m langes Pendel braucht 3 s, ein 25 cm langes Pendel 1 s.'}
+  'neben':True,'unter':'Dauer einer Schwingung in Abhängigkeit von der Länge des Pendels.'}
 g_fahrt={'x':'v in km/h','y':'t(v) in h','xmin':0,'xmax':150,'xstep':30,'ymin':0,'ymax':6,'ystep':1,
   'kurven':[{'name':'t','f':'180/x','von':25,'bis':150}],
   'marken':[{'x':90,'y':2,'t':'(90 | 2)','pos':'o'},{'x':120,'y':1.5,'t':'(120 | 1,5)','pos':'o'}],
-  'unter':'t(v) = [[180 | v]]: doppelt so schnell heißt halb so lang (indirekt proportional).'}
-T('Ein Parameter: Wurzel und Hyperbel',"""Ein Pendel braucht für eine Hin- und Herschwingung die Zeit T. Sie hängt von der Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
+  'neben':True,'unter':'Doppelt so schnell heißt halb so lang.'}
+T('Ein Parameter: Wurzel und Hyperbel',"""Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
 
 **Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**
 
@@ -1239,21 +1216,23 @@ T('Ein Parameter: Wurzel und Hyperbel',"""Ein Pendel braucht für eine Hin- und 
 
 [[Grafik 1]]
 
-Zuerst k aus dem Punkt (2,25 | 3):
+Zuerst k aus T(2,25) = 3:
 
-~ k · √2,25 = 3 | √2,25 = 1,5
+~ k · √2,25 = 3
 ~ k · 1,5 = 3 | : 1,5
 ~ k = 2
 
-Also T(l) = 2 · √l. Jetzt wird T(l) = 1 gesetzt:
+Dann T(l) = 1 setzen:
 
 ~ 2 · √l = 1 | : 2
 ~ √l = 0,5 | quadrieren
 ~ l = 0,25
 
-Ein 25 cm langes Pendel schwingt in 1 s hin und her. Das passt zur Physik: Dort gilt T = 2π · √(l : g) ≈ 2,0 · √l.
+Das Pendel muss 25 cm lang sein.
 
-Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit hängt von der Geschwindigkeit ab: t(v) = [[c | v]].
+[[Klick]]
+
+Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].
 
 **Wie lange dauert die Fahrt mit 120 km/h?**
 
@@ -1261,26 +1240,27 @@ Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. 
 
 [[Grafik 2]]
 
+Zuerst c aus t(90) = 2:
+
 ~ [[c | 90]] = 2 | · 90
 ~ c = 180
 
-c = 180 ist die Länge der Strecke in km. t(120) = [[180 | 120]] = 1,5: Die Fahrt dauert 1,5 Stunden.
+Dann v = 120 einsetzen:
 
-> **Ein Parameter: Ein Punkt genügt**
-> k · x: direkt proportional zu x. k · √x: direkt proportional zu √x.
-> [[c | x]]: indirekt proportional (doppelt so groß, halb so viel).
-> Punkt einsetzen und die Gleichung nach dem Parameter lösen.""",[g_pendel,g_fahrt])
+~ t(120) = [[180 | 120]] = 1,5
+
+Die Fahrt dauert 1,5 Stunden.""",[g_pendel,g_fahrt])
 
 A('Übung 1: Ein Parameter',['m6-fa-sicht','m6-fa-pumpen','m6-fa-param-k'])
 
 g_taxi={'x':'x in km','y':'P(x) in €','xmin':0,'xmax':12,'xstep':1,'ymin':0,'ymax':25,'ystep':5,
   'kurven':[{'name':'P','f':'1.5*x+5','von':0,'bis':12}],
   'marken':[{'x':4,'y':11,'t':'(4 | 11)','pos':'ol'},{'x':10,'y':20,'t':'(10 | 20)','pos':'ol'},{'x':0,'y':5,'t':'Grundgebühr 5 €','pos':'r'}],
-  'unter':'P(x) = 1,5 · x + 5: 5 € Grundgebühr und 1,50 € pro km.'}
+  'neben':True,'unter':'P(x) = 1,5 · x + 5'}
 g_bakt={'x':'t in h','y':'N(t)','xmin':0,'xmax':4,'xstep':1,'ymin':0,'ymax':3000,'ystep':500,
   'kurven':[{'name':'N','f':'300*2^x','von':0,'bis':4}],
   'marken':[{'x':1,'y':600,'t':'(1 | 600)','pos':'ol'},{'x':3,'y':2400,'t':'(3 | 2400)','pos':'ol'},{'x':0,'y':300,'t':'Anfang: 300','pos':'r'}],
-  'unter':'N(t) = 300 · 2ᵗ: Die Zahl der Bakterien verdoppelt sich jede Stunde.'}
+  'neben':True,'unter':'N(t) = 300 · 2ᵗ'}
 T('Zwei Parameter: zwei Informationen',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
 
 **Wie hoch sind die Grundgebühr und der Preis pro km?**
@@ -1289,35 +1269,31 @@ T('Zwei Parameter: zwei Informationen',"""Eine Taxifahrt kostet eine Grundgebüh
 
 [[Grafik 1]]
 
-Der Ansatz ist eine lineare Funktion P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:
+Der Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:
 
-~ 4k + d = 11 | (I)
-~ 10k + d = 20 | (II)
-
-Subtrahierst du (I) von (II), fällt d weg:
-
-~ 6k = 9 | : 6
+~ I: 4k + d = 11
+~ II: 10k + d = 20
+~ II − I: 6k[[leer  + d]] = 9
 ~ k = 1,5
 
-In (I) eingesetzt: 6 + d = 11, also d = 5. Die Grundgebühr ist 5 €, jeder km kostet 1,50 €: P(x) = 1,5 · x + 5.
+In I eingesetzt ergibt sich 6 + d = 11, also d = 5. Die Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.
+
+[[Klick]]
 
 Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.
 
-**Wie viele waren es am Anfang, und mit welchem Faktor wächst die Kultur pro Stunde?**
+**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**
 
 [[Klick]]
 
 [[Grafik 2]]
 
-~ c · a = 600 | (I)
-~ c · a³ = 2400 | (II)
-
-Hier hilft **Dividieren**: (II) : (I), dann fällt c weg.
-
-~ a² = 4 | √ (a > 0)
+~ I: c · a = 600
+~ II: c · a³ = 2400
+~ II : I: a² = 4
 ~ a = 2
 
-In (I) eingesetzt: c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde: N(t) = 300 · 2ᵗ.
+In I eingesetzt ergibt sich c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.
 
 > **Zwei Parameter: zwei Gleichungen**
 > Lineare Funktion k · x + d: die Gleichungen subtrahieren, d fällt weg.
@@ -1325,40 +1301,50 @@ In (I) eingesetzt: c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien,
 
 g_tor={'x':'x in m','y':'f(x) in m','xmin':-4,'xmax':4,'xstep':1,'ymin':0,'ymax':5,'ystep':1,
   'kurven':[{'name':'f','f':'-0.5*x^2+4.5','von':-3,'bis':3},{'name':'Lkw','p':[[-1.25,0],[-1.25,4],[1.25,4],[1.25,0]],'farbe':'#c0392b'}],
-  'marken':[{'x':0,'y':4.5,'t':'S(0 | 4,5)','pos':'o'},{'x':3,'y':0,'t':'(3 | 0)','pos':'or'},{'x':-3,'y':0,'t':'(−3 | 0)','pos':'ol'},{'x':1.25,'y':3.72,'t':'f(1,25) ≈ 3,72','pos':'r'}],
-  'unter':'Die y-Achse liegt in der Symmetrieachse des Tores: f(x) = −0,5 · x² + 4,5. Am Rand des Lkw ist das Tor nur 3,72 m hoch.'}
-T('Symmetrie ausnutzen',"""[[Bild torbogen]]
+  'marken':[{'x':0,'y':4.5,'t':'S(0 | 4,5)','pos':'o'},{'x':3,'y':0,'t':'','pos':'or'},{'x':-3,'y':0,'t':'','pos':'ol'},{'x':1.25,'y':3.72,'t':'f(1,25) ≈ 3,72','pos':'r'}],
+  'neben':True,'unter':'f(x) = −0,5 · x² + 4,5. Rot: der Lkw.'}
+T('Symmetrie ausnutzen',"""Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.
 
-Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.
+[[Bild torbogen]]
 
 **Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**
 
 [[Klick]]
 
-Zuerst brauchst du die Funktion. Lege die y-Achse in die Symmetrieachse des Tores. Dann ist die Parabel symmetrisch zur y-Achse, es kommen nur gerade Hochzahlen vor: f(x) = a · x² + c. Statt drei Parametern (a · x² + b · x + c) bleiben nur zwei.
+Man legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:
+
+~ f(x) = a · x² + c
+
+Der Scheitel S(0 | 4,5) liefert sofort c = 4,5.
+
+[[Klick]]
 
 [[Grafik 1]]
 
-Der Scheitel S(0 | 4,5) liefert sofort c = 4,5. Der rechte Fuß (3 | 0) liefert a:
+Der rechte Fuß (3 | 0) liefert a:
 
 ~ a · 9 + 4,5 = 0 | − 4,5
 ~ 9a = −4,5 | : 9
 ~ a = −0,5
 
-Also f(x) = −0,5 · x² + 4,5. Der Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur f(1,25) = −0,5 · 1,5625 + 4,5 ≈ 3,72 m hoch. **Der 4 m hohe Lkw passt nicht durch**, obwohl das Tor 4,5 m hoch ist.
+Der Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur noch so hoch:
+
+~ f(1,25) = −0,5 · 1,25² + 4,5
+~ ≈ 3,72 m
+
+Der 4 m hohe Lkw passt also nicht durch.
 
 > **Symmetrie ausnutzen**
-> Das Koordinatensystem geschickt legen: die y-Achse in die Symmetrieachse.
-> Symmetrisch zur y-Achse: nur gerade Hochzahlen, zum Beispiel f(x) = a · x² + c oder a · x⁴ + b · x² + c.
-> Symmetrisch zum Ursprung: nur ungerade Hochzahlen, zum Beispiel f(x) = a · x³ + c · x.""",[g_tor])
+> Symmetrisch zur y-Achse: nur gerade Hochzahlen, z. B. a · x² + c oder a · x⁴ + b · x² + c
+> Symmetrisch zum Ursprung: nur ungerade Hochzahlen, z. B. a · x³ + c · x""",[g_tor])
 
-A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-wasser','m6-fa-algen','m6-fa-bruecke'])
+A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-algen','m6-fa-bruecke'])
 
-T('Bedingungen mit der Ableitung',"""[[Bild skaterampe]]
+T('Bedingungen mit der Ableitung',"""Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.
 
-Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.
+[[Bild skaterampe]]
 
-**Welche Informationen stecken in dieser Beschreibung? Schreibe sie als Gleichungen.**
+**Welche Gleichungen stecken in dieser Beschreibung?**
 
 [[Klick]]
 
@@ -1377,71 +1363,69 @@ Für das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0
 
 [[Klick]]
 
-Vier Parameter, vier Gleichungen: Das passt.
-
-> **Eigenschaften in Gleichungen übersetzen**
-> Der Graph geht durch P(2 | 5): f(2) = 5.
-> Hoch- oder Tiefpunkt, waagrechte Tangente bei x = 1: f′(1) = 0.
-> Steigung 3 an der Stelle 1: f′(1) = 3.
-> Wendestelle bei x = 2: f″(2) = 0.
-> Ein Hochpunkt H(1 | 4) liefert zwei Gleichungen: f(1) = 4 und f′(1) = 0.""")
-
-T('Jede Bedingung schränkt ein',"""**Probier es aus:** Schalte die Bedingungen der Skaterampe nacheinander ein. Wie viele Graphen passen nach jeder Bedingung noch?
-
-[[Klick]]
-
-[[Animation bedingungen]]
-
-Mit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion. Beim Torbogen (drei Parameter) genügen drei Bedingungen, und b = 0 ergibt sich von selbst.
-
-**Berechne die Funktion der Skaterampe.**
-
-[[Klick]]
-
 Mit c = 0 und d = 0 bleiben zwei Gleichungen:
 
-~ 64a + 16b = 2 | (I)
-~ 48a + 8b = 0 | (II)
+~ I: 64a + 16b = 2
+~ II: 48a + 8b = 0
 
-Aus (II) folgt b = −6a. In (I) eingesetzt:
+Aus II folgt b = −6a. In I eingesetzt:
 
 ~ 64a − 96a = 2
 ~ −32a = 2 | : (−32)
 ~ a = −0,0625
 
-und b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².
+Daraus folgt b = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².""")
 
-**Probe:** f(4) = −4 + 6 = 2 ✓ und f′(4) = −3 + 3 = 0 ✓""")
+T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen übersetzen**
+> | Eigenschaft des Graphen | Gleichung |
+> | Punkt P(x₀ | y₀) | f(x₀) = y₀ |
+> | Nullstelle x₀ | f(x₀) = 0 |
+> | Steigung k an der Stelle x₀ | f′(x₀) = k |
+> | Extremstelle x₀ (waagrechte Tangente) | f′(x₀) = 0 |
+> | Wendestelle x₀ | f″(x₀) = 0 |
 
-T('Gleichungssysteme mit Technologie',"""Bei vier Gleichungen wird das Lösen per Hand mühsam. Die Arbeitsteilung ist klar: **Das Übersetzen machst du, das Lösen darf die Technologie übernehmen.** Bei der Matura schreibst du die Gleichungen als Ansatz auf, das Ergebnis darf der Rechner liefern.
+Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen: eine für den Punkt und eine für die Ableitung.
 
-**GeoGebra** (CAS-Ansicht)
-1. Funktion mit Parametern festlegen: f(x) := a*x^3 + b*x^2 + c*x + d
-2. Jede Bedingung in eine eigene Zeile: f(0) = 0, f'(0) = 0, f(4) = 2, f'(4) = 0 (die Ableitung schreibst du mit Strich: f').
-3. Die vier Zeilen markieren und auf „Löse“ (x =) klicken. Oder alles in einer Zeile: Löse({f(0) = 0, f'(0) = 0, f(4) = 2, f'(4) = 0}, {a, b, c, d})
-
-Ergebnis: a = −[[1 | 16]], b = [[3 | 8]], c = 0, d = 0, also a = −0,0625 und b = 0,375.
-
-**TI-Nspire CAS** (Calculator)
-1. Define f(x)=a*x^3+b*x^2+c*x+d
-2. Die Ableitung als eigene Funktion: Define f1(x)=derivative(f(x),x) (f1 steht für f′)
-3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
-
-Statt „and“ geht auch die Vorlage für Gleichungssysteme (Menü Algebra, „Gleichungssystem lösen“): Dort trägst du jede Bedingung in eine eigene Zeile ein.
-
-> **Technologie-Tipps**
-> Das Mal-Zeichen nie weglassen: a*x, nicht ax. Sonst ist „ax“ eine neue Variable.
-> Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“), sonst rechnet er mit gespeicherten Zahlen.
-> So viele Bedingungen eingeben, wie es Parameter gibt.
-> Bei Exponentialfunktionen liefert der Rechner auch a = −2. Nur a > 0 ist sinnvoll: Am TI-Nspire hilft der Zusatz „| a>0“ hinter solve(…).
-
-**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0). Gib die Gleichungen in GeoGebra oder am TI-Nspire ein.
+**Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**
 
 [[Klick]]
 
-Die vier Bedingungen sind f(−1) = 4, f′(−1) = 0, f(1) = 0 und f′(1) = 0. Löse({f(−1) = 4, f'(−1) = 0, f(1) = 0, f'(1) = 0}, {a, b, c, d}) liefert a = 1, b = 0, c = −3 und d = 2, also f(x) = x³ − 3x + 2.""")
+[[Animation bedingungen]]
 
-A('Übung 3: Bedingungen und Technologie',['m6-fa-zuord','m6-fa-hochpunkt','m6-fa-symm3','m6-fa-tech'])
+Mit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion.""")
+
+T('Gleichungssysteme mit Technologie',"""Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.
+
+**GeoGebra** (CAS)
+1. f(x) := a*x^3+b*x^2+c*x+d
+2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
+
+**TI-Nspire CAS**
+1. f(x):=a*x^3+b*x^2+c*x+d
+2. f1(x):=d(f(x),x) (f1 steht für f′)
+3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
+
+Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.
+
+> **Tipps**
+> Das Mal-Zeichen nie weglassen: a*x, nicht ax.
+> So viele Bedingungen eingeben, wie es Parameter gibt.
+> Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
+
+**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0).
+
+[[Klick]]
+
+Die vier Bedingungen sind
+
+~ f(−1) = 4
+~ f′(−1) = 0
+~ f(1) = 0
+~ f′(1) = 0
+
+Man erhält f(x) = x³ − 3x + 2.""")
+
+A('Übung 3: Bedingungen und Technologie',['m6-fa-zuord','m6-fa-symm3','m6-fa-tech'])
 
 T('Das Wichtigste auf einen Blick',"""| Funktionstyp | Parameter | so findest du sie |
 | k · x, k · √x, [[c | x]] | 1 | einen Punkt einsetzen |
@@ -1477,7 +1461,7 @@ T('Worum geht es?',"""Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann
 
 [[Klick]]
 
-Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Schritt für Schritt Zufallsvariablen und ihre Verteilungen kennen: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln.""")
+Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. In diesem Lernpfad beschreibst du Zufallsversuche mit **Zufallsvariablen** und ihren **Verteilungen**: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln.""")
 
 T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.
 
@@ -1490,15 +1474,13 @@ Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen 
 > **Gesetz der großen Zahlen**
 > Die relative Häufigkeit
 > ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]
-> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen
-> ~ P ≈ h
-> und bei n Versuchen erwartet man ungefähr n · P Treffer.
+> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Bei n Versuchen erwartet man ungefähr n · P Treffer.
 
-**So schätzt man Wahrscheinlichkeiten:** Ein Klemmbaustein landet bei 500 Würfen 175-mal auf den Noppen, also ist P(Noppen unten) ≈ [[175 | 500]] = 0,35. Ausrechnen wie beim Würfel kann man das nicht. Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
+Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
 
 **Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis.""")
 
-A('Übung 1: Häufigkeit und Wahrscheinlichkeit',['m6-zv-gdgz','m6-zv-kronkorken'])
+A('Übung 1: Häufigkeit und Wahrscheinlichkeit',['m6-zv-gdgz'])
 
 T('Ein Würfel: die Zufallsvariable',"""Du würfelst einmal mit einem fairen Würfel. Die Augenzahl nennen wir kurz **X**. **Welche Werte kann X annehmen? Und wie wahrscheinlich ist jeder Wert?**
 
@@ -1509,14 +1491,14 @@ X kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 
 | k | 1 | 2 | 3 | 4 | 5 | 6 | Σ |
 | P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | 1 |
 
-P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe: Alle Wahrscheinlichkeiten zusammen ergeben 1, denn irgendeine Augenzahl fällt sicher.
+P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe.
 
 **Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:
 
 ~ [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] = [[6 | 6]] = 1
 
 > **Zufallsvariable und Wertemenge**
-> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu, hier die Augenzahl.
+> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.
 > Die Wertemenge W enthält alle Werte, die X annehmen kann.""")
 
 T('Das Glücksrad: die Verteilung',"""Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.
@@ -1527,7 +1509,7 @@ T('Das Glücksrad: die Verteilung',"""Beim Glücksrad am Schulfest ist X die Aus
 
 [[Klick]]
 
-Die Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:
+Die Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis:
 
 ~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]
 ~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]
@@ -1545,10 +1527,9 @@ Wieder in einer Tabelle:
 > **Wahrscheinlichkeitsverteilung**
 > Die Tabelle mit allen Werten k von X und ihren Wahrscheinlichkeiten P(X = k) heißt Wahrscheinlichkeitsverteilung von X. Man zeichnet sie auch als Stabdiagramm (Höhe des Stabs = Wahrscheinlichkeit).
 > **Summencheck:**
-> ~ Summe aller Wahrscheinlichkeiten = 1
-> Beim Würfel sind alle Werte gleich wahrscheinlich (Gleichverteilung), beim Glücksrad nicht.
+> ~ Summe aller Wahrscheinlichkeiten = 1
 
-Ob sich das Spiel bei 2,50 € Einsatz lohnt, erfährst du hier: [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]]""")
+Beim Würfel sind alle Werte gleich wahrscheinlich. Das nennt man **Gleichverteilung**.""")
 
 A('Übung 2: Wertemenge und Verteilung',['m6-zv-wertemenge','m6-zv-rad','m6-v-fehlend'])
 
@@ -1558,7 +1539,7 @@ T('Zwei Würfel: 36 Paare',"""Jetzt wirfst du zwei Würfel und addierst die Auge
 
 Die Wertemenge ist W = {2, 3, …, 12}. Gleich wahrscheinlich sind diese 11 Werte aber nicht. Gleich wahrscheinlich sind die **Paare**: Damit man sie unterscheiden kann, denken wir uns einen roten und einen blauen Würfel. „Rot 1, blau 2“ ist ein anderes Paar als „rot 2, blau 1“. Das ergibt 6 · 6 = 36 Paare, jedes mit der Wahrscheinlichkeit [[1 | 36]].
 
-[[Bild augenpaare]]
+[[Bild augenpaare-n]]
 
 Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):
 
@@ -1569,24 +1550,22 @@ Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):
 
 g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':0.2,'ystep':0.05,
   'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
-  'unter':'Stabdiagramm der Augensumme X zweier Würfel: ein Dach mit der Spitze bei 7'}
+  'neben':True,'unter':'Stabdiagramm der Augensumme X zweier Würfel'}
 T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**
 
 [[Klick]]
 
-Je 3 Paare (rot, blau): Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählst du im Raster für jede Augensumme die Paare ab und teilst durch 36. Das ergibt die Wahrscheinlichkeitsverteilung von X:
+Je 3 Paare: Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählt man für jede Augensumme die Paare ab und dividiert durch 36:
 
 | k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
 | Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 | 36 |
 | P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] | 1 |
 
-**Summencheck:**
-
-~ [[1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1 | 36]] = [[36 | 36]] = 1
-
-Im Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7.
-
 [[Grafik 1]]
+
+**Summencheck:** Es sind zusammen 36 Paare, und [[36 | 36]] = 1.
+
+Im Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7. Kleine und große Augensummen sind selten.
 
 **Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die Säulen der relativen Häufigkeiten auch das Dach?
 
@@ -1601,39 +1580,40 @@ T('Mehrere Werte: addieren',"""**Wie wahrscheinlich ist eine Augensumme von höc
 ~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)
 ~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]] = [[6 | 36]] = [[1 | 6]]
 
-Genauso bei „zwischen 5 und 7“: Beide Grenzen gehören dazu.
+Genauso bei „von 5 bis 7“: Beide Grenzen gehören dazu.
 
 ~ P(5 ≤ X ≤ 7) = [[4 + 5 + 6 | 36]] = [[15 | 36]] = [[5 | 12]]
 
 > **Mehrere Werte zusammenfassen**
 > Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:
-> | in Worten | kurz | Werte bei zwei Würfeln |
-> | höchstens 4 | X ≤ 4 | 2, 3, 4 |
-> | weniger als 4 | X < 4 | 2, 3 |
-> | mindestens 10 | X ≥ 10 | 10, 11, 12 |
-> | mehr als 10 | X > 10 | 11, 12 |
-> | zwischen 5 und 7 | 5 ≤ X ≤ 7 | 5, 6, 7 |""")
+> | in Worten | kurz | Grenze |
+> | höchstens a | X ≤ a | gehört dazu |
+> | weniger als a | X < a | gehört nicht dazu |
+> | mindestens a | X ≥ a | gehört dazu |
+> | mehr als a | X > a | gehört nicht dazu |
+> | von a bis b | a ≤ X ≤ b | beide gehören dazu |""")
 
 A('Übung 3: Mehrere Werte',['m6-zv-summe','m6-zv-mindestens','m6-zv-param'])
 
-T('Zum Schluss: das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**
+T('Das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**
 
 [[Klick]]
 
 Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
 
-~ P(X ≤ 3) = [[1 + 2 | 36]] = [[3 | 36]]
-~ P(X ≥ 4) = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]
+~ P(X ≥ 4) = 1 − P(X ≤ 3)
+~ = 1 − [[1 + 2 | 36]]
+~ = [[33 | 36]] = [[11 | 12]]
 
-Warum 1 minus? Wegen des Summenchecks: Alle Wahrscheinlichkeiten zusammen ergeben 1. Was nicht zu „höchstens 3“ gehört, gehört zu „mindestens 4“.
+Das geht, weil alle Wahrscheinlichkeiten zusammen 1 ergeben.
 
 > **Gegenereignis**
 > Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
 > ~ P(Ereignis) = 1 − P(Gegenereignis)
 > | Ereignis | Gegenereignis |
-> | X ≥ 4 | X ≤ 3 |
-> | X ≠ 7 | X = 7 |
-> | mindestens eine Sechs | keine Sechs |""")
+> | X ≥ a | X < a |
+> | X > a | X ≤ a |
+> | mindestens ein Treffer | kein Treffer |""")
 
 A('Übung 4: Gegenereignis',['m6-zv-gegen'])
 
@@ -1663,7 +1643,7 @@ T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund mei
 
 [[Klick]]
 
-Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:
+Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:
 
 | k | 0 | 3 | 6 | Σ |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |""")
@@ -1675,8 +1655,7 @@ T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefäh
 Jeder Wert kommt ungefähr 600 · P(X = k)-mal:
 
 | k | 0 | 3 | 6 | Σ |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
-| Anzahl bei 600 Drehungen | 300 | 200 | 100 | 600 |
+| Anzahl | [[+]] 300 | [[+]] 200 | [[+]] 100 | 600 |
 
 Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:
 
@@ -1686,17 +1665,16 @@ Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert p
 
 [[Klick]]
 
-Ja. Teile jeden Summanden einzeln durch 600 und kürze. Aus [[300 | 600]] wird [[1 | 2]], also genau die Wahrscheinlichkeit:
+Ja. Dividiert man jeden Summanden einzeln durch 600, so bleiben nach dem Kürzen genau die Wahrscheinlichkeiten übrig:
 
 ~ Mittelwert = 0 · [[300 | 600]] + 3 · [[200 | 600]] + 6 · [[100 | 600]]
 ~  = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
 
-Die 600 hat sich weggekürzt. Übrig bleibt: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und alles addieren. Das gilt für jede Anzahl von Drehungen.
+Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. E(X) ist der Mittelwert auf lange Sicht. Statt E(X) schreibt man auch μ (griechischer Buchstabe „mü“).
-> Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.
 
 **Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?
 
@@ -1704,7 +1682,7 @@ Die 600 hat sich weggekürzt. Übrig bleibt: jeden Wert mit seiner Wahrscheinlic
 
 [[Klick]]
 
-Bei 2 €. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
+Der Mittelwert pendelt sich bei 2 € ein. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
@@ -1755,7 +1733,7 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 Auf lange Sicht zahlen beide 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
 
 > **Streuung**
-> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Bei B streuen die Auszahlungen stärker als bei A. Wie stark, misst man im nächsten Schritt mit einer Zahl.""")
+> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.""")
 
 T('Varianz und Standardabweichung',"""**Wie kann man mit einer Zahl angeben, wie stark die Auszahlungen streuen?**
 
@@ -1804,12 +1782,20 @@ Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 
 > **Varianz und Standardabweichung**
 > ~ V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
 > ~ σ = √(V(X))
-> Die Standardabweichung σ („sigma“) hat dieselbe Einheit wie X. Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert μ entfernt liegen.
+> Die Standardabweichung σ („sigma“) hat dieselbe Einheit wie X. Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert μ entfernt liegen.""")
 
-**Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk).""")
+T('Mit Technologie',"""Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:
+
+| | GeoGebra (CAS) | TI-Nspire CAS |
+| Werte | w := {0, 3, 6} | w:={0,3,6} |
+| Wahrscheinlichkeiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |
+| Erwartungswert | Skalarprodukt(w, p) | dotP(w,p) |
+| Varianz | Skalarprodukt((w-2)^2, p) | dotP((w-2)^2,p) |
+
+Man erhält E(X) = 2 und V(X) = 5.""")
 
 
-A('Übung 2: Streuung',['m6-ew-rubbellos','m6-v-varianz','m6-ew-vergleich'])
+A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Erwartungswert E(X) | Summe aus Wert mal Wahrscheinlichkeit, Mittelwert auf lange Sicht |
@@ -2385,14 +2371,14 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':10,'neu':'Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':2,
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
-  {'id':'v-m6-zufallsvariable','m':6,'v':4,'neu':'Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
+  {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Merkboxen allgemein statt mit Beispielzahlen, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
    'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
-  {'id':'v-m6-erwartungswert','m':6,'v':4,'neu':'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
+  {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Technologie in einem eigenen Schritt mit Tabelle, Bilder neben dem Text, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
   {'id':'v-m6-kombinatorik','m':6,'v':2,'neu':'Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik},
