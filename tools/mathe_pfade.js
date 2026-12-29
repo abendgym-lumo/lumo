@@ -3615,7 +3615,7 @@
    {
     "typ": "text",
     "titel": "Faktor aus einer Gesamtänderung",
-    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist sie pro Jahr gewachsen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-pop]]\n\nDer Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren sind es 130 % von c.\n\n~ N(15) = c · a¹⁵ = 1,3 · c | : c\n~ a¹⁵ = 1,3 | ¹⁵√\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Klick]]\n\n**Warum nicht einfach 30 % : 15 = 2 %?**\n\n[[Klick]]\n\n[[Bild ex2-basis]]\n\nMit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %. Die Prozente beziehen sich jedes Jahr auf einen größeren Wert.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten auf das q-Fache, dann gilt\n> ~ aʰ = q\n> Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6."
+    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist sie pro Jahr gewachsen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-pop]]\n\nDer Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren sind es 130 % von c.\n\n~ N(15) = c · a¹⁵ = 1,3 · c | : c\n~ a¹⁵ = 1,3 | ¹⁵√\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten auf das q‑Fache, dann gilt\n> ~ aʰ = q\n> Den Anfangswert c braucht man dafür nicht, er fällt beim Dividieren weg.\n> Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6."
    },
    {
     "typ": "aufgaben",
@@ -3628,7 +3628,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex2-tab-tau]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n| gegeben | Gleichung für a |\n| Halbwertszeit τ | a[[^τ]] = 0,5 |\n| Verdopplungszeit τ | a[[^τ]] = 2 |\n| in h Schritten auf das q-Fache | aʰ = q |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen."
+    "text": "[[Bild ex2-tab-tau]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n| gegeben | Gleichung für a |\n| Halbwertszeit τ | a[[^τ]] = 0,5 |\n| Verdopplungszeit τ | a[[^τ]] = 2 |\n| in h Schritten auf das q-Fache | aʰ = q |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Bei „in 15 Jahren um 30 % gewachsen“ einfach 30 % : 15 = 2 % pro Jahr rechnen. Richtig ist a¹⁵ = 1,3. Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen."
    },
    {
     "typ": "aufgaben",

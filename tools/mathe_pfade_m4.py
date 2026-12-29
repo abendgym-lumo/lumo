@@ -1936,19 +1936,10 @@ Der Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren 
 
 Die Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.
 
-[[Klick]]
-
-**Warum nicht einfach 30 % : 15 = 2 %?**
-
-[[Klick]]
-
-[[Bild ex2-basis]]
-
-Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %. Die Prozente beziehen sich jedes Jahr auf einen größeren Wert.
-
 > **Faktor aus einer Gesamtänderung**
-> Ändert sich eine Größe in h Schritten auf das q-Fache, dann gilt
+> Ändert sich eine Größe in h Schritten auf das q‑Fache, dann gilt
 > ~ aʰ = q
+> Den Anfangswert c braucht man dafür nicht, er fällt beim Dividieren weg.
 > Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6.""")
 
 A('Übung 2: Ablesen und Faktor bestimmen', ['m4-ex2-graph', 'm4-ex2-gewachsen'])
@@ -1966,7 +1957,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex2-tab-tau]]
 | Verdopplungszeit τ | a[[^τ]] = 2 |
 | in h Schritten auf das q-Fache | aʰ = q |
 
-**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen.""")
+**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Bei „in 15 Jahren um 30 % gewachsen“ einfach 30 % : 15 = 2 % pro Jahr rechnen. Richtig ist a¹⁵ = 1,3. Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen.""")
 
 A('Selbsttest', ['m4-ex2-st-tau', 'm4-ex2-st-2aus5', 'm4-ex2-st-luecke', 'm4-ex2-st-start', 'm4-ex2-st-luftdruck'])
 
