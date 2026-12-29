@@ -156,7 +156,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}.gk-pl{margin:-6px 0 12px;font-variant-numeric:tabular-nums}
-.rech{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.35em;align-items:center;margin:.2em 0 .6em;max-width:100%;overflow-x:auto}
+.rech{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.35em;align-items:center;margin:.2em 0 .6em;max-width:100%;overflow-x:auto}.rech:has(+.rech){margin-right:min(4.5em,9vw)}
 .rech>span{padding:.14em 0;white-space:nowrap}
 .rech .rl{text-align:right}
 .rech.rsys{font-variant-numeric:tabular-nums}.rech .rlb{display:flex;justify-content:space-between;gap:.8em}.lzp{visibility:hidden}
@@ -486,6 +486,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e p{margin:0 0 1.8mm;break-inside:avoid;font-size:inherit}
 #skBlatt .sk-e .merke{background:#eef3ff;border:1.2px solid #2c3e7a;border-radius:2mm;padding:2mm 4mm 1mm;margin:2.5mm 0 3mm;break-inside:avoid;clear:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #skBlatt .sk-e .rech{margin:.5mm 0 2mm 4mm;break-inside:avoid;overflow:visible}
+#skBlatt .sk-e .rech:has(+.rech){margin-right:18mm}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}
@@ -8769,7 +8770,7 @@ const BANK=[
 {id:'m5-v3-normal',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Fehlende Koordinate',text:'Für welche Zahl k steht [[vek 3; k; 2]] normal auf [[vek 2; 4; −5]]?',
  f:'1',u:'',tol:0.002,
  hint:'Normal heißt: Skalarprodukt = 0. Stelle die Gleichung auf und löse sie nach k.',
- lsg:'3 · 2 + k · 4 + 2 · (−5) = 0\n6 + 4k − 10 = 0\n4k = 4, also k = 1',
+ lsg:'[[vek 3; k; 2]] · [[vek 2; 4; −5]] = 0\n3 · 2 + k · 4 + 2 · (−5) = 0\n6 + 4k − 10 = 0\n4k = 4, also k = 1',
  err:[['-4','2 · (−5) = −10, nicht +10: 6 + 4k − 10 = 0, also k = 1.'],['-1','Achte auf das Vorzeichen: 6 − 10 = −4, also 4k = 4 und k = 1.'],['4','Das ist 4k. Dividiere noch durch 4: k = 1.']]},
 /* Selbsttest */
 {id:'m5-v3-st-2aus5',typ:'mc',n:2,m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Zwei Punkte im Raum',text:'Gegeben sind die Punkte A = (1 | 2 | 0) und B = (3 | −2 | 4). Welche zwei Aussagen sind richtig?',
@@ -8784,7 +8785,7 @@ const BANK=[
  text:'Ein Maibaum steht im Ursprung O = (0 | 0 | 0) und ist 8 m hoch. Von seiner Spitze S = (0 | 0 | 8) führt ein gespanntes Seil geradlinig zur Verankerung A = (4 | 8 | 0) am Boden. Die z-Achse zeigt nach oben, alle Angaben in Metern.',teile:[
  {text:'Berechne die Länge des Seils in Metern.',f:'12',u:'',tol:0.002,pkt:1,lsg:'[[→SA]] = A − S = [[vek 4; 8; −8]]\n|[[→SA]]| = √(16 + 64 + 64) = √144 = 12 m',err:[['20','Nicht die Koordinaten addieren: √(4² + 8² + (−8)²) = √144 = 12.'],['144','Noch die Wurzel ziehen: √144 = 12.'],['sqrt(80)','Das ist nur der Weg am Boden von O nach A. Das Seil beginnt oben in S = (0 | 0 | 8).']]},
  {text:'In der Mitte M des Seils hängt ein Fähnchen. Berechne den Abstand des Fähnchens vom Fußpunkt O des Maibaums in Metern.',f:'6',u:'',tol:0.002,pkt:1,lsg:'M = (S + A) : 2 = [[vek 2; 4; 4]]\n|[[→OM]]| = √(4 + 16 + 16) = √36 = 6 m',err:[['4','Das ist nur die Höhe des Fähnchens. Gesucht ist der Abstand √(2² + 4² + 4²) = 6.']]},
- {text:'Eine zweite Verankerung B = (8 | b | 0) soll so liegen, dass die Strecken OA und OB am Boden einen rechten Winkel bilden. Berechne b.',f:'-4',u:'',tol:0.002,pkt:1,lsg:'[[→OA]] · [[→OB]] = 0\n4 · 8 + 8 · b + 0 · 0 = 0\n32 + 8b = 0, also b = −4 und B = (8 | −4 | 0)',err:[['4','Achte auf das Vorzeichen: 32 + 8b = 0, also b = −4.']]},
+ {text:'Eine zweite Verankerung B = (8 | b | 0) soll so liegen, dass die Strecken OA und OB am Boden einen rechten Winkel bilden. Berechne b.',f:'-4',u:'',tol:0.002,pkt:1,lsg:'[[→OA]] · [[→OB]] = [[vek 4; 8; 0]] · [[vek 8; b; 0]] = 0\n4 · 8 + 8 · b + 0 · 0 = 0\n32 + 8b = 0, also b = −4 und B = (8 | −4 | 0)',err:[['4','Achte auf das Vorzeichen: 32 + 8b = 0, also b = −4.']]},
  {text:'Am Seil wird in 6 m Höhe ein zweites Fähnchen befestigt. Berechne, wie weit es entlang des Seils von der Verankerung A entfernt ist.',f:'9',u:'',tol:0.002,pkt:1,lsg:'Von A nach S steigt das Seil um 8 m. 6 m Höhe erreicht es nach 6 : 8 = 0,75 des Weges.\nX = A + 0,75 · [[→AS]] = [[vek 4; 8; 0]] + 0,75 · [[vek −4; −8; 8]] = [[vek 1; 2; 6]]\nEntfernung von A: 0,75 · 12 = 9 m',err:[['3','Das ist die Entfernung von der Spitze S (0,25 · 12 m). Gesucht ist die Entfernung von A: 0,75 · 12 = 9.'],['6','6 m ist die Höhe. Entlang des schrägen Seils ist es weiter: 0,75 · 12 = 9 m.']]}],
  hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0.'},
 {id:'m5-v3-buchst',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Von Zahlen zu Buchstaben',text:'Ein Quader hat die Ecke O = (0 | 0 | 0) und die gegenüberliegende Ecke G = (a | b | c) mit positiven Zahlen a, b und c. M ist der Mittelpunkt der Strecke OG. Welcher Ausdruck gibt den Abstand von O und M an?',
@@ -17201,7 +17202,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Gegeben sind [[→a]] = [[vek 2; −1; 2]], [[→b]] = [[vek −4; 2; −4]] und [[→c]] = [[vek 1; 4; 1]]. **Welcher Vektor ist parallel zu [[→a]], welcher steht normal auf [[→a]]?**\n\n[[Klick]]\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].\n\n~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].\n\n[[Klick]]\n\n**Neu im Raum:** Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Sie sind aber nicht parallel zueinander. Zu einem Vektor gibt es im Raum unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[Bild mb3-parnormal]]\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0"
+    "text": "Gegeben sind [[→a]] = [[vek 2; −1; 2]], [[→b]] = [[vek −4; 2; −4]] und [[→c]] = [[vek 1; 4; 1]]. **Welcher Vektor ist parallel zu [[→a]], welcher steht normal auf [[→a]]?**\n\n[[Klick]]\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].\n\n~ [[→a]] · [[→c]] = [[vek 2; −1; 2]] · [[vek 1; 4; 1]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].\n\n[[Klick]]\n\n**Neu im Raum:** Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Sie sind aber nicht parallel zueinander. Zu einem Vektor gibt es im Raum unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[Bild mb3-parnormal]]\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0"
    },
    {
     "typ": "aufgaben",
@@ -17286,7 +17287,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parameter bestimmen",
-    "text": "Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind\n\n~ g: X = [[vek 1; 0; 3]] + t · [[vek 1; 2; −1]]\n~ h: X = [[vek 2; 2; c]] + s · [[vek 3; b; −3]]\n\n**Für welches b sind g und h parallel? Und für welches c sind sie dann ident?**\n\n[[Klick]]\n\n**Parallel:** Nach dem Parallelitätskriterium ist ein Richtungsvektor ein Vielfaches des anderen:\n\n~ [[vek 3; b; −3]] = r · [[vek 1; 2; −1]]\n\n~ I: 3 = r · 1, also r = 3\n~ II: b = r · 2 = 3 · 2 = 6\n~ III: −3 = r · (−1) = 3 · (−1) ✓\n\nMit r = 3 passt auch die dritte Gleichung. Für b = 6 sind g und h parallel.\n\n[[Klick]]\n\n**Ident:** Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.\n\n~ I: 2 = 1 + t, also t = 1\n~ II: 2 = 2t, also t = 1\n~ III: c = 3 − t = 3 − 1 = 2\n\nFür b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel und verschieden.\n\n**Für welches b stehen die Richtungsvektoren normal aufeinander?**\n\n[[Klick]]\n\nDas Skalarprodukt muss 0 sein:\n\n~ 1 · 3 + 2 · b + (−1) · (−3) = 0\n~ 2b + 6 = 0 | − 6\n~ 2b = −6 | : 2\n~ b = −3"
+    "text": "Bei der Matura ist in den Gleichungen oft eine Zahl gesucht. Gegeben sind\n\n~ g: X = [[vek 1; 0; 3]] + t · [[vek 1; 2; −1]]\n~ h: X = [[vek 2; 2; c]] + s · [[vek 3; b; −3]]\n\n**Für welches b sind g und h parallel? Und für welches c sind sie dann ident?**\n\n[[Klick]]\n\n**Parallel:** Nach dem Parallelitätskriterium ist ein Richtungsvektor ein Vielfaches des anderen:\n\n~ [[vek 3; b; −3]] = r · [[vek 1; 2; −1]]\n\n~ I: 3 = r · 1, also r = 3\n~ II: b = r · 2 = 3 · 2 = 6\n~ III: −3 = r · (−1) = 3 · (−1) ✓\n\nMit r = 3 passt auch die dritte Gleichung. Für b = 6 sind g und h parallel.\n\n[[Klick]]\n\n**Ident:** Zusätzlich muss der Punkt (2 | 2 | c) auf g liegen.\n\n~ I: 2 = 1 + t, also t = 1\n~ II: 2 = 2t, also t = 1\n~ III: c = 3 − t = 3 − 1 = 2\n\nFür b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c parallel und verschieden.\n\n**Für welches b stehen die Richtungsvektoren normal aufeinander?**\n\n[[Klick]]\n\nDas Skalarprodukt muss 0 sein:\n\n~ [[vek 1; 2; −1]] · [[vek 3; b; −3]] = 0\n~ 1 · 3 + 2 · b + (−1) · (−3) = 0\n~ 2b + 6 = 0 | − 6\n~ 2b = −6 | : 2\n~ b = −3"
    },
    {
     "typ": "aufgaben",

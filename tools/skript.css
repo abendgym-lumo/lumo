@@ -86,6 +86,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e p{margin:0 0 1.8mm;break-inside:avoid;font-size:inherit}
 #skBlatt .sk-e .merke{background:#eef3ff;border:1.2px solid #2c3e7a;border-radius:2mm;padding:2mm 4mm 1mm;margin:2.5mm 0 3mm;break-inside:avoid;clear:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #skBlatt .sk-e .rech{margin:.5mm 0 2mm 4mm;break-inside:avoid;overflow:visible}
+#skBlatt .sk-e .rech:has(+.rech){margin-right:18mm}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}

@@ -1088,7 +1088,7 @@ T('Parallel oder normal?', """Gegeben sind [[→a]] = [[vek 2; −1; 2]], [[→b
 
 [[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung. Mit dem Parallelzeichen schreibt man kurz [[→b]] ∥ [[→a]].
 
-~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0
+~ [[→a]] · [[→c]] = [[vek 2; −1; 2]] · [[vek 1; 4; 1]] = 2 · 1 + (−1) · 4 + 2 · 1 = 0
 
 Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]], kurz [[→c]] ⊥ [[→a]].
 
@@ -1376,6 +1376,7 @@ Für b = 6 und c = 2 sind die Geraden ident, für b = 6 und jedes andere c paral
 
 Das Skalarprodukt muss 0 sein:
 
+~ [[vek 1; 2; −1]] · [[vek 3; b; −3]] = 0
 ~ 1 · 3 + 2 · b + (−1) · (−3) = 0
 ~ 2b + 6 = 0 | − 6
 ~ 2b = −6 | : 2

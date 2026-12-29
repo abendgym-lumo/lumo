@@ -156,7 +156,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}.gk-pl{margin:-6px 0 12px;font-variant-numeric:tabular-nums}
-.rech{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.35em;align-items:center;margin:.2em 0 .6em;max-width:100%;overflow-x:auto}
+.rech{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.35em;align-items:center;margin:.2em 0 .6em;max-width:100%;overflow-x:auto}.rech:has(+.rech){margin-right:min(4.5em,9vw)}
 .rech>span{padding:.14em 0;white-space:nowrap}
 .rech .rl{text-align:right}
 .rech.rsys{font-variant-numeric:tabular-nums}.rech .rlb{display:flex;justify-content:space-between;gap:.8em}.lzp{visibility:hidden}
@@ -486,6 +486,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e p{margin:0 0 1.8mm;break-inside:avoid;font-size:inherit}
 #skBlatt .sk-e .merke{background:#eef3ff;border:1.2px solid #2c3e7a;border-radius:2mm;padding:2mm 4mm 1mm;margin:2.5mm 0 3mm;break-inside:avoid;clear:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #skBlatt .sk-e .rech{margin:.5mm 0 2mm 4mm;break-inside:avoid;overflow:visible}
+#skBlatt .sk-e .rech:has(+.rech){margin-right:18mm}
 #skBlatt .sk-e .merke .rech{margin:1mm auto 2mm}
 #skBlatt .sk-e .ptab{break-inside:avoid;margin:1mm 0 2.5mm}
 #skBlatt .sk-e .ptab td{text-align:left}
