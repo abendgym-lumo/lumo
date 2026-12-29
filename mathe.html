@@ -29014,6 +29014,7 @@ function umbr(t){
     .replace(/(\d) (?=\d{3}(?!\d))/g,'$1'+N)
     .replace(/(\d) (?=(?:°C?|€|%|[mck]?m[²³]?|km\/h|m\/s²?|[km]?g|Tonnen|t|s|h|min|[mc]?l|L|Sv|mSv|Sekunden?|Minuten?|Stunden?|Tage?n?|Wochen?|Monate?n?|Jahre?n?|Meter|Liter|Euro|Uhr|Punkte?n?|Millionen|Personen|Möglichkeiten|Treffern?|Würfen?)(?![A-Za-zÄÖÜäöüß]))/g,'$1'+N)
     .replace(/\b(z\. B|d\. h|u\. a)\./g,fest)
+    .replace(/(^|[ (\u00a0])([A-Za-z]|[a-z]\([a-z]\)) in (?=(?:Metern?|Sekunden|Minuten|Stunden|Tagen|Wochen|Monaten|Jahren|Tonnen|Euro|Litern?|[mck]?m[²³]?|[km]?g|s|h|min|€|°C|%|m\/s|km\/h)(?:[\s,;.:)]|$))/g,(m,v,x)=>v+x+N+'in'+N)
     .replace(/(Punkt|Stelle|Funktion|Graph|Geraden?|Winkel|Vektor|Intervall|Grad|Frage|Parameter|Nr\.|von|nach|bei|auf|für|und|mit) (?=(?:[A-Za-zαβγμσ][′″₀-₉]*|\[[^\]]*\]|[A-Za-z]′?\([^()\s]{1,6}\))(?:[\s.,;:!?)]|$))/g,'$1'+N)
     .replace(/(\d\.) (?=Grade?s?\b)/g,'$1'+N).replace(/\b(km|Tag|Platz|Aufgabe|Lernpfad) (?=\d)/g,'$1'+N);
   const w=t.split(' '),op=x=>x.length===1&&UB_OP.includes(x)||x==='&lt;'||x==='&gt;';let o='';
