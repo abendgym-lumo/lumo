@@ -8558,9 +8558,9 @@ ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto e
     if(x>0)s+=svgL(X(0),Y(0),X(x),Y(A(x)),LF_R,2.8,'8 5')+svgL(X(0),Y(30),X(x),Y(B(x)),LF_B,2.8);
     if(x>=120)s+=lfP(X,Y,[120,48],'#222',5.5);
     if(fertig||x>=165)s+=abT(X(120)-8,Y(48)-14,'gleich teuer: 48 €',{s:14,a:'end'});
-    const m=fertig?XM:Math.floor(x/10+1e-9)*10,oben=A(m)>B(m),an=m>150?'end':'start',dx=m>150?-10:10;
-    s+=lfP(X,Y,[m,A(m)],LF_R,5.5)+lfP(X,Y,[m,B(m)],LF_B,5.5);
-    s+=abT(X(m)+dx,Y(A(m))+(oben||A(m)<10?-12:24),'A: '+eu(A(m)),{s:15,c:LF_R,a:an})+abT(X(m)+dx,Y(B(m))+(oben?24:-12),'B: '+eu(B(m)),{s:15,c:LF_B,a:an});
+    /* lftarif gleichmäßig */const m=fertig?XM:Math.floor(x/10+1e-9)*10,nach=x>=120,an=nach?'end':'start',dx=nach?-10:10,sicht=fertig?1:Math.min(1,Math.max(0,(Math.abs(x-120)-4)/12));
+    s+=lfP(X,Y,[x,A(x)],LF_R,5.5)+lfP(X,Y,[x,B(x)],LF_B,5.5);
+    if(sicht>0)s+=`<g opacity="${sicht.toFixed(2)}">`+abT(X(x)+dx,Y(A(x))+(nach?-12:Math.min(24,-12+x*1.2)),'A: '+eu(A(m)),{s:15,c:LF_R,a:an})+abT(nach?Math.min(X(x)+46,308):X(x)+dx,Y(B(x))+(nach?28:-12),'B: '+eu(B(m)),{s:15,c:LF_B,a:nach?'middle':an})+'</g>';
     const al='Leihauto: Tarif A 0,40 € pro km, Tarif B 30 € Grundgebühr und 0,15 € pro km. '+(fertig?'Nach 200 km kostet A 80 € und B 60 €. Die Graphen schneiden einander bei 120 km und 48 €.':`Nach ${m} km kostet A ${eu(A(m))} und B ${eu(B(m))}.`);
     gd.innerHTML=`<svg viewBox="0 0 360 352" width="360" height="352" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
   function text(){const m=Math.floor(x/10+1e-9)*10;
