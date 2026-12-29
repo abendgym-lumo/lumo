@@ -179,6 +179,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
@@ -252,8 +253,9 @@ function skZaehle() {
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
-  b.querySelectorAll('.sk-e .ptab:not(.ttab):not(.atab)').forEach(t => {
+  b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
     for (let j = 0; j < n; j++) { const tr = document.createElement('tr'); R.forEach(r => tr.appendChild(r.cells[j].cloneNode(true))); tb.appendChild(tr); }

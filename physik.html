@@ -7318,9 +7318,9 @@ function stAchse(X,a,b,st,y,txt){let s=svgL(X(a)-4,y,X(b)+10,y,'#222',1.4)+`<pat
 function stMarke(X,y,x,txt,c,unten){const px=X(x);return unten?`<path d="M${f1(px)},${y+3} l-7,12 h14 z" fill="${c}"/>`+abT(px,y+30,txt,{s:12,c}):
   svgL(px,y,px,y-62,c,2,'5 4')+abT(px,y-68,txt,{s:12,c})}
 function stZentralBild(){const X=x=>40+x*8,y=120;let s=stAchse(X,0,60,10,y,'Anfahrtszeit in min');
-  s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#e67e22':null);
+  s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#8e24aa':null);
   s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,25,'Mittel 25','#c0392b',true);
-  s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#e67e22'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#e67e22',a:'start'});return s}
+  s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#8e24aa'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#8e24aa',a:'start'});return s}
 function stMedianListe(){const w=26,x0=20,y=46;let s='';
   ST_ZEIT.forEach((v,i)=>{const x=x0+i*w,m=i===9||i===10;s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${m?'#1e8449':'#eaf2f8'}" stroke="${m?'#145a32':'#aed6f1'}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',b:m?1:0,c:m?'#fff':'#1b2631'})});
   const kl=(a,b,yy,t)=>`<path d="M${a},${yy} q0,8 8,8 H${(a+b)/2-6} q6,0 6,8 q0,-8 6,-8 H${b-8} q8,0 8,-8" fill="none" stroke="#555" stroke-width="1.4"/>`+svgT((a+b)/2,yy+32,t,{s:12,a:'middle',c:'#555'});
@@ -7336,9 +7336,9 @@ ANIM.ausreisser={unter:'Leas 20 Anfahrtszeiten als Punkte. Ziehe den größten W
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
   [['55 min (Leas Daten)',55],['105 min',105],['155 min',155]].forEach(([n,x])=>animBtn(c2,n,()=>S.set(x)));
   function mal(){const X=x=>36+x*3,y=110,D=ST_ZEIT.slice(0,19).concat([v]),m=(445+v)/20;let s=stAchse(X,0,160,20,y,'Anfahrtszeit in min');
-    s+=stPunkte(D,X,y,3.6,(x,i)=>i===19?'#e67e22':null);
+    s+=stPunkte(D,X,y,3.6,(x,i)=>i===19?'#8e24aa':null);
     s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,m,'Mittel '+abZ(m),'#c0392b',true);
-    s+=abT(X(v),y-18,abZ(v)+' min',{s:12,c:'#e67e22'});
+    s+=abT(X(v),y-18,abZ(v)+' min',{s:12,c:'#8e24aa'});
     gd.innerHTML=`<svg viewBox="0 0 560 160" width="560" height="160" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Punktdiagramm der Anfahrtszeiten, größter Wert ${abZ(v)} Minuten. Mittel ${abZ(m)} Minuten, Median 24,5 Minuten.">${s}</svg>`;
     pf.textContent='Mittel '+abZ(m)+' min, Median 24,5 min';
     pd.textContent=v===55?'Leas Daten: Die Summe ist 500 min, also Mittel 500 : 20 = 25 min.':'Die Summe wächst um '+abZ(v-55)+' min, das Mittel um '+abZ(v-55)+' : 20 = '+abZ((v-55)/20)+' min. Der Median bleibt 24,5 min, weil sich die beiden mittleren Werte 24 und 25 nicht ändern.'}
@@ -7354,8 +7354,8 @@ function stBox(X,y,h,q,col,fill,teile){const [a,b,m,c,d]=q.map(X),t=h/2,C=teile|
     `<rect x="${f1(m)}" y="${f1(y-t)}" width="${f1(c-m)}" height="${h}" fill="${teile?C[2]+'33':fill}" stroke="${C[2]}" stroke-width="2.2"/>`+svgL(m,y-t,m,y+t,teile?'#1b2631':col,3)}
 function stZweiStreuung(){const X=x=>110+x*10.5,y=165;let s=stAchse(X,0,40,5,y,'Anfahrtszeit in min');
   s+=svgL(X(0),60,X(40),60,'#d5d8dc',1)+svgL(X(0),120,X(40),120,'#d5d8dc',1);
-  s+=svgT(10,64,'Max (Bus)',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Sara (Auto)',{s:13,b:1,c:'#e67e22'});
-  ST_MAX.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="60" r="5" fill="#1f4e9e"/>`);ST_SARA.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="120" r="5" fill="#e67e22"/>`);
+  s+=svgT(10,64,'Max (Bus)',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Sara (Auto)',{s:13,b:1,c:'#8e24aa'});
+  ST_MAX.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="60" r="5" fill="#1f4e9e"/>`);ST_SARA.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="120" r="5" fill="#8e24aa"/>`);
   s+=svgL(X(20),34,X(20),142,'#c0392b',2,'5 4')+abT(X(20),26,'Mittel 20',{s:12,c:'#c0392b'});return s}
 function stQuartilListe(){const w=26,x0=20,y=22,G=['#d6eaf8','#d5f5e3','#fdebd0','#f5eef8'],GS=['#85c1e9','#82e0aa','#f0b27a','#c39bd3'];let s=svgT(x0,14,'geordnete Liste der 20 Anfahrtszeiten (min)',{s:12,c:'#555'});
   ST_ZEIT.slice().sort((a,b)=>a-b).forEach((v,i)=>{const x=x0+i*w,g=Math.floor(i/5);s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${G[g]}" stroke="${GS[g]}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',c:'#1b2631'})});
@@ -11379,8 +11379,8 @@ const BILDER={
    +glSack(462,76)+svgT(462,212,'Säckchen',{s:15,a:'middle',b:1})},
  /* M5 Streuung und Boxplot (patch133) */
  /* M5 Streuung (patch142, Wunsch Johannes 26.12.): Werte verschieben (+5) und strecken (· 2) als Punktdiagramme mit x̄ und Bereich x̄ ± s */
- verschieben:{w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
-  svg:()=>{let s='';const cb='#1f4e9e',co='#d35400',L=88,Rr=416;
+ verschieben:{neben:true,w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
+  svg:()=>{let s='';const cb='#1f4e9e',co='#8e24aa',L=88,Rr=396;
    const achse=(a,b,st,y)=>{const X=v=>L+(v-a)/(b-a)*(Rr-L);let o=svgL(L,y,Rr,y,'#222',1.3);for(let v=a;v<=b;v+=st)o+=svgL(X(v),y-4,X(v),y+4,'#222',1.2)+svgT(X(v),y+17,String(v),{s:11,a:'middle',c:'#444'});return [X,o]};
    const reihe=(X,y,werte,m,sd,c,txt)=>{let o=svgT(14,y+5,txt,{s:13,c:'#333',b:1});
      o+=`<rect x="${f1(X(m-sd))}" y="${f1(y-8)}" width="${f1(X(m+sd)-X(m-sd))}" height="16" fill="${c}" opacity=".14" rx="3"/>`;
@@ -11395,11 +11395,11 @@ const BILDER={
    s+=svgT(Rr,137,'Zeit in min',{s:11,a:'end',c:'#444'})+svgT(Rr,269,'Zeit in min',{s:11,a:'end',c:'#444'});
    s+=svgL(14,280,28,280,'#c0392b',2.2)+svgT(32,284,'Mittel x̄',{s:11,a:'start',c:'#444'})+`<rect x="104" y="275" width="22" height="10" fill="#999" opacity=".3" rx="2"/>`+svgT(130,284,'Bereich von x̄ − s bis x̄ + s',{s:11,a:'start',c:'#444'});
    return s}},
- 'zweistreuung':{h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
+ 'zweistreuung':{neben:true,h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
  'quartile':{h:130,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe, in vier Farben zu je 5 Werten: 5, 8, 12, 14, 15 | 15, 18, 20, 22, 24 | 25, 25, 27, 28, 30 | 32, 35, 42, 48, 55. An den Grenzen stehen q₁ = (15 + 15) : 2 = 15, Median = (24 + 25) : 2 = 24,5 und q₃ = (30 + 32) : 2 = 31.',svg:()=>stQuartilListe()},
- 'boxvergleich':{h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
+ 'boxvergleich':{neben:true,h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
  /* M5 Mittelwert, Median und Modus (patch132) */
- 'zentral':{h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind orange: die beiden Modi.',svg:()=>stZentralBild()},
+ 'zentral':{neben:true,h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind violett: die beiden Modi.',svg:()=>stZentralBild()},
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
@@ -12161,10 +12161,10 @@ const BILDER={
   svg(){let o='';const t=(x,y,s)=>svgT(x,y,s,{s:13,b:1,c:'#1b2631'});
    o+=t(10,16,'Säulendiagramm')+stSaeulen(4,22,262,170,ST_WEG,{max:8,step:2});
    o+=t(296,16,'Balkendiagramm')+stBalken(290,22,266,170,ST_WEG,{max:8,step:2});
-   o+=t(10,222,'Kreisdiagramm')+stKreis(128,318,78,ST_WEG);
+   o+=t(10,222,'Kreisdiagramm')+stKreis(100,318,78,ST_WEG);
    o+=t(296,222,'Prozentstreifen')+stStreifen(296,262,256,44,ST_WEG);
    o+=svgL(280,10,280,400,'#d5d8dc',1)+svgL(6,204,554,204,'#d5d8dc',1);return o}},
- taeuschung:{h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
+ taeuschung:{neben:true,h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
   unter:'Dieselben Werte: 82 % (2025) und 86 % (2026). Links beginnt die Achse erst bei 80 %.',
   svg(){let o='';const D=[['2025',82,'#5dade2'],['2026',86,'#2874a6']];
    const sd=(x0,ya,yb,st,tit)=>{const L=x0+40,B=212,T=40,Y=v=>B-(v-ya)/(yb-ya)*(B-T);let s=svgT(x0+4,22,tit,{s:13,b:1,c:'#1b2631'});
@@ -13653,6 +13653,9 @@ const SK_KURZ = {
     '¶**Probier es aus:** Schick die Fliege',
     ' Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.'
   ],
+  'v-m5-zentral': [
+    '¶Leas 20 Anfahrtszeiten in Minuten: 25, 12,', /* die Liste steht schon in 4.1 */
+  ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
@@ -13850,14 +13853,14 @@ const SK_FOTO = {
   vielfach: { nurHinweis: true, neben: true, /* die Merkbox zeigt schon dasselbe Bild */ t: 'Grau [[→a]] = [[vek 2; 1]], blau 2 · [[→a]]. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { neben: true, t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
-  histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
+  histogramm: { neben: true, t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
-  ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
-  boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
+  ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
+  boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
@@ -14097,6 +14100,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
@@ -14170,8 +14174,9 @@ function skZaehle() {
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
-  b.querySelectorAll('.sk-e .ptab:not(.ttab):not(.atab)').forEach(t => {
+  b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
     for (let j = 0; j < n; j++) { const tr = document.createElement('tr'); R.forEach(r => tr.appendChild(r.cells[j].cloneNode(true))); tb.appendChild(tr); }

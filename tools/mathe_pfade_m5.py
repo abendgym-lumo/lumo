@@ -434,12 +434,7 @@ Bus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus
 
 [[Klick]]
 
-Genau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:
-
-| Aufgabe | bei Lea |
-| Daten erheben | 20 Studierende befragen |
-| Daten auswerten | zählen und Anteile berechnen |
-| Daten darstellen | Tabellen und Diagramme |""")
+Genau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Lea wertet sie aus, indem sie zählt und Anteile berechnet. Dann stellt sie die Ergebnisse in Tabellen und Diagrammen dar.""")
 
 T('Merkmale und Ausprägungen', """Lea fragt noch mehr: nach der Zufriedenheit mit dem Stundenplan und nach der Anfahrtszeit in Minuten. **Kann man mit allen Antworten gleich gut rechnen?**
 
@@ -460,12 +455,14 @@ T('Die Häufigkeitstabelle', """Lea zählt die Antworten aus der Urliste. **Wie 
 
 [[Klick]]
 
+7 von 20 kommen mit dem Bus, das ist ein Anteil von [[7 | 20]] = 0,35 = 35 %. Ebenso rechnet Lea bei den anderen Verkehrsmitteln:
+
 | Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |
-| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |
-| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |
-| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |
-| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |
-| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |
+| Bus | 7 | 0,35 = 35 % |
+| Auto | 5 | 0,25 = 25 % |
+| Rad | 4 | 0,2 = 20 % |
+| Zug | 3 | 0,15 = 15 % |
+| zu Fuß | 1 | 0,05 = 5 % |
 | Summe | n = 20 | 1 = 100 % |
 
 [[Klick]]
@@ -496,7 +493,7 @@ Im Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 36
 
 Im Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang.""")
 
-A('Übung 1: Häufigkeiten und Diagramme', ['m5-st-tabelle', 'm5-st-ordinal', 'm5-st-kreis'])
+A('Übung 1: Häufigkeiten und Diagramme', ['m5-st-tabelle', 'm5-st-ordinal', 'm5-st-kreis', 'm5-st-buchst'])
 
 T('Metrische Daten: das Stängel-Blatt-Diagramm', """Jetzt zur Anfahrtszeit. Leas Urliste in Minuten:
 
@@ -522,6 +519,8 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 
 [[Klick]]
 
+[[Animation histogramm]]
+
 | Klasse | H | Breite | Höhe = H : Breite |
 | [0; 10[ | 2 | 10 | [[+]] 0,2 |
 | [10; 20[ | 5 | 10 | [[+]] 0,5 |
@@ -531,8 +530,6 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 | Summe | 20 | | |
 
 [[Klick]]
-
-[[Animation histogramm]]
 
 > **Histogramm**
 > Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:
@@ -569,9 +566,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen.""")
 
-A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-luecke', 'm5-st-st-handy'])
+A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-handy'])
 
-PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
+PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, kürzere Tabellen, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Kreisdiagramm. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
               'titel': 'Daten darstellen',
               'beschr': 'Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, '
                         'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
@@ -599,9 +596,7 @@ Es gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie d
 | Zentralmaß | bei Lea | Idee |
 | arithmetisches Mittel | 25 min | gerecht aufteilen |
 | Median | 24,5 min | Mitte der geordneten Liste |
-| Modus | 15 min und 25 min | häufigster Wert |
-
-In diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt.""")
+| Modus | 15 min und 25 min | häufigster Wert |""")
 
 T('Das arithmetische Mittel', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.
 
@@ -637,19 +632,19 @@ Bei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20,
 
 In der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“.""")
 
-A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe'])
+A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe', 'm5-zm-buchst'])
 
 T('Ausreißer', """Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**
 
 [[Klick]]
 
+[[Animation ausreisser]]
+
 Die Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.
 
 Ein Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.
 
-> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.
-
-[[Animation ausreisser]]""")
+> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.""")
 
 T('Der Modus und die Wahl des Zentralmaßes', """Lea hat auch nach dem Verkehrsmittel gefragt (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und nach der Zufriedenheit mit dem Buffet. **Welches Zentralmaß passt zu welchem Merkmal?**
 
@@ -751,9 +746,9 @@ Gewichtetes Mittel aus Gruppen:
 
 **Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
 
-A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
+A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
 
-PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
               'titel': 'Mittelwert, Median und Modus',
               'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
                         'gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -784,9 +779,7 @@ Max' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel
 | Streuungsmaß | misst |
 | Spannweite | Abstand vom kleinsten zum größten Wert |
 | Quartilsabstand | Breite der mittleren Hälfte der Werte |
-| Standardabweichung | typische Abweichung vom Mittel |
-
-In diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen.""")
+| Standardabweichung | typische Abweichung vom Mittel |""")
 
 T('Die Spannweite', """Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, Sara mit dem Auto 32, 8, 24, 16 und 20 min. **Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**
 
@@ -836,9 +829,9 @@ T('Der Boxplot', """Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min,
 
 [[Klick]]
 
-Sie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.
-
 [[Animation boxplot]]
+
+Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.
 
 > **Boxplot lesen**
 > | Teil | Bedeutung |
@@ -897,28 +890,26 @@ Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empi
 > ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
 > ~ s = √s²
 
-So heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.
+In der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².
 
-**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.
-
-**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint.""")
+**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will.""")
 
 T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**
 
 [[Klick]]
 
+[[Bild verschieben]]
+
 Das Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.
 
 Bei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.
-
-[[Bild verschieben]]
 
 > **Alle Werte verändern** (k > 0)
 > | Änderung | x̄ | s | s² |
 > | alle Werte + c | + c | gleich | gleich |
 > | alle Werte · k | · k | · k | · k² |""")
 
-A('Übung 2: Streuung berechnen und vergleichen', ['m5-sb-varianz', 'm5-sb-transform', 'm5-sb-vergleich'])
+A('Übung 2: Streuung berechnen und vergleichen', ['m5-sb-varianz', 'm5-sb-buchst', 'm5-sb-vergleich'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |
@@ -927,7 +918,6 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |
 | empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |
 | empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |
-| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |
 | alle Werte + c | s bleibt gleich |
 | alle Werte · k | s wird k-mal so groß |
 
@@ -938,9 +928,9 @@ Die Formeln aus der Formelsammlung:
 
 **Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen.""")
 
-A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-luecke', 'm5-sb-st-kassen'])
+A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-fehlt', 'm5-sb-st-kassen'])
 
-PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
+PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
               'titel': 'Streuung und Boxplot',
               'beschr': 'Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, '
                         'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',

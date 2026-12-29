@@ -4196,15 +4196,15 @@
  {
   "id": "v-m5-daten",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, kürzere Tabellen, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Kreisdiagramm. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
   "titel": "Daten darstellen",
   "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:\n\n| Aufgabe | bei Lea |\n| Daten erheben | 20 Studierende befragen |\n| Daten auswerten | zählen und Anteile berechnen |\n| Daten darstellen | Tabellen und Diagramme |"
+    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Lea wertet sie aus, indem sie zählt und Anteile berechnet. Dann stellt sie die Ergebnisse in Tabellen und Diagrammen dar."
    },
    {
     "typ": "text",
@@ -4214,7 +4214,7 @@
    {
     "typ": "text",
     "titel": "Die Häufigkeitstabelle",
-    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |\n| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |\n| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |\n| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |\n| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
+    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n7 von 20 kommen mit dem Bus, das ist ein Anteil von [[7 | 20]] = 0,35 = 35 %. Ebenso rechnet Lea bei den anderen Verkehrsmitteln:\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | 0,35 = 35 % |\n| Auto | 5 | 0,25 = 25 % |\n| Rad | 4 | 0,2 = 20 % |\n| Zug | 3 | 0,15 = 15 % |\n| zu Fuß | 1 | 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
    },
    {
     "typ": "text",
@@ -4227,7 +4227,8 @@
     "aufgaben": [
      "m5-st-tabelle",
      "m5-st-ordinal",
-     "m5-st-kreis"
+     "m5-st-kreis",
+     "m5-st-buchst"
     ]
    },
    {
@@ -4238,7 +4239,7 @@
    {
     "typ": "text",
     "titel": "Klassen und Histogramm",
-    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
    },
    {
     "typ": "text",
@@ -4264,7 +4265,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-st-st-2aus5",
-     "m5-st-st-luecke",
      "m5-st-st-handy"
     ]
    }
@@ -4273,15 +4273,15 @@
  {
   "id": "v-m5-zentral",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
   "titel": "Mittelwert, Median und Modus",
   "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |\n\nIn diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt."
+    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |"
    },
    {
     "typ": "text",
@@ -4299,13 +4299,14 @@
     "aufgaben": [
      "m5-zm-mittel",
      "m5-zm-median",
-     "m5-zm-summe"
+     "m5-zm-summe",
+     "m5-zm-buchst"
     ]
    },
    {
     "typ": "text",
     "titel": "Ausreißer",
-    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\n[[Animation ausreisser]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum."
    },
    {
     "typ": "text",
@@ -4341,7 +4342,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-zm-st-zuord",
-     "m5-zm-st-luecke",
      "m5-zm-st-gewichtet",
      "m5-zm-st-pizza"
     ]
@@ -4351,15 +4351,15 @@
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |\n\nIn diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen."
+    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |"
    },
    {
     "typ": "text",
@@ -4374,7 +4374,7 @@
    {
     "typ": "text",
     "titel": "Der Boxplot",
-    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
+    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\n[[Animation boxplot]]\n\nÜber einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
    },
    {
     "typ": "aufgaben",
@@ -4393,33 +4393,33 @@
    {
     "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nSo heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.\n\n**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.\n\n**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nIn der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².\n\n**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will."
    },
    {
     "typ": "text",
     "titel": "Werte verschieben und strecken",
-    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n[[Bild verschieben]]\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
+    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\n[[Bild verschieben]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Streuung berechnen und vergleichen",
     "aufgaben": [
      "m5-sb-varianz",
-     "m5-sb-transform",
+     "m5-sb-buchst",
      "m5-sb-vergleich"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-sb-st-zuord",
-     "m5-sb-st-luecke",
+     "m5-sb-st-fehlt",
      "m5-sb-st-kassen"
     ]
    }

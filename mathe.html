@@ -8362,6 +8362,11 @@ const BANK=[
  hint:'Welcher Anteil des Kreises sind 108°? Dieser Anteil gilt auch für die Personen.',
  lsg:'h = [[108° | 360°]] = 0,3\nAnzahl = 0,3 · 60 = 18',
  err:[['30','Das ist der Anteil in Prozent. Gesucht ist die Anzahl: 0,3 · 60.'],['0.3','Das ist die relative Häufigkeit. Gesucht ist die Anzahl: 0,3 · 60.'],['1.8','Rechne zuerst den Anteil 108° : 360° = 0,3, dann 0,3 · 60.']]},
+{id:'m5-st-buchst',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.2',ti:'Von Zahlen zu Buchstaben',text:'Von n befragten Personen haben k mit „Ja“ geantwortet. Welcher Ausdruck gibt den Winkel des Sektors „Ja“ im Kreisdiagramm in Grad an?',
+ opts:['[[k | n]] · 360','[[n | k]] · 360','[[k | n]] · 100','[[360 | k]]','[[k | 360]] · n'],
+ fb:['','Der Anteil ist k von n, also [[k | n]]. Der Bruch [[n | k]] wäre größer als 1.','Das ist der Anteil in Prozent. Der ganze Kreis hat 360°.','So groß wäre ein Sektor, wenn der Kreis in k gleiche Teile geteilt würde.','Der ganze Kreis sind 360° und gehört zu allen n Personen. Zuerst den Anteil [[k | n]] bilden.'],
+ hint:'Rechne zuerst mit Zahlen: 5 von 20 Personen sagen „Ja“. Welcher Anteil ist das, welcher Winkel? Dann ersetze 5 durch k und 20 durch n.',
+ lsg:'Zuerst mit Zahlen, 5 von 20:\nh = [[5 | 20]] = 0,25, Winkel = 0,25 · 360° = 90°\nMit Buchstaben:\nh = [[k | n]], Winkel = [[k | n]] · 360°'},
 {id:'m5-st-stengel',m:5,th:'Beschreibende Statistik',stufe:'training',gk:'WS 1.1',ti:'Stängel-Blatt-Diagramm lesen',text:'Das Stängel-Blatt-Diagramm zeigt die Punktezahlen von 15 Personen bei einem Quiz (Stängel = Zehnerziffer, Blätter = Einerziffern).\n| Stängel | Blätter |\n| 1 | 4 7 |\n| 2 | 0 3 3 6 8 |\n| 3 | 1 2 5 5 9 |\n| 4 | 2 6 |\n| 5 | 0 |\nGib an, wie viele Personen mindestens 35 Punkte erreicht haben.',f:'6',u:'',tol:0.002,
  hint:'„Mindestens 35“ heißt 35 oder mehr. Lies die Werte ab: Stängel 3 und Blatt 5 bedeutet 35.',
  lsg:'Werte ab 35: 35, 35, 39, 42, 46, 50\nDas sind 6 Personen.',
@@ -8381,7 +8386,7 @@ const BANK=[
  fb:['','','Getränke kann man nur unterscheiden, nicht ordnen oder damit rechnen: nominal.','Kaffee hat [[18 | 40]] = 0,45. Der Abschnitt ist 0,45 · 20 cm = 9 cm lang.','Die absoluten Häufigkeiten ergeben 40, die relativen zusammen 1.'],
  hint:'h = Anzahl : 40. Winkel = h · 360°. Länge im Prozentstreifen = h · Gesamtlänge.',
  lsg:'h(Tee) = [[10 | 40]] = 0,25 ✓\nh(Kakao) = [[8 | 40]] = 0,2, Winkel = 0,2 · 360° = 72° ✓'},
-{id:'m5-st-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Histogramm',text:'In einem Histogramm entspricht die {{Fläche|Höhe|Breite}} eines Rechtecks der absoluten Häufigkeit. Enthält eine doppelt so breite Klasse gleich viele Werte wie eine andere, so ist ihr Rechteck {{halb so hoch|gleich hoch|doppelt so hoch}}.',
+{id:'m5-st-st-luecke',typ:'luecke',nurTest:true,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Histogramm',text:'In einem Histogramm entspricht die {{Fläche|Höhe|Breite}} eines Rechtecks der absoluten Häufigkeit. Enthält eine doppelt so breite Klasse gleich viele Werte wie eine andere, so ist ihr Rechteck {{halb so hoch|gleich hoch|doppelt so hoch}}.',
  fb:['Die Fläche zählt: Breite · Höhe = absolute Häufigkeit.','Gleiche Fläche bei doppelter Breite: halbe Höhe.'],
  lsg:'Die Fläche entspricht der absoluten Häufigkeit.\nGleiche Fläche, doppelte Breite: Das Rechteck ist halb so hoch.'},
 {id:'m5-st-st-handy',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.2',ti:'Bildschirmzeit (Typ 2)',
@@ -8446,6 +8451,11 @@ const BANK=[
  hint:'Summe = n · x̄. Berechne zuerst die Summe der vier Größen.',
  lsg:'Summe der vier: 4 · 170 = 680\n(680 + 180) : 5 = 860 : 5 = 172 cm',
  err:[['175','(170 + 180) : 2 ist falsch: Die vier Personen zählen viermal. (4 · 170 + 180) : 5 = 172.']]},
+{id:'m5-zm-buchst',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Von Zahlen zu Buchstaben',text:'Vier Werte haben das arithmetische Mittel m. Ein fünfter Wert w kommt dazu. Welcher Ausdruck gibt das neue arithmetische Mittel an?',
+ opts:['[[4 · m + w | 5]]','[[m + w | 2]]','[[m + w | 5]]','m + [[w | 5]]','[[4 · m + w | 4]]'],
+ fb:['','Das alte Mittel steht für vier Werte, w nur für einen. Darum zählt m viermal.','m ist das Mittel der vier Werte, ihre Summe ist 4 · m.','Auch die Summe der ersten vier Werte wird jetzt durch 5 dividiert.','Jetzt sind es fünf Werte, also durch 5 dividieren.'],
+ hint:'Rechne wie in der vorigen Aufgabe: Wie groß ist die Summe der ersten vier Werte?',
+ lsg:'Zuerst mit Zahlen, m = 170 und w = 180:\n(4 · 170 + 180) : 5 = 172\nMit Buchstaben:\nSumme der vier Werte: 4 · m\nSumme aller fünf Werte: 4 · m + w\nneues Mittel: [[4 · m + w | 5]]'},
 {id:'m5-zm-ausreisser',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Gehälter in einer Firma',text:'In einer kleinen Firma verdienen neun Angestellte je 2 400 € im Monat, die Chefin verdient 12 000 €. Welche zwei Aussagen sind richtig?',
  opts:['Der Median der zehn Gehälter beträgt 2 400 €.','Das arithmetische Mittel der zehn Gehälter beträgt 3 360 €.','Das arithmetische Mittel beschreibt ein typisches Gehalt besser als der Median.','Steigt das Gehalt der Chefin, steigt auch der Median.','Arithmetisches Mittel und Median sind gleich groß.'],
  fb:['','','Neun von zehn verdienen viel weniger als 3 360 €. Wegen des Ausreißers passt der Median besser.','Der Median hängt nur von den mittleren Werten ab, und die bleiben 2 400 €.','Das Mittel ist 3 360 €, der Median 2 400 €.'],
@@ -8466,7 +8476,7 @@ const BANK=[
  extra:['Nur das arithmetische Mittel ist sinnvoll, weil das Merkmal ordinal ist.','Das arithmetische Mittel ist besser geeignet, weil es gegen Ausreißer unempfindlich ist.'],
  hint:'Farben kann man weder ordnen noch addieren. Eine sehr teure Wohnung ist ein Ausreißer.',
  lsg:'Farben: nominal, nur der Modus\nMieten mit Ausreißer: Median, denn das Mittel reagiert stark auf Ausreißer'},
-{id:'m5-zm-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Median und Mittel',text:'Die Werte 2, 3, 3, 4, 8 haben den Median {{3|4|8}} und das arithmetische Mittel {{4|3|5}}.',
+{id:'m5-zm-st-luecke',typ:'luecke',nurTest:true,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Median und Mittel',text:'Die Werte 2, 3, 3, 4, 8 haben den Median {{3|4|8}} und das arithmetische Mittel {{4|3|5}}.',
  fb:['Die Liste ist geordnet, der 3. von 5 Werten ist 3.','Summe 20, also 20 : 5 = 4.'],
  lsg:'Median: der 3. Wert, also 3\nMittel: (2 + 3 + 3 + 4 + 8) : 5 = 20 : 5 = 4'},
 {id:'m5-zm-st-gewichtet',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Notenschnitt zweier Kurse (Typ 2)',
@@ -8546,9 +8556,14 @@ const BANK=[
  fe:{1:[['0','Die Abweichungen ergeben zusammen 0. Quadriere sie zuerst: 15² + 3² + 3² + 9² = 324.']],2:[['108','Dividiere durch n = 4, nicht durch 3: 324 : 4 = 81.']],3:[['81','Das ist die Varianz. Die Standardabweichung ist √81 = 9.']]},
  hint:'Abweichungen vom Mittel 23: 15, −3, −3, −9.',
  lsg:'x̄ = 92 : 4 = 23\nAbweichungen 15, −3, −3, −9\n225 + 9 + 9 + 81 = 324\ns² = 324 : 4 = 81, s = √81 = 9 h'},
-{id:'m5-sb-transform',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Alle Gehälter steigen',text:'Alle Gehälter in einer Firma werden um 100 € erhöht. Das arithmetische Mittel {{steigt um 100 €|bleibt gleich|steigt um 10 %}}, die Standardabweichung {{bleibt gleich|steigt um 100 €|steigt um 10 %}}.',
+{id:'m5-sb-transform',typ:'luecke',nurTest:true,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Alle Gehälter steigen',text:'Alle Gehälter in einer Firma werden um 100 € erhöht. Das arithmetische Mittel {{steigt um 100 €|bleibt gleich|steigt um 10 %}}, die Standardabweichung {{bleibt gleich|steigt um 100 €|steigt um 10 %}}.',
  fb:['Jeder Wert steigt um 100 €, also auch die Summe um n · 100 € und das Mittel um 100 €.','Alle Werte rücken gemeinsam. Die Abweichungen vom Mittel ändern sich nicht.'],
  lsg:'alle Werte + 100: x̄ + 100, s bleibt gleich'},
+{id:'m5-sb-buchst',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Von Zahlen zu Buchstaben',text:'Eine Datenliste hat das arithmetische Mittel m und die Standardabweichung s (s > 0). Alle Werte werden verändert. Welche zwei Aussagen sind richtig?',
+ opts:['Vergrößert man jeden Wert um 10, bleibt die Standardabweichung s.','Verdreifacht man jeden Wert, ist die Standardabweichung 3 · s.','Vergrößert man jeden Wert um 10, ist die Standardabweichung s + 10.','Verdreifacht man jeden Wert, bleibt das arithmetische Mittel m.','Verdreifacht man jeden Wert, ist die Varianz 3 · s².'],
+ fb:['','','Alle Werte rücken gemeinsam um 10. Die Abweichungen vom Mittel ändern sich nicht.','Auch die Summe wird dreimal so groß, das neue Mittel ist 3 · m.','Die Abweichungen werden dreimal so groß, ihre Quadrate neunmal so groß: 9 · s².'],
+ hint:'Probiere es mit Max: 23, 17, 21, 19, 20 mit Mittel 20 und s = 2. Was wird aus den Abweichungen 3, −3, 1, −1, 0?',
+ lsg:'jeder Wert + 10: Mittel m + 10, Abweichungen gleich, also s ✓\njeder Wert · 3: Mittel 3 · m, Abweichungen dreimal so groß, also 3 · s ✓\nVarianz: (3 · s)² = 9 · s²'},
 {id:'m5-sb-vergleich',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.3',ti:'Zwei Kurse vergleichen',text:'Die Boxplots zeigen die Punkte bei einem Test in Kurs A und Kurs B. Welche Aussage ist richtig?',
  graph:{x:'Punkte',y:'',xmin:0,xmax:50,xstep:5,ymin:0,ymax:4,ystep:4,ylab:['',''],kurven:[{p:[[10,3],[22,3]],farbe:'#1f4e9e',strich:''},{p:[[10,2.78],[10,3.22]],farbe:'#1f4e9e',strich:''},{p:[[22,2.62],[34,2.62],[34,3.38],[22,3.38],[22,2.62]],farbe:'#1f4e9e',strich:''},{p:[[28,2.62],[28,3.38]],farbe:'#1f4e9e',strich:''},{p:[[34,3],[48,3]],farbe:'#1f4e9e',strich:''},{p:[[48,2.78],[48,3.22]],farbe:'#1f4e9e',strich:''},{p:[[16,1],[24,1]],farbe:'#e67e22',strich:''},{p:[[16,0.78],[16,1.22]],farbe:'#e67e22',strich:''},{p:[[24,0.62],[32,0.62],[32,1.38],[24,1.38],[24,0.62]],farbe:'#e67e22',strich:''},{p:[[30,0.62],[30,1.38]],farbe:'#e67e22',strich:''},{p:[[32,1],[40,1]],farbe:'#e67e22',strich:''},{p:[[40,0.78],[40,1.22]],farbe:'#e67e22',strich:''}],marken:[{x:10,y:3.75,t:'Kurs A',punkt:false,pos:'r'},{x:16,y:1.75,t:'Kurs B',punkt:false,pos:'r'}]},
  opts:['Der Median von Kurs B ist größer als der Median von Kurs A.','Der Quartilsabstand von Kurs B ist größer als der von Kurs A.','Die Spannweite ist in beiden Kursen gleich groß.','In Kurs A hat etwa die Hälfte mehr als 34 Punkte.','In Kurs B hat etwa ein Viertel weniger als 16 Punkte.'],
@@ -8560,9 +8575,13 @@ const BANK=[
  extra:['Abstand zwischen dem größten und dem kleinsten Wert','Wert, unter dem etwa ein Viertel der Werte liegt'],
  hint:'Die beiden übrigen Beschreibungen gehören zur Spannweite und zum unteren Quartil.',
  lsg:'Quartilsabstand q₃ − q₁: mittlere Hälfte\nStandardabweichung: typische Abweichung vom Mittel'},
-{id:'m5-sb-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.3',ti:'Box eines Boxplots',text:'Ein Boxplot hat das untere Quartil 12 und das obere Quartil 20. Der Quartilsabstand ist {{8|32|16}}, und von 12 bis 20 liegt etwa {{die Hälfte|ein Viertel|drei Viertel}} der Werte.',
+{id:'m5-sb-st-luecke',typ:'luecke',nurTest:true,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.3',ti:'Box eines Boxplots',text:'Ein Boxplot hat das untere Quartil 12 und das obere Quartil 20. Der Quartilsabstand ist {{8|32|16}}, und von 12 bis 20 liegt etwa {{die Hälfte|ein Viertel|drei Viertel}} der Werte.',
  fb:['20 − 12 = 8','Die Box reicht von q₁ bis q₃ und enthält die mittlere Hälfte.'],
  lsg:'Quartilsabstand 20 − 12 = 8\nDie Box enthält etwa die Hälfte der Werte.'},
+{id:'m5-sb-st-fehlt',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.3',ti:'Ein Wert fehlt',text:'Acht Werte sind der Größe nach geordnet: 4, 6, 8, 11, 13, a, 20, 25. Im Boxplot zu diesen Werten reicht die Box von 7 bis 18. Berechne a.',f:'16',u:'',tol:0.002,
+ hint:'Die Box reicht von q₁ bis q₃. Welche vier Werte gehören zur oberen Hälfte, und wie berechnet man ihren Median?',
+ lsg:'untere Hälfte 4, 6, 8, 11: q₁ = (6 + 8) : 2 = 7 ✓\nobere Hälfte 13, a, 20, 25: q₃ = [[a + 20 | 2]]\n[[a + 20 | 2]] = 18\na + 20 = 36\na = 16\nProbe: 13 ≤ 16 ≤ 20, die Liste ist geordnet.',
+ err:[['18','18 ist q₃, das Mittel aus a und 20. Also (a + 20) : 2 = 18.'],['23','q₃ ist der Median der oberen Hälfte 13, a, 20, 25, also das Mittel aus a und 20, nicht aus a und 13.']]},
 {id:'m5-sb-st-kassen',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.3, WS 1.4',ti:'Wartezeiten an der Kasse (Typ 2)',
  text:'Ein Supermarkt hat an zwei Kassen je 40 Wartezeiten notiert. Die Boxplots zeigen die Wartezeiten in Minuten.',
  graph:{x:'Wartezeit in min',y:'',xmin:0,xmax:14,xstep:2,ymin:0,ymax:4,ystep:4,ylab:['',''],kurven:[{p:[[1,3],[3,3]],farbe:'#1f4e9e',strich:''},{p:[[1,2.78],[1,3.22]],farbe:'#1f4e9e',strich:''},{p:[[3,2.62],[6,2.62],[6,3.38],[3,3.38],[3,2.62]],farbe:'#1f4e9e',strich:''},{p:[[4,2.62],[4,3.38]],farbe:'#1f4e9e',strich:''},{p:[[6,3],[12,3]],farbe:'#1f4e9e',strich:''},{p:[[12,2.78],[12,3.22]],farbe:'#1f4e9e',strich:''},{p:[[2,1],[4,1]],farbe:'#e67e22',strich:''},{p:[[2,0.78],[2,1.22]],farbe:'#e67e22',strich:''},{p:[[4,0.62],[6,0.62],[6,1.38],[4,1.38],[4,0.62]],farbe:'#e67e22',strich:''},{p:[[5,0.62],[5,1.38]],farbe:'#e67e22',strich:''},{p:[[6,1],[8,1]],farbe:'#e67e22',strich:''},{p:[[8,0.78],[8,1.22]],farbe:'#e67e22',strich:''}],marken:[{x:1,y:3.75,t:'Kasse A',punkt:false,pos:'r'},{x:2,y:1.75,t:'Kasse B',punkt:false,pos:'r'}]},teile:[
@@ -16876,15 +16895,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-daten",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, kürzere Tabellen, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Kreisdiagramm. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
   "titel": "Daten darstellen",
   "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:\n\n| Aufgabe | bei Lea |\n| Daten erheben | 20 Studierende befragen |\n| Daten auswerten | zählen und Anteile berechnen |\n| Daten darstellen | Tabellen und Diagramme |"
+    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Lea wertet sie aus, indem sie zählt und Anteile berechnet. Dann stellt sie die Ergebnisse in Tabellen und Diagrammen dar."
    },
    {
     "typ": "text",
@@ -16894,7 +16913,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Häufigkeitstabelle",
-    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |\n| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |\n| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |\n| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |\n| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
+    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n7 von 20 kommen mit dem Bus, das ist ein Anteil von [[7 | 20]] = 0,35 = 35 %. Ebenso rechnet Lea bei den anderen Verkehrsmitteln:\n\n| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |\n| Bus | 7 | 0,35 = 35 % |\n| Auto | 5 | 0,25 = 25 % |\n| Rad | 4 | 0,2 = 20 % |\n| Zug | 3 | 0,15 = 15 % |\n| zu Fuß | 1 | 0,05 = 5 % |\n| Summe | n = 20 | 1 = 100 % |\n\n[[Klick]]\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
    },
    {
     "typ": "text",
@@ -16907,7 +16926,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m5-st-tabelle",
      "m5-st-ordinal",
-     "m5-st-kreis"
+     "m5-st-kreis",
+     "m5-st-buchst"
     ]
    },
    {
@@ -16918,7 +16938,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Klassen und Histogramm",
-    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n[[Animation histogramm]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | [[+]] 0,2 |\n| [10; 20[ | 5 | 10 | [[+]] 0,5 |\n| [20; 30[ | 7 | 10 | [[+]] 0,7 |\n| [30; 40[ | 3 | 10 | [[+]] 0,3 |\n| [40; 60[ | 3 | 20 | [[+]] 0,15 |\n| Summe | 20 | | |\n\n[[Klick]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
    },
    {
     "typ": "text",
@@ -16944,7 +16964,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-st-st-2aus5",
-     "m5-st-st-luecke",
      "m5-st-st-handy"
     ]
    }
@@ -16953,15 +16972,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-zentral",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
   "titel": "Mittelwert, Median und Modus",
   "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |\n\nIn diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt."
+    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |"
    },
    {
     "typ": "text",
@@ -16979,13 +16998,14 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m5-zm-mittel",
      "m5-zm-median",
-     "m5-zm-summe"
+     "m5-zm-summe",
+     "m5-zm-buchst"
     ]
    },
    {
     "typ": "text",
     "titel": "Ausreißer",
-    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\n[[Animation ausreisser]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum."
    },
    {
     "typ": "text",
@@ -17021,7 +17041,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-zm-st-zuord",
-     "m5-zm-st-luecke",
      "m5-zm-st-gewichtet",
      "m5-zm-st-pizza"
     ]
@@ -17031,15 +17050,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |\n\nIn diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen."
+    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |"
    },
    {
     "typ": "text",
@@ -17054,7 +17073,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Boxplot",
-    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
+    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\n[[Animation boxplot]]\n\nÜber einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
    },
    {
     "typ": "aufgaben",
@@ -17073,33 +17092,33 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nSo heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.\n\n**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.\n\n**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nIn der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².\n\n**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will."
    },
    {
     "typ": "text",
     "titel": "Werte verschieben und strecken",
-    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n[[Bild verschieben]]\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
+    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\n[[Bild verschieben]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Streuung berechnen und vergleichen",
     "aufgaben": [
      "m5-sb-varianz",
-     "m5-sb-transform",
+     "m5-sb-buchst",
      "m5-sb-vergleich"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m5-sb-st-zuord",
-     "m5-sb-st-luecke",
+     "m5-sb-st-fehlt",
      "m5-sb-st-kassen"
     ]
    }
@@ -29512,9 +29531,9 @@ function stAchse(X,a,b,st,y,txt){let s=svgL(X(a)-4,y,X(b)+10,y,'#222',1.4)+`<pat
 function stMarke(X,y,x,txt,c,unten){const px=X(x);return unten?`<path d="M${f1(px)},${y+3} l-7,12 h14 z" fill="${c}"/>`+abT(px,y+30,txt,{s:12,c}):
   svgL(px,y,px,y-62,c,2,'5 4')+abT(px,y-68,txt,{s:12,c})}
 function stZentralBild(){const X=x=>40+x*8,y=120;let s=stAchse(X,0,60,10,y,'Anfahrtszeit in min');
-  s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#e67e22':null);
+  s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#8e24aa':null);
   s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,25,'Mittel 25','#c0392b',true);
-  s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#e67e22'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#e67e22',a:'start'});return s}
+  s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#8e24aa'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#8e24aa',a:'start'});return s}
 function stMedianListe(){const w=26,x0=20,y=46;let s='';
   ST_ZEIT.forEach((v,i)=>{const x=x0+i*w,m=i===9||i===10;s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${m?'#1e8449':'#eaf2f8'}" stroke="${m?'#145a32':'#aed6f1'}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',b:m?1:0,c:m?'#fff':'#1b2631'})});
   const kl=(a,b,yy,t)=>`<path d="M${a},${yy} q0,8 8,8 H${(a+b)/2-6} q6,0 6,8 q0,-8 6,-8 H${b-8} q8,0 8,-8" fill="none" stroke="#555" stroke-width="1.4"/>`+svgT((a+b)/2,yy+32,t,{s:12,a:'middle',c:'#555'});
@@ -29530,9 +29549,9 @@ ANIM.ausreisser={unter:'Leas 20 Anfahrtszeiten als Punkte. Ziehe den größten W
   const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
   [['55 min (Leas Daten)',55],['105 min',105],['155 min',155]].forEach(([n,x])=>animBtn(c2,n,()=>S.set(x)));
   function mal(){const X=x=>36+x*3,y=110,D=ST_ZEIT.slice(0,19).concat([v]),m=(445+v)/20;let s=stAchse(X,0,160,20,y,'Anfahrtszeit in min');
-    s+=stPunkte(D,X,y,3.6,(x,i)=>i===19?'#e67e22':null);
+    s+=stPunkte(D,X,y,3.6,(x,i)=>i===19?'#8e24aa':null);
     s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,m,'Mittel '+abZ(m),'#c0392b',true);
-    s+=abT(X(v),y-18,abZ(v)+' min',{s:12,c:'#e67e22'});
+    s+=abT(X(v),y-18,abZ(v)+' min',{s:12,c:'#8e24aa'});
     gd.innerHTML=`<svg viewBox="0 0 560 160" width="560" height="160" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Punktdiagramm der Anfahrtszeiten, größter Wert ${abZ(v)} Minuten. Mittel ${abZ(m)} Minuten, Median 24,5 Minuten.">${s}</svg>`;
     pf.textContent='Mittel '+abZ(m)+' min, Median 24,5 min';
     pd.textContent=v===55?'Leas Daten: Die Summe ist 500 min, also Mittel 500 : 20 = 25 min.':'Die Summe wächst um '+abZ(v-55)+' min, das Mittel um '+abZ(v-55)+' : 20 = '+abZ((v-55)/20)+' min. Der Median bleibt 24,5 min, weil sich die beiden mittleren Werte 24 und 25 nicht ändern.'}
@@ -29548,8 +29567,8 @@ function stBox(X,y,h,q,col,fill,teile){const [a,b,m,c,d]=q.map(X),t=h/2,C=teile|
     `<rect x="${f1(m)}" y="${f1(y-t)}" width="${f1(c-m)}" height="${h}" fill="${teile?C[2]+'33':fill}" stroke="${C[2]}" stroke-width="2.2"/>`+svgL(m,y-t,m,y+t,teile?'#1b2631':col,3)}
 function stZweiStreuung(){const X=x=>110+x*10.5,y=165;let s=stAchse(X,0,40,5,y,'Anfahrtszeit in min');
   s+=svgL(X(0),60,X(40),60,'#d5d8dc',1)+svgL(X(0),120,X(40),120,'#d5d8dc',1);
-  s+=svgT(10,64,'Max (Bus)',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Sara (Auto)',{s:13,b:1,c:'#e67e22'});
-  ST_MAX.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="60" r="5" fill="#1f4e9e"/>`);ST_SARA.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="120" r="5" fill="#e67e22"/>`);
+  s+=svgT(10,64,'Max (Bus)',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Sara (Auto)',{s:13,b:1,c:'#8e24aa'});
+  ST_MAX.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="60" r="5" fill="#1f4e9e"/>`);ST_SARA.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="120" r="5" fill="#8e24aa"/>`);
   s+=svgL(X(20),34,X(20),142,'#c0392b',2,'5 4')+abT(X(20),26,'Mittel 20',{s:12,c:'#c0392b'});return s}
 function stQuartilListe(){const w=26,x0=20,y=22,G=['#d6eaf8','#d5f5e3','#fdebd0','#f5eef8'],GS=['#85c1e9','#82e0aa','#f0b27a','#c39bd3'];let s=svgT(x0,14,'geordnete Liste der 20 Anfahrtszeiten (min)',{s:12,c:'#555'});
   ST_ZEIT.slice().sort((a,b)=>a-b).forEach((v,i)=>{const x=x0+i*w,g=Math.floor(i/5);s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${G[g]}" stroke="${GS[g]}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',c:'#1b2631'})});
@@ -33573,8 +33592,8 @@ const BILDER={
    +glSack(462,76)+svgT(462,212,'Säckchen',{s:15,a:'middle',b:1})},
  /* M5 Streuung und Boxplot (patch133) */
  /* M5 Streuung (patch142, Wunsch Johannes 26.12.): Werte verschieben (+5) und strecken (· 2) als Punktdiagramme mit x̄ und Bereich x̄ ± s */
- verschieben:{w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
-  svg:()=>{let s='';const cb='#1f4e9e',co='#d35400',L=88,Rr=416;
+ verschieben:{neben:true,w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
+  svg:()=>{let s='';const cb='#1f4e9e',co='#8e24aa',L=88,Rr=396;
    const achse=(a,b,st,y)=>{const X=v=>L+(v-a)/(b-a)*(Rr-L);let o=svgL(L,y,Rr,y,'#222',1.3);for(let v=a;v<=b;v+=st)o+=svgL(X(v),y-4,X(v),y+4,'#222',1.2)+svgT(X(v),y+17,String(v),{s:11,a:'middle',c:'#444'});return [X,o]};
    const reihe=(X,y,werte,m,sd,c,txt)=>{let o=svgT(14,y+5,txt,{s:13,c:'#333',b:1});
      o+=`<rect x="${f1(X(m-sd))}" y="${f1(y-8)}" width="${f1(X(m+sd)-X(m-sd))}" height="16" fill="${c}" opacity=".14" rx="3"/>`;
@@ -33589,11 +33608,11 @@ const BILDER={
    s+=svgT(Rr,137,'Zeit in min',{s:11,a:'end',c:'#444'})+svgT(Rr,269,'Zeit in min',{s:11,a:'end',c:'#444'});
    s+=svgL(14,280,28,280,'#c0392b',2.2)+svgT(32,284,'Mittel x̄',{s:11,a:'start',c:'#444'})+`<rect x="104" y="275" width="22" height="10" fill="#999" opacity=".3" rx="2"/>`+svgT(130,284,'Bereich von x̄ − s bis x̄ + s',{s:11,a:'start',c:'#444'});
    return s}},
- 'zweistreuung':{h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
+ 'zweistreuung':{neben:true,h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
  'quartile':{h:130,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe, in vier Farben zu je 5 Werten: 5, 8, 12, 14, 15 | 15, 18, 20, 22, 24 | 25, 25, 27, 28, 30 | 32, 35, 42, 48, 55. An den Grenzen stehen q₁ = (15 + 15) : 2 = 15, Median = (24 + 25) : 2 = 24,5 und q₃ = (30 + 32) : 2 = 31.',svg:()=>stQuartilListe()},
- 'boxvergleich':{h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
+ 'boxvergleich':{neben:true,h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
  /* M5 Mittelwert, Median und Modus (patch132) */
- 'zentral':{h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind orange: die beiden Modi.',svg:()=>stZentralBild()},
+ 'zentral':{neben:true,h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind violett: die beiden Modi.',svg:()=>stZentralBild()},
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{neben:true,w:288,h:280,mw:288,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
@@ -34355,10 +34374,10 @@ const BILDER={
   svg(){let o='';const t=(x,y,s)=>svgT(x,y,s,{s:13,b:1,c:'#1b2631'});
    o+=t(10,16,'Säulendiagramm')+stSaeulen(4,22,262,170,ST_WEG,{max:8,step:2});
    o+=t(296,16,'Balkendiagramm')+stBalken(290,22,266,170,ST_WEG,{max:8,step:2});
-   o+=t(10,222,'Kreisdiagramm')+stKreis(128,318,78,ST_WEG);
+   o+=t(10,222,'Kreisdiagramm')+stKreis(100,318,78,ST_WEG);
    o+=t(296,222,'Prozentstreifen')+stStreifen(296,262,256,44,ST_WEG);
    o+=svgL(280,10,280,400,'#d5d8dc',1)+svgL(6,204,554,204,'#d5d8dc',1);return o}},
- taeuschung:{h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
+ taeuschung:{neben:true,h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
   unter:'Dieselben Werte: 82 % (2025) und 86 % (2026). Links beginnt die Achse erst bei 80 %.',
   svg(){let o='';const D=[['2025',82,'#5dade2'],['2026',86,'#2874a6']];
    const sd=(x0,ya,yb,st,tit)=>{const L=x0+40,B=212,T=40,Y=v=>B-(v-ya)/(yb-ya)*(B-T);let s=svgT(x0+4,22,tit,{s:13,b:1,c:'#1b2631'});
@@ -35847,6 +35866,9 @@ const SK_KURZ = {
     '¶**Probier es aus:** Schick die Fliege',
     ' Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.'
   ],
+  'v-m5-zentral': [
+    '¶Leas 20 Anfahrtszeiten in Minuten: 25, 12,', /* die Liste steht schon in 4.1 */
+  ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
@@ -36044,14 +36066,14 @@ const SK_FOTO = {
   vielfach: { nurHinweis: true, neben: true, /* die Merkbox zeigt schon dasselbe Bild */ t: 'Grau [[→a]] = [[vek 2; 1]], blau 2 · [[→a]]. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { neben: true, t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
-  histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
+  histogramm: { neben: true, t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
-  ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
-  boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
+  ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
+  boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
@@ -36291,6 +36313,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
@@ -36364,8 +36387,9 @@ function skZaehle() {
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
-  b.querySelectorAll('.sk-e .ptab:not(.ttab):not(.atab)').forEach(t => {
+  b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
     for (let j = 0; j < n; j++) { const tr = document.createElement('tr'); R.forEach(r => tr.appendChild(r.cells[j].cloneNode(true))); tb.appendChild(tr); }
