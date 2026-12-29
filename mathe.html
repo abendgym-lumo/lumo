@@ -28611,6 +28611,7 @@ function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='
   if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);/* patch174: t-Werte an den Punkten (Johannes 27.12., 20:58) */
     s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
     [-1,0,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=abT(F.X(Q[0])+5,F.Y(Q[1])+18,'t = '+String(t).replace('-','−'),{s:14,c:t?'#555':'#222',a:'start'})});
+    const Z=ad(P,r,1.5);s+=`<circle cx="${f1(F.X(Z[0]))}" cy="${f1(F.Y(Z[1]))}" r="2.6" fill="#fff" stroke="#767676" stroke-width="1.3"/>`+abT(F.X(Z[0])-2,F.Y(Z[1])-9,'t = 1,5',{s:11.5,c:'#767676',a:'end'});
     s+=pk(F,P,'P','ol')+mbN(F.X(3.1)+4,F.Y(1.85)-14,['→r'],ca,'end')+mbN(F.X(g1[0])-10,F.Y(g1[1])-2,['g'],'#333','end');return s}
   if(n==='mb-zweipunkte'){const F=mbF(30,14,156),A=[1.6,1.2],B=[5.4,3.0],g0=ad(A,[B[0]-A[0],B[1]-A[1]],-0.35),g1=ad(A,[B[0]-A[0],B[1]-A[1]],1.75);
     s+=li(F,g0,g1,'#333',2.2)+pf(F,A,B,ca,3.4)+pk(F,A,'A','ol')+pk(F,B,'B','ol')+mbN(F.X(3.7)+10,F.Y(2.0)+22,['→AB'],ca,'start')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
@@ -34189,7 +34190,7 @@ const BILDER={
  'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
  'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
  'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
- 'mb-param':{neben:true,w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung.',svg:()=>vkMB('mb-param')},
+ 'mb-param':{neben:true,w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung. Klein in grau dazwischen t = 1,5, genau in der Mitte zwischen t = 1 und t = 2.',svg:()=>vkMB('mb-param')},
  'mb-zweipunkte':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
  'mb-zweigl':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
  'mb-kd':{neben:true,w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
