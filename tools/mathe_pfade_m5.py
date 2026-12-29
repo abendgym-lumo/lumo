@@ -999,24 +999,24 @@ Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
 > ~ B = A + [[→AB]] (Punkt plus Vektor)""")
 
-T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**
+T('Wie lang ist der Faden?', """Bei der Lampe schwirren am Abend die meisten Fliegen. Lotti spannt darum einen Faden von ihrer Ecke O direkt zur Lampe L = (3 | 2 | 3). **Wie lang muss der Faden sein?**
 
 [[Klick]]
 
 [[Animation betrag3d]]
 
-Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
+Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (3 | 2 | 0) unter der Lampe, dann von G senkrecht hinauf zu L. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
 
-~ |[[→OG]]| = √(4² + 4²) = √32
-~ |[[→OF]]| = √(32 + 2²) = √36 = 6
+~ |[[→OG]]| = √(3² + 2²) = √13
+~ |[[→OL]]| = √(13 + 3²) = √22 ≈ 4,69
 
 [[Klick]]
 
 In einem Schritt gerechnet:
 
-~ |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6
+~ |[[→OL]]| = √(3² + 2² + 3²) = √22 ≈ 4,69
 
-Der Faden ist 6 m lang. Genauso erhält man, wie weit die Fliege von F zur Lampe fliegt:
+Der Faden ist rund 4,7 m lang. Genauso erhält man, wie weit die Fliege von F zur Lampe fliegt:
 
 ~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45
 
@@ -1033,7 +1033,7 @@ T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m 
 
 ~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]
 
-Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
+Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Weg nur √(4² + 4² + 2²) = 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
 
 **Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**
 

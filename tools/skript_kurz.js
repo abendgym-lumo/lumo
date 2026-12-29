@@ -217,7 +217,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-ohne': { neben: true, t: 'Ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.' },
   raum3d: { nurHinweis: true, /* das Zimmer steht schon in 6.1 */ t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
-  betrag3d: { neben: true, k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
+  betrag3d: { neben: true, k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Lampe L = (3 | 2 | 3): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 3 m senkrecht hinauf.' },
   spat: { neben: true, k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   drohne3d: { neben: true, k: ['t = 5'], t: 'Die Drohne A nach 5 Sekunden in (20 | 30 | 15). Gestrichelt: der weitere Weg.' },
   zweidrohnen: { neben: true, k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (grün) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },

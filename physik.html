@@ -7757,6 +7757,14 @@ function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let
   const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
   if(!fl){m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0)}
   return s}
+/* patch305: Zimmer als ganzer Quader mit den Ecken A und B */
+function r3BildEcken(){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P,{lampe:false});const o=P([0,0,0]);
+  [[[6,0,3],[6,5,3]],[[6,5,3],[0,5,3]],[[6,5,0],[6,5,3]]].forEach(([a,b])=>s+=r3L(P,a,b,'#7f8c8d',1.6,'6 4'));
+  s+=r3Spinne(o[0]+2,o[1]-14,1.25)+abT(o[0]+24,o[1]-20,'O',{s:15,a:'start',c:'#1b2631'});
+  const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
+  m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0);
+  const e=(p,t,dx,dy,a)=>{const q=P(p);s+=r3Pkt(P,p,'#c0392b',6)+abT(q[0]+dx,q[1]+dy,t,{s:19,a,c:'#c0392b'})};
+  e([6,5,3],'A',10,20,'start');e([6,0,0],'B',-10,-8,'end');return s}
 /* Animation: Punkte im Zimmer */
 ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schiebereglern fliegt die Fliege: zuerst x Meter nach vorn (rot), dann y Meter nach rechts (grün), dann z Meter hinauf (blau). Ziehen am Bild oder der unterste Regler dreht die Ansicht.',init(box){
   box.classList.add('par');let x=4,y=4,z=2,az=28,el=18;
@@ -7775,27 +7783,28 @@ ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schieb
   const c2=animCtl(box);[['Fliege (4 | 4 | 2)',[4,4,2]],['Lampe (3 | 2 | 3)',[3,2,3]],['Ecke (6 | 5 | 0)',[6,5,0]]].forEach(([t,p])=>animBtn(c2,t,()=>{sx.set(p[0]);sy.set(p[1]);sz.set(p[2])}));
   const sa=animSlider(c2,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});
   r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
-/* Animation: Länge des Fadens |OF| in zwei Schritten mit Pythagoras */
-ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Fliege F = (4 | 4 | 2). Zwei rechtwinkelige Dreiecke liefern seine Länge: zuerst über den Boden, dann hinauf.',init(box){
-  box.classList.add('par');let st=0,az=28,el=18;
+/* patch304 */
+/* Animation: Länge des Fadens |OL| in zwei Schritten mit Pythagoras */
+ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Lampe L = (3 | 2 | 3). Zwei rechtwinkelige Dreiecke liefern seine Länge: zuerst über den Boden, dann hinauf.',init(box){
+  box.classList.add('par');let st=0,az=62,el=22;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
-  const TX={0:['Wie lang ist der Faden?','Lotti sitzt in der Ecke O, die Fliege in F = (4 | 4 | 2). Der direkte Faden ist blass eingezeichnet. Seine Länge findet man über zwei rechtwinkelige Dreiecke.'],
-    1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
-    2:['2 Hinauf','Von G geht es 2 m senkrecht hinauf zur Fliege. Das Dreieck O, G, F hat bei G einen rechten Winkel: |OF| = √(32 + 2²) = √36.'],
-    3:['3 Der Faden','Zusammen: |OF| = √(4² + 4² + 2²) = √36 = 6. Lottis Faden ist 6 m lang.']};
+  const TX={0:['Wie lang ist der Faden?','Lotti sitzt in der Ecke O, die Lampe hängt in L = (3 | 2 | 3). Der direkte Faden ist blass eingezeichnet. Seine Länge findet man über zwei rechtwinkelige Dreiecke.'],
+    1:['1 Über den Boden','Von O zum Punkt G = (3 | 2 | 0) unter der Lampe: Die Katheten sind 3 m und 2 m, also |OG| = √(3² + 2²) = √13 ≈ 3,61 m.'],
+    2:['2 Hinauf','Von G geht es 3 m senkrecht hinauf zur Lampe. Das Dreieck O, G, L hat bei G einen rechten Winkel: |OL| = √(13 + 3²) = √22.'],
+    3:['3 Der Faden','Zusammen: |OL| = √(3² + 2² + 3²) = √22 ≈ 4,69. Lottis Faden ist rund 4,7 m lang.']};
   function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
     const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
     return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
-  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[4,4,0],F=[4,4,2],X=[4,0,0];
+  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[3,2,0],F=[3,2,3],X=[3,0,0];
     const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
-    if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
+    if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2+12,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
     if(st>=1){s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
-    t(O,X,'4','#c0392b',-8,16);t(X,G,'4','#1e8449',10,16);
-    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8)}
-    if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'2','#2e86c1',12,0)}
-    if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'6 m',{s:16,c:'#922b21'})}
-    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+(st>=1?r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'}):'')+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
+    t(O,X,'3','#c0392b',-4,-8);t(X,G,'2','#1e8449',-10,12);
+    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√13','#7d3c98',8,-8)}
+    if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'3','#2e86c1',-12,0)}
+    if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2+30,(o[1]+f[1])/2-12,'≈ 4,7 m',{s:16,c:'#922b21'})}
+    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+(st>=1?r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'}):'')+abT(f[0]-14,f[1]+8,'L',{s:15,a:'end',c:'#922b21'});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][1])}">${s}</svg>`;pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
   const LB=['▶ Über den Boden','▶ Hinauf','▶ Der Faden','↺ Neu'];
   const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=3?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');
@@ -11350,6 +11359,8 @@ const BILDER={
  zimmer:{neben:true,w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
+ 'zimmer-ecken':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer als Quader mit den Achsen x, y und z, 6 m in x-Richtung, 5 m in y-Richtung, 3 m hoch. Lotti sitzt im Ursprung O. Die Ecke A liegt O schräg gegenüber oben an der Decke. Die Ecke B liegt am Boden am Ende der Kante auf der x-Achse.',
+  svg(){return r3BildEcken()}},
  'zimmer-flug':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer. Ein lila Vektor führt von der Fliege im Punkt F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) an der Decke.',
   unter:'Die Fliege fliegt von F zur Lampe L.',
   svg(){return r3BildZimmer(true)}},
@@ -13844,7 +13855,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-ohne': { neben: true, t: 'Ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.' },
   raum3d: { nurHinweis: true, /* das Zimmer steht schon in 6.1 */ t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
-  betrag3d: { neben: true, k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
+  betrag3d: { neben: true, k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Lampe L = (3 | 2 | 3): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 3 m senkrecht hinauf.' },
   spat: { neben: true, k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   drohne3d: { neben: true, k: ['t = 5'], t: 'Die Drohne A nach 5 Sekunden in (20 | 30 | 15). Gestrichelt: der weitere Weg.' },
   zweidrohnen: { neben: true, k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (grün) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
