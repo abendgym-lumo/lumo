@@ -157,7 +157,10 @@ Zu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 
 
 [[Bild augenpaare-n]]
 
-~ Ω = {(1, 1), (1, 2), …, (6, 6)}
+~ Ω = {(1, 1), (1, 2), (1, 3), …, (1, 6),
+~ [[leer {]](2, 1), (2, 2), (2, 3), …, (2, 6),
+~ [[leer {]]…
+~ [[leer {]](6, 1), (6, 2), (6, 3), …, (6, 6)}
 ~ |Ω| = 36
 
 Die Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:
