@@ -486,6 +486,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
 #skBlatt .sk-e .graph{float:none;width:90mm;margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:82mm;margin:0 0 2mm 5mm}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:74mm}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
 #skBlatt .sk-foto{margin:.5mm auto 2mm;width:90mm;break-inside:avoid}
@@ -497,7 +498,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt p:has(.wz){padding-top:2px}
 #skBlatt figcaption b{color:#1f5f9e;white-space:nowrap}
 .sk-foto0{position:absolute;left:-10000px;top:0;width:560px}
-#skBlatt .sk-e p:has(>b:only-child:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
+#skBlatt .sk-e p:has(>b:only-child:last-child):not(:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
 #skBlatt .sk-lsg{border-top:1.5px solid #1d2b53;margin-top:5mm;font-size:8.5pt;break-inside:avoid}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}

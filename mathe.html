@@ -486,6 +486,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
 #skBlatt .sk-e .graph{float:none;width:90mm;margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:82mm;margin:0 0 2mm 5mm}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Graphen von f(t) = 2 · e hoch 0,3t"]){width:74mm}
 #skBlatt .sk-e .rsp .graph{width:100%;max-width:92mm}
 #skBlatt .sk-e .pcap,#skBlatt figcaption{font-size:8.5pt;line-height:1.3;color:#333;margin:.8mm 0 1.5mm}
 #skBlatt .sk-foto{margin:.5mm auto 2mm;width:90mm;break-inside:avoid}
@@ -497,7 +498,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt p:has(.wz){padding-top:2px}
 #skBlatt figcaption b{color:#1f5f9e;white-space:nowrap}
 .sk-foto0{position:absolute;left:-10000px;top:0;width:560px}
-#skBlatt .sk-e p:has(>b:only-child:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
+#skBlatt .sk-e p:has(>b:only-child:last-child):not(:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
 #skBlatt .sk-lsg{border-top:1.5px solid #1d2b53;margin-top:5mm;font-size:8.5pt;break-inside:avoid}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}
@@ -7428,7 +7429,7 @@ const BANK=[
  hint:'Verdopplungszeit 3 Stunden. Für den Faktor pro Stunde gilt a³ = 2.'},
 /* --- Exponentialfunktionen 3: Logarithmus und Exponentialgleichungen (v-m4-ex-log), Johannes 26.12.2026, 16:37 („Log nur kurz“) --- */
 {id:'m4-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1, FA 5.5',ti:'Logarithmen ohne Taschenrechner',text:'Ergänze die Tabelle ohne Taschenrechner. Schreibe die Zahl b dazu als Zehnerpotenz.',
- tab:[['Zahl b','log₁₀(b)'],['10 000','?4'],['0,001','?−3'],['1','?0'],['100 000','?5'],['?0.1','−1'],['?1000000','6']],gen:0,
+ tab:[['Zahl b','log₁₀(b)'],['10 000','?4'],['0,001','?−3'],['1','?0'],['100 000','?5'],['?0,1','−1'],['?1000000','6']],gen:0,
  fb:['10 000 = 10⁴','0,001 = 10⁻³','1 = 10⁰','100 000 = 10⁵','10⁻¹ = 0,1','10⁶ = 1 000 000'],
  fe:{1:[['3','Das Vorzeichen fehlt: 0,001 = 10⁻³, also log₁₀(0,001) = −3.']],2:[['1','10¹ = 10, nicht 1. Es gilt 10⁰ = 1, also log₁₀(1) = 0.']],4:[['-10','log₁₀(b) = −1 heißt 10⁻¹ = b, also b = 0,1.']]},
  hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
@@ -7438,7 +7439,7 @@ const BANK=[
  hint:'Zwischen welchen Zehnerpotenzen liegt die Zahl?',
  lsg:'1 000 < 4 500 < 10 000, also 3 < log₁₀(4 500) < 4 (genau ≈ 3,653).\n0,01 < 0,02 < 0,1, also −2 < log₁₀(0,02) < −1 (genau ≈ −1,699).'},
 {id:'m4-ex3-log2',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1, FA 5.5',ti:'Zweierlogarithmen ohne Taschenrechner',text:'Ergänze die Tabelle ohne Taschenrechner.',
- tab:[['Zahl b','log₂(b)'],['4','?2'],['32','?5'],['1','?0'],['0,25','?−2'],['?64','6'],['?0.5','−1']],gen:0,
+ tab:[['Zahl b','log₂(b)'],['4','?2'],['32','?5'],['1','?0'],['0,25','?−2'],['?64','6'],['?0,5','−1']],gen:0,
  fb:['4 = 2²','32 = 2⁵','1 = 2⁰','0,25 = 2⁻²','2⁶ = 64','2⁻¹ = 0,5'],
  fe:{1:[['16','16 ist die Hälfte von 32. Gefragt ist: 2 hoch wie viel ist 32?']],2:[['1','2¹ = 2, nicht 1. Es gilt 2⁰ = 1.']],3:[['2','Das Vorzeichen fehlt: 2² = 4, aber 2⁻² = 0,25.']],4:[['12','2 · 6 = 12. Gefragt ist 2 hoch 6.']],5:[['-2','2 · (−1) = −2. Gefragt ist 2 hoch −1.']]},
  hint:'2 hoch wie viel ist b?',
@@ -7520,7 +7521,7 @@ const BANK=[
  hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann ln anwenden.'},
 /* Paket pk-m4-ex-log */
 {id:'m4-pk-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1',ti:'Zehnerlogarithmen',text:'Ergänze die Tabelle ohne Taschenrechner.',
- tab:[['Zahl b','log₁₀(b)'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0.01','−2'],['?10','1']],gen:0,
+ tab:[['Zahl b','log₁₀(b)'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0,01','−2'],['?10','1']],gen:0,
  fb:['1 000 000 = 10⁶','0,0001 = 10⁻⁴','Die Hochzahl ist der Logarithmus.','100 = 10²','10⁻² = 0,01','10¹ = 10'],
  fe:{1:[['4','Das Vorzeichen fehlt: 0,0001 = 10⁻⁴, also log₁₀(0,0001) = −4.'],['-3','Zähle die Stellen nach dem Komma: 0,0001 = 10⁻⁴.']],4:[['-100','log₁₀(b) = −2 heißt 10⁻² = b, also b = 0,01.']]},
  hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
@@ -7572,12 +7573,12 @@ const BANK=[
  fb:['25 Jahre : 10 Jahre = 2,5 Halbwertszeiten.','0,5[[^2,5]] ≈ 0,177, das liegt zwischen 0,5² = 25 % und 0,5³ = 12,5 %.'],
  hint:'Anzahl der Halbwertszeiten = Zeit : τ. Übrig ist der Anteil 0,5ⁿ.',
  lsg:'n = 25 : 10 = 2,5\n0,5[[^2,5]] ≈ 0,177, also noch etwa 17,7 %.'},
-{id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5 730 Jahre, also 5,73 Jahrtausende. Berechne zuerst den Abnahmefaktor a pro Jahrtausend (vier Nachkommastellen) und daraus das Alter in Jahren (auf Zehner gerundet).',lsgSkizze:{bild:'ex4-lsg-c14'},
- formel:true,tab:[['Abnahmefaktor a ≈','?0,8861'],['Alter in Jahren ≈','?2950']],gen:[0.0002,20],
- fb:['c · a[[^5,73]] = 0,5 · c, also a = [[^5,73]]√0,5','0,8861ᵗ = 0,7 ergibt t in Jahrtausenden, dann mal 1 000'],
- fe:{0:[['0.5','0,5 ist der Faktor für eine ganze Halbwertszeit. Pro Jahrtausend: a[[^5,73]] = 0,5, also a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.0873','0,5 : 5,73 wäre linear gerechnet. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.9127','Eine gleichmäßige Abnahme um 50 % : 5,73 wäre linear. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.']],1:[['2.95','Das sind Jahrtausende. Gesucht ist das Alter in Jahren: 2,95 · 1 000 = 2 950.'],['9950','Übrig sind 70 %, nicht 30 %: 0,8861ᵗ = 0,7.'],['3440','0,3 : 0,5 · 5 730 wäre linear gerechnet. Richtig: t = ln(0,7) : ln(0,8861) ≈ 2,95 Jahrtausende, also etwa 2 950 Jahre.']]},
+{id:'m4-ex4-c14',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Holzfund',text:'In einem Holzstück aus einer Ausgrabung ist noch 70 % des ursprünglichen C-14-Anteils vorhanden. Die Halbwertszeit von C-14 beträgt 5 730 Jahre, also 5,73 Jahrtausende. Berechne zuerst den Abnahmefaktor a pro Jahrtausend (vier Nachkommastellen). Wie viel Prozent werden pro Jahrtausend abgebaut (eine Nachkommastelle)? Berechne dann mit a das Alter in Jahren (auf Zehner gerundet).',lsgSkizze:{bild:'ex4-lsg-c14'},
+ formel:true,tab:[['Abnahmefaktor a ≈','?0,8861'],['Abnahme in % ≈','?11,4'],['Alter in Jahren ≈','?2950']],gen:[0.0002,0.06,20],
+ fb:['c · a[[^5,73]] = 0,5 · c, also a = [[^5,73]]√0,5','88,6 % bleiben übrig: 100 % − 88,6 %','0,8861ᵗ = 0,7 ergibt t in Jahrtausenden, dann mal 1 000'],
+ fe:{0:[['0.5','0,5 ist der Faktor für eine ganze Halbwertszeit. Pro Jahrtausend: a[[^5,73]] = 0,5, also a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.0873','0,5 : 5,73 wäre linear gerechnet. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.'],['0.9127','Eine gleichmäßige Abnahme um 50 % : 5,73 wäre linear. Richtig: a = [[^5,73]]√0,5 ≈ 0,8861.']],1:[['88.6','Auf 88,6 % sinkt die Menge. Gefragt ist, wie viel Prozent abgebaut werden: 100 % − 88,6 % = 11,4 %.'],['8.7','50 % : 5,73 wäre linear gerechnet. Richtig: a ≈ 0,8861, also 100 % − 88,6 % = 11,4 %.'],['0.1139','Das ist der Anteil als Dezimalzahl. In Prozent sind es 11,4 %.']],2:[['2.95','Das sind Jahrtausende. Gesucht ist das Alter in Jahren: 2,95 · 1 000 = 2 950.'],['9950','Übrig sind 70 %, nicht 30 %: 0,8861ᵗ = 0,7.'],['3440','0,3 : 0,5 · 5 730 wäre linear gerechnet. Richtig: t = ln(0,7) : ln(0,8861) ≈ 2,95 Jahrtausende, also etwa 2 950 Jahre.']]},
  hint:'Zuerst a aus der Halbwertszeit: Nach 5,73 Jahrtausenden ist noch die Hälfte da. Dann c · aᵗ = 0,7 · c nach t lösen.',
- lsg:'c · a[[^5,73]] = 0,5 · c | : c\na[[^5,73]] = 0,5 | [[^5,73]]√\na = [[^5,73]]√0,5 ≈ 0,8861\nc · 0,8861ᵗ = 0,7 · c | : c\n0,8861ᵗ = 0,7 | ln\nt · ln(0,8861) = ln(0,7) | : ln(0,8861)\nt = ln(0,7) : ln(0,8861) ≈ 2,95\nDas Holz ist etwa 2,95 Jahrtausende alt, also rund 2 950 Jahre.'},
+ lsg:'c · a[[^5,73]] = 0,5 · c | : c\na[[^5,73]] = 0,5 | [[^5,73]]√\na = [[^5,73]]√0,5 ≈ 0,8861\nPro Jahrtausend bleiben etwa 88,6 % übrig, es werden also etwa 11,4 % abgebaut.\nc · 0,8861ᵗ = 0,7 · c | : c\n0,8861ᵗ = 0,7 | ln\nt · ln(0,8861) = ln(0,7) | : ln(0,8861)\nt = ln(0,7) : ln(0,8861) ≈ 2,95\nDas Holz ist etwa 2,95 Jahrtausende alt, also rund 2 950 Jahre.'},
 {id:'m4-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Medikament',
  text:'Jemand nimmt 400 mg eines Medikaments. Der Körper baut pro Stunde 15 % der noch vorhandenen Menge ab.',teile:[
  {text:'Berechne die Halbwertszeit in Stunden. Runde auf zwei Nachkommastellen.',f:'4.27',u:'',tol:0.0015,pkt:1,lsg:'Faktor 0,85\nτ = ln(0,5) : ln(0,85) ≈ 4,27 Stunden',err:[['3.33','50 % : 15 % ≈ 3,33 wäre ein linearer Abbau. Exponentiell: τ = ln(0,5) : ln(0,85) ≈ 4,27.']]},
@@ -7652,7 +7653,8 @@ const BANK=[
 {id:'m4-pk-ex4-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterien in der e-Form',
  text:'Eine Bakterienkultur wächst nach N(t) = 500 · e[[^0,35 · t]] (t in Stunden). Runde auf zwei Nachkommastellen.',teile:[
  {text:'Berechne die Verdopplungszeit in Stunden.',f:'1.98',u:'',tol:0.003,pkt:1,lsg:'e[[^0,35 · τ]] = 2\nτ = ln(2) : 0,35 ≈ 1,98 Stunden',err:[['2.86','Das ist 1 : 0,35. Richtig: τ = ln(2) : 0,35 ≈ 1,98.']]},
- {text:'Nach wie vielen Stunden sind es 20 000 Bakterien?',f:'10.54',u:'',tol:0.0006,pkt:1,lsg:'500 · e[[^0,35 · t]] = 20 000 | : 500\ne[[^0,35 · t]] = 40 | ln\n0,35 · t = ln(40) | : 0,35\nt = ln(40) : 0,35 ≈ 10,54 Stunden'}],
+ {text:'Nach wie vielen Stunden sind es 20 000 Bakterien?',f:'10.54',u:'',tol:0.0006,pkt:1,lsg:'500 · e[[^0,35 · t]] = 20 000 | : 500\ne[[^0,35 · t]] = 40 | ln\n0,35 · t = ln(40) | : 0,35\nt = ln(40) : 0,35 ≈ 10,54 Stunden'},
+ {text:'Um wie viel Prozent wächst die Anzahl pro Stunde?',f:'41.91',u:'',tol:0.0003,pkt:1,lsg:'a = e[[^0,35]] ≈ 1,4191\nPro Stunde wird mit 1,4191 multipliziert. Das heißt, dass die Anzahl pro Stunde um etwa 41,91 % wächst.',err:[['35','λ ist nicht der Prozentsatz. Es zählt der Faktor a = e[[^0,35]] ≈ 1,4191, also + 41,91 %.'],['141.91','Auf 141,91 % wächst die Anzahl. Gefragt ist, um wie viel Prozent: 41,91 %.']]}],
  hint:'Zuerst durch 500 dividieren, dann ln anwenden.'},
 {id:'m4-pk-ex4-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.3, FA 5.5',ti:'Medikament mit bekannter Halbwertszeit',
  text:'Ein Medikament hat im Körper eine Halbwertszeit von 6 Stunden. Jemand nimmt 300 mg.',teile:[
@@ -7677,7 +7679,7 @@ const BANK=[
  hint:'Für die Tiefe: Gleichung aufstellen und ln anwenden.'},
 /* --- Exponentialfunktionen 5: Lineares und exponentielles Wachstum vergleichen (v-m4-ex-linexp), Johannes 26.12.2026, 16:37 --- */
 {id:'m4-ex5-tabelle',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Plus 6 oder mal 1,5',text:'Beide Größen starten bei 12. Die eine wächst pro Schritt um 6, die andere pro Schritt mit dem Faktor 1,5. Ergänze die Tabelle.',
- tab:[['t','linear: + 6','exponentiell: · 1,5'],['0','12','12'],['1','?18','?18'],['2','?24','?27'],['3','?30','?40.5'],['4','?36','?60.75']],gen:0,
+ tab:[['t','linear: + 6','exponentiell: · 1,5'],['0','12','12'],['1','?18','?18'],['2','?24','?27'],['3','?30','?40,5'],['4','?36','?60,75']],gen:0,
  fb:['12 + 6','12 · 1,5','18 + 6','18 · 1,5','24 + 6','27 · 1,5','30 + 6','40,5 · 1,5'],
  fe:{3:[['24','Exponentiell wird multipliziert: 18 · 1,5 = 27.']],5:[['36','27 · 1,5 = 40,5. Bei exponentiellem Wachstum wird der Zuwachs immer größer.']],7:[['54','40,5 · 1,5 = 60,75.']]},
  hint:'Linear: immer + 6. Exponentiell: immer · 1,5.',
@@ -7690,10 +7692,10 @@ const BANK=[
  fb:['Jedes Jahr derselbe Betrag: linear.','Jedes Jahr derselbe Prozentsatz, also derselbe Faktor 1,025: exponentiell.'],
  hint:'Fester Betrag: linear. Fester Prozentsatz: exponentiell.',
  lsg:'+ 250 pro Jahr: linear\n+ 2,5 % pro Jahr: exponentiell mit a = 1,025'},
-{id:'m4-ex5-delta',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Änderungen und Quotienten',text:'Für x = 0, 1, 2, 3 sind die Funktionswerte f(x) = 16; 24; 36; 54. Berechne für jeden Schritt die Änderung Δf und den Quotienten der beiden Funktionswerte (neuer Wert : alter Wert).',
- tab:[['Schritt','Δf','Quotient'],['0 → 1','?8','?1,5'],['1 → 2','?12','?1,5'],['2 → 3','?18','?1,5']],gen:0,
+{id:'m4-ex5-delta',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Änderungen und Quotienten',text:'Für x = 0, 1, 2, 3 sind die Funktionswerte f(x) = 16; 24; 36; 54. Berechne für jeden Schritt die Änderung Δf = f(x + 1) − f(x) und den Quotienten [[f(x + 1) | f(x)]].',
+ tab:[['Schritt','Δf','[[f(x + 1) | f(x)]]'],['0 → 1','?8','?1,5'],['1 → 2','?12','?1,5'],['2 → 3','?18','?1,5']],gen:0,
  fb:['Δf = 24 − 16','24 : 16','Δf = 36 − 24','36 : 24','Δf = 54 − 36','54 : 36'],
- hint:'Δf = neuer Wert − alter Wert.',
+ hint:'Δf ist neuer Wert minus alter Wert, der Quotient ist neuer Wert durch alten Wert.',
  lsg:'0 → 1: Δf = 24 − 16 = 8, Quotient 24 : 16 = 1,5\n1 → 2: Δf = 36 − 24 = 12, Quotient 36 : 24 = 1,5\n2 → 3: Δf = 54 − 36 = 18, Quotient 54 : 36 = 1,5\nDie Quotienten sind gleich, also ist f exponentiell: f(x) = 16 · 1,5ˣ'},
 {id:'m4-ex5-ebike',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.2, FA 5.3',ti:'E-Bike',
  text:'Ein E-Bike kostet neu 3 000 €. Modell L: Es verliert jedes Jahr 300 €. Modell E: Es verliert jedes Jahr 15 % seines aktuellen Werts.',teile:[
@@ -7716,7 +7718,7 @@ const BANK=[
  opts:['N(t) = 50 · 1,2ᵗ','N(t) = 50 + 10 · t','N(t) = 50 · 0,2ᵗ','N(t) = 50 + 1,2 · t','N(t) = 1,2 · 50ᵗ'],
  fb:['','Das passt nur für t = 0 und t = 1. Danach sind die Zuwächse 12 und 14,4, nicht 10.','0,2 wäre eine Abnahme auf 20 % pro Schritt.','Der Zuwachs von 50 auf 60 ist 10, nicht 1,2.','Hier ist die Basis 50 und der Anfangswert 1,2: N(0) wäre 1,2.'],
  hint:'Prüfe die Quotienten aufeinanderfolgender Werte.',
- lsg:'60 : 50 = 72 : 60 = 86,4 : 72 = 1,2\nN(t) = 50 · 1,2ᵗ'},
+ lsg:'60 : 50 = 72 : 60 = 86,4 : 72 = 1,2\nN(t) = 50 · 1,2ᵗ\nDas heißt, dass N pro Zeiteinheit um 20 % wächst.'},
 {id:'m4-ex5-angemessen',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.6, FA 1.7',ti:'Modelle bewerten',text:'Welche zwei Aussagen sind richtig?',
  opts:['Ein lineares Modell für die Abnahme eines Medikaments im Blut liefert irgendwann negative Mengen.','Exponentielles Wachstum mit a > 1 übertrifft auf lange Sicht jedes lineare Wachstum.','Ein exponentielles Abnahmemodell erreicht nach endlicher Zeit den Wert 0.','Wenn eine Größe in den ersten Jahren linear wächst, wächst sie immer linear.','Ein Wachstum um 3 % pro Jahr ist linear, weil der Prozentsatz gleich bleibt.'],
  fb:['Eine fallende Gerade schneidet irgendwann die Zeitachse.','Der Zuwachs wird immer größer, auch bei kleinem Prozentsatz.','c · aᵗ mit 0 < a < 1 wird nie 0, es nähert sich nur der Achse.','Ein Modell gilt nur in einem bestimmten Bereich, später kann sich das Verhalten ändern.','Gleicher Prozentsatz heißt gleicher Faktor: exponentiell.'],
@@ -7750,7 +7752,7 @@ const BANK=[
  hint:'A: 2 000 + 150 · t. B: 800 · 1,12ᵗ.'},
 /* Paket pk-m4-ex-linexp */
 {id:'m4-pk-ex5-tabelle',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 2.4, FA 5.4',ti:'Gleicher Start, anderes Wachstum',text:'f ist eine lineare Funktion, g ist eine Exponentialfunktion. Bei x = 0 und x = 1 haben beide dieselben Werte. Ergänze die Tabelle.',
- tab:[['x','f(x) linear','g(x) exponentiell'],['0','4','4'],['1','10','10'],['2','?16','?25'],['3','?22','?62.5'],['4','?28','?156.25']],gen:0,
+ tab:[['x','f(x) linear','g(x) exponentiell'],['0','4','4'],['1','10','10'],['2','?16','?25'],['3','?22','?62,5'],['4','?28','?156,25']],gen:0,
  fb:['k = 10 − 4 = 6: 10 + 6','a = 10 : 4 = 2,5: 10 · 2,5','16 + 6','25 · 2,5','22 + 6','62,5 · 2,5'],
  fe:{1:[['16','g ist exponentiell: a = 10 : 4 = 2,5, also g(2) = 10 · 2,5 = 25.']]},
  hint:'Linear: gleiche Differenz 10 − 4. Exponentiell: gleicher Quotient 10 : 4.',
@@ -7793,7 +7795,7 @@ const BANK=[
  hint:'P: 1,5 + 0,12 · t. Q: 0,8 · 1,18ᵗ.'},
 /* --- Winkelfunktionen 1: Bogenmaß, Sinus- und Cosinusfunktion (v-m4-wf-grund), Johannes 26.12.2026, 18:02 --- */
 {id:'m4-wf1-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1',ti:'Grad und Bogenmaß',text:'Ergänze die Tabelle. Gib das Bogenmaß auf zwei Nachkommastellen an, die Grad auf eine Nachkommastelle.',
- tab:[['Grad','Bogenmaß'],['60°','?1.047'],['135°','?2.356'],['?36','[[π | 5]]'],['?57.3','1']],gen:[0.006,0.006,0.06,0.06],
+ tab:[['Grad','Bogenmaß'],['60°','?1,047'],['135°','?2,356'],['?36','[[π | 5]]'],['?57,3','1']],gen:[0.006,0.006,0.06,0.06],
  fb:['60 · [[π | 180]] = [[π | 3]]','135 · [[π | 180]] = [[3π | 4]]','[[π | 5]] · [[180° | π]] = [[180° | 5]]','1 · [[180° | π]]'],
  fe:{0:[['3437.7','Du hast mit [[180 | π]] multipliziert. Von Grad ins Bogenmaß: · [[π | 180]].']],3:[['0.0175','Das ist 1° im Bogenmaß. Hier ist 1 im Bogenmaß gegeben: 1 · [[180° | π]] ≈ 57,3°.']]},
  hint:'Grad → Bogenmaß: · [[π | 180°]]. Bogenmaß → Grad: · [[180° | π]].',
@@ -7870,7 +7872,7 @@ const BANK=[
  hint:'Rechner auf Bogenmaß. Rollen ohne Rutschen: Strecke = Bogenlänge = x · r.'},
 /* Paket pk-m4-wf-grund */
 {id:'m4-pk-wf1-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1',ti:'Umrechnen',text:'Ergänze die Tabelle. Gib das Bogenmaß auf zwei Nachkommastellen an, die Grad auf ganze Grad gerundet.',
- tab:[['Grad','Bogenmaß'],['20°','?0.349'],['300°','?5.236'],['?240','[[4π | 3]]'],['?172','3']],gen:[0.006,0.006,0.6,0.6],
+ tab:[['Grad','Bogenmaß'],['20°','?0,349'],['300°','?5,236'],['?240','[[4π | 3]]'],['?172','3']],gen:[0.006,0.006,0.6,0.6],
  fb:['20 · [[π | 180]] = [[π | 9]]','300 · [[π | 180]] = [[5π | 3]]','[[4π | 3]] · [[180° | π]]','3 · [[180° | π]] ≈ 171,9°'],
  fe:{3:[['0.0524','Das ist 3° im Bogenmaß. Hier ist 3 im Bogenmaß gegeben: 3 · [[180° | π]] ≈ 172°.']]},
  hint:'Grad → Bogenmaß: · [[π | 180°]]. Bogenmaß → Grad: · [[180° | π]].',
@@ -7913,13 +7915,13 @@ const BANK=[
  hint:'Rechner auf Bogenmaß. Weg am Kreis: b = x · r.'},
 /* --- Winkelfunktionen 2: Allgemeine Sinusfunktion (v-m4-wf-allg), Johannes 26.12.2026, 18:02 --- */
 {id:'m4-wf3-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Wertetabelle',text:'Ergänze die Wertetabelle der Funktion f(t) = 3 · sin(2t). Rechne im Bogenmaß, runde auf zwei Nachkommastellen.',
- tab:[['t','f(t)'],['[[π | 4]]','?3'],['[[π | 2]]','?0'],['[[3π | 4]]','?−3'],['π','?0'],['1','?2.728']],gen:[0.01,0.01,0.01,0.01,0.006],
+ tab:[['t','f(t)'],['[[π | 4]]','?3'],['[[π | 2]]','?0'],['[[3π | 4]]','?−3'],['π','?0'],['1','?2,728']],gen:[0.01,0.01,0.01,0.01,0.006],
  fb:['2 · [[π | 4]] = [[π | 2]], sin([[π | 2]]) = 1','2 · [[π | 2]] = π, sin(π) = 0','2 · [[3π | 4]] = [[3π | 2]], sin([[3π | 2]]) = −1','2 · π = 2π, sin(2π) = 0','3 · sin(2)'],
  fe:{0:[['2.121','Das ist 3 · sin([[π | 4]]). Zuerst 2 · [[π | 4]] = [[π | 2]] rechnen: 3 · sin([[π | 2]]) = 3.']],4:[['0.1047','Dein Rechner steht auf Grad. Im Bogenmaß: 3 · sin(2) ≈ 2,73.'],['2.524','Das ist 3 · sin(1). Zuerst 2 · 1 = 2 rechnen: 3 · sin(2) ≈ 2,73.']]},
  hint:'Zuerst 2 · t ausrechnen, davon den Sinus, dann mal 3.',
  lsg:'t = [[π | 4]]: 3 · sin([[π | 2]]) = 3\nt = [[π | 2]]: 3 · sin(π) = 0\nt = [[3π | 4]]: 3 · sin([[3π | 2]]) = −3\nt = π: 3 · sin(2π) = 0\nt = 1: 3 · sin(2) ≈ 2,73'},
 {id:'m4-wf3-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'r, ω und T ablesen',text:'Abgebildet ist der Graph der Funktion f(t) = r · sin(ω · t). Lies die Amplitude r und ω ab und berechne die Periode T (zwei Nachkommastellen).',bild:'wf-t-ablesen',
- tab:[['r =','?2.5'],['ω =','?3'],['T ≈','?2.094']],gen:[0.05,0,0.02],
+ tab:[['r =','?2,5'],['ω =','?3'],['T ≈','?2,094']],gen:[0.05,0,0.02],
  fb:['Der höchste Funktionswert ist 2,5.','Im Intervall [0; 2π] liegen 3 Schwingungen.','T = 2π : 3'],
  fe:{1:[['2.094','Das ist die Periode. ω ist die Anzahl der Schwingungen im Intervall [0; 2π]: 3.']],2:[['3','Das ist ω. Die Periode ist T = 2π : 3 ≈ 2,09.']]},
  hint:'r: höchster Funktionswert. ω: Wie viele Schwingungen liegen zwischen 0 und 2π? T = 2π : ω.',
@@ -7943,7 +7945,7 @@ const BANK=[
  hint:'Was ändert sich: die Höhe der Werte oder die Länge einer Schwingung?',
  lsg:'3 · sin(t): Werte mal 3, also Strecken in y-Richtung (Amplitude 3).\nsin(3t): drei Schwingungen in [0; 2π], also Stauchen in t-Richtung (Periode [[2π | 3]]).'},
 {id:'m4-wf4-ab',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'a und b ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x) im Intervall [0; 4π]. Bestimme a und b.',bild:'wf-t-ab',
- tab:[['a =','?1.5'],['b =','?0.5']],gen:[0.05,0.01],
+ tab:[['a =','?1,5'],['b =','?0,5']],gen:[0.05,0.01],
  fb:['Der höchste Funktionswert ist 1,5.','Eine Schwingung dauert 4π, also b = 2π : 4π.'],
  fe:{1:[['2','Im Intervall [0; 2π] liegt nur eine halbe Schwingung. b = 2π : 4π = 0,5.'],['4','Die Periode ist 4π. b ist aber 2π : Periode = 0,5.']]},
  hint:'Wie lang ist eine ganze Schwingung? b = 2π : Periode.',
@@ -7967,7 +7969,7 @@ const BANK=[
  hint:'Amplitude: Zahl vor dem Sinus. Periode: 2π : b.',
  lsg:'Periode 2π : 2 = π, größter Funktionswert 3.'},
 {id:'m4-wf-st2-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3',ti:'Parameter ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x) mit a, b > 0. Gib a und b an.',bild:'wf-st2-graph',
- tab:[['a =','?2'],['b =','?1.5']],gen:[0.05,0.01],
+ tab:[['a =','?2'],['b =','?1,5']],gen:[0.05,0.01],
  fb:['Der höchste Funktionswert ist 2.','Im Intervall [0; 2π] liegen eineinhalb Schwingungen.'],
  fe:{1:[['3','Im Intervall [0; 2π] liegen nur eineinhalb Schwingungen: b = 1,5.'],['4.189','Das ist die Periode [[4π | 3]]. b = 2π : [[4π | 3]] = 1,5.']]},
  hint:'Eine Schwingung dauert von 0 bis [[4π | 3]].',
@@ -7990,7 +7992,7 @@ const BANK=[
  hint:'T = 2π : ω, Rechner auf Bogenmaß. Tiefster Punkt: sin = −1.'},
 /* Paket pk-m4-wf-allg */
 {id:'m4-pk-wf2-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Wertetabelle',text:'Ergänze die Wertetabelle der Funktion f(t) = 2 · sin(3t). Rechne im Bogenmaß, runde auf zwei Nachkommastellen.',
- tab:[['t','f(t)'],['[[π | 6]]','?2'],['[[π | 3]]','?0'],['[[π | 2]]','?−2'],['[[2π | 3]]','?0'],['1','?0.282']],gen:[0.01,0.01,0.01,0.01,0.006],
+ tab:[['t','f(t)'],['[[π | 6]]','?2'],['[[π | 3]]','?0'],['[[π | 2]]','?−2'],['[[2π | 3]]','?0'],['1','?0,282']],gen:[0.01,0.01,0.01,0.01,0.006],
  fb:['3 · [[π | 6]] = [[π | 2]], sin([[π | 2]]) = 1','3 · [[π | 3]] = π, sin(π) = 0','3 · [[π | 2]] = [[3π | 2]], sin([[3π | 2]]) = −1','3 · [[2π | 3]] = 2π, sin(2π) = 0','2 · sin(3)'],
  fe:{4:[['0.1047','Dein Rechner steht auf Grad. Im Bogenmaß: 2 · sin(3) ≈ 0,28.'],['1.683','Das ist 2 · sin(1). Zuerst 3 · 1 = 3 rechnen: 2 · sin(3) ≈ 0,28.']]},
  hint:'Zuerst 3 · t ausrechnen, davon den Sinus, dann mal 2.',
@@ -8009,7 +8011,7 @@ const BANK=[
  {text:'Berechne h(0,02) in cm auf zwei Nachkommastellen.',f:'0.7608',u:'',tol:0.007,pkt:1,lsg:'h(0,02) = 0,8 · sin(0,4π) ≈ 0,76 cm',err:[['0.0175','Dein Rechner steht auf Grad. Im Bogenmaß: 0,8 · sin(0,4π) ≈ 0,76 cm.']]}],
  hint:'ω = 20π, T = 2π : ω. Rechner auf Bogenmaß.'},
 {id:'m4-pk-wf2-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'a und b ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x). Bestimme a und b.',bild:'wf-pk-ablesen',
- tab:[['a =','?1.5'],['b =','?4']],gen:[0.05,0],
+ tab:[['a =','?1,5'],['b =','?4']],gen:[0.05,0],
  fb:['Der höchste Funktionswert ist 1,5.','Im Intervall [0; 2π] liegen 4 Schwingungen.'],
  fe:{1:[['1.571','Das ist die Periode [[π | 2]]. b ist die Anzahl der Schwingungen in [0; 2π]: 4.']]},
  hint:'Zähle die Schwingungen zwischen 0 und 2π.',
@@ -16275,7 +16277,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungen mit Anfangswert",
-    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | ln\n~ t · ln(0,8706) = ln(0,1) | : ln(0,8706)\n~ t = [[ln(0,1) | ln(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann ln anwenden:\n> ~ aˣ = [[b | c]]"
+    "text": "Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Was bedeutet 0,8706? Und wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\nPro Stunde bleiben etwa 87,1 % übrig. Das heißt, dass pro Stunde etwa 12,9 % abgebaut werden.\n\n[[Klick]]\n\n~ K(t) = 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | ln\n~ t · ln(0,8706) = ln(0,1) | : ln(0,8706)\n~ t = [[ln(0,1) | ln(0,8706)]] ≈ 16,6\n\n[[Bild lg-koffein]]\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper.\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.\n\n[[Klick]]\n\n**Und wenn der Anfangswert nicht bekannt ist? Wann sind nur noch 10 % da?**\n\n[[Klick]]\n\nDer Anfangswert heißt c. Er fällt beim Dividieren weg, das Ergebnis ist dasselbe:\n\n~ K(t) = c · 0,8706ᵗ = 0,1 · c | : c\n~ 0,8706ᵗ = 0,1\n\n> **Gleichung c · aˣ = b**\n> Zuerst durch c dividieren, dann ln anwenden:\n> ~ aˣ = [[b | c]]"
    },
    {
     "typ": "aufgaben",
@@ -16329,7 +16331,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wie lange ist das her?",
-    "text": "Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.\n\n**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.\n\n~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c\n~ a[[^5,73]] = 0,5 | [[^5,73]]√\n~ a = [[^5,73]]√0,5 ≈ 0,8861\n\n[[Klick]]\n\n**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.\n\n~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c\n~ 0,8861ᵗ = 0,53 | ln\n~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)\n~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25\n\nDer Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren."
+    "text": "Zurück zum Mann aus dem Eis: C-14 hat eine Halbwertszeit von 5 730 Jahren, das sind 5,73 Jahrtausende. Noch 53 % sind übrig. **Wie viele Jahre sind vergangen?**\n\n[[Klick]]\n\n[[Bild ex4-oetzi]]\n\nWie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist die Zeit in Jahrtausenden: f(t) = c · aᵗ.\n\n**1. Faktor a aus der Halbwertszeit:** Nach 5,73 Jahrtausenden ist noch die Hälfte da.\n\n~ f(5,73) = c · a[[^5,73]] = 0,5 · c | : c\n~ a[[^5,73]] = 0,5 | [[^5,73]]√\n~ a = [[^5,73]]√0,5 ≈ 0,8861\n\n**Was bedeutet 0,8861?**\n\n[[Klick]]\n\nPro Jahrtausend bleiben etwa 88,6 % übrig. Das heißt, dass pro Jahrtausend etwa 11,4 % abgebaut werden.\n\n[[Klick]]\n\n**2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.\n\n~ f(t) = c · 0,8861ᵗ = 0,53 · c | : c\n~ 0,8861ᵗ = 0,53 | ln\n~ t · ln(0,8861) = ln(0,53) | : ln(0,8861)\n~ t = [[ln(0,53) | ln(0,8861)]] ≈ 5,25\n\nDer Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahren."
    },
    {
     "typ": "aufgaben",
@@ -16342,13 +16344,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Woher kommt die Zahl e?",
-    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\nHalbjährlich: 1 € · 1,5² = 2,25 €. Je öfter verzinst wird, desto mehr, aber nie mehr als etwa 2,72 €.\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nDie Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.\n\n[[Bild portraet-euler]]"
+    "titel": "Für Interessierte: Woher kommt die Zahl e?",
+    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\n**Halbjährlich:** Nach 6 Monaten kommen 50 % dazu, das ist der Faktor 1,5. Nach 12 Monaten kommen wieder 50 % dazu, jetzt auch von den Zinsen:\n\n~ nach 6 Monaten: 1 € · 1,5 = 1,50 €\n~ nach 12 Monaten: 1,50 € · 1,5 = 1 € · 1,5² = 2,25 €\n\n[[Klick]]\n\n**Monatlich:** 100 % : 12 ≈ 8,33 % pro Monat, also zwölfmal der Faktor 1,0833:\n\n~ 1 € · 1,0833¹² ≈ 2,61 €\n\n[[Klick]]\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nNein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.\n\n[[Bild portraet-euler]]"
    },
    {
     "typ": "text",
     "titel": "Umschreiben auf die Basis e",
-    "text": "In den Naturwissenschaften schreibt man Exponentialfunktionen meist mit der Basis e. **Wie schreibt man Lenas Koffein K(t) = 100 · 0,87ᵗ mit der Basis e?**\n\n[[Klick]]\n\nMan schreibt den Faktor 0,87 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 0,87 | ln\n~ λ = ln(0,87) ≈ −0,139\n\n[[Klick]]\n\nDamit ist 0,87ᵗ = (e[[^−0,139]])ᵗ = e[[^−0,139 · t]]:\n\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\n**Und Lenas Sparbuch mit dem Faktor 1,05?**\n\n[[Klick]]\n\n~ λ = ln(1,05) ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]\n\nBeim Sparbuch ist λ positiv, weil das Kapital wächst."
+    "text": "In den Naturwissenschaften ist die Basis e üblich. **Wie schreibt man damit K(t) = 100 · 0,87ᵗ?**\n\n[[Klick]]\n\nMan schreibt den Faktor 0,87 als Potenz von e. Die gesuchte Hochzahl heißt λ (griechisch „lambda“):\n\n~ e[[^λ]] = 0,87 | ln\n~ λ = ln(0,87) ≈ −0,139\n\n[[Klick]]\n\nDamit ist 0,87ᵗ = (e[[^−0,139]])ᵗ = e[[^−0,139 · t]]:\n\n~ K(t) = 100 · 0,87ᵗ = 100 · e[[^−0,139 · t]]\n\n**Und Lenas Sparbuch mit dem Faktor 1,05?**\n\n[[Klick]]\n\n~ λ = ln(1,05) ≈ 0,0488\n~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]"
    },
    {
     "typ": "text",
@@ -16358,7 +16360,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Halbwertszeit mit der Basis e",
-    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]"
+    "text": "Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist τ?**\n\n[[Klick]]\n\n[[Bild ex4-ehalb]]\n\n~ N(τ) = 80 · e[[^−0,2 · τ]] = 40 | : 80\n~ e[[^−0,2 · τ]] = 0,5 | ln\n~ −0,2 · τ = ln(0,5) | : (−0,2)\n~ τ = [[ln(0,5) | −0,2]] ≈ 3,47\n\nDie Halbwertszeit beträgt etwa 3,47 Tage. Und pro Tag zerfallen etwa 18,1 %, denn a = e[[^−0,2]] ≈ 0,8187.\n\n[[Klick]]\n\n> **Zeiten bei c · e[[^λ · t]]**\n> ~ Halbwertszeit: τ = [[ln(0,5) | λ]]\n> ~ Verdopplungszeit: τ = [[ln(2) | λ]]"
    },
    {
     "typ": "aufgaben",
@@ -16371,7 +16373,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Abnahme pro Zeiteinheit in Prozent | a = 0,8861: 88,6 % bleiben, also 11,4 % weniger |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
    },
    {
     "typ": "aufgaben",
@@ -16409,7 +16411,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Am Text und an der Tabelle erkennen",
-    "text": "**Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n\n[[Klick]]\n\n**Und bei dieser Tabelle?**\n\n| x | f(x) |\n| 0 | 8 |\n| 1 | 12 |\n| 2 | 18 |\n| 3 | 27 |\n\n[[Klick]]\n\nMan vergleicht die Änderungen Δf und die Quotienten benachbarter Werte:\n\n| Schritt | [[+]] Δf | [[+]] Quotient |\n| von 0 auf 1 | 12 − 8 = 4 | 12 : 8 = 1,5 |\n| von 1 auf 2 | 18 − 12 = 6 | 18 : 12 = 1,5 |\n| von 2 auf 3 | 27 − 18 = 9 | 27 : 18 = 1,5 |\n\n[[Klick]]\n\nDie Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ.\n\n> **Tabelle mit gleichen Schritten in x**\n> Gleiche Änderungen Δf: linear.\n> Gleiche Quotienten: exponentiell."
+    "text": "**Welche dieser Beschreibungen sind linear, welche exponentiell?**\n\n[[Klick]]\n\n| Formulierung | [[+]] Modell |\n| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |\n| „nimmt jährlich um 300 zu“ | linear, k = 300 |\n| „verdoppelt sich alle 5 Jahre“ | exponentiell, τ = 5 Jahre (a⁵ = 2) |\n| „sinkt jährlich um 8 % des Anfangswerts“ | linear, k = −0,08 · d (d = f(0), Anfangswert) |\n| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |\n\n[[Klick]]\n\n**Und bei dieser Tabelle?**\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 8 | 12 | 18 | 27 |\n\n[[Klick]]\n\nMan vergleicht die Änderungen Δf und die Quotienten benachbarter Werte:\n\n| Schritt | [[+]] Δf = f(x + 1) − f(x) | [[+]] Quotient [[f(x + 1) | f(x)]] |\n| von 0 auf 1 | 12 − 8 = 4 | 12 : 8 = 1,5 |\n| von 1 auf 2 | 18 − 12 = 6 | 18 : 12 = 1,5 |\n| von 2 auf 3 | 27 − 18 = 9 | 27 : 18 = 1,5 |\n\n[[Klick]]\n\nDie Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ. Pro Schritt kommen 50 % dazu.\n\n> **Tabelle mit gleichen Schritten in x**\n> Gleiche Änderungen Δf = f(x + 1) − f(x): linear.\n> Gleiche Quotienten [[f(x + 1) | f(x)]]: exponentiell."
    },
    {
     "typ": "aufgaben",
@@ -16429,7 +16431,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Welches Modell passt?",
-    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen: 200, 164, 134, 110 und 90 mg. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n[[Klick]]\n\n[[Bild ex5-tab-mess]]\n\nDie Änderungen ΔM sind −36, −30, −24 und −20, also verschieden. Die Quotienten sind ungefähr gleich:\n\n~ 164 : 200 = 0,82\n~ 134 : 164 ≈ 0,82\n~ 110 : 134 ≈ 0,82\n\nEin exponentielles Modell passt:\n\n~ M(t) = 200 · 0,82ᵗ\n\n[[Klick]]\n\n[[Bild ex5-messwerte]]\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte?\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
+    "text": "Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen: 200, 164, 134, 110 und 90 mg. **Passt ein lineares oder ein exponentielles Modell besser?**\n\n[[Klick]]\n\n[[Bild ex5-tab-mess]]\n\nDie Änderungen ΔM sind −36, −30, −24 und −20, also verschieden. Die Quotienten sind ungefähr gleich:\n\n~ 164 : 200 = 0,82\n~ 134 : 164 ≈ 0,82\n~ 110 : 134 ≈ 0,82\n\nEin exponentielles Modell passt:\n\n~ M(t) = 200 · 0,82ᵗ\n\n**Was bedeutet 0,82?**\n\n[[Klick]]\n\nPro Stunde bleiben etwa 82 % übrig. Das heißt, dass pro Stunde etwa 18 % abgebaut werden.\n\n[[Klick]]\n\n[[Bild ex5-messwerte]]\n\nEin lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.\n\n> **Ist ein Modell angemessen?**\n> Passen die Werte?\n> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.\n> Jedes Modell gilt nur in einem bestimmten Bereich."
    },
    {
     "typ": "aufgaben",

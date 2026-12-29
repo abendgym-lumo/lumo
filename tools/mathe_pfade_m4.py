@@ -2134,7 +2134,11 @@ Weil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:
 
 A('Übung 1: Einfache Gleichungen', ['m4-ex3-loesen', 'm4-ex3-sparbuch'])
 
-T('Gleichungen mit Anfangswert', """Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Wann sind nur noch 10 mg Koffein im Körper?**
+T('Gleichungen mit Anfangswert', """Lenas Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg). **Was bedeutet 0,8706? Und wann sind nur noch 10 mg Koffein im Körper?**
+
+[[Klick]]
+
+Pro Stunde bleiben etwa 87,1 % übrig. Das heißt, dass pro Stunde etwa 12,9 % abgebaut werden.
 
 [[Klick]]
 
@@ -2245,6 +2249,12 @@ Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c, und t ist
 ~ a[[^5,73]] = 0,5 | [[^5,73]]√
 ~ a = [[^5,73]]√0,5 ≈ 0,8861
 
+**Was bedeutet 0,8861?**
+
+[[Klick]]
+
+Pro Jahrtausend bleiben etwa 88,6 % übrig. Das heißt, dass pro Jahrtausend etwa 11,4 % abgebaut werden.
+
 [[Klick]]
 
 **2. Zeit aus den 53 %:** Jetzt ist die Hochzahl t gesucht.
@@ -2258,13 +2268,24 @@ Der Mann aus dem Eis starb vor etwa 5,25 Jahrtausenden, also vor etwa 5 250 Jahr
 
 A('Übung 1: Zeiten berechnen', ['m4-ex4-tau', 'm4-ex4-c14', 'm4-ex4-param'])
 
-T('Woher kommt die Zahl e?', """Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**
+T('Für Interessierte: Woher kommt die Zahl e?', """Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**
 
 [[Klick]]
 
 [[Animation exeuler]]
 
-Halbjährlich: 1 € · 1,5² = 2,25 €. Je öfter verzinst wird, desto mehr, aber nie mehr als etwa 2,72 €.
+**Halbjährlich:** Nach 6 Monaten kommen 50 % dazu, das ist der Faktor 1,5. Nach 12 Monaten kommen wieder 50 % dazu, jetzt auch von den Zinsen:
+
+~ nach 6 Monaten: 1 € · 1,5 = 1,50 €
+~ nach 12 Monaten: 1,50 € · 1,5 = 1 € · 1,5² = 2,25 €
+
+[[Klick]]
+
+**Monatlich:** 100 % : 12 ≈ 8,33 % pro Monat, also zwölfmal der Faktor 1,0833:
+
+~ 1 € · 1,0833¹² ≈ 2,61 €
+
+[[Klick]]
 
 | wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |
 | 1-mal | 2 € |
@@ -2275,11 +2296,11 @@ Halbjährlich: 1 € · 1,5² = 2,25 €. Je öfter verzinst wird, desto mehr, a
 
 [[Klick]]
 
-Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.
+Nein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.
 
 [[Bild portraet-euler]]""")
 
-T('Umschreiben auf die Basis e', """In den Naturwissenschaften schreibt man Exponentialfunktionen meist mit der Basis e. **Wie schreibt man Lenas Koffein K(t) = 100 · 0,87ᵗ mit der Basis e?**
+T('Umschreiben auf die Basis e', """In den Naturwissenschaften ist die Basis e üblich. **Wie schreibt man damit K(t) = 100 · 0,87ᵗ?**
 
 [[Klick]]
 
@@ -2299,9 +2320,7 @@ Damit ist 0,87ᵗ = (e[[^−0,139]])ᵗ = e[[^−0,139 · t]]:
 [[Klick]]
 
 ~ λ = ln(1,05) ≈ 0,0488
-~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]
-
-Beim Sparbuch ist λ positiv, weil das Kapital wächst.""")
+~ K(t) = 10 000 · 1,05ᵗ = 10 000 · e[[^0,0488 · t]]""")
 
 T('Allgemein: f(t) = c · e hoch λt', """**Woran erkennt man Wachstum und Abnahme?**
 
@@ -2318,7 +2337,7 @@ T('Allgemein: f(t) = c · e hoch λt', """**Woran erkennt man Wachstum und Abnah
 
 **Typischer Fehler:** λ ist nicht der Prozentsatz. Bei λ = 0,05 ist a = e[[^0,05]] ≈ 1,0513, also 5,13 % Wachstum.""")
 
-T('Halbwertszeit mit der Basis e', """Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist die Halbwertszeit?**
+T('Halbwertszeit mit der Basis e', """Für eine radioaktive Probe gilt N(t) = 80 · e[[^−0,2 · t]] (t in Tagen, N(t) in mg). **Wie groß ist τ?**
 
 [[Klick]]
 
@@ -2329,7 +2348,7 @@ T('Halbwertszeit mit der Basis e', """Für eine radioaktive Probe gilt N(t) = 80
 ~ −0,2 · τ = ln(0,5) | : (−0,2)
 ~ τ = [[ln(0,5) | −0,2]] ≈ 3,47
 
-Die Halbwertszeit beträgt etwa 3,47 Tage.
+Die Halbwertszeit beträgt etwa 3,47 Tage. Und pro Tag zerfallen etwa 18,1 %, denn a = e[[^−0,2]] ≈ 0,8187.
 
 [[Klick]]
 
@@ -2344,6 +2363,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex4-ehalb]]
 | gesucht | Rechnung |
 | Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |
 | Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |
+| Abnahme pro Zeiteinheit in Prozent | a = 0,8861: 88,6 % bleiben, also 11,4 % weniger |
 | Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |
 | Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |
 | Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |
@@ -2446,36 +2466,33 @@ T('Am Text und an der Tabelle erkennen', """**Welche dieser Beschreibungen sind 
 | Formulierung | [[+]] Modell |
 | „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |
 | „nimmt jährlich um 300 zu“ | linear, k = 300 |
-| „verdoppelt sich alle 5 Jahre“ | exponentiell |
-| „sinkt jährlich um 8 % des Anfangswerts“ | linear |
+| „verdoppelt sich alle 5 Jahre“ | exponentiell, τ = 5 Jahre (a⁵ = 2) |
+| „sinkt jährlich um 8 % des Anfangswerts“ | linear, k = −0,08 · d (d = f(0), Anfangswert) |
 | „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |
 
 [[Klick]]
 
 **Und bei dieser Tabelle?**
 
-| x | f(x) |
-| 0 | 8 |
-| 1 | 12 |
-| 2 | 18 |
-| 3 | 27 |
+| x | 0 | 1 | 2 | 3 |
+| f(x) | 8 | 12 | 18 | 27 |
 
 [[Klick]]
 
 Man vergleicht die Änderungen Δf und die Quotienten benachbarter Werte:
 
-| Schritt | [[+]] Δf | [[+]] Quotient |
+| Schritt | [[+]] Δf = f(x + 1) − f(x) | [[+]] Quotient [[f(x + 1) | f(x)]] |
 | von 0 auf 1 | 12 − 8 = 4 | 12 : 8 = 1,5 |
 | von 1 auf 2 | 18 − 12 = 6 | 18 : 12 = 1,5 |
 | von 2 auf 3 | 27 − 18 = 9 | 27 : 18 = 1,5 |
 
 [[Klick]]
 
-Die Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ.
+Die Änderungen sind verschieden, die Quotienten sind gleich. Die Funktion ist exponentiell: f(x) = 8 · 1,5ˣ. Pro Schritt kommen 50 % dazu.
 
 > **Tabelle mit gleichen Schritten in x**
-> Gleiche Änderungen Δf: linear.
-> Gleiche Quotienten: exponentiell.""")
+> Gleiche Änderungen Δf = f(x + 1) − f(x): linear.
+> Gleiche Quotienten [[f(x + 1) | f(x)]]: exponentiell.""")
 
 A('Übung 1: Linear oder exponentiell?', ['m4-ex5-tabelle', 'm4-ex5-zuord', 'm4-ex5-delta', 'm4-ex5-ebike'])
 
@@ -2528,6 +2545,12 @@ Die Änderungen ΔM sind −36, −30, −24 und −20, also verschieden. Die Qu
 Ein exponentielles Modell passt:
 
 ~ M(t) = 200 · 0,82ᵗ
+
+**Was bedeutet 0,82?**
+
+[[Klick]]
+
+Pro Stunde bleiben etwa 82 % übrig. Das heißt, dass pro Stunde etwa 18 % abgebaut werden.
 
 [[Klick]]
 
