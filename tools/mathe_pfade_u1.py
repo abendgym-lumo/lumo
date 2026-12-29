@@ -111,9 +111,9 @@ Ein halber Kreis steht für 1 Stimme. Klettern hat 2 ganze Kreise und einen halb
 [[Klick]]
 
 > **So wird ein Diagramm gut:**
-> Es hat eine Überschrift, und man sieht, was gezählt wurde.
-> Die Achse beginnt bei 0 und geht in gleich großen Schritten weiter.
-> Alle Säulen sind gleich breit. Bei einem Piktogramm steht dabei, was ein Bild bedeutet.""")
+> • Es hat eine Überschrift, und man sieht, was gezählt wurde.
+> • Die Achse beginnt bei 0 und geht in gleich großen Schritten weiter.
+> • Alle Säulen sind gleich breit. Bei einem Piktogramm steht dabei, was ein Bild bedeutet.""")
 
 T('Probier es aus', """[[Animation usumfrage]]
 
@@ -419,8 +419,8 @@ Ja. Beide Zahlen werden um 2 größer. Der **Unterschied** bleibt gleich. Und 60
 [[Klick]]
 
 > **Das Ergebnis bleibt gleich,**
-> beim Addieren: wenn eine Zahl größer und die andere um gleich viel kleiner wird.
-> beim Subtrahieren: wenn beide Zahlen um gleich viel größer oder kleiner werden.""")
+> • beim Addieren: wenn eine Zahl größer und die andere um gleich viel kleiner wird.
+> • beim Subtrahieren: wenn beide Zahlen um gleich viel größer oder kleiner werden.""")
 
 A('Übung 2', ['u1-pm-2-schriftlich', 'u1-pm-2-fehler', 'u1-pm-2-geschickt', 'u1-pm-2-wirkung', 'u1-pm-2-zug'])
 
@@ -569,7 +569,7 @@ T('Multiplizieren mit Coach', """Jetzt bist du dran. Weißt du nicht weiter? Dr�
 
 [[Animation usmalcoach]]""")
 
-T('Schriftlich dividieren', """Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.
+T('Schriftlich dividieren', """Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.
 
 [[Animation usdurch]]
 
@@ -615,8 +615,8 @@ Jedes Kind bekommt gleich viel. Hier werden beide Zahlen verdoppelt:
 [[Klick]]
 
 > **Das Ergebnis bleibt gleich,**
-> beim Multiplizieren: wenn eine Zahl verdoppelt und die andere halbiert wird.
-> beim Dividieren: wenn beide Zahlen verdoppelt oder beide halbiert werden.""")
+> • beim Multiplizieren: wenn eine Zahl verdoppelt und die andere halbiert wird.
+> • beim Dividieren: wenn beide Zahlen verdoppelt oder beide halbiert werden.""")
 
 A('Übung 2', ['u1-md-2-mal', 'u1-md-2-durch', 'u1-md-2-null', 'u1-md-2-wirkung', 'u1-md-2-museum'])
 

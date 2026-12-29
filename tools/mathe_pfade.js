@@ -11708,7 +11708,7 @@
    {
     "typ": "text",
     "titel": "Das Piktogramm",
-    "text": "Ein **Piktogramm** ist ein Diagramm aus kleinen Bildern.\n\n[[Bild us-pikto]]\n\nEin ganzer Kreis steht für 2 Stimmen. **Wofür steht ein halber Kreis?**\n\n[[Klick]]\n\nEin halber Kreis steht für 1 Stimme. Klettern hat 2 ganze Kreise und einen halben:\n\n~ 2 · 2 + 1 = 5\n\n[[Klick]]\n\n> **So wird ein Diagramm gut:**\n> Es hat eine Überschrift, und man sieht, was gezählt wurde.\n> Die Achse beginnt bei 0 und geht in gleich großen Schritten weiter.\n> Alle Säulen sind gleich breit. Bei einem Piktogramm steht dabei, was ein Bild bedeutet."
+    "text": "Ein **Piktogramm** ist ein Diagramm aus kleinen Bildern.\n\n[[Bild us-pikto]]\n\nEin ganzer Kreis steht für 2 Stimmen. **Wofür steht ein halber Kreis?**\n\n[[Klick]]\n\nEin halber Kreis steht für 1 Stimme. Klettern hat 2 ganze Kreise und einen halben:\n\n~ 2 · 2 + 1 = 5\n\n[[Klick]]\n\n> **So wird ein Diagramm gut:**\n> • Es hat eine Überschrift, und man sieht, was gezählt wurde.\n> • Die Achse beginnt bei 0 und geht in gleich großen Schritten weiter.\n> • Alle Säulen sind gleich breit. Bei einem Piktogramm steht dabei, was ein Bild bedeutet."
    },
    {
     "typ": "text",
@@ -11901,7 +11901,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "**Sind 603 − 298 und 605 − 300 gleich viel?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\n[[Bild us-diff]]\n\nJa. Beide Zahlen werden um 2 größer. Der **Unterschied** bleibt gleich. Und 605 − 300 kannst du im Kopf:\n\n~ 603 − 298 = 605 − 300 = 305\n\n[[Klick]]\n\n**Und beim Addieren?** Hier soll 398 zu einer runden Zahl werden:\n\n~ 398 + 257 = 400 + 255 = 655\n\n398 wird um 2 größer. Damit die Summe gleich bleibt, muss 257 um 2 **kleiner** werden.\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> beim Addieren: wenn eine Zahl größer und die andere um gleich viel kleiner wird.\n> beim Subtrahieren: wenn beide Zahlen um gleich viel größer oder kleiner werden."
+    "text": "**Sind 603 − 298 und 605 − 300 gleich viel?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\n[[Bild us-diff]]\n\nJa. Beide Zahlen werden um 2 größer. Der **Unterschied** bleibt gleich. Und 605 − 300 kannst du im Kopf:\n\n~ 603 − 298 = 605 − 300 = 305\n\n[[Klick]]\n\n**Und beim Addieren?** Hier soll 398 zu einer runden Zahl werden:\n\n~ 398 + 257 = 400 + 255 = 655\n\n398 wird um 2 größer. Damit die Summe gleich bleibt, muss 257 um 2 **kleiner** werden.\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> • beim Addieren: wenn eine Zahl größer und die andere um gleich viel kleiner wird.\n> • beim Subtrahieren: wenn beide Zahlen um gleich viel größer oder kleiner werden."
    },
    {
     "typ": "aufgaben",
@@ -12001,7 +12001,7 @@
    {
     "typ": "text",
     "titel": "Schriftlich dividieren",
-    "text": "Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.\n\n[[Animation usdurch]]\n\n[[Klick]]\n\n> **Immer dieselben drei Schritte:**\n> 1. Wie oft geht der Divisor hinein?\n> 2. Rest anschreiben.\n> 3. Nächste Ziffer herunterholen.\n\n[[Klick]]\n\n**Vorsicht bei der Null:** Geht der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.\n\n[[Klick]]\n\nMach immer die **Probe**: Ergebnis mal Divisor plus Rest.\n\n~ 209 · 6 + 2 = 1 254 + 2 = 1 256"
+    "text": "Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.\n\n[[Animation usdurch]]\n\n[[Klick]]\n\n> **Immer dieselben drei Schritte:**\n> 1. Wie oft geht der Divisor hinein?\n> 2. Rest anschreiben.\n> 3. Nächste Ziffer herunterholen.\n\n[[Klick]]\n\n**Vorsicht bei der Null:** Geht der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.\n\n[[Klick]]\n\nMach immer die **Probe**: Ergebnis mal Divisor plus Rest.\n\n~ 209 · 6 + 2 = 1 254 + 2 = 1 256"
    },
    {
     "typ": "text",
@@ -12011,7 +12011,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "**5 · 18 oder 10 · 9: Was ist mehr?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\nBeides ist 90. Die 5 wird verdoppelt, die 18 wird halbiert. Das Produkt bleibt gleich:\n\n~ 5 · 18 = 10 · 9 = 90\n\n[[Klick]]\n\n**Und beim Dividieren?** 12 Kekse für 4 Kinder oder 24 Kekse für 8 Kinder: Wo bekommt jedes Kind mehr?\n\n[[Klick]]\n\nJedes Kind bekommt gleich viel. Hier werden beide Zahlen verdoppelt:\n\n~ 12 : 4 = 24 : 8 = 3\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> beim Multiplizieren: wenn eine Zahl verdoppelt und die andere halbiert wird.\n> beim Dividieren: wenn beide Zahlen verdoppelt oder beide halbiert werden."
+    "text": "**5 · 18 oder 10 · 9: Was ist mehr?** Überleg, bevor du rechnest.\n\n[[Klick]]\n\nBeides ist 90. Die 5 wird verdoppelt, die 18 wird halbiert. Das Produkt bleibt gleich:\n\n~ 5 · 18 = 10 · 9 = 90\n\n[[Klick]]\n\n**Und beim Dividieren?** 12 Kekse für 4 Kinder oder 24 Kekse für 8 Kinder: Wo bekommt jedes Kind mehr?\n\n[[Klick]]\n\nJedes Kind bekommt gleich viel. Hier werden beide Zahlen verdoppelt:\n\n~ 12 : 4 = 24 : 8 = 3\n\n[[Klick]]\n\n> **Das Ergebnis bleibt gleich,**\n> • beim Multiplizieren: wenn eine Zahl verdoppelt und die andere halbiert wird.\n> • beim Dividieren: wenn beide Zahlen verdoppelt oder beide halbiert werden."
    },
    {
     "typ": "aufgaben",
