@@ -556,31 +556,7 @@ Der Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jede
 
 **Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden.""")
 
-T('Punkt gegeben, Zahl gesucht', """Ein Fahrgast fotografiert die Fähre im Punkt X = (80 | 90), Angaben in m. Die Fähre fährt wieder von A = (20 | 0) nach B = (100 | 120). **Für welche Zahl t gilt X = A + t · [[→AB]]? Und für welche Zahl r gilt X = B + r · [[→AB]]?**
-
-[[Klick]]
-
-Von A aus: Der Vektor [[→AX]] muss ein Vielfaches von [[→AB]] = [[vek 80; 120]] sein.
-
-~ [[→AX]] = X − A = [[vek 80 − 20; 90 − 0]] = [[vek 60; 90]]
-~ [[vek 60; 90]] = t · [[vek 80; 120]]
-
-Jede Koordinate ergibt dieselbe Zahl: 60 : 80 = 0,75 und 90 : 120 = 0,75. Also t = 0,75: Die Fähre hat drei Viertel des Weges geschafft, nach 30 Sekunden.
-
-Von B aus muss man gegen die Fahrtrichtung zurückgehen. Darum ist die Zahl negativ:
-
-~ [[→BX]] = X − B = [[vek 80 − 100; 90 − 120]] = [[vek −20; −30]]
-~ [[vek −20; −30]] = r · [[vek 80; 120]]
-
-−20 : 80 = −0,25 und −30 : 120 = −0,25, also r = −0,25. X liegt ein Viertel von [[→AB]] vor B.
-
-> **Zahl zu einem gegebenen Punkt**
-> ~ X = A + t · [[→AB]] heißt [[→AX]] = t · [[→AB]]
-> Man dividiert jede Koordinate von [[→AX]] durch die passende Koordinate von [[→AB]]. Kommt beide Male dieselbe Zahl heraus, ist das t. Ein negatives t heißt: in die Gegenrichtung von [[→AB]].
-
-Kommen zwei verschiedene Zahlen heraus, liegt der Punkt nicht auf der Geraden durch A und B.""")
-
-A('Übung 3: Mittelpunkt, Teilungspunkte, Zahl gesucht', ['m4-rp-mitte', 'm4-rp-teilung', 'm4-rp-umkehr'])
+A('Übung 3: Mittelpunkt und Teilungspunkte', ['m4-rp-mitte', 'm4-rp-teilung'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 
@@ -593,17 +569,16 @@ T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 | Parkettmuster | Weg entlang der Seiten, gegen die Richtung mit Minus, z. B. [[→AH]] = 2 · [[→u]] + 2 · [[→v]] |
 | Mittelpunkt | M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B) |
 | Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |
-| Zahl gesucht | [[→AX]] = t · [[→AB]]: Koordinaten dividieren, beide Male dieselbe Zahl |
 | im Kontext | Geschwindig­keiten und Kräfte addiert man wie Vektoren |
 
-**Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem t die Richtung nicht umdrehen.""")
+**Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen.""")
 
 A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-faehre'])
 
-PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
+PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
               'titel': 'Rechnen mit Vektoren',
               'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, '
-                        'a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation, Zahl t zu einem Punkt (AG 3.3). Etwa 55 Minuten.',
+                        'a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation (AG 3.3). Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
