@@ -7263,10 +7263,8 @@ function vkStadtG(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:11,u:20,ox:30,oy:258,
   for(let x=2;x<=10;x+=2)s+=svgT(X(x),Y(0)+14,abZ(x),{s:10,a:'middle',c:'#555'});
   for(let y=2;y<=10;y+=2)s+=svgT(X(0)-5,Y(y)+4,abZ(y),{s:10,a:'end',c:'#555'});
   s+=svgT(X(0)-5,Y(0)+14,'0',{s:10,a:'end',c:'#555'});return{s,X,Y}}
-function vkBahn(X,Y,a,b){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l;let s=svgL(x1,y1,x2,y2,'#555',3.2);
-  for(let d=6;d<l-3;d+=9){const cx=x1+ux*d,cy=y1+uy*d;s+=svgL(cx-uy*5,cy+ux*5,cx+uy*5,cy-ux*5,'#555',1.6)}return s}
 function vkStadt(art){const F=vkStadtG(),X=F.X,Y=F.Y;let s=F.s;
-  s+=vkBahn(X,Y,[0.6,-0.4],[11,10]);
+  s+=svgL(X(0.6),Y(-0.4),X(11),Y(10),'#555',3.2);
   s+=svgL(X(0),Y(11),X(5.7),Y(-0.4),'#1e8449',3.2);
   s+=abT(X(9.6),Y(7.6),'b',{s:15,c:'#555'})+abT(X(0.75),Y(10.6),'r',{s:15,c:'#1e8449',a:'start'});
   if(art==='stadtplan'){s+=vkPkt(X,Y,[4,3],'S','#c0392b','r');

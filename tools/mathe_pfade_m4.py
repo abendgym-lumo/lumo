@@ -1339,7 +1339,7 @@ PFADE.append({'id': 'v-m4-formen', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Bilder neb
 #    Radfahrerin X = (1 | 9) + t · (1; −2), t in Minuten, erreicht S nach 3 Minuten.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**
+T('Worum geht es?', """Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**
 
 [[Klick]]
 
