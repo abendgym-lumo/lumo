@@ -185,6 +185,8 @@ function skErg(t, I) {
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
+  /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */
+  if (t.typ === 'tabelle' && t.formel && t.tab.every(r => r.length < 4 && /^\?/.test(r[1]))) return t.tab.map(r => rT(String(tbShow(r[1], I)).replace(/^-(?=\d)/, '−') + (/^(°|%|€|[A-Za-z²³/]+)/.test(r[2] || '') && !/^mal/.test(r[2]) ? (r[2] === '°' ? '' : '\u00a0') + r[2] : ''))).join('; ');
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
   if (t.typ === 'zuord') return [...e.matchAll(/→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
   return e;
@@ -300,6 +302,12 @@ function skHalt(b) {
 }
 /* Kein Zeilenumbruch zwischen Zahl, Malpunkt und Vektor: „t · r“ bleibt im Fließtext beisammen */
 function skFest(b) {
+  /* patch337: Umbrüche nicht mitten in Formeln, Punkten und Einheiten (Tabellen und Rechnungen regeln das selbst) */
+  if (typeof umbr === 'function') {
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('table,svg,.rech,script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), T = [];
+    while (w.nextNode()) T.push(w.currentNode);
+    T.forEach(n => { const x = umbr(n.data); if (x !== n.data) n.data = x; });
+  }
   b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
     const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);

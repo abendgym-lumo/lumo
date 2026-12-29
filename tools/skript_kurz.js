@@ -80,7 +80,6 @@ const SK_KURZ = {
   ],
   'v-m6-binomialverteilung': [
     ' Probier ein paar Serien aus.',
-    ' Stell es in der Simulation ein.',
     '¶[[Animation basketball-pfad]]',
     ['Genauso geht es für jede Trefferzahl k:', 'Genauso geht es für jede Trefferzahl k.'],
     '¶| k | P(X = k) |\n| 10 |'
@@ -260,12 +259,13 @@ const SK_FOTO = {
   mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
   'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
-  auswahl: { k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams. Jedes Team kommt gleich oft vor.' },
-  minilotto: { k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Der blaue Balken zeigt die relative Häufigkeit, der schwarze Strich die Wahrscheinlichkeit.' },
-  basketball: { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
+  auswahl: { neben: true, k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams.' },
+  weglassen: { neben: true, k: [], ms: 600, t: 'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist.' },
+  minilotto: { neben: true, k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Balken: relative Häufigkeit.' },
+  basketball: { neben: true, k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
   'basketball-pfad': { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern und 2 Fehlwürfen. Unter jedem Wurf steht seine Wahrscheinlichkeit.' },
-  'basketball-verteilung': { k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
-  'basketball-sigma': { k: '1 000 Serien', t: '1000 Serien: Das orange Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
+  'basketball-verteilung': { neben: true, k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
+  'basketball-sigma': { neben: true, k: '1 000 Serien', t: '1000 Serien: Das violette Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
   /* M7 */
   stammprobe: { weg: true },
   stammgraph2: { k: 'Ganzen Graphen', sl: [3] },

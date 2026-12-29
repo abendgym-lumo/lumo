@@ -223,7 +223,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
-.merke p{margin:4px 0 10px;font-size:1.05em}.merke .ptab{background:#fff}
+.merke p{margin:4px 0 10px;font-size:1.05em}.tform.tgl td.tx:first-child{text-align:right}.ptab.ttab.tform.tgu td.tx{white-space:normal}.plist{margin:6px 0 14px;padding-left:2.4em}.plist li{margin:0 0 5px;padding-left:.35em}.plist li::marker{color:#1f4e9e;font-weight:700}@media(prefers-color-scheme:dark){.plist li::marker{color:#97a3ff}.merke .plist li::marker{color:inherit}}.merke .plist{font-size:1.05em}.merke .ptab{background:#fff}
 /* Erklärschritte: am breiten Bildschirm stehen Diagramme rechts neben dem Text */
 .rtx{container-type:inline-size}.rtx::after{content:'';display:block;clear:both}
 @container (min-width:800px){.rtx .pgraph{float:right;clear:right;width:clamp(380px,50%,640px);max-width:none;margin:4px 0 16px 28px}.rtx .scroll{display:flow-root}}
@@ -551,6 +551,11 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
 #skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
 #skBlatt .sk-fest{white-space:nowrap}
+/* Aufzählungen eingerückt, Text hängend (patch336) */
+#skBlatt .plist{break-inside:avoid;margin:.5mm 0 2.5mm;padding-left:9mm}
+#skBlatt .plist li{margin:0 0 .8mm;padding-left:1mm;break-inside:avoid;font-size:inherit}
+#skBlatt .merke .plist{font-size:inherit;padding-left:8mm;margin-bottom:1.5mm}
+#skBlatt .sk-e p:has(+.plist){break-after:avoid}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -638,7 +643,7 @@ const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)
 const tbNum0=x=>{if(/π|pi/i.test(String(x||'')))return NaN;const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{x=String(x??'').replace(/pi(?![a-z])/gi,'π');const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
-function tbTab(t,I,cell){if(t.baum&&!t.formel&&typeof tbBaum==='function')return tbBaum(t,I,cell);if(typeof tbForm==='function'){const TF=tbFormArt(t);if(TF)return tbForm(t,I,cell,TF)}let n=-1;const R=t.tab||[];/* patch185: Zelle '/' = Bruch aus der Zelle davor und danach */const teil=(c,i,j)=>/^\?/.test(String(c))?(n++,cell(c,n,i,j)):`<span class="tbrt">${rT(tpl(c,I?.vals||{},{}))}</span>`;return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}${t.fluss?' tfl':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(tbVI(r,j))return'';if(c==='⟨')return`<td><span class="binom vek tbfv"><span class="bi">${r.slice(j+1,r.indexOf('⟩',j)).map((x,q)=>`<span class="tbfz">${teil(x,i,j+1+q)}</span>`).join('')}</span></span></td>`;if(tbOp(r[j])||tbOp(r[j-1]))return'';const st=k=>r[k+1]==='√'?tbWz(teil(r[k],i,k),teil(r[k+2],i,k+2)):teil(r[k],i,k);if(r[j+1]==='√')return`<td>${st(j)}</td>`;if(r[j+1]==='^')return`<td><span class="tbp"><span>${teil(c,i,j)}</span><span class="tbh">${teil(r[j+2],i,j+2)}</span></span></td>`;if(r[j+1]==='/')return`<td><span class="tbr" role="group" aria-label="Bruch"><span>${teil(c,i,j)}</span><span>${st(j+2)}</span></span></td>`;if(/^\?/.test(String(c))){n++;const zl=cell(c,n,i,j);return`<td>${t.bruch&&zl==='<div class="leer"></div>'&&istBr(tbShow(c,I))?`<span class="tbr"><span>${zl}</span><span>${zl}</span></span>`:zl}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+function tbTab(t,I,cell){if(t.baum&&!t.formel&&typeof tbBaum==='function')return tbBaum(t,I,cell);if(typeof tbForm==='function'){const TF=tbFormArt(t);if(TF)return tbForm(t,I,cell,TF)}let n=-1;const R=t.tab||[];/* patch185: Zelle '/' = Bruch aus der Zelle davor und danach */const teil=(c,i,j)=>/^\?/.test(String(c))?(n++,cell(c,n,i,j)):`<span class="tbrt">${rT(tpl(c,I?.vals||{},{}))}</span>`;return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}${t.fluss?' tfl':''}${t.formel&&R.length>1&&R.every(r=>r.length<4&&/^\?/.test(r[1]))?(R.every(r=>/[=≈≤≥]$/.test(r[0])&&!/^[a-h]\)/.test(r[0]))?' tgu tgl':' tgu'):''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(tbVI(r,j))return'';if(c==='⟨')return`<td><span class="binom vek tbfv"><span class="bi">${r.slice(j+1,r.indexOf('⟩',j)).map((x,q)=>`<span class="tbfz">${teil(x,i,j+1+q)}</span>`).join('')}</span></span></td>`;if(tbOp(r[j])||tbOp(r[j-1]))return'';const st=k=>r[k+1]==='√'?tbWz(teil(r[k],i,k),teil(r[k+2],i,k+2)):teil(r[k],i,k);if(r[j+1]==='√')return`<td>${st(j)}</td>`;if(r[j+1]==='^')return`<td><span class="tbp"><span>${teil(c,i,j)}</span><span class="tbh">${teil(r[j+2],i,j+2)}</span></span></td>`;if(r[j+1]==='/')return`<td><span class="tbr" role="group" aria-label="Bruch"><span>${teil(c,i,j)}</span><span>${st(j+2)}</span></span></td>`;if(/^\?/.test(String(c))){n++;const zl=cell(c,n,i,j);return`<td>${t.bruch&&zl==='<div class="leer"></div>'&&istBr(tbShow(c,I))?`<span class="tbr"><span>${zl}</span><span>${zl}</span></span>`:zl}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 /* patch186: Bruch eingeben */
 const istBr=x=>/^[−-]?\d+\s*\/\s*\d+$/.test(String(x));
 const brTx=x=>{const m=String(x).match(/^([−-]?)(\d+)\s*\/\s*(\d+)$/);return m?(m[1]?'−':'')+`[[${m[2]} | ${m[3]}]]`:x};
@@ -1868,8 +1873,8 @@ const tpl=(str,vals,extra)=>rT(esc(tplRaw(str,vals,extra)));
 const tGruppen=s=>{const g=[];for(const l of String(s).split('\n')){const k=/^\s*\|/.test(l)?1:0;if(g.length&&g[g.length-1].t===k)g[g.length-1].ls.push(l);else g.push({t:k,ls:[l]})}return g};
 const tZellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
 const hatTab=s=>/(^|\n)\s*\|/.test(String(s));
-function tT(t,I){const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return rT(esc(s));
-  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab${Math.max(...g.ls.map(l=>tZellen(l).length))>=5?' eng':''}"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th${tZellen(l).length>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${rT(esc(g.ls.join('\n').trim()))}</span>`).join('')}
+function tT(t,I){const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return umbrH(rT(esc(s)));
+  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab${Math.max(...g.ls.map(l=>tZellen(l).length))>=5?' eng':''}"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th${tZellen(l).length>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${umbrH(rT(esc(g.ls.join('\n').trim())))}</span>`).join('')}
 const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^(\d+\. Weg\b[^:]*:)/,'<b>$1</b>')).join('<br>');
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
@@ -5177,8 +5182,8 @@ function zvSim(box,modus,start,bandStart,opt){opt=opt||{};
     const hmax=n?Math.max(...cnt.map(c=>c/n)):0,yb=Math.max(F.ym,hmax>F.ym?Math.ceil(hmax*10)/10:F.ym);
     const o1=abFeld({W,L,R,T:T1,B:B1,xa,xb,ya:0,yb,xs:1e6,ys:yb>0.5?0.2:0.1,id,ey:'relative Häufigkeit / Wahrscheinlichkeit',xlab:false});s+=o1.s;const Xw=w=>o1.X(w+off);
     const slot=(Xw(wmin+dw)-Xw(wmin)),bw=Math.max(10,Math.min(40,slot*0.55));
-    if(mw&&band){const xl=Math.max(L,Xw(mu-sg)),xr=Math.min(W-R,Xw(mu+sg));s+=`<rect x="${f1(xl)}" y="${T1}" width="${f1(xr-xl)}" height="${B1-T1}" fill="#f5b041" opacity="0.22"/>`;
-      s+=abT(xl+4,T1+16,'μ − σ',{a:'start',s:13,c:'#9c640c'})+abT(xr-4,T1+16,'μ + σ',{a:'end',s:13,c:'#9c640c'})}
+    if(mw&&band){const xl=Math.max(L,Xw(mu-sg)),xr=Math.min(W-R,Xw(mu+sg));s+=`<rect x="${f1(xl)}" y="${T1}" width="${f1(xr-xl)}" height="${B1-T1}" fill="#8e24aa" opacity="0.14"/>`;
+      s+=abT(xl+4,T1+16,'μ − σ',{a:'start',s:13,c:'#8e24aa'})+abT(xr-4,T1+16,'μ + σ',{a:'end',s:13,c:'#8e24aa'})}
     F.w.forEach((w,i)=>{const X=Xw(w),h=n?cnt[i]/n:0,p=F.z[i]/F.nen;
       if(h>0)s+=`<rect x="${f1(X-bw/2)}" y="${f1(o1.Y(Math.min(h,yb)))}" width="${f1(bw)}" height="${f1(B1-o1.Y(Math.min(h,yb)))}" fill="#7fb3d5" stroke="#1f6fb2" stroke-width="1.5"/>`;
       s+=`<line x1="${f1(X-bw/2-6)}" y1="${f1(o1.Y(p))}" x2="${f1(X+bw/2+6)}" y2="${f1(o1.Y(p))}" stroke="#1b2631" stroke-width="3.5"/>`;
@@ -5211,7 +5216,7 @@ ANIM.augensumme={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','summe
 ANIM.gluecksrad={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','rad')}};
 ANIM['streuung-a']={unter:'Glücksrad A. Unten der Mittelwert aller bisherigen Auszahlungen, gestrichelt der Erwartungswert 2 €.',init(box){zvSim(box,'mittelwert','rad',false,{fest:true,sigma:false,y2:[0,12]})}};
 ANIM['streuung-b']={unter:'Glücksrad B, dieselben Diagramme und dieselbe Skala wie bei A.',init(box){zvSim(box,'mittelwert','radB',false,{fest:true,sigma:false,y2:[0,12]})}};
-ANIM.streuung={unter:'Das orange Band reicht vom Erwartungswert μ eine Standardabweichung σ nach links und nach rechts. Vergleiche Glücksrad A und Glücksrad B: gleicher Erwartungswert, aber verschieden starke Streuung.',init(box){zvSim(box,'mittelwert','rad',true)}};
+ANIM.streuung={unter:'Das violette Band reicht vom Erwartungswert μ eine Standardabweichung σ nach links und nach rechts. Vergleiche Glücksrad A und Glücksrad B: gleicher Erwartungswert, aber verschieden starke Streuung.',init(box){zvSim(box,'mittelwert','rad',true)}};
 
 /* patch94: M6 Kombinatorik (Johannes 24.12., 12:48: Lernpfad Fakultät und Binomialkoeffizient, „Ziel ist eigentlich nur der Binomialkoeffizient“,
    „Vielleicht kann man einen kleinen Binomialkoeffizienten simulieren?“).
@@ -5433,8 +5438,8 @@ function bbSim(box,modus,wo){
     const hmax=S?Math.max(...cnt.map(c=>c/S)):0,pm=Math.max(...P),yb=Math.min(1,Math.ceil(Math.max(pm,hmax)*10+0.3)/10);
     const o=abFeld({W,L,R,T:T1,B:B1,xa:0,xb:n+1.8,ya:0,yb,xs:1e6,ys:yb>0.5?0.2:0.1,id,ey:'relative Häufigkeit / Wahrscheinlichkeit',xlab:false});s+=o.s;
     const Xk=k=>o.X(k+0.9),slot=o.X(1)-o.X(0),bw=Math.max(6,Math.min(36,slot*0.6));
-    if(sig){const xl=Math.max(L,Xk(mu-sg)),xr=Math.min(W-R,Xk(mu+sg));s+=`<rect x="${f1(xl)}" y="${T1}" width="${f1(xr-xl)}" height="${B1-T1}" fill="#f5b041" opacity="0.22"/>`;
-      s+=abT(xl+3,T1+15,'μ − σ',{a:'start',s:13,c:'#9c640c'})+abT(xr-3,T1+15,'μ + σ',{a:'end',s:13,c:'#9c640c'})}
+    if(sig){const xl=Math.max(L,Xk(mu-sg)),xr=Math.min(W-R,Xk(mu+sg));s+=`<rect x="${f1(xl)}" y="${T1}" width="${f1(xr-xl)}" height="${B1-T1}" fill="#8e24aa" opacity="0.14"/>`;
+      s+=abT(xl+3,T1+15,'μ − σ',{a:'start',s:13,c:'#8e24aa'})+abT(xr-3,T1+15,'μ + σ',{a:'end',s:13,c:'#8e24aa'})}
     const jede=n>12?2:1;
     for(let k=0;k<=n;k++){const X=Xk(k),h=S?cnt[k]/S:0;
       if(h>0)s+=`<rect x="${f1(X-bw/2)}" y="${f1(o.Y(h))}" width="${f1(bw)}" height="${f1(B1-o.Y(h))}" fill="#7fb3d5" stroke="#1f6fb2" stroke-width="1.3"/>`;
@@ -5464,7 +5469,7 @@ function bbSim(box,modus,wo){
 ANIM.basketball={unter:'Ben wirft eine Serie von 10 Freiwürfen. Er trifft jeden Wurf mit der Wahrscheinlichkeit 0,6. Unten steht für jeden Wurf T (Treffer) oder F (Fehlwurf).',init(box){bbSim(box,'serie')}};
 ANIM['basketball-pfad']={unter:'Unter jedem Wurf steht seine Wahrscheinlichkeit: 0,6 für einen Treffer, 0,4 für einen Fehlwurf. Nach der Multiplikationsregel ist das Produkt die Wahrscheinlichkeit genau dieser Folge.',init(box){bbSim(box,'pfad')}};
 ANIM['basketball-verteilung']={unter:'Jede Serie liefert einen Wert von X. Blaue Säulen: relative Häufigkeiten deiner Serien. Schwarze Striche: Wahrscheinlichkeiten nach der Bernoulli-Formel. Mit den Reglern änderst du n und p.',init(box){bbSim(box,'verteilung')}};
-ANIM['basketball-sigma']={unter:'Das Dreieck markiert den Erwartungswert E(X) = n · p. Das orange Band reicht von μ − σ bis μ + σ. Oben der Mittelwert der Trefferzahlen aller bisherigen Serien.',init(box){bbSim(box,'sigma')}};
+ANIM['basketball-sigma']={unter:'Das Dreieck markiert den Erwartungswert E(X) = n · p. Das violette Band reicht von μ − σ bis μ + σ. Oben der Mittelwert der Trefferzahlen aller bisherigen Serien.',init(box){bbSim(box,'sigma')}};
 /* Unvollständiger Baum für 10 Würfe, wächst von links nach rechts (Johannes 25.12., 20:29).
    a: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen; b: dazu die 10 Pfade mit genau einem Fehlwurf. */
 function bbBaum(v){let s='';const X=j=>30+j*40,Y0=44,Yr=r=>44+r*26;
@@ -6707,6 +6712,31 @@ ANIM.teilung={unter:'Die Fähre fährt 40 Sekunden lang von A nach B. X = A + t 
    Tabellen mit den Zeilen oder Spalten 1./2.(3.) Koordinate als Spaltenvektor (Wunsch 15:21 und 15:27).
    Eingabefelder, Nummern n und Prüfung bleiben wie in tbTab; t.form:false schaltet die Form ab. */
 /* Punkte (x | y) im Text: nur außerhalb von Tags, damit Attribute unverändert bleiben */
+/* patch337 (Johannes 29.12., 19:00 „achte überall auf passende Zeilenumbrüche“): NBSP und Wortverbinder in Text einsetzen */
+const UB_OP='=≈<>≤≥≠·+−:∥~∈→⇒',UB_REL=/^(?:[=≈<>≤≥≠~∥→⇒]|&lt;|&gt;)$/;
+function umbr(t){
+  const N='\u00a0',J='\u2060',fest=x=>x.replace(/ /g,N).replace(/\|(?!\u2060)/g,'|'+J);
+  t=t.replace(/(^|[^A-Za-zÄÖÜäöüß0-9])([A-Za-zÄÖÜαβγ0-9]{1,2}|[A-Z][₀-₉]?)-(?=[A-Za-zÄÖÜäöüß])/g,'$1$2-'+J);
+  t=t.replace(/([′″])\(/g,'$1'+J+'(');
+  if(/Löse\(|solve\(|:=|Binomial\(/.test(t))return t;
+  t=t.replace(/\((?:[^()|\s]|\([^()\s]*\))+(?:[ \u00a0]\|[ \u00a0](?:[^()|\s]|\([^()\s]*\))+){1,2}\)/g,fest)
+    .replace(/[\[\]][^\[\]();]{1,12}; [^\[\]();]{1,12}[\[\]]/g,fest).replace(/\{[^{}]{1,24}\}/g,fest)
+    .replace(/(\d) (?=\d{3}(?!\d))/g,'$1'+N)
+    .replace(/(\d) (?=(?:°C?|€|%|[mck]?m[²³]?|km\/h|m\/s²?|k?g|t|s|h|min|[mc]?l|L|Sv|mSv|Sekunden?|Minuten?|Stunden?|Tage?n?|Wochen?|Monate?n?|Jahre?n?|Meter|Liter|Euro|Uhr|Punkte?n?|Millionen|Personen|Möglichkeiten|Treffern?|Würfen?)(?![A-Za-zÄÖÜäöüß]))/g,'$1'+N)
+    .replace(/\b(z\. B|d\. h|u\. a)\./g,fest)
+    .replace(/(Punkt|Stelle|Funktion|Graph|Geraden?|Winkel|Vektor|Intervall|Grad|Frage|Parameter|Nr\.|von|nach|bei|auf|für|und|mit) (?=(?:[A-Za-zαβγμσ][′″₀-₉]*|\[[^\]]*\]|[A-Za-z]′?\([^()\s]{1,6}\))(?:[\s.,;:!?)]|$))/g,'$1'+N)
+    .replace(/(\d\.) (?=Grade?s?\b)/g,'$1'+N).replace(/\b(km|Tag|Platz|Aufgabe|Lernpfad) (?=\d)/g,'$1'+N);
+  const w=t.split(' '),op=x=>x.length===1&&UB_OP.includes(x)||x==='&lt;'||x==='&gt;';let o='';
+  for(let i=0;i<w.length;){
+    let j=i;while(j+2<w.length&&op(w[j+1])&&w[j]&&w[j+2]&&!op(w[j+2])&&!/[.,;:!?)][“"]?$/.test(w[j].replace(/\([^()]*\)/g,'')))j+=2;
+    if(j===i&&op(w[i])&&i===0&&w.length>1&&w[1]){o+=w[0]+N;i=1;continue}
+    const r=w.slice(i,j+1);let q=r[0];const kurz=r.join(' ').length<=26;
+    for(let k=1;k<r.length;k+=2)q+=(kurz||k===1&&r[0].length<=9||!UB_REL.test(r[k])&&r.join(' ').length<=60?N:' ')+r[k]+N+r[k+1];
+    o+=q;i=j+1;if(i<w.length)o+=(i===w.length-2&&op(w[i])&&w[i+1]===''||i===w.length-1&&op(w[i]))?N:' ';
+  }
+  /* Anfang und Ende neben Brüchen, Wurzeln, Hochzahlen: Zeichen bleibt beim folgenden Teil, kurzer Schluss „= 6“ auch beim vorigen */
+  return o.replace(/^[ \u00a0]([=≈<>≤≥≠·+−:∥~∈]|&lt;|&gt;)[ \u00a0](\S?)/,(m,z,n)=>(n||!UB_REL.test(z)?N:' ')+z+N+n).replace(/([ \u00a0](?:[=≈<>≤≥≠·+−:∥~∈]|&lt;|&gt;)) $/,'$1'+N).replace(/ ((?:[\d−,]{1,4}|[A-Za-z])[.?:]?)$/,N+'$1')}
+const umbrH=h=>String(h).replace(/(^|>)([^<]+)/g,(m,a,t)=>a+umbr(t));
 function pktNW(h){return String(h).replace(/(^|>)([^<]+)/g,(m,a,t)=>a+t.replace(/\((?:\s*[−-]?[0-9A-Za-z,.′₀-₉]+\s*\|){1,2}\s*[−-]?[0-9A-Za-z,.′₀-₉]+\s*\)/g,x=>`<span class="pkt-nw">${x}</span>`))}
 function tbFormArt(t){const R=t.tab||[];if(t.form===false||t.formel||t.baum||R.length<2)return null;const lab=x=>String(x==null?'':x).trim();
   const zeilen=R.slice(1).map(r=>lab(r[0])),P=['x-Koordinate','y-Koordinate','z-Koordinate'],V=['1. Koordinate','2. Koordinate','3. Koordinate'];
@@ -11413,7 +11443,7 @@ const BILDER={
   svg(){return r3BildPyramide()}},
  'portraet-laplace':{w:440,neben:true,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
- 'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
+ 'portraet-bernoulli':{neben:true,w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
   svg(){return pmKarte('bernoulli',281,'Jakob Bernoulli','1655–1705, Basel (Schweiz)',['Professor für Mathematik in Basel.','Sein Buch „Ars Conjectandi“ (Kunst','des Vermutens) erschien 1713,','acht Jahre nach seinem Tod.'],'Gemälde von Niklaus Bernoulli, 1687 · gemeinfrei · Wikimedia Commons')}},
  'portraet-euler':{w:490,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
   svg(){return pmKarte('euler',311,'Leonhard Euler','1707–1783, Basel, St. Petersburg, Berlin',['Einer der bedeutendsten Mathematiker.','Er führte die Schreibweisen e und f(x)','ein und machte π bekannt.'],'Pastellbild von J. E. Handmann, 1753 · gemeinfrei · Wikimedia Commons')}},
@@ -12421,7 +12451,7 @@ const BILDER={
    [['0 €','180° von 360°'],['3 €','120° von 360°'],['6 €','60° von 360°']].forEach(([w,g],i)=>{s+=`<rect x="340" y="${96+i*44}" width="22" height="22" rx="4" fill="${F[i][2]}" stroke="#34495e"/>`+svgT(372,113+i*44,w,{s:17,b:1})+svgT(420,113+i*44,g,{s:16})});
    s+=svgT(340,250,'Wahrscheinlichkeit',{s:15,c:'#34495e'})+svgT(340,272,'= Winkel des Feldes : 360°',{s:15,c:'#34495e'});
    return s}},
- lottoschein:{alt:'Zwei Lotto-Tipps nebeneinander, jeweils ein Feld mit den Zahlen 1 bis 45. Tipp A: angekreuzt sind 1, 2, 3, 4, 5 und 6. Tipp B: angekreuzt sind 3, 12, 17, 28, 33 und 41.',
+ lottoschein:{neben:true,alt:'Zwei Lotto-Tipps nebeneinander, jeweils ein Feld mit den Zahlen 1 bis 45. Tipp A: angekreuzt sind 1, 2, 3, 4, 5 und 6. Tipp B: angekreuzt sind 3, 12, 17, 28, 33 und 41.',
   unter:'Lotto „6 aus 45“: Auf einem Tipp kreuzt man 6 der 45 Zahlen an.',
   svg(){let s='';const c=30,cols=7;
    const feld=(x0,y0,name,tipp)=>{s+=svgT(x0+cols*c/2,y0-12,name,{s:18,b:1,a:'middle'});
@@ -12431,7 +12461,7 @@ const BILDER={
        if(tipp.includes(z))s+=`<path d="M${x+5} ${y+5} L${x+c-5} ${y+c-5} M${x+c-5} ${y+5} L${x+5} ${y+c-5}" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>`}};
    feld(28,58,'Tipp A',[1,2,3,4,5,6]);feld(322,58,'Tipp B',[3,12,17,28,33,41]);
    s+=svgT(280,318,'Welcher Tipp hat die besseren Chancen auf einen Sechser?',{s:16,a:'middle',c:'#34495e'});return s}},
- wurffolgen:{alt:'Eine Münze wird 4-mal geworfen. Alle 6 Wurffolgen mit genau 2-mal Kopf: KKZZ, KZKZ, KZZK, ZKKZ, ZKZK und ZZKK. Rechts steht jeweils, auf welchen Plätzen Kopf liegt: 1 und 2, 1 und 3, 1 und 4, 2 und 3, 2 und 4, 3 und 4.',
+ wurffolgen:{neben:true,alt:'Eine Münze wird 4-mal geworfen. Alle 6 Wurffolgen mit genau 2-mal Kopf: KKZZ, KZKZ, KZZK, ZKKZ, ZKZK und ZZKK. Rechts steht jeweils, auf welchen Plätzen Kopf liegt: 1 und 2, 1 und 3, 1 und 4, 2 und 3, 2 und 4, 3 und 4.',
   unter:'Jede Wurffolge mit genau 2-mal Kopf ist festgelegt, sobald man weiß, auf welchen 2 der 4 Plätze Kopf liegt.',
   svg(){let s='';const x0=70,dx=56,y0=58,dy=44;
    s+=svgT(20,30,'Wurf',{s:14,c:'#34495e'});[1,2,3,4].forEach(i=>{s+=svgT(x0+(i-1)*dx,30,i+'.',{s:15,b:1,a:'middle',c:'#34495e'})});
@@ -12465,7 +12495,7 @@ const BILDER={
    s+=svgT(lx,190,'Jedes Feld ist ein Paar,',{s:15,c:'#34495e'})+svgT(lx,212,'zum Beispiel rot 2, blau 5.',{s:15,c:'#34495e'});
    s+=svgT(lx,248,'Gleiche Augensummen liegen',{s:15,c:'#34495e'})+svgT(lx,270,'auf einer Diagonale.',{s:15,c:'#34495e'});
    return s}},
- baum10a:{alt:'Unvollständiges Baumdiagramm für 10 Würfe, es wächst von links nach rechts. Oben der Pfad mit 10 Treffern T, T, …, T, rechts daneben 0,6 hoch 10. Unten der Pfad mit 10 Fehlwürfen F, F, …, F, rechts daneben 0,4 hoch 10. Alle anderen Pfade sind nur angedeutet.',
+ baum10a:{neben:true,alt:'Unvollständiges Baumdiagramm für 10 Würfe, es wächst von links nach rechts. Oben der Pfad mit 10 Treffern T, T, …, T, rechts daneben 0,6 hoch 10. Unten der Pfad mit 10 Fehlwürfen F, F, …, F, rechts daneben 0,4 hoch 10. Alle anderen Pfade sind nur angedeutet.',
   unter:'Unvollständiger Baum für Bens 10 Würfe: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen sind gezeichnet. T: Treffer (0,6), F: Fehlwurf (0,4).',
   svg(){return bbBaum('a')}},
  baum10b:{alt:'Unvollständiges Baumdiagramm für 10 Würfe, von links nach rechts. Oben der Pfad mit 10 Treffern. Von jeder Stufe dieses Pfades zweigt ein Fehlwurf F ab, danach folgen nur noch Treffer. So entstehen 10 Pfade mit genau einem Fehlwurf, der Fehlwurf liegt beim 10., 9., …, 1. Wurf. Jeder dieser Pfade hat die Wahrscheinlichkeit 0,6 hoch 9 mal 0,4.',
@@ -12767,7 +12797,10 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
     return`<div class="rech${br?' rechb':''}${MK?' mformel':''}${sys?' rsys':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';const um=j=>j>0&&j<rows.length&&/^[:·]\s*\(?[−-]/.test(rows[j-1][3])&&/[<≤]/.test(rows[j-1][1])!==/[<≤]/.test(rows[j][1])&&/[<≤>≥]/.test(rows[j-1][1])&&/[<≤>≥]/.test(rows[j][1]);return`<span class="rl${BZ.test(r[0])?' rlb':''}"${a}>${li(r[0])}</span><span class="rr"${a}>${um(i)?`<b class="zdreh">${richInline(r[1])}</b>`:richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}${um(i+1)?'<b class="zruf" aria-hidden="true">!</b><span class="wzt"> Achtung, das Zeichen dreht sich um.</span>':''}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
   /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
   const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\[\[Bild\s+[\wäöüß-]+\]\]\s*$/i.test(l)?3:/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===3?g.ls.map(l=>bildHTML(l.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i)[1].toLowerCase())).join(''):g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+  /* patch336: mindestens zwei Zeilen hintereinander mit "1. " oder "• " am Anfang = eingerueckte Liste */
+  const LZ=/^\s*(?:(\d+)\.|•)\s+(\S.*)$/;
+  const liste=ls=>{const m=ls.map(l=>l.match(LZ)),nr=m[0][1];return`<${nr?'ol':'ul'} class="plist"${nr&&nr!=='1'?` start="${nr}"`:''}>${m.map(x=>`<li>${umbrH(richInline(x[2]))}</li>`).join('')}</${nr?'ol':'ul'}>`};
+  const blk=ls=>{const gs=[];for(let li=0;li<ls.length;li++){const l=ls[li],lm=l.match(LZ),nb=x=>{const y=x&&x.match(LZ);return!!y&&!y[1]===!lm[1]};const t=lm&&(nb(ls[li-1])||nb(ls[li+1]))?4:/^\s*\[\[Bild\s+[\wäöüß-]+\]\]\s*$/i.test(l)?3:/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===4?liste(g.ls):g.t===3?g.ls.map(l=>bildHTML(l.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i)[1].toLowerCase())).join(''):g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(l=>umbrH(richInline(l))).join('<br>')+'</p>').join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
@@ -13753,7 +13786,6 @@ const SK_KURZ = {
   ],
   'v-m6-binomialverteilung': [
     ' Probier ein paar Serien aus.',
-    ' Stell es in der Simulation ein.',
     '¶[[Animation basketball-pfad]]',
     ['Genauso geht es für jede Trefferzahl k:', 'Genauso geht es für jede Trefferzahl k.'],
     '¶| k | P(X = k) |\n| 10 |'
@@ -13933,12 +13965,13 @@ const SK_FOTO = {
   mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
   'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
-  auswahl: { k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams. Jedes Team kommt gleich oft vor.' },
-  minilotto: { k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Der blaue Balken zeigt die relative Häufigkeit, der schwarze Strich die Wahrscheinlichkeit.' },
-  basketball: { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
+  auswahl: { neben: true, k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams.' },
+  weglassen: { neben: true, k: [], ms: 600, t: 'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist.' },
+  minilotto: { neben: true, k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Balken: relative Häufigkeit.' },
+  basketball: { neben: true, k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
   'basketball-pfad': { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern und 2 Fehlwürfen. Unter jedem Wurf steht seine Wahrscheinlichkeit.' },
-  'basketball-verteilung': { k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
-  'basketball-sigma': { k: '1 000 Serien', t: '1000 Serien: Das orange Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
+  'basketball-verteilung': { neben: true, k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
+  'basketball-sigma': { neben: true, k: '1 000 Serien', t: '1000 Serien: Das violette Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
   /* M7 */
   stammprobe: { weg: true },
   stammgraph2: { k: 'Ganzen Graphen', sl: [3] },
@@ -14157,6 +14190,8 @@ function skErg(t, I) {
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
+  /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */
+  if (t.typ === 'tabelle' && t.formel && t.tab.every(r => r.length < 4 && /^\?/.test(r[1]))) return t.tab.map(r => rT(String(tbShow(r[1], I)).replace(/^-(?=\d)/, '−') + (/^(°|%|€|[A-Za-z²³/]+)/.test(r[2] || '') && !/^mal/.test(r[2]) ? (r[2] === '°' ? '' : '\u00a0') + r[2] : ''))).join('; ');
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
   if (t.typ === 'zuord') return [...e.matchAll(/→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
   return e;
@@ -14272,6 +14307,12 @@ function skHalt(b) {
 }
 /* Kein Zeilenumbruch zwischen Zahl, Malpunkt und Vektor: „t · r“ bleibt im Fließtext beisammen */
 function skFest(b) {
+  /* patch337: Umbrüche nicht mitten in Formeln, Punkten und Einheiten (Tabellen und Rechnungen regeln das selbst) */
+  if (typeof umbr === 'function') {
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('table,svg,.rech,script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), T = [];
+    while (w.nextNode()) T.push(w.currentNode);
+    T.forEach(n => { const x = umbr(n.data); if (x !== n.data) n.data = x; });
+  }
   b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
     const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);

@@ -31,14 +31,18 @@ T('Absolute und relative Änderung',"""Ein Monatsticket kostete bisher 40 €. J
 
 [[Klick]]
 
-50 € − 40 € = 10 €
+~ 50 € − 40 € = 10 €
+
 Das ist die **absolute Änderung**. Sie hat dieselbe Einheit wie die Größe selbst, hier Euro.
 
 **Frage 2: Um wie viel Prozent ist das Ticket teurer geworden?**
 
 [[Klick]]
 
-Dazu vergleichst du die 10 € mit dem alten Preis: [[10 € | 40 €]] = 0,25 = 25 %
+Dazu vergleichst du die 10 € mit dem alten Preis:
+
+~ [[10 € | 40 €]] = 0,25 = 25 %
+
 Das ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in Prozent an.
 
 > **Absolute und relative Änderung**
@@ -51,7 +55,11 @@ Das ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in
 
 [[Klick]]
 
-10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € wären es nur [[10 € | 400 €]] = 2,5 %. Die relative Änderung macht Änderungen vergleichbar.
+10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € sind sie wenig:
+
+~ [[10 € | 400 €]] = 2,5 %
+
+Die relative Änderung macht Änderungen vergleichbar.
 
 **Und umgekehrt?** Das Ticket wird wieder billiger, von 50 € auf 40 €.
 
@@ -88,10 +96,9 @@ T('Mittlere Änderungsrate',"""An einem Frühlingstag wird jede Stunde die Tempe
 
 „8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging. Darum teilst du durch die vergangene Zeit:
 
-~ [[T(12) − T(8) | 12 − 8]] = [[18 − 10 | 4]]
-~ = [[8 | 4]] = 2 °C pro Stunde
+~ [[T(12) − T(8) | 12 − 8]] = [[18 − 10 | 4]] = [[8 °C | 4 h]] = 2 °C/h
 
-Das ist die **mittlere Änderungsrate** der Temperatur zwischen 8 und 12 Uhr.
+Es wird im Mittel um 2 °C pro Stunde wärmer. Das ist die **mittlere Änderungsrate** der Temperatur zwischen 8 und 12 Uhr.
 
 **Was heißt „mittlere“?**
 
@@ -131,8 +138,7 @@ Der Weg ist also s(t) = t².
 
 Der Tacho zeigt die Geschwindigkeit in einem Augenblick, die **momentane Geschwindigkeit**. Ein erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:
 
-~ [[s(5) − s(3) | 5 − 3]] = [[25 − 9 | 2]]
-~ = [[16 | 2]] = 8 m/s
+~ [[s(5) − s(3) | 5 − 3]] = [[25 − 9 | 2]] = [[16 | 2]] = 8 m/s
 
 Das ist ein Mittelwert über 2 Sekunden. Das Auto wird in dieser Zeit immer schneller, also fährt es bei t = 3 noch langsamer als 8 m/s.
 
@@ -173,8 +179,7 @@ Gelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.
 
 Ja, mit der binomischen Formel b² − 9 = (b − 3) · (b + 3) kann man kürzen:
 
-~ [[b² − 9 | b − 3]] = [[(b − 3) · (b + 3) | b − 3]]
-~ = b + 3
+~ [[b² − 9 | b − 3]] = [[(b − 3) · (b + 3) | b − 3]] = b + 3
 
 Rückt b an 3 heran, nähert sich b + 3 der Zahl 6.
 
@@ -186,7 +191,7 @@ Rückt b an 3 heran, nähert sich b + 3 der Zahl 6.
 
 Rückt B immer näher an A heran, dreht sich die Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.""",[g_grenz])
 
-T('Allgemein: Der Differenzialquotient',"""Das geht genauso bei anderen Funktionen f und an jeder Stelle a, an der der Graph eine Tangente hat. Der Grenzwert heißt dann **momentane Änderungsrate** oder **Differenzialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“.
+T('Allgemein: Der Differenzialquotient',"""Das geht genauso bei anderen Funktionen f und an jeder Stelle a, an der der Graph eine Tangente hat. Der Grenzwert heißt dann **momentane Änderungsrate** oder **Differenzialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“, oder [[df | dx]] (a), gesprochen „df nach dx an der Stelle a“.
 
 [[Bild ae-tangente]]
 
@@ -268,8 +273,7 @@ T('Allgemein: Die Ableitungsfunktion',"""**Warum ist die Ableitung von f(x) = x�
 
 Der Differenzenquotient im Intervall [x; b] lässt sich kürzen, wie im vorigen Lernpfad:
 
-~ [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]]
-~ = b + x
+~ [[b² − x² | b − x]] = [[(b − x) · (b + x) | b − x]] = b + x
 
 Rückt b an x heran, wird daraus x + x = 2x. Das gilt für jede Stelle x.
 
@@ -335,8 +339,7 @@ Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen (mit g ≈ 10 m/s²).
 
 Der Faktor 5 bleibt beim Ableiten stehen:
 
-~ v(t) = s′(t) = 5 · 2t
-~ = 10t
+~ v(t) = s′(t) = 5 · 2t = 10t
 
 Nach 2 Sekunden sind es also v(2) = 20 m/s.
 
@@ -462,8 +465,7 @@ In Wirklichkeit gilt s(t) = t². Im Video ist nach t Sekunden schon so viel pass
 
 Nach t Sekunden Video fährt das Auto in Wirklichkeit s′(2t) = 2 · 2t. Im Video sieht alles doppelt so schnell aus:
 
-~ g′(t) = 2 · s′(2t) = 2 · 2 · 2t
-~ = 8t
+~ g′(t) = 2 · s′(2t) = 2 · 2 · 2t = 8t
 
 Beide Wege ergeben nach 3 Sekunden g′(3) = 24 m/s.
 
@@ -578,9 +580,9 @@ Zwei Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche
 **Achtung:** Das heißt nicht, dass sie 24 cm hoch ist, denn h(2) = 28 cm. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst, denn sie wird ja schneller.
 
 > **f′(a) im Zusammenhang deuten**
-> f′(a) ist die momentane Änderungsrate von f an der Stelle a.
-> Die Einheit von f′ ist „Einheit von f pro Einheit von x“.
-> f′(a) > 0: f nimmt an der Stelle a zu. f′(a) < 0: f nimmt ab.""",[g_sonne])
+> • f′(a) ist die momentane Änderungsrate von f an der Stelle a.
+> • Die Einheit von f′ ist „Einheit von f pro Einheit von x“.
+> • f′(a) > 0: f nimmt an der Stelle a zu. f′(a) < 0: f nimmt ab.""",[g_sonne])
 
 T('Wann wächst sie am schnellsten?',"""Zu jedem Zeitpunkt t gehört genau eine Wachstumsgeschwindigkeit h′(t). Auch h′ hat also einen Graphen.
 
@@ -738,7 +740,11 @@ T('Das Wichtigste auf einen Blick',"""> | Frage | So geht es | Beispiel Sonnenbl
 > | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 24t − 20 |
 > | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 24 · 0,5 = 12 cm |
 
-**Typische Fehler bei der Matura:** den Funktionswert f(a) mit der Ableitung f′(a) verwechseln (Höhe statt Geschwindigkeit), die momentane mit der mittleren Änderungsrate verwechseln, beim Punkt in f′ statt in f einsetzen, die Einheit vergessen.
+**Typische Fehler bei der Matura:**
+• Den Funktionswert f(a) mit der Ableitung f′(a) verwechseln (Höhe statt Geschwindigkeit)
+• Die momentane mit der mittleren Änderungsrate verwechseln
+• Beim Punkt in f′ statt in f einsetzen
+• Die Einheit vergessen
 
 **Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat.""")
 
@@ -774,10 +780,10 @@ T('Bergauf, bergab: Was zeigt h′?',"""**Wo ist die Steigung h′ positiv, wo n
 Bis km 2 geht es bergauf: h′ > 0. Am Gipfel (km 2) und im Tal (km 6) ist die Tangente waagrecht: h′ = 0. Dazwischen geht es bergab: h′ < 0. Am steilsten bergab geht es bei km 4. Dort hat der Graph von h′ seinen Tiefpunkt: h′(4) = −60 m pro km, also 6 % Gefälle.
 
 > **Vom Graphen von f zum Graphen von f′**
-> f steigt: f′ > 0, der Graph von f′ liegt über der x-Achse.
-> f fällt: f′ < 0, der Graph von f′ liegt unter der x-Achse.
-> Waagrechte Tangente, zum Beispiel im Hoch- oder Tiefpunkt: f′ = 0, der Graph von f′ hat dort eine Nullstelle.
-> Wo f am steilsten steigt oder fällt, hat der Graph von f′ einen Hoch- oder Tiefpunkt.""")
+> • f steigt: f′ > 0, der Graph von f′ liegt über der x-Achse.
+> • f fällt: f′ < 0, der Graph von f′ liegt unter der x-Achse.
+> • Waagrechte Tangente, zum Beispiel im Hoch- oder Tiefpunkt: f′ = 0, der Graph von f′ hat dort eine Nullstelle.
+> • Wo f am steilsten steigt oder fällt, hat der Graph von f′ einen Hoch- oder Tiefpunkt.""")
 
 g_kub={'x':'x','y':'f(x)','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
   'kurven':[{'name':'f','f':'x^3-3*x'}],'marken':[{'x':-1,'y':2,'t':'H','pos':'o'},{'x':1,'y':-2,'t':'T','pos':'u'}],
@@ -841,14 +847,17 @@ Bis km 1 ist h′ < 0: Es geht bergab. Bei km 1 wechselt h′ von − nach +: Do
 Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte Höhe, zum Beispiel am Start, legt das Profil fest.
 
 > **Vom Graphen von f′ zum Graphen von f**
-> f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.
-> Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).
-> Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).
-> Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).
-> Hoch- oder Tiefpunkt von f′: Wendestelle von f.
-> Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.
+> • f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.
+> • Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).
+> • Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).
+> • Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).
+> • Hoch- oder Tiefpunkt von f′: Wendestelle von f.
+> • Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.
 
-**Typische Fehler bei der Matura:** den Hochpunkt von f′ für einen Hochpunkt von f halten, Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3), den Vorzeichenwechsel nicht prüfen.""",[g_hstrich])
+**Typische Fehler bei der Matura:**
+• Den Hochpunkt von f′ für einen Hochpunkt von f halten
+• Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)
+• Den Vorzeichenwechsel nicht prüfen""",[g_hstrich])
 
 A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-param-linear'])
 
@@ -921,8 +930,7 @@ Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es 
 
 Man braucht also das Vorzeichen der Ableitung:
 
-~ E′(t) = −6t² + 60t
-~ = 6t · (10 − t)
+~ E′(t) = −6t² + 60t = 6t · (10 − t)
 
 Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Zwischen 0 und 10 ist E′(t) > 0, danach ist E′(t) < 0.
 
@@ -1132,9 +1140,9 @@ Nullsetzen der zweiten Ableitung ergibt
 Bei 20 t sind die Kosten K(20) = 480 €. Eine weitere Tonne kostet dort nur etwa K′(20) = 6 €.""",[g_kosten_tan,g_kosten])
 
 T('Allgemein: Der Kostenverlauf',"""> **Kostenverlauf**
-> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, also ist K″(x) < 0.
-> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, also ist K″(x) > 0.
-> **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K.
+> • **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, also ist K″(x) < 0.
+> • **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, also ist K″(x) > 0.
+> • **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K.
 
 Steigen die Kosten gleichmäßig, so sind die Grenzkosten konstant und K″(x) = 0. Der Kostenverlauf ist dann **linear**.""")
 
@@ -1151,7 +1159,11 @@ T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
 
 **Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten. Fixkosten K(0), variable Kosten K(x) − K(0), Stückkosten [[K(x) | x]], Grenzkosten K′(x), Gewinn = Erlös − Kosten.
 
-**Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.
+**Typische Fehler bei der Matura:**
+• Die y-Koordinate mit f′ statt mit f berechnen
+• Extremstelle und Wendestelle verwechseln
+• Jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!)
+• Links- und Rechtskrümmung vertauschen
 
 **Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0.""")
 
@@ -1329,8 +1341,7 @@ Der rechte Fuß (3 | 0) liefert a:
 
 Der Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur noch so hoch:
 
-~ f(1,25) = −0,5 · 1,25² + 4,5
-~ ≈ 3,72 m
+~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72 m
 
 Der 4 m hohe Lkw passt also nicht durch.
 
@@ -1408,9 +1419,9 @@ T('Gleichungssysteme mit Technologie',"""Das Übersetzen in Gleichungen machst d
 Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.
 
 > **Tipps**
-> Das Mal-Zeichen nie weglassen: a*x, nicht ax.
-> So viele Bedingungen eingeben, wie es Parameter gibt.
-> Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
+> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.
+> • So viele Bedingungen eingeben, wie es Parameter gibt.
+> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
 
 **Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0).
 
@@ -1442,7 +1453,12 @@ T('Das Wichtigste auf einen Blick',"""| Funktionstyp | Parameter | so findest du
 | Steigung 3 an der Stelle 1 | f′(1) = 3 |
 | Wendestelle bei 2 | f″(2) = 0 |
 
-**Typische Fehler:** beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen, x und y vertauschen (f(5) = 2 statt f(2) = 5), weniger Gleichungen als Parameter, bei Exponentialfunktionen subtrahieren statt dividieren, am Rechner „ax“ ohne Mal-Zeichen.""")
+**Typische Fehler:**
+• Beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen
+• x und y vertauschen (f(5) = 2 statt f(2) = 5)
+• Weniger Gleichungen als Parameter
+• Bei Exponentialfunktionen subtrahieren statt dividieren
+• Am Rechner „ax“ ohne Mal-Zeichen""")
 
 A('Selbsttest',['m6-fa-st-param','m6-fa-st-wende','m6-fa-st-temperatur'])
 funktionen_aufsuchen=schritte
@@ -1628,7 +1644,11 @@ T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | mehrere Werte | Wahrscheinlichkeiten addieren |
 | Gegenereignis | P(Ereignis) = 1 − P(Gegenereignis) |
 
-**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, die Augensummen für gleich wahrscheinlich halten ([[1 | 11]]), bei „höchstens 4“ die 4 vergessen, beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3).""")
+**Typische Fehler:**
+• An ein „fälliges“ Ergebnis glauben
+• Die Augensummen für gleich wahrscheinlich halten ([[1 | 11]])
+• Bei „höchstens 4“ die 4 vergessen
+• Beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3)""")
 
 A('Selbsttest',['m6-zv-st-2aus5','m6-zv-st-zuord','m6-zv-st-tetraeder'])
 zufallsvariable=schritte
@@ -1706,7 +1726,11 @@ Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 A('Übung 1: Erwartungswert',['m6-ew-kirtag','m6-v-spiel','m6-ew-fair-param'])
 
-T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?** Drehe beide je 100-mal und vergleiche die Kurven ganz unten.
+T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Der Erwartungswert ist derselbe:
+
+~ E(X) = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2 €
+
+**Ist B also gleich gut wie A?** Drehe beide je 100-mal und vergleiche die Kurven ganz unten.
 
 [[Spalten]]
 
@@ -1803,7 +1827,11 @@ T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standardabweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
 
-**Typische Fehler:** die Werte ohne Wahrscheinlichkeiten mitteln ((0 + 3 + 6) : 3 = 3 ist falsch), E(X) für den häufigsten Wert halten, beim Gewinn den Einsatz vergessen, Varianz und Standardabweichung verwechseln.""")
+**Typische Fehler:**
+• Die Werte ohne Wahrscheinlichkeiten mitteln ((0 + 3 + 6) : 3 = 3 ist falsch)
+• E(X) für den häufigsten Wert halten
+• Beim Gewinn den Einsatz vergessen
+• Varianz und Standardabweichung verwechseln""")
 
 A('Selbsttest',['m6-ew-st-luecke','m6-ew-st-param','m6-ew-st-versicherung'])
 erwartungswert=schritte
@@ -1817,7 +1845,7 @@ T('Worum geht es?',"""Beim Lotto „6 aus 45“ kreuzt man 6 der 45 Zahlen an. *
 
 [[Klick]]
 
-Es sind über 8 Millionen. Alle aufzuschreiben ist aussichtslos. Hier lernst du, Möglichkeiten zu **zählen, ohne sie aufzulisten**: zuerst Reihenfolgen (Fakultät), dann Auswahlen (Binomialkoeffizient). Die Frage im Bild klärst du am Ende auch.""")
+Es sind über 8 Millionen. Alle aufzuschreiben ist aussichtslos. Hier lernst du, Möglichkeiten zu **zählen, ohne sie aufzulisten**: zuerst Reihenfolgen, dann Auswahlen.""")
 
 T('Reihenfolgen: die Fakultät',"""Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**
 
@@ -1834,7 +1862,9 @@ Für den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2,
 
 Die Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.
 
-**Nur die ersten Plätze:** Laufen 8 Personen um Gold, Silber und Bronze, gibt es 8 · 7 · 6 = 336 Möglichkeiten. Man hört nach 3 Faktoren auf, weil nur 3 Plätze vergeben werden.""")
+**Nur die ersten Plätze:** 8 Personen laufen um Gold, Silber und Bronze. Weil nur 3 Plätze vergeben werden, hört man nach 3 Faktoren auf:
+
+~ 8 · 7 · 6 = 336""")
 
 T('Auswählen: der Binomialkoeffizient',"""Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**
 
@@ -1872,8 +1902,7 @@ Gleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sin
 > **Rechenregeln**
 > ~ [[n über k]] = [[n über n − k]]
 > k auswählen ist dasselbe wie n − k weglassen. Außerdem gilt:
-> ~ [[n über 0]] = [[n über n]] = 1
-> ~ [[n über 1]] = n
+> ~ [[n über 0]] = [[n über n]] = 1 und [[n über 1]] = n
 
 Das spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190.""")
 
@@ -1893,15 +1922,13 @@ Nein. Jede der 8 145 060 Auswahlen wird gleich wahrscheinlich gezogen, also hat 
 
 ~ P(Sechser) = [[1 | 8 145 060]] ≈ 0,000 000 12
 
-Das ist etwa 1 zu 8 Millionen.
-
 **Probier es im Kleinen aus:** Beim Mini-Lotto „3 aus 6“ gibt es [[6 über 3]] = 20 Tipps. Ziehe 1000-mal.
 
 [[Animation minilotto]]
 
 [[Klick]]
 
-Der Tipp 1, 2, 3 kommt etwa gleich oft wie jeder andere, ungefähr 50-mal. Er wirkt nur besonders, weil er auffällt.""")
+Der Tipp 1, 2, 3 kommt etwa gleich oft wie jeder andere, ungefähr 50-mal.""")
 
 T('Plätze auswählen',"""Der Binomialkoeffizient zählt nicht nur Teams. **Eine Münze wird 4-mal geworfen. Wie viele Wurffolgen haben genau 2-mal Kopf?**
 
@@ -1914,9 +1941,9 @@ Eine Folge steht fest, sobald man weiß, auf welchen 2 der 4 Plätze Kopf liegt.
 > **Plätze auswählen**
 > Bei n Versuchen gibt es [[n über k]] Folgen mit genau k Treffern: Man wählt die k Plätze der Treffer aus den n Plätzen aus.
 
-Das brauchst du später bei der Binomialverteilung: Bei 10 Würfen mit einem Würfel gibt es [[10 über 2]] = 45 Folgen mit genau 2 Sechsern.""")
+Das brauchst du bei der Binomialverteilung: Bei 10 Würfen mit einem Würfel gibt es [[10 über 2]] = 45 Folgen mit genau 2 Sechsern.""")
 
-A('Übung 2',['m6-kb-quiz','m6-kb-49','m6-kb-muenze'])
+A('Übung 2',['m6-kb-quiz','m6-kb-muenze'])
 
 T('Das Wichtigste auf einen Blick',"""| Was wird gezählt? | Anzahl |
 | n Dinge in eine Reihe ordnen | n! = n · (n − 1) · … · 2 · 1 |
@@ -1926,7 +1953,10 @@ T('Das Wichtigste auf einen Blick',"""| Was wird gezählt? | Anzahl |
 
 Rechenregeln: [[n über k]] = [[n über n − k]], [[n über 0]] = [[n über n]] = 1. Technologie: n! und nCr(n, k).
 
-**Typische Fehler:** bei einer Auswahl die Reihenfolge mitzählen (nicht durch k! dividiert), bei einer Reihenfolge wie dem Siegerpodest durch k! dividieren, [[n über k]] mit dem Bruch [[n | k]] verwechseln.""")
+**Typische Fehler:**
+• Bei einer Auswahl die Reihenfolge mitzählen (nicht durch k! dividiert)
+• Bei einer Reihenfolge wie dem Siegerpodest durch k! dividieren
+• [[n über k]] mit dem Bruch [[n | k]] verwechseln""")
 
 A('Selbsttest',['m6-kb-st-folgen','m6-kb-st-zuord','m6-kb-st-pruefung'])
 kombinatorik=schritte
@@ -1974,16 +2004,13 @@ TB('Lauter Treffer: die Multiplikationsregel',"""Jeder Freiwurf hat nur zwei Aus
 
 **Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**
 
-[[Bild baum10a]]
-
-Der vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:
-
-> **Multiplikationsregel**
-> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.
-
 [[Klick]]
 
-~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006
+[[Bild baum10a]]
+
+Der vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Die Wahrscheinlichkeiten entlang eines Pfades werden multipliziert:
+
+~ P(X = 10) = 0,6[[^10]] ≈ 0,006
 
 Nur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:
 
@@ -2034,7 +2061,7 @@ TB('Die Bernoulli-Formel',"""Genauso geht es für jede Trefferzahl k:
 Die beiden Hochzahlen ergeben zusammen immer 10. Das gilt für jede solche Serie:
 
 > **Bernoulli-Formel**
-> Ein Versuch mit zwei Ausgängen (Erfolg mit der Wahrscheinlichkeit p, Misserfolg mit 1 − p) wird n-mal unabhängig wiederholt. X ist die Anzahl der Erfolge. Dann gilt:
+> Ein Versuch mit der Erfolgswahrscheinlichkeit p wird n-mal unabhängig wiederholt. X ist die Anzahl der Erfolge. Dann gilt:
 > ~ P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]]
 > | Faktor | Bedeutung |
 > | p[[^k]] | k Erfolge |
@@ -2046,7 +2073,7 @@ Bens Trefferzahl ist binomialverteilt: X ~ Bin(n = 10, p = 0,6). Die Formel ist 
 
 [[Bild portraet-bernoulli]]""")
 
-A('Übung 1',['m6-b-begriffe','m6-bv-einsetzen','m6-bv-param'])
+A('Übung 1',['m6-bv-einsetzen','m6-bv-param'])
 
 TB('Bens ganze Verteilung',"""Mit der Bernoulli-Formel bekommst du die ganze Verteilung von X ~ Bin(n = 10, p = 0,6). **Welche Trefferzahl ist am wahrscheinlichsten?**
 
@@ -2097,15 +2124,15 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 ~ P(X ≤ 8) = 1 − P(X = 9) − P(X = 10)
 ~  ≈ 1 − 0,0403 − 0,0060 ≈ 0,954
 
-| in Worten | kurz | Werte |
-| höchstens 8 | X ≤ 8 | 0, 1, …, 8 |
-| mindestens 8 | X ≥ 8 | 8, 9, 10 |
-| weniger als 8 | X < 8 | 0, 1, …, 7 |
-| mehr als 8 | X > 8 | 9, 10 |
+**Und wie wahrscheinlich trifft er mindestens einmal?**
+
+[[Klick]]
+
+~ P(X ≥ 1) = 1 − P(X = 0)
+~ = 1 − 0,4[[^10]] ≈ 0,9999
 
 > **Mindestens ein Erfolg**
 > ~ P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]
-> Bei Ben: P(X ≥ 1) = 1 − 0,4[[^10]] ≈ 0,9999
 
 **Mit Technologie** musst du nichts addieren:
 
@@ -2162,7 +2189,7 @@ Mit der Formel aus dem [[Lernpfad: Erwartungswert, Varianz und Standardabweichun
 
 Bei Ben ist σ = √(10 · 0,6 · 0,4) = √2,4 ≈ 1,55. Die Standardabweichung σ („sigma“) misst, wie stark die Trefferzahlen um den Erwartungswert μ („mü“) streuen.
 
-**Probier es aus:** Lass Ben 1000 Serien werfen. In wie vielen Serien liegt X im orangen Band zwischen μ − σ ≈ 4,45 und μ + σ ≈ 7,55?
+**Probier es aus:** Lass Ben 1000 Serien werfen. In wie vielen Serien liegt X im violetten Band zwischen μ − σ ≈ 4,45 und μ + σ ≈ 7,55?
 
 [[Animation basketball-sigma]]
 
@@ -2170,17 +2197,15 @@ Bei Ben ist σ = √(10 · 0,6 · 0,4) = √2,4 ≈ 1,55. Die Standardabweichung
 
 In rund zwei Dritteln der Serien trifft Ben 5-, 6- oder 7-mal: P(5 ≤ X ≤ 7) ≈ 0,67.
 
-**Und wenn Ben trainiert und 80 % trifft?** Dann ist E(X) = 8 und σ = √1,6 ≈ 1,26: Er trifft öfter, und die Trefferzahlen streuen weniger. Stell es in der Simulation ein.""")
+**Und wenn Ben trainiert und 80 % trifft?** Dann ist E(X) = 8 und σ = √1,6 ≈ 1,26: Er trifft öfter, und die Trefferzahlen streuen weniger.""")
 
 TB('Wann ist X binomialverteilt?',"""**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:
 
-> **X ist binomialverteilt, wenn …**
-> | Bedingung | bei Ben |
-> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |
-> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |
-> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |
-> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |
-> X ist dabei die Anzahl der Erfolge.
+> **Die Anzahl X der Erfolge ist binomialverteilt, wenn**
+> • ein Versuch n-mal wiederholt wird (n steht fest),
+> • jeder Versuch nur zwei Ausgänge hat,
+> • die Erfolgswahrscheinlichkeit p immer gleich bleibt,
+> • sich die Versuche nicht beeinflussen (unabhängig).
 
 Bei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.
 
@@ -2223,9 +2248,15 @@ TB('Das Wichtigste auf einen Blick',"""| Was? | Formel oder Regel |
 
 Technologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.
 
-**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen.""")
+**Typische Fehler:**
+• Den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad)
+• „Höchstens“ und „weniger als“ verwechseln
+• Bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen
+• Bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen
+• Varianz und Standardabweichung verwechseln
+• Ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen""")
 
-A('Selbsttest',['m6-bv-st-2aus5','m6-bv-st-luecke','m6-bv-st-kugeln','m6-bv-st-wuerfel'])
+A('Selbsttest',['m6-bv-st-2aus5','m6-bv-st-kugeln','m6-bv-st-wuerfel'])
 binomialverteilung=schritte
 
 # --- M6 Differenzengleichungen (AN 1.4), Johannes 26.12.2026, 07:38 (Karte: kurzer Lernpfad in M6 nach den Änderungsraten) ---
@@ -2355,7 +2386,11 @@ TB('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 
 Technologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.
 
-**Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen.""")
+**Typische Fehler:**
+• Mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8)
+• Die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b)
+• Den festen Summanden vergessen
+• Beim zweiten Schritt wieder mit x₀ rechnen""")
 
 A('Selbsttest',['m6-dg-st-2aus5','m6-dg-st-see'])
 differenzengleichungen=schritte
@@ -2380,9 +2415,9 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
   {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Technologie in einem eigenen Schritt mit Tabelle, Bilder neben dem Text, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
-  {'id':'v-m6-kombinatorik','m':6,'v':2,'neu':'Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
+  {'id':'v-m6-kombinatorik','m':6,'v':3,'neu':'Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik},
-  {'id':'v-m6-binomialverteilung','m':6,'v':4,'neu':'Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
+  {'id':'v-m6-binomialverteilung','m':6,'v':5,'neu':'Fassung 5: Merkboxen allgemein ohne Beispielzahlen, Bilder und Simulationen neben dem Text, kürzer. Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
    'titel':'Binomialverteilung','beschr':'Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.','schritte':binomialverteilung}]
 import pathlib
 import mathe_pfade_m5  # M5: Elementare Wahrscheinlichkeitsrechnung (26.12.2026)
