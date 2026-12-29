@@ -973,7 +973,9 @@ t = 2 in g einsetzen:
 Probe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Eingesetzt in h: [[vek 6; 13]] + 1 · [[vek 2; −4]] = [[vek 8; 9]] ✓
 
 > **Schnittpunkt zweier Geraden**
-> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.""")
+> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.
+
+**Mit Technologie:** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s}) im CAS von GeoGebra oder solve(2+3t=6+2s and 1+4t=13-4s,{t,s}) am TI-Nspire liefert t = 2 und s = 1. Gibt es keinen Schnittpunkt, zeigt GeoGebra { } und der TI-Nspire „false“.""")
 
 T('Kreuzen oder zusammenstoßen?', """Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**
 
@@ -1370,7 +1372,9 @@ Die Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).
 
 Man kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.
 
-> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).""")
+> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).
+
+**Mit Technologie:** Löse({x - y = 1, 2x + y = 11}, {x, y}) im CAS von GeoGebra oder solve(x-y=1 and 2x+y=11,{x,y}) am TI-Nspire liefert x = 4 und y = 3.""")
 
 A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-einsetzen'])
 
