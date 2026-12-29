@@ -2210,6 +2210,7 @@ T('Halbwertszeit berechnen', """Lenas Koffein nimmt pro Stunde um 13 % ab: K(t) 
 
 ~ K(τ) = 100 · 0,87[[^τ]] = 50 | : 100
 ~ 0,87[[^τ]] = 0,5 | ln
+~ τ · ln(0,87) = ln(0,5) | : ln(0,87)
 ~ τ = [[ln(0,5) | ln(0,87)]] ≈ 4,98
 
 Nach etwa 5 Stunden ist nur noch die Hälfte da.""")
@@ -2224,6 +2225,7 @@ Nein. Der Anfangswert c fällt beim Dividieren weg:
 
 ~ f(τ) = c · a[[^τ]] = 0,5 · c | : c
 ~ a[[^τ]] = 0,5 | ln
+~ τ · ln(a) = ln(0,5) | : ln(a)
 
 > **τ aus dem Faktor a**
 > ~ Halbwertszeit: τ = [[ln(0,5) | ln(a)]]
@@ -2239,6 +2241,7 @@ Wie viel C-14 es am Anfang war, weiß man nicht. Diese Menge heißt c. Nach n Ha
 
 ~ c · 0,5ⁿ = 0,53 · c | : c
 ~ 0,5ⁿ = 0,53 | ln
+~ n · ln(0,5) = ln(0,53) | : ln(0,5)
 ~ n = [[ln(0,53) | ln(0,5)]] ≈ 0,916
 
 [[Klick]]
