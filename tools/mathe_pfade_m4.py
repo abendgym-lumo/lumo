@@ -1564,6 +1564,18 @@ Ein Jahr weiter heißt mal 1,05. Ein Jahr zurück heißt durch 1,05:
 
 Ein Jahr früher hätten 9 523,81 € gereicht.
 
+**Und 3 Jahre früher?**
+
+[[Klick]]
+
+~ 10 000 : 1,05³ ≈ 8 638,38
+
+Statt zu dividieren, kann man auch mit einer negativen Hochzahl multiplizieren. Das ist dasselbe:
+
+| zurück | dividieren | multiplizieren |
+| 1 Jahr | : 1,05 | · 1,05⁻¹ |
+| 3 Jahre | : 1,05³ | · 1,05⁻³ |
+
 **Nach 3 Jahren sind 11 576,25 € auf dem Sparbuch. Wie viel ist es nach 10 Jahren?**
 
 [[Klick]]
@@ -1609,7 +1621,8 @@ T('Allgemein: f(x) = c · aˣ', """Lenas Sparbuch war ein Beispiel. **Jede Expo
 > ~ f(x + 1) = f(x) · a
 > Wird x um h größer, wird f(x) mit aʰ multipliziert:
 > ~ f(x + h) = f(x) · aʰ
-> Geht man in der Tabelle zurück, dividiert man durch a oder durch aʰ.
+> Geht man in der Tabelle um h zurück, dividiert man durch aʰ. Das ist dasselbe wie mal a⁻ʰ:
+> ~ f(x − h) = f(x) : aʰ = f(x) · a⁻ʰ
 
 **Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor.""")
 
@@ -1763,7 +1776,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex-allg]]
 [[Bild ex-graphen]]
 
 | Aufgabe | Vorgehen |
-| zurückrechnen | durch a oder durch aʰ dividieren |
+| um h zurückrechnen | durch aʰ dividieren oder mit a⁻ʰ multiplizieren |
 | exponentiell erkennen | gleiche x-Schritte, immer derselbe Quotient |
 | c und a ablesen | c = f(0), a = f(1) : f(0) |
 | Gleichung aus zwei Punkten | beide in f(x) = c · aˣ einsetzen und die Gleichungen dividieren |
