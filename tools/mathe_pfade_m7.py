@@ -1097,8 +1097,6 @@ T('Die Fahrt der Bim berechnen', """**Wie weit sind die beiden Haltestellen vone
 
 ~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = 360 m
 
-**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).
-
 [[Klick]]
 
 **Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**
@@ -1189,11 +1187,9 @@ T('Die Zeit ist gesucht', """Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(
 
 ~ [[∫ 0 bis b]] (20 − 2t) dt = 75
 
-**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b).
-
 [[Klick]]
 
-Die Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.
+Mit Technologie erhältst du b₁ = 5 und b₂ = 15.
 
 **Welche Lösung passt?**
 
@@ -1216,8 +1212,6 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |
 | Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |
 | Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |
-
-**Technologie:** GeoGebra-CAS Integral(v(t), t, a, b), TI-Nspire ∫(v(t),t,a,b).
 
 **Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet.""")
 
@@ -1320,9 +1314,7 @@ Mit der Formel: [[36 · 6 | 3]] = 72 ✓
 
 [[Grafik 1]]
 
-Im Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.
-
-**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).""", [g_pyr])
+Im Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.""", [g_pyr])
 
 A('Übung 1', ['m7-vi-trog', 'm7-vi-silo', 'm7-vi-ausdruck'])
 
@@ -1362,8 +1354,6 @@ T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der 
 [[Klick]]
 
 Im Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓
-
-**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6) und pi * Integral((r/h*x)^2, x, 0, h), TI-Nspire π·∫((0.5x)^2,x,0,6) und π·∫((r/h*x)^2,x,0,h).
 
 **Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2.""")
 
@@ -1413,8 +1403,6 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | | konstant | verän\u00adderlich |
 | Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
 | Volumen | G · h | [[∫ a bis b]] A(x) dx |
-
-**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).
 
 **Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
 
@@ -1483,8 +1471,6 @@ T('Energie aus der Leistung', """Eine Photovoltaikanlage liefert an einem Sommer
 Die Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:
 
 ~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh
-
-**Mit Technologie:** GeoGebra-CAS Integral(2.4t - 0.2t^2, t, 0, 12), TI-Nspire ∫(2.4t-0.2t^2,t,0,12).
 
 Die Einheit passt: kW · h = kWh.
 
@@ -1640,8 +1626,6 @@ T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten G
 | Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |
 | mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |
 
-**Technologie:** GeoGebra-CAS Integral(P(t), t, 0, 12), TI-Nspire ∫(P(t),t,0,12).
-
 **Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh).""")
 
 A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-pvparam', 'm7-ra-st-zuord', 'm7-ra-st-becken'])
@@ -1759,7 +1743,7 @@ Beide gehen gegen dieselbe Zahl, das Integral:
 > **Das Integral als Grenzwert**
 > Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.
 
-**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10), Obersumme(e^(-x^2), 0, 1, 10) und Integral(e^(-x^2), 0, 1), TI-Nspire ∫(e^(-x^2),x,0,1).""")
+**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10).""")
 
 A('Übung 1', ['m7-ni-summen', 'm7-ni-aussage'])
 
@@ -1859,7 +1843,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.
 
-**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4), Trapezsumme(f, 0, 1, 4) und Integral(f, 0, 1), TI-Nspire ∫(f(x),x,0,1).
+**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4).
 
 **Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen.""")
 
@@ -1996,8 +1980,6 @@ Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 
 ~ P(4 ≤ X ≤ 6) = [[∫ 4 bis 6]] 0,006x · (10 − x) dx = 0,296
 
-**Mit Technologie:** GeoGebra-CAS Integral(0.006x*(10-x), x, 4, 6), TI-Nspire ∫(0.006x*(10-x),x,4,6).
-
 **Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**
 
 [[Klick]]
@@ -2054,8 +2036,6 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | ganze Fläche | 1 |
 | gleichverteilt | Dichte = [[1 | b − a]] |
 | f(x) | Höhe, keine Wahrscheinlichkeit |
-
-**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.
 
 **Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.
 

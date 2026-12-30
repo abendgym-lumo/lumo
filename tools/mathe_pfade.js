@@ -7702,7 +7702,7 @@
    {
     "typ": "text",
     "titel": "Die Fahrt der Bim berechnen",
-    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = 360 m\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).\n\n[[Klick]]\n\n**Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**\n\n[[Klick]]\n\n~ [[360 m | 60 s]] = 6 m/s\n\nDas ist die **mittlere Geschwindigkeit**.\n\n> **Mittlere Geschwindigkeit**\n> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt",
+    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = 360 m\n\n[[Klick]]\n\n**Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**\n\n[[Klick]]\n\n~ [[360 m | 60 s]] = 6 m/s\n\nDas ist die **mittlere Geschwindigkeit**.\n\n> **Mittlere Geschwindigkeit**\n> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt",
     "graphs": [
      {
       "x": "t in s",
@@ -7857,7 +7857,7 @@
    {
     "typ": "text",
     "titel": "Die Zeit ist gesucht",
-    "text": "Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).\n\n**Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 75\n\n**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b).\n\n[[Klick]]\n\nDie Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.\n\n**Welche Lösung passt?**\n\n[[Klick]]\n\nNur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht mehr.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b gleich dem Weg setzen\n> 2. Gleichung nach b lösen\n> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?"
+    "text": "Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).\n\n**Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 75\n\n[[Klick]]\n\nMit Technologie erhältst du b₁ = 5 und b₂ = 15.\n\n**Welche Lösung passt?**\n\n[[Klick]]\n\nNur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht mehr.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b gleich dem Weg setzen\n> 2. Gleichung nach b lösen\n> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?"
    },
    {
     "typ": "aufgaben",
@@ -7869,7 +7869,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Technologie:** GeoGebra-CAS Integral(v(t), t, a, b), TI-Nspire ∫(v(t),t,a,b).\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
+    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
    },
    {
     "typ": "aufgaben",
@@ -7940,7 +7940,7 @@
    {
     "typ": "text",
     "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.",
     "graphs": [
      {
       "x": "x in m",
@@ -8014,7 +8014,7 @@
    {
     "typ": "text",
     "titel": "Das Volumen eines Kegels",
-    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6) und pi * Integral((r/h*x)^2, x, 0, h), TI-Nspire π·∫((0.5x)^2,x,0,6) und π·∫((r/h*x)^2,x,0,h).\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2."
+    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2."
    },
    {
     "typ": "aufgaben",
@@ -8041,7 +8041,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -8107,7 +8107,7 @@
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\n**Mit Technologie:** GeoGebra-CAS Integral(2.4t - 0.2t^2, t, 0, 12), TI-Nspire ∫(2.4t-0.2t^2,t,0,12).\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -8326,7 +8326,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n| Energie | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Technologie:** GeoGebra-CAS Integral(P(t), t, 0, 12), TI-Nspire ∫(P(t),t,0,12).\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
+    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n| Energie | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
    },
    {
     "typ": "aufgaben",
@@ -8453,7 +8453,7 @@
    {
     "typ": "text",
     "titel": "Immer mehr Streifen",
-    "text": "Je mehr Streifen, desto kleiner wird der Unterschied zwischen U und O. Mit Technologie geht das auch für sehr viele Streifen:\n\n| n | Δx | [[+]] U | [[++]] O |\n| 4 | 0,25 | 0,664 | 0,822 |\n| 10 | 0,1 | 0,715 | 0,778 |\n| 100 | 0,01 | 0,744 | 0,750 |\n| 1000 | 0,001 | 0,7465 | 0,7471 |\n\n[[Klick]]\n\n**Gegen welchen Wert gehen U und O?**\n\n[[Klick]]\n\nBeide gehen gegen dieselbe Zahl, das Integral:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx ≈ 0,7468\n\n> **Das Integral als Grenzwert**\n> Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.\n\n**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10), Obersumme(e^(-x^2), 0, 1, 10) und Integral(e^(-x^2), 0, 1), TI-Nspire ∫(e^(-x^2),x,0,1)."
+    "text": "Je mehr Streifen, desto kleiner wird der Unterschied zwischen U und O. Mit Technologie geht das auch für sehr viele Streifen:\n\n| n | Δx | [[+]] U | [[++]] O |\n| 4 | 0,25 | 0,664 | 0,822 |\n| 10 | 0,1 | 0,715 | 0,778 |\n| 100 | 0,01 | 0,744 | 0,750 |\n| 1000 | 0,001 | 0,7465 | 0,7471 |\n\n[[Klick]]\n\n**Gegen welchen Wert gehen U und O?**\n\n[[Klick]]\n\nBeide gehen gegen dieselbe Zahl, das Integral:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx ≈ 0,7468\n\n> **Das Integral als Grenzwert**\n> Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.\n\n**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10)."
    },
    {
     "typ": "aufgaben",
@@ -8601,7 +8601,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |\n\n**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4), Trapezsumme(f, 0, 1, 4) und Integral(f, 0, 1), TI-Nspire ∫(f(x),x,0,1).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen."
+    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |\n\n**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen."
    },
    {
     "typ": "aufgaben",
@@ -8685,7 +8685,7 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] 0,006x · (10 − x) dx = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = [[∫ 4 bis 6]] 0,006x · (10 − x) dx = 0,296\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.006x*(10-x), x, 4, 6), TI-Nspire ∫(0.006x*(10-x),x,4,6).\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n> f(x) ist nur die Höhe des Graphen an der Stelle x.",
+    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] 0,006x · (10 − x) dx = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = [[∫ 4 bis 6]] 0,006x · (10 − x) dx = 0,296\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n> f(x) ist nur die Höhe des Graphen an der Stelle x.",
     "graphs": [
      {
       "x": "x in h nach 8 Uhr",
@@ -8806,7 +8806,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
+    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
    },
    {
     "typ": "aufgaben",
