@@ -2018,10 +2018,10 @@ T('Mit Technologie',"""Erwartungswert und Varianz sind Skalarprodukte aus der Li
 | | GeoGebra (CAS) | TI-Nspire CAS |
 | Werte | w := {0, 3, 6} | w:={0,3,6} |
 | Wahrscheinlichkeiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |
-| Erwartungswert | Skalarprodukt(w, p) | dotP(w,p) |
-| Varianz | Skalarprodukt((w-2)^2, p) | dotP((w-2)^2,p) |
+| Erwartungswert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) |
+| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) |
 
-Man erhält E(X) = 2 und V(X) = 5.""")
+Man erhält E(X) = m = 2 und V(X) = 5.""")
 
 
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
