@@ -448,9 +448,12 @@
   "thema": "Elektrostatik",
   "beschr": "Passt zum Lernpfad „Ladung, Influenz und Coulombkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph2-es-lineal",
    "ph2-pk-es-elektronen",
+   "es-coulomb",
    "ph2-pk-es-coulomb",
    "ph2-pk-es-abstand-tab",
+   "ph2-es-elektronenpaar-tab",
    "ph2-pk-es-influenz-mc",
    "ph2-pk-es-zuord",
    "ph2-pk-es-luecke",
@@ -467,9 +470,12 @@
   "beschr": "Passt zum Lernpfad „Elektrisches Feld und Kondensator“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "es-feldlinien",
+   "ph2-es-st-feld",
    "ph2-pk-es-feldstaerke",
    "ph2-pk-es-platten-tab",
+   "ph2-es-ionen",
    "ph2-pk-es-proton",
+   "es-kondensator",
    "ph2-pk-es-kondensator-mc",
    "ph2-pk-es-klick",
    "ph2-pk-es-stellung2-mc"

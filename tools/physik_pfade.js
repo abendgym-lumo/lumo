@@ -2779,85 +2779,59 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Ladung, Influenz und Coulombkraft",
-  "beschr": "Lineal und Konfetti: Ladung und Elementarladung, Reibungselektrizität, Elektroskop-Versuche, Influenz, Coulombsches Gesetz an der Messstation, Vergleich mit der Gravitation. Etwa 35 Minuten.",
+  "beschr": "Lineal und Konfetti: Ladung und Elementarladung, Influenz, Elektroskop, Coulombsches Gesetz, Vergleich mit der Gravitation. Etwa 50 Minuten.",
   "thema": "Elektrostatik",
   "schritte": [
    {
     "typ": "text",
     "titel": "Warum springt das Konfetti aufs Lineal?",
-    "text": "**Reib ein Kunststofflineal am Pullover und halte es über Konfetti: Die Schnipsel springen hoch und kleben am Lineal.** Das Lineal ist geladen, das Konfetti aber neutral. Was glaubst du: Warum wird etwas Neutrales angezogen?\n\n> **Mini-Experiment:** Kunststofflineal am Wollpullover reiben. Konfetti, ein dünner Wasserstrahl aus dem Hahn, eine leere Getränkedose am Tisch (rollt dem Lineal nach).\n\n[[Klick]]\n\nBeim Reiben gehen **Elektronen** von der Wolle auf das Lineal über: Das Lineal hat Elektronenüberschuss (negativ), die Wolle Elektronenmangel (positiv). Die Gesamtladung bleibt gleich, sie wird nur **getrennt**. Das neutrale Konfetti wird angezogen, weil das Lineal in ihm die Ladungen **verschiebt**: Das heißt Influenz (nächster Schritt).\n\n> **Elektrische Ladung:**\n> | Begriff | Das Wichtigste |\n> | Einheit | Coulomb (C) |\n> | Elementar­ladung | e = 1,6 · 10⁻¹⁹ C; Q = n · e |\n> | negativ / positiv | Elektronen zu viel / zu wenig |\n> | Ladungs­erhaltung | nur trennen oder ausgleichen, nie erzeugen |\n> | Kräfte | gleichnamig stoßen ab, ungleich­namig ziehen an |\n\n**Beispiel:** Das Lineal trägt −16 nC. Das sind n = 16 · 10⁻⁹ : 1,6 · 10⁻¹⁹ = **10¹¹** Elektronen zu viel, 100 Milliarden, und doch nur ein winziger Bruchteil aller Elektronen im Lineal.\n\n**Türklinke:** Beim Gehen über den Teppich reiben die Sohlen, der Körper lädt sich auf einige tausend Volt auf. An der Klinke gleicht sich die Ladung schlagartig aus: der kleine Schlag."
+    "text": "**Reib ein Plastiklineal am Wollpullover und halte es über Konfetti: Die Schnipsel springen hoch. Das Konfetti ist aber gar nicht geladen. Warum wird es angezogen?** Was glaubst du?\n\n[[Animation konfetti]]\n\n[[Klick]]\n\n| | nach dem Reiben |\n| Lineal | [[+]] Elektronen zu viel: **negativ** |\n| Wolle | [[+]] Elektronen fehlen: **positiv** |\n| zusammen | [[+]] gleich viel Ladung wie vorher |\n\n[[Klick]]\n\nReiben erzeugt also keine Ladung. Es **trennt** sie nur.\n\n[[Klick]]\n\n**Mini-Experiment:** Halte das geriebene Lineal auch neben einen dünnen Wasserstrahl oder neben eine leere Dose."
    },
    {
     "typ": "text",
-    "titel": "Experimentierstation: das Elektroskop",
-    "text": "**Mit einem Elektroskop weist man Ladung nach:** Ein Metallstab mit drehbarem Zeiger. Gleichnamige Ladungen auf Stab und Zeiger stoßen einander ab, der Zeiger schlägt aus.\n\n[[Animation elektroskop]]\n\n**So gehst du vor:** 1. Negativen Stab nähern, ohne zu berühren. 2. Stab wegnehmen. 3. Aufladen: mit dem Stab berühren, dann wegnehmen. 4. Probier, was entlädt: Holzstäbchen oder Metalllöffel? 5. Nochmals laden und Uranerz danebenlegen. Sag jeweils vorher, was passieren wird.\n\n[[Klick]]\n\n> **Influenz:** Ein geladener Körper verschiebt in einem Körper in seiner Nähe die Ladungen. In **Metallen** wandern die freien Elektronen: zur positiven Kugel hin, von der negativen weg. In **Isolatoren** (Papier, Glas, Wasser) verschieben sich die Elektronenhüllen nur ein wenig: Die Atome werden zu **Dipolen**. Weil die ungleichnamige Seite näher ist, überwiegt die Anziehung: **Ein geladener Körper zieht einen neutralen immer an.**\n\n| Beobachtung am Elektroskop | Erklärung |\n| Stab genähert, nicht berührt: Ausschlag | Influenz: Elektronen werden in den Zeiger gedrückt; oben bleibt + |\n| Stab weg: Ausschlag verschwindet | Ladungen gleichen sich im Metall wieder aus |\n| Stab berührt: Ausschlag bleibt | Elektronen sind übergegangen, Elektroskop ist geladen |\n| Holz­stäbchen: Ausschlag bleibt | Holz ist ein Isolator, nichts fließt ab |\n| Metall­löffel in der Hand: Ausschlag weg | Ladung fließt über Löffel und Körper zur Erde |\n| Uranerz daneben: Ausschlag sinkt langsam | die Strahlung ionisiert die Luft, sie leitet ein wenig |\n\n**Mit Elektroskopen zum Nobelpreis:** Der Österreicher Victor Franz Hess nahm 1912 Elektroskope im Ballon auf 5 km Höhe mit. Sie entluden sich oben schneller als am Boden: Aus dem Weltall kommt Strahlung, die **kosmische Strahlung**.\n\nWassermoleküle sind von sich aus Dipole, darum lenkt das Lineal den Wasserstrahl so deutlich ab."
+    "titel": "Wie viele Elektronen sind das?",
+    "text": "**Das Lineal trägt −16 Nanocoulomb. Wie viele Elektronen hat es zu viel?** Schätze zuerst.\n\n[[Klick]]\n\n| Ladung | Wert |\n| Lineal | [[+]] 16 nC = 16 · 10⁻⁹ C |\n| ein Elektron | [[+]] 1,6 · 10⁻¹⁹ C |\n\n~ n = [[Q | e]] [[+]] = [[16 · 10⁻⁹ | 1,6 · 10⁻¹⁹]] [[+]] = 10¹¹\n\nHundert Milliarden, und trotzdem nur ein winziger Teil aller Elektronen im Lineal.\n\n[[Klick]]\n\n> **Elektrische Ladung:** Einheit 1 Coulomb (C).\n> ~ Q = n · e\n> | Begriff | Bedeutung |\n> | Elementar­ladung | e = 1,6 · 10⁻¹⁹ C, die kleinste freie Ladung |\n> | Ladungs­erhaltung | Ladung kann man trennen und ausgleichen, nie erzeugen |\n> | gleiche Vorzeichen | stoßen einander ab |\n> | verschiedene Vorzeichen | ziehen einander an |\n\n[[Klick]]\n\n**Kennst du:** Du gehst über den Teppich, greifst zur Türklinke und bekommst einen Schlag. Deine Sohlen haben gerieben, dein Körper hat einige tausend Volt. An der Klinke gleicht sich das aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Influenz: Neutrales wird angezogen",
+    "text": "**Was macht das Lineal im Inneren eines neutralen Körpers?**\n\n[[Klick]]\n\n[[Bild ph-dipol]]\n\n| Material | Was passiert? |\n| Metall | [[+]] freie Elektronen wandern weg |\n| Isolator | [[+]] jedes Atom verschiebt sich ein wenig: **Dipol** |\n| beide | [[+]] Plus ist näher am Lineal |\n\n[[Klick]]\n\nNahe Ladungen spüren die größere Kraft. Darum gewinnt die Anziehung.\n\n[[Klick]]\n\n> **Influenz:** Ein geladener Körper verschiebt die Ladungen in einem Körper in seiner Nähe. Darum zieht er auch **Neutrales** an.\n\n[[Klick]]\n\nWassermoleküle sind schon von sich aus Dipole. Deshalb biegt sich der Wasserstrahl so deutlich."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Elektroskop",
+    "text": "**Mit dem Elektroskop kann man Ladung sehen. Schlägt der Zeiger auch aus, wenn der Stab nur in die Nähe kommt?** Was glaubst du?\n\n[[Animation zeigerspiel]]\n\n[[Klick]]\n\n| | Ausschlag | nachher |\n| Stab nur nähern | [[+]] ja | [[+]] geht zurück |\n| Stab berührt | [[+]] ja | [[+]] bleibt |\n| Metall­löffel | [[+]] verschwindet | [[+]] entladen |\n| trockenes Holz | [[+]] bleibt | [[+]] Isolator! |\n\n[[Klick]]\n\n**Warum schlägt der Zeiger aus?** Stab und Zeiger sind gleich geladen und stoßen einander ab.\n\n[[Klick]]\n\n**Uranerz daneben:** Der Ausschlag sinkt langsam, weil die Strahlung die Luft leitend macht. So fand Victor Franz Hess 1912 im Ballon die **kosmische Strahlung**: In 5 km Höhe entluden sich seine Elektroskope schneller als am Boden. Dafür bekam der Österreicher den Nobelpreis."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Ladung und Influenz",
     "aufgaben": [
      "ph2-es-reiben-luecke",
-     "ph2-es-lineal",
      "ph2-es-elektroskop-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: Coulombs Gesetz",
-    "text": "**Wie stark ziehen sich zwei Ladungen an?** Coulomb hat es 1785 mit einer Drehwaage gemessen, wie später Cavendish die Gravitation.\n\n[[Animation coulomb]]\n\n**So gehst du vor:** Lass Q₁ und Q₂ gleich und verdopple den Abstand: Was macht die Kraft? Dann verdopple eine Ladung. Trag die Werte ein und vergleiche mit der Kurve unten.\n\n[[Klick]]\n\n> **Coulombsches Gesetz:**\n> ~ F = k · Q₁ · Q₂ / r²   mit k = 9 · 10⁹ N · m²/C²\n> Doppelter Abstand: ein Viertel der Kraft. Doppelte Ladung: doppelte Kraft. Gleichnamig abstoßend, ungleichnamig anziehend, auf beide Körper gleich groß.\n\n[[Grafik 1]]\n\n**Vergleich mit der Gravitation:** Dieselbe Form, F = G · m₁ · m₂ / r².\n\n| Gravitation | Coulomb­kraft |\n| zwischen Massen | zwischen Ladungen |\n| nur anziehend | anziehend oder abstoßend |\n| sehr schwach, G winzig | sehr stark, k riesig |\n| regiert den Makrokosmos (Planeten) | regiert den Mikrokosmos (Atome, Chemie) |\n\n**Wer gewinnt?** Zwei Elektronen stoßen einander elektrisch ab und ziehen einander durch ihre Masse an. Dividiert man die beiden Kräfte, kürzt sich der Abstand weg: F_C / F_G = k · e² : (G · m²) = **4 · 10⁴²**, egal wie weit sie voneinander entfernt sind. Eine 4 mit 42 Nullen! Deshalb hält die elektrische Kraft Atome und Moleküle zusammen, nicht die Gravitation. Dass wir im Alltag trotzdem vor allem die Gravitation spüren, liegt daran, dass sich positive und negative Ladungen fast überall ausgleichen, Massen aber nicht.",
-    "graphs": [
-     {
-      "x": "Abstand r in cm",
-      "y": "F in mN",
-      "xmax": 10,
-      "ymax": 40,
-      "xstep": 2,
-      "ystep": 10,
-      "kurven": [
-       {
-        "f": "36/(x*x)",
-        "von": 1,
-        "bis": 10,
-        "name": "F = k·Q₁·Q₂/r²"
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": 36,
-        "t": "36 mN",
-        "pos": "or"
-       },
-       {
-        "x": 2,
-        "y": 9,
-        "t": "¼: 9 mN",
-        "pos": "or"
-       },
-       {
-        "x": 3,
-        "y": 4,
-        "t": "⅑: 4 mN",
-        "pos": "or"
-       }
-      ],
-      "unter": "Coulombkraft zwischen zwei Ladungen: doppelter Abstand, ein Viertel der Kraft; dreifacher Abstand, ein Neuntel. Dieselbe Form wie das Gravitationsgesetz."
-     }
-    ]
+    "titel": "Wie stark ist die Kraft?",
+    "text": "**Zwei geladene Kugeln stoßen einander ab. Doppelter Abstand, halbe Kraft?** Was glaubst du?\n\n[[Animation coulombkurve]]\n\n[[Klick]]\n\n| Abstand | Kraft |\n| 1 cm | [[+]] 36 mN |\n| 2 cm | [[+]] 9 mN |\n| 3 cm | [[+]] 4 mN |\n| 6 cm | [[+]] 1 mN |\n\n[[Klick]]\n\nDoppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**. Das kennst du von der Gravitation.\n\n[[Klick]]\n\n**Zahlenbeispiel:** beide Kugeln 20 nC, Abstand 2 cm.\n\n~ Q₁ = Q₂ = 2 · 10⁻⁸ C\n~ r = 0,02 m\n~ F = 9 · 10⁹ · [[2 · 10⁻⁸ · 2 · 10⁻⁸ | 0,02²]] [[+]] = 0,009 N [[+]] = 9 mN\n\n[[Klick]]\n\n> **Coulombsches Gesetz:**\n> [[Skizze ph-mb-coulomb]]\n> ~ F = k · [[Q₁ · Q₂ | r²]]\n> k = 9 · 10⁹ N · m²/C²; beide Körper spüren die gleiche Kraft."
+   },
+   {
+    "typ": "text",
+    "titel": "Coulomb gegen Newton",
+    "text": "**Zwei Elektronen stoßen einander elektrisch ab, und sie ziehen einander durch ihre Masse an. Wer gewinnt?** Was glaubst du?\n\n[[Klick]]\n\n| Kraft | Formel |\n| elektrisch | [[+]] F_C = k · [[e² | r²]] |\n| Gravitation | [[+]] F_G = G · [[m² | r²]] |\n\n[[Klick]]\n\nDividiert man, fällt der Abstand weg:\n\n~ [[F_C | F_G]] = [[k · e² | G · m²]] [[+]] = 4 · 10⁴²\n\nEine 4 mit 42 Nullen, egal wie weit sie voneinander entfernt sind!\n\n[[Klick]]\n\n> | | Gravitation | Coulomb­kraft |\n> | wirkt zwischen | Massen | Ladungen |\n> | Richtung | nur anziehend | anziehend oder abstoßend |\n> | Stärke | winzig | riesig |\n> | regiert | Planeten, Sterne | Atome, Moleküle |\n\n[[Klick]]\n\n**Warum spüren wir dann vor allem die Gravitation?** Weil sich Plus und Minus fast überall ausgleichen. Massen gleichen sich nie aus."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Coulombkraft",
     "aufgaben": [
-     "es-coulomb",
-     "ph2-es-elektronenpaar-tab",
+     "ph2-es-kurve-tab",
      "ph2-es-vergleich-zuord"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Ladung | Q = n · e, e = 1,6 · 10⁻¹⁹ C; Erhaltung; Reibung trennt Elektronen |\n> | Influenz | Ladungs­verschie­bung durch einen geladenen Körper in der Nähe; Neutrales wird angezogen |\n> | Elektroskop | Zeiger schlägt bei gleich­namiger Ladung aus; Leiter und ionisierte Luft entladen |\n> | Coulomb | F = k · Q₁ · Q₂ / r², k = 9 · 10⁹; wie Gravitation, aber unvorstellbar viel stärker und auch abstoßend |\n\n**Rückblick:** Das Lineal und das Konfetti: Erkläre jetzt mit dem Wort „Influenz“, warum etwas Neutrales angezogen wird.\n\n**Weiter:** Wie „weiß“ das Konfetti, dass das Lineal da ist, ohne es zu berühren? [[Lernpfad: Elektrisches Feld und Kondensator]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Ladung | Q = n · e, e = 1,6 · 10⁻¹⁹ C; Reiben trennt Elektronen |\n> | Influenz | Ladungen verschieben sich; Neutrales wird angezogen |\n> | Elektroskop | Stab und Zeiger gleich geladen: Ausschlag |\n> | Coulomb | F = k · [[Q₁ · Q₂ | r²]]; doppelter Abstand, ein Viertel der Kraft |\n> | Vergleich | Form wie Gravitation, aber 10⁴²-mal stärker und auch abstoßend |\n\n**Rückblick:** Das Lineal und das Konfetti: Erkläre jetzt mit dem Wort „Influenz“, warum etwas Neutrales angezogen wird.\n\n**Weiter:** Wie „weiß“ das Konfetti, dass das Lineal da ist, ohne es zu berühren? [[Lernpfad: Elektrisches Feld und Kondensator]]."
    },
    {
     "typ": "aufgaben",
@@ -2876,43 +2850,61 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Elektrisches Feld und Kondensator",
-  "beschr": "Feldbegriff und Feldlinien, homogenes Feld, Spannung und Arbeit, Elektronvolt, Millikan-Versuch an der Messstation, Kondensator, Faraday-Käfig, Elmsfeuer und Schrittspannung. Etwa 40 Minuten.",
+  "beschr": "Feldlinien, Feldstärke und Spannung, Elektronvolt und Ionentriebwerk, Millikan-Versuch, Kondensator, Faraday-Käfig, Spitzenwirkung und Schrittspannung. Etwa 55 Minuten.",
   "thema": "Elektrostatik",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wie „weiß“ das Konfetti, dass das Lineal da ist?",
-    "text": "**Das geriebene Lineal zieht Konfetti an, ohne es zu berühren.** Was glaubst du: Wie kommt die Kraft durch die Luft?\n\n[[Klick]]\n\nFaradays Idee: Eine Ladung verändert den Raum um sich herum, sie erzeugt ein **elektrisches Feld**. Das Konfetti spürt das Feld an seinem eigenen Ort. Genauso erzeugt die Erde ein Schwerefeld: g = 9,81 N/kg ist die Kraft auf 1 kg.\n\n> **Elektrische Feldstärke:** Kraft auf eine positive Probeladung von 1 C.\n> ~ E = F / Q   bzw.   F = Q · E\n> Einheit N/C = V/m. E ist ein Vektor und zeigt in Richtung der Kraft auf eine positive Ladung.\n> **Feld einer Punktladung:**\n> ~ E = k · Q / r²\n\n[[Bild ph-feldbilder]]\n\n> **Feldlinien** zeigen die Kraftrichtung auf eine positive Ladung; sie beginnen bei + und enden bei −; je dichter, desto stärker das Feld; sie schneiden sich nie; auf Metalloberflächen stehen sie senkrecht.\n\n**Feldlinienbild lesen:** Von einer Ladung gehen doppelt so viele Linien aus wie bei der anderen enden? Dann ist sie doppelt so groß. Linien laufen weg: positiv; laufen hin: negativ.\n\n**Homogenes Feld:** Zwischen zwei parallelen, entgegengesetzt geladenen Platten (Plattenkondensator) sind die Feldlinien parallel und gleich dicht: Das Feld ist **überall gleich stark**, die Kraft auf eine Ladung in der Mitte genauso groß wie nahe einer Platte. Bei der Punktladung nimmt es mit 1/r² ab.\n\n**Beispiel:** Ein Staubkorn mit 5 nC im Feld 20 000 V/m: F = Q · E = 5 · 10⁻⁹ · 20 000 = 10⁻⁴ N = **0,1 mN**. Wenig, aber für ein Staubkorn reicht es: So holt ein Elektrofilter den Staub aus dem Rauch."
+    "text": "**Das Lineal zieht Konfetti an, ohne es zu berühren. Wie kommt die Kraft durch die Luft?** Was glaubst du?\n\n[[Klick]]\n\nFaradays Idee: Eine Ladung verändert den Raum um sich herum. Sie macht ein **elektrisches Feld**. Das Konfetti spürt das Feld dort, wo es liegt.\n\n[[Klick]]\n\n[[Bild ph-feldbilder]]\n\n[[Klick]]\n\n> **Feldlinien lesen:**\n> | Im Bild | Bedeutung |\n> | Pfeilrichtung | Kraft auf eine **positive** Ladung, von + nach − |\n> | dicht | starkes Feld |\n> | gleich dicht und parallel | überall gleich stark: **homogenes Feld** |\n> | mehr Linien an einer Ladung | diese Ladung ist größer |\n\nFeldlinien schneiden einander nie, und auf Metall stehen sie senkrecht."
    },
    {
     "typ": "text",
-    "titel": "Spannung, Arbeit und Elektronvolt",
-    "text": "**Was hat die Spannung aus dem Stromkreis mit dem Feld zu tun?**\n\n[[Klick]]\n\nEine Masse hochzuheben kostet Arbeit W = m · g · h. Eine positive Ladung gegen das Feld zu verschieben genauso: W = F · s = Q · E · s. Der Teil E · s hängt nur vom Feld und vom Weg ab und heißt **Spannung** U: ein „elektrischer Höhenunterschied“.\n\n> **Spannung und Arbeit:**\n> ~ W = Q · U   U = W / Q   1 V = 1 J/C\n> Im homogenen Feld (Plattenabstand d):\n> ~ U = E · d   E = U / d\n> Flächen ohne Spannung untereinander (senkrecht zu den Feldlinien) heißen **Äquipotentialflächen**, wie Höhenschichtlinien im Gebirge.\n\n**Beispiel:** d = 2 cm, 1000 V: E = 50 000 V/m; 2 µC von − nach + bringen: W = 2 · 10⁻⁶ · 1000 = 2 mJ.\n\n> **Elektronvolt:** Energie, die ein Elektron (oder Proton) beim Durchlaufen von 1 V gewinnt:\n> ~ 1 eV = 1,6 · 10⁻¹⁹ J\n> Die Einheit der Atom-, Kern- und Teilchenphysik: Lichtteilchen 2 eV, Röntgen 50 keV, Kernbindung MeV, LHC TeV.\n\n**Ionentriebwerk einer Raumsonde:** Ein Xenon-Ion (m = 2,2 · 10⁻²⁵ kg, eine Elementarladung) startet in Ruhe und durchläuft 1000 V. Dann hat es E_kin = 1000 eV = 1,6 · 10⁻¹⁶ J, und aus E_kin = m · v² / 2 folgt v = √(2 · E_kin / m) = √(2 · 1,6 · 10⁻¹⁶ : 2,2 · 10⁻²⁵) ≈ **38 km/s**, rund zehnmal so schnell wie das Gas einer normalen Rakete. Leichtere Teilchen werden bei gleicher Spannung viel schneller.\n\n**Das Feld der Erde:** Bei Schönwetter etwa 130 V/m zwischen Boden (−) und Atmosphäre (+). Zwischen Kopf und Füßen liegen 200 V, die man nicht spürt, weil der Körper leitet und alles auf Bodenpotenzial zieht."
+    "titel": "Wie stark ist das Feld?",
+    "text": "**Ein Staubkorn mit 2 nC spürt im Feld eine Kraft von 40 µN. Wie groß wäre sie bei 1 C?**\n\n[[Klick]]\n\n~ Q = 2 · 10⁻⁹ C\n~ F = 40 · 10⁻⁶ N\n~ E = [[F | Q]] [[+]] = [[40 · 10⁻⁶ N | 2 · 10⁻⁹ C]] [[+]] = 20 000 N/C\n\n[[Klick]]\n\n> **Elektrische Feldstärke:** Kraft pro Coulomb.\n> ~ E = [[F | Q]]\n> ~ F = Q · E\n\nDasselbe kennst du von der Schwerkraft: 10 N/kg ist die Kraft pro Kilogramm.\n\n[[Klick]]\n\n| Feld | Stärke |\n| zwischen zwei Platten | [[+]] überall gleich |\n| um eine Punktladung | [[+]] E = k · [[Q | r²]], nimmt nach außen schnell ab |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: der Millikan-Versuch",
-    "text": "**Wie misst man die Ladung eines einzelnen Elektrons?** Millikan (1909) ließ winzige Öltröpfchen zwischen zwei Platten schweben.\n\n[[Animation millikan]]\n\n**So gehst du vor:** Stell die Spannung so ein, dass das Tröpfchen schwebt. Trag ein. Dann „Neues Tröpfchen“ und wieder. Vergleiche die Ladungen: Was fällt auf?\n\n[[Klick]]\n\n> **Millikan-Versuch:** Schwebt das Tröpfchen, ist die elektrische Kraft gleich der Gewichtskraft:\n> ~ Q · E = m · g   Q · U / d = m · g   Q = m · g · d / U\n> Alle gemessenen Ladungen sind **ganzzahlige Vielfache von 1,6 · 10⁻¹⁹ C**: Die Ladung ist gequantelt, die Elementarladung ist gemessen (Nobelpreis 1923).\n\n**Beispiel:** m = 2,0 · 10⁻¹⁵ kg, d = 5 mm, schwebt bei U = 204 V: Q = 2 · 10⁻¹⁵ · 9,81 · 0,005 : 204 = 4,8 · 10⁻¹⁹ C = **3 e**. Das Tröpfchen hat drei Elektronen zu viel. (Die Masse bestimmte Millikan aus der Sinkgeschwindigkeit ohne Feld.)"
+    "titel": "Spannung: der elektrische Höhenunterschied",
+    "text": "**Eine Masse hochheben kostet Arbeit. Eine Ladung gegen das Feld schieben auch.**\n\n[[Klick]]\n\n[[Bild ph-schubsen]]\n\n| | Schwerkraft | Feld |\n| Kraft | m · g | [[+]] Q · E |\n| Weg | h | [[+]] d |\n| Arbeit | m · g · h | [[+]] Q · E · d |\n\n[[Klick]]\n\nDer Teil E · d heißt **Spannung** U. Dann bleibt:\n\n~ W = Q · ⟦E · d⟧ [[+]] = Q · ⟦U⟧\n\n[[Klick]]\n\n**Zahlenbeispiel:** Platten im Abstand 2 cm an 1000 V, Ladung 2 µC.\n\n~ U = 1000 V\n~ d = 0,02 m\n~ E = [[U | d]] [[+]] = [[1000 V | 0,02 m]] [[+]] = 50 000 V/m\n~ W = Q · U [[+]] = 2 · 10⁻⁶ · 1000 [[+]] = 0,002 J\n\n[[Klick]]\n\n> **Spannung:** Arbeit pro Ladung, 1 V = 1 J/C.\n> ~ U = [[W | Q]]\n> Im homogenen Feld:\n> ~ U = E · d\n> Alle Punkte mit gleicher Spannung bilden eine **Äquipotentialfläche**, wie eine Höhenschichtlinie im Gebirge.\n\n[[Klick]]\n\n**Schönes Wetter:** Zwischen Boden und Luft liegen rund 130 V pro Meter. Du spürst nichts davon, weil dein Körper leitet."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen beschleunigen: das Elektronvolt",
+    "text": "**Ein Elektron und ein schweres Xenon-Ion durchlaufen beide 1000 V. Wer hat am Ende mehr Energie?** Was glaubst du?\n\n[[Animation voltrennen]]\n\n[[Klick]]\n\n| Spannung | Energie |\n| 0 V | [[+]] 0 eV |\n| 500 V | [[+]] 500 eV |\n| 1000 V | [[+]] 1000 eV |\n\nBeide haben gleich viel, denn beide tragen eine Elementarladung.\n\n[[Klick]]\n\n> **Elektronvolt:** Energie, die ein Teilchen mit einer Elementarladung bei 1 V gewinnt.\n> ~ 1 eV = 1,6 · 10⁻¹⁹ J\n\n[[Klick]]\n\n**Ionentriebwerk einer Raumsonde:** Wie schnell fliegt das Xenon-Ion hinaus?\n\n~ E_kin = 1000 eV [[+]] = 1,6 · 10⁻¹⁶ J\n~ m = 2,2 · 10⁻²⁵ kg\n~ E_kin = [[m · v² | 2]]\n~ v = √([[2 · E_kin | m]]) [[+]] ≈ 38 000 m/s [[+]] = 38 km/s\n\n[[Klick]]\n\nRund zehnmal so schnell wie das Gas einer normalen Rakete. Das leichte Elektron schafft bei gleicher Energie fast 19 000 km/s."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Feld, Spannung, Millikan",
+    "titel": "Übung 1: Feld und Spannung",
     "aufgaben": [
-     "ph2-es-filter-tab",
-     "ph2-es-ionen",
-     "ph2-es-millikan-mc"
+     "ph2-es-verlauf-tab",
+     "ph2-es-filter-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kondensator, Käfig und Blitzableiter",
-    "text": "**Warum bricht das Telefonat im Lift ab, und warum soll man bei Gewitter im Freien die Füße zusammenstellen?**\n\n[[Klick]]\n\n> **Kondensator:** zwei leitende Flächen, getrennt durch einen Isolator; speichert Ladung, Q = C · U. Die **Kapazität** C (Einheit Farad) ist größer bei größerer Plattenfläche, kleinerem Abstand und mit Isolator (Dielektrikum) dazwischen.\n\nAnwendungen: Blitzgerät und Defibrillator (langsam laden, in Millisekunden abgeben), Glätten in Netzteilen, Zeitschaltungen, Tastaturen und Touchscreen (der Finger wird zur zweiten Platte).\n\n> **Faradayscher Käfig:** Ein geschlossenes Metallgehäuse (auch ein Gitter) schirmt elektrische Felder ab: Influenz verschiebt die Elektronen so lange, bis das Feld im Inneren null ist. Beispiele: Liftkabine, Gitter in der Mikrowellentür, Alufolie um die Bankomatkarte. Ein Auto schützt bei Gewitter auf dieselbe Weise.\n\n[[Bild ph-spitze]]\n\n> **Spitzenwirkung:** Feldlinien stehen senkrecht auf Metall; an Spitzen drängen sie sich zusammen, dort ist das Feld am stärksten. Wird es stark genug, wird die Luft dort leitend und leuchtet manchmal sogar: Seeleute kannten dieses **Elmsfeuer** an den Mastspitzen als Gewitterwarnung. Am Hausdach nutzt man die Spitze mit einer dicken Erdleitung als Blitzableiter.\n\n**Schrittspannung:** Schlägt ein Blitz in den Boden, fließt der Strom nach allen Seiten weg, die Spannung im Boden nimmt nach außen ab. Zwischen gespreizten Füßen liegt dann eine Spannung, zwischen eng zusammenstehenden fast keine. Deshalb: **Hocke, Füße zusammen, nicht hinlegen.** Kühe mit vier weit auseinanderstehenden Beinen trifft es öfter.\n\n**Stellung nehmen:** Ein Freund will bei Gewitter unter dem einzelnen hohen Baum am Feld warten. Zwei Gründe dagegen? (Spitzenwirkung, Schrittspannung neben dem Stamm.)"
+    "titel": "Millikan: ein Tröpfchen schwebt",
+    "text": "**Wie misst man die Ladung eines einzelnen Elektrons?** Robert Millikan ließ 1909 winzige Öltröpfchen zwischen zwei Platten schweben.\n\n[[Animation oelschweben]]\n\n[[Klick]]\n\n| Tröpfchen | schwebt bei | Ladung |\n| 1 | [[+]] 500 V | [[+]] 3,2 · 10⁻¹⁹ C |\n| 2 | [[+]] 250 V | [[+]] 6,4 · 10⁻¹⁹ C |\n| 3 | [[+]] 200 V | [[+]] 8,0 · 10⁻¹⁹ C |\n\n[[Klick]]\n\n**So rechnet man Tröpfchen 1:** Beim Schweben sind beide Kräfte gleich groß.\n\n~ m = 1,6 · 10⁻¹⁵ kg\n~ d = 0,01 m\n~ U = 500 V\n~ Q · [[U | d]] = m · g\n~ Q = [[m · g · d | U]] [[+]] = [[1,6 · 10⁻¹⁴ · 0,01 | 500]] [[+]] = 3,2 · 10⁻¹⁹ C\n\n[[Klick]]\n\n**Was fällt auf?** 3,2 und 6,4 und 8,0 sind das 2-, 4- und 5-Fache von 1,6. Dazwischen kommt nichts vor.\n\n[[Klick]]\n\n> **Millikan-Versuch:** Ladung gibt es nur in ganzen Portionen. Die kleinste Portion ist die **Elementarladung** e = 1,6 · 10⁻¹⁹ C."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kondensator",
+    "text": "**Ein Blitzgerät lädt sekundenlang auf und gibt alles in einer Tausendstelsekunde ab. Wo steckt die Ladung inzwischen?**\n\n[[Klick]]\n\n> **Kondensator:** zwei Metallflächen mit einem Isolator dazwischen. Er speichert Ladung.\n> ~ Q = C · U\n> C ist die **Kapazität** in Farad (F).\n\n[[Klick]]\n\n[[Bild ph-kapaz]]\n\n| Änderung | Kapazität |\n| doppelte Fläche | [[+]] doppelt so groß |\n| halber Abstand | [[+]] doppelt so groß |\n| Isolator dazwischen | [[+]] größer |\n\n[[Klick]]\n\n| Gerät | Aufgabe des Kondensators |\n| Blitzgerät, Defibrillator | [[+]] langsam laden, blitzschnell entladen |\n| Netzteil | [[+]] Spannung glätten |\n| Touchscreen | [[+]] dein Finger ist die zweite Platte |"
+   },
+   {
+    "typ": "text",
+    "titel": "Käfig und Spitze",
+    "text": "**Warum bricht das Telefonat im Lift ab?** Was glaubst du?\n\n[[Klick]]\n\nDie Liftkabine ist aus Metall. Ihre freien Elektronen verschieben sich so lange, bis **innen kein Feld** mehr übrig ist.\n\n> **Faradayscher Käfig:** Eine geschlossene Metallhülle schirmt elektrische Felder ab. Ein Gitter reicht.\n\nDas nützt man auch: Gitter in der Mikrowellentür, Karosserie des Autos bei Gewitter.\n\n[[Klick]]\n\n**Und an einer Spitze?** Dort drängen sich die Feldlinien zusammen.\n\n[[Bild ph-spitze]]\n\n| An der Spitze | Was passiert? |\n| Feld | [[+]] am stärksten |\n| Luft | [[+]] wird leitend |\n| Elmsfeuer | [[+]] Mastspitzen leuchten vor dem Gewitter |\n| Blitz­ableiter | [[+]] Spitze + dicke Erdleitung |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gewitter im Freien",
+    "text": "**Ein Gewitter überrascht dich auf der Wiese. Hinlegen, weitergehen oder hocken?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-schritt]]\n\nSchlägt ein Blitz ein, fließt der Strom durch den Boden nach allen Seiten weg. Nach außen wird die Spannung kleiner.\n\n| Haltung | Spannung zwischen den Füßen |\n| großer Schritt | [[+]] groß, Strom durch den Körper |\n| Füße zusammen | [[+]] fast null |\n\n[[Klick]]\n\n> **Schrittspannung:** In die Hocke gehen, Füße zusammen, nicht hinlegen, weg von einzelnen Bäumen. Am besten ins Auto.\n\n[[Klick]]\n\nKühe trifft es öfter: Zwischen ihren Vorder- und Hinterbeinen liegen zwei Meter."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Anwendungen",
     "aufgaben": [
-     "es-kondensator",
      "ph2-es-alufolie-mc",
      "ph2-es-elmsfeuer-mc"
     ]
@@ -2920,13 +2912,13 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Feldstärke | E = F / Q in N/C = V/m; Feldlinien von + nach −, dicht = stark |\n> | homogenes Feld | Platten­konden­sator: überall gleich; E = U / d |\n> | Spannung | U = W / Q, „elektrischer Höhen­unterschied“; Äquipotential­flächen |\n> | Elektron­volt | 1 eV = 1,6 · 10⁻¹⁹ J; v = √(2 E_kin / m) |\n> | Millikan | Q · U / d = m · g; Ladung gequantelt, e = 1,6 · 10⁻¹⁹ C |\n> | Kondensator | Q = C · U; C wächst mit A, 1/d, Dielek­trikum |\n> | Käfig, Spitze | Metallhülle feldfrei; Feld an Spitzen stark: Blitz­ableiter |\n\n**Rückblick:** Wie „weiß“ das Konfetti, dass das Lineal da ist? Antworte mit dem Wort „Feld“."
+    "text": "> | Begriff | Das Wichtigste |\n> | Feldstärke | E = [[F | Q]] in N/C = V/m; Feldlinien von + nach −, dicht heißt stark |\n> | homogenes Feld | zwischen zwei Platten überall gleich; U = E · d |\n> | Spannung | U = [[W | Q]], „elektrischer Höhen­unterschied“ |\n> | Elektron­volt | 1 eV = 1,6 · 10⁻¹⁹ J |\n> | Millikan | Ladung nur in Portionen von e = 1,6 · 10⁻¹⁹ C |\n> | Kondensator | Q = C · U; C wächst mit der Fläche und bei kleinem Abstand |\n> | Käfig, Spitze | Metallhülle innen feldfrei; Feld an Spitzen stark |\n\n**Rückblick:** Wie „weiß“ das Konfetti, dass das Lineal da ist? Antworte mit dem Wort „Feld“."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph2-es-st-feld",
+     "ph2-es-millikan-mc",
      "ph2-es-st-luecke2",
      "ph2-es-st-stellung2-mc"
     ]
