@@ -7110,7 +7110,7 @@
    {
     "typ": "text",
     "titel": "Das bestimmte Integral",
-    "text": "Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.\n\n> **Bestimmtes Integral**\n> F ist eine Stammfunktion von f:\n> ~ [[∫ a bis b]] f(x) dx = [[Klammer]] F(x) [[Klammer a bis b]] = F(b) − F(a)\n> a heißt untere Grenze, b obere Grenze.\n\n**Berechne [[∫ 1 bis 3]] 2x dx.**\n\n[[Klick]]\n\nSchreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:\n\n~ [[∫ 1 bis 3]] 2x dx = [[Klammer]] x² [[Klammer 1 bis 3]]\n~ = 3² − 1²\n~ = 8\n\n**Warum brauchst du hier kein + C?**\n\n[[Klick]]\n\nC fällt beim Subtrahieren weg:\n\n~ (3² + C) − (1² + C) = 3² − 1²\n\n**Berechne [[∫ −1 bis 2]] 3x² dx.**\n\n[[Klick]]\n\nSetz negative Zahlen immer in Klammern ein:\n\n~ [[∫ −1 bis 2]] 3x² dx = [[Klammer]] x³ [[Klammer −1 bis 2]]\n~ = 2³ − (−1)³\n~ = 8 − (−1)\n~ = 9\n\n**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2)."
+    "text": "Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.\n\n> **Bestimmtes Integral**\n> F ist eine Stammfunktion von f:\n> ~ [[∫ a bis b]] f(x) dx = [[Strich]] F(x) [[Strich a bis b]] = F(b) − F(a)\n> a heißt untere Grenze, b obere Grenze.\n\n**Berechne [[∫ 1 bis 3]] 2x dx.**\n\n[[Klick]]\n\nSchreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:\n\n~ [[∫ 1 bis 3]] 2x dx = [[Strich]] x² [[Strich 1 bis 3]]\n~ = 3² − 1²\n~ = 8\n\n**Warum brauchst du hier kein + C?**\n\n[[Klick]]\n\nC fällt beim Subtrahieren weg:\n\n~ (3² + C) − (1² + C) = 3² − 1²\n\n**Berechne [[∫ −1 bis 2]] 3x² dx.**\n\n[[Klick]]\n\nSetz negative Zahlen immer in Klammern ein:\n\n~ [[∫ −1 bis 2]] 3x² dx = [[Strich]] x³ [[Strich −1 bis 2]]\n~ = 2³ − (−1)³\n~ = 8 − (−1)\n~ = 9\n\n**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2)."
    },
    {
     "typ": "text",
@@ -7162,7 +7162,7 @@
    {
     "typ": "text",
     "titel": "Das Scheunentor",
-    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch.\n\n[[Bild scheune]]\n\nDer Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).\n\n**Berechne den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDas Tor reicht von x = 0 bis x = 4:\n\n~ A = [[∫ 0 bis 4]] (4x − x²) dx\n~ = [[Klammer]] 2x² − [[x³ | 3]] [[Klammer 0 bis 4]]\n~ = (2 · 4² − [[4³ | 3]]) − 0\n~ = 32 − [[64 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\nZum Vergleich: Das Quadrat um das Tor hat 16 m².",
+    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch.\n\n[[Bild scheune]]\n\nDer Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).\n\n**Berechne den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDas Tor reicht von x = 0 bis x = 4:\n\n~ A = [[∫ 0 bis 4]] (4x − x²) dx\n~ = [[Strich]] 2x² − [[x³ | 3]] [[Strich 0 bis 4]]\n~ = (2 · 4² − [[4³ | 3]]) − 0\n~ = 32 − [[64 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\nZum Vergleich: Das Quadrat um das Tor hat 16 m².",
     "graphs": [
      {
       "x": "x in m",
@@ -7216,12 +7216,12 @@
    {
     "typ": "text",
     "titel": "Eine Grenze ist gesucht",
-    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Bild bi-grenze]]\n\n[[Klick]]\n\nRechne mit b wie mit einer Zahl:\n\n~ [[∫ 0 bis b]] x² dx = 72\n~ [[Klammer]] [[x³ | 3]] [[Klammer 0 bis b]] = 72\n~ [[b³ | 3]] − 0 = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
+    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Bild bi-grenze]]\n\n[[Klick]]\n\nRechne mit b wie mit einer Zahl:\n\n~ [[∫ 0 bis b]] x² dx = 72\n~ [[Strich]] [[x³ | 3]] [[Strich 0 bis b]] = 72\n~ [[b³ | 3]] − 0 = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
    },
    {
     "typ": "text",
     "titel": "Ein Parameter ist gesucht",
-    "text": "Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.\n\n**Wie groß ist c?**\n\n[[Bild bi-param]]\n\n[[Klick]]\n\nAuch c wird integriert, daraus wird c · x:\n\n~ [[∫ 0 bis 3]] (x² + c) dx = 15\n~ [[Klammer]] [[x³ | 3]] + c · x [[Klammer 0 bis 3]] = 15\n~ (9 + 3c) − 0 = 15 | − 9\n~ 3c = 6 | : 3\n~ c = 2\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).\n\n> **Grenze oder Parameter gesucht**\n> 1. Integral gleich dem vorgegebenen Wert setzen\n> 2. Stammfunktion bilden und Grenzen einsetzen\n> 3. Gleichung nach der gesuchten Größe lösen"
+    "text": "Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.\n\n**Wie groß ist c?**\n\n[[Bild bi-param]]\n\n[[Klick]]\n\nAuch c wird integriert, daraus wird c · x:\n\n~ [[∫ 0 bis 3]] (x² + c) dx = 15\n~ [[Strich]] [[x³ | 3]] + c · x [[Strich 0 bis 3]] = 15\n~ (9 + 3c) − 0 = 15 | − 9\n~ 3c = 6 | : 3\n~ c = 2\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).\n\n> **Grenze oder Parameter gesucht**\n> 1. Integral gleich dem vorgegebenen Wert setzen\n> 2. Stammfunktion bilden und Grenzen einsetzen\n> 3. Gleichung nach der gesuchten Größe lösen"
    },
    {
     "typ": "aufgaben",
@@ -7259,7 +7259,7 @@
    {
     "typ": "text",
     "titel": "Fläche unter der x-Achse",
-    "text": "Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.\n\n[[Grafik 1]]\n\n**Von wo bis wo reicht die Fläche?**\n\n[[Klick]]\n\nVon Nullstelle zu Nullstelle:\n\n~ x² − 4x = 0\n~ x · (x − 4) = 0\n~ x₁ = 0, x₂ = 4\n\n**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**\n\n[[Klick]]\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Klammer]] [[x³ | 3]] − 2x² [[Klammer 0 bis 4]]\n~ = ([[64 | 3]] − 32) − 0\n~ = −[[32 | 3]] ≈ −10,67\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.\n> Der Flächeninhalt ist dann der **Betrag** des Integrals.",
+    "text": "Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.\n\n[[Grafik 1]]\n\n**Von wo bis wo reicht die Fläche?**\n\n[[Klick]]\n\nVon Nullstelle zu Nullstelle:\n\n~ x² − 4x = 0\n~ x · (x − 4) = 0\n~ x₁ = 0, x₂ = 4\n\n**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**\n\n[[Klick]]\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Strich]] [[x³ | 3]] − 2x² [[Strich 0 bis 4]]\n~ = ([[64 | 3]] − 32) − 0\n~ = −[[32 | 3]] ≈ −10,67\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.\n> Der Flächeninhalt ist dann der **Betrag** des Integrals.",
     "graphs": [
      {
       "x": "x",
@@ -7300,7 +7300,7 @@
    {
     "typ": "text",
     "titel": "Fläche über Nullstellen hinweg",
-    "text": "GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.\n\n[[Grafik 1]]\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.\n\n> **Fläche über Nullstellen hinweg**\n> 1. Nullstellen berechnen\n> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen\n> 3. die Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 0 bis 2]]\n~ = ([[8 | 3]] − 4) − 0\n~ = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 2 bis 3]]\n~ = (9 − 9) − (−[[4 | 3]])\n~ = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.\n\n~ A = [[4 | 3]] + [[4 | 3]]\n~ = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.",
+    "text": "GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.\n\n[[Grafik 1]]\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.\n\n> **Fläche über Nullstellen hinweg**\n> 1. Nullstellen berechnen\n> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen\n> 3. die Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 0 bis 2]]\n~ = ([[8 | 3]] − 4) − 0\n~ = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 2 bis 3]]\n~ = (9 − 9) − (−[[4 | 3]])\n~ = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.\n\n~ A = [[4 | 3]] + [[4 | 3]]\n~ = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.",
     "graphs": [
      {
       "x": "x",
@@ -7374,7 +7374,7 @@
    {
     "typ": "text",
     "titel": "Das Logo berechnen",
-    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Klick]]\n\n**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.\n\n~ f(x) − g(x) = 4 − x² − (0,5x² − 2)\n~ = 4 − x² − 0,5x² + 2\n~ = 6 − 1,5x²\n\n**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx\n~ = [[Klammer]] 6x − 0,5x³ [[Klammer −2 bis 2]]\n~ = (12 − 4) − (−12 + 4)\n~ = 8 − (−8)\n~ = 16\n\nEin Logo braucht 16 cm² Blech.\n\n**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).",
+    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Klick]]\n\n**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.\n\n~ f(x) − g(x) = 4 − x² − (0,5x² − 2)\n~ = 4 − x² − 0,5x² + 2\n~ = 6 − 1,5x²\n\n**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx\n~ = [[Strich]] 6x − 0,5x³ [[Strich −2 bis 2]]\n~ = (12 − 4) − (−12 + 4)\n~ = 8 − (−8)\n~ = 16\n\nEin Logo braucht 16 cm² Blech.\n\n**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).",
     "graphs": [
      {
       "x": "x in cm",
@@ -7437,7 +7437,7 @@
    {
     "typ": "text",
     "titel": "Mehr als zwei Schnittstellen",
-    "text": "Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.\n\n[[Grafik 1]]\n\n**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**\n\n[[Klick]]\n\nBei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.\n\n> **Mehr als zwei Schnittstellen**\n> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ −1 bis 0]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer −1 bis 0]]\n~ = 0 − ([[1 | 4]] − [[1 | 2]])\n~ = [[1 | 4]]\n~~\n~ [[∫ 0 bis 1]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer 0 bis 1]]\n~ = ([[1 | 4]] − [[1 | 2]]) − 0\n~ = −[[1 | 4]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[1 | 4]] + [[1 | 4]]\n~ = [[1 | 2]]",
+    "text": "Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.\n\n[[Grafik 1]]\n\n**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**\n\n[[Klick]]\n\nBei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.\n\n> **Mehr als zwei Schnittstellen**\n> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ −1 bis 0]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich −1 bis 0]]\n~ = 0 − ([[1 | 4]] − [[1 | 2]])\n~ = [[1 | 4]]\n~~\n~ [[∫ 0 bis 1]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich 0 bis 1]]\n~ = ([[1 | 4]] − [[1 | 2]]) − 0\n~ = −[[1 | 4]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[1 | 4]] + [[1 | 4]]\n~ = [[1 | 2]]",
     "graphs": [
      {
       "x": "x",
@@ -7486,7 +7486,7 @@
    {
     "typ": "text",
     "titel": "Zusammengesetzte Flächen",
-    "text": "Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.\n\n[[Grafik 1]]\n\n**Wie berechnest du ihren Inhalt?**\n\n[[Klick]]\n\n> **Zusammengesetzte Flächen**\n> 1. Schnittpunkte und Nullstellen berechnen\n> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt\n> 3. Teilflächen einzeln berechnen und addieren\n\n[[Klick]]\n\nBeim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.\n\n~ A₁ = [[∫ 0 bis 1]] x² dx\n~ = [[Klammer]] [[x³ | 3]] [[Klammer 0 bis 1]]\n~ = [[1 | 3]]\n~~\n~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx\n~ = [[Klammer]] −[[x² | 2]] + 2x [[Klammer 1 bis 2]]\n~ = (−2 + 4) − (−[[1 | 2]] + 2)\n~ = [[1 | 2]]\n\n~ A = [[1 | 3]] + [[1 | 2]]\n~ = [[5 | 6]] ≈ 0,83\n\n[[Klick]]\n\n**Wie berechnest du A₂ ohne Integral?**\n\n[[Klick]]\n\nA₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].",
+    "text": "Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.\n\n[[Grafik 1]]\n\n**Wie berechnest du ihren Inhalt?**\n\n[[Klick]]\n\n> **Zusammengesetzte Flächen**\n> 1. Schnittpunkte und Nullstellen berechnen\n> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt\n> 3. Teilflächen einzeln berechnen und addieren\n\n[[Klick]]\n\nBeim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.\n\n~ A₁ = [[∫ 0 bis 1]] x² dx\n~ = [[Strich]] [[x³ | 3]] [[Strich 0 bis 1]]\n~ = [[1 | 3]]\n~~\n~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx\n~ = [[Strich]] −[[x² | 2]] + 2x [[Strich 1 bis 2]]\n~ = (−2 + 4) − (−[[1 | 2]] + 2)\n~ = [[1 | 2]]\n\n~ A = [[1 | 3]] + [[1 | 2]]\n~ = [[5 | 6]] ≈ 0,83\n\n[[Klick]]\n\n**Wie berechnest du A₂ ohne Integral?**\n\n[[Klick]]\n\nA₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].",
     "graphs": [
      {
       "x": "x",
@@ -7630,7 +7630,7 @@
    {
     "typ": "text",
     "titel": "Die Fahrt der Bim berechnen",
-    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nEine Stammfunktion von v(t) = 0,6t − 0,01t² ist s(t) = 0,3t² − [[t³ | 300]].\n\n~ [[∫ 0 bis 60]] v(t) dt = s(60) − s(0)\n~ = (0,3 · 60² − [[60³ | 300]]) − 0\n~ = 1080 − 720\n~ = 360 m\n\n[[Klick]]\n\n**Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**\n\n[[Klick]]\n\n~ [[360 m | 60 s]] = 6 m/s\n\nDas ist die **mittlere Geschwindigkeit**.\n\n> **Mittlere Geschwindigkeit**\n> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).",
+    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = [[Strich]] 0,3t² − [[t³ | 300]] [[Strich 0 bis 60]]\n~ = (0,3 · 60² − [[60³ | 300]]) − 0\n~ = 1080 − 720\n~ = 360 m\n\n[[Klick]]\n\n**Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**\n\n[[Klick]]\n\n~ [[360 m | 60 s]] = 6 m/s\n\nDas ist die **mittlere Geschwindigkeit**.\n\n> **Mittlere Geschwindigkeit**\n> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).",
     "graphs": [
      {
       "x": "t in s",
@@ -7680,7 +7680,7 @@
    {
     "typ": "text",
     "titel": "Hinauf und wieder hinunter",
-    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Was bedeutet es, dass v(t) ab t = 1,5 negativ ist?**\n\n[[Klick]]\n\nDer Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am höchsten Punkt.\n\n[[Klick]]\n\n**Wie weit ist er hinauf und wie weit hinunter geflogen?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\nEine Stammfunktion ist s(t) = 15t − 5t².\n\n~ [[∫ 0 bis 1,5]] v(t) dt = s(1,5) − s(0)\n~ = 11,25 − 0\n~ = 11,25 m\n\n~ [[∫ 1,5 bis 3]] v(t) dt = s(3) − s(1,5)\n~ = 0 − 11,25\n~ = −11,25 m\n\n[[Klick]]\n\n> **Ortsänderung und zurückgelegter Weg**\n> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.\n> **Zurückgelegter Weg:** an den Nullstellen von v teilen und die Beträge der Teilintegrale addieren.\n\n[[Klick]]\n\n**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.",
+    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Was bedeutet es, dass v(t) ab t = 1,5 negativ ist?**\n\n[[Klick]]\n\nDer Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am höchsten Punkt.\n\n[[Klick]]\n\n**Wie weit ist er hinauf und wie weit hinunter geflogen?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\n~ [[∫ 0 bis 1,5]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 0 bis 1,5]]\n~ = 11,25 − 0\n~ = 11,25 m\n\n~ [[∫ 1,5 bis 3]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 1,5 bis 3]]\n~ = 0 − 11,25\n~ = −11,25 m\n\n[[Klick]]\n\n> **Ortsänderung und zurückgelegter Weg**\n> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.\n> **Zurückgelegter Weg:** an den Nullstellen von v teilen und die Beträge der Teilintegrale addieren.\n\n[[Klick]]\n\n**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.",
     "graphs": [
      {
       "x": "t in s",
@@ -7721,7 +7721,7 @@
    {
     "typ": "text",
     "titel": "Von der Beschleunigung zur Geschwindigkeit",
-    "text": "Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.\n\nZum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).\n\n[[Grafik 1]]\n\n**Wie schnell ist sie nach 4 s?**\n\n[[Klick]]\n\n**Zunahme der Geschwindigkeit** mit der Stammfunktion 2t − 0,25t²:\n\n~ [[∫ 0 bis 4]] (2 − 0,5t) dt = (2 · 4 − 0,25 · 4²) − 0\n~ = 8 − 4\n~ = 4 m/s\n\n**Geschwindigkeit nach 4 s:**\n\n~ v(4) = v(0) + 4\n~ = 3 + 4\n~ = 7 m/s\n\nDas sind rund 25 km/h.\n\n> **Fläche unter dem Graphen**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung | m |\n> | a(t) | Änderung von v | m/s |",
+    "text": "Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.\n\nZum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).\n\n[[Grafik 1]]\n\n**Wie schnell ist sie nach 4 s?**\n\n[[Klick]]\n\n**Zunahme der Geschwindigkeit:**\n\n~ [[∫ 0 bis 4]] (2 − 0,5t) dt = [[Strich]] 2t − 0,25t² [[Strich 0 bis 4]]\n~ = (2 · 4 − 0,25 · 4²) − 0\n~ = 8 − 4\n~ = 4 m/s\n\n**Geschwindigkeit nach 4 s:**\n\n~ v(4) = v(0) + 4\n~ = 3 + 4\n~ = 7 m/s\n\nDas sind rund 25 km/h.\n\n> **Fläche unter dem Graphen**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung | m |\n> | a(t) | Änderung von v | m/s |",
     "graphs": [
      {
       "x": "t in s",
@@ -7763,7 +7763,7 @@
    {
     "typ": "text",
     "titel": "Die Zeit ist gesucht",
-    "text": "Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).\n\n**Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 75\n~ 20b − b² = 75\n\n[[Klick]]\n\nDie quadratische Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.\n\n**Welche Lösung passt?**\n\n[[Klick]]\n\nNur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht mehr.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b gleich dem Weg setzen\n> 2. Gleichung nach b lösen\n> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?\n\n**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b)."
+    "text": "Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).\n\n**Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 75\n~ [[Strich]] 20t − t² [[Strich 0 bis b]] = 75\n~ 20b − b² = 75\n\n[[Klick]]\n\nDie quadratische Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.\n\n**Welche Lösung passt?**\n\n[[Klick]]\n\nNur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht mehr.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b gleich dem Weg setzen\n> 2. Gleichung nach b lösen\n> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?\n\n**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b)."
    },
    {
     "typ": "aufgaben",
@@ -7846,7 +7846,7 @@
    {
     "typ": "text",
     "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n~ = 36 − 12x + x²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx\n~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0\n~ = 216 − 216 + 72\n~ = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n~ = 36 − 12x + x²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx\n~ = [[Strich]] 36x − 6x² + [[x³ | 3]] [[Strich 0 bis 6]]\n~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0\n~ = 216 − 216 + 72\n~ = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
     "graphs": [
      {
       "x": "x in m",
@@ -7920,7 +7920,7 @@
    {
     "typ": "text",
     "titel": "Das Volumen eines Kegels",
-    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx\n~ = π · [[∫ 0 bis 6]] 0,25x² dx\n~ = π · ([[0,25 · 6³ | 3]] − 0)\n~ = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx\n~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx\n~ = π · [[r² | h²]] · [[h³ | 3]]\n~ = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** (0,5x)² ist 0,25x², nicht 0,5x².\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6)."
+    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx\n~ = π · [[∫ 0 bis 6]] 0,25x² dx\n~ = π · [[Strich]] [[0,25x³ | 3]] [[Strich 0 bis 6]]\n~ = π · ([[0,25 · 6³ | 3]] − 0)\n~ = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx\n~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx\n~ = π · [[r² | h²]] · [[Strich]] [[x³ | 3]] [[Strich 0 bis h]]\n~ = π · [[r² | h²]] · [[h³ | 3]]\n~ = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** (0,5x)² ist 0,25x², nicht 0,5x².\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6)."
    },
    {
     "typ": "aufgaben",
@@ -7934,7 +7934,7 @@
    {
     "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx\n~ = π · (b² − 0)\n~ = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx\n~ = π · [[Strich]] x² [[Strich 0 bis b]]\n~ = π · (b² − 0)\n~ = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
    },
    {
     "typ": "aufgaben",
@@ -8013,7 +8013,7 @@
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Eine Stammfunktion von P ist W(t) = 1,2t² − [[t³ | 15]].\n\n~ [[∫ 0 bis 12]] P(t) dt = W(12) − W(0)\n~ = (1,2 · 12² − [[12³ | 15]]) − 0\n~ = 172,8 − 115,2\n~ = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = [[Strich]] 1,2t² − [[t³ | 15]] [[Strich 0 bis 12]]\n~ = (1,2 · 12² − [[12³ | 15]]) − 0\n~ = 172,8 − 115,2\n~ = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -8062,7 +8062,7 @@
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds\n~ = 200 · 0,5² − 0\n~ = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
+    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds\n~ = [[Strich]] 200s² [[Strich 0 bis 0,5]]\n~ = 200 · 0,5² − 0\n~ = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
     "graphs": [
      {
       "x": "s in m",
@@ -8104,7 +8104,7 @@
    {
     "typ": "text",
     "titel": "Wasser im Tank",
-    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] z(t) dt = (3 · 20² − 0,1 · 20³) − 0\n~ = 1200 − 800\n~ = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
+    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = [[Strich]] 3t² − 0,1t³ [[Strich 0 bis 20]]\n~ = (3 · 20² − 0,1 · 20³) − 0\n~ = 1200 − 800\n~ = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
     "graphs": [
      {
       "x": "t in min",
@@ -8145,7 +8145,7 @@
    {
     "typ": "text",
     "titel": "Zufluss und Abfluss",
-    "text": "Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate\n\n~ r(t) = 30 − 2t − 10\n~ = 20 − 2t\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank, und wie viel ist es?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] r(t) dt = 200 + (20 · 10 − 10²) − 0\n~ = 200 + 100\n~ = 300 Liter\n\n[[Klick]]\n\n**Wie viel ist nach 15 Minuten im Tank?**\n\n[[Klick]]\n\n~ [[∫ 10 bis 15]] r(t) dt = (20 · 15 − 15²) − (20 · 10 − 10²)\n~ = 75 − 100\n~ = −25 Liter\n~~\n~ 300 − 25 = 275 Liter\n\n> **Zufluss und Abfluss**\n> | Rate | Bestand | Fläche |\n> | r(t) > 0 | nimmt zu | positiv |\n> | r(t) < 0 | nimmt ab | negativ |\n> Wechselt r von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum (NEW-Trick)."
+    "text": "Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate\n\n~ r(t) = 30 − 2t − 10\n~ = 20 − 2t\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank, und wie viel ist es?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + [[Strich]] 20t − t² [[Strich 0 bis 10]]\n~ = 200 + (200 − 100) − 0\n~ = 300 Liter\n\n[[Klick]]\n\n**Wie viel ist nach 15 Minuten im Tank?**\n\n[[Klick]]\n\n~ [[∫ 10 bis 15]] (20 − 2t) dt = [[Strich]] 20t − t² [[Strich 10 bis 15]]\n~ = (300 − 225) − (200 − 100)\n~ = 75 − 100\n~ = −25 Liter\n~~\n~ 300 − 25 = 275 Liter\n\n> **Zufluss und Abfluss**\n> | Rate | Bestand | Fläche |\n> | r(t) > 0 | nimmt zu | positiv |\n> | r(t) < 0 | nimmt ab | negativ |\n> Wechselt r von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum (NEW-Trick)."
    },
    {
     "typ": "text",
@@ -8591,7 +8591,7 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~ f(x) = 0,06x − 0,006x²\n~ F(x) = 0,03x² − 0,002x³\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] f(x) dx\n~ = F(4) − F(0)\n~ = 0,352 − 0\n~ = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = F(6) − F(4)\n~ = 0,648 − 0,352\n~ = 0,296\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = F(b) − F(a)\n> F ist eine Stammfunktion der Dichtefunktion f.",
+    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] (0,06x − 0,006x²) dx\n~ = [[Strich]] 0,03x² − 0,002x³ [[Strich 0 bis 4]]\n~ = 0,352 − 0\n~ = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = [[Strich]] 0,03x² − 0,002x³ [[Strich 4 bis 6]]\n~ = 0,648 − 0,352\n~ = 0,296\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a)\n> F ist eine Stammfunktion der Dichtefunktion f.",
     "graphs": [
      {
       "x": "x in h nach 8 Uhr",
@@ -8663,7 +8663,7 @@
    {
     "typ": "text",
     "titel": "Parameter bestimmen",
-    "text": "**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie ganze Fläche muss 1 sein:\n\n~ [[∫ 0 bis 3]] c · x² dx = 1\n~ c · [[3³ | 3]] = 1\n~ 9c = 1 | : 9\n~ c = [[1 | 9]]\n\n> **Parameter einer Dichtefunktion**\n> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.",
+    "text": "**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie ganze Fläche muss 1 sein:\n\n~ [[∫ 0 bis 3]] c · x² dx = 1\n~ [[Strich]] c · [[x³ | 3]] [[Strich 0 bis 3]] = 1\n~ 9c = 1 | : 9\n~ c = [[1 | 9]]\n\n> **Parameter einer Dichtefunktion**\n> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.",
     "graphs": [
      {
       "x": "x",

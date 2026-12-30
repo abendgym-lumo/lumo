@@ -560,7 +560,7 @@ T('Das bestimmte Integral', """Beim unbestimmten Integral kommt eine Funktion mi
 
 > **Bestimmtes Integral**
 > F ist eine Stammfunktion von f:
-> ~ [[∫ a bis b]] f(x) dx = [[Klammer]] F(x) [[Klammer a bis b]] = F(b) − F(a)
+> ~ [[∫ a bis b]] f(x) dx = [[Strich]] F(x) [[Strich a bis b]] = F(b) − F(a)
 > a heißt untere Grenze, b obere Grenze.
 
 **Berechne [[∫ 1 bis 3]] 2x dx.**
@@ -569,7 +569,7 @@ T('Das bestimmte Integral', """Beim unbestimmten Integral kommt eine Funktion mi
 
 Schreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:
 
-~ [[∫ 1 bis 3]] 2x dx = [[Klammer]] x² [[Klammer 1 bis 3]]
+~ [[∫ 1 bis 3]] 2x dx = [[Strich]] x² [[Strich 1 bis 3]]
 ~ = 3² − 1²
 ~ = 8
 
@@ -587,7 +587,7 @@ C fällt beim Subtrahieren weg:
 
 Setz negative Zahlen immer in Klammern ein:
 
-~ [[∫ −1 bis 2]] 3x² dx = [[Klammer]] x³ [[Klammer −1 bis 2]]
+~ [[∫ −1 bis 2]] 3x² dx = [[Strich]] x³ [[Strich −1 bis 2]]
 ~ = 2³ − (−1)³
 ~ = 8 − (−1)
 ~ = 9
@@ -634,7 +634,7 @@ Der Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (
 Das Tor reicht von x = 0 bis x = 4:
 
 ~ A = [[∫ 0 bis 4]] (4x − x²) dx
-~ = [[Klammer]] 2x² − [[x³ | 3]] [[Klammer 0 bis 4]]
+~ = [[Strich]] 2x² − [[x³ | 3]] [[Strich 0 bis 4]]
 ~ = (2 · 4² − [[4³ | 3]]) − 0
 ~ = 32 − [[64 | 3]]
 ~ = [[32 | 3]] ≈ 10,67 m²
@@ -672,7 +672,7 @@ T('Eine Grenze ist gesucht', """**Für welche obere Grenze b > 0 gilt [[∫ 0 bi
 Rechne mit b wie mit einer Zahl:
 
 ~ [[∫ 0 bis b]] x² dx = 72
-~ [[Klammer]] [[x³ | 3]] [[Klammer 0 bis b]] = 72
+~ [[Strich]] [[x³ | 3]] [[Strich 0 bis b]] = 72
 ~ [[b³ | 3]] − 0 = 72 | · 3
 ~ b³ = 216 | ∛
 ~ b = 6
@@ -690,7 +690,7 @@ T('Ein Parameter ist gesucht', """Der Graph von f(x) = x² + c begrenzt mit der 
 Auch c wird integriert, daraus wird c · x:
 
 ~ [[∫ 0 bis 3]] (x² + c) dx = 15
-~ [[Klammer]] [[x³ | 3]] + c · x [[Klammer 0 bis 3]] = 15
+~ [[Strich]] [[x³ | 3]] + c · x [[Strich 0 bis 3]] = 15
 ~ (9 + 3c) − 0 = 15 | − 9
 ~ 3c = 6 | : 3
 ~ c = 2
@@ -774,7 +774,7 @@ Von Nullstelle zu Nullstelle:
 
 [[Klick]]
 
-~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Klammer]] [[x³ | 3]] − 2x² [[Klammer 0 bis 4]]
+~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Strich]] [[x³ | 3]] − 2x² [[Strich 0 bis 4]]
 ~ = ([[64 | 3]] − 32) − 0
 ~ = −[[32 | 3]] ≈ −10,67
 
@@ -811,11 +811,11 @@ Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gle
 
 **Teilintegrale:**
 
-~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 0 bis 2]]
+~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 0 bis 2]]
 ~ = ([[8 | 3]] − 4) − 0
 ~ = −[[4 | 3]]
 ~~
-~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 2 bis 3]]
+~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 2 bis 3]]
 ~ = (9 − 9) − (−[[4 | 3]])
 ~ = [[4 | 3]]
 
@@ -898,7 +898,7 @@ T('Das Logo berechnen', """[[Grafik 1]]
 **Flächeninhalt:**
 
 ~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
-~ = [[Klammer]] 6x − 0,5x³ [[Klammer −2 bis 2]]
+~ = [[Strich]] 6x − 0,5x³ [[Strich −2 bis 2]]
 ~ = (12 − 4) − (−12 + 4)
 ~ = 8 − (−8)
 ~ = 16
@@ -926,11 +926,11 @@ Bei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ,
 
 **Teilintegrale:**
 
-~ [[∫ −1 bis 0]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer −1 bis 0]]
+~ [[∫ −1 bis 0]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich −1 bis 0]]
 ~ = 0 − ([[1 | 4]] − [[1 | 2]])
 ~ = [[1 | 4]]
 ~~
-~ [[∫ 0 bis 1]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer 0 bis 1]]
+~ [[∫ 0 bis 1]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich 0 bis 1]]
 ~ = ([[1 | 4]] − [[1 | 2]]) − 0
 ~ = −[[1 | 4]]
 
@@ -959,11 +959,11 @@ T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x�
 Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
 
 ~ A₁ = [[∫ 0 bis 1]] x² dx
-~ = [[Klammer]] [[x³ | 3]] [[Klammer 0 bis 1]]
+~ = [[Strich]] [[x³ | 3]] [[Strich 0 bis 1]]
 ~ = [[1 | 3]]
 ~~
 ~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx
-~ = [[Klammer]] −[[x² | 2]] + 2x [[Klammer 1 bis 2]]
+~ = [[Strich]] −[[x² | 2]] + 2x [[Strich 1 bis 2]]
 ~ = (−2 + 4) − (−[[1 | 2]] + 2)
 ~ = [[1 | 2]]
 
@@ -1067,9 +1067,7 @@ T('Die Fahrt der Bim berechnen', """**Wie weit sind die beiden Haltestellen vone
 
 [[Grafik 1]]
 
-Eine Stammfunktion von v(t) = 0,6t − 0,01t² ist s(t) = 0,3t² − [[t³ | 300]].
-
-~ [[∫ 0 bis 60]] v(t) dt = s(60) − s(0)
+~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = [[Strich]] 0,3t² − [[t³ | 300]] [[Strich 0 bis 60]]
 ~ = (0,3 · 60² − [[60³ | 300]]) − 0
 ~ = 1080 − 720
 ~ = 360 m
@@ -1109,13 +1107,11 @@ Der Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am h
 
 [[Bild wurf-ball]]
 
-Eine Stammfunktion ist s(t) = 15t − 5t².
-
-~ [[∫ 0 bis 1,5]] v(t) dt = s(1,5) − s(0)
+~ [[∫ 0 bis 1,5]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 0 bis 1,5]]
 ~ = 11,25 − 0
 ~ = 11,25 m
 
-~ [[∫ 1,5 bis 3]] v(t) dt = s(3) − s(1,5)
+~ [[∫ 1,5 bis 3]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 1,5 bis 3]]
 ~ = 0 − 11,25
 ~ = −11,25 m
 
@@ -1139,9 +1135,10 @@ Zum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleu
 
 [[Klick]]
 
-**Zunahme der Geschwindigkeit** mit der Stammfunktion 2t − 0,25t²:
+**Zunahme der Geschwindigkeit:**
 
-~ [[∫ 0 bis 4]] (2 − 0,5t) dt = (2 · 4 − 0,25 · 4²) − 0
+~ [[∫ 0 bis 4]] (2 − 0,5t) dt = [[Strich]] 2t − 0,25t² [[Strich 0 bis 4]]
+~ = (2 · 4 − 0,25 · 4²) − 0
 ~ = 8 − 4
 ~ = 4 m/s
 
@@ -1167,6 +1164,7 @@ T('Die Zeit ist gesucht', """Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(
 [[Klick]]
 
 ~ [[∫ 0 bis b]] (20 − 2t) dt = 75
+~ [[Strich]] 20t − t² [[Strich 0 bis b]] = 75
 ~ 20b − b² = 75
 
 [[Klick]]
@@ -1294,6 +1292,7 @@ Der Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m 
 [[Klick]]
 
 ~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx
+~ = [[Strich]] 36x − 6x² + [[x³ | 3]] [[Strich 0 bis 6]]
 ~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0
 ~ = 216 − 216 + 72
 ~ = 72 m³
@@ -1338,6 +1337,7 @@ T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der 
 
 ~ V = π · [[∫ 0 bis 6]] (0,5x)² dx
 ~ = π · [[∫ 0 bis 6]] 0,25x² dx
+~ = π · [[Strich]] [[0,25x³ | 3]] [[Strich 0 bis 6]]
 ~ = π · ([[0,25 · 6³ | 3]] − 0)
 ~ = 18π
 [[Spalte]]
@@ -1345,6 +1345,7 @@ T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der 
 
 ~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx
 ~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx
+~ = π · [[r² | h²]] · [[Strich]] [[x³ | 3]] [[Strich 0 bis h]]
 ~ = π · [[r² | h²]] · [[h³ | 3]]
 ~ = [[r² · π · h | 3]]
 [[/Spalten]]
@@ -1370,6 +1371,7 @@ T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Dreh
 Es ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:
 
 ~ V(b) = π · [[∫ 0 bis b]] 2x dx
+~ = π · [[Strich]] x² [[Strich 0 bis b]]
 ~ = π · (b² − 0)
 ~ = π · b²
 
@@ -1472,9 +1474,9 @@ T('Energie aus der Leistung', """Eine Photovoltaikanlage liefert an einem Sommer
 
 [[Grafik 1]]
 
-Die Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Eine Stammfunktion von P ist W(t) = 1,2t² − [[t³ | 15]].
+Die Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:
 
-~ [[∫ 0 bis 12]] P(t) dt = W(12) − W(0)
+~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = [[Strich]] 1,2t² − [[t³ | 15]] [[Strich 0 bis 12]]
 ~ = (1,2 · 12² − [[12³ | 15]]) − 0
 ~ = 172,8 − 115,2
 ~ = 57,6 kWh
@@ -1511,6 +1513,7 @@ Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnu
 Die Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:
 
 ~ W = [[∫ 0 bis 0,5]] 400s ds
+~ = [[Strich]] 200s² [[Strich 0 bis 0,5]]
 ~ = 200 · 0,5² − 0
 ~ = 50 J
 
@@ -1539,7 +1542,8 @@ T('Wasser im Tank', """Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem T
 
 Die Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:
 
-~ [[∫ 0 bis 20]] z(t) dt = (3 · 20² − 0,1 · 20³) − 0
+~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = [[Strich]] 3t² − 0,1t³ [[Strich 0 bis 20]]
+~ = (3 · 20² − 0,1 · 20³) − 0
 ~ = 1200 − 800
 ~ = 400 Liter
 
@@ -1568,8 +1572,8 @@ T('Zufluss und Abfluss', """Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Rege
 
 Bis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:
 
-~ 200 + [[∫ 0 bis 10]] r(t) dt = 200 + (20 · 10 − 10²) − 0
-~ = 200 + 100
+~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + [[Strich]] 20t − t² [[Strich 0 bis 10]]
+~ = 200 + (200 − 100) − 0
 ~ = 300 Liter
 
 [[Klick]]
@@ -1578,7 +1582,8 @@ Bis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0:
 
 [[Klick]]
 
-~ [[∫ 10 bis 15]] r(t) dt = (20 · 15 − 15²) − (20 · 10 − 10²)
+~ [[∫ 10 bis 15]] (20 − 2t) dt = [[Strich]] 20t − t² [[Strich 10 bis 15]]
+~ = (300 − 225) − (200 − 100)
 ~ = 75 − 100
 ~ = −25 Liter
 ~~
@@ -1981,11 +1986,8 @@ T('Wahrscheinlichkeiten berechnen', """**Wie wahrscheinlich kommt das Paket vor 
 
 12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).
 
-~ f(x) = 0,06x − 0,006x²
-~ F(x) = 0,03x² − 0,002x³
-
-~ P(X ≤ 4) = [[∫ 0 bis 4]] f(x) dx
-~ = F(4) − F(0)
+~ P(X ≤ 4) = [[∫ 0 bis 4]] (0,06x − 0,006x²) dx
+~ = [[Strich]] 0,03x² − 0,002x³ [[Strich 0 bis 4]]
 ~ = 0,352 − 0
 ~ = 0,352
 
@@ -1997,7 +1999,7 @@ Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 
 [[Grafik 2]]
 
-~ P(4 ≤ X ≤ 6) = F(6) − F(4)
+~ P(4 ≤ X ≤ 6) = [[Strich]] 0,03x² − 0,002x³ [[Strich 4 bis 6]]
 ~ = 0,648 − 0,352
 ~ = 0,296
 
@@ -2008,7 +2010,7 @@ Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 Nein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.
 
 > **Wahrscheinlichkeit = Fläche, nicht Funktionswert**
-> ~ P(a ≤ X ≤ b) = F(b) − F(a)
+> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a)
 > F ist eine Stammfunktion der Dichtefunktion f.""", [g_paket, g_paket2])
 
 A('Übung 2', ['m7-sz-paket', 'm7-sz-genau'])
@@ -2042,7 +2044,7 @@ T('Parameter bestimmen', """**Für welches c ist f(x) = c · x² für 0 ≤ x �
 Die ganze Fläche muss 1 sein:
 
 ~ [[∫ 0 bis 3]] c · x² dx = 1
-~ c · [[3³ | 3]] = 1
+~ [[Strich]] c · [[x³ | 3]] [[Strich 0 bis 3]] = 1
 ~ 9c = 1 | : 9
 ~ c = [[1 | 9]]
 
