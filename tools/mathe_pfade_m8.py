@@ -149,7 +149,15 @@ Die Fläche wird um 21 % größer.
 > Eine Größe, die sich um p % ändert, ersetzt man durch ihr Vielfaches:
 > ~ p % mehr: neu = alt · (1 + [[p | 100]])
 > ~ p % weniger: neu = alt · (1 − [[p | 100]])
-> Dann den Faktor vor der alten Formel ablesen.""")
+> Dann den Faktor vor der alten Formel ablesen.
+
+[[Klick]]
+
+> **Technologie: Formel umformen**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) |
+> Zwischen zwei Variablen immer ein Malzeichen tippen.
+> Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f.""")
 
 A('Anwenden: Terme und Formeln', ['m8-ag-term-verein', 'm8-ag-formel-wurzel'])
 A(MT, ['m8-ag-mt-kegel-prozent', 'm8-ag-mt-t2-flyer'])
@@ -191,7 +199,13 @@ Bei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.
 > Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Zeichen um.
 > | Lösung | Intervall |
 > | x > a | (a; ∞), a gehört nicht dazu |
-> | x ≤ a | (−∞; a], a gehört dazu |""")
+> | x ≤ a | (−∞; a], a gehört dazu |
+
+[[Klick]]
+
+> **Technologie: Ungleichung lösen**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) |""")
 
 A('Anwenden: Gleichungen und Ungleichungen', ['m8-ag-gl-mischung', 'm8-ag-ungl-ganz'])
 
@@ -208,38 +222,53 @@ k ist der Preis eines Kaffees, u der Preis eines Kuchens, beide in Euro.
 
 [[Klick]]
 
-Aus I folgt u = 11 − 2k, eingesetzt in II:
+[[Spalten Linie]]
+
+**Einsetzen:** u = 11 − 2k in II
 
 ~ k + 2 · (11 − 2k) = 13
 ~ 22 − 3k = 13 | − 22
 ~ −3k = −9 | : (−3)
 ~ k = 3
 
+[[Spalte]]
+
+**Eliminieren:** I mal (−2), addieren
+
+~ −2 · I: −4k − 2u = −22
+~ II: k + 2u = 13
+~ I + II: −3k = −9 | : (−3)
+~ k = 3
+
+[[/Spalten]]
+
 Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 
-> **Gleichungssysteme lösen**
-> | Verfahren | Idee |
-> | Einsetzen | eine Variable ausdrücken und in die andere Gleichung einsetzen |
-> | Gleichsetzen | beide Gleichungen nach derselben Variablen auflösen |
-> | Addieren | Vielfache addieren, sodass eine Variable wegfällt |""")
+[[Klick]]
 
-T('Lösungsfälle bei Gleichungssystemen', """**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Lösung des Systems ist ihr gemeinsamer Punkt.
+> **Technologie: Gleichungssystem lösen**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve(2k+u=11 and k+2u=13,{k,u}) |
+> Keine Lösung: GeoGebra zeigt { }, der TI-Nspire false.""")
+
+T('Lösungsfälle bei Gleichungssystemen', """**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Zahlen vor x und y sind die Koordinaten ihres Normalvektors. Die Lösung des Systems ist der gemeinsame Punkt der Geraden.
 
 > **Lösungsfälle**
 > ~~
 > **schneidend**
 > [[Skizze wk-schneidend]]
 > genau eine Lösung
+> Normalvektoren nicht parallel
 > ~~
 > **parallel und verschieden**
 > [[Skizze wk-parallel]]
-> keine Lösung
-> falsche Aussage wie 0 = 4
+> keine Lösung (0 = 4)
+> Normalvektoren parallel
 > ~~
 > **ident**
 > [[Skizze wk-ident]]
-> unendlich viele Lösungen
-> wahre Aussage 0 = 0
+> unendlich viele (0 = 0)
+> Normalvektoren parallel
 
 [[Klick]]
 
@@ -248,13 +277,19 @@ T('Lösungsfälle bei Gleichungssystemen', """**Querverbindung:** Jede Gleichung
 ~ I: x − 2y = 3
 ~ II: −2x + a · y = b
 
+[[Animation m8-lgs]]
+
 [[Klick]]
 
-II muss ein Vielfaches von I sein. Aus x wird −2x, also ist der Faktor −2:
+Zuerst müssen die Normalvektoren parallel sein. Aus 1 wird −2, also ist der Faktor −2:
 
-~ −2 · I: −2x + 4y = −6
+~ [[vek −2; a]] = −2 · [[vek 1; −2]] ⇒ a = 4
 
-Man braucht a = 4 und b = −6. Bei a = 4 und b ≠ −6 gibt es keine Lösung, bei a ≠ 4 genau eine.""")
+[[Klick]]
+
+Dann muss auch die rechte Seite das −2-Fache sein: b = −2 · 3 = −6.
+
+Bei a = 4 und b ≠ −6 gibt es keine Lösung, bei a ≠ 4 genau eine.""")
 
 A('Anwenden: Zwei Angebote vergleichen', ['m8-fa-schnitt-ausserhalb'])
 A(MT, ['m8-ag-mt-ungl-param', 'm8-ag-mt-lgs-2aus5', 'm8-ag-mt-t2-konzert'])
@@ -266,9 +301,11 @@ PFAD('gleichungen', 'Lineare Gleichungen, Ungleichungen und Gleichungssysteme',
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 T('Funktionen', """**Ein Rechteck hat den Umfang 20 m. Welche Fläche hat es, wenn es x Meter breit ist?**
 
-[[Bild fk-ueberblick]]
+[[Animation m8-rechteck]]
 
-A(x) = x · (10 − x). Jede Breite x ergibt genau eine Fläche A(x).
+[[Klick]]
+
+Breite und Höhe ergeben zusammen 10 m, also ist A(x) = x · (10 − x). Jede Breite x ergibt genau eine Fläche A(x).
 
 | Schreibweise | [[+]] Bedeutung |
 | A(3) = 21 | 3 m breit, 21 m² groß |
@@ -289,19 +326,23 @@ T('Eigenschaften am Graphen', """**Was kann man am Graphen von f ablesen?**
 
 [[Grafik 1]]
 
-| Eigenschaft | [[+]] hier |
-| Nullstellen | −4 und 2 |
-| Schnitt mit der y-Achse | f(0) = 2 |
-| Hochpunkt, Tiefpunkt | H(−2 | 4), T(2 | 0) |
-| Extremstellen | x = −2 und x = 2 |
-| streng monoton fallend | für −2 ≤ x ≤ 2 |
-| f(x) < 0 | für x < −4 |""", [g_eig])
+| Eigenschaft | [[+]] am Graphen | [[++]] Rechnung |
+| Nullstellen | −4 und 2 | f(x) = 0 lösen |
+| Schnitt mit der y-Achse | (0 | 2) | f(0) berechnen |
+| Extrem­stellen | −2 und 2 | f′(x) = 0 lösen |
+| Hochpunkt | H(−2 | 4) | f′(x) = 0, f″(x) < 0 |
+| Tiefpunkt | T(2 | 0) | f′(x) = 0, f″(x) > 0 |
+| streng monoton steigend | für x ≤ −2 und für x ≥ 2 | f′(x) > 0 lösen |
+| streng monoton fallend | für −2 ≤ x ≤ 2 | f′(x) < 0 lösen |
+| negative Werte | für x < −4 | f(x) < 0 lösen |
+
+**Querverbindung:** f′(x) ist die Steigung des Graphen, f″(x) beschreibt die Krümmung.""", [g_eig])
 
 A('Anwenden: Eigenschaften ablesen', ['m8-fa-eigenschaften'])
 
 T('Lineare Funktionen', """**Wofür stehen k und d?**
 
-[[Bild lf-allg]]
+[[Bild lf-m8]]
 
 [[Klick]]
 
@@ -311,6 +352,10 @@ T('Lineare Funktionen', """**Wofür stehen k und d?**
 > | d = f(0) | Wert am Anfang, Schnitt mit der y-Achse |
 > | k | Änderung, wenn x um 1 größer wird |
 > ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]
+> k ist die **mittlere Änderungsrate** in [x₁; x₂].
+> φ ist der **Steigungswinkel**.
+> ~ k = tan φ
+> ~ φ = tan⁻¹(k)
 > Bei d = 0 ist f(x) = k · x **direkt proportional**.
 
 [[Klick]]
@@ -321,7 +366,27 @@ Aus einem Tank fließt Wasser: V(t) = −4t + 50 (t in Minuten, V(t) in Litern).
 
 Am Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.
 
-**Querverbindung:** k ist die Ableitung einer linearen Funktion: f′(x) = k. Die momentane Änderungsrate ist überall gleich groß.""")
+[[Klick]]
+
+**Wo kommt k noch vor?**
+
+| Querverbindung | [[+]] Zusammenhang mit k |
+| Änderungsmaße | mittlere Änderungsrate in jedem Intervall gleich k |
+| Ableitung | f′(x) = k für jedes x |
+| Trigonometrie | tan φ = k, denn Δf ist die Gegenkathete und Δx die Ankathete von φ |
+
+[[Klick]]
+
+**Welche lineare Funktion geht durch die Punkte (2 | 3) und (6 | 5)? Wie groß ist φ?**
+
+[[Klick]]
+
+> **Technologie: Gerade durch zwei Punkte**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Ansatz | f(x) := k*x + d | f(x):=k*x+d |
+> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve(f(2)=3 and f(6)=5,{k,d}) |
+> | φ in Grad | atand(0.5) | tan⁻¹(0.5) |
+> Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°.""")
 
 A('Anwenden: Lineare Funktionen', ['m8-fa-temp-hoehe', 'm8-fa-lin-param-punkte'])
 
@@ -347,11 +412,11 @@ T('Funktionstypen im Überblick', """[[Bild m8-typen]]
 > | Sinus­funktion | wiederholt sich |""")
 
 A('Anwenden: Funktionstypen erkennen', ['m8-fa-pk-typen-zuord'])
-A(MT, ['m8-fa-mt-typen-2aus5', 'm8-fa-mt-t2-gletscher'])
+A(MT, ['m8-fa-lin-param-aufstellen', 'm8-fa-mt-typen-2aus5', 'm8-fa-mt-t2-gletscher'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, Funktionstypen im Überblick (FA 1, FA 2).',
      ['m-lf-graph', 'm8-fa-funktion-2aus5', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-zuord',
-      'm8-fa-pk-typ-verdopplung', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param', 'm8-fa-fkt-tr-temperatur'], v=8, pkv=5)
+      'm8-fa-pk-typ-verdopplung', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param', 'm8-fa-fkt-tr-temperatur'], v=9, pkv=5)
 
 # ---------------------------------------------------------------- 4 Quadratische Gleichungen und Funktionen
 T('Quadratische Gleichungen lösen', """**Wie kommt man jeweils am schnellsten zur Lösung?**
@@ -367,7 +432,13 @@ T('Quadratische Gleichungen lösen', """**Wie kommt man jeweils am schnellsten z
 > Die Gleichung a · x² + b · x + c = 0 hat die Lösungen
 > ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]
 > Bei x² + p · x + q = 0 ist a = 1, b = p und c = q.
-> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus.""")
+> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus.
+
+[[Klick]]
+
+> **Technologie: quadratische Gleichung**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) |""")
 
 T('Satz von Vieta', """**Welche Gleichung x² + p · x + q = 0 hat die Lösungen −2 und 5?**
 
@@ -454,7 +525,15 @@ T('Der Scheitel', """**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**
 
 [[Klick]]
 
-Die zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).""")
+Die zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).
+
+[[Klick]]
+
+> **Technologie: Scheitel**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 |
+> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |
+> | y-Wert | f(3) | f(3) |""")
 
 A('Anwenden: Parabeln', ['m8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 A(MT, ['m8-ag-mt-qg-keine', 'm8-fa-mt-t2-brunnen'])
@@ -534,7 +613,14 @@ T('Polynomfunktionen', """**Was verrät der Term f(x) = 0,5 · x · (x − 2) ·
 > ~ f(x) = a · (x − x₁) · (x − x₂) · …
 > a bekommt man aus einem weiteren Punkt.
 
-**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.""", [g_poly])
+**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.
+
+[[Klick]]
+
+> **Technologie: Polynomfunktion**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) |
+> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) |""", [g_poly])
 
 A('Anwenden: Polynomfunktionen', ['m8-fa-poly-graph4', 'm8-fa-poly-2aus5'])
 A(MT, ['m8-fa-mt-poly-term', 'm8-fa-mt-t2-gewinn'])
@@ -611,7 +697,15 @@ Nach knapp 5 Jahren ist das Handy nur noch 150 € wert.
 > ~ Verdopplungszeit: a[[^τ]] = 2
 > Beide hängen nicht vom Startzeitpunkt ab.
 > Einen Zeitpunkt berechnet man mit dem Logarithmus:
-> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]""", [g_handy])
+> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]
+
+[[Klick]]
+
+> **Technologie: Faktor und Zeitpunkt**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |
+> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |
+> Für den Faktor zählt nur die positive Lösung.""", [g_handy])
 
 A('Anwenden: Halbwertszeit und Verdopplungszeit', ['m8-fa-exp-tr-caesium', 'm8-fa-exp-param-t'])
 
@@ -647,7 +741,13 @@ xₙ ist die Anzahl nach n Jahren. 60 % bleiben, 300 kommen dazu:
 ~ 0,4 · x = 300 | : 0,4
 ~ x = 750
 
-Die Anzahl nähert sich 750.""")
+Die Anzahl nähert sich 750.
+
+[[Klick]]
+
+> **Technologie: Differenzengleichung**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … |""")
 
 A('Anwenden: Differenzengleichungen', ['m8-an-dg-2aus5'])
 A(MT, ['m8-fa-mt-exp-2aus5', 'm8-fa-mt-t2-koffein'])
@@ -675,7 +775,15 @@ Das Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.
 > ~ Skalarprodukt: [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
 > ~ normal: [[→a]] · [[→b]] = 0
 > ~ parallel: [[→b]] = r · [[→a]]
-> In der Ebene fällt die dritte Koordinate weg.""")
+> In der Ebene fällt die dritte Koordinate weg.
+
+[[Klick]]
+
+> **Technologie: Vektoren**
+> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |
+> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |
+> | Länge | Länge(a) | norm(a) |
+> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |""")
 
 T('Punkte und Vektoren', """> **Punkte und Vektoren**
 > | gesucht | Formel |
@@ -779,7 +887,14 @@ Aus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.
 
 [[Klick]]
 
-**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.""")
+**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.
+
+[[Klick]]
+
+> **Technologie: Schnittpunkt**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve(1+t=1+2s and 2t=3+s and 4-t=1+s,{t,s}) |
+> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false.""")
 
 A('Anwenden: Lage im Raum', ['m8-ag-ger3d-lage'])
 A(MT, ['m8-ag-mt-vek-dreieck', 'm8-ag-mt-t2-schiffe'])
@@ -834,7 +949,15 @@ T('Steigung und Steigungswinkel', """**Wie hängen Steigung und Steigungswinkel 
 
 ~ φ = tan⁻¹(0,12) ≈ 6,8°
 
-**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).""")
+**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).
+
+[[Klick]]
+
+> **Technologie: Winkelfunktionen**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |
+> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |
+> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß.""")
 
 A('Anwenden: Dreieck und Steigung', ['m8-ag-trig-turm', 'm8-ag-steig-param'])
 
@@ -982,7 +1105,15 @@ T('Ableitungsregeln', """**Wie lautet die Ableitung?**
 > ~ (cos x)′ = −sin x
 > ~ (eˣ)′ = eˣ
 
-**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.""")
+**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.
+
+[[Klick]]
+
+> **Technologie: Ableitung**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Funktion | f(x) := 4x^3 - 5x + 7 | f(x):=4x^3-5x+7 |
+> | Ableitung | f'(x) | d(f(x),x) |
+> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |""")
 
 A('Anwenden: Ableitungsregeln', ['m8-an-kette'])
 A(MT, ['m8-an-mt-speicher-2aus5', 'm8-an-mt-t2-oel'])
@@ -1038,7 +1169,16 @@ f″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).
 
 Dort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.
 
-[[/Spalten]]""")
+[[/Spalten]]
+
+[[Klick]]
+
+> **Technologie: besondere Punkte**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |
+> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |
+> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |
+> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |""")
 
 A('Anwenden: Bedingungen lesen', ['m8-an-max-2aus5'])
 
@@ -1086,7 +1226,14 @@ T('Eigenschaften in Gleichungen übersetzen', """**Welche Gleichung steckt in je
 ~ II: f(2) = 5 ⇒ 4a + 2b + c = 5
 ~ III: f′(2) = 0 ⇒ 4a + b = 0
 
-Die Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.""")
+Die Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.
+
+[[Klick]]
+
+> **Technologie: Funktion aus Eigenschaften**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |
+> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve(f(0)=1 and f(2)=5 and g(2)=0,{a,b,c}) |""")
 
 A('Anwenden: Bedingungen aufstellen', ['m8-an-bed-zuord'])
 A(MT, ['m8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
@@ -1150,9 +1297,14 @@ T('Fläche oder Integral?', """**Ist der Flächeninhalt der gefärbten Flächen 
 
 Nein. Mit Technologie:
 
-~ Integral: [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]
-~~
-~ Fläche: [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx = [[2 | 3]] + [[4 | 3]] = 2
+**Integral:**
+
+~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]
+
+**Flächeninhalt:**
+
+~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx
+~ A = [[2 | 3]] + [[4 | 3]] = 2
 
 Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.
 
@@ -1163,7 +1315,14 @@ Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie daz
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
 > **Oberfunktion − Unterfunktion**
 > ~~
-> [[Skizze fb-zwischen]]""", [g_fl])
+> [[Skizze fb-zwischen]]
+
+[[Klick]]
+
+> **Technologie: Integral und Fläche**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |
+> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |""", [g_fl])
 
 A('Anwenden: Integral und Fläche', ['m8-an-int-regeln', 'm8-an-int-flaeche'])
 
@@ -1189,7 +1348,22 @@ Das Rad fährt in den ersten 5 Sekunden 25 m weit.
 > | F in N | m | Arbeit in J |
 > | A(x) in cm² | cm | Volumen in cm³ |
 > **Mittelwert** von f im Intervall [a; b]:
-> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx""", [g_rad])
+> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx
+
+[[Klick]]
+
+**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**
+
+[[Klick]]
+
+~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6
+
+Nach 6 Sekunden.
+
+> **Technologie: Grenze gesucht**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |
+> Hier zählt nur die positive Lösung.""", [g_rad])
 
 A('Anwenden: Integral deuten', ['m8-an-int-deuten'])
 A(MT, ['m8-an-mt-int-2aus5', 'm8-an-mt-t2-solar'])
@@ -1264,7 +1438,17 @@ Die Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei
 
 | alle Werte | [[+]] x̄ und Median | [[++]] s |
 | + c | + c | bleibt gleich |
-| · k (k > 0) | · k | · k |""")
+| · k (k > 0) | · k | · k |
+
+[[Klick]]
+
+> **Technologie: Kennzahlen**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} |
+> | x̄ | Mittelwert(w) | mean(w) |
+> | Median | Median(w) | median(w) |
+> | s | Standardabweichung(w) | stDevPop(w) |
+> Ergebnis: x̄ = 20, Median 20, s ≈ 1,41""")
 
 A('Anwenden: Kennzahlen', ['m8-ws-kennzahl', 'm8-ws-mt-mittel-neu'])
 
@@ -1395,7 +1579,17 @@ T('Höchstens, mindestens, wie oft?', """In jeder Müslipackung steckt mit der W
 
 ln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.
 
-Bei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.""")
+Bei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.
+
+[[Klick]]
+
+> **Technologie: Binomialverteilung**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |
+> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |
+> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |
+> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |
+> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.""")
 
 A('Anwenden: Binomialverteilung', ['m6-b-term', 'm8-ws-binom-erw'])
 A(MT, ['m8-ws-binom-param', 'm8-ws-mt-t2-kontrolle'])
@@ -1462,7 +1656,15 @@ T('Rechnen mit Technologie', """Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrs
 > | gesucht | Rechnung |
 > | links von a | P(X ≤ a) |
 > | rechts von a | 1 − P(X ≤ a) |
-> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |""")
+> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |
+
+[[Klick]]
+
+> **Technologie: Wahrscheinlichkeit gesucht**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |
+> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |
+> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.""")
 
 T('Grenze gesucht', """Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
 
@@ -1492,10 +1694,12 @@ Links und rechts bleiben je 5 %:
 
 [[/Spalten]]
 
-> **Grenze gesucht (Quantil)**
-> Zuerst die Fläche **links** von der Grenze bestimmen, dann:
-> ~ GeoGebra: InversNormal(μ, σ, p)
-> ~ TI-Nspire: invNorm(p, μ, σ)""")
+> **Technologie: Grenze gesucht**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
+> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
+> | k₂ | InversNormal(500, 4, 0.95) | invNorm(0.95,500,4) |
+> Immer die Fläche **links** von der Grenze eingeben.""")
 
 A('Anwenden: Technologie', ['m8-ws-nv-technik'])
 A(MT, ['m8-ws-mt-nv-sigma', 'm8-ws-mt-t2-eier'])

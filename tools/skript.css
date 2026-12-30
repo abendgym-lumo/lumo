@@ -197,3 +197,15 @@ body.skript-an>*:not(#skript){display:none!important}
 /* Seitenausgleich (skAusgleich) */
 #skBlatt section{zoom:var(--skz,1)}#skBlatt .sk-platz{background-size:calc(5mm/var(--skz,1)) calc(5mm/var(--skz,1))}
 .sk-tab:not(.sk-unten):has(>.sk-mc)>.sk-platz.sk-schmal{flex:1 1 28mm;min-width:28mm}
+/* M8: Technologiebox grün und kompakt; Animation Rechteck breiter */
+#skBlatt .sk-e .merke.tech{background:#f0f7f4;border-color:#2f6f5e;padding:1.5mm 4mm .5mm;margin:2mm 0 2.5mm}
+#skBlatt .sk-e .merke.tech .ptab{margin-bottom:1.2mm}
+#skBlatt .sk-e .merke.tech :is(th,td){padding:.5mm 2mm;font-size:8.6pt}
+#skBlatt .sk-e .merke.tech td{font-size:8.2pt}
+#skBlatt .sk-e .merke.tech p{margin-bottom:.8mm}
+#skBlatt .sk-foto[data-n="m8-rechteck"]{width:calc(112mm*var(--skb,1))}
+#skBlatt .sk-e .graph.gneben:has(svg[aria-label^="Zwei Kaffee und ein Kuchen"]){width:calc(60mm*var(--skb,1))}
+#skBlatt .graph svg[aria-label^="Zwei Kaffee und ein Kuchen"] text{font-size:32px}
+#skBlatt .graph svg[aria-label^="Zahlenmengen als ineinander"] text{font-size:14.5px}
+#skBlatt .sk-e .graph.gneben:has(+.scroll tr:nth-child(9)>td:nth-child(3)){width:calc(60mm*var(--skb,1))}
+#skBlatt .sk-e .graph.gneben+.scroll:has(tr:nth-child(9)) :is(th:nth-child(1),td:nth-child(3)){white-space:nowrap}

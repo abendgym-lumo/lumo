@@ -9223,7 +9223,7 @@
    {
     "typ": "text",
     "titel": "Formeln umformen",
-    "text": "Eine Formel formt man um wie eine Gleichung.\n\n[[Spalten Linie]]\n\n**Trapezfläche: Wie lautet die Formel für c?**\n\n~ A = [[(a + c) · h | 2]] | · 2\n~ 2 · A = (a + c) · h | : h\n~ [[2 · A | h]] = a + c | − a\n~ [[2 · A | h]] − a = c\n\n[[Spalte]]\n\n**Kreisfläche: Der Radius wird um 10 % größer. Wie ändert sich die Fläche?**\n\n~> neu = (1,1 · r)² · π\n~  = 1,1² · r² · π\n~  = 1,21 · A\n\nDie Fläche wird um 21 % größer.\n\n[[/Spalten]]\n\n> **Prozent in Formeln**\n> Eine Größe, die sich um p % ändert, ersetzt man durch ihr Vielfaches:\n> ~ p % mehr: neu = alt · (1 + [[p | 100]])\n> ~ p % weniger: neu = alt · (1 − [[p | 100]])\n> Dann den Faktor vor der alten Formel ablesen."
+    "text": "Eine Formel formt man um wie eine Gleichung.\n\n[[Spalten Linie]]\n\n**Trapezfläche: Wie lautet die Formel für c?**\n\n~ A = [[(a + c) · h | 2]] | · 2\n~ 2 · A = (a + c) · h | : h\n~ [[2 · A | h]] = a + c | − a\n~ [[2 · A | h]] − a = c\n\n[[Spalte]]\n\n**Kreisfläche: Der Radius wird um 10 % größer. Wie ändert sich die Fläche?**\n\n~> neu = (1,1 · r)² · π\n~  = 1,1² · r² · π\n~  = 1,21 · A\n\nDie Fläche wird um 21 % größer.\n\n[[/Spalten]]\n\n> **Prozent in Formeln**\n> Eine Größe, die sich um p % ändert, ersetzt man durch ihr Vielfaches:\n> ~ p % mehr: neu = alt · (1 + [[p | 100]])\n> ~ p % weniger: neu = alt · (1 − [[p | 100]])\n> Dann den Faktor vor der alten Formel ablesen.\n\n[[Klick]]\n\n> **Technologie: Formel umformen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) |\n> Zwischen zwei Variablen immer ein Malzeichen tippen.\n> Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f."
    },
    {
     "typ": "aufgaben",
@@ -9259,7 +9259,7 @@
    {
     "typ": "text",
     "titel": "Gleichungen und Ungleichungen aufstellen",
-    "text": "Ein Fotobuch kostet bei Anbieter A 9 € und dazu 0,60 € pro Seite, bei Anbieter B 0,90 € pro Seite. **Ab wie vielen Seiten ist A günstiger?**\n\n[[Klick]]\n\nx ist die Anzahl der Seiten.\n\n~ 9 + 0,6x < 0,9x | − 0,6x\n~ 9 < 0,3x | : 0,3\n~ 30 < x\n\nBei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.\n\n[[Klick]]\n\n**Und wenn man durch eine negative Zahl dividiert?**\n\n~ 7 − 4x ≤ 15 | − 7\n~ −4x ≤ 8 | : (−4)\n~ x ≥ −2\n~ L = [−2; ∞)\n\n> **Ungleichungen**\n> Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Zeichen um.\n> | Lösung | Intervall |\n> | x > a | (a; ∞), a gehört nicht dazu |\n> | x ≤ a | (−∞; a], a gehört dazu |"
+    "text": "Ein Fotobuch kostet bei Anbieter A 9 € und dazu 0,60 € pro Seite, bei Anbieter B 0,90 € pro Seite. **Ab wie vielen Seiten ist A günstiger?**\n\n[[Klick]]\n\nx ist die Anzahl der Seiten.\n\n~ 9 + 0,6x < 0,9x | − 0,6x\n~ 9 < 0,3x | : 0,3\n~ 30 < x\n\nBei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.\n\n[[Klick]]\n\n**Und wenn man durch eine negative Zahl dividiert?**\n\n~ 7 − 4x ≤ 15 | − 7\n~ −4x ≤ 8 | : (−4)\n~ x ≥ −2\n~ L = [−2; ∞)\n\n> **Ungleichungen**\n> Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Zeichen um.\n> | Lösung | Intervall |\n> | x > a | (a; ∞), a gehört nicht dazu |\n> | x ≤ a | (−∞; a], a gehört dazu |\n\n[[Klick]]\n\n> **Technologie: Ungleichung lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) |"
    },
    {
     "typ": "aufgaben",
@@ -9272,12 +9272,12 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme",
-    "text": "**Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk ist der Preis eines Kaffees, u der Preis eines Kuchens, beide in Euro.\n\n~ I: 2k + u = 11\n~ II: k + 2u = 13\n\n[[Klick]]\n\nAus I folgt u = 11 − 2k, eingesetzt in II:\n\n~ k + 2 · (11 − 2k) = 13\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Gleichungssysteme lösen**\n> | Verfahren | Idee |\n> | Einsetzen | eine Variable ausdrücken und in die andere Gleichung einsetzen |\n> | Gleichsetzen | beide Gleichungen nach derselben Variablen auflösen |\n> | Addieren | Vielfache addieren, sodass eine Variable wegfällt |"
+    "text": "**Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk ist der Preis eines Kaffees, u der Preis eines Kuchens, beide in Euro.\n\n~ I: 2k + u = 11\n~ II: k + 2u = 13\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Einsetzen:** u = 11 − 2k in II\n\n~ k + 2 · (11 − 2k) = 13\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Spalte]]\n\n**Eliminieren:** I mal (−2), addieren\n\n~ −2 · I: −4k − 2u = −22\n~ II: k + 2u = 13\n~ I + II: −3k = −9 | : (−3)\n~ k = 3\n\n[[/Spalten]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n[[Klick]]\n\n> **Technologie: Gleichungssystem lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve(2k+u=11 and k+2u=13,{k,u}) |\n> Keine Lösung: GeoGebra zeigt { }, der TI-Nspire false."
    },
    {
     "typ": "text",
     "titel": "Lösungsfälle bei Gleichungssystemen",
-    "text": "**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Lösung des Systems ist ihr gemeinsamer Punkt.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau eine Lösung\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> keine Lösung\n> falsche Aussage wie 0 = 4\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> unendlich viele Lösungen\n> wahre Aussage 0 = 0\n\n[[Klick]]\n\n**Für welche a und b hat das System unendlich viele Lösungen?**\n\n~ I: x − 2y = 3\n~ II: −2x + a · y = b\n\n[[Klick]]\n\nII muss ein Vielfaches von I sein. Aus x wird −2x, also ist der Faktor −2:\n\n~ −2 · I: −2x + 4y = −6\n\nMan braucht a = 4 und b = −6. Bei a = 4 und b ≠ −6 gibt es keine Lösung, bei a ≠ 4 genau eine."
+    "text": "**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Zahlen vor x und y sind die Koordinaten ihres Normalvektors. Die Lösung des Systems ist der gemeinsame Punkt der Geraden.\n\n> **Lösungsfälle**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> genau eine Lösung\n> Normalvektoren nicht parallel\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> keine Lösung (0 = 4)\n> Normalvektoren parallel\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> unendlich viele (0 = 0)\n> Normalvektoren parallel\n\n[[Klick]]\n\n**Für welche a und b hat das System unendlich viele Lösungen?**\n\n~ I: x − 2y = 3\n~ II: −2x + a · y = b\n\n[[Animation m8-lgs]]\n\n[[Klick]]\n\nZuerst müssen die Normalvektoren parallel sein. Aus 1 wird −2, also ist der Faktor −2:\n\n~ [[vek −2; a]] = −2 · [[vek 1; −2]] ⇒ a = 4\n\n[[Klick]]\n\nDann muss auch die rechte Seite das −2-Fache sein: b = −2 · 3 = −6.\n\nBei a = 4 und b ≠ −6 gibt es keine Lösung, bei a ≠ 4 genau eine."
    },
    {
     "typ": "aufgaben",
@@ -9300,7 +9300,7 @@
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 8,
+  "v": 9,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, Funktionstypen im Überblick (FA 1, FA 2).",
@@ -9308,12 +9308,12 @@
    {
     "typ": "text",
     "titel": "Funktionen",
-    "text": "**Ein Rechteck hat den Umfang 20 m. Welche Fläche hat es, wenn es x Meter breit ist?**\n\n[[Bild fk-ueberblick]]\n\nA(x) = x · (10 − x). Jede Breite x ergibt genau eine Fläche A(x).\n\n| Schreibweise | [[+]] Bedeutung |\n| A(3) = 21 | 3 m breit, 21 m² groß |\n| A(x) = 16 | gesucht sind die Breiten mit 16 m² |\n| A(0) = 0 | keine Breite, keine Fläche |\n\n[[Klick]]\n\n> **Funktion**\n> ordnet jedem x aus der Definitionsmenge D **genau einen** Funktionswert f(x) zu.\n> Jede senkrechte Gerade trifft den Graphen höchstens einmal.\n> Alle Funktionswerte zusammen bilden die Wertemenge W."
+    "text": "**Ein Rechteck hat den Umfang 20 m. Welche Fläche hat es, wenn es x Meter breit ist?**\n\n[[Animation m8-rechteck]]\n\n[[Klick]]\n\nBreite und Höhe ergeben zusammen 10 m, also ist A(x) = x · (10 − x). Jede Breite x ergibt genau eine Fläche A(x).\n\n| Schreibweise | [[+]] Bedeutung |\n| A(3) = 21 | 3 m breit, 21 m² groß |\n| A(x) = 16 | gesucht sind die Breiten mit 16 m² |\n| A(0) = 0 | keine Breite, keine Fläche |\n\n[[Klick]]\n\n> **Funktion**\n> ordnet jedem x aus der Definitionsmenge D **genau einen** Funktionswert f(x) zu.\n> Jede senkrechte Gerade trifft den Graphen höchstens einmal.\n> Alle Funktionswerte zusammen bilden die Wertemenge W."
    },
    {
     "typ": "text",
     "titel": "Eigenschaften am Graphen",
-    "text": "**Was kann man am Graphen von f ablesen?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Nullstellen | −4 und 2 |\n| Schnitt mit der y-Achse | f(0) = 2 |\n| Hochpunkt, Tiefpunkt | H(−2 | 4), T(2 | 0) |\n| Extremstellen | x = −2 und x = 2 |\n| streng monoton fallend | für −2 ≤ x ≤ 2 |\n| f(x) < 0 | für x < −4 |",
+    "text": "**Was kann man am Graphen von f ablesen?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] am Graphen | [[++]] Rechnung |\n| Nullstellen | −4 und 2 | f(x) = 0 lösen |\n| Schnitt mit der y-Achse | (0 | 2) | f(0) berechnen |\n| Extrem­stellen | −2 und 2 | f′(x) = 0 lösen |\n| Hochpunkt | H(−2 | 4) | f′(x) = 0, f″(x) < 0 |\n| Tiefpunkt | T(2 | 0) | f′(x) = 0, f″(x) > 0 |\n| streng monoton steigend | für x ≤ −2 und für x ≥ 2 | f′(x) > 0 lösen |\n| streng monoton fallend | für −2 ≤ x ≤ 2 | f′(x) < 0 lösen |\n| negative Werte | für x < −4 | f(x) < 0 lösen |\n\n**Querverbindung:** f′(x) ist die Steigung des Graphen, f″(x) beschreibt die Krümmung.",
     "graphs": [
      {
       "x": "x",
@@ -9361,7 +9361,7 @@
    {
     "typ": "text",
     "titel": "Lineare Funktionen",
-    "text": "**Wofür stehen k und d?**\n\n[[Bild lf-allg]]\n\n[[Klick]]\n\n> **Lineare Funktion**\n> ~ f(x) = k · x + d\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert am Anfang, Schnitt mit der y-Achse |\n> | k | Änderung, wenn x um 1 größer wird |\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n> Bei d = 0 ist f(x) = k · x **direkt proportional**.\n\n[[Klick]]\n\nAus einem Tank fließt Wasser: V(t) = −4t + 50 (t in Minuten, V(t) in Litern). **Was bedeuten −4 und 50?**\n\n[[Klick]]\n\nAm Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.\n\n**Querverbindung:** k ist die Ableitung einer linearen Funktion: f′(x) = k. Die momentane Änderungsrate ist überall gleich groß."
+    "text": "**Wofür stehen k und d?**\n\n[[Bild lf-m8]]\n\n[[Klick]]\n\n> **Lineare Funktion**\n> ~ f(x) = k · x + d\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert am Anfang, Schnitt mit der y-Achse |\n> | k | Änderung, wenn x um 1 größer wird |\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n> k ist die **mittlere Änderungsrate** in [x₁; x₂].\n> φ ist der **Steigungswinkel**.\n> ~ k = tan φ\n> ~ φ = tan⁻¹(k)\n> Bei d = 0 ist f(x) = k · x **direkt proportional**.\n\n[[Klick]]\n\nAus einem Tank fließt Wasser: V(t) = −4t + 50 (t in Minuten, V(t) in Litern). **Was bedeuten −4 und 50?**\n\n[[Klick]]\n\nAm Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.\n\n[[Klick]]\n\n**Wo kommt k noch vor?**\n\n| Querverbindung | [[+]] Zusammenhang mit k |\n| Änderungsmaße | mittlere Änderungsrate in jedem Intervall gleich k |\n| Ableitung | f′(x) = k für jedes x |\n| Trigonometrie | tan φ = k, denn Δf ist die Gegenkathete und Δx die Ankathete von φ |\n\n[[Klick]]\n\n**Welche lineare Funktion geht durch die Punkte (2 | 3) und (6 | 5)? Wie groß ist φ?**\n\n[[Klick]]\n\n> **Technologie: Gerade durch zwei Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := k*x + d | f(x):=k*x+d |\n> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve(f(2)=3 and f(6)=5,{k,d}) |\n> | φ in Grad | atand(0.5) | tan⁻¹(0.5) |\n> Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°."
    },
    {
     "typ": "aufgaben",
@@ -9387,6 +9387,7 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
+     "m8-fa-lin-param-aufstellen",
      "m8-fa-mt-typen-2aus5",
      "m8-fa-mt-t2-gletscher"
     ]
@@ -9404,7 +9405,7 @@
    {
     "typ": "text",
     "titel": "Quadratische Gleichungen lösen",
-    "text": "**Wie kommt man jeweils am schnellsten zur Lösung?**\n\n| Gleichung | [[+]] schnellster Weg |\n| 2x² − 18 = 0 | Wurzel ziehen: x² = 9, also x = ±3 |\n| x² + 5x = 0 | herausheben: x · (x + 5) = 0, also 0 und −5 |\n| x² − 2x − 8 = 0 | Lösungsformel: x = [[2 ± √(4 + 32) | 2]], also 4 und −2 |\n\n[[Klick]]\n\n> **Lösungsformel**\n> Die Gleichung a · x² + b · x + c = 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n> Bei x² + p · x + q = 0 ist a = 1, b = p und c = q.\n> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus."
+    "text": "**Wie kommt man jeweils am schnellsten zur Lösung?**\n\n| Gleichung | [[+]] schnellster Weg |\n| 2x² − 18 = 0 | Wurzel ziehen: x² = 9, also x = ±3 |\n| x² + 5x = 0 | herausheben: x · (x + 5) = 0, also 0 und −5 |\n| x² − 2x − 8 = 0 | Lösungsformel: x = [[2 ± √(4 + 32) | 2]], also 4 und −2 |\n\n[[Klick]]\n\n> **Lösungsformel**\n> Die Gleichung a · x² + b · x + c = 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n> Bei x² + p · x + q = 0 ist a = 1, b = p und c = q.\n> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus.\n\n[[Klick]]\n\n> **Technologie: quadratische Gleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) |"
    },
    {
     "typ": "text",
@@ -9495,7 +9496,7 @@
    {
     "typ": "text",
     "titel": "Der Scheitel",
-    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4)."
+    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).\n\n[[Klick]]\n\n> **Technologie: Scheitel**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 |\n> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | y-Wert | f(3) | f(3) |"
    },
    {
     "typ": "aufgaben",
@@ -9544,7 +9545,7 @@
    {
     "typ": "text",
     "titel": "Polynomfunktionen",
-    "text": "**Was verrät der Term f(x) = 0,5 · x · (x − 2) · (x + 2)?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Grad | 3, denn ausmultipliziert beginnt der Term mit 0,5x³ |\n| Nullstellen | 0, 2 und −2 |\n| Extremstellen | zwei |\n| Wendestellen | eine |\n\n[[Klick]]\n\n> **Polynomfunktion vom Grad n**\n> | Stellen | Anzahl |\n> | Nullstellen | höchstens n |\n> | Extremstellen | höchstens n − 1 |\n> | Wendestellen | höchstens n − 2 |\n> Ungerader Grad: mindestens eine Nullstelle.\n> **Produktform** mit den Nullstellen x₁, x₂, …:\n> ~ f(x) = a · (x − x₁) · (x − x₂) · …\n> a bekommt man aus einem weiteren Punkt.\n\n**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.",
+    "text": "**Was verrät der Term f(x) = 0,5 · x · (x − 2) · (x + 2)?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Grad | 3, denn ausmultipliziert beginnt der Term mit 0,5x³ |\n| Nullstellen | 0, 2 und −2 |\n| Extremstellen | zwei |\n| Wendestellen | eine |\n\n[[Klick]]\n\n> **Polynomfunktion vom Grad n**\n> | Stellen | Anzahl |\n> | Nullstellen | höchstens n |\n> | Extremstellen | höchstens n − 1 |\n> | Wendestellen | höchstens n − 2 |\n> Ungerader Grad: mindestens eine Nullstelle.\n> **Produktform** mit den Nullstellen x₁, x₂, …:\n> ~ f(x) = a · (x − x₁) · (x − x₂) · …\n> a bekommt man aus einem weiteren Punkt.\n\n**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.\n\n[[Klick]]\n\n> **Technologie: Polynomfunktion**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) |\n> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) |",
     "graphs": [
      {
       "x": "x",
@@ -9637,7 +9638,7 @@
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit",
-    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]",
+    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]\n\n[[Klick]]\n\n> **Technologie: Faktor und Zeitpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |\n> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |\n> Für den Faktor zählt nur die positive Lösung.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -9690,7 +9691,7 @@
    {
     "typ": "text",
     "titel": "Differenzengleichungen",
-    "text": "Eine Bücherei hat 500 Hörbücher. Jedes Jahr werden 40 % ausgemustert und 300 neue gekauft. **Wie viele Hörbücher sind es nach drei Jahren?**\n\n[[Klick]]\n\nxₙ ist die Anzahl nach n Jahren. 60 % bleiben, 300 kommen dazu:\n\n~ xₙ₊₁ = 0,6 · xₙ + 300\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 500 | [[+]] 600 | [[+]] 660 | [[+]] 696 |\n\n[[Klick]]\n\n> **Differenzengleichung**\n> gibt an, wie man aus einem Wert den nächsten berechnet.\n> | Gleichung | Wachstum |\n> | xₙ₊₁ = xₙ + k | linear |\n> | xₙ₊₁ = a · xₙ | exponentiell |\n> | xₙ₊₁ = a · xₙ + b | gemischt |\n> Im Gleichgewicht ändert sich nichts mehr:\n> ~ x = a · x + b\n\n[[Klick]]\n\n**Wie viele Hörbücher sind es auf lange Sicht?**\n\n[[Klick]]\n\n~ x = 0,6 · x + 300 | − 0,6 · x\n~ 0,4 · x = 300 | : 0,4\n~ x = 750\n\nDie Anzahl nähert sich 750."
+    "text": "Eine Bücherei hat 500 Hörbücher. Jedes Jahr werden 40 % ausgemustert und 300 neue gekauft. **Wie viele Hörbücher sind es nach drei Jahren?**\n\n[[Klick]]\n\nxₙ ist die Anzahl nach n Jahren. 60 % bleiben, 300 kommen dazu:\n\n~ xₙ₊₁ = 0,6 · xₙ + 300\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 500 | [[+]] 600 | [[+]] 660 | [[+]] 696 |\n\n[[Klick]]\n\n> **Differenzengleichung**\n> gibt an, wie man aus einem Wert den nächsten berechnet.\n> | Gleichung | Wachstum |\n> | xₙ₊₁ = xₙ + k | linear |\n> | xₙ₊₁ = a · xₙ | exponentiell |\n> | xₙ₊₁ = a · xₙ + b | gemischt |\n> Im Gleichgewicht ändert sich nichts mehr:\n> ~ x = a · x + b\n\n[[Klick]]\n\n**Wie viele Hörbücher sind es auf lange Sicht?**\n\n[[Klick]]\n\n~ x = 0,6 · x + 300 | − 0,6 · x\n~ 0,4 · x = 300 | : 0,4\n~ x = 750\n\nDie Anzahl nähert sich 750.\n\n[[Klick]]\n\n> **Technologie: Differenzengleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … |"
    },
    {
     "typ": "aufgaben",
@@ -9720,7 +9721,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~ Länge: |[[→a]]| = √(a₁² + a₂² + a₃²)\n> ~ Skalarprodukt: [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~ normal: [[→a]] · [[→b]] = 0\n> ~ parallel: [[→b]] = r · [[→a]]\n> In der Ebene fällt die dritte Koordinate weg."
+    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~ Länge: |[[→a]]| = √(a₁² + a₂² + a₃²)\n> ~ Skalarprodukt: [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~ normal: [[→a]] · [[→b]] = 0\n> ~ parallel: [[→b]] = r · [[→a]]\n> In der Ebene fällt die dritte Koordinate weg.\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
    },
    {
     "typ": "text",
@@ -9755,7 +9756,7 @@
    {
     "typ": "text",
     "titel": "Lage zweier Geraden",
-    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]\n\n[[Klick]]\n\n~ I: 1 + t = 1 + 2s\n~ II: 2t = 3 + s\n~ III: 4 − t = 1 + s\n\nAus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.\n\n[[Klick]]\n\n**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief."
+    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]\n\n[[Klick]]\n\n~ I: 1 + t = 1 + 2s\n~ II: 2t = 3 + s\n~ III: 4 − t = 1 + s\n\nAus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.\n\n[[Klick]]\n\n**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve(1+t=1+2s and 2t=3+s and 4-t=1+s,{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
    },
    {
     "typ": "aufgaben",
@@ -9790,7 +9791,7 @@
    {
     "typ": "text",
     "titel": "Steigung und Steigungswinkel",
-    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x)."
+    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).\n\n[[Klick]]\n\n> **Technologie: Winkelfunktionen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |\n> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |\n> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß."
    },
    {
     "typ": "aufgaben",
@@ -9943,7 +9944,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "**Wie lautet die Ableitung?**\n\n| f(x) | [[+]] f′(x) |\n| 4x³ − 5x + 7 | 12x² − 5 |\n| [[6 | x]] = 6 · x⁻¹ | −6 · x⁻² = −[[6 | x²]] |\n| √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n| 5 · cos(4x) | −20 · sin(4x) |\n| 2 · e[[^0,3x]] | 0,6 · e[[^0,3x]] |\n\n[[Klick]]\n\n> **Ableitungsregeln**\n> ~ (xⁿ)′ = n · xⁿ⁻¹\n> ~ (k · f(x))′ = k · f′(x)\n> ~ (f(k · x))′ = k · f′(k · x)\n> Summen werden gliedweise abgeleitet.\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n> ~ (eˣ)′ = eˣ\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate."
+    "text": "**Wie lautet die Ableitung?**\n\n| f(x) | [[+]] f′(x) |\n| 4x³ − 5x + 7 | 12x² − 5 |\n| [[6 | x]] = 6 · x⁻¹ | −6 · x⁻² = −[[6 | x²]] |\n| √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n| 5 · cos(4x) | −20 · sin(4x) |\n| 2 · e[[^0,3x]] | 0,6 · e[[^0,3x]] |\n\n[[Klick]]\n\n> **Ableitungsregeln**\n> ~ (xⁿ)′ = n · xⁿ⁻¹\n> ~ (k · f(x))′ = k · f′(x)\n> ~ (f(k · x))′ = k · f′(k · x)\n> Summen werden gliedweise abgeleitet.\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n> ~ (eˣ)′ = eˣ\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 - 5x + 7 | f(x):=4x^3-5x+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |"
    },
    {
     "typ": "aufgaben",
@@ -9978,7 +9979,7 @@
    {
     "typ": "text",
     "titel": "Besondere Punkte berechnen",
-    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung |\n> | Hochpunkt | f′(x) = 0 und f″(x) < 0 |\n> | Tiefpunkt | f′(x) = 0 und f″(x) > 0 |\n> | Wendepunkt | f″(x) = 0, Vorzeichen­wechsel von f″ |\n> | Sattelpunkt | Wendepunkt mit f′(x) = 0 |\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]"
+    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung |\n> | Hochpunkt | f′(x) = 0 und f″(x) < 0 |\n> | Tiefpunkt | f′(x) = 0 und f″(x) > 0 |\n> | Wendepunkt | f″(x) = 0, Vorzeichen­wechsel von f″ |\n> | Sattelpunkt | Wendepunkt mit f′(x) = 0 |\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: besondere Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |\n> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |\n> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |"
    },
    {
     "typ": "aufgaben",
@@ -10002,7 +10003,7 @@
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "**Welche Gleichung steckt in jeder Angabe?**\n\n| Angabe | [[+]] Gleichung |\n| Der Graph geht durch P = (1 | 3). | f(1) = 3 |\n| Bei x = 2 ist ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 4 ist ein Wendepunkt. | f″(4) = 0 |\n| Die Tangente bei x = 5 hat die Steigung −2. | f′(5) = −2 |\n| H = (6 | 7) ist ein Hochpunkt. | f(6) = 7 und f′(6) = 0 |\n\n[[Klick]]\n\n> **Funktion aus Eigenschaften**\n> So viele Gleichungen aufstellen, wie es Koeffizienten gibt.\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = 1 ⇒ c = 1\n~ II: f(2) = 5 ⇒ 4a + 2b + c = 5\n~ III: f′(2) = 0 ⇒ 4a + b = 0\n\nDie Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1."
+    "text": "**Welche Gleichung steckt in jeder Angabe?**\n\n| Angabe | [[+]] Gleichung |\n| Der Graph geht durch P = (1 | 3). | f(1) = 3 |\n| Bei x = 2 ist ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 4 ist ein Wendepunkt. | f″(4) = 0 |\n| Die Tangente bei x = 5 hat die Steigung −2. | f′(5) = −2 |\n| H = (6 | 7) ist ein Hochpunkt. | f(6) = 7 und f′(6) = 0 |\n\n[[Klick]]\n\n> **Funktion aus Eigenschaften**\n> So viele Gleichungen aufstellen, wie es Koeffizienten gibt.\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = 1 ⇒ c = 1\n~ II: f(2) = 5 ⇒ 4a + 2b + c = 5\n~ III: f′(2) = 0 ⇒ 4a + b = 0\n\nDie Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.\n\n[[Klick]]\n\n> **Technologie: Funktion aus Eigenschaften**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |\n> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve(f(0)=1 and f(2)=5 and g(2)=0,{a,b,c}) |"
    },
    {
     "typ": "aufgaben",
@@ -10050,7 +10051,7 @@
    {
     "typ": "text",
     "titel": "Fläche oder Integral?",
-    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n~ Integral: [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n~~\n~ Fläche: [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> **Fläche mit der x-Achse:** an den Nullstellen teilen, Beträge der Integrale addieren.\n> **Fläche zwischen zwei Graphen:** an den Schnittstellen teilen.\n> ~~\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> **Oberfunktion − Unterfunktion**\n> ~~\n> [[Skizze fb-zwischen]]",
+    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n**Integral:**\n\n~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n\n**Flächeninhalt:**\n\n~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx\n~ A = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> **Fläche mit der x-Achse:** an den Nullstellen teilen, Beträge der Integrale addieren.\n> **Fläche zwischen zwei Graphen:** an den Schnittstellen teilen.\n> ~~\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> **Oberfunktion − Unterfunktion**\n> ~~\n> [[Skizze fb-zwischen]]\n\n[[Klick]]\n\n> **Technologie: Integral und Fläche**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |\n> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |",
     "graphs": [
      {
       "x": "x",
@@ -10098,7 +10099,7 @@
    {
     "typ": "text",
     "titel": "Integral im Kontext",
-    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n> **Das Integral einer Änderungsrate ist die Änderung der Größe**\n> | y-Achse | x-Achse | Integral |\n> | v in m/s | s | Weg in m |\n> | P in kW | h | Energie in kWh |\n> | F in N | m | Arbeit in J |\n> | A(x) in cm² | cm | Volumen in cm³ |\n> **Mittelwert** von f im Intervall [a; b]:\n> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx",
+    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n> **Das Integral einer Änderungsrate ist die Änderung der Größe**\n> | y-Achse | x-Achse | Integral |\n> | v in m/s | s | Weg in m |\n> | P in kW | h | Energie in kWh |\n> | F in N | m | Arbeit in J |\n> | A(x) in cm² | cm | Volumen in cm³ |\n> **Mittelwert** von f im Intervall [a; b]:\n> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
     "graphs": [
      {
       "x": "t in s",
@@ -10186,7 +10187,7 @@
    {
     "typ": "text",
     "titel": "Streuung",
-    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Beide brauchen im Mittel 20 Minuten. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nDie Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei Max und s = 8 min bei Sara.\n\n> **Varianz und Standardabweichung**\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n> s² ist das Mittel der Abweichungsquadrate. s hat dieselbe Einheit wie die Werte.\n\n[[Klick]]\n\n**Was passiert mit den Kennzahlen, wenn man alle Werte verändert?**\n\n| alle Werte | [[+]] x̄ und Median | [[++]] s |\n| + c | + c | bleibt gleich |\n| · k (k > 0) | · k | · k |"
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Beide brauchen im Mittel 20 Minuten. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nDie Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei Max und s = 8 min bei Sara.\n\n> **Varianz und Standardabweichung**\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n> s² ist das Mittel der Abweichungsquadrate. s hat dieselbe Einheit wie die Werte.\n\n[[Klick]]\n\n**Was passiert mit den Kennzahlen, wenn man alle Werte verändert?**\n\n| alle Werte | [[+]] x̄ und Median | [[++]] s |\n| + c | + c | bleibt gleich |\n| · k (k > 0) | · k | · k |\n\n[[Klick]]\n\n> **Technologie: Kennzahlen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} |\n> | x̄ | Mittelwert(w) | mean(w) |\n> | Median | Median(w) | median(w) |\n> | s | Standardabweichung(w) | stDevPop(w) |\n> Ergebnis: x̄ = 20, Median 20, s ≈ 1,41"
    },
    {
     "typ": "aufgaben",
@@ -10258,7 +10259,7 @@
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein."
+    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen."
    },
    {
     "typ": "aufgaben",
@@ -10314,12 +10315,12 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Technologie",
-    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n> **Wahrscheinlichkeit gesucht**\n> [[Skizze nv-flaechen]]\n> | gesucht | Rechnung |\n> | links von a | P(X ≤ a) |\n> | rechts von a | 1 − P(X ≤ a) |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |"
+    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n> **Wahrscheinlichkeit gesucht**\n> [[Skizze nv-flaechen]]\n> | gesucht | Rechnung |\n> | links von a | P(X ≤ a) |\n> | rechts von a | 1 − P(X ≤ a) |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |\n\n[[Klick]]\n\n> **Technologie: Wahrscheinlichkeit gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |\n> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |\n> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen."
    },
    {
     "typ": "text",
     "titel": "Grenze gesucht",
-    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\nLinks von der Grenze k liegen 90 %:\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\nLinks und rechts bleiben je 5 %:\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n> **Grenze gesucht (Quantil)**\n> Zuerst die Fläche **links** von der Grenze bestimmen, dann:\n> ~ GeoGebra: InversNormal(μ, σ, p)\n> ~ TI-Nspire: invNorm(p, μ, σ)"
+    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\nLinks von der Grenze k liegen 90 %:\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\nLinks und rechts bleiben je 5 %:\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> | k₂ | InversNormal(500, 4, 0.95) | invNorm(0.95,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
    },
    {
     "typ": "aufgaben",
