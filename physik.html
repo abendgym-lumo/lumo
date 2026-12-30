@@ -7758,7 +7758,7 @@ function r3Dreh(gd,get,set){gd.style.touchAction='pan-y';gd.style.cursor='grab';
 /* patch319 */
 /* Punkte im Zimmer: zuerst der Punkt, die Figur nur blass als Hinweis */
 function r3Zp(q,c){return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" fill="${c}" stroke="#fff" stroke-width="1.6"/>`}
-const R3_CF='#c0392b',R3_CL='#7d3c98';
+const R3_CF='#c0392b',R3_CL='#1b2631';
 /* Spitze eines Vektors noch einmal über den Punkt zeichnen: Sie endet genau im Punkt und bleibt sichtbar */
 function r3Zsp(P,a,b,c,w){const p=P(a),q=P(b),l=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.max(0,1-20/(l||1));return r3Pf(P,a.map((v,i)=>v+(b[i]-v)*k),b,c,w)}
 function r3ZO(q){return`<g opacity=".45">${r3Spinne(q[0],q[1],1.45)}</g>`+r3Zp(q,'#1b2631')+abT(q[0]+21,q[1]-9,'O',{s:16,a:'start',c:'#1b2631'})}
@@ -7787,8 +7787,8 @@ const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1,0,0],[0,Y+1,0],[0,
 function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P);
   const F=[4,4,2],o=P([0,0,0]),f=P(F),g=P([4,4,0]);
   s+=svgL(f[0],f[1],g[0],g[1],'#922b21',1.2,'4 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="8" ry="3" fill="#7f8c8d" opacity=".45"/>`;
-  if(fl){const L=[3,2,3],l=P(L);s+=r3Pf(P,F,L,'#1f618d',3.4)+vkName((f[0]+l[0])/2+18,(f[1]+l[1])/2-6,'FL',{s:16,c:'#1f618d'})}
-  s+=r3L(P,[3,2,3],[3,2,0],R3_CL,1.2,'4 3')+r3ZO(o)+r3ZL(P([3,2,3]),fl?'L = (3 | 2 | 3)':'L',20,-6)+r3ZF(f,'F = (4 | 4 | 2)')+(fl?r3Zsp(P,F,[3,2,3],'#1f618d',3.4):'');
+  if(fl){const L=[3,2,3],l=P(L);s+=r3Pf(P,F,L,'#2478b5',3.4)+vkName((f[0]+l[0])/2+18,(f[1]+l[1])/2-6,'FL',{s:16,c:'#2478b5'})}
+  s+=r3L(P,[3,2,3],[3,2,0],'#707b7c',1.2,'4 3')+r3ZO(o)+r3ZL(P([3,2,3]),fl?'L = (3 | 2 | 3)':'L',20,-6)+r3ZF(f,'F = (4 | 4 | 2)')+(fl?r3Zsp(P,F,[3,2,3],'#2478b5',3.4):'');
   const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
   if(!fl){m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0)}
   return s}
