@@ -1438,8 +1438,8 @@
  {
   "id": "pk-m6-funktionen-aufsuchen",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Gleichungssysteme werden mit Technologie gelöst. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Aufsuchen von Funktionen",
   "beschr": "Passt zum Lernpfad „Aufsuchen von Funktionen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [

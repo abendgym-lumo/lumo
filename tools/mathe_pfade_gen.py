@@ -1516,34 +1516,27 @@ Man legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist do
 | Start am Boden | f(0) = 0 |
 | unten waagrecht | f′(0) = 0 |
 | oben 2 m hoch | f(4) = 2 |
-| oben waagrecht | f′(4) = 0 |
+| oben waagrecht | f′(4) = 0 |""")
+
+# Johannes 30.12., 10:30: „Nicht durchrechnen -> Mit Technologie lösen in M6!“ Darum nur aufstellen, dann sofort GeoGebra/TI-Nspire.
+T('Gleichungssystem mit Technologie lösen',"""Die vier Gleichungen der Skaterampe gibt man so ein, wie sie in der Tabelle stehen. Das Lösen übernimmt die Technologie.
+
+**GeoGebra** (CAS)
+1. f(x) := a*x^3+b*x^2+c*x+d
+2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
+
+**TI-Nspire CAS**
+1. f(x):=a*x^3+b*x^2+c*x+d
+2. f1(x):=d(f(x),x) (f1 steht für f′)
+3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
+
+**Tipp:** Das Mal-Zeichen nie weglassen (a*x, nicht ax). Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
 
 [[Klick]]
 
-Für die Gleichungen mit f′ braucht man die Ableitung:
+Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0. Das Profil der Rampe ist also:
 
-~ f′(x) = 3a · x² + 2b · x + c
-
-[[Klick]]
-
-Aus f(0) = 0 folgt d = 0, aus f′(0) = 0 folgt c = 0. Die anderen beiden Gleichungen lauten dann:
-
-~ I: a · 4³ + b · 4² = 2
-~ II: 3a · 4² + 2b · 4 = 0
-
-Ausgerechnet:
-
-~ I: 64a + 16b = 2
-~ II: 48a + 8b = 0
-
-Aus II folgt b = −6a. In I eingesetzt:
-
-~ 64a + 16 · (−6a) = 2
-~ 64a − 96a = 2
-~ −32a = 2 | : (−32)
-~ a = −0,0625
-
-Daraus folgt b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².""")
+~ f(x) = −[[1 | 16]] · x³ + [[3 | 8]] · x²""")
 
 T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen übersetzen**
 > | Eigenschaft des Graphen | Gleichung |
@@ -1555,7 +1548,21 @@ T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen
 
 Nullstelle, Extremstelle, Wendestelle: Das ist der **NEW-Trick** aus dem [[Lernpfad: Kurvendiskussion]].
 
-Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen. Beim Hochpunkt H(1 | 4) sind das f(1) = 4 (Punkt) und f′(1) = 0 (waagrechte Tangente).
+Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen: eine für den Punkt und eine für die Ableitung.
+
+**Beispiel:** Welche Polynomfunktion 3. Grades hat den Hochpunkt H(−1 | 4) und den Tiefpunkt T(1 | 0)?
+
+[[Klick]]
+
+| Punkt | [[+]] liegt auf dem Graphen | [[+]] waagrechte Tangente |
+| H(−1 | 4) | f(−1) = 4 | f′(−1) = 0 |
+| T(1 | 0) | f(1) = 0 | f′(1) = 0 |
+
+[[Klick]]
+
+Mit Technologie erhält man f(x) = x³ − 3x + 2.
+
+[[Klick]]
 
 **Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**
 
@@ -1565,35 +1572,6 @@ Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen. Bei
 
 Mit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion.""")
 
-T('Gleichungssysteme mit Technologie',"""Die Gleichungen schreibst du als Ansatz auf, lösen darf sie die Technologie.
-
-**GeoGebra** (CAS)
-1. f(x) := a*x^3+b*x^2+c*x+d
-2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
-
-**TI-Nspire CAS**
-1. f(x):=a*x^3+b*x^2+c*x+d
-2. f1(x):=d(f(x),x) (f1 steht für f′)
-3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
-
-Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0.
-
-> **Tipps**
-> • Das Mal-Zeichen nie weglassen: a*x, nicht ax.
-> • Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
-
-**Probier es aus:** Welche Polynomfunktion 3. Grades hat den Hochpunkt H(−1 | 4) und den Tiefpunkt T(1 | 0)?
-
-[[Klick]]
-
-Jeder Punkt liefert zwei Bedingungen:
-
-| Punkt | liegt auf dem Graphen | waagrechte Tangente |
-| H(−1 | 4) | f(−1) = 4 | f′(−1) = 0 |
-| T(1 | 0) | f(1) = 0 | f′(1) = 0 |
-
-Man erhält f(x) = x³ − 3x + 2.""")
-
 A('Übung 3: Bedingungen und Technologie',['m6-fa-symm3','m6-fa-tech'])
 
 T('Das Wichtigste auf einen Blick',"""| Funktion | so findest du die Parameter |
@@ -1601,7 +1579,7 @@ T('Das Wichtigste auf einen Blick',"""| Funktion | so findest du die Parameter |
 | k · x + d (linear) | zwei Punkte, Gleichungen subtrahieren |
 | c · aˣ (exponentiell) | zwei Punkte, Gleichungen dividieren |
 | a · x² + c (symmetrisch) | Scheitel und ein weiterer Punkt |
-| a · x³ + b · x² + c · x + d | vier Bedingungen, auch mit f′ und f″ |
+| a · x³ + b · x² + c · x + d | vier Gleichungen, auch mit f′ und f″, mit Technologie lösen |
 
 | Information | Gleichung |
 | Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |
@@ -2619,7 +2597,7 @@ for _kurz, _titel, _ids in [
   ('erwartungswert', 'Erwartungswert, Varianz und Standardabweichung', ['m6-v-fair', 'm6-v-erwartung', 'm6-v-wuerfel-2aus5', 'm6-pk-ew-spielwuerfel', 'm6-pk-ew-transform', 'm6-pk-ew-sigma', 'm6-pk-ew-fair', 'm6-pk-ew-quiz', 'm6-pk-ew-lotterie']),
   ('kombinatorik', 'Kombinatorik: Fakultät und Binomialkoeffizient', ['m6-f-kuerzen', 'm6-f-auswahl', 'm6-f-team', 'm6-pk-kb-zuord', 'm6-pk-kb-2aus5', 'm6-pk-kb-lotto', 'm6-pk-kb-fuenf', 'm6-pk-kb-antwort', 'm6-pk-kb-pizza']),
   ('binomialverteilung', 'Binomialverteilung', ['m6-b-genau', 'm6-b-mindestens', 'm6-pk-bv-1aus5', 'm6-pk-bv-2aus5', 'm6-pk-bv-zuord', 'm6-pk-bv-luecke', 'm6-pk-bv-retour', 'm6-pk-bv-kino', 'm6-pk-bv-param'])]:
-    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6 + (_kurz == 'graphisch-ableiten'), 'neu': ('Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. ' if _kurz == 'graphisch-ableiten' else '') + PKNEU_M6, 'titel': 'Übung: ' + _titel,
+    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6 + (_kurz in ('graphisch-ableiten', 'funktionen-aufsuchen')), 'neu': {'graphisch-ableiten': 'Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. ', 'funktionen-aufsuchen': 'Fassung 2: Gleichungssysteme werden mit Technologie gelöst. '}.get(_kurz, '') + PKNEU_M6, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, '
                                 'dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.', 'aufgaben': _ids})
 # M7: Aufgabenpakete zu jedem Lernpfad, Johannes 25.12.2026, 23:03 („jeder von uns erstellte Lernpfad ein passendes Übungspaket“),
