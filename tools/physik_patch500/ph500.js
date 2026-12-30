@@ -413,3 +413,56 @@ ANIM.doppler={unter:'Messstation: Das Rettungsauto (Sirene 600 Hz) fährt nach r
     aTxt(x,'Sirene: 600 Hz',280,30,{s:14,b:1,a:'center'});
     aTxt(x,'Tom (hinten) hört '+phN(fh,0)+' Hz',40,270,{s:13,c:'#1f4e9e'});aTxt(x,'Mia (vorne) hört '+(fv?phN(fv,0)+' Hz':'einen Knall'),520,270,{s:13,a:'right',c:'#c0392b'});
     if(v===0)aTxt(x,'Auto steht: Wellenberge überall gleich weit auseinander',280,55,{s:12,a:'center',c:'#555'});else if(v<C)aTxt(x,'vorne dichter (kürzere λ, höher), hinten weiter (tiefer)',280,55,{s:12,a:'center',c:'#555'});else aTxt(x,'schneller als der Schall: die Wellenberge bleiben hinter dem Auto zurück',280,55,{s:12,a:'center',c:'#555'})})}};
+
+/* ---------- Elektrizität 1: Ohmsches Gesetz (Messstation) ---------- */
+ANIM.ohm={unter:'Messstation: Spannung einstellen, Stromstärke ablesen, U/I berechnen. Widerstand oder Glühlampe wählen.',init(box){
+  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Stromkreis mit regelbarer Spannungsquelle, Widerstand oder Glühlampe, Amperemeter und Voltmeter; Elektronen bewegen sich je nach Stromstärke; Kennlinie wird aus den Messpunkten gezeichnet');
+  const d=animCtl(box);let U=6,art=20,t=0,pts=[];const tab=phTab(box,['Element','U','I','U / I']);
+  animSlider(d,'Spannung',0,12,1,U,v=>'U = '+phN(v,0)+' V',v=>{U=v});
+  const d2=animCtl(box);phWahl(d2,[['20 Ω',()=>{art=20;pts=[]}],['10 Ω',()=>{art=10;pts=[]}],['Glühlampe',()=>{art=0;pts=[]}]],0);
+  const strom=()=>art?U/art:(U<=0?0:0.1*Math.pow(U,0.65));
+  animBtn(d2,'Messpunkt eintragen',()=>{const I=strom();pts.push([U,I]);tab.add([art?art+' Ω':'Lampe',phN(U,0)+' V',phN(I,2)+' A',I>0?phN(U/I,1)+' Ω':'–'])});animBtn(d2,'Tabelle leeren',()=>{tab.clear();pts=[]});
+  let ph=0;animLoop(box,dt=>{const I=strom();ph+=dt*I*80;x.clearRect(0,0,560,280);
+    /* Kreis: Rechteck 40..260 x 40..220 */
+    x.strokeStyle='#555';x.lineWidth=2;x.strokeRect(40,40,220,180);
+    /* Batterie links */
+    x.fillStyle='#fff';x.fillRect(30,110,20,40);x.fillStyle='#333';x.fillRect(34,118,12,4);x.fillRect(31,136,18,3);aTxt(x,'+',22,124,{s:14,b:1});aTxt(x,'−',22,146,{s:14,b:1});aTxt(x,phN(U,0)+' V',10,100,{s:12,c:'#555'});
+    /* Element oben */
+    if(art){x.fillStyle='#fff';x.fillRect(120,30,60,20);x.strokeRect(120,30,60,20);aTxt(x,art+' Ω',150,64,{s:12,a:'center',c:'#555'})}else{const w=Math.min(1,I/1);x.fillStyle='rgba(255,200,0,'+(0.2+0.8*w)+')';x.beginPath();x.arc(150,40,14,0,7);x.fill();x.strokeStyle='#555';x.stroke();x.beginPath();x.moveTo(140,30);x.lineTo(160,50);x.moveTo(160,30);x.lineTo(140,50);x.stroke();aTxt(x,'Lampe',150,70,{s:12,a:'center',c:'#555'})}
+    /* Amperemeter rechts */
+    x.fillStyle='#fff';x.beginPath();x.arc(260,130,18,0,7);x.fill();x.strokeStyle='#1f4e9e';x.stroke();aTxt(x,'A',260,135,{s:14,b:1,a:'center',c:'#1f4e9e'});aTxt(x,phN(I,2)+' A',290,135,{s:14,b:1,c:'#1f4e9e'});
+    /* Voltmeter parallel zum Element */
+    x.strokeStyle='#c0392b';x.lineWidth=1.5;x.beginPath();x.moveTo(110,40);x.lineTo(110,90);x.lineTo(135,90);x.moveTo(190,40);x.lineTo(190,90);x.lineTo(165,90);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(150,90,15,0,7);x.fill();x.stroke();aTxt(x,'V',150,95,{s:13,b:1,a:'center',c:'#c0392b'});aTxt(x,phN(U,0)+' V',150,124,{s:13,b:1,a:'center',c:'#c0392b'});
+    /* Elektronen */
+    const per=880;const n=22;x.fillStyle='#1f4e9e';for(let i=0;i<n;i++){let s=((i/n*per+ph)%per+per)%per;let px,py;if(s<180){px=40;py=220-s}else if(s<400){px=40+(s-180);py=40}else if(s<580){px=260;py=40+(s-400)}else{px=260-(s-580);py=220}x.beginPath();x.arc(px,py,3,0,7);x.fill()}
+    aTxt(x,'Elektronen: − nach +',150,240,{s:11,a:'center',c:'#777'});
+    /* Kennlinie */
+    const gx=360,gy=230,gw=170,gh=170;x.strokeStyle='#999';x.lineWidth=1;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.moveTo(gx,gy);x.lineTo(gx,gy-gh);x.stroke();aTxt(x,'U in V',gx+gw-30,gy+16,{s:11,c:'#555'});aTxt(x,'I in A',gx-4,gy-gh-6,{s:11,c:'#555'});
+    for(let u=0;u<=12;u+=4)aTxt(x,''+u,gx+u/12*gw,gy+13,{s:10,a:'center',c:'#777'});for(let i=0;i<=1.2;i+=0.4)aTxt(x,phN(i,1),gx-5,gy-i/1.2*gh+3,{s:10,a:'right',c:'#777'});
+    pts.forEach(p=>{x.fillStyle=art?'#1f4e9e':'#c0392b';x.beginPath();x.arc(gx+p[0]/12*gw,gy-Math.min(1.2,p[1])/1.2*gh,4,0,7);x.fill()});
+    x.fillStyle='#2e7d32';x.beginPath();x.arc(gx+U/12*gw,gy-Math.min(1.2,I)/1.2*gh,4,0,7);x.fill()})}};
+
+/* ---------- Elektrizität 2: Serie und parallel (Messstation) ---------- */
+ANIM.schaltung={unter:'Messstation: Zwei Widerstände an 20 V, in Serie oder parallel. Lies Ströme und Spannungen ab.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: zwei einstellbare Widerstände an 20 Volt, wahlweise in Serie oder parallel; zeigt Teilströme, Teilspannungen, Gesamtstrom und Gesamtwiderstand; Elektronen laufen durch die Zweige');
+  const d=animCtl(box);let R1=100,R2=400,par=true,ph=0;const U=20;const tab=phTab(box,['Schaltung','R₁ | R₂','I₁ | I₂','U₁ | U₂','R ges']);
+  phWahl(d,[['parallel',()=>{par=true}],['in Serie',()=>{par=false}]],0);
+  const d2=animCtl(box);animSlider(d2,'R₁',50,500,50,R1,v=>'R₁ = '+phN(v,0)+' Ω',v=>{R1=v});animSlider(d2,'R₂',50,500,50,R2,v=>'R₂ = '+phN(v,0)+' Ω',v=>{R2=v});
+  const werte=()=>{if(par){const I1=U/R1,I2=U/R2;return{I1,I2,I:I1+I2,U1:U,U2:U,R:U/(I1+I2)}}const R=R1+R2,I=U/R;return{I1:I,I2:I,I,U1:R1*I,U2:R2*I,R}};
+  animBtn(d2,'Eintragen',()=>{const w=werte();tab.add([par?'parallel':'Serie',R1+' | '+R2,phN(w.I1,3)+' | '+phN(w.I2,3)+' A',phN(w.U1,1)+' | '+phN(w.U2,1)+' V',phN(w.R,0)+' Ω'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  const res=(x1,y1,w,h,lab,col)=>{x.fillStyle='#fff';x.strokeStyle=col||'#555';x.lineWidth=2;x.fillRect(x1,y1,w,h);x.strokeRect(x1,y1,w,h);aTxt(x,lab,x1+w/2,y1+h/2+5,{s:12,a:'center',b:1})};
+  animLoop(box,dt=>{const w=werte();ph+=dt*120;x.clearRect(0,0,560,300);x.strokeStyle='#555';x.lineWidth=2;
+    /* Batterie links */
+    x.beginPath();x.moveTo(40,60);x.lineTo(40,130);x.moveTo(40,160);x.lineTo(40,240);x.stroke();x.fillStyle='#333';x.fillRect(30,134,20,4);x.fillRect(34,150,12,3);aTxt(x,'20 V',8,120,{s:12,c:'#555'});aTxt(x,'+',22,142,{s:13,b:1});aTxt(x,'−',22,160,{s:13,b:1});
+    const dots=(path,len,I,col)=>{x.fillStyle=col||'#1f4e9e';const n=Math.max(2,Math.round(len/40));for(let i=0;i<n;i++){const s=((i/n*len+ph*I*4)%len+len)%len;const p=path(s);x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()}};
+    if(par){x.beginPath();x.moveTo(40,60);x.lineTo(300,60);x.moveTo(40,240);x.lineTo(300,240);x.moveTo(140,60);x.lineTo(140,240);x.moveTo(300,60);x.lineTo(300,240);x.stroke();
+      res(125,120,30,60,'R₁');res(285,120,30,60,'R₂');
+      aTxt(x,'I₁ = '+phN(w.I1,3)+' A',165,150,{s:13,c:'#1f4e9e'});aTxt(x,'I₂ = '+phN(w.I2,3)+' A',325,150,{s:13,c:'#1f4e9e'});aTxt(x,'U₁ = U₂ = 20 V',165,172,{s:12,c:'#c0392b'});
+      aTxt(x,'I = '+phN(w.I,3)+' A',60,50,{s:13,b:1,c:'#1f4e9e'});
+      dots(s=>s<180?[40,240-s]:s<280?[40+(s-180),60]:[140,60+(s-280)],460,w.I1);dots(s=>s<180?[40,240-s]:s<440?[40+(s-180),60]:[300,60+(s-440)],620,w.I2);
+    }else{x.beginPath();x.moveTo(40,60);x.lineTo(300,60);x.lineTo(300,240);x.lineTo(40,240);x.stroke();
+      res(110,45,60,30,'R₁');res(230,45,60,30,'R₂');
+      aTxt(x,'U₁ = '+phN(w.U1,1)+' V',140,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'U₂ = '+phN(w.U2,1)+' V',260,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'I = '+phN(w.I,3)+' A überall',170,170,{s:13,a:'center',c:'#1f4e9e'});
+      dots(s=>s<180?[40,240-s]:s<440?[40+(s-180),60]:s<620?[300,60+(s-440)]:[300-(s-620),240],880,w.I);}
+    aTxt(x,par?'parallel':'in Serie',400,60,{s:15,b:1});aTxt(x,'R₁ = '+R1+' Ω, R₂ = '+R2+' Ω',400,84,{s:13,c:'#555'});aTxt(x,'Gesamt: I = '+phN(w.I,3)+' A',400,110,{s:13});aTxt(x,'R = U / I = '+phN(w.R,0)+' Ω',400,132,{s:13,b:1});
+    aTxt(x,par?'R kleiner als der kleinste':'R = R₁ + R₂',400,156,{s:12,c:'#777'});aTxt(x,par?'Ströme addieren sich':'Spannungen addieren sich: '+phN(w.U1,1)+' + '+phN(w.U2,1)+' = 20 V',400,176,{s:12,c:'#777'})})}};

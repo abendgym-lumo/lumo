@@ -97,3 +97,27 @@
    lin.slice(0,3).forEach(l=>{s+=svgL(80+l*440,60,80+(l+0.09)*440,100,'#555',1,'3 3')});
    s+=svgT(80,80,'violett',{s:11,c:'#555'})+svgT(520,80,'rot',{s:11,c:'#555',a:'end'})+svgT(300,160,'Linien zum Roten verschoben: Galaxie entfernt sich',{s:12,a:'middle',c:'#c62828'});
    return s}},
+ 'ph-wassermodell':{alt:'Links ein Stromkreis: Batterie, Leitungen, Lampe und Widerstand. Rechts der Wasserkreislauf dazu: Pumpe, Rohre, Wasserrad und eine Engstelle im Rohr. Pfeile zeigen die Flussrichtung.',w:560,h:220,mw:440,
+  unter:'Stromkreis und Wasserkreislauf: Pumpe = Batterie, Wasserrad = Lampe, Engstelle = Widerstand. Das Wasser (die Ladung) läuft im Kreis und geht nicht verloren.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   /* Stromkreis */
+   s+='<rect x="40" y="40" width="200" height="140" fill="none" stroke="#555" stroke-width="2"/>';
+   s+='<rect x="30" y="95" width="20" height="30" fill="#fff" stroke="#fff"/>'+svgL(34,102,46,102,'#333',4)+svgL(31,118,49,118,'#333',2)+svgT(14,100,'+',{s:13,b:1})+svgT(14,124,'−',{s:13,b:1})+svgT(8,150,'Batterie',{s:11,c:'#555'});
+   s+='<circle cx="140" cy="40" r="13" fill="#fff8c0" stroke="#555"/>'+svgL(131,31,149,49,'#555',1.5)+svgL(149,31,131,49,'#555',1.5)+svgT(140,20,'Lampe',{s:11,a:'middle',c:'#555'});
+   s+='<rect x="225" y="85" width="30" height="50" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(262,114,'R',{s:13,b:1});
+   s+=pf(80,180,120,180,'#1f4e9e',2)+pf(200,40,160,40,'#1f4e9e',2)+svgT(140,200,'Strom I',{s:11,a:'middle',c:'#1f4e9e'})+svgT(140,215,'Stromkreis',{s:13,a:'middle',b:1});
+   /* Wasserkreislauf */
+   s+='<rect x="320" y="40" width="200" height="140" rx="6" fill="none" stroke="#1e88e5" stroke-width="10" opacity="0.35"/>';
+   s+='<circle cx="320" cy="110" r="18" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(320,114,'P',{s:13,a:'middle',b:1})+svgT(300,150,'Pumpe',{s:11,c:'#555'});
+   s+='<circle cx="420" cy="40" r="16" fill="#fff" stroke="#555" stroke-width="2"/>';for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=svgL(420,40,420+14*Math.cos(a),40+14*Math.sin(a),'#555',2)}s+=svgT(420,16,'Wasserrad',{s:11,a:'middle',c:'#555'});
+   s+='<path d="M 512 85 L 528 85 L 523 95 L 523 125 L 528 135 L 512 135 L 517 125 L 517 95 Z" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(536,114,'Engstelle',{s:11,c:'#555'});
+   s+=pf(360,180,400,180,'#1e88e5',2.5)+pf(480,40,440,40,'#1e88e5',2.5)+svgT(420,200,'Wasser',{s:11,a:'middle',c:'#1e88e5'})+svgT(420,215,'Wasserkreislauf',{s:13,a:'middle',b:1});
+   return s}},
+ 'ph-messen':{alt:'Schaltbild: Batterie, Lampe und ein Amperemeter in Reihe im Stromkreis; ein Voltmeter ist parallel zur Lampe angeschlossen.',w:420,h:170,mw:360,
+  unter:'Amperemeter (A) in Reihe: Der ganze Strom fließt hindurch. Voltmeter (V) parallel zur Lampe: Es misst die Spannung zwischen ihren Anschlüssen.',
+  svg(){let s='<rect x="40" y="30" width="300" height="110" fill="none" stroke="#555" stroke-width="2"/>';
+   s+='<rect x="30" y="70" width="20" height="30" fill="#fff" stroke="#fff"/>'+svgL(34,77,46,77,'#333',4)+svgL(31,93,49,93,'#333',2);
+   s+='<circle cx="190" cy="30" r="13" fill="#fff8c0" stroke="#555"/>'+svgL(181,21,199,39,'#555',1.5)+svgL(199,21,181,39,'#555',1.5);
+   s+='<circle cx="340" cy="85" r="15" fill="#fff" stroke="#1f4e9e" stroke-width="2"/>'+svgT(340,90,'A',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(362,90,'in Reihe',{s:12,c:'#1f4e9e'});
+   s+=svgL(150,30,150,75,'#c0392b',1.5)+svgL(230,30,230,75,'#c0392b',1.5)+svgL(150,75,175,75,'#c0392b',1.5)+svgL(230,75,205,75,'#c0392b',1.5)+'<circle cx="190" cy="75" r="15" fill="#fff" stroke="#c0392b" stroke-width="2"/>'+svgT(190,80,'V',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(190,110,'parallel',{s:12,a:'middle',c:'#c0392b'});
+   return s}},
