@@ -1891,16 +1891,16 @@ Beim Glücksrad pendelt sich der Durchschnitt der Auszahlungen bei 2 € ein, b
 
 **Achtung:** E(X) muss weder ein möglicher Wert von X sein (Würfel) noch der häufigste (Glücksrad).""")
 
-T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
+T('Faire Spiele',"""Der **Reingewinn** (manchmal nur „Gewinn“) ist Auszahlung minus Einsatz:
 
-~ E(Gewinn) = E(X) − 2,50
+~ E(Reingewinn) = E(X) − 2,50
 ~  = 2 − 2,50 = −0,50
 
 Auf lange Sicht verliert man durchschnittlich etwa 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 > **Faires Spiel**
-> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist:
-> ~ E(Gewinn) = 0
+> Ein Spiel ist fair, wenn der erwartete Reingewinn 0 ist:
+> ~ E(Reingewinn) = 0
 > Dann ist die erwartete Auszahlung gleich dem Einsatz.
 
 **Mit Parameter:** Bei welchem Betrag a auf dem 60°-Feld ist das Spiel fair (Einsatz 2,50 €)?
@@ -1947,7 +1947,7 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 [[Klick]]
 
-Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Bei A pendelt sich der Durchschnitt aber schnell ein, bei B springt er mit jedem 12-€-Gewinn und sinkt dann langsam. Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B bis zu 10 €.
+Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Bei A pendelt sich der Durchschnitt aber schnell ein, bei B springt er mit jeder 12-€-Auszahlung und sinkt dann langsam. Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B bis zu 10 €.
 
 > **Streuung**
 > Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.
@@ -1958,14 +1958,24 @@ T('Varianz und Standardabweichung',"""**Wie kann man mit einer Zahl angeben, wie
 
 [[Klick]]
 
-Man nimmt für jeden Wert k den Abstand k − μ, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
+Man nimmt für jeden Wert k den Abstand k − μ, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X). Sie hat die Einheit €², darum zieht man noch die Wurzel und erhält die **Standardabweichung** σ („sigma“).
 
-[[Spalten]]
+[[Klick]]
+
+[[Spalten Linie]]
 
 **Glücksrad A**
 
 | k | 0 | 3 | 6 | Σ |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
+
+~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
+
+~ V(A) = (0 − 2)² · [[1 | 2]] + (3 − 2)² · [[1 | 3]]
+~  + (6 − 2)² · [[1 | 6]]
+~  = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
+
+~ σ(A) = √5 ≈ 2,24 €
 
 [[Spalte]]
 
@@ -1974,52 +1984,16 @@ Man nimmt für jeden Wert k den Abstand k − μ, quadriert ihn (damit sich plus
 | k | 0 | 12 | Σ |
 | P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |
 
-[[/Spalten]]
-
-Zuerst braucht man den Erwartungswert μ:
-
-[[Klick]]
-
-[[Spalten]]
-
-~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
-
-[[Spalte]]
-
 ~ μ = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2
-
-[[/Spalten]]
-
-Damit berechnet man die Varianz:
-
-[[Klick]]
-
-[[Spalten]]
-
-~ V(A) = (0 − 2)² · [[1 | 2]] + (3 − 2)² · [[1 | 3]]
-~  + (6 − 2)² · [[1 | 6]]
-~  = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
-
-[[Spalte]]
 
 ~ V(B) = (0 − 2)² · [[5 | 6]] + (12 − 2)² · [[1 | 6]]
 ~  = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
 
+~ σ(B) = √20 ≈ 4,47 €
+
 [[/Spalten]]
 
 [[Klick]]
-
-Weil quadriert wurde, hat die Varianz die Einheit €². Darum zieht man noch die Wurzel. Das Ergebnis heißt **Standardabweichung** und wird mit dem griechischen Buchstaben σ („sigma“) geschrieben:
-
-[[Spalten]]
-
-~ σ(A) = √5 ≈ 2,24 €
-
-[[Spalte]]
-
-~ σ(B) = √20 ≈ 4,47 €
-
-[[/Spalten]]
 
 Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 € entfernt, die von B etwa 4,47 €, also doppelt so weit.
 
@@ -2043,14 +2017,14 @@ A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: Auf lange Sicht pendelt sich der Durchschnitt der Werte von X bei E(X) ein. |
-| faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
+| faires Spiel | E(Reingewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
 
 **Typische Fehler:**
 • Die Werte ohne Wahrscheinlichkeiten mitteln ((0 + 3 + 6) : 3 = 3 ist falsch)
 • E(X) für den häufigsten Wert halten
-• Beim Gewinn den Einsatz vergessen
+• Beim Reingewinn den Einsatz nicht abziehen
 • Varianz und Standardabweichung verwechseln""")
 
 A('Selbsttest',['m6-ew-st-luecke','m6-ew-st-param','m6-ew-st-versicherung'])

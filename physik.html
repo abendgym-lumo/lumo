@@ -173,6 +173,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rtx .scroll,.rtx .rech,.task .scroll{position:relative}
 .rspalten.rsp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:.4em 2.4em;align-items:start;margin:.4em 0 .6em;clear:both}
 .rspalten.rsp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.7em 1.4em;margin:.1em 0 .3em;text-align:center}.rsp3 p{margin:0}.rsp3 .tskz{margin:4px auto 6px}.rsp3 .tskz+br{display:none}
+.tpaar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 2em}.tpaar>.scroll{max-width:100%}
+.rspalten.rspl{overflow-x:clip;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.rspl .rech{display:grid;width:max-content}.rspl>.rsp+.rsp{position:relative}.rspl>.rsp+.rsp::before{content:'';position:absolute;left:-1.2em;top:.3em;bottom:.3em;border-left:2px solid #8a94ad}
 .rtx .rspalten.rsp2 .pgraph{float:none;clear:none;width:auto;max-width:100%;margin:8px 0 14px}
 .merke .rech.mformel{display:grid;width:max-content;max-width:100%;margin:.55em auto .75em;font-size:1.08em}
 @media (max-width:640px){.merke .rech.mformel{display:block;width:auto;text-align:center;overflow-x:visible;line-height:1.5}.merke .rech.mformel>span{display:inline;white-space:normal;padding:0}.merke .rech.mformel>span.rr:not(:empty)::before{content:"\00a0"}.merke .rech.mformel>span.rr:not(:empty)::after{content:" "}.merke .rech.mformel>span.rx::after{content:"\A";white-space:pre}}
@@ -508,6 +510,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .scroll{break-inside:avoid}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}
+#skBlatt .sk-e .rspalten.rspl{grid-template-columns:1.15fr 1fr;gap:0 10mm}#skBlatt .rspl>.rsp+.rsp::before{left:-5mm;top:1mm;bottom:1mm;border-left:.3mm solid #8a94ad}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
 #skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
@@ -1953,7 +1956,7 @@ const tGruppen=s=>{const g=[];for(const l of String(s).split('\n')){const k=/^\s
 const tZellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
 const hatTab=s=>/(^|\n)\s*\|/.test(String(s));
 function tT(t,I){const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return umbrH(rT(esc(s)));
-  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab${Math.max(...g.ls.map(l=>tZellen(l).length))>=5?' eng':''}"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th${tZellen(l).length>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${umbrH(rT(esc(g.ls.join('\n').trim())))}</span>`).join('')}
+  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab${Math.max(...g.ls.map(l=>tZellen(l).length))>=5?' eng':''}"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th${tZellen(l).length>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${umbrH(rT(esc(g.ls.join('\n').trim())))}</span>`).join('')/* patch369 */.replace(/<div class="scroll"[^>]*>(?:(?!<\/table>)[\s\S])*<\/table><\/div>(?:<span class="atx"><\/span><div class="scroll"[^>]*>(?:(?!<\/table>)[\s\S])*<\/table><\/div>)+/g,m=>`<div class="tpaar">${m.replace(/<span class="atx"><\/span>/g,'')}</div>`)}
 const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^(\d+\. Weg\b[^:]*:)/,'<b>$1</b>')).join('<br>');
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
@@ -13069,8 +13072,8 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
     if(ls.every(l=>/^\s*>/.test(l)))return mitK('m',()=>{MK=1;const ml=ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()),cs=[[]];for(const l of ml){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}
       const mh=(cs[0].length?blk(cs[0]):'')+(cs.length>1?`<div class="rspalten rsp3">${cs.slice(1).map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`:'');MK=0;return`<div class="merke">${mh}</div>`});
     return blk(ls)}).join('');
-  const segS=x=>{const re=/(?:^|\n{2,})\s*\[\[Spalten\]\]\s*\n+([\s\S]*?)\n+\s*\[\[\/Spalten\]\]\s*(?=\n{2,}|$)/g;let o='',a=0,m;const sg=y=>y.trim()?seg(y.replace(/^\n+|\n+$/g,'')):'';
-    while((m=re.exec(x))){o+=sg(x.slice(a,m.index));o+=`<div class="rspalten rsp2">${m[1].split(/\n+\s*\[\[Spalte\]\]\s*\n+/).map(c=>`<div class="rsp">${sg(c)}</div>`).join('')}</div>`;a=re.lastIndex}return o+sg(x.slice(a))};
+  const segS=x=>{const re=/(?:^|\n{2,})\s*\[\[Spalten( Linie)?\]\]\s*\n+([\s\S]*?)\n+\s*\[\[\/Spalten\]\]\s*(?=\n{2,}|$)/g;let o='',a=0,m;const sg=y=>y.trim()?seg(y.replace(/^\n+|\n+$/g,'')):'';
+    while((m=re.exec(x))){o+=sg(x.slice(a,m.index));if(m[1])sR=true/* patch368 */;o+=`<div class="rspalten rsp2${m[1]?' rspl':''}">${m[2].split(/\n+\s*\[\[Spalte\]\]\s*\n+/).map(c=>`<div class="rsp">${sg(c)}</div>`).join('')}</div>`;a=re.lastIndex}return o+sg(x.slice(a))};
   const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>{if(i)++K;const k=K;kS=K;sR=false;return i?`<div class="klk" data-k="${k}">${segS(x)}</div>`:segS(x)}).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
@@ -14031,9 +14034,8 @@ const SK_KURZ = {
     ' Würfle 10-mal, dann 100-mal, dann 1000-mal.'
   ],
   'v-m6-erwartungswert': [
-    '¶Damit berechnet man die Varianz:',
-    ['Das ergibt die **Varianz** V(X).\n\n[[Spalten]]\n\n**Glücksrad A**\n\n| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |\n\n[[Spalte]]\n\n**Glücksrad B**\n\n| k | 0 | 12 | Σ |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |\n\n[[/Spalten]]\n\nZuerst braucht man den Erwartungswert μ:\n\n[[Klick]]\n\n[[Spalten]]\n\n~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\n[[Spalte]]\n\n',
-     'Das ergibt die **Varianz** V(X).\n\nZuerst braucht man den Erwartungswert μ (Tabellen in 9.5):\n\n[[Spalten]]\n\n**Glücksrad A**\n\n~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\n[[Spalte]]\n\n**Glücksrad B**\n\n'],
+    ['| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |\n\n~ μ', '~ μ'],
+    ['| k | 0 | 12 | Σ |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |\n\n~ μ', '~ μ'],
     ['+ (3 − 2)² · [[1 | 3]]\n~  + (6', '+ (3 − 2)² · [[1 | 3]] + (6'],
     ' Drehe beide je 100-mal und vergleiche die Kurven ganz unten.'
   ],

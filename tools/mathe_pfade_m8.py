@@ -1614,7 +1614,7 @@ Wie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ 
 > Varianz und Standardabweichung:
 > ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …
 > ~ σ = √V(X)
-> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz.""")
+> Ein Spiel ist fair, wenn der erwartete Reingewinn 0 ist, also E(Auszahlung) = Einsatz.""")
 
 g_bin = {'x': 'k (richtig geraten)', 'y': 'P(X = k)', 'xmin': -0.5, 'xmax': 8.5, 'ymin': 0, 'ymax': 0.3, 'xstep': 1, 'ystep': 0.05, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7, 8],
          'kurven': [{'stab': True, 'p': [[0, 0.056], [1, 0.188], [2, 0.282], [3, 0.25], [4, 0.146], [5, 0.058], [6, 0.016], [7, 0.003], [8, 0.0004]]}],

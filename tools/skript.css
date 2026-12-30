@@ -95,6 +95,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .scroll{break-inside:avoid}
 #skBlatt .sk-e .rspalten{gap:0 12mm;margin:0}
 #skBlatt .sk-e .rspalten.rsp2{grid-template-columns:1fr 1fr;gap:0 7mm;break-inside:avoid;clear:none}
+#skBlatt .sk-e .rspalten.rspl{grid-template-columns:1.15fr 1fr;gap:0 10mm}#skBlatt .rspl>.rsp+.rsp::before{left:-5mm;top:1mm;bottom:1mm;border-left:.3mm solid #8a94ad}
 #skBlatt .sk-e .rspalten.rsp2:has(>.rsp:first-child>.scroll:only-child){grid-template-columns:auto 1fr;gap:0 10mm}
 #skBlatt .sk-e .graph{float:none;width:calc(90mm*var(--skb,1));margin:.5mm auto 2mm;break-inside:avoid}
 #skBlatt .sk-e .graph.gneben{float:right;width:calc(82mm*var(--skb,1));margin:0 0 2mm 5mm}
