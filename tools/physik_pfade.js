@@ -1846,38 +1846,56 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Arbeit und Energie",
-  "beschr": "Arbeit, Energieformen und Energiesatz an der Kugelbahn, Trampolin und Box-Jump, Krapfen und Liegestütze, Perpetuum mobile. Etwa 45 Minuten.",
+  "beschr": "Arbeit als Fläche, Energieformen und Energiesatz in der Halfpipe, Trampolin und Box-Jump, Krapfen und Liegestütze, Perpetuum mobile. Etwa 65 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
     "typ": "text",
     "titel": "Was ist Arbeit?",
-    "text": "**Du trägst einen schweren Koffer 10 Minuten lang durch den Bahnhof, auf ebenem Boden.** Verrichtest du dabei physikalische Arbeit am Koffer? Was glaubst du?\n\n[[Klick]]\n\nAnstrengend ist es, aber im physikalischen Sinn verrichtest du am Koffer **keine Arbeit**: Deine Haltekraft zeigt nach oben, der Weg geht waagrecht. Arbeit gibt es nur, wenn eine Kraft **entlang eines Weges** wirkt. Hebst du den Koffer in den Zug, verrichtest du Hubarbeit; beschleunigst du ihn, Beschleunigungsarbeit.\n\n> **Arbeit:**\n> ~ W = F · s\n> Kraft (in Wegrichtung) mal Weg, Einheit **Joule**:\n> ~ 1 J = 1 N · 1 m\n> Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.\n\n| Arbeit | Formel | Beispiel |\n| Hubarbeit | m · g · h | 70 kg um 3 m: 2100 J |\n| Beschleu­nigung | m · v² / 2 | 1000 kg auf 20 m/s: 200 kJ |\n| Feder spannen | k · x² / 2 | k = 500 N/m, 0,4 m: 40 J |\n| Reibung | F_R · s | 200 N über 5 m: 1000 J Wärme |\n\nWarum steht bei der Feder ein ½? Die Kraft wächst von 0 bis k · x an, im Mittel wirkt nur die halbe Endkraft. Bei der Beschleunigung genauso: Die Formel ist die Fläche unter der Kraft-Weg-Linie."
+    "text": "**Tom trägt einen schweren Koffer durch den Bahnhof, dann hebt er ihn in den Zug. Wann verrichtet er physikalische Arbeit am Koffer?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-koffer]]\n\n| | Tragen | Heben |\n| Kraft zeigt | [[+]] nach oben | [[+]] nach oben |\n| Weg zeigt | [[+]] waagrecht | [[+]] nach oben |\n| Arbeit? | [[+]] nein | [[+]] **ja** |\n\n[[Klick]]\n\nTragen ist anstrengend, aber keine Arbeit am Koffer. Arbeit gibt es nur, wenn die Kraft **entlang des Weges** wirkt.\n\n[[Klick]]\n\n> **Arbeit = Kraft mal Weg:**\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit | J (Joule) |\n> | F | Kraft in Wegrichtung | N |\n> | s | Weg | m |\n> ~ 1 J = 1 N · 1 m\n\nEin Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben."
    },
    {
     "typ": "text",
-    "titel": "Messstation: Energie auf der Bahn",
-    "text": "**Eine Kugel rollt eine Bahn hinunter und auf der anderen Seite wieder hinauf. Wie hoch kommt sie?** Was glaubst du: höher, gleich hoch oder weniger hoch als der Start?\n\n[[Animation energiebahn]]\n\n**So gehst du vor:** Starthöhe 5 m, ohne Reibung. Lies am tiefsten Punkt die Geschwindigkeit ab und schau auf die Energiebalken. Dann Starthöhe 2 m und 8 m. Zum Schluss Reibung einschalten.\n\n| Starthöhe | 2 m | 5 m | 8 m |\n| Geschwin­digkeit unten | 6,3 m/s | 10 m/s | 12,6 m/s |\n\n[[Klick]]\n\nOhne Reibung kommt die Kugel **genau gleich hoch**, egal wie die Bahn geformt ist. Die Summe der beiden Balken bleibt immer gleich: Was an Höhe verloren geht, kommt als Geschwindigkeit dazu.\n\n> **Energie** ist gespeicherte Arbeit, die Fähigkeit, Arbeit zu verrichten. Einheit Joule.\n> | Energieform | Formel |\n> | Lageenergie (potenzielle) | E_pot = m · g · h |\n> | Bewegungs­energie (kinetische) | E_kin = m · v² / 2 |\n> | Spann­energie (elastische) | E_el = k · x² / 2 |\n\n> **Energieerhaltungssatz:** In einem abgeschlossenen System bleibt die Gesamtenergie gleich. Energie wird nur **umgewandelt**, nie erzeugt oder vernichtet.\n> ~ E_pot + E_kin = konstant\n\n**Rechnen mit dem Energiesatz:** Starthöhe 5 m: m · g · h = m · v² / 2, die Masse kürzt sich weg: v = √(2 · g · h) = √(2 · 10 · 5) = 10 m/s. Darum ist die schwere Kugel unten genau so schnell wie die leichte, wie beim freien Fall."
+    "titel": "Arbeit ist eine Fläche",
+    "text": "**Tom schiebt eine Kiste mit 200 N 5 m weit. Mia spannt eine Feder 0,4 m weit, am Ende braucht sie auch 200 N. Wer verrichtet wie viel Arbeit?**\n\n[[Bild ph-fs]]\n\n**Kiste:** Die Kraft ist immer gleich, das ergibt ein Rechteck.\n\n~ W = 200 · 5 = 1000 J\n\n**Feder:** Die Kraft wächst von 0 bis 200 N, das ergibt ein halbes Rechteck.\n\n~ W = [[200 · 0,4 | 2]] = 40 J\n\n[[Klick]]\n\n**Die wichtigsten Formen der Arbeit:**\n\n| Arbeit | Formel | Beispiel |\n| Heben | m · g · h | [[+]] 70 kg um 3 m: 70 · 10 · 3 = 2100 J |\n| Beschleunigen | [[m · v² | 2]] | [[+]] 80 kg auf 5 m/s: [[80 · 25 | 2]] = 1000 J |\n| Feder spannen | [[k · x² | 2]] | [[+]] 500 N/m um 0,4 m: [[500 · 0,16 | 2]] = 40 J |\n| gegen Reibung schieben | F_R · s | [[+]] 200 N über 5 m: 1000 J |"
+   },
+   {
+    "typ": "text",
+    "titel": "In der Halfpipe",
+    "text": "**Tom rollt in 3,2 m Höhe los. Wie hoch kommt er auf der anderen Seite?** Was glaubst du: höher, gleich hoch oder weniger hoch?\n\n[[Animation halfpipe]]\n\n[[Klick]]\n\nOhne Reibung **genau gleich hoch**. Rechnen wir mit (Tom und Board: 50 kg):\n\n| | oben | halbe Höhe | unten |\n| Höhe h | 3,2 m | 1,6 m | 0 m |\n| m · g · h | [[+]] 1600 J | [[+]] 800 J | [[+]] 0 J |\n| Bewegung | [[+]] 0 J | [[+]] 800 J | [[+]] 1600 J |\n| Summe | [[+]] **1600 J** | [[+]] **1600 J** | [[+]] **1600 J** |\n\n[[Klick]]\n\n> **Energie** ist gespeicherte Arbeit. Einheit Joule.\n> | Energieform | Formel |\n> | Lageenergie (potenzielle Energie) | E_pot = m · g · h |\n> | Bewegungs­energie (kinetische Energie) | E_kin = [[m · v² | 2]] |\n> | Spann­energie (elastische Energie) | E_el = [[k · x² | 2]] |\n> **Energieerhaltungssatz:** Energie wird nur umgewandelt, nie erzeugt oder vernichtet. Die Summe bleibt gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist Tom unten?",
+    "text": "**Oben ist alles Lageenergie, unten alles Bewegungsenergie. Daraus können wir die Geschwindigkeit berechnen.**\n\n~ E_kin = E_pot\n~ [[m · v² | 2]] = m · g · h | : m\n~ [[v² | 2]] = g · h | · 2\n~ v² = 2 · g · h\n~ v = √(2 · g · h)\n\n[[Klick]]\n\n**Mit h = 3,2 m:**\n\n~ v = √(2 · 10 · 3,2) [[+]] = √64 [[+]] = 8 m/s\n\n[[Klick]]\n\nDie Masse hat sich weggekürzt. Ein schwerer Skater ist unten genauso schnell wie ein leichter, wie beim freien Fall.\n\n[[Klick]]\n\n> **Aus der Höhe h ohne Reibung:**\n> ~ v = √(2 · g · h)\n> Das gilt für jede Form der Bahn: Halfpipe, Rutsche, freier Fall."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Arbeit und Energie",
     "aufgaben": [
-     "ph1-en-arbeit-mc",
-     "e-kin",
-     "e-achterbahn"
+     "ph1-en-fs-tab",
+     "ph1-en-turm-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Energie im Sport: Trampolin und Box-Jump",
-    "text": "**Trampolin:** Mia ist am höchsten Punkt 1,8 m über dem Tuch. Wie schnell trifft sie auf? Und wieso kommt sie beim nächsten Mal wieder so hoch hinauf?\n\n[[Bild ph-trampolin]]\n\n[[Klick]]\n\nBeim Fallen wird **potenzielle** Energie zu **kinetischer**. Das Tuch und die Federn bremsen Mia und speichern alles als **elastische** Energie, dann geht es rückwärts wieder hinauf.\n\n~ m · g · h = m · v² / 2\n~ v = √(2 · g · h) = √(2 · 10 · 1,8) = 6 m/s\n\n**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger**, weil Tuch und Federn einen Teil der Energie in Wärme umwandeln. Drückt sie im tiefsten Punkt die Beine kräftig durch, verrichtet sie **Muskelarbeit**: Chemische Energie kommt dazu, und sie springt höher als vorher.\n\n**Box-Jump:** Im Fitnessstudio springt Tom auf eine 1 m hohe Kiste. Muss er dafür 1 m hoch springen? Was glaubst du?\n\n[[Klick]]\n\nNein. Entscheidend für die Hubarbeit ist der **Körperschwerpunkt**, ein Punkt etwa hinter dem Nabel. Tom landet mit angezogenen Beinen in der Hocke. Sein Schwerpunkt steigt dabei nur etwa 0,5 m, die Füße aber 1 m. Er braucht also nur halb so viel Energie, wie man auf den ersten Blick meint.\n\n**Doppelt so schnell, vierfache Energie:** Eine Radfahrerin (mit Rad 80 kg) hat bei 5 m/s (18 km/h) E = 80 · 25 / 2 = 1000 J. Bei 10 m/s (36 km/h) sind es 4000 J, das **Vierfache**, weil v im Quadrat steht. Darum ist auch der Bremsweg bei doppeltem Tempo viermal so lang."
+    "titel": "Am Trampolin",
+    "text": "**Mia springt am Trampolin. Unten im Tuch steht sie kurz still. Wo ist ihre Energie geblieben?** Was glaubst du?\n\n[[Animation trampolinhupf]]\n\n[[Klick]]\n\n| Wo ist Mia? | Welche Energie ist am größten? |\n| ganz oben | [[+]] Lageenergie |\n| kurz vor dem Tuch | [[+]] Bewegungs­energie |\n| ganz unten im Tuch | [[+]] Spann­energie |\n| wieder ganz oben | [[+]] Lageenergie |\n\n[[Klick]]\n\n**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger.** Tuch und Federn machen aus einem Teil der Energie Wärme.\n\n[[Klick]]\n\n**Wie kommt sie höher?** Sie drückt unten die Beine kräftig durch. Ihre Muskeln verrichten Arbeit und stecken neue Energie hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Box-Jump",
+    "text": "**Tom springt auf eine 1 m hohe Kiste. Muss er dafür 1 m hoch springen?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-boxjump]]\n\nNein. Für die Hubarbeit zählt der **Körperschwerpunkt** (roter Punkt).\n\n| | Füße | Schwerpunkt |\n| vorher | [[+]] 0 m | [[+]] 1 m |\n| auf der Kiste | [[+]] 1 m | [[+]] 1,5 m |\n| Unterschied | [[+]] 1 m | [[+]] **0,5 m** |\n\n[[Klick]]\n\n~ W = m · g · h\n~ W = 70 · 10 · 0,5 = 350 J\n\nMit 1 m wären es 700 J. Wer die Beine anzieht, spart die Hälfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelt so schnell, vierfache Energie",
+    "text": "**Eine Radfahrerin (mit Rad 80 kg) fährt zuerst 5 m/s, dann 10 m/s, dann 15 m/s. Wie wächst ihre Bewegungsenergie?**\n\n[[Bild ph-vquadrat]]\n\n| v | E_kin |\n| 5 m/s | [[+]] [[80 · 25 | 2]] = 1000 J |\n| 10 m/s | [[+]] [[80 · 100 | 2]] = 4000 J |\n| 15 m/s | [[+]] [[80 · 225 | 2]] = 9000 J |\n\n[[Klick]]\n\n> **Bewegungsenergie wächst mit v²:**\n> Doppelte Geschwindigkeit, **vierfache** Energie. Dreifache Geschwindigkeit, **neunfache** Energie.\n> Genauso wächst der Bremsweg, denn die Bremsen müssen die ganze Energie in Wärme umwandeln."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Energie im Sport",
     "aufgaben": [
-     "ph1-en-trampolin-tab",
      "ph1-en-ski-mc",
      "ph1-en-seil-mc"
     ]
@@ -1885,27 +1903,31 @@
    {
     "typ": "text",
     "titel": "Wohin verschwindet die Energie?",
-    "text": "**Eine Schaukel kommt irgendwann zur Ruhe, ein Ball springt immer niedriger.** Verschwindet da Energie? Was glaubst du?\n\n[[Klick]]\n\nNein. Durch **Reibung** und Luftwiderstand wird mechanische Energie in **innere Energie** umgewandelt: Luft, Seil und Ball werden ein wenig wärmer. Die Gesamtenergie bleibt erhalten, aber diese Wärme lässt sich praktisch nicht mehr zurückholen. Man sagt „Energieverlust“ oder „Energieverbrauch“, gemeint ist immer: **Umwandlung in eine nicht mehr nutzbare Form** (Entwertung).\n\n> **Vier Grundideen zur Energie:** Energie wird **umgewandelt** (Formen), **bleibt erhalten** (Summe), wird **transportiert** (Leitung, Strahlung, Transport von Brennstoff) und wird **entwertet** (am Ende immer Wärme bei Umgebungstemperatur).\n\n**Perpetuum mobile:** Eine Maschine, die ohne Energiezufuhr ewig läuft und dabei Arbeit abgibt, würde Energie aus dem Nichts erzeugen. Das widerspricht dem Energiesatz. Seit 1775 prüft die Pariser Akademie keine solchen Vorschläge mehr. Auch ohne Arbeitsabgabe bleibt keine Maschine ewig in Bewegung, weil Reibung immer einen Teil in Wärme umwandelt.\n\n**Wie viele Liegestütze stecken in einem Faschingskrapfen?** Ein Krapfen hat rund 1200 kJ. Bei einem Liegestütz hebst du etwa 40 kg um 30 cm: W = m · g · h = 40 · 10 · 0,3 = 120 J. Das wären **10 000 Liegestütze**. Zum Glück arbeiten Muskeln schlecht: Nur rund ein Viertel der Energie wird zu Bewegung, der Rest zu Wärme (darum schwitzt du). Bleiben 2500.\n\n**Stellung nehmen:** „Nach einem Krapfen müsste ich 2500 Liegestütze machen, sonst nehme ich zu.“ Was fehlt in dieser Rechnung? Tipp: Auch wenn du nur dasitzt, wandelt dein Körper in jeder Sekunde rund 100 J um (Herz, Atmung, Gehirn, Körperwärme).\n\n[[Klick]]\n\n**Mögliche Antwort:** Der Körper braucht auch ohne Sport Energie, in Ruhe rund 100 J pro Sekunde. Ein Krapfen reicht dann für 1 200 000 : 100 = 12 000 s, gut 3 Stunden Dasitzen. Ob man zunimmt, hängt von der Bilanz über Tage ab: Was kommt hinein, was wird umgewandelt? Ein einzelner Krapfen entscheidet nichts."
+    "text": "**In Wirklichkeit kommt Tom in der Halfpipe jedes Mal weniger hoch. Verschwindet da Energie?** Was glaubst du?\n\n[[Animation halfpipereib]]\n\n[[Klick]]\n\nNein. Durch Reibung und Luftwiderstand wird sie zu **Wärme**: Rollen, Bahn und Luft werden ein wenig wärmer. Die Summe bleibt 1600 J.\n\n[[Klick]]\n\nDiese Wärme bekommt man praktisch nicht mehr zurück. Im Alltag heißt das „Energie verbrauchen“, physikalisch wird sie **entwertet**.\n\n[[Klick]]\n\n> **Vier Grundideen zur Energie:**\n> | Energie wird … | Beispiel |\n> | umgewandelt | Lage wird Bewegung |\n> | erhalten | die Summe bleibt gleich |\n> | transportiert | Stromleitung, Sonnenlicht, Tankwagen |\n> | entwertet | am Ende wird alles zu Wärme |\n\n[[Klick]]\n\n**Perpetuum mobile:** Eine Maschine, die ewig läuft und dabei Arbeit abgibt, müsste Energie aus dem Nichts erzeugen. Das geht nicht. Die Pariser Akademie prüft seit 1775 keine solchen Vorschläge mehr."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viele Liegestütze hat ein Krapfen?",
+    "text": "**Ein Faschingskrapfen hat rund 1200 kJ. Wie viele Liegestütze sind das?** Schätze zuerst.\n\n**Ein Liegestütz:** Tom hebt etwa 40 kg um 30 cm.\n\n~ W = m · g · h\n~ W = 40 · 10 · 0,3 = 120 J\n\n[[Klick]]\n\n**Alle Liegestütze:**\n\n~ 1200 kJ = 1 200 000 J\n~ Anzahl = [[1 200 000 | 120]] = 10 000\n\n[[Klick]]\n\nMuskeln machen aber nur rund ein Viertel der Energie zu Bewegung. Der Rest wird Wärme, darum schwitzt du. Also „nur“ **2500 Liegestütze**.\n\n[[Klick]]\n\n**Stellung nehmen:** „Nach jedem Krapfen müsste ich 2500 Liegestütze machen, sonst nehme ich zu.“ Was fehlt in dieser Rechnung?\n\n[[Klick]]\n\n**Mögliche Antwort:** Dein Körper wandelt auch im Sitzen rund 100 J pro Sekunde um (Herz, Atmung, Gehirn, Körperwärme).\n\n~ t = [[1 200 000 | 100]] = 12 000 s\n\nDas sind gut drei Stunden Dasitzen. Ob man zunimmt, entscheidet die Bilanz über viele Tage."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Erhaltung und Entwertung",
     "aufgaben": [
-     "e-pendel",
-     "ph1-en-riegel-tab",
+     "ph1-en-ball-tab",
      "ph1-en-perpetuum-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Arbeit | W = F · s, Kraft entlang des Weges, in Joule; Halten und waagrecht Tragen ist keine Arbeit |\n> | Energie­formen | E_pot = m · g · h, E_kin = m · v² / 2, E_el = k · x² / 2 |\n> | Energiesatz | Summe bleibt gleich, nur Umwandlung; m kürzt sich: v = √(2 · g · h) |\n> | v im Quadrat | doppelte Geschwin­digkeit, vierfache Energie und vierfacher Bremsweg |\n> | Reibung | mechanische Energie wird zu innerer Energie (Wärme), entwertet, nicht vernichtet |\n> | Perpetuum mobile | unmöglich, weil es den Energiesatz verletzt |\n\n**Rückblick:** Am Anfang stand der Koffer. Würdest du jetzt sagen, dass Tragen Arbeit ist? Und: Hast du bisher „Energie verbrauchen“ gesagt? Was passiert physikalisch wirklich?\n\n**Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? [[Lernpfad: Leistung und Wirkungsgrad]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Arbeit | W = F · s, Kraft entlang des Weges, Fläche im F-s-Diagramm |\n> | Lageenergie | E_pot = m · g · h |\n> | Bewegungs­energie | E_kin = [[m · v² | 2]], doppeltes v, vierfache Energie |\n> | Spann­energie | E_el = [[k · x² | 2]] |\n> | Energiesatz | die Summe bleibt gleich; ohne Reibung v = √(2 · g · h) |\n> | Reibung | macht mechanische Energie zu Wärme: entwertet, nicht vernichtet |\n> | Perpetuum mobile | unmöglich, weil es den Energiesatz verletzt |\n\n**Rückblick:** Hast du bisher „Energie verbrauchen“ gesagt? Was passiert wirklich?\n\n**Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? [[Lernpfad: Leistung und Wirkungsgrad]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-en-st-fontaene",
+     "ph1-en-arbeit-mc",
      "ph1-en-st-springteufel-zuord",
      "ph1-en-st-stellung-mc"
     ]
@@ -1918,67 +1940,79 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Leistung und Wirkungsgrad",
-  "beschr": "Leistung beim Kistenziehen mit eigener Stoppuhr, Kilowattstunde, Wirkungsgrad von Lampe bis Kraftwerk, Wärmepumpe, Energieversorgung und Nachhaltigkeit. Etwa 45 Minuten.",
+  "beschr": "Leistung beim Kistenziehen, Kilowattstunde als Fläche, Wirkungsgrad von der Glühlampe bis zum Kran, E-Auto und Wärmepumpe. Etwa 55 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wer leistet mehr?",
-    "text": "**Tom und Mia tragen je eine Getränkekiste in den dritten Stock. Tom braucht 30 s, Mia 60 s.** Wer verrichtet mehr Arbeit? Wer leistet mehr? Was glaubst du?\n\n[[Klick]]\n\nBeide verrichten **dieselbe Hubarbeit** (gleiche Kiste, gleiche Höhe). Aber Tom schafft sie in der halben Zeit: Er hat die **doppelte Leistung**.\n\n> **Leistung:**\n> ~ P = W / t\n> Arbeit (oder umgewandelte Energie) pro Zeit, Einheit **Watt**: 1 W = 1 J/s. Alte Einheit: 1 PS = 735 W.\n> Umgekehrt ist Energie gleich Leistung mal Zeit:\n> ~ W = P · t\n\n| | Leistung |\n| Mensch auf Dauer | rund 100 W |\n| Mensch im Sprint, kurz | rund 1000 W |\n| Pferd (1 PS) | 735 W |\n| Haarföhn | 2000 W |\n| Auto | 100 000 W = 100 kW |\n| Donau­kraftwerk Freudenau | 170 MW |\n| Kern­kraftwerk | 1000 MW = 1 GW |\n\n> **Mini-Experiment, deine eigene Leistung:** Mach zehn Kniebeugen so schnell du kannst, jemand stoppt die Zeit. Bei jeder hebst du deinen Schwerpunkt um rund 0,5 m. P = 10 · m · g · 0,5 m / t. Mit 70 kg und 15 s sind das 3500 J : 15 s ≈ 230 W. Wer schafft mehr?"
+    "text": "**Tom und Mia ziehen beim Umzug gleich schwere Kisten in den zweiten Stock. Tom braucht halb so lang. Wer verrichtet mehr Arbeit?** Was glaubst du?\n\n[[Animation kistenzug]]\n\n[[Klick]]\n\n| | Tom | Mia |\n| Masse | [[+]] 20 kg | [[+]] 20 kg |\n| Höhe | [[+]] 6 m | [[+]] 6 m |\n| Arbeit m · g · h | [[+]] 1200 J | [[+]] 1200 J |\n| Zeit | [[+]] 4 s | [[+]] 8 s |\n\nBeide verrichten **gleich viel** Arbeit. Tom schafft sie aber in der halben Zeit.\n\n[[Klick]]\n\n**Arbeit pro Sekunde:**\n\n~ Tom: [[1200 | 4]] = 300 J/s = 300 W\n~ Mia: [[1200 | 8]] = 150 J/s = 150 W\n\nIm Diagramm ist das die **Steigung** der Linie.\n\n[[Klick]]\n\n> **Leistung = Arbeit durch Zeit:**\n> ~ P = [[W | t]]\n> | Zeichen | Bedeutung | Einheit |\n> | P | Leistung | W (Watt) |\n> | W | Arbeit oder umgewandelte Energie | J |\n> | t | Zeit | s |\n> ~ 1 W = 1 J/s"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Toms Leistung beim Umzug",
-    "text": "**Tom zieht Kisten mit einem Seil in den ersten Stock. Bringt er bei der schweren Kiste mehr Leistung als bei der leichten?** Du bedienst die Stoppuhr selbst: Start, wenn die Kiste abhebt, Stopp, wenn sie beim Fenster ist.\n\n[[Animation kiste]]\n\n**So gehst du vor:** Stopp Kisten mit 10, 20, 30 und 40 kg. Rechne jeweils W = m · g · h (h = 3 m) und P = W / t und vergleiche.\n\n[[Klick]]\n\nBeispiel 20 kg in 2,5 s: W = 20 · 10 · 3 = 600 J, P = 600 : 2,5 = **240 W**. Bei der doppelten Masse ist die Arbeit doppelt so groß, Tom braucht aber auch etwa doppelt so lang. Seine **Leistung bleibt ungefähr gleich**, sie ist durch seine Muskeln begrenzt.\n\n**Messunsicherheit:** Deine Reaktionszeit beim Starten und Stoppen liegt bei je 0,2 s, zum Teil hebt sich das auf. Bei der leichten Kiste (rund 1,2 s) macht das viel aus, bei der schweren (rund 5 s) wenig. Längere Zeiten lassen sich also genauer messen. Außerdem: mehrmals messen und mitteln.\n\n**Energie aus Leistung mal Zeit:** Die praktische Einheit im Haushalt ist die **Kilowattstunde**: 1 kWh = 1000 W · 3600 s = 3 600 000 J = 3,6 MJ. Ein Föhn (2 kW) läuft 15 Minuten: 2 kW · 0,25 h = 0,5 kWh, kostet rund 15 Cent."
+    "titel": "Wie viel ist ein Watt?",
+    "text": "**Ordne zuerst selbst: Mensch, Auto, Föhn, Donaukraftwerk, Pferd. Wer leistet am wenigsten?**\n\n[[Klick]]\n\n| | Leistung |\n| Mensch auf Dauer | [[+]] 100 W |\n| Pferd (1 PS) | [[+]] 735 W |\n| Mensch im Sprint, ganz kurz | [[+]] 1000 W |\n| Föhn | [[+]] 2000 W = 2 kW |\n| Auto | [[+]] 100 000 W = 100 kW |\n| Donau­kraftwerk Freudenau | [[+]] 170 000 000 W = 170 MW |\n\n[[Klick]]\n\n**Mini-Experiment:** Wie groß ist deine Leistung? Mach zehn Kniebeugen so schnell du kannst, jemand stoppt die Zeit. Bei jeder hebst du dich um rund 0,5 m.\n\n[[Klick]]\n\n**Beispiel mit 70 kg und 15 s:**\n\n~ W = 10 · 70 · 10 · 0,5 = 3500 J\n~ P = [[3500 | 15]] ≈ 230 W\n\nWer von euch schafft mehr?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kilowattstunde",
+    "text": "**Was braucht mehr Energie: eine halbe Stunde föhnen oder zehn Stunden am Laptop arbeiten?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-kwh]]\n\n| | Föhn | Laptop |\n| Leistung | [[+]] 2 kW | [[+]] 0,1 kW |\n| Zeit | [[+]] 0,5 h | [[+]] 10 h |\n| Energie P · t | [[+]] 1 kWh | [[+]] 1 kWh |\n\nGleich viel! Die Energie ist die **Fläche** unter der P-t-Linie.\n\n[[Klick]]\n\n> **Energie = Leistung mal Zeit:**\n> ~ E = P · t\n> **1 Kilowattstunde (kWh)** ist die Energie, die ein Gerät mit 1 kW in einer Stunde umwandelt.\n> ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J\n\nAuf der Stromrechnung kostet eine Kilowattstunde rund 30 Cent."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Leistung",
     "aufgaben": [
-     "e-leistung",
-     "ph1-le-kniebeugen-tab",
-     "ph1-le-kwh"
+     "ph1-le-wt-tab",
+     "ph1-le-kniebeugen-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Wirkungsgrad: Was kommt an?",
-    "text": "**Eine Glühlampe mit 60 W und eine LED mit 8 W leuchten gleich hell.** Wo bleiben die restlichen 52 W? Was glaubst du?\n\n[[Bild ph-wirkungsgrad]]\n\n[[Klick]]\n\nKeine Maschine wandelt die zugeführte Energie vollständig in die gewünschte Form um. Der Rest wird fast immer zu **Wärme**. Die Glühlampe ist eigentlich ein Heizgerät, das nebenbei ein wenig leuchtet.\n\n> **Wirkungsgrad:**\n> ~ η = E_nutz / E_zu = P_nutz / P_zu\n> η („eta“) ist eine Zahl zwischen 0 und 1, oft in Prozent. Wegen des Energiesatzes gilt immer η < 100 %.\n\n| Gerät | Wirkungs­grad |\n| Glühlampe (Licht) | 5 % |\n| LED-Lampe (Licht) | 30 bis 40 % |\n| Muskel | 20 bis 25 % |\n| Benzinmotor | 25 bis 35 % |\n| Elektro­motor | 90 bis 95 % |\n| Wasser­kraftwerk | rund 90 % |\n| Photo­voltaik­modul | rund 20 % |\n\n**Beispiel Kranmotor:** Er hebt 500 kg in 20 s um 12 m und nimmt dabei 4 kW auf. Nutzleistung: P = m · g · h / t = 500 · 10 · 12 : 20 = 3000 W. Wirkungsgrad: η = 3000 : 4000 = **75 %**. Die fehlenden 1000 W erwärmen Motor und Getriebe.\n\n**Hintereinander geschaltet** multiplizieren sich die Wirkungsgrade: Kraftwerk 40 % · Leitung 95 % · Elektromotor 90 % ≈ 34 %."
+    "text": "**Eine Glühlampe mit 60 W und eine LED mit 8 W leuchten gleich hell. Wo bleiben die restlichen 52 W?** Was glaubst du?\n\n[[Bild ph-wirkungsgrad]]\n\n[[Klick]]\n\nSie werden zu **Wärme**. Die Glühlampe ist eigentlich ein Heizgerät, das nebenbei ein wenig leuchtet.\n\n[[Klick]]\n\n| | Glühlampe | LED |\n| hinein | [[+]] 60 W | [[+]] 8 W |\n| Licht | [[+]] 3 W | [[+]] 3 W |\n| Anteil | [[+]] [[3 | 60]] = 5 % | [[+]] [[3 | 8]] ≈ 38 % |\n\n[[Klick]]\n\n> **Wirkungsgrad = Nutzen durch Aufwand:**\n> ~ η = [[E_nutz | E_zu]] = [[P_nutz | P_zu]]\n> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **immer kleiner als 100 %**."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: der Kran",
+    "text": "**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Motor nimmt 4 kW auf. Wie gut ist er?**\n\n[[Bild ph-kran]]\n\n~ W = m · g · h = 500 · 10 · 12 = 60 000 J\n~ P_nutz = [[60 000 | 20]] = 3000 W\n~ η = [[P_nutz | P_zu]] = [[3000 | 4000]] = 75 %\n\nDie übrigen 1000 W erwärmen Motor und Getriebe.\n\n[[Klick]]\n\n**Typische Wirkungsgrade:**\n\n| Gerät | Wirkungs­grad |\n| Photo­voltaik | [[+]] 20 % |\n| Muskel | [[+]] 25 % |\n| Benzinmotor | [[+]] 30 % |\n| Wasser­kraftwerk | [[+]] 90 % |\n| Elektro­motor | [[+]] 90 % |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Wirkungsgrad",
     "aufgaben": [
-     "ph1-le-kran-tab",
-     "ph1-le-eta-mc",
-     "ph1-le-lampe"
+     "ph1-le-eta-tab",
+     "ph1-le-eta-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Energieversorgung und Nachhaltigkeit",
-    "text": "Ein österreichischer Haushalt braucht rund **3500 kWh Strom im Jahr**, dazu meist das Drei- bis Vierfache an Energie für Heizung und Warmwasser und noch einmal so viel für das Auto.\n\n| Strom­erzeugung in Österreich (etwa) | Anteil |\n| Wasserkraft | 60 % |\n| Wind und Photo­voltaik | 20 % |\n| Erdgas und andere Wärme­kraftwerke | 15 % |\n| Biomasse und Sonstiges | 5 % |\n\nWas heißt „Energie sparen“, wenn Energie doch erhalten bleibt? Es heißt: **weniger Energie entwerten**, also hochwertige Energie (Strom, Treibstoff) nicht unnötig in Wärme bei Zimmertemperatur verwandeln. Zwei Hebel: weniger verbrauchen (Dämmung, kurze Wege) und bessere Wirkungsgrade (LED, Elektromotor, Wärmepumpe).\n\n| Antrieb | Energie vom Tank oder Akku bis zum Rad |\n| Benzinauto | 25 bis 30 % |\n| Elektroauto | 75 bis 85 % |\n\n**Die Wärmepumpe:** Ein Heizstrahler macht aus 1 kWh Strom 1 kWh Wärme (η = 100 %). Eine Wärmepumpe liefert aus 1 kWh Strom 3 bis 4 kWh Wärme. Verstößt das gegen den Energiesatz? Nein: Sie **pumpt** zusätzlich 2 bis 3 kWh Wärme aus der kalten Außenluft ins Haus, so wie ein Kühlschrank Wärme von innen nach außen schafft. Man spricht nicht von Wirkungsgrad, sondern von der Leistungszahl.\n\n**Stellung nehmen:** „Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“ Rechne mit den Tabellen: Gaskraftwerk 50 %, Leitung und Laden 90 %, E-Motor 90 % gegenüber Benzinmotor 28 %. Was ergibt sich, und was ändert sich mit dem österreichischen Strommix? Nenne auch ein Argument, das nicht in der Rechnung steckt (Herstellung, Rohstoffe, Lärm)."
+    "titel": "E-Auto oder Benzinauto?",
+    "text": "**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das? Rechnen wir mit 100 kWh Brennstoff.\n\n[[Bild ph-ekette]]\n\n**E-Auto mit Strom aus Erdgas:**\n\n~ Gaskraftwerk 50 %: 100 · 0,5 = 50 kWh\n~ Leitung und Laden 90 %: 50 · 0,9 = 45 kWh\n~ Motor 90 %: 45 · 0,9 ≈ 40 kWh\n\n**Benzinauto:**\n\n~ Motor 28 %: 100 · 0,28 = 28 kWh\n\n[[Klick]]\n\nSelbst mit Gasstrom kommt beim E-Auto mehr am Rad an.\n\n[[Klick]]\n\n> **Mehrere Stufen hintereinander:** Die Wirkungsgrade werden **multipliziert**.\n\n[[Klick]]\n\n**Und mit dem österreichischen Strom?**\n\n| Strom­erzeugung in Österreich (etwa) | Anteil |\n| Wasserkraft | [[+]] 60 % |\n| Wind und Sonne | [[+]] 20 % |\n| Erdgas und andere Wärme­kraftwerke | [[+]] 15 % |\n| Biomasse und Sonstiges | [[+]] 5 % |\n\n**Stellung nehmen:** Wie verändert das die Bilanz? Nenne auch ein Argument, das nicht in der Rechnung steckt (Herstellung, Rohstoffe, Lärm)."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wärmepumpe",
+    "text": "**Eine Wärmepumpe macht aus 1 kWh Strom 4 kWh Wärme. Verstößt das gegen den Energiesatz?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-waermepumpe]]\n\n| | Energie |\n| Strom | [[+]] 1 kWh |\n| Wärme aus der kalten Außenluft | [[+]] 3 kWh |\n| Wärme im Haus | [[+]] 4 kWh |\n\nNein. Sie **pumpt** Wärme von draußen herein, so wie ein Kühlschrank Wärme von innen nach außen schafft.\n\n[[Klick]]\n\n**Energie sparen, obwohl sie erhalten bleibt?** Es heißt: weniger wertvolle Energie in lauwarme Umgebung verwandeln.\n\n| Was hilft? | Beispiel |\n| weniger brauchen | [[+]] Dämmung, kurze Wege, Licht aus |\n| besserer Wirkungs­grad | [[+]] LED, Elektro­motor, Wärmepumpe |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Energie im Alltag",
     "aufgaben": [
-     "ph1-le-haushalt-tab",
-     "ph1-le-pumpe-mc",
-     "ph1-le-stellung-mc"
+     "ph1-le-tag-tab",
+     "ph1-le-pumpe-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Leistung | P = W / t in Watt; 1 W = 1 J/s; 1 PS = 735 W; Mensch dauerhaft 100 W, kurz 1 kW |\n> | Energie aus Leistung | W = P · t; 1 kWh = 3,6 MJ; Strom­rechnung zählt kWh |\n> | Wirkungs­grad | η = E_nutz / E_zu < 100 %; Rest wird Wärme; hinter­einander multiplizieren |\n> | Typische Werte | Glühlampe 5 %, Muskel 20 %, Benzinmotor 30 %, Elektro­motor 90 %, Wasserkraft 90 % |\n> | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil Umgebungs­wärme mitgenutzt wird |\n> | Energie sparen | heißt weniger hochwertige Energie entwerten |\n\n**Rückblick:** Getränkekiste: Hättest du am Anfang Arbeit und Leistung auseinandergehalten? Erkläre den Unterschied in einem Satz mit Toms Umzugskisten."
+    "text": "> | Begriff | Das Wichtigste |\n> | Leistung | P = [[W | t]] in Watt, 1 W = 1 J/s, Steigung im W-t-Diagramm |\n> | Energie aus Leistung | E = P · t, Fläche im P-t-Diagramm |\n> | Kilowattstunde | 1 kWh = 3 600 000 J |\n> | Wirkungs­grad | η = [[E_nutz | E_zu]], immer unter 100 %, der Rest wird Wärme |\n> | mehrere Stufen | Wirkungsgrade multiplizieren |\n> | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |\n\n**Rückblick:** Arbeit und Leistung: Erkläre den Unterschied in einem Satz mit Toms und Mias Kisten."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-le-st-auto",
      "ph1-le-st-luecke",
+     "ph1-le-stellung-mc",
      "ph1-le-st-stellung-mc"
     ]
    }
