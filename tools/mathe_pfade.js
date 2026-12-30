@@ -7274,7 +7274,7 @@
    {
     "typ": "text",
     "titel": "Ein Parameter ist gesucht",
-    "text": "Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0.\n\n**Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\n**Grenzen:** Die Nullstellen hängen von a ab.\n\n~ a − x² = 0 | + x²\n~ x² = a | √\n~ x = ±√a\n\n[[Klick]]\n\n**Gleichung aufstellen:** Das Integral von der linken bis zur rechten Nullstelle muss 36 sein.\n\n~ F(√a) − F(−√a) = 36\n\n[[Klick]]\n\n**Mit Technologie lösen:** GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a) liefert a = 9.\n\n> **Parameter gesucht**\n> 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)\n> 2. Integral gleich dem vorgegebenen Flächeninhalt setzen\n> 3. Gleichung nach dem Parameter lösen"
+    "text": "Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0.\n\n**Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\n**Grenzen:** Die Nullstellen hängen von a ab.\n\n~ a − x² = 0 | + x²\n~ x² = a | √\n~ x = ±√a\n\n[[Klick]]\n\n**Gleichung aufstellen:** Das Integral von der linken bis zur rechten Nullstelle muss 36 sein.\n\n~ F(√a) − F(−√a) = 36\n\n[[Klick]]\n\n**Mit Technologie lösen:** a = 9\n\nGeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).\n\n> **Parameter gesucht**\n> 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)\n> 2. Integral gleich dem vorgegebenen Flächeninhalt setzen\n> 3. Gleichung nach dem Parameter lösen"
    },
    {
     "typ": "aufgaben",

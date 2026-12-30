@@ -738,7 +738,9 @@ T('Ein Parameter ist gesucht', """Jetzt steckt der Parameter in der Funktion: f(
 
 [[Klick]]
 
-**Mit Technologie lösen:** GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a) liefert a = 9.
+**Mit Technologie lösen:** a = 9
+
+GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).
 
 > **Parameter gesucht**
 > 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)
