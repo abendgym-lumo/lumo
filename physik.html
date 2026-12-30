@@ -2608,6 +2608,15 @@ const BANK=[
 {id:'ph1-el-wasser-zuord',typ:'zuord',m:1,th:'Elektrizität',ti:'Wassermodell',text:'Ordne jedem Teil des Stromkreises sein Gegenstück im Wasserkreislauf zu.',
  paare:[['Spannungsquelle (Batterie)','Pumpe'],['Spannung U','Druckunterschied'],['Stromstärke I','Wassermenge pro Sekunde'],['Widerstand R','Engstelle im Rohr']],
  hint:'Was treibt an, was fließt, was bremst?',lsg:'Pumpe erzeugt Druckunterschied (Spannung), Wassermenge pro Sekunde ist der Strom, die Engstelle bremst (Widerstand). Und: Wasser geht nicht verloren, Ladung auch nicht.'},
+{id:'ph1-el-kenn-tab',typ:'tabelle',m:1,th:'Elektrizität',ti:'Zwei Heizdrähte im Diagramm',text:'Das Diagramm zeigt zwei Heizdrähte. Lies bei 8 V ab und berechne die Widerstände.',
+ graph:{x:'U in V',y:'I in A',xmax:10,ymax:2,xstep:1,ystep:0.2,kurven:[{p:[[0,0],[1,0.2],[2,0.4],[3,0.6],[4,0.8],[5,1],[6,1.2],[7,1.4],[8,1.6],[9,1.8],[10,2]],name:'A',at:6,farbe:'#1f4e9e'},{p:[[0,0],[1,0.05],[2,0.1],[3,0.15],[4,0.2],[5,0.25],[6,0.3],[7,0.35],[8,0.4],[9,0.45],[10,0.5]],name:'B',at:6,farbe:'#1e8449'}]},
+ tab:[['','Draht A','Draht B'],['Stromstärke bei 8 V in A','?1.6','?0.4'],['Widerstand in Ω','?5','?20']],gen:[0.06,0.06,0.2,1],fol:{2:'8/c0',3:'8/c1'},
+ fe:{2:[['0.2','R = U : I, nicht I : U.'],['12.8','R = U : I. Dividieren, nicht multiplizieren.']],3:[['0.05','R = U : I, nicht I : U.'],['3.2','R = U : I. Dividieren, nicht multiplizieren.']]},
+ hint:'Bei 8 V hinauf bis zur Geraden, dann nach links zur Stromstärke. R = U : I.',lsg:'A: 1,6 A, R = 8 : 1,6 = 5 Ω. B: 0,4 A, R = 8 : 0,4 = 20 Ω. Die flachere Gerade gehört zum größeren Widerstand.'},
+{id:'ph1-el-draehte-tab',typ:'tabelle',m:1,th:'Elektrizität',ti:'Länger, dicker, kürzer',text:'Ein Draht hat 6 Ω. Welchen Widerstand haben die anderen Drähte aus demselben Material?',
+ tab:[['Draht','Widerstand in Ω'],['Vergleichsdraht','6'],['doppelt so lang','?12'],['halb so lang','?3'],['doppelter Querschnitt','?3'],['doppelt so lang und doppelter Querschnitt','?6']],gen:0.1,
+ fe:{0:[['3','Ein längerer Draht hat mehr Widerstand, nicht weniger.']],1:[['12','Ein kürzerer Draht hat weniger Widerstand.']],2:[['12','Mehr Querschnitt heißt mehr Platz für die Elektronen, also weniger Widerstand.']],3:[['12','Der doppelte Querschnitt halbiert den Widerstand wieder.'],['24','Der doppelte Querschnitt halbiert den Widerstand.'],['3','Die doppelte Länge verdoppelt den Widerstand wieder.']]},
+ hint:'R = ρ · l / A.',lsg:'Doppelte Länge: 12 Ω. Halbe Länge: 3 Ω. Doppelter Querschnitt: 3 Ω. Beides doppelt hebt sich auf: 6 Ω.'},
 {id:'ph1-el-draht-tab',typ:'tabelle',m:1,th:'Elektrizität',ti:'Heizdraht für den Styroporschneider',text:'Ein Styroporschneider braucht einen Heizdraht mit 4 Ω. Zur Verfügung steht Konstantandraht (ρ = 0,5 Ω · mm²/m) mit 1 mm Durchmesser. (π ≈ 3,14)',
  tab:[['Größe','Wert'],['Querschnitt A = π · r² in mm²','?0.785'],['Länge l = R · A / ρ in m','?6.28']],gen:[0.01,0.1],fol:{1:'4*c0/0.5'},
  fe:{0:[['3.14','r ist der halbe Durchmesser: 0,5 mm. A = π · 0,5².'],['1.57','A = π · r², nicht π · r.']],1:[['1.57','l = R · A : ρ = 4 · 0,785 : 0,5. Durch 0,5 dividieren, nicht multiplizieren.'],['10.2','l = R · A / ρ, nicht R / (A · ρ).']]},
@@ -2652,6 +2661,11 @@ const BANK=[
  tab:[['Größe','Wert'],['Gesamtwiderstand R = R₁ + R₂ in Ω','?120'],['Stromstärke I = U / R in A','?0.2'],['U₁ = R₁ · I in V','?8'],['U₂ = R₂ · I in V','?16']],gen:[1,0.005,0.2,0.4],fol:{1:'24/c0',2:'40*c1',3:'80*c1'},
  fe:{0:[['60','In Serie addieren sich die Widerstände: 40 + 80.']],2:[['12','Die Spannung teilt sich im Verhältnis der Widerstände auf: U₁ = R₁ · I.'],['16','U₁ gehört zum kleinen Widerstand R₁ = 40 Ω: 40 · 0,2.']]},
  hint:'Serie: ein Strom durch beide; U teilt sich.',lsg:'R = 120 Ω, I = 0,2 A, U₁ = 8 V, U₂ = 16 V. Summe 24 V. Der doppelte Widerstand bekommt die doppelte Spannung.'},
+{id:'ph1-el-abend-tab',typ:'tabelle',m:1,th:'Elektrizität',ti:'Ein Abend am Stromzähler',text:'Das Diagramm zeigt, welche Leistung eine Wohnung am Abend braucht. Berechne die Energien aus den Flächen. Eine kWh kostet 30 Cent.',
+ graph:{x:'t in h',y:'P in kW',xmax:5,ymax:3,xstep:1,ystep:0.5,kurven:[{f:'2',von:0,bis:1,farbe:'#1e8449',fuell:{farbe:'#f4d03f',deck:0.55}},{f:'0.5',von:1,bis:3,farbe:'#1e8449',fuell:{farbe:'#f4d03f',deck:0.55}},{f:'1',von:3,bis:4,farbe:'#1e8449',fuell:{farbe:'#f4d03f',deck:0.55}},{p:[[1,2],[1,0.5]],farbe:'#1e8449',strich:''},{p:[[3,0.5],[3,1]],farbe:'#1e8449',strich:''},{p:[[4,1],[4,0]],farbe:'#1e8449',strich:''}]},
+ tab:[['Abschnitt','Energie in kWh'],['0 h bis 1 h (Kochen)','?2'],['1 h bis 3 h (Fernsehen, Licht)','?1'],['3 h bis 4 h (Geschirrspüler)','?1'],['zusammen','?4'],['Kosten in Cent','?120']],gen:[0.05,0.05,0.05,0.1,3],fol:{3:'c0+c1+c2',4:'c3*30'},
+ fe:{1:[['0.5','Der Abschnitt dauert zwei Stunden: 0,5 kW · 2 h.'],['0.25','Leistung mal Zeit: 0,5 · 2.']],4:[['1.2','Das wären Euro. Gefragt sind Cent.']]},
+ hint:'Energie = Leistung · Zeit, das ist die Fläche des Rechtecks.',lsg:'2 · 1 = 2 kWh, 0,5 · 2 = 1 kWh, 1 · 1 = 1 kWh. Zusammen 4 kWh, das kostet 120 Cent. Eine Stunde Kochen braucht so viel wie vier Stunden Fernsehen.'},
 {id:'ph1-el-raclette-tab',typ:'tabelle',m:1,th:'Elektrizität',ti:'Raclette-Abend',text:'Ein Raclette-Grill mit 1,15 kW läuft 3 Stunden an 230 V.',
  tab:[['Größe','Wert'],['Energie in kWh','?3.45'],['Energie in MJ (1 kWh = 3,6 MJ)','?12.42'],['Stromstärke I = P / U in A','?5'],['Widerstand R = U / I in Ω','?46']],gen:[0.06,0.2,0.05,0.5],fol:{1:'c0*3.6',3:'230/c2'},
  fe:{0:[['3450','In kWh: 1,15 kW · 3 h.'],['0.383','E = P · t: mal 3 Stunden, nicht durch 3.']],2:[['0.005','I = P / U mit P in Watt: 1150 : 230.'],['0.2','I = P / U, nicht U / P.']],3:[['1150','R = U / I = 230 : 5.']]},
@@ -6503,128 +6517,76 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Strom, Spannung, Widerstand",
-  "beschr": "Wird Strom verbraucht? Wassermodell, Leitung in Metallen, Ohmsches Gesetz an der Messstation, Kennlinien, Widerstand eines Drahts, Messgeräte. Etwa 35 Minuten.",
+  "beschr": "Wird Strom verbraucht? Wassermodell, Elektronen im Draht, Ohmsches Gesetz und Kennlinien, Messgeräte, Widerstand eines Drahts. Etwa 55 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wird der Strom verbraucht?",
-    "text": "**Eine Lampe hängt an einer Batterie. Zwei Drähte: einer hin, einer zurück.** Was glaubst du: Fließt im Rückleiter weniger Strom, weil die Lampe einen Teil „verbraucht“ hat?\n\n> **Mini-Experiment:** Eine Batterie, ein Lämpchen, **ein einziger** Draht. Bring das Lämpchen zum Leuchten. (Es geht nur, wenn der Kreis geschlossen ist: Draht von einem Pol zum Lampenfuß, Lampengewinde direkt an den anderen Pol.)\n\n[[Klick]]\n\nNein. Im Rückleiter fließt **genau so viel Strom** wie im Hinleiter. Strom ist fließende Ladung, und Ladung geht nicht verloren: Der Stromkreis ist ein geschlossener Kreislauf. Was die Lampe „verbraucht“, ist **Energie**: Sie wandelt elektrische Energie in Licht und Wärme um. Die Elektronen kommen alle zurück, nur mit weniger Energie.\n\n[[Bild ph-wassermodell]]\n\n> **Wassermodell des Stromkreises:**\n> | Stromkreis | Wasser­kreislauf |\n> | Spannungs­quelle (Batterie) | Pumpe |\n> | Spannung U (Volt) | Druck­unterschied |\n> | Stromstärke I (Ampere) | Wassermenge pro Sekunde |\n> | Widerstand R (Ohm) | Engstelle im Rohr |\n> | Verbraucher (Lampe) | Wasserrad |\n> | Leitungen | Rohre, Wasser geht nicht verloren |\n\n**Was fließt da eigentlich?** In Metallen sind die äußeren Elektronen frei beweglich („Elektronengas“), die Atomrümpfe bleiben an ihrem Platz. Die Elektronen wandern vom Minuspol zum Pluspol, und zwar langsam (unter einem Millimeter pro Sekunde); der „Schubs“ breitet sich aber fast mit Lichtgeschwindigkeit aus, darum leuchtet die Lampe sofort. Die **technische Stromrichtung** ist (historisch) von Plus nach Minus.\n\n> **Stromstärke:**\n> ~ I = Q / t\n> Einheit Ampere: 1 A = 1 Coulomb pro Sekunde. 1 C sind 6,24 · 10¹⁸ Elektronen.\n> **Gleichstrom** (Batterie): immer dieselbe Richtung.\n> **Wechselstrom** (Steckdose, 230 V): wechselt 50-mal pro Sekunde die Richtung."
+    "text": "**Eine Lampe hängt an einer Batterie, mit zwei Drähten: einer hin, einer zurück. Fließt im Rückleiter weniger Strom?** Was glaubst du?\n\n[[Animation stromkreis]]\n\n[[Klick]]\n\n| | hin | zurück |\n| Stromstärke | 0,5 A | [[+]] 0,5 A |\n| Elektronen | alle | [[+]] alle |\n| Energie | viel | [[+]] wenig |\n\n[[Klick]]\n\nNein, es fließt genauso viel zurück. Die Lampe verbraucht keinen Strom. Sie wandelt **Energie** in Licht und Wärme um.\n\n[[Klick]]\n\n> **Stromkreis:** Strom ist fließende Ladung. Sie fließt nur, wenn der Kreis **geschlossen** ist, und sie geht nicht verloren.\n\n[[Klick]]\n\n**Mini-Experiment:** Eine Batterie, ein Lämpchen, **ein einziger** Draht. Bring das Lämpchen zum Leuchten."
    },
    {
     "typ": "text",
-    "titel": "Messstation: Ohmsches Gesetz",
-    "text": "**Wie hängen Spannung und Stromstärke zusammen?** Miss es.\n\n[[Animation ohm]]\n\n**So gehst du vor:** Stell beim 20-Ω-Widerstand nacheinander 2, 4, 6, 8, 10 V ein und trag I ein. Was fällt beim Quotienten U / I auf? Dann dasselbe mit 10 Ω. Zum Schluss die Glühlampe: Gilt es da auch?\n\n[[Klick]]\n\n> **Ohmsches Gesetz:** Bei vielen Leitern (Metalle bei gleicher Temperatur) ist die Stromstärke proportional zur Spannung. Der Quotient ist der **Widerstand**:\n> ~ R = U / I   bzw.   U = R · I\n> Einheit Ohm: 1 Ω = 1 V/A. Ein Widerstand von 1 Ω lässt bei 1 V genau 1 A durch.\n\n[[Grafik 1]]\n\nIm **U-I-Diagramm** ist ein ohmscher Widerstand eine Gerade durch den Ursprung. Je flacher die Gerade (weniger Strom bei gleicher Spannung), desto größer der Widerstand. Trägt man U über I auf, ist die Steigung direkt R.\n\n**Nicht-ohmsch:** Bei der **Glühlampe** steigt der Widerstand mit der Temperatur, die Kennlinie krümmt sich. Auch Dioden und Halbleiter halten sich nicht an das Ohmsche Gesetz.\n\n**Messen:** Stromstärke mit dem Amperemeter **in Reihe** (der Strom muss durch das Gerät), Spannung mit dem Voltmeter **parallel** zum Verbraucher (Spannung liegt zwischen zwei Punkten).\n\n[[Bild ph-messen]]",
-    "graphs": [
-     {
-      "x": "U in V",
-      "y": "I in A",
-      "xmax": 12,
-      "ymax": 1.2,
-      "xstep": 2,
-      "ystep": 0.2,
-      "kurven": [
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          12,
-          1.2
-         ]
-        ],
-        "name": "10 Ω",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          12,
-          0.6
-         ]
-        ],
-        "name": "20 Ω",
-        "farbe": "#2e7d32"
-       },
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          2,
-          0.4
-         ],
-         [
-          4,
-          0.6
-         ],
-         [
-          6,
-          0.72
-         ],
-         [
-          8,
-          0.82
-         ],
-         [
-          10,
-          0.9
-         ],
-         [
-          12,
-          0.97
-         ]
-        ],
-        "name": "Glühlampe",
-        "farbe": "#c0392b"
-       }
-      ],
-      "unter": "Kennlinien: Ohmsche Widerstände geben Geraden durch den Ursprung (steiler = kleinerer Widerstand). Die Glühlampe biegt ab: Ihr Draht wird heiß, der Widerstand steigt."
-     }
-    ]
+    "titel": "Dasselbe mit Wasser",
+    "text": "**Strom sieht man nicht, Wasser schon. Welche Teile gehören zusammen?**\n\n[[Klick]]\n\n[[Bild ph-wassermodell]]\n\n| Wasser­kreislauf | Stromkreis |\n| Pumpe | [[+]] Batterie |\n| Druck­unterschied | [[+]] Spannung U in Volt |\n| Liter pro Sekunde | [[+]] Stromstärke I in Ampere |\n| Engstelle | [[+]] Widerstand R in Ohm |\n| Wasserrad | [[+]] Lampe |\n\n[[Klick]]\n\nMehr Druck: mehr Wasser pro Sekunde. Engeres Rohr: weniger. Genauso ist es beim Strom."
+   },
+   {
+    "typ": "text",
+    "titel": "Was fließt da eigentlich?",
+    "text": "**Wir schauen in einen Kupferdraht hinein.** Vergleiche: ohne Spannung, mit Spannung.\n\n[[Animation elektronengas]]\n\n[[Klick]]\n\n| Teilchen | Was tun sie? |\n| Atomrümpfe (+) | [[+]] bleiben an ihrem Platz, zappeln |\n| freie Elektronen (−) | [[+]] wandern langsam zum Pluspol |\n\n[[Klick]]\n\nLangsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort, weil **alle** Elektronen im Kreis gleichzeitig losgehen, wie bei einer Fahrradkette.\n\n[[Klick]]\n\n**Zahlenbeispiel:** In 10 s fließt durch die Lampe eine Ladung von 5 Coulomb.\n\n~ Q = 5 C\n~ t = 10 s\n~ I = [[Q | t]] [[+]] = [[5 C | 10 s]] [[+]] = 0,5 A\n\n[[Klick]]\n\n> **Stromstärke:**\n> ~ I = [[Q | t]]\n> 1 Ampere ist 1 Coulomb pro Sekunde, das sind rund 6 · 10¹⁸ Elektronen.\n\n[[Klick]]\n\n| | Richtung |\n| Elektronen | [[+]] von Minus nach Plus |\n| technische Stromrichtung | [[+]] von Plus nach Minus (früher so festgelegt) |\n| Gleichstrom (Batterie) | [[+]] immer gleich |\n| Wechsel­strom (Steckdose, 230 V) | [[+]] schwingt hin und her, 50-mal pro Sekunde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung aufdrehen",
+    "text": "**Wir drehen die Spannung langsam auf. Doppelte Spannung, doppelter Strom?** Was glaubst du?\n\n[[Animation kennlinie]]\n\n[[Klick]]\n\n| U | I bei 10 Ω | I bei 20 Ω |\n| 0 V | [[+]] 0 A | [[+]] 0 A |\n| 4 V | [[+]] 0,4 A | [[+]] 0,2 A |\n| 8 V | [[+]] 0,8 A | [[+]] 0,4 A |\n| 12 V | [[+]] 1,2 A | [[+]] 0,6 A |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Dividiere Spannung durch Stromstärke, einmal bei 4 V und einmal bei 12 V.\n\n~ [[U | I]] = [[4 V | 0,4 A]] [[+]] = 10 Ω\n~ [[U | I]] = [[12 V | 1,2 A]] [[+]] = 10 Ω\n\nEs kommt immer dasselbe heraus: der **Widerstand**.\n\n[[Klick]]\n\n> **Ohmsches Gesetz:**\n> ~ R = [[U | I]]\n> ~ U = R · I\n> 1 Ohm = 1 Volt pro Ampere. Es gilt für viele Leiter, solange sich die Temperatur nicht ändert."
+   },
+   {
+    "typ": "text",
+    "titel": "Kennlinien",
+    "text": "**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**\n\n[[Klick]]\n\n[[Bild ph-kennlinien]]\n\n| Bauteil | Kennlinie |\n| 10 Ω | [[+]] Gerade, steil |\n| 20 Ω | [[+]] Gerade, flach |\n| Glühlampe | [[+]] Kurve, die abbiegt |\n\n[[Klick]]\n\nFlacher heißt: weniger Strom bei gleicher Spannung, also **mehr Widerstand**.\n\n[[Klick]]\n\n> | Leiter | Kennlinie | Beispiel |\n> | **ohmsch** | Gerade durch den Ursprung | Metalldraht bei gleicher Temperatur |\n> | **nicht ohmsch** | gekrümmt | Glühlampe, Diode |\n\n[[Klick]]\n\n**Warum biegt die Kurve der Glühlampe ab?** Ihr Draht wird heiß. Dann zappeln die Atomrümpfe stärker, und die Elektronen stoßen öfter an. In der Animation davor: „Draht glüht“."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Ohmsches Gesetz",
     "aufgaben": [
-     "st-ohm",
-     "ph1-el-wasser-zuord",
-     "st-kennlinie"
+     "ph1-el-kenn-tab",
+     "st-ohm"
     ]
    },
    {
     "typ": "text",
+    "titel": "Strom und Spannung messen",
+    "text": "**Wo steckt man die Messgeräte an?**\n\n[[Klick]]\n\n[[Bild ph-messen]]\n\n| | Amperemeter | Voltmeter |\n| misst | [[+]] Stromstärke | [[+]] Spannung |\n| kommt | [[+]] **in Reihe** | [[+]] **parallel** |\n| Warum? | [[+]] Der Strom muss durch das Gerät. | [[+]] Es vergleicht zwei Punkte. |\n\n[[Klick]]\n\n**Vorsicht:** Ein Amperemeter hat fast keinen Widerstand. Parallel zur Lampe angesteckt, ist es ein Kurzschluss."
+   },
+   {
+    "typ": "text",
     "titel": "Der Widerstand eines Drahts",
-    "text": "**Der Heizdraht im Toaster glüht, das Anschlusskabel bleibt kühl, obwohl durch beide derselbe Strom fließt.** Warum?\n\n[[Klick]]\n\nDer Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und Material. Ein langer, dünner Draht aus schlecht leitendem Material hat viel Widerstand. Fließt derselbe Strom durch das dicke Kupferkabel und den dünnen Heizdraht, wird fast die ganze Wärme im Heizdraht frei.\n\n> **Widerstand eines Leiters:**\n> ~ R = ρ · l / A\n> l Länge in m, A Querschnitt in mm², ρ („rho“) spezifischer Widerstand in Ω · mm²/m (Materialkonstante). **Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.**\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n| Wolfram (20 °C) | 0,055 |\n\n**Beispiel Styroporschneider:** Der Heizdraht aus Konstantan hat 0,2 mm² Querschnitt und soll 5 Ω haben. l = R · A / ρ = 5 · 0,2 : 0,5 = **2 m**.\n\n**Glühlampen brennen fast immer genau beim Einschalten durch.** Der Grund: Je heißer ein Metall ist, desto stärker zappeln seine Atomrümpfe, und umso öfter stoßen die Elektronen an. Eine 60-W-Lampe hat kalt nur etwa 60 Ω, heiß etwa 880 Ω. Im ersten Moment fließt also 15-mal so viel Strom wie später. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände."
+    "text": "**Der Heizdraht im Toaster glüht, das Kabel zur Steckdose bleibt kühl. Durch beide fließt derselbe Strom. Warum?**\n\n[[Klick]]\n\n[[Bild ph-draehte]]\n\n| Draht | Widerstand |\n| Draht 1 | R |\n| doppelt so lang | [[+]] 2 · R |\n| doppelter Querschnitt | [[+]] [[R | 2]] |\n\n[[Klick]]\n\nLanger Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.\n\n[[Klick]]\n\n> **Widerstand eines Drahts:**\n> ~ R = ρ · [[l | A]]\n> | Zeichen | Bedeutung |\n> | l | Länge in m |\n> | A | Querschnitt in mm² |\n> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab |\n\n[[Klick]]\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n\nDer Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.\n\n[[Klick]]\n\n**Rechenbeispiel:** 2 m Konstantandraht mit 0,2 mm² Querschnitt.\n\n~ l = 2 m\n~ A = 0,2 mm²\n~ ρ = 0,5 Ω · mm²/m\n~ R = ρ · [[l | A]] [[+]] = 0,5 · [[2 | 0,2]] [[+]] = 5 Ω"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum brennt die Lampe beim Einschalten durch?",
+    "text": "**Glühlampen brennen fast immer genau beim Einschalten durch. Warum nicht, während sie leuchten?** Was glaubst du?\n\n[[Klick]]\n\n| 60-W-Lampe an 230 V | kalt | heiß |\n| Widerstand | 60 Ω | 880 Ω |\n| Stromstärke | [[+]] [[230 | 60]] = 3,8 A | [[+]] [[230 | 880]] = 0,26 A |\n\n[[Klick]]\n\nIm ersten Moment ist der Draht noch kalt. Dann fließt rund **15-mal** so viel Strom wie später. Das hält ein alter Draht oft nicht aus.\n\n[[Klick]]\n\n**Konstantan** heißt so, weil sein Widerstand fast nicht von der Temperatur abhängt. Es ist gut für Messwiderstände."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Draht und Messen",
+    "titel": "Übung 2: Drähte",
     "aufgaben": [
-     "ph1-el-draht-tab",
-     "st-messen",
+     "ph1-el-draehte-tab",
      "ph1-el-einschalten-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Stromkreis | geschlossener Kreis; Ladung wird nicht verbraucht, Energie wird umgewandelt |\n> | Stromstärke I | I = Q / t, in A; Elektronen wandern von − nach + |\n> | Spannung U | „Antrieb“ (Druck­unterschied im Wasser­modell), in V |\n> | Ohmsches Gesetz | R = U / I, in Ω; Kennlinie Gerade durch den Ursprung |\n> | nicht-ohmsch | Glühlampe: R steigt mit der Temperatur; Diode |\n> | Draht | R = ρ · l / A |\n> | Messen | Amperemeter in Reihe, Voltmeter parallel |\n\n**Rückblick:** Fließt im Rückleiter weniger Strom? Formuliere in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.\n\n**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kostet ein Abend Raclette? [[Lernpfad: Schaltungen und elektrische Energie]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Stromkreis | geschlossen; Ladung bleibt gleich, Energie wird umgewandelt |\n> | Stromstärke | I = [[Q | t]] in Ampere |\n> | Spannung | Antrieb, wie der Druck­unterschied beim Wasser, in Volt |\n> | Ohmsches Gesetz | R = [[U | I]] in Ohm; Kennlinie ist eine Gerade |\n> | nicht ohmsch | Glühlampe: R steigt mit der Temperatur; Diode |\n> | Draht | R = ρ · [[l | A]] |\n> | Messen | Amperemeter in Reihe, Voltmeter parallel |\n\n**Rückblick:** Fließt im Rückleiter weniger Strom? Sag in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.\n\n**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kosten zwei Stunden Kekse backen? [[Lernpfad: Schaltungen und elektrische Energie]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-el-st-ladung",
      "ph1-el-st-luecke",
+     "st-messen",
      "ph1-el-st-oekostrom-mc"
     ]
    }
@@ -6636,52 +6598,75 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schaltungen und elektrische Energie",
-  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Kurzschluss mit der Büroklammer, Leistung, Kilowattstunde, Wasserkocher in den USA, Handy-Akku in mAh, Sicherung. Etwa 35 Minuten.",
+  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung, Kurzschluss mit der Büroklammer, Kilowattstunden, Leistung, Wasserkocher in den USA, Akku und Sicherung. Etwa 55 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
     "typ": "text",
     "titel": "Eine Lampe kaputt, alle dunkel?",
-    "text": "**Bei der alten Weihnachtslichterkette ging die ganze Kette aus, wenn ein Lämpchen kaputt war. Zu Hause bleibt der Fernseher an, wenn die Lampe daneben durchbrennt.** Was ist der Unterschied?\n\n> **Mini-Experiment:** Zwei Lämpchen und eine Batterie. Einmal hintereinander (in Reihe), einmal nebeneinander (parallel) anschließen. Helligkeit vergleichen, dann je ein Lämpchen herausdrehen.\n\n[[Klick]]\n\nDie Lichterkette ist eine **Serienschaltung**: ein einziger Weg für den Strom, eine Unterbrechung stoppt alles. Zu Hause sind alle Geräte **parallel** geschaltet: Jedes hat seinen eigenen Weg und bekommt die volle Spannung.\n\n> **Serienschaltung** (hintereinander): ein Weg.\n> | Stromstärke | überall gleich: I = I₁ = I₂ |\n> | Spannung | teilt sich auf: U = U₁ + U₂ |\n> | Gesamt­widerstand | R = R₁ + R₂ (wird größer) |\n\n> **Parallelschaltung** (nebeneinander): mehrere Wege.\n> | Spannung | an allen gleich: U = U₁ = U₂ |\n> | Stromstärke | teilt sich auf: I = I₁ + I₂ |\n> | Gesamt­widerstand | 1/R = 1/R₁ + 1/R₂ (kleiner als der kleinste) |\n\nMerkhilfe: In Serie teilt sich das, was „durch“ muss, nämlich die Spannung auf die Widerstände; parallel teilt sich der Strom auf die Wege. Mehr parallele Wege, weniger Gesamtwiderstand, wie mehr Kassen im Supermarkt."
+    "text": "**Bei alten Lichterketten geht die ganze Kette aus, wenn ein Lämpchen kaputt ist. Zu Hause bleibt der Fernseher an, wenn die Lampe daneben durchbrennt. Was ist der Unterschied?**\n\n[[Animation lichterkette]]\n\n[[Klick]]\n\n| | Lichterkette | zu Hause |\n| Name | [[+]] Serienschaltung | [[+]] Parallelschaltung |\n| Wege | [[+]] ein einziger | [[+]] jede Lampe hat einen |\n| Eine kaputt | [[+]] alle aus | [[+]] die anderen leuchten |\n\n[[Klick]]\n\n**Mini-Experiment:** Zwei Lämpchen und eine Batterie, einmal hintereinander, einmal nebeneinander. Wo leuchten sie heller?"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Serie oder parallel?",
-    "text": "**Zwei Widerstände, 20 Ω und 30 Ω, an einer 12-V-Autobatterie.** Miss Ströme und Spannungen in beiden Schaltungen.\n\n[[Animation schaltung]]\n\n**So gehst du vor:** Parallel: Lies I₁, I₂ und den Gesamtstrom ab, rechne R = U / I. In Serie: Lies U₁ und U₂ ab. Welcher Widerstand bekommt mehr Spannung? Dann ändere R₂ und beobachte.\n\n[[Klick]]\n\n**Rechnung, parallel:** I₁ = 12 : 20 = **0,6 A**, I₂ = 12 : 30 = **0,4 A**, I = 1 A, R = 12 : 1 = **12 Ω** (kleiner als 20 Ω). Der kleine Widerstand zieht den größeren Strom.\n\n**Rechnung, Serie:** R = 50 Ω, I = 12 : 50 = **0,24 A**, U₁ = 20 · 0,24 = **4,8 V**, U₂ = 30 · 0,24 = **7,2 V**. Der große Widerstand bekommt den größeren Teil der Spannung (Spannungsteiler).\n\n**Tom und die Büroklammer:** Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer neben der Lampe von Draht zu Draht, und die Lampe geht aus. Die Klammer liegt **parallel** zur Lampe und hat fast keinen Widerstand. Fast der ganze Strom nimmt diesen bequemen Weg, und zwischen den Enden der Klammer liegt kaum noch Spannung, also auch an der Lampe nicht. Das ist ein **Kurzschluss**: Der Gesamtwiderstand ist winzig, der Strom riesig, Klammer und Batterie werden heiß. Zu Hause schaltet in diesem Moment die Sicherung ab."
+    "titel": "Serienschaltung",
+    "text": "**20 Ω und 30 Ω hintereinander an 12 V. Welcher Widerstand bekommt mehr Spannung?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-reihe]]\n\nDer Strom muss durch **beide** Widerstände.\n\n~ R = 20 Ω + 30 Ω [[+]] = 50 Ω\n~ I = [[U | R]] [[+]] = [[12 V | 50 Ω]] [[+]] = 0,24 A\n~ U₁ = R₁ · I [[+]] = 20 · 0,24 [[+]] = 4,8 V\n~ U₂ = R₂ · I [[+]] = 30 · 0,24 [[+]] = 7,2 V\n\n[[Klick]]\n\nProbe: 4,8 V + 7,2 V = 12 V. Der **größere** Widerstand bekommt mehr Spannung.\n\n[[Klick]]\n\n> **Serienschaltung:** ein Weg.\n> | Größe | Regel |\n> | Stromstärke | überall gleich |\n> | Spannung | teilt sich auf: U = U₁ + U₂ |\n> | Widerstand | R = R₁ + R₂ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelschaltung",
+    "text": "**Dieselben Widerstände nebeneinander. Wird der Gesamtwiderstand größer oder kleiner?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-paral]]\n\nAn **beiden** liegen die vollen 12 V.\n\n~ I₁ = [[12 V | 20 Ω]] [[+]] = 0,6 A\n~ I₂ = [[12 V | 30 Ω]] [[+]] = 0,4 A\n~ I = 0,6 A + 0,4 A [[+]] = 1 A\n~ R = [[U | I]] [[+]] = [[12 V | 1 A]] [[+]] = 12 Ω\n\n[[Klick]]\n\n12 Ω ist **kleiner** als jeder einzelne. Das ist wie im Supermarkt: Mit einer zweiten Kassa kommen mehr Leute durch.\n\n[[Klick]]\n\n> **Parallelschaltung:** mehrere Wege.\n> | Größe | Regel |\n> | Spannung | überall gleich |\n> | Stromstärke | teilt sich auf: I = I₁ + I₂ |\n> | Widerstand | [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Schaltungen",
     "aufgaben": [
      "st-reihe",
-     "ph1-el-parallel-tab",
-     "ph1-el-serie-tab"
+     "ph1-el-parallel-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Elektrische Leistung und Energie",
-    "text": "**Das Backrohr hat 2,3 kW, die Handy-Ladestation 0,02 kW.** Was kostet zwei Stunden Kekse backen, und wie groß ist der Widerstand im Backrohr?\n\n[[Klick]]\n\n> **Elektrische Leistung und Arbeit:**\n> ~ P = U · I   W = U · I · t = P · t\n> Mit U = R · I eingesetzt:\n> ~ P = R · I² = U² / R\n> Einheit der Energie: Joule, im Haushalt **Kilowattstunde**:\n> ~ 1 kWh = 1000 W · 3600 s = 3,6 MJ\n\n**Beispiel Backrohr:** E = 2,3 kW · 2 h = **4,6 kWh**, bei 30 Cent pro kWh rund 1,40 €. Es zieht I = P / U = 2300 : 230 = **10 A**, sein Heizdraht hat R = U / I = 230 : 10 = **23 Ω**. Bezahlt wird immer Energie (kWh), nie Strom: Die Elektronen fließen ja alle zurück.\n\n**Mit dem Wasserkocher in die USA:** Auch er hat 23 Ω und zu Hause 2300 W. In Amerika liefert die Steckdose nur rund 115 V, und der Heizdraht bleibt derselbe. Halbe Spannung heißt halber Strom (5 A), und P = U · I ist nur noch **ein Viertel**: 115 · 5 = 575 W. Der Tee braucht viermal so lange.\n\n**Was heißt 4500 mAh am Handy-Akku?** Das ist eine **Ladung** (Q = I · t): 4500 Milliamperestunden = 4,5 Ah, also 4,5 A für eine Stunde oder 0,5 A für 9 Stunden. Beim Videoschauen (0,5 A) hält der Akku 4,5 : 0,5 = **9 Stunden**, im Ruhezustand (0,03 A) etwa 6 Tage.\n\n> **Sicherung:** Eine Haushaltssicherung schaltet bei 16 A ab, also bei 230 · 16 ≈ 3,7 kW. Wasserkocher (2,3 kW) und Raclette-Grill (1,15 kW) an derselben Leiste sind schon 3,45 kW: knapp. Dünne Verlängerungskabel werden bei 16 A heiß (P = R · I²)."
+    "titel": "Tom und die Büroklammer",
+    "text": "**Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer von Draht zu Draht, und die Lampe geht aus. Warum?**\n\n[[Klick]]\n\n[[Bild ph-kurz]]\n\n| | Lampe | Büroklammer |\n| Widerstand | groß | [[+]] fast null |\n| Strom | [[+]] fast keiner | [[+]] riesig |\n\n[[Klick]]\n\nDie Klammer liegt **parallel** zur Lampe. Fast der ganze Strom nimmt den bequemen Weg.\n\n[[Klick]]\n\n> **Kurzschluss:** ein Weg fast ohne Widerstand. Der Strom wird riesig, Drähte und Batterie werden heiß.\n\nZu Hause schaltet in diesem Moment die **Sicherung** ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Was kosten zwei Stunden Kekse backen?",
+    "text": "**Das Backrohr hat 2,3 kW, das Handy-Ladegerät 0,02 kW. Was kosten zwei Stunden?** Schätze zuerst.\n\n[[Animation stromzaehler]]\n\n[[Klick]]\n\n**Zahlenbeispiel:** das Backrohr.\n\n~ P = 2,3 kW\n~ t = 2 h\n~ E = P · t [[+]] = 2,3 kW · 2 h [[+]] = 4,6 kWh\n\nBei 30 Cent pro kWh:\n\n~ Kosten = 4,6 · 30 Cent [[+]] = 138 Cent [[+]] = 1,38 €\n\n[[Klick]]\n\n> **Elektrische Energie:**\n> ~ E = P · t\n> Im Diagramm ist sie die Fläche. Im Haushalt misst man sie in **Kilowattstunden**:\n> ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J\n\n[[Klick]]\n\nBezahlt wird also Energie, nicht Strom. Die Elektronen fließen ja alle zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung mal Strom",
+    "text": "**Wie viel Strom zieht das Backrohr?**\n\n[[Klick]]\n\nJedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Leistung:\n\n> **Elektrische Leistung:**\n> ~ P = U · I\n> 1 Watt = 1 Volt · 1 Ampere\n\n[[Klick]]\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 | 230]] [[+]] = 10 A\n~ R = [[U | I]] [[+]] = [[230 | 10]] [[+]] = 23 Ω\n\n[[Klick]]\n\n**Mit dem Widerstand** geht es auch:\n\n~ P = ⟦U⟧ · I [[+]] = ⟦R · I⟧ · I [[+]] = R · I²\n\nDoppelter Strom heißt also **vierfache** Wärme."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit dem Wasserkocher in die USA",
+    "text": "**Dein Wasserkocher hat zu Hause 2300 W. In den USA liefert die Steckdose nur halb so viel Spannung. Kocht das Wasser dann halb so schnell?** Was glaubst du?\n\n[[Klick]]\n\n| | Österreich | USA |\n| Spannung | 230 V | 115 V |\n| Heizdraht | 23 Ω | [[+]] 23 Ω |\n| Stromstärke | 10 A | [[+]] [[115 | 23]] = 5 A |\n| Leistung | 2300 W | [[+]] 115 · 5 = 575 W |\n\n[[Klick]]\n\nHalbe Spannung, halber Strom: Das ist nur **ein Viertel** der Leistung. Der Tee braucht viermal so lang."
+   },
+   {
+    "typ": "text",
+    "titel": "Akku und Sicherung",
+    "text": "**Auf deinem Akku steht 4500 mAh. Wie lange kannst du damit Videos schauen?**\n\n[[Klick]]\n\nmAh heißt Milliampere mal Stunden. Das ist eine **Ladung**: Q = I · t. Beim Videoschauen fließen 0,5 A.\n\n~ Q = 4500 mAh = 4,5 Ah\n~ I = 0,5 A\n~ t = [[Q | I]] [[+]] = [[4,5 | 0,5]] [[+]] = 9 Stunden\n\n[[Klick]]\n\n**Wann fällt die Sicherung?** Eine Haushaltssicherung schaltet bei 16 A ab.\n\n~ P = U · I [[+]] = 230 · 16 [[+]] ≈ 3700 W\n\n[[Klick]]\n\n| Geräte an einer Leiste | zusammen | Sicherung |\n| Wasserkocher (2300 W) | 2300 W | [[+]] hält |\n| + Raclette-Grill (1150 W) | [[+]] 3450 W | [[+]] hält gerade noch |\n| + Föhn (2000 W) | [[+]] 5450 W | [[+]] fällt |\n\nDünne Verlängerungskabel werden schon vorher heiß: Wärme = R · I²."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Leistung und Energie",
     "aufgaben": [
-     "st-kocher",
-     "ph1-el-raclette-tab",
+     "ph1-el-abend-tab",
      "ph1-el-kurz-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Serie | ein Weg; I gleich, U teilt sich, R = R₁ + R₂ |\n> | parallel | mehrere Wege; U gleich, I teilt sich, 1/R = 1/R₁ + 1/R₂; Haushalt |\n> | Leistung | P = U · I = R · I² = U²/R, in W |\n> | Energie | W = P · t; 1 kWh = 3,6 MJ |\n> | Ladung | Q = I · t; 4500 mAh = 4,5 A für 1 h |\n> | Kurzschluss | parallel liegt fast kein Widerstand: riesiger Strom, Sicherung schaltet ab |\n\n**Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?"
+    "text": "> | Begriff | Das Wichtigste |\n> | Serie | ein Weg; I gleich, U teilt sich; R = R₁ + R₂ |\n> | parallel | mehrere Wege; U gleich, I teilt sich; [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |\n> | Kurzschluss | Weg fast ohne Widerstand, riesiger Strom |\n> | Leistung | P = U · I = R · I² |\n> | Energie | E = P · t; 1 kWh = 3,6 Millionen J |\n> | Ladung | Q = I · t; 4500 mAh heißt 4,5 A für 1 Stunde |\n> | Sicherung | 16 A bei 230 V, also rund 3700 W |\n\n**Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-el-st-akku",
+     "ph1-pk-el-luecke",
      "st-parallel",
      "ph1-el-st-stellung2-mc"
     ]
@@ -8080,10 +8065,14 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Elektrizität",
   "beschr": "Passt zum Lernpfad „Strom, Spannung, Widerstand“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-el-wasser-zuord",
+   "st-kennlinie",
    "st-kennlinie-r",
    "ph1-pk-el-ohm",
+   "ph1-el-st-ladung",
    "ph1-pk-el-ladung-tab",
    "ph1-pk-el-draht",
+   "ph1-el-draht-tab",
    "ph1-pk-el-zuord",
    "ph1-pk-el-klick",
    "ph1-pk-el-stellung-mc"
@@ -8098,11 +8087,14 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Elektrizität",
   "beschr": "Passt zum Lernpfad „Schaltungen und elektrische Energie“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
-   "st-kwh",
+   "ph1-el-serie-tab",
    "ph1-pk-el-serie",
    "ph1-pk-el-parallel",
+   "st-kocher",
+   "st-kwh",
+   "ph1-el-raclette-tab",
    "ph1-pk-el-leistung-tab",
-   "ph1-pk-el-luecke",
+   "ph1-el-st-akku",
    "ph1-pk-el-akku",
    "ph1-pk-el-stellung2-mc"
   ]
@@ -17636,6 +17628,59 @@ ANIM.zughupe={unter:'Kreise: Wellenberge der Hupe (nur jeder 60. gezeichnet). Un
       else s+=svgT(180,186,'Der Jet ist schneller als sein eigener Schall.',{s:14.5,b:1,a:'middle'})+svgT(180,208,'Alle Wellenberge bilden einen Kegel.',{s:14.5,b:1,a:'middle',c:PH_R})+svgT(180,230,'Streift er Tom, hört Tom den Knall.',{s:14.5,b:1,a:'middle'});
       return[phAnz(2,96,'v',String(V[k]),'m/s','#333')+(k<2?phAnz(104,110,'Hupe','400','Hz',PH_R)+phAnz(220,108,'Tom',String(Math.round(f0)),'Hz','#6c3483'):phAnz(104,130,'Schall','340','m/s',PH_V))+phAb(26,s),k===2?'Düsenjet mit 510 Metern pro Sekunde, hinter ihm ein Kegel aus Wellenbergen.':`Zug mit ${V[k]} Metern pro Sekunde, Tom hört ${Math.round(f0)} Hertz.`]},
     text(t,fertig){return k===0?['Der Zug steht und hupt','Die Berge liegen überall gleich weit auseinander. Tom hört 400 Hz.']:k===2?(fertig?['Tom hört den Jet erst, wenn er schon vorbei ist','Der Kegel fegt als Überschallknall über den Boden.']:['Überschall: 510 m/s','Der Schall kommt nicht mehr nach vorne weg.']):!t?['Gleich fährt der Zug an Tom vorbei','Welchen Ton hört Tom?']:fertig?['Vorher 453 Hz, nachher 358 Hz','Die Hupe hat die ganze Zeit mit 400 Hz getutet.']:t<2.5?['Der Zug kommt näher','Vorne liegen die Berge dichter: höherer Ton.']:['Der Zug fährt weg','Hinten liegen die Berge weiter auseinander: tieferer Ton.']}})}};
+/* ---------- Elektrizität (31.12.2026) ---------- */
+/* Punkt nach Weglänge q auf einem Streckenzug */
+const phWeg=(P,q)=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(q<=L||i===P.length-1)return[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L,q/L];q-=L}};
+const phWL=P=>{let s=0;for(let i=1;i<P.length;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s};
+const phZug=(P,c,w)=>`<path d="M${P.map(p=>f1(p[0])+' '+f1(p[1])).join(' L')}" fill="none" stroke="${c||'#444'}" stroke-width="${w||2.6}" stroke-linejoin="round"/>`;
+const phLp=(x,y,h,r)=>{r=r||14;return(h>0?`<circle cx="${x}" cy="${y}" r="${f1(r*(1.35+.9*h))}" fill="#f7dc6f" opacity="${(.25+.45*h).toFixed(2)}"/>`:'')+`<circle cx="${x}" cy="${y}" r="${r}" fill="${h>0?'#fef5b5':'#eceff1'}" stroke="#333" stroke-width="2.2"/>`+svgL(x-r*.7,y-r*.7,x+r*.7,y+r*.7,'#333',2)+svgL(x-r*.7,y+r*.7,x+r*.7,y-r*.7,'#333',2)};
+const phBa=(x,y)=>phRe(x-16,y-30,32,60,'#34495e',' rx="4"')+phRe(x-6,y-36,12,7,'#7f8c8d')+phRe(x-16,y-30,32,20,'#e67e22',' rx="4"')+svgT(x,y-14,'+',{s:18,b:1,a:'middle',c:'#fff'})+svgT(x,y+21,'−',{s:18,b:1,a:'middle',c:'#fff'});
+const phE=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||6}" fill="#2874a6"/>`+svgL(x-3,y,x+3,y,'#fff',1.8);
+const phMg=(x,y,b,c)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${c}" stroke-width="2.6"/>`+svgT(x,y+6,b,{s:16,b:1,a:'middle',c});
+ANIM.stromkreis={unter:'Blaue Kugeln: Elektronen. Gelb: die Energie, die sie von der Batterie zur Lampe tragen. Vergleiche mit dem Wasserkreislauf.',init(box){
+  let k=0;const TE=9;phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Einschalten',akt:0,wahl:[['Stromkreis',()=>{k=0}],['Wasserkreislauf',()=>{k=1}]],mal(t,fertig){const an=t>0,P=[[52,132],[52,176],[308,176],[308,112],[308,40],[52,40],[52,70]],L=phWL(P),Lh=phWL(P.slice(0,4));let s='';
+      if(!k){s+=phZug(P)+phBa(52,102)+phLp(308,108,an?1:0,19);const n=16,v=26;for(let i=0;i<n;i++){const q=((i+.3)*L/n+v*t)%L,p=phWeg(P,q);if(Math.abs(p[1]-108)<20&&p[0]>300)continue;if(an&&q<Lh)s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="10" fill="#f4d03f" opacity=".75"/>`;s+=phE(p[0],p[1])}
+        s+=phMg(180,176,'A',PH_V)+phMg(180,40,'A',PH_V)+svgT(180,154,'hin: '+(an?'0,5 A':'0 A'),{s:14.5,b:1,a:'middle',c:PH_V})+svgT(180,74,'zurück: '+(an?'0,5 A':'0 A'),{s:14.5,b:1,a:'middle',c:PH_V})+svgT(76,107,'Batterie',{s:14,b:1})+svgT(280,112,'Lampe',{s:14,b:1,a:'end'})+phPf(98,190,136,190,'#555',2.4)+phPf(136,24,98,24,'#555',2.4)}
+      else{s+=phZug(P,'#5dade2',15);const n=26,v=26;for(let i=0;i<n;i++){const p=phWeg(P,(i*L/n+v*t)%L);s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.6" fill="#fff"/>`}const rad=(x,y,w,c,b)=>`<circle cx="${x}" cy="${y}" r="22" fill="${b}" stroke="#333" stroke-width="2.4"/>`+[0,1,2].map(i=>{const a=(w+i*60)*Math.PI/180;return svgL(x-20*Math.cos(a),y-20*Math.sin(a),x+20*Math.cos(a),y+20*Math.sin(a),c,4)}).join('');
+        s+=rad(52,102,t*110,'#a04000','#fdebd0')+rad(308,108,-t*70,'#1e8449','#eafaf1')+svgT(82,107,'Pumpe',{s:14.5,b:1,c:'#a04000'})+svgT(278,113,'Wasserrad',{s:14.5,b:1,a:'end',c:'#1e8449'})+svgT(180,154,'hin: '+(an?'3 Liter/s':'0'),{s:14.5,b:1,a:'middle',c:PH_V})+svgT(180,74,'zurück: '+(an?'3 Liter/s':'0'),{s:14.5,b:1,a:'middle',c:PH_V})+phPf(98,194,136,194,'#555',2.4)+phPf(136,20,98,20,'#555',2.4)}
+      return[phAnz(2,120,k?'hin':'I hin',an?(k?'3':'0,5'):'0',k?'Liter/s':'A',PH_V)+phAnz(130,140,k?'zurück':'I zurück',an?(k?'3':'0,5'):'0',k?'Liter/s':'A',PH_V)+phAb(24,s),k?'Wasserkreislauf mit Pumpe und Wasserrad. Hin und zurück fließt gleich viel Wasser.':`Stromkreis mit Batterie und Lampe. ${an?'Hin und zurück fließen 0,5 Ampere. Die Elektronen geben an der Lampe Energie ab.':'Noch ausgeschaltet.'}`]},
+    text(t,fertig){return!t?(k?['Dasselbe mit Wasser','Die Pumpe treibt das Wasser im Kreis.']:['Batterie, Lampe, zwei Drähte','Fließt im Rückleiter weniger Strom?']):k?['Es kommt genauso viel Wasser zurück','Das Wasserrad nimmt nur Energie, kein Wasser.']:['Es kommen genauso viele Elektronen zurück','Nur die Energie (gelb) bleibt bei der Lampe.']}})}};
+ANIM.elektronengas={unter:'Ein Stück Draht, stark vergrößert. Orange: Atomrümpfe. Blau: freie Elektronen. Eines ist rot, damit man ihm folgen kann.',init(box){
+  let k=1;const TE=10,N=16,R=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)},V=[0,17,6];
+  phSzene(box,{h:206,T:TE,tempo:1,start:'▶ Los',akt:1,wahl:[['ohne Spannung',()=>{k=0}],['mit Spannung',()=>{k=1}],['Draht glüht',()=>{k=2}]],mal(t,fertig){let s=phRe(24,4,312,148,k===2?'#fadbd8':'#fdf2e9',' rx="20"')+`<rect x="24" y="4" width="312" height="148" rx="20" fill="none" stroke="#a04000" stroke-width="2.4"/>`;const z=k===2?4.6:1;
+      for(let i=0;i<7;i++)for(let j=0;j<3;j++){const x=58+i*41,y=32+j*46,q=t*(k===2?16:9)+i*2.1+j*3.7;s+=`<circle cx="${f1(x+z*Math.sin(q))}" cy="${f1(y+z*Math.cos(q*1.13))}" r="11" fill="#e59866" stroke="#a04000" stroke-width="1.4"/>`+svgT(x+z*Math.sin(q),y+z*Math.cos(q*1.13)+5,'+',{s:14,b:1,a:'middle',c:'#6e2c00'})}
+      const W=296,ep=(i,t)=>{const h=k===2?.24:.42,j=Math.floor(t/h),u=t/h-j,pt=n=>[R(i,3)*W+V[k]*n*h+(R(i,n*2+11)-.5)*34,22+R(i,7)*112+(R(i,n*2+12)-.5)*34],a=pt(j),b=pt(j+1);return[a[0]+(b[0]-a[0])*u,Math.max(14,Math.min(142,a[1]+(b[1]-a[1])*u))]};
+      let sp='';for(let n=0;n<=60;n++){const q=t-1.8+n*.03;if(q<0)continue;const p=ep(5,q);sp+=(sp?'L':'M')+f1(32+Math.min(W,Math.max(0,p[0])))+' '+f1(p[1])}s+=`<path d="${sp}" fill="none" stroke="${PH_R}" stroke-width="1.6" opacity=".6"/>`;
+      for(let i=0;i<N;i++){const p=ep(i,t),x=32+(i===5?Math.min(W,Math.max(0,p[0])):((p[0]%W)+W)%W);s+=i===5?`<circle cx="${f1(x)}" cy="${f1(p[1])}" r="7" fill="${PH_R}"/>`+svgL(x-3,p[1],x+3,p[1],'#fff',1.8):phE(x,p[1],5.6)}
+      if(k)s+=svgT(10,86,'−',{s:24,b:1,a:'middle',c:PH_V})+svgT(350,86,'+',{s:24,b:1,a:'middle',c:PH_R})+phPf(120,168,120+(k===1?90:34),168,PH_V,4)+svgT(110,173,'im Mittel:',{s:13.5,b:1,a:'end',c:PH_V});else s+=svgT(180,173,'im Mittel: bleiben, wo sie sind',{s:13.5,b:1,a:'middle',c:PH_V});
+      return[phAnz(2,120,'Strom',['keiner','groß','klein'][k],'',PH_V)+phAnz(130,130,'Draht',k===2?'heiß':'kühl','',k===2?PH_R:'#333')+phAb(26,s),['Freie Elektronen zappeln zwischen den Atomrümpfen hin und her, ohne Richtung.','Die Elektronen zappeln und wandern dabei langsam zum Pluspol.','Der Draht ist heiß, die Atomrümpfe zappeln stark, die Elektronen kommen schlechter voran.'][k]]},
+    text(t,fertig){return k===0?['Ohne Spannung: nur Gezappel','Die Elektronen fliegen kreuz und quer, keine Richtung ist bevorzugt.']:k===1?['Mit Spannung: Sie wandern zum Pluspol','Sie stoßen ständig an Atomrümpfe. Das ist der Widerstand.']:['Heißer Draht: mehr Stöße','Die Atomrümpfe zappeln stärker, der Widerstand wird größer.']}})}};
+ANIM.kennlinie={unter:'Die Spannung wird langsam von 0 V auf 12 V aufgedreht. Unten wächst die Kennlinie mit.',init(box){
+  let k=0;const TE=12,Q=[[0,0],[2,.4],[4,.6],[6,.72],[8,.82],[10,.9],[12,.97]],G=u=>{for(let i=1;i<Q.length;i++)if(u<=Q[i][0])return Q[i-1][1]+(Q[i][1]-Q[i-1][1])*(u-Q[i-1][0])/2;return .97},I=(j,u)=>j===0?u/10:j===1?u/20:G(u),C=[PH_V,PH_G,PH_R],weg=[0,1,2].map(j=>{const w=[0];for(let i=1;i<=240;i++)w.push(w[i-1]+I(j,i*.05)*.05);return w});
+  phSzene(box,{h:330,T:TE,tempo:2,start:'▶ Aufdrehen',akt:0,wahl:[['10 Ω',()=>{k=0}],['20 Ω',()=>{k=1}],['Glühlampe',()=>{k=2}]],mal(t,fertig){const u=t,i=I(k,u),P=[[52,84],[52,108],[308,108],[308,14],[52,14],[52,28]],L=phWL(P);let s=phZug(P)+phBa(52,56);const w=weg[k][Math.min(240,Math.round(t/.05))]*56;for(let j=0;j<18;j++){const p=phWeg(P,(j*L/18+w)%L);s+=phE(p[0],p[1],5)}
+      s+=k===2?phLp(308,61,i>.05?i*.9:0,18):phRe(296,38,24,48,k?'#a9dfbf':'#aed6f1',' stroke="#333" stroke-width="2.2"')+svgT(284,66,k?'20 Ω':'10 Ω',{s:15,b:1,a:'end',c:C[k]});if(k===2)s+=svgT(280,66,i>.6?'heiß':'kalt',{s:15,b:1,a:'end',c:i>.6?PH_R:'#333'});
+      s+=`<circle cx="118" cy="60" r="22" fill="#eceff1" stroke="#555" stroke-width="2.4"/>`;const a=(-220+u*260/12)*Math.PI/180;s+=svgL(118,60,118+18*Math.cos(a),60+18*Math.sin(a),PH_R,3.4)+svgT(150,65,'Drehknopf',{s:13.5,b:1,c:'#555'});
+      const X=v=>44+v*24.6,Y=v=>274-v*110;s+=svgT(8,129,'I in A',{s:13.5,b:1,c:PH_V});for(const v of[0,.2,.4,.6,.8,1,1.2])s+=svgL(44,Y(v),342,Y(v),'#e8eaed',1)+svgT(39,Y(v)+4,String(v).replace('.',','),{s:12,a:'end',c:'#444'});for(let v=0;v<=12;v+=2)s+=svgL(X(v),Y(0),X(v),Y(1.2),'#e8eaed',1)+svgT(X(v),289,v,{s:12.5,a:'middle',c:'#444'});s+=phPf(44,274,352,274,'#222',1.4)+phPf(44,274,44,134,'#222',1.4)+svgT(195,302-1,'U in V',{s:13,b:1,a:'middle',c:'#a04000'});
+      s+=phKu(v=>I(k,v),0,u,60,X,Y,C[k],3.8)+svgL(X(u),Y(0),X(u),Y(i),'#e67e22',1.4,'4 4')+svgL(44,Y(i),X(u),Y(i),PH_V,1.4,'4 4')+`<circle cx="${f1(X(u))}" cy="${f1(Y(i))}" r="5.4" fill="${C[k]}"/>`;
+      return[phAnz(2,96,'U',phZ1(u),'V','#a04000')+phAnz(104,100,'I',i.toFixed(2).replace('.',','),'A',PH_V)+phAnz(210,112,'U : I',u>.15?String(Math.round(u/i)):'?','Ω','#333')+phAb(26,s),`Stromkreis mit ${['10 Ohm','20 Ohm','einer Glühlampe'][k]} bei ${abZ(u,1)} Volt: ${abZ(i,2)} Ampere.`]},
+    text(t,fertig){return!t?['Gleich wird die Spannung aufgedreht','Wie steigt der Strom mit?']:k===2?(fertig?['Die Kurve biegt ab','Der Draht ist heiß geworden, sein Widerstand ist gestiegen.']:['Die Lampe wird heller und heißer','Schau auf das Kästchen U : I.']):[`Eine Gerade durch den Ursprung`,`U : I ist immer ${k?20:10} Ω. Doppelte Spannung, doppelter Strom.`]}})}};
+ANIM.lichterkette={unter:'Drei gleiche Lampen an 12 V. Nach 3 Sekunden brennt die mittlere durch.',init(box){
+  let k=0;const TE=7;phSzene(box,{h:206,T:TE,tempo:1,start:'▶ Einschalten',akt:0,wahl:[['Lichterkette',()=>{k=0}],['wie zu Hause',()=>{k=1}]],mal(t,fertig){const an=t>0,kp=t>=3,tk=Math.min(t,3);let s='';
+      const kap=(x,y)=>svgT(x+22,y-16,'kaputt',{s:14,b:1,c:PH_R})+`<path d="M${x-9} ${y-9} l6 7 l-4 4 l8 8" stroke="${PH_R}" stroke-width="2.4" fill="none"/>`;
+      if(!k){const P=[[52,124],[52,160],[320,160],[320,40],[52,40],[52,62]],L=phWL(P);s+=phZug(P)+phBa(52,94);for(let i=0;i<20;i++){const p=phWeg(P,(i*L/20+24*tk)%L);if(!(p[1]===40&&[120,196,272].some(x=>Math.abs(x-p[0])<20)))s+=phE(p[0],p[1],5)}[120,196,272].forEach((x,i)=>{s+=phLp(x,40,an&&!kp?.35:0,16)});if(kp)s+=kap(196,40);s+=svgT(196,104,kp?'überall kein Strom':an?'ein einziger Weg':'',{s:15,b:1,a:'middle',c:kp?PH_R:PH_V})}
+      else{const xs=[140,220,300];s+=phZug([[52,124],[52,166],[300,166]])+phZug([[52,62],[52,34],[300,34]]);xs.forEach((x,i)=>{s+=phZug([[x,166],[x,34]]);const P=[[52,124],[52,166],[x,166],[x,34],[52,34],[52,62]],L=phWL(P),aus=i===1&&kp,n=Math.round(L/46);for(let j=0;j<n;j++){const p=phWeg(P,(j*L/n+30*(aus?3:t))%L);if(aus&&p[0]!==x)continue;if(p[0]===x&&Math.abs(p[1]-100)<20)continue;s+=phE(p[0],p[1],5)}});s+=phBa(52,94);xs.forEach((x,i)=>{s+=phLp(x,100,an&&!(i===1&&kp)?.9:0,16)});if(kp)s+=svgT(220,70,'kaputt',{s:14,b:1,a:'middle',c:PH_R}).replace('<text','<text stroke="#fff" stroke-width="4" paint-order="stroke"')+`<path d="M211 91 l6 7 l-4 4 l8 8" stroke="${PH_R}" stroke-width="2.4" fill="none"/>`}
+      const n=!an?0:kp?(k?2:0):3;return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAnz(84,150,'es leuchten',String(n),'von 3',n?'#a04000':PH_R)+phAb(26,s),`${k?'Drei Lampen parallel':'Drei Lampen in Serie'}. ${kp?'Die mittlere ist kaputt, es leuchten '+n+'.':''}`]},
+    text(t,fertig){return!t?[k?'Jede Lampe hat ihren eigenen Weg':'Alle Lampen an einem Draht','Was passiert, wenn eine kaputtgeht?']:t<3?(k?['Alle leuchten hell','Jede bekommt die volle Spannung.']:['Alle leuchten, aber schwach','Sie müssen sich die Spannung teilen.']):k?['Die anderen zwei leuchten weiter','Ihr Weg ist nicht unterbrochen.']:['Alle dunkel','Der einzige Weg ist unterbrochen, nirgends fließt Strom.']}})}};
+ANIM.stromzaehler={unter:'Zwei Stunden lang läuft ein Gerät. Die Fläche im Diagramm (Leistung mal Zeit) ist die Energie, die du bezahlst.',init(box){
+  let k=0;const TE=2,PW=[2.3,.7,.02],NA=['Backrohr','Staubsauger','Ladegerät'];phSzene(box,{h:306,T:TE,tempo:.35,start:'▶ Einschalten',akt:0,wahl:[['Backrohr',()=>{k=0}],['Staubsauger',()=>{k=1}],['Ladegerät',()=>{k=2}]],mal(t,fertig){const p=PW[k],E=p*t,ct=E*30;let s=phRe(0,0,360,118,'#fdfefe');const g=t>0&&!fertig;
+      if(k===0){s+=phRe(24,8,118,102,'#7f8c8d',' rx="6"')+phRe(24,8,118,20,'#566573',' rx="6"')+phRe(34,36,98,62,g?'#f5b041':'#34495e',' rx="4" stroke="#222" stroke-width="2"');const br=Math.min(1,t/1.4),c=`rgb(${Math.round(250-70*br)},${Math.round(226-120*br)},${Math.round(180-130*br)})`;for(let i=0;i<4;i++)s+=`<circle cx="${48+i*23}" cy="${84-br*3}" r="${f1(7+br*3)}" fill="${c}" stroke="#a04000" stroke-width="1"/>`;s+=svgL(36,95,130,95,'#ccd1d1',2.4)+`<circle cx="40" cy="18" r="4" fill="${g?'#e74c3c':'#bbb'}"/>`}
+      if(k===1){s+=phTomS(112,110,1.3,{hemd:'#2874a6',arme:[[-20,8],[-18,12]]})+`<ellipse cx="46" cy="98" rx="26" ry="12" fill="#c0392b"/><circle cx="34" cy="108" r="5" fill="#222"/><circle cx="60" cy="108" r="5" fill="#222"/><path d="M70 94 q16 -10 18 -34" fill="none" stroke="#555" stroke-width="4"/>`+(g?svgT(20,76,'wrrr',{s:14,b:1,c:'#555'}):'')}
+      if(k===2){s+=phRe(56,16,54,92,'#1b2631',' rx="8"')+phRe(61,24,44,72,'#d5f5e3')+phRe(61,96-Math.min(72,72*t/2),44,Math.min(72,72*t/2),'#58d68d')+svgT(83,66,Math.round(50*t)+' %',{s:14,b:1,a:'middle'})}
+      s+=phRe(196,10,150,98,'#fff',' rx="8" stroke="#333" stroke-width="2.4"')+svgT(271,30,'Stromzähler',{s:14,b:1,a:'middle'})+phRe(212,38,118,28,'#1b2631',' rx="4"')+svgT(324,58,E.toFixed(2).replace('.',',')+' kWh',{s:17,b:1,a:'end',c:'#58d68d'})+svgT(271,92,(ct<100?Math.round(ct*10)/10+' Cent':(ct/100).toFixed(2)+' €').replace('.',','),{s:17,b:1,a:'middle',c:'#a04000'});
+      const ym=k===0?3:k===1?1:.03,X=v=>52+v*138,Y=v=>258-v/ym*108;s+=svgT(8,140,'Leistung in kW',{s:13,b:1,c:PH_G});for(let i=0;i<=(k===1?2:3);i++){const v=ym*i/(k===1?2:3);s+=svgL(52,Y(v),340,Y(v),'#e8eaed',1)+svgT(47,Y(v)+4,(k===1?v.toFixed(1):String(Math.round(v*100)/100)).replace('.',','),{s:12,a:'end',c:'#444'})}for(let i=0;i<=4;i++)s+=svgL(X(i/2),258,X(i/2),262,'#444',1.2)+svgT(X(i/2),276-2,String(i/2).replace('.',',')+(i===4?' h':''),{s:12.5,a:'middle',c:'#444'});
+      s+=phRe(52,Y(p),X(t)-52,258-Y(p),'#f9e79f')+svgL(52,Y(p),X(t),Y(p),PH_G,3.6)+svgL(X(t),Y(p),X(t),258,PH_G,1.4,'4 4')+phPf(52,258,352,258,'#222',1.4)+phPf(52,258,52,144,'#222',1.4)+(t>.7?svgT(52+(X(t)-52)/2,Y(p/2)+6,'Energie',{s:15,b:1,a:'middle',c:'#7d6608'}):'');
+      return[phAnz(2,86,'t',phZ1(t),'h','#333')+phAnz(94,104,'P',String(p).replace('.',','),'kW',PH_G)+phAnz(204,124,'E',E.toFixed(2).replace('.',','),'kWh','#7d6608')+phAb(26,s),`${NA[k]} mit ${abZ(p,2)} Kilowatt nach ${abZ(t,1)} Stunden: ${abZ(E,2)} Kilowattstunden.`]},
+    text(t,fertig){return!t?[`${NA[k]}: ${String(PW[k]).replace('.',',')} kW`,'Was kosten zwei Stunden?']:fertig?[['4,6 kWh, das sind 1,38 €','1,4 kWh, das sind 42 Cent','0,04 kWh, das sind 1,2 Cent'][k],'Gerechnet mit 30 Cent pro kWh.']:['Die Fläche wächst mit der Zeit','Leistung mal Zeit ist Energie.']}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -18280,30 +18325,8 @@ const BILDER={
    s+=svgT(150,140,'Verdichtung',{s:9,c:'#555',a:'middle'})+svgT(260,140,'Verdünnung',{s:9,c:'#555',a:'middle'})+svgT(370,140,'Verdichtung',{s:9,c:'#555',a:'middle'})+pf(330,222,420,222,'#1f4e9e',3)+svgT(425,226,'c',{s:12,c:'#1f4e9e'});
    return s}},
  'ph-dopplerlicht':{alt:'Drei Farbspektren mit dunklen Linien. Kommt der Stern näher, rücken die Linien zum Blauen, entfernt er sich, zum Roten.',w:420,h:196,mw:520,dneben:true,unter:'Dunkle Linien im Licht eines Sterns (Verschiebung stark übertrieben).',svg(){const L=[60,104,128,216,262],z=(y,t,d,c)=>svgT(2,y+22,t,{s:15,b:1,c})+phRe(130,y,286,34,'url(#dopl)')+L.map(q=>phRe(130+q+d-2,y,4,34,'#111')).join('');return`<defs><linearGradient id="dopl"><stop offset="0" stop-color="#6c3483"/><stop offset=".22" stop-color="#2471a3"/><stop offset=".42" stop-color="#239b56"/><stop offset=".62" stop-color="#f4d03f"/><stop offset=".8" stop-color="#e67e22"/><stop offset="1" stop-color="#c0392b"/></linearGradient></defs>`+z(8,'kommt näher',-18,'#1f4e9e')+z(66,'steht still',0,'#333')+z(124,'fährt weg',18,'#922b21')+L.map(q=>svgL(130+q-18,42,130+q,66,'#777',1.2,'3 3')+svgL(130+q,100,130+q+18,124,'#777',1.2,'3 3')).join('')+svgT(130,182,'blau',{s:14.5,b:1,c:'#1f4e9e'})+svgT(416,182,'rot',{s:14.5,b:1,a:'end',c:'#922b21'})}},
- 'ph-wassermodell':{alt:'Links ein Stromkreis: Batterie, Leitungen, Lampe und Widerstand. Rechts der Wasserkreislauf dazu: Pumpe, Rohre, Wasserrad und eine Engstelle im Rohr. Pfeile zeigen die Flussrichtung.',w:560,h:220,mw:440,
-  unter:'Stromkreis und Wasserkreislauf: Pumpe = Batterie, Wasserrad = Lampe, Engstelle = Widerstand. Das Wasser (die Ladung) läuft im Kreis und geht nicht verloren.',
-  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
-   /* Stromkreis */
-   s+='<rect x="40" y="40" width="200" height="140" fill="none" stroke="#555" stroke-width="2"/>';
-   s+='<rect x="30" y="95" width="20" height="30" fill="#fff" stroke="#fff"/>'+svgL(30,102,50,102,'#333',2)+svgL(34,118,46,118,'#333',4)+svgT(14,100,'+',{s:13,b:1})+svgT(14,124,'−',{s:13,b:1})+svgT(58,114,'Batterie',{s:11,c:'#555'});
-   s+='<circle cx="140" cy="40" r="13" fill="#fff8c0" stroke="#555"/>'+svgL(131,31,149,49,'#555',1.5)+svgL(149,31,131,49,'#555',1.5)+svgT(140,20,'Lampe',{s:11,a:'middle',c:'#555'});
-   s+='<rect x="225" y="85" width="30" height="50" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(262,114,'R',{s:13,b:1});
-   s+=pf(120,180,80,180,'#1f4e9e',2)+pf(165,40,205,40,'#1f4e9e',2)+svgT(140,200,'Strom I',{s:11,a:'middle',c:'#1f4e9e'})+svgT(140,215,'Stromkreis',{s:13,a:'middle',b:1});
-   /* Wasserkreislauf */
-   s+='<rect x="320" y="40" width="200" height="140" rx="6" fill="none" stroke="#1e88e5" stroke-width="10" opacity="0.35"/>';
-   s+='<circle cx="320" cy="110" r="18" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(320,114,'P',{s:13,a:'middle',b:1})+svgT(345,114,'Pumpe',{s:11,c:'#555'});
-   s+='<circle cx="420" cy="40" r="16" fill="#fff" stroke="#555" stroke-width="2"/>';for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=svgL(420,40,420+14*Math.cos(a),40+14*Math.sin(a),'#555',2)}s+=svgT(420,16,'Wasserrad',{s:11,a:'middle',c:'#555'});
-   s+='<path d="M 512 85 L 528 85 L 523 95 L 523 125 L 528 135 L 512 135 L 517 125 L 517 95 Z" fill="#fff" stroke="#555" stroke-width="2"/>'+svgT(504,114,'Engstelle',{s:11,c:'#555',a:'end'});
-   s+=pf(400,180,360,180,'#1e88e5',2.5)+pf(445,40,485,40,'#1e88e5',2.5)+svgT(420,200,'Wasser',{s:11,a:'middle',c:'#1e88e5'})+svgT(420,215,'Wasserkreislauf',{s:13,a:'middle',b:1});
-   return s}},
- 'ph-messen':{alt:'Schaltbild: Batterie, Lampe und ein Amperemeter in Reihe im Stromkreis; ein Voltmeter ist parallel zur Lampe angeschlossen.',w:420,h:170,mw:360,
-  unter:'Amperemeter (A) in Reihe: Der ganze Strom fließt hindurch. Voltmeter (V) parallel zur Lampe: Es misst die Spannung zwischen ihren Anschlüssen.',
-  svg(){let s='<rect x="40" y="30" width="300" height="110" fill="none" stroke="#555" stroke-width="2"/>';
-   s+='<rect x="30" y="70" width="20" height="30" fill="#fff" stroke="#fff"/>'+svgL(34,77,46,77,'#333',4)+svgL(31,93,49,93,'#333',2);
-   s+='<circle cx="190" cy="30" r="13" fill="#fff8c0" stroke="#555"/>'+svgL(181,21,199,39,'#555',1.5)+svgL(199,21,181,39,'#555',1.5);
-   s+='<circle cx="340" cy="85" r="15" fill="#fff" stroke="#1f4e9e" stroke-width="2"/>'+svgT(340,90,'A',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(362,90,'in Reihe',{s:12,c:'#1f4e9e'});
-   s+=svgL(150,30,150,75,'#c0392b',1.5)+svgL(230,30,230,75,'#c0392b',1.5)+svgL(150,75,175,75,'#c0392b',1.5)+svgL(230,75,205,75,'#c0392b',1.5)+'<circle cx="190" cy="75" r="15" fill="#fff" stroke="#c0392b" stroke-width="2"/>'+svgT(190,80,'V',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(190,110,'parallel',{s:12,a:'middle',c:'#c0392b'});
-   return s}},
+ 'ph-wassermodell':{alt:'Links ein Stromkreis mit Batterie, Lampe und Widerstand, rechts ein Wasserkreislauf mit Pumpe, Wasserrad und Engstelle.',w:420,h:210,mw:520,dneben:true,svg(){const ra=(x,y,c,b)=>`<circle cx="${x}" cy="${y}" r="19" fill="${b}" stroke="#333" stroke-width="2.2"/>`+[10,70,130].map(g=>{const a=g*Math.PI/180;return svgL(x-17*Math.cos(a),y-17*Math.sin(a),x+17*Math.cos(a),y+17*Math.sin(a),c,3.4)}).join('');return phZug([[30,136],[30,168],[176,168],[176,40],[30,40],[30,72]])+phBa(30,104)+phLp(104,40,.7,15)+phRe(164,80,24,50,'#fff',' stroke="#333" stroke-width="2.2"')+svgT(54,109,'Batterie',{s:14,b:1})+svgT(104,76,'Lampe',{s:14,b:1,a:'middle'})+svgT(158,130,'Widerstand',{s:14,b:1,a:'end'})+svgT(104,200,'Stromkreis',{s:15.5,b:1,a:'middle',c:'#1f4e9e'})+svgL(208,10,208,196,'#d5d8dc',1.4)+phZug([[246,40],[392,40],[392,168],[246,168],[246,40]],'#85c1e9',14)+ra(246,104,'#a04000','#fdebd0')+ra(320,40,'#1e8449','#eafaf1')+`<path d="M383 74 L383 82 Q396 104 383 126 L383 134 L380 134 L380 74Z M401 74 L401 82 Q388 104 401 126 L401 134 L404 134 L404 74Z" fill="#fff" stroke="#333" stroke-width="1.6"/>`+svgT(270,109,'Pumpe',{s:14,b:1})+svgT(320,76,'Wasserrad',{s:14,b:1,a:'middle'})+svgT(376,130,'Engstelle',{s:14,b:1,a:'end'})+svgT(320,200,'Wasserkreislauf',{s:15.5,b:1,a:'middle',c:'#1f4e9e'})}},
+ 'ph-messen':{alt:'Stromkreis mit Batterie und Lampe. Das Amperemeter sitzt im Draht, das Voltmeter liegt parallel zur Lampe.',w:390,h:196,mw:470,dneben:true,svg(){return phZug([[44,122],[44,166],[250,166],[250,30],[44,30],[44,62]])+phBa(44,94)+phLp(250,98,.8,18)+phZug([[250,48],[336,48],[336,148],[250,148]],'#c0392b',2.6)+`<circle cx="250" cy="48" r="4" fill="#c0392b"/><circle cx="250" cy="148" r="4" fill="#c0392b"/>`+phMg(336,98,'V','#c0392b').replace('r="15"','r="18"')+phMg(146,30,'A','#1f4e9e').replace('r="15"','r="18"')+svgT(146,68,'im Draht',{s:15,b:1,a:'middle',c:'#1f4e9e'})+svgT(146,86,'(in Reihe)',{s:15,b:1,a:'middle',c:'#1f4e9e'})+svgT(334,170,'daneben',{s:15,b:1,a:'middle',c:'#922b21'})+svgT(334,188,'(parallel)',{s:15,b:1,a:'middle',c:'#922b21'})}},
  'ph-bahnkraft':{alt:'Gestreckte Kometenbahn mit der Sonne links. Oben fliegt der Komet zur Sonne hin: Die Anziehung zeigt schräg nach vorne, er wird schneller. Unten fliegt er weg: Die Anziehung zeigt schräg nach hinten, er wird langsamer.',w:420,h:200,mw:520,dneben:true,svg:()=>phRe(0,0,420,200,'#0b1330')+`<ellipse cx="216" cy="98" rx="186" ry="60" fill="none" stroke="#aeb6bf" stroke-width="1.6" stroke-dasharray="6 5"/><circle cx="54" cy="98" r="14" fill="#f7c600"/>`+svgT(74,103,'Sonne',{s:14.5,b:1,c:'#f9e79f'})+`<circle cx="232" cy="38" r="8" fill="#fff"/><circle cx="232" cy="158" r="8" fill="#fff"/>`+phPf(222,38,146,43,'#5dade2',5)+phPf(224,42,160,64,'#58d68d',5)+phPf(242,158,318,152,'#5dade2',5)+phPf(224,154,160,132,'#58d68d',5)+svgT(234,28,'Hinweg: wird schneller',{s:14.5,b:1,c:'#fff'})+svgT(222,188,'Rückweg: wird langsamer',{s:14.5,b:1,c:'#fff'})+svgT(326,152,'v',{s:16,b:1,c:'#85c1e9'})+svgT(132,48,'v',{s:16,b:1,c:'#85c1e9'})+svgT(164,86,'Anziehung',{s:14.5,b:1,c:'#58d68d'})+svgT(164,122,'Anziehung',{s:14.5,b:1,c:'#58d68d'})},
  'ph-cavendish':{alt:'Drehwaage von Cavendish von oben: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht. Große Bleikugeln ziehen sie an, der Stab dreht sich ein kleines Stück. Ein Lichtstrahl zeigt die Drehung auf einer Skala.',w:420,h:206,mw:520,dneben:true,svg:()=>phRe(12,26,10,120,'#fff',' stroke="#555" stroke-width="1.6"')+[0,1,2,3,4,5,6].map(i=>svgL(12,34+i*17,18,34+i*17,'#555',1.4)).join('')+svgT(6,18,'Skala',{s:14.5,b:1})+svgL(22,64,214,104,'#f1c40f',3)+svgL(22,92,214,104,'#f1c40f',1.6,'5 5')+svgT(44,60,'Lichtstrahl',{s:14.5,b:1,c:'#9a7d0a'})+svgL(108,120,320,88,'#566573',6)+`<circle cx="214" cy="104" r="6" fill="#1b2631"/>`+svgT(214,134,'dünner Draht',{s:14.5,b:1,a:'middle'})+`<circle cx="108" cy="120" r="14" fill="#1f4e9e"/><circle cx="320" cy="88" r="14" fill="#1f4e9e"/><circle cx="110" cy="176" r="27" fill="#6e4b3a"/><circle cx="318" cy="32" r="27" fill="#6e4b3a"/>`+svgT(110,182,'M',{s:16,b:1,a:'middle',c:'#fff'})+svgT(318,38,'M',{s:16,b:1,a:'middle',c:'#fff'})+svgT(108,125,'m',{s:14.5,b:1,a:'middle',c:'#fff'})+svgT(320,93,'m',{s:14.5,b:1,a:'middle',c:'#fff'})+phPf(88,128,88,152,'#58b46b',4)+phPf(342,82,342,56,'#58b46b',4)+svgT(350,76,'F',{s:16,b:1,c:'#1e8449'})+svgT(80,146,'F',{s:16,b:1,a:'end',c:'#1e8449'})+svgT(146,190,'große Bleikugel',{s:14.5,b:1,c:'#5d4037'})},
  'ph-geostationaer':{alt:'Die Erde von der Seite. Der geostationäre Satellit steht weit rechts über dem Äquator. In Kenia steht er senkrecht über der Schüssel, in Linz schräg am Südhimmel, am Nordpol liegt er unter dem Horizont.',w:420,h:206,mw:520,dneben:true,svg:()=>phRe(0,0,420,206,'#0b1330')+svgL(104,16,104,196,'#aeb6bf',1.4,'5 5')+`<circle cx="104" cy="108" r="66" fill="#2e86de"/>`+svgL(38,108,170,108,'#d6eaf8',1.6)+svgT(50,102,'Äquator',{s:13.5,b:1,c:'#fff'})+svgL(172,108,372,108,'#58d68d',2.2,'6 5')+svgL(150,62,372,106,'#f5b041',2.2,'6 5')+svgL(104,42,410,42,'#e74c3c',2.4)+`<circle cx="104" cy="42" r="5" fill="#e74c3c"/><circle cx="150" cy="61" r="5" fill="#f5b041"/><circle cx="170" cy="108" r="5" fill="#58d68d"/>`+phRe(366,104,40,8,'#5dade2')+phRe(380,100,12,16,'#f4d03f')+svgT(112,30,'Nordpol: Satellit unter dem Horizont',{s:14.5,b:1,c:'#f1948a'})+svgT(162,60,'Linz: schräg im Süden',{s:14.5,b:1,c:'#f5b041'})+svgT(180,128,'Kenia: genau oben',{s:14.5,b:1,c:'#58d68d'})+svgT(410,136,'Satellit',{s:14.5,b:1,a:'end',c:'#f4d03f'})},
@@ -18680,6 +18703,12 @@ const BILDER={
  'ph-flaschen':{alt:'Zwei Flaschen. Die fast volle hat eine kurze Luftsäule und klingt hoch, die fast leere hat eine lange Luftsäule und klingt tief.',w:380,h:216,mw:470,dneben:true,svg(){const f=(x,h,t,c)=>`<path d="M${x-11} 24 L${x-11} 54 Q${x-32} 64 ${x-32} 88 L${x-32} 178 Q${x-32} 186 ${x-24} 186 L${x+24} 186 Q${x+32} 186 ${x+32} 178 L${x+32} 88 Q${x+32} 64 ${x+11} 54 L${x+11} 24Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2.6"/>`+phRe(x-30,h,60,185-h,'#5dade2')+maszPf(x+46,24,x+46,h,'#d35400')+svgT(x+53,(24+h)/2+5,'Luft',{s:15,b:1,c:'#a04000'})+svgT(x,208,t,{s:15.5,b:1,a:'middle',c});return f(76,82,'fast voll','#1b2631')+f(256,164,'fast leer','#1b2631')}},
  'ph-dezibel':{alt:'Dezibel-Skala: Hörschwelle 0 dB, Flüstern 30 dB, Gespräch 60 dB, ab 85 dB Gehörschutz, Konzert 110 dB, Schmerzgrenze 130 dB.',w:360,h:252,mw:430,dneben:true,svg(){const Y=v=>234-v*1.7;let s=`<defs><linearGradient id="dbg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#abebc6"/><stop offset=".5" stop-color="#f9e79f"/><stop offset=".7" stop-color="#f0b27a"/><stop offset="1" stop-color="#c0392b"/></linearGradient></defs><rect x="58" y="${Y(134)}" width="34" height="${Y(0)-Y(134)}" rx="6" fill="url(#dbg)" stroke="#555" stroke-width="1.5"/>`;[[0,'Hörschwelle'],[30,'Flüstern'],[60,'Gespräch'],[85,'ab hier Gehörschutz','#a04000'],[110,'Konzert, Kopfhörer am Anschlag'],[130,'Schmerzgrenze','#922b21']].forEach(([v,t,c])=>{s+=svgL(54,Y(v),96,Y(v),'#222',1.6)+svgT(48,Y(v)+5,v,{s:15,b:1,a:'end',c})+svgT(104,Y(v)+5,t,{s:15,b:c?1:0,c})});return s+svgT(2,34,'dB',{s:15,b:1})}},
  'ph-mb-doppler':{alt:'Wellenberge einer nach rechts bewegten Quelle: vorne dicht beisammen, hinten weit auseinander.',w:300,h:170,mw:330,svg(){let s='';for(let i=1;i<=5;i++)s+=`<circle cx="${172-i*7}" cy="80" r="${i*15.5}" fill="none" stroke="#1f4e9e" stroke-width="2.2"/>`;return s+`<circle cx="172" cy="80" r="7" fill="#c0392b"/>`+phPf(180,80,214,80,'#c0392b',4)+svgT(296,76,'vorne:',{s:14.5,b:1,a:'end',c:'#6c3483'})+svgT(296,94,'höher',{s:14.5,b:1,a:'end',c:'#6c3483'})+svgT(2,76,'hinten:',{s:14.5,b:1,c:'#a04000'})+svgT(2,94,'tiefer',{s:14.5,b:1,c:'#a04000'})}},
+ /* ---------- Elektrizität (31.12.2026) ---------- */
+ 'ph-kennlinien':{alt:'U-I-Diagramm: Der 10-Ohm-Widerstand gibt eine steile Gerade, der 20-Ohm-Widerstand eine flache, die Glühlampe eine Kurve, die abbiegt.',w:400,h:216,mw:480,dneben:true,svg(){const X=v=>40+v*27,Y=v=>180-v*130;return phPf(40,180,392,180,'#222',1.7)+phPf(40,180,40,10,'#222',1.7)+svgT(48,18,'I',{s:17,b:1,c:'#1f4e9e'})+svgT(390,200,'U',{s:17,b:1,a:'end',c:'#a04000'})+phKu(v=>v/10,0,12,2,X,Y,'#1f4e9e',4)+phKu(v=>v/20,0,12,2,X,Y,'#1e8449',4)+phKu(v=>.97*Math.pow(v/12,.42),0,12,60,X,Y,'#c0392b',4)+svgT(X(8.3),30,'10 Ω',{s:16,b:1,a:'end',c:'#1f4e9e'})+svgT(X(10),Y(.4),'20 Ω',{s:16,b:1,c:'#1e8449'})+svgT(X(3.1),Y(.66),'Glühlampe',{s:15.5,b:1,a:'middle',c:'#922b21'})}},
+ 'ph-draehte':{alt:'Drei Drähte: ein Vergleichsdraht, ein doppelt so langer und einer mit doppeltem Querschnitt.',w:400,h:190,mw:480,dneben:true,svg(){const d=(y,L,h,n,c)=>phRe(16,y-h/2,L,h,'#dc7633')+`<ellipse cx="16" cy="${y}" rx="${h*.28}" ry="${h/2}" fill="#a04000"/><ellipse cx="${16+L}" cy="${y}" rx="${h*.28}" ry="${h/2}" fill="#f0b27a" stroke="#a04000" stroke-width="1.4"/>`+svgT(16,y-h/2-9,n,{s:15.5,b:1,c});return d(42,170,20,'Draht 1','#1b2631')+d(104,340,20,'doppelt so lang','#1f4e9e')+d(168,170,29,'doppelter Querschnitt','#1e8449')}},
+ 'ph-reihe':{alt:'Serienschaltung: 12 Volt, 20 Ohm und 30 Ohm hintereinander. Ein Strom I, zwei Teilspannungen U₁ und U₂.',w:380,h:196,mw:460,dneben:true,svg(){const P=[[40,116],[40,160],[350,160],[350,64],[40,64],[40,92]],r=(x,t,c)=>phRe(x-34,50,68,28,c,' stroke="#333" stroke-width="2.2"')+svgT(x,70,t,{s:16,b:1,a:'middle'});return phZug(P)+svgL(24,96,56,96,'#222',3)+svgL(31,112,49,112,'#222',6)+svgT(62,109,'12 V',{s:16,b:1,c:'#a04000'})+r(140,'20 Ω','#aed6f1')+r(262,'30 Ω','#a9dfbf')+maszPf(104,34,176,34,'#d35400')+svgT(140,26,'U₁',{s:16,b:1,a:'middle',c:'#a04000'})+maszPf(226,34,298,34,'#d35400')+svgT(262,26,'U₂',{s:16,b:1,a:'middle',c:'#a04000'})+phPf(170,160,226,160,'#1f4e9e',5)+svgT(198,186,'I (überall gleich)',{s:15,b:1,a:'middle',c:'#1f4e9e'})}},
+ 'ph-paral':{alt:'Parallelschaltung: 12 Volt, 20 Ohm und 30 Ohm nebeneinander. Der Strom I teilt sich in I₁ und I₂.',w:380,h:212,mw:460,dneben:true,svg(){const r=(x,t,c)=>phZug([[x,36],[x,180]])+phRe(x-15,76,30,62,c,' stroke="#333" stroke-width="2.2"')+svgT(x+22,112,t,{s:16,b:1});return phZug([[40,96],[40,36],[270,36]])+phZug([[40,120],[40,180],[270,180]])+svgL(24,100,56,100,'#222',3)+svgL(31,116,49,116,'#222',6)+svgT(62,113,'12 V',{s:16,b:1,c:'#a04000'})+r(160,'20 Ω','#aed6f1')+r(270,'30 Ω','#a9dfbf')+phPf(74,36,124,36,'#1f4e9e',5.4)+svgT(98,24,'I',{s:17,b:1,a:'middle',c:'#1f4e9e'})+phPf(160,40,160,72,'#1f4e9e',4.4)+svgT(170,62,'I₁',{s:16,b:1,c:'#1f4e9e'})+phPf(270,40,270,72,'#1f4e9e',3.4)+svgT(280,62,'I₂',{s:16,b:1,c:'#1f4e9e'})}},
+ 'ph-kurz':{alt:'Eine Batterie, eine dunkle Lampe und parallel dazu eine Büroklammer. Fast der ganze Strom fließt durch die Klammer.',w:380,h:196,mw:460,dneben:true,svg(){return phZug([[44,126],[44,168],[320,168],[320,30],[44,30],[44,66]])+phBa(44,98)+phLp(320,98,0,18)+svgT(292,94,'Lampe',{s:15,b:1,a:'end'})+svgT(292,112,'dunkel',{s:15,b:1,a:'end',c:'#555'})+phZug([[190,30],[190,66]],'#c0392b',4)+phZug([[190,168],[190,132]],'#c0392b',4)+`<path d="M190 66 l-9 0 l0 58 q0 9 9 9 q9 0 9 -9 l0 -44 q0 -7 -6 -7 q-6 0 -6 7 l0 36" fill="none" stroke="#c0392b" stroke-width="3.6"/>`+svgT(172,96,'Klammer',{s:15,b:1,a:'end',c:'#922b21'})+svgT(172,114,'heiß!',{s:15,b:1,a:'end',c:'#922b21'})+phPf(96,30,160,30,'#1f4e9e',7)+svgT(122,13,'riesiger Strom',{s:14.5,b:1,a:'middle',c:'#1f4e9e'})+phPf(230,30,276,30,'#1f4e9e',2)+svgT(256,13,'fast keiner',{s:14.5,b:1,a:'middle',c:'#1f4e9e'})}},
  /* Ende Physik Oberstufe (patch500) */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{neben:true,w:306,h:280,mw:306,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein grüner Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
@@ -20954,6 +20983,11 @@ const SK_FOTO = {
   lautsprecher: { k: ['hoher Ton', '▶ Einschalten'], neben: true, t: 'Der Lautsprecher drückt die Luft im Takt zusammen. Die Verdichtungen laufen zum Ohr. Hoher Ton: viele Berge pro Zeit. Lauter Ton: hohe Berge.' },
   froschteich: { k: ['▶ Konzert beginnt'], neben: true, t: '100 Frösche: Die Intensität ist 100-mal so groß wie bei einem, der Pegel steigt aber nur von 50 auf 70 dB.' },
   zughupe: { k: ['▶ Losfahren'], neben: true, t: 'Zug mit 40 m/s, Hupe 400 Hz: Tom hört zuerst 453 Hz, nach dem Vorbeifahren nur noch 358 Hz. Vor dem Zug liegen die Wellenberge dichter.' },
+  stromkreis: { k: ['▶ Einschalten'], neben: true, t: 'Im Rückleiter fließt genauso viel Strom wie im Hinleiter. Die Elektronen kommen alle zurück, nur ihre Energie (gelb) bleibt bei der Lampe.' },
+  elektronengas: { k: ['▶ Los'], neben: true, t: 'Mit Spannung wandern die freien Elektronen langsam zum Pluspol und stoßen dabei ständig an Atomrümpfe. Ist der Draht heiß, zappeln die Atomrümpfe stärker.' },
+  kennlinie: { k: ['▶ Aufdrehen'], neben: true, t: 'Die Spannung wird von 0 V auf 12 V aufgedreht. Beim 10-Ω-Widerstand wächst der Strom gleichmäßig auf 1,2 A.' },
+  lichterkette: { k: ['wie zu Hause', '▶ Einschalten'], neben: true, t: 'Parallel geschaltet: Die mittlere Lampe ist kaputt, die anderen leuchten weiter. In der Lichterkette (in Serie) gehen alle aus.' },
+  stromzaehler: { k: ['▶ Einschalten'], neben: true, t: 'Backrohr mit 2,3 kW, zwei Stunden lang: Die gelbe Fläche ist die Energie, 4,6 kWh. Bei 30 Cent pro kWh sind das 1,38 €.' },
   ueberholen: { k: [], ms: 9500, t: 'Die Erde (innen) überholt den Mars. Oben: wo der Mars dabei vor den Sternen zu sehen ist. Gleiche Nummern gehören zusammen. Bei 4 bis 6 läuft er scheinbar rückwärts.' },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },

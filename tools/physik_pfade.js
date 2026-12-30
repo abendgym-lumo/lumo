@@ -2475,128 +2475,76 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Strom, Spannung, Widerstand",
-  "beschr": "Wird Strom verbraucht? Wassermodell, Leitung in Metallen, Ohmsches Gesetz an der Messstation, Kennlinien, Widerstand eines Drahts, Messgeräte. Etwa 35 Minuten.",
+  "beschr": "Wird Strom verbraucht? Wassermodell, Elektronen im Draht, Ohmsches Gesetz und Kennlinien, Messgeräte, Widerstand eines Drahts. Etwa 55 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wird der Strom verbraucht?",
-    "text": "**Eine Lampe hängt an einer Batterie. Zwei Drähte: einer hin, einer zurück.** Was glaubst du: Fließt im Rückleiter weniger Strom, weil die Lampe einen Teil „verbraucht“ hat?\n\n> **Mini-Experiment:** Eine Batterie, ein Lämpchen, **ein einziger** Draht. Bring das Lämpchen zum Leuchten. (Es geht nur, wenn der Kreis geschlossen ist: Draht von einem Pol zum Lampenfuß, Lampengewinde direkt an den anderen Pol.)\n\n[[Klick]]\n\nNein. Im Rückleiter fließt **genau so viel Strom** wie im Hinleiter. Strom ist fließende Ladung, und Ladung geht nicht verloren: Der Stromkreis ist ein geschlossener Kreislauf. Was die Lampe „verbraucht“, ist **Energie**: Sie wandelt elektrische Energie in Licht und Wärme um. Die Elektronen kommen alle zurück, nur mit weniger Energie.\n\n[[Bild ph-wassermodell]]\n\n> **Wassermodell des Stromkreises:**\n> | Stromkreis | Wasser­kreislauf |\n> | Spannungs­quelle (Batterie) | Pumpe |\n> | Spannung U (Volt) | Druck­unterschied |\n> | Stromstärke I (Ampere) | Wassermenge pro Sekunde |\n> | Widerstand R (Ohm) | Engstelle im Rohr |\n> | Verbraucher (Lampe) | Wasserrad |\n> | Leitungen | Rohre, Wasser geht nicht verloren |\n\n**Was fließt da eigentlich?** In Metallen sind die äußeren Elektronen frei beweglich („Elektronengas“), die Atomrümpfe bleiben an ihrem Platz. Die Elektronen wandern vom Minuspol zum Pluspol, und zwar langsam (unter einem Millimeter pro Sekunde); der „Schubs“ breitet sich aber fast mit Lichtgeschwindigkeit aus, darum leuchtet die Lampe sofort. Die **technische Stromrichtung** ist (historisch) von Plus nach Minus.\n\n> **Stromstärke:**\n> ~ I = Q / t\n> Einheit Ampere: 1 A = 1 Coulomb pro Sekunde. 1 C sind 6,24 · 10¹⁸ Elektronen.\n> **Gleichstrom** (Batterie): immer dieselbe Richtung.\n> **Wechselstrom** (Steckdose, 230 V): wechselt 50-mal pro Sekunde die Richtung."
+    "text": "**Eine Lampe hängt an einer Batterie, mit zwei Drähten: einer hin, einer zurück. Fließt im Rückleiter weniger Strom?** Was glaubst du?\n\n[[Animation stromkreis]]\n\n[[Klick]]\n\n| | hin | zurück |\n| Stromstärke | 0,5 A | [[+]] 0,5 A |\n| Elektronen | alle | [[+]] alle |\n| Energie | viel | [[+]] wenig |\n\n[[Klick]]\n\nNein, es fließt genauso viel zurück. Die Lampe verbraucht keinen Strom. Sie wandelt **Energie** in Licht und Wärme um.\n\n[[Klick]]\n\n> **Stromkreis:** Strom ist fließende Ladung. Sie fließt nur, wenn der Kreis **geschlossen** ist, und sie geht nicht verloren.\n\n[[Klick]]\n\n**Mini-Experiment:** Eine Batterie, ein Lämpchen, **ein einziger** Draht. Bring das Lämpchen zum Leuchten."
    },
    {
     "typ": "text",
-    "titel": "Messstation: Ohmsches Gesetz",
-    "text": "**Wie hängen Spannung und Stromstärke zusammen?** Miss es.\n\n[[Animation ohm]]\n\n**So gehst du vor:** Stell beim 20-Ω-Widerstand nacheinander 2, 4, 6, 8, 10 V ein und trag I ein. Was fällt beim Quotienten U / I auf? Dann dasselbe mit 10 Ω. Zum Schluss die Glühlampe: Gilt es da auch?\n\n[[Klick]]\n\n> **Ohmsches Gesetz:** Bei vielen Leitern (Metalle bei gleicher Temperatur) ist die Stromstärke proportional zur Spannung. Der Quotient ist der **Widerstand**:\n> ~ R = U / I   bzw.   U = R · I\n> Einheit Ohm: 1 Ω = 1 V/A. Ein Widerstand von 1 Ω lässt bei 1 V genau 1 A durch.\n\n[[Grafik 1]]\n\nIm **U-I-Diagramm** ist ein ohmscher Widerstand eine Gerade durch den Ursprung. Je flacher die Gerade (weniger Strom bei gleicher Spannung), desto größer der Widerstand. Trägt man U über I auf, ist die Steigung direkt R.\n\n**Nicht-ohmsch:** Bei der **Glühlampe** steigt der Widerstand mit der Temperatur, die Kennlinie krümmt sich. Auch Dioden und Halbleiter halten sich nicht an das Ohmsche Gesetz.\n\n**Messen:** Stromstärke mit dem Amperemeter **in Reihe** (der Strom muss durch das Gerät), Spannung mit dem Voltmeter **parallel** zum Verbraucher (Spannung liegt zwischen zwei Punkten).\n\n[[Bild ph-messen]]",
-    "graphs": [
-     {
-      "x": "U in V",
-      "y": "I in A",
-      "xmax": 12,
-      "ymax": 1.2,
-      "xstep": 2,
-      "ystep": 0.2,
-      "kurven": [
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          12,
-          1.2
-         ]
-        ],
-        "name": "10 Ω",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          12,
-          0.6
-         ]
-        ],
-        "name": "20 Ω",
-        "farbe": "#2e7d32"
-       },
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          2,
-          0.4
-         ],
-         [
-          4,
-          0.6
-         ],
-         [
-          6,
-          0.72
-         ],
-         [
-          8,
-          0.82
-         ],
-         [
-          10,
-          0.9
-         ],
-         [
-          12,
-          0.97
-         ]
-        ],
-        "name": "Glühlampe",
-        "farbe": "#c0392b"
-       }
-      ],
-      "unter": "Kennlinien: Ohmsche Widerstände geben Geraden durch den Ursprung (steiler = kleinerer Widerstand). Die Glühlampe biegt ab: Ihr Draht wird heiß, der Widerstand steigt."
-     }
-    ]
+    "titel": "Dasselbe mit Wasser",
+    "text": "**Strom sieht man nicht, Wasser schon. Welche Teile gehören zusammen?**\n\n[[Klick]]\n\n[[Bild ph-wassermodell]]\n\n| Wasser­kreislauf | Stromkreis |\n| Pumpe | [[+]] Batterie |\n| Druck­unterschied | [[+]] Spannung U in Volt |\n| Liter pro Sekunde | [[+]] Stromstärke I in Ampere |\n| Engstelle | [[+]] Widerstand R in Ohm |\n| Wasserrad | [[+]] Lampe |\n\n[[Klick]]\n\nMehr Druck: mehr Wasser pro Sekunde. Engeres Rohr: weniger. Genauso ist es beim Strom."
+   },
+   {
+    "typ": "text",
+    "titel": "Was fließt da eigentlich?",
+    "text": "**Wir schauen in einen Kupferdraht hinein.** Vergleiche: ohne Spannung, mit Spannung.\n\n[[Animation elektronengas]]\n\n[[Klick]]\n\n| Teilchen | Was tun sie? |\n| Atomrümpfe (+) | [[+]] bleiben an ihrem Platz, zappeln |\n| freie Elektronen (−) | [[+]] wandern langsam zum Pluspol |\n\n[[Klick]]\n\nLangsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort, weil **alle** Elektronen im Kreis gleichzeitig losgehen, wie bei einer Fahrradkette.\n\n[[Klick]]\n\n**Zahlenbeispiel:** In 10 s fließt durch die Lampe eine Ladung von 5 Coulomb.\n\n~ Q = 5 C\n~ t = 10 s\n~ I = [[Q | t]] [[+]] = [[5 C | 10 s]] [[+]] = 0,5 A\n\n[[Klick]]\n\n> **Stromstärke:**\n> ~ I = [[Q | t]]\n> 1 Ampere ist 1 Coulomb pro Sekunde, das sind rund 6 · 10¹⁸ Elektronen.\n\n[[Klick]]\n\n| | Richtung |\n| Elektronen | [[+]] von Minus nach Plus |\n| technische Stromrichtung | [[+]] von Plus nach Minus (früher so festgelegt) |\n| Gleichstrom (Batterie) | [[+]] immer gleich |\n| Wechsel­strom (Steckdose, 230 V) | [[+]] schwingt hin und her, 50-mal pro Sekunde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung aufdrehen",
+    "text": "**Wir drehen die Spannung langsam auf. Doppelte Spannung, doppelter Strom?** Was glaubst du?\n\n[[Animation kennlinie]]\n\n[[Klick]]\n\n| U | I bei 10 Ω | I bei 20 Ω |\n| 0 V | [[+]] 0 A | [[+]] 0 A |\n| 4 V | [[+]] 0,4 A | [[+]] 0,2 A |\n| 8 V | [[+]] 0,8 A | [[+]] 0,4 A |\n| 12 V | [[+]] 1,2 A | [[+]] 0,6 A |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Dividiere Spannung durch Stromstärke, einmal bei 4 V und einmal bei 12 V.\n\n~ [[U | I]] = [[4 V | 0,4 A]] [[+]] = 10 Ω\n~ [[U | I]] = [[12 V | 1,2 A]] [[+]] = 10 Ω\n\nEs kommt immer dasselbe heraus: der **Widerstand**.\n\n[[Klick]]\n\n> **Ohmsches Gesetz:**\n> ~ R = [[U | I]]\n> ~ U = R · I\n> 1 Ohm = 1 Volt pro Ampere. Es gilt für viele Leiter, solange sich die Temperatur nicht ändert."
+   },
+   {
+    "typ": "text",
+    "titel": "Kennlinien",
+    "text": "**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**\n\n[[Klick]]\n\n[[Bild ph-kennlinien]]\n\n| Bauteil | Kennlinie |\n| 10 Ω | [[+]] Gerade, steil |\n| 20 Ω | [[+]] Gerade, flach |\n| Glühlampe | [[+]] Kurve, die abbiegt |\n\n[[Klick]]\n\nFlacher heißt: weniger Strom bei gleicher Spannung, also **mehr Widerstand**.\n\n[[Klick]]\n\n> | Leiter | Kennlinie | Beispiel |\n> | **ohmsch** | Gerade durch den Ursprung | Metalldraht bei gleicher Temperatur |\n> | **nicht ohmsch** | gekrümmt | Glühlampe, Diode |\n\n[[Klick]]\n\n**Warum biegt die Kurve der Glühlampe ab?** Ihr Draht wird heiß. Dann zappeln die Atomrümpfe stärker, und die Elektronen stoßen öfter an. In der Animation davor: „Draht glüht“."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Ohmsches Gesetz",
     "aufgaben": [
-     "st-ohm",
-     "ph1-el-wasser-zuord",
-     "st-kennlinie"
+     "ph1-el-kenn-tab",
+     "st-ohm"
     ]
    },
    {
     "typ": "text",
+    "titel": "Strom und Spannung messen",
+    "text": "**Wo steckt man die Messgeräte an?**\n\n[[Klick]]\n\n[[Bild ph-messen]]\n\n| | Amperemeter | Voltmeter |\n| misst | [[+]] Stromstärke | [[+]] Spannung |\n| kommt | [[+]] **in Reihe** | [[+]] **parallel** |\n| Warum? | [[+]] Der Strom muss durch das Gerät. | [[+]] Es vergleicht zwei Punkte. |\n\n[[Klick]]\n\n**Vorsicht:** Ein Amperemeter hat fast keinen Widerstand. Parallel zur Lampe angesteckt, ist es ein Kurzschluss."
+   },
+   {
+    "typ": "text",
     "titel": "Der Widerstand eines Drahts",
-    "text": "**Der Heizdraht im Toaster glüht, das Anschlusskabel bleibt kühl, obwohl durch beide derselbe Strom fließt.** Warum?\n\n[[Klick]]\n\nDer Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und Material. Ein langer, dünner Draht aus schlecht leitendem Material hat viel Widerstand. Fließt derselbe Strom durch das dicke Kupferkabel und den dünnen Heizdraht, wird fast die ganze Wärme im Heizdraht frei.\n\n> **Widerstand eines Leiters:**\n> ~ R = ρ · l / A\n> l Länge in m, A Querschnitt in mm², ρ („rho“) spezifischer Widerstand in Ω · mm²/m (Materialkonstante). **Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.**\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n| Wolfram (20 °C) | 0,055 |\n\n**Beispiel Styroporschneider:** Der Heizdraht aus Konstantan hat 0,2 mm² Querschnitt und soll 5 Ω haben. l = R · A / ρ = 5 · 0,2 : 0,5 = **2 m**.\n\n**Glühlampen brennen fast immer genau beim Einschalten durch.** Der Grund: Je heißer ein Metall ist, desto stärker zappeln seine Atomrümpfe, und umso öfter stoßen die Elektronen an. Eine 60-W-Lampe hat kalt nur etwa 60 Ω, heiß etwa 880 Ω. Im ersten Moment fließt also 15-mal so viel Strom wie später. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände."
+    "text": "**Der Heizdraht im Toaster glüht, das Kabel zur Steckdose bleibt kühl. Durch beide fließt derselbe Strom. Warum?**\n\n[[Klick]]\n\n[[Bild ph-draehte]]\n\n| Draht | Widerstand |\n| Draht 1 | R |\n| doppelt so lang | [[+]] 2 · R |\n| doppelter Querschnitt | [[+]] [[R | 2]] |\n\n[[Klick]]\n\nLanger Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.\n\n[[Klick]]\n\n> **Widerstand eines Drahts:**\n> ~ R = ρ · [[l | A]]\n> | Zeichen | Bedeutung |\n> | l | Länge in m |\n> | A | Querschnitt in mm² |\n> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab |\n\n[[Klick]]\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n\nDer Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.\n\n[[Klick]]\n\n**Rechenbeispiel:** 2 m Konstantandraht mit 0,2 mm² Querschnitt.\n\n~ l = 2 m\n~ A = 0,2 mm²\n~ ρ = 0,5 Ω · mm²/m\n~ R = ρ · [[l | A]] [[+]] = 0,5 · [[2 | 0,2]] [[+]] = 5 Ω"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum brennt die Lampe beim Einschalten durch?",
+    "text": "**Glühlampen brennen fast immer genau beim Einschalten durch. Warum nicht, während sie leuchten?** Was glaubst du?\n\n[[Klick]]\n\n| 60-W-Lampe an 230 V | kalt | heiß |\n| Widerstand | 60 Ω | 880 Ω |\n| Stromstärke | [[+]] [[230 | 60]] = 3,8 A | [[+]] [[230 | 880]] = 0,26 A |\n\n[[Klick]]\n\nIm ersten Moment ist der Draht noch kalt. Dann fließt rund **15-mal** so viel Strom wie später. Das hält ein alter Draht oft nicht aus.\n\n[[Klick]]\n\n**Konstantan** heißt so, weil sein Widerstand fast nicht von der Temperatur abhängt. Es ist gut für Messwiderstände."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Draht und Messen",
+    "titel": "Übung 2: Drähte",
     "aufgaben": [
-     "ph1-el-draht-tab",
-     "st-messen",
+     "ph1-el-draehte-tab",
      "ph1-el-einschalten-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Stromkreis | geschlossener Kreis; Ladung wird nicht verbraucht, Energie wird umgewandelt |\n> | Stromstärke I | I = Q / t, in A; Elektronen wandern von − nach + |\n> | Spannung U | „Antrieb“ (Druck­unterschied im Wasser­modell), in V |\n> | Ohmsches Gesetz | R = U / I, in Ω; Kennlinie Gerade durch den Ursprung |\n> | nicht-ohmsch | Glühlampe: R steigt mit der Temperatur; Diode |\n> | Draht | R = ρ · l / A |\n> | Messen | Amperemeter in Reihe, Voltmeter parallel |\n\n**Rückblick:** Fließt im Rückleiter weniger Strom? Formuliere in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.\n\n**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kostet ein Abend Raclette? [[Lernpfad: Schaltungen und elektrische Energie]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Stromkreis | geschlossen; Ladung bleibt gleich, Energie wird umgewandelt |\n> | Stromstärke | I = [[Q | t]] in Ampere |\n> | Spannung | Antrieb, wie der Druck­unterschied beim Wasser, in Volt |\n> | Ohmsches Gesetz | R = [[U | I]] in Ohm; Kennlinie ist eine Gerade |\n> | nicht ohmsch | Glühlampe: R steigt mit der Temperatur; Diode |\n> | Draht | R = ρ · [[l | A]] |\n> | Messen | Amperemeter in Reihe, Voltmeter parallel |\n\n**Rückblick:** Fließt im Rückleiter weniger Strom? Sag in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.\n\n**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kosten zwei Stunden Kekse backen? [[Lernpfad: Schaltungen und elektrische Energie]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-el-st-ladung",
      "ph1-el-st-luecke",
+     "st-messen",
      "ph1-el-st-oekostrom-mc"
     ]
    }
@@ -2608,52 +2556,75 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schaltungen und elektrische Energie",
-  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Kurzschluss mit der Büroklammer, Leistung, Kilowattstunde, Wasserkocher in den USA, Handy-Akku in mAh, Sicherung. Etwa 35 Minuten.",
+  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung, Kurzschluss mit der Büroklammer, Kilowattstunden, Leistung, Wasserkocher in den USA, Akku und Sicherung. Etwa 55 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
     "typ": "text",
     "titel": "Eine Lampe kaputt, alle dunkel?",
-    "text": "**Bei der alten Weihnachtslichterkette ging die ganze Kette aus, wenn ein Lämpchen kaputt war. Zu Hause bleibt der Fernseher an, wenn die Lampe daneben durchbrennt.** Was ist der Unterschied?\n\n> **Mini-Experiment:** Zwei Lämpchen und eine Batterie. Einmal hintereinander (in Reihe), einmal nebeneinander (parallel) anschließen. Helligkeit vergleichen, dann je ein Lämpchen herausdrehen.\n\n[[Klick]]\n\nDie Lichterkette ist eine **Serienschaltung**: ein einziger Weg für den Strom, eine Unterbrechung stoppt alles. Zu Hause sind alle Geräte **parallel** geschaltet: Jedes hat seinen eigenen Weg und bekommt die volle Spannung.\n\n> **Serienschaltung** (hintereinander): ein Weg.\n> | Stromstärke | überall gleich: I = I₁ = I₂ |\n> | Spannung | teilt sich auf: U = U₁ + U₂ |\n> | Gesamt­widerstand | R = R₁ + R₂ (wird größer) |\n\n> **Parallelschaltung** (nebeneinander): mehrere Wege.\n> | Spannung | an allen gleich: U = U₁ = U₂ |\n> | Stromstärke | teilt sich auf: I = I₁ + I₂ |\n> | Gesamt­widerstand | 1/R = 1/R₁ + 1/R₂ (kleiner als der kleinste) |\n\nMerkhilfe: In Serie teilt sich das, was „durch“ muss, nämlich die Spannung auf die Widerstände; parallel teilt sich der Strom auf die Wege. Mehr parallele Wege, weniger Gesamtwiderstand, wie mehr Kassen im Supermarkt."
+    "text": "**Bei alten Lichterketten geht die ganze Kette aus, wenn ein Lämpchen kaputt ist. Zu Hause bleibt der Fernseher an, wenn die Lampe daneben durchbrennt. Was ist der Unterschied?**\n\n[[Animation lichterkette]]\n\n[[Klick]]\n\n| | Lichterkette | zu Hause |\n| Name | [[+]] Serienschaltung | [[+]] Parallelschaltung |\n| Wege | [[+]] ein einziger | [[+]] jede Lampe hat einen |\n| Eine kaputt | [[+]] alle aus | [[+]] die anderen leuchten |\n\n[[Klick]]\n\n**Mini-Experiment:** Zwei Lämpchen und eine Batterie, einmal hintereinander, einmal nebeneinander. Wo leuchten sie heller?"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Serie oder parallel?",
-    "text": "**Zwei Widerstände, 20 Ω und 30 Ω, an einer 12-V-Autobatterie.** Miss Ströme und Spannungen in beiden Schaltungen.\n\n[[Animation schaltung]]\n\n**So gehst du vor:** Parallel: Lies I₁, I₂ und den Gesamtstrom ab, rechne R = U / I. In Serie: Lies U₁ und U₂ ab. Welcher Widerstand bekommt mehr Spannung? Dann ändere R₂ und beobachte.\n\n[[Klick]]\n\n**Rechnung, parallel:** I₁ = 12 : 20 = **0,6 A**, I₂ = 12 : 30 = **0,4 A**, I = 1 A, R = 12 : 1 = **12 Ω** (kleiner als 20 Ω). Der kleine Widerstand zieht den größeren Strom.\n\n**Rechnung, Serie:** R = 50 Ω, I = 12 : 50 = **0,24 A**, U₁ = 20 · 0,24 = **4,8 V**, U₂ = 30 · 0,24 = **7,2 V**. Der große Widerstand bekommt den größeren Teil der Spannung (Spannungsteiler).\n\n**Tom und die Büroklammer:** Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer neben der Lampe von Draht zu Draht, und die Lampe geht aus. Die Klammer liegt **parallel** zur Lampe und hat fast keinen Widerstand. Fast der ganze Strom nimmt diesen bequemen Weg, und zwischen den Enden der Klammer liegt kaum noch Spannung, also auch an der Lampe nicht. Das ist ein **Kurzschluss**: Der Gesamtwiderstand ist winzig, der Strom riesig, Klammer und Batterie werden heiß. Zu Hause schaltet in diesem Moment die Sicherung ab."
+    "titel": "Serienschaltung",
+    "text": "**20 Ω und 30 Ω hintereinander an 12 V. Welcher Widerstand bekommt mehr Spannung?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-reihe]]\n\nDer Strom muss durch **beide** Widerstände.\n\n~ R = 20 Ω + 30 Ω [[+]] = 50 Ω\n~ I = [[U | R]] [[+]] = [[12 V | 50 Ω]] [[+]] = 0,24 A\n~ U₁ = R₁ · I [[+]] = 20 · 0,24 [[+]] = 4,8 V\n~ U₂ = R₂ · I [[+]] = 30 · 0,24 [[+]] = 7,2 V\n\n[[Klick]]\n\nProbe: 4,8 V + 7,2 V = 12 V. Der **größere** Widerstand bekommt mehr Spannung.\n\n[[Klick]]\n\n> **Serienschaltung:** ein Weg.\n> | Größe | Regel |\n> | Stromstärke | überall gleich |\n> | Spannung | teilt sich auf: U = U₁ + U₂ |\n> | Widerstand | R = R₁ + R₂ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelschaltung",
+    "text": "**Dieselben Widerstände nebeneinander. Wird der Gesamtwiderstand größer oder kleiner?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-paral]]\n\nAn **beiden** liegen die vollen 12 V.\n\n~ I₁ = [[12 V | 20 Ω]] [[+]] = 0,6 A\n~ I₂ = [[12 V | 30 Ω]] [[+]] = 0,4 A\n~ I = 0,6 A + 0,4 A [[+]] = 1 A\n~ R = [[U | I]] [[+]] = [[12 V | 1 A]] [[+]] = 12 Ω\n\n[[Klick]]\n\n12 Ω ist **kleiner** als jeder einzelne. Das ist wie im Supermarkt: Mit einer zweiten Kassa kommen mehr Leute durch.\n\n[[Klick]]\n\n> **Parallelschaltung:** mehrere Wege.\n> | Größe | Regel |\n> | Spannung | überall gleich |\n> | Stromstärke | teilt sich auf: I = I₁ + I₂ |\n> | Widerstand | [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Schaltungen",
     "aufgaben": [
      "st-reihe",
-     "ph1-el-parallel-tab",
-     "ph1-el-serie-tab"
+     "ph1-el-parallel-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Elektrische Leistung und Energie",
-    "text": "**Das Backrohr hat 2,3 kW, die Handy-Ladestation 0,02 kW.** Was kostet zwei Stunden Kekse backen, und wie groß ist der Widerstand im Backrohr?\n\n[[Klick]]\n\n> **Elektrische Leistung und Arbeit:**\n> ~ P = U · I   W = U · I · t = P · t\n> Mit U = R · I eingesetzt:\n> ~ P = R · I² = U² / R\n> Einheit der Energie: Joule, im Haushalt **Kilowattstunde**:\n> ~ 1 kWh = 1000 W · 3600 s = 3,6 MJ\n\n**Beispiel Backrohr:** E = 2,3 kW · 2 h = **4,6 kWh**, bei 30 Cent pro kWh rund 1,40 €. Es zieht I = P / U = 2300 : 230 = **10 A**, sein Heizdraht hat R = U / I = 230 : 10 = **23 Ω**. Bezahlt wird immer Energie (kWh), nie Strom: Die Elektronen fließen ja alle zurück.\n\n**Mit dem Wasserkocher in die USA:** Auch er hat 23 Ω und zu Hause 2300 W. In Amerika liefert die Steckdose nur rund 115 V, und der Heizdraht bleibt derselbe. Halbe Spannung heißt halber Strom (5 A), und P = U · I ist nur noch **ein Viertel**: 115 · 5 = 575 W. Der Tee braucht viermal so lange.\n\n**Was heißt 4500 mAh am Handy-Akku?** Das ist eine **Ladung** (Q = I · t): 4500 Milliamperestunden = 4,5 Ah, also 4,5 A für eine Stunde oder 0,5 A für 9 Stunden. Beim Videoschauen (0,5 A) hält der Akku 4,5 : 0,5 = **9 Stunden**, im Ruhezustand (0,03 A) etwa 6 Tage.\n\n> **Sicherung:** Eine Haushaltssicherung schaltet bei 16 A ab, also bei 230 · 16 ≈ 3,7 kW. Wasserkocher (2,3 kW) und Raclette-Grill (1,15 kW) an derselben Leiste sind schon 3,45 kW: knapp. Dünne Verlängerungskabel werden bei 16 A heiß (P = R · I²)."
+    "titel": "Tom und die Büroklammer",
+    "text": "**Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer von Draht zu Draht, und die Lampe geht aus. Warum?**\n\n[[Klick]]\n\n[[Bild ph-kurz]]\n\n| | Lampe | Büroklammer |\n| Widerstand | groß | [[+]] fast null |\n| Strom | [[+]] fast keiner | [[+]] riesig |\n\n[[Klick]]\n\nDie Klammer liegt **parallel** zur Lampe. Fast der ganze Strom nimmt den bequemen Weg.\n\n[[Klick]]\n\n> **Kurzschluss:** ein Weg fast ohne Widerstand. Der Strom wird riesig, Drähte und Batterie werden heiß.\n\nZu Hause schaltet in diesem Moment die **Sicherung** ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Was kosten zwei Stunden Kekse backen?",
+    "text": "**Das Backrohr hat 2,3 kW, das Handy-Ladegerät 0,02 kW. Was kosten zwei Stunden?** Schätze zuerst.\n\n[[Animation stromzaehler]]\n\n[[Klick]]\n\n**Zahlenbeispiel:** das Backrohr.\n\n~ P = 2,3 kW\n~ t = 2 h\n~ E = P · t [[+]] = 2,3 kW · 2 h [[+]] = 4,6 kWh\n\nBei 30 Cent pro kWh:\n\n~ Kosten = 4,6 · 30 Cent [[+]] = 138 Cent [[+]] = 1,38 €\n\n[[Klick]]\n\n> **Elektrische Energie:**\n> ~ E = P · t\n> Im Diagramm ist sie die Fläche. Im Haushalt misst man sie in **Kilowattstunden**:\n> ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J\n\n[[Klick]]\n\nBezahlt wird also Energie, nicht Strom. Die Elektronen fließen ja alle zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung mal Strom",
+    "text": "**Wie viel Strom zieht das Backrohr?**\n\n[[Klick]]\n\nJedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Leistung:\n\n> **Elektrische Leistung:**\n> ~ P = U · I\n> 1 Watt = 1 Volt · 1 Ampere\n\n[[Klick]]\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 | 230]] [[+]] = 10 A\n~ R = [[U | I]] [[+]] = [[230 | 10]] [[+]] = 23 Ω\n\n[[Klick]]\n\n**Mit dem Widerstand** geht es auch:\n\n~ P = ⟦U⟧ · I [[+]] = ⟦R · I⟧ · I [[+]] = R · I²\n\nDoppelter Strom heißt also **vierfache** Wärme."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit dem Wasserkocher in die USA",
+    "text": "**Dein Wasserkocher hat zu Hause 2300 W. In den USA liefert die Steckdose nur halb so viel Spannung. Kocht das Wasser dann halb so schnell?** Was glaubst du?\n\n[[Klick]]\n\n| | Österreich | USA |\n| Spannung | 230 V | 115 V |\n| Heizdraht | 23 Ω | [[+]] 23 Ω |\n| Stromstärke | 10 A | [[+]] [[115 | 23]] = 5 A |\n| Leistung | 2300 W | [[+]] 115 · 5 = 575 W |\n\n[[Klick]]\n\nHalbe Spannung, halber Strom: Das ist nur **ein Viertel** der Leistung. Der Tee braucht viermal so lang."
+   },
+   {
+    "typ": "text",
+    "titel": "Akku und Sicherung",
+    "text": "**Auf deinem Akku steht 4500 mAh. Wie lange kannst du damit Videos schauen?**\n\n[[Klick]]\n\nmAh heißt Milliampere mal Stunden. Das ist eine **Ladung**: Q = I · t. Beim Videoschauen fließen 0,5 A.\n\n~ Q = 4500 mAh = 4,5 Ah\n~ I = 0,5 A\n~ t = [[Q | I]] [[+]] = [[4,5 | 0,5]] [[+]] = 9 Stunden\n\n[[Klick]]\n\n**Wann fällt die Sicherung?** Eine Haushaltssicherung schaltet bei 16 A ab.\n\n~ P = U · I [[+]] = 230 · 16 [[+]] ≈ 3700 W\n\n[[Klick]]\n\n| Geräte an einer Leiste | zusammen | Sicherung |\n| Wasserkocher (2300 W) | 2300 W | [[+]] hält |\n| + Raclette-Grill (1150 W) | [[+]] 3450 W | [[+]] hält gerade noch |\n| + Föhn (2000 W) | [[+]] 5450 W | [[+]] fällt |\n\nDünne Verlängerungskabel werden schon vorher heiß: Wärme = R · I²."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Leistung und Energie",
     "aufgaben": [
-     "st-kocher",
-     "ph1-el-raclette-tab",
+     "ph1-el-abend-tab",
      "ph1-el-kurz-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Serie | ein Weg; I gleich, U teilt sich, R = R₁ + R₂ |\n> | parallel | mehrere Wege; U gleich, I teilt sich, 1/R = 1/R₁ + 1/R₂; Haushalt |\n> | Leistung | P = U · I = R · I² = U²/R, in W |\n> | Energie | W = P · t; 1 kWh = 3,6 MJ |\n> | Ladung | Q = I · t; 4500 mAh = 4,5 A für 1 h |\n> | Kurzschluss | parallel liegt fast kein Widerstand: riesiger Strom, Sicherung schaltet ab |\n\n**Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?"
+    "text": "> | Begriff | Das Wichtigste |\n> | Serie | ein Weg; I gleich, U teilt sich; R = R₁ + R₂ |\n> | parallel | mehrere Wege; U gleich, I teilt sich; [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |\n> | Kurzschluss | Weg fast ohne Widerstand, riesiger Strom |\n> | Leistung | P = U · I = R · I² |\n> | Energie | E = P · t; 1 kWh = 3,6 Millionen J |\n> | Ladung | Q = I · t; 4500 mAh heißt 4,5 A für 1 Stunde |\n> | Sicherung | 16 A bei 230 V, also rund 3700 W |\n\n**Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-el-st-akku",
+     "ph1-pk-el-luecke",
      "st-parallel",
      "ph1-el-st-stellung2-mc"
     ]

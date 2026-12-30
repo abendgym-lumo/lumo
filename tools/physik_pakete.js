@@ -361,10 +361,14 @@
   "thema": "Elektrizität",
   "beschr": "Passt zum Lernpfad „Strom, Spannung, Widerstand“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-el-wasser-zuord",
+   "st-kennlinie",
    "st-kennlinie-r",
    "ph1-pk-el-ohm",
+   "ph1-el-st-ladung",
    "ph1-pk-el-ladung-tab",
    "ph1-pk-el-draht",
+   "ph1-el-draht-tab",
    "ph1-pk-el-zuord",
    "ph1-pk-el-klick",
    "ph1-pk-el-stellung-mc"
@@ -379,11 +383,14 @@
   "thema": "Elektrizität",
   "beschr": "Passt zum Lernpfad „Schaltungen und elektrische Energie“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
-   "st-kwh",
+   "ph1-el-serie-tab",
    "ph1-pk-el-serie",
    "ph1-pk-el-parallel",
+   "st-kocher",
+   "st-kwh",
+   "ph1-el-raclette-tab",
    "ph1-pk-el-leistung-tab",
-   "ph1-pk-el-luecke",
+   "ph1-el-st-akku",
    "ph1-pk-el-akku",
    "ph1-pk-el-stellung2-mc"
   ]
