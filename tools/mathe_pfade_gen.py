@@ -1770,13 +1770,11 @@ T('Das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens
 
 [[Klick]]
 
-Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
+Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Alle Wahrscheinlichkeiten ergeben zusammen 1, also geht es kürzer mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
 
 ~ P(X ≥ 4) = 1 − P(X ≤ 3)
 ~ = 1 − ([[1 | 36]] + [[2 | 36]])
 ~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]
-
-Das geht, weil alle Wahrscheinlichkeiten zusammen 1 ergeben.
 
 > **Gegenereignis**
 > Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
