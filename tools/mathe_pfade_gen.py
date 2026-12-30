@@ -1827,7 +1827,8 @@ Jeder Wert kommt ungefähr 600 · P(X = k)-mal:
 
 Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:
 
-~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]] = [[1200 | 600]] = 2
+~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]]
+~  = [[1200 | 600]] = 2
 
 **Geht das auch ohne die 600?**
 
@@ -1854,7 +1855,8 @@ Der Mittelwert pendelt sich bei 2 € ein. **Achtung:** E(X) ist nicht der häuf
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
-~ E(Gewinn) = E(X) − 2,50 = 2 − 2,50 = −0,50
+~ E(Gewinn) = E(X) − 2,50
+~  = 2 − 2,50 = −0,50
 
 Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 
@@ -2064,7 +2066,8 @@ A('Übung 1',['m6-kb-verein','m6-kb-turnier','m6-f-2aus5'])
 
 T('Zurück zum Lotto',"""Ein Tipp ist eine Auswahl von 6 aus 45 Zahlen, die Reihenfolge der Ziehung spielt keine Rolle:
 
-~ [[45 über 6]] = [[45 · 44 · 43 · 42 · 41 · 40 | 6!]] = 8 145 060
+~ [[45 über 6]] = [[45 · 44 · 43 · 42 · 41 · 40 | 6!]]
+~  = 8 145 060
 
 Mit Technologie geht es schneller: nCr(45, 6) liefert 8 145 060.
 
@@ -2074,7 +2077,8 @@ Mit Technologie geht es schneller: nCr(45, 6) liefert 8 145 060.
 
 Nein. Jede der 8 145 060 Auswahlen wird gleich wahrscheinlich gezogen, also hat jeder Tipp dieselbe Chance auf einen Sechser:
 
-~ P(Sechser) = [[1 | 8 145 060]] ≈ 0,000 000 12
+~ P(Sechser) = [[1 | 8 145 060]]
+~  ≈ 0,000 000 12
 
 **Probier es im Kleinen aus:** Beim Mini-Lotto „3 aus 6“ gibt es [[6 über 3]] = 20 Tipps. Ziehe 1000-mal.
 
