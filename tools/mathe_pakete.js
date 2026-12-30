@@ -1399,8 +1399,8 @@
  {
   "id": "pk-m6-graphisch-ableiten",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Graphisch ableiten",
   "beschr": "Passt zum Lernpfad „Graphisch ableiten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -1408,6 +1408,7 @@
    "m6-pk-ga-ablesen",
    "m6-d-fstrich-graph",
    "m6-pk-ga-zuord",
+   "m6-pk-ga-zuord-exp",
    "m6-pk-ga-2aus5",
    "m6-pk-ga-wende",
    "m6-pk-ga-gleich",
@@ -1437,8 +1438,8 @@
  {
   "id": "pk-m6-funktionen-aufsuchen",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Gleichungssysteme werden mit Technologie gelöst. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Aufsuchen von Funktionen",
   "beschr": "Passt zum Lernpfad „Aufsuchen von Funktionen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -1458,8 +1459,8 @@
   "m": 6,
   "v": 1,
   "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
-  "titel": "Übung: Zufallsvariable und Wahrscheinlichkeitsverteilung",
-  "beschr": "Passt zum Lernpfad „Zufallsvariable und Wahrscheinlichkeitsverteilung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "titel": "Übung: Zufallsvariable und Wahrscheinlichkeitsfunktion",
+  "beschr": "Passt zum Lernpfad „Zufallsvariable und Wahrscheinlichkeitsfunktion“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m6-pk-zv-muenzen",
    "m6-v-stab",
