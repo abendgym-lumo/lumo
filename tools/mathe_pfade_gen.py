@@ -1894,9 +1894,9 @@ Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. Statt E(X) schreibt man auch μ („mü“).
-> | | berechnet mit | Wert |
-> | Mittel­wert x̄ | relativen Häufig­keiten aus Daten | schwankt zufällig |
-> | Erwartungs­wert E(X) | Wahrschein­lich­keiten | feste Zahl |
+> | Begriff | Bedeutung |
+> | Mittel­wert x̄ | aus den relativen Häufig­keiten von Daten berechnet, schwankt zufällig |
+> | Erwartungs­wert E(X) | aus den Wahrschein­lich­keiten berechnet, feste Zahl |
 > Bei sehr vielen Versuchen liegt x̄ meist nahe bei E(X).
 
 **Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert x̄ ein?
