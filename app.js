@@ -141,7 +141,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612292229";   // Version gegen den Seiten-Cache
+  var WV = "202612300150";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -487,7 +487,7 @@
   function kursKurz(k) {
     var sa = kursSa(k), b = B(sa);
     return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: sa, l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert,
-      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "" };
+      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "", voll: !!k.voll };
   }
   function sitzungSchreiben(alsLehrkraft) {
     if (!konto) return;
@@ -740,7 +740,7 @@
       var hatW = !!F[s.fach].werkzeuge;
       kopieBox.replaceChildren(
         h("label", { class: "block" }, h("span", { text: "Inhalte aus bestehendem Kurs übernehmen" }),
-          auswahl([["", "Nein, leer beginnen"]].concat(qs.map(function (x) { return [x.id, x.name + (x.archiviert ? " (archiviert)" : "")]; })), s.kopieVon, function (v) {
+          auswahl([["", "Nein, neu beginnen"]].concat(qs.map(function (x) { return [x.id, x.name + (x.archiviert ? " (archiviert)" : "")]; })), s.kopieVon, function (v) {
             s.kopieVon = v;
             var q = qs.filter(function (x) { return x.id === v; })[0];
             if (q) {
@@ -752,8 +752,8 @@
             kopieZeichnen();
           }, "Inhalte übernehmen aus")),
         h("p", { class: "muted small", style: "margin:4px 0 12px", text: s.kopieVon
-          ? (hatW ? "Alle Aufgabenpakete und Lernpfade werden in den neuen Kurs kopiert (Abgabefristen werden geleert). " : "") + b.stufe + " und Themengebiete werden übernommen. " + b.lernende + ", Abgaben und " + pruefungen(s.fach) + " bleiben im alten Kurs."
-          : "Praktisch für ein neues " + b.zeitraum + ": " + (hatW ? "Aufgabenpakete und Lernpfade" : "Themengebiete") + " eines früheren Kurses mitnehmen (ohne " + b.lernende + ")." }));
+          ? (hatW ? "Alle Aufgabenpakete und Lernpfade werden in den neuen Kurs kopiert (Abgabefristen werden geleert, Aufgabenpakete sind zuerst ausgeblendet). " : "") + b.stufe + " und Themengebiete werden übernommen. " + b.lernende + ", Abgaben und " + pruefungen(s.fach) + " bleiben im alten Kurs."
+          : "Praktisch für ein neues " + b.zeitraum + ": " + (hatW ? "Aufgabenpakete und Lernpfade" : "Themengebiete") + " eines früheren Kurses mitnehmen (ohne " + b.lernende + ")." + (hatW ? " Sonst sind die vorbereiteten Lernpfade von Lumo gleich eingeblendet, die Aufgabenpakete blenden Sie nach und nach ein." : "") }));
     }
     function modulZeichnen() {
       modulSel.replaceChildren(auswahl(modulNummern(s.fach, sa).map(function (m) { return [m, stufeName(sa, m)]; }), s.modul, function (v) {
@@ -779,6 +779,7 @@
         else {
           Object.assign(neu, { id: neueId(), archiviert: false, lehrer: { name: meinName(), email: konto.username }, eingeladen: [], erstellt: new Date().toISOString() });
           if (s.kopieVon) neu.kopieVon = s.kopieVon;
+          else neu.voll = true;   // Werkzeug-Seite füllt den Kurs beim ersten Öffnen mit den Lernpfaden von Lumo (tools/kurs.js)
           await zeileNeu("kurs", neu.id, neu);
         }
       } catch (e) { fehler.textContent = "Speichern fehlgeschlagen: " + e.message; fehler.hidden = false; return; }
