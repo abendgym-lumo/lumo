@@ -222,6 +222,10 @@
   "thema": "Impuls und Drehbewegungen",
   "beschr": "Passt zum Lernpfad „Impuls und Stöße“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-im-astro",
+   "ph1-im-autodrom-tab",
+   "ph1-im-airbag",
+   "ph1-im-st-tormann",
    "ph1-pk-im-boot",
    "ph1-pk-im-kugel-tab",
    "ph1-pk-im-luecke",
@@ -240,6 +244,9 @@
   "thema": "Impuls und Drehbewegungen",
   "beschr": "Passt zum Lernpfad „Kreisbewegung und Drehimpuls“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "d-frequenz",
+   "ph1-ro-karussell-tab",
+   "ph1-ro-st-hammer",
    "ph1-pk-ro-rad",
    "ph1-pk-ro-zentri",
    "ph1-pk-ro-faden-tab",

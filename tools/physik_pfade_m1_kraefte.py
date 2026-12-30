@@ -126,7 +126,7 @@ Gleiche Kraft, aber wer weniger Masse hat, wird schneller.
 [[Klick]]
 
 > **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.
-> | [[Skizze ph-mb-wechsel]] |
+> [[Skizze ph-mb-wechsel]]
 
 [[Klick]]
 
@@ -299,7 +299,7 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 > | k | Federkonstante in N/m: große Zahl, harte Feder |
 > | x | Verlängerung in m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
-> | [[Skizze ph-mb-feder]] |
+> [[Skizze ph-mb-feder]]
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
 
@@ -405,7 +405,7 @@ Nicht die Kraft allein zählt, sondern **Kraft mal Abstand**.
 > r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.
 > **Hebelgesetz (Gleichgewicht):**
 > ~ F₁ · r₁ = F₂ · r₂
-> | [[Skizze ph-mb-hebel]] |
+> [[Skizze ph-mb-hebel]]
 
 [[Klick]]
 

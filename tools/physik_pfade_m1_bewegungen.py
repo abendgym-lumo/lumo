@@ -367,7 +367,7 @@ Das setzen wir für t ein:
 > ~ v² = 2 · a · s
 > ~ s = [[v² | 2 · a]]
 > Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.
-> | [[Skizze ph-mb-brems]] |
+> [[Skizze ph-mb-brems]]
 > **Anhalteweg = Reaktionsweg + Bremsweg**""""")
 
 T('Geht es sich mit dem Reh aus?', """**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.

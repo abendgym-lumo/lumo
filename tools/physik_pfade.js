@@ -1548,7 +1548,7 @@
    {
     "typ": "text",
     "titel": "Bremsen: Warum Tempo so viel ausmacht",
-    "text": "**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.\n\n[[Animation bremsen]]\n\n[[Klick]]\n\nZuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Zeit fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**. Erst dann beginnt der **Bremsweg**.\n\n[[Klick]]\n\n**Wie lang ist der Bremsweg?** Er ist wieder die Fläche unter der blauen Linie, ein Dreieck:\n\n[[Bild ph-fl-brems]]\n\nDie Bremszeit t kennen wir noch nicht:\n\n~ v = a · t | : a\n~ t = [[v | a]]\n\n[[Klick]]\n\nDas setzen wir für t ein:\n\n~ s = [[v | 2]] · ⟦t⟧ [[+]] = [[v | 2]] · ⟦[[v | a]]⟧ [[+]] = [[v² | 2 · a]]\n\n[[Klick]]\n\n> **Zeitfreie Gleichung und Bremsweg:**\n> ~ v² = 2 · a · s\n> ~ s = [[v² | 2 · a]]\n> Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n> | [[Skizze ph-mb-brems]] |\n> **Anhalteweg = Reaktionsweg + Bremsweg**"
+    "text": "**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.\n\n[[Animation bremsen]]\n\n[[Klick]]\n\nZuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Zeit fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**. Erst dann beginnt der **Bremsweg**.\n\n[[Klick]]\n\n**Wie lang ist der Bremsweg?** Er ist wieder die Fläche unter der blauen Linie, ein Dreieck:\n\n[[Bild ph-fl-brems]]\n\nDie Bremszeit t kennen wir noch nicht:\n\n~ v = a · t | : a\n~ t = [[v | a]]\n\n[[Klick]]\n\nDas setzen wir für t ein:\n\n~ s = [[v | 2]] · ⟦t⟧ [[+]] = [[v | 2]] · ⟦[[v | a]]⟧ [[+]] = [[v² | 2 · a]]\n\n[[Klick]]\n\n> **Zeitfreie Gleichung und Bremsweg:**\n> ~ v² = 2 · a · s\n> ~ s = [[v² | 2 · a]]\n> Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n> [[Skizze ph-mb-brems]]\n> **Anhalteweg = Reaktionsweg + Bremsweg**"
    },
    {
     "typ": "text",
@@ -1702,7 +1702,7 @@
    {
     "typ": "text",
     "titel": "Kräfte treten immer paarweise auf",
-    "text": "**Tom und Mia stehen auf dem Eis. Tom stößt Mia weg, sie hält nur die Hände hin. Bleibt Tom stehen?** Was glaubst du?\n\n[[Animation eislauf]]\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch wenn nur einer drückt.\n\n[[Klick]]\n\n**Wie schnell werden sie?** Probiere alle drei aus:\n\n| Tom (60 kg) stößt weg | v von Tom | v vom anderen |\n| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |\n| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |\n| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |\n\n[[Klick]]\n\nGleiche Kraft, aber wer weniger Masse hat, wird schneller.\n\n[[Klick]]\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n> | [[Skizze ph-mb-wechsel]] |\n\n[[Klick]]\n\n**Rückstoß:** Wer etwas nach hinten drückt, wird selbst nach vorne gedrückt.\n\n| | drückt nach hinten | wird nach vorne gedrückt von |\n| Rakete | das Gas | [[+]] dem Gas |\n| Gehen | den Boden | [[+]] dem Boden |\n| Schwimmen | das Wasser | [[+]] dem Wasser |"
+    "text": "**Tom und Mia stehen auf dem Eis. Tom stößt Mia weg, sie hält nur die Hände hin. Bleibt Tom stehen?** Was glaubst du?\n\n[[Animation eislauf]]\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch wenn nur einer drückt.\n\n[[Klick]]\n\n**Wie schnell werden sie?** Probiere alle drei aus:\n\n| Tom (60 kg) stößt weg | v von Tom | v vom anderen |\n| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |\n| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |\n| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |\n\n[[Klick]]\n\nGleiche Kraft, aber wer weniger Masse hat, wird schneller.\n\n[[Klick]]\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n> [[Skizze ph-mb-wechsel]]\n\n[[Klick]]\n\n**Rückstoß:** Wer etwas nach hinten drückt, wird selbst nach vorne gedrückt.\n\n| | drückt nach hinten | wird nach vorne gedrückt von |\n| Rakete | das Gas | [[+]] dem Gas |\n| Gehen | den Boden | [[+]] dem Boden |\n| Schwimmen | das Wasser | [[+]] dem Wasser |"
    },
    {
     "typ": "text",
@@ -1773,7 +1773,7 @@
    {
     "typ": "text",
     "titel": "Die Feder als Kraftmesser",
-    "text": "**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?\n\n[[Animation federdia]]\n\n[[Klick]]\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n| x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |\n\nDoppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.\n\n[[Klick]]\n\n**Welche Kraft bräuchte man für einen ganzen Meter?** Wir nehmen den Punkt bei 4 N:\n\n~ F = 4 N\n~ x = 20 cm = 0,2 m\n~ [[F | x]] = [[4 | 0,2]] = 20 N/m\n\nBei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstante k**.\n\n[[Klick]]\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> | Zeichen | Bedeutung |\n> | F | Kraft in N |\n> | k | Federkonstante in N/m: große Zahl, harte Feder |\n> | x | Verlän­gerung in m |\n> Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.\n> | [[Skizze ph-mb-feder]] |\n\nBeschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage."
+    "text": "**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?\n\n[[Animation federdia]]\n\n[[Klick]]\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n| x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |\n\nDoppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.\n\n[[Klick]]\n\n**Welche Kraft bräuchte man für einen ganzen Meter?** Wir nehmen den Punkt bei 4 N:\n\n~ F = 4 N\n~ x = 20 cm = 0,2 m\n~ [[F | x]] = [[4 | 0,2]] = 20 N/m\n\nBei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstante k**.\n\n[[Klick]]\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> | Zeichen | Bedeutung |\n> | F | Kraft in N |\n> | k | Federkonstante in N/m: große Zahl, harte Feder |\n> | x | Verlän­gerung in m |\n> Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.\n> [[Skizze ph-mb-feder]]\n\nBeschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage."
    },
    {
     "typ": "text",
@@ -1809,7 +1809,7 @@
    {
     "typ": "text",
     "titel": "Drehmoment: die Wippe",
-    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> ~ M = F · r\n> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n> | [[Skizze ph-mb-hebel]] |\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
+    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> ~ M = F · r\n> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n> [[Skizze ph-mb-hebel]]\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
    },
    {
     "typ": "text",
@@ -1990,52 +1990,65 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Impuls und Stöße",
-  "beschr": "Impuls, Impulserhaltung und Rückstoß an der Luftkissenbahn, Medizinball am Skateboard, Güterwagen und Golfball, Kraftstoß und Airbag. Etwa 35 Minuten.",
+  "beschr": "Bodycheck und Autodrom: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag. Etwa 50 Minuten.",
   "thema": "Impuls und Drehbewegungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wer trifft härter?",
-    "text": "**Beim Eishockey rammt ein Spieler den Gegner mit einem Bodycheck.** Spieler A (100 kg) fährt mit 18 km/h, Spieler B (70 kg) mit 36 km/h. Wer trifft härter? Was glaubst du: Zählt die Masse oder die Geschwindigkeit?\n\n[[Klick]]\n\nBeides. Das Produkt aus Masse und Geschwindigkeit heißt **Impuls** (Newton nannte ihn „Bewegungsgröße“). A: 100 kg · 5 m/s = 500 kg·m/s. B: 70 kg · 10 m/s = **700 kg·m/s**. Der leichtere, schnellere Spieler hat den größeren Impuls.\n\n> **Impuls:**\n> ~ p = m · v\n> Einheit kg·m/s. Der Impuls ist ein **Vektor**: Er zeigt in Bewegungsrichtung. Auf einer Geraden rechnet man mit Vorzeichen (nach rechts plus, nach links minus).\n\n> **Mini-Experiment:** Leg einen Tennisball genau oben auf einen Basketball und lass beide zusammen aus Hüfthöhe fallen. Wie hoch springt der Tennisball? (Gesicht weg, er wird schnell!) Woher hat er den Schwung?"
+    "text": "**Bodycheck beim Eishockey: Wer trifft härter, der schwere oder der schnelle Spieler?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-bodycheck]]\n\n| | Spieler A | Spieler B |\n| Masse m | [[+]] 100 kg | [[+]] 70 kg |\n| v in km/h | [[+]] 18 km/h | [[+]] 36 km/h |\n| v in m/s | [[+]] 5 m/s | [[+]] 10 m/s |\n\n[[Klick]]\n\n**Beides zählt. Wir multiplizieren Masse und Geschwindigkeit:**\n\n~ A: 100 · 5 = 500 kg·m/s\n~ B: 70 · 10 = 700 kg·m/s\n\nDer leichtere, schnellere Spieler trifft härter.\n\n[[Klick]]\n\n> **Impuls = Masse mal Geschwindigkeit:**\n> ~ p = m · v\n> | Zeichen | Bedeutung | Einheit |\n> | p | Impuls | kg·m/s |\n> | m | Masse | kg |\n> | v | Geschwin­digkeit | m/s |\n> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus."
    },
    {
     "typ": "text",
-    "titel": "Messstation: Stöße auf der Luftkissenbahn",
-    "text": "**Zwei Wagen auf einer reibungsfreien Bahn. Was passiert, wenn der eine den anderen trifft?**\n\n[[Animation stoss]]\n\n**So gehst du vor:** Stell unelastisch ein (die Wagen bleiben aneinander kleben), Wagen 1 mit 2 kg und 3 m/s, Wagen 2 mit 1 kg in Ruhe. Lies die gemeinsame Geschwindigkeit nach dem Stoß ab. Vergleiche den Gesamtimpuls vorher und nachher in der Tabelle. Dann elastisch, gleiche Massen.\n\n[[Klick]]\n\nVorher: 2 · 3 + 1 · 0 = 6 kg·m/s. Nachher: 3 kg · 2 m/s = 6 kg·m/s. Der **Gesamtimpuls bleibt gleich**, egal wie der Stoß abläuft.\n\n> **Impulserhaltungssatz:** In einem abgeschlossenen System (keine Kraft von außen) bleibt der Gesamtimpuls erhalten:\n> ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′\n> Das folgt aus dem Wechselwirkungsgesetz: Beim Stoß wirken auf beide gleich große Kräfte gleich lang, also ändern sich ihre Impulse um gleich viel in Gegenrichtung.\n\n**Rückstoß** ist Impulserhaltung aus der Ruhe: Vorher Gesamtimpuls null, nachher auch. **Mia am Skateboard** (zusammen 60 kg) wirft einen Medizinball (3 kg) mit 4 m/s nach vorne. Der Ball bekommt 3 · 4 = 12 kg·m/s, also muss Mia gleich viel Impuls nach hinten bekommen: 60 · v = 12, v = **0,2 m/s**. Genauso: Rakete und Gas, Gartenschlauch und Wasser, Boot und Person, die nach vorne geht."
+    "titel": "Im Autodrom",
+    "text": "**Tom (mit Wagen 200 kg) fährt mit 3 m/s auf Mias stehenden Wagen (100 kg) auf. Die Wagen verhaken sich. Wie schnell sind beide danach?** Was glaubst du?\n\n[[Animation autodrom]]\n\n[[Klick]]\n\n**Impuls von Tom plus Impuls von Mia:**\n\n~ vorher: 200 · 3 + 100 · 0 = 600\n~ verhakt: 200 · 2 + 100 · 2 = 600\n~ abgeprallt: 200 · 1 + 100 · 4 = 600\n\nDer Impuls wandert von Tom zu Mia. Die **Summe** bleibt gleich.\n\n[[Klick]]\n\n> **Impulserhaltungssatz:** Wirkt keine Kraft von außen, dann bleibt der Gesamtimpuls gleich:\n> ~ vorher = nachher\n> ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′\n> Der Strich ′ bedeutet „nach dem Stoß“.\n\n[[Klick]]\n\n**Warum ist das so?** Beide Wagen spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Tom an Impuls verliert, bekommt Mia dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Rückstoß",
+    "text": "**Mia steht auf dem Skateboard und wirft einen Medizinball nach vorne. Wie schnell rollt sie zurück?**\n\n[[Bild ph-skate]]\n\n| | Medizinball | Mia mit Board |\n| Masse | [[+]] 3 kg | [[+]] 60 kg |\n| v | [[+]] 4 m/s | [[+]] v = ? |\n\n[[Klick]]\n\nVorher steht alles still, der Gesamtimpuls ist **null**. Er muss auch nachher null sein: Mia bekommt gleich viel Impuls nach hinten wie der Ball nach vorne.\n\n~ 60 · v = 3 · 4\n~ 60 · v = 12 | : 60\n~ v = 0,2 m/s\n\n[[Klick]]\n\n**Genauso funktioniert:**\n\n| Was wird weggestoßen? | Was bewegt sich in die Gegen­richtung? |\n| heißes Gas | [[+]] die Rakete |\n| Wasser aus dem Schlauch | [[+]] der Gartenschlauch |\n| eine Person springt vom Boot ans Ufer | [[+]] das Boot |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Impuls und Erhaltung",
+    "titel": "Übung 1: Impuls und Rückstoß",
     "aufgaben": [
      "ph1-im-bodycheck-mc",
-     "ph1-im-astro",
      "ph1-im-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Elastisch oder unelastisch?",
-    "text": "Bei **jedem** Stoß bleiben Impuls und Gesamtenergie erhalten. Der Unterschied liegt in der Bewegungsenergie:\n\n| | elastisch | unelastisch |\n| E_kin | bleibt erhalten | teils Wärme, Verformung |\n| Beispiele | Billard, Curling | Knete, Fangen, Ankuppeln |\n| gleiche Massen, einer ruht | Stoßender bleibt stehen | beide halb so schnell |\n| kleben zusammen | | v′ = m₁v₁ / (m₁ + m₂) |\n\n**Golf und Tennisball:** Trifft ein schwerer Körper elastisch auf einen viel leichteren, wird der leichte schneller, als der schwere war (fast doppelt so schnell), und der schwere läuft kaum gebremst weiter: Golfschläger und Ball. Beim Mini-Experiment ist der Basketball der „Schläger“, darum schießt der Tennisball so hoch.\n\n**Am Verschubbahnhof:** Ein beladener Güterwagen (30 t) rollt mit 2 m/s auf einen leeren stehenden Wagen (10 t). Die Kupplung rastet ein, beide rollen gemeinsam weiter (völlig unelastisch).\n\n~ v′ = 30 · 2 / (30 + 10) = 60 / 40 = 1,5 m/s\n\nDer schwere Wagen wird nur um 0,5 m/s langsamer, der leichte ändert seine Geschwindigkeit um 1,5 m/s, also **dreimal so stark**. Stünde im leeren Wagen jemand, würde es ihn ordentlich hinhauen. Immer trifft es den Leichteren stärker.\n\n> **Kraftstoß:** Die Impulsänderung ist Kraft mal Zeit:\n> ~ F · Δt = Δp\n> Dieselbe Impulsänderung mit längerer Zeit heißt kleinere Kraft: Airbag, Knautschzone, Fangen mit nachgebenden Händen, Knie beugen beim Landen.\n\n**Stellung nehmen:** „In einem großen, schweren Auto bin ich sicherer.“ Stimmt das für dich, für die anderen, für beide? Argumentiere mit der Impulserhaltung und dem Kraftstoß."
+    "text": "**Zurück ins Autodrom: Der Impuls war immer 600. Bleibt auch die Bewegungsenergie gleich?**\n\nBewegungsenergie (mehr dazu im Lernpfad über die Energie):\n\n~ E_kin = [[m · v² | 2]]\n\n[[Klick]]\n\n| | Tom | Mia | Summe |\n| vorher | [[+]] [[200 · 3² | 2]] = 900 J | [[+]] 0 J | [[+]] **900 J** |\n| prallen ab | [[+]] [[200 · 1² | 2]] = 100 J | [[+]] [[100 · 4² | 2]] = 800 J | [[+]] **900 J** |\n| verhaken sich | [[+]] [[200 · 2² | 2]] = 400 J | [[+]] [[100 · 2² | 2]] = 200 J | [[+]] **600 J** |\n\nBeim Verhaken fehlen 300 J. Sie sind **Wärme** geworden und haben die Stoßstangen verformt.\n\n[[Klick]]\n\n> | | elastischer Stoß | unelastischer Stoß |\n> | Impuls | bleibt gleich | bleibt gleich |\n> | Bewegungs­energie | bleibt gleich | wird kleiner |\n> | Beispiele | Billardkugeln, Curlingsteine | Knete, Fangen, Ankuppeln |\n\n[[Klick]]\n\n**Elastische Stöße gegen einen ruhenden Körper:**\n\n| Wer stößt? | Was passiert? |\n| beide gleich schwer | [[+]] Der Stoßende bleibt stehen, der andere fährt mit seinem Tempo weiter. |\n| schwer gegen leicht (Golfschläger gegen Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |\n| leicht gegen schwer (Tennisball gegen Wand) | [[+]] Der Leichte prallt zurück. |\n\n[[Klick]]\n\n**Mini-Experiment:** Leg einen Tennisball genau oben auf einen Basketball und lass beide aus Hüfthöhe fallen. Wie hoch springt der Tennisball? (Gesicht weg!) Wer ist hier der „Golfschläger“?"
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: am Verschubbahnhof",
+    "text": "**Ein beladener Güterwagen rollt auf einen leeren, die Kupplung rastet ein. Wie schnell rollen beide weiter?**\n\n[[Bild ph-gueter]]\n\n| Gegeben | Wert |\n| beladener Wagen | [[+]] m₁ = 30 t |\n| seine Geschwin­digkeit | [[+]] v₁ = 2 m/s |\n| leerer Wagen | [[+]] m₂ = 10 t, steht |\n\n[[Klick]]\n\n~ vorher = nachher\n~ 30 · 2 + 10 · 0 = (30 + 10) · v′\n~ 60 = 40 · v′ | : 40\n~ v′ = 1,5 m/s\n\nWeil auf beiden Seiten Tonnen stehen, muss man nicht umrechnen.\n\n[[Klick]]\n\n**Um wie viel ändert sich die Geschwindigkeit?**\n\n| | vorher | nachher | Änderung |\n| schwerer Wagen | 2 m/s | 1,5 m/s | [[+]] 0,5 m/s |\n| leichter Wagen | 0 m/s | 1,5 m/s | [[+]] 1,5 m/s |\n\nDer leichte Wagen ist dreimal so leicht, seine Geschwindigkeit ändert sich **dreimal so stark**. Beim Zusammenstoß trifft es immer den Leichteren stärker."
+   },
+   {
+    "typ": "text",
+    "titel": "Airbag und Knautschzone",
+    "text": "**Beim Unfall muss dein Kopf in jedem Fall von 10 m/s auf 0 abgebremst werden. Was bringt dann ein Airbag?**\n\n[[Bild ph-kraftstoss]]\n\n| Kopf mit 5 kg | ohne Airbag | mit Airbag |\n| Impulsänderung | [[+]] 5 · 10 = 50 kg·m/s | [[+]] 50 kg·m/s |\n| Bremszeit | [[+]] 0,01 s | [[+]] 0,1 s |\n| Kraft | [[+]] [[50 | 0,01]] = 5000 N | [[+]] [[50 | 0,1]] = 500 N |\n\n[[Klick]]\n\nZehnmal so viel Zeit, nur ein Zehntel der Kraft.\n\n[[Klick]]\n\n> **Kraftstoß = Impulsänderung:**\n> ~ F · Δt = Δp\n> Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.\n\n[[Klick]]\n\n**Wo nützt man das noch?** Knautschzone, Helm, dicke Matte beim Hochsprung, Knie beugen beim Landen, Hände mitnehmen beim Ballfangen."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Stöße",
+    "titel": "Übung 2: Stöße im Diagramm",
     "aufgaben": [
-     "ph1-im-autodrom-tab",
-     "ph1-im-curling-mc",
-     "ph1-im-airbag"
+     "ph1-im-vt-tab",
+     "ph1-im-curling-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Impuls | p = m · v, Vektor, kg·m/s |\n> | Impuls­erhaltung | Gesamt­impuls vorher = nachher (abgeschlossenes System) |\n> | Rückstoß | aus der Ruhe: gleich große Impulse in Gegen­richtung (Rakete, Wurf vom Skateboard) |\n> | elastisch | Bewegungs­energie bleibt; gleiche Massen tauschen die Geschwin­digkeit |\n> | unelastisch | Teil der Bewegungs­energie wird Wärme; zusammen: v′ = m₁v₁ / (m₁ + m₂) |\n> | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautsch­zone) |\n\n**Rückblick:** Bodycheck: Hättest du am Anfang auf den schweren Spieler getippt? Erkläre in einem Satz, warum beim Stoß der Impuls zählt und nicht die Masse allein.\n\n**Weiter:** Was ist der Impuls einer Drehung? [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Impuls | p = m · v, Vektor, Einheit kg·m/s |\n> | Impuls­erhaltung | Gesamt­impuls vorher = nachher (ohne Kraft von außen) |\n> | Rückstoß | aus der Ruhe: gleich große Impulse in Gegen­richtung |\n> | elastischer Stoß | Bewegungs­energie bleibt gleich; gleich schwere Körper tauschen die Geschwin­digkeit |\n> | unelastischer Stoß | ein Teil der Bewegungs­energie wird Wärme; bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |\n> | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautsch­zone) |\n\n**Rückblick:** Auf wen hast du beim Bodycheck getippt? Erkläre in einem Satz, warum die Masse allein nicht reicht.\n\n**Stellung nehmen:** „In einem großen, schweren Auto bin ich sicherer.“ Stimmt das für dich? Für die anderen? Für alle zusammen?\n\n**Weiter:** Gibt es auch einen Impuls beim Drehen? [[Lernpfad: Kreisbewegung und Drehimpuls]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-im-st-tormann",
+     "ph1-im-ft-tab",
      "ph1-im-st-stoss-mc",
      "ph1-im-st-stellung-mc"
     ]
@@ -2048,52 +2061,70 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kreisbewegung und Drehimpuls",
-  "beschr": "Kettenkarussell: Umlaufdauer, Frequenz, Winkel- und Bahngeschwindigkeit, Zentripetalkraft; Drehsessel, Breakdance und Pulsar mit Trägheitsmoment und Drehimpuls. Etwa 35 Minuten.",
+  "beschr": "Karussell: Umlaufdauer, Winkel- und Bahngeschwindigkeit, Zentripetalkraft; Drehsessel, Headspin und Pulsar: Trägheitsmoment und Drehimpuls. Etwa 50 Minuten.",
   "thema": "Impuls und Drehbewegungen",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Im Kettenkarussell",
-    "text": "**Du sitzt im Kettenkarussell und die Kette reißt.** Wohin fliegst du: gerade nach außen oder geradeaus weiter in Fahrtrichtung? Was glaubst du?\n\n[[Klick]]\n\nGeradeaus **tangential** weiter (1. Newtonsches Gesetz): Ohne Kraft bewegt sich ein Körper geradlinig. Die Kette hat dich die ganze Zeit zur Mitte hin gezogen und so auf der Kreisbahn gehalten. Eine Kreisbewegung ist eine **beschleunigte** Bewegung, obwohl das Tempo gleich bleibt: Die Richtung ändert sich dauernd.\n\n> **Grundgrößen der Kreisbewegung:**\n> | Größe | Formel |\n> | Umlaufdauer T (s) | Zeit für eine Runde |\n> | Frequenz f (Hz) | f = 1 / T, Runden je Sekunde |\n> | Winkel­geschwin­digkeit ω (rad/s) | ω = 2π / T = 2π · f |\n> | Bahn­geschwin­digkeit v (m/s) | v = 2πr / T = r · ω, tangential |\n\n**Bogenmaß:** Der Winkel wird als Bogenlänge am Einheitskreis gemessen, eine volle Runde sind 2π ≈ 6,28 rad (= 360°).\n\n**Beispiel:** Du fliegst auf einem Kreis mit r = 10 m und brauchst T = 6,28 s für eine Runde. Dann ist ω = 6,28 : 6,28 = 1 rad/s und v = 10 · 1 = **10 m/s** (36 km/h). Wer innen bei r = 3 m sitzt, hat dasselbe ω, aber nur v = 3 m/s: **Alle haben dieselbe Winkelgeschwindigkeit, außen ist man schneller.**"
+    "titel": "Außen oder innen?",
+    "text": "**Tom sitzt im Karussell außen, Mia innen. Wer ist schneller, oder sind beide gleich schnell?** Was glaubst du?\n\n[[Animation kreisen]]\n\n[[Klick]]\n\n**Für eine Runde brauchen beide gleich lang, aber der Weg ist verschieden:**\n\n| | Tom | Mia |\n| Radius r | [[+]] 10 m | [[+]] 5 m |\n| Weg 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |\n| Zeit T | [[+]] 6,28 s | [[+]] 6,28 s |\n\n[[Klick]]\n\n~ v (Tom) = [[62,8 | 6,28]] = 10 m/s\n~ v (Mia) = [[31,4 | 6,28]] = 5 m/s\n\nDoppelter Radius, doppelte Geschwindigkeit.\n\n[[Klick]]\n\n> **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.\n> ~ v = [[2 · r · π | T]]\n> | Zeichen | Bedeutung | Einheit |\n> | r | Radius | m |\n> | T | Umlaufdauer: Zeit für eine Runde | s |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Karussell von oben",
-    "text": "**Miss Umlaufdauer und Bahngeschwindigkeit.**\n\n[[Animation karussell]]\n\n**So gehst du vor:** Stopp mit der Stoppuhr die Zeit für eine Runde (oder für fünf Runden, das ist genauer, dann durch 5). Rechne f, ω und v = r · ω aus. Verschieb dann den Sitz nach innen: Was ändert sich, was bleibt? Blende die Pfeile ein und lass die Kette reißen.\n\n[[Klick]]\n\nDer **Geschwindigkeitspfeil** zeigt tangential, der **Kraftpfeil** immer zur Mitte. Reißt die Kette, fliegt der Sitz geradlinig in Pfeilrichtung weiter, nicht radial nach außen.\n\n> **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zum Mittelpunkt:\n> ~ F_Z = m · v² / r = m · r · ω²\n> Doppeltes Tempo, vierfache Kraft. Halber Radius (engere Kurve), doppelte Kraft.\n\nWer liefert die Zentripetalkraft? Die Kette am Karussell, die **Haftreibung** der Reifen beim Auto in der Kurve, die **Gravitation** beim Mond, die elektrische Kraft beim Elektron. Reicht die Haftreibung nicht (Eis, zu schnell), fährt das Auto geradeaus aus der Kurve.\n\n**Zentrifugalkraft:** Im Karussell spürst du, wie es dich nach außen drückt. Das ist deine **Trägheit**: Du willst geradeaus, der Sitz zwingt dich auf die Kreisbahn. Für einen Beobachter, der mitfährt, sieht das wie eine Kraft nach außen aus (**Scheinkraft**). Von außen gesehen gibt es nur die Zentripetalkraft nach innen.\n\n**Hammerwerferin:** 4 kg, r = 1,8 m, v = 27 m/s. F_Z = 4 · 27² : 1,8 = **1620 N**, so viel wie 162 kg tragen."
+    "titel": "Wie schnell dreht es sich?",
+    "text": "**Beide sitzen auf demselben Karussell. Was ist bei Tom und Mia gleich?**\n\n[[Klick]]\n\nBeide überstreichen in derselben Zeit denselben **Winkel**. Für eine volle Runde schreibt man statt 360° oft 2π ≈ 6,28 (Bogenmaß, Einheit Radiant, kurz rad).\n\n~ ω = [[Winkel | Zeit]]\n~ ω = [[2π | T]] [[+]] = [[6,28 | 6,28]] [[+]] = 1 rad/s\n\n[[Klick]]\n\n**Und jetzt mal Radius:**\n\n| | Tom | Mia |\n| r · ω | [[+]] 10 · 1 = 10 | [[+]] 5 · 1 = 5 |\n\nDas ist genau die Geschwindigkeit von vorhin.\n\n[[Klick]]\n\n> | Größe | Bedeutung | Formel |\n> | Frequenz f | Runden pro Sekunde, Einheit Hertz (Hz) | [[1 | T]] |\n> | Winkel­geschwin­digkeit ω | Winkel pro Sekunde, Einheit rad/s | [[2π | T]] = 2π · f |\n> | Bahn­geschwin­digkeit v | Weg pro Sekunde, Einheit m/s | r · ω |\n> **Winkelgeschwindigkeit:** überall gleich. **Bahngeschwindigkeit:** außen größer."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kette reißt",
+    "text": "**Du sitzt im Kettenkarussell und die Kette reißt. Fliegst du gerade nach außen oder geradeaus weiter?** Was glaubst du?\n\n[[Animation kettereisst]]\n\n[[Klick]]\n\nGeradeaus, in der Richtung, in die du gerade unterwegs warst (**tangential**). Ohne Kraft bewegt sich ein Körper geradlinig weiter: 1. Newtonsches Gesetz.\n\n[[Klick]]\n\nVorher hat dich die Kette ständig zur Mitte gezogen. Das Tempo bleibt gleich, aber die **Richtung** ändert sich dauernd. Auch das ist eine Beschleunigung.\n\n[[Klick]]\n\n> **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zur Mitte.\n> ~ F_Z = [[m · v² | r]] = m · r · ω²\n> [[Skizze ph-mb-kreis]]\n\n[[Klick]]\n\n| Kreis­bewegung | Wer zieht zur Mitte? |\n| Kettenkarussell | [[+]] die Kette |\n| Auto in der Kurve | [[+]] die Haftreibung der Reifen |\n| Mond um die Erde | [[+]] die Gravitation |\n\nReicht die Haftreibung nicht (Eis, zu schnell), dann rutscht das Auto geradeaus aus der Kurve."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: Auto in der Kurve",
+    "text": "**Ein Auto (1000 kg) fährt mit 36 km/h durch eine Kurve mit 50 m Radius. Wie viel Reibung braucht es? Und bei doppeltem Tempo?**\n\n| | 36 km/h | 72 km/h |\n| v in m/s | [[+]] 10 m/s | [[+]] 20 m/s |\n| v² | [[+]] 100 | [[+]] 400 |\n| F_Z | [[+]] [[1000 · 100 | 50]] = 2000 N | [[+]] [[1000 · 400 | 50]] = 8000 N |\n\n[[Klick]]\n\nDoppeltes Tempo, **vierfache** Kraft. Halber Radius (engere Kurve), doppelte Kraft.\n\n[[Klick]]\n\n**Und die Fliehkraft?** Im Karussell spürst du, wie es dich nach außen drückt.\n\n| Wer schaut zu? | Was sieht man? |\n| Mia fährt mit | [[+]] Eine Kraft drückt mich nach außen (**Zentrifugalkraft**). |\n| Tom steht daneben | [[+]] Mia will geradeaus weiter. Der Sitz zwingt sie auf die Kreisbahn. |\n\nDie Zentrifugalkraft gibt es nur für den, der sich mitdreht. Man nennt sie **Scheinkraft**. Dahinter steckt die Trägheit."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Kreisbewegung",
     "aufgaben": [
-     "d-frequenz",
-     "ph1-ro-karussell-tab",
+     "ph1-ro-vr-tab",
      "ph1-ro-kurve-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Am Drehsessel: der Drehimpuls",
-    "text": "**Mia sitzt auf einem Drehsessel, in jeder Hand eine Hantel, die Arme weit ausgestreckt. Tom schubst sie an. Dann zieht sie die Arme an.** Was passiert mit ihrer Drehung?\n\n[[Animation drehsessel]]\n\n[[Klick]]\n\nSie dreht sich **schneller**, ohne dass jemand sie anschiebt. Bei Drehungen ist nicht nur die Masse wichtig, sondern auch, **wie weit sie von der Achse entfernt** ist.\n\n> **Trägheitsmoment:**\n> ~ J = m₁ · r₁² + m₂ · r₂² + …\n> Einheit kg·m². Je weiter die Masse von der Drehachse weg ist, desto schwerer lässt sich der Körper in Drehung versetzen oder abbremsen.\n> **Rotationsenergie:**\n> ~ E_rot = J · ω² / 2\n> Wie E_kin = m · v² / 2, nur mit J statt m und ω statt v.\n\n> **Drehimpuls und Drehimpulserhaltung:**\n> ~ L = J · ω\n> Solange von außen kein Drehmoment wirkt, bleibt L erhalten: J · ω = J′ · ω′. **Kleineres Trägheitsmoment, schnellere Drehung.**\n\n> **Mini-Experiment:** Das geht mit jedem Bürosessel und zwei vollen Wasserflaschen. Füße hoch, anschubsen lassen, Arme anziehen, wieder ausstrecken. (Danach kurz sitzen bleiben.)\n\nMia mit ausgestreckten Armen: J = 3 kg·m², ω = 2 rad/s, also L = 6 kg·m²/s. Arme angezogen: J = 1 kg·m², daher ω′ = 6 : 1 = **6 rad/s**, dreimal so schnell. (Ihre Rotationsenergie steigt dabei von 6 J auf 18 J. Die Arbeit dafür leisten ihre Muskeln beim Anziehen der Arme gegen die „Fliehkraft“.)\n\n**Breakdance:** Beim Headspin holt die Tänzerin mit weit gegrätschten Beinen Schwung und zieht sie dann zusammen. J wird kleiner, sie wirbelt los. Zum Bremsen macht sie die Beine wieder breit. Überlege selbst: In welchen Sportarten nützt man das noch?\n\n**Vom Stern zum Pulsar:** Am Ende seines Lebens stürzt der Kern eines großen Sterns in sich zusammen, von einigen Tausend Kilometern Radius auf rund 10 km. J schrumpft gewaltig, und weil L erhalten bleibt, rast der Rest danach los: Der Pulsar im Krebsnebel dreht sich **30-mal pro Sekunde**.\n\n**Zylinderrennen:** Ein Vollzylinder und ein Hohlzylinder rollen eine Rampe hinunter. Der **Vollzylinder gewinnt**, auch wenn er schwerer ist: Seine Masse sitzt näher an der Achse, das Trägheitsmoment ist kleiner, weniger Energie steckt in der Drehung und mehr in der Fahrt."
+    "titel": "Am Drehsessel",
+    "text": "**Mia sitzt am Drehsessel, in jeder Hand eine Hantel, die Arme weit ausgestreckt. Tom schubst sie an. Dann zieht sie die Arme an. Was passiert?**\n\n[[Animation sesseldreh]]\n\n[[Klick]]\n\nSie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zählt nicht nur die Masse, sondern auch, wie weit sie von der Achse weg ist.\n\n[[Klick]]\n\n> **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.\n> ~ J = m₁ · r₁² + m₂ · r₂² + …\n> Einheit kg·m². Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.\n\n[[Klick]]\n\n| | Arme ausgestreckt | Arme angezogen |\n| J | [[+]] 3 kg·m² | [[+]] 1 kg·m² |\n| ω | [[+]] 2 rad/s | [[+]] 6 rad/s |\n| J · ω | [[+]] 3 · 2 = **6** | [[+]] 1 · 6 = **6** |\n\n[[Klick]]\n\n> **Drehimpuls:**\n> ~ L = J · ω\n> **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:\n> ~ J · ω = J′ · ω′\n> Kleineres Trägheitsmoment, schnellere Drehung.\n\n[[Klick]]\n\n**Mini-Experiment:** Bürosessel, zwei volle Wasserflaschen, Füße hoch, anschubsen lassen, Arme anziehen, wieder ausstrecken. Danach kurz sitzen bleiben!"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Headspin zum Pulsar",
+    "text": "**Die Breakdancerin holt mit weit gegrätschten Beinen Schwung. Was macht sie, damit sie richtig loswirbelt? Und wie bremst sie?**\n\n[[Bild ph-headspin]]\n\n| Beine | J | ω |\n| gegrätscht | [[+]] groß | [[+]] klein |\n| zusammen | [[+]] klein | [[+]] groß |\n\nZum Bremsen macht sie die Beine wieder breit. In welchen Sportarten nützt man das noch?\n\n[[Klick]]\n\n**Dasselbe macht ein Stern am Ende seines Lebens:**\n\n| | Radius | eine Drehung |\n| Kern des Sterns | [[+]] einige Tausend km | [[+]] viele Minuten |\n| Pulsar im Krebsnebel | [[+]] rund 10 km | [[+]] 0,03 s (30-mal pro Sekunde) |\n\nDer Kern stürzt in sich zusammen, J wird winzig, ω riesig."
+   },
+   {
+    "typ": "text",
+    "titel": "Zylinderrennen",
+    "text": "**Zwei gleich schwere, gleich große Zylinder rollen eine Rampe hinunter. Einer ist voll, einer hohl. Welcher ist zuerst unten?** Was glaubst du?\n\n[[Animation zylinderrennen]]\n\n[[Klick]]\n\nDer **Vollzylinder** gewinnt.\n\n| | Vollzylinder | Hohlzylinder |\n| Masse sitzt | [[+]] auch nahe der Achse | [[+]] ganz außen |\n| Trägheits­moment | [[+]] kleiner | [[+]] größer |\n| Energie in der Drehung | [[+]] ein Drittel | [[+]] die Hälfte |\n| Energie für die Fahrt | [[+]] zwei Drittel | [[+]] die Hälfte |\n\n[[Klick]]\n\n> **Rotationsenergie:**\n> ~ E_rot = [[J · ω² | 2]]\n> Wie E_kin = [[m · v² | 2]], nur mit J statt m und ω statt v."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Drehimpuls",
     "aufgaben": [
      "ph1-ro-hantel-mc",
-     "ph1-ro-sessel-tab",
-     "ph1-ro-pulsar-mc"
+     "ph1-ro-sessel-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "Translation und Rotation gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (rad) |\n> | Geschwin­digkeit v | ω = 2π/T, v = r · ω |\n> | Masse m | Trägheits­moment J = Σ m · r² |\n> | Kraft F | Drehmoment M = F · r |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = m · v²/2 | E_rot = J · ω²/2 |\n> | Impuls­erhaltung | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft** F_Z = m · v²/r zum Mittelpunkt, geliefert von Kette, Reibung oder Gravitation. Zentrifugalkraft ist eine Scheinkraft im mitdrehenden System.\n\n**Rückblick:** Kette reißt: Was hättest du am Anfang gesagt? Welche Alltagsbeobachtung hat dich zu „nach außen“ verleitet, und wie erklärst du sie jetzt?"
+    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Kraft F | Drehmoment M = F · r |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-ro-st-hammer",
+     "ph1-ro-pulsar-mc",
      "ph1-ro-st-galaxie-mc",
      "ph1-ro-st-stellung-mc"
     ]
