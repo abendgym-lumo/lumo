@@ -415,3 +415,67 @@
    s+=svgL(470,200,416,76,'#999',1,'4 3')+svgT(410,70,'★ scheinbar',{s:9.5,a:'end',c:'#999'});
    s+='<circle cx="470" cy="200" r="6" fill="#64b5f6"/>'+svgT(482,204,'Erde',{s:9.5,c:'#1f4e9e'});
    return s}},
+ 'ph-hrd':{alt:'Hertzsprung-Russell-Diagramm: Leuchtkraft in Vielfachen der Sonne nach oben (logarithmisch von einem Zehntausendstel bis eine Million), Oberflächentemperatur nach rechts abnehmend von 40 000 bis 2500 Kelvin. Die Hauptreihe läuft diagonal von links oben nach rechts unten, rechts oben Rote Riesen und Überriesen, links unten Weiße Zwerge. Eingetragen sind Sonne, Sirius A und B, Rigel, Beteigeuze, Proxima Centauri.',w:560,h:330,mw:560,
+  unter:'Hertzsprung-Russell-Diagramm: nach oben Leuchtkraft, nach rechts Temperatur (kühler). Hauptreihe diagonal, Riesen rechts oben, Weiße Zwerge links unten.',
+  svg(){let s='';const gx=70,gy=20,gw=380,gh=260;const X=T=>gx+(4.6-Math.log10(T))/1.2*gw,Y=L=>gy+(6-Math.log10(L))/10*gh;
+   const col=T=>T>20000?'#7d9bff':T>10000?'#a9bcff':T>7500?'#dfe6ff':T>6000?'#fff3cf':T>5000?'#ffd447':T>3800?'#ff9b38':'#e5512d';
+   for(const t of [40000,20000,10000,5000,2500]){s+=svgL(X(t),gy,X(t),gy+gh,'#eee',1)+svgT(X(t),gy+gh+14,t>=10000?(t/1000)+' 000':t+'',{s:9,a:'middle',c:'#777'})}
+   for(let e=-4;e<=6;e+=2){s+=svgL(gx,Y(Math.pow(10,e)),gx+gw,Y(Math.pow(10,e)),'#eee',1)+svgT(gx-5,Y(Math.pow(10,e))+3,e===0?'1':'10'+String(e).replace('-','⁻').replace(/\d/g,m=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[m]),{s:9,a:'end',c:'#777'})}
+   s+='<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" fill="none" stroke="#333" stroke-width="1.5"/>';
+   s+=svgT(gx+gw/2,gy+gh+30,'Oberflächentemperatur T in K (nach rechts kühler)',{s:10,a:'middle',c:'#555'})+svgT(gx-6,gy-6,'L / L☉',{s:10,a:'end',c:'#555'});
+   let z=11;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;const st=[];
+   for(let i=0;i<60;i++){const a=3.48+rnd()*1.07;st.push([a,7*(a-3.76)+(rnd()-0.5)*0.7,1.8])}
+   for(let i=0;i<14;i++)st.push([3.52+rnd()*0.2,1.5+rnd()*2,2.6]);for(let i=0;i<8;i++)st.push([3.5+rnd()*1,4.5+rnd()*1.1,3.2]);for(let i=0;i<10;i++)st.push([3.9+rnd()*0.6,-4+rnd()*2.2,1.5]);
+   for(const q of st){s+='<circle cx="'+f1(gx+(4.6-q[0])/1.2*gw)+'" cy="'+f1(gy+(6-q[1])/10*gh)+'" r="'+q[2]+'" fill="'+col(Math.pow(10,q[0]))+'" stroke="#999" stroke-width="0.3"/>'}
+   s+=svgT(X(15000)+10,Y(2000)-4,'Hauptreihe',{s:10,b:1,c:'#555'})+svgT(X(4200),Y(1500)-18,'Rote Riesen',{s:10,b:1,a:'middle',c:'#c0392b'})+svgT(X(8000),Y(1e5)-12,'Überriesen',{s:10,b:1,a:'middle',c:'#555'})+svgT(X(20000)-4,Y(1e-3)+24,'Weiße Zwerge',{s:10,b:1,c:'#555'});
+   const mark=(T,L,n,dx,dy,a)=>'<circle cx="'+f1(X(T))+'" cy="'+f1(Y(L))+'" r="4.5" fill="'+col(T)+'" stroke="#c0392b" stroke-width="1.5"/>'+svgT(X(T)+dx,Y(L)+dy,n,{s:9.5,b:1,c:'#1f4e9e',a:a||'start',bg:'#fff'});
+   s+=mark(5800,1,'Sonne',8,12)+mark(9900,25,'Sirius A',8,-6)+mark(25000,0.03,'Sirius B',8,4)+mark(12100,120000,'Rigel',8,12)+mark(3600,100000,'Beteigeuze',-8,-8,'end')+mark(3000,0.0017,'Proxima Centauri',-8,4,'end');
+   s+=svgT(gx+gw+8,Y(1e5),'groß',{s:9,c:'#999'})+svgT(gx+gw+8,Y(1e-3),'klein',{s:9,c:'#999'});
+   return s}},
+ 'ph-leuchtkraft':{alt:'Ein Stern links, davon gehen Strahlen nach rechts. In der Entfernung R liegt eine Kachel von einem Quadratmeter, in der Entfernung 2R vier solche Kacheln: Dieselbe Strahlung verteilt sich auf die vierfache Fläche, die Beleuchtungsstärke ist ein Viertel.',w:560,h:220,mw:520,
+  unter:'Die Leuchtkraft L verteilt sich auf die Kugelfläche 4·R²·π. Im doppelten Abstand trifft dieselbe Strahlung die vierfache Fläche: Beleuchtungsstärke E = L / (4·R²·π).',
+  svg(){let s='';const cx=60,cy=110;
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="22" fill="#fdd835" stroke="#f9a825" stroke-width="2"/>'+svgT(cx,cy+40,'Stern, Leuchtkraft L',{s:10,b:1,a:'middle',c:'#555'});
+   const R1=170,R2=340;for(const [R,a0,a1] of [[R1,-0.32,0.1],[R2,-0.19,0.08]]){s+='<path d="M '+f1(cx+R*Math.cos(a0))+' '+f1(cy+R*Math.sin(a0))+' A '+R+' '+R+' 0 0 1 '+f1(cx+R*Math.cos(a1))+' '+f1(cy+R*Math.sin(a1))+'" fill="none" stroke="#90a4ae" stroke-width="1.2" stroke-dasharray="4 3"/>'}
+   const K=18;s+='<rect x="'+(cx+R1-K/2)+'" y="'+(cy-K/2)+'" width="'+K+'" height="'+K+'" fill="#ffcc80" stroke="#e65100" stroke-width="1.5"/>';
+   for(const dx of [-K,0])for(const dy of [-K,0])s+='<rect x="'+(cx+R2-K/2+dx+K/2)+'" y="'+(cy-K/2+dy+K/2)+'" width="'+K+'" height="'+K+'" fill="#ffe0b2" stroke="#e65100" stroke-width="1.2"/>';
+   const edge=(ex,ey)=>svgL(cx+16,cy,ex,ey,'#f9a825',1.2,'2 3');s+=edge(cx+R2-K,cy-K)+edge(cx+R2-K,cy+K)+edge(cx+R2+K,cy-K)+edge(cx+R2+K,cy+K);
+   s+=svgL(cx+R1,cy-K/2-4,cx+R1,cy-K/2-4,'#e65100',1)+svgT(cx+R1,cy-K/2-10,'1 m²',{s:9.5,b:1,a:'middle',c:'#e65100'})+svgT(cx+R1,cy+K/2+16,'Abstand R',{s:9.5,a:'middle',c:'#555'})+svgT(cx+R1,cy+K/2+30,'E = L / (4·R²·π)',{s:9.5,a:'middle',c:'#333'});
+   s+=svgT(cx+R2,cy-K-10,'4 m², dieselbe Strahlung',{s:9.5,b:1,a:'middle',c:'#e65100'})+svgT(cx+R2,cy+K+16,'Abstand 2R',{s:9.5,a:'middle',c:'#555'})+svgT(cx+R2,cy+K+30,'E ist ein Viertel',{s:9.5,a:'middle',c:'#333'});
+   s+=svgT(cx+R1+70,30,'Kugelfläche 4·R²·π: doppelter Abstand, vierfache Fläche',{s:10,a:'middle',c:'#555'});
+   return s}},
+ 'ph-roter-riese':{alt:'Links die Sonne als kleiner gelber Punkt mit den gestrichelten Bahnen von Merkur, Venus, Erde und Mars, darüber halbdurchsichtig rot die Sonne als Roter Riese, die bis zur Erdbahn reicht. Rechts der Größenvergleich: Die Erde und ein Weißer Zwerg sind etwa gleich groß.',w:560,h:240,mw:520,
+  unter:'Links: In rund 5 Milliarden Jahren bläht sich die Sonne zum Roten Riesen bis etwa zur Erdbahn auf. Rechts: Was übrig bleibt, der Weiße Zwerg, ist nur so groß wie die Erde.',
+  svg(){let s='';const cx=140,cy=125;
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="72" fill="#e5512d" opacity="0.35"/>'+'<circle cx="'+cx+'" cy="'+cy+'" r="72" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 3"/>';
+   const bahn=[[25,'Merkur','#9e9e9e',-1.3],[46,'Venus','#ffb74d',-0.2],[72,'Erde','#42a5f5',0.5],[108,'Mars','#ef5350',1.1]];for(const b of bahn){s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+b[0]+'" fill="none" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3 3"/>';const a=b[3];s+='<circle cx="'+f1(cx+b[0]*Math.cos(a))+'" cy="'+f1(cy+b[0]*Math.sin(a))+'" r="3.5" fill="'+b[2]+'"/>'+svgT(cx+b[0]*Math.cos(a)+6,cy+b[0]*Math.sin(a)-5,b[1],{s:9,c:'#555',bg:'#fff'})}
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#fdd835" stroke="#f9a825" stroke-width="1.5"/>'+svgT(cx,cy+18,'Sonne heute',{s:9,a:'middle',c:'#f57f17',bg:'#fff'});
+   s+=svgT(cx,18,'Die Sonne als Roter Riese (maßstäblich mit den Bahnen)',{s:10,b:1,a:'middle',c:'#333'})+svgT(cx-40,cy-80,'Roter Riese',{s:10,b:1,a:'middle',c:'#c0392b'});
+   s+=svgT(430,18,'Erde und Weißer Zwerg',{s:10,b:1,a:'middle',c:'#333'});
+   s+='<circle cx="380" cy="120" r="34" fill="#64b5f6"/>'+'<circle cx="370" cy="112" r="12" fill="#81c784"/>'+'<circle cx="392" cy="130" r="8" fill="#81c784"/>'+svgT(380,170,'Erde, 12 700 km',{s:9.5,a:'middle',c:'#1f4e9e'});
+   s+='<circle cx="480" cy="120" r="32" fill="#f5f5f5" stroke="#90a4ae" stroke-width="2"/>'+svgT(480,170,'Weißer Zwerg',{s:9.5,a:'middle',c:'#555'})+svgT(480,184,'eine Sonnenmasse auf Erdgröße',{s:9,a:'middle',c:'#777'})+svgT(480,198,'1 Teelöffel ≈ 1 Tonne',{s:9,a:'middle',c:'#777'});
+   return s}},
+ 'ph-sternleben':{alt:'Ablaufdiagramm des Lebenswegs der Sterne: Gaswolke, Protostern, Hauptreihenstern, dann zwei Wege. Oben für Sterne bis acht Sonnenmassen: Roter Riese, Planetarischer Nebel, Weißer Zwerg. Unten für schwerere Sterne: Roter Überriese, Supernova, dann Neutronenstern oder Schwarzes Loch.',w:560,h:262,mw:560,
+  unter:'Lebensweg der Sterne. Nur die Masse entscheidet, wie ein Stern endet.',
+  svg(){let s='';const pf=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return svgL(x1,y1,x2,y2,'#777',1.5)+svgP([[x2,y2],[x2-9*Math.cos(a-0.4),y2-9*Math.sin(a-0.4)],[x2-9*Math.cos(a+0.4),y2-9*Math.sin(a+0.4)]],'#777')};
+   const kn=(x,y,r,fill,t1,t2,stroke)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"'+(stroke?' stroke="'+stroke+'" stroke-width="1.5"':'')+'/>'+svgT(x,y+r+13,t1,{s:9.5,b:1,a:'middle',c:'#333'})+(t2?svgT(x,y+r+25,t2,{s:8.5,a:'middle',c:'#777'}):'');
+   const Y=131;
+   s+='<ellipse cx="45" cy="'+Y+'" rx="30" ry="18" fill="#cfd8dc"/><ellipse cx="60" cy="'+(Y-10)+'" rx="22" ry="14" fill="#b0bec5"/>'+svgT(50,Y+33,'Gaswolke',{s:9.5,b:1,a:'middle',c:'#333'})+svgT(50,Y+45,'H und He',{s:8.5,a:'middle',c:'#777'});
+   s+=pf(85,Y,105,Y)+kn(122,Y,11,'#ffab91','Protostern','schrumpft')+pf(140,Y,162,Y)+kn(185,Y,14,'#fdd835','Hauptreihe','H → He','#f9a825');
+   s+=pf(198,Y-12,246,62)+svgT(214,86,'bis 8 M☉',{s:9,b:1,a:'end',c:'#1f4e9e'});
+   s+=kn(274,52,24,'#e5512d','Roter Riese','')+pf(302,52,330,52)+'<circle cx="358" cy="52" r="22" fill="none" stroke="#7e57c2" stroke-width="5" opacity="0.5"/><circle cx="358" cy="52" r="4" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>'+svgT(358,89,'Planetarischer Nebel',{s:9.5,b:1,a:'middle',c:'#333'})+pf(385,52,413,52)+kn(432,52,7,'#f5f5f5','Weißer Zwerg','kühlt aus','#90a4ae');
+   s+=pf(198,Y+12,246,200)+svgT(214,180,'über 8 M☉',{s:9,b:1,a:'end',c:'#c0392b'});
+   s+=kn(278,207,30,'#c0392b','Roter Überriese','Fusion bis Eisen')+pf(312,207,338,207);
+   s+=svgP([[364,182],[371,198],[389,197],[375,208],[381,226],[364,216],[347,226],[353,208],[339,197],[357,198]],'#ffb300','#f57f17',1)+svgT(364,247,'Supernova',{s:9.5,b:1,a:'middle',c:'#333'});
+   s+=pf(392,197,424,172)+kn(446,166,6,'#90a4ae','Neutronenstern','20 km','#546e7a')+pf(392,217,424,236)+'<circle cx="446" cy="240" r="9" fill="#111"/><circle cx="446" cy="240" r="13" fill="none" stroke="#ff9800" stroke-width="2" opacity="0.7"/>'+svgT(478,244,'Schwarzes Loch',{s:9.5,b:1,c:'#333'});
+   s+=svgT(478,160,'Restkern',{s:8.5,c:'#777'})+svgT(478,172,'bis 3 M☉',{s:8.5,c:'#777'})+svgT(478,258,'Rest über 3 M☉',{s:8.5,c:'#777'});
+   return s}},
+ 'ph-zwiebel':{alt:'Querschnitt eines massereichen Sterns kurz vor der Supernova: konzentrische Schalen wie bei einer Zwiebel. Außen Wasserstoff, dann Helium, Kohlenstoff, Sauerstoff, Neon, Silizium und im Zentrum Eisen.',w:560,h:242,mw:480,
+  unter:'Schalenbrennen in einem massereichen Stern: In jeder Schale fusioniert ein anderes Element, im Zentrum sammelt sich Eisen. Mehr Energie ist aus Eisen nicht herauszuholen.',
+  svg(){let s='';const cx=130,cy=115;const sch=[[105,'#bbdefb','H → He'],[88,'#c8e6c9','He → C, O'],[72,'#fff9c4','C → Ne, Mg'],[57,'#ffe0b2','O → Si, S'],[43,'#ffccbc','Ne → O, Mg'],[30,'#ef9a9a','Si → Fe'],[16,'#616161','Fe']];
+   for(const q of sch)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+q[0]+'" fill="'+q[1]+'" stroke="#999" stroke-width="0.8"/>';
+   s+=svgT(cx,cy+4,'Fe',{s:10,b:1,a:'middle',c:'#fff'});
+   const lab=[[105,'Wasserstoff → Helium (10 Mio. K)'],[88,'Helium → Kohlenstoff, Sauerstoff (100 Mio. K)'],[72,'Kohlenstoff → Neon, Magnesium'],[57,'Sauerstoff → Silizium, Schwefel'],[43,'Neon → Sauerstoff, Magnesium'],[30,'Silizium → Eisen (3 Mrd. K)'],[16,'Eisenkern: keine Fusion mehr']];
+   lab.forEach((q,i)=>{const r=q[0]-(i<6?(q[0]-sch[i+1][0])/2:0),y=cy-r*0.0+0;const ly=28+i*26;s+=svgL(cx+r*0.7,cy-r*0.7,cx+120+(i*0),ly,'#999',0.8)+svgL(cx+120,ly,cx+130,ly,'#999',0.8)+svgT(cx+134,ly+3,q[1],{s:9.5,c:'#333'})});
+   s+=svgT(cx,cy+105+16,'nicht maßstäblich: der Eisenkern ist winzig, die Hülle riesig',{s:8.5,a:'middle',c:'#777'});
+   return s}},

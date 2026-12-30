@@ -550,5 +550,41 @@
    "ph2-pk-rt-erde",
    "ph2-pk-rt-gps-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-sternlicht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft",
+  "thema": "Astrophysik",
+  "beschr": "Passt zum Lernpfad „Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph2-pk-as-parsec",
+   "ph2-pk-as-einheiten-zuord",
+   "ph2-pk-as-doppler-mc",
+   "ph2-pk-as-hubble-tab",
+   "ph2-as-mars",
+   "ph2-pk-as-arktur-tab",
+   "ph2-pk-as-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-sterne",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm",
+  "thema": "Astrophysik",
+  "beschr": "Passt zum Lernpfad „Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph2-pk-as-hrd-zuord",
+   "ph2-pk-as-lebensdauer-mc",
+   "ph2-pk-as-riese-luecke",
+   "ph2-pk-as-rigel",
+   "ph2-pk-as-schwarzschild",
+   "ph2-pk-as-zwiebel-mc",
+   "ph2-pk-as-sternenstaub-mc"
+  ]
  }
 ]

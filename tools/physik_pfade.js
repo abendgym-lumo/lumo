@@ -3605,5 +3605,155 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-ph2-sternlicht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft",
+  "beschr": "Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“ (Maturafrage).",
+  "thema": "Astrophysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie weit ist das?",
+    "text": "**Was glaubst du?** Niemand war je bei einem Stern. Woher wissen wir trotzdem, wie weit er entfernt und wie heiß er ist? A: Raumsonden haben es gemessen. B: Alles steckt in seinem Licht. C: Das sind nur Schätzungen.\n\n[[Klick]]\n\n**B.** Alles, was wir über Sterne wissen, stammt aus ihrem Licht: Entfernung, Bewegung, chemische Zusammensetzung, Temperatur, Leuchtkraft und Größe. Dieser Lernpfad zeigt, wie man das herausholt. Zuerst brauchen wir passende Längeneinheiten, denn der Meter ist im Weltall lächerlich klein:\n\n| Einheit | Bedeutung |\n| **1 AE** (Astronomische Einheit) | Abstand Erde–Sonne, 1,5 · 10¹¹ m |\n| **1 Lj** (Lichtjahr) | Weg des Lichts in einem Jahr, 9,46 · 10¹⁵ m |\n| **1 pc** (Parsec) | Entfernung bei 1″ Parallaxe, 3,26 Lj |\n\n> **Blick in die Vergangenheit:** Ein Lichtjahr ist eine **Strecke**, keine Zeit. Das Sonnenlicht braucht 8 Minuten zu uns, das Licht von Proxima Centauri 4,2 Jahre, das der Andromedagalaxie 2,5 Millionen Jahre. Wir sehen jeden Stern so, wie er war, als sein Licht losflog.\n\n> **Mini-Experiment:** Halte den Daumen vor das Gesicht und schließe abwechselnd das linke und das rechte Auge: Der Daumen springt vor dem Hintergrund hin und her. Streck den Arm aus: Er springt weniger. Diese scheinbare Verschiebung heißt **Parallaxe**, und genau so misst man Sternentfernungen."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Die Parallaxe",
+    "text": "Statt zweier Augen nimmt man zwei Positionen der Erde auf ihrer Bahn, ein halbes Jahr auseinander (300 Millionen km). Ein naher Stern verschiebt sich dann vor den fernen Hintergrundsternen.\n\n[[Animation parallaxe]]\n\n**So gehst du vor:** Stell 2 pc ein, geh auf „Jänner“ und lies die Lage des Sterns an der Skala ab, dann „Juli“. Die halbe Verschiebung ist der Parallaxenwinkel α. Trag ein und wiederhole mit 1 pc, 5 pc, 10 pc. Was passiert mit α, wenn der Stern weiter weg ist?\n\n> **Parallaxenmethode:** Sonne, Erde und Stern bilden ein rechtwinkeliges Dreieck mit dem Erdbahnradius 1 AE als kurzer Seite. Je weiter der Stern, desto kleiner der Winkel α. Misst man α in Bogensekunden (1″ = 1/3600 Grad), gilt:\n> ~ L = 1 / α   (L in Parsec, α in Bogensekunden)\n> Bei α = 1″ ist der Stern 1 Parsec (Parallaxensekunde) entfernt. Selbst der nächste Stern hat nur 0,77″: Die Winkel sind winzig.\n\n**Grenzen:** Von der Erde aus reicht die Methode etwa 300 Lichtjahre weit, der ESA-Satellit Gaia misst mit 0,00002″ Genauigkeit fast zwei Milliarden Sterne bis über 100 000 Lichtjahre. Für Galaxien braucht man andere Methoden: „Standardkerzen“ mit bekannter Leuchtkraft (Cepheiden) und die Rotverschiebung (nächster Schritt)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Entfernungen",
+    "aufgaben": [
+     "as-lichtjahr",
+     "ph2-as-parallaxe-tab",
+     "ph2-as-proxima"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was uns das Sternlicht verrät",
+    "text": "**Absorptionslinien:** Zerlegt man Sternlicht mit Prisma oder Gitter, fehlen im Regenbogen schmale dunkle Linien. Die heiße Oberfläche sendet alle Farben aus, die kühleren Gase der Sternatmosphäre darüber verschlucken genau jene Wellenlängen, die zu den Energiestufen ihrer Atome passen. Das Linienmuster ist der **Fingerabdruck** jedes Elements.\n\n[[Bild ph-spektren]]\n\nIm Sonnenspektrum heißen die Linien nach ihrem Entdecker Fraunhofer-Linien. Helium wurde 1868 zuerst in der Sonne entdeckt (griechisch helios), erst später auf der Erde. Sterne bestehen zu rund 73 % aus Wasserstoff und 25 % aus Helium.\n\n[[Klick]]\n\n**Doppler-Effekt beim Licht:** Vom Martinshorn kennst du es: Kommt es näher, klingt es höher. Bei Licht genauso, nur sieht man es an den Linien, deren Lage man aus dem Labor kennt:\n\n| Linien verschoben nach … | Der Stern … |\n| **rot** (größere Wellenlänge) | entfernt sich |\n| **blau** (kleinere Wellenlänge) | nähert sich |\n\nJe größer die Verschiebung, desto schneller. So misst man Sterngeschwindigkeiten, die Rotation von Galaxien und findet Planeten, die ihren Stern zum Wackeln bringen. Christian Doppler, Salzburger, hat den Effekt 1842 in Prag an Sternen vorhergesagt.\n\n[[Klick]]\n\n**Hubble-Gesetz:** Edwin Hubble fand in den 1920er-Jahren: Fast alle Galaxien zeigen Rotverschiebung, und zwar umso stärker, je weiter sie weg sind.\n\n> ~ v = H · R        H ≈ 70 km/s pro Megaparsec\n> Eine Galaxie in 1 Mpc entfernt sich mit 70 km/s, in 10 Mpc mit 700 km/s. Deutung: Der **Raum selbst dehnt sich aus**, wie ein Hefeteig mit Rosinen. Zurückgerechnet war alles vor **13,8 Milliarden Jahren** in einem Punkt: der Urknall. Umgekehrt gibt die Rotverschiebung die Entfernung ferner Galaxien.\n\n**Stellung nehmen:** „Alle fliegen von uns weg, also sind wir das Zentrum.“ Was sieht eine Rosine im aufgehenden Teig?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Spektrum, Doppler, Hubble",
+    "aufgaben": [
+     "ph2-as-linien-luecke",
+     "as-rotverschiebung",
+     "ph2-as-hubble"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Farbe und Temperatur",
+    "text": "Rote Sterne sind kühl, blaue heiß. Warum? Ein heißer Körper strahlt alle Wellenlängen ab, am stärksten aber bei einer bestimmten Wellenlänge λ_max, und die wandert mit steigender Temperatur zu kürzeren Wellen (Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]]).\n\n[[Animation planck]]\n\n**So gehst du vor:** Stell 3000 K, 6000 K und 12 000 K ein, lies λ_max ab und trag ein. Prüfe an deinen Werten: Ist λ_max · T immer gleich groß?\n\n> **Wien’sches Verschiebungsgesetz:**\n> ~ λ_max · T = b        T = b / λ_max        b = 2,9 · 10⁻³ K·m\n> **Sonne (Maturafrage):** Ihr Strahlungsmaximum liegt bei 500 nm, also T = 2,9 · 10⁻³ / (500 · 10⁻⁹) = **5800 K**. So misst man Sterntemperaturen, ohne je ein Thermometer hinzuhalten.\n\n| Spektralklasse, Farbe | Temperatur, Beispiel |\n| O, B blau | über 10 000 K, Rigel |\n| A, F weiß | 6000 bis 10 000 K, Sirius |\n| G gelb | 5200 bis 6000 K, Sonne |\n| K orange | 3700 bis 5200 K, Arktur |\n| M rot | unter 3700 K, Beteigeuze |\n\nMerkspruch der Astronomen: „Oh, Be A Fine Girl/Guy, Kiss Me.“"
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtkraft und Beleuchtungsstärke",
+    "text": "**Leuchtkraft L** ist die gesamte Leistung, die ein Stern in alle Richtungen abstrahlt (in Watt). Sie hängt von Temperatur **und** Oberfläche ab:\n\n> **Stefan-Boltzmann-Gesetz:**\n> ~ L = σ · A · T⁴        A = 4 · r² · π        σ = 5,67 · 10⁻⁸ W/(m²·K⁴)\n> Ein doppelt so heißer Stern strahlt bei gleicher Größe **16-mal** so viel ab. Ein kühler Stern kann trotzdem eine riesige Leuchtkraft haben, wenn er riesig ist.\n\n[[Klick]]\n\nWie hell uns ein Stern **erscheint**, hängt zusätzlich von der Entfernung ab. Die Leistung, die pro Quadratmeter bei uns ankommt, heißt **Beleuchtungsstärke E** (W/m²):\n\n[[Bild ph-leuchtkraft]]\n\n> ~ E = L / (4 · R² · π)        L = 4 · R² · π · E\n> Doppelter Abstand, ein Viertel. Für die Sonne misst man außerhalb der Atmosphäre die **Solarkonstante S = 1360 W/m²**.\n\n[[Klick]]\n\n**Musterbeispiel: Die Sonne vermessen (Maturafrage).** λ_max = 500 nm, S = 1360 W/m², R = 1,5 · 10¹¹ m:\n\n| Schritt | Rechnung |\n| Temperatur | T = b/λ_max = 5800 K |\n| Leuchtkraft | L = 4 · R² · π · S = 3,85 · 10²⁶ W |\n| Radius | r = √(L / (4·π·σ·T⁴)) = 6,9 · 10⁸ m |\n\nDas ist fast genau der direkt gemessene Sonnenradius von 696 000 km: Die Methode stimmt. Bei fernen Sternen ist sie der einzige Weg zur Größe. **Beteigeuze** (3600 K, 100 000 L☉) kommt so auf 800 Sonnenradien: An der Stelle der Sonne reichte er bis über die Marsbahn."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Sterne vermessen",
+    "aufgaben": [
+     "as-farbe",
+     "ph2-as-wien",
+     "ph2-as-sonne-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Einheiten | 1 AE = 1,5 · 10¹¹ m; 1 Lj = 9,46 · 10¹⁵ m (Strecke!); 1 pc = 3,26 Lj |\n> | Parallaxe | halbe Verschiebung Jänner–Juli; L = 1/α pc; je kleiner α, desto weiter |\n> | Spektrallinien | Absorption in der Sternatmosphäre: Fingerabdruck der Elemente |\n> | Doppler | rot = entfernt sich, blau = nähert sich; Verschiebung ∝ Geschwindigkeit |\n> | Hubble | v = H · R; Raum dehnt sich aus; Urknall vor 13,8 Mrd. Jahren |\n> | Wien | λ_max · T = 2,9 · 10⁻³ K·m; rot kühl, blau heiß; Sonne 500 nm → 5800 K |\n> | Leuchtkraft | L = σ · 4r²π · T⁴; Beleuchtungsstärke E = L/(4R²π); S = 1360 W/m² |\n\n**Rückblick:** Was hast du am Anfang geglaubt, woher wir die Temperatur eines Sterns kennen? Welche drei Größen kann man aus dem Licht der Sonne berechnen, und womit prüft man das Ergebnis?\n\n**Weiter:** Trägt man Leuchtkraft gegen Temperatur auf, ordnen sich die Sterne in Gruppen, und man kann ihr Leben ablesen: Lernpfad [[Lernpfad: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-as-st-parallaxe-mc",
+     "ph2-as-st-aldebaran-tab",
+     "ph2-as-st-zentrum-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-sterne",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm",
+  "beschr": "Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub. Maturafragen 16A und 16B.",
+  "thema": "Astrophysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum fällt die Sonne nicht zusammen?",
+    "text": "**Was glaubst du?** Die Gravitation zieht alle Teile der Sonne zur Mitte, seit 4,6 Milliarden Jahren. Warum ist sie nicht längst zu einem Klumpen zusammengestürzt? A: Sie dreht sich. B: Der heiße Gasdruck hält dagegen. C: Sie ist innen hohl.\n\n[[Klick]]\n\n**B.** Das ganze Sternenleben ist ein Kräftemessen:\n\n| Gegenspieler | wirkt |\n| **Gravitation** | nach innen, stärker bei mehr Masse |\n| **Gasdruck** (Teilchenbewegung) | nach außen, stärker bei höherer Temperatur |\n\nSolange die Kernfusion die abgestrahlte Energie nachliefert, halten sich beide die Waage. Geht der Brennstoff aus, gewinnt die Gravitation. Das ist der rote Faden dieses Lernpfads.\n\n[[Klick]]\n\n**Wie ein Stern entsteht:** In einer kalten Gas- und Staubwolke (Wasserstoff, Helium) überwiegt irgendwo die Gravitation, die Wolke stürzt zusammen.\n\n| Schritt | Was passiert |\n| 1 Kontraktion | Lageenergie wird Wärme: ein **Protostern** |\n| 2 Scheibe | dreht sich immer schneller (Pirouette, [[Lernpfad: Kreisbewegung und Drehimpuls]]); daraus Planeten |\n| 3 Zündung | bei 10 Millionen K zündet H → He, der Stern leuchtet und ist stabil |\n\n**Maturafrage:** 2013 fand die ESO einen Protostern mit 500 Sonnenmassen. „So ein Riese hat viel mehr Brennstoff, also lebt er viel länger als die Sonne.“ Was glaubst du? Die Antwort kommt in Schritt 4."
+   },
+   {
+    "typ": "text",
+    "titel": "Experimentierstation: Das Hertzsprung-Russell-Diagramm",
+    "text": "Um 1910 trugen Hertzsprung und Russell Sterne in ein Diagramm ein: nach oben die Leuchtkraft, nach rechts die Temperatur (Achtung: nach rechts **kühler**). Die Sterne liegen nicht beliebig, sondern in wenigen Gruppen.\n\n[[Animation hrd]]\n\n**So gehst du vor:** Stell einen Stern mit 3500 K und 1000 L☉ ein: Wie groß muss er sein? Dann 20 000 K und 0,01 L☉. Dann einen Punkt auf der Hauptreihe. Trag jeweils ein. Zum Schluss „Weg der Sonne“.\n\n> **Größe aus dem HRD ablesen:** Wegen L = σ · 4r²π · T⁴ strahlen zwei Sterne gleicher Temperatur (übereinander im Diagramm) pro Quadratmeter gleich viel. Der leuchtkräftigere muss die **größere Oberfläche** haben. Die größten Sterne stehen rechts oben, die kleinsten links unten.\n\n| Gruppe | Lage und Bedeutung |\n| **Hauptreihe** | Diagonale; 90 % aller Sterne, Wasserstoffbrennen; links oben heiß und massereich, rechts unten rote Zwerge |\n| **Rote Riesen, Überriesen** | rechts oben: kühl, aber riesig |\n| **Weiße Zwerge** | links unten: heiß, aber winzig (erdgroß) |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Im HRD lesen",
+    "aufgaben": [
+     "ph2-as-gleichgewicht-mc",
+     "as-hrd-klick",
+     "as-hrd"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Hauptreihe, Lebensdauer und der Rote Riese",
+    "text": "[[Bild ph-hrd]]\n\n**Orion (Maturafrage):** Beteigeuze, die rote Schulter, ist ein Roter Überriese (3600 K, 800 Sonnenradien). Rigel, der blauweiße Fuß, ein blauer Überriese (12 100 K, 80 Sonnenradien). Beide stehen oben im HRD und werden als Supernova enden.\n\n**Wer lebt länger?** Den Großteil ihres Lebens fusionieren Sterne auf der Hauptreihe Wasserstoff zu Helium ([[Lernpfad: Kernfusion]]). Massereiche Sterne haben mehr Brennstoff, aber ihre stärkere Gravitation verlangt im Kern höheren Druck und höhere Temperatur: Die Fusion rast.\n\n| Masse | Lebensdauer auf der Hauptreihe |\n| 0,1 M☉ (roter Zwerg, 3000 K) | über 1000 Milliarden Jahre |\n| 1 M☉ (Sonne, 5800 K) | 10 Milliarden Jahre |\n| 15 M☉ (blauer Riese, 30 000 K) | 15 Millionen Jahre |\n\nDer 500-Sonnenmassen-Gigant lebt also nur ein paar Millionen Jahre: Verschwender, nicht Methusalem.\n\n[[Klick]]\n\n**Der Rote Riese (Maturafrage):** Ist der Wasserstoff im Kern verbraucht, fehlt dort die Energiequelle. Der Kern verliert Druck, zieht sich zusammen und wird dabei **heißer**. In einer Schale um den Kern fusioniert weiter Wasserstoff, und die Hülle bläht sich gewaltig auf. Die Oberfläche wird kühler und rot, die Leuchtkraft steigt wegen der riesigen Fläche. Bei 100 Millionen K zündet im Kern das Heliumbrennen (He → C, O).\n\n[[Bild ph-roter-riese]]\n\nIn rund 5 Milliarden Jahren bläht sich die Sonne bis etwa zur Erdbahn auf. Merkur und Venus werden verschluckt, die Erde ist dann längst unbewohnbar."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Leben der Sterne",
+    "aufgaben": [
+     "ph2-as-radius-mc",
+     "ph2-as-lebensdauer-luecke",
+     "as-sonne"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Ende der Sterne",
+    "text": "Wie ein Stern endet, hängt nur von seiner Masse ab.\n\n| Anfangsmasse | Ende |\n| bis etwa 8 M☉ (auch die Sonne) | Roter Riese, **Planetarischer Nebel**, **Weißer Zwerg** |\n| etwa 8 bis 25 M☉ | Überriese, **Supernova**, **Neutronenstern** |\n| über etwa 25 M☉ | Überriese, Supernova, **Schwarzes Loch** |\n\n**Sterne wie die Sonne:** Nach dem Heliumbrennen reicht die Temperatur für weitere Fusionen nicht. Der Stern stößt seine Hülle sanft ab, sie leuchtet als Planetarischer Nebel (Maturafrage: Ringnebel M 57 in der Leier, mit dem Weißen Zwerg in der Mitte). Der heiße Kern, erdgroß und eine Sonnenmasse schwer, hält als **Weißer Zwerg** durch den Druck der Elektronen stand und kühlt über Milliarden Jahre aus.\n\n[[Klick]]\n\n**Massereiche Sterne** fusionieren weiter: Kohlenstoff, Sauerstoff, Neon, Silizium, wie eine Zwiebel in Schalen. Ganz innen sammelt sich Eisen.\n\n[[Bild ph-zwiebel]]\n\nBeim Eisen ist Schluss: Es hat die größte Bindungsenergie pro Nukleon ([[Lernpfad: Bindungsenergie und Massendefekt]]), Fusion liefert nichts mehr. Erreicht der Eisenkern 1,4 Sonnenmassen, bricht er in Sekundenbruchteilen zusammen, Protonen und Elektronen werden zu Neutronen, die Hülle prallt ab: eine **Supernova**, wochenlang so hell wie eine ganze Galaxie. Übrig bleibt ein **Neutronenstern** (20 km, so groß wie Wien, ein Teelöffel wiegt Milliarden Tonnen) oder, ab etwa 3 Sonnenmassen Restkern, ein **Schwarzes Loch** ([[Lernpfad: E = m·c², GPS und Schwarze Löcher]]).\n\n[[Bild ph-sternleben]]\n\n**Stellung nehmen:** „Wir sind Sternenstaub.“ Poesie oder Physik? Fast alle Elemente außer Wasserstoff und Helium wurden in Sternen erbrütet und bei ihrem Tod verteilt, Gold und Uran erst bei Supernovae und Neutronenstern-Kollisionen. Der Kohlenstoff in deinem Körper war einmal in einem Stern, der vor der Sonne gestorben ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Wie Sterne enden",
+    "aufgaben": [
+     "as-hrd-riese",
+     "ph2-as-ende-zuord",
+     "ph2-as-neutronenstern-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Gleichgewicht | Gravitation nach innen gegen Gasdruck nach außen; Fusion liefert nach |\n> | Entstehung | Wolke stürzt zusammen, Protostern, Scheibe, Zündung bei 10 Mio. K |\n> | HRD | oben leuchtkräftig, rechts kühl; Hauptreihe diagonal, Riesen rechts oben, Weiße Zwerge links unten |\n> | Größe | gleiche T übereinander: leuchtkräftiger = größer; r = √L · (5800/T)² |\n> | Lebensdauer | mehr Masse, kürzeres Leben: 15 M☉ 15 Mio. Jahre, Sonne 10 Mrd. Jahre |\n> | Roter Riese | Kern schrumpft und heizt, Hülle bläht sich bis zur Erdbahn, Heliumbrennen |\n> | Ende | bis 8 M☉: Planetarischer Nebel + Weißer Zwerg; schwerer: Supernova, Neutronenstern oder Schwarzes Loch |\n\n**Rückblick:** Der Sterngigant mit 500 Sonnenmassen: Lebt er länger als die Sonne? Und die Frage vom Anfang: Was hält die Sonne auf, und was passiert, wenn das nicht mehr geht?\n\n**Weiter:** Woher die Energie der Fusion kommt, steht im Lernpfad [[Lernpfad: Kernfusion]]; wie man Temperatur und Leuchtkraft misst, im Lernpfad [[Lernpfad: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-as-st-weg-luecke",
+     "as-hrd-ende",
+     "ph2-as-st-riese-mc",
+     "ph2-as-st-orion-mc"
+    ]
+   }
+  ]
  }
 ]

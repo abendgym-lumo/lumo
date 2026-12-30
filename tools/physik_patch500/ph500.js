@@ -1073,3 +1073,83 @@ ANIM.gps={unter:'Messstation: Die GPS-Uhr geht durch ihre Bewegung nach (SRT) un
     aTxt(x,'Positionsfehler s = c·Δt = '+phN(Math.abs(dT)*0.3,1)+' km',bx,by+172,{s:12,b:1,c:'#c0392b'});
     aTxt(x,'(3·10⁸ m/s · 38 µs = 11,4 km pro Tag)',bx,by+190,{s:9.5,c:'#777'});
     aTxt(x,'Die Satellitenuhren werden ab Werk um 38 µs pro Tag langsamer gestellt.',14,308,{s:10,c:'#777'})})}};
+
+/* ---------- Astrophysik 1: Parallaxe (Messstation: Entfernung naher Sterne) ---------- */
+ANIM.parallaxe={unter:'Messstation: Die Erde läuft um die Sonne, ein naher Stern verschiebt sich scheinbar vor den fernen Hintergrundsternen. Lies seine Lage im Jänner und im Juli an der Skala ab: α ist die halbe Verschiebung, L = 1/α Parsec.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation Parallaxe: links von oben die Erdbahn um die Sonne und ein naher Stern mit Sichtlinien; rechts der Blick durchs Fernrohr, in dem der nahe Stern vor Hintergrundsternen hin und her wandert, mit Skala in Bogensekunden');
+  const d=animCtl(box);let L=2,th=Math.PI,run=false;const tab=phTab(box,['L (pc)','Jänner','Juli','α','1/α']);
+  animSlider(d,'Entfernung',0.6,10,0.1,L,v=>'Entfernung des Sterns: '+phN(v,1)+' pc  ('+phN(v*3.26,1)+' Lj)',v=>{L=v});
+  const d2=animCtl(box);const sb=animBtn(d2,'▶ Ein Jahr',()=>{run=!run;sb.textContent=run?'❚❚ Pause':'▶ Ein Jahr'});animBtn(d2,'Jänner',()=>{run=false;th=Math.PI;sb.textContent='▶ Ein Jahr'});animBtn(d2,'Juli',()=>{run=false;th=0;sb.textContent='▶ Ein Jahr'});
+  const pos=()=>-60/L*Math.cos(th);/* Skalenlage in px, 60 px = 1″ */
+  animBtn(d2,'Eintragen',()=>{const a=1/L;tab.add([phN(L,1),(a>=0?'+':'')+phN(a,2)+'″','−'+phN(a,2)+'″',phN(a,2)+'″',phN(1/a,1)+' pc'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;const hg=[];for(let i=0;i<40;i++)hg.push([300+rnd()*250,50+rnd()*150,0.6+rnd()*1.4]);
+  const SX=135,SY=210,R=45,STY=62;
+  animLoop(box,dt=>{x.clearRect(0,0,560,330);if(run){th+=dt*0.5;if(th>Math.PI*3)th-=Math.PI*2}
+    const ex=SX+R*Math.cos(th),ey=SY+R*Math.sin(th)*0.35;
+    /* links: von oben */
+    aTxt(x,'Von oben: Erdbahn und naher Stern',SX,22,{s:11,b:1,a:'center',c:'#333'});
+    x.strokeStyle='#bbb';x.lineWidth=1;x.setLineDash([3,3]);x.beginPath();x.ellipse(SX,SY,R,R*0.35,0,0,7);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fdd835';x.beginPath();x.arc(SX,SY,9,0,7);x.fill();aTxt(x,'Sonne',SX,SY+24,{s:9.5,a:'center',c:'#777'});
+    aTxt(x,'Jänner',SX-R-4,SY+4,{s:9,a:'right',c:'#777'});aTxt(x,'Juli',SX+R+4,SY+4,{s:9,c:'#777'});
+    x.strokeStyle='#90caf9';x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.moveTo(SX,SY);x.lineTo(SX,STY);x.stroke();x.setLineDash([]);
+    x.strokeStyle='#1f4e9e';x.lineWidth=1.5;x.beginPath();x.moveTo(ex,ey);x.lineTo(SX,STY);x.stroke();
+    x.fillStyle='#64b5f6';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();aTxt(x,'Erde',ex+(Math.cos(th)>0?8:-8),ey-6,{s:9,a:Math.cos(th)>0?'left':'right',c:'#1f4e9e'});
+    x.fillStyle='#fdd835';x.beginPath();x.arc(SX,STY,5,0,7);x.fill();x.strokeStyle='#f9a825';x.stroke();aTxt(x,'naher Stern',SX+10,STY+4,{s:9.5,c:'#555'});
+    const ang=Math.atan2(Math.abs(ex-SX),SY-STY)*180/Math.PI;aTxt(x,'Winkel α (hier riesig gezeichnet)',SX,STY-16,{s:9,a:'center',c:'#999'});
+    x.strokeStyle='#c0392b';x.lineWidth=1.5;x.beginPath();x.arc(SX,STY,22,Math.PI/2,Math.PI/2+(ex>SX?-1:1)*Math.atan2(Math.abs(ex-SX),SY-STY),ex>SX);x.stroke();aTxt(x,'α',SX+(ex>SX?12:-16),STY+34,{s:11,b:1,c:'#c0392b'});
+    aTxt(x,'Je weiter der Stern, desto kleiner α.',SX,SY+52,{s:9.5,a:'center',c:'#777'});aTxt(x,'Je näher, desto größer: wie der Daumen vor dem Auge.',SX,SY+66,{s:9.5,a:'center',c:'#777'});
+    phFigur(x,515,298,40,{c:'#1f4e9e',name:'Tom',arm:'hoch',mund:'o'});
+    /* rechts: Fernrohrbild */
+    aTxt(x,'Blick durchs Fernrohr',420,22,{s:11,b:1,a:'center',c:'#333'});
+    x.fillStyle='#0d1b3d';rr(x,290,32,260,200,8);x.fill();x.fillStyle='#fff';for(const h of hg){x.globalAlpha=0.5+h[2]*0.25;x.beginPath();x.arc(h[0],h[1],h[2]*0.9,0,7);x.fill()}x.globalAlpha=1;
+    /* Skala */
+    const sy=205;x.strokeStyle='#cfd8dc';x.lineWidth=1;x.beginPath();x.moveTo(300,sy);x.lineTo(540,sy);x.stroke();for(let k=-4;k<=4;k++){const sx=420+k*30;x.beginPath();x.moveTo(sx,sy-(k%2?4:7));x.lineTo(sx,sy+(k%2?4:7));x.stroke();if(k%2===0)aTxt(x,(k>0?'+':'')+(k/2)+'″',sx,sy+20,{s:9,a:'center',c:'#cfd8dc'})}
+    aTxt(x,'Skala in Bogensekunden',420,sy-12,{s:8.5,a:'center',c:'#90a4ae'});
+    const px=420+pos();x.strokeStyle='rgba(253,216,53,.5)';x.setLineDash([2,3]);x.beginPath();x.moveTo(px,120);x.lineTo(px,sy);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fdd835';x.beginPath();x.arc(px,120,6,0,7);x.fill();aTxt(x,'naher Stern',px,106,{s:9.5,a:'center',c:'#fdd835'});
+    const mon=['Juli','Aug','Sep','Okt','Nov','Dez','Jänner','Feb','März','Apr','Mai','Juni'][Math.round(((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(Math.PI/6))%12];
+    aTxt(x,mon,540,48,{s:11,b:1,a:'right',c:'#fff'});aTxt(x,'Lage: '+(pos()>=0?'+':'−')+phN(Math.abs(pos())/60,2)+'″',540,64,{s:10,a:'right',c:'#cfd8dc'});
+    aTxt(x,'α = halbe Verschiebung Jänner–Juli,  L = 1/α pc.  Gaia misst noch 0,00002″ (bis 160 000 Lj).',14,320,{s:9.5,c:'#777'})})}};
+
+/* ---------- Astrophysik 2: Hertzsprung-Russell-Diagramm (Experimentierstation) ---------- */
+ANIM.hrd={unter:'Experimentierstation: Stell Temperatur und Leuchtkraft eines Sterns ein und lies ab, wie groß er sein muss (L = σ·4r²π·T⁴). Oder lass die Sonne ihren Lebensweg durch das Diagramm gehen.',init(box){
+  const {c,x}=animCanvas(box,560,360);c.setAttribute('aria-label','Simulation Hertzsprung-Russell-Diagramm: Leuchtkraft über Temperatur, Temperatur nach rechts abnehmend, beide Achsen logarithmisch; Hauptreihe, Riesen, Überriesen, Weiße Zwerge; einstellbarer Stern mit Größenvergleich zur Sonne; Lebensweg der Sonne');
+  const d=animCtl(box);let lt=Math.log10(5800),ll=0,mode=0,s=0,run=false,trail=[];const tab=phTab(box,['T','L / L☉','r / r☉','Gruppe']);
+  const fmtL=v=>v>=1e4?phN(v/1e3,0)+' 000':v>=100?phN(v,0):v>=1?phN(v,1):v>=0.01?phN(v,3):v.toExponential(0).replace('e-','·10⁻').replace('e+','·10');
+  const slT=animSlider(d,'Temperatur',3.4,4.6,0.01,lt,v=>'T = '+phN(Math.round(Math.pow(10,v)/50)*50,0)+' K',v=>{lt=v;mode=0});
+  const slL=animSlider(d,'Leuchtkraft',-4,6,0.1,ll,v=>'L = '+fmtL(Math.pow(10,v))+' L☉',v=>{ll=v;mode=0});
+  const d2=animCtl(box);phWahl(d2,[['Stern einstellen',()=>{mode=0;run=false}],['Weg der Sonne',()=>{mode=1;s=0;run=true;trail=[]}]],0);
+  animBtn(d2,'Eintragen',()=>{const T=Math.pow(10,lt),Lq=Math.pow(10,ll),r=rad(T,Lq);tab.add([phN(Math.round(T/50)*50,0)+' K',fmtL(Lq),r>=10?phN(r,0):phN(r,2),grp(T,Lq)])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  const rad=(T,Lq)=>Math.sqrt(Lq)*Math.pow(5800/T,2);
+  const grp=(T,Lq)=>{const r=rad(T,Lq);if(r<0.05)return 'Weißer Zwerg';if(r>100)return 'Überriese';if(r>8)return T<6000?'Roter Riese':'Riese';const ms=7*(Math.log10(T)-3.76);return Math.abs(Math.log10(Lq)-ms)<1.3?'Hauptreihe':Math.log10(Lq)>ms?'Riese':'Zwerg'};
+  const col=T=>T>20000?'#7d9bff':T>10000?'#a9bcff':T>7500?'#dfe6ff':T>6000?'#fff3cf':T>5000?'#ffd447':T>3800?'#ff9b38':'#e5512d';
+  const gx=58,gy=30,gw=350,gh=270;const X=T=>gx+(4.6-Math.log10(T))/1.2*gw,Y=Lq=>gy+(6-Math.log10(Lq))/10*gh;
+  let z=11;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;const st=[];
+  for(let i=0;i<60;i++){const a=3.48+rnd()*1.07;st.push([a,7*(a-3.76)+(rnd()-0.5)*0.7,1.6])}
+  for(let i=0;i<14;i++)st.push([3.52+rnd()*0.2,1.5+rnd()*2,2.4]);for(let i=0;i<8;i++)st.push([3.5+rnd()*1,4.5+rnd()*1.1,3]);for(let i=0;i<10;i++)st.push([3.9+rnd()*0.6,-4+rnd()*2.2,1.4]);
+  const weg=[[5800,1,'Hauptreihe: 10 Milliarden Jahre Wasserstoffbrennen',2],[3500,2000,'Roter Riese: kühler, aber riesig (bis zur Erdbahn)',3],[30000,300,'Hülle abgestoßen: Planetarischer Nebel, der heiße Kern wird sichtbar',2],[12000,0.001,'Weißer Zwerg: so groß wie die Erde, strahlt wenig',3],[4500,0.00003,'… und kühlt über Milliarden Jahre aus',3]];
+  animLoop(box,dt=>{x.clearRect(0,0,560,360);
+    let T=Math.pow(10,lt),Lq=Math.pow(10,ll),txt='';
+    if(mode===1){if(run)s+=dt;let acc=0,k=0;for(;k<weg.length;k++){const dur=weg[k][3];if(s<acc+dur)break;acc+=dur}
+      if(k>=weg.length){k=weg.length-1;T=weg[k][0];Lq=weg[k][1];txt=weg[k][2];run=false}
+      else{const f=(s-acc)/weg[k][3],a=weg[Math.max(0,k-1)],b=weg[k];const g=k===0?1:f;T=Math.pow(10,Math.log10(a[0])+(Math.log10(b[0])-Math.log10(a[0]))*g);Lq=Math.pow(10,Math.log10(a[1])+(Math.log10(b[1])-Math.log10(a[1]))*g);txt=b[2]}
+      if(!trail.length||Math.hypot(X(T)-trail[trail.length-1][0],Y(Lq)-trail[trail.length-1][1])>2)trail.push([X(T),Y(Lq)])}
+    /* Raster und Achsen */
+    x.strokeStyle='#eee';x.lineWidth=1;for(const t of [40000,20000,10000,5000,2500]){x.beginPath();x.moveTo(X(t),gy);x.lineTo(X(t),gy+gh);x.stroke();aTxt(x,t>=10000?(t/1000)+' 000':t+'',X(t),gy+gh+14,{s:9,a:'center',c:'#777'})}
+    for(let e=-4;e<=6;e+=2){const Lq2=Math.pow(10,e);x.beginPath();x.moveTo(gx,Y(Lq2));x.lineTo(gx+gw,Y(Lq2));x.stroke();aTxt(x,e===0?'1':'10'+String(e).replace('-','⁻').replace(/\d/g,m=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[m]),gx-5,Y(Lq2)+3,{s:9,a:'right',c:'#777'})}
+    x.strokeStyle='#333';x.lineWidth=1.5;x.strokeRect(gx,gy,gw,gh);
+    aTxt(x,'Temperatur T in K (nach rechts kühler)',gx+gw/2,gy+gh+28,{s:10,a:'center',c:'#555'});aTxt(x,'L / L☉',gx-6,gy-10,{s:10,c:'#555'});
+    for(const q of st){const Tq=Math.pow(10,q[0]);x.fillStyle=col(Tq);x.beginPath();x.arc(gx+(4.6-q[0])/1.2*gw,gy+(6-q[1])/10*gh,q[2],0,7);x.fill()}
+    aTxt(x,'Hauptreihe',X(15000)+10,Y(2000)-4,{s:10,b:1,c:'#555'});aTxt(x,'Rote Riesen',X(4200),Y(1500)-16,{s:10,b:1,a:'center',c:'#c0392b'});aTxt(x,'Überriesen',X(8000),Y(1e5)-10,{s:10,b:1,a:'center',c:'#555'});aTxt(x,'Weiße Zwerge',X(20000)-4,Y(1e-3)+22,{s:10,b:1,c:'#555'});
+    /* Sonne und eingestellter Stern */
+    x.fillStyle='#f9a825';x.beginPath();x.arc(X(5800),Y(1),4,0,7);x.fill();aTxt(x,'Sonne',X(5800)+7,Y(1)+12,{s:9,c:'#f57f17'});
+    if(trail.length>1){x.strokeStyle='rgba(192,57,43,.7)';x.lineWidth=2;x.setLineDash([4,3]);x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([])}
+    const r=rad(T,Lq);x.fillStyle=col(T);x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();x.arc(X(T),Y(Lq),7,0,7);x.fill();x.stroke();
+    /* rechts: Größenvergleich */
+    const bx=425;aTxt(x,'Größenvergleich',bx+65,46,{s:10.5,b:1,a:'center',c:'#333'});
+    const rs=Math.min(40,Math.max(1.5,10*r));x.fillStyle='#fdd835';x.beginPath();x.arc(bx+22,110,10,0,7);x.fill();aTxt(x,'Sonne',bx+22,134,{s:9,a:'center',c:'#777'});
+    x.fillStyle=col(T);x.strokeStyle='#999';x.lineWidth=1;x.beginPath();x.arc(bx+88,110,rs,0,7);x.fill();x.stroke();aTxt(x,r>40?'Stern (gekappt)':'Stern',bx+88,110+Math.max(rs,10)+14,{s:9,a:'center',c:'#777'});
+    aTxt(x,'T = '+phN(Math.round(T/50)*50,0)+' K',bx,200,{s:11,b:1,c:col(T)==='#fff3cf'?'#c9a400':'#333'});aTxt(x,'L = '+fmtL(Lq)+' L☉',bx,218,{s:11,b:1});aTxt(x,'r = '+(r>=10?phN(r,0):phN(r,2))+' r☉',bx,236,{s:12,b:1,c:'#c0392b'});aTxt(x,grp(T,Lq),bx,254,{s:11,b:1,c:'#1f4e9e'});
+    aTxt(x,'r = √L · (5800 K / T)²',bx,278,{s:9.5,c:'#777'});aTxt(x,'(aus L = σ·4r²π·T⁴, Sonne = 1)',bx,292,{s:9,c:'#777'});
+    if(mode===1){x.fillStyle='rgba(255,255,255,.9)';x.fillRect(gx+2,gy+2,gw-4,20);aTxt(x,txt,gx+8,gy+16,{s:10,b:1,c:'#c0392b'})}
+    aTxt(x,mode===1?'Lebensweg der Sonne (gestrichelt): Hauptreihe → Roter Riese → Planetarischer Nebel → Weißer Zwerg.':'Gleiche Temperatur übereinander: Der leuchtkräftigere Stern muss größer sein.',14,346,{s:9.5,c:'#777'})})}};
