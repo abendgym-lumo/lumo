@@ -277,8 +277,12 @@
   "thema": "Schwingungen",
   "beschr": "Passt zum Lernpfad „Pendel und Schwingungen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "s-begriffe",
    "s-zaehlen",
    "s-frequenz-graph",
+   "ph1-sw-pendel-tab",
+   "ph1-sw-st-foucault",
+   "ph1-sw-hopser-tab",
    "ph1-pk-sw-mond",
    "ph1-pk-sw-feder",
    "ph1-pk-sw-g-tab",
@@ -295,7 +299,9 @@
   "thema": "Schwingungen",
   "beschr": "Passt zum Lernpfad „Resonanz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "s-resonanz",
    "s-klick-schnell",
+   "ph1-rs-st-bruecke-mc",
    "ph1-pk-rs-daempfung-mc",
    "ph1-pk-rs-schaukel",
    "ph1-pk-rs-luecke",
@@ -313,11 +319,15 @@
   "thema": "Wellen",
   "beschr": "Passt zum Lernpfad „Wellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "wl-lambda-graph",
    "wl-schall",
+   "ph1-wl-fledermaus",
+   "ph1-wl-st-wasser",
    "ph1-pk-wl-handy",
    "ph1-pk-wl-seil-tab",
    "ph1-pk-wl-zuord",
    "ph1-pk-wl-harfe",
+   "ph1-wl-bass-tab",
    "ph1-pk-wl-klick",
    "ph1-pk-wl-stellung-mc"
   ]
@@ -332,8 +342,10 @@
   "beschr": "Passt zum Lernpfad „Schall und Doppler-Effekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "wl-weltall",
+   "ph1-sc-st-echo",
    "ph1-pk-sc-feuerwerk",
-   "ph1-pk-sc-db-tab",
+   "ph1-sc-pegel-tab",
+   "ph1-sc-modellflug-tab",
    "ph1-pk-sc-doppler",
    "ph1-pk-sc-zuord",
    "ph1-pk-sc-luecke",

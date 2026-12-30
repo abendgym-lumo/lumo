@@ -2171,86 +2171,70 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Pendel und Schwingungen",
-  "beschr": "Seil am Badesee, Fadenpendel mit Stoppuhr (g auf dem Mars, Pendeluhr am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel. Etwa 35 Minuten.",
+  "beschr": "Seil am Badesee, Begriffe einer Schwingung, Fadenpendel, g auf dem Mars, Kreisbewegung und Sinuskurve, Affen an der Feder. Etwa 50 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Das Seil am Badesee",
-    "text": "**Am Badesee hängt ein langes Seil von einem Ast. Zuerst schwingt sich Mia hinaus und wieder zurück, dann der doppelt so schwere Onkel Franz.** Wer ist schneller wieder am Ufer? Was glaubst du?\n\n> **Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp die Zeit für 10 volle Schwingungen und teile durch 10. Dann die Schnur halb so lang. Dann doppelt so viele Schlüssel.\n\n[[Klick]]\n\nBeide sind **gleich lang** unterwegs. Die Masse spielt beim Pendel keine Rolle, so wie beim freien Fall: Der schwerere Körper wird stärker angezogen, ist aber genauso viel träger. Nur die **Länge** zählt (und g).\n\n> **Grundbegriffe einer Schwingung:** Ein Körper bewegt sich regelmäßig um eine **Gleichgewichtslage** hin und her.\n> | Begriff | Bedeutung |\n> | Elongation y | momentane Auslenkung |\n> | Amplitude r | größte Auslenkung |\n> | Schwingungs­dauer T | Zeit für ein Hin und Her (s) |\n> | Frequenz f = 1 / T | Schwin­gungen je Sekunde (Hz) |\n\n[[Grafik 1]]\n\nSchwingungen sind überall: Metronom, Uhrpendel, Stimmgabel, Gitarrensaite, Herzschlag, Autofederung, Atome im Kristall, Wechselstrom (50 Hz).",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "y in cm",
-      "xmax": 4,
-      "ymax": 6,
-      "ymin": -6,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "5*sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "y = 5 cm · sin(ω · t)"
-       }
-      ],
-      "marken": [
-       {
-        "x": 0.5,
-        "y": 5,
-        "t": "Amplitude 5 cm",
-        "pos": "or"
-       },
-       {
-        "x": 2,
-        "y": 0,
-        "t": "T = 2 s",
-        "pos": "ur"
-       }
-      ],
-      "unter": "Elongation-Zeit-Diagramm einer harmonischen Schwingung: eine Sinuskurve. Amplitude 5 cm, Schwingungsdauer T = 2 s, Frequenz 0,5 Hz."
-     }
-    ]
+    "text": "**Am Badesee hängen zwei gleich lange Seile. Mia und ihr doppelt so schwerer Onkel Franz schwingen gleichzeitig los. Wer ist zuerst wieder zurück?** Was glaubst du?\n\n[[Animation seilsee]]\n\n[[Klick]]\n\n| | Masse | Seil | ein Hin und Her |\n| Mia | 50 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | kurz | [[+]] 2 s |\n\n[[Klick]]\n\nDie **Masse** ist egal, wie beim freien Fall: Franz wird doppelt so stark angezogen, ist aber auch doppelt so träge. Nur die **Länge** des Seils zählt.\n\n[[Klick]]\n\n**Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp 10 Schwingungen. Dann doppelt so viele Schlüssel. Dann die Schnur kürzer."
    },
    {
     "typ": "text",
-    "titel": "Messstation: das Fadenpendel",
-    "text": "**Wovon hängt die Schwingungsdauer ab?** Miss es.\n\n[[Animation pendel]]\n\n**So gehst du vor:** Stopp die Zeit für 10 Schwingungen (genauer als eine) und teile durch 10. Trag ein: Länge 1 m, dann 0,25 m, dann 2 m. Dann ändere die Masse und die Amplitude. Zum Schluss: dasselbe Pendel am Mond.\n\n| Länge l | 0,25 m | 1 m | 2 m |\n| T auf der Erde | 1,0 s | 2,0 s | 2,8 s |\n\n[[Klick]]\n\nVierfache Länge, doppelte Schwingungsdauer: T wächst mit der **Wurzel** aus l. Masse und (kleine) Amplitude ändern nichts.\n\n> **Fadenpendel:**\n> ~ T = 2π · √(l / g)\n> l ist die Länge bis zum Schwerpunkt des Pendelkörpers.\n> Beispiel l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).\n\n**Einen Planeten mit einer Schnur vermessen:** Stellt man die Formel um, bekommt man g = 4π² · l / T². Eine Astronautin lässt auf dem Mars einen Stein an einer 1 m langen Schnur pendeln und stoppt T = 3,26 s: g = 39,5 · 1 : 10,6 ≈ **3,7 m/s²**. Je länger das Pendel und je mehr Schwingungen man stoppt, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.\n\n**Eine Pendeluhr auf Reisen:** Am Mond ist g nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger. Die Uhr tickt in Zeitlupe: Nach einer Stunde zeigt sie erst rund 24 Minuten an. Und auf der Erde? Uhrmacher schieben die Pendelscheibe mit einer kleinen Schraube hinauf oder hinunter: Rückt der Schwerpunkt höher, ist das Pendel „kürzer“ und die Uhr geht schneller."
+    "titel": "Vier Wörter für jede Schwingung",
+    "text": "**Ein Hin und Her um eine Ruhelage heißt Schwingung. Wie beschreibt man sie genau?**\n\n[[Klick]]\n\n[[Bild ph-schwing]]\n\n| Begriff | Bedeutung |\n| Auslenkung y (Elongation) | [[+]] wo der Körper gerade ist |\n| Amplitude r | [[+]] größte Auslenkung |\n| Schwingungs­dauer T | [[+]] Zeit für ein Hin und Her |\n| Frequenz f | [[+]] Schwin­gungen pro Sekunde |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mia am langen Seil.\n\n~ T = 4 s\n~ f = [[1 | T]] [[+]] = [[1 | 4 s]] [[+]] = 0,25 Hz\n\nIn jeder Sekunde schafft sie ein Viertel Hin und Her.\n\n[[Klick]]\n\n> **Frequenz:**\n> ~ f = [[1 | T]]\n> Die Einheit ist **Hertz**: 1 Hz bedeutet eine Schwingung pro Sekunde.\n\n[[Klick]]\n\nSchwingungen sind überall: Gitarrensaite, Stimmgabel, Autofederung, Herzschlag, Wechselstrom (50 Hz)."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang braucht ein Pendel?",
+    "text": "**Ein viermal so langes Pendel: Braucht es auch viermal so lang?** Was glaubst du?\n\n| Länge l | Schwingungs­dauer T |\n| 0,25 m | [[+]] 1 s |\n| 1 m | [[+]] 2 s |\n| 4 m | [[+]] 4 s |\n\n[[Klick]]\n\nNein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **Wurzel** aus der Länge.\n\n[[Klick]]\n\n> **Fadenpendel:**\n> ~ T = 2π · √([[l | g]])\n> [[Skizze ph-mb-pendel]]\n> l misst man bis zur **Mitte** der Kugel. Masse und (kleine) Amplitude kommen in der Formel nicht vor.\n\n[[Klick]]\n\n**Rechenbeispiel:** Mias Seil ist 4 m lang.\n\n~ l = 4 m\n~ g = 10 m/s²\n~ T = 2π · √([[4 | 10]]) [[+]] = 6,28 · 0,63 [[+]] ≈ 4 s\n\nDas passt zur Animation."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit einer Schnur auf dem Mars",
+    "text": "**Eine Astronautin will wissen, wie stark der Mars anzieht. Sie hat nur eine Schnur, einen Stein und eine Uhr.** Reicht das?\n\n[[Klick]]\n\nSie lässt den Stein pendeln und stoppt **10 Schwingungen** auf einmal: 32,6 s.\n\n~ l = 1 m\n~ 10 · T = 32,6 s | : 10\n~ T = 3,26 s\n\n[[Klick]]\n\nSie formt die Pendelformel auf g um:\n\n~ T = 2π · √([[l | g]]) | (…)²\n~ T² = 4π² · [[l | g]] | · g\n~ T² · g = 4π² · l | : T²\n~ g = [[4π² · l | T²]]\n\n[[Klick]]\n\n~ g = [[39,5 · 1 | 3,26²]] [[+]] = [[39,5 | 10,6]] [[+]] ≈ 3,7 m/s²\n\n[[Klick]]\n\n**Warum 10 Schwingungen?** Beim Stoppen verschätzt man sich um etwa 0,2 s.\n\n| Gestoppt | Fehler bei T |\n| 1 Schwingung | [[+]] 0,2 s |\n| 10 Schwin­gungen | [[+]] 0,02 s |\n\n[[Klick]]\n\n**Eine Pendeluhr am Mond:** Dort ist g nur ein Sechstel. Also ist T um den Faktor √6 ≈ 2,4 länger, und die Uhr geht in Zeitlupe. Nach einer Stunde zeigt sie erst 24 Minuten."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Schwingungsdauer",
     "aufgaben": [
-     "s-begriffe",
-     "ph1-sw-pendel-tab",
+     "ph1-sw-lesen-tab",
      "s-pendel"
     ]
    },
    {
     "typ": "text",
-    "titel": "Harmonisch: Schwingung und Kreisbewegung",
-    "text": "Beleuchtet man eine Kugel, die auf einem Drehteller kreist, von der Seite, so schwingt ihr **Schatten** an der Wand hin und her, genau wie ein Pendel. Eine gleichförmige Kreisbewegung, von der Seite gesehen, ist eine **harmonische Schwingung**.\n\n> **Harmonische Schwingung:**\n> ~ y(t) = r · sin(ω · t)\n> r ist die Amplitude, ω die Kreisfrequenz (dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung):\n> ~ ω = 2π / T = 2π · f\n> Eine Schwingung ist harmonisch, wenn die **rücktreibende Kraft proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft (lineares Kraftgesetz, wie bei der Feder F = k · x).\n\n[[Bild ph-fadenpendel]]\n\n**Kräfte am Fadenpendel:** Die Gewichtskraft wird zerlegt. Ein Teil spannt den Faden (zusammen mit der Fadenkraft hält er die Kugel auf der Kreisbahn), der andere Teil zeigt zur Gleichgewichtslage zurück: F_rück = m · g · sin α. Für kleine Winkel ist sin α ≈ s / l, also\n\n~ F_rück ≈ (m · g / l) · s\n\nDoppelte Auslenkung, doppelte Kraft: Das Fadenpendel schwingt für kleine Winkel harmonisch. Und noch etwas steckt in der Formel: Ein doppelt so schwerer Körper wird doppelt so stark zurückgezogen, ist aber auch doppelt so träge. **Deshalb hängt T nicht von der Masse ab**, und Onkel Franz ist gleich schnell wieder da wie Mia.\n\n> **Federpendel:**\n> ~ T = 2π · √(m / k)\n> Größere Masse: langsamer. Härtere Feder: schneller. Die Amplitude spielt keine Rolle.\n\n**Zum Vergleichen:** Setz beim Fadenpendel statt k den Ausdruck m · g / l ein, der oben vor dem s steht. Was kürzt sich?\n\n**Beispiel:** Eine Feder mit k = 20 N/m trägt 200 g. T = 6,28 · √(0,2 : 20) = 6,28 · 0,1 ≈ 0,63 s, also f ≈ **1,6 Hz**. Soll das Pendel nur noch halb so schnell schwingen, brauchst du die vierfache Masse, also 800 g.\n\n**Nicht harmonisch** sind zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), der Herzschlag oder ein Pendel mit großer Amplitude."
+    "titel": "Schwingung und Kreis",
+    "text": "**Eine Kugel fährt auf einem Drehteller im Kreis. Eine Lampe leuchtet von der Seite. Was macht der Schatten an der Wand?** Was glaubst du?\n\n[[Animation kreisschatten]]\n\n[[Klick]]\n\nDer Schatten **schwingt**, und seine Kurve ist eine **Sinuskurve**. Eine Runde am Teller ist ein Hin und Her an der Wand.\n\n[[Klick]]\n\n**Zahlenbeispiel:** Wo ist der Schatten nach 0,5 s?\n\n~ r = 5 cm\n~ T = 4 s\n~ ω = [[2π | T]] [[+]] = [[6,28 | 4]] [[+]] = 1,57 pro Sekunde\n~ y = r · sin(ω · t) [[+]] = 5 · sin(1,57 · 0,5) [[+]] ≈ 3,5 cm\n\nTaschenrechner auf **RAD** stellen.\n\n[[Klick]]\n\n> **Harmonische Schwingung:**\n> ~ y(t) = r · sin(ω · t)\n> ~ ω = [[2π | T]] = 2π · f\n> r ist die Amplitude, ω die Kreisfrequenz. Sie ist dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung."
+   },
+   {
+    "typ": "text",
+    "titel": "Was zieht das Pendel zurück?",
+    "text": "**Das Pendel ist ausgelenkt. Welche Kraft bringt es zur Mitte zurück?**\n\n[[Klick]]\n\n[[Bild ph-fadenpendel]]\n\nDie Gewichtskraft F_G wird zerlegt. Ein Teil spannt den Faden. Der andere Teil zeigt zur Mitte zurück.\n\n[[Klick]]\n\nFür kleine Winkel gilt:\n\n~ F_rück = [[m · g | l]] · s\n\ns ist der Weg von der Mitte weg.\n\n| Auslenkung s | rücktreibende Kraft |\n| 0 | [[+]] 0 |\n| 1 cm | [[+]] F |\n| 2 cm | [[+]] 2 · F |\n| 3 cm | [[+]] 3 · F |\n\n[[Klick]]\n\n> **Wann ist eine Schwingung harmonisch?** Wenn die rücktreibende Kraft **proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft.\n> ~ F = k · s\n\n[[Klick]]\n\n**Und warum ist die Masse egal?** Doppelte Masse heißt doppelte Rückstellkraft, aber auch doppelte Trägheit. Das hebt sich auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Affen an der Feder",
+    "text": "**Zwei gleiche Federn. An einer hängt ein kleiner Affe, an der anderen ein viermal so schwerer. Ist die Masse hier auch egal?** Was glaubst du?\n\n[[Animation affenfeder]]\n\n[[Klick]]\n\n| | klein | groß |\n| Masse | 0,5 kg | 2 kg |\n| T | [[+]] 1 s | [[+]] 2 s |\n\nBei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker, er ist aber träger.\n\n[[Klick]]\n\n> **Federpendel:**\n> ~ T = 2π · √([[m | k]])\n> [[Skizze ph-mb-feder]]\n> Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.\n\n[[Klick]]\n\n**Nachgerechnet** für den kleinen Affen:\n\n~ m = 0,5 kg\n~ k = 20 N/m\n~ T = 2π · √([[0,5 | 20]]) [[+]] = 6,28 · 0,158 [[+]] ≈ 1 s\n\n[[Klick]]\n\n**Zum Vergleichen:** Setz beim Fadenpendel für k den Ausdruck aus der rücktreibenden Kraft ein.\n\n~ T = 2π · √([[m | ⟦k⟧]]) [[+]] = 2π · √([[m | ⟦m · g / l⟧]]) [[+]] = 2π · √([[l | g]])\n\nDie Masse kürzt sich.\n\n[[Klick]]\n\n**Nicht harmonisch** schwingen zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), das Herz oder ein Pendel mit großer Amplitude."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Harmonische Schwingung",
+    "titel": "Übung 2: Feder und harmonische Schwingung",
     "aufgaben": [
-     "ph1-sw-hopser-tab",
-     "ph1-sw-harmonisch-mc",
-     "ph1-sw-marsuhr-mc"
+     "ph1-sw-feder-tab",
+     "ph1-sw-harmonisch-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Schwingung | Hin und Her um die Gleich­gewichts­lage; Elongation, Amplitude, T, f = 1/T |\n> | harmonisch | y = r · sin(ω t), ω = 2π/T; rücktreibende Kraft proportio­nal zur Auslenkung |\n> | Fadenpendel | T = 2π √(l/g): nur Länge und g, nicht Masse, nicht Amplitude |\n> | Federpendel | T = 2π √(m/k): Masse und Federhärte |\n> | g messen | g = 4π² l / T², viele Schwin­gungen stoppen |\n> | anderer Himmels­körper | kleineres g, längeres T (Mond: Faktor √6 ≈ 2,4) |\n\n**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer **nicht** beeinflussen, und eine, die es tut.\n\n**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Schwingung | Hin und Her um die Ruhelage: Auslenkung y, Amplitude r, Schwingungs­dauer T |\n> | Frequenz | f = [[1 | T]] in Hertz |\n> | harmonisch | y = r · sin(ω · t); rücktreibende Kraft proportio­nal zur Auslenkung |\n> | Kreisfrequenz | ω = [[2π | T]] = 2π · f |\n> | Fadenpendel | T = 2π · √([[l | g]]): nur Länge und g |\n> | Federpendel | T = 2π · √([[m | k]]): Masse und Federhärte |\n> | g messen | g = [[4π² · l | T²]], viele Schwin­gungen stoppen |\n\n**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer eines Fadenpendels **nicht** beeinflussen.\n\n**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-sw-st-foucault",
+     "ph1-sw-marsuhr-mc",
      "ph1-sw-st-luecke",
      "ph1-sw-st-stellung-mc"
     ]
@@ -2263,94 +2247,53 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Resonanz",
-  "beschr": "Waschmaschine und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag. Etwa 25 Minuten.",
+  "beschr": "Waschmaschine und Schaukel: Eigenfrequenz und Takt, Dämpfung, Resonanzkurve, nützliche und gefährliche Resonanz. Etwa 40 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Warum hüpft die Waschmaschine?",
-    "text": "**Die Waschmaschine fährt zum Schleudern hoch. Kurz rüttelt sie so wild, dass sie fast durchs Bad wandert. Dann dreht sie noch schneller, und plötzlich ist sie wieder ruhig.** Warum rüttelt sie nicht bei der höchsten Drehzahl am stärksten? Was glaubst du?\n\n[[Klick]]\n\nEs kommt nicht auf die Stärke an, sondern auf den **Takt**. Die Trommel hängt an Federn und hat eine **Eigenfrequenz**, mit der sie von selbst hin- und herschwingt. Die ungleich verteilte Wäsche gibt ihr bei jeder Umdrehung einen Stoß. Passt die Drehzahl genau zur Eigenfrequenz, kommt jeder Stoß im richtigen Moment, und die Schwingung schaukelt sich auf. Bei höherer Drehzahl kommen die Stöße zu schnell, und es wird wieder ruhig.\n\n> **Freie Schwingung:** Einmal angestoßen, schwingt ein System mit seiner **Eigenfrequenz** f₀ (Pendel: aus l und g, Feder: aus m und k). Durch Reibung nimmt die Amplitude ab (**Dämpfung**), die Frequenz bleibt gleich.\n\n[[Grafik 1]]\n\n> **Erzwungene Schwingung:** Wird das System dauernd von außen mit einer **Anregungsfrequenz** f angestoßen, schwingt es nach kurzer Zeit mit dieser Frequenz f mit. Wie groß die Amplitude wird, hängt davon ab, wie nahe f bei f₀ liegt.",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "y in cm",
-      "xmax": 8,
-      "ymax": 6,
-      "ymin": -6,
-      "xstep": 2,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "5*exp(-0.3*x)*sin(3.1416*x)",
-        "von": 0,
-        "bis": 8,
-        "name": "gedämpft"
-       }
-      ],
-      "unter": "Gedämpfte Schwingung: Die Amplitude nimmt ab, die Schwingungsdauer bleibt gleich. Die Energie wird durch Reibung zu Wärme."
-     }
-    ]
+    "text": "**Die Waschmaschine fährt zum Schleudern hoch. Bei welcher Drehzahl rüttelt sie am stärksten?** Was glaubst du: bei der höchsten?\n\n[[Animation waschmaschine]]\n\n[[Klick]]\n\n| Drehzahl | Ausschlag |\n| 0 U/min | [[+]] 0 mm |\n| 200 U/min | [[+]] 1 mm |\n| 400 U/min | [[+]] 14 mm |\n| 800 U/min | [[+]] 3 mm |\n| 1200 U/min | [[+]] 3 mm |\n\n[[Klick]]\n\nNicht die Stärke zählt, sondern der **Takt**. Die Trommel hängt an Federn und schwingt von selbst in einem bestimmten Takt. Die Wäsche liegt ungleich verteilt und gibt ihr bei jeder Umdrehung einen Stoß. Bei 400 U/min kommt jeder Stoß genau im richtigen Moment."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Resonanzkurve",
-    "text": "**Rege das Federpendel mit verschiedenen Frequenzen an und miss die Amplitude**, wenn sie sich eingependelt hat.\n\n[[Animation resonanz]]\n\n**So gehst du vor:** Eigenfrequenz des Pendels ist 1 Hz. Stell 0,5 Hz ein, warte, bis die Amplitude gleich bleibt, trag ein. Dann 0,8, 1,0, 1,2 und 2 Hz. Zeichne die Punkte in ein Diagramm (Amplitude über f). Dann dasselbe mit starker Dämpfung.\n\n[[Klick]]\n\n[[Grafik 1]]\n\n> **Resonanz:** Stimmt die Anregungsfrequenz mit der Eigenfrequenz überein (f = f₀), wird die Amplitude am größten. Bei **schwacher Dämpfung** kann sie so groß werden, dass das System zerstört wird (Resonanzkatastrophe). **Starke Dämpfung** macht die Kurve flach und breit.\n\nBei Resonanz kommt jeder Anstoß im richtigen Moment, und die Energie sammelt sich Schwingung für Schwingung an: kleine Ursache, große Wirkung.\n\n| Resonanz nützlich | Resonanz gefährlich |\n| Schaukel anschubsen | Wasch­maschine beim Hochfahren |\n| Radio: Schwing­kreis auf den Sender abgestimmt | Brücken: Tacoma 1940 (Wind), London 2000 (Gleich­schritt) |\n| Instrumente, Resonanz­kasten | Erdbeben und Gebäude |\n| MRT (Magnet­resonanz) | Auto ohne Stoßdämpfer |\n\nSoldaten gehen über Brücken nicht im Gleichschritt. Stoßdämpfer im Auto sind Dämpfer: Sie sorgen dafür, dass die Karosserie nach einer Bodenwelle nicht nachschwingt.\n\n**Stellung nehmen:** Ein Hochhaus in einem Erdbebengebiet soll gebaut werden. Was muss der Ingenieur über die Eigenfrequenz des Gebäudes und die typischen Frequenzen von Erdbebenwellen (etwa 0,1 bis 10 Hz) wissen? Welche zwei Maßnahmen schlägst du vor? (Stichwörter: Eigenfrequenz verschieben, Dämpfer einbauen.)",
-    "graphs": [
-     {
-      "x": "Anregungsfrequenz f in Hz",
-      "y": "Amplitude in cm",
-      "xmax": 4,
-      "ymax": 12,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "1/sqrt((1-(x/2)^2)^2+(0.1*x)^2)",
-        "von": 0,
-        "bis": 4,
-        "name": "schwache Dämpfung",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "1/sqrt((1-(x/2)^2)^2+(0.5*x)^2)",
-        "von": 0,
-        "bis": 4,
-        "name": "starke Dämpfung",
-        "farbe": "#1f4e9e"
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 0,
-        "t": "f₀ = 2 Hz",
-        "pos": "ur"
-       }
-      ],
-      "unter": "Resonanzkurve: Amplitude der erzwungenen Schwingung in Abhängigkeit von der Anregungsfrequenz. Bei f = f₀ (Eigenfrequenz) ist sie am größten, bei schwacher Dämpfung sehr groß."
-     }
-    ]
+    "titel": "Schubsen im richtigen Takt",
+    "text": "**Mia schaukelt. Tom schubst jedes Mal ganz leicht. Was ist besser: im Takt oder möglichst oft?** Probiere beides.\n\n[[Animation schaukel]]\n\n[[Klick]]\n\n| | im Takt | zu schnell |\n| Pause zwischen den Schubsern | 3 s | 1,9 s |\n| Schubser in 24 s | [[+]] 8 | [[+]] 13 |\n| Mias Ausschlag am Ende | [[+]] fast 1 m | [[+]] winzig |\n\n[[Klick]]\n\nIm Takt bringt jeder Schubs Energie dazu. Sie **sammelt sich** Schwingung für Schwingung an: kleine Ursache, große Wirkung.\n\n[[Klick]]\n\n> | Begriff | Bedeutung |\n> | Eigen­frequenz f₀ | so schwingt etwas, wenn man es einmal anstößt und dann in Ruhe lässt (**freie Schwingung**) |\n> | Anregungs­frequenz f | so oft pro Sekunde wird von außen angestoßen (**erzwungene Schwingung**) |\n> | Resonanz | f = f₀: Die Schwingung schaukelt sich auf |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mias Schaukel braucht 3 s für ein Hin und Her.\n\n~ f₀ = [[1 | T]] [[+]] = [[1 | 3 s]] [[+]] ≈ 0,33 Hz"
+   },
+   {
+    "typ": "text",
+    "titel": "Dämpfung",
+    "text": "**Niemand schubst mehr. Was passiert mit der Schaukel?**\n\n[[Klick]]\n\n[[Bild ph-daempf]]\n\n| | mit der Zeit |\n| Amplitude | [[+]] wird kleiner |\n| Schwingungs­dauer | [[+]] bleibt gleich |\n| Energie | [[+]] wird durch Reibung zu Wärme |\n\n[[Klick]]\n\n> **Dämpfung:** Reibung nimmt der Schwingung Energie weg. Die Amplitude nimmt ab, die Frequenz bleibt gleich.\n\n[[Klick]]\n\nManchmal **will** man Dämpfung: Ohne Stoßdämpfer würde ein Auto nach jeder Bodenwelle lange weiterschaukeln."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Resonanzkurve",
+    "text": "**Zurück zur Waschmaschine. Was bringt ein Dämpfer?** Schalte oben in der Animation um und vergleiche.\n\n[[Klick]]\n\n[[Bild ph-reskurve]]\n\n| | schwache Dämpfung | starke Dämpfung |\n| Form der Kurve | [[+]] hoch und schmal | [[+]] flach und breit |\n| bei der Eigen­frequenz | [[+]] sehr große Amplitude | [[+]] kleine Amplitude |\n| weit weg davon | [[+]] kaum ein Unterschied | [[+]] kaum ein Unterschied |\n\n[[Klick]]\n\n> **Resonanz:** Stimmt die Anregungsfrequenz mit der Eigenfrequenz überein, wird die Amplitude am größten.\n> ~ f = f₀\n> Bei schwacher Dämpfung kann etwas dabei kaputtgehen (**Resonanzkatastrophe**)."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung: Resonanz",
     "aufgaben": [
-     "s-resonanz",
      "ph1-rs-kurve-klick",
-     "ph1-rs-luecke"
+     "ph1-rs-kurven-tab"
     ]
    },
    {
     "typ": "text",
+    "titel": "Resonanz: nützlich oder gefährlich?",
+    "text": "**Wo hilft Resonanz, wo schadet sie?** Überlege zu jeder Spalte ein Beispiel, bevor du weiterklickst.\n\n| nützlich | gefährlich |\n| [[+]] Schaukel | [[+]] Wasch­maschine beim Hochfahren |\n| [[+]] Radio: abgestimmt auf den Sender | [[+]] Brücken: Tacoma 1940 (Wind), London 2000 (Gleich­schritt) |\n| [[+]] Gitarre und Geige: Der Holzkörper verstärkt | [[+]] Häuser bei Erdbeben |\n| [[+]] MRT im Krankenhaus | [[+]] Auto mit kaputten Stoßdämpfern |\n\n[[Klick]]\n\n**Was kann man tun?**\n\n| Maßnahme | Beispiel |\n| Takt vermeiden | [[+]] Soldaten gehen über Brücken nicht im Gleich­schritt |\n| Eigen­frequenz verschieben | [[+]] Bauteil steifer oder schwerer machen |\n| Dämpfer einbauen | [[+]] Stoßdämpfer im Auto, Pendel im Hochhaus |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Hochhaus soll in einem Erdbebengebiet gebaut werden. Erdbebenwellen haben meist 0,1 bis 10 Hz. Was muss die Ingenieurin über das Haus wissen? Welche zwei Maßnahmen schlägst du vor?"
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | freie Schwingung | schwingt mit Eigen­frequenz f₀, Amplitude klingt durch Dämpfung ab |\n> | erzwungene Schwingung | schwingt mit der Anregungs­frequenz f mit |\n> | Resonanz | f = f₀: größte Amplitude; Energie sammelt sich bei jedem Anstoß |\n> | Resonanz­kurve | Amplitude über f; schmal und hoch bei schwacher, flach bei starker Dämpfung |\n> | Beispiele | Schaukel, Radio, Wasch­maschine, Brücken, Erdbeben, Stoßdämpfer |\n\n**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt (zwei Möglichkeiten)?"
+    "text": "> | Begriff | Das Wichtigste |\n> | freie Schwingung | schwingt mit der Eigen­frequenz f₀ |\n> | erzwungene Schwingung | schwingt mit der Anregungs­frequenz f mit |\n> | Dämpfung | Reibung: Amplitude nimmt ab, Frequenz bleibt gleich |\n> | Resonanz | f = f₀: größte Amplitude, die Energie sammelt sich an |\n> | Resonanz­kurve | schwache Dämpfung: hoch und schmal; starke Dämpfung: flach und breit |\n\n[[Bild ph-reskurve]]\n\n**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-rs-st-bus-mc",
-     "ph1-rs-st-bruecke-mc",
+     "ph1-rs-luecke",
      "ph1-rs-st-stellung-mc"
     ]
    }
@@ -2362,126 +2305,76 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Wellen",
-  "beschr": "Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 40 Minuten.",
+  "beschr": "Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 55 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Nimmt die Welle das Holzstück mit?",
-    "text": "**Ein Holzstück treibt auf einem Teich. Du wirfst einen Stein hinein, die Wellen laufen zum Holz.** Was glaubst du: Schwimmt das Holzstück mit der Welle zum Ufer?\n\n> **Mini-Experiment:** Ein langes Seil oder eine Spiralfeder (Slinky) auf dem Boden, ein Ende festhalten lassen. Einmal seitlich schlagen: ein Wellenberg läuft los. Die Feder zusammendrücken und loslassen: eine Verdichtung läuft durch. Das Seil selbst bleibt, wo es ist.\n\n[[Klick]]\n\nNein. Die Welle **hebt und senkt** das Holz, aber sie nimmt es nicht mit. Genauso bei der La-Ola im Stadion: Die Welle läuft um das Stadion, die Leute bleiben auf ihren Plätzen. Was wandert, ist die **Bewegung**, nicht das Material.\n\n> **Welle:** Eine Welle ist eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.\n\n[[Bild ph-wellenarten]]\n\n> | Wellenart | Teilchen schwingen … |\n> | **Transversal­welle** (Querwelle): Seil, Wasser, La-Ola, Licht | quer zur Ausbreitung |\n> | **Longitu­dinal­welle** (Längswelle): Schall, Spiralfeder, Stau | längs der Ausbreitung |"
+    "titel": "Nimmt die Welle die Ente mit?",
+    "text": "**Eine Ente schwimmt am Teich. Du wirfst einen Stein ins Wasser. Trägt die Welle sie ans Ufer?** Was glaubst du?\n\n[[Animation ententeich]]\n\n[[Klick]]\n\n| nach | 1. Wellenberg | Ente |\n| 0 s | [[+]] 0 m | [[+]] 4 m |\n| 2 s | [[+]] 4 m | [[+]] 4 m |\n| 3,6 s | [[+]] 8 m | [[+]] 4 m |\n\n[[Klick]]\n\nNein. Die Ente geht nur **auf und ab**. Genauso bei der La-Ola im Stadion: Die Welle läuft herum, die Leute bleiben auf ihren Plätzen.\n\n[[Klick]]\n\n> **Welle:** eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.\n\n[[Klick]]\n\n**Wie viel Energie?** Hohe und schnelle Wellen tragen mehr.\n\n| Welle | Energie |\n| doppelte Amplitude | [[+]] 2² = 4-mal so viel |\n| doppelte Frequenz | [[+]] 2² = 4-mal so viel |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Seilwelle vermessen",
-    "text": "**Wie hängen Frequenz, Wellenlänge und Tempo zusammen?** Miss es am Seil.\n\n[[Animation welle]]\n\n**So gehst du vor:** Stell 1 Hz ein, halte die Bewegung an und lies am Maßstab die **Wellenlänge λ** ab (Abstand zweier Berge). Trag ein. Dann 2 Hz und 3 Hz. Dann das schwere Seil. Beobachte den Korken: Fährt er mit?\n\n[[Klick]]\n\n> **Grundgrößen einer Welle:**\n> | Größe | Bedeutung |\n> | Amplitude | größte Auslenkung |\n> | Wellenlänge λ („lambda“) | Abstand zweier Berge (m) |\n> | T und f = 1/T | wie bei der Schwingung |\n> | Geschwin­digkeit c | Tempo eines Bergs (m/s) |\n\nIn einer Schwingungsdauer T rückt der Wellenberg genau um eine Wellenlänge weiter: c = λ / T, und mit f = 1/T:\n\n> **Wellengleichung:**\n> ~ c = λ · f\n> Die Geschwindigkeit c hängt nur vom **Medium** ab (Seil, Luft, Wasser), nicht von der Frequenz. Darum gilt: **doppelte Frequenz, halbe Wellenlänge.**\n\n| Welle | c |\n| Schall in Luft | 340 m/s |\n| Schall in Wasser | 1400 m/s |\n| Licht, Funk | 300 000 km/s |\n\n**Beispiel:** Dein WLAN funkt mit 2,4 GHz. λ = c / f = 3 · 10⁸ : 2,4 · 10⁹ = 0,125 m = **12,5 cm**. Der Kammerton a (440 Hz) hat in Luft λ = 340 : 440 = 0,77 m, unter Wasser 1400 : 440 = 3,2 m."
+    "titel": "Quer oder längs?",
+    "text": "**Oben ein Seil, unten eine Spiralfeder. Was ist gleich, was ist verschieden?**\n\n[[Animation querlaengs]]\n\n[[Klick]]\n\n| | quer | längs |\n| Name | [[+]] Transversal­welle | [[+]] Longitu­dinal­welle |\n| Man sieht | [[+]] Berge und Täler | [[+]] dichte und dünne Stellen |\n| Beispiele | [[+]] Seil, Wasser, Licht | [[+]] Schall, Feder |\n\n[[Klick]]\n\n> **Wellenarten:**\n> | Art | Die Teilchen schwingen … |\n> | **Transversal­welle** (Querwelle) | quer zur Laufrichtung |\n> | **Longitu­dinal­welle** (Längswelle) | in Laufrichtung vor und zurück |\n\n[[Klick]]\n\n**Mini-Experiment:** Ein langes Seil auf den Boden legen, ein Ende festhalten lassen und einmal seitlich schlagen. Ein Berg läuft los, das Seil bleibt."
+   },
+   {
+    "typ": "text",
+    "titel": "Schneller schütteln",
+    "text": "**Mia schüttelt das Seil doppelt so schnell. Läuft die Welle dann auch doppelt so schnell?** Was glaubst du?\n\n[[Animation seilwelle]]\n\n[[Klick]]\n\n| Frequenz f | Wellenlänge λ | Tempo c |\n| 1 Hz | [[+]] 4 m | [[+]] 4 m/s |\n| 2 Hz | [[+]] 2 m | [[+]] 4 m/s |\n| 4 Hz | [[+]] 1 m | [[+]] 4 m/s |\n\n[[Klick]]\n\nNein. Das Tempo bleibt gleich, aber die Berge rücken **zusammen**. Der griechische Buchstabe λ heißt „Lambda“.\n\n[[Klick]]\n\n**Zahlenbeispiel** mit 2 Hz: In einer Schwingungsdauer rückt die Welle genau eine Wellenlänge weiter.\n\n~ T = 0,5 s\n~ λ = 2 m\n~ c = [[Weg | Zeit]] [[+]] = [[λ | T]] [[+]] = [[2 m | 0,5 s]] [[+]] = 4 m/s"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wellengleichung",
+    "text": "**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**\n\n[[Klick]]\n\n~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧\n\n[[Klick]]\n\n> **Wellengleichung:**\n> ~ c = λ · f\n> [[Skizze ph-welle]]\n> | Zeichen | Bedeutung |\n> | λ | Wellenlänge: Abstand von Berg zu Berg in m |\n> | f | Frequenz in Hz |\n> | c | Ausbreitungsgeschwindigkeit in m/s |\n> c hängt nur vom **Medium** ab. Doppelte Frequenz heißt also halbe Wellenlänge.\n\n[[Klick]]\n\n| Welle | c |\n| Schall in Luft | [[+]] 340 m/s |\n| Schall in Wasser | [[+]] 1400 m/s |\n| Licht und Funk | [[+]] 300 000 000 m/s |\n\n[[Klick]]\n\n**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?\n\n~ c = 3 · 10⁸ m/s\n~ f = 2,4 · 10⁹ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m\n\nDas sind 12,5 cm, etwa so lang wie dein Handy."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Wellengleichung",
+    "titel": "Übung 1: Wellen ablesen",
     "aufgaben": [
      "wl-arten",
-     "wl-lambda-graph",
-     "ph1-wl-fledermaus"
+     "ph1-wl-seile-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Zwei Wellen treffen sich: Interferenz",
-    "text": "**Kopfhörer mit Geräuschunterdrückung lassen den Lärm im Zug fast verschwinden.** Wie kann man Schall mit Schall „wegzaubern“?\n\nTreffen zwei Wellen am selben Ort zusammen, **addieren sich ihre Auslenkungen**. Das heißt Interferenz.\n\n[[Grafik 1]]\n\n[[Grafik 2]]\n\n> **Interferenz:**\n> | Interferenz | Gang­unterschied |\n> | **konstruktiv**: Berg auf Berg, Verstärkung | 0, λ, 2λ, … |\n> | **destruktiv**: Berg auf Tal, Auslöschung | λ/2, 3λ/2, … |\n\n**Antischall:** Das Mikrofon am Kopfhörer nimmt den Lärm auf, die Elektronik erzeugt eine Gegenwelle mit vertauschtem Berg und Tal. Am Ohr trifft Berg auf Tal: destruktive Interferenz, der Lärm wird leise. Das klappt gut bei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug), schlecht bei schnellen Änderungen (Stimmen).\n\nZwei Töne mit fast gleicher Frequenz wechseln zwischen Verstärkung und Auslöschung: Man hört ein An- und Abschwellen, die **Schwebung**. So stimmen Musiker ihre Instrumente: Die Schwebung verschwindet, wenn beide gleich hoch klingen.",
-    "graphs": [
-     {
-      "x": "Ort x in m",
-      "y": "y",
-      "xmax": 4,
-      "ymax": 2.5,
-      "ymin": -2.5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 1",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "sin(3.1416*x)+0.001",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 2 (Gangunterschied 0)",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "2*sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Summe: doppelte Amplitude",
-        "farbe": "#2e7d32"
-       }
-      ],
-      "unter": "Konstruktive Interferenz: Berg trifft Berg (Gangunterschied 0, λ, 2λ, …). Die Summe hat die doppelte Amplitude."
-     },
-     {
-      "x": "Ort x in m",
-      "y": "y",
-      "xmax": 4,
-      "ymax": 2.5,
-      "ymin": -2.5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 1",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "-sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 2 (um λ/2 verschoben)",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "0*x",
-        "von": 0,
-        "bis": 4,
-        "name": "Summe: Ruhe",
-        "farbe": "#2e7d32"
-       }
-      ],
-      "unter": "Destruktive Interferenz: Berg trifft Tal (Gangunterschied λ/2, 3λ/2, …). Die Wellen löschen einander aus."
-     }
-    ]
+    "titel": "Lärm mit Lärm auslöschen",
+    "text": "**Im Zug brummt es. Ein guter Kopfhörer macht zusätzlichen Schall, und es wird leiser. Wie geht das?** Schalte um.\n\n[[Animation antischall]]\n\n[[Klick]]\n\nTreffen sich zwei Wellen, **addieren** sich ihre Auslenkungen. Das heißt **Interferenz**.\n\n| | Lärm | Gegenwelle | am Ohr |\n| Berg auf Tal | +1 | −1 | [[+]] 0 |\n| Berg auf Berg | +1 | +1 | [[+]] +2 |\n\n[[Klick]]\n\nBei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug) klappt das gut. Stimmen ändern sich zu schnell."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Geigensaite",
-    "text": "**Eine Geige hat nur vier Saiten. Wie macht die Geigerin daraus Dutzende verschiedene Töne?**\n\nEine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überlagert sich mit sich selbst. Bei passender Frequenz entsteht eine **stehende Welle**: Manche Stellen bleiben immer in Ruhe (**Knoten**), andere schwingen am stärksten (**Bäuche**).\n\n[[Animation saite]]\n\n**So gehst du vor:** Schau dir die Grundschwingung an und zähle Knoten und Bäuche. Wie viele halbe Wellenlängen passen auf die Saite? Dann die 2., 3. und 4. Oberschwingung. Zum Schluss: Saite verkürzen (Finger auf das Griffbrett).\n\n[[Klick]]\n\n> **Stehende Welle:** Zwei gleiche, gegenläufige Wellen (hinlaufend und reflektiert) überlagern sich. Knoten und Bäuche bleiben am Ort. Der Abstand zweier Knoten ist **λ/2**.\n> **Eigenfrequenzen einer Saite** der Länge L (beide Enden fest):\n> ~ f_n = n · c / (2 · L)   n = 1, 2, 3, …\n> Grundschwingung n = 1: eine halbe Wellenlänge passt auf die Saite, λ₁ = 2L. Obertöne: 2 f₁, 3 f₁, …\n\n**Beispiel a-Saite:** L = 33 cm, c = 290 m/s. λ₁ = 2 · 0,33 = 0,66 m, f₁ = 290 : 0,66 ≈ **440 Hz**, der Kammerton a, nach dem sich das ganze Orchester stimmt. Setzt die Geigerin den Finger so auf, dass nur noch 22 cm schwingen (zwei Drittel), hört man 660 Hz. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.\n\nDas Gleiche passiert in Flöten und Orgelpfeifen mit der Luftsäule, in der Mikrowelle (Drehteller, weil Knoten kalt bleiben) und in jedem WLAN-Zimmer."
+    "titel": "Zwei Arten von Interferenz",
+    "text": "**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**\n\n[[Klick]]\n\n[[Bild ph-interferenz]]\n\n| Welle 2 ist verschoben um | Es trifft |\n| 0 | [[+]] Berg auf Berg |\n| [[λ | 2]] | [[+]] Berg auf Tal |\n| λ | [[+]] Berg auf Berg |\n\nDiese Verschiebung heißt **Gangunterschied**.\n\n[[Klick]]\n\n> | Interferenz | Gang­unterschied | Ergebnis |\n> | **konstruktiv** | 0, λ, 2λ, … | Verstärkung |\n> | **destruktiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |\n\n[[Klick]]\n\n**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Geigensaite",
+    "text": "**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**\n\n[[Animation geigensaite]]\n\n[[Klick]]\n\nDie Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.\n\n| Bild | Knoten | Wellenlänge | Frequenz |\n| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |\n| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |\n| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |\n\n[[Klick]]\n\n**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.\n\n[[Klick]]\n\n**Zahlenbeispiel:** die ganze Saite, ein Bauch.\n\n~ L = 0,33 m\n~ λ = 2 · L [[+]] = 0,66 m\n~ c = 290 m/s\n~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz\n\nDas ist der Kammerton a, nach dem sich das ganze Orchester stimmt."
+   },
+   {
+    "typ": "text",
+    "titel": "Eigenfrequenzen einer Saite",
+    "text": "**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.\n\n[[Klick]]\n\n[[Bild ph-saiten]]\n\n| Bäuche n | Wellenlänge | Frequenz |\n| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |\n| 2 | [[+]] L | [[+]] 2 · f₁ |\n| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |\n| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |\n\n[[Klick]]\n\n> **Saite, an beiden Enden fest:**\n> ~ f = n · [[c | 2 · L]]\n> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.\n\n[[Klick]]\n\n| So wird der Ton höher | Warum |\n| Finger auf die Saite | [[+]] L wird kleiner |\n| Saite stärker spannen | [[+]] c wird größer |\n| dünnere Saite | [[+]] c wird größer |\n\n[[Klick]]\n\nDasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Interferenz und Saite",
     "aufgaben": [
-     "ph1-wl-interferenz-mc",
-     "ph1-wl-bass-tab",
+     "ph1-wl-summe-tab",
      "ph1-wl-knoten-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung breitet sich aus; transportiert Energie, keine Materie |\n> | transversal / longitu­dinal | quer (Seil, Licht) / längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interferenz | Auslen­kungen addieren sich; Berg + Berg verstärkt, Berg + Tal löscht aus |\n> | stehende Welle | Knoten und Bäuche fest; Knoten­abstand λ/2 |\n> | Saite | f_n = n · c / (2L); Grund­schwin­gung λ₁ = 2L |\n\n**Rückblick:** Das Holzstück am Teich: Was hast du am Anfang vermutet? Erkläre jetzt in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |\n> | transversal | Teilchen schwingen quer (Seil, Licht) |\n> | longitu­dinal | Teilchen schwingen längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interferenz | Auslen­kungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |\n> | stehende Welle | Knoten in Ruhe; Knoten­abstand ist eine halbe Wellenlänge |\n> | Saite | f = n · [[c | 2 · L]] |\n\n**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-wl-st-wasser",
      "ph1-wl-st-luecke",
+     "ph1-wl-interferenz-mc",
      "ph1-wl-st-stellung-mc"
     ]
    }
@@ -2493,87 +2386,83 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schall und Doppler-Effekt",
-  "beschr": "Musik aus der Flasche: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim hupenden Zug und beim Licht der Sterne. Etwa 35 Minuten.",
+  "beschr": "Musik aus der Flasche, Tonhöhe und Lautstärke, Ton, Klang und Geräusch, Dezibel mit hundert Fröschen, Doppler-Effekt beim hupenden Zug und bei den Sternen. Etwa 60 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Musik aus der Flasche",
-    "text": "**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet.** Welche klingt tiefer? Was glaubst du? Probiere es aus.\n\n[[Klick]]\n\nDie fast **leere** klingt tiefer. Beim Blasen schwingt die Luft in der Flasche. Eine lange Luftsäule schwingt langsamer als eine kurze, so wie ein langes Pendel. Diese Schwingung läuft als **Schallwelle** zu deinem Ohr, und je langsamer sie ist, desto tiefer ist der Ton.\n\n> **Schall** ist eine **Longitudinalwelle**: Die Luftteilchen schwingen hin und her, Verdichtungen und Verdünnungen laufen mit 340 m/s durch die Luft (in Wasser 1400 m/s, in Stahl 5000 m/s). Im Vakuum gibt es keinen Schall, weil nichts schwingen kann.\n> | Was wir hören | Was physikalisch dahintersteckt |\n> | Tonhöhe | Frequenz (hoch: hohe Frequenz) |\n> | Lautstärke | Amplitude |\n> | Hörbereich | etwa 20 Hz bis 20 kHz (im Alter weniger) |\n\n> **Mini-Experiment:** Lineal an der Tischkante festhalten und anschnipsen. Kürzer herausstehen lassen: schneller, höher. Länger: langsamer, tiefer.\n\n[[Grafik 1]]\n\n> **Ton:** eine Sinusschwingung (Stimmgabel). **Klang:** Grundton und Obertöne mit ganzzahligen Vielfachen der Grundfrequenz (Gitarre, Stimme). **Geräusch:** unregelmäßig (Rauschen, Rascheln).\n\n**Klangfarbe:** Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer genau gleich hoch spricht. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.",
-    "graphs": [
-     {
-      "x": "t in ms",
-      "y": "Druck",
-      "xmax": 4,
-      "ymax": 2,
-      "ymin": -2,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Ton (Stimmgabel)",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "sin(3.1416*x)+0.5*sin(6.2832*x)+0.3*sin(9.4248*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Klang (Grundton + Obertöne)",
-        "farbe": "#2e7d32"
-       },
-       {
-        "f": "0.5*sin(11*x)+0.4*sin(17.3*x)+0.3*sin(29.1*x)+0.3*sin(5.3*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Geräusch",
-        "farbe": "#c0392b"
-       }
-      ],
-      "unter": "Ton: eine Sinusschwingung. Klang: Grundton mit Obertönen (ganzzahlige Vielfache der Grundfrequenz). Geräusch: unregelmäßig, kein fester Takt."
-     }
+    "text": "**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet. Welche klingt tiefer?** Probiere es aus.\n\n[[Klick]]\n\n[[Bild ph-flaschen]]\n\n| | fast voll | fast leer |\n| Luftsäule | [[+]] kurz | [[+]] lang |\n| schwingt | [[+]] schnell | [[+]] langsam |\n| Ton | [[+]] hoch | [[+]] tief |\n\n[[Klick]]\n\nBeim Blasen schwingt die **Luft** in der Flasche, nicht das Glas. Lange Luftsäulen schwingen langsam, so wie lange Pendel.\n\n[[Klick]]\n\n**Mini-Experiment:** Ein Lineal über die Tischkante halten und anschnipsen. Kürzer herausstehen lassen: schneller, höher."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie kommt der Ton zum Ohr?",
+    "text": "**Was passiert zwischen Lautsprecher und Ohr?** Vergleiche die drei Töne.\n\n[[Animation lautsprecher]]\n\n[[Klick]]\n\nDer Lautsprecher drückt die Luft im Takt zusammen. Dichte und dünne Stellen laufen zum Ohr: **Schall ist eine Longitudinalwelle.**\n\n[[Klick]]\n\n| Was wir hören | Was dahintersteckt |\n| Tonhöhe | [[+]] Frequenz |\n| Lautstärke | [[+]] Amplitude |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Beim tiefen Ton dauert eine Schwingung 4 ms.\n\n~ T = 4 ms [[+]] = 0,004 s\n~ f = [[1 | T]] [[+]] = [[1 | 0,004]] [[+]] = 250 Hz\n\n[[Klick]]\n\n> **Schall** braucht ein **Medium**: In Luft läuft er mit 340 m/s, in Wasser mit 1400 m/s, in Stahl mit 5000 m/s. Im Vakuum gibt es keinen Schall.\n> Menschen hören etwa **20 Hz bis 20 000 Hz**, im Alter weniger."
+   },
+   {
+    "typ": "text",
+    "titel": "Ton, Klang, Geräusch",
+    "text": "**Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer gleich hoch spricht. Woran?**\n\n[[Klick]]\n\n[[Bild ph-tonklang]]\n\n| | Kurve | Beispiel |\n| Ton | [[+]] eine Sinuskurve | [[+]] Stimmgabel |\n| Klang | [[+]] Muster, das sich wiederholt | [[+]] Gitarre, Stimme |\n| Geräusch | [[+]] kein festes Muster | [[+]] Rauschen, Rascheln |\n\n[[Klick]]\n\n> **Klang** ist Grundton plus **Obertöne** (2-, 3-, 4-fache Frequenz …). Welche Obertöne wie stark mitklingen, macht die **Klangfarbe**.\n\nDaran erkennst du die Stimme."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Töne",
+    "aufgaben": [
+     "ph1-sc-flasche-mc",
+     "ph1-sc-schirm-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: Wie laut sind 50 Frösche?",
-    "text": "**Am Teich quakt ein Frosch. Dann zwei, dann zehn, dann hundert.** Wie laut wird es? Was glaubst du: Klingen 10 Frösche zehnmal so laut wie einer?\n\n[[Animation dezibel]]\n\n**So gehst du vor:** Trag den Pegel für 1, 2, 4, 10, 50 und 100 Frösche in die Tabelle ein. Um wie viel dB steigt er bei doppelt so vielen? Bei zehnmal so vielen?\n\n[[Klick]]\n\nDie **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Frösche, 10-fache Intensität. Das Ohr empfindet das aber nicht als zehnmal so laut, sondern nur als **einen Schritt lauter** (Weber-Fechner-Gesetz). Darum rechnet man mit dem Logarithmus.\n\n> **Schallpegel:**\n> ~ L = 10 · lg(I / I₀) dB   mit I₀ = 10⁻¹² W/m² (Hörschwelle)\n> Zehnfache Intensität: **+10 dB**. Doppelte Intensität: **+3 dB**. Halbe Intensität: −3 dB.\n\n| Schall­quelle | Pegel |\n| Hörschwelle | 0 dB |\n| Flüstern | 20 bis 30 dB |\n| Gespräch | 60 dB |\n| starker Verkehr | 80 dB |\n| Disco, Pressluft­hammer | 100 bis 110 dB |\n| Schmerz­grenze | 130 dB |\n\nAb etwa **85 dB** schadet dauernder Lärm dem Gehör: Gehörschutz ist Pflicht. Kopfhörer am Anschlag schaffen 100 dB.\n\n**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz: Dort wecken sie uns am sichersten, und das mit einer kleinen Batterie."
+    "titel": "Wie laut sind 100 Frösche?",
+    "text": "**Am Teich quakt ein Frosch, dann zwei, dann zehn, dann hundert. Ist es dann hundertmal so laut?** Was glaubst du?\n\n[[Animation froschteich]]\n\n[[Klick]]\n\n| Frösche | Intensität | Pegel |\n| 1 | 1-fach | [[+]] 50 dB |\n| 2 | 2-fach | [[+]] 53 dB |\n| 10 | 10-fach | [[+]] 60 dB |\n| 20 | 20-fach | [[+]] 63 dB |\n| 100 | 100-fach | [[+]] 70 dB |\n\n[[Klick]]\n\nZehnmal so viele Frösche empfindet das Ohr nur als **einen Schritt lauter**. Darum misst man die Lautstärke in **Dezibel**.\n\n[[Klick]]\n\n> **Schallpegel:**\n> | Intensität | Pegel |\n> | mal 2 | + 3 dB |\n> | mal 10 | + 10 dB |\n> | mal 100 | + 20 dB |\n> ~ L = 10 · lg([[I | I₀]]) dB\n> I ist die Schallintensität (Leistung pro Quadratmeter), I₀ = 10⁻¹² W/m² die Hörschwelle.\n\n[[Klick]]\n\n**Nachgerechnet** für einen Frosch mit 10⁻⁷ W/m²:\n\n~ L = 10 · lg([[10⁻⁷ | 10⁻¹²]]) [[+]] = 10 · lg(10⁵) [[+]] = 10 · 5 [[+]] = 50 dB"
+   },
+   {
+    "typ": "text",
+    "titel": "Ab wann wird es gefährlich?",
+    "text": "**Kopfhörer am Anschlag: schlimm oder egal?**\n\n[[Klick]]\n\n[[Bild ph-dezibel]]\n\nAb **85 dB** schadet dauernder Lärm dem Gehör. Zerstörte Hörzellen wachsen nicht nach.\n\n| Pegel | höchstens pro Tag |\n| 85 dB | [[+]] 8 Stunden |\n| 88 dB | [[+]] 4 Stunden |\n| 91 dB | [[+]] 2 Stunden |\n| 100 dB | [[+]] 15 Minuten |\n\n3 dB mehr heißt doppelte Intensität, also halbe Zeit.\n\n[[Klick]]\n\n**Hörfläche:** Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei). Sehr tiefe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Schall und Lautstärke",
+    "titel": "Übung 2: Lautstärke",
     "aufgaben": [
-     "ph1-sc-flasche-mc",
-     "ph1-sc-pegel-tab",
+     "ph1-pk-sc-db-tab",
      "ph1-sc-klang-zuord"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: der hupende Zug",
-    "text": "**Du stehst am Bahnsteig, ein Schnellzug rast hupend durch.** Tüüüü-tööööö: Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Lokführer eine zweite Hupe?\n\n[[Animation doppler]]\n\n**So gehst du vor:** Lass den Zug stehen (v = 0): Die Wellenberge sind überall gleich weit auseinander. Dann 40 m/s: Vergleiche die Abstände vor und hinter dem Zug, und die Frequenzen, die Mia und Tom hören. Zum Schluss der Düsenzug: Schieb v über 340 m/s.\n\n[[Klick]]\n\nNein, die Hupe sendet immer denselben Ton, in gleichen Zeitabständen einen Wellenberg nach dem anderen. Fährt der Zug, startet jeder neue Berg ein Stück weiter vorne: **Vorne liegen die Berge dichter** (kürzere Wellenlänge, höherer Ton), hinten weiter auseinander (tieferer Ton).\n\n> **Doppler-Effekt:** Nähern sich Quelle und Beobachter einander, hört man einen höheren Ton, entfernen sie sich, einen tieferen.\n> ~ Quelle nähert sich:   f = f₀ · c / (c − v)\n> ~ Quelle entfernt sich:   f = f₀ · c / (c + v)\n\n**Beispiel:** 144 km/h = 40 m/s, Hupe 400 Hz. Zufahrt: 400 · 340 : 300 = **453 Hz**. Wegfahrt: 400 · 340 : 380 = **358 Hz**. Der Ton springt um fast 100 Hz nach unten, das sind in der Musik vier Halbtöne.\n\n**Schallmauer:** Ist das Flugzeug so schnell wie der Schall, türmen sich alle Wellenberge vor ihm auf. Bei Überschall bleibt ein Kegel zurück, der als **Überschallknall** über den Boden fegt.\n\n**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die dunklen Linien in ihrem Spektrum rücken zum Roten (**Rotverschiebung**). Kommt sie näher, rücken sie zum Blauen.\n\n[[Bild ph-dopplerlicht]]\n\n**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern, der Stern „eiert“ ein wenig. Seine Linien wandern im Takt des Planeten hin und her, einmal zum Blauen, einmal zum Roten. So wurde 1995 der erste Planet bei einem sonnenähnlichen Stern entdeckt (51 Pegasi, Nobelpreis 2019).\n\nBei fernen Galaxien rücken die Linien fast immer nur zum Roten, und zwar umso stärker, je weiter sie weg sind: Der Raum **dehnt sich aus** (Hubble 1929). Weitere Anwendungen: Radarpistole der Polizei, Ultraschall-Messung des Blutflusses, Wetterradar."
+    "titel": "Der hupende Zug",
+    "text": "**Ein Schnellzug rast hupend durch den Bahnhof: Tüüüü-tööööö. Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Zug zwei Hupen?** Was glaubst du?\n\n[[Animation zughupe]]\n\n[[Klick]]\n\n| | Wellenberge | Tom hört |\n| Zug steht | überall gleich weit | [[+]] 400 Hz |\n| Zug kommt | [[+]] dicht | [[+]] 453 Hz |\n| Zug fährt weg | [[+]] weit auseinander | [[+]] 358 Hz |\n\n[[Klick]]\n\nNein. Die Hupe macht immer denselben Ton. Aber jeder neue Wellenberg startet ein Stück weiter vorne: **Vorne liegen sie dichter, hinten weiter auseinander.**\n\n[[Klick]]\n\n> **Doppler-Effekt:**\n> [[Skizze ph-mb-doppler]]\n> Quelle kommt näher: **höherer** Ton. Quelle entfernt sich: **tieferer** Ton."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Doppler-Effekt berechnen",
+    "text": "**Um wie viel höher ist der Ton?** Schau eine Sekunde lang zu, während der Zug mit 40 m/s auf Tom zufährt.\n\n[[Klick]]\n\n| In 1 Sekunde | |\n| Wellenberge aus der Hupe | [[+]] 400 |\n| Der Schall kommt weit | [[+]] 340 m |\n| Der Zug kommt weit | [[+]] 40 m |\n\n[[Klick]]\n\nDie 400 Berge haben also nur 340 m − 40 m = 300 m Platz.\n\n~ λ = [[300 m | 400]] [[+]] = 0,75 m\n~ f = [[c | λ]] [[+]] = [[340 | 0,75]] [[+]] ≈ 453 Hz\n\n[[Klick]]\n\n> | Die Quelle … | Tom hört |\n> | kommt näher | f = f₀ · [[c | c − v]] |\n> | entfernt sich | f = f₀ · [[c | c + v]] |\n> f₀ ist die Frequenz der Hupe, c die Schallgeschwindigkeit, v die Geschwindigkeit der Quelle.\n\n[[Klick]]\n\n**Und beim Wegfahren?**\n\n~ f₀ = 400 Hz\n~ c = 340 m/s\n~ v = 40 m/s\n~ f = 400 · [[340 | 340 + 40]] [[+]] = 400 · [[340 | 380]] [[+]] ≈ 358 Hz\n\n[[Klick]]\n\n**Schallmauer:** Fliegt ein Jet schneller als der Schall, türmen sich alle Wellenberge zu einem Kegel auf. Streift er dich, hörst du den **Überschallknall**. In der Animation: „Düsenjet“."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppler bei den Sternen",
+    "text": "**Auch Licht ist eine Welle. Was passiert mit dem Licht eines Sterns, der sich bewegt?**\n\n[[Klick]]\n\n[[Bild ph-dopplerlicht]]\n\n| Der Stern … | Wellen | Linien rücken |\n| kommt näher | [[+]] kürzer | [[+]] zum Blauen |\n| fährt weg | [[+]] länger | [[+]] zum Roten (**Rot­verschie­bung**) |\n\n[[Klick]]\n\n**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern. Der Stern „eiert“, und seine Linien wandern im Takt hin und her. So entdeckte man 1995 den ersten Planeten bei einem sonnenähnlichen Stern (Nobelpreis 2019).\n\n[[Klick]]\n\n**Das Universum dehnt sich aus:** Bei fernen Galaxien rücken die Linien fast immer zum Roten, und zwar umso mehr, je weiter sie weg sind (Hubble 1929).\n\n[[Klick]]\n\n| Doppler im Alltag | Was wird gemessen? |\n| Radarpistole | [[+]] Tempo von Autos |\n| Ultraschall beim Arzt | [[+]] Tempo des Blutes |\n| Wetterradar | [[+]] Bewegung des Regens |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Doppler-Effekt",
+    "titel": "Übung 3: Doppler-Effekt",
     "aufgaben": [
-     "ph1-sc-doppler-mc",
-     "ph1-sc-modellflug-tab",
-     "ph1-sc-exoplanet-mc"
+     "ph1-sc-motorrad-tab",
+     "ph1-sc-doppler-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Schall | Longitu­dinal­welle, 340 m/s in Luft, kein Schall im Vakuum |\n> | Tonhöhe, Lautstärke | Frequenz, Amplitude; Ton / Klang (Obertöne) / Geräusch |\n> | Schallpegel | L = 10 lg(I/I₀) dB; ×10 = +10 dB, ×2 = +3 dB; ab 85 dB Gehörschutz |\n> | Hörfläche | Ohr am empfindlichsten bei 2 bis 5 kHz |\n> | Doppler | Zufahrt höher f₀·c/(c − v), Wegfahrt tiefer f₀·c/(c + v) |\n> | Rot­verschie­bung | Galaxien entfernen sich, Universum dehnt sich aus |\n\n**Rückblick:** 50 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?"
+    "text": "> | Begriff | Das Wichtigste |\n> | Schall | Längswelle, in Luft 340 m/s, im Vakuum keiner |\n> | Tonhöhe | Frequenz |\n> | Lautstärke | Amplitude |\n> | Ton, Klang, Geräusch | Sinuskurve; Grundton mit Obertönen; kein festes Muster |\n> | Schallpegel | mal 10: + 10 dB; mal 2: + 3 dB; ab 85 dB Gehörschutz |\n> | Doppler-Effekt | nähern: höher, f₀ · [[c | c − v]]; entfernen: tiefer, f₀ · [[c | c + v]] |\n> | Rot­verschie­bung | Galaxien entfernen sich, das Universum dehnt sich aus |\n\n**Rückblick:** 100 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-sc-st-echo",
+     "ph1-sc-exoplanet-mc",
      "ph1-sc-st-luecke",
      "ph1-sc-st-stellung-mc"
     ]

@@ -1,226 +1,462 @@
-"""Physik Modul 1, Themengebiet Wellen: Lernpfade „Wellen“ und „Schall und Doppler-Effekt“ (30.12.2026).
-Wellen, Akustik, Doppler-Effekt. Quelle: Skriptum Wellen_2026. Aufgaben ph1-wl-*, ph1-sc-*.
-Animationen welle, saite, dezibel, doppler. Bilder ph-wellenarten, ph-dopplerlicht."""
+"""Physik Modul 1, Themengebiet Wellen: Lernpfade „Wellen“ und „Schall und Doppler-Effekt“.
+Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
+Quelle: Skriptum Wellen_2026. Aufgaben ph1-wl-*, ph1-sc-*.
+Animationen ententeich, querlaengs, seilwelle, antischall, geigensaite, lautsprecher, froschteich, zughupe (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
 
-g_interferenz = [
- {'x': 'Ort x in m', 'y': 'y', 'xmax': 4, 'ymax': 2.5, 'ymin': -2.5, 'xstep': 1, 'ystep': 1,
-  'kurven': [{'f': 'sin(3.1416*x)', 'von': 0, 'bis': 4, 'name': 'Welle 1', 'farbe': '#1f4e9e'}, {'f': 'sin(3.1416*x)+0.001', 'von': 0, 'bis': 4, 'name': 'Welle 2 (Gangunterschied 0)', 'farbe': '#c0392b'}, {'f': '2*sin(3.1416*x)', 'von': 0, 'bis': 4, 'name': 'Summe: doppelte Amplitude', 'farbe': '#2e7d32'}],
-  'unter': 'Konstruktive Interferenz: Berg trifft Berg (Gangunterschied 0, λ, 2λ, …). Die Summe hat die doppelte Amplitude.'},
- {'x': 'Ort x in m', 'y': 'y', 'xmax': 4, 'ymax': 2.5, 'ymin': -2.5, 'xstep': 1, 'ystep': 1,
-  'kurven': [{'f': 'sin(3.1416*x)', 'von': 0, 'bis': 4, 'name': 'Welle 1', 'farbe': '#1f4e9e'}, {'f': '-sin(3.1416*x)', 'von': 0, 'bis': 4, 'name': 'Welle 2 (um λ/2 verschoben)', 'farbe': '#c0392b'}, {'f': '0*x', 'von': 0, 'bis': 4, 'name': 'Summe: Ruhe', 'farbe': '#2e7d32'}],
-  'unter': 'Destruktive Interferenz: Berg trifft Tal (Gangunterschied λ/2, 3λ/2, …). Die Wellen löschen einander aus.'},
-]
-g_klang = [
- {'x': 't in ms', 'y': 'Druck', 'xmax': 4, 'ymax': 2, 'ymin': -2, 'xstep': 1, 'ystep': 1,
-  'kurven': [{'f': 'sin(3.1416*x)', 'von': 0, 'bis': 4, 'name': 'Ton (Stimmgabel)', 'farbe': '#1f4e9e'},
-             {'f': 'sin(3.1416*x)+0.5*sin(6.2832*x)+0.3*sin(9.4248*x)', 'von': 0, 'bis': 4, 'name': 'Klang (Grundton + Obertöne)', 'farbe': '#2e7d32'},
-             {'f': '0.5*sin(11*x)+0.4*sin(17.3*x)+0.3*sin(29.1*x)+0.3*sin(5.3*x)', 'von': 0, 'bis': 4, 'name': 'Geräusch', 'farbe': '#c0392b'}],
-  'unter': 'Ton: eine Sinusschwingung. Klang: Grundton mit Obertönen (ganzzahlige Vielfache der Grundfrequenz). Geräusch: unregelmäßig, kein fester Takt.'},
-]
-
 # =====================================================================================================================
 # WELLEN 1: Wellen
 # =====================================================================================================================
-T('Nimmt die Welle das Holzstück mit?', """**Ein Holzstück treibt auf einem Teich. Du wirfst einen Stein hinein, die Wellen laufen zum Holz.** Was glaubst du: Schwimmt das Holzstück mit der Welle zum Ufer?
+T('Nimmt die Welle die Ente mit?', """**Eine Ente schwimmt am Teich. Du wirfst einen Stein ins Wasser. Trägt die Welle sie ans Ufer?** Was glaubst du?
 
-> **Mini-Experiment:** Ein langes Seil oder eine Spiralfeder (Slinky) auf dem Boden, ein Ende festhalten lassen. Einmal seitlich schlagen: ein Wellenberg läuft los. Die Feder zusammendrücken und loslassen: eine Verdichtung läuft durch. Das Seil selbst bleibt, wo es ist.
-
-[[Klick]]
-
-Nein. Die Welle **hebt und senkt** das Holz, aber sie nimmt es nicht mit. Genauso bei der La-Ola im Stadion: Die Welle läuft um das Stadion, die Leute bleiben auf ihren Plätzen. Was wandert, ist die **Bewegung**, nicht das Material.
-
-> **Welle:** Eine Welle ist eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.
-
-[[Bild ph-wellenarten]]
-
-> | Wellenart | Teilchen schwingen … |
-> | **Transversalwelle** (Querwelle): Seil, Wasser, La-Ola, Licht | quer zur Ausbreitung |
-> | **Longitudinalwelle** (Längswelle): Schall, Spiralfeder, Stau | längs der Ausbreitung |""")
-
-T('Messstation: Seilwelle vermessen', """**Wie hängen Frequenz, Wellenlänge und Tempo zusammen?** Miss es am Seil.
-
-[[Animation welle]]
-
-**So gehst du vor:** Stell 1 Hz ein, halte die Bewegung an und lies am Maßstab die **Wellenlänge λ** ab (Abstand zweier Berge). Trag ein. Dann 2 Hz und 3 Hz. Dann das schwere Seil. Beobachte den Korken: Fährt er mit?
+[[Animation ententeich]]
 
 [[Klick]]
 
-> **Grundgrößen einer Welle:**
-> | Größe | Bedeutung |
-> | Amplitude | größte Auslenkung |
-> | Wellenlänge λ („lambda“) | Abstand zweier Berge (m) |
-> | T und f = 1/T | wie bei der Schwingung |
-> | Geschwindigkeit c | Tempo eines Bergs (m/s) |
+| nach | 1. Wellenberg | Ente |
+| 0 s | [[+]] 0 m | [[+]] 4 m |
+| 2 s | [[+]] 4 m | [[+]] 4 m |
+| 3,6 s | [[+]] 8 m | [[+]] 4 m |
 
-In einer Schwingungsdauer T rückt der Wellenberg genau um eine Wellenlänge weiter: c = λ / T, und mit f = 1/T:
+[[Klick]]
+
+Nein. Die Ente geht nur **auf und ab**. Genauso bei der La-Ola im Stadion: Die Welle läuft herum, die Leute bleiben auf ihren Plätzen.
+
+[[Klick]]
+
+> **Welle:** eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.
+
+[[Klick]]
+
+**Wie viel Energie?** Hohe und schnelle Wellen tragen mehr.
+
+| Welle | Energie |
+| doppelte Amplitude | [[+]] 2² = 4-mal so viel |
+| doppelte Frequenz | [[+]] 2² = 4-mal so viel |""")
+
+T('Quer oder längs?', """**Oben ein Seil, unten eine Spiralfeder. Was ist gleich, was ist verschieden?**
+
+[[Animation querlaengs]]
+
+[[Klick]]
+
+| | quer | längs |
+| Name | [[+]] Transversalwelle | [[+]] Longitudinalwelle |
+| Man sieht | [[+]] Berge und Täler | [[+]] dichte und dünne Stellen |
+| Beispiele | [[+]] Seil, Wasser, Licht | [[+]] Schall, Feder |
+
+[[Klick]]
+
+> **Wellenarten:**
+> | Art | Die Teilchen schwingen … |
+> | **Transversalwelle** (Querwelle) | quer zur Laufrichtung |
+> | **Longitudinalwelle** (Längswelle) | in Laufrichtung vor und zurück |
+
+[[Klick]]
+
+**Mini-Experiment:** Ein langes Seil auf den Boden legen, ein Ende festhalten lassen und einmal seitlich schlagen. Ein Berg läuft los, das Seil bleibt.""")
+
+T('Schneller schütteln', """**Mia schüttelt das Seil doppelt so schnell. Läuft die Welle dann auch doppelt so schnell?** Was glaubst du?
+
+[[Animation seilwelle]]
+
+[[Klick]]
+
+| Frequenz f | Wellenlänge λ | Tempo c |
+| 1 Hz | [[+]] 4 m | [[+]] 4 m/s |
+| 2 Hz | [[+]] 2 m | [[+]] 4 m/s |
+| 4 Hz | [[+]] 1 m | [[+]] 4 m/s |
+
+[[Klick]]
+
+Nein. Das Tempo bleibt gleich, aber die Berge rücken **zusammen**. Der griechische Buchstabe λ heißt „Lambda“.
+
+[[Klick]]
+
+**Zahlenbeispiel** mit 2 Hz: In einer Schwingungsdauer rückt die Welle genau eine Wellenlänge weiter.
+
+~ T = 0,5 s
+~ λ = 2 m
+~ c = [[Weg | Zeit]] [[+]] = [[λ | T]] [[+]] = [[2 m | 0,5 s]] [[+]] = 4 m/s""")
+
+T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**
+
+[[Klick]]
+
+~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧
+
+[[Klick]]
 
 > **Wellengleichung:**
 > ~ c = λ · f
-> Die Geschwindigkeit c hängt nur vom **Medium** ab (Seil, Luft, Wasser), nicht von der Frequenz. Darum gilt: **doppelte Frequenz, halbe Wellenlänge.**
-
-| Welle | c |
-| Schall in Luft | 340 m/s |
-| Schall in Wasser | 1400 m/s |
-| Licht, Funk | 300 000 km/s |
-
-**Beispiel:** Dein WLAN funkt mit 2,4 GHz. λ = c / f = 3 · 10⁸ : 2,4 · 10⁹ = 0,125 m = **12,5 cm**. Der Kammerton a (440 Hz) hat in Luft λ = 340 : 440 = 0,77 m, unter Wasser 1400 : 440 = 3,2 m.""")
-
-A('Übung 1: Wellengleichung', ['wl-arten', 'wl-lambda-graph', 'ph1-wl-fledermaus'])
-
-T('Zwei Wellen treffen sich: Interferenz', """**Kopfhörer mit Geräuschunterdrückung lassen den Lärm im Zug fast verschwinden.** Wie kann man Schall mit Schall „wegzaubern“?
-
-Treffen zwei Wellen am selben Ort zusammen, **addieren sich ihre Auslenkungen**. Das heißt Interferenz.
-
-[[Grafik 1]]
-
-[[Grafik 2]]
-
-> **Interferenz:**
-> | Interferenz | Gangunterschied |
-> | **konstruktiv**: Berg auf Berg, Verstärkung | 0, λ, 2λ, … |
-> | **destruktiv**: Berg auf Tal, Auslöschung | λ/2, 3λ/2, … |
-
-**Antischall:** Das Mikrofon am Kopfhörer nimmt den Lärm auf, die Elektronik erzeugt eine Gegenwelle mit vertauschtem Berg und Tal. Am Ohr trifft Berg auf Tal: destruktive Interferenz, der Lärm wird leise. Das klappt gut bei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug), schlecht bei schnellen Änderungen (Stimmen).
-
-Zwei Töne mit fast gleicher Frequenz wechseln zwischen Verstärkung und Auslöschung: Man hört ein An- und Abschwellen, die **Schwebung**. So stimmen Musiker ihre Instrumente: Die Schwebung verschwindet, wenn beide gleich hoch klingen.""", g_interferenz)
-
-T('Messstation: die Geigensaite', """**Eine Geige hat nur vier Saiten. Wie macht die Geigerin daraus Dutzende verschiedene Töne?**
-
-Eine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überlagert sich mit sich selbst. Bei passender Frequenz entsteht eine **stehende Welle**: Manche Stellen bleiben immer in Ruhe (**Knoten**), andere schwingen am stärksten (**Bäuche**).
-
-[[Animation saite]]
-
-**So gehst du vor:** Schau dir die Grundschwingung an und zähle Knoten und Bäuche. Wie viele halbe Wellenlängen passen auf die Saite? Dann die 2., 3. und 4. Oberschwingung. Zum Schluss: Saite verkürzen (Finger auf das Griffbrett).
+> [[Skizze ph-welle]]
+> | Zeichen | Bedeutung |
+> | λ | Wellenlänge: Abstand von Berg zu Berg in m |
+> | f | Frequenz in Hz |
+> | c | Ausbreitungsgeschwindigkeit in m/s |
+> c hängt nur vom **Medium** ab. Doppelte Frequenz heißt also halbe Wellenlänge.
 
 [[Klick]]
 
-> **Stehende Welle:** Zwei gleiche, gegenläufige Wellen (hinlaufend und reflektiert) überlagern sich. Knoten und Bäuche bleiben am Ort. Der Abstand zweier Knoten ist **λ/2**.
-> **Eigenfrequenzen einer Saite** der Länge L (beide Enden fest):
-> ~ f_n = n · c / (2 · L)    n = 1, 2, 3, …
-> Grundschwingung n = 1: eine halbe Wellenlänge passt auf die Saite, λ₁ = 2L. Obertöne: 2 f₁, 3 f₁, …
+| Welle | c |
+| Schall in Luft | [[+]] 340 m/s |
+| Schall in Wasser | [[+]] 1400 m/s |
+| Licht und Funk | [[+]] 300 000 000 m/s |
 
-**Beispiel a-Saite:** L = 33 cm, c = 290 m/s. λ₁ = 2 · 0,33 = 0,66 m, f₁ = 290 : 0,66 ≈ **440 Hz**, der Kammerton a, nach dem sich das ganze Orchester stimmt. Setzt die Geigerin den Finger so auf, dass nur noch 22 cm schwingen (zwei Drittel), hört man 660 Hz. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.
+[[Klick]]
 
-Das Gleiche passiert in Flöten und Orgelpfeifen mit der Luftsäule, in der Mikrowelle (Drehteller, weil Knoten kalt bleiben) und in jedem WLAN-Zimmer.""")
+**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?
 
-A('Übung 2: Interferenz und Saite', ['ph1-wl-interferenz-mc', 'ph1-wl-bass-tab', 'ph1-wl-knoten-mc'])
+~ c = 3 · 10⁸ m/s
+~ f = 2,4 · 10⁹ Hz
+~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m
+
+Das sind 12,5 cm, etwa so lang wie dein Handy.""")
+
+A('Übung 1: Wellen ablesen', ['wl-arten', 'ph1-wl-seile-tab'])
+
+T('Lärm mit Lärm auslöschen', """**Im Zug brummt es. Ein guter Kopfhörer macht zusätzlichen Schall, und es wird leiser. Wie geht das?** Schalte um.
+
+[[Animation antischall]]
+
+[[Klick]]
+
+Treffen sich zwei Wellen, **addieren** sich ihre Auslenkungen. Das heißt **Interferenz**.
+
+| | Lärm | Gegenwelle | am Ohr |
+| Berg auf Tal | +1 | −1 | [[+]] 0 |
+| Berg auf Berg | +1 | +1 | [[+]] +2 |
+
+[[Klick]]
+
+Bei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug) klappt das gut. Stimmen ändern sich zu schnell.""")
+
+T('Zwei Arten von Interferenz', """**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**
+
+[[Klick]]
+
+[[Bild ph-interferenz]]
+
+| Welle 2 ist verschoben um | Es trifft |
+| 0 | [[+]] Berg auf Berg |
+| [[λ | 2]] | [[+]] Berg auf Tal |
+| λ | [[+]] Berg auf Berg |
+
+Diese Verschiebung heißt **Gangunterschied**.
+
+[[Klick]]
+
+> | Interferenz | Gangunterschied | Ergebnis |
+> | **konstruktiv** | 0, λ, 2λ, … | Verstärkung |
+> | **destruktiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |
+
+[[Klick]]
+
+**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet.""")
+
+T('Die Geigensaite', """**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**
+
+[[Animation geigensaite]]
+
+[[Klick]]
+
+Die Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.
+
+| Bild | Knoten | Wellenlänge | Frequenz |
+| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |
+| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |
+| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |
+
+[[Klick]]
+
+**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.
+
+[[Klick]]
+
+**Zahlenbeispiel:** die ganze Saite, ein Bauch.
+
+~ L = 0,33 m
+~ λ = 2 · L [[+]] = 0,66 m
+~ c = 290 m/s
+~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz
+
+Das ist der Kammerton a, nach dem sich das ganze Orchester stimmt.""")
+
+T('Eigenfrequenzen einer Saite', """**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.
+
+[[Klick]]
+
+[[Bild ph-saiten]]
+
+| Bäuche n | Wellenlänge | Frequenz |
+| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |
+| 2 | [[+]] L | [[+]] 2 · f₁ |
+| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |
+| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |
+
+[[Klick]]
+
+> **Saite, an beiden Enden fest:**
+> ~ f = n · [[c | 2 · L]]
+> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.
+
+[[Klick]]
+
+| So wird der Ton höher | Warum |
+| Finger auf die Saite | [[+]] L wird kleiner |
+| Saite stärker spannen | [[+]] c wird größer |
+| dünnere Saite | [[+]] c wird größer |
+
+[[Klick]]
+
+Dasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht.""")
+
+A('Übung 2: Interferenz und Saite', ['ph1-wl-summe-tab', 'ph1-wl-knoten-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Welle | Schwingung breitet sich aus; transportiert Energie, keine Materie |
-> | transversal / longitudinal | quer (Seil, Licht) / längs (Schall, Feder) |
+> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |
+> | transversal | Teilchen schwingen quer (Seil, Licht) |
+> | longitudinal | Teilchen schwingen längs (Schall, Feder) |
 > | Wellengleichung | c = λ · f; c hängt nur vom Medium ab |
-> | Interferenz | Auslenkungen addieren sich; Berg + Berg verstärkt, Berg + Tal löscht aus |
-> | stehende Welle | Knoten und Bäuche fest; Knotenabstand λ/2 |
-> | Saite | f_n = n · c / (2L); Grundschwingung λ₁ = 2L |
+> | Interferenz | Auslenkungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |
+> | stehende Welle | Knoten in Ruhe; Knotenabstand ist eine halbe Wellenlänge |
+> | Saite | f = n · [[c | 2 · L]] |
 
-**Rückblick:** Das Holzstück am Teich: Was hast du am Anfang vermutet? Erkläre jetzt in einem Satz, was eine Welle transportiert und was nicht.
+**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.
 
-**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]].""")
+**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]].""")
 
-A('Selbsttest', ['ph1-wl-st-wasser', 'ph1-wl-st-luecke', 'ph1-wl-st-stellung-mc'])
+A('Selbsttest', ['ph1-wl-st-luecke', 'ph1-wl-interferenz-mc', 'ph1-wl-st-stellung-mc'])
 
 PF('wellen', 'Wellen',
-   'Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Geigensaite.',
+   'Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite.',
    'Wellen')
-PK('wellen', 'Wellen', ['wl-schall', 'ph1-pk-wl-handy', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-harfe', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
+PK('wellen', 'Wellen', ['wl-lambda-graph', 'wl-schall', 'ph1-wl-fledermaus', 'ph1-wl-st-wasser', 'ph1-pk-wl-handy', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-harfe', 'ph1-wl-bass-tab', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
 
 # =====================================================================================================================
 # WELLEN 2: Schall und Doppler-Effekt
 # =====================================================================================================================
-T('Musik aus der Flasche', """**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet.** Welche klingt tiefer? Was glaubst du? Probiere es aus.
+T('Musik aus der Flasche', """**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet. Welche klingt tiefer?** Probiere es aus.
 
 [[Klick]]
 
-Die fast **leere** klingt tiefer. Beim Blasen schwingt die Luft in der Flasche. Eine lange Luftsäule schwingt langsamer als eine kurze, so wie ein langes Pendel. Diese Schwingung läuft als **Schallwelle** zu deinem Ohr, und je langsamer sie ist, desto tiefer ist der Ton.
+[[Bild ph-flaschen]]
 
-> **Schall** ist eine **Longitudinalwelle**: Die Luftteilchen schwingen hin und her, Verdichtungen und Verdünnungen laufen mit 340 m/s durch die Luft (in Wasser 1400 m/s, in Stahl 5000 m/s). Im Vakuum gibt es keinen Schall, weil nichts schwingen kann.
-> | Was wir hören | Was physikalisch dahintersteckt |
-> | Tonhöhe | Frequenz (hoch: hohe Frequenz) |
-> | Lautstärke | Amplitude |
-> | Hörbereich | etwa 20 Hz bis 20 kHz (im Alter weniger) |
-
-> **Mini-Experiment:** Lineal an der Tischkante festhalten und anschnipsen. Kürzer herausstehen lassen: schneller, höher. Länger: langsamer, tiefer.
-
-[[Grafik 1]]
-
-> **Ton:** eine Sinusschwingung (Stimmgabel). **Klang:** Grundton und Obertöne mit ganzzahligen Vielfachen der Grundfrequenz (Gitarre, Stimme). **Geräusch:** unregelmäßig (Rauschen, Rascheln).
-
-**Klangfarbe:** Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer genau gleich hoch spricht. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.""", g_klang)
-
-T('Messstation: Wie laut sind 50 Frösche?', """**Am Teich quakt ein Frosch. Dann zwei, dann zehn, dann hundert.** Wie laut wird es? Was glaubst du: Klingen 10 Frösche zehnmal so laut wie einer?
-
-[[Animation dezibel]]
-
-**So gehst du vor:** Trag den Pegel für 1, 2, 4, 10, 50 und 100 Frösche in die Tabelle ein. Um wie viel dB steigt er bei doppelt so vielen? Bei zehnmal so vielen?
+| | fast voll | fast leer |
+| Luftsäule | [[+]] kurz | [[+]] lang |
+| schwingt | [[+]] schnell | [[+]] langsam |
+| Ton | [[+]] hoch | [[+]] tief |
 
 [[Klick]]
 
-Die **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Frösche, 10-fache Intensität. Das Ohr empfindet das aber nicht als zehnmal so laut, sondern nur als **einen Schritt lauter** (Weber-Fechner-Gesetz). Darum rechnet man mit dem Logarithmus.
+Beim Blasen schwingt die **Luft** in der Flasche, nicht das Glas. Lange Luftsäulen schwingen langsam, so wie lange Pendel.
+
+[[Klick]]
+
+**Mini-Experiment:** Ein Lineal über die Tischkante halten und anschnipsen. Kürzer herausstehen lassen: schneller, höher.""")
+
+T('Wie kommt der Ton zum Ohr?', """**Was passiert zwischen Lautsprecher und Ohr?** Vergleiche die drei Töne.
+
+[[Animation lautsprecher]]
+
+[[Klick]]
+
+Der Lautsprecher drückt die Luft im Takt zusammen. Dichte und dünne Stellen laufen zum Ohr: **Schall ist eine Longitudinalwelle.**
+
+[[Klick]]
+
+| Was wir hören | Was dahintersteckt |
+| Tonhöhe | [[+]] Frequenz |
+| Lautstärke | [[+]] Amplitude |
+
+[[Klick]]
+
+**Zahlenbeispiel:** Beim tiefen Ton dauert eine Schwingung 4 ms.
+
+~ T = 4 ms [[+]] = 0,004 s
+~ f = [[1 | T]] [[+]] = [[1 | 0,004]] [[+]] = 250 Hz
+
+[[Klick]]
+
+> **Schall** braucht ein **Medium**: In Luft läuft er mit 340 m/s, in Wasser mit 1400 m/s, in Stahl mit 5000 m/s. Im Vakuum gibt es keinen Schall.
+> Menschen hören etwa **20 Hz bis 20 000 Hz**, im Alter weniger.""")
+
+T('Ton, Klang, Geräusch', """**Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer gleich hoch spricht. Woran?**
+
+[[Klick]]
+
+[[Bild ph-tonklang]]
+
+| | Kurve | Beispiel |
+| Ton | [[+]] eine Sinuskurve | [[+]] Stimmgabel |
+| Klang | [[+]] Muster, das sich wiederholt | [[+]] Gitarre, Stimme |
+| Geräusch | [[+]] kein festes Muster | [[+]] Rauschen, Rascheln |
+
+[[Klick]]
+
+> **Klang** ist Grundton plus **Obertöne** (2-, 3-, 4-fache Frequenz …). Welche Obertöne wie stark mitklingen, macht die **Klangfarbe**.
+
+Daran erkennst du die Stimme.""")
+
+A('Übung 1: Töne', ['ph1-sc-flasche-mc', 'ph1-sc-schirm-tab'])
+
+T('Wie laut sind 100 Frösche?', """**Am Teich quakt ein Frosch, dann zwei, dann zehn, dann hundert. Ist es dann hundertmal so laut?** Was glaubst du?
+
+[[Animation froschteich]]
+
+[[Klick]]
+
+| Frösche | Intensität | Pegel |
+| 1 | 1-fach | [[+]] 50 dB |
+| 2 | 2-fach | [[+]] 53 dB |
+| 10 | 10-fach | [[+]] 60 dB |
+| 20 | 20-fach | [[+]] 63 dB |
+| 100 | 100-fach | [[+]] 70 dB |
+
+[[Klick]]
+
+Zehnmal so viele Frösche empfindet das Ohr nur als **einen Schritt lauter**. Darum misst man die Lautstärke in **Dezibel**.
+
+[[Klick]]
 
 > **Schallpegel:**
-> ~ L = 10 · lg(I / I₀) dB    mit I₀ = 10⁻¹² W/m² (Hörschwelle)
-> Zehnfache Intensität: **+10 dB**. Doppelte Intensität: **+3 dB**. Halbe Intensität: −3 dB.
-
-| Schallquelle | Pegel |
-| Hörschwelle | 0 dB |
-| Flüstern | 20 bis 30 dB |
-| Gespräch | 60 dB |
-| starker Verkehr | 80 dB |
-| Disco, Presslufthammer | 100 bis 110 dB |
-| Schmerzgrenze | 130 dB |
-
-Ab etwa **85 dB** schadet dauernder Lärm dem Gehör: Gehörschutz ist Pflicht. Kopfhörer am Anschlag schaffen 100 dB.
-
-**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz: Dort wecken sie uns am sichersten, und das mit einer kleinen Batterie.""")
-
-A('Übung 1: Schall und Lautstärke', ['ph1-sc-flasche-mc', 'ph1-sc-pegel-tab', 'ph1-sc-klang-zuord'])
-
-T('Messstation: der hupende Zug', """**Du stehst am Bahnsteig, ein Schnellzug rast hupend durch.** Tüüüü-tööööö: Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Lokführer eine zweite Hupe?
-
-[[Animation doppler]]
-
-**So gehst du vor:** Lass den Zug stehen (v = 0): Die Wellenberge sind überall gleich weit auseinander. Dann 40 m/s: Vergleiche die Abstände vor und hinter dem Zug, und die Frequenzen, die Mia und Tom hören. Zum Schluss der Düsenzug: Schieb v über 340 m/s.
+> | Intensität | Pegel |
+> | mal 2 | + 3 dB |
+> | mal 10 | + 10 dB |
+> | mal 100 | + 20 dB |
+> ~ L = 10 · lg([[I | I₀]]) dB
+> I ist die Schallintensität (Leistung pro Quadratmeter), I₀ = 10⁻¹² W/m² die Hörschwelle.
 
 [[Klick]]
 
-Nein, die Hupe sendet immer denselben Ton, in gleichen Zeitabständen einen Wellenberg nach dem anderen. Fährt der Zug, startet jeder neue Berg ein Stück weiter vorne: **Vorne liegen die Berge dichter** (kürzere Wellenlänge, höherer Ton), hinten weiter auseinander (tieferer Ton).
+**Nachgerechnet** für einen Frosch mit 10⁻⁷ W/m²:
 
-> **Doppler-Effekt:** Nähern sich Quelle und Beobachter einander, hört man einen höheren Ton, entfernen sie sich, einen tieferen.
-> ~ Quelle nähert sich:    f = f₀ · c / (c − v)
-> ~ Quelle entfernt sich:    f = f₀ · c / (c + v)
+~ L = 10 · lg([[10⁻⁷ | 10⁻¹²]]) [[+]] = 10 · lg(10⁵) [[+]] = 10 · 5 [[+]] = 50 dB""")
 
-**Beispiel:** 144 km/h = 40 m/s, Hupe 400 Hz. Zufahrt: 400 · 340 : 300 = **453 Hz**. Wegfahrt: 400 · 340 : 380 = **358 Hz**. Der Ton springt um fast 100 Hz nach unten, das sind in der Musik vier Halbtöne.
+T('Ab wann wird es gefährlich?', """**Kopfhörer am Anschlag: schlimm oder egal?**
 
-**Schallmauer:** Ist das Flugzeug so schnell wie der Schall, türmen sich alle Wellenberge vor ihm auf. Bei Überschall bleibt ein Kegel zurück, der als **Überschallknall** über den Boden fegt.
+[[Klick]]
 
-**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die dunklen Linien in ihrem Spektrum rücken zum Roten (**Rotverschiebung**). Kommt sie näher, rücken sie zum Blauen.
+[[Bild ph-dezibel]]
+
+Ab **85 dB** schadet dauernder Lärm dem Gehör. Zerstörte Hörzellen wachsen nicht nach.
+
+| Pegel | höchstens pro Tag |
+| 85 dB | [[+]] 8 Stunden |
+| 88 dB | [[+]] 4 Stunden |
+| 91 dB | [[+]] 2 Stunden |
+| 100 dB | [[+]] 15 Minuten |
+
+3 dB mehr heißt doppelte Intensität, also halbe Zeit.
+
+[[Klick]]
+
+**Hörfläche:** Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei). Sehr tiefe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz.""")
+
+A('Übung 2: Lautstärke', ['ph1-pk-sc-db-tab', 'ph1-sc-klang-zuord'])
+
+T('Der hupende Zug', """**Ein Schnellzug rast hupend durch den Bahnhof: Tüüüü-tööööö. Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Zug zwei Hupen?** Was glaubst du?
+
+[[Animation zughupe]]
+
+[[Klick]]
+
+| | Wellenberge | Tom hört |
+| Zug steht | überall gleich weit | [[+]] 400 Hz |
+| Zug kommt | [[+]] dicht | [[+]] 453 Hz |
+| Zug fährt weg | [[+]] weit auseinander | [[+]] 358 Hz |
+
+[[Klick]]
+
+Nein. Die Hupe macht immer denselben Ton. Aber jeder neue Wellenberg startet ein Stück weiter vorne: **Vorne liegen sie dichter, hinten weiter auseinander.**
+
+[[Klick]]
+
+> **Doppler-Effekt:**
+> [[Skizze ph-mb-doppler]]
+> Quelle kommt näher: **höherer** Ton. Quelle entfernt sich: **tieferer** Ton.""")
+
+T('Den Doppler-Effekt berechnen', """**Um wie viel höher ist der Ton?** Schau eine Sekunde lang zu, während der Zug mit 40 m/s auf Tom zufährt.
+
+[[Klick]]
+
+| In 1 Sekunde | |
+| Wellenberge aus der Hupe | [[+]] 400 |
+| Der Schall kommt weit | [[+]] 340 m |
+| Der Zug kommt weit | [[+]] 40 m |
+
+[[Klick]]
+
+Die 400 Berge haben also nur 340 m − 40 m = 300 m Platz.
+
+~ λ = [[300 m | 400]] [[+]] = 0,75 m
+~ f = [[c | λ]] [[+]] = [[340 | 0,75]] [[+]] ≈ 453 Hz
+
+[[Klick]]
+
+> | Die Quelle … | Tom hört |
+> | kommt näher | f = f₀ · [[c | c − v]] |
+> | entfernt sich | f = f₀ · [[c | c + v]] |
+> f₀ ist die Frequenz der Hupe, c die Schallgeschwindigkeit, v die Geschwindigkeit der Quelle.
+
+[[Klick]]
+
+**Und beim Wegfahren?**
+
+~ f₀ = 400 Hz
+~ c = 340 m/s
+~ v = 40 m/s
+~ f = 400 · [[340 | 340 + 40]] [[+]] = 400 · [[340 | 380]] [[+]] ≈ 358 Hz
+
+[[Klick]]
+
+**Schallmauer:** Fliegt ein Jet schneller als der Schall, türmen sich alle Wellenberge zu einem Kegel auf. Streift er dich, hörst du den **Überschallknall**. In der Animation: „Düsenjet“.""")
+
+T('Doppler bei den Sternen', """**Auch Licht ist eine Welle. Was passiert mit dem Licht eines Sterns, der sich bewegt?**
+
+[[Klick]]
 
 [[Bild ph-dopplerlicht]]
 
-**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern, der Stern „eiert“ ein wenig. Seine Linien wandern im Takt des Planeten hin und her, einmal zum Blauen, einmal zum Roten. So wurde 1995 der erste Planet bei einem sonnenähnlichen Stern entdeckt (51 Pegasi, Nobelpreis 2019).
+| Der Stern … | Wellen | Linien rücken |
+| kommt näher | [[+]] kürzer | [[+]] zum Blauen |
+| fährt weg | [[+]] länger | [[+]] zum Roten (**Rotverschiebung**) |
 
-Bei fernen Galaxien rücken die Linien fast immer nur zum Roten, und zwar umso stärker, je weiter sie weg sind: Der Raum **dehnt sich aus** (Hubble 1929). Weitere Anwendungen: Radarpistole der Polizei, Ultraschall-Messung des Blutflusses, Wetterradar.""")
+[[Klick]]
 
-A('Übung 2: Doppler-Effekt', ['ph1-sc-doppler-mc', 'ph1-sc-modellflug-tab', 'ph1-sc-exoplanet-mc'])
+**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern. Der Stern „eiert“, und seine Linien wandern im Takt hin und her. So entdeckte man 1995 den ersten Planeten bei einem sonnenähnlichen Stern (Nobelpreis 2019).
+
+[[Klick]]
+
+**Das Universum dehnt sich aus:** Bei fernen Galaxien rücken die Linien fast immer zum Roten, und zwar umso mehr, je weiter sie weg sind (Hubble 1929).
+
+[[Klick]]
+
+| Doppler im Alltag | Was wird gemessen? |
+| Radarpistole | [[+]] Tempo von Autos |
+| Ultraschall beim Arzt | [[+]] Tempo des Blutes |
+| Wetterradar | [[+]] Bewegung des Regens |""")
+
+A('Übung 3: Doppler-Effekt', ['ph1-sc-motorrad-tab', 'ph1-sc-doppler-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Schall | Longitudinalwelle, 340 m/s in Luft, kein Schall im Vakuum |
-> | Tonhöhe, Lautstärke | Frequenz, Amplitude; Ton / Klang (Obertöne) / Geräusch |
-> | Schallpegel | L = 10 lg(I/I₀) dB; ×10 = +10 dB, ×2 = +3 dB; ab 85 dB Gehörschutz |
-> | Hörfläche | Ohr am empfindlichsten bei 2 bis 5 kHz |
-> | Doppler | Zufahrt höher f₀·c/(c − v), Wegfahrt tiefer f₀·c/(c + v) |
-> | Rotverschiebung | Galaxien entfernen sich, Universum dehnt sich aus |
+> | Schall | Längswelle, in Luft 340 m/s, im Vakuum keiner |
+> | Tonhöhe | Frequenz |
+> | Lautstärke | Amplitude |
+> | Ton, Klang, Geräusch | Sinuskurve; Grundton mit Obertönen; kein festes Muster |
+> | Schallpegel | mal 10: + 10 dB; mal 2: + 3 dB; ab 85 dB Gehörschutz |
+> | Doppler-Effekt | nähern: höher, f₀ · [[c | c − v]]; entfernen: tiefer, f₀ · [[c | c + v]] |
+> | Rotverschiebung | Galaxien entfernen sich, das Universum dehnt sich aus |
 
-**Rückblick:** 50 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?""")
+**Rückblick:** 100 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?""")
 
-A('Selbsttest', ['ph1-sc-st-echo', 'ph1-sc-st-luecke', 'ph1-sc-st-stellung-mc'])
+A('Selbsttest', ['ph1-sc-exoplanet-mc', 'ph1-sc-st-luecke', 'ph1-sc-st-stellung-mc'])
 
 PF('schall', 'Schall und Doppler-Effekt',
-   'Musik aus der Flasche: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim hupenden Zug und beim Licht der Sterne.',
+   'Musik aus der Flasche, Tonhöhe und Lautstärke, Ton, Klang und Geräusch, Dezibel mit hundert Fröschen, Doppler-Effekt beim hupenden Zug und bei den Sternen.',
    'Wellen')
-PK('schall', 'Schall und Doppler-Effekt', ['wl-weltall', 'ph1-pk-sc-feuerwerk', 'ph1-pk-sc-db-tab', 'ph1-pk-sc-doppler', 'ph1-pk-sc-zuord', 'ph1-pk-sc-luecke', 'ph1-pk-sc-stellung-mc'], 'Wellen')
+PK('schall', 'Schall und Doppler-Effekt', ['wl-weltall', 'ph1-sc-st-echo', 'ph1-pk-sc-feuerwerk', 'ph1-sc-pegel-tab', 'ph1-sc-modellflug-tab', 'ph1-pk-sc-doppler', 'ph1-pk-sc-zuord', 'ph1-pk-sc-luecke', 'ph1-pk-sc-stellung-mc'], 'Wellen')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

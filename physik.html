@@ -2398,10 +2398,20 @@ const BANK=[
  fb:['','Masse kürzt sich heraus: μ · m · g = m · v²/r, also v = √(μ · g · r), unabhängig von m.','Rechne: √(0,4 · 10 · 50) = √200 ≈ 14 m/s = 50 km/h.','F_Z = m · v²/r wächst mit dem Quadrat der Geschwindigkeit.'],
  hint:'μ · m · g = m · v² / r, nach v auflösen.',lsg:'v_max = √(μ · g · r): trocken √(0,8 · 10 · 50) = 20 m/s = 72 km/h, nass √(0,4 · 10 · 50) ≈ 14 m/s = 50 km/h. Die Masse spielt keine Rolle. Bei Regen ist 70 zu schnell.'},
 /* ===== Schwingungen 1: Pendel und Schwingungen (v-ph1-schwingung) ===== */
+{id:'ph1-sw-lesen-tab',typ:'tabelle',m:1,th:'Schwingungen',ti:'Zwei Pendel im Diagramm',text:'Zwei Pendel schwingen gleichzeitig. Lies aus dem Diagramm ab.',
+ graph:{x:'t in s',y:'y in cm',xmax:6,ymax:5,ymin:-5,xstep:1,ystep:1,kurven:[{p:[[0.0,4.0],[0.083,3.94],[0.167,3.76],[0.25,3.46],[0.333,3.06],[0.417,2.57],[0.5,2.0],[0.583,1.37],[0.667,0.69],[0.75,0.0],[0.833,-0.69],[0.917,-1.37],[1.0,-2.0],[1.083,-2.57],[1.167,-3.06],[1.25,-3.46],[1.333,-3.76],[1.417,-3.94],[1.5,-4.0],[1.583,-3.94],[1.667,-3.76],[1.75,-3.46],[1.833,-3.06],[1.917,-2.57],[2.0,-2.0],[2.083,-1.37],[2.167,-0.69],[2.25,-0.0],[2.333,0.69],[2.417,1.37],[2.5,2.0],[2.583,2.57],[2.667,3.06],[2.75,3.46],[2.833,3.76],[2.917,3.94],[3.0,4.0],[3.083,3.94],[3.167,3.76],[3.25,3.46],[3.333,3.06],[3.417,2.57],[3.5,2.0],[3.583,1.37],[3.667,0.69],[3.75,0.0],[3.833,-0.69],[3.917,-1.37],[4.0,-2.0],[4.083,-2.57],[4.167,-3.06],[4.25,-3.46],[4.333,-3.76],[4.417,-3.94],[4.5,-4.0],[4.583,-3.94],[4.667,-3.76],[4.75,-3.46],[4.833,-3.06],[4.917,-2.57],[5.0,-2.0],[5.083,-1.37],[5.167,-0.69],[5.25,-0.0],[5.333,0.69],[5.417,1.37],[5.5,2.0],[5.583,2.57],[5.667,3.06],[5.75,3.46],[5.833,3.76],[5.917,3.94],[6.0,4.0]],name:'A',at:14,farbe:'#1f4e9e'},{p:[[0.0,2.0],[0.062,1.93],[0.125,1.73],[0.188,1.41],[0.25,1.0],[0.312,0.52],[0.375,0.0],[0.438,-0.52],[0.5,-1.0],[0.562,-1.41],[0.625,-1.73],[0.688,-1.93],[0.75,-2.0],[0.812,-1.93],[0.875,-1.73],[0.938,-1.41],[1.0,-1.0],[1.062,-0.52],[1.125,-0.0],[1.188,0.52],[1.25,1.0],[1.312,1.41],[1.375,1.73],[1.438,1.93],[1.5,2.0],[1.562,1.93],[1.625,1.73],[1.688,1.41],[1.75,1.0],[1.812,0.52],[1.875,0.0],[1.938,-0.52],[2.0,-1.0],[2.062,-1.41],[2.125,-1.73],[2.188,-1.93],[2.25,-2.0],[2.312,-1.93],[2.375,-1.73],[2.438,-1.41],[2.5,-1.0],[2.562,-0.52],[2.625,-0.0],[2.688,0.52],[2.75,1.0],[2.812,1.41],[2.875,1.73],[2.938,1.93],[3.0,2.0],[3.062,1.93],[3.125,1.73],[3.188,1.41],[3.25,1.0],[3.312,0.52],[3.375,0.0],[3.438,-0.52],[3.5,-1.0],[3.562,-1.41],[3.625,-1.73],[3.688,-1.93],[3.75,-2.0],[3.812,-1.93],[3.875,-1.73],[3.938,-1.41],[4.0,-1.0],[4.062,-0.52],[4.125,0.0],[4.188,0.52],[4.25,1.0],[4.312,1.41],[4.375,1.73],[4.438,1.93],[4.5,2.0],[4.562,1.93],[4.625,1.73],[4.688,1.41],[4.75,1.0],[4.812,0.52],[4.875,0.0],[4.938,-0.52],[5.0,-1.0],[5.062,-1.41],[5.125,-1.73],[5.188,-1.93],[5.25,-2.0],[5.312,-1.93],[5.375,-1.73],[5.438,-1.41],[5.5,-1.0],[5.562,-0.52],[5.625,0.0],[5.688,0.52],[5.75,1.0],[5.812,1.41],[5.875,1.73],[5.938,1.93],[6.0,2.0]],name:'B',at:9,farbe:'#d35400'}]},
+ tab:[['','Pendel A','Pendel B'],['Amplitude in cm','?4','?2'],['Schwingungsdauer T in s','?3','?1.5'],['Frequenz f in Hz','?0.33','?0.67']],gen:[0.15,0.15,0.1,0.05,0.02,0.03],fol:{4:'1/c2',5:'1/c3'},
+ fe:{0:[['8','Die Amplitude misst man von der Mitte bis ganz oben, nicht von unten bis oben.']],1:[['4','Von der Mitte bis ganz oben messen.']],2:[['1.5','Das ist erst ein halbes Hin und Her. Miss von Hochpunkt zu Hochpunkt.']],3:[['0.75','Das ist erst ein halbes Hin und Her. Miss von Hochpunkt zu Hochpunkt.']]},
+ hint:'T: von einem Hochpunkt zum nächsten. f = 1 : T.',lsg:'A: Amplitude 4 cm, T = 3 s, f = 1 : 3 = 0,33 Hz. B: Amplitude 2 cm, T = 1,5 s, f = 1 : 1,5 = 0,67 Hz. A braucht doppelt so lang, also ist sein Faden viermal so lang. Die Amplitude hat damit nichts zu tun.'},
 {id:'ph1-sw-pendel-tab',typ:'tabelle',m:1,th:'Schwingungen',ti:'Pendellänge und Schwingungsdauer',text:'Fadenpendel auf der Erde (g = 10 m/s², π² ≈ 10, also T = 2π√(l/g) ≈ 2 · √l). Fülle die Tabelle aus.',
  tab:[['Länge l','Schwingungsdauer T','Frequenz f'],['1 m','2,0 s','0,5 Hz'],['4 m','?4','?0.25'],['0,25 m','?1','?1']],gen:[0.1,0.02,0.1,0.05],fol:{1:'1/c0',3:'1/c2'},
  fe:{0:[['8','T wächst mit der Wurzel aus l: vierfache Länge, doppelte Schwingungsdauer.']],2:[['0.5','Viertel Länge: halbe Schwingungsdauer, also 1 s.']]},
  hint:'T ≈ 2 · √l; f = 1/T.',lsg:'4 m: T = 2 · √4 = 4 s, f = 0,25 Hz. 0,25 m: T = 2 · √0,25 = 1 s, f = 1 Hz. Vierfache Länge, doppelte Dauer.'},
+{id:'ph1-sw-feder-tab',typ:'tabelle',m:1,th:'Schwingungen',ti:'Welche Masse hängt an der Feder?',text:'An derselben Feder hängt zuerst eine Kugel mit 0,3 kg (blau), dann eine unbekannte Kugel (orange). Lies ab und schließe auf die Masse.',
+ graph:{x:'t in s',y:'y in cm',xmax:4,ymax:3,ymin:-3,xstep:0.5,ystep:1,kurven:[{p:[[0.0,0.0],[0.042,0.52],[0.083,1.0],[0.125,1.41],[0.167,1.73],[0.208,1.93],[0.25,2.0],[0.292,1.93],[0.333,1.73],[0.375,1.41],[0.417,1.0],[0.458,0.52],[0.5,0.0],[0.542,-0.52],[0.583,-1.0],[0.625,-1.41],[0.667,-1.73],[0.708,-1.93],[0.75,-2.0],[0.792,-1.93],[0.833,-1.73],[0.875,-1.41],[0.917,-1.0],[0.958,-0.52],[1.0,-0.0],[1.042,0.52],[1.083,1.0],[1.125,1.41],[1.167,1.73],[1.208,1.93],[1.25,2.0],[1.292,1.93],[1.333,1.73],[1.375,1.41],[1.417,1.0],[1.458,0.52],[1.5,0.0],[1.542,-0.52],[1.583,-1.0],[1.625,-1.41],[1.667,-1.73],[1.708,-1.93],[1.75,-2.0],[1.792,-1.93],[1.833,-1.73],[1.875,-1.41],[1.917,-1.0],[1.958,-0.52],[2.0,-0.0],[2.042,0.52],[2.083,1.0],[2.125,1.41],[2.167,1.73],[2.208,1.93],[2.25,2.0],[2.292,1.93],[2.333,1.73],[2.375,1.41],[2.417,1.0],[2.458,0.52],[2.5,0.0],[2.542,-0.52],[2.583,-1.0],[2.625,-1.41],[2.667,-1.73],[2.708,-1.93],[2.75,-2.0],[2.792,-1.93],[2.833,-1.73],[2.875,-1.41],[2.917,-1.0],[2.958,-0.52],[3.0,-0.0],[3.042,0.52],[3.083,1.0],[3.125,1.41],[3.167,1.73],[3.208,1.93],[3.25,2.0],[3.292,1.93],[3.333,1.73],[3.375,1.41],[3.417,1.0],[3.458,0.52],[3.5,0.0],[3.542,-0.52],[3.583,-1.0],[3.625,-1.41],[3.667,-1.73],[3.708,-1.93],[3.75,-2.0],[3.792,-1.93],[3.833,-1.73],[3.875,-1.41],[3.917,-1.0],[3.958,-0.52],[4.0,-0.0]],name:'0,3 kg',at:9,farbe:'#1f4e9e'},{p:[[0.0,0.0],[0.062,0.39],[0.125,0.77],[0.188,1.11],[0.25,1.41],[0.312,1.66],[0.375,1.85],[0.438,1.96],[0.5,2.0],[0.562,1.96],[0.625,1.85],[0.688,1.66],[0.75,1.41],[0.812,1.11],[0.875,0.77],[0.938,0.39],[1.0,0.0],[1.062,-0.39],[1.125,-0.77],[1.188,-1.11],[1.25,-1.41],[1.312,-1.66],[1.375,-1.85],[1.438,-1.96],[1.5,-2.0],[1.562,-1.96],[1.625,-1.85],[1.688,-1.66],[1.75,-1.41],[1.812,-1.11],[1.875,-0.77],[1.938,-0.39],[2.0,-0.0],[2.062,0.39],[2.125,0.77],[2.188,1.11],[2.25,1.41],[2.312,1.66],[2.375,1.85],[2.438,1.96],[2.5,2.0],[2.562,1.96],[2.625,1.85],[2.688,1.66],[2.75,1.41],[2.812,1.11],[2.875,0.77],[2.938,0.39],[3.0,0.0],[3.062,-0.39],[3.125,-0.77],[3.188,-1.11],[3.25,-1.41],[3.312,-1.66],[3.375,-1.85],[3.438,-1.96],[3.5,-2.0],[3.562,-1.96],[3.625,-1.85],[3.688,-1.66],[3.75,-1.41],[3.812,-1.11],[3.875,-0.77],[3.938,-0.39],[4.0,-0.0]],name:'? kg',at:44,farbe:'#d35400'}]},
+ tab:[['','blau','orange'],['Schwingungsdauer T in s','?1','?2'],['Masse m in kg','0,3','?1.2']],gen:[0.05,0.1,0.05],
+ fe:{2:[['0.6','Doppeltes T braucht mehr als die doppelte Masse. Denk an die Wurzel in der Formel.'],['0.15','Schwerere Kugeln schwingen langsamer, nicht schneller.'],['0.075','Schwerere Kugeln schwingen langsamer, nicht schneller.']]},
+ hint:'T = 2π · √(m/k): Wie viel mal größer muss m sein, damit die Wurzel doppelt so groß wird?',lsg:'Blau 1 s, orange 2 s. T wächst mit der Wurzel aus m. Für doppeltes T braucht man die vierfache Masse: 4 · 0,3 kg = 1,2 kg.'},
 {id:'ph1-sw-hopser-tab',typ:'tabelle',m:1,th:'Schwingungen',ti:'Baby im Türhopser',text:'Ein Türhopser ist ein Sitz, der an einer Feder in der Tür hängt. Ein Baby (8 kg) dehnt die Feder um 20 cm, dann beginnt es zu hüpfen (g = 10 N/kg, π ≈ 3,14).',
  tab:[['Größe','Wert'],['Federkonstante k in N/m','?400'],['Schwingungsdauer T = 2π · √(m/k) in s','?0.89'],['Eigenfrequenz f in Hz','?1.13'],['Hüpfer pro Minute','?68']],gen:[4,0.03,0.05,2.5],fol:{1:'6.28*sqrt(8/c0)',2:'1/c1',3:'60*c2'},
  fe:{0:[['4','Rechne die 20 cm in Meter um: k = 80 N : 0,2 m.'],['40','Kraft F = m · g = 80 N, dann k = 80 : 0,2.']],1:[['0.14','2π fehlt: T = 6,28 · √(8 : 400).']],2:[['0.89','f = 1 : T.']]},
@@ -2442,6 +2452,11 @@ const BANK=[
 {id:'ph1-rs-kurve-klick',typ:'klick',m:1,th:'Schwingungen',ti:'Resonanzkurve lesen',text:'Die Resonanzkurve eines Federpendels. Klick auf die Stelle, die die Eigenfrequenz des Pendels zeigt.',graph:{x:'Anregungsfrequenz f in Hz',y:'Amplitude in cm',xmax:4,ymax:10,xstep:1,ystep:2,kurven:[{f:'1/sqrt((1-(x/1.5)^2)^2+(0.12*x)^2)'}]},bereiche:[{x:[1.3,1.7],y:[4,10]}],
  fehl:[{x:[0,1],y:[0,3],t:'Hier wird das Pendel langsamer angeregt als seine Eigenfrequenz, es schwingt nur schwach mit.'},{x:[2.2,4],y:[0,3],t:'Hier wird viel zu schnell angeregt, das Pendel kommt kaum mit.'}],
  falsch:'Die Eigenfrequenz liegt dort, wo die Amplitude am größten ist.',hint:'Resonanz bei f = f₀.',lsg:'Das Maximum liegt bei 1,5 Hz: Dort stimmt die Anregungsfrequenz mit der Eigenfrequenz überein.'},
+{id:'ph1-rs-kurven-tab',typ:'tabelle',m:1,th:'Schwingungen',ti:'Autositz am Rüttelprüfstand',text:'Ein Autositz wird auf einem Prüfstand gerüttelt, einmal ohne und einmal mit Dämpfer. Lies aus dem Diagramm ab.',
+ graph:{x:'Rüttelfrequenz in Hz',y:'Amplitude in mm',xmax:8,ymax:12,xstep:1,ystep:2,kurven:[{p:[[0.0,2.0],[0.1,2.0],[0.2,2.01],[0.3,2.02],[0.4,2.04],[0.5,2.06],[0.6,2.08],[0.7,2.11],[0.8,2.15],[0.9,2.19],[1.0,2.24],[1.1,2.3],[1.2,2.37],[1.3,2.45],[1.4,2.54],[1.5,2.64],[1.6,2.76],[1.7,2.91],[1.8,3.07],[1.9,3.27],[2.0,3.5],[2.1,3.78],[2.2,4.12],[2.3,4.55],[2.4,5.08],[2.5,5.75],[2.6,6.59],[2.7,7.64],[2.8,8.82],[2.9,9.8],[3.0,10.0],[3.1,9.2],[3.2,7.88],[3.3,6.58],[3.4,5.5],[3.5,4.65],[3.6,3.99],[3.7,3.47],[3.8,3.05],[3.9,2.71],[4.0,2.43],[4.1,2.2],[4.2,2.0],[4.3,1.83],[4.4,1.68],[4.5,1.56],[4.6,1.44],[4.7,1.34],[4.8,1.26],[4.9,1.18],[5.0,1.11],[5.1,1.04],[5.2,0.98],[5.3,0.93],[5.4,0.88],[5.5,0.84],[5.6,0.8],[5.7,0.76],[5.8,0.72],[5.9,0.69],[6.0,0.66],[6.1,0.63],[6.2,0.61],[6.3,0.58],[6.4,0.56],[6.5,0.54],[6.6,0.52],[6.7,0.5],[6.8,0.48],[6.9,0.46],[7.0,0.45],[7.1,0.43],[7.2,0.42],[7.3,0.4],[7.4,0.39],[7.5,0.38],[7.6,0.37],[7.7,0.36],[7.8,0.35],[7.9,0.34],[8.0,0.33]],name:'ohne Dämpfer',at:34,farbe:'#c0392b'},{p:[[0.0,2.0],[0.1,2.0],[0.2,2.01],[0.3,2.02],[0.4,2.03],[0.5,2.05],[0.6,2.07],[0.7,2.1],[0.8,2.13],[0.9,2.17],[1.0,2.21],[1.1,2.26],[1.2,2.32],[1.3,2.38],[1.4,2.45],[1.5,2.53],[1.6,2.62],[1.7,2.72],[1.8,2.83],[1.9,2.95],[2.0,3.09],[2.1,3.23],[2.2,3.39],[2.3,3.55],[2.4,3.72],[2.5,3.87],[2.6,4.0],[2.7,4.09],[2.8,4.13],[2.9,4.1],[3.0,4.0],[3.1,3.84],[3.2,3.63],[3.3,3.4],[3.4,3.15],[3.5,2.92],[3.6,2.69],[3.7,2.48],[3.8,2.28],[3.9,2.11],[4.0,1.95],[4.1,1.81],[4.2,1.68],[4.3,1.57],[4.4,1.47],[4.5,1.37],[4.6,1.29],[4.7,1.21],[4.8,1.14],[4.9,1.08],[5.0,1.02],[5.1,0.97],[5.2,0.92],[5.3,0.87],[5.4,0.83],[5.5,0.79],[5.6,0.75],[5.7,0.72],[5.8,0.69],[5.9,0.66],[6.0,0.63],[6.1,0.61],[6.2,0.58],[6.3,0.56],[6.4,0.54],[6.5,0.52],[6.6,0.5],[6.7,0.48],[6.8,0.47],[6.9,0.45],[7.0,0.44],[7.1,0.42],[7.2,0.41],[7.3,0.39],[7.4,0.38],[7.5,0.37],[7.6,0.36],[7.7,0.35],[7.8,0.34],[7.9,0.33],[8.0,0.32]],name:'mit Dämpfer',at:46,farbe:'#1e8449'}]},
+ tab:[['Aus dem Diagramm','Wert'],['Eigenfrequenz des Sitzes in Hz','?3'],['größte Amplitude ohne Dämpfer in mm','?10'],['größte Amplitude mit Dämpfer in mm','?4'],['Um wie viel mm hilft der Dämpfer bei Resonanz?','?6']],gen:[0.2,0.5,0.4,0.6],fol:{3:'c1-c2'},
+ fe:{0:[['8','Das ist das Ende der Achse. Such den höchsten Punkt der Kurve.']]},
+ hint:'Bei der Eigenfrequenz ist die Kurve am höchsten.',lsg:'Beide Kurven sind bei 3 Hz am höchsten, das ist die Eigenfrequenz. Ohne Dämpfer 10 mm, mit Dämpfer 4 mm. Der Dämpfer spart dort 6 mm. Weit weg von 3 Hz macht er kaum einen Unterschied.'},
 {id:'ph1-rs-luecke',typ:'luecke',m:1,th:'Schwingungen',ti:'Erzwungene Schwingung',text:'Ein frei schwingendes Pendel schwingt mit seiner {{Eigenfrequenz|Anregungsfrequenz|Resonanzfrequenz}}. Wird es von außen angeregt, schwingt es nach dem Einschwingen mit der {{Anregungsfrequenz|Eigenfrequenz}}. Die Amplitude wird am größten, wenn {{Anregungsfrequenz und Eigenfrequenz gleich sind|die Anregung möglichst schnell ist|die Dämpfung groß ist}}. Starke Dämpfung macht die Resonanzkurve {{flacher und breiter|höher und schmaler}}. Stoßdämpfer im Auto sollen das Nachschwingen {{dämpfen|verstärken}}.',
  hint:'Resonanz bei f = f₀.',lsg:'Eigenfrequenz; Anregungsfrequenz; gleich sind; flacher und breiter; dämpfen.'},
 {id:'ph1-rs-st-bus-mc',typ:'mc',m:1,th:'Schwingungen',ti:'Die klappernde Scheibe',text:'Im Linienbus scheppert die Fensterscheibe laut, wenn der Motor im Leerlauf läuft. Sobald der Bus Gas gibt, ist es ruhig. Wie erklärt man das?',
@@ -2479,6 +2494,16 @@ const BANK=[
 /* ===== Wellen 1: Wellen (v-ph1-wellen) ===== */
 {id:'ph1-wl-fledermaus',m:1,th:'Wellen',ti:'Fledermaus',text:'Eine Fledermaus orientiert sich mit Ultraschall von {f} kHz. Wie groß ist die Wellenlänge in Luft (c = 340 m/s)?',vars:{f:{w:[40,50,85]}},f:'340/(f*1000)',u:'m',ziel:'mm',tol:0.02,
  hint:'λ = c / f, Frequenz in Hz (1 kHz = 1000 Hz).',lsg:'λ = 340 : {=f*1000} = {=340/(f*1000)} m = {=ERG} mm. So kurze Wellen werden sogar von kleinen Insekten zurückgeworfen. Mit hörbarem Schall (Wellenlänge rund ein Meter) könnte die Fledermaus sie nicht orten.',err:[['300000000/(f*1000)','Ultraschall ist Schall, kein Funk: c = 340 m/s.'],['340/f','Die Frequenz ist in kHz angegeben: mal 1000.']]},
+{id:'ph1-wl-seile-tab',typ:'tabelle',m:1,th:'Wellen',ti:'Ein Seil, zwei Frequenzen',text:'Momentbild von zwei Wellen auf demselben Seil. Auf diesem Seil laufen alle Wellen mit 6 m/s. Lies ab und berechne.',
+ graph:{x:'x in m',y:'y in cm',xmax:6,ymax:5,ymin:-5,xstep:0.5,ystep:1,kurven:[{p:[[0.0,0.0],[0.083,0.69],[0.167,1.37],[0.25,2.0],[0.333,2.57],[0.417,3.06],[0.5,3.46],[0.583,3.76],[0.667,3.94],[0.75,4.0],[0.833,3.94],[0.917,3.76],[1.0,3.46],[1.083,3.06],[1.167,2.57],[1.25,2.0],[1.333,1.37],[1.417,0.69],[1.5,0.0],[1.583,-0.69],[1.667,-1.37],[1.75,-2.0],[1.833,-2.57],[1.917,-3.06],[2.0,-3.46],[2.083,-3.76],[2.167,-3.94],[2.25,-4.0],[2.333,-3.94],[2.417,-3.76],[2.5,-3.46],[2.583,-3.06],[2.667,-2.57],[2.75,-2.0],[2.833,-1.37],[2.917,-0.69],[3.0,-0.0],[3.083,0.69],[3.167,1.37],[3.25,2.0],[3.333,2.57],[3.417,3.06],[3.5,3.46],[3.583,3.76],[3.667,3.94],[3.75,4.0],[3.833,3.94],[3.917,3.76],[4.0,3.46],[4.083,3.06],[4.167,2.57],[4.25,2.0],[4.333,1.37],[4.417,0.69],[4.5,0.0],[4.583,-0.69],[4.667,-1.37],[4.75,-2.0],[4.833,-2.57],[4.917,-3.06],[5.0,-3.46],[5.083,-3.76],[5.167,-3.94],[5.25,-4.0],[5.333,-3.94],[5.417,-3.76],[5.5,-3.46],[5.583,-3.06],[5.667,-2.57],[5.75,-2.0],[5.833,-1.37],[5.917,-0.69],[6.0,-0.0]],name:'A',at:12,farbe:'#1f4e9e'},{p:[[0.0,0.0],[0.062,0.52],[0.125,1.0],[0.188,1.41],[0.25,1.73],[0.312,1.93],[0.375,2.0],[0.438,1.93],[0.5,1.73],[0.562,1.41],[0.625,1.0],[0.688,0.52],[0.75,0.0],[0.812,-0.52],[0.875,-1.0],[0.938,-1.41],[1.0,-1.73],[1.062,-1.93],[1.125,-2.0],[1.188,-1.93],[1.25,-1.73],[1.312,-1.41],[1.375,-1.0],[1.438,-0.52],[1.5,-0.0],[1.562,0.52],[1.625,1.0],[1.688,1.41],[1.75,1.73],[1.812,1.93],[1.875,2.0],[1.938,1.93],[2.0,1.73],[2.062,1.41],[2.125,1.0],[2.188,0.52],[2.25,0.0],[2.312,-0.52],[2.375,-1.0],[2.438,-1.41],[2.5,-1.73],[2.562,-1.93],[2.625,-2.0],[2.688,-1.93],[2.75,-1.73],[2.812,-1.41],[2.875,-1.0],[2.938,-0.52],[3.0,-0.0],[3.062,0.52],[3.125,1.0],[3.188,1.41],[3.25,1.73],[3.312,1.93],[3.375,2.0],[3.438,1.93],[3.5,1.73],[3.562,1.41],[3.625,1.0],[3.688,0.52],[3.75,0.0],[3.812,-0.52],[3.875,-1.0],[3.938,-1.41],[4.0,-1.73],[4.062,-1.93],[4.125,-2.0],[4.188,-1.93],[4.25,-1.73],[4.312,-1.41],[4.375,-1.0],[4.438,-0.52],[4.5,-0.0],[4.562,0.52],[4.625,1.0],[4.688,1.41],[4.75,1.73],[4.812,1.93],[4.875,2.0],[4.938,1.93],[5.0,1.73],[5.062,1.41],[5.125,1.0],[5.188,0.52],[5.25,0.0],[5.312,-0.52],[5.375,-1.0],[5.438,-1.41],[5.5,-1.73],[5.562,-1.93],[5.625,-2.0],[5.688,-1.93],[5.75,-1.73],[5.812,-1.41],[5.875,-1.0],[5.938,-0.52],[6.0,-0.0]],name:'B',at:34,farbe:'#d35400'}]},
+ tab:[['','Welle A','Welle B'],['Amplitude in cm','?4','?2'],['Wellenlänge in m','?3','?1.5'],['Frequenz f in Hz','?2','?4']],gen:[0.2,0.2,0.1,0.05,0.1,0.15],fol:{4:'6/c2',5:'6/c3'},
+ fe:{0:[['8','Die Amplitude misst man von der Mitte bis ganz oben.']],2:[['1.5','Das ist nur vom Berg zum Tal. Miss von Berg zu Berg.']],3:[['0.75','Das ist nur vom Berg zum Tal. Miss von Berg zu Berg.']],4:[['18','f = c : λ, nicht c · λ.'],['0.5','f = c : λ, nicht λ : c.']]},
+ hint:'Wellenlänge: von Berg zu Berg. f = c : λ.',lsg:'A: 4 cm hoch, λ = 3 m, f = 6 : 3 = 2 Hz. B: 2 cm hoch, λ = 1,5 m, f = 6 : 1,5 = 4 Hz. Halbe Wellenlänge, doppelte Frequenz, weil c gleich bleibt.'},
+{id:'ph1-wl-summe-tab',typ:'tabelle',m:1,th:'Wellen',ti:'Zwei Wellen übereinander',text:'Zwei Wellen treffen sich. Wie weit wird das Wasser an den drei Stellen ausgelenkt?',
+ graph:{x:'x in m',y:'y in cm',xmax:8,ymax:4,ymin:-4,xstep:1,ystep:1,kurven:[{p:[[0.0,0.0],[0.111,0.52],[0.222,1.03],[0.333,1.5],[0.444,1.93],[0.556,2.3],[0.667,2.6],[0.778,2.82],[0.889,2.95],[1.0,3.0],[1.111,2.95],[1.222,2.82],[1.333,2.6],[1.444,2.3],[1.556,1.93],[1.667,1.5],[1.778,1.03],[1.889,0.52],[2.0,0.0],[2.111,-0.52],[2.222,-1.03],[2.333,-1.5],[2.444,-1.93],[2.556,-2.3],[2.667,-2.6],[2.778,-2.82],[2.889,-2.95],[3.0,-3.0],[3.111,-2.95],[3.222,-2.82],[3.333,-2.6],[3.444,-2.3],[3.556,-1.93],[3.667,-1.5],[3.778,-1.03],[3.889,-0.52],[4.0,-0.0],[4.111,0.52],[4.222,1.03],[4.333,1.5],[4.444,1.93],[4.556,2.3],[4.667,2.6],[4.778,2.82],[4.889,2.95],[5.0,3.0],[5.111,2.95],[5.222,2.82],[5.333,2.6],[5.444,2.3],[5.556,1.93],[5.667,1.5],[5.778,1.03],[5.889,0.52],[6.0,0.0],[6.111,-0.52],[6.222,-1.03],[6.333,-1.5],[6.444,-1.93],[6.556,-2.3],[6.667,-2.6],[6.778,-2.82],[6.889,-2.95],[7.0,-3.0],[7.111,-2.95],[7.222,-2.82],[7.333,-2.6],[7.444,-2.3],[7.556,-1.93],[7.667,-1.5],[7.778,-1.03],[7.889,-0.52],[8.0,-0.0]],name:'Welle 1',at:9,farbe:'#1f4e9e'},{p:[[0.0,-1.0],[0.083,-0.97],[0.167,-0.87],[0.25,-0.71],[0.333,-0.5],[0.417,-0.26],[0.5,0.0],[0.583,0.26],[0.667,0.5],[0.75,0.71],[0.833,0.87],[0.917,0.97],[1.0,1.0],[1.083,0.97],[1.167,0.87],[1.25,0.71],[1.333,0.5],[1.417,0.26],[1.5,0.0],[1.583,-0.26],[1.667,-0.5],[1.75,-0.71],[1.833,-0.87],[1.917,-0.97],[2.0,-1.0],[2.083,-0.97],[2.167,-0.87],[2.25,-0.71],[2.333,-0.5],[2.417,-0.26],[2.5,-0.0],[2.583,0.26],[2.667,0.5],[2.75,0.71],[2.833,0.87],[2.917,0.97],[3.0,1.0],[3.083,0.97],[3.167,0.87],[3.25,0.71],[3.333,0.5],[3.417,0.26],[3.5,0.0],[3.583,-0.26],[3.667,-0.5],[3.75,-0.71],[3.833,-0.87],[3.917,-0.97],[4.0,-1.0],[4.083,-0.97],[4.167,-0.87],[4.25,-0.71],[4.333,-0.5],[4.417,-0.26],[4.5,-0.0],[4.583,0.26],[4.667,0.5],[4.75,0.71],[4.833,0.87],[4.917,0.97],[5.0,1.0],[5.083,0.97],[5.167,0.87],[5.25,0.71],[5.333,0.5],[5.417,0.26],[5.5,0.0],[5.583,-0.26],[5.667,-0.5],[5.75,-0.71],[5.833,-0.87],[5.917,-0.97],[6.0,-1.0],[6.083,-0.97],[6.167,-0.87],[6.25,-0.71],[6.333,-0.5],[6.417,-0.26],[6.5,-0.0],[6.583,0.26],[6.667,0.5],[6.75,0.71],[6.833,0.87],[6.917,0.97],[7.0,1.0],[7.083,0.97],[7.167,0.87],[7.25,0.71],[7.333,0.5],[7.417,0.26],[7.5,0.0],[7.583,-0.26],[7.667,-0.5],[7.75,-0.71],[7.833,-0.87],[7.917,-0.97],[8.0,-1.0]],name:'Welle 2',at:32,farbe:'#d35400'}]},
+ tab:[['Stelle x','Welle 1 in cm','Welle 2 in cm','zusammen in cm'],['1 m','?3','?1','?4'],['3 m','?-3','?1','?-2'],['5 m','?3','?1','?4']],gen:[0.2,0.2,0.3,0.2,0.2,0.3,0.2,0.2,0.3],fol:{2:'c0+c1',5:'c3+c4',8:'c6+c7'},
+ fe:{3:[['3','Unter der x-Achse ist die Auslenkung negativ.']],5:[['4','Welle 1 geht nach unten, Welle 2 nach oben. Rechne mit Vorzeichen.'],['2','Rechne mit Vorzeichen: −3 + 1.']]},
+ hint:'Auslenkungen addieren, mit Vorzeichen.',lsg:'Bei 1 m: 3 + 1 = 4 cm. Bei 3 m: −3 + 1 = −2 cm. Bei 5 m: 3 + 1 = 4 cm. Bei 3 m trifft Tal auf Berg, die Auslenkung wird kleiner.'},
 {id:'ph1-wl-interferenz-mc',typ:'mc',m:1,th:'Wellen',ti:'Antischall',text:'Wie macht ein Kopfhörer mit Geräuschunterdrückung den Lärm leiser?',
  opts:['Er erzeugt eine Gegenwelle, die um eine halbe Wellenlänge verschoben ist. Am Ohr trifft Berg auf Tal: destruktive Interferenz.','Er erzeugt eine gleich laute Welle mit gleichem Takt, die den Lärm übertönt.','Er saugt die Schallwellen mit dem Mikrofon auf.','Er erhöht die Frequenz des Lärms über 20 kHz, sodass man ihn nicht mehr hört.'],
  fb:['','Eine Welle im gleichen Takt verstärkt den Lärm (konstruktive Interferenz).','Ein Mikrofon misst nur, es nimmt keine Energie aus der Luft.','Frequenzen lassen sich nicht einfach verschieben. Es ist Interferenz.'],
@@ -2527,6 +2552,11 @@ const BANK=[
  tab:[['Frösche','Pegel in dB'],['1','50'],['2','?53'],['10','?60'],['50','?67'],['100','?70']],gen:0.6,fol:{1:'c0+7',2:'c0+14',3:'c0+17'},
  fe:{0:[['100','Doppelte Intensität ist nur +3 dB, nicht der doppelte Pegel.']],1:[['500','Zehnfache Intensität: +10 dB.']],3:[['90','100-fache Intensität: +20 dB (zweimal +10).']]},
  hint:'×2 → +3 dB, ×10 → +10 dB, ×100 → +20 dB.',lsg:'2 Frösche: 53 dB; 10 Frösche: 60 dB; 50 Frösche: 50 + 17 = 67 dB (×50 = ×10 · ×5, und ×5 ≈ +7 dB); 100 Frösche: 70 dB. Hundert Frösche klingen nur etwa viermal so laut wie einer.'},
+{id:'ph1-sc-schirm-tab',typ:'tabelle',m:1,th:'Wellen',ti:'Zwei Töne am Bildschirm',text:'Ein Mikrofon hat zwei Töne aufgenommen. Lies ab.',
+ graph:{x:'t in ms',y:'Druck',xmax:8,ymax:4,ymin:-4,xstep:1,ystep:1,kurven:[{p:[[0.0,0.0],[0.083,0.39],[0.167,0.78],[0.25,1.15],[0.333,1.5],[0.417,1.83],[0.5,2.12],[0.583,2.38],[0.667,2.6],[0.75,2.77],[0.833,2.9],[0.917,2.97],[1.0,3.0],[1.083,2.97],[1.167,2.9],[1.25,2.77],[1.333,2.6],[1.417,2.38],[1.5,2.12],[1.583,1.83],[1.667,1.5],[1.75,1.15],[1.833,0.78],[1.917,0.39],[2.0,0.0],[2.083,-0.39],[2.167,-0.78],[2.25,-1.15],[2.333,-1.5],[2.417,-1.83],[2.5,-2.12],[2.583,-2.38],[2.667,-2.6],[2.75,-2.77],[2.833,-2.9],[2.917,-2.97],[3.0,-3.0],[3.083,-2.97],[3.167,-2.9],[3.25,-2.77],[3.333,-2.6],[3.417,-2.38],[3.5,-2.12],[3.583,-1.83],[3.667,-1.5],[3.75,-1.15],[3.833,-0.78],[3.917,-0.39],[4.0,-0.0],[4.083,0.39],[4.167,0.78],[4.25,1.15],[4.333,1.5],[4.417,1.83],[4.5,2.12],[4.583,2.38],[4.667,2.6],[4.75,2.77],[4.833,2.9],[4.917,2.97],[5.0,3.0],[5.083,2.97],[5.167,2.9],[5.25,2.77],[5.333,2.6],[5.417,2.38],[5.5,2.12],[5.583,1.83],[5.667,1.5],[5.75,1.15],[5.833,0.78],[5.917,0.39],[6.0,0.0],[6.083,-0.39],[6.167,-0.78],[6.25,-1.15],[6.333,-1.5],[6.417,-1.83],[6.5,-2.12],[6.583,-2.38],[6.667,-2.6],[6.75,-2.77],[6.833,-2.9],[6.917,-2.97],[7.0,-3.0],[7.083,-2.97],[7.167,-2.9],[7.25,-2.77],[7.333,-2.6],[7.417,-2.38],[7.5,-2.12],[7.583,-1.83],[7.667,-1.5],[7.75,-1.15],[7.833,-0.78],[7.917,-0.39],[8.0,-0.0]],name:'A',at:12,farbe:'#1f4e9e'},{p:[[0.0,0.0],[0.062,0.2],[0.125,0.38],[0.188,0.56],[0.25,0.71],[0.312,0.83],[0.375,0.92],[0.438,0.98],[0.5,1.0],[0.562,0.98],[0.625,0.92],[0.688,0.83],[0.75,0.71],[0.812,0.56],[0.875,0.38],[0.938,0.2],[1.0,0.0],[1.062,-0.2],[1.125,-0.38],[1.188,-0.56],[1.25,-0.71],[1.312,-0.83],[1.375,-0.92],[1.438,-0.98],[1.5,-1.0],[1.562,-0.98],[1.625,-0.92],[1.688,-0.83],[1.75,-0.71],[1.812,-0.56],[1.875,-0.38],[1.938,-0.2],[2.0,-0.0],[2.062,0.2],[2.125,0.38],[2.188,0.56],[2.25,0.71],[2.312,0.83],[2.375,0.92],[2.438,0.98],[2.5,1.0],[2.562,0.98],[2.625,0.92],[2.688,0.83],[2.75,0.71],[2.812,0.56],[2.875,0.38],[2.938,0.2],[3.0,0.0],[3.062,-0.2],[3.125,-0.38],[3.188,-0.56],[3.25,-0.71],[3.312,-0.83],[3.375,-0.92],[3.438,-0.98],[3.5,-1.0],[3.562,-0.98],[3.625,-0.92],[3.688,-0.83],[3.75,-0.71],[3.812,-0.56],[3.875,-0.38],[3.938,-0.2],[4.0,-0.0],[4.062,0.2],[4.125,0.38],[4.188,0.56],[4.25,0.71],[4.312,0.83],[4.375,0.92],[4.438,0.98],[4.5,1.0],[4.562,0.98],[4.625,0.92],[4.688,0.83],[4.75,0.71],[4.812,0.56],[4.875,0.38],[4.938,0.2],[5.0,0.0],[5.062,-0.2],[5.125,-0.38],[5.188,-0.56],[5.25,-0.71],[5.312,-0.83],[5.375,-0.92],[5.438,-0.98],[5.5,-1.0],[5.562,-0.98],[5.625,-0.92],[5.688,-0.83],[5.75,-0.71],[5.812,-0.56],[5.875,-0.38],[5.938,-0.2],[6.0,-0.0],[6.062,0.2],[6.125,0.38],[6.188,0.56],[6.25,0.71],[6.312,0.83],[6.375,0.92],[6.438,0.98],[6.5,1.0],[6.562,0.98],[6.625,0.92],[6.688,0.83],[6.75,0.71],[6.812,0.56],[6.875,0.38],[6.938,0.2],[7.0,0.0],[7.062,-0.2],[7.125,-0.38],[7.188,-0.56],[7.25,-0.71],[7.312,-0.83],[7.375,-0.92],[7.438,-0.98],[7.5,-1.0],[7.562,-0.98],[7.625,-0.92],[7.688,-0.83],[7.75,-0.71],[7.812,-0.56],[7.875,-0.38],[7.938,-0.2],[8.0,-0.0]],name:'B',at:42,farbe:'#d35400'}]},
+ tab:[['','Ton A','Ton B'],['Amplitude','?3','?1'],['Schwingungsdauer in ms','?4','?2'],['Frequenz in Hz','?250','?500']],gen:[0.15,0.15,0.1,0.1,8,20],fol:{4:'1000/c2',5:'1000/c3'},
+ fe:{0:[['6','Von der Mitte bis ganz oben messen.']],2:[['2','Miss von Berg zu Berg, nicht von Berg zu Tal.']],3:[['1','Miss von Berg zu Berg, nicht von Berg zu Tal.']],4:[['0.25','Die Zeit steht in Millisekunden: 4 ms = 0,004 s.']],5:[['0.5','Die Zeit steht in Millisekunden: 2 ms = 0,002 s.']]},
+ hint:'f = 1 : T. Und 1 s = 1000 ms, also f = 1000 : T, wenn T in ms steht.',lsg:'A: Amplitude 3, T = 4 ms, f = 1000 : 4 = 250 Hz. B: Amplitude 1, T = 2 ms, f = 500 Hz. A ist lauter (größere Amplitude), B ist höher (größere Frequenz).'},
 {id:'ph1-sc-klang-zuord',typ:'zuord',m:1,th:'Wellen',ti:'Ton, Klang, Geräusch',text:'Ordne zu.',
  paare:[['Ton','eine einzige Sinusschwingung, zum Beispiel Stimmgabel'],['Klang','Grundton mit Obertönen, zum Beispiel Gitarre oder Stimme'],['Geräusch','unregelmäßige Schwingung, zum Beispiel Rauschen'],['Knall','einzelner kurzer, starker Druckstoß']],
  hint:'Regelmäßig oder nicht? Ein Sinus oder mehrere?',lsg:'Ton: Sinus. Klang: Grundton + ganzzahlige Obertöne (Klangfarbe). Geräusch: kein fester Takt. Knall: einmaliger Druckstoß.'},
@@ -2535,6 +2565,11 @@ const BANK=[
  fb:['','Der Abstand zwischen Mia und der Hupe ändert sich nicht. Nur für Tom kommt die Hupe näher und entfernt sich dann.','Für den Doppler-Effekt müssen sich Quelle und Beobachter relativ zueinander bewegen.','Der Zug ist viel langsamer als der Schall (340 m/s).'],
  hint:'Ändert sich der Abstand zwischen Mia und der Hupe?',lsg:'Der Doppler-Effekt hängt von der Bewegung zwischen Quelle und Beobachter ab. Mia und die Hupe bewegen sich gemeinsam, sie hört immer 400 Hz.'},
 
+{id:'ph1-sc-motorrad-tab',typ:'tabelle',m:1,th:'Wellen',ti:'Motorrad am Straßenrand',text:'Du stehst am Straßenrand, ein Motorrad rast vorbei. Dein Handy zeichnet die Tonhöhe auf. Lies ab.',
+ graph:{x:'t in s',y:'Frequenz in Hz',xmax:6,ymin:350,ymax:550,xstep:1,ystep:50,kurven:[{p:[[0.0,499.9],[0.05,499.9],[0.1,499.9],[0.15,499.8],[0.2,499.8],[0.25,499.8],[0.3,499.8],[0.35,499.8],[0.4,499.8],[0.45,499.8],[0.5,499.8],[0.55,499.8],[0.6,499.8],[0.65,499.8],[0.7,499.8],[0.75,499.8],[0.8,499.7],[0.85,499.7],[0.9,499.7],[0.95,499.7],[1.0,499.7],[1.05,499.7],[1.1,499.7],[1.15,499.6],[1.2,499.6],[1.25,499.6],[1.3,499.6],[1.35,499.5],[1.4,499.5],[1.45,499.5],[1.5,499.5],[1.55,499.4],[1.6,499.4],[1.65,499.3],[1.7,499.3],[1.75,499.2],[1.8,499.2],[1.85,499.1],[1.9,499.0],[1.95,498.9],[2.0,498.8],[2.05,498.7],[2.1,498.5],[2.15,498.4],[2.2,498.2],[2.25,497.9],[2.3,497.7],[2.35,497.3],[2.4,496.9],[2.45,496.4],[2.5,495.7],[2.55,494.9],[2.6,493.8],[2.65,492.3],[2.7,490.4],[2.75,487.7],[2.8,484.1],[2.85,479.1],[2.9,472.4],[2.95,464.0],[3.0,454.5],[3.05,445.1],[3.1,436.7],[3.15,430.0],[3.2,425.0],[3.25,421.4],[3.3,418.7],[3.35,416.8],[3.4,415.3],[3.45,414.2],[3.5,413.4],[3.55,412.7],[3.6,412.2],[3.65,411.8],[3.7,411.4],[3.75,411.2],[3.8,410.9],[3.85,410.7],[3.9,410.6],[3.95,410.4],[4.0,410.3],[4.05,410.2],[4.1,410.1],[4.15,410.0],[4.2,409.9],[4.25,409.9],[4.3,409.8],[4.35,409.8],[4.4,409.7],[4.45,409.7],[4.5,409.6],[4.55,409.6],[4.6,409.6],[4.65,409.5],[4.7,409.5],[4.75,409.5],[4.8,409.5],[4.85,409.5],[4.9,409.4],[4.95,409.4],[5.0,409.4],[5.05,409.4],[5.1,409.4],[5.15,409.4],[5.2,409.3],[5.25,409.3],[5.3,409.3],[5.35,409.3],[5.4,409.3],[5.45,409.3],[5.5,409.3],[5.55,409.3],[5.6,409.3],[5.65,409.3],[5.7,409.3],[5.75,409.3],[5.8,409.2],[5.85,409.2],[5.9,409.2],[5.95,409.2],[6.0,409.2]],farbe:'#7d3c98',strich:''}]},
+ tab:[['Aus dem Diagramm','Wert'],['Tonhöhe beim Näherkommen in Hz','?500'],['Tonhöhe beim Wegfahren in Hz','?409'],['Zeitpunkt der Vorbeifahrt in s','?3'],['Um wie viel Hz fällt der Ton?','?91']],gen:[6,9,0.3,14],fol:{3:'c0-c1'},
+ fe:{0:[['409','Beim Näherkommen ist der Ton höher.']],1:[['500','Beim Wegfahren ist der Ton tiefer.']]},
+ hint:'Vorbeifahrt: dort, wo der Ton am schnellsten fällt.',lsg:'Beim Näherkommen 500 Hz, beim Wegfahren rund 410 Hz. Die Vorbeifahrt ist nach 3 s. Der Ton fällt um rund 90 Hz. Der Motor selbst brummt die ganze Zeit mit 450 Hz.'},
 {id:'ph1-sc-modellflug-tab',typ:'tabelle',m:1,th:'Wellen',ti:'Modellflugzeug',text:'Ein Modellflugzeug fliegt mit 72 km/h knapp über dich hinweg. Sein Motor brummt mit 320 Hz. Schallgeschwindigkeit 340 m/s.',
  tab:[['Größe','Wert'],['v in m/s','?20'],['gehörte Frequenz beim Näherkommen f = f₀ · c/(c − v) in Hz','?340'],['gehörte Frequenz beim Wegfliegen f = f₀ · c/(c + v) in Hz','?302']],gen:[0.2,1.5,1.5],fol:{1:'320*340/(340-c0)',2:'320*340/(340+c0)'},
  fe:{0:[['72','km/h in m/s: durch 3,6.']],1:[['302','Beim Näherkommen wird der Ton höher: c/(c − v).'],['406','v in m/s einsetzen: 20, nicht 72.']],2:[['340','Beim Wegfliegen wird der Ton tiefer: c/(c + v).']]},
@@ -6164,86 +6199,70 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Pendel und Schwingungen",
-  "beschr": "Seil am Badesee, Fadenpendel mit Stoppuhr (g auf dem Mars, Pendeluhr am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel. Etwa 35 Minuten.",
+  "beschr": "Seil am Badesee, Begriffe einer Schwingung, Fadenpendel, g auf dem Mars, Kreisbewegung und Sinuskurve, Affen an der Feder. Etwa 50 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Das Seil am Badesee",
-    "text": "**Am Badesee hängt ein langes Seil von einem Ast. Zuerst schwingt sich Mia hinaus und wieder zurück, dann der doppelt so schwere Onkel Franz.** Wer ist schneller wieder am Ufer? Was glaubst du?\n\n> **Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp die Zeit für 10 volle Schwingungen und teile durch 10. Dann die Schnur halb so lang. Dann doppelt so viele Schlüssel.\n\n[[Klick]]\n\nBeide sind **gleich lang** unterwegs. Die Masse spielt beim Pendel keine Rolle, so wie beim freien Fall: Der schwerere Körper wird stärker angezogen, ist aber genauso viel träger. Nur die **Länge** zählt (und g).\n\n> **Grundbegriffe einer Schwingung:** Ein Körper bewegt sich regelmäßig um eine **Gleichgewichtslage** hin und her.\n> | Begriff | Bedeutung |\n> | Elongation y | momentane Auslenkung |\n> | Amplitude r | größte Auslenkung |\n> | Schwingungs­dauer T | Zeit für ein Hin und Her (s) |\n> | Frequenz f = 1 / T | Schwin­gungen je Sekunde (Hz) |\n\n[[Grafik 1]]\n\nSchwingungen sind überall: Metronom, Uhrpendel, Stimmgabel, Gitarrensaite, Herzschlag, Autofederung, Atome im Kristall, Wechselstrom (50 Hz).",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "y in cm",
-      "xmax": 4,
-      "ymax": 6,
-      "ymin": -6,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "5*sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "y = 5 cm · sin(ω · t)"
-       }
-      ],
-      "marken": [
-       {
-        "x": 0.5,
-        "y": 5,
-        "t": "Amplitude 5 cm",
-        "pos": "or"
-       },
-       {
-        "x": 2,
-        "y": 0,
-        "t": "T = 2 s",
-        "pos": "ur"
-       }
-      ],
-      "unter": "Elongation-Zeit-Diagramm einer harmonischen Schwingung: eine Sinuskurve. Amplitude 5 cm, Schwingungsdauer T = 2 s, Frequenz 0,5 Hz."
-     }
-    ]
+    "text": "**Am Badesee hängen zwei gleich lange Seile. Mia und ihr doppelt so schwerer Onkel Franz schwingen gleichzeitig los. Wer ist zuerst wieder zurück?** Was glaubst du?\n\n[[Animation seilsee]]\n\n[[Klick]]\n\n| | Masse | Seil | ein Hin und Her |\n| Mia | 50 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | kurz | [[+]] 2 s |\n\n[[Klick]]\n\nDie **Masse** ist egal, wie beim freien Fall: Franz wird doppelt so stark angezogen, ist aber auch doppelt so träge. Nur die **Länge** des Seils zählt.\n\n[[Klick]]\n\n**Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp 10 Schwingungen. Dann doppelt so viele Schlüssel. Dann die Schnur kürzer."
    },
    {
     "typ": "text",
-    "titel": "Messstation: das Fadenpendel",
-    "text": "**Wovon hängt die Schwingungsdauer ab?** Miss es.\n\n[[Animation pendel]]\n\n**So gehst du vor:** Stopp die Zeit für 10 Schwingungen (genauer als eine) und teile durch 10. Trag ein: Länge 1 m, dann 0,25 m, dann 2 m. Dann ändere die Masse und die Amplitude. Zum Schluss: dasselbe Pendel am Mond.\n\n| Länge l | 0,25 m | 1 m | 2 m |\n| T auf der Erde | 1,0 s | 2,0 s | 2,8 s |\n\n[[Klick]]\n\nVierfache Länge, doppelte Schwingungsdauer: T wächst mit der **Wurzel** aus l. Masse und (kleine) Amplitude ändern nichts.\n\n> **Fadenpendel:**\n> ~ T = 2π · √(l / g)\n> l ist die Länge bis zum Schwerpunkt des Pendelkörpers.\n> Beispiel l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).\n\n**Einen Planeten mit einer Schnur vermessen:** Stellt man die Formel um, bekommt man g = 4π² · l / T². Eine Astronautin lässt auf dem Mars einen Stein an einer 1 m langen Schnur pendeln und stoppt T = 3,26 s: g = 39,5 · 1 : 10,6 ≈ **3,7 m/s²**. Je länger das Pendel und je mehr Schwingungen man stoppt, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.\n\n**Eine Pendeluhr auf Reisen:** Am Mond ist g nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger. Die Uhr tickt in Zeitlupe: Nach einer Stunde zeigt sie erst rund 24 Minuten an. Und auf der Erde? Uhrmacher schieben die Pendelscheibe mit einer kleinen Schraube hinauf oder hinunter: Rückt der Schwerpunkt höher, ist das Pendel „kürzer“ und die Uhr geht schneller."
+    "titel": "Vier Wörter für jede Schwingung",
+    "text": "**Ein Hin und Her um eine Ruhelage heißt Schwingung. Wie beschreibt man sie genau?**\n\n[[Klick]]\n\n[[Bild ph-schwing]]\n\n| Begriff | Bedeutung |\n| Auslenkung y (Elongation) | [[+]] wo der Körper gerade ist |\n| Amplitude r | [[+]] größte Auslenkung |\n| Schwingungs­dauer T | [[+]] Zeit für ein Hin und Her |\n| Frequenz f | [[+]] Schwin­gungen pro Sekunde |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mia am langen Seil.\n\n~ T = 4 s\n~ f = [[1 | T]] [[+]] = [[1 | 4 s]] [[+]] = 0,25 Hz\n\nIn jeder Sekunde schafft sie ein Viertel Hin und Her.\n\n[[Klick]]\n\n> **Frequenz:**\n> ~ f = [[1 | T]]\n> Die Einheit ist **Hertz**: 1 Hz bedeutet eine Schwingung pro Sekunde.\n\n[[Klick]]\n\nSchwingungen sind überall: Gitarrensaite, Stimmgabel, Autofederung, Herzschlag, Wechselstrom (50 Hz)."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang braucht ein Pendel?",
+    "text": "**Ein viermal so langes Pendel: Braucht es auch viermal so lang?** Was glaubst du?\n\n| Länge l | Schwingungs­dauer T |\n| 0,25 m | [[+]] 1 s |\n| 1 m | [[+]] 2 s |\n| 4 m | [[+]] 4 s |\n\n[[Klick]]\n\nNein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **Wurzel** aus der Länge.\n\n[[Klick]]\n\n> **Fadenpendel:**\n> ~ T = 2π · √([[l | g]])\n> [[Skizze ph-mb-pendel]]\n> l misst man bis zur **Mitte** der Kugel. Masse und (kleine) Amplitude kommen in der Formel nicht vor.\n\n[[Klick]]\n\n**Rechenbeispiel:** Mias Seil ist 4 m lang.\n\n~ l = 4 m\n~ g = 10 m/s²\n~ T = 2π · √([[4 | 10]]) [[+]] = 6,28 · 0,63 [[+]] ≈ 4 s\n\nDas passt zur Animation."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit einer Schnur auf dem Mars",
+    "text": "**Eine Astronautin will wissen, wie stark der Mars anzieht. Sie hat nur eine Schnur, einen Stein und eine Uhr.** Reicht das?\n\n[[Klick]]\n\nSie lässt den Stein pendeln und stoppt **10 Schwingungen** auf einmal: 32,6 s.\n\n~ l = 1 m\n~ 10 · T = 32,6 s | : 10\n~ T = 3,26 s\n\n[[Klick]]\n\nSie formt die Pendelformel auf g um:\n\n~ T = 2π · √([[l | g]]) | (…)²\n~ T² = 4π² · [[l | g]] | · g\n~ T² · g = 4π² · l | : T²\n~ g = [[4π² · l | T²]]\n\n[[Klick]]\n\n~ g = [[39,5 · 1 | 3,26²]] [[+]] = [[39,5 | 10,6]] [[+]] ≈ 3,7 m/s²\n\n[[Klick]]\n\n**Warum 10 Schwingungen?** Beim Stoppen verschätzt man sich um etwa 0,2 s.\n\n| Gestoppt | Fehler bei T |\n| 1 Schwingung | [[+]] 0,2 s |\n| 10 Schwin­gungen | [[+]] 0,02 s |\n\n[[Klick]]\n\n**Eine Pendeluhr am Mond:** Dort ist g nur ein Sechstel. Also ist T um den Faktor √6 ≈ 2,4 länger, und die Uhr geht in Zeitlupe. Nach einer Stunde zeigt sie erst 24 Minuten."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Schwingungsdauer",
     "aufgaben": [
-     "s-begriffe",
-     "ph1-sw-pendel-tab",
+     "ph1-sw-lesen-tab",
      "s-pendel"
     ]
    },
    {
     "typ": "text",
-    "titel": "Harmonisch: Schwingung und Kreisbewegung",
-    "text": "Beleuchtet man eine Kugel, die auf einem Drehteller kreist, von der Seite, so schwingt ihr **Schatten** an der Wand hin und her, genau wie ein Pendel. Eine gleichförmige Kreisbewegung, von der Seite gesehen, ist eine **harmonische Schwingung**.\n\n> **Harmonische Schwingung:**\n> ~ y(t) = r · sin(ω · t)\n> r ist die Amplitude, ω die Kreisfrequenz (dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung):\n> ~ ω = 2π / T = 2π · f\n> Eine Schwingung ist harmonisch, wenn die **rücktreibende Kraft proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft (lineares Kraftgesetz, wie bei der Feder F = k · x).\n\n[[Bild ph-fadenpendel]]\n\n**Kräfte am Fadenpendel:** Die Gewichtskraft wird zerlegt. Ein Teil spannt den Faden (zusammen mit der Fadenkraft hält er die Kugel auf der Kreisbahn), der andere Teil zeigt zur Gleichgewichtslage zurück: F_rück = m · g · sin α. Für kleine Winkel ist sin α ≈ s / l, also\n\n~ F_rück ≈ (m · g / l) · s\n\nDoppelte Auslenkung, doppelte Kraft: Das Fadenpendel schwingt für kleine Winkel harmonisch. Und noch etwas steckt in der Formel: Ein doppelt so schwerer Körper wird doppelt so stark zurückgezogen, ist aber auch doppelt so träge. **Deshalb hängt T nicht von der Masse ab**, und Onkel Franz ist gleich schnell wieder da wie Mia.\n\n> **Federpendel:**\n> ~ T = 2π · √(m / k)\n> Größere Masse: langsamer. Härtere Feder: schneller. Die Amplitude spielt keine Rolle.\n\n**Zum Vergleichen:** Setz beim Fadenpendel statt k den Ausdruck m · g / l ein, der oben vor dem s steht. Was kürzt sich?\n\n**Beispiel:** Eine Feder mit k = 20 N/m trägt 200 g. T = 6,28 · √(0,2 : 20) = 6,28 · 0,1 ≈ 0,63 s, also f ≈ **1,6 Hz**. Soll das Pendel nur noch halb so schnell schwingen, brauchst du die vierfache Masse, also 800 g.\n\n**Nicht harmonisch** sind zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), der Herzschlag oder ein Pendel mit großer Amplitude."
+    "titel": "Schwingung und Kreis",
+    "text": "**Eine Kugel fährt auf einem Drehteller im Kreis. Eine Lampe leuchtet von der Seite. Was macht der Schatten an der Wand?** Was glaubst du?\n\n[[Animation kreisschatten]]\n\n[[Klick]]\n\nDer Schatten **schwingt**, und seine Kurve ist eine **Sinuskurve**. Eine Runde am Teller ist ein Hin und Her an der Wand.\n\n[[Klick]]\n\n**Zahlenbeispiel:** Wo ist der Schatten nach 0,5 s?\n\n~ r = 5 cm\n~ T = 4 s\n~ ω = [[2π | T]] [[+]] = [[6,28 | 4]] [[+]] = 1,57 pro Sekunde\n~ y = r · sin(ω · t) [[+]] = 5 · sin(1,57 · 0,5) [[+]] ≈ 3,5 cm\n\nTaschenrechner auf **RAD** stellen.\n\n[[Klick]]\n\n> **Harmonische Schwingung:**\n> ~ y(t) = r · sin(ω · t)\n> ~ ω = [[2π | T]] = 2π · f\n> r ist die Amplitude, ω die Kreisfrequenz. Sie ist dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung."
+   },
+   {
+    "typ": "text",
+    "titel": "Was zieht das Pendel zurück?",
+    "text": "**Das Pendel ist ausgelenkt. Welche Kraft bringt es zur Mitte zurück?**\n\n[[Klick]]\n\n[[Bild ph-fadenpendel]]\n\nDie Gewichtskraft F_G wird zerlegt. Ein Teil spannt den Faden. Der andere Teil zeigt zur Mitte zurück.\n\n[[Klick]]\n\nFür kleine Winkel gilt:\n\n~ F_rück = [[m · g | l]] · s\n\ns ist der Weg von der Mitte weg.\n\n| Auslenkung s | rücktreibende Kraft |\n| 0 | [[+]] 0 |\n| 1 cm | [[+]] F |\n| 2 cm | [[+]] 2 · F |\n| 3 cm | [[+]] 3 · F |\n\n[[Klick]]\n\n> **Wann ist eine Schwingung harmonisch?** Wenn die rücktreibende Kraft **proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft.\n> ~ F = k · s\n\n[[Klick]]\n\n**Und warum ist die Masse egal?** Doppelte Masse heißt doppelte Rückstellkraft, aber auch doppelte Trägheit. Das hebt sich auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Affen an der Feder",
+    "text": "**Zwei gleiche Federn. An einer hängt ein kleiner Affe, an der anderen ein viermal so schwerer. Ist die Masse hier auch egal?** Was glaubst du?\n\n[[Animation affenfeder]]\n\n[[Klick]]\n\n| | klein | groß |\n| Masse | 0,5 kg | 2 kg |\n| T | [[+]] 1 s | [[+]] 2 s |\n\nBei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker, er ist aber träger.\n\n[[Klick]]\n\n> **Federpendel:**\n> ~ T = 2π · √([[m | k]])\n> [[Skizze ph-mb-feder]]\n> Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.\n\n[[Klick]]\n\n**Nachgerechnet** für den kleinen Affen:\n\n~ m = 0,5 kg\n~ k = 20 N/m\n~ T = 2π · √([[0,5 | 20]]) [[+]] = 6,28 · 0,158 [[+]] ≈ 1 s\n\n[[Klick]]\n\n**Zum Vergleichen:** Setz beim Fadenpendel für k den Ausdruck aus der rücktreibenden Kraft ein.\n\n~ T = 2π · √([[m | ⟦k⟧]]) [[+]] = 2π · √([[m | ⟦m · g / l⟧]]) [[+]] = 2π · √([[l | g]])\n\nDie Masse kürzt sich.\n\n[[Klick]]\n\n**Nicht harmonisch** schwingen zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), das Herz oder ein Pendel mit großer Amplitude."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Harmonische Schwingung",
+    "titel": "Übung 2: Feder und harmonische Schwingung",
     "aufgaben": [
-     "ph1-sw-hopser-tab",
-     "ph1-sw-harmonisch-mc",
-     "ph1-sw-marsuhr-mc"
+     "ph1-sw-feder-tab",
+     "ph1-sw-harmonisch-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Schwingung | Hin und Her um die Gleich­gewichts­lage; Elongation, Amplitude, T, f = 1/T |\n> | harmonisch | y = r · sin(ω t), ω = 2π/T; rücktreibende Kraft proportio­nal zur Auslenkung |\n> | Fadenpendel | T = 2π √(l/g): nur Länge und g, nicht Masse, nicht Amplitude |\n> | Federpendel | T = 2π √(m/k): Masse und Federhärte |\n> | g messen | g = 4π² l / T², viele Schwin­gungen stoppen |\n> | anderer Himmels­körper | kleineres g, längeres T (Mond: Faktor √6 ≈ 2,4) |\n\n**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer **nicht** beeinflussen, und eine, die es tut.\n\n**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Schwingung | Hin und Her um die Ruhelage: Auslenkung y, Amplitude r, Schwingungs­dauer T |\n> | Frequenz | f = [[1 | T]] in Hertz |\n> | harmonisch | y = r · sin(ω · t); rücktreibende Kraft proportio­nal zur Auslenkung |\n> | Kreisfrequenz | ω = [[2π | T]] = 2π · f |\n> | Fadenpendel | T = 2π · √([[l | g]]): nur Länge und g |\n> | Federpendel | T = 2π · √([[m | k]]): Masse und Federhärte |\n> | g messen | g = [[4π² · l | T²]], viele Schwin­gungen stoppen |\n\n**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer eines Fadenpendels **nicht** beeinflussen.\n\n**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-sw-st-foucault",
+     "ph1-sw-marsuhr-mc",
      "ph1-sw-st-luecke",
      "ph1-sw-st-stellung-mc"
     ]
@@ -6256,94 +6275,53 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Resonanz",
-  "beschr": "Waschmaschine und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag. Etwa 25 Minuten.",
+  "beschr": "Waschmaschine und Schaukel: Eigenfrequenz und Takt, Dämpfung, Resonanzkurve, nützliche und gefährliche Resonanz. Etwa 40 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Warum hüpft die Waschmaschine?",
-    "text": "**Die Waschmaschine fährt zum Schleudern hoch. Kurz rüttelt sie so wild, dass sie fast durchs Bad wandert. Dann dreht sie noch schneller, und plötzlich ist sie wieder ruhig.** Warum rüttelt sie nicht bei der höchsten Drehzahl am stärksten? Was glaubst du?\n\n[[Klick]]\n\nEs kommt nicht auf die Stärke an, sondern auf den **Takt**. Die Trommel hängt an Federn und hat eine **Eigenfrequenz**, mit der sie von selbst hin- und herschwingt. Die ungleich verteilte Wäsche gibt ihr bei jeder Umdrehung einen Stoß. Passt die Drehzahl genau zur Eigenfrequenz, kommt jeder Stoß im richtigen Moment, und die Schwingung schaukelt sich auf. Bei höherer Drehzahl kommen die Stöße zu schnell, und es wird wieder ruhig.\n\n> **Freie Schwingung:** Einmal angestoßen, schwingt ein System mit seiner **Eigenfrequenz** f₀ (Pendel: aus l und g, Feder: aus m und k). Durch Reibung nimmt die Amplitude ab (**Dämpfung**), die Frequenz bleibt gleich.\n\n[[Grafik 1]]\n\n> **Erzwungene Schwingung:** Wird das System dauernd von außen mit einer **Anregungsfrequenz** f angestoßen, schwingt es nach kurzer Zeit mit dieser Frequenz f mit. Wie groß die Amplitude wird, hängt davon ab, wie nahe f bei f₀ liegt.",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "y in cm",
-      "xmax": 8,
-      "ymax": 6,
-      "ymin": -6,
-      "xstep": 2,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "5*exp(-0.3*x)*sin(3.1416*x)",
-        "von": 0,
-        "bis": 8,
-        "name": "gedämpft"
-       }
-      ],
-      "unter": "Gedämpfte Schwingung: Die Amplitude nimmt ab, die Schwingungsdauer bleibt gleich. Die Energie wird durch Reibung zu Wärme."
-     }
-    ]
+    "text": "**Die Waschmaschine fährt zum Schleudern hoch. Bei welcher Drehzahl rüttelt sie am stärksten?** Was glaubst du: bei der höchsten?\n\n[[Animation waschmaschine]]\n\n[[Klick]]\n\n| Drehzahl | Ausschlag |\n| 0 U/min | [[+]] 0 mm |\n| 200 U/min | [[+]] 1 mm |\n| 400 U/min | [[+]] 14 mm |\n| 800 U/min | [[+]] 3 mm |\n| 1200 U/min | [[+]] 3 mm |\n\n[[Klick]]\n\nNicht die Stärke zählt, sondern der **Takt**. Die Trommel hängt an Federn und schwingt von selbst in einem bestimmten Takt. Die Wäsche liegt ungleich verteilt und gibt ihr bei jeder Umdrehung einen Stoß. Bei 400 U/min kommt jeder Stoß genau im richtigen Moment."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Resonanzkurve",
-    "text": "**Rege das Federpendel mit verschiedenen Frequenzen an und miss die Amplitude**, wenn sie sich eingependelt hat.\n\n[[Animation resonanz]]\n\n**So gehst du vor:** Eigenfrequenz des Pendels ist 1 Hz. Stell 0,5 Hz ein, warte, bis die Amplitude gleich bleibt, trag ein. Dann 0,8, 1,0, 1,2 und 2 Hz. Zeichne die Punkte in ein Diagramm (Amplitude über f). Dann dasselbe mit starker Dämpfung.\n\n[[Klick]]\n\n[[Grafik 1]]\n\n> **Resonanz:** Stimmt die Anregungsfrequenz mit der Eigenfrequenz überein (f = f₀), wird die Amplitude am größten. Bei **schwacher Dämpfung** kann sie so groß werden, dass das System zerstört wird (Resonanzkatastrophe). **Starke Dämpfung** macht die Kurve flach und breit.\n\nBei Resonanz kommt jeder Anstoß im richtigen Moment, und die Energie sammelt sich Schwingung für Schwingung an: kleine Ursache, große Wirkung.\n\n| Resonanz nützlich | Resonanz gefährlich |\n| Schaukel anschubsen | Wasch­maschine beim Hochfahren |\n| Radio: Schwing­kreis auf den Sender abgestimmt | Brücken: Tacoma 1940 (Wind), London 2000 (Gleich­schritt) |\n| Instrumente, Resonanz­kasten | Erdbeben und Gebäude |\n| MRT (Magnet­resonanz) | Auto ohne Stoßdämpfer |\n\nSoldaten gehen über Brücken nicht im Gleichschritt. Stoßdämpfer im Auto sind Dämpfer: Sie sorgen dafür, dass die Karosserie nach einer Bodenwelle nicht nachschwingt.\n\n**Stellung nehmen:** Ein Hochhaus in einem Erdbebengebiet soll gebaut werden. Was muss der Ingenieur über die Eigenfrequenz des Gebäudes und die typischen Frequenzen von Erdbebenwellen (etwa 0,1 bis 10 Hz) wissen? Welche zwei Maßnahmen schlägst du vor? (Stichwörter: Eigenfrequenz verschieben, Dämpfer einbauen.)",
-    "graphs": [
-     {
-      "x": "Anregungsfrequenz f in Hz",
-      "y": "Amplitude in cm",
-      "xmax": 4,
-      "ymax": 12,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "1/sqrt((1-(x/2)^2)^2+(0.1*x)^2)",
-        "von": 0,
-        "bis": 4,
-        "name": "schwache Dämpfung",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "1/sqrt((1-(x/2)^2)^2+(0.5*x)^2)",
-        "von": 0,
-        "bis": 4,
-        "name": "starke Dämpfung",
-        "farbe": "#1f4e9e"
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 0,
-        "t": "f₀ = 2 Hz",
-        "pos": "ur"
-       }
-      ],
-      "unter": "Resonanzkurve: Amplitude der erzwungenen Schwingung in Abhängigkeit von der Anregungsfrequenz. Bei f = f₀ (Eigenfrequenz) ist sie am größten, bei schwacher Dämpfung sehr groß."
-     }
-    ]
+    "titel": "Schubsen im richtigen Takt",
+    "text": "**Mia schaukelt. Tom schubst jedes Mal ganz leicht. Was ist besser: im Takt oder möglichst oft?** Probiere beides.\n\n[[Animation schaukel]]\n\n[[Klick]]\n\n| | im Takt | zu schnell |\n| Pause zwischen den Schubsern | 3 s | 1,9 s |\n| Schubser in 24 s | [[+]] 8 | [[+]] 13 |\n| Mias Ausschlag am Ende | [[+]] fast 1 m | [[+]] winzig |\n\n[[Klick]]\n\nIm Takt bringt jeder Schubs Energie dazu. Sie **sammelt sich** Schwingung für Schwingung an: kleine Ursache, große Wirkung.\n\n[[Klick]]\n\n> | Begriff | Bedeutung |\n> | Eigen­frequenz f₀ | so schwingt etwas, wenn man es einmal anstößt und dann in Ruhe lässt (**freie Schwingung**) |\n> | Anregungs­frequenz f | so oft pro Sekunde wird von außen angestoßen (**erzwungene Schwingung**) |\n> | Resonanz | f = f₀: Die Schwingung schaukelt sich auf |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mias Schaukel braucht 3 s für ein Hin und Her.\n\n~ f₀ = [[1 | T]] [[+]] = [[1 | 3 s]] [[+]] ≈ 0,33 Hz"
+   },
+   {
+    "typ": "text",
+    "titel": "Dämpfung",
+    "text": "**Niemand schubst mehr. Was passiert mit der Schaukel?**\n\n[[Klick]]\n\n[[Bild ph-daempf]]\n\n| | mit der Zeit |\n| Amplitude | [[+]] wird kleiner |\n| Schwingungs­dauer | [[+]] bleibt gleich |\n| Energie | [[+]] wird durch Reibung zu Wärme |\n\n[[Klick]]\n\n> **Dämpfung:** Reibung nimmt der Schwingung Energie weg. Die Amplitude nimmt ab, die Frequenz bleibt gleich.\n\n[[Klick]]\n\nManchmal **will** man Dämpfung: Ohne Stoßdämpfer würde ein Auto nach jeder Bodenwelle lange weiterschaukeln."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Resonanzkurve",
+    "text": "**Zurück zur Waschmaschine. Was bringt ein Dämpfer?** Schalte oben in der Animation um und vergleiche.\n\n[[Klick]]\n\n[[Bild ph-reskurve]]\n\n| | schwache Dämpfung | starke Dämpfung |\n| Form der Kurve | [[+]] hoch und schmal | [[+]] flach und breit |\n| bei der Eigen­frequenz | [[+]] sehr große Amplitude | [[+]] kleine Amplitude |\n| weit weg davon | [[+]] kaum ein Unterschied | [[+]] kaum ein Unterschied |\n\n[[Klick]]\n\n> **Resonanz:** Stimmt die Anregungsfrequenz mit der Eigenfrequenz überein, wird die Amplitude am größten.\n> ~ f = f₀\n> Bei schwacher Dämpfung kann etwas dabei kaputtgehen (**Resonanzkatastrophe**)."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung: Resonanz",
     "aufgaben": [
-     "s-resonanz",
      "ph1-rs-kurve-klick",
-     "ph1-rs-luecke"
+     "ph1-rs-kurven-tab"
     ]
    },
    {
     "typ": "text",
+    "titel": "Resonanz: nützlich oder gefährlich?",
+    "text": "**Wo hilft Resonanz, wo schadet sie?** Überlege zu jeder Spalte ein Beispiel, bevor du weiterklickst.\n\n| nützlich | gefährlich |\n| [[+]] Schaukel | [[+]] Wasch­maschine beim Hochfahren |\n| [[+]] Radio: abgestimmt auf den Sender | [[+]] Brücken: Tacoma 1940 (Wind), London 2000 (Gleich­schritt) |\n| [[+]] Gitarre und Geige: Der Holzkörper verstärkt | [[+]] Häuser bei Erdbeben |\n| [[+]] MRT im Krankenhaus | [[+]] Auto mit kaputten Stoßdämpfern |\n\n[[Klick]]\n\n**Was kann man tun?**\n\n| Maßnahme | Beispiel |\n| Takt vermeiden | [[+]] Soldaten gehen über Brücken nicht im Gleich­schritt |\n| Eigen­frequenz verschieben | [[+]] Bauteil steifer oder schwerer machen |\n| Dämpfer einbauen | [[+]] Stoßdämpfer im Auto, Pendel im Hochhaus |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Hochhaus soll in einem Erdbebengebiet gebaut werden. Erdbebenwellen haben meist 0,1 bis 10 Hz. Was muss die Ingenieurin über das Haus wissen? Welche zwei Maßnahmen schlägst du vor?"
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | freie Schwingung | schwingt mit Eigen­frequenz f₀, Amplitude klingt durch Dämpfung ab |\n> | erzwungene Schwingung | schwingt mit der Anregungs­frequenz f mit |\n> | Resonanz | f = f₀: größte Amplitude; Energie sammelt sich bei jedem Anstoß |\n> | Resonanz­kurve | Amplitude über f; schmal und hoch bei schwacher, flach bei starker Dämpfung |\n> | Beispiele | Schaukel, Radio, Wasch­maschine, Brücken, Erdbeben, Stoßdämpfer |\n\n**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt (zwei Möglichkeiten)?"
+    "text": "> | Begriff | Das Wichtigste |\n> | freie Schwingung | schwingt mit der Eigen­frequenz f₀ |\n> | erzwungene Schwingung | schwingt mit der Anregungs­frequenz f mit |\n> | Dämpfung | Reibung: Amplitude nimmt ab, Frequenz bleibt gleich |\n> | Resonanz | f = f₀: größte Amplitude, die Energie sammelt sich an |\n> | Resonanz­kurve | schwache Dämpfung: hoch und schmal; starke Dämpfung: flach und breit |\n\n[[Bild ph-reskurve]]\n\n**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-rs-st-bus-mc",
-     "ph1-rs-st-bruecke-mc",
+     "ph1-rs-luecke",
      "ph1-rs-st-stellung-mc"
     ]
    }
@@ -6355,126 +6333,76 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Wellen",
-  "beschr": "Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 40 Minuten.",
+  "beschr": "Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 55 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Nimmt die Welle das Holzstück mit?",
-    "text": "**Ein Holzstück treibt auf einem Teich. Du wirfst einen Stein hinein, die Wellen laufen zum Holz.** Was glaubst du: Schwimmt das Holzstück mit der Welle zum Ufer?\n\n> **Mini-Experiment:** Ein langes Seil oder eine Spiralfeder (Slinky) auf dem Boden, ein Ende festhalten lassen. Einmal seitlich schlagen: ein Wellenberg läuft los. Die Feder zusammendrücken und loslassen: eine Verdichtung läuft durch. Das Seil selbst bleibt, wo es ist.\n\n[[Klick]]\n\nNein. Die Welle **hebt und senkt** das Holz, aber sie nimmt es nicht mit. Genauso bei der La-Ola im Stadion: Die Welle läuft um das Stadion, die Leute bleiben auf ihren Plätzen. Was wandert, ist die **Bewegung**, nicht das Material.\n\n> **Welle:** Eine Welle ist eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.\n\n[[Bild ph-wellenarten]]\n\n> | Wellenart | Teilchen schwingen … |\n> | **Transversal­welle** (Querwelle): Seil, Wasser, La-Ola, Licht | quer zur Ausbreitung |\n> | **Longitu­dinal­welle** (Längswelle): Schall, Spiralfeder, Stau | längs der Ausbreitung |"
+    "titel": "Nimmt die Welle die Ente mit?",
+    "text": "**Eine Ente schwimmt am Teich. Du wirfst einen Stein ins Wasser. Trägt die Welle sie ans Ufer?** Was glaubst du?\n\n[[Animation ententeich]]\n\n[[Klick]]\n\n| nach | 1. Wellenberg | Ente |\n| 0 s | [[+]] 0 m | [[+]] 4 m |\n| 2 s | [[+]] 4 m | [[+]] 4 m |\n| 3,6 s | [[+]] 8 m | [[+]] 4 m |\n\n[[Klick]]\n\nNein. Die Ente geht nur **auf und ab**. Genauso bei der La-Ola im Stadion: Die Welle läuft herum, die Leute bleiben auf ihren Plätzen.\n\n[[Klick]]\n\n> **Welle:** eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.\n\n[[Klick]]\n\n**Wie viel Energie?** Hohe und schnelle Wellen tragen mehr.\n\n| Welle | Energie |\n| doppelte Amplitude | [[+]] 2² = 4-mal so viel |\n| doppelte Frequenz | [[+]] 2² = 4-mal so viel |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Seilwelle vermessen",
-    "text": "**Wie hängen Frequenz, Wellenlänge und Tempo zusammen?** Miss es am Seil.\n\n[[Animation welle]]\n\n**So gehst du vor:** Stell 1 Hz ein, halte die Bewegung an und lies am Maßstab die **Wellenlänge λ** ab (Abstand zweier Berge). Trag ein. Dann 2 Hz und 3 Hz. Dann das schwere Seil. Beobachte den Korken: Fährt er mit?\n\n[[Klick]]\n\n> **Grundgrößen einer Welle:**\n> | Größe | Bedeutung |\n> | Amplitude | größte Auslenkung |\n> | Wellenlänge λ („lambda“) | Abstand zweier Berge (m) |\n> | T und f = 1/T | wie bei der Schwingung |\n> | Geschwin­digkeit c | Tempo eines Bergs (m/s) |\n\nIn einer Schwingungsdauer T rückt der Wellenberg genau um eine Wellenlänge weiter: c = λ / T, und mit f = 1/T:\n\n> **Wellengleichung:**\n> ~ c = λ · f\n> Die Geschwindigkeit c hängt nur vom **Medium** ab (Seil, Luft, Wasser), nicht von der Frequenz. Darum gilt: **doppelte Frequenz, halbe Wellenlänge.**\n\n| Welle | c |\n| Schall in Luft | 340 m/s |\n| Schall in Wasser | 1400 m/s |\n| Licht, Funk | 300 000 km/s |\n\n**Beispiel:** Dein WLAN funkt mit 2,4 GHz. λ = c / f = 3 · 10⁸ : 2,4 · 10⁹ = 0,125 m = **12,5 cm**. Der Kammerton a (440 Hz) hat in Luft λ = 340 : 440 = 0,77 m, unter Wasser 1400 : 440 = 3,2 m."
+    "titel": "Quer oder längs?",
+    "text": "**Oben ein Seil, unten eine Spiralfeder. Was ist gleich, was ist verschieden?**\n\n[[Animation querlaengs]]\n\n[[Klick]]\n\n| | quer | längs |\n| Name | [[+]] Transversal­welle | [[+]] Longitu­dinal­welle |\n| Man sieht | [[+]] Berge und Täler | [[+]] dichte und dünne Stellen |\n| Beispiele | [[+]] Seil, Wasser, Licht | [[+]] Schall, Feder |\n\n[[Klick]]\n\n> **Wellenarten:**\n> | Art | Die Teilchen schwingen … |\n> | **Transversal­welle** (Querwelle) | quer zur Laufrichtung |\n> | **Longitu­dinal­welle** (Längswelle) | in Laufrichtung vor und zurück |\n\n[[Klick]]\n\n**Mini-Experiment:** Ein langes Seil auf den Boden legen, ein Ende festhalten lassen und einmal seitlich schlagen. Ein Berg läuft los, das Seil bleibt."
+   },
+   {
+    "typ": "text",
+    "titel": "Schneller schütteln",
+    "text": "**Mia schüttelt das Seil doppelt so schnell. Läuft die Welle dann auch doppelt so schnell?** Was glaubst du?\n\n[[Animation seilwelle]]\n\n[[Klick]]\n\n| Frequenz f | Wellenlänge λ | Tempo c |\n| 1 Hz | [[+]] 4 m | [[+]] 4 m/s |\n| 2 Hz | [[+]] 2 m | [[+]] 4 m/s |\n| 4 Hz | [[+]] 1 m | [[+]] 4 m/s |\n\n[[Klick]]\n\nNein. Das Tempo bleibt gleich, aber die Berge rücken **zusammen**. Der griechische Buchstabe λ heißt „Lambda“.\n\n[[Klick]]\n\n**Zahlenbeispiel** mit 2 Hz: In einer Schwingungsdauer rückt die Welle genau eine Wellenlänge weiter.\n\n~ T = 0,5 s\n~ λ = 2 m\n~ c = [[Weg | Zeit]] [[+]] = [[λ | T]] [[+]] = [[2 m | 0,5 s]] [[+]] = 4 m/s"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wellengleichung",
+    "text": "**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**\n\n[[Klick]]\n\n~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧\n\n[[Klick]]\n\n> **Wellengleichung:**\n> ~ c = λ · f\n> [[Skizze ph-welle]]\n> | Zeichen | Bedeutung |\n> | λ | Wellenlänge: Abstand von Berg zu Berg in m |\n> | f | Frequenz in Hz |\n> | c | Ausbreitungsgeschwindigkeit in m/s |\n> c hängt nur vom **Medium** ab. Doppelte Frequenz heißt also halbe Wellenlänge.\n\n[[Klick]]\n\n| Welle | c |\n| Schall in Luft | [[+]] 340 m/s |\n| Schall in Wasser | [[+]] 1400 m/s |\n| Licht und Funk | [[+]] 300 000 000 m/s |\n\n[[Klick]]\n\n**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?\n\n~ c = 3 · 10⁸ m/s\n~ f = 2,4 · 10⁹ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m\n\nDas sind 12,5 cm, etwa so lang wie dein Handy."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Wellengleichung",
+    "titel": "Übung 1: Wellen ablesen",
     "aufgaben": [
      "wl-arten",
-     "wl-lambda-graph",
-     "ph1-wl-fledermaus"
+     "ph1-wl-seile-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Zwei Wellen treffen sich: Interferenz",
-    "text": "**Kopfhörer mit Geräuschunterdrückung lassen den Lärm im Zug fast verschwinden.** Wie kann man Schall mit Schall „wegzaubern“?\n\nTreffen zwei Wellen am selben Ort zusammen, **addieren sich ihre Auslenkungen**. Das heißt Interferenz.\n\n[[Grafik 1]]\n\n[[Grafik 2]]\n\n> **Interferenz:**\n> | Interferenz | Gang­unterschied |\n> | **konstruktiv**: Berg auf Berg, Verstärkung | 0, λ, 2λ, … |\n> | **destruktiv**: Berg auf Tal, Auslöschung | λ/2, 3λ/2, … |\n\n**Antischall:** Das Mikrofon am Kopfhörer nimmt den Lärm auf, die Elektronik erzeugt eine Gegenwelle mit vertauschtem Berg und Tal. Am Ohr trifft Berg auf Tal: destruktive Interferenz, der Lärm wird leise. Das klappt gut bei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug), schlecht bei schnellen Änderungen (Stimmen).\n\nZwei Töne mit fast gleicher Frequenz wechseln zwischen Verstärkung und Auslöschung: Man hört ein An- und Abschwellen, die **Schwebung**. So stimmen Musiker ihre Instrumente: Die Schwebung verschwindet, wenn beide gleich hoch klingen.",
-    "graphs": [
-     {
-      "x": "Ort x in m",
-      "y": "y",
-      "xmax": 4,
-      "ymax": 2.5,
-      "ymin": -2.5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 1",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "sin(3.1416*x)+0.001",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 2 (Gangunterschied 0)",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "2*sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Summe: doppelte Amplitude",
-        "farbe": "#2e7d32"
-       }
-      ],
-      "unter": "Konstruktive Interferenz: Berg trifft Berg (Gangunterschied 0, λ, 2λ, …). Die Summe hat die doppelte Amplitude."
-     },
-     {
-      "x": "Ort x in m",
-      "y": "y",
-      "xmax": 4,
-      "ymax": 2.5,
-      "ymin": -2.5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 1",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "-sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Welle 2 (um λ/2 verschoben)",
-        "farbe": "#c0392b"
-       },
-       {
-        "f": "0*x",
-        "von": 0,
-        "bis": 4,
-        "name": "Summe: Ruhe",
-        "farbe": "#2e7d32"
-       }
-      ],
-      "unter": "Destruktive Interferenz: Berg trifft Tal (Gangunterschied λ/2, 3λ/2, …). Die Wellen löschen einander aus."
-     }
-    ]
+    "titel": "Lärm mit Lärm auslöschen",
+    "text": "**Im Zug brummt es. Ein guter Kopfhörer macht zusätzlichen Schall, und es wird leiser. Wie geht das?** Schalte um.\n\n[[Animation antischall]]\n\n[[Klick]]\n\nTreffen sich zwei Wellen, **addieren** sich ihre Auslenkungen. Das heißt **Interferenz**.\n\n| | Lärm | Gegenwelle | am Ohr |\n| Berg auf Tal | +1 | −1 | [[+]] 0 |\n| Berg auf Berg | +1 | +1 | [[+]] +2 |\n\n[[Klick]]\n\nBei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug) klappt das gut. Stimmen ändern sich zu schnell."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Geigensaite",
-    "text": "**Eine Geige hat nur vier Saiten. Wie macht die Geigerin daraus Dutzende verschiedene Töne?**\n\nEine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überlagert sich mit sich selbst. Bei passender Frequenz entsteht eine **stehende Welle**: Manche Stellen bleiben immer in Ruhe (**Knoten**), andere schwingen am stärksten (**Bäuche**).\n\n[[Animation saite]]\n\n**So gehst du vor:** Schau dir die Grundschwingung an und zähle Knoten und Bäuche. Wie viele halbe Wellenlängen passen auf die Saite? Dann die 2., 3. und 4. Oberschwingung. Zum Schluss: Saite verkürzen (Finger auf das Griffbrett).\n\n[[Klick]]\n\n> **Stehende Welle:** Zwei gleiche, gegenläufige Wellen (hinlaufend und reflektiert) überlagern sich. Knoten und Bäuche bleiben am Ort. Der Abstand zweier Knoten ist **λ/2**.\n> **Eigenfrequenzen einer Saite** der Länge L (beide Enden fest):\n> ~ f_n = n · c / (2 · L)   n = 1, 2, 3, …\n> Grundschwingung n = 1: eine halbe Wellenlänge passt auf die Saite, λ₁ = 2L. Obertöne: 2 f₁, 3 f₁, …\n\n**Beispiel a-Saite:** L = 33 cm, c = 290 m/s. λ₁ = 2 · 0,33 = 0,66 m, f₁ = 290 : 0,66 ≈ **440 Hz**, der Kammerton a, nach dem sich das ganze Orchester stimmt. Setzt die Geigerin den Finger so auf, dass nur noch 22 cm schwingen (zwei Drittel), hört man 660 Hz. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.\n\nDas Gleiche passiert in Flöten und Orgelpfeifen mit der Luftsäule, in der Mikrowelle (Drehteller, weil Knoten kalt bleiben) und in jedem WLAN-Zimmer."
+    "titel": "Zwei Arten von Interferenz",
+    "text": "**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**\n\n[[Klick]]\n\n[[Bild ph-interferenz]]\n\n| Welle 2 ist verschoben um | Es trifft |\n| 0 | [[+]] Berg auf Berg |\n| [[λ | 2]] | [[+]] Berg auf Tal |\n| λ | [[+]] Berg auf Berg |\n\nDiese Verschiebung heißt **Gangunterschied**.\n\n[[Klick]]\n\n> | Interferenz | Gang­unterschied | Ergebnis |\n> | **konstruktiv** | 0, λ, 2λ, … | Verstärkung |\n> | **destruktiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |\n\n[[Klick]]\n\n**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Geigensaite",
+    "text": "**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**\n\n[[Animation geigensaite]]\n\n[[Klick]]\n\nDie Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.\n\n| Bild | Knoten | Wellenlänge | Frequenz |\n| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |\n| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |\n| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |\n\n[[Klick]]\n\n**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.\n\n[[Klick]]\n\n**Zahlenbeispiel:** die ganze Saite, ein Bauch.\n\n~ L = 0,33 m\n~ λ = 2 · L [[+]] = 0,66 m\n~ c = 290 m/s\n~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz\n\nDas ist der Kammerton a, nach dem sich das ganze Orchester stimmt."
+   },
+   {
+    "typ": "text",
+    "titel": "Eigenfrequenzen einer Saite",
+    "text": "**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.\n\n[[Klick]]\n\n[[Bild ph-saiten]]\n\n| Bäuche n | Wellenlänge | Frequenz |\n| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |\n| 2 | [[+]] L | [[+]] 2 · f₁ |\n| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |\n| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |\n\n[[Klick]]\n\n> **Saite, an beiden Enden fest:**\n> ~ f = n · [[c | 2 · L]]\n> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.\n\n[[Klick]]\n\n| So wird der Ton höher | Warum |\n| Finger auf die Saite | [[+]] L wird kleiner |\n| Saite stärker spannen | [[+]] c wird größer |\n| dünnere Saite | [[+]] c wird größer |\n\n[[Klick]]\n\nDasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Interferenz und Saite",
     "aufgaben": [
-     "ph1-wl-interferenz-mc",
-     "ph1-wl-bass-tab",
+     "ph1-wl-summe-tab",
      "ph1-wl-knoten-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung breitet sich aus; transportiert Energie, keine Materie |\n> | transversal / longitu­dinal | quer (Seil, Licht) / längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interferenz | Auslen­kungen addieren sich; Berg + Berg verstärkt, Berg + Tal löscht aus |\n> | stehende Welle | Knoten und Bäuche fest; Knoten­abstand λ/2 |\n> | Saite | f_n = n · c / (2L); Grund­schwin­gung λ₁ = 2L |\n\n**Rückblick:** Das Holzstück am Teich: Was hast du am Anfang vermutet? Erkläre jetzt in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |\n> | transversal | Teilchen schwingen quer (Seil, Licht) |\n> | longitu­dinal | Teilchen schwingen längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interferenz | Auslen­kungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |\n> | stehende Welle | Knoten in Ruhe; Knoten­abstand ist eine halbe Wellenlänge |\n> | Saite | f = n · [[c | 2 · L]] |\n\n**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-wl-st-wasser",
      "ph1-wl-st-luecke",
+     "ph1-wl-interferenz-mc",
      "ph1-wl-st-stellung-mc"
     ]
    }
@@ -6486,87 +6414,83 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schall und Doppler-Effekt",
-  "beschr": "Musik aus der Flasche: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim hupenden Zug und beim Licht der Sterne. Etwa 35 Minuten.",
+  "beschr": "Musik aus der Flasche, Tonhöhe und Lautstärke, Ton, Klang und Geräusch, Dezibel mit hundert Fröschen, Doppler-Effekt beim hupenden Zug und bei den Sternen. Etwa 60 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Musik aus der Flasche",
-    "text": "**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet.** Welche klingt tiefer? Was glaubst du? Probiere es aus.\n\n[[Klick]]\n\nDie fast **leere** klingt tiefer. Beim Blasen schwingt die Luft in der Flasche. Eine lange Luftsäule schwingt langsamer als eine kurze, so wie ein langes Pendel. Diese Schwingung läuft als **Schallwelle** zu deinem Ohr, und je langsamer sie ist, desto tiefer ist der Ton.\n\n> **Schall** ist eine **Longitudinalwelle**: Die Luftteilchen schwingen hin und her, Verdichtungen und Verdünnungen laufen mit 340 m/s durch die Luft (in Wasser 1400 m/s, in Stahl 5000 m/s). Im Vakuum gibt es keinen Schall, weil nichts schwingen kann.\n> | Was wir hören | Was physikalisch dahintersteckt |\n> | Tonhöhe | Frequenz (hoch: hohe Frequenz) |\n> | Lautstärke | Amplitude |\n> | Hörbereich | etwa 20 Hz bis 20 kHz (im Alter weniger) |\n\n> **Mini-Experiment:** Lineal an der Tischkante festhalten und anschnipsen. Kürzer herausstehen lassen: schneller, höher. Länger: langsamer, tiefer.\n\n[[Grafik 1]]\n\n> **Ton:** eine Sinusschwingung (Stimmgabel). **Klang:** Grundton und Obertöne mit ganzzahligen Vielfachen der Grundfrequenz (Gitarre, Stimme). **Geräusch:** unregelmäßig (Rauschen, Rascheln).\n\n**Klangfarbe:** Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer genau gleich hoch spricht. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.",
-    "graphs": [
-     {
-      "x": "t in ms",
-      "y": "Druck",
-      "xmax": 4,
-      "ymax": 2,
-      "ymin": -2,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "f": "sin(3.1416*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Ton (Stimmgabel)",
-        "farbe": "#1f4e9e"
-       },
-       {
-        "f": "sin(3.1416*x)+0.5*sin(6.2832*x)+0.3*sin(9.4248*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Klang (Grundton + Obertöne)",
-        "farbe": "#2e7d32"
-       },
-       {
-        "f": "0.5*sin(11*x)+0.4*sin(17.3*x)+0.3*sin(29.1*x)+0.3*sin(5.3*x)",
-        "von": 0,
-        "bis": 4,
-        "name": "Geräusch",
-        "farbe": "#c0392b"
-       }
-      ],
-      "unter": "Ton: eine Sinusschwingung. Klang: Grundton mit Obertönen (ganzzahlige Vielfache der Grundfrequenz). Geräusch: unregelmäßig, kein fester Takt."
-     }
+    "text": "**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet. Welche klingt tiefer?** Probiere es aus.\n\n[[Klick]]\n\n[[Bild ph-flaschen]]\n\n| | fast voll | fast leer |\n| Luftsäule | [[+]] kurz | [[+]] lang |\n| schwingt | [[+]] schnell | [[+]] langsam |\n| Ton | [[+]] hoch | [[+]] tief |\n\n[[Klick]]\n\nBeim Blasen schwingt die **Luft** in der Flasche, nicht das Glas. Lange Luftsäulen schwingen langsam, so wie lange Pendel.\n\n[[Klick]]\n\n**Mini-Experiment:** Ein Lineal über die Tischkante halten und anschnipsen. Kürzer herausstehen lassen: schneller, höher."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie kommt der Ton zum Ohr?",
+    "text": "**Was passiert zwischen Lautsprecher und Ohr?** Vergleiche die drei Töne.\n\n[[Animation lautsprecher]]\n\n[[Klick]]\n\nDer Lautsprecher drückt die Luft im Takt zusammen. Dichte und dünne Stellen laufen zum Ohr: **Schall ist eine Longitudinalwelle.**\n\n[[Klick]]\n\n| Was wir hören | Was dahintersteckt |\n| Tonhöhe | [[+]] Frequenz |\n| Lautstärke | [[+]] Amplitude |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Beim tiefen Ton dauert eine Schwingung 4 ms.\n\n~ T = 4 ms [[+]] = 0,004 s\n~ f = [[1 | T]] [[+]] = [[1 | 0,004]] [[+]] = 250 Hz\n\n[[Klick]]\n\n> **Schall** braucht ein **Medium**: In Luft läuft er mit 340 m/s, in Wasser mit 1400 m/s, in Stahl mit 5000 m/s. Im Vakuum gibt es keinen Schall.\n> Menschen hören etwa **20 Hz bis 20 000 Hz**, im Alter weniger."
+   },
+   {
+    "typ": "text",
+    "titel": "Ton, Klang, Geräusch",
+    "text": "**Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer gleich hoch spricht. Woran?**\n\n[[Klick]]\n\n[[Bild ph-tonklang]]\n\n| | Kurve | Beispiel |\n| Ton | [[+]] eine Sinuskurve | [[+]] Stimmgabel |\n| Klang | [[+]] Muster, das sich wiederholt | [[+]] Gitarre, Stimme |\n| Geräusch | [[+]] kein festes Muster | [[+]] Rauschen, Rascheln |\n\n[[Klick]]\n\n> **Klang** ist Grundton plus **Obertöne** (2-, 3-, 4-fache Frequenz …). Welche Obertöne wie stark mitklingen, macht die **Klangfarbe**.\n\nDaran erkennst du die Stimme."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Töne",
+    "aufgaben": [
+     "ph1-sc-flasche-mc",
+     "ph1-sc-schirm-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: Wie laut sind 50 Frösche?",
-    "text": "**Am Teich quakt ein Frosch. Dann zwei, dann zehn, dann hundert.** Wie laut wird es? Was glaubst du: Klingen 10 Frösche zehnmal so laut wie einer?\n\n[[Animation dezibel]]\n\n**So gehst du vor:** Trag den Pegel für 1, 2, 4, 10, 50 und 100 Frösche in die Tabelle ein. Um wie viel dB steigt er bei doppelt so vielen? Bei zehnmal so vielen?\n\n[[Klick]]\n\nDie **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Frösche, 10-fache Intensität. Das Ohr empfindet das aber nicht als zehnmal so laut, sondern nur als **einen Schritt lauter** (Weber-Fechner-Gesetz). Darum rechnet man mit dem Logarithmus.\n\n> **Schallpegel:**\n> ~ L = 10 · lg(I / I₀) dB   mit I₀ = 10⁻¹² W/m² (Hörschwelle)\n> Zehnfache Intensität: **+10 dB**. Doppelte Intensität: **+3 dB**. Halbe Intensität: −3 dB.\n\n| Schall­quelle | Pegel |\n| Hörschwelle | 0 dB |\n| Flüstern | 20 bis 30 dB |\n| Gespräch | 60 dB |\n| starker Verkehr | 80 dB |\n| Disco, Pressluft­hammer | 100 bis 110 dB |\n| Schmerz­grenze | 130 dB |\n\nAb etwa **85 dB** schadet dauernder Lärm dem Gehör: Gehörschutz ist Pflicht. Kopfhörer am Anschlag schaffen 100 dB.\n\n**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz: Dort wecken sie uns am sichersten, und das mit einer kleinen Batterie."
+    "titel": "Wie laut sind 100 Frösche?",
+    "text": "**Am Teich quakt ein Frosch, dann zwei, dann zehn, dann hundert. Ist es dann hundertmal so laut?** Was glaubst du?\n\n[[Animation froschteich]]\n\n[[Klick]]\n\n| Frösche | Intensität | Pegel |\n| 1 | 1-fach | [[+]] 50 dB |\n| 2 | 2-fach | [[+]] 53 dB |\n| 10 | 10-fach | [[+]] 60 dB |\n| 20 | 20-fach | [[+]] 63 dB |\n| 100 | 100-fach | [[+]] 70 dB |\n\n[[Klick]]\n\nZehnmal so viele Frösche empfindet das Ohr nur als **einen Schritt lauter**. Darum misst man die Lautstärke in **Dezibel**.\n\n[[Klick]]\n\n> **Schallpegel:**\n> | Intensität | Pegel |\n> | mal 2 | + 3 dB |\n> | mal 10 | + 10 dB |\n> | mal 100 | + 20 dB |\n> ~ L = 10 · lg([[I | I₀]]) dB\n> I ist die Schallintensität (Leistung pro Quadratmeter), I₀ = 10⁻¹² W/m² die Hörschwelle.\n\n[[Klick]]\n\n**Nachgerechnet** für einen Frosch mit 10⁻⁷ W/m²:\n\n~ L = 10 · lg([[10⁻⁷ | 10⁻¹²]]) [[+]] = 10 · lg(10⁵) [[+]] = 10 · 5 [[+]] = 50 dB"
+   },
+   {
+    "typ": "text",
+    "titel": "Ab wann wird es gefährlich?",
+    "text": "**Kopfhörer am Anschlag: schlimm oder egal?**\n\n[[Klick]]\n\n[[Bild ph-dezibel]]\n\nAb **85 dB** schadet dauernder Lärm dem Gehör. Zerstörte Hörzellen wachsen nicht nach.\n\n| Pegel | höchstens pro Tag |\n| 85 dB | [[+]] 8 Stunden |\n| 88 dB | [[+]] 4 Stunden |\n| 91 dB | [[+]] 2 Stunden |\n| 100 dB | [[+]] 15 Minuten |\n\n3 dB mehr heißt doppelte Intensität, also halbe Zeit.\n\n[[Klick]]\n\n**Hörfläche:** Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei). Sehr tiefe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Schall und Lautstärke",
+    "titel": "Übung 2: Lautstärke",
     "aufgaben": [
-     "ph1-sc-flasche-mc",
-     "ph1-sc-pegel-tab",
+     "ph1-pk-sc-db-tab",
      "ph1-sc-klang-zuord"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: der hupende Zug",
-    "text": "**Du stehst am Bahnsteig, ein Schnellzug rast hupend durch.** Tüüüü-tööööö: Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Lokführer eine zweite Hupe?\n\n[[Animation doppler]]\n\n**So gehst du vor:** Lass den Zug stehen (v = 0): Die Wellenberge sind überall gleich weit auseinander. Dann 40 m/s: Vergleiche die Abstände vor und hinter dem Zug, und die Frequenzen, die Mia und Tom hören. Zum Schluss der Düsenzug: Schieb v über 340 m/s.\n\n[[Klick]]\n\nNein, die Hupe sendet immer denselben Ton, in gleichen Zeitabständen einen Wellenberg nach dem anderen. Fährt der Zug, startet jeder neue Berg ein Stück weiter vorne: **Vorne liegen die Berge dichter** (kürzere Wellenlänge, höherer Ton), hinten weiter auseinander (tieferer Ton).\n\n> **Doppler-Effekt:** Nähern sich Quelle und Beobachter einander, hört man einen höheren Ton, entfernen sie sich, einen tieferen.\n> ~ Quelle nähert sich:   f = f₀ · c / (c − v)\n> ~ Quelle entfernt sich:   f = f₀ · c / (c + v)\n\n**Beispiel:** 144 km/h = 40 m/s, Hupe 400 Hz. Zufahrt: 400 · 340 : 300 = **453 Hz**. Wegfahrt: 400 · 340 : 380 = **358 Hz**. Der Ton springt um fast 100 Hz nach unten, das sind in der Musik vier Halbtöne.\n\n**Schallmauer:** Ist das Flugzeug so schnell wie der Schall, türmen sich alle Wellenberge vor ihm auf. Bei Überschall bleibt ein Kegel zurück, der als **Überschallknall** über den Boden fegt.\n\n**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die dunklen Linien in ihrem Spektrum rücken zum Roten (**Rotverschiebung**). Kommt sie näher, rücken sie zum Blauen.\n\n[[Bild ph-dopplerlicht]]\n\n**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern, der Stern „eiert“ ein wenig. Seine Linien wandern im Takt des Planeten hin und her, einmal zum Blauen, einmal zum Roten. So wurde 1995 der erste Planet bei einem sonnenähnlichen Stern entdeckt (51 Pegasi, Nobelpreis 2019).\n\nBei fernen Galaxien rücken die Linien fast immer nur zum Roten, und zwar umso stärker, je weiter sie weg sind: Der Raum **dehnt sich aus** (Hubble 1929). Weitere Anwendungen: Radarpistole der Polizei, Ultraschall-Messung des Blutflusses, Wetterradar."
+    "titel": "Der hupende Zug",
+    "text": "**Ein Schnellzug rast hupend durch den Bahnhof: Tüüüü-tööööö. Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Zug zwei Hupen?** Was glaubst du?\n\n[[Animation zughupe]]\n\n[[Klick]]\n\n| | Wellenberge | Tom hört |\n| Zug steht | überall gleich weit | [[+]] 400 Hz |\n| Zug kommt | [[+]] dicht | [[+]] 453 Hz |\n| Zug fährt weg | [[+]] weit auseinander | [[+]] 358 Hz |\n\n[[Klick]]\n\nNein. Die Hupe macht immer denselben Ton. Aber jeder neue Wellenberg startet ein Stück weiter vorne: **Vorne liegen sie dichter, hinten weiter auseinander.**\n\n[[Klick]]\n\n> **Doppler-Effekt:**\n> [[Skizze ph-mb-doppler]]\n> Quelle kommt näher: **höherer** Ton. Quelle entfernt sich: **tieferer** Ton."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Doppler-Effekt berechnen",
+    "text": "**Um wie viel höher ist der Ton?** Schau eine Sekunde lang zu, während der Zug mit 40 m/s auf Tom zufährt.\n\n[[Klick]]\n\n| In 1 Sekunde | |\n| Wellenberge aus der Hupe | [[+]] 400 |\n| Der Schall kommt weit | [[+]] 340 m |\n| Der Zug kommt weit | [[+]] 40 m |\n\n[[Klick]]\n\nDie 400 Berge haben also nur 340 m − 40 m = 300 m Platz.\n\n~ λ = [[300 m | 400]] [[+]] = 0,75 m\n~ f = [[c | λ]] [[+]] = [[340 | 0,75]] [[+]] ≈ 453 Hz\n\n[[Klick]]\n\n> | Die Quelle … | Tom hört |\n> | kommt näher | f = f₀ · [[c | c − v]] |\n> | entfernt sich | f = f₀ · [[c | c + v]] |\n> f₀ ist die Frequenz der Hupe, c die Schallgeschwindigkeit, v die Geschwindigkeit der Quelle.\n\n[[Klick]]\n\n**Und beim Wegfahren?**\n\n~ f₀ = 400 Hz\n~ c = 340 m/s\n~ v = 40 m/s\n~ f = 400 · [[340 | 340 + 40]] [[+]] = 400 · [[340 | 380]] [[+]] ≈ 358 Hz\n\n[[Klick]]\n\n**Schallmauer:** Fliegt ein Jet schneller als der Schall, türmen sich alle Wellenberge zu einem Kegel auf. Streift er dich, hörst du den **Überschallknall**. In der Animation: „Düsenjet“."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppler bei den Sternen",
+    "text": "**Auch Licht ist eine Welle. Was passiert mit dem Licht eines Sterns, der sich bewegt?**\n\n[[Klick]]\n\n[[Bild ph-dopplerlicht]]\n\n| Der Stern … | Wellen | Linien rücken |\n| kommt näher | [[+]] kürzer | [[+]] zum Blauen |\n| fährt weg | [[+]] länger | [[+]] zum Roten (**Rot­verschie­bung**) |\n\n[[Klick]]\n\n**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern. Der Stern „eiert“, und seine Linien wandern im Takt hin und her. So entdeckte man 1995 den ersten Planeten bei einem sonnenähnlichen Stern (Nobelpreis 2019).\n\n[[Klick]]\n\n**Das Universum dehnt sich aus:** Bei fernen Galaxien rücken die Linien fast immer zum Roten, und zwar umso mehr, je weiter sie weg sind (Hubble 1929).\n\n[[Klick]]\n\n| Doppler im Alltag | Was wird gemessen? |\n| Radarpistole | [[+]] Tempo von Autos |\n| Ultraschall beim Arzt | [[+]] Tempo des Blutes |\n| Wetterradar | [[+]] Bewegung des Regens |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Doppler-Effekt",
+    "titel": "Übung 3: Doppler-Effekt",
     "aufgaben": [
-     "ph1-sc-doppler-mc",
-     "ph1-sc-modellflug-tab",
-     "ph1-sc-exoplanet-mc"
+     "ph1-sc-motorrad-tab",
+     "ph1-sc-doppler-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Schall | Longitu­dinal­welle, 340 m/s in Luft, kein Schall im Vakuum |\n> | Tonhöhe, Lautstärke | Frequenz, Amplitude; Ton / Klang (Obertöne) / Geräusch |\n> | Schallpegel | L = 10 lg(I/I₀) dB; ×10 = +10 dB, ×2 = +3 dB; ab 85 dB Gehörschutz |\n> | Hörfläche | Ohr am empfindlichsten bei 2 bis 5 kHz |\n> | Doppler | Zufahrt höher f₀·c/(c − v), Wegfahrt tiefer f₀·c/(c + v) |\n> | Rot­verschie­bung | Galaxien entfernen sich, Universum dehnt sich aus |\n\n**Rückblick:** 50 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?"
+    "text": "> | Begriff | Das Wichtigste |\n> | Schall | Längswelle, in Luft 340 m/s, im Vakuum keiner |\n> | Tonhöhe | Frequenz |\n> | Lautstärke | Amplitude |\n> | Ton, Klang, Geräusch | Sinuskurve; Grundton mit Obertönen; kein festes Muster |\n> | Schallpegel | mal 10: + 10 dB; mal 2: + 3 dB; ab 85 dB Gehörschutz |\n> | Doppler-Effekt | nähern: höher, f₀ · [[c | c − v]]; entfernen: tiefer, f₀ · [[c | c + v]] |\n> | Rot­verschie­bung | Galaxien entfernen sich, das Universum dehnt sich aus |\n\n**Rückblick:** 100 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?"
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-sc-st-echo",
+     "ph1-sc-exoplanet-mc",
      "ph1-sc-st-luecke",
      "ph1-sc-st-stellung-mc"
     ]
@@ -8072,8 +7996,12 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Schwingungen",
   "beschr": "Passt zum Lernpfad „Pendel und Schwingungen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "s-begriffe",
    "s-zaehlen",
    "s-frequenz-graph",
+   "ph1-sw-pendel-tab",
+   "ph1-sw-st-foucault",
+   "ph1-sw-hopser-tab",
    "ph1-pk-sw-mond",
    "ph1-pk-sw-feder",
    "ph1-pk-sw-g-tab",
@@ -8090,7 +8018,9 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Schwingungen",
   "beschr": "Passt zum Lernpfad „Resonanz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "s-resonanz",
    "s-klick-schnell",
+   "ph1-rs-st-bruecke-mc",
    "ph1-pk-rs-daempfung-mc",
    "ph1-pk-rs-schaukel",
    "ph1-pk-rs-luecke",
@@ -8108,11 +8038,15 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Wellen",
   "beschr": "Passt zum Lernpfad „Wellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "wl-lambda-graph",
    "wl-schall",
+   "ph1-wl-fledermaus",
+   "ph1-wl-st-wasser",
    "ph1-pk-wl-handy",
    "ph1-pk-wl-seil-tab",
    "ph1-pk-wl-zuord",
    "ph1-pk-wl-harfe",
+   "ph1-wl-bass-tab",
    "ph1-pk-wl-klick",
    "ph1-pk-wl-stellung-mc"
   ]
@@ -8127,8 +8061,10 @@ const PK_VORLAGEN=/*PAKETE*/[
   "beschr": "Passt zum Lernpfad „Schall und Doppler-Effekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "wl-weltall",
+   "ph1-sc-st-echo",
    "ph1-pk-sc-feuerwerk",
-   "ph1-pk-sc-db-tab",
+   "ph1-sc-pegel-tab",
+   "ph1-sc-modellflug-tab",
    "ph1-pk-sc-doppler",
    "ph1-pk-sc-zuord",
    "ph1-pk-sc-luecke",
@@ -17586,6 +17522,120 @@ ANIM.satelliten={unter:'Blick auf den Nordpol, Abstände maßstäblich. Rot ein 
       s+=svgT(8,20,'geostationär',{s:13.5,b:1,c:'#f4d03f'})+svgT(8,37,'35 800 km hoch',{s:13,c:'#f4d03f'})+svgT(352,248,'ISS',{s:13.5,b:1,a:'end',c:'#85c1e9'})+svgT(352,265,'400 km hoch',{s:13,a:'end',c:'#85c1e9'});
       return[phAnz(2,84,'Zeit',String(Math.floor(t+1e-6)),'h','#333')+phAnz(92,150,'ISS-Runden',phZ1(t/1.55),'','#1f618d')+phAb(26,s),`Erde von oben mit zwei Satelliten nach ${Math.round(t)} Stunden. Der geostationäre Satellit steht immer über demselben Ort am Äquator, die ISS ist schon ${abZ(t/1.55,1)}-mal herumgeflogen.`]},
     text(t,fertig){return!t?['Zwei Satelliten, zwei Höhen','Welcher ist schneller?']:fertig?['Ein Tag: 1 Runde oben, gut 15 Runden unten','Der hohe Satellit ist immer über dem roten Ort geblieben.']:['Der gelbe Satellit dreht sich mit der Erde mit','Vom roten Ort aus steht er still am Himmel.']}})}};
+/* ---------- Schwingungen (31.12.2026) ---------- */
+const phKu=(f,a,b,n,X,Y,c,w,d)=>{if(b<=a)return'';let p='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;p+=(i?'L':'M')+f1(X(x))+' '+f1(Y(f(x)))}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w||3}" stroke-linejoin="round"${d?` stroke-dasharray="${d}"`:''}/>`};
+/* Schraubenfeder von (x|y1) bis (x|y2) */
+const phFe=(x,y1,y2,n,b,c,w)=>{let p=`M${x} ${f1(y1)} L${x} ${f1(y1+6)}`;const L=y2-y1-12;for(let i=0;i<n;i++)p+=` L${f1(x+(i%2?-b:b))} ${f1(y1+6+L*(i+.5)/n)}`;return`<path d="${p} L${x} ${f1(y2-6)} L${x} ${f1(y2)}" fill="none" stroke="${c||'#566573'}" stroke-width="${w||2}" stroke-linejoin="round"/>`};
+/* Mensch am Seil: hängt an (x|y), w = Winkel in Grad */
+const phHang=(x,y,w,s,o)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(w)})">${phTomS(0,46*s+8,s,Object.assign({arme:[[-3,-22],[3,-22]]},o))}</g>`;
+ANIM.seilsee={unter:'Mia (50 kg) und Onkel Franz (100 kg) schwingen am Seil über den See. Darunter ihre Auslenkung über der Zeit: lila Mia, orange Franz.',init(box){
+  let k=0;const TE=8,M=t=>Math.cos(2*Math.PI*t/4),F=t=>k?.5*Math.cos(2*Math.PI*t/2):Math.cos(2*Math.PI*t/4);
+  phSzene(box,{h:314,T:TE,tempo:1,start:'▶ Loslassen',akt:0,wahl:[['gleich langes Seil',()=>{k=0}],['Franz: kurzes Seil',()=>{k=1}]],mal(t,fertig){let s=phRe(0,0,360,128,'#eaf2f8')+phRe(0,126,360,18,'#85c1e9')+phRe(0,0,360,9,'#6e4b2a')+`<path d="M20 9 q8 9 16 0 M150 9 q9 10 18 0 M320 9 q8 9 16 0" fill="#58a55c"/>`;
+      const z=(X,v,l,o,s2)=>{const a=v/(l===76?4:1)*(l===76?1.7:1.1),w=a*180/Math.PI*.62,q=w*Math.PI/180,x=X+l*Math.sin(q),y=9+l*Math.cos(q);return svgL(X,9,x,y,'#a0522d',3)+phHang(x,y,-w,s2,o)};
+      s+=z(95,M(t),62,{hemd:'#8e44ad',haar:'#6e2c00'},.8)+z(268,F(t),k?24:62,{hemd:'#d35400',haar:'#7f8c8d'},.98)+svgT(95,139,'Mia, 50 kg',{s:13,b:1,a:'middle',c:'#4a235a'})+svgT(268,139,'Franz, 100 kg',{s:13,b:1,a:'middle',c:'#6e2c00'});
+      const X=v=>40+v*38,Y=v=>212-v*34;s+=svgT(8,162,'Auslenkung in m',{s:13,b:1,c:'#333'});for(let i=0;i<=8;i+=2)s+=svgL(X(i),174,X(i),250,'#e8eaed',1)+svgT(X(i),264,i,{s:12.5,a:'middle',c:'#444'});for(const v of[-1,0,1])s+=svgL(40,Y(v),346,Y(v),'#e1e5ea',1)+svgT(34,Y(v)+5,String(v).replace('-','−'),{s:12.5,a:'end',c:'#444'});s+=phPf(40,Y(0),354,Y(0),'#222',1.4)+phPf(40,252,40,168,'#222',1.4)+svgT(200,280,'t in s',{s:12.5,b:1,a:'middle'});
+      s+=phKu(M,0,t,90,X,Y,'#8e44ad',5)+phKu(F,0,t,120,X,Y,'#e67e22',k?3:2.4,k?'':'7 5')+`<circle cx="${f1(X(t))}" cy="${f1(Y(M(t)))}" r="5" fill="#8e44ad"/><circle cx="${f1(X(t))}" cy="${f1(Y(F(t)))}" r="4" fill="#e67e22"/>`;
+      return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAnz(84,112,'T Mia',t>=4?'4':'?','s','#6c3483')+phAnz(202,118,'T Franz',k?(t>=2?'2':'?'):(t>=4?'4':'?'),'s','#a04000')+phAb(26,s),`Mia und Onkel Franz schwingen am Seil. ${k?'Franz hat ein kurzes Seil und schwingt doppelt so schnell.':'Beide Seile sind gleich lang, beide sind immer gleichzeitig am selben Punkt.'}`]},
+    text(t,fertig){return!t?(k?['Jetzt hat Franz ein viermal kürzeres Seil','Wer schwingt schneller?']:['Franz ist doppelt so schwer wie Mia','Wer ist zuerst wieder da?']):fertig?(k?['Mia braucht 4 s, Franz nur 2 s','Ein Viertel der Länge, halbe Schwingungsdauer.']:['Beide brauchen genau 4 s','Die Masse ist egal.']):k?['Das kurze Seil schwingt schneller','Franz schafft zwei Schwingungen, Mia eine.']:['Die beiden Kurven liegen genau aufeinander','Franz und Mia sind immer gleichzeitig am selben Punkt.']}})}};
+ANIM.kreisschatten={unter:'Eine Kugel kreist auf einem Drehteller. Von links beleuchtet wirft sie einen Schatten auf die Wand (grau). Der Schatten schwingt, seine Höhe über der Zeit ist eine Sinuskurve.',init(box){
+  const TE=8,R=50,CX=66,CY=104,X=v=>158+v*23,Y=v=>104-v*10;phSzene(box,{h:234,T:TE,tempo:1,start:'▶ Drehen',mal(t,fertig){const a=2*Math.PI*t/4,x=CX+R*Math.cos(a),y=CY-R*Math.sin(a),v=5*Math.sin(a);let s=phRe(0,28,136,152,'#fef9e7')+`<circle cx="${CX}" cy="${CY}" r="${R}" fill="#fff" stroke="#aab7b8" stroke-width="2"/>`+svgL(CX,CY,x,y,PH_W,2.4)+`<circle cx="${CX}" cy="${CY}" r="3" fill="#222"/>`+svgL(x,y,136,y,'#95a5a6',1.6,'5 4')+svgL(136,y,X(t),y,'#95a5a6',1.6,'5 4')+phRe(132,28,7,152,'#d5d8dc')+`<circle cx="136" cy="${f1(y)}" r="8" fill="#7f8c8d"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${PH_V}"/>`;
+      s+=svgT(136,196,'Schatten',{s:13,b:1,a:'middle',c:'#566573'})+svgT(CX,CY+R+22,'Drehteller',{s:13,b:1,a:'middle',c:'#566573'});
+      for(const q of[-5,0,5])s+=svgL(158,Y(q),346,Y(q),'#e1e5ea',1)+svgT(155,Y(q)+4+(q===0?12:0),String(q).replace('-','−'),{s:12,a:'end',c:'#444'});for(let i=2;i<=8;i+=2)s+=svgL(X(i),Y(5),X(i),Y(-5),'#e8eaed',1)+svgT(X(i),Y(-5)+16,i,{s:12.5,a:'middle',c:'#444'});s+=phPf(158,Y(0),354,Y(0),'#222',1.4)+phPf(158,Y(-5.4),158,Y(6.6),'#222',1.4)+svgT(166,Y(6),'y in cm',{s:13,b:1})+svgT(356,Y(0)-6,'t in s',{s:12.5,b:1,a:'end'});
+      s+=phKu(q=>5*Math.sin(2*Math.PI*q/4),0,t,110,X,Y,PH_V,3.6)+`<circle cx="${f1(X(t))}" cy="${f1(y)}" r="5" fill="${PH_V}"/>`+svgT((CX+x)/2+(Math.abs(Math.cos(a))<.5?10:0),(CY+y)/2-6,'r',{s:15,b:1,c:'#a04000'});
+      return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAnz(84,100,'y',(v<-.05?'−':'')+Math.abs(v).toFixed(1).replace('.',','),'cm',PH_V)+phAb(26,s),`Kugel auf einem Drehteller und ihr Schatten an der Wand. Der Schatten ist bei ${abZ(v,1)} Zentimetern.`]},
+    text(t,fertig){return!t?['Eine Kugel fährt gleichmäßig im Kreis','Was macht ihr Schatten an der Wand?']:fertig?['Kreisbewegung von der Seite = Schwingung','Eine Runde ist eine volle Schwingung: T = 4 s.']:['Der Schatten schwingt auf und ab','Am Rand wird er langsam, in der Mitte ist er am schnellsten.']}})}};
+ANIM.affenfeder={unter:'Zwei gleiche Federn (k = 20 N/m). Links ein kleiner Affe mit 0,5 kg, rechts ein großer mit 2 kg. Unten die Auslenkung über der Zeit.',init(box){
+  const TE=4,A=.2,f=(T,t)=>A*Math.cos(2*Math.PI*t/T);phSzene(box,{h:330,T:TE,tempo:.8,start:'▶ Loslassen',mal(t,fertig){const a=f(1,t),b=f(2,t);let s=phRe(0,0,360,150,'#eafaf1')+phRe(0,0,360,8,'#6e4b2a');const af=(x,y,q)=>`<g transform="translate(${x} ${f1(y)}) scale(${q})"><path d="M0 0 L-4 12 M0 0 L4 12" stroke="#6e4b2a" stroke-width="4" stroke-linecap="round"/><circle cx="-10" cy="16" r="4.4" fill="#c68b59"/><circle cx="10" cy="16" r="4.4" fill="#c68b59"/><circle cx="0" cy="17" r="10" fill="#6e4b2a"/><ellipse cx="0" cy="19" rx="7" ry="6" fill="#f0c9a0"/><circle cx="-3" cy="16" r="1.5" fill="#111"/><circle cx="3" cy="16" r="1.5" fill="#111"/><path d="M-3 21 q3 3 6 0" stroke="#111" stroke-width="1.3" fill="none"/><ellipse cx="0" cy="34" rx="8" ry="10" fill="#6e4b2a"/><path d="M-5 42 L-8 50 M5 42 L8 50" stroke="#6e4b2a" stroke-width="4" stroke-linecap="round"/><path d="M8 38 q12 4 8 -8" stroke="#6e4b2a" stroke-width="2.6" fill="none"/></g>`;
+      const ya=50-a*90,yb=66-b*90;s+=phFe(100,8,ya,9,9)+af(100,ya,.72)+phFe(250,8,yb,9,9)+af(250,yb,1.12)+svgT(56,60,'0,5 kg',{s:14,b:1,a:'middle',c:'#6c3483'})+svgT(308,80,'2 kg',{s:14,b:1,a:'middle',c:'#a04000'});
+      const X=v=>40+v*76,Y=v=>222-v*190;s+=svgT(8,166,'Auslenkung in cm',{s:13,b:1,c:'#333'});for(let i=0;i<=4;i++)s+=svgL(X(i),180,X(i),264,'#e8eaed',1)+svgT(X(i),280,i,{s:12.5,a:'middle',c:'#444'});for(const v of[-20,0,20])s+=svgL(40,Y(v/100),346,Y(v/100),'#e1e5ea',1)+svgT(35,Y(v/100)+5,String(v).replace('-','−'),{s:12.5,a:'end',c:'#444'});s+=phPf(40,Y(0),356,Y(0),'#222',1.4)+phPf(40,266,40,174,'#222',1.4)+svgT(200,296,'t in s',{s:12.5,b:1,a:'middle'});
+      s+=phKu(q=>f(1,q),0,t,140,X,Y,'#8e44ad',3)+phKu(q=>f(2,q),0,t,90,X,Y,'#e67e22',4)+`<circle cx="${f1(X(t))}" cy="${f1(Y(a))}" r="4.6" fill="#8e44ad"/><circle cx="${f1(X(t))}" cy="${f1(Y(b))}" r="4.6" fill="#e67e22"/>`;
+      return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAnz(84,112,'T klein',t>=1?'1':'?','s','#6c3483')+phAnz(202,114,'T groß',t>=2?'2':'?','s','#a04000')+phAb(26,s),`Zwei Affen an gleichen Federn. Der kleine schwingt in 1 Sekunde, der große in 2 Sekunden einmal auf und ab.`]},
+    text(t,fertig){return!t?['Gleiche Feder, viermal so viel Masse','Schwingt der große Affe schneller oder langsamer?']:fertig?['Klein 1 s, groß 2 s','Vierfache Masse, doppelte Schwingungsdauer.']:['Der große Affe ist träger','Er lässt sich mehr Zeit.']}})}};
+/* Schaukel: Schwinger mit Eigenperiode 3 s, Schwung bei jedem Stoß */
+ANIM.schaukel={unter:'Mia schaukelt (Eigenfrequenz: eine Schwingung in 3 s). Tom schubst jedes Mal gleich leicht an. Unten ihre Auslenkung über der Zeit, rote Striche sind die Schubser.',init(box){
+  const TE=24,T0=3,W=2*Math.PI/T0,rech=P=>{let x=0,v=0,n=0;const A=[],S=[],dt=.005;for(let i=0;i<=TE/dt;i++){const t=i*dt;if(t>=n*P-1e-9&&t<TE-.5){v+=.30;S.push(t);n++}if(i%8===0)A.push([t,x]);v+=(-W*W*x-.05*v)*dt;x+=v*dt}return{A,S}};const L=[rech(3),rech(1.9)];let q=0;
+  phSzene(box,{h:324,T:TE,tempo:2,start:'▶ Anschubsen',akt:0,wahl:[['im Takt (alle 3 s)',()=>{q=0}],['zu schnell (alle 1,9 s)',()=>{q=1}]],mal(t,fertig){const D=L[q],i=Math.min(D.A.length-1,Math.floor(t/.04+1e-6)),x=D.A[i][1],w=x*46,r=w*Math.PI/180,PX=190,PY=6,l=92,sx=PX+l*Math.sin(r),sy=PY+l*Math.cos(r),st=D.S.find(z=>t>=z&&t<z+.45);
+      let s=phRe(0,0,360,134,'#eafaf1')+phRe(0,126,360,8,'#7dbb7d')+svgL(PX-44,126,PX,PY,'#8d6e63',5)+svgL(PX+44,126,PX,PY,'#8d6e63',5)+svgL(PX,PY,sx,sy,'#555',2.2)+`<g transform="translate(${f1(sx)} ${f1(sy)}) rotate(${f1(-w)})">${phRe(-12,0,24,4,'#a04000')}<path d="M0 0 L12 2 L15 15" stroke="#1b2631" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-5 0 L5 0 L5 -18 L-5 -18Z" fill="#8e44ad"/><path d="M0 -14 L8 -24" stroke="#1b2631" stroke-width="2.2"/><circle cx="1" cy="-26" r="7.4" fill="#fdebd0" stroke="#1b2631" stroke-width="1.4"/><path d="M-7 -27 q8 -13 16 0 q-8 -6 -16 0z" fill="#6e2c00"/><circle cx="4" cy="-26" r="1.1" fill="#1b2631"/></g>`+phTomS(84,126,1.1,{arme:st!=null?[[20,-2],[20,3]]:[[10,8],[8,12]]});
+      if(st!=null)s+=svgT(70,48,'Schubs!',{s:14.5,b:1,a:'middle',c:PH_R});
+      const X=v=>36+v*12.9,Y=v=>214-v*24;s+=svgT(8,156,'Auslenkung in m',{s:13,b:1,c:'#333'});for(let i=0;i<=24;i+=6)s+=svgL(X(i),172,X(i),256,'#e8eaed',1)+svgT(X(i),272,i,{s:12.5,a:'middle',c:'#444'});for(const v of[-1,0,1])s+=svgL(36,Y(v),348,Y(v),'#e1e5ea',1)+svgT(31,Y(v)+5,String(v).replace('-','−'),{s:12.5,a:'end',c:'#444'});s+=phPf(36,Y(0),356,Y(0),'#222',1.4)+phPf(36,258,36,166,'#222',1.4)+svgT(192,290,'t in s',{s:12.5,b:1,a:'middle'});
+      D.S.forEach(z=>{if(z<=t&&t>0)s+=svgL(X(z),246,X(z),256,PH_R,2.6)});let p='';for(let j=0;j<=i;j++)p+=(j?'L':'M')+f1(X(D.A[j][0]))+' '+f1(Y(D.A[j][1]));s+=`<path d="${p}" fill="none" stroke="#8e44ad" stroke-width="2.8"/><circle cx="${f1(X(t))}" cy="${f1(Y(x))}" r="4.6" fill="#8e44ad"/>`;
+      return[phAnz(2,82,'t',String(Math.floor(t)),'s','#333')+phAnz(90,132,'Schubser',String(D.S.filter(z=>z<=t&&t>0).length),'','#922b21')+phAb(26,s),`Mia auf der Schaukel, Tom schubst ${q?'zu schnell, die Schwingung bleibt klein':'im Takt, die Schwingung wird immer größer'}.`]},
+    text(t,fertig){return!t?[q?'Tom schubst öfter, alle 1,9 s':'Tom schubst einmal pro Schwingung',q?'Kommt Mia jetzt noch höher hinauf?':'Jeder Schubs ist gleich leicht. Was passiert?']:fertig?(q?['Mehr Schubser, aber Mia kommt nicht hoch','Viele Schubser bremsen sie, weil sie im falschen Moment kommen.']:['Aus kleinen Schubsern wird eine große Schwingung','Jeder Schubs kommt im richtigen Moment und bringt Energie dazu.']):q?['Der Takt passt nicht','Einmal hilft der Schubs, einmal bremst er.']:['Der Takt passt genau','Die Schwingung schaukelt sich auf.']}})}};
+ANIM.waschmaschine={unter:'Die Waschmaschine fährt zum Schleudern hoch. Darunter ihr Ausschlag über der Drehzahl. (Bewegung verlangsamt und vergrößert)',init(box){
+  const TE=12,N0=400,L=[.09,.3];let q=0;const am=(n,d)=>{const u=n/N0;return u*u/Math.sqrt((1-u*u)**2+(2*d*u)**2)*2.6},ph=t=>{const m=1200/TE;return 2*Math.PI*m*t*t/2/60/4.2};
+  phSzene(box,{h:328,T:TE,tempo:1.1,start:'▶ Schleudern',akt:0,wahl:[['ohne Dämpfer',()=>{q=0}],['mit Dämpfer',()=>{q=1}]],mal(t,fertig){const n=1200*t/TE,A=am(n,L[q]),p=ph(t),u=n/N0,de=Math.atan2(2*L[q]*u,1-u*u),dx=fertig?0:A*1.15*Math.cos(p-de),wa=p*180/Math.PI,MX=180+dx,wild=A>8&&!fertig&&t>0;let s=phRe(0,0,360,146,'#f4f6f7')+phRe(0,134,360,12,'#cacfd2');
+      s+=`<g transform="translate(${f1(dx)} 0) rotate(${f1(dx*.22)} 180 134)"><rect x="126" y="30" width="108" height="104" rx="6" fill="#fff" stroke="#566573" stroke-width="2.4"/><rect x="126" y="30" width="108" height="16" rx="6" fill="#d6dbdf" stroke="#566573" stroke-width="2"/><circle cx="222" cy="38" r="4.4" fill="#e74c3c"/><circle cx="180" cy="90" r="34" fill="#aeb6bf" stroke="#566573" stroke-width="3"/><circle cx="180" cy="90" r="27" fill="#d6eaf8"/><g transform="rotate(${f1(wa)} 180 90)"><path d="M180 90 m4 -14 q22 4 19 18 q-6 12 -21 6 q-8 -10 2 -24z" fill="#8e44ad"/><path d="M190 84 q12 2 10 12 q-6 6 -12 0z" fill="#f39c12"/></g></g>`;
+      s+=`<g transform="translate(${f1(180+dx*(wild?1.4:1))} ${f1(26-(wild?Math.abs(Math.sin(p))*9:0))}) rotate(${f1(wild?Math.sin(p)*16:0)})"><path d="M-11 4 q-3 -12 9 -11 q2 -10 10 -8 q8 2 5 10 q-1 9 -11 11 z" fill="#f7dc6f" stroke="#b7950b" stroke-width="1"/><circle cx="8" cy="-10" r="1.3" fill="#111"/><path d="M13 -9 l7 2 l-7 2z" fill="#e67e22"/></g>`+(wild?svgT(292,60,'Hilfe!',{s:15,b:1,a:'middle',c:PH_R}):'');
+      const X=v=>44+v*.252,Y=v=>262-v*5.6;s+=svgT(8,166,'Ausschlag in mm',{s:13,b:1,c:'#333'});for(let i=0;i<=1200;i+=400)s+=svgL(X(i),Y(0),X(i),Y(15),'#e8eaed',1)+svgT(X(i),277,i,{s:12.5,a:'middle',c:'#444'});for(const v of[0,5,10,15])s+=svgL(44,Y(v),346,Y(v),'#e8eaed',1)+svgT(39,Y(v)+4,v,{s:12,a:'end',c:'#444'});s+=phPf(44,Y(0),356,Y(0),'#222',1.4)+phPf(44,Y(0),44,170,'#222',1.4)+svgT(195,294,'Drehzahl in U/min',{s:12.5,b:1,a:'middle'});
+      s+=phKu(v=>am(v,L[q]),0,n,120,X,Y,q?PH_G:PH_R,3.4)+`<circle cx="${f1(X(n))}" cy="${f1(Y(A))}" r="5" fill="${q?PH_G:PH_R}"/>`;
+      return[phAnz(2,164,'Drehzahl',String(Math.round(n/10)*10),'U/min','#333')+phAnz(172,140,'Ausschlag',String(Math.round(A)),'mm',PH_R)+phAb(26,s),`Waschmaschine bei ${Math.round(n)} Umdrehungen pro Minute, Ausschlag ${abZ(A,0)} Millimeter. Am stärksten rüttelt sie bei 400 Umdrehungen.`]},
+    text(t,fertig){const n=1200*t/TE;return!t?['Gleich wird geschleudert','Bei welcher Drehzahl rüttelt sie am stärksten?']:fertig?['Bei 1200 U/min ist sie wieder ruhig',q?'Mit Dämpfer war der Ausschlag bei 400 U/min viel kleiner.':'Am schlimmsten war es bei 400 U/min.']:n<300?['Langsam: kaum etwas zu spüren','Die Drehzahl steigt.']:n<520?['Jetzt passt der Takt genau',q?'Der Dämpfer bremst die Schwingung.':'Jede Umdrehung gibt im richtigen Moment einen Stoß.']:['Noch schneller, aber ruhiger','Die Stöße kommen zu schnell hintereinander.']}})}};
+/* ---------- Wellen und Schall (31.12.2026) ---------- */
+const phEnte=(x,y,w,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(w||0)}) scale(${s||1})"><path d="M-17 -3 q-3 -12 9 -11 q4 -1 6 -5 q-3 -13 8 -13 q11 1 8 12 q-1 5 -3 8 q-1 12 -14 12 q-12 0 -14 -3z" fill="#f7dc6f" stroke="#b7950b" stroke-width="1.2"/><path d="M-10 -6 q7 6 13 -1" stroke="#b7950b" stroke-width="1.4" fill="none"/><circle cx="8" cy="-25" r="1.9" fill="#111"/><path d="M14 -24 l9 2.4 l-9 2.6z" fill="#e67e22"/></g>`;
+ANIM.ententeich={unter:'Eine Ente auf dem Teich, 4 m vom Stein entfernt. Die Welle läuft unter ihr durch. Unten: Höhe der Ente über der Zeit. (Wellenhöhe übertrieben)',init(box){
+  const TE=6.4,T0=1.6,L=4,c=2.5,A=15,y=(x,t)=>{const u=t/T0-x/L;return u<=0?0:Math.sin(2*Math.PI*u)*Math.min(1,u*2)};
+  phSzene(box,{h:296,T:TE,tempo:1,start:'▶ Stein werfen',mal(t,fertig){const X=m=>12+m*42,WY=96;let s=phRe(0,0,360,150,'#eaf2f8')+`<path d="M330 96 q10 -34 14 -40 M338 96 q10 -26 16 -30 M326 96 q-4 -20 -4 -34" stroke="#58a55c" stroke-width="3" fill="none"/>`;
+      let p='M0 150 L0 '+f1(WY-A*y(0,t));for(let i=0;i<=120;i++){const m=8.3*i/120;p+='L'+f1(i?X(m):0)+' '+f1(WY-A*y(m,t))}s+=`<path d="${p} L360 150Z" fill="#5dade2"/>`;
+      const e=y(4,t),st=(y(4.2,t)-y(3.8,t))/.4,ex=X(4);s+=svgL(ex,30,ex,140,'#e67e22',1.6,'4 4')+phEnte(ex,WY-A*e+2,-Math.atan(st*A/42)*57,1);
+      if(t<.35)s+=`<circle cx="${f1(X(0)+6)}" cy="${f1(20+t*220)}" r="6" fill="#566573"/>`;
+      const xb=c*(t-T0/4);if(xb>0){const q=[];for(let k=0;k<4;k++){const b=xb-k*L;if(b>=.1&&b<=8.1)q.push(b)}q.forEach((b,i)=>{s+=phPf(X(b)-11,WY-A-16,X(b)+13,WY-A-16,PH_V,3)})}
+      for(let i=0;i<=8;i+=2)s+=svgL(X(i),150,X(i),155,'#444',1.4)+svgT(X(i),168,i+(i===8?' m':''),{s:12.5,a:'middle',c:'#444'});
+      const XT=v=>44+v*47,Y=v=>232-v*26;s+=svgT(8,192,'Höhe der Ente',{s:13,b:1,c:'#a04000'});for(let i=0;i<=6;i++)s+=svgL(XT(i),204,XT(i),260,'#e8eaed',1)+svgT(XT(i),274-26+18,i,{s:12.5,a:'middle',c:'#444'});s+=phPf(44,Y(0),356,Y(0),'#222',1.4)+phPf(44,260,44,198,'#222',1.4)+svgT(352,Y(0)-6,'t in s',{s:12.5,b:1,a:'end'})+phKu(q=>y(4,q),0,t,130,XT,Y,'#e67e22',3.2)+`<circle cx="${f1(XT(t))}" cy="${f1(Y(e))}" r="4.8" fill="#e67e22"/>`;
+      const bx=xb<0?0:Math.min(8,xb);return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAnz(84,140,'1. Berg bei',xb>8?'> 8':phZ1(bx),'m',PH_V)+phAnz(230,98,'Ente','4,0','m','#a04000')+phAb(26,s),`Welle auf dem Teich nach ${abZ(t,1)} Sekunden. Der erste Berg ist bei ${abZ(bx,1)} Metern, die Ente bleibt bei 4 Metern und geht nur auf und ab.`]},
+    text(t,fertig){return!t?['Ein Stein fällt ins Wasser','Nimmt die Welle die Ente mit ans Ufer?']:fertig?['Der erste Berg ist längst weg, die Ente ist noch da','Sie geht nur auf und ab. Weiter wandert nur die Bewegung.']:t<1.6?['Die Welle läuft los','Die Ente merkt noch nichts.']:['Die Welle läuft unter der Ente durch','Die Ente schaukelt am Ort auf und ab.']}})}};
+ANIM.seilwelle={unter:'Mia schüttelt ein langes Seil. Rot: ein Stück Band am Seil. Die Welle läuft auf diesem Seil immer mit 4 m/s.',init(box){
+  const TE=2,c=4;let f=1;const y=(x,t)=>{const u=t-x/c;return u<=0?0:Math.sin(2*Math.PI*f*u)*Math.min(1,u*f*3)};
+  phSzene(box,{h:212,T:TE,tempo:.42,start:'▶ Schütteln',akt:0,wahl:[['1 Hz',()=>{f=1}],['2 Hz',()=>{f=2}],['4 Hz',()=>{f=4}]],mal(t,fertig){const X=m=>40+m*38,Y0=92,A=26;let s=phRe(0,0,360,158,'#fdfefe')+phRe(0,146,360,12,'#dfe4e6');
+      const h=y(0,t);s+=phTomS(20,146,1.35,{hemd:'#8e44ad',haar:'#6e2c00',arme:[[20/1.35,(Y0-A*h-(146-62.1))/1.35+0],[16/1.35,(Y0-A*h-(146-62.1))/1.35+4]]});
+      let p='';for(let i=0;i<=240;i++){const m=8*i/240;p+=(i?'L':'M')+f1(X(m))+' '+f1(Y0-A*y(m,t))}s+=`<path d="${p}" fill="none" stroke="#a0522d" stroke-width="4" stroke-linejoin="round"/>`+svgL(X(4),Y0-A-6,X(4),Y0+A+6,PH_R,1.4,'3 3')+`<circle cx="${f1(X(4))}" cy="${f1(Y0-A*y(4,t))}" r="6.4" fill="${PH_R}"/>`;
+      const xf=c*t;if(t>0&&!fertig)s+=phPf(X(Math.min(xf,7.4)),Y0+44,X(Math.min(xf+.8,8.2)),Y0+44,PH_V,3.4)+svgT(X(Math.min(xf,7.4))-4,Y0+48,'4 m/s',{s:13,b:1,a:'end',c:PH_V});
+      const L=c/f,x1=c*(t-1/f/4),n=Math.floor((x1-.7*L)/L);if(n>=1||(fertig)){const b=x1-L*(fertig?Math.max(1,Math.floor(f)):1),a=b;const z=Math.max(a,.0);const q=z;s+=svgL(X(q),Y0-A-2,X(q),Y0-A-22,'#d35400',1.4)+svgL(X(q+L),Y0-A-2,X(q+L),Y0-A-22,'#d35400',1.4)+maszPf(X(q),Y0-A-17,X(q+L),Y0-A-17,'#d35400')+svgT(X(q+L/2),Y0-A-24,'λ',{s:17,b:1,a:'middle',c:'#a04000'})}
+      for(let i=0;i<=8;i++)s+=svgL(X(i),158,X(i),i%2?162:165,'#444',1.4)+(i%2?'':svgT(X(i),179-3,i+(i===8?' m':''),{s:12.5,a:'middle',c:'#444'}));
+      return[phAnz(2,88,'t',t.toFixed(2).replace('.',','),'s','#333')+phAnz(96,84,'f',String(f),'Hz','#6c3483')+phAnz(186,92,'λ',fertig?String(L).replace('.',','):'?','m','#a04000')+phAb(26,s),`Seilwelle mit ${f} Hertz. ${fertig?'Die Wellenlänge ist '+abZ(L,1)+' Meter.':''} Das rote Band geht nur auf und ab.`]},
+    text(t,fertig){return!t?[`Mia schüttelt ${f}-mal pro Sekunde`,'Wie weit liegen die Berge auseinander?']:fertig?[f===1?'1 Hz: Die Wellenlänge ist 4 m':f===2?'2 Hz: Die Wellenlänge ist nur 2 m':'4 Hz: Die Wellenlänge ist nur 1 m','Gleiches Tempo, 4 m/s. Schneller geschüttelt heißt: Berge dichter beisammen.']:['Die Welle läuft immer gleich schnell','Egal, wie schnell Mia schüttelt.']}})}};
+ANIM.querlaengs={unter:'Oben schwingen die Teilchen quer zur Laufrichtung, unten längs. Zwei Teilchen sind rot markiert: Keines wandert mit.',init(box){
+  const TE=6,L=4,c=2;phSzene(box,{h:214,T:TE,tempo:1,start:'▶ Los',mal(t,fertig){const X=m=>18+m*33,u=(x,t)=>{const q=t/2-x/L;return q<=0?0:Math.sin(2*Math.PI*q)*Math.min(1,q*2)};let s='';for(let i=0;i<=40;i++){const x=i*.25,v=u(x,t),r=i===20;s+=`<circle cx="${f1(X(x))}" cy="${f1(56-24*v)}" r="${r?6.4:4.2}" fill="${r?PH_R:PH_V}"/>`}
+      for(let i=0;i<=50;i++){const x=i*.2,v=u(x,t),r=i===25;for(const d of[-1,0,1])s+=`<circle cx="${f1(X(x+.42*v))}" cy="${f1(152+d*13)}" r="${r&&!d?6.4:3.6}" fill="${r&&!d?PH_R:'#148f77'}"/>`}
+      s+=svgT(8,16,'quer: Transversalwelle',{s:14,b:1,c:PH_V})+svgT(8,122,'längs: Longitudinalwelle',{s:14,b:1,c:'#0e6251'})+maszPf(X(5)+14,32,X(5)+14,80,PH_R)+maszPf(X(5)-16,178,X(5)+16,178,PH_R);if(t>0&&t<5)s+=phPf(X(c*t),96,X(c*t)+26,96,'#555',3);
+      return[phAnz(2,76,'t',phZ1(t),'s','#333')+phAb(26,s),'Zwei Wellen aus Punkten. Oben schwingen die Punkte auf und ab, unten vor und zurück. Beide Wellen laufen nach rechts.']},
+    text(t,fertig){return!t?['Zwei Reihen Teilchen','Was ist gleich, was ist verschieden?']:fertig?['Beide Wellen laufen nach rechts','Oben schwingt der rote Punkt quer dazu, unten längs. Unten sieht man Verdichtungen.']:['Schau auf die roten Punkte','Sie bleiben im Mittel an ihrem Platz.']}})}};
+ANIM.antischall={unter:'Rot: Lärm im Zug. Blau: Gegenwelle aus dem Kopfhörer. Grün: was am Ohr ankommt (Rot plus Blau).',init(box){
+  const TE=6;let k=0;phSzene(box,{h:256,T:TE,tempo:1,start:'▶ Zug fährt',akt:0,wahl:[['Kopfhörer aus',()=>{k=0}],['Gegenwelle',()=>{k=1}],['gleicher Takt',()=>{k=2}]],mal(t,fertig){const L=q=>Math.sin(2*Math.PI*(q/92-t/2)),G=q=>k===0?0:k===1?-L(q):L(q),S=q=>L(q)+G(q),z=(y,f,c,n)=>{let s=svgL(74,y,276,y,'#aab7b8',1.2);s+=phKu(f,0,200,110,q=>74+q,v=>y-v*17,c,3.2);return s+svgT(4,y+5,n,{s:13.5,b:1,c})};
+      let s=z(30,L,PH_R,'Lärm')+z(84,G,PH_V,'Gegen-')+svgT(4,105,'welle',{s:13.5,b:1,c:PH_V})+svgL(4,122,276,122,'#333',1.4)+svgT(58,68,'+',{s:18,b:1,c:'#333'})+z(176,S,PH_G,'am Ohr');
+      const m=k===0?'':k===1?'lach':'o';s+=phRe(286,60,74,140,'#fdf2e9',' rx="6"')+phTomS(322,192,2,{hemd:'#2874a6',mund:m==='lach'?'lach':m,arme:k===2?[[-10,-20],[10,-20]]:null})+`<path d="M303 98 q0 -24 19 -24 q19 0 19 24" fill="none" stroke="#1b2631" stroke-width="4"/>`+phRe(298,92,8,18,'#c0392b',' rx="3"')+phRe(338,92,8,18,'#c0392b',' rx="3"');
+      return[phAnz(2,164,'am Ohr',k===0?'laut':k===1?'fast still':'doppelt','',k===1?PH_G:PH_R)+phAb(26,s),`Lärm und Gegenwelle im Kopfhörer. ${['Ohne Gegenwelle kommt der Lärm voll an.','Berg trifft auf Tal, am Ohr ist es still.','Berg trifft auf Berg, am Ohr ist es doppelt so stark.'][k]}`]},
+    text(t,fertig){return k===0?['Der Zug brummt','Schalte die Gegenwelle ein.']:k===1?['Berg trifft auf Tal: Stille','Rot plus Blau ergibt überall null.']:['Berg trifft auf Berg: doppelt so hoch','Das wäre ein schlechter Kopfhörer.']}})}};
+ANIM.geigensaite={unter:'Eine Saite, 33 cm lang (stark verlangsamt, Ausschlag übertrieben). Rote Punkte: Knoten, sie bleiben in Ruhe.',init(box){
+  let n=1,F=0;const TE=6;phSzene(box,{h:206,T:TE,tempo:1,start:'▶ Streichen',akt:0,wahl:[['1 Bauch',()=>{n=1;F=0}],['2 Bäuche',()=>{n=2;F=0}],['3 Bäuche',()=>{n=3;F=0}],['Finger drauf',()=>{n=1;F=1}]],mal(t,fertig){const X=q=>24+q*(312/33),L=F?22:33,A=34,Y=72,v=t?Math.cos(2*Math.PI*t/1.5):1;let s=phRe(0,0,360,132,'#fdf6ec')+phRe(10,66,340,12,'#e6d2c0',' rx="4"')+phRe(14,40,6,62,'#a04000',' rx="2"')+phRe(340,40,6,62,'#a04000',' rx="2"');
+      const w=q=>Math.sin(n*Math.PI*q/L);s+=phKu(q=>w(q),0,L,90,X,u=>Y-A*u,'#aab7b8',1.6,'4 4')+phKu(q=>-w(q),0,L,90,X,u=>Y-A*u,'#aab7b8',1.6,'4 4')+phKu(q=>w(q)*v,0,L,90,X,u=>Y-A*u,PH_V,3.6);if(F)s+=svgL(X(22),Y,X(33),Y,PH_V,3)+`<path d="M${X(22)-9} 14 q9 -8 18 0 l0 44 q-9 14 -18 0z" fill="#fdebd0" stroke="#1b2631" stroke-width="1.6"/>`;
+      for(let i=0;i<=n;i++)s+=`<circle cx="${f1(X(i*L/n))}" cy="${Y}" r="6" fill="${PH_R}"/>`;for(let i=0;i<n;i++)s+=svgT(X((i+.5)*L/n),126,'Bauch',{s:13,b:1,a:'middle',c:PH_V});
+      const h=L/n;s+=maszPf(X(0),148,X(h),148,'#d35400')+svgT(X(h/2),166-24+24,'halbe Wellenlänge: '+String(h).replace('.',',')+' cm',{s:13.5,b:1,a:n===1?'middle':'start',c:'#a04000'}).replace(n===1?'§':'x="'+f1(X(h/2))+'"',n===1?'§':'x="24"');
+      const la=2*L/n,f=F?660:440*n;return[phAnz(2,156,'Wellenlänge',String(la).replace('.',','),'cm','#a04000')+phAnz(164,150,'Frequenz',String(f),'Hz','#6c3483')+phAb(26,s),`Saite mit ${n} ${n>1?'Bäuchen':'Bauch'}, Frequenz ${f} Hertz.`]},
+    text(t,fertig){return F?['Kürzere Saite, höherer Ton','Nur noch 22 cm schwingen: 660 statt 440 Hz.']:n===1?['Grundschwingung: ein Bauch, zwei Knoten','Eine halbe Wellenlänge passt auf die Saite.']:[`${n} Bäuche: ${n===2?'zwei':'drei'} halbe Wellenlängen`,`Der Ton ist ${n===2?'doppelt':'dreimal'} so hoch.`]}})}};
+ANIM.lautsprecher={unter:'Der Lautsprecher drückt die Luft im Takt zusammen. Die Verdichtungen laufen zum Ohr. Unten: Luftdruck am Ohr über der Zeit. (Stark verlangsamt)',init(box){
+  let f=.25,A=1;const TE=16;phSzene(box,{h:296,T:TE,tempo:2,start:'▶ Einschalten',akt:0,wahl:[['tiefer Ton',()=>{f=.25;A=.55}],['hoher Ton',()=>{f=.5;A=.55}],['laut',()=>{f=.25;A=1.1}]],mal(t,fertig){const PX=138,c=.34,u=(m,t)=>{const q=t-m/c;return q<=0?0:Math.sin(2*Math.PI*f*q)*Math.min(1,q*f*2)};let s=phRe(0,0,360,122,'#f4f6f7');
+      for(let i=0;i<=37;i++){const m=i*.05,x=52+m*PX+A*5.4/(f/.25)**.5*u(m,t);if(x<306)for(let j=0;j<7;j++)s+=`<circle cx="${f1(x+(j%2)*3)}" cy="${20+j*13.5}" r="2.3" fill="#148f77"/>`}
+      const me=36+A*4.4*u(0,t);s+=phRe(4,14,20,94,'#34495e',' rx="4"')+`<path d="M24 40 L${f1(me+8)} 22 L${f1(me+8)} 100 L24 82Z" fill="#7f8c8d" stroke="#2c3e50" stroke-width="2"/>`+`<path d="M318 40 q26 -18 32 12 q0 18 -14 26 q-4 20 -18 10" fill="#fdebd0" stroke="#1b2631" stroke-width="2.4"/><path d="M326 52 q12 -8 14 6 q-2 10 -10 14" fill="none" stroke="#1b2631" stroke-width="1.8"/>`;
+      const X=v=>44+v*18.6,Y=v=>206-v*34,p=q=>A*u(1.9,q+5.6);s+=svgT(8,146,'Luftdruck am Ohr',{s:13,b:1,c:PH_V});for(let i=0;i<=16;i+=4)s+=svgL(X(i),160,X(i),250,'#e8eaed',1)+svgT(X(i),265,i+(i===16?' ms':''),{s:12.5,a:'middle',c:'#444'});s+=phPf(44,Y(0),356,Y(0),'#222',1.4)+phPf(44,250,44,154,'#222',1.4)+phKu(q=>A*Math.sin(2*Math.PI*f*q),0,t,170,X,Y,PH_V,3.4)+`<circle cx="${f1(X(t))}" cy="${f1(Y(A*Math.sin(2*Math.PI*f*t)))}" r="4.8" fill="${PH_V}"/>`;
+      return[phAnz(2,132,'Frequenz',String(f*1000),'Hz','#6c3483')+phAnz(140,130,'Amplitude',A>1?'groß':'klein','',PH_V)+phAb(26,s),`Schallwelle vom Lautsprecher zum Ohr, ${f*1000} Hertz, ${A>1?'laut':'leise'}.`]},
+    text(t,fertig){return f>.3?['Hoher Ton: schnelle Schwingung','Doppelt so viele Berge in derselben Zeit.']:A>1?['Lauter Ton: große Amplitude','Gleich viele Berge, aber doppelt so hoch.']:['Tiefer, leiser Ton','Vergleiche mit den anderen beiden.']}})}};
+ANIM.froschteich={unter:'Immer mehr Frösche quaken mit. Grün: Schallintensität (die ankommende Leistung). Orange: Schallpegel in Dezibel.',init(box){
+  const N=[1,2,4,10,20,50,100],P=[50,53,56,60,63,67,70],TE=7;phSzene(box,{h:252,T:TE,tempo:1,start:'▶ Konzert beginnt',mal(t,fertig){const i=t?Math.min(6,Math.floor(t)):0,n=N[i],p=P[i],q=t%1;let s=phRe(0,0,196,226,'#d4efdf',' rx="6"')+`<ellipse cx="98" cy="116" rx="92" ry="100" fill="#85c1e9"/>`;
+      const fr=(x,y,z)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${z})"><ellipse cx="0" cy="3" rx="13" ry="8" fill="#1e8449"/><circle cx="-6" cy="-6" r="5" fill="#27ae60"/><circle cx="6" cy="-6" r="5" fill="#27ae60"/><circle cx="-6" cy="-7" r="2" fill="#111"/><circle cx="6" cy="-7" r="2" fill="#111"/><ellipse cx="0" cy="3" rx="${t&&!fertig?f1(5+3*Math.sin(t*22)):5}" ry="4.4" fill="#f9e79f"/></g>`;
+      if(n<=10){const O=[[98,110],[54,82],[142,82],[60,146],[136,150],[98,60],[98,172],[28,116],[168,116],[98,140]];for(let k=0;k<n;k++)s+=fr(O[k][0],O[k][1],n>4?.9:1.25)}else{const m=n===20?5:10,r=n===20?4:n/10,dx=n===20?30:16.4,dy=n===20?34:16;for(let k=0;k<n;k++)s+=fr(98+((k%m)-(m-1)/2)*dx,116+(Math.floor(k/m)-(r-1)/2)*dy,n===20?.8:.52)}
+      const Y=v=>204-v*1.72;s+=svgL(208,204,352,204,'#333',1.6)+phRe(222,Y(n),46,n*1.72,PH_G)+phRe(292,Y(p),46,p*1.72,'#e67e22')+svgT(245,Y(n)-7,n+'-fach',{s:14,b:1,a:'middle',c:PH_G})+svgT(315,Y(p)-7,p+' dB',{s:14,b:1,a:'middle',c:'#a04000'})+svgT(245,220,'Intensität',{s:13.5,b:1,a:'middle',c:PH_G})+svgT(315,220,'Pegel',{s:13.5,b:1,a:'middle',c:'#a04000'});
+      return[phAnz(2,122,'Frösche',String(n),'',PH_G)+phAnz(130,118,'Pegel',String(p),'dB','#a04000')+phAb(26,s),`${n} Frösche quaken. Die Intensität ist ${n}-mal so groß, der Pegel ${p} Dezibel.`]},
+    text(t,fertig){return!t?['Ein Frosch quakt: 50 dB','Wie laut sind 100 Frösche?']:fertig?['100 Frösche: 100-fache Intensität, aber nur 70 dB','Jede Verzehnfachung bringt 10 dB dazu.']:['Immer mehr Frösche','Der grüne Balken explodiert, der orange wächst nur langsam.']}})}};
+ANIM.zughupe={unter:'Kreise: Wellenberge der Hupe (nur jeder 60. gezeichnet). Unten: welchen Ton Tom am Bahnsteig hört.',init(box){
+  let k=1;const C=340,V=[0,40,510],TT=[5,5,1.1],EM=[.15,.15,.05],x0=[80,80,-60],TX=180;const h=()=>k===2?26:104,ty=()=>k===2?134:122,xz=t=>x0[k]+V[k]*t,ff=t=>{let e=t;for(let i=0;i<40;i++)e=t-Math.hypot(xz(e)-TX,14)/C;const r=Math.hypot(xz(e)-TX,14);return 400/(1+V[k]*(xz(e)-TX)/r/C)};
+  phSzene(box,{h:290,T:()=>TT[k],tempo:.5,start:'▶ Losfahren',akt:1,wahl:[['Zug steht',()=>{k=0}],['Zug 40 m/s',()=>{k=1}],['Düsenjet',()=>{k=2}]],mal(t,fertig){const x=xz(t),y=h();let s=phRe(0,0,360,144,k===2?'#eaf2f8':'#fdfefe')+`<clipPath id="zhc"><rect x="0" y="0" width="360" height="144"/></clipPath><g clip-path="url(#zhc)">`;for(let e=Math.floor(t/EM[k])*EM[k];e>-1.2;e-=EM[k]){const r=C*(t-e);if(r<420)s+=`<circle cx="${f1(xz(e))}" cy="${y}" r="${f1(r)}" fill="none" stroke="${PH_V}" stroke-width="1.7" opacity="${(1-r/520).toFixed(2)}"/>`}
+      if(k===2){const a=Math.asin(C/V[2]);s+=svgL(x,y,x-300*Math.cos(a),y+300*Math.sin(a),PH_R,3)+svgL(x,y,x-300*Math.cos(a),y-300*Math.sin(a),PH_R,3)+`<path d="M${f1(x+14)} ${y} l-10 -5 l-26 0 l-8 -10 l-5 0 l3 12 l0 4 l36 4z" fill="#566573" stroke="#1b2631" stroke-width="1.2"/>`}
+      else s+=svgL(0,y+13,360,y+13,'#7f8c8d',2.4)+phRe(x-64,y-14,66,22,PH_R,' rx="6"')+`<path d="M${f1(x-6)} ${y-14} q14 4 14 22 l-20 0 l0 -22z" fill="${PH_R}"/>`+phRe(x-58,y-9,10,8,'#d6eaf8')+phRe(x-42,y-9,10,8,'#d6eaf8')+phRe(x-26,y-9,10,8,'#d6eaf8')+`<circle cx="${f1(x-50)}" cy="${y+10}" r="4" fill="#222"/><circle cx="${f1(x-14)}" cy="${y+10}" r="4" fill="#222"/>`;
+      const kn=k===2&&x-TX>108*Math.sqrt(V[2]*V[2]/C/C-1);s+=`</g>`+phTomS(TX,k===2?142:144,.86,{hemd:'#2874a6',mund:kn?'o':''})+(kn&&!fertig?svgT(TX+18,118,'Knall!',{s:16,b:1,c:PH_R}):'')+(k!==2?svgT(TX+14,140,'Tom',{s:13,b:1,c:PH_V}):'');
+      let f0=400;if(k<2){f0=ff(t);const X=v=>44+v*60,Y=v=>240-(v-300)*.34;s+=svgT(8,162,'Tom hört (Hz)',{s:13,b:1,c:'#6c3483'});for(const v of[300,400,500])s+=svgL(44,Y(v),346,Y(v),'#e1e5ea',1)+svgT(39,Y(v)+5,v,{s:12.5,a:'end',c:'#444'});for(let i=0;i<=5;i++)s+=svgL(X(i),240,X(i),244,'#444',1.2)+svgT(X(i),257,i,{s:12.5,a:'middle',c:'#444'});s+=phPf(44,240,356,240,'#222',1.4)+phPf(44,240,44,166,'#222',1.4)+svgT(352,234,'t in s',{s:12.5,b:1,a:'end'})+phKu(ff,0,t,140,X,Y,'#7d3c98',3.6)+`<circle cx="${f1(X(t))}" cy="${f1(Y(f0))}" r="4.8" fill="#7d3c98"/>`}
+      else s+=svgT(180,186,'Der Jet ist schneller als sein eigener Schall.',{s:14.5,b:1,a:'middle'})+svgT(180,208,'Alle Wellenberge bilden einen Kegel.',{s:14.5,b:1,a:'middle',c:PH_R})+svgT(180,230,'Streift er Tom, hört Tom den Knall.',{s:14.5,b:1,a:'middle'});
+      return[phAnz(2,96,'v',String(V[k]),'m/s','#333')+(k<2?phAnz(104,110,'Hupe','400','Hz',PH_R)+phAnz(220,108,'Tom',String(Math.round(f0)),'Hz','#6c3483'):phAnz(104,130,'Schall','340','m/s',PH_V))+phAb(26,s),k===2?'Düsenjet mit 510 Metern pro Sekunde, hinter ihm ein Kegel aus Wellenbergen.':`Zug mit ${V[k]} Metern pro Sekunde, Tom hört ${Math.round(f0)} Hertz.`]},
+    text(t,fertig){return k===0?['Der Zug steht und hupt','Die Berge liegen überall gleich weit auseinander. Tom hört 400 Hz.']:k===2?(fertig?['Tom hört den Jet erst, wenn er schon vorbei ist','Der Kegel fegt als Überschallknall über den Boden.']:['Überschall: 510 m/s','Der Schall kommt nicht mehr nach vorne weg.']):!t?['Gleich fährt der Zug an Tom vorbei','Welchen Ton hört Tom?']:fertig?['Vorher 453 Hz, nachher 358 Hz','Die Hupe hat die ganze Zeit mit 400 Hz getutet.']:t<2.5?['Der Zug kommt näher','Vorne liegen die Berge dichter: höherer Ton.']:['Der Zug fährt weg','Hinten liegen die Berge weiter auseinander: tieferer Ton.']}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -18217,21 +18267,7 @@ const BILDER={
    s+=tr(490,0)+fig(490,112,54,true)+ph(490,'E_pot','m · g · h','#c0392b','wieder oben');
    return s}},
  'ph-wirkungsgrad':{alt:'Zwei Energieflussbilder. Glühlampe: 60 W hinein, 3 W Licht, 57 W Wärme. LED: 8 W hinein, 3 W Licht, 5 W Wärme.',w:420,h:206,mw:520,dneben:true,svg(){const f=(y,P,n)=>{const h=P*1.7,l=5.1,w=h-l;return phRe(70,y,120,h,'#7f8c8d')+`<path d="M190 ${y} L330 ${y-6} L330 ${y-1} L190 ${y+l} Z" fill="#f1c40f"/><path d="M330 ${y-10} L342 ${y-3.5} L330 ${y+3} Z" fill="#f1c40f"/><path d="M190 ${y+l} L270 ${y+l+12} L270 ${y+l+12+w} L190 ${y+h} Z" fill="#e74c3c" fill-opacity=".8"/><path d="M270 ${y+l+6} L${270+12+w*.18} ${y+l+12+w/2} L270 ${y+l+18+w} Z" fill="#e74c3c" fill-opacity=".8"/>`+svgT(64,y+h/2+6,P+' W',{s:16,b:1,a:'end'})+svgT(350,y+2,'3 W Licht',{s:15,b:1,c:'#9a7d0a'})+svgT(302,y+l+18+w/2,(P-3)+' W Wärme',{s:15,b:1,c:'#922b21'})+svgT(8,y-10,n,{s:15.5,b:1})};return f(26,60,'Glühlampe')+f(172,8,'LED')}},
- 'ph-fadenpendel':{alt:'Fadenpendel ausgelenkt um den Winkel Alpha. Die Gewichtskraft zeigt senkrecht nach unten und ist zerlegt in eine Komponente entlang des Fadens und die rücktreibende Kraft tangential zur Bahn zur Gleichgewichtslage hin.',w:560,h:274,mw:440,
-  unter:'Kräfte am Fadenpendel: Die Gewichtskraft F_G wird zerlegt. F_rück = F_G · sin α treibt die Kugel zur Gleichgewichtslage zurück, der andere Teil spannt den Faden.',
-  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
-   const ax=220,ay=30,L=170,al=35*Math.PI/180;const bx=ax+L*Math.sin(al),by=ay+L*Math.cos(al);
-   s+='<rect x="160" y="22" width="120" height="8" fill="#9e9e9e"/>';
-   s+=svgL(ax,ay,ax,ay+L+40,'#bbb',1,'5 4')+svgL(ax,ay,bx,by,'#555',2);
-   s+='<path d="M '+ax+' '+(ay+60)+' A 60 60 0 0 0 '+(ax+60*Math.sin(al))+' '+(ay+60*Math.cos(al))+'" fill="none" stroke="#555" stroke-width="1.2"/>'+svgT(ax+14,ay+80,'α',{s:14});
-   s+='<path d="M '+(ax-70)+' '+(ay+L-14)+' Q '+ax+' '+(ay+L+32)+' '+(ax+70)+' '+(ay+L-14)+'" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4 4"/>';
-   s+='<circle cx="'+f1(bx)+'" cy="'+f1(by)+'" r="12" fill="#1f4e9e"/>';
-   const G=90;s+=pf(bx,by,bx,by+G,'#c0392b',3.5)+svgT(bx+10,by+G,'F_G',{s:14,c:'#c0392b',b:1});
-   const rx=bx-G*Math.sin(al)*Math.cos(al),ry=by+G*Math.sin(al)*Math.sin(al);s+=pf(bx,by,rx,ry,'#2e7d32',3)+svgT(rx-52,ry+18,'F_rück',{s:14,c:'#2e7d32',b:1});
-   const fx=bx+G*Math.cos(al)*Math.sin(al),fy=by+G*Math.cos(al)*Math.cos(al);s+=pf(bx,by,fx,fy,'#999',2.5)+svgT(fx+6,fy+6,'spannt den Faden',{s:12,c:'#777'});
-   s+=svgL(rx,ry,bx,by+G,'#bbb',1,'4 4')+svgL(fx,fy,bx,by+G,'#bbb',1,'4 4');
-   s+=svgT(20,200,'F_rück = F_G · sin α ≈ (m·g/l) · s',{s:12.5,c:'#2e7d32'})+svgT(20,222,'kleine Winkel: sin α ≈ s/l',{s:12,c:'#555'})+svgT(20,244,'lineares Kraftgesetz mit k = m·g/l',{s:12,c:'#555'});
-   return s}},
+ 'ph-fadenpendel':{alt:'Ausgelenktes Fadenpendel der Länge l. Die Gewichtskraft F_G zeigt senkrecht nach unten und wird zerlegt: ein Teil in Fadenrichtung, ein Teil F_rück entlang der Bahn zur Mitte zurück.',w:380,h:236,mw:470,dneben:true,svg(){const X=150,Y=14,L=140,a=32*Math.PI/180,x=X+L*Math.sin(a),y=Y+L*Math.cos(a),g=80,r=g*Math.sin(a),n=g*Math.cos(a),R=[x-r*Math.cos(a),y+r*Math.sin(a)],N=[x+n*Math.sin(a),y+n*Math.cos(a)];return phRe(X-46,4,92,10,'#8d6e63')+svgL(X,Y,X,Y+L+24,'#999',1.6,'5 5')+`<path d="M${f1(X-L*Math.sin(.5))} ${f1(Y+L*Math.cos(.5))} A${L} ${L} 0 0 0 ${f1(X+L*Math.sin(.72))} ${f1(Y+L*Math.cos(.72))}" fill="none" stroke="#aab7b8" stroke-width="1.8" stroke-dasharray="4 5"/>`+svgL(X,Y,x,y,'#555',3)+svgT((X+x)/2+12,(Y+y)/2-4,'l',{s:17,b:1,c:'#a04000'})+svgL(R[0],R[1],x,y+g,'#777',1.4,'4 4')+svgL(N[0],N[1],x,y+g,'#777',1.4,'4 4')+phPf(x,y,x,y+g,'#1e8449',5)+phPf(x,y,R[0],R[1],'#b03a6f',5)+phPf(x,y,N[0],N[1],'#8e44ad',3.6)+`<circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="#1f4e9e"/>`+svgT(x+6,y+g+14,'F_G',{s:16,b:1,a:'middle',c:'#1e8449'})+svgT(R[0]-6,R[1]+16,'F_rück',{s:16,b:1,a:'end',c:'#b03a6f'})+svgT(N[0]+10,N[1]-4,'spannt',{s:14,b:1,c:'#6c3483'})+svgT(N[0]+10,N[1]+13,'den Faden',{s:14,b:1,c:'#6c3483'})+svgT(X-6,Y+L+38,'Mitte',{s:14,b:1,a:'end',c:'#555'})}},
  'ph-wellenarten':{alt:'Oben eine Transversalwelle auf einem Seil: Das Seil schwingt auf und ab, die Welle läuft nach rechts. Unten eine Longitudinalwelle in einer Spiralfeder: Verdichtungen und Verdünnungen laufen nach rechts, die Windungen schwingen hin und her.',w:560,h:230,mw:440,
   unter:'Transversalwelle (oben): Schwingung quer zur Ausbreitung. Longitudinalwelle (unten): Schwingung längs der Ausbreitung, Verdichtungen und Verdünnungen.',
   svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
@@ -18243,14 +18279,7 @@ const BILDER={
    s+=svgT(548,216,'longitudinal',{s:13,b:1,a:'end'})+pf(150,175,185,175,'#2e7d32',2.5)+pf(150,175,115,175,'#2e7d32',2.5);
    s+=svgT(150,140,'Verdichtung',{s:9,c:'#555',a:'middle'})+svgT(260,140,'Verdünnung',{s:9,c:'#555',a:'middle'})+svgT(370,140,'Verdichtung',{s:9,c:'#555',a:'middle'})+pf(330,222,420,222,'#1f4e9e',3)+svgT(425,226,'c',{s:12,c:'#1f4e9e'});
    return s}},
- 'ph-dopplerlicht':{alt:'Drei Farbbänder von violett bis rot mit dunklen Linien. Mitte: Lichtquelle in Ruhe. Oben: Stern kommt näher, alle Linien sind nach links zum Blauen verschoben. Unten: Stern entfernt sich, alle Linien sind nach rechts zum Roten verschoben.',w:560,h:215,mw:440,
-  unter:'Ein Stern „zittert“, weil ein Planet an ihm zieht: Seine Linien rücken abwechselnd zum Blauen und zum Roten (stark übertrieben gezeichnet).',
-  svg(){let s='<defs><linearGradient id="phSpek" x1="0" x2="1"><stop offset="0" stop-color="#7b1fa2"/><stop offset="0.2" stop-color="#1e88e5"/><stop offset="0.4" stop-color="#43a047"/><stop offset="0.6" stop-color="#fdd835"/><stop offset="0.8" stop-color="#fb8c00"/><stop offset="1" stop-color="#c62828"/></linearGradient></defs>';
-   const lin=[0.16,0.31,0.38,0.62,0.8];const band=(y,dx,n1,n2)=>{let r='<rect x="130" y="'+y+'" width="410" height="36" fill="url(#phSpek)"/>';lin.forEach(l=>{const x=130+(l+dx)*410;r+='<rect x="'+f1(x-1.5)+'" y="'+y+'" width="3" height="36" fill="#111"/>'});return r+svgT(4,y+16,n1,{s:13,b:1})+svgT(4,y+32,n2,{s:12,c:'#555'})};
-   lin.forEach(l=>{const m=130+l*410;s+=svgL(m-0.05*410,56,m,85,'#777',1,'3 3')+svgL(m,121,m+0.05*410,150,'#777',1,'3 3')});
-   s+=band(20,-0.05,'kommt näher','zum Blauen')+band(85,0,'in Ruhe','im Labor')+band(150,0.05,'entfernt sich','zum Roten');
-   s+=svgT(130,204,'violett',{s:11,c:'#555'})+svgT(540,204,'rot',{s:11,c:'#555',a:'end'});
-   return s}},
+ 'ph-dopplerlicht':{alt:'Drei Farbspektren mit dunklen Linien. Kommt der Stern näher, rücken die Linien zum Blauen, entfernt er sich, zum Roten.',w:420,h:196,mw:520,dneben:true,unter:'Dunkle Linien im Licht eines Sterns (Verschiebung stark übertrieben).',svg(){const L=[60,104,128,216,262],z=(y,t,d,c)=>svgT(2,y+22,t,{s:15,b:1,c})+phRe(130,y,286,34,'url(#dopl)')+L.map(q=>phRe(130+q+d-2,y,4,34,'#111')).join('');return`<defs><linearGradient id="dopl"><stop offset="0" stop-color="#6c3483"/><stop offset=".22" stop-color="#2471a3"/><stop offset=".42" stop-color="#239b56"/><stop offset=".62" stop-color="#f4d03f"/><stop offset=".8" stop-color="#e67e22"/><stop offset="1" stop-color="#c0392b"/></linearGradient></defs>`+z(8,'kommt näher',-18,'#1f4e9e')+z(66,'steht still',0,'#333')+z(124,'fährt weg',18,'#922b21')+L.map(q=>svgL(130+q-18,42,130+q,66,'#777',1.2,'3 3')+svgL(130+q,100,130+q+18,124,'#777',1.2,'3 3')).join('')+svgT(130,182,'blau',{s:14.5,b:1,c:'#1f4e9e'})+svgT(416,182,'rot',{s:14.5,b:1,a:'end',c:'#922b21'})}},
  'ph-wassermodell':{alt:'Links ein Stromkreis: Batterie, Leitungen, Lampe und Widerstand. Rechts der Wasserkreislauf dazu: Pumpe, Rohre, Wasserrad und eine Engstelle im Rohr. Pfeile zeigen die Flussrichtung.',w:560,h:220,mw:440,
   unter:'Stromkreis und Wasserkreislauf: Pumpe = Batterie, Wasserrad = Lampe, Engstelle = Widerstand. Das Wasser (die Ladung) läuft im Kreis und geht nicht verloren.',
   svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
@@ -18637,6 +18666,20 @@ const BILDER={
  'ph-gravi':{alt:'Zwei Körper mit den Massen M und m im Abstand r der Mittelpunkte. Beide ziehen einander mit gleich großer Kraft F an.',w:260,h:116,mw:330,svg:()=>`<circle cx="54" cy="46" r="32" fill="#2e86de"/><circle cx="222" cy="46" r="15" fill="#95a5a6"/>`+svgT(54,52,'M',{s:17,b:1,a:'middle',c:'#fff'})+svgT(222,51,'m',{s:15,b:1,a:'middle',c:'#1b2631'})+phPf(88,46,126,46,'#1e8449',5)+phPf(205,46,167,46,'#1e8449',5)+svgT(107,34,'F',{s:16,b:1,a:'middle',c:'#1e8449'})+svgT(186,34,'F',{s:16,b:1,a:'middle',c:'#1e8449'})+svgL(54,80,54,104,'#777',1.2,'3 3')+svgL(222,64,222,104,'#777',1.2,'3 3')+maszPf(54,96,222,96,'#d35400')+svgT(138,90,'r',{s:16,b:1,a:'middle',c:'#a04000'})},
  'ph-apfelmond':{alt:'Die Erde, ein Apfel, der senkrecht herunterfällt, und der Mond. Der Mond wird zur Erde gezogen und bewegt sich zugleich seitwärts, dadurch läuft er auf einem Kreis.',w:400,h:196,mw:480,dneben:true,svg:()=>phRe(0,0,400,196,'#0b1330')+`<path d="M330 20 A230 230 0 0 1 330 176" fill="none" stroke="#aeb6bf" stroke-width="1.6" stroke-dasharray="5 5"/>`+`<circle cx="128" cy="98" r="46" fill="#2e86de"/><path d="M96 88 q18 -30 40 -14 q-4 26 -22 24 z M132 124 q12 -26 28 -8 z" fill="#27ae60"/>`+`<circle cx="128" cy="32" r="8" fill="#e74c3c"/><path d="M128 24 q2 -6 6 -7" stroke="#27ae60" stroke-width="2.4" fill="none"/>`+phPf(146,26,146,48,'#58d68d',4)+svgT(112,30,'Apfel',{s:15,b:1,a:'end',c:'#f5b7b1'})+svgT(128,104,'Erde',{s:15,b:1,a:'middle',c:'#fff'})+`<circle cx="361" cy="98" r="14" fill="#d6dbdf"/>`+phPf(345,98,276,98,'#58d68d',5)+phPf(361,82,361,26,'#5dade2',5)+svgT(306,88,'Anziehung',{s:14.5,b:1,a:'middle',c:'#58d68d'})+svgT(350,40,'1 km/s',{s:15,b:1,a:'end',c:'#85c1e9'})+svgT(361,132,'Mond',{s:15,b:1,a:'middle',c:'#fff'})},
  'ph-abstandgesetz':{alt:'Eine Raumfahrerin im Abstand von 1, 2 und 3 Erdradien vom Erdmittelpunkt. Der Kraftpfeil wird immer kürzer.',w:420,h:150,mw:520,dneben:true,svg(){const X=n=>44+n*108;let s=phRe(0,0,420,150,'#0b1330')+`<path d="M0 6 A72 72 0 0 1 0 6 M44 -0 " fill="none"/><circle cx="44" cy="70" r="56" fill="#2e86de"/><circle cx="44" cy="70" r="3" fill="#fff"/>`+svgL(44,70,412,70,'#85929e',1.2,'4 4');[[1,44],[2,18],[3,9]].forEach(([n,l])=>{const x=n===1?112:X(n);s+=phTomS(x,82,.95,{hemd:'#ecf0f1',haar:'#6e2c00',haut:'#fdebd0'}).replace(/#1b2631/g,'#d5d8dc')+phPf(x-12,56,x-12-l,56,'#58d68d',n===1?5:4)+svgL(x,92,x,104,'#f5b041',1.6)+svgT(x+(n===1?6:0),122,n+(n>1?' Erdradien':' Erdradius'),{s:14.5,b:1,a:'middle',c:'#f5b041'})});return s+svgT(36,64,'Mitte',{s:12.5,b:1,a:'middle',c:'#fff'})}},
+ /* ---------- Schwingungen (31.12.2026) ---------- */
+ 'ph-schwing':{alt:'Auslenkung y über der Zeit t: eine Sinuskurve. Eingezeichnet sind die Amplitude r als größte Auslenkung und die Schwingungsdauer T von einem Hochpunkt zum nächsten.',w:420,h:196,mw:520,dneben:true,svg(){const X=v=>44+v*86,Y=v=>112-v*50;return phPf(44,112,412,112,'#222',1.7)+phPf(44,186,44,14,'#222',1.7)+svgT(54,20,'y',{s:16,b:1,c:'#1f4e9e'})+svgT(410,130,'t',{s:16,b:1,a:'end'})+phKu(v=>Math.sin(Math.PI*v),0,4,120,X,Y,'#1f4e9e',4)+maszPf(X(.5),112,X(.5),Y(1),'#d35400')+svgT(X(.5)+7,92,'r',{s:17,b:1,c:'#a04000'})+svgL(X(.5),Y(1),X(.5),32,'#777',1.2,'3 3')+svgL(X(2.5),Y(1),X(2.5),32,'#777',1.2,'3 3')+maszPf(X(.5),38,X(2.5),38,'#1e8449')+svgT(X(1.5),32,'T',{s:17,b:1,a:'middle',c:'#1e8449'})+svgT(X(3.1),186,'eine volle Schwingung = T',{s:14,b:1,a:'middle',c:'#1e8449'})}},
+ 'ph-daempf':{alt:'Gedämpfte Schwingung: Die Ausschläge werden immer kleiner, der Abstand zwischen den Hochpunkten bleibt gleich.',w:400,h:172,mw:490,dneben:true,svg(){const X=v=>34+v*44,Y=v=>90-v*66,h=v=>Math.exp(-.28*v);return phPf(34,90,394,90,'#222',1.7)+phPf(34,166,34,12,'#222',1.7)+svgT(42,18,'y',{s:16,b:1,c:'#1f4e9e'})+svgT(392,108,'t',{s:16,b:1,a:'end'})+phKu(h,0,8,60,X,Y,'#c0392b',1.8,'6 5')+phKu(v=>-h(v),0,8,60,X,Y,'#c0392b',1.8,'6 5')+phKu(v=>h(v)*Math.cos(Math.PI*v),0,8,160,X,Y,'#1f4e9e',3.6)+svgT(X(3.1),40,'Amplitude wird kleiner',{s:15,b:1,c:'#922b21'})+svgT(X(3.1),160,'T bleibt gleich',{s:15,b:1,c:'#1f4e9e'})}},
+ 'ph-reskurve':{alt:'Resonanzkurven: Amplitude über der Anregungsfrequenz. Beide Kurven haben ihr Maximum bei der Eigenfrequenz f₀. Bei schwacher Dämpfung ist die Kurve hoch und schmal, bei starker Dämpfung niedrig und breit.',w:400,h:196,mw:430,svg(){const X=v=>40+v*150,Y=v=>158-v*22,a=d=>v=>1/Math.sqrt((1-v*v)**2+(2*d*v)**2);return phPf(40,158,392,158,'#222',1.7)+phPf(40,158,40,12,'#222',1.7)+svgT(48,20,'Amplitude',{s:15,b:1})+svgT(392,178,'Anregungsfrequenz f',{s:15,b:1,a:'end'})+svgL(X(1),158,X(1),22,'#777',1.4,'5 4')+svgT(X(1)-6,180,'f₀',{s:17,b:1,a:'middle',c:'#1f4e9e'})+phKu(a(.085),0,2.2,160,X,Y,'#c0392b',3.6)+phKu(a(.32),0,2.2,120,X,Y,'#1e8449',3.6)+svgT(X(1)+22,48,'schwache Dämpfung',{s:15,b:1,c:'#c0392b'})+svgT(X(1)+62,118,'starke Dämpfung',{s:15,b:1,c:'#1e8449'})}},
+ 'ph-mb-pendel':{alt:'Fadenpendel der Länge l, gemessen vom Aufhängepunkt bis zur Mitte der Kugel.',w:240,h:150,mw:270,svg(){const X=110,Y=14,L=108,a=.46,x=X+L*Math.sin(a),y=Y+L*Math.cos(a);return phRe(X-36,4,72,10,'#8d6e63')+svgL(X,Y,X,Y+L+20,'#999',1.5,'5 5')+`<path d="M${f1(X-L*Math.sin(a))} ${f1(y)} A${L} ${L} 0 0 0 ${f1(x)} ${f1(y)}" fill="none" stroke="#aab7b8" stroke-width="1.8" stroke-dasharray="4 5"/>`+svgL(X,Y,x,y,'#555',2.6)+`<circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="#1f4e9e"/>`+maszPf(X+22*Math.cos(a),Y+22*-Math.sin(a)+10,x+22*Math.cos(a),y-22*Math.sin(a),'#d35400')+svgT((X+x)/2+30,(Y+y)/2-4,'l',{s:18,b:1,c:'#a04000'})}},
+ 'ph-mb-feder':{alt:'Federpendel: Masse m an einer Feder mit der Federkonstante k, Pfeil auf und ab.',w:240,h:150,mw:270,svg(){return phRe(74,4,72,10,'#8d6e63')+phFe(110,14,90,8,11,'#566573',2.4)+phRe(92,90,36,34,'#1f4e9e')+svgT(110,113,'m',{s:17,b:1,a:'middle',c:'#fff'})+svgT(134,56,'k',{s:18,b:1,c:'#566573'})+maszPf(170,80,170,136,'#d35400')+svgT(178,113,'schwingt',{s:14,b:1,c:'#a04000'})}},
+ /* ---------- Wellen und Schall (31.12.2026) ---------- */
+ 'ph-welle':{alt:'Momentbild einer Welle: Eingezeichnet sind die Amplitude r und die Wellenlänge λ von einem Berg zum nächsten. Die Welle läuft mit der Geschwindigkeit c nach rechts.',w:400,h:180,mw:480,dneben:true,svg(){const X=v=>40+v*82,Y=v=>108-v*44;return phPf(40,108,392,108,'#222',1.7)+phPf(40,172,40,14,'#222',1.7)+svgT(48,20,'y',{s:16,b:1})+svgT(390,126,'x',{s:16,b:1,a:'end'})+phKu(v=>Math.sin(Math.PI*v),0,4,120,X,Y,'#a0522d',4)+maszPf(X(.5),108,X(.5),Y(1),'#1f4e9e')+svgT(X(.5)+7,90,'r',{s:17,b:1,c:'#1f4e9e'})+svgL(X(.5),Y(1),X(.5),32,'#777',1.2,'3 3')+svgL(X(2.5),Y(1),X(2.5),32,'#777',1.2,'3 3')+maszPf(X(.5),38,X(2.5),38,'#d35400')+svgT(X(1.5),32,'λ',{s:19,b:1,a:'middle',c:'#a04000'})+phPf(X(2.5)+14,44,X(2.5)+64,44,'#1e8449',4.4)+svgT(X(2.5)+72,50,'c',{s:18,b:1,c:'#1e8449'})}},
+ 'ph-interferenz':{alt:'Links trifft Berg auf Berg: Die Summe ist doppelt so hoch. Rechts trifft Berg auf Tal: Die Summe ist null.',w:420,h:250,mw:520,dneben:true,svg(){const z=(x0,y,f,c)=>svgL(x0,y,x0+190,y,'#aab7b8',1.2)+phKu(f,0,4,90,v=>x0+v*47,v=>y-v*20,c,3.4),q=v=>Math.sin(Math.PI*v);let s='';[[0,1,'Berg auf Berg','konstruktiv'],[222,-1,'Berg auf Tal','destruktiv']].forEach(([x,g,a,b])=>{s+=svgT(x+95,18,a,{s:15.5,b:1,a:'middle'})+z(x+4,52,q,'#c0392b')+z(x+4,104,v=>g*q(v),'#1f4e9e')+svgT(x+1,82,'+',{s:18,b:1})+svgL(x+4,132,x+194,132,'#333',1.6)+z(x+4,184,v=>(1+g)*q(v),'#1e8449')+svgT(x+95,242,b,{s:15.5,b:1,a:'middle',c:'#1e8449'})});return s+svgL(211,6,211,244,'#d5d8dc',1.4)}},
+ 'ph-saiten':{alt:'Eine Saite der Länge L mit einem, zwei und drei Bäuchen. Knoten sind rot. Die Wellenlänge ist 2 L, dann L, dann zwei Drittel von L.',w:400,h:232,mw:480,dneben:true,svg(){let s=svgL(24,8,24,204,'#a04000',5)+svgL(264,8,264,204,'#a04000',5);[1,2,3].forEach((n,i)=>{const y=38+i*66,w=v=>Math.sin(n*Math.PI*v);s+=phKu(w,0,1,80,v=>24+v*240,v=>y-v*22,'#1f4e9e',3.4)+phKu(v=>-w(v),0,1,80,v=>24+v*240,v=>y-v*22,'#1f4e9e',1.8,'5 4');for(let k=0;k<=n;k++)s+=`<circle cx="${24+240*k/n}" cy="${y}" r="5" fill="#c0392b"/>`;s+=svgT(280,y+6,['λ = 2 · L','λ = L','λ = 2/3 · L'][i],{s:16,b:1,c:'#a04000'})});return s+maszPf(24,218,264,218,'#1e8449')+svgT(280,224,'L',{s:17,b:1,c:'#1e8449'})}},
+ 'ph-tonklang':{alt:'Drei Druckkurven: Ton als glatte Sinuskurve, Klang als regelmäßig wiederkehrendes Muster, Geräusch als unregelmäßige Kurve.',w:400,h:232,mw:480,dneben:true,svg(){const z=(y,f,c,n)=>svgT(2,y+5,n,{s:15.5,b:1,c})+svgL(90,y,394,y,'#aab7b8',1.2)+phKu(f,0,4,260,v=>90+v*76,v=>y-v*20,c,2.8),S=Math.sin,P=Math.PI;return z(36,v=>1.2*S(2*P*v),'#1f4e9e','Ton')+z(112,v=>S(2*P*v)+.55*S(4*P*v)+.35*S(6*P*v),'#1e8449','Klang')+z(188,v=>.5*S(11*v)+.45*S(17.3*v+1)+.35*S(29.1*v)+.35*S(5.3*v+2)+.3*S(41*v),'#c0392b','Geräusch')}},
+ 'ph-flaschen':{alt:'Zwei Flaschen. Die fast volle hat eine kurze Luftsäule und klingt hoch, die fast leere hat eine lange Luftsäule und klingt tief.',w:380,h:216,mw:470,dneben:true,svg(){const f=(x,h,t,c)=>`<path d="M${x-11} 24 L${x-11} 54 Q${x-32} 64 ${x-32} 88 L${x-32} 178 Q${x-32} 186 ${x-24} 186 L${x+24} 186 Q${x+32} 186 ${x+32} 178 L${x+32} 88 Q${x+32} 64 ${x+11} 54 L${x+11} 24Z" fill="#eafaf1" stroke="#1e8449" stroke-width="2.6"/>`+phRe(x-30,h,60,185-h,'#5dade2')+maszPf(x+46,24,x+46,h,'#d35400')+svgT(x+53,(24+h)/2+5,'Luft',{s:15,b:1,c:'#a04000'})+svgT(x,208,t,{s:15.5,b:1,a:'middle',c});return f(76,82,'fast voll','#1b2631')+f(256,164,'fast leer','#1b2631')}},
+ 'ph-dezibel':{alt:'Dezibel-Skala: Hörschwelle 0 dB, Flüstern 30 dB, Gespräch 60 dB, ab 85 dB Gehörschutz, Konzert 110 dB, Schmerzgrenze 130 dB.',w:360,h:252,mw:430,dneben:true,svg(){const Y=v=>234-v*1.7;let s=`<defs><linearGradient id="dbg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#abebc6"/><stop offset=".5" stop-color="#f9e79f"/><stop offset=".7" stop-color="#f0b27a"/><stop offset="1" stop-color="#c0392b"/></linearGradient></defs><rect x="58" y="${Y(134)}" width="34" height="${Y(0)-Y(134)}" rx="6" fill="url(#dbg)" stroke="#555" stroke-width="1.5"/>`;[[0,'Hörschwelle'],[30,'Flüstern'],[60,'Gespräch'],[85,'ab hier Gehörschutz','#a04000'],[110,'Konzert, Kopfhörer am Anschlag'],[130,'Schmerzgrenze','#922b21']].forEach(([v,t,c])=>{s+=svgL(54,Y(v),96,Y(v),'#222',1.6)+svgT(48,Y(v)+5,v,{s:15,b:1,a:'end',c})+svgT(104,Y(v)+5,t,{s:15,b:c?1:0,c})});return s+svgT(2,34,'dB',{s:15,b:1})}},
+ 'ph-mb-doppler':{alt:'Wellenberge einer nach rechts bewegten Quelle: vorne dicht beisammen, hinten weit auseinander.',w:300,h:170,mw:330,svg(){let s='';for(let i=1;i<=5;i++)s+=`<circle cx="${172-i*7}" cy="80" r="${i*15.5}" fill="none" stroke="#1f4e9e" stroke-width="2.2"/>`;return s+`<circle cx="172" cy="80" r="7" fill="#c0392b"/>`+phPf(180,80,214,80,'#c0392b',4)+svgT(296,76,'vorne:',{s:14.5,b:1,a:'end',c:'#6c3483'})+svgT(296,94,'höher',{s:14.5,b:1,a:'end',c:'#6c3483'})+svgT(2,76,'hinten:',{s:14.5,b:1,c:'#a04000'})+svgT(2,94,'tiefer',{s:14.5,b:1,c:'#a04000'})}},
  /* Ende Physik Oberstufe (patch500) */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{neben:true,w:306,h:280,mw:306,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein grüner Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
@@ -20898,6 +20941,19 @@ const SK_FOTO = {
   keplerflaechen: { k: ['▶ Losfliegen'], neben: true, t: 'Acht halbe Jahre, acht gleich große Flächen: nah an der Sonne kurz und breit, weit weg lang und schmal.' },
   kanonenberg: { k: ['7,9 km/s', '▶ Feuer!'], neben: true, t: 'Abschuss mit 7,9 km/s: Die Kugel fällt ständig, aber immer an der Erde vorbei. Das ist eine Kreisbahn.' },
   satelliten: { k: ['▶ Einen Tag lang'], neben: true, t: 'Nach einem Tag: Der geostationäre Satellit steht wieder (und die ganze Zeit) über dem roten Ort, die ISS ist gut 15-mal herumgeflogen.' },
+  seilsee: { k: ['▶ Loslassen'], neben: true, t: 'Mia (50 kg) und Onkel Franz (100 kg) schwingen an gleich langen Seilen. Ihre Kurven liegen genau aufeinander: Beide brauchen 4 s für ein Hin und Her. Hat Franz ein viermal kürzeres Seil, braucht er nur 2 s.' },
+  kreisschatten: { k: ['▶ Drehen'], neben: true, t: 'Eine Kugel kreist auf einem Drehteller (r = 5 cm, eine Runde in 4 s). Ihr Schatten an der Wand schwingt auf und ab. Trägt man seine Höhe über der Zeit auf, entsteht eine Sinuskurve.' },
+  affenfeder: { k: ['▶ Loslassen'], neben: true, t: 'Zwei gleiche Federn (k = 20 N/m). Der kleine Affe (0,5 kg) braucht 1 s für ein Auf und Ab, der große (2 kg) 2 s.' },
+  schaukel: { k: ['▶ Anschubsen'], neben: true, t: 'Mia schaukelt mit einer Schwingung in 3 s. Tom schubst alle 3 s ganz leicht an (rote Striche): Die Schwingung wird immer größer. Schubst er öfter, aber nicht im Takt, bleibt sie klein.' },
+  waschmaschine: { k: ['▶ Schleudern'], neben: true, t: 'Die Waschmaschine fährt zum Schleudern hoch. Am stärksten rüttelt sie bei 400 U/min. Bei 1200 U/min ist sie wieder ruhig.' },
+  ententeich: { k: ['▶ Stein werfen'], neben: true, t: 'Die Welle läuft unter der Ente durch. Die Ente schaukelt nur auf und ab, ihr Platz bei 4 m bleibt gleich.' },
+  seilwelle: { k: ['▶ Schütteln'], neben: true, t: '1 Hz: Die Berge sind 4 m auseinander. Bei 2 Hz sind es 2 m, bei 4 Hz nur 1 m. Die Welle läuft immer mit 4 m/s.' },
+  querlaengs: { k: ['▶ Los'], neben: true, t: 'Oben schwingen die Teilchen quer zur Laufrichtung (transversal), unten längs (longitudinal). Die roten Teilchen bleiben an ihrem Platz.' },
+  antischall: { k: ['Gegenwelle', '▶ Zug fährt'], neben: true, t: 'Der Kopfhörer erzeugt eine Gegenwelle: Berg trifft auf Tal, am Ohr wird es fast still.' },
+  geigensaite: { k: ['3 Bäuche', '▶ Streichen'], neben: true, t: 'Drei Bäuche, vier Knoten: Drei halbe Wellenlängen passen auf die Saite.' },
+  lautsprecher: { k: ['hoher Ton', '▶ Einschalten'], neben: true, t: 'Der Lautsprecher drückt die Luft im Takt zusammen. Die Verdichtungen laufen zum Ohr. Hoher Ton: viele Berge pro Zeit. Lauter Ton: hohe Berge.' },
+  froschteich: { k: ['▶ Konzert beginnt'], neben: true, t: '100 Frösche: Die Intensität ist 100-mal so groß wie bei einem, der Pegel steigt aber nur von 50 auf 70 dB.' },
+  zughupe: { k: ['▶ Losfahren'], neben: true, t: 'Zug mit 40 m/s, Hupe 400 Hz: Tom hört zuerst 453 Hz, nach dem Vorbeifahren nur noch 358 Hz. Vor dem Zug liegen die Wellenberge dichter.' },
   ueberholen: { k: [], ms: 9500, t: 'Die Erde (innen) überholt den Mars. Oben: wo der Mars dabei vor den Sternen zu sehen ist. Gleiche Nummern gehören zusammen. Bei 4 bis 6 läuft er scheinbar rückwärts.' },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
