@@ -1889,7 +1889,7 @@ Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 
 Beim Glücksrad pendelt sich der Durchschnitt der Auszahlungen bei 2 € ein, beim Würfeln der Durchschnitt der Augenzahlen bei 3,5.
 
-**Achtung:** E(X) muss also weder ein möglicher Wert von X sein (Würfel) noch der häufigste (Glücksrad: 0 €).""")
+**Achtung:** E(X) muss weder ein möglicher Wert von X sein (Würfel) noch der häufigste (Glücksrad).""")
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
@@ -1947,7 +1947,7 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 [[Klick]]
 
-Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
+Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Bei A pendelt sich der Durchschnitt aber schnell ein, bei B springt er mit jedem 12-€-Gewinn und sinkt dann langsam. Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B bis zu 10 €.
 
 > **Streuung**
 > Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.
@@ -1996,9 +1996,15 @@ Man nimmt für jeden Wert k den Abstand k − μ (hier ist μ = 2), quadriert ih
 
 Weil quadriert wurde, hat die Varianz die Einheit €². Darum zieht man noch die Wurzel. Das Ergebnis heißt **Standardabweichung** und wird mit dem griechischen Buchstaben σ („sigma“) geschrieben:
 
+[[Spalten]]
+
 ~ σ(A) = √5 ≈ 2,24 €
-~~
+
+[[Spalte]]
+
 ~ σ(B) = √20 ≈ 4,47 €
+
+[[/Spalten]]
 
 Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 € entfernt, die von B etwa 4,47 €, also doppelt so weit.
 
