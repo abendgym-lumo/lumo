@@ -1555,11 +1555,12 @@
   "id": "pk-m7-integrationsregeln",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "neu": "Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Integrationsregeln",
   "beschr": "Passt zum Lernpfad „Integrationsregeln“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-ir-finden",
+   "m7-ir-summen",
    "m7-ir-2aus5",
    "m7-ir-sinpunkt",
    "m7-ir-kx-param",

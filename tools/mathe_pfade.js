@@ -6823,9 +6823,9 @@
   "id": "v-m7-stammfunktion",
   "m": 7,
   "v": 9,
-  "neu": "Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
+  "neu": "Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Brüche und Wurzeln kommen jetzt im Lernpfad „Integrationsregeln“. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
-  "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
+  "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
    {
     "typ": "text",
@@ -6927,11 +6927,6 @@
    },
    {
     "typ": "text",
-    "titel": "Brüche und Wurzeln",
-    "text": "Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:\n\n| Term | [[1 | x²]] | √x | ³√x | [[1 | √x]] |\n| als Potenz | [[+]] x⁻² | [[+]] x[[^½]] | [[+]] x[[^1/3]] | [[+]] x[[^−½]] |\n\n[[Klick]]\n\n**Wie integrierst du [[1 | x²]] und √x?** Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren:\n\n[[Spalten Linie]]\n\nNeue Hochzahl: −2 + 1 = −1\n\n~> ∫ x⁻² dx = [[x⁻¹ | −1]] + C\n~ = −[[1 | x]] + C\n\n[[Spalte]]\n\nNeue Hochzahl: ½ + 1 = [[3 | 2]]\n\n~> ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C\n~ = [[2 | 3]] · √(x³) + C\n\n[[/Spalten]]\n\nDurch [[3 | 2]] dividieren heißt mit [[2 | 3]] multiplizieren.\n\n[[Klick]]\n\n> **Brüche und Wurzeln integrieren**\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].\n> Dann die Potenzregel verwenden und zum Schluss wieder als Bruch oder Wurzel schreiben."
-   },
-   {
-    "typ": "text",
     "titel": "Graph von f und Graph von F",
     "text": "Weil F′ = f gilt, kannst du am Graphen von f ablesen, wie der Graph einer Stammfunktion F verläuft. In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.\n\n[[Animation stammgraph2]]\n\n**Wo hat F einen Hochpunkt?**\n\n[[Klick]]\n\nBei x = −2: Links davon ist f > 0, also steigt F. Rechts davon ist f < 0, also fällt F.\n\n[[Klick]]\n\n**Und was macht F bei x = 0, wo f einen Tiefpunkt hat?**\n\n[[Klick]]\n\nDort fällt F am steilsten, F hat also eine Wendestelle.\n\n> **Vom Graphen von f zum Graphen einer Stammfunktion F**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle, Wechsel von + nach − | Hochpunkt |\n> | Nullstelle, Wechsel von − nach + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |"
    },
@@ -6944,14 +6939,13 @@
     "typ": "aufgaben",
     "titel": "Übung 4",
     "aufgaben": [
-     "m7-ir-potenz",
      "m7-sf-graph"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Brüche, Wurzeln | zuerst als Potenz schreiben |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n| NEW-Trick | bei F rückt NEW um einen Platz nach links |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
+    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n| NEW-Trick | bei F rückt NEW um einen Platz nach links |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
    },
    {
     "typ": "aufgaben",
@@ -6967,25 +6961,25 @@
   "id": "v-m7-integrationsregeln",
   "m": 7,
   "v": 5,
-  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, Brüche und Wurzeln kommen jetzt hier (bisher im Lernpfad „Stammfunktion und unbestimmtes Integral“), die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Aus dem letzten Lernpfad kennst du die Potenzregel. **Zu welchen dieser Funktionen findest du damit eine Stammfunktion?**\n\n| f(x) | F(x) |\n| x³ | [[+]][[x⁴ | 4]] |\n| [[1 | x²]] | [[+]]−[[1 | x]] |\n| [[1 | x]] | [[+]]? |\n| eˣ | [[+]]? |\n| sin(x) | [[+]]? |\n| cos(3x) | [[+]]? |\n\n[[Klick]]\n\nDie Potenzregel hilft nur bei Potenzen, und auch dort nicht immer. Für die anderen Funktionen brauchst du neue Regeln.\n\nJede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst."
+    "text": "Aus dem letzten Lernpfad kennst du die Potenzregel. **Zu welchen dieser Funktionen findest du damit eine Stammfunktion?**\n\n| f(x) | F(x) |\n| x³ | [[+]][[x⁴ | 4]] |\n| [[1 | x²]] | [[+]]? |\n| √x | [[+]]? |\n| [[1 | x]] | [[+]]? |\n| eˣ | [[+]]? |\n| sin(x) | [[+]]? |\n| cos(3x) | [[+]]? |\n\n[[Klick]]\n\nBei [[1 | x²]] und √x hilft die Potenzregel auch, wenn du sie zuerst als Potenz schreibst. Für die anderen Funktionen brauchst du neue Regeln.\n\nJede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst."
    },
    {
     "typ": "text",
-    "titel": "Wiederholung: Brüche und Wurzeln",
-    "text": "**Wie integrierst du [[4 | x³]] und [[30 | √x]]?**\n\n[[Klick]]\n\nZuerst als Potenz schreiben, dann die Potenzregel anwenden:\n\n~> ∫ [[4 | x³]] dx = ∫ 4 · x⁻³ dx\n~ = 4 · [[x⁻² | −2]] + C\n~ = −[[2 | x²]] + C\n~~\n~> ∫ [[30 | √x]] dx = ∫ 30 · x[[^−½]] dx\n~ = 30 · 2 · x[[^½]] + C\n~ = 60 · √x + C\n\nRechts ist die neue Hochzahl −½ + 1 = ½. Durch ½ dividieren heißt mal 2.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q."
+    "titel": "Brüche und Wurzeln",
+    "text": "Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:\n\n| Term | [[1 | x²]] | √x | ³√x | [[1 | √x]] |\n| als Potenz | [[+]] x⁻² | [[+]] x[[^½]] | [[+]] x[[^1/3]] | [[+]] x[[^−½]] |\n\n[[Klick]]\n\n**Wie integrierst du [[1 | x²]] und √x?** Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren:\n\n[[Spalten Linie]]\n\nNeue Hochzahl: −2 + 1 = −1\n\n~> ∫ x⁻² dx = [[x⁻¹ | −1]] + C\n~ = −[[1 | x]] + C\n\n[[Spalte]]\n\nNeue Hochzahl: ½ + 1 = [[3 | 2]]\n\n~> ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C\n~ = [[2 | 3]] · √(x³) + C\n\n[[/Spalten]]\n\nDurch [[3 | 2]] dividieren heißt mit [[2 | 3]] multiplizieren.\n\n**Ein Faktor davor bleibt stehen:**\n\n~> ∫ [[30 | √x]] dx = ∫ 30 · x[[^−½]] dx\n~ = 30 · 2 · x[[^½]] + C\n~ = 60 · √x + C\n\n[[Klick]]\n\n> **Brüche und Wurzeln integrieren**\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].\n> Dann die Potenzregel verwenden:\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> In der Formelsammlung heißt die Hochzahl q."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ir-summen"
+     "m7-ir-potenz"
     ]
    },
    {
