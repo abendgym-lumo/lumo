@@ -10564,7 +10564,7 @@ const BANK=[
  fb:['Setz f(x) = 0 und heb 3x heraus: 3x · (2 − x) = 0.','Setz f(x) = 0 und heb 3x heraus: 3x · (2 − x) = 0.','Integriere von der kleineren zur größeren Nullstelle: F(x) = 3x² − x³.'],
  fe:{1:[['-2','f(−2) = −12 − 12 ≠ 0. Aus 3x · (2 − x) = 0 folgt x = 0 oder x = 2.']],2:[['0','Beim Integrieren durch die neue Hochzahl dividieren: 6x wird zu 3x², 3x² wird zu x³.'],['-4','Der Graph liegt zwischen 0 und 2 über der x-Achse (f(1) = 3), das Integral ist positiv. Rechne F(2) − F(0).']]},
  hint:'Die Nullstellen sind die Grenzen. Dann F(x) = 3x² − x³ und F(x₂) − F(x₁).',
- lsg:'6x − 3x² = 3x · (2 − x) = 0, also x₁ = 0 und x₂ = 2\nF(x) = 3x² − x³\nA = F(2) − F(0) = (12 − 8) − 0 = 4'},
+ lsg:'3x · (2 − x) = 0\nx₁ = 0, x₂ = 2\nA = [[∫ 0 bis 2]] (6x − 3x²) dx\n= [[Klammer]] 3x² − x³ [[Klammer 0 bis 2]]\n= (12 − 8) − 0 = 4'},
 {id:'m7-bi-ausdruck',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche',text:'Die Abbildung zeigt den Graphen einer Funktion f und eine markierte Fläche. F ist eine Stammfunktion von f. Welche zwei Ausdrücke geben den Inhalt der markierten Fläche an?',
  graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:5,ystep:1,kurven:[{name:'f',f:'0.5*x^2-2*x+3',von:0,bis:5,fuell:{von:1,bis:4,farbe:'#2ecc71',deck:0.35}}]},
  opts:['[[∫ 1 bis 4]] f(x) dx','F(4) − F(1)','F(1) − F(4)','f(4) − f(1)','[[∫ 0 bis 4]] f(x) dx'],
@@ -10577,7 +10577,7 @@ const BANK=[
  fb:['F(x) = [[x³ | 3]] − 3x², dann F(6) − F(0).','Der Flächeninhalt ist der Betrag des Integrals.'],
  fe:{0:[['36','Der Graph liegt unter der x-Achse, das Integral ist negativ: F(6) − F(0) = 72 − 108.'],['-108','F(6) = [[6³ | 3]] − 3 · 6² = 72 − 108 = −36.']],1:[['-36','Ein Flächeninhalt ist nie negativ. Nimm den Betrag des Integrals.']]},
  hint:'Erst das Integral mit F(6) − F(0), dann der Flächeninhalt als Betrag.',
- lsg:'F(x) = [[x³ | 3]] − 3x²\nF(6) = 72 − 108 = −36, F(0) = 0\n[[∫ 0 bis 6]] (x² − 6x) dx = −36\nFlächeninhalt: A = 36'},
+ lsg:'[[∫ 0 bis 6]] (x² − 6x) dx = [[Klammer]] [[x³ | 3]] − 3x² [[Klammer 0 bis 6]]\n= (72 − 108) − 0 = −36\nFlächeninhalt: A = 36'},
 {id:'m7-bi-regeln',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Mit Integralen rechnen',text:'Von einer Funktion f weiß man: [[∫ 0 bis 3]] f(x) dx = 4. Welche zwei Aussagen sind sicher richtig?',
  opts:['[[∫ 0 bis 3]] 3 · f(x) dx = 12','[[∫ 0 bis 3]] (f(x) + 1) dx = 7','[[∫ 0 bis 3]] (f(x) + 2) dx = 6','[[∫ 0 bis 6]] f(x) dx = 8','[[∫ 0 bis 3]] (f(x))² dx = 16'],
  fb:['','','Auch die 2 wird integriert: [[∫ 0 bis 3]] 2 dx = 6. Zusammen sind es 4 + 6 = 10.','Über f zwischen 3 und 6 weißt du nichts. Doppelte Breite heißt nicht doppelte Fläche.','Für Quadrate gibt es keine solche Regel. Beispiel: f(x) = [[4 | 3]] hat [[∫ 0 bis 3]] f(x) dx = 4, aber [[∫ 0 bis 3]] (f(x))² dx = [[16 | 3]].'],
@@ -20201,118 +20201,41 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-flaechenberechnung",
   "m": 7,
-  "v": 3,
-  "neu": "Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
+  "v": 4,
+  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen, Parameter in der Funktion (alles bisher in „Bestimmtes Integral“). Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
   "titel": "Flächenberechnung",
-  "beschr": "Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
+  "beschr": "Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "Bisher lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.\n\n[[Grafik 1]]\n\nGeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.",
+    "titel": "Fläche unter der x-Achse",
+    "text": "Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.\n\n[[Grafik 1]]\n\n**Von wo bis wo reicht die Fläche?**\n\n[[Klick]]\n\nVon Nullstelle zu Nullstelle:\n\n~ x² − 4x = 0\n~ x · (x − 4) = 0\n~ x₁ = 0, x₂ = 4\n\n**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**\n\n[[Klick]]\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Klammer]] [[x³ | 3]] − 2x² [[Klammer 0 bis 4]]\n~ = ([[64 | 3]] − 32) − 0\n~ = −[[32 | 3]] ≈ −10,67\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.\n> Der Flächeninhalt ist dann der **Betrag** des Integrals.",
     "graphs": [
      {
       "x": "x",
       "y": "f(x)",
       "xmin": -1,
-      "xmax": 4,
+      "xmax": 5,
       "xstep": 1,
-      "ymin": -2,
-      "ymax": 4,
+      "ymin": -5,
+      "ymax": 2,
       "ystep": 1,
       "neben": true,
       "kurven": [
        {
-        "name": "f(x) = x² − 2x",
-        "f": "x^2-2*x",
-        "von": -0.7,
-        "bis": 3.2,
-        "fuell": [
-         {
-          "von": 0,
-          "bis": 2,
-          "farbe": "#e74c3c",
-          "deck": 0.3
-         },
-         {
-          "von": 2,
-          "bis": 3,
-          "farbe": "#2ecc71",
-          "deck": 0.35
-         }
-        ]
+        "name": "f(x) = x² − 4x",
+        "f": "x^2-4*x",
+        "von": -0.6,
+        "bis": 4.6,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "farbe": "#e74c3c",
+         "deck": 0.3
+        }
        }
       ],
-      "marken": [
-       {
-        "x": 1,
-        "y": -0.45,
-        "t": "A₁",
-        "punkt": false
-       },
-       {
-        "x": 2.68,
-        "y": 0.55,
-        "t": "A₂",
-        "punkt": false
-       }
-      ],
-      "unter": "Rot zählt im Integral negativ, grün positiv."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Fläche über Nullstellen hinweg",
-    "text": "**Wie berechnest du den gesamten Flächeninhalt?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Fläche über Nullstellen hinweg**\n> 1. Nullstellen berechnen\n> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen\n> 3. die Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Klick]]\n\n**Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = F(2) − F(0)\n~ = ([[8 | 3]] − 4) − 0\n~ = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = F(3) − F(2)\n~ = (9 − 9) − (−[[4 | 3]])\n~ = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.\n\n~ A = A₁ + A₂\n~ = [[4 | 3]] + [[4 | 3]]\n~ = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": -1,
-      "xmax": 4,
-      "xstep": 1,
-      "ymin": -2,
-      "ymax": 4,
-      "ystep": 1,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "f(x) = x² − 2x",
-        "f": "x^2-2*x",
-        "von": -0.7,
-        "bis": 3.2,
-        "fuell": [
-         {
-          "von": 0,
-          "bis": 2,
-          "farbe": "#e74c3c",
-          "deck": 0.3
-         },
-         {
-          "von": 2,
-          "bis": 3,
-          "farbe": "#2ecc71",
-          "deck": 0.35
-         }
-        ]
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": -0.45,
-        "t": "A₁",
-        "punkt": false
-       },
-       {
-        "x": 2.68,
-        "y": 0.55,
-        "t": "A₂",
-        "punkt": false
-       }
-      ],
-      "unter": "Rot zählt im Integral negativ, grün positiv."
+      "unter": "Rot: Diese Fläche zählt im Integral negativ."
      }
     ]
    },
@@ -20320,9 +20243,77 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
+     "m7-bi-nullstellen",
+     "m7-bi-negativ"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fläche über Nullstellen hinweg",
+    "text": "GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.\n\n[[Grafik 1]]\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.\n\n> **Fläche über Nullstellen hinweg**\n> 1. Nullstellen berechnen\n> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen\n> 3. die Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 0 bis 2]]\n~ = ([[8 | 3]] − 4) − 0\n~ = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 2 bis 3]]\n~ = (9 − 9) − (−[[4 | 3]])\n~ = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.\n\n~ A = [[4 | 3]] + [[4 | 3]]\n~ = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -1,
+      "xmax": 4,
+      "xstep": 1,
+      "ymin": -2,
+      "ymax": 4,
+      "ystep": 1,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "f(x) = x² − 2x",
+        "f": "x^2-2*x",
+        "von": -0.7,
+        "bis": 3.2,
+        "fuell": [
+         {
+          "von": 0,
+          "bis": 2,
+          "farbe": "#e74c3c",
+          "deck": 0.3
+         },
+         {
+          "von": 2,
+          "bis": 3,
+          "farbe": "#2ecc71",
+          "deck": 0.35
+         }
+        ]
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": -0.45,
+        "t": "A₁",
+        "punkt": false
+       },
+       {
+        "x": 2.68,
+        "y": 0.55,
+        "t": "A₂",
+        "punkt": false
+       }
+      ],
+      "unter": "Rot zählt im Integral negativ, grün positiv."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Parameter ist gesucht",
+    "text": "**Für welches a > 0 schließt der Graph von f(x) = a − x² mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\n**Grenzen:** Die Nullstellen hängen von a ab.\n\n~ a − x² = 0 | + x²\n~ x² = a | √\n~ x₁ = −√a, x₂ = √a\n\n[[Klick]]\n\n**Gleichung:** Das Integral von Nullstelle zu Nullstelle muss 36 sein.\n\n~ [[∫ x₁ bis x₂]] (a − x²) dx = 36\n\n[[Klick]]\n\n**Mit Technologie lösen:** a = 9\n\nGeoGebra Löse(Integral(a - x^2, x, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-bi-st-2aus5",
      "m7-fb-teil",
-     "m7-fb-ausdruck",
-     "m7-fb-null"
+     "m7-bi-param2"
     ]
    },
    {
@@ -20333,7 +20324,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Logo berechnen",
-    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Klick]]\n\n**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.\n\n~ f(x) − g(x) = 4 − x² − (0,5x² − 2)\n~ = 4 − x² − 0,5x² + 2\n~ = 6 − 1,5x²\n\n**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.\n\n[[Klick]]\n\n**Flächeninhalt** mit der Stammfunktion H(x) = 6x − 0,5x³:\n\n~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx\n~ = H(2) − H(−2)\n~ = (12 − 4) − (−12 + 4)\n~ = 8 − (−8)\n~ = 16\n\nEin Logo braucht 16 cm² Blech.\n\n**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).",
+    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Klick]]\n\n**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.\n\n~ f(x) − g(x) = 4 − x² − (0,5x² − 2)\n~ = 4 − x² − 0,5x² + 2\n~ = 6 − 1,5x²\n\n**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx\n~ = [[Klammer]] 6x − 0,5x³ [[Klammer −2 bis 2]]\n~ = (12 − 4) − (−12 + 4)\n~ = 8 − (−8)\n~ = 16\n\nEin Logo braucht 16 cm² Blech.\n\n**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).",
     "graphs": [
      {
       "x": "x in cm",
@@ -20386,7 +20377,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2",
+    "titel": "Übung 3",
     "aufgaben": [
      "m7-fb-gerade",
      "m7-fb-zwei",
@@ -20396,7 +20387,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Mehr als zwei Schnittstellen",
-    "text": "Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.\n\n[[Grafik 1]]\n\n**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**\n\n[[Klick]]\n\nBei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.\n\n> **Mehr als zwei Schnittstellen**\n> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.\n\n[[Klick]]\n\n**Teilintegrale** mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:\n\n~ [[∫ −1 bis 0]] (x³ − x) dx = H(0) − H(−1)\n~ = 0 − ([[1 | 4]] − [[1 | 2]])\n~ = [[1 | 4]]\n~~\n~ [[∫ 0 bis 1]] (x³ − x) dx = H(1) − H(0)\n~ = ([[1 | 4]] − [[1 | 2]]) − 0\n~ = −[[1 | 4]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[1 | 4]] + [[1 | 4]]\n~ = [[1 | 2]]",
+    "text": "Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.\n\n[[Grafik 1]]\n\n**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**\n\n[[Klick]]\n\nBei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.\n\n> **Mehr als zwei Schnittstellen**\n> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ −1 bis 0]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer −1 bis 0]]\n~ = 0 − ([[1 | 4]] − [[1 | 2]])\n~ = [[1 | 4]]\n~~\n~ [[∫ 0 bis 1]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer 0 bis 1]]\n~ = ([[1 | 4]] − [[1 | 2]]) − 0\n~ = −[[1 | 4]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[1 | 4]] + [[1 | 4]]\n~ = [[1 | 2]]",
     "graphs": [
      {
       "x": "x",
@@ -20445,7 +20436,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zusammengesetzte Flächen",
-    "text": "Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.\n\n[[Grafik 1]]\n\n**Wie berechnest du ihren Inhalt?**\n\n[[Klick]]\n\n> **Zusammengesetzte Flächen**\n> 1. Schnittpunkte und Nullstellen berechnen\n> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt\n> 3. Teilflächen einzeln berechnen und addieren\n\n[[Klick]]\n\nBeim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.\n\n~ A₁ = [[∫ 0 bis 1]] x² dx\n~ = [[1³ | 3]] − [[0³ | 3]]\n~ = [[1 | 3]]\n~~\n~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx\n~ = (−2 + 4) − (−[[1 | 2]] + 2)\n~ = [[1 | 2]]\n\n~ A = [[1 | 3]] + [[1 | 2]]\n~ = [[5 | 6]] ≈ 0,83\n\n[[Klick]]\n\n**Wie berechnest du A₂ ohne Integral?**\n\n[[Klick]]\n\nA₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].",
+    "text": "Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.\n\n[[Grafik 1]]\n\n**Wie berechnest du ihren Inhalt?**\n\n[[Klick]]\n\n> **Zusammengesetzte Flächen**\n> 1. Schnittpunkte und Nullstellen berechnen\n> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt\n> 3. Teilflächen einzeln berechnen und addieren\n\n[[Klick]]\n\nBeim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.\n\n~ A₁ = [[∫ 0 bis 1]] x² dx\n~ = [[Klammer]] [[x³ | 3]] [[Klammer 0 bis 1]]\n~ = [[1 | 3]]\n~~\n~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx\n~ = [[Klammer]] −[[x² | 2]] + 2x [[Klammer 1 bis 2]]\n~ = (−2 + 4) − (−[[1 | 2]] + 2)\n~ = [[1 | 2]]\n\n~ A = [[1 | 3]] + [[1 | 2]]\n~ = [[5 | 6]] ≈ 0,83\n\n[[Klick]]\n\n**Wie berechnest du A₂ ohne Integral?**\n\n[[Klick]]\n\nA₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].",
     "graphs": [
      {
       "x": "x",
@@ -20488,11 +20479,11 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         "x": 1,
         "y": 1,
         "t": "(1 | 1)",
-        "pos": "o"
+        "pos": "r"
        },
        {
-        "x": 0.75,
-        "y": 0.2,
+        "x": 0.8,
+        "y": 0.22,
         "t": "A₁",
         "punkt": false
        },
@@ -20509,7 +20500,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3",
+    "titel": "Übung 4",
     "aufgaben": [
      "m7-fb-drei",
      "m7-fb-zusammen"
@@ -20518,7 +20509,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |\n| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |\n| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |\n| mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |\n| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |\n\n**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).\n\n**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet."
+    "text": "| Was? | Formel oder Regel |\n| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |\n| Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |\n| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |\n| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |\n| mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |\n| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |\n\n**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).\n\n**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet."
    },
    {
     "typ": "aufgaben",

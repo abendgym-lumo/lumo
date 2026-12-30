@@ -730,6 +730,10 @@ PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 4,
 # ---------------------------------------------------------------------------
 _s = []
 GRAU = '#95a5a6'
+g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xstep': 1, 'ymin': -5, 'ymax': 2, 'ystep': 1, 'neben': True,
+           'kurven': [{'name': 'f(x) = x² − 4x', 'f': 'x^2-4*x', 'von': -0.6, 'bis': 4.6, 'fuell': {'von': 0, 'bis': 4, 'farbe': ROT, 'deck': 0.3}}],
+           'unter': 'Rot: Diese Fläche zählt im Integral negativ.'}
+
 g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xstep': 1, 'ymin': -2, 'ymax': 4, 'ystep': 1, 'neben': True,
           'kurven': [{'name': 'f(x) = x² − 2x', 'f': 'x^2-2*x', 'von': -0.7, 'bis': 3.2,
                       'fuell': [{'von': 0, 'bis': 2, 'farbe': ROT, 'deck': 0.3}, {'von': 2, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
@@ -749,26 +753,48 @@ g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin': -
 g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xstep': 0.5, 'ymin': -0.5, 'ymax': 2.5, 'ystep': 0.5, 'neben': True,
          'kurven': [{'name': 'y = x²', 'f': 'x^2', 'von': -0.4, 'bis': 1.55, 'fuell': {'von': 0, 'bis': 1, 'farbe': GRUEN, 'deck': 0.35}},
                     {'name': 'y = −x + 2', 'f': '2-x', 'von': -0.3, 'bis': 2.4, 'fuell': {'von': 1, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
-         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'o'}, {'x': 0.75, 'y': 0.2, 't': 'A₁', 'punkt': False}, {'x': 1.3, 'y': 0.3, 't': 'A₂', 'punkt': False}],
+         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'r'}, {'x': 0.8, 'y': 0.22, 't': 'A₁', 'punkt': False}, {'x': 1.3, 'y': 0.3, 't': 'A₂', 'punkt': False}],
          'unter': 'Links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.'}
 
-T('Worum geht es?', """Bisher lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.
+T('Fläche unter der x-Achse', """Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.
 
 [[Grafik 1]]
 
-GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.
+**Von wo bis wo reicht die Fläche?**
+
+[[Klick]]
+
+Von Nullstelle zu Nullstelle:
+
+~ x² − 4x = 0
+~ x · (x − 4) = 0
+~ x₁ = 0, x₂ = 4
+
+**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**
+
+[[Klick]]
+
+~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Klammer]] [[x³ | 3]] − 2x² [[Klammer 0 bis 4]]
+~ = ([[64 | 3]] − 32) − 0
+~ = −[[32 | 3]] ≈ −10,67
+
+Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.
+
+> **Graph unter der x-Achse**
+> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.
+> Der Flächeninhalt ist dann der **Betrag** des Integrals.""", [g_unter])
+
+A('Übung 1', ['m7-bi-nullstellen', 'm7-bi-negativ'])
+
+T('Fläche über Nullstellen hinweg', """GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.
+
+[[Grafik 1]]
 
 **Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**
 
 [[Klick]]
 
-Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.""", [g_hook])
-
-T('Fläche über Nullstellen hinweg', """**Wie berechnest du den gesamten Flächeninhalt?**
-
-[[Grafik 1]]
-
-[[Klick]]
+Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.
 
 > **Fläche über Nullstellen hinweg**
 > 1. Nullstellen berechnen
@@ -783,13 +809,13 @@ T('Fläche über Nullstellen hinweg', """**Wie berechnest du den gesamten Fläch
 
 [[Klick]]
 
-**Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:
+**Teilintegrale:**
 
-~ [[∫ 0 bis 2]] (x² − 2x) dx = F(2) − F(0)
+~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 0 bis 2]]
 ~ = ([[8 | 3]] − 4) − 0
 ~ = −[[4 | 3]]
 ~~
-~ [[∫ 2 bis 3]] (x² − 2x) dx = F(3) − F(2)
+~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Klammer]] [[x³ | 3]] − x² [[Klammer 2 bis 3]]
 ~ = (9 − 9) − (−[[4 | 3]])
 ~ = [[4 | 3]]
 
@@ -797,13 +823,36 @@ T('Fläche über Nullstellen hinweg', """**Wie berechnest du den gesamten Fläch
 
 **Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.
 
-~ A = A₁ + A₂
-~ = [[4 | 3]] + [[4 | 3]]
+~ A = [[4 | 3]] + [[4 | 3]]
 ~ = [[8 | 3]] ≈ 2,67
 
 **Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.""", [g_hook])
 
-A('Übung 1', ['m7-fb-teil', 'm7-fb-ausdruck', 'm7-fb-null'])
+T('Ein Parameter ist gesucht', """**Für welches a > 0 schließt der Graph von f(x) = a − x² mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.
+
+[[Animation paramflaeche]]
+
+[[Klick]]
+
+**Grenzen:** Die Nullstellen hängen von a ab.
+
+~ a − x² = 0 | + x²
+~ x² = a | √
+~ x₁ = −√a, x₂ = √a
+
+[[Klick]]
+
+**Gleichung:** Das Integral von Nullstelle zu Nullstelle muss 36 sein.
+
+~ [[∫ x₁ bis x₂]] (a − x²) dx = 36
+
+[[Klick]]
+
+**Mit Technologie lösen:** a = 9
+
+GeoGebra Löse(Integral(a - x^2, x, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).""")
+
+A('Übung 2', ['m7-bi-st-2aus5', 'm7-fb-teil', 'm7-bi-param2'])
 
 T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm).
 
@@ -846,10 +895,10 @@ T('Das Logo berechnen', """[[Grafik 1]]
 
 [[Klick]]
 
-**Flächeninhalt** mit der Stammfunktion H(x) = 6x − 0,5x³:
+**Flächeninhalt:**
 
 ~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
-~ = H(2) − H(−2)
+~ = [[Klammer]] 6x − 0,5x³ [[Klammer −2 bis 2]]
 ~ = (12 − 4) − (−12 + 4)
 ~ = 8 − (−8)
 ~ = 16
@@ -858,7 +907,7 @@ Ein Logo braucht 16 cm² Blech.
 
 **Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).""", [g_logo])
 
-A('Übung 2', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
+A('Übung 3', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
 
 T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.
 
@@ -875,13 +924,13 @@ Bei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ,
 
 [[Klick]]
 
-**Teilintegrale** mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:
+**Teilintegrale:**
 
-~ [[∫ −1 bis 0]] (x³ − x) dx = H(0) − H(−1)
+~ [[∫ −1 bis 0]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer −1 bis 0]]
 ~ = 0 − ([[1 | 4]] − [[1 | 2]])
 ~ = [[1 | 4]]
 ~~
-~ [[∫ 0 bis 1]] (x³ − x) dx = H(1) − H(0)
+~ [[∫ 0 bis 1]] (x³ − x) dx = [[Klammer]] [[x⁴ | 4]] − [[x² | 2]] [[Klammer 0 bis 1]]
 ~ = ([[1 | 4]] − [[1 | 2]]) − 0
 ~ = −[[1 | 4]]
 
@@ -910,10 +959,11 @@ T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x�
 Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
 
 ~ A₁ = [[∫ 0 bis 1]] x² dx
-~ = [[1³ | 3]] − [[0³ | 3]]
+~ = [[Klammer]] [[x³ | 3]] [[Klammer 0 bis 1]]
 ~ = [[1 | 3]]
 ~~
 ~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx
+~ = [[Klammer]] −[[x² | 2]] + 2x [[Klammer 1 bis 2]]
 ~ = (−2 + 4) − (−[[1 | 2]] + 2)
 ~ = [[1 | 2]]
 
@@ -928,9 +978,10 @@ Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
 
 A₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].""", [g_zus])
 
-A('Übung 3', ['m7-fb-drei', 'm7-fb-zusammen'])
+A('Übung 4', ['m7-fb-drei', 'm7-fb-zusammen'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
+| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
 | Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
 | Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |
 | Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
@@ -943,10 +994,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
-PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen, Parameter in der Funktion (alles bisher in „Bestimmtes Integral“). Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
-              'beschr': 'Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
+              'beschr': 'Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
