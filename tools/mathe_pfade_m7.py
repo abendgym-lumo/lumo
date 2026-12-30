@@ -1674,7 +1674,13 @@ Liter **pro Sekunde**: z ist die Änderungsrate von V. Jetzt ist eine Funktion g
 
 ~ V(t) = −0,25 · cos(2t) + 2,75
 
-Der Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.""", [g_atem, g_lunge])
+Der Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.
+
+[[Klick]]
+
+**Kürzer mit dem Integral:** Einatmen dauert eine halbe Periode. Aus T = [[2π | 2]] = π folgt [[T | 2]] = [[π | 2]]:
+
+~ [[∫ 0 bis π/2]] 0,5 · sin(2t) dt = 0,5 L""", [g_atem, g_lunge])
 
 A('Übung 4', ['m7-ra-speicher', 'm7-ir-laufen', 'm7-ir-st-kaffee'])
 
