@@ -2315,7 +2315,8 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 
 ~ P(X ≤ 8) = 1 − P(X ≥ 9)
 ~  = 1 − (P(X = 9) + P(X = 10))
-~  ≈ 1 − (0,0403 + 0,0060) ≈ 0,954
+~  ≈ 1 − (0,0403 + 0,0060)
+~  ≈ 0,954
 
 **Und wie wahrscheinlich trifft er mindestens einmal?**
 
@@ -2325,7 +2326,8 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 ~ = 1 − 0,4[[^10]] ≈ 0,9999
 
 > **Mindestens ein Erfolg**
-> ~ P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]
+> ~ P(X ≥ 1) = 1 − P(X = 0)
+> ~ = 1 − (1 − p)[[^n]]
 
 **Mit Technologie** musst du nichts addieren. Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.
 
@@ -2336,19 +2338,44 @@ Oder mit Befehlen:
 | P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |
 | P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |
 
-„true“ heißt in GeoGebra: alle Werte bis k zusammen. Achtung: Dezimalpunkt statt Komma.""")
+„true“ heißt in GeoGebra: alle Werte bis k zusammen. Achtung: Dezimalpunkt statt Komma.
+
+Beim TI-Nspire steht **P** für „probability“ (Wahrscheinlichkeit für genau einen Wert) und **C** für „cumulative“ (aufsummiert, vom ersten bis zum letzten Wert).""")
 
 TB('Wie oft muss Ben werfen?',"""Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**
 
 [[Klick]]
 
-„Wenigstens einmal treffen“ heißt X ≥ 1. Mit dem Gegenereignis „kein Treffer“ ist P(X ≥ 1) = 1 − 0,4[[^n]]. Das soll mindestens 0,99 sein:
+„Wenigstens einmal treffen“ heißt X ≥ 1. Das Gegenereignis ist „kein Treffer“, also X = 0:
+
+~ P(X ≥ 1) = 1 − P(X = 0)
+~ = 1 − 0,4[[^n]]
+
+Diese Wahrscheinlichkeit soll mindestens 0,99 sein:
+
+[[Spalten Linie]]
+
+**Von Hand**
 
 ~ 1 − 0,4[[^n]] ≥ 0,99 | − 1
 ~ −0,4[[^n]] ≥ −0,01 | · (−1)
 ~ 0,4[[^n]] ≤ 0,01 | ln
 ~ n · ln 0,4 ≤ ln 0,01 | : ln 0,4
 ~ n ≥ [[ln 0,01 | ln 0,4]] ≈ 5,03
+
+[[Spalte]]
+
+**Mit Technologie**
+
+Gleichung statt Ungleichung lösen:
+
+GeoGebra CAS: Löse(1 - 0.4^n = 0.99, n)
+
+TI-Nspire: solve(1-0.4^n=0.99,n)
+
+~ n ≈ 5,03
+
+[[/Spalten]]
 
 Achtung: ln 0,4 ist negativ. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.
 
@@ -2361,9 +2388,7 @@ Die Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht 
 > **„Wie oft“-Aufgaben**
 > Wie oft muss man einen Versuch mindestens wiederholen, damit mit einer Wahrscheinlichkeit von mindestens q wenigstens ein Erfolg eintritt?
 > ~ 1 − (1 − p)[[^n]] ≥ q
-> Nach n auflösen (mit dem Logarithmus, Ungleichheitszeichen beachten) und auf die nächste ganze Zahl **aufrunden**.
-
-**Mit Technologie:** Löse die Gleichung und runde auf: in GeoGebra CAS Löse(1 - 0.4^n = 0.99, n), am TI-Nspire solve(1-0.4^n=0.99,n). Beide liefern n ≈ 5,03, also 6 Würfe.""")
+> Nach n auflösen (mit dem Logarithmus oder mit Technologie) und auf die nächste ganze Zahl **aufrunden**.""")
 
 A('Übung 2',['m6-bv-worte','m6-bv-marie','m6-bv-wieoft','m6-bv-wieoft-param'])
 
