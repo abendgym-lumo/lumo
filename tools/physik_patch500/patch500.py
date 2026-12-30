@@ -18,7 +18,7 @@ if KB in s:
     a = s.index(KB); s = s[:a] + B + s[s.index(EB) + len(EB):]
 else:
     mb = ' /* M4 Normalvektorform und Geradengleichung (patch129) */'; assert s.count(mb) == 1, 'Marke BILDER'; s = s.replace(mb, B + mb)
-CSS = '''/* patch500 */.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
+CSS = '''/* patch500 */.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
 '''
 if '/* patch500 */' in s:
     s = re.sub(r'/\* patch500 \*/[^\n]*\n', lambda m: CSS, s, count=1)

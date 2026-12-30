@@ -16,6 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import physik_pfade_m1_bewegungen as _bew
 import physik_pfade_m1_kraefte as _kr
 import physik_pfade_m1_energie as _en
-_teile = [_bew, _kr, _en]
+import physik_pfade_m1_impuls as _im
+_teile = [_bew, _kr, _en, _im]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]

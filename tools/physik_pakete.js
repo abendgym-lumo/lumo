@@ -190,5 +190,41 @@
    "ph1-pk-le-pv-tab",
    "ph1-pk-le-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph1-impuls",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Impuls und Stöße",
+  "thema": "Impuls und Drehbewegungen",
+  "beschr": "Passt zum Lernpfad „Impuls und Stöße“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph1-pk-im-boot",
+   "ph1-pk-im-kugel-tab",
+   "ph1-pk-im-luecke",
+   "ph1-pk-im-rakete-mc",
+   "ph1-pk-im-klick",
+   "ph1-pk-im-elast",
+   "ph1-pk-im-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-rotation",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Kreisbewegung und Drehimpuls",
+  "thema": "Impuls und Drehbewegungen",
+  "beschr": "Passt zum Lernpfad „Kreisbewegung und Drehimpuls“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph1-pk-ro-rad",
+   "ph1-pk-ro-zentri",
+   "ph1-pk-ro-faden-tab",
+   "ph1-pk-ro-zuord",
+   "ph1-pk-ro-zylinder-mc",
+   "ph1-pk-ro-mond",
+   "ph1-pk-ro-stellung-mc"
+  ]
  }
 ]

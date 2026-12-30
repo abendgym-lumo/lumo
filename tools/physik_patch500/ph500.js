@@ -237,3 +237,66 @@ ANIM.stufenlauf={unter:'Messstation: Du bedienst die Stoppuhr. Start, wenn Tom d
     if(phase===2){x.strokeStyle='#999';[0,1,2].forEach(k=>{x.beginPath();x.moveTo(fx-30-k*8,fy-30+k*6);x.lineTo(fx-40-k*8,fy-30+k*6);x.stroke()})}
     x.fillStyle='#222';rr(x,330,20,200,56,8);x.fill();aTxt(x,phN(uhr,2)+' s',430,58,{s:30,b:1,a:'center',c:'#7CFC00'});
     if(phase===0)aTxt(x,'Klick „Tom, lauf!“ und halte die Stoppuhr bereit.',SX,40,{s:13,c:'#777'});if(phase===1)aTxt(x,'Tom holt Anlauf …',SX,40,{s:13,c:'#c0392b'})})}};
+
+/* ---------- Impuls 1: Stöße auf der Luftkissenbahn ---------- */
+ANIM.stoss={unter:'Messstation: Zwei Wagen auf der reibungsfreien Bahn. Stell Massen und Geschwindigkeit ein und vergleiche den Gesamtimpuls vorher und nachher.',init(box){
+  const {c,x}=animCanvas(box,560,230);c.setAttribute('aria-label','Simulation: Zwei Wagen auf einer Luftkissenbahn stoßen zusammen, elastisch oder unelastisch; Massen und Geschwindigkeit einstellbar; Tabelle mit Impulsen');
+  const d=animCtl(box);let run=false,t=0,m1=2,m2=1,v1=3,v2=0,el=false,x1=1,x2=5,u1=0,u2=0,nach=false,fertig=false;const SK=50,OX=40,RY=150;
+  const info=animInfo(box);const tab=phTab(box,['Stoß','Impuls vorher → nachher','E_kin vorher → nachher']);
+  const neu=()=>{run=false;t=0;x1=1;x2=5;u1=v1;u2=v2;nach=false;fertig=false;info.textContent='';sb.textContent='▶ Start'};
+  const sb=animBtn(d,'▶ Start',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);phWahl(d2,[['unelastisch (kleben zusammen)',()=>{el=false;neu()}],['elastisch',()=>{el=true;neu()}]],0);
+  const d3=animCtl(box);animSlider(d3,'Masse Wagen 1',0.5,3,0.5,m1,v=>'m₁ = '+phN(v,1)+' kg',v=>{m1=v;neu()});animSlider(d3,'Masse Wagen 2',0.5,3,0.5,m2,v=>'m₂ = '+phN(v,1)+' kg',v=>{m2=v;neu()});
+  const d4=animCtl(box);animSlider(d4,'Geschwindigkeit Wagen 1',1,4,0.5,v1,v=>'v₁ = '+phN(v,1)+' m/s',v=>{v1=v;neu()});animSlider(d4,'Geschwindigkeit Wagen 2',-2,2,0.5,v2,v=>'v₂ = '+phN(v,1)+' m/s',v=>{v2=v;neu()});
+  neu();const PX=q=>OX+q*SK;
+  animLoop(box,dt=>{if(run){const dd=dt*0.6;x1+=u1*dd;x2+=u2*dd;const b1=0.3+m1*0.1,b2=0.3+m2*0.1;
+      if(!nach&&x1+b1>=x2-b2){nach=true;const p=m1*u1+m2*u2,E=(m1*u1*u1+m2*u2*u2)/2;let n1,n2;if(el){n1=((m1-m2)*u1+2*m2*u2)/(m1+m2);n2=((m2-m1)*u2+2*m1*u1)/(m1+m2)}else{n1=n2=p/(m1+m2)}u1=n1;u2=n2;x1=x2-b2-b1;
+        const En=(m1*n1*n1+m2*n2*n2)/2;tab.add([(el?'el. ':'unel. ')+phN(m1,1)+'/'+phN(m2,1)+' kg',phN(p,2)+' → '+phN(m1*n1+m2*n2,2),phN(E,1)+' → '+phN(En,1)+' J']);
+        info.textContent='Nachher: v₁′ = '+phN(n1,2)+' m/s, v₂′ = '+phN(n2,2)+' m/s. Impuls vorher '+phN(p,2)+' = nachher '+phN(m1*n1+m2*n2,2)+' kg·m/s.'+(el?' Bewegungsenergie bleibt.':' Bewegungsenergie: '+phN(E,2)+' J → '+phN(En,2)+' J, der Rest wurde Wärme.')}
+      if(x1<-1||x2>11||t>8){run=false;fertig=true;sb.textContent='↺ Nochmal'}t+=dd}
+    x.clearRect(0,0,560,230);x.fillStyle='#e0e0e0';x.fillRect(OX-20,RY,SK*10+40,10);for(let q=0;q<=10;q+=1){x.strokeStyle='#555';x.lineWidth=q%5?1:2;x.beginPath();x.moveTo(PX(q),RY+10);x.lineTo(PX(q),RY+(q%5?15:20));x.stroke();if(q%5===0)aTxt(x,q+' m',PX(q),RY+34,{s:11,a:'center',c:'#555'})}
+    const wagen=(px,m,col,v,name)=>{const b=(0.3+m*0.1)*SK,h=14+m*8;x.fillStyle=col;rr(x,px-b,RY-h,2*b,h,4);x.fill();aTxt(x,name+' '+phN(m,1)+' kg',px,RY-h-18,{s:12,a:'center',c:col,b:1});if(Math.abs(v)>0.01)pfeil(x,px,RY-h/2,px+v*18,RY-h/2,'#222',2.5);aTxt(x,phN(v,2)+' m/s',px,RY-h-5,{s:11,a:'center',c:'#222'})};
+    wagen(PX(x1),m1,'#1f4e9e',u1,'Wagen 1');wagen(PX(x2),m2,'#c0392b',u2,'Wagen 2');
+    aTxt(x,'Gesamtimpuls: '+phN(m1*u1+m2*u2,2)+' kg·m/s',40,28,{s:15,b:1});aTxt(x,'Stoppuhr: '+phN(t,2)+' s',400,28,{s:14,b:1})})}};
+
+/* ---------- Impuls 2: Karussell von oben (Kreisbewegung) ---------- */
+ANIM.karussell={unter:'Messstation: Stopp die Umlaufdauer und rechne f, ω und v = r · ω aus. Blende die Pfeile ein und lass die Kette reißen.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Karussell von oben mit einem Sitz, Umlaufdauer und Radius einstellbar, Stoppuhr, Pfeile für Geschwindigkeit und Kraft, Knopf Kette reißt');
+  const d=animCtl(box);let run=true,T=8,r=4,phi=0,uhr=0,uhrLauf=false,pf=false,frei=false,fx=0,fy=0,fvx=0,fvy=0;const CX=200,CY=160,SK=25,M=50;
+  const info=animInfo(box);
+  const sb=animBtn(d,'❚❚ Pause',()=>{run=!run;sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'⏱ Start / Stopp',()=>{if(!uhrLauf){uhr=0;uhrLauf=true}else{uhrLauf=false}});
+  animBtn(d,'Kette reißt',()=>{if(frei)return;frei=true;const w=2*Math.PI/T;fx=CX+r*SK*Math.cos(phi);fy=CY+r*SK*Math.sin(phi);fvx=-r*w*Math.sin(phi)*SK;fvy=r*w*Math.cos(phi)*SK;info.textContent='Der Sitz fliegt geradlinig tangential weiter, nicht radial nach außen.'});animBtn(d,'↺ Neu',()=>{frei=false;phi=0;uhr=0;uhrLauf=false;info.textContent=''});
+  const d2=animCtl(box);animSlider(d2,'Umlaufdauer',4,12,1,T,v=>'T = '+phN(v,0)+' s',v=>{T=v});animSlider(d2,'Radius des Sitzes',1,5,0.5,r,v=>'r = '+phN(v,1)+' m',v=>{r=v});animChk(d2,'Pfeile für v und F zeigen',false,v=>{pf=v});
+  animLoop(box,dt=>{const w=2*Math.PI/T;if(run&&!frei)phi+=w*dt;if(uhrLauf)uhr+=dt;if(frei&&run){fx+=fvx*dt;fy+=fvy*dt}
+    x.clearRect(0,0,560,300);
+    x.strokeStyle='#ddd';x.lineWidth=1;for(let q=1;q<=5;q++){x.beginPath();x.arc(CX,CY,q*SK,0,7);x.stroke()}aTxt(x,'5 m',CX+5*SK+4,CY+4,{s:11,c:'#999'});
+    x.fillStyle='#8d6e63';x.beginPath();x.arc(CX,CY,14,0,7);x.fill();
+    x.strokeStyle='#c62828';x.lineWidth=1.5;x.beginPath();x.moveTo(CX,CY-5.4*SK);x.lineTo(CX,CY-5*SK);x.stroke();aTxt(x,'Startlinie',CX,CY-5.5*SK,{s:10,a:'center',c:'#c62828'});
+    const px=frei?fx:CX+r*SK*Math.cos(phi),py=frei?fy:CY+r*SK*Math.sin(phi);
+    if(!frei){x.strokeStyle='#999';x.lineWidth=2;x.beginPath();x.moveTo(CX,CY);x.lineTo(px,py);x.stroke()}
+    x.fillStyle='#1f4e9e';x.beginPath();x.arc(px,py,10,0,7);x.fill();
+    if(pf&&!frei){const v=r*w;pfeil(x,px,py,px-Math.sin(phi)*v*12,py+Math.cos(phi)*v*12,'#1f4e9e',3);pfeil(x,px,py,px-(px-CX)*0.45,py-(py-CY)*0.45,'#c0392b',3);aTxt(x,'v',px-Math.sin(phi)*v*12,py+Math.cos(phi)*v*12-8,{s:13,c:'#1f4e9e',b:1});aTxt(x,'F_Z',CX+(px-CX)*0.4,CY+(py-CY)*0.4-6,{s:13,c:'#c0392b',b:1})}
+    x.fillStyle='#222';rr(x,380,20,160,46,8);x.fill();aTxt(x,phN(uhr,2)+' s',460,52,{s:26,b:1,a:'center',c:'#7CFC00'});
+    aTxt(x,'Runden: '+phN(phi/(2*Math.PI),2),380,90,{s:13,c:'#555'});aTxt(x,'T = '+phN(T,0)+' s, r = '+phN(r,1)+' m',380,112,{s:13,c:'#555'});
+    if(pf){aTxt(x,'f = 1/T = '+phN(1/T,3)+' Hz',380,140,{s:13});aTxt(x,'ω = 2π/T = '+phN(w,2)+' rad/s',380,160,{s:13});aTxt(x,'v = r · ω = '+phN(r*w,2)+' m/s',380,180,{s:13,c:'#1f4e9e',b:1});aTxt(x,'F_Z = m·v²/r = '+phN(M*r*w*w,0)+' N (50 kg)',380,200,{s:13,c:'#c0392b',b:1})}
+    else aTxt(x,'Miss zuerst selbst, dann Pfeile einblenden.',380,140,{s:12,c:'#777'})})}};
+
+/* ---------- Impuls 2: Pirouette (Drehimpulserhaltung) ---------- */
+ANIM.pirouette={unter:'Mia dreht eine Pirouette. Zieh ihre Arme an den Körper und beobachte, was mit der Drehung passiert. Der Drehimpuls bleibt gleich.',init(box){
+  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Eiskunstläuferin von oben und von vorne, Armstellung einstellbar; Anzeige von Trägheitsmoment, Winkelgeschwindigkeit und Drehimpuls');
+  const d=animCtl(box);let a=1,phi=0,L=6;const Jf=q=>1+2*q;// q=1 ausgestreckt: J=3, q=0 angezogen: J=1
+  animSlider(d,'Arme',0,1,0.05,a,v=>v>0.66?'Arme ausgestreckt':v>0.33?'Arme halb':'Arme angezogen',v=>{a=v});
+  const d2=animCtl(box);animBtn(d2,'Anschubsen (L verdoppeln)',()=>{L=Math.min(24,L*2)});animBtn(d2,'↺ Neu',()=>{L=6;a=1;phi=0});
+  animLoop(box,dt=>{const J=Jf(a),w=L/J;phi+=w*dt;x.clearRect(0,0,560,280);
+    /* von oben */
+    const cx=130,cy=150;aTxt(x,'von oben',cx,30,{s:13,a:'center',c:'#777'});x.strokeStyle='#ddd';x.beginPath();x.arc(cx,cy,70,0,7);x.stroke();
+    x.fillStyle='#c0392b';x.beginPath();x.arc(cx,cy,16,0,7);x.fill();const ar=20+a*55;x.strokeStyle='#ffe0b2';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(cx+Math.cos(phi)*ar,cy+Math.sin(phi)*ar);x.lineTo(cx-Math.cos(phi)*ar,cy-Math.sin(phi)*ar);x.stroke();
+    x.fillStyle='#ffe0b2';x.beginPath();x.arc(cx,cy,9,0,7);x.fill();
+    /* von vorne */
+    const fx=330,fy=230;aTxt(x,'von vorne',fx,30,{s:13,a:'center',c:'#777'});const h=150,sw=Math.cos(phi);
+    x.strokeStyle='#333';x.lineWidth=3;x.beginPath();x.moveTo(fx-8,fy);x.lineTo(fx-4,fy-h*0.45);x.moveTo(fx+8,fy);x.lineTo(fx+4,fy-h*0.45);x.stroke();
+    x.strokeStyle='#c0392b';x.lineWidth=16;x.beginPath();x.moveTo(fx,fy-h*0.45);x.lineTo(fx,fy-h*0.8);x.stroke();
+    const ay=fy-h*0.75,al=(20+a*55)*Math.abs(sw)*0.9;x.strokeStyle='#ffe0b2';x.lineWidth=6;x.beginPath();x.moveTo(fx-al,ay-a*10);x.lineTo(fx,ay);x.lineTo(fx+al,ay-a*10);x.stroke();
+    x.fillStyle='#ffe0b2';x.beginPath();x.arc(fx,fy-h*0.9,14,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(fx-4,fy-h*0.92,1.5,0,7);x.arc(fx+4,fy-h*0.92,1.5,0,7);x.fill();
+    aTxt(x,'Mia',fx,fy+18,{s:12,a:'center',c:'#555'});
+    aTxt(x,'J = '+phN(J,1)+' kg·m²',430,100,{s:14});aTxt(x,'ω = L / J = '+phN(w,1)+' rad/s',430,124,{s:14,c:'#1f4e9e',b:1});aTxt(x,'L = J · ω = '+phN(L,0)+' kg·m²/s',430,148,{s:14,c:'#c0392b',b:1});aTxt(x,phN(w/(2*Math.PI),2)+' Umdrehungen/s',430,172,{s:13,c:'#555'});aTxt(x,'E_rot = J·ω²/2 = '+phN(J*w*w/2,0)+' J',430,196,{s:13,c:'#555'})})}};
