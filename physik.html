@@ -12996,11 +12996,11 @@ BILDER['rad-gewinn']={w:300,h:300,mw:170,alt:'Glücksrad mit 5 gleich großen Fe
  return s+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${D}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5" fill="${D}"/><path d="M${cx} 42 L${cx-12} 12 L${cx+12} 12 Z" fill="${D}"/>`}};
 /* Ende patch363 */
 /* patch366: höchstens 4 und mindestens 5 */
-BILDER['zv-gegen5']={neben:true,w:456,h:104,mw:470,alt:'Die Augensummen 2 bis 12 als Kugeln: 2, 3 und 4 sind orange (höchstens 4), 5 bis 12 sind blau (mindestens 5).',unter:'Jede Augensumme gehört zu genau einem Teil.',svg:()=>{
+BILDER['zv-gegen5']={neben:true,w:456,h:130,mw:470,alt:'Die Augensummen 2 bis 12 als Kugeln: 2, 3 und 4 sind orange (höchstens 4, X ≤ 4), 5 bis 12 sind blau (mindestens 5, X ≥ 5).',unter:'Jede Augensumme gehört zu genau einem Teil.',svg:()=>{
  const X=k=>28+(k-2)*38.6+(k>4?12:0),O='#b9560b',B='#1f4e9e',y=26,r=17;let s='';
  for(let k=2;k<=12;k++)s+=`<circle cx="${X(k)}" cy="${y}" r="${r}" fill="${k<5?'#f8c48a':B}" stroke="${k<5?O:B}" stroke-width="2"/>`+svgT(X(k),y+6.5,String(k),{s:19,a:'middle',b:1,c:k<5?'#222':'#fff'});
  const kl=(a,b,c)=>{const l=X(a)-r,R=X(b)+r,m=(l+R)/2,q=y+25;return`<path d="M${l} ${q} q0 9 9 9 H${m-9} q9 0 9 9 q0 -9 9 -9 H${R-9} q9 0 9 -9" fill="none" stroke="${c}" stroke-width="2.4"/>`};
- return s+kl(2,4,O)+kl(5,12,B)+svgT(X(3),y+65,'höchstens 4',{s:19,b:1,a:'middle',c:O})+svgT(X(8.5),y+65,'mindestens 5',{s:19,b:1,a:'middle',c:B})}};
+ return s+kl(2,4,O)+kl(5,12,B)+svgT(X(3),y+65,'höchstens 4',{s:19,b:1,a:'middle',c:O})+svgT(X(8.5),y+65,'mindestens 5',{s:19,b:1,a:'middle',c:B})+svgT(X(3),y+90,'X ≤ 4',{s:20,b:1,a:'middle',c:O})+svgT(X(8.5),y+90,'X ≥ 5',{s:20,b:1,a:'middle',c:B})}};
 /* Ende patch366 */
 /* patch353: Smiley-Trick */
 {const V='#8e24aa',g=(alt,c,k,n)=>({w:200,h:176,mw:130,alt,svg:()=>{const y0=k<0?96:138,p=[];for(let i=0;i<=30;i++){const t=-1+i/15;p.push((i?'L':'M')+(100+40*t).toFixed(1)+' '+(y0-k*34*t*t).toFixed(1))}
