@@ -17,7 +17,7 @@
     var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Mathematik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',voll:!!k.voll,
       /* Schulstufe: 1 = Mittelschule/Unterstufe (eigene Aufgaben), 2 = Oberstufe/Abendgymnasium (eingebaute Aufgabenbank) */
       stufe:k.stufe==='Klasse'||(!k.stufe&&k.schulart&&k.schulart!=='abendgym')?'Klasse':'Modul',nr:+k.nr||+k.modul||1,
       sek:k.sek!=null?(+k.sek===1?1:2):(k.schulart==='ms'?1:2),
@@ -361,8 +361,8 @@ h2.lzh{font-size:17px;margin:0 0 10px}
 .lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
 .lzneu{background:#fff6dd;border:1px solid #e2c77e}
 .lzgrid{display:grid;gap:14px;align-items:start}
-.lzim,.lzverf{border-radius:16px}.lzim{border:2px solid #1d2b53;background:#fff;overflow:clip}.lzbh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.lzbh h2{margin:0;font-size:21px}.lzbh .lzbn{font-size:15px;font-weight:500}
-.lzim>.lzbh{background:#1d2b53;color:#fff;padding:10px 18px}.lzim>.lzbh h2{color:#fff}.lzim>.lzgrid{padding:14px;align-items:stretch}.lzim .lzneu{margin-bottom:0}
+.lzverf{border-radius:16px}.lzbh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.lzbh h2{margin:0;font-size:21px}.lzbh .lzbn{font-size:15px;font-weight:500}
+.lzqa+.lzneu,.lzneu+.lzneu{margin:0 0 12px}
 .lzverf{margin-top:44px;background:#eceef2;padding:14px 18px}.lzverf>.lzbh h2{color:#3f4659}.lzverf>.lzbh .thtog{font-size:inherit}.lzverf .lzbn,.lzverf .mut,.lzverf .thn,.lzverf h4.lzvq{color:#535a6b}.lzgrid[hidden]{display:none}.lzverf>.lzgrid{margin-top:10px;gap:14px 34px}.lzverf .card{background:none;border:0;border-radius:0;padding:0}
 .lzverf h4.lzvq{font-size:14px;margin:10px 0 2px}.lzverf .lzvk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:2px}.lzverf .lzvk h3{margin:0;flex:1}.lzverf .lzvk button.sm{min-height:34px;padding:6px 12px;font-size:14px}.lzverf .lzvinf{flex:1 1 100%;margin:0}
 .lzverf .lzlist{gap:0}.lzverf .lzlist li{background:none;border:0;border-top:1px solid #cdd1db;border-radius:0;padding:7px 2px}.lzverf .lzlist b{font-weight:600}.lzverf .lzlist li button.sm{background:transparent;border-color:#a9b0c0}.lzverf .lzlist li button.sm:hover{background:#fff}.lzleer{margin:0}
@@ -612,6 +612,31 @@ body.skript-an>*:not(#skript){display:none!important}
 @media(max-width:640px){.infg .lzlist li:not(.infed){flex-direction:column;align-items:stretch}.infs li{flex-wrap:wrap}.infs li>div{flex:1 1 70%}.infs li>.sm{margin-left:40px}}
 .inf .ptab .infw>*{background:#fff6dd;color:#1d2b53;font-weight:700}.infg #infDr{width:auto;min-height:40px;padding:6px 10px}
 .lzlist label[for=infDr]{display:inline;margin:0;font-weight:inherit}
+
+/* Kursansicht nach Themengebieten, siehe tools/kurs.js */
+.lzhin{margin:0 0 10px}
+.lzth{margin:0 0 20px;border:1px solid #cfd5e6;border-radius:16px;background:#f5f7fc}
+.lzth>h3{margin:0;padding:8px 18px;font-size:20px;color:#1d2b53;background:#e3e8f5;border-radius:15px 15px 0 0}
+.lzth>h3 .thtog{font-size:inherit;color:inherit;width:100%;flex-wrap:wrap;gap:2px 10px;padding:2px 0}.lzth>h3 .thn{color:#46506b}
+.lzth>h3:has([aria-expanded=false]){border-radius:15px}
+.lzth-i{padding:14px}.lzth-i[hidden]{display:none}
+.lzpaar{display:grid;gap:16px 24px}.lzpaar>div{min-width:0}@media(min-width:1000px){.lzpaar.neben{grid-template-columns:1fr 1fr}}
+.lzex{margin-top:16px}
+.lzth-u{margin:0 0 8px;font-size:15px;color:#46506b}
+.card.lzt{background:#fff;border:1px solid #cfd5e6;border-top:4px solid #2c3e7a;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(29,43,83,.08)}
+.card.lzt.lzt-pk{border-top-color:#c98a00}
+.card.lzt.aus{border:1px dashed #9aa2b8;border-top:4px solid #b6bccb;background:#fafafc;box-shadow:none}
+.lzt-k{display:flex;gap:8px;align-items:flex-start}.lzt-k h4{flex:1;min-width:0;overflow-wrap:anywhere}.lzt-k .lzmehr{flex:none;margin:-4px -6px 0 0}.lzt-k .lzmehr summary{border-color:transparent;background:none}
+.lzsw{display:flex;align-items:center;gap:8px;align-self:stretch;min-height:36px;margin:4px 0 -4px;padding:6px 0 2px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:14px;font-weight:600;color:#1d2b53}
+.lzsw i{flex:none;width:36px;height:20px;border-radius:99px;background:#767d90;position:relative;transition:background .15s}
+.lzsw i::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.lzsw[aria-checked=true] i{background:#1e7a46}.lzsw[aria-checked=true] i::after{transform:translateX(16px)}.lzsw[aria-checked=false]{color:#535a6b}
+.lzex ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.lzex li{display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px dashed #9aa2b8;border-radius:10px;background:#fff}
+.lzex li>div{flex:1;min-width:0}.lzex li b{margin-right:8px;font-size:15px}.lzex li p{margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lzex li button{flex:none;min-height:34px;padding:5px 12px;font-size:14px}
+.lzt-b{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.lzt-f{margin-top:auto}.lzt-f p{margin:4px 0}
+.lzfr{margin:0 0 16px}.lzfr button{min-height:34px;padding:5px 12px;font-size:14px;background:#fff}
+@media(max-width:640px){.lzth>h3{padding:8px 12px;font-size:18px}.lzth-i{padding:10px}.lzex li{flex-direction:column;align-items:stretch}}
 
 /* Barrierefreiheit (eingesetzt von tools/build_physik.py) */
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
@@ -6097,10 +6122,10 @@ const BANK=[
 /* ===== M4-Erweiterung: Vektoren und Geraden in 2D (Johannes 26.12.2026, 08:44 und 08:49) =====
    Lernpfad 1 „Vektoren als Zahlentupel“ (v-m4-tupel) und Paket pk-m4-tupel. Schreibweise seit patch119:
    [[vek 3; −1]] = Spaltenvektor, [[→a]] = Vektorpfeil. Eigene Kontexte (Pausenbar, Theater, Obststand), keine Buchaufgaben. */
-{id:'m4-vt-summe',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.1, AG 3.3',ti:'Pausenbar: Mittwoch und Donnerstag',text:'Die Pausenbar verkauft am Mittwoch [[→a]] = [[vek 25; 20; 8]] und am Donnerstag [[→b]] = [[vek 45; 10; 14]] (Kaffee, Tee, Kuchen). Ergänze die Tabelle.',
- tab:[['','[[→a]] + [[→b]]','[[→b]] − [[→a]]'],['Kaffee','?70','?20'],['Tee','?30','?−10'],['Kuchen','?22','?6']],gen:0,
- fb:['25 + 45','45 − 25','20 + 10','10 − 20','8 + 14','14 − 8'],
- fe:{1:[['-20','Reihenfolge beachten: [[→b]] − [[→a]], also Donnerstag minus Mittwoch: 45 − 25.']],3:[['10','Reihenfolge beachten: [[→b]] − [[→a]], also 10 − 20 = −10.']]},
+{id:'m4-vt-summe',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.1, AG 3.3',ti:'Pausenbar: Mittwoch und Donnerstag',text:'Die Pausenbar verkauft am Mittwoch [[→a]] = [[vek 25; 20; 8]] und am Donnerstag [[→b]] = [[vek 45; 10; 14]] (Kaffee, Tee, Kuchen). Berechne [[→a]] + [[→b]] und [[→b]] − [[→a]].',
+ formel:true,tab:[['[[→a]] + [[→b]] =','⟨','?70','?30','?22','⟩'],['[[→b]] − [[→a]] =','⟨','?20','?−10','?6','⟩']],gen:0,
+ fb:['25 + 45','20 + 10','8 + 14','45 − 25','10 − 20','14 − 8'],
+ fe:{3:[['-20','Reihenfolge beachten: [[→b]] − [[→a]], also Donnerstag minus Mittwoch: 45 − 25.']],4:[['10','Reihenfolge beachten: [[→b]] − [[→a]], also 10 − 20 = −10.']]},
  hint:'Koordinatenweise rechnen: Kaffee mit Kaffee, Tee mit Tee, Kuchen mit Kuchen.',
  lsg:'[[→a]] + [[→b]] = [[vek 25 + 45; 20 + 10; 8 + 14]] = [[vek 70; 30; 22]]\n[[→b]] − [[→a]] = [[vek 45 − 25; 10 − 20; 14 − 8]] = [[vek 20; −10; 6]]'},
 {id:'m4-vt-vielfach',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.1, AG 3.3',ti:'Trainingsplan',text:'Ein Trainingsplan legt für jeden Trainingstag [[→t]] = [[vek 10; 20; 15]] fest (Liegestütze, Kniebeugen, Minuten Laufen). Jemand trainiert in einer Woche an {k} Tagen genau nach Plan. Gib an, wie viele Kniebeugen das in dieser Woche sind.',
@@ -6162,7 +6187,7 @@ const BANK=[
  hint:'Anzahl je Kategorie: Vektoren addieren. Einnahmen: Skalarprodukt aus Kartenzahlen und Preisen.'},
 /* --- Übung: Vektoren als Zahlentupel (Aufgabenpaket) --- */
 {id:'m4-pk-vt-rechnen',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Addieren und Vervielfachen',text:'Berechne [[vek 3; −1]] + 2 · [[vek 1; 4]].',
- tab:[['','1. Koordinate','2. Koordinate'],['Ergebnis','?5','?7']],gen:0,
+ formel:true,tab:[['[[vek 3; −1]] + 2 · [[vek 1; 4]] =','⟨','?5','?7','⟩']],gen:0,
  fb:['3 + 2 · 1','−1 + 2 · 4'],
  fe:{0:[['4','Zuerst 2 · [[vek 1; 4]] = [[vek 2; 8]], dann addieren: 3 + 2.']],1:[['3','Zuerst 2 · 4 = 8, dann −1 + 8.']]},
  hint:'Zuerst 2 · [[vek 1; 4]] berechnen, dann koordinatenweise addieren.',
@@ -6209,13 +6234,13 @@ const BANK=[
 /* --- Lernpfad 2 „Punkte und Pfeile“ (v-m4-pfeile): Orientierungslauf im Park --- */
 {id:'m4-pp-ablesen',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2',ti:'Vektor ablesen',text:'Der Vektor führt vom Punkt P zum Punkt Q. Lies die Koordinaten des Vektors [[→PQ]] ab.',
  graph:{x:'x',y:'y',xmin:-1,xmax:14,ymin:-1,ymax:7,xstep:1,ystep:1,kurven:[{p:[[2,5],[7,3]],farbe:'#1f4e9e',strich:'',pfeil:true}],marken:[{x:2,y:5,t:'P',pos:'o',punkt:true},{x:7,y:3,t:'Q',pos:'u',punkt:true}]},
- tab:[['','[[→PQ]]'],['1. Koordinate','?5'],['2. Koordinate','?−2']],gen:0,
+ formel:true,tab:[['[[→PQ]] =','⟨','?5','?−2','⟩']],gen:0,
  fb:['Wie viele Kästchen geht der Vektor nach rechts?','Nach unten heißt: negative Koordinate.'],
  fe:{1:[['2','Der Vektor geht nach unten, also ist die zweite Koordinate negativ: −2.']],0:[['7','Das ist die x-Koordinate der Spitze Q. Gefragt ist, wie weit der Vektor nach rechts geht: 7 − 2 = 5.']]},
  hint:'Zähle die Kästchen vom Schaft P zur Spitze Q: zuerst nach rechts oder links, dann nach oben oder unten.',
  lsg:'P = (2 | 5), Q = (7 | 3)\n[[→PQ]] = Q − P = [[vek 7 − 2; 3 − 5]] = [[vek 5; −2]]: 5 nach rechts, 2 nach unten.'},
 {id:'m4-pp-spitze',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Spitze minus Schaft',text:'Berechne den Vektor [[→AB]] für A = (2 | −1) und B = (−3 | 4).',
- tab:[['','[[→AB]]'],['1. Koordinate','?−5'],['2. Koordinate','?5']],gen:0,
+ formel:true,tab:[['[[→AB]] =','⟨','?−5','?5','⟩']],gen:0,
  fe:{0:[['5','Spitze minus Schaft: B − A, nicht A − B. Also −3 − 2 = −5.']],1:[['-5','Spitze minus Schaft: 4 − (−1) = 5.'],['3','Achte auf das Vorzeichen: 4 − (−1) = 4 + 1 = 5.']]},
  hint:'[[→AB]] = B − A: Koordinaten der Spitze B minus Koordinaten des Schafts A.',
  lsg:'[[→AB]] = B − A = [[vek −3 − 2; 4 − (−1)]] = [[vek −5; 5]]'},
@@ -6230,7 +6255,7 @@ const BANK=[
  hint:'Spitze minus Schaft: [[→AB]] = B − A.',
  lsg:'[[→AB]] = B − A = [[vek 5; v]] − [[vek u; 3]] = [[vek 5 − u; v − 3]]'},
 {id:'m4-pp-punkt',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Punkt plus Vektor',text:'Der Vektor [[vek −5; 4]] beginnt im Punkt P = (3 | −2). Berechne die Koordinaten seiner Spitze Q.',
- tab:[['','Q'],['x-Koordinate','?−2'],['y-Koordinate','?2']],gen:0,
+ formel:true,tab:[['Q = (','?−2','|','?2',')']],gen:0,
  fe:{0:[['8','Spitze = Schaft + Vektor. Du hast subtrahiert: 3 + (−5) = −2.']],1:[['-6','Spitze = Schaft + Vektor. Du hast subtrahiert: −2 + 4 = 2.']]},
  hint:'Spitze = Schaft + Vektor: Q = P + [[vek −5; 4]].',
  lsg:'Q = P + [[vek −5; 4]] = [[vek 3 − 5; −2 + 4]] = [[vek −2; 2]]'},
@@ -6240,12 +6265,12 @@ const BANK=[
  hint:'Spitze minus Schaft, und: Vektoren aneinanderhängen heißt addieren.',
  lsg:'[[→AB]] + [[→BC]]: von A nach B, dann von B nach C, insgesamt von A nach C ✓\nC − A: Spitze minus Schaft ✓'},
 {id:'m4-pp-parallelogramm',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Parallelogramm ergänzen',lsgSkizze:{bild:'pp-para-lsg'},text:'Die Punkte A = (−1 | 1), C = (6 | 3) und D = (1 | 4) sind Eckpunkte des Parallelogramms ABCD. Fertige zuerst eine Skizze an. Berechne dann die Koordinaten des Eckpunkts B.',
- tab:[['','B'],['x-Koordinate','?4'],['y-Koordinate','?0']],gen:0,
+ formel:true,tab:[['B = (','?4','|','?0',')']],gen:0,
  fe:{0:[['-6','[[→DC]] = C − D = [[vek 5; −1]], nicht D − C. Dann B = A + [[→DC]].'],['8','Das wäre der Eckpunkt gegenüber von A. In ABCD liegt aber C gegenüber von A, B ist ein Nachbar von A: B = A + [[→DC]].']],1:[['2','[[→DC]] = C − D = [[vek 5; −1]], nicht D − C. Dann B = A + [[→DC]].'],['6','Das wäre der Eckpunkt gegenüber von A. In ABCD liegt aber C gegenüber von A, B ist ein Nachbar von A: B = A + [[→DC]].']]},
  hint:'Skizze: A, B, C, D liegen der Reihe nach rundherum. Im Parallelogramm ABCD gilt [[→AB]] = [[→DC]]. Also B = A + [[→DC]].',
  lsg:'Skizze: siehe Bild. Gegenüber von AB liegt die Seite DC, also [[→AB]] = [[→DC]].\n[[→DC]] = C − D = [[vek 6 − 1; 3 − 4]] = [[vek 5; −1]]\nB = A + [[→DC]] = [[vek −1 + 5; 1 − 1]] = [[vek 4; 0]]\nProbe: [[→BC]] = C − B = [[vek 2; 3]] = [[→AD]] ✓'},
 {id:'m4-pp-parkett',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Fliesenmuster',bild:'parkett',text:'Der Fliesenboden besteht aus gleichen Sechsecken. Bekannt sind A = (1 | 2), B = (3 | 1), C = (5 | 2) und F = (1 | 4). Berechne mit Vektoren die Koordinaten der Ecken H und L. Kontrolliere dann im Bild.',
- tab:[['','H','L'],['x-Koordinate','?9','?7'],['y-Koordinate','?2','?7']],gen:0,
+ formel:true,tab:[['H = (','?9','|','?2',')'],['L = (','?7','|','?7',')']],gen:0,
  hint:'Bestimme zuerst [[→u]] = B − A, [[→v]] = C − B und [[→w]] = F − A. Dann gehst du von einem bekannten Punkt aus Seite für Seite weiter.',
  lsg:'[[→u]] = [[vek 2; −1]], [[→v]] = [[vek 2; 1]], [[→w]] = [[vek 0; 2]]\nG = C + [[→u]] = [[vek 7; 1]], H = G + [[→v]] = [[vek 9; 2]]\nD = C + [[→w]] = [[vek 5; 4]], K = D + [[→v]] = [[vek 7; 5]], L = K + [[→w]] = [[vek 7; 7]]'},
 /* Selbsttest */
@@ -6265,12 +6290,12 @@ const BANK=[
  hint:'Spitze minus Schaft, Punkt plus Vektor, Vektoren aneinanderhängen.'},
 /* --- Übung: Punkte und Vektoren (Aufgabenpaket) --- */
 {id:'m4-pk-pp-vektor',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Vektor zwischen zwei Punkten',text:'Berechne den Vektor [[→AB]] für A = (−3 | 2) und B = (1 | −4).',
- tab:[['','[[→AB]]'],['1. Koordinate','?4'],['2. Koordinate','?−6']],gen:0,
+ formel:true,tab:[['[[→AB]] =','⟨','?4','?−6','⟩']],gen:0,
  fe:{0:[['-4','Spitze minus Schaft: B − A, nicht A − B. Also 1 − (−3) = 4.'],['-2','Achte auf das Vorzeichen: 1 − (−3) = 1 + 3 = 4.']],1:[['6','Spitze minus Schaft: −4 − 2 = −6.']]},
  hint:'[[→AB]] = B − A',
  lsg:'[[→AB]] = B − A = [[vek 1 − (−3); −4 − 2]] = [[vek 4; −6]]'},
 {id:'m4-pk-pp-schaft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Wo beginnt der Vektor?',text:'Die Spitze des Vektors [[vek 4; 3]] liegt im Punkt Q = (1 | 6). Berechne die Koordinaten des Schafts P.',
- tab:[['','P'],['x-Koordinate','?−3'],['y-Koordinate','?3']],gen:0,
+ formel:true,tab:[['P = (','?−3','|','?3',')']],gen:0,
  fe:{0:[['5','Das wäre die Spitze, wenn der Vektor in Q beginnt. Der Schaft liegt um den Vektor zurück: 1 − 4 = −3.']],1:[['9','Der Schaft liegt um den Vektor zurück: 6 − 3 = 3.']]},
  hint:'Spitze = Schaft + Vektor, also Schaft = Spitze − Vektor.',
  lsg:'Q = P + [[vek 4; 3]], also P = Q − [[vek 4; 3]] = [[vek 1 − 4; 6 − 3]] = [[vek −3; 3]]'},
@@ -6306,13 +6331,13 @@ const BANK=[
  hint:'Spitze minus Schaft, Punkt plus Vektor, gegenüberliegende Seiten im Parallelogramm sind derselbe Vektor.'},
 /* --- Lernpfad 3 „Rechnen mit Vektoren“ (v-m4-rechnen): Fähre auf dem Fluss --- */
 {id:'m4-rp-kraft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Kräfte',bild:'kraefte',text:'Zwei Kräfte [[→F₁]] = [[vek 30; 40]] und [[→F₂]] = [[vek 50; −10]] (in Newton) ziehen am selben Punkt. Nach der Parallelogrammregel ist die resultierende Kraft ihre Summe. Berechne sie.',
- tab:[['','[[→F₁]] + [[→F₂]]'],['1. Koordinate','?80'],['2. Koordinate','?30']],gen:0,
+ formel:true,tab:[['[[→F₁]] + [[→F₂]] =','⟨','?80','?30','⟩']],gen:0,
  fb:['30 + 50','40 + (−10)'],
  fe:{1:[['50','Achte auf das Vorzeichen: 40 + (−10) = 30.']]},
  hint:'Die resultierende Kraft ist die Diagonale des Parallelogramms, also [[→F₁]] + [[→F₂]]. Koordinatenweise addieren.',
  lsg:'[[→F₁]] + [[→F₂]] = [[vek 30 + 50; 40 − 10]] = [[vek 80; 30]]'},
 {id:'m4-rp-kraefte',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Kräfte aus dem Gitter',bild:'kraefte-gitter',text:'Zwei Personen ziehen mit Seilen an einer Kiste im Punkt P. Die Abbildung zeigt die beiden Kräfte von oben (1 Kästchen = 10 N). a) Lies [[→F₁]] und [[→F₂]] in Newton ab. b) Berechne die resultierende Kraft [[→R]] = [[→F₁]] + [[→F₂]]. c) Eine dritte Person soll so ziehen, dass sich die Kiste nicht bewegt. Gib ihre Kraft [[→F₃]] an. d) Jetzt ziehen wieder nur zwei Personen. Die Kraft auf die Kiste soll [[vek 50; 50]] sein (in N), [[→F₁]] ist wie vorher. Welche Kraft [[→F₂]] muss die zweite Person ausüben?',
- tab:[['','1. Koordinate','2. Koordinate'],['a) [[→F₁]]','?40','?10'],['[[→F₂]]','?−10','?30'],['b) [[→R]]','?30','?40'],['c) [[→F₃]]','?−30','?−40'],['d) [[→F₂]]','?10','?40']],gen:0,
+ formel:true,tab:[['a) [[→F₁]] =','⟨','?40','?10','⟩'],['[[→F₂]] =','⟨','?−10','?30','⟩'],['b) [[→R]] =','⟨','?30','?40','⟩'],['c) [[→F₃]] =','⟨','?−30','?−40','⟩'],['d) [[→F₂]] =','⟨','?10','?40','⟩']],gen:0,
  fol:{4:'c0+c2',5:'c1+c3',6:'0-c4',7:'0-c5',8:'50-c0',9:'50-c1'},
  fb:['4 Kästchen nach rechts','1 Kästchen nach oben','1 Kästchen nach links','3 Kästchen nach oben','40 + (−10)','10 + 30','Gegenrichtung von [[→R]]','Gegenrichtung von [[→R]]','50 − 40','50 − 10'],
  fe:{0:[['4','Ein Kästchen sind 10 N: 4 Kästchen nach rechts ergeben 40 N.']],2:[['10','Der Vektor [[→F₂]] zeigt nach links: Die 1. Koordinate ist negativ, −10 N.']],6:[['30','[[→F₃]] muss [[→R]] aufheben und zeigt in die Gegenrichtung: [[→F₃]] = −[[→R]].']],8:[['90','Gesucht ist [[→F₂]] mit [[→F₁]] + [[→F₂]] = [[vek 50; 50]]. Also 40 + ? = 50.']]},
@@ -6354,7 +6379,7 @@ const BANK=[
 {id:'m4-rp-zeichnen',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Summe und Differenz zeichnen',bild:'pz-sd1',lsgSkizze:{bild:'pz-sd1-lsg'},
  pfeile:{a:[5,2],b:[-2,3],A:[1,1],B:[7,4],x:[0,9],y:[0,8]},
  text:'Gegeben sind [[→a]] = [[vek 5; 2]] und [[→b]] = [[vek −2; 3]]. a) Hänge [[→b]] an die Spitze von [[→a]]. b) Zeichne die Vektoren [[→a]] + [[→b]] und [[→a]] − [[→b]], beide vom Schaft von [[→a]] aus. c) Berechne [[→a]] + [[→b]] und [[→a]] − [[→b]] und vergleiche mit deiner Zeichnung.',
- tab:[['','1. Koordinate','2. Koordinate'],['[[→a]] + [[→b]]','?3','?5'],['[[→a]] − [[→b]]','?7','?−1']],gen:0,
+ formel:true,tab:[['[[→a]] + [[→b]] =','⟨','?3','?5','⟩'],['[[→a]] − [[→b]] =','⟨','?7','?−1','⟩']],gen:0,
  fb:['5 + (−2)','2 + 3','5 − (−2)','2 − 3'],
  fe:{0:[['7','Bei der Summe wird addiert: 5 + (−2) = 3.']],2:[['3','5 − (−2) = 5 + 2 = 7. Minus mal Minus ergibt Plus.']],3:[['5','Bei der Differenz wird subtrahiert: 2 − 3 = −1.'],['1','2 − 3 = −1, nicht 3 − 2.']]},
  hint:'Rechne Koordinate für Koordinate. Beim Zeichnen: [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), also −[[→b]] an die Spitze von [[→a]] hängen.',
@@ -6365,19 +6390,19 @@ const BANK=[
  hint:'Zuerst 2 · [[→b]] berechnen, dann Koordinate für Koordinate subtrahieren.',
  lsg:'2 · [[→b]] = [[vek 2; −6]]\n[[→a]] − 2 · [[→b]] = [[vek p − 2; q + 6]]'},
 {id:'m4-rp-mitte',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Mittelpunkt',text:'Berechne den Mittelpunkt M der Strecke AB mit A = (−2 | 5) und B = (8 | 1).',
- tab:[['','M'],['x-Koordinate','?3'],['y-Koordinate','?3']],gen:0,
+ formel:true,tab:[['M = (','?3','|','?3',')']],gen:0,
  fb:['(−2 + 8) : 2','(5 + 1) : 2'],
  fe:{0:[['5','Das ist die Hälfte von [[→AB]]. Dazu kommt noch A: M = A + [[1 | 2]] · [[→AB]].'],['6','Noch durch 2 dividieren: (−2 + 8) : 2 = 3.']],1:[['-2','Das ist die Hälfte von [[→AB]]. Dazu kommt noch A: M = A + [[1 | 2]] · [[→AB]].'],['6','Noch durch 2 dividieren: (5 + 1) : 2 = 3.']]},
  hint:'Mittelpunktsformel: M = [[1 | 2]] · (A + B), also von jeder Koordinate den Mittelwert.',
  lsg:'Mit der Mittelpunktsformel: M = [[1 | 2]] · (A + B) = [[1 | 2]] · [[vek −2 + 8; 5 + 1]] = [[1 | 2]] · [[vek 6; 6]] = [[vek 3; 3]]\nOder mit dem halben Vektor: [[→AB]] = [[vek 10; −4]], M = A + [[1 | 2]] · [[→AB]] = [[vek −2 + 5; 5 − 2]] = [[vek 3; 3]]'},
 {id:'m4-rp-teilung',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Nach einem Viertel',text:'Der Punkt T liegt auf der Strecke AB mit A = (1 | 2) und B = (9 | 6), und zwar nach einem Viertel des Weges von A nach B. Berechne die Koordinaten von T.',
- tab:[['','T'],['x-Koordinate','?3'],['y-Koordinate','?3']],gen:0,
+ formel:true,tab:[['T = (','?3','|','?3',')']],gen:0,
  fe:{0:[['2','Das ist 0,25 · [[→AB]]. Der Punkt ist T = A + 0,25 · [[→AB]].'],['7','Das ist ein Viertel des Weges von B aus. Gemeint ist von A aus: T = A + 0,25 · [[→AB]].']],1:[['1','Das ist 0,25 · [[→AB]]. Der Punkt ist T = A + 0,25 · [[→AB]].'],['5','Das ist ein Viertel des Weges von B aus. Gemeint ist von A aus: T = A + 0,25 · [[→AB]].']]},
  hint:'T = A + 0,25 · [[→AB]]',
  lsg:'[[→AB]] = B − A = [[vek 8; 4]]\nT = A + 0,25 · [[→AB]] = [[vek 1; 2]] + [[vek 2; 1]] = [[vek 3; 3]]'},
 {id:'m4-rp-kombi',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'a − 2b + c zeichnen und berechnen',bild:'rp-kombi',lsgSkizze:{bild:'rp-kombi-lsg'},
  text:'Die Abbildung zeigt die Vektoren [[→a]], [[→b]] und [[→c]]. a) Lies die Koordinaten von [[→a]], [[→b]] und [[→c]] ab. b) Berechne [[→a]] − 2 · [[→b]] und [[→a]] − 2 · [[→b]] + [[→c]]. c) Zeichne [[→a]] − 2 · [[→b]] + [[→c]]: Hänge [[→a]], zweimal −[[→b]] und [[→c]] aneinander und vergleiche mit deiner Rechnung.',
- tab:[['','1. Koordinate','2. Koordinate'],['a) [[→a]]','?3','?2'],['[[→b]]','?2','?−1'],['[[→c]]','?−1','?−2'],['b) [[→a]] − 2 · [[→b]]','?−1','?4'],['[[→a]] − 2 · [[→b]] + [[→c]]','?−2','?2']],gen:0,
+ formel:true,tab:[['a) [[→a]] =','⟨','?3','?2','⟩'],['[[→b]] =','⟨','?2','?−1','⟩'],['[[→c]] =','⟨','?−1','?−2','⟩'],['b) [[→a]] − 2 · [[→b]] =','⟨','?−1','?4','⟩'],['[[→a]] − 2 · [[→b]] + [[→c]] =','⟨','?−2','?2','⟩']],gen:0,
  fol:{6:'c0-2*c2',7:'c1-2*c3',8:'c6+c4',9:'c7+c5'},
  fb:['3 Kästchen nach rechts','2 Kästchen nach oben','2 Kästchen nach rechts','1 Kästchen nach unten','1 Kästchen nach links','2 Kästchen nach unten','3 − 2 · 2','2 − 2 · (−1)','−1 + (−1)','4 + (−2)'],
  fe:{6:[['1','Zuerst das Vielfache: 2 · [[→b]] = [[vek 4; −2]]. Dann 3 − 4 = −1.']],7:[['0','2 − 2 · (−1) = 2 + 2 = 4. Minus mal Minus ergibt Plus.']]},
@@ -6391,7 +6416,7 @@ const BANK=[
  hint:'Einen Weg entlang der Seiten suchen. Eine Seite gegen ihre Richtung zählt mit Minus.',
  lsg:'Man geht entlang der Seiten und zählt, wie oft man [[→u]], [[→v]] und [[→w]] geht. Gegen die Richtung zählt mit Minus.'},
 {id:'m4-rp-umkehr',typ:'tabelle',nurTest:true,m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Punkt gegeben, Zahl gesucht',text:'Gegeben sind A = (2 | 1) und B = (10 | 5). Der Punkt P = (8 | 4) liegt auf der Geraden durch A und B. a) Bestimme die Zahl t mit P = A + t · [[→AB]]. b) Bestimme die Zahl r mit P = B + r · [[→AB]]. c) Auch Q = (−2 | −1) liegt auf der Geraden. Bestimme die Zahl s mit Q = A + s · [[→AB]].',
- tab:[['','Zahl'],['a) t','?0,75'],['b) r','?−0,25'],['c) s','?−0,5']],gen:0,
+ formel:true,tab:[['a) t =','?0,75'],['b) r =','?−0,25'],['c) s =','?−0,5']],gen:0,
  fe:{0:[['6','6 ist die 1. Koordinate von [[→AP]]. Gesucht ist, das Wievielfache von [[→AB]] das ist: 6 : 8 = 0,75.']],1:[['0.25','Von B aus geht man gegen die Richtung von [[→AB]] zurück, also ist r negativ.'],['-2','−2 ist die 1. Koordinate von [[→BP]]. Dividiere durch die 1. Koordinate von [[→AB]]: −2 : 8 = −0,25.']],2:[['0.5','Q liegt von A aus in der Gegenrichtung von [[→AB]], also ist s negativ.']]},
  hint:'[[→AP]] = t · [[→AB]]: Dividiere jede Koordinate von [[→AP]] durch die passende Koordinate von [[→AB]]. Beide Male muss dieselbe Zahl herauskommen.',
  lsg:'[[→AB]] = B − A = [[vek 8; 4]]\na) [[→AP]] = P − A = [[vek 6; 3]] = t · [[vek 8; 4]]: 6 : 8 = 0,75 und 3 : 4 = 0,75, also t = 0,75\nb) [[→BP]] = P − B = [[vek −2; −1]] = r · [[vek 8; 4]]: −2 : 8 = −0,25 und −1 : 4 = −0,25, also r = −0,25\nc) [[→AQ]] = Q − A = [[vek −4; −2]] = s · [[vek 8; 4]]: −4 : 8 = −0,5 und −2 : 4 = −0,5, also s = −0,5. Q liegt auf der anderen Seite von A als B.'},
@@ -6413,12 +6438,12 @@ const BANK=[
  hint:'Die tatsächliche Geschwindigkeit ist [[→b]] + [[→s]]. In t Sekunden kommt die Fähre um t · [[→v]] weiter.'},
 /* --- Übung: Rechnen mit Vektoren (Aufgabenpaket) --- */
 {id:'m4-pk-rp-linear',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Vielfache',text:'Berechne 2 · [[→a]] − 3 · [[→b]] für [[→a]] = [[vek 4; −1]] und [[→b]] = [[vek 2; 1]].',
- tab:[['','2 · [[→a]] − 3 · [[→b]]'],['1. Koordinate','?2'],['2. Koordinate','?−5']],gen:0,
+ formel:true,tab:[['2 · [[→a]] − 3 · [[→b]] =','⟨','?2','?−5','⟩']],gen:0,
  fe:{0:[['14','Das ist 2 · [[→a]] + 3 · [[→b]]. Subtrahiere: 8 − 6 = 2.']],1:[['1','Das ist 2 · [[→a]] + 3 · [[→b]]. Subtrahiere: −2 − 3 = −5.']]},
  hint:'Zuerst 2 · [[→a]] und 3 · [[→b]] berechnen, dann subtrahieren.',
  lsg:'2 · [[→a]] = [[vek 8; −2]], 3 · [[→b]] = [[vek 6; 3]]\n2 · [[→a]] − 3 · [[→b]] = [[vek 2; −5]]'},
 {id:'m4-pk-rp-mitte',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Mittelpunkt',text:'Berechne den Mittelpunkt M der Strecke PQ mit P = (−3 | 4) und Q = (5 | −2).',
- tab:[['','M'],['x-Koordinate','?1'],['y-Koordinate','?1']],gen:0,
+ formel:true,tab:[['M = (','?1','|','?1',')']],gen:0,
  fe:{0:[['4','Das ist die Hälfte von [[→PQ]]. Dazu kommt noch P: M = P + 0,5 · [[→PQ]].'],['2','Noch durch 2 dividieren: (−3 + 5) : 2 = 1.']],1:[['-3','Das ist die Hälfte von [[→PQ]]. Dazu kommt noch P: M = P + 0,5 · [[→PQ]].'],['2','Noch durch 2 dividieren: (4 − 2) : 2 = 1.']]},
  hint:'M = (P + Q) : 2',
  lsg:'M = (P + Q) : 2 = [[vek (−3 + 5) : 2; (4 − 2) : 2]] = [[vek 1; 1]]'},
@@ -6437,7 +6462,7 @@ const BANK=[
  fb:['Der Faktor 3 (ohne Vorzeichen) gibt an, wie oft so lang.','Das Minus dreht die Richtung um. Der Vektor bleibt parallel.'],
  lsg:'−3 · [[→a]]: dreimal so lang, parallel, entgegengesetzt gerichtet.'},
 {id:'m4-pk-rp-teilung',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Nach einem Drittel',text:'Der Punkt T liegt auf der Strecke AB mit A = (−4 | 1) und B = (8 | 7), und zwar nach einem Drittel des Weges von A nach B. Berechne die Koordinaten von T.',
- tab:[['','T'],['x-Koordinate','?0'],['y-Koordinate','?3']],gen:0,
+ formel:true,tab:[['T = (','?0','|','?3',')']],gen:0,
  fe:{0:[['4','Das ist [[1 | 3]] · [[→AB]] oder ein Drittel von B aus. T = A + [[1 | 3]] · [[→AB]].']],1:[['2','Das ist [[1 | 3]] · [[→AB]]. Dazu kommt noch A: T = A + [[1 | 3]] · [[→AB]].'],['5','Das ist ein Drittel des Weges von B aus. Gemeint ist von A aus: T = A + [[1 | 3]] · [[→AB]].']]},
  hint:'T = A + [[1 | 3]] · [[→AB]]',
  lsg:'[[→AB]] = B − A = [[vek 12; 6]]\nT = A + [[1 | 3]] · [[→AB]] = [[vek −4; 1]] + [[vek 4; 2]] = [[vek 0; 3]]'},
@@ -6474,7 +6499,7 @@ const BANK=[
  hint:'Normal heißt: Das Skalarprodukt mit [[→a]] ist 0.',
  lsg:'[[vek 3; −2]] · [[vek 2; 3]] = 6 − 6 = 0 ✓\n[[vek 3; −2]] · [[vek −4; −6]] = −12 + 12 = 0 ✓'},
 {id:'m4-ln-kipp',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3, AG 3.5',ti:'Kippen und Probe',text:'Kippe [[→a]] = [[vek 5; 2]]: Vertausche die Koordinaten und ändere bei einer davon das Vorzeichen. Mach dann die Probe mit dem Skalarprodukt.',
- tab:[['','Wert'],['1. Koordinate des Normalvektors','?−2'],['2. Koordinate des Normalvektors','?5'],['Probe: Skalarprodukt mit [[→a]]','?0']],gen:0,fol:{2:'5*c0+2*c1'},vf:[{z:[0,1],k:[1,-1]}],
+ formel:true,tab:[['Normalvektor [[→n]] =','⟨','?−2','?5','⟩'],['Probe: [[→a]] · [[→n]] =','?0']],gen:0,fol:{2:'5*c0+2*c1'},vf:[{z:[0,1],k:[1,-1]}],
  fb:['Vertauschen und bei genau einer Koordinate das Vorzeichen ändern: [[vek −2; 5]] oder [[vek 2; −5]].','Vertauschen und bei genau einer Koordinate das Vorzeichen ändern: [[vek −2; 5]] oder [[vek 2; −5]].','Skalarprodukt: 5 · 1. Koordinate + 2 · 2. Koordinate.'],
  fe:{0:[['5','Zuerst vertauschen: Die neue erste Koordinate kommt von der 2. Koordinate von [[→a]], also 2 oder −2.'],['-5','Zuerst vertauschen: Die neue erste Koordinate kommt von der 2. Koordinate von [[→a]], also 2 oder −2.']]},
  hint:'Kippen: [[vek a₁; a₂]] wird zu [[vek −a₂; a₁]] oder zu [[vek a₂; −a₁]]. Beide stehen normal auf [[vek a₁; a₂]].',
@@ -6506,13 +6531,13 @@ const BANK=[
  hint:'Länge mit Pythagoras. Ort nach t Sekunden: Startpunkt + t · Geschwindigkeit. Nach links kippen: [[vek a₁; a₂]] wird zu [[vek −a₂; a₁]].'},
 /* --- Übung: Länge, Parallelität und Orthogonalität (Aufgabenpaket) --- */
 {id:'m4-pk-ln-laenge',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Zwei Längen',text:'Berechne die Längen der Vektoren [[→a]] = [[vek −5; 12]] und [[→b]] = [[vek 8; 6]].',
- tab:[['','Länge'],['|[[→a]]|','?13'],['|[[→b]]|','?10']],gen:0,
+ formel:true,tab:[['|[[→a]]| =','?13'],['|[[→b]]| =','?10']],gen:0,
  fe:{0:[['7','Nicht die Koordinaten addieren: √(25 + 144) = 13.'],['17','Nicht die Koordinaten addieren: √(25 + 144) = 13.'],['169','Noch die Wurzel ziehen: √169 = 13.']],1:[['14','Nicht die Koordinaten addieren: √(64 + 36) = 10.'],['100','Noch die Wurzel ziehen: √100 = 10.']]},
  hint:'Länge = √(1. Koordinate² + 2. Koordinate²)',
  lsg:'Länge von [[→a]]: √(25 + 144) = √169 = 13\nLänge von [[→b]]: √(64 + 36) = √100 = 10'},
 {id:'m4-pk-ln-kipp',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3, AG 3.5',ti:'In beide Richtungen kippen',text:'Gib zu [[→a]] = [[vek 7; −3]] die beiden Normalvektoren an, die man mit der Kippregel erhält. Die Reihenfolge ist egal.',
- tab:[['','1. Normalvektor','2. Normalvektor'],['1. Koordinate','?3','?−3'],['2. Koordinate','?7','?−7']],gen:0,vf:[{z:[0,2],k:[1,-1]},{z:[1,3],k:[1,-1],nicht:0}],
- fb:['Vertauschen und bei einer Koordinate das Vorzeichen ändern: [[vek 3; 7]] oder [[vek −3; −7]].','Der zweite Normalvektor zeigt in die Gegenrichtung des ersten.'],
+ formel:true,tab:[['1. Normalvektor =','⟨','?3','?7','⟩'],['2. Normalvektor =','⟨','?−3','?−7','⟩']],gen:0,vf:[{z:[0,1],k:[1,-1]},{z:[2,3],k:[1,-1],nicht:0}],
+ fb:['Vertauschen und bei einer Koordinate das Vorzeichen ändern: [[vek 3; 7]] oder [[vek −3; −7]].','Vertauschen und bei einer Koordinate das Vorzeichen ändern: [[vek 3; 7]] oder [[vek −3; −7]].','Der zweite Normalvektor zeigt in die Gegenrichtung des ersten.','Der zweite Normalvektor zeigt in die Gegenrichtung des ersten.'],
  hint:'Kippen: [[vek a₁; a₂]] wird zu [[vek −a₂; a₁]] oder zu [[vek a₂; −a₁]].',
  lsg:'Nach links: [[vek −(−3); 7]] = [[vek 3; 7]]\nNach rechts: [[vek −3; −7]]\nProbe: 7 · 3 + (−3) · 7 = 0 ✓'},
 {id:'m4-pk-ln-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.5',ti:'Aussagen über a',text:'Gegeben ist [[→a]] = [[vek 2; 5]]. Welche zwei Aussagen sind richtig?',
@@ -6526,7 +6551,7 @@ const BANK=[
  lsg:'6 = r · 3, also r = 2\nk = 2 · 2 = 4',
  err:[['-9','Das wäre die Bedingung für normal: 2k + 18 = 0. Parallel heißt: [[vek k; 6]] = r · [[vek 2; 3]].'],['1','Der Faktor ist r = 6 : 3 = 2, also k = 2 · 2 = 4.']]},
 {id:'m4-pk-ln-rechteck',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Rechteck ergänzen',text:'ABCD ist ein Rechteck mit A = (1 | 1), B = (7 | 4) und D = (−1 | y). Berechne y und die Koordinaten von C.',
- tab:[['','Wert'],['y','?5'],['x-Koordinate von C','?5'],['y-Koordinate von C','?8']],gen:0,fol:{2:'c0+3'},
+ formel:true,tab:[['y =','?5'],['C = (','?5','|','?8',')']],gen:0,fol:{2:'c0+3'},
  fe:{0:[['-1','Prüfe: [[→AB]] · [[→AD]] muss 0 sein, weil bei A ein rechter Winkel ist.']],1:[['9','C = B + [[→AD]] mit [[→AD]] = D − A, die erste Koordinate von [[→AD]] ist −2.']]},
  hint:'Bei A ist ein rechter Winkel: [[→AB]] · [[→AD]] = 0. Danach C = B + [[→AD]].',
  lsg:'[[→AB]] = [[vek 6; 3]], [[→AD]] = [[vek −2; y − 1]]\n6 · (−2) + 3 · (y − 1) = 0\n−12 + 3y − 3 = 0, also y = 5\nC = B + [[→AD]] = [[vek 7 − 2; 4 + 4]] = [[vek 5; 8]]'},
@@ -6546,7 +6571,7 @@ const BANK=[
  hint:'Entfernung: Länge des Vektors. Normalvektor mit der Kippregel. Auf eine bestimmte Länge bringen: zuerst die Länge berechnen, dann vervielfachen.'},
 /* --- Geraden Lernpfad 1 „Geraden in Parameterform“ (v-m4-param): Segelboot auf dem See --- */
 {id:'m4-gp-punkte',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Punkte einer Geraden',text:'Gegeben ist die Gerade g: X = [[vek −1; 3]] + t · [[vek 2; −1]]. Berechne die Punkte für t = 2 und t = −1.',
- tab:[['','x','y'],['t = 2','?3','?1'],['t = −1','?−3','?4']],gen:0,
+ formel:true,tab:[['t = 2: X = (','?3','|','?1',')'],['t = −1: X = (','?−3','|','?4',')']],gen:0,
  fb:['−1 + 2 · 2','3 + 2 · (−1)','−1 + (−1) · 2','3 + (−1) · (−1)'],
  fe:{0:[['4','Das ist nur 2 · 2. Dazu kommt die x-Koordinate von P: −1 + 4 = 3.']],1:[['-2','Das ist nur 2 · (−1). Dazu kommt die y-Koordinate von P: 3 − 2 = 1.']],3:[['2','(−1) · (−1) = +1, also 3 + 1 = 4.']]},
  hint:'X = P + t · [[→r]]: t einsetzen, dann koordinatenweise rechnen.',
@@ -6584,7 +6609,7 @@ const BANK=[
  lsg:'9 = 3 − 2t ergibt t = −3\nx = 1 + 3 · (−3) = −8',
  err:[['10','Aus 9 = 3 − 2t folgt t = −3, nicht 3. Dann ist x = 1 + 3 · (−3) = −8.'],['-3','Das ist der Parameter t. Setze ihn noch in die 1. Koordinate ein: x = 1 + 3 · (−3) = −8.']]},
 {id:'m4-gp-tempo',typ:'tabelle',nurTest:true,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'training',gk:'AG 3.2, AG 3.4',ti:'Radfahrer',text:'Ein Radfahrer fährt geradlinig. Sein Ort nach t Sekunden ist X = [[vek 0; 0]] + t · [[vek 4; 3]] (Angaben in m). Berechne seine Geschwindigkeit und den Weg, den er in einer Minute zurücklegt.',
- tab:[['','Wert'],['Geschwindigkeit in m/s','?5'],['Weg in einer Minute in m','?300']],gen:0,fol:{1:'60*c0'},
+ formel:true,tab:[['Geschwindigkeit =','?5','m/s'],['Weg in 1 min =','?300','m']],gen:0,fol:{1:'60*c0'},
  fe:{0:[['7','Nicht die Koordinaten addieren: √(16 + 9) = 5.'],['25','Noch die Wurzel ziehen: √25 = 5.']]},
  hint:'Die Geschwindigkeit entspricht der Länge des Richtungsvektors. Eine Minute hat 60 Sekunden.',
  lsg:'Geschwindigkeit: √(4² + 3²) = √25 = 5 m/s\nIn 60 s: 60 · 5 = 300 m'},
@@ -6611,12 +6636,12 @@ const BANK=[
  hint:'Ort nach t Sekunden: t einsetzen. Geschwindigkeit: Länge des Richtungsvektors. Liegt ein Punkt auf der Bahn? Beide Koordinaten müssen dasselbe t ergeben.'},
 /* --- Übung: Geraden in Parameterform (Aufgabenpaket) --- */
 {id:'m4-pk-gp-punkte',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Punkte berechnen',text:'Gegeben ist g: X = [[vek 3; −2]] + t · [[vek −1; 4]]. Berechne die Punkte für t = 3 und t = −2.',
- tab:[['','x','y'],['t = 3','?0','?10'],['t = −2','?5','?−10']],gen:0,
+ formel:true,tab:[['t = 3: X = (','?0','|','?10',')'],['t = −2: X = (','?5','|','?−10',')']],gen:0,
  fe:{0:[['6','3 · (−1) = −3, also 3 − 3 = 0.']],2:[['1','(−2) · (−1) = +2, also 3 + 2 = 5.']]},
  hint:'t einsetzen und koordinatenweise rechnen.',
  lsg:'t = 3: [[vek 3 − 3; −2 + 12]] = [[vek 0; 10]]\nt = −2: [[vek 3 + 2; −2 − 8]] = [[vek 5; −10]]'},
 {id:'m4-pk-gp-zwei',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Gerade durch A und B',text:'Stelle eine Parameterdarstellung der Geraden durch A = (−2 | 5) und B = (4 | 1) auf. Verwende A als Punkt und [[→AB]] als Richtungsvektor.',
- tab:[['','1. Koordinate','2. Koordinate'],['Punkt A','?−2','?5'],['Richtungsvektor [[→AB]]','?6','?−4']],gen:0,
+ formel:true,tab:[['A = (','?−2','|','?5',')'],['[[→AB]] =','⟨','?6','?−4','⟩']],gen:0,
  fe:{2:[['-6','Spitze minus Schaft: B − A, also 4 − (−2) = 6.'],['4','Das ist B selbst. Richtungsvektor: B − A = [[vek 6; −4]].']],3:[['4','Spitze minus Schaft: 1 − 5 = −4.'],['1','Das ist B selbst. Richtungsvektor: B − A = [[vek 6; −4]].']]},
  hint:'[[→AB]] = B − A',
  lsg:'[[→AB]] = B − A = [[vek 6; −4]]\ng: X = [[vek −2; 5]] + t · [[vek 6; −4]]'},
@@ -6672,7 +6697,7 @@ const BANK=[
  hint:'Erst die Richtungsvektoren vergleichen, dann einen Punkt prüfen.',
  lsg:'Nicht parallele Richtungsvektoren: genau ein Schnittpunkt ✓\nParallele Richtungsvektoren und ein gemeinsamer Punkt: ident ✓'},
 {id:'m4-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt berechnen',text:'Berechne den Schnittpunkt S der Geraden g: X = [[vek 1; 1]] + t · [[vek 2; 1]] und h: X = [[vek 4; 5]] + s · [[vek 1; −2]]. Gleichsetzen ergibt I: 1 + 2t = 4 + s und II: 1 + t = 5 − 2s.',
- tab:[['','Wert'],['Parameter t','?2'],['Parameter s','?1'],['x-Koordinate von S','?5'],['y-Koordinate von S','?3']],gen:0,fol:{2:'1+2*c0',3:'1+c0'},
+ formel:true,tab:[['t =','?2'],['s =','?1'],['S = (','?5','|','?3',')']],gen:0,fol:{2:'1+2*c0',3:'1+c0'},
  fb:['I mal 2 und II dazu: 3 + 5t = 13','I mit t = 2: 1 + 4 = 4 + s','S = [[vek 1; 1]] + t · [[vek 2; 1]]','S = [[vek 1; 1]] + t · [[vek 2; 1]]'],
  fe:{1:[['-1','Aus 1 + 2 · 2 = 4 + s folgt 5 = 4 + s, also s = 1.']],2:[['3','Das ist 1 + 2 · s. In g gehört t = 2: 1 + 2 · 2 = 5.']],3:[['2','In g gehört t = 2: 1 + 2 = 3.']]},
  hint:'I mal 2 ergibt 2 + 4t = 8 + 2s. Addiere II, dann fällt s weg. t in g einsetzen.',
@@ -6717,7 +6742,7 @@ const BANK=[
  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.',
  lsg:'h₁: t = 2 aus beiden Koordinaten. (4 | 5) liegt auf g: h₁ ist ident mit g.\nh₂: t = 3 und t = 2. (5 | 5) liegt nicht auf g: h₂ ist parallel zu g und verschieden von g.'},
 {id:'m4-pk-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt',text:'Berechne den Schnittpunkt S der Geraden g: X = [[vek 0; 3]] + t · [[vek 1; 1]] und h: X = [[vek 6; 1]] + s · [[vek −1; 1]].',
- tab:[['','Wert'],['Parameter t','?2'],['Parameter s','?4'],['x-Koordinate von S','?2'],['y-Koordinate von S','?5']],gen:0,fol:{2:'c0',3:'3+c0'},
+ formel:true,tab:[['t =','?2'],['s =','?4'],['S = (','?2','|','?5',')']],gen:0,fol:{2:'c0',3:'3+c0'},
  fe:{2:[['4','Das ist s. In g gehört t = 2: x = 0 + 2 = 2.']],3:[['7','In g gehört t = 2: y = 3 + 2 = 5.']]},
  hint:'Gleichsetzen: I: t = 6 − s und II: 3 + t = 1 + s. Addiert man I und II, fällt s weg.',
  lsg:'I: t = 6 − s\nII: 3 + t = 1 + s\nI + II: 3 + 2t = 7, also 2t = 4 und t = 2\ns aus I: 2 = 6 − s, also s = 4\nS = [[vek 0; 3]] + 2 · [[vek 1; 1]] = [[vek 2; 5]]\nProbe mit h: [[vek 6; 1]] + 4 · [[vek −1; 1]] = [[vek 2; 5]] ✓'},
@@ -6752,7 +6777,7 @@ const BANK=[
  hint:'Geschwindigkeit: Länge des Richtungsvektors pro Minute, mal 60. Schnittpunkt: gleichsetzen. Abstand: Orte zur selben Zeit berechnen, dann die Länge des Verbindungsvektors.'},
 /* --- Lernpfad „Normalvektorform und Geradengleichung“ (v-m4-nvform): ohne Kontext, Übungen mit eigenen Kontexten --- */
 {id:'m4-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden g durch P = (2 | 5) mit dem Normalvektor [[→n]] = [[vek 3; −1]] auf. Die Gleichung hat die Form a · x + b · y = c.',
- tab:[['','Zahl'],['a (vor x)','?3'],['b (vor y)','?−1'],['c = [[→n]] · P','?1']],gen:0,
+ formel:true,fluss:true,tab:[['g:','?3','· x + (','?−1',') · y =','?1']],gen:0,
  fb:['Die Zahlen vor x und y sind die Koordinaten von [[→n]].','Die Zahlen vor x und y sind die Koordinaten von [[→n]].','3 · 2 + (−1) · 5'],
  fe:{0:[['2','Das ist die x-Koordinate von P. Vor x steht die 1. Koordinate von [[→n]].']],1:[['5','Das ist die y-Koordinate von P. Vor y steht die 2. Koordinate von [[→n]].']],2:[['11','(−1) · 5 = −5, also 6 − 5 = 1.']]},
  hint:'[[→n]] · X = [[→n]] · P: Links stehen die Koordinaten von [[→n]] vor x und y, rechts rechnest du [[→n]] · P aus.',
@@ -6773,7 +6798,7 @@ const BANK=[
  lsg:'3x − 2 · 4 = 4\n3x − 8 = 4, also 3x = 12 und x = 4',
  err:[['-4/3','−2 · 4 = −8. Also 3x − 8 = 4, 3x = 12, x = 4.'],['12','Das ist 3x. Noch durch 3 dividieren: x = 4.']]},
 {id:'m4-nv-achsen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkte mit den Achsen',text:'Berechne die Schnittpunkte der Geraden g: 3x + 2y = 12 mit den Achsen.',
- tab:[['','x','y'],['mit der x-Achse','?4','?0'],['mit der y-Achse','?0','?6']],gen:0,
+ formel:true,tab:[['x-Achse: S₁ = (','?4','|','?0',')'],['y-Achse: S₂ = (','?0','|','?6',')']],gen:0,
  fb:['y = 0: 3x = 12','Auf der x-Achse ist y = 0.','Auf der y-Achse ist x = 0.','x = 0: 2y = 12'],
  fe:{0:[['6','Auf der x-Achse ist y = 0: 3x = 12, also x = 4.']],3:[['4','Auf der y-Achse ist x = 0: 2y = 12, also y = 6.']]},
  hint:'Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0. Einsetzen und lösen.',
@@ -6814,12 +6839,12 @@ const BANK=[
  hint:'Die Zahlen vor x und y bilden einen Normalvektor, jedes Vielfache davon auch. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
 /* --- Übung: Normalvektorform und Geradengleichung (Aufgabenpaket) --- */
 {id:'m4-pk-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden durch P = (−1 | 4) mit dem Normalvektor [[→n]] = [[vek 2; 5]] auf. Die Gleichung hat die Form a · x + b · y = c.',
- tab:[['','Zahl'],['a (vor x)','?2'],['b (vor y)','?5'],['c = [[→n]] · P','?18']],gen:0,
+ formel:true,fluss:true,tab:[['Gleichung:','?2','· x + (','?5',') · y =','?18']],gen:0,
  fe:{0:[['-1','Das ist die x-Koordinate von P. Vor x steht die 1. Koordinate von [[→n]].']],2:[['22','2 · (−1) = −2, also −2 + 20 = 18.']]},
  hint:'[[→n]] · X = [[→n]] · P',
  lsg:'[[vek 2; 5]] · [[vek x; y]] = [[vek 2; 5]] · [[vek −1; 4]]\n2x + 5y = −2 + 20 = 18'},
 {id:'m4-pk-nv-achsen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Achsenschnittpunkte',text:'Berechne die Schnittpunkte der Geraden g: 5x − 2y = 10 mit den Achsen.',
- tab:[['','x','y'],['mit der x-Achse','?2','?0'],['mit der y-Achse','?0','?−5']],gen:0,
+ formel:true,tab:[['x-Achse: S₁ = (','?2','|','?0',')'],['y-Achse: S₂ = (','?0','|','?−5',')']],gen:0,
  fe:{0:[['-5','Auf der x-Achse ist y = 0: 5x = 10, also x = 2.']],3:[['5','Auf der y-Achse ist x = 0: −2y = 10, also y = −5.']]},
  hint:'Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0.',
  lsg:'x-Achse: 5x = 10, x = 2: (2 | 0)\ny-Achse: −2y = 10, y = −5: (0 | −5)'},
@@ -6854,14 +6879,14 @@ const BANK=[
  hint:'Die Zahlen vor x und y bilden einen Normalvektor. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
 /* --- Lernpfad „Darstellungsformen von Geraden“ (v-m4-formen): Seilbahn, Übungen mit eigenen Kontexten --- */
 {id:'m4-df-pgl',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Von der Parameterform zur Gleichung',text:'Wandle die Gerade g: X = [[vek 1; 2]] + t · [[vek 2; 5]] in eine Gleichung a · x + b · y = c um. Kippe dazu den Richtungsvektor.',
- tab:[['','Zahl'],['a (1. Koordinate von [[→n]])','?5'],['b (2. Koordinate von [[→n]])','?−2'],['c = [[→n]] · P','?1']],gen:0,fol:{2:'c0+2*c1'},vf:[[0,1]],
+ formel:true,fluss:true,tab:[['g:','?5','· x + (','?−2',') · y =','?1']],gen:0,fol:{2:'c0+2*c1'},vf:[[0,1]],
  fb:['Kippen: Koordinaten vertauschen und bei einer das Vorzeichen ändern, z. B. [[vek 5; −2]].','Kippen: Koordinaten vertauschen und bei einer das Vorzeichen ändern, z. B. [[vek 5; −2]].','[[→n]] · P mit P = (1 | 2): a · 1 + b · 2'],
  fe:{0:[['2','Das ist die 1. Koordinate des Richtungsvektors. Beim Kippen werden die Koordinaten vertauscht.']],1:[['5','Das ist die 2. Koordinate des Richtungsvektors. Beim Kippen werden die Koordinaten vertauscht.']]},
  hint:'Skizze: Der Normalvektor steht normal auf den Richtungsvektor. Kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]] oder zu [[vek −a₂; a₁]]. Dann [[→n]] · X = [[→n]] · P mit P = (1 | 2).',
  lsgSkizze:{bild:'df-lsg-pgl'},
  lsg:'[[vek 2; 5]] gekippt: [[→n]] = [[vek 5; −2]]\n5x − 2y = 5 · 1 − 2 · 2 = 1\nIn die andere Richtung gekippt: −5x + 2y = −1, dieselbe Gerade. Jedes Vielfache der Gleichung ist richtig.'},
 {id:'m4-df-kd',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, FA 2.2',ti:'Nach y umformen',text:'Forme die Gleichung der Geraden g: 2x − 5y = 10 in die Form y = k · x + d um.',
- tab:[['','Zahl'],['k','?0,4'],['d','?−2']],gen:0,
+ formel:true,fluss:true,tab:[['y =','?0,4','· x + (','?−2',')']],gen:0,
  fb:['−5y = −2x + 10, dann durch −5 dividieren.','−5y = −2x + 10, dann durch −5 dividieren.'],
  fe:{0:[['-0.4','Dividiert man −2x durch −5, wird das Vorzeichen positiv: k = 0,4.'],['2','Noch durch −5 dividieren: k = 0,4.']],1:[['2','Dividiert man 10 durch −5, ergibt sich −2.'],['10','Noch durch −5 dividieren: d = −2.']]},
  hint:'Bring 2x auf die rechte Seite und dividiere durch −5. Achte auf die Vorzeichen.',
@@ -6876,7 +6901,7 @@ const BANK=[
  hint:'Aus y = k · x + d: Punkt (0 | d), Richtungsvektor [[vek 1; k]]. Auch Vielfache von [[vek 1; k]] und andere Punkte der Geraden sind richtig.',
  lsg:'(0 | −3) mit [[vek 1; 2]]\n(1 | −1): 2 · 1 − 3 = −1 ✓, und [[vek 2; 4]] = 2 · [[vek 1; 2]]'},
 {id:'m4-df-glparam',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Von der Gleichung zur Parameterform',text:'Gib eine Parameterdarstellung der Geraden g: 2x + 3y = 12 an. Nimm den Punkt mit x = 0 und kippe den Normalvektor.',
- tab:[['','Wert'],['y-Koordinate des Punktes (0 | y)','?4'],['1. Koordinate von [[→r]]','?3'],['2. Koordinate von [[→r]]','?−2']],gen:0,vf:[[1,2]],
+ formel:true,fluss:true,tab:[['g: X =','⟨','0','?4','⟩','+ t ·','⟨','?3','?−2','⟩']],gen:0,vf:[[1,2]],
  fb:['x = 0: 3y = 12','[[vek 2; 3]] kippen: Koordinaten vertauschen, bei einer das Vorzeichen ändern.','[[vek 2; 3]] kippen: Koordinaten vertauschen, bei einer das Vorzeichen ändern.'],
  fe:{0:[['6','Mit x = 0: 3y = 12, also y = 4. (6 gehört zum Schnittpunkt mit der x-Achse.)']],1:[['2','Das ist der Normalvektor. Kippen: Koordinaten vertauschen, bei einer das Vorzeichen ändern.']]},
  hint:'x = 0 einsetzen ergibt den Punkt. Skizze: Der Richtungsvektor steht normal auf den Normalvektor. Kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]] oder zu [[vek −a₂; a₁]].',
@@ -6908,14 +6933,14 @@ const BANK=[
  hint:'Richtungsvektor kippen ergibt einen Normalvektor. Steigung = Höhenunterschied : waagrechte Entfernung. Länge mit Pythagoras.'},
 /* --- Übung: Darstellungsformen von Geraden (Aufgabenpaket) --- */
 {id:'m4-pk-df-pgl',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aus der Parameterform',text:'Wandle die Gerade g: X = [[vek 3; −1]] + t · [[vek 4; 1]] in eine Gleichung a · x + b · y = c um. Kippe dazu den Richtungsvektor.',
- tab:[['','Zahl'],['a (1. Koordinate von [[→n]])','?1'],['b (2. Koordinate von [[→n]])','?−4'],['c = [[→n]] · P','?7']],gen:0,fol:{2:'3*c0-c1'},vf:[[0,1]],
+ formel:true,fluss:true,tab:[['Gleichung:','?1','· x + (','?−4',') · y =','?7']],gen:0,fol:{2:'3*c0-c1'},vf:[[0,1]],
  fb:['Kippen: Koordinaten vertauschen und bei einer das Vorzeichen ändern, z. B. [[vek 1; −4]].','Kippen: Koordinaten vertauschen und bei einer das Vorzeichen ändern, z. B. [[vek 1; −4]].','[[→n]] · P mit P = (3 | −1): a · 3 + b · (−1)'],
  fe:{0:[['4','Das ist die 1. Koordinate des Richtungsvektors. Beim Kippen werden die Koordinaten vertauscht.']],2:[['3*c0+c1','b · (−1) = −b: Achte auf das Vorzeichen.']]},
  hint:'Skizze: Der Normalvektor steht normal auf den Richtungsvektor. Kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]] oder zu [[vek −a₂; a₁]]. Dann [[→n]] · X = [[→n]] · P.',
  lsgSkizze:{bild:'df-lsg-pk-pgl'},
  lsg:'[[vek 4; 1]] gekippt: [[→n]] = [[vek 1; −4]]\nx − 4y = 3 − 4 · (−1) = 7\nIn die andere Richtung gekippt: −x + 4y = −7, dieselbe Gerade. Jedes Vielfache der Gleichung ist richtig.'},
 {id:'m4-pk-df-kd',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, FA 2.2',ti:'Steigung und Achsenabschnitt',text:'Forme die Gleichung der Geraden g: 3x + 4y = 8 in die Form y = k · x + d um.',
- tab:[['','Zahl'],['k','?−0,75'],['d','?2']],gen:0,
+ formel:true,fluss:true,tab:[['y =','?−0,75','· x + (','?2',')']],gen:0,
  fe:{0:[['0.75','4y = −3x + 8: Die Steigung ist negativ, k = −0,75.'],['-3','Noch durch 4 dividieren: k = −0,75.']],1:[['8','Noch durch 4 dividieren: d = 2.']]},
  hint:'Bring 3x auf die rechte Seite und dividiere durch 4.',
  lsg:'4y = −3x + 8\ny = −0,75x + 2'},
@@ -6950,7 +6975,7 @@ const BANK=[
  hint:'Normalvektor kippen ergibt einen Richtungsvektor. Nach y umformen ergibt k. Parallel: Den Normalvektor kann man übernehmen.'},
 /* --- Lernpfad „Lagebeziehungen und Gleichungssysteme“ (v-m4-lgs): Stadtplan mit Bahnlinie und Radwegen, Übungen mit eigenen Kontexten --- */
 {id:'m4-lb-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 2.5, AG 3.4',ti:'Schnittpunkt durch Addieren',text:'Berechne den Schnittpunkt der Geraden g: x + 2y = 8 und h: 3x − 2y = 8. Addiere dazu die beiden Gleichungen.',
- tab:[['','Wert'],['x (aus I + II)','?4'],['y','?2']],gen:0,fol:{1:'(8-c0)/2'},
+ formel:true,tab:[['x =','?4'],['y =','?2']],gen:0,fol:{1:'(8-c0)/2'},
  fb:['I + II: 4x = 16','x in I einsetzen: x + 2y = 8'],
  fe:{0:[['16','Das ist 4x. Noch durch 4 dividieren: x = 4.']],1:[['4','Das ist 2y. Noch durch 2 dividieren: y = 2.']]},
  hint:'Beim Addieren fällt y weg: x + 3x = 4x und 8 + 8 = 16. Dann x in eine der beiden Gleichungen einsetzen.',
@@ -7018,7 +7043,7 @@ const BANK=[
  hint:'Addieren: y fällt weg. Parallel: Die Normalvektoren sind Vielfache. Rechter Winkel: Das Skalarprodukt der Normalvektoren ist 0.'},
 /* --- Übung: Lagebeziehungen und Gleichungssysteme (Aufgabenpaket) --- */
 {id:'m4-pk-lb-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 2.5, AG 3.4',ti:'Schnittpunkt berechnen',text:'Berechne den Schnittpunkt der Geraden g: 2x + y = 7 und h: x − y = 2.',
- tab:[['','Wert'],['x','?3'],['y','?1']],gen:0,fol:{1:'c0-2'},
+ formel:true,tab:[['x =','?3'],['y =','?1']],gen:0,fol:{1:'c0-2'},
  fe:{0:[['9','Das ist 3x. Noch durch 3 dividieren: x = 3.']],1:[['-1','Aus 3 − y = 2 folgt y = 1.']]},
  hint:'Addiere die beiden Gleichungen: y fällt weg.',
  lsg:'I + II: 3x = 9, also x = 3\n3 − y = 2, also y = 1\nSchnittpunkt (3 | 1)'},
@@ -7078,7 +7103,7 @@ const BANK=[
  hint:'Kosten = Preis pro km · Strecke + Grundgebühr. Gleich viel kosten heißt gleichsetzen. Gleiche Steigung heißt parallel.'},
 /* --- Klassische Trainingsaufgaben für die M4-Pakete (Johannes 26.12.2026: bis M5 klassische Schularbeiten, „Ja bitte! Ergänze!“) --- */
 {id:'m4-pk-vt-k1',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Rechentraining',text:'Gegeben sind [[→a]] = [[vek 2; −3]] und [[→b]] = [[vek −1; 4]]. Berechne a) [[→a]] + [[→b]]; b) [[→a]] − [[→b]]; c) 3 · [[→a]]; d) 2 · [[→a]] − 3 · [[→b]].',
- tab:[['','1. Koordinate','2. Koordinate'],['a) [[→a]] + [[→b]]','?1','?1'],['b) [[→a]] − [[→b]]','?3','?−7'],['c) 3 · [[→a]]','?6','?−9'],['d) 2 · [[→a]] − 3 · [[→b]]','?7','?−18']],gen:0,
+ formel:true,tab:[['a) [[→a]] + [[→b]] =','⟨','?1','?1','⟩'],['b) [[→a]] − [[→b]] =','⟨','?3','?−7','⟩'],['c) 3 · [[→a]] =','⟨','?6','?−9','⟩'],['d) 2 · [[→a]] − 3 · [[→b]] =','⟨','?7','?−18','⟩']],gen:0,
  fb:['2 + (−1)','−3 + 4','2 − (−1)','−3 − 4','3 · 2','3 · (−3)','4 − (−3)','−6 − 12'],
  fe:{2:[['1','2 − (−1) = 2 + 1 = 3. Minus mal minus ergibt plus.']],3:[['1','−3 − 4 = −7.']],6:[['1','3 · (−1) = −3 wird abgezogen: 4 − (−3) = 7.']],7:[['6','2 · (−3) − 3 · 4 = −6 − 12 = −18.']]},
  hint:'Koordinatenweise rechnen, Vielfache zuerst.',
@@ -7097,49 +7122,49 @@ const BANK=[
  hint:'Umsatz = Stückzahlen mal Preise, also das Skalarprodukt.',
  lsg:'a) [[→M]] + [[→D]] = [[vek 75; 55; 110]]\nb) [[→M]] · [[→P]] = 40 · 1,2 + 25 · 2,5 + 60 · 2 = 48 + 62,5 + 120 = 230,5 €\nc) [[vek 75; 55; 110]] · [[→P]] = 90 + 137,5 + 220 = 447,5 €\n(Probe: Dienstag [[→D]] · [[→P]] = 42 + 75 + 100 = 217 €, 230,5 + 217 = 447,5 ✓)'},
 {id:'m4-pk-pp-k1',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Vektoren zwischen Punkten',text:'Berechne den Vektor [[→AB]] für a) A = (1 | 2), B = (4 | 6); b) A = (−2 | 3), B = (1 | −1); c) A = (5 | −1), B = (−3 | −1); d) A = (0 | −4), B = (−2 | 3).',
- tab:[['','1. Koordinate','2. Koordinate'],['a) [[→AB]]','?3','?4'],['b) [[→AB]]','?3','?−4'],['c) [[→AB]]','?−8','?0'],['d) [[→AB]]','?−2','?7']],gen:0,
+ formel:true,tab:[['a) [[→AB]] =','⟨','?3','?4','⟩'],['b) [[→AB]] =','⟨','?3','?−4','⟩'],['c) [[→AB]] =','⟨','?−8','?0','⟩'],['d) [[→AB]] =','⟨','?−2','?7','⟩']],gen:0,
  fb:['4 − 1','6 − 2','1 − (−2)','−1 − 3','−3 − 5','−1 − (−1)','−2 − 0','3 − (−4)'],
  fe:{0:[['-3','Spitze minus Schaft: B − A, also 4 − 1 = 3.']],2:[['-3','Spitze minus Schaft: 1 − (−2) = 3.'],['-1','1 − (−2) = 1 + 2 = 3.']],4:[['8','Spitze minus Schaft: −3 − 5 = −8.']],7:[['-1','3 − (−4) = 3 + 4 = 7.']]},
  hint:'[[→AB]] = B − A (Spitze minus Schaft)',
  lsg:'a) [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]\nb) [[vek 1 + 2; −1 − 3]] = [[vek 3; −4]]\nc) [[vek −3 − 5; −1 + 1]] = [[vek −8; 0]]\nd) [[vek −2 − 0; 3 + 4]] = [[vek −2; 7]]'},
 {id:'m4-pk-pp-k2',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Spitze und Schaft',text:'a) Der Vektor [[→AB]] = [[vek 3; 5]] beginnt in A = (2 | −1). Berechne B. b) Der Vektor [[→AB]] = [[vek 4; −2]] endet in B = (−1 | 6). Berechne A. c) Der Punkt P = (3 | 3) wird um [[→v]] = [[vek −5; 2]] verschoben. Berechne den Bildpunkt P′.',
- tab:[['','x','y'],['a) B','?5','?4'],['b) A','?−5','?8'],['c) P′','?−2','?5']],gen:0,
+ formel:true,tab:[['a) B = (','?5','|','?4',')'],['b) A = (','?−5','|','?8',')'],['c) P′ = (','?−2','|','?5',')']],gen:0,
  fb:['B = A + [[→AB]]: 2 + 3','−1 + 5','A = B − [[→AB]]: −1 − 4','6 − (−2)','3 + (−5)','3 + 2'],
  fe:{2:[['3','A = B − [[→AB]]: −1 − 4 = −5.']],3:[['4','A = B − [[→AB]]: 6 − (−2) = 8.']]},
  hint:'B = A + [[→AB]] und A = B − [[→AB]]',
  lsg:'a) B = [[vek 2 + 3; −1 + 5]] = [[vek 5; 4]]\nb) A = [[vek −1 − 4; 6 + 2]] = [[vek −5; 8]]\nc) P′ = [[vek 3 − 5; 3 + 2]] = [[vek −2; 5]]'},
 {id:'m4-pk-pp-k3',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Grundstück als Parallelogramm',text:'Ein Grundstück hat die Form eines Parallelogramms ABCD mit A = (1 | 1), B = (6 | 2) und D = (2 | 5) (Angaben in 10 m). Berechne den Eckpunkt C und den Vektor [[→AC]] entlang der Diagonale.',
- tab:[['','1. Koordinate','2. Koordinate'],['Eckpunkt C','?7','?6'],['[[→AC]]','?6','?5']],gen:0,
+ formel:true,tab:[['C = (','?7','|','?6',')'],['[[→AC]] =','⟨','?6','?5','⟩']],gen:0,
  fb:['C = B + [[→AD]]','C = B + [[→AD]]','C − A','C − A'],
  fe:{0:[['5','Das ist [[→AB]]. Der Eckpunkt ist C = B + [[→AD]] = [[vek 6 + 1; 2 + 4]].']]},
  hint:'Im Parallelogramm gilt [[→BC]] = [[→AD]], also C = B + [[→AD]].',
  lsg:'[[→AD]] = D − A = [[vek 1; 4]]\nC = B + [[→AD]] = [[vek 6 + 1; 2 + 4]] = [[vek 7; 6]]\n[[→AC]] = C − A = [[vek 6; 5]] (auch [[→AB]] + [[→AD]] = [[vek 5; 1]] + [[vek 1; 4]] = [[vek 6; 5]] ✓)'},
 {id:'m4-pk-rp-k1',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Mittelpunkte',text:'Berechne den Mittelpunkt M der Strecke AB: a) A = (2 | 6), B = (8 | −2); b) A = (−3 | 1), B = (5 | 7); c) A = (−4 | −5), B = (−1 | 3).',
- tab:[['','x','y'],['a) M','?5','?2'],['b) M','?1','?4'],['c) M','?−2,5','?−1']],gen:0,
+ formel:true,tab:[['a) M = (','?5','|','?2',')'],['b) M = (','?1','|','?4',')'],['c) M = (','?−2,5','|','?−1',')']],gen:0,
  fb:['(2 + 8) : 2','(6 + (−2)) : 2','(−3 + 5) : 2','(1 + 7) : 2','(−4 + (−1)) : 2','(−5 + 3) : 2'],
  fe:{0:[['3','Das ist die halbe Differenz. Der Mittelpunkt ist (A + B) : 2 = (2 + 8) : 2 = 5.']],1:[['-4','Das ist die halbe Differenz. Der Mittelpunkt ist (6 + (−2)) : 2 = 2.']],4:[['1.5','Das ist die halbe Differenz. Der Mittelpunkt ist (−4 + (−1)) : 2 = −2,5.']]},
  hint:'M = (A + B) : 2',
  lsg:'a) M = [[vek 10 : 2; 4 : 2]] = [[vek 5; 2]]\nb) M = [[vek 2 : 2; 8 : 2]] = [[vek 1; 4]]\nc) M = [[vek −5 : 2; −2 : 2]] = [[vek −2,5; −1]]'},
 {id:'m4-pk-rp-k2',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Vielfache addieren',text:'Gegeben sind [[→a]] = [[vek 2; 1]] und [[→b]] = [[vek −1; 3]]. Berechne a) 2 · [[→a]] + [[→b]]; b) [[→a]] − 2 · [[→b]]; c) −3 · [[→a]] + 2 · [[→b]].',
- tab:[['','1. Koordinate','2. Koordinate'],['a) 2 · [[→a]] + [[→b]]','?3','?5'],['b) [[→a]] − 2 · [[→b]]','?4','?−5'],['c) −3 · [[→a]] + 2 · [[→b]]','?−8','?3']],gen:0,
+ formel:true,tab:[['a) 2 · [[→a]] + [[→b]] =','⟨','?3','?5','⟩'],['b) [[→a]] − 2 · [[→b]] =','⟨','?4','?−5','⟩'],['c) −3 · [[→a]] + 2 · [[→b]] =','⟨','?−8','?3','⟩']],gen:0,
  fb:['4 + (−1)','2 + 3','2 − (−2)','1 − 6','−6 + (−2)','−3 + 6'],
  fe:{2:[['0','2 · (−1) = −2 wird abgezogen: 2 − (−2) = 4.']],4:[['-4','−3 · 2 + 2 · (−1) = −6 − 2 = −8.']]},
  hint:'Zuerst die Vielfachen berechnen, dann koordinatenweise addieren.',
  lsg:'a) [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\nb) [[vek 2; 1]] − [[vek −2; 6]] = [[vek 4; −5]]\nc) [[vek −6; −3]] + [[vek −2; 6]] = [[vek −8; 3]]'},
 {id:'m4-pk-rp-k3',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Bank am Feldweg',text:'Im flachen Land führt ein Feldweg geradlinig vom Bauernhof H = (2 | 1) zum Gasthaus G = (14 | 10) (Angaben in 100 m). Nach einem Drittel des Weges steht eine Bank, genau in der Mitte des Weges ein Brunnen. Berechne die Lage von Bank und Brunnen.',
- tab:[['','x','y'],['Bank','?6','?4'],['Brunnen','?8','?5,5']],gen:0,
+ formel:true,tab:[['Bank: B = (','?6','|','?4',')'],['Brunnen: M = (','?8','|','?5,5',')']],gen:0,
  fb:['H + [[1 | 3]] · [[→HG]]','H + [[1 | 3]] · [[→HG]]','(H + G) : 2','(H + G) : 2'],
  fe:{0:[['4','Das ist ein Drittel von [[→HG]]. Die Bank liegt bei H + [[1 | 3]] · [[→HG]] = [[vek 2 + 4; 1 + 3]].'],['10','Das ist nach zwei Dritteln des Weges. Nach einem Drittel: H + [[1 | 3]] · [[→HG]].']],2:[['6','Das ist die halbe Differenz. Der Brunnen liegt bei (2 + 14) : 2 = 8.']]},
  hint:'[[→HG]] = G − H. Die Bank liegt bei H + [[1 | 3]] · [[→HG]], der Brunnen im Mittelpunkt.',
  lsg:'[[→HG]] = [[vek 12; 9]], [[1 | 3]] · [[→HG]] = [[vek 4; 3]]\nBank: [[vek 2 + 4; 1 + 3]] = [[vek 6; 4]]\nBrunnen: [[vek (2 + 14) : 2; (1 + 10) : 2]] = [[vek 8; 5,5]]'},
 {id:'m4-pk-rp-k4',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Drei Kräfte an einer Kiste',lsgSkizze:{bild:'rp-kraefte-lsg'},text:'Drei Personen ziehen mit Seilen an einer Kiste. Von oben gesehen sind die Kräfte in Newton [[→F₁]] = [[vek 30; 10]], [[→F₂]] = [[vek −10; 40]] und [[→F₃]] = [[vek 20; −20]]. a) Zeichne die drei Kräfte aneinandergehängt (1 Kästchen = 10 N) und berechne die Gesamtkraft [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]. b) Eine vierte Person zieht so, dass sich alle vier Kräfte aufheben. Berechne [[→F₄]].',
- tab:[['','1. Koordinate','2. Koordinate'],['a) [[→F]]','?40','?30'],['b) [[→F₄]]','?−40','?−30']],gen:0,
+ formel:true,tab:[['a) [[→F]] =','⟨','?40','?30','⟩'],['b) [[→F₄]] =','⟨','?−40','?−30','⟩']],gen:0,
  fb:['30 + (−10) + 20','10 + 40 + (−20)','Gegenvektor von [[→F]]','Gegenvektor von [[→F]]'],
  fe:{0:[['60','−10 wird addiert, nicht 10: 30 + (−10) + 20 = 40.']],1:[['70','−20 wird addiert: 10 + 40 + (−20) = 30.']],2:[['40','Alle vier Kräfte zusammen ergeben den Nullvektor. [[→F₄]] ist also der Gegenvektor von [[→F]].']],3:[['30','Gegenvektor: beide Koordinaten mit umgekehrtem Vorzeichen.']]},
  hint:'Kräfte addiert man wie Vektoren, Koordinate für Koordinate. Gezeichnet hängt man sie aneinander. Heben sich alle Kräfte auf, ist ihre Summe der Nullvektor.',
  lsg:'a) Zeichnung: siehe Bild. [[→F₂]] hängt an der Spitze von [[→F₁]], [[→F₃]] an der Spitze von [[→F₂]]. [[→F]] führt von der Kiste zur Spitze von [[→F₃]].\n[[→F]] = [[vek 30 + (−10) + 20; 10 + 40 + (−20)]] = [[vek 40; 30]]\nb) [[→F]] + [[→F₄]] = [[→0]], also [[→F₄]] = −[[→F]] = [[vek −40; −30]]'},
 {id:'m4-pk-rp-k5',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Bootsfahrt in zwei Teilwegen',lsgSkizze:{bild:'rp-boot-lsg'},text:'Ein Motorboot startet auf einem See bei der Boje B = (2 | 1) (Angaben in 100 m). Es fährt zuerst geradlinig um [[→u]] = [[vek 5; 3]], danach um [[→v]] = [[vek −2; 4]]. a) Zeichne die beiden Teilwege aneinandergehängt und berechne den Zielpunkt Z. b) Berechne den Vektor [[→ZB]] für die direkte Rückfahrt zur Boje.',
- tab:[['','x','y'],['a) Z','?5','?8'],['b) [[→ZB]]','?−3','?−7']],gen:0,
+ formel:true,tab:[['a) Z = (','?5','|','?8',')'],['b) [[→ZB]] =','⟨','?−3','?−7','⟩']],gen:0,
  fb:['2 + 5 + (−2)','1 + 3 + 4','B − Z','B − Z'],
  fe:{0:[['7','Beide Teilwege zählen: 2 + 5 + (−2) = 5.']],1:[['4','Beide Teilwege zählen: 1 + 3 + 4 = 8.']],2:[['3','Rückfahrt von Z nach B: Spitze minus Schaft, B − Z = 2 − 5 = −3.']],3:[['7','B − Z = 1 − 8 = −7.']]},
  hint:'Teilwege hängt man aneinander: Z = B + [[→u]] + [[→v]]. Für die Rückfahrt gilt Spitze minus Schaft: [[→ZB]] = B − Z.',
@@ -7169,7 +7194,7 @@ const BANK=[
  hint:'Aus der bekannten Koordinate t berechnen, dann die andere Koordinate.',
  lsg:'a) 10 = 2 + 4t → t = 2, y = 1 − 4 = −3\nb) 5 = 1 − 2t → t = −2, x = 2 − 8 = −6\nc) 0 = 2 + 4t → t = −0,5, y = 1 + 1 = 2\nd) 0 = 1 − 2t → t = 0,5, x = 2 + 2 = 4'},
 {id:'m4-pk-gp-k2',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'training',gk:'AG 3.4',ti:'Schnittpunkte mit den Achsen',text:'Gegeben ist g: X = [[vek −1; 5]] + t · [[vek 2; −1]]. Berechne die Schnittpunkte von g mit den Koordinatenachsen und den Punkt von g mit der x-Koordinate 5.',
- tab:[['','x','y'],['mit der x-Achse','?9','?0'],['mit der y-Achse','?0','?4,5'],['Punkt mit x = 5','?5','?2']],gen:0,
+ formel:true,tab:[['x-Achse: S₁ = (','?9','|','?0',')'],['y-Achse: S₂ = (','?0','|','?4,5',')'],['x = 5: Q = (','?5','|','?2',')']],gen:0,
  fb:['y = 0: 5 − t = 0, t = 5','y = 0','x = 0','x = 0: −1 + 2t = 0, t = 0,5','x = 5','5 = −1 + 2t ergibt t = 3'],
  fe:{0:[['4','Auf der x-Achse ist y = 0: 5 − t = 0, also t = 5 und x = −1 + 10 = 9.']],3:[['5','Auf der y-Achse ist x = 0: −1 + 2t = 0, also t = 0,5 und y = 5 − 0,5 = 4,5.']]},
  hint:'Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0.',
@@ -7187,7 +7212,7 @@ const BANK=[
  hint:'Gleichsetzen, zwei Gleichungen für s und t lösen, dann s in g einsetzen.',
  lsg:'a) I: 1 + s = 5 − t, II: 2 + s = t → 1 + s = 3 − s, s = 1, S = (2 | 3)\nb) I: 2s = 6 → s = 3, S = (6 | 4); Probe in h: −2 + t = 4, t = 6 ✓\nc) I: −1 + 3s = 2 + t, II: 4 − s = −4 + 2t → aus I: t = 3s − 3, in II: 4 − s = −10 + 6s, s = 2, t = 3, S = (5 | 2)'},
 {id:'m4-pk-lg-k2',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'training',gk:'AG 3.4',ti:'Parallele durch einen Punkt',text:'Die Gerade h ist parallel zu g: X = [[vek 1; 4]] + t · [[vek 2; −3]] und geht durch P = (−2 | 6). Stelle h in Parameterform auf und berechne a) den Punkt von h mit der x-Koordinate 4; b) den Schnittpunkt von h mit der x-Achse.',
- tab:[['','x','y'],['a) Punkt mit x = 4','?4','?−3'],['b) mit der x-Achse','?2','?0']],gen:0,
+ formel:true,tab:[['a) x = 4: Q = (','?4','|','?−3',')'],['b) x-Achse: S = (','?2','|','?0',')']],gen:0,
  fb:['h: X = [[vek −2; 6]] + s · [[vek 2; −3]]','4 = −2 + 2s ergibt s = 3','y = 0: 6 − 3s = 0, s = 2','y = 0'],
  fe:{1:[['−5','Das ist g. Für h: s = 3 in X = [[vek −2; 6]] + s · [[vek 2; −3]] einsetzen: 6 − 9 = −3.']],2:[['3.67','Das ist g. Für h gilt 6 − 3s = 0, also s = 2 und x = −2 + 4 = 2.']]},
  hint:'Parallel heißt: paralleler Richtungsvektor. Am einfachsten übernimmt man ihn von g, also h: X = P + s · [[vek 2; −3]]',
@@ -12436,6 +12461,7 @@ async function loadTeacher(){
   if(S.canTeach)try{if(!await dget('config/pksichtbar')){const zs=st.pakete.filter(x=>x.vorlage&&x.versteckt&&!x.frist);for(const x of zs){delete x.versteckt;await dset('pakete/'+x.id,x)}await dset('config/pksichtbar',{ts:Date.now(),n:zs.length})}}catch(e){}
   try{st.tests=S.canTeach?await dlist('tests'):[]}catch(e){st.tests=[]}lzOrdne();
   try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}
+  await lumoFuellen();
   await lumoKopie();
   await lumoTitel();
   lumoFilter();
@@ -12664,7 +12690,7 @@ function renderStudent(){
   const k=klasseById(st.stud.klasse);const ps=st.pakete.filter(p=>p.klasse===st.stud.klasse&&sichtbar(p)).sort((a,b)=>String(a.frist||'9').localeCompare(String(b.frist||'9')));
   if(st.curPf)return renderPfad();
   if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
-   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${pfadCards()}${ps.length?`<div class="grid">${ps.map(p=>{const r=st.sdoc.pakete[p.id];const n=p.aufgaben.length;const ok=r?p.aufgaben.filter(id=>r.tasks?.[id]?.ok).length:0;return`<div class="card"><p class="small mut" style="margin:0">${p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist'}</p><h3 style="margin-top:6px">${esc(p.titel)}</h3><div class="bar" style="margin:10px 0"><i style="width:${100*ok/n}%"></i></div><p class="small" style="margin:0 0 12px">${ok} von ${n} gelöst${r?.abgegeben?' · <b>abgegeben</b>':''}</p><button class="pri" data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`}).join('')}</div>`:'<div class="empty">Für diesen Kurs gibt es noch keine Aufgabenpakete.</div>'}<div style="margin-top:32px">${myLernstand()}</div>`;
+   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${lzStud(ps)}<div style="margin-top:32px">${myLernstand()}</div>`;
   const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
   const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const ik='pk|'+p.id+'|'+t.id;inkPre('pk|'+p.id+'|');const r=rec.tasks[t.id]||{v:0};
   const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
@@ -12740,9 +12766,9 @@ const H={
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
   saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage,vorlageV:p.vorlageV||1}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
-  ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es jetzt.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   zurPf:v=>zurLeg('pf',v),zurP:v=>zurLeg('pk',v),
-  ausPf:async v=>{const p=st.pfade.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pfade/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Lernpfad ausgeblendet: Studierende sehen ihn nicht mehr.':'Lernpfad eingeblendet: Studierende sehen ihn wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  ausPf:async v=>{const p=st.pfade.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pfade/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Lernpfad ausgeblendet: Studierende sehen ihn nicht mehr.':'Lernpfad eingeblendet: Studierende sehen ihn jetzt.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delP:async v=>{try{await ddel('pakete/'+v);st.pakete=st.pakete.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   testP:async v=>{if(st.role==='lehrer')st.testVon={ltab:st.ltab};const p=st.pakete.find(x=>x.id===v);await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.curP=v;st.curT=0;ensureRec();render()},
   ausw:v=>{st.aus=v;st.ltab='auswertung';render()},
@@ -15634,8 +15660,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: Kassabon neben dem Text, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, bei den Theaterkarten zuerst die Rechnung mit Vektoren anschreiben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
+  "v": 7,
+  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Kassabon neben dem Text, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, bei den Theaterkarten zuerst die Rechnung mit Vektoren anschreiben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -15704,8 +15730,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 11,
-  "neu": "Fassung 11: Bilder neben dem Text, Zeilen- und Spaltenform nur noch in einem Satz, Verschieben gleich bei „Punkte und Vektoren“, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 12,
+  "neu": "Fassung 12: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 11: Bilder neben dem Text, Zeilen- und Spaltenform nur noch in einem Satz, Verschieben gleich bei „Punkte und Vektoren“, die Summe ist überall grün, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 10: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 9: Merkbox Parallelogramm mit AB = DC und AD = BC (gegenüberliegende Seiten), Skizze mit allen vier Vektoren. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Vektoren",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Vektoren verschieben, Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -15781,8 +15807,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 8,
-  "neu": "Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
+  "v": 9,
+  "neu": "Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
   "titel": "Rechnen mit Vektoren",
   "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation (AG 3.3). Etwa 50 Minuten.",
   "schritte": [
@@ -15876,8 +15902,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 10,
-  "neu": "Fassung 10: Bilder neben dem Text, Farben wie in den Merkboxen, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 11,
+  "neu": "Fassung 11: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 10: Bilder neben dem Text, Farben wie in den Merkboxen, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen mit allgemeiner Skizze. Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -15953,8 +15979,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 8,
-  "neu": "Fassung 8: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 10,
+  "neu": "Fassung 10: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 9: Hinweis, dass man den Richtungsvektor bei Bewegungsaufgaben nicht kürzen darf. Fassung 8: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -15971,7 +15997,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Viele Darstellungen derselben Geraden",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | [[+]] verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\n[[Klick]]\n\nAlle drei beschreiben dieselbe Gerade. Nur passt t dann nicht mehr zur Uhrzeit.\n\nKennt man nur die Punkte P und Q, nimmt man [[→PQ]] als Richtungsvektor. Man darf ihn kürzen: [[→PQ]] = [[vek 6; 8]] ∥ [[vek 3; 4]].\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Vektoren]]."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | [[+]] verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\n[[Klick]]\n\nAlle drei beschreiben dieselbe Gerade. Nur passt t dann nicht mehr zur Uhrzeit.\n\nKennt man nur die Punkte P und Q, nimmt man [[→PQ]] als Richtungsvektor. Geht es nur um die Gerade, darf man ihn kürzen: [[→PQ]] = [[vek 6; 8]] ∥ [[vek 3; 4]]. Bei Bewegungsaufgaben darf man das nicht.\n\n> **Gerade durch zwei Punkte A und B**\n> [[Bild mb-zweipunkte]]\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Vektoren]]."
    },
    {
     "typ": "aufgaben",
@@ -16020,8 +16046,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
+  "v": 7,
+  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -16090,8 +16116,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-nvform",
   "m": 4,
-  "v": 8,
-  "neu": "Fassung 8: Zuerst das Zahlenbeispiel, dann die allgemeine Geradengleichung, Normalvektor überall grün, neue Aufgabe „Von Zahlen zu Buchstaben“. Die Form y = k · x + d kommt erst im nächsten Lernpfad. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.",
+  "v": 9,
+  "neu": "Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Zuerst das Zahlenbeispiel, dann die allgemeine Geradengleichung, Normalvektor überall grün, neue Aufgabe „Von Zahlen zu Buchstaben“. Die Form y = k · x + d kommt erst im nächsten Lernpfad. Fassung 7: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 6: Merkboxen mit allgemeiner Skizze. Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -16166,8 +16192,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-formen",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
+  "v": 7,
+  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze. Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
   "titel": "Darstellungsformen von Geraden",
   "beschr": "Seilbahn in der Seitenansicht: Parameterform, Gleichung a · x + b · y = c und y = k · x + d ineinander umwandeln, Steigung und Richtungsvektor, Parallele und Normale durch einen Punkt (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -16237,8 +16263,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-lgs",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
+  "v": 7,
+  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
   "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
@@ -25307,8 +25333,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-tupel",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Vektoren als Zahlentupel",
   "beschr": "Passt zum Lernpfad „Vektoren als Zahlentupel“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zum Deuten im Kontext, zu Rechenregeln und mit Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25328,8 +25354,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-pfeile",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: neuer Titel („Punkte und Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 3: neuer Titel („Punkte und Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Punkte und Vektoren",
   "beschr": "Passt zum Lernpfad „Punkte und Vektoren“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Vektoren im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25349,8 +25375,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-rechnen",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: zwei klassische Aufgaben zum Aneinanderhängen dazu (drei Kräfte an einer Kiste, Bootsfahrt in zwei Teilwegen, jeweils mit Lösungsskizze). Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). Fassung 3: neuer Titel („Rechnen mit Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 6,
+  "neu": "Fassung 6: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 5: zwei klassische Aufgaben zum Aneinanderhängen dazu (drei Kräfte an einer Kiste, Bootsfahrt in zwei Teilwegen, jeweils mit Lösungsskizze). Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). Fassung 3: neuer Titel („Rechnen mit Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Rechnen mit Vektoren",
   "beschr": "Passt zum Lernpfad „Rechnen mit Vektoren“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, fünf klassische Trainingsaufgaben (Serien, Textaufgabe, Kräftesumme und Teilwege), dann Typ 1 mit Vektoren im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25372,8 +25398,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-normal",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Länge, Parallelität und Orthogonalität",
   "beschr": "Passt zum Lernpfad „Länge, Parallelität und Orthogonalität“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25393,8 +25419,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-param",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Geraden in Parameterform",
   "beschr": "Passt zum Lernpfad „Geraden in Parameterform“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25414,8 +25440,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-lage",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Bei „Ident oder verschieden?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 3: Bei „Ident oder verschieden?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25435,8 +25461,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-nvform",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Normalvektorform und Geradengleichung",
   "beschr": "Passt zum Lernpfad „Normalvektorform und Geradengleichung“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Punkten auf Geraden, Normalvektoren, Parallelität und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25456,8 +25482,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-formen",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Darstellungsformen von Geraden",
   "beschr": "Passt zum Lernpfad „Darstellungsformen von Geraden“. Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -25477,8 +25503,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-lgs",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: drei neue Aufgaben mit Parametern (ident, normal, Gerade in Parameterform). „Schnittpunkt mit Parameterform“ und „Gleichungssystem und Lösung“ stehen jetzt in der Aufgabenbank. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 3: drei neue Aufgaben mit Parametern (ident, normal, Gerade in Parameterform). „Schnittpunkt mit Parameterform“ und „Gleichungssystem und Lösung“ stehen jetzt in der Aufgabenbank. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lagebeziehungen und Gleichungssysteme",
   "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen und Parametern (parallel, ident, normal) und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -26168,7 +26194,7 @@ const pkVorlagenNeu=()=>{const k=defKl();return st.pakete.filter(p=>p.klasse===k
 function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Neue Fassung verfügbar</h3>${us.length>1?'<button data-act="pkVorlageUpdAlle">Alle aktualisieren</button>':''}</div>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pkVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt die Aufgaben der neuen Fassung. Frist, Toleranz und Versuche bleiben, eigene Änderungen an der Aufgabenliste gehen verloren. Bisherige Antworten bleiben gespeichert.</p></div>`:''}
 const istZur=(was,vid,k)=>(was==='pf'?st.pfZ:st.pkZ||[])?.some(z=>z.vorlage===vid&&(!k||z.klasse===k.id));
 const zurMark=was=>` <span class="lzzur" title="Du hast ${was==='pf'?'diesen Lernpfad':'dieses Aufgabenpaket'} zurückgelegt. Zurückholen bringt ${was==='pf'?'ihn':'es'} mit allen Fortschritten wieder in den Kurs.">zurückgelegt</span>`;
-function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${lzGruppen(vs,'pk').map(([th,L])=>`<h4 class="lzvg">${esc(th||'Ohne Themengebiet')}</h4>`+L.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:6px 0 12px;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind gleich für Studierende sichtbar und haben noch keine Abgabefrist. Die Frist setzt du unter „Bearbeiten“. Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.</p></div>`}
+function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${lzGruppen(vs,'pk').map(([th,L])=>`<h4 class="lzvg">${esc(th||'Ohne Themengebiet')}</h4>`+L.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:6px 0 12px;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')).join('')}<p class="small mut" style="margin:0">Ein einzeln übernommenes Paket ist gleich eingeblendet. Bei „Alle übernehmen“ sind die Pakete zuerst ausgeblendet, damit du sie nach und nach einblenden kannst. Die Frist setzt du unter „Bearbeiten“.</p></div>`}
 const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
@@ -30897,9 +30923,9 @@ ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto e
     if(x>0)s+=svgL(X(0),Y(0),X(x),Y(A(x)),LF_R,2.8,'8 5')+svgL(X(0),Y(30),X(x),Y(B(x)),LF_B,2.8);
     if(x>=120)s+=lfP(X,Y,[120,48],'#222',5.5);
     if(fertig||x>=165)s+=abT(X(120)-8,Y(48)-14,'gleich teuer: 48 €',{s:14,a:'end'});
-    const m=fertig?XM:Math.floor(x/10+1e-9)*10,oben=A(m)>B(m),an=m>150?'end':'start',dx=m>150?-10:10;
-    s+=lfP(X,Y,[m,A(m)],LF_R,5.5)+lfP(X,Y,[m,B(m)],LF_B,5.5);
-    s+=abT(X(m)+dx,Y(A(m))+(oben||A(m)<10?-12:24),'A: '+eu(A(m)),{s:15,c:LF_R,a:an})+abT(X(m)+dx,Y(B(m))+(oben?24:-12),'B: '+eu(B(m)),{s:15,c:LF_B,a:an});
+    /* lftarif gleichmäßig */const m=fertig?XM:Math.floor(x/10+1e-9)*10,nach=x>=120,an=nach?'end':'start',dx=nach?-10:10,sicht=fertig?1:Math.min(1,Math.max(0,(Math.abs(x-120)-4)/12));
+    s+=lfP(X,Y,[x,A(x)],LF_R,5.5)+lfP(X,Y,[x,B(x)],LF_B,5.5);
+    if(sicht>0)s+=`<g opacity="${sicht.toFixed(2)}">`+abT(X(x)+dx,Y(A(x))+(nach?-12:Math.min(24,-12+x*1.2)),'A: '+eu(A(m)),{s:15,c:LF_R,a:an})+abT(nach?Math.min(X(x)+46,308):X(x)+dx,Y(B(x))+(nach?28:-12),'B: '+eu(B(m)),{s:15,c:LF_B,a:nach?'middle':an})+'</g>';
     const al='Leihauto: Tarif A 0,40 € pro km, Tarif B 30 € Grundgebühr und 0,15 € pro km. '+(fertig?'Nach 200 km kostet A 80 € und B 60 €. Die Graphen schneiden einander bei 120 km und 48 €.':`Nach ${m} km kostet A ${eu(A(m))} und B ${eu(B(m))}.`);
     gd.innerHTML=`<svg viewBox="0 0 360 352" width="360" height="352" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
   function text(){const m=Math.floor(x/10+1e-9)*10;
@@ -35778,19 +35804,19 @@ addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Z
 
 /* ---------- Kurse in Lumo ---------- */
 /* Neuer Kurs mit „Inhalte übernehmen aus …“: Pakete und Lernpfade des alten Kurses einmal kopieren.
-   Abgabefristen werden geleert. Studierende, Abgaben und Tests bleiben im alten Kurs. */
+   Abgabefristen werden geleert, Aufgabenpakete sind zuerst ausgeblendet (29.12.). Studierende, Abgaben und Tests bleiben im alten Kurs. */
 /* Fertige Aufgabenpakete hießen bis 23.12. „Hausübung: …“, jetzt „Übung: …“ (Johannes: wird auch in der Schule gerechnet).
    Übernommene Kopien mit unverändertem alten Titel einmal mitziehen. */
 async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')return;for(const p of [...st.pakete,...(st.pkZ||[])]){if(!p.vorlage||!/^Hausübung: /.test(p.titel||''))continue;const v=PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!v||!/^Übung: /.test(v.titel)||p.titel!=='Hausübung: '+v.titel.slice(7))continue;p.titel=v.titel;try{await dset('pakete/'+p.id,p)}catch(e){}}}
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
   const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[];
-  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:''});await dset('pakete/'+o.id,o);neuP.push(o)}
+  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o)}
    for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o)}
    await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length})}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
   if(k.id===window.LUMO_KURS){const q=klasseById(von);const n1=neuP.length,n2=neuPf.length;
-   setTimeout(()=>toast(n1||n2?`Aus „${q.name.replace(' (archiviert)','')}“ übernommen: ${n1} ${n1===1?'Aufgabenpaket':'Aufgabenpakete'} und ${n2} ${n2===1?'Lernpfad':'Lernpfade'}.`:`„${q.name.replace(' (archiviert)','')}“ hat noch keine Aufgabenpakete oder Lernpfade.`),400)}}}
+   setTimeout(()=>toast(n1||n2?`Aus „${q.name.replace(' (archiviert)','')}“ übernommen: ${n1} ${n1===1?'Aufgabenpaket':'Aufgabenpakete'} (noch ausgeblendet) und ${n2} ${n2===1?'Lernpfad':'Lernpfade'}.`:`„${q.name.replace(' (archiviert)','')}“ hat noch keine Aufgabenpakete oder Lernpfade.`),400)}}}
 function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;
   /* Selbst erstellte Inhalte der anderen Kurse merken: Sie stehen in der Übersicht unter „Verfügbar“ */
   const eig=L=>L.filter(x=>x.klasse!==k&&!x.vorlage&&klasseById(x.klasse));st.eigPf=eig(st.pfade);st.eigPk=eig(st.pakete);
@@ -35801,16 +35827,16 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;
 function verfEigene(was){const k=klasseById(window.LUMO_KURS);if(!k)return[];const da=was==='pf'?st.pfade:st.pakete,nm=x=>(x.titel||'').trim().toLowerCase(),seen=new Set();
   return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1?+q.nr===+k.nr:+q.modul===+k.modul)})
    .filter(x=>!da.some(d=>d.quelle===x.id||nm(d)===nm(x))).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)).filter(x=>!seen.has(nm(x))&&seen.add(nm(x)))}
-function verfHTML(was){const pf=was==='pf',k=klasseById(window.LUMO_KURS),V=pf?pfVorlagen():pkVorlagen(),E=verfEigene(was),W=pf?'Lernpfade':'Aufgabenpakete',n=x=>{const z=(pf?x.schritte:x.aufgaben)?.length||0;return z+(pf?(z===1?' Schritt':' Schritte'):(z===1?' Aufgabe':' Aufgaben'))},dau=x=>{const m=/(?:Etwa|etwa) (\d+) Minuten/.exec(x.beschr||'');return m?' · etwa '+m[1]+' Minuten':''};
+function verfHTML(was){const pf=was==='pf',k=klasseById(window.LUMO_KURS),V=(pf?pfVorlagen():pkVorlagen()).filter(x=>!lzExtra(x)),E=verfEigene(was),W=pf?'Lernpfade':'Aufgabenpakete',n=x=>{const z=(pf?x.schritte:x.aufgaben)?.length||0;return z+(pf?(z===1?' Schritt':' Schritte'):(z===1?' Aufgabe':' Aufgaben'))},dau=x=>{const m=/(?:Etwa|etwa) (\d+) Minuten/.exec(x.beschr||'');return m?' · etwa '+m[1]+' Minuten':''};
   const zeile=(x,info,q)=>{const zr=q==='l'&&istZur(was,x.id,k),w=zr?'Zurückholen':'+ Hinzufügen',ik=was+'|'+q+'|'+x.id,auf=st.verfInf===ik;return`<li><span><b>${esc(x.titel)}</b>${zr?zurMark(was):''}<br><span class="small mut">${esc(info)}</span></span><span class="lzbtns">${x.beschr?`<button class="sm" data-act="verfInf" data-v="${esc(ik)}" aria-expanded="${auf}" aria-label="${esc('Worum geht es in „'+x.titel+'“?')}">Info</button>`:''}<button class="sm" data-act="verfHol" data-v="${esc(was+'|'+q+'|'+x.id)}" aria-label="${esc('„'+x.titel+'“ '+(zr?'zurückholen':'hinzufügen'))}">${w}</button></span>${auf?`<p class="small lzvinf">${esc(x.beschr)}</p>`:''}</li>`};
   const lumo=V.length?`<h4 class="lzvq">Von Lumo vorbereitet</h4>`+lzGruppen(V,was).map(([th,L])=>lzGruppe('v'+was,th,L.length,L.length===1?W.slice(0,-1):W,`<ul class="lzlist">${L.map(x=>zeile(x,n(x)+dau(x),'l')).join('')}</ul>`,5)).join(''):'';
   const eig=E.length?`<h4 class="lzvq">Eigene aus anderen Kursen</h4><ul class="lzlist">${E.map(x=>zeile(x,'aus '+klasseById(x.klasse).name+' · '+n(x),'e')).join('')}</ul>`:'';
   const hat=(pf?st.pfade:st.pakete).some(x=>x.vorlage);
   return`<div class="card" id="verf-${was}"><div class="lzvk"><h3 class="lzh" tabindex="-1">${W}</h3>${V.length>1?`<button class="sm" data-act="verfAlle" data-v="${was}" aria-label="Alle ${V.length} ${W} von Lumo hinzufügen">Alle von Lumo hinzufügen</button>`:''}</div>${lumo+eig||`<p class="small mut lzleer">${hat?`Alle verfügbaren ${W} sind schon im Kurs.`:`Für diesen Kurs gibt es noch keine vorbereiteten ${W}. Mit „+ ${pf?'Eigener Lernpfad':'Eigenes Aufgabenpaket'}“ erstellst du selbst ${pf?'einen':'eines'}.`}</p>`}</div>`}
-/* Zwei klar getrennte Bereiche (Johannes 27.12.): „Im Kurs“ kräftig gerahmt, „Noch nicht im Kurs“ grau, flach und einklappbar.
+/* „Noch nicht im Kurs“ (Johannes 27.12.: klar getrennt): grau, flach und einklappbar, nur wenn es etwas gibt.
    Gibt es unten nur Lernpfade oder nur Pakete, nimmt diese Liste die ganze Breite ein, damit keine Lücke entsteht. */
 const lzZahl=(a,b)=>[a+(a===1?' Lernpfad':' Lernpfade'),b+(b===1?' Aufgabenpaket':' Aufgabenpakete')].filter((x,i)=>i?b||!a:a||!b).join(' · ');
-function verfBereich(){const a=pfVorlagen().length+verfEigene('pf').length,b=pkVorlagen().length+verfEigene('pk').length,zu=lzZu().has(lzZuK('verf','')),eins=!a!==!b;
+function verfBereich(){const oE=L=>L.filter(x=>!lzExtra(x)).length,a=oE(pfVorlagen())+verfEigene('pf').length,b=oE(pkVorlagen())+verfEigene('pk').length,zu=lzZu().has(lzZuK('verf','')),eins=!a!==!b;if(!a&&!b)return'';/* Extras stehen im Themengebiet (tools/kurs.js) */
   const satz=was=>(was==='pf'?st.pfade:st.pakete).some(x=>x.vorlage)?`Alle verfügbaren ${was==='pf'?'Lernpfade':'Aufgabenpakete'} sind schon im Kurs.`:`Vorbereitete ${was==='pf'?'Lernpfade':'Aufgabenpakete'} gibt es für diesen Kurs noch nicht.`;
   return`<section class="lzverf" aria-labelledby="lzverfH"><div class="lzbh"><h2 id="lzverfH"><button class="thtog" data-act="thZu" data-v="verf|" aria-expanded="${!zu}" aria-controls="lzverfI">Noch nicht im Kurs</button></h2><span class="lzbn">${a+b?lzZahl(a,b)+' zum Hinzufügen':''}</span></div>
    <div id="lzverfI" class="lzgrid${eins?' lz1':''}"${zu?' hidden':''}>${eins?verfHTML(a?'pf':'pk')+`<p class="small mut lzleer">${satz(a?'pk':'pf')}</p>`:verfHTML('pf')+verfHTML('pk')}</div></section>`}
@@ -35828,27 +35854,6 @@ Object.assign(H,{
     const x=((pf?st.eigPf:st.eigPk)||[]).find(y=>y.id===id);if(!x)return;
     const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
     try{await dset((pf?'pfade/':'pakete/')+o.id,o);(pf?st.pfade:st.pakete).push(o);if(pf)pfNrSync();lzOrdne();toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`)}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}})}});
-function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
-  const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
-  /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
-  /* Zeile in der Übersicht (Johannes 23.12., 18:10): Präsentieren zuerst (am häufigsten), Bearbeiten selten, darum im Menü ⋯ */
-  const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns">${pr?`<button class="sm" data-act="${pr}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">▶ Präsentieren</button>`:''}${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${kind&&aus?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="Wieder für Studierende sichtbar machen">Einblenden</button>`:''}<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu"><button data-act="${act}" data-v="${esc(v)}">Bearbeiten</button>${kind&&!aus?`<button data-act="aus${kind}" data-v="${esc(v)}" title="Vor Studierenden verbergen">Ausblenden</button>`:''}${zur?zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Aufgabenpaketen')+'<'):''}</div></details></span></li>`;
-  /* Oben das Hinzugefügte, unten das Verfügbare (verfHTML). Die Knöpfe oben erstellen darum gleich etwas Eigenes. */
-  const neu=pfVorlagenNeu();
-  /* Neue Fassungen fertiger Aufgabenpakete (patch80, 23.12.) */
-  const neuPk=typeof pkVorlagenNeu==='function'?pkVorlagenNeu():[];
-  /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
-     Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
-  return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
-   <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
-   <button data-act="qa" data-v="pakete">+ Eigenes Aufgabenpaket</button>
-   <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
-  </div>
-  <section class="lzim" aria-labelledby="lzimH"><div class="lzbh"><h2 id="lzimH">Im Kurs</h2><span class="lzbn">${lzZahl(st.pfade.length,st.pakete.length)}</span></div><div class="lzgrid">
-   <div class="card"><h3 class="lzh">Lernpfade</h3>${st.pfade.length?lzGruppen(st.pfade,'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<ul class="lzlist">${L.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`,4)).join(''):'<p class="small mut" style="margin:0">Noch keine Lernpfade im Kurs. Hol dir unten einen mit „+ Hinzufügen“ oder erstelle einen eigenen.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h3 class="lzh">Aufgabenpakete</h3>${st.pakete.length?lzGruppen(st.pakete,'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<ul class="lzlist">${L.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`,4)).join(''):'<p class="small mut" style="margin:0">Noch keine Aufgabenpakete im Kurs. Hol dir unten eines mit „+ Hinzufügen“ oder erstelle ein eigenes.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
-  </div></section>
-  ${verfBereich()}`}
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.lzmehr[open]').forEach(d=>{d.removeAttribute('open');d.querySelector('summary')?.focus()})});
@@ -36952,13 +36957,13 @@ function infLehrer() {
    <li><span><b><label for="infDr">Papier oder online: deine Empfehlung</label></b><br><span class="small mut">Freiwillig. Studierende wählen immer selbst.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Empfehlung</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
   <div class="card"><h2 class="lzh">Kurzanleitung für Lehrkräfte</h2><p class="small mut infp">Diesen Teil sehen Studierende nicht.</p><ol class="infs">
    ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
-   ${schritt('Lernpfad in den Kurs holen', 'In der Übersicht unter „Noch nicht im Kurs“.', tab('start', 'Zur Übersicht'))}
+   ${schritt('Inhalte einblenden', 'Mit dem Schalter auf der Kachel. In neuen Kursen sind die Lernpfade schon eingeblendet, die Aufgabenpakete noch nicht.', tab('start', 'Zur Übersicht'))}
    ${schritt('Im Unterricht präsentieren', '„▶ Präsentieren“ zeigt den Lernpfad als Folien am Beamer.', tab('pfade', 'Zu den Lernpfaden'))}
-   ${schritt('Üben lassen', 'Ein Aufgabenpaket hinzufügen, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
+   ${schritt('Üben lassen', 'Ein Aufgabenpaket einblenden, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
    ${schritt('Ergebnisse ansehen', 'Wer hat was gelöst, und wo hakt es?', tab('auswertung', 'Zu den Ergebnissen'))}</ol>
    <h3 class="infh">Häufige Fragen</h3>
    ${frage('Was sehen Studierende genau?', 'Klick auf „Testen“ oder oben im Kopf auf „Studierendenansicht“. Mit „Zurück“ kommst du wieder zu deiner Ansicht.')}
-   ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Im Menü ⋯ neben dem Lernpfad oder Aufgabenpaket auf „Ausblenden“.')}
+   ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Mit dem Schalter auf der Kachel. Steht er auf „Ausgeblendet“, sehen Studierende den Lernpfad oder das Aufgabenpaket nicht.')}
    ${frage('Kann ich in der Präsentation mitschreiben?', 'Ja. Das Zeichen ✎ bei Fragen und Aufgaben öffnet eine Schreibfläche für Stift, Maus oder Finger.')}
    ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ bietet drei Fassungen: Skriptum, Mitschrift und Aufgabenblatt.')}
    ${frage(`Wie erstelle ich ${INF_MA ? 'eine Schularbeit' : 'einen Test'}?`, `Im Reiter „${SA}${INF_MA ? 'en' : 's'}“. Lumo stellt Aufgaben zusammen und erstellt auch das Lösungsblatt.`)}
@@ -36985,6 +36990,155 @@ Object.assign(H, {
 document.addEventListener('input', e => { if (e.target.id !== 'infTx' || !st.infEd) return; st.infEd.text = e.target.value; $('#infVor').innerHTML = rich(e.target.value); $('#infWarn').hidden = !infOffen(e.target.value); });
 document.addEventListener('change', async e => { if (e.target.id !== 'infDr') return; const d = { ...(st.infos || {}), druck: e.target.value };
   try { await infSichern(d); st.infos = d; toast(d.druck ? `Empfehlung gespeichert: ${INF_DRUCK[d.druck][0]}.` : 'Keine Empfehlung. Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
+/* ---------- Kursansicht nach Themengebieten (Johannes 29.12.2026) ----------
+   Jedes Themengebiet ist ein Abschnitt, darin stehen Lernpfade und Aufgabenpakete als Kacheln.
+   Neuer Kurs (Kursfeld voll, siehe app.js): alle Lernpfade von Lumo eingeblendet, alle Aufgabenpakete ausgeblendet.
+   Extra-Lernpfade kommen nicht von selbst dazu, sie stehen als kleine Voransicht im Themengebiet. */
+function lzExtra(x) { return /^(Übung: )?Extra\b/.test(x.titel || ''); }
+function lzMin(x) { const m = /[Ee]twa (\d+) Minuten/.exec(x.beschr || ''); return m ? 'etwa ' + m[1] + ' min' : ''; }
+function lzWort(n, was) { return n + ' ' + (was === 'pf' ? (n === 1 ? 'Lernpfad' : 'Lernpfade') : (n === 1 ? 'Aufgabenpaket' : 'Aufgabenpakete')); }
+
+/* Schalter „für Studierende sichtbar“, auf jeder Kachel an derselben Stelle */
+function lzSchalter(x, kind) {
+  const an = !x.versteckt;
+  return `<button class="lzsw" role="switch" aria-checked="${an}" data-act="lzSw" data-v="${esc(kind + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ für Studierende eingeblendet')}" title="${an ? 'Studierende sehen das. Klick blendet es aus.' : 'Studierende sehen das nicht. Klick blendet es ein.'}"><i aria-hidden="true"></i><span aria-hidden="true">${an ? 'Eingeblendet' : 'Ausgeblendet'}</span></button>`;
+}
+function lzKachelPf(pf) {
+  const subs = pfadSubs(pf), fe = subs.filter(a => pfDone(pf, a.pfade[pf.id])).length, fo = st.fortPf === pf.id;
+  const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : ''].filter(Boolean).join(' · ');
+  return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${delBtn(pf.id, 'Pf')}`)}</div>
+   <p class="small mut lzk-i">${info}</p>
+   <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${lzSchalter(pf, 'Pf')}
+   ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(a => `<tr><td>${esc(a.name || 'ohne Namen')}</td>${pf.schritte.map((_, i) => a.pfade[pf.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+}
+function lzKachelPk(p) {
+  const s = stats(p), late = p.frist && p.frist < today();
+  const info = [p.aufgaben.length + (p.aufgaben.length === 1 ? ' Aufgabe' : ' Aufgaben'), p.frist ? (late ? 'Frist vorbei: ' : 'Frist: ') + dateDe(p.frist) : 'ohne Frist', s.started ? s.started + ' begonnen, ' + s.done + ' abgegeben' : ''].filter(Boolean).join(' · ');
+  const del = st.delAsk === p.id ? `<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>` : `<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`;
+  return `<div class="card lzk lzt lzt-pk${p.versteckt ? ' aus' : ''}"><div class="lzt-k"><h4>${esc(p.titel)}</h4>${lzMenu(p.titel, `<button data-act="oP" data-v="${esc(p.id)}">Bearbeiten und Frist setzen</button><button data-act="ausw" data-v="${esc(p.id)}">Ergebnisse</button>${skBtnP(p)}${zurBtn(p, 'P')}${del}`)}</div>
+   <p class="small mut lzk-i">${info}</p>
+   <div class="lzk-b"><button data-act="praesPk" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testP" data-v="${esc(p.id)}" aria-label="${esc('Aufgabenpaket „' + p.titel + '“ testen')}">Testen</button></div>${lzSchalter(p, 'P')}</div>`;
+}
+/* Dieselben Kacheln auch in den Reitern Lernpfade und Aufgabenpakete */
+pfKachel = lzKachelPf; pkKachel = lzKachelPk;
+
+/* Kleine Voransicht für Extras: noch nicht im Kurs oder ausgeblendet */
+function lzExtraZeile(x, was) {
+  const pf = was === 'pf', n = (pf ? x.schritte : x.aufgaben).length, v = pf ? null : PK_VORLAGEN.find(y => y.id === (x.vorlage || x.id));
+  const info = [n + (pf ? (n === 1 ? ' Schritt' : ' Schritte') : (n === 1 ? ' Aufgabe' : ' Aufgaben')), pf ? lzMin(x) : 'Aufgabenpaket'].filter(Boolean).join(' · ');
+  const text = (x.beschr || v?.beschr || '').replace(/\s*[Ee]twa \d+ Minuten\.?/, '');
+  return `<li><div><b>${esc(x.titel)}</b><br><span class="small mut">${info}</span>${text ? `<p class="small" title="${esc(text)}">${esc(text)}</p>` : ''}</div><button class="sm" data-act="lzExEin" data-v="${esc(was + '|' + (x.vorlage || '') + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ einblenden')}">Einblenden</button></li>`;
+}
+function lzThemen() {
+  const m = new Map(), g = th => m.get(th) || (m.set(th, { th, pf: [], pk: [], ex: [] }), m.get(th));
+  const leg = (L, was, feld) => lzGruppen(L, was).forEach(([th, X]) => X.forEach(x => feld === 'ex' ? g(th).ex.push([x, was]) : g(th)[feld].push(x)));
+  const klein = x => lzExtra(x) && x.versteckt;
+  leg(st.pfade.filter(x => !klein(x)), 'pf', 'pf'); leg(st.pakete.filter(x => !klein(x)), 'pk', 'pk');
+  leg([...st.pfade.filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...st.pakete.filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
+  const ord = klThemen(klasseById(defKl())), r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
+  return [...m.values()].sort((a, b) => r(a.th) - r(b.th));
+}
+/* Lernpfade, darunter Aufgabenpakete. Bei höchstens zwei Kacheln je Art stehen beide am PC nebeneinander, damit die Seite kurz bleibt. */
+function lzPaar(A, B) {
+  const t = (L, w) => L.length ? `<div><h4 class="lzth-u">${w}</h4><div class="grid lzkg">${L.join('')}</div></div>` : '';
+  return A.length + B.length ? `<div class="lzpaar${A.length && B.length && A.length < 3 && B.length < 3 ? ' neben' : ''}">${t(A, 'Lernpfade')}${t(B, 'Aufgabenpakete')}</div>` : '';
+}
+function lzThemaHTML(t, i) {
+  const zu = lzZu().has(lzZuK('k', t.th)), id = 'lzth-' + i;
+  const an = L => L.filter(x => !x.versteckt).length;
+  const zahl = [t.pf.length ? lzWort(t.pf.length, 'pf') : '', t.pk.length ? `${an(t.pk)} von ${t.pk.length} ${t.pk.length === 1 ? 'Aufgabenpaket' : 'Aufgabenpaketen'} eingeblendet` : ''].filter(Boolean).join(' · ');
+  return `<section class="lzth"><h3><button class="thtog" data-act="thZu" data-v="${esc('k|' + t.th)}" aria-expanded="${!zu}" aria-controls="${id}"><span>${esc(t.th || 'Ohne Themengebiet')}</span> <span class="thn">${zahl}</span></button></h3><div id="${id}" class="lzth-i"${zu ? ' hidden' : ''}>
+   ${lzPaar(t.pf.map(lzKachelPf), t.pk.map(lzKachelPk))}
+   ${t.ex.length ? `<div class="lzex"><h4 class="lzth-u">Extras zum Einblenden</h4><ul>${t.ex.map(([x, w]) => lzExtraZeile(x, w)).join('')}</ul></div>` : ''}</div></section>`;
+}
+function lumoStart() {
+  const k = klasseById(window.LUMO_KURS);
+  if (!k) return `<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
+  const neu = pfVorlagenNeu(), neuPk = pkVorlagenNeu(), T = lzThemen();
+  const fass = (L, was, act) => L.length ? `<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> für ${L.length === 1 ? '' : lzWort(L.length, was) + ': '}${L.map(({ p }) => esc(p.titel)).join(', ')}</span><button class="sm" data-act="${act}">Ansehen</button></div>` : '';
+  /* Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
+  return `<div class="lzqa" role="group" aria-label="Schnellaktionen">
+   <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
+   <button data-act="qa" data-v="pakete">+ Eigenes Aufgabenpaket</button>
+   <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
+  </div>${fass(neu, 'pf', 'oPfUpd')}${fass(neuPk, 'pk', 'oPkV')}
+  <h2 class="sr-only">Inhalte des Kurses</h2>
+  ${T.length ? `<p class="small mut lzhin">Studierende sehen nur, was eingeblendet ist.</p>${T.map(lzThemaHTML).join('')}` : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>'}
+  ${verfBereich()}`;
+}
+
+/* Neuer Kurs: Lernpfade von Lumo eingeblendet, Aufgabenpakete ausgeblendet, Extras gar nicht. Läuft je Kurs genau einmal. */
+async function lumoFuellen() {
+  const k = klasseById(window.LUMO_KURS);
+  if (!S.canTeach || !k || !k.voll || k.kopieVon || kSek(k) !== 2) return;
+  try { if (await dget('startinhalt/' + k.id)) return; } catch (e) { return; }
+  if ([...st.pfade, ...st.pakete, ...(st.pfZ || []), ...(st.pkZ || [])].some(x => x.klasse === k.id)) return;
+  /* Themengebiete, die beim Anlegen abgewählt wurden, bleiben leer */
+  const alle = THEMEN[k.modul] || [], meine = klThemen(k), passt = was => v => { const t = lzThema(v, was); return +v.m === +k.modul && !lzExtra(v) && (!alle.includes(t) || meine.includes(t)); };
+  const now = Date.now();
+  try {
+    await dset('startinhalt/' + k.id, { ts: now });
+    const pfs = PF_VORLAGEN.filter(passt('pf'));
+    for (let i = 0; i < pfs.length; i++) {
+      const t = pfs[i], o = JSON.parse(JSON.stringify(t)); ['m', 'v', 'neu'].forEach(f => delete o[f]);
+      Object.assign(o, { id: 'pf' + uid(), vorlage: t.id, vorlageV: t.v || 1, klasse: k.id, nr: i + 1, erstellt: now + i });
+      await dset('pfade/' + o.id, o); st.pfade.push(o);
+    }
+    const pks = PK_VORLAGEN.filter(passt('pk'));
+    for (let i = 0; i < pks.length; i++) { const o = { ...pkAusVorlage(pks[i], k.id, now + i), versteckt: true }; await dset('pakete/' + o.id, o); st.pakete.push(o); }
+  } catch (e) { setTimeout(() => toast('Nicht alle Inhalte konnten gespeichert werden. Der Rest steht unter „Noch nicht im Kurs“.'), 400); }
+  lzOrdne();
+}
+
+const lzFokus = (act, v) => document.querySelector(`[data-act="${act}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
+Object.assign(H, {
+  lzSw: async v => {
+    const i = v.indexOf('|'), kind = v.slice(0, i), y = window.scrollY;
+    await (kind === 'Pf' ? H.ausPf : H.ausP)(v.slice(i + 1));
+    window.scrollTo(0, y); lzFokus('lzSw', v);
+  },
+  lzExEin: async v => {
+    const [was, vor, id] = v.split('|'), pf = was === 'pf', y = window.scrollY, L = () => pf ? st.pfade : st.pakete, tab = st.ltab;
+    if (!L().some(x => x.id === id)) await (pf ? H.pfVorlage : H.pkVorlage)(id);
+    const o = L().find(x => x.id === id || x.vorlage === id);
+    if (o?.versteckt) await (pf ? H.ausPf : H.ausP)(o.id);
+    st.ltab = tab; render(); window.scrollTo(0, y);
+    if (o) { toast(`„${o.titel}“ ist jetzt für Studierende eingeblendet.`); lzFokus('lzSw', (pf ? 'Pf|' : 'P|') + o.id); }
+  }
+});
+/* „Alle übernehmen“: neue Aufgabenpakete und Extra-Lernpfade sind zuerst ausgeblendet */
+for (const pf of [true, false]) {
+  const name = pf ? 'pfVorlageAlle' : 'pkVorlageAlle', alle = H[name];
+  H[name] = async () => {
+    const L = () => pf ? st.pfade : st.pakete, da = new Set([...L(), ...((pf ? st.pfZ : st.pkZ) || [])].map(p => p.id));
+    await alle();
+    const neu = L().filter(p => !da.has(p.id) && (!pf || lzExtra(p)));
+    try { for (const p of neu) { await dset((pf ? 'pfade/' : 'pakete/') + p.id, { ...p, versteckt: true }); p.versteckt = true; } } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); return; }
+    if (neu.length) render();
+    if (!pf && neu.length) toast(`${lzWort(neu.length, 'pk')} hinzugefügt und noch ausgeblendet. Blende sie ein, wenn sie dran sind.`);
+  };
+}
+
+/* ---------- Ansicht der Studierenden: gleich gegliedert ---------- */
+function lzStud(ps) {
+  const pfs = st.pfade.filter(p => p.klasse === st.stud.klasse && sichtbar(p)), k = klasseById(st.stud.klasse);
+  if (!pfs.length && !ps.length) return '<div class="empty">In diesem Kurs ist noch nichts freigegeben.</div>';
+  const balken = (d, n) => `<div class="bar"><i style="width:${100 * d / (n || 1)}%"></i></div>`;
+  const pfK = pf => {
+    const r = st.sdoc.pfade?.[pf.id], n = pf.schritte.length, d = pf.schritte.filter((_, i) => r?.done?.[i]).length;
+    return `<div class="card lzk lzt"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${pf.beschr ? `<p class="small lzt-b">${esc(pf.beschr)}</p>` : ''}<div class="lzt-f">${balken(d, n)}<p class="small mut">${d} von ${n} Schritten</p><div class="lzk-b"><button class="pri" data-act="openPf" data-v="${esc(pf.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + pf.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtn(pf)}</div></div></div>`;
+  };
+  const pkK = p => {
+    const r = st.sdoc.pakete[p.id], n = p.aufgaben.length, ok = r ? p.aufgaben.filter(id => r.tasks?.[id]?.ok).length : 0;
+    return `<div class="card lzk lzt lzt-pk"><h4>${esc(p.titel)}</h4><p class="small mut lzk-i">${p.frist ? 'Abgabe bis ' + dateDe(p.frist) : 'ohne Frist'}${r?.abgegeben ? ' · <b>abgegeben</b>' : ''}</p><div class="lzt-f">${balken(ok, n)}<p class="small mut">${ok} von ${n} gelöst</p><div class="lzk-b"><button class="pri" data-act="openP" data-v="${esc(p.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + p.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtnP(p)}</div></div></div>`;
+  };
+  const m = new Map(), g = th => m.get(th) || (m.set(th, { pf: [], pk: [] }), m.get(th));
+  pfs.forEach(x => g(lzThema(x, 'pf')).pf.push(x)); ps.forEach(x => g(lzThema(x, 'pk')).pk.push(x));
+  const ord = klThemen(k), rg = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
+  /* Offene Abgaben mit Frist zuerst, damit sie zwischen den Themengebieten nicht untergehen */
+  const offen = k?.archiviert ? [] : ps.filter(p => p.frist && !st.sdoc.pakete[p.id]?.abgegeben);
+  return `${offen.length ? `<div class="lzneu lzfr"><b>Abzugeben</b>${offen.map(p => `<button class="sm" data-act="openP" data-v="${esc(p.id)}">${esc(p.titel)} (${p.frist < today() ? 'Frist war ' : 'bis '}${dateDe(p.frist)})</button>`).join('')}</div>` : ''}${[...m.entries()].sort((a, b) => rg(a[0]) - rg(b[0])).map(([th, t]) => `<section class="lzth"><h3>${esc(th || 'Weitere Inhalte')}</h3><div class="lzth-i">${lzPaar(t.pf.map(pfK), t.pk.map(pkK))}</div></section>`).join('')}`;
+}
 /* Barrierefreiheit (WCAG 2.1 AA) für physik.html und mathe.html.
    Wird von tools/build_physik.py am Ende der Seite eingesetzt und gilt damit für alle Werkzeug-Seiten.
    Die App zeichnet ihre Ansichten mit innerHTML neu. Diese Schicht ergänzt danach, was Tastatur und Screenreader brauchen:

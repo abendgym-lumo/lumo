@@ -147,13 +147,13 @@ function infLehrer() {
    <li><span><b><label for="infDr">Papier oder online: deine Empfehlung</label></b><br><span class="small mut">Freiwillig. Studierende wählen immer selbst.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Empfehlung</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
   <div class="card"><h2 class="lzh">Kurzanleitung für Lehrkräfte</h2><p class="small mut infp">Diesen Teil sehen Studierende nicht.</p><ol class="infs">
    ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
-   ${schritt('Lernpfad in den Kurs holen', 'In der Übersicht unter „Noch nicht im Kurs“.', tab('start', 'Zur Übersicht'))}
+   ${schritt('Inhalte einblenden', 'Mit dem Schalter auf der Kachel. In neuen Kursen sind die Lernpfade schon eingeblendet, die Aufgabenpakete noch nicht.', tab('start', 'Zur Übersicht'))}
    ${schritt('Im Unterricht präsentieren', '„▶ Präsentieren“ zeigt den Lernpfad als Folien am Beamer.', tab('pfade', 'Zu den Lernpfaden'))}
-   ${schritt('Üben lassen', 'Ein Aufgabenpaket hinzufügen, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
+   ${schritt('Üben lassen', 'Ein Aufgabenpaket einblenden, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
    ${schritt('Ergebnisse ansehen', 'Wer hat was gelöst, und wo hakt es?', tab('auswertung', 'Zu den Ergebnissen'))}</ol>
    <h3 class="infh">Häufige Fragen</h3>
    ${frage('Was sehen Studierende genau?', 'Klick auf „Testen“ oder oben im Kopf auf „Studierendenansicht“. Mit „Zurück“ kommst du wieder zu deiner Ansicht.')}
-   ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Im Menü ⋯ neben dem Lernpfad oder Aufgabenpaket auf „Ausblenden“.')}
+   ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Mit dem Schalter auf der Kachel. Steht er auf „Ausgeblendet“, sehen Studierende den Lernpfad oder das Aufgabenpaket nicht.')}
    ${frage('Kann ich in der Präsentation mitschreiben?', 'Ja. Das Zeichen ✎ bei Fragen und Aufgaben öffnet eine Schreibfläche für Stift, Maus oder Finger.')}
    ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ bietet drei Fassungen: Skriptum, Mitschrift und Aufgabenblatt.')}
    ${frage(`Wie erstelle ich ${INF_MA ? 'eine Schularbeit' : 'einen Test'}?`, `Im Reiter „${SA}${INF_MA ? 'en' : 's'}“. Lumo stellt Aufgaben zusammen und erstellt auch das Lösungsblatt.`)}
