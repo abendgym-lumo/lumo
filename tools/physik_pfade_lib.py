@@ -50,6 +50,10 @@ class Bau:
         self._s.append({'typ': 'aufgaben', 'titel': titel, 'aufgaben': ids})
 
     def PF(self, kurz, titel, beschr, thema):
+        # Richtzeit wie bei den Kernphysik-Lernpfaden (7 Schritte etwa 35 Minuten, 13 Schritte etwa 60); die Kursansicht liest „Etwa N Minuten“ aus beschr
+        n = len(self._s)
+        if 'Minuten' not in beschr:
+            beschr = beschr.rstrip() + ' Etwa %d Minuten.' % (5 * round((35 + (n - 7) * 4.2) / 5))
         self.PFADE.append({'id': 'v-ph%d-%s' % (self.m, kurz), 'm': self.m, 'v': 1,
                            'neu': 'Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.',
                            'titel': titel, 'beschr': beschr, 'thema': thema, 'schritte': self._s})

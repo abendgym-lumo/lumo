@@ -1701,7 +1701,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Newtons Gesetze",
-  "beschr": "Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden aus den Maturafragen.",
+  "beschr": "Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden aus den Maturafragen. Etwa 45 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
@@ -1773,7 +1773,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kräfte im Alltag",
-  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte.",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 50 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
@@ -1850,7 +1850,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Arbeit und Energie",
-  "beschr": "Arbeit, Energieformen und Energiesatz an der Kugelbahn, Stabhochsprung und Fosbury-Flop, Schokolade und Bergtour, Perpetuum mobile.",
+  "beschr": "Arbeit, Energieformen und Energiesatz an der Kugelbahn, Stabhochsprung und Fosbury-Flop, Schokolade und Bergtour, Perpetuum mobile. Etwa 45 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
@@ -1922,7 +1922,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Leistung und Wirkungsgrad",
-  "beschr": "Leistung am Stufenlauftest mit eigener Stoppuhr, Kilowattstunde, Wirkungsgrad von Lampe bis Kraftwerk, Wärmepumpe, Energieversorgung und Nachhaltigkeit.",
+  "beschr": "Leistung am Stufenlauftest mit eigener Stoppuhr, Kilowattstunde, Wirkungsgrad von Lampe bis Kraftwerk, Wärmepumpe, Energieversorgung und Nachhaltigkeit. Etwa 45 Minuten.",
   "thema": "Energie",
   "schritte": [
    {
@@ -1994,7 +1994,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Impuls und Stöße",
-  "beschr": "Impuls, Impulserhaltung und Rückstoß an der Luftkissenbahn, Surferin, Münzen und Auffahrunfall aus den Maturafragen, Kraftstoß und Airbag.",
+  "beschr": "Impuls, Impulserhaltung und Rückstoß an der Luftkissenbahn, Surferin, Münzen und Auffahrunfall aus den Maturafragen, Kraftstoß und Airbag. Etwa 35 Minuten.",
   "thema": "Impuls und Drehbewegungen",
   "schritte": [
    {
@@ -2052,7 +2052,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kreisbewegung und Drehimpuls",
-  "beschr": "Kettenkarussell: Umlaufdauer, Frequenz, Winkel- und Bahngeschwindigkeit, Zentripetalkraft; Pirouette, Salto und Planetenscheibe mit Trägheitsmoment und Drehimpuls.",
+  "beschr": "Kettenkarussell: Umlaufdauer, Frequenz, Winkel- und Bahngeschwindigkeit, Zentripetalkraft; Pirouette, Salto und Planetenscheibe mit Trägheitsmoment und Drehimpuls. Etwa 35 Minuten.",
   "thema": "Impuls und Drehbewegungen",
   "schritte": [
    {
@@ -2110,7 +2110,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Pendel und Schwingungen",
-  "beschr": "Schaukel, Fadenpendel mit Stoppuhr (g messen, Schaukeln am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel.",
+  "beschr": "Schaukel, Fadenpendel mit Stoppuhr (g messen, Schaukeln am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel. Etwa 35 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
@@ -2202,7 +2202,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Resonanz",
-  "beschr": "Suppenteller und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag.",
+  "beschr": "Suppenteller und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag. Etwa 25 Minuten.",
   "thema": "Schwingungen",
   "schritte": [
    {
@@ -2301,7 +2301,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Wellen",
-  "beschr": "Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Gitarrensaite.",
+  "beschr": "Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Gitarrensaite. Etwa 40 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
@@ -2432,7 +2432,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schall und Doppler-Effekt",
-  "beschr": "Biene oder Hummel: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim Rettungsauto, Rotverschiebung.",
+  "beschr": "Biene oder Hummel: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim Rettungsauto, Rotverschiebung. Etwa 35 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
@@ -2525,7 +2525,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Strom, Spannung, Widerstand",
-  "beschr": "Wird Strom verbraucht? Wassermodell, Leitung in Metallen, Ohmsches Gesetz an der Messstation, Kennlinien, Widerstand eines Drahts, Messgeräte.",
+  "beschr": "Wird Strom verbraucht? Wassermodell, Leitung in Metallen, Ohmsches Gesetz an der Messstation, Kennlinien, Widerstand eines Drahts, Messgeräte. Etwa 35 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
@@ -2658,7 +2658,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Schaltungen und elektrische Energie",
-  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Vögel am Draht, Leistung, Kilowattstunde, Heizstrahler, Batterie in mAh, Sicherung.",
+  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Vögel am Draht, Leistung, Kilowattstunde, Heizstrahler, Batterie in mAh, Sicherung. Etwa 35 Minuten.",
   "thema": "Elektrizität",
   "schritte": [
    {
@@ -2716,7 +2716,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Weltbilder und Kepler",
-  "beschr": "Marsschleife und Überholeffekt, geozentrisch und heliozentrisch, Keplers drei Gesetze an der Messstation, Jahreszeiten, Planetendaten prüfen.",
+  "beschr": "Marsschleife und Überholeffekt, geozentrisch und heliozentrisch, Keplers drei Gesetze an der Messstation, Jahreszeiten, Planetendaten prüfen. Etwa 35 Minuten.",
   "thema": "Himmelsmechanik",
   "schritte": [
    {
@@ -2774,7 +2774,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Gravitation und Satelliten",
-  "beschr": "Apfel und Mond: Gravitationsgesetz, Cavendish, die Erde wiegen, Newtons Kanonenberg an der Messstation, ISS und Schwerelosigkeit, kosmische Geschwindigkeiten, geostationäre Satelliten.",
+  "beschr": "Apfel und Mond: Gravitationsgesetz, Cavendish, die Erde wiegen, Newtons Kanonenberg an der Messstation, ISS und Schwerelosigkeit, kosmische Geschwindigkeiten, geostationäre Satelliten. Etwa 35 Minuten.",
   "thema": "Himmelsmechanik",
   "schritte": [
    {
@@ -2877,7 +2877,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Ladung, Influenz und Coulombkraft",
-  "beschr": "Luftballon und Papierschnipsel: Ladung und Elementarladung, Reibungselektrizität, Elektroskop-Versuche, Influenz, Coulombsches Gesetz an der Messstation, Vergleich mit der Gravitation.",
+  "beschr": "Luftballon und Papierschnipsel: Ladung und Elementarladung, Reibungselektrizität, Elektroskop-Versuche, Influenz, Coulombsches Gesetz an der Messstation, Vergleich mit der Gravitation. Etwa 35 Minuten.",
   "thema": "Elektrostatik",
   "schritte": [
    {
@@ -2974,7 +2974,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Elektrisches Feld und Kondensator",
-  "beschr": "Feldbegriff und Feldlinien, homogenes Feld, Spannung und Arbeit, Elektronvolt, Millikan-Versuch an der Messstation, Kondensator, Faraday-Käfig, Blitzableiter und Schrittspannung.",
+  "beschr": "Feldbegriff und Feldlinien, homogenes Feld, Spannung und Arbeit, Elektronvolt, Millikan-Versuch an der Messstation, Kondensator, Faraday-Käfig, Blitzableiter und Schrittspannung. Etwa 40 Minuten.",
   "thema": "Elektrostatik",
   "schritte": [
    {
@@ -3037,7 +3037,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Magnetfelder und Lorentzkraft",
-  "beschr": "Kompass, Elementarmagnete und Feldlinien, Erdmagnetfeld, Oersted-Versuch an der Experimentierstation, Spule und Elektromagnet, Lorentzkraft und Kreisbahn an der Messstation, Polarlichter, Stellung nehmen zum Elektrosmog.",
+  "beschr": "Kompass, Elementarmagnete und Feldlinien, Erdmagnetfeld, Oersted-Versuch an der Experimentierstation, Spule und Elektromagnet, Lorentzkraft und Kreisbahn an der Messstation, Polarlichter, Stellung nehmen zum Elektrosmog. Etwa 50 Minuten.",
   "thema": "Elektromagnetismus",
   "schritte": [
    {
@@ -3110,7 +3110,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Induktion, Generator und Stromnetz",
-  "beschr": "Faradays Entdeckung, bewegter Leiter und Magnet in der Spule an der Messstation, Lenz’sche Regel mit Wirbelstrombremse und Induktionsherd, Generator mit Sinusspannung, Hochspannung und Verluste, Drehstrom, Gefahr Strom, Sicherung und FI.",
+  "beschr": "Faradays Entdeckung, bewegter Leiter und Magnet in der Spule an der Messstation, Lenz’sche Regel mit Wirbelstrombremse und Induktionsherd, Generator mit Sinusspannung, Hochspannung und Verluste, Drehstrom, Gefahr Strom, Sicherung und FI. Etwa 50 Minuten.",
   "thema": "Elektromagnetismus",
   "schritte": [
    {
@@ -3187,7 +3187,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Elektromagnetische Wellen und das Spektrum",
-  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und Fraunhofer, Stellung nehmen zu 5G.",
+  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und Fraunhofer, Stellung nehmen zu 5G. Etwa 40 Minuten.",
   "thema": "Elektromagnetische Wellen",
   "schritte": [
    {
@@ -3250,7 +3250,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Licht als Welle und Wärmestrahlung",
-  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen (Messstation), Polarisation und LCD, Planck-Kurve mit Wien und Stefan-Boltzmann (Messstation), Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂.",
+  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen (Messstation), Polarisation und LCD, Planck-Kurve mit Wien und Stefan-Boltzmann (Messstation), Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂. Etwa 50 Minuten.",
   "thema": "Elektromagnetische Wellen",
   "schritte": [
    {
@@ -3327,7 +3327,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Quantensprünge und Fotoeffekt",
-  "beschr": "Linienspektren und Bohr’sches Atommodell (Messstation Termschema), Hα und die Schnellformel 1240/E, Hallwachs-Versuch, Einsteins Photonen, E_kin = h·f − W_A im Diagramm (Messstation), Solarzelle, LED, Laser, Stellung nehmen zur Dunkelkammer.",
+  "beschr": "Linienspektren und Bohr’sches Atommodell (Messstation Termschema), Hα und die Schnellformel 1240/E, Hallwachs-Versuch, Einsteins Photonen, E_kin = h·f − W_A im Diagramm (Messstation), Solarzelle, LED, Laser, Stellung nehmen zur Dunkelkammer. Etwa 45 Minuten.",
   "thema": "Atom- und Quantenphysik",
   "schritte": [
    {
@@ -3395,7 +3395,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Welle oder Teilchen? Doppelspalt und Materiewellen",
-  "beschr": "Doppelspalt mit einzelnen Photonen, Elektronen und Molekülen (Experimentierstation), Born’sche Wahrscheinlichkeitsdeutung, Welle-Teilchen-Dualismus, de-Broglie-Wellenlänge und Elektronenmikroskop, Unbestimmtheit, Nullpunktsenergie, Tunneleffekt mit Tom an der Wand, Stellung nehmen zur Quantentechnik.",
+  "beschr": "Doppelspalt mit einzelnen Photonen, Elektronen und Molekülen (Experimentierstation), Born’sche Wahrscheinlichkeitsdeutung, Welle-Teilchen-Dualismus, de-Broglie-Wellenlänge und Elektronenmikroskop, Unbestimmtheit, Nullpunktsenergie, Tunneleffekt mit Tom an der Wand, Stellung nehmen zur Quantentechnik. Etwa 45 Minuten.",
   "thema": "Atom- und Quantenphysik",
   "schritte": [
    {
@@ -3467,7 +3467,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Lichtuhr, Zeitdilatation und Längenkontraktion",
-  "beschr": "Relativitätsprinzip, Äther und Michelson-Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr als Messstation (Ticks zählen, τ bestimmen), Alpha Centauri und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“.",
+  "beschr": "Relativitätsprinzip, Äther und Michelson-Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr als Messstation (Ticks zählen, τ bestimmen), Alpha Centauri und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“. Etwa 50 Minuten.",
   "thema": "Relativitätstheorie",
   "schritte": [
    {
@@ -3544,7 +3544,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "E = m·c², GPS und Schwarze Löcher",
-  "beschr": "Dynamische Masse mit dem Beschleuniger als Messstation, E = m·c² (Sonne, Kraftwerk, 1 g), Äquivalenzprinzip mit Mini-Experiment, Uhren im Gravitationsfeld und GPS (Messstation), gekrümmter Raum, Lichtablenkung 1919, Schwarzschild-Radius, Stellung nehmen zu Atombombe und Staubsauger.",
+  "beschr": "Dynamische Masse mit dem Beschleuniger als Messstation, E = m·c² (Sonne, Kraftwerk, 1 g), Äquivalenzprinzip mit Mini-Experiment, Uhren im Gravitationsfeld und GPS (Messstation), gekrümmter Raum, Lichtablenkung 1919, Schwarzschild-Radius, Stellung nehmen zu Atombombe und Staubsauger. Etwa 45 Minuten.",
   "thema": "Relativitätstheorie",
   "schritte": [
    {
@@ -3612,7 +3612,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft",
-  "beschr": "Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“ (Maturafrage).",
+  "beschr": "Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“ (Maturafrage). Etwa 50 Minuten.",
   "thema": "Astrophysik",
   "schritte": [
    {
@@ -3689,7 +3689,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm",
-  "beschr": "Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub. Maturafragen 16A und 16B.",
+  "beschr": "Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub. Maturafragen 16A und 16B. Etwa 45 Minuten.",
   "thema": "Astrophysik",
   "schritte": [
    {
