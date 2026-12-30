@@ -115,10 +115,8 @@ const SK_KURZ = {
     ' aus der Animation'
   ],
   'v-m7-normalverteilung': [
-    ' Verändere γ:',
-    ['Wähle einen Bereich und verändere σ: Der Anteil bleibt gleich.', 'Der Anteil bleibt bei jedem σ gleich:'],
-    [', in der Animation sind es die roten Punkte', ', im Bild sind es die roten Punkte'],
-    ['Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:', 'Drei Fälle, wie im Wahrscheinlichkeitsrechner:']
+    ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
+    '¶Probier alle drei Fälle aus'
   ],
   'v-m8-kurvendiskussion': [
     ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
@@ -282,11 +280,11 @@ const SK_FOTO = {
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
   trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
-  glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
-  sigmaregeln: { t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
-  nvrechner: { t: 'Masse der Äpfel mit μ = 180 g und σ = 20 g. Grün: die Fläche links von a = 150 g.' },
-  quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
-  nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
+  glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
+  sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
+  nvrechner: { weg: true },
+  quantil: { weg: true },
+  nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },

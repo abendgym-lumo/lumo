@@ -13062,6 +13062,21 @@ BILDER['bi-param']={w:280,h:178,mw:230,neben:true,alt:'Graph von f(x) = x² + c.
 BILDER['bi-eins']={w:280,h:128,mw:240,neben:true,alt:'Die Gerade y = 1 verläuft waagrecht in der Höhe 1. Mit der x-Achse schließt sie von 1 bis 4 ein grünes Rechteck ein, 3 breit und 1 hoch.',svg:()=>biSk({G:98,L:30,a:82,b:238,von:30,bis:256,f:x=>52,x:[[82,'1'],[238,'4']],
  t:svgT(22,52,'1',{s:19,b:1,a:'end'})+svgT(232,36,'y = 1',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(160,78,'3 · 1 = 3',{s:19,b:1,a:'middle'})})};
 /* Ende patch509 */
+/* patch510: Skizzen zur Normalverteilung */
+const nvGl=(c,sg,h,G,u,v,n=60)=>Array.from({length:n+1},(_,i)=>{const x=u+(v-u)*i/n;return x.toFixed(1)+','+(G-h*Math.exp(-0.5*((x-c)/sg)**2)).toFixed(1)}).join(' '),
+ nvFl=(c,sg,h,G,u,v,o=.35)=>`<polygon points="${u},${G} ${nvGl(c,sg,h,G,u,v)} ${v},${G}" fill="#2ecc71" fill-opacity="${o}"/>`,
+ nvLi=(c,sg,h,G,u,v,w=2.6)=>`<polyline points="${nvGl(c,sg,h,G,u,v)}" fill="none" stroke="#1f4e9e" stroke-width="${w}"/>`;
+BILDER['nv-allg']={w:290,h:170,mw:250,alt:'Glockenkurve: Das Maximum liegt bei μ, die beiden Wendestellen liegen im Abstand σ links und rechts davon. Die ganze Fläche ist 1.',svg:()=>{const G=138,c=145,q=44,h=116,y=G-h*Math.exp(-0.5);
+ return nvFl(c,q,h,G,8,282)+nvLi(c,q,h,G,8,282)+svgL(6,G,284,G,'#444',1.8)+svgL(c,G,c,G-h,'#555',1.4,'4 3')+[c-q,c+q].map(x=>svgL(x,G,x,y,'#555',1.4,'4 3')).join('')
+ +maszPf(c-q,y,c,y,'#8e24aa',{w:1.8,k:9,b:3.4})+maszPf(c,y,c+q,y,'#8e24aa',{w:1.8,k:9,b:3.4})+[c-q,c+q].map(x=>`<circle cx="${x}" cy="${y.toFixed(1)}" r="4.6" fill="#c0392b"/>`).join('')
+ +svgT(c-q/2,y-7,'σ',{s:17,b:1,a:'middle',c:'#8e24aa'})+svgT(c+q/2,y-7,'σ',{s:17,b:1,a:'middle',c:'#8e24aa'})+svgT(c,G-22,'Fläche 1',{s:15,b:1,a:'middle',bg:'#c1efd3'})
+ +svgT(c,G+22,'μ',{s:18,b:1,a:'middle'})+svgT(c-q,G+22,'μ − σ',{s:15,a:'middle'})+svgT(c+q,G+22,'μ + σ',{s:15,a:'middle'})}};
+BILDER['nv-sigma']={w:330,h:222,mw:290,alt:'Glockenkurve mit drei Bereichen um μ: Zwischen μ − σ und μ + σ liegen 68,3 Prozent, zwischen μ − 2σ und μ + 2σ 95,4 Prozent, zwischen μ − 3σ und μ + 3σ 99,7 Prozent der Fläche.',svg:()=>{const G=112,c=132,q=36,h=96;
+ return[3,2,1].map(k=>nvFl(c,q,h,G,c-k*q,c+k*q,.25)).join('')+nvLi(c,q,h,G,8,256)+svgL(6,G,260,G,'#444',1.8)+svgT(c,G+17,'μ',{s:16,b:1,a:'middle'})
+ +[1,2,3].map(k=>{const y=G+18+k*27;return svgL(c-k*q,G,c-k*q,y+4,'#777',1.1,'3 3')+svgL(c+k*q,G,c+k*q,y+4,'#777',1.1,'3 3')+maszPf(c-k*q,y,c+k*q,y,'#1e8449',{w:1.8,k:9,b:3.4})+svgT(c,y-5,['68,3 %','95,4 %','99,7 %'][k-1],{s:15,b:1,a:'middle',c:'#1e8449',bg:'#eef2ff'})+svgT(c+3*q+12,y+5,'μ ± '+(k>1?k:'')+'σ',{s:15})}).join('')}};
+BILDER['nv-flaechen']={w:390,h:112,mw:390,alt:'Drei Glockenkurven: grün die Fläche links von a, die Fläche rechts von a und die Fläche zwischen a und b.',svg:()=>{const G=74,q=19,h=62;
+ return[['links von a',-60,15,[[15,'a']]],['rechts von a',15,60,[[15,'a']]],['zwischen a und b',-14,22,[[-14,'a'],[22,'b']]]].map(([t,u,v,m],i)=>{const c=65+i*130;return nvFl(c,q,h,G,c+Math.max(u,-56),c+Math.min(v,56),.45)+nvLi(c,q,h,G,c-56,c+56,2.2)+svgL(c-58,G,c+58,G,'#444',1.6)+m.map(([d,b])=>svgL(c+d,G,c+d,G-h*Math.exp(-0.5*(d/q)**2),'#1e8449',1.6)+svgT(c+d,G+15,b,{s:15,b:1,a:'middle'})).join('')+svgT(c,G+33,t,{s:14,a:'middle'})}).join('')}};
+/* Ende patch510 */
 /* patch361: Glücksrad rot, blau, grün */
 BILDER['rad-rbg']={w:300,h:300,mw:200,alt:'Glücksrad mit drei Feldern: rot mit 150° und 0 €, blau mit 120° und 1 €, grün mit 90° und 4 €. Oben sitzt der Zeiger.',svg:()=>{const cx=150,cy=162,r=128,pt=(phi,q)=>[cx+q*Math.sin(phi*Math.PI/180),cy-q*Math.cos(phi*Math.PI/180)].map(v=>v.toFixed(1)),D='#2c3e50';let s='',a=30;
  [['0 €',150,'#f1a9a0'],['1 €',120,'#aed6f1'],['4 €',90,'#a9dfbf']].forEach(([t,g,c])=>{const b=a+g,m=pt((a+b)/2,r*0.76),w=pt((a+b)/2,r*0.36);s+=`<path d="M${cx} ${cy} L${pt(a,r).join(' ')} A${r} ${r} 0 0 1 ${pt(b,r).join(' ')} Z" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${pt(a+5,24).join(' ')} A24 24 0 0 1 ${pt(b-5,24).join(' ')}" fill="none" stroke="${D}" stroke-width="1.6"/>`+svgT(m[0],+m[1]+9,t,{s:27,b:1,a:'middle'})+svgT(w[0],+w[1]+7,g+'°',{s:21,b:1,a:'middle',c:D});a=b});
@@ -14152,10 +14167,8 @@ const SK_KURZ = {
     ' aus der Animation'
   ],
   'v-m7-normalverteilung': [
-    ' Verändere γ:',
-    ['Wähle einen Bereich und verändere σ: Der Anteil bleibt gleich.', 'Der Anteil bleibt bei jedem σ gleich:'],
-    [', in der Animation sind es die roten Punkte', ', im Bild sind es die roten Punkte'],
-    ['Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:', 'Drei Fälle, wie im Wahrscheinlichkeitsrechner:']
+    ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
+    '¶Probier alle drei Fälle aus'
   ],
   'v-m8-kurvendiskussion': [
     ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
@@ -14319,11 +14332,11 @@ const SK_FOTO = {
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
   trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
-  glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
-  sigmaregeln: { t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
-  nvrechner: { t: 'Masse der Äpfel mit μ = 180 g und σ = 20 g. Grün: die Fläche links von a = 150 g.' },
-  quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
-  nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
+  glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
+  sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
+  nvrechner: { weg: true },
+  quantil: { weg: true },
+  nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
