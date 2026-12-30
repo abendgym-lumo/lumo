@@ -43,39 +43,42 @@ const SK_KURZ = {
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
   ],
   'v-m6-ableitungsregeln': [
-    ' Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.',
-    '¶Im nächsten Schritt suchst du mit dem Werkzeug',
-    ['**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', '**Und beim Sinus?** Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
+    ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
+    '¶Zieh P an verschiedene Stellen und vergleiche',
+    ['Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', 'Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
   ],
   'v-m6-ableitung-anwenden': [
-    ['**Zieh P auf t = 2. Wie steil ist die Tangente dort?**', '**Wie steil ist die Tangente an der Stelle t = 2?**'],
-    ['Wähl in der Animation x² − 4x. Für welche x liegt', 'Beispiel f(x) = x² − 4x: Für welche x liegt'],
-    [' **Stell den Regler auf k = 24.**', ' Im Bild ist k = 24.'],
-    ' Wähl in der Animation x² − 4x und prüfe es.',
+    ['Zieh den Regler langsam von links nach rechts oder drück „Abspielen“. Die grüne', 'Die grüne'],
+    [' **Stell den Regler auf k = 15.**', ' Im Bild ist k = 15.'],
     '¶Vergrößere den Schritt Δt'
   ],
   'v-m6-graphisch-ableiten': [
-    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.', 'Zeichne den Graphen von f′ selbst.'],
+    '¶[[Bild fskizzefertig]]',
+    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]', '[[Animation fskizze]]\n\nGegeben ist der Graph von f mit f(x) = −x² + 4x. **Zeichne in das untere Feld den Graphen von f′.** Das Bild zeigt schon, wo die Tangente waagrecht ist und wo f steigt oder fällt.'],
     ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
-    ' Zieh den Regler für die Höhe am Start:'
+    ' Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]',
+    ['nur den Graphen der Steigung h′:\n\n[[Grafik 1]]', 'nur den Graphen der Steigung h′, im Bild oben:\n\n[[Animation fausfstrich]]']
   ],
   'v-m6-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
-    ' Probier es in der Animation mit dem Knopf x³ aus.',
-    '¶Mit den Reglern änderst du die Funktion',
-    'Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.',
-    ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung'],
-    ' Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.'
+    ['Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es grün, so ist die Steigung E′(t) positiv. Ist es rot, so ist sie negativ.', 'Wo die Zahl wächst, ist die Steigung E′(t) positiv. Wo sie abnimmt, ist die Steigung negativ.'],
+    '¶Mit „E″ einblenden“ siehst du den Graphen von E″',
+    'Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.',
+    '¶**Passt der NEW-Trick auch bei anderen Funktionen?**',
+    '¶Ja. Drück „NEW einblenden“',
+    ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung']
   ],
   'v-m6-zufallsvariable': [
-    ' Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt.',
     ' Würfle 10-mal, dann 100-mal, dann 1000-mal.'
   ],
   'v-m6-erwartungswert': [
+    ['| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |\n\n~ μ', '~ μ'],
+    ['| k | 0 | 12 | Σ |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |\n\n~ μ', '~ μ'],
+    ['+ (3 − 2)² · [[1 | 3]]\n~  + (6', '+ (3 − 2)² · [[1 | 3]] + (6'],
     ' Drehe beide je 100-mal und vergleiche die Kurven ganz unten.'
   ],
   'v-m6-funktionen-aufsuchen': [
-    ['Unter dem Graphen steht die Gleichung mit den eingestellten Zahlen. Der Punkt wird **genau dann** grün, wenn die Gleichung stimmt. Darum muss man', 'Der Punkt liegt **genau dann** auf dem Graphen, wenn die Gleichung stimmt. Darum muss man']
+    '¶Stelle mit dem Regler k so ein, dass der Graph',
+    ['Man muss aber nicht probieren: Man kann die Gleichung lösen.', 'Man muss nicht probieren: Man kann die Gleichung lösen.']
   ],
   'v-m6-kombinatorik': [
     ' Stell in der Simulation k = 2 ein.',
@@ -84,7 +87,6 @@ const SK_KURZ = {
   ],
   'v-m6-binomialverteilung': [
     ' Probier ein paar Serien aus.',
-    ' Stell es in der Simulation ein.',
     '¶[[Animation basketball-pfad]]',
     ['Genauso geht es für jede Trefferzahl k:', 'Genauso geht es für jede Trefferzahl k.'],
     '¶| k | P(X = k) |\n| 10 |'
@@ -152,6 +154,8 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M6 */
+  differenzen: { neben: true, t: 'Die Punkte zeigen x₀, x₁, x₂, … Violett: das Gleichgewicht.' },
   /* M4 Winkelfunktionen */
   wfsinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { neben: true, k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
@@ -233,7 +237,7 @@ const SK_FOTO = {
   spitzeschaft: { neben: true, k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Gegenvektor [[→CB]] ist etwas versetzt daneben gezeichnet.' },
   histogramm: { neben: true, t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
-  ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [5], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
@@ -247,25 +251,29 @@ const SK_FOTO = {
   'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
   'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
-  steigungsuche: { sl: [24] },
-  linearisierung: { sl: [2], t: 'Blau das Modell, lila die Tangente in P: So ginge es weiter, wenn es ab P gleichmäßig weiterginge. Rot der Unterschied nach dem Schritt Δt.' },
-  wanderung: { sl: [7] },
-  fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
-  monotonie: { sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt. Darunter die Vorzeichenleiste der Ableitung.' },
-  kruemmung: { sl: [3] },
-  parameterwahl: { sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
-  bedingungen: { k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0. Erst wenn es so viele Bedingungen wie Parameter gibt, bleibt genau eine Funktion übrig.' },
-  wuerfeln: { k: '1 000-mal', t: 'Nach 1000 Würfen: Die relativen Häufigkeiten (blau) liegen nahe bei den Wahrscheinlichkeiten (schwarz). Unten nähert sich die relative Häufigkeit der Sechser der Wahrscheinlichkeit an.' },
-  augensumme: { neben: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
-  mittelwert: { k: '1 000-mal', t: 'Nach 1000 Drehungen: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz). Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
+  steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
+  linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
+  wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
+  fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
+  fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
+  monotonie: { neben: true, sl: [15], t: 'Grün: Der Graph steigt. Rot: Der Graph fällt.' },
+  kurvenfahrt: { neben: true, vor: 2 },
+  kruemmung: { nurHinweis: true, /* die Rechnung in 6.8 zeigt den Graphen schon */ sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
+  kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },
+  parameterwahl: { nurHinweis: true /* derselbe Graph steht schon bei „Worum geht es?“ */ },
+  bedingungen: { neben: true, vor: 3, k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0.' },
+  wuerfeln: { neben: true, k: '1 000-mal', t: 'Nach 1000 Würfen: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
+  augensumme: { nurHinweis: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
+  mittelwert: { neben: true, k: '1 000-mal', t: 'Nach 1000 Drehungen: Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
   'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
-  auswahl: { k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams. Jedes Team kommt gleich oft vor.' },
-  minilotto: { k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Der blaue Balken zeigt die relative Häufigkeit, der schwarze Strich die Wahrscheinlichkeit.' },
-  basketball: { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
+  auswahl: { neben: true, k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams.' },
+  weglassen: { neben: true, k: [], ms: 600, t: 'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist.' },
+  minilotto: { neben: true, vor: 1, k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Balken: relative Häufigkeit.' },
+  basketball: { neben: true, k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
   'basketball-pfad': { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern und 2 Fehlwürfen. Unter jedem Wurf steht seine Wahrscheinlichkeit.' },
-  'basketball-verteilung': { k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
-  'basketball-sigma': { k: '1 000 Serien', t: '1000 Serien: Das orange Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
+  'basketball-verteilung': { neben: true, k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
+  'basketball-sigma': { neben: true, k: '1 000 Serien', t: '1000 Serien: Das violette Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
   /* M7 */
   stammprobe: { weg: true },
   stammgraph2: { k: 'Ganzen Graphen', sl: [3] },

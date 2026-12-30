@@ -1587,7 +1587,7 @@ Ein Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder z
 
 [[Klick]]
 
-Die Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:
+Die Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsfunktion:
 
 | k | 0 | 5 | 10 | Σ |
 | P(X = k) | 0,7 | 0,2 | 0,1 | 1 |
@@ -1607,13 +1607,14 @@ Wie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ 
 ~ σ = √11 ≈ 3,32 €
 
 > **Zufallsvariable, Erwartungswert und Standardabweichung**
-> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.
-> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:
+> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Wahrscheinlichkeitsfunktion schreibt man als Tabelle k | P(X = k), die Summe ist 1.
+> Erwartungswert μ = E(X):
 > ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …
+> Auf lange Sicht pendelt sich der Durchschnitt der Werte von X bei μ ein.
 > Varianz und Standardabweichung:
 > ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …
 > ~ σ = √V(X)
-> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz.""")
+> Ein Spiel ist fair, wenn der erwartete Reingewinn 0 ist, also E(Auszahlung) = Einsatz.""")
 
 g_bin = {'x': 'k (richtig geraten)', 'y': 'P(X = k)', 'xmin': -0.5, 'xmax': 8.5, 'ymin': 0, 'ymax': 0.3, 'xstep': 1, 'ystep': 0.05, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7, 8],
          'kurven': [{'stab': True, 'p': [[0, 0.056], [1, 0.188], [2, 0.282], [3, 0.25], [4, 0.146], [5, 0.058], [6, 0.016], [7, 0.003], [8, 0.0004]]}],
@@ -1666,8 +1667,8 @@ A(TK, ['m8-ws-kontext-heuschnupfen', 'm8-ws-tr-ampeln', 'm8-ws-tr-flug'])
 A(MT, ['m6-b-modell', 'm6-b-term', 'm8-ws-binom-erw', 'm8-ws-binom-param', 'm8-ws-mt-fair-param', 'm8-ws-mt-t2-kontrolle'])
 PFAD('wahrscheinlichkeit', 'Wahrscheinlichkeit und Binomialverteilung',
      'Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert und Standardabweichung, Binomialverteilung (WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
-     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=1,
-     neu='Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.',
+     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=2,
+     neu='Fassung 2: Begriffe wie in M6: Wahrscheinlichkeitsfunktion, Reingewinn, Bedeutung des Erwartungswerts. Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.',
      pkv=1, pkneu='Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).')
 
 # ---------------------------------------------------------------- 15 Normalverteilung (neu ab Mai 2027)

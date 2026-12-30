@@ -41,7 +41,7 @@ function skPlatz(t, basis) {
 }
 const skDu = h => h.replace(/<div class="small"><i>Zeichnen Sie[^<]*<\/i><\/div>/g, '').replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
 /* Interaktive Sekante/Tangente: geht am Papier nicht */
-const skNurSchirm = t => !!t.graph?.sekante;
+const skNurSchirm = t => !!t.graph?.sekante && !t.papier; /* papier: eigener Angabetext fürs Papier, ohne das Diagramm zum Verschieben */
 function skZuord(t, I) {
   const R = zuordR(t);
   return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder || (t.fest && R.every(x => /^Graph [A-D]$/.test(x))) ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
@@ -54,7 +54,7 @@ function skMc(t, I) {
   /* Vektoren und Brüche als Antworten nebeneinander: untereinander sind sie doppelt so hoch */
   /* Vektoren mit drei Koordinaten sind am Papier nur so breit wie ihre längste Koordinate */
   const breit = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[vek ([^;\]]*);([^;\]]*);([^;\]]*)\]\]/g, (m, p, q, r) => '(' + [p, q, r].map(z => z.trim()).sort((u, v) => v.length - u.length)[0] + ')').replace(/\[\[|\]\]/g, '').length));
-  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
+  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= (breit <= 12 ? 2 : 3)) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, t.platz || 30)}`;
   return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? `<div class="sk-tab${t.opts.filter(x => tplRaw(x, I.vals, {}).length > 74).length > 2 ? ' sk-unten' : ''}">` : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
@@ -114,7 +114,7 @@ function skPapier(pf, s) {
 function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
-  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)( →)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
+  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
     .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`); /* „k < 1“ bricht nicht um */
 }
 /* Bildtexte ohne Bedienungshinweise (Zieh …, Drück …) */
@@ -173,20 +173,25 @@ async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
     const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
-    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); /* neben: Bild rechts, der folgende Text links */
-    f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
+    f.innerHTML = h + `<figcaption>${h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  if (t.erg) return t.erg; /* eigener Text für die Ergebnisliste, z. B. ≈ 13,3 h statt 40/3 */
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
-  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−') + (t.eh ? '\u00a0' + t.eh : ''); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
+  /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */
+  if (t.typ === 'tabelle' && t.formel && t.tab.every(r => r.length < 4 && /^\?/.test(r[1]))) /* skErgebnisse setzt die Formeln */ return t.tab.map(r => (String(tbShow(r[1], I)).replace(/^-(?=\d)/, '−') + (/^(°|%|€|[A-Za-z²³/]+)/.test(r[2] || '') && !/^mal/.test(r[2]) ? (r[2] === '°' ? '' : '\u00a0') + r[2] : ''))).join('; ');
+  if (t.typ === 'tabelle' && t.spalten) return t.tab[0].slice(1).map((c, j) => `${t.tab[0][0]} = ${tbShow(c, I)}: ` + t.tab.slice(1).map(r => tbShow(r[j + 1], I)).join(', ')).join('; ');
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
-  if (t.typ === 'zuord') return [...e.matchAll(/→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
+  if (t.typ === 'zuord') return [...e.matchAll(t.vor ? /(?:^|[\s>])([A-H]) (?=ist |hat )/g : /→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
   return e;
 }
 function skErgebnisse(pf, L) {
@@ -219,7 +224,7 @@ function skBlatt() {
     const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t.papier ? { ...t, text: t.papier, graph: undefined } : t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
       if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
@@ -252,11 +257,18 @@ function skZaehle() {
   const n = skSeiten(b, () => skAnz(b));
   o.textContent = `ca. ${n} ${n === 1 ? 'Seite' : 'Seiten'}${n > 1 ? `, beidseitig ${Math.ceil(n / 2)} ${n < 3 ? 'Blatt' : 'Blätter'}` : ''}`;
 }
+/* Zahlentabelle: rechts von der ersten Spalte stehen nur Zahlen, Brüche, Punkte oder kurze Terme, keine Wörter */
+const skZahlen = R => R.length > 1 && R.slice(1).every(r => [...r.cells].slice(1).every(c => {
+  const k = c.cloneNode(true); k.querySelectorAll('.wzt,.sr-only').forEach(e => e.remove());
+  const x = k.textContent.trim(); return x.length <= 18 && !/[A-Za-zÄÖÜäöüß\u00ad]{4}/.test(x);
+}));
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
   b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if ([...R[0].cells].slice(1).every(c => /^[[(][^\]]*;[^\]]*[\])]$/.test(c.textContent.trim()))) t.classList.add('sk-mitte'); /* Kopf mit Intervallen: Bereiche-Tabelle, alles mittig */
+    if (skZahlen(R)) t.classList.add('sk-mitte'); /* Zahlentabelle: alles mittig unter dem Kopf (Johannes, 30.12.) */
     if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
@@ -276,7 +288,8 @@ function skSeiten(b, f) {
 /* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
-  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben', L = [];
+  /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
+  const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg[aria-label^="Graph steigt immer schneller"])', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });
@@ -300,6 +313,17 @@ function skHalt(b) {
 }
 /* Kein Zeilenumbruch zwischen Zahl, Malpunkt und Vektor: „t · r“ bleibt im Fließtext beisammen */
 function skFest(b) {
+  /* patch337: Umbrüche nicht mitten in Formeln, Punkten und Einheiten (Tabellen und Rechnungen regeln das selbst) */
+  if (typeof umbr === 'function') {
+    const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('table,svg,.rech,script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), T = [];
+    while (w.nextNode()) T.push(w.currentNode);
+    T.forEach(n => { const x = umbr(n.data); if (x !== n.data) n.data = x; });
+  }
+  /* kurzer Schluss nach Bruch oder Binomialkoeffizient („= −8.“) bleibt in derselben Zeile */
+  b.querySelectorAll('.frac,.binom:not(.vek)').forEach(e => {
+    const n = e.nextSibling, m = n?.nodeType === 3 && !e.closest('table,.rech,svg,.sk-fest') && n.data.match(/^\u00a0[=≈<>≤≥·+−]\u00a0\S{1,12}/); if (!m) return;
+    const f = document.createElement('span'); f.className = 'sk-fest'; e.before(f); f.append(e, m[0]); n.data = n.data.slice(m[0].length);
+  });
   b.querySelectorAll('.binom.vek,.vpf').forEach(e => {
     const v = e.previousSibling, m = v?.nodeType === 3 && v.data.match(/(?:[^\s(]*[ \u00a0])?[·+−=∥⊥][ \u00a0]$/); if (!m) return;
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
