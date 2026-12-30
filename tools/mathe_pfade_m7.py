@@ -564,7 +564,8 @@ g_trap = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'y
           'kurven': [{'name': 'f(x) = 2x', 'f': '2*x', 'von': 0, 'bis': 4, 'fuell': {'von': 1, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}}],
           'marken': [{'x': 1, 'y': 2, 't': '(1 | 2)', 'pos': 'l'}, {'x': 3, 'y': 6, 't': '(3 | 6)', 'pos': 'l'}],
           'unter': 'Die Fläche zwischen Graph und x-Achse von 1 bis 3'}
-g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': 0, 'xmax': 5, 'xstep': 1, 'ymin': 0, 'ymax': 5, 'ystep': 1, 'neben': True,
+g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': -0.5, 'xmax': 5, 'xticks': [], 'ymin': -0.5, 'ymax': 5, 'yticks': [], 'neben': True,
+         'stellen': [{'x': 0, 'n': 'x₁', 'z': 1, 'pos': 'ur'}, {'x': 4, 'n': 'x₂', 'z': 1, 'pos': 'u'}],
          'kurven': [{'name': 'f(x) = 4x − x²', 'f': '4*x-x^2', 'von': 0, 'bis': 4, 'fuell': {'von': 0, 'bis': 4, 'farbe': GRUEN, 'deck': 0.35}}],
          'unter': 'Das Scheunentor im Koordinatensystem'}
 
@@ -649,6 +650,8 @@ Der Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (
 ~ 4x − x² = 0
 ~ x · (4 − x) = 0
 ~ x₁ = 0, x₂ = 4
+
+[[Zeig]]
 
 Das Tor ist 4 m breit.
 

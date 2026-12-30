@@ -20124,18 +20124,32 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Scheunentor",
-    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens.\n\n[[Bild scheune]]\n\nDer Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).\n\n**Wie breit ist das Tor am Boden? Berechne dann den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Breite:** Am Boden ist f(x) = 0. Heb x heraus, dann hilft der Produkt-Null-Satz:\n\n~ 4x − x² = 0\n~ x · (4 − x) = 0\n~ x₁ = 0, x₂ = 4\n\nDas Tor ist 4 m breit.\n\n**Fläche:** Die Nullstellen sind die Grenzen des Integrals:\n\n~> A = [[∫ 0 bis 4]] (4x − x²) dx\n~ = [[Strich]] 2x² − [[x³ | 3]] [[Strich 0 bis 4]]\n~ = (2 · 4² − [[4³ | 3]]) − 0\n~ = 32 − [[64 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\nZum Vergleich: Ein Quadrat mit 4 m Seitenlänge hat 16 m².",
+    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens.\n\n[[Bild scheune]]\n\nDer Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).\n\n**Wie breit ist das Tor am Boden? Berechne dann den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Breite:** Am Boden ist f(x) = 0. Heb x heraus, dann hilft der Produkt-Null-Satz:\n\n~ 4x − x² = 0\n~ x · (4 − x) = 0\n~ x₁ = 0, x₂ = 4\n\n[[Zeig]]\n\nDas Tor ist 4 m breit.\n\n**Fläche:** Die Nullstellen sind die Grenzen des Integrals:\n\n~> A = [[∫ 0 bis 4]] (4x − x²) dx\n~ = [[Strich]] 2x² − [[x³ | 3]] [[Strich 0 bis 4]]\n~ = (2 · 4² − [[4³ | 3]]) − 0\n~ = 32 − [[64 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\nZum Vergleich: Ein Quadrat mit 4 m Seitenlänge hat 16 m².",
     "graphs": [
      {
       "x": "x in m",
       "y": "f(x) in m",
-      "xmin": 0,
+      "xmin": -0.5,
       "xmax": 5,
-      "xstep": 1,
-      "ymin": 0,
+      "xticks": [],
+      "ymin": -0.5,
       "ymax": 5,
-      "ystep": 1,
+      "yticks": [],
       "neben": true,
+      "stellen": [
+       {
+        "x": 0,
+        "n": "x₁",
+        "z": 1,
+        "pos": "ur"
+       },
+       {
+        "x": 4,
+        "n": "x₂",
+        "z": 1,
+        "pos": "u"
+       }
+      ],
       "kurven": [
        {
         "name": "f(x) = 4x − x²",
