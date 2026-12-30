@@ -1446,7 +1446,13 @@ g_feder = {'x': 's in m', 'y': 'F in N', 'xmin': 0, 'xmax': 0.6, 'xstep': 0.1, '
            'neben': True, 'unter': 'Die nötige Kraft wächst gleichmäßig mit der Dehnung s.'}
 g_regen = {'x': 't in min', 'y': 'z in L/min', 'xmin': 0, 'xmax': 22, 'xstep': 2, 'ymin': 0, 'ymax': 35, 'ystep': 5, 'neben': True,
            'kurven': [{'name': 'z', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 20, 'fuell': {'von': 0, 'bis': 20, 'farbe': '#5dade2', 'deck': 0.5}}],
-           'unter': 'Die blaue Fläche ist das Wasser, das dazukommt.'}
+           'kasten': {'x': [8, 10], 'y': [10, 15], 'tx': '2 min', 'ty': '5 L/min'},
+           'unter': 'Die blaue Fläche ist das Wasser, das dazukommt. Ein Kästchen ist 2 min · 5 L/min = 10 L.'}
+g_handy = {'x': 't in h', 'y': 'I in mA', 'xmin': 0, 'xmax': 3, 'xstep': 0.5, 'ymin': 0, 'ymax': 2500, 'ystep': 500, 'neben': True,
+           'kurven': [{'f': '2000', 'von': 0, 'bis': 1.5, 'farbe': '#1f4e9e', 'strich': '', 'fuell': {'von': 0, 'bis': 1.5, 'farbe': '#2ecc71', 'deck': 0.36}},
+                      {'name': 'I', 'f': '5000-2000*x', 'von': 1.5, 'bis': 2.5, 'farbe': '#1f4e9e', 'strich': '', 'fuell': {'von': 1.5, 'bis': 2.5, 'farbe': '#2ecc71', 'deck': 0.36}}],
+           'kasten': {'x': [0.5, 1], 'y': [500, 1000], 'tx': '0,5 h', 'ty': '500 mA'},
+           'unter': 'Stromstärke beim Laden eines Handys (vereinfacht)'}
 g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25, 'neben': True,
           'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
           'marken': [{'x': 0.79, 'y': 0.5, 't': 'einatmen', 'pos': 'o', 'punkt': False}, {'x': 2.36, 'y': -0.5, 't': 'ausatmen', 'pos': 'u', 'punkt': False}],
@@ -1558,7 +1564,7 @@ T('Wasser im Tank', """Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem T
 
 [[Grafik 1]]
 
-Die Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:
+Die Einheit „Liter **pro Minute**“ verrät: z ist eine Änderungsrate. Das Integral sagt, wie viel Wasser dazukommt:
 
 ~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 400 Liter
 
@@ -1572,7 +1578,39 @@ Die Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie v
 > ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt
 > Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.""", [g_regen])
 
-A('Übung 3', ['m7-ra-baum', 'm7-ra-ausdruck'])
+T('Schau auf die Einheit', """Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).
+
+[[Grafik 1]]
+
+**Was bedeutet die Fläche unter dem Graphen?**
+
+[[Klick]]
+
+Schau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:
+
+~ 0,5 h · 500 mA = 250 mAh
+
+Die Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.
+
+[[Klick]]
+
+**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:
+
+~ 16 · 250 = 4 000 mAh
+
+[[Klick]]
+
+> **Matura-Tipp: Schau auf die Einheit**
+> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.
+> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.
+> | y-Achse | x-Achse | Fläche |
+> | m/s | s | m (Weg) |
+> | kW | h | kWh (Energie) |
+> | N | m | N · m = J (Arbeit) |
+> | L/min | min | L (Wasser\u00admenge) |
+> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.""", [g_handy])
+
+A('Übung 3', ['m7-ra-schritte', 'm7-ra-ausdruck', 'm7-ra-baum'])
 
 T('Zufluss und Abfluss', """Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate
 
@@ -1619,7 +1657,7 @@ T('Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,
 
 [[Klick]]
 
-Jetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:
+Liter **pro Sekunde**: z ist die Änderungsrate von V. Jetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:
 
 ~ V(t) = ∫ 0,5 · sin(2t) dt = −0,25 · cos(2t) + C
 
@@ -1653,7 +1691,7 @@ T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten G
 | Integral einer Änderungsrate | Gesamtänderung der Größe |
 | neuer Bestand | alter Bestand + Integral der Rate |
 | Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |
-| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |
+| Einheit der Fläche | Einheit der y-Achse · Einheit der x-Achse, z. B. kW · h = kWh |
 | mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |
 
 **Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh).""")
@@ -1661,7 +1699,7 @@ T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten G
 A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-pvparam', 'm7-ra-st-zuord', 'm7-ra-st-becken'])
 
 PFADE.append({'id': 'v-m7-aenderungsraten', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
+              'neu': 'Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
               'titel': 'Weitere Anwendungen des Integrals',
               'beschr': 'Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).',
               'schritte': _s})

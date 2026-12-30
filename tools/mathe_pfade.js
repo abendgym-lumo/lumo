@@ -8007,7 +8007,7 @@
   "id": "v-m7-aenderungsraten",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
+  "neu": "Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
   "titel": "Weitere Anwendungen des Integrals",
   "beschr": "Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).",
   "schritte": [
@@ -8115,7 +8115,7 @@
    {
     "typ": "text",
     "titel": "Wasser im Tank",
-    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
+    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Einheit „Liter **pro Minute**“ verrät: z ist eine Änderungsrate. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
     "graphs": [
      {
       "x": "t in min",
@@ -8141,7 +8141,79 @@
         }
        }
       ],
-      "unter": "Die blaue Fläche ist das Wasser, das dazukommt."
+      "kasten": {
+       "x": [
+        8,
+        10
+       ],
+       "y": [
+        10,
+        15
+       ],
+       "tx": "2 min",
+       "ty": "5 L/min"
+      },
+      "unter": "Die blaue Fläche ist das Wasser, das dazukommt. Ein Kästchen ist 2 min · 5 L/min = 10 L."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Schau auf die Einheit",
+    "text": "Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).\n\n[[Grafik 1]]\n\n**Was bedeutet die Fläche unter dem Graphen?**\n\n[[Klick]]\n\nSchau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:\n\n~ 0,5 h · 500 mA = 250 mAh\n\nDie Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.\n\n[[Klick]]\n\n**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:\n\n~ 16 · 250 = 4 000 mAh\n\n[[Klick]]\n\n> **Matura-Tipp: Schau auf die Einheit**\n> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.\n> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.\n> | y-Achse | x-Achse | Fläche |\n> | m/s | s | m (Weg) |\n> | kW | h | kWh (Energie) |\n> | N | m | N · m = J (Arbeit) |\n> | L/min | min | L (Wasser­menge) |\n> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.",
+    "graphs": [
+     {
+      "x": "t in h",
+      "y": "I in mA",
+      "xmin": 0,
+      "xmax": 3,
+      "xstep": 0.5,
+      "ymin": 0,
+      "ymax": 2500,
+      "ystep": 500,
+      "neben": true,
+      "kurven": [
+       {
+        "f": "2000",
+        "von": 0,
+        "bis": 1.5,
+        "farbe": "#1f4e9e",
+        "strich": "",
+        "fuell": {
+         "von": 0,
+         "bis": 1.5,
+         "farbe": "#2ecc71",
+         "deck": 0.36
+        }
+       },
+       {
+        "name": "I",
+        "f": "5000-2000*x",
+        "von": 1.5,
+        "bis": 2.5,
+        "farbe": "#1f4e9e",
+        "strich": "",
+        "fuell": {
+         "von": 1.5,
+         "bis": 2.5,
+         "farbe": "#2ecc71",
+         "deck": 0.36
+        }
+       }
+      ],
+      "kasten": {
+       "x": [
+        0.5,
+        1
+       ],
+       "y": [
+        500,
+        1000
+       ],
+       "tx": "0,5 h",
+       "ty": "500 mA"
+      },
+      "unter": "Stromstärke beim Laden eines Handys (vereinfacht)"
      }
     ]
    },
@@ -8149,8 +8221,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-ra-baum",
-     "m7-ra-ausdruck"
+     "m7-ra-schritte",
+     "m7-ra-ausdruck",
+     "m7-ra-baum"
     ]
    },
    {
@@ -8161,7 +8234,7 @@
    {
     "typ": "text",
     "titel": "Luft in der Lunge",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Wie viel Luft V(t) ist zu jedem Zeitpunkt t in der Lunge?**\n\n[[Klick]]\n\nJetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt = −0,25 · cos(2t) + C\n\n**Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5 | + 0,25\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Wie viel Luft V(t) ist zu jedem Zeitpunkt t in der Lunge?**\n\n[[Klick]]\n\nLiter **pro Sekunde**: z ist die Änderungsrate von V. Jetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt = −0,25 · cos(2t) + C\n\n**Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5 | + 0,25\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
     "graphs": [
      {
       "x": "t in s",
@@ -8243,7 +8316,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volu­men V | G · h | [[∫ a bis b]] A(x) dx |\n| Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge V | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
+    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volu­men V | G · h | [[∫ a bis b]] A(x) dx |\n| Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge V | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit der Fläche | Einheit der y-Achse · Einheit der x-Achse, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
    },
    {
     "typ": "aufgaben",
