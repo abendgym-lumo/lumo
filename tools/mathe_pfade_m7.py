@@ -1287,7 +1287,11 @@ Beide Wege ergeben dasselbe: Das Drittel stimmt.""")
 
 A('Übung 1', ['m7-vi-trog', 'm7-vi-silo', 'm7-vi-ausdruck'])
 
-T('Drehkörper', """Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x wird ein Kegel.
+g_dreh = {'x': 'x', 'y': 'y', 'xmin': -2, 'xmax': 3, 'xstep': 1, 'ymin': -4, 'ymax': 4, 'ystep': 1, 'neben': True,
+          'kurven': [{'name': 'f', 'f': '0.5*x^2+1', 'von': -1, 'bis': 2}, {'f': '-(0.5*x^2+1)', 'von': -1, 'bis': 2, 'farbe': '#7f8c8d', 'strich': '6 4'}],
+          'unter': 'Der Graph von f dreht sich um die x-Achse.'}
+
+T('Drehkörper', """Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper).
 
 [[Animation drehkoerper]]
 
@@ -1297,38 +1301,78 @@ Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die
 
 [[Klick]]
 
-Der Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist ein Kreis mit dem Radius r = f(x):
+[[Bild drehquerschnitt]]
 
-~ A(x) = r² · π
-~ = f(x)² · π
+Die Querschnittsflächen sind **Kreise mit dem Radius f(x)**.
+
+~ Kreis: A = r² · π
+~ hier: A(x) = f(x)² · π
+
+[[Klick]]
+
+**Und das Volumen?** Du integrierst wie immer die Querschnittsfläche:
+
+~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx
 
 > **Volumen eines Drehkörpers (Drehung um die x-Achse)**
 > ~ V = π · [[∫ a bis b]] f(x)² dx
 > Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben.""")
 
-T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**
+T('Das Volumen eines Drehkörpers berechnen', """Der Graph von f(x) = 0,5x² + 1 dreht sich zwischen x = −1 und x = 2 um die x-Achse.
+
+[[Grafik 1]]
+
+**Wie groß ist das Volumen des Drehkörpers?**
 
 [[Klick]]
 
-[[Spalten Linie]]
-**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6
+Setz die Grenzen und den Funktionsterm in die Formel ein:
 
-~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π
-[[Spalte]]
-**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h
+~ V = π · [[∫ −1 bis 2]] (0,5x² + 1)² dx ≈ 24,03
+
+**Typischer Fehler:** Klammer vergessen. 0.5x^2+1^2 ist nicht (0.5x^2+1)^2.
+
+[[Klick]]
+
+**Und wenn die Grenzen nicht angegeben sind?** Dann musst du sie zuerst ausrechnen. Oft sind es die Nullstellen von f.""", [g_dreh])
+
+A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-nullst', 'm7-vi-formel'])
+
+T('Woher kommt die Kegelformel?', """Für das Volumen eines Kegels kennst du die Formel V = [[r² · π · h | 3]]. Jetzt kannst du sie herleiten.
+
+[[Bild kegelachse]]
+
+Leg den Kegel so ins Koordinatensystem, dass seine Spitze im Ursprung liegt. Dann entsteht er, wenn sich eine Gerade um die x-Achse dreht.
+
+**Wie lautet die Gleichung dieser Geraden?**
+
+[[Klick]]
+
+Die Gerade geht durch den Ursprung und den Punkt (h | r). Ihre Steigung ist k = [[r | h]]:
+
+~ f(x) = [[r | h]] · x
+
+**Wie groß ist das Volumen?** Die Parameter r und h bleiben als Buchstaben stehen.
+
+[[Klick]]
 
 ~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]
-[[/Spalten]]
+
+Das ist die Formel für den Kegel.""")
+
+T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).
+
+[[Animation weinglas]]
+
+**Wie viel Wein passt in das volle Glas?**
 
 [[Klick]]
 
-Im Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓
+Du integrierst von 0 bis 8:
 
-**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2.""")
+~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = 64π ≈ 201 cm³
 
-A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-kugel', 'm7-vi-formel'])
-
-T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.
+[[Klick]]
 
 [[Bild weinglas]]
 
@@ -1336,36 +1380,29 @@ T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Dreh
 
 [[Klick]]
 
-Es ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:
+Die Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:
 
-~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²
-
-[[Klick]]
-
-**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³
-
-**Halb voll:** 32π
-
+~ π · [[∫ 0 bis b]] (√(2x))² dx = 32π
 ~ π · b² = 32π | : π
 ~ b² = 32
 ~ b = √32 ≈ 5,66 cm
 
 [[Klick]]
 
-Der Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.
+Der Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.
 
-> **Füllhöhe gesucht**
-> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen
-> 2. gleich dem gegebenen Volumen setzen und nach b lösen""")
+> **Füllhöhe b gesucht**
+> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:
+> ~ π · [[∫ 0 bis b]] f(x)² dx = V""")
 
-A('Übung 3', ['m7-vi-fuellhoehe', 'm7-vi-fass'])
+A('Übung 3', ['m7-vi-kugel', 'm7-vi-fuellhoehe', 'm7-vi-fass'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |
 | Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |
 | Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |
-| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |
-| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |
+| Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |
+| Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |
 
 **Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.
 
@@ -1378,7 +1415,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-param', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
 
 PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})

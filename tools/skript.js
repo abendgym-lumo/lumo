@@ -301,6 +301,13 @@ function skHalt(b) {
     if (von.previousElementSibling?.matches('h2')) von = von.previousElementSibling;
     if (Math.max(unten, R(bis).bottom) - R(von).top < 200 * SK_MM) L.push({ f, von, bis, neben });
   });
+  /* ebenso Aufgaben mit mehreren Teilen: Angabe, Bild und die Teile neben dem Bild */
+  b.querySelectorAll('.sk-q.sk-lang>.graph').forEach(f => {
+    if (getComputedStyle(f).float !== 'right') return;
+    let bis = f; const unten = R(f).bottom, von = f.parentElement.firstElementChild, neben = [];
+    while (bis.nextElementSibling && R(bis.nextElementSibling).top < unten - 4) neben.push(bis = bis.nextElementSibling);
+    if (Math.max(unten, R(bis).bottom) - R(von).top < 200 * SK_MM) L.push({ f, von, bis, neben });
+  });
   return skSeiten(b, seite => {
     L.forEach(({ f, von, bis, neben }) => {
       if (von.parentElement !== f.parentElement) return;
@@ -337,6 +344,74 @@ function skPasst(b) {
   if (SK.art === 'skriptum') for (const k of SK_ENG.slice(1)) { const m = setz(k); if (m < n) { n = m; best = k; } }
   if (best !== SK_ENG[SK_ENG.length - 1] || SK.art !== 'skriptum') setz(best);
 }
+/* Seitenausgleich (Johannes, 30.12.: „Das Platzmanagement ist in den Skripten noch nicht ideal“).
+   1. Passt der nächste Block knapp nicht mehr auf eine Seite, werden dort Schreibflächen, Bilder und Abstände etwas kleiner,
+      notfalls das ganze Skriptum um 4 %. Das geschieht nur, wenn dadurch eine ganze Seite wegfällt.
+   2. Was am Seitenende trotzdem frei bleibt, bekommen die Schreibflächen dieser Seite.
+   Feste Zahl von Versuchen statt einer Zeitgrenze: Alle bekommen dieselben Seiten. */
+function skAusgleich(b) {
+  /* am Elternelement, weil die Messung die Stile des Blatts ersetzt */
+  const zoom = z => b.parentElement.style.setProperty('--skz', z);
+  zoom(1); if (SK.art === 'mitschrift') return;
+  const basis = SK_ENG.find(k => k && b.classList.contains(k)) || '', T0 = performance.now(); let laeufe = 0;
+  const C = [...b.querySelectorAll('section>*,.sk-zus>*,.sk-teil')].filter(e => !e.matches('.sk-zw')), S = [...b.querySelectorAll('section')];
+  const G = [...b.querySelectorAll('.sk-platz')].map(e => ({ e, h: parseFloat(e.style.minHeight) || 0, min: e.querySelector('.sk-erg') ? 15 : 10 })).filter(g => g.h), F = [...b.querySelectorAll('.graph,.sk-foto')];
+  const mess = () => { laeufe++; const n = skHalt(b); return skSeiten(b, seite => { const f = F.map(seite); return { n, v: C.map(seite), g: G.map(g => seite(g.e)), f, t: F.filter((e, i) => e.nextElementSibling && seite(e.nextElementSibling) < f[i]).length }; }); };
+  const frei = (p, m) => skSeiten(b, () => { const B = b.getBoundingClientRect(), P = (SK_W + 20) * SK_MM; let u = 0; C.forEach(e => { for (const r of e.getClientRects()) if (r.height && Math.floor((r.left - B.left + 2) / P) === p) u = Math.max(u, r.bottom - B.top); }); return SK_H - u / SK_MM; });
+  /* Stufen für eine Seite: 1 Schreibflächen (zum Rechnen mindestens drei Kästchen hoch), 2 Bilder und Schreibflächen neben Antworten, 3 Abstände, 4 von allem etwas mehr */
+  const setz = (L, st) => {
+    L.G.forEach(g => { g.e.style.minHeight = (st ? Math.max(Math.min(g.min, g.h), g.h - (st > 3 ? 10 : 5)) : g.h) + 'mm'; g.e.classList.toggle('sk-schmal', st > 1); });
+    L.F.forEach(f => st > 1 ? f.style.setProperty('--skb', [.93, .86, .8][st - 2]) : f.style.removeProperty('--skb'));
+    L.S.forEach(s => s.classList.toggle('sk-knapp', st > 2));
+  };
+  const leer = { G, F, S };
+  const lauf = () => {
+    let m = mess(); const akt = [], bis = laeufe + 34, t0 = m.t; /* t: Bilder, die erst auf der Seite nach ihrem Text stehen; davon darf keines dazukommen */
+    for (let p = 0; p < m.n - 1 && laeufe < bis; p++) {
+      let st = 0, L0 = null;
+      for (;;) {
+        const i = m.v.indexOf(p + 1); if (i < 0) break;
+        const e0 = C[i], L = { G: G.filter((g, i) => m.g[i] === p || e0.contains(g.e)), F: F.filter((f, i) => m.f[i] === p || e0.contains(f)), S: S.filter(s => C.some((c, i) => m.v[i] === p && s.contains(c)) || s.contains(e0)) };
+        if (e0.getBoundingClientRect().height / SK_MM - frei(p, m) > 45) break; /* aussichtslos */
+        let ok = null;
+        for (const k of [4, 3, 2, 1]) { if (k < Math.max(1, st)) break; setz(L, k); const x = mess(); if (x.v[i] > p || x.t > t0) break; ok = x; st = k; }
+        if (!ok) { setz(L, 0); if (L0) setz(L0, L0.st); break; }
+        setz(L, st); m = ok; L0 = { ...L, p, st };
+      }
+      if (L0) akt.push(L0);
+      m = mess();
+    }
+    return { n: m.n, akt };
+  };
+  const alt = mess().n; let r = { n: alt, akt: [], z: 1 };
+  if (alt > 1) {
+    let summe = 0; { const m = mess(); for (let p = 0; p < m.n; p++) summe += SK_H - frei(p, m); }
+    if (basis) b.classList.remove(basis);
+    for (const z of [1, .96]) {
+      if (summe * z * .9 > (alt - 1) * SK_H) continue; /* so viel Platz ist auf den Seiten gar nicht frei */
+      zoom(z); r = { ...lauf(), z }; if (r.n < alt || (z === 1 && basis && r.n === alt)) break;
+      setz(leer, 0); r = { n: alt, akt: [], z: 1 }; zoom(1);
+    }
+    if (!r.akt.length && r.z === 1 && basis) b.classList.add(basis);
+    /* Verkleinert bleibt nur, was wirklich nötig ist */
+    const t1 = mess().t;
+    for (const L of [...r.akt].reverse()) for (let k = 0; k < L.st; k++) { setz(L, k); const x = mess(); if (x.n <= r.n && x.t <= t1) { L.st = k; break; } setz(L, L.st); }
+  }
+  /* freien Rest einer Seite auf ihre Schreibflächen über die ganze Breite verteilen, höchstens doppelte Höhe */
+  const m = mess(), breit = G.map((g, i) => ({ g, p: m.g[i] })).filter(x => x.g.e.offsetWidth > 100 * SK_MM), Z = [];
+  for (let p = 0; p < m.n - 1; p++) {
+    const X = breit.filter(x => x.p === p).map(x => ({ e: x.g.e, h0: x.g.h, a: parseFloat(x.g.e.style.minHeight), h: parseFloat(x.g.e.style.minHeight) })); if (!X.length) continue;
+    for (let rest = Math.floor(frei(p, m) / 5); rest > 0; rest--) { const x = X.filter(x => x.h < Math.min(2 * x.h0, x.h0 + 25)).sort((a, c) => a.h - a.h0 - (c.h - c.h0))[0]; if (!x) break; x.h += 5; }
+    if (X.some(x => x.h > x.a)) Z.push(X);
+  }
+  const gut = () => { const y = mess(); return y.n <= m.n && y.t <= m.t && y.v.every((q, i) => q === m.v[i]); }, stell = (X, k) => X.forEach(x => x.e.style.minHeight = x[k] + 'mm');
+  Z.forEach(X => stell(X, 'h'));
+  if (Z.length && !gut()) {
+    Z.forEach(X => stell(X, 'a'));
+    Z.forEach(X => { for (let k = 0; k < 4; k++) { stell(X, 'h'); if (gut()) return; const x = [...X].sort((a, c) => c.h - c.a - (a.h - a.a))[0]; if (x.h <= x.a) break; x.h -= 5; } stell(X, 'a'); });
+  }
+  mess(); window.skAusgleichInfo = { vorher: alt, nachher: r.n, zoom: r.z, laeufe, ms: Math.round(performance.now() - T0), stufen: r.akt.map(L => (L.p + 1) + ':' + L.st).join(' ') };
+}
 async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
   const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt(); skFest(b);
@@ -346,7 +421,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

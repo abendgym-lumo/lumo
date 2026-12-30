@@ -7854,7 +7854,7 @@
   "id": "v-m7-volumsintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
   "beschr": "Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
@@ -7921,31 +7921,66 @@
    {
     "typ": "text",
     "titel": "Drehkörper",
-    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x wird ein Kegel.\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\nDer Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist ein Kreis mit dem Radius r = f(x):\n\n~> A(x) = r² · π\n~ = f(x)² · π\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
+    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper).\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\n[[Bild drehquerschnitt]]\n\nDie Querschnittsflächen sind **Kreise mit dem Radius f(x)**.\n\n~ Kreis: A = r² · π\n~ hier: A(x) = f(x)² · π\n\n[[Klick]]\n\n**Und das Volumen?** Du integrierst wie immer die Querschnittsfläche:\n\n~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
    },
    {
     "typ": "text",
-    "titel": "Das Volumen eines Kegels",
-    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2."
+    "titel": "Das Volumen eines Drehkörpers berechnen",
+    "text": "Der Graph von f(x) = 0,5x² + 1 dreht sich zwischen x = −1 und x = 2 um die x-Achse.\n\n[[Grafik 1]]\n\n**Wie groß ist das Volumen des Drehkörpers?**\n\n[[Klick]]\n\nSetz die Grenzen und den Funktionsterm in die Formel ein:\n\n~ V = π · [[∫ −1 bis 2]] (0,5x² + 1)² dx ≈ 24,03\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2+1^2 ist nicht (0.5x^2+1)^2.\n\n[[Klick]]\n\n**Und wenn die Grenzen nicht angegeben sind?** Dann musst du sie zuerst ausrechnen. Oft sind es die Nullstellen von f.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 3,
+      "xstep": 1,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.5*x^2+1",
+        "von": -1,
+        "bis": 2
+       },
+       {
+        "f": "-(0.5*x^2+1)",
+        "von": -1,
+        "bis": 2,
+        "farbe": "#7f8c8d",
+        "strich": "6 4"
+       }
+      ],
+      "unter": "Der Graph von f dreht sich um die x-Achse."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
      "m7-vi-paraboloid",
-     "m7-vi-kugel",
+     "m7-vi-nullst",
      "m7-vi-formel"
     ]
    },
    {
     "typ": "text",
+    "titel": "Woher kommt die Kegelformel?",
+    "text": "Für das Volumen eines Kegels kennst du die Formel V = [[r² · π · h | 3]]. Jetzt kannst du sie herleiten.\n\n[[Bild kegelachse]]\n\nLeg den Kegel so ins Koordinatensystem, dass seine Spitze im Ursprung liegt. Dann entsteht er, wenn sich eine Gerade um die x-Achse dreht.\n\n**Wie lautet die Gleichung dieser Geraden?**\n\n[[Klick]]\n\nDie Gerade geht durch den Ursprung und den Punkt (h | r). Ihre Steigung ist k = [[r | h]]:\n\n~ f(x) = [[r | h]] · x\n\n**Wie groß ist das Volumen?** Die Parameter r und h bleiben als Buchstaben stehen.\n\n[[Klick]]\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n\nDas ist die Formel für den Kegel."
+   },
+   {
+    "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8:\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] (√(2x))² dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
+     "m7-vi-kugel",
      "m7-vi-fuellhoehe",
      "m7-vi-fass"
     ]
@@ -7953,7 +7988,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",

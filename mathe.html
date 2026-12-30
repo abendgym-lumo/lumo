@@ -468,6 +468,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-platz{overflow:hidden;break-inside:avoid;margin-top:2mm;border:1px solid #cdd5e4;background-image:linear-gradient(#dbe2ee 1px,transparent 1px),linear-gradient(90deg,#dbe2ee 1px,transparent 1px);background-size:5mm 5mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .sk-zu{display:flex;flex-wrap:wrap;gap:1mm 8mm;margin-top:1mm}
 .sk-bst{display:inline-block;width:5mm;height:5mm;vertical-align:middle;margin-right:1mm}
+.sk-zu p:has(>.sk-bst){padding-left:7mm;text-indent:-7mm}.sk-zu p:has(>.sk-bst)>*{text-indent:0}
 .sk-tab{display:flex;flex-wrap:wrap;gap:0 4mm;margin-top:1.5mm}
 .sk-tab .sk-platz{flex:1 1 50mm;margin:1.5mm 0}
 /* Notizfeld neben den Antworten, einzelne lange Antworten brechen um; bei mehreren langen steht es darunter */
@@ -577,6 +578,7 @@ body.skript-an>*:not(#skript){display:none!important}
 /* Stufen aus skPasst (tools/skript.js): Bilder am Rand und Abstände etwas kleiner, nur wenn dadurch eine Seite wegfällt */
 #skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
 #skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
+#skBlatt .sk-knapp h2{padding:3mm 0 1mm}#skBlatt .sk-knapp.sk-e p{margin-bottom:1.3mm}#skBlatt .sk-knapp .sk-q{padding:1.5mm 0 2mm}#skBlatt .sk-knapp.sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt .sk-knapp.sk-e .rech{margin-bottom:1.5mm}
 #skBlatt .sk-fest{white-space:nowrap}
 /* Merkbox mit Bildtabelle rechts und dem Text dazu links */
 #skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])){display:grid;grid-template-columns:1fr auto;column-gap:5mm;align-items:start}#skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"]))>*{grid-column:1}#skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"]))>:nth-child(-n+2){grid-column:1/-1}#skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"]))>.scroll{grid-column:2;grid-row:3/span 4;margin:0;overflow:visible;width:max-content}#skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"]))>.scroll~*{grid-column:1/-1}#skBlatt .sk-e .merke:has(>.scroll svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{white-space:nowrap}
@@ -608,6 +610,10 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Kleine Streuung"]) .tskz{width:30mm;margin:.6mm auto .3mm}
 #skBlatt .rsp .sk-foto[data-n^="streuung"]{max-width:66mm;margin-left:0}
 #skBlatt section:has(svg[aria-label^="Stabdiagramm, höchstens a"]){clear:both}
+
+/* Seitenausgleich (skAusgleich) */
+#skBlatt section{zoom:var(--skz,1)}#skBlatt .sk-platz{background-size:calc(5mm/var(--skz,1)) calc(5mm/var(--skz,1))}
+.sk-tab:not(.sk-unten):has(>.sk-mc)>.sk-platz.sk-schmal{flex:1 1 28mm;min-width:28mm}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -10829,6 +10835,13 @@ const BANK=[
  fe:{0:[['16.76','Du hast √x integriert. Zuerst quadrieren: f(x)² = x.'],['8','Du hast π vergessen: V = π · 8.'],['201.06','Das Integral wird nicht quadriert: V = π · 8.']]},
  hint:'V = π · [[∫ 0 bis 4]] f(x)² dx',
  lsg:'V = π · [[∫ 0 bis 4]] (√x)² dx = 8π ≈ 25,13'},
+{id:'m7-vi-nullst',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Drehkörper zwischen Nullstellen',text:'Der Graph von f(x) = 3x − 0,5x² schließt mit der x-Achse eine Fläche ein. Diese Fläche dreht sich um die x-Achse. Berechne die Nullstellen x₁ und x₂ von f und das Volumen des Drehkörpers.',
+ graph:{stellen:[{x:0,n:'x₁',pos:'ul'},{x:6,n:'x₂',pos:'ur'}],x:'x',y:'y',xmin:-1,xmax:7,xticks:[],ymin:-5,ymax:5,yticks:[],kurven:[{name:'f',f:'3*x-0.5*x^2',von:0,bis:6,fuell:{von:0,bis:6,farbe:'#2ecc71',deck:0.35}},{f:'-(3*x-0.5*x^2)',von:0,bis:6,farbe:'#7f8c8d',strich:'6 4'}]},
+ formel:true,tab:[['x₁ =','?0'],['x₂ =','?6'],['V ≈','?203,6']],gen:[0,0,0.2],
+ fb:['f(x) = 0 setzen und x herausheben.','Produkt-Nullsatz: 3 − 0,5x = 0','V = π · [[∫ 0 bis 6]] f(x)² dx'],
+ fe:{1:[['3','Bei x = 3 ist der höchste Punkt. Gesucht ist die Nullstelle: 3 − 0,5x = 0.'],['1.5','3 − 0,5x = 0 heißt 0,5x = 3, also x = 6.']],2:[['64.8','Du hast π vergessen: V = π · 64,8.'],['56.55','Das ist π mal die Fläche unter dem Graphen. Zuerst f(x) quadrieren, dann integrieren.'],['1017.9','Hier ist das Integral quadriert. Quadriert wird f(x), vor dem Integrieren.']]},
+ hint:'Die Grenzen sind die Nullstellen: 3x − 0,5x² = x · (3 − 0,5x) = 0. Dann V = π · [[∫ x₁ bis x₂]] f(x)² dx.',
+ lsg:'Nullstellen:\n3x − 0,5x² = 0\nx · (3 − 0,5x) = 0\nx₁ = 0, x₂ = 6\n\nVolumen:\nV = π · [[∫ 0 bis 6]] (3x − 0,5x²)² dx = 64,8π ≈ 203,6'},
 {id:'m7-vi-kugel',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Kugelvolumen mit dem Integral',text:'Dreht sich der Halbkreis f(x) = √(9 − x²), −3 ≤ x ≤ 3, um die x-Achse, entsteht eine Kugel mit dem Radius 3 cm. Berechne ihr Volumen mit dem Integral.',
  formel:true,tab:[['V ≈','?113,1','cm³']],gen:0.1,
  fe:{0:[['36','Du hast π vergessen: V = π · 36.'],['56.55','Das ist nur die halbe Kugel. Integriere von −3 bis 3.'],['44.41','Zuerst quadrieren: f(x)² = 9 − x². Dann integrieren.']]},
@@ -10839,11 +10852,11 @@ const BANK=[
  fb:['','','Hier wird erst integriert und dann quadriert. Quadriert wird aber f(x), vor dem Integrieren.','f(x) muss quadriert werden: Die Querschnittsfläche ist π · f(x)².','2π · f(x) ist der Umfang des Querschnitts, nicht seine Fläche.'],
  hint:'Querschnitt an der Stelle x: ein Kreis mit dem Radius f(x). Den Faktor π darf man vor das Integral schreiben.',
  lsg:'Die Querschnittsfläche ist A(x) = π · f(x)², also V = [[∫ a bis b]] π · f(x)² dx.\nDen konstanten Faktor π darf man vor das Integral schreiben: V = π · [[∫ a bis b]] f(x)² dx.'},
-{id:'m7-vi-fuellhoehe',typ:'tabelle',bild:'cocktailglas',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Cocktailglas',text:'Das Innere eines Cocktailglases entsteht durch Drehung von f(x) = x, 0 ≤ x ≤ 6, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über der Spitze.\nBerechne das Volumen des vollen Glases und die Füllhöhe b, wenn 100 cm³ im Glas sind.',
+{id:'m7-vi-fuellhoehe',typ:'tabelle',bild:'cocktailglas',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Cocktailglas',text:'Das Innere eines Cocktailglases entsteht durch Drehung von f(x) = x, 0 ≤ x ≤ 6, um die x-Achse (x und f(x) in cm). In der Skizze ist das Koordinatensystem gedreht: Die x-Achse zeigt nach oben.\nBerechne das Volumen des vollen Glases und die Füllhöhe b, wenn 100 cm³ im Glas sind.',
  formel:true,tab:[['volles Glas: V ≈','?226,2','cm³'],['Füllhöhe: b ≈','?4,57','cm']],gen:[0.2,0.02],
  fb:['V = π · [[∫ 0 bis 6]] x² dx','π · [[∫ 0 bis b]] x² dx gleich 100 setzen und nach b lösen.'],
  fe:{0:[['72','Du hast π vergessen: V = 72π.'],['678.6','Das wäre ein Zylinder, 6² · π · 6. Beim Kegel kommt der Faktor [[1 | 3]] dazu.']],1:[['2.65','Die Füllhöhe ist nicht proportional zum Volumen: Oben ist das Glas viel breiter als unten.'],['6.69','Du hast π vergessen. 6,69 cm wäre sogar höher als das Glas.']]},
- hint:'Volumen bis zur Höhe b mit dem Integral anschreiben, gleich 100 setzen und mit Technologie nach b lösen.',
+ hint:'Volles Glas: von 0 bis 6 integrieren. Füllhöhe: von 0 bis b integrieren, das Volumen muss 100 ergeben, mit Technologie nach b lösen.',
  lsg:'Volles Glas:\nV = π · [[∫ 0 bis 6]] x² dx = 72π ≈ 226,2 cm³\n\nFüllhöhe:\nπ · [[∫ 0 bis b]] x² dx = 100\nMit Technologie: b ≈ 4,57 cm'},
 {id:'m7-vi-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Kegel mit Parameter',text:'Der Graph von f(x) = a · x (a > 0) dreht sich zwischen x = 0 und x = 3 um die x-Achse. Berechne a so, dass der entstehende Kegel das Volumen 36π hat.',
  formel:true,tab:[['a =','?2']],gen:0,
@@ -20819,7 +20832,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m7-volumsintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
   "beschr": "Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
@@ -20886,31 +20899,66 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Drehkörper",
-    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x wird ein Kegel.\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\nDer Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist ein Kreis mit dem Radius r = f(x):\n\n~> A(x) = r² · π\n~ = f(x)² · π\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
+    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper).\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\n[[Bild drehquerschnitt]]\n\nDie Querschnittsflächen sind **Kreise mit dem Radius f(x)**.\n\n~ Kreis: A = r² · π\n~ hier: A(x) = f(x)² · π\n\n[[Klick]]\n\n**Und das Volumen?** Du integrierst wie immer die Querschnittsfläche:\n\n~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
    },
    {
     "typ": "text",
-    "titel": "Das Volumen eines Kegels",
-    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2."
+    "titel": "Das Volumen eines Drehkörpers berechnen",
+    "text": "Der Graph von f(x) = 0,5x² + 1 dreht sich zwischen x = −1 und x = 2 um die x-Achse.\n\n[[Grafik 1]]\n\n**Wie groß ist das Volumen des Drehkörpers?**\n\n[[Klick]]\n\nSetz die Grenzen und den Funktionsterm in die Formel ein:\n\n~ V = π · [[∫ −1 bis 2]] (0,5x² + 1)² dx ≈ 24,03\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2+1^2 ist nicht (0.5x^2+1)^2.\n\n[[Klick]]\n\n**Und wenn die Grenzen nicht angegeben sind?** Dann musst du sie zuerst ausrechnen. Oft sind es die Nullstellen von f.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 3,
+      "xstep": 1,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.5*x^2+1",
+        "von": -1,
+        "bis": 2
+       },
+       {
+        "f": "-(0.5*x^2+1)",
+        "von": -1,
+        "bis": 2,
+        "farbe": "#7f8c8d",
+        "strich": "6 4"
+       }
+      ],
+      "unter": "Der Graph von f dreht sich um die x-Achse."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
      "m7-vi-paraboloid",
-     "m7-vi-kugel",
+     "m7-vi-nullst",
      "m7-vi-formel"
     ]
    },
    {
     "typ": "text",
+    "titel": "Woher kommt die Kegelformel?",
+    "text": "Für das Volumen eines Kegels kennst du die Formel V = [[r² · π · h | 3]]. Jetzt kannst du sie herleiten.\n\n[[Bild kegelachse]]\n\nLeg den Kegel so ins Koordinatensystem, dass seine Spitze im Ursprung liegt. Dann entsteht er, wenn sich eine Gerade um die x-Achse dreht.\n\n**Wie lautet die Gleichung dieser Geraden?**\n\n[[Klick]]\n\nDie Gerade geht durch den Ursprung und den Punkt (h | r). Ihre Steigung ist k = [[r | h]]:\n\n~ f(x) = [[r | h]] · x\n\n**Wie groß ist das Volumen?** Die Parameter r und h bleiben als Buchstaben stehen.\n\n[[Klick]]\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n\nDas ist die Formel für den Kegel."
+   },
+   {
+    "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8:\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] (√(2x))² dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
+     "m7-vi-kugel",
      "m7-vi-fuellhoehe",
      "m7-vi-fass"
     ]
@@ -20918,7 +20966,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -33938,20 +33986,34 @@ const newStamm=()=>newBild(4).replace('>f(x)<','>F(x)<').replace('>f′(x)<','>f
  s+=svgT(hx-22,(Y0+T)/2+6,o.auf,{s:21,b:1,a:'end',c:G})+svgT(hx+92,(yE+T)/2+6,o.ab,{s:21,b:1,c:R});
  if(o.hoehe)s+=`<line x1="${hx+84}" y1="${yE}" x2="${hx+190}" y2="${yE}" stroke="#777" stroke-width="1.4" stroke-dasharray="5 4"/>`+maszPf(hx+176,yE,hx+176,Y0,'#1f4e9e')+svgT(hx+188,(yE+Y0)/2+7,o.hoehe,{s:21,b:1,c:'#1f4e9e'})+svgT(hx+92,yE-8,o.tE,{s:20,c:D});
  return s};/*wurf-ende*/
-/*glas*/const glasBild=o=>{const k=o.k,X0=o.x0,B=52+o.h*k,Y=x=>B-x*k,n=60,P=(h,sg)=>{const a=[];for(let i=0;i<=n;i++){const x=h*i/n;a.push((X0+sg*o.f(x)*k).toFixed(1)+' '+Y(x).toFixed(1))}return a},R=o.f(o.h)*k,r=o.f(o.b)*k,G='#34495e';let s='';
+/*kipp*/const glasKipp=(o,phi)=>{const k=o.k,w=phi*Math.PI/180,C=Math.cos(w),S=Math.sin(w),R=o.f(o.h)*k,G='#34495e',U='#1f4e9e',xm=o.xm,n=56;let s='';
+ /* p: Längen in px, u entlang der x-Achse ab dem tiefsten Punkt, q in Richtung der f(x)-Achse; aufrecht zeigt x nach oben und f(x) nach links */
+ const p=(u,q)=>{const a=-q,b=-(u-xm);return[o.cx+a*C-b*S,o.cy+a*S+b*C]},t=P=>P[0].toFixed(1)+' '+P[1].toFixed(1),L=(a,b,c,w,d)=>svgL(a[0],a[1],b[0],b[1],c,w,d);
+ const rand=(h,sg)=>{const a=[];for(let i=0;i<=n;i++){const x=h*(i/n)**1.6;a.push(p(x*k,sg*o.f(x)*k))}return a},ell=(u,r,a)=>{const e=[];for(let i=0;i<44;i++){const v=i*Math.PI/22;e.push(p(u+.13*r*Math.sin(v),r*Math.cos(v)))}return`<path d="M${e.map(t).join(' L')} Z" ${a}/>`};
+ const txt=(P,nu,nq,d,T,z)=>{const e=[-nq*C+nu*S,-nq*S-nu*C],D=d+T.length*z.s*.27*Math.abs(e[0])+z.s*.36*Math.abs(e[1]);return svgT(P[0]+e[0]*D,P[1]+e[1]*D+z.s*.36,T,{...z,a:'middle'})};
  /* Stiel und Fuß */
- s+=svgL(X0,B,X0,B+46,G,5)+`<path d="M${X0-52} ${B+52} Q${X0} ${B+38} ${X0+52} ${B+52} Z" fill="${G}"/>`;
+ s+=L(p(0,0),p(-44,0),G,5)+`<path d="M${t(p(-50,48))} Q${t(p(-37,0))} ${t(p(-50,-48))} Z" fill="${G}"/>`;
  /* Flüssigkeit */
- s+=`<path d="M${P(o.b,-1).reverse().join(' L')} L${P(o.b,1).join(' L')} Z" fill="${o.c}" fill-opacity=".5"/><ellipse cx="${X0}" cy="${Y(o.b)}" rx="${r}" ry="${r*0.13}" fill="${o.c}" fill-opacity=".55" stroke="${o.c}" stroke-width="1.6"/>`;
- /* Glas */
- s+=`<path d="M${P(o.h,-1).join(' L')}" fill="none" stroke="${G}" stroke-width="3"/><path d="M${P(o.h,1).join(' L')}" fill="none" stroke="${G}" stroke-width="3"/><ellipse cx="${X0}" cy="${Y(o.h)}" rx="${R}" ry="${R*0.13}" fill="none" stroke="${G}" stroke-width="2"/>`;
- /* x-Achse */
- s+=svgL(X0,B,X0,22,'#222',1.6,'9 5')+svgP([[X0,12],[X0-5,24],[X0+5,24]],'#222')+svgT(X0+12,24,'x',{s:21,c:'#222'});
- /* Maße mit Hilfslinien */
- const xl=X0-R-26,xr=X0+R+26,h=(x1,x2,y)=>svgL(x1,y,x2,y,'#777',1.4,'5 4');
- s+=h(xl-8,X0,B)+h(X0,xr+8,B)+h(xl-8,X0-R,Y(o.h))+h(X0+r,xr+8,Y(o.b));
- s+=maszPf(xl,B,xl,Y(o.h),'#222')+svgT(xl-10,(B+Y(o.h))/2+7,o.hl,{s:21,b:1,a:'end'})+maszPf(xr,B,xr,Y(o.b),'#1f4e9e')+svgT(xr+10,(B+Y(o.b))/2+7,'b = ?',{s:21,b:1,c:'#1f4e9e'});
- return s};/*glas-ende*/
+ const v=o.voll??o.b,r=o.f(v)*k;s+=`<path d="M${rand(v,1).reverse().map(t).join(' L')} L${rand(v,-1).map(t).join(' L')} Z" fill="${o.c}" fill-opacity=".45"/>`+ell(v*k,r,`fill="${o.c}" fill-opacity=".5" stroke="${o.c}" stroke-width="1.6"`);
+ /* Glas: blau der Graph von f */
+ s+=`<path d="M${rand(o.h,-1).map(t).join(' L')}" fill="none" stroke="${G}" stroke-width="3"/>`+ell(o.h*k,R,`fill="none" stroke="${G}" stroke-width="2"`)+`<path d="M${rand(o.h,1).map(t).join(' L')}" fill="none" stroke="${U}" stroke-width="4"/>`;
+ /* Achsen */
+ const xe=o.h*k+38,qe=R+58,sp=(P,du,dq)=>{const a=p(P[0],P[1]),b=p(P[0]-10*du-5*dq,P[1]-10*dq-5*du),c=p(P[0]-10*du+5*dq,P[1]-10*dq+5*du);return svgP([a,b,c],'#222')};
+ s+=L(p(0,0),p(o.h*k,0),'#222',1.6,'9 5')+L(p(o.h*k,0),p(xe-8,0),'#222',1.6)+sp([xe,0],1,0)+txt(p(xe-9,0),0,-1,10,'x',{s:20,c:'#222'})+(o.b?L(p(0,-R-34),p(0,0),'#777',1.4,'5 4'):'')+L(p(0,0),p(0,qe-8),'#222',1.6)+sp([0,qe],0,1)+txt(p(-6,qe-14),-1,0,8,'f(x)',{s:20,c:'#222'});
+ {const x=o.h*.72;s+=txt(p(x*k,o.f(x)*k),0,1,8,'f',{s:20,b:1,c:U})}
+ /* Maße neben dem Glas */
+ const ql=R+27,qr=-R-26;s+=L(p(o.h*k,R),p(o.h*k,ql+8),'#777',1.4,'5 4');{const a=p(0,ql),b=p(o.h*k,ql);s+=maszPf(a[0],a[1],b[0],b[1],'#222')+txt(p(o.h*k*.5,ql),0,1,8,o.hl,{s:19,b:1,c:'#222'})}
+ if(o.b){const a=p(0,qr),b=p(o.b*k,qr);s+=L(p(o.b*k,-r),p(o.b*k,qr-8),'#777',1.4,'5 4')+maszPf(a[0],a[1],b[0],b[1],'#c0392b')+txt(p(o.b*k*.5,qr),0,-1,8,'b = ?',{s:19,b:1,c:'#c0392b'})}
+ return s};
+const GLAS_WEIN={k:23,h:8,f:x=>Math.sqrt(2*x),c:'#8e2446',hl:'8 cm',xm:86};
+ANIM.weinglas={unter:'Das Koordinatensystem ist hier gedreht: Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Kipp das Glas, dann liegt es wie gewohnt.',init(box){
+  const W=430,H=336,o={...GLAS_WEIN,cx:222,cy:166,voll:8},g=document.createElement('div');g.className='par-g';box.appendChild(g);
+  const d=animCtl(box);let phi=0,ziel=0,lauf=null;
+  const mal=()=>{const e=phi*phi*(3-2*phi);g.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${ziel?'Das Weinglas liegt auf der Seite: Die x-Achse zeigt nach rechts, die f(x)-Achse nach oben. Der obere Rand ist der Graph von f.':'Das Weinglas steht aufrecht, innen ist es 8 cm hoch. Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Der linke Rand ist der Graph von f.'}">${glasKipp({...o,cy:o.cy+16*e},90*e)}</svg>`};
+  const b=animBtn(d,'▶ Glas kippen',()=>{ziel=1-ziel;b.textContent=ziel?'▶ Glas aufstellen':'▶ Glas kippen';if(lauf)cancelAnimationFrame(lauf);lauf=null;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){phi=ziel;mal();return}
+    let last=performance.now();const st=z=>{lauf=null;if(!box.isConnected)return;const dt=Math.min(.05,(z-last)/1000)/1.6;last=z;phi=ziel?Math.min(1,phi+dt):Math.max(0,phi-dt);mal();if(phi!==ziel)lauf=requestAnimationFrame(st)};lauf=requestAnimationFrame(st)});
+  mal()}};/*kipp-ende*/
 const newBild=neu=>{const X=x=>50+(x+2.5)*98,Y1=y=>114-y*22,Y2=y=>340-y*22,f=x=>x*x*x-3*x,d=x=>3*x*x-3,Y3=y=>554-y*6.5,e=x=>6*x;let s='<clipPath id="nbo"><rect x="50" y="26" width="490" height="176"/></clipPath><clipPath id="nbu"><rect x="50" y="252" width="490" height="176"/></clipPath><clipPath id="nbz"><rect x="50" y="476" width="490" height="156"/></clipPath>';
   const feld=(Y,ey,m=4,st=2)=>{let r='';for(let x=-2;x<=2;x++)r+=`<line x1="${X(x)}" y1="${Y(m)}" x2="${X(x)}" y2="${Y(-m)}" stroke="#e3e3e3"/>`;for(let y=-m;y<=m;y+=st)r+=`<line x1="50" y1="${Y(y)}" x2="540" y2="${Y(y)}" stroke="#e3e3e3"/>`+svgT(44,Y(y)+5,String(y).replace('-','−'),{s:13,a:'end'});
     return r+`<line x1="50" y1="${Y(0)}" x2="546" y2="${Y(0)}" stroke="#222" stroke-width="1.5"/><line x1="${X(0)}" y1="${Y(-m)}" x2="${X(0)}" y2="${Y(m)-6}" stroke="#222" stroke-width="1.5"/>`+[-2,-1,1,2].map(x=>svgT(X(x)+(x<0?-5:5),Y(0)+16,String(x).replace('-','−'),{s:13,a:x<0?'end':'start',bg:'#fff'})).join('')+svgT(546,Y(0)-6,'x',{s:13,a:'end'})+svgT(50,Y(m)-13,ey,{s:13,a:'middle'})};
@@ -34939,8 +35001,6 @@ const BILDER={
    return s}},/*moped-schild*/
  'wurf-ball':{neben:true,w:460,h:340,alt:'Ein Ball fliegt von der Abwurfstelle 11,25 m hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er 5 m. Zum Zeitpunkt t = 2,5 ist er 6,25 m über der Abwurfstelle.',unter:'Der Ball fliegt senkrecht. Zur besseren Übersicht sind Auf und Ab nebeneinander gezeichnet.',svg:()=>wurfBild({w:460,yE:164,auf:'11,25 m',ab:'5 m',hoehe:'6,25 m',tE:'t = 2,5'})},
  'wurf-stein':{w:460,h:340,mw:400,alt:'Ein Stein fliegt von der Abwurfstelle hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er. Zum Zeitpunkt t = 3 ist er noch über der Abwurfstelle, gesucht ist seine Höhe.',unter:'Skizze: Auf und Ab sind nebeneinander gezeichnet.',svg:()=>wurfBild({w:460,yE:117,auf:'hinauf',ab:'',hoehe:'Höhe = ?',tE:'t = 3'})},
- weinglas:{neben:true,w:440,h:330,alt:'Ein Weinglas, innen 8 cm hoch. Vom tiefsten Punkt nach oben zeigt die x-Achse. Der Wein steht bis zur Höhe b, die gesucht ist.',unter:'Das Glas ist halb voll. Gesucht ist die Füllhöhe b.',svg:()=>glasBild({k:27,x0:212,h:8,b:5.657,f:x=>Math.sqrt(2*x),c:'#8e2446',hl:'8 cm'})},
- cocktailglas:{w:480,h:290,mw:380,alt:'Ein kegelförmiges Cocktailglas, innen 6 cm hoch. Von der Spitze nach oben zeigt die x-Achse. Der Cocktail steht bis zur Höhe b, die gesucht ist.',unter:'Skizze: gesucht ist die Füllhöhe b bei 100 cm³.',svg:()=>glasBild({k:22,x0:236,h:6,b:4.57,f:x=>x,c:'#e67e22',hl:'6 cm'})},
  wasserglas:{neben:true,w:520,h:326,alt:'Ein zylindrisches Glas mit der Grundfläche G = 30 cm². Das Wasser steht 10 cm hoch. In der Höhe x ist die Querschnittsfläche A(x) = 30 cm² violett eingezeichnet.',unter:'Violett: die Querschnittsfläche in der Höhe x',svg:()=>{const X=225,B=276,k=20,r=62,e=15,y=B-10*k,yx=B-4*k,T=22,G='#34495e',V='#8e24aa',W='#3498db',el=(cy,f,o,st,sw)=>`<ellipse cx="${X}" cy="${cy}" rx="${r}" ry="${e}" fill="${f}" fill-opacity="${o}" stroke="${st}" stroke-width="${sw}"/>`,h=(a,b,q)=>svgL(a,q,b,q,'#777',1.4,'5 4');let s='';
  s+=`<path d="M${X-r} ${y} V${B} A${r} ${e} 0 0 0 ${X+r} ${B} V${y} A${r} ${e} 0 0 1 ${X-r} ${y} Z" fill="${W}" fill-opacity=".28"/>`+`<path d="M${X-r} ${B} A${r} ${e} 0 0 1 ${X+r} ${B}" fill="none" stroke="${G}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
  s+=el(yx,'#ce93d8',.75,V,2.2)+el(y,W,.35,'#2471a3',1.6);
@@ -34973,6 +35033,24 @@ const BILDER={
  for(const x of [0,2,5,8])o+=svgL(X(x),a-5,X(x),a+5,'#222',1.8)+svgT(X(x),a+24,String(x),{s:18,b:1,a:'middle',c:'#222'});
  for(const x of [2,5])o+=svgL(X(x),y+R(x),X(x),a-5,'#8e24aa',1.4,'5 4');
  return o}},/*vol-bilder-ende*/
+/*kipp-bilder*/ weinglas:{neben:true,w:392,h:336,alt:'Das Weinglas liegt auf der Seite. Die x-Achse zeigt nach rechts, die f(x)-Achse nach oben, der obere Rand ist der Graph von f. Das Glas ist innen 8 cm lang. Von x = 0 bis x = b ist es mit Wein gefüllt, b ist gesucht.',unter:'Das Glas gekippt: Halb voll reicht der Wein von 0 bis b.',svg:()=>glasKipp({...GLAS_WEIN,cx:176,cy:176,b:5.657},90)},
+ cocktailglas:{w:470,h:262,mw:400,alt:'Ein kegelförmiges Cocktailglas, innen 6 cm hoch. Die x-Achse zeigt von der Spitze nach oben, die f(x)-Achse nach links, der linke Rand ist der Graph von f. Der Cocktail steht bis zur Höhe b, die gesucht ist.',unter:'Skizze: gesucht ist die Füllhöhe b bei 100 cm³.',svg:()=>glasKipp({k:22,h:6,b:4.57,f:x=>x,c:'#e67e22',hl:'6 cm',cx:236,cy:130,xm:62},0)},
+ drehquerschnitt:{neben:true,w:430,h:280,alt:'Ein Drehkörper im Koordinatensystem: Der Graph von f hat sich zwischen a und b um die x-Achse gedreht. Der Querschnitt an der Stelle x ist ein violett gefärbter Kreis, sein Radius reicht von der x-Achse bis zum Graphen.',unter:'Violett: der Querschnitt an der Stelle x, ein Kreis mit dem Radius f(x)',svg(){const k=44,X=x=>58+k*x,y=140,f=x=>1.25+.62*Math.sin(.95*x-.55)+.1*x,U='#1f4e9e',V='#8e24aa',D='#222',a=.9,b=6.4,m=3.1,E=(x,z)=>`<ellipse cx="${X(x)}" cy="${y}" rx="${(f(x)*k*.2).toFixed(1)}" ry="${(f(x)*k).toFixed(1)}" ${z}/>`,N=60,pt=[];for(let i=0;i<=N;i++)pt.push(a+(b-a)*i/N);
+ const l=sg=>pt.map(x=>X(x).toFixed(1)+' '+(y-sg*f(x)*k).toFixed(1));
+ let o=`<path d="M${l(1).join(' L')} L${l(-1).reverse().join(' L')} Z" fill="#aed6f1" fill-opacity=".35"/>`+E(b,'fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.8"')+E(a,'fill="#d6eaf8" fill-opacity=".5" stroke="#2e86c1" stroke-width="1.8"')+E(m,`fill="#ce93d8" fill-opacity=".55" stroke="${V}" stroke-width="2.4"`);
+ o+=svgL(X(-1),y,X(8)-10,y,D,1.6)+svgP([[X(8),y],[X(8)-11,y-5],[X(8)-11,y+5]],D)+svgT(X(8)-6,y+24,'x',{s:19,a:'middle'})+svgL(X(0),268,X(0),20,D,1.6)+svgP([[X(0),10],[X(0)-5,21],[X(0)+5,21]],D)+svgT(X(0)-9,24,'f(x)',{s:19,a:'end'});
+ o+=`<path d="M${l(-1).join(' L')}" fill="none" stroke="#2e86c1" stroke-width="1.8"/><path d="M${l(1).join(' L')}" fill="none" stroke="${U}" stroke-width="3.6"/>`+svgT(X(4.6),y-f(4.6)*k-10,'f',{s:21,b:1,c:U});
+ o+=svgL(X(m),y,X(m),y-f(m)*k,V,3)+`<circle cx="${X(m)}" cy="${y}" r="4" fill="${V}"/><circle cx="${X(m)}" cy="${(y-f(m)*k).toFixed(1)}" r="5" fill="${V}"/>`+svgT(X(m)+22,y-f(m)*k*.5+6,'r = f(x)',{s:18,b:1,c:V,bg:'#fff'});
+ for(const[x,t]of[[a,'a'],[m,'x'],[b,'b']])o+=svgL(X(x),y-5,X(x),y+5,D,1.8)+svgT(X(x)+(t==='a'?0:4),y+24,t,{s:19,b:1,a:'middle',c:t==='x'?V:D,bg:'#fff'});
+ return o}},
+ kegelachse:{neben:true,w:478,h:250,mw:478,alt:'Links steht ein Kegel mit Radius r und Höhe h. Rechts liegt derselbe Kegel im Koordinatensystem: Die Spitze ist im Ursprung, die Höhe h liegt auf der x-Achse. Der obere Rand ist der Graph von f, er erreicht an der Stelle h den Wert r.',unter:'Derselbe Kegel, einmal aufrecht und einmal im Koordinatensystem',svg(){const U='#1f4e9e',R='#c0392b',V='#1e8449',D='#222',cx=106,t=26,u=196,r=60,X0=258,Y=118,h=138;
+ let o=`<path d="M${cx} ${t} L${cx-r} ${u} A${r} 15 0 0 0 ${cx+r} ${u} Z" fill="#aed6f1" fill-opacity=".35" stroke="#2e86c1" stroke-width="2.4" stroke-linejoin="round"/><path d="M${cx-r} ${u} A${r} 15 0 0 1 ${cx+r} ${u}" fill="none" stroke="#2e86c1" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+ o+=svgL(cx,t,24,t,'#777',1.4,'5 4')+svgL(cx,u,24,u,'#777',1.4,'5 4')+maszPf(32,u,32,t,R)+svgT(23,(t+u)/2+6,'h',{s:23,b:1,a:'end',c:R})+svgL(cx,u,cx+r,u,V,3)+`<circle cx="${cx}" cy="${u}" r="3.6" fill="${D}"/>`+svgT(cx+r/2+2,u-19,'r',{s:23,b:1,a:'middle',c:V});
+ o+=`<path d="M${X0} ${Y} L${X0+h} ${Y-r} A12 ${r} 0 0 1 ${X0+h} ${Y+r} Z" fill="#aed6f1" fill-opacity=".35"/><ellipse cx="${X0+h}" cy="${Y}" rx="12" ry="${r}" fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.8"/>`;
+ o+=svgL(X0-26,Y,X0+h+66,Y,D,1.6)+svgP([[X0+h+76,Y],[X0+h+65,Y-5],[X0+h+65,Y+5]],D)+svgT(X0+h+70,Y+23,'x',{s:21,a:'middle'})+svgL(X0,Y+88,X0,Y-90,D,1.6)+svgP([[X0,Y-100],[X0-5,Y-89],[X0+5,Y-89]],D)+svgT(X0-9,Y-86,'f(x)',{s:21,a:'end'});
+ o+=svgL(X0,Y,X0+h,Y+r,'#2e86c1',2.4)+svgL(X0,Y,X0+h,Y-r,U,3.6)+svgT(X0+h*.5-8,Y-r*.5-12,'f',{s:23,b:1,a:'middle',c:U})+svgL(X0+h,Y,X0+h,Y-r,V,3)+svgT(X0+h+18,Y-r*.5+3,'r',{s:23,b:1,c:V});
+ o+=svgL(X0,Y+r,X0,Y+r+22,'#777',1.4,'5 4')+svgL(X0+h,Y+r,X0+h,Y+r+22,'#777',1.4,'5 4')+maszPf(X0,Y+r+15,X0+h,Y+r+15,R)+svgT(X0+h/2,Y+r+38,'h',{s:23,b:1,a:'middle',c:R})+svgT(X0-9,Y+20,'0',{s:18,a:'end'});
+ return o}},/*kipp-bilder-ende*/
  newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
@@ -36566,8 +36644,7 @@ const SK_KURZ = {
   ],
   'v-m7-volumsintegrale': [
     ' Spiel das Füllen ab.',
-    '¶Dreh den Graphen ganz herum',
-    ' aus der Animation'
+    '¶Dreh den Graphen ganz herum'
   ],
   'v-m7-normalverteilung': [
     ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
@@ -36728,7 +36805,8 @@ const SK_FOTO = {
   stammregeln: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [2] },
   bimfahrt: { neben: true, vor: 1, sl: [40], t: 'Oben fährt die Bim von A nach B, unten der Graph ihrer Geschwindigkeit. Die grüne Fläche ist so groß wie der Weg.' },
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
-  drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
+  drehkoerper: { nurHinweis: true, /* das Bild drehquerschnitt zeigt dasselbe */ k: 'Kegel', sl: [300, 4], t: 'Der Graph von f(x) = 0,5x dreht sich um die x-Achse, dabei entsteht ein Kegel.' },
+  weinglas: { neben: true, vor: 1, t: 'Das Koordinatensystem ist hier gedreht: Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Dreh das Blatt nach rechts, dann liegt es wie gewohnt.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
@@ -37059,6 +37137,13 @@ function skHalt(b) {
     if (von.previousElementSibling?.matches('h2')) von = von.previousElementSibling;
     if (Math.max(unten, R(bis).bottom) - R(von).top < 200 * SK_MM) L.push({ f, von, bis, neben });
   });
+  /* ebenso Aufgaben mit mehreren Teilen: Angabe, Bild und die Teile neben dem Bild */
+  b.querySelectorAll('.sk-q.sk-lang>.graph').forEach(f => {
+    if (getComputedStyle(f).float !== 'right') return;
+    let bis = f; const unten = R(f).bottom, von = f.parentElement.firstElementChild, neben = [];
+    while (bis.nextElementSibling && R(bis.nextElementSibling).top < unten - 4) neben.push(bis = bis.nextElementSibling);
+    if (Math.max(unten, R(bis).bottom) - R(von).top < 200 * SK_MM) L.push({ f, von, bis, neben });
+  });
   return skSeiten(b, seite => {
     L.forEach(({ f, von, bis, neben }) => {
       if (von.parentElement !== f.parentElement) return;
@@ -37095,6 +37180,74 @@ function skPasst(b) {
   if (SK.art === 'skriptum') for (const k of SK_ENG.slice(1)) { const m = setz(k); if (m < n) { n = m; best = k; } }
   if (best !== SK_ENG[SK_ENG.length - 1] || SK.art !== 'skriptum') setz(best);
 }
+/* Seitenausgleich (Johannes, 30.12.: „Das Platzmanagement ist in den Skripten noch nicht ideal“).
+   1. Passt der nächste Block knapp nicht mehr auf eine Seite, werden dort Schreibflächen, Bilder und Abstände etwas kleiner,
+      notfalls das ganze Skriptum um 4 %. Das geschieht nur, wenn dadurch eine ganze Seite wegfällt.
+   2. Was am Seitenende trotzdem frei bleibt, bekommen die Schreibflächen dieser Seite.
+   Feste Zahl von Versuchen statt einer Zeitgrenze: Alle bekommen dieselben Seiten. */
+function skAusgleich(b) {
+  /* am Elternelement, weil die Messung die Stile des Blatts ersetzt */
+  const zoom = z => b.parentElement.style.setProperty('--skz', z);
+  zoom(1); if (SK.art === 'mitschrift') return;
+  const basis = SK_ENG.find(k => k && b.classList.contains(k)) || '', T0 = performance.now(); let laeufe = 0;
+  const C = [...b.querySelectorAll('section>*,.sk-zus>*,.sk-teil')].filter(e => !e.matches('.sk-zw')), S = [...b.querySelectorAll('section')];
+  const G = [...b.querySelectorAll('.sk-platz')].map(e => ({ e, h: parseFloat(e.style.minHeight) || 0, min: e.querySelector('.sk-erg') ? 15 : 10 })).filter(g => g.h), F = [...b.querySelectorAll('.graph,.sk-foto')];
+  const mess = () => { laeufe++; const n = skHalt(b); return skSeiten(b, seite => { const f = F.map(seite); return { n, v: C.map(seite), g: G.map(g => seite(g.e)), f, t: F.filter((e, i) => e.nextElementSibling && seite(e.nextElementSibling) < f[i]).length }; }); };
+  const frei = (p, m) => skSeiten(b, () => { const B = b.getBoundingClientRect(), P = (SK_W + 20) * SK_MM; let u = 0; C.forEach(e => { for (const r of e.getClientRects()) if (r.height && Math.floor((r.left - B.left + 2) / P) === p) u = Math.max(u, r.bottom - B.top); }); return SK_H - u / SK_MM; });
+  /* Stufen für eine Seite: 1 Schreibflächen (zum Rechnen mindestens drei Kästchen hoch), 2 Bilder und Schreibflächen neben Antworten, 3 Abstände, 4 von allem etwas mehr */
+  const setz = (L, st) => {
+    L.G.forEach(g => { g.e.style.minHeight = (st ? Math.max(Math.min(g.min, g.h), g.h - (st > 3 ? 10 : 5)) : g.h) + 'mm'; g.e.classList.toggle('sk-schmal', st > 1); });
+    L.F.forEach(f => st > 1 ? f.style.setProperty('--skb', [.93, .86, .8][st - 2]) : f.style.removeProperty('--skb'));
+    L.S.forEach(s => s.classList.toggle('sk-knapp', st > 2));
+  };
+  const leer = { G, F, S };
+  const lauf = () => {
+    let m = mess(); const akt = [], bis = laeufe + 34, t0 = m.t; /* t: Bilder, die erst auf der Seite nach ihrem Text stehen; davon darf keines dazukommen */
+    for (let p = 0; p < m.n - 1 && laeufe < bis; p++) {
+      let st = 0, L0 = null;
+      for (;;) {
+        const i = m.v.indexOf(p + 1); if (i < 0) break;
+        const e0 = C[i], L = { G: G.filter((g, i) => m.g[i] === p || e0.contains(g.e)), F: F.filter((f, i) => m.f[i] === p || e0.contains(f)), S: S.filter(s => C.some((c, i) => m.v[i] === p && s.contains(c)) || s.contains(e0)) };
+        if (e0.getBoundingClientRect().height / SK_MM - frei(p, m) > 45) break; /* aussichtslos */
+        let ok = null;
+        for (const k of [4, 3, 2, 1]) { if (k < Math.max(1, st)) break; setz(L, k); const x = mess(); if (x.v[i] > p || x.t > t0) break; ok = x; st = k; }
+        if (!ok) { setz(L, 0); if (L0) setz(L0, L0.st); break; }
+        setz(L, st); m = ok; L0 = { ...L, p, st };
+      }
+      if (L0) akt.push(L0);
+      m = mess();
+    }
+    return { n: m.n, akt };
+  };
+  const alt = mess().n; let r = { n: alt, akt: [], z: 1 };
+  if (alt > 1) {
+    let summe = 0; { const m = mess(); for (let p = 0; p < m.n; p++) summe += SK_H - frei(p, m); }
+    if (basis) b.classList.remove(basis);
+    for (const z of [1, .96]) {
+      if (summe * z * .9 > (alt - 1) * SK_H) continue; /* so viel Platz ist auf den Seiten gar nicht frei */
+      zoom(z); r = { ...lauf(), z }; if (r.n < alt || (z === 1 && basis && r.n === alt)) break;
+      setz(leer, 0); r = { n: alt, akt: [], z: 1 }; zoom(1);
+    }
+    if (!r.akt.length && r.z === 1 && basis) b.classList.add(basis);
+    /* Verkleinert bleibt nur, was wirklich nötig ist */
+    const t1 = mess().t;
+    for (const L of [...r.akt].reverse()) for (let k = 0; k < L.st; k++) { setz(L, k); const x = mess(); if (x.n <= r.n && x.t <= t1) { L.st = k; break; } setz(L, L.st); }
+  }
+  /* freien Rest einer Seite auf ihre Schreibflächen über die ganze Breite verteilen, höchstens doppelte Höhe */
+  const m = mess(), breit = G.map((g, i) => ({ g, p: m.g[i] })).filter(x => x.g.e.offsetWidth > 100 * SK_MM), Z = [];
+  for (let p = 0; p < m.n - 1; p++) {
+    const X = breit.filter(x => x.p === p).map(x => ({ e: x.g.e, h0: x.g.h, a: parseFloat(x.g.e.style.minHeight), h: parseFloat(x.g.e.style.minHeight) })); if (!X.length) continue;
+    for (let rest = Math.floor(frei(p, m) / 5); rest > 0; rest--) { const x = X.filter(x => x.h < Math.min(2 * x.h0, x.h0 + 25)).sort((a, c) => a.h - a.h0 - (c.h - c.h0))[0]; if (!x) break; x.h += 5; }
+    if (X.some(x => x.h > x.a)) Z.push(X);
+  }
+  const gut = () => { const y = mess(); return y.n <= m.n && y.t <= m.t && y.v.every((q, i) => q === m.v[i]); }, stell = (X, k) => X.forEach(x => x.e.style.minHeight = x[k] + 'mm');
+  Z.forEach(X => stell(X, 'h'));
+  if (Z.length && !gut()) {
+    Z.forEach(X => stell(X, 'a'));
+    Z.forEach(X => { for (let k = 0; k < 4; k++) { stell(X, 'h'); if (gut()) return; const x = [...X].sort((a, c) => c.h - c.a - (a.h - a.a))[0]; if (x.h <= x.a) break; x.h -= 5; } stell(X, 'a'); });
+  }
+  mess(); window.skAusgleichInfo = { vorher: alt, nachher: r.n, zoom: r.z, laeufe, ms: Math.round(performance.now() - T0), stufen: r.akt.map(L => (L.p + 1) + ':' + L.st).join(' ') };
+}
 async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
   const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt(); skFest(b);
@@ -37104,7 +37257,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {
