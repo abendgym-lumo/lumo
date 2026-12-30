@@ -1807,25 +1807,31 @@ Beide gehen gegen dieselbe Zahl, das Integral:
 
 A('Übung 1', ['m7-ni-summen'])
 
-T('Das Geheimnis der Schreibweise', """Bei n Streifen ist die Summe der Rechtecke
+T('Das Geheimnis der Schreibweise', """Bei n Streifen addierst du n schmale Rechtecke, jedes mit der Höhe f(xᵢ) und der Breite Δx. Kurz schreibt man das mit dem Summenzeichen Σ:
 
-~ f(x₁) · Δx + f(x₂) · Δx + … + f(xₙ) · Δx
+~ f(x₁) · Δx + … + f(xₙ) · Δx = [[Σ i bis n]] f(xᵢ) · Δx
 
-Jeder Summand ist ein schmales Rechteck: Höhe f(x) mal Breite Δx.
+Σ ist das große griechische S („Sigma“). Für i setzt du der Reihe nach 1, 2, … bis n ein und addierst alles.
 
-**Erkennst du, woher die Schreibweise [[∫ a bis b]] f(x) dx kommt?**
+**Was wird daraus, wenn es immer mehr Streifen werden?**
 
 [[Klick]]
 
-| Rechtecke | Integral |
-| Summe | ∫ (langes S) |
-| f(x) · Δx | f(x) dx |
-| Breite Δx | dx (Breite → 0) |
+Die Streifen werden immer schmaler, und aus der Summe wird das Integral:
+
+~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx
+
+[[Klick]]
+
+**Daher kommt die Schreibweise:**
+
+| Summe | Σ | f(xᵢ) | Δx |
+| Integral | ∫ | f(x) | dx |
 
 Gottfried Wilhelm Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.
 
 > **Das Integral als Grenzwert einer Summe von Produkten**
-> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] (f(x₁) · Δx + … + f(xₙ) · Δx)""")
+> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] [[Σ i bis n]] f(xᵢ) · Δx""")
 
 T('Jetzt verstehst du die Anwendungen', """**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**
 
@@ -1833,7 +1839,7 @@ T('Jetzt verstehst du die Anwendungen', """**Warum multiplizierst du bei konstan
 
 In einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:
 
-~ v(t₁) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt
+~ [[Σ i bis n]] v(tᵢ) · Δt [[Pfeil n → ∞]] [[∫ a bis b]] v(t) dt
 
 [[Klick]]
 
@@ -1901,7 +1907,9 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Grenzwert | für n → ∞ gehen U und O gegen das Integral |
 | Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |
 
-**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.
+**Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.
+
+~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx
 
 **Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.
 
