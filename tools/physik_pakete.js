@@ -111,7 +111,7 @@
   "beschr": "Passt zum Lernpfad „Gleichförmig und beschleunigt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "ph1-pk-bw-radweg",
-   "ph1-pk-bw-blitz",
+   "ph1-pk-bw-mondlaser",
    "ph1-pk-bw-luecke",
    "b-vt-klick",
    "ph1-pk-bw-beschl",
@@ -276,7 +276,7 @@
    "ph1-pk-rs-daempfung-mc",
    "ph1-pk-rs-schaukel",
    "ph1-pk-rs-luecke",
-   "ph1-pk-rs-auto-tab",
+   "ph1-pk-rs-moped-tab",
    "ph1-pk-rs-zuord",
    "ph1-pk-rs-stellung-mc"
   ]
@@ -291,10 +291,10 @@
   "beschr": "Passt zum Lernpfad „Wellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "wl-schall",
-   "ph1-pk-wl-radio",
+   "ph1-pk-wl-handy",
    "ph1-pk-wl-seil-tab",
    "ph1-pk-wl-zuord",
-   "ph1-pk-wl-saite",
+   "ph1-pk-wl-harfe",
    "ph1-pk-wl-klick",
    "ph1-pk-wl-stellung-mc"
   ]
@@ -309,7 +309,7 @@
   "beschr": "Passt zum Lernpfad „Schall und Doppler-Effekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "wl-weltall",
-   "ph1-pk-sc-gewitter",
+   "ph1-pk-sc-feuerwerk",
    "ph1-pk-sc-db-tab",
    "ph1-pk-sc-doppler",
    "ph1-pk-sc-zuord",
@@ -386,7 +386,7 @@
    "ph1-pk-hm-sonne",
    "ph1-pk-hm-zuord2",
    "ph1-pk-hm-flucht-mc",
-   "ph1-pk-hm-stellung2-mc"
+   "ph1-pk-hm-sonnenwackeln-mc"
   ]
  },
  {
@@ -453,7 +453,7 @@
   "beschr": "Passt zum Lernpfad „Induktion, Generator und Stromnetz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "ed-trafo",
-   "ph2-pk-in-zug",
+   "ph2-pk-in-flugzeug",
    "ph2-pk-in-generator-mc",
    "ph2-pk-in-verlust",
    "ph2-pk-in-zuord",
@@ -511,7 +511,7 @@
    "ph2-pk-qu-silber",
    "ph2-pk-qu-caesium-tab",
    "ph2-pk-qu-spektren-zuord",
-   "ph2-pk-qu-wellenmodell-mc",
+   "ph2-pk-qu-scheinwerfer-mc",
    "ph2-pk-qu-stellung-mc"
   ]
  },
@@ -544,10 +544,10 @@
   "aufgaben": [
    "rt-effekte-zuord",
    "ph2-pk-rt-tau",
-   "ph2-pk-rt-wochen-tab",
+   "ph2-pk-rt-urlaub-tab",
    "ph2-pk-rt-rakete-tab",
    "rt-gleichzeitig-luecke",
-   "ph2-pk-rt-f1-mc",
+   "ph2-pk-rt-flugzeug-mc",
    "ph2-pk-rt-stellung-mc"
   ]
  },
@@ -599,7 +599,7 @@
    "ph2-pk-as-hrd-zuord",
    "ph2-pk-as-lebensdauer-mc",
    "ph2-pk-as-riese-luecke",
-   "ph2-pk-as-rigel",
+   "ph2-pk-as-deneb",
    "ph2-pk-as-schwarzschild",
    "ph2-pk-as-zwiebel-mc",
    "ph2-pk-as-sternenstaub-mc"

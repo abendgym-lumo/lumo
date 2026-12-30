@@ -2,6 +2,46 @@
 Textformat wie physik_pfade_gen.py: **fett**, [[Klick]], [[Animation name]], [[Bild name]], [[Grafik N]], > Merkbox, > ~ Formel,
 | a | b | Tabelle, [[Zähler | Nenner]], ~ Rechnung, [[Lernpfad: Titel]].
 """
+import re
+
+# Weiche Trennstellen für lange Wörter in Tabellen (sonst sind die Tabellen am Handy breiter als der Bildschirm)
+_TRENN = """
+Ablenk|magnete Alltags|kräfte Alpha|zerfall Anfangs|masse Anregungs|frequenz Astro|nomische Auslen|kungen Bahn|geschwin|digkeit Beleuch|tungs|stärke
+Beschleu|niger Beschleu|nigung Bewegungs|energie Bezugs|system Blitz|ableiter Coulomb|kraft Dauer|magneten Dielek|trikum Donau|kraftwerk Doppel|sterne
+Dreh|impuls|erhaltung Druck|unterschied Dämme|rungs|schalter Eigen|frequenz Elektro|motor Elektron|volt Elementar|ladung Elementar|magnete
+End|geschwin|digkeit Energie|differenz Energie|erhaltung Energie|formen Energie|lücke Energie|niveau Ereignis|horizont Fern|bedienung Finger|abdruck
+Gang|unterschied Gas|entladung Gegen|richtung Gegen|spieler Gesamt|impuls Gesamt|widerstand Geschwin|digkeit Gewichts|kraft Glas|schüssel
+Gleich|gewicht Gleich|gewichts|lage Gleich|schritt Gravita|tions|feld Gravita|tions|gesetz Gravita|tions|wellen Grenz|frequenz Grund|schwin|gung
+Grund|zustand Halbwerts|zeiten Hand|stoppuhr Helium|brennen Herzkammer|flimmern Himmels|körper Hoch|spannung Holz|stäbchen Höhen|unterschied
+Impuls|erhaltung Induktions|herd Induktions|strom Inertial|system Interferenz|muster Isolier|schicht Jahres|zeiten Jupiter|monde Kern|kraftwerk
+Knautsch|zone Knoten|abstand Kreis|bewegung Kühlschrank|magnet Ladungs|erhaltung Ladungs|verschie|bung Leitungs|sicherung Leucht|schicht
+Leuchtstoff|lampe Licht|ablenkung Licht|geschwin|digkeit Licht|schranke Licht|schranken Longitu|dinal|welle Lorentz|kraft Luft|widerstand
+Längen|kontrak|tion Magnet|felder Magnet|resonanz Massen|spektro|meter Meeres|schildkröten Metall|gehäuse Metall|löffel Metall|scheibe Mikro|sekunden
+Mikrowellen|herd Milli|sekunden Muskel|krampf Natrium|lampe Neutronen|stern Nullpunkts|energie Photo|synthese Photo|voltaik Photo|voltaik|modul
+Plane|tarischer Planeten|schleife Platten|konden|sator Polari|sation Polarisa|tions|filter Polari|siertes Pressluft|hammer Quanten|sprung
+Quanten|sprünge Quecksilber|dampf Rastertunnel|mikroskop Reaktions|weg Relativi|täts|prinzip Resonanz|kasten Resonanz|kurve Rest|magnetis|mus
+Rot|verschie|bung Röntgen|licht Satelliten|uhr Schall|quelle Schmerz|grenze Schnell|formel Schutz|leiter Schwere|losigkeit Schwing|kreis Schwin|gungen
+Schwingungs|dauer Schwingungs|richtung Signal|spannung Sonnen|brille Sonnen|massen Sonnen|oberfläche Sonnen|system Spann|energie Spannungs|quelle
+Spektral|klasse Spektral|linien Spiege|lungen Stern|atmosphäre Stern|temperatur Strahlungs|art Streifen|muster Strom|erzeugung Strom|rechnung
+Teilchen|bewegung Teilchen|verhalten Transversal|welle Transversal|wellen Trägheits|moment Tunnel|effekt Umgebungs|wärme Unabhängig|keits|prinzip
+Verlän|gerung Verschie|bung Wahrschein|lichkeit Wasch|maschine Wasser|kraftwerk Wasser|kreislauf Wasser|modell Wasserstoff|brennen Wechsel|strom
+Wechsel|wirkung Wellen|gleichung Wellen|längen Wellen|modell Wellen|verhalten Winkel|geschwin|digkeit Wirbelstrom|bremse Wirbel|ströme Wirkungs|grad
+Wärmebild|kamera Wärme|kraftwerke Zeit|dilata|tion Zucker|gehalt Zucker|lösung Zusammen|halt beschleu|nigen beschleu|nigt elektro|magnetisch
+elektro|magnetische entgegen|gesetzt ferro|magnetisch geo|stationär geo|zentrisch gleich|berechtigt gleich|förmig gleich|namiger helio|zentrisch
+hinter|einander kontinu|ierlich lebens|gefährlich leucht|kräftig leucht|kräftiger longitu|dinal photo|chemisch proportio|nal ungleich|namig
+un|magnetisch zusammen|gesetzt Äquipotential|flächen Äquivalenz|prinzip Überhol|effekt über|einander
+"""
+_TW = {w.replace('|', ''): w.replace('|', '\u00ad') for w in _TRENN.split()}
+
+
+def _trenn(text):
+    """Trennstellen nur in Tabellenzeilen, nie in [[…]] (Verweise, Bilder)."""
+    def zeile(z):
+        if not re.match(r'(> )?\|', z):
+            return z
+        return ''.join(t if t.startswith('[[') else re.sub(r'[A-Za-zÄÖÜäöüß\u00ad]{10,}', lambda m: _TW.get(m.group(0), m.group(0)), t)
+                       for t in re.split(r'(\[\[.*?\]\])', z))
+    return '\n'.join(zeile(z) for z in text.split('\n'))
 
 
 def _nb(text):
@@ -44,7 +84,7 @@ class Bau:
         self._s = []
 
     def T(self, titel, text, graphs=None):
-        self._s.append({'typ': 'text', 'titel': titel, 'text': _nb(text), **({'graphs': graphs} if graphs else {})})
+        self._s.append({'typ': 'text', 'titel': titel, 'text': _trenn(_nb(text)), **({'graphs': graphs} if graphs else {})})
 
     def A(self, titel, ids):
         self._s.append({'typ': 'aufgaben', 'titel': titel, 'aufgaben': ids})

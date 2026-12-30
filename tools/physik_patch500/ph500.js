@@ -220,23 +220,34 @@ ANIM.energiebahn={unter:'Messstation: Die Kugel rollt die Bahn hinunter und wied
     aTxt(x,'Höhe: '+phN(hh,1)+' m',40,30,{s:15,b:1});aTxt(x,'Geschwindigkeit: '+phN(v,1)+' m/s',40,52,{s:15,b:1,c:'#1f4e9e'});if(vmax>0)aTxt(x,'unten: '+phN(vmax,1)+' m/s',40,74,{s:13,c:'#1f4e9e'});
     aTxt(x,'E_pot = '+phN(Ep,0)+' J,  E_kin = '+phN(Ek,0)+' J  (Kugel 1 kg)',40,270,{s:12,c:'#555'});if(!run&&!fertig&&loss===0&&vmax===0)aTxt(x,'Was glaubst du: Wie hoch kommt die Kugel rechts?',40,96,{s:13,c:'#777'})})}};
 
-/* ---------- Energie 2: Stufenlauftest mit eigener Stoppuhr ---------- */
-ANIM.stufenlauf={unter:'Messstation: Du bedienst die Stoppuhr. Start, wenn Tom die erste Stufe berührt, Stopp, wenn er oben ankommt. Dann P = m · g · h / t.',init(box){
-  const {c,x}=animCanvas(box,560,270);c.setAttribute('aria-label','Simulation: Tom sprintet eine Treppe mit 12 Stufen hinauf; Stoppuhr mit Start- und Stopp-Knopf, Tabelle der Läufe');
-  const d=animCtl(box);let phase=0,t=0,tl=0,T=1.2,uhr=0,uhrLauf=false,warte=0;const N=12,SH=0.15,M=65,G=10;
-  const info=animInfo(box);const tab=phTab(box,['Lauf','deine Zeit t','wahre Zeit','P = m·g·h / t']);
-  const los=animBtn(d,'▶ Tom, lauf!',()=>{if(phase!==0&&phase!==3)return;phase=1;t=0;tl=0;uhr=0;uhrLauf=false;warte=0.6+Math.random()*1.2;T=1.0+Math.random()*0.5;info.textContent='';});
-  const st=animBtn(d,'⏱ Start',()=>{if(phase>=1&&!uhrLauf&&uhr===0){uhrLauf=true}});const sp=animBtn(d,'⏱ Stopp',()=>{if(uhrLauf){uhrLauf=false;if(phase===3||phase===2){const P=M*G*N*SH/uhr;tab.add([String(tab.n()+1),phN(uhr,2)+' s',phN(T,2)+' s',phN(P,0)+' W']);info.textContent='Deine Zeit '+phN(uhr,2)+' s, Toms wahre Zeit '+phN(T,2)+' s. Abweichung '+phN(Math.abs(uhr-T)/T*100,0)+' %: Das ist deine Reaktionszeit.'}}});
-  const SX=120,SY=240,SW=26,SHp=15;
+/* ---------- Energie 2: Kisten hochziehen mit eigener Stoppuhr ---------- */
+ANIM.kiste={unter:'Messstation: Umzug! Tom zieht Kisten in den ersten Stock. Start, wenn die Kiste abhebt, Stopp, wenn sie beim Fenster ist. Dann P = m · g · h / t.',init(box){
+  const {c,x}=animCanvas(box,560,290);c.setAttribute('aria-label','Simulation: Tom zieht mit Seil und Rolle eine Kiste 3 Meter hoch zum Fenster, Mia wartet oben; Masse einstellbar, Stoppuhr mit Start- und Stopp-Knopf, Tabelle der Messungen');
+  const d=animCtl(box);let phase=0,tl=0,m=20,T=2.5,uhr=0,uhrLauf=false,warte=0;const H=3,G=10,SK=50,GY=250,KX=330;
+  const info=animInfo(box);const tab=phTab(box,['Kiste','deine Zeit t','wahre Zeit','P = m·g·h / t']);
+  const neu=()=>{phase=0;tl=0;uhr=0;uhrLauf=false;info.textContent=''};
+  animBtn(d,'▶ Tom, zieh!',()=>{if(phase!==0&&phase!==3)return;neu();phase=1;warte=0.8+Math.random()*1.2;T=m*G*H/(210+Math.random()*70)});
+  animBtn(d,'⏱ Start',()=>{if(phase>=1&&!uhrLauf&&uhr===0)uhrLauf=true});
+  animBtn(d,'⏱ Stopp',()=>{if(uhrLauf){uhrLauf=false;if(phase>=2){const P=m*G*H/uhr;tab.add([phN(m,0)+' kg',phN(uhr,2)+' s',phN(T,2)+' s',phN(P,0)+' W']);info.textContent='Deine Zeit '+phN(uhr,2)+' s, wahre Zeit '+phN(T,2)+' s. Abweichung '+phN(Math.abs(uhr-T)/T*100,0)+' %: Das ist deine Reaktionszeit.'}}});
+  const d2=animCtl(box);animSlider(d2,'Masse der Kiste',10,40,10,m,v=>'Kiste: '+phN(v,0)+' kg',v=>{m=v;neu()});
+  const NAME={10:'Polster',20:'Geschirr',30:'Bücher',40:'Hanteln'};
   animLoop(box,dt=>{if(uhrLauf)uhr+=dt;
     if(phase===1){warte-=dt;if(warte<=0)phase=2}else if(phase===2){tl+=dt;if(tl>=T){tl=T;phase=3}}
-    x.clearRect(0,0,560,270);x.fillStyle='#eceff1';for(let i=0;i<=N;i++){x.fillRect(SX+i*SW,SY-i*SHp,560,i*SHp+12)}x.fillStyle='#b0bec5';for(let i=0;i<=N;i++){x.fillRect(SX+i*SW,SY-i*SHp,SW,3)}
-    aTxt(x,'12 Stufen zu 15 cm, Tom 65 kg',SX,SY+24,{s:12,c:'#555'});
-    const f=phase===0?-0.5:phase===1?-0.5+0.5*(1-Math.max(0,warte)/1.5):phase===2?tl/T*N:N;const fx=SX+(f+0.5)*SW,fy=SY-Math.max(0,f)*SHp+3;
-    phFigur(x,fx,fy,54,{c:'#1f4e9e',name:'Tom',arm:phase===2?'vor':'unten',mund:phase===3?'lach':'o'});
-    if(phase===2){x.strokeStyle='#999';[0,1,2].forEach(k=>{x.beginPath();x.moveTo(fx-30-k*8,fy-30+k*6);x.lineTo(fx-40-k*8,fy-30+k*6);x.stroke()})}
-    x.fillStyle='#222';rr(x,330,20,200,56,8);x.fill();aTxt(x,phN(uhr,2)+' s',430,58,{s:30,b:1,a:'center',c:'#7CFC00'});
-    if(phase===0)aTxt(x,'Klick „Tom, lauf!“ und halte die Stoppuhr bereit.',SX,40,{s:13,c:'#777'});if(phase===1)aTxt(x,'Tom holt Anlauf …',SX,40,{s:13,c:'#c0392b'})})}};
+    const h=phase===0||phase===1?0:tl/T*H,ky=GY-h*SK;
+    x.clearRect(0,0,560,290);x.fillStyle='#c8e6c9';x.fillRect(0,GY,560,40);
+    x.fillStyle='#f3e5d8';x.fillRect(390,20,170,GY-20);x.strokeStyle='#8d6e63';x.lineWidth=2;x.strokeRect(390,20,170,GY-20);
+    x.fillStyle='#bbdefb';x.fillRect(410,60,80,60);x.strokeRect(410,60,80,60);x.fillStyle='#8d6e63';x.fillRect(400,120,100,6);
+    x.fillStyle='#8d6e63';x.fillRect(500,170,40,GY-170);aTxt(x,'1. Stock',520,95,{s:11,a:'center',c:'#8d6e63'});
+    x.save();x.beginPath();x.rect(410,40,80,80);x.clip();phFigur(x,450,150,80,{c:'#c0392b',arm:phase===3?'hoch':'unten',mund:phase===3?'lach':'o'});x.restore();aTxt(x,'Mia',450,54,{s:12,a:'center',b:1,c:'#c0392b'});
+    x.fillStyle='#8d6e63';x.fillRect(KX-6,24,66,7);x.fillStyle='#607d8b';x.beginPath();x.arc(KX,40,10,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(KX,40,3,0,7);x.fill();
+    x.strokeStyle='#555';x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(255,GY-H*SK);x.lineTo(388,GY-H*SK);x.stroke();x.setLineDash([]);
+    x.beginPath();x.moveTo(268,GY);x.lineTo(268,GY-H*SK);x.stroke();aTxt(x,'h = 3 m',262,GY-H*SK/2,{s:13,a:'right',c:'#555'});
+    const tx=130+(phase===2?Math.sin(tl*9)*4:0),hand=GY-46;x.strokeStyle='#5d4037';x.lineWidth=2.5;x.beginPath();x.moveTo(tx+20,hand);x.lineTo(KX-7,33);x.stroke();x.beginPath();x.moveTo(KX+10,40);x.lineTo(KX+10,ky-34);x.stroke();
+    const kb=30+m*0.5;x.fillStyle='#d7a86e';x.strokeStyle='#7b5b32';x.lineWidth=2;x.fillRect(KX+10-kb/2,ky-34,kb,34);x.strokeRect(KX+10-kb/2,ky-34,kb,34);aTxt(x,NAME[m],KX+10,ky-19,{s:10,a:'center',c:'#4e342e'});aTxt(x,m+' kg',KX+10,ky-7,{s:11,a:'center',b:1,c:'#4e342e'});
+    phFigur(x,tx,GY,66,{c:'#1f4e9e',name:'Tom',arm:'vor',dir:1,mund:phase===3?'lach':phase===2?'o':undefined});
+    if(phase===2){x.fillStyle='#4fc3f7';[0,1].forEach(k=>{const q=(tl*1.6+k*0.5)%1;x.beginPath();x.arc(tx-14-q*10,GY-62+q*22,2.4,0,7);x.fill()})}
+    x.fillStyle='#222';rr(x,14,14,170,48,8);x.fill();aTxt(x,phN(uhr,2)+' s',99,48,{s:28,b:1,a:'center',c:'#7CFC00'});
+    if(phase===0)aTxt(x,'Klick „Tom, zieh!“ und halte die Stoppuhr bereit.',14,84,{s:12,c:'#777'});if(phase===1)aTxt(x,'Tom spuckt in die Hände …',14,84,{s:12,c:'#c0392b'});if(phase===2)aTxt(x,'Hau ruck!',14,84,{s:13,b:1,c:'#c0392b'})})}};
 
 /* ---------- Impuls 1: Stöße auf der Luftkissenbahn ---------- */
 ANIM.stoss={unter:'Messstation: Zwei Wagen auf der reibungsfreien Bahn. Stell Massen und Geschwindigkeit ein und vergleiche den Gesamtimpuls vorher und nachher.',init(box){
@@ -282,24 +293,25 @@ ANIM.karussell={unter:'Messstation: Stopp die Umlaufdauer und rechne f, ω und v
     else aTxt(x,'Miss zuerst selbst, dann Pfeile einblenden.',380,140,{s:12,c:'#777'})})}};
 
 /* ---------- Impuls 2: Pirouette (Drehimpulserhaltung) ---------- */
-ANIM.pirouette={unter:'Mia dreht eine Pirouette. Zieh ihre Arme an den Körper und beobachte, was mit der Drehung passiert. Der Drehimpuls bleibt gleich.',init(box){
-  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Eiskunstläuferin von oben und von vorne, Armstellung einstellbar; Anzeige von Trägheitsmoment, Winkelgeschwindigkeit und Drehimpuls');
+ANIM.drehsessel={unter:'Mia sitzt auf dem Drehsessel und hält zwei Hanteln. Zieh ihre Arme an den Körper und beobachte, was mit der Drehung passiert. Der Drehimpuls bleibt gleich.',init(box){
+  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Person mit zwei Hanteln auf einem Drehsessel von oben und von vorne, Armstellung einstellbar; Anzeige von Trägheitsmoment, Winkelgeschwindigkeit und Drehimpuls');
   const d=animCtl(box);let a=1,phi=0,L=6;const Jf=q=>1+2*q;// q=1 ausgestreckt: J=3, q=0 angezogen: J=1
   animSlider(d,'Arme',0,1,0.05,a,v=>v>0.66?'Arme ausgestreckt':v>0.33?'Arme halb':'Arme angezogen',v=>{a=v});
   const d2=animCtl(box);animBtn(d2,'Anschubsen (L verdoppeln)',()=>{L=Math.min(24,L*2)});animBtn(d2,'↺ Neu',()=>{L=6;a=1;phi=0});
   animLoop(box,dt=>{const J=Jf(a),w=L/J;phi+=w*dt;x.clearRect(0,0,560,280);
     /* von oben */
     const cx=130,cy=150;aTxt(x,'von oben',cx,30,{s:13,a:'center',c:'#777'});x.strokeStyle='#ddd';x.beginPath();x.arc(cx,cy,70,0,7);x.stroke();
-    x.fillStyle='#c0392b';x.beginPath();x.arc(cx,cy,16,0,7);x.fill();const ar=20+a*55;x.strokeStyle='#ffe0b2';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(cx+Math.cos(phi)*ar,cy+Math.sin(phi)*ar);x.lineTo(cx-Math.cos(phi)*ar,cy-Math.sin(phi)*ar);x.stroke();
+    x.fillStyle='#c0392b';x.beginPath();x.arc(cx,cy,16,0,7);x.fill();const ar=20+a*55;x.strokeStyle='#ffe0b2';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(cx+Math.cos(phi)*ar,cy+Math.sin(phi)*ar);x.lineTo(cx-Math.cos(phi)*ar,cy-Math.sin(phi)*ar);x.stroke();x.fillStyle='#455a64';[1,-1].forEach(k=>{x.beginPath();x.arc(cx+k*Math.cos(phi)*ar,cy+k*Math.sin(phi)*ar,8,0,7);x.fill()});
     x.fillStyle='#ffe0b2';x.beginPath();x.arc(cx,cy,9,0,7);x.fill();
     /* von vorne */
     const fx=330,fy=230;aTxt(x,'von vorne',fx,30,{s:13,a:'center',c:'#777'});const h=150,sw=Math.cos(phi);
-    x.strokeStyle='#333';x.lineWidth=3;x.beginPath();x.moveTo(fx-8,fy);x.lineTo(fx-4,fy-h*0.45);x.moveTo(fx+8,fy);x.lineTo(fx+4,fy-h*0.45);x.stroke();
+    x.strokeStyle='#607d8b';x.lineWidth=5;x.beginPath();x.moveTo(fx,fy-4);x.lineTo(fx,fy-h*0.4);x.moveTo(fx-26,fy-2);x.lineTo(fx+26,fy-2);x.stroke();x.fillStyle='#37474f';rr(x,fx-24,fy-h*0.42,48,9,4);x.fill();
+    x.strokeStyle='#333';x.lineWidth=4;x.beginPath();x.moveTo(fx-7,fy-h*0.45);x.lineTo(fx-14,fy-h*0.18);x.moveTo(fx+7,fy-h*0.45);x.lineTo(fx+14,fy-h*0.18);x.stroke();
     x.strokeStyle='#c0392b';x.lineWidth=16;x.beginPath();x.moveTo(fx,fy-h*0.45);x.lineTo(fx,fy-h*0.8);x.stroke();
-    const ay=fy-h*0.75,al=(20+a*55)*Math.abs(sw)*0.9;x.strokeStyle='#ffe0b2';x.lineWidth=6;x.beginPath();x.moveTo(fx-al,ay-a*10);x.lineTo(fx,ay);x.lineTo(fx+al,ay-a*10);x.stroke();
+    const ay=fy-h*0.75,al=(20+a*55)*Math.abs(sw)*0.9;x.strokeStyle='#ffe0b2';x.lineWidth=6;x.beginPath();x.moveTo(fx-al,ay-a*10);x.lineTo(fx,ay);x.lineTo(fx+al,ay-a*10);x.stroke();x.fillStyle='#455a64';[1,-1].forEach(k=>{x.beginPath();x.arc(fx+k*al,ay-a*10,8,0,7);x.fill()});
     x.fillStyle='#ffe0b2';x.beginPath();x.arc(fx,fy-h*0.9,14,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(fx-4,fy-h*0.92,1.5,0,7);x.arc(fx+4,fy-h*0.92,1.5,0,7);x.fill();
     aTxt(x,'Mia',fx,fy+18,{s:12,a:'center',c:'#555'});
-    aTxt(x,'J = '+phN(J,1)+' kg·m²',430,100,{s:14});aTxt(x,'ω = L / J = '+phN(w,1)+' rad/s',430,124,{s:14,c:'#1f4e9e',b:1});aTxt(x,'L = J · ω = '+phN(L,0)+' kg·m²/s',430,148,{s:14,c:'#c0392b',b:1});aTxt(x,phN(w/(2*Math.PI),2)+' Umdrehungen/s',430,172,{s:13,c:'#555'});aTxt(x,'E_rot = J·ω²/2 = '+phN(J*w*w/2,0)+' J',430,196,{s:13,c:'#555'})})}};
+    aTxt(x,'J = '+phN(J,1)+' kg·m²',416,100,{s:14});aTxt(x,'ω = L / J = '+phN(w,1)+' rad/s',416,124,{s:14,c:'#1f4e9e',b:1});aTxt(x,'L = '+phN(L,0)+' kg·m²/s',416,148,{s:14,c:'#c0392b',b:1});aTxt(x,phN(w/(2*Math.PI),2)+' Umdrehungen/s',416,172,{s:13,c:'#555'});aTxt(x,'E_rot = J·ω²/2 = '+phN(J*w*w/2,0)+' J',416,196,{s:13,c:'#555'})})}};
 
 /* ---------- Schwingungen 1: Fadenpendel mit Stoppuhr (g messen, Mond) ---------- */
 ANIM.pendel={unter:'Messstation: Stopp die Zeit für 10 Schwingungen. Ändere Länge, Masse und Amplitude. Was ändert die Schwingungsdauer?',init(box){
@@ -361,58 +373,60 @@ ANIM.welle={unter:'Messstation: Frequenz einstellen, Bewegung anhalten, Wellenl�
     aTxt(x,'f = '+phN(f,1)+' Hz, '+(cc>2?'leichtes':'schweres')+' Seil',330,30,{s:13,c:'#555'});aTxt(x,'Rechts: Wellenberg läuft mit c, Korken bleibt bei 2,5 m',X0,Y0+160,{s:11,c:'#777'})})}};
 
 /* ---------- Wellen 2: stehende Welle auf der Gitarrensaite ---------- */
-ANIM.saite={unter:'Messstation: Grundschwingung und Obertöne einer Saite (c = 624 m/s). Finger auf das Griffbrett: Saite kürzer, Ton höher.',init(box){
-  const {c,x}=animCanvas(box,560,260);c.setAttribute('aria-label','Simulation: stehende Welle auf einer Gitarrensaite mit wählbarer Schwingungsform 1 bis 4 und einstellbarer Länge; Knoten und Bäuche beschriftet; Frequenz berechnet');
-  const d=animCtl(box);let n=1,L=0.6,t=0;const C=624,X0=40,Y0=110,SK=800;const info=animInfo(box);
+ANIM.saite={unter:'Messstation: Grundschwingung und Obertöne der a-Saite einer Geige (c = 290 m/s). Finger auf das Griffbrett: Saite kürzer, Ton höher.',init(box){
+  const {c,x}=animCanvas(box,560,260);c.setAttribute('aria-label','Simulation: stehende Welle auf einer Geigensaite mit wählbarer Schwingungsform 1 bis 4 und einstellbarer Länge; Knoten und Bäuche beschriftet; Frequenz berechnet');
+  const d=animCtl(box);let n=1,L=0.33,t=0;const LM=0.33,C=290.4,X0=40,Y0=110,SK=480/LM;const info=animInfo(box);
   phWahl(d,[['Grundschwingung (n = 1)',()=>{n=1}],['n = 2',()=>{n=2}],['n = 3',()=>{n=3}],['n = 4',()=>{n=4}]],0);
-  const d2=animCtl(box);animSlider(d2,'Saitenlänge',0.3,0.6,0.05,L,v=>'L = '+phN(v*100,0)+' cm',v=>{L=v});
+  const d2=animCtl(box);animSlider(d2,'Saitenlänge',0.18,0.33,0.01,L,v=>'L = '+phN(v*100,0)+' cm',v=>{L=v});
   animLoop(box,dt=>{t+=dt;x.clearRect(0,0,560,260);const W=L*SK;
     /* Griffbrett */
-    x.fillStyle='#8d6e63';x.fillRect(X0-20,Y0+40,0.6*SK+40,16);x.fillStyle='#5d4037';for(let b=1;b<=12;b++){const px=X0+0.6*SK-0.6*SK/Math.pow(2,b/12);x.fillRect(px,Y0+40,2,16)}
-    x.fillStyle='#333';x.fillRect(X0-8,Y0-50,8,100);x.fillRect(X0+W,Y0-50,8,100);if(L<0.6){x.fillStyle='#ffe0b2';x.beginPath();x.arc(X0+W+4,Y0+30,12,0,7);x.fill();aTxt(x,'Finger',X0+W+4,Y0+62,{s:11,a:'center',c:'#777'})}
+    x.fillStyle='#8d6e63';x.fillRect(X0-20,Y0+40,LM*SK+40,16);x.fillStyle='#5d4037';x.fillRect(X0-20,Y0+40,LM*SK+40,4);
+    x.fillStyle='#333';x.fillRect(X0-8,Y0-50,8,100);x.fillRect(X0+W,Y0-50,8,100);if(L<LM-0.001){x.fillStyle='#ffe0b2';x.beginPath();x.arc(X0+W+4,Y0+30,12,0,7);x.fill();aTxt(x,'Finger',X0+W+4,Y0+62,{s:11,a:'center',c:'#777'})}
     /* Hüllkurven */
     x.strokeStyle='#ddd';x.lineWidth=1;[1,-1].forEach(s=>{x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const y=Y0-s*36*Math.sin(n*Math.PI*u);i?x.lineTo(X0+u*W,y):x.moveTo(X0+u*W,y)}x.stroke()});
     const fn=n*C/(2*L);const ph=Math.cos(2*Math.PI*1.2*t);x.strokeStyle='#1f4e9e';x.lineWidth=2.5;x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const y=Y0-36*Math.sin(n*Math.PI*u)*ph;i?x.lineTo(X0+u*W,y):x.moveTo(X0+u*W,y)}x.stroke();
-    for(let k=0;k<=n;k++){const px=X0+k/n*W;x.fillStyle='#c0392b';x.beginPath();x.arc(px,Y0,4,0,7);x.fill();aTxt(x,'K',px,Y0-44,{s:11,a:'center',c:'#c0392b'})}
+    for(let k=0;k<=n;k++){const px=X0+k/n*W;x.fillStyle='#c0392b';x.beginPath();x.arc(px,Y0,4,0,7);x.fill();aTxt(x,'K',k===0?px-16:k===n?px+16:px,k===0||k===n?Y0+4:Y0-44,{s:11,a:'center',c:'#c0392b'})}
     for(let k=0;k<n;k++){const px=X0+(k+0.5)/n*W;aTxt(x,'B',px,Y0-44,{s:11,a:'center',c:'#2e7d32'})}
     aTxt(x,'λ = 2L/n = '+phN(2*L/n*100,0)+' cm',X0,Y0+90,{s:13});aTxt(x,'f = n·c/(2L) = '+phN(fn,0)+' Hz',X0+200,Y0+90,{s:13,b:1});aTxt(x,n+' halbe Wellenlänge'+(n>1?'n':'')+' auf der Saite, '+(n+1)+' Knoten (K), '+n+' Bäuche (B)',X0,Y0+115,{s:12,c:'#555'})})}};
 
 /* ---------- Wellen 3: Dezibel-Messstation ---------- */
-ANIM.dezibel={unter:'Messstation: Wie laut sind viele gleich laute Kinder? Ein Kind: 4 · 10⁻⁸ W/m² = 46 dB.',init(box){
-  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Schallpegelmesser mit Zeiger; Zahl rufender Kinder einstellbar von 1 bis 100; zeigt Intensität und Pegel in Dezibel');
-  const d=animCtl(box);let N=1;const I1=4e-8,I0=1e-12;const tab=phTab(box,['Kinder','I in W/m²','L in dB']);
+ANIM.dezibel={unter:'Messstation: Wie laut sind viele gleich laute Frösche? Ein Frosch: 10⁻⁷ W/m² = 50 dB.',init(box){
+  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Schallpegelmesser mit Zeiger; Zahl quakender Frösche einstellbar von 1 bis 100; zeigt Intensität und Pegel in Dezibel');
+  const d=animCtl(box);let N=1;const I1=1e-7,I0=1e-12;const tab=phTab(box,['Frösche','I in W/m²','L in dB']);
   const stufen=[1,2,3,4,5,8,10,20,30,40,50,80,100];let si=0;
-  animSlider(d,'Kinder',0,stufen.length-1,1,0,v=>stufen[v]+(stufen[v]===1?' Kind':' Kinder'),v=>{si=v;N=stufen[v]});
+  animSlider(d,'Frösche',0,stufen.length-1,1,0,v=>stufen[v]+(stufen[v]===1?' Frosch':' Frösche'),v=>{si=v;N=stufen[v]});
   animBtn(d,'Eintragen',()=>{const I=N*I1;tab.add([''+N,I.toExponential(1).replace('e-','·10⁻').replace('.',','),phN(10*Math.log10(I/I0),0)])});animBtn(d,'Tabelle leeren',()=>tab.clear());
-  let zeig=46;animLoop(box,dt=>{const I=N*I1,L=10*Math.log10(I/I0);zeig+=(L-zeig)*Math.min(1,dt*4);x.clearRect(0,0,560,280);
-    /* Kinder */
-    const nz=Math.min(N,30);for(let i=0;i<nz;i++){const px=20+(i%10)*28,py=70+Math.floor(i/10)*55;phFigur(x,px,py,34,{c:i%2?'#1f4e9e':'#c0392b',mund:'o',arm:'hoch'});}
-    if(N>30)aTxt(x,'… und '+(N-30)+' weitere',20,245,{s:12,c:'#777'});
+  let zeig=50,tq=0;animLoop(box,dt=>{const I=N*I1,L=10*Math.log10(I/I0);tq+=dt;zeig+=(L-zeig)*Math.min(1,dt*4);x.clearRect(0,0,560,280);x.fillStyle='#b3e5fc';x.beginPath();x.ellipse(160,135,158,100,0,0,7);x.fill();
+    /* Frösche auf Seerosenblättern, die Schallblase pulsiert */
+    const nz=Math.min(N,24);for(let i=0;i<nz;i++){const px=50+(i%6)*44+(Math.floor(i/6)%2)*10,py=78+Math.floor(i/6)*40,q=0.5+0.5*Math.sin(tq*7+i*1.7);
+      x.fillStyle='#66bb6a';x.beginPath();x.ellipse(px,py+9,19,6,0,0,7);x.fill();x.fillStyle='#f1f8e9';x.strokeStyle='#558b2f';x.lineWidth=1;x.beginPath();x.arc(px,py+4,3+5*q,0,7);x.fill();x.stroke();
+      x.fillStyle='#2e7d32';x.beginPath();x.ellipse(px,py-2,11,8,0,0,7);x.fill();[-5,5].forEach(e=>{x.fillStyle='#2e7d32';x.beginPath();x.arc(px+e,py-9,4,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px+e,py-10,2.4,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(px+e,py-10,1.2,0,7);x.fill()})}
+    if(N>24)aTxt(x,'… und '+(N-24)+' weitere im Schilf',160,258,{s:12,a:'center',c:'#555'});
     /* Pegelmesser */
     const mx=430,my=150,R=95;x.fillStyle='#fafafa';x.strokeStyle='#999';x.beginPath();x.arc(mx,my,R+10,Math.PI,2*Math.PI);x.lineTo(mx+R+10,my+20);x.lineTo(mx-R-10,my+20);x.closePath();x.fill();x.stroke();
     for(let v=0;v<=130;v+=10){const a=Math.PI+v/130*Math.PI;const x1=mx+Math.cos(a)*(R-4),y1=my+Math.sin(a)*(R-4),x2=mx+Math.cos(a)*R,y2=my+Math.sin(a)*R;x.strokeStyle=v>=85?'#c0392b':'#555';x.lineWidth=2;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();if(v%20===0)aTxt(x,''+v,mx+Math.cos(a)*(R-18),my+Math.sin(a)*(R-18)+4,{s:10,a:'center',c:'#555'})}
     const a=Math.PI+Math.max(0,Math.min(130,zeig))/130*Math.PI;x.strokeStyle='#c0392b';x.lineWidth=3;x.beginPath();x.moveTo(mx,my);x.lineTo(mx+Math.cos(a)*(R-8),my+Math.sin(a)*(R-8));x.stroke();x.fillStyle='#333';x.beginPath();x.arc(mx,my,5,0,7);x.fill();
-    aTxt(x,phN(L,0)+' dB',mx,my+45,{s:22,b:1,a:'center'});aTxt(x,'I = '+N+' · 4·10⁻⁸ = '+(I*1e8).toFixed(0).replace('.',',')+'·10⁻⁸ W/m²',mx,my+70,{s:12,a:'center',c:'#555'});aTxt(x,N===1?'ein Kind':N+' Kinder',mx,my+92,{s:13,a:'center'});
+    aTxt(x,phN(L,0)+' dB',mx,my+45,{s:22,b:1,a:'center'});aTxt(x,'I = '+N+' · 10⁻⁷ W/m²',mx,my+70,{s:12,a:'center',c:'#555'});aTxt(x,N===1?'ein Frosch':N+' Frösche',mx,my+92,{s:13,a:'center'});
     aTxt(x,'rot: ab 85 dB Gehörschutz',mx,my+112,{s:11,a:'center',c:'#c0392b'})})}};
 
-/* ---------- Wellen 4: Doppler-Effekt mit Rettungsauto ---------- */
-ANIM.doppler={unter:'Messstation: Das Rettungsauto (Sirene 600 Hz) fährt nach rechts. Vergleiche die Wellenberge vor und hinter dem Auto. Über 340 m/s: Schallmauer.',init(box){
-  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Rettungsauto mit Sirene fährt nach rechts, kreisförmige Wellenfronten; Geschwindigkeit einstellbar bis 400 m/s; gehörte Frequenzen vorne (Mia) und hinten (Tom); Mach-Kegel bei Überschall');
-  const d=animCtl(box);let v=20,t=0,ax=120,fronts=[],emit=0;const C=340,F0=600,CV=70,Y=150;const info=animInfo(box);
+/* ---------- Wellen 4: Doppler-Effekt mit hupendem Zug ---------- */
+ANIM.doppler={unter:'Messstation: Der Zug (Hupe 400 Hz) fährt nach rechts. Vergleiche die Wellenberge vor und hinter dem Zug. Über 340 m/s: Schallmauer.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Hupender Zug fährt nach rechts, kreisförmige Wellenfronten; Geschwindigkeit einstellbar bis 400 m/s; gehörte Frequenzen vorne (Mia) und hinten (Tom); Mach-Kegel bei Überschall');
+  const d=animCtl(box);let v=40,t=0,ax=120,fronts=[],emit=0;const C=340,F0=400,CV=70,Y=150;const info=animInfo(box);
   animSlider(d,'Geschwindigkeit',0,400,10,v,w=>'v = '+phN(w,0)+' m/s'+(w>=C?' (Überschall)':w===0?' (steht)':' = '+phN(w*3.6,0)+' km/h'),w=>{v=w;fronts=[];ax=120});
   const neu=()=>{ax=120;fronts=[];emit=0};animBtn(d,'Neu starten',neu);
   animLoop(box,dt=>{t+=dt;const vv=CV*v/C;ax+=vv*dt;emit+=dt;if(emit>=0.4){emit-=0.4;fronts.push({x:ax,r:0})}fronts.forEach(f=>f.r+=CV*dt);fronts=fronts.filter(f=>f.r<700);if(ax>440)neu();
     x.clearRect(0,0,560,300);x.fillStyle='#eee';x.fillRect(0,Y+22,560,6);
     x.strokeStyle='#1f4e9e';x.lineWidth=1.3;fronts.forEach(f=>{x.beginPath();x.arc(f.x,Y,f.r,0,7);x.stroke()});
     if(v>=C&&fronts.length){const a=Math.asin(Math.min(1,C/v));x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();x.moveTo(ax,Y);x.lineTo(ax-400*Math.cos(a),Y-400*Math.sin(a));x.moveTo(ax,Y);x.lineTo(ax-400*Math.cos(a),Y+400*Math.sin(a));x.stroke();aTxt(x,'Mach-Kegel: Überschallknall',ax-150,Y-100,{s:12,c:'#c0392b',b:1})}
-    /* Auto */
-    x.fillStyle='#fff';x.strokeStyle='#c0392b';x.lineWidth=2;rr(x,ax-26,Y-14,52,26,5);x.fill();x.stroke();x.fillStyle='#c0392b';x.fillRect(ax-6,Y-10,12,4);x.fillRect(ax-2,Y-14,4,12);x.fillStyle='#1f4e9e';x.fillRect(ax-10,Y-20,20,6);x.fillStyle='#333';x.beginPath();x.arc(ax-15,Y+13,5,0,7);x.arc(ax+15,Y+13,5,0,7);x.fill();
+    /* Zug: Die Hupe sitzt vorne bei ax */
+    x.fillStyle='#b71c1c';x.beginPath();x.moveTo(ax-92,Y-15);x.lineTo(ax-14,Y-15);x.quadraticCurveTo(ax+4,Y-12,ax+6,Y+6);x.lineTo(ax+6,Y+14);x.lineTo(ax-92,Y+14);x.closePath();x.fill();x.fillStyle='#fff3e0';for(let i=0;i<4;i++)x.fillRect(ax-86+i*17,Y-9,12,8);x.fillStyle='#e3f2fd';x.beginPath();x.moveTo(ax-15,Y-10);x.lineTo(ax-8,Y-10);x.lineTo(ax-1,Y-1);x.lineTo(ax-15,Y-1);x.closePath();x.fill();x.fillStyle='#f9a825';x.fillRect(ax-92,Y+4,96,3);x.fillStyle='#333';[-80,-64,-28,-10].forEach(q=>{x.beginPath();x.arc(ax+q,Y+17,4.5,0,7);x.fill()});
     /* Tom links, Mia rechts */
     phFigur(x,40,Y+22,46,{c:'#1f4e9e',name:'Tom',mund:v>0?'traurig':'lach'});phFigur(x,520,Y+22,46,{c:'#c0392b',name:'Mia',mund:v>0&&v<C?'o':'lach'});
     const fv=v<C?F0*C/(C-v):null,fh=F0*C/(C+v);
-    aTxt(x,'Sirene: 600 Hz',280,30,{s:14,b:1,a:'center'});
+    aTxt(x,'Hupe: 400 Hz',280,30,{s:14,b:1,a:'center'});
     aTxt(x,'Tom (hinten) hört '+phN(fh,0)+' Hz',40,270,{s:13,c:'#1f4e9e'});aTxt(x,'Mia (vorne) hört '+(fv?phN(fv,0)+' Hz':'einen Knall'),520,270,{s:13,a:'right',c:'#c0392b'});
-    if(v===0)aTxt(x,'Auto steht: Wellenberge überall gleich weit auseinander',280,55,{s:12,a:'center',c:'#555'});else if(v<C)aTxt(x,'vorne dichter (kürzere λ, höher), hinten weiter (tiefer)',280,55,{s:12,a:'center',c:'#555'});else aTxt(x,'schneller als der Schall: die Wellenberge bleiben hinter dem Auto zurück',280,55,{s:12,a:'center',c:'#555'})})}};
+    if(v===0)aTxt(x,'Zug steht: Wellenberge überall gleich weit auseinander',280,55,{s:12,a:'center',c:'#555'});else if(v<C)aTxt(x,'vorne dichter (kürzere λ, höher), hinten weiter (tiefer)',280,55,{s:12,a:'center',c:'#555'});else aTxt(x,'schneller als der Schall: die Wellenberge bleiben hinter dem Zug zurück',280,55,{s:12,a:'center',c:'#555'})})}};
 
 /* ---------- Elektrizität 1: Ohmsches Gesetz (Messstation) ---------- */
 ANIM.ohm={unter:'Messstation: Spannung einstellen, Stromstärke ablesen, U/I berechnen. Widerstand oder Glühlampe wählen.',init(box){
@@ -443,29 +457,29 @@ ANIM.ohm={unter:'Messstation: Spannung einstellen, Stromstärke ablesen, U/I ber
     x.fillStyle='#2e7d32';x.beginPath();x.arc(gx+U/12*gw,gy-Math.min(1.2,I)/1.2*gh,4,0,7);x.fill()})}};
 
 /* ---------- Elektrizität 2: Serie und parallel (Messstation) ---------- */
-ANIM.schaltung={unter:'Messstation: Zwei Widerstände an 20 V, in Serie oder parallel. Lies Ströme und Spannungen ab.',init(box){
-  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: zwei einstellbare Widerstände an 20 Volt, wahlweise in Serie oder parallel; zeigt Teilströme, Teilspannungen, Gesamtstrom und Gesamtwiderstand; Elektronen laufen durch die Zweige');
-  const d=animCtl(box);let R1=100,R2=400,par=true,ph=0;const U=20;const tab=phTab(box,['Schaltung','R₁ | R₂','I₁ | I₂','U₁ | U₂','R ges']);
+ANIM.schaltung={unter:'Messstation: Zwei Widerstände an 12 V, in Serie oder parallel. Lies Ströme und Spannungen ab.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: zwei einstellbare Widerstände an 12 Volt, wahlweise in Serie oder parallel; zeigt Teilströme, Teilspannungen, Gesamtstrom und Gesamtwiderstand; Elektronen laufen durch die Zweige');
+  const d=animCtl(box);let R1=20,R2=30,par=true,ph=0;const U=12;const tab=phTab(box,['Schaltung','R₁ | R₂','I₁ | I₂','U₁ | U₂','R ges']);
   phWahl(d,[['parallel',()=>{par=true}],['in Serie',()=>{par=false}]],0);
-  const d2=animCtl(box);animSlider(d2,'R₁',50,500,50,R1,v=>'R₁ = '+phN(v,0)+' Ω',v=>{R1=v});animSlider(d2,'R₂',50,500,50,R2,v=>'R₂ = '+phN(v,0)+' Ω',v=>{R2=v});
+  const d2=animCtl(box);animSlider(d2,'R₁',10,60,10,R1,v=>'R₁ = '+phN(v,0)+' Ω',v=>{R1=v});animSlider(d2,'R₂',10,60,10,R2,v=>'R₂ = '+phN(v,0)+' Ω',v=>{R2=v});
   const werte=()=>{if(par){const I1=U/R1,I2=U/R2;return{I1,I2,I:I1+I2,U1:U,U2:U,R:U/(I1+I2)}}const R=R1+R2,I=U/R;return{I1:I,I2:I,I,U1:R1*I,U2:R2*I,R}};
-  animBtn(d2,'Eintragen',()=>{const w=werte();tab.add([par?'parallel':'Serie',R1+' | '+R2,phN(w.I1,3)+' | '+phN(w.I2,3)+' A',phN(w.U1,1)+' | '+phN(w.U2,1)+' V',phN(w.R,0)+' Ω'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animBtn(d2,'Eintragen',()=>{const w=werte();tab.add([par?'parallel':'Serie',R1+' | '+R2,phN(w.I1,2)+' | '+phN(w.I2,2)+' A',phN(w.U1,1)+' | '+phN(w.U2,1)+' V',phN(w.R,1)+' Ω'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
   const res=(x1,y1,w,h,lab,col)=>{x.fillStyle='#fff';x.strokeStyle=col||'#555';x.lineWidth=2;x.fillRect(x1,y1,w,h);x.strokeRect(x1,y1,w,h);aTxt(x,lab,x1+w/2,y1+h/2+5,{s:12,a:'center',b:1})};
   animLoop(box,dt=>{const w=werte();ph+=dt*120;x.clearRect(0,0,560,300);x.strokeStyle='#555';x.lineWidth=2;
     /* Batterie links */
-    x.beginPath();x.moveTo(40,60);x.lineTo(40,130);x.moveTo(40,160);x.lineTo(40,240);x.stroke();x.fillStyle='#333';x.fillRect(30,134,20,4);x.fillRect(34,150,12,3);aTxt(x,'20 V',8,120,{s:12,c:'#555'});aTxt(x,'+',22,142,{s:13,b:1});aTxt(x,'−',22,160,{s:13,b:1});
-    const dots=(path,len,I,col)=>{x.fillStyle=col||'#1f4e9e';const n=Math.max(2,Math.round(len/40));for(let i=0;i<n;i++){const s=((i/n*len+ph*I*4)%len+len)%len;const p=path(s);x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()}};
+    x.beginPath();x.moveTo(40,60);x.lineTo(40,130);x.moveTo(40,160);x.lineTo(40,240);x.stroke();x.fillStyle='#333';x.fillRect(30,134,20,4);x.fillRect(34,150,12,3);aTxt(x,'12 V',8,120,{s:12,c:'#555'});aTxt(x,'+',22,142,{s:13,b:1});aTxt(x,'−',22,160,{s:13,b:1});
+    const dots=(path,len,I,col)=>{x.fillStyle=col||'#1f4e9e';const n=Math.max(2,Math.round(len/40));for(let i=0;i<n;i++){const s=((i/n*len+ph*I*1.5)%len+len)%len;const p=path(s);x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()}};
     if(par){x.beginPath();x.moveTo(40,60);x.lineTo(300,60);x.moveTo(40,240);x.lineTo(300,240);x.moveTo(140,60);x.lineTo(140,240);x.moveTo(300,60);x.lineTo(300,240);x.stroke();
       res(125,120,30,60,'R₁');res(285,120,30,60,'R₂');
-      aTxt(x,'I₁ = '+phN(w.I1,3)+' A',165,150,{s:13,c:'#1f4e9e'});aTxt(x,'I₂ = '+phN(w.I2,3)+' A',325,150,{s:13,c:'#1f4e9e'});aTxt(x,'U₁ = U₂ = 20 V',165,172,{s:12,c:'#c0392b'});
-      aTxt(x,'I = '+phN(w.I,3)+' A',60,50,{s:13,b:1,c:'#1f4e9e'});
+      aTxt(x,'I₁ = '+phN(w.I1,2)+' A',165,150,{s:13,c:'#1f4e9e'});aTxt(x,'I₂ = '+phN(w.I2,2)+' A',325,150,{s:13,c:'#1f4e9e'});aTxt(x,'U₁ = U₂ = 12 V',165,172,{s:12,c:'#c0392b'});
+      aTxt(x,'I = '+phN(w.I,2)+' A',60,50,{s:13,b:1,c:'#1f4e9e'});
       dots(s=>s<180?[40,240-s]:s<280?[40+(s-180),60]:[140,60+(s-280)],460,w.I1);dots(s=>s<180?[40,240-s]:s<440?[40+(s-180),60]:[300,60+(s-440)],620,w.I2);
     }else{x.beginPath();x.moveTo(40,60);x.lineTo(300,60);x.lineTo(300,240);x.lineTo(40,240);x.stroke();
       res(110,45,60,30,'R₁');res(230,45,60,30,'R₂');
-      aTxt(x,'U₁ = '+phN(w.U1,1)+' V',140,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'U₂ = '+phN(w.U2,1)+' V',260,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'I = '+phN(w.I,3)+' A überall',170,170,{s:13,a:'center',c:'#1f4e9e'});
+      aTxt(x,'U₁ = '+phN(w.U1,1)+' V',140,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'U₂ = '+phN(w.U2,1)+' V',260,100,{s:13,a:'center',c:'#c0392b'});aTxt(x,'I = '+phN(w.I,2)+' A überall',170,170,{s:13,a:'center',c:'#1f4e9e'});
       dots(s=>s<180?[40,240-s]:s<440?[40+(s-180),60]:s<620?[300,60+(s-440)]:[300-(s-620),240],880,w.I);}
-    aTxt(x,par?'parallel':'in Serie',400,60,{s:15,b:1});aTxt(x,'R₁ = '+R1+' Ω, R₂ = '+R2+' Ω',400,84,{s:13,c:'#555'});aTxt(x,'Gesamt: I = '+phN(w.I,3)+' A',400,110,{s:13});aTxt(x,'R = U / I = '+phN(w.R,0)+' Ω',400,132,{s:13,b:1});
-    aTxt(x,par?'R kleiner als der kleinste':'R = R₁ + R₂',400,156,{s:12,c:'#777'});aTxt(x,par?'Ströme addieren sich':'Spannungen addieren sich: '+phN(w.U1,1)+' + '+phN(w.U2,1)+' = 20 V',400,176,{s:12,c:'#777'})})}};
+    aTxt(x,par?'parallel':'in Serie',400,60,{s:15,b:1});aTxt(x,'R₁ = '+R1+' Ω, R₂ = '+R2+' Ω',400,84,{s:13,c:'#555'});aTxt(x,'Gesamt: I = '+phN(w.I,2)+' A',400,110,{s:13});aTxt(x,'R = U / I = '+phN(w.R,1)+' Ω',400,132,{s:13,b:1});
+    aTxt(x,par?'R kleiner als der kleinste':'R = R₁ + R₂',400,156,{s:12,c:'#777'});aTxt(x,par?'Ströme addieren sich':'Spannungen addieren sich: '+phN(w.U1,1)+' + '+phN(w.U2,1)+' = 12 V',400,176,{s:12,c:'#777'})})}};
 
 /* ---------- Himmelsmechanik 1: Erde überholt Mars (Planetenschleife) ---------- */
 ANIM.ueberholen={unter:'Die Erde (innen, schneller) überholt den Mars. Oben: wo der Mars dabei vor den fernen Sternen zu sehen ist. Beim Überholen läuft er scheinbar rückwärts.',init(box){
@@ -533,20 +547,20 @@ ANIM.newtonkanone={unter:'Messstation: Abschussgeschwindigkeit einstellen und sc
     aTxt(x,'Kreisbahn: 7,9 km/s',440,30,{s:12,c:'#2e7d32'});aTxt(x,'Flucht: 11,2 km/s',440,50,{s:12,c:'#6a1b9a'})})}};
 
 /* ---------- Elektrostatik 1: Elektroskop (Experimentierstation) ---------- */
-ANIM.elektroskop={unter:'Experimentierstation: Stab nähern, berühren, Finger, Kerze. Beobachte den Zeiger und die Ladungen im Metall.',init(box){
-  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Elektroskop mit Zeiger; ein geladener Stab kann genähert werden, berühren, Finger oder Kerzenflamme entladen; Ladungsverteilung wird gezeigt');
-  const d=animCtl(box);let q=0,stab=0,nah=false,finger=false,kerze=false,ang=0,ft=0;const info=animInfo(box);const EX=200,EY=90;
+ANIM.elektroskop={unter:'Experimentierstation: Stab nähern, berühren, dann mit Holzstäbchen, Löffel und Uranerz entladen? Beobachte den Zeiger und die Ladungen im Metall.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Elektroskop mit Zeiger; ein geladener Stab kann genähert werden, berühren; Holzstäbchen, Metalllöffel in der Hand und ein Stück Uranerz zum Ausprobieren, was entlädt; Ladungsverteilung wird gezeigt');
+  const d=animCtl(box);let q=0,stab=0,nah=false,finger=false,kerze=false,holz=false,ang=0,ft=0;const info=animInfo(box);const EX=200,EY=90;
   const meld=t=>{info.textContent=t};
   phWahl(d,[['negativer Stab (−)',()=>{stab=-1}],['positiver Stab (+)',()=>{stab=1}]],0);
   animBtn(d,'Stab nähern',()=>{nah=true;finger=false;kerze=false;meld(q===0?'Ohne Berührung schlägt der Zeiger aus: Influenz. Die Elektronen im Metall werden verschoben, oben und unten entstehen entgegengesetzte Ladungen.':'Der Stab verändert die Verteilung der Ladung im Elektroskop.')});
   animBtn(d,'Stab berühren',()=>{nah=true;q+=stab*2;q=Math.max(-4,Math.min(4,q));meld('Ladung ist übergegangen: Das Elektroskop ist jetzt '+(q<0?'negativ':q>0?'positiv':'neutral')+' geladen.')});
   animBtn(d,'Stab wegnehmen',()=>{nah=false;meld(q===0?'Der Ausschlag verschwindet: Die verschobenen Ladungen gleichen sich wieder aus.':'Der Ausschlag bleibt: Das Elektroskop trägt eigene Ladung.')});
-  const d2=animCtl(box);animBtn(d2,'Mit dem Finger berühren',()=>{finger=true;ft=0;q=0;meld('Die Ladung fließt über den Körper zur Erde ab (oder Elektronen fließen nach). Der Zeiger fällt.')});
-  animBtn(d2,'Kerze danebenhalten',()=>{kerze=true;ft=0;meld('In der heißen Flamme sind Ionen und Elektronen frei beweglich: Die Luft leitet, das Elektroskop entlädt sich langsam.')});
-  animBtn(d2,'Alles zurücksetzen',()=>{q=0;nah=false;finger=false;kerze=false;meld('')});
-  animLoop(box,dt=>{if(kerze){q=q*Math.exp(-dt*0.8);if(Math.abs(q)<0.05)q=0;ft+=dt;if(ft>3)kerze=false}if(finger){ft+=dt;if(ft>1.5)finger=false}
+  const d2=animCtl(box);animBtn(d2,'Mit Holzstäbchen berühren',()=>{holz=true;finger=false;kerze=false;ft=0;meld(q===0?'Nichts passiert.':'Nichts passiert: Trockenes Holz ist ein Isolator, die Ladung bleibt am Elektroskop.')});animBtn(d2,'Mit Löffel (in der Hand) berühren',()=>{finger=true;holz=false;ft=0;q=0;meld('Metall leitet: Die Ladung verteilt sich über Löffel und Körper bis zur Erde. Der Zeiger fällt.')});
+  animBtn(d2,'Uranerz daneben',()=>{kerze=true;holz=false;ft=0;meld('Die Strahlung des Steins schlägt Elektronen aus den Luftmolekülen: Die Luft leitet ein wenig, das Elektroskop entlädt sich langsam.')});
+  animBtn(d2,'Alles zurücksetzen',()=>{q=0;nah=false;finger=false;kerze=false;holz=false;meld('')});
+  animLoop(box,dt=>{if(kerze){q=q*Math.exp(-dt*0.8);if(Math.abs(q)<0.05)q=0;ft+=dt;if(ft>3)kerze=false}if(finger||holz){ft+=dt;if(ft>2)finger=holz=false}
     /* Ladung oben (Kugel) und unten (Zeiger) */
-    const infl=nah?-stab*2:0;const oben=q/2-infl,unten=q/2+infl;const ziel=Math.min(60,Math.abs(unten)*18);ang+=(ziel-ang)*Math.min(1,dt*6);
+    const infl=nah?-stab*2:0;const oben=q/2+infl,unten=q/2-infl;const ziel=Math.min(60,Math.abs(unten)*18);ang+=(ziel-ang)*Math.min(1,dt*6);
     x.clearRect(0,0,560,300);
     /* Gehäuse */
     x.strokeStyle='#999';x.lineWidth=2;x.fillStyle='#f7f7f7';rr(x,EX-70,EY+40,140,150,10);x.fill();x.stroke();
@@ -558,8 +572,9 @@ ANIM.elektroskop={unter:'Experimentierstation: Stab nähern, berühren, Finger, 
     zeich(oben,EX,EY-30,12);zeich(unten,EX+22,EY+120,16);
     /* Stab */
     if(nah){x.fillStyle=stab<0?'#1f4e9e':'#c0392b';rr(x,EX-10,10,120,16,6);x.fill();for(let i=0;i<5;i++)aTxt(x,stab<0?'−':'+',EX+5+i*24,23,{s:13,b:1,c:'#fff',a:'center'})}
-    if(finger){x.fillStyle='#ffe0b2';rr(x,EX+20,EY-40,60,20,8);x.fill();aTxt(x,'Finger',EX+90,EY-26,{s:11,c:'#777'})}
-    if(kerze){x.fillStyle='#fff3e0';x.fillRect(EX+60,EY-10,10,40);x.fillStyle='#ff9800';x.beginPath();x.ellipse(EX+65,EY-20,6,12,0,0,7);x.fill();aTxt(x,'Kerze',EX+65,EY+46,{s:11,a:'center',c:'#777'})}
+    if(finger){x.strokeStyle='#90a4ae';x.lineWidth=5;x.beginPath();x.moveTo(EX+38,EY);x.lineTo(EX+90,EY);x.stroke();x.fillStyle='#90a4ae';x.beginPath();x.ellipse(EX+32,EY,12,8,0,0,7);x.fill();x.fillStyle='#ffe0b2';rr(x,EX+84,EY-10,34,20,8);x.fill();aTxt(x,'Löffel in der Hand',EX+40,EY+26,{s:12,c:'#555'})}
+    if(holz){x.strokeStyle='#a1887f';x.lineWidth=6;x.beginPath();x.moveTo(EX+22,EY);x.lineTo(EX+96,EY-8);x.stroke();aTxt(x,'Holz',EX+100,EY+2,{s:12,c:'#555'})}
+    if(kerze){x.fillStyle='#546e4a';x.beginPath();x.moveTo(EX+52,EY+18);x.lineTo(EX+58,EY-2);x.lineTo(EX+76,EY-6);x.lineTo(EX+88,EY+8);x.lineTo(EX+84,EY+20);x.closePath();x.fill();x.strokeStyle='#fbc02d';x.lineWidth=1.5;for(let i=0;i<5;i++){const a=Math.PI*(0.85+i*0.14),r0=26+((ft*40+i*7)%16);x.beginPath();x.moveTo(EX+70+Math.cos(a)*r0,EY+6+Math.sin(a)*r0);x.lineTo(EX+70+Math.cos(a)*(r0+9),EY+6+Math.sin(a)*(r0+9));x.stroke()}aTxt(x,'Uranerz',EX+70,EY+36,{s:12,a:'center',c:'#555'})}
     aTxt(x,'Ladung des Elektroskops: '+(q===0?'neutral':q<0?'negativ':'positiv'),330,80,{s:13,b:1});aTxt(x,'Zeigerausschlag: '+phN(ang,0)+'°',330,104,{s:13});
     aTxt(x,nah&&q===0?'Influenz: Ladung nur verschoben':nah?'Stab in der Nähe':'',330,128,{s:12,c:'#555'});
     aTxt(x,'oben: '+(Math.abs(oben)<0.3?'neutral':oben<0?'−':'+')+'   unten: '+(Math.abs(unten)<0.3?'neutral':unten<0?'−':'+'),330,152,{s:12,c:'#555'})})}};
@@ -834,7 +849,7 @@ ANIM.planck={unter:'Messstation: Temperatur einstellen, Planck-Kurve beobachten,
 ANIM.bohr={unter:'Messstation: Wasserstoffatom nach Bohr. Wähle zwei Niveaus und lass das Elektron springen: Lies ΔE, Wellenlänge und Farbe des Photons ab. Oder strahle ein Photon ein: Wird es geschluckt?',init(box){
   const {c,x}=animCanvas(box,560,340);c.setAttribute('aria-label','Simulation: links ein Wasserstoffatom mit fünf Bohr-Bahnen und einem Elektron, rechts das Termschema mit den Energieniveaus von minus 13,6 Elektronvolt bis 0; beim Quantensprung wird ein Photon ausgesandt oder absorbiert, Energie, Wellenlänge und Farbe werden angezeigt');
   const E=k=>-13.6/(k*k),HC=1240,R=k=>10+3.2*k*k,CX=120,CY=175;
-  const dw=animCtl(box);let modus=0,von=3,nach=2,eph=10.2,n=3,anim=null,fly=null,meld='',th=0;
+  const dw=animCtl(box);let modus=0,von=5,nach=2,eph=10.2,n=5,anim=null,fly=null,meld='',th=0;
   const d0=animCtl(box),d1=animCtl(box);const tab=phTab(box,['Sprung','ΔE','λ','Bereich']);
   const zeig=()=>{d0.style.display=modus===0?'':'none';d1.style.display=modus===1?'':'none';meld='';fly=null;anim=null;n=modus===0?von:1};
   phWahl(dw,[['Quantensprung',()=>{modus=0;zeig()}],['Photon einstrahlen',()=>{modus=1;zeig()}]],0);

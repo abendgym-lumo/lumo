@@ -1,6 +1,6 @@
 """Physik Modul 1, Themengebiet Energie: Lernpfade „Arbeit und Energie“ und „Leistung und Wirkungsgrad“ (30.12.2026).
-Themenpool 3 (Arbeit, Leistung, Energie; Pool-Fragen sinngemäß und unmarkiert eingebaut).
-Kontext Sport und Nachhaltigkeit (neuer Lehrplan). Aufgaben: tools/physik_m1.js (ph1-en-*, ph1-le-*). Animationen energiebahn, stufenlauf."""
+Arbeit, Leistung, Energie.
+Kontext Sport und Nachhaltigkeit (neuer Lehrplan). Aufgaben: tools/physik_m1.js (ph1-en-*, ph1-le-*). Animationen energiebahn, kiste."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -53,24 +53,28 @@ Ohne Reibung kommt die Kugel **genau gleich hoch**, egal wie die Bahn geformt is
 
 A('Übung 1: Arbeit und Energie', ['ph1-en-arbeit-mc', 'e-kin', 'e-achterbahn'])
 
-T('Energie im Sport: Stabhochsprung und Fosbury-Flop', """**Stabhochsprung:** Ein Stabhochspringer läuft mit 9,5 m/s an. Wie hoch kann er springen, wenn der Stab die ganze Bewegungsenergie in Höhe umwandelt?
+T('Energie im Sport: Trampolin und Box-Jump', """**Trampolin:** Mia ist am höchsten Punkt 1,8 m über dem Tuch. Wie schnell trifft sie auf? Und wieso kommt sie beim nächsten Mal wieder so hoch hinauf?
 
-[[Bild ph-stabhoch]]
+[[Bild ph-trampolin]]
 
 [[Klick]]
 
-Energiekette: chemische Energie (Muskeln) → **kinetische** Energie beim Anlauf → **elastische** Energie im gebogenen Stab → **potenzielle** Energie über der Latte → kinetische beim Fallen → Verformung der Matte (Wärme).
+Beim Fallen wird **potenzielle** Energie zu **kinetischer**. Das Tuch und die Federn bremsen Mia und speichern alles als **elastische** Energie, dann geht es rückwärts wieder hinauf.
 
-~ m · v² / 2 = m · g · h
-~ h = v² / (2 · g) = 9,5² / 20 ≈ 4,5 m
+~ m · g · h = m · v² / 2
+~ v = √(2 · g · h) = √(2 · 10 · 1,8) = 6 m/s
 
-**Warum liegt der Weltrekord dann bei 6,30 m?** Erstens: Die 4,5 m sind der **Höhengewinn des Körperschwerpunkts**, und der liegt beim Absprung schon rund 1 m über dem Boden. Zweitens verrichtet der Springer am Stab zusätzlich **Muskelarbeit** (Hochdrücken). Drittens windet er sich so über die Latte, dass sein Schwerpunkt nur knapp über ihr liegt.
+**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger**, weil Tuch und Federn einen Teil der Energie in Wärme umwandeln. Drückt sie im tiefsten Punkt die Beine kräftig durch, verrichtet sie **Muskelarbeit**: Chemische Energie kommt dazu, und sie springt höher als vorher.
 
-**Fosbury-Flop:** Beim Hochsprung muss der **Körperschwerpunkt** gehoben werden, nicht der Körper. Beim Flop ist der Körper über der Latte so gebogen, dass der Schwerpunkt **unter** der Latte durchgeht. Für dieselbe Lattenhöhe braucht man weniger Hubarbeit als beim alten Straddle. Der Trainer, der Fosbury zum Zirkus schicken wollte, hatte den Schwerpunkt nicht bedacht.
+**Box-Jump:** Im Fitnessstudio springt Tom auf eine 1 m hohe Kiste. Muss er dafür 1 m hoch springen? Was glaubst du?
 
-**Doppelt so schnell, vierfache Energie:** Ein Auto (1500 kg) braucht für 72 km/h (20 m/s) E = 1500 · 400 / 2 = 300 000 J = 300 kJ. Für 144 km/h (40 m/s) das **Vierfache**, 1200 kJ, weil v im Quadrat steht. Darum ist auch der Bremsweg bei doppeltem Tempo viermal so lang.""")
+[[Klick]]
 
-A('Übung 2: Energie im Sport', ['ph1-en-stab-tab', 'e-doppelt', 'ph1-en-fosbury-mc'])
+Nein. Entscheidend für die Hubarbeit ist der **Körperschwerpunkt**, ein Punkt etwa hinter dem Nabel. Tom landet mit angezogenen Beinen in der Hocke. Sein Schwerpunkt steigt dabei nur etwa 0,5 m, die Füße aber 1 m. Er braucht also nur halb so viel Energie, wie man auf den ersten Blick meint.
+
+**Doppelt so schnell, vierfache Energie:** Eine Radfahrerin (mit Rad 80 kg) hat bei 5 m/s (18 km/h) E = 80 · 25 / 2 = 1000 J. Bei 10 m/s (36 km/h) sind es 4000 J, das **Vierfache**, weil v im Quadrat steht. Darum ist auch der Bremsweg bei doppeltem Tempo viermal so lang.""")
+
+A('Übung 2: Energie im Sport', ['ph1-en-trampolin-tab', 'ph1-en-ski-mc', 'ph1-en-seil-mc'])
 
 T('Wohin verschwindet die Energie?', """**Eine Schaukel kommt irgendwann zur Ruhe, ein Ball springt immer niedriger.** Verschwindet da Energie? Was glaubst du?
 
@@ -82,11 +86,15 @@ Nein. Durch **Reibung** und Luftwiderstand wird mechanische Energie in **innere 
 
 **Perpetuum mobile:** Eine Maschine, die ohne Energiezufuhr ewig läuft und dabei Arbeit abgibt, würde Energie aus dem Nichts erzeugen. Das widerspricht dem Energiesatz. Seit 1775 prüft die Pariser Akademie keine solchen Vorschläge mehr. Auch ohne Arbeitsabgabe bleibt keine Maschine ewig in Bewegung, weil Reibung immer einen Teil in Wärme umwandelt.
 
-**Schokolade:** Eine Rippe Schokolade (20 g) hat 440 kJ Nährwert. Wie hoch könnte ein Wanderer (100 kg) damit steigen? W = m · g · h, also h = 440 000 : 1000 = **440 m**.
+**Wie viele Liegestütze stecken in einem Faschingskrapfen?** Ein Krapfen hat rund 1200 kJ. Bei einem Liegestütz hebst du etwa 40 kg um 30 cm: W = m · g · h = 40 · 10 · 0,3 = 120 J. Das wären **10 000 Liegestütze**. Zum Glück arbeiten Muskeln schlecht: Nur rund ein Viertel der Energie wird zu Bewegung, der Rest zu Wärme (darum schwitzt du). Bleiben 2500.
 
-**Stellung nehmen:** „Um eine Rippe Schokolade abzubauen, muss man also eine extreme Bergtour machen.“ Stimmt das? Bedenke: Der Muskel hat einen Wirkungsgrad von nur 20 bis 25 %, der Rest wird direkt zu Körperwärme. Außerdem verbraucht der Körper rund 100 W auch in Ruhe (Grundumsatz: Herz, Atmung, Gehirn, Wärme), das sind 8,6 MJ am Tag. Formuliere eine Antwort mit zwei Argumenten.""")
+**Stellung nehmen:** „Nach einem Krapfen müsste ich 2500 Liegestütze machen, sonst nehme ich zu.“ Was fehlt in dieser Rechnung? Tipp: Auch wenn du nur dasitzt, wandelt dein Körper in jeder Sekunde rund 100 J um (Herz, Atmung, Gehirn, Körperwärme).
 
-A('Übung 3: Erhaltung und Entwertung', ['e-pendel', 'ph1-en-schoko-tab', 'ph1-en-perpetuum-mc'])
+[[Klick]]
+
+**Mögliche Antwort:** Der Körper braucht auch ohne Sport Energie, in Ruhe rund 100 J pro Sekunde. Ein Krapfen reicht dann für 1 200 000 : 100 = 12 000 s, gut 3 Stunden Dasitzen. Ob man zunimmt, hängt von der Bilanz über Tage ab: Was kommt hinein, was wird umgewandelt? Ein einzelner Krapfen entscheidet nichts.""")
+
+A('Übung 3: Erhaltung und Entwertung', ['e-pendel', 'ph1-en-riegel-tab', 'ph1-en-perpetuum-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Arbeit | W = F · s, Kraft entlang des Weges, in Joule; Halten und waagrecht Tragen ist keine Arbeit |
@@ -100,10 +108,10 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? Lernpfad [[Lernpfad: Leistung und Wirkungsgrad]].""")
 
-A('Selbsttest', ['ph1-en-st-aetna', 'ph1-en-st-trampolin-zuord', 'ph1-en-st-stellung-mc'])
+A('Selbsttest', ['ph1-en-st-fontaene', 'ph1-en-st-springteufel-zuord', 'ph1-en-st-stellung-mc'])
 
 PF('energie', 'Arbeit und Energie',
-   'Arbeit, Energieformen und Energiesatz an der Kugelbahn, Stabhochsprung und Fosbury-Flop, Schokolade und Bergtour, Perpetuum mobile.',
+   'Arbeit, Energieformen und Energiesatz an der Kugelbahn, Trampolin und Box-Jump, Krapfen und Liegestütze, Perpetuum mobile.',
    'Energie')
 PK('energie', 'Arbeit und Energie', ['e-energie-graph', 'ph1-pk-en-bogen', 'ph1-pk-en-rad', 'ph1-pk-en-luecke', 'ph1-pk-en-klick', 'ph1-pk-en-wurf', 'ph1-pk-en-stellung-mc'], 'Energie')
 
@@ -129,23 +137,23 @@ Beide verrichten **dieselbe Hubarbeit** (gleiche Kiste, gleiche Höhe). Aber Tom
 | Donaukraftwerk Freudenau | 170 MW |
 | Kernkraftwerk | 1000 MW = 1 GW |
 
-> **Mini-Experiment, Stufenlauftest:** Stiegenhaus, Stoppuhr, Maßband. Zähle die Stufen und miss eine Stufenhöhe. Sprinte mit Anlauf hinauf, jemand stoppt die Zeit. P = m · g · h / t. Wer schafft 1 kW?""")
+> **Mini-Experiment, deine eigene Leistung:** Mach zehn Kniebeugen so schnell du kannst, jemand stoppt die Zeit. Bei jeder hebst du deinen Schwerpunkt um rund 0,5 m. P = 10 · m · g · 0,5 m / t. Mit 70 kg und 15 s sind das 3500 J : 15 s ≈ 230 W. Wer schafft mehr?""")
 
-T('Messstation: der Stufenlauftest', """**Miss Toms Kurzzeitleistung.** Du bedienst die Stoppuhr selbst: Start, wenn er die erste Stufe berührt, Stopp auf der obersten.
+T('Messstation: Toms Leistung beim Umzug', """**Tom zieht Kisten mit einem Seil in den ersten Stock. Bringt er bei der schweren Kiste mehr Leistung als bei der leichten?** Du bedienst die Stoppuhr selbst: Start, wenn die Kiste abhebt, Stopp, wenn sie beim Fenster ist.
 
-[[Animation stufenlauf]]
+[[Animation kiste]]
 
-**So gehst du vor:** Drei Läufe stoppen und die Zeiten vergleichen. Dann rechnen: h = 12 Stufen · 0,15 m = 1,8 m. W = m · g · h = 65 · 10 · 1,8 = 1170 J. P = W / t.
+**So gehst du vor:** Stopp Kisten mit 10, 20, 30 und 40 kg. Rechne jeweils W = m · g · h (h = 3 m) und P = W / t und vergleiche.
 
 [[Klick]]
 
-Mit t = 1,2 s: P = 1170 : 1,2 ≈ **1000 W**. Ein trainierter Mensch schafft kurz etwa 1 kW, ein Pferd dauerhaft 735 W.
+Beispiel 20 kg in 2,5 s: W = 20 · 10 · 3 = 600 J, P = 600 : 2,5 = **240 W**. Bei der doppelten Masse ist die Arbeit doppelt so groß, Tom braucht aber auch etwa doppelt so lang. Seine **Leistung bleibt ungefähr gleich**, sie ist durch seine Muskeln begrenzt.
 
-**Messunsicherheit:** Deine Reaktionszeit beim Starten und Stoppen liegt bei je 0,2 s, zum Teil hebt sich das auf. Bei 1,2 s Laufzeit kann die Leistung trotzdem um 10 bis 20 % danebenliegen. Besser: mehrmals messen und mitteln, oder Lichtschranken. Die Masse und die Stufenhöhe sind dagegen genau bekannt.
+**Messunsicherheit:** Deine Reaktionszeit beim Starten und Stoppen liegt bei je 0,2 s, zum Teil hebt sich das auf. Bei der leichten Kiste (rund 1,2 s) macht das viel aus, bei der schweren (rund 5 s) wenig. Längere Zeiten lassen sich also genauer messen. Außerdem: mehrmals messen und mitteln.
 
 **Energie aus Leistung mal Zeit:** Die praktische Einheit im Haushalt ist die **Kilowattstunde**: 1 kWh = 1000 W · 3600 s = 3 600 000 J = 3,6 MJ. Ein Föhn (2 kW) läuft 15 Minuten: 2 kW · 0,25 h = 0,5 kWh, kostet rund 15 Cent.""")
 
-A('Übung 1: Leistung', ['e-leistung', 'ph1-le-stufen-tab', 'ph1-le-kwh'])
+A('Übung 1: Leistung', ['e-leistung', 'ph1-le-kniebeugen-tab', 'ph1-le-kwh'])
 
 T('Wirkungsgrad: Was kommt an?', """**Eine Glühlampe mit 60 W und eine LED mit 8 W leuchten gleich hell.** Wo bleiben die restlichen 52 W? Was glaubst du?
 
@@ -202,12 +210,12 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil Umgebungswärme mitgenutzt wird |
 > | Energie sparen | heißt weniger hochwertige Energie entwerten |
 
-**Rückblick:** Getränkekiste: Hättest du am Anfang Arbeit und Leistung auseinandergehalten? Erkläre den Unterschied in einem Satz mit dem Stufenlauftest.""")
+**Rückblick:** Getränkekiste: Hättest du am Anfang Arbeit und Leistung auseinandergehalten? Erkläre den Unterschied in einem Satz mit Toms Umzugskisten.""")
 
 A('Selbsttest', ['ph1-le-st-auto', 'ph1-le-st-luecke', 'ph1-le-st-stellung-mc'])
 
 PF('leistung', 'Leistung und Wirkungsgrad',
-   'Leistung am Stufenlauftest mit eigener Stoppuhr, Kilowattstunde, Wirkungsgrad von Lampe bis Kraftwerk, Wärmepumpe, Energieversorgung und Nachhaltigkeit.',
+   'Leistung beim Kistenziehen mit eigener Stoppuhr, Kilowattstunde, Wirkungsgrad von Lampe bis Kraftwerk, Wärmepumpe, Energieversorgung und Nachhaltigkeit.',
    'Energie')
 PK('leistung', 'Leistung und Wirkungsgrad', ['ph1-pk-le-berg', 'ph1-pk-le-auto', 'ph1-pk-le-lampe', 'ph1-pk-le-eta', 'ph1-pk-le-zuord', 'ph1-pk-le-pv-tab', 'ph1-pk-le-stellung-mc'], 'Energie')
 

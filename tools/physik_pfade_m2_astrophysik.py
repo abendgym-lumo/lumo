@@ -1,8 +1,5 @@
 """Physik Modul 2, Themengebiet Astrophysik: Lernpfade „Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft“ und
-„Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm“ (30.12.2026). Themenpool 16 (16A Lebenszyklus, Roter Riese,
-HRD analysieren, Temperatur der Sonne aus λ_max, Leuchtkraft, Geschwindigkeit aus dem Spektrum; 16B Sterngigant-Artikel,
-Sternentstehung, Planetarischer Nebel M 57, Weg der Sonne im HRD, Orion; Reflexionsfragen Parallaxe, Doppler, Hubble, Linien, Wien, L und E, HRD).
-Quelle: Skriptum „Astrophysik“ (Fassung 2026) mit Musterbeispielen und Übungsbeispielen, Übungsblatt mit Lösungen.
+„Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm“ (30.12.2026). 
 Aufgaben ph2-as-*, dazu die vorhandenen as-*. Animationen parallaxe, hrd (planck aus den EM-Wellen). Bilder ph-hrd, ph-leuchtkraft, ph-roter-riese, ph-sternleben, ph-zwiebel (ph-spektren aus den EM-Wellen)."""
 from physik_pfade_lib import Bau
 B = Bau(2)
@@ -48,7 +45,7 @@ Im Sonnenspektrum heißen die Linien nach ihrem Entdecker Fraunhofer-Linien. Hel
 
 [[Klick]]
 
-**Doppler-Effekt beim Licht:** Vom Martinshorn kennst du es: Kommt es näher, klingt es höher. Bei Licht genauso, nur sieht man es an den Linien, deren Lage man aus dem Labor kennt:
+**Doppler-Effekt beim Licht:** Vom Rettungsauto kennst du es: Kommt es näher, klingt es höher. Bei Licht genauso, nur sieht man es an den Linien, deren Lage man aus dem Labor kennt:
 
 | Linien verschoben nach … | Der Stern … |
 | **rot** (größere Wellenlänge) | entfernt sich |
@@ -75,14 +72,14 @@ T('Messstation: Farbe und Temperatur', """Rote Sterne sind kühl, blaue heiß. W
 
 > **Wien’sches Verschiebungsgesetz:**
 > ~ λ_max · T = b        T = b / λ_max        b = 2,9 · 10⁻³ K·m
-> **Sonne:** Ihr Strahlungsmaximum liegt bei 500 nm, also T = 2,9 · 10⁻³ / (500 · 10⁻⁹) = **5800 K**. So misst man Sterntemperaturen, ohne je ein Thermometer hinzuhalten.
+> **Wega,** der hellste Stern am Sommerhimmel: Ihr Strahlungsmaximum liegt bei 302 nm (UV), also T = 2,9 · 10⁻³ / (302 · 10⁻⁹) = **9600 K**. Darum leuchtet sie bläulich weiß.
 
 | Spektralklasse, Farbe | Temperatur, Beispiel |
-| O, B blau | über 10 000 K, Rigel |
+| O, B blau | über 10 000 K, Spica |
 | A, F weiß | 6000 bis 10 000 K, Sirius |
 | G gelb | 5200 bis 6000 K, Sonne |
 | K orange | 3700 bis 5200 K, Arktur |
-| M rot | unter 3700 K, Beteigeuze |
+| M rot | unter 3700 K, Antares |
 
 Merkspruch der Astronomen: „Oh, Be A Fine Girl/Guy, Kiss Me.“""")
 
@@ -103,16 +100,18 @@ Wie hell uns ein Stern **erscheint**, hängt zusätzlich von der Entfernung ab. 
 
 [[Klick]]
 
-**Musterbeispiel: Die Sonne vermessen.** λ_max = 500 nm, S = 1360 W/m², R = 1,5 · 10¹¹ m:
+**Sirius vermessen, ohne vom Sessel aufzustehen.** Der hellste Stern am Nachthimmel: λ_max = 293 nm, bei uns kommen E = 1,17 · 10⁻⁷ W/m² an, Entfernung R = 8,6 Lj = 8,14 · 10¹⁶ m:
 
 | Schritt | Rechnung |
-| Temperatur | T = b/λ_max = 5800 K |
-| Leuchtkraft | L = 4 · R² · π · S = 3,85 · 10²⁶ W |
-| Radius | r = √(L / (4·π·σ·T⁴)) = 6,9 · 10⁸ m |
+| Temperatur | T = b/λ_max = 9900 K |
+| Leuchtkraft | L = 4 · R² · π · E = 9,7 · 10²⁷ W, 25-mal die Sonne |
+| Radius | r = √(L / (4·π·σ·T⁴)) = 1,2 · 10⁹ m, 1,7-mal die Sonne |
 
-Das ist fast genau der direkt gemessene Sonnenradius von 696 000 km: Die Methode stimmt. Bei fernen Sternen ist sie der einzige Weg zur Größe. **Beteigeuze** (3600 K, 100 000 L☉) kommt so auf 800 Sonnenradien: An der Stelle der Sonne reichte er bis über die Marsbahn.""")
+**Stimmt die Methode?** Der Test ist unser eigener Stern: Rechnet man bei der Sonne genauso, kommt fast genau der Radius heraus, den man auch direkt messen kann (696 000 km).
 
-A('Übung 3: Sterne vermessen', ['as-farbe', 'ph2-as-wien', 'ph2-as-sonne-tab'])
+**Antares** (Skorpion, 3600 K, 76 000 L☉) kommt so auf 700 Sonnenradien. Säße er an der Stelle der Sonne, wären Merkur, Venus, Erde und Mars verschluckt.""")
+
+A('Übung 3: Sterne vermessen', ['as-farbe', 'ph2-as-wien', 'ph2-as-wega-tab'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Einheiten | 1 AE = 1,5 · 10¹¹ m; 1 Lj = 9,46 · 10¹⁵ m (Strecke!); 1 pc = 3,26 Lj |
@@ -120,17 +119,17 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Spektrallinien | Absorption in der Sternatmosphäre: Fingerabdruck der Elemente |
 > | Doppler | rot = entfernt sich, blau = nähert sich; Verschiebung ∝ Geschwindigkeit |
 > | Hubble | v = H · R; Raum dehnt sich aus; Urknall vor 13,8 Mrd. Jahren |
-> | Wien | λ_max · T = 2,9 · 10⁻³ K·m; rot kühl, blau heiß; Sonne 500 nm → 5800 K |
-> | Leuchtkraft | L = σ · 4r²π · T⁴; Beleuchtungsstärke E = L/(4R²π); S = 1360 W/m² |
+> | Wien | λ_max · T = 2,9 · 10⁻³ K·m; rot kühl, blau heiß; Wega 302 nm → 9600 K |
+> | Leuchtkraft | L = σ · 4r²π · T⁴; Beleuchtungsstärke E = L/(4R²π), bei uns von der Sonne 1360 W/m² |
 
-**Rückblick:** Was hast du am Anfang geglaubt, woher wir die Temperatur eines Sterns kennen? Welche drei Größen kann man aus dem Licht der Sonne berechnen, und womit prüft man das Ergebnis?
+**Rückblick:** Was hast du am Anfang geglaubt, woher wir die Temperatur eines Sterns kennen? Welche drei Größen von Sirius hast du aus seinem Licht berechnet, und wie prüft man die Methode?
 
 **Weiter:** Trägt man Leuchtkraft gegen Temperatur auf, ordnen sich die Sterne in Gruppen, und man kann ihr Leben ablesen: Lernpfad [[Lernpfad: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm]].""")
 
-A('Selbsttest', ['ph2-as-st-parallaxe-mc', 'ph2-as-st-aldebaran-tab', 'ph2-as-st-zentrum-mc'])
+A('Selbsttest', ['ph2-as-st-parallaxe-mc', 'ph2-as-st-pollux-tab', 'ph2-as-st-zentrum-mc'])
 
 PF('sternlicht', 'Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft',
-   'Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“.',
+   'Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Beispiel „Sirius vermessen“.',
    'Astrophysik')
 PK('sternlicht', 'Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft', ['ph2-pk-as-parsec', 'ph2-pk-as-einheiten-zuord', 'ph2-pk-as-doppler-mc', 'ph2-pk-as-hubble-tab', 'ph2-as-mars', 'ph2-pk-as-arktur-tab', 'ph2-pk-as-stellung-mc'], 'Astrophysik')
 
@@ -155,10 +154,10 @@ Solange die Kernfusion die abgestrahlte Energie nachliefert, halten sich beide d
 
 | Schritt | Was passiert |
 | 1 Kontraktion | Lageenergie wird Wärme: ein **Protostern** |
-| 2 Scheibe | dreht sich immer schneller (Pirouette, [[Lernpfad: Kreisbewegung und Drehimpuls]]); daraus Planeten |
+| 2 Scheibe | dreht sich immer schneller (wie am Drehsessel, [[Lernpfad: Kreisbewegung und Drehimpuls]]); daraus Planeten |
 | 3 Zündung | bei 10 Millionen K zündet H → He, der Stern leuchtet und ist stabil |
 
-**Sterngigant:** 2013 fand die ESO einen Protostern mit 500 Sonnenmassen. „So ein Riese hat viel mehr Brennstoff, also lebt er viel länger als die Sonne.“ Was glaubst du? Die Antwort kommt in Schritt 4.""")
+**Wetten wir?** Ein Stern mit 20 Sonnenmassen hat 20-mal so viel Brennstoff wie die Sonne. Tom wettet, dass er auch 20-mal so lang leuchtet. Mia wettet dagegen. Wer gewinnt? Die Antwort kommt in Schritt 4.""")
 
 T('Experimentierstation: Das Hertzsprung-Russell-Diagramm', """Um 1910 trugen Hertzsprung und Russell Sterne in ein Diagramm ein: nach oben die Leuchtkraft, nach rechts die Temperatur (Achtung: nach rechts **kühler**). Die Sterne liegen nicht beliebig, sondern in wenigen Gruppen.
 
@@ -177,7 +176,7 @@ A('Übung 1: Im HRD lesen', ['ph2-as-gleichgewicht-mc', 'as-hrd-klick', 'as-hrd'
 
 T('Hauptreihe, Lebensdauer und der Rote Riese', """[[Bild ph-hrd]]
 
-**Orion:** Beteigeuze, die rote Schulter, ist ein Roter Überriese (3600 K, 800 Sonnenradien). Rigel, der blauweiße Fuß, ein blauer Überriese (12 100 K, 80 Sonnenradien). Beide stehen oben im HRD und werden als Supernova enden.
+**Zwei Riesen am Sommerhimmel:** Tief im Süden glüht rötlich **Antares**, das Herz des Skorpions (3600 K, 700 Sonnenradien). Hoch oben strahlt weiß **Deneb** im Schwan (8500 K, 200 Sonnenradien). Deneb ist rund 2000 Lichtjahre weg und gehört trotzdem zu den hellsten Sternen am Himmel. Beide stehen ganz oben im HRD und werden als Supernova enden.
 
 **Wer lebt länger?** Den Großteil ihres Lebens fusionieren Sterne auf der Hauptreihe Wasserstoff zu Helium ([[Lernpfad: Kernfusion]]). Massereiche Sterne haben mehr Brennstoff, aber ihre stärkere Gravitation verlangt im Kern höheren Druck und höhere Temperatur: Die Fusion rast.
 
@@ -186,7 +185,7 @@ T('Hauptreihe, Lebensdauer und der Rote Riese', """[[Bild ph-hrd]]
 | 1 M☉ (Sonne, 5800 K) | 10 Milliarden Jahre |
 | 15 M☉ (blauer Riese, 30 000 K) | 15 Millionen Jahre |
 
-Der 500-Sonnenmassen-Gigant lebt also nur ein paar Millionen Jahre: Verschwender, nicht Methusalem.
+Mia gewinnt: Der Stern mit 20 Sonnenmassen leuchtet nur rund 10 Millionen Jahre, 1000-mal **kürzer** als die Sonne. Ein Sportwagen mit großem Tank, der trotzdem ständig an der Zapfsäule steht.
 
 [[Klick]]
 
@@ -205,7 +204,7 @@ T('Das Ende der Sterne', """Wie ein Stern endet, hängt nur von seiner Masse ab.
 | etwa 8 bis 25 M☉ | Überriese, **Supernova**, **Neutronenstern** |
 | über etwa 25 M☉ | Überriese, Supernova, **Schwarzes Loch** |
 
-**Sterne wie die Sonne:** Nach dem Heliumbrennen reicht die Temperatur für weitere Fusionen nicht. Der Stern stößt seine Hülle sanft ab, sie leuchtet als Planetarischer Nebel (zum Beispiel der Ringnebel M 57 in der Leier, mit dem Weißen Zwerg in der Mitte). Der heiße Kern, erdgroß und eine Sonnenmasse schwer, hält als **Weißer Zwerg** durch den Druck der Elektronen stand und kühlt über Milliarden Jahre aus.
+**Sterne wie die Sonne:** Nach dem Heliumbrennen reicht die Temperatur für weitere Fusionen nicht. Der Stern stößt seine Hülle sanft ab, sie leuchtet als Planetarischer Nebel (zum Beispiel der Hantelnebel im Sternbild Fuchs, mit einem guten Fernglas zu sehen). Mit Planeten hat er nichts zu tun, er sah nur in alten Fernrohren so rund aus. Der heiße Kern, erdgroß und eine Sonnenmasse schwer, hält als **Weißer Zwerg** durch den Druck der Elektronen stand und kühlt über Milliarden Jahre aus.
 
 [[Klick]]
 
@@ -230,15 +229,15 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Roter Riese | Kern schrumpft und heizt, Hülle bläht sich bis zur Erdbahn, Heliumbrennen |
 > | Ende | bis 8 M☉: Planetarischer Nebel + Weißer Zwerg; schwerer: Supernova, Neutronenstern oder Schwarzes Loch |
 
-**Rückblick:** Der Sterngigant mit 500 Sonnenmassen: Lebt er länger als die Sonne? Und die Frage vom Anfang: Was hält die Sonne auf, und was passiert, wenn das nicht mehr geht?
+**Rückblick:** Warum hat Tom die Wette verloren? Und die Frage vom Anfang: Was hält die Sonne auf, und was passiert, wenn das nicht mehr geht?
 
 **Weiter:** Woher die Energie der Fusion kommt, steht im Lernpfad [[Lernpfad: Kernfusion]]; wie man Temperatur und Leuchtkraft misst, im Lernpfad [[Lernpfad: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft]].""")
 
-A('Selbsttest', ['ph2-as-st-weg-luecke', 'as-hrd-ende', 'ph2-as-st-riese-mc', 'ph2-as-st-orion-mc'])
+A('Selbsttest', ['ph2-as-st-tagebuch-luecke', 'as-hrd-ende', 'ph2-as-st-riese-mc', 'ph2-as-st-antares-mc'])
 
 PF('sterne', 'Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm',
-   'Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub.',
+   'Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen), Antares und Deneb, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub.',
    'Astrophysik')
-PK('sterne', 'Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm', ['ph2-pk-as-hrd-zuord', 'ph2-pk-as-lebensdauer-mc', 'ph2-pk-as-riese-luecke', 'ph2-pk-as-rigel', 'ph2-pk-as-schwarzschild', 'ph2-pk-as-zwiebel-mc', 'ph2-pk-as-sternenstaub-mc'], 'Astrophysik')
+PK('sterne', 'Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm', ['ph2-pk-as-hrd-zuord', 'ph2-pk-as-lebensdauer-mc', 'ph2-pk-as-riese-luecke', 'ph2-pk-as-deneb', 'ph2-pk-as-schwarzschild', 'ph2-pk-as-zwiebel-mc', 'ph2-pk-as-sternenstaub-mc'], 'Astrophysik')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

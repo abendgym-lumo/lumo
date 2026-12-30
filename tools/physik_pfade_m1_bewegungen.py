@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Bewegungen: Lernpfade „Grundlagen: Größen, Einheiten und Vektoren“ (Vorspann), „Gleichförmig und beschleunigt“ und „Freier Fall und Würfe“ (30.12.2026).
-Themenpool 1 (Bewegungslehre), Kontext Sport und Straßenverkehr. Aufgaben: tools/physik_m1.js (ph1-bw-*, ph1-fa-*)."""
+Bewegungslehre, Kontext Sport und Straßenverkehr. Aufgaben: tools/physik_m1.js (ph1-bw-*, ph1-fa-*)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -53,11 +53,11 @@ Lies ab, trag deine Ablesung ein und vergleiche. Probiere auch die Zeigerwaage. 
 
 A('Übung 1: Einheiten und Messen', ['g-vorsilben', 'ph1-gl-umrechnen-tab', 'ph1-gl-messen-mc'])
 
-T('Skalar und Vektor', """**Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
+T('Skalar und Vektor', """**Das Wiener Riesenrad dreht sich ganz gleichmäßig, jede Gondel ist mit 2,7 km/h unterwegs. Bleibt die Geschwindigkeit deiner Gondel gleich?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
 [[Klick]]
 
-Ja! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich. Geschwindigkeit ist mehr als eine Zahl: Sie hat eine Richtung.
+Nein! Das **Tempo** bleibt zwar gleich, aber die **Richtung** ändert sich dauernd: Links geht es hinauf, oben waagrecht dahin, rechts hinunter. Geschwindigkeit ist mehr als eine Zahl: Sie hat eine Richtung.
 
 [[Bild ph-vektor]]
 
@@ -69,7 +69,7 @@ Ja! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich. Geschwind
 
 Vektoren addiert man, indem man die Pfeile aneinanderhängt: Ein Boot fährt mit 3 m/s quer über einen Fluss, der mit 4 m/s strömt. Gegenüber dem Ufer bewegt es sich schräg mit 5 m/s (das Dreieck 3-4-5).
 
-In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Das Auto in der Kurve beschleunigt, obwohl der Tacho stillsteht. Mehr dazu im Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
+In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Deine Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
 
 T('Bezugssystem und Massenpunkt', """**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?
 
@@ -100,7 +100,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |
 > | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |
 
-**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
+**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob die Gondel am Riesenrad beschleunigt wird. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
 **Weiter geht es** mit der ersten richtigen Bewegung: [[Lernpfad: Gleichförmig und beschleunigt]].""")
 
@@ -112,7 +112,7 @@ PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
 PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['g-basis', 'ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-pk-gl-umrechnen-tab', 'ph1-pk-gl-messung-mc', 'ph1-pk-gl-mittelwert-tab', 'ph1-pk-gl-skalar-mc'], 'Bewegungen')
 
 # =====================================================================================================================
-# BEWEGUNGEN 1: Gleichförmig und beschleunigt (Themenpool 1: Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)
+# BEWEGUNGEN 1: Gleichförmig und beschleunigt (Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)
 # Kontext Sport (neuer Lehrplan 7. Klasse „Mechanik im Kontext Sport“): 100-m-Lauf, dazu Auto und Straßenverkehr.
 # =====================================================================================================================
 g_gleich = [
@@ -153,8 +153,8 @@ Zuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**, also 
 
 Die Zwischenzeiten (gerundet) verraten es:
 
-| Marke | 20 m | 40 m | 60 m | 80 m | 100 m |
-| Zeit | 2,9 s | 4,6 s | 6,3 s | 7,9 s | 9,6 s |
+| Marke in m | 20 | 40 | 60 | 80 | 100 |
+| Zeit in s | 2,9 | 4,6 | 6,3 | 7,9 | 9,6 |
 
 Für die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.
 
@@ -215,23 +215,25 @@ Der zurückgelegte Weg ist wieder die Fläche unter dem v-t-Diagramm, hier ein *
 
 A('Übung 2: Diagramme lesen', ['b-vt-lesen', 'b-beschl', 'b-st-klick'])
 
-T('Bremsen: Warum Tempo so viel ausmacht', """**Ein Auto bremst mit blockierenden Rädern. Die Bremsspur ist 45 m lang. Wie schnell war es?** Ein Sachverständiger rechnet das nach jedem schweren Unfall nach.
+T('Bremsen: Warum Tempo so viel ausmacht', """**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Was glaubst du?
 
 [[Klick]]
+
+Zuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Sekunde fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**: 90 km/h sind 25 m/s, also **25 m**. Erst dann beginnt das Bremsen.
 
 Bremsen ist eine beschleunigte Bewegung rückwärts gedacht: Am Ende steht das Auto, davor war es schnell. Aus v = a · t und s = a · t² / 2 kann man die Zeit herausrechnen und bekommt die **zeitfreie Gleichung**:
 
 > ~ v² = 2 · a · s
 > Umgeformt: Bremsweg s = [[v² | 2 · a]]. Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.
 
-Für die Bremsspur: Trockener Asphalt bremst mit etwa a = 10 m/s² (gute Reifen, ABS). Dann ist v² = 2 · 10 · 45 = 900, also **v = 30 m/s = 108 km/h**. Im Ortsgebiet!
+Für das Reh: Auf trockenem Asphalt schafft ein Auto etwa a = 10 m/s² (gute Reifen, ABS). Der Bremsweg ist s = 25² : 20 ≈ **31 m**. Zusammen mit dem Reaktionsweg sind das 56 m, um 6 m zu viel. Mit 72 km/h (20 m/s) wären es 20 m + 20 m = 40 m: Das Reh lebt.
 
 | Tempo | 30 km/h | 50 km/h | 100 km/h |
 | in m/s | 8,3 | 13,9 | 27,8 |
 | Bremsweg (a = 10 m/s²) | 3,5 m | 9,7 m | 39 m |
 | Reaktionsweg (1 s) | 8,3 m | 13,9 m | 27,8 m |
 
-Dazu kommt der **Reaktionsweg**: Rund eine Sekunde vergeht, bis der Fuß auf der Bremse ist. In dieser Sekunde fährt das Auto gleichförmig weiter.
+> **Anhalteweg = Reaktionsweg + Bremsweg.** Der Reaktionsweg wächst nur proportional zum Tempo, der Bremsweg mit dem Quadrat.
 
 **Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.
 
@@ -239,7 +241,7 @@ Dazu kommt der **Reaktionsweg**: Rund eine Sekunde vergeht, bis der Fuß auf der
 
 **Mögliche Antwort:** Erstens: Der Bremsweg sinkt von 9,7 m auf 3,5 m, weil er mit dem Quadrat der Geschwindigkeit wächst, (30/50)² = 0,36, also auf rund ein Drittel. Zweitens: Wo ein Auto mit 50 km/h nach 13,9 m Reaktionsweg und 9,7 m Bremsweg, also nach 23,6 m, steht, ist das Auto mit Tempo 30 nach 11,8 m schon gestanden. Taucht ein Kind nach 15 m auf, wird es bei Tempo 50 noch mit fast voller Geschwindigkeit erfasst, bei Tempo 30 gar nicht. Die 20 km/h weniger machen also einen großen Unterschied.""")
 
-A('Übung 3: Bremsen', ['b-bremsweg', 'ph1-bw-brems-tab', 'b-st-luecke'])
+A('Übung 3: Bremsen', ['b-bremsweg', 'ph1-bw-anhalte-tab', 'b-st-luecke'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |
@@ -247,7 +249,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |
 > | Messen | Handstoppuhr etwa ±0,2 s; längere Strecken oder Lichtschranken machen die Messung genauer |
 
-**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und beim Bremsen, warum Tempo 30 so viel ausmacht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
+**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
 **Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]].""")
 
@@ -256,10 +258,10 @@ A('Selbsttest', ['ph1-bw-st-ueberholen', 'ph1-bw-st-diagramm', 'ph1-bw-st-tempo'
 PF('bewegung', 'Gleichförmig und beschleunigt',
    'Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-blitz', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
+PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-mondlaser', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
 
 # =====================================================================================================================
-# BEWEGUNGEN 2: Freier Fall und Würfe (Themenpool 1: freier Fall, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf)
+# BEWEGUNGEN 2: Freier Fall und Würfe (freier Fall, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf)
 # =====================================================================================================================
 g_fall = [
  {'x': 't in s', 'y': 'v in m/s', 'xmax': 12, 'ymax': 60, 'xstep': 2, 'ystep': 10,
@@ -299,11 +301,11 @@ Die Abstände der Blitzbilder werden immer größer: Die Kugel wird schneller. I
 > ~ s = [[g · t² | 2]] = 5 · t²
 > Nach 1 s: 5 m und 10 m/s. Nach 2 s: 20 m und 20 m/s. Nach 3 s: 45 m und 30 m/s (108 km/h).
 
-**Dem Dachdecker fällt der Hammer vom Hochhaus.** Nach einer Sekunde ist er ein Stockwerk tief gefallen. Wie tief ist er nach zwei und nach drei Sekunden?
+**Und auf dem Mond?** Dort ist die Fallbeschleunigung viel kleiner: In der ersten Sekunde fällt ein Stein nur 0,8 m. Schätze ohne Formel: Wie weit ist er in der doppelten Zeit gefallen?
 
 [[Klick]]
 
-Nach 2 s das Vierfache: 4 Stockwerke. Nach 3 s das Neunfache: 9 Stockwerke. Die Geschwindigkeit dabei: 10, 20 und 30 m/s.
+Viermal so weit, also 3,2 m, denn auch am Mond wächst der Fallweg mit dem Quadrat der Zeit. Auf der Erde wären es schon 20 m.
 
 **Messunsicherheit:** Die Blitzbilder liegen genau auf den Marken, weil die Simulation perfekt misst. Im echten Versuch liest man am Maßstab auf etwa ±5 cm genau ab, und die Blitzlampe hat eine kleine Zeitunsicherheit. Deshalb wiederholt man Messungen und bildet den Mittelwert.""")
 
@@ -335,13 +337,13 @@ Darum fällt eine Feder langsamer als ein Hammer: Ihre Gewichtskraft ist winzig,
 
 A('Übung 1: Freier Fall', ['ph1-fa-tab', 'ph1-fa-turm', 'ph1-fa-luft-luecke'])
 
-T('Messstation: der waagrechte Wurf', """**Im selben Augenblick wird eine Kugel waagrecht abgeschossen und eine zweite einfach fallen gelassen. Welche ist zuerst am Boden?** Was glaubst du?
+T('Messstation: der waagrechte Wurf', """**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.
 
 [[Animation wurf]]
 
 [[Klick]]
 
-**Probier es aus:** Stell verschiedene Abwurfgeschwindigkeiten ein und vergleiche die Blitzbilder der beiden Kugeln. Sie sind immer **gleich hoch**: Beide landen gleichzeitig, egal wie schnell die eine abgeschossen wird.
+Man hört nur **ein** Klimpern. In der Messstation siehst du warum: Stell verschiedene Abwurfgeschwindigkeiten ein und vergleiche die Blitzbilder der beiden Kugeln. Sie sind immer **gleich hoch** und landen gleichzeitig, egal wie schnell die eine geworfen wird.
 
 > **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.
 > Waagrecht: gleichförmig mit s = v₀ · t. Senkrecht: freier Fall mit h = g · t²/2.
@@ -349,14 +351,14 @@ T('Messstation: der waagrechte Wurf', """**Im selben Augenblick wird eine Kugel 
 
 **Miss:** Aus 4 m Höhe dauert der Fall immer 0,89 s (h = 5 · t², also t = √(4/5) s). Mit v₀ = 5 m/s landet die Kugel 5 · 0,89 ≈ 4,5 m weit, mit 10 m/s doppelt so weit. Die **Wurfweite** ist proportional zur Abwurfgeschwindigkeit.
 
-**So rechnet man beim waagrechten Wurf:** Ein Stein wird von einer 20 m hohen Brücke waagrecht geworfen und landet 40 m vom Brückenpfeiler entfernt. Wie schnell wurde er geworfen?
+**So rechnet man beim waagrechten Wurf:** Eine Klippenspringerin springt von einer 20 m hohen Klippe ins Meer. Am Fuß der Klippe ragen Felsen 6 m weit ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?
 
 [[Klick]]
 
 ~ Fallzeit aus der Höhe: 20 = 5 · t², also t² = 4, t = 2 s
-~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[40 m | 2 s]] = 20 m/s
+~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s
 
-Der Stein war also mit 20 m/s (72 km/h) unterwegs.""")
+Mehr als 3 m/s (11 km/h), also ein paar flotte Laufschritte Anlauf. Einfach fallen lassen wäre keine gute Idee.""")
 
 T('Der schiefe Wurf: Weitsprung und Kugelstoß', """**Weitspringer, Kugelstoßerinnen, Fußballer: Alle werfen schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?
 
@@ -384,7 +386,7 @@ Am weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 4
 
 Sie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.
 
-**Energie beim Wurf:** Vor dem Abwurf steckt die Energie in den Muskeln (chemische Energie). Nach dem Abwurf hat der Körper Bewegungsenergie, oben zusätzlich Lageenergie, beim Aufprall wird die Energie in Wärme und Verformung umgewandelt. Mehr dazu im Lernpfad [[Lernpfad: Arbeit und Energie]].""")
+Wie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: Lernpfad [[Lernpfad: Arbeit und Energie]].""")
 
 A('Übung 2: Würfe', ['ph1-fa-unabh-mc', 'b-waagrecht', 'ph1-fa-schief-mc'])
 
@@ -396,15 +398,15 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |
 > | schiefer Wurf | größte Weite bei 45°; 30° und 60° gleich weit; Sport: Winkel kleiner wegen Anlauf |
 
-**Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Kugeln geglaubt? Formuliere in einem Satz, was dich überzeugt hat.
+**Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Münzen geglaubt? Formuliere in einem Satz, was dich überzeugt hat.
 
-**Stellung nehmen:** „Beim Vulkanausbruch fliegt ein leichter Stein mit derselben Abwurfgeschwindigkeit genauso hoch wie ein schwerer.“ Stimmt das? Unterscheide ohne und mit Luftwiderstand.
+**Stellung nehmen:** Der Astronaut Alan Shepard schlug 1971 auf dem Mond zwei Golfbälle. „Mit demselben Schlag fliegt der Ball dort mindestens sechsmal so weit wie bei uns.“ Stimmt das? Denk an die Flugzeit und an die Luft.
 
 [[Klick]]
 
-Ohne Luftwiderstand: ja, die Wurfhöhe hängt nur von v₀ und g ab, nicht von der Masse. Mit Luftwiderstand: Der leichte Stein hat bei gleicher Größe dieselbe Luftwiderstandskraft, aber weniger Masse, wird also stärker abgebremst und fliegt weniger hoch.""")
+Ja. Am Mond ist die Fallbeschleunigung nur ein Sechstel, der Ball ist also sechsmal so lang in der Luft und kommt in dieser Zeit sechsmal so weit. „Mindestens“ stimmt auch: Auf der Erde bremst zusätzlich der Luftwiderstand, am Mond gibt es keine Luft. (Shepard selbst kam nicht so weit: Im steifen Raumanzug konnte er nur mit einer Hand schlagen.)""")
 
-A('Selbsttest', ['ph1-fa-st-bruecke', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
+A('Selbsttest', ['ph1-fa-st-paket', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
 
 PF('fall', 'Freier Fall und Würfe',
    'Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit zwei Messstationen. Etwa 45 Minuten.', 'Bewegungen')

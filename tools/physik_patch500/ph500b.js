@@ -41,15 +41,16 @@
    s+=svgL(mx-L*Math.sin(al)*Math.cos(al),my+L*Math.sin(al)*Math.sin(al),mx,my+L,'#999',1,'4 4')+svgL(mx+L*Math.cos(al)*Math.sin(al),my+L*Math.cos(al)*Math.cos(al),mx,my+L,'#999',1,'4 4');
    s+=svgT(300,40,'F_H = F_G · sin α',{s:14,c:'#1f4e9e'})+svgT(300,62,'F_N = F_G · cos α',{s:14,c:'#2e7d32'})+svgT(300,84,'bei 30°: F_H = F_G / 2',{s:13,c:'#555'});
    return s}},
- 'ph-stabhoch':{alt:'Vier Phasen des Stabhochsprungs mit den Energieformen: Anlauf (Bewegungsenergie), gebogener Stab (Spannenergie), über der Latte (Lageenergie), Landung auf der Matte (Wärme und Verformung).',w:560,h:230,mw:470,
-  unter:'Energiekette beim Stabhochsprung: Bewegungsenergie aus dem Anlauf, Spannenergie im Stab, Lageenergie über der Latte, am Ende Verformung der Matte.',
-  svg(){let s='';const fig=(px,py,h,col,rot)=>{const r=h*0.11;let g=`<g transform="rotate(${rot||0} ${px} ${py})">`;g+=`<circle cx="${px}" cy="${py-h+r}" r="${r}" fill="#ffe0b2" stroke="#333" stroke-width="1.2"/>`;g+=svgL(px,py-h+2*r,px,py-h*0.4,col,h*0.12)+svgL(px-h*0.14,py,px,py-h*0.4,'#333',2)+svgL(px+h*0.14,py,px,py-h*0.4,'#333',2)+svgL(px-h*0.18,py-h*0.55,px,py-h*0.75,'#333',2)+svgL(px+h*0.18,py-h*0.55,px,py-h*0.75,'#333',2);return g+'</g>'};
-   s+='<rect x="0" y="190" width="560" height="40" fill="#c8e6c9"/>';
-   s+=fig(60,190,60,'#1f4e9e',0)+svgT(60,215,'Anlauf',{s:12,a:'middle'})+svgT(60,30,'E_kin',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(60,48,'m · v²/2',{s:12,a:'middle',c:'#1f4e9e'});
-   s+='<path d="M 190 190 Q 150 110 205 60" fill="none" stroke="#f9a825" stroke-width="4"/>'+fig(205,70,50,'#1f4e9e',-60)+svgT(190,215,'Stab gebogen',{s:12,a:'middle'})+svgT(190,30,'E_el',{s:14,a:'middle',b:1,c:'#f9a825'})+svgT(190,48,'k · x²/2',{s:12,a:'middle',c:'#f9a825'});
-   s+=svgL(300,80,420,80,'#555',3)+svgL(300,80,300,190,'#555',2)+svgL(420,80,420,190,'#555',2)+fig(360,74,46,'#1f4e9e',90)+svgT(360,215,'über der Latte',{s:12,a:'middle'})+svgT(360,30,'E_pot',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(360,48,'m · g · h',{s:12,a:'middle',c:'#c0392b'});
-   s+='<rect x="460" y="160" width="90" height="30" rx="6" fill="#90a4ae"/>'+fig(505,162,40,'#1f4e9e',90)+svgT(505,215,'Matte',{s:12,a:'middle'})+svgT(505,30,'Wärme',{s:14,a:'middle',b:1,c:'#777'})+svgT(505,48,'Verformung',{s:12,a:'middle',c:'#777'});
-   s+=svgT(280,130,'Schwerpunkt beim Absprung schon rund 1 m hoch',{s:11,a:'middle',c:'#555'});
+ 'ph-trampolin':{alt:'Vier Phasen beim Trampolinspringen mit den Energieformen: höchster Punkt (Lageenergie), knapp über dem Tuch (Bewegungsenergie), tiefster Punkt im gespannten Tuch (Spannenergie), wieder oben (Lageenergie).',w:560,h:250,mw:470,
+  unter:'Energiekette am Trampolin: oben Lageenergie, beim Auftreffen Bewegungsenergie, im gespannten Tuch Spannenergie, dann wieder zurück.',
+  svg(){let s='';const fig=(px,py,h,hoch)=>{const r=h*0.11;let g=`<circle cx="${px}" cy="${py-h+r}" r="${r}" fill="#ffe0b2" stroke="#333" stroke-width="1.2"/>`;const ay=py-h*0.72,d=hoch?-h*0.2:h*0.2;return g+svgL(px,py-h+2*r,px,py-h*0.4,'#c0392b',h*0.12)+svgL(px-h*0.1,py,px,py-h*0.4,'#333',2)+svgL(px+h*0.1,py,px,py-h*0.4,'#333',2)+svgL(px-h*0.2,ay+d,px,ay,'#333',2)+svgL(px+h*0.2,ay+d,px,ay,'#333',2)};
+   s+='<rect x="0" y="215" width="560" height="35" fill="#c8e6c9"/>';
+   const tr=(m,tief)=>svgL(m-52,180,m-52,216,'#546e7a',4)+svgL(m+52,180,m+52,216,'#546e7a',4)+`<path d="M ${m-52} 180 Q ${m} ${180+2*tief} ${m+52} 180" fill="none" stroke="#1f4e9e" stroke-width="3.5"/>`;
+   const ph=(m,E,f,c,u)=>svgT(m,24,E,{s:14,a:'middle',b:1,c:c})+svgT(m,41,f,{s:12,a:'middle',c:c})+svgT(m,236,u,{s:12,a:'middle'});
+   s+=tr(70,0)+fig(70,112,54,true)+ph(70,'E_pot','m · g · h','#c0392b','ganz oben');
+   s+=tr(210,0)+fig(210,176,54,true)+svgL(250,110,250,150,'#1f4e9e',3)+svgP([[250,160],[244,147],[256,147]],'#1f4e9e')+ph(210,'E_kin','m · v²/2','#1f4e9e','Auftreffen');
+   s+=tr(350,24)+fig(350,202,54,false)+ph(350,'E_el','k · x²/2','#b7791f','Tuch gespannt');
+   s+=tr(490,0)+fig(490,112,54,true)+ph(490,'E_pot','m · g · h','#c0392b','wieder oben');
    return s}},
  'ph-wirkungsgrad':{alt:'Zwei Energieflussdiagramme: Glühlampe 60 W, davon 3 W Licht und 57 W Wärme; LED 8 W, davon 3 W Licht und 5 W Wärme.',w:560,h:220,mw:460,
   unter:'Energiefluss von Glühlampe und LED bei gleicher Lichtleistung (3 W). Die Breite der Pfeile zeigt die Leistung.',
@@ -89,13 +90,13 @@
    s+=svgT(500,215,'longitudinal',{s:13,b:1,a:'end'})+pf(150,175,185,175,'#2e7d32',2.5)+pf(150,175,115,175,'#2e7d32',2.5);
    s+=svgT(95,140,'Verdichtung',{s:11,c:'#555',a:'middle'})+svgT(150,140,'Verdünnung',{s:11,c:'#555',a:'middle'})+svgT(205,140,'Verdichtung',{s:11,c:'#555',a:'middle'})+pf(330,222,420,222,'#1f4e9e',3)+svgT(425,226,'c',{s:12,c:'#1f4e9e'});
    return s}},
- 'ph-rotverschiebung':{alt:'Zwei Spektren übereinander, jeweils als Farbband von violett bis rot mit dunklen Absorptionslinien. Oben die Sonne, unten eine ferne Galaxie: dasselbe Linienmuster, aber nach rechts zum Roten verschoben.',w:560,h:170,mw:440,
-  unter:'Dasselbe Linienmuster (Wasserstoff, Kalzium) erscheint bei der fernen Galaxie zum roten Ende verschoben: Sie entfernt sich von uns.',
+ 'ph-dopplerlicht':{alt:'Drei Farbbänder von violett bis rot mit dunklen Linien. Mitte: Lichtquelle in Ruhe. Oben: Stern kommt näher, alle Linien sind nach links zum Blauen verschoben. Unten: Stern entfernt sich, alle Linien sind nach rechts zum Roten verschoben.',w:560,h:215,mw:440,
+  unter:'Ein Stern „zittert“, weil ein Planet an ihm zieht: Seine Linien rücken abwechselnd zum Blauen und zum Roten (stark übertrieben gezeichnet).',
   svg(){let s='<defs><linearGradient id="phSpek" x1="0" x2="1"><stop offset="0" stop-color="#7b1fa2"/><stop offset="0.2" stop-color="#1e88e5"/><stop offset="0.4" stop-color="#43a047"/><stop offset="0.6" stop-color="#fdd835"/><stop offset="0.8" stop-color="#fb8c00"/><stop offset="1" stop-color="#c62828"/></linearGradient></defs>';
-   const lin=[0.12,0.19,0.27,0.44,0.55,0.73];const band=(y,dx,name)=>{let r='<rect x="80" y="'+y+'" width="440" height="40" fill="url(#phSpek)"/>';lin.forEach(l=>{const x=80+(l+dx)*440;if(x<520)r+='<rect x="'+f1(x-1.5)+'" y="'+y+'" width="3" height="40" fill="#111"/>'});return r+svgT(8,y+26,name,{s:13,b:1})};
-   s+=band(20,0,'Sonne')+band(100,0.09,'Galaxie');
-   lin.slice(0,3).forEach(l=>{s+=svgL(80+l*440,60,80+(l+0.09)*440,100,'#555',1,'3 3')});
-   s+=svgT(80,80,'violett',{s:11,c:'#555'})+svgT(520,80,'rot',{s:11,c:'#555',a:'end'})+svgT(300,160,'Linien zum Roten verschoben: Galaxie entfernt sich',{s:12,a:'middle',c:'#c62828'});
+   const lin=[0.16,0.31,0.38,0.62,0.8];const band=(y,dx,n1,n2)=>{let r='<rect x="130" y="'+y+'" width="410" height="36" fill="url(#phSpek)"/>';lin.forEach(l=>{const x=130+(l+dx)*410;r+='<rect x="'+f1(x-1.5)+'" y="'+y+'" width="3" height="36" fill="#111"/>'});return r+svgT(4,y+16,n1,{s:13,b:1})+svgT(4,y+32,n2,{s:12,c:'#555'})};
+   lin.forEach(l=>{const m=130+l*410;s+=svgL(m-0.05*410,56,m,85,'#777',1,'3 3')+svgL(m,121,m+0.05*410,150,'#777',1,'3 3')});
+   s+=band(20,-0.05,'kommt näher','zum Blauen')+band(85,0,'in Ruhe','im Labor')+band(150,0.05,'entfernt sich','zum Roten');
+   s+=svgT(130,204,'violett',{s:11,c:'#555'})+svgT(540,204,'rot',{s:11,c:'#555',a:'end'});
    return s}},
  'ph-wassermodell':{alt:'Links ein Stromkreis: Batterie, Leitungen, Lampe und Widerstand. Rechts der Wasserkreislauf dazu: Pumpe, Rohre, Wasserrad und eine Engstelle im Rohr. Pfeile zeigen die Flussrichtung.',w:560,h:220,mw:440,
   unter:'Stromkreis und Wasserkreislauf: Pumpe = Batterie, Wasserrad = Lampe, Engstelle = Widerstand. Das Wasser (die Ladung) läuft im Kreis und geht nicht verloren.',
@@ -121,16 +122,15 @@
    s+='<circle cx="340" cy="85" r="15" fill="#fff" stroke="#1f4e9e" stroke-width="2"/>'+svgT(340,90,'A',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(362,90,'in Reihe',{s:12,c:'#1f4e9e'});
    s+=svgL(150,30,150,75,'#c0392b',1.5)+svgL(230,30,230,75,'#c0392b',1.5)+svgL(150,75,175,75,'#c0392b',1.5)+svgL(230,75,205,75,'#c0392b',1.5)+'<circle cx="190" cy="75" r="15" fill="#fff" stroke="#c0392b" stroke-width="2"/>'+svgT(190,80,'V',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(190,110,'parallel',{s:12,a:'middle',c:'#c0392b'});
    return s}},
- 'ph-bahnkraft':{alt:'Ellipsenbahn mit der Sonne in einem Brennpunkt. An zwei Stellen ist die Gravitationskraft zur Sonne hin eingezeichnet und zerlegt in einen Teil entlang der Bahn und einen Teil quer zur Bahn. Beim Planeten, der sich der Sonne nähert, zeigt der Teil entlang der Bahn in Bewegungsrichtung; beim Planeten, der sich entfernt, entgegen.',w:560,h:250,mw:440,
-  unter:'Kraftzerlegung auf der Bahn: Der Teil quer zur Bahn (grün) ändert die Richtung, der Teil entlang der Bahn (orange) das Tempo. Auf dem Weg zur Sonne wird der Planet schneller, auf dem Weg weg langsamer.',
+ 'ph-bahnkraft':{alt:'Stark gestreckte Kometenbahn mit der Sonne nahe am linken Ende. Oben nähert sich ein Komet der Sonne: Die Anziehung zeigt schräg nach vorne. Unten entfernt er sich: Die Anziehung zeigt schräg nach hinten. Der Schweif zeigt immer von der Sonne weg.',w:560,h:230,mw:440,
+  unter:'Komet auf dem Hinweg (oben): Die Anziehung zeigt schräg nach vorne, er wird schneller. Auf dem Rückweg (unten) zeigt sie schräg nach hinten, er wird langsamer. Der Schweif zeigt immer von der Sonne weg.',
   svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=10;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
-   const cx=280,cy=125,a=220,b=100,e=0.6,fx=cx-a*e;s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+a+'" ry="'+b+'" fill="none" stroke="#bbb" stroke-width="1.5"/>';
-   s+='<circle cx="'+f1(fx)+'" cy="'+cy+'" r="10" fill="#fdd835"/>'+svgT(fx,cy+26,'Sonne',{s:11,a:'middle',c:'#777'});
-   const pt=(th)=>[cx+a*Math.cos(th),cy-b*Math.sin(th)];const tang=(th)=>{const v=[-a*Math.sin(th),-b*Math.cos(th)];const n=Math.hypot(v[0],v[1]);return[v[0]/n,v[1]/n]};
-   [[2.2,'nähert sich: wird schneller'],[-1.0,'entfernt sich: wird langsamer']].forEach(([th,lab],i)=>{const p=pt(th),tv=tang(th);const gx=fx-p[0],gy=cy-p[1],gn=Math.hypot(gx,gy);const G=70,ux=gx/gn*G,uy=gy/gn*G;const dot=ux*tv[0]+uy*tv[1];const px=tv[0]*dot,py=tv[1]*dot;
-     s+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="7" fill="#1e88e5"/>'+pf(p[0],p[1],p[0]+tv[0]*45,p[1]+tv[1]*45,'#1e88e5',2)+pf(p[0],p[1],p[0]+ux,p[1]+uy,'#c0392b',2.5)+pf(p[0],p[1],p[0]+px,p[1]+py,'#ef6c00',3)+pf(p[0],p[1],p[0]+ux-px,p[1]+uy-py,'#2e7d32',2.5);
-     s+=svgL(p[0]+px,p[1]+py,p[0]+ux,p[1]+uy,'#bbb',1,'3 3')+svgT(p[0]+(i?-10:10),p[1]+(i?-16:30),lab,{s:11,a:i?'end':'start',c:'#555'})});
-   s+=svgT(20,236,'blau: v   rot: F_G   orange: entlang der Bahn   grün: quer zur Bahn',{s:11,c:'#555'});
+   const cx=285,cy=112,a=255,b=78,fx=cx-Math.sqrt(a*a-b*b);s+='<rect width="560" height="230" rx="8" fill="#101a33"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+a+'" ry="'+b+'" fill="none" stroke="#5c6bc0" stroke-width="1.5" stroke-dasharray="5 4"/>';
+   s+='<circle cx="'+f1(fx)+'" cy="'+cy+'" r="11" fill="#fdd835"/>'+svgT(fx+16,cy+5,'Sonne',{s:12,c:'#fff59d'});
+   [[1.75,'Hinweg: wird schneller',-1],[-1.3,'Rückweg: wird langsamer',1]].forEach(([th,lab,u])=>{const px=cx+a*Math.cos(th),py=cy-b*Math.sin(th);let vx=-a*Math.sin(th),vy=-b*Math.cos(th);const vn=Math.hypot(vx,vy);vx/=vn;vy/=vn;const gx=fx-px,gy=cy-py,gn=Math.hypot(gx,gy),ux=gx/gn,uy=gy/gn;
+     s+='<path d="M '+f1(px+uy*6)+' '+f1(py-ux*6)+' L '+f1(px-ux*70)+' '+f1(py-uy*70)+' L '+f1(px-uy*6)+' '+f1(py+ux*6)+' Z" fill="#90caf9" opacity="0.45"/>';
+     s+=pf(px,py,px+vx*78,py+vy*78,'#4fc3f7',2.5)+pf(px,py,px+ux*62,py+uy*62,'#ff8a80',3)+'<circle cx="'+f1(px)+'" cy="'+f1(py)+'" r="7" fill="#fff"/>'+svgT(u<0?px+76:px+20,py+(u<0?-8:34),lab,{s:12,c:'#fff'})});
+   s+=svgT(20,222,'blau: Bewegungsrichtung',{s:12,c:'#4fc3f7'})+svgT(190,222,'rot: Anziehung der Sonne',{s:12,c:'#ff8a80'});
    return s}},
  'ph-cavendish':{alt:'Drehwaage von Cavendish von oben: Zwei kleine Kugeln an den Enden eines Stabs, der an einem dünnen Draht hängt. Zwei große Kugeln stehen daneben und ziehen die kleinen an, der Stab dreht sich ein wenig. Ein Lichtstrahl wird an einem Spiegel am Draht reflektiert und wandert auf einer Skala.',w:560,h:230,mw:440,
   unter:'Drehwaage (von oben): Die großen Kugeln M ziehen die kleinen Kugeln m an, der Stab dreht sich um einen winzigen Winkel. Der Lichtzeiger macht die Drehung auf der Skala sichtbar. Daraus folgt G.',
@@ -144,14 +144,12 @@
    s+=svgL(cx,cy,cx-200,cy-70,'#fbc02d',2)+svgL(cx,cy,cx-200,cy-60,'#fbc02d',1,'3 3')+'<rect x="20" y="30" width="6" height="80" fill="#fff" stroke="#555"/>'+svgT(32,44,'Skala',{s:11,c:'#555'})+svgT(90,40,'Lichtzeiger',{s:11,c:'#b58900'});
    s+=svgT(300,215,'Kräfte zwischen den Kugeln: etwa 10⁻⁷ N',{s:12,c:'#555'});
    return s}},
- 'ph-geostationaer':{alt:'Die Erde von der Seite mit Äquator und Erdachse. Ein geostationärer Satellit steht weit außerhalb über dem Äquator. Von Linz auf 48 Grad nördlicher Breite zeigt eine Sichtlinie schräg nach unten zum Satelliten, 35 Grad über dem dortigen Horizont.',w:560,h:230,mw:440,
-  unter:'Geostationär geht nur über dem Äquator. Von Linz (48° Nord) aus steht der Satellit im Süden, 35° über dem Horizont (Abstand nicht maßstabsgetreu).',
-  svg(){let s='';const cx=140,cy=120,R=80;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#bbdefb" stroke="#555"/>'+svgL(cx,cy-R-15,cx,cy+R+15,'#999',1,'4 4')+svgL(cx-R,cy,cx+R,cy,'#555',1.5)+svgT(cx+R+4,cy+4,'Äquator',{s:11,c:'#555'})+svgT(cx+4,cy-R-18,'Erdachse',{s:11,c:'#777'});
-   const la=48*Math.PI/180;const lx=cx+R*Math.cos(la),ly=cy-R*Math.sin(la);s+='<circle cx="'+f1(lx)+'" cy="'+f1(ly)+'" r="4" fill="#c0392b"/>'+svgT(lx-8,ly-8,'Linz 48°',{s:12,b:1,a:'end',c:'#c0392b'});
-   s+='<path d="M '+(cx+30)+' '+cy+' A 30 30 0 0 0 '+f1(cx+30*Math.cos(la))+' '+f1(cy-30*Math.sin(la))+'" fill="none" stroke="#c0392b" stroke-width="1"/>'+svgT(cx+34,cy-10,'48°',{s:10,c:'#c0392b'});
-   const sx=500,sy=cy;s+='<rect x="'+(sx-8)+'" y="'+(sy-6)+'" width="16" height="12" fill="#555"/>'+svgL(sx-24,sy,sx-8,sy,'#1f4e9e',3)+svgL(sx+8,sy,sx+24,sy,'#1f4e9e',3)+svgT(sx,sy+26,'geostationär',{s:11,a:'middle',c:'#555'})+svgT(sx,sy+40,'35 800 km',{s:11,a:'middle',c:'#555'});
-   s+=svgL(lx,ly,sx-8,sy,'#2e7d32',1.5,'5 3');const tx=-Math.sin(la),ty=-Math.cos(la);s+=svgL(lx,ly,lx+tx*70,ly+ty*70,'#999',1)+svgT(lx+tx*74,ly+ty*74,'Horizont in Linz',{s:10,c:'#777'})+svgT(lx+40,ly+2,'35°',{s:11,c:'#2e7d32'});
-   s+=svgT(300,215,'Ein Kreis um die Achse auf 48° Breite hätte seinen Mittelpunkt nicht im Erdmittelpunkt: unmöglich.',{s:11,a:'middle',c:'#555'});
+ 'ph-geostationaer':{alt:'Die Erde von der Seite mit Äquator und Erdachse. Weit rechts steht ein geostationärer Satellit über dem Äquator. Eine Schüssel in Kenia am Äquator zeigt senkrecht nach oben direkt zum Satelliten. Am Nordpol liegt der Satellit unter dem Horizont: Die Horizontlinie verläuft oberhalb des Satelliten.',w:560,h:230,mw:440,
+  unter:'Von der Seite gesehen (Abstand verkürzt gezeichnet): In Kenia steht der Satellit genau über der Schüssel. Am Nordpol liegt er unter dem Horizont, dort gibt es keinen Empfang.',
+  svg(){let s='';const cx=140,cy=125,R=78;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#bbdefb" stroke="#555"/>'+svgL(cx,cy-R-22,cx,cy+R+16,'#999',1,'4 4')+svgL(cx-R,cy,cx+R,cy,'#555',1.5)+svgT(cx-R+6,cy-6,'Äquator',{s:11,c:'#555'})+svgT(cx-6,cy-R-14,'Erdachse',{s:11,c:'#777',a:'end'});
+   const sx=500,sy=cy;s+=svgL(cx+R+14,sy,sx-26,sy,'#2e7d32',1.5,'5 3')+'<rect x="'+(sx-8)+'" y="'+(sy-6)+'" width="16" height="12" fill="#555"/>'+svgL(sx-24,sy,sx-8,sy,'#1f4e9e',3)+svgL(sx+8,sy,sx+24,sy,'#1f4e9e',3)+svgT(sx,sy+26,'geostationär',{s:12,a:'middle',c:'#555'})+svgT(sx,sy+41,'35 800 km hoch',{s:11,a:'middle',c:'#555'});
+   s+='<path d="M '+(cx+R+10)+' '+(cy-11)+' Q '+(cx+R-3)+' '+cy+' '+(cx+R+10)+' '+(cy+11)+'" fill="none" stroke="#2e7d32" stroke-width="3"/>'+svgT(cx+R+18,cy+20,'Kenia: genau oben',{s:12,b:1,c:'#2e7d32'});
+   s+='<circle cx="'+cx+'" cy="'+(cy-R)+'" r="4" fill="#c0392b"/>'+svgL(cx,cy-R,sx+30,cy-R,'#c0392b',1.5)+svgT(cx+10,cy-R-9,'Nordpol: Horizont',{s:12,b:1,c:'#c0392b'})+svgT(sx+30,cy-R+16,'Satellit darunter',{s:12,a:'end',c:'#c0392b'});
    return s}},
  'ph-feldbilder':{alt:'Drei Feldlinienbilder: links eine positive Punktladung mit strahlenförmig nach außen laufenden Feldlinien, in der Mitte zwei ungleich große Ladungen, von der positiven gehen acht Linien aus, bei der negativen enden vier, rechts ein Plattenkondensator mit parallelen gleich dichten Feldlinien von der positiven zur negativen Platte.',w:560,h:200,mw:440,
   unter:'Feldlinienbilder: Punktladung (strahlenförmig, nach außen dünner), zwei ungleiche Ladungen (links doppelt so viele Linien: doppelt so große Ladung), Plattenkondensator (homogen: parallel und gleich dicht).',
@@ -161,19 +159,18 @@
    s+=pf(bx+60,yy,bx+12,yy,'#555',1.3);s+='<circle cx="'+ax+'" cy="'+yy+'" r="13" fill="#c0392b"/>'+svgT(ax,yy+5,'+2',{s:12,b:1,a:'middle',c:'#fff'})+'<circle cx="'+bx+'" cy="'+yy+'" r="9" fill="#1f4e9e"/>'+svgT(bx,yy+4,'−1',{s:10,b:1,a:'middle',c:'#fff'})+svgT(290,185,'ungleiche Ladungen',{s:12,a:'middle',b:1});
    s+='<rect x="440" y="40" width="8" height="110" fill="#c0392b"/><rect x="530" y="40" width="8" height="110" fill="#1f4e9e"/>';for(let i=0;i<6;i++){const y=50+i*18;s+=pf(448,y,530,y,'#555',1.3)}s+=svgT(444,30,'+',{s:14,b:1,a:'middle'})+svgT(534,30,'−',{s:14,b:1,a:'middle'})+svgT(489,185,'homogen',{s:12,a:'middle',b:1});
    return s}},
- 'ph-spitze':{alt:'Links ein geladener Metallkörper mit einer Spitze: Die Feldlinien stehen senkrecht auf der Oberfläche und drängen sich an der Spitze eng zusammen. Rechts ein Haus mit Blitzableiter unter einer Gewitterwolke; die Wolkenunterseite ist negativ, der Boden positiv geladen, die Feldlinien verdichten sich an der Spitze des Blitzableiters.',w:560,h:220,mw:440,
-  unter:'Spitzenwirkung: An der Spitze sitzen die Ladungen am dichtesten und die Feldlinien liegen eng beisammen, dort ist das Feld am stärksten. Der Blitzableiter nutzt das: Der Blitz schlägt in die Spitze ein.',
+ 'ph-spitze':{alt:'Links ein geladener Metallkörper mit einer Spitze: Die Feldlinien stehen senkrecht auf der Oberfläche und drängen sich an der Spitze eng zusammen. Rechts ein Segelschiff unter einer Gewitterwolke; die Wolkenunterseite ist negativ geladen, die Feldlinien verdichten sich an der Mastspitze, dort leuchtet das Elmsfeuer bläulich.',w:560,h:220,mw:440,
+  unter:'Spitzenwirkung: An der Spitze sitzen die Ladungen am dichtesten und die Feldlinien liegen eng beisammen, dort ist das Feld am stärksten. Vor einem Gewitter leuchtet die Luft an Mastspitzen manchmal bläulich: Elmsfeuer.',
   svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=7;return svgL(x1,y1,x2,y2,c,w||1.3)+svgP([[x2,y2],[x2-k*Math.cos(a-.5),y2-k*Math.sin(a-.5)],[x2-k*Math.cos(a+.5),y2-k*Math.sin(a+.5)]],c)};
    s+='<path d="M 40 150 Q 40 60 110 60 Q 150 60 200 95 L 150 110 Q 140 150 110 150 Z" fill="#e0e0e0" stroke="#555" stroke-width="2"/>';
    for(let i=0;i<5;i++){const a=Math.PI*1.1+i*0.22;s+=pf(75+45*Math.cos(a),105+45*Math.sin(a),75+95*Math.cos(a),105+95*Math.sin(a),'#555',1.2)}
    for(let i=-3;i<=3;i++){const a=i*0.14;s+=pf(200,95,200+60*Math.cos(a),95+60*Math.sin(a),'#c0392b',1.5)}
    for(let i=0;i<9;i++){const t=i/8;const px=48+t*150,py=62+Math.sin(t*3.14)*(-6)+(t>0.6?(t-0.6)*60:0);s+=svgT(px,py+8,'+',{s:10,c:'#c0392b'})}
-   s+=svgT(215,70,'Feld am stärksten',{s:11,c:'#c0392b'})+svgT(110,195,'Spitzenwirkung',{s:12,a:'middle',b:1});
+   s+=svgT(215,56,'Feld am stärksten',{s:11,c:'#c0392b'})+svgT(110,195,'Spitzenwirkung',{s:12,a:'middle',b:1});
    s+='<path d="M 330 50 Q 340 20 380 30 Q 400 5 440 25 Q 480 15 500 45 Q 540 45 530 70 L 340 70 Q 320 70 330 50 Z" fill="#90a4ae"/>';for(let i=0;i<7;i++)s+=svgT(350+i*28,66,'−',{s:12,b:1,c:'#1f4e9e'});
-   s+='<rect x="400" y="140" width="70" height="50" fill="#ffe0b2" stroke="#555"/><polygon points="395,140 435,110 475,140" fill="#8d6e63"/>'+svgL(435,110,435,85,'#333',3)+svgL(435,110,435,140,'#333',1.5)+svgL(470,140,480,190,'#333',1.5)+svgL(330,190,560,190,'#555',2);
-   for(let i=0;i<8;i++)s+=svgT(340+i*30,205,'+',{s:11,b:1,c:'#c0392b'});
+   s+='<rect x="330" y="188" width="230" height="32" fill="#bbdefb"/><path d="M 385 172 L 490 172 L 470 194 L 402 194 Z" fill="#8d6e63" stroke="#555"/><path d="M 440 108 L 440 166 L 480 166 Z" fill="#fff8e1" stroke="#999"/>'+svgL(435,172,435,92,'#5d4037',3)+'<circle cx="435" cy="89" r="9" fill="#7e57c2" opacity="0.35"/><circle cx="435" cy="89" r="4.5" fill="#b388ff"/>';
    for(let i=-2;i<=2;i++){const dx=i*18;s+=svgL(435+dx*1.6,78,435+dx*0.3,86,'#555',1.2)}for(let i=0;i<4;i++){const px=350+i*22;s+=svgL(px,78,px,188,'#bbb',1)}for(let i=0;i<3;i++){const px=505+i*20;s+=svgL(px,78,px,188,'#bbb',1)}
-   s+=svgT(445,100,'Blitzableiter',{s:11,c:'#555'})+svgT(445,215,'Boden durch Influenz positiv',{s:11,a:'middle',c:'#555'});
+   s+=svgT(449,96,'Elmsfeuer',{s:12,b:1,c:'#7e57c2'})+svgT(445,212,'Meer',{s:12,a:'middle',c:'#1565c0'});
    return s}},
  'ph-stabmagnet':{alt:'Stabmagnet mit rotem Nordpol links und blauem Südpol rechts; geschlossene Feldlinien laufen außen vom Nord- zum Südpol und im Inneren zurück; kleine Kompassnadeln auf den Linien zeigen mit dem roten Ende in Feldrichtung; nahe den Polen liegen die Linien dicht.',w:560,h:250,mw:440,
   unter:'Feldlinien eines Stabmagneten: außen von N nach S, innen zurück, geschlossen; Kompassnadeln zeigen die Richtung, Dichte zeigt die Stärke.',
@@ -317,18 +314,17 @@
    s+='<rect x="372" y="8" width="8" height="60" fill="#b3e5fc" stroke="#4fc3f7"/>'+svgT(376,80,'Glas',{s:10,a:'middle',c:'#0288d1'});
    s+=eskop(440,true);s+=svgT(440,214,'Glas schluckt UV: Zeiger bleibt, Platte geladen',{s:11,b:1,a:'middle',c:'#2e7d32'});
    return s}},
- 'ph-ekin-f':{alt:'Diagramm: Bewegungsenergie der Fotoelektronen in Elektronvolt (minus 5 bis 4) über der Frequenz in Einheiten von zehn hoch vierzehn Hertz (0 bis 16). Drei parallele Geraden für Cäsium (Austrittsarbeit 2,1 eV, Grenzfrequenz 5,1), Calcium (2,9 eV, Grenzfrequenz 7,0) und Zink (4,3 eV, Grenzfrequenz 10,4). Die Verlängerungen schneiden die Energieachse bei minus 2,1, minus 2,9 und minus 4,3 eV. Der sichtbare Bereich von 3,85 bis 7,9 ist gelb markiert.',w:560,h:300,mw:460,
-  unter:'E_kin = h·f − W_A für drei Metalle. Steigung h (für alle gleich), Schnitt mit der f-Achse: Grenzfrequenz, Schnitt der Verlängerung mit der E-Achse: −W_A. Gelb: sichtbares Licht (780 bis 380 nm).',
-  svg(){let s='';const gx=60,gy=250,gw=440,gh=225,FM=16,E0=-5,E1=4,X=f=>gx+f/FM*gw,Y=e=>gy-(e-E0)/(E1-E0)*gh,Y0=Y(0),h14=0.4144;
-   s+='<rect x="'+X(3.85)+'" y="'+(gy-gh)+'" width="'+(X(7.9)-X(3.85))+'" height="'+gh+'" fill="#fff59d" opacity="0.45"/>'+svgT(X(5.9),gy-gh+14,'sichtbar',{s:10,a:'middle',c:'#9e9d24'});
+ 'ph-ekin-f':{alt:'Diagramm: Bewegungsenergie der Fotoelektronen in Elektronvolt (minus 5 bis 4) über der Frequenz in Einheiten von zehn hoch vierzehn Hertz (0 bis 16). Zwei parallele Geraden für Kalium (Austrittsarbeit 2,3 eV, Grenzfrequenz 5,6) und Magnesium (3,7 eV, Grenzfrequenz 8,9). Die Verlängerungen schneiden die Energieachse bei minus 2,3 und minus 3,7 eV.',w:560,h:300,mw:460,
+  unter:'E_kin = h·f − W_A für Kalium und Magnesium. Steigung h (für alle Metalle gleich), Schnitt mit der f-Achse: Grenzfrequenz, Schnitt der Verlängerung mit der E-Achse: −W_A.',
+  svg(){let s='';const gx=52,gy=250,gw=436,gh=225,FM=16,E0=-5,E1=4,X=f=>gx+f/FM*gw,Y=e=>gy-(e-E0)/(E1-E0)*gh,Y0=Y(0),h14=0.4144;
    for(let f=2;f<=FM;f+=2)s+=svgL(X(f),gy-gh,X(f),gy,'#e0e0e0',1)+svgT(X(f),gy+14,f+'',{s:10,a:'middle',c:'#555'});
    for(let e=E0;e<=E1;e++)s+=svgL(gx,Y(e),gx+gw,Y(e),'#e0e0e0',1)+svgT(gx-6,Y(e)+4,e+'',{s:10,a:'end',c:'#555'});
    s+=svgL(gx,Y0,gx+gw,Y0,'#333',1.5)+svgL(gx,gy-gh,gx,gy,'#333',1.5);
    s+=svgT(gx+gw,gy+28,'f in 10¹⁴ Hz',{s:11,a:'end',c:'#333'})+svgT(gx+6,gy-gh-6,'E_kin in eV',{s:11,c:'#333'});
-   [['Cäsium',2.1,'#e65100'],['Calcium',2.9,'#1f4e9e'],['Zink',4.3,'#6a1b9a']].forEach(([n,W,c])=>{const fa=W/h14;
-     s+=svgL(gx,Y(-W),X(fa),Y0,c,1.5,'4 3')+svgL(X(fa),Y0,X(FM),Y(h14*FM-W),c,2.5)+svgT(X(FM)-4,Y(h14*FM-W)-6,n,{s:11,b:1,a:'end',c})+svgT(gx+8,Y(-W)-4,'−W_A = '+f1(-W).replace('.',',')+' eV',{s:9.5,c});
+   [['Kalium',2.3,'#2e7d32'],['Magnesium',3.7,'#e65100']].forEach(([n,W,c])=>{const fa=W/h14;
+     s+=svgL(gx,Y(-W),X(fa),Y0,c,1.5,'4 3')+svgL(X(fa),Y0,X(FM),Y(h14*FM-W),c,2.5)+svgT(X(FM)+5,Y(h14*FM-W)+4,n,{s:10.5,b:1,c})+'<circle cx="'+gx+'" cy="'+f1(Y(-W))+'" r="3.5" fill="'+c+'"/>'+svgT(gx+8,W<3?Y(-0.7):Y(-W)+16,'−W_A = −'+f1(W).replace('.',',')+' eV',{s:9.5,c});
      s+=svgT(X(fa),Y0+26,'f_min',{s:9,a:'middle',c})});
-   s+=svgT(X(13),Y(1.2),'Steigung = h',{s:10.5,b:1,a:'middle',c:'#333'});
+   s+=svgT(X(13.9),Y(0.35),'Steigung = h',{s:10.5,b:1,a:'middle',c:'#333'});
    return s}},
  'ph-tunnel':{alt:'Zwei Bilder zum Tunneleffekt. Links klassisch: Ein Ball rollt gegen einen Hügel, dessen Höhe seine Energie übersteigt, und kommt zurück. Rechts quantenphysikalisch: Eine Welle läuft gegen eine Wand, klingt in der Wand exponentiell ab und läuft dahinter mit kleiner Amplitude weiter.',w:560,h:200,mw:460,
   unter:'Links: Klassisch kommt der Ball nie über den Hügel. Rechts: Die Wahrscheinlichkeitswelle klingt in der Wand ab, ein kleiner Rest läuft dahinter weiter. Kein Loch, keine Energie verloren.',
@@ -364,18 +360,18 @@
    s+=svgL(470,60,530,60,'#1f4e9e',2)+svgP([[536,60],[528,56],[528,64]],'#1f4e9e')+svgT(500,50,'Erde durch den Äther, 30 km/s',{s:9.5,a:'middle',c:'#1f4e9e'})+svgT(500,76,'erwarteter „Ätherwind“',{s:9.5,a:'middle',c:'#1f4e9e'});
    s+=svgT(470,200,'Ergebnis: keine',{s:11,b:1,a:'middle',c:'#c0392b'})+svgT(470,214,'Verschiebung',{s:11,b:1,a:'middle',c:'#c0392b'});
    return s}},
- 'ph-myonen':{alt:'Myonen in der Atmosphäre in zwei Bildern. Links aus Sicht der Erde: Die Atmosphäre ist 20 Kilometer hoch, das schnelle Myon lebt wegen der Zeitdilatation 82 Mikrosekunden und kommt 24,6 Kilometer weit. Rechts aus Sicht des Myons: Seine Uhr geht normal, 2 Mikrosekunden, aber die Atmosphäre rast ihm verkürzt entgegen, nur 0,49 Kilometer dick.',w:560,h:250,mw:460,
-  unter:'Links Sicht der Erde: Das Myon lebt 41-mal länger (Zeitdilatation). Rechts Sicht des Myons: Die Atmosphäre ist auf 0,49 km verkürzt (Längenkontraktion). Beide: Das Myon erreicht den Boden.',
+ 'ph-myonen':{alt:'Myonen in der Atmosphäre in zwei Bildern. Links aus Sicht der Erde: Das Myon entsteht in 10 Kilometer Höhe, lebt wegen der Zeitdilatation 35 Mikrosekunden und kommt 10,4 Kilometer weit. Rechts aus Sicht des Myons: Seine Uhr geht normal, 2,2 Mikrosekunden, aber die Luftschicht rast ihm verkürzt entgegen, nur 0,63 Kilometer dick.',w:560,h:250,mw:460,
+  unter:'Links Sicht der Erde: Das Myon lebt 16-mal länger (Zeitdilatation). Rechts Sicht des Myons: Die 10 km Luft sind auf 0,63 km verkürzt (Längenkontraktion). Beide: Das Myon erreicht den Boden.',
   svg(){let s='';
    const panel=(x0,titel,hoehe,labH,uhr,labUhr,weg)=>{let t='';t+=svgT(x0+120,18,titel,{s:11,b:1,a:'middle',c:'#333'});
      t+='<rect x="'+(x0+20)+'" y="'+(200-hoehe)+'" width="200" height="'+hoehe+'" fill="#bbdefb" opacity="0.7"/>'+'<rect x="'+(x0+20)+'" y="200" width="200" height="22" fill="#8bc34a"/>'+svgT(x0+120,215,'Erdboden',{s:10,a:'middle',c:'#33691e'});
      t+=svgL(x0+10,200-hoehe,x0+10,200,'#555',1)+svgL(x0+6,200-hoehe,x0+14,200-hoehe,'#555',1)+svgL(x0+6,200,x0+14,200,'#555',1)+svgT(x0+16,200-hoehe/2+4,labH,{s:10,b:1,c:'#555'});
-     t+='<circle cx="'+(x0+120)+'" cy="'+(200-hoehe+14)+'" r="7" fill="#7e57c2"/>'+svgT(x0+132,200-hoehe+18,'µ',{s:11,b:1,c:'#7e57c2'});
-     t+=svgL(x0+120,200-hoehe+24,x0+120,192,'#7e57c2',2,'4 3')+svgP([[x0+120,198],[x0+115,188],[x0+125,188]],'#7e57c2');
-     t+='<circle cx="'+(x0+190)+'" cy="60" r="18" fill="#fff" stroke="'+uhr+'" stroke-width="2"/>'+svgL(x0+190,60,x0+190,47,'#333',2)+svgL(x0+190,60,x0+199,60,'#333',1.5)+svgT(x0+190,92,labUhr,{s:9.5,a:'middle',c:uhr});
+     if(hoehe>40)t+='<circle cx="'+(x0+85)+'" cy="'+(200-hoehe+14)+'" r="7" fill="#7e57c2"/>'+svgT(x0+97,200-hoehe+18,'µ',{s:11,b:1,c:'#7e57c2'})+svgL(x0+85,200-hoehe+24,x0+85,192,'#7e57c2',2,'4 3')+svgP([[x0+85,198],[x0+80,188],[x0+90,188]],'#7e57c2');
+     else t+='<circle cx="'+(x0+85)+'" cy="'+(191-hoehe)+'" r="7" fill="#7e57c2"/>'+svgT(x0+97,195-hoehe,'µ',{s:11,b:1,c:'#7e57c2'})+[45,125,165].map(q=>svgL(x0+q,176-hoehe,x0+q,160-hoehe,'#1f4e9e',2)+svgP([[x0+q,150-hoehe],[x0+q-5,160-hoehe],[x0+q+5,160-hoehe]],'#1f4e9e')).join('');
+     t+='<circle cx="'+(x0+190)+'" cy="60" r="18" fill="#fff" stroke="'+uhr+'" stroke-width="2"/>'+svgL(x0+190,60,x0+190,47,'#333',2)+svgL(x0+190,60,x0+199,60,'#333',1.5)+svgT(x0+218,94,labUhr,{s:9.5,a:'end',c:uhr});
      t+=svgT(x0+120,240,weg,{s:10,a:'middle',c:'#333'});return t};
-   s+=panel(10,'Sicht der Erde',150,'20 km','#c0392b','Myon-Uhr langsam: 82 µs','fliegt 0,9997 c · 82 µs = 24,6 km');
-   s+=panel(290,'Sicht des Myons',12,'0,49 km','#1f4e9e','eigene Uhr normal: 2 µs','Boden rast heran: 0,49 km in 2 µs');
+   s+=panel(10,'Sicht der Erde',150,'10 km','#c0392b','Myon-Uhr langsam: 35 µs','fliegt 0,998 c · 35 µs = 10,4 km');
+   s+=panel(290,'Sicht des Myons',16,'0,63 km','#1f4e9e','eigene Uhr normal: 2,2 µs','Boden rast heran: 0,63 km in 2,1 µs');
    return s}},
  'ph-aequivalenz':{alt:'Äquivalenzprinzip in drei Bildern: Links eine Rakete im Weltall, die mit 10 Meter pro Sekundequadrat beschleunigt; ein Ball fällt zum Boden. Mitte eine Rakete, die auf der Erde steht; der Ball fällt genauso. Rechts eine beschleunigte Rakete, in die ein waagrechter Lichtstrahl eintritt und gekrümmt auf den Boden zuläuft.',w:560,h:250,mw:460,
   unter:'Äquivalenzprinzip: Beschleunigung (links) und Schwerkraft (Mitte) sind von innen nicht zu unterscheiden. Rechts: In der beschleunigten Rakete läuft Licht gekrümmt, also krümmt auch die Schwerkraft das Licht.',
@@ -415,7 +411,7 @@
    s+=svgL(470,200,416,76,'#999',1,'4 3')+svgT(410,70,'★ scheinbar',{s:9.5,a:'end',c:'#999'});
    s+='<circle cx="470" cy="200" r="6" fill="#64b5f6"/>'+svgT(482,204,'Erde',{s:9.5,c:'#1f4e9e'});
    return s}},
- 'ph-hrd':{alt:'Hertzsprung-Russell-Diagramm: Leuchtkraft in Vielfachen der Sonne nach oben (logarithmisch von einem Zehntausendstel bis eine Million), Oberflächentemperatur nach rechts abnehmend von 40 000 bis 2500 Kelvin. Die Hauptreihe läuft diagonal von links oben nach rechts unten, rechts oben Rote Riesen und Überriesen, links unten Weiße Zwerge. Eingetragen sind Sonne, Sirius A und B, Rigel, Beteigeuze, Proxima Centauri.',w:560,h:330,mw:560,
+ 'ph-hrd':{alt:'Hertzsprung-Russell-Diagramm: Leuchtkraft in Vielfachen der Sonne nach oben (logarithmisch von einem Zehntausendstel bis eine Million), Oberflächentemperatur nach rechts abnehmend von 40 000 bis 2500 Kelvin. Die Hauptreihe läuft diagonal von links oben nach rechts unten, rechts oben Rote Riesen und Überriesen, links unten Weiße Zwerge. Eingetragen sind Sonne, Sirius A und B, Deneb, Antares, Proxima Centauri.',w:560,h:330,mw:560,
   unter:'Hertzsprung-Russell-Diagramm: nach oben Leuchtkraft, nach rechts Temperatur (kühler). Hauptreihe diagonal, Riesen rechts oben, Weiße Zwerge links unten.',
   svg(){let s='';const gx=70,gy=20,gw=380,gh=260;const X=T=>gx+(4.6-Math.log10(T))/1.2*gw,Y=L=>gy+(6-Math.log10(L))/10*gh;
    const col=T=>T>20000?'#7d9bff':T>10000?'#a9bcff':T>7500?'#dfe6ff':T>6000?'#fff3cf':T>5000?'#ffd447':T>3800?'#ff9b38':'#e5512d';
@@ -427,9 +423,9 @@
    for(let i=0;i<60;i++){const a=3.48+rnd()*1.07;st.push([a,7*(a-3.76)+(rnd()-0.5)*0.7,1.8])}
    for(let i=0;i<14;i++)st.push([3.52+rnd()*0.2,1.5+rnd()*2,2.6]);for(let i=0;i<8;i++)st.push([3.5+rnd()*1,4.5+rnd()*1.1,3.2]);for(let i=0;i<10;i++)st.push([3.9+rnd()*0.6,-4+rnd()*2.2,1.5]);
    for(const q of st){s+='<circle cx="'+f1(gx+(4.6-q[0])/1.2*gw)+'" cy="'+f1(gy+(6-q[1])/10*gh)+'" r="'+q[2]+'" fill="'+col(Math.pow(10,q[0]))+'" stroke="#999" stroke-width="0.3"/>'}
-   s+=svgT(X(15000)+10,Y(2000)-4,'Hauptreihe',{s:10,b:1,c:'#555'})+svgT(X(4200),Y(1500)-18,'Rote Riesen',{s:10,b:1,a:'middle',c:'#c0392b'})+svgT(X(8000),Y(1e5)-12,'Überriesen',{s:10,b:1,a:'middle',c:'#555'})+svgT(X(20000)-4,Y(1e-3)+24,'Weiße Zwerge',{s:10,b:1,c:'#555'});
+   s+=svgT(X(15000)+10,Y(2000)-4,'Hauptreihe',{s:10,b:1,c:'#555'})+svgT(X(4200),Y(1500)-18,'Rote Riesen',{s:10,b:1,a:'middle',c:'#c0392b'})+svgT(X(5900),Y(1e5)-12,'Überriesen',{s:10,b:1,a:'middle',c:'#555'})+svgT(X(20000)-4,Y(1e-3)+14,'Weiße Zwerge',{s:10,b:1,c:'#555',bg:'#fff'});
    const mark=(T,L,n,dx,dy,a)=>'<circle cx="'+f1(X(T))+'" cy="'+f1(Y(L))+'" r="4.5" fill="'+col(T)+'" stroke="#c0392b" stroke-width="1.5"/>'+svgT(X(T)+dx,Y(L)+dy,n,{s:9.5,b:1,c:'#1f4e9e',a:a||'start',bg:'#fff'});
-   s+=mark(5800,1,'Sonne',8,12)+mark(9900,25,'Sirius A',8,-6)+mark(25000,0.03,'Sirius B',8,4)+mark(12100,120000,'Rigel',8,12)+mark(3600,100000,'Beteigeuze',-8,-8,'end')+mark(3000,0.0017,'Proxima Centauri',-8,4,'end');
+   s+=mark(5800,1,'Sonne',8,12)+mark(9900,25,'Sirius A',8,-6)+mark(25000,0.03,'Sirius B',8,4)+mark(8500,200000,'Deneb',9,10)+mark(3600,76000,'Antares',-8,-8,'end')+mark(3000,0.0017,'Proxima Centauri',-8,4,'end');
    s+=svgT(gx+gw+8,Y(1e5),'groß',{s:9,c:'#999'})+svgT(gx+gw+8,Y(1e-3),'klein',{s:9,c:'#999'});
    return s}},
  'ph-leuchtkraft':{alt:'Ein Stern links, davon gehen Strahlen nach rechts. In der Entfernung R liegt eine Kachel von einem Quadratmeter, in der Entfernung 2R vier solche Kacheln: Dieselbe Strahlung verteilt sich auf die vierfache Fläche, die Beleuchtungsstärke ist ein Viertel.',w:560,h:220,mw:520,

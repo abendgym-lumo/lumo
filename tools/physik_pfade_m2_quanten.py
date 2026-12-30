@@ -1,8 +1,5 @@
 """Physik Modul 2, Themengebiet Atom- und Quantenphysik: Lernpfade „Quantensprünge und Fotoeffekt“ und
-„Welle oder Teilchen? Doppelspalt und Materiewellen“ (30.12.2026). Themenpool 12 (12A Emission/Absorption, Bohr und Hα,
-Doppelspalt mit Licht, Elektronen und Molekülen, makroskopische Objekte; 12B Fotoeffekt: Hallwachs, Wellenmodell versagt,
-Einstein, E_kin-f-Diagramm, Bedeutung; Reflexionsfragen bis Unbestimmtheit, Nullpunktsenergie, Tunneleffekt).
-Quelle: Skriptum „Quantenphysik“ (Fassung 2026) mit Muster- und Übungsbeispielen.
+„Welle oder Teilchen? Doppelspalt und Materiewellen“ (30.12.2026). 
 Aufgaben ph2-qu-*. Animationen bohr, fotoeffekt, doppelspalt, tunnel. Bilder ph-termschema, ph-hallwachs, ph-ekin-f, ph-tunnel."""
 from physik_pfade_lib import Bau
 B = Bau(2)
@@ -36,13 +33,13 @@ T('Messstation: Quantensprünge im Wasserstoffatom', """**Jeder Sprung hat seine
 
 [[Animation bohr]]
 
-**So gehst du vor:** Lass das Elektron von n = 3 auf n = 2 springen (Hα) und trag ΔE und λ ein. Dann 4 → 2, 5 → 2, 2 → 1 und 4 → 3. Welche Sprünge sind sichtbar? Dann „Photon einstrahlen“: Was passiert bei 10,2 eV, 11 eV und 15 eV?
+**So gehst du vor:** Lass das Elektron von n = 5 auf n = 2 springen und trag ΔE und λ ein. Dann 4 → 2, 3 → 2, 2 → 1 und 4 → 3. Welche Sprünge sind sichtbar? Dann „Photon einstrahlen“: Was passiert bei 10,2 eV, 11 eV und 15 eV?
 
 [[Klick]]
 
-**Beispiel Hα (3 → 2):** ΔE = −1,51 − (−3,40) = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rot (gemessen 656 nm; die Farbe der roten Nebel im All).
+**Beispiel 5 → 2:** ΔE = −0,54 − (−3,40) = 2,86 eV = 4,58 · 10⁻¹⁹ J; f = ΔE/h = 6,90 · 10¹⁴ Hz; λ = c/f = **434 nm**, blauviolett.
 
-**Schnellformel:** λ in nm = **1240 / ΔE in eV**. Hα: 1240 : 1,89 = 656 nm. Rote LED 1,9 eV: 650 nm.
+**Schnellformel:** λ in nm = **1240 / ΔE in eV**. Hier: 1240 : 2,86 = 434 nm. Rote LED mit 1,9 eV: 650 nm.
 
 | Spektrum | Entstehung, Beispiel |
 | kontinuierlich | glühende feste Körper, dichte Gase: Glühdraht, Sonnenoberfläche |
@@ -101,17 +98,14 @@ Im **E_kin-f-Diagramm** gibt jedes Metall eine Gerade E_kin = h · f − W_A, wi
 | Steigung k | **h**, für alle Metalle gleich: Geraden parallel |
 | Schnitt mit der f-Achse | Grenzfrequenz f_min |
 | Verlängerung bis zur E-Achse | −W_A |
-| sichtbares Licht 3,85 bis 7,9 · 10¹⁴ Hz | löst nur bei Cäsium (gelb bis violett) und Calcium (violett) aus |
 
-**h messen:** Zink-Gerade von 12 auf 14 · 10¹⁴ Hz: E_kin steigt um 0,83 eV. h = 0,83 · 1,6 · 10⁻¹⁹ J : 2 · 10¹⁴ Hz = **6,6 · 10⁻³⁴ J·s**.
+**h messen:** Magnesium-Gerade von 10 auf 15 · 10¹⁴ Hz: E_kin steigt um 2,07 eV. h = 2,07 · 1,6 · 10⁻¹⁹ J : 5 · 10¹⁴ Hz = **6,6 · 10⁻³⁴ J·s**.
 
 **Beispiel Kalium (W_A = 2,3 eV), 400 nm:** E = h·c/λ = 4,97 · 10⁻¹⁹ J = 3,11 eV. E_kin = 3,11 − 2,3 = **0,81 eV** = 1,3 · 10⁻¹⁹ J; v = √(2 · E_kin / m) = 5,3 · 10⁵ m/s. λ_max = 1240 : 2,3 = **540 nm**: Grün, Blau und Violett lösen aus, Gelb und Rot nicht.""")
 
-A('Übung 2: Fotoeffekt', ['at-photoeffekt', 'ph2-qu-kalium-tab', 'ph2-qu-diagramm-mc'])
+A('Übung 2: Fotoeffekt', ['at-photoeffekt', 'ph2-qu-kalium-tab', 'ph2-qu-unbekannt-tab'])
 
-T('Vom Fotoeffekt zur Solarzelle', """**Historisch:** Der Fotoeffekt war der erste klare Beweis, dass Licht auch Teilchen ist. Zusammen mit den Linienspektren brachte er die Quantenphysik ins Rollen.
-
-**Praktisch:** meist der **innere Fotoeffekt** im Halbleiter: Das Elektron verlässt das Material nicht, wird aber aus seiner Bindung gelöst und leitet.
+T('Vom Fotoeffekt zur Solarzelle', """**Was macht das Balkonkraftwerk mit den Photonen?** Dasselbe wie Einsteins Metallplatte, nur bleibt das Elektron im Material. Das heißt **innerer Fotoeffekt** im Halbleiter: Das Elektron verlässt das Material nicht, wird aber aus seiner Bindung gelöst und leitet.
 
 | Anwendung | Physik |
 | Solarzelle | Silizium braucht 1,1 eV pro Photon; Infrarot über 1100 nm bleibt ungenutzt, der Überschuss wird Wärme (Wirkungsgrad etwa 20 %) |
@@ -130,10 +124,10 @@ T('Vom Fotoeffekt zur Solarzelle', """**Historisch:** Der Fotoeffekt war der ers
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Bohr | erlaubte Niveaus E₁, E₂ …; Quantensprung: ΔE = h·f; Wasserstoff E_n = −13,6 eV/n² |
 > | Linien | Emission hell, Absorption dunkel an denselben Stellen; Fingerabdruck des Elements |
-> | Schnellformel | λ in nm = 1240 / E in eV; Hα: 1,89 eV → 656 nm |
+> | Schnellformel | λ in nm = 1240 / E in eV; rote LED: 1,9 eV → 650 nm |
 > | Fotoeffekt | E_kin = h·f − W_A; nur die Frequenz zählt, Helligkeit gibt mehr Elektronen |
 > | Diagramm | Steigung h, Schnitt mit f-Achse f_min, mit E-Achse −W_A |
-> | Bedeutung | Beweis für Photonen; Solarzelle, Kamera, LED, Laser |
+> | Anwendung | Solarzelle, Handykamera, Lichtschranke; umgekehrt: LED |
 
 **Rückblick:** Feuerwerk und Natriumlampe: Warum nur bestimmte Farben? Und die helle rote Lampe an der Zinkplatte: Warum passiert nichts?
 
@@ -142,9 +136,9 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph2-qu-st-led', 'ph2-qu-st-luecke', 'ph2-qu-st-stellung-mc'])
 
 PF('atom', 'Quantensprünge und Fotoeffekt',
-   'Linienspektren und Bohr’sches Atommodell (Messstation Termschema), Hα und die Schnellformel 1240/E, Hallwachs-Versuch, Einsteins Photonen, E_kin = h·f − W_A im Diagramm (Messstation), Solarzelle, LED, Laser, Stellung nehmen zur Dunkelkammer.',
+   'Linienspektren und Bohr’sches Atommodell (Messstation Termschema), Farbe der Quantensprünge mit der Schnellformel 1240/E, Hallwachs-Versuch, Einsteins Photonen, E_kin = h·f − W_A im Diagramm (Messstation), Solarzelle, LED, Laser, Stellung nehmen zur Dunkelkammer.',
    'Atom- und Quantenphysik')
-PK('atom', 'Quantensprünge und Fotoeffekt', ['ph2-pk-qu-natrium', 'ph2-pk-qu-lyman-tab', 'ph2-pk-qu-silber', 'ph2-pk-qu-caesium-tab', 'ph2-pk-qu-spektren-zuord', 'ph2-pk-qu-wellenmodell-mc', 'ph2-pk-qu-stellung-mc'], 'Atom- und Quantenphysik')
+PK('atom', 'Quantensprünge und Fotoeffekt', ['ph2-pk-qu-natrium', 'ph2-pk-qu-lyman-tab', 'ph2-pk-qu-silber', 'ph2-pk-qu-caesium-tab', 'ph2-pk-qu-spektren-zuord', 'ph2-pk-qu-scheinwerfer-mc', 'ph2-pk-qu-stellung-mc'], 'Atom- und Quantenphysik')
 
 # =====================================================================================================================
 # QUANTEN 2: Welle oder Teilchen? Doppelspalt und Materiewellen
@@ -160,7 +154,7 @@ T('Ein Photon nach dem anderen', """**Was glaubst du?** Man macht Laserlicht so 
 
 **B.** Jedes Photon trifft an **einem Punkt** auf (Teilchen), nie ein halbes. Wo, ist **zufällig**. Nach tausenden Treffern steht das **Interferenzmuster** da: An die dunklen Stellen kommt fast nie ein Photon. Schließt man einen Spalt, verschwindet das Muster. Misst man, durch welchen Spalt das Photon geht, auch.
 
-**Wiederholung Young 1802:** Von beiden Spalten gehen Elementarwellen aus. Gangunterschied 0, λ, 2λ … hell, λ/2, 3λ/2 … dunkel.
+**Zur Erinnerung:** Von beiden Spalten gehen Elementarwellen aus. Gangunterschied 0, λ, 2λ … hell, λ/2, 3λ/2 … dunkel.
 
 > ~ b/L = λ/a        λ = a · b / L
 > a Spaltabstand, b Abstand des 1. Maximums von der Mitte, L Schirmabstand (Herleitung im Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]]).""")
@@ -196,20 +190,20 @@ T('Materiewellen: auch Elektronen interferieren', """**De Broglie 1924:** Wenn L
 
 [[Klick]]
 
-**Musterbeispiel Elektron, 100 V:** E_kin = e · U = 1,6 · 10⁻¹⁷ J; v = √(2E/m) = 5,9 · 10⁶ m/s; λ = h/(m·v) = 6,63 · 10⁻³⁴ : (9,11 · 10⁻³¹ · 5,9 · 10⁶) = **1,2 · 10⁻¹⁰ m = 0,12 nm**, gerade ein Atomabstand.
+**Beispiel Elektron, 100 V:** E_kin = e · U = 1,6 · 10⁻¹⁷ J; v = √(2E/m) = 5,9 · 10⁶ m/s; λ = h/(m·v) = 6,63 · 10⁻³⁴ : (9,11 · 10⁻³¹ · 5,9 · 10⁶) = **1,2 · 10⁻¹⁰ m = 0,12 nm**, gerade ein Atomabstand.
 
 | Objekt | m und v | λ |
 | Elektron (100 V) | 9,1 · 10⁻³¹ kg, 5,9 · 10⁶ m/s | 1,2 · 10⁻¹⁰ m |
 | Neutron (Reaktor) | 1,7 · 10⁻²⁷ kg, 2200 m/s | 1,8 · 10⁻¹⁰ m |
 | C₆₀-Molekül | 1,2 · 10⁻²⁴ kg, 200 m/s | 2,8 · 10⁻¹² m |
 | Staubkorn | 10⁻⁹ kg, 1 mm/s | 6,6 · 10⁻²² m |
-| Fußball | 0,43 kg, 25 m/s | 6,2 · 10⁻³⁵ m |
+| Tom beim Gehen | 80 kg, 1 m/s | 8,3 · 10⁻³⁶ m |
 
-**Warum interferieren Fußbälle nicht?** Interferenz braucht Spalte von der Größe der Wellenlänge. 10⁻³⁵ m ist 10²⁰-mal kleiner als ein Atomkern: Kein Spalt der Welt ist so fein. Der Ball fliegt klassisch ins Tor.
+**Kann Tom durch zwei Türen gleichzeitig gehen?** Eine Wellenlänge hat er ja. Aber Streifen gibt es nur, wenn die Öffnungen etwa so groß sind wie die Wellenlänge, und seine ist 10²⁰-mal kleiner als ein Atomkern. So schmale Türen gibt es nicht. Tom muss sich also wie immer für eine entscheiden.
 
 **Elektronenmikroskop:** Auflösung etwa eine Wellenlänge. Licht: 200 nm, Viren (100 nm) bleiben unsichtbar. Elektronen mit 100 kV: 0,004 nm, also Viren, Zellbestandteile und einzelne Atome. Magnetspulen wirken als Linsen.""")
 
-A('Übung 2: De-Broglie-Wellenlänge', ['ph2-qu-debroglie', 'ph2-qu-mikroskop-tab', 'ph2-qu-fussball-mc'])
+A('Übung 2: De-Broglie-Wellenlänge', ['ph2-qu-debroglie', 'ph2-qu-mikroskop-tab', 'ph2-qu-tueren-mc'])
 
 T('Unbestimmtheit, Nullpunktsenergie und Tunneleffekt', """**Heisenberg 1927:** Eine Welle hat keinen scharfen Ort. Je genauer der Ort eines Teilchens festliegt, desto unbestimmter ist sein Impuls, und umgekehrt:
 
@@ -246,7 +240,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Doppelspalt einzeln | jeder Treffer ein Punkt, zufällig; viele Treffer: Interferenzmuster; ein Spalt zu oder Weg gemessen: kein Muster |
 > | Born | Amplitude² = Wahrscheinlichkeit, das Teilchen dort zu finden |
 > | Dualismus | Ausbreitung wie Welle (λ, f), Wechselwirkung wie Teilchen (E = h·f) |
-> | de Broglie | λ = h/(m·v); Elektron 100 V: 0,12 nm; Fußball 10⁻³⁵ m: nie Interferenz |
+> | de Broglie | λ = h/(m·v); Elektron 100 V: 0,12 nm; Mensch 10⁻³⁵ m: nie Interferenz |
 > | Heisenberg | Δx·Δp ≥ h/(4π): keine Bahnen, Nullpunktsenergie |
 > | Tunneleffekt | Welle klingt in der Wand ab; Alphazerfall, Sonne, Rastertunnelmikroskop, Flash |
 

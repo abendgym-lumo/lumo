@@ -1,10 +1,10 @@
-"""Lernpfade und Aufgabenpakete für Physik Modul 1 (Abendgymnasium, Themenpools 2026). Wird von tools/physik_pfade_gen.py importiert.
+"""Lernpfade und Aufgabenpakete für Physik Modul 1 (Abendgymnasium). Wird von tools/physik_pfade_gen.py importiert.
 Aufgaben zu diesen Lernpfaden: tools/physik_m1.js (build_physik.py hängt sie an die Aufgabenbank an).
 
-Auftrag Johannes 30.12.2026: „Baue mir über Nacht die Abendgymnasium Physik“, Themen nach dem alten Schema (Themenpools 2026),
+Auftrag Johannes 30.12.2026: „Baue mir über Nacht die Abendgymnasium Physik“, Themen nach dem alten Schema,
 Arbeitsweise nach den didaktischen Grundsätzen des neuen Lehrplans (BGBl. II 323/2026): Alltagsvorstellungen aufgreifen,
 Kontexte, Simulationen zum Messen („Messstationen“), erklären und begründen, Stellung nehmen; Basis-Rechenaufgaben bleiben
-(Stoff für Tests). Die Themenpools 1 bis 16 sollen mit den Lernpfaden abgedeckt sein; Pool-Fragen nur sinngemäß und nie als „Maturafrage“ markiert (Regel 30.12.).
+(Stoff für Tests).
 Bausteine je Lernpfad: Einstieg mit Konzeptfrage („Was glaubst du?“), Messstation, Merkboxen, Übungen, „Stellung nehmen“,
 Rückblick „Das Wichtigste auf einen Blick“, Selbsttest.
 Textformat wie physik_pfade_gen.py: **fett**, [[Klick]], [[Animation name]], [[Bild name]], [[Grafik N]], > Merkbox, > ~ Formel,

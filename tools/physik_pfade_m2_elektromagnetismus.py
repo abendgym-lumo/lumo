@@ -1,8 +1,4 @@
 """Physik Modul 2, Themengebiet Elektromagnetismus: Lernpfade „Magnetfelder und Lorentzkraft“ und „Induktion, Generator und Stromnetz“ (30.12.2026).
-Themenpool 9 (9A Oersted, Elektromagnet 8 cm/800 Wdg/0,6 A/μr 400, Kreisbahn, Van-Allen/Polarlichter; 9B Elementarmagnete, Feldlinienbild, Remanenz,
-Leiterschaukel F = B·I·l, Lautsprecher) und 10 (10A bewegter Leiter, UVW, U = B·l·v, Induktionsgesetz, rotierende Spule, Generator; 10B Stromnetz,
-Drehstrom 120°, Hochspannung, Gefahr Strom, Sicherungen, FI). Test 1a WS 25/26: Richtung Lorentzkraft, 8 C · 0,25 T · 10 m/s, Erdfeld Inklination,
-B ~ 1/r, Polarlichter, U_ind bei 0,25 m/s und 4 cm. Quelle: Skriptum Elektromagnetismus_2026.
 Aufgaben ph2-em-* und ph2-in-*. Animationen oersted, elektromagnet, lorentz, induktion, generator. Bilder ph-stabmagnet, ph-erdfeld, ph-uvw, ph-stromnetz."""
 from physik_pfade_lib import Bau
 B = Bau(2)
@@ -15,7 +11,7 @@ T('Warum zeigt der Kompass nach Norden?', """**Was glaubst du?** Der rote Nordpo
 
 [[Klick]]
 
-Nein. Ungleichnamige Pole ziehen einander an: Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**. (Matura- und Testfrage!)
+Nein. Ungleichnamige Pole ziehen einander an: Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.
 
 > **Magnetpole:** Gleichnamige Pole stoßen einander ab, ungleichnamige ziehen einander an. Die Kraft nimmt mit dem Abstand ab. **Einzelne Pole gibt es nicht:** Bricht man einen Stabmagneten durch, hat jedes Stück wieder Nord- und Südpol.
 
@@ -61,7 +57,7 @@ T('Experimentierstation: der Oersted-Versuch', """**1820 legte Hans Christian Oe
 
 > **Jeder elektrische Strom erzeugt ein Magnetfeld.** Um einen geraden Leiter verlaufen die Feldlinien kreisförmig. **Rechte-Faust-Regel:** Daumen in Stromrichtung (+ nach −), die gekrümmten Finger zeigen die Feldrichtung.
 > ~ B = μ₀ · I / (2π · r)    mit μ₀ = 4π · 10⁻⁷ T·m/A, also μ₀/(2π) = 2 · 10⁻⁷ T·m/A
-> B ist die **magnetische Flussdichte** in **Tesla (T)**. Doppelter Strom: doppeltes B. Dreifacher Abstand: ein Drittel (Testfrage).
+> B ist die **magnetische Flussdichte** in **Tesla (T)**. Doppelter Strom: doppeltes B. Dreifacher Abstand: ein Drittel.
 
 | Magnetfeld | B |
 | Neutronenstern | 10⁸ T |
@@ -71,9 +67,9 @@ T('Experimentierstation: der Oersted-Versuch', """**1820 legte Hans Christian Oe
 | Erdfeld in Österreich | 50 µT |
 | unter einer 380-kV-Leitung | bis 20 µT |
 
-**Beispiel:** Hochspannungsleitung, 800 A, 4 m unter dem Seil: B = 2 · 10⁻⁷ · 800 : 4 = 4 · 10⁻⁵ T = **40 µT**, so viel wie das Erdfeld.""")
+**Beispiel Starthilfekabel:** Beim Starten fließen kurz 200 A. In 10 cm Abstand ist B = 2 · 10⁻⁷ · 200 : 0,1 = 4 · 10⁻⁴ T = **400 µT**, achtmal so viel wie das Erdfeld. Ein Kompass daneben spielt verrückt.""")
 
-A('Übung 1: Magnete und gerader Leiter', ['ed-magnet', 'ph2-em-erdfeld-mc', 'ph2-em-leiter-tab'])
+A('Übung 1: Magnete und gerader Leiter', ['ed-magnet', 'ph2-em-erdfeld-mc', 'ph2-em-bim-tab'])
 
 T('Messstation: Spule und Elektromagnet', """**Ein Draht allein macht ein schwaches Feld.** Wickelt man ihn zu einer Spule, addieren sich die Felder der Windungen; im Inneren ist das Feld homogen. Ein Eisenkern verstärkt es um das Hundert- bis Tausendfache: der **Elektromagnet**.
 
@@ -87,7 +83,7 @@ T('Messstation: Spule und Elektromagnet', """**Ein Draht allein macht ein schwac
 > ~ B = μᵣ · μ₀ · I · N / l
 > N/l ist die Wicklungsdichte (Windungen pro Meter). μᵣ (relative Permeabilität) sagt, um welchen Faktor der Kern das Feld verstärkt: Luft 1, Eisen 300 bis über 10 000. Ab etwa 2 T ist Eisen gesättigt.
 
-**Beispiel:** Spule 8 cm, 800 Windungen, 0,6 A, Eisenkern μᵣ = 400. N/l = 800 : 0,08 m = 10 000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 0,6 · 10 000 = 7,5 · 10⁻³ T = 7,5 mT. Mit Kern: 400 · 7,5 mT = **3,0 T**.
+**Beispiel Schrottplatz:** Der Hebemagnet am Kran hat eine 20 cm lange Spule mit 1000 Windungen, es fließen 2 A. N/l = 1000 : 0,2 m = 5000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 2 · 5000 = 0,0126 T, das hebt keine Dose. Mit Eisenkern (μᵣ = 100): **1,26 T**, das hebt ein Auto. Strom aus, Auto fällt.
 
 **Rechte-Hand-Regel (Spule):** Finger in Stromrichtung der Windungen, der Daumen zeigt zum Nordpol. Elektromagnete kann man ein- und ausschalten und regeln: Lasthebemagnet, Türöffner, Relais, Sicherungsautomat, MRT.""")
 
@@ -107,25 +103,25 @@ T('Messstation: die Lorentzkraft', """**Umgekehrt wirkt ein Magnetfeld auf Strom
 
 **Kreisbahn:** Die Lorentzkraft steht immer senkrecht zur Bewegung, sie ändert nur die Richtung, nicht das Tempo. Sie ist die Zentripetalkraft: Q·v·B = m·v²/r, also **r = m·v/(Q·B)**. Schnelle und schwere Teilchen: große Kreise. Starkes Feld: enge Kreise.
 
-**Test:** Q = 8 C, v = 10 m/s, B = 0,25 T → F = 8 · 10 · 0,25 = **20 N**. Leiterschaukel: 4 cm, 5 A, 0,1 T → F = 0,1 · 5 · 0,04 = **0,02 N**.""")
+**Beispiel E-Bike-Motor:** Ein 10 cm langer Draht, 20 A, B = 0,6 T: F = 0,6 · 20 · 0,1 = **1,2 N**. Mit vielen Windungen wird daraus genug Schub für den Berg. **Beispiel Teilchen:** Ein Proton im großen Beschleuniger am CERN fliegt fast mit Lichtgeschwindigkeit durch 8,3 T: F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 = **4 · 10⁻¹⁰ N**, für ein Proton riesig.""")
 
-A('Übung 2: Spule und Lorentzkraft', ['ph2-em-spule', 'ph2-em-lorentz-tab', 'ph2-em-uvw-mc'])
+A('Übung 2: Spule und Lorentzkraft', ['ph2-em-spule', 'ph2-em-motor-tab', 'ph2-em-uvw-mc'])
 
-T('Anwendungen: vom Lautsprecher bis zum Polarlicht', """**Wo die Lorentzkraft arbeitet:**
+T('Anwendungen: vom Kopfhörer bis zum Polarlicht', """**Wo die Lorentzkraft arbeitet:**
 
 | Anwendung | Prinzip |
-| Lautsprecher | Wechselstrom in der Schwingspule im Dauermagnetfeld; die Kraft bewegt die Membran: Stromstärke = Lautstärke, Frequenz = Tonhöhe |
+| Kopfhörer | eine winzige Spule sitzt im Feld eines Dauermagneten und zittert im Takt der Musik; an ihr klebt die Membran |
 | Elektromotor | drehbare Spule (Rotor) im Feld des Stators; der Kommutator polt jede halbe Drehung um |
 | Synchrotron (CERN) | Ablenkmagnete (8,3 T) halten Protonen auf der Kreisbahn, elektrische Felder beschleunigen |
 | Massenspektrometer | r = m·v/(Q·B): schwere Ionen fliegen auf größeren Kreisen |
-| Van-Allen-Gürtel | Sonnenwind-Teilchen werden vom Erdfeld auf Schraubenbahnen um die Feldlinien gezwungen und eingefangen |
-| Polarlicht | an den Polen führen die Feldlinien in die Atmosphäre; die Teilchen regen in 100 bis 300 km Höhe Sauerstoff (grün, rot) und Stickstoff (blau, violett) zum Leuchten an |
+
+**Polarlicht über Österreich:** In der Nacht auf den 11. Mai 2024 leuchtete der Himmel auch bei uns rot. Zwei Tage davor hatte die Sonne riesige Wolken geladener Teilchen ausgestoßen. Quer durch das Erdfeld kommen sie nicht: Die Lorentzkraft wickelt sie wie eine Schraube um die Feldlinien. Viele bleiben so jahrelang gefangen (Van-Allen-Gürtel). Andere rutschen entlang der Linien bis in die Luft über den Polargebieten und bringen in 100 bis 300 km Höhe Sauerstoff (grün, rot) und Stickstoff (blau, violett) zum Leuchten. Je stärker der Sturm, desto weiter südlich sieht man es.
 
 [[Klick]]
 
 **Stellung nehmen:** „Unter der Hochspannungsleitung wohnen? Nie, der Elektrosmog!“ Was sagt die Physik? Am Boden unter einer 380-kV-Leitung misst man bis 20 µT, das Erdfeld hat 50 µT, ein Föhn in 30 cm Abstand bis 10 µT. Der Grenzwert liegt bei 100 µT. Sammle Argumente: Messwert, Vergleich, Grenzwert, offene Fragen (Langzeitstudien), und formuliere eine begründete Meinung.
 
-**Mini-Experiment:** Mit einer Kompass-App am Handy (Magnetometer) an ein Ladekabel, ein Laptop-Netzteil oder einen Lautsprecher herangehen und die µT-Werte vergleichen.""")
+**Mini-Experiment:** Mit einer Kompass-App am Handy (Magnetometer) an ein Ladekabel, ein Laptop-Netzteil oder einen Kopfhörer herangehen und die µT-Werte vergleichen.""")
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Magnete | N und S, keine einzelnen Pole, Elementarmagnete; Feldlinien geschlossen, außen N → S |
@@ -138,7 +134,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Weiter:** Strom macht Magnetfeld. Macht ein Magnetfeld auch Strom? Lernpfad [[Lernpfad: Induktion, Generator und Stromnetz]].""")
 
-A('Selbsttest', ['ph2-em-st-oersted', 'ph2-em-st-luecke', 'ph2-em-st-stellung-mc'])
+A('Selbsttest', ['ph2-em-st-kompass-mc', 'ph2-em-st-luecke', 'ph2-em-st-stellung-mc'])
 
 PF('magnet', 'Magnetfelder und Lorentzkraft',
    'Kompass, Elementarmagnete und Feldlinien, Erdmagnetfeld, Oersted-Versuch an der Experimentierstation, Spule und Elektromagnet, Lorentzkraft und Kreisbahn an der Messstation, Polarlichter, Stellung nehmen zum Elektrosmog.',
@@ -174,7 +170,7 @@ T('Messstation: der bewegte Leiter', """**Der einfachste Fall:** Ein Leiterstüc
 > ~ U = B · l · v
 > Richtung mit der UVW-Regel: Daumen Bewegung, Zeigefinger Feld, Mittelfinger technische Stromrichtung.
 
-**Test:** l = 4 cm, B = 0,5 T, v = 0,25 m/s → U = 0,5 · 0,04 · 0,25 = 0,005 V = **5 mV**. **Railjet:** Radachse 1,435 m, 230 km/h = 64 m/s, senkrechtes Erdfeld 4 · 10⁻⁵ T → U = 4 · 10⁻⁵ · 1,435 · 64 ≈ **3,7 mV**. Messbar, aber zum Energiegewinnen braucht es viele Windungen, starke Felder und schnelle Bewegung: den Generator.
+**Beispiel Flugzeug:** Die Tragflächen (60 m) schneiden bei 900 km/h = 250 m/s das senkrechte Erdfeld (4 · 10⁻⁵ T): U = 4 · 10⁻⁵ · 60 · 250 = **0,6 V** zwischen den Flügelspitzen. Messbar, aber zum Energiegewinnen braucht es viele Windungen, starke Felder und schnelle Bewegung: den Generator.
 
 **Allgemein (Faraday):** Der **magnetische Fluss Φ** ist anschaulich die Zahl der Feldlinien durch die Spule. U = −N · ΔΦ/Δt: Spannung entsteht, wenn sich die Zahl der Feldlinien durch die Spule ändert, und zwar umso mehr, je schneller.""")
 
@@ -188,12 +184,12 @@ T('Lenz’sche Regel: Bremse ohne Berührung', """**In welche Richtung fließt d
 | Magnet im Kupferrohr | Wirbelströme im Rohr bremsen den fallenden Magneten (Zeitlupe) |
 | Wirbelstrombremse | Magnete über einer Metallscheibe oder Schiene: bremst ohne Berührung und Verschleiß (Freefall-Tower, ICE, Lkw) |
 | Induktionsherd | Spule mit 20 bis 50 kHz Wechselstrom induziert Wirbelströme im Eisenboden des Topfs; der Topf wird heiß, die Platte kaum; eine Glasschüssel bleibt kalt |
-| Mikrofon | umgekehrter Lautsprecher: Schall bewegt Membran und Spule im Magnetfeld, Induktion liefert die Signalspannung |
+| Mikrofon | umgekehrter Kopfhörer: Schall bewegt Membran und Spule im Magnetfeld, Induktion liefert die Signalspannung |
 | Trafo-Bleche | unerwünschte Wirbelströme erwärmen Eisenkerne; darum dünne, isolierte Bleche |
 
 **Mini-Experiment:** Einen starken Magneten an einem Faden über einer Alu- oder Kupferplatte pendeln lassen: Ohne Platte pendelt er lange, über der Platte bleibt er fast sofort stehen.""")
 
-A('Übung 1: Induktion und Lenz', ['ed-induktion', 'ph2-in-leiter-tab', 'ed-lenz'])
+A('Übung 1: Induktion und Lenz', ['ed-induktion', 'ph2-in-stange-tab', 'ed-lenz'])
 
 T('Messstation: der Generator', """**Woher kommt der Strom aus der Steckdose?** Eine Spule dreht sich im Magnetfeld. Ihre langen Seiten durchschneiden Feldlinien, es wird eine Spannung induziert, die mit der Stellung der Spule schwankt.
 
@@ -214,7 +210,7 @@ Vergleich: Mit dem Stift quer über ein liniertes Blatt fahren kreuzt viele Lini
 
 > **Motor und Generator haben denselben Aufbau.** Motor: elektrische → mechanische Energie (Lorentzkraft). Generator: mechanische → elektrische Energie (Induktion).""")
 
-A('Übung 2: Wechselspannung', ['sn-netz-graph', 'ph2-in-generator-tab', 'ph2-in-stellung-spule-mc'])
+A('Übung 2: Wechselspannung', ['sn-netz-graph', 'ph2-in-generator-tab', 'ph2-in-dynamo-mc'])
 
 T('Das Stromnetz: Hochspannung, Drehstrom, Sicherheit', """**Vom Kraftwerk zur Steckdose:**
 
@@ -245,7 +241,7 @@ Zehnfache Spannung, ein Hundertstel Verlust. Der **Transformator** macht das: U�
 | Schutzleiter (gelb-grün) | Spannung am Metallgehäuse fließt zur Erde ab |
 | FI-Schalter (30 mA) | vergleicht Hin- und Rückstrom; bei Differenz Abschaltung in Millisekunden; schützt den Menschen |
 
-**Stellung nehmen:** Der Vogel auf der Hochspannungsleitung sitzt unversehrt, der Föhn in der Badewanne ist tödlich. Erkläre beides mit „Strom braucht einen Weg“ und begründe, warum ein FI im Bad Pflicht ist, in der Fernleitung aber nicht.""")
+**Stellung nehmen:** „Wozu ein FI-Schalter im Bad? Wir haben ja Sicherungen.“ Ein Föhn fällt in die Badewanne: Welcher der beiden schaltet rechtzeitig ab, und warum hilft der andere nicht?""")
 
 A('Übung 3: Stromnetz und Sicherheit', ['ph2-in-verlust-tab', 'ph2-in-koerper-mc', 'sn-fi'])
 
@@ -265,6 +261,6 @@ A('Selbsttest', ['ph2-in-st-faraday-mc', 'ph2-in-st-luecke', 'ph2-in-st-stellung
 PF('induktion', 'Induktion, Generator und Stromnetz',
    'Faradays Entdeckung, bewegter Leiter und Magnet in der Spule an der Messstation, Lenz’sche Regel mit Wirbelstrombremse und Induktionsherd, Generator mit Sinusspannung, Hochspannung und Verluste, Drehstrom, Gefahr Strom, Sicherung und FI.',
    'Elektromagnetismus')
-PK('induktion', 'Induktion, Generator und Stromnetz', ['ed-trafo', 'ph2-pk-in-zug', 'ph2-pk-in-generator-mc', 'ph2-pk-in-verlust', 'ph2-pk-in-zuord', 'ph2-pk-in-luecke', 'ph2-pk-in-stellung-mc'], 'Elektromagnetismus')
+PK('induktion', 'Induktion, Generator und Stromnetz', ['ed-trafo', 'ph2-pk-in-flugzeug', 'ph2-pk-in-generator-mc', 'ph2-pk-in-verlust', 'ph2-pk-in-zuord', 'ph2-pk-in-luecke', 'ph2-pk-in-stellung-mc'], 'Elektromagnetismus')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

@@ -1,7 +1,6 @@
 """Physik Modul 1, Themengebiet Wellen: Lernpfade „Wellen“ und „Schall und Doppler-Effekt“ (30.12.2026).
-Themenpool 6 (6A laufende und stehende Wellen: Ö3 88,8 MHz, Gitarrensaite 60 cm / 624 m/s; 6B/6C Akustik: Biene und Hummel,
-Ton/Klang/Geräusch, Hörfläche, Weber-Fechner, Doppler, Rotverschiebung). Quelle: Skriptum Wellen_2026. Aufgaben ph1-wl-*, ph1-sc-*.
-Animationen welle, saite, dezibel, doppler. Bilder ph-wellenarten, ph-rotverschiebung."""
+Wellen, Akustik, Doppler-Effekt. Quelle: Skriptum Wellen_2026. Aufgaben ph1-wl-*, ph1-sc-*.
+Animationen welle, saite, dezibel, doppler. Bilder ph-wellenarten, ph-dopplerlicht."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -67,9 +66,9 @@ In einer Schwingungsdauer T rückt der Wellenberg genau um eine Wellenlänge wei
 | Schall in Wasser | 1400 m/s |
 | Licht, Funk | 300 000 km/s |
 
-**Beispiel:** Ö3 sendet auf 88,8 MHz. λ = c / f = 3 · 10⁸ : 88,8 · 10⁶ = **3,38 m**. Ein 50-Hz-Brummton hat in Luft λ = 340 : 50 = 6,8 m, in Wasser 1400 : 50 = 28 m.""")
+**Beispiel:** Dein WLAN funkt mit 2,4 GHz. λ = c / f = 3 · 10⁸ : 2,4 · 10⁹ = 0,125 m = **12,5 cm**. Der Kammerton a (440 Hz) hat in Luft λ = 340 : 440 = 0,77 m, unter Wasser 1400 : 440 = 3,2 m.""")
 
-A('Übung 1: Wellengleichung', ['wl-arten', 'wl-lambda-graph', 'ph1-wl-oe3'])
+A('Übung 1: Wellengleichung', ['wl-arten', 'wl-lambda-graph', 'ph1-wl-fledermaus'])
 
 T('Zwei Wellen treffen sich: Interferenz', """**Kopfhörer mit Geräuschunterdrückung lassen den Lärm im Zug fast verschwinden.** Wie kann man Schall mit Schall „wegzaubern“?
 
@@ -88,7 +87,7 @@ Treffen zwei Wellen am selben Ort zusammen, **addieren sich ihre Auslenkungen**.
 
 Zwei Töne mit fast gleicher Frequenz wechseln zwischen Verstärkung und Auslöschung: Man hört ein An- und Abschwellen, die **Schwebung**. So stimmen Musiker ihre Instrumente: Die Schwebung verschwindet, wenn beide gleich hoch klingen.""", g_interferenz)
 
-T('Messstation: die Gitarrensaite', """**Warum klingt eine Gitarrensaite höher, wenn man sie auf das Griffbrett drückt?**
+T('Messstation: die Geigensaite', """**Eine Geige hat nur vier Saiten. Wie macht die Geigerin daraus Dutzende verschiedene Töne?**
 
 Eine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überlagert sich mit sich selbst. Bei passender Frequenz entsteht eine **stehende Welle**: Manche Stellen bleiben immer in Ruhe (**Knoten**), andere schwingen am stärksten (**Bäuche**).
 
@@ -103,11 +102,11 @@ Eine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überla
 > ~ f_n = n · c / (2 · L)    n = 1, 2, 3, …
 > Grundschwingung n = 1: eine halbe Wellenlänge passt auf die Saite, λ₁ = 2L. Obertöne: 2 f₁, 3 f₁, …
 
-**Beispiel Gitarrensaite:** L = 60 cm, c = 624 m/s. λ₁ = 2 · 0,6 = 1,2 m, f₁ = 624 : 1,2 = **520 Hz**; Obertöne 1040 Hz, 1560 Hz, … Drückt man die Saite auf den 5. Bund (L kürzer), steigt f₁. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.
+**Beispiel a-Saite:** L = 33 cm, c = 290 m/s. λ₁ = 2 · 0,33 = 0,66 m, f₁ = 290 : 0,66 ≈ **440 Hz**, der Kammerton a, nach dem sich das ganze Orchester stimmt. Setzt die Geigerin den Finger so auf, dass nur noch 22 cm schwingen (zwei Drittel), hört man 660 Hz. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.
 
 Das Gleiche passiert in Flöten und Orgelpfeifen mit der Luftsäule, in der Mikrowelle (Drehteller, weil Knoten kalt bleiben) und in jedem WLAN-Zimmer.""")
 
-A('Übung 2: Interferenz und Saite', ['ph1-wl-interferenz-mc', 'ph1-wl-saite-tab', 'ph1-wl-knoten-mc'])
+A('Übung 2: Interferenz und Saite', ['ph1-wl-interferenz-mc', 'ph1-wl-bass-tab', 'ph1-wl-knoten-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Welle | Schwingung breitet sich aus; transportiert Energie, keine Materie |
@@ -119,23 +118,23 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Das Holzstück am Teich: Was hast du am Anfang vermutet? Erkläre jetzt in einem Satz, was eine Welle transportiert und was nicht.
 
-**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt das Rettungsauto beim Vorbeifahren plötzlich tiefer? Lernpfad [[Lernpfad: Schall und Doppler-Effekt]].""")
+**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? Lernpfad [[Lernpfad: Schall und Doppler-Effekt]].""")
 
 A('Selbsttest', ['ph1-wl-st-wasser', 'ph1-wl-st-luecke', 'ph1-wl-st-stellung-mc'])
 
 PF('wellen', 'Wellen',
-   'Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Gitarrensaite.',
+   'Holzstück am Teich und La-Ola: Transversal- und Longitudinalwelle, Wellengleichung an der Messstation, Interferenz und Antischall, stehende Wellen auf der Geigensaite.',
    'Wellen')
-PK('wellen', 'Wellen', ['wl-schall', 'ph1-pk-wl-radio', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-saite', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
+PK('wellen', 'Wellen', ['wl-schall', 'ph1-pk-wl-handy', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-harfe', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
 
 # =====================================================================================================================
 # WELLEN 2: Schall und Doppler-Effekt
 # =====================================================================================================================
-T('Biene oder Hummel?', """**Du sitzt mit geschlossenen Augen auf der Terrasse. Etwas summt vorbei.** Woran hörst du, ob es eine Biene oder eine Hummel war? Was glaubst du?
+T('Musik aus der Flasche', """**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet.** Welche klingt tiefer? Was glaubst du? Probiere es aus.
 
 [[Klick]]
 
-Die Hummel brummt **tiefer**. Ihre Flügel schlagen langsamer (etwa 130-mal pro Sekunde, die Biene über 200-mal). Die Flügel versetzen die Luft in Schwingung, und diese Schwingung läuft als **Schallwelle** zu deinem Ohr.
+Die fast **leere** klingt tiefer. Beim Blasen schwingt die Luft in der Flasche. Eine lange Luftsäule schwingt langsamer als eine kurze, so wie ein langes Pendel. Diese Schwingung läuft als **Schallwelle** zu deinem Ohr, und je langsamer sie ist, desto tiefer ist der Ton.
 
 > **Schall** ist eine **Longitudinalwelle**: Die Luftteilchen schwingen hin und her, Verdichtungen und Verdünnungen laufen mit 340 m/s durch die Luft (in Wasser 1400 m/s, in Stahl 5000 m/s). Im Vakuum gibt es keinen Schall, weil nichts schwingen kann.
 > | Was wir hören | Was physikalisch dahintersteckt |
@@ -149,17 +148,17 @@ Die Hummel brummt **tiefer**. Ihre Flügel schlagen langsamer (etwa 130-mal pro 
 
 > **Ton:** eine Sinusschwingung (Stimmgabel). **Klang:** Grundton und Obertöne mit ganzzahligen Vielfachen der Grundfrequenz (Gitarre, Stimme). **Geräusch:** unregelmäßig (Rauschen, Rascheln).
 
-**Klangfarbe:** Das C auf der Klarinette klingt anders als am Klavier, obwohl die Grundfrequenz gleich ist. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.""", g_klang)
+**Klangfarbe:** Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer genau gleich hoch spricht. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.""", g_klang)
 
-T('Messstation: Wie laut sind 50 Kinder?', """**Ein Kind ruft im Klassenzimmer. Dann zwei, dann zehn, dann die ganze Schule.** Wie laut wird es? Was glaubst du: Sind 10 Kinder zehnmal so laut wie eines?
+T('Messstation: Wie laut sind 50 Frösche?', """**Am Teich quakt ein Frosch. Dann zwei, dann zehn, dann hundert.** Wie laut wird es? Was glaubst du: Klingen 10 Frösche zehnmal so laut wie einer?
 
 [[Animation dezibel]]
 
-**So gehst du vor:** Trag den Pegel für 1, 2, 4, 10, 50 und 100 Kinder in die Tabelle ein. Um wie viel dB steigt er bei doppelt so vielen? Bei zehnmal so vielen?
+**So gehst du vor:** Trag den Pegel für 1, 2, 4, 10, 50 und 100 Frösche in die Tabelle ein. Um wie viel dB steigt er bei doppelt so vielen? Bei zehnmal so vielen?
 
 [[Klick]]
 
-Die **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Kinder, 10-fache Intensität. Das Ohr empfindet das aber nicht als zehnmal so laut, sondern nur als **einen Schritt lauter** (Weber-Fechner-Gesetz). Darum rechnet man mit dem Logarithmus.
+Die **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Frösche, 10-fache Intensität. Das Ohr empfindet das aber nicht als zehnmal so laut, sondern nur als **einen Schritt lauter** (Weber-Fechner-Gesetz). Darum rechnet man mit dem Logarithmus.
 
 > **Schallpegel:**
 > ~ L = 10 · lg(I / I₀) dB    mit I₀ = 10⁻¹² W/m² (Hörschwelle)
@@ -175,35 +174,37 @@ Die **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Kinder,
 
 Ab etwa **85 dB** schadet dauernder Lärm dem Gehör: Gehörschutz ist Pflicht. Kopfhörer am Anschlag schaffen 100 dB.
 
-**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Die Aussage „Es ist egal, wie hoch der Ton ist, nur die Lautstärke tut weh“ stimmt daher nicht ganz: Bei 3000 Hz tut ein Ton früher weh als bei 50 Hz.""")
+**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz: Dort wecken sie uns am sichersten, und das mit einer kleinen Batterie.""")
 
-A('Übung 1: Schall und Lautstärke', ['ph1-sc-biene-mc', 'ph1-sc-pegel-tab', 'ph1-sc-klang-zuord'])
+A('Übung 1: Schall und Lautstärke', ['ph1-sc-flasche-mc', 'ph1-sc-pegel-tab', 'ph1-sc-klang-zuord'])
 
-T('Messstation: das Rettungsauto', """**Ein Rettungsauto fährt mit Sirene an dir vorbei.** Zuerst klingt sie höher, im Moment des Vorbeifahrens kippt der Ton nach unten. Warum?
+T('Messstation: der hupende Zug', """**Du stehst am Bahnsteig, ein Schnellzug rast hupend durch.** Tüüüü-tööööö: Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Lokführer eine zweite Hupe?
 
 [[Animation doppler]]
 
-**So gehst du vor:** Lass das Auto stehen (v = 0): Die Wellenberge sind überall gleich weit auseinander. Dann 20 m/s: Vergleiche die Abstände vor und hinter dem Auto, und die Frequenzen, die Mia und Tom hören. Zum Schluss: Schieb v über 340 m/s.
+**So gehst du vor:** Lass den Zug stehen (v = 0): Die Wellenberge sind überall gleich weit auseinander. Dann 40 m/s: Vergleiche die Abstände vor und hinter dem Zug, und die Frequenzen, die Mia und Tom hören. Zum Schluss der Düsenzug: Schieb v über 340 m/s.
 
 [[Klick]]
 
-Die Sirene sendet in gleichen Zeitabständen Wellenberge aus. Fährt das Auto, sendet es jeden neuen Berg ein Stück weiter vorne aus: **Vorne liegen die Berge dichter** (kürzere Wellenlänge, höherer Ton), hinten weiter auseinander (tieferer Ton).
+Nein, die Hupe sendet immer denselben Ton, in gleichen Zeitabständen einen Wellenberg nach dem anderen. Fährt der Zug, startet jeder neue Berg ein Stück weiter vorne: **Vorne liegen die Berge dichter** (kürzere Wellenlänge, höherer Ton), hinten weiter auseinander (tieferer Ton).
 
 > **Doppler-Effekt:** Nähern sich Quelle und Beobachter einander, hört man einen höheren Ton, entfernen sie sich, einen tieferen.
 > ~ Quelle nähert sich:    f = f₀ · c / (c − v)
 > ~ Quelle entfernt sich:    f = f₀ · c / (c + v)
 
-**Beispiel:** 72 km/h = 20 m/s, Sirene 600 Hz. Zufahrt: 600 · 340 : 320 = **637,5 Hz**. Wegfahrt: 600 · 340 : 360 = **566,7 Hz**. Der Ton springt um rund 70 Hz nach unten.
+**Beispiel:** 144 km/h = 40 m/s, Hupe 400 Hz. Zufahrt: 400 · 340 : 300 = **453 Hz**. Wegfahrt: 400 · 340 : 380 = **358 Hz**. Der Ton springt um fast 100 Hz nach unten, das sind in der Musik vier Halbtöne.
 
 **Schallmauer:** Ist das Flugzeug so schnell wie der Schall, türmen sich alle Wellenberge vor ihm auf. Bei Überschall bleibt ein Kegel zurück, der als **Überschallknall** über den Boden fegt.
 
-**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die Spektrallinien rücken zum Roten (**Rotverschiebung**).
+**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die dunklen Linien in ihrem Spektrum rücken zum Roten (**Rotverschiebung**). Kommt sie näher, rücken sie zum Blauen.
 
-[[Bild ph-rotverschiebung]]
+[[Bild ph-dopplerlicht]]
 
-Fast alle Galaxien zeigen Rotverschiebung, und zwar umso stärker, je weiter sie weg sind: Das Universum **dehnt sich aus** (Hubble 1929). Weitere Anwendungen: Radarpistole der Polizei, Ultraschall-Messung des Blutflusses, Wetterradar.""")
+**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern, der Stern „eiert“ ein wenig. Seine Linien wandern im Takt des Planeten hin und her, einmal zum Blauen, einmal zum Roten. So wurde 1995 der erste Planet bei einem sonnenähnlichen Stern entdeckt (51 Pegasi, Nobelpreis 2019).
 
-A('Übung 2: Doppler-Effekt', ['wl-doppler', 'ph1-sc-rettung-tab', 'ph1-sc-rot-mc'])
+Bei fernen Galaxien rücken die Linien fast immer nur zum Roten, und zwar umso stärker, je weiter sie weg sind: Der Raum **dehnt sich aus** (Hubble 1929). Weitere Anwendungen: Radarpistole der Polizei, Ultraschall-Messung des Blutflusses, Wetterradar.""")
+
+A('Übung 2: Doppler-Effekt', ['ph1-sc-doppler-mc', 'ph1-sc-modellflug-tab', 'ph1-sc-exoplanet-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Schall | Longitudinalwelle, 340 m/s in Luft, kein Schall im Vakuum |
@@ -213,13 +214,13 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Doppler | Zufahrt höher f₀·c/(c − v), Wegfahrt tiefer f₀·c/(c + v) |
 > | Rotverschiebung | Galaxien entfernen sich, Universum dehnt sich aus |
 
-**Rückblick:** 50 Kinder: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Kinder verdoppelt?""")
+**Rückblick:** 50 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?""")
 
 A('Selbsttest', ['ph1-sc-st-echo', 'ph1-sc-st-luecke', 'ph1-sc-st-stellung-mc'])
 
 PF('schall', 'Schall und Doppler-Effekt',
-   'Biene oder Hummel: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim Rettungsauto, Rotverschiebung.',
+   'Musik aus der Flasche: Schall als Longitudinalwelle, Ton, Klang und Geräusch, Schallpegel in dB an der Messstation, Hörfläche, Doppler-Effekt beim hupenden Zug und beim Licht der Sterne.',
    'Wellen')
-PK('schall', 'Schall und Doppler-Effekt', ['wl-weltall', 'ph1-pk-sc-gewitter', 'ph1-pk-sc-db-tab', 'ph1-pk-sc-doppler', 'ph1-pk-sc-zuord', 'ph1-pk-sc-luecke', 'ph1-pk-sc-stellung-mc'], 'Wellen')
+PK('schall', 'Schall und Doppler-Effekt', ['wl-weltall', 'ph1-pk-sc-feuerwerk', 'ph1-pk-sc-db-tab', 'ph1-pk-sc-doppler', 'ph1-pk-sc-zuord', 'ph1-pk-sc-luecke', 'ph1-pk-sc-stellung-mc'], 'Wellen')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

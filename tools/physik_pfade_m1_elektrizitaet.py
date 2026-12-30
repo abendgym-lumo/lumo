@@ -1,7 +1,5 @@
 """Physik Modul 1, Themengebiet Elektrizität: Lernpfade „Strom, Spannung, Widerstand“ und „Schaltungen und elektrische Energie“ (30.12.2026).
-Themenpool 7 (7A Stromkreis und Ohm: Wassermodell, U-I-Diagramm, 100 Ω und 400 Ω parallel an 20 V, Vögel am Draht;
-7B Leistung und Widerstand: Heizstrahler 1,5 kW 10 h, „Stromverbrauch“, R = ρl/A, Wolfram, Serie 100/400 Ω, Batterie 2100 mAh;
-Reflexionsfragen: Leitungsmechanismus, Konstantan 0,2 mm / 18 Ω). Kein eigenes Skriptum vorhanden. Aufgaben ph1-el-*.
+Aufgaben ph1-el-*.
 Animationen ohm, schaltung. Bilder ph-wassermodell, ph-messen."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -66,11 +64,11 @@ Im **U-I-Diagramm** ist ein ohmscher Widerstand eine Gerade durch den Ursprung. 
 
 A('Übung 1: Ohmsches Gesetz', ['st-ohm', 'ph1-el-wasser-zuord', 'st-kennlinie'])
 
-T('Der Widerstand eines Drahts', """**Warum glüht der dünne Wolframdraht in der Glühlampe, die dicken Kupferleitungen zur Lampe aber nicht?**
+T('Der Widerstand eines Drahts', """**Der Heizdraht im Toaster glüht, das Anschlusskabel bleibt kühl, obwohl durch beide derselbe Strom fließt.** Warum?
 
 [[Klick]]
 
-Der Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und Material. Ein langer, dünner Draht aus schlecht leitendem Material hat viel Widerstand. Fließt derselbe Strom durch die dicke Kupferleitung und den dünnen Wolframdraht, wird fast die ganze Leistung im Wolfram frei.
+Der Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und Material. Ein langer, dünner Draht aus schlecht leitendem Material hat viel Widerstand. Fließt derselbe Strom durch das dicke Kupferkabel und den dünnen Heizdraht, wird fast die ganze Wärme im Heizdraht frei.
 
 > **Widerstand eines Leiters:**
 > ~ R = ρ · l / A
@@ -83,11 +81,11 @@ Der Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und M
 | Konstantan | 0,50 |
 | Wolfram (20 °C) | 0,055 |
 
-**Reflexionsfrage:** Aus 0,2 mm dickem Konstantandraht soll ein 18-Ω-Widerstand werden. A = π · r² = π · 0,1² = 0,0314 mm². l = R · A / ρ = 18 · 0,0314 : 0,5 = **1,13 m**.
+**Beispiel Styroporschneider:** Der Heizdraht aus Konstantan hat 0,2 mm² Querschnitt und soll 5 Ω haben. l = R · A / ρ = 5 · 0,2 : 0,5 = **2 m**.
 
-**Frage:** Warum steigt in einem Wolframdraht der Widerstand mit der Temperatur? Die Atomrümpfe schwingen bei höherer Temperatur stärker, die Elektronen stoßen öfter an und kommen schlechter durch. Deshalb hat eine kalte Glühlampe (60 W) nur etwa 60 Ω, heiß etwa 880 Ω; der Einschaltstrom ist 15-mal so groß, darum brennen Glühlampen meist beim Einschalten durch. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände.""")
+**Glühlampen brennen fast immer genau beim Einschalten durch.** Der Grund: Je heißer ein Metall ist, desto stärker zappeln seine Atomrümpfe, und umso öfter stoßen die Elektronen an. Eine 60-W-Lampe hat kalt nur etwa 60 Ω, heiß etwa 880 Ω. Im ersten Moment fließt also 15-mal so viel Strom wie später. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände.""")
 
-A('Übung 2: Draht und Messen', ['ph1-el-draht-tab', 'st-messen', 'ph1-el-temperatur-mc'])
+A('Übung 2: Draht und Messen', ['ph1-el-draht-tab', 'st-messen', 'ph1-el-einschalten-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Stromkreis | geschlossener Kreis; Ladung wird nicht verbraucht, Energie wird umgewandelt |
@@ -100,9 +98,9 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Fließt im Rückleiter weniger Strom? Formuliere in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.
 
-**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und wie viel kostet der Heizstrahler? Lernpfad [[Lernpfad: Schaltungen und elektrische Energie]].""")
+**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kostet ein Abend Raclette? Lernpfad [[Lernpfad: Schaltungen und elektrische Energie]].""")
 
-A('Selbsttest', ['ph1-el-st-ladung', 'ph1-el-st-luecke', 'ph1-el-st-stellung-mc'])
+A('Selbsttest', ['ph1-el-st-ladung', 'ph1-el-st-luecke', 'ph1-el-st-oekostrom-mc'])
 
 PF('strom', 'Strom, Spannung, Widerstand',
    'Wird Strom verbraucht? Wassermodell, Leitung in Metallen, Ohmsches Gesetz an der Messstation, Kennlinien, Widerstand eines Drahts, Messgeräte.',
@@ -132,7 +130,7 @@ Die Lichterkette ist eine **Serienschaltung**: ein einziger Weg für den Strom, 
 
 Merkhilfe: In Serie teilt sich das, was „durch“ muss, nämlich die Spannung auf die Widerstände; parallel teilt sich der Strom auf die Wege. Mehr parallele Wege, weniger Gesamtwiderstand, wie mehr Kassen im Supermarkt.""")
 
-T('Messstation: Serie oder parallel?', """**Zwei Widerstände, 100 Ω und 400 Ω, an 20 V.** Miss Ströme und Spannungen in beiden Schaltungen.
+T('Messstation: Serie oder parallel?', """**Zwei Widerstände, 20 Ω und 30 Ω, an einer 12-V-Autobatterie.** Miss Ströme und Spannungen in beiden Schaltungen.
 
 [[Animation schaltung]]
 
@@ -140,15 +138,15 @@ T('Messstation: Serie oder parallel?', """**Zwei Widerstände, 100 Ω und 400 Ω
 
 [[Klick]]
 
-**Rechnung, parallel:** I₁ = 20 : 100 = **0,2 A**, I₂ = 20 : 400 = **0,05 A**, I = 0,25 A, R = 20 : 0,25 = **80 Ω** (kleiner als 100 Ω). Der kleine Widerstand zieht den größten Strom.
+**Rechnung, parallel:** I₁ = 12 : 20 = **0,6 A**, I₂ = 12 : 30 = **0,4 A**, I = 1 A, R = 12 : 1 = **12 Ω** (kleiner als 20 Ω). Der kleine Widerstand zieht den größeren Strom.
 
-**Rechnung, Serie:** R = 500 Ω, I = 20 : 500 = **0,04 A**, U₁ = 100 · 0,04 = **4 V**, U₂ = 400 · 0,04 = **16 V**. Der große Widerstand bekommt den größten Teil der Spannung (Spannungsteiler).
+**Rechnung, Serie:** R = 50 Ω, I = 12 : 50 = **0,24 A**, U₁ = 20 · 0,24 = **4,8 V**, U₂ = 30 · 0,24 = **7,2 V**. Der große Widerstand bekommt den größeren Teil der Spannung (Spannungsteiler).
 
-**Vögel auf der Hochspannungsleitung:** Der Vogel sitzt parallel zu einem 10 cm langen Drahtstück. Der Draht hat fast keinen Widerstand, also fällt an diesen 10 cm nur eine winzige Spannung ab, ein paar Millivolt. Zwischen den Vogelfüßen liegt nur diese winzige Spannung, der Vogel ist ein großer Widerstand parallel zu einem winzigen: Es fließt praktisch nichts durch ihn. Gefährlich wird es, wenn er gleichzeitig den Mast oder einen zweiten Draht berührt: Dann liegt die volle Spannung an ihm.""")
+**Tom und die Büroklammer:** Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer neben der Lampe von Draht zu Draht, und die Lampe geht aus. Die Klammer liegt **parallel** zur Lampe und hat fast keinen Widerstand. Fast der ganze Strom nimmt diesen bequemen Weg, und zwischen den Enden der Klammer liegt kaum noch Spannung, also auch an der Lampe nicht. Das ist ein **Kurzschluss**: Der Gesamtwiderstand ist winzig, der Strom riesig, Klammer und Batterie werden heiß. Zu Hause schaltet in diesem Moment die Sicherung ab.""")
 
 A('Übung 1: Schaltungen', ['st-reihe', 'ph1-el-parallel-tab', 'ph1-el-serie-tab'])
 
-T('Elektrische Leistung und Energie', """**Ein Heizstrahler mit 1,5 kW läuft 10 Stunden.** Was kostet das, und warum hat er einen kleinen Widerstand?
+T('Elektrische Leistung und Energie', """**Das Backrohr hat 2,3 kW, die Handy-Ladestation 0,02 kW.** Was kostet zwei Stunden Kekse backen, und wie groß ist der Widerstand im Backrohr?
 
 [[Klick]]
 
@@ -156,32 +154,30 @@ T('Elektrische Leistung und Energie', """**Ein Heizstrahler mit 1,5 kW läuft 10
 > ~ P = U · I    W = U · I · t = P · t
 > Mit U = R · I auch P = R · I² = U² / R. Einheit der Energie: Joule, im Haushalt **Kilowattstunde**: 1 kWh = 1000 W · 3600 s = **3,6 MJ**.
 
-**Beispiel:** E = 1,5 kW · 10 h = **15 kWh** = 15 · 3,6 MJ = **54 MJ**. Bei 30 Cent pro kWh: 4,50 €. Der Strahler zieht I = P / U = 1500 : 230 = 6,5 A, sein Widerstand ist R = U / I = 230 : 6,5 ≈ 35 Ω.
+**Beispiel Backrohr:** E = 2,3 kW · 2 h = **4,6 kWh**, bei 30 Cent pro kWh rund 1,40 €. Es zieht I = P / U = 2300 : 230 = **10 A**, sein Heizdraht hat R = U / I = 230 : 10 = **23 Ω**. Bezahlt wird immer Energie (kWh), nie Strom: Die Elektronen fließen ja alle zurück.
 
-**Weniger Leistung** bei gleicher Spannung (230 V aus der Steckdose) heißt weniger Strom (P = U · I), und weniger Strom heißt **größerer Widerstand** (R = U / I). Die Stufe „1000 W“ am Heizstrahler schaltet also einen größeren Widerstand ein, zum Beispiel einen längeren oder dünneren Heizdraht.
+**Mit dem Wasserkocher in die USA:** Auch er hat 23 Ω und zu Hause 2300 W. In Amerika liefert die Steckdose nur rund 115 V, und der Heizdraht bleibt derselbe. Halbe Spannung heißt halber Strom (5 A), und P = U · I ist nur noch **ein Viertel**: 115 · 5 = 575 W. Der Tee braucht viermal so lange.
 
-**„Stromverbrauch“** ist eigentlich ein falsches Wort: Der Strom fließt zurück, verbraucht wird **Energie**, genauer gesagt umgewandelt (Heizstrahler: elektrisch zu Wärme). Was wir bezahlen, sind Kilowattstunden Energie.
+**Was heißt 4500 mAh am Handy-Akku?** Das ist eine **Ladung** (Q = I · t): 4500 Milliamperestunden = 4,5 Ah, also 4,5 A für eine Stunde oder 0,5 A für 9 Stunden. Beim Videoschauen (0,5 A) hält der Akku 4,5 : 0,5 = **9 Stunden**, im Ruhezustand (0,03 A) etwa 6 Tage.
 
-**Batterie 2100 mAh:** Das ist eine **Ladung**: 2100 Milliamperestunden heißt 2,1 A für eine Stunde oder 0,21 A für 10 Stunden (Q = I · t). Ein Motor mit 0,55 A läuft damit 2,1 : 0,55 = **3,8 Stunden**. In Coulomb: 2,1 A · 3600 s = 7560 C.
+> **Sicherung:** Eine Haushaltssicherung schaltet bei 16 A ab, also bei 230 · 16 ≈ 3,7 kW. Wasserkocher (2,3 kW) und Raclette-Grill (1,15 kW) an derselben Leiste sind schon 3,45 kW: knapp. Dünne Verlängerungskabel werden bei 16 A heiß (P = R · I²).""")
 
-> **Sicherung:** Eine Haushaltssicherung schaltet bei 16 A ab, also bei 230 · 16 ≈ 3,7 kW. Wasserkocher (2 kW) und Heizstrahler (1,5 kW) an derselben Leiste sind schon 3,5 kW: knapp. Dünne Verlängerungskabel werden bei 16 A heiß (P = R · I²).""")
-
-A('Übung 2: Leistung und Energie', ['st-kocher', 'ph1-el-heizstrahler-tab', 'ph1-el-vogel-mc'])
+A('Übung 2: Leistung und Energie', ['st-kocher', 'ph1-el-raclette-tab', 'ph1-el-kurz-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Serie | ein Weg; I gleich, U teilt sich, R = R₁ + R₂ |
 > | parallel | mehrere Wege; U gleich, I teilt sich, 1/R = 1/R₁ + 1/R₂; Haushalt |
 > | Leistung | P = U · I = R · I² = U²/R, in W |
 > | Energie | W = P · t; 1 kWh = 3,6 MJ |
-> | Ladung | Q = I · t; 2100 mAh = 2,1 A für 1 h |
-> | Vogel am Draht | parallel zu einem winzigen Widerstand: fast keine Spannung zwischen den Füßen |
+> | Ladung | Q = I · t; 4500 mAh = 4,5 A für 1 h |
+> | Kurzschluss | parallel liegt fast kein Widerstand: riesiger Strom, Sicherung schaltet ab |
 
 **Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?""")
 
 A('Selbsttest', ['ph1-el-st-akku', 'st-parallel', 'ph1-el-st-stellung2-mc'])
 
 PF('schaltung', 'Schaltungen und elektrische Energie',
-   'Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Vögel am Draht, Leistung, Kilowattstunde, Heizstrahler, Batterie in mAh, Sicherung.',
+   'Lichterkette und Fernseher: Serien- und Parallelschaltung an der Messstation, Kurzschluss mit der Büroklammer, Leistung, Kilowattstunde, Wasserkocher in den USA, Handy-Akku in mAh, Sicherung.',
    'Elektrizität')
 PK('schaltung', 'Schaltungen und elektrische Energie', ['st-kwh', 'ph1-pk-el-serie', 'ph1-pk-el-parallel', 'ph1-pk-el-leistung-tab', 'ph1-pk-el-luecke', 'ph1-pk-el-akku', 'ph1-pk-el-stellung2-mc'], 'Elektrizität')
 

@@ -1,7 +1,5 @@
 """Physik Modul 2, Themengebiet Relativitätstheorie: Lernpfade „Lichtuhr, Zeitdilatation und Längenkontraktion“ und
-„E = m·c², GPS und Schwarze Löcher“ (30.12.2026). Themenpool 14 (14A Michelson-Morley, Postulate, Alpha Centauri 0,9c,
-Zwillingsparadoxon, Alltag; 14B Einstein, absolute und relative Größen, Lichtuhr, Längenkontraktion, Myonen, τ).
-Quelle: Skriptum „Relativitätstheorie“ (Fassung 2026) mit Muster- und Übungsbeispielen, Übungsblatt.
+„E = m·c², GPS und Schwarze Löcher“ (30.12.2026). 
 Aufgaben ph2-rt-*, dazu die vorhandenen rt-*. Animationen lichtuhr, beschleuniger, gps. Bilder ph-michelson, ph-myonen, ph-aequivalenz, ph-trichter."""
 from physik_pfade_lib import Bau
 B = Bau(2)
@@ -24,11 +22,13 @@ Nein. Ein fallender Ball fällt senkrecht, der Kaffee bleibt in der Tasse. **Rel
 
 **Michelson und Morley 1887:** Ein halbdurchlässiger Spiegel teilt den Strahl, zwei gleich lange Arme, Interferenz am Schirm. Dreht man den Apparat, müsste sich das Streifenmuster verschieben. **Ergebnis: keine Verschiebung,** zu keiner Tages- und Jahreszeit. Licht ist in alle Richtungen gleich schnell.
 
-| Zum Experiment | richtig? |
-| nicht genau genug, musste wiederholt werden | falsch: genau genug für den erwarteten Effekt |
-| zeigte keinen Unterschied und war wertlos | falsch: das „negative“ Ergebnis war die Erkenntnis |
-| legt nahe, den Äther fallen zu lassen | **richtig** |
-| brachte keine neuen Erkenntnisse über den Äther | falsch |""")
+**Das Wettschwimmen dahinter:** Tom und Mia schwimmen beide 5 km/h. Der Fluss fließt mit 3 km/h und ist 1 km breit. Tom schwimmt 1 km flussauf und wieder zurück, Mia ans andere Ufer und zurück.
+
+| Wer | Zeit |
+| Tom (längs) | 1 km : 2 km/h + 1 km : 8 km/h = **37,5 min** |
+| Mia (quer), √(5² − 3²) = 4 km/h | 2 km : 4 km/h = **30 min** |
+
+Mit Strömung gewinnt immer, wer quer schwimmt. Michelson und Morley ließen zwei Lichtstrahlen um die Wette laufen: längs und quer zum Ätherwind. **Ergebnis: jedes Mal unentschieden.** Also fließt da nichts, den Äther gibt es nicht. Manchmal ist das spannendste Ergebnis eines Experiments, dass nichts passiert.""")
 
 T('Einsteins Postulate: Was ist absolut, was relativ?', """**Einstein 1905, 26 Jahre alt, Patentamt Bern:** Er nahm Michelson und Morley ernst und baute die **Spezielle Relativitätstheorie** auf zwei Annahmen:
 
@@ -46,11 +46,11 @@ Das zweite Postulat ist revolutionär: Der Scheinwerfer des fahrenden Zuges hat 
 | Zeit, Länge | absolut → **relativ** |
 | Masse | absolut → relativ |
 
-**Stellung nehmen:** „Alles ist relativ!“ Stimmt das? Nenne eine absolute und zwei relative Größen. (Gerade weil c absolut ist, müssen Zeit und Raum relativ sein.)
+**Stellung nehmen:** „Einstein sagt ja auch: Alles ist relativ“, meint jemand am Stammtisch. Was antwortest du? (Gerade weil c absolut ist, müssen Zeit und Raum relativ sein.)
 
 **Relativität der Gleichzeitigkeit:** Blitze schlagen vorn und hinten in einen fahrenden Zug ein. Für den Beobachter am Bahndamm in der Mitte kommen beide Lichtsignale gleichzeitig an. Der Schaffner in der Zugmitte fährt dem vorderen Blitz entgegen: Für ihn war der vordere Blitz **zuerst**. Beide haben recht. „Gleichzeitig“ hängt vom Beobachter ab.""")
 
-A('Übung 1: Von Newton zu Einstein', ['rt-zug-mc', 'rt-michelson-mc', 'rt-postulate-luecke'])
+A('Übung 1: Von Newton zu Einstein', ['rt-zug-mc', 'ph2-rt-boote-tab', 'rt-postulate-luecke'])
 
 T('Messstation: Die Lichtuhr', """**Einsteins einfachste Uhr:** Zwischen zwei Spiegeln im Abstand d läuft ein Lichtblitz auf und ab. Ein Hin- und Rückweg ist ein „Tick“. Bei d = 1,5 m dauert ein Tick 10 ns.
 
@@ -70,57 +70,55 @@ T('Messstation: Die Lichtuhr', """**Einsteins einfachste Uhr:** Zwischen zwei Sp
 | ISS, 7,7 km/s | 0,999 999 999 7 | unmessbar im Alltag |
 | 0,1 c | 0,995 | ab hier merklich |
 | 0,6 c | 0,8 | Kopfrechen-Wert (3-4-5) |
-| 0,9 c | 0,436 | Reise zum Nachbarstern |
-| 0,99 c | 0,141 | Musterbeispiel |
-| 0,9997 c | 0,0245 | Myonen |
+| 0,8 c | 0,6 | Reise zu Barnards Stern |
+| 0,99 c | 0,141 | Teilchen im Beschleuniger |
+| 0,998 c | 0,063 | Myonen |
 
 **Bestätigt:** Hafele und Keating 1971 flogen mit Atomuhren um die Erde: Differenz zu den Boden-Uhren genau wie berechnet. Myonen, Teilchenbeschleuniger, GPS.""")
 
-T('Reise zum Nachbarstern und das Zwillingsparadoxon', """**Beispiel:** Raumschiff mit 0,9 c zu Alpha Centauri (4,5 Lichtjahre) und zurück. Ein Lichtjahr ist der Weg des Lichts in einem Jahr, darum rechnet man direkt in Jahren:
+T('Reise zum Nachbarstern und das Zwillingsparadoxon', """**Beispiel:** Ein Raumschiff fliegt mit 0,8 c zu Barnards Stern (6 Lichtjahre) und zurück. Ein Lichtjahr ist der Weg des Lichts in einem Jahr, darum rechnet man direkt in Jahren:
 
-> ~ t = s / v = 9 Lj / (0,9 c) = 10 Jahre auf der Erde
-> ~ τ = √(1 − 0,9²) = √0,19 = 0,436
-> ~ t′ = t · τ = 10 · 0,436 = 4,36 Jahre an Bord
-
-Mit 0,99 c (Skriptum): Erde 9,09 Jahre, Bord 9,09 · 0,141 = **1,28 Jahre**.
+> ~ t = s / v = 12 Lj / (0,8 c) = 15 Jahre auf der Erde
+> ~ τ = √(1 − 0,8²) = √0,36 = 0,6
+> ~ t′ = t · τ = 15 · 0,6 = 9 Jahre an Bord
 
 [[Klick]]
 
-**Zwillingsparadoxon:** A bleibt auf der Erde, B fliegt mit 0,99 c hin und zurück. Bei der Rückkehr ist A 39, B erst 31. Aus Bs Sicht bewegt sich doch die Erde, müsste also A jünger sein? **Auflösung:** Die beiden sind nicht gleichberechtigt. A bleibt immer im selben Inertialsystem. B muss am Stern umkehren, also bremsen und beschleunigen: B wechselt das Inertialsystem. B altert **wirklich** weniger, nicht nur scheinbar.
+**Zwillingsparadoxon:** Ana und Ben sind Zwillinge und 30 Jahre alt. Ben fliegt mit. Bei der Willkommensfeier stehen auf Anas Torte 45 Kerzen, auf Bens Torte 39. Aber aus Bens Sicht hat sich doch die Erde bewegt, müsste nicht Ana jünger sein? **Auflösung:** Die beiden sind nicht gleichberechtigt. Ana bleibt immer im selben Inertialsystem. Ben muss beim Stern umkehren, also bremsen und beschleunigen: Er wechselt das Inertialsystem. Ben ist **wirklich** weniger gealtert, nicht nur scheinbar.
 
-**Alltag:** Formel-1-Rennen, 100 min mit 55 m/s: 1 − τ ≈ v²/(2c²) = 1,7 · 10⁻¹⁴, Δt = 6000 s · 1,7 · 10⁻¹⁴ = **0,1 ns**. Der Rennfahrer ist eine zehntel Milliardstelsekunde weniger gealtert.
+**Dienstjubiläum im Railjet:** Ein Lokführer war in 40 Dienstjahren 60 000 Stunden mit 180 km/h (50 m/s) unterwegs. 1 − τ ≈ v²/(2c²) = 1,4 · 10⁻¹⁴, mal 2,16 · 10⁸ s ergibt **3 µs**. So viel jünger ist er geblieben. Eine Anti-Falten-Creme ist günstiger.
 
 **Stellung nehmen:** „Mit einem schnellen Raumschiff kann man in die Zukunft reisen.“ Stimmt das? Und zurück?""")
 
 A('Übung 2: Zeitdilatation', ['rt-tau-tab', 'rt-tau-klick', 'rt-zwilling-mc'])
 
-T('Längenkontraktion: Wie die Myonen den Boden erreichen', """**Rückfrage an die Raumfahrer:** Für den Hinflug zu Alpha Centauri brauchten sie nur 0,64 Jahre. Sind sie 4,5 Lichtjahre mit 7-facher Lichtgeschwindigkeit geflogen? Nein: Aus ihrer Sicht ist die **Strecke kürzer**.
+T('Längenkontraktion: Wie die Myonen den Boden erreichen', """**Rückfrage an Ben:** Für den Hinflug zu Barnards Stern hat seine Borduhr nur 4,5 Jahre gezeigt. 6 Lichtjahre in 4,5 Jahren, war er schneller als das Licht? Nein: Aus seiner Sicht ist die **Strecke kürzer**.
 
 > **Längenkontraktion (Lorentzkontraktion):**
 > ~ L′ = L · τ
-> L Ruhelänge, L′ Länge des bewegten Körpers. **Bewegte Körper sind in Bewegungsrichtung verkürzt,** quer dazu ändert sich nichts. Raumfahrer: L′ = 4,5 Lj · 0,141 = 0,64 Lj, in 0,64 Jahren mit 0,99 c geschafft.
+> L Ruhelänge, L′ Länge des bewegten Körpers. **Bewegte Körper sind in Bewegungsrichtung verkürzt,** quer dazu ändert sich nichts. Ben: L′ = 6 Lj · 0,6 = 3,6 Lj, mit 0,8 c in 4,5 Jahren geschafft.
 
-Eine Rakete mit 0,8 c (τ = 0,6) ist für uns nur 60 % so lang. Für die Raumfahrer ist sie normal lang und wir sind gestaucht.
+Eine Rakete mit 0,6 c (τ = 0,8) ist für uns nur 80 % so lang. Für die Leute an Bord ist sie normal lang, und wir sind gestaucht.
 
 [[Klick]]
 
-**Myonen:** In 20 km Höhe entstehen durch kosmische Strahlung Myonen, Lebensdauer t′ = 2 µs, v = 0,9997 c. Klassisch kämen sie s = v · t′ = 0,9997 · 3 · 10⁸ · 2 · 10⁻⁶ = **600 m** weit und wären längst zerfallen. Trotzdem erreichen viele den Boden.
+**Halt deine Hand auf:** Etwa einmal pro Sekunde fliegt ein **Myon** hindurch, ein schwerer Verwandter des Elektrons. Es entsteht rund 10 km über dir, wenn kosmische Strahlung auf die Luft trifft, und fliegt mit 0,998 c. Nur: Ein Myon lebt bloß t′ = 2,2 µs. Klassisch schafft es s = v · t′ = 3 · 10⁸ · 2,2 · 10⁻⁶ = **660 m**, dann ist Schluss. Wie kommt es in deine Hand?
 
 [[Bild ph-myonen]]
 
 | Sicht | Rechnung |
-| Erde: Zeitdilatation | τ = √(1 − 0,9997²) = 0,0245; das Myon lebt für uns t = t′/τ = 2 µs : 0,0245 = **82 µs** und fliegt 24,6 km |
-| Myon: Längenkontraktion | die Atmosphäre rast verkürzt vorbei: L′ = 20 km · 0,0245 = **0,49 km**; in 2 µs schafft es 600 m |
+| Erde: Zeitdilatation | τ = √(1 − 0,998²) = 0,063; das Myon lebt für uns t = t′/τ = 2,2 µs : 0,063 = **35 µs** und fliegt 10,4 km |
+| Myon: Längenkontraktion | die Luftschicht rast verkürzt vorbei: L′ = 10 km · 0,063 = **0,63 km**; in 2,2 µs schafft es 660 m |
 
 Beide Sichtweisen, dasselbe Ergebnis: Das Myon kommt an. Zeitdilatation und Längenkontraktion sind zwei Seiten derselben Sache.""")
 
-A('Übung 3: Längenkontraktion und Myonen', ['rt-myon-mc', 'ph2-rt-myon-tab', 'rt-rakete-calc'])
+A('Übung 3: Längenkontraktion und Myonen', ['rt-myon-mc', 'ph2-rt-pion-tab', 'rt-rakete-calc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Inertialsystem | kräftefrei, gleichförmig; alle gleichberechtigt (Relativitätsprinzip) |
 > | Michelson und Morley | keine Verschiebung: kein Äther, c in alle Richtungen gleich |
 > | Postulate | Relativitätsprinzip; c für alle gleich: c absolut, Zeit und Länge relativ |
-> | Faktor τ | τ = √(1 − v²/c²); 0,6 c → 0,8; 0,9 c → 0,436; 0,99 c → 0,141 |
+> | Faktor τ | τ = √(1 − v²/c²); 0,6 c → 0,8; 0,8 c → 0,6; 0,99 c → 0,141 |
 > | Zeitdilatation | t′ = t·τ: bewegte Uhren gehen langsamer (Lichtuhr, Zwillinge, Myonen) |
 > | Längen­kontraktion | L′ = L·τ in Bewegungs­richtung (Rakete, Atmosphäre für das Myon) |
 
@@ -128,12 +126,12 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Weiter:** Warum nichts schneller als Licht wird, was E = m·c² mit der Sonne zu tun hat und warum das Navi Einstein braucht: Lernpfad [[Lernpfad: E = m·c², GPS und Schwarze Löcher]].""")
 
-A('Selbsttest', ['ph2-rt-st-centauri-tab', 'ph2-rt-st-luecke', 'ph2-rt-st-stellung-mc'])
+A('Selbsttest', ['ph2-rt-st-tauceti-tab', 'ph2-rt-st-luecke', 'ph2-rt-st-stellung-mc'])
 
 PF('srt', 'Lichtuhr, Zeitdilatation und Längenkontraktion',
-   'Relativitätsprinzip, Äther und Michelson-Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr als Messstation (Ticks zählen, τ bestimmen), Alpha Centauri und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“.',
+   'Relativitätsprinzip, Äther und Michelson-Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr als Messstation (Ticks zählen, τ bestimmen), Reise zu Barnards Stern und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“.',
    'Relativitätstheorie')
-PK('srt', 'Lichtuhr, Zeitdilatation und Längenkontraktion', ['rt-effekte-zuord', 'ph2-pk-rt-tau', 'ph2-pk-rt-wochen-tab', 'ph2-pk-rt-rakete-tab', 'rt-gleichzeitig-luecke', 'ph2-pk-rt-f1-mc', 'ph2-pk-rt-stellung-mc'], 'Relativitätstheorie')
+PK('srt', 'Lichtuhr, Zeitdilatation und Längenkontraktion', ['rt-effekte-zuord', 'ph2-pk-rt-tau', 'ph2-pk-rt-urlaub-tab', 'ph2-pk-rt-rakete-tab', 'rt-gleichzeitig-luecke', 'ph2-pk-rt-flugzeug-mc', 'ph2-pk-rt-stellung-mc'], 'Relativitätstheorie')
 
 # =====================================================================================================================
 # RELATIVITÄT 2: E = m·c², GPS und Schwarze Löcher
@@ -154,7 +152,7 @@ Nein. Je schneller ein Körper ist, desto schwerer lässt er sich weiter beschle
 
 [[Klick]]
 
-**Musterbeispiel:** Elektron (m₀ = 9,1 · 10⁻³¹ kg) mit 0,99 c im Beschleuniger: τ = 0,141, m = 9,1 · 10⁻³¹ : 0,141 = **6,5 · 10⁻³⁰ kg**, 7,1-mal so schwer. Am CERN müssen die Magnetfelder (r = m·v/(q·B)) deshalb mit der Masse mitwachsen. Bei v = 0,866 c ist m = 2 m₀ (τ = 0,5).
+**Schwere Brocken am CERN:** Im LHC fliegen Protonen mit 0,999 999 99 c. τ = 0,000 14, ihre Masse ist rund **7000-mal** so groß wie in Ruhe. Darum muss das Magnetfeld beim Beschleunigen mitwachsen (r = m·v/(q·B)), sonst fliegen sie aus der Kurve. Doppelt so schwer (m = 2 m₀, τ = 0,5) ist ein Körper bei 0,866 c.
 
 | v | m / m₀ |
 | 0,3 c | 1,05 |
@@ -173,7 +171,7 @@ T('E = m·c²: Woher die Sonne ihre Energie nimmt', """**Woher kommt die zusätz
 
 [[Klick]]
 
-**Musterbeispiel Sonne:** Sie strahlt jede Sekunde E = 3,85 · 10²⁶ J ab (Fusion von Wasserstoff zu Helium). m = E/c² = 3,85 · 10²⁶ : 9 · 10¹⁶ = **4,3 · 10⁹ kg**: über 4 Millionen Tonnen pro Sekunde. Bei 2 · 10³⁰ kg Gesamtmasse fällt das auch in Milliarden Jahren kaum auf.
+**Die Sonne nimmt ab:** Sie strahlt jede Sekunde E = 3,85 · 10²⁶ J ab (Fusion von Wasserstoff zu Helium). m = E/c² = 3,85 · 10²⁶ : 9 · 10¹⁶ = **4,3 · 10⁹ kg**: über 4 Millionen Tonnen pro Sekunde. Bei 2 · 10³⁰ kg Gesamtmasse fällt das auch in Milliarden Jahren kaum auf.
 
 **Kernkraftwerk, 1000 MW ein Jahr:** E = 10⁹ W · 3,15 · 10⁷ s = 3,15 · 10¹⁶ J → Δm = **0,35 kg** Brennstoffmasse werden zu elektrischer Energie (dazu die Abwärme). Der Massendefekt der Kerne ist im Lernpfad [[Lernpfad: Bindungsenergie und Massendefekt]].
 
@@ -220,7 +218,7 @@ T('Gekrümmter Raum und Schwarze Löcher', """**Einsteins neue Deutung der Gravi
 
 [[Bild ph-trichter]]
 
-**Beweis 1919:** Bei der Sonnenfinsternis maß Eddington Sterne nahe am Sonnenrand. Sie erschienen verschoben, genau um den von Einstein berechneten Winkel: Die Sonne lenkt das Licht ab. Nach Newton dürfte masseloses Licht gar nicht abgelenkt werden. **2015:** Gravitationswellen von zwei verschmelzenden Schwarzen Löchern gemessen (Nobelpreis 2017).
+**Beweis 1919:** Bei der Sonnenfinsternis maß Eddington Sterne nahe am Sonnenrand. Sie erschienen verschoben, genau um den von Einstein berechneten Winkel: Die Sonne lenkt das Licht ab. Über Nacht war Einstein auf allen Titelseiten. Nach Newton dürfte masseloses Licht gar nicht abgelenkt werden. **2015:** Gravitationswellen von zwei verschmelzenden Schwarzen Löchern gemessen (Nobelpreis 2017).
 
 [[Klick]]
 
@@ -234,9 +232,7 @@ T('Gekrümmter Raum und Schwarze Löcher', """**Einsteins neue Deutung der Gravi
 | M87, 2019 | erstes „Foto“: leuchtender Ring aus einfallender Materie um den Schatten |
 | Doppelsterne | Gas vom Partner heizt sich auf und leuchtet im Röntgenlicht |
 
-**Stellung nehmen:** „Ein Schwarzes Loch saugt alles auf wie ein Staubsauger.“ Würde die Sonne zum Schwarzen Loch (gleiche Masse): Was ändert sich an der Erdbahn? (Nichts: Gravitation hängt von Masse und Abstand ab.)
-
-**Warum ist Einstein so populär?** Ein Patentangestellter stellt Raum und Zeit auf den Kopf, seine Vorhersagen (Lichtablenkung 1919) treffen spektakulär ein, dazu Pazifist, Emigrant 1933, Nobelpreis für den Fotoeffekt, das Foto mit der Zunge.""")
+**Stellung nehmen:** „Ein Schwarzes Loch saugt alles auf wie ein Staubsauger.“ Würde die Sonne zum Schwarzen Loch (gleiche Masse): Was ändert sich an der Erdbahn? (Nichts: Gravitation hängt von Masse und Abstand ab.)""")
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | dynamische Masse | m = m₀/τ; bei c unendlich: nichts mit Ruhemasse erreicht c |

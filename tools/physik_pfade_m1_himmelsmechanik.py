@@ -1,7 +1,5 @@
 """Physik Modul 1, Themengebiet Himmelsmechanik: Lernpfade „Weltbilder und Kepler“ und „Gravitation und Satelliten“ (30.12.2026).
-Themenpool 15 (15A Gravitationsgesetz, Erdmasse, kosmische Geschwindigkeiten, Kreisbahnansatz, Kepler 3 mit Planetendaten, Jahreszeiten
-und Kepler 2; 15B Cavendish, Erde-Mond-Schwerpunkt, Kraftzerlegung auf der Ellipse, geostationär über Linz?). Quelle: Skriptum
-Himmelsmechanik_2026. Aufgaben ph1-hm-*. Animationen ueberholen, kepler, newtonkanone. Bilder ph-cavendish, ph-geostationaer, ph-bahnkraft.
+Aufgaben ph1-hm-*. Animationen ueberholen, kepler, newtonkanone. Bilder ph-cavendish, ph-geostationaer, ph-bahnkraft.
 Der Titel „Gravitation und Satelliten“ wird im Lernpfad „Kräfte im Alltag“ verlinkt."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -44,11 +42,11 @@ T('Messstation: Keplers Ellipsen', """**Tycho Brahe vermaß die Planeten jahrzeh
 
 [[Bild ph-bahnkraft]]
 
-**Warum wird er schneller?** Man zerlegt die Gravitationskraft: Der Teil **quer** zur Bahn lenkt den Planeten nur um (ändert die Richtung), der Teil **entlang** der Bahn ändert das Tempo. Auf dem Weg zur Sonne zeigt er nach vorne: schneller. Auf dem Weg weg von der Sonne nach hinten: langsamer. (Im Lernpfad Drehimpuls: L = m · r · v bleibt gleich, kleineres r heißt größeres v.)
+**Warum wird ein Komet zur Sonne hin schneller?** Es ist wie beim Radfahren im Hügelland: Auf dem Hinweg „fällt“ er zur Sonne, die Anziehung zieht ihn auch nach vorne. Auf dem Rückweg geht es „bergauf“, sie zieht ihn auch nach hinten. Was von der Kraft quer zur Bahn zeigt, macht nur die Kurve. (Im Lernpfad Drehimpuls: L = m · r · v bleibt gleich, kleineres r heißt größeres v.)
 
-**Jahreszeiten:** Die Erde ist der Sonne Anfang Jänner am nächsten (147 Mio. km) und Anfang Juli am fernsten (152 Mio. km). Im Winterhalbjahr läuft sie schneller: Herbst und Winter dauern zusammen **179 Tage**, Frühling und Sommer **186 Tage**. Die Jahreszeiten selbst kommen aber von der **Achsneigung**, nicht vom Abstand: Wäre es der Abstand, hätte die Nordhalbkugel im Jänner Sommer.""")
+**Jahreszeiten auf dem Mars:** Die Marsbahn ist deutlich elliptischer als unsere. Im Herbst der Nordhalbkugel ist der Mars der Sonne am nächsten und läuft am schnellsten: Dieser Herbst dauert nur **143 Marstage**, der Frühling **193**. Die Jahreszeiten selbst kommen aber auf dem Mars wie auf der Erde von der **Achsneigung**, nicht vom Abstand. Die Erde ist der Sonne Anfang Jänner am nächsten, mitten in unserem Winter.""")
 
-A('Übung 1: Weltbilder und Ellipsen', ['hm-kepler', 'ph1-hm-schleife-mc', 'ph1-hm-jahreszeiten-mc'])
+A('Übung 1: Weltbilder und Ellipsen', ['hm-kepler', 'ph1-hm-schleife-mc', 'ph1-hm-marsherbst-mc'])
 
 T('Das dritte Kepler-Gesetz', """**Je weiter ein Planet von der Sonne weg ist, desto länger braucht er für einen Umlauf.** Merkur 88 Tage, Erde 1 Jahr, Neptun 165 Jahre. Gibt es eine Regel?
 
@@ -58,20 +56,21 @@ T('Das dritte Kepler-Gesetz', """**Je weiter ein Planet von der Sonne weg ist, d
 > ~ T² / a³ = C    für alle Planeten gleich
 > Misst man T in **Jahren** und a in **Astronomischen Einheiten** (1 AE = 149,6 Mio. km = Abstand Erde–Sonne), ist C = 1: **T² = a³**.
 
-| Planet | a in AE | T in Jahren | a³ | T² |
-| Merkur | 0,387 | 0,241 | 0,058 | 0,058 |
-| Erde | 1 | 1 | 1 | 1 |
-| Mars | 1,524 | 1,881 | 3,54 | 3,54 |
-| Jupiter | 5,20 | 11,86 | 140,6 | 140,7 |
-| Neptun | 30,1 | 164,8 | 27 270 | 27 160 |
+**Beispiel:** Ein Asteroid braucht 8 Jahre für einen Umlauf. a³ = T² = 64, also a = ∛64 = **4 AE**: Er läuft zwischen Mars und Jupiter.
 
-**Probe:** Prüfe das Gesetz an zwei Planeten (siehe Tabelle: a³ und T² stimmen überein). **Beispiel Mars:** T = 1,88 Jahre, a³ = T² = 3,53, a = ∛3,53 = **1,52 AE** = 227 Mio. km.
+**Galileis vier Jupitermonde** halten sich an dieselbe Regel. Die Messwerte (a in Mio. km, T in Tagen):
 
-Das Gesetz gilt für jedes System mit einem Zentralkörper: Jupitermonde um Jupiter, Satelliten um die Erde (mit einer anderen Konstante C, die von der Masse des Zentralkörpers abhängt, siehe Lernpfad [[Lernpfad: Gravitation und Satelliten]]).
+| Mond | a | T | T² / a³ |
+| Io | 0,422 | 1,77 | 41,7 |
+| Europa | 0,671 | 3,55 | 41,7 |
+| Ganymed | 1,070 | 7,15 | 41,7 |
+| Kallisto | 1,883 | 16,69 | 41,7 |
+
+Wieder ist T² / a³ für alle gleich, nur mit einer anderen Konstante C als bei der Sonne. C hängt von der Masse des Zentralkörpers ab, siehe Lernpfad [[Lernpfad: Gravitation und Satelliten]].
 
 **Unser Sonnensystem:** vier Gesteinsplaneten innen (Merkur, Venus, Erde, Mars), Asteroidengürtel, vier Gasriesen außen (Jupiter, Saturn, Uranus, Neptun), dahinter Zwergplaneten wie Pluto. Die Sonne enthält 99,9 % der Masse.""")
 
-A('Übung 2: Drittes Kepler-Gesetz', ['ph1-hm-kepler3-tab', 'ph1-hm-jupiter', 'ph1-hm-luecke'])
+A('Übung 2: Drittes Kepler-Gesetz', ['ph1-hm-saturnmonde-tab', 'ph1-hm-jupiter', 'ph1-hm-luecke'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Planetenschleife | Überholeffekt der schnelleren Erde (heliozentrisch) |
@@ -79,7 +78,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Kepler 1 | Ellipsen, Sonne im Brennpunkt |
 > | Kepler 2 | gleiche Flächen in gleichen Zeiten; Perihel schnell, Aphel langsam |
 > | Kepler 3 | T² / a³ = C; in Jahren und AE: T² = a³ |
-> | Jahreszeiten | Achsneigung; Erde im Jänner am nächsten und schnellsten |
+> | Jahreszeiten | Ursache ist die Achsneigung, nicht der Abstand; die Ellipse macht sie verschieden lang |
 
 **Rückblick:** Die Marsschleife: Was hast du zuerst vermutet? Erkläre sie jetzt mit zwei Sätzen und dem Wort „überholen“.
 
@@ -88,7 +87,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-hm-st-komet-mc', 'ph1-hm-st-saturn', 'ph1-hm-st-stellung-mc'])
 
 PF('kepler', 'Weltbilder und Kepler',
-   'Marsschleife und Überholeffekt, geozentrisch und heliozentrisch, Keplers drei Gesetze an der Messstation, Jahreszeiten, Planetendaten prüfen.',
+   'Marsschleife und Überholeffekt, geozentrisch und heliozentrisch, Keplers drei Gesetze an der Messstation, Jahreszeiten auf dem Mars, Jupitermonde nachrechnen.',
    'Himmelsmechanik')
 PK('kepler', 'Weltbilder und Kepler', ['hm-licht', 'ph1-pk-hm-venus', 'ph1-pk-hm-halley-tab', 'ph1-pk-hm-zuord', 'ph1-pk-hm-ellipse-mc', 'ph1-pk-hm-luecke', 'ph1-pk-hm-stellung-mc'], 'Himmelsmechanik')
 
@@ -103,15 +102,15 @@ Er **fällt** ständig, nur fällt er daneben. Der Mond bewegt sich schnell seit
 
 > **Gravitationsgesetz (Newton 1687):** Zwei Körper ziehen einander an mit
 > ~ F = G · M · m / r²
-> M, m Massen in kg, r Abstand der Mittelpunkte in m, G = 6,67 · 10⁻¹¹ N · m²/kg² (Gravitationskonstante). **Doppelter Abstand: ein Viertel der Kraft.** Die Kraft wirkt auf beide Körper gleich groß (Wechselwirkung), auch auf die Erde durch den Apfel.
+> M, m Massen in kg, r Abstand der Mittelpunkte in m, G = 6,67 · 10⁻¹¹ N · m²/kg² (Gravitationskonstante). **Dreifacher Abstand: ein Neuntel der Kraft** (r steht im Quadrat). Die Kraft wirkt auf beide Körper gleich groß (Wechselwirkung), auch auf die Erde durch den Apfel.
 
 Zwei Personen (70 kg, 60 kg) in 1 m Abstand ziehen sich mit 2,8 · 10⁻⁷ N an, dem Gewicht eines Staubkorns. Spürbar wird die Gravitation nur, wenn ein Körper riesig ist.
 
 [[Bild ph-cavendish]]
 
-**Cavendish wog die Erde:** 1798 maß er mit einer **Drehwaage** die winzige Anziehung zwischen Bleikugeln: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht, zwei große Kugeln werden daneben gestellt, der Stab dreht sich ein kleines Stück, ein Lichtzeiger macht die Drehung sichtbar. So bekam man G, und damit die Masse der Erde. Eine künstlerische Darstellung mit Äpfeln und Melonen taugt dafür nicht: Die Kräfte wären milliardenfach zu klein für jede Waage, und Luftzug und Reibung überdecken alles.
+**Cavendish wog die Erde:** 1798 maß er mit einer **Drehwaage** die winzige Anziehung zwischen Bleikugeln: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht, zwei große Kugeln werden daneben gestellt, der Stab dreht sich ein kleines Stück, ein Lichtzeiger macht die Drehung sichtbar. Die Kugeln müssen schwer und genau rund sein, und es darf kein Luftzug gehen: Cavendish las die Skala mit einem Fernrohr von außerhalb des Raums ab. So bekam man G und damit die Masse der Erde: 5,97 · 10²⁴ kg.
 
-**Die Erde wiegen:** Gewichtskraft = Gravitationskraft: m · g = G · M_E · m / R_E². Die Masse m kürzt sich: **M_E = g · R_E² / G** = 9,81 · (6,37 · 10⁶)² : 6,67 · 10⁻¹¹ = **5,97 · 10²⁴ kg**.
+**Einen Planeten wiegen, ohne ihn zu heben:** Das Gewicht eines Steins auf dem Boden ist nichts anderes als die Gravitationskraft: m · g = G · M · m / R². Die Masse m des Steins kürzt sich: **M = g · R² / G**. **Beispiel Mars:** Eine Sonde misst g = 3,71 m/s², der Radius ist 3390 km. M = 3,71 · (3,39 · 10⁶)² : 6,67 · 10⁻¹¹ = **6,4 · 10²³ kg**, ein Neuntel der Erde.
 
 [[Grafik 1]]""", g_fall)
 
@@ -138,9 +137,9 @@ Zwischen 7,9 und 11,2 km/s sind die Bahnen Ellipsen, darüber Hyperbeln. Raketen
 
 **Schwerelos, aber nicht ohne Schwerkraft:** In 400 km Höhe ist g noch 8,7 m/s². Die Astronauten schweben, weil Station und Besatzung gemeinsam **frei fallen**, wie die Kanonenkugel. Schwerelosigkeit heißt: alles fällt gleich schnell, nichts drückt gegen den Boden.""")
 
-A('Übung 1: Gravitationsgesetz', ['hm-abstand', 'ph1-hm-erdmasse-tab', 'ph1-hm-kraft'])
+A('Übung 1: Gravitationsgesetz', ['ph1-hm-sonde-mc', 'ph1-hm-mondmasse-tab', 'ph1-hm-kraft'])
 
-T('Satelliten und das dritte Kepler-Gesetz', """**Fernsehsatelliten stehen scheinbar still am Himmel, und alle Satellitenschüsseln in Linz zeigen nach Süden.** Wie geht das?
+T('Satelliten und das dritte Kepler-Gesetz', """**Fernsehsatelliten stehen scheinbar still am Himmel.** In Kenia zeigt die Schüssel senkrecht nach oben, bei uns schräg nach Süden, und am Nordpol gibt es gar kein Satellitenfernsehen. Warum?
 
 [[Klick]]
 
@@ -153,7 +152,7 @@ Setzt man in die Kreisbahnbedingung v = 2πr / T ein, folgt:
 
 [[Bild ph-geostationaer]]
 
-**Über Linz geht es nicht:** Ein Satellit über Linz müsste um die Erdachse auf dem 48. Breitenkreis kreisen. Der Mittelpunkt dieses Kreises liegt aber nicht im Erdmittelpunkt, und die Gravitation zieht immer zum Erdmittelpunkt. Darum kreisen geostationäre Satelliten nur über dem Äquator, und von Linz aus sieht man sie im Süden, 35° über dem Horizont.
+**Kein Fernsehen am Nordpol:** Der Mittelpunkt jeder Satellitenbahn ist der Erdmittelpunkt, denn dorthin zieht die Gravitation. Stillstehen und zugleich mit der Erde mitlaufen geht deshalb nur auf dem Kreis über dem Äquator, und der liegt vom Pol aus unter dem Horizont. Ein Satellit, der einfach über dem Pol „hängt“, würde wie ein Stein herunterfallen. Polarstationen benutzen deshalb viele tiefe Satelliten, die abwechselnd vorbeiziehen.
 
 | Bahn | Höhe | Umlaufzeit | v |
 | ISS | 400 km | 92 min | 7,7 km/s |
@@ -161,14 +160,15 @@ Setzt man in die Kreisbahnbedingung v = 2πr / T ein, folgt:
 | geostationär | 35 800 km | 23 h 56 min | 3,1 km/s |
 | Mond | 384 000 km | 27,3 d | 1,0 km/s |
 
-**Stellung nehmen:** Streng genommen kreist nicht der Mond um die Erde, sondern beide um ihren gemeinsamen Schwerpunkt. Weil die Erde 81-mal so schwer ist, liegt er nur 4670 km vom Erdmittelpunkt entfernt, noch innerhalb der Erde. Folge auf der Erde: die **Gezeiten**, zwei Flutberge pro Tag.""")
+**Auch die Sonne wackelt:** Kräfte wirken immer auf beide Körper. Jupiter zieht an der Sonne genauso stark wie sie an ihm. Beide kreisen deshalb um ihren **gemeinsamen Schwerpunkt**, und der liegt 742 000 km vom Sonnenmittelpunkt entfernt, knapp außerhalb der Sonne (Radius 696 000 km). So ein Wackeln verrät Planeten bei fernen Sternen. Bei uns merkt man die gegenseitige Anziehung am Meer: Der Mond zieht am Wasser, es entstehen die **Gezeiten**.""")
 
-A('Übung 2: Satelliten', ['hm-iss', 'ph1-hm-iss-tab', 'ph1-hm-geo-mc'])
+A('Übung 2: Satelliten', ['hm-iss', 'ph1-hm-iss-tab', 'ph1-hm-pol-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Gravitationsgesetz | F = G · M · m / r²; doppelter Abstand, ein Viertel |
+> | Gravitationsgesetz | F = G · M · m / r²; dreifacher Abstand, ein Neuntel |
 > | G messen | Cavendish, Drehwaage (1798) |
-> | Erde wiegen | m g = G M m / R²: M_E = g R² / G = 5,97 · 10²⁴ kg |
+> | Planeten wiegen | m · g = G · M · m / R², also M = g · R² / G |
+> | gemeinsamer Schwerpunkt | beide Körper bewegen sich; auch die Sonne wackelt |
 > | Kreisbahn | F_Z = F_G: v = √(GM/r), unabhängig von m |
 > | kosmische v | 7,9 km/s Kreis, 11,2 km/s Flucht, 16,7 km/s Sonnensystem |
 > | Schwerelos | gemeinsamer freier Fall, nicht „keine Schwerkraft“ |
@@ -179,8 +179,8 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-hm-st-mond', 'ph1-hm-st-luecke', 'ph1-hm-st-stellung2-mc'])
 
 PF('gravitation', 'Gravitation und Satelliten',
-   'Apfel und Mond: Gravitationsgesetz, Cavendish, die Erde wiegen, Newtons Kanonenberg an der Messstation, ISS und Schwerelosigkeit, kosmische Geschwindigkeiten, geostationäre Satelliten.',
+   'Apfel und Mond: Gravitationsgesetz, Cavendish, den Mars wiegen, Newtons Kanonenberg an der Messstation, ISS und Schwerelosigkeit, kosmische Geschwindigkeiten, geostationäre Satelliten.',
    'Himmelsmechanik')
-PK('gravitation', 'Gravitation und Satelliten', ['hm-mond', 'ph1-pk-hm-hoehe', 'ph1-pk-hm-gps-tab', 'ph1-pk-hm-sonne', 'ph1-pk-hm-zuord2', 'ph1-pk-hm-flucht-mc', 'ph1-pk-hm-stellung2-mc'], 'Himmelsmechanik')
+PK('gravitation', 'Gravitation und Satelliten', ['hm-mond', 'ph1-pk-hm-hoehe', 'ph1-pk-hm-gps-tab', 'ph1-pk-hm-sonne', 'ph1-pk-hm-zuord2', 'ph1-pk-hm-flucht-mc', 'ph1-pk-hm-sonnenwackeln-mc'], 'Himmelsmechanik')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

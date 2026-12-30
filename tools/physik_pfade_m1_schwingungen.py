@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Schwingungen: Lernpfade „Pendel und Schwingungen“ und „Resonanz“ (30.12.2026).
-Themenpool 5 (Pool-Fragen sinngemäß und unmarkiert eingebaut). Quelle: Skriptum Schwingungen_2026. Aufgaben ph1-sw-*, ph1-rs-*.
+Schwingungen. Quelle: Skriptum Schwingungen_2026. Aufgaben ph1-sw-*, ph1-rs-*.
 Animationen pendel, resonanz."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -27,13 +27,13 @@ g_resonanz = [
 # =====================================================================================================================
 # SCHWINGUNGEN 1: Pendel und Schwingungen
 # =====================================================================================================================
-T('Schaukelt ein schweres Kind langsamer?', """**Auf dem Spielplatz schaukeln ein kleines Kind und sein Vater nebeneinander auf gleich langen Schaukeln.** Wer braucht länger für ein Hin und Her? Was glaubst du?
+T('Das Seil am Badesee', """**Am Badesee hängt ein langes Seil von einem Ast. Zuerst schwingt sich Mia hinaus und wieder zurück, dann der doppelt so schwere Onkel Franz.** Wer ist schneller wieder am Ufer? Was glaubst du?
 
 > **Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp die Zeit für 10 volle Schwingungen und teile durch 10. Dann die Schnur halb so lang. Dann doppelt so viele Schlüssel.
 
 [[Klick]]
 
-Beide brauchen **gleich lang**. Die Masse spielt beim Pendel keine Rolle, so wie beim freien Fall: Der schwerere Körper wird stärker angezogen, ist aber genauso viel träger. Nur die **Länge** zählt (und g).
+Beide sind **gleich lang** unterwegs. Die Masse spielt beim Pendel keine Rolle, so wie beim freien Fall: Der schwerere Körper wird stärker angezogen, ist aber genauso viel träger. Nur die **Länge** zählt (und g).
 
 > **Grundbegriffe einer Schwingung:** Ein Körper bewegt sich regelmäßig um eine **Gleichgewichtslage** hin und her.
 > | Begriff | Bedeutung |
@@ -44,13 +44,13 @@ Beide brauchen **gleich lang**. Die Masse spielt beim Pendel keine Rolle, so wie
 
 [[Grafik 1]]
 
-Schwingungen sind überall: Schaukel, Uhrpendel, Stimmgabel, Gitarrensaite, Herzschlag, Autofederung, Atome im Kristall, Wechselstrom (50 Hz).""", g_sinus)
+Schwingungen sind überall: Metronom, Uhrpendel, Stimmgabel, Gitarrensaite, Herzschlag, Autofederung, Atome im Kristall, Wechselstrom (50 Hz).""", g_sinus)
 
 T('Messstation: das Fadenpendel', """**Wovon hängt die Schwingungsdauer ab?** Miss es.
 
 [[Animation pendel]]
 
-**So gehst du vor:** Stopp die Zeit für 10 Schwingungen (genauer als eine) und teile durch 10. Trag ein: Länge 1 m, dann 0,25 m, dann 2 m. Dann ändere die Masse und die Amplitude. Zum Schluss: Schaukeln am Mond.
+**So gehst du vor:** Stopp die Zeit für 10 Schwingungen (genauer als eine) und teile durch 10. Trag ein: Länge 1 m, dann 0,25 m, dann 2 m. Dann ändere die Masse und die Amplitude. Zum Schluss: dasselbe Pendel am Mond.
 
 | Länge l | 0,25 m | 1 m | 2 m |
 | T auf der Erde | 1,0 s | 2,0 s | 2,8 s |
@@ -63,9 +63,9 @@ Vierfache Länge, doppelte Schwingungsdauer: T wächst mit der **Wurzel** aus l.
 > ~ T = 2π · √(l / g)
 > l ist die Länge bis zum Schwerpunkt des Pendelkörpers. Mit l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).
 
-**g messen:** Die Formel umgestellt, g = 4π² · l / T². Mit l = 1,00 m und T = 2,01 s: g = 39,5 · 1 : 4,04 ≈ 9,8 m/s². Je länger das Pendel und je mehr Schwingungen du stoppst, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.
+**Einen Planeten mit einer Schnur vermessen:** Stellt man die Formel um, bekommt man g = 4π² · l / T². Eine Astronautin lässt auf dem Mars einen Stein an einer 1 m langen Schnur pendeln und stoppt T = 3,26 s: g = 39,5 · 1 : 10,6 ≈ **3,7 m/s²**. Je länger das Pendel und je mehr Schwingungen man stoppt, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.
 
-**Schaukeln am Mond:** g ist nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger: gemütliches Schaukeln. Im Stehen schaukelt man schneller, weil der Schwerpunkt höher liegt und das Pendel kürzer wird.""")
+**Eine Pendeluhr auf Reisen:** Am Mond ist g nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger. Die Uhr tickt in Zeitlupe: Nach einer Stunde zeigt sie erst rund 24 Minuten an. Und auf der Erde? Uhrmacher schieben die Pendelscheibe mit einer kleinen Schraube hinauf oder hinunter: Rückt der Schwerpunkt höher, ist das Pendel „kürzer“ und die Uhr geht schneller.""")
 
 A('Übung 1: Schwingungsdauer', ['s-begriffe', 'ph1-sw-pendel-tab', 's-pendel'])
 
@@ -81,17 +81,19 @@ T('Harmonisch: Schwingung und Kreisbewegung', """Beleuchtet man eine Kugel, die 
 
 ~ F_rück ≈ (m · g / l) · s
 
-Das ist ein lineares Kraftgesetz mit der „Federkonstante“ k = m · g / l. Eingesetzt in die Formel des Federpendels T = 2π · √(m / k) kürzt sich die Masse heraus: T = 2π · √(l / g). **Deshalb hängt T nicht von der Masse ab.**
+Doppelte Auslenkung, doppelte Kraft: Das Fadenpendel schwingt für kleine Winkel harmonisch. Und noch etwas steckt in der Formel: Ein doppelt so schwerer Körper wird doppelt so stark zurückgezogen, ist aber auch doppelt so träge. **Deshalb hängt T nicht von der Masse ab**, und Onkel Franz ist gleich schnell wieder da wie Mia.
 
 > **Federpendel:**
 > ~ T = 2π · √(m / k)
 > Größere Masse: langsamer. Härtere Feder: schneller. Die Amplitude spielt keine Rolle.
 
-**Beispiel:** 50 g dehnen eine Feder um 5 cm. k = 0,5 N : 0,05 m = 10 N/m. T = 6,28 · √(0,05 : 10) = 6,28 · 0,071 = 0,44 s, also f ≈ **2,3 Hz**. Vierfache Masse: T doppelt, f halb (1,1 Hz).
+**Zum Vergleichen:** Setz beim Fadenpendel statt k den Ausdruck m · g / l ein, der oben vor dem s steht. Was kürzt sich?
+
+**Beispiel:** Eine Feder mit k = 20 N/m trägt 200 g. T = 6,28 · √(0,2 : 20) = 6,28 · 0,1 ≈ 0,63 s, also f ≈ **1,6 Hz**. Soll das Pendel nur noch halb so schnell schwingen, brauchst du die vierfache Masse, also 800 g.
 
 **Nicht harmonisch** sind zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), der Herzschlag oder ein Pendel mit großer Amplitude.""")
 
-A('Übung 2: Harmonische Schwingung', ['ph1-sw-feder-tab', 'ph1-sw-harmonisch-mc', 'ph1-sw-schaukel-mc'])
+A('Übung 2: Harmonische Schwingung', ['ph1-sw-hopser-tab', 'ph1-sw-harmonisch-mc', 'ph1-sw-marsuhr-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Schwingung | Hin und Her um die Gleichgewichtslage; Elongation, Amplitude, T, f = 1/T |
@@ -99,27 +101,27 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Fadenpendel | T = 2π √(l/g): nur Länge und g, nicht Masse, nicht Amplitude |
 > | Federpendel | T = 2π √(m/k): Masse und Federhärte |
 > | g messen | g = 4π² l / T², viele Schwingungen stoppen |
-> | Schaukel am Mond | g kleiner, T um √6 länger |
+> | anderer Himmelskörper | kleineres g, längeres T (Mond: Faktor √6 ≈ 2,4) |
 
-**Rückblick:** Vater und Kind auf der Schaukel: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer **nicht** beeinflussen, und eine, die es tut.
+**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer **nicht** beeinflussen, und eine, die es tut.
 
 **Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? Lernpfad [[Lernpfad: Resonanz]].""")
 
 A('Selbsttest', ['ph1-sw-st-foucault', 'ph1-sw-st-luecke', 'ph1-sw-st-stellung-mc'])
 
 PF('schwingung', 'Pendel und Schwingungen',
-   'Schaukel, Fadenpendel mit Stoppuhr (g messen, Schaukeln am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel.',
+   'Seil am Badesee, Fadenpendel mit Stoppuhr (g auf dem Mars, Pendeluhr am Mond), harmonische Schwingung und Kreisbewegung, Kräfte am Fadenpendel, Federpendel.',
    'Schwingungen')
 PK('schwingung', 'Pendel und Schwingungen', ['s-zaehlen', 's-frequenz-graph', 'ph1-pk-sw-mond', 'ph1-pk-sw-feder', 'ph1-pk-sw-g-tab', 'ph1-pk-sw-zuord', 'ph1-pk-sw-stellung-mc'], 'Schwingungen')
 
 # =====================================================================================================================
 # SCHWINGUNGEN 2: Resonanz
 # =====================================================================================================================
-T('Warum schwappt die Suppe?', """**Du trägst einen vollen Suppenteller. Nach ein paar Schritten schaukelt die Suppe immer stärker, bis sie überschwappt.** Warum? Was glaubst du: Gehst du zu schnell, zu langsam, oder liegt es am Takt?
+T('Warum hüpft die Waschmaschine?', """**Die Waschmaschine fährt zum Schleudern hoch. Kurz rüttelt sie so wild, dass sie fast durchs Bad wandert. Dann dreht sie noch schneller, und plötzlich ist sie wieder ruhig.** Warum rüttelt sie nicht bei der höchsten Drehzahl am stärksten? Was glaubst du?
 
 [[Klick]]
 
-Es liegt am **Takt**. Die Suppe im Teller hat eine **Eigenfrequenz**, mit der sie von selbst hin- und herschwappt. Deine Schritte stoßen sie regelmäßig an. Treffen die Schritte genau diesen Takt, kommt jeder Stoß im richtigen Moment, und die Schwingung schaukelt sich auf. Gehst du schneller oder langsamer, kommen die Stöße mal passend, mal unpassend, und es bleibt ruhig.
+Es kommt nicht auf die Stärke an, sondern auf den **Takt**. Die Trommel hängt an Federn und hat eine **Eigenfrequenz**, mit der sie von selbst hin- und herschwingt. Die ungleich verteilte Wäsche gibt ihr bei jeder Umdrehung einen Stoß. Passt die Drehzahl genau zur Eigenfrequenz, kommt jeder Stoß im richtigen Moment, und die Schwingung schaukelt sich auf. Bei höherer Drehzahl kommen die Stöße zu schnell, und es wird wieder ruhig.
 
 > **Freie Schwingung:** Einmal angestoßen, schwingt ein System mit seiner **Eigenfrequenz** f₀ (Pendel: aus l und g, Feder: aus m und k). Durch Reibung nimmt die Amplitude ab (**Dämpfung**), die Frequenz bleibt gleich.
 
@@ -142,10 +144,10 @@ T('Messstation: die Resonanzkurve', """**Rege das Federpendel mit verschiedenen 
 Bei Resonanz kommt jeder Anstoß im richtigen Moment, und die Energie sammelt sich Schwingung für Schwingung an: kleine Ursache, große Wirkung.
 
 | Resonanz nützlich | Resonanz gefährlich |
-| Schaukel anschubsen | Suppenteller, Kaffeetasse |
+| Schaukel anschubsen | Waschmaschine beim Hochfahren |
 | Radio: Schwingkreis auf den Sender abgestimmt | Brücken: Tacoma 1940 (Wind), London 2000 (Gleichschritt) |
 | Instrumente, Resonanzkasten | Erdbeben und Gebäude |
-| MRT (Magnetresonanz) | Waschmaschine, Auto ohne Stoßdämpfer |
+| MRT (Magnetresonanz) | Auto ohne Stoßdämpfer |
 
 Soldaten gehen über Brücken nicht im Gleichschritt. Stoßdämpfer im Auto sind Dämpfer: Sie sorgen dafür, dass die Karosserie nach einer Bodenwelle nicht nachschwingt.
 
@@ -158,15 +160,15 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | erzwungene Schwingung | schwingt mit der Anregungsfrequenz f mit |
 > | Resonanz | f = f₀: größte Amplitude; Energie sammelt sich bei jedem Anstoß |
 > | Resonanzkurve | Amplitude über f; schmal und hoch bei schwacher, flach bei starker Dämpfung |
-> | Beispiele | Schaukel, Radio, Suppenteller, Brücken, Erdbeben, Stoßdämpfer |
+> | Beispiele | Schaukel, Radio, Waschmaschine, Brücken, Erdbeben, Stoßdämpfer |
 
-**Rückblick:** Suppenteller: Hättest du vorher gesagt, dass langsamer gehen hilft? Was hilft wirklich, und warum (zwei Möglichkeiten)?""")
+**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt (zwei Möglichkeiten)?""")
 
-A('Selbsttest', ['ph1-rs-st-teller-mc', 'ph1-rs-st-bruecke-mc', 'ph1-rs-st-stellung-mc'])
+A('Selbsttest', ['ph1-rs-st-bus-mc', 'ph1-rs-st-bruecke-mc', 'ph1-rs-st-stellung-mc'])
 
 PF('resonanz', 'Resonanz',
-   'Suppenteller und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag.',
+   'Waschmaschine und Schaukel: freie und erzwungene Schwingung, Eigenfrequenz, Dämpfung, Resonanzkurve an der Messstation, Resonanz in Technik und Alltag.',
    'Schwingungen')
-PK('resonanz', 'Resonanz', ['s-klick-schnell', 'ph1-pk-rs-daempfung-mc', 'ph1-pk-rs-schaukel', 'ph1-pk-rs-luecke', 'ph1-pk-rs-auto-tab', 'ph1-pk-rs-zuord', 'ph1-pk-rs-stellung-mc'], 'Schwingungen')
+PK('resonanz', 'Resonanz', ['s-klick-schnell', 'ph1-pk-rs-daempfung-mc', 'ph1-pk-rs-schaukel', 'ph1-pk-rs-luecke', 'ph1-pk-rs-moped-tab', 'ph1-pk-rs-zuord', 'ph1-pk-rs-stellung-mc'], 'Schwingungen')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

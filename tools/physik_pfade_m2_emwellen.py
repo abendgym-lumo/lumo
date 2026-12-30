@@ -1,7 +1,5 @@
 """Physik Modul 2, Themengebiet Elektromagnetische Wellen: Lernpfade „Elektromagnetische Wellen und das Spektrum“ und
-„Licht als Welle und Wärmestrahlung“ (30.12.2026). Themenpool 11 (11A Spektrum, Bohr und Hα, Emissions-/Absorptionsspektrum, Fraunhofer;
-11B Doppelspalt, b/L = λ/a, Gitter 1000 Linien/cm, Polarisation, optische Aktivität, LCD, Wien und Stefan-Boltzmann, Treibhauseffekt).
-Quelle: Skriptum „Elektromagnetische Wellen“ (Fassung 2026) mit Muster- und Übungsbeispielen.
+„Licht als Welle und Wärmestrahlung“ (30.12.2026). 
 Aufgaben ph2-ew-* und ph2-lw-*. Animationen spektrum, gitter, polarisation, planck. Bilder ph-emwelle, ph-doppelspalt, ph-spektren, ph-treibhaus."""
 from physik_pfade_lib import Bau
 B = Bau(2)
@@ -77,7 +75,7 @@ T('Wie Licht entsteht: Linien als Fingerabdruck', """**Nach Bohr können Elektro
 > ~ ΔE = h · f
 > Umgekehrt kann ein Atom nur Photonen mit genau passender Energie schlucken (Absorption).
 
-**Beispiel Hα:** Wasserstoff, von E₃ = −1,51 eV auf E₂ = −3,40 eV: ΔE = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rotes Licht (gemessen 656 nm).
+**Beispiel Salz in der Flamme:** Eine Prise Kochsalz färbt die Gasflamme gelb. Im Natriumatom fällt ein Elektron um ΔE = 2,10 eV = 3,36 · 10⁻¹⁹ J: f = ΔE/h = 5,07 · 10¹⁴ Hz, λ = c/f = **592 nm**, genau das Gelb alter Straßenlampen (gemessen 589 nm).
 
 [[Klick]]
 
@@ -88,26 +86,28 @@ T('Wie Licht entsteht: Linien als Fingerabdruck', """**Nach Bohr können Elektro
 | Emission (helle Linien) | leuchtendes Gas: nur die Sprünge seiner Atome |
 | Absorption (dunkle Linien) | weißes Licht durch kühleres Gas: genau diese Wellenlängen fehlen |
 
-Jedes Element hat sein eigenes Linienmuster, ein **Fingerabdruck** (Spektralanalyse). **Fraunhofer** fand 1814 über 500 dunkle Linien im Sonnenspektrum: Die kühleren Gase der Sonnenatmosphäre absorbieren. So weiß man, woraus die Sonne besteht, ohne hinzufliegen; Helium wurde so entdeckt, bevor man es auf der Erde fand. Das Atommodell dahinter kommt im Lernpfad zur Quantenphysik.
+Jedes Element hat sein eigenes Linienmuster, ein **Fingerabdruck** (Spektralanalyse).
+
+**Ein Element aus dem Himmel:** Im Sonnenlicht fehlen viele schmale Farben (Fraunhofer-Linien), weil die kühlere Gashülle der Sonne sie schluckt. 1868 fand man dort eine gelbe Linie, die zu keinem bekannten Stoff passte. Man taufte das Element nach der Sonne (griechisch helios): **Helium**. Erst 27 Jahre später fand man es auf der Erde. Das Atommodell dahinter kommt im Lernpfad zur Quantenphysik.
 
 **Mini-Experiment:** Durch eine CD (Reflexionsgitter) auf eine Energiesparlampe oder LED-Lampe schauen: Linien statt Regenbogen. Glühbirne oder Kerze: kontinuierlich.""")
 
-A('Übung 2: Photonen und Spektren', ['ph2-ew-photon', 'ph2-ew-wirkung-zuord', 'ph2-ew-fraunhofer-mc'])
+A('Übung 2: Photonen und Spektren', ['ph2-ew-photon', 'ph2-ew-wirkung-zuord', 'ph2-ew-helium-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | EM-Welle | schwingende E- und B-Felder, transversal, kein Medium, c = 3·10⁸ m/s, c = λ·f |
 > | Spektrum | Wechselstrom, Radio, Mikrowellen, IR, Licht (750 bis 380 nm), UV, Röntgen, Gamma |
 > | Photon | E = h·f = h·c/λ; 1 eV = 1,6·10⁻¹⁹ J; ionisierend ab etwa 10 eV |
-> | Linien | ΔE = h·f; Emission hell, Absorption dunkel; Fraunhofer-Linien = Fingerabdruck der Sonne |
+> | Linien | ΔE = h·f; Emission hell, Absorption dunkel; so fand man das Helium in der Sonne |
 
 **Rückblick:** Braucht Licht ein Medium? Was trägt die Welle, und warum kann Schall das nicht?
 
 **Weiter:** Streifen, Filter und glühende Körper: Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]].""")
 
-A('Selbsttest', ['ph2-ew-st-halpha-tab', 'ph2-ew-st-luecke', 'ph2-ew-st-stellung-mc'])
+A('Selbsttest', ['ph2-ew-st-quecksilber-tab', 'ph2-ew-st-luecke', 'ph2-ew-st-stellung-mc'])
 
 PF('spektrum', 'Elektromagnetische Wellen und das Spektrum',
-   'Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und Fraunhofer, Stellung nehmen zu 5G.',
+   'Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G.',
    'Elektromagnetische Wellen')
 PK('spektrum', 'Elektromagnetische Wellen und das Spektrum', ['em-radio', 'ph2-pk-ew-frequenz', 'ph2-pk-ew-photon-tab', 'em-uv', 'ph2-pk-ew-zuord', 'ph2-pk-ew-luecke', 'ph2-pk-ew-stellung-mc'], 'Elektromagnetische Wellen')
 
@@ -145,7 +145,7 @@ T('Messstation: Wellenlänge mit dem Gitter messen', """**Thomas Young, 1802:** 
 > ~ λ = a · b / L
 > a Spaltabstand bzw. Gitterkonstante, b Abstand des Maximums von der Mitte, L Schirmabstand. Alle Längen in Meter.
 
-**Beispiel:** Gitter 1000 Linien pro cm → a = 1 cm : 1000 = 10⁻⁵ m. L = 2 m, b = 12,6 cm: λ = 10⁻⁵ · 0,126 : 2 = 6,3 · 10⁻⁷ m = **630 nm** (rot). Typischer Fehler: Linien pro cm nicht in a in Metern umgerechnet.
+**Beispiel grüner Laserpointer:** Gitter mit 80 Linien pro mm → a = 1 mm : 80 = 1,25 · 10⁻⁵ m. L = 1,5 m, b = 6,4 cm: λ = 1,25 · 10⁻⁵ · 0,064 : 1,5 = 5,33 · 10⁻⁷ m = **533 nm**. Typischer Fehler: a nicht in Meter umgerechnet.
 
 | Beobachtung | Grund |
 | Gitter: scharfe Maxima | viele Spalte, Doppelspalt verschmiert |
@@ -174,7 +174,7 @@ T('Polarisation: Licht durch den Lattenzaun', """**Eine Seilwelle kommt durch ei
 
 > **Mini-Experiment:** Polarisations-Sonnenbrille vor Laptop oder Handy halten und drehen: Der Bildschirm wird dunkel. Zwei Polbrillen gekreuzt: schwarz. Dazwischen ein Stück Klarsichtfolie oder Plastiklineal: bunte Spannungsmuster.""")
 
-A('Übung 2: Polarisation', ['ph2-lw-polfilter-mc', 'ph2-lw-lcd-luecke', 'ph2-lw-transversal-mc'])
+A('Übung 2: Polarisation', ['ph2-lw-polfilter-mc', 'ph2-lw-zucker-luecke', 'ph2-lw-transversal-mc'])
 
 T('Messstation: Jeder Körper strahlt', """**Ein Tisch strahlt, eine Glühbirne strahlt, die Sonne strahlt:** alles Wärmestrahlung, nur bei verschiedener Temperatur. Welche Wellenlängen wie stark vorkommen, zeigt die **Planck-Kurve**.
 
@@ -196,11 +196,11 @@ T('Messstation: Jeder Körper strahlt', """**Ein Tisch strahlt, eine Glühbirne 
 | Sonne, 5800 K | 500 nm, Maximum im Sichtbaren, dazu IR und UV |
 | Rigel, 12 000 K | 240 nm, Maximum im UV, erscheint bläulich-weiß |
 
-**Sterntemperatur:** Spektrum aufnehmen, λ_max ablesen, T = b/λ_max. Aldebaran: 750 nm → **3870 K**, kühler als die Sonne, rötlich.
+**Fieber messen mit Infrarot:** Das Ohrthermometer berührt das Trommelfell nicht, es misst dessen Wärmestrahlung. Dasselbe klappt über Lichtjahre: Der rötliche Stern Aldebaran strahlt bei 750 nm am stärksten, T = b/λ_max = 2,9 · 10⁻³ : 7,5 · 10⁻⁷ = **3870 K**. Kühler als die Sonne.
 
 **Mensch:** Haut 33 °C = 306 K, Raum 20 °C = 293 K, 1,4 m²: P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) ≈ **111 W**. Darum friert man unbekleidet schon bei 20 °C.""")
 
-A('Übung 3: Strahlungsgesetze', ['ph2-lw-wien-tab', 'ph2-lw-stefan', 'ph2-lw-stern-mc'])
+A('Übung 3: Strahlungsgesetze', ['ph2-lw-wien-tab', 'ph2-lw-stefan', 'ph2-lw-schmied-mc'])
 
 T('Strahlungsbilanz der Erde und Treibhauseffekt', """**Die Erde bekommt kurzwellige Strahlung von der Sonne und gibt langwellige Infrarotstrahlung ab.** Im Gleichgewicht ist beides gleich groß.
 
@@ -212,13 +212,9 @@ Ohne Atmosphäre läge die Gleichgewichtstemperatur bei **−18 °C**. Tatsächl
 
 **Anthropogen:** Verbrennen von Kohle, Öl und Gas, Landwirtschaft und Industrie verstärken den Effekt. Die Mitteltemperatur liegt heute schon gut 1 °C über der vorindustriellen.
 
-| Gas | 1750 → 2024 (ppm) | Wirksamkeit pro kg |
-| CO₂ | 278 → 424 | 1 |
-| Methan CH₄ | 0,73 → 1,94 | 28 |
-| Lachgas N₂O | 0,27 → 0,34 | 270 |
-| FCKW-12 | 0 → 0,0005 | über 10 000 |
+**CO₂ auf dem Berg:** Auf dem Mauna Loa (Hawaii) wird die Luft seit 1958 laufend gemessen, bei uns auch am Sonnblick. 1960 waren es 317 ppm (Teile pro Million), heute rund 424 ppm, vor der Industrialisierung 280 ppm.
 
-CO₂ ist um die Hälfte gestiegen, Methan auf mehr als das 2,5-Fache. Der Strahlungsantrieb seit 1750: CO₂ +2,3 W/m², Methan +0,6 W/m² (IPCC). Zum Vergleich: Die Sonne liefert im Mittel 340 W/m², davon werden 30 % reflektiert.
+**Die Kuh und das Auto:** Treibhausgase wirken verschieden stark. 1 kg Methan heizt über 100 Jahre gerechnet wie 28 kg CO₂, 1 kg Lachgas wie 270 kg. Eine Milchkuh rülpst im Jahr etwa 100 kg Methan, das entspricht 2800 kg CO₂. Ein Auto mit 160 g CO₂ pro km kommt damit **17 500 km** weit.
 
 **Stellung nehmen:** „CO₂ ist nur 0,04 % der Luft, so wenig kann nichts bewirken.“ Argumentiere mit der Absorption: Stickstoff und Sauerstoff (99 %) absorbieren kein Infrarot, CO₂ schon. Welche Rolle spielt die Menge, welche die Eigenschaft?""")
 
@@ -228,7 +224,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Polarisation | nur Transversalwellen; gekreuzte Filter dunkel; Reflexion, optische Aktivität, LCD |
 > | Wien | λ_max = b/T, b = 2,9·10⁻³ K·m; Sterntemperatur aus dem Spektrum |
 > | Stefan-Boltzmann | P = σ·A·T⁴; doppelte Temperatur, 16-fache Leistung |
-> | Treibhaus | Sonnenlicht rein, Infrarot teilweise zurück; −18 °C ohne, +15 °C mit; CO₂ 278 → 424 ppm |
+> | Treibhaus | Sonnenlicht rein, Infrarot teilweise zurück; −18 °C ohne, +15 °C mit; CO₂ 280 → 424 ppm |
 
 **Rückblick:** Die zwei Taschenlampen: Welches Wort hat gefehlt, damit Streifen entstehen?
 

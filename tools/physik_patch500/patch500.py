@@ -24,4 +24,13 @@ if '/* patch500 */' in s:
     s = re.sub(r'/\* patch500 \*/[^\n]*\n', lambda m: CSS, s, count=1)
 else:
     a = '.zv-d{margin:0;padding:8px 12px;'; assert s.count(a) == 1, 'Marke CSS'; s = s.replace(a, CSS + a)
+# Bankaufgabe rt-myon-mc: dieselben Zahlen wie im Lernpfad
+BANK = [
+ ('Myonen entstehen in etwa 20 km Höhe und zerfallen nach rund 2 µs. Ohne Relativitätstheorie kämen sie nur etwa 600 m weit. Trotzdem misst man viele am Erdboden. Warum?',
+  'Durch deine Hand fliegt etwa jede Sekunde ein Myon. Entstanden ist es rund 10 km über dir, und es lebt nur 2,2 µs. In dieser Zeit schafft es klassisch gerechnet keine 700 m. Wieso ist es trotzdem da?'),
+ ('das Myon lebt bei v = 0,9997 · c rund 41-mal länger und kommt etwa 24,6 km weit. Sicht des Myons: Längenkontraktion, die 20 km sind auf 0,49 km verkürzt.',
+  'das Myon lebt bei v = 0,998 · c rund 16-mal länger und kommt etwa 10,4 km weit. Sicht des Myons: Längenkontraktion, die 10 km sind auf 0,63 km verkürzt.'),
+]
+for a, b in BANK:
+    assert s.count(a) + s.count(b) == 1, a[:40]; s = s.replace(a, b)
 open(M, 'w', encoding='utf-8').write(s); print('patch500 ok')

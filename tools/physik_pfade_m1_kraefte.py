@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Kräfte: Lernpfade „Newtons Gesetze“ und „Kräfte im Alltag“ (30.12.2026).
-Themenpool 2 (Newton'sche Gesetze und Kräfte; Pool-Fragen sinngemäß und unmarkiert eingebaut).
+Newton'sche Gesetze und Kräfte.
 Aufgaben: tools/physik_m1.js (ph1-nw-*, ph1-kr-*, ph1-pk-nw-*, ph1-pk-kr-*). Animationen kraftwagen, abstoss, feder, wippe (ph500.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -41,31 +41,35 @@ Doppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Z
 > ~ F = m · a
 > Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt: 1 N = 1 kg · m/s². Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).
 
-**Beispiel Gepard:** 60 kg, von 0 auf 28 m/s in 8 s, also a = 28 : 8 = 3,5 m/s². Kraft: F = 60 · 3,5 = **210 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht 4200 N.
+**Beispiel Straßenbahn:** Eine Bim (40 t = 40 000 kg) fährt in 10 s von 0 auf 36 km/h (10 m/s) an, also a = 10 : 10 = 1 m/s². Kraft: F = 40 000 · 1 = **40 000 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht nur 1200 N.
 
 **Messunsicherheit:** Mit der Handstoppuhr liegst du leicht um 0,2 s daneben. Bei 1,41 s sind das 14 %, und weil t im Quadrat steht, wird a um fast 30 % falsch. Deshalb misst man mit Lichtschranken oder über eine längere Strecke.""")
 
-A('Übung 1: Trägheit und F = m · a', ['ph1-nw-puck-mc', 'k-newton', 'ph1-nw-gepard-tab'])
+A('Übung 1: Trägheit und F = m · a', ['ph1-nw-puck-mc', 'k-newton', 'ph1-nw-scooter-tab'])
 
-T('Kräfte treten immer paarweise auf', """**Raumstation:** Du schwebst in der Raumstation und drückst dich von einem doppelt so schweren Kollegen ab. Fliegt ihr gleich schnell auseinander? Was glaubst du?
+T('Kräfte treten immer paarweise auf', """**Eislaufplatz:** Tom und Mia stehen einander auf dem Eis gegenüber. Tom schubst Mia weg, Mia hält nur die Hände hin. Bleibt Tom stehen? Was glaubst du?
 
 [[Animation abstoss]]
 
-**Probiere:** Stell Mia auf 60 kg (gleich schwer wie Tom), dann auf 120 kg, dann auf 30 kg. Wer fliegt schneller weg?
+**Probiere:** Stell Mia auf 60 kg (gleich schwer wie Tom), dann auf 90 kg, dann auf 30 kg. Wer gleitet schneller weg?
 
 [[Klick]]
 
-Die Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit der Mia Tom wegdrückt (auch wenn nur einer aktiv drückt). Die doppelte Masse bekommt mit derselben Kraft die **halbe Beschleunigung** und fliegt halb so schnell weg. Du wirst also doppelt so schnell wie der Kollege.
+Nein, Tom gleitet rückwärts. Die Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit der Mia Tom wegdrückt, auch wenn nur einer aktiv drückt. Wie schnell jeder wird, hängt dann von der Masse ab: Mit derselben Kraft bekommt der Leichtere die größere Beschleunigung (a = F : m).
 
 > **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt Körper A auf Körper B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.
 
 **Rückstoß:** Die Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne. Beim Gehen drückst du den Boden nach hinten, der Boden schiebt dich nach vorne (auf Eis klappt das schlecht). Beim Schwimmen drückst du Wasser nach hinten.
 
-**Die Levis-Pferde:** Zwei Pferde ziehen an einer Hose. Macht es einen Unterschied, wenn nur ein Pferd zieht und die Hose an einem Pflock hängt? **Nein.** Der Pflock zieht mit genau der Kraft zurück, mit der das Pferd zieht, genauso wie das zweite Pferd. Die Hose spürt in beiden Fällen dieselbe Spannung.
+**Was zeigt der Kraftmesser?** Eine Federwaage liegt am Tisch. Links und rechts führt je eine Schnur über eine Rolle, an jeder hängt 1 kg (10 N). Zeigt die Waage 0 N, 10 N oder 20 N? Tippt zuerst alle.
+
+[[Klick]]
+
+**10 N**, genau wie wenn man sie an einen Haken hängt und unten 1 kg dranhängt. Auch der Haken muss ja mit 10 N dagegenhalten, sonst würde die Waage herunterfallen. Ohne Gegenkraft kann man an nichts ziehen.
 
 **Typischer Einwand:** „Wenn Kraft und Gegenkraft immer gleich groß sind, warum bewegt sich dann überhaupt etwas?“ Weil sie an verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias. Keiner spürt beide.""")
 
-A('Übung 2: Wechselwirkung', ['ph1-nw-raumstation-mc', 'ph1-nw-pferde-mc', 'k-wechsel'])
+A('Übung 2: Wechselwirkung', ['ph1-nw-boote-mc', 'ph1-nw-apfel-mc', 'k-wechsel'])
 
 T('Kräfte addieren: das Gleichgewicht', """Kraft ist ein **Vektor**: Sie hat Betrag und Richtung. Wirken mehrere Kräfte auf einen Körper, zählt nur ihre Summe, die **resultierende Kraft**.
 
@@ -75,11 +79,11 @@ T('Kräfte addieren: das Gleichgewicht', """Kraft ist ein **Vektor**: Sie hat Be
 
 **Achtung, zwei verschiedene Dinge:** Kräfte im Gleichgewicht wirken auf **denselben** Körper (Buch: Gewichtskraft und Stützkraft). Kraft und Gegenkraft wirken auf **verschiedene** Körper (Buch drückt Tisch, Tisch drückt Buch).
 
-**Fallschirmsprung in Kräften** (Reflexionsfrage): Nach dem Absprung ist die Gewichtskraft größer als der Luftwiderstand, die Springerin wird schneller. Der Luftwiderstand wächst, bis er gleich groß ist: Endgeschwindigkeit (rund 50 m/s), a = 0. Schirm auf: Der Luftwiderstand ist jetzt größer als die Gewichtskraft, sie wird gebremst, bis bei rund 5 m/s wieder Gleichgewicht herrscht.
+**Radfahren in Kräften:** Beim Losfahren ist die Antriebskraft größer als Rollreibung und Luftwiderstand, du wirst schneller. Der Luftwiderstand wächst mit dem Tempo, bis sich die Kräfte aufheben: Du trittst weiter gleich fest, wirst aber nicht mehr schneller (a = 0). Hörst du auf zu treten, bleiben nur die bremsenden Kräfte übrig, du wirst langsamer.
 
 **Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Rechne nach: 30 km/h sind 8,3 m/s. Beim Aufprall bleibt das Auto stehen, du fliegst wegen deiner Trägheit mit 8,3 m/s weiter, bis dich Lenkrad oder Scheibe stoppen. Das entspricht einem Sturz aus 3,5 m Höhe (erster Stock). Was antwortest du? Nenne das Newtonsche Gesetz, das dahintersteckt.""")
 
-A('Übung 3: Gleichgewicht und Bremsen', ['ph1-nw-gleichgewicht-luecke', 'ph1-nw-fallschirm-mc', 'ph1-nw-bremskraft'])
+A('Übung 3: Gleichgewicht und Bremsen', ['ph1-nw-gleichgewicht-luecke', 'ph1-nw-tempomat-mc', 'ph1-nw-bremskraft'])
 
 T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 > | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleichförmig geradlinig weiter; Maß ist die Masse |
@@ -95,7 +99,7 @@ T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 A('Selbsttest', ['ph1-nw-st-tischtuch-mc', 'ph1-nw-st-zug-tab', 'ph1-nw-st-gurt-mc'])
 
 PF('newton', 'Newtons Gesetze',
-   'Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden.',
+   'Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Straßenbahn und Kraftmesser.',
    'Kräfte')
 PK('newton', 'Newtons Gesetze', ['k-traegheit', 'ph1-pk-nw-rad', 'ph1-pk-nw-luecke', 'ph1-pk-nw-rakete-mc', 'ph1-pk-nw-lift-klick', 'ph1-pk-nw-tab', 'ph1-pk-nw-stellung-mc'], 'Kräfte')
 
@@ -132,11 +136,11 @@ Alle Punkte liegen auf einer **Geraden durch den Ursprung**: Doppelte Kraft, dop
 
 Mit dieser Geraden wird aus einer Feder ein **Kraftmesser**: Skala in Newton statt in Zentimetern. Jede Personenwaage, jede Küchenwaage arbeitet so.
 
-**Beispiel Autofeder:** Ein Schüler (40 kg, also 400 N) drückt eine ausgebaute Autofeder 2 cm zusammen. k = 400 N : 0,02 m = **20 000 N/m**. Vier solche Federn tragen ein Auto. Wird es mit 480 kg beladen, trägt jede Feder 120 kg = 1200 N mehr und gibt um 1200 : 20 000 = 0,06 m = **6 cm** nach.
+**Beispiel Mountainbike:** Du stützt dich mit 300 N auf den Lenker, die Federgabel sinkt 3 cm ein. k = 300 N : 0,03 m = **10 000 N/m**. Bei der Landung nach einem Sprung drücken 1000 N: x = 1000 : 10 000 = 0,1 m = **10 cm**. Hat die Gabel nur 8 cm Federweg, schlägt sie durch.
 
 **Messunsicherheit:** Am Maßstab liest du auf etwa 0,2 cm genau ab. Bei 5 cm Dehnung sind das 4 %, bei 25 cm nur noch 0,8 %. Deshalb nimmt man zum Bestimmen von k möglichst große Massen (ohne die Feder zu überdehnen) oder die Steigung der Geraden durch alle Punkte.""")
 
-A('Übung 1: Gewicht und Feder', ['k-luecke', 'ph1-kr-feder-tab', 'k-mond'])
+A('Übung 1: Gewicht und Feder', ['k-luecke', 'ph1-kr-kueche-tab', 'k-mond'])
 
 T('Kräfte zerlegen: schiefe Ebene und Reibung', """Genauso wie man zwei Kräfte zu einer zusammensetzt, kann man eine Kraft in zwei Teile **zerlegen**. Das braucht man auf jeder Rampe, Skipiste und Straße mit Gefälle.
 
@@ -148,7 +152,7 @@ Nur die **Hangabtriebskraft** F_H beschleunigt den Schlitten bergab. Die **Norma
 > ~ F_R = μ · F_N
 > μ („mü“) ist die **Reibungszahl**, sie hängt von den beiden Oberflächen ab. **Haftreibung** (nichts rutscht) ist größer als **Gleitreibung** (es rutscht), und **Rollreibung** ist viel kleiner als beide.
 
-| Reifen auf | Asphalt trocken | Asphalt nass | Schnee | Eis |
+| Straße | trocken | nass | Schnee | Eis |
 | μ | 0,8 | 0,5 | 0,2 | 0,1 |
 
 Reibung ist oft **störend** (Maschinen, Luftwiderstand, Energieverlust), aber ohne sie geht nichts: Gehen, Bremsen, Lenken, ein Knoten, eine Schraube, alles funktioniert nur mit Reibung. ABS verhindert, dass die Räder blockieren, weil rollende Reifen (Haftreibung) besser bremsen als rutschende (Gleitreibung).
