@@ -306,6 +306,15 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes .anim-seite .anim-box::after{content:'';grid-column:2;grid-row:10;align-self:end;height:46px}
 .praes .anim-gross .anim-box .anim-ctl button,.praes .anim-gross .anim-box .anim-ctl label{font-size:.75em}
 .praes .anim-gross:not(.anim-seite) .par-info,.praes .anim-gross:not(.anim-seite) .anim-info{margin-right:170px}
+/* patch_skizze_praes */.praes .graph:has(>.anim-gb){position:relative}.praes .graph>.anim-gb,.praes .skizze>.anim-gb{position:absolute;top:-20px;right:-10px;z-index:1;min-width:40px;min-height:32px;padding:1px 9px;font-size:19px;line-height:1;border-radius:10px;background:#fff;color:#1d2b53;border:2px solid #1d2b53}
+.praes .skizze:has(>.anim-gb){position:relative}
+.praes .bild-gross.bild-gross.bild-gross{position:fixed;inset:0;width:100vw!important;height:100vh;max-width:none!important;max-height:none;margin:0!important;border:0;box-sizing:border-box;padding:14px 20px;background:var(--bg);color:var(--ink);overflow:auto;float:none}
+.praes .bild-gross.bild-gross>svg{display:block;width:var(--gw)!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0 auto}
+.praes .bild-gross>.pcap{margin:8px 0 0;text-align:center}@media(min-width:900px){.praes .bild-gross>.pcap{margin:8px 190px 0}}
+.praes .bild-gross.bild-gross>.anim-gb{position:fixed;top:auto;bottom:14px;right:16px;font-size:17px;padding:6px 14px}
+.inkneb{clear:both;display:grid;gap:18px;margin:14px 0 12px}.inkneb>*{min-width:0}.inkneb>.inkbox{margin:0}
+.praes .task.rtx .inkneb>.pgraph.pgraph{float:none;width:auto;margin:0;visibility:visible}
+@media(min-width:900px){.praes .inkneb>.graph:not(.bild-gross)>svg{width:min(100%,calc(64vh*var(--sv,9)))}.inkneb{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -26191,25 +26200,32 @@ function animRuhig(el){const box=el.querySelector('.anim-box');if(!box)return;
   const inf=[...box.children].filter(e=>e.matches('.par-info,.anim-info'));if(!inf.length)return;
   [...box.children].filter(e=>e.matches('.anim-ctl')&&inf[0].compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING).forEach(e=>box.insertBefore(e,inf[0]));
   inf.forEach(e=>aTextRuhig?.observe(e))}
-const aGross=()=>document.querySelector('.anim.anim-gross');
+const aGross=()=>document.querySelector('.anim.anim-gross,.bild-gross');
 function animGrossKnopf(el){if(!el.closest('.praes')||!el.showPopover)return;const b=document.createElement('button');b.type='button';b.className='anim-gb';
   b.addEventListener('click',()=>el.classList.contains('anim-gross')?aGrossZu():aGrossAuf(el));el.prepend(b);aGrossText(b,false)}
-function aGrossText(b,auf){b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':'Animation vergrößern')}
+/* patch_skizze_praes: gleicher Knopf an Bildern, Diagrammen und Lösungsskizzen (ein SVG, keine eigene Bedienung) */
+function bildGrossKnopf(){if(!st.praes)return;document.querySelectorAll('.praes .graph:not(.anim):not(.gi):not([data-gb]),.praes .skizze:not([data-gb])').forEach(el=>{
+  if(!el.showPopover||el.parentElement.closest('[data-gb]')||el.querySelectorAll(':scope>svg').length!==1||el.querySelector('button,input,select,canvas'))return;
+  el.dataset.gb='1';const b=document.createElement('button');b.type='button';b.className='anim-gb';b.addEventListener('click',()=>el.classList.contains('bild-gross')?aGrossZu():aGrossAuf(el));el.prepend(b);aGrossText(b,false,1)})}
+function aGrossText(b,auf,bild){if(bild||b.parentElement?.dataset.gb){b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Zeichnung vergrößern';b.setAttribute('aria-label',auf?'Zeichnung verkleinern':'Zeichnung vergrößern');return}
+  b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':'Animation vergrößern')}
 function aGrossAuf(el){if(aGross())return;const pr=el.closest('.praes'),b=el.querySelector('.anim-gb');
-  el._y=pr.scrollTop;const p=document.createElement('div');p.className='pgraph';p.style.height=el.offsetHeight+'px';p.setAttribute('aria-hidden','true');el.after(p);el._platz=p;
+  el._y=pr.scrollTop;const p=document.createElement('div');p.className=el.dataset.gb?el.className:'pgraph';if(el.dataset.gb){p.style.cssText=el.style.cssText;p.style.width=el.offsetWidth+'px'}p.style.height=el.offsetHeight+'px';p.setAttribute('aria-hidden','true');el.after(p);el._platz=p;
   el._inert=[];for(let e=el;e!==pr;e=e.parentElement)[...e.parentElement.children].forEach(x=>{if(x!==e&&!x.inert){x.inert=true;el._inert.push(x)}});
-  el.popover='manual';el.classList.add('anim-gross');el.showPopover();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vergrößerte Animation');
+  el.popover='manual';el.classList.add(el.dataset.gb?'bild-gross':'anim-gross');el.showPopover();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',el.dataset.gb?'Vergrößerte Zeichnung':'Vergrößerte Animation');
   aGrossText(b,true);aGrossPass();b.focus({preventScroll:true})}
-function aGrossZu(){const el=aGross();if(!el)return;const b=el.querySelector('.anim-gb');el.hidePopover();el.classList.remove('anim-gross','anim-seite');el.removeAttribute('popover');['role','aria-modal','aria-label'].forEach(a=>el.removeAttribute(a));
+function aGrossZu(){const el=aGross();if(!el)return;const b=el.querySelector('.anim-gb');el.hidePopover();el.classList.remove('anim-gross','anim-seite','bild-gross');el.removeAttribute('popover');['role','aria-modal','aria-label'].forEach(a=>el.removeAttribute(a));
   el.style.removeProperty('--gw');el._platz.remove();el._inert.forEach(x=>{x.inert=false});aGrossText(b,false);b.focus({preventScroll:true});el.closest('.praes').scrollTop=el._y}
 /* größte Breite --gw, bei der alles ohne Scrollen auf den Bildschirm passt */
-function aGrossPass(){const el=aGross();if(!el)return;const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas')?.getBoundingClientRect().width||0;
+function aGrossPass(){const el=aGross();if(!el)return;
+  if(el.dataset.gb){const v=el.querySelector(':scope>svg').viewBox.baseVal,c=el.querySelector(':scope>.pcap'),h=Math.max(c?c.offsetHeight+12:0,56);el.style.setProperty('--gw',Math.floor(Math.min(el.clientWidth-40,(el.clientHeight-30-h)*v.width/v.height))+'px');return}
+  const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas')?.getBoundingClientRect().width||0;
   const passt=()=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&box.scrollWidth<=box.clientWidth+1;
   const suche=seite=>{el.classList.toggle('anim-seite',seite);let a=240,z=el.clientWidth;const setz=w=>el.style.setProperty('--gw',w+'px');setz(a);if(!passt())return{w:a,b:0};
     while(z-a>4){const m=(a+z)/2;setz(m);if(passt())a=m;else z=m}setz(a);return{w:a,b:bild()}};
   const s=suche(true),u=suche(false),seite=s.b>u.b;el.classList.toggle('anim-seite',seite);el.style.setProperty('--gw',(seite?s:u).w+'px')}
 window.addEventListener('resize',aGrossPass);
-{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
+{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart();bildGrossKnopf()})}).observe(document.documentElement,{childList:true,subtree:true})}
 function animCanvas(box,w,h){const c=document.createElement('canvas'),r=box.closest('.praes')?3:Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
 function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
 function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
@@ -35008,7 +35024,7 @@ const BILDER={
 /* patch300: wie augenpaare, aber neben dem Text (M5; M6 behält die alte Fassung) */
 BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
-  return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
+  return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild" data-bild="${esc(n)}"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -35149,6 +35165,16 @@ const INK_V=/(^|[.:!]\s+)(Berechne|Bestimme|Löse|Ermittle|Zeige|Gib|Skizziere|Z
 function inkIsQ(q){const t=q.textContent.replace(/✎/g,'').trim();if(INK_NQ.test(t))return false;return/\?\s*$/.test(t)||[...q.querySelectorAll('b')].some(b=>b.textContent.includes('?'))||INK_V.test(t)}
 /* Ende des Teils, der zusammen mit der Frage sichtbar ist (Angaben, Grafik); dahinter kommt die Fläche */
 function inkEnd(q,ps){let a=q;for(let n=a.nextElementSibling;n;n=a.nextElementSibling){if(n.matches('.klk,.merke,.rech,.inkbox,.inkanker')||ps.includes(n)||ps.some(x=>n.contains(x)))break;a=n}return a}
+/* patch_skizze_praes (Johannes 30.12., 9:44): Kommt die Zeichnung zur Frage erst mit der Lösung, steht sie bei offener Schreibfläche trotzdem da,
+   links neben der Fläche. Von selbst nur, wenn sie das Ergebnis nicht verrät: Name in INK_ZEIG oder zeig:true am Bild. Sonst (auch Diagramme und
+   Animationen) blendet sie der Knopf „Skizze“ in der Leiste der Fläche ein. */
+const INK_ZEIG=new Set('py-gleich py-quader py-punkte qg-spielplatz qf-bogen tr-leiter2 tr2-hoehentiefe tr2-schild tr2-giebel tr2-rechteck tr2-grund tr2-hoehe tr-beziehung zimmer zimmer-flug laenge spielfeld ufer nv-herleitung seilbahn drohnekran zweiboote wf-riesenrad ex-tab-opa'.split(' '));
+const INK_BSYM=inkSvg('<rect x="2" y="3" width="16" height="14" rx="2"/><path d="M4.5 14.5l4-6 3 4 2-2.5 2.5 4.5z"/>');
+function inkSkizze(rt,q,end,ps){for(const e of rt.querySelectorAll('.pgraph,.merke,p,.inkanker')){if(end.contains(e)||!(end.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING))continue;
+  if(e.matches('.merke')||ps.includes(e))return null;if(e.matches('.pgraph'))return e.closest('.klk')!==q.closest('.klk')&&!/^portraet/.test(e.dataset.bild||'')?e:null}return null}
+function inkNeb(k,bx,b){const n=b.dataset.bild,an=st.inkBild?.[k]??(n?!!(INK_ZEIG.has(n)||BILDER[n]?.zeig):false),lab=an?'Skizze ausblenden':'Skizze zeigen';
+  bx.querySelector('[data-act="inkE"]')?.insertAdjacentHTML('beforebegin',`<button type="button" data-act="inkB" data-v="${esc(k)}" data-an="${an?1:''}" aria-pressed="${an}" aria-label="${lab}" title="${lab}">${INK_BSYM}</button>`);
+  if(!an)return;const g=document.createElement('div');g.className='inkneb';bx.before(g);g.append(b,bx);const v=b.querySelector(':scope>svg')?.viewBox.baseVal;if(v?.height)b.style.setProperty('--sv',(v.width/v.height).toFixed(3))}
 /* Höhe einer neuen Fläche (Tausendstel der Breite) nach der verborgenen Lösung: Rechenzeilen zählen voll, Erklärsätze wenig */
 function inkSoll(q,end,ps){const rt=q.closest('.task.rtx');if(!rt)return 380;let n=0;
   const bl=[...rt.querySelectorAll('p,.rech,.merke,table.ptab,.inkanker')].filter(e=>!e.parentElement.closest('.merke,.pgraph,.rech,.inkbox'));
@@ -35162,8 +35188,8 @@ function inkPlace(){
   document.querySelectorAll('.inkbox.inkauf:not(.inkmc)').forEach(bx=>{const stp=bx.parentElement;if(stp.classList.contains('inkon'))return;const t=stp.querySelector('.task');if(!t)return;let a=t;while(a.nextElementSibling&&a.nextElementSibling!==bx&&/graph|gtw|fig|quelle/.test(a.nextElementSibling.className||''))a=a.nextElementSibling;a.after(bx)});
   if(!S.canTeach)return;const pf=st.pfade.find(x=>x.id===st.curPf);if(!pf)return;const i=Math.min(st.curS,pf.schritte.length-1);if(pf.schritte[i]?.typ!=='text')return;
   document.querySelectorAll('.task.rtx').forEach(rt=>{const ank=[...rt.querySelectorAll('.inkanker')];const ps=ank.length?ank:[...rt.querySelectorAll('p')].filter(q=>!q.closest('.merke,.pgraph,.inkbox')&&inkIsQ(q));const all=[...rt.querySelectorAll('p,.inkanker')];
-    ps.forEach(q=>{if(q.dataset.inkdone)return;q.dataset.inkdone='1';const k=pf.id+'|'+i+'|p'+all.indexOf(q);const end=q.classList.contains('inkanker')?q:inkEnd(q,ps);if(st.inkOpen?.[k])end.insertAdjacentHTML('afterend',inkBox(k,''));
-      const h=inkBtn(k).replace('class="inkbtn"','class="inkbtn inkq" data-inkh="'+inkSoll(q,end,ps)+'"');if(q.classList.contains('inkanker'))q.insertAdjacentHTML('afterbegin',h);else q.insertAdjacentHTML('beforeend',h)})})}
+    ps.forEach(q=>{if(q.dataset.inkdone)return;q.dataset.inkdone='1';const k=pf.id+'|'+i+'|p'+all.indexOf(q);const end=q.classList.contains('inkanker')?q:inkEnd(q,ps);const sk=st.praes&&st.inkOpen?.[k]?inkSkizze(rt,q,end,ps):null;if(st.inkOpen?.[k])end.insertAdjacentHTML('afterend',inkBox(k,''));
+      const h=inkBtn(k).replace('class="inkbtn"','class="inkbtn inkq" data-inkh="'+inkSoll(q,end,ps)+'"');if(q.classList.contains('inkanker'))q.insertAdjacentHTML('afterbegin',h);else q.insertAdjacentHTML('beforeend',h);if(sk)inkNeb(k,end.nextElementSibling,sk)})})}
 /* Zeiger auf der Fläche: kleiner Punkt in der Stiftfarbe wie in OneNote, Radierer = Kreis (Johannes 23.12.: Fadenkreuz stört beim Schreiben) */
 function inkCur(){const s=INKC.er?"<circle cx='9' cy='9' r='7' fill='white' stroke='%23555' stroke-width='1.5'/>":"<circle cx='4' cy='4' r='3' fill='"+INKC.c.replace('#','%23')+"'/>",n=INKC.er?18:8;
   document.documentElement.style.setProperty('--inkcur',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${n}' height='${n}'%3E${s.replace(/</g,'%3C').replace(/>/g,'%3E')}%3C/svg%3E") ${n/2} ${n/2}, default`)}
@@ -35201,7 +35227,7 @@ function inkSnap(a,p){const G=INKC.g||INK_G,g=v=>{const r=Math.round(v/G)*G;retu
 function inkErase(d,p){const R2=14*14,n=d.s.length;const nah=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;return(a[0]+t*dx-p[0])**2+(a[1]+t*dy-p[1])**2<R2};d.s=d.s.filter(q=>!inkZug(q).some(Z=>Z.some((a,i)=>nah(a,Z[i+1]||a))));return d.s.length!==n}
 function inkSave(k){const d=INK[k];if(!d)return;clearTimeout(d._t);d._t=setTimeout(()=>{const o={id:k,h:d.h,s:d.s};Promise.resolve().then(()=>inkPut(k,o)).catch(e=>toast('Notiz nicht gespeichert: '+(e?.message||e)))},400)}
 function inkInit(){inkPlace();document.querySelectorAll('canvas.ink').forEach(cv=>{const k=cv.dataset.ink,d=INK[k]||(INK[k]={id:k,h:380,s:[]});const W=cv.clientWidth;if(!W)return;
-  const box=cv.closest('.inkbox'),side=box&&getComputedStyle(box).position==='sticky';let H=Math.round(W*d.h/1000);if(W<600&&H<260)H=260;if(side){const top=cv.getBoundingClientRect().top-box.getBoundingClientRect().top,hint=box.querySelector('.inkhint')?.offsetHeight||0,av=window.innerHeight-(parseFloat(getComputedStyle(box).top)||12)-top-hint-30;if(av>H)H=Math.round(av)}const op=box?.classList.contains('inkmc')&&W<window.innerWidth*.7&&box.parentElement.querySelector('.inkmcl .opts');if(op)H=Math.max(H,Math.round(op.getBoundingClientRect().bottom-cv.getBoundingClientRect().top));const r=window.devicePixelRatio||1;cv.style.height=H+'px';cv.width=Math.round(W*r);cv.height=Math.round(H*r);const x=cv.getContext('2d');x.setTransform(r*W/1000,0,0,r*W/1000,0,0);inkDraw(cv,x,d);
+  const box=cv.closest('.inkbox'),side=box&&getComputedStyle(box).position==='sticky';let H=Math.round(W*d.h/1000);if(W<600&&H<260)H=260;if(side){const top=cv.getBoundingClientRect().top-box.getBoundingClientRect().top,hint=box.querySelector('.inkhint')?.offsetHeight||0,av=window.innerHeight-(parseFloat(getComputedStyle(box).top)||12)-top-hint-30;if(av>H)H=Math.round(av)}const op=box?.classList.contains('inkmc')&&W<window.innerWidth*.7&&box.parentElement.querySelector('.inkmcl .opts');if(op)H=Math.max(H,Math.round(op.getBoundingClientRect().bottom-cv.getBoundingClientRect().top));const nb=box?.parentElement.matches('.inkneb')&&box.previousElementSibling;if(nb&&nb.getBoundingClientRect().right<=box.getBoundingClientRect().left+1)H=Math.max(H,Math.min(Math.round(nb.offsetHeight),Math.round(window.innerHeight*.75)));const r=window.devicePixelRatio||1;cv.style.height=H+'px';cv.width=Math.round(W*r);cv.height=Math.round(H*r);const x=cv.getContext('2d');x.setTransform(r*W/1000,0,0,r*W/1000,0,0);inkDraw(cv,x,d);
   let cur=null;const pt=e=>{const b=cv.getBoundingClientRect();return[Math.round((e.clientX-b.left)*10000/b.width)/10,Math.round((e.clientY-b.top)*10000/b.width)/10]};
   const prs=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:null;const r2=v=>Math.round(v*100)/100;
   cv.onpointerdown=e=>{if(e.button>0&&e.button!==5)return;if(inkFZu()){e.preventDefault();return}INKC.g=inkG(cv.clientWidth||1000);if(e.pointerType==='pen')INKC.pen=true;if(cur||(INKC.pen&&e.pointerType==='touch')){e.preventDefault();return}try{cv.setPointerCapture(e.pointerId)}catch(_){}const er=INKC.er||e.button===5||(e.buttons&32)>0;const p0=pt(e),pr0=prs(e);cur={id:e.pointerId,c:INKC.c,w:INKC.w,er,ln:!er&&INKC.f==='ln',fo:!er&&INKC.f!=='ln'?INKC.f:'',p:[pr0!=null?[...p0,r2(pr0)]:p0],q:[pr0!=null?[...p0,pr0]:p0],sm:p0,raw:p0,pr:pr0};if(cur.ln){const a=inkSnap(cur.p[0],cur.p[0]);cur.a=a;cur.p=[a,a]}if(cur.fo){e.preventDefault();return}if(er){if(inkErase(d,cur.p[0]))inkDraw(cv,x,d)}else inkStroke(x,cur);e.preventDefault()};
@@ -35491,7 +35517,7 @@ Object.assign(H,{
   openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
   closePf:async()=>{st.curPf=null;if(st.virt?.pk)st.virt=null;if(st.testVon)return H.backTeacher();render()},
   praesNext:()=>{const pf=curPfad();if(!pf)return;const nx0=praesIdx(pf).find(k=>k>st.curS);const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
-    if(K<mx){st.praesK=K+1;els.filter(e=>+e.dataset.k===st.praesK).forEach(e=>e.setAttribute('data-auf','1'));const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=!(nx0!==undefined||st.praesK<mx);if(pv)pv.disabled=false;praesMehr();setTimeout(praesMehr,250);return}
+    if(K<mx){st.praesK=K+1;const neu=els.filter(e=>+e.dataset.k===st.praesK);neu.forEach(e=>e.setAttribute('data-auf','1'));if(neu.length&&neu.every(e=>e.matches('.klk')&&!e.children.length))return H.praesNext();const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=!(nx0!==undefined||st.praesK<mx);if(pv)pv.disabled=false;praesMehr();setTimeout(praesMehr,250);return}
     if(nx0!==undefined)H.pfGo(nx0)},
   praesRunter:()=>{const e=praesTief();document.querySelector('.praes-mehr')?.remove();e?.scrollIntoView({block:'nearest',behavior:'smooth'})},
   praesPrev:()=>{const pf=curPfad();const pv0=pf?praesIdx(pf).filter(k=>k<st.curS).pop():undefined;const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
@@ -35840,6 +35866,7 @@ Object.assign(H,{
   inkT:async v=>{st.inkOpen=st.inkOpen||{};if(st.inkOpen[v]){delete st.inkOpen[v];render();return}if(!INK[v]){let d=null;try{d=await inkGet(v)}catch(e){}INK[v]=d&&Array.isArray(d.s)?d:{id:v,h:+([...document.querySelectorAll('.inkq')].find(b=>b.dataset.v===v)?.dataset.inkh)||380,s:[]}}st.inkOpen[v]=1;render()},
   inkC:v=>{INKC.c=v;INKC.er=false;inkBarUpd()},
   inkE:()=>{INKC.er=!INKC.er;inkBarUpd()},
+  inkB:(v,b)=>{(st.inkBild=st.inkBild||{})[v]=!b?.dataset.an;render()},
   inkP:v=>{if(v==='mc'){INKC.mc=INKC.mc==='neben'?'unter':'neben';try{localStorage.setItem('lumo.inkmc',INKC.mc)}catch(e){}render();return}INKC.pos=INKC.pos==='neben'?'unter':'neben';try{localStorage.setItem('lumo.inkpos',INKC.pos)}catch(e){}render()},
   inkF:(v,b)=>{if(INKC.f&&!INKC.er){INKC.f='';inkBarUpd();return}const m=b?.parentElement.querySelector('.inkform');if(!m)return;const auf=m.hidden;inkFZu();m.hidden=!auf;b.setAttribute('aria-expanded',String(auf))},
   inkFw:(v,x)=>{const b=x?.closest('.inkbar')?.querySelector('[data-act="inkF"]');inkFZu();INKC.f=v;INKC.er=false;inkBarUpd();b?.focus({preventScroll:true})},
