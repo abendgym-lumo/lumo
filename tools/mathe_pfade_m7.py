@@ -77,10 +77,10 @@ T('Die Stammfunktion', """Integrieren heißt: Zu einer Funktion f suchst du eine
 
 Ein Term mit x² ergibt abgeleitet etwas mit x. Probieren wir:
 
-| Versuch | [[+]] Ableitung | [[++]] passt? |
-| x² | 2x | nur halb so viel |
-| 4x² | 8x | doppelt so viel |
-| 2x² | 4x | ✓ |
+| f(x) | [[+]] Versuch für F(x) | [[++]] Probe |
+| 4x | x² | (x²)′ = 2x, nur halb so viel |
+| 4x | 4x² | (4x²)′ = 8x, doppelt so viel |
+| 4x | 2x² | (2x²)′ = 4x ✓ |
 
 [[Klick]]
 
