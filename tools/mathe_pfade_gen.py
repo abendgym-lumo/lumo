@@ -1544,7 +1544,7 @@ T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen
 
 Nullstelle, Extremstelle, Wendestelle: Das ist der **NEW-Trick** aus dem [[Lernpfad: Kurvendiskussion]].
 
-Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen, zum Beispiel der Hochpunkt H(1 | 4): f(1) = 4 für den Punkt und f′(1) = 0 für die waagrechte Tangente.
+Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen. Beim Hochpunkt H(1 | 4) sind das f(1) = 4 (Punkt) und f′(1) = 0 (waagrechte Tangente).
 
 **Wie viele Graphen passen noch, wenn man die Bedingungen der Skaterampe nacheinander einschaltet?**
 
@@ -1554,7 +1554,7 @@ Ein Hochpunkt, Tiefpunkt oder Wendepunkt liefert immer **zwei** Gleichungen, zum
 
 Mit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion.""")
 
-T('Gleichungssysteme mit Technologie',"""Das Übersetzen in Gleichungen machst du, das Lösen darf die Technologie übernehmen. Bei der Matura schreibst du die Gleichungen als Ansatz auf.
+T('Gleichungssysteme mit Technologie',"""Die Gleichungen schreibst du als Ansatz auf, lösen darf sie die Technologie.
 
 **GeoGebra** (CAS)
 1. f(x) := a*x^3+b*x^2+c*x+d
