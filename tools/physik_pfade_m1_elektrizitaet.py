@@ -85,7 +85,7 @@ Der Widerstand eines Drahts hängt von drei Dingen ab: Länge, Querschnitt und M
 
 **Reflexionsfrage:** Aus 0,2 mm dickem Konstantandraht soll ein 18-Ω-Widerstand werden. A = π · r² = π · 0,1² = 0,0314 mm². l = R · A / ρ = 18 · 0,0314 : 0,5 = **1,13 m**.
 
-**Maturafrage:** Warum steigt in einem Wolframdraht der Widerstand mit der Temperatur? Die Atomrümpfe schwingen bei höherer Temperatur stärker, die Elektronen stoßen öfter an und kommen schlechter durch. Deshalb hat eine kalte Glühlampe (60 W) nur etwa 60 Ω, heiß etwa 880 Ω; der Einschaltstrom ist 15-mal so groß, darum brennen Glühlampen meist beim Einschalten durch. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände.""")
+**Frage:** Warum steigt in einem Wolframdraht der Widerstand mit der Temperatur? Die Atomrümpfe schwingen bei höherer Temperatur stärker, die Elektronen stoßen öfter an und kommen schlechter durch. Deshalb hat eine kalte Glühlampe (60 W) nur etwa 60 Ω, heiß etwa 880 Ω; der Einschaltstrom ist 15-mal so groß, darum brennen Glühlampen meist beim Einschalten durch. Konstantan heißt so, weil ρ fast nicht von der Temperatur abhängt: gut für Messwiderstände.""")
 
 A('Übung 2: Draht und Messen', ['ph1-el-draht-tab', 'st-messen', 'ph1-el-temperatur-mc'])
 
@@ -140,11 +140,11 @@ T('Messstation: Serie oder parallel?', """**Zwei Widerstände, 100 Ω und 400 Ω
 
 [[Klick]]
 
-**Maturafrage, parallel:** I₁ = 20 : 100 = **0,2 A**, I₂ = 20 : 400 = **0,05 A**, I = 0,25 A, R = 20 : 0,25 = **80 Ω** (kleiner als 100 Ω). Der kleine Widerstand zieht den größten Strom.
+**Rechnung, parallel:** I₁ = 20 : 100 = **0,2 A**, I₂ = 20 : 400 = **0,05 A**, I = 0,25 A, R = 20 : 0,25 = **80 Ω** (kleiner als 100 Ω). Der kleine Widerstand zieht den größten Strom.
 
-**Maturafrage, Serie:** R = 500 Ω, I = 20 : 500 = **0,04 A**, U₁ = 100 · 0,04 = **4 V**, U₂ = 400 · 0,04 = **16 V**. Der große Widerstand bekommt den größten Teil der Spannung (Spannungsteiler).
+**Rechnung, Serie:** R = 500 Ω, I = 20 : 500 = **0,04 A**, U₁ = 100 · 0,04 = **4 V**, U₂ = 400 · 0,04 = **16 V**. Der große Widerstand bekommt den größten Teil der Spannung (Spannungsteiler).
 
-**Vögel auf der Hochspannungsleitung** (Maturafrage): Der Vogel sitzt parallel zu einem 10 cm langen Drahtstück. Der Draht hat fast keinen Widerstand, also fällt an diesen 10 cm nur eine winzige Spannung ab, ein paar Millivolt. Zwischen den Vogelfüßen liegt nur diese winzige Spannung, der Vogel ist ein großer Widerstand parallel zu einem winzigen: Es fließt praktisch nichts durch ihn. Gefährlich wird es, wenn er gleichzeitig den Mast oder einen zweiten Draht berührt: Dann liegt die volle Spannung an ihm.""")
+**Vögel auf der Hochspannungsleitung:** Der Vogel sitzt parallel zu einem 10 cm langen Drahtstück. Der Draht hat fast keinen Widerstand, also fällt an diesen 10 cm nur eine winzige Spannung ab, ein paar Millivolt. Zwischen den Vogelfüßen liegt nur diese winzige Spannung, der Vogel ist ein großer Widerstand parallel zu einem winzigen: Es fließt praktisch nichts durch ihn. Gefährlich wird es, wenn er gleichzeitig den Mast oder einen zweiten Draht berührt: Dann liegt die volle Spannung an ihm.""")
 
 A('Übung 1: Schaltungen', ['st-reihe', 'ph1-el-parallel-tab', 'ph1-el-serie-tab'])
 
@@ -156,7 +156,7 @@ T('Elektrische Leistung und Energie', """**Ein Heizstrahler mit 1,5 kW läuft 10
 > ~ P = U · I    W = U · I · t = P · t
 > Mit U = R · I auch P = R · I² = U² / R. Einheit der Energie: Joule, im Haushalt **Kilowattstunde**: 1 kWh = 1000 W · 3600 s = **3,6 MJ**.
 
-**Maturafrage:** E = 1,5 kW · 10 h = **15 kWh** = 15 · 3,6 MJ = **54 MJ**. Bei 30 Cent pro kWh: 4,50 €. Der Strahler zieht I = P / U = 1500 : 230 = 6,5 A, sein Widerstand ist R = U / I = 230 : 6,5 ≈ 35 Ω.
+**Beispiel:** E = 1,5 kW · 10 h = **15 kWh** = 15 · 3,6 MJ = **54 MJ**. Bei 30 Cent pro kWh: 4,50 €. Der Strahler zieht I = P / U = 1500 : 230 = 6,5 A, sein Widerstand ist R = U / I = 230 : 6,5 ≈ 35 Ω.
 
 **Weniger Leistung** bei gleicher Spannung (230 V aus der Steckdose) heißt weniger Strom (P = U · I), und weniger Strom heißt **größerer Widerstand** (R = U / I). Die Stufe „1000 W“ am Heizstrahler schaltet also einen größeren Widerstand ein, zum Beispiel einen längeren oder dünneren Heizdraht.
 

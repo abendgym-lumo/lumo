@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Kräfte: Lernpfade „Newtons Gesetze“ und „Kräfte im Alltag“ (30.12.2026).
-Themenpool 2 (Newton'sche Gesetze und Kräfte; Maturafragen 2A Raumstation, Levis-Pferde, Gepard, Autofeder; 2B Masse, Gravitation).
+Themenpool 2 (Newton'sche Gesetze und Kräfte; Pool-Fragen sinngemäß und unmarkiert eingebaut).
 Aufgaben: tools/physik_m1.js (ph1-nw-*, ph1-kr-*, ph1-pk-nw-*, ph1-pk-kr-*). Animationen kraftwagen, abstoss, feder, wippe (ph500.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -41,13 +41,13 @@ Doppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Z
 > ~ F = m · a
 > Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt: 1 N = 1 kg · m/s². Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).
 
-**Beispiel Gepard** (Maturafrage): 60 kg, von 0 auf 28 m/s in 8 s, also a = 28 : 8 = 3,5 m/s². Kraft: F = 60 · 3,5 = **210 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht 4200 N.
+**Beispiel Gepard:** 60 kg, von 0 auf 28 m/s in 8 s, also a = 28 : 8 = 3,5 m/s². Kraft: F = 60 · 3,5 = **210 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht 4200 N.
 
 **Messunsicherheit:** Mit der Handstoppuhr liegst du leicht um 0,2 s daneben. Bei 1,41 s sind das 14 %, und weil t im Quadrat steht, wird a um fast 30 % falsch. Deshalb misst man mit Lichtschranken oder über eine längere Strecke.""")
 
 A('Übung 1: Trägheit und F = m · a', ['ph1-nw-puck-mc', 'k-newton', 'ph1-nw-gepard-tab'])
 
-T('Kräfte treten immer paarweise auf', """**Maturafrage:** Du schwebst in der Raumstation und drückst dich von einem doppelt so schweren Kollegen ab. Fliegt ihr gleich schnell auseinander? Was glaubst du?
+T('Kräfte treten immer paarweise auf', """**Raumstation:** Du schwebst in der Raumstation und drückst dich von einem doppelt so schweren Kollegen ab. Fliegt ihr gleich schnell auseinander? Was glaubst du?
 
 [[Animation abstoss]]
 
@@ -61,7 +61,7 @@ Die Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit 
 
 **Rückstoß:** Die Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne. Beim Gehen drückst du den Boden nach hinten, der Boden schiebt dich nach vorne (auf Eis klappt das schlecht). Beim Schwimmen drückst du Wasser nach hinten.
 
-**Die Levis-Pferde** (Maturafrage): Zwei Pferde ziehen an einer Hose. Macht es einen Unterschied, wenn nur ein Pferd zieht und die Hose an einem Pflock hängt? **Nein.** Der Pflock zieht mit genau der Kraft zurück, mit der das Pferd zieht, genauso wie das zweite Pferd. Die Hose spürt in beiden Fällen dieselbe Spannung.
+**Die Levis-Pferde:** Zwei Pferde ziehen an einer Hose. Macht es einen Unterschied, wenn nur ein Pferd zieht und die Hose an einem Pflock hängt? **Nein.** Der Pflock zieht mit genau der Kraft zurück, mit der das Pferd zieht, genauso wie das zweite Pferd. Die Hose spürt in beiden Fällen dieselbe Spannung.
 
 **Typischer Einwand:** „Wenn Kraft und Gegenkraft immer gleich groß sind, warum bewegt sich dann überhaupt etwas?“ Weil sie an verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias. Keiner spürt beide.""")
 
@@ -95,7 +95,7 @@ T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 A('Selbsttest', ['ph1-nw-st-tischtuch-mc', 'ph1-nw-st-zug-tab', 'ph1-nw-st-gurt-mc'])
 
 PF('newton', 'Newtons Gesetze',
-   'Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden aus den Maturafragen.',
+   'Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden.',
    'Kräfte')
 PK('newton', 'Newtons Gesetze', ['k-traegheit', 'ph1-pk-nw-rad', 'ph1-pk-nw-luecke', 'ph1-pk-nw-rakete-mc', 'ph1-pk-nw-lift-klick', 'ph1-pk-nw-tab', 'ph1-pk-nw-stellung-mc'], 'Kräfte')
 
@@ -132,7 +132,7 @@ Alle Punkte liegen auf einer **Geraden durch den Ursprung**: Doppelte Kraft, dop
 
 Mit dieser Geraden wird aus einer Feder ein **Kraftmesser**: Skala in Newton statt in Zentimetern. Jede Personenwaage, jede Küchenwaage arbeitet so.
 
-**Beispiel Autofeder** (Maturafrage): Ein Schüler (40 kg, also 400 N) drückt eine ausgebaute Autofeder 2 cm zusammen. k = 400 N : 0,02 m = **20 000 N/m**. Vier solche Federn tragen ein Auto. Wird es mit 480 kg beladen, trägt jede Feder 120 kg = 1200 N mehr und gibt um 1200 : 20 000 = 0,06 m = **6 cm** nach.
+**Beispiel Autofeder:** Ein Schüler (40 kg, also 400 N) drückt eine ausgebaute Autofeder 2 cm zusammen. k = 400 N : 0,02 m = **20 000 N/m**. Vier solche Federn tragen ein Auto. Wird es mit 480 kg beladen, trägt jede Feder 120 kg = 1200 N mehr und gibt um 1200 : 20 000 = 0,06 m = **6 cm** nach.
 
 **Messunsicherheit:** Am Maßstab liest du auf etwa 0,2 cm genau ab. Bei 5 cm Dehnung sind das 4 %, bei 25 cm nur noch 0,8 %. Deshalb nimmt man zum Bestimmen von k möglichst große Massen (ohne die Feder zu überdehnen) oder die Steigung der Geraden durch alle Punkte.""")
 

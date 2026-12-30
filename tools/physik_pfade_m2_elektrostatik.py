@@ -41,7 +41,7 @@ T('Experimentierstation: das Elektroskop', """**Mit einem Elektroskop weist man 
 
 [[Animation elektroskop]]
 
-**So gehst du vor (Maturafrage):** 1. Negativen Stab nähern, ohne zu berühren. 2. Stab wegnehmen. 3. Mit dem Stab berühren, dann wegnehmen. 4. Mit dem Finger berühren. 5. Nochmals laden und eine Kerze danebenhalten. Erkläre jede Beobachtung.
+**So gehst du vor:** 1. Negativen Stab nähern, ohne zu berühren. 2. Stab wegnehmen. 3. Mit dem Stab berühren, dann wegnehmen. 4. Mit dem Finger berühren. 5. Nochmals laden und eine Kerze danebenhalten. Erkläre jede Beobachtung.
 
 [[Klick]]
 
@@ -73,7 +73,7 @@ T('Messstation: Coulombs Gesetz', """**Wie stark ziehen sich zwei Ladungen an?**
 
 [[Grafik 1]]
 
-**Vergleich mit der Gravitation** (Maturafrage): Dieselbe Form, F = G · m₁ · m₂ / r².
+**Vergleich mit der Gravitation:** Dieselbe Form, F = G · m₁ · m₂ / r².
 
 | Gravitation | Coulombkraft |
 | zwischen Massen | zwischen Ladungen |
@@ -119,7 +119,7 @@ Faradays Idee: Eine Ladung verändert den Raum um sich herum, sie erzeugt ein **
 
 > **Feldlinien** zeigen die Kraftrichtung auf eine positive Ladung; sie beginnen bei + und enden bei −; je dichter, desto stärker das Feld; sie schneiden sich nie; auf Metalloberflächen stehen sie senkrecht.
 
-**Feldlinienbild lesen** (Maturafrage): Von einer Ladung gehen doppelt so viele Linien aus wie bei der anderen enden? Dann ist sie doppelt so groß. Linien laufen weg: positiv; laufen hin: negativ.
+**Feldlinienbild lesen:** Von einer Ladung gehen doppelt so viele Linien aus wie bei der anderen enden? Dann ist sie doppelt so groß. Linien laufen weg: positiv; laufen hin: negativ.
 
 **Homogenes Feld:** Zwischen zwei parallelen, entgegengesetzt geladenen Platten (Plattenkondensator) sind die Feldlinien parallel und gleich dicht: Das Feld ist **überall gleich stark**, die Kraft auf eine Ladung in der Mitte genauso groß wie nahe einer Platte. Bei der Punktladung nimmt es mit 1/r² ab.
 
@@ -143,7 +143,7 @@ Eine Masse hochzuheben kostet Arbeit W = m · g · h. Eine positive Ladung gegen
 > ~ 1 eV = 1,6 · 10⁻¹⁹ J
 > Die Einheit der Atom-, Kern- und Teilchenphysik: Lichtteilchen 2 eV, Röntgen 50 keV, Kernbindung MeV, LHC TeV.
 
-**Endgeschwindigkeit** (Maturafrage): Ein Elektron startet in Ruhe und durchläuft 100 V: E_kin = 100 eV = 1,6 · 10⁻¹⁷ J, v = √(2 · E_kin / m) = √(2 · 1,6 · 10⁻¹⁷ : 9,1 · 10⁻³¹) = **5,9 · 10⁶ m/s**, 2 % der Lichtgeschwindigkeit. Ein Proton (1836-mal schwerer) bekommt dieselbe Energie, ist aber nur 1,4 · 10⁵ m/s schnell. So funktioniert die Elektronenkanone in Röntgenröhre und altem Fernseher.
+**Endgeschwindigkeit:** Ein Elektron startet in Ruhe und durchläuft 100 V: E_kin = 100 eV = 1,6 · 10⁻¹⁷ J, v = √(2 · E_kin / m) = √(2 · 1,6 · 10⁻¹⁷ : 9,1 · 10⁻³¹) = **5,9 · 10⁶ m/s**, 2 % der Lichtgeschwindigkeit. Ein Proton (1836-mal schwerer) bekommt dieselbe Energie, ist aber nur 1,4 · 10⁵ m/s schnell. So funktioniert die Elektronenkanone in Röntgenröhre und altem Fernseher.
 
 **Das Feld der Erde:** Bei Schönwetter etwa 130 V/m zwischen Boden (−) und Atmosphäre (+). Zwischen Kopf und Füßen liegen 200 V, die man nicht spürt, weil der Körper leitet und alles auf Bodenpotenzial zieht.""")
 

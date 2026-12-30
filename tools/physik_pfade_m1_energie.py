@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Energie: Lernpfade „Arbeit und Energie“ und „Leistung und Wirkungsgrad“ (30.12.2026).
-Themenpool 3 (Arbeit, Leistung, Energie; Maturafragen 3A Stabhochsprung, Fosbury, Stufenlauftest; 3B Schokolade, Auto 72/144 km/h, Ätna).
+Themenpool 3 (Arbeit, Leistung, Energie; Pool-Fragen sinngemäß und unmarkiert eingebaut).
 Kontext Sport und Nachhaltigkeit (neuer Lehrplan). Aufgaben: tools/physik_m1.js (ph1-en-*, ph1-le-*). Animationen energiebahn, stufenlauf."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -53,7 +53,7 @@ Ohne Reibung kommt die Kugel **genau gleich hoch**, egal wie die Bahn geformt is
 
 A('Übung 1: Arbeit und Energie', ['ph1-en-arbeit-mc', 'e-kin', 'e-achterbahn'])
 
-T('Energie im Sport: Stabhochsprung und Fosbury-Flop', """**Maturafrage:** Ein Stabhochspringer läuft mit 9,5 m/s an. Wie hoch kann er springen, wenn der Stab die ganze Bewegungsenergie in Höhe umwandelt?
+T('Energie im Sport: Stabhochsprung und Fosbury-Flop', """**Stabhochsprung:** Ein Stabhochspringer läuft mit 9,5 m/s an. Wie hoch kann er springen, wenn der Stab die ganze Bewegungsenergie in Höhe umwandelt?
 
 [[Bild ph-stabhoch]]
 
@@ -82,7 +82,7 @@ Nein. Durch **Reibung** und Luftwiderstand wird mechanische Energie in **innere 
 
 **Perpetuum mobile:** Eine Maschine, die ohne Energiezufuhr ewig läuft und dabei Arbeit abgibt, würde Energie aus dem Nichts erzeugen. Das widerspricht dem Energiesatz. Seit 1775 prüft die Pariser Akademie keine solchen Vorschläge mehr. Auch ohne Arbeitsabgabe bleibt keine Maschine ewig in Bewegung, weil Reibung immer einen Teil in Wärme umwandelt.
 
-**Maturafrage Schokolade:** Eine Rippe Schokolade (20 g) hat 440 kJ Nährwert. Wie hoch könnte ein Wanderer (100 kg) damit steigen? W = m · g · h, also h = 440 000 : 1000 = **440 m**.
+**Schokolade:** Eine Rippe Schokolade (20 g) hat 440 kJ Nährwert. Wie hoch könnte ein Wanderer (100 kg) damit steigen? W = m · g · h, also h = 440 000 : 1000 = **440 m**.
 
 **Stellung nehmen:** „Um eine Rippe Schokolade abzubauen, muss man also eine extreme Bergtour machen.“ Stimmt das? Bedenke: Der Muskel hat einen Wirkungsgrad von nur 20 bis 25 %, der Rest wird direkt zu Körperwärme. Außerdem verbraucht der Körper rund 100 W auch in Ruhe (Grundumsatz: Herz, Atmung, Gehirn, Wärme), das sind 8,6 MJ am Tag. Formuliere eine Antwort mit zwei Argumenten.""")
 
@@ -129,7 +129,7 @@ Beide verrichten **dieselbe Hubarbeit** (gleiche Kiste, gleiche Höhe). Aber Tom
 | Donaukraftwerk Freudenau | 170 MW |
 | Kernkraftwerk | 1000 MW = 1 GW |
 
-> **Mini-Experiment, Stufenlauftest (Maturafrage):** Stiegenhaus, Stoppuhr, Maßband. Zähle die Stufen und miss eine Stufenhöhe. Sprinte mit Anlauf hinauf, jemand stoppt die Zeit. P = m · g · h / t. Wer schafft 1 kW?""")
+> **Mini-Experiment, Stufenlauftest:** Stiegenhaus, Stoppuhr, Maßband. Zähle die Stufen und miss eine Stufenhöhe. Sprinte mit Anlauf hinauf, jemand stoppt die Zeit. P = m · g · h / t. Wer schafft 1 kW?""")
 
 T('Messstation: der Stufenlauftest', """**Miss Toms Kurzzeitleistung.** Du bedienst die Stoppuhr selbst: Start, wenn er die erste Stufe berührt, Stopp auf der obersten.
 

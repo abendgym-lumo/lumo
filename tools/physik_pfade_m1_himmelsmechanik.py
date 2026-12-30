@@ -44,9 +44,9 @@ T('Messstation: Keplers Ellipsen', """**Tycho Brahe vermaß die Planeten jahrzeh
 
 [[Bild ph-bahnkraft]]
 
-**Warum wird er schneller?** (Maturafrage) Man zerlegt die Gravitationskraft: Der Teil **quer** zur Bahn lenkt den Planeten nur um (ändert die Richtung), der Teil **entlang** der Bahn ändert das Tempo. Auf dem Weg zur Sonne zeigt er nach vorne: schneller. Auf dem Weg weg von der Sonne nach hinten: langsamer. (Im Lernpfad Drehimpuls: L = m · r · v bleibt gleich, kleineres r heißt größeres v.)
+**Warum wird er schneller?** Man zerlegt die Gravitationskraft: Der Teil **quer** zur Bahn lenkt den Planeten nur um (ändert die Richtung), der Teil **entlang** der Bahn ändert das Tempo. Auf dem Weg zur Sonne zeigt er nach vorne: schneller. Auf dem Weg weg von der Sonne nach hinten: langsamer. (Im Lernpfad Drehimpuls: L = m · r · v bleibt gleich, kleineres r heißt größeres v.)
 
-**Maturafrage Jahreszeiten:** Die Erde ist der Sonne Anfang Jänner am nächsten (147 Mio. km) und Anfang Juli am fernsten (152 Mio. km). Im Winterhalbjahr läuft sie schneller: Herbst und Winter dauern zusammen **179 Tage**, Frühling und Sommer **186 Tage**. Die Jahreszeiten selbst kommen aber von der **Achsneigung**, nicht vom Abstand: Wäre es der Abstand, hätte die Nordhalbkugel im Jänner Sommer.""")
+**Jahreszeiten:** Die Erde ist der Sonne Anfang Jänner am nächsten (147 Mio. km) und Anfang Juli am fernsten (152 Mio. km). Im Winterhalbjahr läuft sie schneller: Herbst und Winter dauern zusammen **179 Tage**, Frühling und Sommer **186 Tage**. Die Jahreszeiten selbst kommen aber von der **Achsneigung**, nicht vom Abstand: Wäre es der Abstand, hätte die Nordhalbkugel im Jänner Sommer.""")
 
 A('Übung 1: Weltbilder und Ellipsen', ['hm-kepler', 'ph1-hm-schleife-mc', 'ph1-hm-jahreszeiten-mc'])
 
@@ -65,7 +65,7 @@ T('Das dritte Kepler-Gesetz', """**Je weiter ein Planet von der Sonne weg ist, d
 | Jupiter | 5,20 | 11,86 | 140,6 | 140,7 |
 | Neptun | 30,1 | 164,8 | 27 270 | 27 160 |
 
-**Maturafrage:** Prüfe das Gesetz an zwei Planeten (siehe Tabelle: a³ und T² stimmen überein). **Beispiel Mars:** T = 1,88 Jahre, a³ = T² = 3,53, a = ∛3,53 = **1,52 AE** = 227 Mio. km.
+**Probe:** Prüfe das Gesetz an zwei Planeten (siehe Tabelle: a³ und T² stimmen überein). **Beispiel Mars:** T = 1,88 Jahre, a³ = T² = 3,53, a = ∛3,53 = **1,52 AE** = 227 Mio. km.
 
 Das Gesetz gilt für jedes System mit einem Zentralkörper: Jupitermonde um Jupiter, Satelliten um die Erde (mit einer anderen Konstante C, die von der Masse des Zentralkörpers abhängt, siehe Lernpfad [[Lernpfad: Gravitation und Satelliten]]).
 
@@ -109,7 +109,7 @@ Zwei Personen (70 kg, 60 kg) in 1 m Abstand ziehen sich mit 2,8 · 10⁻⁷ N an
 
 [[Bild ph-cavendish]]
 
-**Cavendish wog die Erde** (Maturafrage): 1798 maß er mit einer **Drehwaage** die winzige Anziehung zwischen Bleikugeln: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht, zwei große Kugeln werden daneben gestellt, der Stab dreht sich ein kleines Stück, ein Lichtzeiger macht die Drehung sichtbar. So bekam man G, und damit die Masse der Erde. Eine künstlerische Darstellung mit Äpfeln und Melonen taugt dafür nicht: Die Kräfte wären milliardenfach zu klein für jede Waage, und Luftzug und Reibung überdecken alles.
+**Cavendish wog die Erde:** 1798 maß er mit einer **Drehwaage** die winzige Anziehung zwischen Bleikugeln: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht, zwei große Kugeln werden daneben gestellt, der Stab dreht sich ein kleines Stück, ein Lichtzeiger macht die Drehung sichtbar. So bekam man G, und damit die Masse der Erde. Eine künstlerische Darstellung mit Äpfeln und Melonen taugt dafür nicht: Die Kräfte wären milliardenfach zu klein für jede Waage, und Luftzug und Reibung überdecken alles.
 
 **Die Erde wiegen:** Gewichtskraft = Gravitationskraft: m · g = G · M_E · m / R_E². Die Masse m kürzt sich: **M_E = g · R_E² / G** = 9,81 · (6,37 · 10⁶)² : 6,67 · 10⁻¹¹ = **5,97 · 10²⁴ kg**.
 
@@ -149,7 +149,7 @@ Setzt man in die Kreisbahnbedingung v = 2πr / T ein, folgt:
 > ~ T² / r³ = 4π² / (G · M)
 > Das ist das **dritte Kepler-Gesetz**, hergeleitet aus dem Gravitationsgesetz. Die Konstante hängt nur von der Masse M des Zentralkörpers ab. Kennt man T und r eines einzigen Satelliten oder Mondes, kann man M ausrechnen: Mit der Erdbahn (r = 1,496 · 10¹¹ m, T = 1 Jahr) ergibt sich die **Sonnenmasse 1,99 · 10³⁰ kg**, 330 000 Erdmassen.
 
-**Geostationär** (Maturafrage): Der Satellit muss die Erde genau in einer Erdumdrehung umrunden (23 h 56 min), in Drehrichtung der Erde, über dem Äquator. Aus T folgt r = 42 150 km, also **35 800 km Höhe**, fast sechs Erdradien. Niedriger geht nicht: Ein tieferer Satellit ist schneller (v = √(GM/r)) und überholt die Erddrehung.
+**Geostationär:** Der Satellit muss die Erde genau in einer Erdumdrehung umrunden (23 h 56 min), in Drehrichtung der Erde, über dem Äquator. Aus T folgt r = 42 150 km, also **35 800 km Höhe**, fast sechs Erdradien. Niedriger geht nicht: Ein tieferer Satellit ist schneller (v = √(GM/r)) und überholt die Erddrehung.
 
 [[Bild ph-geostationaer]]
 

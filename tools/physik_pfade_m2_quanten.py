@@ -40,7 +40,7 @@ T('Messstation: Quantensprünge im Wasserstoffatom', """**Jeder Sprung hat seine
 
 [[Klick]]
 
-**Maturabeispiel Hα (3 → 2):** ΔE = −1,51 − (−3,40) = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rot (gemessen 656 nm; die Farbe der roten Nebel im All).
+**Beispiel Hα (3 → 2):** ΔE = −1,51 − (−3,40) = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rot (gemessen 656 nm; die Farbe der roten Nebel im All).
 
 **Schnellformel:** λ in nm = **1240 / ΔE in eV**. Hα: 1240 : 1,89 = 656 nm. Rote LED 1,9 eV: 650 nm.
 
@@ -103,9 +103,9 @@ Im **E_kin-f-Diagramm** gibt jedes Metall eine Gerade E_kin = h · f − W_A, wi
 | Verlängerung bis zur E-Achse | −W_A |
 | sichtbares Licht 3,85 bis 7,9 · 10¹⁴ Hz | löst nur bei Cäsium (gelb bis violett) und Calcium (violett) aus |
 
-**h messen (Maturafrage):** Zink-Gerade von 12 auf 14 · 10¹⁴ Hz: E_kin steigt um 0,83 eV. h = 0,83 · 1,6 · 10⁻¹⁹ J : 2 · 10¹⁴ Hz = **6,6 · 10⁻³⁴ J·s**.
+**h messen:** Zink-Gerade von 12 auf 14 · 10¹⁴ Hz: E_kin steigt um 0,83 eV. h = 0,83 · 1,6 · 10⁻¹⁹ J : 2 · 10¹⁴ Hz = **6,6 · 10⁻³⁴ J·s**.
 
-**Maturabeispiel Kalium (W_A = 2,3 eV), 400 nm:** E = h·c/λ = 4,97 · 10⁻¹⁹ J = 3,11 eV. E_kin = 3,11 − 2,3 = **0,81 eV** = 1,3 · 10⁻¹⁹ J; v = √(2 · E_kin / m) = 5,3 · 10⁵ m/s. λ_max = 1240 : 2,3 = **540 nm**: Grün, Blau und Violett lösen aus, Gelb und Rot nicht.""")
+**Beispiel Kalium (W_A = 2,3 eV), 400 nm:** E = h·c/λ = 4,97 · 10⁻¹⁹ J = 3,11 eV. E_kin = 3,11 − 2,3 = **0,81 eV** = 1,3 · 10⁻¹⁹ J; v = √(2 · E_kin / m) = 5,3 · 10⁵ m/s. λ_max = 1240 : 2,3 = **540 nm**: Grün, Blau und Violett lösen aus, Gelb und Rot nicht.""")
 
 A('Übung 2: Fotoeffekt', ['at-photoeffekt', 'ph2-qu-kalium-tab', 'ph2-qu-diagramm-mc'])
 

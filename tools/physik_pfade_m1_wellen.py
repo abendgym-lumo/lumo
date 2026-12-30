@@ -67,7 +67,7 @@ In einer Schwingungsdauer T rückt der Wellenberg genau um eine Wellenlänge wei
 | Schall in Wasser | 1400 m/s |
 | Licht, Funk | 300 000 km/s |
 
-**Maturafrage:** Ö3 sendet auf 88,8 MHz. λ = c / f = 3 · 10⁸ : 88,8 · 10⁶ = **3,38 m**. Ein 50-Hz-Brummton hat in Luft λ = 340 : 50 = 6,8 m, in Wasser 1400 : 50 = 28 m.""")
+**Beispiel:** Ö3 sendet auf 88,8 MHz. λ = c / f = 3 · 10⁸ : 88,8 · 10⁶ = **3,38 m**. Ein 50-Hz-Brummton hat in Luft λ = 340 : 50 = 6,8 m, in Wasser 1400 : 50 = 28 m.""")
 
 A('Übung 1: Wellengleichung', ['wl-arten', 'wl-lambda-graph', 'ph1-wl-oe3'])
 
@@ -103,7 +103,7 @@ Eine Welle läuft die Saite entlang, wird am festen Ende reflektiert und überla
 > ~ f_n = n · c / (2 · L)    n = 1, 2, 3, …
 > Grundschwingung n = 1: eine halbe Wellenlänge passt auf die Saite, λ₁ = 2L. Obertöne: 2 f₁, 3 f₁, …
 
-**Maturafrage:** L = 60 cm, c = 624 m/s. λ₁ = 2 · 0,6 = 1,2 m, f₁ = 624 : 1,2 = **520 Hz**; Obertöne 1040 Hz, 1560 Hz, … Drückt man die Saite auf den 5. Bund (L kürzer), steigt f₁. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.
+**Beispiel Gitarrensaite:** L = 60 cm, c = 624 m/s. λ₁ = 2 · 0,6 = 1,2 m, f₁ = 624 : 1,2 = **520 Hz**; Obertöne 1040 Hz, 1560 Hz, … Drückt man die Saite auf den 5. Bund (L kürzer), steigt f₁. Dickere Saiten (kleineres c) klingen tiefer, stärker gespannte höher.
 
 Das Gleiche passiert in Flöten und Orgelpfeifen mit der Luftsäule, in der Mikrowelle (Drehteller, weil Knoten kalt bleiben) und in jedem WLAN-Zimmer.""")
 
@@ -149,7 +149,7 @@ Die Hummel brummt **tiefer**. Ihre Flügel schlagen langsamer (etwa 130-mal pro 
 
 > **Ton:** eine Sinusschwingung (Stimmgabel). **Klang:** Grundton und Obertöne mit ganzzahligen Vielfachen der Grundfrequenz (Gitarre, Stimme). **Geräusch:** unregelmäßig (Rauschen, Rascheln).
 
-**Maturafrage:** Das C auf der Klarinette klingt anders als am Klavier, obwohl die Grundfrequenz gleich ist. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.""", g_klang)
+**Klangfarbe:** Das C auf der Klarinette klingt anders als am Klavier, obwohl die Grundfrequenz gleich ist. Der Unterschied steckt in den **Obertönen**: welche vorkommen und wie stark. Das nennt man Klangfarbe.""", g_klang)
 
 T('Messstation: Wie laut sind 50 Kinder?', """**Ein Kind ruft im Klassenzimmer. Dann zwei, dann zehn, dann die ganze Schule.** Wie laut wird es? Was glaubst du: Sind 10 Kinder zehnmal so laut wie eines?
 
@@ -175,7 +175,7 @@ Die **Schallintensität** I (Leistung pro Quadratmeter) addiert sich: 10 Kinder,
 
 Ab etwa **85 dB** schadet dauernder Lärm dem Gehör: Gehörschutz ist Pflicht. Kopfhörer am Anschlag schaffen 100 dB.
 
-**Maturafrage (Hörfläche):** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Die Aussage „Es ist egal, wie hoch der Ton ist, nur die Lautstärke tut weh“ stimmt daher nicht ganz: Bei 3000 Hz tut ein Ton früher weh als bei 50 Hz.""")
+**Hörfläche:** Wie laut wir einen Ton empfinden, hängt auch von der Frequenz ab. Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei); sehr tiefe und sehr hohe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Die Aussage „Es ist egal, wie hoch der Ton ist, nur die Lautstärke tut weh“ stimmt daher nicht ganz: Bei 3000 Hz tut ein Ton früher weh als bei 50 Hz.""")
 
 A('Übung 1: Schall und Lautstärke', ['ph1-sc-biene-mc', 'ph1-sc-pegel-tab', 'ph1-sc-klang-zuord'])
 
@@ -197,7 +197,7 @@ Die Sirene sendet in gleichen Zeitabständen Wellenberge aus. Fährt das Auto, s
 
 **Schallmauer:** Ist das Flugzeug so schnell wie der Schall, türmen sich alle Wellenberge vor ihm auf. Bei Überschall bleibt ein Kegel zurück, der als **Überschallknall** über den Boden fegt.
 
-**Doppler bei Licht** (Maturafrage): Entfernt sich eine Lichtquelle, werden die Wellen länger, die Spektrallinien rücken zum Roten (**Rotverschiebung**).
+**Doppler bei Licht:** Entfernt sich eine Lichtquelle, werden die Wellen länger, die Spektrallinien rücken zum Roten (**Rotverschiebung**).
 
 [[Bild ph-rotverschiebung]]
 

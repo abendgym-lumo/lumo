@@ -1,6 +1,5 @@
 """Physik Modul 1, Themengebiet Schwingungen: Lernpfade „Pendel und Schwingungen“ und „Resonanz“ (30.12.2026).
-Themenpool 5 (Maturafragen 5A Pendel und Resonanz: Suppenteller, Feder 50 g / 5 cm, g mit Fadenpendel; 5B harmonische Schwingung,
-Kreisbewegung, Kräftezerlegung am Fadenpendel, Schaukel am Mond). Quelle: Skriptum Schwingungen_2026. Aufgaben ph1-sw-*, ph1-rs-*.
+Themenpool 5 (Pool-Fragen sinngemäß und unmarkiert eingebaut). Quelle: Skriptum Schwingungen_2026. Aufgaben ph1-sw-*, ph1-rs-*.
 Animationen pendel, resonanz."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -64,9 +63,9 @@ Vierfache Länge, doppelte Schwingungsdauer: T wächst mit der **Wurzel** aus l.
 > ~ T = 2π · √(l / g)
 > l ist die Länge bis zum Schwerpunkt des Pendelkörpers. Mit l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).
 
-**g messen** (Maturafrage): Die Formel umgestellt, g = 4π² · l / T². Mit l = 1,00 m und T = 2,01 s: g = 39,5 · 1 : 4,04 ≈ 9,8 m/s². Je länger das Pendel und je mehr Schwingungen du stoppst, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.
+**g messen:** Die Formel umgestellt, g = 4π² · l / T². Mit l = 1,00 m und T = 2,01 s: g = 39,5 · 1 : 4,04 ≈ 9,8 m/s². Je länger das Pendel und je mehr Schwingungen du stoppst, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.
 
-**Schaukeln am Mond** (Maturafrage): g ist nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger: gemütliches Schaukeln. Im Stehen schaukelt man schneller, weil der Schwerpunkt höher liegt und das Pendel kürzer wird.""")
+**Schaukeln am Mond:** g ist nur ein Sechstel, also ist T um den Faktor √6 ≈ 2,4 länger: gemütliches Schaukeln. Im Stehen schaukelt man schneller, weil der Schwerpunkt höher liegt und das Pendel kürzer wird.""")
 
 A('Übung 1: Schwingungsdauer', ['s-begriffe', 'ph1-sw-pendel-tab', 's-pendel'])
 
@@ -78,7 +77,7 @@ T('Harmonisch: Schwingung und Kreisbewegung', """Beleuchtet man eine Kugel, die 
 
 [[Bild ph-fadenpendel]]
 
-**Kräfte am Fadenpendel** (Maturafrage): Die Gewichtskraft wird zerlegt. Ein Teil spannt den Faden (zusammen mit der Fadenkraft hält er die Kugel auf der Kreisbahn), der andere Teil zeigt zur Gleichgewichtslage zurück: F_rück = m · g · sin α. Für kleine Winkel ist sin α ≈ s / l, also
+**Kräfte am Fadenpendel:** Die Gewichtskraft wird zerlegt. Ein Teil spannt den Faden (zusammen mit der Fadenkraft hält er die Kugel auf der Kreisbahn), der andere Teil zeigt zur Gleichgewichtslage zurück: F_rück = m · g · sin α. Für kleine Winkel ist sin α ≈ s / l, also
 
 ~ F_rück ≈ (m · g / l) · s
 
@@ -88,7 +87,7 @@ Das ist ein lineares Kraftgesetz mit der „Federkonstante“ k = m · g / l. Ei
 > ~ T = 2π · √(m / k)
 > Größere Masse: langsamer. Härtere Feder: schneller. Die Amplitude spielt keine Rolle.
 
-**Maturafrage:** 50 g dehnen eine Feder um 5 cm. k = 0,5 N : 0,05 m = 10 N/m. T = 6,28 · √(0,05 : 10) = 6,28 · 0,071 = 0,44 s, also f ≈ **2,3 Hz**. Vierfache Masse: T doppelt, f halb (1,1 Hz).
+**Beispiel:** 50 g dehnen eine Feder um 5 cm. k = 0,5 N : 0,05 m = 10 N/m. T = 6,28 · √(0,05 : 10) = 6,28 · 0,071 = 0,44 s, also f ≈ **2,3 Hz**. Vierfache Masse: T doppelt, f halb (1,1 Hz).
 
 **Nicht harmonisch** sind zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), der Herzschlag oder ein Pendel mit großer Amplitude.""")
 

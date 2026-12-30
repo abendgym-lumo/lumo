@@ -75,7 +75,7 @@ T('Messstation: Farbe und Temperatur', """Rote Sterne sind kühl, blaue heiß. W
 
 > **Wien’sches Verschiebungsgesetz:**
 > ~ λ_max · T = b        T = b / λ_max        b = 2,9 · 10⁻³ K·m
-> **Sonne (Maturafrage):** Ihr Strahlungsmaximum liegt bei 500 nm, also T = 2,9 · 10⁻³ / (500 · 10⁻⁹) = **5800 K**. So misst man Sterntemperaturen, ohne je ein Thermometer hinzuhalten.
+> **Sonne:** Ihr Strahlungsmaximum liegt bei 500 nm, also T = 2,9 · 10⁻³ / (500 · 10⁻⁹) = **5800 K**. So misst man Sterntemperaturen, ohne je ein Thermometer hinzuhalten.
 
 | Spektralklasse, Farbe | Temperatur, Beispiel |
 | O, B blau | über 10 000 K, Rigel |
@@ -103,7 +103,7 @@ Wie hell uns ein Stern **erscheint**, hängt zusätzlich von der Entfernung ab. 
 
 [[Klick]]
 
-**Musterbeispiel: Die Sonne vermessen (Maturafrage).** λ_max = 500 nm, S = 1360 W/m², R = 1,5 · 10¹¹ m:
+**Musterbeispiel: Die Sonne vermessen.** λ_max = 500 nm, S = 1360 W/m², R = 1,5 · 10¹¹ m:
 
 | Schritt | Rechnung |
 | Temperatur | T = b/λ_max = 5800 K |
@@ -130,7 +130,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph2-as-st-parallaxe-mc', 'ph2-as-st-aldebaran-tab', 'ph2-as-st-zentrum-mc'])
 
 PF('sternlicht', 'Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft',
-   'Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“ (Maturafrage).',
+   'Astronomische Einheiten, Parallaxe als Messstation, Absorptionslinien, Doppler-Effekt und Hubble-Gesetz (Stellung nehmen: Zentrum?), Wien’sches Gesetz mit der Planck-Messstation, Stefan-Boltzmann, Leuchtkraft und Beleuchtungsstärke, Musterbeispiel „Die Sonne vermessen“.',
    'Astrophysik')
 PK('sternlicht', 'Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft', ['ph2-pk-as-parsec', 'ph2-pk-as-einheiten-zuord', 'ph2-pk-as-doppler-mc', 'ph2-pk-as-hubble-tab', 'ph2-as-mars', 'ph2-pk-as-arktur-tab', 'ph2-pk-as-stellung-mc'], 'Astrophysik')
 
@@ -158,7 +158,7 @@ Solange die Kernfusion die abgestrahlte Energie nachliefert, halten sich beide d
 | 2 Scheibe | dreht sich immer schneller (Pirouette, [[Lernpfad: Kreisbewegung und Drehimpuls]]); daraus Planeten |
 | 3 Zündung | bei 10 Millionen K zündet H → He, der Stern leuchtet und ist stabil |
 
-**Maturafrage:** 2013 fand die ESO einen Protostern mit 500 Sonnenmassen. „So ein Riese hat viel mehr Brennstoff, also lebt er viel länger als die Sonne.“ Was glaubst du? Die Antwort kommt in Schritt 4.""")
+**Sterngigant:** 2013 fand die ESO einen Protostern mit 500 Sonnenmassen. „So ein Riese hat viel mehr Brennstoff, also lebt er viel länger als die Sonne.“ Was glaubst du? Die Antwort kommt in Schritt 4.""")
 
 T('Experimentierstation: Das Hertzsprung-Russell-Diagramm', """Um 1910 trugen Hertzsprung und Russell Sterne in ein Diagramm ein: nach oben die Leuchtkraft, nach rechts die Temperatur (Achtung: nach rechts **kühler**). Die Sterne liegen nicht beliebig, sondern in wenigen Gruppen.
 
@@ -177,7 +177,7 @@ A('Übung 1: Im HRD lesen', ['ph2-as-gleichgewicht-mc', 'as-hrd-klick', 'as-hrd'
 
 T('Hauptreihe, Lebensdauer und der Rote Riese', """[[Bild ph-hrd]]
 
-**Orion (Maturafrage):** Beteigeuze, die rote Schulter, ist ein Roter Überriese (3600 K, 800 Sonnenradien). Rigel, der blauweiße Fuß, ein blauer Überriese (12 100 K, 80 Sonnenradien). Beide stehen oben im HRD und werden als Supernova enden.
+**Orion:** Beteigeuze, die rote Schulter, ist ein Roter Überriese (3600 K, 800 Sonnenradien). Rigel, der blauweiße Fuß, ein blauer Überriese (12 100 K, 80 Sonnenradien). Beide stehen oben im HRD und werden als Supernova enden.
 
 **Wer lebt länger?** Den Großteil ihres Lebens fusionieren Sterne auf der Hauptreihe Wasserstoff zu Helium ([[Lernpfad: Kernfusion]]). Massereiche Sterne haben mehr Brennstoff, aber ihre stärkere Gravitation verlangt im Kern höheren Druck und höhere Temperatur: Die Fusion rast.
 
@@ -190,7 +190,7 @@ Der 500-Sonnenmassen-Gigant lebt also nur ein paar Millionen Jahre: Verschwender
 
 [[Klick]]
 
-**Der Rote Riese (Maturafrage):** Ist der Wasserstoff im Kern verbraucht, fehlt dort die Energiequelle. Der Kern verliert Druck, zieht sich zusammen und wird dabei **heißer**. In einer Schale um den Kern fusioniert weiter Wasserstoff, und die Hülle bläht sich gewaltig auf. Die Oberfläche wird kühler und rot, die Leuchtkraft steigt wegen der riesigen Fläche. Bei 100 Millionen K zündet im Kern das Heliumbrennen (He → C, O).
+**Der Rote Riese:** Ist der Wasserstoff im Kern verbraucht, fehlt dort die Energiequelle. Der Kern verliert Druck, zieht sich zusammen und wird dabei **heißer**. In einer Schale um den Kern fusioniert weiter Wasserstoff, und die Hülle bläht sich gewaltig auf. Die Oberfläche wird kühler und rot, die Leuchtkraft steigt wegen der riesigen Fläche. Bei 100 Millionen K zündet im Kern das Heliumbrennen (He → C, O).
 
 [[Bild ph-roter-riese]]
 
@@ -205,7 +205,7 @@ T('Das Ende der Sterne', """Wie ein Stern endet, hängt nur von seiner Masse ab.
 | etwa 8 bis 25 M☉ | Überriese, **Supernova**, **Neutronenstern** |
 | über etwa 25 M☉ | Überriese, Supernova, **Schwarzes Loch** |
 
-**Sterne wie die Sonne:** Nach dem Heliumbrennen reicht die Temperatur für weitere Fusionen nicht. Der Stern stößt seine Hülle sanft ab, sie leuchtet als Planetarischer Nebel (Maturafrage: Ringnebel M 57 in der Leier, mit dem Weißen Zwerg in der Mitte). Der heiße Kern, erdgroß und eine Sonnenmasse schwer, hält als **Weißer Zwerg** durch den Druck der Elektronen stand und kühlt über Milliarden Jahre aus.
+**Sterne wie die Sonne:** Nach dem Heliumbrennen reicht die Temperatur für weitere Fusionen nicht. Der Stern stößt seine Hülle sanft ab, sie leuchtet als Planetarischer Nebel (zum Beispiel der Ringnebel M 57 in der Leier, mit dem Weißen Zwerg in der Mitte). Der heiße Kern, erdgroß und eine Sonnenmasse schwer, hält als **Weißer Zwerg** durch den Druck der Elektronen stand und kühlt über Milliarden Jahre aus.
 
 [[Klick]]
 
@@ -237,7 +237,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph2-as-st-weg-luecke', 'as-hrd-ende', 'ph2-as-st-riese-mc', 'ph2-as-st-orion-mc'])
 
 PF('sterne', 'Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm',
-   'Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub. Maturafragen 16A und 16B.',
+   'Gravitation gegen Gasdruck, Sternentstehung, HRD als Experimentierstation (Größe ablesen, Weg der Sonne), Orion, Lebensdauer und Masse, Roter Riese, Ende der Sterne (Planetarischer Nebel, Weißer Zwerg, Supernova, Neutronenstern, Schwarzes Loch), Stellung nehmen: Sternenstaub.',
    'Astrophysik')
 PK('sterne', 'Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm', ['ph2-pk-as-hrd-zuord', 'ph2-pk-as-lebensdauer-mc', 'ph2-pk-as-riese-luecke', 'ph2-pk-as-rigel', 'ph2-pk-as-schwarzschild', 'ph2-pk-as-zwiebel-mc', 'ph2-pk-as-sternenstaub-mc'], 'Astrophysik')
 

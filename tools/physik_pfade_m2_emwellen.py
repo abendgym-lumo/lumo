@@ -77,7 +77,7 @@ T('Wie Licht entsteht: Linien als Fingerabdruck', """**Nach Bohr können Elektro
 > ~ ΔE = h · f
 > Umgekehrt kann ein Atom nur Photonen mit genau passender Energie schlucken (Absorption).
 
-**Maturabeispiel Hα:** Wasserstoff, von E₃ = −1,51 eV auf E₂ = −3,40 eV: ΔE = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rotes Licht (gemessen 656 nm).
+**Beispiel Hα:** Wasserstoff, von E₃ = −1,51 eV auf E₂ = −3,40 eV: ΔE = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rotes Licht (gemessen 656 nm).
 
 [[Klick]]
 
@@ -145,7 +145,7 @@ T('Messstation: Wellenlänge mit dem Gitter messen', """**Thomas Young, 1802:** 
 > ~ λ = a · b / L
 > a Spaltabstand bzw. Gitterkonstante, b Abstand des Maximums von der Mitte, L Schirmabstand. Alle Längen in Meter.
 
-**Maturabeispiel:** Gitter 1000 Linien pro cm → a = 1 cm : 1000 = 10⁻⁵ m. L = 2 m, b = 12,6 cm: λ = 10⁻⁵ · 0,126 : 2 = 6,3 · 10⁻⁷ m = **630 nm** (rot). Typischer Fehler: Linien pro cm nicht in a in Metern umgerechnet.
+**Beispiel:** Gitter 1000 Linien pro cm → a = 1 cm : 1000 = 10⁻⁵ m. L = 2 m, b = 12,6 cm: λ = 10⁻⁵ · 0,126 : 2 = 6,3 · 10⁻⁷ m = **630 nm** (rot). Typischer Fehler: Linien pro cm nicht in a in Metern umgerechnet.
 
 | Beobachtung | Grund |
 | Gitter: scharfe Maxima | viele Spalte, Doppelspalt verschmiert |
@@ -196,7 +196,7 @@ T('Messstation: Jeder Körper strahlt', """**Ein Tisch strahlt, eine Glühbirne 
 | Sonne, 5800 K | 500 nm, Maximum im Sichtbaren, dazu IR und UV |
 | Rigel, 12 000 K | 240 nm, Maximum im UV, erscheint bläulich-weiß |
 
-**Sterntemperatur (Maturafrage):** Spektrum aufnehmen, λ_max ablesen, T = b/λ_max. Aldebaran: 750 nm → **3870 K**, kühler als die Sonne, rötlich.
+**Sterntemperatur:** Spektrum aufnehmen, λ_max ablesen, T = b/λ_max. Aldebaran: 750 nm → **3870 K**, kühler als die Sonne, rötlich.
 
 **Mensch:** Haut 33 °C = 306 K, Raum 20 °C = 293 K, 1,4 m²: P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) ≈ **111 W**. Darum friert man unbekleidet schon bei 20 °C.""")
 

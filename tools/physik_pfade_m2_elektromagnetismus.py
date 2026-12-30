@@ -87,7 +87,7 @@ T('Messstation: Spule und Elektromagnet', """**Ein Draht allein macht ein schwac
 > ~ B = μᵣ · μ₀ · I · N / l
 > N/l ist die Wicklungsdichte (Windungen pro Meter). μᵣ (relative Permeabilität) sagt, um welchen Faktor der Kern das Feld verstärkt: Luft 1, Eisen 300 bis über 10 000. Ab etwa 2 T ist Eisen gesättigt.
 
-**Maturabeispiel:** Spule 8 cm, 800 Windungen, 0,6 A, Eisenkern μᵣ = 400. N/l = 800 : 0,08 m = 10 000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 0,6 · 10 000 = 7,5 · 10⁻³ T = 7,5 mT. Mit Kern: 400 · 7,5 mT = **3,0 T**.
+**Beispiel:** Spule 8 cm, 800 Windungen, 0,6 A, Eisenkern μᵣ = 400. N/l = 800 : 0,08 m = 10 000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 0,6 · 10 000 = 7,5 · 10⁻³ T = 7,5 mT. Mit Kern: 400 · 7,5 mT = **3,0 T**.
 
 **Rechte-Hand-Regel (Spule):** Finger in Stromrichtung der Windungen, der Daumen zeigt zum Nordpol. Elektromagnete kann man ein- und ausschalten und regeln: Lasthebemagnet, Türöffner, Relais, Sicherungsautomat, MRT.""")
 
@@ -111,7 +111,7 @@ T('Messstation: die Lorentzkraft', """**Umgekehrt wirkt ein Magnetfeld auf Strom
 
 A('Übung 2: Spule und Lorentzkraft', ['ph2-em-spule', 'ph2-em-lorentz-tab', 'ph2-em-uvw-mc'])
 
-T('Anwendungen: vom Lautsprecher bis zum Polarlicht', """**Wo die Lorentzkraft arbeitet** (Maturafragen):
+T('Anwendungen: vom Lautsprecher bis zum Polarlicht', """**Wo die Lorentzkraft arbeitet:**
 
 | Anwendung | Prinzip |
 | Lautsprecher | Wechselstrom in der Schwingspule im Dauermagnetfeld; die Kraft bewegt die Membran: Stromstärke = Lautstärke, Frequenz = Tonhöhe |
@@ -180,7 +180,7 @@ T('Messstation: der bewegte Leiter', """**Der einfachste Fall:** Ein Leiterstüc
 
 T('Lenz’sche Regel: Bremse ohne Berührung', """**In welche Richtung fließt der Induktionsstrom?**
 
-> **Lenz’sche Regel:** Der Induktionsstrom ist stets so gerichtet, dass er **seiner Ursache entgegenwirkt**. Das ist Energieerhaltung: Elektrische Energie entsteht nur, wenn jemand gegen die Bremskraft Arbeit verrichtet. Ein Generator wird schwerer zu drehen, sobald man Verbraucher anschließt (Maturafrage).
+> **Lenz’sche Regel:** Der Induktionsstrom ist stets so gerichtet, dass er **seiner Ursache entgegenwirkt**. Das ist Energieerhaltung: Elektrische Energie entsteht nur, wenn jemand gegen die Bremskraft Arbeit verrichtet. Ein Generator wird schwerer zu drehen, sobald man Verbraucher anschließt.
 
 [[Klick]]
 

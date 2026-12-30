@@ -24,7 +24,7 @@ Nein. Ein fallender Ball fällt senkrecht, der Kaffee bleibt in der Tasse. **Rel
 
 **Michelson und Morley 1887:** Ein halbdurchlässiger Spiegel teilt den Strahl, zwei gleich lange Arme, Interferenz am Schirm. Dreht man den Apparat, müsste sich das Streifenmuster verschieben. **Ergebnis: keine Verschiebung,** zu keiner Tages- und Jahreszeit. Licht ist in alle Richtungen gleich schnell.
 
-| Zum Experiment (Maturafrage) | richtig? |
+| Zum Experiment | richtig? |
 | nicht genau genug, musste wiederholt werden | falsch: genau genug für den erwarteten Effekt |
 | zeigte keinen Unterschied und war wertlos | falsch: das „negative“ Ergebnis war die Erkenntnis |
 | legt nahe, den Äther fallen zu lassen | **richtig** |
@@ -46,7 +46,7 @@ Das zweite Postulat ist revolutionär: Der Scheinwerfer des fahrenden Zuges hat 
 | Zeit, Länge | absolut → **relativ** |
 | Masse | absolut → relativ |
 
-**Stellung nehmen (Maturafrage):** „Alles ist relativ!“ Stimmt das? Nenne eine absolute und zwei relative Größen. (Gerade weil c absolut ist, müssen Zeit und Raum relativ sein.)
+**Stellung nehmen:** „Alles ist relativ!“ Stimmt das? Nenne eine absolute und zwei relative Größen. (Gerade weil c absolut ist, müssen Zeit und Raum relativ sein.)
 
 **Relativität der Gleichzeitigkeit:** Blitze schlagen vorn und hinten in einen fahrenden Zug ein. Für den Beobachter am Bahndamm in der Mitte kommen beide Lichtsignale gleichzeitig an. Der Schaffner in der Zugmitte fährt dem vorderen Blitz entgegen: Für ihn war der vordere Blitz **zuerst**. Beide haben recht. „Gleichzeitig“ hängt vom Beobachter ab.""")
 
@@ -70,13 +70,13 @@ T('Messstation: Die Lichtuhr', """**Einsteins einfachste Uhr:** Zwischen zwei Sp
 | ISS, 7,7 km/s | 0,999 999 999 7 | unmessbar im Alltag |
 | 0,1 c | 0,995 | ab hier merklich |
 | 0,6 c | 0,8 | Kopfrechen-Wert (3-4-5) |
-| 0,9 c | 0,436 | Maturabeispiel |
+| 0,9 c | 0,436 | Reise zum Nachbarstern |
 | 0,99 c | 0,141 | Musterbeispiel |
 | 0,9997 c | 0,0245 | Myonen |
 
 **Bestätigt:** Hafele und Keating 1971 flogen mit Atomuhren um die Erde: Differenz zu den Boden-Uhren genau wie berechnet. Myonen, Teilchenbeschleuniger, GPS.""")
 
-T('Reise zum Nachbarstern und das Zwillingsparadoxon', """**Maturabeispiel:** Raumschiff mit 0,9 c zu Alpha Centauri (4,5 Lichtjahre) und zurück. Ein Lichtjahr ist der Weg des Lichts in einem Jahr, darum rechnet man direkt in Jahren:
+T('Reise zum Nachbarstern und das Zwillingsparadoxon', """**Beispiel:** Raumschiff mit 0,9 c zu Alpha Centauri (4,5 Lichtjahre) und zurück. Ein Lichtjahr ist der Weg des Lichts in einem Jahr, darum rechnet man direkt in Jahren:
 
 > ~ t = s / v = 9 Lj / (0,9 c) = 10 Jahre auf der Erde
 > ~ τ = √(1 − 0,9²) = √0,19 = 0,436
@@ -104,7 +104,7 @@ Eine Rakete mit 0,8 c (τ = 0,6) ist für uns nur 60 % so lang. Für die Raumfah
 
 [[Klick]]
 
-**Myonen (Maturafrage):** In 20 km Höhe entstehen durch kosmische Strahlung Myonen, Lebensdauer t′ = 2 µs, v = 0,9997 c. Klassisch kämen sie s = v · t′ = 0,9997 · 3 · 10⁸ · 2 · 10⁻⁶ = **600 m** weit und wären längst zerfallen. Trotzdem erreichen viele den Boden.
+**Myonen:** In 20 km Höhe entstehen durch kosmische Strahlung Myonen, Lebensdauer t′ = 2 µs, v = 0,9997 c. Klassisch kämen sie s = v · t′ = 0,9997 · 3 · 10⁸ · 2 · 10⁻⁶ = **600 m** weit und wären längst zerfallen. Trotzdem erreichen viele den Boden.
 
 [[Bild ph-myonen]]
 
@@ -212,7 +212,7 @@ T('Messstation: Warum das Navi Einstein braucht', """**GPS-Satelliten** kreisen 
 
 In 38 µs läuft das Signal s = c · t = 3 · 10⁸ · 38 · 10⁻⁶ = **11 400 m**. Ohne Korrektur wäre dein Navi nach einem Tag um 11 km daneben. Die Satellitenuhren sind deshalb ab Werk etwas langsamer eingestellt.
 
-**Wo noch im Alltag (Maturafrage)?** Teilchenbeschleuniger (Massenzunahme), Kernkraftwerke und die Sonne (E = m·c²), Atomuhren, das Gold-Gelb (relativistische Elektronen).""")
+**Wo noch im Alltag?** Teilchenbeschleuniger (Massenzunahme), Kernkraftwerke und die Sonne (E = m·c²), Atomuhren, das Gold-Gelb (relativistische Elektronen).""")
 
 A('Übung 2: Äquivalenzprinzip und GPS', ['rt-aequivalenz-luecke', 'rt-gps-mc', 'ph2-rt-gps'])
 
@@ -236,7 +236,7 @@ T('Gekrümmter Raum und Schwarze Löcher', """**Einsteins neue Deutung der Gravi
 
 **Stellung nehmen:** „Ein Schwarzes Loch saugt alles auf wie ein Staubsauger.“ Würde die Sonne zum Schwarzen Loch (gleiche Masse): Was ändert sich an der Erdbahn? (Nichts: Gravitation hängt von Masse und Abstand ab.)
 
-**Warum ist Einstein so populär (Maturafrage)?** Ein Patentangestellter stellt Raum und Zeit auf den Kopf, seine Vorhersagen (Lichtablenkung 1919) treffen spektakulär ein, dazu Pazifist, Emigrant 1933, Nobelpreis für den Fotoeffekt, das Foto mit der Zunge.""")
+**Warum ist Einstein so populär?** Ein Patentangestellter stellt Raum und Zeit auf den Kopf, seine Vorhersagen (Lichtablenkung 1919) treffen spektakulär ein, dazu Pazifist, Emigrant 1933, Nobelpreis für den Fotoeffekt, das Foto mit der Zunge.""")
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | dynamische Masse | m = m₀/τ; bei c unendlich: nichts mit Ruhemasse erreicht c |

@@ -1,5 +1,5 @@
 """Physik Modul 1, Themengebiet Impuls und Drehbewegungen: Lernpfade „Impuls und Stöße“ und „Kreisbewegung und Drehimpuls“ (30.12.2026).
-Themenpool 4 (Maturafragen 4A Grundbegriffe der Drehbewegung, Drehimpuls, Pirouette, Salto, Sonnensystem; 4B Impuls, Surferin, Münzen, Kleinbus).
+Themenpool 4 (Pool-Fragen sinngemäß und unmarkiert eingebaut).
 Quelle: Johannes' Skriptum Mechanik2_2026 (Eishockey, Kettenkarussell, Hammerwerferin, Zylinderrennen). Aufgaben: ph1-im-*, ph1-ro-*. Animationen stoss, karussell, pirouette."""
 from physik_pfade_lib import Bau
 B = Bau(1)
@@ -34,7 +34,7 @@ Vorher: 2 · 3 + 1 · 0 = 6 kg·m/s. Nachher: 3 kg · 2 m/s = 6 kg·m/s. Der **G
 > ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′
 > Das folgt aus dem Wechselwirkungsgesetz: Beim Stoß wirken auf beide gleich große Kräfte gleich lang, also ändern sich ihre Impulse um gleich viel in Gegenrichtung.
 
-**Rückstoß** ist Impulserhaltung aus der Ruhe: Vorher Gesamtimpuls null, nachher auch. **Maturafrage Surferin:** Sie (50 kg) springt vom Brett (9 kg), das Brett schießt mit 3 m/s nach hinten weg. Ihr Impuls nach vorne muss gleich groß sein: 50 · v = 9 · 3, also v = 27 : 50 = **0,54 m/s**. Genauso: Rakete und Gas, Gewehr und Kugel, Boot und Person, die nach vorne geht.""")
+**Rückstoß** ist Impulserhaltung aus der Ruhe: Vorher Gesamtimpuls null, nachher auch. **Surferin:** Sie (50 kg) springt vom Brett (9 kg), das Brett schießt mit 3 m/s nach hinten weg. Ihr Impuls nach vorne muss gleich groß sein: 50 · v = 9 · 3, also v = 27 : 50 = **0,54 m/s**. Genauso: Rakete und Gas, Gewehr und Kugel, Boot und Person, die nach vorne geht.""")
 
 A('Übung 1: Impuls und Erhaltung', ['ph1-im-bodycheck-mc', 'ph1-im-surferin', 'ph1-im-luecke'])
 
@@ -46,9 +46,9 @@ T('Elastisch oder unelastisch?', """Bei **jedem** Stoß bleiben Impuls und Gesam
 | gleiche Massen, einer ruht | Stoßender bleibt stehen | beide halb so schnell |
 | kleben zusammen | | v′ = m₁v₁ / (m₁ + m₂) |
 
-**Münzen** (Maturafrage): Gleich schwere Münzen tauschen beim fast elastischen Stoß ihre Geschwindigkeit: Die stoßende bleibt liegen. Trifft eine schwere eine leichte, fliegt die leichte schneller weg als die schwere war, und die schwere rollt langsamer weiter.
+**Münzen:** Gleich schwere Münzen tauschen beim fast elastischen Stoß ihre Geschwindigkeit: Die stoßende bleibt liegen. Trifft eine schwere eine leichte, fliegt die leichte schneller weg als die schwere war, und die schwere rollt langsamer weiter.
 
-**Maturafrage Auffahrunfall:** Kleinbus (2650 kg, 40 km/h) fährt auf einen stehenden Kleinwagen (1050 kg) auf, die Wracks verkeilen sich (völlig unelastisch).
+**Auffahrunfall:** Kleinbus (2650 kg, 40 km/h) fährt auf einen stehenden Kleinwagen (1050 kg) auf, die Wracks verkeilen sich (völlig unelastisch).
 
 ~ v′ = 2650 · 40 / (2650 + 1050) = 106 000 / 3700 ≈ 28,6 km/h
 
@@ -77,7 +77,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-im-st-tormann', 'ph1-im-st-stoss-mc', 'ph1-im-st-stellung-mc'])
 
 PF('impuls', 'Impuls und Stöße',
-   'Impuls, Impulserhaltung und Rückstoß an der Luftkissenbahn, Surferin, Münzen und Auffahrunfall aus den Maturafragen, Kraftstoß und Airbag.',
+   'Impuls, Impulserhaltung und Rückstoß an der Luftkissenbahn, Surferin, Münzen und Auffahrunfall, Kraftstoß und Airbag.',
    'Impuls und Drehbewegungen')
 PK('impuls', 'Impuls und Stöße', ['ph1-pk-im-boot', 'ph1-pk-im-kugel-tab', 'ph1-pk-im-luecke', 'ph1-pk-im-rakete-mc', 'ph1-pk-im-klick', 'ph1-pk-im-elast', 'ph1-pk-im-stellung-mc'], 'Impuls und Drehbewegungen')
 
@@ -141,9 +141,9 @@ Sie dreht sich **schneller**, ohne dass jemand sie anschiebt. Bei Drehungen ist 
 
 Mia mit ausgestreckten Armen: J = 3 kg·m², ω = 2 rad/s, also L = 6 kg·m²/s. Arme angezogen: J = 1 kg·m², daher ω′ = 6 : 1 = **6 rad/s**, dreimal so schnell. (Ihre Rotationsenergie steigt dabei von 6 J auf 18 J. Die Arbeit dafür leisten ihre Muskeln beim Anziehen der Arme gegen die „Fliehkraft“.)
 
-**Salto** (Maturafrage): Gehockt ist J klein, der Turmspringer dreht schnell und schafft mehrere Salti. **Gestreckt** ist J groß, die Drehung langsam, man braucht mehr Höhe oder mehr Drehimpuls vom Absprung. Deshalb werden gestreckte Salti höher bewertet. Kurz vor dem Eintauchen streckt er sich: Die Drehung wird langsam, er taucht gerade ein.
+**Salto:** Gehockt ist J klein, der Turmspringer dreht schnell und schafft mehrere Salti. **Gestreckt** ist J groß, die Drehung langsam, man braucht mehr Höhe oder mehr Drehimpuls vom Absprung. Deshalb werden gestreckte Salti höher bewertet. Kurz vor dem Eintauchen streckt er sich: Die Drehung wird langsam, er taucht gerade ein.
 
-**Entstehung des Sonnensystems** (Maturafrage): Eine riesige, langsam rotierende Gaswolke zieht sich durch die Gravitation zusammen. J wird kleiner, also rotiert sie immer schneller. Die Fliehwirkung drückt das Gas in eine **Scheibe** senkrecht zur Drehachse, in der sich die Planeten bilden. Darum kreisen alle Planeten in derselben Ebene und im selben Drehsinn.
+**Entstehung des Sonnensystems:** Eine riesige, langsam rotierende Gaswolke zieht sich durch die Gravitation zusammen. J wird kleiner, also rotiert sie immer schneller. Die Fliehwirkung drückt das Gas in eine **Scheibe** senkrecht zur Drehachse, in der sich die Planeten bilden. Darum kreisen alle Planeten in derselben Ebene und im selben Drehsinn.
 
 **Zylinderrennen:** Ein Vollzylinder und ein Hohlzylinder rollen eine Rampe hinunter. Der **Vollzylinder gewinnt**, auch wenn er schwerer ist: Seine Masse sitzt näher an der Achse, das Trägheitsmoment ist kleiner, weniger Energie steckt in der Drehung und mehr in der Fahrt.""")
 
