@@ -1209,10 +1209,11 @@ Eine Wendestelle gibt es bei Grad 3 immer, hier bei x = 0.
 > 3. **E**xtremstellen: f′(x) = 0 lösen, jede Lösung in f″(x) einsetzen:
 > | [[=]] Hochpunkt | Tiefpunkt |
 > | [[Skizze sm-h]] | [[Skizze sm-t]] |
+> | f′⁠(x) = 0 | f′⁠(x) = 0 |
 > | f″⁠(x) < 0 | f″⁠(x) > 0 |
 > 4. **W**endestellen: f″(x) = 0 lösen, eventuell den Vorzeichenwechsel von f″ prüfen (bei Grad 3 nicht nötig).
 > 5. Die y-Koordinaten mit f berechnen.
-> 6. Monotonie- und Krümmungsbereiche angeben, den Graphen skizzieren.""")
+> 6. Monotonie und Krümmung angeben, Graphen skizzieren.""")
 
 g_kosten_tan={'x':'x in t','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':1200,'ystep':200,
   'kurven':[{'name':'K','f':'0.02*x^3-1.2*x^2+30*x+200','von':0,'bis':50,'at':150}],
