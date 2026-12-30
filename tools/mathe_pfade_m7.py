@@ -1596,9 +1596,11 @@ Die Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in 
 
 [[Klick]]
 
-**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:
+**Wie viel ist das?** Rechteck + rechtwinkliges Dreieck:
 
-~ 16 · 250 = 4 000 mAh
+~ 1,5 · 2000 + [[1 · 2000 | 2]] = 4 000 mAh
+
+**Crazy Integrationsvariante:** 16 Kästchen zählen, 16 · 250 = 4 000. Das machst du nur, wenn es nicht anders geht.
 
 [[Klick]]
 
