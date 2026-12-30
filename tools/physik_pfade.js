@@ -1416,5 +1416,432 @@
     "text": "> | Begriff | Das Wichtigste |\n> | Radioaktivität | instabile Kerne wandeln sich von selbst um und senden Strahlung aus |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | β⁻: Elektronen (Neutron → Proton), β⁺: Positronen (Proton → Neutron); Aluminium hält sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |\n> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 6 mSv pro Jahr, am meisten durch Radon |\n> | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
    }
   ]
+ },
+ {
+  "id": "v-ph1-bewegung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Gleichförmig und beschleunigt",
+  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, Bezugssystem, Vektoren, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist ein Sprinter?",
+    "text": "**Usain Bolt lief 2009 in Berlin die 100 m in 9,58 s, Weltrekord bis heute.** Wie schnell war er? Und war er die ganze Zeit gleich schnell?\n\n[[Klick]]\n\nZuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**. In km/h: 10,4 · 3,6 ≈ **37,6 km/h**. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).\n\n> **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.\n> ~ v = [[Δs | Δt]]\n> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, dabei gilt 1 m/s = 3,6 km/h.\n\n**Was glaubst du: War Bolt am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie Zwischenzeiten (gerundet) verraten es:\n\n| Marke | 20 m | 40 m | 60 m | 80 m | 100 m |\n| Zeit | 2,9 s | 4,6 s | 6,3 s | 7,9 s | 9,6 s |\n\nFür die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.\n\nDie Zahl auf dem Tacho oder auf dem Sportradar zu einem bestimmten Zeitpunkt heißt **Momentangeschwindigkeit**. Die mittlere Geschwindigkeit über die ganze Strecke verrät nichts über sie."
+   },
+   {
+    "typ": "text",
+    "titel": "Bezugssystem, Massenpunkt und Vektoren",
+    "text": "**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?\n\n[[Klick]]\n\nBeides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.\n\n> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).\n\n[[Bild ph-vektor]]\n\nDamit die Beschreibung nicht zu kompliziert wird, machen wir eine zweite Vereinfachung:\n\n> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).\n\nUnd noch eine Unterscheidung, die in der ganzen Physik wichtig ist:\n\n| | Skalar | Vektor |\n| Was ist das? | nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, gezeichnet als Pfeil |\n| Beispiele | Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft, Beschleunigung |\n\n**Was glaubst du: Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?**\n\n[[Klick]]\n\nJa! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich, also ändert sich der Geschwindigkeitsvektor. In der Physik heißt jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Der Satz „Ein Auto fährt mit konstanter Geschwindigkeit über Berg und Tal“ stimmt im physikalischen Sinn also nur dann, wenn die Straße gerade ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: gleichförmige Bewegung",
+    "text": "**Fahr mit dem Auto an den Lichtschranken vorbei** (Einstellung „gleichförmig“). Lies die fünf Zeiten ab, schreib sie ins Heft und berechne für jeden Abschnitt die Geschwindigkeit v = Δs/Δt. Was fällt auf?\n\n[[Animation fahrt]]\n\n[[Klick]]\n\nAlle 20 m dauern gleich lang (2,5 s), die Geschwindigkeit ist immer 8 m/s. So eine Bewegung heißt **gleichförmig**: in gleichen Zeiten gleiche Wege.\n\n**Zeichne zuerst selbst**, wie das Weg-Zeit-Diagramm aussehen wird. Dann blende es in der Messstation ein.\n\n[[Grafik 1]]\n\n[[Klick]]\n\n[[Grafik 2]]\n\n> **Gleichförmige Bewegung (gleichförmige Translation):** Die Geschwindigkeit bleibt nach Betrag und Richtung gleich.\n> ~ s = v · t\n> Das **Weg-Zeit-Diagramm** ist eine Gerade durch den Ursprung, ihre **Steigung** ist die Geschwindigkeit. Das **Geschwindigkeit-Zeit-Diagramm** ist eine waagrechte Linie, die **Fläche** unter ihr ist der zurückgelegte Weg.\n\n**Messunsicherheit:** Eine Stoppuhr mit der Hand löst man rund 0,2 s zu früh oder zu spät aus. Bei 2,5 s pro Abschnitt sind das fast 10 % Unsicherheit. Deshalb misst man im Labor mit Lichtschranken oder misst längere Strecken.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "s in m",
+      "xmax": 12,
+      "ymax": 100,
+      "xstep": 2,
+      "ystep": 20,
+      "kurven": [
+       {
+        "f": "8*x",
+        "von": 0,
+        "bis": 12.5,
+        "name": "s = 8 · t"
+       }
+      ],
+      "marken": [
+       {
+        "x": 5,
+        "y": 40,
+        "t": "(5 s | 40 m)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "Weg-Zeit-Diagramm der gleichförmigen Bewegung: eine Gerade durch den Ursprung. Die Steigung ist die Geschwindigkeit."
+     },
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmax": 12,
+      "ymax": 12,
+      "xstep": 2,
+      "ystep": 2,
+      "kurven": [
+       {
+        "f": "8",
+        "von": 0,
+        "bis": 12.5,
+        "name": "v = 8 m/s",
+        "fuell": {
+         "von": 0,
+         "bis": 5,
+         "deck": 0.25
+        }
+       }
+      ],
+      "unter": "Geschwindigkeit-Zeit-Diagramm: eine waagrechte Linie. Die gefärbte Fläche bis 5 s ist 8 m/s · 5 s = 40 m, der zurückgelegte Weg."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Geschwindigkeit",
+    "aufgaben": [
+     "g-kmh",
+     "b-mittelv",
+     "ph1-bw-bolt-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Anfahren und beschleunigen",
+    "text": "**Jetzt die Einstellung „anfahren“:** Das Auto startet aus dem Stand. Lies wieder die fünf Zeiten ab. Dauern die 20-m-Abschnitte gleich lang?\n\n[[Animation fahrt]]\n\n[[Klick]]\n\nNein: Für die ersten 20 m braucht das Auto 4,5 s, für die letzten 20 m nur noch 1,1 s. Das Auto wird immer schneller, seine Geschwindigkeit **ändert** sich. Wie schnell sie sich ändert, sagt die **Beschleunigung**:\n\n> **Beschleunigung** = Geschwindigkeitsänderung pro Zeit.\n> ~ a = [[Δv | Δt]]\n> Einheit: (m/s) pro s, geschrieben **m/s²**. „a = 2 m/s²“ heißt: In jeder Sekunde wird die Geschwindigkeit um 2 m/s größer. Beim Bremsen ist Δv negativ, man spricht von Verzögerung.\n\nSchalte den Tacho ein: Nach 1 s zeigt er 2 m/s, nach 2 s 4 m/s, nach 5 s 10 m/s. Die Geschwindigkeit wächst gleichmäßig.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDer zurückgelegte Weg ist wieder die Fläche unter dem v-t-Diagramm, hier ein **Dreieck**: Weg = Zeit · Endgeschwindigkeit : 2. Mit v = a · t wird daraus s = t · a · t : 2:\n\n[[Grafik 2]]\n\n> **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):\n> ~ v = a · t\n> ~ s = [[a · t² | 2]]\n> Das v-t-Diagramm ist eine steigende Gerade, das s-t-Diagramm eine **Parabel**: In der doppelten Zeit wird der vierfache Weg zurückgelegt.\n\n**Probe mit der Messstation:** Nach 4,5 s ist s = 2 · 4,5² : 2 = 20,25 m, das stimmt mit der ersten Lichtschranke bei 20 m überein (die kleine Abweichung kommt vom Runden der Zeit).",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmax": 10,
+      "ymax": 20,
+      "xstep": 2,
+      "ystep": 5,
+      "kurven": [
+       {
+        "f": "2*x",
+        "von": 0,
+        "bis": 10,
+        "name": "v = 2 · t",
+        "fuell": {
+         "von": 0,
+         "bis": 6,
+         "deck": 0.25
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 6,
+        "y": 12,
+        "t": "(6 s | 12 m/s)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "v-t-Diagramm beim Anfahren mit a = 2 m/s²: eine steigende Gerade. Die Dreiecksfläche bis 6 s ist der Weg: 6 s · 12 m/s : 2 = 36 m."
+     },
+     {
+      "x": "t in s",
+      "y": "s in m",
+      "xmax": 10,
+      "ymax": 100,
+      "xstep": 2,
+      "ystep": 20,
+      "kurven": [
+       {
+        "f": "x^2",
+        "von": 0,
+        "bis": 10,
+        "name": "s = 1 · t²"
+       }
+      ],
+      "marken": [
+       {
+        "x": 6,
+        "y": 36,
+        "t": "(6 s | 36 m)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "s-t-Diagramm beim Anfahren: eine Parabel, die immer steiler wird. In der doppelten Zeit der vierfache Weg."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Diagramme lesen",
+    "aufgaben": [
+     "b-vt-lesen",
+     "b-beschl",
+     "b-st-klick"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bremsen: Warum Tempo so viel ausmacht",
+    "text": "**Ein Auto bremst mit blockierenden Rädern. Die Bremsspur ist 45 m lang. Wie schnell war es?** Ein Sachverständiger rechnet das nach jedem schweren Unfall nach.\n\n[[Klick]]\n\nBremsen ist eine beschleunigte Bewegung rückwärts gedacht: Am Ende steht das Auto, davor war es schnell. Aus v = a · t und s = a · t² / 2 kann man die Zeit herausrechnen und bekommt die **zeitfreie Gleichung**:\n\n> ~ v² = 2 · a · s\n> Umgeformt: Bremsweg s = [[v² | 2 · a]]. Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n\nFür die Bremsspur: Trockener Asphalt bremst mit etwa a = 10 m/s² (gute Reifen, ABS). Dann ist v² = 2 · 10 · 45 = 900, also **v = 30 m/s = 108 km/h**. Im Ortsgebiet!\n\n| Tempo | 30 km/h | 50 km/h | 100 km/h |\n| in m/s | 8,3 | 13,9 | 27,8 |\n| Bremsweg (a = 10 m/s²) | 3,5 m | 9,7 m | 39 m |\n| Reaktionsweg (1 s) | 8,3 m | 13,9 m | 27,8 m |\n\nDazu kommt der **Reaktionsweg**: Rund eine Sekunde vergeht, bis der Fuß auf der Bremse ist. In dieser Sekunde fährt das Auto gleichförmig weiter.\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.\n\n[[Klick]]\n\n**Mögliche Antwort:** Erstens: Der Bremsweg sinkt von 9,7 m auf 3,5 m, weil er mit dem Quadrat der Geschwindigkeit wächst, (30/50)² = 0,36, also auf rund ein Drittel. Zweitens: Wo ein Auto mit 50 km/h nach 13,9 m Reaktionsweg und 9,7 m Bremsweg, also nach 23,6 m, steht, ist das Auto mit Tempo 30 nach 11,8 m schon gestanden. Taucht ein Kind nach 15 m auf, wird es bei Tempo 50 noch mit fast voller Geschwindigkeit erfasst, bei Tempo 30 gar nicht. Die 20 km/h weniger machen also einen großen Unterschied."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Bremsen",
+    "aufgaben": [
+     "b-bremsweg",
+     "ph1-bw-brems-tab",
+     "b-st-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |\n> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |\n> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |\n> | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |\n> | Messen | Handstoppuhr etwa ±0,2 s; längere Strecken oder Lichtschranken machen die Messung genauer |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Was muss sich ändern, damit das Auto in der Kurve seine Richtung ändert? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-bw-st-ueberholen",
+     "ph1-bw-st-diagramm",
+     "ph1-bw-st-tempo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-fall",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Freier Fall und Würfe",
+  "beschr": "Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit zwei Messstationen. Etwa 45 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was fällt schneller?",
+    "text": "**Du lässt eine Stahlkugel und eine gleich große Holzkugel gleichzeitig aus 2 m Höhe fallen. Welche ist zuerst unten?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie meisten Menschen sagen: die schwere. Aristoteles dachte das vor 2300 Jahren auch. Galilei zeigte um 1600, dass es nicht stimmt: **Ohne Luftwiderstand fallen alle Körper gleich schnell.** Die Kugeln kommen gleichzeitig an.\n\nDas berühmteste Experiment dazu machte 1971 der Astronaut David Scott auf dem Mond: Hammer und Feder fielen gleich schnell, weil es dort keine Luft gibt. Auf der Erde fällt die Feder nur deshalb langsamer, weil die Luft sie bremst.\n\n> **Freier Fall:** Fall ohne Luftwiderstand. Alle Körper fallen mit derselben Beschleunigung, der **Erdbeschleunigung** g.\n> ~ g ≈ 9,81 m/s² ≈ 10 m/s²\n> Zum Kopfrechnen verwenden wir g = 10 m/s²: In jeder Sekunde wird ein fallender Körper um 10 m/s schneller.\n\n**Warum heißt die Einheit m/s²?** Die Beschleunigung ist Geschwindigkeitsänderung pro Zeit: (m/s) pro s = m/s². Die „10“ sagt: 10 m/s mehr in jeder Sekunde."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Fallwege messen",
+    "text": "**Lass die Stahlkugel fallen.** Die Blitzlampe markiert alle 0,5 s die Lage. Lies ab: Wie tief ist die Kugel nach 1 s, nach 1,5 s, nach 2 s gefallen? Was fällt bei den Abständen der Blitzbilder auf?\n\n[[Animation fall]]\n\n[[Klick]]\n\n| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |\n| Fallweg s | 1,25 m | 5 m | 11,25 m | 20 m |\n| Geschwindigkeit v | 5 m/s | 10 m/s | 15 m/s | 20 m/s |\n\nDie Abstände der Blitzbilder werden immer größer: Die Kugel wird schneller. In der doppelten Zeit fällt sie den **vierfachen** Weg (1 s: 5 m, 2 s: 20 m). Das ist genau die gleichmäßig beschleunigte Bewegung aus dem Stand mit a = g:\n\n> **Freier Fall aus der Ruhe** (g = 10 m/s²):\n> ~ v = g · t\n> ~ s = [[g · t² | 2]] = 5 · t²\n> Nach 1 s: 5 m und 10 m/s. Nach 2 s: 20 m und 20 m/s. Nach 3 s: 45 m und 30 m/s (108 km/h).\n\n**Dem Dachdecker fällt der Hammer vom Hochhaus.** Nach einer Sekunde ist er ein Stockwerk tief gefallen. Wie tief ist er nach zwei und nach drei Sekunden?\n\n[[Klick]]\n\nNach 2 s das Vierfache: 4 Stockwerke. Nach 3 s das Neunfache: 9 Stockwerke. Die Geschwindigkeit dabei: 10, 20 und 30 m/s.\n\n**Messunsicherheit:** Die Blitzbilder liegen genau auf den Marken, weil die Simulation perfekt misst. Im echten Versuch liest man am Maßstab auf etwa ±5 cm genau ab, und die Blitzlampe hat eine kleine Zeitunsicherheit. Deshalb wiederholt man Messungen und bildet den Mittelwert."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Luftwiderstand: der Fallschirmsprung",
+    "text": "**Jetzt der Federball in der Messstation.** Lass ihn fallen und vergleiche mit der Stahlkugel. Wird er immer schneller?\n\n[[Animation fall]]\n\n[[Klick]]\n\nNein. Der Federball wird am Anfang schneller, aber nach kurzer Zeit bleibt seine Geschwindigkeit gleich: Er hat seine **Endgeschwindigkeit** erreicht.\n\nDer Grund: Der **Luftwiderstand** wächst mit der Geschwindigkeit (bei doppelter Geschwindigkeit etwa auf das Vierfache). Irgendwann ist die Luftwiderstandskraft nach oben genau so groß wie die Gewichtskraft nach unten. Dann heben sich die Kräfte auf, die Beschleunigung ist null, die Geschwindigkeit bleibt konstant.\n\n[[Grafik 1]]\n\nEin Fallschirmspringer erreicht ohne offenen Schirm nach etwa 12 s rund **180 km/h** (50 m/s). Beim Öffnen des Schirms wird der Luftwiderstand plötzlich viel größer als die Gewichtskraft: Er wird stark abgebremst, bis sich bei etwa 5 m/s ein neues Gleichgewicht einstellt. Mit dieser Geschwindigkeit landet er, so wie bei einem Sprung aus gut 1 m Höhe.\n\n| Phase | Kräfte | a |\n| kurz nach dem Absprung | F_G viel größer als F_Luft | fast g, abwärts |\n| Endgeschwindigkeit (50 m/s) | F_Luft = F_G | null |\n| Schirm geöffnet | F_Luft größer als F_G | aufwärts, bremst |\n| Landung (5 m/s) | F_Luft = F_G | null |\n\n(F_G Gewichtskraft, F_Luft Luftwiderstand)\n\n> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft. Ab dann fällt er gleichförmig.\n\nDarum fällt eine Feder langsamer als ein Hammer: Ihre Gewichtskraft ist winzig, der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmax": 12,
+      "ymax": 60,
+      "xstep": 2,
+      "ystep": 10,
+      "kurven": [
+       {
+        "f": "10*x",
+        "von": 0,
+        "bis": 6,
+        "name": "ohne Luftwiderstand",
+        "strich": "7 5",
+        "farbe": "#888888"
+       },
+       {
+        "f": "50*(1-exp(-x/3))",
+        "von": 0,
+        "bis": 12,
+        "name": "Fallschirmspringer vor dem Öffnen"
+       }
+      ],
+      "unter": "Mit Luftwiderstand wird die Beschleunigung immer kleiner. Die Geschwindigkeit nähert sich einer Endgeschwindigkeit (hier rund 50 m/s = 180 km/h)."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Freier Fall",
+    "aufgaben": [
+     "ph1-fa-tab",
+     "ph1-fa-turm",
+     "ph1-fa-luft-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: der waagrechte Wurf",
+    "text": "**Im selben Augenblick wird eine Kugel waagrecht abgeschossen und eine zweite einfach fallen gelassen. Welche ist zuerst am Boden?** Was glaubst du?\n\n[[Animation wurf]]\n\n[[Klick]]\n\n**Probier es aus:** Stell verschiedene Abwurfgeschwindigkeiten ein und vergleiche die Blitzbilder der beiden Kugeln. Sie sind immer **gleich hoch**: Beide landen gleichzeitig, egal wie schnell die eine abgeschossen wird.\n\n> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.\n> Waagrecht: gleichförmig mit s = v₀ · t. Senkrecht: freier Fall mit h = g · t²/2.\n> Die Bahn ist eine **Wurfparabel**.\n\n**Miss:** Aus 4 m Höhe dauert der Fall immer 0,89 s (h = 5 · t², also t = √(4/5) s). Mit v₀ = 5 m/s landet die Kugel 5 · 0,89 ≈ 4,5 m weit, mit 10 m/s doppelt so weit. Die **Wurfweite** ist proportional zur Abwurfgeschwindigkeit.\n\n**So rechnet man beim waagrechten Wurf:** Ein Stein wird von einer 20 m hohen Brücke waagrecht geworfen und landet 40 m vom Brückenpfeiler entfernt. Wie schnell wurde er geworfen?\n\n[[Klick]]\n\n~ Fallzeit aus der Höhe: 20 = 5 · t², also t² = 4, t = 2 s\n~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[40 m | 2 s]] = 20 m/s\n\nDer Stein war also mit 20 m/s (72 km/h) unterwegs."
+   },
+   {
+    "typ": "text",
+    "titel": "Der schiefe Wurf: Weitsprung und Kugelstoß",
+    "text": "**Weitspringer, Kugelstoßerinnen, Fußballer: Alle werfen schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?\n\n[[Animation wurf]]\n\n[[Klick]]\n\n**Miss nach:** Stell „schiefer Wurf“ ein, v₀ = 10 m/s, und wirf mit 30°, 45° und 60°. Trag Weite und Flugzeit in die Tabelle im Heft ein.\n\n| Winkel | 30° | 45° | 60° |\n| Wurfweite | 8,7 m | 10 m | 8,7 m |\n| Flugzeit | 1,0 s | 1,4 s | 1,7 s |\n\nAm weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 45° entfernt sind (30° und 60°), geben dieselbe Weite, aber der steile Wurf dauert länger und geht höher.\n\n> **Schiefer Wurf:** Zusammensetzung aus gleichförmiger Bewegung in Abwurfrichtung und freiem Fall. Die Bahn ist eine Parabel, der höchste Punkt liegt genau in der Mitte. Ohne Luftwiderstand ist die Wurfweite bei 45° am größten.\n\n**Warum springen Weitspringer dann nur mit etwa 20° ab?** Beim Weitsprung kommt die Geschwindigkeit aus dem Anlauf (rund 10 m/s waagrecht). Beim Absprung kann man nur wenig Geschwindigkeit nach oben dazubekommen. Würde man steiler abspringen, müsste man den Anlauf abbremsen und verlöre mehr, als man gewinnt. Kugelstoßer stoßen mit etwa 40°, weil die Kugel schon in 2 m Höhe losfliegt.\n\n**Der Affenschuss:** Ein Klassiker. Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem? Probiere es aus, auch mit ausgeschalteter Schwerkraft.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\nSie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.\n\n**Energie beim Wurf:** Vor dem Abwurf steckt die Energie in den Muskeln (chemische Energie). Nach dem Abwurf hat der Körper Bewegungsenergie, oben zusätzlich Lageenergie, beim Aufprall wird die Energie in Wärme und Verformung umgewandelt. Mehr dazu im Lernpfad [[Lernpfad: Arbeit und Energie]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Würfe",
+    "aufgaben": [
+     "ph1-fa-unabh-mc",
+     "b-waagrecht",
+     "ph1-fa-schief-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | freier Fall | Fall ohne Luftwiderstand, alle Körper gleich schnell, a = g ≈ 10 m/s² |\n> | Fallformeln | v = g · t, s = g · t²/2 = 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |\n> | Luftwiderstand | wächst mit v; Endgeschwindigkeit, wenn Luftwiderstand = Gewichtskraft (Fallschirm) |\n> | Unabhängigkeitsprinzip | waagrechte und senkrechte Bewegung stören einander nicht; Wurfbahn = Parabel |\n> | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |\n> | schiefer Wurf | größte Weite bei 45°; 30° und 60° gleich weit; Sport: Winkel kleiner wegen Anlauf |\n\n**Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Kugeln geglaubt? Formuliere in einem Satz, was dich überzeugt hat.\n\n**Stellung nehmen:** „Beim Vulkanausbruch fliegt ein leichter Stein mit derselben Abwurfgeschwindigkeit genauso hoch wie ein schwerer.“ Stimmt das? Unterscheide ohne und mit Luftwiderstand.\n\n[[Klick]]\n\nOhne Luftwiderstand: ja, die Wurfhöhe hängt nur von v₀ und g ab, nicht von der Masse. Mit Luftwiderstand: Der leichte Stein hat bei gleicher Größe dieselbe Luftwiderstandskraft, aber weniger Masse, wird also stärker abgebremst und fliegt weniger hoch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-fa-st-bruecke",
+     "ph1-fa-st-mond",
+     "ph1-fa-st-stellung"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-newton",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Newtons Gesetze",
+  "beschr": "Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Gepard und Levis-Pferden aus den Maturafragen.",
+  "thema": "Kräfte",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Braucht Bewegung eine Kraft?",
+    "text": "**Ein Eishockey-Puck gleitet über das Eis, ein Auto rollt mit ausgekuppeltem Motor, eine Astronautin schwebt durch die Raumstation.** Was glaubst du: Braucht ein Körper eine Kraft, damit er in Bewegung **bleibt**?\n\n> **Mini-Experiment (1 Minute):** Leg ein Blatt Papier auf den Tisch, stell ein Wasserglas darauf. Zieh das Blatt ruckartig weg. Was macht das Glas? (Langsam ziehen: Das Glas fährt mit. Warum?)\n\n[[Klick]]\n\nZweitausend Jahre lang dachte man mit Aristoteles: Ja, ohne Kraft bleibt alles stehen. Galilei und Newton erkannten: **Nein.** Der Puck wird nur langsamer, weil die **Reibung** ihn bremst. Ohne Reibung würde er ewig gleichförmig weitergleiten. Das Glas bleibt stehen, weil es seine Bewegung (Ruhe) beibehält, solange das Papier es nur kurz und schwach mitnimmt.\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit** ist die Eigenschaft jedes Körpers, sich gegen eine Änderung seiner Bewegung zu wehren. Das Maß dafür ist seine **Masse**.\n\nTrägheit im Alltag: Beim Bremsen fliegst du nach vorne, weil **du** dich geradlinig weiterbewegst und das Auto darunter langsamer wird. Deshalb Sicherheitsgurt und Kopfstütze. Beim Festklopfen eines Hammerkopfs schlägt man den Stiel auf den Boden: Der Stiel stoppt, der schwere Kopf will weiter und rutscht fest."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Kraft, Masse und Beschleunigung",
+    "text": "**Wovon hängt es ab, wie stark ein Körper beschleunigt wird?** Miss es selbst.\n\n[[Animation kraftwagen]]\n\n**So gehst du vor:** Stell F = 1 N und m = 1 kg ein, starte und lies die Zeit bis zur Lichtschranke bei 1 m ab. Rechne a = 2 · s / t² (das ist s = a · t²/2 umgestellt). Dann: **doppelte Kraft** (2 N), dann **doppelte Masse** (2 kg, F = 1 N). Trag ein:\n\n| Kraft F | Masse m | Zeit für 1 m | a |\n| 1 N | 1 kg | 1,41 s | 1 m/s² |\n| 2 N | 1 kg | 1,00 s | 2 m/s² |\n| 1 N | 2 kg | 2,00 s | 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Zusammen:\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt: 1 N = 1 kg · m/s². Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).\n\n**Beispiel Gepard** (Maturafrage): 60 kg, von 0 auf 28 m/s in 8 s, also a = 28 : 8 = 3,5 m/s². Kraft: F = 60 · 3,5 = **210 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht 4200 N.\n\n**Messunsicherheit:** Mit der Handstoppuhr liegst du leicht um 0,2 s daneben. Bei 1,41 s sind das 14 %, und weil t im Quadrat steht, wird a um fast 30 % falsch. Deshalb misst man mit Lichtschranken oder über eine längere Strecke."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Trägheit und F = m · a",
+    "aufgaben": [
+     "ph1-nw-puck-mc",
+     "k-newton",
+     "ph1-nw-gepard-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte treten immer paarweise auf",
+    "text": "**Maturafrage:** Du schwebst in der Raumstation und drückst dich von einem doppelt so schweren Kollegen ab. Fliegt ihr gleich schnell auseinander? Was glaubst du?\n\n[[Animation abstoss]]\n\n**Probiere:** Stell Mia auf 60 kg (gleich schwer wie Tom), dann auf 120 kg, dann auf 30 kg. Wer fliegt schneller weg?\n\n[[Klick]]\n\nDie Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit der Mia Tom wegdrückt (auch wenn nur einer aktiv drückt). Die doppelte Masse bekommt mit derselben Kraft die **halbe Beschleunigung** und fliegt halb so schnell weg. Du wirst also doppelt so schnell wie der Kollege.\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt Körper A auf Körper B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n\n**Rückstoß:** Die Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne. Beim Gehen drückst du den Boden nach hinten, der Boden schiebt dich nach vorne (auf Eis klappt das schlecht). Beim Schwimmen drückst du Wasser nach hinten.\n\n**Die Levis-Pferde** (Maturafrage): Zwei Pferde ziehen an einer Hose. Macht es einen Unterschied, wenn nur ein Pferd zieht und die Hose an einem Pflock hängt? **Nein.** Der Pflock zieht mit genau der Kraft zurück, mit der das Pferd zieht, genauso wie das zweite Pferd. Die Hose spürt in beiden Fällen dieselbe Spannung.\n\n**Typischer Einwand:** „Wenn Kraft und Gegenkraft immer gleich groß sind, warum bewegt sich dann überhaupt etwas?“ Weil sie an verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias. Keiner spürt beide."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wechselwirkung",
+    "aufgaben": [
+     "ph1-nw-raumstation-mc",
+     "ph1-nw-pferde-mc",
+     "k-wechsel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte addieren: das Gleichgewicht",
+    "text": "Kraft ist ein **Vektor**: Sie hat Betrag und Richtung. Wirken mehrere Kräfte auf einen Körper, zählt nur ihre Summe, die **resultierende Kraft**.\n\n[[Bild ph-kraftaddition]]\n\n> **Gleichgewicht:** Ist die resultierende Kraft null, so ist auch die Beschleunigung null. Der Körper bleibt in Ruhe (**statisches Gleichgewicht**: Buch auf dem Tisch, Gewichtskraft und Stützkraft des Tisches) oder bewegt sich gleichförmig weiter (**dynamisches Gleichgewicht**: Fallschirmspringer mit Endgeschwindigkeit, Auto bei konstantem Tempo: Motorkraft = Reibung + Luftwiderstand).\n\n**Achtung, zwei verschiedene Dinge:** Kräfte im Gleichgewicht wirken auf **denselben** Körper (Buch: Gewichtskraft und Stützkraft). Kraft und Gegenkraft wirken auf **verschiedene** Körper (Buch drückt Tisch, Tisch drückt Buch).\n\n**Fallschirmsprung in Kräften** (Reflexionsfrage): Nach dem Absprung ist die Gewichtskraft größer als der Luftwiderstand, die Springerin wird schneller. Der Luftwiderstand wächst, bis er gleich groß ist: Endgeschwindigkeit (rund 50 m/s), a = 0. Schirm auf: Der Luftwiderstand ist jetzt größer als die Gewichtskraft, sie wird gebremst, bis bei rund 5 m/s wieder Gleichgewicht herrscht.\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Rechne nach: 30 km/h sind 8,3 m/s. Beim Aufprall bleibt das Auto stehen, du fliegst wegen deiner Trägheit mit 8,3 m/s weiter, bis dich Lenkrad oder Scheibe stoppen. Das entspricht einem Sturz aus 3,5 m Höhe (erster Stock). Was antwortest du? Nenne das Newtonsche Gesetz, das dahintersteckt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Gleichgewicht und Bremsen",
+    "aufgaben": [
+     "ph1-nw-gleichgewicht-luecke",
+     "ph1-nw-fallschirm-mc",
+     "ph1-nw-bremskraft"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleichförmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleunigung |\n> | 3. Wechselwirkung | Kraft und Gegenkraft gleich groß, entgegengesetzt, an zwei Körpern; Rückstoß |\n> | Gleichgewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n> | Messen | a = 2 · s / t², Zeitfehler zählt doppelt, Lichtschranke statt Handstoppuhr |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Formuliere in einem Satz, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt, und wie misst man sie? Lernpfad [[Lernpfad: Kräfte im Alltag]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-nw-st-tischtuch-mc",
+     "ph1-nw-st-zug-tab",
+     "ph1-nw-st-gurt-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-kraefte",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Kräfte im Alltag",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte.",
+  "thema": "Kräfte",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Masse und Gewicht",
+    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel.** Hat sie dort auch nur ein Sechstel ihrer Masse? Was glaubst du?\n\n[[Klick]]\n\nNein. Die **Masse** (in kg) ist eine Eigenschaft des Körpers und überall gleich: Sie sagt, wie träge er ist und wie stark er von anderen Massen angezogen wird (träge und schwere Masse). Die **Gewichtskraft** (in N) ist die Kraft, mit der ein Himmelskörper an ihr zieht. Sie hängt vom Ort ab.\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> mit dem **Ortsfaktor** g ≈ 10 N/kg auf der Erde (genauer 9,81 N/kg; das ist dieselbe Zahl wie die Fallbeschleunigung 9,81 m/s²). Mond: 1,6 N/kg. Eine Person mit 70 kg wiegt auf der Erde 700 N, am Mond 112 N, hat aber überall 70 kg.\n\n**Was misst eine Waage?** Eine Personenwaage misst eine Kraft (sie wird zusammengedrückt) und rechnet in kg um, als wäre sie auf der Erde. Am Mond zeigt sie 12 kg an, obwohl die Masse 70 kg ist. In der Schwerelosigkeit zeigt sie null. Dort misst man die Masse über die **Trägheit**: Die Astronautin schwingt auf einem Federsitz, je größer die Masse, desto langsamer die Schwingung (Astronautenwaage).\n\n> **Mini-Experiment:** Ein Gummiband und ein Schlüsselbund sind ein Kraftmesser. Häng einen Schlüssel dran, zwei, drei: Miss die Dehnung mit dem Lineal. Wächst sie gleichmäßig?"
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: die Feder als Kraftmesser",
+    "text": "**Wie hängt die Dehnung einer Feder von der Kraft ab?** Miss es.\n\n[[Animation feder]]\n\n**So gehst du vor:** Häng 100 g, 200 g, 300 g, 400 g und 500 g an und trag jeweils den Messwert ein. Blende dann das F-x-Diagramm ein. Was siehst du?\n\n[[Klick]]\n\nAlle Punkte liegen auf einer **Geraden durch den Ursprung**: Doppelte Kraft, doppelte Dehnung. Der Quotient F / x ist konstant, bei der weichen Feder 1 N : 5 cm = 20 N/m.\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> k heißt **Federkonstante** (Federhärte) in N/m, x ist die Verlängerung. Die Feder zieht der Dehnung entgegen, deshalb schreibt man auch F = −k · x. Das gilt nur, solange die Feder nicht überdehnt wird.\n\nMit dieser Geraden wird aus einer Feder ein **Kraftmesser**: Skala in Newton statt in Zentimetern. Jede Personenwaage, jede Küchenwaage arbeitet so.\n\n**Beispiel Autofeder** (Maturafrage): Ein Schüler (40 kg, also 400 N) drückt eine ausgebaute Autofeder 2 cm zusammen. k = 400 N : 0,02 m = **20 000 N/m**. Vier solche Federn tragen ein Auto. Wird es mit 480 kg beladen, trägt jede Feder 120 kg = 1200 N mehr und gibt um 1200 : 20 000 = 0,06 m = **6 cm** nach.\n\n**Messunsicherheit:** Am Maßstab liest du auf etwa 0,2 cm genau ab. Bei 5 cm Dehnung sind das 4 %, bei 25 cm nur noch 0,8 %. Deshalb nimmt man zum Bestimmen von k möglichst große Massen (ohne die Feder zu überdehnen) oder die Steigung der Geraden durch alle Punkte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gewicht und Feder",
+    "aufgaben": [
+     "k-luecke",
+     "ph1-kr-feder-tab",
+     "k-mond"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte zerlegen: schiefe Ebene und Reibung",
+    "text": "Genauso wie man zwei Kräfte zu einer zusammensetzt, kann man eine Kraft in zwei Teile **zerlegen**. Das braucht man auf jeder Rampe, Skipiste und Straße mit Gefälle.\n\n[[Bild ph-hang]]\n\nNur die **Hangabtriebskraft** F_H beschleunigt den Schlitten bergab. Die **Normalkraft** F_N drückt ihn auf die Unterlage, und von ihr hängt die Reibung ab. Je steiler, desto größer F_H und desto kleiner F_N: Der Schlitten wird schneller **und** hat weniger Halt.\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ („mü“) ist die **Reibungszahl**, sie hängt von den beiden Oberflächen ab. **Haftreibung** (nichts rutscht) ist größer als **Gleitreibung** (es rutscht), und **Rollreibung** ist viel kleiner als beide.\n\n| Reifen auf | Asphalt trocken | Asphalt nass | Schnee | Eis |\n| μ | 0,8 | 0,5 | 0,2 | 0,1 |\n\nReibung ist oft **störend** (Maschinen, Luftwiderstand, Energieverlust), aber ohne sie geht nichts: Gehen, Bremsen, Lenken, ein Knoten, eine Schraube, alles funktioniert nur mit Reibung. ABS verhindert, dass die Räder blockieren, weil rollende Reifen (Haftreibung) besser bremsen als rutschende (Gleitreibung).\n\n**Beispiel:** Eine Kiste (50 kg) wird über den Boden gezogen, μ = 0,4. F_N = F_G = 500 N, also F_R = 0,4 · 500 = **200 N**. Mehr braucht man nicht, um sie gleichförmig zu ziehen, egal wie schnell."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Hang und Reibung",
+    "aufgaben": [
+     "ph1-kr-hang-mc",
+     "ph1-kr-reibung",
+     "ph1-kr-reibung-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drehmoment: die Wippe",
+    "text": "**Tom (40 kg) sitzt 1,5 m von der Mitte. Wo muss die schwerere Mia (60 kg) sitzen, damit die Wippe waagrecht bleibt?** Was glaubst du?\n\n[[Animation wippe]]\n\n**Probiere:** Mia 60 kg, Abstand verändern. Dann Mia 30 kg, dann 80 kg: Finde jeweils den Abstand, bei dem Gleichgewicht herrscht.\n\n[[Klick]]\n\nOb sich etwas dreht, entscheidet nicht die Kraft allein, sondern Kraft mal Hebelarm: das **Drehmoment**.\n\n> **Drehmoment:**\n> ~ M = F · r\n> F ist die Kraft, r der Abstand ihrer Wirkungslinie von der Drehachse (Hebelarm), Einheit N·m. **Gleichgewicht**, wenn das Drehmoment links gleich dem Drehmoment rechts ist (Hebelgesetz): F₁ · r₁ = F₂ · r₂.\n\nTom: 400 N · 1,5 m = 600 N·m. Mia mit 600 N muss also bei 1 m sitzen, mit 300 N bei 2 m, mit 800 N bei 0,75 m.\n\n**Im Alltag:** Türgriff möglichst weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner. Immer dasselbe: kleine Kraft mal langer Hebelarm statt großer Kraft mal kurzem.\n\n**Statisches Gleichgewicht** heißt: Summe der Kräfte null (sonst würde die Wippe wegfliegen) **und** Summe der Drehmomente null (sonst würde sie sich drehen)."
+   },
+   {
+    "typ": "text",
+    "titel": "Gravitation, Coulomb und die vier Grundkräfte",
+    "text": "Alle Kräfte, die du kennst, lassen sich auf wenige **Grundkräfte** zurückführen. Zwei davon haben fast dieselbe Formel:\n\n| | Gravitation | Coulombkraft |\n| Formel | G · m₁ · m₂ / r² | k · q₁ · q₂ / r² |\n| zwischen | Massen | Ladungen |\n| Richtung | nur anziehend | anziehend oder abstoßend |\n| Stärke | extrem schwach | extrem stark |\n| abschirmen | unmöglich | möglich (Käfig) |\n| Reichweite | unendlich, 1/r² | unendlich, 1/r² |\n\n**Warum spüren wir dann die Gravitation und nicht die viel stärkere elektrische Kraft?** Weil Materie insgesamt neutral ist: Plus und Minus heben sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Zwischen zwei Menschen in 1 m Abstand ist die Gravitationskraft kleiner als ein Millionstel Newton. Das Gravitationsgesetz, Cavendish und die Masse der Erde kommen im Lernpfad [[Lernpfad: Gravitation und Satelliten]].\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation (Massen) | Fall, Planeten, Gezeiten |\n> | elektromagnetische (Ladungen) | Atome, Chemie, Reibung, Feder, Licht |\n> | starke (Reichweite 10⁻¹⁵ m) | Zusammenhalt des Atomkerns |\n> | schwache (sehr kurze Reichweite) | Betazerfall, Fusion in der Sonne |\n\nFederkraft, Reibung, Stützkraft, Muskelkraft: Alle Alltagskräfte außer dem Gewicht sind im Grunde **elektromagnetisch**, nämlich Kräfte zwischen den Elektronenhüllen der Atome."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Hebel und Grundkräfte",
+    "aufgaben": [
+     "d-moment",
+     "d-wippe",
+     "ph1-kr-grundkraefte-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde 10 N/kg, Mond 1,6 N/kg) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normalkraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Drehmoment | M = F · r; Gleichgewicht, wenn links = rechts |\n> | Grundkräfte | Gravitation, elektromagnetisch, stark, schwach; Alltagskräfte sind elektromagnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-kr-st-waage-mc",
+     "ph1-kr-st-hebel",
+     "ph1-kr-st-stellung-mc"
+    ]
+   }
+  ]
  }
 ]

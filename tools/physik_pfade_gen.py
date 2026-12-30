@@ -720,6 +720,15 @@ for _kurz, _titel, _ids in [
   ('radioaktivitaet', 'Radioaktivität und Strahlenschutz', ['kp-pk-ra-zerfall', 'kp-pk-ra-abschirmung', 'kp-pk-ra-technetium', 'kp-pk-ra-halbwert', 'kp-pk-ra-c14', 'kp-pk-ra-innen', 'kp-pk-ra-ct'])]:
     PAKETE.append({'id': 'pk-ph2-' + _kurz, 'm': 2, 'v': PKV, 'neu': PKNEU, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen und Anwenden.', 'aufgaben': _ids})
+# Alle weiteren Physik-Lernpfade (Modul 1 und Modul 2 außer Kernphysik, 30.12.2026) stehen in physik_pfade_m1.py und physik_pfade_m2.py.
+# Ihre Aufgaben liegen in tools/physik_m1.js und tools/physik_m2.js (build_physik.py hängt sie an die Aufgabenbank an).
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import physik_pfade_m1 as _m1, physik_pfade_m2 as _m2
+v += _m1.PFADE + _m2.PFADE
+PAKETE += _m1.PAKETE + _m2.PAKETE
+_ids = [x['id'] for x in v] + [x['id'] for x in PAKETE]
+assert len(_ids) == len(set(_ids)), 'doppelte id: ' + str([i for i in _ids if _ids.count(i) > 1])
 pathlib.Path(__file__).with_name('physik_pakete.js').write_text(json.dumps(PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('physik_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Physik. Nicht von Hand ändern: erzeugt von tools/physik_pfade_gen.py */\n' + json.dumps(v, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

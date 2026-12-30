@@ -321,7 +321,9 @@ rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("to
 # Aufgaben für die fertigen Physik-Aufgabenpakete (tools/physik_kp_pakete.js) ans Ende der Aufgabenbank (26.12.2026)
 _a = out.index("const BANK=[")
 _b = out.index("\n];", _a)
-out = out[:_b] + ",\n" + pathlib.Path("tools/physik_kp_pakete.js").read_text(encoding="utf-8").strip().rstrip(",") + out[_b:]
+# dazu die Aufgaben der Lernpfade und Pakete für Modul 1 und 2 (tools/physik_m1.js, tools/physik_m2.js, 30.12.2026)
+_zus = [pathlib.Path("tools/physik_kp_pakete.js")] + [q for q in (pathlib.Path("tools/physik_m1.js"), pathlib.Path("tools/physik_m2.js")) if q.exists()]
+out = out[:_b] + "".join(",\n" + q.read_text(encoding="utf-8").strip().rstrip(",") for q in _zus) + out[_b:]
 # Fertige Aufgabenpakete für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*PAKETE*/ braucht build_mathe.py.
 rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=/*PAKETE*/" + pathlib.Path("tools/physik_pakete.js").read_text(encoding="utf-8").strip() + "/*PAKETE*/;")
 

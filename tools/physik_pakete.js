@@ -82,5 +82,77 @@
    "kp-pk-ra-innen",
    "kp-pk-ra-ct"
   ]
+ },
+ {
+  "id": "pk-ph1-bewegung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Gleichförmig und beschleunigt",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Gleichförmig und beschleunigt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph1-pk-bw-radweg",
+   "ph1-pk-bw-blitz",
+   "ph1-pk-bw-luecke",
+   "b-vt-klick",
+   "ph1-pk-bw-beschl",
+   "ph1-pk-bw-weg",
+   "ph1-pk-bw-diagramm"
+  ]
+ },
+ {
+  "id": "pk-ph1-fall",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Freier Fall und Würfe",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Freier Fall und Würfe“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "b-fallzeit",
+   "ph1-pk-fa-brunnen",
+   "ph1-pk-fa-hoch",
+   "ph1-pk-fa-fallschirm",
+   "ph1-pk-fa-klick",
+   "ph1-pk-fa-wurf-tab",
+   "ph1-pk-fa-weitsprung"
+  ]
+ },
+ {
+  "id": "pk-ph1-newton",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Newtons Gesetze",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Newtons Gesetze“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "k-traegheit",
+   "ph1-pk-nw-rad",
+   "ph1-pk-nw-luecke",
+   "ph1-pk-nw-rakete-mc",
+   "ph1-pk-nw-lift-klick",
+   "ph1-pk-nw-tab",
+   "ph1-pk-nw-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-kraefte",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Kräfte im Alltag",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kräfte im Alltag“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "k-feder-graph",
+   "ph1-pk-kr-hooke",
+   "ph1-pk-kr-mars",
+   "ph1-pk-kr-reibung-mc",
+   "ph1-pk-kr-nuss",
+   "ph1-pk-kr-vergleich-zuord",
+   "ph1-pk-kr-klick"
+  ]
  }
 ]
