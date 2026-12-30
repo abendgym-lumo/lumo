@@ -5964,7 +5964,7 @@
     "aufgaben": [
      "m6-kd-kosten-deuten",
      "m6-kd-kosten-begriffe",
-     "m6-kd-bim-graph"
+     "m6-kd-bim"
     ]
    },
    {

@@ -9637,7 +9637,15 @@ const BANK=[
  hint:'Links von der Kostenkehre ist K eine Rechtskurve, rechts davon eine Linkskurve.',
  lsg:'Rechts von der Kostenkehre ist K linksgekrümmt, also K″(x) > 0.\nDie Grenzkosten steigen, die Kosten wachsen immer schneller: Der Kostenverlauf ist progressiv.'},
 /* Johannes 30.12., 01:07: „Die Übungen sind sehr kostenlastig … durch einen anderen Sachzusammenhang“ */
-{id:'m6-kd-bim-graph',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Straßenbahn zwischen zwei Haltestellen',text:'Eine Straßenbahn fährt von einer Haltestelle zur nächsten. Die Abbildung zeigt den zurückgelegten Weg s (t in Sekunden, s(t) in Metern). Die Wendestelle von s liegt bei t = 30. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Für 30 < t < 60 {{bremst die Straßenbahn|beschleunigt die Straßenbahn|fährt die Straßenbahn zurück}}, denn dort gilt {{s″(t) < 0|s″(t) > 0|s′(t) < 0}}.',
+/* Johannes 30.12., 01:18: „mit gegebener Funktionsgleichung könnte man die maximale Geschwindigkeit ausrechnen - schönes Übungsbeispiel/Testbeispiel“ */
+{id:'m6-kd-bim',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Straßenbahn zwischen zwei Haltestellen (Kontext)',
+ text:'Eine Straßenbahn fährt von einer Haltestelle zur nächsten. Den zurückgelegten Weg beschreibt s(t) = −0,01t³ + 0,6t² (t in Sekunden, s(t) in Metern, 0 ≤ t ≤ 40). Gib Ergebnisse mit Einheit an.',
+ graph:{x:'t in s',y:'s(t) in m',xmin:0,xmax:40,xstep:5,ymin:0,ymax:350,ystep:50,kurven:[{name:'s',f:'-0.01*x^3+0.6*x^2',von:0,bis:40}]},teile:[
+ {text:'Berechne, nach wie vielen Sekunden die Geschwindigkeit der Straßenbahn maximal ist.',f:'20',u:'',eh:'Sekunden',pkt:1,lsg:'Die Geschwindigkeit ist s′(t) = −0,03t² + 1,2t.\nMaximal ist sie an der Wendestelle von s:\ns″(t) = −0,06t + 1,2\n−0,06t + 1,2 = 0 | + 0,06t\n1,2 = 0,06t | : 0,06\nt = 20 Sekunden',err:[['40','Bei t = 40 ist s′(t) = 0: Dort steht die Straßenbahn wieder. Gesucht ist die Stelle mit s″(t) = 0.'],['12','12 ist die maximale Geschwindigkeit in m/s. Gesucht ist die Zeit.']]},
+ {text:'Berechne die maximale Geschwindigkeit.',f:'12',u:'',eh:'m/s',pkt:1,lsg:'s′(20) = −0,03 · 20² + 1,2 · 20\n= −12 + 24 = 12 m/s\nDas sind 12 · 3,6 = 43,2 km/h.',err:[['160','Du hast in s eingesetzt, das ist der Weg. Die Geschwindigkeit berechnest du mit s′.'],['0','Du hast in s″ eingesetzt, das ist die Beschleunigung. Die Geschwindigkeit berechnest du mit s′.']]},
+ {typ:'mc',text:'Was gilt für 20 < t < 40?',opts:['s″(t) < 0: Die Straßenbahn bremst.','s″(t) > 0: Die Straßenbahn beschleunigt.','s′(t) < 0: Die Straßenbahn fährt zurück.','s′(t) = 0: Die Straßenbahn steht.'],fb:['','Für t > 20 ist s″(t) = −0,06t + 1,2 negativ. Der Graph ist eine Rechtskurve.','Der Graph steigt bis t = 40, also ist s′(t) > 0.','Der Weg wird noch größer, also ist s′(t) > 0.'],pkt:1,lsg:'Für t > 20 ist s″(t) = −0,06t + 1,2 < 0. s″ ist die Beschleunigung.\nDie Geschwindigkeit wird kleiner: Die Straßenbahn bremst.'}],
+ hint:'s′ ist die Geschwindigkeit, s″ die Beschleunigung. Maximal ist s′ dort, wo s″(t) = 0 ist.'},
+{id:'m6-kd-bim-graph',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Straßenbahn: bremsen oder beschleunigen?',text:'Eine Straßenbahn fährt von einer Haltestelle zur nächsten. Die Abbildung zeigt den zurückgelegten Weg s (t in Sekunden, s(t) in Metern). Die Wendestelle von s liegt bei t = 30. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Für 30 < t < 60 {{bremst die Straßenbahn|beschleunigt die Straßenbahn|fährt die Straßenbahn zurück}}, denn dort gilt {{s″(t) < 0|s″(t) > 0|s′(t) < 0}}.',
  graph:{x:'t in s',y:'s(t) in m',xmin:0,xmax:60,xstep:10,ymin:0,ymax:600,ystep:100,kurven:[{name:'s',f:'x^2/2-x^3/180',von:0,bis:60}],marken:[{x:30,y:300,t:'W',pos:'r'}]},
  fb:['Rechts von der Wendestelle wird der Graph immer flacher: Die Geschwindigkeit s′ nimmt ab.','Rechtskurve heißt s″(t) < 0. s′(t) < 0 würde heißen, dass die Straßenbahn zurückfährt.'],
  hint:'s′ ist die Geschwindigkeit, s″ die Beschleunigung. Schau, wo der Graph eine Linkskurve und wo er eine Rechtskurve ist.',
@@ -18800,7 +18808,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m6-kd-kosten-deuten",
      "m6-kd-kosten-begriffe",
-     "m6-kd-bim-graph"
+     "m6-kd-bim"
     ]
    },
    {

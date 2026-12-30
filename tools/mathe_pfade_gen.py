@@ -1263,7 +1263,7 @@ T('Allgemein: Der Kostenverlauf',"""> **Kostenverlauf**
 > • **linear:** Die Kosten steigen gleichmäßig. Die Grenzkosten K′ sind konstant, also ist K″(x) = 0.
 > • **Kostenkehre:** der Übergang von degressiv zu progressiv, also die Wendestelle von K.""")
 
-A('Übung 3: Kosten und Bewegung',['m6-kd-kosten-deuten','m6-kd-kosten-begriffe','m6-kd-bim-graph'])
+A('Übung 3: Kosten und Bewegung',['m6-kd-kosten-deuten','m6-kd-kosten-begriffe','m6-kd-bim'])
 
 T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung |
 | streng monoton steigend | f′(x) > 0 |
