@@ -7,6 +7,8 @@ Textformat wie in mathe_pfade_gen.py: **fett**, [[Zähler | Nenner]], Zeilen mit
 > ~ = zentrierte Formel, ~ = Rechnung mit Strich, [[Klick]], [[Grafik N]], [[Bild name]], [[Animation name]].
 """
 
+import re
+
 PFADE = []
 _s = []
 
@@ -41,8 +43,19 @@ def _nb(text):
     return '\n'.join(out)
 
 
+def _kette(text):
+    """Rechenketten in eine Zeile (Johannes 30.12.2026, 18:35): Beginnen alle weiteren Zeilen einer Rechnung mit = oder ≈,
+    bekommt die erste Zeile "~> " statt "~ " (patch513). Umformungen mit Strich bleiben Zeile für Zeile."""
+    def eine(m):
+        z = m.group(0).split('\n')
+        weiter = all(re.match(r'(?:> )?~ +(?:[=≈]|[+−·] )', x) for x in z[1:])
+        strich = any('|' in re.sub(r'\[\[[^\]]*\]\]', '', x) for x in z)
+        return re.sub(r'^((?:> )?)~ ', r'\1~> ', m.group(0)) if weiter and not strich else m.group(0)
+    return re.sub(r'(?m)^(?:~ .*(?:\n~ .*)+|> ~ .*(?:\n> ~ .*)+)', eine, text)
+
+
 def T(titel, text, graphs=None):
-    _s.append({'typ': 'text', 'titel': titel, 'text': _nb(text), **({'graphs': graphs} if graphs else {})})
+    _s.append({'typ': 'text', 'titel': titel, 'text': _kette(_nb(text)), **({'graphs': graphs} if graphs else {})})
 
 
 def A(titel, ids):
@@ -619,19 +632,27 @@ Das Integral ist auch 8, es gibt also den Flächeninhalt an. Das gilt auch, wenn
 > ~~
 > [[Skizze bi-allg]]""", [g_trap])
 
-T('Das Scheunentor', """Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch.
+T('Das Scheunentor', """Das Tor einer alten Scheune hat die Form eines Parabelbogens.
 
 [[Bild scheune]]
 
 Der Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).
 
-**Berechne den Flächeninhalt der Toröffnung.**
+**Wie breit ist das Tor am Boden? Berechne dann den Flächeninhalt der Toröffnung.**
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Das Tor reicht von x = 0 bis x = 4:
+**Breite:** Am Boden ist f(x) = 0. Heb x heraus, dann hilft der Produkt-Null-Satz:
+
+~ 4x − x² = 0
+~ x · (4 − x) = 0
+~ x₁ = 0, x₂ = 4
+
+Das Tor ist 4 m breit.
+
+**Fläche:** Die Nullstellen sind die Grenzen des Integrals:
 
 ~ A = [[∫ 0 bis 4]] (4x − x²) dx
 ~ = [[Strich]] 2x² − [[x³ | 3]] [[Strich 0 bis 4]]
@@ -639,7 +660,7 @@ Das Tor reicht von x = 0 bis x = 4:
 ~ = 32 − [[64 | 3]]
 ~ = [[32 | 3]] ≈ 10,67 m²
 
-Zum Vergleich: Das Quadrat um das Tor hat 16 m².""", [g_tor])
+Zum Vergleich: Ein Quadrat mit 4 m Seitenlänge hat 16 m².""", [g_tor])
 
 A('Übung 1', ['m7-bi-kette', 'm7-bi-ausdruck'])
 
