@@ -6175,7 +6175,7 @@ function niStreifen(box,o){
     const st=z=>{if(!box.isConnected){spiel=null;return}const u=Math.min(1,(z-t0)/900);k=k0+(ziel-k0)*u;mal();if(u<1){spiel=requestAnimationFrame(st);return}spiel=null;zus=ziel===1;bZ.textContent=zus?'◀ Zurückschieben':'▶ Unterschiede nach links schieben'};spiel=requestAnimationFrame(st)})}
   function mal(){const W=560,H=336,F=abFeld({W,L:52,R:20,T:28,B:298,xa:0,xb:1.2,ya:0,yb:1.2,xs:0.2,ys:0.2,id,ex:'x',ey:'y'});let q=F.s;const X=F.X,Y=F.Y,dx=1/n,sw=n>25?0.5:1.2;
     const R=(x,y0,w,h,c,st)=>h<=0?'':`<rect x="${f1(X(x))}" y="${f1(Y(y0+h))}" width="${f1(X(x+w)-X(x))}" height="${f1(Y(y0)-Y(y0+h))}" fill="${c}" fill-opacity=".45" stroke="${st}" stroke-width="${sw}"/>`;
-    const GR=['#2ecc71','#1e8449'],OR=['#f39c12','#b9770e'],BL=['#5dade2','#2e86c1'];
+    const GR=['#2ecc71','#1e8449'],OR=['#ce93d8','#8e24aa'],BL=['#5dade2','#2e86c1'];
     let diff='';
     for(let i=0;i<n;i++){const a=i*dx,fa=niF(a),fb=niF(a+dx);
       if(art==='o')q+=R(a,0,dx,fa,...OR);
@@ -6200,8 +6200,8 @@ function niStreifen(box,o){
     else if(o.saeule&&k>0.99){pd.className='par-d ok';pd.textContent='Säule: Breite Δx = '+abZ(dx,4)+', Höhe f(0) − f(1) ≈ 0,632, also O − U = '+abZ(O-U,4)}
     else pd.textContent='Das Integral liegt zwischen '+abZ(U,4)+' und '+abZ(O,4)+'. O − U = '+abZ(O-U,4)}
   mal()}
-ANIM.streifen={unter:'Die Fläche unter der Glockenkurve f(x) = e⁻ˣ² von 0 bis 1, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Orange der Teil, um den die Obersumme größer ist: Diese Rechtecke ragen über den Graphen hinaus. Zieh den Regler.',init(box){niStreifen(box,{n:4,art:'b',arten:[['Untersumme','u'],['Obersumme','o'],['beide','b']]})}};
-ANIM.streifensaeule={unter:'Grün die Untersumme, orange die Unterschiede zwischen Obersumme und Untersumme. Schieb die orangen Rechtecke nach links: Sie stapeln sich zu einer Säule der Breite Δx und der Höhe f(0) − f(1).',init(box){niStreifen(box,{n:4,art:'b',saeule:true})}};
+ANIM.streifen={unter:'Die Fläche unter der Glockenkurve f(x) = e⁻ˣ² von 0 bis 1, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Violett der Teil, um den die Obersumme größer ist: Diese Rechtecke ragen über den Graphen hinaus. Zieh den Regler.',init(box){niStreifen(box,{n:4,art:'b',arten:[['Untersumme','u'],['Obersumme','o'],['beide','b']]})}};
+ANIM.streifensaeule={unter:'Grün die Untersumme, violett die Unterschiede zwischen Obersumme und Untersumme. Schieb die violetten Rechtecke nach links: Sie stapeln sich zu einer Säule der Breite Δx und der Höhe f(0) − f(1).',init(box){niStreifen(box,{n:4,art:'b',saeule:true})}};
 ANIM.trapeze={unter:'Untersumme, Obersumme und Trapezsumme für die Glockenkurve von 0 bis 1. Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.',init(box){niStreifen(box,{n:4,art:'t',arten:[['Untersumme','u'],['Obersumme','o'],['Trapeze','t']]})}};
 
 /* ---------- patch113: M7 Stetige Zufallsvariablen (Johannes 25.12., 23:02) ----------
@@ -14303,7 +14303,8 @@ const SK_FOTO = {
   drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
-  trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
+  streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
+  trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { k: ['½ h', 'Dichtefunktion'] },
   glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
   sigmaregeln: { t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
