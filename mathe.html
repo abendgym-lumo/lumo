@@ -8798,9 +8798,9 @@ const BANK=[
  lsg:'H nach D: − [[→c]], D nach A: − [[→b]], A nach B: + [[→a]]\n[[→HB]] = [[→a]] − [[→b]] − [[→c]]'},
 {id:'m5-v3-mitte',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.3',ti:'Mittelpunkt im Raum',text:'Berechne den Mittelpunkt M der Strecke AB mit A = (2 | −4 | 5) und B = (6 | 0 | −1).',
  formel:true,tab:[['M = (','?4','|','?−2','|','?2',')']],gen:0,
- fe:{0:[['2','Das ist die halbe Differenz. Der Mittelpunkt ist (A + B) : 2, also (2 + 6) : 2 = 4.']],1:[['2','Das ist die halbe Differenz. Mittelpunkt: (−4 + 0) : 2 = −2.']],2:[['-3','Das ist die halbe Differenz. Mittelpunkt: (5 + (−1)) : 2 = 2.'],['3','(5 + (−1)) : 2 = 4 : 2 = 2.']]},
- hint:'M = (A + B) : 2, Koordinate für Koordinate.',
- lsg:'M = (A + B) : 2 = [[vek (2 + 6) : 2; (−4 + 0) : 2; (5 − 1) : 2]] = [[vek 4; −2; 2]]'},
+ fe:{0:[['2','Das ist die halbe Differenz. Der Mittelpunkt ist [[1 | 2]] · (A + B), also (2 + 6) : 2 = 4.']],1:[['2','Das ist die halbe Differenz. Mittelpunkt: (−4 + 0) : 2 = −2.']],2:[['-3','Das ist die halbe Differenz. Mittelpunkt: (5 + (−1)) : 2 = 2.'],['3','(5 + (−1)) : 2 = 4 : 2 = 2.']]},
+ hint:'M = [[1 | 2]] · (A + B), Koordinate für Koordinate.',
+ lsg:'M = [[1 | 2]] · (A + B) = [[vek (2 + 6) : 2; (−4 + 0) : 2; (5 − 1) : 2]] = [[vek 4; −2; 2]]'},
 {id:'m5-v3-normal',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Fehlende Koordinate',text:'Für welche Zahl k steht [[vek 3; k; 2]] normal auf [[vek 2; 4; −5]]?',
  f:'1',u:'',tol:0.002,
  hint:'Normal heißt: Skalarprodukt = 0. Stelle die Gleichung auf und löse sie nach k.',
@@ -8818,7 +8818,7 @@ const BANK=[
 {id:'m5-v3-st-maibaum',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Maibaum (Typ 2)',bild:'maibaum',
  text:'Ein Maibaum steht im Ursprung O = (0 | 0 | 0) und ist 8 m hoch. Von seiner Spitze S = (0 | 0 | 8) führt ein gespanntes Seil geradlinig zur Verankerung A = (4 | 8 | 0) am Boden. Die z-Achse zeigt nach oben, alle Angaben in Metern.',teile:[
  {text:'Berechne die Länge des Seils in Metern.',f:'12',u:'',tol:0.002,pkt:1,lsg:'[[→SA]] = A − S = [[vek 4; 8; −8]]\n|[[→SA]]| = √(16 + 64 + 64) = √144 = 12 m',err:[['20','Nicht die Koordinaten addieren: √(4² + 8² + (−8)²) = √144 = 12.'],['144','Noch die Wurzel ziehen: √144 = 12.'],['sqrt(80)','Das ist nur der Weg am Boden von O nach A. Das Seil beginnt oben in S = (0 | 0 | 8).']]},
- {text:'In der Mitte M des Seils hängt ein Fähnchen. Berechne den Abstand des Fähnchens vom Fußpunkt O des Maibaums in Metern.',f:'6',u:'',tol:0.002,pkt:1,lsg:'M = (S + A) : 2 = [[vek 2; 4; 4]]\n|[[→OM]]| = √(4 + 16 + 16) = √36 = 6 m',err:[['4','Das ist nur die Höhe des Fähnchens. Gesucht ist der Abstand √(2² + 4² + 4²) = 6.']]},
+ {text:'In der Mitte M des Seils hängt ein Fähnchen. Berechne den Abstand des Fähnchens vom Fußpunkt O des Maibaums in Metern.',f:'6',u:'',tol:0.002,pkt:1,lsg:'M = [[1 | 2]] · (S + A) = [[vek 2; 4; 4]]\n|[[→OM]]| = √(4 + 16 + 16) = √36 = 6 m',err:[['4','Das ist nur die Höhe des Fähnchens. Gesucht ist der Abstand √(2² + 4² + 4²) = 6.']]},
  {text:'Eine zweite Verankerung B = (8 | b | 0) soll so liegen, dass die Strecken OA und OB am Boden einen rechten Winkel bilden. Berechne b.',f:'-4',u:'',tol:0.002,pkt:1,lsg:'[[→OA]] · [[→OB]] = [[vek 4; 8; 0]] · [[vek 8; b; 0]] = 0\n4 · 8 + 8 · b + 0 · 0 = 0\n32 + 8b = 0, also b = −4 und B = (8 | −4 | 0)',err:[['4','Achte auf das Vorzeichen: 32 + 8b = 0, also b = −4.']]},
  {text:'Am Seil wird in 6 m Höhe ein zweites Fähnchen befestigt. Berechne, wie weit es entlang des Seils von der Verankerung A entfernt ist.',f:'9',u:'',tol:0.002,pkt:1,lsg:'Von A nach S steigt das Seil um 8 m. 6 m Höhe erreicht es nach 6 : 8 = 0,75 des Weges.\nX = A + 0,75 · [[→AS]] = [[vek 4; 8; 0]] + 0,75 · [[vek −4; −8; 8]] = [[vek 1; 2; 6]]\nEntfernung von A: 0,75 · 12 = 9 m',err:[['3','Das ist die Entfernung von der Spitze S (0,25 · 12 m). Gesucht ist die Entfernung von A: 0,75 · 12 = 9.'],['6','6 m ist die Höhe. Entlang des schrägen Seils ist es weiter: 0,75 · 12 = 9 m.']]}],
  hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0.'},
@@ -8869,8 +8869,8 @@ const BANK=[
  {text:'Berechne die Länge der Kante AS in Metern.',f:'11',u:'',tol:0.002,pkt:1,lsg:'[[→AS]] = [[vek 6; 6; 7]]\n|[[→AS]]| = √(36 + 36 + 49) = √121 = 11 m',err:[['19','Nicht die Koordinaten addieren: √(6² + 6² + 7²) = √121 = 11.'],['121','Noch die Wurzel ziehen: √121 = 11.']]},
  {typ:'mc',text:'Welcher Vektor ist [[→BS]]?',opts:['[[vek −6; 6; 7]]','[[vek 6; −6; 7]]','[[vek 6; −6; −7]]','[[vek 18; 6; 7]]'],fb:['','Bei der 1. und 2. Koordinate ist B − S gerechnet. Spitze minus Schaft: S − B.','Das ist [[→SB]] = B − S.','Das ist S + B. Spitze minus Schaft: S − B.'],pkt:1,lsg:'[[→BS]] = S − B = [[vek 6 − 12; 6 − 0; 7 − 0]] = [[vek −6; 6; 7]]'},
  {typ:'mc',text:'Welche Aussage ist richtig?',opts:['Die Bodendiagonale [[→AC]] steht normal auf der Kante [[→BS]].','Die Bodendiagonale [[→AC]] ist parallel zur Kante [[→BS]].','Die Kanten [[→AS]] und [[→CS]] stehen normal aufeinander.','Die Bodendiagonale AC ist 24 m lang.'],fb:['','[[→AC]] = [[vek 12; 12; 0]] ist kein Vielfaches von [[vek −6; 6; 7]].','[[vek 6; 6; 7]] · [[vek −6; −6; 7]] = −36 − 36 + 49 = −23, nicht 0.','|[[→AC]]| = √(144 + 144) = √288 ≈ 16,97 m.'],pkt:1,lsg:'[[→AC]] · [[→BS]] = 12 · (−6) + 12 · 6 + 0 · 7 = −72 + 72 + 0 = 0'},
- {text:'Eine Lichterkette führt vom Mittelpunkt M der Kante AS geradlinig zum Mittelpunkt N der Kante CS. Berechne ihre Länge in Metern. Runde auf zwei Nachkommastellen.',f:'sqrt(72)',u:'',tol:0.002,dez:2,pkt:1,lsg:'M = (A + S) : 2 = [[vek 3; 3; 3,5]]\nN = (C + S) : 2 = [[vek 9; 9; 3,5]]\n[[→MN]] = [[vek 6; 6; 0]], |[[→MN]]| = √72 ≈ 8,49 m',err:[['72','Noch die Wurzel ziehen: √72 ≈ 8,49.'],['12','Nicht die Koordinaten addieren: √(6² + 6² + 0²) = √72 ≈ 8,49.']]}],
- hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0, Mittelpunkt (A + B) : 2.'},
+ {text:'Eine Lichterkette führt vom Mittelpunkt M der Kante AS geradlinig zum Mittelpunkt N der Kante CS. Berechne ihre Länge in Metern. Runde auf zwei Nachkommastellen.',f:'sqrt(72)',u:'',tol:0.002,dez:2,pkt:1,lsg:'M = [[1 | 2]] · (A + S) = [[vek 3; 3; 3,5]]\nN = [[1 | 2]] · (C + S) = [[vek 9; 9; 3,5]]\n[[→MN]] = [[vek 6; 6; 0]], |[[→MN]]| = √72 ≈ 8,49 m',err:[['72','Noch die Wurzel ziehen: √72 ≈ 8,49.'],['12','Nicht die Koordinaten addieren: √(6² + 6² + 0²) = √72 ≈ 8,49.']]}],
+ hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0, Mittelpunkt [[1 | 2]] · (A + B).'},
 {id:'m5-v3-rechnen',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.3',ti:'Rechentraining im Raum',text:'Gegeben sind [[→a]] = [[vek 2; −1; 3]] und [[→b]] = [[vek −1; 4; 0]]. Berechne a) [[→a]] + [[→b]]; b) [[→a]] − [[→b]]; c) 3 · [[→a]]; d) 2 · [[→a]] − [[→b]].',
  formel:true,tab:[['a) [[→a]] + [[→b]] =','⟨','?1','?3','?3','⟩'],['b) [[→a]] − [[→b]] =','⟨','?3','?−5','?3','⟩'],['c) 3 · [[→a]] =','⟨','?6','?−3','?9','⟩'],['d) 2 · [[→a]] − [[→b]] =','⟨','?5','?−6','?6','⟩']],gen:0,
  fb:['2 + (−1)','−1 + 4','3 + 0','2 − (−1)','−1 − 4','3 − 0','3 · 2','3 · (−1)','3 · 3','4 − (−1)','−2 − 4','6 − 0'],
@@ -8882,7 +8882,7 @@ const BANK=[
  fol:{3:'sqrt(c0^2+c1^2+c2^2)'},
  fb:['3 − 1','4 − 0','−2 − 2','√(4 + 16 + 16)','(3 + (−1)) : 2','(4 + 2) : 2','(−2 + 6) : 2'],
  fe:{2:[['4','−2 − 2 = −4.']],3:[['2','Nicht die Koordinaten addieren: √(2² + 4² + (−4)²) = √36 = 6.'],['36','Noch die Wurzel ziehen: √36 = 6.']]},
- hint:'[[→AB]] = B − A, Länge = √(a₁² + a₂² + a₃²), M = (B + C) : 2',
+ hint:'[[→AB]] = B − A, Länge = √(a₁² + a₂² + a₃²), M = [[1 | 2]] · (B + C)',
  lsg:'a) [[→AB]] = [[vek 3 − 1; 4 − 0; −2 − 2]] = [[vek 2; 4; −4]]\nb) |[[→AB]]| = √(4 + 16 + 16) = √36 = 6\nc) M = [[vek (3 − 1) : 2; (4 + 2) : 2; (−2 + 6) : 2]] = [[vek 1; 3; 2]]'},
 {id:'m5-pk-v3-k1',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Längen im Raum',text:'Berechne die Längen der Vektoren a) [[vek 1; 2; 2]]; b) [[vek 2; −3; 6]]; c) [[vek −4; 4; 7]]; d) [[vek 1; 1; 1]] (auf zwei Nachkommastellen).',
  formel:true,tab:[['a)','?3'],['b)','?7'],['c)','?9'],['d) ≈','?1,73']],gen:[0,0,0,0.006],
@@ -8898,7 +8898,7 @@ const BANK=[
  lsg:'C = A + [[→AB]] + [[→AD]] = [[vek 4 + 1; 0 + 3; 0]] = [[vek 5; 3; 0]]\nG = C + [[→AE]] = [[vek 5; 4; 2]]\nH = A + [[→AD]] + [[→AE]] = [[vek 1; 4; 2]]'},
 {id:'m5-pk-v3-k3',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Seile am Mast',text:'Ein 6 m hoher Mast steht im Ursprung, seine Spitze ist S = (0 | 0 | 6). Drei Seile führen von S zu den Bodenankern A = (2 | 3 | 0), B = (−3 | 2 | 0) und C = (−2 | −3 | 0) (Angaben in m). a) Berechne die Länge des Seils SA. b) Berechne die Länge des Seils SB. c) Wie viel Meter Seil braucht man für alle drei Seile? d) Berechne den Mittelpunkt M des Seils SA.',
  formel:true,tab:[['a) |[[→SA]]| =','?7','m'],['b) |[[→SB]]| =','?7','m'],['c)','?21','m'],['d) M = (','?1','|','?1,5','|','?3',')']],gen:0,
- fb:['[[→SA]] = [[vek 2; 3; −6]]','[[→SB]] = [[vek −3; 2; −6]]','[[→SC]] = [[vek −2; −3; −6]] ist auch 7 m lang','(S + A) : 2'],
+ fb:['[[→SA]] = [[vek 2; 3; −6]]','[[→SB]] = [[vek −3; 2; −6]]','[[→SC]] = [[vek −2; −3; −6]] ist auch 7 m lang','[[1 | 2]] · (S + A)'],
  fe:{0:[['−1','Nicht die Koordinaten addieren: √(4 + 9 + 36) = √49 = 7.'],['49','Noch die Wurzel ziehen: √49 = 7.']],2:[['14','Auch das dritte Seil ist √(4 + 9 + 36) = 7 m lang: 3 · 7 = 21.']]},
  hint:'Seil = Vektor von S zum Anker, Länge = √(a₁² + a₂² + a₃²).',
  lsg:'a) [[→SA]] = A − S = [[vek 2; 3; −6]], |[[→SA]]| = √(4 + 9 + 36) = √49 = 7 m\nb) [[→SB]] = [[vek −3; 2; −6]], √(9 + 4 + 36) = 7 m\nc) [[→SC]] = [[vek −2; −3; −6]], ebenfalls 7 m; zusammen 21 m\nd) M = [[vek (0 + 2) : 2; (0 + 3) : 2; (6 + 0) : 2]] = [[vek 1; 1,5; 3]]'},
@@ -17190,8 +17190,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-vektoren3d",
   "m": 5,
-  "v": 6,
-  "neu": "Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "v": 7,
+  "neu": "Fassung 7: In den Bildern vom Zimmer sind Punkte und Achsenzahlen deutlich zu sehen, der Mittelpunkt steht als Bruch da. Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
   "titel": "Vektoren im Raum",
   "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -17227,7 +17227,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Vektoren aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Weg nur √(4² + 4² + 2²) = 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\n**Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + 0,5 · [[→FL]]\n~ = [[vek 4; 4; 2]] + 0,5 · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]\n\nKürzer geht es mit dem Mittelwert der Koordinaten:\n\n~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]] = [[vek 3,5; 3; 2,5]]\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = (A + B) : 2"
+    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Vektoren aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Weg nur √(4² + 4² + 2²) = 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\n**Wo ist die Fliege, wenn sie den halben Weg von F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + [[1 | 2]] · [[→FL]]\n~ = [[vek 4; 4; 2]] + [[1 | 2]] · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]\n\nKürzer geht es mit dem Mittelwert der Koordinaten:\n\n~ M = [[F + L | 2]] = [[1 | 2]] · (F + L)\n~ = [[1 | 2]] · [[vek 7; 6; 5]] = [[vek 3,5; 3; 2,5]]\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = [[A + B | 2]] = [[1 | 2]] · (A + B)"
    },
    {
     "typ": "text",
@@ -17253,7 +17253,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |\n| Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |\n| Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |\n| Rechnen | Koordinate für Koordinate |\n| Mittelpunkt | M = (A + B) : 2 |\n| Spat | Weg über Kanten, gegen die Richtung mit Minus |\n| parallel | [[→b]] = r · [[→a]] |\n| normal | [[→a]] · [[→b]] = 0 |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Richtung des Vektors vergessen; beim Skalarprodukt die dritte Koordinate vergessen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |\n| Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |\n| Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |\n| Rechnen | Koordinate für Koordinate |\n| Mittelpunkt | M = [[A + B | 2]] = [[1 | 2]] · (A + B) |\n| Spat | Weg über Kanten, gegen die Richtung mit Minus |\n| parallel | [[→b]] = r · [[→a]] |\n| normal | [[→a]] · [[→b]] = 0 |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Richtung des Vektors vergessen; beim Skalarprodukt die dritte Koordinate vergessen."
    },
    {
     "typ": "aufgaben",
@@ -25737,8 +25737,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m5-vektoren3d",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 5,
+  "neu": "Fassung 5: Mittelpunkt als Bruch geschrieben. Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Vektoren im Raum",
   "beschr": "Passt zum Lernpfad „Vektoren im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, drei klassische Trainingsaufgaben (Längen, Spat, Seile am Mast), dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).",
   "aufgaben": [
@@ -30017,56 +30017,64 @@ function r3Dreh(gd,get,set){gd.style.touchAction='pan-y';gd.style.cursor='grab';
   gd.addEventListener('pointerdown',e=>{st=[e.clientX,e.clientY,...get()];gd.style.cursor='grabbing'});
   window.addEventListener('pointermove',e=>{if(!st||!gd.isConnected)return;const dx=e.clientX-st[0],dy=e.clientY-st[1];set(Math.max(5,Math.min(85,st[2]-dx*0.35)),e.pointerType==='touch'?st[3]:Math.max(8,Math.min(80,st[3]+dy*0.3)))});
   window.addEventListener('pointerup',()=>{st=null;gd.style.cursor='grab'})}
-/* das Zimmer 6 m × 4 m × 3 m, Lotti sitzt in der Ecke O */
+/* patch319 */
+/* Punkte im Zimmer: zuerst der Punkt, die Figur nur blass als Hinweis */
+function r3Zp(q,c){return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" fill="${c}" stroke="#fff" stroke-width="1.6"/>`}
+const R3_CF='#c0392b',R3_CL='#1b2631';
+/* Achsenzahl k am Punkt q, senkrecht unter die Achse gerückt */
+function r3Zz(q,o,k){const l=Math.hypot(q[0]-o[0],q[1]-o[1])||1;let n=[-(q[1]-o[1])/l,(q[0]-o[0])/l];if(n[1]<0)n=[-n[0],-n[1]];return abT(q[0]+n[0]*14,q[1]+n[1]*14+5,String(k),{s:13.5,a:'middle',c:'#333'})}
+/* Spitze eines Vektors noch einmal über den Punkt zeichnen: Sie endet genau im Punkt und bleibt sichtbar */
+function r3Zsp(P,a,b,c,w){const p=P(a),q=P(b),l=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.max(0,1-20/(l||1));return r3Pf(P,a.map((v,i)=>v+(b[i]-v)*k),b,c,w)}
+function r3ZO(q){return`<g opacity=".45">${r3Spinne(q[0],q[1],1.45)}</g>`+r3Zp(q,'#1b2631')+abT(q[0]+21,q[1]-9,'O',{s:16,a:'start',c:'#1b2631'})}
+function r3ZF(q,t){return`<g opacity=".6">${[[-1,-30],[1,30]].map(([d,w])=>`<ellipse cx="${f1(q[0]+d*10)}" cy="${f1(q[1]-6)}" rx="9" ry="4.6" transform="rotate(${-w} ${f1(q[0]+d*10)} ${f1(q[1]-6)})" fill="#d6eaf8" stroke="#85929e" stroke-width="1"/>`).join('')}</g>`+r3Zp(q,R3_CF)+(t?abT(q[0]+24,q[1]+4,t,{s:15,a:'start',c:R3_CF}):'')}
+function r3ZL(q,t,dx,dy){return r3Zp(q,R3_CL)+(t?abT(q[0]+(dx||-15),q[1]+(dy||-9),t,{s:15,a:(dx||-15)<0?'end':'start',c:R3_CL}):'')}
+/* das Zimmer 6 m × 5 m × 3 m, Lotti sitzt in der Ecke O */
 const R3_Z=[6,5,3];
 function r3Zimmer(P,o){o=o||{};const [X,Y,Z]=R3_Z;let s='';
   s+=r3Poly(P,[[0,0,0],[X,0,0],[X,Y,0],[0,Y,0]],'#f6ead8','#d5c4a1',1);
   s+=r3Poly(P,[[0,0,0],[0,Y,0],[0,Y,Z],[0,0,Z]],'#eef3f7','#c8d3dc',1);
   s+=r3Poly(P,[[0,0,0],[X,0,0],[X,0,Z],[0,0,Z]],'#f4f6f7','#c8d3dc',1);
-  /* Fenster in der Rückwand (x = 0) */
-  s+=r3Poly(P,[[0,1.8,1.2],[0,3.4,1.2],[0,3.4,2.5],[0,1.8,2.5]],'#d6eaf8','#5d6d7e',1.6,0.9)+r3L(P,[0,2.6,1.2],[0,2.6,2.5],'#5d6d7e',1.2)+r3L(P,[0,1.8,1.85],[0,3.4,1.85],'#5d6d7e',1.2);
   /* nur die hinteren Wände: Die vorderen sind weggelassen wie bei einem Puppenhaus */
   [[X,0,0],[0,Y,0]].forEach(p=>s+=r3L(P,p,[p[0],p[1],Z],'#aab7b8',1.3));
   s+=r3L(P,[0,0,Z],[X,0,Z],'#aab7b8',1.3)+r3L(P,[0,Y,Z],[0,0,Z],'#aab7b8',1.3)+r3L(P,[X,0,0],[X,Y,0],'#aab7b8',1.3)+r3L(P,[X,Y,0],[0,Y,0],'#aab7b8',1.3);
-  /* Lampe an der Decke */
-  if(o.lampe!==false){const l=P([3,2,3]);s+=svgL(l[0],l[1],l[0],l[1]+10,'#555',1.4)+`<path d="M${f1(l[0]-9)},${f1(l[1]+19)} L${f1(l[0]-4)},${f1(l[1]+10)} L${f1(l[0]+4)},${f1(l[1]+10)} L${f1(l[0]+9)},${f1(l[1]+19)} Z" fill="#f7dc6f" stroke="#9a7d0a" stroke-width="1.2"/>`}
+  /* Lampe an der Decke: nur ein heller Schein um den Punkt L */
+  if(o.lampe!==false){const l=P([3,2,3]);s+=`<circle cx="${f1(l[0])}" cy="${f1(l[1])}" r="15" fill="#f9e79f" stroke="#d4ac0d" stroke-width="1"/>`}
   /* Achsen mit Metermarken */
-  if(o.achsen!==false){const A=[[X+1,0,0,'x'],[0,Y+1,0,'y'],[0,0,Z+0.9,'z']];
+  if(o.achsen!==false){const A=[[X+1.5,0,0,'x'],[0,Y+1,0,'y'],[0,0,Z+0.9,'z']];
     A.forEach(([a,b,c,t])=>{s+=r3Pf(P,[0,0,0],[a,b,c],'#1b2631',1.8);const q=P([a,b,c]);s+=abT(q[0]+(t==='x'?-6:t==='y'?10:0),q[1]+(t==='z'?-8:t==='x'?16:5),t,{s:16,c:'#1b2631'})});
-    for(let k=1;k<=X;k++){const q=P([k,0,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(k%2===0||o.alle?svgT(q[0]-4,q[1]+15,String(k),{s:11,a:'end',c:'#555'}):'')}
-    for(let k=1;k<=Y;k++){const q=P([0,k,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0],q[1]+15,String(k),{s:11,a:'middle',c:'#555'})}
-    for(let k=1;k<=Z;k++){const q=P([0,0,k]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0]-6,q[1]+4,String(k),{s:11,a:'end',c:'#555'})}}
+    const dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),xd=dd(P([1,0,0]),P([0,0,0])),yd=dd(P([0,1,0]),P([0,0,0]));
+    for(let k=1;k<=X;k++){const q=P([k,0,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(k>(o.xab||0)&&(xd>=19||k%2===0)?r3Zz(q,P([0,0,0]),k):'')}
+    for(let k=1;k<=Y;k++){const q=P([0,k,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(yd>=19||k%2===1?r3Zz(q,P([0,0,0]),k):'')}
+    for(let k=1;k<=Z;k++){const q=P([0,0,k]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+abT(q[0]-7,q[1]+5,String(k),{s:13.5,a:'end',c:'#333'})}}
   return s}
-const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1,0,0],[0,Y+1,0],[0,0,Z+1],[X,Y,Z],[X,0,Z],[0,Y,Z],[X,Y,0]]};
+const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1.5,0,0],[0,Y+1,0],[0,0,Z+1],[X,Y,Z],[X,0,Z],[0,Y,Z],[X,Y,0]]};
 /* Bild: Lotti in der Ecke, die Fliege am Fenster */
-function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P);
+function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),22,19,[30,22,530,318]);let s=r3Zimmer(P);
   const F=[4,4,2],o=P([0,0,0]),f=P(F),g=P([4,4,0]);
   s+=svgL(f[0],f[1],g[0],g[1],'#922b21',1.2,'4 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="8" ry="3" fill="#7f8c8d" opacity=".45"/>`;
-  if(fl){const L=[3,2,2.75],l=P(L);s+=r3Pf(P,F,L,'#7d3c98',3.4)+abT(l[0]-14,l[1]+20,'L = (3 | 2 | 3)',{s:14,a:'end',c:'#7d3c98'})+abT((f[0]+l[0])/2+16,(f[1]+l[1])/2+14,'FL',{s:14,a:'start',c:'#7d3c98'})}
-  s+=r3Spinne(o[0]+2,o[1]-14,1.25)+abT(o[0]-30,o[1]-24,'Lotti in O',{s:13,c:'#1b2631'});
-  s+=r3Fliege(f[0],f[1],1.3)+abT(f[0]+12,f[1]-14,'F = (4 | 4 | 2)',{s:14,a:'start',c:'#922b21'});
+  if(fl){const L=[3,2,3],l=P(L);s+=r3Pf(P,F,L,'#2478b5',3.4)+vkName((f[0]+l[0])/2+18,(f[1]+l[1])/2-6,'FL',{s:16,c:'#2478b5'})}
+  s+=r3L(P,[3,2,3],[3,2,0],'#707b7c',1.2,'4 3')+r3ZO(o)+r3ZL(P([3,2,3]),fl?'L = (3 | 2 | 3)':'L',20,-6)+r3ZF(f,'F = (4 | 4 | 2)')+(fl?r3Zsp(P,F,[3,2,3],'#2478b5',3.4):'');
   const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
   if(!fl){m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0)}
   return s}
 /* patch305: Zimmer als ganzer Quader mit den Ecken A und B */
-function r3BildEcken(){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P,{lampe:false});const o=P([0,0,0]);
+function r3BildEcken(){const P=r3Fit(r3ZimmerPts(),22,19,[30,22,530,318]);let s=r3Zimmer(P,{lampe:false});const o=P([0,0,0]);
   [[[6,0,3],[6,5,3]],[[6,5,3],[0,5,3]],[[6,5,0],[6,5,3]]].forEach(([a,b])=>s+=r3L(P,a,b,'#7f8c8d',1.6,'6 4'));
-  s+=r3Spinne(o[0]+2,o[1]-14,1.25)+abT(o[0]+24,o[1]-20,'O',{s:15,a:'start',c:'#1b2631'});
+  s+=r3ZO(o);
   const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
   m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0);
   const e=(p,t,dx,dy,a)=>{const q=P(p);s+=r3Pkt(P,p,'#c0392b',6)+abT(q[0]+dx,q[1]+dy,t,{s:19,a,c:'#c0392b'})};
-  e([6,5,3],'A',10,20,'start');e([6,0,0],'B',-10,-8,'end');return s}
+  e([6,5,3],'A',11,-8,'start');e([6,0,0],'B',-10,-8,'end');return s}
 /* Animation: Punkte im Zimmer */
 ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schiebereglern fliegt die Fliege: zuerst x Meter nach vorn (rot), dann y Meter nach rechts (grün), dann z Meter hinauf (blau). Ziehen am Bild oder der unterste Regler dreht die Ansicht.',init(box){
-  box.classList.add('par');let x=4,y=4,z=2,az=28,el=18;
+  box.classList.add('par');let x=4,y=4,z=2,az=22,el=19;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const o=P([0,0,0]);
-    s+=r3Spinne(o[0]+2,o[1]-14,1.1);
     const A=[x,0,0],B=[x,y,0],F=[x,y,z];
     if(x>0)s+=r3Pf(P,[0,0,0],A,'#c0392b',3.4);if(y>0)s+=r3Pf(P,A,B,'#1e8449',3.4);if(z>0)s+=r3Pf(P,B,F,'#2e86c1',3.4);
     if(z>0)s+=r3L(P,F,B,'#2e86c1',1,'3 3');
-    const f=P(F);s+=r3Fliege(f[0],f[1],1.2)+abT(f[0]+12,f[1]-12,'F = '+r3P(F),{s:15,a:'start',c:'#922b21'});
+    const f=P(F),anL=x===3&&y===2&&z===3;s+=r3ZO(o)+(anL?'':r3ZL(P([3,2,3]),'L',20,-6))+r3ZF(f,'F = '+r3P(F))+(z>0?r3Zsp(P,B,F,'#2e86c1',3.4):'');
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Zimmer mit Lotti in der Ecke O. Die Fliege ist im Punkt F = ${r3P(F)}: ${abZ(x)} m nach vorn, ${abZ(y)} m nach rechts, ${abZ(z)} m hinauf.">${s}</svg>`;
     pf.textContent='F = '+r3P(F);pd.textContent=`${abZ(x)} m nach vorn (x), ${abZ(y)} m nach rechts (y), ${abZ(z)} m hinauf (z).`+(x===4&&y===4&&z===2?' Hier sitzt die Fliege.':x===3&&y===2&&z===3?' Das ist die Lampe an der Decke.':x===6&&y===5&&z===0?' Das ist die vordere rechte Ecke am Boden.':'')}
   const c=animCtl(box);
@@ -30087,7 +30095,7 @@ ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Lampe L = (3 |
   function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
     const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
     return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
-  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[3,2,0],F=[3,2,3],X=[3,0,0];
+  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P,{xab:st?3:0});const O=[0,0,0],G=[3,2,0],F=[3,2,3],X=[3,0,0];
     const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
     if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2+12,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
     if(st>=1){s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
@@ -30095,7 +30103,7 @@ ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Lampe L = (3 |
     s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√13','#7d3c98',8,-8)}
     if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'3','#2e86c1',-12,0)}
     if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2+30,(o[1]+f[1])/2-12,'≈ 4,7 m',{s:16,c:'#922b21'})}
-    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+(st>=1?r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'}):'')+abT(f[0]-14,f[1]+8,'L',{s:15,a:'end',c:'#922b21'});
+    const o=P(O),f=P(F),g=P(G);s+=r3ZO(o)+(st>=1?r3Zp(g,'#555')+abT(g[0]+12,g[1]+6,'G',{s:16,a:'start'}):'')+r3ZL(f,'L')+(st>=1?r3Zsp(P,X,G,'#1e8449',2.6):'')+(st>=2?r3Zsp(P,G,F,'#2e86c1',3):'');
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][1])}">${s}</svg>`;pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
   const LB=['▶ Über den Boden','▶ Hinauf','▶ Der Faden','↺ Neu'];
   const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=3?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');
@@ -33658,12 +33666,12 @@ const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].
 const BILDER={
  /* patch177: Glücksrad für das faire Spiel in M8 */
  'm8-rad-fair':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
- zimmer:{neben:true,w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
+ zimmer:{neben:true,w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. Die Lampe ist im Punkt L an der Decke.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
  'zimmer-ecken':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer als Quader mit den Achsen x, y und z, 6 m in x-Richtung, 5 m in y-Richtung, 3 m hoch. Lotti sitzt im Ursprung O. Die Ecke A liegt O schräg gegenüber oben an der Decke. Die Ecke B liegt am Boden am Ende der Kante auf der x-Achse.',
   svg(){return r3BildEcken()}},
- 'zimmer-flug':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer. Ein lila Vektor führt von der Fliege im Punkt F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) an der Decke.',
+ 'zimmer-flug':{neben:true,w:560,h:340,mw:460,alt:'Lottis Zimmer. Ein blauer Vektor führt von der Fliege im Punkt F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) an der Decke.',
   unter:'Die Fliege fliegt von F zur Lampe L.',
   svg(){return r3BildZimmer(true)}},
  drohnekran:{neben:true,h:340,alt:'Eine grüne Fläche von 50 m mal 60 m mit Achsen x, y und z. Die Drohne fliegt geradlinig vom Start (10 | 0 | 0) nach rechts und schräg nach oben. Weiter hinten steht ein Kran, seine Spitze ist der Punkt K = (28 | 54 | 27) auf der Bahn. Davor steht eine Kirche, auf der Turmspitze ist ein Storchennest N = (20 | 30 | 12); die Drohne ist nach 5 Sekunden im Punkt (20 | 30 | 15), also 3 m über dem Nest.',
