@@ -164,15 +164,7 @@ T('Lineare Gleichungen: drei Fälle', """**Wie viele Lösungen hat jede Gleichun
 | Gleichung | [[+]] vereinfacht | [[++]] Lösungen |
 | 5x − 3 = 2x + 9 | 3x = 12 | genau eine: x = 4 |
 | 2x + 7 = 2x − 1 | 7 = −1 | keine |
-| 3 · (x + 2) = 3x + 6 | 6 = 6 | unendlich viele |
-
-[[Klick]]
-
-> **Lösungsfälle der Gleichung a · x = b**
-> | Fall | Lösungen |
-> | a ≠ 0 | genau eine |
-> | a = 0 und b ≠ 0 | keine (falsche Aussage) |
-> | a = 0 und b = 0 | unendlich viele (wahre Aussage) |""")
+| 3 · (x + 2) = 3x + 6 | 6 = 6 | unendlich viele |""")
 
 T('Gleichungen und Ungleichungen aufstellen', """Ein Fotobuch kostet bei Anbieter A 9 € und dazu 0,60 € pro Seite, bei Anbieter B 0,90 € pro Seite. **Ab wie vielen Seiten ist A günstiger?**
 
@@ -301,17 +293,9 @@ T('Eigenschaften am Graphen', """**Was kann man am Graphen von f ablesen?**
 | Nullstellen | −4 und 2 |
 | Schnitt mit der y-Achse | f(0) = 2 |
 | Hochpunkt, Tiefpunkt | H(−2 | 4), T(2 | 0) |
+| Extremstellen | x = −2 und x = 2 |
 | streng monoton fallend | für −2 ≤ x ≤ 2 |
-| f(x) < 0 | für x < −4 |
-
-[[Klick]]
-
-> **Eigenschaften am Graphen**
-> | Begriff | Bedeutung |
-> | Nullstelle | f(x) = 0 |
-> | streng monoton steigend | größeres x, größeres f(x) |
-> | streng monoton fallend | größeres x, kleineres f(x) |
-> | Extrem­stellen | x-Werte der Hoch- und Tiefpunkte |""", [g_eig])
+| f(x) < 0 | für x < −4 |""", [g_eig])
 
 A('Anwenden: Eigenschaften ablesen', ['m8-fa-eigenschaften'])
 
@@ -470,12 +454,7 @@ T('Der Scheitel', """**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**
 
 [[Klick]]
 
-Die zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).
-
-> **Scheitel**
-> liegt immer in der Mitte zwischen zwei Punkten gleicher Höhe.
-> ~ xₛ = −[[b | 2a]]
-> ~ yₛ = f(xₛ)""")
+Die zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).""")
 
 A('Anwenden: Parabeln', ['m8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 A(MT, ['m8-ag-mt-qg-keine', 'm8-fa-mt-t2-brunnen'])
@@ -595,10 +574,7 @@ T('Faktor und Prozent', """**Wie groß ist der Faktor a pro Jahr?**
 
 [[Klick]]
 
-> **Faktor und Prozent**
-> ~ p % mehr: a = 1 + [[p | 100]]
-> ~ p % weniger: a = 1 − [[p | 100]]
-> **Mit der Basis e:**
+> **Faktor a und Basis e**
 > ~ c · aˣ = c · e[[^λ · x]]
 > ~ a = e[[^λ]]
 > ~ λ = ln(a)
@@ -1417,12 +1393,9 @@ T('Höchstens, mindestens, wie oft?', """In jeder Müslipackung steckt mit der W
 ~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)
 ~ n ≥ 12,9
 
-Man muss mindestens 13 Packungen kaufen. ln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.
+ln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.
 
-> **Höchstens und mindestens**
-> ~ P(X ≥ k) = 1 − P(X ≤ k − 1)
-> ~ P(X ≥ 1) = 1 − (1 − p)[[^n]]
-> Bei „Wie oft mindestens?“ immer auf die nächste ganze Zahl **aufrunden**.""")
+Bei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.""")
 
 A('Anwenden: Binomialverteilung', ['m6-b-term', 'm8-ws-binom-erw'])
 A(MT, ['m8-ws-binom-param', 'm8-ws-mt-t2-kontrolle'])

@@ -9254,7 +9254,7 @@
    {
     "typ": "text",
     "titel": "Lineare Gleichungen: drei Fälle",
-    "text": "**Wie viele Lösungen hat jede Gleichung?**\n\n| Gleichung | [[+]] vereinfacht | [[++]] Lösungen |\n| 5x − 3 = 2x + 9 | 3x = 12 | genau eine: x = 4 |\n| 2x + 7 = 2x − 1 | 7 = −1 | keine |\n| 3 · (x + 2) = 3x + 6 | 6 = 6 | unendlich viele |\n\n[[Klick]]\n\n> **Lösungsfälle der Gleichung a · x = b**\n> | Fall | Lösungen |\n> | a ≠ 0 | genau eine |\n> | a = 0 und b ≠ 0 | keine (falsche Aussage) |\n> | a = 0 und b = 0 | unendlich viele (wahre Aussage) |"
+    "text": "**Wie viele Lösungen hat jede Gleichung?**\n\n| Gleichung | [[+]] vereinfacht | [[++]] Lösungen |\n| 5x − 3 = 2x + 9 | 3x = 12 | genau eine: x = 4 |\n| 2x + 7 = 2x − 1 | 7 = −1 | keine |\n| 3 · (x + 2) = 3x + 6 | 6 = 6 | unendlich viele |"
    },
    {
     "typ": "text",
@@ -9313,7 +9313,7 @@
    {
     "typ": "text",
     "titel": "Eigenschaften am Graphen",
-    "text": "**Was kann man am Graphen von f ablesen?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Nullstellen | −4 und 2 |\n| Schnitt mit der y-Achse | f(0) = 2 |\n| Hochpunkt, Tiefpunkt | H(−2 | 4), T(2 | 0) |\n| streng monoton fallend | für −2 ≤ x ≤ 2 |\n| f(x) < 0 | für x < −4 |\n\n[[Klick]]\n\n> **Eigenschaften am Graphen**\n> | Begriff | Bedeutung |\n> | Nullstelle | f(x) = 0 |\n> | streng monoton steigend | größeres x, größeres f(x) |\n> | streng monoton fallend | größeres x, kleineres f(x) |\n> | Extrem­stellen | x-Werte der Hoch- und Tiefpunkte |",
+    "text": "**Was kann man am Graphen von f ablesen?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Nullstellen | −4 und 2 |\n| Schnitt mit der y-Achse | f(0) = 2 |\n| Hochpunkt, Tiefpunkt | H(−2 | 4), T(2 | 0) |\n| Extremstellen | x = −2 und x = 2 |\n| streng monoton fallend | für −2 ≤ x ≤ 2 |\n| f(x) < 0 | für x < −4 |",
     "graphs": [
      {
       "x": "x",
@@ -9495,7 +9495,7 @@
    {
     "typ": "text",
     "titel": "Der Scheitel",
-    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).\n\n> **Scheitel**\n> liegt immer in der Mitte zwischen zwei Punkten gleicher Höhe.\n> ~ xₛ = −[[b | 2a]]\n> ~ yₛ = f(xₛ)"
+    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4)."
    },
    {
     "typ": "aufgaben",
@@ -9624,7 +9624,7 @@
    {
     "typ": "text",
     "titel": "Faktor und Prozent",
-    "text": "**Wie groß ist der Faktor a pro Jahr?**\n\n| Änderung | [[+]] Faktor |\n| 7 % mehr pro Jahr | a = 1,07 |\n| 3 % weniger pro Jahr | a = 0,97 |\n| 20 % mehr in 4 Jahren | a⁴ = 1,2, also a = ⁴√1,2 ≈ 1,047 |\n\n[[Klick]]\n\n> **Faktor und Prozent**\n> ~ p % mehr: a = 1 + [[p | 100]]\n> ~ p % weniger: a = 1 − [[p | 100]]\n> **Mit der Basis e:**\n> ~ c · aˣ = c · e[[^λ · x]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum, λ < 0: Abnahme"
+    "text": "**Wie groß ist der Faktor a pro Jahr?**\n\n| Änderung | [[+]] Faktor |\n| 7 % mehr pro Jahr | a = 1,07 |\n| 3 % weniger pro Jahr | a = 0,97 |\n| 20 % mehr in 4 Jahren | a⁴ = 1,2, also a = ⁴√1,2 ≈ 1,047 |\n\n[[Klick]]\n\n> **Faktor a und Basis e**\n> ~ c · aˣ = c · e[[^λ · x]]\n> ~ a = e[[^λ]]\n> ~ λ = ln(a)\n> λ > 0: Wachstum, λ < 0: Abnahme"
    },
    {
     "typ": "aufgaben",
@@ -10258,7 +10258,7 @@
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nMan muss mindestens 13 Packungen kaufen. ln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\n> **Höchstens und mindestens**\n> ~ P(X ≥ k) = 1 − P(X ≤ k − 1)\n> ~ P(X ≥ 1) = 1 − (1 − p)[[^n]]\n> Bei „Wie oft mindestens?“ immer auf die nächste ganze Zahl **aufrunden**."
+    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein."
    },
    {
     "typ": "aufgaben",
