@@ -788,8 +788,11 @@ Von Nullstelle zu Nullstelle:
 Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.
 
 > **Graph unter der x-Achse**
-> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.
-> Der Flächeninhalt ist dann der **Betrag** des Integrals.""", [g_unter])
+> Liegt der Graph von f zwischen a und b unter der x-Achse, ist das Integral negativ. Der Flächeninhalt A ist dann der **Betrag** des Integrals.
+> ~~
+> ~ [[∫ a bis b]] f(x) dx = −A
+> ~~
+> [[Skizze fb-unter]]""", [g_unter])
 
 A('Übung 1', ['m7-bi-nullstellen', 'm7-bi-negativ'])
 
@@ -877,9 +880,11 @@ Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du: Fläche
 Beim Verschieben bleibt auch f(x) − g(x) gleich. Darum gilt die Formel auch, wenn ein Teil der Fläche unter der x-Achse liegt.
 
 > **Fläche zwischen zwei Graphen**
+> a und b sind benachbarte Schnittstellen, der Graph von f liegt dazwischen oben. Nullstellen spielen keine Rolle.
+> ~~
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
-> a und b sind benachbarte Schnittstellen, der Graph von f liegt dazwischen oben.
-> Nullstellen spielen keine Rolle.""")
+> ~~
+> [[Skizze fb-zwischen]]""")
 
 T('Das Logo berechnen', """[[Grafik 1]]
 
@@ -916,11 +921,11 @@ Ein Logo braucht 16 cm² Blech.
 
 A('Übung 3', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
 
-T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.
+T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1 und schließen eine Fläche ein.
 
 [[Grafik 1]]
 
-**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**
+**Warum gilt trotzdem [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0?**
 
 [[Klick]]
 
