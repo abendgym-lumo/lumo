@@ -300,3 +300,43 @@ ANIM.pirouette={unter:'Mia dreht eine Pirouette. Zieh ihre Arme an den Körper u
     x.fillStyle='#ffe0b2';x.beginPath();x.arc(fx,fy-h*0.9,14,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(fx-4,fy-h*0.92,1.5,0,7);x.arc(fx+4,fy-h*0.92,1.5,0,7);x.fill();
     aTxt(x,'Mia',fx,fy+18,{s:12,a:'center',c:'#555'});
     aTxt(x,'J = '+phN(J,1)+' kg·m²',430,100,{s:14});aTxt(x,'ω = L / J = '+phN(w,1)+' rad/s',430,124,{s:14,c:'#1f4e9e',b:1});aTxt(x,'L = J · ω = '+phN(L,0)+' kg·m²/s',430,148,{s:14,c:'#c0392b',b:1});aTxt(x,phN(w/(2*Math.PI),2)+' Umdrehungen/s',430,172,{s:13,c:'#555'});aTxt(x,'E_rot = J·ω²/2 = '+phN(J*w*w/2,0)+' J',430,196,{s:13,c:'#555'})})}};
+
+/* ---------- Schwingungen 1: Fadenpendel mit Stoppuhr (g messen, Mond) ---------- */
+ANIM.pendel={unter:'Messstation: Stopp die Zeit für 10 Schwingungen. Ändere Länge, Masse und Amplitude. Was ändert die Schwingungsdauer?',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Fadenpendel mit einstellbarer Länge, Masse und Amplitude, Erde oder Mond, Stoppuhr und Schwingungszähler');
+  const d=animCtl(box);let l=1,m=100,amp=15,g=9.81,t=0,uhr=0,uhrLauf=false,n=0,lastSign=1,run=true,zaehl=0;const PX=280,PY=40,SK=110;
+  const info=animInfo(box);const tab=phTab(box,['Länge','g','10 Schwingungen','T']);
+  animBtn(d,'⏱ Start / Stopp',()=>{if(!uhrLauf){uhr=0;zaehl=0;uhrLauf=true;lastSign=Math.sign(Math.sin(Math.sqrt(g/l)*t))||1}else{uhrLauf=false;info.textContent='Gestoppt: '+phN(uhr,2)+' s für '+zaehl+' Schwingung'+(zaehl===1?'':'en')+(zaehl?', T ≈ '+phN(uhr/zaehl,2)+' s. Formel: 2π√(l/g) = '+phN(2*Math.PI*Math.sqrt(l/g),2)+' s.':'.')}});
+  animBtn(d,'Eintragen',()=>{if(zaehl)tab.add([phN(l,2)+' m',phN(g,2),phN(uhr,2)+' s ('+zaehl+')',phN(uhr/zaehl,2)+' s'])});animBtn(d,'Tabelle leeren',()=>tab.clear());
+  const d2=animCtl(box);animSlider(d2,'Fadenlänge',0.25,2,0.25,l,v=>'l = '+phN(v,2)+' m',v=>{l=v;t=0});animSlider(d2,'Masse',50,500,50,m,v=>'m = '+phN(v,0)+' g',v=>{m=v});animSlider(d2,'Amplitude',5,25,5,amp,v=>'Amplitude '+phN(v,0)+'°',v=>{amp=v});
+  const d3=animCtl(box);phWahl(d3,[['Erde (g = 9,81)',()=>{g=9.81;t=0}],['Mond (g = 1,62)',()=>{g=1.62;t=0}]],0);
+  animLoop(box,dt=>{if(run)t+=dt;if(uhrLauf){uhr+=dt;const s=Math.sign(Math.sin(Math.sqrt(g/l)*t))||1;if(s!==lastSign){if(s===1)zaehl++;lastSign=s}}
+    const w=Math.sqrt(g/l),th=amp*Math.PI/180*Math.sin(w*t);const bx=PX+Math.sin(th)*l*SK,by=PY+Math.cos(th)*l*SK;
+    x.clearRect(0,0,560,300);x.fillStyle='#9e9e9e';x.fillRect(PX-60,PY-10,120,8);
+    x.strokeStyle='#bbb';x.setLineDash([4,4]);x.beginPath();x.moveTo(PX,PY);x.lineTo(PX,PY+l*SK+30);x.stroke();x.setLineDash([]);
+    x.strokeStyle='#555';x.lineWidth=1.5;x.beginPath();x.moveTo(PX,PY);x.lineTo(bx,by);x.stroke();
+    const r=7+m/500*9;x.fillStyle='#1f4e9e';x.beginPath();x.arc(bx,by,r,0,7);x.fill();
+    x.fillStyle='#222';rr(x,20,20,150,46,8);x.fill();aTxt(x,phN(uhr,2)+' s',95,52,{s:24,b:1,a:'center',c:'#7CFC00'});aTxt(x,'Schwingungen: '+zaehl,20,86,{s:13,c:'#555'});
+    aTxt(x,'l = '+phN(l,2)+' m, '+(g>5?'Erde':'Mond'),20,110,{s:13,c:'#555'});
+    aTxt(x,'Tipp: Starte die Uhr, wenn die Kugel ganz außen ist.',420,40,{s:11,c:'#777'})})}};
+
+/* ---------- Schwingungen 2: Erzwungene Schwingung und Resonanz ---------- */
+ANIM.resonanz={unter:'Messstation: Die Hand bewegt das obere Federende mit einstellbarer Frequenz. Warte das Einschwingen ab und lies die Amplitude ab.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Federpendel, oben von einer Hand periodisch bewegt; Anregungsfrequenz und Dämpfung einstellbar; Amplitude wird gemessen');
+  const d=animCtl(box);let f=0.5,damp=0.15,t=0,y=0,v=0,amax=0,win=[];const f0=1,w0=2*Math.PI*f0,A0=0.04,SK=1400,TOP=50,HX=160;
+  const info=animInfo(box);const tab=phTab(box,['Anregung f','Dämpfung','Amplitude']);
+  animSlider(d,'Anregungsfrequenz',0.2,2,0.1,f,v=>'f = '+phN(v,1)+' Hz',v=>{f=v;t=0;y=0;v=0;win=[];amax=0});
+  const d2=animCtl(box);phWahl(d2,[['schwache Dämpfung',()=>{damp=0.15;win=[];amax=0}],['starke Dämpfung',()=>{damp=0.8;win=[];amax=0}]],0);
+  animBtn(d2,'Eintragen',()=>{tab.add([phN(f,1)+' Hz',damp<0.5?'schwach':'stark',phN(amax*100,1)+' cm'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{const h=Math.min(dt,0.03);for(let s=0;s<dt;s+=h){const yh=A0*Math.sin(2*Math.PI*f*t);const a=-w0*w0*(y-yh)-2*damp*w0*v;v+=a*h;y+=v*h;t+=h}
+    win.push([t,y]);while(win.length&&win[0][0]<t-Math.max(2,2/f))win.shift();const am=Math.max(...win.map(p=>Math.abs(p[1])));amax=am;const einges=t>8/Math.max(damp,0.1)/w0*1.5;
+    const yh=A0*Math.sin(2*Math.PI*f*t);const hy=TOP+yh*SK*0.6,my=TOP+90+(y)*SK*0.6;
+    x.clearRect(0,0,560,300);
+    x.fillStyle='#ffe0b2';rr(x,HX-18,hy-26,36,26,6);x.fill();aTxt(x,'Hand',HX,hy-32,{s:11,a:'center',c:'#777'});
+    const n=12;x.strokeStyle='#607d8b';x.lineWidth=2.5;x.beginPath();x.moveTo(HX,hy);for(let i=1;i<n;i++){x.lineTo(HX+(i%2?10:-10),hy+(my-hy)*i/n)}x.lineTo(HX,my);x.stroke();
+    x.fillStyle='#37474f';rr(x,HX-16,my,32,30,4);x.fill();
+    x.strokeStyle='#ccc';x.setLineDash([3,3]);x.beginPath();x.moveTo(HX+40,TOP+90);x.lineTo(HX+120,TOP+90);x.stroke();x.setLineDash([]);
+    x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();x.moveTo(HX+60,TOP+90-am*SK*0.6);x.lineTo(HX+60,TOP+90+am*SK*0.6);x.stroke();aTxt(x,'Amplitude '+phN(am*100,1)+' cm',HX+68,TOP+94,{s:12,c:'#c0392b'});
+    aTxt(x,'Eigenfrequenz f₀ = 1 Hz',330,40,{s:14,b:1});aTxt(x,'Anregung f = '+phN(f,1)+' Hz',330,62,{s:14});aTxt(x,einges?'eingeschwungen':'schwingt noch ein …',330,84,{s:13,c:einges?'#2e7d32':'#c0392b'});
+    /* Schrieb */
+    const gx=330,gy=250,gw=200;x.strokeStyle='#eee';x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();x.strokeStyle='#1f4e9e';x.lineWidth=1.5;x.beginPath();win.forEach((p,i)=>{const px=gx+gw-(t-p[0])/Math.max(2,2/f)*gw,py=gy+p[1]*SK*0.5;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();aTxt(x,'Auslenkung über die Zeit',gx,gy+40,{s:11,c:'#777'})})}};

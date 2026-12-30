@@ -17,6 +17,7 @@ import physik_pfade_m1_bewegungen as _bew
 import physik_pfade_m1_kraefte as _kr
 import physik_pfade_m1_energie as _en
 import physik_pfade_m1_impuls as _im
-_teile = [_bew, _kr, _en, _im]
+import physik_pfade_m1_schwingungen as _sw
+_teile = [_bew, _kr, _en, _im, _sw]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]

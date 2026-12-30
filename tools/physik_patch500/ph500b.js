@@ -63,3 +63,18 @@
     s+=svgT(x0+150,y0+hin+62,'η = '+Plicht+' : '+Pin+' = '+Math.round(Plicht/Pin*100)+' %',{s:13,b:1})};
    fluss(20,40,60,3,'Glühlampe','#999');fluss(300,40,8,3,'LED-Lampe','#999');
    return s}},
+ 'ph-fadenpendel':{alt:'Fadenpendel ausgelenkt um den Winkel Alpha. Die Gewichtskraft zeigt senkrecht nach unten und ist zerlegt in eine Komponente entlang des Fadens und die rücktreibende Kraft tangential zur Bahn zur Gleichgewichtslage hin.',w:560,h:260,mw:440,
+  unter:'Kräfte am Fadenpendel: Die Gewichtskraft F_G wird zerlegt. F_rück = F_G · sin α treibt die Kugel zur Gleichgewichtslage zurück, der andere Teil spannt den Faden.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   const ax=220,ay=30,L=170,al=35*Math.PI/180;const bx=ax+L*Math.sin(al),by=ay+L*Math.cos(al);
+   s+='<rect x="160" y="22" width="120" height="8" fill="#9e9e9e"/>';
+   s+=svgL(ax,ay,ax,ay+L+40,'#bbb',1,'5 4')+svgL(ax,ay,bx,by,'#555',2);
+   s+='<path d="M '+ax+' '+(ay+60)+' A 60 60 0 0 0 '+(ax+60*Math.sin(al))+' '+(ay+60*Math.cos(al))+'" fill="none" stroke="#555" stroke-width="1.2"/>'+svgT(ax+14,ay+80,'α',{s:14});
+   s+='<path d="M '+(ax-70)+' '+(ay+L-14)+' Q '+ax+' '+(ay+L+32)+' '+(ax+70)+' '+(ay+L-14)+'" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4 4"/>';
+   s+='<circle cx="'+f1(bx)+'" cy="'+f1(by)+'" r="12" fill="#1f4e9e"/>';
+   const G=90;s+=pf(bx,by,bx,by+G,'#c0392b',3.5)+svgT(bx+10,by+G,'F_G',{s:14,c:'#c0392b',b:1});
+   const rx=bx-G*Math.sin(al)*Math.cos(al),ry=by+G*Math.sin(al)*Math.sin(al);s+=pf(bx,by,rx,ry,'#2e7d32',3)+svgT(rx-52,ry+18,'F_rück',{s:14,c:'#2e7d32',b:1});
+   const fx=bx+G*Math.cos(al)*Math.sin(al),fy=by+G*Math.cos(al)*Math.cos(al);s+=pf(bx,by,fx,fy,'#999',2.5)+svgT(fx+6,fy+6,'spannt den Faden',{s:12,c:'#777'});
+   s+=svgL(rx,ry,bx,by+G,'#bbb',1,'4 4')+svgL(fx,fy,bx,by+G,'#bbb',1,'4 4');
+   s+=svgT(20,200,'F_rück = F_G · sin α ≈ (m·g/l) · s',{s:14,c:'#2e7d32'})+svgT(20,222,'kleine Winkel: sin α ≈ s/l',{s:12,c:'#555'})+svgT(20,244,'lineares Kraftgesetz mit k = m·g/l',{s:12,c:'#555'});
+   return s}},

@@ -226,5 +226,41 @@
    "ph1-pk-ro-mond",
    "ph1-pk-ro-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph1-schwingung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Pendel und Schwingungen",
+  "thema": "Schwingungen",
+  "beschr": "Passt zum Lernpfad „Pendel und Schwingungen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "s-zaehlen",
+   "s-frequenz-graph",
+   "ph1-pk-sw-mond",
+   "ph1-pk-sw-feder",
+   "ph1-pk-sw-g-tab",
+   "ph1-pk-sw-zuord",
+   "ph1-pk-sw-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-resonanz",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Resonanz",
+  "thema": "Schwingungen",
+  "beschr": "Passt zum Lernpfad „Resonanz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "s-klick-schnell",
+   "ph1-pk-rs-daempfung-mc",
+   "ph1-pk-rs-schaukel",
+   "ph1-pk-rs-luecke",
+   "ph1-pk-rs-auto-tab",
+   "ph1-pk-rs-zuord",
+   "ph1-pk-rs-stellung-mc"
+  ]
  }
 ]
