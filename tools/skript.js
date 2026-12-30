@@ -256,12 +256,18 @@ function skZaehle() {
   const n = skSeiten(b, () => skAnz(b));
   o.textContent = `ca. ${n} ${n === 1 ? 'Seite' : 'Seiten'}${n > 1 ? `, beidseitig ${Math.ceil(n / 2)} ${n < 3 ? 'Blatt' : 'Blätter'}` : ''}`;
 }
+/* Zahlentabelle: rechts von der ersten Spalte stehen nur Zahlen, Brüche, Punkte oder kurze Terme, keine Wörter */
+const skZahlen = R => R.length > 1 && R.slice(1).every(r => [...r.cells].slice(1).every(c => {
+  const k = c.cloneNode(true); k.querySelectorAll('.wzt,.sr-only').forEach(e => e.remove());
+  const x = k.textContent.trim(); return x.length <= 18 && !/[A-Za-zÄÖÜäöüß\u00ad]{4}/.test(x);
+}));
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
   b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
     if ([...R[0].cells].slice(1).every(c => /^[[(][^\]]*;[^\]]*[\])]$/.test(c.textContent.trim()))) t.classList.add('sk-mitte'); /* Kopf mit Intervallen: Bereiche-Tabelle, alles mittig */
+    if (skZahlen(R)) t.classList.add('sk-mitte'); /* Zahlentabelle: alles mittig unter dem Kopf (Johannes, 30.12.) */
     if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
