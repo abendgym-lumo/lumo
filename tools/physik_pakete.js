@@ -148,6 +148,7 @@
   "beschr": "Passt zum Lernpfad „Newtons Gesetze“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "k-traegheit",
+   "k-newton",
    "ph1-pk-nw-rad",
    "ph1-pk-nw-luecke",
    "ph1-pk-nw-rakete-mc",
@@ -167,7 +168,9 @@
   "aufgaben": [
    "k-feder-graph",
    "ph1-pk-kr-hooke",
+   "k-mond",
    "ph1-pk-kr-mars",
+   "ph1-kr-reibung",
    "ph1-pk-kr-reibung-mc",
    "ph1-pk-kr-nuss",
    "ph1-pk-kr-vergleich-zuord",

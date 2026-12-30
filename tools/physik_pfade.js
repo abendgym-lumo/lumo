@@ -1673,60 +1673,72 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Newtons Gesetze",
-  "beschr": "Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Straßenbahn und Kraftmesser. Etwa 45 Minuten.",
+  "beschr": "Trägheit, F = m · a und Wechselwirkung: Einkaufswagen anschieben, Abstoßen auf dem Eis, Bim, Kraftmesser und E-Scooter. Etwa 55 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
     "typ": "text",
     "titel": "Braucht Bewegung eine Kraft?",
-    "text": "**Ein Eishockey-Puck gleitet über das Eis, ein Auto rollt mit ausgekuppeltem Motor, eine Astronautin schwebt durch die Raumstation.** Was glaubst du: Braucht ein Körper eine Kraft, damit er in Bewegung **bleibt**?\n\n> **Mini-Experiment (1 Minute):** Leg ein Blatt Papier auf den Tisch, stell ein Wasserglas darauf. Zieh das Blatt ruckartig weg. Was macht das Glas? (Langsam ziehen: Das Glas fährt mit. Warum?)\n\n[[Klick]]\n\nZweitausend Jahre lang dachte man mit Aristoteles: Ja, ohne Kraft bleibt alles stehen. Galilei und Newton erkannten: **Nein.** Der Puck wird nur langsamer, weil die **Reibung** ihn bremst. Ohne Reibung würde er ewig gleichförmig weitergleiten. Das Glas bleibt stehen, weil es seine Bewegung (Ruhe) beibehält, solange das Papier es nur kurz und schwach mitnimmt.\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit** ist die Eigenschaft jedes Körpers, sich gegen eine Änderung seiner Bewegung zu wehren. Das Maß dafür ist seine **Masse**.\n\nTrägheit im Alltag: Beim Bremsen fliegst du nach vorne, weil **du** dich geradlinig weiterbewegst und das Auto darunter langsamer wird. Deshalb Sicherheitsgurt und Kopfstütze. Beim Festklopfen eines Hammerkopfs schlägt man den Stiel auf den Boden: Der Stiel stoppt, der schwere Kopf will weiter und rutscht fest."
+    "text": "**Ein Eishockey-Puck gleitet über das Eis. Braucht er eine Kraft, damit er in Bewegung bleibt?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-puck]]\n\n| Aristoteles | Galilei und Newton |\n| Ohne Kraft bleibt alles stehen. | [[+]] Ohne Kraft bleibt alles, wie es ist. |\n\nDer Puck wird nur deshalb langsamer, weil ihn die **Reibung** bremst.\n\n[[Klick]]\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit:** Jeder Körper wehrt sich gegen eine Änderung seiner Bewegung. Das Maß dafür ist seine **Masse**.\n\n[[Klick]]\n\n**Mini-Experiment:** Stell ein Wasserglas auf ein Blatt Papier. Zieh das Blatt ruckartig weg. Und jetzt langsam. Was ist der Unterschied?\n\n[[Klick]]\n\n**Trägheit im Alltag:**\n\n| Was passiert? | Wer ist träge? |\n| Das Blatt wird ruckartig weggezogen. | [[+]] Das Glas bleibt stehen. |\n| Das Auto bremst. | [[+]] Du bewegst dich weiter, der Gurt hält dich. |\n| Man klopft den Hammerstiel auf den Boden. | [[+]] Der schwere Kopf rutscht weiter und sitzt fest. |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Kraft, Masse und Beschleunigung",
-    "text": "**Wovon hängt es ab, wie stark ein Körper beschleunigt wird?** Miss es selbst.\n\n[[Animation kraftwagen]]\n\n**So gehst du vor:** Stell F = 1 N und m = 1 kg ein, starte und lies die Zeit bis zur Lichtschranke bei 1 m ab. Rechne a = 2 · s / t² (das ist s = a · t²/2 umgestellt). Dann: **doppelte Kraft** (2 N), dann **doppelte Masse** (2 kg, F = 1 N). Trag ein:\n\n| Kraft F | Masse m | Zeit für 1 m | a |\n| 1 N | 1 kg | 1,41 s | 1 m/s² |\n| 2 N | 1 kg | 1,00 s | 2 m/s² |\n| 1 N | 2 kg | 2,00 s | 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Zusammen:\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt:\n> ~ 1 N = 1 kg · m/s²\n> Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).\n\n**Beispiel Straßenbahn:** Eine Bim (40 t = 40 000 kg) fährt in 10 s von 0 auf 36 km/h (10 m/s) an, also a = 10 : 10 = 1 m/s². Kraft: F = 40 000 · 1 = **40 000 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht nur 1200 N.\n\n**Messunsicherheit:** Mit der Handstoppuhr liegst du leicht um 0,2 s daneben. Bei 1,41 s sind das 14 %, und weil t im Quadrat steht, wird a um fast 30 % falsch. Deshalb misst man mit Lichtschranken oder über eine längere Strecke."
+    "titel": "Kraft, Masse und Beschleunigung",
+    "text": "**Tom und Mia schieben zwei leere Einkaufswagen an. Mia schiebt doppelt so fest. Um wie viel schneller wird ihr Wagen?** Was glaubst du? Probiere dann auch den vollen Wagen.\n\n[[Animation schieben]]\n\n[[Klick]]\n\n**Um wie viel wird der Wagen in jeder Sekunde schneller?**\n\n| Kraft F | Masse m | Beschleu­nigung a |\n| 20 N | 20 kg | [[+]] 1 m/s² |\n| 40 N | 20 kg | [[+]] 2 m/s² |\n| 20 N | 40 kg | [[+]] 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft, doppelte Beschleunigung. Doppelte Masse, halbe Beschleunigung.\n\n[[Klick]]\n\n**Wir multiplizieren Masse und Beschleunigung:**\n\n~ 20 · 1 = 20\n~ 20 · 2 = 40\n~ 40 · 0,5 = 20\n\nDas ist jedes Mal genau die Kraft.\n\n[[Klick]]\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> | Zeichen | Bedeutung | Einheit |\n> | F | Kraft | N (Newton) |\n> | m | Masse | kg |\n> | a | Beschleu­nigung | m/s² |\n> ~ 1 N = 1 kg · m/s²\n\n1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g)."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Bim",
+    "text": "**Eine Bim beschleunigt nach der Kurve von 18 km/h auf 54 km/h. Welche Kraft braucht sie dafür?**\n\n[[Bild ph-bim]]\n\n| Gegeben | Wert |\n| Masse | [[+]] 40 t = 40 000 kg |\n| Geschwin­digkeit vorher | [[+]] 18 km/h = 5 m/s |\n| Geschwin­digkeit nachher | [[+]] 54 km/h = 15 m/s |\n| Zeit | [[+]] 10 s |\n\n[[Klick]]\n\n~ Δv = 15 − 5 = 10 m/s\n~ Δt = 10 s\n~ a = [[Δv | Δt]] = [[10 | 10]] = 1 m/s²\n~ F = m · a = 40 000 · 1 = 40 000 N\n\n[[Klick]]\n\n**Und ein Auto mit 1200 kg bei derselben Beschleunigung?**\n\n~ F = 1200 · 1 = 1200 N"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Trägheit und F = m · a",
+    "titel": "Übung 1: Trägheit und Kraft",
     "aufgaben": [
      "ph1-nw-puck-mc",
-     "k-newton",
      "ph1-nw-scooter-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Kräfte treten immer paarweise auf",
-    "text": "**Eislaufplatz:** Tom und Mia stehen einander auf dem Eis gegenüber. Tom schubst Mia weg, Mia hält nur die Hände hin. Bleibt Tom stehen? Was glaubst du?\n\n[[Animation abstoss]]\n\n**Probiere:** Stell Mia auf 60 kg (gleich schwer wie Tom), dann auf 90 kg, dann auf 30 kg. Wer gleitet schneller weg?\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Die Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit der Mia Tom wegdrückt, auch wenn nur einer aktiv drückt. Wie schnell jeder wird, hängt dann von der Masse ab: Mit derselben Kraft bekommt der Leichtere die größere Beschleunigung (a = F : m).\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt Körper A auf Körper B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n\n**Rückstoß:** Die Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne. Beim Gehen drückst du den Boden nach hinten, der Boden schiebt dich nach vorne (auf Eis klappt das schlecht). Beim Schwimmen drückst du Wasser nach hinten.\n\n**Was zeigt der Kraftmesser?** Eine Federwaage liegt am Tisch. Links und rechts führt je eine Schnur über eine Rolle, an jeder hängt 1 kg (10 N). Zeigt die Waage 0 N, 10 N oder 20 N? Tippt zuerst alle.\n\n[[Klick]]\n\n**10 N**, genau wie wenn man sie an einen Haken hängt und unten 1 kg dranhängt. Auch der Haken muss ja mit 10 N dagegenhalten, sonst würde die Waage herunterfallen. Ohne Gegenkraft kann man an nichts ziehen.\n\n**Typischer Einwand:** „Wenn Kraft und Gegenkraft immer gleich groß sind, warum bewegt sich dann überhaupt etwas?“ Weil sie an verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias. Keiner spürt beide."
+    "text": "**Tom und Mia stehen auf dem Eis. Tom stößt Mia weg, sie hält nur die Hände hin. Bleibt Tom stehen?** Was glaubst du?\n\n[[Animation eislauf]]\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch wenn nur einer drückt.\n\n[[Klick]]\n\n**Wie schnell werden sie?** Probiere alle drei aus:\n\n| Tom (60 kg) stößt weg | v von Tom | v vom anderen |\n| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |\n| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |\n| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |\n\n[[Klick]]\n\nGleiche Kraft, aber wer weniger Masse hat, wird schneller.\n\n[[Klick]]\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n> | [[Skizze ph-mb-wechsel]] |\n\n[[Klick]]\n\n**Rückstoß:** Wer etwas nach hinten drückt, wird selbst nach vorne gedrückt.\n\n| | drückt nach hinten | wird nach vorne gedrückt von |\n| Rakete | das Gas | [[+]] dem Gas |\n| Gehen | den Boden | [[+]] dem Boden |\n| Schwimmen | das Wasser | [[+]] dem Wasser |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was zeigt der Kraftmesser?",
+    "text": "**An jeder Schnur hängt 1 kg, das zieht mit 10 N. Zeigt die linke Federwaage 0 N, 10 N oder 20 N?** Alle tippen, dann erst weiter.\n\n[[Bild ph-waage]]\n\n[[Klick]]\n\n**10 N**, genau wie rechts. Auch die Wand muss mit 10 N dagegenhalten, sonst würde das Gewicht die Waage wegziehen. Ohne Gegenkraft kann man an nichts ziehen.\n\n[[Klick]]\n\n**Kraft und Gegenkraft sind immer gleich groß. Warum bewegt sich dann überhaupt etwas?**\n\n[[Klick]]\n\nWeil sie an zwei verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias Kraft. Keiner spürt beide."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Wechselwirkung",
     "aufgaben": [
      "ph1-nw-boote-mc",
-     "ph1-nw-apfel-mc",
-     "k-wechsel"
+     "ph1-nw-apfel-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kräfte addieren: das Gleichgewicht",
-    "text": "Kraft ist ein **Vektor**: Sie hat Betrag und Richtung. Wirken mehrere Kräfte auf einen Körper, zählt nur ihre Summe, die **resultierende Kraft**.\n\n[[Bild ph-kraftaddition]]\n\n> **Gleichgewicht:** Ist die resultierende Kraft null, so ist auch die Beschleunigung null. Der Körper bleibt in Ruhe (**statisches Gleichgewicht**: Buch auf dem Tisch, Gewichtskraft und Stützkraft des Tisches) oder bewegt sich gleichförmig weiter (**dynamisches Gleichgewicht**: Fallschirmspringer mit Endgeschwindigkeit, Auto bei konstantem Tempo: Motorkraft = Reibung + Luftwiderstand).\n\n**Achtung, zwei verschiedene Dinge:** Kräfte im Gleichgewicht wirken auf **denselben** Körper (Buch: Gewichtskraft und Stützkraft). Kraft und Gegenkraft wirken auf **verschiedene** Körper (Buch drückt Tisch, Tisch drückt Buch).\n\n**Radfahren in Kräften:** Beim Losfahren ist die Antriebskraft größer als Rollreibung und Luftwiderstand, du wirst schneller. Der Luftwiderstand wächst mit dem Tempo, bis sich die Kräfte aufheben: Du trittst weiter gleich fest, wirst aber nicht mehr schneller (a = 0). Hörst du auf zu treten, bleiben nur die bremsenden Kräfte übrig, du wirst langsamer.\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Rechne nach: 30 km/h sind 8,3 m/s. Beim Aufprall bleibt das Auto stehen, du fliegst wegen deiner Trägheit mit 8,3 m/s weiter, bis dich Lenkrad oder Scheibe stoppen. Das entspricht einem Sturz aus 3,5 m Höhe (erster Stock). Was antwortest du? Nenne das Newtonsche Gesetz, das dahintersteckt."
+    "titel": "Kräfte addieren",
+    "text": "**Zwei ziehen an einem Schlitten, einer mit 3 N, einer mit 4 N. Wie groß ist die Kraft zusammen?** Das hängt von der Richtung ab, denn Kraft ist ein **Vektor**.\n\n[[Bild ph-kraftaddition]]\n\n| Richtung | resultierende Kraft |\n| gleich | [[+]] addieren |\n| entgegen­gesetzt | [[+]] subtrahieren |\n| schräg | [[+]] Diagonale im Parallelogramm |\n\n[[Klick]]\n\n> **Gleichgewicht:** Die resultierende Kraft ist null, also ist auch a = 0.\n> | statisches Gleich­gewicht | dynamisches Gleich­gewicht |\n> | Der Körper bleibt in Ruhe. | Der Körper bewegt sich gleich­förmig weiter. |\n> | Buch auf dem Tisch | Fallschirmspringer mit End­geschwin­digkeit |\n\n[[Klick]]\n\n**Nicht verwechseln:**\n\n| | Kräfte wirken auf | Beispiel Buch auf dem Tisch |\n| Gleich­gewicht | denselben Körper | [[+]] Gewichts­kraft und Stützkraft, beide am Buch |\n| Kraft und Gegenkraft | zwei Körper | [[+]] Buch drückt Tisch, Tisch drückt Buch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mia am E-Scooter",
+    "text": "**Mia gibt Vollgas. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-scooter-kraft]]\n\n| Phase | Kräfte | Bewegung |\n| Anfahren | [[+]] Antrieb größer als Widerstand | [[+]] wird schneller |\n| Volle Fahrt | [[+]] beide gleich groß | [[+]] a = 0, bleibt gleich schnell |\n| Ausrollen | [[+]] nur noch Widerstand | [[+]] wird langsamer |\n\nDer Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.\n\n[[Klick]]\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Was antwortest du? Welches Newtonsche Gesetz steckt dahinter?\n\n[[Klick]]\n\n**Mögliche Antwort:** Das Auto steht nach dem Aufprall, du fliegst wegen deiner **Trägheit** (1. Gesetz) mit 30 km/h weiter. Aus welcher Höhe müsstest du fallen, um so schnell zu werden?\n\n~ v = 30 : 3,6 ≈ 8,3 m/s\n~ h = [[v² | 2 · g]] = [[8,3² | 2 · 10]] ≈ 3,5 m\n\nDas ist ein Sturz aus dem ersten Stock."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Gleichgewicht und Bremsen",
+    "titel": "Übung 3: Kräfte im Gleichgewicht",
     "aufgaben": [
-     "ph1-nw-gleichgewicht-luecke",
-     "ph1-nw-tempomat-mc",
-     "ph1-nw-bremskraft"
+     "ph1-nw-vtkraft-mc",
+     "ph1-nw-gleichgewicht-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleich­förmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleu­nigung |\n> | 3. Wechsel­wirkung | Kraft und Gegenkraft gleich groß, entgegen­gesetzt, an zwei Körpern; Rückstoß |\n> | Gleich­gewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n> | Messen | a = 2 · s / t², Zeitfehler zählt doppelt, Licht­schranke statt Hand­stoppuhr |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Formuliere in einem Satz, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt, und wie misst man sie? [[Lernpfad: Kräfte im Alltag]]."
+    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleich­förmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleu­nigung |\n> | 3. Wechsel­wirkung | Kraft und Gegenkraft gleich groß, entgegen­gesetzt, an zwei Körpern; Rückstoß |\n> | Gleich­gewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Schreib in einem Satz auf, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt? [[Lernpfad: Kräfte im Alltag]]."
    },
    {
     "typ": "aufgaben",
@@ -1745,57 +1757,69 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kräfte im Alltag",
-  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 50 Minuten.",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 60 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
     "typ": "text",
     "titel": "Masse und Gewicht",
-    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel.** Hat sie dort auch nur ein Sechstel ihrer Masse? Was glaubst du?\n\n[[Klick]]\n\nNein. Die **Masse** (in kg) ist eine Eigenschaft des Körpers und überall gleich: Sie sagt, wie träge er ist und wie stark er von anderen Massen angezogen wird (träge und schwere Masse). Die **Gewichtskraft** (in N) ist die Kraft, mit der ein Himmelskörper an ihr zieht. Sie hängt vom Ort ab.\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> mit dem **Ortsfaktor** g ≈ 10 N/kg auf der Erde (genauer 9,81 N/kg; das ist dieselbe Zahl wie die Fallbeschleunigung 9,81 m/s²). Mond: 1,6 N/kg. Eine Person mit 70 kg wiegt auf der Erde 700 N, am Mond 112 N, hat aber überall 70 kg.\n\n**Was misst eine Waage?** Eine Personenwaage misst eine Kraft (sie wird zusammengedrückt) und rechnet in kg um, als wäre sie auf der Erde. Am Mond zeigt sie 12 kg an, obwohl die Masse 70 kg ist. In der Schwerelosigkeit zeigt sie null. Dort misst man die Masse über die **Trägheit**: Die Astronautin schwingt auf einem Federsitz, je größer die Masse, desto langsamer die Schwingung (Astronautenwaage).\n\n> **Mini-Experiment:** Ein Gummiband und ein Schlüsselbund sind ein Kraftmesser. Häng einen Schlüssel dran, zwei, drei: Miss die Dehnung mit dem Lineal. Wächst sie gleichmäßig?"
+    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-gewicht]]\n\n| | Masse m | Gewichts­kraft F_G |\n| Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmels­körper an ihm zieht |\n| Einheit | kg | N |\n| auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |\n\n[[Klick]]\n\n**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit rund 10 N angezogen, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.\n\n~ Erde: F_G = 70 · 10 = 700 N\n~ Mond: F_G = 70 · 1,6 = 112 N\n\n[[Klick]]\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> | Ort | Ortsfaktor g |\n> | Erde | 9,81 N/kg ≈ 10 N/kg |\n> | Mond | 1,6 N/kg |\n> Es ist dieselbe Zahl wie die Fallbeschleunigung in m/s²."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Feder als Kraftmesser",
-    "text": "**Wie hängt die Dehnung einer Feder von der Kraft ab?** Miss es.\n\n[[Animation feder]]\n\n**So gehst du vor:** Häng 100 g, 200 g, 300 g, 400 g und 500 g an und trag jeweils den Messwert ein. Blende dann das F-x-Diagramm ein. Was siehst du?\n\n[[Klick]]\n\nAlle Punkte liegen auf einer **Geraden durch den Ursprung**: Doppelte Kraft, doppelte Dehnung. Der Quotient F / x ist konstant, bei der weichen Feder 1 N : 5 cm = 20 N/m.\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> k heißt **Federkonstante** (Federhärte) in N/m, x ist die Verlängerung. Die Feder zieht der Dehnung entgegen, deshalb schreibt man auch F = −k · x. Das gilt nur, solange die Feder nicht überdehnt wird.\n\nMit dieser Geraden wird aus einer Feder ein **Kraftmesser**: Skala in Newton statt in Zentimetern. Jede Personenwaage, jede Küchenwaage arbeitet so.\n\n**Beispiel Mountainbike:** Du stützt dich mit 300 N auf den Lenker, die Federgabel sinkt 3 cm ein. k = 300 N : 0,03 m = **10 000 N/m**. Bei der Landung nach einem Sprung drücken 1000 N: x = 1000 : 10 000 = 0,1 m = **10 cm**. Hat die Gabel nur 8 cm Federweg, schlägt sie durch.\n\n**Messunsicherheit:** Am Maßstab liest du auf etwa 0,2 cm genau ab. Bei 5 cm Dehnung sind das 4 %, bei 25 cm nur noch 0,8 %. Deshalb nimmt man zum Bestimmen von k möglichst große Massen (ohne die Feder zu überdehnen) oder die Steigung der Geraden durch alle Punkte."
+    "titel": "Was misst eine Waage?",
+    "text": "**Die Astronautin (70 kg) stellt sich auf dem Mond auf ihre Badezimmerwaage. Was zeigt die Waage an?** Was glaubst du?\n\n[[Klick]]\n\nDie Waage misst eine **Kraft** und rechnet so um, als wäre sie auf der Erde:\n\n~ F_G = 70 · 1,6 = 112 N\n~ Anzeige: 112 : 10 ≈ 11 kg\n\nDie Masse ist aber noch immer 70 kg.\n\n[[Klick]]\n\n**Und in der Raumstation?** Dort zeigt die Waage null. Trotzdem kann man die Masse bestimmen: Die Astronautin schwingt auf einem **Federsitz** hin und her. Je größer die Masse, desto träger ist sie, desto langsamer schwingt sie."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Feder als Kraftmesser",
+    "text": "**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?\n\n[[Animation federdia]]\n\n[[Klick]]\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n| x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |\n\nDoppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.\n\n[[Klick]]\n\n**Welche Kraft bräuchte man für einen ganzen Meter?** Wir nehmen den Punkt bei 4 N:\n\n~ F = 4 N\n~ x = 20 cm = 0,2 m\n~ [[F | x]] = [[4 | 0,2]] = 20 N/m\n\nBei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstante k**.\n\n[[Klick]]\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> | Zeichen | Bedeutung |\n> | F | Kraft in N |\n> | k | Federkonstante in N/m: große Zahl, harte Feder |\n> | x | Verlän­gerung in m |\n> Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.\n> | [[Skizze ph-mb-feder]] |\n\nBeschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Federgabel",
+    "text": "**Du stützt dich mit 300 N auf den Lenker deines Mountainbikes, die Gabel sinkt 3 cm ein. Wie weit sinkt sie bei der Landung nach einem Sprung ein, wenn 1000 N wirken?**\n\n[[Bild ph-gabel]]\n\n**1. Wie hart ist die Feder?**\n\n~ F = 300 N\n~ x = 3 cm = 0,03 m\n~ k = [[F | x]] = [[300 | 0,03]] = 10 000 N/m\n\n[[Klick]]\n\n**2. Wie weit bei 1000 N?**\n\n~ F = k · x | : k\n~ x = [[F | k]] = [[1000 | 10 000]] = 0,1 m\n\nDas sind 10 cm. Hat die Gabel nur 8 cm Federweg, schlägt sie durch."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Gewicht und Feder",
     "aufgaben": [
      "k-luecke",
-     "ph1-kr-kueche-tab",
-     "k-mond"
+     "ph1-kr-feder-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kräfte zerlegen: schiefe Ebene und Reibung",
-    "text": "Genauso wie man zwei Kräfte zu einer zusammensetzt, kann man eine Kraft in zwei Teile **zerlegen**. Das braucht man auf jeder Rampe, Skipiste und Straße mit Gefälle.\n\n[[Bild ph-hang]]\n\nNur die **Hangabtriebskraft** F_H beschleunigt den Schlitten bergab. Die **Normalkraft** F_N drückt ihn auf die Unterlage, und von ihr hängt die Reibung ab. Je steiler, desto größer F_H und desto kleiner F_N: Der Schlitten wird schneller **und** hat weniger Halt.\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ („mü“) ist die **Reibungszahl**, sie hängt von den beiden Oberflächen ab. **Haftreibung** (nichts rutscht) ist größer als **Gleitreibung** (es rutscht), und **Rollreibung** ist viel kleiner als beide.\n\n| Straße | trocken | nass | Schnee | Eis |\n| μ | 0,8 | 0,5 | 0,2 | 0,1 |\n\nReibung ist oft **störend** (Maschinen, Luftwiderstand, Energieverlust), aber ohne sie geht nichts: Gehen, Bremsen, Lenken, ein Knoten, eine Schraube, alles funktioniert nur mit Reibung. ABS verhindert, dass die Räder blockieren, weil rollende Reifen (Haftreibung) besser bremsen als rutschende (Gleitreibung).\n\n**Beispiel:** Eine Kiste (50 kg) wird über den Boden gezogen, μ = 0,4. F_N = F_G = 500 N, also F_R = 0,4 · 500 = **200 N**. Mehr braucht man nicht, um sie gleichförmig zu ziehen, egal wie schnell."
+    "titel": "Kräfte zerlegen: die schiefe Ebene",
+    "text": "**Warum fährt ein Schlitten auf dem steilen Hang schneller als auf dem flachen? Die Gewichtskraft ist doch gleich groß.**\n\n[[Klick]]\n\n[[Bild ph-hang]]\n\nDie Gewichtskraft zeigt schräg zur Piste. Wir **zerlegen** sie in zwei Teile:\n\n| Teil | Richtung | Wirkung |\n| Hangabtriebskraft F_H | [[+]] bergab | [[+]] macht den Schlitten schneller |\n| Normalkraft F_N | [[+]] senkrecht auf die Piste | [[+]] drückt ihn auf den Schnee |\n\n[[Klick]]\n\n> **Je steiler der Hang,**\n> | desto größer F_H | desto kleiner F_N |\n> | F_H = F_G · sin α | F_N = F_G · cos α |\n\nDer Schlitten wird schneller **und** hat weniger Halt."
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung",
+    "text": "**Tom zieht eine Kiste (50 kg) über den Boden. Muss er gleich fest ziehen wie zum Hochheben?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-kiste]]\n\nNein, viel weniger. Wie viel, sagt die **Reibungszahl μ** („mü“). Holz auf Holz hat etwa μ = 0,4:\n\n~ F_G = 50 · 10 = 500 N\n~ F_N = 500 N\n~ F_R = 0,4 · 500 = 200 N\n\nMit 200 N rutscht die Kiste gleichförmig weiter.\n\n[[Klick]]\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ hängt von den beiden Oberflächen ab.\n> | Haftreibung | Gleitreibung | Rollreibung |\n> | nichts rutscht | es rutscht | es rollt |\n> | am größten | kleiner | viel kleiner |\n\n[[Klick]]\n\n**Reifen auf der Straße:**\n\n| Straße | trocken | nass | Schnee | Eis |\n| μ | [[+]] 0,8 | [[+]] 0,5 | [[+]] 0,2 | [[+]] 0,1 |\n\n[[Klick]]\n\n**Reibung ist nicht nur lästig.** Ohne sie könntest du nicht gehen, nicht bremsen und keinen Knoten binden.\n\n**Und ABS?** Es verhindert, dass die Räder blockieren. Rollende Reifen haften, blockierte rutschen nur, und Haften bremst besser."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Hang und Reibung",
     "aufgaben": [
      "ph1-kr-hang-mc",
-     "ph1-kr-reibung",
-     "ph1-kr-reibung-luecke"
+     "ph1-kr-haft-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Drehmoment: die Wippe",
-    "text": "**Tom (40 kg) sitzt 1,5 m von der Mitte. Wo muss die schwerere Mia (60 kg) sitzen, damit die Wippe waagrecht bleibt?** Was glaubst du?\n\n[[Animation wippe]]\n\n**Probiere:** Mia 60 kg, Abstand verändern. Dann Mia 30 kg, dann 80 kg: Finde jeweils den Abstand, bei dem Gleichgewicht herrscht.\n\n[[Klick]]\n\nOb sich etwas dreht, entscheidet nicht die Kraft allein, sondern Kraft mal Hebelarm: das **Drehmoment**.\n\n> **Drehmoment:**\n> ~ M = F · r\n> F ist die Kraft, r der Abstand ihrer Wirkungslinie von der Drehachse (Hebelarm), Einheit N·m.\n> **Gleichgewicht**, wenn das Drehmoment links gleich dem Drehmoment rechts ist (Hebelgesetz):\n> ~ F₁ · r₁ = F₂ · r₂\n\nTom: 400 N · 1,5 m = 600 N·m. Mia mit 600 N muss also bei 1 m sitzen, mit 300 N bei 2 m, mit 800 N bei 0,75 m.\n\n**Im Alltag:** Türgriff möglichst weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner. Immer dasselbe: kleine Kraft mal langer Hebelarm statt großer Kraft mal kurzem.\n\n**Statisches Gleichgewicht** heißt: Summe der Kräfte null (sonst würde die Wippe wegfliegen) **und** Summe der Drehmomente null (sonst würde sie sich drehen)."
+    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> ~ M = F · r\n> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n> | [[Skizze ph-mb-hebel]] |\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
    },
    {
     "typ": "text",
-    "titel": "Gravitation, Coulomb und die vier Grundkräfte",
-    "text": "Alle Kräfte, die du kennst, lassen sich auf wenige **Grundkräfte** zurückführen. Zwei davon haben fast dieselbe Formel:\n\n| | Gravitation | Coulomb­kraft |\n| Formel | G · m₁ · m₂ / r² | k · q₁ · q₂ / r² |\n| zwischen | Massen | Ladungen |\n| Richtung | nur anziehend | anziehend oder abstoßend |\n| Stärke | extrem schwach | extrem stark |\n| abschirmen | unmöglich | möglich (Käfig) |\n| Reichweite | unendlich, 1/r² | unendlich, 1/r² |\n\n**Warum spüren wir dann die Gravitation und nicht die viel stärkere elektrische Kraft?** Weil Materie insgesamt neutral ist: Plus und Minus heben sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Zwischen zwei Menschen in 1 m Abstand ist die Gravitationskraft kleiner als ein Millionstel Newton. Das Gravitationsgesetz, Cavendish und die Masse der Erde kommen im [[Lernpfad: Gravitation und Satelliten]].\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation (Massen) | Fall, Planeten, Gezeiten |\n> | elektro­magnetische (Ladungen) | Atome, Chemie, Reibung, Feder, Licht |\n> | starke (Reichweite 10⁻¹⁵ m) | Zusammen­halt des Atomkerns |\n> | schwache (sehr kurze Reichweite) | Betazerfall, Fusion in der Sonne |\n\nFederkraft, Reibung, Stützkraft, Muskelkraft: Alle Alltagskräfte außer dem Gewicht sind im Grunde **elektromagnetisch**, nämlich Kräfte zwischen den Elektronenhüllen der Atome."
+    "titel": "Die vier Grundkräfte",
+    "text": "**Zwei Kräfte haben fast dieselbe Formel:**\n\n| | Gravitation | elektrische Kraft (Coulomb) |\n| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |\n| zwischen | [[+]] Massen | [[+]] Ladungen |\n| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |\n| Stärke | [[+]] extrem schwach | [[+]] extrem stark |\n| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |\n\n[[Klick]]\n\n**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?\n\n[[Klick]]\n\nWeil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].\n\n[[Klick]]\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation | Fall, Planeten, Gezeiten |\n> | elektro­magnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |\n> | starke Kraft (nur im Atomkern) | Zusammen­halt des Atomkerns |\n> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |\n\n[[Klick]]\n\nAlle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Hebel und Grundkräfte",
     "aufgaben": [
-     "d-moment",
      "d-wippe",
      "ph1-kr-grundkraefte-zuord"
     ]

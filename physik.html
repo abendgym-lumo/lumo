@@ -2033,10 +2033,11 @@ const BANK=[
  opts:['Keine. Ohne Reibung würde er ewig gleichförmig weitergleiten (Trägheit).','Die Kraft des Schlags, die im Puck gespeichert ist und langsam aufgebraucht wird.','Die Gewichtskraft, die ihn nach vorne drückt.','Die Reibungskraft des Eises, die ihn mitnimmt.'],
  fb:['','Eine Kraft wirkt nur, solange der Schläger den Puck berührt. Danach steckt im Puck Bewegung (Impuls, Energie), aber keine Kraft. Er gleitet aus Trägheit weiter.','Die Gewichtskraft zeigt senkrecht nach unten, sie kann ihn nicht nach vorne schieben.','Reibung wirkt immer gegen die Bewegung, sie bremst den Puck langsam ab.'],
  hint:'Trägheitssatz: Was braucht ein Körper, um gleichförmig weiterzufahren?',lsg:'Nichts hält ihn in Bewegung, er bleibt von selbst in Bewegung (1. Newtonsches Gesetz). Die Reibung ist die einzige Kraft in Fahrtrichtung, und sie bremst.'},
-{id:'ph1-nw-scooter-tab',typ:'tabelle',m:1,th:'Kräfte',ti:'E-Scooter',text:'Ein E-Scooter mit Fahrerin (zusammen 80 kg) fährt in 4 s von 0 auf 6 m/s an. Rechne Schritt für Schritt.',
- tab:[['Größe','Rechnung','Wert'],['Beschleunigung a in m/s²','6 : 4','?1.5'],['Kraft F = m · a in N','80 · a','?120']],gen:[0.05,2],fol:{1:'80*c0'},
- fe:{0:[['24','Du hast multipliziert. a = Δv : Δt = 6 : 4.'],['0.67','Umgekehrt: a = Δv : Δt = 6 : 4.']],1:[['53.3','Du hast dividiert. F = m · a = 80 · 1,5.'],['480','Du hast mit 6 statt mit a = 1,5 gerechnet.']]},
- hint:'a = Δv/Δt, dann F = m · a.',lsg:'a = 6 : 4 = 1,5 m/s²; F = 80 · 1,5 = 120 N. Dazu kommt in Wirklichkeit noch die Kraft gegen Reibung und Luftwiderstand.'},
+{id:'ph1-nw-scooter-tab',typ:'tabelle',m:1,th:'Kräfte',ti:'E-Scooter fährt an',text:'Mia und ihr E-Scooter haben zusammen 80 kg. Das Diagramm zeigt, wie sie anfährt. Lies ab, wie schnell sie nach 4 s ist, und berechne die Kraft.',
+ graph:{x:'t in s',y:'v in m/s',xmax:8,ymax:8,xstep:1,ystep:2,kurven:[{p:[[0,0],[4,6],[8,6]]}]},
+ tab:[['Aus dem Diagramm','Wert'],['v nach 4 s in m/s','?6'],['Beschleunigung a in m/s²','?1.5'],['Kraft F in N','?120']],gen:[0.1,0.05,2],fol:{1:'c0/4',2:'80*c1'},
+ fe:{1:[['24','Du hast multipliziert. a = Δv : Δt = 6 : 4.'],['0.67','Umgekehrt: a = Δv : Δt = 6 : 4.'],['0.75','Nur in den ersten 4 s wird sie schneller, danach bleibt v gleich.']],2:[['480','Du hast mit v = 6 statt mit a = 1,5 gerechnet.'],['53.3','Du hast dividiert. F = m · a = 80 · 1,5.']]},
+ hint:'a ist die Steigung der v-t-Linie. Dann F = m · a.',lsg:'Nach 4 s sind es 6 m/s: a = 6 : 4 = 1,5 m/s²; F = 80 · 1,5 = 120 N. Danach ist a = 0, die resultierende Kraft ist null. Der Motor gleicht nur noch Reibung und Luftwiderstand aus.'},
 {id:'ph1-nw-boote-mc',typ:'mc',m:1,th:'Kräfte',ti:'Zwei Boote und ein Seil',text:'Zwei Boote treiben ruhig auf dem Traunsee, verbunden durch ein Seil. Anna sitzt im leichten Boot (zusammen 100 kg) und zieht am Seil. Im schweren Boot (300 kg) ist das Seil nur festgebunden. Was passiert (ohne Wasserreibung)?',
  opts:['Beide Boote fahren aufeinander zu, das leichte wird dreimal so schnell wie das schwere.','Nur das schwere Boot bewegt sich, denn an ihm wird gezogen.','Nur das leichte Boot bewegt sich, das schwere ist zu träge.','Beide fahren gleich schnell aufeinander zu, weil die Kräfte gleich groß sind.'],
  fb:['','Das Seil zieht auch an Anna, und zwar gleich stark. Ihr Boot bewegt sich ebenfalls.','Auch auf das schwere Boot wirkt die Seilkraft. Es wird nur weniger stark beschleunigt.','Die Kräfte sind gleich groß, die Massen nicht: a = F : m ist beim leichten Boot dreimal so groß.'],
@@ -2051,6 +2052,10 @@ const BANK=[
  opts:['Antriebskraft und Fahrwiderstand (Luft und Rollreibung) sind gleich groß, die resultierende Kraft ist null.','Die Antriebskraft ist größer als der Fahrwiderstand, sonst würde das Auto stehen bleiben.','Auf das Auto wirken gar keine Kräfte, weil es nicht beschleunigt.','Je schneller das Auto fährt, desto größer ist die resultierende Kraft.'],
  fb:['','Dann würde das Auto immer schneller. Bei konstantem Tempo heben sich die Kräfte auf.','Es wirken Kräfte, aber ihre Summe ist null.','Die resultierende Kraft bestimmt die Beschleunigung, nicht das Tempo. Bei konstanten 120 km/h ist sie null.'],
  hint:'Konstantes Tempo geradeaus heißt a = 0. Was folgt daraus für die Summe der Kräfte?',lsg:'a = 0, also ist die resultierende Kraft null (dynamisches Gleichgewicht). Der Motor muss nur den Fahrwiderstand ausgleichen.'},
+{id:'ph1-nw-vtkraft-mc',typ:'mc',m:1,th:'Kräfte',ti:'Wo ist die Kraft am größten?',text:'Das Diagramm zeigt eine Autofahrt. In welchem Zeitabschnitt ist die resultierende Kraft auf das Auto am größten?',graph:{x:'t in s',y:'v in m/s',xmax:14,ymax:25,xstep:2,ystep:5,kurven:[{p:[[0,0],[6,20],[11,20],[13,0]]}]},
+ opts:['von 11 s bis 13 s','von 0 s bis 6 s','von 6 s bis 11 s','überall gleich groß'],
+ fb:['','Hier dauert es 6 s, bis sich die Geschwindigkeit um 20 m/s geändert hat. Es gibt einen Abschnitt, in dem das viel schneller geht.','Hier ist v am größten, aber es ändert sich nicht: a = 0, also ist die resultierende Kraft null.','F = m · a: Die Kraft ist dort groß, wo die Linie steil ist, egal ob sie steigt oder fällt.'],
+ hint:'F = m · a, und a ist die Steigung der v-t-Linie.',lsg:'Beim Bremsen von 11 s bis 13 s ist die Linie am steilsten: 20 m/s in 2 s, also a = 10 m/s² gegen die Fahrtrichtung. Beim Anfahren sind es nur rund 3 m/s², dazwischen null.'},
 {id:'ph1-nw-bremskraft',m:1,th:'Kräfte',ti:'Bremskraft',text:'Ein Auto ({m} kg) bremst aus 36 km/h (10 m/s) auf {s} m zum Stillstand. Wie groß ist die mittlere Bremskraft?',vars:{m:{w:[800,1000,1200]},s:{w:[20,25]}},f:'m*100/(2*s)',u:'N',
  hint:'Zuerst a aus v² = 2 · a · s, dann F = m · a.',lsg:'a = v² : (2 · s) = 100 : {=2*s} = {=100/(2*s)} m/s²; F = {m} · {=100/(2*s)} = {=ERG} N.',err:[['m*100/s','In v² = 2 · a · s fehlt der Faktor 2: a = v² : (2 · s).'],['m*10/s','Du hast v statt v² verwendet. a = v² : (2 · s).']]},
 {id:'ph1-nw-st-tischtuch-mc',typ:'mc',m:1,th:'Kräfte',ti:'Der Tischtuchtrick',text:'Beim Tischtuchtrick zieht man das Tuch so schnell weg, dass Teller und Gläser stehen bleiben. Warum klappt das nur beim schnellen Ziehen?',
@@ -2090,6 +2095,16 @@ const BANK=[
  tab:[['Größe','Wert'],['Gewichtskraft des Mehls in N','?5'],['Federkonstante k in N/m','?2500'],['Gewichtskraft der Melone in N','?15'],['Masse der Melone in kg','?1.5']],gen:[0.1,20,0.2,0.02],fol:{1:'c0/0.002',2:'c1*0.006',3:'c2/10'},
  fe:{0:[['0.5','Das ist die Masse. Gewichtskraft F = m · g = 0,5 · 10.']],1:[['2.5','Rechne die 2 mm in Meter um: k = 5 N : 0,002 m.'],['0.01','k = F : x = 5 : 0,002.']],3:[['150','m = F : g = 15 : 10.']]},
  hint:'k = F : x (x in Metern), dann F = k · x.',lsg:'F = 5 N; k = 5 : 0,002 = 2500 N/m; Melone: F = 2500 · 0,006 = 15 N, also 1,5 kg. Oder ganz kurz: dreimal so weit eingesunken, also dreimal so schwer.'},
+{id:'ph1-kr-feder-tab',typ:'tabelle',m:1,th:'Kräfte',ti:'Zwei Federn vergleichen',text:'Im Diagramm siehst du die Kraft und die Verlängerung von zwei Federn. Lies für beide die Kraft bei 10 cm ab und berechne die Federkonstante. Welche Feder ist die härtere?',
+ graph:{x:'x in cm',y:'F in N',xmax:12,ymax:6,xstep:2,ystep:1,kurven:[{p:[[0,0],[12,6]],name:'A',at:1},{p:[[0,0],[12,2.4]],name:'B',at:1,strich:''}]},
+ tab:[['','Feder A','Feder B'],['Kraft bei 10 cm in N','?5','?2'],['k in N/m','?50','?20']],gen:[0.1,0.1,1,1],fol:{2:'c0*10',3:'c1*10'},
+ fe:{2:[['0.5','10 cm sind 0,1 m: k = 5 : 0,1.']],3:[['0.2','10 cm sind 0,1 m: k = 2 : 0,1.']]},
+ hint:'k = F : x, mit x in Metern (10 cm = 0,1 m).',lsg:'A: k = 5 : 0,1 = 50 N/m. B: k = 2 : 0,1 = 20 N/m. Feder A ist härter: Für dieselbe Verlängerung braucht man mehr Kraft, ihre Linie ist steiler.'},
+{id:'ph1-kr-haft-tab',typ:'tabelle',m:1,th:'Kräfte',ti:'Der Schrank rutscht',text:'Tom schiebt an einem Schrank (50 kg, Normalkraft 500 N) und drückt immer fester. Das Diagramm zeigt die Reibungskraft. Nach 3 s beginnt der Schrank zu rutschen. Lies ab und berechne die Reibungszahlen.',
+ graph:{x:'t in s',y:'F_R in N',xmax:8,ymax:350,xstep:1,ystep:50,kurven:[{p:[[0,0],[3,300],[3.15,200],[8,200]]}]},
+ tab:[['','Haften','Gleiten'],['größte Reibungskraft in N','?300','?200'],['Reibungszahl μ','?0.6','?0.4']],gen:[3,3,0.01,0.01],fol:{2:'c0/500',3:'c1/500'},
+ fe:{2:[['6','F_N ist die Gewichtskraft 500 N, nicht die Masse 50 kg.'],['1.67','Umgekehrt: μ = F_R : F_N = 300 : 500.']],3:[['4','F_N ist die Gewichtskraft 500 N, nicht die Masse 50 kg.'],['2.5','Umgekehrt: μ = F_R : F_N = 200 : 500.']]},
+ hint:'μ = F_R : F_N.',lsg:'Haften: höchstens 300 N, μ = 300 : 500 = 0,6. Gleiten: 200 N, μ = 200 : 500 = 0,4. Darum ist der Anfang am schwersten: Rutscht der Schrank einmal, geht es leichter.'},
 {id:'ph1-kr-hang-mc',typ:'mc',m:1,th:'Kräfte',ti:'Die steile Piste',text:'Auf einer steileren Skipiste wird man schneller. Welche Erklärung mit Kräften ist richtig?',
  opts:['Die Gewichtskraft bleibt gleich, aber ihr Anteil entlang der Piste (Hangabtriebskraft) ist auf der steilen Piste größer.','Die Gewichtskraft ist auf der steilen Piste größer, weil es weiter nach unten geht.','Auf der steilen Piste ist die Normalkraft größer und drückt die Skier bergab.','Auf der steilen Piste wirkt zusätzlich die Zentrifugalkraft nach unten.'],
  fb:['','Die Gewichtskraft hängt nur von der Masse ab (F = m · g), nicht von der Neigung.','Die Normalkraft steht senkrecht auf die Piste, sie kann nicht bergab drücken. Auf der steilen Piste ist sie sogar kleiner.','Eine Zentrifugalkraft gibt es nur bei Kurvenfahrt. Hier wird die Gewichtskraft zerlegt.'],
@@ -5591,60 +5606,72 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Newtons Gesetze",
-  "beschr": "Trägheit, F = m · a und Wechselwirkung, mit Messstation am Wagen, Abstoßen auf dem Eis, Straßenbahn und Kraftmesser. Etwa 45 Minuten.",
+  "beschr": "Trägheit, F = m · a und Wechselwirkung: Einkaufswagen anschieben, Abstoßen auf dem Eis, Bim, Kraftmesser und E-Scooter. Etwa 55 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
     "typ": "text",
     "titel": "Braucht Bewegung eine Kraft?",
-    "text": "**Ein Eishockey-Puck gleitet über das Eis, ein Auto rollt mit ausgekuppeltem Motor, eine Astronautin schwebt durch die Raumstation.** Was glaubst du: Braucht ein Körper eine Kraft, damit er in Bewegung **bleibt**?\n\n> **Mini-Experiment (1 Minute):** Leg ein Blatt Papier auf den Tisch, stell ein Wasserglas darauf. Zieh das Blatt ruckartig weg. Was macht das Glas? (Langsam ziehen: Das Glas fährt mit. Warum?)\n\n[[Klick]]\n\nZweitausend Jahre lang dachte man mit Aristoteles: Ja, ohne Kraft bleibt alles stehen. Galilei und Newton erkannten: **Nein.** Der Puck wird nur langsamer, weil die **Reibung** ihn bremst. Ohne Reibung würde er ewig gleichförmig weitergleiten. Das Glas bleibt stehen, weil es seine Bewegung (Ruhe) beibehält, solange das Papier es nur kurz und schwach mitnimmt.\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit** ist die Eigenschaft jedes Körpers, sich gegen eine Änderung seiner Bewegung zu wehren. Das Maß dafür ist seine **Masse**.\n\nTrägheit im Alltag: Beim Bremsen fliegst du nach vorne, weil **du** dich geradlinig weiterbewegst und das Auto darunter langsamer wird. Deshalb Sicherheitsgurt und Kopfstütze. Beim Festklopfen eines Hammerkopfs schlägt man den Stiel auf den Boden: Der Stiel stoppt, der schwere Kopf will weiter und rutscht fest."
+    "text": "**Ein Eishockey-Puck gleitet über das Eis. Braucht er eine Kraft, damit er in Bewegung bleibt?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-puck]]\n\n| Aristoteles | Galilei und Newton |\n| Ohne Kraft bleibt alles stehen. | [[+]] Ohne Kraft bleibt alles, wie es ist. |\n\nDer Puck wird nur deshalb langsamer, weil ihn die **Reibung** bremst.\n\n[[Klick]]\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit:** Jeder Körper wehrt sich gegen eine Änderung seiner Bewegung. Das Maß dafür ist seine **Masse**.\n\n[[Klick]]\n\n**Mini-Experiment:** Stell ein Wasserglas auf ein Blatt Papier. Zieh das Blatt ruckartig weg. Und jetzt langsam. Was ist der Unterschied?\n\n[[Klick]]\n\n**Trägheit im Alltag:**\n\n| Was passiert? | Wer ist träge? |\n| Das Blatt wird ruckartig weggezogen. | [[+]] Das Glas bleibt stehen. |\n| Das Auto bremst. | [[+]] Du bewegst dich weiter, der Gurt hält dich. |\n| Man klopft den Hammerstiel auf den Boden. | [[+]] Der schwere Kopf rutscht weiter und sitzt fest. |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Kraft, Masse und Beschleunigung",
-    "text": "**Wovon hängt es ab, wie stark ein Körper beschleunigt wird?** Miss es selbst.\n\n[[Animation kraftwagen]]\n\n**So gehst du vor:** Stell F = 1 N und m = 1 kg ein, starte und lies die Zeit bis zur Lichtschranke bei 1 m ab. Rechne a = 2 · s / t² (das ist s = a · t²/2 umgestellt). Dann: **doppelte Kraft** (2 N), dann **doppelte Masse** (2 kg, F = 1 N). Trag ein:\n\n| Kraft F | Masse m | Zeit für 1 m | a |\n| 1 N | 1 kg | 1,41 s | 1 m/s² |\n| 2 N | 1 kg | 1,00 s | 2 m/s² |\n| 1 N | 2 kg | 2,00 s | 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Zusammen:\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt:\n> ~ 1 N = 1 kg · m/s²\n> Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).\n\n**Beispiel Straßenbahn:** Eine Bim (40 t = 40 000 kg) fährt in 10 s von 0 auf 36 km/h (10 m/s) an, also a = 10 : 10 = 1 m/s². Kraft: F = 40 000 · 1 = **40 000 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht nur 1200 N.\n\n**Messunsicherheit:** Mit der Handstoppuhr liegst du leicht um 0,2 s daneben. Bei 1,41 s sind das 14 %, und weil t im Quadrat steht, wird a um fast 30 % falsch. Deshalb misst man mit Lichtschranken oder über eine längere Strecke."
+    "titel": "Kraft, Masse und Beschleunigung",
+    "text": "**Tom und Mia schieben zwei leere Einkaufswagen an. Mia schiebt doppelt so fest. Um wie viel schneller wird ihr Wagen?** Was glaubst du? Probiere dann auch den vollen Wagen.\n\n[[Animation schieben]]\n\n[[Klick]]\n\n**Um wie viel wird der Wagen in jeder Sekunde schneller?**\n\n| Kraft F | Masse m | Beschleu­nigung a |\n| 20 N | 20 kg | [[+]] 1 m/s² |\n| 40 N | 20 kg | [[+]] 2 m/s² |\n| 20 N | 40 kg | [[+]] 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft, doppelte Beschleunigung. Doppelte Masse, halbe Beschleunigung.\n\n[[Klick]]\n\n**Wir multiplizieren Masse und Beschleunigung:**\n\n~ 20 · 1 = 20\n~ 20 · 2 = 40\n~ 40 · 0,5 = 20\n\nDas ist jedes Mal genau die Kraft.\n\n[[Klick]]\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> | Zeichen | Bedeutung | Einheit |\n> | F | Kraft | N (Newton) |\n> | m | Masse | kg |\n> | a | Beschleu­nigung | m/s² |\n> ~ 1 N = 1 kg · m/s²\n\n1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g)."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Bim",
+    "text": "**Eine Bim beschleunigt nach der Kurve von 18 km/h auf 54 km/h. Welche Kraft braucht sie dafür?**\n\n[[Bild ph-bim]]\n\n| Gegeben | Wert |\n| Masse | [[+]] 40 t = 40 000 kg |\n| Geschwin­digkeit vorher | [[+]] 18 km/h = 5 m/s |\n| Geschwin­digkeit nachher | [[+]] 54 km/h = 15 m/s |\n| Zeit | [[+]] 10 s |\n\n[[Klick]]\n\n~ Δv = 15 − 5 = 10 m/s\n~ Δt = 10 s\n~ a = [[Δv | Δt]] = [[10 | 10]] = 1 m/s²\n~ F = m · a = 40 000 · 1 = 40 000 N\n\n[[Klick]]\n\n**Und ein Auto mit 1200 kg bei derselben Beschleunigung?**\n\n~ F = 1200 · 1 = 1200 N"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Trägheit und F = m · a",
+    "titel": "Übung 1: Trägheit und Kraft",
     "aufgaben": [
      "ph1-nw-puck-mc",
-     "k-newton",
      "ph1-nw-scooter-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Kräfte treten immer paarweise auf",
-    "text": "**Eislaufplatz:** Tom und Mia stehen einander auf dem Eis gegenüber. Tom schubst Mia weg, Mia hält nur die Hände hin. Bleibt Tom stehen? Was glaubst du?\n\n[[Animation abstoss]]\n\n**Probiere:** Stell Mia auf 60 kg (gleich schwer wie Tom), dann auf 90 kg, dann auf 30 kg. Wer gleitet schneller weg?\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Die Kraft, mit der Tom Mia wegdrückt, ist **genauso groß** wie die Kraft, mit der Mia Tom wegdrückt, auch wenn nur einer aktiv drückt. Wie schnell jeder wird, hängt dann von der Masse ab: Mit derselben Kraft bekommt der Leichtere die größere Beschleunigung (a = F : m).\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt Körper A auf Körper B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n\n**Rückstoß:** Die Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne. Beim Gehen drückst du den Boden nach hinten, der Boden schiebt dich nach vorne (auf Eis klappt das schlecht). Beim Schwimmen drückst du Wasser nach hinten.\n\n**Was zeigt der Kraftmesser?** Eine Federwaage liegt am Tisch. Links und rechts führt je eine Schnur über eine Rolle, an jeder hängt 1 kg (10 N). Zeigt die Waage 0 N, 10 N oder 20 N? Tippt zuerst alle.\n\n[[Klick]]\n\n**10 N**, genau wie wenn man sie an einen Haken hängt und unten 1 kg dranhängt. Auch der Haken muss ja mit 10 N dagegenhalten, sonst würde die Waage herunterfallen. Ohne Gegenkraft kann man an nichts ziehen.\n\n**Typischer Einwand:** „Wenn Kraft und Gegenkraft immer gleich groß sind, warum bewegt sich dann überhaupt etwas?“ Weil sie an verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias. Keiner spürt beide."
+    "text": "**Tom und Mia stehen auf dem Eis. Tom stößt Mia weg, sie hält nur die Hände hin. Bleibt Tom stehen?** Was glaubst du?\n\n[[Animation eislauf]]\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch wenn nur einer drückt.\n\n[[Klick]]\n\n**Wie schnell werden sie?** Probiere alle drei aus:\n\n| Tom (60 kg) stößt weg | v von Tom | v vom anderen |\n| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |\n| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |\n| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |\n\n[[Klick]]\n\nGleiche Kraft, aber wer weniger Masse hat, wird schneller.\n\n[[Klick]]\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n> | [[Skizze ph-mb-wechsel]] |\n\n[[Klick]]\n\n**Rückstoß:** Wer etwas nach hinten drückt, wird selbst nach vorne gedrückt.\n\n| | drückt nach hinten | wird nach vorne gedrückt von |\n| Rakete | das Gas | [[+]] dem Gas |\n| Gehen | den Boden | [[+]] dem Boden |\n| Schwimmen | das Wasser | [[+]] dem Wasser |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was zeigt der Kraftmesser?",
+    "text": "**An jeder Schnur hängt 1 kg, das zieht mit 10 N. Zeigt die linke Federwaage 0 N, 10 N oder 20 N?** Alle tippen, dann erst weiter.\n\n[[Bild ph-waage]]\n\n[[Klick]]\n\n**10 N**, genau wie rechts. Auch die Wand muss mit 10 N dagegenhalten, sonst würde das Gewicht die Waage wegziehen. Ohne Gegenkraft kann man an nichts ziehen.\n\n[[Klick]]\n\n**Kraft und Gegenkraft sind immer gleich groß. Warum bewegt sich dann überhaupt etwas?**\n\n[[Klick]]\n\nWeil sie an zwei verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias Kraft. Keiner spürt beide."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Wechselwirkung",
     "aufgaben": [
      "ph1-nw-boote-mc",
-     "ph1-nw-apfel-mc",
-     "k-wechsel"
+     "ph1-nw-apfel-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kräfte addieren: das Gleichgewicht",
-    "text": "Kraft ist ein **Vektor**: Sie hat Betrag und Richtung. Wirken mehrere Kräfte auf einen Körper, zählt nur ihre Summe, die **resultierende Kraft**.\n\n[[Bild ph-kraftaddition]]\n\n> **Gleichgewicht:** Ist die resultierende Kraft null, so ist auch die Beschleunigung null. Der Körper bleibt in Ruhe (**statisches Gleichgewicht**: Buch auf dem Tisch, Gewichtskraft und Stützkraft des Tisches) oder bewegt sich gleichförmig weiter (**dynamisches Gleichgewicht**: Fallschirmspringer mit Endgeschwindigkeit, Auto bei konstantem Tempo: Motorkraft = Reibung + Luftwiderstand).\n\n**Achtung, zwei verschiedene Dinge:** Kräfte im Gleichgewicht wirken auf **denselben** Körper (Buch: Gewichtskraft und Stützkraft). Kraft und Gegenkraft wirken auf **verschiedene** Körper (Buch drückt Tisch, Tisch drückt Buch).\n\n**Radfahren in Kräften:** Beim Losfahren ist die Antriebskraft größer als Rollreibung und Luftwiderstand, du wirst schneller. Der Luftwiderstand wächst mit dem Tempo, bis sich die Kräfte aufheben: Du trittst weiter gleich fest, wirst aber nicht mehr schneller (a = 0). Hörst du auf zu treten, bleiben nur die bremsenden Kräfte übrig, du wirst langsamer.\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Rechne nach: 30 km/h sind 8,3 m/s. Beim Aufprall bleibt das Auto stehen, du fliegst wegen deiner Trägheit mit 8,3 m/s weiter, bis dich Lenkrad oder Scheibe stoppen. Das entspricht einem Sturz aus 3,5 m Höhe (erster Stock). Was antwortest du? Nenne das Newtonsche Gesetz, das dahintersteckt."
+    "titel": "Kräfte addieren",
+    "text": "**Zwei ziehen an einem Schlitten, einer mit 3 N, einer mit 4 N. Wie groß ist die Kraft zusammen?** Das hängt von der Richtung ab, denn Kraft ist ein **Vektor**.\n\n[[Bild ph-kraftaddition]]\n\n| Richtung | resultierende Kraft |\n| gleich | [[+]] addieren |\n| entgegen­gesetzt | [[+]] subtrahieren |\n| schräg | [[+]] Diagonale im Parallelogramm |\n\n[[Klick]]\n\n> **Gleichgewicht:** Die resultierende Kraft ist null, also ist auch a = 0.\n> | statisches Gleich­gewicht | dynamisches Gleich­gewicht |\n> | Der Körper bleibt in Ruhe. | Der Körper bewegt sich gleich­förmig weiter. |\n> | Buch auf dem Tisch | Fallschirmspringer mit End­geschwin­digkeit |\n\n[[Klick]]\n\n**Nicht verwechseln:**\n\n| | Kräfte wirken auf | Beispiel Buch auf dem Tisch |\n| Gleich­gewicht | denselben Körper | [[+]] Gewichts­kraft und Stützkraft, beide am Buch |\n| Kraft und Gegenkraft | zwei Körper | [[+]] Buch drückt Tisch, Tisch drückt Buch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mia am E-Scooter",
+    "text": "**Mia gibt Vollgas. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-scooter-kraft]]\n\n| Phase | Kräfte | Bewegung |\n| Anfahren | [[+]] Antrieb größer als Widerstand | [[+]] wird schneller |\n| Volle Fahrt | [[+]] beide gleich groß | [[+]] a = 0, bleibt gleich schnell |\n| Ausrollen | [[+]] nur noch Widerstand | [[+]] wird langsamer |\n\nDer Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.\n\n[[Klick]]\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Was antwortest du? Welches Newtonsche Gesetz steckt dahinter?\n\n[[Klick]]\n\n**Mögliche Antwort:** Das Auto steht nach dem Aufprall, du fliegst wegen deiner **Trägheit** (1. Gesetz) mit 30 km/h weiter. Aus welcher Höhe müsstest du fallen, um so schnell zu werden?\n\n~ v = 30 : 3,6 ≈ 8,3 m/s\n~ h = [[v² | 2 · g]] = [[8,3² | 2 · 10]] ≈ 3,5 m\n\nDas ist ein Sturz aus dem ersten Stock."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Gleichgewicht und Bremsen",
+    "titel": "Übung 3: Kräfte im Gleichgewicht",
     "aufgaben": [
-     "ph1-nw-gleichgewicht-luecke",
-     "ph1-nw-tempomat-mc",
-     "ph1-nw-bremskraft"
+     "ph1-nw-vtkraft-mc",
+     "ph1-nw-gleichgewicht-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleich­förmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleu­nigung |\n> | 3. Wechsel­wirkung | Kraft und Gegenkraft gleich groß, entgegen­gesetzt, an zwei Körpern; Rückstoß |\n> | Gleich­gewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n> | Messen | a = 2 · s / t², Zeitfehler zählt doppelt, Licht­schranke statt Hand­stoppuhr |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Formuliere in einem Satz, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt, und wie misst man sie? [[Lernpfad: Kräfte im Alltag]]."
+    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleich­förmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleu­nigung |\n> | 3. Wechsel­wirkung | Kraft und Gegenkraft gleich groß, entgegen­gesetzt, an zwei Körpern; Rückstoß |\n> | Gleich­gewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Schreib in einem Satz auf, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt? [[Lernpfad: Kräfte im Alltag]]."
    },
    {
     "typ": "aufgaben",
@@ -5663,57 +5690,69 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Kräfte im Alltag",
-  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 50 Minuten.",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 60 Minuten.",
   "thema": "Kräfte",
   "schritte": [
    {
     "typ": "text",
     "titel": "Masse und Gewicht",
-    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel.** Hat sie dort auch nur ein Sechstel ihrer Masse? Was glaubst du?\n\n[[Klick]]\n\nNein. Die **Masse** (in kg) ist eine Eigenschaft des Körpers und überall gleich: Sie sagt, wie träge er ist und wie stark er von anderen Massen angezogen wird (träge und schwere Masse). Die **Gewichtskraft** (in N) ist die Kraft, mit der ein Himmelskörper an ihr zieht. Sie hängt vom Ort ab.\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> mit dem **Ortsfaktor** g ≈ 10 N/kg auf der Erde (genauer 9,81 N/kg; das ist dieselbe Zahl wie die Fallbeschleunigung 9,81 m/s²). Mond: 1,6 N/kg. Eine Person mit 70 kg wiegt auf der Erde 700 N, am Mond 112 N, hat aber überall 70 kg.\n\n**Was misst eine Waage?** Eine Personenwaage misst eine Kraft (sie wird zusammengedrückt) und rechnet in kg um, als wäre sie auf der Erde. Am Mond zeigt sie 12 kg an, obwohl die Masse 70 kg ist. In der Schwerelosigkeit zeigt sie null. Dort misst man die Masse über die **Trägheit**: Die Astronautin schwingt auf einem Federsitz, je größer die Masse, desto langsamer die Schwingung (Astronautenwaage).\n\n> **Mini-Experiment:** Ein Gummiband und ein Schlüsselbund sind ein Kraftmesser. Häng einen Schlüssel dran, zwei, drei: Miss die Dehnung mit dem Lineal. Wächst sie gleichmäßig?"
+    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-gewicht]]\n\n| | Masse m | Gewichts­kraft F_G |\n| Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmels­körper an ihm zieht |\n| Einheit | kg | N |\n| auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |\n\n[[Klick]]\n\n**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit rund 10 N angezogen, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.\n\n~ Erde: F_G = 70 · 10 = 700 N\n~ Mond: F_G = 70 · 1,6 = 112 N\n\n[[Klick]]\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> | Ort | Ortsfaktor g |\n> | Erde | 9,81 N/kg ≈ 10 N/kg |\n> | Mond | 1,6 N/kg |\n> Es ist dieselbe Zahl wie die Fallbeschleunigung in m/s²."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Feder als Kraftmesser",
-    "text": "**Wie hängt die Dehnung einer Feder von der Kraft ab?** Miss es.\n\n[[Animation feder]]\n\n**So gehst du vor:** Häng 100 g, 200 g, 300 g, 400 g und 500 g an und trag jeweils den Messwert ein. Blende dann das F-x-Diagramm ein. Was siehst du?\n\n[[Klick]]\n\nAlle Punkte liegen auf einer **Geraden durch den Ursprung**: Doppelte Kraft, doppelte Dehnung. Der Quotient F / x ist konstant, bei der weichen Feder 1 N : 5 cm = 20 N/m.\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> k heißt **Federkonstante** (Federhärte) in N/m, x ist die Verlängerung. Die Feder zieht der Dehnung entgegen, deshalb schreibt man auch F = −k · x. Das gilt nur, solange die Feder nicht überdehnt wird.\n\nMit dieser Geraden wird aus einer Feder ein **Kraftmesser**: Skala in Newton statt in Zentimetern. Jede Personenwaage, jede Küchenwaage arbeitet so.\n\n**Beispiel Mountainbike:** Du stützt dich mit 300 N auf den Lenker, die Federgabel sinkt 3 cm ein. k = 300 N : 0,03 m = **10 000 N/m**. Bei der Landung nach einem Sprung drücken 1000 N: x = 1000 : 10 000 = 0,1 m = **10 cm**. Hat die Gabel nur 8 cm Federweg, schlägt sie durch.\n\n**Messunsicherheit:** Am Maßstab liest du auf etwa 0,2 cm genau ab. Bei 5 cm Dehnung sind das 4 %, bei 25 cm nur noch 0,8 %. Deshalb nimmt man zum Bestimmen von k möglichst große Massen (ohne die Feder zu überdehnen) oder die Steigung der Geraden durch alle Punkte."
+    "titel": "Was misst eine Waage?",
+    "text": "**Die Astronautin (70 kg) stellt sich auf dem Mond auf ihre Badezimmerwaage. Was zeigt die Waage an?** Was glaubst du?\n\n[[Klick]]\n\nDie Waage misst eine **Kraft** und rechnet so um, als wäre sie auf der Erde:\n\n~ F_G = 70 · 1,6 = 112 N\n~ Anzeige: 112 : 10 ≈ 11 kg\n\nDie Masse ist aber noch immer 70 kg.\n\n[[Klick]]\n\n**Und in der Raumstation?** Dort zeigt die Waage null. Trotzdem kann man die Masse bestimmen: Die Astronautin schwingt auf einem **Federsitz** hin und her. Je größer die Masse, desto träger ist sie, desto langsamer schwingt sie."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Feder als Kraftmesser",
+    "text": "**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?\n\n[[Animation federdia]]\n\n[[Klick]]\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n| x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |\n\nDoppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.\n\n[[Klick]]\n\n**Welche Kraft bräuchte man für einen ganzen Meter?** Wir nehmen den Punkt bei 4 N:\n\n~ F = 4 N\n~ x = 20 cm = 0,2 m\n~ [[F | x]] = [[4 | 0,2]] = 20 N/m\n\nBei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstante k**.\n\n[[Klick]]\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> | Zeichen | Bedeutung |\n> | F | Kraft in N |\n> | k | Federkonstante in N/m: große Zahl, harte Feder |\n> | x | Verlän­gerung in m |\n> Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.\n> | [[Skizze ph-mb-feder]] |\n\nBeschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Federgabel",
+    "text": "**Du stützt dich mit 300 N auf den Lenker deines Mountainbikes, die Gabel sinkt 3 cm ein. Wie weit sinkt sie bei der Landung nach einem Sprung ein, wenn 1000 N wirken?**\n\n[[Bild ph-gabel]]\n\n**1. Wie hart ist die Feder?**\n\n~ F = 300 N\n~ x = 3 cm = 0,03 m\n~ k = [[F | x]] = [[300 | 0,03]] = 10 000 N/m\n\n[[Klick]]\n\n**2. Wie weit bei 1000 N?**\n\n~ F = k · x | : k\n~ x = [[F | k]] = [[1000 | 10 000]] = 0,1 m\n\nDas sind 10 cm. Hat die Gabel nur 8 cm Federweg, schlägt sie durch."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Gewicht und Feder",
     "aufgaben": [
      "k-luecke",
-     "ph1-kr-kueche-tab",
-     "k-mond"
+     "ph1-kr-feder-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kräfte zerlegen: schiefe Ebene und Reibung",
-    "text": "Genauso wie man zwei Kräfte zu einer zusammensetzt, kann man eine Kraft in zwei Teile **zerlegen**. Das braucht man auf jeder Rampe, Skipiste und Straße mit Gefälle.\n\n[[Bild ph-hang]]\n\nNur die **Hangabtriebskraft** F_H beschleunigt den Schlitten bergab. Die **Normalkraft** F_N drückt ihn auf die Unterlage, und von ihr hängt die Reibung ab. Je steiler, desto größer F_H und desto kleiner F_N: Der Schlitten wird schneller **und** hat weniger Halt.\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ („mü“) ist die **Reibungszahl**, sie hängt von den beiden Oberflächen ab. **Haftreibung** (nichts rutscht) ist größer als **Gleitreibung** (es rutscht), und **Rollreibung** ist viel kleiner als beide.\n\n| Straße | trocken | nass | Schnee | Eis |\n| μ | 0,8 | 0,5 | 0,2 | 0,1 |\n\nReibung ist oft **störend** (Maschinen, Luftwiderstand, Energieverlust), aber ohne sie geht nichts: Gehen, Bremsen, Lenken, ein Knoten, eine Schraube, alles funktioniert nur mit Reibung. ABS verhindert, dass die Räder blockieren, weil rollende Reifen (Haftreibung) besser bremsen als rutschende (Gleitreibung).\n\n**Beispiel:** Eine Kiste (50 kg) wird über den Boden gezogen, μ = 0,4. F_N = F_G = 500 N, also F_R = 0,4 · 500 = **200 N**. Mehr braucht man nicht, um sie gleichförmig zu ziehen, egal wie schnell."
+    "titel": "Kräfte zerlegen: die schiefe Ebene",
+    "text": "**Warum fährt ein Schlitten auf dem steilen Hang schneller als auf dem flachen? Die Gewichtskraft ist doch gleich groß.**\n\n[[Klick]]\n\n[[Bild ph-hang]]\n\nDie Gewichtskraft zeigt schräg zur Piste. Wir **zerlegen** sie in zwei Teile:\n\n| Teil | Richtung | Wirkung |\n| Hangabtriebskraft F_H | [[+]] bergab | [[+]] macht den Schlitten schneller |\n| Normalkraft F_N | [[+]] senkrecht auf die Piste | [[+]] drückt ihn auf den Schnee |\n\n[[Klick]]\n\n> **Je steiler der Hang,**\n> | desto größer F_H | desto kleiner F_N |\n> | F_H = F_G · sin α | F_N = F_G · cos α |\n\nDer Schlitten wird schneller **und** hat weniger Halt."
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung",
+    "text": "**Tom zieht eine Kiste (50 kg) über den Boden. Muss er gleich fest ziehen wie zum Hochheben?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-kiste]]\n\nNein, viel weniger. Wie viel, sagt die **Reibungszahl μ** („mü“). Holz auf Holz hat etwa μ = 0,4:\n\n~ F_G = 50 · 10 = 500 N\n~ F_N = 500 N\n~ F_R = 0,4 · 500 = 200 N\n\nMit 200 N rutscht die Kiste gleichförmig weiter.\n\n[[Klick]]\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ hängt von den beiden Oberflächen ab.\n> | Haftreibung | Gleitreibung | Rollreibung |\n> | nichts rutscht | es rutscht | es rollt |\n> | am größten | kleiner | viel kleiner |\n\n[[Klick]]\n\n**Reifen auf der Straße:**\n\n| Straße | trocken | nass | Schnee | Eis |\n| μ | [[+]] 0,8 | [[+]] 0,5 | [[+]] 0,2 | [[+]] 0,1 |\n\n[[Klick]]\n\n**Reibung ist nicht nur lästig.** Ohne sie könntest du nicht gehen, nicht bremsen und keinen Knoten binden.\n\n**Und ABS?** Es verhindert, dass die Räder blockieren. Rollende Reifen haften, blockierte rutschen nur, und Haften bremst besser."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Hang und Reibung",
     "aufgaben": [
      "ph1-kr-hang-mc",
-     "ph1-kr-reibung",
-     "ph1-kr-reibung-luecke"
+     "ph1-kr-haft-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Drehmoment: die Wippe",
-    "text": "**Tom (40 kg) sitzt 1,5 m von der Mitte. Wo muss die schwerere Mia (60 kg) sitzen, damit die Wippe waagrecht bleibt?** Was glaubst du?\n\n[[Animation wippe]]\n\n**Probiere:** Mia 60 kg, Abstand verändern. Dann Mia 30 kg, dann 80 kg: Finde jeweils den Abstand, bei dem Gleichgewicht herrscht.\n\n[[Klick]]\n\nOb sich etwas dreht, entscheidet nicht die Kraft allein, sondern Kraft mal Hebelarm: das **Drehmoment**.\n\n> **Drehmoment:**\n> ~ M = F · r\n> F ist die Kraft, r der Abstand ihrer Wirkungslinie von der Drehachse (Hebelarm), Einheit N·m.\n> **Gleichgewicht**, wenn das Drehmoment links gleich dem Drehmoment rechts ist (Hebelgesetz):\n> ~ F₁ · r₁ = F₂ · r₂\n\nTom: 400 N · 1,5 m = 600 N·m. Mia mit 600 N muss also bei 1 m sitzen, mit 300 N bei 2 m, mit 800 N bei 0,75 m.\n\n**Im Alltag:** Türgriff möglichst weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner. Immer dasselbe: kleine Kraft mal langer Hebelarm statt großer Kraft mal kurzem.\n\n**Statisches Gleichgewicht** heißt: Summe der Kräfte null (sonst würde die Wippe wegfliegen) **und** Summe der Drehmomente null (sonst würde sie sich drehen)."
+    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> ~ M = F · r\n> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n> | [[Skizze ph-mb-hebel]] |\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
    },
    {
     "typ": "text",
-    "titel": "Gravitation, Coulomb und die vier Grundkräfte",
-    "text": "Alle Kräfte, die du kennst, lassen sich auf wenige **Grundkräfte** zurückführen. Zwei davon haben fast dieselbe Formel:\n\n| | Gravitation | Coulomb­kraft |\n| Formel | G · m₁ · m₂ / r² | k · q₁ · q₂ / r² |\n| zwischen | Massen | Ladungen |\n| Richtung | nur anziehend | anziehend oder abstoßend |\n| Stärke | extrem schwach | extrem stark |\n| abschirmen | unmöglich | möglich (Käfig) |\n| Reichweite | unendlich, 1/r² | unendlich, 1/r² |\n\n**Warum spüren wir dann die Gravitation und nicht die viel stärkere elektrische Kraft?** Weil Materie insgesamt neutral ist: Plus und Minus heben sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Zwischen zwei Menschen in 1 m Abstand ist die Gravitationskraft kleiner als ein Millionstel Newton. Das Gravitationsgesetz, Cavendish und die Masse der Erde kommen im [[Lernpfad: Gravitation und Satelliten]].\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation (Massen) | Fall, Planeten, Gezeiten |\n> | elektro­magnetische (Ladungen) | Atome, Chemie, Reibung, Feder, Licht |\n> | starke (Reichweite 10⁻¹⁵ m) | Zusammen­halt des Atomkerns |\n> | schwache (sehr kurze Reichweite) | Betazerfall, Fusion in der Sonne |\n\nFederkraft, Reibung, Stützkraft, Muskelkraft: Alle Alltagskräfte außer dem Gewicht sind im Grunde **elektromagnetisch**, nämlich Kräfte zwischen den Elektronenhüllen der Atome."
+    "titel": "Die vier Grundkräfte",
+    "text": "**Zwei Kräfte haben fast dieselbe Formel:**\n\n| | Gravitation | elektrische Kraft (Coulomb) |\n| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |\n| zwischen | [[+]] Massen | [[+]] Ladungen |\n| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |\n| Stärke | [[+]] extrem schwach | [[+]] extrem stark |\n| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |\n\n[[Klick]]\n\n**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?\n\n[[Klick]]\n\nWeil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].\n\n[[Klick]]\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation | Fall, Planeten, Gezeiten |\n> | elektro­magnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |\n> | starke Kraft (nur im Atomkern) | Zusammen­halt des Atomkerns |\n> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |\n\n[[Klick]]\n\nAlle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Hebel und Grundkräfte",
     "aufgaben": [
-     "d-moment",
      "d-wippe",
      "ph1-kr-grundkraefte-zuord"
     ]
@@ -7798,6 +7837,7 @@ const PK_VORLAGEN=/*PAKETE*/[
   "beschr": "Passt zum Lernpfad „Newtons Gesetze“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "k-traegheit",
+   "k-newton",
    "ph1-pk-nw-rad",
    "ph1-pk-nw-luecke",
    "ph1-pk-nw-rakete-mc",
@@ -7817,7 +7857,9 @@ const PK_VORLAGEN=/*PAKETE*/[
   "aufgaben": [
    "k-feder-graph",
    "ph1-pk-kr-hooke",
+   "k-mond",
    "ph1-pk-kr-mars",
+   "ph1-kr-reibung",
    "ph1-pk-kr-reibung-mc",
    "ph1-pk-kr-nuss",
    "ph1-pk-kr-vergleich-zuord",
@@ -17055,7 +17097,7 @@ ANIM.schieben={unter:'Tom und Mia schieben je einen Einkaufswagen an, beide star
         s+=svgT(8,y-46,q.m+' kg',{s:14,b:1,c:'#4a235a',bg:i?'#eef6ee':'#eaf2f8'})});
       const F=lfAx({x0:0,x1:4,y0:0,y1:8,ux:66,uy:12.6,ox:46,oy:290,gx:1,gy:2,lx:1,ly:2,fs:13,xn:'Zeit t in s',yn:'Geschwindigkeit v in m/s'});s+=F.s;
       W.forEach((k,i)=>{const q=L[k],a=q.F/q.m;if(t>0)s+=svgL(F.X(0),F.Y(0),F.X(t),F.Y(a*t),PH_V,3.4,i?'':'7 5');s+=lfP(F.X,F.Y,[t,a*t],PH_V,5);if(t>3.4)s+=abT(F.X(t)-(a>1.5?10:8),F.Y(a*t)+(a>1.5?0:a<1?17:-9),q.n,{s:13.5,a:'end',c:PH_V})});
-      const v=W.map(k=>L[k].F/L[k].m*t);return[phAnz(2,74,'t',phZ1(t),'s','#333')+phAnz(82,128,'v oben',phZ1(v[0]),'m/s',PH_V)+phAnz(216,136,'v unten',phZ1(v[1]),'m/s',PH_V)+phAb(24,s),`Zwei Einkaufswagen werden angeschoben. Oben ${L[W[0]].m} Kilogramm mit ${L[W[0]].F} Newton, unten ${L[W[1]].m} Kilogramm mit ${L[W[1]].F} Newton. Nach ${Math.floor(t)} Sekunden: oben ${phZ1(v[0])}, unten ${phZ1(v[1])} Meter pro Sekunde.`]},
+      const v=W.map(k=>L[k].F/L[k].m*t);return[phAnz(2,68,'t',phZ1(t),'s','#333',13)+phAnz(74,122,'v oben',phZ1(v[0]),'m/s',PH_V,13)+phAnz(200,128,'v unten',phZ1(v[1]),'m/s',PH_V,13)+phAb(24,s),`Zwei Einkaufswagen werden angeschoben. Oben ${L[W[0]].m} Kilogramm mit ${L[W[0]].F} Newton, unten ${L[W[1]].m} Kilogramm mit ${L[W[1]].F} Newton. Nach ${Math.floor(t)} Sekunden: oben ${phZ1(v[0])}, unten ${phZ1(v[1])} Meter pro Sekunde.`]},
     text(t,fertig){const d=W[1]===1;return!t?[d?'Gleiche Masse, unten doppelte Kraft':'Gleiche Kraft, unten doppelte Masse',d?'Um wie viel schneller wird der untere Wagen?':'Welcher Wagen wird schneller? Um wie viel?']:fertig?[d?'Doppelte Kraft, doppelte Beschleunigung':'Doppelte Masse, halbe Beschleunigung',d?'Oben wird der Wagen jede Sekunde um 1 m/s schneller, unten um 2 m/s.':'Oben wird der Wagen jede Sekunde um 1 m/s schneller, unten nur um 0,5 m/s.']:[`Nach ${Math.floor(t)} s: oben ${abZ(Math.floor(t))} m/s, unten ${abZ(Math.floor(t)*(d?2:.5))} m/s`,'Die steilere Linie gehört zur größeren Beschleunigung.']}})}};
 
 /* ---------- Kräfte 1: Wechselwirkung am Eis ---------- */
@@ -17071,7 +17113,7 @@ ANIM.eislauf={unter:'Tom (60 kg) stößt sich auf dem Eis vom anderen ab. Rot di
       s+=svgT(xT-(g?0:8),y-66,'60 kg',{s:14,b:1,a:'middle',c:'#333'})+svgT(Math.min(330,xM+(g?0:8)),y-66,M+' kg',{s:14,b:1,a:'middle',c:'#333'});
       if(dr)s+=phPf(xT-14,y-36,xT-74,y-36,PH_R,5)+phPf(xM+(B?26:14),y-36,xM+(B?86:74),y-36,PH_R,5)+svgT(xT-44,y-45,'F',{s:17,b:1,a:'middle',c:PH_R})+svgT(xM+(B?56:44),y-45,'F',{s:17,b:1,a:'middle',c:PH_R});
       if(g>0){const lT=vT*15,lM=vM*15;s+=phPf(xT-13,y-30,Math.max(2,xT-13-lT),y-30,PH_V,4)+(xM+(B?26:13)+lM<358?phPf(xM+(B?26:13),y-30,xM+(B?26:13)+lM,y-30,PH_V,4):'')}
-      const w=q=>abZ(q*(g>0?1:0));return[phAnz(2,118,'v Tom',g>0?abZ(vT):'0','m/s',PH_V)+phAnz(206,152,kl?'v Schwester':'v Mia',g>0?(M===90?'1,3':abZ(vM)):'0','m/s',PH_V)+phAb(26,s),`Zwei Personen auf dem Eis. ${g>0?`Tom gleitet mit 2 Metern pro Sekunde nach links, die andere Person (${M} Kilogramm) mit rund ${M===90?'1,3':abZ(vM)} Metern pro Sekunde nach rechts.`:dr?'Beide spüren eine gleich große Kraft, in entgegengesetzte Richtungen.':'Sie stehen einander gegenüber.'}`]},
+      const w=q=>abZ(q*(g>0?1:0));return[phAnz(2,118,'v Tom',g>0?abZ(vT):'0','m/s',PH_V)+phAnz(176,152,kl?'v Schwester':'v Mia',g>0?(M===90?'1,3':abZ(vM)):'0','m/s',PH_V)+phAb(26,s),`Zwei Personen auf dem Eis. ${g>0?`Tom gleitet mit 2 Metern pro Sekunde nach links, die andere Person (${M} Kilogramm) mit rund ${M===90?'1,3':abZ(vM)} Metern pro Sekunde nach rechts.`:dr?'Beide spüren eine gleich große Kraft, in entgegengesetzte Richtungen.':'Sie stehen einander gegenüber.'}`]},
     text(t,fertig){const wer=M===30?'die Schwester':'Mia';return!t?['Nur Tom drückt','Bleibt Tom stehen? Was glaubst du?']:t<TA?['Beide Kräfte sind gleich groß','Tom drückt nach rechts, er selbst wird nach links gedrückt.']:M===60?['Gleiche Masse: beide gleich schnell','Tom gleitet rückwärts, obwohl nur er gedrückt hat.']:M===90?['Größere Masse: Mia wird langsamer','Die Kraft auf beide war trotzdem gleich groß.']:['Kleinere Masse: Die Schwester wird doppelt so schnell','Die Kraft auf beide war trotzdem gleich groß.']}})}};
 
 /* ---------- Kräfte 2: Feder und Kraftmesser, Verlängerung wandert ins Diagramm ---------- */
@@ -17275,6 +17317,19 @@ ANIM.wurfdrei={unter:'Tom schießt drei Bälle gleichzeitig mit 10 m/s ab: 30° 
       s+=svgT(332,20,`t = ${phZ1(t)} s`,{s:15,b:1,a:'end',c:'#333'});
       return[s,`Drei schiefe Würfe mit 10 Metern pro Sekunde. ${fertig?'45 Grad: 10 Meter weit. 30 Grad und 60 Grad: beide 8,7 Meter weit, der steile Wurf ist aber länger in der Luft.':t?'Die Bälle fliegen.':'Pfeile zeigen die Abwurfrichtungen 30, 45 und 60 Grad.'}`]},
     text(t,fertig){return!t?['Drei Bälle, gleich schnell abgeschossen','Welcher fliegt am weitesten? Welcher ist am längsten in der Luft?']:fertig?['Am weitesten: 45°. Gleich weit: 30° und 60°','Der steile Wurf (60°) landet an derselben Stelle wie der flache (30°), aber erst nach 1,7 s statt nach 1 s.']:t<1?['Alle drei sind in der Luft','Der steile Ball steigt am höchsten.']:t<1.42?['30° ist nach 1 s gelandet: 8,7 m','Der flache Ball ist als Erster unten.']:['45° ist nach 1,4 s gelandet: 10 m','Der steile Ball ist noch in der Luft.']}})}};
+
+/* ---------- Kräfte 2: Wippe, Drehmoment als Balken ---------- */
+ANIM.wippen={unter:'Tom (400 N) sitzt links, 1,5 m von der Mitte. Der andere rutscht, bis die Wippe waagrecht steht. Unten die beiden Drehmomente M = F · r.',init(box){
+  let F=600;const TE=4,SK=62,CX=180,CY=118,RT=1.5,MT=600,r0=()=>F===300?0.5:F===800?1.75:2.25,rg=()=>MT/F,r=t=>{const q=Math.min(1,t/(TE-0.3)),z=q*q*(3-2*q);return r0()+(rg()-r0())*z};
+  phSzene(box,{h:298,T:TE,tempo:0.9,start:'▶ Rutschen',akt:0,wahl:[['Mia (600 N)',()=>{F=600}],['Schwester (300 N)',()=>{F=300}],['Mia mit Rucksack (800 N)',()=>{F=800}]],mal(t,fertig){const R=fertig?rg():r(t),M=F*R,D=M-MT,w=fertig?0:Math.max(-12,Math.min(12,D/45)),kl=F===300,rot=s=>`<g transform="rotate(${f1(w)} ${CX} ${CY})">${s}</g>`;
+      let s=phRe(0,0,360,152,'#eaf2f8')+phRe(0,152,360,14,'#a9dfbf')+svgP([[CX-18,152],[CX+18,152],[CX,CY+2]],'#8d6e63');
+      let b=phRe(CX-2.6*SK,CY-4,5.2*SK,8,'#ffb300',' rx="3"');for(let q=-2.5;q<=2.5;q+=0.5)b+=svgL(CX+q*SK,CY-4,CX+q*SK,CY+(q%1?0:4),'#8d6e63',q%1?1:2);
+      b+=phTomS(CX-RT*SK,CY-4,1,{mund:w>4?'o':'lach'});const xM=CX+R*SK;if(F===800)b+=phRe(xM+5,CY-48,15,24,'#6e2c00',' rx="4"');
+      b+=`<g transform="translate(${f1(2*xM)} 0) scale(-1 1)">${phTomS(xM,CY-4,kl?.78:1,{hemd:kl?'#16a085':'#8e44ad',haar:'#6e2c00',mund:w<-4?'o':'lach'})}</g>`;s+=rot(b);
+      const BX=70,BB=0.17;s+=svgT(6,196,'Tom',{s:14.5,b:1})+phRe(BX,181,MT*BB,22,'#2874a6')+svgT(BX+MT*BB+8,197,'400 · 1,5 = 600 N·m',{s:14,b:1,c:'#1f618d'});
+      const C=kl?'#117864':'#6c3483';s+=svgT(6,232,kl?'Schw.':'Mia',{s:14.5,b:1})+phRe(BX,217,M*BB,22,kl?'#16a085':'#8e44ad')+(fertig?svgT(BX+MT*BB+8,233,`${F} · ${abZ(rg(),2)} = 600 N·m`,{s:14,b:1,c:C}):'')+svgL(BX+MT*BB,176,BX+MT*BB,244,'#333',1.6,'4 4')+svgT(BX,261,'Drehmoment M',{s:13.5,c:'#444'});
+      return[phAnz(2,122,'r Tom','1,50','m',PH_W)+phAnz(kl?170:198,kl?158:130,kl?'r Schwester':'r Mia',(fertig?rg():Math.round(R*20)/20).toFixed(2).replace('.',','),'m',PH_W)+phAb(26,s),`Wippe: Tom sitzt links mit 400 Newton 1,5 Meter von der Mitte. Rechts ${F} Newton im Abstand ${abZ(R,2)} Meter. ${fertig?'Die Wippe steht waagrecht, beide Drehmomente sind 600 Newtonmeter.':D>0?'Rechts ist das Drehmoment größer, die Wippe kippt nach rechts.':'Links ist das Drehmoment größer, die Wippe kippt nach links.'}`]},
+    text(t,fertig){const w=F===300?'Die Schwester ist leicht':F===800?'Mia hat einen schweren Rucksack':'Mia ist schwerer als Tom';return!t?[w,'Muss sie näher zur Mitte oder weiter weg sitzen als Tom?']:fertig?['Gleichgewicht: Beide Drehmomente sind gleich groß',F===300?'Halb so viel Kraft wie Mia, dafür doppelt so weit weg.':'Größere Kraft, dafür näher bei der Mitte.']:[r0()>rg()?'Ihr Drehmoment ist zu groß, sie rutscht nach innen':'Ihr Drehmoment ist zu klein, sie rutscht nach außen','Der untere Balken muss genauso lang werden wie der obere.']}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -17888,37 +17943,12 @@ const BILDER={
    s+=svgT(320,30,'Skalar: nur eine Zahl',{s:16,b:1});
    [['m = 70 kg',80],['t = 12 s',110],['E = 500 J',140],['T = 20 °C',170]].forEach(([t,y])=>s+=svgT(330,y,t,{s:15}));
    return s}},
- 'ph-kraftaddition':{alt:'Links: Zwei Seile ziehen schräg an einem Schlitten, die Kräfte werden als Pfeile zu einem Parallelogramm ergänzt, die Diagonale ist die resultierende Kraft. Rechts: Kräfte in gleiche Richtung addieren sich, entgegengesetzte Kräfte subtrahieren sich.',w:560,h:210,mw:460,
-  unter:'Kräfte addieren: Zwei schräge Kräfte ergeben als Diagonale des Parallelogramms die resultierende Kraft (links). Gleiche Richtung: addieren; Gegenrichtung: subtrahieren (rechts).',
-  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
-   s+=svgT(20,26,'Zwei Kräfte schräg: Parallelogramm',{s:14,b:1});
-   s+='<rect x="52" y="96" width="36" height="22" rx="4" fill="#8d6e63"/>';
-   s+=pf(70,107,190,57,'#1f4e9e')+svgT(118,66,'F₁',{s:14,c:'#1f4e9e',b:1});
-   s+=pf(70,107,190,157,'#1f4e9e')+svgT(118,160,'F₂',{s:14,c:'#1f4e9e',b:1});
-   s+=svgL(190,57,310,107,'#999',1,'5 4')+svgL(190,157,310,107,'#999',1,'5 4');
-   s+=pf(70,107,310,107,'#c0392b',3.5)+svgT(150,125,'F = F₁ + F₂',{s:14,c:'#c0392b',b:1});
-   s+=svgT(20,195,'Die Diagonale ist die resultierende Kraft.',{s:12,c:'#555'});
-   s+=svgL(350,20,350,200,'#ddd',1);
-   s+=svgT(370,26,'Gleiche Richtung',{s:14,b:1});s+=pf(380,52,440,52,'#1f4e9e')+pf(380,66,470,66,'#1f4e9e')+pf(380,86,530,86,'#c0392b',3.5);
-   s+=svgT(448,56,'3 N',{s:12,c:'#1f4e9e'})+svgT(478,70,'4,5 N',{s:12,c:'#1f4e9e'})+svgT(455,104,'7,5 N',{s:12,c:'#c0392b',b:1});
-   s+=svgT(370,132,'Gegenrichtung',{s:14,b:1});s+=pf(440,152,500,152,'#1f4e9e')+pf(440,166,400,166,'#1f4e9e')+pf(440,186,460,186,'#c0392b',3.5);
-   s+=svgT(508,156,'3 N',{s:12,c:'#1f4e9e'})+svgT(372,170,'2 N',{s:12,c:'#1f4e9e'})+svgT(468,190,'1 N',{s:12,c:'#c0392b',b:1});
-   return s}},
- 'ph-hang':{alt:'Ein Klotz liegt auf einer schiefen Ebene. Die Gewichtskraft zeigt senkrecht nach unten und ist zerlegt in die Hangabtriebskraft entlang der Ebene und die Normalkraft senkrecht zur Ebene.',w:560,h:230,mw:440,
-  unter:'Kräfte zerlegen auf der schiefen Ebene: Die Gewichtskraft F_G wird in die Hangabtriebskraft F_H (bergab) und die Normalkraft F_N (senkrecht auf die Fläche) zerlegt. Je steiler, desto größer F_H.',
-  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
-   const al=30*Math.PI/180;s+=svgP([[40,200],[440,200],[440,200-400*Math.tan(al)]],'#e0e0e0','#777',1.5);
-   s+='<path d="M 70 200 A 30 30 0 0 1 66 185" fill="none" stroke="#555" stroke-width="1.2"/>'+svgT(78,194,'α = 30°',{s:12,c:'#555'});
-   const cx=240,cy=200-200*Math.tan(al);const ux=Math.cos(al),uy=-Math.sin(al);
-   s+=`<g transform="rotate(-30 ${cx} ${cy})"><rect x="${cx-30}" y="${cy-30}" width="60" height="30" rx="3" fill="#8d6e63"/></g>`;
-   const mx=cx+15*Math.sin(al),my=cy-15*Math.cos(al);const L=110;
-   s+=pf(mx,my,mx,my+L,'#c0392b',3.5)+svgT(mx+8,my+L-4,'F_G',{s:14,c:'#c0392b',b:1});
-   const hx=mx+L*Math.sin(al)*ux*-1,hy=my-L*Math.sin(al)*uy*-1;
-   s+=pf(mx,my,mx-L*Math.sin(al)*Math.cos(al),my+L*Math.sin(al)*Math.sin(al),'#1f4e9e')+svgT(mx-L*Math.sin(al)*Math.cos(al)-40,my+L*Math.sin(al)*Math.sin(al)+16,'F_H',{s:14,c:'#1f4e9e',b:1});
-   s+=pf(mx,my,mx+L*Math.cos(al)*Math.sin(al),my+L*Math.cos(al)*Math.cos(al),'#2e7d32')+svgT(mx+L*Math.cos(al)*Math.sin(al)+6,my+L*Math.cos(al)*Math.cos(al)+14,'F_N',{s:14,c:'#2e7d32',b:1});
-   s+=svgL(mx-L*Math.sin(al)*Math.cos(al),my+L*Math.sin(al)*Math.sin(al),mx,my+L,'#999',1,'4 4')+svgL(mx+L*Math.cos(al)*Math.sin(al),my+L*Math.cos(al)*Math.cos(al),mx,my+L,'#999',1,'4 4');
-   s+=svgT(298,68,'F_H = F_G · sin α',{s:14,c:'#1f4e9e'})+svgT(298,90,'F_N = F_G · cos α',{s:14,c:'#2e7d32'})+svgT(298,112,'bei 30°: F_H = F_G / 2',{s:12,c:'#555'});
-   return s}},
+ 'ph-kraftaddition':{alt:'Drei Fälle. Gleiche Richtung: 3 N und 4 N ergeben 7 N. Gegenrichtung: 5 N und 2 N ergeben 3 N. Schräg: Die Diagonale des Parallelogramms aus F₁ und F₂ ist die resultierende Kraft.',w:400,h:292,mw:500,dneben:true,unter:'Grün die einzelnen Kräfte, rot die resultierende Kraft.',svg(){const G='#1e8449',R='#c0392b',U=26,z=(y,t)=>svgT(8,y,t,{s:15,b:1});
+   return z(18,'gleiche Richtung')+svgT(20+1.5*U,42,'3 N',{s:14.5,b:1,a:'middle',c:G})+svgT(20+5*U,42,'4 N',{s:14.5,b:1,a:'middle',c:G})+phPf(20,50,20+3*U,50,G,4.6)+phPf(20+3*U,50,20+7*U,50,G,4.6)+phPf(20,68,20+7*U,68,R,5.4)+svgT(30+7*U,74,'7 N',{s:16,b:1,c:R})
+   +z(104,'Gegenrichtung')+svgT(20+2*U,128,'5 N',{s:14.5,b:1,a:'middle',c:G})+phPf(20,136,20+5*U,136,G,4.6)+phPf(20+5*U,150,20+3*U,150,G,4.6)+svgT(28+5*U,155,'2 N',{s:14.5,b:1,c:G})+phPf(20,166,20+3*U,166,R,5.4)+svgT(30+3*U,176,'3 N',{s:16,b:1,c:R})
+   +z(206,'schräg')+svgL(150,216,310,240,'#555',1.5,'5 4')+svgL(180,272,310,240,'#555',1.5,'5 4')+phPf(20,248,150,216,G,4.6)+phPf(20,248,180,272,G,4.6)+phPf(20,248,310,240,R,5.4)+svgT(94,220,'F₁',{s:16,b:1,a:'middle',c:G})+svgT(92,282,'F₂',{s:16,b:1,a:'middle',c:G})+svgT(318,246,'Summe',{s:16,b:1,c:R})}},
+ 'ph-hang':{alt:'Ein Klotz liegt auf einer schiefen Ebene mit 30 Grad. Die Gewichtskraft zeigt senkrecht nach unten und ist zerlegt in die Hangabtriebskraft entlang der Ebene und die Normalkraft senkrecht zur Ebene.',w:400,h:250,mw:500,dneben:true,unter:'Der grüne Pfeil F_G wird in zwei Pfeile zerlegt: F_H bergab, F_N senkrecht auf die Fläche.',svg(){const al=Math.PI/6,c=Math.cos(al),n=Math.sin(al),cx=205,cy=222-175*Math.tan(al),L=112,mx=cx-17*n,my=cy-17*c;const H=[mx-L*n*c,my+L*n*n],N=[mx+L*c*n,my+L*c*c];
+   return svgP([[30,222],[372,222],[372,222-342*Math.tan(al)]],'#e8ebed','#777',1.5)+'<path d="M 84 222 A 54 54 0 0 0 76.8 195" fill="none" stroke="#333" stroke-width="1.6"/>'+svgT(92,214,'α',{s:17,b:1})+`<g transform="rotate(-30 ${cx} ${f1(cy)})"><rect x="${cx-32}" y="${f1(cy-34)}" width="64" height="34" rx="3" fill="#c49a6c" stroke="#6e4b2a" stroke-width="1.6"/></g>`+svgL(H[0],H[1],mx,my+L,'#555',1.5,'5 4')+svgL(N[0],N[1],mx,my+L,'#555',1.5,'5 4')+phPf(mx,my,H[0],H[1],'#b03a6f',5)+phPf(mx,my,N[0],N[1],'#7d3c98',5)+phPf(mx,my,mx,my+L,'#1e8449',5)+svgT(H[0]-8,H[1]-6,'F_H',{s:18,b:1,a:'end',c:'#b03a6f'})+svgT(N[0]+10,N[1]+4,'F_N',{s:18,b:1,c:'#7d3c98'})+svgT(mx-8,my+L-2,'F_G',{s:18,b:1,a:'end',c:'#1e8449'})}},
  'ph-trampolin':{alt:'Vier Phasen beim Trampolinspringen mit den Energieformen: höchster Punkt (Lageenergie), knapp über dem Tuch (Bewegungsenergie), tiefster Punkt im gespannten Tuch (Spannenergie), wieder oben (Lageenergie).',w:560,h:250,mw:470,
   unter:'Energiekette am Trampolin: oben Lageenergie, beim Auftreffen Bewegungsenergie, im gespannten Tuch Spannenergie, dann wieder zurück.',
   svg(){let s='';const fig=(px,py,h,hoch)=>{const r=h*0.11;let g=`<circle cx="${px}" cy="${py-h+r}" r="${r}" fill="#ffe0b2" stroke="#333" stroke-width="1.2"/>`;const ay=py-h*0.72,d=hoch?-h*0.2:h*0.2;return g+svgL(px,py-h+2*r,px,py-h*0.4,'#c0392b',h*0.12)+svgL(px-h*0.1,py,px,py-h*0.4,'#333',2)+svgL(px+h*0.1,py,px,py-h*0.4,'#333',2)+svgL(px-h*0.2,ay+d,px,ay,'#333',2)+svgL(px+h*0.2,ay+d,px,ay,'#333',2)};
@@ -18355,6 +18385,17 @@ const BILDER={
    lab.forEach((q,i)=>{const r=q[0]-(i<6?(q[0]-sch[i+1][0])/2:0),y=cy-r*0.0+0;const ly=28+i*26;s+=svgL(cx+r*0.7,cy-r*0.7,cx+120+(i*0),ly,'#999',0.8)+svgL(cx+120,ly,cx+130,ly,'#999',0.8)+svgT(cx+134,ly+3,q[1],{s:9.5,c:'#333'})});
    s+=svgT(cx,cy+105+16,'nicht maßstäblich: der Eisenkern ist winzig, die Hülle riesig',{s:8.5,a:'middle',c:'#777'});
    return s}},
+ /* ---------- Kräfte (31.12.2026) ---------- */
+ 'ph-puck':{alt:'Puck auf dem Eis, Lage nach jeder Sekunde. Oben mit Reibung: Die Abstände werden immer kleiner, ein roter Pfeil zeigt gegen die Bewegung. Unten ohne Reibung: Die Abstände bleiben gleich.',w:400,h:190,mw:500,dneben:true,unter:'Lage des Pucks nach jeder Sekunde.',svg(){const z=(y,t,L,rb)=>{let s=phRe(0,y,400,42,'#d4e6f1')+svgT(10,y-8,t,{s:15.5,b:1});L.forEach((m,i)=>{const x=26+m*3.4;s+=`<ellipse cx="${f1(x)}" cy="${y+22}" rx="11" ry="6" fill="#1b2631" fill-opacity="${i===L.length-1?1:.35}"/>`});if(rb)L.slice(0,-1).forEach((m,i)=>{if(i%2===0)s+=phPf(26+m*3.4-12,y+22,26+m*3.4-34,y+22,'#c0392b',3)});return s};return z(28,'mit Reibung: wird langsamer',[8,32,52,68,80,88,92],1)+z(118,'ohne Reibung: gleitet ewig weiter',[0,17,34,51,68,85,102],0)}},
+ 'ph-bim':{alt:'Eine Straßenbahn fährt an: links 18 km/h, nach 10 Sekunden 54 km/h. Die Antriebskraft F zeigt nach vorne.',w:400,h:112,mw:480,dneben:true,svg(){const z=(x,o)=>`<g opacity="${o}">`+phRe(x,34,96,34,'#c0392b',' rx="6"')+phRe(x,44,96,12,'#fdfefe')+[0,1,2,3].map(i=>phRe(x+7+i*22,40,16,13,'#aed6f1',' rx="2"')).join('')+[16,34,62,80].map(a=>`<circle cx="${x+a}" cy="70" r="5" fill="#222"/>`).join('')+svgL(x+40,34,x+50,22,'#555',2)+svgL(x+50,22,x+60,34,'#555',2)+'</g>';return phRe(0,75,400,8,'#aab7b8')+z(20,.55)+z(220,1)+phPf(318,52,380,52,'#1e8449',5.5)+svgT(346,40,'F',{s:18,b:1,a:'middle',c:'#1e8449'})+svgT(68,104,'18 km/h',{s:15.5,b:1,a:'middle',c:'#1f4e9e'})+svgT(268,104,'54 km/h',{s:15.5,b:1,a:'middle',c:'#1f4e9e'})+svgT(168,104,'10 s später',{s:14.5,a:'middle'})}},
+ 'ph-mb-wechsel':{alt:'Körper A und Körper B: An jedem greift ein gleich langer Kraftpfeil an, die Pfeile zeigen in entgegengesetzte Richtungen.',w:240,h:92,mw:330,svg:()=>`<circle cx="92" cy="42" r="21" fill="#d6e4f5" stroke="#1f4e9e" stroke-width="2"/><circle cx="148" cy="42" r="21" fill="#e8daef" stroke="#6c3483" stroke-width="2"/>`+svgT(92,48,'A',{s:18,b:1,a:'middle'})+svgT(148,48,'B',{s:18,b:1,a:'middle'})+phPf(70,42,12,42,'#c0392b',4.4)+phPf(170,42,228,42,'#c0392b',4.4)+svgT(40,31,'F',{s:17,b:1,a:'middle',c:'#c0392b'})+svgT(200,31,'F',{s:17,b:1,a:'middle',c:'#c0392b'})+svgT(120,84,'gleich groß, zwei Körper',{s:14,a:'middle'})},
+ 'ph-waage':{alt:'Zwei Aufbauten mit einer Federwaage. Links hängt an beiden Seiten über je eine Rolle 1 kg. Rechts ist die Waage auf einer Seite an der Wand befestigt, auf der anderen Seite hängt 1 kg. Die Anzeige ist ein Fragezeichen.',w:480,h:176,mw:560,dneben:true,svg(){const wg=(x,y)=>phRe(x,y-10,74,20,'#fdebd0',' stroke="#a04000" stroke-width="1.6" rx="5"')+svgT(x+37,y+6,'? N',{s:15,b:1,a:'middle',c:'#a04000'}),ro=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#e5e8e8" stroke="#555" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.4" fill="#555"/>`,g=(x,y)=>phRe(x-16,y,32,28,'#5d6d7e',' rx="3"')+svgT(x,y+19,'1 kg',{s:13.5,b:1,a:'middle',c:'#fff'});return phRe(24,72,186,9,'#a1887f')+phRe(306,72,130,9,'#a1887f')+svgL(24,48,80,48,'#333',2)+svgL(154,48,210,48,'#333',2)+wg(80,48)+ro(24,60)+ro(210,60)+svgL(12,60,12,112,'#333',2)+svgL(222,60,222,112,'#333',2)+g(18,112)+g(216,112)+phRe(290,20,12,62,'#909497')+svgL(302,48,328,48,'#333',2)+wg(328,48)+svgL(402,48,436,48,'#333',2)+ro(436,60)+svgL(448,60,448,112,'#333',2)+g(448,112)+svgT(117,166,'links und rechts je 1 kg',{s:14.5,b:1,a:'middle'})+svgT(352,166,'Wand und 1 kg',{s:14.5,b:1,a:'middle'})}},
+ 'ph-scooter-kraft':{alt:'Drei Bilder von Mia am E-Scooter. Anfahren: Der grüne Antriebspfeil ist länger als der rote Widerstandspfeil. Gleichmäßig: beide gleich lang. Ausrollen: nur der rote Pfeil.',w:480,h:158,mw:560,dneben:true,unter:'Grün: Antrieb, rot: Luftwiderstand und Reibung.',svg(){const z=(x,t,a,r,u)=>{let s=phRe(x,0,154,158,'#eaf2f8')+phRe(x,104,154,10,'#aab7b8')+svgT(x+77,20,t,{s:15,b:1,a:'middle'})+lfScooter(x+77,90,1,0);if(a)s+=phPf(x+92,76,x+92+a,76,'#1e8449',4.6);if(r)s+=phPf(x+62,76,x+62-r,76,'#c0392b',4.6);return s+svgT(x+77,140,u,{s:14.5,b:1,a:'middle',c:'#1f4e9e'})};return z(0,'1. Anfahren',52,18,'wird schneller')+z(163,'2. Volle Fahrt',46,46,'bleibt gleich schnell')+z(326,'3. Ausrollen',0,46,'wird langsamer')}},
+ 'ph-gewicht':{alt:'Dieselbe Astronautin auf der Erde und auf dem Mond. Die Masse ist beide Male 70 kg. Der Pfeil der Gewichtskraft ist auf der Erde sechsmal so lang wie auf dem Mond.',w:400,h:196,mw:500,dneben:true,svg(){const z=(x,b,bo,t,F,l,c)=>phRe(x,0,196,196,b)+phRe(x,118,196,78,bo)+svgT(x+98,22,t,{s:16,b:1,a:'middle',c})+phTomS(x+98,118,1.25,{hemd:'#f4f6f7',haar:'#6e2c00'})+phPf(x+98,82,x+98,82+l,'#1e8449',5)+svgT(x+112,170,'F_G = '+F,{s:16,b:1,c:'#145a32'})+svgT(x+16,76,'70 kg',{s:16,b:1,c});return z(0,'#d6eaf8','#a9dfbf','Erde','700 N',96,'#1b2631')+z(204,'#5d6d7e','#ccd1d1','Mond','112 N',18,'#fff')}},
+ 'ph-mb-feder':{alt:'Kraft-Dehnungs-Diagramm: eine Gerade durch den Ursprung, die Steigung ist die Federkonstante k',w:170,h:140,mw:172,svg:()=>phMb('x','F','#1e8449')+`<path d="M50 98 L116 98 L116 43 Z" fill="#7d3c98" fill-opacity=".14"/>`+svgL(50,98,116,98,'#6c3483',2.2)+svgL(116,98,116,43,'#6c3483',2.2)+svgL(26,118,146,18,'#1e8449',3.2)+svgT(38,40,'Steigung k',{s:14,b:1,c:'#6c3483'})},
+ 'ph-gabel':{alt:'Federgabel in zwei Bildern: Mit 300 N Belastung sinkt sie 3 cm ein, mit 1000 N ist die Einsinktiefe gesucht.',w:380,h:170,mw:480,dneben:true,svg(){const z=(x,F,e,t)=>{const y0=40+e*3.4,yu=128;let d=`M${x} ${y0+14}`;for(let i=0;i<12;i++)d+=` L${x+(i%2?-13:13)} ${f1(y0+18+(yu-y0-26)*(i+.5)/12)}`;d+=` L${x} ${yu-4}`;return phRe(x-20,y0,40,14,'#566573',' rx="3"')+`<path d="${d}" fill="none" stroke="#566573" stroke-width="3" stroke-linejoin="round"/><circle cx="${x}" cy="${yu+12}" r="16" fill="none" stroke="#222" stroke-width="5"/>`+phPf(x,y0-34,x,y0-2,'#1e8449',5)+svgT(x+12,y0-16,F,{s:16,b:1,c:'#1e8449'})+svgL(x-60,40,x-24,40,'#a04000',1.6,'4 4')+svgL(x-60,y0,x-24,y0,'#a04000',1.6)+maszPf(x-44,40,x-44,y0,'#a04000',{w:2,k:e>5?10:5})+svgT(x-66,40+e*1.7+6,t,{s:16,b:1,a:'end',c:'#a04000'})};return z(128,'300 N',3,'3 cm')+z(300,'1000 N',10,'x = ?')}},
+ 'ph-kiste':{alt:'Tom zieht eine Kiste mit 50 kg nach rechts. Eingezeichnet sind Zugkraft nach rechts, Reibungskraft nach links, Gewichtskraft nach unten und Normalkraft nach oben.',w:400,h:196,mw:500,dneben:true,svg(){const X=150,Y=134;return phRe(0,Y,400,10,'#a1887f')+phRe(X-38,Y-56,76,56,'#c49a6c',' stroke="#6e4b2a" stroke-width="2" rx="3"')+svgT(X,Y-32,'50 kg',{s:15,b:1,a:'middle'})+svgL(X+38,Y-24,X+150,Y-34,'#555',2)+phTomS(X+168,Y,1.15,{arme:[[-16,2],[-14,6]]})+phPf(X+40,Y-12,X+106,Y-12,'#1e8449',5)+svgT(X+74,Y-46,'F_Zug',{s:16,b:1,a:'middle',c:'#1e8449'})+phPf(X-40,Y-12,X-106,Y-12,'#c0392b',5)+svgT(X-76,Y-24,'F_R',{s:16,b:1,a:'middle',c:'#c0392b'})+phPf(X-14,Y,X-14,Y+58,'#1e8449',5)+svgT(X-22,Y+48,'F_G',{s:16,b:1,a:'end',c:'#1e8449'})+phPf(X+14,Y-56,X+14,Y-114,'#7d3c98',5)+svgT(X+24,Y-92,'F_N',{s:16,b:1,c:'#7d3c98'})}},
+ 'ph-mb-hebel':{alt:'Balken auf einer Stütze. Links die Kraft F₁ im Abstand r₁ vom Drehpunkt, rechts die Kraft F₂ im Abstand r₂.',w:260,h:128,mw:330,svg:()=>phRe(14,52,232,8,'#ffb300')+svgP([[106,60],[92,86],[120,86]],'#8d6e63')+phPf(28,8,28,50,'#1e8449',4.6)+phPf(190,18,190,50,'#1e8449',4.6)+svgT(38,28,'F₁',{s:17,b:1,c:'#1e8449'})+svgT(200,34,'F₂',{s:17,b:1,c:'#1e8449'})+svgL(28,62,28,112,'#a04000',1.4,'4 4')+svgL(106,86,106,112,'#a04000',1.4,'4 4')+svgL(190,62,190,112,'#a04000',1.4,'4 4')+maszPf(28,104,106,104,'#a04000')+maszPf(106,104,190,104,'#a04000')+svgT(67,122,'r₁',{s:16,b:1,a:'middle',c:'#a04000'})+svgT(148,122,'r₂',{s:16,b:1,a:'middle',c:'#a04000'})},
  /* Ende Physik Oberstufe (patch500) */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{neben:true,w:306,h:280,mw:306,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein grüner Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
@@ -20599,6 +20640,10 @@ const SK_FOTO = {
   fallschirm: { k: ['▶ Springen'], neben: true, t: 'Geschwindigkeit beim Fallschirmsprung: 50 m/s vor dem Öffnen des Schirms, 5 m/s danach. Grau gestrichelt: ohne Luftwiderstand.' },
   wurfpaar: { k: ['4 m/s', '▶ Gleichzeitig los'], neben: true, t: 'Der blaue Ball fällt, der rote wird mit 4 m/s waagrecht geworfen. Alle 0,2 s ein Bild: Beide sind immer gleich hoch und landen gleichzeitig.' },
   wurfdrei: { k: ['▶ Alle drei schießen'], neben: true, t: 'Drei Schüsse mit 10 m/s: 45° fliegt am weitesten, 30° und 60° gleich weit.' },
+  schieben: { k: ['▶ Anschieben'], neben: true, t: 'Gleiche Masse, unten doppelte Kraft: Mias Wagen wird jede Sekunde um 2 m/s schneller, Toms Wagen nur um 1 m/s.' },
+  eislauf: { k: ['Mia mit Rucksack (90 kg)', '▶ Abstoßen'], neben: true, t: 'Tom (60 kg) hat sich von Mia mit Rucksack (90 kg) abgestoßen. Beide gleiten weg, Mia langsamer.' },
+  federdia: { k: ['▶ Affen anhängen'], neben: true, t: 'Fünf Zwergseidenäffchen zu je 1 N. Federende und Punkt im Diagramm sind immer gleich hoch: 5 cm länger pro Newton.' },
+  wippen: { k: ['▶ Rutschen'], neben: true, t: 'Mia (600 N) sitzt 1 m, Tom (400 N) 1,5 m von der Mitte: Beide Drehmomente sind 600 N·m, die Wippe steht waagrecht.' },
   ueberholen: { k: [], ms: 9500, t: 'Die Erde (innen) überholt den Mars. Oben: wo der Mars dabei vor den Sternen zu sehen ist. Gleiche Nummern gehören zusammen. Bei 4 bis 6 läuft er scheinbar rückwärts.' },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
