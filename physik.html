@@ -12975,24 +12975,21 @@ const BILDER={
   svg(){return bmBaumAb({L:66,R:436,y0:30,dy:84,kopf:['1. Wurf','2. Wurf'],endKopf:'P',endDy:42,
     wurzel:{c:[bmK('6',['1','6'],[bmK('6',['1','6'],null,{hl:true,end:['1','36']}),bmK('keine 6',['5','6'])],{hl:true}),
                bmK('keine 6',['5','6'],[bmK('6',['1','6']),bmK('keine 6',['5','6'])])]}})}},
- pyramide:{neben:true,w:430,h:300,alt:'Eine Pyramide mit quadratischer Grundfläche, 6 m lang und 6 m breit, und 6 m hoch. In der Höhe x ist sie waagrecht durchgeschnitten: Der Querschnitt ist ein violett gefärbtes Quadrat mit der Seitenlänge 6 − x.',
-  unter:'Pyramide mit quadratischer Grundfläche 6 m × 6 m und Höhe 6 m. In der Höhe x ist der Querschnitt ein Quadrat mit der Seitenlänge 6 − x.',
-  svg(){const s=36,P=(X,Y,Z)=>[280+s*(X+0.42*Y),284-s*(Z+0.28*Y)],A=P(-3,-3,0),B=P(3,-3,0),C=P(3,3,0),D=P(-3,3,0),S=P(0,0,6),O=P(0,0,0),z=2,a=P(-2,-2,z),b=P(2,-2,z),c=P(2,2,z),d=P(-2,2,z),M=P(0,0,z);
-   const L=(p,q,col,w,da)=>svgL(p[0],p[1],q[0],q[1],col,w,da),poly=(pts,f,op,st,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" fill-opacity="${op}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
+ pyramide:{neben:true,w:440,h:346,alt:'Eine Pyramide mit quadratischer Grundfläche, 6 m lang und 6 m breit, und 12 m hoch. In der Höhe x ist sie waagrecht durchgeschnitten: Der Querschnitt ist ein violett gefärbtes Quadrat, seine Seitenlänge s ist gesucht.',
+  unter:'Pyramide mit quadratischer Grundfläche 6 m × 6 m und Höhe 12 m. Violett: der Querschnitt in der Höhe x.',
+  svg(){const cx=236,y0=292,h=32,v=23,P=(X,Y,Z)=>[cx+h*(X+0.42*Y),y0-v*Z-h*0.28*Y],A=P(-3,-3,0),B=P(3,-3,0),C=P(3,3,0),D=P(-3,3,0),S=P(0,0,12),O=P(0,0,0),z=4,a=P(-2,-2,z),b=P(2,-2,z),c=P(2,2,z),d=P(-2,2,z),M=P(0,0,z),R='#c0392b',U='#1f4e9e',V='#8e24aa';
+   const L=(p,q,col,w,da)=>svgL(p[0],p[1],q[0],q[1],col,w,da),poly=(pts,f,op,st,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" fill-opacity="${op}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`,pkt=(p,f)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="${f}"/>`;
    let o=poly([A,B,S],'#f5deb3',0.45)+poly([B,C,S],'#e8c587',0.45);
-   o+=L(A,D,'#8d6e63',1.6,'6 5')+L(D,C,'#8d6e63',1.6,'6 5')+L(D,S,'#8d6e63',1.6,'6 5');
-   o+=poly([a,b,c,d],'#ce93d8',0.55,'#8e24aa',2.2);
-   o+=L(S,O,'#c0392b',2,'7 5')+`<circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="3" fill="#c0392b"/><circle cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="3" fill="#c0392b"/>`;
-   o+=L(A,B,'#6d4c41',2.6)+L(B,C,'#6d4c41',2.6)+L(A,S,'#6d4c41',2.6)+L(B,S,'#6d4c41',2.6)+L(C,S,'#6d4c41',2.6);
-   /* Maß x neben der Höhe */
-   const xm=O[0]+16;o+=maszPf(xm,O[1],xm,M[1],'#1f4e9e')+svgL(xm-5,O[1],xm+5,O[1],'#1f4e9e',1.8)+svgL(xm-5,M[1],xm+5,M[1],'#1f4e9e',1.8);
-   o+=svgT(xm+8,(O[1]+M[1])/2+12,'x',{s:20,b:1,c:'#1f4e9e',bg:'#fff'});
-   const hm=O[0]-16;o+=maszPf(hm,O[1],hm,S[1],'#c0392b')+svgL(hm-5,O[1],hm+5,O[1],'#c0392b',1.8)+svgL(hm-5,S[1],hm+5,S[1],'#c0392b',1.8);
-   o+=svgT(hm-8,(O[1]+S[1])/2-4,'6 m',{s:16,b:1,a:'end',c:'#c0392b',bg:'#fff'});
-   o+=svgT((A[0]+B[0])/2,A[1]+22,'6 m',{s:16,b:1,a:'middle',bg:'#fff'})+svgT((B[0]+C[0])/2+12,(B[1]+C[1])/2+14,'6 m',{s:16,b:1,bg:'#fff'});
-   o+=svgT((a[0]+b[0])/2-14,a[1]+20,'6 − x',{s:17,b:1,a:'middle',c:'#8e24aa',bg:'#fff'});
-   const q=[(a[0]+d[0])/2,(a[1]+d[1])/2];o+=svgL(118,q[1]-4,q[0]-4,q[1],'#8e24aa',1.5)+svgT(22,q[1],'Querschnitt',{s:16,b:1,c:'#8e24aa'});
-   return `<g transform="translate(-14,-48)">${o}</g>`}},
+   o+=L(A,D,'#8d6e63',1.6,'6 5')+L(D,C,'#8d6e63',1.6,'6 5')+L(D,S,'#8d6e63',1.6,'6 5')+poly([a,b,c,d],'#ce93d8',0.55,V,2.2);
+   /* Hilfslinien zu Spitze, Fußpunkt und Schnitthöhe */
+   const xl=cx-166,xr=cx+164;
+   o+=L(S,[xl-8,S[1]],R,1.5,'5 4')+L(O,[xl-8,O[1]],R,1.5,'5 4')+L(M,[xr+8,M[1]],U,1.5,'5 4')+L(O,[xr+8,O[1]],U,1.5,'5 4');
+   o+=L(A,B,'#6d4c41',2.6)+L(B,C,'#6d4c41',2.6)+L(A,S,'#6d4c41',2.6)+L(B,S,'#6d4c41',2.6)+L(C,S,'#6d4c41',2.6)+pkt(O,'#222')+pkt(M,V);
+   o+=maszPf(xl,O[1],xl,S[1],R)+svgT(xl-9,(O[1]+S[1])/2+6,'12 m',{s:19,b:1,a:'end',c:R})+maszPf(xr,O[1],xr,M[1],U)+svgT(xr+10,(O[1]+M[1])/2+6,'x',{s:20,b:1,c:U});
+   o+=svgT((A[0]+B[0])/2,A[1]+22,'6 m',{s:18,b:1,a:'middle',bg:'#fff'})+svgT((B[0]+C[0])/2+9,(B[1]+C[1])/2+24,'6 m',{s:18,b:1,bg:'#fff'});
+   o+=svgT((a[0]+b[0])/2+14,a[1]+21,'s = ?',{s:18,b:1,a:'middle',c:V,bg:'#fff'});
+   const q=[(b[0]+c[0])/2-8,(b[1]+c[1])/2-9];o+=svgL(cx+112,y0-158,q[0],q[1],V,1.5)+svgT(cx+92,y0-165,'Querschnitt',{s:18,b:1,c:V});
+   return o}},
 
  kegel:{alt:'Kegel mit Radius r der Grundfläche und Höhe h von der Spitze zum Mittelpunkt der Grundfläche.',
   unter:'Kegel mit Radius r und Höhe h: V = [[r² · π · h | 3]]',

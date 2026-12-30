@@ -7907,27 +7907,27 @@
    {
     "typ": "text",
     "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\nMit der Formel: [[36 · 12 | 3]] = 144 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 12 = 432. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.",
     "graphs": [
      {
       "x": "x in m",
       "y": "A in m²",
       "xmin": 0,
-      "xmax": 7,
-      "xstep": 1,
+      "xmax": 14,
+      "xstep": 2,
       "ymin": 0,
       "ymax": 40,
       "ystep": 10,
       "neben": true,
       "kurven": [
        {
-        "name": "A(x) = (6 − x)²",
-        "f": "(6-x)^2",
+        "name": "A(x) = (6 − 0,5x)²",
+        "f": "(6-0.5*x)^2",
         "von": 0,
-        "bis": 6,
+        "bis": 12,
         "fuell": {
          "von": 0,
-         "bis": 6,
+         "bis": 12,
          "farbe": "#2ecc71",
          "deck": 0.35
         }
@@ -7940,11 +7940,11 @@
           36
          ],
          [
-          6,
+          12,
           36
          ],
          [
-          6,
+          12,
           0
          ]
         ],
@@ -7954,13 +7954,13 @@
       ],
       "marken": [
        {
-        "x": 1.3,
+        "x": 2.6,
         "y": 8,
-        "t": "72",
+        "t": "144",
         "punkt": false
        }
       ],
-      "unter": "Grün: das Volumen der Pyramide (72). Violett: das Volumen eines Quaders, 36 · 6 = 216."
+      "unter": "Grün: das Volumen der Pyramide (144). Violett: das Volumen eines Quaders, 36 · 12 = 432."
      }
     ]
    },

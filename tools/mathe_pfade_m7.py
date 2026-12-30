@@ -1214,11 +1214,11 @@ g_glas = {'x': 'x in cm', 'y': 'A in cm²', 'xmin': 0, 'xmax': 12, 'xstep': 2, '
           'kurven': [{'name': 'A = 30', 'f': '30', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 10, 'farbe': GRUEN, 'deck': 0.35}}],
           'marken': [{'x': 5, 'y': 15, 't': '30 · 10 = 300', 'punkt': False}],
           'unter': 'Querschnittsfläche des Glases in jeder Höhe x'}
-g_pyr = {'x': 'x in m', 'y': 'A in m²', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 0, 'ymax': 40, 'ystep': 10, 'neben': True,
-         'kurven': [{'name': 'A(x) = (6 − x)²', 'f': '(6-x)^2', 'von': 0, 'bis': 6, 'fuell': {'von': 0, 'bis': 6, 'farbe': GRUEN, 'deck': 0.35}},
-                    {'name': 'Quader', 'p': [[0, 36], [6, 36], [6, 0]], 'farbe': '#8e24aa', 'strich': '7 5'}],
-         'marken': [{'x': 1.3, 'y': 8, 't': '72', 'punkt': False}],
-         'unter': 'Grün: das Volumen der Pyramide (72). Violett: das Volumen eines Quaders, 36 · 6 = 216.'}
+g_pyr = {'x': 'x in m', 'y': 'A in m²', 'xmin': 0, 'xmax': 14, 'xstep': 2, 'ymin': 0, 'ymax': 40, 'ystep': 10, 'neben': True,
+         'kurven': [{'name': 'A(x) = (6 − 0,5x)²', 'f': '(6-0.5*x)^2', 'von': 0, 'bis': 12, 'fuell': {'von': 0, 'bis': 12, 'farbe': GRUEN, 'deck': 0.35}},
+                    {'name': 'Quader', 'p': [[0, 36], [12, 36], [12, 0]], 'farbe': '#8e24aa', 'strich': '7 5'}],
+         'marken': [{'x': 2.6, 'y': 8, 't': '144', 'punkt': False}],
+         'unter': 'Grün: das Volumen der Pyramide (144). Violett: das Volumen eines Quaders, 36 · 12 = 432.'}
 
 T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.
 
@@ -1261,7 +1261,7 @@ Beim Volumen ist es genauso: Bei **veränderlicher Querschnittsfläche** musst d
 
 T('Woher kommt das Drittel?', """Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**
 
-Rechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.
+Rechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.
 
 [[Bild pyramide]]
 
@@ -1269,23 +1269,24 @@ Rechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe is
 
 [[Klick]]
 
-Der Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.
+Der Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:
 
-~ A(x) = (6 − x)²
+~ s = 6 − 0,5x
+~ A(x) = (6 − 0,5x)²
 
 **Wie groß ist das Volumen?**
 
 [[Klick]]
 
-~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³
+~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³
 
-Mit der Formel: [[36 · 6 | 3]] = 72 ✓
+Mit der Formel: [[36 · 12 | 3]] = 144 ✓
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Im Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.""", [g_pyr])
+Im Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 12 = 432. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.""", [g_pyr])
 
 A('Übung 1', ['m7-vi-trog', 'm7-vi-silo', 'm7-vi-ausdruck'])
 
