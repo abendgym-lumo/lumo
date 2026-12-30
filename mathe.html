@@ -788,6 +788,7 @@ function gSkala(g){const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;const
 /* Teilstriche: Liste (xticks/yticks, Beschriftung xlab/ylab), bei log Zehnerpotenzen, sonst gleichmäßig */
 const gTicks=(a,b,st,log,list)=>{if(list)return list.map(Number);const o=[];if(log){for(let k=Math.ceil(Math.log10(a)-1e-9);k<=Math.floor(Math.log10(b)+1e-9);k++)o.push(10**k);return o}for(let v=a;v<=b+1e-9;v+=st)o.push(v);return o};
 const pot10=v=>{const k=Math.round(Math.log10(v));return Math.abs(10**k-v)<1e-9*v&&(k<-2||k>3)?`10<tspan dy="-6" font-size="10">${String(k).replace('-','−')}</tspan>`:null};
+const yBruch=(t,x,y)=>{const[z,n]=t.split('/');return`<text x="${x}" y="${(y-3.5).toFixed(1)}" text-anchor="middle">${z}</text><line x1="${x-9}" y1="${y.toFixed(1)}" x2="${x+9}" y2="${y.toFixed(1)}" stroke="#222" stroke-width="1.1"/><text x="${x}" y="${(y+13.5).toFixed(1)}" text-anchor="middle">${n}</text>`}; /* patch362 */
 /* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,xlog?,ylog?,xrev?,xticks?,xlab?,yticks?,ylab?,kurven:[{p:[[x,y,farbe?],…],nur?,r?}|{f:'…x…',von?,bis?},…], name?}
    nur:true zeichnet nur Punkte (z. B. Sterne im HRD), ein dritter Wert je Punkt ist seine Farbe. */
 /* patch39: Kurve in Stücke teilen, die im Bereich y0…y1 liegen; am Rand wird genau abgeschnitten.
@@ -854,7 +855,7 @@ function graphSVG(g,vals,opt){
   const nf=v=>de(+(+v).toPrecision(6));let o='';
   const xs=+g.xstep||((x1-x0)/5),ys=+g.ystep||((y1-y0)/5);
   gTicks(x0,x1,xs,g.xlog,g.xticks).forEach((v,i)=>{const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${g.yrev?T-10:Hh-B+18}" text-anchor="middle">${g.xlab?esc(g.xlab[i]??''):(g.xlog&&pot10(v))||nf(v)}</text>`});
-  gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`});
+  gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/>${g.ylab&&/^\d+\/\d+$/.test(g.ylab[i]||'')?yBruch(g.ylab[i],L-17,+py):`<text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`}`});
   const ax0=g.ylog?y0:Math.min(Math.max(0,y0),y1),axX=g.xlog||g.xrev?L:X(Math.min(Math.max(0,x0),x1));
   o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${axX}" y1="${Hh-B}" x2="${axX}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
   /* Klick-Aufgabe: richtige Bereiche (grün) im Hintergrund */
@@ -9182,7 +9183,7 @@ const BANK=[
  {text:'Die 3 Fragen werden nacheinander gestellt. Wie viele verschiedene Abläufe gibt es, wenn auch die Reihenfolge der Fragen zählt?',f:'1320',u:'',pkt:1,lsg:'12 · 11 · 10 = 1320\nOder: Jede der 220 Kombinationen lässt sich auf 3! = 6 Arten anordnen: 220 · 6 = 1320',err:[['220','Das sind die Kombinationen ohne Reihenfolge. Jede lässt sich noch auf 3! = 6 Arten anordnen.'],['1728','12 · 12 · 12 würde erlauben, dass dieselbe Frage mehrmals gestellt wird.']]}],
  hint:'Reihenfolge egal: Binomialkoeffizient. Wahrscheinlichkeit: [[günstige | mögliche]].'},
 /* --- Diskrete Verteilungen --- */
-{id:'m6-v-fehlend',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Fehlende Wahrscheinlichkeit',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Die Wahrscheinlichkeit p ist unbekannt.\n| k | 0 | 1 | 2 |\n| P(X = k) | {a} | {b} | p |\nBerechne p.',vars:{a:{w:[0.1,0.2,0.3]},b:{w:[0.3,0.4,0.5]}},f:'1-a-b',u:'',hint:'Alle Wahrscheinlichkeiten zusammen ergeben 1.',lsg:'{a} + {b} + p = 1\np = 1 − {a} − {b} = {=ERG}',err:[['a+b','Das ist P(X ≤ 1). Gesucht ist der Rest auf 1.']]},
+{id:'m6-v-fehlend',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Fehlende Wahrscheinlichkeit',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Die Wahrscheinlichkeit p ist unbekannt.\n| k | 0 | 1 | 2 |\n| P(X = k) | {a} | {b} | p |\nBerechne p.',vars:{a:{w:[0.1,0.2,0.3]},b:{w:[0.5,0.6]}},f:'1-a-b',u:'',hint:'Alle Wahrscheinlichkeiten zusammen ergeben 1.',lsg:'{a} + {b} + p = 1\np = 1 − {a} − {b} = {=ERG}',err:[['a+b','Das ist P(X ≤ 1). Gesucht ist der Rest auf 1.']]},
 {id:'m6-v-erwartung',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Erwartungswert berechnen',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X.\n| k | 1 | 2 | 3 | Σ |\n| P(X = k) | {p1} | {p2} | {=1-p1-p2} | 1 |\nBerechne E(X).',vars:{p1:{w:[0.2,0.3,0.5]},p2:{w:[0.2,0.4]}},bed:'p1+p2<1',f:'p1+2*p2+3*(1-p1-p2)',u:'',hint:'E(X) = 1 · P(X = 1) + 2 · P(X = 2) + 3 · P(X = 3)',lsg:'E(X) = 1 · {p1} + 2 · {p2} + 3 · {=1-p1-p2} = {=ERG}',err:[['2','Das ist der Mittelwert von 1, 2 und 3 ohne Gewichtung.']]},
 {id:'m6-v-spiel',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Würfelspiel',text:'Ein Spiel kostet 2 € Einsatz. Man würfelt einmal: Bei einer Sechs bekommt man {aus} € ausbezahlt, sonst nichts. Berechne den Erwartungswert des Gewinns (Auszahlung minus Einsatz) und gib ihn mit Einheit an.',vars:{aus:{w:[6,9,12]}},f:'aus/6-2',u:'',eh:'€',hint:'E(Gewinn) = E(Auszahlung) − Einsatz. E(Auszahlung) = {aus} · [[1 | 6]].',lsg:'E(Auszahlung) = {aus} · [[1 | 6]] = {=aus/6} €. E(Gewinn) = {=aus/6} − 2 = {=ERG} €. Ist der Wert 0, ist das Spiel fair.',err:[['aus/6','Das ist die erwartete Auszahlung. Der Einsatz muss noch abgezogen werden.']]},
 {id:'m6-v-fair',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Faires Spiel',text:'Wann heißt ein Glücksspiel fair?',opts:['wenn der Erwartungswert des Gewinns 0 ist','wenn man genauso oft gewinnt wie verliert','wenn jeder Ausgang gleich wahrscheinlich ist','wenn der Einsatz kleiner ist als der Hauptgewinn'],fb:['','Man kann selten gewinnen und trotzdem fair spielen, wenn der Gewinn entsprechend hoch ist.','Das beschreibt ein Laplace-Experiment, nicht ein faires Spiel.','Auch dann kann man auf lange Sicht Geld verlieren.'],hint:'Denke an „auf lange Sicht“.',lsg:'Fair heißt: Auf lange Sicht gewinnt und verliert niemand etwas, E(Gewinn) = 0.'},
@@ -9215,11 +9216,11 @@ const BANK=[
  fe:{0:[['150','Das ist der Winkel. Teile noch durch 360°.'],['1/3','Bei drei Feldern ist nicht jedes gleich wahrscheinlich. Entscheidend ist der Winkel.']],1:[['120','Das ist der Winkel. Teile noch durch 360°.']],2:[['90','Das ist der Winkel. Teile noch durch 360°.']]},
  hint:'Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis: Winkel : 360°. Kontrolliere mit dem Summencheck.',
  lsg:'P(X = 0) = [[150 | 360]] = [[5 | 12]] ≈ 0,417\nP(X = 1) = [[120 | 360]] = [[1 | 3]] ≈ 0,333\nP(X = 4) = [[90 | 360]] = [[1 | 4]] = 0,25\nSummencheck: [[5 | 12]] + [[4 | 12]] + [[3 | 12]] = [[12 | 12]] = 1'},
-{id:'m6-zv-param',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Verteilung mit Parameter',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Dabei ist a eine Zahl.\n| k | 0 | 1 | 2 | 3 |\n| P(X = k) | 0,1 | a | 2a | 0,3 |\nBestimme a.',
- tab:[['a + 2a = 3a =','?0,6'],['a =','?0,2'],['P(X = 2) =','?0,4'],['P(X ≥ 2) =','?0,7']],formel:true,
- fol:{1:'c0/3',2:'2*c1',3:'c2+0.3'},
- fb:['Alle Wahrscheinlichkeiten zusammen ergeben 1: 0,1 + 3a + 0,3 = 1.','Teile durch 3.','P(X = 2) = 2a','P(X ≥ 2) = P(X = 2) + P(X = 3)'],
- fe:{0:[['1.4','Die bekannten Wahrscheinlichkeiten werden von 1 abgezogen: 3a = 1 − 0,1 − 0,3.']],1:[['0.6','Das ist 3a. Teile noch durch 3.']],2:[['0.2','Das ist a. Gesucht ist P(X = 2) = 2a.']],3:[['0.4','Das ist nur P(X = 2). Dazu kommt P(X = 3) = 0,3.']]},
+{id:'m6-zv-param',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Verteilung mit Parameter',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Dabei ist a eine Zahl.\n| k | 0 | 1 | 2 | 3 |\n| P(X = k) | 0,1 | a | 2a | 0,3 |\nBerechne a und die beiden Wahrscheinlichkeiten.',
+ tab:[['a =','?0,2'],['P(X = 2) =','?0,4'],['P(X ≥ 2) =','?0,7']],formel:true,
+ fol:{1:'2*c0',2:'c1+0.3'},
+ fb:['Alle Wahrscheinlichkeiten zusammen ergeben 1.','P(X = 2) = 2a','P(X ≥ 2) = P(X = 2) + P(X = 3)'],
+ fe:{0:[['0.6','Das ist 3a. Teile noch durch 3.'],['0.3','a und 2a sind zusammen 3a, nicht 2a.']],1:[['0.2','Das ist a. Gesucht ist P(X = 2) = 2a.']],2:[['0.4','Das ist nur P(X = 2). Dazu kommt P(X = 3) = 0,3.']]},
  hint:'Die Summe aller Wahrscheinlichkeiten ist 1.',
  lsg:'0,1 + a + 2a + 0,3 = 1 | − 0,4\n3a = 0,6 | : 3\na = 0,2\nP(X = 2) = 2a = 0,4\nP(X ≥ 2) = 0,4 + 0,3 = 0,7'},
 {id:'m6-zv-wertemenge',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Wertemenge angeben',text:'Eine Münze wird dreimal geworfen. X ist die Anzahl der Würfe mit „Kopf“. Welche Menge ist die Wertemenge W von X?',
@@ -9264,10 +9265,10 @@ const BANK=[
  hint:'Gewinn heißt G > 0. Für E(G) jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und addieren.',
  lsg:'P(G > 0) = [[75 + 15 + 1 | 216]] = [[91 | 216]] ≈ 0,42: Weniger als jeder Zweite gewinnt, die Werbung stimmt nicht.\nE(G) = [[−125 + 75 + 30 + 3 | 216]] = −[[17 | 216]] ≈ −0,079\nAuf lange Sicht verliert man rund 8 Cent pro Runde, in 1000 Runden also ungefähr 79 €.'},
 {id:'m6-ew-fair-param',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Faires Würfelspiel',text:'Ein Würfelspiel kostet 2 € Einsatz. Bei einer Sechs bekommt man 8 € ausbezahlt, bei einer Fünf a €, sonst nichts. X ist die Auszahlung in Euro. Für welches a ist das Spiel fair?',
- tab:[['E(X) als Term mit a =','?T:a:8/6+a/6'],['Bedingung für ein faires Spiel: E(X) =','?2'],['a =','?4','€'],['E(Gewinn), wenn bei einer Fünf nur 1 € ausbezahlt wird =','?−0,5','€']],formel:true,gen:[0,0,0.01,0.01],
- fol:{2:'(c1-c0(0))/(c0(1)-c0(0))',3:'c0(1)-c1'},
- fb:['Jeder Betrag mal seine Wahrscheinlichkeit [[1 | 6]], dann addieren. Bei 1 bis 4 gibt es 0 €.','Fair heißt: Die erwartete Auszahlung ist so groß wie der Einsatz.','Löse [[8 | 6]] + [[a | 6]] = 2.','E(Gewinn) = E(X) − Einsatz'],
- fe:{0:[['8/6+a/6-2','Das ist schon der Gewinn. Gefragt ist zuerst die Auszahlung E(X).'],['8+a','Jeder Betrag wird mit seiner Wahrscheinlichkeit [[1 | 6]] multipliziert.']],1:[['0','E(Gewinn) = 0 ist richtig gedacht. Für die Auszahlung X heißt das E(X) = Einsatz.']],2:[['12','Die 8 € bei einer Sechs zählen mit: [[8 | 6]] + [[a | 6]] = 2.']],3:[['1.5','Das ist die erwartete Auszahlung. Ziehe noch den Einsatz von 2 € ab.'],['0.5','Man verliert im Mittel, der Gewinn ist also negativ: −0,5.']]},
+ tab:[['E(X) als Term mit a =','?T:a:8/6+a/6'],['a =','?4','€'],['E(Gewinn), wenn bei einer Fünf nur 1 € ausbezahlt wird =','?−0,5','€']],formel:true,gen:[0,0.01,0.01],
+ fol:{1:'(2-c0(0))/(c0(1)-c0(0))',2:'c0(1)-2'},
+ fb:['Jeder Betrag mal seine Wahrscheinlichkeit [[1 | 6]], dann addieren. Bei 1 bis 4 gibt es 0 €.','Fair heißt: Die erwartete Auszahlung ist so groß wie der Einsatz.','E(Gewinn) = E(X) − Einsatz'],
+ fe:{0:[['8/6+a/6-2','Das ist schon der Gewinn. Gefragt ist zuerst die Auszahlung E(X).'],['8+a','Jeder Betrag wird mit seiner Wahrscheinlichkeit [[1 | 6]] multipliziert.']],1:[['-8','Fair heißt E(Gewinn) = 0. Für die Auszahlung X heißt das E(X) = Einsatz.'],['12','Die 8 € bei einer Sechs zählen mit: [[8 | 6]] + [[a | 6]] = 2.']],2:[['1.5','Das ist die erwartete Auszahlung. Ziehe noch den Einsatz von 2 € ab.'],['0.5','Man verliert im Mittel, der Gewinn ist also negativ: −0,5.']]},
  hint:'Fair: E(Gewinn) = 0, also E(X) = Einsatz.',
  lsg:'E(X) = 8 · [[1 | 6]] + a · [[1 | 6]] = [[8 + a | 6]]\nFair: [[8 + a | 6]] = 2 | · 6\n8 + a = 12 | − 8\na = 4\nMit a = 1: E(X) = [[9 | 6]] = 1,5, E(Gewinn) = 1,5 − 2 = −0,5. Man verliert im Mittel 0,50 € pro Spiel.'},
 {id:'m6-ew-rubbellos',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Rubbellos',text:'Ein Rubbellos kostet 2 €. X ist der Betrag in Euro, der auf dem Los steht. Er hat diese Wahrscheinlichkeitsverteilung:\n| k | 0 | 2 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\nRunde σ auf zwei Nachkommastellen. Du darfst Technologie verwenden.',
@@ -19268,8 +19269,27 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "xmax": 13,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 0.2,
-      "ystep": 0.05,
+      "ymax": 0.19444444444444445,
+      "yticks": [
+       0.0,
+       0.027777777777777776,
+       0.05555555555555555,
+       0.08333333333333333,
+       0.1111111111111111,
+       0.1388888888888889,
+       0.16666666666666666,
+       0.19444444444444445
+      ],
+      "ylab": [
+       "0",
+       "1/36",
+       "",
+       "",
+       "",
+       "",
+       "6/36",
+       ""
+      ],
       "kurven": [
        {
         "stab": true,
@@ -19343,7 +19363,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Alle Wahrscheinlichkeiten ergeben zusammen 1, also geht es kürzer mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.\n\n~ P(X ≥ 4) = 1 − P(X ≤ 3)\n~ = 1 − ([[1 | 36]] + [[2 | 36]])\n~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ a | X < a |\n> | X > a | X ≤ a |\n> | mindestens ein Treffer | kein Treffer |"
+    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, das sind aber 9 Summanden:\n\n~ P(X ≥ 4) = P(X = 4) + P(X = 5) + … + P(X = 12)\n\nKürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, also X = 2 oder X = 3. Alle Wahrscheinlichkeiten zusammen ergeben 1:\n\n~ P(X ≥ 4) = 1 − P(X ≤ 3)\n~ = 1 − ([[1 | 36]] + [[2 | 36]])\n~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ a | X < a |\n> | X > a | X ≤ a |\n> | mindestens ein Treffer | kein Treffer |"
    },
    {
     "typ": "aufgaben",

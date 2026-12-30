@@ -788,6 +788,7 @@ function gSkala(g){const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;const
 /* Teilstriche: Liste (xticks/yticks, Beschriftung xlab/ylab), bei log Zehnerpotenzen, sonst gleichmäßig */
 const gTicks=(a,b,st,log,list)=>{if(list)return list.map(Number);const o=[];if(log){for(let k=Math.ceil(Math.log10(a)-1e-9);k<=Math.floor(Math.log10(b)+1e-9);k++)o.push(10**k);return o}for(let v=a;v<=b+1e-9;v+=st)o.push(v);return o};
 const pot10=v=>{const k=Math.round(Math.log10(v));return Math.abs(10**k-v)<1e-9*v&&(k<-2||k>3)?`10<tspan dy="-6" font-size="10">${String(k).replace('-','−')}</tspan>`:null};
+const yBruch=(t,x,y)=>{const[z,n]=t.split('/');return`<text x="${x}" y="${(y-3.5).toFixed(1)}" text-anchor="middle">${z}</text><line x1="${x-9}" y1="${y.toFixed(1)}" x2="${x+9}" y2="${y.toFixed(1)}" stroke="#222" stroke-width="1.1"/><text x="${x}" y="${(y+13.5).toFixed(1)}" text-anchor="middle">${n}</text>`}; /* patch362 */
 /* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,xlog?,ylog?,xrev?,xticks?,xlab?,yticks?,ylab?,kurven:[{p:[[x,y,farbe?],…],nur?,r?}|{f:'…x…',von?,bis?},…], name?}
    nur:true zeichnet nur Punkte (z. B. Sterne im HRD), ein dritter Wert je Punkt ist seine Farbe. */
 /* patch39: Kurve in Stücke teilen, die im Bereich y0…y1 liegen; am Rand wird genau abgeschnitten.
@@ -854,7 +855,7 @@ function graphSVG(g,vals,opt){
   const nf=v=>de(+(+v).toPrecision(6));let o='';
   const xs=+g.xstep||((x1-x0)/5),ys=+g.ystep||((y1-y0)/5);
   gTicks(x0,x1,xs,g.xlog,g.xticks).forEach((v,i)=>{const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${g.yrev?T-10:Hh-B+18}" text-anchor="middle">${g.xlab?esc(g.xlab[i]??''):(g.xlog&&pot10(v))||nf(v)}</text>`});
-  gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`});
+  gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/>${g.ylab&&/^\d+\/\d+$/.test(g.ylab[i]||'')?yBruch(g.ylab[i],L-17,+py):`<text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`}`});
   const ax0=g.ylog?y0:Math.min(Math.max(0,y0),y1),axX=g.xlog||g.xrev?L:X(Math.min(Math.max(0,x0),x1));
   o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${axX}" y1="${Hh-B}" x2="${axX}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
   /* Klick-Aufgabe: richtige Bereiche (grün) im Hintergrund */

@@ -6391,8 +6391,27 @@
       "xmax": 13,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 0.2,
-      "ystep": 0.05,
+      "ymax": 0.19444444444444445,
+      "yticks": [
+       0.0,
+       0.027777777777777776,
+       0.05555555555555555,
+       0.08333333333333333,
+       0.1111111111111111,
+       0.1388888888888889,
+       0.16666666666666666,
+       0.19444444444444445
+      ],
+      "ylab": [
+       "0",
+       "1/36",
+       "",
+       "",
+       "",
+       "",
+       "6/36",
+       ""
+      ],
       "kurven": [
        {
         "stab": true,
@@ -6466,7 +6485,7 @@
    {
     "typ": "text",
     "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Alle Wahrscheinlichkeiten ergeben zusammen 1, also geht es kürzer mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.\n\n~ P(X ≥ 4) = 1 − P(X ≤ 3)\n~ = 1 − ([[1 | 36]] + [[2 | 36]])\n~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ a | X < a |\n> | X > a | X ≤ a |\n> | mindestens ein Treffer | kein Treffer |"
+    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, das sind aber 9 Summanden:\n\n~ P(X ≥ 4) = P(X = 4) + P(X = 5) + … + P(X = 12)\n\nKürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, also X = 2 oder X = 3. Alle Wahrscheinlichkeiten zusammen ergeben 1:\n\n~ P(X ≥ 4) = 1 − P(X ≤ 3)\n~ = 1 − ([[1 | 36]] + [[2 | 36]])\n~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ a | X < a |\n> | X > a | X ≤ a |\n> | mindestens ein Treffer | kein Treffer |"
    },
    {
     "typ": "aufgaben",

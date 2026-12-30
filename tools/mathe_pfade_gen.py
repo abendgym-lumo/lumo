@@ -1715,7 +1715,7 @@ Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):
 
 **Denkfalle:** Mit [[1 | 11]] für jede Augensumme zu rechnen, ist falsch.""")
 
-g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':0.2,'ystep':0.05,
+g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':7/36,'yticks':[i/36 for i in range(8)],'ylab':['0','1/36','','','','','6/36',''],
   'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
   'neben':True,'unter':'Stabdiagramm der Augensumme X zweier Würfel'}
 T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**
@@ -1769,7 +1769,11 @@ T('Das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens
 
 [[Klick]]
 
-Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Alle Wahrscheinlichkeiten ergeben zusammen 1, also geht es kürzer mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
+Addieren geht, das sind aber 9 Summanden:
+
+~ P(X ≥ 4) = P(X = 4) + P(X = 5) + … + P(X = 12)
+
+Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, also X = 2 oder X = 3. Alle Wahrscheinlichkeiten zusammen ergeben 1:
 
 ~ P(X ≥ 4) = 1 − P(X ≤ 3)
 ~ = 1 − ([[1 | 36]] + [[2 | 36]])
