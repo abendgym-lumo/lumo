@@ -849,11 +849,11 @@ T('Die graphische Ableitungstabelle',"""Aus Grad 3 wurde eine Parabel. **Wie geh
 
 [[Klick]]
 
-| | Zahl vor x³ positiv | Zahl vor x³ negativ | |
-| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] | [[Skizze pfeil-grad]] |
-| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] | [[++]] [[Skizze pfeil-grad]] |
-| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] | [[++]] [[Skizze pfeil-grad]] |
-| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] | |""")
+| | Zahl vor x³ positiv | Zahl vor x³ negativ |
+| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] |
+| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] |
+| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] |
+| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] |""")
 
 T('Besondere Stellen von f und f′',"""**Welche besonderen Stellen von f und f′ gehören zusammen?**
 

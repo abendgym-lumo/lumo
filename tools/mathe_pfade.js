@@ -5582,7 +5582,7 @@
    {
     "typ": "text",
     "titel": "Die graphische Ableitungstabelle",
-    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| | Zahl vor x³ positiv | Zahl vor x³ negativ | |\n| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] | [[Skizze pfeil-grad]] |\n| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] | [[++]] [[Skizze pfeil-grad]] |\n| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] | |"
+    "text": "Aus Grad 3 wurde eine Parabel. **Wie geht es weiter, wenn man immer wieder ableitet?**\n\n[[Klick]]\n\n| | Zahl vor x³ positiv | Zahl vor x³ negativ |\n| f: Grad 3 | [[Skizze ga-p3]] | [[Skizze ga-n3]] |\n| [[+]] f′: Grad 2 | [[++]] [[Skizze ga-p2]] | [[++]] [[Skizze ga-n2]] |\n| [[+]] f″: Grad 1 | [[++]] [[Skizze ga-p1]] | [[++]] [[Skizze ga-n1]] |\n| [[+]] f‴: Grad 0 | [[++]] [[Skizze ga-p0]] | [[++]] [[Skizze ga-n0]] |"
    },
    {
     "typ": "text",

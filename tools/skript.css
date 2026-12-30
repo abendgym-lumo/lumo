@@ -168,10 +168,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]){float:left;margin:0 6mm 1mm 0}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .ptab{margin:0}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) :is(th,td){padding:.5mm 1mm;text-align:center}
-#skBlatt .sk-e .scroll:has(.tpf) .tskz{width:21mm;margin:.6mm auto .5mm}
-#skBlatt .sk-e .scroll:has(.tpf) :is(th,td){padding:.5mm 3mm;text-align:center}#skBlatt .sk-e .scroll:has(.tpf) th:first-child{white-space:nowrap;text-align:left}
-#skBlatt .sk-e .scroll:has(.tpf) tr>:last-child{padding:0}#skBlatt .ptab td:has(.tpf)::before{width:50mm}
-#skBlatt .tpf{left:2mm;gap:2.5mm}#skBlatt .tpf i{width:4.5mm;height:calc(100% - 5mm);border-width:.6mm;border-left:0;border-radius:0 3.5mm 3.5mm 0}#skBlatt .tpf i::after{left:-2mm;bottom:-1.55mm;border-width:1.25mm;border-right-width:2.2mm;border-left:0}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) .tskz{width:21mm;margin:.6mm auto .5mm}
+#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) :is(th,td){padding:.5mm 3mm;text-align:center}#skBlatt .sk-e .scroll:has(svg[aria-label^="Funktion vom Grad 3"]) th:first-child{white-space:nowrap;text-align:left}
 #skBlatt section:has(svg[aria-label^="Graph steigt immer schneller"])+section{clear:both}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) td:nth-child(n+2){width:49mm;box-sizing:border-box}
 #skBlatt .sk-e .scroll:has(svg[aria-label^="Graph steigt immer schneller"]) .tskz{width:23mm;margin:.3mm auto}
