@@ -1819,7 +1819,7 @@ Beide gehen gegen dieselbe Zahl, das Integral:
 
 **Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10).""")
 
-A('Übung 1', ['m7-ni-summen', 'm7-ni-aussage'])
+A('Übung 1', ['m7-ni-summen'])
 
 T('Das Geheimnis der Schreibweise', """Bei n Streifen ist die Summe der Rechtecke
 
@@ -1865,7 +1865,7 @@ In einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist 
 > **Im Kleinen multiplizieren, dann alles addieren**
 > In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte.""")
 
-A('Übung 2', ['m7-ni-schreibweise', 'm7-ni-bedeutung'])
+A('Übung 2', ['m7-ni-bedeutung'])
 
 T('Trapeze statt Rechtecke', """Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.
 
@@ -1923,10 +1923,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen.""")
 
-A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-param', 'm7-ni-st-zuord', 'm7-ni-st-teich'])
+A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-teich'])
 
 PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben, neue Parameteraufgabe im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.',
+              'neu': 'Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.',
               'titel': 'Numerisches Integrieren',
               'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).',
               'schritte': _s})
@@ -2015,7 +2015,7 @@ Genau 3 heißt 3,000…, nicht den kleinsten Bruchteil einer Sekunde mehr oder w
 > ~ P(X = a) = 0
 > Darum ist es egal, ob du < oder ≤ schreibst.""", [g_bim])
 
-A('Übung 1', ['m7-sz-stetig', 'm7-sz-ubahn'])
+A('Übung 1', ['m7-sz-ubahn'])
 
 T('Die Dichtefunktion', """Nicht immer sind alle Werte gleich wahrscheinlich. Ein Paketdienst stellt zwischen 8 und 18 Uhr zu, am häufigsten um die Mittagszeit. X ist die Zeit in Stunden nach 8 Uhr, zu der ein Paket ankommt.
 
@@ -2105,7 +2105,7 @@ Die ganze Fläche muss 1 sein:
 > **Parameter einer Dichtefunktion**
 > Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.""", [g_param9])
 
-A('Übung 3', ['m7-sz-param', 'm7-sz-dichte'])
+A('Übung 3', ['m7-sz-param'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | stetig | jeder Wert eines Intervalls ist möglich |
@@ -2119,10 +2119,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 
 Die wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad.""")
 
-A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-param', 'm7-sz-st-zuord', 'm7-sz-st-akku'])
+A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-akku'])
 
 PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
               'titel': 'Stetige Zufallsvariablen',
               'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
               'schritte': _s})
@@ -2239,7 +2239,7 @@ Außerhalb von 160 g bis 200 g liegen 1 − 0,683 = 0,317. Die Glocke ist symmet
 
 Das sind rund 160 Äpfel.""")
 
-A('Übung 1', ['m7-nv-pendler', 'm7-nv-ablesen', 'm7-nv-eigenschaft'])
+A('Übung 1', ['m7-nv-pendler', 'm7-nv-ablesen'])
 
 T('Wahrscheinlichkeiten mit Technologie', """Äpfel unter 150 g werden zu Saft gepresst. **Wie viel Prozent der Ernte sind das?**
 
@@ -2303,7 +2303,7 @@ Probier alle drei Fälle aus:
 
 **TI-Nspire:** normCdf(untere Grenze, obere Grenze, μ, σ), zum Beispiel normCdf(210, ∞, 180, 20).""", [g_premium, g_schale])
 
-A('Übung 2', ['m7-nv-eier', 'm7-nv-fahrt', 'm7-nv-befehl'])
+A('Übung 2', ['m7-nv-eier'])
 
 T('Grenze gesucht: Quantil', """Die schwersten 10 % der Äpfel kommen in eine Geschenkbox. **Ab welcher Masse ist ein Apfel dabei?**
 
@@ -2382,7 +2382,7 @@ Die Maschine muss auf etwa 1 031 g eingestellt werden.
 > 2. Mit NLöse oder nSolve lösen
 > 3. Mit einer Skizze kontrollieren""", [g_brot])
 
-A('Übung 3', ['m7-nv-quantil', 'm7-nv-intervall', 'm7-nv-param'])
+A('Übung 3', ['m7-nv-quantil', 'm7-nv-param'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |
@@ -2400,10 +2400,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 
 **Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist.""")
 
-A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-param', 'm7-nv-st-zuord', 'm7-nv-st-kerze'])
+A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-kerze'])
 
 PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, neue Parameteraufgabe im Selbsttest. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
+              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
               'titel': 'Normalverteilung',
               'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).',
               'schritte': _s})

@@ -8326,7 +8326,7 @@
   "id": "v-m7-numerisch",
   "m": 7,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben, neue Parameteraufgabe im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.",
+  "neu": "Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.",
   "titel": "Numerisches Integrieren",
   "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).",
   "schritte": [
@@ -8441,8 +8441,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ni-summen",
-     "m7-ni-aussage"
+     "m7-ni-summen"
     ]
    },
    {
@@ -8459,7 +8458,6 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-ni-schreibweise",
      "m7-ni-bedeutung"
     ]
    },
@@ -8590,8 +8588,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ni-st-2aus5",
-     "m7-ni-st-param",
-     "m7-ni-st-zuord",
      "m7-ni-st-teich"
     ]
    }
@@ -8601,7 +8597,7 @@
   "id": "v-m7-stetige-zv",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
   "titel": "Stetige Zufallsvariablen",
   "beschr": "Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.",
   "schritte": [
@@ -8655,7 +8651,6 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-sz-stetig",
      "m7-sz-ubahn"
     ]
    },
@@ -8782,8 +8777,7 @@
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-sz-param",
-     "m7-sz-dichte"
+     "m7-sz-param"
     ]
    },
    {
@@ -8796,8 +8790,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-sz-st-2aus5",
-     "m7-sz-st-param",
-     "m7-sz-st-zuord",
      "m7-sz-st-akku"
     ]
    }
@@ -8807,7 +8799,7 @@
   "id": "v-m7-normalverteilung",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, neue Parameteraufgabe im Selbsttest. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.",
+  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.",
   "titel": "Normalverteilung",
   "beschr": "Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).",
   "schritte": [
@@ -8983,8 +8975,7 @@
     "titel": "Übung 1",
     "aufgaben": [
      "m7-nv-pendler",
-     "m7-nv-ablesen",
-     "m7-nv-eigenschaft"
+     "m7-nv-ablesen"
     ]
    },
    {
@@ -9102,9 +9093,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-nv-eier",
-     "m7-nv-fahrt",
-     "m7-nv-befehl"
+     "m7-nv-eier"
     ]
    },
    {
@@ -9217,7 +9206,6 @@
     "titel": "Übung 3",
     "aufgaben": [
      "m7-nv-quantil",
-     "m7-nv-intervall",
      "m7-nv-param"
     ]
    },
@@ -9231,8 +9219,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-nv-st-2aus5",
-     "m7-nv-st-param",
-     "m7-nv-st-zuord",
      "m7-nv-st-kerze"
     ]
    }

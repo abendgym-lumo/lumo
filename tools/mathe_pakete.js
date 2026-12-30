@@ -1664,12 +1664,14 @@
  {
   "id": "pk-m7-numerisch",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Numerisches Integrieren",
   "beschr": "Passt zum Lernpfad „Numerisches Integrieren“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, mit Messwerten und reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-ni-leicht",
+   "m7-ni-aussage",
+   "m7-ni-schreibweise",
    "m7-pk-ni-1aus5",
    "m7-pk-ni-2aus5",
    "m7-pk-ni-zuord",
@@ -1682,12 +1684,14 @@
  {
   "id": "pk-m7-stetige-zv",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Stetige Zufallsvariablen",
   "beschr": "Passt zum Lernpfad „Stetige Zufallsvariablen“. Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.",
   "aufgaben": [
    "m-sz-luecke",
+   "m7-sz-stetig",
+   "m7-sz-dichte",
    "m7-pk-sz-bus",
    "m7-pk-sz-1aus5",
    "m7-pk-sz-2aus5",
@@ -1698,12 +1702,13 @@
  {
   "id": "pk-m7-normalverteilung",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Normalverteilung",
   "beschr": "Passt zum Lernpfad „Normalverteilung“. Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.",
   "aufgaben": [
    "m-nv-graph",
+   "m7-nv-eigenschaft",
    "m7-pk-nv-naegel",
    "m7-pk-nv-1aus5",
    "m7-pk-nv-2aus5",
@@ -1711,6 +1716,7 @@
    "m7-pk-nv-luecke",
    "m7-pk-nv-technik",
    "m7-pk-nv-quantil",
+   "m7-nv-intervall",
    "m7-pk-nv-reaktion",
    "m7-pk-nv-param"
   ]
