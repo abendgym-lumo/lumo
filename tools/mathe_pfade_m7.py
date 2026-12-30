@@ -1250,27 +1250,14 @@ T('Volumen = Fläche unter dem Graphen', """Eine bauchige Vase wird mit Wasser g
 
 [[Klick]]
 
-Sie sind immer gleich groß.
+Sie sind immer gleich groß. Das kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren.
 
-**Warum ist das so?**
-
-[[Klick]]
-
-Steigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x):
-
-~ ΔV ≈ A(x) · Δx | : Δx
-~ [[ΔV | Δx]] ≈ A(x)
-
-[[Klick]]
-
-Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Darum gilt:
-
-~ [[∫ a bis b]] A(x) dx = V(b) − V(a)
+Beim Volumen ist es genauso: Bei **veränderlicher Querschnittsfläche** musst du integrieren.
 
 > **Volumen aus der Querschnittsfläche**
-> | A | Volumen | Fläche |
-> | konstant | G · h | Rechteck |
-> | verän\u00adderlich | [[∫ a bis b]] A(x) dx | unter dem Graphen |""")
+> | | konstant | verän\u00adderlich |
+> | Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
+> | Volumen | G · h | [[∫ a bis b]] A(x) dx |""")
 
 T('Woher kommt das Drittel?', """Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**
 

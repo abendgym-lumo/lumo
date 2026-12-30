@@ -7902,7 +7902,7 @@
    {
     "typ": "text",
     "titel": "Volumen = Fläche unter dem Graphen",
-    "text": "Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.\n\n**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.\n\n[[Animation vasefuellen]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nSteigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x):\n\n~ ΔV ≈ A(x) · Δx | : Δx\n~ [[ΔV | Δx]] ≈ A(x)\n\n[[Klick]]\n\nFür Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Darum gilt:\n\n~ [[∫ a bis b]] A(x) dx = V(b) − V(a)\n\n> **Volumen aus der Querschnittsfläche**\n> | A | Volumen | Fläche |\n> | konstant | G · h | Rechteck |\n> | verän­derlich | [[∫ a bis b]] A(x) dx | unter dem Graphen |"
+    "text": "Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.\n\n**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.\n\n[[Animation vasefuellen]]\n\n[[Klick]]\n\nSie sind immer gleich groß. Das kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren.\n\nBeim Volumen ist es genauso: Bei **veränderlicher Querschnittsfläche** musst du integrieren.\n\n> **Volumen aus der Querschnittsfläche**\n> | | konstant | verän­derlich |\n> | Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n> | Volumen | G · h | [[∫ a bis b]] A(x) dx |"
    },
    {
     "typ": "text",
