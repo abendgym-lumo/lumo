@@ -391,43 +391,32 @@ Das sind um 6 m zu viel.
 
 [[Klick]]
 
-**Und mit 72 km/h?**
+**Und mit 72 km/h, also 20 m/s?** Rechne genauso:
 
-~ Tempo: v = 72 : 3,6 = 20 m/s
-~ Reaktionsweg: s₁ = 20 · 1 = 20 m
-~ Bremsweg: s₂ = [[20² | 2 · 10]] = [[400 | 20]] = 20 m
-~ Anhalteweg: s₁ + s₂ = 20 + 20 = 40 m
+|  | 90 km/h | 72 km/h |
+| Reaktionsweg | 25 m | [[+]] 20 m |
+| Bremsweg | 31 m | [[+]] 20 m |
+| Anhalteweg | 56 m | [[+]] 40 m |
 
 Das Reh lebt.
 
 [[Klick]]
 
-| Tempo | 30 km/h | 50 km/h | 100 km/h |
-| v in m/s | [[+]] 8,3 | [[+]] 13,9 | [[+]] 27,8 |
-| Reaktionsweg (1 s) | [[+]] 8,3 m | [[+]] 13,9 m | [[+]] 27,8 m |
-| Bremsweg (a = 10 m/s²) | [[+]] 3,5 m | [[+]] 9,7 m | [[+]] 39 m |
-
-[[Klick]]
-
-**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.
+**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente.
 
 [[Klick]]
 
 **Mögliche Antwort:** Nach wie vielen Metern steht das Auto?
 
-| Tempo | Reaktionsweg | Bremsweg | Anhalteweg |
-| 50 km/h | 13,9 m | 9,7 m | [[+]] 23,6 m |
-| 30 km/h | 8,3 m | 3,5 m | [[+]] 11,8 m |
+[[Bild ph-tempo30]]
+
+**1. Argument:** Der Bremsweg wächst mit dem Quadrat der Geschwindigkeit. Mit Tempo 30 ist er nicht einmal halb so lang.
 
 [[Klick]]
 
-**1. Argument:** Der Bremsweg ist mit Tempo 30 nur gut ein Drittel so lang, weil er mit dem Quadrat der Geschwindigkeit wächst.
+**2. Argument:** Läuft 15 m vor dem Auto ein Kind auf die Straße, steht das Auto mit Tempo 30 rechtzeitig. Mit Tempo 50 hat es da gerade erst zu bremsen begonnen.""")
 
-[[Klick]]
-
-**2. Argument:** Läuft 15 m vor dem Auto ein Kind auf die Straße, steht das Auto mit Tempo 30 rechtzeitig. Mit Tempo 50 hat es gerade erst zu bremsen begonnen.""")
-
-A('Übung 3: Bremsen', ['b-bremsweg', 'ph1-bw-anhalte-tab', 'b-st-luecke'])
+A('Übung 3: Bremsen im Diagramm', ['ph1-bw-anhalte-tab', 'ph1-bw-nass-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |
@@ -444,7 +433,7 @@ A('Selbsttest', ['ph1-bw-st-ueberholen', 'ph1-bw-st-diagramm', 'ph1-bw-st-tempo'
 PF('bewegung', 'Gleichförmig und beschleunigt',
    'Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme, die während der Fahrt entstehen. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-mondlaser', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
+PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-mondlaser', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'b-bremsweg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 2: Freier Fall und Würfe (freier Fall, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf)

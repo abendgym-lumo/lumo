@@ -116,6 +116,7 @@
    "b-vt-klick",
    "ph1-pk-bw-beschl",
    "ph1-pk-bw-weg",
+   "b-bremsweg",
    "ph1-pk-bw-diagramm"
   ]
  },

@@ -1553,15 +1553,14 @@
    {
     "typ": "text",
     "titel": "Geht es sich mit dem Reh aus?",
-    "text": "**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.\n\n[[Bild ph-reh]]\n\n| Gegeben | Wert |\n| Tempo | [[+]] 90 km/h |\n| Abstand zum Reh | [[+]] 50 m |\n| Reaktionszeit | [[+]] 1 s |\n| Bremsverzögerung (trockener Asphalt) | [[+]] a = 10 m/s² |\n\n[[Klick]]\n\n~ Tempo: v = 90 : 3,6 = 25 m/s\n~ Reaktionsweg: s₁ = v · t = 25 · 1 = 25 m\n~ Bremsweg: s₂ = [[v² | 2 · a]] = [[25² | 2 · 10]] = [[625 | 20]] ≈ 31 m\n~ Anhalteweg: s₁ + s₂ = 25 + 31 = 56 m\n\nDas sind um 6 m zu viel.\n\n[[Klick]]\n\n**Und mit 72 km/h?**\n\n~ Tempo: v = 72 : 3,6 = 20 m/s\n~ Reaktionsweg: s₁ = 20 · 1 = 20 m\n~ Bremsweg: s₂ = [[20² | 2 · 10]] = [[400 | 20]] = 20 m\n~ Anhalteweg: s₁ + s₂ = 20 + 20 = 40 m\n\nDas Reh lebt.\n\n[[Klick]]\n\n| Tempo | 30 km/h | 50 km/h | 100 km/h |\n| v in m/s | [[+]] 8,3 | [[+]] 13,9 | [[+]] 27,8 |\n| Reaktions­weg (1 s) | [[+]] 8,3 m | [[+]] 13,9 m | [[+]] 27,8 m |\n| Bremsweg (a = 10 m/s²) | [[+]] 3,5 m | [[+]] 9,7 m | [[+]] 39 m |\n\n[[Klick]]\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.\n\n[[Klick]]\n\n**Mögliche Antwort:** Nach wie vielen Metern steht das Auto?\n\n| Tempo | Reaktions­weg | Bremsweg | Anhalteweg |\n| 50 km/h | 13,9 m | 9,7 m | [[+]] 23,6 m |\n| 30 km/h | 8,3 m | 3,5 m | [[+]] 11,8 m |\n\n[[Klick]]\n\n**1. Argument:** Der Bremsweg ist mit Tempo 30 nur gut ein Drittel so lang, weil er mit dem Quadrat der Geschwindigkeit wächst.\n\n[[Klick]]\n\n**2. Argument:** Läuft 15 m vor dem Auto ein Kind auf die Straße, steht das Auto mit Tempo 30 rechtzeitig. Mit Tempo 50 hat es gerade erst zu bremsen begonnen."
+    "text": "**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.\n\n[[Bild ph-reh]]\n\n| Gegeben | Wert |\n| Tempo | [[+]] 90 km/h |\n| Abstand zum Reh | [[+]] 50 m |\n| Reaktionszeit | [[+]] 1 s |\n| Bremsverzögerung (trockener Asphalt) | [[+]] a = 10 m/s² |\n\n[[Klick]]\n\n~ Tempo: v = 90 : 3,6 = 25 m/s\n~ Reaktionsweg: s₁ = v · t = 25 · 1 = 25 m\n~ Bremsweg: s₂ = [[v² | 2 · a]] = [[25² | 2 · 10]] = [[625 | 20]] ≈ 31 m\n~ Anhalteweg: s₁ + s₂ = 25 + 31 = 56 m\n\nDas sind um 6 m zu viel.\n\n[[Klick]]\n\n**Und mit 72 km/h, also 20 m/s?** Rechne genauso:\n\n|  | 90 km/h | 72 km/h |\n| Reaktions­weg | 25 m | [[+]] 20 m |\n| Bremsweg | 31 m | [[+]] 20 m |\n| Anhalteweg | 56 m | [[+]] 40 m |\n\nDas Reh lebt.\n\n[[Klick]]\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente.\n\n[[Klick]]\n\n**Mögliche Antwort:** Nach wie vielen Metern steht das Auto?\n\n[[Bild ph-tempo30]]\n\n**1. Argument:** Der Bremsweg wächst mit dem Quadrat der Geschwindigkeit. Mit Tempo 30 ist er nicht einmal halb so lang.\n\n[[Klick]]\n\n**2. Argument:** Läuft 15 m vor dem Auto ein Kind auf die Straße, steht das Auto mit Tempo 30 rechtzeitig. Mit Tempo 50 hat es da gerade erst zu bremsen begonnen."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Bremsen",
+    "titel": "Übung 3: Bremsen im Diagramm",
     "aufgaben": [
-     "b-bremsweg",
      "ph1-bw-anhalte-tab",
-     "b-st-luecke"
+     "ph1-bw-nass-mc"
     ]
    },
    {
