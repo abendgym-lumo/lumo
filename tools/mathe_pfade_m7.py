@@ -1211,9 +1211,9 @@ PFADE.append({'id': 'v-m7-wegintegrale', 'm': 7, 'v': 2,
 # ---------------------------------------------------------------------------
 _s = []
 g_glas = {'x': 'x in cm', 'y': 'A in cm²', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 40, 'ystep': 10, 'neben': True,
-          'kurven': [{'name': 'A = 30', 'f': '30', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 10, 'farbe': GRUEN, 'deck': 0.35}}],
-          'marken': [{'x': 5, 'y': 15, 't': '30 · 10 = 300', 'punkt': False}],
-          'unter': 'Querschnittsfläche des Glases in jeder Höhe x'}
+          'kurven': [{'name': 'A', 'f': '30', 'von': 0, 'bis': 10, 'farbe': '#8e24aa', 'fuell': {'von': 0, 'bis': 10, 'farbe': '#5dade2', 'deck': 0.5}}],
+          'marken': [{'x': 5, 'y': 15, 't': 'V = 30 · 10 = 300', 'punkt': False}],
+          'unter': 'Violett: der Graph der Querschnittsflächenfunktion A. Blau: das Volumen V.'}
 
 T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.
 
@@ -1223,7 +1223,11 @@ T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm².
 ~ = 30 · 10
 ~ = 300 cm³
 
-Schneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.
+Schneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** mit dem Flächeninhalt A(x). Beim zylindrischen Glas gilt in jeder Höhe:
+
+~ A(x) = 30
+
+Die Funktion A heißt **Querschnittsflächenfunktion**.
 
 [[Klick]]
 
@@ -1237,22 +1241,26 @@ Als Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.
 
 **Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.""", [g_glas])
 
-T('Volumen = Fläche unter dem Graphen', """Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.
-
-**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.
+T('Volumen = Fläche unter dem Graphen', """Verschiedene Gefäße werden mit Wasser gefüllt. Steht das Wasser x cm hoch, ist die Wasseroberfläche genau die Querschnittsfläche in der Höhe x. Ihr Flächeninhalt ist A(x).
 
 [[Animation vasefuellen]]
 
+Füll zuerst das zylindrische Glas, dann die anderen Gefäße.
+
+**Wie sieht der Graph der Querschnittsflächenfunktion A aus? Und wo siehst du die Wassermenge V(x)?**
+
 [[Klick]]
 
-Sie sind immer gleich groß. Das kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren.
+Beim zylindrischen Glas ist A(x) in jeder Höhe gleich groß, der Graph ist waagrecht. Bei den anderen Gefäßen ändert sich A(x) mit der Höhe. Die Wassermenge V(x) ist jedes Mal die **Fläche unter dem Graphen von A** zwischen 0 und x.
 
-Beim Volumen ist es genauso: Bei **veränderlicher Querschnittsfläche** musst du integrieren.
+[[Klick]]
 
-> **Volumen aus der Querschnittsfläche**
+Das kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren. Beim Volumen ist es genauso: Bei veränderlicher Querschnittsfläche integrierst du die Querschnittsflächenfunktion A.
+
+> **Volumen = Integral der Querschnittsflächenfunktion**
 > | | konstant | verän\u00adderlich |
-> | Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
-> | Volumen | G · h | [[∫ a bis b]] A(x) dx |""")
+> | Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |
+> | Volu\u00admen V | G · h | [[∫ a bis b]] A(x) dx |""")
 
 T('Das Volumen einer Pyramide', """Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Stimmt das Drittel?**
 
@@ -1260,14 +1268,14 @@ Rechne mit einem Integral nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenl
 
 [[Bild pyramide]]
 
-**Wie groß ist die Querschnittsfläche in der Höhe x?**
+**Wie lautet die Querschnittsflächenfunktion A?**
 
 [[Klick]]
 
-Der Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:
+Der Querschnitt in der Höhe x ist ein Quadrat mit der Seitenlänge s(x). Sie nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:
 
-~ s = 6 − 0,5x
-~ A(x) = (6 − 0,5x)²
+~ s(x) = 6 − 0,5x
+~ A(x) = s(x)² = (6 − 0,5x)²
 
 **Wie groß ist das Volumen?**
 
@@ -1297,7 +1305,7 @@ T('Drehkörper', """Dreht sich der Graph einer Funktion f um die x-Achse, entste
 
 Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.
 
-**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**
+**Welche Form hat der Querschnitt an der Stelle x, und wie lautet die Querschnittsflächenfunktion A?**
 
 [[Klick]]
 
@@ -1310,7 +1318,7 @@ Die Querschnittsflächen sind **Kreise mit dem Radius f(x)**.
 
 [[Klick]]
 
-**Und das Volumen?** Du integrierst wie immer die Querschnittsfläche:
+**Und das Volumen?** Du integrierst wie immer die Querschnittsflächenfunktion:
 
 ~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx
 
@@ -1399,7 +1407,7 @@ A('Übung 3', ['m7-vi-kugel', 'm7-vi-fuellhoehe', 'm7-vi-fass'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |
-| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |
+| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Integral der Quer\u00adschnittsflächen\u00adfunktion A |
 | Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |
 | Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |
 | Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |
@@ -1407,17 +1415,17 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 **Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.
 
 | | konstant | verän\u00adderlich |
-| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
-| Volumen | G · h | [[∫ a bis b]] A(x) dx |
+| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |
+| Volu\u00admen V | G · h | [[∫ a bis b]] A(x) dx |
 
 **Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
 
 A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-param', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
 
 PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
-              'beschr': 'Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
+              'beschr': 'Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})
 
 
@@ -1491,7 +1499,7 @@ Die Einheit passt: kW · h = kWh.
 Das ist die **mittlere Leistung**.
 
 > **Energie aus der Leistung**
-> | P | Energie | Fläche |
+> | P | Energie W | Fläche |
 > | konstant | P · t | Rechteck |
 > | verän\u00adderlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |""", [g_pv])
 
@@ -1518,7 +1526,7 @@ Die Einheit passt: N · m = J.
 **Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓
 
 > **Arbeit aus der Kraft**
-> | F | Arbeit | Fläche |
+> | F | Arbeit W | Fläche |
 > | konstant | F · s | Rechteck |
 > | verän\u00adderlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |""", [g_feder])
 
@@ -1619,11 +1627,11 @@ A('Übung 4', ['m7-ra-speicher', 'm7-ir-laufen', 'm7-ir-st-kaffee'])
 T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.
 
 | | konstant | verän\u00adderlich |
-| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
-| Volumen | G · h | [[∫ a bis b]] A(x) dx |
-| Energie | P · t | [[∫ t₁ bis t₂]] P(t) dt |
-| Arbeit | F · s | [[∫ s₁ bis s₂]] F(s) ds |
-| Wasser\u00admenge | z · t | [[∫ t₁ bis t₂]] z(t) dt |
+| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |
+| Volu\u00admen V | G · h | [[∫ a bis b]] A(x) dx |
+| Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |
+| Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |
+| Wasser\u00admenge V | z · t | [[∫ t₁ bis t₂]] z(t) dt |
 
 | Was? | Formel oder Regel |
 | Integral einer Änderungsrate | Gesamtänderung der Größe |
@@ -1786,11 +1794,11 @@ In einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist 
 **Bei den anderen Anwendungen ist es genauso:**
 
 | Größe | [[+]] ein Streifen | [[++]] alle Streifen |
-| Weg | v · Δt | [[∫ a bis b]] v(t) dt |
-| Volumen | A · Δx | [[∫ a bis b]] A(x) dx |
-| Energie | P · Δt | [[∫ a bis b]] P(t) dt |
-| Arbeit | F · Δs | [[∫ a bis b]] F(s) ds |
-| Wasser | z · Δt | [[∫ a bis b]] z(t) dt |
+| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |
+| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |
+| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |
+| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |
+| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |
 
 [[Klick]]
 

@@ -110,7 +110,7 @@ const SK_KURZ = {
     ' Spiel die Fahrt ab.'
   ],
   'v-m7-volumsintegrale': [
-    ' Spiel das Füllen ab.',
+    '¶Füll zuerst das zylindrische Glas',
     '¶Dreh den Graphen ganz herum'
   ],
   'v-m7-normalverteilung': [
@@ -274,7 +274,7 @@ const SK_FOTO = {
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
   drehkoerper: { nurHinweis: true, /* das Bild drehquerschnitt zeigt dasselbe */ k: 'Kegel', sl: [300, 4], t: 'Der Graph von f(x) = 0,5x dreht sich um die x-Achse, dabei entsteht ein Kegel.' },
   weinglas: { neben: true, vor: 1, t: 'Das Koordinatensystem ist hier gedreht: Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Dreh das Blatt nach rechts, dann liegt es wie gewohnt.' },
-  vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
+  vasefuellen: { neben: true, vor: 1, k: 'Bauchige Vase', sl: [7], t: 'Links steigt das Wasser, rechts entsteht der Graph der Querschnittsflächenfunktion A. Die blaue Fläche ist so groß wie die Wassermenge V(x).' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
   trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },

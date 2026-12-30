@@ -7854,14 +7854,14 @@
   "id": "v-m7-volumsintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
-  "beschr": "Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
+  "beschr": "Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.\n\n[[Bild wasserglas]]\n\n~> V = G · h\n~ = 30 · 10\n~ = 300 cm³\n\nSchneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Wo siehst du die 300 cm³ im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.\n\n**Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.",
+    "text": "Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.\n\n[[Bild wasserglas]]\n\n~> V = G · h\n~ = 30 · 10\n~ = 300 cm³\n\nSchneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** mit dem Flächeninhalt A(x). Beim zylindrischen Glas gilt in jeder Höhe:\n\n~ A(x) = 30\n\nDie Funktion A heißt **Querschnittsflächenfunktion**.\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Wo siehst du die 300 cm³ im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.\n\n**Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.",
     "graphs": [
      {
       "x": "x in cm",
@@ -7875,15 +7875,16 @@
       "neben": true,
       "kurven": [
        {
-        "name": "A = 30",
+        "name": "A",
         "f": "30",
         "von": 0,
         "bis": 10,
+        "farbe": "#8e24aa",
         "fuell": {
          "von": 0,
          "bis": 10,
-         "farbe": "#2ecc71",
-         "deck": 0.35
+         "farbe": "#5dade2",
+         "deck": 0.5
         }
        }
       ],
@@ -7891,23 +7892,23 @@
        {
         "x": 5,
         "y": 15,
-        "t": "30 · 10 = 300",
+        "t": "V = 30 · 10 = 300",
         "punkt": false
        }
       ],
-      "unter": "Querschnittsfläche des Glases in jeder Höhe x"
+      "unter": "Violett: der Graph der Querschnittsflächenfunktion A. Blau: das Volumen V."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Volumen = Fläche unter dem Graphen",
-    "text": "Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.\n\n**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.\n\n[[Animation vasefuellen]]\n\n[[Klick]]\n\nSie sind immer gleich groß. Das kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren.\n\nBeim Volumen ist es genauso: Bei **veränderlicher Querschnittsfläche** musst du integrieren.\n\n> **Volumen aus der Querschnittsfläche**\n> | | konstant | verän­derlich |\n> | Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n> | Volumen | G · h | [[∫ a bis b]] A(x) dx |"
+    "text": "Verschiedene Gefäße werden mit Wasser gefüllt. Steht das Wasser x cm hoch, ist die Wasseroberfläche genau die Querschnittsfläche in der Höhe x. Ihr Flächeninhalt ist A(x).\n\n[[Animation vasefuellen]]\n\nFüll zuerst das zylindrische Glas, dann die anderen Gefäße.\n\n**Wie sieht der Graph der Querschnittsflächenfunktion A aus? Und wo siehst du die Wassermenge V(x)?**\n\n[[Klick]]\n\nBeim zylindrischen Glas ist A(x) in jeder Höhe gleich groß, der Graph ist waagrecht. Bei den anderen Gefäßen ändert sich A(x) mit der Höhe. Die Wassermenge V(x) ist jedes Mal die **Fläche unter dem Graphen von A** zwischen 0 und x.\n\n[[Klick]]\n\nDas kennst du schon vom Weg: Bei veränderlicher Geschwindigkeit musst du integrieren. Beim Volumen ist es genauso: Bei veränderlicher Querschnittsfläche integrierst du die Querschnittsflächenfunktion A.\n\n> **Volumen = Integral der Querschnittsflächenfunktion**\n> | | konstant | verän­derlich |\n> | Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n> | Volu­men V | G · h | [[∫ a bis b]] A(x) dx |"
    },
    {
     "typ": "text",
     "titel": "Das Volumen einer Pyramide",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Stimmt das Drittel?**\n\nRechne mit einem Integral nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n**Mit dem Integral:**\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\n[[Klick]]\n\n**Mit der Formel:**\n\n~ V = [[G · h | 3]] = [[36 · 12 | 3]] = 144 m³\n\nBeide Wege ergeben dasselbe: Das Drittel stimmt."
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Stimmt das Drittel?**\n\nRechne mit einem Integral nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie lautet die Querschnittsflächenfunktion A?**\n\n[[Klick]]\n\nDer Querschnitt in der Höhe x ist ein Quadrat mit der Seitenlänge s(x). Sie nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s(x) = 6 − 0,5x\n~ A(x) = s(x)² = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n**Mit dem Integral:**\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\n[[Klick]]\n\n**Mit der Formel:**\n\n~ V = [[G · h | 3]] = [[36 · 12 | 3]] = 144 m³\n\nBeide Wege ergeben dasselbe: Das Drittel stimmt."
    },
    {
     "typ": "aufgaben",
@@ -7921,7 +7922,7 @@
    {
     "typ": "text",
     "titel": "Drehkörper",
-    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper).\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\n[[Bild drehquerschnitt]]\n\nDie Querschnittsflächen sind **Kreise mit dem Radius f(x)**.\n\n~ Kreis: A = r² · π\n~ hier: A(x) = f(x)² · π\n\n[[Klick]]\n\n**Und das Volumen?** Du integrierst wie immer die Querschnittsfläche:\n\n~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
+    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper).\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.\n\n**Welche Form hat der Querschnitt an der Stelle x, und wie lautet die Querschnittsflächenfunktion A?**\n\n[[Klick]]\n\n[[Bild drehquerschnitt]]\n\nDie Querschnittsflächen sind **Kreise mit dem Radius f(x)**.\n\n~ Kreis: A = r² · π\n~ hier: A(x) = f(x)² · π\n\n[[Klick]]\n\n**Und das Volumen?** Du integrierst wie immer die Querschnittsflächenfunktion:\n\n~ V = [[∫ a bis b]] A(x) dx = [[∫ a bis b]] f(x)² · π dx\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
    },
    {
     "typ": "text",
@@ -7988,7 +7989,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Integral der Quer­schnittsflächen­funktion A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis mit dem Radius f(x): V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe b gesucht | von 0 bis b integrieren, gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volu­men V | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -8054,7 +8055,7 @@
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie W | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -8103,7 +8104,7 @@
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
+    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit W | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
     "graphs": [
      {
       "x": "s in m",
@@ -8273,7 +8274,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n| Energie | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
+    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg s | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volu­men V | G · h | [[∫ a bis b]] A(x) dx |\n| Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge V | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
    },
    {
     "typ": "aufgaben",
@@ -8418,7 +8419,7 @@
    {
     "typ": "text",
     "titel": "Jetzt verstehst du die Anwendungen",
-    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:\n\n~ v(t₁) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte."
+    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:\n\n~ v(t₁) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte."
    },
    {
     "typ": "aufgaben",
