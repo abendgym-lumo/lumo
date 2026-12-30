@@ -1879,15 +1879,17 @@ Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. Statt E(X) schreibt man auch μ („mü“).
-> **Bedeutung:** Auf lange Sicht erhält man pro Versuch durchschnittlich ungefähr E(X).
+> **Bedeutung:** Auf lange Sicht pendelt sich der Durchschnitt der Werte von X bei E(X) ein.
 
-**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert der Auszahlungen ein?
+**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Durchschnitt (Mittelwert) der Auszahlungen ein? Und beim Würfel?
 
 [[Animation mittelwert]]
 
 [[Klick]]
 
-Der Mittelwert der Auszahlungen pendelt sich bei 2 € ein, also beim Erwartungswert. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
+Beim Glücksrad pendelt sich der Durchschnitt der Auszahlungen bei 2 € ein, beim Würfeln der Durchschnitt der Augenzahlen bei 3,5.
+
+**Achtung:** E(X) muss also weder ein möglicher Wert von X sein (Würfel) noch der häufigste (Glücksrad: 0 €).""")
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
@@ -2019,7 +2021,7 @@ Man erhält E(X) = 2 und V(X) = 5.""")
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: so viel erhält man auf lange Sicht durchschnittlich ungefähr pro Versuch |
+| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: Auf lange Sicht pendelt sich der Durchschnitt der Werte von X bei E(X) ein. |
 | faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
