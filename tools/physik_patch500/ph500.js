@@ -466,3 +466,68 @@ ANIM.schaltung={unter:'Messstation: Zwei Widerstände an 20 V, in Serie oder par
       dots(s=>s<180?[40,240-s]:s<440?[40+(s-180),60]:s<620?[300,60+(s-440)]:[300-(s-620),240],880,w.I);}
     aTxt(x,par?'parallel':'in Serie',400,60,{s:15,b:1});aTxt(x,'R₁ = '+R1+' Ω, R₂ = '+R2+' Ω',400,84,{s:13,c:'#555'});aTxt(x,'Gesamt: I = '+phN(w.I,3)+' A',400,110,{s:13});aTxt(x,'R = U / I = '+phN(w.R,0)+' Ω',400,132,{s:13,b:1});
     aTxt(x,par?'R kleiner als der kleinste':'R = R₁ + R₂',400,156,{s:12,c:'#777'});aTxt(x,par?'Ströme addieren sich':'Spannungen addieren sich: '+phN(w.U1,1)+' + '+phN(w.U2,1)+' = 20 V',400,176,{s:12,c:'#777'})})}};
+
+/* ---------- Himmelsmechanik 1: Erde überholt Mars (Planetenschleife) ---------- */
+ANIM.ueberholen={unter:'Die Erde (innen, schneller) überholt den Mars. Oben: wo der Mars dabei vor den fernen Sternen zu sehen ist. Beim Überholen läuft er scheinbar rückwärts.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation: Sonne, Erde und Mars auf Kreisbahnen von oben; die Sichtlinie von der Erde zum Mars wird auf einen Sternenstreifen verlängert; dort zeichnet der Mars eine Schleife');
+  const d=animCtl(box);let t=0,speed=1,spur=[];const SX=280,SY=200,RE=55,RM=84;const info=animInfo(box);
+  animSlider(d,'Tempo',0,3,0.5,speed,v=>v?'Tempo ×'+phN(v,1):'Pause',v=>{speed=v});animBtn(d,'Spur löschen',()=>{spur=[]});
+  animLoop(box,dt=>{t+=dt*speed*0.25;const ae=2*Math.PI*t,am=2*Math.PI*t/1.88;const ex=SX+RE*Math.cos(ae),ey=SY-RE*Math.sin(ae)*0.6,mx=SX+RM*Math.cos(am),my=SY-RM*Math.sin(am)*0.6;
+    /* Blickrichtung → Winkel → Himmelsstreifen */
+    const ang=Math.atan2(-(my-ey)/0.6,mx-ex);let hx=280+ang/Math.PI*250;
+    if(speed>0){spur.push([hx,t]);if(spur.length>400)spur.shift()}
+    x.clearRect(0,0,560,320);
+    /* Sternenstreifen */
+    x.fillStyle='#0b1a3a';x.fillRect(20,20,520,60);for(let i=0;i<60;i++){const sx=30+(i*97)%500,sy=25+(i*53)%50;x.fillStyle='#fff';x.fillRect(sx,sy,1.5,1.5)}aTxt(x,'Fixsternhimmel (von der Erde aus gesehen)',30,96,{s:11,c:'#555'});
+    x.strokeStyle='#ff8a65';x.lineWidth=1.5;x.beginPath();let prev=null;spur.forEach((p,i)=>{if(prev&&Math.abs(p[0]-prev[0])>200){x.moveTo(p[0],50)}else i?x.lineTo(p[0],50+Math.sin(p[1]*2)*8):x.moveTo(p[0],50+Math.sin(p[1]*2)*8);prev=p});x.stroke();
+    x.fillStyle='#ff5722';x.beginPath();x.arc(hx,50+Math.sin(t*2)*8,5,0,7);x.fill();
+    /* Bahnen */
+    x.strokeStyle='#ddd';x.lineWidth=1;[RE,RM].forEach(r=>{x.beginPath();x.ellipse(SX,SY,r,r*0.6,0,0,7);x.stroke()});
+    x.fillStyle='#fdd835';x.beginPath();x.arc(SX,SY,10,0,7);x.fill();
+    x.strokeStyle='#999';x.setLineDash([3,3]);x.beginPath();x.moveTo(ex,ey);const L=300;x.lineTo(ex+Math.cos(-ang)*L*1,ey+Math.sin(-ang)*L*0.6);x.stroke();x.setLineDash([]);
+    x.fillStyle='#1e88e5';x.beginPath();x.arc(ex,ey,6,0,7);x.fill();aTxt(x,'Erde',ex+8,ey-6,{s:11,c:'#1e88e5'});
+    x.fillStyle='#ff5722';x.beginPath();x.arc(mx,my,5,0,7);x.fill();aTxt(x,'Mars',mx+8,my-6,{s:11,c:'#ff5722'});
+    const rel=((ae-am)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const nah=Math.min(rel,2*Math.PI-rel)<0.35;aTxt(x,nah?'Die Erde überholt: Der Mars scheint rückwärts zu laufen':'Mars läuft am Himmel nach Osten (nach links)',280,305,{s:12,a:'center',c:nah?'#c0392b':'#555'})})}};
+
+/* ---------- Himmelsmechanik 2: Kepler-Ellipse mit Flächensatz ---------- */
+ANIM.kepler={unter:'Messstation: Exzentrizität einstellen. Die beiden gefärbten Flächen werden in gleicher Zeit überstrichen. Lies die Geschwindigkeiten im Perihel und Aphel ab.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation: Planet auf einer Ellipse um die Sonne im Brennpunkt; Exzentrizität einstellbar; zwei gleich große überstrichene Flächen nahe und fern der Sonne; Geschwindigkeit wird angezeigt');
+  const d=animCtl(box);let e=0.6,M=0,a=150;const CX=280,CY=170;const info=animInfo(box);
+  animSlider(d,'Exzentrizität',0,0.8,0.05,e,v=>'e = '+phN(v,2)+(v<0.03?' (fast Kreis)':''),v=>{e=v});
+  const d2=animCtl(box);phWahl(d2,[['Erdbahn (e = 0,017)',()=>{e=0.017}],['Mars (e = 0,09)',()=>{e=0.09}],['Komet (e = 0,8)',()=>{e=0.8}]],null);
+  const pos=(Mm)=>{let E=Mm;for(let i=0;i<8;i++)E=E-(E-e*Math.sin(E)-Mm)/(1-e*Math.cos(E));const b=a*Math.sqrt(1-e*e);return[CX+a*Math.cos(E)-a*e,CY-b*Math.sin(E)]};
+  animLoop(box,dt=>{M+=dt*0.5;const b=a*Math.sqrt(1-e*e),fx=CX-a*e;x.clearRect(0,0,560,320);
+    x.strokeStyle='#bbb';x.lineWidth=1;x.beginPath();x.ellipse(CX,CY,a,b,0,0,7);x.stroke();
+    /* Sektoren: Perihel um M=0, Aphel um M=π, je ΔM = 0.5 */
+    const sek=(m0,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(fx,CY);for(let k=0;k<=20;k++){const p=pos(m0+k/20*0.5);x.lineTo(p[0],p[1])}x.closePath();x.fill()};
+    sek(-0.25,'rgba(255,152,0,0.35)');sek(Math.PI-0.25,'rgba(30,136,229,0.3)');
+    x.fillStyle='#fdd835';x.beginPath();x.arc(fx,CY,9,0,7);x.fill();aTxt(x,'Sonne',fx,CY+24,{s:11,a:'center',c:'#777'});
+    x.fillStyle='#ccc';x.beginPath();x.arc(CX+a*e,CY,3,0,7);x.fill();x.fillStyle='#999';x.beginPath();x.arc(CX,CY,2,0,7);x.fill();
+    const p=pos(M),p2=pos(M+0.01);const v=Math.hypot(p2[0]-p[0],p2[1]-p[1])/0.01;x.strokeStyle='#999';x.beginPath();x.moveTo(fx,CY);x.lineTo(p[0],p[1]);x.stroke();
+    x.fillStyle='#1e88e5';x.beginPath();x.arc(p[0],p[1],6,0,7);x.fill();
+    const rP=a*(1-e),rA=a*(1+e),vP=Math.sqrt((1+e)/(1-e)),vA=Math.sqrt((1-e)/(1+e));
+    aTxt(x,'Perihel: r = '+phN(rP/a,2)+' a, v = '+phN(vP,2)+' v₀',fx+a*(1-e)+8,CY-14,{s:11,c:'#e65100'});aTxt(x,'Aphel: r = '+phN(rA/a,2)+' a, v = '+phN(vA,2)+' v₀',fx-a*(1+e)-6,CY-14,{s:11,a:'right',c:'#1565c0'});
+    aTxt(x,'Gleiche Zeit, gleiche Fläche: nahe der Sonne langer Bogen, fern kurzer Bogen',280,300,{s:12,a:'center',c:'#555'});
+    aTxt(x,'Geschwindigkeit jetzt: '+phN(v/ (a*0.5),2)+' v₀',20,30,{s:13})})}};
+
+/* ---------- Himmelsmechanik 3: Newtons Kanonenberg ---------- */
+ANIM.newtonkanone={unter:'Messstation: Abschussgeschwindigkeit einstellen und schießen. Wann trifft die Kugel nicht mehr auf? Wann kommt sie nie zurück?',init(box){
+  const {c,x}=animCanvas(box,560,340);c.setAttribute('aria-label','Simulation: Newtons Kanonenberg; Kugel wird waagrecht von einem hohen Berg abgeschossen, Geschwindigkeit einstellbar; Bahn wird gezeichnet: Aufprall, Kreisbahn bei 7,9 km/s, Ellipse, Flucht ab 11,2 km/s');
+  const d=animCtl(box);let v=5,bahnen=[],cur=null;const CX=280,CY=200,R=70,V1=7.9;const info=animInfo(box);const tab=phTab(box,['v in km/s','Ergebnis']);
+  animSlider(d,'Abschussgeschwindigkeit',1,13,0.5,v,w=>'v = '+phN(w,1)+' km/s',w=>{v=w});
+  const schuss=()=>{cur={x:0,y:-(R+6),vx:v/V1,vy:0,pts:[],t:0,st:'fliegt',v}};
+  animBtn(d,'Schießen',schuss);animBtn(d,'Bahnen löschen',()=>{bahnen=[];cur=null;tab.clear()});
+  animLoop(box,dt=>{
+    if(cur&&cur.st==='fliegt'){let h=0.004;for(let s=0;s<dt*2.2;s+=h){const r=Math.hypot(cur.x,cur.y)/R;const ax=-cur.x/R/(r*r*r),ay=-cur.y/R/(r*r*r);cur.vx+=ax*h;cur.vy+=ay*h;cur.x+=cur.vx*h*R;cur.y+=cur.vy*h*R;cur.t+=h;cur.pts.push([cur.x,cur.y]);
+        if(Math.hypot(cur.x,cur.y)<R&&cur.t>0.05){cur.st='Aufprall';break}if(Math.hypot(cur.x,cur.y)>6*R){cur.st='Flucht';break}if(cur.t>40){cur.st=cur.v>=V1*1.414?'Flucht':'Umlauf';break}}
+      if(cur.st!=='fliegt'){const txt=cur.st==='Aufprall'?'trifft auf':cur.st==='Flucht'?'kommt nie zurück (Flucht)':Math.abs(cur.v-V1)<0.3?'Kreisbahn!':'Ellipse, kommt zurück';bahnen.push(cur);tab.add([phN(cur.v,1),txt]);if(bahnen.length>6)bahnen.shift()}}
+    x.clearRect(0,0,560,340);
+    /* Erde */
+    x.fillStyle='#bbdefb';x.beginPath();x.arc(CX,CY,R,0,7);x.fill();x.fillStyle='#81c784';x.beginPath();x.arc(CX-20,CY+10,22,0,7);x.arc(CX+25,CY-15,16,0,7);x.fill();
+    x.fillStyle='#795548';x.beginPath();x.moveTo(CX-8,CY-R+2);x.lineTo(CX,CY-R-8);x.lineTo(CX+8,CY-R+2);x.fill();
+    phFigur(x,CX-14,CY-R-8,16,{c:'#1f4e9e',arm:'vor',dir:1});
+    const zeich=(b,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();b.pts.forEach((p,i)=>{i?x.lineTo(CX+p[0],CY+p[1]):x.moveTo(CX+p[0],CY+p[1])});x.stroke()};
+    bahnen.forEach(b=>zeich(b,b.st==='Aufprall'?'#c0392b':b.st==='Flucht'?'#6a1b9a':'#2e7d32',1.3));
+    if(cur&&cur.st==='fliegt'){zeich(cur,'#1f4e9e',2);x.fillStyle='#1f4e9e';x.beginPath();x.arc(CX+cur.x,CY+cur.y,4,0,7);x.fill()}
+    aTxt(x,'v = '+phN(v,1)+' km/s',20,30,{s:14,b:1});aTxt(x,'rot: Aufprall · grün: Umlaufbahn · violett: Flucht',20,330,{s:11,c:'#777'});
+    aTxt(x,'Kreisbahn: 7,9 km/s',440,30,{s:12,c:'#2e7d32'});aTxt(x,'Flucht: 11,2 km/s',440,50,{s:12,c:'#6a1b9a'})})}};

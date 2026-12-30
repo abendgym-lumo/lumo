@@ -334,5 +334,41 @@
    "ph1-pk-el-akku",
    "ph1-pk-el-stellung2-mc"
   ]
+ },
+ {
+  "id": "pk-ph1-kepler",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Weltbilder und Kepler",
+  "thema": "Himmelsmechanik",
+  "beschr": "Passt zum Lernpfad „Weltbilder und Kepler“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "hm-licht",
+   "ph1-pk-hm-venus",
+   "ph1-pk-hm-halley-tab",
+   "ph1-pk-hm-zuord",
+   "ph1-pk-hm-ellipse-mc",
+   "ph1-pk-hm-luecke",
+   "ph1-pk-hm-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-gravitation",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Gravitation und Satelliten",
+  "thema": "Himmelsmechanik",
+  "beschr": "Passt zum Lernpfad „Gravitation und Satelliten“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "hm-mond",
+   "ph1-pk-hm-hoehe",
+   "ph1-pk-hm-gps-tab",
+   "ph1-pk-hm-sonne",
+   "ph1-pk-hm-zuord2",
+   "ph1-pk-hm-flucht-mc",
+   "ph1-pk-hm-stellung2-mc"
+  ]
  }
 ]

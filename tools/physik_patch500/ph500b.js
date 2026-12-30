@@ -121,3 +121,35 @@
    s+='<circle cx="340" cy="85" r="15" fill="#fff" stroke="#1f4e9e" stroke-width="2"/>'+svgT(340,90,'A',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(362,90,'in Reihe',{s:12,c:'#1f4e9e'});
    s+=svgL(150,30,150,75,'#c0392b',1.5)+svgL(230,30,230,75,'#c0392b',1.5)+svgL(150,75,175,75,'#c0392b',1.5)+svgL(230,75,205,75,'#c0392b',1.5)+'<circle cx="190" cy="75" r="15" fill="#fff" stroke="#c0392b" stroke-width="2"/>'+svgT(190,80,'V',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(190,110,'parallel',{s:12,a:'middle',c:'#c0392b'});
    return s}},
+ 'ph-bahnkraft':{alt:'Ellipsenbahn mit der Sonne in einem Brennpunkt. An zwei Stellen ist die Gravitationskraft zur Sonne hin eingezeichnet und zerlegt in einen Teil entlang der Bahn und einen Teil quer zur Bahn. Beim Planeten, der sich der Sonne nähert, zeigt der Teil entlang der Bahn in Bewegungsrichtung; beim Planeten, der sich entfernt, entgegen.',w:560,h:250,mw:440,
+  unter:'Kraftzerlegung auf der Bahn: Der Teil quer zur Bahn (grün) ändert die Richtung, der Teil entlang der Bahn (orange) das Tempo. Auf dem Weg zur Sonne wird der Planet schneller, auf dem Weg weg langsamer.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=10;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   const cx=280,cy=125,a=220,b=100,e=0.6,fx=cx-a*e;s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+a+'" ry="'+b+'" fill="none" stroke="#bbb" stroke-width="1.5"/>';
+   s+='<circle cx="'+f1(fx)+'" cy="'+cy+'" r="10" fill="#fdd835"/>'+svgT(fx,cy+26,'Sonne',{s:11,a:'middle',c:'#777'});
+   const pt=(th)=>[cx+a*Math.cos(th),cy-b*Math.sin(th)];const tang=(th)=>{const v=[-a*Math.sin(th),-b*Math.cos(th)];const n=Math.hypot(v[0],v[1]);return[v[0]/n,v[1]/n]};
+   [[2.2,'nähert sich: wird schneller'],[-1.0,'entfernt sich: wird langsamer']].forEach(([th,lab],i)=>{const p=pt(th),tv=tang(th);const gx=fx-p[0],gy=cy-p[1],gn=Math.hypot(gx,gy);const G=70,ux=gx/gn*G,uy=gy/gn*G;const dot=ux*tv[0]+uy*tv[1];const px=tv[0]*dot,py=tv[1]*dot;
+     s+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="7" fill="#1e88e5"/>'+pf(p[0],p[1],p[0]+tv[0]*45,p[1]+tv[1]*45,'#1e88e5',2)+pf(p[0],p[1],p[0]+ux,p[1]+uy,'#c0392b',2.5)+pf(p[0],p[1],p[0]+px,p[1]+py,'#ef6c00',3)+pf(p[0],p[1],p[0]+ux-px,p[1]+uy-py,'#2e7d32',2.5);
+     s+=svgL(p[0]+px,p[1]+py,p[0]+ux,p[1]+uy,'#bbb',1,'3 3')+svgT(p[0]+(i?-10:10),p[1]+(i?-16:30),lab,{s:11,a:i?'end':'start',c:'#555'})});
+   s+=svgT(20,236,'blau: v   rot: F_G   orange: entlang der Bahn   grün: quer zur Bahn',{s:11,c:'#555'});
+   return s}},
+ 'ph-cavendish':{alt:'Drehwaage von Cavendish von oben: Zwei kleine Kugeln an den Enden eines Stabs, der an einem dünnen Draht hängt. Zwei große Kugeln stehen daneben und ziehen die kleinen an, der Stab dreht sich ein wenig. Ein Lichtstrahl wird an einem Spiegel am Draht reflektiert und wandert auf einer Skala.',w:560,h:230,mw:440,
+  unter:'Drehwaage (von oben): Die großen Kugeln M ziehen die kleinen Kugeln m an, der Stab dreht sich um einen winzigen Winkel. Der Lichtzeiger macht die Drehung auf der Skala sichtbar. Daraus folgt G.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   const cx=230,cy=120;const ang=-0.18;const L=120;const ax=cx+L*Math.cos(ang),ay=cy+L*Math.sin(ang),bx=cx-L*Math.cos(ang),by=cy-L*Math.sin(ang);
+   s+=svgL(cx+L,cy,cx-L,cy,'#ddd',1,'4 4')+svgL(ax,ay,bx,by,'#555',3)+'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#333"/>'+svgT(cx+8,cy-8,'Draht',{s:11,c:'#555'});
+   s+='<circle cx="'+f1(ax)+'" cy="'+f1(ay)+'" r="10" fill="#1f4e9e"/>'+'<circle cx="'+f1(bx)+'" cy="'+f1(by)+'" r="10" fill="#1f4e9e"/>'+svgT(ax+14,ay+4,'m',{s:13,b:1,c:'#1f4e9e'})+svgT(bx-14,by+4,'m',{s:13,b:1,a:'end',c:'#1f4e9e'});
+   const Mx1=ax+8,My1=ay-44,Mx2=bx-8,My2=by+44;s+='<circle cx="'+f1(Mx1)+'" cy="'+f1(My1)+'" r="24" fill="#8d6e63"/>'+'<circle cx="'+f1(Mx2)+'" cy="'+f1(My2)+'" r="24" fill="#8d6e63"/>'+svgT(Mx1+28,My1+4,'M',{s:14,b:1,c:'#5d4037'})+svgT(Mx2-28,My2+4,'M',{s:14,b:1,a:'end',c:'#5d4037'});
+   s+=pf(ax,ay,ax+4,ay-26,'#c0392b',2.5)+pf(bx,by,bx-4,by+26,'#c0392b',2.5);
+   s+='<path d="M '+(cx+40)+' '+cy+' A 40 40 0 0 0 '+f1(cx+40*Math.cos(ang))+' '+f1(cy+40*Math.sin(ang))+'" fill="none" stroke="#2e7d32" stroke-width="2"/>'+svgT(cx+46,cy-4,'Drehung',{s:11,c:'#2e7d32'});
+   s+=svgL(cx,cy,cx-200,cy-70,'#fbc02d',2)+svgL(cx,cy,cx-200,cy-60,'#fbc02d',1,'3 3')+'<rect x="20" y="30" width="6" height="80" fill="#fff" stroke="#555"/>'+svgT(32,44,'Skala',{s:11,c:'#555'})+svgT(90,40,'Lichtzeiger',{s:11,c:'#b58900'});
+   s+=svgT(300,215,'Kräfte zwischen den Kugeln: etwa 10⁻⁷ N',{s:12,c:'#555'});
+   return s}},
+ 'ph-geostationaer':{alt:'Die Erde von der Seite mit Äquator und Erdachse. Ein geostationärer Satellit steht weit außerhalb über dem Äquator. Von Linz auf 48 Grad nördlicher Breite zeigt eine Sichtlinie schräg nach unten zum Satelliten, 35 Grad über dem dortigen Horizont.',w:560,h:230,mw:440,
+  unter:'Geostationär geht nur über dem Äquator. Von Linz (48° Nord) aus steht der Satellit im Süden, 35° über dem Horizont (Abstand nicht maßstabsgetreu).',
+  svg(){let s='';const cx=140,cy=120,R=80;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#bbdefb" stroke="#555"/>'+svgL(cx,cy-R-15,cx,cy+R+15,'#999',1,'4 4')+svgL(cx-R,cy,cx+R,cy,'#555',1.5)+svgT(cx+R+4,cy+4,'Äquator',{s:11,c:'#555'})+svgT(cx+4,cy-R-18,'Erdachse',{s:11,c:'#777'});
+   const la=48*Math.PI/180;const lx=cx+R*Math.cos(la),ly=cy-R*Math.sin(la);s+='<circle cx="'+f1(lx)+'" cy="'+f1(ly)+'" r="4" fill="#c0392b"/>'+svgT(lx-8,ly-8,'Linz 48°',{s:12,b:1,a:'end',c:'#c0392b'});
+   s+='<path d="M '+(cx+30)+' '+cy+' A 30 30 0 0 0 '+f1(cx+30*Math.cos(la))+' '+f1(cy-30*Math.sin(la))+'" fill="none" stroke="#c0392b" stroke-width="1"/>'+svgT(cx+34,cy-10,'48°',{s:10,c:'#c0392b'});
+   const sx=500,sy=cy;s+='<rect x="'+(sx-8)+'" y="'+(sy-6)+'" width="16" height="12" fill="#555"/>'+svgL(sx-24,sy,sx-8,sy,'#1f4e9e',3)+svgL(sx+8,sy,sx+24,sy,'#1f4e9e',3)+svgT(sx,sy+26,'geostationär',{s:11,a:'middle',c:'#555'})+svgT(sx,sy+40,'35 800 km',{s:11,a:'middle',c:'#555'});
+   s+=svgL(lx,ly,sx-8,sy,'#2e7d32',1.5,'5 3');const tx=-Math.sin(la),ty=-Math.cos(la);s+=svgL(lx,ly,lx+tx*70,ly+ty*70,'#999',1)+svgT(lx+tx*74,ly+ty*74,'Horizont in Linz',{s:10,c:'#777'})+svgT(lx+40,ly+2,'35°',{s:11,c:'#2e7d32'});
+   s+=svgT(300,215,'Ein Kreis um die Achse auf 48° Breite hätte seinen Mittelpunkt nicht im Erdmittelpunkt: unmöglich.',{s:11,a:'middle',c:'#555'});
+   return s}},

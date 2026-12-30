@@ -20,6 +20,7 @@ import physik_pfade_m1_impuls as _im
 import physik_pfade_m1_schwingungen as _sw
 import physik_pfade_m1_wellen as _wl
 import physik_pfade_m1_elektrizitaet as _el
-_teile = [_bew, _kr, _en, _im, _sw, _wl, _el]
+import physik_pfade_m1_himmelsmechanik as _hm
+_teile = [_bew, _kr, _en, _im, _sw, _wl, _el, _hm]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]
