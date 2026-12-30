@@ -335,11 +335,13 @@ rep("Paket eingeblendet: Studierende sehen es wieder.", "Paket eingeblendet: Stu
 rep("Lernpfad eingeblendet: Studierende sehen ihn wieder.", "Lernpfad eingeblendet: Studierende sehen ihn jetzt.")
 rep(" Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.", "")
 rep("</style>", "\n" + pathlib.Path("tools/kurs.css").read_text(encoding="utf-8") + "</style>")
+# Bild bleibt beim Scrollen stehen, Angabe beim Bild (Johannes 30.12.2026). Siehe tools/praes.js.
+rep("</style>", "\n" + pathlib.Path("tools/praes.css").read_text(encoding="utf-8") + "</style>")
 
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/praes.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")

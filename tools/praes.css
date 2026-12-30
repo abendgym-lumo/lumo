@@ -1,0 +1,10 @@
+/* Bild bleibt beim Scrollen stehen (Johannes 30.12.2026, 17:10), siehe tools/praes.js */
+.pst{clear:both;display:grid;grid-template-columns:minmax(0,1fr) var(--pstw);column-gap:28px;align-items:start}
+.pst-l{min-width:0}.pst-l>:first-child,.pst-l>.klk:first-child>:first-child{margin-top:0}
+.pst-r{position:sticky;top:var(--pstt,10px);min-width:0;padding-top:4px}
+.pst-r>.pgraph:not(.anim-gross):not(.bild-gross){float:none!important;width:100%!important;margin:0 0 12px!important}
+.pst .merke{clear:none!important}
+.pang{margin:0 0 8px;padding:5px 12px;border-radius:8px;background:#eef3ff;color:#1d2b53;font-size:15px;line-height:1.35;font-weight:600}
+.praes .pang{font-size:.8em;margin-right:46px}
+.anim-gross>.pang,.bild-gross>.pang{display:none}
+@media print{.pst{display:block}.pst-r{position:static}}

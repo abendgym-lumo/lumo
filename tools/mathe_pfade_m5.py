@@ -278,11 +278,11 @@ Jede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinl
 
 ~ P(r, r) = 0,4 · 0,4 = 0,16
 
+**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.
+
 > **Multiplikationsregel**
 > Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten p₁, p₂, … an seinen Ästen:
-> ~ P(Pfad) = p₁ · p₂ · …
-
-**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.""")
+> ~ P(Pfad) = p₁ · p₂ · …""")
 
 A('Übung 1: Multiplikationsregel', ['m5-mz-glueck', 'm5-mz-muenzwuerfel', 'm5-mz-param'])
 
@@ -298,10 +298,6 @@ Zu „genau ein rotes“ gehören zwei Pfade, als Menge geschrieben {(r, g), (g
 ~ = 0,4 · 0,6 + 0,6 · 0,4
 ~ = 0,24 + 0,24 = 0,48
 
-> **Additionsregel**
-> Gehören zu einem Ereignis E mehrere Pfade, addiert man ihre Wahrscheinlichkeiten:
-> ~ P(E) = P(Pfad 1) + P(Pfad 2) + …
-
 | Ereignis | [[+]] Pfade als Menge | [[++]] P |
 | beide rot | {(r, r)} | 0,16 |
 | genau ein rotes | {(r, g), (g, r)} | 0,48 |
@@ -310,7 +306,16 @@ Zu „genau ein rotes“ gehören zwei Pfade, als Menge geschrieben {(r, g), (g
 
 [[Klick]]
 
-Bei „mindestens ein rotes“ addiert man drei Pfade: P(r, r) + P(r, g) + P(g, r) = 0,16 + 0,24 + 0,24 = 0,64.""")
+Bei „mindestens ein rotes“ addiert man drei Pfade:
+
+~ P(r, r) + P(r, g) + P(g, r) = 0,16 + 0,24 + 0,24
+~ = 0,64
+
+[[Klick]]
+
+> **Additionsregel**
+> Gehören zu einem Ereignis E mehrere Pfade, addiert man ihre Wahrscheinlichkeiten:
+> ~ P(E) = P(Pfad 1) + P(Pfad 2) + …""")
 
 T('Ohne Zurücklegen', """Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**
 
@@ -389,10 +394,6 @@ Alle 8 Pfade zusammen ergeben 1. Also gilt:
 
 ~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76
 
-> **Gegenereignis**
-> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt
-> ~ P(Gegenereignis von E) = 1 − P(E)
-
 | Ereignis | [[+]] Gegenereignis |
 | mindestens einmal | keinmal |
 | höchstens zweimal (bei drei Stufen) | dreimal |
@@ -400,7 +401,13 @@ Alle 8 Pfade zusammen ergeben 1. Also gilt:
 
 [[Klick]]
 
-**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein.""")
+**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein.
+
+[[Klick]]
+
+> **Gegenereignis**
+> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt
+> ~ P(Gegenereignis von E) = 1 − P(E)""")
 
 A('Übung 3: Drei Stufen und Gegenereignis', ['m5-mz-sechser', 'm5-mz-muenze3', 'm5-mz-gegen-p', 'm5-mz-rueckwaerts'])
 
@@ -416,7 +423,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-ampel'])
 
-PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 7, 'neu': 'Fassung 7: Bilder neben dem Text, „Mehr als zwei Farben“ ist ein eigener Schritt mit „genau eine rote“, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Gegenereignis. Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
+PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 8, 'neu': 'Fassung 8: Der Merksatz steht am Ende der Folie, nach Beispiel und Tabelle; über den Bäumen steht kurz die Angabe. Fassung 7: Bilder neben dem Text, „Mehr als zwei Farben“ ist ein eigener Schritt mit „genau eine rote“, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Gegenereignis. Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
               'titel': 'Mehrstufige Zufallsexperimente',
               'beschr': 'Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, '
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',
