@@ -1487,67 +1487,18 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Gleichförmig und beschleunigt",
-  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.",
+  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme, die während der Fahrt entstehen. Etwa 45 Minuten.",
   "thema": "Bewegungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wie schnell ist ein Sprinter?",
-    "text": "**Usain Bolt lief 2009 in Berlin die 100 m in 9,58 s, Weltrekord bis heute.** Wie schnell war er? Und war er die ganze Zeit gleich schnell?\n\n[[Klick]]\n\nZuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**, also 10,4 m in jeder Sekunde. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).\n\n**Und in km/h?** Eine Stunde hat 3600 s. In einer Stunde käme er mit diesem Tempo 10,4 · 3600 m = 37 440 m weit, das sind rund **37,4 km/h**. Weil 1 m/s in einer Stunde 3600 m = 3,6 km ergibt, gilt allgemein: **1 m/s = 3,6 km/h.** Von m/s auf km/h also mal 3,6, zurück durch 3,6.\n\n> **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.\n> ~ v = [[Δs | Δt]]\n> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, Umrechnung: 1 m/s = 3,6 km/h.\n\n**Was glaubst du: War Bolt am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie Zwischenzeiten (gerundet) verraten es:\n\n| Marke in m | 20 | 40 | 60 | 80 | 100 |\n| Zeit in s | 2,9 | 4,6 | 6,3 | 7,9 | 9,6 |\n\nFür die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.\n\nDie Zahl auf dem Tacho oder auf dem Sportradar zu einem bestimmten Zeitpunkt heißt **Momentangeschwindigkeit**. Die mittlere Geschwindigkeit über die ganze Strecke verrät nichts über sie."
+    "text": "**Usain Bolt lief 2009 in Berlin die 100 m in 9,58 s, Weltrekord bis heute.** Wie schnell war er? Und war er die ganze Zeit gleich schnell?\n\n[[Klick]]\n\nZuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**, also 10,4 m in jeder Sekunde. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).\n\n**Und in km/h?** Eine Stunde hat 3600 s. In einer Stunde käme er mit diesem Tempo 10,4 · 3600 m = 37 440 m weit, das sind rund **37,4 km/h**. Weil 1 m/s in einer Stunde 3600 m = 3,6 km ergibt, gilt allgemein: **1 m/s = 3,6 km/h.** Von m/s auf km/h also mal 3,6, zurück durch 3,6.\n\n> **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.\n> ~ v = [[Δs | Δt]]\n> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, Umrechnung: 1 m/s = 3,6 km/h.\n\n**Was glaubst du: War Bolt am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Animation sprint]]\n\n[[Klick]]\n\nNein. Das zeigen auch die Zwischenzeiten von damals (gerundet):\n\n| Marke in m | 20 | 40 | 60 | 80 | 100 |\n| Zeit in s | 2,9 | 4,6 | 6,3 | 7,9 | 9,6 |\n\nFür die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.\n\nDie Zahl auf dem Tacho oder auf dem Sportradar zu einem bestimmten Zeitpunkt heißt **Momentangeschwindigkeit**. Die mittlere Geschwindigkeit über die ganze Strecke verrät nichts über sie."
    },
    {
     "typ": "text",
-    "titel": "Messstation: gleichförmige Bewegung",
-    "text": "**Fahr mit dem Auto an den Lichtschranken vorbei** (Einstellung „gleichförmig“). Lies die fünf Zeiten ab, schreib sie ins Heft und berechne für jeden Abschnitt die Geschwindigkeit v = Δs/Δt. Was fällt auf?\n\n[[Animation fahrt]]\n\n[[Klick]]\n\nAlle 20 m dauern gleich lang (2,5 s), die Geschwindigkeit ist immer 8 m/s. So eine Bewegung heißt **gleichförmig**: in gleichen Zeiten gleiche Wege.\n\n**Zeichne zuerst selbst**, wie das Weg-Zeit-Diagramm aussehen wird. Dann blende es in der Messstation ein.\n\n[[Grafik 1]]\n\n[[Klick]]\n\n[[Grafik 2]]\n\n> **Gleichförmige Bewegung (gleichförmige Translation):** Die Geschwindigkeit bleibt nach Betrag und Richtung gleich.\n> ~ s = v · t\n> Das **Weg-Zeit-Diagramm** ist eine Gerade durch den Ursprung, ihre **Steigung** ist die Geschwindigkeit. Das **Geschwindigkeit-Zeit-Diagramm** ist eine waagrechte Linie, die **Fläche** unter ihr ist der zurückgelegte Weg.\n\n**Messunsicherheit:** Eine Stoppuhr mit der Hand löst man rund 0,2 s zu früh oder zu spät aus. Bei 2,5 s pro Abschnitt sind das fast 10 % Unsicherheit. Deshalb misst man im Labor mit Lichtschranken oder misst längere Strecken.",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "s in m",
-      "xmax": 12,
-      "ymax": 100,
-      "xstep": 2,
-      "ystep": 20,
-      "kurven": [
-       {
-        "f": "8*x",
-        "von": 0,
-        "bis": 12.5,
-        "name": "s = 8 · t"
-       }
-      ],
-      "marken": [
-       {
-        "x": 5,
-        "y": 40,
-        "t": "(5 s | 40 m)",
-        "pos": "ol"
-       }
-      ],
-      "unter": "Weg-Zeit-Diagramm der gleichförmigen Bewegung: eine Gerade durch den Ursprung. Die Steigung ist die Geschwindigkeit."
-     },
-     {
-      "x": "t in s",
-      "y": "v in m/s",
-      "xmax": 12,
-      "ymax": 12,
-      "xstep": 2,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "8",
-        "von": 0,
-        "bis": 12.5,
-        "name": "v = 8 m/s",
-        "fuell": {
-         "von": 0,
-         "bis": 5,
-         "deck": 0.25
-        }
-       }
-      ],
-      "unter": "Geschwindigkeit-Zeit-Diagramm: eine waagrechte Linie. Die gefärbte Fläche bis 5 s ist 8 m/s · 5 s = 40 m, der zurückgelegte Weg."
-     }
-    ]
+    "titel": "Gleichförmig: immer gleich schnell",
+    "text": "**Mia fährt mit dem E-Scooter, 5 m in jeder Sekunde.** Wie wird das Weg-Zeit-Diagramm ihrer Fahrt aussehen? Skizziere es zuerst ins Heft, dann lass Mia losfahren.\n\n[[Animation gleichst]]\n\n[[Klick]]\n\nIn gleichen Zeiten legt Mia gleiche Wege zurück. So eine Bewegung heißt **gleichförmig**. Im Diagramm ist jeder orange Balken um dasselbe Stück höher als der vorige, darum entsteht eine **Gerade**. Ihre Steigung, 15 m : 3 s = 5 m/s, ist die Geschwindigkeit.\n\n[[Klick]]\n\n**Und was zeigt der Tacho?** Immer dasselbe. Schau dir dieselbe Fahrt noch einmal an und achte auf die Fläche unter der blauen Linie.\n\n[[Animation gleichvt]]\n\n[[Klick]]\n\n> **Gleichförmige Bewegung (gleichförmige Translation):** Die Geschwindigkeit bleibt nach Betrag und Richtung gleich.\n> ~ s = v · t\n> Das **Weg-Zeit-Diagramm** ist eine Gerade durch den Ursprung, ihre **Steigung** ist die Geschwindigkeit. Das **Geschwindigkeit-Zeit-Diagramm** ist eine waagrechte Linie, die **Fläche** unter ihr ist der zurückgelegte Weg."
    },
    {
     "typ": "aufgaben",
@@ -1560,65 +1511,8 @@
    },
    {
     "typ": "text",
-    "titel": "Messstation: Anfahren und beschleunigen",
-    "text": "**Jetzt die Einstellung „anfahren“:** Das Auto startet aus dem Stand. Lies wieder die fünf Zeiten ab. Dauern die 20-m-Abschnitte gleich lang?\n\n[[Animation fahrt]]\n\n[[Klick]]\n\nNein: Für die ersten 20 m braucht das Auto 4,5 s, für die letzten 20 m nur noch 1,1 s. Das Auto wird immer schneller, seine Geschwindigkeit **ändert** sich. Wie schnell sie sich ändert, sagt die **Beschleunigung**:\n\n> **Beschleunigung** = Geschwindigkeitsänderung pro Zeit.\n> ~ a = [[Δv | Δt]]\n> Einheit: (m/s) pro s, geschrieben **m/s²**. „a = 2 m/s²“ heißt: In jeder Sekunde wird die Geschwindigkeit um 2 m/s größer. Beim Bremsen ist Δv negativ, man spricht von Verzögerung.\n\nSchalte den Tacho ein: Nach 1 s zeigt er 2 m/s, nach 2 s 4 m/s, nach 5 s 10 m/s. Die Geschwindigkeit wächst gleichmäßig.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDer zurückgelegte Weg ist wieder die Fläche unter dem v-t-Diagramm, hier ein **Dreieck**: Weg = Zeit · Endgeschwindigkeit : 2. Mit v = a · t wird daraus s = t · a · t : 2:\n\n[[Grafik 2]]\n\n> **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):\n> ~ v = a · t\n> ~ s = [[a · t² | 2]]\n> Das v-t-Diagramm ist eine steigende Gerade, das s-t-Diagramm eine **Parabel**: In der doppelten Zeit wird der vierfache Weg zurückgelegt.\n\n**Probe mit der Messstation:** Nach 4,5 s ist s = 2 · 4,5² : 2 = 20,25 m, das stimmt mit der ersten Lichtschranke bei 20 m überein (die kleine Abweichung kommt vom Runden der Zeit).",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "v in m/s",
-      "xmax": 10,
-      "ymax": 20,
-      "xstep": 2,
-      "ystep": 5,
-      "kurven": [
-       {
-        "f": "2*x",
-        "von": 0,
-        "bis": 10,
-        "name": "v = 2 · t",
-        "fuell": {
-         "von": 0,
-         "bis": 6,
-         "deck": 0.25
-        }
-       }
-      ],
-      "marken": [
-       {
-        "x": 6,
-        "y": 12,
-        "t": "(6 s | 12 m/s)",
-        "pos": "ol"
-       }
-      ],
-      "unter": "v-t-Diagramm beim Anfahren mit a = 2 m/s²: eine steigende Gerade. Die Dreiecksfläche bis 6 s ist der Weg: 6 s · 12 m/s : 2 = 36 m."
-     },
-     {
-      "x": "t in s",
-      "y": "s in m",
-      "xmax": 10,
-      "ymax": 100,
-      "xstep": 2,
-      "ystep": 20,
-      "kurven": [
-       {
-        "f": "x^2",
-        "von": 0,
-        "bis": 10,
-        "name": "s = 1 · t²"
-       }
-      ],
-      "marken": [
-       {
-        "x": 6,
-        "y": 36,
-        "t": "(6 s | 36 m)",
-        "pos": "ol"
-       }
-      ],
-      "unter": "s-t-Diagramm beim Anfahren: eine Parabel, die immer steiler wird. In der doppelten Zeit der vierfache Weg."
-     }
-    ]
+    "titel": "Beschleunigen: Tom fährt an",
+    "text": "**Tom steht an der Ampel, sie wird grün.** Schau zuerst nur auf die Straße: Wie viele Meter schafft er in der 1. Sekunde, wie viele in der 2., in der 3.?\n\n[[Animation anfahrtv]]\n\n[[Klick]]\n\n1 m, 3 m, 5 m, 7 m: Jedes Wegstück ist länger als das vorige, denn das Auto wird immer schneller. Der Tacho steigt in jeder Sekunde um 2 m/s. Wie schnell sich die Geschwindigkeit ändert, sagt die **Beschleunigung**:\n\n> **Beschleunigung** = Geschwindigkeitsänderung pro Zeit.\n> ~ a = [[Δv | Δt]]\n> Einheit: (m/s) pro s, geschrieben **m/s²**. „a = 2 m/s²“ heißt: In jeder Sekunde wird die Geschwindigkeit um 2 m/s größer. Beim Bremsen ist Δv negativ, man spricht von Verzögerung.\n\nDer Weg ist wieder die Fläche unter der blauen Linie, hier ein **Dreieck**: Weg = Zeit · Endgeschwindigkeit : 2. Nach 6 s sind das 6 · 12 : 2 = 36 m. Mit v = a · t wird daraus allgemein s = t · a · t : 2.\n\n[[Klick]]\n\n**Und das Weg-Zeit-Diagramm?** Wird es wieder eine Gerade? Was glaubst du?\n\n[[Animation anfahrts]]\n\n[[Klick]]\n\n> **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):\n> ~ v = a · t\n> ~ s = [[a · t² | 2]]\n> Das v-t-Diagramm ist eine steigende Gerade, das s-t-Diagramm eine **Parabel**: In der doppelten Zeit wird der vierfache Weg zurückgelegt."
    },
    {
     "typ": "aufgaben",
@@ -1632,7 +1526,7 @@
    {
     "typ": "text",
     "titel": "Bremsen: Warum Tempo so viel ausmacht",
-    "text": "**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Was glaubst du?\n\n[[Klick]]\n\nZuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Sekunde fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**: 90 km/h sind 25 m/s, also **25 m**. Erst dann beginnt das Bremsen.\n\nBremsen ist eine beschleunigte Bewegung rückwärts gedacht: Am Ende steht das Auto, davor war es schnell. Aus v = a · t und s = a · t² / 2 kann man die Zeit herausrechnen und bekommt die **zeitfreie Gleichung**:\n\n> ~ v² = 2 · a · s\n> Umgeformt: Bremsweg s = [[v² | 2 · a]]. Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n\nFür das Reh: Auf trockenem Asphalt schafft ein Auto etwa a = 10 m/s² (gute Reifen, ABS). Der Bremsweg ist s = 25² : 20 ≈ **31 m**. Zusammen mit dem Reaktionsweg sind das 56 m, um 6 m zu viel. Mit 72 km/h (20 m/s) wären es 20 m + 20 m = 40 m: Das Reh lebt.\n\n| Tempo | 30 km/h | 50 km/h | 100 km/h |\n| in m/s | 8,3 | 13,9 | 27,8 |\n| Bremsweg (a = 10 m/s²) | 3,5 m | 9,7 m | 39 m |\n| Reaktions­weg (1 s) | 8,3 m | 13,9 m | 27,8 m |\n\n> **Anhalteweg = Reaktionsweg + Bremsweg.** Der Reaktionsweg wächst nur proportional zum Tempo, der Bremsweg mit dem Quadrat.\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.\n\n[[Klick]]\n\n**Mögliche Antwort:** Erstens: Der Bremsweg sinkt von 9,7 m auf 3,5 m, weil er mit dem Quadrat der Geschwindigkeit wächst, (30/50)² = 0,36, also auf rund ein Drittel. Zweitens: Wo ein Auto mit 50 km/h nach 13,9 m Reaktionsweg und 9,7 m Bremsweg, also nach 23,6 m, steht, ist das Auto mit Tempo 30 nach 11,8 m schon gestanden. Taucht ein Kind nach 15 m auf, wird es bei Tempo 50 noch mit fast voller Geschwindigkeit erfasst, bei Tempo 30 gar nicht. Die 20 km/h weniger machen also einen großen Unterschied."
+    "text": "**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.\n\n[[Animation bremsen]]\n\n[[Klick]]\n\nZuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Sekunde fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**: 90 km/h sind 25 m/s, also **25 m**. Erst dann beginnt das Bremsen.\n\nBremsen ist eine beschleunigte Bewegung rückwärts gedacht: Am Ende steht das Auto, davor war es schnell. Aus v = a · t und s = a · t² / 2 kann man die Zeit herausrechnen und bekommt die **zeitfreie Gleichung**:\n\n> ~ v² = 2 · a · s\n> Umgeformt: Bremsweg s = [[v² | 2 · a]]. Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n\nFür das Reh: Auf trockenem Asphalt schafft ein Auto etwa a = 10 m/s² (gute Reifen, ABS). Der Bremsweg ist s = 25² : 20 ≈ **31 m**. Zusammen mit dem Reaktionsweg sind das 56 m, um 6 m zu viel. Mit 72 km/h (20 m/s) wären es 20 m + 20 m = 40 m: Das Reh lebt.\n\n| Tempo | 30 km/h | 50 km/h | 100 km/h |\n| in m/s | 8,3 | 13,9 | 27,8 |\n| Bremsweg (a = 10 m/s²) | 3,5 m | 9,7 m | 39 m |\n| Reaktions­weg (1 s) | 8,3 m | 13,9 m | 27,8 m |\n\n> **Anhalteweg = Reaktionsweg + Bremsweg.** Der Reaktionsweg wächst nur proportional zum Tempo, der Bremsweg mit dem Quadrat.\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente mit Zahlen.\n\n[[Klick]]\n\n**Mögliche Antwort:** Erstens: Der Bremsweg sinkt von 9,7 m auf 3,5 m, weil er mit dem Quadrat der Geschwindigkeit wächst, (30/50)² = 0,36, also auf rund ein Drittel. Zweitens: Wo ein Auto mit 50 km/h nach 13,9 m Reaktionsweg und 9,7 m Bremsweg, also nach 23,6 m, steht, ist das Auto mit Tempo 30 nach 11,8 m schon gestanden. Taucht ein Kind nach 15 m auf, wird es bei Tempo 50 noch mit fast voller Geschwindigkeit erfasst, bei Tempo 30 gar nicht. Die 20 km/h weniger machen also einen großen Unterschied."
    },
    {
     "typ": "aufgaben",
@@ -1646,7 +1540,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | gleich­förmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleu­nigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwin­digkeit |\n> | Messen | Hand­stoppuhr etwa ±0,2 s; längere Strecken oder Licht­schranken machen die Messung genauer |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der [[Lernpfad: Newtons Gesetze]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | gleich­förmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleu­nigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwin­digkeit |\n> | Diagramme | Steigung der s-t-Linie = Geschwin­digkeit, Fläche unter der v-t-Linie = Weg |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der [[Lernpfad: Newtons Gesetze]]."
    },
    {
     "typ": "aufgaben",
@@ -1665,50 +1559,23 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Freier Fall und Würfe",
-  "beschr": "Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit zwei Messstationen. Etwa 45 Minuten.",
+  "beschr": "Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit Animationen in Zeitlupe. Etwa 45 Minuten.",
   "thema": "Bewegungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Was fällt schneller?",
-    "text": "**Du lässt eine Stahlkugel und eine gleich große Holzkugel gleichzeitig aus 2 m Höhe fallen. Welche ist zuerst unten?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie meisten Menschen sagen: die schwere. Aristoteles dachte das vor 2300 Jahren auch. Galilei zeigte um 1600, dass es nicht stimmt: **Ohne Luftwiderstand fallen alle Körper gleich schnell.** Die Kugeln kommen gleichzeitig an.\n\nDas berühmteste Experiment dazu machte 1971 der Astronaut David Scott auf dem Mond: Hammer und Feder fielen gleich schnell, weil es dort keine Luft gibt. Auf der Erde fällt die Feder nur deshalb langsamer, weil die Luft sie bremst.\n\n> **Freier Fall:** Fall ohne Luftwiderstand. Alle Körper fallen mit derselben Beschleunigung, der **Erdbeschleunigung** g.\n> ~ g ≈ 9,81 m/s² ≈ 10 m/s²\n> Zum Kopfrechnen verwenden wir g = 10 m/s²: In jeder Sekunde wird ein fallender Körper um 10 m/s schneller.\n\n**Warum heißt die Einheit m/s²?** Die Beschleunigung ist Geschwindigkeitsänderung pro Zeit: (m/s) pro s = m/s². Die „10“ sagt: 10 m/s mehr in jeder Sekunde."
+    "text": "**Du lässt eine Stahlkugel und eine gleich große Holzkugel gleichzeitig aus 2 m Höhe fallen. Welche ist zuerst unten?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie meisten Menschen sagen: die schwere. Aristoteles dachte das vor 2300 Jahren auch. Galilei zeigte um 1600, dass es nicht stimmt: Die Kugeln kommen gleichzeitig an.\n\n**Und Hammer und Feder?** Das probierte 1971 der Astronaut David Scott auf dem Mond aus. Vergleiche mit der Erde:\n\n[[Animation hammerfeder]]\n\n[[Klick]]\n\nAuf dem Mond gibt es keine Luft, Hammer und Feder kommen gleichzeitig an. Auf der Erde fällt die Feder nur deshalb langsamer, weil die Luft sie bremst. **Ohne Luftwiderstand fallen alle Körper gleich schnell.**\n\n> **Freier Fall:** Fall ohne Luftwiderstand. Alle Körper fallen mit derselben Beschleunigung, der **Erdbeschleunigung** g.\n> ~ g ≈ 9,81 m/s² ≈ 10 m/s²\n> Zum Kopfrechnen verwenden wir g = 10 m/s²: In jeder Sekunde wird ein fallender Körper um 10 m/s schneller.\n\n**Warum heißt die Einheit m/s²?** Die Beschleunigung ist Geschwindigkeitsänderung pro Zeit: (m/s) pro s = m/s². Die „10“ sagt: 10 m/s mehr in jeder Sekunde."
    },
    {
     "typ": "text",
-    "titel": "Messstation: Fallwege messen",
-    "text": "**Lass die Stahlkugel fallen.** Die Blitzlampe markiert alle 0,5 s die Lage. Lies ab: Wie tief ist die Kugel nach 1 s, nach 1,5 s, nach 2 s gefallen? Was fällt bei den Abständen der Blitzbilder auf?\n\n[[Animation fall]]\n\n[[Klick]]\n\n| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |\n| Fallweg s | 1,25 m | 5 m | 11,25 m | 20 m |\n| Geschwin­digkeit v | 5 m/s | 10 m/s | 15 m/s | 20 m/s |\n\nDie Abstände der Blitzbilder werden immer größer: Die Kugel wird schneller. In der doppelten Zeit fällt sie den **vierfachen** Weg (1 s: 5 m, 2 s: 20 m). Das ist genau die gleichmäßig beschleunigte Bewegung aus dem Stand mit a = g:\n\n> **Freier Fall aus der Ruhe** (g = 10 m/s²):\n> ~ v = g · t\n> ~ s = [[g · t² | 2]] = 5 · t²\n> Nach 1 s: 5 m und 10 m/s. Nach 2 s: 20 m und 20 m/s. Nach 3 s: 45 m und 30 m/s (108 km/h).\n\n**Und auf dem Mond?** Dort ist die Fallbeschleunigung viel kleiner: In der ersten Sekunde fällt ein Stein nur 0,8 m. Schätze ohne Formel: Wie weit ist er in der doppelten Zeit gefallen?\n\n[[Klick]]\n\nViermal so weit, also 3,2 m, denn auch am Mond wächst der Fallweg mit dem Quadrat der Zeit. Auf der Erde wären es schon 20 m.\n\n**Messunsicherheit:** Die Blitzbilder liegen genau auf den Marken, weil die Simulation perfekt misst. Im echten Versuch liest man am Maßstab auf etwa ±5 cm genau ab, und die Blitzlampe hat eine kleine Zeitunsicherheit. Deshalb wiederholt man Messungen und bildet den Mittelwert."
+    "titel": "Freier Fall: halbe Zeit, halber Weg?",
+    "text": "**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?\n\n[[Animation fallen]]\n\n[[Klick]]\n\n| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |\n| Fallweg s | 1,25 m | 5 m | 11,25 m | 20 m |\n| Geschwin­digkeit v | 5 m/s | 10 m/s | 15 m/s | 20 m/s |\n\nNach der halben Zeit ist erst ein **Viertel** des Weges geschafft, 5 m von 20 m. In der 2. Sekunde fällt sie die restlichen 15 m. Umgekehrt gesagt: doppelte Zeit, **vierfacher** Weg. Das ist genau die gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel, nur mit a = g:\n\n> **Freier Fall aus der Ruhe** (g = 10 m/s²):\n> ~ v = g · t\n> ~ s = [[g · t² | 2]] = 5 · t²\n> Nach 1 s: 5 m und 10 m/s. Nach 2 s: 20 m und 20 m/s. Nach 3 s: 45 m und 30 m/s (108 km/h).\n\n**Und auf dem Mond?** Dort ist die Fallbeschleunigung viel kleiner: In der ersten Sekunde fällt ein Stein nur 0,8 m. Schätze ohne Formel: Wie weit ist er in der doppelten Zeit gefallen?\n\n[[Klick]]\n\nViermal so weit, also 3,2 m, denn auch am Mond wächst der Fallweg mit dem Quadrat der Zeit. Auf der Erde wären es schon 20 m."
    },
    {
     "typ": "text",
     "titel": "Mit Luftwiderstand: der Fallschirmsprung",
-    "text": "**Jetzt der Federball in der Messstation.** Lass ihn fallen und vergleiche mit der Stahlkugel. Wird er immer schneller?\n\n[[Animation fall]]\n\n[[Klick]]\n\nNein. Der Federball wird am Anfang schneller, aber nach kurzer Zeit bleibt seine Geschwindigkeit gleich: Er hat seine **Endgeschwindigkeit** erreicht.\n\nDer Grund: Der **Luftwiderstand** wächst mit der Geschwindigkeit (bei doppelter Geschwindigkeit etwa auf das Vierfache). Irgendwann ist die Luftwiderstandskraft nach oben genau so groß wie die Gewichtskraft nach unten. Dann heben sich die Kräfte auf, die Beschleunigung ist null, die Geschwindigkeit bleibt konstant.\n\n[[Grafik 1]]\n\nEin Fallschirmspringer erreicht ohne offenen Schirm nach etwa 12 s rund **180 km/h** (50 m/s). Beim Öffnen des Schirms wird der Luftwiderstand plötzlich viel größer als die Gewichtskraft: Er wird stark abgebremst, bis sich bei etwa 5 m/s ein neues Gleichgewicht einstellt. Mit dieser Geschwindigkeit landet er, so wie bei einem Sprung aus gut 1 m Höhe.\n\n| Phase | Kräfte | a |\n| kurz nach dem Absprung | F_G viel größer als F_Luft | fast g, abwärts |\n| End­geschwin­digkeit (50 m/s) | F_Luft = F_G | null |\n| Schirm geöffnet | F_Luft größer als F_G | aufwärts, bremst |\n| Landung (5 m/s) | F_Luft = F_G | null |\n\n(F_G Gewichtskraft, F_Luft Luftwiderstand)\n\n> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft. Ab dann fällt er gleichförmig.\n\nDarum fällt eine Feder langsamer als ein Hammer: Ihre Gewichtskraft ist winzig, der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "v in m/s",
-      "xmax": 12,
-      "ymax": 60,
-      "xstep": 2,
-      "ystep": 10,
-      "kurven": [
-       {
-        "f": "10*x",
-        "von": 0,
-        "bis": 6,
-        "name": "ohne Luftwiderstand",
-        "strich": "7 5",
-        "farbe": "#888888"
-       },
-       {
-        "f": "50*(1-exp(-x/3))",
-        "von": 0,
-        "bis": 12,
-        "name": "Fallschirmspringer vor dem Öffnen"
-       }
-      ],
-      "unter": "Mit Luftwiderstand wird die Beschleunigung immer kleiner. Die Geschwindigkeit nähert sich einer Endgeschwindigkeit (hier rund 50 m/s = 180 km/h)."
-     }
-    ]
+    "text": "**Tom springt mit dem Fallschirm aus dem Flugzeug. Wird er bis zum Öffnen des Schirms immer schneller?** Was glaubst du? Achte auf den roten Pfeil.\n\n[[Animation fallschirm]]\n\n[[Klick]]\n\nNein. Am Anfang wird er schneller, aber nach etwa 10 s bleibt seine Geschwindigkeit fast gleich: Er hat seine **Endgeschwindigkeit** erreicht.\n\nDer Grund: Der **Luftwiderstand** wächst mit der Geschwindigkeit (bei doppelter Geschwindigkeit etwa auf das Vierfache). Irgendwann ist die Luftwiderstandskraft nach oben genau so groß wie die Gewichtskraft nach unten. Dann heben sich die Kräfte auf, die Beschleunigung ist null, die Geschwindigkeit bleibt konstant, bei einem Fallschirmspringer rund **180 km/h** (50 m/s). Beim Öffnen des Schirms wird der Luftwiderstand plötzlich viel größer als die Gewichtskraft: Er wird stark abgebremst, bis sich bei etwa 5 m/s ein neues Gleichgewicht einstellt. Mit dieser Geschwindigkeit landet er, so wie bei einem Sprung aus gut 1 m Höhe.\n\n| Phase | Kräfte | a |\n| kurz nach dem Absprung | F_G viel größer als F_Luft | fast g, abwärts |\n| End­geschwin­digkeit (50 m/s) | F_Luft = F_G | null |\n| Schirm geöffnet | F_Luft größer als F_G | aufwärts, bremst |\n| Landung (5 m/s) | F_Luft = F_G | null |\n\n(F_G Gewichtskraft, F_Luft Luftwiderstand)\n\n> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft. Ab dann fällt er gleichförmig.\n\nDarum fällt eine Feder langsamer als ein Hammer: Ihre Gewichtskraft ist winzig, der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus."
    },
    {
     "typ": "aufgaben",
@@ -1721,13 +1588,13 @@
    },
    {
     "typ": "text",
-    "titel": "Messstation: der waagrechte Wurf",
-    "text": "**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.\n\n[[Animation wurf]]\n\n[[Klick]]\n\nMan hört nur **ein** Klimpern. In der Messstation siehst du warum: Stell verschiedene Abwurfgeschwindigkeiten ein und vergleiche die Blitzbilder der beiden Kugeln. Sie sind immer **gleich hoch** und landen gleichzeitig, egal wie schnell die eine geworfen wird.\n\n> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.\n> Waagrecht: gleichförmig mit s = v₀ · t. Senkrecht: freier Fall mit h = g · t²/2.\n> Die Bahn ist eine **Wurfparabel**.\n\n**Miss:** Aus 4 m Höhe dauert der Fall immer 0,89 s (h = 5 · t², also t = √(4/5) s). Mit v₀ = 5 m/s landet die Kugel 5 · 0,89 ≈ 4,5 m weit, mit 10 m/s doppelt so weit. Die **Wurfweite** ist proportional zur Abwurfgeschwindigkeit.\n\n**So rechnet man beim waagrechten Wurf:** Eine Klippenspringerin springt von einer 20 m hohen Klippe ins Meer. Am Fuß der Klippe ragen Felsen 6 m weit ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?\n\n[[Klick]]\n\n~ Fallzeit aus der Höhe: 20 = 5 · t², also t² = 4, t = 2 s\n~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s\n\nMehr als 3 m/s (11 km/h), also ein paar flotte Laufschritte Anlauf. Einfach fallen lassen wäre keine gute Idee."
+    "titel": "Der waagrechte Wurf: zwei Münzen, ein Klimpern",
+    "text": "**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.\n\n[[Klick]]\n\nMan hört nur **ein** Klimpern. In Zeitlupe und aus 5 m Höhe siehst du, warum:\n\n[[Animation wurfpaar]]\n\n[[Klick]]\n\nBeide Bälle sind in jedem Moment **gleich hoch** und landen gleichzeitig, egal wie kräftig Mia wirft. Am Schatten siehst du die andere Hälfte der Bewegung: Zur Seite geht es immer gleich schnell weiter.\n\n> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.\n> Waagrecht: gleichförmig mit s = v₀ · t. Senkrecht: freier Fall mit h = g · t²/2.\n> Die Bahn ist eine **Wurfparabel**.\n\nAus 5 m Höhe dauert der Fall immer 1 s. Mit 2 m/s landet Mias Ball 2 m weit weg, mit 4 m/s doppelt so weit, mit 6 m/s dreimal so weit: Die **Wurfweite** ist proportional zur Abwurfgeschwindigkeit.\n\n**So rechnet man beim waagrechten Wurf:** Eine Klippenspringerin springt von einer 20 m hohen Klippe ins Meer. Am Fuß der Klippe ragen Felsen 6 m weit ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?\n\n[[Klick]]\n\n~ Fallzeit aus der Höhe: 20 = 5 · t², also t² = 4, t = 2 s\n~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s\n\nMehr als 3 m/s (11 km/h), also ein paar flotte Laufschritte Anlauf. Einfach fallen lassen wäre keine gute Idee."
    },
    {
     "typ": "text",
     "titel": "Der schiefe Wurf: Weitsprung und Kugelstoß",
-    "text": "**Weitspringer, Kugelstoßerinnen, Fußballer: Alle werfen schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?\n\n[[Animation wurf]]\n\n[[Klick]]\n\n**Miss nach:** Stell „schiefer Wurf“ ein, v₀ = 10 m/s, und wirf mit 30°, 45° und 60°. Trag Weite und Flugzeit in die Tabelle im Heft ein.\n\n| Winkel | 30° | 45° | 60° |\n| Wurfweite | 8,7 m | 10 m | 8,7 m |\n| Flugzeit | 1,0 s | 1,4 s | 1,7 s |\n\nAm weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 45° entfernt sind (30° und 60°), geben dieselbe Weite, aber der steile Wurf dauert länger und geht höher.\n\n> **Schiefer Wurf:** Zusammensetzung aus gleichförmiger Bewegung in Abwurfrichtung und freiem Fall. Die Bahn ist eine Parabel, der höchste Punkt liegt genau in der Mitte. Ohne Luftwiderstand ist die Wurfweite bei 45° am größten.\n\n**Warum springen Weitspringer dann nur mit etwa 20° ab?** Beim Weitsprung kommt die Geschwindigkeit aus dem Anlauf (rund 10 m/s waagrecht). Beim Absprung kann man nur wenig Geschwindigkeit nach oben dazubekommen. Würde man steiler abspringen, müsste man den Anlauf abbremsen und verlöre mehr, als man gewinnt. Kugelstoßer stoßen mit etwa 40°, weil die Kugel schon in 2 m Höhe losfliegt.\n\n**Der Affenschuss:** Ein Klassiker. Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem? Probiere es aus, auch mit ausgeschalteter Schwerkraft.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\nSie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
+    "text": "**Weitspringer, Kugelstoßerinnen, Fußballer: Alle werfen schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?\n\n[[Animation wurfdrei]]\n\n[[Klick]]\n\n| Winkel | 30° | 45° | 60° |\n| Wurfweite | 8,7 m | 10 m | 8,7 m |\n| Flugzeit | 1,0 s | 1,4 s | 1,7 s |\n\nAm weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 45° entfernt sind (30° und 60°), geben dieselbe Weite, aber der steile Wurf dauert länger und geht höher.\n\n> **Schiefer Wurf:** Zusammensetzung aus gleichförmiger Bewegung in Abwurfrichtung und freiem Fall. Die Bahn ist eine Parabel, der höchste Punkt liegt genau in der Mitte. Ohne Luftwiderstand ist die Wurfweite bei 45° am größten.\n\n**Warum springen Weitspringer dann nur mit etwa 20° ab?** Beim Weitsprung kommt die Geschwindigkeit aus dem Anlauf (rund 10 m/s waagrecht). Beim Absprung kann man nur wenig Geschwindigkeit nach oben dazubekommen. Würde man steiler abspringen, müsste man den Anlauf abbremsen und verlöre mehr, als man gewinnt. Kugelstoßer stoßen mit etwa 40°, weil die Kugel schon in 2 m Höhe losfliegt.\n\n**Der Affenschuss:** Ein Klassiker. Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem? Probiere es aus, auch mit ausgeschalteter Schwerkraft.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\nSie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",

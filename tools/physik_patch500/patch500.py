@@ -6,7 +6,7 @@ M = sys.argv[1]; D = pathlib.Path(__file__).parent; s = open(M, encoding='utf-8'
 A = (D / 'ph500.js').read_text(encoding='utf-8'); B = (D / 'ph500b.js').read_text(encoding='utf-8')
 KA = '/* ---------- Physik Oberstufe (patch500)'; EA = '/* ---------- Ende Physik Oberstufe (patch500) ---------- */\n'
 assert A.startswith(KA), 'ph500.js muss mit der Marke beginnen'
-A += EA
+A += '\n' + (D / 'ph500v.js').read_text(encoding='utf-8') + EA
 KB = ' /* Physik Oberstufe (patch500) */'; EB = ' /* Ende Physik Oberstufe (patch500) */\n'
 assert B.startswith(KB), 'ph500b.js muss mit der Marke beginnen'
 B += EB

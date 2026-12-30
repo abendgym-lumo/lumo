@@ -4,7 +4,7 @@
    Konzeptfragen mit typischen Fehlvorstellungen als Distraktoren, „Stellung nehmen“-Aufgaben mit Begründungen. */
 
 /* --- Bewegungen 1: Gleichförmig und beschleunigt --- */
-{id:'ph1-bw-bolt-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Zwischenzeiten auswerten',text:'Usain Bolt lief 2009 die 100 m in 9,6 s (gerundet). Die Tabelle zeigt gerundete Zwischenzeiten. Berechne für die angegebenen Abschnitte die mittlere Geschwindigkeit in m/s (auf eine Dezimalstelle).\n| Marke | 20 m | 40 m | 60 m | 80 m | 100 m |\n| Zeit | 2,9 s | 4,6 s | 6,3 s | 7,9 s | 9,6 s |',
+{id:'ph1-bw-bolt-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Zwischenzeiten auswerten',text:'Usain Bolt lief 2009 die 100 m in 9,6 s (gerundet). Die Tabelle zeigt gerundete Zwischenzeiten. Berechne für die angegebenen Abschnitte die mittlere Geschwindigkeit in m/s (auf eine Dezimalstelle).\n| Marke in m | 20 | 40 | 60 | 80 | 100 |\n| Zeit in s | 2,9 | 4,6 | 6,3 | 7,9 | 9,6 |',
  tab:[['Abschnitt','Weg Δs','Zeit Δt','v = Δs/Δt'],['0 m bis 20 m','20 m','2,9 s','?6,9'],['60 m bis 80 m','20 m','?1,6','?12,5'],['ganze Strecke','100 m','9,6 s','?10,4']],gen:0.15,fol:{2:'20/c1'},
  fe:{0:[['58','Du hast multipliziert. Geschwindigkeit ist Weg durch Zeit: 20 : 2,9.']],1:[['7.9','Δt ist die Zeit zwischen den beiden Marken: 7,9 s − 6,3 s.']],2:[['32','Du hast multipliziert. Teile 20 m durch 1,6 s.']],3:[['960','Du hast multipliziert. Teile 100 m durch 9,6 s.']]},
  hint:'Δt ist die Zeitdifferenz zwischen den Marken, v = Δs : Δt.',lsg:'0 bis 20 m: 20 : 2,9 ≈ 6,9 m/s (Start). 60 bis 80 m: Δt = 7,9 − 6,3 = 1,6 s, v = 20 : 1,6 = 12,5 m/s (das sind 45 km/h). Ganze Strecke: 100 : 9,6 ≈ 10,4 m/s. Die mittlere Geschwindigkeit sagt nichts über die Spitzengeschwindigkeit.'},
