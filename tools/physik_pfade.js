@@ -2777,53 +2777,61 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Weltbilder und Kepler",
-  "beschr": "Marsschleife und Überholeffekt, geozentrisch und heliozentrisch, Keplers drei Gesetze an der Messstation, Jahreszeiten auf dem Mars, Jupitermonde nachrechnen. Etwa 35 Minuten.",
+  "beschr": "Marsschleife und Überholen, geozentrisch und heliozentrisch, Keplers drei Gesetze mit einem Kometen, Jahreszeiten auf dem Mars. Etwa 45 Minuten.",
   "thema": "Himmelsmechanik",
   "schritte": [
    {
     "typ": "text",
     "titel": "Warum läuft der Mars rückwärts?",
-    "text": "**Wer den Mars über Monate beobachtet, sieht ihn vor den Sternen langsam nach Osten wandern. Dann bleibt er stehen, läuft ein paar Wochen rückwärts und dreht wieder um: eine Schleife.** Was glaubst du: Bremst der Mars wirklich ab und fährt zurück?\n\n[[Klick]]\n\nNein. Die Schleife ist ein **Überholeffekt**: Die Erde läuft auf der Innenbahn und ist schneller. Überholt sie den Mars, scheint er vor den fernen Sternen zurückzubleiben, so wie ein langsames Auto rückwärts zu fahren scheint, wenn du es überholst.\n\n[[Animation ueberholen]]\n\n> | Weltbild | Kernidee |\n> | **geo­zentrisch** (Aristoteles, Ptolemäus um 150) | Erde ruht in der Mitte; Schleifen mit Hilfskreisen (Epizykeln) erklärt |\n> | **helio­zentrisch** (Kopernikus 1543, Kepler, Galilei) | Sonne in der Mitte; Erde dreht sich täglich und läuft jährlich um die Sonne; Schleifen = Überholen |\n\nGalilei sah 1610 mit dem Fernrohr die vier großen **Jupitermonde**: Himmelskörper, die nicht um die Erde kreisen. Das geozentrische Weltbild war damit nicht mehr zu halten. Kopernikus nahm noch Kreisbahnen an; die richtige Bahnform fand Johannes Kepler, 14 Jahre lang Mathematiker in Linz."
+    "text": "**Der Mars wandert über Wochen vor den Sternen dahin. Dann bleibt er stehen, läuft zurück und dreht wieder um. Bremst er wirklich ab?** Was glaubst du?\n\n[[Animation marsschleife]]\n\n[[Klick]]\n\nNein. Die Erde läuft innen und ist **schneller**. Während sie den Mars überholt, scheint er zurückzubleiben. Das kennst du vom Autofahren: Das langsame Auto neben dir scheint rückwärts zu fahren.\n\n[[Klick]]\n\n| | Erde | Mars |\n| Bahn | [[+]] innen | [[+]] außen |\n| ein Umlauf | [[+]] 1 Jahr | [[+]] 1,9 Jahre |\n| Geschwin­digkeit | [[+]] 30 km/s | [[+]] 24 km/s |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Keplers Ellipsen",
-    "text": "**Tycho Brahe vermaß die Planeten jahrzehntelang ohne Fernrohr; Kepler rechnete jahrelang** und fand drei Gesetze.\n\n[[Animation kepler]]\n\n**So gehst du vor:** Stell die Bahn stark elliptisch ein. Vergleiche die Geschwindigkeit nahe der Sonne (Perihel) und fern von ihr (Aphel). Die beiden gefärbten Flächen werden in gleicher Zeit überstrichen: Vergleiche sie. Dann stell die Erdbahn ein (e = 0,017): Siehst du noch eine Ellipse?\n\n[[Klick]]\n\n> **1. Kepler-Gesetz:** Die Planeten bewegen sich auf **Ellipsen**, in deren einem **Brennpunkt** die Sonne steht.\n> **2. Kepler-Gesetz (Flächensatz):** Die Verbindungslinie Sonne–Planet überstreicht in gleichen Zeiten **gleich große Flächen**. In Sonnennähe ist der Planet schneller.\n\n[[Bild ph-bahnkraft]]\n\n**Warum wird ein Komet zur Sonne hin schneller?** Es ist wie beim Radfahren im Hügelland: Auf dem Hinweg „fällt“ er zur Sonne, die Anziehung zieht ihn auch nach vorne. Auf dem Rückweg geht es „bergauf“, sie zieht ihn auch nach hinten. Was von der Kraft quer zur Bahn zeigt, macht nur die Kurve. (Im Lernpfad Drehimpuls: L = m · r · v bleibt gleich, kleineres r heißt größeres v.)\n\n**Jahreszeiten auf dem Mars:** Die Marsbahn ist deutlich elliptischer als unsere. Im Herbst der Nordhalbkugel ist der Mars der Sonne am nächsten und läuft am schnellsten: Dieser Herbst dauert nur **143 Marstage**, der Frühling **193**. Die Jahreszeiten selbst kommen aber auf dem Mars wie auf der Erde von der **Achsneigung**, nicht vom Abstand. Die Erde ist der Sonne Anfang Jänner am nächsten, mitten in unserem Winter."
+    "titel": "Zwei Weltbilder",
+    "text": "**Früher dachte man, die Erde steht in der Mitte. Wie hat man dann die Schleifen erklärt?**\n\n[[Bild ph-weltbilder]]\n\n| | geo­zentrisch | helio­zentrisch |\n| In der Mitte | [[+]] die Erde | [[+]] die Sonne |\n| Wer? | [[+]] Aristoteles, Ptolemäus (um 150) | [[+]] Kopernikus (1543), Galilei, Kepler |\n| Schleifen | [[+]] zusätzliche Hilfskreise (Epizykel) | [[+]] Überholen |\n\n[[Klick]]\n\n**Warum hat man umgedacht?** Galilei sah 1610 mit dem Fernrohr vier **Jupitermonde**. Sie kreisen nicht um die Erde. Also ist die Erde nicht der Mittelpunkt von allem.\n\n[[Klick]]\n\nKopernikus nahm noch Kreise an. Die richtige Bahnform fand **Johannes Kepler**, 14 Jahre lang Mathematiker in Linz."
+   },
+   {
+    "typ": "text",
+    "titel": "Keplers erstes und zweites Gesetz",
+    "text": "**Ein Komet läuft auf einer Ellipse um die Sonne. Wo ist er am schnellsten?** Was glaubst du?\n\n[[Animation keplerflaechen]]\n\n[[Klick]]\n\n| | nahe bei der Sonne | weit weg |\n| Abstand | [[+]] 1 AE | [[+]] 4 AE |\n| Geschwin­digkeit | [[+]] 38 km/s | [[+]] 9 km/s |\n| Farbfläche | [[+]] kurz und breit | [[+]] lang und schmal |\n\n1 AE (Astronomische Einheit) ist der Abstand Erde–Sonne, rund 150 Millionen km.\n\n[[Klick]]\n\n> **1. Kepler-Gesetz:** Planeten und Kometen laufen auf **Ellipsen**. In einem **Brennpunkt** steht die Sonne.\n> [[Skizze ph-ellipse]]\n> **2. Kepler-Gesetz (Flächensatz):** Die Linie von der Sonne zum Planeten überstreicht in gleichen Zeiten **gleich große Flächen**. Nahe bei der Sonne ist er schneller."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum wird der Komet schneller?",
+    "text": "**Niemand schiebt den Komet an. Warum wird er zur Sonne hin schneller und danach wieder langsamer?**\n\n[[Klick]]\n\n[[Bild ph-bahnkraft]]\n\n| | Anziehung zeigt | Komet wird |\n| Hinweg | [[+]] schräg nach vorne | [[+]] schneller |\n| Rückweg | [[+]] schräg nach hinten | [[+]] langsamer |\n\nWie mit dem Fahrrad: zuerst bergab, dann bergauf.\n\n[[Klick]]\n\n**Jahreszeiten auf dem Mars:** Die Marsbahn ist deutlich elliptischer als unsere. Im Herbst (Nordhalbkugel) ist er der Sonne am nächsten.\n\n| Mars | Dauer |\n| Frühling | [[+]] 193 Marstage |\n| Herbst | [[+]] 143 Marstage |\n\n[[Klick]]\n\n**Achtung:** Die Jahreszeiten selbst kommen von der **schrägen Achse**, nicht vom Abstand. Die Erde ist der Sonne Anfang Jänner am nächsten, mitten in unserem Winter."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Weltbilder und Ellipsen",
+    "titel": "Übung 1: Schleifen und Ellipsen",
     "aufgaben": [
-     "hm-kepler",
      "ph1-hm-schleife-mc",
-     "ph1-hm-marsherbst-mc"
+     "ph1-hm-komet-tab"
     ]
    },
    {
     "typ": "text",
     "titel": "Das dritte Kepler-Gesetz",
-    "text": "**Je weiter ein Planet von der Sonne weg ist, desto länger braucht er für einen Umlauf.** Merkur 88 Tage, Erde 1 Jahr, Neptun 165 Jahre. Gibt es eine Regel?\n\n[[Klick]]\n\n> **3. Kepler-Gesetz:** Die Quadrate der Umlaufzeiten verhalten sich wie die dritten Potenzen der großen Halbachsen:\n> ~ T² / a³ = C   für alle Planeten gleich\n> Misst man T in **Jahren** und a in **Astronomischen Einheiten** (1 AE = 149,6 Mio. km = Abstand Erde–Sonne), ist C = 1:\n> ~ T² = a³\n\n**Beispiel:** Ein Asteroid braucht 8 Jahre für einen Umlauf. a³ = T² = 64, also a = ∛64 = **4 AE**: Er läuft zwischen Mars und Jupiter.\n\n**Galileis vier Jupitermonde** halten sich an dieselbe Regel. Die Messwerte (a in Mio. km, T in Tagen):\n\n| Mond | a | T | T² / a³ |\n| Io | 0,422 | 1,77 | 41,7 |\n| Europa | 0,671 | 3,55 | 41,7 |\n| Ganymed | 1,070 | 7,15 | 41,7 |\n| Kallisto | 1,883 | 16,69 | 41,7 |\n\nWieder ist T² / a³ für alle gleich, nur mit einer anderen Konstante C als bei der Sonne. C hängt von der Masse des Zentralkörpers ab, siehe [[Lernpfad: Gravitation und Satelliten]].\n\n**Unser Sonnensystem:** vier Gesteinsplaneten innen (Merkur, Venus, Erde, Mars), Asteroidengürtel, vier Gasriesen außen (Jupiter, Saturn, Uranus, Neptun), dahinter Zwergplaneten wie Pluto. Die Sonne enthält 99,9 % der Masse."
+    "text": "**Je weiter ein Planet von der Sonne weg ist, desto länger braucht er. Gibt es dafür eine Regel?** a ist die große Halbachse, T die Umlaufzeit.\n\n| Planet | a in AE | T in Jahren | T² | a³ |\n| Venus | 0,72 | 0,62 | [[+]] 0,38 | [[+]] 0,37 |\n| Erde | 1 | 1 | [[+]] 1 | [[+]] 1 |\n| Mars | 1,52 | 1,88 | [[+]] 3,5 | [[+]] 3,5 |\n| Jupiter | 5,2 | 11,9 | [[+]] 141 | [[+]] 141 |\n\n[[Klick]]\n\nDie letzten beiden Spalten sind gleich.\n\n[[Klick]]\n\n> **3. Kepler-Gesetz:**\n> ~ [[T² | a³]] = immer gleich\n> Für alle Körper, die um dieselbe Sonne (oder denselben Planeten) kreisen. Mit T in **Jahren** und a in **AE** gilt bei unserer Sonne:\n> ~ T² = a³\n\n[[Klick]]\n\n**Rechenbeispiel:** Ein Asteroid braucht 8 Jahre für einen Umlauf. Wie weit ist er von der Sonne weg?\n\n~ a³ = T²\n~ a³ = 8² = 64 | ∛\n~ a = 4 AE\n\nEr läuft zwischen Mars (1,5 AE) und Jupiter (5,2 AE)."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Drittes Kepler-Gesetz",
+    "titel": "Übung 2: Kepler-Gesetze",
     "aufgaben": [
-     "ph1-hm-saturnmonde-tab",
-     "ph1-hm-jupiter",
+     "ph1-hm-ta-tab",
      "ph1-hm-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Planeten­schleife | Überhol­effekt der schnelleren Erde (helio­zentrisch) |\n> | Weltbilder | geo­zentrisch (Ptolemäus, Epizykel) → helio­zentrisch (Kopernikus, Galilei: Jupiter­monde) |\n> | Kepler 1 | Ellipsen, Sonne im Brennpunkt |\n> | Kepler 2 | gleiche Flächen in gleichen Zeiten; Perihel schnell, Aphel langsam |\n> | Kepler 3 | T² / a³ = C; in Jahren und AE: T² = a³ |\n> | Jahres­zeiten | Ursache ist die Achsneigung, nicht der Abstand; die Ellipse macht sie verschieden lang |\n\n**Rückblick:** Die Marsschleife: Was hast du zuerst vermutet? Erkläre sie jetzt mit zwei Sätzen und dem Wort „überholen“.\n\n**Weiter:** Kepler beschrieb, wie sich die Planeten bewegen. Newton erklärte, warum: [[Lernpfad: Gravitation und Satelliten]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Planeten­schleife | die schnellere Erde überholt |\n> | geo­zentrisch | Erde in der Mitte (Ptolemäus) |\n> | helio­zentrisch | Sonne in der Mitte (Kopernikus; Galileis Jupiter­monde sprechen dafür) |\n> | 1. Kepler-Gesetz | Ellipsen, Sonne im Brennpunkt |\n> | 2. Kepler-Gesetz | gleiche Flächen in gleichen Zeiten: nah schnell, fern langsam |\n> | 3. Kepler-Gesetz | [[T² | a³]] ist immer gleich; in Jahren und AE: T² = a³ |\n> | Jahres­zeiten | kommen von der schrägen Achse, nicht vom Abstand |\n\n**Rückblick:** Die Marsschleife: Was hast du zuerst vermutet? Erkläre sie jetzt in zwei Sätzen mit dem Wort „überholen“.\n\n**Weiter:** Kepler beschrieb, **wie** sich die Planeten bewegen. Newton erklärte, **warum**: [[Lernpfad: Gravitation und Satelliten]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-hm-st-komet-mc",
-     "ph1-hm-st-saturn",
+     "hm-kepler",
      "ph1-hm-st-stellung-mc"
     ]
    }
@@ -2835,97 +2843,70 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Gravitation und Satelliten",
-  "beschr": "Apfel und Mond: Gravitationsgesetz, Cavendish, den Mars wiegen, Newtons Kanonenberg an der Messstation, ISS und Schwerelosigkeit, kosmische Geschwindigkeiten, geostationäre Satelliten. Etwa 35 Minuten.",
+  "beschr": "Apfel und Mond, Newtons Kanonenberg, Gravitationsgesetz, Cavendish wiegt die Erde, Kreisbahn, ISS und Schwerelosigkeit, geostationäre Satelliten. Etwa 50 Minuten.",
   "thema": "Himmelsmechanik",
   "schritte": [
    {
     "typ": "text",
     "titel": "Warum fällt der Mond nicht herunter?",
-    "text": "**Der Apfel fällt vom Baum. Der Mond, sagt Newton, wird von derselben Kraft angezogen.** Warum fällt er dann nicht auf die Erde? Was glaubst du?\n\n[[Klick]]\n\nEr **fällt** ständig, nur fällt er daneben. Der Mond bewegt sich schnell seitwärts (1 km/s); die Erde zieht ihn dauernd aus der geraden Bahn zu sich hin, und zwar genau so stark, dass er im Kreis herum fällt. Ohne Gravitation würde er geradeaus davonfliegen, ohne Seitwärtsbewegung herunterfallen.\n\n> **Gravitationsgesetz (Newton 1687):** Zwei Körper ziehen einander an mit\n> ~ F = G · M · m / r²\n> M, m Massen in kg, r Abstand der Mittelpunkte in m, G = 6,67 · 10⁻¹¹ N · m²/kg² (Gravitationskonstante). **Dreifacher Abstand: ein Neuntel der Kraft** (r steht im Quadrat). Die Kraft wirkt auf beide Körper gleich groß (Wechselwirkung), auch auf die Erde durch den Apfel.\n\nZwei Personen (70 kg, 60 kg) in 1 m Abstand ziehen sich mit 2,8 · 10⁻⁷ N an, dem Gewicht eines Staubkorns. Spürbar wird die Gravitation nur, wenn ein Körper riesig ist.\n\n[[Bild ph-cavendish]]\n\n**Cavendish wog die Erde:** 1798 maß er mit einer **Drehwaage** die winzige Anziehung zwischen Bleikugeln: Zwei kleine Kugeln hängen an einem Stab an einem dünnen Draht, zwei große Kugeln werden daneben gestellt, der Stab dreht sich ein kleines Stück, ein Lichtzeiger macht die Drehung sichtbar. Die Kugeln müssen schwer und genau rund sein, und es darf kein Luftzug gehen: Cavendish las die Skala mit einem Fernrohr von außerhalb des Raums ab. So bekam man G und damit die Masse der Erde: 5,97 · 10²⁴ kg.\n\n**Einen Planeten wiegen, ohne ihn zu heben:** Das Gewicht eines Steins auf dem Boden ist nichts anderes als die Gravitationskraft: m · g = G · M · m / R². Die Masse m des Steins kürzt sich: **M = g · R² / G**. **Beispiel Mars:** Eine Sonde misst g = 3,71 m/s², der Radius ist 3390 km. M = 3,71 · (3,39 · 10⁶)² : 6,67 · 10⁻¹¹ = **6,4 · 10²³ kg**, ein Neuntel der Erde.\n\n[[Grafik 1]]",
-    "graphs": [
-     {
-      "x": "Abstand vom Erdmittelpunkt in Erdradien",
-      "y": "g in m/s²",
-      "xmax": 4,
-      "ymax": 10,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "f": "9.81/(x*x)",
-        "von": 1,
-        "bis": 4,
-        "name": "g = G·M/r²"
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": 9.81,
-        "t": "Boden",
-        "pos": "or"
-       },
-       {
-        "x": 1.063,
-        "y": 8.7,
-        "t": "ISS: 8,7",
-        "pos": "or"
-       },
-       {
-        "x": 2,
-        "y": 2.45,
-        "t": "¼",
-        "pos": "or"
-       },
-       {
-        "x": 3,
-        "y": 1.09,
-        "t": "⅑",
-        "pos": "or"
-       }
-      ],
-      "unter": "Fallbeschleunigung über der Erde: In der Höhe der ISS ist g nur 11 % kleiner als am Boden. Beim doppelten Abstand vom Mittelpunkt ein Viertel, beim dreifachen ein Neuntel."
-     }
-    ]
+    "text": "**Der Apfel fällt vom Baum. Newton sagt: Dieselbe Kraft zieht auch am Mond. Warum fällt er dann nicht herunter?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-apfelmond]]\n\nEr **fällt** ständig, nur fällt er immer daneben.\n\n| Was wäre, wenn …? | Dann … |\n| der Mond stehen bliebe | [[+]] würde er auf die Erde fallen |\n| es keine Anziehung gäbe | [[+]] würde er geradeaus davonfliegen |\n| beides zusammenwirkt | [[+]] läuft er im Kreis um die Erde |"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Newtons Kanonenberg",
-    "text": "**Newton dachte sich eine Kanone auf einem sehr hohen Berg.** Je schneller die Kugel, desto weiter fällt sie, bis sie um die ganze Erde herum fällt.\n\n[[Animation newtonkanone]]\n\n**So gehst du vor:** Steigere die Geschwindigkeit in Schritten. Bei welchem Tempo trifft die Kugel nicht mehr auf? Bei welchem kommt sie nie zurück? Vergleiche mit den Werten unten.\n\n[[Klick]]\n\n> **Kreisbahnbedingung:** Die Gravitation liefert die Zentripetalkraft.\n> ~ m · v² / r = G · M · m / r²   also   v = √(G · M / r)\n> Die Bahngeschwindigkeit hängt nur von der Masse M des Zentralkörpers und vom Bahnradius r ab, **nicht von der Masse m** des Satelliten (sie kürzt sich).\n\n| kosmische Geschwin­digkeit | Wert | Bedeutung |\n| 1. (Kreisbahn) | 7,9 km/s | knapp über dem Boden um die Erde |\n| 2. (Flucht) | 11,2 km/s | entkommt der Erde für immer (= √2 · v₁) |\n| 3. | 16,7 km/s | verlässt das Sonnen­system |\n\nZwischen 7,9 und 11,2 km/s sind die Bahnen Ellipsen, darüber Hyperbeln. Raketen starten senkrecht, um schnell aus der dichten Luft zu kommen, und kippen dann in die Waagrechte.\n\n**ISS** in 400 km Höhe: r = 6370 + 400 = 6770 km. v = √(6,67 · 10⁻¹¹ · 5,97 · 10²⁴ : 6,77 · 10⁶) = **7,67 km/s** = 27 600 km/h, Umlauf T = 2πr / v = 5540 s = **92 min**, 16 Sonnenaufgänge am Tag.\n\n**Schwerelos, aber nicht ohne Schwerkraft:** In 400 km Höhe ist g noch 8,7 m/s². Die Astronauten schweben, weil Station und Besatzung gemeinsam **frei fallen**, wie die Kanonenkugel. Schwerelosigkeit heißt: alles fällt gleich schnell, nichts drückt gegen den Boden."
+    "titel": "Newtons Kanonenberg",
+    "text": "**Newton dachte sich eine Kanone auf einem sehr hohen Berg. Wie schnell muss die Kugel sein, damit sie nie mehr aufschlägt?** Probiere alle Geschwindigkeiten.\n\n[[Animation kanonenberg]]\n\n[[Klick]]\n\n| Abschuss | Was passiert? |\n| 5 km/s | [[+]] schlägt bald auf |\n| 7 km/s | [[+]] kommt weiter, schlägt auf |\n| 7,9 km/s | [[+]] Kreisbahn um die Erde |\n| 9 km/s | [[+]] Ellipse |\n| 11,2 km/s | [[+]] kommt nie zurück |\n\n[[Klick]]\n\n> **Kosmische Geschwindigkeiten (Erde):**\n> | Name | Wert | Bedeutung |\n> | erste | 7,9 km/s | Kreisbahn knapp über der Erde |\n> | zweite | 11,2 km/s | entkommt der Erde für immer |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark ist die Anziehung?",
+    "text": "**Eine Raumfahrerin wiegt am Boden 720 N. Wie viel wiegt sie in doppelter und dreifacher Entfernung vom Erdmittelpunkt?** Was glaubst du: die Hälfte?\n\n[[Klick]]\n\n[[Bild ph-abstandgesetz]]\n\n| Abstand | Gewichts­kraft |\n| 1 Erdradius | 720 N |\n| 2 Erdradien | [[+]] [[720 | 4]] = 180 N |\n| 3 Erdradien | [[+]] [[720 | 9]] = 80 N |\n\n[[Klick]]\n\nDoppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, also ein **Neuntel**.\n\n[[Klick]]\n\n> **Gravitationsgesetz (Newton 1687):** Je zwei Körper ziehen einander an.\n> ~ F = G · [[M · m | r²]]\n> [[Skizze ph-gravi]]\n> | Zeichen | Bedeutung |\n> | M, m | die beiden Massen in kg |\n> | r | Abstand der Mittelpunkte in m |\n> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ N · m²/kg² |\n> Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde."
+   },
+   {
+    "typ": "text",
+    "titel": "Cavendish wiegt die Erde",
+    "text": "**G ist winzig. Zwei Personen in 1 m Abstand ziehen einander nur mit 0,000 000 3 N an. Wie kann man so etwas messen?**\n\n[[Klick]]\n\n[[Bild ph-cavendish]]\n\nCavendish baute 1798 eine **Drehwaage**:\n\n| Teil | Aufgabe |\n| kleine Kugeln am Stab | [[+]] hängen an einem dünnen Draht und drehen sich ganz leicht |\n| große Bleikugeln | [[+]] ziehen die kleinen an |\n| Lichtstrahl auf der Skala | [[+]] macht die winzige Drehung sichtbar |\n\nDamit kein Luftzug stört, las er die Skala mit einem Fernrohr von draußen ab.\n\n[[Klick]]\n\n**Jetzt kann man die Erde wiegen.** Das Gewicht eines Steins am Boden ist die Gravitationskraft:\n\n~ m · g = G · [[M · m | R²]] | : m\n~ g = [[G · M | R²]] | · R² : G\n~ M = [[g · R² | G]]\n\n[[Klick]]\n\n> **Himmelskörper wiegen:** Aus g an der Oberfläche und dem Radius R folgt die Masse:\n> ~ M = [[g · R² | G]]\n> Erde: rund 6 · 10²⁴ kg. Mars: rund ein Neuntel davon."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Gravitationsgesetz",
+    "titel": "Übung 1: Gravitation",
     "aufgaben": [
-     "ph1-hm-sonde-mc",
-     "ph1-hm-mondmasse-tab",
-     "ph1-hm-kraft"
+     "ph1-hm-gr-tab",
+     "ph1-hm-sonde-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Satelliten und das dritte Kepler-Gesetz",
-    "text": "**Fernsehsatelliten stehen scheinbar still am Himmel.** In Kenia zeigt die Schüssel senkrecht nach oben, bei uns schräg nach Süden, und am Nordpol gibt es gar kein Satellitenfernsehen. Warum?\n\n[[Klick]]\n\nSetzt man in die Kreisbahnbedingung v = 2πr / T ein, folgt:\n\n> ~ T² / r³ = 4π² / (G · M)\n> Das ist das **dritte Kepler-Gesetz**, hergeleitet aus dem Gravitationsgesetz. Die Konstante hängt nur von der Masse M des Zentralkörpers ab. Kennt man T und r eines einzigen Satelliten oder Mondes, kann man M ausrechnen: Mit der Erdbahn (r = 1,496 · 10¹¹ m, T = 1 Jahr) ergibt sich die **Sonnenmasse 1,99 · 10³⁰ kg**, 330 000 Erdmassen.\n\n**Geostationär:** Der Satellit muss die Erde genau in einer Erdumdrehung umrunden (23 h 56 min), in Drehrichtung der Erde, über dem Äquator. Aus T folgt r = 42 150 km, also **35 800 km Höhe**, fast sechs Erdradien. Niedriger geht nicht: Ein tieferer Satellit ist schneller (v = √(GM/r)) und überholt die Erddrehung.\n\n[[Bild ph-geostationaer]]\n\n**Kein Fernsehen am Nordpol:** Der Mittelpunkt jeder Satellitenbahn ist der Erdmittelpunkt, denn dorthin zieht die Gravitation. Stillstehen und zugleich mit der Erde mitlaufen geht deshalb nur auf dem Kreis über dem Äquator, und der liegt vom Pol aus unter dem Horizont. Ein Satellit, der einfach über dem Pol „hängt“, würde wie ein Stein herunterfallen. Polarstationen benutzen deshalb viele tiefe Satelliten, die abwechselnd vorbeiziehen.\n\n| Bahn | Höhe | Umlaufzeit | v |\n| ISS | 400 km | 92 min | 7,7 km/s |\n| GPS | 20 200 km | 12 h | 3,9 km/s |\n| geo­stationär | 35 800 km | 23 h 56 min | 3,1 km/s |\n| Mond | 384 000 km | 27,3 d | 1,0 km/s |\n\n**Auch die Sonne wackelt:** Kräfte wirken immer auf beide Körper. Jupiter zieht an der Sonne genauso stark wie sie an ihm. Beide kreisen deshalb um ihren **gemeinsamen Schwerpunkt**, und der liegt 742 000 km vom Sonnenmittelpunkt entfernt, knapp außerhalb der Sonne (Radius 696 000 km). So ein Wackeln verrät Planeten bei fernen Sternen. Bei uns merkt man die gegenseitige Anziehung am Meer: Der Mond zieht am Wasser, es entstehen die **Gezeiten**."
+    "titel": "Wie schnell ist ein Satellit?",
+    "text": "**Die ISS wiegt 400 Tonnen, ein kleiner Satellit nur 4 kg. Beide kreisen in derselben Höhe. Wer muss schneller sein?** Was glaubst du?\n\n[[Klick]]\n\n**Die Gravitation hält den Satelliten auf der Kreisbahn. Sie ist die Zentripetalkraft:**\n\n~ F_Z = F_G\n~ [[m · v² | r]] = G · [[M · m | r²]] | : m\n~ [[v² | r]] = [[G · M | r²]] | · r\n~ v² = [[G · M | r]]\n\n[[Klick]]\n\nDie Masse m des Satelliten hat sich weggekürzt. **Beide sind gleich schnell.**\n\n[[Klick]]\n\n> **Kreisbahn um einen Himmelskörper der Masse M:**\n> ~ v = √([[G · M | r]])\n> Je weiter weg, desto **langsamer**. Die Masse des Satelliten ist egal.\n\n[[Klick]]\n\n**Schwerelos auf der ISS:**\n\n| | Stimmt? |\n| „In 400 km Höhe gibt es keine Schwerkraft.“ | [[+]] Nein, g ist dort noch 8,7 m/s². |\n| „Alles fällt gemeinsam um die Erde.“ | [[+]] Ja. Nichts drückt gegen den Boden, darum schwebt alles. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Fernsehsatellit steht still",
+    "text": "**Eine Satellitenschüssel zeigt immer auf denselben Punkt. Warum bewegt sich der Satellit nicht weg?**\n\n[[Animation satelliten]]\n\n[[Klick]]\n\nEr braucht für eine Runde genau so lang wie die Erde für eine Drehung: 23 h 56 min. Dafür gibt es nur **eine** passende Höhe.\n\n[[Klick]]\n\n| Bahn | Höhe | Umlauf | v |\n| ISS | [[+]] 400 km | [[+]] 92 min | [[+]] 7,7 km/s |\n| GPS | [[+]] 20 200 km | [[+]] 12 h | [[+]] 3,9 km/s |\n| geo­stationär | [[+]] 35 800 km | [[+]] 23 h 56 min | [[+]] 3,1 km/s |\n| Mond | [[+]] 380 000 km | [[+]] 27 Tage | [[+]] 1,0 km/s |\n\n[[Klick]]\n\n> **Geostationär:** 35 800 km über dem **Äquator**, in Drehrichtung der Erde. Von der Erde aus scheint der Satellit stillzustehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Kein Satellitenfernsehen am Nordpol",
+    "text": "**In Kenia zeigt die Schüssel senkrecht nach oben, in Linz schräg nach Süden. Und am Nordpol?**\n\n[[Klick]]\n\n[[Bild ph-geostationaer]]\n\nAm Pol liegt der Satellit **unter dem Horizont**.\n\n[[Klick]]\n\n**Könnte man einen Satelliten direkt über den Pol hängen?** Nein. Die Gravitation zieht zum Erdmittelpunkt, darum ist er der Mittelpunkt jeder Kreisbahn. Ein Satellit, der über dem Pol „stehen“ will, fällt herunter wie ein Stein.\n\n[[Klick]]\n\n**Auch die Sonne wackelt.** Jupiter zieht an der Sonne genauso stark wie sie an ihm. Beide kreisen um ihren **gemeinsamen Schwerpunkt**, er liegt knapp außerhalb der Sonne. So ein Wackeln verrät Planeten bei fernen Sternen."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Satelliten",
     "aufgaben": [
-     "hm-iss",
-     "ph1-hm-iss-tab",
+     "ph1-hm-vr-tab",
      "ph1-hm-pol-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Gravita­tions­gesetz | F = G · M · m / r²; dreifacher Abstand, ein Neuntel |\n> | G messen | Cavendish, Drehwaage (1798) |\n> | Planeten wiegen | m · g = G · M · m / R², also M = g · R² / G |\n> | gemeinsamer Schwerpunkt | beide Körper bewegen sich; auch die Sonne wackelt |\n> | Kreisbahn | F_Z = F_G: v = √(GM/r), unabhängig von m |\n> | kosmische v | 7,9 km/s Kreis, 11,2 km/s Flucht, 16,7 km/s Sonnen­system |\n> | Schwerelos | gemeinsamer freier Fall, nicht „keine Schwerkraft“ |\n> | geo­stationär | T = 23 h 56 min, 35 800 km, nur über dem Äquator |\n\n**Rückblick:** Warum fällt der Mond nicht herunter? Antworte jetzt mit den Wörtern „fällt“ und „seitwärts“."
+    "text": "> | Begriff | Das Wichtigste |\n> | Gravita­tions­gesetz | F = G · [[M · m | r²]]; doppelter Abstand, ein Viertel der Kraft |\n> | G messen | Cavendish, Drehwaage (1798) |\n> | Himmels­körper wiegen | M = [[g · R² | G]] |\n> | Kreisbahn | Gravitation = Zentripetalkraft, v² = [[G · M | r]], unabhängig von m |\n> | kosmische Geschwindigkeiten | 7,9 km/s Kreisbahn, 11,2 km/s Flucht |\n> | schwerelos | alles fällt gemeinsam, die Schwerkraft ist noch da |\n> | geo­stationär | 23 h 56 min, 35 800 km hoch, nur über dem Äquator |\n\n**Rückblick:** Warum fällt der Mond nicht herunter? Antworte jetzt mit den Wörtern „fällt“ und „seitwärts“."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-hm-st-mond",
+     "hm-iss",
      "ph1-hm-st-luecke",
      "ph1-hm-st-stellung2-mc"
     ]

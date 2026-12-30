@@ -385,6 +385,10 @@
   "thema": "Himmelsmechanik",
   "beschr": "Passt zum Lernpfad „Weltbilder und Kepler“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-hm-marsherbst-mc",
+   "ph1-hm-saturnmonde-tab",
+   "ph1-hm-jupiter",
+   "ph1-hm-st-saturn",
    "hm-licht",
    "ph1-pk-hm-venus",
    "ph1-pk-hm-halley-tab",
@@ -403,6 +407,10 @@
   "thema": "Himmelsmechanik",
   "beschr": "Passt zum Lernpfad „Gravitation und Satelliten“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-hm-mondmasse-tab",
+   "ph1-hm-kraft",
+   "ph1-hm-iss-tab",
+   "ph1-hm-st-mond",
    "hm-mond",
    "ph1-pk-hm-hoehe",
    "ph1-pk-hm-gps-tab",
