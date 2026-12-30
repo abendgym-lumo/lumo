@@ -1437,10 +1437,6 @@ PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
 #    ohne Streifen (21:12). Atmen, Baum und Kaffee aus Lernpfad 2 hierher (Johannes 30.12.2026, 17:51). Am Ende die ganze Tabelle „Unterstufe → jetzt“.
 # ---------------------------------------------------------------------------
 _s = []
-g_heiz = {'x': 't in h', 'y': 'P in kW', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'ymax': 3, 'ystep': 1,
-          'kurven': [{'name': 'P = 2', 'f': '2', 'von': 0, 'bis': 3, 'fuell': {'von': 0, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}}],
-          'marken': [{'x': 1.5, 'y': 1, 't': '2 · 3 = 6', 'punkt': False}],
-          'neben': True, 'unter': 'Leistung des Heizlüfters'}
 g_pv = {'x': 't in h ab 6 Uhr', 'y': 'P in kW', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 8, 'ystep': 2, 'neben': True,
         'kurven': [{'name': 'P', 'f': '2.4*x-0.2*x^2', 'von': 0, 'bis': 12, 'fuell': {'von': 0, 'bis': 12, 'farbe': GRUEN, 'deck': 0.35}},
                    {'name': 'mittlere Leistung', 'f': '4.8', 'von': 0, 'bis': 12, 'farbe': '#8e24aa', 'strich': '7 5'}],
@@ -1460,9 +1456,9 @@ g_lunge = {'x': 't in s', 'y': 'V in L', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin
            'marken': [{'x': 0, 'y': 2.5, 't': '2,5 L', 'pos': 'r'}, {'x': 1.57, 'y': 3, 't': '3 L', 'pos': 'o'}],
            'unter': 'Luft in der Lunge. Die y-Achse beginnt bei 2,25.'}
 
-T('Worum geht es?', """Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang.
+T('Worum geht es?', """Ein Heizlüfter läuft 3 Stunden lang mit der Leistung 2 kW.
 
-[[Grafik 1]]
+[[Animation heizluefter]]
 
 ~ W = P · t
 ~ = 2 · 3
@@ -1474,7 +1470,11 @@ T('Worum geht es?', """Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stun
 
 Als Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch.
 
-**Und wenn sich die Leistung ändert?** Dann ist die Energie wieder die Fläche unter dem Graphen, wie beim Weg und beim Volumen. Dasselbe gilt für die Arbeit und für Wassermengen.""", [g_heiz])
+**Und wenn sich die Leistung ändert?** Schalt noch einmal ein und dreh dabei am Regler.
+
+[[Klick]]
+
+Die Energie ist wieder die **Fläche unter dem Graphen**, wie beim Weg und beim Volumen. Dasselbe gilt für die Arbeit und für Wassermengen.""")
 
 T('Energie aus der Leistung', """Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).
 

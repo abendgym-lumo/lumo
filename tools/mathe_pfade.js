@@ -8014,43 +8014,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang.\n\n[[Grafik 1]]\n\n~> W = P · t\n~ = 2 · 3\n~ = 6 kWh\n\n**Wo siehst du die 6 kWh im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch.\n\n**Und wenn sich die Leistung ändert?** Dann ist die Energie wieder die Fläche unter dem Graphen, wie beim Weg und beim Volumen. Dasselbe gilt für die Arbeit und für Wassermengen.",
-    "graphs": [
-     {
-      "x": "t in h",
-      "y": "P in kW",
-      "xmin": 0,
-      "xmax": 4,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 3,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "P = 2",
-        "f": "2",
-        "von": 0,
-        "bis": 3,
-        "fuell": {
-         "von": 0,
-         "bis": 3,
-         "farbe": "#2ecc71",
-         "deck": 0.35
-        }
-       }
-      ],
-      "marken": [
-       {
-        "x": 1.5,
-        "y": 1,
-        "t": "2 · 3 = 6",
-        "punkt": false
-       }
-      ],
-      "neben": true,
-      "unter": "Leistung des Heizlüfters"
-     }
-    ]
+    "text": "Ein Heizlüfter läuft 3 Stunden lang mit der Leistung 2 kW.\n\n[[Animation heizluefter]]\n\n~> W = P · t\n~ = 2 · 3\n~ = 6 kWh\n\n**Wo siehst du die 6 kWh im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch.\n\n**Und wenn sich die Leistung ändert?** Schalt noch einmal ein und dreh dabei am Regler.\n\n[[Klick]]\n\nDie Energie ist wieder die **Fläche unter dem Graphen**, wie beim Weg und beim Volumen. Dasselbe gilt für die Arbeit und für Wassermengen."
    },
    {
     "typ": "text",
