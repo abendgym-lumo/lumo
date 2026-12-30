@@ -541,147 +541,114 @@ PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
 
 
 # ---------------------------------------------------------------------------
-# 3  Bestimmtes Integral (AN 4.2, AN 4.3): Flächenfunktion, Hauptsatz, Fläche über und unter der x-Achse,
-#    Rechenregeln, Grenze gesucht, Parameter gesucht. Nicht über Nullstellen hinweg integrieren (kommt in „Flächenberechnung“).
+# 3  Bestimmtes Integral (AN 4.2, AN 4.3): Definition [F(x)] mit Grenzen, Bedeutung als Fläche (nur über der x-Achse),
+#    Rechenregeln, Grenze gesucht, Parameter gesucht. Ohne Flächenfunktion (Johannes 30.12., 18:09), Nullstellen und Flächen unter der x-Achse erst in „Flächenberechnung“.
 #    Keine Streifen/Ober- und Untersummen (Johannes 21:12, erst im Lernpfad „Numerisches Integrieren“).
 # ---------------------------------------------------------------------------
 GRUEN = '#2ecc71'
 ROT = '#e74c3c'
-g_ab = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 3.5, 'xstep': 1, 'ymin': 0, 'ymax': 10, 'ystep': 2, 'neben': True,
-        'kurven': [{'name': 'f(x) = x²', 'f': 'x^2', 'von': 0, 'bis': 3.5,
-                    'fuell': [{'von': 0, 'bis': 1, 'farbe': '#95a5a6', 'deck': 0.35}, {'von': 1, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
-        'unter': 'Grau: A(1), die Fläche von 0 bis 1. Grün: die Fläche von 1 bis 3, also A(3) − A(1).'}
-g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -1, 'ymax': 5, 'ystep': 1, 'neben': True,
-         'kurven': [{'name': 'f(x) = 4 − x²', 'f': '4-x^2', 'von': -2.6, 'bis': 2.6, 'fuell': {'von': -2, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
-         'marken': [{'x': -2, 'y': 0, 't': '−2', 'pos': 'u'}, {'x': 2, 'y': 0, 't': '2', 'pos': 'u'}, {'x': 0, 'y': 4, 't': '(0 | 4)', 'pos': 'r'}],
-         'unter': 'Das Scheunentor im Koordinatensystem.'}
-g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xstep': 1, 'ymin': -5, 'ymax': 2, 'ystep': 1, 'neben': True,
-           'kurven': [{'name': 'f(x) = x² − 4x', 'f': 'x^2-4*x', 'von': -0.6, 'bis': 4.6, 'fuell': {'von': 0, 'bis': 4, 'farbe': ROT, 'deck': 0.3}}],
-           'unter': 'Zwischen 0 und 4 liegt der Graph unter der x-Achse. Diese Fläche zählt im Integral negativ (rot).'}
+g_trap = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'ymax': 8, 'ystep': 2, 'neben': True,
+          'kurven': [{'name': 'f(x) = 2x', 'f': '2*x', 'von': 0, 'bis': 4, 'fuell': {'von': 1, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}}],
+          'marken': [{'x': 1, 'y': 2, 't': '(1 | 2)', 'pos': 'l'}, {'x': 3, 'y': 6, 't': '(3 | 6)', 'pos': 'l'}],
+          'unter': 'Die Fläche zwischen Graph und x-Achse von 1 bis 3'}
+g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': 0, 'xmax': 5, 'xstep': 1, 'ymin': 0, 'ymax': 5, 'ystep': 1, 'neben': True,
+         'kurven': [{'name': 'f(x) = 4x − x²', 'f': '4*x-x^2', 'von': 0, 'bis': 4, 'fuell': {'von': 0, 'bis': 4, 'farbe': GRUEN, 'deck': 0.35}}],
+         'unter': 'Das Scheunentor im Koordinatensystem'}
 
 _s = []
-T('Worum geht es?', """[[Bild scheune]]
-
-Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch. Für ein neues Holztor braucht der Tischler den Flächeninhalt der Öffnung.
-
-Das Tor passt genau in ein Quadrat mit 16 m².
-
-**Schätze: Ist die Toröffnung größer oder kleiner als die Hälfte davon?**
-
-[[Klick]]
-
-Sie ist größer. Rechtecke und Dreiecke kannst du schon berechnen. Für den krummen Rand brauchst du das **bestimmte Integral**.""")
-
-T('Die Flächenfunktion', """**A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:
-
-| f(x) | [[+]] Form der Fläche | [[++]] A(x) | [[+]] A′(x) |
-| 2 | Rechteck, 2 hoch, x breit | 2 · x | 2 |
-| x | Dreieck, x hoch, x breit | [[x · x | 2]] = [[x² | 2]] | x |
-
-[[Klick]]
-
-**Vergleiche A′(x) mit f(x). Was fällt dir auf?**
-
-[[Klick]]
-
-[[Animation flaechenfkt]]
-
-Es gilt A′(x) = f(x). Die Flächenfunktion ist eine **Stammfunktion** von f.
-
-Je höher der Graph von f ist, umso schneller wächst die Fläche. Das gilt auch, wenn der Rand krumm ist. Für f(x) = x² ist A(x) = [[x³ | 3]].
-
-> **Hauptsatz der Differential- und Integralrechnung**
-> ~ A′(x) = f(x)
-> Die Flächenfunktion A ist eine Stammfunktion von f. Das gilt für jede Funktion, deren Graph keine Sprünge hat.""")
-
-T('Das bestimmte Integral', """**Wie groß ist die Fläche unter dem Graphen von f(x) = x² zwischen x = 1 und x = 3?**
-
-[[Grafik 1]]
-
-[[Klick]]
-
-Von der Fläche bis 3 ziehst du die Fläche bis 1 ab. Mit A(x) = [[x³ | 3]] gilt:
-
-~ A(3) − A(1) = [[3³ | 3]] − [[1³ | 3]]
-~ = 9 − [[1 | 3]]
-~ = [[26 | 3]] ≈ 8,67
-
-[[Klick]]
-
-**Darfst du statt A auch eine andere Stammfunktion F(x) = A(x) + C nehmen?**
-
-[[Klick]]
-
-Ja, denn C fällt beim Subtrahieren weg:
-
-~ F(3) − F(1) = (A(3) + C) − (A(1) + C)
-~ = A(3) − A(1)
+T('Das bestimmte Integral', """Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.
 
 > **Bestimmtes Integral**
-> ~ [[∫ a bis b]] f(x) dx = F(b) − F(a)
-> F ist irgendeine Stammfunktion von f. a heißt untere Grenze, b obere Grenze.
-> Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse.
+> F ist eine Stammfunktion von f:
+> ~ [[∫ a bis b]] f(x) dx = [[Klammer]] F(x) [[Klammer a bis b]] = F(b) − F(a)
+> a heißt untere Grenze, b obere Grenze.
 
-Beim unbestimmten Integral kommt ein Term mit + C heraus, beim bestimmten Integral eine **Zahl**.
+**Berechne [[∫ 1 bis 3]] 2x dx.**
 
-**Mit Technologie:** GeoGebra Integral(x^2, 1, 3), TI-Nspire ∫(x^2,x,1,3).""", [g_ab])
+[[Klick]]
 
-T('Das Scheunentor', """Der Boden liegt auf der x-Achse, die y-Achse geht durch die Mitte des Tors. Dann beschreibt f(x) = 4 − x² den Bogen (x und f(x) in m).
+Schreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:
+
+~ [[∫ 1 bis 3]] 2x dx = [[Klammer]] x² [[Klammer 1 bis 3]]
+~ = 3² − 1²
+~ = 8
+
+**Warum brauchst du hier kein + C?**
+
+[[Klick]]
+
+C fällt beim Subtrahieren weg:
+
+~ (3² + C) − (1² + C) = 3² − 1²
+
+**Berechne [[∫ −1 bis 2]] 3x² dx.**
+
+[[Klick]]
+
+Setz negative Zahlen immer in Klammern ein:
+
+~ [[∫ −1 bis 2]] 3x² dx = [[Klammer]] x³ [[Klammer −1 bis 2]]
+~ = 2³ − (−1)³
+~ = 8 − (−1)
+~ = 9
+
+**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2).""")
+
+T('Das Integral ist eine Fläche', """**Wie groß ist die grüne Fläche? Berechne sie ohne Integral.**
 
 [[Grafik 1]]
+
+[[Klick]]
+
+Es ist ein Trapez. Die parallelen Seiten sind 2 und 6 lang, der Abstand ist 2:
+
+~ A = [[(2 + 6) · 2 | 2]]
+~ = 8
+
+**Vergleiche mit [[∫ 1 bis 3]] 2x dx. Was fällt dir auf?**
+
+[[Klick]]
+
+Das Integral ist auch 8, es gibt also den Flächeninhalt an. Das gilt auch, wenn der Rand krumm ist.
+
+> **Das bestimmte Integral als Fläche**
+> Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse:
+> ~~
+> ~ A = [[∫ a bis b]] f(x) dx
+> ~ = F(b) − F(a)
+> ~~
+> [[Skizze bi-allg]]""", [g_trap])
+
+T('Das Scheunentor', """Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch.
+
+[[Bild scheune]]
+
+Der Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).
 
 **Berechne den Flächeninhalt der Toröffnung.**
 
 [[Klick]]
 
-Die Nullstellen −2 und 2 sind die Grenzen. Eine Stammfunktion ist F(x) = 4x − [[x³ | 3]].
-
-~ A = [[∫ −2 bis 2]] (4 − x²) dx
-~ = F(2) − F(−2)
-~ = (4 · 2 − [[2³ | 3]]) − (4 · (−2) − [[(−2)³ | 3]])
-~ = (8 − [[8 | 3]]) − (−8 + [[8 | 3]])
-~ = [[16 | 3]] + [[16 | 3]]
-~ = [[32 | 3]] ≈ 10,67 m²
-
-**Tipp:** Setz negative Zahlen immer in Klammern ein.
-
-[[Klick]]
-
-**F(−2) = −[[16 | 3]] ist negativ. Ist da etwas falsch?**
-
-[[Klick]]
-
-Nein. F(−2) ist nur ein Wert der Stammfunktion. Erst die Differenz F(2) − F(−2) ist die Fläche.""", [g_tor])
-
-A('Übung 1', ['m7-bi-kette', 'm7-bi-nullstellen', 'm7-bi-ausdruck'])
-
-T('Fläche unter der x-Achse', """**Kann ein bestimmtes Integral negativ sein?** Berechne [[∫ 0 bis 4]] (x² − 4x) dx.
-
 [[Grafik 1]]
 
-[[Klick]]
+Das Tor reicht von x = 0 bis x = 4:
 
-Eine Stammfunktion ist F(x) = [[x³ | 3]] − 2x².
+~ A = [[∫ 0 bis 4]] (4x − x²) dx
+~ = [[Klammer]] 2x² − [[x³ | 3]] [[Klammer 0 bis 4]]
+~ = (2 · 4² − [[4³ | 3]]) − 0
+~ = 32 − [[64 | 3]]
+~ = [[32 | 3]] ≈ 10,67 m²
 
-~ [[∫ 0 bis 4]] (x² − 4x) dx = F(4) − F(0)
-~ = ([[4³ | 3]] − 2 · 4²) − 0
-~ = [[64 | 3]] − 32
-~ = −[[32 | 3]] ≈ −10,67
+Zum Vergleich: Das Quadrat um das Tor hat 16 m².""", [g_tor])
 
-Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]].
-
-> **Graph unter der x-Achse**
-> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.
-> Der Flächeninhalt ist dann der **Betrag** des Integrals.
-
-In den Bildern ist eine Fläche, die im Integral positiv zählt, grün, eine Fläche, die negativ zählt, rot.""", [g_unter])
+A('Übung 1', ['m7-bi-kette', 'm7-bi-ausdruck'])
 
 T('Rechenregeln', """Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:
 
 | Regel | Beispiel |
 | Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |
 | Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |
-| Grenzen vertauschen | [[∫ 3 bis 0]] x² dx = −[[∫ 0 bis 3]] x² dx |
+| Intervall teilen | [[∫ 0 bis 3]] x² dx = [[∫ 0 bis 1]] x² dx + [[∫ 1 bis 3]] x² dx |
 | gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |
 
 **Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**
@@ -694,81 +661,66 @@ T('Rechenregeln', """Faktoren bleiben stehen, Summen integrierst du gliedweise. 
 
 **Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit.""")
 
-A('Übung 2', ['m7-bi-negativ', 'm7-bi-regeln'])
+A('Übung 2', ['m7-bi-regeln', 'm7-bi-teilen'])
 
-T('Die Grenze ist gesucht', """**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**
+T('Eine Grenze ist gesucht', """**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**
+
+[[Bild bi-grenze]]
 
 [[Klick]]
 
-Zuerst das Integral mit b als oberer Grenze ausrechnen, dann die Gleichung lösen:
+Rechne mit b wie mit einer Zahl:
 
-~ [[∫ 0 bis b]] x² dx = [[b³ | 3]] − [[0³ | 3]]
-~ = [[b³ | 3]]
-~~
-~ [[b³ | 3]] = 72 | · 3
+~ [[∫ 0 bis b]] x² dx = 72
+~ [[Klammer]] [[x³ | 3]] [[Klammer 0 bis b]] = 72
+~ [[b³ | 3]] − 0 = 72 | · 3
 ~ b³ = 216 | ∛
 ~ b = 6
 
-> **Grenze gesucht**
-> 1. Integral mit der unbekannten Grenze b ausrechnen
-> 2. gleich dem vorgegebenen Wert setzen
-> 3. Gleichung nach b lösen
-
 **Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b).""")
 
-T('Ein Parameter ist gesucht', """Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0.
+T('Ein Parameter ist gesucht', """Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.
 
-**Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.
+**Wie groß ist c?**
 
-[[Animation paramflaeche]]
-
-[[Klick]]
-
-**Grenzen:** Die Nullstellen hängen von a ab.
-
-~ a − x² = 0 | + x²
-~ x² = a | √
-~ x = ±√a
+[[Bild bi-param]]
 
 [[Klick]]
 
-**Gleichung aufstellen:** Das Integral von der linken bis zur rechten Nullstelle muss 36 sein.
+Auch c wird integriert, daraus wird c · x:
 
-~ F(√a) − F(−√a) = 36
+~ [[∫ 0 bis 3]] (x² + c) dx = 15
+~ [[Klammer]] [[x³ | 3]] + c · x [[Klammer 0 bis 3]] = 15
+~ (9 + 3c) − 0 = 15 | − 9
+~ 3c = 6 | : 3
+~ c = 2
 
-[[Klick]]
+**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).
 
-**Mit Technologie lösen:** a = 9
+> **Grenze oder Parameter gesucht**
+> 1. Integral gleich dem vorgegebenen Wert setzen
+> 2. Stammfunktion bilden und Grenzen einsetzen
+> 3. Gleichung nach der gesuchten Größe lösen""")
 
-GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).
-
-> **Parameter gesucht**
-> 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)
-> 2. Integral gleich dem vorgegebenen Flächeninhalt setzen
-> 3. Gleichung nach dem Parameter lösen""")
-
-A('Übung 3', ['m7-bi-grenze', 'm7-bi-param', 'm7-bi-param2'])
+A('Übung 3', ['m7-bi-grenze', 'm7-bi-param'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
-| Flächenfunktion A | A′(x) = f(x) |
 | bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |
 | Graph über der x-Achse | Integral = Flächeninhalt |
-| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
-| Faktor, Summe | wie beim Integrieren, Konstanten mitintegrieren |
-| Grenzen vertauschen | Vorzeichen dreht sich um |
-| Grenze gesucht | Integral mit b ausrechnen, gleich dem Wert setzen, lösen |
-| Parameter gesucht | Grenzen (Nullstellen) mit Parameter, Integral gleich dem Wert setzen, lösen |
+| Faktor, Summe | gliedweise integrieren, auch Konstanten |
+| Intervall teilen | Integrale addieren |
+| Grenze oder Parameter gesucht | Integral gleich dem Wert setzen, Gleichung lösen |
 
 **Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).
 
-**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen wie F(−2), negatives Integral als Flächeninhalt angegeben, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1).""")
+**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1).""")
 
-A('Selbsttest', ['m7-bi-st-2aus5', 'm7-bi-st-param', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
+A('Selbsttest', ['m7-bi-st-flaechen', 'm7-bi-st-param', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
 
-PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Rechnungen Zeile für Zeile statt in Tabellen, Bilder neben dem Text, Parameter in der Funktion mit Technologie lösen, neue Parameteraufgabe im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
+PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
               'titel': 'Bestimmtes Integral',
-              'beschr': 'Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
+              'beschr': 'Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1049,7 +1001,7 @@ Sie sind immer gleich groß.
 
 [[Klick]]
 
-Aus s′(t) = v(t) folgt: Der Weg s ist eine Stammfunktion von v. Nach dem Hauptsatz gilt:
+Aus s′(t) = v(t) folgt: Der Weg s ist eine Stammfunktion von v. Darum gilt:
 
 ~ [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁)
 
@@ -1262,7 +1214,7 @@ Steigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie
 
 [[Klick]]
 
-Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Nach dem Hauptsatz gilt:
+Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Darum gilt:
 
 ~ [[∫ a bis b]] A(x) dx = V(b) − V(a)
 

@@ -188,6 +188,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
 .binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.vek .bi{padding:1px .12em}.vek .bi>span{line-height:1.2}.vpf{display:inline-block;position:relative;padding-top:.3em;line-height:1;white-space:nowrap;min-width:.62em;text-align:center}.vpf::before{content:'';position:absolute;left:.04em;right:.2em;top:.15em;border-top:1.4px solid currentColor}.vpf::after{content:'';position:absolute;right:0;top:.01em;border-left:.32em solid currentColor;border-top:.15em solid transparent;border-bottom:.15em solid transparent}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
+.ikl{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em;white-space:nowrap}.ikli{display:inline-flex;align-items:center;gap:.28em;position:relative;padding:.08em .34em;min-height:1.5em}.ikli::before,.ikli::after{content:"";position:absolute;top:0;bottom:0;width:.22em;border:1.6px solid currentColor}.ikli::before{left:0;border-right:0}.ikli::after{right:0;border-left:0}
+.ikl>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.22em}
 .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.sp-ein{flex-wrap:wrap;align-items:center}.anim-ctl label.sp-l{font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.praes .anim-ctl label.sp-l{font-size:.85em}.praes .sp-tip{font-size:.6em!important}.sprob .par-info{margin-bottom:8px}.sp-in{font:inherit;font-weight:400;font-size:1.05em;padding:6px 10px;width:min(260px,60vw);border:2px solid #1f4e9e;border-radius:8px;background:#fff;color:#111}.sp-in:focus{outline:3px solid #f1c40f;outline-offset:1px}.sp-tip{margin:4px 0 0;flex-basis:100%;font-size:.85em;color:#555}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
@@ -753,9 +755,9 @@ function absU(s){return String(s).replace(/\u0002/g,'|')}
 const vkTeile=s=>String(s).split(';').map(x=>x.trim());
 const vkH=h=>String(h).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>{const q=vkTeile(u);return`<span class="binom vek"><span class="bi" aria-hidden="true">${q.map(x=>`<span>${x}</span>`).join('')}</span><span class="sr-only"> Vektor mit den Koordinaten ${q.join(' und ')} </span></span>`}).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="vpf"><span class="sr-only">Vektor </span>${u.trim()}</span>`);
 const vkP=s=>String(s).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'('+vkTeile(u).join('; ')+')').replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,(m,u)=>{u=u.trim();return [...u].length===1?u+'\u20D7':'→'+u});
-const rT=h=>pktNW(absU(rT0(h))),rT0=h=>wzH(absS(vkH(String(h)))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+const rT=h=>pktNW(absU(rT0(h))),rT0=h=>wzH(absS(vkH(String(h)))).replace(/\[\[Klammer\]\]\s*/g,'<span class="ikl"><span class="ikli"><span class="sr-only">Klammer auf </span>').replace(/\s*\[\[Klammer\s+([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="sr-only"> Klammer zu </span></span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> in den Grenzen von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
-const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(/\[\[Klammer\]\]\s*/g,'[').replace(/\s*\[\[Klammer\s+([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'] von '+a.trim()+' bis '+b.trim()).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.gerade?'Gerade zeichnen':t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zP=(t,l,r)=>t.vor?r+' '+l:l+' → '+r;
@@ -10563,10 +10565,10 @@ const BANK=[
  fe:{1:[['-2','f(−2) = −12 − 12 ≠ 0. Aus 3x · (2 − x) = 0 folgt x = 0 oder x = 2.']],2:[['0','Beim Integrieren durch die neue Hochzahl dividieren: 6x wird zu 3x², 3x² wird zu x³.'],['-4','Der Graph liegt zwischen 0 und 2 über der x-Achse (f(1) = 3), das Integral ist positiv. Rechne F(2) − F(0).']]},
  hint:'Die Nullstellen sind die Grenzen. Dann F(x) = 3x² − x³ und F(x₂) − F(x₁).',
  lsg:'6x − 3x² = 3x · (2 − x) = 0, also x₁ = 0 und x₂ = 2\nF(x) = 3x² − x³\nA = F(2) − F(0) = (12 − 8) − 0 = 4'},
-{id:'m7-bi-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche',text:'Die Abbildung zeigt den Graphen einer Funktion f und eine markierte Fläche. F ist eine Stammfunktion von f. Welcher Ausdruck gibt den Inhalt der markierten Fläche an?',
+{id:'m7-bi-ausdruck',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche',text:'Die Abbildung zeigt den Graphen einer Funktion f und eine markierte Fläche. F ist eine Stammfunktion von f. Welche zwei Ausdrücke geben den Inhalt der markierten Fläche an?',
  graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:5,ystep:1,kurven:[{name:'f',f:'0.5*x^2-2*x+3',von:0,bis:5,fuell:{von:1,bis:4,farbe:'#2ecc71',deck:0.35}}]},
- opts:['[[∫ 1 bis 4]] f(x) dx','F(1) − F(4)','[[∫ 1 bis 4]] F(x) dx','f(4) − f(1)','[[∫ 0 bis 4]] f(x) dx'],
- fb:['','Die Reihenfolge stimmt nicht: obere minus untere Grenze, also F(4) − F(1). F(1) − F(4) ist hier negativ.','Integriert wird die Funktion f, deren Graph die Fläche begrenzt, nicht die Stammfunktion F.','f(4) − f(1) ist die Änderung der Funktionswerte, keine Fläche.','Die markierte Fläche beginnt bei x = 1, nicht bei 0.'],
+ opts:['[[∫ 1 bis 4]] f(x) dx','F(4) − F(1)','F(1) − F(4)','f(4) − f(1)','[[∫ 0 bis 4]] f(x) dx'],
+ fb:['','','Die Reihenfolge stimmt nicht: obere minus untere Grenze.','Eingesetzt wird in die Stammfunktion F, nicht in f.','Die markierte Fläche beginnt bei x = 1, nicht bei 0.'],
  hint:'Lies die Grenzen ab. Welche Funktion begrenzt die Fläche oben?',
  lsg:'Die Fläche liegt zwischen x = 1 und x = 4 über der x-Achse und wird oben vom Graphen von f begrenzt:\nA = [[∫ 1 bis 4]] f(x) dx = F(4) − F(1)'},
 {id:'m7-bi-negativ',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Integral und Fläche unter der x-Achse',text:'Gegeben ist f(x) = x² − 6x. Zwischen den Nullstellen 0 und 6 liegt der Graph unter der x-Achse. Berechne das Integral und den Inhalt der Fläche zwischen Graph und x-Achse.',
@@ -10577,40 +10579,52 @@ const BANK=[
  hint:'Erst das Integral mit F(6) − F(0), dann der Flächeninhalt als Betrag.',
  lsg:'F(x) = [[x³ | 3]] − 3x²\nF(6) = 72 − 108 = −36, F(0) = 0\n[[∫ 0 bis 6]] (x² − 6x) dx = −36\nFlächeninhalt: A = 36'},
 {id:'m7-bi-regeln',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Mit Integralen rechnen',text:'Von einer Funktion f weiß man: [[∫ 0 bis 3]] f(x) dx = 4. Welche zwei Aussagen sind sicher richtig?',
- opts:['[[∫ 0 bis 3]] 3 · f(x) dx = 12','[[∫ 3 bis 0]] f(x) dx = −4','[[∫ 0 bis 3]] (f(x) + 2) dx = 6','[[∫ 0 bis 6]] f(x) dx = 8','[[∫ 0 bis 3]] (f(x))² dx = 16'],
+ opts:['[[∫ 0 bis 3]] 3 · f(x) dx = 12','[[∫ 0 bis 3]] (f(x) + 1) dx = 7','[[∫ 0 bis 3]] (f(x) + 2) dx = 6','[[∫ 0 bis 6]] f(x) dx = 8','[[∫ 0 bis 3]] (f(x))² dx = 16'],
  fb:['','','Auch die 2 wird integriert: [[∫ 0 bis 3]] 2 dx = 6. Zusammen sind es 4 + 6 = 10.','Über f zwischen 3 und 6 weißt du nichts. Doppelte Breite heißt nicht doppelte Fläche.','Für Quadrate gibt es keine solche Regel. Beispiel: f(x) = [[4 | 3]] hat [[∫ 0 bis 3]] f(x) dx = 4, aber [[∫ 0 bis 3]] (f(x))² dx = [[16 | 3]].'],
- hint:'Faktoren bleiben stehen, Summen werden gliedweise integriert, beim Vertauschen der Grenzen dreht sich das Vorzeichen um.',
- lsg:'[[∫ 0 bis 3]] 3 · f(x) dx = 3 · 4 = 12 ✓\n[[∫ 3 bis 0]] f(x) dx = −[[∫ 0 bis 3]] f(x) dx = −4 ✓\n[[∫ 0 bis 3]] (f(x) + 2) dx = 4 + 2 · 3 = 10, nicht 6\nÜber [[∫ 0 bis 6]] f(x) dx und [[∫ 0 bis 3]] (f(x))² dx kann man nichts sagen.'},
-{id:'m7-bi-grenze',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Obere Grenze gesucht',text:'Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] 2x dx = 16? Berechne zuerst das Integral in Abhängigkeit von b.',
- formel:true,tab:[['[[∫ 0 bis b]] 2x dx =','?T:b:b^2§b²'],['b =','?4']],gen:0,
- fol:{1:'4+4*(abs(c0(8)-16)<1e-9)'},
- fb:['Stammfunktion x², dann obere minus untere Grenze: b² − 0².','Löse b² = 16 mit b > 0.'],
- fe:{0:[['2*b','Das ist der Integrand mit b statt x. Integriere zuerst: 2x wird zu x².']],1:[['-4','b = −4 löst zwar b² = 16, gesucht ist aber b > 0.'],['8','Aus b² = 16 folgt b = √16 = 4, nicht 16 : 2.'],['16','16 ist der Wert des Integrals. Gesucht ist b mit b² = 16.']]},
- hint:'Stammfunktion von 2x ist x². Setz die Grenzen b und 0 ein und löse die Gleichung.',
- lsg:'[[∫ 0 bis b]] 2x dx = b² − 0² = b²\nb² = 16, also b = ±4\nWegen b > 0 ist b = 4.'},
-{id:'m7-bi-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2, AN 4.3',ti:'Parameter in der Funktion gesucht',text:'Gegeben ist f(x) = a · x · (4 − x) mit a > 0. Bestimme a so, dass der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 einschließt.',
- formel:true,tab:[['rechte Nullstelle: x₂ =','?4'],['[[∫ 0 bis 4]] a · x · (4 − x) dx =','?T:a:32/3*a§32a/3'],['a =','?3']],gen:0,
- fol:{2:'32/c1(1)'},
- fb:['Aus a · x · (4 − x) = 0 folgt x = 0 oder x = 4, egal welches a.','Multipliziere aus: a · (4x − x²). Stammfunktion a · (2x² − [[x³ | 3]]), dann von 0 bis 4.','Setz dein Integral gleich 32 und löse nach a.'],
- fe:{1:[['a*128/3','4x integriert ergibt 2x², nicht 4x².'],['32*a','Der Term [[x³ | 3]] fehlt: a · (2 · 4² − [[4³ | 3]]) = a · (32 − [[64 | 3]]).']]},
- hint:'Die Nullstellen hängen hier nicht von a ab. Integral in Abhängigkeit von a berechnen, gleich 32 setzen, nach a lösen.',
- lsg:'Nullstellen: x = 0 und x = 4\nF(x) = a · (2x² − [[x³ | 3]])\nF(4) − F(0) = a · (32 − [[64 | 3]]) = [[32 | 3]] · a\n[[32 | 3]] · a = 32, also a = 3'},
+ hint:'Faktoren bleiben stehen, Summen werden gliedweise integriert, auch Konstanten.',
+ lsg:'[[∫ 0 bis 3]] 3 · f(x) dx = 3 · 4 = 12 ✓\n[[∫ 0 bis 3]] (f(x) + 1) dx = 4 + 1 · 3 = 7 ✓\n[[∫ 0 bis 3]] (f(x) + 2) dx = 4 + 2 · 3 = 10, nicht 6\nÜber [[∫ 0 bis 6]] f(x) dx und [[∫ 0 bis 3]] (f(x))² dx kann man nichts sagen.'},
+{id:'m7-bi-teilen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Teilintegral gesucht',text:'Von einer Funktion f weiß man: [[∫ 0 bis 5]] f(x) dx = 12 und [[∫ 0 bis 2]] f(x) dx = 5. Berechne die beiden Integrale.',
+ formel:true,tab:[['[[∫ 2 bis 5]] f(x) dx =','?7'],['[[∫ 2 bis 5]] (f(x) + 2) dx =','?13']],gen:0,
+ fol:{1:'c0+6'},
+ fb:['Von 0 bis 5 sind es 12, davon 5 von 0 bis 2.','Auch die 2 wird integriert: Rechteck, 2 hoch und 3 breit.'],
+ fe:{0:[['17','Das Intervall [0; 2] ist in [0; 5] schon enthalten. Subtrahiere.']],1:[['9','Auch die 2 wird integriert: [[∫ 2 bis 5]] 2 dx = 6.'],['17','Von 2 bis 5 sind es nur 3 Einheiten, nicht 5: [[∫ 2 bis 5]] 2 dx = 6.']]},
+ hint:'[[∫ 0 bis 5]] f(x) dx = [[∫ 0 bis 2]] f(x) dx + [[∫ 2 bis 5]] f(x) dx',
+ lsg:'[[∫ 2 bis 5]] f(x) dx = 12 − 5 = 7\n[[∫ 2 bis 5]] (f(x) + 2) dx = 7 + 2 · 3 = 13'},
+{id:'m7-bi-grenze',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Obere Grenze gesucht',text:'Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] 2x dx = 16?',
+ formel:true,tab:[['b =','?4']],gen:0,
+ fb:['Stammfunktion x², Grenzen einsetzen: b² − 0² = 16.'],
+ fe:{0:[['-4','b = −4 löst zwar b² = 16, gesucht ist aber b > 0.'],['8','Integriere zuerst: 2x wird zu x². Dann ist b² = 16.'],['16','16 ist der Wert des Integrals. Gesucht ist b mit b² = 16.']]},
+ hint:'Setz die Stammfunktion in die Klammer, setz die Grenzen ein und löse die Gleichung.',
+ lsg:'[[∫ 0 bis b]] 2x dx = 16\n[[Klammer]] x² [[Klammer 0 bis b]] = 16\nb² − 0² = 16\nb = 4 (b ist positiv)'},
+{id:'m7-bi-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.2, AN 4.3',ti:'Parameter in der Funktion gesucht',text:'Gegeben ist f(x) = a · x · (4 − x) mit a > 0. Die Fläche zwischen dem Graphen von f und der x-Achse von x = 0 bis x = 4 hat den Inhalt 32. Berechne a.',
+ graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:14,ystep:20,kurven:[{name:'f',f:'3*x*(4-x)',von:0,bis:4,fuell:{von:0,bis:4,farbe:'#2ecc71',deck:0.35}}],marken:[{x:2,y:5,t:'32',punkt:false}]},
+ formel:true,tab:[['a =','?3']],gen:0.01,
+ fb:['Multipliziere aus: a · (4x − x²). Stammfunktion: a · (2x² − [[x³ | 3]]).'],
+ fe:{0:[['0.75','4x wird beim Integrieren zu 2x², x² zu [[x³ | 3]]. Dividiere durch die neue Hochzahl.'],['1','Der Term [[x³ | 3]] fehlt: a · (2 · 4² − [[4³ | 3]]) = [[32 | 3]] · a.'],['8','32 = 4a stimmt nur für die Höhe in der Mitte. Bilde zuerst eine Stammfunktion.']]},
+ hint:'Ausmultiplizieren, Integral von 0 bis 4 mit a ausrechnen, gleich 32 setzen.',
+ lsg:'[[∫ 0 bis 4]] a · (4x − x²) dx = 32\n[[Klammer]] a · (2x² − [[x³ | 3]]) [[Klammer 0 bis 4]] = 32\na · (32 − [[64 | 3]]) = 32\n[[32 | 3]] · a = 32\na = 3'},
 {id:'m7-bi-param2',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.2, AN 4.3',ti:'Parabel mit vorgegebener Fläche',text:'Löse mit Technologie. Gegeben ist f(x) = a − 3x² mit a > 0. Für welches a schließt der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 ein?',
  formel:true,tab:[['a =','?12']],gen:[0.01],
  fe:{0:[['19.05','Das wäre die halbe Fläche von 0 bis zur rechten Nullstelle. Die Fläche reicht von der linken bis zur rechten Nullstelle.'],['32','32 ist der Flächeninhalt, nicht der Parameter.']]},
  hint:'Die Nullstellen ±√([[a | 3]]) sind die Grenzen. Integral in Abhängigkeit von a gleich 32 setzen und mit Technologie lösen.',
  lsg:'Nullstellen: a − 3x² = 0, also x = ±√([[a | 3]]).\nDas Integral von der linken bis zur rechten Nullstelle muss 32 sein.\nMit Technologie: Löse(Integral(a - 3x^2, -sqrt(a/3), sqrt(a/3)) = 32, a) liefert a = 12\nProbe: [[∫ −2 bis 2]] (12 − 3x²) dx = (24 − 8) − (−24 + 8) = 32 ✓'},
+{id:'m7-bi-st-flaechen',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2, AN 4.3',ti:'Zwei Teilflächen',text:'Die beiden markierten Flächen haben den Inhalt 3 und 7. Welche zwei Aussagen sind richtig?',
+ graph:{x:'x',y:'f(x)',xmin:0,xmax:6,xstep:1,ymin:0,ymax:3,ystep:1,kurven:[{name:'f',f:'5/6+0.8*x-0.1*x^2',von:0,bis:6,fuell:[{von:0,bis:2,farbe:'#2ecc71',deck:0.35},{von:2,bis:5,farbe:'#ce93d8',deck:0.5}]}],marken:[{x:1.1,y:0.7,t:'3',punkt:false},{x:3.5,y:1.1,t:'7',punkt:false}]},
+ opts:['[[∫ 0 bis 5]] f(x) dx = 10','[[∫ 0 bis 2]] 2 · f(x) dx = 6','[[∫ 0 bis 5]] f(x) dx = 4','[[∫ 2 bis 5]] (f(x) + 1) dx = 8','f(5) − f(2) = 7'],
+ fb:['','','Beide Flächen liegen über der x-Achse. Addiere sie.','Auch die 1 wird integriert: 7 + 1 · 3 = 10.','Der Flächeninhalt ist F(5) − F(2) mit einer Stammfunktion F.'],
+ hint:'Teilflächen addieren, Faktoren bleiben stehen, Konstanten werden mitintegriert.',
+ lsg:'[[∫ 0 bis 5]] f(x) dx = 3 + 7 = 10 ✓\n[[∫ 0 bis 2]] 2 · f(x) dx = 2 · 3 = 6 ✓'},
 {id:'m7-bi-st-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Flächen über und unter der x-Achse',text:'Der Graph der Funktion f schneidet die x-Achse bei 0, 2 und 4. Die beiden markierten Flächen haben jeweils den Inhalt 3. Welche zwei Aussagen sind richtig?',
  graph:{x:'x',y:'f(x)',xmin:-1,xmax:5,xstep:1,ymin:-3,ymax:3,ystep:1,kurven:[{name:'f',f:'0.75*x*(x-2)*(x-4)',von:-0.3,bis:4.3,fuell:[{von:0,bis:2,farbe:'#2ecc71',deck:0.35},{von:2,bis:4,farbe:'#e74c3c',deck:0.3}]}],marken:[{x:1,y:0.9,t:'3',punkt:false},{x:3,y:-0.9,t:'3',punkt:false}]},
- opts:['[[∫ 0 bis 2]] f(x) dx = 3','[[∫ 4 bis 2]] f(x) dx = 3','[[∫ 2 bis 4]] f(x) dx = 3','[[∫ 2 bis 0]] f(x) dx = 3','[[∫ 0 bis 2]] (f(x) + 1) dx = 4'],
- fb:['','','Zwischen 2 und 4 liegt der Graph unter der x-Achse: [[∫ 2 bis 4]] f(x) dx = −3.','Beim Vertauschen der Grenzen dreht sich das Vorzeichen um: [[∫ 2 bis 0]] f(x) dx = −3.','Auch die 1 wird integriert: 3 + 1 · 2 = 5.'],
- hint:'Fläche über der x-Achse zählt positiv, unter der x-Achse negativ. Vertauschte Grenzen drehen das Vorzeichen um.',
- lsg:'[[∫ 0 bis 2]] f(x) dx = 3 (über der x-Achse) ✓\n[[∫ 2 bis 4]] f(x) dx = −3 (unter der x-Achse), also [[∫ 4 bis 2]] f(x) dx = 3 ✓\n[[∫ 2 bis 0]] f(x) dx = −3\n[[∫ 0 bis 2]] (f(x) + 1) dx = 3 + 2 = 5'},
+ opts:['[[∫ 0 bis 2]] f(x) dx = 3','[[∫ 0 bis 4]] f(x) dx = 0','[[∫ 2 bis 4]] f(x) dx = 3','[[∫ 0 bis 4]] f(x) dx = 6','[[∫ 0 bis 2]] (f(x) + 1) dx = 4'],
+ fb:['','','Zwischen 2 und 4 liegt der Graph unter der x-Achse: [[∫ 2 bis 4]] f(x) dx = −3.','6 ist der gesamte Flächeninhalt. Im Integral zählt die rechte Fläche negativ.','Auch die 1 wird integriert: 3 + 1 · 2 = 5.'],
+ hint:'Eine Fläche über der x-Achse zählt im Integral positiv, eine darunter negativ.',
+ lsg:'[[∫ 0 bis 2]] f(x) dx = 3 (über der x-Achse) ✓\n[[∫ 2 bis 4]] f(x) dx = −3 (unter der x-Achse)\n[[∫ 0 bis 4]] f(x) dx = 3 + (−3) = 0 ✓'},
 {id:'m7-bi-st-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integral mit Parameter',text:'Für welchen Wert von k gilt [[∫ 0 bis 4]] (k · x + 1) dx = 20?',
  formel:true,tab:[['k =','?2']],
  fe:{0:[['2.375','Auch die 1 wird integriert: [[∫ 0 bis 4]] 1 dx = 4, nicht 1.'],['1','k · x wird integriert zu k · [[x² | 2]]. Dividiere durch die neue Hochzahl 2.'],['3','Aus 8k + 4 = 20 folgt 8k = 20 − 4.'],['4.75','Hier ist nur x = 4 in f eingesetzt. Bilde zuerst eine Stammfunktion.']]},
  hint:'Stammfunktion mit k bilden, Grenzen einsetzen, gleich 20 setzen.',
- lsg:'F(x) = k · [[x² | 2]] + x\n[[∫ 0 bis 4]] (k · x + 1) dx = k · [[4² | 2]] + 4 − 0\n= 8k + 4\n\n8k + 4 = 20 | − 4\n8k = 16 | : 8\nk = 2'},
+ lsg:'[[∫ 0 bis 4]] (k · x + 1) dx = 20\n[[Klammer]] k · [[x² | 2]] + x [[Klammer 0 bis 4]] = 20\n8k + 4 = 20 | − 4\n8k = 16 | : 8\nk = 2'},
 {id:'m7-bi-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2, AN 4.3',ti:'Bestimmte Integrale ergänzen',text:'Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Es gilt [[∫ 0 bis 2]] a · x² dx = 16 für a = {{6|4|2}}. Der Graph von g(x) = x² − 4 schließt mit der x-Achse eine Fläche mit dem Inhalt von rund {{10,67|−10,67|5,33}} ein.',
  fb:['[[∫ 0 bis 2]] a · x² dx = a · [[8 | 3]]. Aus a · [[8 | 3]] = 16 folgt a = 6.','g liegt zwischen den Nullstellen −2 und 2 unter der x-Achse. Das Integral ist −[[32 | 3]], der Flächeninhalt sein Betrag.'],
  hint:'Erst das Integral mit dem Parameter ausrechnen. Bei der Fläche: Wo liegen die Nullstellen, liegt der Graph darüber oder darunter?',
@@ -10638,8 +10652,8 @@ const BANK=[
  lsg:'x³ − 4x = x · (x² − 4) = 0, also x₁ = −2, x₂ = 0, x₃ = 2\nF(x) = [[x⁴ | 4]] − 2x²\nI₁ = F(0) − F(−2) = 0 − (4 − 8) = 4\nI₂ = F(2) − F(0) = (4 − 8) − 0 = −4\nA = 4 + 4 = 8'},
 {id:'m7-fb-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche mit zwei Teilen',text:'Die Abbildung zeigt den Graphen einer Polynomfunktion f mit den Nullstellen −2, 0 und 3. Welcher Ausdruck gibt den Inhalt der markierten Fläche an?',
  graph:{x:'x',y:'f(x)',xmin:-3,xmax:4,xstep:1,ymin:-5,ymax:3,ystep:1,kurven:[{name:'f',f:'0.5*x*(x+2)*(x-3)',von:-2.4,bis:3.4,fuell:[{von:-2,bis:0,farbe:'#95a5a6',deck:0.45},{von:0,bis:3,farbe:'#95a5a6',deck:0.45}]}]},
- opts:['[[∫ −2 bis 0]] f(x) dx − [[∫ 0 bis 3]] f(x) dx','[[∫ −2 bis 3]] f(x) dx','[[∫ −2 bis 0]] f(x) dx + [[∫ 0 bis 3]] f(x) dx','[[∫ 0 bis 3]] f(x) dx − [[∫ −2 bis 0]] f(x) dx','[[∫ 3 bis −2]] f(x) dx'],
- fb:['','Zwischen 0 und 3 liegt der Graph unter der x-Achse. Über die Nullstelle 0 hinweg heben sich die Teile teilweise auf.','Das zweite Teilintegral ist negativ. Für die Fläche zählt sein Betrag, du musst es also abziehen.','Hier ist das Vorzeichen genau verkehrt: Das Ergebnis ist negativ.','Vertauschte Grenzen drehen nur das Vorzeichen des ganzen Integrals um. Die Teile heben sich trotzdem teilweise auf.'],
+ opts:['[[∫ −2 bis 0]] f(x) dx − [[∫ 0 bis 3]] f(x) dx','[[∫ −2 bis 3]] f(x) dx','[[∫ −2 bis 0]] f(x) dx + [[∫ 0 bis 3]] f(x) dx','[[∫ 0 bis 3]] f(x) dx − [[∫ −2 bis 0]] f(x) dx','2 · [[∫ 0 bis 3]] f(x) dx'],
+ fb:['','Zwischen 0 und 3 liegt der Graph unter der x-Achse. Über die Nullstelle 0 hinweg heben sich die Teile teilweise auf.','Das zweite Teilintegral ist negativ. Für die Fläche zählt sein Betrag, du musst es also abziehen.','Hier ist das Vorzeichen genau verkehrt: Das Ergebnis ist negativ.','Die beiden Teilflächen sind nicht gleich groß, und das Integral von 0 bis 3 ist negativ.'],
  hint:'Wo liegt der Graph über, wo unter der x-Achse? Welches Teilintegral ist negativ?',
  lsg:'Von −2 bis 0 liegt der Graph über der x-Achse, das Integral ist positiv.\nVon 0 bis 3 liegt er darunter, das Integral ist negativ. Für die Fläche zählt sein Betrag, also −[[∫ 0 bis 3]] f(x) dx.\nA = [[∫ −2 bis 0]] f(x) dx − [[∫ 0 bis 3]] f(x) dx'},
 {id:'m7-fb-null',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Integral und Fläche über eine Nullstelle',text:'Gegeben ist f(x) = 3x² − 12. Berechne [[∫ 0 bis 3]] f(x) dx und den Inhalt der Fläche zwischen dem Graphen von f und der x-Achse im Intervall [0; 3].',
@@ -11259,14 +11273,14 @@ const BANK=[
  hint:'Flächen unter der x-Achse zählen beim Integral negativ.',
  lsg:'Liegt der Graph ganz unter der x-Achse, ist das Integral negativ. Der Flächeninhalt ist sein Betrag.'},
 {id:'m7-pk-bi-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Rechenregeln für Integrale',text:'f und g sind Polynomfunktionen. Welche zwei Aussagen gelten immer?',
- opts:['[[∫ 0 bis 5]] f(x) dx = [[∫ 0 bis 2]] f(x) dx + [[∫ 2 bis 5]] f(x) dx','[[∫ 1 bis 4]] 3 · f(x) dx = 3 · [[∫ 1 bis 4]] f(x) dx','[[∫ 1 bis 4]] f(x) dx = [[∫ 4 bis 1]] f(x) dx','[[∫ 1 bis 4]] f(x) · g(x) dx = [[∫ 1 bis 4]] f(x) dx · [[∫ 1 bis 4]] g(x) dx','[[∫ 2 bis 2]] f(x) dx = f(2)'],
- fb:['','','Vertauscht man die Grenzen, ändert sich das Vorzeichen.','Für Produkte gibt es keine solche Regel.','Von 2 bis 2 ist das Integral 0.'],
+ opts:['[[∫ 0 bis 5]] f(x) dx = [[∫ 0 bis 2]] f(x) dx + [[∫ 2 bis 5]] f(x) dx','[[∫ 1 bis 4]] 3 · f(x) dx = 3 · [[∫ 1 bis 4]] f(x) dx','[[∫ 1 bis 4]] (f(x) + 1) dx = [[∫ 1 bis 4]] f(x) dx + 1','[[∫ 1 bis 4]] f(x) · g(x) dx = [[∫ 1 bis 4]] f(x) dx · [[∫ 1 bis 4]] g(x) dx','[[∫ 2 bis 2]] f(x) dx = f(2)'],
+ fb:['','','Auch die 1 wird integriert: [[∫ 1 bis 4]] 1 dx = 3.','Für Produkte gibt es keine solche Regel.','Von 2 bis 2 ist das Integral 0.'],
  hint:'Denke an F(b) − F(a).',
  lsg:'Intervalle darf man aufteilen ✓\nKonstante Faktoren darf man herausheben ✓'},
-{id:'m7-pk-bi-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrale zusammensetzen',text:'Für eine Funktion f gilt [[∫ 0 bis 2]] f(x) dx = 3 und [[∫ 2 bis 5]] f(x) dx = −1. Ordne den beiden Integralen jeweils den richtigen Wert aus A bis D zu.',
- paare:[['[[∫ 0 bis 5]] f(x) dx','2'],['[[∫ 2 bis 0]] f(x) dx','−3']],extra:['4','3'],
- hint:'Intervalle aneinanderhängen, Grenzen vertauschen ändert das Vorzeichen.',
- lsg:'[[∫ 0 bis 5]] f(x) dx = 3 + (−1) = 2\n[[∫ 2 bis 0]] f(x) dx = −[[∫ 0 bis 2]] f(x) dx = −3'},
+{id:'m7-pk-bi-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrale zusammensetzen',text:'Für eine Funktion f gilt [[∫ 0 bis 2]] f(x) dx = 3 und [[∫ 2 bis 5]] f(x) dx = 4. Ordne den beiden Integralen jeweils den richtigen Wert aus A bis D zu.',
+ paare:[['[[∫ 0 bis 5]] f(x) dx','7'],['[[∫ 0 bis 2]] 4 · f(x) dx','12']],extra:['16','1'],
+ hint:'Intervalle aneinanderhängen, ein konstanter Faktor bleibt stehen.',
+ lsg:'[[∫ 0 bis 5]] f(x) dx = 3 + 4 = 7\n[[∫ 0 bis 2]] 4 · f(x) dx = 4 · 3 = 12'},
 {id:'m7-pk-bi-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Warum + C wegfällt',text:'Ergänze die Lücken so, dass eine richtige Aussage entsteht: Beim bestimmten Integral rechnet man {{F(b) − F(a)|F(a) − F(b)|f(b) − f(a)}}. Die Integrationskonstante C {{hebt sich dabei weg|muss man vorher berechnen|wird verdoppelt}}.',
  fb:['Obere Grenze minus untere Grenze, mit einer Stammfunktion F.','(F(b) + C) − (F(a) + C) = F(b) − F(a).'],
  hint:'Setze F(x) + C ein.',
@@ -12366,7 +12380,7 @@ const BANK=[
 {id:'m8-an-mt-t2-oel',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.1, AN 1.3, AN 2.1',ti:'Ölteppich (Typ 2)',text:'Nach einem Unfall breitet sich ein Ölteppich auf dem Meer aus. Seine Fläche ist A(t) = 0,4 · t² + 2 · t (A in km², t in Tagen nach dem Unfall). Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die mittlere Änderungsrate von A im Intervall [0; 5] in km² pro Tag.',f:'4',lsg:'A(0) = 0, A(5) = 0,4 · 25 + 10 = 20\n[[20 − 0 | 5 − 0]] = 4\nIm Mittel wächst die Fläche um 4 km² pro Tag.',err:[['20','20 km² ist die absolute Änderung. Dividiere durch die 5 Tage.']],pkt:1,u:'',tol:0.002},{text:'Berechne A′(5).',f:'6',lsg:'A′(t) = 0,8 · t + 2\nA′(5) = 4 + 2 = 6',err:[['4','Das ist die mittlere Änderungsrate in [0; 5]. A′(5) ist die momentane Änderungsrate.']],pkt:1,u:'',tol:0.002},{typ:'mc',text:'Was bedeutet A′(5) = 6 im Kontext?',opts:['5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.','5 Tage nach dem Unfall ist der Ölteppich 6 km² groß.','In den ersten 5 Tagen wächst die Fläche um 6 km².','In den ersten 5 Tagen wächst die Fläche im Mittel um 6 km² pro Tag.','6 Tage nach dem Unfall ist der Ölteppich 5 km² groß.'],fb:['','A(5) = 20 km². A′(5) ist eine Änderungsrate.','Der Zuwachs in den ersten 5 Tagen ist A(5) − A(0) = 20 km².','Die mittlere Änderungsrate in [0; 5] ist 4 km² pro Tag.','Hier sind Zeit und Fläche vertauscht.'],lsg:'Einheit: km² pro Tag\nA′(5) = 6: 5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.',pkt:1},{text:'Berechne den Zeitpunkt, zu dem die momentane Änderungsrate gleich der mittleren Änderungsrate im Intervall [0; 10] ist.',f:'5',lsg:'mittlere Änderungsrate: [[A(10) − A(0) | 10]] = [[40 + 20 | 10]] = 6\nA′(t) = 0,8 · t + 2 = 6\nt = 5\n5 Tage nach dem Unfall.',err:[['6','6 km² pro Tag ist die Änderungsrate. Gesucht ist der Zeitpunkt t mit A′(t) = 6.']],pkt:1,u:'',tol:0.002},{typ:'luecke',text:'Vom 5. bis zum 10. Tag nach dem Unfall beträgt die absolute Änderung der Fläche {{40 km²|60 km²|8 km²}} und die relative Änderung {{200 %|300 %|67 %}}.',lsg:'A(5) = 20, A(10) = 60\nabsolute Änderung: 60 − 20 = 40 km²\nrelative Änderung: [[40 | 20]] = 2 = 200 %',pkt:1}],hint:'Mittlere Änderungsrate: Differenzenquotient. Momentane Änderungsrate: Ableitung. Relative Änderung: durch den Anfangswert dividieren.',lsg:''},
 {id:'m8-an-mt-sattel',typ:'mc',n:1,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'f′ und f″ an derselben Stelle 0',text:'Für eine Polynomfunktion f vom Grad 3 gilt f′(2) = 0 und f″(2) = 0. Welche Aussage über die Stelle x = 2 ist richtig?',opts:['Bei x = 2 hat f eine Wendestelle mit waagrechter Tangente (Sattelpunkt), aber keine Extremstelle.','Bei x = 2 hat f ein lokales Maximum.','Bei x = 2 hat f ein lokales Minimum.','Bei x = 2 hat f eine Extremstelle, ob Maximum oder Minimum, lässt sich nicht sagen.','f ist eine konstante Funktion.'],fb:['','Für ein Maximum müsste f′ bei x = 2 von + nach − wechseln. f′ hat dort aber seinen Scheitel und wechselt das Vorzeichen nicht.','Für ein Minimum müsste f′ bei x = 2 von − nach + wechseln. f′ hat dort aber seinen Scheitel und wechselt das Vorzeichen nicht.','f′ wechselt bei x = 2 das Vorzeichen nicht, also gibt es dort keine Extremstelle.','f hat Grad 3, ist also nicht konstant.'],hint:'Extremstelle: f′ wechselt das Vorzeichen. Wendestelle: f″ wechselt das Vorzeichen.',lsg:'f″ ist linear und nicht konstant (Grad 3). Wegen f″(2) = 0 wechselt f″ dort das Vorzeichen: Wendestelle.\nf′ ist quadratisch und hat bei x = 2 seinen Scheitel (dort ist f″ = 0). Wegen f′(2) = 0 berührt der Graph von f′ die x-Achse nur, f′ wechselt das Vorzeichen nicht: keine Extremstelle.\nBeispiel: f(x) = (x − 2)³'},
 {id:'m8-an-mt-t2-kosten',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 3.3',ti:'Kosten eines Betriebs (Typ 2)',text:'Die Gesamtkosten eines Betriebs für x Stück eines Produkts sind K(x) = 0,01 · x³ − 0,6 · x² + 15 · x + 100 (K in €, 0 ≤ x ≤ 60). Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Gib die Fixkosten in € an.',f:'100',lsg:'Fixkosten: K(0) = 100\nDie Fixkosten betragen 100 €.',pkt:1,u:'',tol:0.002},{text:'Berechne die Kostenkehre, also die Stückzahl, bei der K von degressiv zu progressiv wechselt.',f:'20',tol:0.0001,lsg:'K′(x) = 0,03 · x² − 1,2 · x + 15\nK″(x) = 0,06 · x − 1,2 = 0\nx = 20\nDie Kostenkehre liegt bei 20 Stück.',pkt:1,u:''},{typ:'luecke',text:'Für x < 20 verläuft K {{degressiv|progressiv|linear}}: Die Kosten steigen dort {{immer langsamer|immer schneller|gleichmäßig}}.',lsg:'K″(x) < 0 für x < 20: Der Graph ist rechtsgekrümmt. Die Kosten steigen, aber jedes weitere Stück kostet weniger zusätzlich als das vorige.',pkt:1},{typ:'mc',text:'Warum steigt K im ganzen Bereich 0 ≤ x ≤ 60?',opts:['Der kleinste Wert von K′ liegt bei x = 20 und ist K′(20) = 3 > 0.','Weil K(0) = 100 positiv ist.','Weil der Koeffizient von x³ positiv ist.','Weil K″(20) = 0 ist.','Weil K′(0) = 15 positiv ist.'],fb:['','Ein positiver Funktionswert sagt nichts über die Steigung.','Der Koeffizient von x³ bestimmt nur das Verhalten für sehr große x.','K″(20) = 0 zeigt die Kostenkehre, nicht das Vorzeichen von K′.','K′ könnte später negativ werden. Entscheidend ist der kleinste Wert von K′.'],lsg:'K′ ist eine nach oben offene Parabel mit dem Scheitel bei x = 20, denn dort ist K″ = 0.\nK′(20) = 0,03 · 400 − 24 + 15 = 3 > 0, also ist K′(x) > 0 überall: K steigt streng monoton.',pkt:1},{text:'Ein Stück wird um 20 € verkauft. Berechne die Stückzahl mit dem größten Gewinn. Runde auf eine Nachkommastelle.',f:'20+sqrt(400+500/3)',tol:0.01,lsg:'G(x) = 20 · x − K(x) = −0,01 · x³ + 0,6 · x² + 5 · x − 100\nG′(x) = −0,03 · x² + 1,2 · x + 5 = 0\nx ≈ 43,8 (die zweite Lösung ist negativ)\nDer Gewinn ist bei etwa 44 Stück am größten.',err:[['20','Bei 20 Stück liegt die Kostenkehre. Gesucht ist die Nullstelle von G′.']],pkt:1,u:''}],hint:'Fixkosten: K(0). Kostenkehre: K″(x) = 0. Gewinn = Erlös − Kosten.',lsg:''},
-{id:'m8-an-mt-int-2aus5',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrale kombinieren',text:'Für eine Funktion f gilt ∫₁⁵ f(x) dx = 8 und ∫₁³ f(x) dx = 10. Welche zwei Aussagen sind richtig?',opts:['∫₃⁵ f(x) dx = −2','∫₁⁵ 3 · f(x) dx = 24','∫₅¹ f(x) dx = 8','∫₁⁵ (f(x) + 2) dx = 10','f(x) ≥ 0 für alle x im Intervall [1; 5]'],fb:['','','Vertauscht man die Grenzen, ändert sich das Vorzeichen: −8.','∫₁⁵ 2 dx = 2 · 4 = 8, also ∫₁⁵ (f(x) + 2) dx = 8 + 8 = 16.','Wegen ∫₃⁵ f(x) dx = −2 < 0 muss f im Intervall [3; 5] auch negative Werte haben.'],hint:'Integrale über aneinanderliegende Intervalle kann man addieren. Konstante Faktoren darf man herausheben.',lsg:'∫₃⁵ f(x) dx = ∫₁⁵ f(x) dx − ∫₁³ f(x) dx = 8 − 10 = −2\n∫₁⁵ 3 · f(x) dx = 3 · 8 = 24'},
+{id:'m8-an-mt-int-2aus5',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrale kombinieren',text:'Für eine Funktion f gilt ∫₁⁵ f(x) dx = 8 und ∫₁³ f(x) dx = 10. Welche zwei Aussagen sind richtig?',opts:['∫₃⁵ f(x) dx = −2','∫₁⁵ 3 · f(x) dx = 24','∫₃⁵ f(x) dx = 18','∫₁⁵ (f(x) + 2) dx = 10','f(x) ≥ 0 für alle x im Intervall [1; 5]'],fb:['','','Das Intervall [1; 3] ist in [1; 5] schon enthalten: subtrahieren statt addieren.','∫₁⁵ 2 dx = 2 · 4 = 8, also ∫₁⁵ (f(x) + 2) dx = 8 + 8 = 16.','Wegen ∫₃⁵ f(x) dx = −2 < 0 muss f im Intervall [3; 5] auch negative Werte haben.'],hint:'Integrale über aneinanderliegende Intervalle kann man addieren. Konstante Faktoren darf man herausheben.',lsg:'∫₃⁵ f(x) dx = ∫₁⁵ f(x) dx − ∫₁³ f(x) dx = 8 − 10 = −2\n∫₁⁵ 3 · f(x) dx = 3 · 8 = 24'},
 {id:'m8-an-mt-t2-solar',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 4.3',ti:'Photovoltaikanlage (Typ 2)',text:'Die Leistung einer Photovoltaikanlage an einem Sommertag ist P(t) = −0,25 · t² + 3 · t (P in kW, t in Stunden nach 6:00 Uhr, 0 ≤ t ≤ 12). Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne, wie viel Energie in kWh die Anlage an diesem Tag liefert.',f:'72',lsg:'Stammfunktion: −[[t³ | 12]] + 1,5 · t²\n∫₀¹² P(t) dt = −144 + 216 = 72\nDie Anlage liefert 72 kWh.',pkt:1,u:'',tol:0.002},{typ:'mc',text:'Was gibt ∫₂⁴ P(t) dt im Kontext an?',opts:['die Energie, die die Anlage von 8:00 bis 10:00 Uhr liefert','die Leistung der Anlage um 10:00 Uhr','die mittlere Leistung von 8:00 bis 10:00 Uhr','die Energie, die die Anlage von 2:00 bis 4:00 Uhr liefert','die Zunahme der Leistung von 8:00 bis 10:00 Uhr'],fb:['','Das wäre P(4).','Die mittlere Leistung ist [[1 | 2]] · ∫₂⁴ P(t) dt.','t zählt die Stunden ab 6:00 Uhr.','Das wäre P(4) − P(2).'],lsg:'kW mal Stunden ergibt kWh: Das Integral der Leistung ist eine Energie.\nt = 2 ist 8:00 Uhr, t = 4 ist 10:00 Uhr.',pkt:1},{text:'Berechne die mittlere Leistung der Anlage von 6:00 bis 18:00 Uhr in kW.',f:'6',lsg:'[[1 | 12]] · ∫₀¹² P(t) dt = [[72 | 12]] = 6\nDie mittlere Leistung beträgt 6 kW.',err:[['9','9 kW ist die größte Leistung, um 12:00 Uhr. Gesucht ist der Mittelwert.']],pkt:1,u:'',tol:0.002},{text:'Ein Haushalt braucht konstant 4 kW. Berechne die Energie in kWh, die die Anlage über den Bedarf hinaus liefert, solange ihre Leistung über 4 kW liegt. Runde auf eine Nachkommastelle.',f:'0.25*sqrt(80)^3/6',tol:0.003,lsg:'P(t) = 4: −0,25 · t² + 3 · t − 4 = 0, also t₁ ≈ 1,53 und t₂ ≈ 10,47\nIntegral von (P(t) − 4) von t₁ bis t₂ ≈ 29,8\nDie Anlage liefert etwa 29,8 kWh mehr, als der Haushalt in dieser Zeit braucht.',err:[['72','Das ist die ganze Energie des Tages. Gesucht ist nur der Teil über 4 kW.'],['24','∫₀¹² (P(t) − 4) dt zählt auch die Zeiten mit, in denen P(t) < 4 ist. Integriere nur von t₁ bis t₂.']],pkt:1,u:''},{typ:'luecke',text:'Es gilt ∫₀¹² (P(t) − 4) dt = {{24|72|−24}}. Das bedeutet: Über den ganzen Tag liefert die Anlage {{24 kWh mehr|24 kWh weniger|genau so viel}}, als der Haushalt in diesen 12 Stunden braucht.',lsg:'72 − 4 · 12 = 72 − 48 = 24\nVon 6:00 bis 18:00 Uhr liefert die Anlage 24 kWh mehr, als der Haushalt braucht. Am Morgen und am Abend reicht sie allein aber nicht aus.',pkt:1}],hint:'Integral der Leistung = Energie. Mittlere Leistung = Energie : Zeit.',lsg:''},
 {id:'m8-ws-mt-nv-sigma',typ:'mc',n:1,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'σ aus einem Quantil',text:'Die Masse X einer Packung ist normalverteilt mit μ = 200 g. 90 % der Packungen sind höchstens 210 g schwer. Welche Standardabweichung σ hat X?',opts:['σ ≈ 7,8 g','σ ≈ 6,1 g','σ ≈ 5,1 g','σ = 10 g','σ ≈ 12,8 g'],fb:['','Der Faktor 1,645 gehört zu 95 % links von der Grenze. Hier sind es 90 %.','Der Faktor 1,96 gehört zu 97,5 % links von der Grenze.','Dann wäre 210 = μ + σ, und links davon lägen nur etwa 84 %.','Hier wurde 10 mit 1,28 multipliziert statt durch 1,28 dividiert.'],hint:'Um wie viele σ liegt das 90-%-Quantil über μ?',lsg:'P(X ≤ 210) = 0,9: 210 g ist das 90-%-Quantil.\nBei jeder Normalverteilung liegt das 90-%-Quantil 1,2816 · σ über μ.\n210 = 200 + 1,2816 · σ, also σ = [[10 | 1,2816]] ≈ 7,8 g\nMit Technologie: σ so wählen, dass P(X ≤ 210) = 0,9 ist.'},
 {id:'m8-ws-mt-t2-eier',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.2, WS 3.4, WS 3.5',ti:'Hühnereier (Typ 2)',text:'Die Masse X der Hühnereier eines Betriebs ist normalverteilt mit μ = 62 g und σ = 4 g. Die Eier werden nach ihrer Masse sortiert:\n| Klasse | Masse |\n| S | unter 53 g |\n| M | 53 g bis unter 63 g |\n| L | 63 g bis unter 73 g |\n| XL | ab 73 g |\nTechnologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Ei zur Klasse L gehört. Runde auf drei Nachkommastellen.',f:'normF(62,4,73)-normF(62,4,63)',tol:0.003,lsg:'P(63 ≤ X < 73) = P(X ≤ 73) − P(X ≤ 63) ≈ 0,9970 − 0,5987 ≈ 0,398',err:[['1-normF(62,4,63)','Das ist P(X ≥ 63), also die Klassen L und XL zusammen.']],pkt:1,u:''},{text:'Berechne die Masse in g, die 95 % der Eier überschreiten. Runde auf eine Nachkommastelle.',f:'normQ(62,4,0.05)',lsg:'Gesucht ist a mit P(X ≥ a) = 0,95, also P(X ≤ a) = 0,05.\na ≈ 62 − 1,645 · 4 ≈ 55,4\n95 % der Eier sind schwerer als etwa 55,4 g.',err:[['normQ(62,4,0.95)','Diese Masse überschreiten nur 5 % der Eier. Hier sollen 95 % darüber liegen.']],pkt:1,u:'',tol:0.002},{typ:'mc',text:'In welchem symmetrischen Intervall um μ liegt die Masse von etwa 95,4 % der Eier?',opts:['[54 g; 70 g]','[58 g; 66 g]','[50 g; 74 g]','[55,4 g; 68,6 g]','[60 g; 64 g]'],fb:['','μ ± σ enthält nur etwa 68,3 %.','μ ± 3σ enthält etwa 99,7 %.','Das ist das 90-%-Intervall μ ± 1,645 · σ.','μ ± 0,5 · σ enthält nur etwa 38 %.'],lsg:'μ ± 2σ = 62 ± 8: Im Intervall [54 g; 70 g] liegen etwa 95,4 % der Eier.',pkt:1},{typ:'luecke',text:'Mit anderem Futter steigt μ, σ bleibt gleich. Die Glockenkurve wird dadurch {{nach rechts verschoben|breiter|höher}}, und der Anteil der Eier der Klasse S wird {{kleiner|größer|gleich bleiben}}.',lsg:'Ein größeres μ verschiebt die Glocke nach rechts, ihre Form bleibt gleich.\nDie Fläche links von 53 g wird kleiner: weniger Eier der Klasse S.',pkt:1},{text:'Eine Schachtel enthält 10 zufällig ausgewählte Eier. Berechne die Wahrscheinlichkeit, dass mindestens 3 davon zur Klasse L gehören. Runde auf drei Nachkommastellen.',f:'1-binF(10,normF(62,4,73)-normF(62,4,63),2)',tol:0.005,lsg:'Y = Anzahl der L-Eier in der Schachtel, binomialverteilt mit n = 10 und p ≈ 0,398\nP(Y ≥ 3) = 1 − P(Y ≤ 2) ≈ 0,830',err:[['1-binF(10,normF(62,4,73)-normF(62,4,63),3)','Das ist P(Y ≥ 4). Mindestens 3 heißt 1 − P(Y ≤ 2).'],['binF(10,normF(62,4,73)-normF(62,4,63),2)','Das ist P(Y ≤ 2), also höchstens 2. Gesucht ist das Gegenereignis.']],pkt:1,u:''}],hint:'Klasse L ist die Fläche zwischen 63 g und 73 g. Für die Schachtel: binomialverteilt mit p aus dem ersten Teil.',lsg:''},
@@ -20038,86 +20052,40 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-bestimmtes-integral",
   "m": 7,
-  "v": 3,
-  "neu": "Fassung 3: Rechnungen Zeile für Zeile statt in Tabellen, Bilder neben dem Text, Parameter in der Funktion mit Technologie lösen, neue Parameteraufgabe im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
+  "v": 4,
+  "neu": "Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
   "titel": "Bestimmtes Integral",
-  "beschr": "Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).",
+  "beschr": "Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "[[Bild scheune]]\n\nDas Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch. Für ein neues Holztor braucht der Tischler den Flächeninhalt der Öffnung.\n\nDas Tor passt genau in ein Quadrat mit 16 m².\n\n**Schätze: Ist die Toröffnung größer oder kleiner als die Hälfte davon?**\n\n[[Klick]]\n\nSie ist größer. Rechtecke und Dreiecke kannst du schon berechnen. Für den krummen Rand brauchst du das **bestimmte Integral**."
-   },
-   {
-    "typ": "text",
-    "titel": "Die Flächenfunktion",
-    "text": "**A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:\n\n| f(x) | [[+]] Form der Fläche | [[++]] A(x) | [[+]] A′(x) |\n| 2 | Rechteck, 2 hoch, x breit | 2 · x | 2 |\n| x | Dreieck, x hoch, x breit | [[x · x | 2]] = [[x² | 2]] | x |\n\n[[Klick]]\n\n**Vergleiche A′(x) mit f(x). Was fällt dir auf?**\n\n[[Klick]]\n\n[[Animation flaechenfkt]]\n\nEs gilt A′(x) = f(x). Die Flächenfunktion ist eine **Stammfunktion** von f.\n\nJe höher der Graph von f ist, umso schneller wächst die Fläche. Das gilt auch, wenn der Rand krumm ist. Für f(x) = x² ist A(x) = [[x³ | 3]].\n\n> **Hauptsatz der Differential- und Integralrechnung**\n> ~ A′(x) = f(x)\n> Die Flächenfunktion A ist eine Stammfunktion von f. Das gilt für jede Funktion, deren Graph keine Sprünge hat."
-   },
-   {
-    "typ": "text",
     "titel": "Das bestimmte Integral",
-    "text": "**Wie groß ist die Fläche unter dem Graphen von f(x) = x² zwischen x = 1 und x = 3?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nVon der Fläche bis 3 ziehst du die Fläche bis 1 ab. Mit A(x) = [[x³ | 3]] gilt:\n\n~ A(3) − A(1) = [[3³ | 3]] − [[1³ | 3]]\n~ = 9 − [[1 | 3]]\n~ = [[26 | 3]] ≈ 8,67\n\n[[Klick]]\n\n**Darfst du statt A auch eine andere Stammfunktion F(x) = A(x) + C nehmen?**\n\n[[Klick]]\n\nJa, denn C fällt beim Subtrahieren weg:\n\n~ F(3) − F(1) = (A(3) + C) − (A(1) + C)\n~ = A(3) − A(1)\n\n> **Bestimmtes Integral**\n> ~ [[∫ a bis b]] f(x) dx = F(b) − F(a)\n> F ist irgendeine Stammfunktion von f. a heißt untere Grenze, b obere Grenze.\n> Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse.\n\nBeim unbestimmten Integral kommt ein Term mit + C heraus, beim bestimmten Integral eine **Zahl**.\n\n**Mit Technologie:** GeoGebra Integral(x^2, 1, 3), TI-Nspire ∫(x^2,x,1,3).",
+    "text": "Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.\n\n> **Bestimmtes Integral**\n> F ist eine Stammfunktion von f:\n> ~ [[∫ a bis b]] f(x) dx = [[Klammer]] F(x) [[Klammer a bis b]] = F(b) − F(a)\n> a heißt untere Grenze, b obere Grenze.\n\n**Berechne [[∫ 1 bis 3]] 2x dx.**\n\n[[Klick]]\n\nSchreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:\n\n~ [[∫ 1 bis 3]] 2x dx = [[Klammer]] x² [[Klammer 1 bis 3]]\n~ = 3² − 1²\n~ = 8\n\n**Warum brauchst du hier kein + C?**\n\n[[Klick]]\n\nC fällt beim Subtrahieren weg:\n\n~ (3² + C) − (1² + C) = 3² − 1²\n\n**Berechne [[∫ −1 bis 2]] 3x² dx.**\n\n[[Klick]]\n\nSetz negative Zahlen immer in Klammern ein:\n\n~ [[∫ −1 bis 2]] 3x² dx = [[Klammer]] x³ [[Klammer −1 bis 2]]\n~ = 2³ − (−1)³\n~ = 8 − (−1)\n~ = 9\n\n**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2)."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Integral ist eine Fläche",
+    "text": "**Wie groß ist die grüne Fläche? Berechne sie ohne Integral.**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nEs ist ein Trapez. Die parallelen Seiten sind 2 und 6 lang, der Abstand ist 2:\n\n~ A = [[(2 + 6) · 2 | 2]]\n~ = 8\n\n**Vergleiche mit [[∫ 1 bis 3]] 2x dx. Was fällt dir auf?**\n\n[[Klick]]\n\nDas Integral ist auch 8, es gibt also den Flächeninhalt an. Das gilt auch, wenn der Rand krumm ist.\n\n> **Das bestimmte Integral als Fläche**\n> Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse:\n> ~~\n> ~ A = [[∫ a bis b]] f(x) dx\n> ~ = F(b) − F(a)\n> ~~\n> [[Skizze bi-allg]]",
     "graphs": [
      {
       "x": "x",
       "y": "f(x)",
       "xmin": 0,
-      "xmax": 3.5,
+      "xmax": 4,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 10,
+      "ymax": 8,
       "ystep": 2,
       "neben": true,
       "kurven": [
        {
-        "name": "f(x) = x²",
-        "f": "x^2",
+        "name": "f(x) = 2x",
+        "f": "2*x",
         "von": 0,
-        "bis": 3.5,
-        "fuell": [
-         {
-          "von": 0,
-          "bis": 1,
-          "farbe": "#95a5a6",
-          "deck": 0.35
-         },
-         {
-          "von": 1,
-          "bis": 3,
-          "farbe": "#2ecc71",
-          "deck": 0.35
-         }
-        ]
-       }
-      ],
-      "unter": "Grau: A(1), die Fläche von 0 bis 1. Grün: die Fläche von 1 bis 3, also A(3) − A(1)."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Das Scheunentor",
-    "text": "Der Boden liegt auf der x-Achse, die y-Achse geht durch die Mitte des Tors. Dann beschreibt f(x) = 4 − x² den Bogen (x und f(x) in m).\n\n[[Grafik 1]]\n\n**Berechne den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\nDie Nullstellen −2 und 2 sind die Grenzen. Eine Stammfunktion ist F(x) = 4x − [[x³ | 3]].\n\n~ A = [[∫ −2 bis 2]] (4 − x²) dx\n~ = F(2) − F(−2)\n~ = (4 · 2 − [[2³ | 3]]) − (4 · (−2) − [[(−2)³ | 3]])\n~ = (8 − [[8 | 3]]) − (−8 + [[8 | 3]])\n~ = [[16 | 3]] + [[16 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\n**Tipp:** Setz negative Zahlen immer in Klammern ein.\n\n[[Klick]]\n\n**F(−2) = −[[16 | 3]] ist negativ. Ist da etwas falsch?**\n\n[[Klick]]\n\nNein. F(−2) ist nur ein Wert der Stammfunktion. Erst die Differenz F(2) − F(−2) ist die Fläche.",
-    "graphs": [
-     {
-      "x": "x in m",
-      "y": "f(x) in m",
-      "xmin": -3,
-      "xmax": 3,
-      "xstep": 1,
-      "ymin": -1,
-      "ymax": 5,
-      "ystep": 1,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "f(x) = 4 − x²",
-        "f": "4-x^2",
-        "von": -2.6,
-        "bis": 2.6,
+        "bis": 4,
         "fuell": {
-         "von": -2,
-         "bis": 2,
+         "von": 1,
+         "bis": 3,
          "farbe": "#2ecc71",
          "deck": 0.35
         }
@@ -20125,25 +20093,52 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       ],
       "marken": [
        {
-        "x": -2,
-        "y": 0,
-        "t": "−2",
-        "pos": "u"
+        "x": 1,
+        "y": 2,
+        "t": "(1 | 2)",
+        "pos": "l"
        },
        {
-        "x": 2,
-        "y": 0,
-        "t": "2",
-        "pos": "u"
-       },
-       {
-        "x": 0,
-        "y": 4,
-        "t": "(0 | 4)",
-        "pos": "r"
+        "x": 3,
+        "y": 6,
+        "t": "(3 | 6)",
+        "pos": "l"
        }
       ],
-      "unter": "Das Scheunentor im Koordinatensystem."
+      "unter": "Die Fläche zwischen Graph und x-Achse von 1 bis 3"
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Scheunentor",
+    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch.\n\n[[Bild scheune]]\n\nDer Boden liegt auf der x-Achse. Der Bogen ist der Graph von f(x) = 4x − x² (x und f(x) in m).\n\n**Berechne den Flächeninhalt der Toröffnung.**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDas Tor reicht von x = 0 bis x = 4:\n\n~ A = [[∫ 0 bis 4]] (4x − x²) dx\n~ = [[Klammer]] 2x² − [[x³ | 3]] [[Klammer 0 bis 4]]\n~ = (2 · 4² − [[4³ | 3]]) − 0\n~ = 32 − [[64 | 3]]\n~ = [[32 | 3]] ≈ 10,67 m²\n\nZum Vergleich: Das Quadrat um das Tor hat 16 m².",
+    "graphs": [
+     {
+      "x": "x in m",
+      "y": "f(x) in m",
+      "xmin": 0,
+      "xmax": 5,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 5,
+      "ystep": 1,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "f(x) = 4x − x²",
+        "f": "4*x-x^2",
+        "von": 0,
+        "bis": 4,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "unter": "Das Scheunentor im Koordinatensystem"
      }
     ]
    },
@@ -20152,85 +20147,50 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1",
     "aufgaben": [
      "m7-bi-kette",
-     "m7-bi-nullstellen",
      "m7-bi-ausdruck"
     ]
    },
    {
     "typ": "text",
-    "titel": "Fläche unter der x-Achse",
-    "text": "**Kann ein bestimmtes Integral negativ sein?** Berechne [[∫ 0 bis 4]] (x² − 4x) dx.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nEine Stammfunktion ist F(x) = [[x³ | 3]] − 2x².\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = F(4) − F(0)\n~ = ([[4³ | 3]] − 2 · 4²) − 0\n~ = [[64 | 3]] − 32\n~ = −[[32 | 3]] ≈ −10,67\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]].\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.\n> Der Flächeninhalt ist dann der **Betrag** des Integrals.\n\nIn den Bildern ist eine Fläche, die im Integral positiv zählt, grün, eine Fläche, die negativ zählt, rot.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": -1,
-      "xmax": 5,
-      "xstep": 1,
-      "ymin": -5,
-      "ymax": 2,
-      "ystep": 1,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "f(x) = x² − 4x",
-        "f": "x^2-4*x",
-        "von": -0.6,
-        "bis": 4.6,
-        "fuell": {
-         "von": 0,
-         "bis": 4,
-         "farbe": "#e74c3c",
-         "deck": 0.3
-        }
-       }
-      ],
-      "unter": "Zwischen 0 und 4 liegt der Graph unter der x-Achse. Diese Fläche zählt im Integral negativ (rot)."
-     }
-    ]
-   },
-   {
-    "typ": "text",
     "titel": "Rechenregeln",
-    "text": "Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:\n\n| Regel | Beispiel |\n| Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |\n| Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |\n| Grenzen vertauschen | [[∫ 3 bis 0]] x² dx = −[[∫ 0 bis 3]] x² dx |\n| gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |\n\n**Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**\n\n[[Klick]]\n\n~ [[∫ 1 bis 4]] (2 · f(x) + 1) dx = 2 · [[∫ 1 bis 4]] f(x) dx + [[∫ 1 bis 4]] 1 dx\n~ = 2 · 6 + 3\n~ = 15\n\n**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit."
+    "text": "Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:\n\n| Regel | Beispiel |\n| Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |\n| Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |\n| Intervall teilen | [[∫ 0 bis 3]] x² dx = [[∫ 0 bis 1]] x² dx + [[∫ 1 bis 3]] x² dx |\n| gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |\n\n**Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**\n\n[[Klick]]\n\n~ [[∫ 1 bis 4]] (2 · f(x) + 1) dx = 2 · [[∫ 1 bis 4]] f(x) dx + [[∫ 1 bis 4]] 1 dx\n~ = 2 · 6 + 3\n~ = 15\n\n**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-bi-negativ",
-     "m7-bi-regeln"
+     "m7-bi-regeln",
+     "m7-bi-teilen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Die Grenze ist gesucht",
-    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Klick]]\n\nZuerst das Integral mit b als oberer Grenze ausrechnen, dann die Gleichung lösen:\n\n~ [[∫ 0 bis b]] x² dx = [[b³ | 3]] − [[0³ | 3]]\n~ = [[b³ | 3]]\n~~\n~ [[b³ | 3]] = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n> **Grenze gesucht**\n> 1. Integral mit der unbekannten Grenze b ausrechnen\n> 2. gleich dem vorgegebenen Wert setzen\n> 3. Gleichung nach b lösen\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
+    "titel": "Eine Grenze ist gesucht",
+    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Bild bi-grenze]]\n\n[[Klick]]\n\nRechne mit b wie mit einer Zahl:\n\n~ [[∫ 0 bis b]] x² dx = 72\n~ [[Klammer]] [[x³ | 3]] [[Klammer 0 bis b]] = 72\n~ [[b³ | 3]] − 0 = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
    },
    {
     "typ": "text",
     "titel": "Ein Parameter ist gesucht",
-    "text": "Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0.\n\n**Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\n**Grenzen:** Die Nullstellen hängen von a ab.\n\n~ a − x² = 0 | + x²\n~ x² = a | √\n~ x = ±√a\n\n[[Klick]]\n\n**Gleichung aufstellen:** Das Integral von der linken bis zur rechten Nullstelle muss 36 sein.\n\n~ F(√a) − F(−√a) = 36\n\n[[Klick]]\n\n**Mit Technologie lösen:** a = 9\n\nGeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).\n\n> **Parameter gesucht**\n> 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)\n> 2. Integral gleich dem vorgegebenen Flächeninhalt setzen\n> 3. Gleichung nach dem Parameter lösen"
+    "text": "Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.\n\n**Wie groß ist c?**\n\n[[Bild bi-param]]\n\n[[Klick]]\n\nAuch c wird integriert, daraus wird c · x:\n\n~ [[∫ 0 bis 3]] (x² + c) dx = 15\n~ [[Klammer]] [[x³ | 3]] + c · x [[Klammer 0 bis 3]] = 15\n~ (9 + 3c) − 0 = 15 | − 9\n~ 3c = 6 | : 3\n~ c = 2\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).\n\n> **Grenze oder Parameter gesucht**\n> 1. Integral gleich dem vorgegebenen Wert setzen\n> 2. Stammfunktion bilden und Grenzen einsetzen\n> 3. Gleichung nach der gesuchten Größe lösen"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
      "m7-bi-grenze",
-     "m7-bi-param",
-     "m7-bi-param2"
+     "m7-bi-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Flächenfunktion A | A′(x) = f(x) |\n| bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |\n| Graph über der x-Achse | Integral = Flächeninhalt |\n| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |\n| Faktor, Summe | wie beim Integrieren, Konstanten mitintegrieren |\n| Grenzen vertauschen | Vorzeichen dreht sich um |\n| Grenze gesucht | Integral mit b ausrechnen, gleich dem Wert setzen, lösen |\n| Parameter gesucht | Grenzen (Nullstellen) mit Parameter, Integral gleich dem Wert setzen, lösen |\n\n**Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).\n\n**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen wie F(−2), negatives Integral als Flächeninhalt angegeben, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1)."
+    "text": "| Was? | Formel oder Regel |\n| bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |\n| Graph über der x-Achse | Integral = Flächeninhalt |\n| Faktor, Summe | gliedweise integrieren, auch Konstanten |\n| Intervall teilen | Integrale addieren |\n| Grenze oder Parameter gesucht | Integral gleich dem Wert setzen, Gleichung lösen |\n\n**Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).\n\n**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1)."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m7-bi-st-2aus5",
+     "m7-bi-st-flaechen",
      "m7-bi-st-param",
      "m7-bi-st-zuord",
      "m7-bi-st-bauplatz"
@@ -20624,7 +20584,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Weg = Fläche unter dem Graphen",
-    "text": "Eine Straßenbahn fährt in 60 s von Haltestelle A nach Haltestelle B. Ihre Geschwindigkeit ist v(t) = 0,6t − 0,01t² (t in s, v in m/s).\n\n**Vergleiche die grüne Fläche und den Weg der Bim.** Spiel die Fahrt ab.\n\n[[Animation bimfahrt]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nAus s′(t) = v(t) folgt: Der Weg s ist eine Stammfunktion von v. Nach dem Hauptsatz gilt:\n\n~ [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁)\n\n> **Weg aus der Geschwindigkeit**\n> | v | Weg | Fläche |\n> | konstant | v · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] v(t) dt | unter dem Graphen |"
+    "text": "Eine Straßenbahn fährt in 60 s von Haltestelle A nach Haltestelle B. Ihre Geschwindigkeit ist v(t) = 0,6t − 0,01t² (t in s, v in m/s).\n\n**Vergleiche die grüne Fläche und den Weg der Bim.** Spiel die Fahrt ab.\n\n[[Animation bimfahrt]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nAus s′(t) = v(t) folgt: Der Weg s ist eine Stammfunktion von v. Darum gilt:\n\n~ [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁)\n\n> **Weg aus der Geschwindigkeit**\n> | v | Weg | Fläche |\n> | konstant | v · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] v(t) dt | unter dem Graphen |"
    },
    {
     "typ": "text",
@@ -20840,7 +20800,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Volumen = Fläche unter dem Graphen",
-    "text": "Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.\n\n**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.\n\n[[Animation vasefuellen]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nSteigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x):\n\n~ ΔV ≈ A(x) · Δx | : Δx\n~ [[ΔV | Δx]] ≈ A(x)\n\n[[Klick]]\n\nFür Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Nach dem Hauptsatz gilt:\n\n~ [[∫ a bis b]] A(x) dx = V(b) − V(a)\n\n> **Volumen aus der Querschnittsfläche**\n> | A | Volumen | Fläche |\n> | konstant | G · h | Rechteck |\n> | verän­derlich | [[∫ a bis b]] A(x) dx | unter dem Graphen |"
+    "text": "Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.\n\n**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.\n\n[[Animation vasefuellen]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nSteigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x):\n\n~ ΔV ≈ A(x) · Δx | : Δx\n~ [[ΔV | Δx]] ≈ A(x)\n\n[[Klick]]\n\nFür Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Darum gilt:\n\n~ [[∫ a bis b]] A(x) dx = V(b) − V(a)\n\n> **Volumen aus der Querschnittsfläche**\n> | A | Volumen | Fläche |\n> | konstant | G · h | Rechteck |\n> | verän­derlich | [[∫ a bis b]] A(x) dx | unter dem Graphen |"
    },
    {
     "typ": "text",
@@ -26225,7 +26185,6 @@ const PK_VORLAGEN=[
   "aufgaben": [
    "m-i-berechnen",
    "m7-pk-bi-rechnen",
-   "m7-pk-bi-1aus5",
    "m7-pk-bi-2aus5",
    "m7-pk-bi-zuord",
    "m7-pk-bi-luecke",
@@ -26243,6 +26202,7 @@ const PK_VORLAGEN=[
   "beschr": "Passt zum Lernpfad „Flächenberechnung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-fb-leicht",
+   "m7-pk-bi-1aus5",
    "m7-pk-fb-1aus5",
    "m7-pk-fb-2aus5",
    "m7-pk-fb-zuord",
@@ -35421,6 +35381,18 @@ BILDER['st-allg']={w:280,h:178,mw:240,alt:'Allgemeines Stabdiagramm: Über den W
  D.forEach(([x,h,k,q])=>{s+=`<rect x="${x-7}" y="${G-h}" width="14" height="${h}" fill="${bl}"/>`+svgT(x,G+21,k,{s:18,b:1,a:'middle'})+svgT(L-9,G-h+6,q,{s:18,b:1,a:'end',c:bl})});
  return s+svgT(177,G+18,'…',{s:18,b:1,a:'middle'})+svgT(177,G-11,'…',{s:20,b:1,a:'middle',c:bl})+svgL(L-6,G,262,G,A,1.8)+pf(271,G,0)+svgL(L,G+6,L,22,A,1.8)+pf(L,13,-90)+svgT(270,G+21,'k',{s:16,a:'middle'})+svgT(L+10,20,'P(X = k)',{s:16})}};
 /* Ende patch360 */
+/* patch509: Skizzen zum bestimmten Integral */
+function biSk(o){const G=146,L=o.L||40,A='#444',bl='#1f4e9e',pf=(x,y,a)=>`<path d="M0 0 L-10 -4.5 L-10 4.5 Z" fill="${A}" transform="translate(${x} ${y}) rotate(${a})"/>`,
+ P=(x0,x1)=>{let q=[];for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40;q.push(x.toFixed(1)+','+(G-o.f(x)).toFixed(1))}return q.join(' ')};
+ return`<polygon points="${o.a},${G} ${P(o.a,o.b)} ${o.b},${G}" fill="#2ecc71" fill-opacity="0.35"/>`+svgL(o.a,G,o.a,G-o.f(o.a),'#1e8449',1.6)+svgL(o.b,G,o.b,G-o.f(o.b),'#1e8449',1.6)+`<polyline points="${P(o.von,o.bis)}" fill="none" stroke="${bl}" stroke-width="2.6"/>`
+ +svgL(L-12,G,262,G,A,1.8)+pf(271,G,0)+svgL(L,G+8,L,20,A,1.8)+pf(L,11,-90)+svgT(270,G+20,'x',{s:16,a:'middle'})+(o.x||[]).map(([x,t])=>svgT(x,G+22,t,{s:19,b:1,a:'middle'})).join('')+o.t}
+BILDER['bi-allg']={w:280,h:178,mw:240,alt:'Der Graph von f liegt über der x-Achse. Die Fläche zwischen Graph und x-Achse von a bis b ist grün und mit dem Integral von a bis b beschriftet.',svg:()=>biSk({L:26,a:78,b:222,von:44,bis:256,f:x=>84+20*Math.sin((x-40)/34)+(x-40)*0.06,x:[[78,'a'],[222,'b']],
+ t:svgT(250,34,'f',{s:19,b:1,c:'#1f4e9e'})+`<text x="106" y="118" font-size="38" font-family="Cambria Math,STIX Two Math,DejaVu Serif,Times New Roman,serif" fill="#1b2631">∫</text>`+svgT(126,88,'b',{s:14})+svgT(122,126,'a',{s:14})+svgT(136,109,'f(x) dx',{s:18})})};
+BILDER['bi-grenze']={w:280,h:178,mw:230,neben:true,alt:'Graph von f(x) = x². Die grüne Fläche von 0 bis b hat den Inhalt 72, die Grenze b ist gesucht.',svg:()=>biSk({a:40,b:200,von:40,bis:226,f:x=>Math.pow((x-40)/160,2)*88,x:[[40,'0'],[200,'b = ?']],
+ t:svgT(168,42,'f(x) = x²',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(166,134,'72',{s:19,b:1,a:'middle'})})};
+BILDER['bi-param']={w:280,h:178,mw:230,neben:true,alt:'Graph von f(x) = x² + c. Die grüne Fläche von 0 bis 3 hat den Inhalt 15, die Höhe c auf der y-Achse ist gesucht.',svg:()=>biSk({L:62,a:62,b:200,von:62,bis:216,f:x=>22+Math.pow((x-62)/138,2)*84,x:[[62,'0'],[200,'3']],
+ t:svgT(54,130,'c = ?',{s:18,b:1,a:'end',c:'#1f4e9e'})+svgT(150,32,'f(x) = x² + c',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(142,130,'15',{s:19,b:1,a:'middle'})})};
+/* Ende patch509 */
 /* patch361: Glücksrad rot, blau, grün */
 BILDER['rad-rbg']={w:300,h:300,mw:200,alt:'Glücksrad mit drei Feldern: rot mit 150° und 0 €, blau mit 120° und 1 €, grün mit 90° und 4 €. Oben sitzt der Zeiger.',svg:()=>{const cx=150,cy=162,r=128,pt=(phi,q)=>[cx+q*Math.sin(phi*Math.PI/180),cy-q*Math.cos(phi*Math.PI/180)].map(v=>v.toFixed(1)),D='#2c3e50';let s='',a=30;
  [['0 €',150,'#f1a9a0'],['1 €',120,'#aed6f1'],['4 €',90,'#a9dfbf']].forEach(([t,g,c])=>{const b=a+g,m=pt((a+b)/2,r*0.76),w=pt((a+b)/2,r*0.36);s+=`<path d="M${cx} ${cy} L${pt(a,r).join(' ')} A${r} ${r} 0 0 1 ${pt(b,r).join(' ')} Z" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${pt(a+5,24).join(' ')} A24 24 0 0 1 ${pt(b-5,24).join(' ')}" fill="none" stroke="${D}" stroke-width="1.6"/>`+svgT(m[0],+m[1]+9,t,{s:27,b:1,a:'middle'})+svgT(w[0],+w[1]+7,g+'°',{s:21,b:1,a:'middle',c:D});a=b});
@@ -35557,7 +35529,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben, potkette, potdurch, potpot, potprodukt, binplus, binminus, bindiff, unglprobe, unglmal, pythwinkel, pythbeweis, kreisteile, kegelfuellen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[Klammer]] x² [[Klammer 0 bis 3]] die Stammfunktion in eckiger Klammer mit Grenzen, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben, potkette, potdurch, potpot, potprodukt, binplus, binminus, bindiff, unglprobe, unglmal, pythwinkel, pythbeweis, kreisteile, kegelfuellen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -35894,8 +35866,8 @@ function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(absU(t.trim()))}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;l=absS(l);
   const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
-  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]|\[\[vek\s+([^\[\]|]+?)\]\]|\[\[→\s*([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[9]!=null){out+=`<m:oMath><m:d><m:e><m:eqArr>${vkTeile(m[9]).map(x=>`<m:e>${wM(x)}</m:e>`).join('')}</m:eqArr></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[10]!=null){out+=`<m:oMath><m:acc><m:accPr><m:chr m:val="\u20D7"/></m:accPr><m:e>${mr(m[10])}</m:e></m:acc></m:oMath>`;last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]|\[\[vek\s+([^\[\]|]+?)\]\]|\[\[→\s*([^\[\]|]+?)\]\]|\[\[(Klammer)\]\]\s*|\s*\[\[Klammer\s+([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[9]!=null){out+=`<m:oMath><m:d><m:e><m:eqArr>${vkTeile(m[9]).map(x=>`<m:e>${wM(x)}</m:e>`).join('')}</m:eqArr></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[10]!=null){out+=`<m:oMath><m:acc><m:accPr><m:chr m:val="\u20D7"/></m:accPr><m:e>${mr(m[10])}</m:e></m:acc></m:oMath>`;last=re.lastIndex;continue}if(m[11]!=null){out+=tr('[');last=re.lastIndex;continue}if(m[13]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr(']')}</m:e><m:sub>${wM(m[12])}</m:sub><m:sup>${wM(m[13])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){
@@ -36499,11 +36471,8 @@ const SK_KURZ = {
   'v-m7-integrationsregeln': [
     ' Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.'
   ],
-  'v-m7-bestimmtes-integral': [
-    ' Probier zuerst mit dem Regler.'
-  ],
   'v-m7-flaechenberechnung': [
-    ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
+    ' Probier zuerst mit dem Regler.', ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
   ],
   'v-m7-wegintegrale': [
     ' Spiel die Fahrt ab.'
@@ -36675,7 +36644,6 @@ const SK_FOTO = {
   bimfahrt: { neben: true, vor: 1, sl: [40], t: 'Oben fährt die Bim von A nach B, unten der Graph ihrer Geschwindigkeit. Die grüne Fläche ist so groß wie der Weg.' },
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
   paramflaeche: { neben: true, sl: [9], t: 'Graph von f(x) = 9 − x², grün die Fläche zwischen Graph und x-Achse.' },
-  flaechenfkt: { neben: true, k: 'x²', sl: [2] },
   drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },

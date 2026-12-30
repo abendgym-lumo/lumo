@@ -1576,7 +1576,6 @@
   "aufgaben": [
    "m-i-berechnen",
    "m7-pk-bi-rechnen",
-   "m7-pk-bi-1aus5",
    "m7-pk-bi-2aus5",
    "m7-pk-bi-zuord",
    "m7-pk-bi-luecke",
@@ -1594,6 +1593,7 @@
   "beschr": "Passt zum Lernpfad „Flächenberechnung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-fb-leicht",
+   "m7-pk-bi-1aus5",
    "m7-pk-fb-1aus5",
    "m7-pk-fb-2aus5",
    "m7-pk-fb-zuord",
