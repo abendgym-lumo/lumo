@@ -1304,17 +1304,12 @@ Rechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe is
 Der Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.
 
 ~ A(x) = (6 − x)²
-~ = 36 − 12x + x²
 
 **Wie groß ist das Volumen?**
 
 [[Klick]]
 
-~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx
-~ = [[Strich]] 36x − 6x² + [[x³ | 3]] [[Strich 0 bis 6]]
-~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0
-~ = 216 − 216 + 72
-~ = 72 m³
+~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³
 
 Mit der Formel: [[36 · 6 | 3]] = 72 ✓
 
@@ -1354,28 +1349,20 @@ T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der 
 [[Spalten Linie]]
 **Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6
 
-~ V = π · [[∫ 0 bis 6]] (0,5x)² dx
-~ = π · [[∫ 0 bis 6]] 0,25x² dx
-~ = π · [[Strich]] [[0,25x³ | 3]] [[Strich 0 bis 6]]
-~ = π · ([[0,25 · 6³ | 3]] − 0)
-~ = 18π
+~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π
 [[Spalte]]
 **Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h
 
-~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx
-~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx
-~ = π · [[r² | h²]] · [[Strich]] [[x³ | 3]] [[Strich 0 bis h]]
-~ = π · [[r² | h²]] · [[h³ | 3]]
-~ = [[r² · π · h | 3]]
+~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]
 [[/Spalten]]
 
 [[Klick]]
 
 Im Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓
 
-**Typischer Fehler:** (0,5x)² ist 0,25x², nicht 0,5x².
+**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6) und pi * Integral((r/h*x)^2, x, 0, h), TI-Nspire π·∫((0.5x)^2,x,0,6) und π·∫((r/h*x)^2,x,0,h).
 
-**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6).""")
+**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2.""")
 
 A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-kugel', 'm7-vi-formel'])
 
@@ -1389,10 +1376,7 @@ T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Dreh
 
 Es ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:
 
-~ V(b) = π · [[∫ 0 bis b]] 2x dx
-~ = π · [[Strich]] x² [[Strich 0 bis b]]
-~ = π · (b² − 0)
-~ = π · b²
+~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²
 
 [[Klick]]
 
@@ -1429,12 +1413,12 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).
 
-**Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
+**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
 
 A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-param', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
 
 PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})
@@ -1495,10 +1479,9 @@ T('Energie aus der Leistung', """Eine Photovoltaikanlage liefert an einem Sommer
 
 Die Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:
 
-~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = [[Strich]] 1,2t² − [[t³ | 15]] [[Strich 0 bis 12]]
-~ = (1,2 · 12² − [[12³ | 15]]) − 0
-~ = 172,8 − 115,2
-~ = 57,6 kWh
+~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh
+
+**Mit Technologie:** GeoGebra-CAS Integral(2.4t - 0.2t^2, t, 0, 12), TI-Nspire ∫(2.4t-0.2t^2,t,0,12).
 
 Die Einheit passt: kW · h = kWh.
 
@@ -1531,10 +1514,7 @@ Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnu
 
 Die Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:
 
-~ W = [[∫ 0 bis 0,5]] 400s ds
-~ = [[Strich]] 200s² [[Strich 0 bis 0,5]]
-~ = 200 · 0,5² − 0
-~ = 50 J
+~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J
 
 Die Einheit passt: N · m = J.
 
@@ -1561,10 +1541,7 @@ T('Wasser im Tank', """Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem T
 
 Die Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:
 
-~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = [[Strich]] 3t² − 0,1t³ [[Strich 0 bis 20]]
-~ = (3 · 20² − 0,1 · 20³) − 0
-~ = 1200 − 800
-~ = 400 Liter
+~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 400 Liter
 
 **Im Tank sind dann:**
 
@@ -1589,11 +1566,15 @@ T('Zufluss und Abfluss', """Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Rege
 
 [[Klick]]
 
-Bis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:
+Solange r(t) > 0 ist, fließt mehr zu als ab (grün). Der Wechsel ist bei der Nullstelle von r:
 
-~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + [[Strich]] 20t − t² [[Strich 0 bis 10]]
-~ = 200 + (200 − 100) − 0
-~ = 300 Liter
+~ 20 − 2t = 0 | + 2t
+~ 20 = 2t | : 2
+~ t = 10
+
+Danach ist r(t) < 0, es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:
+
+~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + 100 = 300 Liter
 
 [[Klick]]
 
@@ -1601,10 +1582,7 @@ Bis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0:
 
 [[Klick]]
 
-~ [[∫ 10 bis 15]] (20 − 2t) dt = [[Strich]] 20t − t² [[Strich 10 bis 15]]
-~ = (300 − 225) − (200 − 100)
-~ = 75 − 100
-~ = −25 Liter
+~ [[∫ 10 bis 15]] (20 − 2t) dt = −25 Liter
 ~~
 ~ 300 − 25 = 275 Liter
 
@@ -1622,11 +1600,9 @@ T('Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,
 
 [[Klick]]
 
-Jetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z. Mit der Regel für f(k · x) und k = 2:
+Jetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:
 
-~ V(t) = ∫ 0,5 · sin(2t) dt
-~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C
-~ = −0,25 · cos(2t) + C
+~ V(t) = ∫ 0,5 · sin(2t) dt = −0,25 · cos(2t) + C
 
 **Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**
 
@@ -1668,7 +1644,7 @@ T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten G
 A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-pvparam', 'm7-ra-st-zuord', 'm7-ra-st-becken'])
 
 PFADE.append({'id': 'v-m7-aenderungsraten', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
               'titel': 'Integrale über Änderungsraten',
               'beschr': 'Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).',
               'schritte': _s})
@@ -2005,10 +1981,7 @@ T('Wahrscheinlichkeiten berechnen', """**Wie wahrscheinlich kommt das Paket vor 
 
 12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).
 
-~ P(X ≤ 4) = [[∫ 0 bis 4]] (0,06x − 0,006x²) dx
-~ = [[Strich]] 0,03x² − 0,002x³ [[Strich 0 bis 4]]
-~ = 0,352 − 0
-~ = 0,352
+~ P(X ≤ 4) = [[∫ 0 bis 4]] 0,006x · (10 − x) dx = 0,352
 
 Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 
@@ -2018,9 +1991,9 @@ Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 
 [[Grafik 2]]
 
-~ P(4 ≤ X ≤ 6) = [[Strich]] 0,03x² − 0,002x³ [[Strich 4 bis 6]]
-~ = 0,648 − 0,352
-~ = 0,296
+~ P(4 ≤ X ≤ 6) = [[∫ 4 bis 6]] 0,006x · (10 − x) dx = 0,296
+
+**Mit Technologie:** GeoGebra-CAS Integral(0.006x*(10-x), x, 4, 6), TI-Nspire ∫(0.006x*(10-x),x,4,6).
 
 **Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**
 
@@ -2029,8 +2002,8 @@ Das Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.
 Nein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.
 
 > **Wahrscheinlichkeit = Fläche, nicht Funktionswert**
-> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a)
-> F ist eine Stammfunktion der Dichtefunktion f.""", [g_paket, g_paket2])
+> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx
+> f(x) ist nur die Höhe des Graphen an der Stelle x.""", [g_paket, g_paket2])
 
 A('Übung 2', ['m7-sz-paket', 'm7-sz-genau'])
 
@@ -2063,7 +2036,6 @@ T('Parameter bestimmen', """**Für welches c ist f(x) = c · x² für 0 ≤ x �
 Die ganze Fläche muss 1 sein:
 
 ~ [[∫ 0 bis 3]] c · x² dx = 1
-~ [[Strich]] c · [[x³ | 3]] [[Strich 0 bis 3]] = 1
 ~ 9c = 1 | : 9
 ~ c = [[1 | 9]]
 
@@ -2082,14 +2054,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 
 **Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.
 
-**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt F(b) − F(a) gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.
+**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.
 
 Die wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad.""")
 
 A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-param', 'm7-sz-st-zuord', 'm7-sz-st-akku'])
 
 PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
               'titel': 'Stetige Zufallsvariablen',
               'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
               'schritte': _s})

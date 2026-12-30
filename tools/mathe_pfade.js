@@ -7873,7 +7873,7 @@
   "id": "v-m7-volumsintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
   "beschr": "Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
@@ -7926,7 +7926,7 @@
    {
     "typ": "text",
     "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~> A(x) = (6 − x)²\n~ = 36 − 12x + x²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~> V = [[∫ 0 bis 6]] (36 − 12x + x²) dx\n~ = [[Strich]] 36x − 6x² + [[x³ | 3]] [[Strich 0 bis 6]]\n~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0\n~ = 216 − 216 + 72\n~ = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.\n\n~ A(x) = (6 − x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 6]] (6 − x)² dx = 72 m³\n\nMit der Formel: [[36 · 6 | 3]] = 72 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
     "graphs": [
      {
       "x": "x in m",
@@ -8000,7 +8000,7 @@
    {
     "typ": "text",
     "titel": "Das Volumen eines Kegels",
-    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~> V = π · [[∫ 0 bis 6]] (0,5x)² dx\n~ = π · [[∫ 0 bis 6]] 0,25x² dx\n~ = π · [[Strich]] [[0,25x³ | 3]] [[Strich 0 bis 6]]\n~ = π · ([[0,25 · 6³ | 3]] − 0)\n~ = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~> V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx\n~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx\n~ = π · [[r² | h²]] · [[Strich]] [[x³ | 3]] [[Strich 0 bis h]]\n~ = π · [[r² | h²]] · [[h³ | 3]]\n~ = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Typischer Fehler:** (0,5x)² ist 0,25x², nicht 0,5x².\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6)."
+    "text": "**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx = 18π\n[[Spalte]]\n**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h\n\n~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx = [[r² · π · h | 3]]\n[[/Spalten]]\n\n[[Klick]]\n\nIm Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6) und pi * Integral((r/h*x)^2, x, 0, h), TI-Nspire π·∫((0.5x)^2,x,0,6) und π·∫((r/h*x)^2,x,0,h).\n\n**Typischer Fehler:** Klammer vergessen. 0.5x^2 ist nicht (0.5x)^2."
    },
    {
     "typ": "aufgaben",
@@ -8014,7 +8014,7 @@
    {
     "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~> V(b) = π · [[∫ 0 bis b]] 2x dx\n~ = π · [[Strich]] x² [[Strich 0 bis b]]\n~ = π · (b² − 0)\n~ = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nEs ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²\n\n[[Klick]]\n\n**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³\n\n**Halb voll:** 32π\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe gesucht**\n> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen\n> 2. gleich dem gegebenen Volumen setzen und nach b lösen"
    },
    {
     "typ": "aufgaben",
@@ -8027,7 +8027,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -8045,7 +8045,7 @@
   "id": "v-m7-aenderungsraten",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
   "titel": "Integrale über Änderungsraten",
   "beschr": "Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).",
   "schritte": [
@@ -8093,7 +8093,7 @@
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~> [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = [[Strich]] 1,2t² − [[t³ | 15]] [[Strich 0 bis 12]]\n~ = (1,2 · 12² − [[12³ | 15]]) − 0\n~ = 172,8 − 115,2\n~ = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\n**Mit Technologie:** GeoGebra-CAS Integral(2.4t - 0.2t^2, t, 0, 12), TI-Nspire ∫(2.4t-0.2t^2,t,0,12).\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -8142,7 +8142,7 @@
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~> W = [[∫ 0 bis 0,5]] 400s ds\n~ = [[Strich]] 200s² [[Strich 0 bis 0,5]]\n~ = 200 · 0,5² − 0\n~ = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
+    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
     "graphs": [
      {
       "x": "s in m",
@@ -8184,7 +8184,7 @@
    {
     "typ": "text",
     "titel": "Wasser im Tank",
-    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~> [[∫ 0 bis 20]] (6t − 0,3t²) dt = [[Strich]] 3t² − 0,1t³ [[Strich 0 bis 20]]\n~ = (3 · 20² − 0,1 · 20³) − 0\n~ = 1200 − 800\n~ = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
+    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
     "graphs": [
      {
       "x": "t in min",
@@ -8225,12 +8225,12 @@
    {
     "typ": "text",
     "titel": "Zufluss und Abfluss",
-    "text": "Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate\n\n~> r(t) = 30 − 2t − 10\n~ = 20 − 2t\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank, und wie viel ist es?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~> 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + [[Strich]] 20t − t² [[Strich 0 bis 10]]\n~ = 200 + (200 − 100) − 0\n~ = 300 Liter\n\n[[Klick]]\n\n**Wie viel ist nach 15 Minuten im Tank?**\n\n[[Klick]]\n\n~> [[∫ 10 bis 15]] (20 − 2t) dt = [[Strich]] 20t − t² [[Strich 10 bis 15]]\n~ = (300 − 225) − (200 − 100)\n~ = 75 − 100\n~ = −25 Liter\n~~\n~ 300 − 25 = 275 Liter\n\n> **Zufluss und Abfluss**\n> | Rate | Bestand | Fläche |\n> | r(t) > 0 | nimmt zu | positiv |\n> | r(t) < 0 | nimmt ab | negativ |\n> Wechselt r von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum (NEW-Trick)."
+    "text": "Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate\n\n~> r(t) = 30 − 2t − 10\n~ = 20 − 2t\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank, und wie viel ist es?**\n\n[[Klick]]\n\nSolange r(t) > 0 ist, fließt mehr zu als ab (grün). Der Wechsel ist bei der Nullstelle von r:\n\n~ 20 − 2t = 0 | + 2t\n~ 20 = 2t | : 2\n~ t = 10\n\nDanach ist r(t) < 0, es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + 100 = 300 Liter\n\n[[Klick]]\n\n**Wie viel ist nach 15 Minuten im Tank?**\n\n[[Klick]]\n\n~ [[∫ 10 bis 15]] (20 − 2t) dt = −25 Liter\n~~\n~ 300 − 25 = 275 Liter\n\n> **Zufluss und Abfluss**\n> | Rate | Bestand | Fläche |\n> | r(t) > 0 | nimmt zu | positiv |\n> | r(t) < 0 | nimmt ab | negativ |\n> Wechselt r von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum (NEW-Trick)."
    },
    {
     "typ": "text",
     "titel": "Luft in der Lunge",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Wie viel Luft V(t) ist zu jedem Zeitpunkt t in der Lunge?**\n\n[[Klick]]\n\nJetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z. Mit der Regel für f(k · x) und k = 2:\n\n~> V(t) = ∫ 0,5 · sin(2t) dt\n~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C\n~ = −0,25 · cos(2t) + C\n\n**Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5 | + 0,25\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Wie viel Luft V(t) ist zu jedem Zeitpunkt t in der Lunge?**\n\n[[Klick]]\n\nJetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt = −0,25 · cos(2t) + C\n\n**Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5 | + 0,25\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
     "graphs": [
      {
       "x": "t in s",
@@ -8605,7 +8605,7 @@
   "id": "v-m7-stetige-zv",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, neue Parameteraufgabe im Selbsttest. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
   "titel": "Stetige Zufallsvariablen",
   "beschr": "Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.",
   "schritte": [
@@ -8671,7 +8671,7 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~> P(X ≤ 4) = [[∫ 0 bis 4]] (0,06x − 0,006x²) dx\n~ = [[Strich]] 0,03x² − 0,002x³ [[Strich 0 bis 4]]\n~ = 0,352 − 0\n~ = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~> P(4 ≤ X ≤ 6) = [[Strich]] 0,03x² − 0,002x³ [[Strich 4 bis 6]]\n~ = 0,648 − 0,352\n~ = 0,296\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a)\n> F ist eine Stammfunktion der Dichtefunktion f.",
+    "text": "**Wie wahrscheinlich kommt das Paket vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n12 Uhr ist 4 Stunden nach 8 Uhr. Gesucht ist P(X ≤ 4).\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] 0,006x · (10 − x) dx = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit vor 12 Uhr.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = [[∫ 4 bis 6]] 0,006x · (10 − x) dx = 0,296\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.006x*(10-x), x, 4, 6), TI-Nspire ∫(0.006x*(10-x),x,4,6).\n\n**Es ist f(5) = 0,15. Kommt das Paket also mit 15 % Wahrscheinlichkeit um 13 Uhr?**\n\n[[Klick]]\n\nNein. f(5) ist nur die Höhe des Graphen. Für genau 13 Uhr gilt P(X = 5) = 0.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n> f(x) ist nur die Höhe des Graphen an der Stelle x.",
     "graphs": [
      {
       "x": "x in h nach 8 Uhr",
@@ -8743,7 +8743,7 @@
    {
     "typ": "text",
     "titel": "Parameter bestimmen",
-    "text": "**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie ganze Fläche muss 1 sein:\n\n~ [[∫ 0 bis 3]] c · x² dx = 1\n~ [[Strich]] c · [[x³ | 3]] [[Strich 0 bis 3]] = 1\n~ 9c = 1 | : 9\n~ c = [[1 | 9]]\n\n> **Parameter einer Dichtefunktion**\n> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.",
+    "text": "**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie ganze Fläche muss 1 sein:\n\n~ [[∫ 0 bis 3]] c · x² dx = 1\n~ 9c = 1 | : 9\n~ c = [[1 | 9]]\n\n> **Parameter einer Dichtefunktion**\n> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.",
     "graphs": [
      {
       "x": "x",
@@ -8792,7 +8792,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt F(b) − F(a) gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
+    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
    },
    {
     "typ": "aufgaben",
