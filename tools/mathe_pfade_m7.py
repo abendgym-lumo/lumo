@@ -659,7 +659,14 @@ T('Rechenregeln', """Faktoren bleiben stehen, Summen integrierst du gliedweise. 
 ~ = 2 · 6 + 3
 ~ = 15
 
-**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit.""")
+[[Klick]]
+
+[[Bild bi-eins]]
+
+**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 3 breit und 1 hoch:
+
+~ [[∫ 1 bis 4]] 1 dx = 3 · 1
+~ = 3""")
 
 A('Übung 2', ['m7-bi-regeln', 'm7-bi-teilen'])
 

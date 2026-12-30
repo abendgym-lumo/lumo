@@ -7203,7 +7203,7 @@
    {
     "typ": "text",
     "titel": "Rechenregeln",
-    "text": "Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:\n\n| Regel | Beispiel |\n| Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |\n| Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |\n| Intervall teilen | [[∫ 0 bis 3]] x² dx = [[∫ 0 bis 1]] x² dx + [[∫ 1 bis 3]] x² dx |\n| gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |\n\n**Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**\n\n[[Klick]]\n\n~ [[∫ 1 bis 4]] (2 · f(x) + 1) dx = 2 · [[∫ 1 bis 4]] f(x) dx + [[∫ 1 bis 4]] 1 dx\n~ = 2 · 6 + 3\n~ = 15\n\n**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit."
+    "text": "Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:\n\n| Regel | Beispiel |\n| Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |\n| Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |\n| Intervall teilen | [[∫ 0 bis 3]] x² dx = [[∫ 0 bis 1]] x² dx + [[∫ 1 bis 3]] x² dx |\n| gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |\n\n**Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**\n\n[[Klick]]\n\n~ [[∫ 1 bis 4]] (2 · f(x) + 1) dx = 2 · [[∫ 1 bis 4]] f(x) dx + [[∫ 1 bis 4]] 1 dx\n~ = 2 · 6 + 3\n~ = 15\n\n[[Klick]]\n\n[[Bild bi-eins]]\n\n**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 3 breit und 1 hoch:\n\n~ [[∫ 1 bis 4]] 1 dx = 3 · 1\n~ = 3"
    },
    {
     "typ": "aufgaben",
