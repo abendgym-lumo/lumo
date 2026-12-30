@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 # Themengebiete in eigenen Dateien, Reihenfolge wie die Modulthemen in config.js
 import physik_pfade_m1_bewegungen as _bew
 import physik_pfade_m1_kraefte as _kr
-_teile = [_bew, _kr]
+import physik_pfade_m1_energie as _en
+_teile = [_bew, _kr, _en]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]

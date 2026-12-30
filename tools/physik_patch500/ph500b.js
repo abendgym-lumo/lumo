@@ -1,0 +1,65 @@
+ /* Physik Oberstufe (patch500) */
+ /* Bilder für die Physik-Lernpfade Modul 1 und 2 (30.12.2026). Hilfen: svgL, svgT, svgP, f1. */
+ 'ph-vektor':{alt:'Zwei Pfeile: Ein Vektor hat Betrag und Richtung, dargestellt als Pfeil; ein Skalar ist nur eine Zahl mit Einheit.',w:560,h:200,mw:420,
+  unter:'Ein Vektor (Pfeil) hat Betrag und Richtung. Ein Skalar ist nur eine Zahl mit Einheit.',
+  svg(){let s='';s+=svgT(20,30,'Vektor: Betrag und Richtung',{s:16,b:1});
+   const pf=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),k=12;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,3.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   s+=pf(40,120,200,120,'#1f4e9e')+svgT(120,108,'v = 20 m/s nach rechts',{s:13,a:'middle',c:'#1f4e9e'});
+   s+=pf(40,170,150,100,'#c0392b')+svgT(160,96,'F = 30 N schräg nach oben',{s:13,c:'#c0392b'});
+   s+=svgL(300,50,300,185,'#999',1,'4 4');
+   s+=svgT(320,30,'Skalar: nur eine Zahl',{s:16,b:1});
+   [['m = 70 kg',80],['t = 12 s',110],['E = 500 J',140],['T = 20 °C',170]].forEach(([t,y])=>s+=svgT(330,y,t,{s:15}));
+   return s}},
+ 'ph-kraftaddition':{alt:'Links: Zwei Seile ziehen schräg an einem Schlitten, die Kräfte werden als Pfeile zu einem Parallelogramm ergänzt, die Diagonale ist die resultierende Kraft. Rechts: Kräfte in gleiche Richtung addieren sich, entgegengesetzte Kräfte subtrahieren sich.',w:560,h:210,mw:460,
+  unter:'Kräfte addieren: Zwei schräge Kräfte ergeben als Diagonale des Parallelogramms die resultierende Kraft (links). Gleiche Richtung: addieren; Gegenrichtung: subtrahieren (rechts).',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   s+=svgT(20,26,'Zwei Kräfte schräg: Parallelogramm',{s:14,b:1});
+   s+='<rect x="52" y="96" width="36" height="22" rx="4" fill="#8d6e63"/>';
+   s+=pf(70,107,190,57,'#1f4e9e')+svgT(118,66,'F₁',{s:14,c:'#1f4e9e',b:1});
+   s+=pf(70,107,190,157,'#1f4e9e')+svgT(118,160,'F₂',{s:14,c:'#1f4e9e',b:1});
+   s+=svgL(190,57,310,107,'#999',1,'5 4')+svgL(190,157,310,107,'#999',1,'5 4');
+   s+=pf(70,107,310,107,'#c0392b',3.5)+svgT(250,96,'F = F₁ + F₂',{s:14,c:'#c0392b',b:1});
+   s+=svgT(20,195,'Die Diagonale ist die resultierende Kraft.',{s:12,c:'#555'});
+   s+=svgL(350,20,350,200,'#ddd',1);
+   s+=svgT(370,26,'Gleiche Richtung',{s:14,b:1});s+=pf(380,52,440,52,'#1f4e9e')+pf(380,66,470,66,'#1f4e9e')+pf(380,86,530,86,'#c0392b',3.5);
+   s+=svgT(448,56,'3 N',{s:12,c:'#1f4e9e'})+svgT(478,70,'4,5 N',{s:12,c:'#1f4e9e'})+svgT(455,104,'7,5 N',{s:12,c:'#c0392b',b:1});
+   s+=svgT(370,132,'Gegenrichtung',{s:14,b:1});s+=pf(440,152,500,152,'#1f4e9e')+pf(440,166,400,166,'#1f4e9e')+pf(440,186,460,186,'#c0392b',3.5);
+   s+=svgT(508,156,'3 N',{s:12,c:'#1f4e9e'})+svgT(372,170,'2 N',{s:12,c:'#1f4e9e'})+svgT(468,190,'1 N',{s:12,c:'#c0392b',b:1});
+   return s}},
+ 'ph-hang':{alt:'Ein Klotz liegt auf einer schiefen Ebene. Die Gewichtskraft zeigt senkrecht nach unten und ist zerlegt in die Hangabtriebskraft entlang der Ebene und die Normalkraft senkrecht zur Ebene.',w:560,h:230,mw:440,
+  unter:'Kräfte zerlegen auf der schiefen Ebene: Die Gewichtskraft F_G wird in die Hangabtriebskraft F_H (bergab) und die Normalkraft F_N (senkrecht auf die Fläche) zerlegt. Je steiler, desto größer F_H.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=11;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,w||3)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   const al=30*Math.PI/180;s+=svgP([[40,200],[440,200],[440,200-400*Math.tan(al)]],'#e0e0e0','#777',1.5);
+   s+='<path d="M 70 200 A 30 30 0 0 1 66 185" fill="none" stroke="#555" stroke-width="1.2"/>'+svgT(78,194,'α = 30°',{s:12,c:'#555'});
+   const cx=240,cy=200-200*Math.tan(al);const ux=Math.cos(al),uy=-Math.sin(al);
+   s+=`<g transform="rotate(-30 ${cx} ${cy})"><rect x="${cx-30}" y="${cy-30}" width="60" height="30" rx="3" fill="#8d6e63"/></g>`;
+   const mx=cx+15*Math.sin(al),my=cy-15*Math.cos(al);const L=110;
+   s+=pf(mx,my,mx,my+L,'#c0392b',3.5)+svgT(mx+8,my+L-4,'F_G',{s:14,c:'#c0392b',b:1});
+   const hx=mx+L*Math.sin(al)*ux*-1,hy=my-L*Math.sin(al)*uy*-1;
+   s+=pf(mx,my,mx-L*Math.sin(al)*Math.cos(al),my+L*Math.sin(al)*Math.sin(al),'#1f4e9e')+svgT(mx-L*Math.sin(al)*Math.cos(al)-40,my+L*Math.sin(al)*Math.sin(al)+16,'F_H',{s:14,c:'#1f4e9e',b:1});
+   s+=pf(mx,my,mx+L*Math.cos(al)*Math.sin(al),my+L*Math.cos(al)*Math.cos(al),'#2e7d32')+svgT(mx+L*Math.cos(al)*Math.sin(al)+6,my+L*Math.cos(al)*Math.cos(al)+14,'F_N',{s:14,c:'#2e7d32',b:1});
+   s+=svgL(mx-L*Math.sin(al)*Math.cos(al),my+L*Math.sin(al)*Math.sin(al),mx,my+L,'#999',1,'4 4')+svgL(mx+L*Math.cos(al)*Math.sin(al),my+L*Math.cos(al)*Math.cos(al),mx,my+L,'#999',1,'4 4');
+   s+=svgT(300,40,'F_H = F_G · sin α',{s:14,c:'#1f4e9e'})+svgT(300,62,'F_N = F_G · cos α',{s:14,c:'#2e7d32'})+svgT(300,84,'bei 30°: F_H = F_G / 2',{s:13,c:'#555'});
+   return s}},
+ 'ph-stabhoch':{alt:'Vier Phasen des Stabhochsprungs mit den Energieformen: Anlauf (Bewegungsenergie), gebogener Stab (Spannenergie), über der Latte (Lageenergie), Landung auf der Matte (Wärme und Verformung).',w:560,h:230,mw:470,
+  unter:'Energiekette beim Stabhochsprung: Bewegungsenergie aus dem Anlauf, Spannenergie im Stab, Lageenergie über der Latte, am Ende Verformung der Matte.',
+  svg(){let s='';const fig=(px,py,h,col,rot)=>{const r=h*0.11;let g=`<g transform="rotate(${rot||0} ${px} ${py})">`;g+=`<circle cx="${px}" cy="${py-h+r}" r="${r}" fill="#ffe0b2" stroke="#333" stroke-width="1.2"/>`;g+=svgL(px,py-h+2*r,px,py-h*0.4,col,h*0.12)+svgL(px-h*0.14,py,px,py-h*0.4,'#333',2)+svgL(px+h*0.14,py,px,py-h*0.4,'#333',2)+svgL(px-h*0.18,py-h*0.55,px,py-h*0.75,'#333',2)+svgL(px+h*0.18,py-h*0.55,px,py-h*0.75,'#333',2);return g+'</g>'};
+   s+='<rect x="0" y="190" width="560" height="40" fill="#c8e6c9"/>';
+   s+=fig(60,190,60,'#1f4e9e',0)+svgT(60,215,'Anlauf',{s:12,a:'middle'})+svgT(60,30,'E_kin',{s:14,a:'middle',b:1,c:'#1f4e9e'})+svgT(60,48,'m · v²/2',{s:12,a:'middle',c:'#1f4e9e'});
+   s+='<path d="M 190 190 Q 150 110 205 60" fill="none" stroke="#f9a825" stroke-width="4"/>'+fig(205,70,50,'#1f4e9e',-60)+svgT(190,215,'Stab gebogen',{s:12,a:'middle'})+svgT(190,30,'E_el',{s:14,a:'middle',b:1,c:'#f9a825'})+svgT(190,48,'k · x²/2',{s:12,a:'middle',c:'#f9a825'});
+   s+=svgL(300,80,420,80,'#555',3)+svgL(300,80,300,190,'#555',2)+svgL(420,80,420,190,'#555',2)+fig(360,74,46,'#1f4e9e',90)+svgT(360,215,'über der Latte',{s:12,a:'middle'})+svgT(360,30,'E_pot',{s:14,a:'middle',b:1,c:'#c0392b'})+svgT(360,48,'m · g · h',{s:12,a:'middle',c:'#c0392b'});
+   s+='<rect x="460" y="160" width="90" height="30" rx="6" fill="#90a4ae"/>'+fig(505,162,40,'#1f4e9e',90)+svgT(505,215,'Matte',{s:12,a:'middle'})+svgT(505,30,'Wärme',{s:14,a:'middle',b:1,c:'#777'})+svgT(505,48,'Verformung',{s:12,a:'middle',c:'#777'});
+   s+=svgT(280,130,'Schwerpunkt beim Absprung schon rund 1 m hoch',{s:11,a:'middle',c:'#555'});
+   return s}},
+ 'ph-wirkungsgrad':{alt:'Zwei Energieflussdiagramme: Glühlampe 60 W, davon 3 W Licht und 57 W Wärme; LED 8 W, davon 3 W Licht und 5 W Wärme.',w:560,h:220,mw:460,
+  unter:'Energiefluss von Glühlampe und LED bei gleicher Lichtleistung (3 W). Die Breite der Pfeile zeigt die Leistung.',
+  svg(){let s='';const fluss=(x0,y0,Pin,Plicht,name,col)=>{const k=1.6;const hin=Pin*k,hl=Plicht*k,hw=hin-hl;
+    s+=svgT(x0,y0-14,name+': '+Pin+' W elektrisch',{s:14,b:1});
+    s+=svgP([[x0,y0],[x0+140,y0],[x0+140,y0+hin],[x0,y0+hin]],col);
+    s+=svgP([[x0+140,y0],[x0+230,y0],[x0+250,y0+hl/2],[x0+230,y0+hl],[x0+140,y0+hl]],'#f9a825');svgT;
+    s+=svgT(x0+150,y0+hl/2+5,'Licht '+Plicht+' W',{s:13,b:1,c:'#222'});
+    s+=svgP([[x0+140,y0+hl],[x0+140,y0+hin],[x0+170,y0+hin+40],[x0+200,y0+hin+40],[x0+200,y0+hl+(hw>20?10:0)]],'#c0392b');
+    s+=svgT(x0+205,y0+hin+30,'Wärme '+(Pin-Plicht)+' W',{s:13,c:'#c0392b'});
+    s+=svgT(x0+150,y0+hin+62,'η = '+Plicht+' : '+Pin+' = '+Math.round(Plicht/Pin*100)+' %',{s:13,b:1})};
+   fluss(20,40,60,3,'Glühlampe','#999');fluss(300,40,8,3,'LED-Lampe','#999');
+   return s}},

@@ -154,5 +154,41 @@
    "ph1-pk-kr-vergleich-zuord",
    "ph1-pk-kr-klick"
   ]
+ },
+ {
+  "id": "pk-ph1-energie",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Arbeit und Energie",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Arbeit und Energie“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "e-energie-graph",
+   "ph1-pk-en-bogen",
+   "ph1-pk-en-rad",
+   "ph1-pk-en-luecke",
+   "ph1-pk-en-klick",
+   "ph1-pk-en-wurf",
+   "ph1-pk-en-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-leistung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Leistung und Wirkungsgrad",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Leistung und Wirkungsgrad“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph1-pk-le-berg",
+   "ph1-pk-le-auto",
+   "ph1-pk-le-lampe",
+   "ph1-pk-le-eta",
+   "ph1-pk-le-zuord",
+   "ph1-pk-le-pv-tab",
+   "ph1-pk-le-stellung-mc"
+  ]
  }
 ]

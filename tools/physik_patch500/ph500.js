@@ -1,0 +1,239 @@
+/* ---------- Physik Oberstufe (patch500) ---------- */
+/* Messstationen und Animationen für die Physik-Lernpfade Modul 1 und 2 (30.12.2026, Johannes: „Animationen, damit man das Messen trainiert“).
+   Hilfen aus dem Master: animCanvas, animCtl, animBtn, animChk, animSlider, animInfo, animLoop, aTxt, pfeil, rr, de, aRnd.
+   Eigene Hilfen: phN (Zahl mit Komma), phTab (Messwert-Tabelle unter der Zeichnung), phWahl (Umschaltknöpfe). */
+const phN=(v,d)=>de((+v).toFixed(d==null?1:d));
+function phTab(box,kopf){const t=document.createElement('table');t.className='ph-tab';const h=document.createElement('tr');kopf.forEach(k=>{const c=document.createElement('th');c.textContent=k;h.appendChild(c)});t.appendChild(h);box.appendChild(t);
+  return{el:t,add(z){const r=document.createElement('tr');z.forEach(v=>{const c=document.createElement('td');c.textContent=v;r.appendChild(c)});t.appendChild(r);return r},clear(){while(t.rows.length>1)t.deleteRow(1)},n(){return t.rows.length-1}}}
+function phWahl(d,L,akt){const bs=L.map(([t,fn],i)=>{const b=animBtn(d,t,()=>{bs.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));fn()});b.className='ph-wahl';b.setAttribute('aria-pressed',String(i===(akt||0)));return b});return bs}
+/* Achsenkreuz für kleine Diagramme in Canvas: phAchsen(x,{x0,y0,w,h,xmax,ymax,xs,ys,xl,yl}) → {X,Y} */
+function phAchsen(x,o){const X=v=>o.x0+v/o.xmax*o.w,Y=v=>o.y0-v/o.ymax*o.h;x.strokeStyle='#e3e3e3';x.lineWidth=1;
+  for(let v=0;v<=o.xmax+1e-9;v+=o.xs){x.beginPath();x.moveTo(X(v),o.y0);x.lineTo(X(v),o.y0-o.h);x.stroke();aTxt(x,phN(v,0),X(v),o.y0+15,{s:12,a:'center',c:'#555'})}
+  for(let v=0;v<=o.ymax+1e-9;v+=o.ys){x.beginPath();x.moveTo(o.x0,Y(v));x.lineTo(o.x0+o.w,Y(v));x.stroke();aTxt(x,phN(v,0),o.x0-5,Y(v)+4,{s:12,a:'right',c:'#555'})}
+  x.strokeStyle='#222';x.lineWidth=1.4;x.beginPath();x.moveTo(o.x0,o.y0-o.h-6);x.lineTo(o.x0,o.y0);x.lineTo(o.x0+o.w+6,o.y0);x.stroke();
+  aTxt(x,o.xl,o.x0+o.w+4,o.y0+15,{s:12,a:'right',c:'#555'});aTxt(x,o.yl,o.x0-4,o.y0-o.h-10,{s:12,c:'#555'});return{X,Y}}
+
+/* ---------- Bewegungen 1: Auto an Lichtschranken (gleichförmig / anfahren) ---------- */
+ANIM.fahrt={unter:'Messstation: Das Auto fährt an Lichtschranken vorbei, die Stoppuhr läuft mit. Lies die Zeiten ab und trag sie ins Heft ein.',init(box){
+  const {c,x}=animCanvas(box,560,310);c.setAttribute('aria-label','Simulation: Auto auf einer 100-Meter-Strecke mit fünf Lichtschranken, Stoppuhr und Weg-Zeit-Diagramm');
+  const d=animCtl(box);let mode=0,run=false,t=0,s=0,tacho=false,dia=false,hist=[];const V0=8,A=2;
+  const info=animInfo(box);const tab=phTab(box,['Lichtschranke bei','Zeit t']);
+  const neu=()=>{run=false;t=0;s=0;hist=[];tab.clear();info.textContent='';sb.textContent='▶ Start'};
+  const sb=animBtn(d,'▶ Start',()=>{if(s>=100)neu();run=!run;sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);phWahl(d2,[['gleichförmig (8 m/s)',()=>{mode=0;neu()}],['anfahren (a = 2 m/s²)',()=>{mode=1;neu()}]],0);
+  const d3=animCtl(box);animChk(d3,'Tacho zeigen',false,v=>{tacho=v});animChk(d3,'Weg-Zeit-Diagramm zeigen',false,v=>{dia=v});
+  const X=q=>40+q*4.8;
+  animLoop(box,dt=>{if(run){t+=dt;s=mode?A*t*t/2:V0*t;while(tab.n()<5&&s>=20*(tab.n()+1)){const m=20*(tab.n()+1);const tm=mode?Math.sqrt(2*m/A):m/V0;tab.add([m+' m',phN(tm,2)+' s'])}hist.push([t,Math.min(s,100)]);if(s>=100){s=100;t=mode?Math.sqrt(200/A):100/V0;run=false;sb.textContent='↺ Nochmal';info.textContent='Im Ziel nach '+phN(t,2)+' s.'}}
+    x.clearRect(0,0,560,310);
+    x.fillStyle='#e0e0e0';x.fillRect(30,62,500,40);x.strokeStyle='#fff';x.lineWidth=2;x.setLineDash([12,10]);x.beginPath();x.moveTo(30,82);x.lineTo(530,82);x.stroke();x.setLineDash([]);
+    for(let m=0;m<=100;m+=20){const px=X(m);x.strokeStyle=m?'#c62828':'#555';x.lineWidth=2;x.beginPath();x.moveTo(px,54);x.lineTo(px,110);x.stroke();aTxt(x,m+' m',px,126,{s:13,a:'center',c:'#555'});if(m){x.fillStyle=tab.n()>=m/20?'#2e7d32':'#c62828';x.beginPath();x.arc(px,49,5,0,7);x.fill()}}
+    const cx=X(Math.min(s,100));x.fillStyle='#1f4e9e';rr(x,cx-22,68,44,22,5);x.fill();x.fillStyle='#90caf9';rr(x,cx-12,71,20,9,3);x.fill();x.fillStyle='#222';[-14,14].forEach(o=>{x.beginPath();x.arc(cx+o,91,5,0,7);x.fill()});
+    aTxt(x,'Stoppuhr: '+phN(t,2)+' s',40,32,{s:17,b:1});
+    if(tacho){const v=mode?A*Math.min(t,Math.sqrt(200/A)):V0;aTxt(x,'Tacho: '+phN(v,1)+' m/s',540,32,{s:17,b:1,a:'right',c:'#1f4e9e'})}
+    if(dia){const g=phAchsen(x,{x0:70,y0:290,w:460,h:120,xmax:12,ymax:100,xs:2,ys:25,xl:'t in s',yl:'s in m'});x.strokeStyle='#c0392b';x.lineWidth=2.6;x.beginPath();hist.forEach((h,i)=>{if(h[0]>12)return;i?x.lineTo(g.X(h[0]),g.Y(h[1])):x.moveTo(g.X(h[0]),g.Y(h[1]))});x.stroke();if(hist.length){const h=hist[hist.length-1];if(h[0]<=12){x.fillStyle='#c0392b';x.beginPath();x.arc(g.X(h[0]),g.Y(h[1]),5,0,7);x.fill()}}}
+    else aTxt(x,'Tipp: Zeichne zuerst selbst, wie das Weg-Zeit-Diagramm aussehen wird. Dann blende es ein.',40,200,{s:13,c:'#777'})})}};
+
+/* ---------- Bewegungen 2: Freier Fall mit Blitzlampe (Stroboskop) ---------- */
+ANIM.fall={unter:'Messstation: Lass die Kugel fallen. Die Blitzlampe markiert alle 0,5 s die Lage. Lies die Fallwege am Maßstab ab.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: Kugel fällt 20 Meter an einem Maßstab entlang, Blitzlampe alle 0,5 Sekunden, Stoppuhr');
+  const d=animCtl(box);let run=false,t=0,luft=false,blitz=true,dia=false,marks=[],hist=[];const G=10,VT=8;
+  const sW=u=>luft?(VT*VT/G)*Math.log(Math.cosh(G*u/VT)):G*u*u/2,vW=u=>luft?VT*Math.tanh(G*u/VT):G*u;
+  const info=animInfo(box);const tab=phTab(box,['Zeit t','Fallweg s','Geschwindigkeit v']);
+  const neu=()=>{run=false;t=0;marks=[];hist=[];tab.clear();info.textContent='';sb.textContent='▶ Fallen lassen'};
+  const sb=animBtn(d,'▶ Fallen lassen',()=>{if(sW(t)>=20)neu();run=!run;sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);phWahl(d2,[['Stahlkugel (ohne Luftwiderstand)',()=>{luft=false;neu()}],['Federball (mit Luftwiderstand)',()=>{luft=true;neu()}]],0);
+  const d3=animCtl(box);animChk(d3,'Blitzlampe alle 0,5 s',true,v=>{blitz=v});animChk(d3,'v-t-Diagramm zeigen',false,v=>{dia=v});
+  const Y=h=>26+h*14;
+  animLoop(box,dt=>{if(run){const t0=t;t+=dt*0.4;const k0=Math.floor(t0/0.5+1e-9),k1=Math.floor(t/0.5+1e-9);if(k1>k0&&sW(k1*0.5)<=20.001){const tm=k1*0.5;marks.push([tm,sW(tm)]);tab.add([phN(tm,1)+' s',phN(sW(tm),2)+' m',phN(vW(tm),1)+' m/s'])}hist.push([t,vW(t)]);if(sW(t)>=20){run=false;sb.textContent='↺ Nochmal';let u=t;info.textContent='Am Boden nach '+phN(u,2)+' s mit '+phN(vW(u),1)+' m/s.'}}
+    const s=Math.min(20,sW(t));x.clearRect(0,0,560,330);
+    x.fillStyle='#f3e5c8';x.fillRect(60,20,30,290);x.strokeStyle='#8d6e3c';x.lineWidth=1;x.strokeRect(60,20,30,290);
+    for(let h=0;h<=20;h++){const py=Y(h);x.strokeStyle='#5d4037';x.lineWidth=h%5?1:2;x.beginPath();x.moveTo(90,py);x.lineTo(h%5?100:108,py);x.stroke();if(h%5===0)aTxt(x,h+' m',114,py+5,{s:13,c:'#5d4037'})}
+    x.fillStyle='#9e9e9e';x.fillRect(40,Y(20)+6,200,8);
+    if(blitz)marks.forEach(m=>{x.fillStyle='rgba(31,78,158,.28)';x.beginPath();x.arc(170,Y(m[1]),9,0,7);x.fill();x.strokeStyle='#1f4e9e';x.setLineDash([3,3]);x.beginPath();x.moveTo(100,Y(m[1]));x.lineTo(200,Y(m[1]));x.stroke();x.setLineDash([]);aTxt(x,phN(m[0],1)+' s',206,Y(m[1])+4,{s:12,c:'#1f4e9e'})});
+    x.fillStyle=luft?'#fff':'#37474f';x.strokeStyle='#37474f';x.lineWidth=2;x.beginPath();x.arc(170,Y(s),9,0,7);x.fill();x.stroke();
+    aTxt(x,'Stoppuhr: '+phN(t,2)+' s',300,40,{s:17,b:1});
+    if(dia){const g=phAchsen(x,{x0:330,y0:300,w:200,h:160,xmax:4,ymax:40,xs:1,ys:10,xl:'t in s',yl:'v in m/s'});if(luft){x.strokeStyle='#bbb';x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(g.X(0),g.Y(0));x.lineTo(g.X(4),g.Y(40));x.stroke();x.setLineDash([])}x.strokeStyle='#c0392b';x.lineWidth=2.6;x.beginPath();hist.forEach((h,i)=>{if(h[0]>4)return;i?x.lineTo(g.X(h[0]),g.Y(h[1])):x.moveTo(g.X(h[0]),g.Y(h[1]))});x.stroke()}
+    else aTxt(x,luft?'Beobachte: Wird der Federball immer schneller?':'Beobachte: Werden die Abstände zwischen den Blitzbildern größer?',300,80,{s:13,c:'#777'})})}};
+
+/* ---------- Bewegungen 2: Waagrechter und schiefer Wurf ---------- */
+ANIM.wurf={unter:'Messstation: Stell Abwurfgeschwindigkeit (und Winkel) ein, wirf und miss Wurfweite und Flugzeit.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: waagrechter Wurf aus 4 Metern Höhe neben einer fallenden Kugel, oder schiefer Wurf vom Boden mit einstellbarem Winkel');
+  const d=animCtl(box);let schief=false,run=false,t=0,v0=5,al=45,blitz=true,fertig=false;const G=10,H0=4,SK=50,GY=270,OX=50;
+  const info=animInfo(box);const tab=phTab(box,['Wurf','v₀','Winkel','Weite','Flugzeit']);
+  const neu=()=>{run=false;t=0;fertig=false;info.textContent='';sb.textContent='▶ Werfen'};
+  const sb=animBtn(d,'▶ Werfen',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);phWahl(d2,[['waagrechter Wurf (aus 4 m)',()=>{schief=false;S.a.i.disabled=true;neu()}],['schiefer Wurf (vom Boden)',()=>{schief=true;S.a.i.disabled=false;neu()}]],0);
+  const d3=animCtl(box);const S={v:animSlider(d3,'Abwurfgeschwindigkeit',2,10,0.5,v0,v=>'v₀ = '+phN(v,1)+' m/s',v=>{v0=v;neu()}),a:animSlider(d3,'Abwurfwinkel',15,75,5,al,v=>'Winkel = '+phN(v,0)+'°',v=>{al=v;neu()})};S.a.i.disabled=true;
+  const d4=animCtl(box);animChk(d4,'Blitzbilder alle 0,2 s',true,v=>{blitz=v});
+  const pos=u=>{if(schief){const r=al*Math.PI/180;return[v0*Math.cos(r)*u,v0*Math.sin(r)*u-G*u*u/2]}return[v0*u,H0-G*u*u/2]};
+  const tEnd=()=>schief?2*v0*Math.sin(al*Math.PI/180)/G:Math.sqrt(2*H0/G);
+  const PX=q=>OX+q*SK,PY=q=>GY-q*SK;
+  animLoop(box,dt=>{if(run){t+=dt*0.35;if(t>=tEnd()){t=tEnd();run=false;fertig=true;sb.textContent='↺ Nochmal';const w=pos(t)[0];const hmax=schief?(v0*Math.sin(al*Math.PI/180))**2/(2*G):H0;info.textContent='Wurfweite '+phN(w,2)+' m, Flugzeit '+phN(t,2)+' s'+(schief?', höchster Punkt '+phN(hmax,2)+' m.':'.');tab.add([String(tab.n()+1),phN(v0,1)+' m/s',schief?phN(al,0)+'°':'0° (waagrecht)',phN(w,2)+' m',phN(t,2)+' s'])}}
+    x.clearRect(0,0,560,300);x.fillStyle='#c8e6c9';x.fillRect(0,GY,560,30);x.strokeStyle='#2e7d32';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
+    for(let m=0;m<=10;m++){const px=PX(m);x.strokeStyle='#2e7d32';x.lineWidth=m%5?1:2;x.beginPath();x.moveTo(px,GY);x.lineTo(px,GY+(m%5?6:11));x.stroke();if(m%2===0)aTxt(x,m+' m',px,GY+26,{s:12,a:'center',c:'#2e7d32'})}
+    if(!schief){x.fillStyle='#bcaaa4';x.fillRect(OX-30,PY(H0),24,H0*SK);for(let h=0;h<=4;h++){aTxt(x,h+' m',OX-34,PY(h)+4,{s:11,a:'right',c:'#5d4037'})}}
+    const tf=Math.min(t,tEnd());
+    if(blitz){for(let u=0.2;u<=tf+1e-9;u+=0.2){const p=pos(u);x.fillStyle='rgba(192,57,43,.3)';x.beginPath();x.arc(PX(p[0]),PY(p[1]),6,0,7);x.fill();if(!schief){x.fillStyle='rgba(31,78,158,.3)';x.beginPath();x.arc(PX(0)-6,PY(H0-G*u*u/2),6,0,7);x.fill();x.strokeStyle='#999';x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();x.moveTo(PX(0)-6,PY(p[1]));x.lineTo(PX(p[0]),PY(p[1]));x.stroke();x.setLineDash([])}}}
+    x.strokeStyle='rgba(192,57,43,.5)';x.lineWidth=1.5;x.beginPath();for(let u=0;u<=tf;u+=0.02){const p=pos(u);u?x.lineTo(PX(p[0]),PY(p[1])):x.moveTo(PX(p[0]),PY(p[1]))}x.stroke();
+    const p=pos(tf);x.fillStyle='#c0392b';x.beginPath();x.arc(PX(p[0]),PY(p[1]),7,0,7);x.fill();
+    if(!schief){x.fillStyle='#1f4e9e';x.beginPath();x.arc(PX(0)-6,PY(Math.max(0,H0-G*tf*tf/2)),7,0,7);x.fill()}
+    if(t===0){const r=al*Math.PI/180;const vx=schief?v0*Math.cos(r):v0,vy=schief?v0*Math.sin(r):0;pfeil(x,PX(p[0]),PY(p[1]),PX(p[0])+vx*7,PY(p[1])-vy*7,'#1f4e9e',3)}
+    aTxt(x,'Stoppuhr: '+phN(tf,2)+' s',380,30,{s:16,b:1})})}};
+
+/* ---------- Figuren für die Physik-Animationen: phFigur(x,px,py,h,{c,name,arm:'unten'|'hoch'|'vor',dir,beine:0|1,mund:'lach'|'o'|'traurig'}) ---------- */
+function phFigur(x,px,py,h,o){o=o||{};const r=h*0.11,c=o.c||'#1f4e9e',hy=py-h+r;x.lineCap='round';
+  x.strokeStyle='#333';x.lineWidth=Math.max(2,h*0.045);x.beginPath();
+  if(o.beine){x.moveTo(px,py-h*0.4);x.lineTo(px+h*0.22,py-h*0.4);x.lineTo(px+h*0.22,py)}else{x.moveTo(px-h*0.14,py);x.lineTo(px,py-h*0.4);x.lineTo(px+h*0.14,py)}x.stroke();
+  x.strokeStyle=c;x.lineWidth=Math.max(4,h*0.12);x.beginPath();x.moveTo(px,hy+r+1);x.lineTo(px,py-h*0.4);x.stroke();
+  const ay=hy+r+h*0.1,arm=o.arm||'unten',dir=o.dir||1;x.strokeStyle='#333';x.lineWidth=Math.max(2,h*0.045);x.beginPath();
+  if(arm==='hoch'){x.moveTo(px-h*0.2,ay-h*0.28);x.lineTo(px,ay);x.lineTo(px+h*0.2,ay-h*0.28)}
+  else if(arm==='vor'){x.moveTo(px,ay);x.lineTo(px+dir*h*0.3,ay+h*0.02);x.moveTo(px,ay+h*0.04);x.lineTo(px+dir*h*0.3,ay+h*0.08)}
+  else{x.moveTo(px-h*0.16,ay+h*0.24);x.lineTo(px,ay);x.lineTo(px+h*0.16,ay+h*0.24)}x.stroke();
+  x.fillStyle='#ffe0b2';x.strokeStyle='#333';x.lineWidth=1.5;x.beginPath();x.arc(px,hy,r,0,7);x.fill();x.stroke();
+  x.fillStyle='#333';[-1,1].forEach(k=>{x.beginPath();x.arc(px+k*r*0.35,hy-r*0.15,Math.max(1,r*0.1),0,7);x.fill()});
+  x.strokeStyle='#333';x.lineWidth=1.3;x.beginPath();if(o.mund==='o')x.arc(px,hy+r*0.42,r*0.2,0,7);else if(o.mund==='traurig')x.arc(px,hy+r*0.75,r*0.35,Math.PI*1.15,Math.PI*1.85);else x.arc(px,hy+r*0.2,r*0.4,Math.PI*0.15,Math.PI*0.85);x.stroke();
+  if(o.name)aTxt(x,o.name,px,py+16,{s:12,a:'center',c:'#555'})}
+
+/* ---------- Bewegungen 2: Der Affenschuss (Johannes 30.12., 01:57) ---------- */
+ANIM.affenschuss={unter:'Der Affenschuss: Tom zielt mit der Bananenkanone genau auf den Affen. Im Moment des Schusses lässt der Affe los. Trifft die Banane?',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation Affenschuss: Bananenkanone links unten zielt auf einen Affen, der oben rechts an einem Ast hängt und beim Schuss loslässt');
+  const d=animCtl(box);let run=false,t=0,v0=12,loslassen=true,grav=true,fertig=false,erg='';const G=10,SK=46,GY=262,OX=40,KX=1,KY=1,AX=9.5,AY=4.6;
+  const ang=Math.atan2(AY-KY,AX-KX);const info=animInfo(box);
+  const neu=()=>{run=false;t=0;fertig=false;erg='';info.textContent='';sb.textContent='▶ Schuss'};
+  const sb=animBtn(d,'▶ Schuss',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);animSlider(d2,'Abschussgeschwindigkeit',8,16,1,v0,v=>'v₀ = '+phN(v,0)+' m/s',v=>{v0=v;neu()});
+  const d3=animCtl(box);animChk(d3,'Affe lässt beim Schuss los',true,v=>{loslassen=v;neu()});animChk(d3,'Schwerkraft ausschalten (Gedankenexperiment)',false,v=>{grav=!v;neu()});
+  const g=()=>grav?G:0,ban=u=>[KX+v0*Math.cos(ang)*u,KY+v0*Math.sin(ang)*u-g()*u*u/2],affe=u=>[AX,Math.max(0.35,AY-(loslassen?g()*u*u/2:0))];
+  const PX=q=>OX+q*SK,PY=q=>GY-q*SK;
+  const affeZ=(px,py,o)=>{x.fillStyle='#8d6e63';x.beginPath();x.ellipse(px,py+14,11,14,0,0,7);x.fill();
+    x.strokeStyle='#8d6e63';x.lineWidth=4;x.beginPath();if(o.haelt){x.moveTo(px,py+4);x.lineTo(px+6,py-24)}else{x.moveTo(px,py+6);x.lineTo(px-12,py+18);x.moveTo(px,py+6);x.lineTo(px+12,py+18)}x.moveTo(px-8,py+24);x.lineTo(px-14,py+34);x.moveTo(px+8,py+24);x.lineTo(px+14,py+34);x.stroke();
+    x.fillStyle='#8d6e63';[-10,10].forEach(k=>{x.beginPath();x.arc(px+k,py-2,5,0,7);x.fill()});x.beginPath();x.arc(px,py,10,0,7);x.fill();
+    x.fillStyle='#ffe0b2';x.beginPath();x.ellipse(px,py+2,7,6,0,0,7);x.fill();x.fillStyle='#333';[-3,3].forEach(k=>{x.beginPath();x.arc(px+k,py-1,1.2,0,7);x.fill()});
+    x.strokeStyle='#333';x.lineWidth=1;x.beginPath();if(o.mund==='o')x.arc(px,py+4,1.8,0,7);else x.arc(px,py+3,3,0.2,2.9);x.stroke()};
+  animLoop(box,dt=>{if(run){t+=dt*0.35;const b=ban(t),a=affe(t);
+      if(b[0]>=a[0]-0.15){const dy=Math.abs(b[1]-a[1]);run=false;fertig=true;sb.textContent='↺ Nochmal';const fall=g()*t*t/2;
+        erg=dy<0.4?'Treffer! Banane und Affe sind in derselben Zeit gleich weit gefallen: '+phN(fall,2)+' m.':(b[1]<a[1]?'Daneben, unter dem Affen vorbei: Die Banane ist '+phN(fall,2)+' m unter die Ziellinie gefallen, der Affe hängt noch oben.':'Daneben.');info.textContent=erg+' Flugzeit '+phN(t,2)+' s.'}
+      else if(b[1]<=0.1){run=false;fertig=true;sb.textContent='↺ Nochmal';erg='Die Banane kommt nicht bis zum Affen, sie ist zu langsam. Stell v₀ höher.';info.textContent=erg}}
+    x.clearRect(0,0,560,300);x.fillStyle='#c8e6c9';x.fillRect(0,GY,560,38);x.strokeStyle='#2e7d32';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
+    x.fillStyle='#795548';x.fillRect(PX(AX)+30,PY(AY)-30,18,GY-PY(AY)+30);x.fillRect(PX(AX)-30,PY(AY)-24,80,8);x.fillStyle='#43a047';x.beginPath();x.arc(PX(AX)+40,PY(AY)-56,38,0,7);x.fill();
+    x.strokeStyle='#999';x.setLineDash([5,5]);x.lineWidth=1;x.beginPath();x.moveTo(PX(KX),PY(KY));x.lineTo(PX(AX),PY(AY));x.stroke();x.setLineDash([]);aTxt(x,'Ziellinie',PX(5),PY(2.9),{s:11,c:'#999'});
+    const treffer=fertig&&erg.startsWith('Treffer');phFigur(x,PX(KX)-26,GY,60,{c:'#1f4e9e',name:'Tom',mund:fertig?(treffer?'lach':'traurig'):'lach'});
+    x.save();x.translate(PX(KX),PY(KY));x.rotate(-ang);x.fillStyle='#455a64';rr(x,-8,-7,40,14,4);x.fill();x.restore();x.fillStyle='#37474f';x.beginPath();x.arc(PX(KX),PY(KY),9,0,7);x.fill();
+    x.strokeStyle='rgba(192,57,43,.5)';x.lineWidth=1.5;x.beginPath();for(let u=0;u<=t;u+=0.02){const p=ban(u);u?x.lineTo(PX(p[0]),PY(p[1])):x.moveTo(PX(p[0]),PY(p[1]))}x.stroke();
+    const b=ban(t);if(t>0){x.strokeStyle='#f9a825';x.lineWidth=5;x.beginPath();x.arc(PX(b[0]),PY(b[1])-6,9,0.3,2.8);x.stroke()}
+    const a=affe(t);affeZ(PX(a[0]),PY(a[1])-14,{haelt:t===0||!loslassen,mund:treffer?'o':'lach'});
+    aTxt(x,'Stoppuhr: '+phN(t,2)+' s',380,30,{s:16,b:1});if(t===0)aTxt(x,'Was glaubst du: auf den Affen zielen, darüber oder darunter?',40,30,{s:13,c:'#777'})})}};
+
+/* ---------- Kräfte 1: Wagen mit konstanter Zugkraft (F = m · a) ---------- */
+ANIM.kraftwagen={unter:'Messstation: Ein Wagen wird mit konstanter Kraft gezogen. Miss die Zeit bis zur Lichtschranke bei 1 m und berechne a = 2 · s / t². Ändere dann Kraft und Masse.',init(box){
+  const {c,x}=animCanvas(box,560,250);c.setAttribute('aria-label','Simulation: Wagen auf einer 2-Meter-Schiene wird mit einstellbarer Kraft gezogen; Stoppuhr, Lichtschranke bei 1 m, einstellbare Masse');
+  const d=animCtl(box);let run=false,t=0,F=1,m=1,t1=null,fertig=false,vt=false,hist=[];const SK=215,OX=50,RY=150;
+  const info=animInfo(box);const tab=phTab(box,['Kraft F','Masse m','Zeit für 1 m','a = 2 · s / t²']);
+  const neu=()=>{run=false;t=0;t1=null;fertig=false;hist=[];info.textContent='';sb.textContent='▶ Start'};
+  const sb=animBtn(d,'▶ Start',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);animBtn(d,'Tabelle leeren',()=>tab.clear());
+  const d2=animCtl(box);animSlider(d2,'Zugkraft',0.5,3,0.5,F,v=>'F = '+phN(v,1)+' N',v=>{F=v;neu()});animSlider(d2,'Masse des Wagens',0.5,3,0.5,m,v=>'m = '+phN(v,1)+' kg',v=>{m=v;neu()});
+  const d3=animCtl(box);animChk(d3,'v-t-Diagramm zeigen',false,v=>{vt=v});const PX=q=>OX+q*SK;
+  animLoop(box,dt=>{const a=F/m;if(run){t+=dt*0.6;const s=a*t*t/2;hist.push([t,a*t]);if(t1==null&&s>=1){t1=Math.sqrt(2/a);tab.add([phN(F,1)+' N',phN(m,1)+' kg',phN(t1,2)+' s',phN(2/(t1*t1),2)+' m/s²'])}
+      if(s>=2){run=false;fertig=true;sb.textContent='↺ Nochmal';info.textContent='Zeit für 1 m: '+phN(t1,2)+' s, also a = 2 · 1 m : ('+phN(t1,2)+' s)² = '+phN(a,2)+' m/s².'}}
+    const s=Math.min(2,a*t*t/2);x.clearRect(0,0,560,250);
+    x.fillStyle='#e0e0e0';x.fillRect(OX-10,RY,SK*2+40,10);for(let q=0;q<=2;q+=0.5){x.strokeStyle='#555';x.lineWidth=q%1?1:2;x.beginPath();x.moveTo(PX(q),RY+10);x.lineTo(PX(q),RY+(q%1?16:22));x.stroke();if(q%1===0)aTxt(x,q+' m',PX(q),RY+38,{s:12,a:'center',c:'#555'})}
+    x.strokeStyle='#c62828';x.lineWidth=2;x.beginPath();x.moveTo(PX(1),RY-46);x.lineTo(PX(1),RY+8);x.stroke();aTxt(x,'Lichtschranke',PX(1),RY-52,{s:11,a:'center',c:'#c62828'});
+    const cx=PX(s);x.fillStyle='#1f4e9e';rr(x,cx-26,RY-30,52,26,4);x.fill();x.fillStyle='#222';[-16,16].forEach(o=>{x.beginPath();x.arc(cx+o,RY-2,6,0,7);x.fill()});aTxt(x,phN(m,1)+' kg',cx,RY-12,{s:12,a:'center',c:'#fff',b:1});
+    pfeil(x,cx+26,RY-17,cx+26+F*28,RY-17,'#c0392b',3);aTxt(x,'F = '+phN(F,1)+' N',cx+30+F*28,RY-22,{s:13,c:'#c0392b',b:1});
+    aTxt(x,'Stoppuhr: '+phN(t,2)+' s',40,30,{s:17,b:1});
+    if(vt){const g=phAchsen(x,{x0:340,y0:112,w:180,h:76,xmax:4,ymax:4,xs:1,ys:1,xl:'t in s',yl:'v in m/s'});x.strokeStyle='#c0392b';x.lineWidth=2.5;x.beginPath();let k=0;hist.forEach(h=>{if(h[0]>4||h[1]>4)return;k++?x.lineTo(g.X(h[0]),g.Y(h[1])):x.moveTo(g.X(h[0]),g.Y(h[1]))});x.stroke()}
+    else if(t===0)aTxt(x,'Was glaubst du: doppelte Kraft, wie viel schneller ist der Wagen bei 1 m?',40,60,{s:13,c:'#777'})})}};
+
+/* ---------- Kräfte 1: Abstoßen auf dem Eis (Wechselwirkung) ---------- */
+ANIM.abstoss={unter:'Tom (60 kg) und Mia stoßen sich auf dem Eis voneinander ab. Beobachte, wer schneller wegfliegt. Stell Mias Masse ein.',init(box){
+  const {c,x}=animCanvas(box,560,230);c.setAttribute('aria-label','Simulation: Zwei Personen stoßen sich auf dem Eis ab und gleiten auseinander; Masse der rechten Person einstellbar');
+  const d=animCtl(box);let run=false,t=0,mM=60,kraft=true,fertig=false;const mT=60,J=60,SK=40,GY=190,X0=280;
+  const info=animInfo(box);const tab=phTab(box,['Mias Masse','Toms Tempo','Mias Tempo']);
+  const neu=()=>{run=false;t=0;fertig=false;info.textContent='';sb.textContent='▶ Abstoßen'};
+  const sb=animBtn(d,'▶ Abstoßen',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);animSlider(d2,'Masse von Mia',30,120,10,mM,v=>'Mia: '+phN(v,0)+' kg',v=>{mM=v;neu()});animChk(d2,'Kraftpfeile zeigen',true,v=>{kraft=v});
+  animLoop(box,dt=>{const vT=J/mT,vM=J/mM;if(run){t+=dt;if(t>=3){t=3;run=false;fertig=true;sb.textContent='↺ Nochmal';tab.add([phN(mM,0)+' kg',phN(vT,2)+' m/s',phN(vM,2)+' m/s']);
+      info.textContent='Nach 3 s: Tom ist '+phN(vT*2.7,1)+' m, Mia '+phN(vM*2.7,1)+' m weit. Gleich große Kraft auf beide, aber '+(mM>mT?'Mia ist schwerer und wird weniger beschleunigt.':mM<mT?'Mia ist leichter und wird stärker beschleunigt.':'gleiche Masse, gleiche Geschwindigkeit.')}}
+    const tp=Math.max(0,t-0.3),xT=X0-20-vT*tp*SK,xM=X0+20+vM*tp*SK,stoss=t>0&&t<0.3;
+    x.clearRect(0,0,560,230);x.fillStyle='#e3f2fd';x.fillRect(0,GY,560,40);x.strokeStyle='#90caf9';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
+    for(let q=-6;q<=6;q++){const px=X0+q*SK;x.strokeStyle='#90caf9';x.beginPath();x.moveTo(px,GY);x.lineTo(px,GY+8);x.stroke();if(q%2===0)aTxt(x,Math.abs(q)+' m',px,GY+24,{s:11,a:'center',c:'#5d8ab8'})}
+    const hM=48+(mM-30)/90*36;phFigur(x,xT,GY,62,{c:'#1f4e9e',name:'Tom',arm:stoss?'vor':'unten',dir:1});phFigur(x,xM,GY,hM,{c:'#c0392b',name:'Mia',arm:stoss?'vor':'unten',dir:-1});
+    if(kraft&&stoss){pfeil(x,xT+6,GY-44,xT-50,GY-44,'#c0392b',3);pfeil(x,xM-6,GY-44,xM+50,GY-44,'#c0392b',3);aTxt(x,'F',xT-30,GY-50,{s:14,c:'#c0392b',b:1});aTxt(x,'F',xM+22,GY-50,{s:14,c:'#c0392b',b:1})}
+    if(t>=0.3){aTxt(x,phN(vT,2)+' m/s',xT,GY-80,{s:13,a:'center',c:'#1f4e9e',b:1});aTxt(x,phN(vM,2)+' m/s',xM,GY-hM-18,{s:13,a:'center',c:'#c0392b',b:1})}
+    aTxt(x,'Stoppuhr: '+phN(t,2)+' s',40,30,{s:16,b:1})})}};
+
+/* ---------- Kräfte 2: Feder mit Massestücken (Hooke) ---------- */
+ANIM.feder={unter:'Messstation: Häng Massestücke an die Feder und lies die Verlängerung am Maßstab ab. Trag die Werte in die Tabelle ein.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: Schraubenfeder an einem Haken mit Maßstab, anhängbare Massestücke, Tabelle Masse, Kraft, Verlängerung');
+  const d=animCtl(box);let m=0,k=20,dia=false,xz=0;const G=10,SK=7,TOP=40,HX=120,L0=6,pts=[];
+  const info=animInfo(box);const tab=phTab(box,['Masse m','Gewichtskraft F','Verlängerung x']);
+  animSlider(d,'angehängte Masse',0,500,50,m,v=>'m = '+phN(v,0)+' g',v=>{m=v});
+  animBtn(d,'Messwert eintragen',()=>{const F=m/1000*G,xx=F/k*100;tab.add([phN(m,0)+' g',phN(F,2)+' N',phN(xx,1)+' cm']);pts.push([xx,F])});animBtn(d,'Tabelle leeren',()=>{tab.clear();pts.length=0});
+  const d2=animCtl(box);phWahl(d2,[['weiche Feder (k = 20 N/m)',()=>{k=20;tab.clear();pts.length=0}],['harte Feder (k = 50 N/m)',()=>{k=50;tab.clear();pts.length=0}]],0);animChk(d2,'F-x-Diagramm zeigen',false,v=>{dia=v});
+  animLoop(box,dt=>{const ziel=m/1000*G/k*100;xz+=(ziel-xz)*Math.min(1,dt*6);x.clearRect(0,0,560,330);
+    x.fillStyle='#9e9e9e';x.fillRect(60,TOP-14,130,8);const y0=TOP+L0*SK;
+    x.fillStyle='#f3e5c8';x.fillRect(HX+40,y0-6,26,30*SK+12);x.strokeStyle='#8d6e3c';x.lineWidth=1;x.strokeRect(HX+40,y0-6,26,30*SK+12);
+    for(let i=0;i<=30;i++){const py=y0+i*SK;x.strokeStyle='#5d4037';x.lineWidth=i%5?1:2;x.beginPath();x.moveTo(HX+40,py);x.lineTo(HX+40+(i%5?6:12),py);x.stroke();if(i%5===0)aTxt(x,i+' cm',HX+72,py+4,{s:12,c:'#5d4037'})}
+    const yE=y0+xz*SK,n=14;x.strokeStyle='#607d8b';x.lineWidth=2.5;x.beginPath();x.moveTo(HX,TOP-6);for(let i=0;i<=n;i++){const py=TOP+(yE-TOP)*i/n;x.lineTo(HX+(i&&i<n?(i%2?10:-10):0),py)}x.lineTo(HX,yE+8);x.stroke();
+    x.strokeStyle='#c62828';x.lineWidth=2;x.beginPath();x.moveTo(HX-14,yE+8);x.lineTo(HX+40,yE+8);x.stroke();
+    if(m>0){const hh=12+m/500*30;x.fillStyle='#37474f';rr(x,HX-14,yE+8,28,hh,3);x.fill();aTxt(x,phN(m,0)+' g',HX,yE+8+hh+14,{s:12,a:'center'})}
+    aTxt(x,'Ablesung: '+phN(xz,1)+' cm',300,40,{s:16,b:1});aTxt(x,'Gewichtskraft F = m · g = '+phN(m/1000*G,2)+' N',300,64,{s:13,c:'#555'});
+    if(dia){const g=phAchsen(x,{x0:330,y0:300,w:200,h:160,xmax:30,ymax:6,xs:5,ys:1,xl:'x in cm',yl:'F in N'});pts.forEach(p=>{x.fillStyle='#c0392b';x.beginPath();x.arc(g.X(p[0]),g.Y(p[1]),4,0,7);x.fill()});
+      if(pts.length>=2){x.strokeStyle='rgba(192,57,43,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(g.X(0),g.Y(0));x.lineTo(g.X(Math.min(30,600/k)),g.Y(Math.min(6,30*k/100)));x.stroke()}}
+    else aTxt(x,'Tipp: Trag mehrere Messwerte ein und blende dann das Diagramm ein.',300,100,{s:13,c:'#777'})})}};
+
+/* ---------- Kräfte 2: Die Wippe (Drehmoment) ---------- */
+ANIM.wippe={unter:'Tom (40 kg) sitzt links, 1,5 m von der Mitte. Stell Mias Masse und ihren Abstand so ein, dass die Wippe im Gleichgewicht ist.',init(box){
+  const {c,x}=animCanvas(box,560,260);c.setAttribute('aria-label','Simulation: Wippe mit zwei Personen, Masse und Abstand der rechten Person einstellbar, Drehmomente werden angezeigt');
+  const d=animCtl(box);let mM=60,rM=1,ang=0;const mT=40,rT=1.5,G=10,SK=110,CX=280,CY=170;
+  animSlider(d,'Masse von Mia',20,80,10,mM,v=>'Mia: '+phN(v,0)+' kg',v=>{mM=v});animSlider(d,'Abstand von Mia zur Mitte',0.5,2,0.25,rM,v=>'r = '+phN(v,2)+' m',v=>{rM=v});
+  animLoop(box,dt=>{const ML=mT*G*rT,MR=mM*G*rM;const ziel=Math.max(-14,Math.min(14,(MR-ML)/40));ang+=(ziel-ang)*Math.min(1,dt*4);
+    x.clearRect(0,0,560,260);x.fillStyle='#c8e6c9';x.fillRect(0,CY+40,560,40);x.fillStyle='#8d6e63';x.beginPath();x.moveTo(CX-22,CY+40);x.lineTo(CX+22,CY+40);x.lineTo(CX,CY);x.fill();
+    x.save();x.translate(CX,CY);x.rotate(ang*Math.PI/180);x.fillStyle='#ffb300';rr(x,-2.2*SK,-6,4.4*SK,12,4);x.fill();
+    for(let q=-2;q<=2;q+=0.5){x.strokeStyle='#8d6e63';x.lineWidth=q%1?1:2;x.beginPath();x.moveTo(q*SK,-6);x.lineTo(q*SK,q%1?-10:-14);x.stroke();if(q%1===0&&q)aTxt(x,Math.abs(q)+' m',q*SK,-18,{s:11,a:'center',c:'#5d4037'})}
+    phFigur(x,-rT*SK,-6,56,{c:'#1f4e9e',beine:1,mund:ang>3?'o':'lach'});phFigur(x,rM*SK,-6,44+(mM-20)/60*30,{c:'#c0392b',beine:1,mund:ang<-3?'o':'lach'});x.restore();
+    aTxt(x,'Tom: 40 kg · 10 N/kg · 1,5 m = '+phN(ML,0)+' N·m',20,30,{s:14,c:'#1f4e9e',b:1});aTxt(x,'Mia: '+phN(mM,0)+' kg · 10 N/kg · '+phN(rM,2)+' m = '+phN(MR,0)+' N·m',20,54,{s:14,c:'#c0392b',b:1});
+    aTxt(x,Math.abs(ML-MR)<1?'Gleichgewicht: Beide Drehmomente sind gleich groß.':(MR>ML?'Mia geht nach unten: Ihr Drehmoment ist größer.':'Tom geht nach unten: Sein Drehmoment ist größer.'),20,78,{s:13,c:'#555'})})}};
+
+/* ---------- Energie 1: Kugelbahn mit Energiebalken ---------- */
+ANIM.energiebahn={unter:'Messstation: Die Kugel rollt die Bahn hinunter und wieder hinauf. Lies die Geschwindigkeit am tiefsten Punkt ab und beobachte die Energiebalken.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Kugel auf einer Bahn in Form eines Tals, Starthöhe einstellbar, Balken für Lage-, Bewegungs- und Gesamtenergie, Geschwindigkeitsanzeige');
+  const d=animCtl(box);let run=false,h0=5,reib=false,u=-1,dir=1,loss=0,vmax=0,fertig=false;const G=10,SK=22,GY=230;
+  const info=animInfo(box);
+  const H=q=>8*q*q,U=hh=>Math.sqrt(hh/8),PX=q=>280+q*10*SK,PY=hh=>GY-hh*SK;
+  const neu=()=>{run=false;u=-U(h0);dir=1;loss=0;vmax=0;fertig=false;info.textContent='';sb.textContent='▶ Loslassen'};
+  const sb=animBtn(d,'▶ Loslassen',()=>{if(fertig)neu();run=!run;sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'↺ Neu',neu);
+  const d2=animCtl(box);animSlider(d2,'Starthöhe',1,8,1,h0,v=>'Starthöhe '+phN(v,0)+' m',v=>{h0=v;neu()});animChk(d2,'Reibung einschalten',false,v=>{reib=v;neu()});
+  neu();
+  animLoop(box,dt=>{if(run){const Ek=G*h0-G*H(u)-loss;
+      if(Ek<=0.02){dir=-dir;u+=dir*0.004;if(reib&&Math.abs(u)<0.06){run=false;fertig=true;sb.textContent='↺ Nochmal';info.textContent='Die Kugel bleibt unten liegen: Die ganze mechanische Energie ist durch Reibung zu Wärme geworden.'}}
+      else{const v=Math.sqrt(2*Ek),slope=16*u,ds=v*dt*0.9;u+=dir*ds/(Math.sqrt(1+slope*slope)*10);if(reib)loss+=0.15*ds;if(Math.abs(u)<0.02&&v>vmax)vmax=v;
+        if(!reib&&H(u)>h0){u=dir>0?U(h0):-U(h0);dir=-dir}}}
+    u=Math.max(-1,Math.min(1,u));const hh=H(u),Ep=G*hh,Ek=Math.max(0,G*h0-Ep-loss),v=Math.sqrt(2*Ek);
+    x.clearRect(0,0,560,300);
+    for(let m=0;m<=8;m+=2){x.strokeStyle='#ddd';x.lineWidth=1;x.setLineDash([3,4]);x.beginPath();x.moveTo(60,PY(m));x.lineTo(490,PY(m));x.stroke();x.setLineDash([]);aTxt(x,m+' m',56,PY(m)+4,{s:11,a:'right',c:'#777'})}
+    x.strokeStyle='#c0392b';x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(60,PY(h0));x.lineTo(490,PY(h0));x.stroke();x.setLineDash([]);aTxt(x,'Start',486,PY(h0)-4,{s:11,a:'right',c:'#c0392b'});
+    x.strokeStyle='#8d6e63';x.lineWidth=4;x.beginPath();for(let q=-1;q<=1.001;q+=0.02){q<=-1?x.moveTo(PX(q),PY(H(q))):x.lineTo(PX(q),PY(H(q)))}x.stroke();
+    const px=PX(u),py=PY(hh)-9;x.fillStyle='#1f4e9e';x.beginPath();x.arc(px,py,9,0,7);x.fill();
+    const bx=505,bw=14,bs=1.7;const bar=(i,E,col,name)=>{const hgt=E*bs;x.fillStyle=col;x.fillRect(bx+i*18,GY-hgt,bw,hgt);aTxt(x,name,bx+i*18+bw/2,GY+13,{s:10,a:'center',c:col})};
+    bar(0,Ep,'#c0392b','pot');bar(1,Ek,'#1f4e9e','kin');bar(2,Ep+Ek,'#2e7d32','ges');if(reib&&loss>0){x.fillStyle='#f9a825';x.fillRect(bx+2*18,GY-(Ep+Ek+loss)*bs,bw,loss*bs);aTxt(x,'Wärme',bx+2*18+bw/2,GY-(Ep+Ek+loss)*bs-4,{s:10,a:'center',c:'#b8860b'})}
+    aTxt(x,'Höhe: '+phN(hh,1)+' m',40,30,{s:15,b:1});aTxt(x,'Geschwindigkeit: '+phN(v,1)+' m/s',40,52,{s:15,b:1,c:'#1f4e9e'});if(vmax>0)aTxt(x,'unten: '+phN(vmax,1)+' m/s',40,74,{s:13,c:'#1f4e9e'});
+    aTxt(x,'E_pot = '+phN(Ep,0)+' J,  E_kin = '+phN(Ek,0)+' J  (Kugel 1 kg)',40,270,{s:12,c:'#555'});if(!run&&!fertig&&loss===0&&vmax===0)aTxt(x,'Was glaubst du: Wie hoch kommt die Kugel rechts?',40,96,{s:13,c:'#777'})})}};
+
+/* ---------- Energie 2: Stufenlauftest mit eigener Stoppuhr ---------- */
+ANIM.stufenlauf={unter:'Messstation: Du bedienst die Stoppuhr. Start, wenn Tom die erste Stufe berührt, Stopp, wenn er oben ankommt. Dann P = m · g · h / t.',init(box){
+  const {c,x}=animCanvas(box,560,270);c.setAttribute('aria-label','Simulation: Tom sprintet eine Treppe mit 12 Stufen hinauf; Stoppuhr mit Start- und Stopp-Knopf, Tabelle der Läufe');
+  const d=animCtl(box);let phase=0,t=0,tl=0,T=1.2,uhr=0,uhrLauf=false,warte=0;const N=12,SH=0.15,M=65,G=10;
+  const info=animInfo(box);const tab=phTab(box,['Lauf','deine Zeit t','wahre Zeit','P = m·g·h / t']);
+  const los=animBtn(d,'▶ Tom, lauf!',()=>{if(phase!==0&&phase!==3)return;phase=1;t=0;tl=0;uhr=0;uhrLauf=false;warte=0.6+Math.random()*1.2;T=1.0+Math.random()*0.5;info.textContent='';});
+  const st=animBtn(d,'⏱ Start',()=>{if(phase>=1&&!uhrLauf&&uhr===0){uhrLauf=true}});const sp=animBtn(d,'⏱ Stopp',()=>{if(uhrLauf){uhrLauf=false;if(phase===3||phase===2){const P=M*G*N*SH/uhr;tab.add([String(tab.n()+1),phN(uhr,2)+' s',phN(T,2)+' s',phN(P,0)+' W']);info.textContent='Deine Zeit '+phN(uhr,2)+' s, Toms wahre Zeit '+phN(T,2)+' s. Abweichung '+phN(Math.abs(uhr-T)/T*100,0)+' %: Das ist deine Reaktionszeit.'}}});
+  const SX=120,SY=240,SW=26,SHp=15;
+  animLoop(box,dt=>{if(uhrLauf)uhr+=dt;
+    if(phase===1){warte-=dt;if(warte<=0)phase=2}else if(phase===2){tl+=dt;if(tl>=T){tl=T;phase=3}}
+    x.clearRect(0,0,560,270);x.fillStyle='#eceff1';for(let i=0;i<=N;i++){x.fillRect(SX+i*SW,SY-i*SHp,560,i*SHp+12)}x.fillStyle='#b0bec5';for(let i=0;i<=N;i++){x.fillRect(SX+i*SW,SY-i*SHp,SW,3)}
+    aTxt(x,'12 Stufen zu 15 cm, Tom 65 kg',SX,SY+24,{s:12,c:'#555'});
+    const f=phase===0?-0.5:phase===1?-0.5+0.5*(1-Math.max(0,warte)/1.5):phase===2?tl/T*N:N;const fx=SX+(f+0.5)*SW,fy=SY-Math.max(0,f)*SHp+3;
+    phFigur(x,fx,fy,54,{c:'#1f4e9e',name:'Tom',arm:phase===2?'vor':'unten',mund:phase===3?'lach':'o'});
+    if(phase===2){x.strokeStyle='#999';[0,1,2].forEach(k=>{x.beginPath();x.moveTo(fx-30-k*8,fy-30+k*6);x.lineTo(fx-40-k*8,fy-30+k*6);x.stroke()})}
+    x.fillStyle='#222';rr(x,330,20,200,56,8);x.fill();aTxt(x,phN(uhr,2)+' s',430,58,{s:30,b:1,a:'center',c:'#7CFC00'});
+    if(phase===0)aTxt(x,'Klick „Tom, lauf!“ und halte die Stoppuhr bereit.',SX,40,{s:13,c:'#777'});if(phase===1)aTxt(x,'Tom holt Anlauf …',SX,40,{s:13,c:'#c0392b'})})}};
