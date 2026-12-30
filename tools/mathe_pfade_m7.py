@@ -344,14 +344,8 @@ g_ln = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 6, 'xstep': 1, 'ymin': -2, 'ymax'
 _s = []
 T('Worum geht es?', """Aus dem letzten Lernpfad kennst du die Potenzregel. **Zu welchen dieser Funktionen findest du damit eine Stammfunktion?**
 
-| f(x) | F(x) |
-| x³ | [[+]][[x⁴ | 4]] |
-| [[1 | x²]] | [[+]]? |
-| √x | [[+]]? |
-| [[1 | x]] | [[+]]? |
-| eˣ | [[+]]? |
-| sin(x) | [[+]]? |
-| cos(3x) | [[+]]? |
+| f(x) | x³ | [[1 | x²]] | √x | [[1 | x]] | eˣ | cos(3x) |
+| F(x) | [[+]][[x⁴ | 4]] | [[+]]? | [[+]]? | [[+]]? | [[+]]? | [[+]]? |
 
 [[Klick]]
 
@@ -379,7 +373,8 @@ Neue Hochzahl: −2 + 1 = −1
 
 Neue Hochzahl: ½ + 1 = [[3 | 2]]
 
-~ ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C
+~ ∫ x[[^½]] dx = [[x[[^3/2]] ÷ [[3 | 2]]]] + C
+~ = [[2 | 3]] · x[[^3/2]] + C
 ~ = [[2 | 3]] · √(x³) + C
 
 [[/Spalten]]
@@ -389,16 +384,15 @@ Durch [[3 | 2]] dividieren heißt mit [[2 | 3]] multiplizieren.
 **Ein Faktor davor bleibt stehen:**
 
 ~ ∫ [[30 | √x]] dx = ∫ 30 · x[[^−½]] dx
-~ = 30 · 2 · x[[^½]] + C
+~ = 30 · [[x[[^½]] ÷ ½]] + C
 ~ = 60 · √x + C
 
 [[Klick]]
 
 > **Brüche und Wurzeln integrieren**
 > Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].
-> Dann die Potenzregel verwenden:
-> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
-> In der Formelsammlung heißt die Hochzahl q.""")
+> Dann die Potenzregel verwenden (in der Formelsammlung heißt die Hochzahl q):
+> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)""")
 
 A('Übung 1', ['m7-ir-potenz'])
 
