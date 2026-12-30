@@ -12537,6 +12537,27 @@ const BILDER={
  fskizzefertig:{neben:true,h:438,alt:'Oben der Graph von f mit dem Hochpunkt bei x = −1, dem Tiefpunkt bei x = 1 und der Tangente an der Stelle 0 mit der Steigung −3. Darunter der Graph von f′: eine nach oben offene Parabel mit den Nullstellen −1 und 1 und dem Tiefpunkt (0 | −3).',unter:'Oben f, darunter die fertige Skizze von f′.',svg:()=>newBild(0)},
  newtrick:{neben:true,h:438,alt:'Oben der Graph von f, darunter der Graph von f′. In den Extremstellen von f bei −1 und 1 ist die Steigung 0, darunter liegen die Nullstellen von f′. Bei 0 fällt f am steilsten, darunter liegt die Extremstelle von f′.',unter:'Wo f waagrecht verläuft, hat f′ eine Nullstelle. Wo f am steilsten ist, hat f′ eine Extremstelle.',svg:()=>newBild(1)},
  newstamm:{neben:true,h:438,alt:'Oben der Graph einer Stammfunktion F, darunter der Graph von f. Die Extremstellen E von F bei −1 und 1 liegen genau über den Nullstellen N von f. Die Wendestelle W von F bei 0 liegt genau über der Extremstelle E von f.',unter:'Über jedem N von f liegt ein E von F, über dem E von f ein W von F.',svg:()=>newStamm()},
+ 'moped-schild':{w:620,h:270,mw:600,alt:'Eine Straße von links nach rechts. Links die Haltelinie, 5 m danach ein Verkehrsschild. Das Moped ist zum Zeitpunkt t = 0 beim Schild und fährt mit 2 m/s nach rechts. Weiter rechts blass das Moped zum Zeitpunkt t = 5, dort sind die Geschwindigkeit v(5) und der Abstand s(5) von der Haltelinie gesucht.',
+  unter:'Skizze, nicht maßstäblich.',
+  svg(){let s='';const H=72,P=218,Q=500,B='#1f4e9e',R='#c0392b';
+   const mo=(x,o)=>`<g transform="translate(${x-42} 158)" opacity="${o}"><circle cx="-29" cy="-12" r="12" fill="#fff" stroke="#222" stroke-width="5"/><circle cx="29" cy="-12" r="12" fill="#fff" stroke="#222" stroke-width="5"/>`+
+    `<path d="M-44 -28 L-14 -32 L-4 -15 L12 -15 L21 -42 L28 -42 L31 -27 L20 -22 L15 -9 L-16 -9 L-24 -25 Z" fill="#2e86c1" stroke="#1b4f72" stroke-width="2" stroke-linejoin="round"/><path d="M-36 -36 h26 q3 0 3 4 h-29 z" fill="#333"/>`+
+    `<line x1="24" y1="-42" x2="17" y2="-51" stroke="#222" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="-37" r="4" fill="#f4d03f" stroke="#7d6608" stroke-width="1.2"/>`+
+    `<path d="M-20 -38 L-14 -66" stroke="#566573" stroke-width="14" stroke-linecap="round"/><path d="M-20 -37 L2 -34 L4 -16" stroke="#34495e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 -64 L4 -52 L17 -51" stroke="#566573" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<circle cx="-11" cy="-83" r="11" fill="#c0392b" stroke="#7b241c" stroke-width="2"/><path d="M-7 -88 h8 v8 h-8 z" fill="#d6eaf8" stroke="#7b241c" stroke-width="1.2"/></g>`;
+   const pf=(x1,x2,y,c)=>`<line x1="${x1}" y1="${y}" x2="${x2-11}" y2="${y}" stroke="${c}" stroke-width="3.5"/><path d="M${x2} ${y} l-14 -6 v12 z" fill="${c}"/>`;
+   const hl=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#555" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+   /* Straße, Haltelinie, Schild */
+   s+=`<rect x="0" y="136" width="620" height="34" fill="#aab2bb"/><rect x="${H-5}" y="137" width="10" height="32" fill="#fff" stroke="#777" stroke-width="1"/>`;
+   s+=`<line x1="${P}" y1="138" x2="${P}" y2="44" stroke="#777" stroke-width="5"/><circle cx="${P}" cy="28" r="22" fill="#fff" stroke="${R}" stroke-width="6"/>`+svgT(P,35,'50',{s:19,b:1,a:'middle',c:'#222'});
+   s+=svgT(H,126,'Haltelinie',{s:20,b:1,a:'middle',c:'#222'});
+   s+=mo(P,1)+mo(Q,0.45);
+   s+=svgT(P+30,42,'t = 0',{s:21,b:1,c:'#222'})+pf(P+12,P+76,118,B)+svgT(P+14,104,'v = 2 m/s',{s:21,b:1,c:B});
+   s+=svgT(Q+14,42,'t = 5',{s:21,b:1,c:'#222'})+pf(Q+12,Q+76,118,B)+svgT(Q+14,104,'v(5) = ?',{s:21,b:1,c:B});
+   s+=hl(H,170,262)+hl(P,170,212)+hl(Q,170,262);
+   s+=maszPf(H,204,P,204,'#1e8449')+svgT((H+P)/2,196,'5 m',{s:21,b:1,a:'middle',c:'#1e8449'});
+   s+=maszPf(H,254,Q,254,'#1e8449')+svgT((H+Q)/2,246,'s(5) = ?',{s:21,b:1,a:'middle',c:'#1e8449'});
+   return s}},/*moped-schild*/
  newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',

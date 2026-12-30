@@ -175,7 +175,7 @@ Probe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓
 
 A('Übung 2', ['m7-sf-integrale', 'm7-sf-zuord', 'm7-sf-param2'])
 
-T('Von der Beschleunigung zum Weg', """Ein E-Auto fährt mit 5 m/s auf die Auffahrt einer Autobahn und beschleunigt dann mit a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): zuerst stark, dann immer schwächer.
+T('Von der Beschleunigung zum Weg', """Zum Zeitpunkt t = 0 fährt ein E-Auto mit 5 m/s auf die Auffahrt einer Autobahn. Ab dann beschleunigt es mit a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): zuerst stark, dann immer schwächer.
 
 **Wie schnell ist das Auto nach 10 Sekunden, und welchen Weg hat es dann zurückgelegt?**
 
@@ -191,7 +191,13 @@ T('Von der Beschleunigung zum Weg', """Ein E-Auto fährt mit 5 m/s auf die Auffa
 
 [[Klick]]
 
-Zu Beginn fährt das Auto mit 5 m/s, also v(0) = 5. Daraus folgt C₁ = 5:
+**Anfangsbedingung:** Zum Zeitpunkt t = 0 fährt das Auto mit 5 m/s, also gilt v(0) = 5.
+
+~ v(0) = 5
+~ 6 · 0 − 0,3 · 0² + C₁ = 5
+~ C₁ = 5
+
+[[Klick]]
 
 ~ v(t) = 6t − 0,3t² + 5
 ~~
@@ -210,7 +216,7 @@ Nach 10 s fährt das Auto mit 35 m/s, das sind 126 km/h.
 
 [[Klick]]
 
-Der Weg wird ab der Auffahrt gemessen, also s(0) = 0. Daraus folgt C₂ = 0:
+**Anfangsbedingung:** Der Weg wird ab dem Beginn der Auffahrt gemessen, also gilt s(0) = 0. Einsetzen ergibt C₂ = 0:
 
 ~ s(t) = 3t² − 0,1t³ + 5t
 ~~
@@ -220,6 +226,7 @@ Der Weg wird ab der Auffahrt gemessen, also s(0) = 0. Daraus folgt C₂ = 0:
 Nach 10 s hat das Auto 250 m zurückgelegt.
 
 > **Anfangsbedingungen**
+> Eine Anfangsbedingung ist ein bekannter Wert zum Zeitpunkt t = 0, zum Beispiel v(0) oder s(0).
 > Bei jedem Integrieren entsteht eine Konstante C. Man bestimmt sie mit einem bekannten Funktionswert: einsetzen und nach C lösen.
 
 [[Klick]]
