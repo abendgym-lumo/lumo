@@ -115,7 +115,8 @@ function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
   return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
-    .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`); /* „k < 1“ bricht nicht um */
+    .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`) /* „k < 1“ bricht nicht um */
+    .replace(/<div class="pgraph graph bild" data-bild="([^"]+)"/g, (m, n) => BILDER[n]?.dneben ? m.replace('pgraph', 'pgraph gneben') : m); /* dneben: Zeichnung nur im Druck am rechten Rand, die Rechnung daneben */
 }
 /* Bildtexte ohne Bedienungshinweise (Zieh …, Drück …) */
 const SK_BEDIENUNG = /^(\*\*)?(Klick|Drück|Gib|Verändere|Stell|Schalte|Zieh|Nimm|Fahr|Wähl|Probier|Vergleiche|Ändere|Schieb|Tippe|Zeichne|Verbinde|Beobachte|Leg|Mit den? Regler|Mit dem Knopf|Probierfeld|Oben die Personen)|\?$|Regler|Knopf|Knöpfe|\bdrück|\bzieh/;

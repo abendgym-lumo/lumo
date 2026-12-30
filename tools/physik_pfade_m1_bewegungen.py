@@ -175,20 +175,25 @@ T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War
 
 Nein. Das zeigen auch die Zwischenzeiten von damals (gerundet):
 
-| Marke in m | 20 | 40 | 60 | 80 | 100 |
-| Zeit in s | [[+]] 2,9 | [[+]] 4,6 | [[+]] 6,3 | [[+]] 7,9 | [[+]] 9,6 |
+| Marke in m | 0 | 20 | 40 | 60 | 80 | 100 |
+| Zeit in s | 0 | [[+]] 2,9 | [[+]] 4,6 | [[+]] 6,3 | [[+]] 7,9 | [[+]] 9,6 |
 
 [[Klick]]
 
 **Wie schnell war er auf den ersten 20 m?**
 
-~ Δs = 20 m
-~ Δt = 2,9 s
+~ Δs = 20 m − 0 m = 20 m
+~ Δt = 2,9 s − 0 s = 2,9 s
 ~ v = [[Δs | Δt]] = [[20 m | 2,9 s]] ≈ 6,9 m/s
 
 [[Klick]]
 
-Zwischen der 60-m- und der 80-m-Marke war er fast doppelt so schnell. Das rechnest du in Übung 1 selbst nach. Ein Sprinter wird zuerst schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.
+Zwischen 60 m und 80 m war er fast doppelt so schnell. Das rechnest du in Übung 1 selbst nach.
+
+[[Klick]]
+
+| Am Start | In der Mitte | Am Ende |
+| [[+]] wird schneller (**beschleunigt**) | [[+]] läuft fast gleichmäßig | [[+]] wird ein wenig langsamer |
 
 > **Mittlere Geschwindigkeit:** Durchschnitt über eine ganze Strecke.
 > **Momentangeschwindigkeit:** Geschwindigkeit in einem bestimmten Zeitpunkt, so wie auf dem Tacho oder am Sportradar.""")
@@ -453,7 +458,9 @@ T('Was fällt schneller?', """**Du lässt eine Stahlkugel und eine gleich große
 
 [[Klick]]
 
-Die meisten Menschen sagen: die schwere. Aristoteles dachte das vor 2300 Jahren auch. Galilei zeigte um 1600, dass es nicht stimmt: Die Kugeln kommen gleichzeitig an.
+Die meisten Menschen sagen: die schwere. Das dachte auch Aristoteles vor 2300 Jahren. Galilei zeigte um 1600, dass es nicht stimmt: Die Kugeln kommen gleichzeitig an.
+
+[[Klick]]
 
 **Und Hammer und Feder?** Das probierte 1971 der Astronaut David Scott auf dem Mond aus. Vergleiche mit der Erde:
 
@@ -461,36 +468,90 @@ Die meisten Menschen sagen: die schwere. Aristoteles dachte das vor 2300 Jahren 
 
 [[Klick]]
 
-Auf dem Mond gibt es keine Luft, Hammer und Feder kommen gleichzeitig an. Auf der Erde fällt die Feder nur deshalb langsamer, weil die Luft sie bremst. **Ohne Luftwiderstand fallen alle Körper gleich schnell.**
+| | Erde | Mond |
+| Luft | [[+]] ja | [[+]] nein |
+| Hammer und Feder | [[+]] Hammer zuerst unten | [[+]] gleichzeitig unten |
 
-> **Freier Fall:** Fall ohne Luftwiderstand. Alle Körper fallen mit derselben Beschleunigung, der **Erdbeschleunigung** g.
-> ~ g ≈ 9,81 m/s² ≈ 10 m/s²
-> Zum Kopfrechnen verwenden wir g = 10 m/s²: In jeder Sekunde wird ein fallender Körper um 10 m/s schneller.
+[[Klick]]
 
-**Warum heißt die Einheit m/s²?** Die Beschleunigung ist Geschwindigkeitsänderung pro Zeit: (m/s) pro s = m/s². Die „10“ sagt: 10 m/s mehr in jeder Sekunde.""")
+Die Feder fällt bei uns nur deshalb langsamer, weil die Luft sie bremst.
 
-T('Freier Fall: halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?
+> **Freier Fall:** Fall ohne Luftwiderstand.
+> **Im freien Fall sind alle Körper gleich schnell,** egal wie schwer sie sind.""")
+
+T('Die Erdbeschleunigung g', """**Ein Stein fällt in eine tiefe Schlucht. Wie schnell ist er nach 1 s, nach 2 s, nach 3 s?** Was glaubst du?
+
+[[Klick]]
+
+Messungen zeigen: **In jeder Sekunde wird der Stein um 10 m/s schneller.**
+
+| Zeit t | 0 s | 1 s | 2 s | 3 s |
+| Geschwindigkeit v | [[+]] 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |
+
+[[Klick]]
+
+[[Bild ph-fall-v]]
+
+Daraus berechnen wir seine Beschleunigung:
+
+~ Δv = 30 m/s − 0 m/s = 30 m/s
+~ Δt = 3 s − 0 s = 3 s
+~ a = [[Δv | Δt]] = [[30 m/s | 3 s]] = 10 m/s²
+
+[[Klick]]
+
+> **Erdbeschleunigung g:** Beschleunigung beim freien Fall auf der Erde.
+> ~ g ≈ 9,81 m/s²
+> Zum Kopfrechnen nehmen wir:
+> ~ g ≈ 10 m/s²
+> In jeder Sekunde wird ein frei fallender Körper um 10 m/s schneller.""")
+
+T('Halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?
 
 [[Animation fallen]]
 
 [[Klick]]
 
 | Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |
-| Fallweg s | 1,25 m | 5 m | 11,25 m | 20 m |
-| Geschwindigkeit v | 5 m/s | 10 m/s | 15 m/s | 20 m/s |
-
-Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft, 5 m von 20 m. In der 2. Sekunde fällt sie die restlichen 15 m. Umgekehrt gesagt: doppelte Zeit, **vierfacher** Weg. Das ist genau die gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel, nur mit a = g:
-
-> **Freier Fall aus der Ruhe** (g = 10 m/s²):
-> ~ v = g · t
-> ~ s = [[g · t² | 2]] = 5 · t²
-> Nach 1 s: 5 m und 10 m/s. Nach 2 s: 20 m und 20 m/s. Nach 3 s: 45 m und 30 m/s (108 km/h).
-
-**Und auf dem Mond?** Dort ist die Fallbeschleunigung viel kleiner: In der ersten Sekunde fällt ein Stein nur 0,8 m. Schätze ohne Formel: Wie weit ist er in der doppelten Zeit gefallen?
+| Fallweg s | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |
+| v in m/s | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |
 
 [[Klick]]
 
-Viermal so weit, also 3,2 m, denn auch am Mond wächst der Fallweg mit dem Quadrat der Zeit. Auf der Erde wären es schon 20 m.""")
+Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.
+
+[[Klick]]
+
+**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Nur ist jetzt a = g:
+
+~ s = [[a · t² | 2]]
+~ s = [[g · t² | 2]]
+~ s = [[10 · t² | 2]] = 5 · t²
+
+[[Klick]]
+
+**Wir prüfen es für t = 2 s:**
+
+~ v = g · t = 10 · 2 = 20 m/s
+~ s = 5 · t² = 5 · 2² = 20 m
+
+[[Klick]]
+
+> **Freier Fall aus der Ruhe:**
+> ~ v = g · t
+> ~ s = [[g · t² | 2]]
+> | doppelte Zeit, vierfacher Fallweg |
+> | [[Skizze ph-mb-fall]] |""")
+
+T('Und auf dem Mond?', """**Auf dem Mond fällt ein Stein in der 1. Sekunde nur 0,8 m. Wie weit ist er nach 2 s gefallen?** Schätze ohne Formel.
+
+[[Klick]]
+
+Doppelte Zeit, vierfacher Fallweg. Das gilt auch auf dem Mond:
+
+| Zeit t | 1 s | 2 s |
+| Fallweg auf dem Mond | 0,8 m | [[+]] 4 · 0,8 m = 3,2 m |
+| Fallweg auf der Erde | 5 m | [[+]] 4 · 5 m = 20 m |""")
 
 T('Mit Luftwiderstand: der Fallschirmsprung', """**Tom springt mit dem Fallschirm aus dem Flugzeug. Wird er bis zum Öffnen des Schirms immer schneller?** Was glaubst du? Achte auf den roten Pfeil.
 
@@ -498,74 +559,141 @@ T('Mit Luftwiderstand: der Fallschirmsprung', """**Tom springt mit dem Fallschir
 
 [[Klick]]
 
-Nein. Am Anfang wird er schneller, aber nach etwa 10 s bleibt seine Geschwindigkeit fast gleich: Er hat seine **Endgeschwindigkeit** erreicht.
+Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgeschwindigkeit** erreicht.
 
-Der Grund: Der **Luftwiderstand** wächst mit der Geschwindigkeit (bei doppelter Geschwindigkeit etwa auf das Vierfache). Irgendwann ist die Luftwiderstandskraft nach oben genau so groß wie die Gewichtskraft nach unten. Dann heben sich die Kräfte auf, die Beschleunigung ist null, die Geschwindigkeit bleibt konstant, bei einem Fallschirmspringer rund **180 km/h** (50 m/s). Beim Öffnen des Schirms wird der Luftwiderstand plötzlich viel größer als die Gewichtskraft: Er wird stark abgebremst, bis sich bei etwa 5 m/s ein neues Gleichgewicht einstellt. Mit dieser Geschwindigkeit landet er, so wie bei einem Sprung aus gut 1 m Höhe.
+[[Klick]]
 
-| Phase | Kräfte | a |
-| kurz nach dem Absprung | F_G viel größer als F_Luft | fast g, abwärts |
-| Endgeschwindigkeit (50 m/s) | F_Luft = F_G | null |
-| Schirm geöffnet | F_Luft größer als F_G | aufwärts, bremst |
-| Landung (5 m/s) | F_Luft = F_G | null |
+**Warum?** Je schneller er fällt, desto größer wird der **Luftwiderstand**. Irgendwann ist er genau so groß wie die Gewichtskraft.
 
-(F_G Gewichtskraft, F_Luft Luftwiderstand)
+[[Klick]]
 
-> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft. Ab dann fällt er gleichförmig.
+[[Bild ph-luftkraft]]
 
-Darum fällt eine Feder langsamer als ein Hammer: Ihre Gewichtskraft ist winzig, der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.""")
+| Phase | Geschwindigkeit |
+| 1. nach dem Absprung | [[+]] wird größer |
+| 2. nach etwa 10 s | [[+]] bleibt 50 m/s (180 km/h) |
+| 3. Schirm geht auf | [[+]] wird kleiner |
+| 4. vor der Landung | [[+]] bleibt 5 m/s (18 km/h) |
+
+[[Klick]]
+
+> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft.
+> ~ F_Luft = F_G
+> Ab dann fällt er gleichförmig.
+
+[[Klick]]
+
+**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.""")
 
 A('Übung 1: Freier Fall', ['ph1-fa-tab', 'ph1-fa-turm', 'ph1-fa-luft-luecke'])
 
 T('Der waagrechte Wurf: zwei Münzen, ein Klimpern', """**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.
 
-[[Klick]]
-
-Man hört nur **ein** Klimpern. In Zeitlupe und aus 5 m Höhe siehst du, warum:
-
 [[Animation wurfpaar]]
 
 [[Klick]]
 
-Beide Bälle sind in jedem Moment **gleich hoch** und landen gleichzeitig, egal wie kräftig Mia wirft. Am Schatten siehst du die andere Hälfte der Bewegung: Zur Seite geht es immer gleich schnell weiter.
-
-> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.
-> Waagrecht: gleichförmig mit s = v₀ · t. Senkrecht: freier Fall mit h = g · t²/2.
-> Die Bahn ist eine **Wurfparabel**.
-
-Aus 5 m Höhe dauert der Fall immer 1 s. Mit 2 m/s landet Mias Ball 2 m weit weg, mit 4 m/s doppelt so weit, mit 6 m/s dreimal so weit: Die **Wurfweite** ist proportional zur Abwurfgeschwindigkeit.
-
-**So rechnet man beim waagrechten Wurf:** Eine Klippenspringerin springt von einer 20 m hohen Klippe ins Meer. Am Fuß der Klippe ragen Felsen 6 m weit ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?
+Man hört nur **ein** Klimpern. In Zeitlupe und aus 5 m Höhe siehst du, warum.
 
 [[Klick]]
 
-~ Fallzeit aus der Höhe: 20 = 5 · t², also t² = 4, t = 2 s
-~ Waagrecht gleichförmig: v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s
+Beide Bälle sind in jedem Moment **gleich hoch** und landen gleichzeitig.
 
-Mehr als 3 m/s (11 km/h), also ein paar flotte Laufschritte Anlauf. Einfach fallen lassen wäre keine gute Idee.""")
+[[Klick]]
 
-T('Der schiefe Wurf: Weitsprung und Kugelstoß', """**Weitspringer, Kugelstoßerinnen, Fußballer: Alle werfen schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?
+**Wie weit fliegt der geworfene Ball?** Probiere die drei Geschwindigkeiten aus:
+
+| Abwurf mit v₀ | 2 m/s | 4 m/s | 6 m/s |
+| Fallzeit aus 5 m Höhe | [[+]] 1 s | [[+]] 1 s | [[+]] 1 s |
+| Wurfweite | [[+]] 2 m | [[+]] 4 m | [[+]] 6 m |
+
+[[Klick]]
+
+Die Fallzeit ist immer gleich. Doppelt so schnell geworfen heißt nur: doppelt so weit.
+
+[[Klick]]
+
+[[Bild ph-wurf-waag]]
+
+> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.
+> **Waagrecht** gleichförmig:
+> ~ s = v₀ · t
+> **Senkrecht** freier Fall:
+> ~ h = [[g · t² | 2]]
+> Die Bahn ist eine **Wurfparabel**.""")
+
+T('Rechenbeispiel: der Klippensprung', """**Eine Klippenspringerin springt ins Meer. Am Fuß der Klippe ragen Felsen ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?**
+
+[[Bild ph-klippe]]
+
+[[Klick]]
+
+**1. Wie lange fällt sie?** Dafür zählt nur die Höhe, h = 20 m:
+
+~ h = 5 · t²
+~ 20 = 5 · t² | : 5
+~ 4 = t² | √
+~ t = 2 s
+
+[[Klick]]
+
+**2. Wie schnell muss sie sein?** Waagrecht ist die Bewegung gleichförmig:
+
+~ s = 6 m
+~ t = 2 s
+~ v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s
+
+[[Klick]]
+
+Sie muss mit mehr als 3 m/s wegspringen, das sind rund 11 km/h: ein paar flotte Laufschritte Anlauf.""")
+
+T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?
 
 [[Animation wurfdrei]]
 
 [[Klick]]
 
 | Winkel | 30° | 45° | 60° |
-| Wurfweite | 8,7 m | 10 m | 8,7 m |
-| Flugzeit | 1,0 s | 1,4 s | 1,7 s |
+| Wurfweite | [[+]] 8,7 m | [[+]] 10 m | [[+]] 8,7 m |
+| Flugzeit | [[+]] 1,0 s | [[+]] 1,4 s | [[+]] 1,7 s |
 
-Am weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 45° entfernt sind (30° und 60°), geben dieselbe Weite, aber der steile Wurf dauert länger und geht höher.
+[[Klick]]
 
-> **Schiefer Wurf:** Zusammensetzung aus gleichförmiger Bewegung in Abwurfrichtung und freiem Fall. Die Bahn ist eine Parabel, der höchste Punkt liegt genau in der Mitte. Ohne Luftwiderstand ist die Wurfweite bei 45° am größten.
+Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.
 
-**Warum springen Weitspringer dann nur mit etwa 20° ab?** Beim Weitsprung kommt die Geschwindigkeit aus dem Anlauf (rund 10 m/s waagrecht). Beim Absprung kann man nur wenig Geschwindigkeit nach oben dazubekommen. Würde man steiler abspringen, müsste man den Anlauf abbremsen und verlöre mehr, als man gewinnt. Kugelstoßer stoßen mit etwa 40°, weil die Kugel schon in 2 m Höhe losfliegt.
+[[Klick]]
 
-**Der Affenschuss:** Ein Klassiker. Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem? Probiere es aus, auch mit ausgeschalteter Schwerkraft.
+[[Bild ph-wurf-schief]]
+
+> **Schiefer Wurf:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
+> Die Bahn ist eine **Parabel**.
+> Ohne Luftwiderstand ist die Wurfweite bei **45°** am größten.
+
+[[Klick]]
+
+**Im Sport ist der beste Winkel meistens kleiner. Warum?**
+
+| Sportart | Winkel | Grund |
+| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt schon in 2 m Höhe los. |
+| Weitsprung | etwa 20° | [[+]] Das Tempo kommt aus dem Anlauf. Wer steiler abspringt, bremst sich ab. |""")
+
+T('Der Affenschuss', """**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus, auch mit ausgeschalteter Schwerkraft.
 
 [[Animation affenschuss]]
 
 [[Klick]]
 
-Sie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.
+Sie trifft immer, wenn sie schnell genug ist.
+
+[[Klick]]
+
+| | Banane | Affe |
+| ohne Schwerkraft | [[+]] fliegt gerade zum Affen | [[+]] bleibt am Ast |
+| mit Schwerkraft | [[+]] fällt um g · t²/2 unter die Ziellinie | [[+]] fällt um g · t²/2 unter den Ast |
+
+[[Klick]]
+
+Beide fallen in derselben Zeit um dasselbe Stück. Das ist wieder das **Unabhängigkeitsprinzip**.
 
 Wie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]].""")
 
@@ -585,7 +713,13 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 [[Klick]]
 
-Ja. Am Mond ist die Fallbeschleunigung nur ein Sechstel, der Ball ist also sechsmal so lang in der Luft und kommt in dieser Zeit sechsmal so weit. „Mindestens“ stimmt auch: Auf der Erde bremst zusätzlich der Luftwiderstand, am Mond gibt es keine Luft. (Shepard selbst kam nicht so weit: Im steifen Raumanzug konnte er nur mit einer Hand schlagen.)""")
+Ja, das stimmt.
+
+**1. Flugzeit:** Am Mond ist die Fallbeschleunigung nur ein Sechstel. Der Ball ist sechsmal so lang in der Luft und kommt in dieser Zeit sechsmal so weit.
+
+**2. Luft:** Auf der Erde bremst zusätzlich der Luftwiderstand, am Mond gibt es keine Luft. Darum „mindestens“.
+
+(Shepard selbst kam nicht so weit: Im steifen Raumanzug konnte er nur mit einer Hand schlagen.)""")
 
 A('Selbsttest', ['ph1-fa-st-paket', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
 
