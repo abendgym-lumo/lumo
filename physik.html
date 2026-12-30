@@ -7759,10 +7759,12 @@ function r3Dreh(gd,get,set){gd.style.touchAction='pan-y';gd.style.cursor='grab';
 /* Punkte im Zimmer: zuerst der Punkt, die Figur nur blass als Hinweis */
 function r3Zp(q,c){return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" fill="${c}" stroke="#fff" stroke-width="1.6"/>`}
 const R3_CF='#c0392b',R3_CL='#1b2631';
+/* Achsenzahl k am Punkt q, senkrecht unter die Achse gerückt */
+function r3Zz(q,o,k){const l=Math.hypot(q[0]-o[0],q[1]-o[1])||1;let n=[-(q[1]-o[1])/l,(q[0]-o[0])/l];if(n[1]<0)n=[-n[0],-n[1]];return abT(q[0]+n[0]*14,q[1]+n[1]*14+5,String(k),{s:13.5,a:'middle',c:'#333'})}
 /* Spitze eines Vektors noch einmal über den Punkt zeichnen: Sie endet genau im Punkt und bleibt sichtbar */
 function r3Zsp(P,a,b,c,w){const p=P(a),q=P(b),l=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.max(0,1-20/(l||1));return r3Pf(P,a.map((v,i)=>v+(b[i]-v)*k),b,c,w)}
 function r3ZO(q){return`<g opacity=".45">${r3Spinne(q[0],q[1],1.45)}</g>`+r3Zp(q,'#1b2631')+abT(q[0]+21,q[1]-9,'O',{s:16,a:'start',c:'#1b2631'})}
-function r3ZF(q,t){return`<g opacity=".6">${[[-1,-30],[1,30]].map(([d,w])=>`<ellipse cx="${f1(q[0]+d*10)}" cy="${f1(q[1]-6)}" rx="9" ry="4.6" transform="rotate(${-w} ${f1(q[0]+d*10)} ${f1(q[1]-6)})" fill="#d6eaf8" stroke="#85929e" stroke-width="1"/>`).join('')}</g>`+r3Zp(q,R3_CF)+(t?abT(q[0]+14,q[1]+17,t,{s:15,a:'start',c:R3_CF}):'')}
+function r3ZF(q,t){return`<g opacity=".6">${[[-1,-30],[1,30]].map(([d,w])=>`<ellipse cx="${f1(q[0]+d*10)}" cy="${f1(q[1]-6)}" rx="9" ry="4.6" transform="rotate(${-w} ${f1(q[0]+d*10)} ${f1(q[1]-6)})" fill="#d6eaf8" stroke="#85929e" stroke-width="1"/>`).join('')}</g>`+r3Zp(q,R3_CF)+(t?abT(q[0]+24,q[1]+4,t,{s:15,a:'start',c:R3_CF}):'')}
 function r3ZL(q,t,dx,dy){return r3Zp(q,R3_CL)+(t?abT(q[0]+(dx||-15),q[1]+(dy||-9),t,{s:15,a:(dx||-15)<0?'end':'start',c:R3_CL}):'')}
 /* das Zimmer 6 m × 5 m × 3 m, Lotti sitzt in der Ecke O */
 const R3_Z=[6,5,3];
@@ -7776,15 +7778,16 @@ function r3Zimmer(P,o){o=o||{};const [X,Y,Z]=R3_Z;let s='';
   /* Lampe an der Decke: nur ein heller Schein um den Punkt L */
   if(o.lampe!==false){const l=P([3,2,3]);s+=`<circle cx="${f1(l[0])}" cy="${f1(l[1])}" r="15" fill="#f9e79f" stroke="#d4ac0d" stroke-width="1"/>`}
   /* Achsen mit Metermarken */
-  if(o.achsen!==false){const A=[[X+1,0,0,'x'],[0,Y+1,0,'y'],[0,0,Z+0.9,'z']];
+  if(o.achsen!==false){const A=[[X+1.5,0,0,'x'],[0,Y+1,0,'y'],[0,0,Z+0.9,'z']];
     A.forEach(([a,b,c,t])=>{s+=r3Pf(P,[0,0,0],[a,b,c],'#1b2631',1.8);const q=P([a,b,c]);s+=abT(q[0]+(t==='x'?-6:t==='y'?10:0),q[1]+(t==='z'?-8:t==='x'?16:5),t,{s:16,c:'#1b2631'})});
-    for(let k=1;k<=X;k++){const q=P([k,0,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(k%2===0||o.alle?svgT(q[0]-4,q[1]+15,String(k),{s:11,a:'end',c:'#555'}):'')}
-    for(let k=1;k<=Y;k++){const q=P([0,k,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0],q[1]+15,String(k),{s:11,a:'middle',c:'#555'})}
-    for(let k=1;k<=Z;k++){const q=P([0,0,k]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0]-6,q[1]+4,String(k),{s:11,a:'end',c:'#555'})}}
+    const dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),xd=dd(P([1,0,0]),P([0,0,0])),yd=dd(P([0,1,0]),P([0,0,0]));
+    for(let k=1;k<=X;k++){const q=P([k,0,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(k>(o.xab||0)&&(xd>=19||k%2===0)?r3Zz(q,P([0,0,0]),k):'')}
+    for(let k=1;k<=Y;k++){const q=P([0,k,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(yd>=19||k%2===1?r3Zz(q,P([0,0,0]),k):'')}
+    for(let k=1;k<=Z;k++){const q=P([0,0,k]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+abT(q[0]-7,q[1]+5,String(k),{s:13.5,a:'end',c:'#333'})}}
   return s}
-const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1,0,0],[0,Y+1,0],[0,0,Z+1],[X,Y,Z],[X,0,Z],[0,Y,Z],[X,Y,0]]};
+const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1.5,0,0],[0,Y+1,0],[0,0,Z+1],[X,Y,Z],[X,0,Z],[0,Y,Z],[X,Y,0]]};
 /* Bild: Lotti in der Ecke, die Fliege am Fenster */
-function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P);
+function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),22,19,[30,22,530,318]);let s=r3Zimmer(P);
   const F=[4,4,2],o=P([0,0,0]),f=P(F),g=P([4,4,0]);
   s+=svgL(f[0],f[1],g[0],g[1],'#922b21',1.2,'4 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="8" ry="3" fill="#7f8c8d" opacity=".45"/>`;
   if(fl){const L=[3,2,3],l=P(L);s+=r3Pf(P,F,L,'#2478b5',3.4)+vkName((f[0]+l[0])/2+18,(f[1]+l[1])/2-6,'FL',{s:16,c:'#2478b5'})}
@@ -7793,16 +7796,16 @@ function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let
   if(!fl){m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0)}
   return s}
 /* patch305: Zimmer als ganzer Quader mit den Ecken A und B */
-function r3BildEcken(){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P,{lampe:false});const o=P([0,0,0]);
+function r3BildEcken(){const P=r3Fit(r3ZimmerPts(),22,19,[30,22,530,318]);let s=r3Zimmer(P,{lampe:false});const o=P([0,0,0]);
   [[[6,0,3],[6,5,3]],[[6,5,3],[0,5,3]],[[6,5,0],[6,5,3]]].forEach(([a,b])=>s+=r3L(P,a,b,'#7f8c8d',1.6,'6 4'));
   s+=r3ZO(o);
   const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
   m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0);
   const e=(p,t,dx,dy,a)=>{const q=P(p);s+=r3Pkt(P,p,'#c0392b',6)+abT(q[0]+dx,q[1]+dy,t,{s:19,a,c:'#c0392b'})};
-  e([6,5,3],'A',10,20,'start');e([6,0,0],'B',-10,-8,'end');return s}
+  e([6,5,3],'A',11,-8,'start');e([6,0,0],'B',-10,-8,'end');return s}
 /* Animation: Punkte im Zimmer */
 ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schiebereglern fliegt die Fliege: zuerst x Meter nach vorn (rot), dann y Meter nach rechts (grün), dann z Meter hinauf (blau). Ziehen am Bild oder der unterste Regler dreht die Ansicht.',init(box){
-  box.classList.add('par');let x=4,y=4,z=2,az=28,el=18;
+  box.classList.add('par');let x=4,y=4,z=2,az=22,el=19;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const o=P([0,0,0]);
@@ -7830,7 +7833,7 @@ ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Lampe L = (3 |
   function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
     const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
     return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
-  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[3,2,0],F=[3,2,3],X=[3,0,0];
+  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P,{xab:st?3:0});const O=[0,0,0],G=[3,2,0],F=[3,2,3],X=[3,0,0];
     const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
     if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2+12,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
     if(st>=1){s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
