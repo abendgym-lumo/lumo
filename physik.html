@@ -12744,7 +12744,7 @@ const BILDER={
    s+=svgT(140,290,'P(rot) bleibt gleich',{s:15,b:1,a:'middle',c:'#1e8449'})+svgT(420,290,'P(rot) ändert sich',{s:15,b:1,a:'middle',c:'#b03a2e'});
    s+=svgT(140,316,'→ binomialverteilt',{s:15,a:'middle',c:'#1e8449'})+svgT(420,316,'→ nicht binomialverteilt',{s:15,a:'middle',c:'#b03a2e'});
    return s}},
- regentank:{alt:'Ein Haus mit Dach. Das Regenwasser läuft über die Dachrinne und ein Fallrohr in einen Regenwassertank. Am Fallrohr sitzt ein Durchflussmesser, seine Anzeige zeigt 30 Liter pro Minute. Der Tank hat keine Füllstandsanzeige, auf ihm steht ein Fragezeichen: Wie viel Wasser ist drin?',
+ regentank:{neben:true,alt:'Ein Haus mit Dach. Das Regenwasser läuft über die Dachrinne und ein Fallrohr in einen Regenwassertank. Am Fallrohr sitzt ein Durchflussmesser, seine Anzeige zeigt 30 Liter pro Minute. Der Tank hat keine Füllstandsanzeige, auf ihm steht ein Fragezeichen: Wie viel Wasser ist drin?',
   unter:'Der Durchflussmesser misst nur die Zuflussrate z (Liter pro Minute). Gesucht ist die Wassermenge im Tank.',
   svg(){let s='';
    /* Regen */
@@ -14302,6 +14302,7 @@ const SK_FOTO = {
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },
   drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
+  zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { k: ['½ h', 'Dichtefunktion'] },
   glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },

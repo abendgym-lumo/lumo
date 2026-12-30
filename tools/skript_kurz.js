@@ -282,6 +282,7 @@ const SK_FOTO = {
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },
   drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
+  zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { k: ['½ h', 'Dichtefunktion'] },
   glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },

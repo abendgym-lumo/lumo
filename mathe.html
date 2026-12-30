@@ -10500,7 +10500,7 @@ const BANK=[
  fb:['','Das ergibt abgeleitet k² · cos(k · x). Beim Integrieren dividierst du durch k.','Probe: (sin(k · x))′ = k · cos(k · x), das ist k-mal so viel.','Integrieren von cos ergibt +sin, nicht −sin.','Im Sinus muss k · x stehen bleiben.'],
  hint:'Regel für f(k · x): ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C, mit F = sin.',
  lsg:'∫ cos(k · x) dx = [[1 | k]] · sin(k · x) + C\nProbe: ([[1 | k]] · sin(k · x))′ = [[1 | k]] · cos(k · x) · k = cos(k · x) ✓'},
-{id:'m7-ir-laufen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1, AN 4.2',ti:'Atmen beim Laufen',text:'Beim Laufen atmet Lena schneller und tiefer. Der Luftstrom in ihre Lunge ist z(t) = 1,5 · sin(3t) (t in Sekunden, z(t) in Liter pro Sekunde). Gib eine Stammfunktion V von z an und berechne, wie viel Luft Lena bei einem Atemzug einatmet.',
+{id:'m7-ir-laufen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1, AN 4.2',ti:'Atmen beim Laufen',text:'Beim Laufen atmet Lena schneller und tiefer. Die Luft strömt mit der Rate z(t) = 1,5 · sin(3t) in ihre Lunge (t in s, z(t) in Liter pro Sekunde). Gib eine Stammfunktion V von z an und berechne, wie viel Luft Lena bei einem Atemzug einatmet.',
  formel:true,tab:[['V(t) =','?S:t:-0.5*cos(3*t)§−0,5 · cos(3t)'],['Luft pro Atemzug =','?1','Liter']],gen:[0,0.02],
  fb:['k = 3: −cos(3t), dann durch 3 dividieren, der Faktor 1,5 bleibt stehen.','V schwankt zwischen dem kleinsten und dem größten Wert von −0,5 · cos(3t) + C. Die Differenz ist die Luft pro Atemzug.'],
  fe:{0:[['-4.5*cos(3*t)','Du hast mit k = 3 multipliziert. Beim Integrieren dividierst du durch 3.'],['0.5*cos(3*t)','Integrieren von sin ergibt −cos. Achte auf das Vorzeichen.'],['-1.5*cos(3*t)','Probe: Ableiten ergibt 4,5 · sin(3t), dreimal zu viel. Dividiere durch k = 3.']],1:[['0.5','0,5 ist nur der Abstand vom Mittelwert. Die Luftmenge schwankt zwischen C − 0,5 und C + 0,5.'],['1.5','1,5 ist der größte Luftstrom in Liter pro Sekunde, keine Luftmenge.']]},
@@ -10854,42 +10854,50 @@ const BANK=[
  hint:'V = π · [[∫ a bis b]] f(x)² dx. Zuerst (3 + 0,02x²)² ausmultiplizieren.'},
 /* --- Integrale über Änderungsraten (v-m7-aenderungsraten) --- */
 {id:'m7-ra-laden',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'E-Auto laden Schritt für Schritt',text:'Ein E-Auto wird eine halbe Stunde lang an einer Schnellladesäule geladen. Die Ladeleistung sinkt dabei: P(t) = 100 − 80t (t in h, P in kW, 0 ≤ t ≤ 0,5). Berechne eine Stammfunktion von P, die geladene Energie und die mittlere Ladeleistung.',
- formel:true,tab:[['W(t) =','?S:t:100*t-40*t^2§100t − 40t²'],['Energie in kWh =','?40'],['mittlere Leistung in kW =','?80']],gen:0,
+ formel:true,tab:[['W(t) =','?S:t:100*t-40*t^2§100t − 40t²'],['Energie =','?40','kWh'],['mittlere Leistung =','?80','kW']],gen:0,
  fol:{1:'c0(0.5)-c0(0)',2:'c1/0.5'},
  fb:['Integriere gliedweise: 100 wird zu 100t, 80t wird zu 40t².','Energie = [[∫ 0 bis 0,5]] P(t) dt = W(0,5) − W(0).','mittlere Leistung = Energie : Zeit.'],
  fe:{0:[['-80','Das ist die Ableitung von P. Gesucht ist eine Stammfunktion.']],1:[['50','Das wäre 100 kW eine halbe Stunde lang. Die Leistung sinkt aber.'],['30','Das wäre die Endleistung 60 kW eine halbe Stunde lang. Am Anfang ist die Leistung größer.']],2:[['40','40 kWh ist die Energie. Mittlere Leistung = 40 kWh : 0,5 h.'],['20','Dividiere durch 0,5 h, statt mit 0,5 zu multiplizieren.']]},
  hint:'Energie = Integral der Leistung über die Zeit. Mittlere Leistung = Energie durch Zeit.',
- lsg:'W(t) = 100t − 40t²\nEnergie = W(0,5) − W(0) = 50 − 10 − 0 = 40 kWh\nmittlere Leistung = 40 kWh : 0,5 h = 80 kW'},
+ lsg:'W(t) = 100t − 40t²\n\nEnergie = W(0,5) − W(0)\n= (100 · 0,5 − 40 · 0,5²) − 0\n= 50 − 10\n= 40 kWh\n\nmittlere Leistung = 40 kWh : 0,5 h\n= 80 kW'},
 {id:'m7-ra-deutung',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Photovoltaik deuten',text:'Die Funktion P beschreibt die Leistung einer Photovoltaikanlage an einem Tag (t in Stunden nach Mitternacht, P(t) in kW). Es gilt [[∫ 8 bis 12]] P(t) dt = 20. Welche Aussage ist richtig?',
  opts:['Zwischen 8 und 12 Uhr liefert die Anlage 20 kWh Energie.','Um 12 Uhr liefert die Anlage eine Leistung von 20 kW.','Zwischen 8 und 12 Uhr nimmt die Leistung um 20 kW zu.','Zwischen 8 und 12 Uhr beträgt die mittlere Leistung 20 kW.','Bis 12 Uhr liefert die Anlage an diesem Tag insgesamt 20 kWh.'],
  fb:['','Das Integral ist eine Energie in kWh, keine Leistung zu einem Zeitpunkt.','Das wäre P(12) − P(8). Das Integral der Leistung ist eine Energie.','Die mittlere Leistung ist 20 kWh : 4 h = 5 kW.','Das Integral beginnt um 8 Uhr. Was vor 8 Uhr geliefert wurde, ist nicht dabei.'],
  hint:'Einheit des Integrals: kW · h. Und welches Zeitintervall gehört dazu?',
  lsg:'Das Integral der Leistung ist eine Energie (kW · h = kWh), und zwar zwischen 8 und 12 Uhr: 20 kWh.\nDie mittlere Leistung in diesem Zeitraum ist 20 : 4 = 5 kW.'},
-{id:'m7-ra-pvparam',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Photovoltaik mit Parameter',text:'Eine größere Photovoltaikanlage liefert an einem sonnigen Tag die Leistung P(t) = a · t · (12 − t) (t in Stunden ab 6 Uhr, P in kW, 0 ≤ t ≤ 12). An diesem Tag liefert sie 72 kWh. Berechne a und die größte Leistung der Anlage.',
- formel:true,tab:[['a =','?0,25'],['größte Leistung in kW =','?9']],gen:0,
+{id:'m7-ra-pvparam',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Photovoltaik mit Parameter',text:'Eine größere Photovoltaikanlage liefert an einem sonnigen Tag die Leistung P(t) = a · t · (12 − t) (t in Stunden ab 6 Uhr, P in kW, 0 ≤ t ≤ 12). An diesem Tag liefert sie 72 kWh. Berechne a und die größte Leistung der Anlage.',
+ formel:true,tab:[['a =','?0,25'],['größte Leistung =','?9','kW']],gen:0,
  fol:{1:'c0*36'},
  fb:['[[∫ 0 bis 12]] a · (12t − t²) dt = 288a. Setz 288a = 72.','Die größte Leistung ist in der Mitte, bei t = 6: P(6) = a · 6 · 6.'],
  fe:{0:[['0.0833','Der Term t² fehlt: a · (12t − t²) integriert ergibt a · (6t² − [[t³ | 3]]).'],['6','6 kW ist die mittlere Leistung, 72 : 12. Gesucht ist a.']],1:[['6','6 kW ist die mittlere Leistung 72 kWh : 12 h. Gesucht ist die größte.'],['72','72 kWh ist die Energie, keine Leistung.']]},
  hint:'Integral in Abhängigkeit von a ausrechnen und gleich 72 setzen.',
- lsg:'[[∫ 0 bis 12]] a · (12t − t²) dt = a · (6 · 144 − [[1728 | 3]]) = a · (864 − 576) = 288a\n288a = 72, also a = 0,25\nGrößte Leistung bei t = 6 (12 Uhr): P(6) = 0,25 · 6 · 6 = 9 kW'},
+ lsg:'[[∫ 0 bis 12]] a · (12t − t²) dt = a · (6 · 12² − [[12³ | 3]]) − 0\n= a · (864 − 576)\n= 288a\n\n288a = 72 | : 288\na = 0,25\n\nGrößte Leistung in der Mitte, bei t = 6:\nP(6) = 0,25 · 6 · 6\n= 9 kW'},
 {id:'m7-ra-feder',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Feder weiter dehnen',text:'Für eine Feder gilt F(s) = 300s (s = Dehnung in m, F in N). Sie ist schon 0,1 m gedehnt und wird bis 0,3 m weiter gedehnt. Berechne eine Stammfunktion von F und die dafür nötige Arbeit.',
- formel:true,tab:[['W(s) =','?S:s:150*s^2§150s²'],['Arbeit in J =','?12']],gen:0,
+ formel:true,tab:[['W(s) =','?S:s:150*s^2§150s²'],['Arbeit =','?12','J']],gen:0,
  fol:{1:'c0(0.3)-c0(0.1)'},
  fb:['300s wird beim Integrieren zu 150s².','Arbeit = [[∫ 0,1 bis 0,3]] F(s) ds = W(0,3) − W(0,1).'],
  fe:{0:[['300','Das ist die Ableitung von F, die Federkonstante. Gesucht ist eine Stammfunktion.']],1:[['13.5','Das ist die Arbeit ab 0 m. Die Feder war aber schon 0,1 m gedehnt: von 0,1 bis 0,3 integrieren.'],['18','Das wäre die größte Kraft 90 N auf dem ganzen Weg von 0,2 m. Am Anfang ist die Kraft kleiner.']]},
  hint:'Arbeit = Integral der Kraft über den Weg, von 0,1 bis 0,3.',
- lsg:'W(s) = 150s²\nArbeit = W(0,3) − W(0,1) = 150 · 0,09 − 150 · 0,01 = 13,5 − 1,5 = 12 J'},
+ lsg:'W(s) = 150s²\n\nArbeit = W(0,3) − W(0,1)\n= 150 · 0,3² − 150 · 0,1²\n= 13,5 − 1,5\n= 12 J'},
 {id:'m7-ra-bogen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Bogen spannen',text:'Beim Spannen eines Sportbogens wurde die Kraft gemessen. Die Abbildung zeigt die Kraft F in Abhängigkeit vom Auszug s (s in m, F in N). Berechne die Arbeit, die man beim Spannen auf 0,5 m verrichtet.',
  graph:{x:'s in m',y:'F in N',xmin:0,xmax:0.6,xstep:0.1,ymin:0,ymax:200,ystep:20,kurven:[{name:'F',p:[[0,0],[0.2,120],[0.5,180]]}]},
- formel:true,tab:[['Arbeit in J =','?57']],gen:0.5,
+ formel:true,tab:[['Arbeit =','?57','J']],gen:0.5,
  fe:{0:[['90','Das wäre die größte Kraft 180 N auf dem ganzen Weg. Am Anfang ist die Kraft viel kleiner.'],['45','Das ist nur das Trapez von 0,2 m bis 0,5 m. Dazu kommt das Dreieck von 0 bis 0,2 m.'],['12','Das ist nur das Dreieck von 0 bis 0,2 m.']]},
  hint:'Die Arbeit ist die Fläche unter dem Graphen. Zerleg sie in ein Dreieck und ein Trapez.',
- lsg:'Dreieck von 0 bis 0,2 m: [[0,2 · 120 | 2]] = 12\nTrapez von 0,2 bis 0,5 m: 0,3 · [[120 + 180 | 2]] = 45\nArbeit = 12 + 45 = 57 J'},
+ lsg:'Dreieck von 0 bis 0,2 m: [[0,2 · 120 | 2]] = 12\nTrapez von 0,2 bis 0,5 m: 0,3 · [[120 + 180 | 2]] = 45\nArbeit = 12 + 45\n= 57 J'},
 {id:'m7-ra-einheit',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Kiste verschieben',text:'Eine Kiste wird geradlinig verschoben. F(s) ist die Kraft in Wegrichtung (s in m, F(s) in N). Welche Bedeutung hat [[∫ 0 bis 5]] F(s) ds?',
  opts:['die Arbeit in J, die auf den ersten 5 m verrichtet wird','die Kraft in N nach 5 m','die mittlere Kraft in N auf den ersten 5 m','die Leistung in W auf den ersten 5 m','die Änderung der Kraft in N auf den ersten 5 m'],
  fb:['','Das wäre F(5). Das Integral der Kraft über den Weg ist eine Arbeit.','Die mittlere Kraft ist [[1 | 5]] · [[∫ 0 bis 5]] F(s) ds.','Leistung ist Arbeit pro Zeit. Hier wird über den Weg integriert, nicht über die Zeit.','Das wäre F(5) − F(0).'],
  hint:'Einheit des Integrals: N · m.',
  lsg:'Das Integral der Kraft über den Weg ist die Arbeit, Einheit N · m = J, hier auf den ersten 5 m.'},
+{id:'m7-ra-baum',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Wie hoch wird der Baum?',text:'Ein Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Er wächst mit der Rate w(t) = [[30 | √t]] (t in Jahren nach dem Pflanzen, w(t) in cm pro Jahr). Berechne, um wie viel er zwischen t = 1 und t = 16 wächst und wie hoch er zum Zeitpunkt t = 16 ist.',
+ graph:{x:'t in Jahren',y:'w in cm pro Jahr',xmin:0,xmax:20,xstep:4,ymin:0,ymax:40,ystep:10,kurven:[{name:'w',f:'30/sqrt(x)',von:1,bis:20}]},
+ formel:true,tab:[['Zuwachs =','?180','cm'],['Höhe =','?260','cm']],gen:0,
+ fol:{1:'80+c0'},
+ fb:['Zuwachs = [[∫ 1 bis 16]] w(t) dt. Eine Stammfunktion von [[30 | √t]] ist 60 · √t.','Zur Höhe 80 cm kommt der Zuwachs dazu.'],
+ fe:{0:[['240','Das ist nur 60 · √16. Zieh noch den Wert an der unteren Grenze ab: 60 · √1 = 60.'],['-22.5','Das ist w(16) − w(1), die Änderung der Wachstumsrate. Gesucht ist das Integral der Rate.'],['260','Das ist schon die Höhe. Gesucht ist zuerst nur der Zuwachs.']],1:[['180','Das ist nur der Zuwachs. Bei t = 1 war der Baum schon 80 cm hoch.']]},
+ hint:'[[30 | √t]] = 30 · t[[^−½]]. Der Zuwachs ist das Integral der Wachstumsrate.',
+ lsg:'Stammfunktion: 30 · 2 · t[[^½]] = 60 · √t\n\nZuwachs = [[∫ 1 bis 16]] [[30 | √t]] dt\n= 60 · √16 − 60 · √1\n= 240 − 60\n= 180 cm\n\nHöhe = 80 + 180\n= 260 cm'},
 {id:'m7-ra-teich',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Gartenteich nachfüllen',text:'Ein Gartenteich enthält 2000 Liter Wasser. Er wird 20 Minuten lang nachgefüllt, dabei sinkt der Wasserdruck: z(t) = 60 − 3t (t in min, z in Liter pro Minute). Berechne, wie viel Wasser zufließt und wie viel danach im Teich ist.',
  formel:true,tab:[['zugeflossen in Litern =','?600'],['danach im Teich in Litern =','?2600']],gen:0,
  fol:{1:'2000+c0'},
@@ -10897,13 +10905,13 @@ const BANK=[
  fe:{0:[['1200','Das wäre 60 Liter pro Minute die ganze Zeit. Der Zufluss sinkt aber.'],['0','z(20) = 0 heißt nur: Am Ende fließt nichts mehr zu. Gefragt ist das Integral.']],1:[['600','Das ist nur das Zugeflossene. Im Teich waren schon 2000 Liter.']]},
  hint:'Integral der Zuflussrate, dann die Anfangsmenge dazuzählen.',
  lsg:'[[∫ 0 bis 20]] (60 − 3t) dt = 1200 − 600 − 0 = 600 Liter\nim Teich: 2000 + 600 = 2600 Liter'},
-{id:'m7-ra-speicher',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Speicherbecken',text:'Die Wassermenge in einem Speicherbecken ändert sich mit der Rate r(t) = 30 − 6t (t in h, r(t) in m³ pro Stunde, 0 ≤ t ≤ 8). Positive Werte bedeuten Zufluss, negative Abfluss. Zu Beginn sind 500 m³ im Becken. Berechne, wann am meisten Wasser im Becken ist, wie viel das ist und wie viel nach 8 Stunden im Becken ist.',
- formel:true,tab:[['Zeitpunkt in h =','?5'],['größte Wassermenge in m³ =','?575'],['nach 8 h in m³ =','?548']],gen:0,
+{id:'m7-ra-speicher',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Speicherbecken',text:'Zum Zeitpunkt t = 0 sind 500 m³ Wasser in einem Speicherbecken. Die Wassermenge ändert sich mit der Rate r(t) = 30 − 6t (t in h, r(t) in m³ pro Stunde, 0 ≤ t ≤ 8). Berechne, wann am meisten Wasser im Becken ist, wie viel das ist und wie viel nach 8 Stunden im Becken ist.',
+ formel:true,tab:[['Zeitpunkt =','?5','h'],['größte Wassermenge =','?575','m³'],['Wassermenge nach 8 h =','?548','m³']],gen:0,
  fb:['Am meisten Wasser ist dort, wo r(t) von + nach − wechselt.','500 + [[∫ 0 bis 5]] r(t) dt','500 + [[∫ 0 bis 8]] r(t) dt'],
  fe:{0:[['8','Ab t = 5 ist r(t) negativ: Dann fließt Wasser ab.'],['0','Am Anfang ist r(0) = 30 > 0, die Menge nimmt noch zu.']],1:[['75','Das ist nur die Zunahme. Zu Beginn waren schon 500 m³ im Becken.'],['530','r(0) = 30 ist eine Rate in m³ pro Stunde, keine Wassermenge.']],2:[['48','Das ist nur die Änderung. Dazu kommen die 500 m³ vom Anfang.'],['602','Die Fläche von 5 bis 8 liegt unter der t-Achse: Dieses Wasser fließt ab, es zählt negativ.']]},
  hint:'Bestand = Anfangsmenge + Integral der Rate. Das Maximum liegt bei der Nullstelle von r.',
- lsg:'r(t) = 0 bei t = 5, davor positiv, danach negativ: Maximum bei t = 5 h\n500 + [[∫ 0 bis 5]] (30 − 6t) dt = 500 + (150 − 75) = 575 m³\n500 + [[∫ 0 bis 8]] (30 − 6t) dt = 500 + (240 − 192) = 548 m³'},
-{id:'m7-ra-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Wassermenge im Behälter',text:'Die Funktion z beschreibt die Zuflussrate von Wasser in einen Behälter (t in min, z(t) in Liter pro Minute). Zu Beginn (t = 0) sind 50 Liter im Behälter. Welche Bedeutung hat der Ausdruck 50 + [[∫ 0 bis 10]] z(t) dt?',
+ lsg:'r(t) = 0 bei t = 5, davor positiv, danach negativ: Maximum bei t = 5 h\n\n500 + [[∫ 0 bis 5]] (30 − 6t) dt = 500 + (30 · 5 − 3 · 5²) − 0\n= 500 + 75\n= 575 m³\n\n500 + [[∫ 0 bis 8]] (30 − 6t) dt = 500 + (30 · 8 − 3 · 8²) − 0\n= 500 + 48\n= 548 m³'},
+{id:'m7-ra-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Wassermenge im Behälter',text:'Die Funktion z beschreibt die Zuflussrate von Wasser in einen Behälter (t in min, z(t) in Liter pro Minute). Zum Zeitpunkt t = 0 sind 50 Liter im Behälter. Welche Bedeutung hat der Ausdruck 50 + [[∫ 0 bis 10]] z(t) dt?',
  opts:['die Wassermenge in Litern, die nach 10 Minuten im Behälter ist','die Wassermenge in Litern, die in den ersten 10 Minuten zufließt','die Zuflussrate in Litern pro Minute nach 10 Minuten','die mittlere Zuflussrate in den ersten 10 Minuten','die Wassermenge in Litern, die nach 50 Minuten im Behälter ist'],
  fb:['','Das ist nur [[∫ 0 bis 10]] z(t) dt. Die 50 Liter vom Anfang kommen dazu.','Das wäre z(10). Das Integral der Rate ist eine Wassermenge.','Die mittlere Zuflussrate wäre [[1 | 10]] · [[∫ 0 bis 10]] z(t) dt.','Die 50 sind Liter, keine Minuten. Die obere Grenze 10 ist die Zeit.'],
  hint:'Anfangsmenge + Integral der Rate = ?',
@@ -10922,12 +10930,12 @@ const BANK=[
  hint:'Das Integral einer Änderungsrate ist eine Änderung, kein Bestand.',
  lsg:'Integral der Leistung: Energie (kW · h = kWh) in den ersten 8 Stunden.\nIntegral der Zuflussrate: zugeflossene Wassermenge in den ersten 8 Stunden.\nWie viel nach 8 Stunden im Behälter ist, hängt auch von der Anfangsmenge ab.'},
 {id:'m7-ra-st-becken',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.3',ti:'Regenrückhaltebecken (Kontext)',
- text:'In ein Regenrückhaltebecken fließt bei Gewittern Wasser zu, gleichzeitig wird es abgepumpt. Die Wassermenge im Becken ändert sich mit der Rate r(t) = 3t² − 24t + 36 (t in h, r(t) in m³ pro Stunde, 0 ≤ t ≤ 8). Zu Beginn sind 400 m³ im Becken.',
- graph:{x:'t in h',y:'r in m³/h',xmin:0,xmax:9,xstep:1,ymin:-15,ymax:40,ystep:5,kurven:[{name:'r',f:'3*x^2-24*x+36',von:0,bis:8}]},teile:[
- {text:'Berechne, wie viel Wasser nach 8 Stunden im Becken ist (in m³).',f:'432',u:'',tol:0.002,dez:0,pkt:1,lsg:'Stammfunktion: R(t) = t³ − 12t² + 36t\n[[∫ 0 bis 8]] r(t) dt = R(8) − R(0) = 512 − 768 + 288 − 0 = 32\nnach 8 h: 400 + 32 = 432 m³',err:[['32','32 m³ ist nur die Änderung. Zu Beginn waren schon 400 m³ im Becken.'],['496','Zwischen 2 und 6 liegt der Graph unter der t-Achse: Dort fließt mehr ab als zu, diese Fläche zählt negativ.']]},
+ text:'In ein Regenrückhaltebecken fließt bei Gewittern Wasser zu, gleichzeitig wird es abgepumpt. Die Wassermenge im Becken ändert sich mit der Rate r(t) = 3t² − 24t + 36 (t in h, r(t) in m³ pro Stunde, 0 ≤ t ≤ 8). Zum Zeitpunkt t = 0 sind 400 m³ im Becken. Gib Ergebnisse mit Einheit an.',
+ graph:{x:'t in h',y:'r in m³/h',xmin:0,xmax:9,xstep:1,ymin:-20,ymax:50,ystep:10,kurven:[{name:'r',f:'3*x^2-24*x+36',von:0,bis:8}]},teile:[
+ {text:'Berechne, wie viel Wasser nach 8 Stunden im Becken ist.',f:'432',u:'',eh:'m³',tol:0.002,dez:0,pkt:1,lsg:'Stammfunktion: R(t) = t³ − 12t² + 36t\n\n[[∫ 0 bis 8]] r(t) dt = R(8) − R(0)\n= (512 − 768 + 288) − 0\n= 32\n\nnach 8 h: 400 + 32 = 432 m³',err:[['32','32 m³ ist nur die Änderung. Zu Beginn waren schon 400 m³ im Becken.'],['496','Zwischen 2 und 6 liegt der Graph unter der t-Achse: Dort fließt mehr ab als zu, diese Fläche zählt negativ.']]},
  {typ:'mc',text:'In welchem Zeitintervall nimmt die Wassermenge im Becken ab?',opts:['[2; 6]','[0; 2]','[4; 8]','[6; 8]'],fb:['','Hier ist r(t) > 0: Die Wassermenge nimmt zu.','Ab t = 4 wird die Rate zwar wieder größer, sie bleibt aber bis t = 6 negativ. Ab t = 6 nimmt die Menge wieder zu.','Hier ist r(t) > 0: Die Wassermenge nimmt zu.'],pkt:1,lsg:'r(t) = 3 · (t − 2) · (t − 6): Nullstellen 2 und 6. Dazwischen ist r(t) < 0, dort nimmt die Wassermenge ab.'},
- {text:'Berechne, um wie viele m³ die Wassermenge zwischen t = 2 und t = 6 abnimmt.',f:'32',u:'',tol:0.002,pkt:1,lsg:'[[∫ 2 bis 6]] r(t) dt = R(6) − R(2) = 0 − 32 = −32\nDie Wassermenge nimmt um 32 m³ ab.',err:[['-32','Das Integral ist −32. Gefragt ist, um wie viel die Menge abnimmt: 32 m³.'],['0','r(6) − r(2) = 0 sind Raten. Gesucht ist das Integral der Rate.']]},
- {text:'Berechne die mittlere Änderungsrate der Wassermenge im Zeitraum [0; 8] (in m³ pro Stunde).',f:'4',u:'',tol:0.002,pkt:1,lsg:'mittlere Änderungsrate = [[432 − 400 | 8]] = [[32 | 8]] = 4 m³ pro Stunde',err:[['54','432 : 8 ist die Menge durch die Zeit. Gesucht ist die Änderung durch die Zeit.'],['36','r(0) = r(8) = 36 sind momentane Raten. Gesucht ist die mittlere Änderungsrate.']]}],
+ {text:'Berechne, um wie viel die Wassermenge zwischen t = 2 und t = 6 abnimmt.',f:'32',u:'',eh:'m³',tol:0.002,pkt:1,lsg:'[[∫ 2 bis 6]] r(t) dt = R(6) − R(2)\n= 0 − 32\n= −32\nDie Wassermenge nimmt um 32 m³ ab.',err:[['-32','Das Integral ist −32. Gefragt ist, um wie viel die Menge abnimmt: 32 m³.'],['0','r(6) − r(2) = 0 sind Raten. Gesucht ist das Integral der Rate.']]},
+ {text:'Berechne die mittlere Änderungsrate der Wassermenge im Zeitraum [0; 8].',f:'4',u:'',eh:'m³ pro Stunde',tol:0.002,pkt:1,lsg:'mittlere Änderungsrate = [[432 − 400 | 8]] = [[32 | 8]] = 4 m³ pro Stunde',err:[['54','432 : 8 ist die Menge durch die Zeit. Gesucht ist die Änderung durch die Zeit.'],['36','r(0) = r(8) = 36 sind momentane Raten. Gesucht ist die mittlere Änderungsrate.']]}],
  hint:'Bestand = Anfangsmenge + Integral der Rate. Wo ist r(t) negativ?'},
 /* --- Numerisches Integrieren (v-m7-numerisch) --- */
 {id:'m7-ni-summen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Unter- und Obersumme Schritt für Schritt',text:'Gegeben ist f(x) = x² + 1 im Intervall [0; 2]. Teile das Intervall in 4 gleich breite Streifen. Berechne die Streifenbreite, die Untersumme und die Obersumme. Berechne zum Vergleich das Integral exakt.',
@@ -20927,7 +20935,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ a bis b]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -20944,15 +20952,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-aenderungsraten",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
+  "v": 2,
+  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
   "titel": "Integrale über Änderungsraten",
   "beschr": "Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang. Aus der Unterstufe weißt du: Energie = Leistung · Zeit, also W = 2 kW · 3 h = 6 kWh.\n\n[[Grafik 1]]\n\n**Wo siehst du die 6 kWh im Leistung-Zeit-Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch, also 6.\n\nDas kennst du schon vom Weg (s = v · t) und vom Volumen (V = G · h). In diesem Lernpfad kommen Energie, Arbeit und Wassermengen dazu, jeweils mit veränderlicher Leistung, Kraft oder Zuflussrate. Am Ende siehst du: Es ist immer dasselbe.",
+    "text": "Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang.\n\n[[Grafik 1]]\n\n~ W = P · t\n~ = 2 · 3\n~ = 6 kWh\n\n**Wo siehst du die 6 kWh im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch.\n\n**Und wenn sich die Leistung ändert?** Dann ist die Energie wieder die Fläche unter dem Graphen, wie beim Weg und beim Volumen. Dasselbe gilt für die Arbeit und für Wassermengen.",
     "graphs": [
      {
       "x": "t in h",
@@ -20985,14 +20993,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         "punkt": false
        }
       ],
-      "unter": "Der Heizlüfter hat 3 Stunden lang dieselbe Leistung P = 2 kW."
+      "neben": true,
+      "unter": "Leistung des Heizlüfters"
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage auf einem Hausdach liefert an einem sonnigen Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 0,2t · (12 − t) (t in Stunden ab 6 Uhr, P in kW). **Wie viel Energie liefert sie an diesem Tag?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Leistung gibt an, wie schnell Energie geliefert wird: P ist die Änderungsrate der Energie, W′(t) = P(t). Wie beim Weg ist die Energie also eine Stammfunktion der Leistung, und die Fläche unter dem Graphen ist die Energie. Mit P(t) = 2,4t − 0,2t² und der Stammfunktion W(t) = 1,2t² − [[t³ | 15]]:\n\n~ W = [[∫ 0 bis 12]] (2,4t − 0,2t²) dt\n~ = 172,8 − 115,2 − 0 = 57,6\n\nDie Anlage liefert an diesem Tag 57,6 kWh. Die Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie in den 12 Stunden gleich viel geliefert?**\n\n[[Klick]]\n\n57,6 kWh : 12 h = 4,8 kW. Das ist die **mittlere Leistung**. Ein Rechteck, 12 breit und 4,8 hoch, hat dieselbe Fläche wie die Fläche unter dem Graphen.\n\n> **Energie aus der Leistung**\n> | | Unter­stufe | jetzt |\n> | P | konstant | verän­derlich |\n> | W | P · t | [[∫ a bis b]] P(t) dt |\n> | Fläche | Rechteck | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Eine Stammfunktion von P ist W(t) = 1,2t² − [[t³ | 15]].\n\n~ [[∫ 0 bis 12]] P(t) dt = W(12) − W(0)\n~ = (1,2 · 12² − [[12³ | 15]]) − 0\n~ = 172,8 − 115,2\n~ = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -21002,11 +21011,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "xstep": 2,
       "ymin": 0,
       "ymax": 8,
-      "ystep": 1,
+      "ystep": 2,
+      "neben": true,
       "kurven": [
        {
-        "name": "P(t) = 0,2t · (12 − t)",
-        "f": "0.2*x*(12-x)",
+        "name": "P",
+        "f": "2.4*x-0.2*x^2",
         "von": 0,
         "bis": 12,
         "fuell": {
@@ -21015,9 +21025,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
          "farbe": "#2ecc71",
          "deck": 0.35
         }
+       },
+       {
+        "name": "4,8 kW",
+        "f": "4.8",
+        "von": 0,
+        "bis": 12,
+        "farbe": "#8e24aa",
+        "strich": "7 5"
        }
       ],
-      "unter": "Leistung der Photovoltaikanlage. Zu Mittag (t = 6, also 12 Uhr) ist sie mit 7,2 kW am größten."
+      "unter": "Die Fläche unter dem Graphen von P ist so groß wie das Rechteck mit der Höhe 4,8."
      }
     ]
    },
@@ -21026,14 +21044,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1",
     "aufgaben": [
      "m7-ra-laden",
-     "m7-ra-deutung",
-     "m7-ra-pvparam"
+     "m7-ra-deutung"
     ]
    },
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Auch die Arbeit ist in der Unterstufe ein Produkt: Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nEin Expander (ein Trainingsgerät mit Federn) braucht für jeden Zentimeter Dehnung 4 N mehr Kraft: F(s) = 400s (s in m, F in N). **Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nAm Ende sind es F(0,5) = 200 N. 200 N · 0,5 m = 100 J wäre aber zu viel: Am Anfang ist die Kraft viel kleiner. Die Kraft ist die Änderungsrate der Arbeit nach dem Weg, W′(s) = F(s). Wie bei Weg und Energie ist die Arbeit also die Fläche unter dem Graphen:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 200 · 0,5² − 0 = 50\n\nEs sind 50 J. Das ist die Fläche des Dreiecks: [[0,5 · 200 | 2]] = 50. Die Einheit passt: N · m = J.\n\n[[Klick]]\n\nAllgemein, mit der Federkonstante k: W = [[∫ 0 bis s]] k · x dx = [[k · s² | 2]]. Diese Formel für die Spannenergie kennst du vielleicht aus der Physik.\n\n> **Arbeit aus der Kraft**\n> | | Unter­stufe | jetzt |\n> | F | konstant | verän­derlich |\n> | W | F · s | [[∫ a bis b]] F(s) ds |\n> | Fläche | Rechteck | unter dem Graphen |",
+    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds\n~ = 200 · 0,5² − 0\n~ = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
     "graphs": [
      {
       "x": "s in m",
@@ -21058,6 +21075,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         }
        }
       ],
+      "neben": true,
       "unter": "Die nötige Kraft wächst gleichmäßig mit der Dehnung s."
      }
     ]
@@ -21074,7 +21092,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wasser im Tank",
-    "text": "Am Fallrohr eines Hauses misst ein Durchflussmesser, wie viel Regenwasser pro Minute in einen Tank fließt: die **Zuflussrate** z(t).\n\n[[Bild regentank]]\n\nBei einem Regenschauer ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20). Nach 10 Minuten zeigt der Durchflussmesser 30 Liter pro Minute, das ist der stärkste Zufluss. Vor dem Schauer sind 150 Liter im Tank. **Wie viel Wasser ist nach dem Schauer im Tank?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt also, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 1200 − 800 − 0 = 400\n\nEs fließen 400 Liter zu, im Tank sind dann 150 + 400 = 550 Liter. Das Integral allein sagt nur, wie viel dazukommt. Wie viel insgesamt drin ist, hängt auch von der Anfangsmenge ab.\n\n> **Bestand aus der Änderungsrate**\n> ~ Menge zur Zeit b = Menge zur Zeit a + [[∫ a bis b]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
+    "text": "Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).\n\n[[Bild regentank]]\n\n**Wie viel Wasser ist nach 20 Minuten im Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] z(t) dt = (3 · 20² − 0,1 · 20³) − 0\n~ = 1200 − 800\n~ = 400 Liter\n\n**Im Tank sind dann:**\n\n~ 150 + 400 = 550 Liter\n\n[[Klick]]\n\n> **Bestand aus der Änderungsrate**\n> ~ neuer Bestand = alter Bestand + [[∫ t₁ bis t₂]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
     "graphs": [
      {
       "x": "t in min",
@@ -21085,9 +21103,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "ymin": 0,
       "ymax": 35,
       "ystep": 5,
+      "neben": true,
       "kurven": [
        {
-        "name": "z(t) = 6t − 0,3t²",
+        "name": "z",
         "f": "6*x-0.3*x^2",
         "von": 0,
         "bis": 20,
@@ -21099,35 +21118,116 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         }
        }
       ],
-      "unter": "Zuflussrate während des Regenschauers. Nach 10 Minuten ist sie mit 30 Litern pro Minute am größten."
+      "unter": "Die grüne Fläche ist das Wasser, das dazukommt."
      }
     ]
-   },
-   {
-    "typ": "text",
-    "titel": "Zufluss und Abfluss",
-    "text": "Nach einem Gewitter lässt der Regen nach: Es fließen z(t) = 30 − 2t Liter pro Minute zu (0 ≤ t ≤ 15). Gleichzeitig pumpt eine Gartenpumpe 10 Liter pro Minute ab. Am Anfang sind 200 Liter im Tank. Die Wassermenge ändert sich also mit der Rate r(t) = 30 − 2t − 10 = 20 − 2t.\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank? Und wie viel ist nach 15 Minuten drin?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) positiv: Es fließt mehr zu als ab, die Menge nimmt zu (grün). Danach ist r(t) negativ, die Menge nimmt ab (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + 100 = 300\n\n[[Klick]]\n\nVon 10 bis 15 kommt ein negativer Beitrag dazu:\n\n~ [[∫ 10 bis 15]] (20 − 2t) dt = (300 − 225) − (200 − 100) = −25\n\nNach 15 Minuten sind 300 − 25 = 275 Liter im Tank.\n\n> **Zufluss und Abfluss**\n> Ist die Änderungsrate positiv, nimmt der Bestand zu: Die Fläche zählt positiv. Ist sie negativ, nimmt er ab: Die Fläche zählt negativ.\n> Wechselt die Rate von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum. Das ist der NEW-Trick: Wo die Rate eine Nullstelle mit Vorzeichenwechsel hat, hat der Bestand eine Extremstelle."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-ra-teich",
-     "m7-ra-speicher",
+     "m7-ra-baum",
      "m7-ra-ausdruck"
     ]
    },
    {
     "typ": "text",
+    "titel": "Zufluss und Abfluss",
+    "text": "Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate\n\n~ r(t) = 30 − 2t − 10\n~ = 20 − 2t\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank, und wie viel ist es?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) > 0: Es fließt mehr zu als ab (grün). Danach ist r(t) < 0: Es fließt mehr ab als zu (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] r(t) dt = 200 + (20 · 10 − 10²) − 0\n~ = 200 + 100\n~ = 300 Liter\n\n[[Klick]]\n\n**Wie viel ist nach 15 Minuten im Tank?**\n\n[[Klick]]\n\n~ [[∫ 10 bis 15]] r(t) dt = (20 · 15 − 15²) − (20 · 10 − 10²)\n~ = 75 − 100\n~ = −25 Liter\n~~\n~ 300 − 25 = 275 Liter\n\n> **Zufluss und Abfluss**\n> | Rate | Bestand | Fläche |\n> | r(t) > 0 | nimmt zu | positiv |\n> | r(t) < 0 | nimmt ab | negativ |\n> Wechselt r von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum (NEW-Trick)."
+   },
+   {
+    "typ": "text",
+    "titel": "Luft in der Lunge",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Wie viel Luft V(t) ist zu jedem Zeitpunkt t in der Lunge?**\n\n[[Klick]]\n\nJetzt ist eine Funktion gesucht, nicht nur ein Wert. V ist eine Stammfunktion von z. Mit der Regel für f(k · x) und k = 2:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt\n~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C\n~ = −0,25 · cos(2t) + C\n\n**Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge:**\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5 | + 0,25\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "z in L pro s",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": -0.75,
+      "ymax": 0.75,
+      "ystep": 0.25,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "z(t) = 0,5 · sin(2t)",
+        "f": "0.5*sin(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0.79,
+        "y": 0.5,
+        "t": "einatmen",
+        "pos": "o",
+        "punkt": false
+       },
+       {
+        "x": 2.36,
+        "y": -0.5,
+        "t": "ausatmen",
+        "pos": "u",
+        "punkt": false
+       }
+      ],
+      "unter": "Luftstrom beim ruhigen Atmen"
+     },
+     {
+      "x": "t in s",
+      "y": "V in L",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": 2.25,
+      "ymax": 3.25,
+      "ystep": 0.25,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "V",
+        "f": "2.75-0.25*cos(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 2.5,
+        "t": "2,5 L",
+        "pos": "r"
+       },
+       {
+        "x": 1.57,
+        "y": 3,
+        "t": "3 L",
+        "pos": "o"
+       }
+      ],
+      "unter": "Luft in der Lunge. Die y-Achse beginnt bei 2,25."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4",
+    "aufgaben": [
+     "m7-ra-speicher",
+     "m7-ir-laufen",
+     "m7-ir-st-kaffee"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "**Immer dieselbe Idee:** Ist eine Größe die Änderungsrate einer anderen, ist ihr Integral die Gesamtänderung. Wo du in der Unterstufe multipliziert hast, integrierst du bei veränderlichen Größen.\n\n| Unterstufe (konstant) | jetzt (veränderlich) |\n| s = v · t | s = [[∫ a bis b]] v(t) dt |\n| V = G · h | V = [[∫ a bis b]] A(x) dx |\n| W = P · t | W = [[∫ a bis b]] P(t) dt |\n| W = F · s | W = [[∫ a bis b]] F(s) ds |\n| Menge = z · t | Menge = [[∫ a bis b]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | [[∫ a bis b]] f′(x) dx = f(b) − f(a), die Gesamtänderung |\n| Bestand | Bestand zur Zeit b = Bestand zur Zeit a + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh, N · m = J |\n| mittlere Leistung | [[1 | b − a]] · [[∫ a bis b]] P(t) dt |\n\n**Technologie:** GeoGebra-CAS Integral(P(t), t, a, b), TI-Nspire ∫(P(t),t,a,b).\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(b) − P(a) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
+    "text": "**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n| Energie | P · t | [[∫ t₁ bis t₂]] P(t) dt |\n| Arbeit | F · s | [[∫ s₁ bis s₂]] F(s) ds |\n| Wasser­menge | z · t | [[∫ t₁ bis t₂]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | Gesamtänderung der Größe |\n| neuer Bestand | alter Bestand + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh |\n| mittlere Leistung | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] P(t) dt |\n\n**Technologie:** GeoGebra-CAS Integral(P(t), t, 0, 12), TI-Nspire ∫(P(t),t,0,12).\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ra-st-2aus5",
-     "m7-ra-st-luecke",
+     "m7-ra-pvparam",
      "m7-ra-st-zuord",
      "m7-ra-st-becken"
     ]
@@ -34954,7 +35054,7 @@ const BILDER={
    s+=svgT(140,290,'P(rot) bleibt gleich',{s:15,b:1,a:'middle',c:'#1e8449'})+svgT(420,290,'P(rot) ändert sich',{s:15,b:1,a:'middle',c:'#b03a2e'});
    s+=svgT(140,316,'→ binomialverteilt',{s:15,a:'middle',c:'#1e8449'})+svgT(420,316,'→ nicht binomialverteilt',{s:15,a:'middle',c:'#b03a2e'});
    return s}},
- regentank:{alt:'Ein Haus mit Dach. Das Regenwasser läuft über die Dachrinne und ein Fallrohr in einen Regenwassertank. Am Fallrohr sitzt ein Durchflussmesser, seine Anzeige zeigt 30 Liter pro Minute. Der Tank hat keine Füllstandsanzeige, auf ihm steht ein Fragezeichen: Wie viel Wasser ist drin?',
+ regentank:{neben:true,alt:'Ein Haus mit Dach. Das Regenwasser läuft über die Dachrinne und ein Fallrohr in einen Regenwassertank. Am Fallrohr sitzt ein Durchflussmesser, seine Anzeige zeigt 30 Liter pro Minute. Der Tank hat keine Füllstandsanzeige, auf ihm steht ein Fragezeichen: Wie viel Wasser ist drin?',
   unter:'Der Durchflussmesser misst nur die Zuflussrate z (Liter pro Minute). Gesucht ist die Wassermenge im Tank.',
   svg(){let s='';
    /* Regen */
@@ -36512,6 +36612,7 @@ const SK_FOTO = {
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },
   drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
+  zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { k: ['½ h', 'Dichtefunktion'] },
   glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
