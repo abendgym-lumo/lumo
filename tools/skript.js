@@ -52,13 +52,15 @@ function skMc(t, I) {
   const pl = t.graph ? '' : skPlatz(t);
   const lang = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[|\]\]/g, '').length));
   /* Vektoren und Brüche als Antworten nebeneinander: untereinander sind sie doppelt so hoch */
-  if (lang <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
+  /* Vektoren mit drei Koordinaten sind am Papier nur so breit wie ihre längste Koordinate */
+  const breit = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[vek ([^;\]]*);([^;\]]*);([^;\]]*)\]\]/g, (m, p, q, r) => '(' + [p, q, r].map(z => z.trim()).sort((u, v) => v.length - u.length)[0] + ')').replace(/\[\[|\]\]/g, '').length));
+  if (breit <= 34 && t.opts.filter(x => /\[\[(vek |[^\[\]]*\|)/.test(x)).length >= 3) return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}<ul class="sk-mc sk-reihe">${o.join('')}</ul>${skPlatz(t, 30)}`;
   return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? `<div class="sk-tab${t.opts.filter(x => tplRaw(x, I.vals, {}).length > 74).length > 2 ? ' sk-unten' : ''}">` : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
-const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g;
+const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.|Online kannst du Brüche als [^.]*\.)/g;
 function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
@@ -179,6 +181,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (t.std === '%' && /^-?\d+(\.\d+)?$/.test(t.f || '')) return String(+(t.f * 100).toFixed(6)).replace('.', ',').replace('-', '−') + ' %'; /* gefragt ist „wie viel Prozent“ */
   if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
@@ -252,8 +255,9 @@ function skZaehle() {
 /* Lange, schmale Tabellen am Papier zeilenförmig (Johannes, 29.12.: „braucht weniger Druckpapier“); am Bildschirm bleiben sie wegen des Handys, wie sie sind.
    Gedreht wird nur, wenn die Tabelle in die Breite passt und der Schritt dadurch nicht höher wird. */
 function skQuer(b) {
-  b.querySelectorAll('.sk-e .ptab:not(.ttab):not(.atab)').forEach(t => {
+  b.querySelectorAll('.sk-e .ptab:not(.ttab)').forEach(t => {
     const R = [...t.rows], n = R[0].cells.length, sec = t.closest('section');
+    if (!sec || /^Stängel/.test(R[0].cells[0].textContent.trim())) return; /* Stängel-Blatt-Diagramm: die Form ist der Inhalt */
     if (R.length < 5 || n < 2 || n > 3 || R.some(r => r.cells.length !== n) || t.querySelector('svg,img,[colspan],[rowspan]')) return;
     const h = sec.offsetHeight, neu = t.cloneNode(false), tb = document.createElement('tbody'); neu.classList.add('sk-quer'); neu.appendChild(tb);
     for (let j = 0; j < n; j++) { const tr = document.createElement('tr'); R.forEach(r => tr.appendChild(r.cells[j].cloneNode(true))); tb.appendChild(tr); }
