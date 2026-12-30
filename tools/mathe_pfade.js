@@ -6973,7 +6973,7 @@
   "id": "v-m7-integrationsregeln",
   "m": 7,
   "v": 5,
-  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
@@ -7072,7 +7072,7 @@
    {
     "typ": "text",
     "titel": "Zuerst umformen",
-    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~ ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~ ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~ ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~ ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
    },
    {
     "typ": "aufgaben",

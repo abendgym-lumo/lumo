@@ -505,6 +505,12 @@ Forme zuerst so um, dass eine Summe von Potenzen dasteht:
 
 [[Klick]]
 
+**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).
+
+Sieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.
+
+[[Klick]]
+
 **Kann man jede Funktion so integrieren?**
 
 [[Klick]]
@@ -528,7 +534,7 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-param', 'm7-ir-st-zuord', 'm7-ir-st-punkt'])
 
 PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
-              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
