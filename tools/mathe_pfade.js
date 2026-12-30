@@ -7749,15 +7749,15 @@
  {
   "id": "v-m7-wegintegrale",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
+  "v": 2,
+  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
   "titel": "Wegintegrale",
   "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, Ortsänderung und zurückgelegter Weg, mittlere Geschwindigkeit, Geschwindigkeitsänderung aus der Beschleunigung (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Eine Radfahrerin fährt 10 Sekunden lang gleichmäßig mit 6 m/s. Aus der Unterstufe weißt du: Weg = Geschwindigkeit · Zeit, also 6 m/s · 10 s = 60 m.\n\n[[Grafik 1]]\n\n**Wo siehst du die 60 m im Geschwindigkeit-Zeit-Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 6 hoch. Sein Flächeninhalt ist 10 · 6 = 60.\n\nAber kaum etwas fährt lange gleichmäßig. Eine Straßenbahn fährt an, wird schneller und bremst wieder. In diesem Lernpfad berechnest du Wege bei veränderlicher Geschwindigkeit: mit dem Integral.",
+    "text": "Eine Radfahrerin fährt 10 Sekunden lang gleichmäßig mit 6 m/s.\n\n[[Grafik 1]]\n\n~ s = v · t\n~ = 6 · 10\n~ = 60 m\n\n**Wo siehst du die 60 m im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 6 hoch.\n\n**Und wenn sich die Geschwindigkeit ändert?** Eine Straßenbahn fährt an, wird schneller und bremst wieder. Auch ihr Weg ist eine Fläche.",
     "graphs": [
      {
       "x": "t in s",
@@ -7768,6 +7768,7 @@
       "ymin": 0,
       "ymax": 8,
       "ystep": 2,
+      "neben": true,
       "kurven": [
        {
         "name": "v = 6",
@@ -7790,19 +7791,55 @@
         "punkt": false
        }
       ],
-      "unter": "Die Radfahrerin fährt 10 s lang mit 6 m/s. Im v-t-Diagramm ist das ein Rechteck."
+      "unter": "Geschwindigkeit-Zeit-Diagramm der Radfahrerin"
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Weg = Fläche unter dem Graphen",
-    "text": "Eine Straßenbahn fährt von Haltestelle A nach Haltestelle B. Ihre Geschwindigkeit ist v(t) = 0,6t − 0,01t² (t in s, v in m/s), die Fahrt dauert 60 s.\n\n[[Animation bimfahrt]]\n\nSpiel die Fahrt ab. **Was haben die grüne Fläche und der Weg der Bim gemeinsam?**\n\n[[Klick]]\n\nSie sind immer gleich groß. Das ist kein Zufall: Aus dem [[Lernpfad: Stammfunktion und unbestimmtes Integral]] weißt du, dass s′(t) = v(t) gilt. Der Weg s ist also eine Stammfunktion von v, und nach dem Hauptsatz ist\n\n~ [[∫ a bis b]] v(t) dt = s(b) − s(a)\n\nder Weg zwischen den Zeitpunkten a und b.\n\n> **Weg aus der Geschwindigkeit**\n> | | Unter­stufe | jetzt |\n> | v | konstant | verän­derlich |\n> | s | v · t | [[∫ a bis b]] v(t) dt |\n> | Fläche | Rechteck | unter dem Graphen |"
+    "text": "Eine Straßenbahn fährt in 60 s von Haltestelle A nach Haltestelle B. Ihre Geschwindigkeit ist v(t) = 0,6t − 0,01t² (t in s, v in m/s).\n\n**Vergleiche die grüne Fläche und den Weg der Bim.** Spiel die Fahrt ab.\n\n[[Animation bimfahrt]]\n\n[[Klick]]\n\nSie sind immer gleich groß.\n\n**Warum ist das so?**\n\n[[Klick]]\n\nAus s′(t) = v(t) folgt: Der Weg s ist eine Stammfunktion von v. Nach dem Hauptsatz gilt:\n\n~ [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁)\n\n> **Weg aus der Geschwindigkeit**\n> | v | Weg | Fläche |\n> | konstant | v · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] v(t) dt | unter dem Graphen |"
    },
    {
     "typ": "text",
     "titel": "Die Fahrt der Bim berechnen",
-    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\nEine Stammfunktion von v ist s(t) = 0,3t² − [[t³ | 300]].\n\n~ s = [[∫ 0 bis 60]] (0,6t − 0,01t²) dt\n~ = s(60) − s(0)\n~ = 1080 − 720 − 0 = 360\n\nDie Haltestellen sind 360 m voneinander entfernt.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Geschwindigkeit wäre eine Bim in derselben Zeit gleich weit gekommen?**\n\n[[Klick]]\n\n360 m in 60 s, also [[360 m | 60 s]] = 6 m/s. Das ist die **mittlere Geschwindigkeit**. In der Animation zeigt der Knopf „Rechteck mit gleicher Fläche“ das Rechteck 6 · 60 = 360. Es ist so groß wie die ganze Fläche unter dem Graphen.\n\n> **Mittlere Geschwindigkeit im Zeitintervall [a; b]**\n> ~ mittlere Geschwindigkeit = [[Weg | Zeit]] = [[1 | b − a]] · [[∫ a bis b]] v(t) dt\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60). Bei einer anderen Variablen als x musst du sie angeben."
+    "text": "**Wie weit sind die beiden Haltestellen voneinander entfernt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nEine Stammfunktion von v(t) = 0,6t − 0,01t² ist s(t) = 0,3t² − [[t³ | 300]].\n\n~ [[∫ 0 bis 60]] v(t) dt = s(60) − s(0)\n~ = (0,3 · 60² − [[60³ | 300]]) − 0\n~ = 1080 − 720\n~ = 360 m\n\n[[Klick]]\n\n**Wie schnell müsste eine Bim gleichmäßig fahren, um in 60 s gleich weit zu kommen?**\n\n[[Klick]]\n\n~ [[360 m | 60 s]] = 6 m/s\n\nDas ist die **mittlere Geschwindigkeit**.\n\n> **Mittlere Geschwindigkeit**\n> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt\n\n**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmin": 0,
+      "xmax": 60,
+      "xstep": 10,
+      "ymin": 0,
+      "ymax": 10,
+      "ystep": 2,
+      "neben": true,
+      "kurven": [
+       {
+        "name": "v",
+        "f": "0.6*x-0.01*x^2",
+        "von": 0,
+        "bis": 60,
+        "fuell": {
+         "von": 0,
+         "bis": 60,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       },
+       {
+        "name": "6 m/s",
+        "f": "6",
+        "von": 0,
+        "bis": 60,
+        "farbe": "#8e24aa",
+        "strich": "7 5"
+       }
+      ],
+      "unter": "Die Fläche unter dem Graphen von v ist so groß wie das Rechteck mit der Höhe 6."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -7816,7 +7853,7 @@
    {
     "typ": "text",
     "titel": "Hinauf und wieder hinunter",
-    "text": "Ein Ball wird mit 15 m/s senkrecht nach oben geworfen und nach 3 s in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist seine Geschwindigkeit v(t) ≈ 15 − 10t (nach oben positiv). **Welchen Wert hat [[∫ 0 bis 3]] v(t) dt, und welchen Weg hat der Ball zurückgelegt?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nBei t = 1,5 s ist v = 0: Dort ist der Ball oben und kehrt um. Danach ist v negativ, er fällt. Mit der Stammfunktion s(t) = 15t − 5t²:\n\n~ [[∫ 0 bis 1,5]] v(t) dt = 22,5 − 11,25 = 11,25\n~ [[∫ 1,5 bis 3]] v(t) dt = 0 − 11,25 = −11,25\n\n[[Klick]]\n\nDas ganze Integral ist 11,25 − 11,25 = 0: Der Ball ist wieder dort, wo er losgeflogen ist. Zurückgelegt hat er 11,25 m hinauf und 11,25 m hinunter, zusammen 22,5 m.\n\n> **Ortsänderung und zurückgelegter Weg**\n> [[∫ a bis b]] v(t) dt ist die **Ortsänderung**: Zeiten mit v(t) < 0 (Bewegung zurück) zählen negativ.\n> Den **zurückgelegten Weg** bekommst du wie bei der Flächenberechnung: an den Nullstellen von v teilen und die Beträge addieren.\n> Bewegt sich der Körper nur in eine Richtung (v ≥ 0), sind beide gleich.",
+    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Was bedeutet es, dass v(t) ab t = 1,5 negativ ist?**\n\n[[Klick]]\n\nDer Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am höchsten Punkt.\n\n[[Klick]]\n\n**Wie weit ist er hinauf und wie weit hinunter geflogen?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\nEine Stammfunktion ist s(t) = 15t − 5t².\n\n~ [[∫ 0 bis 1,5]] v(t) dt = s(1,5) − s(0)\n~ = 11,25 − 0\n~ = 11,25 m\n\n~ [[∫ 1,5 bis 3]] v(t) dt = s(3) − s(1,5)\n~ = 0 − 11,25\n~ = −11,25 m\n\n[[Klick]]\n\n> **Ortsänderung und zurückgelegter Weg**\n> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.\n> **Zurückgelegter Weg:** an den Nullstellen von v teilen und die Beträge der Teilintegrale addieren.\n\n[[Klick]]\n\n**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.",
     "graphs": [
      {
       "x": "t in s",
@@ -7827,6 +7864,7 @@
       "ymin": -20,
       "ymax": 20,
       "ystep": 5,
+      "neben": true,
       "kurven": [
        {
         "name": "v(t) = 15 − 10t",
@@ -7856,26 +7894,27 @@
    {
     "typ": "text",
     "titel": "Von der Beschleunigung zur Geschwindigkeit",
-    "text": "Dasselbe gilt eine Stufe tiefer: Die Beschleunigung a(t) ist die Änderungsrate der Geschwindigkeit. Ein E-Auto fährt mit 5 m/s und beschleunigt dann 8 s lang mit a(t) = 4 − 0,5t (t in s, a in m/s²). **Wie schnell ist es danach?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n~ [[∫ 0 bis 8]] (4 − 0,5t) dt = (32 − 16) − 0 = 16\n\nDie Geschwindigkeit nimmt um 16 m/s zu: 5 + 16 = 21 m/s, das sind 75,6 km/h. Die Einheit passt: m/s² · s = m/s. Die Fläche ist ein Dreieck, auch so geht es: [[8 · 4 | 2]] = 16.\n\n> **Was die Fläche unter dem Graphen bedeutet**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung, s(b) − s(a) | m |\n> | a(t) | Geschwindigkeits­änderung, v(b) − v(a) | m/s |",
+    "text": "Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.\n\nZum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).\n\n[[Grafik 1]]\n\n**Wie schnell ist sie nach 4 s?**\n\n[[Klick]]\n\n**Zunahme der Geschwindigkeit** mit der Stammfunktion 2t − 0,25t²:\n\n~ [[∫ 0 bis 4]] (2 − 0,5t) dt = (2 · 4 − 0,25 · 4²) − 0\n~ = 8 − 4\n~ = 4 m/s\n\n**Geschwindigkeit nach 4 s:**\n\n~ v(4) = v(0) + 4\n~ = 3 + 4\n~ = 7 m/s\n\nDas sind rund 25 km/h.\n\n> **Fläche unter dem Graphen**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung | m |\n> | a(t) | Änderung von v | m/s |",
     "graphs": [
      {
       "x": "t in s",
       "y": "a in m/s²",
       "xmin": 0,
-      "xmax": 10,
+      "xmax": 5,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 5,
-      "ystep": 1,
+      "ymax": 2.5,
+      "ystep": 0.5,
+      "neben": true,
       "kurven": [
        {
-        "name": "a(t) = 4 − 0,5t",
-        "f": "4-0.5*x",
+        "name": "a(t) = 2 − 0,5t",
+        "f": "2-0.5*x",
         "von": 0,
-        "bis": 8,
+        "bis": 4,
         "fuell": {
          "von": 0,
-         "bis": 8,
+         "bis": 4,
          "farbe": "#2ecc71",
          "deck": 0.35
         }
@@ -7897,27 +7936,26 @@
    {
     "typ": "text",
     "titel": "Die Zeit ist gesucht",
-    "text": "Ein Auto bremst von 20 m/s mit v(t) = 20 − 2t (t in s, v in m/s), nach 10 s steht es. **Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\nRechne das Integral mit der oberen Grenze b aus und setz es gleich 75:\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 20b − b²\n~ 20b − b² = 75 | − 75, · (−1)\n~ b² − 20b + 75 = 0\n~ b₁ = 5, b₂ = 15\n\n[[Klick]]\n\nNur b = 5 passt: Nach 10 s steht das Auto, die Formel v(t) = 20 − 2t gilt nur bis dahin. Das Auto hat nach 5 s 75 m zurückgelegt.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b ausrechnen\n> 2. gleich dem vorgegebenen Weg setzen und nach b lösen\n> 3. Lösungen im Sachzusammenhang prüfen (gilt die Formel zu dieser Zeit?)"
+    "text": "Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).\n\n**Nach wie vielen Sekunden hat es 75 m zurückgelegt?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] (20 − 2t) dt = 75\n~ 20b − b² = 75\n\n[[Klick]]\n\nDie quadratische Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.\n\n**Welche Lösung passt?**\n\n[[Klick]]\n\nNur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht mehr.\n\n> **Zeit gesucht**\n> 1. Integral mit der Grenze b gleich dem Weg setzen\n> 2. Gleichung nach b lösen\n> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?\n\n**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b)."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-wi-grenze",
-     "m7-wi-aufzug"
+     "m7-wi-grenze"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ a bis b]] v(t) dt = s(b) − s(a), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | an den Nullstellen von v teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | b − a]] · [[∫ a bis b]] v(t) dt |\n| Beschleunigung | [[∫ a bis b]] a(t) dt = v(b) − v(a), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Technologie:** GeoGebra-CAS Integral(v(t), t, a, b), TI-Nspire ∫(v(t),t,a,b).\n\n**Typische Fehler:** v(b) − v(a) statt Integral gerechnet, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
+    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | an den Nullstellen von v teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Technologie:** GeoGebra-CAS Integral(v(t), t, a, b), TI-Nspire ∫(v(t),t,a,b).\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-wi-st-2aus5",
-     "m7-wi-st-luecke",
+     "m7-wi-aufzug",
      "m7-wi-st-zuord",
      "m7-wi-st-drohne"
     ]

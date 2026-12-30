@@ -110,8 +110,7 @@ const SK_KURZ = {
     ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
   ],
   'v-m7-wegintegrale': [
-    ['Spiel die Fahrt ab. **', '**'],
-    ['In der Animation zeigt der Knopf „Rechteck mit gleicher Fläche“ das Rechteck 6 · 60 = 360. Es ist so groß', 'Das Rechteck 6 · 60 = 360 ist so groß']
+    ' Spiel die Fahrt ab.'
   ],
   'v-m7-volumsintegrale': [
     ' aus der Animation',
@@ -278,6 +277,7 @@ const SK_FOTO = {
   stammfamilie: { neben: true, vor: 1 },
   stammgraph2: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [3] },
   stammregeln: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [2] },
+  bimfahrt: { neben: true, vor: 1, sl: [40], t: 'Oben fährt die Bim von A nach B, unten der Graph ihrer Geschwindigkeit. Die grüne Fläche ist so groß wie der Weg.' },
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
   paramflaeche: { neben: true, sl: [9], t: 'Graph von f(x) = 9 − x², grün die Fläche zwischen Graph und x-Achse.' },
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },

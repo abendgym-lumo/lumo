@@ -5991,7 +5991,7 @@ ANIM.bimfahrt={unter:'Oben fährt die Straßenbahn von Haltestelle A nach Haltes
     g+=abT(Math.max(L+40,Math.min(W-R-40,Xs(s)-25)),yS-36,'s = '+abZ(s,1)+' m',{c:'#1e6b3a',s:14});
     const o=abFeld({W,L,R,T,B,xa:0,xb:60,ya:0,yb:10,xs:10,ys:2,id,ey:'v in m/s',ex:'t in s'});let q=o.s;const X=o.X,Y=o.Y;
     q+=abFlaeche(bimV,X,Y,0,t,id,'#2ecc71',0.4);
-    if(mit)q+=`<rect x="${f1(X(0))}" y="${f1(Y(6))}" width="${f1(X(60)-X(0))}" height="${f1(Y(0)-Y(6))}" fill="#e67e22" fill-opacity=".12" stroke="#d35400" stroke-width="2.2" stroke-dasharray="8 5"/>`+abT(X(1),Y(6)-8,'mittlere Geschwindigkeit 6 m/s',{a:'start',c:'#d35400',s:13});
+    if(mit)q+=`<rect x="${f1(X(0))}" y="${f1(Y(6))}" width="${f1(X(60)-X(0))}" height="${f1(Y(0)-Y(6))}" fill="#8e24aa" fill-opacity=".12" stroke="#8e24aa" stroke-width="2.2" stroke-dasharray="8 5"/>`+abT(X(1),Y(6)-8,'mittlere Geschwindigkeit 6 m/s',{a:'start',c:'#8e24aa',s:13});
     q+=abKurve(bimV,X,Y,0,60,id,'#1f4e9e',3);
     if(t>6)q+=abT(X(t*0.55),Math.min(B-10,Y(bimV(t*0.55))/2+B/2+6),abZ(s,1),{c:'#1e6b3a',s:15});
     q+=abPkt(X(t),Y(v),'#1f4e9e',6);
@@ -5999,7 +5999,7 @@ ANIM.bimfahrt={unter:'Oben fährt die Straßenbahn von Haltestelle A nach Haltes
     pf.textContent='t = '+abZ(t,1)+' s:   v('+abZ(t,1)+') = '+abZ(v,2)+' m/s';
     ps.textContent='grüne Fläche von 0 bis '+abZ(t,1)+(Math.abs(s-Math.round(s*10)/10)<1e-9?' = ':' ≈ ')+abZ(s,1)+',   Weg der Bim: '+abZ(s,1)+' m';
     const end=t>=60-1e-9;pd.className='par-d '+(end?'ok':'eins');
-    pd.textContent=end?'Die Bim steht in Haltestelle B: Sie ist 360 m gefahren, die Fläche unter dem Graphen ist 360.'+(mit?' Das orange Rechteck hat dieselbe Fläche: 6 · 60 = 360.':''):(mit?'Das orange Rechteck (6 m/s · 60 s = 360 m) hat dieselbe Fläche wie die ganze Fläche unter dem Graphen.':'Die grüne Fläche wächst genau so wie der Weg der Bim.')}
+    pd.textContent=end?'Die Bim steht in Haltestelle B: Sie ist 360 m gefahren, die Fläche unter dem Graphen ist 360.'+(mit?' Das violette Rechteck hat dieselbe Fläche: 6 · 60 = 360.':''):(mit?'Das violette Rechteck (6 m/s · 60 s = 360 m) hat dieselbe Fläche wie die ganze Fläche unter dem Graphen.':'Die grüne Fläche wächst genau so wie der Weg der Bim.')}
   mal()}};
 
 /* ---------- patch110: M7 Volumsintegrale (Johannes 25.12., 21:03 und 21:04) ----------
@@ -11573,6 +11573,16 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const newStamm=()=>newBild(4).replace('>f(x)<','>F(x)<').replace('>f′(x)<','>f(x)<').replace('>Graph von f<','>Graph von F<').replace('>Graph von f′<','>Graph von f<');
+/*wurf*/const wurfBild=o=>{let s='';const Y0=300,T=56,G='#1e8449',R='#c0392b',D='#222',yE=o.yE,hx=150;
+ const pf=(x,y1,y2,c)=>{const d=y2<y1?1:-1;return`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2+d*13}" stroke="${c}" stroke-width="4.5"/><path d="M${x} ${y2} l-8 ${d*17} h16 z" fill="${c}"/>`};
+ const b=(x,y,op)=>`<circle cx="${x}" cy="${y}" r="13" fill="#f39c12" stroke="#935116" stroke-width="2" opacity="${op}"/>`;
+ /* Wurfstelle, höchster Punkt */
+ s+=`<line x1="30" y1="${Y0}" x2="${o.w-14}" y2="${Y0}" stroke="#777" stroke-width="2" stroke-dasharray="7 5"/>`+svgT(30,Y0+26,'Abwurfstelle',{s:20,c:D});
+ s+=`<line x1="${hx-24}" y1="${T}" x2="${hx+94}" y2="${T}" stroke="#777" stroke-width="1.4" stroke-dasharray="5 4"/>`+svgT(hx+35,T-22,'höchster Punkt: v = 0',{s:20,a:'middle',c:D});
+ s+=pf(hx,Y0,T,G)+pf(hx+70,T,yE,R)+b(hx+35,T,1)+b(hx,Y0,1)+b(hx+70,yE,0.55);
+ s+=svgT(hx-22,(Y0+T)/2+6,o.auf,{s:21,b:1,a:'end',c:G})+svgT(hx+92,(yE+T)/2+6,o.ab,{s:21,b:1,c:R});
+ if(o.hoehe)s+=`<line x1="${hx+84}" y1="${yE}" x2="${hx+190}" y2="${yE}" stroke="#777" stroke-width="1.4" stroke-dasharray="5 4"/>`+maszPf(hx+176,yE,hx+176,Y0,'#1f4e9e')+svgT(hx+188,(yE+Y0)/2+7,o.hoehe,{s:21,b:1,c:'#1f4e9e'})+svgT(hx+92,yE-8,o.tE,{s:20,c:D});
+ return s};/*wurf-ende*/
 const newBild=neu=>{const X=x=>50+(x+2.5)*98,Y1=y=>114-y*22,Y2=y=>340-y*22,f=x=>x*x*x-3*x,d=x=>3*x*x-3,Y3=y=>554-y*6.5,e=x=>6*x;let s='<clipPath id="nbo"><rect x="50" y="26" width="490" height="176"/></clipPath><clipPath id="nbu"><rect x="50" y="252" width="490" height="176"/></clipPath><clipPath id="nbz"><rect x="50" y="476" width="490" height="156"/></clipPath>';
   const feld=(Y,ey,m=4,st=2)=>{let r='';for(let x=-2;x<=2;x++)r+=`<line x1="${X(x)}" y1="${Y(m)}" x2="${X(x)}" y2="${Y(-m)}" stroke="#e3e3e3"/>`;for(let y=-m;y<=m;y+=st)r+=`<line x1="50" y1="${Y(y)}" x2="540" y2="${Y(y)}" stroke="#e3e3e3"/>`+svgT(44,Y(y)+5,String(y).replace('-','−'),{s:13,a:'end'});
     return r+`<line x1="50" y1="${Y(0)}" x2="546" y2="${Y(0)}" stroke="#222" stroke-width="1.5"/><line x1="${X(0)}" y1="${Y(-m)}" x2="${X(0)}" y2="${Y(m)-6}" stroke="#222" stroke-width="1.5"/>`+[-2,-1,1,2].map(x=>svgT(X(x)+(x<0?-5:5),Y(0)+16,String(x).replace('-','−'),{s:13,a:x<0?'end':'start',bg:'#fff'})).join('')+svgT(546,Y(0)-6,'x',{s:13,a:'end'})+svgT(50,Y(m)-13,ey,{s:13,a:'middle'})};
@@ -12558,6 +12568,8 @@ const BILDER={
    s+=maszPf(H,204,P,204,'#1e8449')+svgT((H+P)/2,196,'5 m',{s:21,b:1,a:'middle',c:'#1e8449'});
    s+=maszPf(H,254,Q,254,'#1e8449')+svgT((H+Q)/2,246,'s(5) = ?',{s:21,b:1,a:'middle',c:'#1e8449'});
    return s}},/*moped-schild*/
+ 'wurf-ball':{neben:true,w:420,h:340,alt:'Ein Ball fliegt von der Abwurfstelle 11,25 m hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er 11,25 m hinunter bis zur Abwurfstelle.',unter:'Der Ball fliegt senkrecht. Zur besseren Übersicht sind Auf und Ab nebeneinander gezeichnet.',svg:()=>wurfBild({w:420,yE:300,auf:'11,25 m',ab:'11,25 m'})},
+ 'wurf-stein':{w:460,h:340,mw:400,alt:'Ein Stein fliegt von der Abwurfstelle hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er. Zum Zeitpunkt t = 3 ist er noch über der Abwurfstelle, gesucht ist seine Höhe.',unter:'Skizze: Auf und Ab sind nebeneinander gezeichnet.',svg:()=>wurfBild({w:460,yE:117,auf:'hinauf',ab:'',hoehe:'Höhe = ?',tE:'t = 3'})},
  newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
@@ -14102,8 +14114,7 @@ const SK_KURZ = {
     ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
   ],
   'v-m7-wegintegrale': [
-    ['Spiel die Fahrt ab. **', '**'],
-    ['In der Animation zeigt der Knopf „Rechteck mit gleicher Fläche“ das Rechteck 6 · 60 = 360. Es ist so groß', 'Das Rechteck 6 · 60 = 360 ist so groß']
+    ' Spiel die Fahrt ab.'
   ],
   'v-m7-volumsintegrale': [
     ' aus der Animation',
@@ -14270,6 +14281,7 @@ const SK_FOTO = {
   stammfamilie: { neben: true, vor: 1 },
   stammgraph2: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [3] },
   stammregeln: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [2] },
+  bimfahrt: { neben: true, vor: 1, sl: [40], t: 'Oben fährt die Bim von A nach B, unten der Graph ihrer Geschwindigkeit. Die grüne Fläche ist so groß wie der Weg.' },
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
   paramflaeche: { neben: true, sl: [9], t: 'Graph von f(x) = 9 − x², grün die Fläche zwischen Graph und x-Achse.' },
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },
