@@ -1879,7 +1879,7 @@ Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. Statt E(X) schreibt man auch μ („mü“).
-> **Bedeutung:** Bei sehr vielen Versuchen erwartet man durchschnittlich E(X) pro Versuch.
+> **Bedeutung:** Auf lange Sicht erwartet man durchschnittlich E(X) pro Versuch.
 
 **Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert der Auszahlungen ein?
 
@@ -2019,7 +2019,7 @@ Man erhält E(X) = 2 und V(X) = 5.""")
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: so viel kann man bei sehr vielen Versuchen durchschnittlich pro Versuch erwarten |
+| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: so viel erwartet man auf lange Sicht durchschnittlich pro Versuch |
 | faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
