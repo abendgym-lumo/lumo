@@ -1,6 +1,7 @@
 /* ---------- Veranschaulichungen (Johannes 30.12., 11:26: „weniger messen, mehr veranschaulichen“, Vorbild E-Scooter M3) ----------
    Eine Bewegung oben, das Diagramm entsteht gleichzeitig darunter oder daneben. Farben überall gleich: Orange = Weg, Blau = Geschwindigkeit.
-   phSzene(box,{h,T,tempo,start,mal(t,fertig,laeuft)→[svg,alt],text(t,fertig)→[Zeile fett, Zeile darunter],wahl:[[Text,fn],…]}): ein Hauptknopf (Start, Pause, Nochmal). */
+   phSzene(box,{h,T,tempo,start,mal(t,fertig,laeuft)→[svg,alt],text(t,fertig)→[Zeile fett, Zeile darunter],wahl:[[Text,fn],…]}): drei Knöpfe mit festem Platz: Start (Weiter, Nochmal), Pause, von vorne.
+   Leertaste nach dem Start = Pause, danach = Weiter (der Fokus wandert mit). Zahlenwerte (t, v) stehen in phAnz-Kästchen immer an derselben Stelle (Johannes 30.12., 23:35). */
 const PH_W='#d35400',PH_V='#1f4e9e',PH_R='#c0392b',PH_G='#1e8449',PH_K='#1b2631';
 function phSzene(box,o){
   box.classList.add('par');const E=(t,c,p)=>{const e=document.createElement(t);e.className=c;p.appendChild(e);return e};
@@ -8,19 +9,46 @@ function phSzene(box,o){
   const T=()=>typeof o.T==='function'?o.T():o.T;let t=0,lauf=false,fertig=false,zt=['',''];
   const setz=(e,i,q)=>{if(zt[i]===q)return;zt[i]=q;e.textContent='';phSub(e,q)};
   const mal=()=>{const[s,al]=o.mal(t,fertig,lauf);gd.innerHTML=`<svg viewBox="0 0 360 ${o.h}" width="360" height="${o.h}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;const q=o.text(t,fertig);setz(pf,0,q[0]);setz(pd,1,q[1])};
-  const kn=()=>{bt.textContent=lauf?'❚❚ Pause':fertig?'↺ Nochmal':t>0?'▶ Weiter':o.start};
+  const aus=(b,x)=>{b.classList.toggle('ph-aus',x);b.setAttribute('aria-disabled',x)};
+  const kn=()=>{kt.textContent=lauf?'▶ läuft …':fertig?'▶ Nochmal':t>0?'▶ Weiter':o.start;aus(bt,lauf);aus(bp,!lauf);aus(bv,!lauf&&!t);bt.classList.toggle('pri',!lauf);bp.classList.toggle('pri',lauf);
+    if(lauf&&document.activeElement===bt)bp.focus({preventScroll:true});else if(!lauf&&document.activeElement===bp)bt.focus({preventScroll:true})};
   const ende=()=>{t=T();lauf=false;fertig=true;mal();kn();o.fertig&&o.fertig()};
   const neu=()=>{t=0;lauf=false;fertig=false;mal();kn()};
-  const los=()=>{if(lauf){lauf=false;mal();kn();return}if(fertig){t=0;fertig=false}if(qgRuhig()){ende();return}
+  const halt=()=>{if(lauf){lauf=false;mal();kn()}};
+  const los=()=>{if(lauf)return;if(fertig){t=0;fertig=false}if(qgRuhig()){ende();return}
     lauf=true;kn();let z0=performance.now();const f=z=>{if(!box.isConnected){lauf=false;return}if(!lauf)return;t+=Math.min(0.1,(z-z0)/1000)*(o.tempo||1);z0=z;if(t>=T()){ende();return}mal();requestAnimationFrame(f)};requestAnimationFrame(f)};
-  const c=animCtl(box),bt=animBtn(c,o.start,los);bt.classList.add('pri');
+  const c=animCtl(box),bt=animBtn(c,'',los),kt=E('span','',E('span','ph-kn',bt)),bp=animBtn(c,'❚❚ Pause',halt),bv=animBtn(c,'↺',()=>{if(t||lauf)neu()});c.classList.add('ph-ctl');
+  kt.parentElement.dataset.lang=o.start.length>9?o.start:'▶ Nochmal';bv.title='Von vorne';bv.setAttribute('aria-label','Von vorne');
   if(o.wahl){const w=animCtl(box);phWahl(w,o.wahl.map(([x,fn])=>[x,()=>{fn();neu()}]),o.akt||0)}
   gd._phT=T;gd._phZeit=q=>{t=Math.min(q,T());fertig=q>=T();lauf=false;mal();kn()};/* für Prüfungen */
   mal();kn()}
+/* Anzeige-Kästchen mit festem Platz: Name links, Zahl und Einheit rechtsbündig, damit beim Mitlaufen nichts wandert */
+const phAnz=(x,w,n,v,e,c,g)=>`<rect x="${x}" y="1" width="${w}" height="22" rx="6" fill="#fff" stroke="${c}" stroke-width="1.3"/>`+svgT(x+6,17,n+' =',{s:g||13.5,b:1,c})+svgT(x+w-6,17,v+' '+e,{s:g||13.5,b:1,a:'end',c});
+const phZ1=v=>(Math.floor(v*10+1e-6)/10).toFixed(1).replace('.',',');/* immer eine Nachkommastelle, damit nichts springt */
+const phAb=(d,s)=>`<g transform="translate(0 ${d})">${s}</g>`;
 /* Pfeil, Rechteck, weicher Text */
 const phPf=(x1,y1,x2,y2,c,w)=>{w=w||3;const L=Math.hypot(x2-x1,y2-y1);if(L<2)return'';const k=Math.min(w*3.2,L),ux=(x2-x1)/L,uy=(y2-y1)/L,a=x2-ux*k,b=y2-uy*k,q=k*0.55;
   return svgL(x1,y1,x2-ux*k*0.7,y2-uy*k*0.7,c,w)+`<path d="M${f1(x2)} ${f1(y2)} L${f1(a-uy*q)} ${f1(b+ux*q)} L${f1(a+uy*q)} ${f1(b-ux*q)} Z" fill="${c}"/>`};
 const phRe=(x,y,w,h,c,o)=>w>0&&h>0?`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"${o||''}/>`:'';
+/* Achsen für die kleinen Merkbox-Diagramme (170 × 140), Ursprung (26 | 118) */
+/* Diagramm mit Steigungsdreieck: art s oder v, Pixel je Einheit kx, ky, Ende der Geraden te, Punkte A und B, vier Achsenzahlen, zwei Namen */
+function phDk(art,kx,ky,te,A,B,z,n,c){const ox=62,oy=214,X=t=>ox+t*kx,Y=u=>oy-u*ky,g=A[1]/A[0];let s='';
+  s+=`<path d="M${f1(X(A[0]))} ${f1(Y(A[1]))} L${f1(X(B[0]))} ${f1(Y(A[1]))} L${f1(X(B[0]))} ${f1(Y(B[1]))} Z" fill="${PH_G}" fill-opacity=".16"/>`;
+  [A,B].forEach((p,i)=>{s+=svgL(X(p[0]),oy,X(p[0]),Y(p[1]),'#777',1.3,'4 4')+svgL(ox,Y(p[1]),X(p[0]),Y(p[1]),'#777',1.3,'4 4')+svgT(X(p[0]),oy+20,z[i],{s:15,b:1,a:'middle',c:'#333'})+svgT(ox-7,Y(p[1])+5,z[2+i],{s:15,b:1,a:'end',c})});
+  s+=phPf(ox,oy+5,ox,14,'#222',1.8)+phPf(ox-5,oy,372,oy,'#222',1.8)+svgT(ox+9,24,art==='s'?'Weg s':'Geschwindigkeit v',{s:15,b:1,c})+svgT(372,oy-9,'Zeit t',{s:15,b:1,a:'end',c:'#333'});
+  s+=svgL(ox,oy,X(te),Y(g*te),c,3.6)+svgL(X(A[0]),Y(A[1]),X(B[0]),Y(A[1]),PH_G,2.8)+svgL(X(B[0]),Y(A[1]),X(B[0]),Y(B[1]),PH_G,2.8);
+  [A,B].forEach(p=>s+=`<circle cx="${f1(X(p[0]))}" cy="${f1(Y(p[1]))}" r="5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`);
+  return s+svgT((X(A[0])+X(B[0]))/2,Y(A[1])+20,n[0],{s:18,b:1,a:'middle',c:PH_G,bg:'#fff'})+svgT(X(B[0])+9,(Y(A[1])+Y(B[1]))/2+6,n[1],{s:18,b:1,c:PH_G})}
+/* Fläche unter der v-t-Linie mit Maßpfeilen daneben: r Rechteck, d Dreieck, b Dreieck beim Bremsen */
+function phFl(art,g,h){const b=art==='b',ox=b?92:34,oy=178,x2=ox+214,y1=art==='r'?84:52,O='#a04000',B='#1f4e9e';let s='';
+  s+=`<path d="${art==='r'?`M${ox} ${oy} V${y1} H${x2} V${oy} Z`:b?`M${ox} ${oy} V${y1} L${x2} ${oy} Z`:`M${ox} ${oy} L${x2} ${y1} V${oy} Z`}" fill="#d35400" fill-opacity=".26"/>`;
+  if(art==='d')s+=svgL(ox,y1,x2,y1,'#777',1.4,'5 5');if(!b)s+=svgL(x2,y1,x2,oy,art==='d'?'#a04000':'#777',art==='d'?1.8:1.4,'5 5');
+  s+=phPf(ox,oy+5,ox,16,'#222',1.8)+phPf(ox-5,oy,372,oy,'#222',1.8)+svgT(ox+9,26,'Geschwindigkeit v',{s:15,b:1,c:B})+svgT(372,oy+20,'Zeit t',{s:15,b:1,a:'end',c:'#333'});
+  s+=art==='r'?svgL(ox,y1,x2,y1,B,3.8):b?svgL(ox,y1,x2,oy,B,3.8):svgL(ox,oy,x2,y1,B,3.8);
+  const mx=art==='r'?(ox+x2)/2:b?ox+70:x2-70,my=art==='r'?136:148;s+=svgT(mx,my-9,'Fläche',{s:16,b:1,a:'middle',c:O})+svgT(mx,my+11,b?'= Bremsweg s':'= Weg s',{s:16,b:1,a:'middle',c:O});
+  s+=maszPf(ox,oy+14,x2,oy+14,'#333',{w:2})+svgT((ox+x2)/2,oy+37,g[0],{s:16,b:1,a:'middle',c:'#333'});
+  const hx=b?ox-15:x2+14;s+=maszPf(hx,oy,hx,y1,B,{w:2});const tx=b?hx-8:hx+9,an=b?'end':'start',ym=(oy+y1)/2;return s+svgT(tx,ym-3,h[0],{s:16,b:1,a:an,c:B})+svgT(tx,ym+17,h[1],{s:16,b:1,a:an,c:B})}
+const phMb=(x,y,c)=>phPf(26,122,26,8,'#222',1.6)+phPf(22,118,158,118,'#222',1.6)+svgT(33,17,y,{s:15,b:1,c})+svgT(158,111,x,{s:15,b:1,a:'end',c:'#333'});
 /* Tom als Strichfigur in SVG, Fußpunkt (x | y): o.hemd, o.haut, o.lauf (Schrittwinkel), o.arme [[x,y],[x,y]] (Hände, relativ zur Schulter), o.mund 'lach'|'o', o.op */
 function phTomS(x,y,s,o){o=o||{};const k=PH_K,h=y-46*s,P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s);let B,A;
   if(o.lauf!=null){const p=o.lauf,u=Math.sin(p)*12,z=Math.max(0,Math.cos(p))*7,w=Math.max(0,-Math.cos(p))*7;B=`M${P(0,-20)} L${P(u*0.45+3,-11)} L${P(u,-z)} M${P(0,-20)} L${P(-u*0.45+3,-11)} L${P(-u,-w)}`;A=`M${P(0,-34)} L${P(-u*0.6,-27)} L${P(-u*0.6+7,-31)} M${P(0,-34)} L${P(u*0.6,-27)} L${P(u*0.6+7,-31)}`}
@@ -29,37 +57,51 @@ function phTomS(x,y,s,o){o=o||{};const k=PH_K,h=y-46*s,P=(a,b)=>f1(x+a*s)+' '+f1
     `<circle cx="${f1(x)}" cy="${f1(h)}" r="${f1(8*s)}" fill="${o.haut||'#fdebd0'}" stroke="${k}" stroke-width="${f1(1.6*s)}"/><path d="M${P(-8,-48)} Q${P(0,-60)} ${P(8,-48)} Q${P(0,-52)} ${P(-8,-48)} Z" fill="${o.haar||'#1b2631'}"/>`+
     `<circle cx="${f1(x+3*s)}" cy="${f1(h)}" r="${f1(1.2*s)}" fill="${k}"/>`+(o.mund==='o'?`<circle cx="${f1(x+3*s)}" cy="${f1(h+4.4*s)}" r="${f1(1.8*s)}" fill="${k}"/>`:`<path d="M${f1(x+0.5*s)} ${f1(h+3.6*s)} q${f1(2.6*s)} ${f1(2.4*s)} ${f1(5*s)} 0" stroke="${k}" stroke-width="${f1(1.3*s)}" fill="none"/>`)+'</g>'}
 
+/* ---------- Grundlagen: warum 1 m/s = 3,6 km/h ist (Johannes 30.12., 23:38). Drei Balken: 1 s, 1 min, 1 h; jeder Balken ist im nächsten ein Sechzigstel ---------- */
+ANIM.kmh={unter:'Tom geht 1 m in jeder Sekunde. Der erste Balken zeigt eine Sekunde, der zweite eine Minute, der dritte eine Stunde. Jeder Balken steckt im nächsten 60-mal.',init(box){
+  const X0=44,B=288,YB=[56,146,236],P=[[0,1.4],[2.2,5],[5.9,8.9]],an=(q,i)=>Math.min(1,Math.max(0,(q-P[i][0])/(P[i][1]-P[i][0])));
+  phSzene(box,{h:310,T:9.2,tempo:1,start:'▶ Losgehen',mal(q,fertig,lauf){const u=[0,1,2].map(i=>an(q,i)),ph=q>=P[2][0]?2:q>=P[1][0]?1:0,sek=ph===2?60+u[2]*3540:ph===1?1+u[1]*59:u[0],n=Math.floor(sek+1e-6),HE='#fdebd0';
+      let s='';
+      for(let i=0;i<=ph;i++){const y=YB[i],vor=i===ph?u[i]:1;if(i)s+=`<path d="M${X0} ${YB[i-1]+14} L${X0+B} ${YB[i-1]+14} L${X0+B/60} ${y} L${X0} ${y} Z" fill="${HE}" opacity=".75"/>`;}
+      for(let i=0;i<3;i++){const y=YB[i],da=i<=ph,vor=i<ph?1:i===ph?u[i]:0;s+=svgT(X0-7,y+12,['1 s','1 min','1 h'][i],{s:13.5,b:1,a:'end',c:da?'#333':'#6b7780'})+phRe(X0,y,B,14,da?'#fff':'#f4f6f7',` stroke="${da?'#aab7b8':'#dfe4e6'}" stroke-width="1"`);
+        if(!da)continue;const w=i?Math.max(i<ph||q>P[i][0]?1:0,Math.floor(vor*60+1e-6))*B/60:vor*B;s+=phRe(X0,y,w,14,PH_W);if(i)for(let k=1;k<60;k++)if(k*B/60<w+0.1)s+=svgL(X0+k*B/60,y+0.7,X0+k*B/60,y+13.3,'#fff',1)}
+      const TX=['1 m','60 · 1 m = 60 m','60 · 60 m = 3600 m = 3,6 km'];for(let i=0;i<3;i++)if(u[i]>=1)s+=abT(X0+B,YB[i]+31,TX[i],{s:15,a:'end',c:'#a04000'});
+      const geht=lauf&&u[ph]<1;s+=phTomS(X0+Math.max(ph?1/60:0,u[ph])*B,YB[ph],0.78,{lauf:geht?q*(ph?13:5):null,arme:fertig?[[-13,-13],[13,-13]]:null});
+      if(fertig)s+=svgT(X0+B-24,YB[2]-20,'Jausenpause!',{s:14,b:1,a:'end',c:'#4a235a',bg:'#fff'});
+      return[phAnz(2,84,'t',n,'s','#333')+phAnz(92,90,'s',n,'m',PH_W)+phAnz(188,88,'v',1,'m/s',PH_V)+phAb(24,s),`Tom geht 1 Meter in jeder Sekunde. ${u[2]>=1?'Nach einer Stunde, das sind 3600 Sekunden, hat er 3600 Meter geschafft, also 3,6 Kilometer.':u[1]>=1?'Nach einer Minute, das sind 60 Sekunden, sind es 60 Meter.':u[0]>=1?'Nach einer Sekunde ist es ein Meter.':'Er steht am Start.'}`]},
+    text(q,fertig){return!q?['Tom geht 1 m in jeder Sekunde','Wie weit kommt er in einer Stunde? Schätze zuerst.']:fertig?['1 m/s = 3,6 km/h','In einer Stunde schafft er 3600 m, das sind 3,6 km.']:q<P[1][0]?['Eine Sekunde: 1 m','So geht er jetzt gleichmäßig weiter.']:q<P[2][0]?['Zeitraffer: eine ganze Minute','Jedes orange Stück ist 1 m. Eine Minute hat 60 Sekunden.']:['Zeitraffer: eine ganze Stunde','Jedes orange Stück ist jetzt eine Minute, also 60 m.']}})}};
+
 /* ---------- Bewegungen 1: Bolt gegen einen Läufer mit gleichbleibendem Tempo ---------- */
 ANIM.sprint={unter:'Usain Bolt (gelb) läuft gegen einen gedachten Läufer (grau), der vom Start bis ins Ziel immer gleich schnell ist. Beide brauchen 9,58 s für 100 m. Unten entsteht gleichzeitig das Weg-Zeit-Diagramm.',init(box){
   const Q=[[0,0,0],[2.89,20,10.4],[4.64,40,11.8],[6.31,60,12.2],[7.92,80,12.3],[9.58,100,11.7]],TE=9.58,VM=100/TE;/* Zwischenzeiten Berlin 2009, dazwischen glatt ergänzt: [t, s, v] */
   const lage=t=>{let i=0;while(i<4&&t>Q[i+1][0])i++;const[a,b]=[Q[i],Q[i+1]],d=b[0]-a[0],u=Math.min(1,(t-a[0])/d),u2=u*u,u3=u2*u;
     return[(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*d*a[2]+(3*u2-2*u3)*b[1]+(u3-u2)*d*b[2],((6*u2-6*u)*a[1]+(3*u2-4*u+1)*d*a[2]+(6*u-6*u2)*b[1]+(3*u2-2*u)*d*b[2])/d]};
   const XB=m=>34+m*2.96;
-  phSzene(box,{h:356,T:TE,tempo:1,start:'▶ Start',mal(t,fertig,lauf){let s=phRe(0,0,360,24,'#eaf2f8')+phRe(0,24,360,92,'#c0694a');
+  phSzene(box,{h:384,T:TE,tempo:1,start:'▶ Start',mal(t,fertig,lauf){let s=phRe(0,0,360,24,'#eaf2f8')+phRe(0,24,360,92,'#c0694a');
       for(const y of[24,70,116])s+=svgL(0,y,360,y,'#fff',2);
       for(let m=0;m<=100;m+=20)s+=svgL(XB(m),24,XB(m),116,m%100?'rgba(255,255,255,.45)':'#fff',m%100?1.4:3.4)+svgT(XB(m),17,m+' m',{s:12,a:'middle',c:'#444'});
       const[sb,vb]=lage(t),sg=VM*t,tz=Math.floor(t*2+1e-9)/2,vz=fertig?lage(TE)[1]:lage(tz)[1];
       s+=phTomS(XB(sb)-4,66,0.78,{hemd:'#f4d03f',haut:'#8d5a3b',lauf:lauf||t>0&&!fertig?sb*0.9:null,arme:fertig?[[-12,-14],[12,-14]]:null})+phTomS(XB(sg)-4,112,0.78,{hemd:'#aab7b8',haar:'#99a3a4',lauf:lauf||t>0&&!fertig?sg*0.9:null,op:0.75});
-      const lb=(v,y,x,c)=>phRe(x<190?262:4,y-15,94,21,'#fff',' rx="6" opacity=".92"')+svgT(x<190?309:51,y,'v = '+abZ(v,1)+' m/s',{s:13.5,b:1,a:'middle',c});if(t>0)s+=lb(vz,44,XB(sb),'#7d6608')+lb(VM,90,XB(sg),'#566573');
+      const anz=phAnz(2,74,'t',fertig?'9,58':phZ1(t),'s','#333',12.5)+phAnz(80,123,'Bolt: v',phZ1(vz+0.05),'m/s','#7d6608',12.5)+phAnz(207,127,'Grau: v',phZ1(VM),'m/s','#566573',12.5);
       const F=lfAx({x0:0,x1:10,y0:0,y1:100,ux:28,uy:1.62,ox:46,oy:314,gx:1,gy:20,lx:2,ly:20,fs:13,xn:'Zeit t in s',yn:'Weg s in m'}),X=F.X,Y=F.Y;s+=F.s;
       if(t>0){s+=svgL(X(0),Y(0),X(t),Y(sg),'#7f8c8d',2.6,'7 5');let d='';for(let u=0;u<t;u+=0.12)d+=(d?'L':'M')+f1(X(u))+' '+f1(Y(lage(u)[0]))+' ';s+=`<path d="${d}L${f1(X(t))} ${f1(Y(sb))}" fill="none" stroke="#b7950b" stroke-width="3.2" stroke-linejoin="round"/>`;
         s+=lfP(X,Y,[t,sg],'#7f8c8d',4.6)+lfP(X,Y,[t,sb],'#b7950b',5.4)}
       if(fertig)s+=abT(X(4.7),Y(61),'immer gleich schnell',{s:13,c:'#566573',a:'end'})+abT(X(5.4),Y(37),'Bolt',{s:15,c:'#7d6608',a:'start'});
-      return[s,`Zwei Läufer auf der 100-Meter-Bahn. ${fertig?'Beide sind nach 9,58 Sekunden im Ziel. Im Weg-Zeit-Diagramm ist der gleichmäßige Läufer eine Gerade, Bolts Linie beginnt flacher und wird dann steiler.':t?`Nach ${abZ(t,1)} Sekunden ist Bolt bei ${Math.round(sb)} Metern, der gleichmäßige Läufer bei ${Math.round(sg)} Metern.`:'Sie stehen am Start.'}`]},
+      return[anz+phAb(28,s),`Zwei Läufer auf der 100-Meter-Bahn. ${fertig?'Beide sind nach 9,58 Sekunden im Ziel. Im Weg-Zeit-Diagramm ist der gleichmäßige Läufer eine Gerade, Bolts Linie beginnt flacher und wird dann steiler.':t?`Nach ${abZ(t,1)} Sekunden ist Bolt bei ${Math.round(sb)} Metern, der gleichmäßige Läufer bei ${Math.round(sg)} Metern.`:'Sie stehen am Start.'}`]},
     text(t,fertig){if(fertig)return['Beide nach 9,58 s im Ziel: gleiche mittlere Geschwindigkeit','Bolt startet langsamer (Linie flach) und ist dann schneller (Linie steil). Je steiler die Linie, desto schneller.'];
       if(!t)return['Bolt gegen „immer 10,4 m/s“','Wer ist in der Mitte der Strecke vorne? Was glaubst du?'];const m=Math.floor(t+1e-9);return[m?`Nach ${m} s: Bolt ${Math.round(lage(m)[0])} m, der andere ${Math.round(VM*m)} m`:'Los!',m<3?'Bolt muss erst in Schwung kommen.':m<7?'Bolt ist jetzt schneller, aber noch hinten.':'Bolt holt auf.']}})}};
 
 /* ---------- Bewegungen 1: E-Scooter (gleichförmig) und Auto (anfahren), jeweils mit s-t- oder v-t-Diagramm ---------- */
 function phFahrt(box,art,dia){const G=art==='gleich',T=G?10:6,V=5,A=2,S=t=>G?V*t:A*t*t/2,U=t=>G?V:A*t,XR=m=>G?50+m*5.6:44+m*8,ux=G?28:44;
   const wer=G?'Mia':'Tom',hs=G?150:144,hv=G?112:120,oy=dia==='s'?132+hs:132+hv;
-  phSzene(box,{h:oy+38,T,tempo:G?1.25:0.8,start:'▶ Losfahren',mal(t,fertig,lauf){const st=S(t),px=XR(st),n=Math.floor(t+1e-9);
+  phSzene(box,{h:oy+66,T,tempo:G?1.25:0.8,start:'▶ Losfahren',mal(t,fertig,lauf){const st=S(t),px=XR(st),n=Math.floor(t+1e-9);
       let s=phRe(0,0,360,66,'#eaf2f8')+phRe(0,66,360,20,'#aab7b8');for(let i=0;i<=7;i++)s+=svgL(10+i*50,76,32+i*50,76,'#fff',2);
       s+=phRe(XR(0),72,px-XR(0),8,PH_W);
       for(let i=0;i<=n;i++)s+=svgL(XR(S(i)),67,XR(S(i)),88,PH_K,2);
       for(let i=1;i<=n;i++){const d=S(i)-S(i-1);s+=svgT((XR(S(i))+XR(S(i-1)))/2-(d<2?9:0),101,abZ(d)+' m',{s:12.5,a:'middle',b:1,c:PH_W})}
       if(lauf)for(let i=0;i<3;i++){const l=G?13:3+U(t)*1.6;s+=svgL(px-30-i*4,30+i*9,px-30-i*4-l,30+i*9,'#7f8c8d',1.6)}
       s+=G?lfScooter(px,58,0.85,-st*1.4):lfAuto(px,70,0.86,-st*1.2);
-      const re=px<190;s+=svgT(re?332:8,20,`t = ${abZ(Math.floor(t*10+1e-6)/10,1)} s`,{s:15,b:1,a:re?'end':'start',c:'#333'})+svgT(re?332:8,40,`v = ${abZ(G?V:Math.floor(U(t)+1e-6),0)} m/s`,{s:15,b:1,a:re?'end':'start',c:PH_V});
+      const anz=phAnz(2,74,'t',phZ1(t),'s','#333')+phAnz(82,92,'v',abZ(G?V:Math.floor(U(t)+1e-6),0),'m/s',PH_V);
       let F,X,Y;
       if(dia==='s'){F=G?lfAx({x0:0,x1:10,y0:0,y1:50,ux,uy:3,ox:46,oy,gx:1,gy:10,lx:1,ly:10,fs:13,xn:'Zeit t in s',yn:'Weg s in m'}):lfAx({x0:0,x1:6,y0:0,y1:40,ux,uy:3.6,ox:46,oy,gx:1,gy:10,lx:1,ly:10,fs:13,xn:'Zeit t in s',yn:'Weg s in m'});X=F.X;Y=F.Y;s+=F.s;
         for(let i=1;i<=n;i++)s+=svgL(X(i),Y(0)-1,X(i),Y(S(i)),'#f5cba7',6).replace('round','butt');
@@ -72,8 +114,9 @@ function phFahrt(box,art,dia){const G=art==='gleich',T=G?10:6,V=5,A=2,S=t=>G?V*t
         const fl=(a,b,k)=>`<path d="M${f1(X(a))} ${f1(Y(0))} L${f1(X(a))} ${f1(Y(U(a)))} L${f1(X(b))} ${f1(Y(U(b)))} L${f1(X(b))} ${f1(Y(0))} Z" fill="${PH_W}" fill-opacity="${k}" stroke="#fff" stroke-width="1.6"/>`;
         for(let i=0;i<n;i++)s+=fl(i,i+1,0.36);if(t>n)s+=fl(n,t,0.75);
         for(let i=0;i<n;i++){const d=S(i+1)-S(i),h=Y(U(i+0.5)/2);s+=!G&&i===0?abT(X(0.5),Y(2.6),'1 m',{s:13,c:PH_W}):abT(X(i+0.5)+(G?0:2),h+5,abZ(d)+' m',{s:G?12:13,c:'#a04000'})}
-        if(t>0)s+=svgL(X(0),Y(U(0)),X(t),Y(U(t)),PH_V,3.4);s+=lfP(X,Y,[t,U(t)],PH_V,5.4)}
-      return[s,`${G?'Mia fährt mit dem E-Scooter gleichmäßig 5 Meter pro Sekunde.':'Ein Auto fährt aus dem Stand an, in jeder Sekunde wird es um 2 Meter pro Sekunde schneller.'} Nach ${abZ(Math.floor(t),0)} Sekunden: Weg ${abZ(S(Math.floor(t)),0)} Meter, Geschwindigkeit ${abZ(U(Math.floor(t)),0)} Meter pro Sekunde. ${dia==='s'?(G?'Das Weg-Zeit-Diagramm ist eine Gerade.':'Das Weg-Zeit-Diagramm wird immer steiler, eine Parabel.'):(G?'Das Geschwindigkeit-Zeit-Diagramm ist eine waagrechte Linie, die Fläche darunter ist der Weg.':'Das Geschwindigkeit-Zeit-Diagramm ist eine steigende Gerade, die Dreiecksfläche darunter ist der Weg.')}`]},
+        if(t>0)s+=svgL(X(0),Y(U(0)),X(t),Y(U(t)),PH_V,3.4);s+=lfP(X,Y,[t,U(t)],PH_V,5.4);
+        if(fertig&&!G)s+=svgL(X(2),Y(4),X(2),Y(10),PH_G,2.4)+svgL(X(2),Y(10),X(5),Y(10),PH_G,2.4)+lfP(X,Y,[2,4],PH_G,4)+lfP(X,Y,[5,10],PH_G,4)+abT(X(2)-6,Y(7)+5,'Δv = 6 m/s',{s:14,a:'end',c:PH_G})+abT(X(3.5),Y(10)-6,'Δt = 3 s',{s:14,c:PH_G})}
+      return[anz+phAb(28,s),`${G?'Mia fährt mit dem E-Scooter gleichmäßig 5 Meter pro Sekunde.':'Ein Auto fährt aus dem Stand an, in jeder Sekunde wird es um 2 Meter pro Sekunde schneller.'} Nach ${abZ(Math.floor(t),0)} Sekunden: Weg ${abZ(S(Math.floor(t)),0)} Meter, Geschwindigkeit ${abZ(U(Math.floor(t)),0)} Meter pro Sekunde. ${dia==='s'?(G?'Das Weg-Zeit-Diagramm ist eine Gerade.':'Das Weg-Zeit-Diagramm wird immer steiler, eine Parabel.'):(G?'Das Geschwindigkeit-Zeit-Diagramm ist eine waagrechte Linie, die Fläche darunter ist der Weg.':'Das Geschwindigkeit-Zeit-Diagramm ist eine steigende Gerade, die Dreiecksfläche darunter ist der Weg.')}`]},
     text(t,fertig){const n=Math.floor(t+1e-9);
       if(G&&dia==='s')return!t?['Mia fährt mit 5 m/s an der Startlinie vorbei','Bei t = 0 beginnt die Uhr zu laufen. Wie wird das Diagramm aussehen? Skizziere es zuerst.']:fertig?['Steigung: 15 m : 3 s = 5 m/s','Jede Sekunde kommen 5 m dazu, darum ist das Diagramm eine Gerade.']:[n?`Nach ${n} s: ${n} · 5 m = ${5*n} m`:'Die Uhr läuft','Der orange Balken ist genau so viel Weg wie der orange Streifen auf der Straße.'];
       if(G)return!t?['Dieselbe Fahrt, jetzt mit der Geschwindigkeit','Der blaue Punkt zeigt den Tacho. Achte auf die Fläche unter der blauen Linie.']:fertig?['Fläche: 5 m/s · 10 s = 50 m','Die Fläche unter der v-t-Linie ist der zurückgelegte Weg.']:[n?`Nach ${n} s: ${n} · 5 m = ${5*n} m`:'Die Uhr läuft','Der Tacho zeigt immer 5 m/s. Jede Sekunde kommt ein gleich großes Kästchen dazu.'];
@@ -101,7 +144,7 @@ ANIM.bremsen={unter:'50 m vor dem Auto steht ein Reh. Nach 1 s Schrecksekunde br
       const reh=phReh(rx,ry,0.78,{gross:t>0.5&&!steht,sprung:u>0&&u<1});if(u>0)s+=reh;
       s+=lfAuto(pf-24,83,0.86,-st*1.1);if(u<=0)s+=reh;
       if(t>1&&!steht)s+=svgT(pf-52,46,'quietsch!',{s:14,b:1,a:'middle',c:PH_R,r:-8});if(steht)s+=svgT(knapp?190:XR(50)-2,knapp?42:28,knapp?'Das war knapp!':'Puh!',{s:15,b:1,a:'middle',c:'#4a235a'});
-      if(t>0)s+=svgT(8,20,`v = ${Z(Math.ceil(U(t)*2-1e-6)/2)} km/h`,{s:15,b:1,c:PH_V});
+      s+=phAnz(2,106,'v',Z(Math.ceil(U(t)*2-1e-6)/2),'km/h',PH_V);
       const F=lfAx({x0:0,x1:4,y0:0,y1:25,ux:72,uy:5.6,ox:46,oy:290,gx:1,gy:5,lx:1,ly:5,fs:13,xn:'Zeit t in s',yn:'Geschwindigkeit v in m/s'}),X=F.X,Y=F.Y;s+=F.s;
       s+=phRe(X(0),Y(v0),X(Math.min(t,1))-X(0),Y(0)-Y(v0),GE,' fill-opacity=".45"');if(t>1){const b=Math.min(t,te);s+=`<path d="M${f1(X(1))} ${f1(Y(0))} L${f1(X(1))} ${f1(Y(v0))} L${f1(X(b))} ${f1(Y(U(b)))} L${f1(X(b))} ${f1(Y(0))} Z" fill="${PH_R}" fill-opacity=".38"/>`}
       const w=v0===25?20:25;if(alt[w])s+=`<path d="M${f1(X(0))} ${f1(Y(w))} L${f1(X(1))} ${f1(Y(w))} L${f1(X(1+w/10))} ${f1(Y(0))}" fill="none" stroke="#777" stroke-width="1.8" stroke-dasharray="5 4"/>`;
@@ -129,7 +172,7 @@ ANIM.hammerfeder={unter:'Links die Erde mit Luft, rechts der Mond ohne Luft. Auf
       s+=HA(215,Y(hM)-16)+FE(326,Y(hM)-17,0);
       if(t>=tH)s+=svgT(34,Y(0)+18,'0,5 s',{s:13,b:1,a:'middle',c:PH_K});if(t>=tF)s+=svgT(140,Y(0)+18,'über 1,5 s',{s:13,b:1,a:'middle',c:PH_K});if(t>=tH&&t<tH+0.35)s+=svgT(36,Y(0)-36,'klong!',{s:14,b:1,a:'middle',c:PH_R});
       if(t>=tM)s+=svgT(215,Y(0)+18,'1,2 s',{s:13,b:1,a:'middle',c:PH_K})+svgT(326,Y(0)+18,'1,2 s',{s:13,b:1,a:'middle',c:PH_K});
-      s+=svgT(180,278,'Zeit: '+abZ(Math.floor(t*10+1e-6)/10,1)+' s',{s:15,b:1,a:'middle',c:'#333'});
+      s+=svgT(180,278,'Zeit: '+phZ1(t)+' s',{s:15,b:1,a:'middle',c:'#333'});
       return[s,`Hammer und Feder fallen auf der Erde und auf dem Mond. ${fertig?'Auf der Erde war der Hammer lange vor der Feder am Boden, auf dem Mond kamen beide gleichzeitig nach 1,2 Sekunden an.':t?'Sie fallen gerade.':'Beide werden noch gehalten.'}`]},
     text(t,fertig){return!t?['Hammer und Feder, einmal mit Luft, einmal ohne','Wo kommen beide gleichzeitig an? Was glaubst du?']:fertig?['Ohne Luft fallen Hammer und Feder gleich schnell','Auf der Erde bremst die Luft die leichte Feder. Auf dem Mond fällt alles langsamer, aber Hammer und Feder gleich.']:t<tH?['Losgelassen!','Der Hammer ist rund 40-mal so schwer wie die Feder.']:t<tM?['Auf der Erde ist der Hammer schon unten','Die Feder schwebt noch. Und auf dem Mond?']:['Auf dem Mond: beide gleichzeitig unten','Ohne Luft wird die Feder nicht gebremst.']}})}};
 
@@ -193,7 +236,7 @@ ANIM.wurfpaar={unter:'Mia lässt den blauen Ball fallen und wirft im selben Mome
       s+=`<ellipse cx="${f1(X(v0*t))}" cy="272" rx="9" ry="3.6" fill="#7b241c" opacity=".55"/>`+B(XA,Y(h)-re,PH_V,re)+B(X(v0*t),Y(h)-re,PH_R,re);
       if(!fertig&&t>0.05)s+=phPf(X(v0*t),Y(h)-re,X(v0*t)+v0*8,Y(h)-re,PH_R,2.6)+phPf(X(v0*t),Y(h)-re,X(v0*t),Y(h)-re+t*34,PH_V,2.6)+phPf(XA,Y(h)-re,XA,Y(h)-re+t*34,PH_V,2.6);
       if(fertig)s+=svgT(XA+2,Y(0)-26,'plopp!',{s:14,b:1,a:'middle',c:PH_V,bg:'#eaf2f8'})+svgT(X(v0)+(v0>5?-14:0),Y(0)-26,'plopp!',{s:14,b:1,a:'middle',c:PH_R,bg:'#eaf2f8'})+svgT((X(0)+X(v0))/2,293,v0+' m',{s:14,b:1,a:'middle',c:'#7b241c'});
-      s+=svgT(332,20,`t = ${abZ(Math.floor(t*10+1e-6)/10,1)} s`,{s:15,b:1,a:'end',c:'#333'})+(t>0?'':svgT(332,40,'Höhe 5 m',{s:14,a:'end',c:'#333'}));
+      s+=svgT(332,20,`t = ${phZ1(t)} s`,{s:15,b:1,a:'end',c:'#333'})+(t>0?'':svgT(332,40,'Höhe 5 m',{s:14,a:'end',c:'#333'}));
       return[s,`Balkon in 5 Metern Höhe. Der blaue Ball fällt senkrecht, der rote wird mit ${v0} Metern pro Sekunde waagrecht geworfen. ${fertig?`Beide landen gleichzeitig nach 1 Sekunde, der rote ${v0} Meter weiter weg.`:'Beide sind in jedem Moment gleich hoch.'}`]},
     text(t,fertig){return!t?['Welcher Ball ist zuerst unten?','Entscheide dich, dann drück auf den Knopf.']:fertig?[`Beide nach 1 s unten, der rote ${v0} m weiter weg`,v0===4?'Probiere ein anderes Tempo: Ändert sich die Fallzeit?':v0===2?'Langsamer geworfen: gleiche Fallzeit, halbe Weite.':'Kräftiger geworfen: gleiche Fallzeit, größere Weite.']:['In jedem Moment gleich hoch','Der blaue Pfeil (nach unten) wird bei beiden gleich länger, der rote (zur Seite) bleibt gleich lang.']}})}};
 
@@ -209,6 +252,6 @@ ANIM.wurfdrei={unter:'Tom schießt drei Bälle gleichzeitig mit 10 m/s ab: 30° 
         s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1]-(te>=b.T?5:0))}" r="6" fill="${b.c}"/>`}
       if(t>0.75)s+=abT(X(4.33),Y(1.25)+20,'30°',{s:15,c:PH_G})+abT(X(5),Y(2.5)-8,'45°',{s:15,c:PH_R})+abT(X(3.2),Y(3.75)+(t>1.3?-8:-8),'60°',{s:15,c:PH_V});
       if(t>=L[0].T)s+=svgT(X(8.66)-4,212,'8,7 m',{s:14,b:1,a:'middle',c:'#145a32'});if(t>=L[1].T)s+=svgT(X(10)+6,212,'10 m',{s:14,b:1,a:'middle',c:PH_R});
-      s+=svgT(332,20,`t = ${abZ(Math.floor(t*10+1e-6)/10,1)} s`,{s:15,b:1,a:'end',c:'#333'});
+      s+=svgT(332,20,`t = ${phZ1(t)} s`,{s:15,b:1,a:'end',c:'#333'});
       return[s,`Drei schiefe Würfe mit 10 Metern pro Sekunde. ${fertig?'45 Grad: 10 Meter weit. 30 Grad und 60 Grad: beide 8,7 Meter weit, der steile Wurf ist aber länger in der Luft.':t?'Die Bälle fliegen.':'Pfeile zeigen die Abwurfrichtungen 30, 45 und 60 Grad.'}`]},
     text(t,fertig){return!t?['Drei Bälle, gleich schnell abgeschossen','Welcher fliegt am weitesten? Welcher ist am längsten in der Luft?']:fertig?['Am weitesten: 45°. Gleich weit: 30° und 60°','Der steile Wurf (60°) landet an derselben Stelle wie der flache (30°), aber erst nach 1,7 s statt nach 1 s.']:t<1?['Alle drei sind in der Luft','Der steile Ball steigt am höchsten.']:t<1.42?['30° ist nach 1 s gelandet: 8,7 m','Der flache Ball ist als Erster unten.']:['45° ist nach 1,4 s gelandet: 10 m','Der steile Ball ist noch in der Luft.']}})}};

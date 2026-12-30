@@ -112,7 +112,9 @@ Faradays Idee: Eine Ladung verändert den Raum um sich herum, sie erzeugt ein **
 
 > **Elektrische Feldstärke:** Kraft auf eine positive Probeladung von 1 C.
 > ~ E = F / Q    bzw.    F = Q · E
-> Einheit N/C = V/m. E ist ein Vektor und zeigt in Richtung der Kraft auf eine positive Ladung. Feld einer Punktladung: E = k · Q / r².
+> Einheit N/C = V/m. E ist ein Vektor und zeigt in Richtung der Kraft auf eine positive Ladung.
+> **Feld einer Punktladung:**
+> ~ E = k · Q / r²
 
 [[Bild ph-feldbilder]]
 

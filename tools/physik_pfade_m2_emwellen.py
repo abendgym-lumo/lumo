@@ -188,7 +188,9 @@ T('Messstation: Jeder Körper strahlt', """**Ein Tisch strahlt, eine Glühbirne 
 > ~ λ_max = b / T    mit b = 2,9 · 10⁻³ K·m
 > **Stefan-Boltzmann-Gesetz:** Je heißer, desto mehr Leistung, und zwar mit T⁴.
 > ~ P = σ · A · T⁴    mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴)
-> Doppelte Temperatur (in Kelvin!): sechzehnfache Leistung. Netto gegen die Umgebung: P = σ · A · (T_K⁴ − T_U⁴).
+> Doppelte Temperatur (in Kelvin!): sechzehnfache Leistung.
+> Netto gegen die Umgebung:
+> ~ P = σ · A · (T_K⁴ − T_U⁴)
 
 | Körper | λ_max und Spektrum |
 | Tisch, 300 K | 10 µm, nur Infrarot (blau ist er nur im reflektierten Licht) |

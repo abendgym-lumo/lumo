@@ -61,7 +61,8 @@ Vierfache Länge, doppelte Schwingungsdauer: T wächst mit der **Wurzel** aus l.
 
 > **Fadenpendel:**
 > ~ T = 2π · √(l / g)
-> l ist die Länge bis zum Schwerpunkt des Pendelkörpers. Mit l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).
+> l ist die Länge bis zum Schwerpunkt des Pendelkörpers.
+> Beispiel l = 1 m: T = 6,28 · √(0,1) ≈ 2,0 s (das „Sekundenpendel“, eine Sekunde pro Halbschwingung).
 
 **Einen Planeten mit einer Schnur vermessen:** Stellt man die Formel um, bekommt man g = 4π² · l / T². Eine Astronautin lässt auf dem Mars einen Stein an einer 1 m langen Schnur pendeln und stoppt T = 3,26 s: g = 39,5 · 1 : 10,6 ≈ **3,7 m/s²**. Je länger das Pendel und je mehr Schwingungen man stoppt, desto genauer. Bei T aus 10 Schwingungen ist der Stoppfehler von 0,2 s nur noch 0,02 s pro Schwingung, also 1 %; weil T quadriert wird, 2 % bei g.
 
@@ -73,7 +74,9 @@ T('Harmonisch: Schwingung und Kreisbewegung', """Beleuchtet man eine Kugel, die 
 
 > **Harmonische Schwingung:**
 > ~ y(t) = r · sin(ω · t)
-> mit der Amplitude r und der Kreisfrequenz ω = 2π / T = 2π · f (dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung). Eine Schwingung ist harmonisch, wenn die **rücktreibende Kraft proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft (lineares Kraftgesetz, wie bei der Feder F = k · x).
+> r ist die Amplitude, ω die Kreisfrequenz (dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung):
+> ~ ω = 2π / T = 2π · f
+> Eine Schwingung ist harmonisch, wenn die **rücktreibende Kraft proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft (lineares Kraftgesetz, wie bei der Feder F = k · x).
 
 [[Bild ph-fadenpendel]]
 

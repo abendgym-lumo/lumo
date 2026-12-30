@@ -39,7 +39,9 @@ Doppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung. Z
 
 > **2. Newtonsches Gesetz (dynamisches Grundgesetz):**
 > ~ F = m · a
-> Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt: 1 N = 1 kg · m/s². Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).
+> Kraft in Newton (N), Masse in kg, Beschleunigung in m/s². **1 N** ist die Kraft, die 1 kg mit 1 m/s² beschleunigt:
+> ~ 1 N = 1 kg · m/s²
+> Das ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).
 
 **Beispiel Straßenbahn:** Eine Bim (40 t = 40 000 kg) fährt in 10 s von 0 auf 36 km/h (10 m/s) an, also a = 10 : 10 = 1 m/s². Kraft: F = 40 000 · 1 = **40 000 N**. Zum Vergleich: Ein Auto (1200 kg) mit derselben Beschleunigung braucht nur 1200 N.
 
@@ -173,7 +175,9 @@ Ob sich etwas dreht, entscheidet nicht die Kraft allein, sondern Kraft mal Hebel
 
 > **Drehmoment:**
 > ~ M = F · r
-> F ist die Kraft, r der Abstand ihrer Wirkungslinie von der Drehachse (Hebelarm), Einheit N·m. **Gleichgewicht**, wenn das Drehmoment links gleich dem Drehmoment rechts ist (Hebelgesetz): F₁ · r₁ = F₂ · r₂.
+> F ist die Kraft, r der Abstand ihrer Wirkungslinie von der Drehachse (Hebelarm), Einheit N·m.
+> **Gleichgewicht**, wenn das Drehmoment links gleich dem Drehmoment rechts ist (Hebelgesetz):
+> ~ F₁ · r₁ = F₂ · r₂
 
 Tom: 400 N · 1,5 m = 600 N·m. Mia mit 600 N muss also bei 1 m sitzen, mit 300 N bei 2 m, mit 800 N bei 0,75 m.
 

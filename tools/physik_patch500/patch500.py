@@ -18,7 +18,7 @@ if KB in s:
     a = s.index(KB); s = s[:a] + B + s[s.index(EB) + len(EB):]
 else:
     mb = ' /* M4 Normalvektorform und Geradengleichung (patch129) */'; assert s.count(mb) == 1, 'Marke BILDER'; s = s.replace(mb, B + mb)
-CSS = '''/* patch500 */sub.pt{font-size:.72em;line-height:0;vertical-align:-.28em}.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
+CSS = '''/* patch500 */sub.pt{font-size:.72em;line-height:0;vertical-align:-.28em}.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}.merke .ptab:has(.tskz[style*="172px"]){width:100%;max-width:620px;margin-left:auto;margin-right:auto;table-layout:fixed}.merke .ptab:has(.tskz[style*="172px"]) :is(th,td){background:#fff;font-weight:400;text-align:center;white-space:normal}.merke .ptab:has(.tskz[style*="172px"]) tr:first-child>*{font-weight:700;background:var(--pan2)}.merke.merke .ptab.ptab .tskz[style*="172px"]{max-width:172px!important}.merke.merke .ptab.ptab:has(.tskz[style*="330px"]){width:100%;table-layout:fixed;border:0}.merke.merke .ptab.ptab:has(.tskz[style*="330px"]) :is(td,th,tr){background:none;border:0}.merke.merke .ptab.ptab .tskz[style*="330px"]{width:330px;max-width:min(330px,100%)!important}.ph-ctl button{min-width:44px;font-weight:600}.ph-kn{display:inline-grid}.ph-kn>span,.ph-kn::after{grid-area:1/1}.ph-kn::after{content:attr(data-lang);visibility:hidden;height:0;overflow:hidden}.anim-ctl button.ph-aus{opacity:.45;cursor:default}html.agfrei .anim.frei:not(.anim-gross){position:relative}html.agfrei .anim.frei:not(.anim-gross) .ph-ctl .anim-gb{position:static;margin-left:auto;min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;border-width:1.5px}@media(max-width:520px){.ph-ctl .gb-t{display:none}}html.agfrei .anim.frei:not(.anim-gross)>.anim-gb{position:static;display:block;margin:0 0 6px auto;min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;border-width:1.5px}html.agfrei .anim-gross.frei{font-size:clamp(17px,1.8vw,44px)}html.agfrei .anim-gross.frei .par-info{font-size:.85em}@media(max-width:700px){html.agfrei .anim.anim-gross.frei{padding-bottom:66px}html.agfrei .anim.anim-gross.frei .par-info{margin-right:0}}html:has(.anim-gross.frei){overflow:hidden}@media print{.anim-gb.anim-gb{display:none!important}}
 '''
 if '/* patch500 */' in s:
     s = re.sub(r'/\* patch500 \*/[^\n]*\n', lambda m: CSS, s, count=1)
@@ -42,4 +42,30 @@ if '/* patch500 tief */' in s:
 else:
     a = 'const rT=h=>pktNW(absU(rT0(h))),'; assert s.count(a) == 1, 'Marke rT'; s = s.replace(a, TIEF + 'const rT=h=>phTief(pktNW(absU(rT0(h)))),')
     a = '${o.bg?4:0}">${t}</text>`;'; assert s.count(a) == 1, 'Marke svgT'; s = s.replace(a, '${o.bg?4:0}">${svTief(t)}</text>`;')
+# Vollbild-Knopf an jeder Animation, auch ohne Präsentieren (Johannes 30.12., 23:35). Nur auf der Physik-Seite (html.agfrei, .anim.frei).
+def ers(a, b, n=1):
+    global s
+    if b in s and (a not in b or s.count(b) == n): return
+    assert s.count(a) == n, (s.count(a), a[:80]); s = s.replace(a, b)
+if '/* patch500 vollbild */' not in s:
+    a = s.index('.praes .anim{position:relative}.praes .anim .anim-gb{'); b = s.index('/* patch_skizze_praes */', a)
+    s = s[:a] + s[a:b].replace('.praes .anim', ':is(.praes,.agfrei) .anim') + s[b:]
+    ers("function animGrossKnopf(el){if(!el.closest('.praes')||!el.showPopover)return;const b=document.createElement('button');b.type='button';b.className='anim-gb';",
+        "/* patch500 vollbild */if(window.LZFACH==='Physik')document.documentElement.classList.add('agfrei');\n"
+        "function animGrossKnopf(el){const frei=!el.closest('.praes');if(frei&&window.LZFACH!=='Physik'||!el.showPopover)return;if(frei)el.classList.add('frei');const b=document.createElement('button');b.type='button';b.className='anim-gb';")
+    ers("aGrossZu():aGrossAuf(el));el.prepend(b);aGrossText(b,false)}\n/* patch_skizze_praes", "aGrossZu():aGrossAuf(el));const z=frei&&el.querySelector('.ph-ctl');z?z.append(b):el.prepend(b);aGrossText(b,false)}\n/* patch_skizze_praes")
+    ers("  b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':'Animation vergrößern')}",
+        "  const frei=b.closest('.anim')?.classList.contains('frei');b.innerHTML=auf?'✕ Verkleinern':frei?'⤢<span class=\"gb-t\"> Vollbild</span>':'⤢';b.title=auf?(frei?'Zurück zum Lernpfad (Esc)':'Zurück zur Folie (Esc)'):'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':frei?'Animation im Vollbild':'Animation vergrößern')}")
+    ers("function aGrossAuf(el){if(aGross())return;const pr=el.closest('.praes'),b=el.querySelector('.anim-gb');\n  el._y=pr.scrollTop;",
+        "function aGrossAuf(el){if(aGross())return;const frei=el.classList.contains('frei'),pr=el.closest('.praes')||document.body,b=el.querySelector('.anim-gb');\n  el._y=frei?window.scrollY:pr.scrollTop;")
+    ers("  aGrossText(b,true);aGrossPass();b.focus({preventScroll:true})}",
+        "  aGrossText(b,true);aGrossPass();b.focus({preventScroll:true});if(frei){aGrossFrei=el;requestAnimationFrame(()=>requestAnimationFrame(aGrossPass));if(!document.fullscreenElement)document.documentElement.requestFullscreen?.()?.then(()=>{el._fs=true;if(aGross()!==el)document.exitFullscreen().catch(()=>{})}).catch(()=>{})}}\n"
+        "/* ohne Präsentieren: Esc, Vollbild-Ende oder ein neu gezeichneter Lernpfad schließen die große Ansicht */\n"
+        "let aGrossFrei=null;const aGrossRest=()=>{const el=aGrossFrei;if(!el||el.isConnected)return;aGrossFrei=null;el._inert.forEach(x=>{x.inert=false});if(el._fs&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};\n"
+        "document.addEventListener('keydown',e=>{if(aGrossFrei&&e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();aGrossZu()}});\n"
+        "document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&aGrossFrei?._fs)aGrossZu()});")
+    ers("aGrossText(b,false);b.focus({preventScroll:true});el.closest('.praes').scrollTop=el._y}",
+        "aGrossText(b,false);b.focus({preventScroll:true});if(!el.classList.contains('frei')){el.closest('.praes').scrollTop=el._y;return}\n"
+        "  aGrossFrei=null;const y=el._y,hin=()=>window.scrollTo({top:y,behavior:'instant'});hin();if(el._fs&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(el._fs)window.addEventListener('resize',()=>requestAnimationFrame(hin),{once:true});el._fs=false}")
+    ers("requestAnimationFrame(()=>{anP=false;animStart();bildGrossKnopf()})", "requestAnimationFrame(()=>{anP=false;aGrossRest();animStart();bildGrossKnopf()})")
 open(M, 'w', encoding='utf-8').write(s); print('patch500 ok')

@@ -38,7 +38,9 @@ Nein. Im Rückleiter fließt **genau so viel Strom** wie im Hinleiter. Strom ist
 
 > **Stromstärke:**
 > ~ I = Q / t
-> 1 Ampere = 1 Coulomb pro Sekunde; 1 C sind 6,24 · 10¹⁸ Elektronen. **Gleichstrom** (Batterie): immer dieselbe Richtung. **Wechselstrom** (Steckdose, 230 V): wechselt 50-mal pro Sekunde die Richtung.""")
+> Einheit Ampere: 1 A = 1 Coulomb pro Sekunde. 1 C sind 6,24 · 10¹⁸ Elektronen.
+> **Gleichstrom** (Batterie): immer dieselbe Richtung.
+> **Wechselstrom** (Steckdose, 230 V): wechselt 50-mal pro Sekunde die Richtung.""")
 
 T('Messstation: Ohmsches Gesetz', """**Wie hängen Spannung und Stromstärke zusammen?** Miss es.
 
@@ -152,7 +154,10 @@ T('Elektrische Leistung und Energie', """**Das Backrohr hat 2,3 kW, die Handy-La
 
 > **Elektrische Leistung und Arbeit:**
 > ~ P = U · I    W = U · I · t = P · t
-> Mit U = R · I auch P = R · I² = U² / R. Einheit der Energie: Joule, im Haushalt **Kilowattstunde**: 1 kWh = 1000 W · 3600 s = **3,6 MJ**.
+> Mit U = R · I eingesetzt:
+> ~ P = R · I² = U² / R
+> Einheit der Energie: Joule, im Haushalt **Kilowattstunde**:
+> ~ 1 kWh = 1000 W · 3600 s = 3,6 MJ
 
 **Beispiel Backrohr:** E = 2,3 kW · 2 h = **4,6 kWh**, bei 30 Cent pro kWh rund 1,40 €. Es zieht I = P / U = 2300 : 230 = **10 A**, sein Heizdraht hat R = U / I = 230 : 10 = **23 Ω**. Bezahlt wird immer Energie (kWh), nie Strom: Die Elektronen fließen ja alle zurück.
 

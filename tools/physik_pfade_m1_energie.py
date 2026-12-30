@@ -17,7 +17,9 @@ Anstrengend ist es, aber im physikalischen Sinn verrichtest du am Koffer **keine
 
 > **Arbeit:**
 > ~ W = F · s
-> Kraft (in Wegrichtung) mal Weg, Einheit **Joule**: 1 J = 1 N · 1 m. Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.
+> Kraft (in Wegrichtung) mal Weg, Einheit **Joule**:
+> ~ 1 J = 1 N · 1 m
+> Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.
 
 | Arbeit | Formel | Beispiel |
 | Hubarbeit | m · g · h | 70 kg um 3 m: 2100 J |
@@ -126,7 +128,9 @@ Beide verrichten **dieselbe Hubarbeit** (gleiche Kiste, gleiche Höhe). Aber Tom
 
 > **Leistung:**
 > ~ P = W / t
-> Arbeit (oder umgewandelte Energie) pro Zeit, Einheit **Watt**: 1 W = 1 J/s. Umgekehrt ist Energie = Leistung mal Zeit: W = P · t. Alte Einheit: 1 PS = 735 W.
+> Arbeit (oder umgewandelte Energie) pro Zeit, Einheit **Watt**: 1 W = 1 J/s. Alte Einheit: 1 PS = 735 W.
+> Umgekehrt ist Energie gleich Leistung mal Zeit:
+> ~ W = P · t
 
 | | Leistung |
 | Mensch auf Dauer | rund 100 W |

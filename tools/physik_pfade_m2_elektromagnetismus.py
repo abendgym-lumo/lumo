@@ -97,7 +97,8 @@ T('Messstation: die Lorentzkraft', """**Umgekehrt wirkt ein Magnetfeld auf Strom
 
 > **Lorentzkraft** (Strom bzw. Bewegung senkrecht zum Feld):
 > ~ F = B · I · l        F = Q · v · B
-> Sie steht senkrecht auf Strom- und Feldrichtung. Parallel zu den Feldlinien: keine Kraft. 1 T = 1 N/(A·m).
+> Sie steht senkrecht auf Strom- und Feldrichtung. Parallel zu den Feldlinien: keine Kraft.
+> Einheit von B: 1 Tesla, 1 T = 1 N/(A·m).
 
 [[Bild ph-uvw]]
 

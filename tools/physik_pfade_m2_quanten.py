@@ -72,7 +72,10 @@ Nein. **Hallwachs 1888:** Rotes Licht entlädt die Platte nie, auch nicht hell u
 
 > **Energiebilanz beim Fotoeffekt:**
 > ~ h · f = W_A + E_kin        E_kin = h · f − W_A
-> W_A **Austrittsarbeit** (Mindestenergie, hängt vom Metall ab). **Grenzfrequenz:** h · f_min = W_A, Grenzwellenlänge λ_max = h · c / W_A. Darunter nie ein Effekt, egal wie hell.
+> W_A ist die **Austrittsarbeit** (Mindestenergie, hängt vom Metall ab).
+> **Grenzfrequenz** und **Grenzwellenlänge:**
+> ~ h · f_min = W_A        λ_max = h · c / W_A
+> Unter der Grenzfrequenz gibt es nie einen Effekt, egal wie hell das Licht ist.
 
 | Metall | W_A | λ_max |
 | Cäsium | 2,1 eV | 590 nm (gelb) |

@@ -54,7 +54,8 @@ T('Das dritte Kepler-Gesetz', """**Je weiter ein Planet von der Sonne weg ist, d
 
 > **3. Kepler-Gesetz:** Die Quadrate der Umlaufzeiten verhalten sich wie die dritten Potenzen der großen Halbachsen:
 > ~ T² / a³ = C    für alle Planeten gleich
-> Misst man T in **Jahren** und a in **Astronomischen Einheiten** (1 AE = 149,6 Mio. km = Abstand Erde–Sonne), ist C = 1: **T² = a³**.
+> Misst man T in **Jahren** und a in **Astronomischen Einheiten** (1 AE = 149,6 Mio. km = Abstand Erde–Sonne), ist C = 1:
+> ~ T² = a³
 
 **Beispiel:** Ein Asteroid braucht 8 Jahre für einen Umlauf. a³ = T² = 64, also a = ∛64 = **4 AE**: Er läuft zwischen Mars und Jupiter.
 

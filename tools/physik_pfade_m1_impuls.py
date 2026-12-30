@@ -133,7 +133,10 @@ Sie dreht sich **schneller**, ohne dass jemand sie anschiebt. Bei Drehungen ist 
 
 > **Trägheitsmoment:**
 > ~ J = m₁ · r₁² + m₂ · r₂² + …
-> Einheit kg·m². Je weiter die Masse von der Drehachse weg ist, desto schwerer lässt sich der Körper in Drehung versetzen oder abbremsen. Rotationsenergie: E_rot = J · ω² / 2 (wie E_kin = m · v² / 2, nur mit J statt m und ω statt v).
+> Einheit kg·m². Je weiter die Masse von der Drehachse weg ist, desto schwerer lässt sich der Körper in Drehung versetzen oder abbremsen.
+> **Rotationsenergie:**
+> ~ E_rot = J · ω² / 2
+> Wie E_kin = m · v² / 2, nur mit J statt m und ω statt v.
 
 > **Drehimpuls und Drehimpulserhaltung:**
 > ~ L = J · ω
