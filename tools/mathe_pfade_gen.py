@@ -1958,15 +1958,13 @@ T('Varianz und Standardabweichung',"""**Wie kann man mit einer Zahl angeben, wie
 
 [[Klick]]
 
-Man nimmt für jeden Wert k den Abstand k − μ (hier ist μ = 2), quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
+Man nimmt für jeden Wert k den Abstand k − μ, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
 
 [[Spalten]]
 
 **Glücksrad A**
 
 | k | 0 | 3 | 6 | Σ |
-| k − μ | [[+]] −2 | [[++]] 1 | [[++]] 4 | |
-| (k − μ)² | [[+]] 4 | [[++]] 1 | [[++]] 16 | |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
 
 [[Spalte]]
@@ -1974,21 +1972,38 @@ Man nimmt für jeden Wert k den Abstand k − μ (hier ist μ = 2), quadriert ih
 **Glücksrad B**
 
 | k | 0 | 12 | Σ |
-| k − μ | [[+]] −2 | [[++]] 10 | |
-| (k − μ)² | [[+]] 4 | [[++]] 100 | |
 | P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |
 
 [[/Spalten]]
+
+Zuerst braucht man den Erwartungswert μ:
 
 [[Klick]]
 
 [[Spalten]]
 
-~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
+~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
 
 [[Spalte]]
 
-~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
+~ μ = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2
+
+[[/Spalten]]
+
+Damit berechnet man die Varianz:
+
+[[Klick]]
+
+[[Spalten]]
+
+~ V(A) = (0 − 2)² · [[1 | 2]] + (3 − 2)² · [[1 | 3]]
+~  + (6 − 2)² · [[1 | 6]]
+~  = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
+
+[[Spalte]]
+
+~ V(B) = (0 − 2)² · [[5 | 6]] + (12 − 2)² · [[1 | 6]]
+~  = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
 
 [[/Spalten]]
 

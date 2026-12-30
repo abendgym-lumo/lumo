@@ -71,6 +71,10 @@ const SK_KURZ = {
     ' Würfle 10-mal, dann 100-mal, dann 1000-mal.'
   ],
   'v-m6-erwartungswert': [
+    '¶Damit berechnet man die Varianz:',
+    ['Das ergibt die **Varianz** V(X).\n\n[[Spalten]]\n\n**Glücksrad A**\n\n| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |\n\n[[Spalte]]\n\n**Glücksrad B**\n\n| k | 0 | 12 | Σ |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |\n\n[[/Spalten]]\n\nZuerst braucht man den Erwartungswert μ:\n\n[[Klick]]\n\n[[Spalten]]\n\n~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\n[[Spalte]]\n\n',
+     'Das ergibt die **Varianz** V(X).\n\nZuerst braucht man den Erwartungswert μ (Tabellen in 9.5):\n\n[[Spalten]]\n\n**Glücksrad A**\n\n~ μ = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\n[[Spalte]]\n\n**Glücksrad B**\n\n'],
+    ['+ (3 − 2)² · [[1 | 3]]\n~  + (6', '+ (3 − 2)² · [[1 | 3]] + (6'],
     ' Drehe beide je 100-mal und vergleiche die Kurven ganz unten.'
   ],
   'v-m6-funktionen-aufsuchen': [
