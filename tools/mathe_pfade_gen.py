@@ -1658,9 +1658,14 @@ P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also
 
 ~ [[1 | 6]] + [[1 | 6]] + … + [[1 | 6]] = 6 · [[1 | 6]] = 1
 
-> **Zufallsvariable und Wertemenge**
+> **Zufallsvariable und Wahrscheinlichkeitsfunktion**
 > Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.
-> Die Wertemenge W enthält alle Werte, die X annehmen kann.""")
+> Die Wertemenge W = {x₁, x₂, …, xₙ} enthält alle Werte, die X annehmen kann.
+> Die **Wahrscheinlichkeitsfunktion** beschreibt, wie sich X verhält: Sie ordnet jedem Wert seine Wahrscheinlichkeit zu.
+> | k | x₁ | x₂ | … | xₙ | Σ |
+> | P(X = k) | p₁ | p₂ | … | pₙ | 1 |
+> **Summencheck:**
+> ~ p₁ + p₂ + … + pₙ = 1""")
 
 T('Das Glücksrad: die Verteilung',"""Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.
 
@@ -1688,9 +1693,8 @@ Wieder in einer Tabelle:
 ~ [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = [[3 | 6]] + [[2 | 6]] + [[1 | 6]] = 1
 
 > **Wahrscheinlichkeitsverteilung**
-> Die Tabelle mit allen Werten k von X und ihren Wahrscheinlichkeiten P(X = k) heißt Wahrscheinlichkeitsverteilung von X. Man zeichnet sie auch als Stabdiagramm (Höhe des Stabs = Wahrscheinlichkeit).
-> **Summencheck:**
-> ~ Summe aller Wahrscheinlichkeiten = 1
+> Die Wahrscheinlichkeitsfunktion zeigt, wie sich die gesamte Wahrscheinlichkeit 1 auf die Werte von X verteilt. Man spricht deshalb von der **Wahrscheinlichkeitsverteilung** von X.
+> Man gibt sie als Tabelle oder als Stabdiagramm an (Höhe des Stabs = Wahrscheinlichkeit).
 
 Beim Würfel sind alle Werte gleich wahrscheinlich. Das nennt man **Gleichverteilung**.""")
 
@@ -1786,7 +1790,7 @@ T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |
 | Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |
 | Wertemenge W | alle Werte, die X annehmen kann |
-| Wahrscheinlich­keits­verteilung | Tabelle (oder Stabdiagramm) mit allen Werten k und P(X = k) |
+| Wahrscheinlich­keits­funktion | ordnet jedem Wert k die Wahrscheinlich­keit P(X = k) zu (Tabelle oder Stabdiagramm) |
 | Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |
 | Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |
 | mehrere Werte | Wahrscheinlichkeiten addieren |
