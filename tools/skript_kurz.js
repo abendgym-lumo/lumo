@@ -95,7 +95,8 @@ const SK_KURZ = {
     '¶Wer schnell ist, probiert',
     ' Probier es mit den Reglern aus.',
     ['In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.', 'Im Bild oben der Graph von f(x) = x² − 4, unten der Graph einer Stammfunktion F.'],
-    ' Probier in der Animation auch f(x) = x aus.',
+    '¶Den NEW-Trick kennst du aus dem',
+    '¶**Wohin rückt es beim Integrieren?**',
     '¶Bei x² hast du durch Probieren',
     ['Deine Ergebnisse aus dem Probierfeld im Überblick:', 'Stammfunktionen von Potenzen, jeweils mit der Probe F′(x) = f(x):']
   ],
@@ -103,12 +104,10 @@ const SK_KURZ = {
     ' Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.'
   ],
   'v-m7-bestimmtes-integral': [
-    ['In der Animation zur Flächenfunktion war', 'Bei der Flächenfunktion war'],
-    ['Prüfe es in der Animation auch bei f(x) = x², wo der Rand krumm ist:', 'Das gilt auch bei f(x) = x², wo der Rand krumm ist:'],
     ' Probier zuerst mit dem Regler.'
   ],
   'v-m7-flaechenberechnung': [
-    ['Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen.', 'Schiebt man beide Graphen nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen, ändert sich die Fläche dazwischen nicht.']
+    ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
   ],
   'v-m7-wegintegrale': [
     ['Spiel die Fahrt ab. **', '**'],
@@ -276,9 +275,12 @@ const SK_FOTO = {
   'basketball-sigma': { neben: true, k: '1 000 Serien', t: '1000 Serien: Das violette Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
   /* M7 */
   stammprobe: { weg: true },
-  stammgraph2: { k: 'Ganzen Graphen', sl: [3] },
-  stammregeln: { k: 'Ganzen Graphen', sl: [2] },
-  flaechenfkt: { k: 'x', sl: [2] },
+  stammfamilie: { neben: true, vor: 1 },
+  stammgraph2: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [3] },
+  stammregeln: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [2] },
+  zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
+  paramflaeche: { neben: true, sl: [9], t: 'Graph von f(x) = 9 − x², grün die Fläche zwischen Graph und x-Achse.' },
+  flaechenfkt: { neben: true, k: 'x²', sl: [2] },
   drehkoerper: { k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
   vasefuellen: {},
   trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },

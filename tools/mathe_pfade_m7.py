@@ -53,10 +53,10 @@ def A(titel, ids):
 # 1  Stammfunktion und unbestimmtes Integral (AN 3.1, AN 3.2, AN 4.2 für Polynome)
 #    Roter Faden: Regenwassertank, der Durchflussmesser misst nur die Zuflussrate z = W′.
 # ---------------------------------------------------------------------------
-g_auto = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 10, 'xstep': 1, 'ymin': 0, 'ymax': 35, 'ystep': 5,
-          'kurven': [{'name': 'v(t) = 6t − 0,3t²', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 10}],
-          'marken': [{'x': 10, 'y': 30, 't': '(10 | 30)', 'pos': 'u'}],
-          'unter': 'Geschwindigkeit des Autos: Sie nimmt immer langsamer zu. Nach 10 s sind es 30 m/s, das sind 108 km/h.'}
+g_auto = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 10, 'xstep': 1, 'ymin': 0, 'ymax': 40, 'ystep': 5, 'neben': True,
+          'kurven': [{'name': 'v', 'f': '6*x-0.3*x^2+5', 'von': 0, 'bis': 10}],
+          'marken': [{'x': 0, 'y': 5, 't': '(0 | 5)', 'pos': 'r'}, {'x': 10, 'y': 35, 't': '(10 | 35)', 'pos': 'u'}],
+          'unter': 'Geschwindigkeit des Autos: Sie nimmt immer langsamer zu.'}
 
 _s = []
 T('Worum geht es?', """Ein Auto fährt bei Grün an der Ampel los, sein Weg ist s(t) = t² (t in s, s in m). Ableiten liefert die Geschwindigkeit, nochmals ableiten die Beschleunigung.
@@ -67,7 +67,7 @@ T('Worum geht es?', """Ein Auto fährt bei Grün an der Ampel los, sein Weg ist 
 
 [[Klick]]
 
-Du gehst die Pfeile zurück: von a(t) zu v(t) und von v(t) zu s(t). Diesen Rückweg nennt man **integrieren**. In diesem Lernpfad lernst du, wie das geht, und berechnest damit den Weg eines anfahrenden Autos.""")
+Du gehst die Pfeile zurück: von a(t) zu v(t) und von v(t) zu s(t). Diesen Rückweg nennt man **integrieren**. In diesem Lernpfad lernst du, wie das geht, und berechnest damit den Weg eines Autos.""")
 
 T('Die Stammfunktion', """Integrieren heißt: Zu einer Funktion f suchst du eine Funktion F, deren Ableitung f ist.
 
@@ -155,7 +155,7 @@ T('Die Potenzregel', """Deine Ergebnisse aus dem Probierfeld im Überblick:
 
 Beispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓
 
-Für n = 0 gilt ∫ 1 dx = x + C. Die Regel gilt auch für negative und gebrochene Hochzahlen, das übst du weiter hinten. Nur für n = −1 geht sie nicht: Dann müsstest du durch n + 1 = 0 dividieren. Für [[1 | x]] = x⁻¹ gibt es eine eigene Regel im Lernpfad „Integrationsregeln“.""")
+**Warum n ≠ −1?** Für n = −1 müsstest du durch n + 1 = 0 dividieren. Für x⁻¹ = [[1 | x]] gibt es eine eigene Regel im [[Lernpfad: Integrationsregeln]].""")
 
 T('Faktoren und Summen', """Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.
 
@@ -164,16 +164,10 @@ T('Faktoren und Summen', """Beim Ableiten bleiben konstante Faktoren stehen, und
 > ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx
 > Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.
 
-**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:
+**Beispiel:** Du integrierst jeden Summanden einzeln.
 
-| Summand | [[+]] integriert |
-| 6x² | 6 · [[x³ | 3]] = 2x³ |
-| 4x | 4 · [[x² | 2]] = 2x² |
-| −5 | −5x |
-
-[[Klick]]
-
-Zusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C
+~ ∫ (6x² + 4x − 5) dx = 6 · [[x³ | 3]] + 4 · [[x² | 2]] − 5x + C
+~ = 2x³ + 2x² − 5x + C
 
 Probe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓
 
@@ -181,11 +175,13 @@ Probe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓
 
 A('Übung 2', ['m7-sf-integrale', 'm7-sf-zuord', 'm7-sf-param2'])
 
-T('Von der Beschleunigung zum Weg', """Jetzt siehst du, wozu das Integrieren gut ist. Ein Auto fährt aus dem Stand los. Sein Beschleunigungssensor misst a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): Am Anfang beschleunigt es stark, dann immer schwächer.
+T('Von der Beschleunigung zum Weg', """Ein E-Auto fährt mit 5 m/s auf die Auffahrt einer Autobahn und beschleunigt dann mit a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): zuerst stark, dann immer schwächer.
 
 **Wie schnell ist das Auto nach 10 Sekunden, und welchen Weg hat es dann zurückgelegt?**
 
 [[Klick]]
+
+[[Grafik 1]]
 
 **Geschwindigkeit:** v ist eine Stammfunktion von a.
 
@@ -193,61 +189,83 @@ T('Von der Beschleunigung zum Weg', """Jetzt siehst du, wozu das Integrieren gut
 ~ = ∫ (6 − 0,6t) dt
 ~ = 6t − 0,3t² + C₁
 
-Das Auto fährt aus dem Stand los, also v(0) = 0. Eingesetzt: 0 + C₁ = 0, also C₁ = 0. Würde das Auto beim Start schon mit 2 m/s fahren, wäre C₁ = 2.
+[[Klick]]
 
-v(10) = 60 − 30 = 30 m/s, das sind 30 · 3,6 = 108 km/h.
+Zu Beginn fährt das Auto mit 5 m/s, also v(0) = 5. Daraus folgt C₁ = 5:
 
-[[Grafik 1]]
+~ v(t) = 6t − 0,3t² + 5
+~~
+~ v(10) = 6 · 10 − 0,3 · 10² + 5
+~ = 60 − 30 + 5 = 35
+
+Nach 10 s fährt das Auto mit 35 m/s, das sind 126 km/h.
 
 [[Klick]]
 
 **Weg:** s ist eine Stammfunktion von v.
 
 ~ s(t) = ∫ v(t) dt
-~ = ∫ (6t − 0,3t²) dt
-~ = 3t² − 0,1t³ + C₂
+~ = ∫ (6t − 0,3t² + 5) dt
+~ = 3t² − 0,1t³ + 5t + C₂
 
-Am Start ist s(0) = 0, also C₂ = 0. Nach 10 s: s(10) = 300 − 100 = 200 m.
+[[Klick]]
 
-Probe durch Ableiten: s′(t) = 6t − 0,3t² = v(t) ✓ und v′(t) = 6 − 0,6t = a(t) ✓
+Der Weg wird ab der Auffahrt gemessen, also s(0) = 0. Daraus folgt C₂ = 0:
+
+~ s(t) = 3t² − 0,1t³ + 5t
+~~
+~ s(10) = 3 · 10² − 0,1 · 10³ + 5 · 10
+~ = 300 − 100 + 50 = 250
+
+Nach 10 s hat das Auto 250 m zurückgelegt.
 
 > **Anfangsbedingungen**
-> Bei jedem Integrieren entsteht eine Konstante C.
-> Bekannte Werte wie v(0) = 0 oder s(0) = 0 legen sie fest: einsetzen und C berechnen.
+> Bei jedem Integrieren entsteht eine Konstante C. Man bestimmt sie mit einem bekannten Funktionswert: einsetzen und nach C lösen.
 
-Dasselbe geht ohne Kontext: Der Graph von f mit f′(x) = x² soll durch P(3 | 5) gehen. Aus f(x) = [[x³ | 3]] + C und f(3) = 9 + C = 5 folgt C = −4, also f(x) = [[x³ | 3]] − 4.""", [g_auto])
+[[Klick]]
+
+**Ohne Kontext geht es genauso:** Gesucht ist die Funktion f mit f′(x) = x², deren Graph durch P(3 | 5) geht.
+
+~ f(x) = ∫ x² dx
+~ = [[x³ | 3]] + C
+~~
+~ f(3) = 5
+~ [[3³ | 3]] + C = 5
+~ 9 + C = 5 | − 9
+~ C = −4
+
+Also ist f(x) = [[x³ | 3]] − 4.""", [g_auto])
 
 A('Übung 3', ['m7-sf-anfahren', 'm7-sf-punkt'])
 
 T('Brüche und Wurzeln', """Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:
 
-| Term | [[+]] als Potenz |
-| [[1 | x²]] | x⁻² |
-| √x | x[[^½]] |
-| ³√x | x[[^1/3]] |
-| [[1 | √x]] | x[[^−½]] |
+| Term | [[1 | x²]] | √x | ³√x | [[1 | √x]] |
+| als Potenz | [[+]] x⁻² | [[+]] x[[^½]] | [[+]] x[[^1/3]] | [[+]] x[[^−½]] |
 
 [[Klick]]
 
-**Wie integrierst du [[1 | x²]]?**
+**Wie integrierst du [[1 | x²]] und √x?** Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren:
 
-[[Klick]]
+[[Spalten Linie]]
 
-Hochzahl um 1 erhöhen: −2 + 1 = −1. Dann durch −1 dividieren:
+Neue Hochzahl: −2 + 1 = −1
 
 ~ ∫ x⁻² dx = [[x⁻¹ | −1]] + C
 ~ = −[[1 | x]] + C
 
-**Und wie integrierst du √x?**
+[[Spalte]]
 
-[[Klick]]
-
-Hochzahl um 1 erhöhen: ½ + 1 = [[3 | 2]]. Durch [[3 | 2]] dividieren heißt mal [[2 | 3]]:
+Neue Hochzahl: ½ + 1 = [[3 | 2]]
 
 ~ ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C
 ~ = [[2 | 3]] · √(x³) + C
 
-Probe: ([[2 | 3]] · x[[^3/2]])′ = [[2 | 3]] · [[3 | 2]] · x[[^½]] = √x ✓
+[[/Spalten]]
+
+Durch [[3 | 2]] dividieren heißt mit [[2 | 3]] multiplizieren.
+
+[[Klick]]
 
 > **Brüche und Wurzeln integrieren**
 > Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].
@@ -261,33 +279,42 @@ T('Graph von f und Graph von F', """Weil F′ = f gilt, kannst du am Graphen von
 
 [[Klick]]
 
-Bei x = −2. Bis dahin ist f > 0, also steigt F. Danach ist f < 0, also fällt F. f wechselt bei x = −2 von + nach −, also hat F dort einen Hochpunkt. Bei x = 2 wechselt f von − nach +, dort hat F einen Tiefpunkt.
+Bei x = −2: Links davon ist f > 0, also steigt F. Rechts davon ist f < 0, also fällt F.
 
 [[Klick]]
 
-**Was macht F an der Stelle x = 0, an der f einen Tiefpunkt hat?** Probier in der Animation auch f(x) = x aus.
+**Und was macht F bei x = 0, wo f einen Tiefpunkt hat?**
 
-> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**
+[[Klick]]
+
+Dort fällt F am steilsten, F hat also eine Wendestelle.
+
+> **Vom Graphen von f zum Graphen einer Stammfunktion F**
 > | Graph von f | Graph von F |
 > | f(x) > 0 | streng monoton steigend |
 > | f(x) < 0 | streng monoton fallend |
-> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |
-> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |
+> | Nullstelle, Wechsel von + nach − | Hochpunkt |
+> | Nullstelle, Wechsel von − nach + | Tiefpunkt |
 > | Hoch- oder Tiefpunkt | Wendepunkt |
-> | Polynom vom Grad n | Polynom vom Grad n\u00a0+\u00a01 |
+> | Polynom vom Grad n | Polynom vom Grad n\u00a0+\u00a01 |""")
+
+T('Der NEW-Trick rückwärts', """Den NEW-Trick kennst du aus dem [[Lernpfad: Kurvendiskussion]]. Beim Ableiten rückt das Wort nach rechts.
+
+**Wohin rückt es beim Integrieren?**
 
 [[Klick]]
 
-**Der NEW-Trick:** Schreib unter den Graphen von f das Wort **NEW** für **N**ullstelle, **E**xtremstelle und **W**endestelle. Bei F rückt das Wort um einen Platz nach links:
+[[Bild newstamm]]
 
-| Graph von F | **N** | **E** | **W** | |
-| Graph von f | | **N** | **E** | **W** |
+> **NEW beim Integrieren**
+> **N**ullstelle, **E**xtremstelle, **W**endestelle: Beim Integrieren rückt das Wort **NEW** um einen Platz nach links.
+> | F | **N** | **E** | **W** | |
+> | f | | **N** | **E** | **W** |
+> Lies senkrecht:
+> • Über dem N von f steht ein E: Nullstellen von f (mit Vorzeichenwechsel) sind Extremstellen von F.
+> • Über dem E von f steht ein W: Extremstellen von f sind Wendestellen von F.
 
-Senkrecht gelesen: Wo f eine Nullstelle mit Vorzeichenwechsel hat, hat F eine Extremstelle. Wo f eine Extremstelle hat, hat F eine Wendestelle. Bei f(x) = x² − 4: Nullstellen −2 und 2, also Extremstellen von F; Tiefpunkt bei 0, also Wendestelle von F.
-
-Über dem N von F steht bei f nichts: Wo F Nullstellen hat, verrät dir f nicht, denn F ist nur bis auf + C festgelegt.
-
-Das kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′.""")
+Unter dem N von F steht nichts: Die Nullstellen von F kann man an f nicht ablesen, denn F ist nur bis auf + C festgelegt.""")
 
 A('Übung 4', ['m7-ir-potenz', 'm7-sf-graph'])
 
@@ -309,10 +336,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet.""")
 
-A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-luecke', 'm7-sf-st-zuord', 'm7-sf-st-sbahn'])
+A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-zuord', 'm7-sf-st-param', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 8,
-              'neu': 'Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 9,
+              'neu': 'Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, neue Selbsttestaufgabe mit Parameter, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
@@ -322,42 +349,40 @@ PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 8,
 # 2  Integrationsregeln (AN 4.2): Potenzregel für alle Hochzahlen ≠ −1, 1/x, eˣ, sin, cos, f(k · x), Umformen.
 #    Kontexte: Baum (Wurzel), Atmung (f(k · x)), Kaffee im Selbsttest (e-Funktion).
 # ---------------------------------------------------------------------------
-g_baum = {'x': 't in Jahren', 'y': 'w in cm pro Jahr', 'xmin': 0, 'xmax': 25, 'xstep': 5, 'ymin': 0, 'ymax': 35, 'ystep': 5,
+g_baum = {'x': 't in Jahren', 'y': 'w in cm pro Jahr', 'xmin': 0, 'xmax': 25, 'xstep': 5, 'ymin': 0, 'ymax': 35, 'ystep': 5, 'neben': True,
           'kurven': [{'name': 'w(t)', 'f': '30/sqrt(x)', 'von': 1, 'bis': 25}],
           'marken': [{'x': 1, 'y': 30, 't': '(1 | 30)', 'pos': 'r'}, {'x': 25, 'y': 6, 't': '(25 | 6)', 'pos': 'o'}],
-          'unter': 'Wachstumsrate des Baums: Im 1. Jahr wächst er 30 cm pro Jahr, nach 25 Jahren nur mehr 6 cm pro Jahr.'}
-g_ln = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 6, 'xstep': 1, 'ymin': -2, 'ymax': 3, 'ystep': 1,
+          'unter': 'Wachstumsrate des Baums: Er wächst immer langsamer.'}
+g_ln = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 6, 'xstep': 1, 'ymin': -2, 'ymax': 3, 'ystep': 1, 'neben': True,
         'kurven': [{'name': 'ln', 'f': 'ln(x)', 'von': 0.13, 'bis': 6}, {'name': '1/x', 'f': '1/x', 'von': 0.34, 'bis': 6, 'farbe': '#c0392b', 'strich': '7 5'}],
         'sekante': {'modus': 'tangente', 'b': 2, 'von': 0.5, 'bis': 5.5, 'schritt': 0.1, 'var': 'x', 'fn': 'ln', 'bn': 'x', 'was': 'Steigung von ln', 'nk': 3},
         'unter': 'Blau: ln(x), rot gestrichelt: 1/x. Zieh P und vergleiche die Steigung von ln mit dem Wert der roten Kurve an derselben Stelle.'}
-g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25,
+g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25, 'neben': True,
           'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
           'marken': [{'x': 0.79, 'y': 0.5, 't': 'einatmen', 'pos': 'o', 'punkt': False}, {'x': 2.36, 'y': -0.5, 't': 'ausatmen', 'pos': 'u', 'punkt': False}],
           'unter': 'Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen.'}
-g_lunge = {'x': 't in s', 'y': 'V in L', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 2.25, 'ymax': 3.25, 'ystep': 0.25,
+g_lunge = {'x': 't in s', 'y': 'V in L', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 2.25, 'ymax': 3.25, 'ystep': 0.25, 'neben': True,
            'kurven': [{'name': 'V(t) = 2,75 − 0,25 · cos(2t)', 'f': '2.75-0.25*cos(2*x)'}],
            'marken': [{'x': 0, 'y': 2.5, 't': '2,5 L', 'pos': 'r'}, {'x': 1.57, 'y': 3, 't': '3 L', 'pos': 'o'}],
-           'unter': 'Luft in der Lunge: zwischen 2,5 L und 3 L, bei jedem Atemzug 0,5 L. Die y-Achse beginnt bei 2,25.'}
+           'unter': 'Luft in der Lunge. Die y-Achse beginnt bei 2,25.'}
 
 _s = []
-T('Worum geht es?', """Mit der Potenzregel kannst du Polynome, Brüche wie [[1 | x²]] und Wurzeln integrieren. In Anwendungen kommen aber auch andere Funktionen vor:
+T('Worum geht es?', """[[Bild regelkontexte]]
 
-[[Bild regelkontexte]]
+Mit der Potenzregel integrierst du Polynome, Brüche wie [[1 | x²]] und Wurzeln. In Anwendungen kommen aber auch andere Änderungsraten vor:
 
-| Situation | Änderungsrate |
-| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |
-| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |
-| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |
-
-Gesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.
+| Größe | Änderungsrate |
+| Höhe eines Baums | w(t) = [[30 | √t]] |
+| Luft in der Lunge | z(t) = 0,5 · sin(2t) |
+| Temperatur von Kaffee | T′(t) = −3 · e[[^−0,05t]] |
 
 **Wie findest du zu solchen Funktionen eine Stammfunktion?**
 
 [[Klick]]
 
-Mit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Zuerst wendest du die Potenzregel beim Baum an, dann kommen der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren.""")
+Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst.""")
 
-T('Wiederholung: Wurzeln beim Baum', """Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.
+T('Wiederholung: Wurzeln beim Baum', """Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] (t in Jahren, w in cm pro Jahr, t ≥ 1). Seine Höhe h ist eine Stammfunktion von w.
 
 [[Grafik 1]]
 
@@ -365,18 +390,18 @@ T('Wiederholung: Wurzeln beim Baum', """Ein junger Baum ist 1 Jahr nach dem Pfla
 
 [[Klick]]
 
-Wie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz schreiben, [[1 | √t]] = t[[^−½]]. Dann die Potenzregel: −½ + 1 = ½, durch ½ dividieren heißt mal 2:
+Zuerst als Potenz schreiben, dann die Potenzregel anwenden:
 
-~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C
+~ h(t) = ∫ [[30 | √t]] dt
+~ = ∫ 30 · t[[^−½]] dt
+~ = 30 · 2 · t[[^½]] + C
 ~ = 60 · √t + C
 
-Probe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.
+Die neue Hochzahl ist −½ + 1 = ½. Durch ½ dividieren heißt mal 2.
 
 > **Zur Erinnerung: Potenzregel**
-> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
-> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.
-
-Für n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.""", [g_baum])
+> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
+> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.""", [g_baum])
 
 A('Übung 1', ['m7-ir-baum', 'm7-ir-param'])
 
@@ -388,15 +413,27 @@ T('Der Sonderfall 1/x', """Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]
 
 [[Klick]]
 
-Bei x = 2 ist die Steigung 0,5 = [[1 | 2]], bei x = 4 ist sie 0,25 = [[1 | 4]]. Die Steigung von ln(x) ist überall genau [[1 | x]]: (ln x)′ = [[1 | x]].
+Bei x = 2 ist die Steigung [[1 | 2]], bei x = 4 ist sie [[1 | 4]]. Es gilt überall (ln x)′ = [[1 | x]].
 
 > **Stammfunktion von [[1 | x]]**
 > ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)
 > In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.
 
-Typischer Fehler: ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.""", [g_ln])
+**Beispiel:** ∫ [[5 | x]] dx = 5 · ln(x) + C
 
-T('eˣ, sin und cos integrieren', """Aus der Differentialrechnung kennst du (eˣ)′ = eˣ und (sin x)′ = cos x. Rückwärts gelesen: Eine Stammfunktion von eˣ ist eˣ, eine Stammfunktion von cos(x) ist sin(x).
+**Typischer Fehler:** ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.""", [g_ln])
+
+T('eˣ, sin und cos integrieren', """[[Spalten]]
+**eˣ**
+
+~ (eˣ)′ = eˣ
+~ ∫ eˣ dx = eˣ + C
+[[Spalte]]
+**cos(x)**
+
+~ (sin x)′ = cos x
+~ ∫ cos(x) dx = sin(x) + C
+[[/Spalten]]
 
 **Und welche Funktion ergibt abgeleitet sin(x)?** Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.
 
@@ -404,7 +441,11 @@ T('eˣ, sin und cos integrieren', """Aus der Differentialrechnung kennst du (eˣ
 
 [[Klick]]
 
-F(x) = −cos(x). Am Anfang ist sin(x) > 0, also muss F steigen: cos(x) fällt dort, −cos(x) steigt. Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓
+Am Anfang ist sin(x) > 0, also muss F steigen. Der Graph von cos(x) fällt dort, der von −cos(x) steigt.
+
+~ F(x) = −cos(x)
+
+Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓
 
 > **Grundintegrale aus der Formelsammlung**
 > | f(x) | Stammfunktion F(x) |
@@ -415,62 +456,87 @@ F(x) = −cos(x). Am Anfang ist sin(x) > 0, also muss F steigen: cos(x) fällt d
 > | cos(x) | sin(x) |
 > x im Bogenmaß. Faktoren bleiben stehen, Summen werden gliedweise integriert.
 
-**Merkhilfe:** Beim Ableiten geht es im Kreis sin → cos → −sin → −cos → sin. Beim Integrieren gehst du den Kreis rückwärts. Beispiel: ∫ (eˣ − 2 · sin x) dx = eˣ + 2 · cos(x) + C""")
+**Merkhilfe:** Beim Ableiten geht es im Kreis sin → cos → −sin → −cos → sin. Beim Integrieren gehst du den Kreis rückwärts.
+
+**Beispiel:** ∫ (eˣ − 4 · sin x) dx = eˣ + 4 · cos(x) + C""")
 
 A('Übung 2', ['m7-ir-grund', 'm7-ir-2aus5', 'm7-ir-sinpunkt'])
 
-T('Die Regel für f(k · x)', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.
+T('Die Regel für f(k · x)', """Beim Ableiten von f(k · x) kommt k als Faktor dazu, zum Beispiel (sin(3x))′ = 3 · cos(3x).
 
-[[Grafik 1]]
-
-**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).
+**Was ist dann eine Stammfunktion von cos(3x)?**
 
 [[Klick]]
 
-Erster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:
-[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)
-Das ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:
+Beim Integrieren dividierst du durch k = 3:
 
-~ V(t) = −0,25 · cos(2t) + C
+~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C
 
-Probe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓
+Probe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓
 
 > **Regel für f(k · x)**
 > ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C
-> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.
-> Beispiele:
-> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C
-> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C
+> Dabei ist F eine Stammfunktion von f und k ≠ 0.
+
+**Zwei weitere Beispiele:**
+
+~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C
+~~
+~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C""")
+
+T('Anwendung: Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zu Beginn sind 2,5 L Luft in der Lunge.
+
+[[Grafik 1]]
+
+**Welche Funktion V beschreibt die Luftmenge in der Lunge?**
+
+[[Klick]]
+
+V ist eine Stammfunktion von z. Hier ist k = 2:
+
+~ V(t) = ∫ 0,5 · sin(2t) dt
+~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C
+~ = −0,25 · cos(2t) + C
+
+Die Konstante C bestimmst du aus V(0) = 2,5:
+
+~ −0,25 · cos(0) + C = 2,5
+~ −0,25 + C = 2,5
+~ C = 2,75
+
+[[Klick]]
 
 [[Grafik 2]]
 
-Am Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.""", [g_atem, g_lunge])
+~ V(t) = −0,25 · cos(2t) + 2,75
+
+Der Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.""", [g_atem, g_lunge])
 
 A('Übung 3', ['m7-ir-kx', 'm7-ir-kx-param', 'm7-ir-laufen'])
 
-T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Integrationsregel. Ein häufiger Fehler: ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]], denn das ergibt abgeleitet x³ und nicht x².
+T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Integrationsregel.
 
-**Wie integrierst du ∫ (x + 1)² dx?**
-
-[[Klick]]
-
-Zuerst so umformen, dass eine Summe von Potenzen dasteht, dann gliedweise integrieren:
-
-| Integral | [[+]] umformen | [[+]] integriert |
-| ∫ (x + 1)² dx | x² + 2x + 1 | [[x³ | 3]] + x² + x + C |
-| ∫ x · (x − 3) dx | x² − 3x | [[x³ | 3]] − [[3x² | 2]] + C |
-| ∫ [[x³ + 2x | x]] dx | x² + 2 | [[x³ | 3]] + 2x + C |
-| ∫ [[6 | √x]] dx | 6 · x[[^−½]] | 12 · √x + C |
+**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**
 
 [[Klick]]
 
-Probe jeweils durch Ableiten. Kontrollieren kannst du wie gewohnt mit Technologie.
+Forme zuerst so um, dass eine Summe von Potenzen dasteht:
+
+~ ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx
+~ = [[x³ | 3]] + x² + x + C
+~~
+~ ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx
+~ = [[x³ | 3]] + 2x + C
+
+**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.
+
+[[Klick]]
 
 **Kann man jede Funktion so integrieren?**
 
 [[Klick]]
 
-Nein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. GeoGebra antwortet mit einer Sonderfunktion. Wie man solche Integrale trotzdem berechnet, lernst du am Ende des Kapitels im Lernpfad „Numerisches Integrieren“.""")
+Nein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]].""")
 
 A('Übung 4', ['m7-ir-umformen', 'm7-ir-fehler'])
 
@@ -486,10 +552,10 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 **Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf.""")
 
-A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-luecke', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
+A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-param', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
 
-PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
+              'neu': 'Fassung 5: Kürzer und klarer: zuerst die Regel für f(k · x), dann die Anwendung beim Atmen in einem eigenen Schritt, Rechnungen Zeile für Zeile, Bilder neben dem Text, neue Parameteraufgabe im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
@@ -502,30 +568,32 @@ PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 4,
 # ---------------------------------------------------------------------------
 GRUEN = '#2ecc71'
 ROT = '#e74c3c'
-g_ab = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 3.5, 'xstep': 1, 'ymin': 0, 'ymax': 10, 'ystep': 2,
+g_ab = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 3.5, 'xstep': 1, 'ymin': 0, 'ymax': 10, 'ystep': 2, 'neben': True,
         'kurven': [{'name': 'f(x) = x²', 'f': 'x^2', 'von': 0, 'bis': 3.5,
                     'fuell': [{'von': 0, 'bis': 1, 'farbe': '#95a5a6', 'deck': 0.35}, {'von': 1, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
         'unter': 'Grau: A(1), die Fläche von 0 bis 1. Grün: die Fläche von 1 bis 3, also A(3) − A(1).'}
-g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -1, 'ymax': 5, 'ystep': 1,
+g_tor = {'x': 'x in m', 'y': 'f(x) in m', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -1, 'ymax': 5, 'ystep': 1, 'neben': True,
          'kurven': [{'name': 'f(x) = 4 − x²', 'f': '4-x^2', 'von': -2.6, 'bis': 2.6, 'fuell': {'von': -2, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
          'marken': [{'x': -2, 'y': 0, 't': '−2', 'pos': 'u'}, {'x': 2, 'y': 0, 't': '2', 'pos': 'u'}, {'x': 0, 'y': 4, 't': '(0 | 4)', 'pos': 'r'}],
-         'unter': 'Das Scheunentor im Koordinatensystem: Boden auf der x-Achse, die y-Achse in der Mitte des Tors.'}
-g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xstep': 1, 'ymin': -5, 'ymax': 2, 'ystep': 1,
+         'unter': 'Das Scheunentor im Koordinatensystem.'}
+g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xstep': 1, 'ymin': -5, 'ymax': 2, 'ystep': 1, 'neben': True,
            'kurven': [{'name': 'f(x) = x² − 4x', 'f': 'x^2-4*x', 'von': -0.6, 'bis': 4.6, 'fuell': {'von': 0, 'bis': 4, 'farbe': ROT, 'deck': 0.3}}],
            'unter': 'Zwischen 0 und 4 liegt der Graph unter der x-Achse. Diese Fläche zählt im Integral negativ (rot).'}
 
 _s = []
-T('Worum geht es?', """Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch. Für ein neues Holztor braucht der Tischler den Flächeninhalt der Öffnung.
+T('Worum geht es?', """[[Bild scheune]]
 
-[[Bild scheune]]
+Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch. Für ein neues Holztor braucht der Tischler den Flächeninhalt der Öffnung.
 
-Das Tor passt genau in ein Quadrat mit 4 m · 4 m = 16 m². **Schätze: Ist die Toröffnung größer oder kleiner als die Hälfte davon?**
+Das Tor passt genau in ein Quadrat mit 16 m².
+
+**Schätze: Ist die Toröffnung größer oder kleiner als die Hälfte davon?**
 
 [[Klick]]
 
-Größer: Der Bogen ist oben breit. Wie groß genau, sagt dir das **bestimmte Integral**. Rechtecke und Dreiecke kannst du schon berechnen. Für den krummen Rand brauchst du die Stammfunktion. In diesem Lernpfad berechnest du Flächen zwischen einem Graphen und der x-Achse, auch unterhalb der x-Achse, und suchst Grenzen und Parameter, sodass eine Fläche einen vorgegebenen Inhalt hat.""")
+Sie ist größer. Rechtecke und Dreiecke kannst du schon berechnen. Für den krummen Rand brauchst du das **bestimmte Integral**.""")
 
-T('Die Flächenfunktion', """Lass die rechte Grenze wandern: **A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:
+T('Die Flächenfunktion', """**A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:
 
 | f(x) | [[+]] Form der Fläche | [[++]] A(x) | [[+]] A′(x) |
 | 2 | Rechteck, 2 hoch, x breit | 2 · x | 2 |
@@ -537,61 +605,74 @@ T('Die Flächenfunktion', """Lass die rechte Grenze wandern: **A(x)** ist der In
 
 [[Klick]]
 
-Es gilt A′(x) = f(x): Die Flächenfunktion ist eine **Stammfunktion** von f.
-
 [[Animation flaechenfkt]]
 
-Prüfe es in der Animation auch bei f(x) = x², wo der Rand krumm ist: Die Tangente an den Graphen von A hat an jeder Stelle die Steigung f(x₀). Die Fläche wächst umso schneller, je höher der Graph von f ist. Für f(x) = x² ist A(x) = [[x³ | 3]], zum Beispiel A(3) = 9.
+Es gilt A′(x) = f(x). Die Flächenfunktion ist eine **Stammfunktion** von f.
 
-> **Flächenfunktion**
-> A(x) = Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x
+Je höher der Graph von f ist, umso schneller wächst die Fläche. Das gilt auch, wenn der Rand krumm ist. Für f(x) = x² ist A(x) = [[x³ | 3]].
+
+> **Hauptsatz der Differential- und Integralrechnung**
 > ~ A′(x) = f(x)
-> Die Flächenfunktion ist eine Stammfunktion von f. Das gilt für jede Funktion, deren Graph keine Sprünge hat (**Hauptsatz der Differential- und Integralrechnung**).""")
+> Die Flächenfunktion A ist eine Stammfunktion von f. Das gilt für jede Funktion, deren Graph keine Sprünge hat.""")
 
-T('Das bestimmte Integral', """Wie groß ist die Fläche unter f(x) = x² zwischen x = 1 und x = 3?
+T('Das bestimmte Integral', """**Wie groß ist die Fläche unter dem Graphen von f(x) = x² zwischen x = 1 und x = 3?**
 
 [[Grafik 1]]
 
-Von der Fläche bis 3 ziehst du die Fläche bis 1 ab: A(3) − A(1) = 9 − [[1 | 3]] = [[26 | 3]] ≈ 8,67.
+[[Klick]]
+
+Von der Fläche bis 3 ziehst du die Fläche bis 1 ab. Mit A(x) = [[x³ | 3]] gilt:
+
+~ A(3) − A(1) = [[3³ | 3]] − [[1³ | 3]]
+~ = 9 − [[1 | 3]]
+~ = [[26 | 3]] ≈ 8,67
 
 [[Klick]]
 
-Statt A darfst du **jede** Stammfunktion F nehmen. F unterscheidet sich von A nur um eine Konstante C, und die hebt sich beim Subtrahieren weg: F(3) − F(1) = (A(3) + C) − (A(1) + C) = A(3) − A(1).
+**Darfst du statt A auch eine andere Stammfunktion F(x) = A(x) + C nehmen?**
+
+[[Klick]]
+
+Ja, denn C fällt beim Subtrahieren weg:
+
+~ F(3) − F(1) = (A(3) + C) − (A(1) + C)
+~ = A(3) − A(1)
 
 > **Bestimmtes Integral**
 > ~ [[∫ a bis b]] f(x) dx = F(b) − F(a)
 > F ist irgendeine Stammfunktion von f. a heißt untere Grenze, b obere Grenze.
 > Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse.
 
-Das Zeichen ∫ kennst du vom unbestimmten Integral. Beim bestimmten Integral kommt aber eine **Zahl** heraus, kein Term. Die Konstante C lässt du weg.
+Beim unbestimmten Integral kommt ein Term mit + C heraus, beim bestimmten Integral eine **Zahl**.
 
-**Mit Technologie:** GeoGebra Integral(x^2, 1, 3), TI-Nspire ∫(x^2,x,1,3). Beide liefern [[26 | 3]] ≈ 8,67.""", [g_ab])
+**Mit Technologie:** GeoGebra Integral(x^2, 1, 3), TI-Nspire ∫(x^2,x,1,3).""", [g_ab])
 
-T('Das Scheunentor', """Leg das Koordinatensystem so, dass der Boden auf der x-Achse liegt und die y-Achse durch die Mitte des Tors geht. Dann beschreibt f(x) = 4 − x² den Bogen (x und f(x) in m). Die Nullstellen −2 und 2 sind die Grenzen.
+T('Das Scheunentor', """Der Boden liegt auf der x-Achse, die y-Achse geht durch die Mitte des Tors. Dann beschreibt f(x) = 4 − x² den Bogen (x und f(x) in m).
 
 [[Grafik 1]]
 
-**Berechne den Inhalt der Toröffnung.**
+**Berechne den Flächeninhalt der Toröffnung.**
 
 [[Klick]]
 
-| Schritt | Rechnung |
-| Stammfunktion | F(x) = 4x − [[x³ | 3]] |
-| obere Grenze | F(2) = 8 − [[8 | 3]] = [[16 | 3]] |
-| untere Grenze | F(−2) = −8 + [[8 | 3]] = −[[16 | 3]] |
-| Differenz | F(2) − F(−2) = [[16 | 3]] + [[16 | 3]] = [[32 | 3]] |
+Die Nullstellen −2 und 2 sind die Grenzen. Eine Stammfunktion ist F(x) = 4x − [[x³ | 3]].
 
-Die Toröffnung hat [[32 | 3]] ≈ 10,67 m².
+~ A = [[∫ −2 bis 2]] (4 − x²) dx
+~ = F(2) − F(−2)
+~ = (4 · 2 − [[2³ | 3]]) − (4 · (−2) − [[(−2)³ | 3]])
+~ = (8 − [[8 | 3]]) − (−8 + [[8 | 3]])
+~ = [[16 | 3]] + [[16 | 3]]
+~ = [[32 | 3]] ≈ 10,67 m²
+
+**Tipp:** Setz negative Zahlen immer in Klammern ein.
 
 [[Klick]]
 
-**F(−2) ist negativ. Ist da etwas falsch?**
+**F(−2) = −[[16 | 3]] ist negativ. Ist da etwas falsch?**
 
 [[Klick]]
 
-Nein. F(−2) ist keine Fläche, sondern nur ein Wert der Stammfunktion. Erst die Differenz F(2) − F(−2) ist die Fläche. Achte beim Einsetzen negativer Zahlen auf Klammern: (−2)³ = −8.
-
-Und deine Schätzung? [[32 | 3]] ist genau [[2 | 3]] von 16. Jeder Parabelbogen füllt [[2 | 3]] des Rechtecks, in das er genau hineinpasst. Das wusste schon Archimedes vor über 2200 Jahren.""", [g_tor])
+Nein. F(−2) ist nur ein Wert der Stammfunktion. Erst die Differenz F(2) − F(−2) ist die Fläche.""", [g_tor])
 
 A('Übung 1', ['m7-bi-kette', 'm7-bi-nullstellen', 'm7-bi-ausdruck'])
 
@@ -601,90 +682,94 @@ T('Fläche unter der x-Achse', """**Kann ein bestimmtes Integral negativ sein?**
 
 [[Klick]]
 
-| Schritt | Rechnung |
-| Stammfunktion | F(x) = [[x³ | 3]] − 2x² |
-| Differenz | F(4) − F(0) = [[64 | 3]] − 32 − 0 = −[[32 | 3]] |
+Eine Stammfunktion ist F(x) = [[x³ | 3]] − 2x².
 
-Das Integral ist −[[32 | 3]] ≈ −10,67, also negativ: Alle Funktionswerte zwischen 0 und 4 sind negativ.
+~ [[∫ 0 bis 4]] (x² − 4x) dx = F(4) − F(0)
+~ = ([[4³ | 3]] − 2 · 4²) − 0
+~ = [[64 | 3]] − 32
+~ = −[[32 | 3]] ≈ −10,67
 
-[[Klick]]
-
-Der Graph ist das Scheunentor, an der x-Achse gespiegelt und um 2 nach rechts verschoben. Die Fläche ist also wieder [[32 | 3]] ≈ 10,67. Eine Fläche ist nie negativ: Sie ist der **Betrag** des Integrals.
+Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]].
 
 > **Graph unter der x-Achse**
 > Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.
-> Der Flächeninhalt ist dann der Betrag des Integrals, also das Integral ohne Minus.
+> Der Flächeninhalt ist dann der **Betrag** des Integrals.
 
-In den Bildern ist eine Fläche, die im Integral positiv zählt, grün, eine Fläche, die negativ zählt, rot. In diesem Lernpfad liegt die Fläche zwischen a und b immer ganz über oder ganz unter der x-Achse. Was passiert, wenn der Graph dazwischen die x-Achse schneidet, lernst du im Lernpfad „Flächenberechnung“.""", [g_unter])
+In den Bildern ist eine Fläche, die im Integral positiv zählt, grün, eine Fläche, die negativ zählt, rot.""", [g_unter])
 
-T('Rechenregeln', """Für bestimmte Integrale gelten dieselben Regeln wie beim Integrieren. Dazu kommen zwei Regeln für die Grenzen:
+T('Rechenregeln', """Faktoren bleiben stehen, Summen integrierst du gliedweise. Dazu kommen zwei Regeln für die Grenzen:
 
 | Regel | Beispiel |
-| Faktor bleibt stehen | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx = 5 · 9 = 45 |
-| Summe gliedweise | [[∫ 0 bis 3]] (x² + 1) dx = 9 + 3 = 12 |
-| Grenzen vertauschen | [[∫ 3 bis 0]] x² dx = −9 |
+| Faktor | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx |
+| Summe | [[∫ 0 bis 3]] (x² + 1) dx = [[∫ 0 bis 3]] x² dx + [[∫ 0 bis 3]] 1 dx |
+| Grenzen vertauschen | [[∫ 3 bis 0]] x² dx = −[[∫ 0 bis 3]] x² dx |
 | gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |
 
-Beim Vertauschen der Grenzen rechnest du F(a) − F(b) statt F(b) − F(a): Das Vorzeichen dreht sich um.
-
-**Es gilt [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**
+**Von einer Funktion f weiß man: [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**
 
 [[Klick]]
 
-2 · 6 + [[∫ 1 bis 4]] 1 dx = 12 + 3 = 15. Achtung: Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx = 4 − 1 = 3 ist die Fläche eines Rechtecks, 1 hoch und 3 breit.""")
+~ [[∫ 1 bis 4]] (2 · f(x) + 1) dx = 2 · [[∫ 1 bis 4]] f(x) dx + [[∫ 1 bis 4]] 1 dx
+~ = 2 · 6 + 3
+~ = 15
+
+**Achtung:** Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx ist die Fläche eines Rechtecks, 1 hoch und 3 breit.""")
 
 A('Übung 2', ['m7-bi-negativ', 'm7-bi-regeln'])
 
-T('Die Grenze ist gesucht', """In der Animation zur Flächenfunktion war für f(x) = x² die Fläche von 0 bis 3 genau 9. Jetzt umgekehrt:
-
-**Wo muss die obere Grenze b liegen, damit [[∫ 0 bis b]] x² dx = 72 ist?**
+T('Die Grenze ist gesucht', """**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**
 
 [[Klick]]
 
-Rechne das Integral mit b als oberer Grenze aus: [[∫ 0 bis b]] x² dx = [[b³ | 3]] − 0 = [[b³ | 3]]. Diesen Term setzt du gleich 72:
+Zuerst das Integral mit b als oberer Grenze ausrechnen, dann die Gleichung lösen:
 
+~ [[∫ 0 bis b]] x² dx = [[b³ | 3]] − [[0³ | 3]]
+~ = [[b³ | 3]]
+~~
 ~ [[b³ | 3]] = 72 | · 3
 ~ b³ = 216 | ∛
 ~ b = 6
 
-Probe: [[6³ | 3]] = [[216 | 3]] = 72 ✓. Doppelte Grenze, achtfache Fläche: 9 · 8 = 72.
-
 > **Grenze gesucht**
-> Integral mit der Grenze b als Variable ausrechnen,
-> gleich dem vorgegebenen Wert setzen und die Gleichung nach b lösen.
-> Nur Lösungen nehmen, die zur Aufgabe passen, z. B. b > 0.
+> 1. Integral mit der unbekannten Grenze b ausrechnen
+> 2. gleich dem vorgegebenen Wert setzen
+> 3. Gleichung nach b lösen
 
 **Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b).""")
 
-T('Ein Parameter ist gesucht', """Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0. **Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.
+T('Ein Parameter ist gesucht', """Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0.
+
+**Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.
 
 [[Animation paramflaeche]]
 
 [[Klick]]
 
-Die Grenzen sind die Nullstellen. Sie hängen von a ab: a − x² = 0, also x = ±√a.
+**Grenzen:** Die Nullstellen hängen von a ab.
 
-| Schritt | Rechnung |
-| Stammfunktion | F(x) = a · x − [[x³ | 3]] |
-| obere Grenze | F(√a) = a · √a − [[a · √a | 3]] = [[2 | 3]] · a · √a |
-| untere Grenze | F(−√a) = −[[2 | 3]] · a · √a |
-| Integral | [[4 | 3]] · a · √a |
+~ a − x² = 0 | + x²
+~ x² = a | √
+~ x = ±√a
 
 [[Klick]]
 
-Jetzt die Gleichung lösen: [[4 | 3]] · a · √a = 36, also a · √a = 27. Wegen 9 · √9 = 9 · 3 = 27 ist **a = 9**. Probe: f(x) = 9 − x² hat die Nullstellen ±3 und [[∫ −3 bis 3]] (9 − x²) dx = 18 − (−18) = 36 ✓
+**Gleichung aufstellen:** Das Integral von der linken bis zur rechten Nullstelle muss 36 sein.
+
+~ F(√a) − F(−√a) = 36
+
+[[Klick]]
+
+**Mit Technologie lösen:** GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a) liefert a = 9.
 
 > **Parameter gesucht**
 > 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)
-> 2. Integral mit dem Parameter ausrechnen
-> 3. gleich dem vorgegebenen Flächeninhalt setzen und nach dem Parameter lösen
-
-**Mit Technologie:** GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a) liefert a = 9.""")
+> 2. Integral gleich dem vorgegebenen Flächeninhalt setzen
+> 3. Gleichung nach dem Parameter lösen""")
 
 A('Übung 3', ['m7-bi-grenze', 'm7-bi-param', 'm7-bi-param2'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
-| Flächenfunktion | A(x) = Fläche von 0 bis x, A′(x) = f(x) |
+| Flächenfunktion A | A′(x) = f(x) |
 | bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |
 | Graph über der x-Achse | Integral = Flächeninhalt |
 | Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
@@ -697,10 +782,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen wie F(−2), negatives Integral als Flächeninhalt angegeben, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1).""")
 
-A('Selbsttest', ['m7-bi-st-2aus5', 'm7-bi-st-luecke', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
+A('Selbsttest', ['m7-bi-st-2aus5', 'm7-bi-st-param', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
 
-PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
+PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: Rechnungen Zeile für Zeile statt in Tabellen, Bilder neben dem Text, Parameter in der Funktion mit Technologie lösen, neue Parameteraufgabe im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
               'titel': 'Bestimmtes Integral',
               'beschr': 'Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
@@ -712,163 +797,205 @@ PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 2,
 # ---------------------------------------------------------------------------
 _s = []
 GRAU = '#95a5a6'
-g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xstep': 1, 'ymin': -2, 'ymax': 4, 'ystep': 1,
+g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xstep': 1, 'ymin': -2, 'ymax': 4, 'ystep': 1, 'neben': True,
           'kurven': [{'name': 'f(x) = x² − 2x', 'f': 'x^2-2*x', 'von': -0.7, 'bis': 3.2,
                       'fuell': [{'von': 0, 'bis': 2, 'farbe': ROT, 'deck': 0.3}, {'von': 2, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
-          'unter': 'Rot: Diese Fläche zählt im Integral negativ. Grün: Diese Fläche zählt positiv. Beide sind gleich groß.'}
-g_logo = {'x': 'x in cm', 'y': 'y in cm', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -3, 'ymax': 5, 'ystep': 1,
+          'marken': [{'x': 1, 'y': -0.45, 't': 'A₁', 'punkt': False}, {'x': 2.68, 'y': 0.55, 't': 'A₂', 'punkt': False}],
+          'unter': 'Rot zählt im Integral negativ, grün positiv.'}
+g_logo = {'x': 'x in cm', 'y': 'y in cm', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -3, 'ymax': 5, 'ystep': 1, 'neben': True,
           'kurven': [{'name': 'f(x) = 4 − x²', 'f': '4-x^2', 'von': -2.8, 'bis': 2.8,
                       'fuell': {'von': -2, 'bis': 2, 'zu': '0.5*x^2-2', 'farbe': GRUEN, 'deck': 0.35}},
                      {'name': 'g(x) = 0,5x² − 2', 'f': '0.5*x^2-2', 'von': -3, 'bis': 3}],
           'marken': [{'x': -2, 'y': 0, 't': '−2', 'pos': 'ul'}, {'x': 2, 'y': 0, 't': '2', 'pos': 'ur'}],
-          'unter': 'Das Logo: die Linse zwischen dem Graphen von f (oben) und dem Graphen von g (unten). Die Graphen schneiden einander bei −2 und 2.'}
-g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin': -1.5, 'ymax': 1.5, 'ystep': 0.5,
+          'unter': 'Das Logo liegt zwischen den Graphen von f (oben) und g (unten).'}
+g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin': -1.5, 'ymax': 1.5, 'ystep': 0.5, 'neben': True,
           'kurven': [{'name': 'f(x) = x³', 'f': 'x^3', 'von': -1.14, 'bis': 1.14,
                       'fuell': [{'von': -1, 'bis': 0, 'zu': 'x', 'farbe': GRUEN, 'deck': 0.35}, {'von': 0, 'bis': 1, 'zu': 'x', 'farbe': ROT, 'deck': 0.3}]},
                      {'name': 'g(x) = x', 'f': 'x', 'von': -1.5, 'bis': 1.5}],
-          'unter': 'Grün: f liegt oben, das Integral von f − g ist positiv. Rot: g liegt oben, das Integral von f − g ist negativ.'}
-g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xstep': 0.5, 'ymin': -0.5, 'ymax': 2.5, 'ystep': 0.5,
+          'unter': 'Grün: f liegt oben. Rot: g liegt oben.'}
+g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xstep': 0.5, 'ymin': -0.5, 'ymax': 2.5, 'ystep': 0.5, 'neben': True,
          'kurven': [{'name': 'y = x²', 'f': 'x^2', 'von': -0.4, 'bis': 1.55, 'fuell': {'von': 0, 'bis': 1, 'farbe': GRUEN, 'deck': 0.35}},
                     {'name': 'y = −x + 2', 'f': '2-x', 'von': -0.3, 'bis': 2.4, 'fuell': {'von': 1, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
-         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'l'}],
-         'unter': 'Die grüne Fläche: links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.'}
+         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'o'}, {'x': 0.75, 'y': 0.2, 't': 'A₁', 'punkt': False}, {'x': 1.3, 'y': 0.3, 't': 'A₂', 'punkt': False}],
+         'unter': 'Links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.'}
 
-T('Worum geht es?', """Im [[Lernpfad: Bestimmtes Integral]] lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.
-
-[[Grafik 1]]
-
-Du tippst in GeoGebra Integral(x^2 - 2x, 0, 3) ein und bekommst 0. **Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**
-
-[[Klick]]
-
-Nein, im Bild siehst du zwei Flächen. Das Integral zählt die rote Fläche unter der x-Achse negativ und die grüne Fläche darüber positiv. Beide sind gleich groß, also heben sie sich auf.
-
-In diesem Lernpfad berechnest du Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen und Flächen, die aus mehreren Teilen bestehen.""", [g_hook])
-
-T('Fläche über Nullstellen hinweg', """Für den Flächeninhalt teilst du an den Nullstellen und berechnest jede Teilfläche einzeln.
+T('Worum geht es?', """Bisher lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.
 
 [[Grafik 1]]
 
-**1. Nullstellen:** x² − 2x = x · (x − 2) = 0, also x = 0 und x = 2. Von 0 bis 2 liegt der Graph unter der x-Achse, von 2 bis 3 darüber.
+GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.
+
+**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**
 
 [[Klick]]
 
-**2. Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:
+Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.""", [g_hook])
 
-~ I₁ = [[∫ 0 bis 2]] (x² − 2x) dx
-~ = F(2) − F(0) = [[8 | 3]] − 4 − 0 = −[[4 | 3]]
-~ I₂ = [[∫ 2 bis 3]] (x² − 2x) dx
-~ = F(3) − F(2) = 0 − (−[[4 | 3]]) = [[4 | 3]]
+T('Fläche über Nullstellen hinweg', """**Wie berechnest du den gesamten Flächeninhalt?**
+
+[[Grafik 1]]
 
 [[Klick]]
-
-**3. Flächeninhalt:** Das negative Teilintegral zählt ohne Minus.
-
-~ A = [[4 | 3]] + [[4 | 3]] = [[8 | 3]] ≈ 2,67
 
 > **Fläche über Nullstellen hinweg**
-> 1. Nullstellen im Intervall berechnen und eine Skizze machen
+> 1. Nullstellen berechnen
 > 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen
-> 3. die Beträge der Teilintegrale addieren (negative ohne Minus)
+> 3. die Beträge der Teilintegrale addieren
 
-**Mit Technologie:** GeoGebra-CAS Löse(x^2 - 2x = 0, x) für die Nullstellen, dann Integral(x^2 - 2x, 0, 2) und Integral(x^2 - 2x, 2, 3). Zum Kontrollieren liefert Integral(abs(x^2 - 2x), 0, 3) gleich den Flächeninhalt [[8 | 3]], am TI-Nspire ∫(abs(x^2-2x),x,0,3).""", [g_hook])
+**Nullstellen:**
+
+~ x² − 2x = 0
+~ x · (x − 2) = 0
+~ x₁ = 0, x₂ = 2
+
+[[Klick]]
+
+**Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:
+
+~ [[∫ 0 bis 2]] (x² − 2x) dx = F(2) − F(0)
+~ = ([[8 | 3]] − 4) − 0
+~ = −[[4 | 3]]
+~~
+~ [[∫ 2 bis 3]] (x² − 2x) dx = F(3) − F(2)
+~ = (9 − 9) − (−[[4 | 3]])
+~ = [[4 | 3]]
+
+[[Klick]]
+
+**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.
+
+~ A = A₁ + A₂
+~ = [[4 | 3]] + [[4 | 3]]
+~ = [[8 | 3]] ≈ 2,67
+
+**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.""", [g_hook])
 
 A('Übung 1', ['m7-fb-teil', 'm7-fb-ausdruck', 'm7-fb-null'])
 
-T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es ist eine Linse zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm). **Wie viel Blech braucht ein Logo?**
+T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm).
+
+**Wie viel Blech braucht ein Logo?** Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.
 
 [[Animation zwischenflaeche]]
 
-Das Logo liegt teils über, teils unter der x-Achse. Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen. **Wie berechnest du dann die grüne Fläche?**
-
 [[Klick]]
 
-Fläche unter f minus Fläche unter g (grau), also
+Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du: Fläche unter f minus Fläche unter g (grau).
 
 ~ A = [[∫ −2 bis 2]] f(x) dx − [[∫ −2 bis 2]] g(x) dx
 ~ = [[∫ −2 bis 2]] (f(x) − g(x)) dx
 
-Beim Verschieben bleibt f(x) − g(x) = 6 − 1,5x² gleich, also bleibt auch die grüne Fläche gleich groß. Darum gilt die Formel überall, auch unter der x-Achse.
+Beim Verschieben bleibt auch f(x) − g(x) gleich. Darum gilt die Formel auch, wenn ein Teil der Fläche unter der x-Achse liegt.
 
 > **Fläche zwischen zwei Graphen**
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
-> a und b sind die Schnittstellen der beiden Graphen, f ist zwischen a und b der obere Graph.
-> Wo die Graphen die x-Achse schneiden, spielt keine Rolle.""")
+> a und b sind benachbarte Schnittstellen, der Graph von f liegt dazwischen oben.
+> Nullstellen spielen keine Rolle.""")
 
 T('Das Logo berechnen', """[[Grafik 1]]
 
-**1. Schnittstellen:** Setz f(x) = g(x).
+**Schnittstellen:** Setz f(x) = g(x).
 
 ~ 4 − x² = 0,5x² − 2 | + x² + 2
 ~ 6 = 1,5x² | : 1,5
-~ 4 = x²
+~ 4 = x² | √
 ~ x₁ = −2, x₂ = 2
 
 [[Klick]]
 
-**2. Oberer Graph:** f(0) = 4 und g(0) = −2, also liegt f oben.
+**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.
 
-**3. Integral der Differenz:** f(x) − g(x) = 4 − x² − (0,5x² − 2) = 6 − 1,5x², eine Stammfunktion ist 6x − 0,5x³.
+~ f(x) − g(x) = 4 − x² − (0,5x² − 2)
+~ = 4 − x² − 0,5x² + 2
+~ = 6 − 1,5x²
 
-~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
-~ = (12 − 4) − (−12 + 4)
-~ = 8 − (−8) = 16
+**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.
 
 [[Klick]]
 
-Ein Logo braucht 16 cm² Blech.
+**Flächeninhalt** mit der Stammfunktion H(x) = 6x − 0,5x³:
 
-**Typischer Fehler:** Klammer vergessen. 4 − x² − 0,5x² − 2 ist falsch, denn das Minus vor g(x) dreht beide Vorzeichen um: −(0,5x² − 2) = −0,5x² + 2.
+~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
+~ = H(2) − H(−2)
+~ = (12 − 4) − (−12 + 4)
+~ = 8 − (−8)
+~ = 16
+
+Ein Logo braucht 16 cm² Blech.
 
 **Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).""", [g_logo])
 
 A('Übung 2', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
 
-T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander dreimal. **Welchen Wert hat [[∫ −1 bis 1]] (x³ − x) dx?**
+T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1.
 
 [[Grafik 1]]
 
-[[Klick]]
-
-Schnittstellen: x³ − x = x · (x² − 1) = 0, also x = −1, x = 0 und x = 1. Mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:
-
-| von … bis | [[+]] Teilintegral von f − g | [[++]] oben liegt |
-| −1 bis 0 | H(0) − H(−1) = 0 − (−[[1 | 4]]) = [[1 | 4]] | f |
-| 0 bis 1 | H(1) − H(0) = −[[1 | 4]] − 0 = −[[1 | 4]] | g |
+**Warum gilt [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Graphen eine Fläche einschließen?**
 
 [[Klick]]
 
-Das ganze Integral ist [[1 | 4]] − [[1 | 4]] = 0, die Teile heben sich wieder auf. Der Flächeninhalt ist [[1 | 4]] + [[1 | 4]] = [[1 | 2]].
+Bei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.
 
 > **Mehr als zwei Schnittstellen**
-> An einer Schnittstelle kann der obere Graph wechseln. Teile darum an allen Schnittstellen,
-> berechne jedes Teilintegral von f − g und addiere die Beträge.
-> Dann ist es egal, ob du f − g oder g − f integrierst.""", [g_drei])
+> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.
 
-T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt. **Warum ist [[∫ 0 bis 2]] (−x + 2 − x²) dx nicht ihr Flächeninhalt?**
+[[Klick]]
+
+**Teilintegrale** mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:
+
+~ [[∫ −1 bis 0]] (x³ − x) dx = H(0) − H(−1)
+~ = 0 − ([[1 | 4]] − [[1 | 2]])
+~ = [[1 | 4]]
+~~
+~ [[∫ 0 bis 1]] (x³ − x) dx = H(1) − H(0)
+~ = ([[1 | 4]] − [[1 | 2]]) − 0
+~ = −[[1 | 4]]
+
+[[Klick]]
+
+**Flächeninhalt:**
+
+~ A = [[1 | 4]] + [[1 | 4]]
+~ = [[1 | 2]]""", [g_drei])
+
+T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.
 
 [[Grafik 1]]
 
-[[Klick]]
-
-Die Formel für die Fläche zwischen zwei Graphen gilt nur von Schnittstelle zu Schnittstelle der beiden Graphen. Diese Fläche wird aber unten von der x-Achse begrenzt, oben links von der Parabel und oben rechts von der Geraden. Das Integral aus der Frage ergibt sogar −[[2 | 3]].
+**Wie berechnest du ihren Inhalt?**
 
 [[Klick]]
-
-Teile dort, wo die obere Begrenzung wechselt: beim Schnittpunkt der Graphen. Aus x² = −x + 2 folgt x² + x − 2\u00a0=\u00a00, also x = 1 (x = −2 liegt nicht im Bild).
-
-~ A₁ = [[∫ 0 bis 1]] x² dx = [[1 | 3]]
-~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx = [[1 | 2]]
-~ A = [[1 | 3]] + [[1 | 2]] = [[5 | 6]] ≈ 0,83
-
-A₂ ist ein Dreieck mit Grundlinie 1 und Höhe 1. Das geht auch ohne Integral: [[1 · 1 | 2]] = [[1 | 2]].
 
 > **Zusammengesetzte Flächen**
-> 1. Skizze machen, Schnittpunkte und Nullstellen berechnen
+> 1. Schnittpunkte und Nullstellen berechnen
 > 2. dort teilen, wo die obere oder die untere Begrenzung wechselt
-> 3. Teilflächen einzeln berechnen und addieren (Dreiecke und Rechtecke auch ohne Integral)""", [g_zus])
+> 3. Teilflächen einzeln berechnen und addieren
 
-A('Übung 3', ['m7-fb-drei', 'm7-fb-zusammen', 'm7-fb-param'])
+[[Klick]]
+
+Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
+
+~ A₁ = [[∫ 0 bis 1]] x² dx
+~ = [[1³ | 3]] − [[0³ | 3]]
+~ = [[1 | 3]]
+~~
+~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx
+~ = (−2 + 4) − (−[[1 | 2]] + 2)
+~ = [[1 | 2]]
+
+~ A = [[1 | 3]] + [[1 | 2]]
+~ = [[5 | 6]] ≈ 0,83
+
+[[Klick]]
+
+**Wie berechnest du A₂ ohne Integral?**
+
+[[Klick]]
+
+A₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].""", [g_zus])
+
+A('Übung 3', ['m7-fb-drei', 'm7-fb-zusammen'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
@@ -876,16 +1003,15 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
 | mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |
 | zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
-| Parameter gesucht | Fläche mit dem Parameter berechnen, gleich dem Wert setzen, lösen |
 
 **Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).
 
 **Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
-A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-st-luecke', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
+A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
-PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
