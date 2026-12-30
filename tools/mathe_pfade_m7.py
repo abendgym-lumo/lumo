@@ -877,10 +877,11 @@ Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du: Fläche
 Beim Verschieben bleibt auch f(x) − g(x) gleich. Darum gilt die Formel auch, wenn ein Teil der Fläche unter der x-Achse liegt.
 
 > **Fläche zwischen zwei Graphen**
-> a und b sind benachbarte Schnittstellen. Dazwischen liegt f oben (Oberfunktion) und g unten (Unterfunktion). Nullstellen spielen keine Rolle.
+> Zwischen a und b darf es keine Schnittstelle geben, a und b selbst dürfen Schnittstellen sein. Nullstellen spielen keine Rolle.
 > ~~
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
 > **Oberfunktion − Unterfunktion**
+> Hast du die beiden vertauscht, ist das Integral negativ. Sein Betrag ist trotzdem der richtige Flächeninhalt.
 > ~~
 > [[Skizze fb-zwischen]]""")
 
@@ -993,14 +994,14 @@ A('Übung 4', ['m7-fb-drei', 'm7-fb-zusammen'])
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
 | Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
-| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, Oberfunktion − Unterfunktion |
+| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, Oberfunktion − Unterfunktion, dazwischen keine Schnittstelle |
 | Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
 | mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |
 | zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
 
 **Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).
 
-**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
+**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
