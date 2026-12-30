@@ -1785,13 +1785,20 @@ Kürzer: „Nicht mindestens 5“ heißt „höchstens 4“. Beide Wahrscheinli
 
 **Wie heißt das Gegenereignis in Worten?** Du wirfst 5-mal auf einen Korb:
 
+[[Spalten]]
+
 | Ereignis | Gegenereignis |
 | mindestens 3 Treffer | [[+]] höchstens 2 Treffer |
 | höchstens 3 Treffer | [[+]] mindestens 4 Treffer |
 | kein Treffer | [[+]] mindestens ein Treffer |
+| mindestens ein Fehlwurf | [[+]] lauter Treffer |
 | lauter Treffer | [[+]] mindestens ein Fehlwurf |
 
+[[Spalte]]
+
 **Denkfalle:** Das Gegenereignis von „kein Treffer“ ist nicht „lauter Treffer“: Es gibt ja auch 1 bis 4 Treffer.
+
+[[/Spalten]]
 
 > **Mehrere Werte und Gegenereignis**
 > Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Das **Gegenereignis** enthält alle Werte, die nicht zum Ereignis gehören:
