@@ -1506,9 +1506,31 @@ Das ist die **mittlere Leistung**.
 
 A('Übung 1', ['m7-ra-laden', 'm7-ra-deutung'])
 
-T('Arbeit aus der Kraft', """Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.
+T('Arbeit aus der Kraft', """Eine Radfahrerin fährt gegen den Wind. Um ihr Tempo zu halten, braucht sie die Kraft F = 40 N in Fahrtrichtung.
 
-Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).
+[[Animation radwind]]
+
+**Wie viel Arbeit verrichtet sie auf 100 m, wenn der Wind gleich bleibt?**
+
+[[Klick]]
+
+~ W = F · s
+~ = 40 · 100
+~ = 4 000 J
+
+Die Einheit passt: N · m = J. Im Diagramm ist die Arbeit die Fläche eines Rechtecks.
+
+**Und wenn der Wind stärker und schwächer wird?** Fahr noch einmal los und verändere dabei den Wind.
+
+[[Klick]]
+
+Dann ändert sich die Kraft. Die Arbeit ist wieder die **Fläche unter dem Graphen**, also musst du integrieren.
+
+> **Arbeit aus der Kraft**
+> | | konstant | verän\u00adderlich |
+> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |""")
+
+T('Arbeit beim Dehnen einer Feder', """Beim Dehnen einer Feder wird die nötige Kraft immer größer. Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).
 
 [[Grafik 1]]
 
@@ -1516,19 +1538,13 @@ Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnu
 
 [[Klick]]
 
-Die Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:
+Die Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist die Arbeit das Integral der Kraft:
 
 ~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J
 
-Die Einheit passt: N · m = J.
-
 [[Klick]]
 
-**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓
-
-> **Arbeit aus der Kraft**
-> | | konstant | verän\u00adderlich |
-> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |""", [g_feder])
+**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓""", [g_feder])
 
 A('Übung 2', ['m7-ra-feder', 'm7-ra-bogen', 'm7-ra-einheit'])
 

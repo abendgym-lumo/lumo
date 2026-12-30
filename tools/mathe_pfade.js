@@ -8068,7 +8068,12 @@
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | | konstant | verän­derlich |\n> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |",
+    "text": "Eine Radfahrerin fährt gegen den Wind. Um ihr Tempo zu halten, braucht sie die Kraft F = 40 N in Fahrtrichtung.\n\n[[Animation radwind]]\n\n**Wie viel Arbeit verrichtet sie auf 100 m, wenn der Wind gleich bleibt?**\n\n[[Klick]]\n\n~> W = F · s\n~ = 40 · 100\n~ = 4 000 J\n\nDie Einheit passt: N · m = J. Im Diagramm ist die Arbeit die Fläche eines Rechtecks.\n\n**Und wenn der Wind stärker und schwächer wird?** Fahr noch einmal los und verändere dabei den Wind.\n\n[[Klick]]\n\nDann ändert sich die Kraft. Die Arbeit ist wieder die **Fläche unter dem Graphen**, also musst du integrieren.\n\n> **Arbeit aus der Kraft**\n> | | konstant | verän­derlich |\n> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |"
+   },
+   {
+    "typ": "text",
+    "titel": "Arbeit beim Dehnen einer Feder",
+    "text": "Beim Dehnen einer Feder wird die nötige Kraft immer größer. Für einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist die Arbeit das Integral der Kraft:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓",
     "graphs": [
      {
       "x": "s in m",

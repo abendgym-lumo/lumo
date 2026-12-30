@@ -110,7 +110,8 @@ const SK_KURZ = {
     ' Spiel die Fahrt ab.'
   ],
   'v-m7-aenderungsraten': [
-    ' Schalt noch einmal ein und dreh dabei am Regler.'
+    ' Schalt noch einmal ein und dreh dabei am Regler.',
+    ' Fahr noch einmal los und verändere dabei den Wind.'
   ],
   'v-m7-volumsintegrale': [
     '¶Füll zuerst das zylindrische Glas',
@@ -279,6 +280,7 @@ const SK_FOTO = {
   weinglas: { neben: true, vor: 1, t: 'Das Koordinatensystem ist hier gedreht: Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Dreh das Blatt nach rechts, dann liegt es wie gewohnt.' },
   vasefuellen: { neben: true, vor: 1, k: 'Bauchige Vase', sl: [7], t: 'Links steigt das Wasser, rechts entsteht der Graph der Querschnittsflächenfunktion A. Die blaue Fläche ist so groß wie die Wassermenge V(x).' },
   heizluefter: { neben: true, vor: 1, t: 'Der Heizlüfter mit 2 kW nach 3 Stunden. Blau: die Leistung P. Grün: die Fläche ist so groß wie die Energie W.' },
+  radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
   trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
