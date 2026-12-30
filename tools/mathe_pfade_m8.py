@@ -248,7 +248,7 @@ Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 
 > **Technologie: Gleichungssystem lösen**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve(2k+u=11 and k+2u=13,{k,u}) |
+> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve({2k+u=11,k+2u=13},{k,u}) |
 > Keine Lösung: GeoGebra zeigt { }, der TI-Nspire false.""")
 
 T('Lösungsfälle bei Gleichungssystemen', """**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Zahlen vor x und y sind die Koordinaten ihres Normalvektors. Die Lösung des Systems ist der gemeinsame Punkt der Geraden.
@@ -384,7 +384,7 @@ Am Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.
 > **Technologie: Gerade durch zwei Punkte**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | Ansatz | f(x) := k*x + d | f(x):=k*x+d |
-> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve(f(2)=3 and f(6)=5,{k,d}) |
+> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve({f(2)=3,f(6)=5},{k,d}) |
 > | φ in Grad | atand(0.5) | tan⁻¹(0.5) |
 > Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°.""")
 
@@ -893,7 +893,7 @@ Aus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.
 
 > **Technologie: Schnittpunkt**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve(1+t=1+2s and 2t=3+s and 4-t=1+s,{t,s}) |
+> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve({1+t=1+2s,2t=3+s,4-t=1+s},{t,s}) |
 > Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false.""")
 
 A('Anwenden: Lage im Raum', ['m8-ag-ger3d-lage'])
@@ -1233,7 +1233,7 @@ Die Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.
 > **Technologie: Funktion aus Eigenschaften**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |
-> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve(f(0)=1 and f(2)=5 and g(2)=0,{a,b,c}) |""")
+> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |""")
 
 A('Anwenden: Bedingungen aufstellen', ['m8-an-bed-zuord'])
 A(MT, ['m8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
