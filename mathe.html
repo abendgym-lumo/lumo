@@ -35258,6 +35258,8 @@ function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
+  /* patch367: Rechnung für Rechnung einblenden; kS = Klickstand am Anfang des Abschnitts, sR = in diesem Abschnitt gab es schon eine Rechnung */
+  let kS=0,sR=false;const mitK=(typ,f)=>{if(MK)return f();const zu=K>kS;let k=zu?K:0;if(typ==='r'?zu||sR:typ==='m'&&zu)k=++K;const h=f();if(typ==='r')sR=true;return k?h.replace(/^<(\w+)/,`<$1 data-k="${k}"`):h};
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
@@ -35268,7 +35270,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
-    const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
+    const ks=[];rows.forEach((z,i)=>ks.push(!i||MK?0:!z[0]&&!z[1]&&/^\s*[+−·]\s/.test(z[2])?ks[i-1]:++K));const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
     /* patch273: Bezeichnung der Gleichung (I, II, I + II, 2 · I − II) in einer eigenen Spalte links */
     const BZ=/^((?:\d+ · )?[IV]+(?: [−+:] (?:\d+ · )?[IV]+)*:)\s+(\S.*)$/,sys=rows.some(r=>BZ.test(r[0])),li=x=>{const m=x.match(BZ);return m?`<span>${richInline(m[1])}</span> <span>${richInline(m[2])}</span>`:richInline(x)};
@@ -35278,19 +35280,19 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* patch336: mindestens zwei Zeilen hintereinander mit "1. " oder "• " am Anfang = eingerueckte Liste */
   const LZ=/^\s*(?:(\d+)\.|•)\s+(\S.*)$/;
   const liste=ls=>{const m=ls.map(l=>l.match(LZ)),nr=m[0][1];return`<${nr?'ol':'ul'} class="plist"${nr&&nr!=='1'?` start="${nr}"`:''}>${m.map(x=>`<li>${umbrH(richInline(x[2]))}</li>`).join('')}</${nr?'ol':'ul'}>`};
-  const blk=ls=>{const gs=[];for(let li=0;li<ls.length;li++){const l=ls[li],lm=l.match(LZ),nb=x=>{const y=x&&x.match(LZ);return!!y&&!y[1]===!lm[1]};const t=lm&&(nb(ls[li-1])||nb(ls[li+1]))?4:/^\s*\[\[Bild\s+[\wäöüß-]+\]\]\s*$/i.test(l)?3:/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===4?liste(g.ls):g.t===3?g.ls.map(l=>bildHTML(l.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i)[1].toLowerCase())).join(''):g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(l=>umbrH(richInline(l))).join('<br>')+'</p>').join('')};
+  const blk=ls=>{const gs=[];for(let li=0;li<ls.length;li++){const l=ls[li],lm=l.match(LZ),nb=x=>{const y=x&&x.match(LZ);return!!y&&!y[1]===!lm[1]};const t=lm&&(nb(ls[li-1])||nb(ls[li+1]))?4:/^\s*\[\[Bild\s+[\wäöüß-]+\]\]\s*$/i.test(l)?3:/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===4?mitK('t',()=>liste(g.ls)):g.t===3?g.ls.map(l=>mitK('t',()=>bildHTML(l.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i)[1].toLowerCase()))).join(''):g.t===1?mitK('t',()=>tab(g.ls)):g.t===2?mitK('r',()=>rech(g.ls)):mitK('t',()=>'<p>'+g.ls.map(l=>umbrH(richInline(l))).join('<br>')+'</p>')).join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
-    if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
-    const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
-    const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return bildHTML(bm[1].toLowerCase());
+    if(gm){const i=+gm[1]-1;used.add(i);return mitK('t',()=>richGraph(graphs[i]))}
+    const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return mitK('t',()=>animHTML(am[1].toLowerCase()));
+    const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return mitK('t',()=>bildHTML(bm[1].toLowerCase()));
     if(/^\[\[Schreibfläche\]\]$/i.test(b.trim()))return'<div class="inkanker"></div>';
     if(ls.some(l=>/^\s*~~\s*$/.test(l)))return spalten(ls);
-    if(ls.every(l=>/^\s*>/.test(l))){MK=1;const ml=ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()),cs=[[]];for(const l of ml){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}
-      const mh=(cs[0].length?blk(cs[0]):'')+(cs.length>1?`<div class="rspalten rsp3">${cs.slice(1).map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`:'');MK=0;return`<div class="merke">${mh}</div>`}
+    if(ls.every(l=>/^\s*>/.test(l)))return mitK('m',()=>{MK=1;const ml=ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()),cs=[[]];for(const l of ml){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}
+      const mh=(cs[0].length?blk(cs[0]):'')+(cs.length>1?`<div class="rspalten rsp3">${cs.slice(1).map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`:'');MK=0;return`<div class="merke">${mh}</div>`});
     return blk(ls)}).join('');
   const segS=x=>{const re=/(?:^|\n{2,})\s*\[\[Spalten\]\]\s*\n+([\s\S]*?)\n+\s*\[\[\/Spalten\]\]\s*(?=\n{2,}|$)/g;let o='',a=0,m;const sg=y=>y.trim()?seg(y.replace(/^\n+|\n+$/g,'')):'';
     while((m=re.exec(x))){o+=sg(x.slice(a,m.index));o+=`<div class="rspalten rsp2">${m[1].split(/\n+\s*\[\[Spalte\]\]\s*\n+/).map(c=>`<div class="rsp">${sg(c)}</div>`).join('')}</div>`;a=re.lastIndex}return o+sg(x.slice(a))};
-  const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${segS(x)}</div>`:segS(x)).join('');
+  const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>{if(i)++K;const k=K;kS=K;sR=false;return i?`<div class="klk" data-k="${k}">${segS(x)}</div>`:segS(x)}).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
 const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
