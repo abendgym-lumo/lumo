@@ -1035,8 +1035,8 @@ Der Hochpunkt ist H(10 | 1000).
 **Monotoniebereiche:**
 
 | Bereich | [0; 10] | [10; 15] |
-| Ableitung | [[+]] E′⁠(t) > 0 | [[+]] E′⁠(t) < 0 |
 | E ist dort | [[+]] streng monoton steigend | [[+]] streng monoton fallend |
+| E′ ist dort | [[+]] > 0 | [[+]] < 0 |
 
 [[Klick]]
 
@@ -1125,8 +1125,8 @@ Der Wendepunkt ist W(5 | 500).
 **Krümmungsbereiche:**
 
 | Bereich | [0; 5] | [5; 15] |
-| 2. Ableitung | [[+]] E″⁠(t) > 0 | [[+]] E″⁠(t) < 0 |
 | E ist dort | [[+]] links­gekrümmt[[Skizze smi-l]] | [[+]] rechts­gekrümmt[[Skizze smi-t]] |
+| E″ ist dort | [[+]] > 0 | [[+]] < 0 |
 
 [[Klick]]
 
