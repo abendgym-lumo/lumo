@@ -6973,68 +6973,32 @@
   "id": "v-m7-integrationsregeln",
   "m": 7,
   "v": 5,
-  "neu": "Fassung 5: Kürzer und klarer: zuerst die Regel für f(k · x), dann die Anwendung beim Atmen in einem eigenen Schritt, Rechnungen Zeile für Zeile, Bilder neben dem Text, neue Parameteraufgabe im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "[[Bild regelkontexte]]\n\nMit der Potenzregel integrierst du Polynome, Brüche wie [[1 | x²]] und Wurzeln. In Anwendungen kommen aber auch andere Änderungsraten vor:\n\n| Größe | Änderungsrate |\n| Höhe eines Baums | w(t) = [[30 | √t]] |\n| Luft in der Lunge | z(t) = 0,5 · sin(2t) |\n| Temperatur von Kaffee | T′(t) = −3 · e[[^−0,05t]] |\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nJede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst."
+    "text": "Aus dem letzten Lernpfad kennst du die Potenzregel. **Zu welchen dieser Funktionen findest du damit eine Stammfunktion?**\n\n| f(x) | F(x) |\n| x³ | [[+]][[x⁴ | 4]] |\n| [[1 | x²]] | [[+]]−[[1 | x]] |\n| [[1 | x]] | [[+]]? |\n| eˣ | [[+]]? |\n| sin(x) | [[+]]? |\n| cos(3x) | [[+]]? |\n\n[[Klick]]\n\nDie Potenzregel hilft nur bei Potenzen, und auch dort nicht immer. Für die anderen Funktionen brauchst du neue Regeln.\n\nJede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst."
    },
    {
     "typ": "text",
-    "titel": "Wiederholung: Wurzeln beim Baum",
-    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] (t in Jahren, w in cm pro Jahr, t ≥ 1). Seine Höhe h ist eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nZuerst als Potenz schreiben, dann die Potenzregel anwenden:\n\n~ h(t) = ∫ [[30 | √t]] dt\n~ = ∫ 30 · t[[^−½]] dt\n~ = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nDie neue Hochzahl ist −½ + 1 = ½. Durch ½ dividieren heißt mal 2.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.",
-    "graphs": [
-     {
-      "x": "t in Jahren",
-      "y": "w in cm pro Jahr",
-      "xmin": 0,
-      "xmax": 25,
-      "xstep": 5,
-      "ymin": 0,
-      "ymax": 35,
-      "ystep": 5,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "w(t)",
-        "f": "30/sqrt(x)",
-        "von": 1,
-        "bis": 25
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": 30,
-        "t": "(1 | 30)",
-        "pos": "r"
-       },
-       {
-        "x": 25,
-        "y": 6,
-        "t": "(25 | 6)",
-        "pos": "o"
-       }
-      ],
-      "unter": "Wachstumsrate des Baums: Er wächst immer langsamer."
-     }
-    ]
+    "titel": "Wiederholung: Brüche und Wurzeln",
+    "text": "**Wie integrierst du [[4 | x³]] und [[30 | √x]]?**\n\n[[Klick]]\n\nZuerst als Potenz schreiben, dann die Potenzregel anwenden:\n\n~ ∫ [[4 | x³]] dx = ∫ 4 · x⁻³ dx\n~ = 4 · [[x⁻² | −2]] + C\n~ = −[[2 | x²]] + C\n~~\n~ ∫ [[30 | √x]] dx = ∫ 30 · x[[^−½]] dx\n~ = 30 · 2 · x[[^½]] + C\n~ = 60 · √x + C\n\nRechts ist die neue Hochzahl −½ + 1 = ½. Durch ½ dividieren heißt mal 2.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ir-baum",
+     "m7-ir-summen",
      "m7-ir-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Der Sonderfall 1/x",
-    "text": "Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.\n\n**Probier es aus:** Zieh den Punkt P auf dem Graphen von ln(x) an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Wert von [[1 | x]] (rote Kurve) an derselben Stelle.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nBei x = 2 ist die Steigung [[1 | 2]], bei x = 4 ist sie [[1 | 4]]. Es gilt überall (ln x)′ = [[1 | x]].\n\n> **Stammfunktion von [[1 | x]]**\n> ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)\n> In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.\n\n**Beispiel:** ∫ [[5 | x]] dx = 5 · ln(x) + C\n\n**Typischer Fehler:** ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.",
+    "text": "Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.\n\n**Probier es aus:** Zieh den Punkt P auf dem Graphen von ln(x) an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Wert von [[1 | x]] (rote Kurve) an derselben Stelle.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Funktion ln(x) hat bei x = 2 die Steigung [[1 | 2]], bei x = 4 die Steigung [[1 | 4]]. Es gilt überall (ln x)′ = [[1 | x]].\n\n> **Stammfunktion von [[1 | x]]**\n> ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)\n> In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.\n\n**Beispiel:** ∫ [[5 | x]] dx = 5 · ln(x) + C\n\n**Typischer Fehler:** ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.",
     "graphs": [
      {
       "x": "x",
@@ -7095,88 +7059,14 @@
    {
     "typ": "text",
     "titel": "Die Regel für f(k · x)",
-    "text": "Beim Ableiten von f(k · x) kommt k als Faktor dazu, zum Beispiel (sin(3x))′ = 3 · cos(3x).\n\n**Was ist dann eine Stammfunktion von cos(3x)?**\n\n[[Klick]]\n\nBeim Integrieren dividierst du durch k = 3:\n\n~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\nProbe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Dabei ist F eine Stammfunktion von f und k ≠ 0.\n\n**Zwei weitere Beispiele:**\n\n~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n~~\n~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C"
-   },
-   {
-    "typ": "text",
-    "titel": "Anwendung: Luft in der Lunge",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luftmenge in der Lunge?**\n\n[[Klick]]\n\nV ist eine Stammfunktion von z. Hier ist k = 2:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt\n~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C\n~ = −0,25 · cos(2t) + C\n\n**Anfangsbedingung:** Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge, also gilt V(0) = 2,5.\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "z in L pro s",
-      "xmin": 0,
-      "xmax": 7,
-      "xstep": 1,
-      "ymin": -0.75,
-      "ymax": 0.75,
-      "ystep": 0.25,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "z(t) = 0,5 · sin(2t)",
-        "f": "0.5*sin(2*x)"
-       }
-      ],
-      "marken": [
-       {
-        "x": 0.79,
-        "y": 0.5,
-        "t": "einatmen",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 2.36,
-        "y": -0.5,
-        "t": "ausatmen",
-        "pos": "u",
-        "punkt": false
-       }
-      ],
-      "unter": "Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen."
-     },
-     {
-      "x": "t in s",
-      "y": "V in L",
-      "xmin": 0,
-      "xmax": 7,
-      "xstep": 1,
-      "ymin": 2.25,
-      "ymax": 3.25,
-      "ystep": 0.25,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "V(t) = 2,75 − 0,25 · cos(2t)",
-        "f": "2.75-0.25*cos(2*x)"
-       }
-      ],
-      "marken": [
-       {
-        "x": 0,
-        "y": 2.5,
-        "t": "2,5 L",
-        "pos": "r"
-       },
-       {
-        "x": 1.57,
-        "y": 3,
-        "t": "3 L",
-        "pos": "o"
-       }
-      ],
-      "unter": "Luft in der Lunge. Die y-Achse beginnt bei 2,25."
-     }
-    ]
+    "text": "Beim Ableiten von f(k · x) kommt k als Faktor dazu, zum Beispiel (sin(3x))′ = 3 · cos(3x).\n\n**Was ist dann eine Stammfunktion von cos(3x)?**\n\n[[Klick]]\n\nBeim Integrieren dividierst du durch k = 3:\n\n~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\nProbe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Dabei ist F eine Stammfunktion von f und k ≠ 0.\n\n**Zwei weitere Beispiele:**\n\n~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n~~\n~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C\n\n**Ein Faktor davor bleibt stehen:**\n\n~ ∫ 6 · e[[^3x]] dx = 6 · [[1 | 3]] · e[[^3x]] + C\n~ = 2 · e[[^3x]] + C"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
      "m7-ir-kx",
-     "m7-ir-kx-param",
-     "m7-ir-laufen"
+     "m7-ir-kx-param"
     ]
    },
    {
@@ -7204,7 +7094,7 @@
      "m7-ir-st-2aus5",
      "m7-ir-st-param",
      "m7-ir-st-zuord",
-     "m7-ir-st-kaffee"
+     "m7-ir-st-punkt"
     ]
    }
   ]

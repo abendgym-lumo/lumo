@@ -354,63 +354,52 @@ PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 9,
 
 # ---------------------------------------------------------------------------
 # 2  Integrationsregeln (AN 4.2): Potenzregel für alle Hochzahlen ≠ −1, 1/x, eˣ, sin, cos, f(k · x), Umformen.
-#    Kontexte: Baum (Wurzel), Atmung (f(k · x)), Kaffee im Selbsttest (e-Funktion).
+#    Ohne Kontexte (Johannes 30.12.2026, 17:51: „in diesen Kapitel ist der kontext nicht so wichtig“), nur die Regeln.
+#    Baum, Atmung und Kaffee kommen in Lernpfad 7 (Änderungsraten).
 # ---------------------------------------------------------------------------
-g_baum = {'x': 't in Jahren', 'y': 'w in cm pro Jahr', 'xmin': 0, 'xmax': 25, 'xstep': 5, 'ymin': 0, 'ymax': 35, 'ystep': 5, 'neben': True,
-          'kurven': [{'name': 'w(t)', 'f': '30/sqrt(x)', 'von': 1, 'bis': 25}],
-          'marken': [{'x': 1, 'y': 30, 't': '(1 | 30)', 'pos': 'r'}, {'x': 25, 'y': 6, 't': '(25 | 6)', 'pos': 'o'}],
-          'unter': 'Wachstumsrate des Baums: Er wächst immer langsamer.'}
 g_ln = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 6, 'xstep': 1, 'ymin': -2, 'ymax': 3, 'ystep': 1, 'neben': True,
         'kurven': [{'name': 'ln', 'f': 'ln(x)', 'von': 0.13, 'bis': 6}, {'name': '1/x', 'f': '1/x', 'von': 0.34, 'bis': 6, 'farbe': '#c0392b', 'strich': '7 5'}],
         'sekante': {'modus': 'tangente', 'b': 2, 'von': 0.5, 'bis': 5.5, 'schritt': 0.1, 'var': 'x', 'fn': 'ln', 'bn': 'x', 'was': 'Steigung von ln', 'nk': 3},
         'unter': 'Blau: ln(x), rot gestrichelt: 1/x. Zieh P und vergleiche die Steigung von ln mit dem Wert der roten Kurve an derselben Stelle.'}
-g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25, 'neben': True,
-          'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
-          'marken': [{'x': 0.79, 'y': 0.5, 't': 'einatmen', 'pos': 'o', 'punkt': False}, {'x': 2.36, 'y': -0.5, 't': 'ausatmen', 'pos': 'u', 'punkt': False}],
-          'unter': 'Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen.'}
-g_lunge = {'x': 't in s', 'y': 'V in L', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 2.25, 'ymax': 3.25, 'ystep': 0.25, 'neben': True,
-           'kurven': [{'name': 'V(t) = 2,75 − 0,25 · cos(2t)', 'f': '2.75-0.25*cos(2*x)'}],
-           'marken': [{'x': 0, 'y': 2.5, 't': '2,5 L', 'pos': 'r'}, {'x': 1.57, 'y': 3, 't': '3 L', 'pos': 'o'}],
-           'unter': 'Luft in der Lunge. Die y-Achse beginnt bei 2,25.'}
 
 _s = []
-T('Worum geht es?', """[[Bild regelkontexte]]
+T('Worum geht es?', """Aus dem letzten Lernpfad kennst du die Potenzregel. **Zu welchen dieser Funktionen findest du damit eine Stammfunktion?**
 
-Mit der Potenzregel integrierst du Polynome, Brüche wie [[1 | x²]] und Wurzeln. In Anwendungen kommen aber auch andere Änderungsraten vor:
-
-| Größe | Änderungsrate |
-| Höhe eines Baums | w(t) = [[30 | √t]] |
-| Luft in der Lunge | z(t) = 0,5 · sin(2t) |
-| Temperatur von Kaffee | T′(t) = −3 · e[[^−0,05t]] |
-
-**Wie findest du zu solchen Funktionen eine Stammfunktion?**
+| f(x) | F(x) |
+| x³ | [[+]][[x⁴ | 4]] |
+| [[1 | x²]] | [[+]]−[[1 | x]] |
+| [[1 | x]] | [[+]]? |
+| eˣ | [[+]]? |
+| sin(x) | [[+]]? |
+| cos(3x) | [[+]]? |
 
 [[Klick]]
 
+Die Potenzregel hilft nur bei Potenzen, und auch dort nicht immer. Für die anderen Funktionen brauchst du neue Regeln.
+
 Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du dein Ergebnis selbst.""")
 
-T('Wiederholung: Wurzeln beim Baum', """Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] (t in Jahren, w in cm pro Jahr, t ≥ 1). Seine Höhe h ist eine Stammfunktion von w.
-
-[[Grafik 1]]
-
-**Wie integrierst du [[30 | √t]]?**
+T('Wiederholung: Brüche und Wurzeln', """**Wie integrierst du [[4 | x³]] und [[30 | √x]]?**
 
 [[Klick]]
 
 Zuerst als Potenz schreiben, dann die Potenzregel anwenden:
 
-~ h(t) = ∫ [[30 | √t]] dt
-~ = ∫ 30 · t[[^−½]] dt
-~ = 30 · 2 · t[[^½]] + C
-~ = 60 · √t + C
+~ ∫ [[4 | x³]] dx = ∫ 4 · x⁻³ dx
+~ = 4 · [[x⁻² | −2]] + C
+~ = −[[2 | x²]] + C
+~~
+~ ∫ [[30 | √x]] dx = ∫ 30 · x[[^−½]] dx
+~ = 30 · 2 · x[[^½]] + C
+~ = 60 · √x + C
 
-Die neue Hochzahl ist −½ + 1 = ½. Durch ½ dividieren heißt mal 2.
+Rechts ist die neue Hochzahl −½ + 1 = ½. Durch ½ dividieren heißt mal 2.
 
 > **Zur Erinnerung: Potenzregel**
 > ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
-> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.""", [g_baum])
+> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.""")
 
-A('Übung 1', ['m7-ir-baum', 'm7-ir-param'])
+A('Übung 1', ['m7-ir-summen', 'm7-ir-param'])
 
 T('Der Sonderfall 1/x', """Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.
 
@@ -420,7 +409,7 @@ T('Der Sonderfall 1/x', """Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]
 
 [[Klick]]
 
-Bei x = 2 ist die Steigung [[1 | 2]], bei x = 4 ist sie [[1 | 4]]. Es gilt überall (ln x)′ = [[1 | x]].
+Die Funktion ln(x) hat bei x = 2 die Steigung [[1 | 2]], bei x = 4 die Steigung [[1 | 4]]. Es gilt überall (ln x)′ = [[1 | x]].
 
 > **Stammfunktion von [[1 | x]]**
 > ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)
@@ -489,38 +478,14 @@ Probe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓
 
 ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C
 ~~
-~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C""")
+~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C
 
-T('Anwendung: Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.
+**Ein Faktor davor bleibt stehen:**
 
-[[Grafik 1]]
+~ ∫ 6 · e[[^3x]] dx = 6 · [[1 | 3]] · e[[^3x]] + C
+~ = 2 · e[[^3x]] + C""")
 
-**Welche Funktion V beschreibt die Luftmenge in der Lunge?**
-
-[[Klick]]
-
-V ist eine Stammfunktion von z. Hier ist k = 2:
-
-~ V(t) = ∫ 0,5 · sin(2t) dt
-~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C
-~ = −0,25 · cos(2t) + C
-
-**Anfangsbedingung:** Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge, also gilt V(0) = 2,5.
-
-~ V(0) = 2,5
-~ −0,25 · cos(0) + C = 2,5
-~ −0,25 + C = 2,5
-~ C = 2,75
-
-[[Klick]]
-
-[[Grafik 2]]
-
-~ V(t) = −0,25 · cos(2t) + 2,75
-
-Der Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.""", [g_atem, g_lunge])
-
-A('Übung 3', ['m7-ir-kx', 'm7-ir-kx-param', 'm7-ir-laufen'])
+A('Übung 3', ['m7-ir-kx', 'm7-ir-kx-param'])
 
 T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Integrationsregel.
 
@@ -560,10 +525,10 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 **Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf.""")
 
-A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-param', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
+A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-param', 'm7-ir-st-zuord', 'm7-ir-st-punkt'])
 
 PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
-              'neu': 'Fassung 5: Kürzer und klarer: zuerst die Regel für f(k · x), dann die Anwendung beim Atmen in einem eigenen Schritt, Rechnungen Zeile für Zeile, Bilder neben dem Text, neue Parameteraufgabe im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Integrale über Änderungsraten“. Rechnungen Zeile für Zeile, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
