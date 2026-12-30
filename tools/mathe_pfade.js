@@ -7906,63 +7906,8 @@
    },
    {
     "typ": "text",
-    "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\nMit der Formel: [[36 · 12 | 3]] = 144 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 12 = 432. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.",
-    "graphs": [
-     {
-      "x": "x in m",
-      "y": "A in m²",
-      "xmin": 0,
-      "xmax": 14,
-      "xstep": 2,
-      "ymin": 0,
-      "ymax": 40,
-      "ystep": 10,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "A(x) = (6 − 0,5x)²",
-        "f": "(6-0.5*x)^2",
-        "von": 0,
-        "bis": 12,
-        "fuell": {
-         "von": 0,
-         "bis": 12,
-         "farbe": "#2ecc71",
-         "deck": 0.35
-        }
-       },
-       {
-        "name": "Quader",
-        "p": [
-         [
-          0,
-          36
-         ],
-         [
-          12,
-          36
-         ],
-         [
-          12,
-          0
-         ]
-        ],
-        "farbe": "#8e24aa",
-        "strich": "7 5"
-       }
-      ],
-      "marken": [
-       {
-        "x": 2.6,
-        "y": 8,
-        "t": "144",
-        "punkt": false
-       }
-      ],
-      "unter": "Grün: das Volumen der Pyramide (144). Violett: das Volumen eines Quaders, 36 · 12 = 432."
-     }
-    ]
+    "titel": "Das Volumen einer Pyramide",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Stimmt das Drittel?**\n\nRechne mit einem Integral nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n**Mit dem Integral:**\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\n[[Klick]]\n\n**Mit der Formel:**\n\n~ V = [[G · h | 3]] = [[36 · 12 | 3]] = 144 m³\n\nBeide Wege ergeben dasselbe: Das Drittel stimmt."
    },
    {
     "typ": "aufgaben",
@@ -8008,7 +7953,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",

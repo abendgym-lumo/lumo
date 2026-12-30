@@ -10806,19 +10806,19 @@ const BANK=[
  {text:'Berechne die mittlere Geschwindigkeit der Drohne in den ersten 2 Sekunden.',f:'4',u:'',eh:'m/s',tol:0.002,pkt:1,lsg:'mittlere Geschwindigkeit = [[1 | 2]] · [[∫ 0 bis 2]] v(t) dt = [[8 | 2]] = 4 m/s',err:[['4.5','Das ist der Mittelwert von v(0) = 9 und v(2) = 0. Die Geschwindigkeit nimmt aber nicht gleichmäßig ab: Rechne Weg durch Zeit.'],['9','9 m/s ist die Geschwindigkeit bei t = 0.']]}],
  hint:'Höhe = Anfangshöhe + Integral von v. Wann ist die Drohne ganz oben (v = 0)?'},
 /* --- Volumsintegrale (v-m7-volumsintegrale) --- */
-{id:'m7-vi-trog',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Pflanztrog',text:'Ein Pflanztrog ist 60 cm lang und 40 cm hoch. Nach oben wird er breiter: In der Höhe x ist er b(x) = 15 + 0,5x breit (x und b(x) in cm). Jeder waagrechte Querschnitt ist ein Rechteck. Berechne die Querschnittsfläche A(x) und das Volumen in cm³ und in Litern.',
+{id:'m7-vi-trog',typ:'tabelle',bild:'pflanztrog',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Pflanztrog',text:'Ein Pflanztrog ist 60 cm lang und 40 cm hoch. Nach oben wird er breiter: In der Höhe x ist er b(x) = 15 + 0,5x breit (x und b(x) in cm). Jeder waagrechte Querschnitt ist ein Rechteck. Berechne die Querschnittsfläche A(x) und das Volumen in cm³ und in Litern.',
  formel:true,tab:[['A(x) =','?T:x:60*(15+0.5*x)§900 + 30x'],['V =','?60000','cm³'],['V =','?60','Liter']],gen:0,
  fol:{2:'c1/1000'},
  fb:['Der Querschnitt ist ein Rechteck: Länge · Breite = 60 · (15 + 0,5x).','V = [[∫ 0 bis 40]] A(x) dx mit Technologie berechnen.','1 Liter = 1 dm³ = 1000 cm³.'],
  fe:{0:[['15+0.5*x','Das ist die Breite. Die Querschnittsfläche ist Länge · Breite.']],1:[['36000','Das ist nur 900 · 40. Nach oben wird der Trog aber breiter, der Teil 30x fehlt.'],['84000','Das wäre 60 · 35 · 40, als wäre der Trog überall so breit wie oben.']],2:[['60000','Das sind cm³. 1 Liter = 1000 cm³.'],['600','1 Liter = 1000 cm³: durch 1000 dividieren, nicht durch 100.']]},
  hint:'Querschnitt = Rechteck mit der Länge 60 und der Breite b(x). Dann von 0 bis 40 integrieren.',
  lsg:'A(x) = 60 · (15 + 0,5x)\n= 900 + 30x\n\nV = [[∫ 0 bis 40]] (900 + 30x) dx = 60 000 cm³\n= 60 Liter\n\nKontrolle wie in der Unterstufe: ein Prisma mit einem Trapez als Grundfläche, [[15 + 35 | 2]] · 40 · 60 = 60 000.'},
-{id:'m7-vi-silo',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Trichter eines Silos',text:'Der Trichter eines Getreidesilos ist 3 m hoch. Jeder waagrechte Querschnitt ist ein Quadrat. Unten ist es 2 m × 2 m groß, oben 5 m × 5 m, dazwischen nimmt die Seitenlänge gleichmäßig zu. Berechne das Volumen des Trichters.',
+{id:'m7-vi-silo',typ:'tabelle',bild:'silotrichter',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Trichter eines Silos',text:'Der Trichter eines Getreidesilos ist 3 m hoch. Jeder waagrechte Querschnitt ist ein Quadrat. Unten ist es 2 m × 2 m groß, oben 5 m × 5 m, dazwischen nimmt die Seitenlänge gleichmäßig zu. Berechne das Volumen des Trichters.',
  formel:true,tab:[['V =','?39','m³']],gen:0,
  fe:{0:[['10.5','Das ist das Integral der Seitenlänge. Der Querschnitt ist ein Quadrat: A(x) = (2 + x)².'],['21','(2 + x)² ist nicht 4 + x². Setz die Klammer: (2 + x)^2.'],['75','25 · 3 wäre ein Quader mit der oberen Fläche. Der Trichter wird nach unten schmäler.'],['25','Die Formel [[G · h | 3]] gilt für eine Pyramide mit Spitze, nicht für einen Stumpf.']]},
  hint:'In der Höhe x über der unteren Öffnung ist die Seitenlänge 2 + x. A(x) = (2 + x)², dann von 0 bis 3 integrieren.',
  lsg:'Seitenlänge in der Höhe x: 2 + x (von 2 m auf 5 m in 3 m Höhe, also 1 m mehr pro Meter)\nA(x) = (2 + x)²\nV = [[∫ 0 bis 3]] (2 + x)² dx = 39 m³'},
-{id:'m7-vi-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Volumen eines Baumstamms',text:'Ein Baumstamm ist 8 m lang. A(x) ist die Fläche seines Querschnitts im Abstand x vom dicken Ende (x in m, A(x) in m²). Welcher Ausdruck gibt das Volumen des Stücks zwischen 2 m und 5 m an?',
+{id:'m7-vi-ausdruck',typ:'mc',bild:'baumstamm',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Volumen eines Baumstamms',text:'Ein Baumstamm ist 8 m lang. A(x) ist die Fläche seines Querschnitts im Abstand x vom dicken Ende (x in m, A(x) in m²). Welcher Ausdruck gibt das Volumen des Stücks zwischen 2 m und 5 m an?',
  opts:['[[∫ 2 bis 5]] A(x) dx','A(5) − A(2)','3 · A(2)','[[∫ 2 bis 5]] A′(x) dx','π · [[∫ 2 bis 5]] A(x)² dx'],
  fb:['','Das ist die Änderung der Querschnittsfläche in m², kein Volumen.','Das stimmt nur, wenn der Stamm überall so dick ist wie bei 2 m. Er wird aber dünner.','Das Integral der Ableitung ist wieder A(5) − A(2), eine Änderung der Fläche.','A(x) ist schon die Querschnittsfläche. Quadrieren und mit π multiplizieren braucht man nur, wenn ein Radius gegeben ist.'],
  hint:'Volumen = Integral der Querschnittsfläche über die Länge.',
@@ -20871,63 +20871,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Woher kommt das Drittel?",
-    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**\n\nRechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\nMit der Formel: [[36 · 12 | 3]] = 144 ✓\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 12 = 432. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.",
-    "graphs": [
-     {
-      "x": "x in m",
-      "y": "A in m²",
-      "xmin": 0,
-      "xmax": 14,
-      "xstep": 2,
-      "ymin": 0,
-      "ymax": 40,
-      "ystep": 10,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "A(x) = (6 − 0,5x)²",
-        "f": "(6-0.5*x)^2",
-        "von": 0,
-        "bis": 12,
-        "fuell": {
-         "von": 0,
-         "bis": 12,
-         "farbe": "#2ecc71",
-         "deck": 0.35
-        }
-       },
-       {
-        "name": "Quader",
-        "p": [
-         [
-          0,
-          36
-         ],
-         [
-          12,
-          36
-         ],
-         [
-          12,
-          0
-         ]
-        ],
-        "farbe": "#8e24aa",
-        "strich": "7 5"
-       }
-      ],
-      "marken": [
-       {
-        "x": 2.6,
-        "y": 8,
-        "t": "144",
-        "punkt": false
-       }
-      ],
-      "unter": "Grün: das Volumen der Pyramide (144). Violett: das Volumen eines Quaders, 36 · 12 = 432."
-     }
-    ]
+    "titel": "Das Volumen einer Pyramide",
+    "text": "Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Stimmt das Drittel?**\n\nRechne mit einem Integral nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 12 m.\n\n[[Bild pyramide]]\n\n**Wie groß ist die Querschnittsfläche in der Höhe x?**\n\n[[Klick]]\n\nDer Querschnitt ist ein Quadrat. Seine Seitenlänge s nimmt auf 12 m Höhe gleichmäßig von 6 m auf 0 ab, das sind 0,5 m pro Meter:\n\n~ s = 6 − 0,5x\n~ A(x) = (6 − 0,5x)²\n\n**Wie groß ist das Volumen?**\n\n[[Klick]]\n\n**Mit dem Integral:**\n\n~ V = [[∫ 0 bis 12]] (6 − 0,5x)² dx = 144 m³\n\n[[Klick]]\n\n**Mit der Formel:**\n\n~ V = [[G · h | 3]] = [[36 · 12 | 3]] = 144 m³\n\nBeide Wege ergeben dasselbe: Das Drittel stimmt."
    },
    {
     "typ": "aufgaben",
@@ -20973,7 +20918,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Integral ergibt dasselbe wie die Formel V = [[G · h | 3]] |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.\n\n| | konstant | verän­derlich |\n| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |\n| Volumen | G · h | [[∫ a bis b]] A(x) dx |\n\n**Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
    },
    {
     "typ": "aufgaben",
@@ -35004,6 +34949,30 @@ const BILDER={
  s+=h(X+r,X+r+34,B)+h(X+r,X+r+34,yx)+maszPf(X+r+26,B,X+r+26,yx,'#1f4e9e')+svgT(X+r+36,(B+yx)/2+7,'x',{s:21,b:1,c:'#1f4e9e'});
  s+=svgT(X+r+36,yx-6,'A(x) = 30 cm²',{s:21,b:1,c:V})+svgT(X,B+38,'G = 30 cm²',{s:21,a:'middle',c:'#222'});
  return s}},
+/*vol-bilder*/ pflanztrog:{w:470,h:300,mw:400,alt:'Ein Pflanztrog, 60 cm lang und 40 cm hoch. Vorne sieht man ein Trapez, nach oben wird der Trog breiter. In der Höhe x ist der waagrechte Querschnitt violett eingezeichnet, ein Rechteck mit der Breite b(x).',unter:'Violett: der Querschnitt in der Höhe x, ein Rechteck',svg(){const cx=222,y0=270,k=5,P=(X,Y,Z)=>[cx+k*X+140*Y/60,y0-k*Z-62*Y/60],V='#8e24aa',R='#c0392b',U='#1f4e9e',B='#6d4c41',L=(p,q,c,w,d)=>svgL(p[0],p[1],q[0],q[1],c,w,d),F=(a,f,o,st,w)=>`<polygon points="${a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
+ const q=(h,z)=>[P(-h,0,z),P(h,0,z),P(h,60,z),P(-h,60,z)],u=q(7.5,0),t=q(17.5,40),m=q(12.5,20);let o=F([u[0],u[1],t[1],t[0]],'#f5deb3',.5)+F([u[1],u[2],t[2],t[1]],'#e8c587',.5);
+ o+=L(u[0],u[3],'#8d6e63',1.6,'6 5')+L(u[3],u[2],'#8d6e63',1.6,'6 5')+L(u[3],t[3],'#8d6e63',1.6,'6 5')+F(m,'#ce93d8',.6,V,2.2);
+ const x1=cx-172,x2=cx-118;o+=L(u[0],[x1-8,u[0][1]],'#777',1.4,'5 4')+L(t[0],[x1-8,t[0][1]],R,1.4,'5 4')+L(m[0],[x2-8,m[0][1]],U,1.4,'5 4');
+ o+=L(u[0],u[1],B,2.6)+L(u[1],u[2],B,2.6)+L(u[0],t[0],B,2.6)+L(u[1],t[1],B,2.6)+L(u[2],t[2],B,2.6)+F(t,'none',0,B,2.6);
+ o+=maszPf(x1,u[0][1],x1,t[0][1],R)+svgT(x1+9,(u[0][1]+t[0][1])/2-36,'40 cm',{s:18,b:1,c:R,bg:'#fff'})+maszPf(x2,u[0][1],x2,m[0][1],U)+svgT(x2+10,(u[0][1]+m[0][1])/2+6,'x',{s:20,b:1,c:U});
+ o+=svgT((m[0][0]+m[1][0])/2,m[0][1]+20,'b(x)',{s:18,b:1,a:'middle',c:V,bg:'#fff'})+svgT((u[1][0]+u[2][0])/2+10,(u[1][1]+u[2][1])/2+20,'60 cm',{s:18,b:1});
+ return o}},
+ silotrichter:{w:470,h:300,mw:400,alt:'Der Trichter eines Silos, 3 m hoch. Unten ist er 2 m mal 2 m groß, oben 5 m mal 5 m. In der Höhe x ist der Querschnitt violett eingezeichnet, ein Quadrat, dessen Seitenlänge s gesucht ist.',unter:'Violett: der Querschnitt in der Höhe x, ein Quadrat',svg(){const cx=230,y0=252,h=46,v=60,P=(X,Y,Z)=>[cx+h*(X+.42*Y),y0-v*Z-h*.28*Y],V='#8e24aa',R='#c0392b',U='#1f4e9e',B='#455a64',L=(p,q,c,w,d)=>svgL(p[0],p[1],q[0],q[1],c,w,d),F=(a,f,o,st,w)=>`<polygon points="${a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`,K=(p,f)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="${f}"/>`;
+ const q=(a,z)=>[P(-a,-a,z),P(a,-a,z),P(a,a,z),P(-a,a,z)],u=q(1,0),t=q(2.5,3),m=q(1.65,1.3),O=P(0,0,0),T=P(0,0,3),Q=P(0,0,1.3);let o=F([u[0],u[1],t[1],t[0]],'#cfd8dc',.55)+F([u[1],u[2],t[2],t[1]],'#b0bec5',.55);
+ o+=L(u[0],u[3],'#78909c',1.6,'6 5')+L(u[3],u[2],'#78909c',1.6,'6 5')+L(u[3],t[3],'#78909c',1.6,'6 5')+F(m,'#ce93d8',.6,V,2.2);
+ const xl=cx-184,xr=cx+190;o+=L(T,[xl-8,T[1]],R,1.4,'5 4')+L(O,[xl-8,O[1]],R,1.4,'5 4')+L(Q,[xr+8,Q[1]],U,1.4,'5 4')+L(O,[xr+8,O[1]],U,1.4,'5 4');
+ o+=L(u[0],u[1],B,2.6)+L(u[1],u[2],B,2.6)+L(u[0],t[0],B,2.6)+L(u[1],t[1],B,2.6)+L(u[2],t[2],B,2.6)+F(t,'none',0,B,2.6)+K(O,'#222')+K(T,R)+K(Q,V);
+ o+=maszPf(xl,O[1],xl,T[1],R)+svgT(xl+10,(O[1]+T[1])/2+30,'3 m',{s:18,b:1,c:R})+maszPf(xr,O[1],xr,Q[1],U)+svgT(xr+10,(O[1]+Q[1])/2+6,'x',{s:20,b:1,c:U});
+ o+=svgT((t[3][0]+t[2][0])/2,t[3][1]-9,'5 m',{s:18,b:1,a:'middle'})+svgT((t[1][0]+t[2][0])/2-14,(t[1][1]+t[2][1])/2+1,'5 m',{s:18,b:1,a:'end'})+svgT((u[0][0]+u[1][0])/2,u[0][1]+21,'2 m',{s:18,b:1,a:'middle'})+svgT((u[1][0]+u[2][0])/2+8,(u[1][1]+u[2][1])/2+21,'2 m',{s:18,b:1});
+ o+=svgT((m[0][0]+m[1][0])/2,m[0][1]+20,'s = ?',{s:18,b:1,a:'middle',c:V,bg:'#fff'});
+ return o}},
+ baumstamm:{w:470,h:190,mw:400,alt:'Ein liegender Baumstamm, 8 m lang. Links ist das dicke Ende bei x = 0. Das Stück zwischen x = 2 und x = 5 ist grün gefärbt, die Querschnitte an diesen beiden Stellen sind violett.',unter:'Grün: das gesuchte Stück',svg(){const X=x=>52+46*x,R=x=>56-2.9*x,y=72,E=(x,f,o,c,w,d)=>`<ellipse cx="${X(x)}" cy="${y}" rx="${(R(x)*.28).toFixed(1)}" ry="${R(x).toFixed(1)}" fill="${f}" fill-opacity="${o}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`,Z=(a,b,f,o)=>`<path d="M${X(a)} ${y-R(a)} L${X(b)} ${y-R(b)} A${R(b)*.28} ${R(b)} 0 0 1 ${X(b)} ${y+R(b)} L${X(a)} ${y+R(a)} A${R(a)*.28} ${R(a)} 0 0 0 ${X(a)} ${y-R(a)} Z" fill="${f}" fill-opacity="${o}"/>`,B='#6d4c41';
+ let o=Z(0,8,'#d7b98e',.6)+Z(2,5,'#2ecc71',.45)+E(2,'#ce93d8',.6,'#8e24aa',2)+E(5,'#ce93d8',.6,'#8e24aa',2);
+ o+=svgL(X(0),y-R(0),X(8),y-R(8),B,2.4)+svgL(X(0),y+R(0),X(8),y+R(8),B,2.4)+`<path d="M${X(8)} ${y-R(8)} A${R(8)*.28} ${R(8)} 0 0 1 ${X(8)} ${y+R(8)}" fill="none" stroke="${B}" stroke-width="2.4"/>`+E(0,'#efd9b4',1,B,2.4)+`<ellipse cx="${X(0)}" cy="${y}" rx="8" ry="30" fill="none" stroke="#a1887f" stroke-width="1.4"/><ellipse cx="${X(0)}" cy="${y}" rx="3" ry="12" fill="none" stroke="#a1887f" stroke-width="1.4"/>`;
+ const a=150;o+=svgL(X(0),a,X(8)+20,a,'#222',1.8)+svgP([[X(8)+30,a],[X(8)+18,a-5],[X(8)+18,a+5]],'#222')+svgT(X(8)+8,a-10,'x in m',{s:16,a:'middle',c:'#222'});
+ for(const x of [0,2,5,8])o+=svgL(X(x),a-5,X(x),a+5,'#222',1.8)+svgT(X(x),a+24,String(x),{s:18,b:1,a:'middle',c:'#222'});
+ for(const x of [2,5])o+=svgL(X(x),y+R(x),X(x),a-5,'#8e24aa',1.4,'5 4');
+ return o}},/*vol-bilder-ende*/
  newtrick3:{neben:true,h:646,alt:'Oben der Graph von f, darunter die Graphen von f′ und f″. Die Extremstellen E von f bei −1 und 1 liegen genau über den Nullstellen N von f′. Die Wendestelle W von f bei 0 liegt genau über der Extremstelle E von f′ und der Nullstelle N von f″.',unter:'Unter jedem E von f liegt ein N von f′. Unter dem W von f liegt ein E von f′ und ein N von f″.',svg:()=>newBild(2)},
  strasse:{neben:true,alt:'Eine Straße führt bergauf, das Profil ist überhöht gezeichnet. Im Punkt bei 60 m berührt eine Tangente die Straße. Ihr Steigungsdreieck geht 25 m waagrecht und 3 m hinauf: 3 durch 25 ist 0,12, also 12 Prozent. Ein Verkehrszeichen zeigt 12 Prozent Steigung.',
   unter:'Profil h(x) = 0,001x² (x und h in m), überhöht gezeichnet. Die Steigung der Straße an einer Stelle ist die Steigung der Tangente, also h′(x). Bei x = 60 m ist h′(60) = 0,12 = 12 %.',
