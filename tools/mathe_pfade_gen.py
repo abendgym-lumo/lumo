@@ -1448,46 +1448,49 @@ Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.
 > | k · x + d | subtrahieren, d fällt weg |
 > | c · aˣ | dividieren, c fällt weg |""",[g_bakt])
 
-g_tor={'x':'x in m','y':'f(x) in m','xmin':-4,'xmax':4,'xstep':1,'ymin':0,'ymax':5,'ystep':1,
-  'kurven':[{'name':'f','f':'-0.5*x^2+4.5','von':-3,'bis':3},{'name':'Lkw','p':[[-1.25,0],[-1.25,4],[1.25,4],[1.25,0]],'farbe':'#c0392b'}],
-  'marken':[{'x':0,'y':4.5,'t':'S(0 | 4,5)','pos':'o'},{'x':3,'y':0,'t':'','pos':'or'},{'x':-3,'y':0,'t':'','pos':'ol'},{'x':1.25,'y':3.72,'t':'f(1,25) ≈ 3,72','pos':'r'}],
-  'neben':True,'unter':'f(x) = −0,5 · x² + 4,5. Rot: der Lkw.'}
-T('Symmetrie ausnutzen',"""Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.
+g_tunnel={'x':'x in m','y':'f(x) in m','xmin':-5,'xmax':5,'xstep':1,'ymin':0,'ymax':4,'ystep':1,
+  'kurven':[{'name':'f','f':'-0.2*x^2+3.2','von':-4,'bis':4},{'name':'','p':[[3,0],[3,1.4]],'farbe':'#8e24aa'}],
+  'marken':[{'x':0,'y':3.2,'t':'S(0 | 3,2)','pos':'o'},{'x':4,'y':0,'t':'','pos':'or'},{'x':-4,'y':0,'t':'','pos':'ol'},{'x':3,'y':1.4,'t':'(3 | 1,4)','pos':'r'}],
+  'neben':True,'unter':'f(x) = −0,2 · x² + 3,2'}
+# Johannes 30.12., 10:15: Tor und Lkw kommen ähnlich in einem Schulbuch vor, darum ein eigener Zusammenhang mit eigener Frage.
+T('Symmetrie ausnutzen',"""Ein Gewächshaus aus Folie (Folientunnel) hat im Querschnitt die Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch.
 
-[[Bild torbogen]]
+[[Bild folientunnel]]
 
-**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**
+**Kann man 1 m neben dem Rand noch aufrecht stehen?**
 
 [[Klick]]
 
-Man legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:
+Man legt die y-Achse in die Symmetrieachse des Tunnels. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:
 
 ~ f(x) = a · x² + c
 
-Der Scheitel S(0 | 4,5) liefert sofort c = 4,5.
+Der Scheitel S(0 | 3,2) liefert sofort c = 3,2.
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Der rechte Fuß (3 | 0) liefert a:
+Der rechte Rand (4 | 0) liefert a:
 
-~ a · 3² + 4,5 = 0
-~ 9a + 4,5 = 0 | − 4,5
-~ 9a = −4,5 | : 9
-~ a = −0,5
+~ a · 4² + 3,2 = 0
+~ 16a + 3,2 = 0 | − 3,2
+~ 16a = −3,2 | : 16
+~ a = −0,2
 
-Der Lkw reicht von x = −1,25 bis x = 1,25:
+1 m neben dem Rand ist x = 3:
 
-~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72
+~ f(3) = −0,2 · 3² + 3,2
+~ f(3) = −1,8 + 3,2
+~ f(3) = 1,4
 
-Dort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.
+Dort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehen.
 
 > **Symmetrie ausnutzen**
 > | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |
 > | [[Skizze sy-g]] | [[Skizze sy-u]] |
 > | nur gerade Hochzahlen | nur ungerade Hochzahlen |
-> | a · x⁴ + b · x² + c | a · x³ + c · x |""",[g_tor])
+> | a · x⁴ + b · x² + c | a · x³ + c · x |""",[g_tunnel])
 
 A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-algen','m6-fa-bruecke'])
 
@@ -2569,7 +2572,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, jedes Beispiel in einem eigenen Schritt, Einsetzen und Ausrechnen in getrennten Schritten, Bildtabelle zur Symmetrie, Bilder neben dem Text, weniger Aufgaben.',
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
-   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
+   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Merkboxen allgemein statt mit Beispielzahlen, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
    'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
   {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Technologie in einem eigenen Schritt mit Tabelle, Bilder neben dem Text, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',

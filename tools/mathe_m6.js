@@ -653,7 +653,7 @@
  opts:['f(x) = −[[h | w²]] · x² + h','f(x) = [[h | w²]] · x² + h','f(x) = −[[h | w]] · x² + h','f(x) = −[[h | 4w²]] · x² + h','f(x) = −[[w² | h]] · x² + h'],
  fb:['','Mit a > 0 wäre die Parabel nach oben offen. Ein Bogen ist nach unten offen.','x² nicht vergessen: f(w) = a · w² + h = 0.','Der Fuß liegt bei x = w (halbe Breite), nicht bei 2w.','Kehrwert: Aus a · w² = −h folgt a = −[[h | w²]].'],
  hint:'Scheitel (0 | h), rechter Fuß (w | 0).',
- lsg:'Ansatz wegen der Symmetrie: f(x) = a · x² + c\nScheitel (0 | h): c = h\nRechter Fuß (w | 0): a · w² + h = 0 | − h\na · w² = −h | : w²\na = −[[h | w²]]\nProbe mit dem Torbogen (w = 3, h = 4,5): a = −[[4,5 | 9]] = −0,5'},
+ lsg:'Ansatz wegen der Symmetrie: f(x) = a · x² + c\nScheitel (0 | h): c = h\nRechter Fuß (w | 0): a · w² + h = 0 | − h\na · w² = −h | : w²\na = −[[h | w²]]\nProbe mit dem Folientunnel (w = 4, h = 3,2): a = −[[3,2 | 16]] = −0,2'},
 {id:'m6-fa-st-wende',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Wendepunkt mit gegebener Steigung',text:'Der Graph einer Polynomfunktion f hat an der Stelle 3 einen Wendepunkt. Die Wendetangente hat dort die Steigung −2. Welche zwei der folgenden Gleichungen folgen daraus?',
  opts:['f″(3) = 0','f′(3) = −2','f(3) = −2','f′(3) = 0','f″(−2) = 0'],
  fb:['','','−2 ist die Steigung, nicht der Funktionswert: Das schreibt man mit f′.','f′(3) = 0 hieße waagrechte Tangente. Die Wendetangente hat aber die Steigung −2.','Stelle und Wert vertauscht: Die Wendestelle ist 3, also f″(3) = 0.'],

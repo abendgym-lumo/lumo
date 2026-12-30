@@ -9761,7 +9761,7 @@ const BANK=[
  opts:['f(x) = −[[h | w²]] · x² + h','f(x) = [[h | w²]] · x² + h','f(x) = −[[h | w]] · x² + h','f(x) = −[[h | 4w²]] · x² + h','f(x) = −[[w² | h]] · x² + h'],
  fb:['','Mit a > 0 wäre die Parabel nach oben offen. Ein Bogen ist nach unten offen.','x² nicht vergessen: f(w) = a · w² + h = 0.','Der Fuß liegt bei x = w (halbe Breite), nicht bei 2w.','Kehrwert: Aus a · w² = −h folgt a = −[[h | w²]].'],
  hint:'Scheitel (0 | h), rechter Fuß (w | 0).',
- lsg:'Ansatz wegen der Symmetrie: f(x) = a · x² + c\nScheitel (0 | h): c = h\nRechter Fuß (w | 0): a · w² + h = 0 | − h\na · w² = −h | : w²\na = −[[h | w²]]\nProbe mit dem Torbogen (w = 3, h = 4,5): a = −[[4,5 | 9]] = −0,5'},
+ lsg:'Ansatz wegen der Symmetrie: f(x) = a · x² + c\nScheitel (0 | h): c = h\nRechter Fuß (w | 0): a · w² + h = 0 | − h\na · w² = −h | : w²\na = −[[h | w²]]\nProbe mit dem Folientunnel (w = 4, h = 3,2): a = −[[3,2 | 16]] = −0,2'},
 {id:'m6-fa-st-wende',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Wendepunkt mit gegebener Steigung',text:'Der Graph einer Polynomfunktion f hat an der Stelle 3 einen Wendepunkt. Die Wendetangente hat dort die Steigung −2. Welche zwei der folgenden Gleichungen folgen daraus?',
  opts:['f″(3) = 0','f′(3) = −2','f(3) = −2','f′(3) = 0','f″(−2) = 0'],
  fb:['','','−2 ist die Steigung, nicht der Funktionswert: Das schreibt man mit f′.','f′(3) = 0 hieße waagrechte Tangente. Die Wendetangente hat aber die Steigung −2.','Stelle und Wert vertauscht: Die Wendestelle ist 3, also f″(3) = 0.'],
@@ -18869,7 +18869,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "v": 3,
   "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Aufsuchen von Funktionen",
-  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
+  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -19099,75 +19099,67 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 3² + 4,5 = 0\n~ 9a + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
+    "text": "Ein Gewächshaus aus Folie (Folientunnel) hat im Querschnitt die Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch.\n\n[[Bild folientunnel]]\n\n**Kann man 1 m neben dem Rand noch aufrecht stehen?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tunnels. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 3,2) liefert sofort c = 3,2.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Rand (4 | 0) liefert a:\n\n~ a · 4² + 3,2 = 0\n~ 16a + 3,2 = 0 | − 3,2\n~ 16a = −3,2 | : 16\n~ a = −0,2\n\n1 m neben dem Rand ist x = 3:\n\n~ f(3) = −0,2 · 3² + 3,2\n~ f(3) = −1,8 + 3,2\n~ f(3) = 1,4\n\nDort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehen.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
       "y": "f(x) in m",
-      "xmin": -4,
-      "xmax": 4,
+      "xmin": -5,
+      "xmax": 5,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 5,
+      "ymax": 4,
       "ystep": 1,
       "kurven": [
        {
         "name": "f",
-        "f": "-0.5*x^2+4.5",
-        "von": -3,
-        "bis": 3
+        "f": "-0.2*x^2+3.2",
+        "von": -4,
+        "bis": 4
        },
        {
-        "name": "Lkw",
+        "name": "",
         "p": [
          [
-          -1.25,
+          3,
           0
          ],
          [
-          -1.25,
-          4
-         ],
-         [
-          1.25,
-          4
-         ],
-         [
-          1.25,
-          0
+          3,
+          1.4
          ]
         ],
-        "farbe": "#c0392b"
+        "farbe": "#8e24aa"
        }
       ],
       "marken": [
        {
         "x": 0,
-        "y": 4.5,
-        "t": "S(0 | 4,5)",
+        "y": 3.2,
+        "t": "S(0 | 3,2)",
         "pos": "o"
        },
        {
-        "x": 3,
+        "x": 4,
         "y": 0,
         "t": "",
         "pos": "or"
        },
        {
-        "x": -3,
+        "x": -4,
         "y": 0,
         "t": "",
         "pos": "ol"
        },
        {
-        "x": 1.25,
-        "y": 3.72,
-        "t": "f(1,25) ≈ 3,72",
+        "x": 3,
+        "y": 1.4,
+        "t": "(3 | 1,4)",
         "pos": "r"
        }
       ],
       "neben": true,
-      "unter": "f(x) = −0,5 · x² + 4,5. Rot: der Lkw."
+      "unter": "f(x) = −0,2 · x² + 3,2"
      }
     ]
    },
@@ -27412,9 +27404,9 @@ const BDF={
  rampe:{knopf:'Skaterampe',n:3,S:4,x:[-0.5,4.5,0.5],y:[-0.5,3,0.5],ex:'x in m',ey:'f(x) in m',fuell:[0,4],
   bed:[{t:0,x:0,y:0,txt:'f(0) = 0',was:'Start am Boden',gl:'d = 0'},{t:1,x:0,y:0,txt:'f′(0) = 0',was:'unten waagrecht',gl:'c = 0'},{t:0,x:4,y:2,txt:'f(4) = 2',was:'oben 2 m hoch',gl:'64a + 16b + 4c + d = 2'},{t:1,x:4,y:0,txt:'f′(4) = 0',was:'oben waagrecht',gl:'48a + 8b + c = 0'}],
   wun:[[0,0,2,0.2],[0,1.5,0,0.5],[2,-1,0,0.3],[-1,2,1,0],[0,-1,3,0],[1,0,0,1.2]]},
- bogen:{knopf:'Torbogen',n:2,S:3,x:[-4,4,1],y:[-1,6,1],ex:'x in m',ey:'f(x) in m',fuell:null,
-  bed:[{t:0,x:-3,y:0,txt:'f(−3) = 0',was:'linker Fuß',gl:'9a − 3b + c = 0'},{t:0,x:0,y:4.5,txt:'f(0) = 4,5',was:'Mitte 4,5 m hoch',gl:'c = 4,5'},{t:0,x:3,y:0,txt:'f(3) = 0',was:'rechter Fuß',gl:'9a + 3b + c = 0'}],
-  wun:[[-3,0,4],[-5,1,5],[-2,-1,2.5],[-4,2,3.5],[1,0,1],[-6,0,5.5]]}
+ bogen:{knopf:'Folientunnel',n:2,S:4,x:[-5,5,1],y:[-1,5,1],ex:'x in m',ey:'f(x) in m',fuell:null,
+  bed:[{t:0,x:-4,y:0,txt:'f(−4) = 0',was:'linker Rand',gl:'16a − 4b + c = 0'},{t:0,x:0,y:3.2,txt:'f(0) = 3,2',was:'Mitte 3,2 m hoch',gl:'c = 3,2'},{t:0,x:4,y:0,txt:'f(4) = 0',was:'rechter Rand',gl:'16a + 4b + c = 0'}],
+  wun:[[-3,0,3],[-4,1,4],[-2,-1,2],[-3,2,2.8],[1,0,1],[-5,0,4.4]]}
 };
 function bdLoes(M,r){/* Gauß mit Pivot, M quadratisch */const n=r.length,A=M.map((z,i)=>[...z,r[i]]);
   for(let i=0;i<n;i++){let m=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[m][i]))m=k;[A[i],A[m]]=[A[m],A[i]];const d=A[i][i];if(Math.abs(d)<1e-12)return null;
@@ -33764,6 +33756,11 @@ function skzHTML(n){if(n==='pfeil-grad')return'<span class="tpf"><i></i><span>Gr
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
+/* patch357: Maßpfeil */
+const maszPf=(x1,y1,x2,y2,c,o={})=>{const w=o.w||2,k=o.k||12,b=o.b||4.2,a=Math.atan2(y2-y1,x2-x1),C=Math.cos(a),S=Math.sin(a),n=v=>v.toFixed(2),
+  sp=(x,y,d)=>`<path d="M${n(x)} ${n(y)} L${n(x-d*k*C-b*S)} ${n(y-d*k*S+b*C)} L${n(x-d*k*C+b*S)} ${n(y-d*k*S-b*C)} Z" fill="${c}"/>`,q=k-1;
+  return`<line x1="${n(x1+q*C)}" y1="${n(y1+q*S)}" x2="${n(x2-q*C)}" y2="${n(y2-q*S)}" stroke="${c}" stroke-width="${w}"/>`+sp(x1,y1,-1)+sp(x2,y2,1)};/* Spitzen enden genau in den beiden Punkten */
+/* Ende patch357 */
 const svgT=(x,y,t,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.s||15}"${o.a?` text-anchor="${o.a}"`:''}${o.b?' font-weight="bold"':''} fill="${o.c||'#222'}"${o.r?` transform="rotate(${o.r} ${(+x).toFixed(1)} ${(+y).toFixed(1)})"`:''} paint-order="stroke" stroke="${o.bg||'none'}" stroke-width="${o.bg?4:0}">${t}</text>`;
 const svgFr=(cx,cy,z,n,o={})=>{const s=o.s||15,w=Math.max(String(z).length,String(n).length)*s*0.56+8;return svgT(cx,cy-5,z,{...o,a:'middle'})+`<line x1="${(cx-w/2).toFixed(1)}" y1="${cy}" x2="${(cx+w/2).toFixed(1)}" y2="${cy}" stroke="${o.c||'#222'}" stroke-width="1.4"/>`+svgT(cx,cy+s+1,n,{...o,a:'middle'})};
 /* Wurzel mit Strich über dem ganzen Ausdruck; x = Anfang links */
@@ -34770,31 +34767,23 @@ const BILDER={
    s+=box(374,X(1)+6,Y(f(1))+16,LI,'Linkskurve','f″(x) > 0','Lenkrad nach links',-0.45,1);
    s+=krAuto(X(-1),Y(f(-1)),ang(-1),0.45,1.15)+krAuto(X(0),Y(0),ang(0),0,1.15)+krAuto(X(1),Y(f(1)),ang(1),-0.45,1.15);
    return s}},
- torbogen:{neben:true,alt:'Ein Tor in einer Mauer hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch. Links davor steht ein Lkw, 2,5 m breit und 4 m hoch.',
-  unter:'Ein parabelförmiges Tor (6 m breit, 4,5 m hoch) und ein Lkw (2,5 m breit, 4 m hoch).',
-  svg(){const s0=45,G=312,CX=390,P=x=>[CX+s0*x,G-s0*(4.5-0.5*x*x)];let s=svgT(16,26,'Passt der Lkw durch das Tor?',{s:17,b:1});
-   s+=`<rect x="10" y="${G}" width="540" height="28" fill="#b0b7bd"/><line x1="10" y1="${G}" x2="550" y2="${G}" stroke="#555" stroke-width="2"/>`;
-   /* Mauer mit Öffnung (evenodd) */
-   let inn='';for(let j=0;j<=60;j++){const x=-3+6*j/60,q=P(x);inn+=(j?' L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}
-   s+=`<path d="M232 78 H548 V${G} H232 Z ${inn} Z" fill="#e8dcc8" fill-rule="evenodd" stroke="#a1887f" stroke-width="1.5"/>`;
-   for(let y=96;y<G;y+=18)s+=`<line x1="232" y1="${y}" x2="548" y2="${y}" stroke="#d2c1a5" stroke-width="1"/>`;
-   s+=`<path d="${inn} Z" fill="#fff"/>`;/* Fugen nur in der Mauer, nicht in der Öffnung */
-   /* Bogen aus Stein: Band außen um die Öffnung */
-   let out=[];for(let j=60;j>=0;j--){const x=-3+6*j/60,q=P(x),l=Math.hypot(x,1);out.push([q[0]+16*x/l,q[1]-16/l])}
-   s+=`<path d="${inn} L${(CX+3*s0+16*3/Math.hypot(3,1)).toFixed(1)} ${G} ${out.map(q=>'L'+q[0].toFixed(1)+' '+Math.min(G,q[1]).toFixed(1)).join(' ')} L${(CX-3*s0-16*3/Math.hypot(3,1)).toFixed(1)} ${G} Z" fill="#b9a38a" stroke="#7a6650" stroke-width="1.5"/>`;
-   /* Maße am Tor */
-   const pf=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;const sp=(x,y,b)=>`M${(x-k*Math.cos(b-0.4)).toFixed(1)} ${(y-k*Math.sin(b-0.4)).toFixed(1)} L${x} ${y} L${(x-k*Math.cos(b+0.4)).toFixed(1)} ${(y-k*Math.sin(b+0.4)).toFixed(1)}`;
-     return`<path d="M${x1} ${y1} L${x2} ${y2} ${sp(x2,y2,a)} ${sp(x1,y1,a+Math.PI)}" stroke="${c}" stroke-width="2" fill="none"/>`};
-   s+=pf(CX-3*s0,G-14,CX+3*s0,G-14,'#1f4e9e')+svgT(CX+60,G-22,'6 m',{s:15,b:1,a:'middle',c:'#1f4e9e',bg:'#fff'});
-   s+=`<line x1="${CX}" y1="${G}" x2="${CX}" y2="${G-202}" stroke="#1f4e9e" stroke-width="1.2" stroke-dasharray="5 4"/>`+pf(CX,G-26,CX,G-202,'#1f4e9e')+svgT(CX+8,G-110,'4,5 m',{s:15,b:1,c:'#1f4e9e',bg:'#fff'});
-   /* Lkw von vorne: 2,5 m breit, 4 m hoch */
-   const x0=60,w=112,top=G-180;
-   s+=`<rect x="${x0}" y="${top}" width="${w}" height="132" rx="3" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>`;
-   s+=`<rect x="${x0+6}" y="${G-122}" width="${w-12}" height="104" rx="8" fill="#c0392b" stroke="#7b241c" stroke-width="1.5"/><rect x="${x0+14}" y="${G-112}" width="${w-28}" height="36" rx="4" fill="#d6e9f8" stroke="#7b241c"/>`;
-   s+=`<circle cx="${x0+22}" cy="${G-42}" r="6" fill="#ffe082" stroke="#7b241c"/><circle cx="${x0+w-22}" cy="${G-42}" r="6" fill="#ffe082" stroke="#7b241c"/><rect x="${x0+38}" y="${G-58}" width="${w-76}" height="22" fill="#7b241c" opacity=".55"/>`;
-   s+=`<rect x="${x0+2}" y="${G-22}" width="${w-4}" height="8" fill="#37474f"/><rect x="${x0+6}" y="${G-14}" width="20" height="14" rx="3" fill="#212121"/><rect x="${x0+w-26}" y="${G-14}" width="20" height="14" rx="3" fill="#212121"/>`;
-   s+=pf(40,G,40,top,'#c0392b')+svgT(34,G-86,'4 m',{s:15,b:1,a:'end',c:'#c0392b'});
-   s+=pf(x0,top-12,x0+w,top-12,'#c0392b')+svgT(x0+w/2,top-20,'2,5 m',{s:15,b:1,a:'middle',c:'#c0392b'});
+ folientunnel:{neben:true,zeig:true,h:330,alt:'Querschnitt eines Folientunnels in Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch. 1 m neben dem rechten Rand ist die Höhe gesucht.',
+  unter:'Querschnitt: 8 m breit, 3,2 m hoch. Gesucht ist die Höhe 1 m neben dem Rand.',
+  svg(){const m=58,G=240,CX=280,X=x=>CX+m*x,Y=y=>G-m*y,f=x=>3.2-0.2*x*x,BL='#1f4e9e',VI='#8e24aa';let s=svgT(16,26,'Folientunnel im Querschnitt',{s:17,b:1}),p='';
+   for(let j=0;j<=80;j++){const x=-4+j/10;p+=(j?' L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+   s+=`<path d="${p} Z" fill="#f1f8f4"/><rect x="10" y="${G}" width="540" height="${330-G}" fill="#f3ece2"/>`;
+   /* Pflanzen und Person nur blass */
+   const pfl=(x,h)=>{let o=`<line x1="${X(x)}" y1="${G}" x2="${X(x)}" y2="${Y(h)}" stroke="#a5cfa8" stroke-width="3"/>`;for(let v=0.25;v<h;v+=0.25)for(const d of[-1,1])o+=`<ellipse cx="${X(x)+d*8}" cy="${Y(v+0.05*d)}" rx="8" ry="4" fill="#bfe0c1" transform="rotate(${-d*22} ${X(x)+d*8} ${Y(v+0.05*d)})"/>`;return o};
+   s+=pfl(-3.1,0.8)+pfl(-2.55,1.3)+pfl(-2,1.5)+pfl(1.6,1.5)+pfl(2.15,1.3);
+   const px=X(-0.95),k=m*1.75;s+=`<g fill="#c3cbd1"><circle cx="${px}" cy="${G-k+11}" r="11"/><path d="M${px-15} ${G-k+36} q0 -11 11 -11 h8 q11 0 11 11 v29 q0 4 -4 4 h-2 v29 q0 3 -3 3 h-3 q-2 0 -2 -3 v-26 h-2 v26 q0 3 -2 3 h-3 q-3 0 -3 -3 v-29 h-2 q-4 0 -4 -4 Z"/></g>`;
+   s+=`<line x1="10" y1="${G}" x2="550" y2="${G}" stroke="#6d5a45" stroke-width="2"/><path d="${p}" fill="none" stroke="#2e7d6b" stroke-width="4" stroke-linejoin="round"/>`;
+   /* Maße: Hilfslinien genau an den Enden */
+   const hl=(x,y1,y2)=>`<line x1="${X(x)}" y1="${y1}" x2="${X(x)}" y2="${y2}" stroke="#555" stroke-width="1"/>`;
+   s+=hl(-4,G,G+68)+hl(4,G,G+68)+hl(3,G,G+34);
+   s+=maszPf(X(-4),G+60,X(4),G+60,BL)+svgT(CX,G+80,'8 m',{s:17,b:1,a:'middle',c:BL,bg:'#f3ece2'});
+   s+=maszPf(X(3),G+26,X(4),G+26,BL)+svgT(X(3)-8,G+32,'1 m',{s:17,b:1,a:'end',c:BL,bg:'#f3ece2'});
+   s+=maszPf(X(0),G,X(0),Y(3.2),BL)+svgT(X(0)+10,Y(1.9),'3,2 m',{s:17,b:1,c:BL,bg:'#f1f8f4'});
+   s+=maszPf(X(3),G,X(3),Y(f(3)),VI)+svgT(X(3)+9,Y(0.55),'?',{s:22,b:1,c:VI,bg:'#f1f8f4'});
    return s}},
  skaterampe:{neben:true,alt:'Seitenansicht einer Skaterampe: Sie ist 4 m lang und 2 m hoch und geht unten waagrecht in den Boden und oben waagrecht in die Plattform über.',
   unter:'Die Rampe soll 4 m lang und 2 m hoch sein und unten und oben ohne Knick, also waagrecht, anschließen.',
@@ -34804,11 +34793,10 @@ const BILDER={
    s+=`<path d="${p} L550 ${Y(2)} L550 ${G} Z" fill="#d7a86e" stroke="#8d6e4a" stroke-width="2"/>`;
    let q='';for(let j=0;j<=80;j++){const x=4*j/80;q+=(j?' L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}s+=`<path d="${q} L550 ${Y(2)}" fill="none" stroke="#5d4037" stroke-width="4"/>`;
    for(let k=1;k<6;k++){const x=k*0.75;s+=`<line x1="${X(x).toFixed(1)}" y1="${Y(f(x)).toFixed(1)}" x2="${X(x).toFixed(1)}" y2="${G}" stroke="#b8864f" stroke-width="1.2"/>`}
-   const pf=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;const sp=(x,y,b)=>`M${(x-k*Math.cos(b-0.4)).toFixed(1)} ${(y-k*Math.sin(b-0.4)).toFixed(1)} L${x} ${y} L${(x-k*Math.cos(b+0.4)).toFixed(1)} ${(y-k*Math.sin(b+0.4)).toFixed(1)}`;
-     return`<path d="M${x1} ${y1} L${x2} ${y2} ${sp(x2,y2,a)} ${sp(x1,y1,a+Math.PI)}" stroke="${c}" stroke-width="2" fill="none"/>`};
-   s+=pf(X(0),G+18,X(4),G+18,'#1f4e9e')+svgT(X(2),G+36,'4 m',{s:15,b:1,a:'middle',c:'#1f4e9e'});
+   for(const v of[0,4])s+=`<line x1="${X(v)}" y1="${G}" x2="${X(v)}" y2="${G+26}" stroke="#444" stroke-width="1"/>`;s+=`<line x1="${X(4)}" y1="${Y(2)}" x2="${X(4)}" y2="${G}" stroke="#444" stroke-width="1" stroke-dasharray="4 4"/>`;
+   s+=maszPf(X(0),G+18,X(4),G+18,'#1f4e9e')+svgT(X(2),G+37,'4 m',{s:16,b:1,a:'middle',c:'#1f4e9e',bg:'#b0b7bd'});
    /* Höhe 2 m rechts in der Plattform, damit links Platz für „unten waagrecht“ bleibt (Beschriftungen ohne Überschneidung) */
-   s+=pf(528,G,528,Y(2)+4,'#1f4e9e')+svgT(520,Y(1)+5,'2 m',{s:15,b:1,a:'end',c:'#1f4e9e'});
+   s+=maszPf(540,G,540,Y(2),'#1f4e9e')+svgT(532,Y(1)+5,'2 m',{s:16,b:1,a:'end',c:'#1f4e9e'});
    s+=`<line x1="${X(0)-30}" y1="${G-3}" x2="${X(0)+40}" y2="${G-3}" stroke="#1e8449" stroke-width="4" stroke-linecap="round"/><line x1="${X(4)-40}" y1="${Y(2)-3}" x2="${X(4)+40}" y2="${Y(2)-3}" stroke="#1e8449" stroke-width="4" stroke-linecap="round"/>`;
    s+=svgT(14,G-34,'unten',{s:14,b:1,c:'#1e8449'})+svgT(14,G-16,'waagrecht',{s:14,b:1,c:'#1e8449'})+svgT(552,Y(2)-14,'oben waagrecht',{s:14,b:1,a:'end',c:'#1e8449'});
    /* Skateboard fährt auf der steilsten Stelle (x = 2, Steigung 0,75) */

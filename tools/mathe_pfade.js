@@ -5989,7 +5989,7 @@
   "v": 3,
   "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Aufsuchen von Funktionen",
-  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
+  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6219,75 +6219,67 @@
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.\n\n[[Bild torbogen]]\n\n**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tores. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 4,5) liefert sofort c = 4,5.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Fuß (3 | 0) liefert a:\n\n~ a · 3² + 4,5 = 0\n~ 9a + 4,5 = 0 | − 4,5\n~ 9a = −4,5 | : 9\n~ a = −0,5\n\nDer Lkw reicht von x = −1,25 bis x = 1,25:\n\n~ f(1,25) = −0,5 · 1,25² + 4,5 ≈ 3,72\n\nDort ist das Tor nur noch etwa 3,72 m hoch. Der 4 m hohe Lkw passt also nicht durch.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
+    "text": "Ein Gewächshaus aus Folie (Folientunnel) hat im Querschnitt die Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch.\n\n[[Bild folientunnel]]\n\n**Kann man 1 m neben dem Rand noch aufrecht stehen?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tunnels. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 3,2) liefert sofort c = 3,2.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Rand (4 | 0) liefert a:\n\n~ a · 4² + 3,2 = 0\n~ 16a + 3,2 = 0 | − 3,2\n~ 16a = −3,2 | : 16\n~ a = −0,2\n\n1 m neben dem Rand ist x = 3:\n\n~ f(3) = −0,2 · 3² + 3,2\n~ f(3) = −1,8 + 3,2\n~ f(3) = 1,4\n\nDort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehen.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
       "y": "f(x) in m",
-      "xmin": -4,
-      "xmax": 4,
+      "xmin": -5,
+      "xmax": 5,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 5,
+      "ymax": 4,
       "ystep": 1,
       "kurven": [
        {
         "name": "f",
-        "f": "-0.5*x^2+4.5",
-        "von": -3,
-        "bis": 3
+        "f": "-0.2*x^2+3.2",
+        "von": -4,
+        "bis": 4
        },
        {
-        "name": "Lkw",
+        "name": "",
         "p": [
          [
-          -1.25,
+          3,
           0
          ],
          [
-          -1.25,
-          4
-         ],
-         [
-          1.25,
-          4
-         ],
-         [
-          1.25,
-          0
+          3,
+          1.4
          ]
         ],
-        "farbe": "#c0392b"
+        "farbe": "#8e24aa"
        }
       ],
       "marken": [
        {
         "x": 0,
-        "y": 4.5,
-        "t": "S(0 | 4,5)",
+        "y": 3.2,
+        "t": "S(0 | 3,2)",
         "pos": "o"
        },
        {
-        "x": 3,
+        "x": 4,
         "y": 0,
         "t": "",
         "pos": "or"
        },
        {
-        "x": -3,
+        "x": -4,
         "y": 0,
         "t": "",
         "pos": "ol"
        },
        {
-        "x": 1.25,
-        "y": 3.72,
-        "t": "f(1,25) ≈ 3,72",
+        "x": 3,
+        "y": 1.4,
+        "t": "(3 | 1,4)",
         "pos": "r"
        }
       ],
       "neben": true,
-      "unter": "f(x) = −0,5 · x² + 4,5. Rot: der Lkw."
+      "unter": "f(x) = −0,2 · x² + 3,2"
      }
     ]
    },
