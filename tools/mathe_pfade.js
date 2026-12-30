@@ -9464,7 +9464,7 @@
    {
     "typ": "text",
     "titel": "Potenzfunktionen",
-    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | Hochzahl z | Graph |\n> | gerade | gerade Funktion, symmetrisch zur y-Achse |\n> | ungerade | ungerade Funktion, symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
+    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | z | Graph |\n> | gerade | gerade Funktion, symmetrisch zur y-Achse |\n> | ungerade | ungerade Funktion, symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
    },
    {
     "typ": "text",

@@ -553,7 +553,7 @@ T('Potenzfunktionen', """[[Bild pot-typen]]
 > **Potenzfunktion**
 > ~ f(x) = a · xᶻ
 > Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.
-> | Hochzahl z | Graph |
+> | z | Graph |
 > | gerade | gerade Funktion, symmetrisch zur y-Achse |
 > | ungerade | ungerade Funktion, symmetrisch zum Ursprung |
 > | negativ | zwei Äste, bei x = 0 nicht definiert |""")
