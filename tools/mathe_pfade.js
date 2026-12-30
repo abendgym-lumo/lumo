@@ -7861,7 +7861,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.\n\n[[Grafik 1]]\n\n~> V = G · h\n~ = 30 · 10\n~ = 300 cm³\n\nSchneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.\n\n**Wo siehst du die 300 cm³ im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.\n\n**Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.",
+    "text": "Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.\n\n[[Bild wasserglas]]\n\n~> V = G · h\n~ = 30 · 10\n~ = 300 cm³\n\nSchneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Wo siehst du die 300 cm³ im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.\n\n**Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.",
     "graphs": [
      {
       "x": "x in cm",

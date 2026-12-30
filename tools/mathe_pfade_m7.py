@@ -1222,13 +1222,17 @@ g_pyr = {'x': 'x in m', 'y': 'A in m²', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin
 
 T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.
 
-[[Grafik 1]]
+[[Bild wasserglas]]
 
 ~ V = G · h
 ~ = 30 · 10
 ~ = 300 cm³
 
 Schneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.
+
+[[Klick]]
+
+[[Grafik 1]]
 
 **Wo siehst du die 300 cm³ im Diagramm?**
 
