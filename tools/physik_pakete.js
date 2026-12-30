@@ -514,5 +514,41 @@
    "ph2-pk-qu-mikroskop-mc",
    "ph2-pk-qu-dual-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-srt",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Lichtuhr, Zeitdilatation und Längenkontraktion",
+  "thema": "Relativitätstheorie",
+  "beschr": "Passt zum Lernpfad „Lichtuhr, Zeitdilatation und Längenkontraktion“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "rt-effekte-zuord",
+   "ph2-pk-rt-tau",
+   "ph2-pk-rt-wochen-tab",
+   "ph2-pk-rt-rakete-tab",
+   "rt-gleichzeitig-luecke",
+   "ph2-pk-rt-f1-mc",
+   "ph2-pk-rt-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-emc",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: E = m·c², GPS und Schwarze Löcher",
+  "thema": "Relativitätstheorie",
+  "beschr": "Passt zum Lernpfad „E = m·c², GPS und Schwarze Löcher“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "rt-emc2-calc",
+   "ph2-pk-rt-kkw-tab",
+   "ph2-pk-rt-doppelt",
+   "rt-raum-luecke",
+   "ph2-pk-rt-gps-tab",
+   "ph2-pk-rt-erde",
+   "ph2-pk-rt-gps-stellung-mc"
+  ]
  }
 ]

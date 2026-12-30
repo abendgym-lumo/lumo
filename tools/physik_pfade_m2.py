@@ -6,6 +6,7 @@ import physik_pfade_m2_elektrostatik as _es
 import physik_pfade_m2_elektromagnetismus as _em
 import physik_pfade_m2_emwellen as _ew
 import physik_pfade_m2_quanten as _qu
-_teile = [_es, _em, _ew, _qu]
+import physik_pfade_m2_relativitaet as _rt
+_teile = [_es, _em, _ew, _qu, _rt]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]

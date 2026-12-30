@@ -3460,5 +3460,150 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-ph2-srt",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Lichtuhr, Zeitdilatation und Längenkontraktion",
+  "beschr": "Relativitätsprinzip, Äther und Michelson-Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr als Messstation (Ticks zählen, τ bestimmen), Alpha Centauri und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“.",
+  "thema": "Relativitätstheorie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Merkt man, dass der Zug fährt?",
+    "text": "**Was glaubst du?** Du sitzt im Railjet, der ganz ruhig mit 200 km/h geradeaus fährt, Fenster verdunkelt. Kannst du mit einem Experiment herausfinden, ob der Zug fährt oder steht?\n\n[[Klick]]\n\nNein. Ein fallender Ball fällt senkrecht, der Kaffee bleibt in der Tasse. **Relativitätsprinzip (Galilei, Newton):** In allen **Inertialsystemen** (kräftefrei, gleichförmig bewegt) laufen die mechanischen Vorgänge gleich ab. Erst Bremsen, Beschleunigen oder eine Kurve spürst du.\n\n**Klassische Addition:** Du wirfst im Zug (80 km/h) einen Ball mit 10 km/h nach vorn. Am Bahndamm hat er 90 km/h. Raum und Zeit sind dabei für alle gleich: **absolut**.\n\n**Die Ätherhypothese:** Wasserwellen brauchen Wasser, Schall braucht Luft. Also braucht Licht den „Äther“, der ruhend das All füllt? Dann müsste die Erde (30 km/s um die Sonne) einen Ätherwind spüren: Licht in Flugrichtung langsamer (c − v), gegen die Flugrichtung schneller (c + v).\n\n[[Bild ph-michelson]]\n\n**Michelson und Morley 1887:** Ein halbdurchlässiger Spiegel teilt den Strahl, zwei gleich lange Arme, Interferenz am Schirm. Dreht man den Apparat, müsste sich das Streifenmuster verschieben. **Ergebnis: keine Verschiebung,** zu keiner Tages- und Jahreszeit. Licht ist in alle Richtungen gleich schnell.\n\n| Zum Experiment (Maturafrage) | richtig? |\n| nicht genau genug, musste wiederholt werden | falsch: genau genug für den erwarteten Effekt |\n| zeigte keinen Unterschied und war wertlos | falsch: das „negative“ Ergebnis war die Erkenntnis |\n| legt nahe, den Äther fallen zu lassen | **richtig** |\n| brachte keine neuen Erkenntnisse über den Äther | falsch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Einsteins Postulate: Was ist absolut, was relativ?",
+    "text": "**Einstein 1905, 26 Jahre alt, Patentamt Bern:** Er nahm Michelson und Morley ernst und baute die **Spezielle Relativitätstheorie** auf zwei Annahmen:\n\n> **Die Postulate von Einstein:**\n> **1. Relativitätsprinzip:** Alle Inertialsysteme sind gleichberechtigt. Alle Naturgesetze, auch die für Licht, gelten in jedem gleich. Es gibt keinen absoluten Raum und keinen Äther.\n> **2. Konstanz der Lichtgeschwindigkeit:** Licht ist im Vakuum für alle Beobachter gleich schnell, egal wie sich Quelle und Beobachter bewegen:\n> ~ c = 3 · 10⁸ m/s\n\n[[Klick]]\n\nDas zweite Postulat ist revolutionär: Der Scheinwerfer des fahrenden Zuges hat am Bahndamm genau c, nicht c + v. Und weil c = Weg / Zeit für alle gleich ist, können **Weg und Zeit nicht mehr für alle gleich** sein.\n\n| Größe | klassisch → Einstein |\n| Lichtgeschwindigkeit c | relativ → **absolut** |\n| Zeit, Länge | absolut → **relativ** |\n| Masse | absolut → relativ |\n\n**Stellung nehmen (Maturafrage):** „Alles ist relativ!“ Stimmt das? Nenne eine absolute und zwei relative Größen. (Gerade weil c absolut ist, müssen Zeit und Raum relativ sein.)\n\n**Relativität der Gleichzeitigkeit:** Blitze schlagen vorn und hinten in einen fahrenden Zug ein. Für den Beobachter am Bahndamm in der Mitte kommen beide Lichtsignale gleichzeitig an. Der Schaffner in der Zugmitte fährt dem vorderen Blitz entgegen: Für ihn war der vordere Blitz **zuerst**. Beide haben recht. „Gleichzeitig“ hängt vom Beobachter ab."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Von Newton zu Einstein",
+    "aufgaben": [
+     "rt-zug-mc",
+     "rt-michelson-mc",
+     "rt-postulate-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Die Lichtuhr",
+    "text": "**Einsteins einfachste Uhr:** Zwischen zwei Spiegeln im Abstand d läuft ein Lichtblitz auf und ab. Ein Hin- und Rückweg ist ein „Tick“. Bei d = 1,5 m dauert ein Tick 10 ns.\n\n[[Animation lichtuhr]]\n\n**So gehst du vor:** Mias Uhr ruht, Toms Uhr fliegt im Raumschiff vorbei. Stell v = 0,6 c ein, lass 10 Ticks von Mias Uhr laufen und zähle Toms Ticks. Trag ein. Dann 0,8 c, 0,9 c, 0,99 c. Vergleiche mit τ = √(1 − v²/c²).\n\n[[Klick]]\n\n**Warum tickt die bewegte Uhr langsamer?** Für Tom läuft das Licht senkrecht. Mia sieht, wie sich die Spiegel weiterbewegen: Das Licht läuft **schräg**, also einen längeren Weg, mit **demselben c**. Also dauert der Tick für Mia länger. Pythagoras im Dreieck (halber Tick): (c·t/2)² = (v·t/2)² + (c·t′/2)²\n\n> **Zeitdilatation (Zeitdehnung):**\n> ~ t′ = t · τ        τ = √(1 − v²/c²)\n> t′ Zeit auf der bewegten Uhr, t Zeit des ruhenden Beobachters, τ Zeitdehnungsfaktor (kleiner als 1). **Bewegte Uhren gehen langsamer.** Nicht nur die Uhr: Herzschlag, Altern, alles.\n\n| v | τ | Bedeutung |\n| ISS, 7,7 km/s | 0,999 999 999 7 | unmessbar im Alltag |\n| 0,1 c | 0,995 | ab hier merklich |\n| 0,6 c | 0,8 | Kopfrechen-Wert (3-4-5) |\n| 0,9 c | 0,436 | Maturabeispiel |\n| 0,99 c | 0,141 | Musterbeispiel |\n| 0,9997 c | 0,0245 | Myonen |\n\n**Bestätigt:** Hafele und Keating 1971 flogen mit Atomuhren um die Erde: Differenz zu den Boden-Uhren genau wie berechnet. Myonen, Teilchenbeschleuniger, GPS."
+   },
+   {
+    "typ": "text",
+    "titel": "Reise zum Nachbarstern und das Zwillingsparadoxon",
+    "text": "**Maturabeispiel:** Raumschiff mit 0,9 c zu Alpha Centauri (4,5 Lichtjahre) und zurück. Ein Lichtjahr ist der Weg des Lichts in einem Jahr, darum rechnet man direkt in Jahren:\n\n> ~ t = s / v = 9 Lj / (0,9 c) = 10 Jahre auf der Erde\n> ~ τ = √(1 − 0,9²) = √0,19 = 0,436\n> ~ t′ = t · τ = 10 · 0,436 = 4,36 Jahre an Bord\n\nMit 0,99 c (Skriptum): Erde 9,09 Jahre, Bord 9,09 · 0,141 = **1,28 Jahre**.\n\n[[Klick]]\n\n**Zwillingsparadoxon:** A bleibt auf der Erde, B fliegt mit 0,99 c hin und zurück. Bei der Rückkehr ist A 39, B erst 31. Aus Bs Sicht bewegt sich doch die Erde, müsste also A jünger sein? **Auflösung:** Die beiden sind nicht gleichberechtigt. A bleibt immer im selben Inertialsystem. B muss am Stern umkehren, also bremsen und beschleunigen: B wechselt das Inertialsystem. B altert **wirklich** weniger, nicht nur scheinbar.\n\n**Alltag:** Formel-1-Rennen, 100 min mit 55 m/s: 1 − τ ≈ v²/(2c²) = 1,7 · 10⁻¹⁴, Δt = 6000 s · 1,7 · 10⁻¹⁴ = **0,1 ns**. Der Rennfahrer ist eine zehntel Milliardstelsekunde weniger gealtert.\n\n**Stellung nehmen:** „Mit einem schnellen Raumschiff kann man in die Zukunft reisen.“ Stimmt das? Und zurück?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zeitdilatation",
+    "aufgaben": [
+     "rt-tau-tab",
+     "rt-tau-klick",
+     "rt-zwilling-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Längenkontraktion: Wie die Myonen den Boden erreichen",
+    "text": "**Rückfrage an die Raumfahrer:** Für den Hinflug zu Alpha Centauri brauchten sie nur 0,64 Jahre. Sind sie 4,5 Lichtjahre mit 7-facher Lichtgeschwindigkeit geflogen? Nein: Aus ihrer Sicht ist die **Strecke kürzer**.\n\n> **Längenkontraktion (Lorentzkontraktion):**\n> ~ L′ = L · τ\n> L Ruhelänge, L′ Länge des bewegten Körpers. **Bewegte Körper sind in Bewegungsrichtung verkürzt,** quer dazu ändert sich nichts. Raumfahrer: L′ = 4,5 Lj · 0,141 = 0,64 Lj, in 0,64 Jahren mit 0,99 c geschafft.\n\nEine Rakete mit 0,8 c (τ = 0,6) ist für uns nur 60 % so lang. Für die Raumfahrer ist sie normal lang und wir sind gestaucht.\n\n[[Klick]]\n\n**Myonen (Maturafrage):** In 20 km Höhe entstehen durch kosmische Strahlung Myonen, Lebensdauer t′ = 2 µs, v = 0,9997 c. Klassisch kämen sie s = v · t′ = 0,9997 · 3 · 10⁸ · 2 · 10⁻⁶ = **600 m** weit und wären längst zerfallen. Trotzdem erreichen viele den Boden.\n\n[[Bild ph-myonen]]\n\n| Sicht | Rechnung |\n| Erde: Zeitdilatation | τ = √(1 − 0,9997²) = 0,0245; das Myon lebt für uns t = t′/τ = 2 µs : 0,0245 = **82 µs** und fliegt 24,6 km |\n| Myon: Längenkontraktion | die Atmosphäre rast verkürzt vorbei: L′ = 20 km · 0,0245 = **0,49 km**; in 2 µs schafft es 600 m |\n\nBeide Sichtweisen, dasselbe Ergebnis: Das Myon kommt an. Zeitdilatation und Längenkontraktion sind zwei Seiten derselben Sache."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Längenkontraktion und Myonen",
+    "aufgaben": [
+     "rt-myon-mc",
+     "ph2-rt-myon-tab",
+     "rt-rakete-calc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Inertialsystem | kräftefrei, gleichförmig; alle gleichberechtigt (Relativitätsprinzip) |\n> | Michelson und Morley | keine Verschiebung: kein Äther, c in alle Richtungen gleich |\n> | Postulate | Relativitätsprinzip; c für alle gleich: c absolut, Zeit und Länge relativ |\n> | Faktor τ | τ = √(1 − v²/c²); 0,6 c → 0,8; 0,9 c → 0,436; 0,99 c → 0,141 |\n> | Zeitdilatation | t′ = t·τ: bewegte Uhren gehen langsamer (Lichtuhr, Zwillinge, Myonen) |\n> | Längen­kontraktion | L′ = L·τ in Bewegungs­richtung (Rakete, Atmosphäre für das Myon) |\n\n**Rückblick:** Der verdunkelte Railjet: Was kannst du messen, was nicht? Und warum muss die Zeit relativ sein, wenn c absolut ist?\n\n**Weiter:** Warum nichts schneller als Licht wird, was E = m·c² mit der Sonne zu tun hat und warum das Navi Einstein braucht: Lernpfad [[Lernpfad: E = m·c², GPS und Schwarze Löcher]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-rt-st-centauri-tab",
+     "ph2-rt-st-luecke",
+     "ph2-rt-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-emc",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "E = m·c², GPS und Schwarze Löcher",
+  "beschr": "Dynamische Masse mit dem Beschleuniger als Messstation, E = m·c² (Sonne, Kraftwerk, 1 g), Äquivalenzprinzip mit Mini-Experiment, Uhren im Gravitationsfeld und GPS (Messstation), gekrümmter Raum, Lichtablenkung 1919, Schwarzschild-Radius, Stellung nehmen zu Atombombe und Staubsauger.",
+  "thema": "Relativitätstheorie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Schneller als das Licht?",
+    "text": "**Was glaubst du?** Eine Rakete hat einen Antrieb, der ewig mit konstanter Kraft schiebt. Nach Newton wird sie immer schneller. Überholt sie irgendwann das Licht?\n\n[[Klick]]\n\nNein. Je schneller ein Körper ist, desto schwerer lässt er sich weiter beschleunigen: Seine **Masse nimmt zu**.\n\n> **Dynamische Masse:**\n> ~ m = m₀ / τ = m₀ / √(1 − v²/c²)\n> m₀ Ruhemasse, m Masse des bewegten Körpers. Bei v → c wird m unendlich: **Kein Körper mit Ruhemasse erreicht c.** Nur Teilchen ohne Ruhemasse (Photonen) fliegen mit c.\n\n[[Animation beschleuniger]]\n\n**So gehst du vor:** Schalte den Antrieb ein und stopp die Zeit, bis v = 0,5 c, 0,9 c, 0,99 c erreicht ist. Lies m/m₀ ab. Vergleiche mit der klassischen Rechnung (grau).\n\n[[Klick]]\n\n**Musterbeispiel:** Elektron (m₀ = 9,1 · 10⁻³¹ kg) mit 0,99 c im Beschleuniger: τ = 0,141, m = 9,1 · 10⁻³¹ : 0,141 = **6,5 · 10⁻³⁰ kg**, 7,1-mal so schwer. Am CERN müssen die Magnetfelder (r = m·v/(q·B)) deshalb mit der Masse mitwachsen. Bei v = 0,866 c ist m = 2 m₀ (τ = 0,5).\n\n| v | m / m₀ |\n| 0,3 c | 1,05 |\n| 0,6 c | 1,25 |\n| 0,9 c | 2,3 |\n| 0,99 c | 7,1 |\n| 0,9999 c | 71 |"
+   },
+   {
+    "typ": "text",
+    "titel": "E = m·c²: Woher die Sonne ihre Energie nimmt",
+    "text": "**Woher kommt die zusätzliche Masse der schnellen Rakete?** Aus der zugeführten Energie. Einstein erkannte: Masse und Energie sind **gleichwertig**.\n\n> **Äquivalenz von Masse und Energie:**\n> ~ E = m · c²        Δm = ΔE / c²\n> Energie zuführen (Bewegung, Wärme, Spannen) macht schwerer, Energie abgeben leichter. Weil c² = 9 · 10¹⁶ m²/s² riesig ist, steckt in winziger Masse gewaltige Energie.\n\n**Alltag unmessbar:** Eine Feder mit 1000 J gespannt: Δm = 1000 : 9 · 10¹⁶ = 10⁻¹⁴ kg. **1 g vollständig umgewandelt:** E = 0,001 · 9 · 10¹⁶ = **9 · 10¹³ J**; ein Haushalt (4000 kWh = 1,44 · 10¹⁰ J im Jahr) käme damit 6250 Jahre aus.\n\n[[Klick]]\n\n**Musterbeispiel Sonne:** Sie strahlt jede Sekunde E = 3,85 · 10²⁶ J ab (Fusion von Wasserstoff zu Helium). m = E/c² = 3,85 · 10²⁶ : 9 · 10¹⁶ = **4,3 · 10⁹ kg**: über 4 Millionen Tonnen pro Sekunde. Bei 2 · 10³⁰ kg Gesamtmasse fällt das auch in Milliarden Jahren kaum auf.\n\n**Kernkraftwerk, 1000 MW ein Jahr:** E = 10⁹ W · 3,15 · 10⁷ s = 3,15 · 10¹⁶ J → Δm = **0,35 kg** Brennstoffmasse werden zu elektrischer Energie (dazu die Abwärme). Der Massendefekt der Kerne ist im Lernpfad [[Lernpfad: Bindungsenergie und Massendefekt]].\n\n**Stellung nehmen:** „E = m·c² ist die Formel der Atombombe, Einstein ist schuld.“ Was sagt die Formel wirklich, und wer entscheidet über die Anwendung?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Masse und Energie",
+    "aufgaben": [
+     "rt-masse-mc",
+     "rt-masse-calc",
+     "ph2-rt-emc-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Äquivalenzprinzip: Schwer oder beschleunigt?",
+    "text": "**Was glaubst du?** Eine Astronautin sitzt in einer fensterlosen Rakete. Sie lässt einen Ball los, er fällt mit 10 m/s². Steht die Rakete auf der Erde, oder beschleunigt sie im All?\n\n[[Klick]]\n\nSie kann es nicht unterscheiden. 1915 baute Einstein darauf die **Allgemeine Relativitätstheorie (ART)**, die auch beschleunigte Systeme und die Gravitation beschreibt.\n\n[[Bild ph-aequivalenz]]\n\n> **Äquivalenzprinzip:** Schwerkraft und Beschleunigung sind gleichwertig. Freier Fall ist gleichwertig mit **Schwerelosigkeit**: Wer frei fällt, spürt keine Schwerkraft. Die ISS und ihre Astronauten fallen gemeinsam um die Erde, darum schweben sie.\n\n**Folge für Licht:** In der beschleunigten Rakete läuft ein waagrechter Lichtstrahl gekrümmt (der Boden kommt ihm entgegen). Also krümmt auch die Schwerkraft das Licht.\n\n**Folge für Uhren:** Uhren gehen im Gravitationsfeld **langsamer**. Je stärker die Gravitation, desto langsamer die Zeit: Im Tal altert man ein klein wenig langsamer als am Berg. Auch Maßstäbe ändern sich im Gravitationsfeld.\n\n> **Mini-Experiment:** PET-Flasche mit zwei Löchern seitlich, voll Wasser: Es spritzt heraus. Flasche fallen lassen: Während des Falls spritzt **nichts**. Wasser und Flasche fallen gemeinsam, schwerelos. Zweites: Smartphone-Sensor-App im Aufzug zeigt beim Anfahren mehr, beim Bremsen weniger als 9,8 m/s²."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Warum das Navi Einstein braucht",
+    "text": "**GPS-Satelliten** kreisen in 20 000 km Höhe mit 3,9 km/s. Der Empfänger berechnet seine Position aus den Laufzeiten der Signale. Dafür müssen die Satellitenuhren auf Milliardstel Sekunden genau gehen.\n\n[[Animation gps]]\n\n**So gehst du vor:** Lies ab, wie viel die Satellitenuhr pro Tag durch die Bewegung (SRT) und durch die schwächere Gravitation (ART) abweicht. Stell „Tage ohne Korrektur“ ein und lies den Positionsfehler ab.\n\n[[Klick]]\n\n| Effekt | Satellitenuhr gegenüber Erde |\n| Bewegung 3,9 km/s (SRT) | geht **nach**: −7 µs pro Tag |\n| schwächere Gravitation (ART) | geht **vor**: +45 µs pro Tag |\n| zusammen | **+38 µs pro Tag** |\n\nIn 38 µs läuft das Signal s = c · t = 3 · 10⁸ · 38 · 10⁻⁶ = **11 400 m**. Ohne Korrektur wäre dein Navi nach einem Tag um 11 km daneben. Die Satellitenuhren sind deshalb ab Werk etwas langsamer eingestellt.\n\n**Wo noch im Alltag (Maturafrage)?** Teilchenbeschleuniger (Massenzunahme), Kernkraftwerke und die Sonne (E = m·c²), Atomuhren, das Gold-Gelb (relativistische Elektronen)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Äquivalenzprinzip und GPS",
+    "aufgaben": [
+     "rt-aequivalenz-luecke",
+     "rt-gps-mc",
+     "ph2-rt-gps"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gekrümmter Raum und Schwarze Löcher",
+    "text": "**Einsteins neue Deutung der Gravitation:** Massen **krümmen die Raumzeit**. Ein Planet fliegt im gekrümmten Raum „geradeaus“, für uns sieht das wie eine Bahn um die Sonne aus.\n\n[[Bild ph-trichter]]\n\n**Beweis 1919:** Bei der Sonnenfinsternis maß Eddington Sterne nahe am Sonnenrand. Sie erschienen verschoben, genau um den von Einstein berechneten Winkel: Die Sonne lenkt das Licht ab. Nach Newton dürfte masseloses Licht gar nicht abgelenkt werden. **2015:** Gravitationswellen von zwei verschmelzenden Schwarzen Löchern gemessen (Nobelpreis 2017).\n\n[[Klick]]\n\n**Schwarze Löcher:** Drückt man eine Masse unter den **Schwarzschild-Radius** zusammen, entkommt nicht einmal Licht. Diese Grenze heißt **Ereignishorizont**.\n\n> ~ r_S = 2 · G · M / c²\n> Sonne: 3 km (heute 700 000 km Radius). Erde: 9 mm, eine Haselnuss. Je größer die Masse, desto größer r_S.\n\n| Beobachtet | Wie |\n| Zentrum der Milchstraße | 4 Millionen Sonnenmassen; Sterne kreisen eng darum (Nobelpreis 2020) |\n| M87, 2019 | erstes „Foto“: leuchtender Ring aus einfallender Materie um den Schatten |\n| Doppelsterne | Gas vom Partner heizt sich auf und leuchtet im Röntgenlicht |\n\n**Stellung nehmen:** „Ein Schwarzes Loch saugt alles auf wie ein Staubsauger.“ Würde die Sonne zum Schwarzen Loch (gleiche Masse): Was ändert sich an der Erdbahn? (Nichts: Gravitation hängt von Masse und Abstand ab.)\n\n**Warum ist Einstein so populär (Maturafrage)?** Ein Patentangestellter stellt Raum und Zeit auf den Kopf, seine Vorhersagen (Lichtablenkung 1919) treffen spektakulär ein, dazu Pazifist, Emigrant 1933, Nobelpreis für den Fotoeffekt, das Foto mit der Zunge."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | dynamische Masse | m = m₀/τ; bei c unendlich: nichts mit Ruhemasse erreicht c |\n> | E = m·c² | 1 g = 9·10¹³ J; Sonne verliert 4,3·10⁹ kg pro Sekunde; Kraftwerk 0,35 kg im Jahr |\n> | Äquivalenzprinzip | Schwerkraft = Beschleunigung; freier Fall = Schwerelosigkeit (ISS) |\n> | Uhren im Feld | gehen im Gravitationsfeld langsamer; GPS +38 µs pro Tag = 11 km |\n> | gekrümmter Raum | Lichtablenkung 1919, Gravitationswellen 2015 |\n> | Schwarzes Loch | r_S = 2GM/c²; Sonne 3 km, Erde 9 mm; Ereignishorizont |\n\n**Rückblick:** Die Rakete mit dem ewigen Antrieb: Wohin geht die Energie, wenn v nicht mehr wächst?\n\n**Weiter:** Sterne, Galaxien und der Urknall: die Lernpfade zur Astrophysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-rt-st-schwarzschild",
+     "rt-sl-mc",
+     "ph2-rt-st-sauger-mc"
+    ]
+   }
+  ]
  }
 ]

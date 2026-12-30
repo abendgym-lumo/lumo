@@ -991,3 +991,85 @@ ANIM.tunnel={unter:'Tom wirft gegen die Wand: Klassisch kommt jeder Ball zurück
     aTxt(x,modus===0?'Klassisch: Energie reicht nicht über die Wand, jeder Ball kommt zurück (T = 0).':'Durchlasswahrscheinlichkeit T ≈ '+phN(T()*100,T()<0.05?1:0)+' %   (Wanddicke verdoppeln: T wird etwa quadriert)',14,20,{s:11.5,b:1,c:'#333'});
     aTxt(x,'zurück: '+zur+'   durch: '+durch+(zur+durch?'   gemessen: '+phN(100*durch/(zur+durch),0)+' %':''),14,290,{s:12,b:1,c:'#2e7d32'});
     aTxt(x,'Kein Loch, kein Graben: Die Wand bleibt ganz, das Teilchen verliert keine Energie.',200,290,{s:10,c:'#777'})})}};
+
+/* ---------- Relativität 1: Lichtuhr (Messstation: Ticks zählen, τ bestimmen) ---------- */
+ANIM.lichtuhr={unter:'Messstation: Mias Lichtuhr ruht, Toms Lichtuhr fliegt mit v vorbei. Zähle die Ticks beider Uhren und vergleiche das Verhältnis mit τ = √(1 − v²/c²).',init(box){
+  const {c,x}=animCanvas(box,560,345);c.setAttribute('aria-label','Simulation Lichtuhr: links Mias ruhende Lichtuhr, in der ein Lichtblitz zwischen zwei Spiegeln auf und ab läuft; rechts Toms Lichtuhr im vorbeifliegenden Raumschiff, deren Blitz einen schrägen, längeren Weg nimmt; Tick-Zähler beider Uhren und das Dreieck für einen halben Tick');
+  const d=animCtl(box);let v=0.6,run=false,tM=0,ziel=0,sx=250;const tab=phTab(box,['v','Mia','Tom','Tom : Mia','τ berechnet']);
+  const tau=()=>Math.sqrt(1-v*v);
+  animSlider(d,'Geschwindigkeit',0,0.99,0.01,v,w=>'v = '+phN(w,2)+' c   (τ = '+phN(Math.sqrt(1-w*w),3)+')',w=>{v=w});
+  const d2=animCtl(box);const sb=animBtn(d2,'▶ 10 Ticks von Mia',()=>{tM=0;ziel=10;run=true;sx=250});animBtn(d2,'↺ Neu',()=>{run=false;tM=0;ziel=0;sx=250});
+  animBtn(d2,'Eintragen',()=>{if(tM<1)return;tab.add([phN(v,2)+' c',phN(tM,1),phN(tM*tau(),1),phN(tau(),3),phN(tau(),3)])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  const D=140,Y0=60;
+  const uhr=(px,ph,col)=>{x.fillStyle='#546e7a';x.fillRect(px-26,Y0-6,52,6);x.fillRect(px-26,Y0+D,52,6);const q=ph%1,yy=Y0+(q<0.5?q*2:2-q*2)*D;x.strokeStyle=col;x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.moveTo(px,Y0);x.lineTo(px,Y0+D);x.stroke();x.setLineDash([]);x.fillStyle='#fdd835';x.beginPath();x.arc(px,yy,6,0,7);x.fill();x.strokeStyle='#f9a825';x.stroke();return yy};
+  animLoop(box,dt=>{x.clearRect(0,0,560,345);
+    if(run){tM+=dt*0.8;sx+=dt*0.8*40*v;if(sx>330)sx=250;if(tM>=ziel){tM=ziel;run=false}}
+    const tT=tM*tau();
+    /* Mia */
+    aTxt(x,'Mia (ruht)',90,30,{s:12,b:1,a:'center',c:'#c0392b'});uhr(90,tM,'#c0392b');phFigur(x,30,Y0+D+6,60,{c:'#c0392b',name:'Mia',mund:'lach'});
+    aTxt(x,'Ticks: '+phN(tM,1),90,Y0+D+40,{s:16,b:1,a:'center',c:'#c0392b'});aTxt(x,'d = 1,5 m, 1 Tick = 10 ns',90,Y0+D+58,{s:9.5,a:'center',c:'#777'});
+    /* Tom */
+    x.fillStyle='#e3f2fd';x.strokeStyle='#90caf9';x.lineWidth=2;rr(x,sx-60,Y0-30,120,D+70,14);x.fill();x.stroke();
+    aTxt(x,'Tom im Raumschiff, v = '+phN(v,2)+' c',360,30,{s:12,b:1,a:'center',c:'#1f4e9e'});
+    const yy=uhr(sx,tT,'#1f4e9e');phFigur(x,sx-40,Y0+D+6,56,{c:'#1f4e9e',name:'Tom',mund:'lach'});
+    if(v>0){pfeil(x,sx+30,Y0+D+50,sx+30+40*v,Y0+D+50,'#1f4e9e',2)}
+    /* schräger Lichtweg (nicht maßstäblich) */
+    if(v>0&&tM>0){x.strokeStyle='rgba(249,168,37,.6)';x.lineWidth=1.5;x.beginPath();const back=Math.min(2,tT,110*tau()/(40*v));for(let k=0;k<=40;k++){const ph=tT-back+back*k/40;const q=((ph%1)+1)%1,py=Y0+(q<0.5?q*2:2-q*2)*D,pxx=sx-(tT-ph)/tau()*40*v;k?x.lineTo(pxx,py):x.moveTo(pxx,py)}x.stroke()}
+    aTxt(x,'Ticks: '+phN(tT,1),360,Y0+D+40,{s:16,b:1,a:'center',c:'#1f4e9e'});
+    /* Dreieck für einen halben Tick */
+    const bx=432,by=Y0+D,H=110;const vert=H*tau(),hor=H*v;x.strokeStyle='#555';x.lineWidth=1.5;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+hor,by);x.lineTo(bx+hor,by-vert);x.closePath();x.stroke();
+    x.strokeStyle='#f9a825';x.lineWidth=2.5;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+hor,by-vert);x.stroke();
+    aTxt(x,'c·t/2',bx+hor/2-10,by-vert/2-8,{s:10,b:1,a:'right',c:'#f57f17'});aTxt(x,'v·t/2',bx+hor/2,by+13,{s:10,a:'center',c:'#555'});aTxt(x,'d',bx+hor+4,by-vert/2+4,{s:10,b:1,c:'#1f4e9e'});
+    aTxt(x,'Dreieck eines halben Ticks (Mias Sicht)',556,by-H-14,{s:9.5,a:'right',c:'#777'});aTxt(x,'d = c·t′/2 (Toms Sicht)',556,by+28,{s:9.5,a:'right',c:'#1f4e9e'});
+    aTxt(x,'Tom : Mia = '+(tM>0?phN(tT/tM,3):'…')+'      τ = √(1 − v²/c²) = '+phN(tau(),3),14,314,{s:12,b:1,c:'#333'});
+    aTxt(x,'Lichtweg links nicht maßstäblich; das Dreieck rechts schon.',14,334,{s:9.5,c:'#777'})})}};
+
+/* ---------- Relativität 2: Beschleuniger (Messstation: dynamische Masse, nichts überholt das Licht) ---------- */
+ANIM.beschleuniger={unter:'Messstation: Ein Teilchen wird mit konstanter Kraft beschleunigt. Stopp die Zeit bis 0,5 c, 0,9 c, 0,99 c und lies m/m₀ ab. Grau: klassische Rechnung, die c überholen würde.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation Beschleuniger: Diagramm Geschwindigkeit in Anteilen der Lichtgeschwindigkeit über der Zeit; graue Gerade nach Newton, blaue Kurve nach Einstein, die sich c nähert; Anzeige von Stoppuhr, v/c und Masse m durch m0');
+  const d=animCtl(box);let run=false,t=0,k=0.5;const tab=phTab(box,['t','v/c','m/m₀']);
+  const sb=animBtn(d,'▶ Antrieb ein',()=>{run=!run;sb.textContent=run?'❚❚ Stopp':'▶ Antrieb ein'});animBtn(d,'↺ Neu',()=>{run=false;t=0;sb.textContent='▶ Antrieb ein'});
+  animBtn(d,'Eintragen',()=>{const u=k*t;tab.add([phN(t,1)+' s',phN(u/Math.sqrt(1+u*u),3),phN(Math.sqrt(1+u*u),2)])});animBtn(d,'Tabelle leeren',()=>tab.clear());
+  const d2=animCtl(box);animSlider(d2,'Kraft',0.2,1,0.1,k,w=>'Kraft: '+phN(w,1)+' (Einheit: m₀·c pro s)',w=>{k=w});
+  const gx=60,gy=250,gw=330,gh=200,TM=12;const X=tt=>gx+tt/TM*gw,Y=q=>gy-q/1.5*gh;
+  animLoop(box,dt=>{x.clearRect(0,0,560,320);if(run){t+=dt;if(t>TM){t=TM;run=false;sb.textContent='▶ Antrieb ein'}}
+    const u=k*t,vc=u/Math.sqrt(1+u*u),mm=Math.sqrt(1+u*u);
+    x.strokeStyle='#e0e0e0';x.lineWidth=1;for(let q=0.25;q<=1.5;q+=0.25){x.beginPath();x.moveTo(gx,Y(q));x.lineTo(gx+gw,Y(q));x.stroke();aTxt(x,phN(q,2),gx-5,Y(q)+3,{s:9,a:'right',c:'#777'})}
+    for(let tt=2;tt<=TM;tt+=2){x.beginPath();x.moveTo(X(tt),gy-gh);x.lineTo(X(tt),gy);x.stroke();aTxt(x,tt+' s',X(tt),gy+13,{s:9,a:'center',c:'#777'})}
+    x.strokeStyle='#c0392b';x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(gx,Y(1));x.lineTo(gx+gw,Y(1));x.stroke();x.setLineDash([]);aTxt(x,'c',gx+gw+4,Y(1)+4,{s:11,b:1,c:'#c0392b'});
+    x.strokeStyle='#333';x.lineWidth=1.5;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.moveTo(gx,gy);x.lineTo(gx,gy-gh);x.stroke();aTxt(x,'v/c',gx+4,gy-gh-6,{s:10,c:'#555'});
+    x.strokeStyle='#bbb';x.lineWidth=1.5;x.beginPath();for(let tt=0;tt<=t;tt+=0.1){const q=Math.min(1.5,k*tt);tt?x.lineTo(X(tt),Y(q)):x.moveTo(X(tt),Y(q))}x.stroke();if(t>0){const lx=X(Math.min(t,1.3/k))+6,ly=Y(Math.min(1.3,k*Math.min(t,1.3/k)))+3;x.font='9.5px system-ui, sans-serif';const tw=x.measureText('Newton: v = a·t').width;x.fillStyle='rgba(255,255,255,.9)';x.fillRect(lx-2,ly-10,tw+4,13);aTxt(x,'Newton: v = a·t',lx,ly,{s:9.5,c:'#999'})}
+    x.strokeStyle='#1f4e9e';x.lineWidth=2.5;x.beginPath();for(let tt=0;tt<=t;tt+=0.1){const uu=k*tt;tt?x.lineTo(X(tt),Y(uu/Math.sqrt(1+uu*uu))):x.moveTo(X(tt),Y(0))}x.stroke();
+    x.fillStyle='#1f4e9e';x.beginPath();x.arc(X(t),Y(vc),5,0,7);x.fill();
+    /* rechts: Rohr mit Teilchen und Masse-Anzeige */
+    x.fillStyle='#eceff1';x.fillRect(410,40,130,30);const px=410+((t*60*vc)%130);x.fillStyle='#1f4e9e';x.beginPath();x.arc(px,55,7+Math.min(14,(mm-1)*4),0,7);x.fill();
+    aTxt(x,'Stoppuhr: '+phN(t,1)+' s',410,100,{s:14,b:1});aTxt(x,'v = '+phN(vc,3)+' c',410,124,{s:14,b:1,c:'#1f4e9e'});aTxt(x,'m / m₀ = '+phN(mm,2),410,148,{s:14,b:1,c:'#c0392b'});
+    aTxt(x,'τ = '+phN(1/mm,3),410,168,{s:11,c:'#555'});
+    x.fillStyle='#eee';x.fillRect(410,185,130,14);x.fillStyle='#c0392b';x.fillRect(410,185,Math.min(130,(mm-1)/7*130),14);aTxt(x,'Masse (Balken voll bei 8 m₀)',410,214,{s:9,c:'#777'});
+    const hz=vc<0.3?['Bis 0,3 c','fast wie Newton.']:vc<0.9?['Die Kurve biegt ab:','die Masse wächst.']:['Fast c, aber nie c:','m wird unendlich.'];aTxt(x,hz[0],410,240,{s:10.5,c:'#555'});aTxt(x,hz[1],410,256,{s:10.5,c:'#555'});
+    aTxt(x,'Antrieb schiebt mit konstanter Kraft; Newton würde c nach '+phN(1/k,1)+' s überholen.',14,300,{s:10,c:'#777'})})}};
+
+/* ---------- Relativität 3: GPS (Messstation: Uhren im Satelliten) ---------- */
+ANIM.gps={unter:'Messstation: Die GPS-Uhr geht durch ihre Bewegung nach (SRT) und durch die schwächere Gravitation vor (ART). Stell die Tage ohne Korrektur ein und lies den Positionsfehler ab.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation GPS: Erde mit kreisendem Satelliten; zwei Balken zeigen die Gangabweichung der Satellitenuhr durch Bewegung (minus 7 Mikrosekunden pro Tag) und Gravitation (plus 45 Mikrosekunden pro Tag); Anzeige von Summe und Positionsfehler je nach Zahl der Tage');
+  const d=animCtl(box);let tage=1,srt=true,art=true,ph=0;const tab=phTab(box,['Tage','Δt der Uhr','Positionsfehler']);
+  animSlider(d,'Tage',0,10,0.5,tage,w=>'Tage ohne Korrektur: '+phN(w,1),w=>{tage=w});
+  const d2=animCtl(box);animChk(d2,'Bewegung 3,9 km/s (SRT)',true,b=>{srt=b});animChk(d2,'schwächere Gravitation in 20 000 km (ART)',true,b=>{art=b});
+  const dtT=()=>(srt?-7:0)+(art?45:0);
+  animBtn(d2,'Eintragen',()=>{const dT=dtT()*tage;tab.add([phN(tage,1),(dT>0?'+':'')+phN(dT,0)+' µs',phN(Math.abs(dT)*0.3,1)+' km'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{x.clearRect(0,0,560,320);ph+=dt*0.5;
+    const ex=130,ey=160;x.fillStyle='#64b5f6';x.beginPath();x.arc(ex,ey,45,0,7);x.fill();x.fillStyle='#81c784';x.beginPath();x.arc(ex-10,ey-10,16,0,7);x.arc(ex+15,ey+12,12,0,7);x.fill();
+    x.strokeStyle='#bbb';x.setLineDash([3,4]);x.beginPath();x.arc(ex,ey,110,0,7);x.stroke();x.setLineDash([]);
+    const sxx=ex+110*Math.cos(ph),syy=ey+110*Math.sin(ph);x.fillStyle='#455a64';x.fillRect(sxx-7,syy-5,14,10);x.fillStyle='#1f4e9e';x.fillRect(sxx-22,syy-3,12,6);x.fillRect(sxx+10,syy-3,12,6);
+    aTxt(x,'20 000 km, 3,9 km/s',ex,ey+135,{s:10,a:'center',c:'#555'});aTxt(x,'Erde',ex,ey+4,{s:11,b:1,a:'center',c:'#fff'});
+    /* Uhren */
+    const uhrZ=(px,py,r,lab,col,dev)=>{x.fillStyle='#fff';x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.stroke();const a=ph*2+dev;x.strokeStyle='#333';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px+r*0.75*Math.cos(a),py+r*0.75*Math.sin(a));x.stroke();aTxt(x,lab,px,py+r+14,{s:10,a:'center',c:col})};
+    uhrZ(sxx,syy-30,12,'',  '#1f4e9e',dtT()*tage*0.02);uhrZ(ex,ey-75,12,'','#c0392b',0);
+    /* Balken */
+    const bx=300,by=60;aTxt(x,'Gang der Satellitenuhr pro Tag',bx,by-20,{s:11,b:1});
+    const bar=(y,val,lab,col,on)=>{x.fillStyle='#eee';x.fillRect(bx,y,220,16);if(on){const w=Math.abs(val)/50*110;x.fillStyle=col;x.fillRect(val<0?bx+110-w:bx+110,y,w,16)}x.strokeStyle='#999';x.beginPath();x.moveTo(bx+110,y-2);x.lineTo(bx+110,y+18);x.stroke();aTxt(x,lab+(on?(val>0?'  +':'  ')+val+' µs':'  aus'),bx,y+30,{s:10,c:on?col:'#999'})};
+    bar(by,-7,'Bewegung (SRT): geht nach','#1f4e9e',srt);bar(by+50,45,'Gravitation (ART): geht vor','#e65100',art);bar(by+100,dtT(),'zusammen','#333',true);
+    const dT=dtT()*tage;aTxt(x,'nach '+phN(tage,1)+' Tagen: Δt = '+(dT>0?'+':'')+phN(dT,0)+' µs',bx,by+150,{s:12,b:1,c:'#333'});
+    aTxt(x,'Positionsfehler s = c·Δt = '+phN(Math.abs(dT)*0.3,1)+' km',bx,by+172,{s:12,b:1,c:'#c0392b'});
+    aTxt(x,'(3·10⁸ m/s · 38 µs = 11,4 km pro Tag)',bx,by+190,{s:9.5,c:'#777'});
+    aTxt(x,'Die Satellitenuhren werden ab Werk um 38 µs pro Tag langsamer gestellt.',14,308,{s:10,c:'#777'})})}};

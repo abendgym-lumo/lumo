@@ -349,3 +349,69 @@
    s+=svgL(x0,y0,540,y0,'#ccc',1)+svgT(x0,y0-A-8,'Wahrscheinlichkeitswelle',{s:9.5,c:'#1f4e9e'})+svgT(WL+WB+6,y0+A2+14,'kleiner Rest läuft weiter',{s:9.5,c:'#1f4e9e'})+svgT(WL+WB/2,172,'klingt exponentiell ab',{s:9.5,a:'middle',c:'#c0392b'});
    s+=svgT(420,186,'Quantenphysik: Tunneleffekt',{s:11,b:1,a:'middle',c:'#555'});
    return s}},
+ 'ph-michelson':{alt:'Michelson-Interferometer als Schema: Lichtquelle links, halbdurchlässiger Spiegel in der Mitte schräg, Spiegel S1 oben und Spiegel S2 rechts im gleichen Abstand L, Schirm unten. Ein Pfeil zeigt den erwarteten Ätherwind in Bewegungsrichtung der Erde. Ergebnis: keine Verschiebung des Interferenzmusters.',w:560,h:260,mw:440,
+  unter:'Michelson-Morley 1887: Der Strahl wird geteilt, läuft zwei gleich lange Arme entlang und interferiert am Schirm. Beim Drehen des Geräts müsste sich das Muster verschieben, wenn es einen Ätherwind gäbe. Es verschob sich nie.',
+  svg(){let s='';const H=[260,140];
+   s+='<rect x="30" y="126" width="50" height="28" rx="4" fill="#455a64"/>'+svgT(55,170,'Lichtquelle',{s:10,a:'middle',c:'#555'});
+   s+=svgL(80,140,H[0],140,'#f9a825',2.5)+svgL(H[0],140,420,140,'#f9a825',2.5)+svgL(H[0],140,H[0],30,'#f9a825',2.5)+svgL(H[0],140,H[0],235,'#f9a825',2.5);
+   s+=svgL(H[0]-6,146,H[0]-6,36,'#f9a825',1.5,'4 3')+svgL(H[0]+6,134,414,134,'#f9a825',1.5,'4 3');
+   s+=svgL(H[0]-16,156,H[0]+16,124,'#607d8b',4)+svgT(H[0]+22,160,'H halbdurchlässig',{s:10,c:'#555'});
+   s+='<rect x="'+(H[0]-20)+'" y="20" width="40" height="7" fill="#37474f"/>'+svgT(H[0],14,'S₁',{s:11,b:1,a:'middle',c:'#37474f'});
+   s+='<rect x="420" y="120" width="7" height="40" fill="#37474f"/>'+svgT(440,144,'S₂',{s:11,b:1,c:'#37474f'});
+   s+='<rect x="'+(H[0]-22)+'" y="235" width="44" height="8" fill="#90a4ae"/>'+svgT(H[0]+30,243,'Schirm: Interferenzstreifen',{s:10,c:'#555'});
+   for(let i=0;i<5;i++)s+=svgL(H[0]-16+i*8,232,H[0]-16+i*8,226,'#333',2);
+   s+=svgT(H[0]+10,85,'L',{s:11,b:1,c:'#555'})+svgT(340,128,'L',{s:11,b:1,a:'middle',c:'#555'});
+   s+=svgL(470,60,530,60,'#1f4e9e',2)+svgP([[536,60],[528,56],[528,64]],'#1f4e9e')+svgT(500,50,'Erde durch den Äther, 30 km/s',{s:9.5,a:'middle',c:'#1f4e9e'})+svgT(500,76,'erwarteter „Ätherwind“',{s:9.5,a:'middle',c:'#1f4e9e'});
+   s+=svgT(470,200,'Ergebnis: keine',{s:11,b:1,a:'middle',c:'#c0392b'})+svgT(470,214,'Verschiebung',{s:11,b:1,a:'middle',c:'#c0392b'});
+   return s}},
+ 'ph-myonen':{alt:'Myonen in der Atmosphäre in zwei Bildern. Links aus Sicht der Erde: Die Atmosphäre ist 20 Kilometer hoch, das schnelle Myon lebt wegen der Zeitdilatation 82 Mikrosekunden und kommt 24,6 Kilometer weit. Rechts aus Sicht des Myons: Seine Uhr geht normal, 2 Mikrosekunden, aber die Atmosphäre rast ihm verkürzt entgegen, nur 0,49 Kilometer dick.',w:560,h:250,mw:460,
+  unter:'Links Sicht der Erde: Das Myon lebt 41-mal länger (Zeitdilatation). Rechts Sicht des Myons: Die Atmosphäre ist auf 0,49 km verkürzt (Längenkontraktion). Beide: Das Myon erreicht den Boden.',
+  svg(){let s='';
+   const panel=(x0,titel,hoehe,labH,uhr,labUhr,weg)=>{let t='';t+=svgT(x0+120,18,titel,{s:11,b:1,a:'middle',c:'#333'});
+     t+='<rect x="'+(x0+20)+'" y="'+(200-hoehe)+'" width="200" height="'+hoehe+'" fill="#bbdefb" opacity="0.7"/>'+'<rect x="'+(x0+20)+'" y="200" width="200" height="22" fill="#8bc34a"/>'+svgT(x0+120,215,'Erdboden',{s:10,a:'middle',c:'#33691e'});
+     t+=svgL(x0+10,200-hoehe,x0+10,200,'#555',1)+svgL(x0+6,200-hoehe,x0+14,200-hoehe,'#555',1)+svgL(x0+6,200,x0+14,200,'#555',1)+svgT(x0+16,200-hoehe/2+4,labH,{s:10,b:1,c:'#555'});
+     t+='<circle cx="'+(x0+120)+'" cy="'+(200-hoehe+14)+'" r="7" fill="#7e57c2"/>'+svgT(x0+132,200-hoehe+18,'µ',{s:11,b:1,c:'#7e57c2'});
+     t+=svgL(x0+120,200-hoehe+24,x0+120,192,'#7e57c2',2,'4 3')+svgP([[x0+120,198],[x0+115,188],[x0+125,188]],'#7e57c2');
+     t+='<circle cx="'+(x0+190)+'" cy="60" r="18" fill="#fff" stroke="'+uhr+'" stroke-width="2"/>'+svgL(x0+190,60,x0+190,47,'#333',2)+svgL(x0+190,60,x0+199,60,'#333',1.5)+svgT(x0+190,92,labUhr,{s:9.5,a:'middle',c:uhr});
+     t+=svgT(x0+120,240,weg,{s:10,a:'middle',c:'#333'});return t};
+   s+=panel(10,'Sicht der Erde',150,'20 km','#c0392b','Myon-Uhr langsam: 82 µs','fliegt 0,9997 c · 82 µs = 24,6 km');
+   s+=panel(290,'Sicht des Myons',12,'0,49 km','#1f4e9e','eigene Uhr normal: 2 µs','Boden rast heran: 0,49 km in 2 µs');
+   return s}},
+ 'ph-aequivalenz':{alt:'Äquivalenzprinzip in drei Bildern: Links eine Rakete im Weltall, die mit 10 Meter pro Sekundequadrat beschleunigt; ein Ball fällt zum Boden. Mitte eine Rakete, die auf der Erde steht; der Ball fällt genauso. Rechts eine beschleunigte Rakete, in die ein waagrechter Lichtstrahl eintritt und gekrümmt auf den Boden zuläuft.',w:560,h:250,mw:460,
+  unter:'Äquivalenzprinzip: Beschleunigung (links) und Schwerkraft (Mitte) sind von innen nicht zu unterscheiden. Rechts: In der beschleunigten Rakete läuft Licht gekrümmt, also krümmt auch die Schwerkraft das Licht.',
+  svg(){let s='';
+   const rakete=(x0,lab,unten)=>{let t='';t+='<path d="M '+x0+' 60 L '+(x0+28)+' 20 L '+(x0+56)+' 60 L '+(x0+56)+' 190 L '+x0+' 190 Z" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>';
+     t+='<path d="M '+x0+' 190 L '+(x0-14)+' 212 L '+x0+' 206 Z" fill="#546e7a"/>'+'<path d="M '+(x0+56)+' 190 L '+(x0+70)+' 212 L '+(x0+56)+' 206 Z" fill="#546e7a"/>';
+     t+=svgT(x0+28,236,lab,{s:10,b:1,a:'middle',c:'#333'});if(unten)t+=svgT(x0+28,248,unten,{s:9.5,a:'middle',c:'#555'});return t};
+   /* links: beschleunigt im All */
+   s+='<rect x="0" y="0" width="186" height="225" fill="#0d1b2a" opacity="0.08"/>';
+   s+=rakete(65,'im All, a = 10 m/s²','Ball „fällt“ zum Boden');
+   s+='<path d="M 80 195 L 88 222 L 96 195 Z" fill="#ff7043"/><path d="M 100 195 L 108 226 L 116 195 Z" fill="#ff7043"/>';
+   s+='<circle cx="93" cy="100" r="6" fill="#f9a825"/>'+svgL(93,110,93,176,'#f9a825',1.5,'3 3')+svgP([[93,182],[89,172],[97,172]],'#f9a825');
+   s+=svgL(150,180,150,120,'#1f4e9e',2)+svgP([[150,112],[145,122],[155,122]],'#1f4e9e')+svgT(156,150,'a',{s:11,b:1,c:'#1f4e9e'});
+   /* Mitte: auf der Erde */
+   s+='<rect x="190" y="212" width="180" height="13" fill="#8bc34a"/>';
+   s+=rakete(252,'auf der Erde, g = 10 m/s²','Ball fällt genauso');
+   s+='<circle cx="280" cy="100" r="6" fill="#f9a825"/>'+svgL(280,110,280,176,'#f9a825',1.5,'3 3')+svgP([[280,182],[276,172],[284,172]],'#f9a825');
+   s+=svgL(335,120,335,180,'#2e7d32',2)+svgP([[335,188],[330,178],[340,178]],'#2e7d32')+svgT(341,150,'g',{s:11,b:1,c:'#2e7d32'});
+   /* rechts: Lichtstrahl */
+   s+='<rect x="374" y="0" width="186" height="225" fill="#0d1b2a" opacity="0.08"/>';
+   s+=rakete(440,'beschleunigt: Licht','läuft gekrümmt');
+   s+='<path d="M 455 195 L 463 222 L 471 195 Z" fill="#ff7043"/><path d="M 475 195 L 483 226 L 491 195 Z" fill="#ff7043"/>';
+   s+='<circle cx="410" cy="90" r="5" fill="#fdd835"/>'+'<path d="M 415 90 Q 468 92 496 150" fill="none" stroke="#fdd835" stroke-width="2.5"/>'+svgL(415,90,496,90,'#fdd835',1,'3 3')+svgT(500,84,'gerade',{s:9,c:'#999'});
+   return s}},
+ 'ph-trichter':{alt:'Links das Gummituch-Modell: Ein Gitter wird von einer schweren Kugel in der Mitte zu einer Mulde eingedrückt, ein kleiner Planet läuft auf einer Bahn um die Mulde. Rechts die Lichtablenkung an der Sonne: Das Licht eines Sterns wird zur Sonne hin abgelenkt, wir sehen den Stern in der Verlängerung des ankommenden Strahls weiter außen als er wirklich steht.',w:560,h:250,mw:460,
+  unter:'Links: Die Sonne krümmt den Raum, der Planet folgt der Krümmung. Rechts: Auch Licht folgt ihr. 1919 erschienen Sterne nahe der verdunkelten Sonne verschoben, genau wie Einstein berechnet hatte.',
+  svg(){let s='';const cx=140,cy=130,dip=(px,py)=>{const r=Math.hypot(px-cx,py-cy);return 55*Math.exp(-r*r/(2*45*45))};
+   for(let gy=40;gy<=220;gy+=18){let p='';for(let px=20;px<=260;px+=4){p+=(px===20?'M ':'L ')+px+' '+(gy+dip(px,gy))+' '}s+='<path d="'+p+'" fill="none" stroke="#90a4ae" stroke-width="1"/>'}
+   for(let gx=20;gx<=260;gx+=20){let p='';for(let py=40;py<=220;py+=4){p+=(py===40?'M ':'L ')+gx+' '+(py+dip(gx,py))+' '}s+='<path d="'+p+'" fill="none" stroke="#90a4ae" stroke-width="1"/>'}
+   s+='<circle cx="'+cx+'" cy="'+(cy+40)+'" r="22" fill="#fdd835" stroke="#f9a825" stroke-width="2"/>'+svgT(cx,cy+44,'Sonne',{s:9.5,a:'middle',c:'#795548'});
+   s+='<ellipse cx="'+cx+'" cy="'+(cy+30)+'" rx="95" ry="38" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>'+'<circle cx="'+(cx+95)+'" cy="'+(cy+30)+'" r="7" fill="#1f4e9e"/>'+svgT(cx+95,cy+54,'Planet',{s:9.5,a:'middle',c:'#1f4e9e'});
+   s+=svgT(140,22,'Gummituch-Modell: Masse krümmt den Raum',{s:10.5,b:1,a:'middle',c:'#333'});
+   /* rechts: Lichtablenkung */
+   const sx=430,sy=140;s+=svgT(430,22,'Lichtablenkung an der Sonne (1919)',{s:10.5,b:1,a:'middle',c:'#333'});
+   s+='<circle cx="'+sx+'" cy="'+sy+'" r="26" fill="#fdd835" stroke="#f9a825" stroke-width="2"/>'+'<circle cx="'+sx+'" cy="'+sy+'" r="24" fill="#37474f"/>'+svgT(sx,sy+4,'Mond',{s:8,a:'middle',c:'#cfd8dc'});
+   s+='<path d="M 350 60 Q 420 100 470 200" fill="none" stroke="#f9a825" stroke-width="2.5"/>'+svgT(344,56,'★ Stern (wirklich)',{s:9.5,a:'end',c:'#333'});
+   s+=svgL(470,200,416,76,'#999',1,'4 3')+svgT(410,70,'★ scheinbar',{s:9.5,a:'end',c:'#999'});
+   s+='<circle cx="470" cy="200" r="6" fill="#64b5f6"/>'+svgT(482,204,'Erde',{s:9.5,c:'#1f4e9e'});
+   return s}},
