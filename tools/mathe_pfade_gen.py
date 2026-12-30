@@ -2295,10 +2295,6 @@ TB('Bens ganze Verteilung',"""Mit der Bernoulli-Formel bekommst du die ganze Ver
 
 [[/Spalten]]
 
-**Summencheck:**
-
-~ 0,0001 + 0,0016 + … + 0,0060 = 1
-
 [[Klick]]
 
 Am wahrscheinlichsten sind 6 Treffer, aber auch das nur mit rund 25 %: In drei von vier Serien trifft Ben eben nicht genau 6-mal.
@@ -2373,9 +2369,9 @@ TB('Erwartungswert und Standardabweichung',"""**Wie viele Treffer kann man von B
 
 [[Klick]]
 
-Eigentlich logisch: Er trifft mit der Wahrscheinlichkeit 60 %, also erwartet man 60 % von 10 Würfen:
+Eigentlich logisch: Er trifft mit der Wahrscheinlichkeit 60 %. Auf lange Sicht pendelt sich der Durchschnitt bei 60 % von 10 Würfen ein:
 
-~ E(X) = n · p = 10 · 0,6 = 6
+~ E(X) = 10 · 0,6 = 6
 
 Mit der Formel aus dem [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]] und der Tabelle kommt genau dasselbe heraus, nur viel mühsamer. Auch für die Varianz gibt es bei der Binomialverteilung eine kurze Formel:
 
@@ -2384,7 +2380,12 @@ Mit der Formel aus dem [[Lernpfad: Erwartungswert, Varianz und Standardabweichun
 > ~ V(X) = n · p · (1 − p)
 > ~ σ = √(n · p · (1 − p))
 
-Bei Ben ist σ = √(10 · 0,6 · 0,4) = √2,4 ≈ 1,55. Die Standardabweichung σ („sigma“) misst, wie stark die Trefferzahlen um den Erwartungswert μ („mü“) streuen.
+Bei Ben:
+
+~ V(X) = 10 · 0,6 · 0,4 = 2,4
+~ σ = √2,4 ≈ 1,55
+
+Die Standardabweichung σ („sigma“) misst, wie stark die Trefferzahlen um den Erwartungswert μ („mü“) streuen.
 
 **Probier es aus:** Lass Ben 1000 Serien werfen. In wie vielen Serien liegt X im violetten Band zwischen μ − σ ≈ 4,45 und μ + σ ≈ 7,55?
 
@@ -2410,7 +2411,7 @@ Typisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, 
 
 [[Bild urnen]]
 
-[[Spalten]]
+[[Spalten Linie]]
 
 **Mit Zurücklegen**
 
