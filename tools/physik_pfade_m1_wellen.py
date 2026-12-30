@@ -118,7 +118,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Das Holzstück am Teich: Was hast du am Anfang vermutet? Erkläre jetzt in einem Satz, was eine Welle transportiert und was nicht.
 
-**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? Lernpfad [[Lernpfad: Schall und Doppler-Effekt]].""")
+**Weiter:** Schall ist eine Longitudinalwelle. Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]].""")
 
 A('Selbsttest', ['ph1-wl-st-wasser', 'ph1-wl-st-luecke', 'ph1-wl-st-stellung-mc'])
 

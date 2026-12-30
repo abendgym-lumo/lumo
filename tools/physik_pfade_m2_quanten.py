@@ -131,7 +131,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Feuerwerk und Natriumlampe: Warum nur bestimmte Farben? Und die helle rote Lampe an der Zinkplatte: Warum passiert nichts?
 
-**Weiter:** Ein Photon nach dem anderen durch den Doppelspalt: Lernpfad [[Lernpfad: Welle oder Teilchen? Doppelspalt und Materiewellen]].""")
+**Weiter:** Ein Photon nach dem anderen durch den Doppelspalt: [[Lernpfad: Welle oder Teilchen? Doppelspalt und Materiewellen]].""")
 
 A('Selbsttest', ['ph2-qu-st-led', 'ph2-qu-st-luecke', 'ph2-qu-st-stellung-mc'])
 
@@ -157,7 +157,7 @@ T('Ein Photon nach dem anderen', """**Was glaubst du?** Man macht Laserlicht so 
 **Zur Erinnerung:** Von beiden Spalten gehen Elementarwellen aus. Gangunterschied 0, λ, 2λ … hell, λ/2, 3λ/2 … dunkel.
 
 > ~ b/L = λ/a        λ = a · b / L
-> a Spaltabstand, b Abstand des 1. Maximums von der Mitte, L Schirmabstand (Herleitung im Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]]).""")
+> a Spaltabstand, b Abstand des 1. Maximums von der Mitte, L Schirmabstand (Herleitung im [[Lernpfad: Licht als Welle und Wärmestrahlung]]).""")
 
 T('Experimentierstation: Doppelspalt mit einzelnen Teilchen', """**Photonen, Elektronen, Moleküle, Fußbälle:** Wer macht Streifen?
 

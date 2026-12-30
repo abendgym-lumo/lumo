@@ -49,7 +49,7 @@ Lies ab, trag deine Ablesung ein und vergleiche. Probiere auch die Zeigerwaage. 
 > **Jede Messung hat eine Unsicherheit.** Man liest die Skala ab und schätzt noch eine halbe Teilung dazu: Lineal mit Millimetern, also auf 0,05 cm genau. Mehr Stellen anzuschreiben wäre eine Täuschung.
 > **Mehrmals messen und mitteln:** Streuen die Werte (Handstoppuhr!), nimm den Mittelwert aus mehreren Messungen. Er ist verlässlicher als jede Einzelmessung.
 
-> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Er lässt ohne Vorwarnung los, du greifst zu. Aus der Fallstrecke folgt die Reaktionszeit: 10 cm sind etwa 0,14 s, 20 cm etwa 0,20 s (warum, zeigt der Lernpfad [[Lernpfad: Freier Fall und Würfe]]). Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?""")
+> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Er lässt ohne Vorwarnung los, du greifst zu. Aus der Fallstrecke folgt die Reaktionszeit: 10 cm sind etwa 0,14 s, 20 cm etwa 0,20 s (warum, zeigt der [[Lernpfad: Freier Fall und Würfe]]). Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?""")
 
 A('Übung 1: Einheiten und Messen', ['g-vorsilben', 'ph1-gl-umrechnen-tab', 'ph1-gl-messen-mc'])
 
@@ -69,7 +69,7 @@ Nein! Das **Tempo** bleibt zwar gleich, aber die **Richtung** ändert sich dauer
 
 Vektoren addiert man, indem man die Pfeile aneinanderhängt: Ein Boot fährt mit 3 m/s quer über einen Fluss, der mit 4 m/s strömt. Gegenüber dem Ufer bewegt es sich schräg mit 5 m/s (das Dreieck 3-4-5).
 
-In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Deine Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
+In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Deine Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
 
 T('Bezugssystem und Massenpunkt', """**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?
 
@@ -251,7 +251,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
-**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]].""")
+**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der [[Lernpfad: Newtons Gesetze]].""")
 
 A('Selbsttest', ['ph1-bw-st-ueberholen', 'ph1-bw-st-diagramm', 'ph1-bw-st-tempo'])
 
@@ -386,7 +386,7 @@ Am weitesten fliegt der Körper bei **45°**. Zwei Winkel, die gleich weit von 4
 
 Sie trifft immer (wenn sie schnell genug ist): Ohne Schwerkraft flöge die Banane geradlinig auf den hängenden Affen zu. Mit Schwerkraft fallen **beide** in derselben Zeit um dasselbe Stück g · t²/2 nach unten, die Banane also genau so weit unter die Ziellinie, wie der Affe unter den Ast fällt. Das ist das Unabhängigkeitsprinzip: Die Fallbewegung ist für beide gleich.
 
-Wie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: Lernpfad [[Lernpfad: Arbeit und Energie]].""")
+Wie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]].""")
 
 A('Übung 2: Würfe', ['ph1-fa-unabh-mc', 'b-waagrecht', 'ph1-fa-schief-mc'])
 

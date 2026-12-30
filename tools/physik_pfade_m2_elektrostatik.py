@@ -92,7 +92,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Das Lineal und das Konfetti: Erkläre jetzt mit dem Wort „Influenz“, warum etwas Neutrales angezogen wird.
 
-**Weiter:** Wie „weiß“ das Konfetti, dass das Lineal da ist, ohne es zu berühren? Lernpfad [[Lernpfad: Elektrisches Feld und Kondensator]].""")
+**Weiter:** Wie „weiß“ das Konfetti, dass das Lineal da ist, ohne es zu berühren? [[Lernpfad: Elektrisches Feld und Kondensator]].""")
 
 A('Selbsttest', ['ph2-es-st-ladung', 'ph2-es-st-luecke', 'ph2-es-st-stellung-mc'])
 

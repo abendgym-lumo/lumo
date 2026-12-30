@@ -72,7 +72,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Bodycheck: Hättest du am Anfang auf den schweren Spieler getippt? Erkläre in einem Satz, warum beim Stoß der Impuls zählt und nicht die Masse allein.
 
-**Weiter:** Was ist der Impuls einer Drehung? Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
+**Weiter:** Was ist der Impuls einer Drehung? [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
 
 A('Selbsttest', ['ph1-im-st-tormann', 'ph1-im-st-stoss-mc', 'ph1-im-st-stellung-mc'])
 

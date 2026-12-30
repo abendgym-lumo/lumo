@@ -64,7 +64,7 @@ Je größer die Verschiebung, desto schneller. So misst man Sterngeschwindigkeit
 
 A('Übung 2: Spektrum, Doppler, Hubble', ['ph2-as-linien-luecke', 'as-rotverschiebung', 'ph2-as-hubble'])
 
-T('Messstation: Farbe und Temperatur', """Rote Sterne sind kühl, blaue heiß. Warum? Ein heißer Körper strahlt alle Wellenlängen ab, am stärksten aber bei einer bestimmten Wellenlänge λ_max, und die wandert mit steigender Temperatur zu kürzeren Wellen (Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]]).
+T('Messstation: Farbe und Temperatur', """Rote Sterne sind kühl, blaue heiß. Warum? Ein heißer Körper strahlt alle Wellenlängen ab, am stärksten aber bei einer bestimmten Wellenlänge λ_max, und die wandert mit steigender Temperatur zu kürzeren Wellen ([[Lernpfad: Licht als Welle und Wärmestrahlung]]).
 
 [[Animation planck]]
 
@@ -124,7 +124,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Was hast du am Anfang geglaubt, woher wir die Temperatur eines Sterns kennen? Welche drei Größen von Sirius hast du aus seinem Licht berechnet, und wie prüft man die Methode?
 
-**Weiter:** Trägt man Leuchtkraft gegen Temperatur auf, ordnen sich die Sterne in Gruppen, und man kann ihr Leben ablesen: Lernpfad [[Lernpfad: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm]].""")
+**Weiter:** Trägt man Leuchtkraft gegen Temperatur auf, ordnen sich die Sterne in Gruppen, und man kann ihr Leben ablesen: [[Lernpfad: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm]].""")
 
 A('Selbsttest', ['ph2-as-st-parallaxe-mc', 'ph2-as-st-pollux-tab', 'ph2-as-st-zentrum-mc'])
 
@@ -231,7 +231,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Warum hat Tom die Wette verloren? Und die Frage vom Anfang: Was hält die Sonne auf, und was passiert, wenn das nicht mehr geht?
 
-**Weiter:** Woher die Energie der Fusion kommt, steht im Lernpfad [[Lernpfad: Kernfusion]]; wie man Temperatur und Leuchtkraft misst, im Lernpfad [[Lernpfad: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft]].""")
+**Weiter:** Woher die Energie der Fusion kommt, steht im [[Lernpfad: Kernfusion]]; wie man Temperatur und Leuchtkraft misst, im [[Lernpfad: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft]].""")
 
 A('Selbsttest', ['ph2-as-st-tagebuch-luecke', 'as-hrd-ende', 'ph2-as-st-riese-mc', 'ph2-as-st-antares-mc'])
 

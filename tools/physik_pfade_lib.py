@@ -51,7 +51,7 @@ def _nb(text):
         if not z.startswith('> ~ '):
             out.append(z)
             continue
-        f = z[4:]
+        f = re.sub(r' {3,}', '\u2003 \u2003', z[4:])  # mehrere Formeln in einer Zeile sichtbar trennen
         r = ''
         tiefe = 0
         for i, c in enumerate(f):

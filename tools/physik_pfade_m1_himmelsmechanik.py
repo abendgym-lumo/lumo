@@ -66,7 +66,7 @@ T('Das dritte Kepler-Gesetz', """**Je weiter ein Planet von der Sonne weg ist, d
 | Ganymed | 1,070 | 7,15 | 41,7 |
 | Kallisto | 1,883 | 16,69 | 41,7 |
 
-Wieder ist T² / a³ für alle gleich, nur mit einer anderen Konstante C als bei der Sonne. C hängt von der Masse des Zentralkörpers ab, siehe Lernpfad [[Lernpfad: Gravitation und Satelliten]].
+Wieder ist T² / a³ für alle gleich, nur mit einer anderen Konstante C als bei der Sonne. C hängt von der Masse des Zentralkörpers ab, siehe [[Lernpfad: Gravitation und Satelliten]].
 
 **Unser Sonnensystem:** vier Gesteinsplaneten innen (Merkur, Venus, Erde, Mars), Asteroidengürtel, vier Gasriesen außen (Jupiter, Saturn, Uranus, Neptun), dahinter Zwergplaneten wie Pluto. Die Sonne enthält 99,9 % der Masse.""")
 
@@ -82,7 +82,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Die Marsschleife: Was hast du zuerst vermutet? Erkläre sie jetzt mit zwei Sätzen und dem Wort „überholen“.
 
-**Weiter:** Kepler beschrieb, wie sich die Planeten bewegen. Newton erklärte, warum: Lernpfad [[Lernpfad: Gravitation und Satelliten]].""")
+**Weiter:** Kepler beschrieb, wie sich die Planeten bewegen. Newton erklärte, warum: [[Lernpfad: Gravitation und Satelliten]].""")
 
 A('Selbsttest', ['ph1-hm-st-komet-mc', 'ph1-hm-st-saturn', 'ph1-hm-st-stellung-mc'])
 

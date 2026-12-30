@@ -94,7 +94,7 @@ T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 
 **Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Formuliere in einem Satz, was sich an deiner Vorstellung geändert hat.
 
-**Weiter:** Welche Kräfte gibt es überhaupt, und wie misst man sie? Lernpfad [[Lernpfad: Kräfte im Alltag]].""")
+**Weiter:** Welche Kräfte gibt es überhaupt, und wie misst man sie? [[Lernpfad: Kräfte im Alltag]].""")
 
 A('Selbsttest', ['ph1-nw-st-tischtuch-mc', 'ph1-nw-st-zug-tab', 'ph1-nw-st-gurt-mc'])
 
@@ -191,7 +191,7 @@ T('Gravitation, Coulomb und die vier Grundkräfte', """Alle Kräfte, die du kenn
 | abschirmen | unmöglich | möglich (Käfig) |
 | Reichweite | unendlich, 1/r² | unendlich, 1/r² |
 
-**Warum spüren wir dann die Gravitation und nicht die viel stärkere elektrische Kraft?** Weil Materie insgesamt neutral ist: Plus und Minus heben sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Zwischen zwei Menschen in 1 m Abstand ist die Gravitationskraft kleiner als ein Millionstel Newton. Das Gravitationsgesetz, Cavendish und die Masse der Erde kommen im Lernpfad [[Lernpfad: Gravitation und Satelliten]].
+**Warum spüren wir dann die Gravitation und nicht die viel stärkere elektrische Kraft?** Weil Materie insgesamt neutral ist: Plus und Minus heben sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Zwischen zwei Menschen in 1 m Abstand ist die Gravitationskraft kleiner als ein Millionstel Newton. Das Gravitationsgesetz, Cavendish und die Masse der Erde kommen im [[Lernpfad: Gravitation und Satelliten]].
 
 > **Die vier Grundkräfte:**
 > | Grundkraft | zuständig für |

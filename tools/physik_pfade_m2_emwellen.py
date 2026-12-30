@@ -102,7 +102,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Braucht Licht ein Medium? Was trägt die Welle, und warum kann Schall das nicht?
 
-**Weiter:** Streifen, Filter und glühende Körper: Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]].""")
+**Weiter:** Streifen, Filter und glühende Körper: [[Lernpfad: Licht als Welle und Wärmestrahlung]].""")
 
 A('Selbsttest', ['ph2-ew-st-quecksilber-tab', 'ph2-ew-st-luecke', 'ph2-ew-st-stellung-mc'])
 

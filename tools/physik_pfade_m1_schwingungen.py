@@ -105,7 +105,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer **nicht** beeinflussen, und eine, die es tut.
 
-**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? Lernpfad [[Lernpfad: Resonanz]].""")
+**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]].""")
 
 A('Selbsttest', ['ph1-sw-st-foucault', 'ph1-sw-st-luecke', 'ph1-sw-st-stellung-mc'])
 

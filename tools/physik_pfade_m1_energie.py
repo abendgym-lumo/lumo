@@ -106,7 +106,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Am Anfang stand der Koffer. Würdest du jetzt sagen, dass Tragen Arbeit ist? Und: Hast du bisher „Energie verbrauchen“ gesagt? Was passiert physikalisch wirklich?
 
-**Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? Lernpfad [[Lernpfad: Leistung und Wirkungsgrad]].""")
+**Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? [[Lernpfad: Leistung und Wirkungsgrad]].""")
 
 A('Selbsttest', ['ph1-en-st-fontaene', 'ph1-en-st-springteufel-zuord', 'ph1-en-st-stellung-mc'])
 

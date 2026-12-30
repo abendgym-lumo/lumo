@@ -98,7 +98,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Fließt im Rückleiter weniger Strom? Formuliere in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.
 
-**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kostet ein Abend Raclette? Lernpfad [[Lernpfad: Schaltungen und elektrische Energie]].""")
+**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kostet ein Abend Raclette? [[Lernpfad: Schaltungen und elektrische Energie]].""")
 
 A('Selbsttest', ['ph1-el-st-ladung', 'ph1-el-st-luecke', 'ph1-el-st-oekostrom-mc'])
 

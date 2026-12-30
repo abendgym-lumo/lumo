@@ -132,7 +132,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Was hast du am Anfang geglaubt, welcher Pol im Norden liegt? Erkläre jetzt in einem Satz, warum es so sein muss.
 
-**Weiter:** Strom macht Magnetfeld. Macht ein Magnetfeld auch Strom? Lernpfad [[Lernpfad: Induktion, Generator und Stromnetz]].""")
+**Weiter:** Strom macht Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]].""")
 
 A('Selbsttest', ['ph2-em-st-kompass-mc', 'ph2-em-st-luecke', 'ph2-em-st-stellung-mc'])
 
@@ -254,7 +254,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Der ruhende Magnet in der Spule: Warum war deine erste Antwort richtig oder falsch? Welches Wort ist entscheidend?
 
-**Weiter:** Ein Wechselstrom im Draht erzeugt ein wechselndes Magnetfeld, das ein wechselndes elektrisches Feld erzeugt … und beides löst sich vom Draht: Lernpfad [[Lernpfad: Elektromagnetische Wellen und das Spektrum]].""")
+**Weiter:** Ein Wechselstrom im Draht erzeugt ein wechselndes Magnetfeld, das ein wechselndes elektrisches Feld erzeugt … und beides löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]].""")
 
 A('Selbsttest', ['ph2-in-st-faraday-mc', 'ph2-in-st-luecke', 'ph2-in-st-stellung-mc'])
 

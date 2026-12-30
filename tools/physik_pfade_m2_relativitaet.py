@@ -124,7 +124,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 
 **Rückblick:** Der verdunkelte Railjet: Was kannst du messen, was nicht? Und warum muss die Zeit relativ sein, wenn c absolut ist?
 
-**Weiter:** Warum nichts schneller als Licht wird, was E = m·c² mit der Sonne zu tun hat und warum das Navi Einstein braucht: Lernpfad [[Lernpfad: E = m·c², GPS und Schwarze Löcher]].""")
+**Weiter:** Warum nichts schneller als Licht wird, was E = m·c² mit der Sonne zu tun hat und warum das Navi Einstein braucht: [[Lernpfad: E = m·c², GPS und Schwarze Löcher]].""")
 
 A('Selbsttest', ['ph2-rt-st-tauceti-tab', 'ph2-rt-st-luecke', 'ph2-rt-st-stellung-mc'])
 
@@ -173,7 +173,7 @@ T('E = m·c²: Woher die Sonne ihre Energie nimmt', """**Woher kommt die zusätz
 
 **Die Sonne nimmt ab:** Sie strahlt jede Sekunde E = 3,85 · 10²⁶ J ab (Fusion von Wasserstoff zu Helium). m = E/c² = 3,85 · 10²⁶ : 9 · 10¹⁶ = **4,3 · 10⁹ kg**: über 4 Millionen Tonnen pro Sekunde. Bei 2 · 10³⁰ kg Gesamtmasse fällt das auch in Milliarden Jahren kaum auf.
 
-**Kernkraftwerk, 1000 MW ein Jahr:** E = 10⁹ W · 3,15 · 10⁷ s = 3,15 · 10¹⁶ J → Δm = **0,35 kg** Brennstoffmasse werden zu elektrischer Energie (dazu die Abwärme). Der Massendefekt der Kerne ist im Lernpfad [[Lernpfad: Bindungsenergie und Massendefekt]].
+**Kernkraftwerk, 1000 MW ein Jahr:** E = 10⁹ W · 3,15 · 10⁷ s = 3,15 · 10¹⁶ J → Δm = **0,35 kg** Brennstoffmasse werden zu elektrischer Energie (dazu die Abwärme). Der Massendefekt der Kerne ist im [[Lernpfad: Bindungsenergie und Massendefekt]].
 
 **Stellung nehmen:** „E = m·c² ist die Formel der Atombombe, Einstein ist schuld.“ Was sagt die Formel wirklich, und wer entscheidet über die Anwendung?""")
 
