@@ -737,3 +737,95 @@ ANIM.generator={unter:'Messstation: Eine Spule (A = 0,02 m²) dreht sich im Magn
     x.strokeStyle='#1f4e9e';x.lineWidth=2;x.beginPath();for(let i=0;i<=240;i++){const tt=i/120;let u=Us()*Math.sin(2*Math.PI*f*tt);if(komm)u=Math.abs(u);const px=gx+i,py=gy-u/ymax*gh;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
     const tm=t%2,px=gx+tm*120,py=gy-U/ymax*gh;x.fillStyle='#c0392b';x.beginPath();x.arc(px,py,5,0,7);x.fill();
     aTxt(x,'U(t) = '+phN(U,1)+' V',gx+gw/2,gy+gh+40,{s:12,b:1,a:'center'});aTxt(x,komm?'Kommutator: pulsierende Gleichspannung':'Schleifringe: sinusförmige Wechselspannung',gx+gw/2,gy+gh+58,{s:10,a:'center',c:'#777'})})}};
+
+/* ---------- EM-Wellen 1: Wellenrechner (Messstation über das ganze Spektrum) ---------- */
+function phSI(v,einh,L){L=L||[['p',1e-12],['n',1e-9],['µ',1e-6],['m',1e-3],['',1],['k',1e3],['M',1e6],['G',1e9],['T',1e12],['P',1e15],['E',1e18],['Z',1e21]];let best=L[0];for(const p of L){if(v>=p[1]*0.999)best=p}const z=v/best[1];return phN(z,z<10?2:z<100?1:0)+' '+best[0]+einh}
+function phFarbe(nm){let r=0,g=0,b=0;if(nm<440){r=(440-nm)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=(510-nm)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=(645-nm)/65}else{r=1}const f=nm<420?0.3+0.7*(nm-380)/40:nm>700?0.3+0.7*(750-nm)/50:1;return 'rgb('+Math.round(255*Math.max(0,r*f))+','+Math.round(255*Math.max(0,g*f))+','+Math.round(255*Math.max(0,b*f))+')'}
+ANIM.spektrum={unter:'Messstation: Frequenz einstellen (jede Stufe eine Zehnerpotenz), Wellenlänge, Photonenenergie und Strahlungsart ablesen. c = 3 · 10⁸ m/s, h = 6,63 · 10⁻³⁴ J·s.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: elektromagnetisches Spektrum als Balken von 10 Hertz bis 10 hoch 21 Hertz mit Bereichen Wechselstrom, Radio, Mikrowellen, Infrarot, sichtbar, UV, Röntgen, Gamma; Marke verschiebbar; darunter Welle und Werte für Wellenlänge und Photonenenergie');
+  const d=animCtl(box);let p=8;const tab=phTab(box,['f','λ','E_Photon','Bereich']);
+  animSlider(d,'Frequenz',1,21,0.1,p,v=>'f = 10^'+phN(v,1)+' Hz = '+phSI(Math.pow(10,v),'Hz'),v=>{p=v});
+  const BER=[[0,3,'Wechselstrom','#90a4ae','Kraftwerk, 50 Hz','Energieübertragung'],[3,8.5,'Radiowellen','#7e57c2','Elektronen in der Antenne','Rundfunk, Funk'],[8.5,11.5,'Mikrowellen','#5c6bc0','Magnetron, Antennen','Herd, WLAN, Handy, Radar'],[11.5,14.6,'Infrarot','#ef5350','jeder warme Körper','Wärmebild, Fernbedienung'],[14.6,14.875,'sichtbar','#fdd835','Quantensprünge in der Hülle','Sehen, Photosynthese'],[14.875,16.5,'Ultraviolett','#ab47bc','Sonne, Gasentladung','Bräunung, Zellschäden'],[16.5,19.5,'Röntgen','#26a69a','abgebremste Elektronen','Röntgenbild, Therapie'],[19.5,22,'Gamma','#546e7a','Atomkern','Zerfall, Sternexplosionen']];
+  const ber=()=>BER.find(b=>p>=b[0]&&p<b[1])||BER[BER.length-1];
+  const d2=animCtl(box);animBtn(d2,'Eintragen',()=>{const f=Math.pow(10,p),l=3e8/f,E=6.63e-34*f/1.6e-19;tab.add([phSI(f,'Hz'),phSI(l,'m'),phSI(E,'eV'),ber()[2]])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  let t=0;
+  animLoop(box,dt=>{t+=dt;x.clearRect(0,0,560,300);const f=Math.pow(10,p),l=3e8/f,E=6.63e-34*f/1.6e-19;const X=v=>30+(v-1)/20*500;
+    BER.forEach(b=>{const x1=X(Math.max(1,b[0])),x2=X(Math.min(21,b[1]));x.fillStyle=b[3];x.globalAlpha=0.75;x.fillRect(x1,40,x2-x1,26);x.globalAlpha=1;if(b[2]!=='sichtbar')aTxt(x,b[2],(x1+x2)/2,34,{s:9.5,a:'center',c:'#555'})});
+    for(let nm=380;nm<=750;nm+=5){const px=X(Math.log10(3e8/(nm*1e-9)));x.fillStyle=phFarbe(nm);x.fillRect(px-1,40,2.5,26)}
+    for(let k=1;k<=21;k+=2){aTxt(x,'10^'+k,X(k),80,{s:9,a:'center',c:'#777'})}aTxt(x,'f in Hz',545,80,{s:9,a:'right',c:'#777'});
+    const mx=X(p);x.fillStyle='#c0392b';x.beginPath();x.moveTo(mx,38);x.lineTo(mx-6,26);x.lineTo(mx+6,26);x.fill();x.fillRect(mx-1,38,2,30);
+    const b=ber();aTxt(x,b[2],mx,100,{s:13,b:1,a:'center',c:'#c0392b'});
+    /* Welle */
+    const wy=150,per=Math.max(6,Math.min(260,8*Math.pow(10,(14-p)/4)));x.strokeStyle=b[2]==='sichtbar'?phFarbe(l*1e9):'#1f4e9e';x.lineWidth=2.2;x.beginPath();for(let i=0;i<=300;i++){const px=130+i;const py=wy-22*Math.sin((i-t*60)/per*2*Math.PI);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    aTxt(x,'λ = c / f = '+phSI(l,'m'),30,200,{s:14,b:1});aTxt(x,'E = h · f = '+phSI(E,'eV')+(E>10?'  → ionisierend':E>1.5?'  → photochemisch':'  → nur Wärme'),30,224,{s:14,b:1,c:E>10?'#c0392b':E>1.5?'#ef6c00':'#2e7d32'});
+    aTxt(x,'Entstehung: '+b[4],30,252,{s:12,c:'#555'});aTxt(x,'Verwendung: '+b[5],30,272,{s:12,c:'#555'});
+    if(b[2]==='sichtbar'){x.fillStyle=phFarbe(l*1e9);x.fillRect(470,190,60,40);x.strokeStyle='#999';x.strokeRect(470,190,60,40);aTxt(x,phN(l*1e9,0)+' nm',500,250,{s:11,a:'center',c:'#555'})}})}};
+
+/* ---------- EM-Wellen 2: Gitter (Messstation: b am Lineal ablesen) ---------- */
+ANIM.gitter={unter:'Messstation: Laser auf ein Gitter, Schirm mit Lineal. Lies den Abstand b des 1. Maximums von der Mitte ab und berechne λ = a·b/L. Dann Farbe und Gitter ändern.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: Laser links, Gitter in der Mitte, Schirm rechts mit Zentimeterlineal und hellen Punkten der Maxima 0., 1. und 2. Ordnung; Wellenlänge, Linien pro Zentimeter und Schirmabstand einstellbar');
+  const d=animCtl(box);let lam=532,nL=500,L=2,zeig=false;const tab=phTab(box,['Linien/cm','L','λ','b₁']);
+  animSlider(d,'Wellenlänge',400,700,10,lam,v=>'λ = '+phN(v,0)+' nm',v=>{lam=v});animSlider(d,'Gitter',100,1000,100,nL,v=>v+' Linien pro cm (a = '+phN(10000/v,1)+' µm)',v=>{nL=v});animSlider(d,'Schirmabstand',1,3,0.5,L,v=>'L = '+phN(v,1)+' m',v=>{L=v});
+  const d2=animCtl(box);animChk(d2,'b anzeigen',zeig,v=>{zeig=v});animBtn(d2,'Eintragen',()=>{const a=0.01/nL,b=L*Math.tan(Math.asin(lam*1e-9/a));tab.add([nL+'',phN(L,1)+' m',lam+' nm',phN(b*100,1)+' cm'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{x.clearRect(0,0,560,330);const a=0.01/nL,col=phFarbe(lam);const SK=6,sx=470,cy=165;
+    /* Laser, Gitter, Strahlen */
+    x.fillStyle='#555';x.fillRect(20,155,60,20);aTxt(x,'Laser',50,190,{s:11,a:'center',c:'#555'});x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(80,165);x.lineTo(200,165);x.stroke();
+    x.fillStyle='#333';x.fillRect(198,95,5,140);for(let i=0;i<14;i++){x.fillStyle='#fff';x.fillRect(198,100+i*10,5,3)}aTxt(x,'Gitter',200,250,{s:11,a:'center',c:'#555'});aTxt(x,'L = '+phN(L,1)+' m',335,300,{s:11,a:'center',c:'#555'});x.strokeStyle='#bbb';x.lineWidth=1;x.setLineDash([3,3]);x.beginPath();x.moveTo(203,290);x.lineTo(sx,290);x.stroke();x.setLineDash([]);
+    const ord=[];for(let n=-3;n<=3;n++){const s=n*lam*1e-9/a;if(Math.abs(s)<1){const b=L*Math.tan(Math.asin(s));if(Math.abs(b*100*SK)<150)ord.push([n,b])}}
+    ord.forEach(([n,b])=>{x.strokeStyle=col;x.globalAlpha=n===0?0.9:0.45;x.lineWidth=n===0?3:1.5;x.beginPath();x.moveTo(203,165);x.lineTo(sx,cy-b*100*SK);x.stroke();x.globalAlpha=1});
+    /* Schirm mit Lineal */
+    x.fillStyle='#fafafa';x.fillRect(sx,15,70,300);x.strokeStyle='#999';x.strokeRect(sx,15,70,300);
+    for(let cm=-25;cm<=25;cm++){const py=cy-cm*SK;x.strokeStyle='#777';x.lineWidth=1;x.beginPath();x.moveTo(sx+50,py);x.lineTo(sx+(cm%5===0?70:60),py);x.stroke();if(cm%5===0&&cm!==0)aTxt(x,Math.abs(cm)+'',sx+48,py+3,{s:8,a:'right',c:'#777'})}aTxt(x,'cm',sx+60,10,{s:9,a:'center',c:'#777'});
+    ord.forEach(([n,b])=>{const py=cy-b*100*SK;x.fillStyle=col;x.globalAlpha=n===0?1:0.85;x.beginPath();x.arc(sx+25,py,n===0?6:4.5,0,7);x.fill();x.globalAlpha=1;aTxt(x,n===0?'0':(n>0?'':'')+Math.abs(n)+'.',sx+6,py+3,{s:9,c:'#555'})});
+    const b1=L*Math.tan(Math.asin(lam*1e-9/a));
+    aTxt(x,'a = 1 cm : '+nL+' = '+phN(a*1e6,1)+' µm',20,40,{s:12,b:1});
+    if(zeig){aTxt(x,'b₁ = '+phN(b1*100,1)+' cm',20,62,{s:12,b:1,c:'#c0392b'});aTxt(x,'λ = a·b/L = '+phN(a*b1/L*1e9,0)+' nm',20,84,{s:12,c:'#555'})}else aTxt(x,'Lies b₁ am Lineal ab.',20,62,{s:12,c:'#c0392b'})})}};
+
+/* ---------- EM-Wellen 3: Polarisation (zwei Filter, LCD-Pixel) ---------- */
+ANIM.polarisation={unter:'Zwei Polarisationsfilter: Dreh den zweiten. Durchgelassene Helligkeit I = I₀ · cos²(φ). Beim LCD-Pixel schaltet die Spannung den Flüssigkristall.',init(box){
+  const {c,x}=animCanvas(box,560,260);c.setAttribute('aria-label','Simulation: Lichtquelle, erster Polarisationsfilter, zweiter drehbarer Filter, Helligkeit des durchgelassenen Lichts; zweite Ansicht LCD-Pixel mit Flüssigkristall zwischen gekreuzten Filtern, Spannung an oder aus');
+  const dw=animCtl(box);let modus=0,phi=0,U=false;const d0=animCtl(box),d1=animCtl(box);const zeig=()=>{d0.style.display=modus===0?'':'none';d1.style.display=modus===1?'':'none'};
+  phWahl(dw,[['Zwei Filter',()=>{modus=0;zeig()}],['LCD-Pixel',()=>{modus=1;zeig()}]],0);
+  animSlider(d0,'Filter 2',0,180,5,phi,v=>'φ = '+phN(v,0)+'°',v=>{phi=v});animChk(d1,'Spannung am Pixel',U,v=>{U=v});zeig();
+  const filter=(px,ang,lab)=>{x.save();x.translate(px,130);x.strokeStyle='#555';x.lineWidth=2;x.beginPath();x.arc(0,0,45,0,7);x.stroke();x.fillStyle='rgba(200,210,230,0.5)';x.fill();x.rotate(ang*Math.PI/180);x.strokeStyle='#777';x.lineWidth=1;for(let k=-4;k<=4;k++){x.beginPath();x.moveTo(k*9,-Math.sqrt(45*45-k*k*81));x.lineTo(k*9,Math.sqrt(45*45-k*k*81));x.stroke()}x.restore();aTxt(x,lab,px,195,{s:11,a:'center',c:'#555'})};
+  const pfeile=(x1,x2,ang,amp,col)=>{for(let px=x1;px<x2;px+=14){const a=ang*Math.PI/180;x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(px-amp*Math.sin(a),130-amp*Math.cos(a));x.lineTo(px+amp*Math.sin(a),130+amp*Math.cos(a));x.stroke()}};
+  animLoop(box,dt=>{x.clearRect(0,0,560,260);
+    if(modus===0){const I=Math.pow(Math.cos(phi*Math.PI/180),2);
+      x.fillStyle='#f9a825';x.beginPath();x.arc(40,130,18,0,7);x.fill();aTxt(x,'Lampe',40,195,{s:11,a:'center',c:'#555'});
+      for(let k=0;k<6;k++)pfeile(70,150,k*30,14,'#f9a825');aTxt(x,'unpolarisiert',110,70,{s:10,a:'center',c:'#777'});
+      filter(190,0,'Filter 1 (0°)');pfeile(240,330,0,16,'#1f4e9e');aTxt(x,'polarisiert',285,70,{s:10,a:'center',c:'#777'});
+      filter(370,phi,'Filter 2 ('+phN(phi,0)+'°)');if(I>0.02)pfeile(420,500,phi,16*Math.sqrt(I),'#1f4e9e');
+      x.fillStyle='#eee';x.fillRect(505,80,40,100);x.fillStyle='rgba(249,168,37,'+I+')';x.fillRect(505,80,40,100);x.strokeStyle='#999';x.strokeRect(505,80,40,100);aTxt(x,'Schirm',525,195,{s:11,a:'center',c:'#555'});
+      aTxt(x,'I = I₀ · cos²(φ) = '+phN(I*100,0)+' %',280,235,{s:14,b:1,a:'center'});aTxt(x,phi===90?'gekreuzt: dunkel. Nur Transversalwellen kann man so sperren.':phi===0?'parallel: alles durch':'',280,254,{s:11,a:'center',c:'#c0392b'})}
+    else{x.fillStyle='#f9a825';x.fillRect(20,80,30,100);aTxt(x,'Hintergrund-',35,200,{s:10,a:'center',c:'#555'});aTxt(x,'licht',35,213,{s:10,a:'center',c:'#555'});
+      filter(130,0,'Filter 1');x.fillStyle=U?'#b3e5fc':'#e1bee7';x.fillRect(220,80,110,100);x.strokeStyle='#999';x.strokeRect(220,80,110,100);
+      for(let i=0;i<5;i++){const py=95+i*18;x.save();x.translate(275,py);x.rotate(U?0:(i/4)*Math.PI/2);x.strokeStyle='#6a1b9a';x.lineWidth=3;x.beginPath();x.moveTo(-18,0);x.lineTo(18,0);x.stroke();x.restore()}
+      aTxt(x,'Flüssigkristall',275,200,{s:11,a:'center',c:'#555'});aTxt(x,U?'Spannung an: Moleküle gerichtet, keine Drehung':'U = 0: dreht die Schwingung um 90°',275,218,{s:10,a:'center',c:'#555'});
+      filter(420,90,'Filter 2 (90°)');pfeile(160,215,0,16,'#1f4e9e');pfeile(335,375,U?0:90,16,'#1f4e9e');
+      x.fillStyle=U?'#222':'#fff59d';x.fillRect(490,80,50,100);x.strokeStyle='#999';x.strokeRect(490,80,50,100);aTxt(x,U?'Pixel dunkel':'Pixel hell',515,200,{s:11,a:'center',b:1,c:U?'#555':'#f57f17'});
+      aTxt(x,'LCD: gekreuzte Filter, dazwischen ein Dreher, den die Spannung abschaltet.',280,245,{s:11,a:'center',c:'#555'})}})}};
+
+/* ---------- EM-Wellen 4: Planck-Kurve (Messstation: λ_max ablesen) ---------- */
+ANIM.planck={unter:'Messstation: Temperatur einstellen, Planck-Kurve beobachten, λ_max am Raster ablesen (Wien: λ_max·T = 2,9·10⁻³ K·m), Leistung pro m² vergleichen (Stefan-Boltzmann).',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: Planck-Strahlungskurve, Intensität über der Wellenlänge von 0 bis 3000 Nanometer, sichtbarer Bereich farbig markiert; Temperatur einstellbar; Maximum und abgestrahlte Leistung pro Quadratmeter werden angezeigt');
+  const d=animCtl(box);let Tk=5800;const tab=phTab(box,['T','λ_max abgelesen','b/T','P/A']);
+  animSlider(d,'Temperatur',1000,12000,100,Tk,v=>'T = '+phN(v,0)+' K',v=>{Tk=v});
+  const planck=(l,T)=>{const h=6.626e-34,c0=3e8,k=1.381e-23;return 2*h*c0*c0/Math.pow(l,5)/(Math.exp(h*c0/(l*k*T))-1)};
+  const lmax=()=>2.9e-3/Tk;
+  const d2=animCtl(box);animBtn(d2,'Eintragen',()=>{const PA=5.67e-8*Math.pow(Tk,4);tab.add([Tk+' K',phN(lmax()*1e9,0)+' nm',phN(lmax()*1e9,0)+' nm',PA>=1e6?phN(PA/1e6,1)+' MW/m²':PA>=1e3?phN(PA/1e3,1)+' kW/m²':phN(PA,0)+' W/m²'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{x.clearRect(0,0,560,330);const gx=60,gy=270,gw=460,gh=220,LM=3000;const X=nm=>gx+nm/LM*gw;
+    for(let nm=380;nm<=750;nm+=5){x.fillStyle=phFarbe(nm);x.globalAlpha=0.35;x.fillRect(X(nm),gy-gh,X(nm+5)-X(nm)+0.5,gh);x.globalAlpha=1}
+    x.strokeStyle='#e0e0e0';x.lineWidth=1;for(let nm=0;nm<=LM;nm+=250){x.beginPath();x.moveTo(X(nm),gy-gh);x.lineTo(X(nm),gy);x.stroke();if(nm%500===0)aTxt(x,nm+'',X(nm),gy+14,{s:9,a:'center',c:'#777'})}
+    for(let k=1;k<=4;k++){const py=gy-k*gh/4;x.beginPath();x.moveTo(gx,py);x.lineTo(gx+gw,py);x.stroke()}
+    x.strokeStyle='#333';x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.moveTo(gx,gy);x.lineTo(gx,gy-gh);x.stroke();aTxt(x,'λ in nm',gx+gw,gy+28,{s:10,a:'right',c:'#555'});aTxt(x,'Intensität',gx+4,gy-gh-6,{s:10,c:'#555'});
+    const pk=planck(lmax(),Tk);
+    [[Tk,'#c0392b',2.5],[Tk*0.8,'#bbb',1.2]].forEach(([T,col,w])=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();for(let i=0;i<=230;i++){const nm=Math.max(5,i/230*LM);const v=planck(nm*1e-9,T)/pk;const py=gy-Math.min(1,v)*gh*0.9;i?x.lineTo(X(nm),py):x.moveTo(X(nm),py)}x.stroke()});
+    aTxt(x,'grau: 0,8 · T',gx+gw-4,gy-gh+12,{s:9,a:'right',c:'#999'});
+    const lm=lmax()*1e9;x.strokeStyle='#c0392b';x.setLineDash([4,4]);x.beginPath();x.moveTo(X(lm),gy);x.lineTo(X(lm),gy-gh*0.9);x.stroke();x.setLineDash([]);
+    aTxt(x,'λ_max',X(lm)+(lm>2400?-6:6),gy-gh*0.9-4,{s:11,b:1,a:lm>2400?'right':'left',c:'#c0392b'});
+    const PA=5.67e-8*Math.pow(Tk,4);const ber=lm<380?'UV':lm<=750?'sichtbar':'Infrarot';
+    aTxt(x,'T = '+Tk+' K',gx+gw-4,gy-gh+34,{s:13,b:1,a:'right'});aTxt(x,'λ_max = b/T = '+phN(lm,0)+' nm ('+ber+')',gx+gw-4,gy-gh+54,{s:12,a:'right',c:'#c0392b'});
+    aTxt(x,'P/A = σ·T⁴ = '+(PA>=1e6?phN(PA/1e6,1)+' MW/m²':PA>=1e3?phN(PA/1e3,1)+' kW/m²':phN(PA,0)+' W/m²'),gx+gw-4,gy-gh+74,{s:12,a:'right',c:'#2e7d32'});
+    /* Farbeindruck */
+    const farbe=Tk<3000?'#ff8a50':Tk<4500?'#ffb46b':Tk<6000?'#fff4e0':Tk<8000?'#e8f0ff':'#bcd0ff';x.fillStyle=farbe;x.beginPath();x.arc(gx+gw-30,gy-gh+110,16,0,7);x.fill();x.strokeStyle='#999';x.stroke();aTxt(x,'Farbeindruck',gx+gw-30,gy-gh+140,{s:9,a:'center',c:'#777'});
+    aTxt(x,Tk<2000?'Tisch, Herdplatte: nur Infrarot':Tk<3500?'Glühfaden: fast alles Infrarot':Tk<7000?'Sonne: Maximum im Sichtbaren':'heißer Stern: Maximum im UV, wirkt bläulich',gx+gw/2,gy+40,{s:11,a:'center',c:'#555'})})}};

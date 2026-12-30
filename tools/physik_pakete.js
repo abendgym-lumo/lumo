@@ -442,5 +442,41 @@
    "ph2-pk-in-luecke",
    "ph2-pk-in-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-spektrum",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Elektromagnetische Wellen und das Spektrum",
+  "thema": "Elektromagnetische Wellen",
+  "beschr": "Passt zum Lernpfad „Elektromagnetische Wellen und das Spektrum“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "em-radio",
+   "ph2-pk-ew-frequenz",
+   "ph2-pk-ew-photon-tab",
+   "em-uv",
+   "ph2-pk-ew-zuord",
+   "ph2-pk-ew-luecke",
+   "ph2-pk-ew-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-licht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Licht als Welle und Wärmestrahlung",
+  "thema": "Elektromagnetische Wellen",
+  "beschr": "Passt zum Lernpfad „Licht als Welle und Wärmestrahlung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "op-prisma",
+   "ph2-pk-lw-gitter",
+   "ph2-pk-lw-abstand-tab",
+   "ph2-pk-lw-pol-zuord",
+   "ph2-pk-lw-wien",
+   "ph2-pk-lw-sonne-mc",
+   "ph2-pk-lw-stellung-mc"
+  ]
  }
 ]

@@ -225,3 +225,63 @@
    s+=pf(180,52,200,52)+pf(360,52,380,52)+pf(460,84,460,120)+pf(380,152,360,152)+pf(200,152,180,152);
    s+=svgT(280,215,'Verlust P_V = I² · R: hohe Spannung → kleiner Strom → kleine Verluste',{s:12,a:'middle',c:'#c0392b',b:1});
    return s}},
+ 'ph-emwelle':{alt:'Elektromagnetische Welle: Entlang der Ausbreitungsrichtung nach rechts schwingt das elektrische Feld E senkrecht (rote Pfeile, Sinusform) und das magnetische Feld B waagrecht dazu (blaue Pfeile, perspektivisch), beide senkrecht zur Ausbreitung und zueinander, mit gleicher Wellenlänge.',w:560,h:230,mw:440,
+  unter:'Elektromagnetische Welle: E-Feld (rot) und B-Feld (blau) schwingen quer zur Ausbreitungsrichtung und senkrecht zueinander; sie erzeugen einander und brauchen kein Medium.',
+  svg(){let s='';const y0=120,x0=40,x1=500,lam=150;
+   s+=svgL(x0,y0,x1+30,y0,'#555',1.5)+svgP([[x1+40,y0],[x1+28,y0-6],[x1+28,y0+6]],'#555')+svgT(x1+10,y0+24,'Ausbreitung c',{s:12,b:1,c:'#555'});
+   let pB='M';for(let px=x0;px<=x1;px+=4){const ph=(px-x0)/lam*2*Math.PI;const v=Math.sin(ph);pB+=' '+px+' '+f1(y0+v*30*0.35)+' ';}
+   let pE='M';for(let px=x0;px<=x1;px+=4){const ph=(px-x0)/lam*2*Math.PI;pE+=' '+px+' '+f1(y0-Math.sin(ph)*70)+' ';}
+   for(let px=x0+10;px<=x1;px+=15){const ph=(px-x0)/lam*2*Math.PI;const v=Math.sin(ph);s+=svgL(px,y0,px+v*42,y0+v*42*0.35,'#1f4e9e',1.6)}
+   s+='<path d="'+pB.replace(/ {2,}/g,' ')+'" fill="none" stroke="#1f4e9e" stroke-width="1.2" opacity="0.7"/>';
+   for(let px=x0+10;px<=x1;px+=15){const ph=(px-x0)/lam*2*Math.PI;s+=svgL(px,y0,px,y0-Math.sin(ph)*70,'#c0392b',1.8)}
+   s+='<path d="'+pE.replace(/ {2,}/g,' ')+'" fill="none" stroke="#c0392b" stroke-width="1.5"/>';
+   s+=svgT(x0+lam*0.25-10,y0-78,'E',{s:15,b:1,c:'#c0392b'})+svgT(x0+lam*0.25+30,y0+30,'B',{s:15,b:1,c:'#1f4e9e'});
+   s+=svgL(x0+lam*0.25,y0-100,x0+lam*1.25,y0-100,'#555',1)+svgL(x0+lam*0.25,y0-106,x0+lam*0.25,y0-94,'#555',1)+svgL(x0+lam*1.25,y0-106,x0+lam*1.25,y0-94,'#555',1)+svgT(x0+lam*0.75,y0-108,'λ',{s:13,b:1,a:'middle'});
+   s+=svgT(20,222,'E ⊥ B ⊥ Ausbreitung: Transversalwelle. E und B erzeugen einander, darum braucht es kein Medium.',{s:11,c:'#555'});
+   return s}},
+ 'ph-doppelspalt':{alt:'Geometrie am Doppelspalt: Links zwei Spalte im Abstand a, rechts im Abstand L der Schirm; vom oberen und unteren Spalt laufen zwei Strahlen zum Punkt P, der um b über der Mitte liegt. Am Spalt ein kleines rechtwinkeliges Dreieck mit dem Gangunterschied einer Wellenlänge und dem Winkel Alpha, zwischen Spalt und Schirm das große Dreieck mit demselben Winkel.',w:560,h:260,mw:440,
+  unter:'Maximum 1. Ordnung: Gangunterschied λ. Kleines Dreieck: sin α = λ/a. Großes Dreieck: tan α = b/L. Für kleine Winkel: b/L = λ/a.',
+  svg(){let s='';const sx=120,cy=150,a=60,L=360,b=90;const P=[sx+L,cy-b];
+   s+='<rect x="'+(sx-4)+'" y="30" width="8" height="'+(cy-a/2-6-30)+'" fill="#444"/><rect x="'+(sx-4)+'" y="'+(cy-a/2+6)+'" width="8" height="'+(a-12)+'" fill="#444"/><rect x="'+(sx-4)+'" y="'+(cy+a/2+6)+'" width="8" height="'+(250-cy-a/2-6)+'" fill="#444"/>';
+   s+='<rect x="'+(sx+L)+'" y="30" width="6" height="220" fill="#999"/>'+svgT(sx+L+10,46,'Schirm',{s:11,c:'#555'});
+   s+=svgL(sx,cy-a/2,P[0],P[1],'#c0392b',1.6)+svgL(sx,cy+a/2,P[0],P[1],'#c0392b',1.6);
+   s+=svgL(sx,cy,sx+L,cy,'#999',1,'5 4')+svgT(sx+L-50,cy+16,'Mitte (0. Maximum)',{s:10,c:'#777'});
+   s+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="5" fill="#c0392b"/>'+svgT(P[0]+12,P[1]+4,'P (1. Maximum)',{s:11,b:1,c:'#c0392b'});
+   s+=svgL(sx-40,cy-a/2,sx-40,cy+a/2,'#1f4e9e',1.2)+svgT(sx-52,cy+4,'a',{s:13,b:1,a:'middle',c:'#1f4e9e'});
+   s+=svgL(sx+L+30,cy,sx+L+30,P[1],'#1f4e9e',1.2)+svgT(sx+L+42,(cy+P[1])/2+4,'b',{s:13,b:1,c:'#1f4e9e'});
+   s+=svgL(sx,245,sx+L,245,'#1f4e9e',1.2)+svgT(sx+L/2,240,'L',{s:13,b:1,a:'middle',c:'#1f4e9e'});
+   /* kleines Dreieck: Lot vom oberen Spalt auf den unteren Strahl */
+   const ang=Math.atan2(b,L);const fx=sx+a*Math.sin(ang)*Math.cos(ang)*1,fy=cy+a/2-a*Math.sin(ang)*Math.sin(ang);
+   const ex=sx+Math.sin(ang)*a*Math.sin(ang)*0+ (a*Math.sin(ang))*Math.cos(ang), ey=cy+a/2-(a*Math.sin(ang))*Math.sin(ang);
+   s+=svgL(sx,cy-a/2,ex,ey,'#2e7d32',1.4,'3 2')+svgL(sx,cy+a/2,ex,ey,'#2e7d32',2.5)+svgT(sx+10,cy+a/2+18,'Gangunterschied = λ',{s:10,b:1,c:'#2e7d32'});
+   s+='<path d="M '+(sx+L-60)+' '+cy+' A 60 60 0 0 0 '+f1(sx+L-60*Math.cos(ang))+' '+f1(cy-60*Math.sin(ang))+'" fill="none" stroke="#555" stroke-width="1"/>'+svgT(sx+L-78,cy-8,'α',{s:12,b:1});
+   s+='<path d="M '+sx+' '+(cy-a/2+22)+' A 22 22 0 0 1 '+f1(sx+22*Math.sin(ang))+' '+f1(cy-a/2+22*Math.cos(ang))+'" fill="none" stroke="#555" stroke-width="1"/>'+svgT(sx+8,cy-a/2+34,'α',{s:11,b:1});
+   s+=svgT(300,60,'sin α = λ/a,  tan α = b/L,  kleine Winkel: b/L = λ/a',{s:12,a:'middle',b:1});
+   return s}},
+ 'ph-spektren':{alt:'Vier Spektralstreifen untereinander: ein kontinuierliches Regenbogenband; ein Emissionsspektrum von Wasserstoff mit vier hellen Linien (rot 656, türkis 486, blau 434, violett 410 Nanometer) auf Schwarz; ein Absorptionsspektrum mit denselben Linien dunkel im Regenbogenband; das Sonnenspektrum mit mehreren dunklen Fraunhofer-Linien. Darunter die Wellenlängenachse von 400 bis 700 Nanometer.',w:560,h:240,mw:440,
+  unter:'Kontinuierlich (glühender Körper), Emission (leuchtendes Gas: helle Linien), Absorption (weißes Licht durch kühles Gas: dunkle Linien an denselben Stellen), Sonne (Fraunhofer-Linien).',
+  svg(){let s='';const x0=160,x1=540,X=nm=>x0+(nm-380)/(750-380)*(x1-x0);
+   s+='<defs><linearGradient id="phrb" x1="0" x2="1" y1="0" y2="0">';[380,420,450,490,510,560,590,640,700,750].forEach(nm=>{const r=(nm-380)/370;const c=nm<420?'#5a0fa0':nm<450?'#3a3ad8':nm<490?'#1e90ff':nm<510?'#00c8c8':nm<560?'#20c020':nm<590?'#e8e020':nm<640?'#ff8c00':nm<700?'#e01010':'#8a0000';s+='<stop offset="'+f1(r*100)+'%" stop-color="'+c+'"/>'});s+='</linearGradient></defs>';
+   const H=[656,486,434,410];const FR=[759,687,656,589,527,517,486,431,397].filter(n=>n<750&&n>380);
+   const band=(y,lab)=>svgT(10,y+22,lab,{s:11,b:1});
+   s+='<rect x="'+x0+'" y="20" width="'+(x1-x0)+'" height="30" fill="url(#phrb)"/>'+band(20,'kontinuierlich');
+   s+='<rect x="'+x0+'" y="65" width="'+(x1-x0)+'" height="30" fill="#111"/>';H.forEach(nm=>{s+='<rect x="'+f1(X(nm)-1.5)+'" y="65" width="3" height="30" fill="'+(nm>600?'#ff3030':nm>480?'#30e0e0':nm>425?'#4060ff':'#a040ff')+'"/>'});s+=band(65,'Emission (H)');
+   s+='<rect x="'+x0+'" y="110" width="'+(x1-x0)+'" height="30" fill="url(#phrb)"/>';H.forEach(nm=>{s+='<rect x="'+f1(X(nm)-1.5)+'" y="110" width="3" height="30" fill="#111"/>'});s+=band(110,'Absorption (H)');
+   s+='<rect x="'+x0+'" y="155" width="'+(x1-x0)+'" height="30" fill="url(#phrb)"/>';FR.forEach(nm=>{s+='<rect x="'+f1(X(nm)-1)+'" y="155" width="2" height="30" fill="#111"/>'});s+=band(155,'Sonne (Fraunhofer)');
+   [400,500,600,700].forEach(nm=>{s+=svgL(X(nm),188,X(nm),194,'#555',1)+svgT(X(nm),208,nm+'',{s:10,a:'middle',c:'#555'})});s+=svgT(x1,208,'nm',{s:10,a:'end',c:'#555'});
+   s+=svgT(10,232,'Hα 656 nm, Hβ 486 nm, Hγ 434 nm, Hδ 410 nm: gleiche Stellen hell oder dunkel, der Fingerabdruck des Wasserstoffs.',{s:10.5,c:'#555'});
+   return s}},
+ 'ph-treibhaus':{alt:'Strahlungsbilanz der Erde als Schema: Von der Sonne links oben kommen 340 Watt pro Quadratmeter kurzwellige Strahlung; etwa 30 Prozent werden von Wolken und Boden reflektiert, der Rest erwärmt den Boden. Der Boden strahlt langwelliges Infrarot nach oben; eine Schicht mit Treibhausgasen lässt einen Teil ins All, absorbiert einen Teil und strahlt ihn zurück zur Erde. Beschriftung: ohne Atmosphäre minus 18 Grad, mit Atmosphäre plus 15 Grad.',w:560,h:270,mw:440,
+  unter:'Kurzwellig herein, langwellig hinaus: Treibhausgase lassen das Sonnenlicht durch, absorbieren aber Infrarot vom Boden und strahlen einen Teil zurück. Ohne diesen Effekt −18 °C, mit ihm +15 °C.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=10;return svgL(x1,y1,x2,y2,c,w||2)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   s+='<rect x="0" y="0" width="560" height="270" fill="#eef5fb"/>';
+   s+='<circle cx="60" cy="45" r="26" fill="#fdd835"/>'+svgT(60,92,'Sonne',{s:11,a:'middle',c:'#555'});
+   s+='<rect x="0" y="225" width="560" height="45" fill="#8bc34a"/>'+svgT(280,250,'Erdboden',{s:12,b:1,a:'middle',c:'#33691e'});
+   s+='<rect x="0" y="120" width="560" height="26" fill="#b0bec5" opacity="0.55"/>'+svgT(8,137,'Atmosphäre mit Treibhausgasen (H₂O, CO₂, CH₄)',{s:10.5,b:1,c:'#37474f'});
+   s+=pf(90,60,240,222,'#f9a825',3)+svgT(120,160,'340 W/m²',{s:12,b:1,c:'#f57f17'})+svgT(120,176,'kurzwellig',{s:10,c:'#f57f17'});
+   s+=pf(175,160,120,20,'#f9a825',1.6)+svgT(150,24,'30 % reflektiert',{s:10,c:'#f57f17'})+'<ellipse cx="190" cy="105" rx="30" ry="12" fill="#fff" stroke="#cfd8dc"/>';
+   s+=pf(330,222,330,20,'#c0392b',2.5)+svgT(338,40,'Infrarot ins All',{s:10.5,c:'#c0392b'});
+   s+=pf(400,222,400,146,'#c0392b',2.5)+svgT(392,190,'Infrarot vom Boden',{s:10.5,a:'end',c:'#c0392b'});
+   s+=pf(440,146,440,222,'#e65100',2.5)+svgT(448,170,'Gegenstrahlung',{s:10.5,c:'#e65100'})+svgT(448,184,'zurück zum Boden',{s:10.5,c:'#e65100'});
+   s+=svgT(470,88,'ohne Atmosphäre: −18 °C',{s:10.5,a:'middle',c:'#555'})+svgT(470,104,'mit Treibhauseffekt: +15 °C',{s:10.5,b:1,a:'middle',c:'#c0392b'});
+   return s}},

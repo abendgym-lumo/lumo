@@ -3180,5 +3180,145 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-ph2-spektrum",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Elektromagnetische Wellen und das Spektrum",
+  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und Fraunhofer, Stellung nehmen zu 5G.",
+  "thema": "Elektromagnetische Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Braucht Licht ein Medium?",
+    "text": "**Was glaubst du?** Im Weltall hört man keinen Schall, aber das Licht der Sonne kommt durch 150 Millionen Kilometer Vakuum zu uns. Braucht Licht einen „Träger“ wie Schall die Luft?\n\n[[Klick]]\n\nNein. Eine elektromagnetische Welle trägt sich selbst: Ein sich änderndes elektrisches Feld erzeugt ein Magnetfeld, ein sich änderndes Magnetfeld ein elektrisches Feld (Maxwell, um 1860). Das ist Induktion, nur ohne Draht.\n\n[[Bild ph-emwelle]]\n\n> **Elektromagnetische Wellen:** schwingende **elektrische und magnetische Felder**, die einander erzeugen; **Transversalwellen** (E und B schwingen quer zur Ausbreitung und senkrecht zueinander); **kein Medium** nötig; im Vakuum alle gleich schnell:\n> ~ c = 3 · 10⁸ m/s        c = λ · f\n> Sie entstehen, wenn Ladungen **beschleunigt** werden: schwingende Elektronen in der Antenne, Quantensprünge im Atom, abgebremste Elektronen in der Röntgenröhre.\n\n| Maxwell in Worten | |\n| ruhende Ladungen | erzeugen elektrische Felder |\n| bewegte Ladungen (Ströme) | erzeugen Magnetfelder (Oersted) |\n| sich ändernde Magnetfelder | erzeugen elektrische Felder (Faraday) |\n| sich ändernde elektrische Felder | erzeugen Magnetfelder |\n\n> **Mini-Experiment:** Handy in Alufolie einwickeln und anrufen: Die Welle kommt nicht durch (Faraday-Käfig). In Glas und Wasser ist Licht langsamer, c_M = c/n (Wasser n = 1,33, Glas 1,5), darum knickt der Strohhalm im Glas."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: der Wellenrechner",
+    "text": "**Vom Stromnetz bis zur Gammastrahlung ist alles dieselbe Welle,** nur Frequenz und Wellenlänge unterscheiden sich, über 20 Zehnerpotenzen.\n\n[[Animation spektrum]]\n\n**So gehst du vor:** Stell UKW-Radio (100 MHz), WLAN (2,4 GHz), rotes Licht (4,3 · 10¹⁴ Hz) und Röntgenstrahlung (10¹⁸ Hz) ein. Lies jeweils Wellenlänge und Photonenenergie ab und trag sie ein. Wo liegt die Grenze „ionisierend“?\n\n[[Klick]]\n\n| Strahlungsart | Entstehung und Verwendung |\n| Wechselstrom 50 Hz | λ = 6000 km; strahlt praktisch nichts ab |\n| Radiowellen | schwingende Elektronen in der Antenne; UKW 100 MHz, DAB+, DVB-T2 |\n| Mikrowellen | Magnetron, Antennen; Mikrowellenherd 2,45 GHz, WLAN, Handy, Radar, GPS |\n| Infrarot | jeder warme Körper; Wärmebildkamera, Fernbedienung |\n| sichtbares Licht 750 bis 380 nm | Quantensprünge in der Atomhülle |\n| UV | Sonne, Gasentladung; Bräunung, Zellschäden |\n| Röntgen | abgebremste schnelle Elektronen; Knochen absorbieren stark |\n| Gamma | Atomkern (Zerfall); auch aus dem All, Atmosphäre schirmt ab |\n\n**Mikrowellenherd:** Das 2,45-GHz-Feld dreht die Wassermoleküle (Dipole) hin und her, Stöße mit den Nachbarn machen daraus Wärme. Keine Resonanz: Sonst würde nur die oberste Schicht garen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Spektrum und Wellengleichung",
+    "aufgaben": [
+     "em-luecke",
+     "ph2-ew-wellen-tab",
+     "em-spektrum"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Photonen: Warum UV brennt und Radio nicht",
+    "text": "**Licht wird in Portionen ausgesandt und aufgenommen: Photonen.** Je höher die Frequenz, desto größer die Energie eines Photons:\n\n> **Photonenenergie:**\n> ~ E = h · f = h · c / λ    mit h = 6,63 · 10⁻³⁴ J·s\n> In der Atomphysik rechnet man in Elektronvolt: 1 eV = 1,6 · 10⁻¹⁹ J.\n\n**Beispiele:** rotes Licht 700 nm → E = 6,63 · 10⁻³⁴ · 3 · 10⁸ : 7 · 10⁻⁷ = 2,8 · 10⁻¹⁹ J = **1,8 eV**. Röntgen 0,1 nm → **12 400 eV**. Handy 2 GHz → 6,63 · 10⁻³⁴ · 2 · 10⁹ = 1,3 · 10⁻²⁴ J = **8 µeV**.\n\n[[Klick]]\n\nUm ein Elektron aus einem Atom zu schlagen, braucht **ein** Photon etwa 10 eV (Wasser 12,6 eV). Viele schwache Photonen helfen einander nicht: Eine Million Radio-Photonen ionisieren kein einziges Molekül.\n\n| Wirkung | Strahlung |\n| Wärme | Wechselstrom, Radio, Mikrowellen, Infrarot (µeV bis 0,1 eV) |\n| photochemisch (Sehen, Photosynthese, Sonnenbrand, DNA-Schäden) | sichtbares Licht, UV-A, UV-B (1,5 bis 4 eV) |\n| ionisierend (Elektronen herausschlagen, Krebsrisiko) | hartes UV, Röntgen, Gamma (ab 10 eV) |\n\n**Stellung nehmen:** „5G grillt unsere Zellen wie eine Mikrowelle!“ Vergleiche Photonenenergie (8 µeV gegen 10 eV) und Leistung (Handy höchstens 2 W, Herd 800 W im geschlossenen Metallkasten). Was ist nachgewiesen (Erwärmung, durch Grenzwerte klein gehalten), was nicht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie Licht entsteht: Linien als Fingerabdruck",
+    "text": "**Nach Bohr können Elektronen im Atom nur bestimmte Energiestufen besetzen.** Springt ein Elektron von einer höheren auf eine tiefere Stufe, sendet das Atom ein Photon aus:\n\n> **Bohr’sche Frequenzbedingung:**\n> ~ ΔE = h · f\n> Umgekehrt kann ein Atom nur Photonen mit genau passender Energie schlucken (Absorption).\n\n**Maturabeispiel Hα:** Wasserstoff, von E₃ = −1,51 eV auf E₂ = −3,40 eV: ΔE = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rotes Licht (gemessen 656 nm).\n\n[[Klick]]\n\n[[Bild ph-spektren]]\n\n| Spektrum | Entstehung |\n| kontinuierlich | glühender fester Körper, Sonnenoberfläche: alle Wellenlängen |\n| Emission (helle Linien) | leuchtendes Gas: nur die Sprünge seiner Atome |\n| Absorption (dunkle Linien) | weißes Licht durch kühleres Gas: genau diese Wellenlängen fehlen |\n\nJedes Element hat sein eigenes Linienmuster, ein **Fingerabdruck** (Spektralanalyse). **Fraunhofer** fand 1814 über 500 dunkle Linien im Sonnenspektrum: Die kühleren Gase der Sonnenatmosphäre absorbieren. So weiß man, woraus die Sonne besteht, ohne hinzufliegen; Helium wurde so entdeckt, bevor man es auf der Erde fand. Das Atommodell dahinter kommt im Lernpfad zur Quantenphysik.\n\n**Mini-Experiment:** Durch eine CD (Reflexionsgitter) auf eine Energiesparlampe oder LED-Lampe schauen: Linien statt Regenbogen. Glühbirne oder Kerze: kontinuierlich."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Photonen und Spektren",
+    "aufgaben": [
+     "ph2-ew-photon",
+     "ph2-ew-wirkung-zuord",
+     "ph2-ew-fraunhofer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | EM-Welle | schwingende E- und B-Felder, transversal, kein Medium, c = 3·10⁸ m/s, c = λ·f |\n> | Spektrum | Wechselstrom, Radio, Mikrowellen, IR, Licht (750 bis 380 nm), UV, Röntgen, Gamma |\n> | Photon | E = h·f = h·c/λ; 1 eV = 1,6·10⁻¹⁹ J; ionisierend ab etwa 10 eV |\n> | Linien | ΔE = h·f; Emission hell, Absorption dunkel; Fraunhofer-Linien = Fingerabdruck der Sonne |\n\n**Rückblick:** Braucht Licht ein Medium? Was trägt die Welle, und warum kann Schall das nicht?\n\n**Weiter:** Streifen, Filter und glühende Körper: Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-ew-st-halpha-tab",
+     "ph2-ew-st-luecke",
+     "ph2-ew-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-licht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Licht als Welle und Wärmestrahlung",
+  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen (Messstation), Polarisation und LCD, Planck-Kurve mit Wien und Stefan-Boltzmann (Messstation), Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂.",
+  "thema": "Elektromagnetische Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Zwei Lampen, dunkle Streifen?",
+    "text": "**Was glaubst du?** Zwei Taschenlampen leuchten auf dieselbe Wand. Wellen können sich auslöschen. Siehst du dunkle Streifen?\n\n[[Klick]]\n\nNein. Interferenz braucht **kohärentes** Licht, also Wellen im gleichen Takt. In einer Lampe senden Milliarden Atome unabhängig kurze Wellenzüge aus. Laserlicht ist kohärent, darum geht es mit dem Laser.\n\n> **Interferenz:** Gangunterschied 0, λ, 2λ, … → Berg auf Berg, **Verstärkung** (konstruktiv). Gangunterschied λ/2, 3λ/2, … → Berg auf Tal, **Auslöschung** (destruktiv). Antischall-Kopfhörer nutzen das.\n\n**Beugung (Huygens):** Jeder Punkt einer Wellenfront ist Ausgangspunkt einer Elementarwelle. Hinter einem schmalen Spalt breitet sich die Welle nach allen Seiten aus, auch in den Schatten. Je schmaler der Spalt, desto stärker.\n\n| Modell | Erklärt |\n| Teilchen (Newton) | Schatten, Reflexion |\n| Welle (Huygens) | Reflexion, Brechung, Beugung, Interferenz, Polarisation |\n\n> **Mini-Experiment:** Zwei Finger ganz eng vor eine helle Lampe halten und durch den Spalt schauen: dunkle Linien (Beugung). Laserpointer schräg auf eine CD: Lichtpunkte an der Wand (Reflexionsgitter)."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Wellenlänge mit dem Gitter messen",
+    "text": "**Thomas Young, 1802:** Licht durch zwei enge Spalte gibt viele helle und dunkle Streifen, keine zwei Lichtstreifen. Von jedem Spalt geht eine Elementarwelle aus, die beiden überlagern sich.\n\n[[Animation gitter]]\n\n**So gehst du vor:** Lies den Abstand b des 1. Maximums von der Mitte am Lineal ab und berechne λ = a·b/L. Dann rotes statt grünes Licht, dann ein Gitter mit mehr Linien: Was passiert mit b?\n\n[[Klick]]\n\n[[Bild ph-doppelspalt]]\n\n> **Doppelspalt und Gitter** (Maximum 1. Ordnung, kleine Winkel):\n> ~ sin α = λ/a        tan α = b/L        →   b/L = λ/a\n> ~ λ = a · b / L\n> a Spaltabstand bzw. Gitterkonstante, b Abstand des Maximums von der Mitte, L Schirmabstand. Alle Längen in Meter.\n\n**Maturabeispiel:** Gitter 1000 Linien pro cm → a = 1 cm : 1000 = 10⁻⁵ m. L = 2 m, b = 12,6 cm: λ = 10⁻⁵ · 0,126 : 2 = 6,3 · 10⁻⁷ m = **630 nm** (rot). Typischer Fehler: Linien pro cm nicht in a in Metern umgerechnet.\n\n| Beobachtung | Grund |\n| Gitter: scharfe Maxima | viele Spalte, Doppelspalt verschmiert |\n| rot weiter außen als blau | b ~ λ (beim Prisma umgekehrt: Blau wird stärker gebrochen) |\n| weißes Licht: Spektren | jede Farbe hat ihr eigenes Maximum, nur das 0. Maximum ist weiß |\n| mehr Linien pro cm | kleineres a, größeres b |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Interferenz am Gitter",
+    "aufgaben": [
+     "op-doppelspalt",
+     "ph2-lw-gitter-tab",
+     "ph2-lw-gitter-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Polarisation: Licht durch den Lattenzaun",
+    "text": "**Eine Seilwelle kommt durch einen senkrechten Schlitz nur, wenn sie senkrecht schwingt.** Licht ist eine Transversalwelle, der elektrische Feldvektor schwingt quer. Normales Licht schwingt in allen Richtungen (unpolarisiert).\n\n[[Animation polarisation]]\n\n**So gehst du vor:** Dreh den zweiten Filter von 0° auf 90°. Bei welchem Winkel ist es dunkel? Dann das LCD-Pixel: Was macht die Spannung?\n\n[[Klick]]\n\n> **Polarisation:** Ein Polarisationsfilter lässt nur **eine** Schwingungsrichtung durch. **Gekreuzte Filter** (90°) sperren alles. Das beweist: Licht ist eine **Transversalwelle**. Schall (longitudinal) lässt sich nicht polarisieren.\n\n| Polarisiertes Licht entsteht | Anwendung |\n| im Polarisationsfilter | Sonnenbrille, Fotografie |\n| bei Reflexion an Wasser, nasser Straße, Glas (Brewster-Winkel) | Polbrille schluckt die Spiegelungen |\n| **optische Aktivität:** Quarz, Zuckerlösung drehen die Schwingungsrichtung | Zuckergehalt messen, LCD |\n\n**LCD (Flüssigkristallanzeige):** Hintergrundlicht → Filter 1 → Flüssigkristall → Filter 2, um 90° gedreht. Ohne Spannung **dreht** der Kristall die Schwingungsrichtung um 90°: Licht kommt durch, Pixel **hell**. Mit Spannung richten sich die Moleküle aus, keine Drehung, Pixel **dunkel**. Drei Subpixel (rot, grün, blau) mischen alle Farben.\n\n> **Mini-Experiment:** Polarisations-Sonnenbrille vor Laptop oder Handy halten und drehen: Der Bildschirm wird dunkel. Zwei Polbrillen gekreuzt: schwarz. Dazwischen ein Stück Klarsichtfolie oder Plastiklineal: bunte Spannungsmuster."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Polarisation",
+    "aufgaben": [
+     "ph2-lw-polfilter-mc",
+     "ph2-lw-lcd-luecke",
+     "ph2-lw-transversal-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Jeder Körper strahlt",
+    "text": "**Ein Tisch strahlt, eine Glühbirne strahlt, die Sonne strahlt:** alles Wärmestrahlung, nur bei verschiedener Temperatur. Welche Wellenlängen wie stark vorkommen, zeigt die **Planck-Kurve**.\n\n[[Animation planck]]\n\n**So gehst du vor:** Stell 300 K (Tisch), 2800 K (Glühfaden), 5800 K (Sonne), 12 000 K (Rigel) ein. Lies jeweils λ_max ab und trag es ein. Prüfe: λ_max · T ist immer gleich. Wie ändert sich die Leistung, wenn du T verdoppelst?\n\n[[Klick]]\n\n> **Wien’sches Verschiebungsgesetz:** Je heißer, desto kurzwelliger das Maximum.\n> ~ λ_max = b / T    mit b = 2,9 · 10⁻³ K·m\n> **Stefan-Boltzmann-Gesetz:** Je heißer, desto mehr Leistung, und zwar mit T⁴.\n> ~ P = σ · A · T⁴    mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴)\n> Doppelte Temperatur (in Kelvin!): sechzehnfache Leistung. Netto gegen die Umgebung: P = σ · A · (T_K⁴ − T_U⁴).\n\n| Körper | λ_max und Spektrum |\n| Tisch, 300 K | 10 µm, nur Infrarot (blau ist er nur im reflektierten Licht) |\n| Glühfaden, 2800 K | 1040 nm, fast alles Infrarot, wenig sichtbar: Glühbirne ist eine Heizung |\n| Sonne, 5800 K | 500 nm, Maximum im Sichtbaren, dazu IR und UV |\n| Rigel, 12 000 K | 240 nm, Maximum im UV, erscheint bläulich-weiß |\n\n**Sterntemperatur (Maturafrage):** Spektrum aufnehmen, λ_max ablesen, T = b/λ_max. Aldebaran: 750 nm → **3870 K**, kühler als die Sonne, rötlich.\n\n**Mensch:** Haut 33 °C = 306 K, Raum 20 °C = 293 K, 1,4 m²: P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) ≈ **111 W**. Darum friert man unbekleidet schon bei 20 °C."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Strahlungsgesetze",
+    "aufgaben": [
+     "ph2-lw-wien-tab",
+     "ph2-lw-stefan",
+     "ph2-lw-stern-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Strahlungsbilanz der Erde und Treibhauseffekt",
+    "text": "**Die Erde bekommt kurzwellige Strahlung von der Sonne und gibt langwellige Infrarotstrahlung ab.** Im Gleichgewicht ist beides gleich groß.\n\n[[Bild ph-treibhaus]]\n\nOhne Atmosphäre läge die Gleichgewichtstemperatur bei **−18 °C**. Tatsächlich sind es **+15 °C**. Den Unterschied macht der **natürliche Treibhauseffekt**: Wasserdampf und CO₂ lassen Sonnenlicht durch, absorbieren aber einen Teil der Infrarotstrahlung des Bodens und strahlen sie teilweise zurück (Gegenstrahlung). Wie das Glas im Gewächshaus.\n\n[[Klick]]\n\n**Anthropogen:** Verbrennen von Kohle, Öl und Gas, Landwirtschaft und Industrie verstärken den Effekt. Die Mitteltemperatur liegt heute schon gut 1 °C über der vorindustriellen.\n\n| Gas | 1750 → 2024 (ppm) | Wirksamkeit pro kg |\n| CO₂ | 278 → 424 | 1 |\n| Methan CH₄ | 0,73 → 1,94 | 28 |\n| Lachgas N₂O | 0,27 → 0,34 | 270 |\n| FCKW-12 | 0 → 0,0005 | über 10 000 |\n\nCO₂ ist um die Hälfte gestiegen, Methan auf mehr als das 2,5-Fache. Der Strahlungsantrieb seit 1750: CO₂ +2,3 W/m², Methan +0,6 W/m² (IPCC). Zum Vergleich: Die Sonne liefert im Mittel 340 W/m², davon werden 30 % reflektiert.\n\n**Stellung nehmen:** „CO₂ ist nur 0,04 % der Luft, so wenig kann nichts bewirken.“ Argumentiere mit der Absorption: Stickstoff und Sauerstoff (99 %) absorbieren kein Infrarot, CO₂ schon. Welche Rolle spielt die Menge, welche die Eigenschaft?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Interferenz | kohärentes Licht; Gangunterschied n·λ hell, (n + ½)·λ dunkel |\n> | Gitter | λ = a·b/L; a = 1 cm : Linien pro cm; rot weiter außen als blau |\n> | Polarisation | nur Transversalwellen; gekreuzte Filter dunkel; Reflexion, optische Aktivität, LCD |\n> | Wien | λ_max = b/T, b = 2,9·10⁻³ K·m; Sterntemperatur aus dem Spektrum |\n> | Stefan-Boltzmann | P = σ·A·T⁴; doppelte Temperatur, 16-fache Leistung |\n> | Treibhaus | Sonnenlicht rein, Infrarot teilweise zurück; −18 °C ohne, +15 °C mit; CO₂ 278 → 424 ppm |\n\n**Rückblick:** Die zwei Taschenlampen: Welches Wort hat gefehlt, damit Streifen entstehen?\n\n**Weiter:** Beim Doppelspalt kommt Licht als Welle an, aber als Teilchen auf dem Schirm: der Lernpfad zur Quantenphysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-lw-st-laser",
+     "ph2-lw-st-treibhaus-mc",
+     "ph2-lw-st-stellung-mc"
+    ]
+   }
+  ]
  }
 ]
