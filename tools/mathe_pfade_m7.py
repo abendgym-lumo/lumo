@@ -758,33 +758,39 @@ PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 4,
 # ---------------------------------------------------------------------------
 _s = []
 GRAU = '#95a5a6'
-g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xstep': 1, 'ymin': -5, 'ymax': 2, 'ystep': 1, 'neben': True,
+g_unter = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'xticks': [], 'ymin': -5, 'ymax': 2, 'yticks': [], 'neben': True,
+          'stellen': [{'x': 0, 'n': 'x₁', 'z': 1, 'pos': 'ol'}, {'x': 4, 'n': 'x₂', 'z': 1, 'pos': 'or'}],
            'kurven': [{'name': 'f(x) = x² − 4x', 'f': 'x^2-4*x', 'von': -0.6, 'bis': 4.6, 'fuell': {'von': 0, 'bis': 4, 'farbe': ROT, 'deck': 0.3}}],
            'unter': 'Rot: Diese Fläche zählt im Integral negativ.'}
 
-g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xstep': 1, 'ymin': -2, 'ymax': 4, 'ystep': 1, 'neben': True,
+g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xticks': [], 'ymin': -2, 'ymax': 4, 'yticks': [], 'neben': True,
+          'stellen': [{'x': 0, 'n': 'x₁', 'z': 1, 'pos': 'ul'}, {'x': 2, 'n': 'x₂', 'z': 1, 'pos': 'ol'}, {'x': 3, 'n': '3'}],
           'kurven': [{'name': 'f(x) = x² − 2x', 'f': 'x^2-2*x', 'von': -0.7, 'bis': 3.2,
                       'fuell': [{'von': 0, 'bis': 2, 'farbe': ROT, 'deck': 0.3}, {'von': 2, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
           'marken': [{'x': 1, 'y': -0.45, 't': 'A₁', 'punkt': False}, {'x': 2.68, 'y': 0.55, 't': 'A₂', 'punkt': False}],
           'unter': 'Rot zählt im Integral negativ, grün positiv.'}
-g_logo = {'x': 'x in cm', 'y': 'y in cm', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -3, 'ymax': 5, 'ystep': 1, 'neben': True,
+g_logo = {'x': 'x in cm', 'y': 'y in cm', 'xmin': -3, 'xmax': 3, 'xticks': [], 'ymin': -3, 'ymax': 5, 'yticks': [], 'neben': True,
+          'stellen': [{'x': -2, 'n': 'x₁', 'z': 1, 'pos': 'ul'}, {'x': 2, 'n': 'x₂', 'z': 1, 'pos': 'ur'}],
           'kurven': [{'name': 'f(x) = 4 − x²', 'f': '4-x^2', 'von': -2.8, 'bis': 2.8,
                       'fuell': {'von': -2, 'bis': 2, 'zu': '0.5*x^2-2', 'farbe': GRUEN, 'deck': 0.35}},
                      {'name': 'g(x) = 0,5x² − 2', 'f': '0.5*x^2-2', 'von': -3, 'bis': 3}],
-          'marken': [{'x': -2, 'y': 0, 't': '−2', 'pos': 'ul'}, {'x': 2, 'y': 0, 't': '2', 'pos': 'ur'}],
           'unter': 'Das Logo liegt zwischen den Graphen von f (oben) und g (unten).'}
-g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin': -1.5, 'ymax': 1.5, 'ystep': 0.5, 'neben': True,
+g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xticks': [], 'ymin': -1.5, 'ymax': 1.5, 'yticks': [], 'neben': True,
+          'stellen': [{'x': -1, 'y': -1, 'n': 'x₁', 'z': 1, 'pos': 'o'}, {'x': 0, 'n': 'x₂', 'z': 1, 'pos': 'ur'}, {'x': 1, 'y': 1, 'n': 'x₃', 'z': 1, 'pos': 'u'}],
           'kurven': [{'name': 'f(x) = x³', 'f': 'x^3', 'von': -1.14, 'bis': 1.14,
                       'fuell': [{'von': -1, 'bis': 0, 'zu': 'x', 'farbe': GRUEN, 'deck': 0.35}, {'von': 0, 'bis': 1, 'zu': 'x', 'farbe': ROT, 'deck': 0.3}]},
                      {'name': 'g(x) = x', 'f': 'x', 'von': -1.5, 'bis': 1.5}],
           'unter': 'Grün: f liegt oben. Rot: g liegt oben.'}
-g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xstep': 0.5, 'ymin': -0.5, 'ymax': 2.5, 'ystep': 0.5, 'neben': True,
+g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xticks': [], 'ymin': -0.5, 'ymax': 2.5, 'yticks': [], 'neben': True,
+          'stellen': [{'x': 1, 'y': 1, 'n': 'a', 'z': 1, 'pos': 'u'}, {'x': 2, 'n': 'b', 'z': 1, 'pos': 'u'}],
          'kurven': [{'name': 'y = x²', 'f': 'x^2', 'von': -0.4, 'bis': 1.55, 'fuell': {'von': 0, 'bis': 1, 'farbe': GRUEN, 'deck': 0.35}},
                     {'name': 'y = −x + 2', 'f': '2-x', 'von': -0.3, 'bis': 2.4, 'fuell': {'von': 1, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
-         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'r'}, {'x': 0.8, 'y': 0.22, 't': 'A₁', 'punkt': False}, {'x': 1.3, 'y': 0.3, 't': 'A₂', 'punkt': False}],
+         'marken': [{'x': 0.8, 'y': 0.22, 't': 'A₁', 'punkt': False}, {'x': 1.3, 'y': 0.3, 't': 'A₂', 'punkt': False}],
          'unter': 'Links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.'}
 
 T('Fläche unter der x-Achse', """Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.
+
+In diesem Kapitel berechnest du alle Integrale mit **Technologie**. Zwischenschritte schreibst du nicht mehr an.
 
 [[Grafik 1]]
 
@@ -798,20 +804,22 @@ Von Nullstelle zu Nullstelle:
 ~ x · (x − 4) = 0
 ~ x₁ = 0, x₂ = 4
 
+[[Zeig]]
+
 **Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**
 
 [[Klick]]
 
-~ [[∫ 0 bis 4]] (x² − 4x) dx = [[Strich]] [[x³ | 3]] − 2x² [[Strich 0 bis 4]]
-~ = ([[64 | 3]] − 32) − 0
-~ = −[[32 | 3]] ≈ −10,67
+~ [[∫ 0 bis 4]] (x² − 4x) dx = −[[32 | 3]] ≈ −10,67
+
+**Mit Technologie:** GeoGebra Integral(x^2 - 4x, 0, 4), TI-Nspire ∫(x^2-4x,x,0,4).
 
 Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.
 
 > **Graph unter der x-Achse**
 > Liegt der Graph von f zwischen a und b unter der x-Achse, ist das Integral negativ. Der Flächeninhalt A ist dann der **Betrag** des Integrals.
 > ~~
-> ~ [[∫ a bis b]] f(x) dx = −A
+> ~ A = [[Betrag]] [[∫ a bis b]] f(x) dx [[/Betrag]]
 > ~~
 > [[Skizze fb-unter]]""", [g_unter])
 
@@ -828,9 +836,10 @@ T('Fläche über Nullstellen hinweg', """GeoGebra liefert für Integral(x^2 - 2x
 Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.
 
 > **Fläche über Nullstellen hinweg**
+> Integriere nie über eine Nullstelle hinweg.
 > 1. Nullstellen berechnen
-> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen
-> 3. die Beträge der Teilintegrale addieren
+> 2. dort teilen und jedes Teilintegral einzeln berechnen
+> 3. Beträge der Teilintegrale addieren
 
 **Nullstellen:**
 
@@ -838,30 +847,27 @@ Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gle
 ~ x · (x − 2) = 0
 ~ x₁ = 0, x₂ = 2
 
+[[Zeig]]
+
 [[Klick]]
 
 **Teilintegrale:**
 
-~ [[∫ 0 bis 2]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 0 bis 2]]
-~ = ([[8 | 3]] − 4) − 0
-~ = −[[4 | 3]]
+~ [[∫ 0 bis 2]] (x² − 2x) dx = −[[4 | 3]]
 ~~
-~ [[∫ 2 bis 3]] (x² − 2x) dx = [[Strich]] [[x³ | 3]] − x² [[Strich 2 bis 3]]
-~ = (9 − 9) − (−[[4 | 3]])
-~ = [[4 | 3]]
+~ [[∫ 2 bis 3]] (x² − 2x) dx = [[4 | 3]]
 
 [[Klick]]
 
-**Flächeninhalt:** Vom negativen Integral nimmst du den Betrag.
+**Flächeninhalt:**
 
-~ A = [[4 | 3]] + [[4 | 3]]
-~ = [[8 | 3]] ≈ 2,67
+~ A = [[Betrag]] −[[4 | 3]] [[/Betrag]] + [[Betrag]] [[4 | 3]] [[/Betrag]] = [[8 | 3]] ≈ 2,67
 
-**Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.""", [g_hook])
+**Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral. GeoGebra: abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3)), TI-Nspire: abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3)).""", [g_hook])
 
 A('Übung 2', ['m7-bi-st-2aus5', 'm7-fb-teil', 'm7-bi-param2'])
 
-T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm).
+T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm). Die Schnittstellen heißen a und b.
 
 **Wie viel Blech braucht ein Logo?** Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.
 
@@ -871,8 +877,8 @@ T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schne
 
 Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du: Fläche unter f minus Fläche unter g (grau).
 
-~ A = [[∫ −2 bis 2]] f(x) dx − [[∫ −2 bis 2]] g(x) dx
-~ = [[∫ −2 bis 2]] (f(x) − g(x)) dx
+~ A = [[∫ a bis b]] f(x) dx − [[∫ a bis b]] g(x) dx
+~ = [[∫ a bis b]] (f(x) − g(x)) dx
 
 Beim Verschieben bleibt auch f(x) − g(x) gleich. Darum gilt die Formel auch, wenn ein Teil der Fläche unter der x-Achse liegt.
 
@@ -894,63 +900,61 @@ T('Das Logo berechnen', """[[Grafik 1]]
 ~ 4 = x² | √
 ~ x₁ = −2, x₂ = 2
 
-[[Klick]]
-
-**Oberfunktion − Unterfunktion:** f liegt oben, denn f(0) = 4 und g(0) = −2.
-
-~ f(x) − g(x) = 4 − x² − (0,5x² − 2)
-~ = 4 − x² − 0,5x² + 2
-~ = 6 − 1,5x²
-
-**Typischer Fehler:** Klammer vergessen. Das Minus vor g(x) dreht beide Vorzeichen um.
+[[Zeig]]
 
 [[Klick]]
 
-**Flächeninhalt:**
+**Flächeninhalt:** f ist die Oberfunktion, denn f(0) = 4 und g(0) = −2.
 
-~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
-~ = [[Strich]] 6x − 0,5x³ [[Strich −2 bis 2]]
-~ = (12 − 4) − (−12 + 4)
-~ = 8 − (−8)
-~ = 16
+~ A = [[∫ −2 bis 2]] (f(x) − g(x)) dx = 16
 
 Ein Logo braucht 16 cm² Blech.
 
-**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).""", [g_logo])
+[[Klick]]
+
+**Mit Technologie:** Speichere zuerst f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2. GeoGebra-CAS: Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).
+
+**Typischer Fehler:** Du tippst die Terme direkt ein und vergisst die Klammer um g(x). Richtig ist 4 - x^2 - (0.5x^2 - 2).""", [g_logo])
 
 A('Übung 3', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
 
-T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander bei −1, 0 und 1 und schließen eine Fläche ein.
+T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schließen eine Fläche mit zwei Teilen ein.
 
 [[Grafik 1]]
 
-**Warum gilt trotzdem [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0?**
+**Wo schneiden die Graphen einander?**
+
+[[Klick]]
+
+~ x³ = x | − x
+~ x³ − x = 0
+~ x · (x² − 1) = 0
+~ x₁ = −1, x₂ = 0, x₃ = 1
+
+[[Zeig]]
+
+**Warum ist [[∫ −1 bis 1]] (f(x) − g(x)) dx = 0, obwohl die Fläche nicht 0 ist?**
 
 [[Klick]]
 
 Bei 0 wechselt die Oberfunktion. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.
 
 > **Mehr als zwei Schnittstellen**
-> An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.
+> Integriere nie über eine Schnittstelle hinweg. Teile an allen Schnittstellen, berechne jedes Teilintegral von f − g einzeln und addiere die Beträge.
 
 [[Klick]]
 
 **Teilintegrale:**
 
-~ [[∫ −1 bis 0]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich −1 bis 0]]
-~ = 0 − ([[1 | 4]] − [[1 | 2]])
-~ = [[1 | 4]]
+~ [[∫ −1 bis 0]] (x³ − x) dx = [[1 | 4]]
 ~~
-~ [[∫ 0 bis 1]] (x³ − x) dx = [[Strich]] [[x⁴ | 4]] − [[x² | 2]] [[Strich 0 bis 1]]
-~ = ([[1 | 4]] − [[1 | 2]]) − 0
-~ = −[[1 | 4]]
+~ [[∫ 0 bis 1]] (x³ − x) dx = −[[1 | 4]]
 
 [[Klick]]
 
 **Flächeninhalt:**
 
-~ A = [[1 | 4]] + [[1 | 4]]
-~ = [[1 | 2]]""", [g_drei])
+~ A = [[Betrag]] [[1 | 4]] [[/Betrag]] + [[Betrag]] −[[1 | 4]] [[/Betrag]] = [[1 | 2]]""", [g_drei])
 
 T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt.
 
@@ -967,19 +971,27 @@ T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x�
 
 [[Klick]]
 
-Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
+**Schnittstelle a:**
 
-~ A₁ = [[∫ 0 bis 1]] x² dx
-~ = [[Strich]] [[x³ | 3]] [[Strich 0 bis 1]]
-~ = [[1 | 3]]
+~ x² = −x + 2 | + x − 2
+~ x² + x − 2 = 0
+~ x₁ = −2, x₂ = 1
+
+Die Fläche liegt rechts von der y-Achse, also ist a = 1. Dort wechselt die obere Begrenzung.
+
+**Nullstelle b der Geraden:** −x + 2 = 0 ergibt b = 2.
+
+[[Zeig]]
+
+[[Klick]]
+
+**Teilflächen:**
+
+~ A₁ = [[∫ 0 bis 1]] x² dx = [[1 | 3]]
 ~~
-~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx
-~ = [[Strich]] −[[x² | 2]] + 2x [[Strich 1 bis 2]]
-~ = (−2 + 4) − (−[[1 | 2]] + 2)
-~ = [[1 | 2]]
+~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx = [[1 | 2]]
 
-~ A = [[1 | 3]] + [[1 | 2]]
-~ = [[5 | 6]] ≈ 0,83
+~ A = [[1 | 3]] + [[1 | 2]] = [[5 | 6]] ≈ 0,83
 
 [[Klick]]
 
@@ -987,26 +999,26 @@ Beim Schnittpunkt (1 | 1) wechselt die obere Begrenzung.
 
 [[Klick]]
 
-A₂ ist ein Dreieck mit der Grundlinie 1 und der Höhe 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].""", [g_zus])
+A₂ ist ein Dreieck mit der Grundlinie b − a = 1 und der Höhe a² = 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].""", [g_zus])
 
 A('Übung 4', ['m7-fb-drei', 'm7-fb-zusammen'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
-| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
-| Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
+| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag des Integrals |
+| Fläche über Nullstellen hinweg | nie über eine Nullstelle integrieren: dort teilen, Beträge der Teilintegrale addieren |
 | Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, Oberfunktion − Unterfunktion, dazwischen keine Schnittstelle |
 | Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
-| mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |
+| mehr als zwei Schnittstellen | nie über eine Schnittstelle integrieren: dort teilen, Beträge addieren |
 | zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
 
-**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).
+**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und abs(Integral(f(x) - g(x), a, b)), TI-Nspire solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)). Der Betrag kommt außen um das Integral.
 
 **Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
 PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Rechenketten in einer Zeile. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
@@ -1021,7 +1033,9 @@ g_rad = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymi
          'kurven': [{'name': 'v = 6', 'f': '6', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 10, 'farbe': GRUEN, 'deck': 0.35}}],
          'marken': [{'x': 5, 'y': 3, 't': '6 · 10 = 60', 'punkt': False}],
          'unter': 'Geschwindigkeit-Zeit-Diagramm der Radfahrerin'}
-g_ball = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 3.5, 'xstep': 0.5, 'ymin': -20, 'ymax': 20, 'ystep': 5, 'neben': True,
+g_ball = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 3.5, 'xticks': [], 'ymin': -20, 'ymax': 20, 'yticks': [], 'neben': True,
+          'stellen': [{'x': 1.5, 'n': '?', 'v': 't = 1,5', 'z': 1, 'pos': 'or'}, {'x': 3, 'n': '3', 'pos': 'or'}],
+          'marken': [{'x': 0, 'y': 15, 't': '15', 'pos': 'l'}],
           'kurven': [{'name': 'v(t) = 15 − 10t', 'f': '15-10*x', 'von': 0, 'bis': 3,
                       'fuell': [{'von': 0, 'bis': 1.5, 'farbe': GRUEN, 'deck': 0.35}, {'von': 1.5, 'bis': 3, 'farbe': ROT, 'deck': 0.3}]}],
           'unter': 'Grün: Der Ball fliegt hinauf (v > 0). Rot: Er fällt wieder hinunter (v < 0).'}
@@ -1078,10 +1092,9 @@ T('Die Fahrt der Bim berechnen', """**Wie weit sind die beiden Haltestellen vone
 
 [[Grafik 1]]
 
-~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = [[Strich]] 0,3t² − [[t³ | 300]] [[Strich 0 bis 60]]
-~ = (0,3 · 60² − [[60³ | 300]]) − 0
-~ = 1080 − 720
-~ = 360 m
+~ [[∫ 0 bis 60]] (0,6t − 0,01t²) dt = 360 m
+
+**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).
 
 [[Klick]]
 
@@ -1094,9 +1107,7 @@ T('Die Fahrt der Bim berechnen', """**Wie weit sind die beiden Haltestellen vone
 Das ist die **mittlere Geschwindigkeit**.
 
 > **Mittlere Geschwindigkeit**
-> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt
-
-**Mit Technologie:** GeoGebra-CAS Integral(0.6t - 0.01t^2, t, 0, 60), TI-Nspire ∫(0.6t-0.01t^2,t,0,60).""", [g_bim])
+> ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt""", [g_bim])
 
 A('Übung 1', ['m7-wi-bremsen', 'm7-wi-trapez', 'm7-wi-ausdruck'])
 
@@ -1104,11 +1115,19 @@ T('Hinauf und wieder hinunter', """Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s 
 
 [[Grafik 1]]
 
-**Was bedeutet es, dass v(t) ab t = 1,5 negativ ist?**
+**Wann ist der Ball am höchsten Punkt?**
 
 [[Klick]]
 
-Der Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am höchsten Punkt.
+Am höchsten Punkt ist seine Geschwindigkeit 0:
+
+~ 15 − 10t = 0 | + 10t
+~ 15 = 10t | : 10
+~ t = 1,5
+
+[[Zeig]]
+
+Danach ist v(t) negativ: Der Ball bewegt sich zurück, er fällt.
 
 [[Klick]]
 
@@ -1118,19 +1137,15 @@ Der Ball bewegt sich zurück, er fällt. Bei t = 1,5 ist v = 0, dort ist er am h
 
 [[Bild wurf-ball]]
 
-~ [[∫ 0 bis 1,5]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 0 bis 1,5]]
-~ = 11,25 − 0
-~ = 11,25 m
+~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m
 
-~ [[∫ 1,5 bis 3]] (15 − 10t) dt = [[Strich]] 15t − 5t² [[Strich 1,5 bis 3]]
-~ = 0 − 11,25
-~ = −11,25 m
+~ [[∫ 1,5 bis 3]] (15 − 10t) dt = −11,25 m
 
 [[Klick]]
 
 > **Ortsänderung und zurückgelegter Weg**
 > **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.
-> **Zurückgelegter Weg:** an den Nullstellen von v teilen und die Beträge der Teilintegrale addieren.
+> **Zurückgelegter Weg:** nie über eine Nullstelle von v hinweg integrieren. Teile dort und addiere die Beträge der Teilintegrale.
 
 [[Klick]]
 
@@ -1148,16 +1163,11 @@ Zum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleu
 
 **Zunahme der Geschwindigkeit:**
 
-~ [[∫ 0 bis 4]] (2 − 0,5t) dt = [[Strich]] 2t − 0,25t² [[Strich 0 bis 4]]
-~ = (2 · 4 − 0,25 · 4²) − 0
-~ = 8 − 4
-~ = 4 m/s
+~ [[∫ 0 bis 4]] (2 − 0,5t) dt = 4 m/s
 
 **Geschwindigkeit nach 4 s:**
 
-~ v(4) = v(0) + 4
-~ = 3 + 4
-~ = 7 m/s
+~ v(4) = v(0) + 4 = 3 + 4 = 7 m/s
 
 Das sind rund 25 km/h.
 
@@ -1175,12 +1185,12 @@ T('Die Zeit ist gesucht', """Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(
 [[Klick]]
 
 ~ [[∫ 0 bis b]] (20 − 2t) dt = 75
-~ [[Strich]] 20t − t² [[Strich 0 bis b]] = 75
-~ 20b − b² = 75
+
+**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b).
 
 [[Klick]]
 
-Die quadratische Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.
+Die Gleichung hat die Lösungen b₁ = 5 und b₂ = 15.
 
 **Welche Lösung passt?**
 
@@ -1191,9 +1201,7 @@ Nur b = 5. Nach 10 s steht das Auto (v(10) = 0), danach gilt die Formel nicht me
 > **Zeit gesucht**
 > 1. Integral mit der Grenze b gleich dem Weg setzen
 > 2. Gleichung nach b lösen
-> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?
-
-**Mit Technologie:** GeoGebra-CAS Löse(Integral(20 - 2t, t, 0, b) = 75, b), TI-Nspire solve(∫(20-2t,t,0,b)=75,b).""")
+> 3. Lösungen prüfen: Gilt die Formel zu dieser Zeit noch?""")
 
 A('Übung 3', ['m7-wi-grenze'])
 
@@ -1201,7 +1209,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |
 | v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |
 | Bewegung zurück (v < 0) | zählt im Integral negativ |
-| zurückgelegter Weg | an den Nullstellen von v teilen, Beträge addieren |
+| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |
 | mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |
 | Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |
 | Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |
@@ -1213,7 +1221,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 A('Selbsttest', ['m7-wi-st-2aus5', 'm7-wi-aufzug', 'm7-wi-st-zuord', 'm7-wi-st-drohne'])
 
 PFADE.append({'id': 'v-m7-wegintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
               'titel': 'Wegintegrale',
               'beschr': 'Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, Ortsänderung und zurückgelegter Weg, mittlere Geschwindigkeit, Geschwindigkeitsänderung aus der Beschleunigung (AN 4.3).',
               'schritte': _s})
