@@ -148,14 +148,14 @@ T('Wie schnell ist ein Sprinter?', """**Usain Bolt lief 2009 in Berlin die 100 m
 
 [[Klick]]
 
-Dafür brauchen wir zwei Angaben: den zurückgelegten Weg **Δs** und die Zeit **Δt** dafür. Das Zeichen Δ („Delta“) steht für eine Differenz.
+Dafür brauchen wir den zurückgelegten Weg **Δs** und die Zeit **Δt**. Das Zeichen Δ („Delta“) steht für eine Differenz.
 
 ~ Weg: Δs = 100 m
 ~ Zeit: Δt = 9,58 s
 ~ Geschwindigkeit: v = [[Δs | Δt]] = [[100 m | 9,58 s]] ≈ 10,4 m/s
 ~ in km/h: v = 10,4 · 3,6 ≈ 37,4 km/h
 
-Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit): In jeder Sekunde kam er im Schnitt 10,4 m weiter. Warum man für km/h mal 3,6 rechnet, siehst du Schritt für Schritt im [[Lernpfad: Grundlagen: Größen, Einheiten und Vektoren]].
+Das ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 10,4 m weiter. (Warum mal 3,6? Siehe [[Lernpfad: Grundlagen: Größen, Einheiten und Vektoren]].)
 
 [[Klick]]
 
@@ -164,8 +164,7 @@ Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit): In je
 > | Zeichen | Bedeutung |
 > | Δs | Weg zwischen zwei Zeitpunkten |
 > | Δt | Zeit dazwischen |
-> | v | mittlere Geschwindigkeit, in m/s oder km/h |
-> ~ Umrechnung: 1 m/s = 3,6 km/h""")
+> ~ 1 m/s = 3,6 km/h""")
 
 T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
@@ -180,15 +179,15 @@ Nein. Das zeigen auch die Zwischenzeiten von damals (gerundet):
 
 [[Klick]]
 
-**Wie schnell war er auf den ersten 20 m?**
+**Wie schnell war er zwischen 20 m und 40 m?**
 
-~ Δs = 20 m − 0 m = 20 m
-~ Δt = 2,9 s − 0 s = 2,9 s
-~ v = [[Δs | Δt]] = [[20 m | 2,9 s]] ≈ 6,9 m/s
+~ Δs = 40 m − 20 m = 20 m
+~ Δt = 4,6 s − 2,9 s = 1,7 s
+~ v = [[Δs | Δt]] = [[20 m | 1,7 s]] ≈ 11,8 m/s
 
 [[Klick]]
 
-Zwischen 60 m und 80 m war er fast doppelt so schnell. Das rechnest du in Übung 1 selbst nach.
+Auf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller. Das rechnest du in Übung 1 selbst nach.
 
 [[Klick]]
 
@@ -236,8 +235,8 @@ T('Was zeigt Mias Tacho?', """**Mia fährt noch einmal, immer mit 5 m/s.** Wie s
 
 [[Bild ph-fl-rechteck]]
 
-~ Breite: t = 10 s
-~ Höhe: v = 5 m/s
+~ t = 10 s
+~ v = 5 m/s
 ~ Fläche: s = v · t
 ~ s = 5 · 10 = 50 m
 
@@ -305,16 +304,16 @@ Zuerst die Geschwindigkeit nach 6 s:
 
 [[Bild ph-fl-dreieck]]
 
-Die Fläche ist ein **Dreieck**, also Grundlinie mal Höhe halbe:
+Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 
-~ Grundlinie: t = 6 s
-~ Höhe: v = 12 m/s
+~ t = 6 s
+~ v = 12 m/s
 ~ Fläche: s = [[t · v | 2]]
 ~ s = [[6 · 12 | 2]] = 36 m
 
 [[Klick]]
 
-**Das geht auch allgemein.** Die Höhe ist v = a · t, die setzen wir ein:
+**Das geht auch allgemein.** Für v setzen wir a · t ein:
 
 [[Bild ph-fl-dreieck-a]]
 
@@ -360,7 +359,7 @@ Die Bremszeit t kennen wir noch nicht:
 
 [[Klick]]
 
-Das setzen wir für die Grundlinie ein:
+Das setzen wir für t ein:
 
 ~ s = [[v | 2]] · t
 ~ s = [[v | 2]] · [[v | a]]
@@ -492,11 +491,11 @@ Messungen zeigen: **In jeder Sekunde wird der Stein um 10 m/s schneller.**
 
 [[Bild ph-fall-v]]
 
-Daraus berechnen wir seine Beschleunigung:
+**Wie groß ist seine Beschleunigung?** Wir nehmen die Werte bei 1 s und bei 3 s:
 
-~ Δv = 30 m/s − 0 m/s = 30 m/s
-~ Δt = 3 s − 0 s = 3 s
-~ a = [[Δv | Δt]] = [[30 m/s | 3 s]] = 10 m/s²
+~ Δv = 30 m/s − 10 m/s = 20 m/s
+~ Δt = 3 s − 1 s = 2 s
+~ a = [[Δv | Δt]] = [[20 m/s | 2 s]] = 10 m/s²
 
 [[Klick]]
 
