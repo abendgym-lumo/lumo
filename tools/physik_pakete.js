@@ -370,5 +370,41 @@
    "ph1-pk-hm-flucht-mc",
    "ph1-pk-hm-stellung2-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-ladung",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Ladung, Influenz und Coulombkraft",
+  "thema": "Elektrostatik",
+  "beschr": "Passt zum Lernpfad „Ladung, Influenz und Coulombkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph2-pk-es-elektronen",
+   "ph2-pk-es-coulomb",
+   "ph2-pk-es-abstand-tab",
+   "ph2-pk-es-influenz-mc",
+   "ph2-pk-es-zuord",
+   "ph2-pk-es-luecke",
+   "ph2-pk-es-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-feld",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Elektrisches Feld und Kondensator",
+  "thema": "Elektrostatik",
+  "beschr": "Passt zum Lernpfad „Elektrisches Feld und Kondensator“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "es-feldlinien",
+   "ph2-pk-es-feldstaerke",
+   "ph2-pk-es-platten-tab",
+   "ph2-pk-es-proton",
+   "ph2-pk-es-kondensator-mc",
+   "ph2-pk-es-klick",
+   "ph2-pk-es-stellung2-mc"
+  ]
  }
 ]

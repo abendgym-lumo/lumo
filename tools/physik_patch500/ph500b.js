@@ -153,3 +153,25 @@
    s+=svgL(lx,ly,sx-8,sy,'#2e7d32',1.5,'5 3');const tx=-Math.sin(la),ty=-Math.cos(la);s+=svgL(lx,ly,lx+tx*70,ly+ty*70,'#999',1)+svgT(lx+tx*74,ly+ty*74,'Horizont in Linz',{s:10,c:'#777'})+svgT(lx+40,ly+2,'35°',{s:11,c:'#2e7d32'});
    s+=svgT(300,215,'Ein Kreis um die Achse auf 48° Breite hätte seinen Mittelpunkt nicht im Erdmittelpunkt: unmöglich.',{s:11,a:'middle',c:'#555'});
    return s}},
+ 'ph-feldbilder':{alt:'Drei Feldlinienbilder: links eine positive Punktladung mit strahlenförmig nach außen laufenden Feldlinien, in der Mitte zwei ungleich große Ladungen, von der positiven gehen acht Linien aus, bei der negativen enden vier, rechts ein Plattenkondensator mit parallelen gleich dichten Feldlinien von der positiven zur negativen Platte.',w:560,h:200,mw:440,
+  unter:'Feldlinienbilder: Punktladung (strahlenförmig, nach außen dünner), zwei ungleiche Ladungen (links doppelt so viele Linien: doppelt so große Ladung), Plattenkondensator (homogen: parallel und gleich dicht).',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=7;return svgL(x1,y1,x2,y2,c,w||1.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.5),y2-k*Math.sin(a-.5)],[x2-k*Math.cos(a+.5),y2-k*Math.sin(a+.5)]],c)};
+   const cx=90,cy=95;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=pf(cx+12*Math.cos(a),cy+12*Math.sin(a),cx+70*Math.cos(a),cy+70*Math.sin(a),'#555',1.3)}s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="#c0392b"/>'+svgT(cx,cy+5,'+',{s:14,b:1,a:'middle',c:'#fff'})+svgT(cx,185,'Punktladung',{s:12,a:'middle',b:1});
+   const ax=240,bx=340,yy=95;for(let i=0;i<8;i++){const a=i*Math.PI/4;const ex=ax+12*Math.cos(a),ey=yy+12*Math.sin(a);if(i===0||i===1||i===7){const t=i===0?0:(i===1?1:-1);const mx=(ax+bx)/2,my=yy+t*35;s+='<path d="M '+f1(ex)+' '+f1(ey)+' Q '+mx+' '+my+' '+(bx-10)+' '+f1(yy+t*6)+'" fill="none" stroke="#555" stroke-width="1.3"/>';s+=svgP([[bx-10,yy+t*6],[bx-17,yy+t*6-5],[bx-17,yy+t*6+5]],'#555')}else{s+=pf(ex,ey,ax+60*Math.cos(a),yy+60*Math.sin(a),'#555',1.3)}}
+   s+=pf(bx+60,yy,bx+12,yy,'#555',1.3);s+='<circle cx="'+ax+'" cy="'+yy+'" r="13" fill="#c0392b"/>'+svgT(ax,yy+5,'+2',{s:12,b:1,a:'middle',c:'#fff'})+'<circle cx="'+bx+'" cy="'+yy+'" r="9" fill="#1f4e9e"/>'+svgT(bx,yy+4,'−1',{s:10,b:1,a:'middle',c:'#fff'})+svgT(290,185,'ungleiche Ladungen',{s:12,a:'middle',b:1});
+   s+='<rect x="440" y="40" width="8" height="110" fill="#c0392b"/><rect x="530" y="40" width="8" height="110" fill="#1f4e9e"/>';for(let i=0;i<6;i++){const y=50+i*18;s+=pf(448,y,530,y,'#555',1.3)}s+=svgT(444,30,'+',{s:14,b:1,a:'middle'})+svgT(534,30,'−',{s:14,b:1,a:'middle'})+svgT(489,185,'homogen',{s:12,a:'middle',b:1});
+   return s}},
+ 'ph-spitze':{alt:'Links ein geladener Metallkörper mit einer Spitze: Die Feldlinien stehen senkrecht auf der Oberfläche und drängen sich an der Spitze eng zusammen. Rechts ein Haus mit Blitzableiter unter einer Gewitterwolke; die Wolkenunterseite ist negativ, der Boden positiv geladen, die Feldlinien verdichten sich an der Spitze des Blitzableiters.',w:560,h:220,mw:440,
+  unter:'Spitzenwirkung: An der Spitze sitzen die Ladungen am dichtesten und die Feldlinien liegen eng beisammen, dort ist das Feld am stärksten. Der Blitzableiter nutzt das: Der Blitz schlägt in die Spitze ein.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=7;return svgL(x1,y1,x2,y2,c,w||1.3)+svgP([[x2,y2],[x2-k*Math.cos(a-.5),y2-k*Math.sin(a-.5)],[x2-k*Math.cos(a+.5),y2-k*Math.sin(a+.5)]],c)};
+   s+='<path d="M 40 150 Q 40 60 110 60 Q 150 60 200 95 L 150 110 Q 140 150 110 150 Z" fill="#e0e0e0" stroke="#555" stroke-width="2"/>';
+   for(let i=0;i<5;i++){const a=Math.PI*1.1+i*0.22;s+=pf(75+45*Math.cos(a),105+45*Math.sin(a),75+95*Math.cos(a),105+95*Math.sin(a),'#555',1.2)}
+   for(let i=-3;i<=3;i++){const a=i*0.14;s+=pf(200,95,200+60*Math.cos(a),95+60*Math.sin(a),'#c0392b',1.5)}
+   for(let i=0;i<9;i++){const t=i/8;const px=48+t*150,py=62+Math.sin(t*3.14)*(-6)+(t>0.6?(t-0.6)*60:0);s+=svgT(px,py+8,'+',{s:10,c:'#c0392b'})}
+   s+=svgT(215,70,'Feld am stärksten',{s:11,c:'#c0392b'})+svgT(110,195,'Spitzenwirkung',{s:12,a:'middle',b:1});
+   s+='<path d="M 330 50 Q 340 20 380 30 Q 400 5 440 25 Q 480 15 500 45 Q 540 45 530 70 L 340 70 Q 320 70 330 50 Z" fill="#90a4ae"/>';for(let i=0;i<7;i++)s+=svgT(350+i*28,66,'−',{s:12,b:1,c:'#1f4e9e'});
+   s+='<rect x="400" y="140" width="70" height="50" fill="#ffe0b2" stroke="#555"/><polygon points="395,140 435,110 475,140" fill="#8d6e63"/>'+svgL(435,110,435,85,'#333',3)+svgL(435,110,435,140,'#333',1.5)+svgL(470,140,480,190,'#333',1.5)+svgL(330,190,560,190,'#555',2);
+   for(let i=0;i<8;i++)s+=svgT(340+i*30,205,'+',{s:11,b:1,c:'#c0392b'});
+   for(let i=-2;i<=2;i++){const dx=i*18;s+=svgL(435+dx*1.6,78,435+dx*0.3,86,'#555',1.2)}for(let i=0;i<4;i++){const px=350+i*22;s+=svgL(px,78,px,188,'#bbb',1)}for(let i=0;i<3;i++){const px=505+i*20;s+=svgL(px,78,px,188,'#bbb',1)}
+   s+=svgT(445,100,'Blitzableiter',{s:11,c:'#555'})+svgT(445,215,'Boden durch Influenz positiv',{s:11,a:'middle',c:'#555'});
+   return s}},

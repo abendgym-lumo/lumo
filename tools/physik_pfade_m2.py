@@ -1,5 +1,8 @@
 """Lernpfade und Aufgabenpakete für Physik Modul 2 (außer Kernphysik, die in physik_pfade_gen.py steht).
-Wird von tools/physik_pfade_gen.py importiert. Aufgaben: tools/physik_m2.js. Textformat wie physik_pfade_m1.py.
+Wird von tools/physik_pfade_gen.py importiert. Aufgaben: tools/physik_m2.js. Je Themengebiet eine Datei
+physik_pfade_m2_<thema>.py (Builder physik_pfade_lib.Bau(2)); hier werden sie nur zusammengesetzt (30.12.2026).
 """
-PFADE = []
-PAKETE = []
+import physik_pfade_m2_elektrostatik as _es
+_teile = [_es]
+PFADE = [p for t in _teile for p in t.PFADE]
+PAKETE = [p for t in _teile for p in t.PAKETE]

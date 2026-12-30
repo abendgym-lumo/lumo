@@ -531,3 +531,73 @@ ANIM.newtonkanone={unter:'Messstation: Abschussgeschwindigkeit einstellen und sc
     if(cur&&cur.st==='fliegt'){zeich(cur,'#1f4e9e',2);x.fillStyle='#1f4e9e';x.beginPath();x.arc(CX+cur.x,CY+cur.y,4,0,7);x.fill()}
     aTxt(x,'v = '+phN(v,1)+' km/s',20,30,{s:14,b:1});aTxt(x,'rot: Aufprall · grün: Umlaufbahn · violett: Flucht',20,330,{s:11,c:'#777'});
     aTxt(x,'Kreisbahn: 7,9 km/s',440,30,{s:12,c:'#2e7d32'});aTxt(x,'Flucht: 11,2 km/s',440,50,{s:12,c:'#6a1b9a'})})}};
+
+/* ---------- Elektrostatik 1: Elektroskop (Experimentierstation) ---------- */
+ANIM.elektroskop={unter:'Experimentierstation: Stab nähern, berühren, Finger, Kerze. Beobachte den Zeiger und die Ladungen im Metall.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Elektroskop mit Zeiger; ein geladener Stab kann genähert werden, berühren, Finger oder Kerzenflamme entladen; Ladungsverteilung wird gezeigt');
+  const d=animCtl(box);let q=0,stab=0,nah=false,finger=false,kerze=false,ang=0,ft=0;const info=animInfo(box);const EX=200,EY=90;
+  const meld=t=>{info.textContent=t};
+  phWahl(d,[['negativer Stab (−)',()=>{stab=-1}],['positiver Stab (+)',()=>{stab=1}]],0);
+  animBtn(d,'Stab nähern',()=>{nah=true;finger=false;kerze=false;meld(q===0?'Ohne Berührung schlägt der Zeiger aus: Influenz. Die Elektronen im Metall werden verschoben, oben und unten entstehen entgegengesetzte Ladungen.':'Der Stab verändert die Verteilung der Ladung im Elektroskop.')});
+  animBtn(d,'Stab berühren',()=>{nah=true;q+=stab*2;q=Math.max(-4,Math.min(4,q));meld('Ladung ist übergegangen: Das Elektroskop ist jetzt '+(q<0?'negativ':q>0?'positiv':'neutral')+' geladen.')});
+  animBtn(d,'Stab wegnehmen',()=>{nah=false;meld(q===0?'Der Ausschlag verschwindet: Die verschobenen Ladungen gleichen sich wieder aus.':'Der Ausschlag bleibt: Das Elektroskop trägt eigene Ladung.')});
+  const d2=animCtl(box);animBtn(d2,'Mit dem Finger berühren',()=>{finger=true;ft=0;q=0;meld('Die Ladung fließt über den Körper zur Erde ab (oder Elektronen fließen nach). Der Zeiger fällt.')});
+  animBtn(d2,'Kerze danebenhalten',()=>{kerze=true;ft=0;meld('In der heißen Flamme sind Ionen und Elektronen frei beweglich: Die Luft leitet, das Elektroskop entlädt sich langsam.')});
+  animBtn(d2,'Alles zurücksetzen',()=>{q=0;nah=false;finger=false;kerze=false;meld('')});
+  animLoop(box,dt=>{if(kerze){q=q*Math.exp(-dt*0.8);if(Math.abs(q)<0.05)q=0;ft+=dt;if(ft>3)kerze=false}if(finger){ft+=dt;if(ft>1.5)finger=false}
+    /* Ladung oben (Kugel) und unten (Zeiger) */
+    const infl=nah?-stab*2:0;const oben=q/2-infl,unten=q/2+infl;const ziel=Math.min(60,Math.abs(unten)*18);ang+=(ziel-ang)*Math.min(1,dt*6);
+    x.clearRect(0,0,560,300);
+    /* Gehäuse */
+    x.strokeStyle='#999';x.lineWidth=2;x.fillStyle='#f7f7f7';rr(x,EX-70,EY+40,140,150,10);x.fill();x.stroke();
+    x.fillStyle='#777';x.fillRect(EX-4,EY+10,8,150);x.beginPath();x.arc(EX,EY,22,0,7);x.fill();
+    /* Zeiger */
+    x.save();x.translate(EX,EY+110);x.rotate(ang*Math.PI/180);x.fillStyle='#c0392b';x.fillRect(-2,-6,4,66);x.restore();x.fillStyle='#333';x.beginPath();x.arc(EX,EY+110,4,0,7);x.fill();
+    /* Ladungszeichen */
+    const zeich=(n,cx,cy,sp)=>{const k=Math.min(6,Math.round(Math.abs(n)*1.5));for(let i=0;i<k;i++){aTxt(x,n<0?'−':'+',cx+(i%2?10:-10),cy+Math.floor(i/2)*sp,{s:16,b:1,a:'center',c:n<0?'#1f4e9e':'#c0392b'})}};
+    zeich(oben,EX,EY-30,12);zeich(unten,EX+22,EY+120,16);
+    /* Stab */
+    if(nah){x.fillStyle=stab<0?'#1f4e9e':'#c0392b';rr(x,EX-10,10,120,16,6);x.fill();for(let i=0;i<5;i++)aTxt(x,stab<0?'−':'+',EX+5+i*24,23,{s:13,b:1,c:'#fff',a:'center'})}
+    if(finger){x.fillStyle='#ffe0b2';rr(x,EX+20,EY-40,60,20,8);x.fill();aTxt(x,'Finger',EX+90,EY-26,{s:11,c:'#777'})}
+    if(kerze){x.fillStyle='#fff3e0';x.fillRect(EX+60,EY-10,10,40);x.fillStyle='#ff9800';x.beginPath();x.ellipse(EX+65,EY-20,6,12,0,0,7);x.fill();aTxt(x,'Kerze',EX+65,EY+46,{s:11,a:'center',c:'#777'})}
+    aTxt(x,'Ladung des Elektroskops: '+(q===0?'neutral':q<0?'negativ':'positiv'),330,80,{s:13,b:1});aTxt(x,'Zeigerausschlag: '+phN(ang,0)+'°',330,104,{s:13});
+    aTxt(x,nah&&q===0?'Influenz: Ladung nur verschoben':nah?'Stab in der Nähe':'',330,128,{s:12,c:'#555'});
+    aTxt(x,'oben: '+(Math.abs(oben)<0.3?'neutral':oben<0?'−':'+')+'   unten: '+(Math.abs(unten)<0.3?'neutral':unten<0?'−':'+'),330,152,{s:12,c:'#555'})})}};
+
+/* ---------- Elektrostatik 2: Coulombkraft (Messstation) ---------- */
+ANIM.coulomb={unter:'Messstation: Ladungen und Abstand einstellen, Kraft ablesen. Verdopple den Abstand, verdopple eine Ladung.',init(box){
+  const {c,x}=animCanvas(box,560,220);c.setAttribute('aria-label','Simulation: zwei Ladungen mit einstellbarem Betrag und Vorzeichen in einstellbarem Abstand; Kraftpfeile und Kraftbetrag nach dem Coulombschen Gesetz');
+  const d=animCtl(box);let Q1=20,Q2=20,r=4;const tab=phTab(box,['Q₁','Q₂','r','F']);
+  animSlider(d,'Q₁',-40,40,10,Q1,v=>'Q₁ = '+phN(v,0)+' nC',v=>{Q1=v});animSlider(d,'Q₂',-40,40,10,Q2,v=>'Q₂ = '+phN(v,0)+' nC',v=>{Q2=v});animSlider(d,'Abstand',2,10,1,r,v=>'r = '+phN(v,0)+' cm',v=>{r=v});
+  const F=()=>9e9*Q1*Q2*1e-18/Math.pow(r/100,2);
+  const d2=animCtl(box);animBtn(d2,'Eintragen',()=>{tab.add([Q1+' nC',Q2+' nC',r+' cm',phN(F()*1000,2)+' mN'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{const f=F();x.clearRect(0,0,560,220);const SK=40,cx=280,y=110;const x1=cx-r*SK/2,x2=cx+r*SK/2;
+    x.fillStyle='#fff8e1';x.fillRect(60,160,440,22);x.strokeStyle='#999';x.strokeRect(60,160,440,22);for(let i=0;i<=11;i++){const px=60+i*SK;x.beginPath();x.moveTo(px,160);x.lineTo(px,172);x.stroke();aTxt(x,i+'',px,194,{s:10,a:'center',c:'#777'})}aTxt(x,'cm',510,194,{s:10,c:'#777'});
+    const rad=q=>6+Math.abs(q)/40*10;
+    [[x1,Q1],[x2,Q2]].forEach(([px,q])=>{x.fillStyle=q<0?'#1f4e9e':q>0?'#c0392b':'#999';x.beginPath();x.arc(px,y,rad(q),0,7);x.fill();aTxt(x,q<0?'−':q>0?'+':'0',px,y+5,{s:14,b:1,a:'center',c:'#fff'})});
+    const L=Math.min(120,Math.abs(f)*1000*4);if(f!==0){const sgn=f>0?-1:1;/* abstoßend: nach außen */
+      const pfeil=(px,dir)=>{x.strokeStyle='#2e7d32';x.lineWidth=3;x.beginPath();x.moveTo(px,y-30);x.lineTo(px+dir*L,y-30);x.stroke();x.fillStyle='#2e7d32';x.beginPath();x.moveTo(px+dir*L,y-30);x.lineTo(px+dir*(L-10),y-36);x.lineTo(px+dir*(L-10),y-24);x.fill()};
+      pfeil(x1,sgn);pfeil(x2,-sgn)}
+    aTxt(x,'F = k · Q₁ · Q₂ / r² = '+phN(Math.abs(f)*1000,2)+' mN'+(f>0?' (abstoßend)':f<0?' (anziehend)':''),280,40,{s:14,b:1,a:'center'});
+    aTxt(x,'gleich groß auf beide Ladungen',280,62,{s:11,a:'center',c:'#777'})})}};
+
+/* ---------- Elektrostatik 3: Millikan-Versuch (Messstation) ---------- */
+ANIM.millikan={unter:'Messstation: Spannung so einstellen, dass das Tröpfchen schwebt (m = 2,0 · 10⁻¹⁵ kg, d = 5 mm). Dann Q = m·g·d/U berechnen.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Öltröpfchen zwischen zwei Platten, Spannung einstellbar; das Tröpfchen steigt, sinkt oder schwebt; Ladung in Elementarladungen wird nach dem Eintragen berechnet');
+  const d=animCtl(box);let U=100,n=3,y=0,v=0;const m=2e-15,g=9.81,dd=0.005,e=1.6e-19;const tab=phTab(box,['U schwebt','Q = mgd/U','Q / e']);const info=animInfo(box);
+  const Us=()=>m*g*dd/(n*e);
+  animSlider(d,'Spannung',0,700,1,U,w=>'U = '+phN(w,0)+' V',w=>{U=w});
+  const d2=animCtl(box);animBtn(d2,'Neues Tröpfchen',()=>{n=1+Math.floor(Math.random()*5);y=0;v=0;info.textContent='Ein neues Tröpfchen. Finde die Schwebespannung.'});
+  animBtn(d2,'Eintragen',()=>{const Q=m*g*dd/U;tab.add([phN(U,0)+' V',Q.toExponential(2).replace('e-','·10⁻').replace('.',',')+' C',phN(Q/e,2)]);const k=Q/e;info.textContent=Math.abs(k-Math.round(k))<0.08?'Q / e ≈ '+Math.round(k)+': ein ganzzahliges Vielfaches der Elementarladung.':'Q / e = '+phN(k,2)+': Das Tröpfchen schwebt noch nicht genau. Spannung nachstellen.'});
+  animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{const a=(n*e*U/dd-m*g)/m;/* Stokes-Dämpfung */v+=a*dt*0.00002;v*=0.9;y+=v*dt*4000;if(y>60){y=60;v=0}if(y<-60){y=-60;v=0}
+    const schwebt=Math.abs(U-Us())/Us()<0.015;x.clearRect(0,0,560,300);
+    x.fillStyle='#c0392b';x.fillRect(120,60,320,10);aTxt(x,'+',110,70,{s:16,b:1});x.fillStyle='#1f4e9e';x.fillRect(120,230,320,10);aTxt(x,'−',110,242,{s:16,b:1});
+    aTxt(x,'d = 5 mm',450,150,{s:12,c:'#555'});x.strokeStyle='#ddd';for(let i=0;i<7;i++){const px=150+i*45;x.beginPath();x.moveTo(px,75);x.lineTo(px,225);x.stroke()}
+    /* Fadenkreuz */
+    x.strokeStyle='#bbb';x.setLineDash([4,4]);x.beginPath();x.moveTo(200,150);x.lineTo(360,150);x.stroke();x.setLineDash([]);
+    x.fillStyle='#f9a825';x.beginPath();x.arc(280,150-y,7,0,7);x.fill();aTxt(x,'−',280,154-y,{s:11,b:1,a:'center',c:'#333'});
+    const Fg=20,Fe=20*U/Us();x.strokeStyle='#6a1b9a';x.lineWidth=2.5;x.beginPath();x.moveTo(280,150-y);x.lineTo(280,150-y+Fg);x.stroke();aTxt(x,'F_G',288,150-y+Fg,{s:11,c:'#6a1b9a'});
+    x.strokeStyle='#2e7d32';x.beginPath();x.moveTo(280,150-y);x.lineTo(280,150-y-Math.min(60,Fe));x.stroke();aTxt(x,'F_el',288,150-y-Math.min(60,Fe),{s:11,c:'#2e7d32'});
+    aTxt(x,'U = '+phN(U,0)+' V',30,120,{s:14,b:1});aTxt(x,schwebt?'schwebt!':U>Us()?'steigt':'sinkt',30,145,{s:14,c:schwebt?'#2e7d32':'#c0392b',b:1});
+    aTxt(x,'Mikroskopbild',280,280,{s:11,a:'center',c:'#777'})})}};
