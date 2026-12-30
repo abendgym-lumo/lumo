@@ -6544,7 +6544,7 @@
    {
     "typ": "text",
     "titel": "Mit Technologie",
-    "text": "Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Werte | w := {0, 3, 6} | w:={0,3,6} |\n| Wahrscheinlichkeiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |\n| Erwartungswert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) |\n| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) |\n\nMan erhält E(X) = m = 2 und V(X) = 5."
+    "text": "Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Werte | w := {0, 3, 6} | w:={0,3,6} |\n| Wahrschein­lich­keiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |\n| Erwartungs­wert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) |\n| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) |\n\nMan erhält E(X) = m = 2 und V(X) = 5."
    },
    {
     "typ": "aufgaben",
