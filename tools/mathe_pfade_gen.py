@@ -1769,6 +1769,8 @@ Man addiert die Wahrscheinlichkeiten aller Werte, die zum Ereignis gehören:
 
 [[Klick]]
 
+[[Bild zv-gegen5]]
+
 Addieren geht, das sind aber 8 Summanden:
 
 ~ P(X ≥ 5) = P(X = 5) + … + P(X = 12)
