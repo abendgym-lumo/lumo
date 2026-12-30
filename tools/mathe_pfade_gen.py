@@ -1516,27 +1516,34 @@ Man legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist do
 | Start am Boden | f(0) = 0 |
 | unten waagrecht | f′(0) = 0 |
 | oben 2 m hoch | f(4) = 2 |
-| oben waagrecht | f′(4) = 0 |""")
-
-# Johannes 30.12., 10:30: „Nicht durchrechnen -> Mit Technologie lösen in M6!“ Darum nur aufstellen, dann sofort GeoGebra/TI-Nspire.
-T('Gleichungssystem mit Technologie lösen',"""Die vier Gleichungen der Skaterampe gibt man so ein, wie sie in der Tabelle stehen. Das Lösen übernimmt die Technologie.
-
-**GeoGebra** (CAS)
-1. f(x) := a*x^3+b*x^2+c*x+d
-2. Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
-
-**TI-Nspire CAS**
-1. f(x):=a*x^3+b*x^2+c*x+d
-2. f1(x):=d(f(x),x) (f1 steht für f′)
-3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
-
-**Tipp:** Das Mal-Zeichen nie weglassen (a*x, nicht ax). Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
+| oben waagrecht | f′(4) = 0 |
 
 [[Klick]]
 
-Beide liefern a = −[[1 | 16]], b = [[3 | 8]], c = 0 und d = 0. Das Profil der Rampe ist also:
+Aus f(0) = 0 folgt d = 0. Aus f′(x) = 3a · x² + 2b · x + c und f′(0) = 0 folgt c = 0. Es bleiben nur zwei Gleichungen für a und b:
 
-~ f(x) = −[[1 | 16]] · x³ + [[3 | 8]] · x²""")
+~ I: a · 4³ + b · 4² = 2
+~ II: 3a · 4² + 2b · 4 = 0""")
+
+# Johannes 30.12., 10:30: „Nicht durchrechnen -> Mit Technologie lösen in M6!“ 10:37: „hybride Version“ (c = 0, d = 0 nutzen, nur I und II eintippen), der direkte CAS-Weg als Bemerkung.
+T('Gleichungssystem mit Technologie lösen',"""Die Gleichungen I und II der Skaterampe tippt man ein, das Lösen übernimmt die Technologie:
+
+• **GeoGebra (CAS):** Löse({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0}, {a, b})
+• **TI-Nspire CAS:** solve(a*4^3+b*4^2=2 and 3*a*4^2+2*b*4=0,{a,b})
+
+Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
+
+[[Klick]]
+
+Beide liefern a = −[[1 | 16]] und b = [[3 | 8]]. Das Profil der Rampe ist also:
+
+~ f(x) = −[[1 | 16]] · x³ + [[3 | 8]] · x²
+
+[[Klick]]
+
+**Bemerkung:** Man kann auch alle vier Bedingungen direkt eintippen, ohne vorher zu vereinfachen. Zuerst definiert man f(x):=a*x^3+b*x^2+c*x+d, am TI-Nspire auch f1(x):=d(f(x),x) für f′. Dann löst man:
+• **GeoGebra (CAS):** Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
+• **TI-Nspire CAS:** solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})""")
 
 T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen übersetzen**
 > | Eigenschaft des Graphen | Gleichung |
