@@ -510,7 +510,7 @@ Sieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 
 
 [[Klick]]
 
-Nein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]].""")
+Nein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den uns bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]].""")
 
 A('Übung 4', ['m7-ir-umformen', 'm7-ir-fehler'])
 
@@ -1728,7 +1728,7 @@ T('Worum geht es?', """Gesucht ist die grüne Fläche unter der Glockenkurve f(x
 
 [[Klick]]
 
-Nein. Zu e[[^−x²]] kann man keine Stammfunktion mit den bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.
+Nein. Zu e[[^−x²]] kann man keine Stammfunktion mit den uns bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.
 
 [[Klick]]
 
