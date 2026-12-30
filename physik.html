@@ -462,6 +462,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .graph{float:right;width:calc(82mm*var(--skb,1));max-width:none;margin:0 0 2mm 5mm}
 #skBlatt .graph svg{border:0;border-radius:0}
 #skBlatt .graph svg text{font-size:16px}
+#skBlatt .graph svg[aria-label^="Rechtwinkeliges Dreieck mit Winkel α: Ankathete"] text{font-size:13px}
 #skBlatt .isek-ctl,#skBlatt .isek-out{display:none}
 #skBlatt .lines{display:none}
 #skBlatt .ttab{margin:1.5mm 0;font-size:inherit}
@@ -570,6 +571,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto[data-n="fausfstrich"]~p:not(:has(+.plist)){break-after:auto!important}
 #skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
+/* M8: Merkbox schmal neben dem hohen Bild */
+#skBlatt .sk-foto.neben[data-n="einheitskreis"]+p+p+.merke,#skBlatt .sk-foto.neben[data-n="ableitung-kub"]+p+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}
@@ -4582,16 +4585,16 @@ ANIM.einheitskreis={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer
   animLoop(box,dt=>{if(!run)return;A+=dt*40;if(A>=360)A-=360;S.i.value=Math.round(A);if(S.i.nextSibling)S.i.nextSibling.textContent='α = '+Math.round(A)+'°';mal()})}};
 
 /* ---------- Sinusfunktion a · sin(b · x) mit Reglern (patch77) ---------- */
-ANIM.sinus={unter:'f(x) = a · sin(b · x): a ist die Amplitude, b die Anzahl der Schwingungen in [0; 2π], die Periode ist p = [[2π | b]]. In der Physik: y(t) = r · sin(ω · t) mit der Kreisfrequenz ω und der Periodendauer T = [[2π | ω]]. Grau gestrichelt: sin(x) zum Vergleich.',init(box){
+ANIM.sinus={unter:'f(t) = r · sin(ω · t): Die orange Strecke ist die Periode T. Grau gestrichelt: sin(t) zum Vergleich.',init(box){
   box.classList.add('par');let a=2,b=1,ref=true;const P2=2*Math.PI;
-  const G={x:'x',y:'f(x)',xmin:0,xmax:2*P2,ymin:-4.2,ymax:4,xstep:1,ystep:1,xticks:[0,Math.PI,P2,3*Math.PI,2*P2],xlab:['0','π','2π','3π','4π'],yticks:[-3,-2,-1,0,1,2,3]};
+  const G={x:'t',y:'f(t)',xmin:0,xmax:2*P2,ymin:-4.2,ymax:4,xstep:1,ystep:1,xticks:[0,Math.PI,P2,3*Math.PI,2*P2],xlab:['0','π','2π','3π','4π'],yticks:[-3,-2,-1,0,1,2,3]};
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d ok';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
   const d=animCtl(box);d.classList.add('par-sl');
-  const S={a:animSlider(d,'Parameter a',-3,3,0.5,a,v=>'a = '+ekZ(v),v=>{a=v;mal()}),b:animSlider(d,'Parameter b',0.5,4,0.5,b,v=>'b = '+ekZ(v),v=>{b=v;mal()})};
-  const d1=animCtl(box);animChk(d1,'sin(x) zum Vergleich',ref,v=>{ref=v;mal()});
+  const S={a:animSlider(d,'Amplitude r',0.5,3,0.5,a,v=>'r = '+ekZ(v),v=>{a=v;mal()}),b:animSlider(d,'Parameter ω',0.5,4,0.5,b,v=>'ω = '+ekZ(v),v=>{b=v;mal()})};
+  const d1=animCtl(box);animChk(d1,'sin(t) zum Vergleich',ref,v=>{ref=v;mal()});
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
-  [['sin(x)',1,1],['2 · sin(x)',2,1],['sin(2x)',1,2],['−sin(x)',-1,1],['3 · sin(0,5x)',3,0.5]].forEach(([t,A,B])=>animBtn(d2,t,()=>{S.a.set(A);S.b.set(B)}).setAttribute('aria-label','Beispiel f(x) = '+t));
+  [['sin(t)',1,1],['2 · sin(t)',2,1],['sin(2 · t)',1,2],['3 · sin(0,5 · t)',3,0.5]].forEach(([t,A,B])=>animBtn(d2,t,()=>{S.a.set(A);S.b.set(B)}).setAttribute('aria-label','Beispiel f(t) = '+t));
   const gcd=(u,v)=>v?gcd(v,u%v):u;
   const piF=(z,n)=>{const k=gcd(z,n);z/=k;n/=k;return(z===1?'':z)+'π'+(n===1?'':'/'+n)};
   const anz=b=>b===0.5?'eine halbe Schwingung':b===1?'eine Schwingung':ekZ(b)+' Schwingungen';
@@ -4600,12 +4603,12 @@ ANIM.sinus={unter:'f(x) = a · sin(b · x): a ist die Amplitude, b die Anzahl de
     const p=P2/b,M=[];const n2=Math.round(2*b);/* p = 2π : b = 4π : (2b) */
     const pt=piF(4,n2);
     if(a){const xm=(a>0?Math.PI/2:3*Math.PI/2)/b;M.push({x:xm,y:Math.abs(a),t:'höchster Wert '+ekZ(Math.abs(a)),pos:'or'});
-      if(p<=G.xmax+1e-9){const yb=-Math.abs(a)-0.45;K.push({p:[[0,yb],[p,yb]],farbe:'#e67e22',strich:''},{p:[[p,yb-0.18],[p,yb+0.18]],farbe:'#e67e22',strich:''},{p:[[0,yb-0.18],[0,yb+0.18]],farbe:'#e67e22',strich:''});M.push({x:p/2,y:yb,t:'p = '+pt,pos:'u',punkt:false})}}
+      if(p<=G.xmax+1e-9){const yb=-Math.abs(a)-0.45;K.push({p:[[0,yb],[p,yb]],farbe:'#e67e22',strich:''},{p:[[p,yb-0.18],[p,yb+0.18]],farbe:'#e67e22',strich:''},{p:[[0,yb-0.18],[0,yb+0.18]],farbe:'#e67e22',strich:''});M.push({x:p/2,y:yb,t:'T = '+pt,pos:'u',punkt:false})}}
     gd.innerHTML=graphSVG({...G,kurven:K,marken:M});
-    const term=(a===1?'':a===-1?'−':ekZ(a)+' · ')+'sin('+(b===1?'':ekZ(b)+' · ')+'x)';
-    pf.textContent=a?'f(x) = '+term:'f(x) = 0';
+    const term=(a===1?'':a===-1?'−':ekZ(a)+' · ')+'sin('+(b===1?'':ekZ(b)+' · ')+'t)';
+    pf.textContent=a?'f(t) = '+term:'f(t) = 0';
     ps.textContent=a<0?'a ist negativ: Der Graph ist an der x-Achse gespiegelt.':a===0?'a = 0: Die Funktion ist überall 0.':'';ps.hidden=!ps.textContent;
-    pd.textContent=a?'Amplitude '+ekZ(Math.abs(a))+': Der Graph geht von '+ekZ(-Math.abs(a))+' bis '+ekZ(Math.abs(a))+'. b = '+ekZ(b)+': In [0; 2π] '+(b>1?'liegen ':'liegt ')+anz(b)+'. Periode p = 2π : '+ekZ(b)+' = '+pt+' ≈ '+ekZ(p)+' (orange Strecke).':'Ohne Amplitude gibt es keine Welle.'}
+    pd.textContent=a?'Amplitude '+ekZ(Math.abs(a))+': Der Graph geht von '+ekZ(-Math.abs(a))+' bis '+ekZ(Math.abs(a))+'. ω = '+ekZ(b)+': In [0; 2π] '+(b>1?'liegen ':'liegt ')+anz(b)+'. Periode T = 2π : '+ekZ(b)+' = '+pt+' ≈ '+ekZ(p)+' (orange Strecke).':'Ohne Amplitude gibt es keine Welle.'}
   mal()}};
 
 /* ---------- Steigung und Steigungswinkel (patch79): k = tan φ, Steigungsdreieck mit Δx = 1 ---------- */
@@ -4625,7 +4628,7 @@ ANIM.steigung={unter:'Gerade mit der Steigung k und Steigungsdreieck (Δx = 1, �
   const Ln=(a,b,c,w,da)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${da?` stroke-dasharray="${da}"`:''}/>`;
   function mal(){const ks=Math.abs(k)<1e-9?0:k,u=Math.min(170,165/Math.max(Math.abs(ks),0.001)),A=[O[0]+u,O[1]],B=[O[0]+u,O[1]-ks*u];let o='';
     o+=`<defs><clipPath id="stclip"><rect x="2" y="2" width="${W-4}" height="${H-4}"/></clipPath></defs>`;
-    o+=Ln([10,O[1]],[W-14,O[1]],'#444',1.6)+Ln([O[0],H-10],[O[0],12],'#444',1.6)+`<path d="M${W-8} ${O[1]} l-11 -5.5 v11 Z M${O[0]} 6 l-5.5 11 h11 Z" fill="#444"/>`+T(W-10,O[1]+22,'x',{a:'end',b:false,s:16})+T(O[0]-10,20,'y',{a:'end',b:false,s:16});
+    o+=Ln([10,O[1]],[W-14,O[1]],'#444',1.6)+Ln([O[0],H-10],[O[0],12],'#444',1.6)+`<path d="M${W-8} ${O[1]} l-11 -5.5 v11 Z M${O[0]} 6 l-5.5 11 h11 Z" fill="#444"/>`+T(W-10,O[1]+22,'x',{a:'end',b:false,s:16})+T(O[0]+12,20,'y',{a:'start',b:false,s:16});
     const L=900,dx=1/Math.hypot(1,ks),dy=ks/Math.hypot(1,ks);o+=`<g clip-path="url(#stclip)">${Ln([O[0]-dx*L,O[1]+dy*L],[O[0]+dx*L,O[1]-dy*L],'#1e8449',4)}</g>`;
     if(Math.abs(ks)>0.02){o+=`<polygon points="${O.map(f1)} ${A.map(f1)} ${B.map(f1)}" fill="rgba(31,78,158,.06)"/>`;o+=wBogen(O,A,B,{t:'φ',r:52,s:18});if(Math.abs(ks)>0.2)o+=wRecht(A,O,B)}
     o+=Ln(O,A,'#1f4e9e',5);if(Math.abs(ks)>0.02)o+=Ln(A,B,'#c0392b',5);
@@ -6439,7 +6442,7 @@ function bmBaum(o){const T=o.T||48,B=o.B||300,x0=o.x0||28,dx=o.dx||150,fs=o.fs||
   (o.kopf||[]).forEach((t,i)=>{s+=svgT(x0+(i+0.5)*dx,T-24,t,{s:13,a:'middle',c:'#555'})});
   if(o.endKopf)s+=svgT(x0+(o.kopf||[]).length*dx+(o.endX||30),T-24,o.endKopf,{s:13,c:'#555'});
   const lab=(k,col,b)=>svgT(k.x,k.y+5,k.t,{s:k.stub?fs-1:fs+1,a:'middle',b,c:col});
-  const ast=(a,k)=>{const x1=a.d===0?a.x+6:a.x+13,x2=k.x-13,y1=a.y,y2=k.y,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:'#7f8c8d';
+  const ast=(a,k)=>{const x1=a.d===0?a.x+6:a.x+13,x2=k.x-13,y1=a.y,y2=k.y,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:k.ast||'#7f8c8d';
     s+=svgL(x1,y1,k.stub?x1+(x2-x1)*0.82:x2,k.stub?y1+(y2-y1)*0.82:y2,col,hl?3.6:1.8,k.stub?'5 5':'');
     if(k.p!=null){const mx=(x1+x2)/2,my=(y1+y2)/2,auf=y2<y1-2,ab=y2>y1+2,pc=k.stub?'#7f8c8d':hl?BM_HL:'#222';
       if(Array.isArray(k.p)){const cy=auf?my-16:ab?my+16:my-22,cx=mx+(auf?-10:ab?-10:0);s+=svgFr(cx,cy,k.p[0],k.p[1],{s:14,c:pc,b:hl?1:0})}
@@ -7766,9 +7769,9 @@ function bmBaumAb(o){const L=o.L??120,R=o.R??540,y0=o.y0??40,dy=o.dy??80,fs=o.fs
   pos(o.wurzel,0);let s='';
   (o.kopf||[]).forEach((t,i)=>{s+=svgT(kx,y0+(i+1)*dy+5,t,{s:13,a:ka,c:'#555'})});
   if(o.endKopf)s+=svgT(kx,y0+tief*dy+eD+5,o.endKopf,{s:13,a:ka,c:'#555'});
-  const ast=(a,k)=>{const y1=a.y+(a.d===0?6:12),y2=k.y-15,x1=a.x,x2=k.x,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:'#7f8c8d';
+  const ast=(a,k)=>{const y1=a.y+(a.d===0?6:12),y2=k.y-15,x1=a.x,x2=k.x,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:k.ast||'#7f8c8d';
     s+=svgL(x1,y1,k.stub?x1+(x2-x1)*0.82:x2,k.stub?y1+(y2-y1)*0.82:y2,col,hl?3.6:1.8,k.stub?'5 5':'');
-    if(k.p!=null){const mx=(x1+x2)/2,my=(y1+y2)/2,ri=x2>x1+2?1:x2<x1-2?-1:1,pc=k.stub?'#7f8c8d':hl?BM_HL:'#222',kk=(x2-x1)/((y2-y1)||1),fr=Array.isArray(k.p);
+    if(k.p!=null){const mx=(x1+x2)/2,my=(y1+y2)/2,ri=x2>x1+2?1:x2<x1-2?-1:1,pc=k.stub?'#7f8c8d':hl?BM_HL:k.ast||'#222',kk=(x2-x1)/((y2-y1)||1),fr=Array.isArray(k.p);
       /* Beschriftung neben den Ast setzen, ohne ihn zu berühren: Kasten hw × hh, Abstand 5 */
       const hw=fr?(Math.max(String(k.p[0]).length,String(k.p[1]).length)*14*0.56+8)/2:String(k.p).length*14*0.28,hh=fr?17:8,cy=my-(fr?0:2);
       const X=y=>mx+kk*(y-my),lo=Math.min(X(cy-hh),X(cy+hh)),hi=Math.max(X(cy-hh),X(cy+hh)),cx=ri<0?lo-hw-5:hi+hw+5;
@@ -11726,7 +11729,7 @@ const newBild=neu=>{const X=x=>50+(x+2.5)*98,Y1=y=>114-y*22,Y2=y=>340-y*22,f=x=>
   return s};
 const BILDER={
  /* patch177: Glücksrad für das faire Spiel in M8 */
- 'm8-rad-fair':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
+ 'm8-rad-fair':{neben:true,w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
  zimmer:{neben:true,w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. Die Lampe ist im Punkt L an der Decke.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
@@ -12026,6 +12029,17 @@ const BILDER={
  /* M3 Potenzfunktionen (patch159) */
  'pot-tab':{w:264,h:236,neben:true,alt:'Tabelle r = 1, 2, 3 (in dm) und V(r) = 4,19, 33,51, 113,10 (in Liter). Pfeile von r = 1 aus: r mal 2, dann V mal 8 (rot); r mal 3, dann V mal 27 (grün).',svg:()=>potBild('tab')},
  'pot-schnee':{w:350,h:180,neben:true,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm.',svg:()=>potBild('schnee')},
+/* patch600 */
+ 'm8-typen':{w:350,h:478,neben:true,alt:'Sechs Funktionstypen: linear (Gerade), quadratisch (Parabel), indirekt proportional (Hyperbel), exponentielles Wachstum, exponentielle Abnahme und Sinusfunktion.',svg:()=>{let s='';
+  const L=[['linear','k · x + d',x=>0.6*x+0.7],['quadratisch','a · x² + b · x + c',x=>0.7*x*x-0.8*x-1.2],['indirekt proportional','c : x',x=>1/x,1],['exponentiell, a > 1','c · aˣ',x=>0.8*Math.pow(1.8,x)],['exponentiell, 0 < a < 1','c · aˣ',x=>0.8*Math.pow(0.55,x)],['Sinusfunktion','r · sin(ω · x)',x=>1.5*Math.sin(2.6*x)]];
+  L.forEach(([t1,t2,f,hyp],j)=>{const c=j%2,r=Math.floor(j/2),tx=12+c*176+72,oy=70+r*158,F=lfAx({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:oy+52,gx:1,gy:1,lab:false,xn:'',yn:'',fs:11}),X=F.X,Y=F.Y;
+   s+=F.s;if(hyp)s+=qfKurve(X,Y,f,-2.4,-0.05,-2.6,2.6,{c:QF_B})+qfKurve(X,Y,f,0.05,2.4,-2.6,2.6,{c:QF_B});else s+=qfKurve(X,Y,f,-2.4,2.4,-2.6,2.6,{c:QF_B});
+   s+=trTx(tx,oy+68,t1,{s:12,c:'#222',b:true})+trTx(tx,oy+84,t2,{s:12,c:'#555',b:false})});return s}},
+ 'm8-ziehen':{neben:true,w:420,h:270,alt:'Baumdiagramm für zwei Züge ohne Zurücklegen aus 3 roten und 2 blauen Kugeln. Erste Stufe: rot 3 Fünftel, blau 2 Fünftel. Nach rot: rot 2 Viertel, blau 2 Viertel. Nach blau: rot 3 Viertel, blau 1 Viertel. Pfadwahrscheinlichkeiten 6, 6, 6 und 2 Zwanzigstel.',
+  svg(){const R=(p,c,e)=>bmK('r',p,c,{ast:'#c0392b',col:'#c0392b',...(e?{end:e}:{})}),B=(p,c,e)=>bmK('b',p,c,{ast:'#1f4e9e',col:'#1f4e9e',...(e?{end:e}:{})});
+   return bmBaumAb({L:72,R:416,y0:26,dy:84,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:36,
+    wurzel:{c:[R(['3','5'],[R(['2','4'],null,['6','20']),B(['2','4'],null,['6','20'])]),B(['2','5'],[R(['3','4'],null,['6','20']),B(['1','4'],null,['2','20'])])]}})}},
+/* ende patch600 */
  'pot-typen':{w:350,h:478,neben:true,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
  'pot-pizza':{w:350,h:300,neben:true,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 6 € für 20 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
  'pot-zentri':{w:350,h:186,neben:true,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
@@ -14271,10 +14285,6 @@ const SK_KURZ = {
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
   ],
-  'v-m8-trigonometrie': [
-    '**Schieb an α.** ',
-    ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
-  ],
   'v-m6-ableitungsregeln': [
     ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
     '¶Zieh P an verschiedene Stellen und vergleiche',
@@ -14354,15 +14364,8 @@ const SK_KURZ = {
     ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
     '¶Probier alle drei Fälle aus'
   ],
-  'v-m8-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
-  ],
-  'v-m8-quadratisch': [
-    '**Schieb an a.** ',
-    ['**Schieb an c.** Was ändert sich?', 'Was ändert sich, wenn man c verändert?'],
-    ['**Setz b = 0.** Was fällt dir auf?', 'Was gilt für b = 0?'],
-    ' Achte beim Schieben auf das farbige Feld.',
-    ['Kontrolle mit den Reglern auf der Folie davor: a = 1', 'Hier ist a = 1']
+  'v-m8-wahrscheinlichkeit': [
+    'Simuliere viele Tests und vergleiche die Säulen mit der Formel.'
   ],
   'v-ph2-bindung': [
     [' Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.', ' Die vier Teilchen kommen auf eine Waage und werden dann verbunden.']
@@ -14473,12 +14476,10 @@ const SK_FOTO = {
   boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
-  'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
-  'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
-  'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },
-  'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
+  'nv8-glocke': { neben: true, sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
+  'nv8-rechner': { neben: true, k: 'links von a', sl: [498], t: 'Mehlpackungen mit μ = 500 g und σ = 4 g. Grün: die Fläche links von a = 498 g.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
-  'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
+  'ableitung-kub': { neben: true, k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
@@ -14525,6 +14526,8 @@ const SK_FOTO = {
   nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
+  steigung: { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
+  sinus: { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },

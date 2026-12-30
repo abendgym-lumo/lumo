@@ -2,8 +2,8 @@
  {
   "id": "pk-m8-zahlen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Zahlen, Terme und Formeln",
   "beschr": "Passt zum Lernpfad „Zahlen, Terme und Formeln“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -12,81 +12,83 @@
    "m8-ag-hue-formel",
    "m8-ag-hue-term-kosten",
    "m8-ag-hue-umformung",
+   "m8-ag-term-prozent",
+   "m8-ag-zahlen-tr-bmi",
    "m8-ag-pk-batterien",
-   "m8-ag-pk-kegel"
+   "m8-ag-pk-kegel",
+   "m8-ag-zahlen-tr-anhalteweg"
   ]
  },
  {
   "id": "pk-m8-gleichungen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Lineare Gleichungen und Ungleichungen",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungen und Ungleichungen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
+  "titel": "Übung: Lineare Gleichungen, Ungleichungen und Gleichungssysteme",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen, Ungleichungen und Gleichungssysteme“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-g-schritt",
    "m8-ag-hue-gl-kontext",
    "m8-ag-hue-intervall",
    "m8-ag-hue-faelle-zuord",
+   "m8-ag-lgs-theater",
+   "m8-ag-hue-lgs-zuord",
+   "m8-ag-lgs-tr-tarife",
+   "m8-ag-lgs-param",
+   "m8-ag-pk-ungl-param",
+   "m8-ag-pk-lgs-param",
    "m8-ag-pk-pizza",
-   "m8-ag-pk-ungl-param"
+   "m8-ag-pk-weinhandel"
   ]
  },
  {
   "id": "pk-m8-funktionen",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Neu: zwei Typ-1-Aufgaben zum Überblick über die Funktionstypen (FA 1.9). Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 5,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Funktionen und lineare Funktionen",
   "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-lf-graph",
+   "m8-fa-funktion-2aus5",
    "m8-fa-hue-kerze",
    "m8-fa-hue-kd-zuord",
    "m8-fa-hue-mehrere",
-   "m8-fa-pk-typen-zuord",
+   "m8-fa-lin-tabelle",
+   "m8-fa-prop",
+   "m8-fa-lin-param-zuord",
    "m8-fa-pk-typ-verdopplung",
    "m8-fa-pk-temperatur",
-   "m8-fa-pk-lin-param"
-  ]
- },
- {
-  "id": "pk-m8-lgs",
-  "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Lineare Gleichungssysteme",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungssysteme“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
-  "aufgaben": [
-   "m8-ag-hue-lgs-kontext",
-   "m8-fa-hue-schnitt-rechnen",
-   "m8-ag-hue-lgs-geo",
-   "m8-ag-hue-lgs-zuord",
-   "m8-ag-pk-weinhandel",
-   "m8-ag-pk-lgs-param"
+   "m8-fa-pk-lin-param",
+   "m8-fa-fkt-tr-temperatur"
   ]
  },
  {
   "id": "pk-m8-quadratisch",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu: Typ-1-Aufgabe zur Gültigkeit eines Modells (FA 1.7). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 4,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Quadratische Gleichungen und Funktionen",
   "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-qg-diskr",
    "m8-ag-hue-qg-text",
+   "m8-ag-qg-nullst",
    "m8-ag-hue-qg-vieta",
+   "m8-ag-qg-faelle-2aus5",
+   "m8-fa-qf-zuord-m",
    "m8-fa-pk-wurf-modell",
+   "m8-ag-pk-qg-param",
+   "m8-fa-kontext-blobbing",
    "m8-fa-pk-steinwurf",
-   "m8-ag-pk-qg-param"
+   "m8-fa-qf-tr-eis"
   ]
  },
  {
   "id": "pk-m8-polynome",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu: zwei Typ-1-Aufgaben zum Wechsel zwischen Tabelle und Graph (FA 4.2). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 4,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Potenz- und Polynomfunktionen",
   "beschr": "Passt zum Lernpfad „Potenz- und Polynomfunktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -94,51 +96,64 @@
    "m8-fa-hue-poly-graph",
    "m8-fa-hue-wuerfel",
    "m8-fa-hue-poly-nullst",
+   "m8-fa-pot-ab",
+   "m8-fa-pot-zuord-m",
    "m8-fa-pk-poly-tabelle",
    "m8-fa-pk-poly-graph-werte",
+   "m8-fa-pk-poly-param",
    "m8-fa-pk-schaukelstuhl",
-   "m8-fa-pk-poly-param"
+   "m8-fa-kontext-bus"
   ]
  },
  {
   "id": "pk-m8-exponential",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Neu: Typ-1-Aufgabe zum Arbeiten mit einem Modell (FA 1.7). Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 5,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Passt zum Lernpfad „Exponentialfunktionen, Wachstum und Zerfall“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-exp-graph",
+   "m8-fa-exp-erkennen",
    "m8-fa-hue-exp-bakterien",
    "m8-fa-hue-exp-relativ",
+   "m8-fa-exp-eform",
+   "m8-fa-exp-verdopplung",
+   "m8-fa-exp-eig-2aus5",
    "m8-fa-pk-tee-modell",
-   "m8-fa-hue-exp-t2",
-   "m8-fa-pk-vitamin",
    "m8-fa-pk-exp-param",
-   "m8-fa-pk-exp-c14"
+   "m8-fa-pk-exp-c14",
+   "m8-fa-hue-exp-t2",
+   "m8-fa-pk-vitamin"
   ]
  },
  {
   "id": "pk-m8-vektoren",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: ohne „Ortsvektor“ in einer Rückmeldung der Glaspyramide. Fassung 3: Schreibweise wie in M4 (Spaltenvektoren), Glaspyramide ohne Winkelformel (der Maturakatalog verlangt beim Skalarprodukt geometrisch nur a · b = 0). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 5,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Vektoren und Geraden",
   "beschr": "Passt zum Lernpfad „Vektoren und Geraden“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-ger-param",
    "m8-ag-hue-vek-laenge",
+   "m8-ag-vek-normal-a",
+   "m8-ag-vek-parallelogramm",
    "m8-ag-hue-vek-zuord",
+   "m8-ag-ger-lage",
    "m8-ag-hue-ger-normalform",
+   "m8-ag-vek-tr-kurse",
+   "m8-ag-pk-ger-param",
+   "m8-ag-ger-tr-faehre",
    "m8-ag-pk-pyramide",
-   "m8-ag-pk-ger-param"
+   "m8-ag-kontext-billard"
   ]
  },
  {
   "id": "pk-m8-trigonometrie",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu: Typ-1-Aufgabe zur Ableitung der Sinusfunktion (FA 6.6). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 4,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Trigonometrie und Sinusfunktion",
   "beschr": "Passt zum Lernpfad „Trigonometrie und Sinusfunktion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -154,8 +169,8 @@
  {
   "id": "pk-m8-ableitung",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu: Typ-1-Aufgabe Ebbe und Flut mit der Ableitung des Sinus (FA 6.6). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 4,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Änderungsraten und Ableitung",
   "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -164,32 +179,35 @@
    "m6-ar-st-2aus5",
    "m6-w-deuten",
    "m6-ae-bevoelkerung",
+   "m8-an-pk-dq-param",
    "m8-fa-pk-gezeiten",
-   "m8-an-pk-autofahrt",
-   "m8-an-pk-dq-param"
+   "m8-an-pk-autofahrt"
   ]
  },
  {
   "id": "pk-m8-kurvendiskussion",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Kurvendiskussion",
   "beschr": "Passt zum Lernpfad „Kurvendiskussion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-d-graph-achsen",
    "m8-an-hue-wende",
    "m8-an-hue-fstrich-tab",
+   "m8-an-vzw-luecke",
+   "m8-an-stamm-graph",
+   "m8-an-pk-kd-param",
+   "m8-an-kd-tr-medikament",
    "m6-t2-rad",
-   "m8-an-pk-skatepark",
-   "m8-an-pk-kd-param"
+   "m8-an-pk-skatepark"
   ]
  },
  {
   "id": "pk-m8-integral",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Integral",
   "beschr": "Passt zum Lernpfad „Integral“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -197,23 +215,27 @@
    "m8-an-hue-int-weg",
    "m8-an-hue-stamm-zuord",
    "m8-an-pk-int-deuten",
+   "m8-an-int-param",
+   "m8-an-pk-int-param",
    "m8-an-hue-int-t2",
-   "m8-an-pk-silo",
-   "m8-an-pk-int-param"
+   "m8-an-pk-silo"
   ]
  },
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "v": 4,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Beschreibende Statistik",
   "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-stat-median",
+   "m8-ws-mittel-median",
    "m8-ws-hue-boxplot-luecke",
-   "m8-ws-pk-histo",
+   "m8-ws-tr-lauf",
    "m8-ws-pk-fehlend",
    "m8-ws-pk-streuung",
+   "m8-ws-tr-verspaetung",
    "m8-ws-pk-t2-kurse",
    "m8-ws-pk-t2-param"
   ]
@@ -221,24 +243,28 @@
  {
   "id": "pk-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 1,
-  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "v": 2,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
+   "m8-ws-kc-erw",
+   "m6-kb-st-folgen",
    "m6-b-hoechstens",
-   "m6-t2-raten",
    "m8-ws-pk-wuerfel",
-   "m8-ws-pk-mindestens"
+   "m8-ws-pk-mindestens",
+   "m8-ws-tr-ampeln",
+   "m8-ws-kontext-heuschnupfen",
+   "m8-ws-tr-flug"
   ]
  },
  {
   "id": "pk-m8-normalverteilung",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Normalverteilung",
   "beschr": "Passt zum Lernpfad „Normalverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -246,9 +272,12 @@
    "m8-ws-hue-nv-intervall",
    "m8-ws-hue-nv-graph",
    "m8-ws-hue-nv-luecke",
+   "m8-ws-nv-2aus5",
+   "m8-ws-pk-nv-param",
+   "m8-ws-nv-tr-becher",
+   "m8-ws-kontext-led",
    "m8-ws-hue-nv-t2",
-   "m8-ws-pk-broetchen",
-   "m8-ws-pk-nv-param"
+   "m8-ws-pk-broetchen"
   ]
  },
  {

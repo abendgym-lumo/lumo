@@ -41,6 +41,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .graph{float:right;width:calc(82mm*var(--skb,1));max-width:none;margin:0 0 2mm 5mm}
 #skBlatt .graph svg{border:0;border-radius:0}
 #skBlatt .graph svg text{font-size:16px}
+#skBlatt .graph svg[aria-label^="Rechtwinkeliges Dreieck mit Winkel α: Ankathete"] text{font-size:13px}
 #skBlatt .isek-ctl,#skBlatt .isek-out{display:none}
 #skBlatt .lines{display:none}
 #skBlatt .ttab{margin:1.5mm 0;font-size:inherit}
@@ -149,6 +150,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto[data-n="fausfstrich"]~p:not(:has(+.plist)){break-after:auto!important}
 #skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
+/* M8: Merkbox schmal neben dem hohen Bild */
+#skBlatt .sk-foto.neben[data-n="einheitskreis"]+p+p+.merke,#skBlatt .sk-foto.neben[data-n="ableitung-kub"]+p+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben~.merke:has(.gneben svg[viewBox^="0 0 300"]){clear:both}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}

@@ -38,10 +38,6 @@ const SK_KURZ = {
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
   ],
-  'v-m8-trigonometrie': [
-    '**Schieb an α.** ',
-    ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
-  ],
   'v-m6-ableitungsregeln': [
     ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
     '¶Zieh P an verschiedene Stellen und vergleiche',
@@ -121,15 +117,8 @@ const SK_KURZ = {
     ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
     '¶Probier alle drei Fälle aus'
   ],
-  'v-m8-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
-  ],
-  'v-m8-quadratisch': [
-    '**Schieb an a.** ',
-    ['**Schieb an c.** Was ändert sich?', 'Was ändert sich, wenn man c verändert?'],
-    ['**Setz b = 0.** Was fällt dir auf?', 'Was gilt für b = 0?'],
-    ' Achte beim Schieben auf das farbige Feld.',
-    ['Kontrolle mit den Reglern auf der Folie davor: a = 1', 'Hier ist a = 1']
+  'v-m8-wahrscheinlichkeit': [
+    'Simuliere viele Tests und vergleiche die Säulen mit der Formel.'
   ],
   'v-ph2-bindung': [
     [' Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.', ' Die vier Teilchen kommen auf eine Waage und werden dann verbunden.']
@@ -240,12 +229,10 @@ const SK_FOTO = {
   boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
-  'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
-  'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
-  'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },
-  'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
+  'nv8-glocke': { neben: true, sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
+  'nv8-rechner': { neben: true, k: 'links von a', sl: [498], t: 'Mehlpackungen mit μ = 500 g und σ = 4 g. Grün: die Fläche links von a = 498 g.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
-  'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
+  'ableitung-kub': { neben: true, k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
@@ -292,6 +279,8 @@ const SK_FOTO = {
   nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
+  steigung: { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
+  sinus: { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
   parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
