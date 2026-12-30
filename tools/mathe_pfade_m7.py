@@ -877,9 +877,10 @@ Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du: Fläche
 Beim Verschieben bleibt auch f(x) − g(x) gleich. Darum gilt die Formel auch, wenn ein Teil der Fläche unter der x-Achse liegt.
 
 > **Fläche zwischen zwei Graphen**
-> a und b sind benachbarte Schnittstellen, der Graph von f liegt dazwischen oben. Nullstellen spielen keine Rolle.
+> a und b sind benachbarte Schnittstellen. Dazwischen liegt f oben (Oberfunktion) und g unten (Unterfunktion). Nullstellen spielen keine Rolle.
 > ~~
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
+> **Oberfunktion − Unterfunktion**
 > ~~
 > [[Skizze fb-zwischen]]""")
 
@@ -894,7 +895,7 @@ T('Das Logo berechnen', """[[Grafik 1]]
 
 [[Klick]]
 
-**Differenz:** f liegt oben, denn f(0) = 4 und g(0) = −2.
+**Oberfunktion − Unterfunktion:** f liegt oben, denn f(0) = 4 und g(0) = −2.
 
 ~ f(x) − g(x) = 4 − x² − (0,5x² − 2)
 ~ = 4 − x² − 0,5x² + 2
@@ -926,7 +927,7 @@ T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x sch
 
 [[Klick]]
 
-Bei 0 wechselt der obere Graph. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.
+Bei 0 wechselt die Oberfunktion. Links ist f(x) − g(x) positiv, rechts negativ, die Teile heben sich auf.
 
 > **Mehr als zwei Schnittstellen**
 > An allen Schnittstellen teilen, jedes Teilintegral von f − g einzeln berechnen und die Beträge addieren.
@@ -992,14 +993,14 @@ A('Übung 4', ['m7-fb-drei', 'm7-fb-zusammen'])
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |
 | Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
-| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |
+| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, Oberfunktion − Unterfunktion |
 | Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
 | mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |
 | zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
 
 **Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).
 
-**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
+**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
