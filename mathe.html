@@ -904,8 +904,8 @@ const tanM=(F,p)=>{const h=1e-5;return Math.round((F(p+h)-F(p-h))/(2*h)*1e6)/1e6
 function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const p=opt&&opt.b!=null?+opt.b:+S.b,fp=F(p);if(!isFinite(fp))return'';const m=tanM(F,p);let o='';
   const lab=(x,y,t,anc,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" font-weight="bold" fill="${col||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`;
   let xa=x0,xb=x1;if(m){const u=p+(y0-fp)/m,w=p+(y1-fp)/m;xa=Math.max(x0,Math.min(u,w));xb=Math.min(x1,Math.max(u,w))}
-  const d=tanD(g,p,fp,m),q=p+d,fq=fp+m*d,v=S.var||'x',fn=S.fn||'f';
-  const TC=[],TK=[],OB=[],FS=[...gAlle(g,vals),x=>fp+m*(x-p)];
+  const d=tanD(g,p,fp,m),q=p+d,fq=fp+m*d,v=S.var||'x',fn=S.fn||'f';if(S.tk){xa=Math.max(xa,p-S.tk[0]);xb=Math.min(xb,q+S.tk[1])}
+  const TC=[],TK=[],OB=[],FS=[...gAlle(g,vals),x=>!S.tk||x>=xa&&x<=xb?fp+m*(x-p):NaN];
   if(xb>xa){o+=`<line x1="${X(xa).toFixed(1)}" y1="${Y(fp+m*(xa-p)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fp+m*(xb-p)).toFixed(1)}" stroke="#7d3c98" stroke-width="3"/>`;
     /* Beschriftung am Linienende, das weiter von P und vom Steigungsdreieck weg ist, auf der Seite ohne Kurve */
     const ends=[xa,xb].map(x=>({x,px:X(x),py:Y(fp+m*(x-p))}));const P0={x:X(p),y:Y(fp)},Q0={x:X(q),y:Y(fq)};
@@ -913,7 +913,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
     const L=Math.hypot(X(xb)-X(xa),Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))||1,ux=(X(xb)-X(xa))/L,uy=(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))/L,sg=e===ends[1]?-1:1;
     const cx=e.px+sg*ux*Math.min(52,L/3),cy=e.py+sg*uy*Math.min(52,L/3);const xm=x0+(cx-58)/(560-58-24)*(x1-x0);
     const below=F(xm)>=fp+m*(xm-p)-1e-9;let nx=-uy,ny=ux;if((ny>0)!==below){nx=-nx;ny=-ny}const dd=36*Math.abs(uy)+9*Math.abs(ux)+6;
-    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente y','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente y','middle']))})}
+    TC.push([cx+nx*dd,cy+ny*dd+5,'Tangente y','middle']);[0.12,0.88,0.25,0.75,0.4,0.6].forEach(f=>{const qx=X(xa)+(X(xb)-X(xa))*f,qy=Y(fp+m*(xa-p))+(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))*f;[1,-1].forEach(s=>TC.push([qx+s*nx*dd,qy+s*ny*dd+5,'Tangente y','middle']))});if(S.tk){const ax=X(xa),ay=Y(fp+m*(xa-p));TC.push([ax-8,ay+16,'Tangente y','end'],[ax+8,ay+24,'Tangente y','start'],[ax,ay+30,'Tangente y','middle'],[ax-8,ay-8,'Tangente y','end'])}}
   /* Nach rechts: erst waagrecht, dann senkrecht. Nach links (am rechten Rand): erst senkrecht, dann waagrecht, damit das Dreieck unter der Tangente liegt.
      Beschriftet werden Breite und Höhe von links nach rechts gelesen: Δx = |d|, Δf = m · |d| */
   const D=Math.abs(d),hy=d>0?fp:fq,vx=d>0?q:p;
@@ -9636,6 +9636,21 @@ const BANK=[
  fb:['Rechts von der Kostenkehre ist der Graph eine Linkskurve: Die Kosten steigen immer schneller.','Linkskurve heißt K″(x) > 0. K′(x) < 0 würde heißen, dass die Kosten fallen.'],
  hint:'Links von der Kostenkehre ist K eine Rechtskurve, rechts davon eine Linkskurve.',
  lsg:'Rechts von der Kostenkehre ist K linksgekrümmt, also K″(x) > 0.\nDie Grenzkosten steigen, die Kosten wachsen immer schneller: Der Kostenverlauf ist progressiv.'},
+/* Johannes 30.12., 01:07: „Die Übungen sind sehr kostenlastig … durch einen anderen Sachzusammenhang“ */
+{id:'m6-kd-bim-graph',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Straßenbahn zwischen zwei Haltestellen',text:'Eine Straßenbahn fährt von einer Haltestelle zur nächsten. Die Abbildung zeigt den zurückgelegten Weg s (t in Sekunden, s(t) in Metern). Die Wendestelle von s liegt bei t = 30. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Für 30 < t < 60 {{bremst die Straßenbahn|beschleunigt die Straßenbahn|fährt die Straßenbahn zurück}}, denn dort gilt {{s″(t) < 0|s″(t) > 0|s′(t) < 0}}.',
+ graph:{x:'t in s',y:'s(t) in m',xmin:0,xmax:60,xstep:10,ymin:0,ymax:600,ystep:100,kurven:[{name:'s',f:'x^2/2-x^3/180',von:0,bis:60}],marken:[{x:30,y:300,t:'W',pos:'r'}]},
+ fb:['Rechts von der Wendestelle wird der Graph immer flacher: Die Geschwindigkeit s′ nimmt ab.','Rechtskurve heißt s″(t) < 0. s′(t) < 0 würde heißen, dass die Straßenbahn zurückfährt.'],
+ hint:'s′ ist die Geschwindigkeit, s″ die Beschleunigung. Schau, wo der Graph eine Linkskurve und wo er eine Rechtskurve ist.',
+ lsg:'Rechts von der Wendestelle ist der Graph eine Rechtskurve, also ist s″(t) < 0.\ns″ ist die Beschleunigung. Sie ist negativ, die Geschwindigkeit wird kleiner: Die Straßenbahn bremst.\nDer Weg wird trotzdem noch größer, also ist s′(t) > 0.'},
+{id:'m6-kd-st-becken',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Rückhaltebecken nach einem Gewitter (Kontext)',
+ text:'Bei einem Gewitter fließt viel Wasser in ein Rückhaltebecken, danach wird es langsam abgeleitet. Die Wassermenge beschreibt V(t) = t³ − 12t² + 36t + 20 (t in Stunden, V(t) in m³, 0 ≤ t ≤ 6). Gib Ergebnisse mit Einheit an.',
+ graph:{x:'t in Stunden',y:'V(t) in m³',xmin:0,xmax:6,xstep:1,ymin:0,ymax:60,ystep:10,kurven:[{name:'V',f:'x^3-12*x^2+36*x+20',von:0,bis:6}]},teile:[
+ {text:'Berechne, nach wie vielen Stunden am meisten Wasser im Becken ist.',f:'2',u:'',eh:'Stunden',pkt:1,lsg:'V′(t) = 3t² − 24t + 36\n3t² − 24t + 36 = 0 | : 3\nt² − 8t + 12 = 0\nt₁ = 2, t₂ = 6\nV″(t) = 6t − 24\nV″(2) = 6 · 2 − 24 = −12 < 0, also ist bei t = 2 der Hochpunkt.\nNach 2 Stunden ist am meisten Wasser im Becken.',err:[['6','V″(6) = 6 · 6 − 24 = 12 > 0: Bei t = 6 ist ein Tiefpunkt.'],['4','Bei t = 4 ist V″(t) = 0, das ist die Wendestelle. Für den Hochpunkt brauchst du V′(t) = 0.'],['52','52 ist die Wassermenge in m³. Gesucht ist die Zeit.']]},
+ {text:'Wie viel Wasser ist zu dieser Zeit im Becken?',f:'52',u:'',eh:'m³',pkt:1,lsg:'V(2) = 2³ − 12 · 2² + 36 · 2 + 20\n= 8 − 48 + 72 + 20 = 52 m³',err:[['0','Du hast in V′ eingesetzt. Die Wassermenge berechnest du mit V.'],['-12','Du hast in V″ eingesetzt. Die Wassermenge berechnest du mit V.']]},
+ {text:'Berechne, nach wie vielen Stunden die Wassermenge am schnellsten abnimmt.',f:'4',u:'',eh:'Stunden',pkt:1,lsg:'Am schnellsten nimmt sie an der Wendestelle ab:\nV″(t) = 6t − 24\n6t − 24 = 0 | + 24\n6t = 24 | : 6\nt = 4 Stunden',err:[['2','Bei t = 2 ist der Hochpunkt, dort ist V′(t) = 0. Gesucht ist die Wendestelle.'],['6','Bei t = 6 ist der Tiefpunkt, dort ist V′(t) = 0. Gesucht ist die Wendestelle.']]},
+ {typ:'mc',text:'Was bedeutet V′(4) = −12?',opts:['Nach 4 Stunden nimmt die Wassermenge momentan um 12 m³ pro Stunde ab.','Nach 4 Stunden sind noch 12 m³ Wasser im Becken.','In den ersten 4 Stunden sind insgesamt 12 m³ Wasser abgeflossen.','Nach 4 Stunden ist es um 12 m³ weniger Wasser als nach 2 Stunden.'],fb:['','Die Wassermenge ist V(4) = 36 m³. V′(4) ist die momentane Änderungsrate.','V′(4) gehört nur zum Zeitpunkt t = 4, nicht zu einem ganzen Zeitraum.','Der Unterschied wäre V(4) − V(2) = 36 − 52 = −16 m³. V′(4) ist die momentane Änderungsrate.'],pkt:1,lsg:'V′(4) ist die momentane Änderungsrate nach 4 Stunden, in m³ pro Stunde.\nSie ist negativ: Die Wassermenge nimmt in diesem Moment um 12 m³ pro Stunde ab.'},
+ {typ:'mc',text:'Was gilt für 4 < t < 6?',opts:['V′(t) < 0 und V″(t) > 0: Die Wassermenge nimmt immer langsamer ab.','V′(t) < 0 und V″(t) < 0: Die Wassermenge nimmt immer schneller ab.','V′(t) > 0 und V″(t) > 0: Die Wassermenge nimmt immer schneller zu.','V′(t) > 0 und V″(t) < 0: Die Wassermenge nimmt immer langsamer zu.'],fb:['','Für t > 4 ist V″(t) = 6t − 24 positiv. Der Graph ist eine Linkskurve.','Der Graph fällt zwischen 2 und 6, also ist V′(t) < 0.','Der Graph fällt zwischen 2 und 6, und für t > 4 ist er eine Linkskurve.'],pkt:1,lsg:'Zwischen dem Hochpunkt bei t = 2 und dem Tiefpunkt bei t = 6 fällt V, also ist V′(t) < 0.\nFür t > 4 ist V″(t) = 6t − 24 > 0, der Graph ist eine Linkskurve.\nDie Wassermenge nimmt ab, aber immer langsamer.'}],
+ hint:'Hochpunkt: V′(t) = 0, dann mit V″ prüfen. Am schnellsten: V″(t) = 0.'},
 /* --- M6 Aufsuchen von Funktionen (Johannes 24.12., 10:08/10:16): Parameter aus Punkten, Symmetrie, Bedingungen mit der Ableitung, Technologie --- */
 {id:'m6-fa-sicht',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'FA 3.2',ti:'Sichtweite vom Aussichtsturm',text:'Aus der Höhe h (in m) über dem Meer sieht man bei klarer Sicht ungefähr d(h) = k · √h Kilometer weit. Aus 4 m Höhe sieht man 7,2 km weit. Gib nur die Zahlen ein.',
  tab:[['k =','?3,6'],['Sichtweite aus 100 m Höhe: d(100) =','?36','km'],['Höhe für 18 km Sichtweite: h =','?25','m']],formel:true,
@@ -18512,7 +18527,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m6-kurvendiskussion",
   "m": 6,
   "v": 11,
-  "neu": "Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "neu": "Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, neue Aufgaben Straßenbahn und Rückhaltebecken statt zweier Kostenaufgaben, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -18712,6 +18727,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        "bis": 40,
        "schritt": 0.5,
        "dx": 10,
+       "tk": [
+        5,
+        4
+       ],
        "var": "x",
        "fn": "K",
        "bn": "x",
@@ -18777,11 +18796,11 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Kosten",
+    "titel": "Übung 3: Kosten und Bewegung",
     "aufgaben": [
      "m6-kd-kosten-deuten",
      "m6-kd-kosten-begriffe",
-     "m6-kd-kosten-graph"
+     "m6-kd-bim-graph"
     ]
    },
    {
@@ -18795,7 +18814,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m6-kd-st-2aus5",
      "m6-kd-st-zuord",
-     "m6-kd-st-kosten"
+     "m6-kd-st-becken"
     ]
    }
   ]
