@@ -336,6 +336,16 @@ function skFest(b) {
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
   });
 }
+/* Teilaufgabe zum Ankreuzen neben einem Bild: Stehen lange Antworten in der schmalen Spalte, wird sie sehr hoch und unter dem Bild
+   bleibt es leer. Dann beginnt der Teil erst unter dem Bild und bekommt die ganze Breite, wenn die Aufgabe dadurch kürzer wird
+   (Johannes, 30.12.: „Platzaufteilung problematisch“). */
+function skUnter(b) {
+  b.querySelectorAll('.sk-q.sk-lang:has(>.graph)>.sk-teil:has(.sk-mc)').forEach(e => {
+    const q = e.parentElement, f = q.querySelector(':scope>.graph'), h = q.offsetHeight;
+    if (getComputedStyle(f).float !== 'right' || e.getBoundingClientRect().top >= f.getBoundingClientRect().bottom) return;
+    e.classList.add('sk-unterm'); if (q.offsetHeight > h - 3 * SK_MM) e.classList.remove('sk-unterm');
+  });
+}
 /* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
@@ -421,7 +431,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skQuer(b); skUnter(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {
