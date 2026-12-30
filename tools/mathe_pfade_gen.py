@@ -1843,7 +1843,7 @@ T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund mei
 
 [[Klick]]
 
-Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Wahrscheinlichkeitsfunktion der Auszahlung X kennst du schon:
+Nein: Wer oft spielt, verliert durchschnittlich etwa 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Wahrscheinlichkeitsfunktion der Auszahlung X kennst du schon:
 
 | k | 0 | 3 | 6 | Σ |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |""")
@@ -1860,12 +1860,25 @@ Jeder Wert kommt ungefähr 600 · P(X = k)-mal. Das ist die **erwartete Anzahl**
 
 **Achtung:** Die tatsächlichen Anzahlen schwanken zufällig. Genau 300, 200 und 100 sind es fast nie.
 
-Die gesamte erwartete Auszahlung, geteilt durch 600, ist der Mittelwert pro Drehung:
+Für beide Zeilen dividiert man die gesamte Auszahlung durch 600:
 
-~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]]
+[[Spalten]]
+
+**Erwartungswert E(X)** (erwartete Anzahlen):
+
+~ E(X) = [[0 · 300 + 3 · 200 + 6 · 100 | 600]]
 ~  = [[1200 | 600]] = 2
 
-In der Simulation war der Mittelwert 1245 : 600 ≈ 2,08, also auch nahe bei 2.
+[[Spalte]]
+
+**Mittelwert x̄** (Daten der Simulation):
+
+~ x̄ = [[0 · 289 + 3 · 207 + 6 · 104 | 600]]
+~  = [[1245 | 600]] ≈ 2,08
+
+[[/Spalten]]
+
+Bei der nächsten Simulation kommt ein anderer Mittelwert heraus. Der Erwartungswert bleibt immer 2.
 
 **Geht das auch ohne die 600?**
 
@@ -1873,38 +1886,47 @@ In der Simulation war der Mittelwert 1245 : 600 ≈ 2,08, also auch nahe bei 2.
 
 Ja. Dividiert man jeden Summanden einzeln durch 600, so bleiben nach dem Kürzen genau die Wahrscheinlichkeiten übrig:
 
-~ Mittelwert = 0 · [[300 | 600]] + 3 · [[200 | 600]] + 6 · [[100 | 600]]
+~ E(X) = 0 · [[300 | 600]] + 3 · [[200 | 600]] + 6 · [[100 | 600]]
 ~  = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
 
 Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
-> Dabei sind x₁, x₂, …, xₙ die Werte von X. E(X) ist der Mittelwert auf lange Sicht. Statt E(X) schreibt man auch μ (griechischer Buchstabe „mü“).
+> Dabei sind x₁, x₂, …, xₙ die Werte von X. Statt E(X) schreibt man auch μ („mü“).
+> | | Mittelwert x̄ | Erwartungswert E(X) |
+> | berechnet mit | relativen Häufigkeiten aus Daten | Wahrscheinlichkeiten |
+> | Wert | bei jeder Versuchsreihe etwas anders | feste Zahl |
+> Bei sehr vielen Versuchen liegt x̄ meist nahe bei E(X).
 
-**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?
+**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert x̄ ein?
 
 [[Animation mittelwert]]
 
 [[Klick]]
 
-Der Mittelwert pendelt sich bei 2 € ein. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
+Der Mittelwert x̄ pendelt sich beim Erwartungswert 2 € ein. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
 ~ E(Gewinn) = E(X) − 2,50
 ~  = 2 − 2,50 = −0,50
 
-Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
+Auf lange Sicht verliert man durchschnittlich etwa 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 > **Faires Spiel**
 > Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist:
 > ~ E(Gewinn) = 0
 > Dann ist die erwartete Auszahlung gleich dem Einsatz.
 
-**Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?
+**Mit Parameter:** Bei welchem Betrag a auf dem 60°-Feld ist das Spiel fair (Einsatz 2,50 €)?
 
 [[Klick]]
+
+| k | 0 | 3 | a | Σ |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
+
+Beim fairen Spiel ist E(X) gleich dem Einsatz 2,50 €:
 
 ~ 0 · [[1 | 2]] + 3 · [[1 | 3]] + a · [[1 | 6]] = 2,5
 ~ 1 + [[a | 6]] = 2,5 | − 1
@@ -1941,7 +1963,7 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 [[Klick]]
 
-Auf lange Sicht zahlen beide 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
+Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert x̄ schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
 
 > **Streuung**
 > Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.
@@ -2015,7 +2037,7 @@ Man erhält E(X) = 2 und V(X) = 5.""")
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit, Mittelwert auf lange Sicht |
+| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit, eine feste Zahl. Bei sehr vielen Versuchen liegt der Mittelwert x̄ meist nahe bei E(X). |
 | faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
@@ -2193,7 +2215,7 @@ TB('Worum geht es?',"""Ben spielt Basketball. Bei Freiwürfen trifft er 60 % sei
 
 [[Klick]]
 
-Mal 5, mal 7, selten 9 oder 10. Die Anzahl der Treffer X ist eine Zufallsvariable mit der Wertemenge {0, 1, 2, …, 10}. Hier lernst du, wie wahrscheinlich jeder dieser Werte ist, zum Beispiel **genau 9 Treffer**, und wie viele Treffer Ben im Mittel schafft.""")
+Mal 5, mal 7, selten 9 oder 10. Die Anzahl der Treffer X ist eine Zufallsvariable mit der Wertemenge {0, 1, 2, …, 10}. Hier lernst du, wie wahrscheinlich jeder dieser Werte ist, zum Beispiel **genau 9 Treffer**, und wie viele Treffer man von Ben erwarten kann.""")
 
 TB('Lauter Treffer: die Multiplikationsregel',"""Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.
 
@@ -2368,11 +2390,11 @@ Die Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht 
 
 A('Übung 2',['m6-bv-worte','m6-bv-marie','m6-bv-wieoft','m6-bv-wieoft-param'])
 
-TB('Erwartungswert und Standardabweichung',"""**Wie viele Treffer schafft Ben im Mittel pro Serie?**
+TB('Erwartungswert und Standardabweichung',"""**Wie viele Treffer kann man von Ben pro Serie erwarten?**
 
 [[Klick]]
 
-Eigentlich logisch: Er trifft 60 % seiner Würfe, also im Mittel 60 % von 10 Würfen:
+Eigentlich logisch: Er trifft mit der Wahrscheinlichkeit 60 %, also erwartet man 60 % von 10 Würfen:
 
 ~ E(X) = n · p = 10 · 0,6 = 6
 
