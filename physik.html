@@ -2588,6 +2588,51 @@ const BANK=[
  opts:['Erde und Mond kreisen um ihren gemeinsamen Schwerpunkt. Weil die Erde 81-mal schwerer ist, liegt er 4670 km vom Erdmittelpunkt entfernt, noch innerhalb der Erde. Die Erde „eiert“ monatlich; zusammen mit der Mondanziehung entstehen zwei Flutberge: die Gezeiten.','Der Mond kreist um die Sonne, nicht um die Erde; die Erde hat keinen Einfluss auf ihn.','Der Mond steht still, und die Erde dreht sich unter ihm weg.','Der Mond kreist um den Erdmittelpunkt, aber auf einer Ellipse statt einem Kreis.'],
  fb:['','Beide kreisen gemeinsam um die Sonne, und zugleich umeinander.','Der Mond läuft in 27,3 Tagen einmal um; die Erddrehung dauert einen Tag.','Die Ellipsenform stimmt, aber der Brennpunkt ist der gemeinsame Schwerpunkt, nicht der Erdmittelpunkt.'],
  hint:'Wechselwirkung: Der Mond zieht die Erde genauso stark an.',lsg:'Gemeinsamer Schwerpunkt 4670 km vom Erdmittelpunkt (Erdradius 6370 km). Folge: Gezeiten, zwei Flutberge, und die Erddrehung wird langsam gebremst (Tag wird 2 ms pro Jahrhundert länger).'},
+/* ===== Grundlagen (Vorspann, 30.12.2026): Größen, Einheiten, Messen, Skalar und Vektor, Bezugssystem ===== */
+{id:'ph1-gl-umrechnen-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Einheiten umrechnen',text:'Rechne in die SI-Einheit um (Meter, Kilogramm, Sekunde).',
+ tab:[['Angabe','in der SI-Einheit'],['2,5 km','?2500'],['350 g','?0,35'],['3 h','?10800']],gen:0.001,
+ fe:{0:[['250','1 km sind 1000 m, nicht 100 m.'],['25','1 km sind 1000 m.']],1:[['350','Die SI-Einheit der Masse ist das Kilogramm: 350 g = 350 : 1000 kg.'],['3.5','1 kg sind 1000 g, also 350 : 1000.']],2:[['180','3 h = 180 min, aber gefragt sind Sekunden: 180 · 60.'],['300','1 h hat 3600 s.']]},
+ hint:'k = 1000. 1 h = 60 min = 3600 s.',lsg:'2,5 km = 2500 m; 350 g = 0,35 kg; 3 h = 3 · 3600 s = 10 800 s.'},
+{id:'ph1-gl-messen-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Wie genau ist das Lineal?',text:'Du misst mit einem Lineal mit Millimeterteilung die Länge eines Stifts. Welche Angabe ist sinnvoll?',opts:['12,35 cm (auf einen halben Millimeter geschätzt)','12,3512 cm','12 cm','Das hängt davon ab, wie lange man misst.'],fb:['','Niemand kann mit einem Lineal Hundertstelmillimeter ablesen. Die Angabe täuscht Genauigkeit vor.','Das verschenkt die Millimeterteilung: Man kann auf 0,05 cm genau ablesen.','Die Genauigkeit hängt von der Skalenteilung ab, nicht von der Messdauer.'],
+ hint:'Man liest die Striche ab und schätzt noch eine halbe Teilung dazu.',lsg:'Mit Millimeterteilung liest man auf 0,05 cm genau: 12,35 cm. Die letzte Stelle ist geschätzt, die Messunsicherheit ist etwa ± 0,05 cm.'},
+{id:'ph1-gl-mittelwert-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Reaktionszeit: Mittelwert bilden',text:'Beim Lineal-Experiment hast du fünf Reaktionszeiten gemessen: 0,21 s, 0,19 s, 0,23 s, 0,18 s, 0,24 s. Berechne den Mittelwert.',
+ tab:[['Summe aller fünf Werte','Mittelwert (Summe : 5)'],['?1,05','?0,21']],gen:0.006,fol:{1:'c0/5'},
+ fe:{0:[['0.21','Das ist schon der Mittelwert. In die erste Zelle gehört die Summe.']],1:[['1.05','Die Summe muss noch durch die Anzahl der Messungen (5) geteilt werden.']]},
+ hint:'Mittelwert = alle Werte zusammenzählen, durch die Anzahl teilen.',lsg:'Summe = 1,05 s, Mittelwert = 1,05 : 5 = 0,21 s. Die einzelnen Werte streuen um etwa ± 0,03 s, der Mittelwert ist verlässlicher als eine einzelne Messung.'},
+{id:'ph1-gl-skalar-zuord',typ:'zuord',m:1,th:'Bewegungen',ti:'Skalar oder Vektor?',text:'Ordne jeder Größe zu, ob sie ein Skalar oder ein Vektor ist.',
+ paare:[['Masse 70 kg','Skalar (nur Zahl und Einheit)'],['Kraft 500 N nach oben','Vektor (mit Richtung)'],['Zeit 12 s','Skalar (nur Zahl mit Einheit)'],['Geschwindigkeit 20 m/s nach Norden','Vektor (Zahl, Einheit und Richtung)']],
+ hint:'Frag dich: Hat diese Größe eine Richtung?',lsg:'Masse und Zeit haben keine Richtung: Skalare. Kraft und Geschwindigkeit haben eine Richtung: Vektoren, gezeichnet als Pfeile.'},
+{id:'ph1-gl-bezug-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Der Kaffeebecher im Zug',text:'Ein Zug fährt mit 100 km/h. Auf dem Tisch steht ein Kaffeebecher. Welche Aussage ist richtig?',opts:['Für den Fahrgast ruht der Becher, für die Person am Bahnsteig bewegt er sich mit 100 km/h. Beides stimmt.','Der Becher bewegt sich, weil der Zug fährt. Der Fahrgast täuscht sich.','Der Becher ruht, weil er sich nicht vom Tisch wegbewegt. Die Person am Bahnsteig täuscht sich.','Der Becher ruht nur, wenn der Zug nicht beschleunigt.'],fb:['','Ruhe und Bewegung gibt es nur in Bezug auf ein Bezugssystem. Im Zug ruht der Becher wirklich.','Vom Bahnsteig aus bewegt sich der Becher mit dem Zug. Auch das ist eine richtige Beschreibung.','Beim Beschleunigen kippt er vielleicht, aber die Frage nach Ruhe oder Bewegung hängt nur vom Bezugssystem ab.'],
+ hint:'Worauf beziehst du die Bewegung: auf den Zug oder auf den Bahnsteig?',lsg:'Beides ist richtig: Im Bezugssystem Zug ruht der Becher, im Bezugssystem Bahnsteig fährt er mit 100 km/h.'},
+{id:'ph1-gl-massenpunkt-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Wann passt das Modell Massenpunkt?',text:'Bei welcher Bewegung darf man den Körper als Massenpunkt behandeln?',opts:['Ein Auto fährt 200 km auf der Autobahn.','Eine Eiskunstläuferin dreht eine Pirouette.','Ein Turmspringer macht einen Salto.','Ein Reifen rollt und wird dabei zusammengedrückt.'],fb:['','Bei der Pirouette kommt es auf die Drehung um die eigene Achse an. Ein Punkt kann sich nicht drehen.','Beim Salto dreht sich der Körper, und die Haltung (gehockt, gestreckt) spielt eine Rolle.','Der Reifen dreht sich und verformt sich. Beides kann ein Punkt nicht.'],
+ hint:'Das Modell passt, wenn nur der Ort des Körpers zählt.',lsg:'Auf der Autobahn zählt nur, wo das Auto ist: Massenpunkt. Drehungen und Verformungen (Pirouette, Salto, Reifen) kann das Modell nicht beschreiben.'},
+{id:'ph1-gl-st-einheit-luecke',typ:'luecke',m:1,th:'Bewegungen',ti:'Größen und Einheiten',text:'Eine physikalische Größe besteht aus {{Zahlenwert und Einheit|Zahlenwert und Richtung|Einheit und Richtung}}. Die SI-Einheit der Masse ist das {{Kilogramm|Gramm|Newton}}. 1 µs (Mikrosekunde) ist {{ein Millionstel|ein Tausendstel|ein Milliardstel}} einer Sekunde.',
+ hint:'µ (Mikro) = 10⁻⁶.',lsg:'Größe = Zahlenwert · Einheit, zum Beispiel m = 70 kg. Masse in kg. µ = Millionstel.'},
+{id:'ph1-gl-st-kurve-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Konstant 80 durch die Kurve',text:'Ein Auto fährt mit konstant 80 km/h (Tacho) durch eine Kurve. Ändert sich seine Geschwindigkeit im physikalischen Sinn?',opts:['Ja, die Richtung des Geschwindigkeitsvektors ändert sich, also ändert sich die Geschwindigkeit.','Nein, der Tacho zeigt die ganze Zeit 80.','Nur wenn die Kurve sehr eng ist.','Nur beim Hinein- und Hinausfahren aus der Kurve.'],fb:['','Der Tacho zeigt nur den Betrag. Die Geschwindigkeit ist ein Vektor, und ihre Richtung ändert sich.','Jede Richtungsänderung ändert den Vektor, egal wie eng die Kurve ist.','In der ganzen Kurve ändert sich die Richtung laufend.'],
+ hint:'Geschwindigkeit ist ein Vektor: Betrag und Richtung.',lsg:'Ja. Der Betrag bleibt 80 km/h, aber die Richtung ändert sich. Jede Änderung des Geschwindigkeitsvektors heißt in der Physik Beschleunigung.'},
+{id:'ph1-gl-st-vorsilben-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Vorsilben umrechnen',text:'Rechne um.',
+ tab:[['Angabe','umgerechnet'],['4,5 km in m','?4500'],['250 mA in A','?0,25'],['2 GW in MW','?2000']],gen:0.001,
+ fe:{0:[['450','k = 1000.']],1:[['250000','m (Milli) heißt Tausendstel: 250 mA = 250 : 1000 A.'],['2.5','250 : 1000 = 0,25.']],2:[['2000000','Von Giga auf Mega ist nur ein Faktor 1000.'],['2','G = 10⁹, M = 10⁶: 2 GW = 2000 MW.']]},
+ hint:'k = 10³, M = 10⁶, G = 10⁹, m = 10⁻³.',lsg:'4,5 km = 4500 m; 250 mA = 0,25 A; 2 GW = 2000 MW.'},
+{id:'ph1-pk-gl-einheiten-zuord',typ:'zuord',m:1,th:'Bewegungen',ti:'Größe und Einheit',text:'Ordne jeder Größe ihre Einheit zu.',
+ paare:[['Kraft','Newton (N)'],['Energie','Joule (J)'],['Leistung','Watt (W)'],['Geschwindigkeit','Meter pro Sekunde (m/s)']],
+ hint:'Newton, Joule und Watt sind nach Physikern benannt.',lsg:'Kraft in N, Energie in J, Leistung in W, Geschwindigkeit in m/s.'},
+{id:'ph1-pk-gl-vorsilben-luecke',typ:'luecke',m:1,th:'Bewegungen',ti:'Vorsilben im Alltag',text:'Ein Handy-Akku hat 5000 mAh, das sind {{5|50|0,5}} Ah. Ein Kraftwerk mit 1 GW leistet {{1000|100|10}} MW. Ein Haar ist etwa 0,1 mm dick, das sind {{100|10|1000}} µm.',
+ hint:'m = Tausendstel, µ = Millionstel, M = Million, G = Milliarde.',lsg:'5000 mAh = 5 Ah; 1 GW = 1000 MW; 0,1 mm = 100 µm.'},
+{id:'ph1-pk-gl-umrechnen-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Umrechnen üben',text:'Rechne um.',
+ tab:[['Angabe','umgerechnet'],['1 m² in cm²','?10000'],['2,5 h in s','?9000'],['72 km/h in m/s','?20']],gen:0.01,
+ fe:{0:[['100','1 m = 100 cm, also 1 m² = 100 · 100 cm².']],1:[['150','2,5 h = 150 min, in Sekunden mal 60.'],['250','1 h = 3600 s.']],2:[['259.2','Du hast mit 3,6 multipliziert. Von km/h auf m/s teilt man durch 3,6.']]},
+ hint:'1 m² = 100 cm · 100 cm. 1 h = 3600 s. km/h : 3,6 = m/s.',lsg:'1 m² = 10 000 cm²; 2,5 h = 9000 s; 72 km/h = 20 m/s.'},
+{id:'ph1-pk-gl-messung-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Handstoppuhr',text:'Du stoppst die Zeit eines 100-m-Laufs mit einer Handstoppuhr und liest 13,47 s ab. Was ist davon zu halten?',opts:['Die Hundertstel sind nicht verlässlich: Durch die Reaktionszeit liegt die Unsicherheit bei etwa ± 0,2 s.','Die Uhr zeigt Hundertstel, also ist die Messung auf 0,01 s genau.','Die Messung ist wertlos, weil Menschen nicht genau messen können.','Die Unsicherheit ist genau 0,47 s.'],fb:['','Die Uhr ist genau, aber dein Daumen nicht: Reaktionszeit beim Start und beim Ziel.','Die Messung ist brauchbar, man muss nur wissen, wie genau sie ist.','Die Unsicherheit ist nicht die Nachkommastelle, sondern die Streuung beim Drücken.'],
+ hint:'Was begrenzt die Genauigkeit: die Uhr oder der Mensch?',lsg:'Die Reaktionszeit beim Starten und Stoppen (etwa 0,2 s) begrenzt die Genauigkeit. Sinnvoll: 13,5 s ± 0,2 s. Lichtschranken messen genauer.'},
+{id:'ph1-pk-gl-mittelwert-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Pendel: zehn Schwingungen stoppen',text:'Für eine Schwingung eines Pendels stoppst du 2,1 s, 2,0 s, 2,2 s, 1,9 s und 2,0 s. Dann stoppst du zehn Schwingungen am Stück: 20,3 s.',
+ tab:[['Mittelwert der fünf Einzelmessungen','Schwingungsdauer aus den zehn Schwingungen'],['?2,04','?2,03']],gen:0.006,
+ fe:{0:[['10.2','Das ist die Summe. Teile noch durch 5.']],1:[['20.3','Das ist die Zeit für zehn Schwingungen. Teile durch 10.'],['203','Teile durch 10, nicht mal 10.']]},
+ hint:'Mittelwert = Summe : 5. Zehn Schwingungen: Zeit : 10.',lsg:'Mittelwert (2,1 + 2,0 + 2,2 + 1,9 + 2,0) : 5 = 2,04 s. Zehn Schwingungen: 20,3 : 10 = 2,03 s. Der zweite Weg ist genauer, weil die Reaktionszeit nur einmal auf zehn Schwingungen verteilt wird.'},
+{id:'ph1-pk-gl-skalar-mc',typ:'mc',m:1,th:'Bewegungen',ti:'Welche Größe ist ein Vektor?',text:'Welche dieser Größen ist ein Vektor?',opts:['Kraft','Masse','Temperatur','Zeit'],fb:['','Masse hat keine Richtung: 70 kg nach Norden gibt es nicht.','Temperatur ist eine Zahl mit Einheit, ohne Richtung.','Zeit hat keine Richtung im Raum.'],
+ hint:'Welche Größe braucht eine Richtung, damit sie vollständig angegeben ist?',lsg:'Kraft hat Betrag und Richtung (500 N nach oben): Vektor. Masse, Temperatur und Zeit sind Skalare.'},
+{id:'ph1-pk-gl-bezug-luecke',typ:'luecke',m:1,th:'Bewegungen',ti:'Bezugssystem',text:'Ruhe und Bewegung sind immer {{relativ zu einem Bezugssystem|absolut|nur eine Frage der Geschwindigkeit}}. Meist wählen wir als Bezugssystem {{die Erdoberfläche|die Sonne|das bewegte Fahrzeug}}. Ein Körper, dessen Drehung und Form keine Rolle spielen, wird als {{Massenpunkt|starrer Körper|Vektor}} beschrieben.',
+ hint:'Für wen ruht der Kaffeebecher im Zug?',lsg:'Bewegung ist relativ zum Bezugssystem, meist dem Boden. Das Modell Massenpunkt vereinigt die ganze Masse in einem Punkt.'},
 /* ===== Physik Modul 2: Aufgaben zu den Lernpfaden und Übungspaketen (30.12.2026) ===== */
 /* Eingefügt von tools/build_physik.py ans Ende der Aufgabenbank. Lernpfade: tools/physik_pfade_m2*.py.
    Regeln wie physik_m1.js: Kopfrechen-Zahlen, 4 Antworten bei Auswahl, Rückmeldung je Antwort, Formeln in SI-Einheiten
@@ -5159,23 +5204,82 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   ]
  },
  {
+  "id": "v-ph1-grundlagen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Grundlagen: Größen, Einheiten und Vektoren",
+  "beschr": "Vorspann für Modul 1: physikalische Größen und SI-Einheiten, Vorsilben und Umrechnen, Skalen ablesen und Messunsicherheit, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 35 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Physik misst: Größen und Einheiten",
+    "text": "**„Das Auto fährt 80.“ Ist das eine physikalische Angabe?** Was glaubst du: Was fehlt da?\n\n[[Klick]]\n\nDie **Einheit**. 80 km/h ist etwas ganz anderes als 80 m/s (das wären 288 km/h). In der Physik besteht jede Größe aus **Zahlenwert und Einheit**: m = 70 kg, t = 12 s, v = 80 km/h.\n\n> **Physikalische Größe = Zahlenwert · Einheit.** Das Formelzeichen steht für beides zusammen: m = 70 kg.\n\nSieben **Basiseinheiten** reichen für die ganze Physik (SI, das internationale Einheitensystem). Die wichtigsten für uns:\n\n| Größe | Einheit |\n| Länge l, Weg s | Meter (m) |\n| Masse m | Kilogramm (kg) |\n| Zeit t | Sekunde (s) |\n| Stromstärke I | Ampere (A) |\n| Temperatur T | Kelvin (K) |\n\nAlle anderen Einheiten sind daraus zusammengesetzt: m/s, m/s², Newton (1 N = 1 kg·m/s²), Joule, Watt. Sie kommen dran, sobald wir sie brauchen.\n\n**Vorsilben** ersparen Nullen:\n\n| Vorsilbe | Faktor |\n| k (Kilo) | 1000 = 10³ |\n| M (Mega) | 10⁶ |\n| G (Giga) | 10⁹ |\n| m (Milli) | 10⁻³ |\n| µ (Mikro) | 10⁻⁶ |\n| n (Nano) | 10⁻⁹ |\n\n**Umrechnen** heißt nur: die Vorsilbe durch ihren Faktor ersetzen. 2,5 km = 2,5 · 1000 m = 2500 m. 350 g = 350 · 0,001 kg = 0,35 kg. Bei der Zeit rechnen wir mit 60 und 3600: 3 h = 3 · 3600 s = 10 800 s."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Skalen ablesen",
+    "text": "**Wie lang ist der Stift genau? Kann man das überhaupt genau wissen?**\n\n[[Animation messen]]\n\nLies ab, trag deine Ablesung ein und vergleiche. Probiere auch die Zeigerwaage. Wie oft liegst du innerhalb einer halben Skalenteilung?\n\n[[Klick]]\n\n> **Jede Messung hat eine Unsicherheit.** Man liest die Skala ab und schätzt noch eine halbe Teilung dazu: Lineal mit Millimetern, also auf 0,05 cm genau. Mehr Stellen anzuschreiben wäre eine Täuschung.\n> **Mehrmals messen und mitteln:** Streuen die Werte (Handstoppuhr!), nimm den Mittelwert aus mehreren Messungen. Er ist verlässlicher als jede Einzelmessung.\n\n> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Er lässt ohne Vorwarnung los, du greifst zu. Aus der Fallstrecke folgt die Reaktionszeit: 10 cm sind etwa 0,14 s, 20 cm etwa 0,20 s (warum, zeigt der Lernpfad [[Lernpfad: Freier Fall und Würfe]]). Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Einheiten und Messen",
+    "aufgaben": [
+     "g-vorsilben",
+     "ph1-gl-umrechnen-tab",
+     "ph1-gl-messen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Skalar und Vektor",
+    "text": "**Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nJa! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich. Geschwindigkeit ist mehr als eine Zahl: Sie hat eine Richtung.\n\n[[Bild ph-vektor]]\n\n| Skalar | Vektor |\n| nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, als Pfeil gezeichnet |\n| Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft |\n\n> **Vektor:** Ein Pfeil. Seine Länge zeigt den Betrag, seine Richtung die Richtung der Größe. Ein Vektor ändert sich, wenn sich der Betrag **oder** die Richtung ändert.\n\nVektoren addiert man, indem man die Pfeile aneinanderhängt: Ein Boot fährt mit 3 m/s quer über einen Fluss, der mit 4 m/s strömt. Gegenüber dem Ufer bewegt es sich schräg mit 5 m/s (das Dreieck 3-4-5).\n\nIn der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Das Auto in der Kurve beschleunigt, obwohl der Tacho stillsteht. Mehr dazu im Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Bezugssystem und Massenpunkt",
+    "text": "**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?\n\n[[Klick]]\n\nBeides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.\n\n> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).\n\nDamit die Beschreibung nicht zu kompliziert wird, machen wir noch eine Vereinfachung:\n\n> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).\n\n**Stellung nehmen:** „Die Sonne geht im Osten auf und wandert über den Himmel.“ Ist dieser Satz falsch? Begründe mit dem Bezugssystem.\n\n[[Klick]]\n\nNein. Im Bezugssystem Erdoberfläche bewegt sich die Sonne tatsächlich über den Himmel. Im Bezugssystem Sonne dreht sich die Erde. Beide Beschreibungen sind richtig, die zweite ist für die Planetenbahnen viel einfacher (siehe [[Lernpfad: Weltbilder und Kepler]])."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Vektoren und Bezugssysteme",
+    "aufgaben": [
+     "ph1-gl-skalar-zuord",
+     "ph1-gl-bezug-mc",
+     "ph1-gl-massenpunkt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |\n> | SI-Einheiten | m, kg, s, A, K; alle anderen daraus zusammengesetzt |\n> | Vorsilben | k 10³, M 10⁶, G 10⁹, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |\n> | Messen | Skala ablesen, halbe Teilung schätzen; mehrmals messen und mitteln |\n> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |\n> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |\n> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |\n\n**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Weiter geht es** mit der ersten richtigen Bewegung: [[Lernpfad: Gleichförmig und beschleunigt]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-gl-st-einheit-luecke",
+     "ph1-gl-st-kurve-mc",
+     "ph1-gl-mittelwert-tab",
+     "g-runden"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-ph1-bewegung",
   "m": 1,
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Gleichförmig und beschleunigt",
-  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, Bezugssystem, Vektoren, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.",
+  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.",
   "thema": "Bewegungen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Wie schnell ist ein Sprinter?",
     "text": "**Usain Bolt lief 2009 in Berlin die 100 m in 9,58 s, Weltrekord bis heute.** Wie schnell war er? Und war er die ganze Zeit gleich schnell?\n\n[[Klick]]\n\nZuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**, also 10,4 m in jeder Sekunde. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).\n\n**Und in km/h?** Eine Stunde hat 3600 s. In einer Stunde käme er mit diesem Tempo 10,4 · 3600 m = 37 440 m weit, das sind rund **37,4 km/h**. Weil 1 m/s in einer Stunde 3600 m = 3,6 km ergibt, gilt allgemein: **1 m/s = 3,6 km/h.** Von m/s auf km/h also mal 3,6, zurück durch 3,6.\n\n> **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.\n> ~ v = [[Δs | Δt]]\n> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, Umrechnung: 1 m/s = 3,6 km/h.\n\n**Was glaubst du: War Bolt am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie Zwischenzeiten (gerundet) verraten es:\n\n| Marke | 20 m | 40 m | 60 m | 80 m | 100 m |\n| Zeit | 2,9 s | 4,6 s | 6,3 s | 7,9 s | 9,6 s |\n\nFür die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.\n\nDie Zahl auf dem Tacho oder auf dem Sportradar zu einem bestimmten Zeitpunkt heißt **Momentangeschwindigkeit**. Die mittlere Geschwindigkeit über die ganze Strecke verrät nichts über sie."
-   },
-   {
-    "typ": "text",
-    "titel": "Bezugssystem, Massenpunkt und Vektoren",
-    "text": "**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?\n\n[[Klick]]\n\nBeides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.\n\n> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).\n\n[[Bild ph-vektor]]\n\nDamit die Beschreibung nicht zu kompliziert wird, machen wir eine zweite Vereinfachung:\n\n> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).\n\nUnd noch eine Unterscheidung, die in der ganzen Physik wichtig ist:\n\n| | Skalar | Vektor |\n| Was ist das? | nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, gezeichnet als Pfeil |\n| Beispiele | Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft, Beschleunigung |\n\n**Was glaubst du: Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?**\n\n[[Klick]]\n\nJa! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich, also ändert sich der Geschwindigkeitsvektor. In der Physik heißt jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Der Satz „Ein Auto fährt mit konstanter Geschwindigkeit über Berg und Tal“ stimmt im physikalischen Sinn also nur dann, wenn die Straße gerade ist."
    },
    {
     "typ": "text",
@@ -5328,7 +5432,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |\n> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |\n> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |\n> | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |\n> | Messen | Handstoppuhr etwa ±0,2 s; längere Strecken oder Lichtschranken machen die Messung genauer |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Was muss sich ändern, damit das Auto in der Kurve seine Richtung ändert? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |\n> | Messen | Handstoppuhr etwa ±0,2 s; längere Strecken oder Lichtschranken machen die Messung genauer |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und beim Bremsen, warum Tempo 30 so viel ausmacht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]]."
    },
    {
     "typ": "aufgaben",
@@ -7582,6 +7686,24 @@ const PK_VORLAGEN=/*PAKETE*/[
    "kp-pk-ra-c14",
    "kp-pk-ra-innen",
    "kp-pk-ra-ct"
+  ]
+ },
+ {
+  "id": "pk-ph1-grundlagen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Grundlagen: Größen, Einheiten und Vektoren",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Grundlagen: Größen, Einheiten und Vektoren“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "g-basis",
+   "ph1-pk-gl-einheiten-zuord",
+   "ph1-pk-gl-vorsilben-luecke",
+   "ph1-pk-gl-umrechnen-tab",
+   "ph1-pk-gl-messung-mc",
+   "ph1-pk-gl-mittelwert-tab",
+   "ph1-pk-gl-skalar-mc"
   ]
  },
  {
@@ -16635,6 +16757,38 @@ ANIM.hrd={unter:'Experimentierstation: Stell Temperatur und Leuchtkraft eines St
     aTxt(x,'r = √L · (5800 K / T)²',bx,278,{s:9.5,c:'#777'});aTxt(x,'(aus L = σ·4r²π·T⁴, Sonne = 1)',bx,292,{s:9,c:'#777'});
     if(mode===1){x.fillStyle='rgba(255,255,255,.9)';x.fillRect(gx+2,gy+2,gw-4,20);aTxt(x,txt,gx+8,gy+16,{s:10,b:1,c:'#c0392b'})}
     aTxt(x,mode===1?'Lebensweg der Sonne (gestrichelt): Hauptreihe → Roter Riese → Planetarischer Nebel → Weißer Zwerg.':'Gleiche Temperatur übereinander: Der leuchtkräftigere Stern muss größer sein.',14,346,{s:9.5,c:'#777'})})}};
+
+/* ---------- Grundlagen: Skalen ablesen (Lineal, Zeigerwaage) ---------- */
+ANIM.messen={unter:'Messstation: Lies den Wert an der Skala ab, stell deine Ablesung am Regler ein und trag sie ein. Die letzte Stelle ist geschätzt.',init(box){
+  const {c,x}=animCanvas(box,560,270);c.setAttribute('aria-label','Simulation: Ein Stift liegt auf einem Lineal mit Millimeterteilung, oder eine Zeigerwaage zeigt die Masse eines Pakets. Deine Ablesung wird mit dem tatsächlichen Wert verglichen.');
+  const d=animCtl(box);let mode=0,wahr=0,n=0;const info=animInfo(box);const tab=phTab(box,['Nr.','Ablesung','tatsächlich','Abweichung']);
+  const zuf=()=>{wahr=mode?Math.round(8+Math.random()*88)*10:Math.round((2+Math.random()*7.5)*100)/100;info.textContent=''};
+  const neu=()=>{zuf();n=0;tab.clear()};
+  const d1=animCtl(box);phWahl(d1,[['Lineal',()=>{mode=0;neu();zeig()}],['Zeigerwaage',()=>{mode=1;neu();zeig()}]],0);
+  const d2=animCtl(box),d3=animCtl(box);
+  const sl0=animSlider(d2,'Deine Ablesung in cm',0,10,0.05,5,v=>'Ablesung: '+phN(v,2)+' cm',()=>{});
+  const sl1=animSlider(d3,'Deine Ablesung in g',0,1000,5,500,v=>'Ablesung: '+v+' g',()=>{});
+  const zeig=()=>{d2.style.display=mode?'none':'';d3.style.display=mode?'':'none'};zeig();
+  animBtn(d,'✓ Eintragen',()=>{const a=mode?+sl1.i.value:+sl0.i.value,dif=a-wahr,e=mode?' g':' cm';n++;tab.add([n,(mode?a:phN(a,2))+e,(mode?wahr:phN(wahr,2))+e,(dif>0?'+':'')+(mode?dif:phN(dif,2))+e]);const halb=mode?10:0.05;info.textContent=Math.abs(dif)<=halb+1e-9?'Gut abgelesen: Die Abweichung ist höchstens eine halbe Skalenteilung ('+(mode?'10 g':'0,05 cm')+'). Genauer geht es mit dieser Skala nicht.':'Die Abweichung ist größer als eine halbe Skalenteilung. Schau genau hin: Zwischen welchen Strichen liegt der Wert?'});
+  animBtn(d,'↺ Neuer Gegenstand',zuf);zuf();
+  animLoop(box,()=>{x.clearRect(0,0,560,270);
+    if(mode===0){const X=v=>40+v*48;x.fillStyle='#fff3cd';rr(x,30,120,500,70,6);x.fill();x.strokeStyle='#b08d3a';x.lineWidth=1.5;x.stroke();
+      for(let m=0;m<=100;m++){const px=X(m/10),L=m%10?(m%5?8:13):20;x.strokeStyle='#5d4037';x.lineWidth=m%10?1:1.6;x.beginPath();x.moveTo(px,120);x.lineTo(px,120+L);x.stroke();if(m%10===0)aTxt(x,String(m/10),px,158,{s:13,a:'center',c:'#5d4037'})}
+      aTxt(x,'cm',522,184,{s:12,a:'right',c:'#5d4037'});
+      const x0=X(0),x1=X(wahr);x.fillStyle='#2e7d32';rr(x,x0,84,x1-x0-14,22,4);x.fill();x.fillStyle='#f5deb3';x.beginPath();x.moveTo(x1-14,84);x.lineTo(x1,95);x.lineTo(x1-14,106);x.closePath();x.fill();x.fillStyle='#333';x.beginPath();x.moveTo(x1-4,92);x.lineTo(x1,95);x.lineTo(x1-4,98);x.closePath();x.fill();
+      x.strokeStyle='#c0392b';x.setLineDash([4,3]);x.lineWidth=1.2;x.beginPath();x.moveTo(x0,80);x.lineTo(x0,120);x.moveTo(x1,80);x.lineTo(x1,120);x.stroke();x.setLineDash([]);
+      aTxt(x,'Wie lang ist der Stift? Lies ab und schätze die letzte Stelle.',40,40,{s:14,b:1});
+      aTxt(x,'Skalenteilung: 1 mm = 0,1 cm. Ablesen auf 0,05 cm genau.',40,62,{s:12,c:'#777'});
+      aTxt(x,'Der Stift liegt bei 0 an.',x0+4,225,{s:11,c:'#c0392b'})}
+    else{const cx=200,cy=165,R=85;x.fillStyle='#f5f5f5';x.beginPath();x.arc(cx,cy,R+18,0,7);x.fill();x.strokeStyle='#999';x.lineWidth=3;x.stroke();
+      const ang=v=>(135+v/1000*270)*Math.PI/180;
+      for(let m=0;m<=1000;m+=20){const a=ang(m),L=m%100?(m%50?6:10):16;x.strokeStyle='#333';x.lineWidth=m%100?1:2;x.beginPath();x.moveTo(cx+Math.cos(a)*(R-L),cy+Math.sin(a)*(R-L));x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();if(m%100===0)aTxt(x,String(m),cx+Math.cos(a)*(R-30),cy+Math.sin(a)*(R-30)+5,{s:12,a:'center'})}
+      aTxt(x,'g',cx,cy+62,{s:14,a:'center',c:'#555'});
+      const a=ang(wahr);x.strokeStyle='#c0392b';x.lineWidth=3;x.beginPath();x.moveTo(cx-Math.cos(a)*18,cy-Math.sin(a)*18);x.lineTo(cx+Math.cos(a)*(R-4),cy+Math.sin(a)*(R-4));x.stroke();x.fillStyle='#333';x.beginPath();x.arc(cx,cy,6,0,7);x.fill();
+      aTxt(x,'Wie schwer ist das Paket? Lies die Zeigerwaage ab.',40,30,{s:14,b:1});
+      aTxt(x,'Skalenteilung: 20 g. Ablesen auf 10 g genau.',40,50,{s:12,c:'#777'});
+      x.fillStyle='#a1887f';rr(x,400,120,80,65,6);x.fill();x.strokeStyle='#6d4c41';x.lineWidth=2;x.stroke();x.strokeStyle='#d7ccc8';x.beginPath();x.moveTo(440,120);x.lineTo(440,185);x.moveTo(400,152);x.lineTo(480,152);x.stroke();
+      x.fillStyle='#9e9e9e';x.fillRect(380,190,120,8)}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):

@@ -34703,6 +34703,38 @@ ANIM.hrd={unter:'Experimentierstation: Stell Temperatur und Leuchtkraft eines St
     aTxt(x,'r = √L · (5800 K / T)²',bx,278,{s:9.5,c:'#777'});aTxt(x,'(aus L = σ·4r²π·T⁴, Sonne = 1)',bx,292,{s:9,c:'#777'});
     if(mode===1){x.fillStyle='rgba(255,255,255,.9)';x.fillRect(gx+2,gy+2,gw-4,20);aTxt(x,txt,gx+8,gy+16,{s:10,b:1,c:'#c0392b'})}
     aTxt(x,mode===1?'Lebensweg der Sonne (gestrichelt): Hauptreihe → Roter Riese → Planetarischer Nebel → Weißer Zwerg.':'Gleiche Temperatur übereinander: Der leuchtkräftigere Stern muss größer sein.',14,346,{s:9.5,c:'#777'})})}};
+
+/* ---------- Grundlagen: Skalen ablesen (Lineal, Zeigerwaage) ---------- */
+ANIM.messen={unter:'Messstation: Lies den Wert an der Skala ab, stell deine Ablesung am Regler ein und trag sie ein. Die letzte Stelle ist geschätzt.',init(box){
+  const {c,x}=animCanvas(box,560,270);c.setAttribute('aria-label','Simulation: Ein Stift liegt auf einem Lineal mit Millimeterteilung, oder eine Zeigerwaage zeigt die Masse eines Pakets. Deine Ablesung wird mit dem tatsächlichen Wert verglichen.');
+  const d=animCtl(box);let mode=0,wahr=0,n=0;const info=animInfo(box);const tab=phTab(box,['Nr.','Ablesung','tatsächlich','Abweichung']);
+  const zuf=()=>{wahr=mode?Math.round(8+Math.random()*88)*10:Math.round((2+Math.random()*7.5)*100)/100;info.textContent=''};
+  const neu=()=>{zuf();n=0;tab.clear()};
+  const d1=animCtl(box);phWahl(d1,[['Lineal',()=>{mode=0;neu();zeig()}],['Zeigerwaage',()=>{mode=1;neu();zeig()}]],0);
+  const d2=animCtl(box),d3=animCtl(box);
+  const sl0=animSlider(d2,'Deine Ablesung in cm',0,10,0.05,5,v=>'Ablesung: '+phN(v,2)+' cm',()=>{});
+  const sl1=animSlider(d3,'Deine Ablesung in g',0,1000,5,500,v=>'Ablesung: '+v+' g',()=>{});
+  const zeig=()=>{d2.style.display=mode?'none':'';d3.style.display=mode?'':'none'};zeig();
+  animBtn(d,'✓ Eintragen',()=>{const a=mode?+sl1.i.value:+sl0.i.value,dif=a-wahr,e=mode?' g':' cm';n++;tab.add([n,(mode?a:phN(a,2))+e,(mode?wahr:phN(wahr,2))+e,(dif>0?'+':'')+(mode?dif:phN(dif,2))+e]);const halb=mode?10:0.05;info.textContent=Math.abs(dif)<=halb+1e-9?'Gut abgelesen: Die Abweichung ist höchstens eine halbe Skalenteilung ('+(mode?'10 g':'0,05 cm')+'). Genauer geht es mit dieser Skala nicht.':'Die Abweichung ist größer als eine halbe Skalenteilung. Schau genau hin: Zwischen welchen Strichen liegt der Wert?'});
+  animBtn(d,'↺ Neuer Gegenstand',zuf);zuf();
+  animLoop(box,()=>{x.clearRect(0,0,560,270);
+    if(mode===0){const X=v=>40+v*48;x.fillStyle='#fff3cd';rr(x,30,120,500,70,6);x.fill();x.strokeStyle='#b08d3a';x.lineWidth=1.5;x.stroke();
+      for(let m=0;m<=100;m++){const px=X(m/10),L=m%10?(m%5?8:13):20;x.strokeStyle='#5d4037';x.lineWidth=m%10?1:1.6;x.beginPath();x.moveTo(px,120);x.lineTo(px,120+L);x.stroke();if(m%10===0)aTxt(x,String(m/10),px,158,{s:13,a:'center',c:'#5d4037'})}
+      aTxt(x,'cm',522,184,{s:12,a:'right',c:'#5d4037'});
+      const x0=X(0),x1=X(wahr);x.fillStyle='#2e7d32';rr(x,x0,84,x1-x0-14,22,4);x.fill();x.fillStyle='#f5deb3';x.beginPath();x.moveTo(x1-14,84);x.lineTo(x1,95);x.lineTo(x1-14,106);x.closePath();x.fill();x.fillStyle='#333';x.beginPath();x.moveTo(x1-4,92);x.lineTo(x1,95);x.lineTo(x1-4,98);x.closePath();x.fill();
+      x.strokeStyle='#c0392b';x.setLineDash([4,3]);x.lineWidth=1.2;x.beginPath();x.moveTo(x0,80);x.lineTo(x0,120);x.moveTo(x1,80);x.lineTo(x1,120);x.stroke();x.setLineDash([]);
+      aTxt(x,'Wie lang ist der Stift? Lies ab und schätze die letzte Stelle.',40,40,{s:14,b:1});
+      aTxt(x,'Skalenteilung: 1 mm = 0,1 cm. Ablesen auf 0,05 cm genau.',40,62,{s:12,c:'#777'});
+      aTxt(x,'Der Stift liegt bei 0 an.',x0+4,225,{s:11,c:'#c0392b'})}
+    else{const cx=200,cy=165,R=85;x.fillStyle='#f5f5f5';x.beginPath();x.arc(cx,cy,R+18,0,7);x.fill();x.strokeStyle='#999';x.lineWidth=3;x.stroke();
+      const ang=v=>(135+v/1000*270)*Math.PI/180;
+      for(let m=0;m<=1000;m+=20){const a=ang(m),L=m%100?(m%50?6:10):16;x.strokeStyle='#333';x.lineWidth=m%100?1:2;x.beginPath();x.moveTo(cx+Math.cos(a)*(R-L),cy+Math.sin(a)*(R-L));x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();if(m%100===0)aTxt(x,String(m),cx+Math.cos(a)*(R-30),cy+Math.sin(a)*(R-30)+5,{s:12,a:'center'})}
+      aTxt(x,'g',cx,cy+62,{s:14,a:'center',c:'#555'});
+      const a=ang(wahr);x.strokeStyle='#c0392b';x.lineWidth=3;x.beginPath();x.moveTo(cx-Math.cos(a)*18,cy-Math.sin(a)*18);x.lineTo(cx+Math.cos(a)*(R-4),cy+Math.sin(a)*(R-4));x.stroke();x.fillStyle='#333';x.beginPath();x.arc(cx,cy,6,0,7);x.fill();
+      aTxt(x,'Wie schwer ist das Paket? Lies die Zeigerwaage ab.',40,30,{s:14,b:1});
+      aTxt(x,'Skalenteilung: 20 g. Ablesen auf 10 g genau.',40,50,{s:12,c:'#777'});
+      x.fillStyle='#a1887f';rr(x,400,120,80,65,6);x.fill();x.strokeStyle='#6d4c41';x.lineWidth=2;x.stroke();x.strokeStyle='#d7ccc8';x.beginPath();x.moveTo(440,120);x.lineTo(440,185);x.moveTo(400,152);x.lineTo(480,152);x.stroke();
+      x.fillStyle='#9e9e9e';x.fillRect(380,190,120,8)}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):

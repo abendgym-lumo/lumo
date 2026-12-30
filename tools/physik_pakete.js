@@ -84,6 +84,24 @@
   ]
  },
  {
+  "id": "pk-ph1-grundlagen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Grundlagen: Größen, Einheiten und Vektoren",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Grundlagen: Größen, Einheiten und Vektoren“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "g-basis",
+   "ph1-pk-gl-einheiten-zuord",
+   "ph1-pk-gl-vorsilben-luecke",
+   "ph1-pk-gl-umrechnen-tab",
+   "ph1-pk-gl-messung-mc",
+   "ph1-pk-gl-mittelwert-tab",
+   "ph1-pk-gl-skalar-mc"
+  ]
+ },
+ {
   "id": "pk-ph1-bewegung",
   "m": 1,
   "v": 1,

@@ -1,8 +1,115 @@
-"""Physik Modul 1, Themengebiet Bewegungen: Lernpfade „Gleichförmig und beschleunigt“ und „Freier Fall und Würfe“ (30.12.2026).
+"""Physik Modul 1, Themengebiet Bewegungen: Lernpfade „Grundlagen: Größen, Einheiten und Vektoren“ (Vorspann), „Gleichförmig und beschleunigt“ und „Freier Fall und Würfe“ (30.12.2026).
 Themenpool 1 (Bewegungslehre), Kontext Sport und Straßenverkehr. Aufgaben: tools/physik_m1.js (ph1-bw-*, ph1-fa-*)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
+
+# =====================================================================================================================
+# VORSPANN: Grundlagen (Johannes 30.12., 08:45: Einheiten, Skalar/Vektor, Bezugssystem gehören in ein eigenes Kapitel vor Lernpfad 1)
+# =====================================================================================================================
+T('Physik misst: Größen und Einheiten', """**„Das Auto fährt 80.“ Ist das eine physikalische Angabe?** Was glaubst du: Was fehlt da?
+
+[[Klick]]
+
+Die **Einheit**. 80 km/h ist etwas ganz anderes als 80 m/s (das wären 288 km/h). In der Physik besteht jede Größe aus **Zahlenwert und Einheit**: m = 70 kg, t = 12 s, v = 80 km/h.
+
+> **Physikalische Größe = Zahlenwert · Einheit.** Das Formelzeichen steht für beides zusammen: m = 70 kg.
+
+Sieben **Basiseinheiten** reichen für die ganze Physik (SI, das internationale Einheitensystem). Die wichtigsten für uns:
+
+| Größe | Einheit |
+| Länge l, Weg s | Meter (m) |
+| Masse m | Kilogramm (kg) |
+| Zeit t | Sekunde (s) |
+| Stromstärke I | Ampere (A) |
+| Temperatur T | Kelvin (K) |
+
+Alle anderen Einheiten sind daraus zusammengesetzt: m/s, m/s², Newton (1 N = 1 kg·m/s²), Joule, Watt. Sie kommen dran, sobald wir sie brauchen.
+
+**Vorsilben** ersparen Nullen:
+
+| Vorsilbe | Faktor |
+| k (Kilo) | 1000 = 10³ |
+| M (Mega) | 10⁶ |
+| G (Giga) | 10⁹ |
+| m (Milli) | 10⁻³ |
+| µ (Mikro) | 10⁻⁶ |
+| n (Nano) | 10⁻⁹ |
+
+**Umrechnen** heißt nur: die Vorsilbe durch ihren Faktor ersetzen. 2,5 km = 2,5 · 1000 m = 2500 m. 350 g = 350 · 0,001 kg = 0,35 kg. Bei der Zeit rechnen wir mit 60 und 3600: 3 h = 3 · 3600 s = 10 800 s.""")
+
+T('Messstation: Skalen ablesen', """**Wie lang ist der Stift genau? Kann man das überhaupt genau wissen?**
+
+[[Animation messen]]
+
+Lies ab, trag deine Ablesung ein und vergleiche. Probiere auch die Zeigerwaage. Wie oft liegst du innerhalb einer halben Skalenteilung?
+
+[[Klick]]
+
+> **Jede Messung hat eine Unsicherheit.** Man liest die Skala ab und schätzt noch eine halbe Teilung dazu: Lineal mit Millimetern, also auf 0,05 cm genau. Mehr Stellen anzuschreiben wäre eine Täuschung.
+> **Mehrmals messen und mitteln:** Streuen die Werte (Handstoppuhr!), nimm den Mittelwert aus mehreren Messungen. Er ist verlässlicher als jede Einzelmessung.
+
+> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Er lässt ohne Vorwarnung los, du greifst zu. Aus der Fallstrecke folgt die Reaktionszeit: 10 cm sind etwa 0,14 s, 20 cm etwa 0,20 s (warum, zeigt der Lernpfad [[Lernpfad: Freier Fall und Würfe]]). Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?""")
+
+A('Übung 1: Einheiten und Messen', ['g-vorsilben', 'ph1-gl-umrechnen-tab', 'ph1-gl-messen-mc'])
+
+T('Skalar und Vektor', """**Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
+
+[[Klick]]
+
+Ja! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich. Geschwindigkeit ist mehr als eine Zahl: Sie hat eine Richtung.
+
+[[Bild ph-vektor]]
+
+| Skalar | Vektor |
+| nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, als Pfeil gezeichnet |
+| Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft |
+
+> **Vektor:** Ein Pfeil. Seine Länge zeigt den Betrag, seine Richtung die Richtung der Größe. Ein Vektor ändert sich, wenn sich der Betrag **oder** die Richtung ändert.
+
+Vektoren addiert man, indem man die Pfeile aneinanderhängt: Ein Boot fährt mit 3 m/s quer über einen Fluss, der mit 4 m/s strömt. Gegenüber dem Ufer bewegt es sich schräg mit 5 m/s (das Dreieck 3-4-5).
+
+In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Das Auto in der Kurve beschleunigt, obwohl der Tacho stillsteht. Mehr dazu im Lernpfad [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
+
+T('Bezugssystem und Massenpunkt', """**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?
+
+[[Klick]]
+
+Beides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.
+
+> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).
+
+Damit die Beschreibung nicht zu kompliziert wird, machen wir noch eine Vereinfachung:
+
+> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).
+
+**Stellung nehmen:** „Die Sonne geht im Osten auf und wandert über den Himmel.“ Ist dieser Satz falsch? Begründe mit dem Bezugssystem.
+
+[[Klick]]
+
+Nein. Im Bezugssystem Erdoberfläche bewegt sich die Sonne tatsächlich über den Himmel. Im Bezugssystem Sonne dreht sich die Erde. Beide Beschreibungen sind richtig, die zweite ist für die Planetenbahnen viel einfacher (siehe [[Lernpfad: Weltbilder und Kepler]]).""")
+
+A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-skalar-zuord', 'ph1-gl-bezug-mc', 'ph1-gl-massenpunkt-mc'])
+
+T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
+> | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |
+> | SI-Einheiten | m, kg, s, A, K; alle anderen daraus zusammengesetzt |
+> | Vorsilben | k 10³, M 10⁶, G 10⁹, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
+> | Messen | Skala ablesen, halbe Teilung schätzen; mehrmals messen und mitteln |
+> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |
+> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |
+> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |
+
+**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
+
+**Weiter geht es** mit der ersten richtigen Bewegung: [[Lernpfad: Gleichförmig und beschleunigt]].""")
+
+A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'ph1-gl-mittelwert-tab', 'g-runden'])
+
+PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
+   'Vorspann für Modul 1: physikalische Größen und SI-Einheiten, Vorsilben und Umrechnen, Skalen ablesen und Messunsicherheit, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 35 Minuten.', 'Bewegungen')
+
+PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['g-basis', 'ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-pk-gl-umrechnen-tab', 'ph1-pk-gl-messung-mc', 'ph1-pk-gl-mittelwert-tab', 'ph1-pk-gl-skalar-mc'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 1: Gleichförmig und beschleunigt (Themenpool 1: Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)
@@ -52,32 +159,6 @@ Die Zwischenzeiten (gerundet) verraten es:
 Für die ersten 20 m brauchte er 2,9 s (rund 7 m/s), für die 20 m zwischen 60 m und 80 m nur 1,6 s (12,5 m/s, das sind 45 km/h!). Ein Sprinter ist also **nicht** die ganze Zeit gleich schnell: Zuerst wird er schneller (er **beschleunigt**), dann läuft er fast gleichmäßig, am Ende wird er sogar ein wenig langsamer.
 
 Die Zahl auf dem Tacho oder auf dem Sportradar zu einem bestimmten Zeitpunkt heißt **Momentangeschwindigkeit**. Die mittlere Geschwindigkeit über die ganze Strecke verrät nichts über sie.""")
-
-T('Bezugssystem, Massenpunkt und Vektoren', """**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?
-
-[[Klick]]
-
-Beides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.
-
-> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).
-
-[[Bild ph-vektor]]
-
-Damit die Beschreibung nicht zu kompliziert wird, machen wir eine zweite Vereinfachung:
-
-> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).
-
-Und noch eine Unterscheidung, die in der ganzen Physik wichtig ist:
-
-| | Skalar | Vektor |
-| Was ist das? | nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, gezeichnet als Pfeil |
-| Beispiele | Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft, Beschleunigung |
-
-**Was glaubst du: Ein Auto fährt mit konstant 80 km/h durch eine Kurve. Ändert sich dabei seine Geschwindigkeit?**
-
-[[Klick]]
-
-Ja! Der Tacho zeigt zwar immer 80, aber die **Richtung** ändert sich, also ändert sich der Geschwindigkeitsvektor. In der Physik heißt jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Der Satz „Ein Auto fährt mit konstanter Geschwindigkeit über Berg und Tal“ stimmt im physikalischen Sinn also nur dann, wenn die Straße gerade ist.""")
 
 T('Messstation: gleichförmige Bewegung', """**Fahr mit dem Auto an den Lichtschranken vorbei** (Einstellung „gleichförmig“). Lies die fünf Zeiten ab, schreib sie ins Heft und berechne für jeden Abschnitt die Geschwindigkeit v = Δs/Δt. Was fällt auf?
 
@@ -161,22 +242,19 @@ Dazu kommt der **Reaktionsweg**: Rund eine Sekunde vergeht, bis der Fuß auf der
 A('Übung 3: Bremsen', ['b-bremsweg', 'ph1-bw-brems-tab', 'b-st-luecke'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |
-> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |
-> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |
 > | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |
 > | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |
 > | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |
 > | Messen | Handstoppuhr etwa ±0,2 s; längere Strecken oder Lichtschranken machen die Messung genauer |
 
-**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist und ob ein Auto in der Kurve beschleunigt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
+**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und beim Bremsen, warum Tempo 30 so viel ausmacht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
-**Zum Weiterdenken:** Was muss sich ändern, damit das Auto in der Kurve seine Richtung ändert? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]].""")
+**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der Lernpfad [[Lernpfad: Newtons Gesetze]].""")
 
 A('Selbsttest', ['ph1-bw-st-ueberholen', 'ph1-bw-st-diagramm', 'ph1-bw-st-tempo'])
 
 PF('bewegung', 'Gleichförmig und beschleunigt',
-   'Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, Bezugssystem, Vektoren, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.', 'Bewegungen')
+   'Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme. Mit Messstation zum Mitmessen. Etwa 45 Minuten.', 'Bewegungen')
 
 PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-blitz', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
 
