@@ -589,7 +589,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) :is(th,td){text-align:center}
 /* M6 Zufallsvariable und Erwartungswert: kleine Stabdiagramme in Merkboxen, Glücksräder A und B kompakter */
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) :is(th,td){padding:.3mm 3mm}
-#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) .tskz{width:22.5mm;margin:0 auto}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Wendepunkt W von f, Links"]) .tskz{width:60mm;max-width:none!important}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{padding-top:.35mm;padding-bottom:.35mm}#skBlatt .sk-e .merke .ptab:has(td .tskz) td{text-align:center}
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]){margin-left:8mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) .tskz{width:19mm;margin:.3mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) :is(th,td){padding:.3mm 5mm}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) .tskz{width:22.5mm;margin:0 auto}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Wendepunkt W von f, Links"]) .tskz{width:60mm;max-width:none!important}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{padding-top:.35mm;padding-bottom:.35mm}#skBlatt .sk-e .merke .ptab:has(td .tskz) td{text-align:center}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Kleine Streuung"]) .tskz{width:30mm;margin:.6mm auto .3mm}
 #skBlatt .rsp .sk-foto[data-n^="streuung"]{max-width:66mm;margin-left:0}
 
@@ -4886,9 +4886,12 @@ function krLenkrad(cx,cy,lenk,r){/* Lenkrad: dreht sich mit dem Lenkwinkel (Anze
     o+=`<path d="${bogen(0,a-sg*0.18,R)}" fill="none" stroke="${c}" stroke-width="${f1(r*0.13)}" stroke-linecap="round"/>`;
     o+=`<path d="M${f1(e[0]+d[0]*s*0.4)} ${f1(e[1]+d[1]*s*0.4)} L${f1(e[0]-d[0]*s*0.6+n[0]*s*0.55)} ${f1(e[1]-d[1]*s*0.6+n[1]*s*0.55)} L${f1(e[0]-d[0]*s*0.6-n[0]*s*0.55)} ${f1(e[1]-d[1]*s*0.6-n[1]*s*0.55)}Z" fill="${c}"/>`}
   return o}
-function krSmiley(cx,cy,typ,r){/* Smiley-Trick: typ 1 = lachender Mund ∪ (f″ > 0), −1 = trauriger Mund ∩ (f″ < 0), 0 = gerader Mund */
-  r=r||17;const m=typ>0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.22)} Q${f1(cx)} ${f1(cy+r*0.85)} ${f1(cx+r*0.5)} ${f1(cy+r*0.22)}`:typ<0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.62)} Q${f1(cx)} ${f1(cy+r*0.02)} ${f1(cx+r*0.5)} ${f1(cy+r*0.62)}`:`M${f1(cx-r*0.45)} ${f1(cy+r*0.4)} L${f1(cx+r*0.45)} ${f1(cy+r*0.4)}`;
-  return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#ffd54f" stroke="#a17700" stroke-width="1.8"/><circle cx="${f1(cx-r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><circle cx="${f1(cx+r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><path d="${m}" fill="none" stroke="#3e2723" stroke-width="${f1(r*0.13)}" stroke-linecap="round"/>`}
+function krSmiley(cx,cy,typ,r,ohne){/* Smiley-Trick: typ 1 = lachender Mund ∪ (f″ > 0), −1 = trauriger Mund ∩ (f″ < 0), 0 = gerader Mund */
+  r=r||17;const x=k=>f1(cx+r*k),y=k=>f1(cy+r*k),z=k=>(r*k).toFixed(2),D='#4a2c12',
+    m=typ>0?`M${x(-0.52)} ${y(0.2)} Q${x(0)} ${y(0.92)} ${x(0.52)} ${y(0.2)}`:typ<0?`M${x(-0.46)} ${y(0.62)} Q${x(0)} ${y(-0.02)} ${x(0.46)} ${y(0.62)}`:`M${x(-0.42)} ${y(0.4)} L${x(0.42)} ${y(0.4)}`,
+    auge=k=>`<ellipse cx="${x(k)}" cy="${y(-0.2)}" rx="${z(0.105)}" ry="${z(0.17)}" fill="${D}"/>`,wange=k=>`<ellipse cx="${x(k)}" cy="${y(0.2)}" rx="${z(0.15)}" ry="${z(0.1)}" fill="#ff8a65" opacity=".55"/>`,
+    braue=k=>`<path d="M${x(k*0.52)} ${y(-0.44)} L${x(k*0.22)} ${y(-0.58)}" stroke="${D}" stroke-width="${z(0.09)}" stroke-linecap="round"/>`;
+  return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#ffc928" stroke="#e29a00" stroke-width="${z(0.08)}"/><ellipse cx="${f1(cx)}" cy="${y(-0.42)}" rx="${z(0.66)}" ry="${z(0.42)}" fill="#ffe27a" opacity=".8"/>`+auge(-0.33)+auge(0.33)+(typ>0?wange(-0.66)+wange(0.66):typ<0?braue(-1)+braue(1):'')+(ohne?'':`<path d="${m}" fill="none" stroke="${D}" stroke-width="${z(0.15)}" stroke-linecap="round"/>`)}/* patch356 */
 /* patch354: Kurvenfahrt */
 /* Johannes 30.12., 00:28: „die Krümmung ganz ohne Funktionsgleichung und Rechnung erklären - nur mit Bild“.
    Vor dem Losfahren steht das Bild mit drei Autos da (so auch im Druck), beim Fahren leuchtet das passende Kästchen. */
@@ -12952,6 +12955,12 @@ BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
      return svgL(18,A,18,12,'#777',2)+svgP([[18,3],[13,13],[23,13]],'#777')+svgL(X,88,X,A,V,2.6,'3 5')+z(LI,0,0.5)+z(RE,0.5,1)+`<rect x="18" y="${A}" width="${X-18}" height="52" fill="${LI}"/><rect x="${X}" y="${A}" width="${362-X}" height="52" fill="${RE}"/><rect x="${X-10}" y="${A+1}" width="20" height="50" rx="4" fill="#fff" stroke="${V}" stroke-width="2"/>`+svgL(10,A,370,A,'#777',2)+svgP([[379,A],[369,A-5],[369,A+5]],'#777')+`<circle cx="${X}" cy="88" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`+T(X-14,80,'W',V,'end')+T(X+22,101,'f″(x) = 0',V,'start')+T(X,A+33,'0',V,'middle')+T(98,A+22,'linksgekrümmt','#fff','middle',19)+T(98,A+44,'f″(x) > 0','#fff','middle',19)+T(281,A+22,'rechtsgekrümmt','#fff','middle',19)+T(281,A+44,'f″(x) < 0','#fff','middle',19)+T(359,36,'f',BL,'start')}}})}
  BILDER['sm-t']=g('Lachender Smiley: Der Mund ist eine Linkskurve, ganz unten liegt der Tiefpunkt T','#1f6fb2',1,'T')}
 /* Ende patch353 */
+/* patch356: Smiley mit H und T */
+{const V='#7d1f8f',g=(alt,c,k,n)=>({w:200,h:176,mw:130,alt,svg:()=>{const y0=k<0?103:141,p=[];for(let i=0;i<=30;i++){const t=-1+i/15;p.push((i?'L':'M')+(100+42*t).toFixed(1)+' '+(y0-k*35*t*t).toFixed(1))}
+  return krSmiley(100,88,k,80,1)+`<path d="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round"/>`+svgL(60,y0,140,y0,V,3,'7 5')+`<circle cx="100" cy="${y0}" r="7.5" fill="${V}" stroke="#fff" stroke-width="2"/>`+svgT(100,k<0?y0+33:y0-14,n,{s:28,b:1,a:'middle',c:V})}});
+ BILDER['sm-h']=g('Trauriger Smiley: Der Mund ist eine Rechtskurve, ganz oben liegt der Hochpunkt H','#c74a00',-1,'H');
+ BILDER['sm-t']=g('Lachender Smiley: Der Mund ist eine Linkskurve, ganz unten liegt der Tiefpunkt T','#1f5fa8',1,'T')}
+/* Ende patch356 */
 /* patch354 Smiley */Object.assign(BILDER,{'smi-t':{inl:true,alt:'trauriger Smiley',svg:()=>krSmiley(18,18,-1,16)},'smi-l':{inl:true,alt:'lachender Smiley',svg:()=>krSmiley(18,18,1,16)}});
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}

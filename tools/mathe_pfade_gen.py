@@ -986,7 +986,7 @@ T('Allgemein: Monotonie, Hoch- und Tiefpunkte',"""> **Monotonie:** Für alle x e
 > ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
 > **Hoch- und Tiefpunkte:** Sie sind die Grenzen der Intervalle. Dort ist die Tangente waagrecht:
 > ~ f′⁠(x) = 0
-> Jede Lösung setzt man in f″(x) ein. **Smiley-Trick:** Bei f″ < 0 ist der Mund traurig ∩, bei f″ > 0 lacht er ∪.
+> Jede Lösung setzt man in f″(x) ein. **Smiley-Trick:** Bei f″ < 0 ist der Mund traurig, bei f″ > 0 lacht er.
 > | [[=]] Hochpunkt | Tiefpunkt | Sattelpunkt |
 > | [[Skizze mo-h]] | [[Skizze mo-t]] | [[Skizze mo-s]] |
 > | f′⁠(x) = 0 | f′⁠(x) = 0 | f′⁠(x) = 0 |
@@ -1035,11 +1035,12 @@ Der Hochpunkt ist H(10 | 1000).
 **Monotoniebereiche:**
 
 | Bereich | [0; 10] | [10; 15] |
+| Ableitung | [[+]] E′⁠(t) > 0 | [[+]] E′⁠(t) < 0 |
 | E ist dort | [[+]] streng monoton steigend | [[+]] streng monoton fallend |
 
 [[Klick]]
 
-**Interpretation:** Die Zahl der Erkrankten steigt bis zum Tag 10 und sinkt danach. Am Tag 10 sind die meisten Personen krank, nämlich 1000.""",[g_hoch])
+**Interpretation:** Bis zum Tag 10 steigt die Zahl der Erkrankten auf 1000, danach sinkt sie.""",[g_hoch])
 
 A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
 
@@ -1051,7 +1052,7 @@ T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, der Graph ist e
 
 [[Klick]]
 
-| | Rechts­kurve ∩ | Links­kurve ∪ |
+| | Rechts­kurve[[Skizze smi-t]] | Links­kurve[[Skizze smi-l]] |
 | Lenkrad | [[+]] nach rechts | [[+]] nach links |
 | Steigung f′ | [[+]] wird kleiner | [[+]] wird größer |
 | f″ | [[+]] **f″⁠(x) < 0** | [[+]] **f″⁠(x) > 0** |
@@ -1063,8 +1064,8 @@ Die zweite Ableitung f″ sagt, wie sich die Steigung f′ ändert. Wird die Ste
 Dazwischen steht das Lenkrad kurz gerade. Dort ist f″(x) = 0, und der Punkt heißt **Wendepunkt**.""")
 
 T('Allgemein: Krümmung und Wendepunkte',"""> **Krümmung:** Für alle x eines Intervalls gilt
-> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪
-> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩
+> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt[[Skizze smi-l]]
+> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt[[Skizze smi-t]]
 > **Wendepunkte:** Die Grenzen der Intervalle findet man mit
 > ~ f″⁠(x) = 0
 > Dort prüft man, ob f″ das Vorzeichen wechselt:
@@ -1124,8 +1125,8 @@ Der Wendepunkt ist W(5 | 500).
 **Krümmungsbereiche:**
 
 | Bereich | [0; 5] | [5; 15] |
-| Probe | [[+]] E″⁠(0) > 0 | [[+]] E″⁠(10) < 0 |
-| E ist dort | [[+]] links­gekrümmt ∪ | [[+]] rechts­gekrümmt ∩ |
+| 2. Ableitung | [[+]] E″⁠(t) > 0 | [[+]] E″⁠(t) < 0 |
+| E ist dort | [[+]] links­gekrümmt[[Skizze smi-l]] | [[+]] rechts­gekrümmt[[Skizze smi-t]] |
 
 [[Klick]]
 
@@ -1178,9 +1179,7 @@ T('Mit Technologie',"""Mit CAS löst du dieselben Gleichungen, zum Beispiel für
 | Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |
 | Koordinaten | f(10), f(5) | f(10), f(5) |
 
-Die Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle.
-
-Die GeoGebra-Befehle Extremum(f) und Wendepunkt(f) zeigen die Punkte sofort an. Sie eignen sich gut zum Kontrollieren, ersetzen aber die Rechnung nicht.""")
+Die Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle. Zum Kontrollieren zeigt GeoGebra die Punkte auch mit Extremum(f) und Wendepunkt(f).""")
 
 T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.
 
@@ -1192,7 +1191,7 @@ T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funk
 
 Ja. Drück „NEW einblenden“ und verändere die Regler: Die Buchstaben liegen immer genau untereinander.
 
-Der Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen Hochpunkt und Tiefpunkt, wenn es beide gibt.
+Bei Grad 3 liegt der Wendepunkt genau in der Mitte zwischen Hoch- und Tiefpunkt.
 
 **Kann eine Polynomfunktion 3. Grades auch keine Extremstellen haben?**
 
@@ -1202,17 +1201,18 @@ Der Wendepunkt einer Polynomfunktion 3. Grades liegt genau in der Mitte zwischen
 
 Ja, zum Beispiel f(x) = x³ + x. Die Ableitung f′(x) = 3x² + 1 ist immer positiv, also hat die Gleichung f′(x) = 0 keine Lösung. Der Graph von f′ liegt ganz über der x-Achse.
 
-Eine Wendestelle hat eine Polynomfunktion 3. Grades trotzdem immer, hier bei x = 0.
+Eine Wendestelle gibt es bei Grad 3 immer, hier bei x = 0.
 
 > **Kurvendiskussion in Schritten**
 > 1. f′ und f″ bestimmen.
 > 2. **N**ullstellen: f(x) = 0 lösen.
 > 3. **E**xtremstellen: f′(x) = 0 lösen, jede Lösung in f″(x) einsetzen:
-> | [[=]] f″⁠(x) < 0 [[Skizze smi-t]] | f″⁠(x) > 0 [[Skizze smi-l]] |
-> | Hochpunkt | Tiefpunkt |
+> | [[=]] Hochpunkt | Tiefpunkt |
+> | [[Skizze sm-h]] | [[Skizze sm-t]] |
+> | f″⁠(x) < 0 | f″⁠(x) > 0 |
 > 4. **W**endestellen: f″(x) = 0 lösen, eventuell den Vorzeichenwechsel von f″ prüfen (bei Grad 3 nicht nötig).
 > 5. Die y-Koordinaten mit f berechnen.
-> 6. Monotoniebereiche und Krümmungsbereiche angeben, den Graphen skizzieren.""")
+> 6. Monotonie- und Krümmungsbereiche angeben, den Graphen skizzieren.""")
 
 g_kosten_tan={'x':'x in t','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':1200,'ystep':200,
   'kurven':[{'name':'K','f':'0.02*x^3-1.2*x^2+30*x+200','von':0,'bis':50,'at':150}],
@@ -1268,8 +1268,8 @@ A('Übung 3: Kosten und Bewegung',['m6-kd-kosten-deuten','m6-kd-kosten-begriffe'
 T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung |
 | streng monoton steigend | f′(x) > 0 |
 | streng monoton fallend | f′(x) < 0 |
-| linksgekrümmt ∪ | f″(x) > 0 |
-| rechtsgekrümmt ∩ | f″(x) < 0 |
+| linksgekrümmt[[Skizze smi-l]] | f″(x) > 0 |
+| rechtsgekrümmt[[Skizze smi-t]] | f″(x) < 0 |
 | Hochpunkt [[Skizze kd-h]] | f′ = 0 und f″ < 0 (oder f′ wechselt von + nach −) |
 | Tiefpunkt [[Skizze kd-t]] | f′ = 0 und f″ > 0 (oder f′ wechselt von − nach +) |
 | Wendepunkt [[Skizze kd-w]] | f″ = 0, und f″ wechselt das Vorzeichen |
@@ -1293,7 +1293,7 @@ T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung |
 • Jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!)
 • Links- und Rechtskrümmung vertauschen
 
-**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0.""")
+**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht[[Skizze smi-l]]: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig[[Skizze smi-t]]: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund[[Skizze smi-t]], also f″ < 0.""")
 
 A('Selbsttest',['m6-kd-st-2aus5','m6-kd-st-zuord','m6-kd-st-becken'])
 kurvendiskussion=schritte
