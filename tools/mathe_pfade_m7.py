@@ -1395,6 +1395,8 @@ Die Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss
 ~ b² = 32
 ~ b = √32 ≈ 5,66 cm
 
+**Mit Technologie:** GeoGebra-CAS Löse(π*Integral(2x, 0, b) = 32π, b), TI-Nspire solve(π*∫(2x,x,0,b)=32*π,b). Es kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.
+
 [[Klick]]
 
 Der Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.
