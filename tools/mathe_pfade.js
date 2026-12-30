@@ -6022,19 +6022,19 @@
        }
       ],
       "neben": true,
-      "unter": "P(x) = 1,25 · x: eine Gerade durch den Ursprung und den Punkt (8 | 10)."
+      "unter": "P(x) = 1,25 · x"
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Allgemein: So viele Gleichungen wie Parameter",
-    "text": "Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.\n\n[[Animation parameterwahl]]\n\nStelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Der Punkt wird grün, wenn die Gleichung unter dem Graphen stimmt.\n\n[[Klick]]\n\nMan muss aber nicht probieren: Man kann die Gleichung lösen.\n\n> **Funktionen aufsuchen**\n> 1. Den Funktionstyp mit Parametern aufschreiben.\n> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x | y) auf dem Graphen, so ist f(x) = y.\n> 3. Man braucht so viele Gleichungen wie Parameter.\n> 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen."
+    "text": "Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.\n\n[[Animation parameterwahl]]\n\nStelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Der Punkt wird grün, wenn die Gleichung unter dem Graphen stimmt.\n\n[[Klick]]\n\nMan muss aber nicht probieren: Man kann die Gleichung lösen.\n\n> **Funktionen aufsuchen**\n> 1. Den Funktionstyp mit Parametern aufschreiben.\n> 2. Jede Information als Gleichung schreiben: Liegt P(x | y) auf dem Graphen, so ist f(x) = y.\n> 3. Man braucht so viele Gleichungen wie Parameter.\n> 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen."
    },
    {
     "typ": "text",
     "titel": "Ein Parameter: Wurzelfunktion",
-    "text": "Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.\n\n**Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.",
+    "text": "Durch Experimente wurde entdeckt: Die Schwingungsdauer T eines Pendels ist direkt proportional zur Wurzel aus seiner Länge l (l in m, T in s). Das Funktionsmodell ist also:\n\n~ T(l) = k · √l\n\nEin 2,25 m langes Pendel braucht für eine Schwingung 3 s. **Wie lang ist ein Pendel, das 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.\n\n[[Klick]]\n\n**Dasselbe Modell in der Physik:** T = 2π · √([[l | g]]), also k = [[2π | √g]] ≈ 2 (mit g = 9,81 m/s²).",
     "graphs": [
      {
       "x": "l in m",
@@ -6125,7 +6125,7 @@
    {
     "typ": "text",
     "titel": "Zwei Parameter: lineare Funktion",
-    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:\n\n~ I: 4k + d = 11\n~ II: 10k + d = 20\n~ II − I: 6k[[leer  + d]] = 9\n~ k = 1,5\n\nIn I eingesetzt ergibt sich:\n\n~ 4 · 1,5 + d = 11\n~ 6 + d = 11 | − 6\n~ d = 5\n\nDie Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.",
+    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:\n\n~ I: 4k + d = 11\n~ II: 10k + d = 20\n~ II − I: 6k[[leer  + d]] = 9\n~ k = 1,5\n\nIn I eingesetzt ergibt sich:\n\n~ 4 · 1,5 + d = 11\n~ 6 + d = 11 | − 6\n~ d = 5\n\nDie Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.",
     "graphs": [
      {
       "x": "x in km",

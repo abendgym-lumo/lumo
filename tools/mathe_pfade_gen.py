@@ -1307,7 +1307,7 @@ schritte=[]
 g_apfel={'x':'x in kg','y':'P(x) in €','xmin':0,'xmax':10,'xstep':1,'ymin':0,'ymax':14,'ystep':2,
   'kurven':[{'name':'P','f':'1.25*x','von':0,'bis':10}],
   'marken':[{'x':8,'y':10,'t':'(8 | 10)','pos':'ol'}],
-  'neben':True,'unter':'P(x) = 1,25 · x: eine Gerade durch den Ursprung und den Punkt (8 | 10).'}
+  'neben':True,'unter':'P(x) = 1,25 · x'}
 T('Worum geht es?',"""Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.
 
 **Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**
@@ -1337,7 +1337,7 @@ Man muss aber nicht probieren: Man kann die Gleichung lösen.
 
 > **Funktionen aufsuchen**
 > 1. Den Funktionstyp mit Parametern aufschreiben.
-> 2. Jede Information als Gleichung schreiben. Liegt der Punkt P(x | y) auf dem Graphen, so ist f(x) = y.
+> 2. Jede Information als Gleichung schreiben: Liegt P(x | y) auf dem Graphen, so ist f(x) = y.
 > 3. Man braucht so viele Gleichungen wie Parameter.
 > 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen.""")
 
@@ -1349,9 +1349,11 @@ g_fahrt={'x':'v in km/h','y':'t(v) in h','xmin':0,'xmax':150,'xstep':30,'ymin':0
   'kurven':[{'name':'t','f':'180/x','von':25,'bis':150}],
   'marken':[{'x':90,'y':2,'t':'(90 | 2)','pos':'o'},{'x':120,'y':1.5,'t':'(120 | 1,5)','pos':'o'}],
   'neben':True,'unter':'Doppelt so schnell heißt halb so lang.'}
-T('Ein Parameter: Wurzelfunktion',"""Die Dauer T einer Schwingung eines Pendels hängt von seiner Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
+T('Ein Parameter: Wurzelfunktion',"""Durch Experimente wurde entdeckt: Die Schwingungsdauer T eines Pendels ist direkt proportional zur Wurzel aus seiner Länge l (l in m, T in s). Das Funktionsmodell ist also:
 
-**Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**
+~ T(l) = k · √l
+
+Ein 2,25 m langes Pendel braucht für eine Schwingung 3 s. **Wie lang ist ein Pendel, das 1 s braucht?**
 
 [[Klick]]
 
@@ -1369,7 +1371,11 @@ Dann T(l) = 1 setzen:
 ~ √l = 0,5 | quadrieren
 ~ l = 0,25
 
-Das Pendel muss 25 cm lang sein.""",[g_pendel])
+Das Pendel muss 25 cm lang sein.
+
+[[Klick]]
+
+**Dasselbe Modell in der Physik:** T = 2π · √([[l | g]]), also k = [[2π | √g]] ≈ 2 (mit g = 9,81 m/s²).""",[g_pendel])
 
 T('Ein Parameter: indirekt proportional',"""Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].
 
@@ -1400,7 +1406,7 @@ g_bakt={'x':'t in h','y':'N(t)','xmin':0,'xmax':4,'xstep':1,'ymin':0,'ymax':3000
   'kurven':[{'name':'N','f':'300*2^x','von':0,'bis':4}],
   'marken':[{'x':1,'y':600,'t':'(1 | 600)','pos':'ol'},{'x':3,'y':2400,'t':'(3 | 2400)','pos':'ol'},{'x':0,'y':300,'t':'Anfang: 300','pos':'r'}],
   'neben':True,'unter':'N(t) = 300 · 2ᵗ'}
-T('Zwei Parameter: lineare Funktion',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
+T('Zwei Parameter: lineare Funktion',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
 
 **Wie hoch sind die Grundgebühr und der Preis pro km?**
 
