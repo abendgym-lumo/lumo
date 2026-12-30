@@ -12575,22 +12575,25 @@ const BILDER={
    s+=maszPf(X(0),G,X(0),Y(3.2),BL)+svgT(X(0)+10,Y(1.9),'3,2 m',{s:17,b:1,c:BL,bg:'#f1f8f4'});
    s+=maszPf(X(3),G,X(3),Y(f(3)),VI)+svgT(X(3)+9,Y(0.55),'?',{s:22,b:1,c:VI,bg:'#f1f8f4'});
    return s}},
- skaterampe:{neben:true,alt:'Seitenansicht einer Skaterampe: Sie ist 4 m lang und 2 m hoch und geht unten waagrecht in den Boden und oben waagrecht in die Plattform über.',
-  unter:'Die Rampe soll 4 m lang und 2 m hoch sein und unten und oben ohne Knick, also waagrecht, anschließen.',
-  svg(){const G=296,X=x=>70+105*x,Y=y=>G-105*y,f=x=>-0.0625*x*x*x+0.375*x*x;let s=svgT(16,26,'Eine Skaterampe ohne Knick',{s:17,b:1});
-   s+=`<rect x="10" y="${G}" width="540" height="44" fill="#b0b7bd"/><line x1="10" y1="${G}" x2="550" y2="${G}" stroke="#555" stroke-width="2"/>`;
-   let p=`M${X(0)} ${G}`;for(let j=0;j<=80;j++){const x=4*j/80;p+=` L${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`}
-   s+=`<path d="${p} L550 ${Y(2)} L550 ${G} Z" fill="#d7a86e" stroke="#8d6e4a" stroke-width="2"/>`;
-   let q='';for(let j=0;j<=80;j++){const x=4*j/80;q+=(j?' L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}s+=`<path d="${q} L550 ${Y(2)}" fill="none" stroke="#5d4037" stroke-width="4"/>`;
-   for(let k=1;k<6;k++){const x=k*0.75;s+=`<line x1="${X(x).toFixed(1)}" y1="${Y(f(x)).toFixed(1)}" x2="${X(x).toFixed(1)}" y2="${G}" stroke="#b8864f" stroke-width="1.2"/>`}
-   for(const v of[0,4])s+=`<line x1="${X(v)}" y1="${G}" x2="${X(v)}" y2="${G+26}" stroke="#444" stroke-width="1"/>`;s+=`<line x1="${X(4)}" y1="${Y(2)}" x2="${X(4)}" y2="${G}" stroke="#444" stroke-width="1" stroke-dasharray="4 4"/>`;
-   s+=maszPf(X(0),G+18,X(4),G+18,'#1f4e9e')+svgT(X(2),G+37,'4 m',{s:16,b:1,a:'middle',c:'#1f4e9e',bg:'#b0b7bd'});
-   /* Höhe 2 m rechts in der Plattform, damit links Platz für „unten waagrecht“ bleibt (Beschriftungen ohne Überschneidung) */
-   s+=maszPf(540,G,540,Y(2),'#1f4e9e')+svgT(532,Y(1)+5,'2 m',{s:16,b:1,a:'end',c:'#1f4e9e'});
-   s+=`<line x1="${X(0)-30}" y1="${G-3}" x2="${X(0)+40}" y2="${G-3}" stroke="#1e8449" stroke-width="4" stroke-linecap="round"/><line x1="${X(4)-40}" y1="${Y(2)-3}" x2="${X(4)+40}" y2="${Y(2)-3}" stroke="#1e8449" stroke-width="4" stroke-linecap="round"/>`;
-   s+=svgT(14,G-34,'unten',{s:14,b:1,c:'#1e8449'})+svgT(14,G-16,'waagrecht',{s:14,b:1,c:'#1e8449'})+svgT(552,Y(2)-14,'oben waagrecht',{s:14,b:1,a:'end',c:'#1e8449'});
-   /* Skateboard fährt auf der steilsten Stelle (x = 2, Steigung 0,75) */
-   s+=`<g transform="translate(${X(2).toFixed(1)} ${Y(f(2)).toFixed(1)}) rotate(${(-Math.atan(0.75)*180/Math.PI).toFixed(1)})"><rect x="-25" y="-13" width="50" height="5" rx="2.5" fill="#37474f"/><circle cx="-15" cy="-5" r="3.5" fill="#212121"/><circle cx="15" cy="-5" r="3.5" fill="#212121"/></g>`;
+ skaterampe:{neben:true,zeig:true,alt:'Seitenansicht einer Skaterampe im Koordinatensystem: Sie beginnt im Ursprung (0 | 0) und endet oben im Punkt (4 | 2). In beiden Punkten verläuft sie waagrecht.',
+  unter:'Der Start liegt im Ursprung, die Rampe endet im Punkt (4 | 2).',
+  svg(){const G=290,m=104,X=x=>72+m*x,Y=y=>G-m*y,f=x=>-0.0625*x*x*x+0.375*x*x,A='#222',VI='#8e24aa',GR='#1e8449',R=526;let s=svgT(16,24,'Eine Skaterampe ohne Knick',{s:17,b:1}),q='';
+   for(let j=0;j<=80;j++){const x=j/20;q+=(j?' L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+   s+=`<rect x="10" y="${G}" width="540" height="${340-G}" fill="#eef0f2"/><path d="${q} L${R} ${Y(2)} L${R} ${G} Z" fill="#f3e2c8"/>`;
+   s+=`<g transform="translate(${X(2)} ${Y(1)}) rotate(${(-Math.atan(0.75)*180/Math.PI).toFixed(1)})"><rect x="-25" y="-15" width="50" height="5" rx="2.5" fill="#a9b4ba"/><circle cx="-15" cy="-7" r="3.5" fill="#8d999f"/><circle cx="15" cy="-7" r="3.5" fill="#8d999f"/></g>`;
+   s+=svgL(X(0),Y(2),X(4),Y(2),'#777',1.3,'5 4')+svgL(X(4),Y(2),X(4),G,'#777',1.3,'5 4');
+   s+=`<path d="${q} L${R} ${Y(2)}" fill="none" stroke="#1f4e9e" stroke-width="4" stroke-linejoin="round"/>`;
+   /* Achsen: Spitzen am Ende, Zahlen groß und frei daneben */
+   const sp=(x,y,a)=>`<path d="M0 0 L-11 -4.5 L-11 4.5 Z" fill="${A}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+   s+=svgL(30,G,542,G,A,1.8)+sp(552,G,0)+svgL(X(0),G+14,X(0),48,A,1.8)+sp(X(0),38,-90);
+   for(let v=1;v<=4;v++)s+=svgL(X(v),G-5,X(v),G+5,A,1.6)+svgT(X(v),G+23,v,{s:17,a:'middle'});
+   for(let v=1;v<=2;v++)s+=svgL(X(0)-5,Y(v),X(0)+5,Y(v),A,1.6)+svgT(X(0)-12,Y(v)+6,v,{s:17,a:'end'});
+   s+=svgT(552,G+42,'x in m',{s:15,a:'end'})+svgT(X(0)+12,50,'f(x) in m',{s:15});
+   /* waagrechte Tangenten und Punkte */
+   s+=svgL(X(0)-34,G,X(0)+44,G,GR,5)+svgL(X(4)-44,Y(2),X(4)+44,Y(2),GR,5);
+   s+=svgT(X(0)+12,G-56,'unten',{s:16,b:1,c:GR,bg:'#fff'})+svgT(X(0)+12,G-37,'waagrecht',{s:16,b:1,c:GR,bg:'#fff'})+svgT(552,Y(2)-16,'oben waagrecht',{s:16,b:1,a:'end',c:GR,bg:'#fff'});
+   const pk=(x,y)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="7.5" fill="${VI}" stroke="#fff" stroke-width="2"/>`;
+   s+=pk(0,0)+pk(4,2)+svgT(X(0)-8,G+23,'(0 | 0)',{s:17,b:1,a:'end',c:VI})+svgT(X(4)-12,Y(2)+30,'(4 | 2)',{s:17,b:1,a:'end',c:VI});
    return s}},
  gluecksrad:{neben:true,alt:'Ein Glücksrad mit drei Feldern: 0 € auf einem Feld mit 180°, 3 € auf einem Feld mit 120° und 6 € auf einem Feld mit 60°. Oben zeigt ein roter Zeiger auf das Ergebnis.',
   unter:'Glücksrad A: Je größer der Winkel eines Feldes, desto wahrscheinlicher bleibt der Zeiger dort stehen.',

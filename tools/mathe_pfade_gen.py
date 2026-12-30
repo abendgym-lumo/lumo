@@ -1500,11 +1500,13 @@ Dort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehe
 
 A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-algen','m6-fa-bruecke'])
 
-T('Bedingungen mit der Ableitung',"""Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.
+T('Bedingungen mit der Ableitung',"""Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen. Das Profil soll mit einer **Polynomfunktion 3. Grades** modelliert werden:
+
+~ f(x) = a · x³ + b · x² + c · x + d
 
 [[Bild skaterampe]]
 
-**Welche Gleichungen stecken in dieser Beschreibung?**
+Vier Parameter brauchen vier Gleichungen. **Welche stecken in der Beschreibung?**
 
 [[Klick]]
 
@@ -1518,9 +1520,8 @@ Man legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist do
 
 [[Klick]]
 
-Vier Gleichungen reichen für vier Parameter, also für eine Polynomfunktion 3. Grades:
+Für die Gleichungen mit f′ braucht man die Ableitung:
 
-~ f(x) = a · x³ + b · x² + c · x + d
 ~ f′(x) = 3a · x² + 2b · x + c
 
 [[Klick]]
