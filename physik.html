@@ -18205,7 +18205,7 @@ const BILDER={
    const P=[0,0.4],Q=[4.4,3.2],M=[2.2,1.8];
    s+=svgL(X(P[0]),Y(P[1]),X(Q[0]),Y(Q[1]),'#999',1.6)+vkPf(X,Y,P,M,'#1f4e9e',3);
    s+=vkPkt(X,Y,P,'A','#222','ul')+vkPkt(X,Y,Q,'B','#222','o')+vkPkt(X,Y,M,'M','#c0392b','ol');
-   s+=svgT(345,180,'M = (A + B) : 2',{s:16,a:'start'});return s}},
+   /* patch277 */s+=vkPf(X,Y,[1.54,1.38],M,'#1f4e9e',3)+svgT(345,182,'M =',{s:16,a:'start'})+svgT(390,172,'1',{s:15,a:'middle'})+svgL(383,177,397,177,'#222',1.3)+svgT(390,191,'2',{s:15,a:'middle'})+svgT(402,182,'· (A + B)',{s:16,a:'start'});return s}},
  'ln-ueberblick':{w:480,h:212,alt:'Drei kleine Skizzen. Links: Vektor a mit den Katheten 4 und 3, Länge von a gleich Wurzel aus 4 Quadrat plus 3 Quadrat gleich 5. Mitte: zwei parallele Vektoren a und b, b gleich r mal a. Rechts: zwei Vektoren mit rechtem Winkel, a mal b gleich 0.',
   svg:()=>{let s='';const L=(ox,oy,u)=>[x=>ox+x*u,y=>oy-y*u];
    let [X,Y]=L(22,140,26);s+=svgT(20,22,'Länge',{s:15,b:1});
