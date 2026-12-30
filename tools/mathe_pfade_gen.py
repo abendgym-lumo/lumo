@@ -2327,14 +2327,16 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 > **Mindestens ein Erfolg**
 > ~ P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]
 
-**Mit Technologie** musst du nichts addieren:
+**Mit Technologie** musst du nichts addieren. Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.
+
+Oder mit Befehlen:
 
 | gesucht | GeoGebra | TI-Nspire |
 | P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) |
 | P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |
 | P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |
 
-„true“ heißt in GeoGebra: alle Werte bis k zusammen. Binomial(10, 0.6) zeichnet das Stabdiagramm, der Wahrscheinlichkeitsrechner zeigt die Werte auch direkt an. Achtung: Dezimalpunkt statt Komma.""")
+„true“ heißt in GeoGebra: alle Werte bis k zusammen. Achtung: Dezimalpunkt statt Komma.""")
 
 TB('Wie oft muss Ben werfen?',"""Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**
 
