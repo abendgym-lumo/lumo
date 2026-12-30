@@ -32,11 +32,13 @@ T('Wie schnell ist ein Sprinter?', """**Usain Bolt lief 2009 in Berlin die 100 m
 
 [[Klick]]
 
-Zuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**. In km/h: 10,4 · 3,6 ≈ **37,6 km/h**. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).
+Zuerst die einfache Rechnung: 100 m in 9,58 s, das sind **rund 10,4 m/s**, also 10,4 m in jeder Sekunde. Das ist seine **mittlere Geschwindigkeit** (Durchschnittsgeschwindigkeit).
+
+**Und in km/h?** Eine Stunde hat 3600 s. In einer Stunde käme er mit diesem Tempo 10,4 · 3600 m = 37 440 m weit, das sind rund **37,4 km/h**. Weil 1 m/s in einer Stunde 3600 m = 3,6 km ergibt, gilt allgemein: **1 m/s = 3,6 km/h.** Von m/s auf km/h also mal 3,6, zurück durch 3,6.
 
 > **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.
 > ~ v = [[Δs | Δt]]
-> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, dabei gilt 1 m/s = 3,6 km/h.
+> Das Zeichen Δ („Delta“) steht für eine Differenz: Δs = Weg zwischen zwei Zeitpunkten, Δt = die Zeit dazwischen. Einheit: m/s oder km/h, Umrechnung: 1 m/s = 3,6 km/h.
 
 **Was glaubst du: War Bolt am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
