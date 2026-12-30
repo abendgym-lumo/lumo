@@ -35353,8 +35353,8 @@ const BILDER={
   svg(){let s='';const fluss=(x0,y0,Pin,Plicht,name,col)=>{const k=1.6;const hin=Pin*k,hl=Plicht*k,hw=hin-hl;
     s+=svgT(x0,y0-14,name+': '+Pin+' W elektrisch',{s:14,b:1});
     s+=svgP([[x0,y0],[x0+140,y0],[x0+140,y0+hin],[x0,y0+hin]],col);
-    s+=svgP([[x0+140,y0],[x0+230,y0],[x0+250,y0+hl/2],[x0+230,y0+hl],[x0+140,y0+hl]],'#f9a825');svgT;
-    s+=svgT(x0+150,y0+hl/2+5,'Licht '+Plicht+' W',{s:13,b:1,c:'#222'});
+    s+=svgP([[x0+140,y0],[x0+230,y0],[x0+250,y0+hl/2],[x0+230,y0+hl],[x0+140,y0+hl]],'#f9a825');
+    s+=svgT(x0+205,y0+hl+15,'Licht '+Plicht+' W',{s:12,b:1,c:'#b26a00'});
     s+=svgP([[x0+140,y0+hl],[x0+140,y0+hin],[x0+170,y0+hin+40],[x0+200,y0+hin+40],[x0+200,y0+hl+(hw>20?10:0)]],'#c0392b');
     s+=svgT(x0+205,y0+hin+24,'Wärme',{s:12,c:'#c0392b'})+svgT(x0+205,y0+hin+39,(Pin-Plicht)+' W',{s:12,c:'#c0392b'});
     s+=svgT(x0+150,y0+hin+62,'η = '+Plicht+' : '+Pin+' = '+Math.round(Plicht/Pin*100)+' %',{s:13,b:1})};
