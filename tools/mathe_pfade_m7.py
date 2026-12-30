@@ -491,7 +491,7 @@ Probe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓
 ~~
 ~ ∫ sin(5x) dx = −[[1 | 5]] · cos(5x) + C""")
 
-T('Anwendung: Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zu Beginn sind 2,5 L Luft in der Lunge.
+T('Anwendung: Luft in der Lunge', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.
 
 [[Grafik 1]]
 
@@ -505,8 +505,9 @@ V ist eine Stammfunktion von z. Hier ist k = 2:
 ~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C
 ~ = −0,25 · cos(2t) + C
 
-Die Konstante C bestimmst du aus V(0) = 2,5:
+**Anfangsbedingung:** Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge, also gilt V(0) = 2,5.
 
+~ V(0) = 2,5
 ~ −0,25 · cos(0) + C = 2,5
 ~ −0,25 + C = 2,5
 ~ C = 2,75

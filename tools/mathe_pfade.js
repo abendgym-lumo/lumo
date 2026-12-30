@@ -7100,7 +7100,7 @@
    {
     "typ": "text",
     "titel": "Anwendung: Luft in der Lunge",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zu Beginn sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luftmenge in der Lunge?**\n\n[[Klick]]\n\nV ist eine Stammfunktion von z. Hier ist k = 2:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt\n~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C\n~ = −0,25 · cos(2t) + C\n\nDie Konstante C bestimmst du aus V(0) = 2,5:\n\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in s, z in Liter pro Sekunde). Zum Zeitpunkt t = 0 sind 2,5 L Luft in der Lunge.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luftmenge in der Lunge?**\n\n[[Klick]]\n\nV ist eine Stammfunktion von z. Hier ist k = 2:\n\n~ V(t) = ∫ 0,5 · sin(2t) dt\n~ = 0,5 · [[1 | 2]] · (−cos(2t)) + C\n~ = −0,25 · cos(2t) + C\n\n**Anfangsbedingung:** Zum Zeitpunkt t = 0 sind 2,5 L in der Lunge, also gilt V(0) = 2,5.\n\n~ V(0) = 2,5\n~ −0,25 · cos(0) + C = 2,5\n~ −0,25 + C = 2,5\n~ C = 2,75\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ V(t) = −0,25 · cos(2t) + 2,75\n\nDer Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 3 L. Pro Atemzug atmest du 0,5 L ein.",
     "graphs": [
      {
       "x": "t in s",
