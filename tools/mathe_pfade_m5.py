@@ -1041,19 +1041,20 @@ Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 
 
 Sie ist um die Hälfte von [[→FL]] weitergekommen:
 
-~ M = F + 0,5 · [[→FL]]
-~ = [[vek 4; 4; 2]] + 0,5 · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]
+~ M = F + [[1 | 2]] · [[→FL]]
+~ = [[vek 4; 4; 2]] + [[1 | 2]] · [[vek −1; −2; 1]] = [[vek 3,5; 3; 2,5]]
 
 Kürzer geht es mit dem Mittelwert der Koordinaten:
 
-~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]] = [[vek 3,5; 3; 2,5]]
+~ M = [[F + L | 2]] = [[1 | 2]] · (F + L)
+~ = [[1 | 2]] · [[vek 7; 6; 5]] = [[vek 3,5; 3; 2,5]]
 
 > **Rechnen mit Vektoren im Raum**
 > Man rechnet Koordinate für Koordinate:
 > ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]
 > ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]
 > Mittelpunkt der Strecke AB:
-> ~ M = (A + B) : 2""")
+> ~ M = [[A + B | 2]] = [[1 | 2]] · (A + B)""")
 
 T('Der Spat', """Ein schiefer Quader, bei dem alle sechs Seitenflächen Parallelogramme sind, heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**
 
@@ -1110,7 +1111,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |
 | Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |
 | Rechnen | Koordinate für Koordinate |
-| Mittelpunkt | M = (A + B) : 2 |
+| Mittelpunkt | M = [[A + B | 2]] = [[1 | 2]] · (A + B) |
 | Spat | Weg über Kanten, gegen die Richtung mit Minus |
 | parallel | [[→b]] = r · [[→a]] |
 | normal | [[→a]] · [[→b]] = 0 |
@@ -1121,7 +1122,7 @@ A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-param', 'm5-v3-st-maibaum'])
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 7, 'neu': 'Fassung 7: In den Bildern vom Zimmer sind Punkte und Achsenzahlen deutlich zu sehen, der Mittelpunkt steht als Bruch da. Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Bilder neben dem Text, kürzere Texte, Parallelzeichen ∥, neue Aufgaben „Wege im Spat“, „Von Zahlen zu Buchstaben“ und „Länge gegeben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1408,7 +1409,7 @@ PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte 
 PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (4, 'Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (5, 'Fassung 5: Mittelpunkt als Bruch geschrieben. Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
              'geraden3d': (3, 'Fassung 3: Vektoren gibst du in mathematischer Schreibweise ein. Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (4, 'Fassung 4: Flaschendeckel statt Reißnagel. Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Wurfversuch). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
