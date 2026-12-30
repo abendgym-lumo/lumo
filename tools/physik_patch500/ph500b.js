@@ -175,3 +175,53 @@
    for(let i=-2;i<=2;i++){const dx=i*18;s+=svgL(435+dx*1.6,78,435+dx*0.3,86,'#555',1.2)}for(let i=0;i<4;i++){const px=350+i*22;s+=svgL(px,78,px,188,'#bbb',1)}for(let i=0;i<3;i++){const px=505+i*20;s+=svgL(px,78,px,188,'#bbb',1)}
    s+=svgT(445,100,'Blitzableiter',{s:11,c:'#555'})+svgT(445,215,'Boden durch Influenz positiv',{s:11,a:'middle',c:'#555'});
    return s}},
+ 'ph-stabmagnet':{alt:'Stabmagnet mit rotem Nordpol links und blauem Südpol rechts; geschlossene Feldlinien laufen außen vom Nord- zum Südpol und im Inneren zurück; kleine Kompassnadeln auf den Linien zeigen mit dem roten Ende in Feldrichtung; nahe den Polen liegen die Linien dicht.',w:560,h:250,mw:440,
+  unter:'Feldlinien eines Stabmagneten: außen von N nach S, innen zurück, geschlossen; Kompassnadeln zeigen die Richtung, Dichte zeigt die Stärke.',
+  svg(){let s='';const cx=280,cy=120;
+   const kopf=(px,py,ang,c)=>svgP([[px+7*Math.cos(ang),py+7*Math.sin(ang)],[px+7*Math.cos(ang+2.6),py+7*Math.sin(ang+2.6)],[px+7*Math.cos(ang-2.6),py+7*Math.sin(ang-2.6)]],c);
+   for(let k=1;k<=4;k++){const dx=20+k*32,h=k*36+18,dy=12-k*3;
+    s+='<path d="M 200 '+(cy-dy)+' C '+(200-dx)+' '+(cy-h)+', '+(360+dx)+' '+(cy-h)+', 360 '+(cy-dy)+'" fill="none" stroke="#555" stroke-width="1.3"/>';
+    s+='<path d="M 200 '+(cy+dy)+' C '+(200-dx)+' '+(cy+h)+', '+(360+dx)+' '+(cy+h)+', 360 '+(cy+dy)+'" fill="none" stroke="#555" stroke-width="1.3"/>';
+    const ty=cy-h*0.75,by=cy+h*0.75;s+=kopf(cx,ty,0,'#555')+kopf(cx,by,0,'#555')}
+   for(let k=1;k<=3;k++){const dy=k*7-2;s+=svgL(206,cy-dy,354,cy-dy,'#fff',1,'4 3')+svgL(206,cy+dy,354,cy+dy,'#fff',1,'4 3')}
+   s+='<rect x="200" y="100" width="80" height="40" fill="#c0392b"/><rect x="280" y="100" width="80" height="40" fill="#1f4e9e"/>'+svgT(240,127,'N',{s:20,b:1,a:'middle',c:'#fff'})+svgT(320,127,'S',{s:20,b:1,a:'middle',c:'#fff'});
+   s+=svgL(216,120,344,120,'#fff',1.2,'5 4')+kopf(250,120,Math.PI,'#fff');
+   const nadel=(px,py,ang)=>{const dx=11*Math.cos(ang),dy=11*Math.sin(ang);return '<circle cx="'+px+'" cy="'+py+'" r="14" fill="#fff" stroke="#bbb"/>'+svgL(px,py,px+dx,py+dy,'#c0392b',3)+svgL(px,py,px-dx,py-dy,'#1f4e9e',3)};
+   s+=nadel(130,cy-60,-0.35)+nadel(430,cy-60,0.35)+nadel(130,cy+60,0.35)+nadel(430,cy+60,-0.35)+nadel(cx,cy-104,0)+nadel(100,cy,-1.57);
+   s+=svgT(20,235,'außen: N → S, innen: S → N; geschlossen, nie schneidend; dicht = stark',{s:11,c:'#555'});
+   return s}},
+ 'ph-erdfeld':{alt:'Die Erde als Kugel mit einem geneigten Stabmagneten im Inneren: Der magnetische Südpol liegt nahe dem geografischen Nordpol oben, der magnetische Nordpol unten. Geschlossene Feldlinien umgeben die Erde. An der Position von Linz zeigt eine Kompassnadel nach Norden und taucht mit 64 Grad in den Boden; rechts die Begriffe Deklination und Inklination.',w:560,h:300,mw:440,
+  unter:'Erdmagnetfeld: im Norden liegt ein magnetischer Südpol. Deklination: Abweichung der Kompassrichtung von geografisch Nord. Inklination: Neigung der Feldlinien gegen den Boden (Linz etwa 64°).',
+  svg(){let s='';const cx=170,cy=150,R=105,ti=-11;
+   for(let k=1;k<=3;k++){const rx=R*0.35+k*22,ry=R+k*28;s+='<ellipse cx="'+(cx-rx)+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#9e9e9e" stroke-width="1.2" transform="rotate('+ti+' '+cx+' '+cy+')"/>';
+    s+='<ellipse cx="'+(cx+rx)+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#9e9e9e" stroke-width="1.2" transform="rotate('+ti+' '+cx+' '+cy+')"/>'}
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#e3f2fd" stroke="#1f4e9e" stroke-width="2"/>';
+   s+='<g transform="rotate('+ti+' '+cx+' '+cy+')"><rect x="'+(cx-14)+'" y="'+(cy-70)+'" width="28" height="70" fill="#1f4e9e"/><rect x="'+(cx-14)+'" y="'+cy+'" width="28" height="70" fill="#c0392b"/>'+svgT(cx,cy-38,'S',{s:16,b:1,a:'middle',c:'#fff'})+svgT(cx,cy+46,'N',{s:16,b:1,a:'middle',c:'#fff'})+'</g>';
+   s+=svgL(cx,cy-R-28,cx,cy+R+28,'#555',1,'5 4')+svgT(cx,cy-R-34,'geografischer Nordpol',{s:11,a:'middle',c:'#555'})+svgT(cx,cy+R+44,'geografischer Südpol',{s:11,a:'middle',c:'#555'});
+   s+=svgT(cx+22,cy-74,'magn. Südpol',{s:10,c:'#1f4e9e'})+svgT(cx+22,cy+84,'magn. Nordpol',{s:10,c:'#c0392b'});
+   const la=-48*Math.PI/180;const lx=cx+R*Math.cos(la),ly=cy+R*Math.sin(la);
+   const a=la+Math.PI/2-64*Math.PI/180;s+='<circle cx="'+lx+'" cy="'+ly+'" r="4" fill="#2e7d32"/>'+svgL(lx,ly,lx-22*Math.cos(a),ly-22*Math.sin(a),'#c0392b',3)+svgL(lx,ly,lx+14*Math.cos(a),ly+14*Math.sin(a),'#1f4e9e',3)+svgT(lx+10,ly-10,'Linz: 64° in den Boden',{s:10,c:'#2e7d32'});
+   s+=svgT(320,52,'Deklination',{s:13,b:1})+svgT(320,70,'Winkel zwischen Kompass-Nord',{s:11,c:'#555'})+svgT(320,86,'und geografisch Nord',{s:11,c:'#555'})+svgT(320,102,'(Österreich: wenige Grad Ost)',{s:11,c:'#555'});
+   s+=svgT(320,140,'Inklination',{s:13,b:1})+svgT(320,158,'Neigung der Feldlinien gegen',{s:11,c:'#555'})+svgT(320,174,'den Boden: Äquator 0°,',{s:11,c:'#555'})+svgT(320,190,'magnetische Pole 90°, Linz 64°',{s:11,c:'#555'});
+   s+=svgT(320,228,'Stärke in Österreich: etwa 50 µT',{s:12,b:1})+svgT(320,246,'Kompass für Zugvögel,',{s:11,c:'#555'})+svgT(320,262,'Schutz vor dem Sonnenwind',{s:11,c:'#555'});
+   return s}},
+ 'ph-uvw':{alt:'UVW-Regel mit der rechten Hand als Schema: Daumen zeigt nach rechts für die Ursache, den Strom; Zeigefinger zeigt nach oben für die Vermittlung, das Magnetfeld; Mittelfinger zeigt aus dem Bild heraus für die Wirkung, die Kraft. Daneben die drei Zuordnungen als Liste.',w:560,h:210,mw:440,
+  unter:'UVW-Regel (rechte Hand): Daumen = Ursache (Strom bzw. Bewegung der positiven Ladung), Zeigefinger = Vermittlung (Feld), Mittelfinger = Wirkung (Kraft). Alle drei stehen senkrecht aufeinander.',
+  svg(){let s='';const ox=150,oy=130;
+   const pf=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),k=12;return svgL(x1,y1,x2-Math.cos(a)*6,y2-Math.sin(a)*6,c,4)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   s+='<ellipse cx="'+ox+'" cy="'+(oy+8)+'" rx="34" ry="40" fill="#fde7d6" stroke="#c89b7b"/>';
+   s+=pf(ox,oy,ox+120,oy,'#c0392b')+svgT(ox+60,oy-10,'Daumen: I',{s:12,b:1,a:'middle',c:'#c0392b'});
+   s+=pf(ox,oy,ox,oy-100,'#1f4e9e')+svgT(ox+8,oy-92,'Zeigefinger: B',{s:12,b:1,c:'#1f4e9e'});
+   s+='<circle cx="'+ox+'" cy="'+oy+'" r="13" fill="#fff" stroke="#2e7d32" stroke-width="3"/><circle cx="'+ox+'" cy="'+oy+'" r="4" fill="#2e7d32"/>'+svgT(ox-20,oy+34,'Mittelfinger: F (⊙ zu dir)',{s:12,b:1,c:'#2e7d32'});
+   s+=svgT(330,50,'U',{s:16,b:1,c:'#c0392b'})+svgT(352,50,'rsache: Strom (+ nach −) bzw. Bewegung',{s:12})+svgT(352,68,'einer positiven Ladung',{s:12});
+   s+=svgT(330,104,'V',{s:16,b:1,c:'#1f4e9e'})+svgT(352,104,'ermittlung: Magnetfeld B (N nach S)',{s:12});
+   s+=svgT(330,158,'W',{s:16,b:1,c:'#2e7d32'})+svgT(356,158,'irkung: Kraft F, senkrecht auf beide',{s:12})+svgT(356,176,'(Elektronen: Kraft umgekehrt oder linke Hand)',{s:11,c:'#555'});
+   return s}},
+ 'ph-stromnetz':{alt:'Blockschema vom Kraftwerk zur Steckdose in zwei Reihen: Kraftwerksgenerator mit etwa 10 Kilovolt, Umspannwerk herauf auf 380 Kilovolt, Fernleitung; darunter Umspannwerk herab auf 20 Kilovolt, Ortsnetz-Transformator herab auf 230 und 400 Volt, Haushalt.',w:560,h:230,mw:440,
+  unter:'Vom Kraftwerk zur Steckdose: hinauf auf 380 kV für den Transport (kleine Stromstärke, kleine Verluste), stufenweise wieder hinunter auf 230 V / 400 V.',
+  svg(){let s='';const k=[['Kraftwerk','Generator ≈ 10 kV','#ffe0b2',20,20],['Umspannwerk','Trafo ↑ 380 kV','#fff',200,20],['Fernleitung','380 kV (110 kV)','#e3f2fd',380,20],['Umspannwerk','Trafo ↓ 20 kV','#fff',380,120],['Ortsnetz-Trafo','↓ 230 V / 400 V','#fff',200,120],['Haushalt','Steckdose 230 V','#dcedc8',20,120]];
+   k.forEach(b=>{const px=b[3],py=b[4];s+='<rect x="'+px+'" y="'+py+'" width="160" height="64" rx="8" fill="'+b[2]+'" stroke="#555"/>'+svgT(px+80,py+28,b[0],{s:14,b:1,a:'middle'})+svgT(px+80,py+50,b[1],{s:12,a:'middle',c:'#555'})});
+   const pf=(x1,y1,x2,y2)=>svgL(x1,y1,x2,y2,'#555',2)+svgP([[x2,y2],[x2-9*Math.cos(Math.atan2(y2-y1,x2-x1)-.4),y2-9*Math.sin(Math.atan2(y2-y1,x2-x1)-.4)],[x2-9*Math.cos(Math.atan2(y2-y1,x2-x1)+.4),y2-9*Math.sin(Math.atan2(y2-y1,x2-x1)+.4)]],'#555');
+   s+=pf(180,52,200,52)+pf(360,52,380,52)+pf(460,84,460,120)+pf(380,152,360,152)+pf(200,152,180,152);
+   s+=svgT(280,215,'Verlust P_V = I² · R: hohe Spannung → kleiner Strom → kleine Verluste',{s:12,a:'middle',c:'#c0392b',b:1});
+   return s}},

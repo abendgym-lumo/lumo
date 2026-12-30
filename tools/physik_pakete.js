@@ -406,5 +406,41 @@
    "ph2-pk-es-klick",
    "ph2-pk-es-stellung2-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-magnet",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Magnetfelder und Lorentzkraft",
+  "thema": "Elektromagnetismus",
+  "beschr": "Passt zum Lernpfad „Magnetfelder und Lorentzkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ed-motor",
+   "ph2-pk-em-spule",
+   "ph2-pk-em-lorentz",
+   "ph2-pk-em-leiter-tab",
+   "ph2-pk-em-zuord",
+   "ph2-pk-em-polarlicht-mc",
+   "ph2-pk-em-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-induktion",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Induktion, Generator und Stromnetz",
+  "thema": "Elektromagnetismus",
+  "beschr": "Passt zum Lernpfad „Induktion, Generator und Stromnetz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ed-trafo",
+   "ph2-pk-in-zug",
+   "ph2-pk-in-generator-mc",
+   "ph2-pk-in-verlust",
+   "ph2-pk-in-zuord",
+   "ph2-pk-in-luecke",
+   "ph2-pk-in-stellung-mc"
+  ]
  }
 ]

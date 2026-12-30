@@ -601,3 +601,139 @@ ANIM.millikan={unter:'Messstation: Spannung so einstellen, dass das Tröpfchen s
     x.strokeStyle='#2e7d32';x.beginPath();x.moveTo(280,150-y);x.lineTo(280,150-y-Math.min(60,Fe));x.stroke();aTxt(x,'F_el',288,150-y-Math.min(60,Fe),{s:11,c:'#2e7d32'});
     aTxt(x,'U = '+phN(U,0)+' V',30,120,{s:14,b:1});aTxt(x,schwebt?'schwebt!':U>Us()?'steigt':'sinkt',30,145,{s:14,c:schwebt?'#2e7d32':'#c0392b',b:1});
     aTxt(x,'Mikroskopbild',280,280,{s:11,a:'center',c:'#777'})})}};
+
+/* ---------- Elektromagnetismus 1: Oersted-Versuch (Experimentierstation) ---------- */
+ANIM.oersted={unter:'Experimentierstation: Der Draht steht senkrecht zum Bild (⊙ Strom zu dir, ⊗ von dir weg). Stelle den Strom ein und beobachte die Magnetnadeln. Erdfeld waagrecht 20 µT.',init(box){
+  const {c,x}=animCanvas(box,560,340);c.setAttribute('aria-label','Simulation: stromdurchflossener Draht senkrecht zur Bildebene, Magnetnadeln auf Ringen in 2, 4 und 6 cm Abstand; ohne Strom zeigen alle nach Norden, mit Strom drehen sie sich kreisförmig um den Draht, nahe am Draht am stärksten');
+  const d=animCtl(box);let I=0,rm=2;const BE=2e-5;const tab=phTab(box,['I','r','B_Leiter','Winkel']);
+  animSlider(d,'Strom',-5,5,0.5,I,v=>'I = '+phN(v,1)+' A '+(v>0?'(⊙ zu dir)':v<0?'(⊗ von dir weg)':'(aus)'),v=>{I=v});
+  animSlider(d,'Messring',2,6,2,rm,v=>'Nadel ablesen bei r = '+phN(v,0)+' cm',v=>{rm=v});
+  const d2=animCtl(box);animBtn(d2,'Eintragen',()=>{const B=2e-7*Math.abs(I)/(rm/100);const a=Math.atan2(B,BE)*180/Math.PI;tab.add([phN(I,1)+' A',rm+' cm',phN(B*1e6,0)+' µT',phN(a,0)+'°'])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  const SK=27,cx=330,cy=175;const nad=[];[2,4,6].forEach((r,ri)=>{const n=ri===0?6:ri===1?8:10;for(let i=0;i<n;i++){nad.push({r,ph:i/n*2*Math.PI+ri*0.25,nx:0,ny:-1})}});
+  animLoop(box,dt=>{x.clearRect(0,0,560,340);
+    [2,4,6].forEach(r=>{x.strokeStyle=r===rm?'#f9a825':'#e5e5e5';x.lineWidth=r===rm?2.5:1;x.beginPath();x.arc(cx,cy,r*SK,0,7);x.stroke();aTxt(x,r+' cm',cx+r*SK*0.71+6,cy+r*SK*0.71+12,{s:10,c:'#999'})});
+    pfeil(x,535,70,535,25,'#555',2);aTxt(x,'N',535,18,{s:12,b:1,a:'center',c:'#555'});
+    const k=Math.min(1,8*dt);
+    nad.forEach(n=>{const BL=2e-7*I/(n.r/100);let bx=BL*Math.sin(n.ph),by=-BL*Math.cos(n.ph)-BE;const L=Math.hypot(bx,by);bx/=L;by/=L;n.nx+=(bx-n.nx)*k;n.ny+=(by-n.ny)*k;const ll=Math.hypot(n.nx,n.ny)||1;const ux=n.nx/ll,uy=n.ny/ll;
+      const px=cx+n.r*SK*Math.cos(n.ph),py=cy+n.r*SK*Math.sin(n.ph),h=11;
+      x.fillStyle='#fff';x.strokeStyle='#bbb';x.lineWidth=1;x.beginPath();x.arc(px,py,h+3,0,7);x.fill();x.stroke();
+      x.strokeStyle='#c0392b';x.lineWidth=3;x.beginPath();x.moveTo(px,py);x.lineTo(px+ux*h,py+uy*h);x.stroke();x.strokeStyle='#1f4e9e';x.beginPath();x.moveTo(px,py);x.lineTo(px-ux*h,py-uy*h);x.stroke()});
+    x.fillStyle='#777';x.beginPath();x.arc(cx,cy,10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;
+    if(I>0){x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,3,0,7);x.fill()}else if(I<0){x.beginPath();x.moveTo(cx-5,cy-5);x.lineTo(cx+5,cy+5);x.moveTo(cx+5,cy-5);x.lineTo(cx-5,cy+5);x.stroke()}
+    const BLm=2e-7*Math.abs(I)/(rm/100);
+    aTxt(x,'Draht ⊙/⊗',cx,cy-16,{s:10,a:'center',c:'#777'});
+    aTxt(x,'B = μ₀·I/(2π·r)',14,30,{s:13,b:1});aTxt(x,'bei r = '+rm+' cm: '+phN(BLm*1e6,0)+' µT',14,52,{s:13,c:'#2e7d32',b:1});aTxt(x,'Erdfeld: 20 µT nach N',14,72,{s:11,c:'#777'});
+    aTxt(x,I===0?'Ohne Strom: alle Nadeln nach Norden.':I>0?'Strom zu dir: Feld gegen den Uhrzeigersinn.':'Strom von dir weg: Feld im Uhrzeigersinn.',14,96,{s:11,c:'#555'});
+    phFigur(x,60,330,100,{c:'#6a1b9a',name:'Oersted',arm:I!==0?'hoch':'unten',dir:1,mund:I!==0?'o':'lach'})})}};
+
+/* ---------- Elektromagnetismus 2: Elektromagnet (Messstation, Tom hebt Büroklammern) ---------- */
+ANIM.elektromagnet={unter:'Messstation: Tom hebt Büroklammern mit einem Elektromagneten (Spule 10 cm lang). Stelle Strom, Windungszahl und Eisenkern ein, lies B ab und zähle die Klammern.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: Figur hält eine Spule mit oder ohne Eisenkern über Büroklammern; je größer Strom und Windungszahl und mit Eisenkern, desto mehr Klammern hängen an der Spule; die Flussdichte wird angezeigt');
+  const d=animCtl(box);let I=0.5,N=500,kern=false;const l=0.1,mu0=4*Math.PI*1e-7;const tab=phTab(box,['I','N','Eisenkern','B']);
+  animSlider(d,'Strom',0,2,0.1,I,v=>'I = '+phN(v,1)+' A',v=>{I=v});animSlider(d,'Windungen',100,1000,100,N,v=>'N = '+v,v=>{N=v});
+  const d2=animCtl(box);animChk(d2,'Eisenkern (μr = 300)',kern,v=>{kern=v});
+  const B0=()=>mu0*I*N/l,Bs=()=>B0()*(kern?300:1),B=()=>Math.min(Bs(),2);
+  const fmt=b=>b>=0.1?phN(b,2)+' T':phN(b*1000,1)+' mT';
+  animBtn(d2,'Eintragen',()=>{tab.add([phN(I,1)+' A',N+'',kern?'ja':'nein',fmt(B())])});animBtn(d2,'Tabelle leeren',()=>tab.clear());
+  let hang=0;
+  animLoop(box,dt=>{x.clearRect(0,0,560,330);const b=B();const ziel=Math.min(24,Math.round(b*12));hang+=(ziel-hang)*Math.min(1,4*dt);const nh=Math.round(hang);
+    x.fillStyle='#8d6e63';x.fillRect(0,310,560,6);
+    phFigur(x,90,310,150,{c:'#1f4e9e',name:'Tom',arm:'vor',dir:1,mund:nh>8?'lach':nh>0?'o':'traurig'});
+    const sx=250,sy=120,sw=150,sh=44;
+    x.strokeStyle='#555';x.lineWidth=2;x.beginPath();x.moveTo(140,215);x.lineTo(200,215);x.lineTo(sx+sw/2,sy-30);x.lineTo(sx+sw/2,sy);x.stroke();
+    if(kern){x.fillStyle='#78909c';x.fillRect(sx-16,sy+8,sw+32,sh-16);aTxt(x,'Eisenkern',sx+sw+20,sy+sh/2+4,{s:10,c:'#555'})}
+    x.strokeStyle='#b5651d';x.lineWidth=3;const wind=Math.max(6,Math.round(N/50));for(let i=0;i<wind;i++){const px=sx+i*(sw/(wind-1));x.beginPath();x.moveTo(px,sy);x.lineTo(px+5,sy+sh);x.stroke()}
+    for(let i=0;i<nh;i++){const row=Math.floor(i/12),col=i%12;const px=sx+6+col*12,py=sy+sh+4+row*17;x.strokeStyle='#777';x.lineWidth=1.6;x.beginPath();x.moveTo(px,py+2);x.lineTo(px,py+13);x.moveTo(px+5,py+2);x.lineTo(px+5,py+13);x.arc(px+2.5,py+2,2.5,Math.PI,0);x.stroke()}
+    for(let i=0;i<28;i++){const px=215+(i*41)%260,py=292+(i*7)%14;x.strokeStyle='#aaa';x.lineWidth=1.3;x.beginPath();x.moveTo(px,py);x.lineTo(px+9,py+3);x.stroke()}
+    aTxt(x,'B = μr · μ₀ · I · N / l',300,36,{s:13,b:1});aTxt(x,'= '+fmt(b)+(Bs()>2?'  (Sättigung bei 2 T)':''),300,60,{s:15,b:1,c:'#2e7d32'});
+    aTxt(x,'ohne Kern: '+fmt(B0())+'   N/l = '+N/l+' /m',300,82,{s:11,c:'#777'});aTxt(x,'Klammern: '+nh,470,36,{s:13,b:1})})}};
+
+/* ---------- Elektromagnetismus 3: Lorentzkraft (Leiterschaukel und Elektron im Feld, Messstation) ---------- */
+ANIM.lorentz={unter:'Messstation: Leiterschaukel (du blickst entlang des Drahts) oder Elektron im Magnetfeld. Stelle B, I bzw. v ein, lies Kraft und Bahnradius ab.',init(box){
+  const {c,x}=animCanvas(box,560,380);c.setAttribute('aria-label','Simulation mit zwei Ansichten: Leiterschaukel zwischen Nord- und Südpol, die je nach Strom und Feld zur Seite schwingt; Elektron, das im Magnetfeld eine Kreisbahn mit am Raster messbarem Radius beschreibt');
+  const dw=animCtl(box);let modus=0,I=3,B=0.5,v=4,Bm=1;const l=0.04,mg=0.002*9.81,me=9.109e-31,e=1.602e-19;
+  const d0=animCtl(box),d1=animCtl(box);const tab=phTab(box,['Einstellung','Messwert','Rechnung']);
+  const zeig=()=>{d0.style.display=modus===0?'':'none';d1.style.display=modus===1?'':'none'};
+  phWahl(dw,[['Leiterschaukel',()=>{modus=0;zeig()}],['Elektron im Feld',()=>{modus=1;zeig()}]],0);
+  animSlider(d0,'Strom',-5,5,0.5,I,w=>'I = '+phN(w,1)+' A'+(w>0?' (⊙ zu dir)':w<0?' (⊗ weg)':''),w=>{I=w});animSlider(d0,'Feld',0,1,0.1,B,w=>'B = '+phN(w,1)+' T',w=>{B=w});
+  animSlider(d1,'Geschwindigkeit',1,6,0.5,v,w=>'v = '+phN(w,1)+' · 10⁶ m/s',w=>{v=w});animSlider(d1,'Feld',0.5,2,0.1,Bm,w=>'B = '+phN(w,1)+' mT',w=>{Bm=w});
+  const dd=animCtl(box);animBtn(dd,'Eintragen',()=>{if(modus===0){const F=B*I*l;tab.add(['B = '+phN(B,1)+' T, I = '+phN(I,1)+' A','Auslenkung '+phN(Math.atan(Math.abs(F)/mg)*180/Math.PI,0)+'°','F = B·I·l = '+phN(Math.abs(F)*1000,0)+' mN'])}else{const r=me*v*1e6/(e*Bm*1e-3);tab.add(['B = '+phN(Bm,1)+' mT, v = '+phN(v,1)+' · 10⁶ m/s','Durchmesser '+phN(2*r*100,1)+' cm','r = m·v/(e·B) = '+phN(r*100,1)+' cm'])}});animBtn(dd,'Tabelle leeren',()=>tab.clear());zeig();
+  let th=0,t=0;
+  animLoop(box,dt=>{x.clearRect(0,0,560,380);t+=dt;
+    if(modus===0){const F=B*I*l;const ziel=Math.atan(F/mg);th+=(ziel-th)*Math.min(1,5*dt);
+      x.fillStyle='#c0392b';x.fillRect(170,60,220,36);aTxt(x,'N',280,86,{s:20,b:1,a:'center',c:'#fff'});x.fillStyle='#1f4e9e';x.fillRect(170,264,220,36);aTxt(x,'S',280,290,{s:20,b:1,a:'center',c:'#fff'});
+      for(let i=0;i<5;i++){const px=190+i*50;pfeil(x,px,104,px,256,'#9e9e9e',1.5)}aTxt(x,'B',400,185,{s:13,b:1,c:'#777'});
+      x.fillStyle='#555';x.fillRect(200,22,160,6);const L=150,wx=280+L*Math.sin(th),wy=28+L*Math.cos(th);
+      x.strokeStyle='#8d6e63';x.lineWidth=2;x.beginPath();x.moveTo(280,28);x.lineTo(wx,wy);x.stroke();
+      x.fillStyle='#b5651d';x.beginPath();x.arc(wx,wy,10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;
+      if(I>0){x.fillStyle='#fff';x.beginPath();x.arc(wx,wy,3,0,7);x.fill()}else if(I<0){x.beginPath();x.moveTo(wx-5,wy-5);x.lineTo(wx+5,wy+5);x.moveTo(wx+5,wy-5);x.lineTo(wx-5,wy+5);x.stroke()}
+      if(Math.abs(F)>1e-6){const LF=Math.min(110,Math.abs(F)*500)*(F>0?1:-1);pfeil(x,wx,wy,wx+LF,wy,'#2e7d32',3);aTxt(x,'F',wx+LF+(F>0?8:-18),wy+5,{s:13,b:1,c:'#2e7d32'})}
+      aTxt(x,'F = B · I · l = '+phN(Math.abs(F)*1000,0)+' mN',14,330,{s:14,b:1});aTxt(x,'l = 4 cm, Gewicht der Schaukel 20 mN',14,350,{s:11,c:'#777'});
+      aTxt(x,'UVW: Daumen I (⊙ zu dir), Zeigefinger B (↓), Mittelfinger F (→)',14,372,{s:11,c:'#555'});
+      aTxt(x,'Auslenkung '+phN(Math.abs(th)*180/Math.PI,0)+'°',420,330,{s:13,b:1,c:'#2e7d32'})}
+    else{const r=me*v*1e6/(e*Bm*1e-3),SK=25,x0=90,y0=350,rp=r*100*SK;
+      x.fillStyle='#f3f6fb';x.fillRect(40,20,500,350);x.strokeStyle='#dde3ee';x.lineWidth=1;for(let i=0;i<=20;i++){const px=40+i*SK;x.beginPath();x.moveTo(px,20);x.lineTo(px,370);x.stroke()}for(let j=0;j<=14;j++){const py=370-j*SK;x.beginPath();x.moveTo(40,py);x.lineTo(540,py);x.stroke()}
+      for(let i=0;i<10;i++)for(let j=0;j<7;j++){const px=65+i*50,py=45+j*50;x.strokeStyle='#90a4ae';x.beginPath();x.arc(px,py,4,0,7);x.stroke();x.fillStyle='#90a4ae';x.beginPath();x.arc(px,py,1.3,0,7);x.fill()}
+      aTxt(x,'B ⊙ (aus dem Bild heraus), Raster 1 cm',48,34,{s:10,c:'#607d8b'});
+      const cxk=x0,cyk=y0-rp;x.strokeStyle='#f9a825';x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.arc(cxk,cyk,rp,0,7);x.stroke();x.setLineDash([]);
+      const om=(v*1e6)/r;const ph=(t*om*1e-8)%(2*Math.PI);const px=cxk+rp*Math.sin(ph),py=cyk+rp*Math.cos(ph);
+      pfeil(x,cxk,cyk,px,py,'#2e7d32',1.5);aTxt(x,'F',(cxk+px)/2+6,(cyk+py)/2,{s:11,b:1,c:'#2e7d32'});
+      x.fillStyle='#1f4e9e';x.beginPath();x.arc(px,py,6,0,7);x.fill();aTxt(x,'e⁻',px+9,py-6,{s:11,b:1,c:'#1f4e9e'});
+      x.strokeStyle='#c0392b';x.lineWidth=1;x.beginPath();x.moveTo(cxk-rp,cyk);x.lineTo(cxk+rp,cyk);x.stroke();aTxt(x,'d = ?',cxk,cyk-6,{s:11,a:'center',c:'#c0392b'});
+      aTxt(x,'r = m·v/(e·B) = '+phN(r*100,1)+' cm',300,355,{s:13,b:1,c:'#1f4e9e'});aTxt(x,'Lorentzkraft zum Mittelpunkt: Tempo bleibt, Richtung ändert sich',300,372,{s:10,c:'#555'})}})}};
+
+/* ---------- Elektromagnetismus 4: Induktion (bewegter Leiter, Magnet und Spule, Messstation) ---------- */
+ANIM.induktion={unter:'Messstation: Ein Leiterstück fährt durch ein Magnetfeld (⊗ ins Bild hinein), das Voltmeter zeigt U = B·l·v. Oder: Magnet in die Spule schieben, nur die Bewegung zählt.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation mit zwei Ansichten: Leiterstab, der mit einstellbarer Geschwindigkeit durch ein Magnetfeld fährt, Voltmeter zeigt die Induktionsspannung; Stabmagnet, der in eine Spule geschoben wird, Voltmeter schlägt nur bei Bewegung aus');
+  const dw=animCtl(box);let modus=0,v=0.5,B=0.5,l=4,pos=0,dir=1,mp=10,mpAlt=10,auto=false,Uq=0,N=200;const tab=phTab(box,['B','l','v','U']);
+  const d0=animCtl(box),d1=animCtl(box);const zeig=()=>{d0.style.display=modus===0?'':'none';d1.style.display=modus===1?'':'none'};
+  phWahl(dw,[['Bewegter Leiter',()=>{modus=0;zeig()}],['Magnet und Spule',()=>{modus=1;zeig()}]],0);
+  animSlider(d0,'Geschwindigkeit',0,1,0.1,v,w=>'v = '+phN(w,1)+' m/s',w=>{v=w});animSlider(d0,'Feld',0.1,1,0.1,B,w=>'B = '+phN(w,1)+' T',w=>{B=w});animSlider(d0,'Länge im Feld',2,10,1,l,w=>'l = '+phN(w,0)+' cm',w=>{l=w});
+  animSlider(d1,'Magnet',0,100,1,mp,w=>'Position '+phN(w,0)+' %',w=>{mp=w;auto=false});animSlider(d1,'Windungen',100,600,100,N,w=>'N = '+w,w=>{N=w});
+  const dd=animCtl(box);animBtn(dd,'Eintragen',()=>{if(modus===0)tab.add([phN(B,1)+' T',l+' cm',phN(v*dir,1)+' m/s',phN(B*l/100*v*dir*1000,1)+' mV'])});animBtn(dd,'Hin und her',()=>{auto=!auto});animBtn(dd,'Tabelle leeren',()=>tab.clear());zeig();
+  const volt=(px,py,U,Umax,einh)=>{x.fillStyle='#fff';x.strokeStyle='#555';x.lineWidth=1.5;x.beginPath();x.arc(px,py,42,Math.PI,0);x.lineTo(px+42,py+12);x.lineTo(px-42,py+12);x.closePath();x.fill();x.stroke();
+    for(let k=-4;k<=4;k++){const a=-Math.PI/2+k*Math.PI/10;x.beginPath();x.moveTo(px+34*Math.cos(a),py+34*Math.sin(a));x.lineTo(px+40*Math.cos(a),py+40*Math.sin(a));x.stroke()}
+    const a=-Math.PI/2+Math.max(-1,Math.min(1,U/Umax))*Math.PI*0.4;x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();x.moveTo(px,py+8);x.lineTo(px+36*Math.cos(a),py+36*Math.sin(a));x.stroke();aTxt(x,'V',px,py+8,{s:10,a:'center',c:'#555'});aTxt(x,phN(U,1)+' '+einh,px,py+30,{s:13,b:1,a:'center'})};
+  let t=0;
+  animLoop(box,dt=>{x.clearRect(0,0,560,300);t+=dt;
+    if(modus===0){pos+=v*dir*dt*120;if(pos>170){pos=170;dir=-1}if(pos<0){pos=0;dir=1}const U=B*l/100*v*dir;
+      const fx=150,fy=50,fw=250,fh=200;x.fillStyle='#f3f6fb';x.fillRect(fx,fy,fw,fh);for(let i=0;i<6;i++)for(let j=0;j<5;j++){const px=fx+22+i*42,py=fy+20+j*40;x.strokeStyle='#90a4ae';x.lineWidth=1;x.beginPath();x.arc(px,py,4,0,7);x.stroke();x.beginPath();x.moveTo(px-3,py-3);x.lineTo(px+3,py+3);x.moveTo(px+3,py-3);x.lineTo(px-3,py+3);x.stroke()}
+      aTxt(x,'B ⊗ ins Bild',fx+fw-70,fy-6,{s:10,c:'#607d8b'});
+      const lx=fx+40+pos,lh=l*12,ly=fy+fh/2-lh/2;x.strokeStyle='#b5651d';x.lineWidth=6;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+lh);x.stroke();
+      if(v>0){aTxt(x,dir>0?'+':'−',lx,ly-8,{s:14,b:1,a:'center',c:'#c0392b'});aTxt(x,dir>0?'−':'+',lx,ly+lh+16,{s:14,b:1,a:'center',c:'#1f4e9e'});pfeil(x,lx,ly+lh+30,lx+dir*35,ly+lh+30,'#2e7d32',2);aTxt(x,'v',lx+dir*40,ly+lh+34,{s:12,b:1,c:'#2e7d32'})}
+      x.strokeStyle='#999';x.lineWidth=1;x.setLineDash([3,3]);x.beginPath();x.moveTo(lx,ly);x.lineTo(80,ly);x.lineTo(80,110);x.moveTo(lx,ly+lh);x.lineTo(80,ly+lh);x.lineTo(80,150);x.stroke();x.setLineDash([]);
+      volt(80,130,U*1000,100,'mV');aTxt(x,'U = B · l · v',430,280,{s:13,b:1});aTxt(x,'= '+phN(B,1)+' · '+phN(l/100,2)+' · '+phN(v*dir,1)+' = '+phN(U*1000,1)+' mV',150,280,{s:12,c:'#555'});
+      if(v===0)aTxt(x,'Stillstand: keine Spannung.',fx+fw/2,fy+fh+18,{s:11,a:'center',c:'#c0392b'})}
+    else{if(auto){mp=50+45*Math.sin(t*1.5)}const vel=(mp-mpAlt)/Math.max(dt,0.001);mpAlt=mp;const g=Math.exp(-Math.pow((mp-50)/22,2));const Uz=vel*g*N/200*0.02;Uq+=(Uz-Uq)*Math.min(1,10*dt);
+      const sx=250,sy=110,sw=150,sh=70;x.strokeStyle='#b5651d';x.lineWidth=3;const wind=Math.round(N/25);for(let i=0;i<wind;i++){const px=sx+i*(sw/(wind-1));x.beginPath();x.moveTo(px,sy);x.lineTo(px+4,sy+sh);x.stroke()}
+      const mx=40+mp*3.4;x.fillStyle='#c0392b';x.fillRect(mx,sy+22,60,26);x.fillStyle='#1f4e9e';x.fillRect(mx-60,sy+22,60,26);aTxt(x,'N',mx+30,sy+41,{s:14,b:1,a:'center',c:'#fff'});aTxt(x,'S',mx-30,sy+41,{s:14,b:1,a:'center',c:'#fff'});
+      x.strokeStyle='#999';x.lineWidth=1;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-20,sy-30);x.lineTo(130,sy-30);x.lineTo(130,210);x.moveTo(sx+sw,sy);x.lineTo(sx+sw+20,sy-45);x.lineTo(80,sy-45);x.lineTo(80,210);x.stroke();
+      volt(105,235,Uq,0.5,'V');aTxt(x,'Spule mit N = '+N,sx+sw/2,sy+sh+22,{s:11,a:'center',c:'#555'});
+      aTxt(x,Math.abs(Uq)<0.01?'Magnet ruht oder bewegt sich außerhalb: U = 0':'Das Feld in der Spule ändert sich: Spannung!',300,270,{s:12,b:1,a:'center',c:Math.abs(Uq)<0.01?'#c0392b':'#2e7d32'});
+      aTxt(x,'Schnell schieben: großer Ausschlag. Herausziehen: anderes Vorzeichen.',300,290,{s:10,a:'center',c:'#777'})}})}};
+
+/* ---------- Elektromagnetismus 5: Generator (Messstation, T aus dem Diagramm ablesen) ---------- */
+ANIM.generator={unter:'Messstation: Eine Spule (A = 0,02 m²) dreht sich im Magnetfeld. Lies T aus dem Diagramm ab, vergleiche mit 1/f, und beobachte, wann U = 0 ist.',init(box){
+  const {c,x}=animCanvas(box,560,330);c.setAttribute('aria-label','Simulation: rotierende Spule zwischen Nord- und Südpol, daneben das Spannungs-Zeit-Diagramm als Sinuskurve mit Raster; Drehzahl, Windungszahl und Feld einstellbar; wahlweise Schleifringe oder Kommutator');
+  const dw=animCtl(box);let f=1,N=100,B=0.5,komm=false,t=0;const A=0.02;const tab=phTab(box,['f','T','U_s']);
+  phWahl(dw,[['Schleifringe (Wechselspannung)',()=>{komm=false}],['Kommutator (Gleichspannung)',()=>{komm=true}]],0);
+  const d=animCtl(box);animSlider(d,'Drehzahl',0.5,3,0.25,f,w=>'f = '+phN(w,2)+' Hz ('+phN(w*60,0)+' U/min)',w=>{f=w});animSlider(d,'Windungen',50,500,50,N,w=>'N = '+w,w=>{N=w});animSlider(d,'Feld',0.1,1,0.1,B,w=>'B = '+phN(w,1)+' T',w=>{B=w});
+  const Us=()=>N*B*A*2*Math.PI*f;
+  const dd=animCtl(box);animBtn(dd,'Eintragen',()=>{tab.add([phN(f,2)+' Hz',phN(1/f,2)+' s',phN(Us(),1)+' V'])});animBtn(dd,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{t+=dt;x.clearRect(0,0,560,330);const th=2*Math.PI*f*t;let U=Us()*Math.sin(th);if(komm)U=Math.abs(U);
+    /* Spule zwischen den Polen, von oben gesehen */
+    x.fillStyle='#c0392b';x.fillRect(20,70,36,160);aTxt(x,'N',38,156,{s:18,b:1,a:'center',c:'#fff'});x.fillStyle='#1f4e9e';x.fillRect(214,70,36,160);aTxt(x,'S',232,156,{s:18,b:1,a:'center',c:'#fff'});
+    for(let j=0;j<4;j++){const py=92+j*38;pfeil(x,60,py,208,py,'#bdbdbd',1.2)}
+    const cx=135,cy=150,W=60*Math.sin(th),H=55;x.strokeStyle='#b5651d';x.lineWidth=4;x.beginPath();x.moveTo(cx-W,cy-H);x.lineTo(cx+W,cy-H);x.lineTo(cx+W,cy+H);x.lineTo(cx-W,cy+H);x.closePath();x.stroke();
+    x.strokeStyle='#555';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy+H);x.lineTo(cx,cy+H+30);x.stroke();
+    const s=Math.sin(th);if(Math.abs(s)>0.15){x.fillStyle='#333';aTxt(x,s>0?'⊙':'⊗',cx-W,cy-H-8,{s:13,a:'center'});aTxt(x,s>0?'⊗':'⊙',cx+W,cy-H-8,{s:13,a:'center'})}
+    aTxt(x,Math.abs(s)>0.9?'Fläche ∥ Feld: U maximal':Math.abs(s)<0.15?'Fläche ⊥ Feld: U = 0':'',135,262,{s:11,a:'center',c:Math.abs(s)<0.15?'#c0392b':'#2e7d32',b:1});
+    aTxt(x,'U_s = N·B·A·ω = '+phN(Us(),1)+' V',135,290,{s:12,a:'center',b:1});aTxt(x,'ω = 2π·f = '+phN(2*Math.PI*f,1)+' 1/s,  T = '+phN(1/f,2)+' s',135,310,{s:11,a:'center',c:'#555'});
+    /* Diagramm */
+    const gx=300,gy=160,gw=240,gh=110;const ymax=Math.max(5,Math.ceil(Us()/5)*5);x.fillStyle='#fafafa';x.fillRect(gx,gy-gh,gw,2*gh);x.strokeStyle='#e0e0e0';x.lineWidth=1;
+    for(let i=0;i<=10;i++){const px=gx+i*gw/10;x.beginPath();x.moveTo(px,gy-gh);x.lineTo(px,gy+gh);x.stroke();if(i%2===0)aTxt(x,phN(i*0.2,1),px,gy+gh+14,{s:9,a:'center',c:'#777'})}
+    for(let k=-2;k<=2;k++){const py=gy-k*gh/2;x.beginPath();x.moveTo(gx,py);x.lineTo(gx+gw,py);x.stroke();aTxt(x,phN(k*ymax/2,0),gx-4,py+3,{s:9,a:'right',c:'#777'})}
+    x.strokeStyle='#333';x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();aTxt(x,'t in s',gx+gw-30,gy+gh+26,{s:10,c:'#555'});aTxt(x,'U in V',gx,gy-gh-8,{s:10,c:'#555'});
+    x.strokeStyle='#1f4e9e';x.lineWidth=2;x.beginPath();for(let i=0;i<=240;i++){const tt=i/120;let u=Us()*Math.sin(2*Math.PI*f*tt);if(komm)u=Math.abs(u);const px=gx+i,py=gy-u/ymax*gh;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    const tm=t%2,px=gx+tm*120,py=gy-U/ymax*gh;x.fillStyle='#c0392b';x.beginPath();x.arc(px,py,5,0,7);x.fill();
+    aTxt(x,'U(t) = '+phN(U,1)+' V',gx+gw/2,gy+gh+40,{s:12,b:1,a:'center'});aTxt(x,komm?'Kommutator: pulsierende Gleichspannung':'Schleifringe: sinusförmige Wechselspannung',gx+gw/2,gy+gh+58,{s:10,a:'center',c:'#777'})})}};

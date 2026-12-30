@@ -3,6 +3,7 @@ Wird von tools/physik_pfade_gen.py importiert. Aufgaben: tools/physik_m2.js. Je 
 physik_pfade_m2_<thema>.py (Builder physik_pfade_lib.Bau(2)); hier werden sie nur zusammengesetzt (30.12.2026).
 """
 import physik_pfade_m2_elektrostatik as _es
-_teile = [_es]
+import physik_pfade_m2_elektromagnetismus as _em
+_teile = [_es, _em]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]
