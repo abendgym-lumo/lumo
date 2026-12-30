@@ -27833,26 +27833,26 @@ ANIM['basketball-sigma']={unter:'Das Dreieck markiert den Erwartungswert E(X) = 
    a: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen; b: dazu die 10 Pfade mit genau einem Fehlwurf. */
 function bbBaum(v){let s='';const X=j=>30+j*40,Y0=44,Yr=r=>44+r*26;
   const knoten=(x,y,t)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="9.5" fill="${t?'#abebc6':'#f5b7b1'}" stroke="${t?'#1e8449':'#b03a2e'}" stroke-width="1.8"/>`+svgT(x,y+4.5,t?'T':'F',{s:12,b:1,a:'middle',c:t?'#145a32':'#78281f'});
-  const kante=(x1,y1,x2,y2)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#566573" stroke-width="1.6"/>`;
-  const stummel=(x,y,auf)=>`<line x1="${f1(x+7)}" y1="${f1(y+(auf?-7:7))}" x2="${f1(x+19)}" y2="${f1(y+(auf?-16:16))}" stroke="#aab7b8" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  /* patch370: t = Treffer grün, sonst rot und dicker */const kante=(x1,y1,x2,y2,t)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${t?'#1e8449':'#c0392b'}" stroke-width="${t?1.7:3}"/>`;
+  const stummel=(x,y,auf)=>`<line x1="${f1(x+7)}" y1="${f1(y+(auf?-7:7))}" x2="${f1(x+19)}" y2="${f1(y+(auf?-16:16))}" stroke="${auf?'#7dbb96':'#d98880'}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
   s+=svgT(X(0),20,'Wurf',{s:12,a:'middle',c:'#7f8c8d'});for(let j=1;j<=10;j++)s+=svgT(X(j),20,j+'.',{s:12,a:'middle',c:'#7f8c8d'});
   let k='',n='';
-  const reihe=(j0,y,t,stub,auf)=>{for(let j=j0;j<10;j++){k+=kante(X(j),y,X(j+1),y);if(stub)n+=stummel(X(j+1),y,auf)}for(let j=j0+1;j<=10;j++)n+=knoten(X(j),y,t)};
+  const reihe=(j0,y,t,stub,auf)=>{for(let j=j0;j<10;j++){k+=kante(X(j),y,X(j+1),y,t);if(stub)n+=stummel(X(j+1),y,auf)}for(let j=j0+1;j<=10;j++)n+=knoten(X(j),y,t)};
   /* oben: lauter Treffer */
-  for(let j=0;j<10;j++)k+=kante(X(j),Y0,X(j+1),Y0);
+  for(let j=0;j<10;j++)k+=kante(X(j),Y0,X(j+1),Y0,true);
   if(v==='a'){for(let j=1;j<10;j++)n+=stummel(X(j),Y0,false);
-    k+=kante(X(0),Y0,X(1),Yr(10));n+=knoten(X(1),Yr(10),false);reihe(1,Yr(10),false,false);for(let j=1;j<10;j++)n+=stummel(X(j),Yr(10),true);
+    k+=kante(X(0),Y0,X(1),Yr(10),false);n+=knoten(X(1),Yr(10),false);reihe(1,Yr(10),false,false);for(let j=1;j<10;j++)n+=stummel(X(j),Yr(10),true);
     s+=svgT(X(5),Yr(5)+5,'… weitere Pfade, nicht gezeichnet …',{s:14,a:'middle',c:'#95a5a6'});
     s+=svgT(X(10)+16,Yr(10)+5,bbSup('0,4¹⁰',15),{s:15,b:1,c:'#b03a2e'})}
-  else{for(let j=1;j<=10;j++){const r=11-j,y=Yr(r);k+=kante(X(j-1),Y0,X(j),y);n+=knoten(X(j),y,false);
-      for(let i=j;i<10;i++){k+=kante(X(i),y,X(i+1),y);n+=knoten(X(i+1),y,true)}
-      for(let i=j;i<10;i++)n+=stummel(X(i),y,false);s+=svgT(X(10)+16,y+5,bbSup('0,6⁹ · 0,4',14),{s:14,b:1,c:'#1f6fb2'})}}
+  else{for(let j=1;j<=10;j++){const r=11-j,y=Yr(r);k+=kante(X(j-1),Y0,X(j),y,false);n+=knoten(X(j),y,false);
+      for(let i=j;i<10;i++){k+=kante(X(i),y,X(i+1),y,true);n+=knoten(X(i+1),y,true)}
+      for(let i=j;i<10;i++)n+=stummel(X(i),y,false);s+=svgT(X(10)+16,y+5,bbSup('0,6⁹',14)+'<tspan fill="#566573"> · </tspan><tspan fill="#b03a2e">0,4</tspan>',{s:14,b:1,c:'#1e8449'})}}
   for(let j=1;j<=10;j++)n+=knoten(X(j),Y0,true);
   s+=svgT(X(10)+16,Y0+5,bbSup('0,6¹⁰',15),{s:15,b:1,c:'#1e8449'});
   s+=k+`<circle cx="${X(0)}" cy="${Y0}" r="4.5" fill="#1b2631"/>`+n;
-  s+=svgT((X(0)+X(1))/2,Y0-7,'0,6',{s:11,a:'middle',c:'#1e8449',b:1});
-  s+=svgT(X(0)+4,106,'0,4',{s:11,a:'end',c:'#b03a2e',b:1});
-  s+=svgT(20,334,'T: Treffer (Wahrscheinlichkeit 0,6)',{s:13,c:'#566573'})+svgT(290,334,'F: Fehlwurf (Wahrscheinlichkeit 0,4)',{s:13,c:'#566573'});
+  s+=svgT((X(0)+X(1))/2,Y0-7,'0,6',{s:14,a:'middle',c:'#1e8449',b:1});
+  s+=svgT(X(0)+3,112,'0,4',{s:14,a:'end',c:'#b03a2e',b:1});
+  s+=kante(20,330,44,330,true)+svgT(50,334,'Treffer T: 0,6',{s:14,c:'#1e8449',b:1})+kante(200,330,224,330,false)+svgT(230,334,'Fehlwurf F: 0,4',{s:14,c:'#b03a2e',b:1});
   return s}
 
 
@@ -34884,7 +34884,7 @@ const BILDER={
    s+=svgT(lx,248,'Gleiche Augensummen liegen',{s:15,c:'#34495e'})+svgT(lx,270,'auf einer Diagonale.',{s:15,c:'#34495e'});
    return s}},
  baum10a:{neben:true,alt:'Unvollständiges Baumdiagramm für 10 Würfe, es wächst von links nach rechts. Oben der Pfad mit 10 Treffern T, T, …, T, rechts daneben 0,6 hoch 10. Unten der Pfad mit 10 Fehlwürfen F, F, …, F, rechts daneben 0,4 hoch 10. Alle anderen Pfade sind nur angedeutet.',
-  unter:'Unvollständiger Baum für Bens 10 Würfe: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen sind gezeichnet. T: Treffer (0,6), F: Fehlwurf (0,4).',
+  unter:'Unvollständiger Baum für Bens 10 Würfe: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen sind gezeichnet.',
   svg(){return bbBaum('a')}},
  baum10b:{alt:'Unvollständiges Baumdiagramm für 10 Würfe, von links nach rechts. Oben der Pfad mit 10 Treffern. Von jeder Stufe dieses Pfades zweigt ein Fehlwurf F ab, danach folgen nur noch Treffer. So entstehen 10 Pfade mit genau einem Fehlwurf, der Fehlwurf liegt beim 10., 9., …, 1. Wurf. Jeder dieser Pfade hat die Wahrscheinlichkeit 0,6 hoch 9 mal 0,4.',
   unter:'Die 10 Pfade mit genau 9 Treffern: Der Fehlwurf F kann beim 1., 2., … oder 10. Wurf passieren. Gestrichelt: Pfade mit weiteren Fehlwürfen (nicht gezeichnet).',
