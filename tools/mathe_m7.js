@@ -253,7 +253,7 @@
  fe:{0:[['0.75','4x wird beim Integrieren zu 2x², x² zu [[x³ | 3]]. Dividiere durch die neue Hochzahl.'],['1','Der Term [[x³ | 3]] fehlt: a · (2 · 4² − [[4³ | 3]]) = [[32 | 3]] · a.'],['8','32 = 4a stimmt nur für die Höhe in der Mitte. Bilde zuerst eine Stammfunktion.']]},
  hint:'Ausmultiplizieren, Integral von 0 bis 4 mit a ausrechnen, gleich 32 setzen.',
  lsg:'[[∫ 0 bis 4]] a · (4x − x²) dx = 32\n[[Strich]] a · (2x² − [[x³ | 3]]) [[Strich 0 bis 4]] = 32\na · (32 − [[64 | 3]]) = 32\n[[32 | 3]] · a = 32\na = 3'},
-{id:'m7-bi-param2',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.2, AN 4.3',ti:'Parabel mit vorgegebener Fläche',text:'Löse mit Technologie. Gegeben ist f(x) = a − 3x² mit a > 0. Für welches a schließt der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 ein?',
+{id:'m7-bi-param2',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.2, AN 4.3',ti:'Parabel mit vorgegebener Fläche',text:'Löse mit Technologie. Gegeben ist f(x) = a − 3x² mit a > 0. Für welches a schließt der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 ein? Tipp: Die Nullstellen hängen von a ab. Sie sind die Grenzen des Integrals.',
  formel:true,tab:[['a =','?12']],gen:[0.01],
  fe:{0:[['19.05','Das wäre die halbe Fläche von 0 bis zur rechten Nullstelle. Die Fläche reicht von der linken bis zur rechten Nullstelle.'],['32','32 ist der Flächeninhalt, nicht der Parameter.']]},
  hint:'Die Nullstellen ±√([[a | 3]]) sind die Grenzen. Integral in Abhängigkeit von a gleich 32 setzen und mit Technologie lösen.',

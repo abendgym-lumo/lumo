@@ -7252,7 +7252,7 @@
   "id": "v-m7-flaechenberechnung",
   "m": 7,
   "v": 4,
-  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen, Parameter in der Funktion (alles bisher in „Bestimmtes Integral“). Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
+  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Rechenketten in einer Zeile. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
   "titel": "Flächenberechnung",
   "beschr": "Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
   "schritte": [
@@ -7351,11 +7351,6 @@
       "unter": "Rot zählt im Integral negativ, grün positiv."
      }
     ]
-   },
-   {
-    "typ": "text",
-    "titel": "Ein Parameter ist gesucht",
-    "text": "**Für welches a > 0 schließt der Graph von f(x) = a − x² mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\n**Grenzen:** Die Nullstellen hängen von a ab.\n\n~ a − x² = 0 | + x²\n~ x² = a | √\n~ x₁ = −√a, x₂ = √a\n\n[[Klick]]\n\n**Gleichung:** Das Integral von Nullstelle zu Nullstelle muss 36 sein.\n\n~ [[∫ x₁ bis x₂]] (a − x²) dx = 36\n\n[[Klick]]\n\n**Mit Technologie lösen:** a = 9\n\nGeoGebra Löse(Integral(a - x^2, x, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a)."
    },
    {
     "typ": "aufgaben",

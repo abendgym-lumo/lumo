@@ -859,30 +859,6 @@ Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gle
 
 **Mit Technologie:** Integral(abs(x^2 - 2x), 0, 3) liefert gleich den Flächeninhalt, am TI-Nspire ∫(abs(x^2-2x),x,0,3). abs steht für den Betrag.""", [g_hook])
 
-T('Ein Parameter ist gesucht', """**Für welches a > 0 schließt der Graph von f(x) = a − x² mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.
-
-[[Animation paramflaeche]]
-
-[[Klick]]
-
-**Grenzen:** Die Nullstellen hängen von a ab.
-
-~ a − x² = 0 | + x²
-~ x² = a | √
-~ x₁ = −√a, x₂ = √a
-
-[[Klick]]
-
-**Gleichung:** Das Integral von Nullstelle zu Nullstelle muss 36 sein.
-
-~ [[∫ x₁ bis x₂]] (a − x²) dx = 36
-
-[[Klick]]
-
-**Mit Technologie lösen:** a = 9
-
-GeoGebra Löse(Integral(a - x^2, x, -sqrt(a), sqrt(a)) = 36, a), TI-Nspire solve(∫(a-x^2,x,-√(a),√(a))=36,a).""")
-
 A('Übung 2', ['m7-bi-st-2aus5', 'm7-fb-teil', 'm7-bi-param2'])
 
 T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm).
@@ -1028,7 +1004,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
 PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen, Parameter in der Funktion (alles bisher in „Bestimmtes Integral“). Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Rechenketten in einer Zeile. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
