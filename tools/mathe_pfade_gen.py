@@ -1740,54 +1740,69 @@ Im Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7. Kleine und gro�
 
 [[Animation augensumme]]""",[g_summe])
 
-T('Mehrere Werte: addieren',"""**Wie wahrscheinlich ist eine Augensumme von höchstens 4?**
+T('Mehrere Werte und Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von höchstens 4? Und eine von 5 bis 7?**
 
 [[Klick]]
 
-„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten P(X = 2), P(X = 3) und P(X = 4) aus der Tabelle werden addiert:
+Man addiert die Wahrscheinlichkeiten aller Werte, die zum Ereignis gehören:
 
-~ P(X ≤ 4) = [[1 | 36]] + [[2 | 36]] + [[3 | 36]]
+[[Spalten]]
+
+„Höchstens 4“ heißt 2, 3 oder 4:
+
+~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)
+~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]]
 ~  = [[6 | 36]] = [[1 | 6]]
 
-Genauso bei „von 5 bis 7“: Beide Grenzen gehören dazu.
+[[Spalte]]
+
+„Von 5 bis 7“ heißt 5, 6 oder 7:
 
 ~ P(5 ≤ X ≤ 7) = [[4 | 36]] + [[5 | 36]] + [[6 | 36]]
 ~  = [[15 | 36]] = [[5 | 12]]
 
-> **Mehrere Werte zusammenfassen**
-> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:
-> | in Worten | kurz | blau: gehört dazu |
-> | höchstens a | X ≤ a | [[Skizze zv-le]] |
-> | weniger als a | X < a | [[Skizze zv-lt]] |
-> | mindestens a | X ≥ a | [[Skizze zv-ge]] |
-> | mehr als a | X > a | [[Skizze zv-gt]] |
-> | von a bis b | a ≤ X ≤ b | [[Skizze zv-von]] |""")
-
-A('Übung 3: Mehrere Werte',['m6-zv-summe','m6-zv-mindestens','m6-zv-param'])
-
-T('Das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**
+[[/Spalten]]
 
 [[Klick]]
 
-Addieren geht, das sind aber 9 Summanden:
+**Und wie wahrscheinlich ist eine Augensumme von mindestens 5?**
 
-~ P(X ≥ 4) = P(X = 4) + P(X = 5) + … + P(X = 12)
+[[Klick]]
 
-Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, also X = 2 oder X = 3. Alle Wahrscheinlichkeiten zusammen ergeben 1:
+Addieren geht, das sind aber 8 Summanden:
 
-~ P(X ≥ 4) = 1 − P(X ≤ 3)
-~ = 1 − ([[1 | 36]] + [[2 | 36]])
-~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]
+~ P(X ≥ 5) = P(X = 5) + … + P(X = 12)
 
-> **Gegenereignis**
-> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
-> ~ P(Ereignis) = 1 − P(Gegenereignis)
-> | Ereignis | Gegenereignis |
-> | X ≥ a | X < a |
-> | X > a | X ≤ a |
-> | mindestens ein Treffer | kein Treffer |""")
+Kürzer: „Nicht mindestens 5“ heißt „höchstens 4“. Beide Wahrscheinlichkeiten zusammen ergeben 1:
 
-A('Übung 4: Gegenereignis',['m6-zv-gegen'])
+~ P(X ≥ 5) = 1 − P(X ≤ 4)
+~  = 1 − [[6 | 36]]
+~  = [[30 | 36]] = [[5 | 6]]
+
+[[Klick]]
+
+**Wie heißt das Gegenereignis in Worten?** Du wirfst 5-mal auf einen Korb:
+
+| Ereignis | Gegenereignis |
+| mindestens 3 Treffer | [[+]] höchstens 2 Treffer |
+| höchstens 3 Treffer | [[+]] mindestens 4 Treffer |
+| kein Treffer | [[+]] mindestens ein Treffer |
+| lauter Treffer | [[+]] mindestens ein Fehlwurf |
+
+**Denkfalle:** Das Gegenereignis von „kein Treffer“ ist nicht „lauter Treffer“: Es gibt ja auch 1 bis 4 Treffer.
+
+> **Mehrere Werte und Gegenereignis**
+> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Das **Gegenereignis** enthält alle Werte, die nicht zum Ereignis gehören:
+> | in Worten | kurz | blau: gehört dazu | Gegen­ereignis |
+> | höchstens a | X ≤ a | [[Skizze zv-le]] | X > a |
+> | weniger als a | X < a | [[Skizze zv-lt]] | X ≥ a |
+> | mindestens a | X ≥ a | [[Skizze zv-ge]] | X < a |
+> | mehr als a | X > a | [[Skizze zv-gt]] | X ≤ a |
+> | von a bis b | a ≤ X ≤ b | [[Skizze zv-von]] | X < a oder X > b |
+> ~ P(Ereignis) = 1 − P(Gegenereignis)
+> Das Gegenteil von „kein“ ist „mindestens ein“, nicht „alle“.""")
+
+A('Übung 3: Mehrere Werte und Gegenereignis',['m6-zv-summe','m6-zv-gegen-worte','m6-zv-gegen','m6-zv-param'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | relative Häufigkeit h | [[Anzahl der Treffer | Anzahl der Versuche]] |
@@ -1804,7 +1819,7 @@ T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 • An ein „fälliges“ Ergebnis glauben
 • Die Augensummen für gleich wahrscheinlich halten ([[1 | 11]])
 • Bei „höchstens 4“ die 4 vergessen
-• Beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3)""")
+• Beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 5 ist X ≤ 4)""")
 
 A('Selbsttest',['m6-zv-st-2aus5','m6-zv-st-zuord','m6-zv-st-tetraeder'])
 zufallsvariable=schritte
@@ -2578,7 +2593,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
-   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
+   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.','schritte':zufallsvariable},
   {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Technologie in einem eigenen Schritt mit Tabelle, Bilder neben dem Text, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
   {'id':'v-m6-kombinatorik','m':6,'v':3,'neu':'Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',

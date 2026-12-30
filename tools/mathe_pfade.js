@@ -6336,7 +6336,7 @@
   "v": 6,
   "neu": "Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
   "titel": "Zufallsvariable und Wahrscheinlichkeitsverteilung",
-  "beschr": "Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.",
+  "beschr": "Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6470,34 +6470,23 @@
    },
    {
     "typ": "text",
-    "titel": "Mehrere Werte: addieren",
-    "text": "**Wie wahrscheinlich ist eine Augensumme von höchstens 4?**\n\n[[Klick]]\n\n„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten P(X = 2), P(X = 3) und P(X = 4) aus der Tabelle werden addiert:\n\n~ P(X ≤ 4) = [[1 | 36]] + [[2 | 36]] + [[3 | 36]]\n~  = [[6 | 36]] = [[1 | 6]]\n\nGenauso bei „von 5 bis 7“: Beide Grenzen gehören dazu.\n\n~ P(5 ≤ X ≤ 7) = [[4 | 36]] + [[5 | 36]] + [[6 | 36]]\n~  = [[15 | 36]] = [[5 | 12]]\n\n> **Mehrere Werte zusammenfassen**\n> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:\n> | in Worten | kurz | blau: gehört dazu |\n> | höchstens a | X ≤ a | [[Skizze zv-le]] |\n> | weniger als a | X < a | [[Skizze zv-lt]] |\n> | mindestens a | X ≥ a | [[Skizze zv-ge]] |\n> | mehr als a | X > a | [[Skizze zv-gt]] |\n> | von a bis b | a ≤ X ≤ b | [[Skizze zv-von]] |"
+    "titel": "Mehrere Werte und Gegenereignis",
+    "text": "**Wie wahrscheinlich ist eine Augensumme von höchstens 4? Und eine von 5 bis 7?**\n\n[[Klick]]\n\nMan addiert die Wahrscheinlichkeiten aller Werte, die zum Ereignis gehören:\n\n[[Spalten]]\n\n„Höchstens 4“ heißt 2, 3 oder 4:\n\n~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)\n~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]]\n~  = [[6 | 36]] = [[1 | 6]]\n\n[[Spalte]]\n\n„Von 5 bis 7“ heißt 5, 6 oder 7:\n\n~ P(5 ≤ X ≤ 7) = [[4 | 36]] + [[5 | 36]] + [[6 | 36]]\n~  = [[15 | 36]] = [[5 | 12]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n**Und wie wahrscheinlich ist eine Augensumme von mindestens 5?**\n\n[[Klick]]\n\nAddieren geht, das sind aber 8 Summanden:\n\n~ P(X ≥ 5) = P(X = 5) + … + P(X = 12)\n\nKürzer: „Nicht mindestens 5“ heißt „höchstens 4“. Beide Wahrscheinlichkeiten zusammen ergeben 1:\n\n~ P(X ≥ 5) = 1 − P(X ≤ 4)\n~  = 1 − [[6 | 36]]\n~  = [[30 | 36]] = [[5 | 6]]\n\n[[Klick]]\n\n**Wie heißt das Gegenereignis in Worten?** Du wirfst 5-mal auf einen Korb:\n\n| Ereignis | Gegenereignis |\n| mindestens 3 Treffer | [[+]] höchstens 2 Treffer |\n| höchstens 3 Treffer | [[+]] mindestens 4 Treffer |\n| kein Treffer | [[+]] mindestens ein Treffer |\n| lauter Treffer | [[+]] mindestens ein Fehlwurf |\n\n**Denkfalle:** Das Gegenereignis von „kein Treffer“ ist nicht „lauter Treffer“: Es gibt ja auch 1 bis 4 Treffer.\n\n> **Mehrere Werte und Gegenereignis**\n> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Das **Gegenereignis** enthält alle Werte, die nicht zum Ereignis gehören:\n> | in Worten | kurz | blau: gehört dazu | Gegen­ereignis |\n> | höchstens a | X ≤ a | [[Skizze zv-le]] | X > a |\n> | weniger als a | X < a | [[Skizze zv-lt]] | X ≥ a |\n> | mindestens a | X ≥ a | [[Skizze zv-ge]] | X < a |\n> | mehr als a | X > a | [[Skizze zv-gt]] | X ≤ a |\n> | von a bis b | a ≤ X ≤ b | [[Skizze zv-von]] | X < a oder X > b |\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> Das Gegenteil von „kein“ ist „mindestens ein“, nicht „alle“."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Mehrere Werte",
+    "titel": "Übung 3: Mehrere Werte und Gegenereignis",
     "aufgaben": [
      "m6-zv-summe",
-     "m6-zv-mindestens",
+     "m6-zv-gegen-worte",
+     "m6-zv-gegen",
      "m6-zv-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, das sind aber 9 Summanden:\n\n~ P(X ≥ 4) = P(X = 4) + P(X = 5) + … + P(X = 12)\n\nKürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, also X = 2 oder X = 3. Alle Wahrscheinlichkeiten zusammen ergeben 1:\n\n~ P(X ≥ 4) = 1 − P(X ≤ 3)\n~ = 1 − ([[1 | 36]] + [[2 | 36]])\n~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ a | X < a |\n> | X > a | X ≤ a |\n> | mindestens ein Treffer | kein Treffer |"
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 4: Gegenereignis",
-    "aufgaben": [
-     "m6-zv-gegen"
-    ]
-   },
-   {
-    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung |\n| relative Häufigkeit h | [[Anzahl der Treffer | Anzahl der Versuche]] |\n| Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |\n| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |\n| Wertemenge W | alle Werte, die X annehmen kann |\n| Wahrscheinlich­keits­funktion | ordnet jedem Wert k die Wahrscheinlich­keit P(X = k) zu (Tabelle oder Stabdiagramm) |\n| Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |\n| Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |\n| mehrere Werte | Wahrscheinlichkeiten addieren |\n| Gegenereignis | P(Ereignis) = 1 − P(Gegenereignis) |\n\n**Typische Fehler:**\n• An ein „fälliges“ Ergebnis glauben\n• Die Augensummen für gleich wahrscheinlich halten ([[1 | 11]])\n• Bei „höchstens 4“ die 4 vergessen\n• Beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3)"
+    "text": "| Begriff | Bedeutung |\n| relative Häufigkeit h | [[Anzahl der Treffer | Anzahl der Versuche]] |\n| Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |\n| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |\n| Wertemenge W | alle Werte, die X annehmen kann |\n| Wahrscheinlich­keits­funktion | ordnet jedem Wert k die Wahrscheinlich­keit P(X = k) zu (Tabelle oder Stabdiagramm) |\n| Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |\n| Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |\n| mehrere Werte | Wahrscheinlichkeiten addieren |\n| Gegenereignis | P(Ereignis) = 1 − P(Gegenereignis) |\n\n**Typische Fehler:**\n• An ein „fälliges“ Ergebnis glauben\n• Die Augensummen für gleich wahrscheinlich halten ([[1 | 11]])\n• Bei „höchstens 4“ die 4 vergessen\n• Beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 5 ist X ≤ 4)"
    },
    {
     "typ": "aufgaben",
