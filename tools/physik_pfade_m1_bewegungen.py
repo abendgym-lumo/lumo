@@ -317,9 +317,7 @@ Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 
 [[Bild ph-fl-dreieck-a]]
 
-~ s = [[t · v | 2]]
-~ s = [[t · a · t | 2]]
-~ s = [[a · t² | 2]]
+~ s = [[t · ⟦v⟧ | 2]] [[+]] = [[t · ⟦a · t⟧ | 2]] [[+]] = [[a · t² | 2]]
 
 [[Klick]]
 
@@ -361,9 +359,7 @@ Die Bremszeit t kennen wir noch nicht:
 
 Das setzen wir für t ein:
 
-~ s = [[v | 2]] · t
-~ s = [[v | 2]] · [[v | a]]
-~ s = [[v² | 2 · a]]
+~ s = [[v | 2]] · ⟦t⟧ [[+]] = [[v | 2]] · ⟦[[v | a]]⟧ [[+]] = [[v² | 2 · a]]
 
 [[Klick]]
 
@@ -523,9 +519,7 @@ Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.
 
 **Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Nur ist jetzt a = g:
 
-~ s = [[a · t² | 2]]
-~ s = [[g · t² | 2]]
-~ s = [[10 · t² | 2]] = 5 · t²
+~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] = [[10 · t² | 2]] = 5 · t²
 
 [[Klick]]
 
