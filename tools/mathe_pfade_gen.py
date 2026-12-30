@@ -1860,25 +1860,10 @@ Jeder Wert kommt ungefähr 600 · P(X = k)-mal. Das ist die **erwartete Anzahl**
 
 **Achtung:** Die tatsächlichen Anzahlen schwanken zufällig. Genau 300, 200 und 100 sind es fast nie.
 
-Für beide Zeilen dividiert man die gesamte Auszahlung durch 600:
-
-[[Spalten]]
-
-**Erwartungswert E(X)** (erwartete Anzahlen):
+Die erwartete gesamte Auszahlung, geteilt durch die 600 Drehungen, heißt **Erwartungswert E(X)**:
 
 ~ E(X) = [[0 · 300 + 3 · 200 + 6 · 100 | 600]]
 ~  = [[1200 | 600]] = 2
-
-[[Spalte]]
-
-**Mittelwert x̄** (Daten der Simulation):
-
-~ x̄ = [[0 · 289 + 3 · 207 + 6 · 104 | 600]]
-~  = [[1245 | 600]] ≈ 2,08
-
-[[/Spalten]]
-
-Bei der nächsten Simulation kommt ein anderer Mittelwert heraus. Der Erwartungswert bleibt immer 2.
 
 **Geht das auch ohne die 600?**
 
@@ -1894,18 +1879,15 @@ Man multipliziert also jeden Wert mit seiner Wahrscheinlichkeit und addiert.
 > **Erwartungswert**
 > ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. Statt E(X) schreibt man auch μ („mü“).
-> | Begriff | Bedeutung |
-> | Mittel­wert x̄ | aus den relativen Häufig­keiten von Daten berechnet, schwankt zufällig |
-> | Erwartungs­wert E(X) | aus den Wahrschein­lich­keiten berechnet, feste Zahl |
-> Bei sehr vielen Versuchen liegt x̄ meist nahe bei E(X).
+> **Bedeutung:** Bei sehr vielen Versuchen erwartet man durchschnittlich E(X) pro Versuch.
 
-**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert x̄ ein?
+**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert der Auszahlungen ein?
 
 [[Animation mittelwert]]
 
 [[Klick]]
 
-Der Mittelwert x̄ pendelt sich beim Erwartungswert 2 € ein. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
+Der Mittelwert der Auszahlungen pendelt sich bei 2 € ein, also beim Erwartungswert. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
 
 T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 
@@ -1963,7 +1945,7 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 [[Klick]]
 
-Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert x̄ schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
+Auf lange Sicht zahlen beide durchschnittlich etwa 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
 
 > **Streuung**
 > Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.
@@ -2037,7 +2019,7 @@ Man erhält E(X) = 2 und V(X) = 5.""")
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit, eine feste Zahl. Bei sehr vielen Versuchen liegt der Mittelwert x̄ meist nahe bei E(X). |
+| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit: so viel kann man bei sehr vielen Versuchen durchschnittlich pro Versuch erwarten |
 | faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
 | Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |

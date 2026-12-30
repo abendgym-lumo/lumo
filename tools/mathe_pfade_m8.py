@@ -1610,7 +1610,7 @@ Wie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ 
 > Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Wahrscheinlichkeitsfunktion schreibt man als Tabelle k | P(X = k), die Summe ist 1.
 > Erwartungswert μ = E(X):
 > ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …
-> Bei sehr vielen Versuchen liegt der Mittelwert x̄ meist nahe bei μ.
+> Bei sehr vielen Versuchen erwartet man durchschnittlich μ pro Versuch.
 > Varianz und Standardabweichung:
 > ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …
 > ~ σ = √V(X)
