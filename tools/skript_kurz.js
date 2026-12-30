@@ -293,6 +293,7 @@ const SK_FOTO = {
   fusionstemp: { sl: [150], ms: 300, t: 'Ein Deuterium- und ein Tritiumkern fliegen aufeinander zu. Je heißer das Gas, desto schneller sind sie (vereinfacht).' },
   zerfallsarten: { k: 'α-Zerfall', ms: 1500, t: 'Beispiel α-Zerfall: Der Kern schleudert 2 Protonen und 2 Neutronen gemeinsam heraus.' },
   magnetfeld: { ms: 4000 },
+  ueberholen: { k: [], ms: 9500, t: 'Die Erde (innen) überholt den Mars. Oben: wo der Mars dabei vor den Sternen zu sehen ist. Gleiche Nummern gehören zusammen. Bei 4 bis 6 läuft er scheinbar rückwärts.' },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
   ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }

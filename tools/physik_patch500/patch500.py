@@ -18,7 +18,7 @@ if KB in s:
     a = s.index(KB); s = s[:a] + B + s[s.index(EB) + len(EB):]
 else:
     mb = ' /* M4 Normalvektorform und Geradengleichung (patch129) */'; assert s.count(mb) == 1, 'Marke BILDER'; s = s.replace(mb, B + mb)
-CSS = '''/* patch500 */.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
+CSS = '''/* patch500 */sub.pt{font-size:.72em;line-height:0;vertical-align:-.28em}.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}
 '''
 if '/* patch500 */' in s:
     s = re.sub(r'/\* patch500 \*/[^\n]*\n', lambda m: CSS, s, count=1)
@@ -33,4 +33,13 @@ BANK = [
 ]
 for a, b in BANK:
     assert s.count(a) + s.count(b) == 1, a[:40]; s = s.replace(a, b)
+# Formelzeichen mit Unterstrich (F_G, E_kin, λ_max) tiefgestellt, nur auf der Physik-Seite; Bilder zusätzlich mit echtem Minus
+TIEF = '''/* patch500 tief */const phTief=(h,f)=>window.LZFACH!=='Physik'||String(h).indexOf('_')<0?h:String(h).split(/(<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/(^|[^\\wäöüÄÖÜß])([A-Za-zλνηρσμΔΦ])_([A-Za-zÄÖÜäöüß]{1,11})/g,(m,v,a,b)=>v+a+(f?f(b):'<sub class="pt">'+b+'</sub>'))).join('');
+const svTief=t=>window.LZFACH!=='Physik'?t:String(phTief(t,b=>'<tspan dy="0.25em" font-size="75%">'+b+'</tspan><tspan dy="-0.19em">\\u200b</tspan>')).replace(/(^|[\\s(=])-(?=\\d)/g,'$1−');
+'''
+if '/* patch500 tief */' in s:
+    a = s.index('/* patch500 tief */'); b = s.index('const rT=', a); s = s[:a] + TIEF + s[b:]
+else:
+    a = 'const rT=h=>pktNW(absU(rT0(h))),'; assert s.count(a) == 1, 'Marke rT'; s = s.replace(a, TIEF + 'const rT=h=>phTief(pktNW(absU(rT0(h)))),')
+    a = '${o.bg?4:0}">${t}</text>`;'; assert s.count(a) == 1, 'Marke svgT'; s = s.replace(a, '${o.bg?4:0}">${svTief(t)}</text>`;')
 open(M, 'w', encoding='utf-8').write(s); print('patch500 ok')
