@@ -9415,70 +9415,7 @@
    {
     "typ": "text",
     "titel": "Die Diskriminante",
-    "text": "**Wie viele Nullstellen hat jede Parabel, und woran erkennt man das in der Rechnung?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -4,
-      "xmax": 2,
-      "ymin": -4,
-      "ymax": 6,
-      "xstep": 1,
-      "ystep": 1,
-      "neben": true,
-      "kurven": [
-       {
-        "f": "x^2+2*x-3",
-        "von": -4,
-        "bis": 2,
-        "farbe": "#1e8449",
-        "strich": ""
-       },
-       {
-        "f": "x^2+2*x+1",
-        "von": -3.45,
-        "bis": 1.45,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "f": "x^2+2*x+3",
-        "von": -2.73,
-        "bis": 0.73,
-        "farbe": "#c0392b",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": -3,
-        "y": 0,
-        "t": "D > 0",
-        "pos": "l"
-       },
-       {
-        "x": 1,
-        "y": 0,
-        "t": "",
-        "pos": "r"
-       },
-       {
-        "x": -1,
-        "y": 0,
-        "t": "D = 0",
-        "pos": "u"
-       },
-       {
-        "x": -1,
-        "y": 2,
-        "t": "D < 0",
-        "pos": "u",
-        "punkt": false
-       }
-      ]
-     }
-    ]
+    "text": "**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**\n\n[[Animation qfanzahl]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel."
    },
    {
     "typ": "aufgaben",
@@ -9491,7 +9428,7 @@
    {
     "typ": "text",
     "titel": "Quadratische Funktionen",
-    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | Scheitel auf der y-Achse: S = (0 | c) |"
+    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | symmetrisch zur y-Achse, S = (0 | c) |\n> Bei b = 0 ist f eine **gerade Funktion**: f(−x) = f(x)."
    },
    {
     "typ": "text",
@@ -9527,7 +9464,7 @@
    {
     "typ": "text",
     "titel": "Potenzfunktionen",
-    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | Hochzahl z | Graph |\n> | gerade | symmetrisch zur y-Achse |\n> | ungerade | symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
+    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | Hochzahl z | Graph |\n> | gerade | gerade Funktion, symmetrisch zur y-Achse |\n> | ungerade | ungerade Funktion, symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
    },
    {
     "typ": "text",

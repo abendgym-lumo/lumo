@@ -468,15 +468,9 @@ T('Satz von Vieta', """**Welche Gleichung x² + p · x + q = 0 hat die Lösungen
 > ~ q = x₁ · x₂
 > ~ x² + p · x + q = (x − x₁) · (x − x₂)""")
 
-g_diskr = {'x': 'x', 'y': 'y', 'xmin': -4, 'xmax': 2, 'ymin': -4, 'ymax': 6, 'xstep': 1, 'ystep': 1, 'neben': True,
-           'kurven': [{'f': 'x^2+2*x-3', 'von': -4, 'bis': 2, 'farbe': GRUEN, 'strich': ''},
-                      {'f': 'x^2+2*x+1', 'von': -3.45, 'bis': 1.45, 'farbe': BLAU, 'strich': ''},
-                      {'f': 'x^2+2*x+3', 'von': -2.73, 'bis': 0.73, 'farbe': ROT, 'strich': ''}],
-           'marken': [{'x': -3, 'y': 0, 't': 'D > 0', 'pos': 'l'}, {'x': 1, 'y': 0, 't': '', 'pos': 'r'}, {'x': -1, 'y': 0, 't': 'D = 0', 'pos': 'u'},
-                      {'x': -1, 'y': 2, 't': 'D < 0', 'pos': 'u', 'punkt': False}]}
-T('Die Diskriminante', """**Wie viele Nullstellen hat jede Parabel, und woran erkennt man das in der Rechnung?**
+T('Die Diskriminante', """**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**
 
-[[Grafik 1]]
+[[Animation qfanzahl]]
 
 [[Klick]]
 
@@ -498,7 +492,7 @@ T('Die Diskriminante', """**Wie viele Nullstellen hat jede Parabel, und woran er
 ~ b² = 36 | ±√
 ~ b = ±6
 
-Steht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel.""", [g_diskr])
+Steht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel.""")
 
 A('Anwenden: Diskriminante und Vieta', ['m8-ag-qg-c', 'm8-ag-qg-vieta-param'])
 
@@ -514,7 +508,8 @@ T('Quadratische Funktionen', """**Was ändert sich am Graphen, wenn man a, b ode
 > | a > 0 | nach oben offen |
 > | a < 0 | nach unten offen |
 > | c = f(0) | Schnitt mit der y-Achse |
-> | b = 0 | Scheitel auf der y-Achse: S = (0 | c) |""")
+> | b = 0 | symmetrisch zur y-Achse, S = (0 | c) |
+> Bei b = 0 ist f eine **gerade Funktion**: f(−x) = f(x).""")
 
 T('Der Scheitel', """**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**
 
@@ -559,8 +554,8 @@ T('Potenzfunktionen', """[[Bild pot-typen]]
 > ~ f(x) = a · xᶻ
 > Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.
 > | Hochzahl z | Graph |
-> | gerade | symmetrisch zur y-Achse |
-> | ungerade | symmetrisch zum Ursprung |
+> | gerade | gerade Funktion, symmetrisch zur y-Achse |
+> | ungerade | ungerade Funktion, symmetrisch zum Ursprung |
 > | negativ | zwei Äste, bei x = 0 nicht definiert |""")
 
 T('Indirekte Proportionalität', """**Was haben die beiden Rechtecke gemeinsam?**

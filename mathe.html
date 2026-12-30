@@ -11841,7 +11841,7 @@ const BANK=[
 {id:'m8-ag-lgs-loesung',typ:'tabelle',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem lösen',text:'Ermittle die Lösung des Gleichungssystems I: 3x + 2y = 16 und II: x − y = 2.',tab:[['x =','?4'],['y =','?2']],fol:{1:'c0-2'},fb:['Aus II: x = y + 2. Setz das in I ein.','Setz x in II ein: y = x − 2.'],hint:'Aus II folgt x = y + 2. In I einsetzen: 3 · (y + 2) + 2y = 16.',lsg:'3 · (y + 2) + 2y = 16 → 5y + 6 = 16 → y = 2 und x = 4.\nProbe: 12 + 4 = 16 und 4 − 2 = 2.'},
 {id:'m8-ag-qg-nullst',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Gleichung zu zwei Lösungen',text:'Welche quadratische Gleichung hat genau die Lösungen x₁ = −2 und x₂ = 5?',opts:['x² − 3x − 10 = 0','x² + 3x − 10 = 0','x² − 3x + 10 = 0','(x − 2) · (x + 5) = 0','x² − 7x − 10 = 0'],fb:['','Diese Gleichung hat die Lösungen 2 und −5.','Diese Gleichung hat keine reelle Lösung: 9 − 40 < 0.','Die Vorzeichen sind falsch: Die Lösungen wären 2 und −5.','Probe mit x = −2: 4 + 14 − 10 = 8 ≠ 0.'],hint:'Produktform: (x − x₁) · (x − x₂) = 0, dann ausmultiplizieren.',lsg:'(x + 2) · (x − 5) = x² − 5x + 2x − 10 = x² − 3x − 10'},
 {id:'m8-ag-qg-vieta-param',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',n:2,gk:'AG 2.3',ti:'Vieta mit Parametern',text:'Die Gleichung x² + p · x + q = 0 hat die Lösungen x₁ = a und x₂ = 2a (a ≠ 0). Welche zwei Aussagen sind richtig?',opts:['p = −3a','q = 2a²','p = 3a','q = 2a','q = −2a²'],fb:['','','Nach Vieta ist x₁ + x₂ = −p, also p = −(a + 2a).','a · 2a = 2a², nicht 2a.','a · 2a = 2a² ist positiv. Das Minus gehört nur zu p.'],hint:'Satz von Vieta: x₁ + x₂ = −p und x₁ · x₂ = q.',lsg:'1. Weg: Satz von Vieta\nx₁ + x₂ = a + 2a = 3a = −p, also p = −3a\nx₁ · x₂ = a · 2a = 2a² = q\n2. Weg: Produktform ausmultiplizieren\n(x − a) · (x − 2a) = x² − 2a · x − a · x + 2a² = x² − 3a · x + 2a²\nAlso p = −3a und q = 2a².\nProbe mit a = 1: x² − 3x + 2 = 0 hat die Lösungen 1 und 2.'},
-{id:'m8-ag-qg-c',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Zwei Lösungen',text:'Für welche Werte von c hat die Gleichung x² − 4x + c = 0 zwei verschiedene reelle Lösungen?',opts:['für c < 4','für c > 4','nur für c = 4','für c < −4','für c > 0'],fb:['','Für c > 4 ist der Term unter der Wurzel negativ: keine reelle Lösung.','Für c = 4 gibt es genau eine Lösung: (x − 2)² = 0.','Das ist zu eng: Auch c = 0 liefert zwei Lösungen (0 und 4).','Für c = 5 gibt es keine reelle Lösung.'],hint:'Kleine Lösungsformel: x = 2 ± √(4 − c). Wann ist der Term unter der Wurzel positiv?',lsg:'x = 2 ± √(4 − c).\nZwei verschiedene Lösungen gibt es, wenn 4 − c > 0 ist, also für c < 4.'},
+{id:'m8-ag-qg-c',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Zwei Lösungen',text:'Für welche Werte von c hat die Gleichung x² + 6x + c = 0 zwei verschiedene reelle Lösungen?',opts:['für c < 9','für c > 9','nur für c = 9','für c < −9','für c > 0'],fb:['','Für c > 9 ist die Diskriminante negativ: keine reelle Lösung.','Für c = 9 gibt es genau eine Lösung: (x + 3)² = 0.','Das ist zu eng: Auch c = 0 liefert zwei Lösungen (0 und −6).','Für c = 10 gibt es keine reelle Lösung.'],hint:'D = b² − 4ac. Wann ist die Diskriminante positiv?',lsg:'D = 6² − 4 · 1 · c = 36 − 4c\nZwei verschiedene Lösungen gibt es bei D > 0:\n36 − 4c > 0, also c < 9'},
 {id:'m8-fa-qf-bruecke',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 4.3',ti:'Brückenbogen',n:2,text:'Ein Brückenbogen wird durch f(x) = −0,02 · x² + 1,2 · x beschrieben (x und f(x) in m). Der Bogen beginnt bei x = 0 am Boden. Welche zwei Aussagen sind richtig?',opts:['Der Bogen ist am Boden 60 m breit.','Der höchste Punkt des Bogens liegt 18 m über dem Boden.','Der höchste Punkt liegt bei x = 60.','Der Bogen ist 1,2 m hoch.','f(10) = 12'],fb:['','','Bei x = 60 endet der Bogen am Boden. Der höchste Punkt liegt in der Mitte, bei x = 30.','1,2 ist die Steigung am Anfang, nicht die Höhe.','f(10) = −2 + 12 = 10'],hint:'Nullstellen: x · (−0,02x + 1,2) = 0. Der Scheitel liegt genau in der Mitte zwischen den Nullstellen.',lsg:'x · (−0,02x + 1,2) = 0 → x = 0 oder x = 60: 60 m breit.\nScheitel bei x = 30: f(30) = −18 + 36 = 18 m.'},
 {id:'m8-fa-pot-licht',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'Abstand verdreifachen',text:'Die Beleuchtungsstärke E einer Lampe hängt vom Abstand d ab: E(d) = [[k | d²]] mit k > 0. Wie ändert sich E, wenn man den Abstand verdreifacht?',opts:['E wird ein Neuntel so groß.','E wird ein Drittel so groß.','E wird 9-mal so groß.','E wird ein Sechstel so groß.','E bleibt gleich.'],fb:['','d steht im Quadrat: Es zählt 3² = 9, nicht 3.','Ein größerer Abstand macht E kleiner, denn d steht im Nenner.','Nicht 2 · 3 = 6, sondern 3² = 9.','E hängt von d ab.'],hint:'Setz 3d statt d ein: (3d)² = ?',lsg:'E(3d) = [[k | (3d)²]] = [[k | 9 · d²]] = [[1 | 9]] · E(d)'},
 {id:'m8-fa-ip-terme',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Indirekt proportional',n:2,text:'Welche zwei Funktionen beschreiben eine indirekte Proportionalität?',opts:['f(x) = [[3 | x]]','f(x) = 0,5 · x⁻¹','f(x) = 3 − x','f(x) = [[1 | x²]]','f(x) = [[x | 3]]'],fb:['','','f fällt zwar, aber x · f(x) ist nicht konstant: Das ist linear.','Hier ist x² · f(x) konstant. Doppeltes x gibt ein Viertel, nicht die Hälfte.','[[x | 3]] = [[1 | 3]] · x ist direkt proportional.'],hint:'Indirekt proportional: f(x) = [[a | x]] = a · x⁻¹. Doppeltes x, halber Funktionswert.',lsg:'[[3 | x]] und 0,5 · x⁻¹ = [[0,5 | x]] haben die Form [[a | x]]: x · f(x) ist konstant.'},
@@ -22430,70 +22430,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Diskriminante",
-    "text": "**Wie viele Nullstellen hat jede Parabel, und woran erkennt man das in der Rechnung?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -4,
-      "xmax": 2,
-      "ymin": -4,
-      "ymax": 6,
-      "xstep": 1,
-      "ystep": 1,
-      "neben": true,
-      "kurven": [
-       {
-        "f": "x^2+2*x-3",
-        "von": -4,
-        "bis": 2,
-        "farbe": "#1e8449",
-        "strich": ""
-       },
-       {
-        "f": "x^2+2*x+1",
-        "von": -3.45,
-        "bis": 1.45,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "f": "x^2+2*x+3",
-        "von": -2.73,
-        "bis": 0.73,
-        "farbe": "#c0392b",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": -3,
-        "y": 0,
-        "t": "D > 0",
-        "pos": "l"
-       },
-       {
-        "x": 1,
-        "y": 0,
-        "t": "",
-        "pos": "r"
-       },
-       {
-        "x": -1,
-        "y": 0,
-        "t": "D = 0",
-        "pos": "u"
-       },
-       {
-        "x": -1,
-        "y": 2,
-        "t": "D < 0",
-        "pos": "u",
-        "punkt": false
-       }
-      ]
-     }
-    ]
+    "text": "**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**\n\n[[Animation qfanzahl]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel."
    },
    {
     "typ": "aufgaben",
@@ -22506,7 +22443,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Quadratische Funktionen",
-    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | Scheitel auf der y-Achse: S = (0 | c) |"
+    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | symmetrisch zur y-Achse, S = (0 | c) |\n> Bei b = 0 ist f eine **gerade Funktion**: f(−x) = f(x)."
    },
    {
     "typ": "text",
@@ -22542,7 +22479,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Potenzfunktionen",
-    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | Hochzahl z | Graph |\n> | gerade | symmetrisch zur y-Achse |\n> | ungerade | symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
+    "text": "[[Bild pot-typen]]\n\n**Man verdoppelt x. Was passiert mit f(x)?**\n\n| Funktion | [[+]] f(x) wird |\n| f(x) = 3 · x² | mal 2² = 4 |\n| f(x) = 0,5 · x³ | mal 2³ = 8 |\n| f(x) = [[6 | x]] = 6 · x⁻¹ | mal 2⁻¹ = [[1 | 2]] |\n| f(x) = √x = x[[^1/2]] | mal √2 |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Wird x mit k multipliziert, wird f(x) mit kᶻ multipliziert.\n> | Hochzahl z | Graph |\n> | gerade | gerade Funktion, symmetrisch zur y-Achse |\n> | ungerade | ungerade Funktion, symmetrisch zum Ursprung |\n> | negativ | zwei Äste, bei x = 0 nicht definiert |"
    },
    {
     "typ": "text",
