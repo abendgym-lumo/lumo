@@ -1852,15 +1852,20 @@ T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefäh
 
 [[Klick]]
 
-Jeder Wert kommt ungefähr 600 · P(X = k)-mal:
+Jeder Wert kommt ungefähr 600 · P(X = k)-mal. Das ist die **erwartete Anzahl**:
 
 | k | 0 | 3 | 6 | Σ |
-| Anzahl | [[+]] 300 | [[+]] 200 | [[+]] 100 | 600 |
+| erwartete Anzahl | [[+]] 300 | [[+]] 200 | [[+]] 100 | 600 |
+| in einer Simulation | [[+]] 289 | [[+]] 207 | [[+]] 104 | 600 |
 
-Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:
+**Achtung:** Die tatsächlichen Anzahlen schwanken zufällig. Genau 300, 200 und 100 sind es fast nie.
+
+Die gesamte erwartete Auszahlung, geteilt durch 600, ist der Mittelwert pro Drehung:
 
 ~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]]
 ~  = [[1200 | 600]] = 2
+
+In der Simulation war der Mittelwert 1245 : 600 ≈ 2,08, also auch nahe bei 2.
 
 **Geht das auch ohne die 600?**
 
