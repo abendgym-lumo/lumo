@@ -5,6 +5,7 @@ physik_pfade_m2_<thema>.py (Builder physik_pfade_lib.Bau(2)); hier werden sie nu
 import physik_pfade_m2_elektrostatik as _es
 import physik_pfade_m2_elektromagnetismus as _em
 import physik_pfade_m2_emwellen as _ew
-_teile = [_es, _em, _ew]
+import physik_pfade_m2_quanten as _qu
+_teile = [_es, _em, _ew, _qu]
 PFADE = [p for t in _teile for p in t.PFADE]
 PAKETE = [p for t in _teile for p in t.PAKETE]

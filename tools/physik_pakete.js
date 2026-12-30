@@ -478,5 +478,41 @@
    "ph2-pk-lw-sonne-mc",
    "ph2-pk-lw-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph2-atom",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Quantensprünge und Fotoeffekt",
+  "thema": "Atom- und Quantenphysik",
+  "beschr": "Passt zum Lernpfad „Quantensprünge und Fotoeffekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph2-pk-qu-natrium",
+   "ph2-pk-qu-lyman-tab",
+   "ph2-pk-qu-silber",
+   "ph2-pk-qu-caesium-tab",
+   "ph2-pk-qu-spektren-zuord",
+   "ph2-pk-qu-wellenmodell-mc",
+   "ph2-pk-qu-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph2-dualismus",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Welle oder Teilchen? Doppelspalt und Materiewellen",
+  "thema": "Atom- und Quantenphysik",
+  "beschr": "Passt zum Lernpfad „Welle oder Teilchen? Doppelspalt und Materiewellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "ph2-pk-qu-proton-tab",
+   "ph2-pk-qu-neutron",
+   "ph2-pk-qu-doppelspalt-mc",
+   "ph2-pk-qu-luecke",
+   "ph2-pk-qu-tunnel-zuord",
+   "ph2-pk-qu-mikroskop-mc",
+   "ph2-pk-qu-dual-stellung-mc"
+  ]
  }
 ]

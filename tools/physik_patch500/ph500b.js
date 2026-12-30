@@ -285,3 +285,67 @@
    s+=pf(440,146,440,222,'#e65100',2.5)+svgT(448,170,'Gegenstrahlung',{s:10.5,c:'#e65100'})+svgT(448,184,'zurück zum Boden',{s:10.5,c:'#e65100'});
    s+=svgT(470,88,'ohne Atmosphäre: −18 °C',{s:10.5,a:'middle',c:'#555'})+svgT(470,104,'mit Treibhauseffekt: +15 °C',{s:10.5,b:1,a:'middle',c:'#c0392b'});
    return s}},
+ 'ph-termschema':{alt:'Termschema des Wasserstoffatoms: waagrechte Linien für die Energieniveaus n gleich 1 bei minus 13,6 Elektronvolt, n gleich 2 bei minus 3,40, n gleich 3 bei minus 1,51, n gleich 4 bei minus 0,85, n gleich 5 bei minus 0,54 und n unendlich bei 0. Pfeile nach unten zeigen die Lyman-Serie auf n gleich 1 (Ultraviolett), die Balmer-Serie auf n gleich 2 (sichtbar, rot bis violett) und die Paschen-Serie auf n gleich 3 (Infrarot).',w:560,h:300,mw:460,
+  unter:'Termschema des Wasserstoffatoms, Eₙ = −13,6 eV/n². Jeder Pfeil ist ein Quantensprung mit Lichtaussendung: Lyman (UV), Balmer (sichtbar), Paschen (Infrarot).',
+  svg(){let s='';const E=k=>-13.6/(k*k),Y=e=>38+(-e)/13.6*232,LX=70,LW=330;
+   const pf=(x1,y1,x2,y2,c)=>svgL(x1,y1,x2,y2,c,2)+svgP([[x2,y2],[x2-4,y2-9],[x2+4,y2-9]],c);
+   s+=svgL(LX-12,Y(0)-10,LX-12,Y(-13.6)+6,'#999',1)+svgT(LX-12,Y(0)-16,'Energie',{s:10,a:'middle',c:'#777'});
+   [[1,Y(E(1))+4],[2,Y(E(2))+4],[3,68],[4,56],[5,44]].forEach(([k,ly])=>{s+=svgL(LX,Y(E(k)),LX+LW,Y(E(k)),'#555',k===1?2:1.5)+svgT(LX+LW+8,ly,'n = '+k+'   '+f1(E(k)).replace('.',',')+' eV',{s:10,c:'#555'})});
+   s+=svgL(LX,Y(0),LX+LW,Y(0),'#999',1,'4 3')+svgT(LX+LW+8,Y(0)-6,'n = ∞   0 eV (frei)',{s:10,c:'#999'});
+   /* Lyman */
+   [2,3,4].forEach((k,i)=>{s+=pf(LX+30+i*18,Y(E(k)),LX+30+i*18,Y(E(1))-2,'#7e57c2')});s+=svgT(LX+48,Y(E(1))+16,'Lyman: UV',{s:10,b:1,a:'middle',c:'#7e57c2'});
+   /* Balmer */
+   [[3,'#e53935'],[4,'#26a69a'],[5,'#3949ab'],[6,'#8e24aa']].forEach(([k,c],i)=>{s+=pf(LX+150+i*18,Y(E(k)),LX+150+i*18,Y(E(2))-2,c)});s+=svgT(LX+150,Y(E(2))+16,'Balmer: sichtbar (656, 486, 434, 410 nm)',{s:10,b:1,c:'#c0392b'});
+   /* Paschen */
+   [4,5].forEach((k,i)=>{s+=pf(LX+280+i*18,Y(E(k)),LX+280+i*18,Y(E(3))-2,'#8d4e4e')});s+=svgT(LX+289,Y(E(3))+14,'Paschen: IR',{s:10,b:1,a:'middle',c:'#8d4e4e'});
+   s+=svgT(LX+160,Y(-13.6)+22,'Grundzustand n = 1. Ionisierungsenergie 13,6 eV.',{s:10.5,c:'#555'});
+   return s}},
+ 'ph-hallwachs':{alt:'Hallwachs-Versuch in zwei Bildern: links fällt UV-Licht einer Lampe auf eine negativ geladene Zinkplatte, die auf einem Elektroskop sitzt; der Zeiger fällt, Elektronen verlassen die Platte. Rechts steht eine Glasscheibe im Strahl; der Zeiger bleibt ausgeschlagen, die Platte bleibt geladen.',w:560,h:230,mw:460,
+  unter:'Hallwachs 1888: UV-Licht entlädt die negativ geladene Zinkplatte (links). Eine Glasscheibe schluckt das UV, die Platte bleibt geladen (rechts), auch bei sehr hellem Licht.',
+  svg(){let s='';const eskop=(x0,aus)=>{let t='';t+='<rect x="'+(x0-50)+'" y="40" width="100" height="10" fill="#90a4ae" stroke="#546e7a"/>'+svgT(x0,34,'Zinkplatte',{s:10,a:'middle',c:'#555'});
+     t+=svgL(x0,50,x0,120,'#455a64',4)+'<circle cx="'+x0+'" cy="150" r="44" fill="none" stroke="#90a4ae" stroke-width="2"/>';
+     const a=aus?0.5:0.06;t+=svgL(x0,120,x0-Math.sin(a)*40,120+Math.cos(a)*40,'#f9a825',2.5)+svgL(x0,120,x0+Math.sin(a)*40,120+Math.cos(a)*40,'#f9a825',2.5);
+     for(let i=0;i<5;i++)t+=svgT(x0-40+i*20,62,'−',{s:12,b:1,a:'middle',c:'#1f4e9e'});return t};
+   /* links */
+   s+='<rect x="20" y="14" width="46" height="26" rx="4" fill="#455a64"/>'+svgT(43,28,'UV',{s:11,b:1,a:'middle',c:'#e1bee7'});
+   [0,1,2].forEach(i=>{s+=svgL(66,20+i*7,130,40+i*2,'#7e57c2',1.5)});
+   s+=eskop(150,false);[-30,0,30].forEach((dx,i)=>{s+=svgT(150+dx,22-(i===1?6:0),'e⁻',{s:10,b:1,a:'middle',c:'#1f4e9e'})+svgL(150+dx*0.6,40,150+dx,28,'#1f4e9e',1.2)});
+   s+=svgT(150,214,'UV: Zeiger fällt, Platte entladen',{s:11,b:1,a:'middle',c:'#c0392b'});
+   /* rechts */
+   s+='<rect x="300" y="14" width="46" height="26" rx="4" fill="#455a64"/>'+svgT(323,28,'UV',{s:11,b:1,a:'middle',c:'#e1bee7'});
+   [0,1,2].forEach(i=>{s+=svgL(346,20+i*7,372,28+i*5,'#7e57c2',1.5)});
+   s+='<rect x="372" y="8" width="8" height="60" fill="#b3e5fc" stroke="#4fc3f7"/>'+svgT(376,80,'Glas',{s:10,a:'middle',c:'#0288d1'});
+   s+=eskop(440,true);s+=svgT(440,214,'Glas schluckt UV: Zeiger bleibt, Platte geladen',{s:11,b:1,a:'middle',c:'#2e7d32'});
+   return s}},
+ 'ph-ekin-f':{alt:'Diagramm: Bewegungsenergie der Fotoelektronen in Elektronvolt (minus 5 bis 4) über der Frequenz in Einheiten von zehn hoch vierzehn Hertz (0 bis 16). Drei parallele Geraden für Cäsium (Austrittsarbeit 2,1 eV, Grenzfrequenz 5,1), Calcium (2,9 eV, Grenzfrequenz 7,0) und Zink (4,3 eV, Grenzfrequenz 10,4). Die Verlängerungen schneiden die Energieachse bei minus 2,1, minus 2,9 und minus 4,3 eV. Der sichtbare Bereich von 3,85 bis 7,9 ist gelb markiert.',w:560,h:300,mw:460,
+  unter:'E_kin = h·f − W_A für drei Metalle. Steigung h (für alle gleich), Schnitt mit der f-Achse: Grenzfrequenz, Schnitt der Verlängerung mit der E-Achse: −W_A. Gelb: sichtbares Licht (780 bis 380 nm).',
+  svg(){let s='';const gx=60,gy=250,gw=440,gh=225,FM=16,E0=-5,E1=4,X=f=>gx+f/FM*gw,Y=e=>gy-(e-E0)/(E1-E0)*gh,Y0=Y(0),h14=0.4144;
+   s+='<rect x="'+X(3.85)+'" y="'+(gy-gh)+'" width="'+(X(7.9)-X(3.85))+'" height="'+gh+'" fill="#fff59d" opacity="0.45"/>'+svgT(X(5.9),gy-gh+14,'sichtbar',{s:10,a:'middle',c:'#9e9d24'});
+   for(let f=2;f<=FM;f+=2)s+=svgL(X(f),gy-gh,X(f),gy,'#e0e0e0',1)+svgT(X(f),gy+14,f+'',{s:10,a:'middle',c:'#555'});
+   for(let e=E0;e<=E1;e++)s+=svgL(gx,Y(e),gx+gw,Y(e),'#e0e0e0',1)+svgT(gx-6,Y(e)+4,e+'',{s:10,a:'end',c:'#555'});
+   s+=svgL(gx,Y0,gx+gw,Y0,'#333',1.5)+svgL(gx,gy-gh,gx,gy,'#333',1.5);
+   s+=svgT(gx+gw,gy+28,'f in 10¹⁴ Hz',{s:11,a:'end',c:'#333'})+svgT(gx+6,gy-gh-6,'E_kin in eV',{s:11,c:'#333'});
+   [['Cäsium',2.1,'#e65100'],['Calcium',2.9,'#1f4e9e'],['Zink',4.3,'#6a1b9a']].forEach(([n,W,c])=>{const fa=W/h14;
+     s+=svgL(gx,Y(-W),X(fa),Y0,c,1.5,'4 3')+svgL(X(fa),Y0,X(FM),Y(h14*FM-W),c,2.5)+svgT(X(FM)-4,Y(h14*FM-W)-6,n,{s:11,b:1,a:'end',c})+svgT(gx+8,Y(-W)-4,'−W_A = '+f1(-W).replace('.',',')+' eV',{s:9.5,c});
+     s+=svgT(X(fa),Y0+26,'f_min',{s:9,a:'middle',c})});
+   s+=svgT(X(13),Y(1.2),'Steigung = h',{s:10.5,b:1,a:'middle',c:'#333'});
+   return s}},
+ 'ph-tunnel':{alt:'Zwei Bilder zum Tunneleffekt. Links klassisch: Ein Ball rollt gegen einen Hügel, dessen Höhe seine Energie übersteigt, und kommt zurück. Rechts quantenphysikalisch: Eine Welle läuft gegen eine Wand, klingt in der Wand exponentiell ab und läuft dahinter mit kleiner Amplitude weiter.',w:560,h:200,mw:460,
+  unter:'Links: Klassisch kommt der Ball nie über den Hügel. Rechts: Die Wahrscheinlichkeitswelle klingt in der Wand ab, ein kleiner Rest läuft dahinter weiter. Kein Loch, keine Energie verloren.',
+  svg(){let s='';
+   /* links */
+   let p='M 20 160 ';for(let u=0;u<=240;u+=4){const h=Math.exp(-Math.pow((u-140)/30,2))*90;p+='L '+(20+u)+' '+(160-h)+' '}
+   s+='<path d="'+p+'" fill="none" stroke="#8d6e63" stroke-width="3"/>';
+   s+=svgL(20,120,120,120,'#f9a825',1.5,'4 3')+svgT(24,114,'Energie des Balls',{s:9.5,c:'#f57f17'});
+   s+='<circle cx="60" cy="150" r="9" fill="#f9a825" stroke="#333"/>'+svgL(75,150,105,150,'#333',1.5)+svgP([[112,150],[104,146],[104,154]],'#333');
+   s+=svgL(95,135,70,135,'#c0392b',1.5)+svgP([[64,135],[72,131],[72,139]],'#c0392b')+svgT(85,128,'zurück',{s:9.5,a:'middle',c:'#c0392b'});
+   s+=svgT(140,186,'klassisch: nie darüber',{s:11,b:1,a:'middle',c:'#555'});
+   /* rechts */
+   const x0=300,WL=400,WB=40,y0=100,A=30;
+   s+='<rect x="'+WL+'" y="40" width="'+WB+'" height="120" fill="#b0bec5"/>'+svgT(WL+WB/2,34,'Wand',{s:10,a:'middle',c:'#555'});
+   let q='';for(let u=x0;u<=WL;u+=2){q+=(u===x0?'M ':'L ')+u+' '+(y0+A*Math.sin((u-x0)*0.25))+' '}s+='<path d="'+q+'" fill="none" stroke="#1f4e9e" stroke-width="2"/>';
+   const ph0=Math.sin((WL-x0)*0.25);q='';for(let u=WL;u<=WL+WB;u+=1){q+=(u===WL?'M ':'L ')+u+' '+(y0+A*ph0*Math.exp(-(u-WL)/14))+' '}s+='<path d="'+q+'" fill="none" stroke="#c0392b" stroke-width="2"/>';
+   const A2=A*0.3;q='';for(let u=WL+WB;u<=540;u+=2){q+=(u===WL+WB?'M ':'L ')+u+' '+(y0+A2*Math.sin((u-WL-WB)*0.25))+' '}s+='<path d="'+q+'" fill="none" stroke="#1f4e9e" stroke-width="2"/>';
+   s+=svgL(x0,y0,540,y0,'#ccc',1)+svgT(x0,y0-A-8,'Wahrscheinlichkeitswelle',{s:9.5,c:'#1f4e9e'})+svgT(WL+WB+6,y0+A2+14,'kleiner Rest läuft weiter',{s:9.5,c:'#1f4e9e'})+svgT(WL+WB/2,172,'klingt exponentiell ab',{s:9.5,a:'middle',c:'#c0392b'});
+   s+=svgT(420,186,'Quantenphysik: Tunneleffekt',{s:11,b:1,a:'middle',c:'#555'});
+   return s}},

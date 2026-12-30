@@ -3320,5 +3320,145 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-ph2-atom",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Quantensprünge und Fotoeffekt",
+  "beschr": "Linienspektren und Bohr’sches Atommodell (Messstation Termschema), Hα und die Schnellformel 1240/E, Hallwachs-Versuch, Einsteins Photonen, E_kin = h·f − W_A im Diagramm (Messstation), Solarzelle, LED, Laser, Stellung nehmen zur Dunkelkammer.",
+  "thema": "Atom- und Quantenphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum leuchtet Feuerwerk rot, grün, gelb?",
+    "text": "**Was glaubst du?** Eine Glühbirne, eine Neonröhre und eine Natriumdampflampe: Zerlegt man ihr Licht mit dem Gitter, sehen alle drei Spektren gleich aus, nur verschieden hell. Stimmt das?\n\n[[Klick]]\n\nNein. Die Glühbirne gibt einen lückenlosen Regenbogen (kontinuierlich), die Gaslampen nur einzelne **Linien**: Neon rot-orange, Natrium gelb (589 nm). Feuerwerk: Strontium rot, Barium grün, Natrium gelb, Kupfer blau. Warum nur bestimmte Farben?\n\n**Rutherford 1911:** winziger positiver Kern, Elektronen außen. Klassisch unmöglich: Ein kreisendes Elektron müsste strahlen und in 10⁻⁸ s in den Kern stürzen. **Bohr 1913** setzte die klassische Physik an zwei Stellen außer Kraft:\n\n| Bohr’sche Postulate | |\n| 1 | Elektronen nur auf **erlaubten Bahnen**; dort strahlen sie nicht |\n| 2 | jede Bahn hat eine feste Energie, ein **Energieniveau** E₁, E₂, E₃ …; n = 1 ist der Grundzustand |\n| 3 | **Quantensprung** zwischen zwei Niveaus: die Energiedifferenz wird als Photon abgegeben oder aufgenommen |\n\n> **Bohr’sche Frequenzbedingung:**\n> ~ ΔE = h · f = h · c / λ\n> h = 6,63 · 10⁻³⁴ J·s. Energien in **Elektronvolt**: 1 eV = 1,6 · 10⁻¹⁹ J. Sichtbare Photonen: 1,6 eV (rot) bis 3,3 eV (violett).\n\n[[Bild ph-termschema]]\n\n**Wasserstoff:** E_n = −13,6 eV / n². Negativ, weil das Elektron gebunden ist; 13,6 eV befreien es (Ionisierung). Sprünge auf n = 2 geben die vier sichtbaren **Balmer-Linien**, auf n = 1 die UV-Linien (Lyman), auf n = 3 Infrarot (Paschen). Heute weiß man: keine festen Bahnen, aber die Niveaus sind real und messbar."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Quantensprünge im Wasserstoffatom",
+    "text": "**Jeder Sprung hat seine Farbe.** Großer Sprung, großes ΔE, hohe Frequenz: blau oder UV. Kleiner Sprung: rot oder Infrarot.\n\n[[Animation bohr]]\n\n**So gehst du vor:** Lass das Elektron von n = 3 auf n = 2 springen (Hα) und trag ΔE und λ ein. Dann 4 → 2, 5 → 2, 2 → 1 und 4 → 3. Welche Sprünge sind sichtbar? Dann „Photon einstrahlen“: Was passiert bei 10,2 eV, 11 eV und 15 eV?\n\n[[Klick]]\n\n**Maturabeispiel Hα (3 → 2):** ΔE = −1,51 − (−3,40) = 1,89 eV = 3,02 · 10⁻¹⁹ J; f = ΔE/h = 4,56 · 10¹⁴ Hz; λ = c/f = **658 nm**, rot (gemessen 656 nm; die Farbe der roten Nebel im All).\n\n**Schnellformel:** λ in nm = **1240 / ΔE in eV**. Hα: 1240 : 1,89 = 656 nm. Rote LED 1,9 eV: 650 nm.\n\n| Spektrum | Entstehung, Beispiel |\n| kontinuierlich | glühende feste Körper, dichte Gase: Glühdraht, Sonnenoberfläche |\n| Emission (helle Linien) | leuchtendes dünnes Gas: Neonröhre, Natriumlampe, Polarlicht |\n| Absorption (dunkle Linien) | weißes Licht durch kühles Gas: Sonne (Fraunhofer-Linien) |\n\n> **Emission und Absorption:** Ein Gas schluckt genau die Wellenlängen, die es leuchtend aussendet. Darum liegen Absorptionslinien an denselben Stellen wie Emissionslinien: der **Fingerabdruck** des Elements, aus Lichtjahren Entfernung lesbar.\n\nEin Photon, das zu keinem Sprung passt, geht ungehindert durch (11 eV). Über 13,6 eV: Ionisation, der Rest wird Bewegungsenergie des freien Elektrons."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Niveaus und Linien",
+    "aufgaben": [
+     "at-bohr",
+     "ph2-qu-hbeta-tab",
+     "ph2-qu-absorption-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Hallwachs: Licht schlägt Elektronen heraus",
+    "text": "**Was glaubst du?** Eine negativ geladene Zinkplatte wird mit UV-Licht bestrahlt und entlädt sich sofort. Mit einer sehr hellen roten Lampe müsste es dann erst recht gehen?\n\n[[Klick]]\n\nNein. **Hallwachs 1888:** Rotes Licht entlädt die Platte nie, auch nicht hell und stundenlang. Eine Glasscheibe im UV-Strahl stoppt die Entladung (Glas schluckt UV). Eine positiv geladene Platte entlädt sich nicht: Die herausgelösten Elektronen werden gleich zurückgeholt.\n\n[[Bild ph-hallwachs]]\n\n> **Fotoeffekt:** Licht löst Elektronen aus einer Metalloberfläche (Fotoelektronen). Ob es passiert, entscheidet die **Frequenz**, nicht die Helligkeit.\n\n| Veränderung | Wellenmodell erwartet → Beobachtung (Lenard 1902) |\n| helleres Licht | schnellere Elektronen → mehr, aber nicht schnellere |\n| sehr schwaches Licht | erst nach „Aufladezeit“ → sofort |\n| rot statt UV | Effekt bei genug Helligkeit → unter der Grenzfrequenz nie |\n| höhere Frequenz | kein Einfluss → schnellere Elektronen |\n\n**Einstein 1905:** Licht besteht aus **Photonen** mit E = h · f. Ein Photon gibt seine ganze Energie an **ein** Elektron ab oder gar nichts. Elektronen können nicht „ansparen“: Milliarden zu schwache Photonen nützen nichts, wie viele Kinder, die einzeln gegen eine schwere Tür laufen.\n\n> **Energiebilanz beim Fotoeffekt:**\n> ~ h · f = W_A + E_kin        E_kin = h · f − W_A\n> W_A **Austrittsarbeit** (Mindestenergie, hängt vom Metall ab). **Grenzfrequenz:** h · f_min = W_A, Grenzwellenlänge λ_max = h · c / W_A. Darunter nie ein Effekt, egal wie hell.\n\n| Metall | W_A | λ_max |\n| Cäsium | 2,1 eV | 590 nm (gelb) |\n| Kalium | 2,3 eV | 540 nm (grün) |\n| Zink | 4,3 eV | 290 nm (UV) |\n| Silber | 4,7 eV | 260 nm (UV) |\n\nNobelpreis 1921 für Einstein: nicht für die Relativitätstheorie, sondern für den Fotoeffekt."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Bewegungsenergie gegen Frequenz",
+    "text": "**Die Bewegungsenergie der Elektronen misst man mit einer Gegenspannung U:** Kommt gerade kein Elektron mehr an, ist E_kin = e · U (Gegenfeldmethode).\n\n[[Animation fotoeffekt]]\n\n**So gehst du vor:** Kalium, 400 nm: Eintragen. Dann 350 nm, 300 nm, 250 nm. Ab welcher Wellenlänge kommt nichts mehr? Dreh die Helligkeit auf: Werden die Elektronen schneller? Dann dasselbe mit Zink. Lies aus zwei Punkten die Steigung ab.\n\n[[Klick]]\n\n[[Bild ph-ekin-f]]\n\nIm **E_kin-f-Diagramm** gibt jedes Metall eine Gerade E_kin = h · f − W_A, wie y = k · x + d:\n\n| Im Diagramm | Bedeutung |\n| Steigung k | **h**, für alle Metalle gleich: Geraden parallel |\n| Schnitt mit der f-Achse | Grenzfrequenz f_min |\n| Verlängerung bis zur E-Achse | −W_A |\n| sichtbares Licht 3,85 bis 7,9 · 10¹⁴ Hz | löst nur bei Cäsium (gelb bis violett) und Calcium (violett) aus |\n\n**h messen (Maturafrage):** Zink-Gerade von 12 auf 14 · 10¹⁴ Hz: E_kin steigt um 0,83 eV. h = 0,83 · 1,6 · 10⁻¹⁹ J : 2 · 10¹⁴ Hz = **6,6 · 10⁻³⁴ J·s**.\n\n**Maturabeispiel Kalium (W_A = 2,3 eV), 400 nm:** E = h·c/λ = 4,97 · 10⁻¹⁹ J = 3,11 eV. E_kin = 3,11 − 2,3 = **0,81 eV** = 1,3 · 10⁻¹⁹ J; v = √(2 · E_kin / m) = 5,3 · 10⁵ m/s. λ_max = 1240 : 2,3 = **540 nm**: Grün, Blau und Violett lösen aus, Gelb und Rot nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Fotoeffekt",
+    "aufgaben": [
+     "at-photoeffekt",
+     "ph2-qu-kalium-tab",
+     "ph2-qu-diagramm-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Fotoeffekt zur Solarzelle",
+    "text": "**Historisch:** Der Fotoeffekt war der erste klare Beweis, dass Licht auch Teilchen ist. Zusammen mit den Linienspektren brachte er die Quantenphysik ins Rollen.\n\n**Praktisch:** meist der **innere Fotoeffekt** im Halbleiter: Das Elektron verlässt das Material nicht, wird aber aus seiner Bindung gelöst und leitet.\n\n| Anwendung | Physik |\n| Solarzelle | Silizium braucht 1,1 eV pro Photon; Infrarot über 1100 nm bleibt ungenutzt, der Überschuss wird Wärme (Wirkungsgrad etwa 20 %) |\n| Handykamera | jedes Pixel sammelt die freigesetzten Elektronen: mehr Photonen, helleres Pixel |\n| Lichtschranke, Dämmerungsschalter | Strom nur bei Licht |\n| LED (umgekehrt) | Elektron springt über eine Energielücke und sendet ein Photon: 1,9 eV rot, 2,7 eV blau |\n| Leuchtstofflampe | Quecksilberdampf sendet UV, die Leuchtschicht macht daraus sichtbares Licht |\n| Laser | ein Photon löst den Rücksprung aus (induzierte Emission): Kopie mit gleicher Frequenz, Richtung und Phase, darum kohärent |\n\n**Am eigenen Körper:** UV-B-Photonen (über 3 eV) brechen Bindungen in der DNA: Sonnenbrand, Hautkrebsrisiko. Die Photonen einer Rotlichtlampe (1,8 eV) oder eines Heizstrahlers können das nicht, egal wie hell.\n\n> **Mini-Experiment:** Weißes T-Shirt, Textmarker oder Tonic Water unter einer UV-LED („Schwarzlicht“): leuchtet sichtbar. Das UV-Photon wird geschluckt, die Energie in kleineren Portionen als sichtbares Licht abgegeben (Fluoreszenz, das Prinzip der Leuchtstofflampe).\n\n**Stellung nehmen:** „In der Dunkelkammer verwendet man rotes Licht, weil es so schwach ist.“ Stimmt die Begründung? Argumentiere mit der Energie pro Photon, nicht mit der Helligkeit."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Bohr | erlaubte Niveaus E₁, E₂ …; Quantensprung: ΔE = h·f; Wasserstoff E_n = −13,6 eV/n² |\n> | Linien | Emission hell, Absorption dunkel an denselben Stellen; Fingerabdruck des Elements |\n> | Schnellformel | λ in nm = 1240 / E in eV; Hα: 1,89 eV → 656 nm |\n> | Fotoeffekt | E_kin = h·f − W_A; nur die Frequenz zählt, Helligkeit gibt mehr Elektronen |\n> | Diagramm | Steigung h, Schnitt mit f-Achse f_min, mit E-Achse −W_A |\n> | Bedeutung | Beweis für Photonen; Solarzelle, Kamera, LED, Laser |\n\n**Rückblick:** Feuerwerk und Natriumlampe: Warum nur bestimmte Farben? Und die helle rote Lampe an der Zinkplatte: Warum passiert nichts?\n\n**Weiter:** Ein Photon nach dem anderen durch den Doppelspalt: Lernpfad [[Lernpfad: Welle oder Teilchen? Doppelspalt und Materiewellen]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-qu-st-led",
+     "ph2-qu-st-luecke",
+     "ph2-qu-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-dualismus",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Welle oder Teilchen? Doppelspalt und Materiewellen",
+  "beschr": "Doppelspalt mit einzelnen Photonen, Elektronen und Molekülen (Experimentierstation), Born’sche Wahrscheinlichkeitsdeutung, Welle-Teilchen-Dualismus, de-Broglie-Wellenlänge und Elektronenmikroskop, Unbestimmtheit, Nullpunktsenergie, Tunneleffekt mit Tom an der Wand, Stellung nehmen zur Quantentechnik.",
+  "thema": "Atom- und Quantenphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Photon nach dem anderen",
+    "text": "**Was glaubst du?** Man macht Laserlicht so schwach, dass immer nur **ein** Photon unterwegs ist, und schickt es durch den Doppelspalt auf einen Kamerachip. Was zeigt der Chip nach einer Stunde?\n\n| | |\n| A | zwei helle Streifen, hinter jedem Spalt einer |\n| B | das Streifenmuster der Welle |\n| C | gleichmäßig grau, weil einzelne Teilchen nicht interferieren |\n\n[[Klick]]\n\n**B.** Jedes Photon trifft an **einem Punkt** auf (Teilchen), nie ein halbes. Wo, ist **zufällig**. Nach tausenden Treffern steht das **Interferenzmuster** da: An die dunklen Stellen kommt fast nie ein Photon. Schließt man einen Spalt, verschwindet das Muster. Misst man, durch welchen Spalt das Photon geht, auch.\n\n**Wiederholung Young 1802:** Von beiden Spalten gehen Elementarwellen aus. Gangunterschied 0, λ, 2λ … hell, λ/2, 3λ/2 … dunkel.\n\n> ~ b/L = λ/a        λ = a · b / L\n> a Spaltabstand, b Abstand des 1. Maximums von der Mitte, L Schirmabstand (Herleitung im Lernpfad [[Lernpfad: Licht als Welle und Wärmestrahlung]])."
+   },
+   {
+    "typ": "text",
+    "titel": "Experimentierstation: Doppelspalt mit einzelnen Teilchen",
+    "text": "**Photonen, Elektronen, Moleküle, Fußbälle:** Wer macht Streifen?\n\n[[Animation doppelspalt]]\n\n**So gehst du vor:** Schieß 1 Photon, dann 100, dann Dauerbetrieb: Ab wann erkennst du das Muster? Vergleiche die Treffer in der Mitte und im 1. Minimum. Schließ einen Spalt. Schalte „Weg messen“ ein. Dann Elektron: Was macht eine höhere Geschwindigkeit mit dem Streifenabstand? Zuletzt der Fußball.\n\n[[Klick]]\n\n> **Born’sche Wahrscheinlichkeitsdeutung (1926):** Die Welle sagt nicht, **wo** das Teilchen ist, sondern **wie wahrscheinlich** es dort ist. Sie geht durch beide Spalte und interferiert mit sich selbst; das **Quadrat ihrer Amplitude** ist die Wahrscheinlichkeit, das Teilchen dort zu finden. Der einzelne Treffer ist zufällig, das Muster ist sicher.\n\n| Wellenverhalten (Ausbreitung) | Teilchenverhalten (Wechselwirkung) |\n| Beugung, Interferenz am Doppelspalt und Gitter | Fotoeffekt |\n| Polarisation | Emission und Absorption im Atom |\n| beschrieben durch λ und f | beschrieben durch E = h · f |\n\n> **Welle-Teilchen-Dualismus:** Licht breitet sich aus wie eine Welle und wird abgegeben und aufgenommen wie ein Teilchen. Beide Bilder sind **Modelle**, verbunden durch E = h · f und die Wahrscheinlichkeitsdeutung.\n\nVorhersagen kann man nicht, wo das nächste Photon landet, nur die Verteilung vieler. Das ist kein Mangel der Messgeräte: Die Natur ist so."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Doppelspalt und Dualismus",
+    "aufgaben": [
+     "ph2-qu-einzeln-mc",
+     "ph2-qu-dualismus-zuord",
+     "ph2-qu-born-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Materiewellen: auch Elektronen interferieren",
+    "text": "**De Broglie 1924:** Wenn Lichtwellen Teilchen sind, sind Teilchen dann auch Wellen? Für Photonen gilt p = E/c = h·f/(λ·f) = h/λ. De Broglie drehte das um und nahm an, es gilt für alles:\n\n> **De-Broglie-Wellenlänge:**\n> ~ λ = h / p = h / (m · v)\n> Je größer der Impuls, desto kleiner die Wellenlänge. Einheiten: J·s : (kg·m/s) = m.\n\n**Nachweis:** Davisson und Germer 1927: Elektronen werden am Kristall gebeugt wie Licht am Gitter (Atomabstand etwa 0,1 nm). Jönsson 1961: Elektronen am Doppelspalt. Tonomura 1989: einzeln, Punkt für Punkt. Wien 1999 (Zeilinger und Arndt): C₆₀-Moleküle; 2019 Moleküle aus 2000 Atomen.\n\n[[Klick]]\n\n**Musterbeispiel Elektron, 100 V:** E_kin = e · U = 1,6 · 10⁻¹⁷ J; v = √(2E/m) = 5,9 · 10⁶ m/s; λ = h/(m·v) = 6,63 · 10⁻³⁴ : (9,11 · 10⁻³¹ · 5,9 · 10⁶) = **1,2 · 10⁻¹⁰ m = 0,12 nm**, gerade ein Atomabstand.\n\n| Objekt | m und v | λ |\n| Elektron (100 V) | 9,1 · 10⁻³¹ kg, 5,9 · 10⁶ m/s | 1,2 · 10⁻¹⁰ m |\n| Neutron (Reaktor) | 1,7 · 10⁻²⁷ kg, 2200 m/s | 1,8 · 10⁻¹⁰ m |\n| C₆₀-Molekül | 1,2 · 10⁻²⁴ kg, 200 m/s | 2,8 · 10⁻¹² m |\n| Staubkorn | 10⁻⁹ kg, 1 mm/s | 6,6 · 10⁻²² m |\n| Fußball | 0,43 kg, 25 m/s | 6,2 · 10⁻³⁵ m |\n\n**Warum interferieren Fußbälle nicht?** Interferenz braucht Spalte von der Größe der Wellenlänge. 10⁻³⁵ m ist 10²⁰-mal kleiner als ein Atomkern: Kein Spalt der Welt ist so fein. Der Ball fliegt klassisch ins Tor.\n\n**Elektronenmikroskop:** Auflösung etwa eine Wellenlänge. Licht: 200 nm, Viren (100 nm) bleiben unsichtbar. Elektronen mit 100 kV: 0,004 nm, also Viren, Zellbestandteile und einzelne Atome. Magnetspulen wirken als Linsen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: De-Broglie-Wellenlänge",
+    "aufgaben": [
+     "ph2-qu-debroglie",
+     "ph2-qu-mikroskop-tab",
+     "ph2-qu-fussball-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Unbestimmtheit, Nullpunktsenergie und Tunneleffekt",
+    "text": "**Heisenberg 1927:** Eine Welle hat keinen scharfen Ort. Je genauer der Ort eines Teilchens festliegt, desto unbestimmter ist sein Impuls, und umgekehrt:\n\n> **Unbestimmtheitsrelation:**\n> ~ Δx · Δp ≥ h / (4π)\n> Keine Frage schlechter Messgeräte, sondern eine Eigenschaft der Natur. Darum gibt es keine Bahnen im Atom: Ein Elektron mit festem Ort **und** festem Impuls gibt es nicht.\n\n| Folge | Erklärung |\n| **Nullpunktsenergie** | ein eingesperrtes Teilchen (Δx klein) hat großes Δp und kann nie ruhen; Helium bleibt selbst bei 0 K flüssig |\n| Atome sind stabil | das Elektron kann nicht in den Kern: Δx ≈ 10⁻¹⁵ m hieße riesiges Δp und riesige Energie |\n| **Tunneleffekt** | die Welle reicht in eine Wand hinein, die das Teilchen klassisch nie überwinden könnte; mit kleiner Wahrscheinlichkeit ist es dahinter |\n\n[[Animation tunnel]]\n\n**So gehst du vor:** Lass Tom 10-mal klassisch werfen, dann als Quantenteilchen. Verdopple die Wanddicke: Wie ändert sich T?\n\n[[Klick]]\n\n[[Bild ph-tunnel]]\n\n**Warum „Tunnel“ kein gutes Wort ist:** Niemand gräbt. Die Wand bleibt ganz, das Teilchen verliert keine Energie. Die Wahrscheinlichkeitswelle klingt in der Wand **exponentiell** ab; was übrig bleibt, läuft dahinter weiter. Dickere Wand: viel seltener.\n\n| Tunneleffekt in der Praxis | |\n| Alphazerfall | das α-Teilchen tunnelt aus dem Kern; darum Halbwertszeiten von Mikrosekunden bis Milliarden Jahren |\n| Kernfusion in der Sonne | Protonen tunneln durch die elektrische Abstoßung, sonst wäre die Sonne dafür zu kalt |\n| Rastertunnelmikroskop | Tunnelstrom zwischen Spitze und Oberfläche bildet einzelne Atome ab |\n| Flash-Speicher (USB-Stick, SSD) | Elektronen tunneln durch eine Isolierschicht aufs Gate |\n\n**Stellung nehmen:** „Quantenphysik ist Theorie für Physiker, im Alltag spielt sie keine Rolle.“ Zähle auf, was du heute schon benutzt hast, das ohne Quantenphysik nicht funktioniert (LED, Laser, Solarzelle, Transistor, Flash-Speicher, MRT)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Unbestimmtheit und Tunneleffekt",
+    "aufgaben": [
+     "at-unschaerfe",
+     "ph2-qu-tunnel-mc",
+     "ph2-qu-nullpunkt-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Doppelspalt einzeln | jeder Treffer ein Punkt, zufällig; viele Treffer: Interferenzmuster; ein Spalt zu oder Weg gemessen: kein Muster |\n> | Born | Amplitude² = Wahrscheinlichkeit, das Teilchen dort zu finden |\n> | Dualismus | Ausbreitung wie Welle (λ, f), Wechselwirkung wie Teilchen (E = h·f) |\n> | de Broglie | λ = h/(m·v); Elektron 100 V: 0,12 nm; Fußball 10⁻³⁵ m: nie Interferenz |\n> | Heisenberg | Δx·Δp ≥ h/(4π): keine Bahnen, Nullpunktsenergie |\n> | Tunneleffekt | Welle klingt in der Wand ab; Alphazerfall, Sonne, Rastertunnelmikroskop, Flash |\n\n**Rückblick:** Ein Photon nach dem anderen: Hattest du A, B oder C? Was hat dich überzeugt?\n\n**Weiter:** Was im Kern passiert, wenn das α-Teilchen tunnelt: die Lernpfade zur Kernphysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-qu-st-elektron-tab",
+     "ph2-qu-st-unbestimmt-mc",
+     "ph2-qu-st-alltag-mc"
+    ]
+   }
+  ]
  }
 ]

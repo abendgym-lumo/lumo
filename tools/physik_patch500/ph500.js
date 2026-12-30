@@ -829,3 +829,165 @@ ANIM.planck={unter:'Messstation: Temperatur einstellen, Planck-Kurve beobachten,
     /* Farbeindruck */
     const farbe=Tk<3000?'#ff8a50':Tk<4500?'#ffb46b':Tk<6000?'#fff4e0':Tk<8000?'#e8f0ff':'#bcd0ff';x.fillStyle=farbe;x.beginPath();x.arc(gx+gw-30,gy-gh+110,16,0,7);x.fill();x.strokeStyle='#999';x.stroke();aTxt(x,'Farbeindruck',gx+gw-30,gy-gh+140,{s:9,a:'center',c:'#777'});
     aTxt(x,Tk<2000?'Tisch, Herdplatte: nur Infrarot':Tk<3500?'Glühfaden: fast alles Infrarot':Tk<7000?'Sonne: Maximum im Sichtbaren':'heißer Stern: Maximum im UV, wirkt bläulich',gx+gw/2,gy+40,{s:11,a:'center',c:'#555'})})}};
+
+/* ---------- Quantenphysik 1: Bohr-Termschema (Messstation: Quantensprung, Photon einstrahlen) ---------- */
+ANIM.bohr={unter:'Messstation: Wasserstoffatom nach Bohr. Wähle zwei Niveaus und lass das Elektron springen: Lies ΔE, Wellenlänge und Farbe des Photons ab. Oder strahle ein Photon ein: Wird es geschluckt?',init(box){
+  const {c,x}=animCanvas(box,560,340);c.setAttribute('aria-label','Simulation: links ein Wasserstoffatom mit fünf Bohr-Bahnen und einem Elektron, rechts das Termschema mit den Energieniveaus von minus 13,6 Elektronvolt bis 0; beim Quantensprung wird ein Photon ausgesandt oder absorbiert, Energie, Wellenlänge und Farbe werden angezeigt');
+  const E=k=>-13.6/(k*k),HC=1240,R=k=>10+3.2*k*k,CX=120,CY=175;
+  const dw=animCtl(box);let modus=0,von=3,nach=2,eph=10.2,n=3,anim=null,fly=null,meld='',th=0;
+  const d0=animCtl(box),d1=animCtl(box);const tab=phTab(box,['Sprung','ΔE','λ','Bereich']);
+  const zeig=()=>{d0.style.display=modus===0?'':'none';d1.style.display=modus===1?'':'none';meld='';fly=null;anim=null;n=modus===0?von:1};
+  phWahl(dw,[['Quantensprung',()=>{modus=0;zeig()}],['Photon einstrahlen',()=>{modus=1;zeig()}]],0);
+  animSlider(d0,'von',1,5,1,von,v=>'von n = '+v,v=>{von=v;if(!anim)n=von});animSlider(d0,'nach',1,5,1,nach,v=>'nach n = '+v,v=>{nach=v});
+  const ber=l=>l<380?'UV':l<=750?'sichtbar':'Infrarot';const serie=k=>k===1?'Lyman':k===2?'Balmer':k===3?'Paschen':'';
+  const farbe=l=>l<380?'#7e57c2':l>750?'#8d4e4e':phFarbe(l);
+  animBtn(d0,'Springen',()=>{if(von===nach||anim)return;n=von;anim={a:von,b:nach,p:0}});
+  animBtn(d0,'Eintragen',()=>{if(von===nach)return;const dE=E(von)-E(nach),l=HC/Math.abs(dE);tab.add([von+' → '+nach+(dE>0?' (Emission)':' (Absorption)'),phN(Math.abs(dE),2)+' eV',phN(l,0)+' nm',ber(l)+(dE>0&&serie(nach)?', '+serie(nach):'')])});
+  animBtn(d0,'Tabelle leeren',()=>tab.clear());
+  animSlider(d1,'Photonenenergie',1,16,0.1,eph,v=>'E = '+phN(v,1)+' eV',v=>{eph=v});
+  animBtn(d1,'Einstrahlen',()=>{if(fly||anim)return;n=1;meld='';fly={p:0,erg:null}});
+  zeig();
+  const Y=e=>300-(e+13.6)/13.6*230,LX=290,LW=150;
+  animLoop(box,dt=>{x.clearRect(0,0,560,340);th+=dt*0.8;
+    /* Atom */
+    x.fillStyle='#f7f9fc';x.fillRect(0,0,560,340);
+    for(let k=1;k<=5;k++){x.strokeStyle='#cfd8dc';x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();x.arc(CX,CY,R(k),0,7);x.stroke();x.setLineDash([]);if(k>1)aTxt(x,'n='+k,CX+R(k)*0.72+2,CY-R(k)*0.72-2,{s:9,c:'#90a4ae'});else aTxt(x,'n=1',CX-R(1)-22,CY+3,{s:9,c:'#90a4ae'})}
+    x.fillStyle='#c0392b';x.beginPath();x.arc(CX,CY,6,0,7);x.fill();aTxt(x,'p⁺',CX+8,CY+4,{s:10,b:1,c:'#c0392b'});
+    let re=R(n),ph=null,ion=false;
+    if(anim){anim.p=Math.min(1,anim.p+dt*1.2);const q=anim.p;re=R(anim.a)+(R(anim.b)-R(anim.a))*q;const dE=E(anim.a)-E(anim.b),l=HC/Math.abs(dE);
+      ph={l,q,em:dE>0};if(q>=1){n=anim.b;const em=dE>0;meld=(em?'Emission: ':'Absorption: ')+anim.a+' → '+anim.b+', ΔE = '+phN(Math.abs(dE),2)+' eV, λ = '+phN(l,0)+' nm ('+ber(l)+')';anim=null}}
+    if(fly){fly.p=Math.min(1,fly.p+dt*0.9);
+      if(fly.p>=1&&!fly.erg){let k=0;for(let j=2;j<=5;j++)if(Math.abs(E(j)-E(1)-eph)<0.12)k=j;
+        if(eph>=13.6){fly.erg='ion';meld='Ionisation! Das Elektron ist frei und behält '+phN(eph-13.6,1)+' eV Bewegungsenergie.'}
+        else if(k){fly.erg='abs';n=k;meld='Absorbiert: Sprung von n = 1 auf n = '+k+' (ΔE = '+phN(E(k)-E(1),2)+' eV passt genau).'}
+        else{fly.erg='durch';meld='Passt zu keinem Sprung ('+phN(eph,1)+' eV): Das Photon geht ungehindert durch.'}fly.q=0}
+      if(fly.erg){fly.q=Math.min(1,(fly.q||0)+dt*0.8);if(fly.erg==='ion'){ion=true;re=R(1)+fly.q*120}if(fly.erg==='abs')re=R(1)+(R(n)-R(1))*Math.min(1,fly.q*2);if(fly.q>=1&&fly.erg!=='ion')fly=null;if(fly&&fly.q>=1&&fly.erg==='ion'){fly=null;n=1}}}
+    const ex=CX+re*Math.cos(th),ey=CY+re*Math.sin(th);x.fillStyle='#1f4e9e';x.beginPath();x.arc(ex,ey,6,0,7);x.fill();aTxt(x,'e⁻',ex+8,ey-6,{s:11,b:1,c:'#1f4e9e'});
+    const photon=(px,py,col,l)=>{x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=24;i++){const u=px-24+i*2;const w=py+6*Math.sin(i*0.9);i?x.lineTo(u,w):x.moveTo(u,w)}x.stroke();x.fillStyle=col;x.beginPath();x.arc(px+6,py,4,0,7);x.fill()};
+    if(ph){const col=farbe(ph.l);if(ph.em)photon(CX+110+ph.q*140,CY-40,col,ph.l);else photon(10+ph.q*(CX-60-10),CY-40,col,ph.l)}
+    if(fly){const col=farbe(HC/eph);if(!fly.erg)photon(10+fly.p*(CX-30-10),CY-20,col);else if(fly.erg==='durch')photon(CX+20+fly.q*230,CY-20,col)}
+    /* Termschema */
+    x.strokeStyle='#999';x.lineWidth=1;x.beginPath();x.moveTo(LX-10,Y(0)-8);x.lineTo(LX-10,Y(-13.6)+8);x.stroke();
+    [[1,304],[2,131],[3,98],[4,86],[5,74]].forEach(([k,ly])=>{const y=Y(E(k));x.strokeStyle=k===n&&!ion?'#1f4e9e':'#555';x.lineWidth=k===n&&!ion?3:1.5;x.beginPath();x.moveTo(LX,y);x.lineTo(LX+LW,y);x.stroke();aTxt(x,'n = '+k+'   '+phN(E(k),2)+' eV',LX+LW+8,ly+4,{s:10,c:k===n&&!ion?'#1f4e9e':'#555'})});
+    x.strokeStyle='#999';x.setLineDash([4,3]);x.beginPath();x.moveTo(LX,Y(0));x.lineTo(LX+LW,Y(0));x.stroke();x.setLineDash([]);aTxt(x,'n = ∞   0 eV (frei)',LX+LW+8,Y(0)-6,{s:10,c:'#999'});
+    aTxt(x,'Energie',LX-14,Y(0)-14,{s:10,c:'#777'});aTxt(x,'Eₙ = −13,6 eV / n²',LX+LW/2,Y(0)-26,{s:11,b:1,a:'center',c:'#555'});
+    if(!ion){x.fillStyle='#1f4e9e';x.beginPath();x.arc(LX+LW/2,Y(E(n)),5,0,7);x.fill()}
+    if(anim||ph){const a=anim?anim.a:von,b=anim?anim.b:nach;const dE=E(a)-E(b);pfeil(x,LX+LW/2+(dE>0?-30:30),Y(E(a)),LX+LW/2+(dE>0?-30:30),Y(E(b)),farbe(HC/Math.abs(dE)),2.5)}
+    if(modus===0&&!anim&&von!==nach){const dE=E(von)-E(nach),l=HC/Math.abs(dE);aTxt(x,'ΔE = '+phN(Math.abs(dE),2)+' eV   λ = 1240 : '+phN(Math.abs(dE),2)+' = '+phN(l,0)+' nm   '+ber(l)+(dE>0&&serie(nach)?', '+serie(nach):''),14,326,{s:11,b:1,c:'#333'})}
+    if(modus===0&&von===nach)aTxt(x,'Wähle zwei verschiedene Niveaus.',14,326,{s:11,c:'#777'});
+    if(modus===1)aTxt(x,'Photon mit '+phN(eph,1)+' eV   (Sprünge von n = 1: 10,2 eV, 12,1 eV, 12,75 eV, 13,06 eV; Ionisation ab 13,6 eV)',14,326,{s:10.5,c:'#555'});
+    if(meld)aTxt(x,meld,14,20,{s:11.5,b:1,c:'#2e7d32'})})}};
+
+/* ---------- Quantenphysik 2: Fotoeffekt (Messstation: E_kin gegen f) ---------- */
+ANIM.fotoeffekt={unter:'Messstation: Licht auf eine Metallplatte. Stell Wellenlänge, Helligkeit und Metall ein, beobachte die Elektronen und trag E_kin gegen f ins Diagramm ein. Steigung der Geraden: h.',init(box){
+  const {c,x}=animCanvas(box,560,360);c.setAttribute('aria-label','Simulation Fotoeffekt: links eine Lampe, deren Photonen auf eine Metallplatte treffen und je nach Wellenlänge Elektronen herauslösen; rechts das Diagramm Bewegungsenergie gegen Frequenz, in das Messpunkte eingetragen werden');
+  const MET=[['Cäsium',2.1,'#e65100'],['Kalium',2.3,'#2e7d32'],['Calcium',2.9,'#1f4e9e'],['Zink',4.3,'#6a1b9a']];
+  const dw=animCtl(box);let mi=1,lam=400,hell=2;const pts=[[],[],[],[]];const tab=phTab(box,['Metall','λ','f','E_kin']);
+  phWahl(dw,MET.map((m,i)=>[m[0]+' '+phN(m[1],1)+' eV',()=>{mi=i}]),1);
+  const d=animCtl(box);animSlider(d,'Wellenlänge',200,800,10,lam,v=>'λ = '+v+' nm ('+(v<380?'UV':v<=750?'sichtbar':'Infrarot')+')',v=>{lam=v});animSlider(d,'Helligkeit',1,5,1,hell,v=>'Helligkeit '+v,v=>{hell=v});
+  const HC=1240;const Eph=()=>HC/lam;const f14=()=>3e8/(lam*1e-9)/1e14;const Ek=()=>Math.max(0,Eph()-MET[mi][1]);
+  const d2=animCtl(box);animBtn(d2,'Eintragen',()=>{pts[mi].push([f14(),Ek()]);tab.add([MET[mi][0],lam+' nm',phN(f14(),2)+' · 10¹⁴ Hz',Eph()>MET[mi][1]?phN(Ek(),2)+' eV':'0, kein Effekt'])});animBtn(d2,'Alles löschen',()=>{pts.forEach(p=>p.length=0);tab.clear()});
+  const ph=[],el=[];let tz=0;
+  const gx=330,gy=250,gw=210,gh=230,FM=16,E0=-5,E1=4;const X=f=>gx+f/FM*gw,YE=e=>gy-(e-0)/(E1-E0)*gh+0;const Y0=YE(0);
+  animLoop(box,dt=>{x.clearRect(0,0,560,360);
+    tz+=dt;if(tz>0.45/hell){tz=0;ph.push({x:36,y:70+Math.random()*150})}
+    const col=lam<380?'#7e57c2':lam>750?'#a1887f':phFarbe(lam);const geht=Eph()>MET[mi][1];
+    ph.forEach(p=>{p.x+=230*dt;if(p.x>=146){p.x=-99;if(geht)el.push({x:158,y:p.y,v:40+120*Math.sqrt(Ek())})}});for(let i=ph.length-1;i>=0;i--)if(ph[i].x<0)ph.splice(i,1);
+    el.forEach(e=>{e.x+=e.v*dt});for(let i=el.length-1;i>=0;i--)if(el[i].x>300)el.splice(i,1);
+    /* Lampe, Platte */
+    x.fillStyle='#455a64';x.fillRect(14,60,22,170);x.fillStyle=col;x.fillRect(30,60,8,170);aTxt(x,'Lampe',25,250,{s:10,a:'center',c:'#555'});
+    x.fillStyle='#90a4ae';x.fillRect(146,50,12,190);x.fillStyle='#546e7a';x.fillRect(150,50,8,190);aTxt(x,MET[mi][0],152,258,{s:11,b:1,a:'center',c:'#37474f'});aTxt(x,'W_A = '+phN(MET[mi][1],1)+' eV',152,272,{s:10,a:'center',c:'#555'});
+    ph.forEach(p=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();for(let i=0;i<=14;i++){const u=p.x-14+i*2;i?x.lineTo(u,p.y+4*Math.sin(i*1.1)):x.moveTo(u,p.y+4*Math.sin(i*1.1))}x.stroke()});
+    el.forEach(e=>{x.fillStyle='#1f4e9e';x.beginPath();x.arc(e.x,e.y,4,0,7);x.fill();aTxt(x,'e⁻',e.x+5,e.y-4,{s:9,c:'#1f4e9e'})});
+    aTxt(x,'E_Photon = 1240 : '+lam+' = '+phN(Eph(),2)+' eV',14,300,{s:12,b:1,c:'#333'});
+    if(geht)aTxt(x,'E_kin = '+phN(Eph(),2)+' − '+phN(MET[mi][1],1)+' = '+phN(Ek(),2)+' eV   (U_Gegen = '+phN(Ek(),2)+' V)',14,320,{s:12,b:1,c:'#2e7d32'});
+    else aTxt(x,'kein Fotoeffekt: E_Photon < W_A   (λ_max = '+phN(HC/MET[mi][1],0)+' nm)',14,320,{s:12,b:1,c:'#c0392b'});
+    aTxt(x,'Helligkeit ändert nur die Zahl der Photonen, nicht ihre Energie.',14,340,{s:10,c:'#777'});
+    /* Diagramm */
+    x.fillStyle='rgba(255,235,59,.18)';x.fillRect(X(3.85),gy-gh,X(7.9)-X(3.85),gh);aTxt(x,'sichtbar',X(5.9),gy-gh+12,{s:9,a:'center',c:'#9e9d24'});
+    x.strokeStyle='#e0e0e0';x.lineWidth=1;for(let f=2;f<=FM;f+=2){x.beginPath();x.moveTo(X(f),gy-gh);x.lineTo(X(f),gy);x.stroke();aTxt(x,f+'',X(f),gy+13,{s:9,a:'center',c:'#777'})}
+    for(let e=E0;e<=E1;e++){x.beginPath();x.moveTo(gx,YE(e));x.lineTo(gx+gw,YE(e));x.stroke();if(e%1===0)aTxt(x,e+'',gx-4,YE(e)+3,{s:9,a:'right',c:'#777'})}
+    x.strokeStyle='#333';x.lineWidth=1.5;x.beginPath();x.moveTo(gx,Y0);x.lineTo(gx+gw,Y0);x.moveTo(gx,gy-gh);x.lineTo(gx,gy);x.stroke();
+    aTxt(x,'f in 10¹⁴ Hz',gx+gw,gy+26,{s:10,a:'right',c:'#555'});aTxt(x,'E_kin in eV',gx+4,gy-gh-6,{s:10,c:'#555'});
+    MET.forEach((m,i)=>{if(pts[i].length>=2){const h14=0.4144;const fa=m[1]/h14;x.strokeStyle=m[2];x.lineWidth=1.2;x.setLineDash([3,3]);x.beginPath();x.moveTo(gx,YE(-m[1]));x.lineTo(X(fa),Y0);x.stroke();x.setLineDash([]);x.beginPath();x.moveTo(X(fa),Y0);x.lineTo(X(FM),YE(h14*FM-m[1]));x.stroke()}
+      pts[i].forEach(p=>{x.fillStyle=m[2];x.beginPath();x.arc(X(p[0]),YE(p[1]),4,0,7);x.fill()})});
+    const fc=f14();if(fc<=FM){x.strokeStyle=MET[mi][2];x.lineWidth=1.5;x.beginPath();x.arc(X(fc),YE(Ek()),6,0,7);x.stroke()}
+    aTxt(x,'○ aktuell, ● eingetragen; ab 2 Punkten Gerade',gx,gy+40,{s:9,c:'#777'})})}};
+
+/* ---------- Quantenphysik 3: Doppelspalt mit einzelnen Teilchen (Experimentierstation) ---------- */
+ANIM.doppelspalt={unter:'Experimentierstation: Teilchen einzeln durch den Doppelspalt. Jeder Treffer ist ein Punkt. Was zeigt der Schirm nach 1, 100, 2000 Treffern? Schließ einen Spalt oder miss den Weg.',init(box){
+  const {c,x}=animCanvas(box,560,340);c.setAttribute('aria-label','Simulation Doppelspalt: Quelle links, Wand mit zwei Spalten, Schirm rechts, auf dem einzelne Treffer als Punkte erscheinen und sich zu einem Streifenmuster häufen; daneben ein Balkendiagramm der Treffer');
+  const dw=animCtl(box);let art=0,lam=550,v=3,ein=false,mess=false,lauf=false,hits=[],flug=null,nM=0,nMin=0;
+  const dl=animCtl(box),dv=animCtl(box),d=animCtl(box);
+  const zeig=()=>{dl.style.display=art===0?'':'none';dv.style.display=art===1?'':'none'};
+  phWahl(dw,[['Photon',()=>{art=0;zeig()}],['Elektron',()=>{art=1;zeig()}],['C₆₀-Molekül',()=>{art=2;zeig()}],['Fußball',()=>{art=3;zeig()}]],0);
+  animSlider(dl,'Wellenlänge',400,700,10,lam,w=>'λ = '+w+' nm',w=>{lam=w});
+  animSlider(dv,'Geschwindigkeit',1,6,0.5,v,w=>'v = '+phN(w,1)+' · 10⁶ m/s, λ = '+phN(6.63e-34/(9.11e-31*w*1e6)*1e12,0)+' pm',w=>{v=w});
+  animChk(d,'nur ein Spalt offen',false,b=>{ein=b});animChk(d,'Weg messen: durch welchen Spalt?',false,b=>{mess=b});
+  const d2=animCtl(box);animBtn(d2,'1 Teilchen',()=>schuss(1));animBtn(d2,'100 Teilchen',()=>schuss(100));animChk(d2,'Dauerbetrieb',false,b=>{lauf=b});animBtn(d2,'Schirm löschen',()=>{hits=[];nM=0;nMin=0});
+  zeig();
+  const SP=22,sp=()=>art===0?36*lam/500:art===1?36*3/v:art===2?14:0;
+  const dichte=y=>{const s=sp();const g=(u,w)=>Math.exp(-u*u/(2*w*w));if(s===0)return g(y-SP,9)+g(y+SP,9);
+    const env=u=>{const a=Math.PI*u/(4*s);return Math.abs(a)<1e-6?1:Math.pow(Math.sin(a)/a,2)};
+    if(ein)return env(y-SP);if(mess)return (env(y-SP)+env(y+SP))/2;return Math.pow(Math.cos(Math.PI*y/s),2)*env(y)};
+  const zieh=()=>{for(let k=0;k<300;k++){const y=(Math.random()*2-1)*150;if(Math.random()<dichte(y))return y}return 0};
+  const treff=y=>{hits.push([y,(Math.random()*2-1)*3]);const s=sp();if(Math.abs(y)<5)nM++;if(s&&Math.abs(Math.abs(y)-s/2)<5)nMin++;if(hits.length>4000)hits.splice(0,1000)};
+  const schuss=k=>{if(k===1){if(!flug)flug={y:zieh(),p:0,ob:Math.random()<0.5}}else for(let i=0;i<k;i++)treff(zieh())};
+  const WX=160,SX=430,CY=170;
+  animLoop(box,dt=>{x.clearRect(0,0,560,340);if(lauf)for(let i=0;i<4;i++)treff(zieh());
+    x.fillStyle='#f7f9fc';x.fillRect(0,0,560,340);
+    /* Quelle */
+    if(art===3){phFigur(x,40,250,70,{c:'#1f4e9e',name:'Tom',arm:'vor',mund:'lach'});x.fillStyle='#fff';x.strokeStyle='#333';x.lineWidth=1.5;x.beginPath();x.arc(70,CY+8,7,0,7);x.fill();x.stroke()}
+    else{x.fillStyle='#455a64';x.fillRect(20,CY-18,26,36);x.fillStyle=art===0?phFarbe(lam):'#1f4e9e';x.fillRect(44,CY-6,8,12);aTxt(x,art===0?'Laser':art===1?'Elektronen':'Ofen',33,CY+36,{s:10,a:'center',c:'#555'})}
+    /* Wand mit Spalten */
+    x.fillStyle='#37474f';x.fillRect(WX-4,30,8,CY-SP-6-30);x.fillRect(WX-4,CY-SP+6,8,2*SP-12);x.fillRect(WX-4,CY+SP+6,8,310-(CY+SP+6));
+    if(ein){x.fillStyle='#c0392b';x.fillRect(WX-4,CY+SP-6,8,12)}
+    if(mess){[-1,1].forEach(k=>{x.fillStyle='#fdd835';x.beginPath();x.arc(WX+14,CY+k*SP,6,0,7);x.fill();x.strokeStyle='#f9a825';x.beginPath();x.arc(WX+14,CY+k*SP,9,0,7);x.stroke()});aTxt(x,'Detektoren',WX+14,CY+SP+22,{s:9,a:'center',c:'#9e9d24'})}
+    aTxt(x,'Doppelspalt',WX,22,{s:10,a:'center',c:'#555'});
+    /* Flug */
+    if(flug){flug.p=Math.min(1,flug.p+dt*1.4);const q=flug.p;let px,py;
+      if(q<0.5){const u=q*2;px=60+(WX-60)*u;py=CY+(flug.ob?-SP:SP)*u}else{const u=(q-0.5)*2;px=WX+(SX-WX)*u;py=CY+(flug.ob?-SP:SP)+(flug.y-(flug.ob?-SP:SP))*u}
+      if(art!==3&&q>=0.5&&!ein&&!mess){x.strokeStyle='rgba(31,78,158,.25)';x.setLineDash([3,4]);x.lineWidth=1;[-1,1].forEach(k=>{x.beginPath();x.moveTo(WX,CY+k*SP);x.lineTo(SX,CY+flug.y);x.stroke()});x.setLineDash([])}
+      if(art===3){x.fillStyle='#fff';x.strokeStyle='#333';x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke()}else{x.fillStyle=art===0?phFarbe(lam):'#1f4e9e';x.beginPath();x.arc(px,py,4,0,7);x.fill()}
+      if(q>=1){treff(flug.y);flug=null}}
+    /* Schirm */
+    x.fillStyle='#263238';x.fillRect(SX-3,20,10,300);
+    hits.forEach(h=>{x.fillStyle=art===0?phFarbe(lam):'#90caf9';x.fillRect(SX-2+h[1],CY+h[0],1.6,1.6)});
+    aTxt(x,'Schirm',SX+2,14,{s:10,a:'center',c:'#555'});
+    /* Histogramm */
+    const bins=new Array(50).fill(0);hits.forEach(h=>{const b=Math.floor((h[0]+150)/6);if(b>=0&&b<50)bins[b]++});const mx=Math.max(1,...bins);
+    bins.forEach((b,i)=>{x.fillStyle='#1f4e9e';x.fillRect(SX+16,CY-150+i*6,b/mx*95,5)});
+    aTxt(x,'Treffer: '+hits.length,SX+16,332,{s:11,b:1,c:'#333'});
+    aTxt(x,'Mitte: '+nM+'   bei ±s/2: '+nMin,SX+16,318,{s:10,c:'#555'});
+    const info=art===0?'Photon, λ = '+lam+' nm':art===1?'Elektron, λ = h/(m·v) = '+phN(6.63e-34/(9.11e-31*v*1e6)*1e12,0)+' pm':art===2?'C₆₀, λ ≈ 3 pm (Wien 1999, Zeilinger und Arndt)':'Fußball, λ ≈ 6 · 10⁻³⁵ m: kein Muster, zwei Häufchen';
+    aTxt(x,info,14,332,{s:11,b:1,c:'#333'});
+    aTxt(x,ein?'Ein Spalt zu: Beugungsbild eines Spalts, keine Streifen.':mess?'Weg bekannt: zwei Häufchen, Interferenz weg.':art===3?'Klassisch: jeder Ball durch einen Spalt.':'Jeder Treffer ein Punkt an zufälligem Ort.',14,318,{s:10,c:'#777'})})}};
+
+/* ---------- Quantenphysik 4: Tunneleffekt (Tom wirft gegen die Wand) ---------- */
+ANIM.tunnel={unter:'Tom wirft gegen die Wand: Klassisch kommt jeder Ball zurück. Als Quantenteilchen reicht die Welle in die Wand hinein, und ab und zu erscheint das Teilchen dahinter: Tunneleffekt.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation Tunneleffekt: Tom wirft links Bälle gegen eine Wand in der Mitte; klassisch prallen alle ab, als Quantenteilchen kommen einige mit kleiner Wahrscheinlichkeit auf der anderen Seite bei Mia an');
+  const dw=animCtl(box);let modus=1,dick=2,W=[],zur=0,durch=0,fang=0;const d=animCtl(box);
+  phWahl(dw,[['Klassischer Ball',()=>{modus=0;W=[]}],['Quantenteilchen',()=>{modus=1;W=[]}]],1);
+  animSlider(d,'Wanddicke',1,5,1,dick,v=>'Wanddicke '+v,v=>{dick=v});
+  const T=()=>modus===0?0:Math.exp(-0.9*dick);
+  const wurf=k=>{for(let i=0;i<k;i++)W.push({x:95,t:-i*0.4,dir:1,ok:Math.random()<T(),st:0})};
+  animBtn(d,'Werfen',()=>wurf(1));animBtn(d,'10 Würfe',()=>wurf(10));animBtn(d,'Zähler löschen',()=>{zur=0;durch=0});
+  const WL=250,GY=250;
+  animLoop(box,dt=>{x.clearRect(0,0,560,300);const WB=dick*14,WR=WL+WB;fang=Math.max(0,fang-dt);
+    W.forEach(b=>{b.t+=dt;if(b.t<0)return;b.x+=b.dir*170*dt;
+      if(b.st===0&&b.x>=WL-6){if(b.ok){b.st=1}else{b.st=2;b.dir=-1}}
+      if(b.st===1&&b.x>=WR+6)b.st=3;
+      if(b.st===2&&b.x<=95){b.st=9;zur++}if(b.st===3&&b.x>=455){b.st=9;durch++;fang=1.2}});
+    W=W.filter(b=>b.st!==9);
+    x.fillStyle='#e8f5e9';x.fillRect(0,GY,560,50);x.strokeStyle='#2e7d32';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
+    x.fillStyle='#78909c';x.fillRect(WL,110,WB,GY-110);aTxt(x,'Wand',WL+WB/2,100,{s:11,a:'center',c:'#555'});
+    phFigur(x,60,GY,70,{c:'#1f4e9e',name:'Tom',arm:'vor',mund:'lach'});phFigur(x,490,GY,70,{c:'#c0392b',name:'Mia',arm:fang>0?'hoch':'unten',mund:fang>0?'lach':'o'});
+    if(modus===1){/* Welle: links Sinus, in der Wand Abklingen, rechts kleiner Sinus */
+      const y0=70,A=18;x.strokeStyle='#1f4e9e';x.lineWidth=2;x.beginPath();for(let u=110;u<=WL;u+=2){const w=y0+A*Math.sin((u-110)*0.25);u===110?x.moveTo(u,w):x.lineTo(u,w)}x.stroke();
+      x.strokeStyle='#c0392b';x.beginPath();for(let u=WL;u<=WR;u+=1){const w=y0-A*Math.exp(-(u-WL)/(dick*7))*Math.sin((WL-110)*0.25);u===WL?x.moveTo(u,w):x.lineTo(u,w)}x.stroke();
+      const A2=A*Math.sqrt(T());x.strokeStyle='#1f4e9e';x.beginPath();for(let u=WR;u<=440;u+=2){const w=y0+A2*Math.sin((u-WR)*0.25);u===WR?x.moveTo(u,w):x.lineTo(u,w)}x.stroke();
+      aTxt(x,'Welle klingt in der Wand ab',WL+WB+6,36,{s:10,c:'#c0392b'});aTxt(x,'Amplitude · √T',WR+6,y0+A2+14,{s:9,c:'#1f4e9e'})}
+    W.forEach(b=>{if(b.t<0)return;const inW=b.x>WL&&b.x<WR;x.globalAlpha=inW?0.35:1;x.fillStyle=modus===0?'#f9a825':'#1f4e9e';x.beginPath();x.arc(b.x,GY-40,8,0,7);x.fill();x.globalAlpha=1});
+    aTxt(x,modus===0?'Klassisch: Energie reicht nicht über die Wand, jeder Ball kommt zurück (T = 0).':'Durchlasswahrscheinlichkeit T ≈ '+phN(T()*100,T()<0.05?1:0)+' %   (Wanddicke verdoppeln: T wird etwa quadriert)',14,20,{s:11.5,b:1,c:'#333'});
+    aTxt(x,'zurück: '+zur+'   durch: '+durch+(zur+durch?'   gemessen: '+phN(100*durch/(zur+durch),0)+' %':''),14,290,{s:12,b:1,c:'#2e7d32'});
+    aTxt(x,'Kein Loch, kein Graben: Die Wand bleibt ganz, das Teilchen verliert keine Energie.',200,290,{s:10,c:'#777'})})}};
