@@ -522,7 +522,7 @@
  {text:'Das Glas wird bis zur halben Höhe gefüllt. Berechne, wie viel Prozent des Glasvolumens das sind.',f:'50.25/138',u:'%',tol:0.003,pkt:1,lsg:'V = π · [[∫ 0 bis 5]] f(x)² dx = 50,25π ≈ 157,9 cm³\n\nAnteil: [[50,25π | 138π]] ≈ 0,364 = 36,4 %',err:[['50','Halbe Höhe heißt nicht halbes Volumen: Oben ist das Glas breiter.']]},
  {text:'Ein zylindrisches Glas ist genauso hoch und fasst genauso viel. Berechne seinen Innenradius.',f:'3.7148',u:'',eh:'cm',tol:0.003,pkt:1,lsg:'r² · π · 10 = 138π | : 10π\nr² = 13,8\nr = √13,8 ≈ 3,71 cm',err:[['4','4 cm ist der Mittelwert der Radien 3 cm und 5 cm. Der Radius wächst aber nicht gleichmäßig, und es kommt auf r² an.'],['13.8','13,8 ist r². Zieh noch die Wurzel.']]}],
  hint:'V = π · [[∫ a bis b]] f(x)² dx.'},
-/* --- Integrale über Änderungsraten (v-m7-aenderungsraten) --- */
+/* --- Weitere Anwendungen des Integrals (v-m7-aenderungsraten) --- */
 {id:'m7-ra-laden',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'E-Auto laden',text:'Ein E-Auto wird eine halbe Stunde lang an einer Schnellladesäule geladen. Die Ladeleistung sinkt dabei: P(t) = 100 − 80t (t in h, P in kW, 0 ≤ t ≤ 0,5). Berechne die geladene Energie und die mittlere Ladeleistung.',
  formel:true,tab:[['Energie =','?40','kWh'],['mittlere Leistung =','?80','kW']],gen:0,
  fol:{1:'c0/0.5'},
@@ -1102,7 +1102,7 @@
  {typ:'mc',text:'Wie ändert sich das Volumen, wenn man k verdoppelt?',opts:['Es wird viermal so groß.','Es wird doppelt so groß.','Es bleibt gleich.','Es wird achtmal so groß.'],fb:['','k kommt im Volumen quadriert vor.','Der Graph wird höher, also auch der Körper.','Nur k² steht im Volumen, nicht k³.'],pkt:1,lsg:'V = 6,4π · k²: doppeltes k, vierfaches Volumen.'},
  {text:'Berechne für k = 1, welcher Anteil des Volumens auf das Intervall [0; 1] entfällt. Gib das Ergebnis als Dezimalzahl an.',f:'1/32',u:'',tol:0.02,pkt:1,lsg:'π · [[∫ 0 bis 1]] x⁴ dx = [[π | 5]], π · [[∫ 0 bis 2]] x⁴ dx = [[32π | 5]]\nAnteil: [[1 | 32]] ≈ 0,031. Fast das ganze Volumen liegt im rechten Teil, wo der Körper dick ist.'}],
  hint:'V = π · [[∫ 0 bis 2]] (k · x²)² dx = π · k² · [[∫ 0 bis 2]] x⁴ dx.'},
-/* --- Übung: Integrale über Änderungsraten --- */
+/* --- Übung: Weitere Anwendungen des Integrals --- */
 {id:'m7-pk-ra-leicht',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'basis',gk:'AN 4.3',ti:'Ein Becken füllen',text:'In ein Becken fließen 2 Stunden lang 60 m³ Wasser pro Stunde. Dann wird der Zulauf in einer Stunde gleichmäßig bis auf 0 gedrosselt. Berechne die zugeflossene Wassermenge.',
  graph:{x:'t in h',y:'Zufluss in m³ pro h',xmin:0,xmax:3.5,xstep:0.5,ymin:0,ymax:80,ystep:20,kurven:[{name:'z',p:[[0,60],[2,60],[3,0]]}]},
  formel:true,tab:[['in den ersten 2 Stunden in m³:','?120'],['in der letzten Stunde in m³:','?30'],['insgesamt in m³:','?150']],gen:0,

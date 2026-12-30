@@ -2697,7 +2697,7 @@ for _kurz, _titel, _zus, _ids in [
    ['m7-pk-wi-leicht', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
   ('volumsintegrale', 'Volumsintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-vi-leicht', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
-  ('aenderungsraten', 'Integrale über Änderungsraten', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
+  ('aenderungsraten', 'Weitere Anwendungen des Integrals', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-ra-leicht', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
   ('numerisch', 'Numerisches Integrieren', _STD + ', mit Messwerten und reduziertem Kontext.',
    ['m7-pk-ni-leicht', 'm7-pk-ni-1aus5', 'm7-pk-ni-2aus5', 'm7-pk-ni-zuord', 'm7-pk-ni-luecke', 'm7-pk-ni-zisterne', 'm7-pk-ni-regen', 'm7-pk-ni-param']),
