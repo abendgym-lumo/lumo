@@ -1642,12 +1642,16 @@
  {
   "id": "pk-m7-aenderungsraten",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Neuer Name, vier Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Weitere Anwendungen des Integrals",
   "beschr": "Passt zum Lernpfad „Weitere Anwendungen des Integrals“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-ra-leicht",
+   "m7-ra-laden",
+   "m7-ra-feder",
+   "m7-ra-baum",
+   "m7-ra-speicher",
    "m7-pk-ra-1aus5",
    "m7-pk-ra-2aus5",
    "m7-pk-ra-zuord",

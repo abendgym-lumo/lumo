@@ -2683,6 +2683,8 @@ for _kurz, _titel, _ids in [
 PKV_M7 = 1
 PKNEU_M7 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 _STD = 'Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau'
+# Aufgaben, die aus dem Lernpfad ins Paket gewandert sind (Johannes 30.12.2026, 21:28: „Wähle die wichtigsten aus … und gib die anderen in Übung/Schularbeit“)
+PKNEU2_M7 = {'aenderungsraten': 'Fassung 2: Neuer Name, vier Aufgaben aus dem Lernpfad kommen dazu. '}
 PAKETE_M7 = []
 for _kurz, _titel, _zus, _ids in [
   ('stammfunktion', 'Stammfunktion und unbestimmtes Integral', _STD + ', auch mit Anfangsbedingung und reduziertem Kontext.',
@@ -2698,14 +2700,14 @@ for _kurz, _titel, _zus, _ids in [
   ('volumsintegrale', 'Volumsintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-vi-leicht', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
   ('aenderungsraten', 'Weitere Anwendungen des Integrals', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-ra-leicht', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
+   ['m7-pk-ra-leicht', 'm7-ra-laden', 'm7-ra-feder', 'm7-ra-baum', 'm7-ra-speicher', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
   ('numerisch', 'Numerisches Integrieren', _STD + ', mit Messwerten und reduziertem Kontext.',
    ['m7-pk-ni-leicht', 'm7-pk-ni-1aus5', 'm7-pk-ni-2aus5', 'm7-pk-ni-zuord', 'm7-pk-ni-luecke', 'm7-pk-ni-zisterne', 'm7-pk-ni-regen', 'm7-pk-ni-param']),
   ('stetige-zv', 'Stetige Zufallsvariablen', 'Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.',
    ['m-sz-luecke', 'm7-pk-sz-bus', 'm7-pk-sz-1aus5', 'm7-pk-sz-2aus5', 'm7-pk-sz-param', 'm7-pk-sz-t2']),
   ('normalverteilung', 'Normalverteilung', 'Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.',
    ['m-nv-graph', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
-    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7, 'neu': PKNEU_M7, 'titel': 'Übung: ' + _titel,
+    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7 + (_kurz in PKNEU2_M7), 'neu': PKNEU2_M7.get(_kurz, '') + PKNEU_M7, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
 pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m2.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')

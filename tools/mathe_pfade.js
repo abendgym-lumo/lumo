@@ -8007,7 +8007,7 @@
   "id": "v-m7-aenderungsraten",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
+  "neu": "Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, weniger Aufgaben, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Atmen kommt jetzt hier statt im Lernpfad „Integrationsregeln“. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
   "titel": "Weitere Anwendungen des Integrals",
   "beschr": "Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).",
   "schritte": [
@@ -8061,7 +8061,6 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ra-laden",
      "m7-ra-deutung"
     ]
    },
@@ -8107,9 +8106,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-ra-feder",
-     "m7-ra-bogen",
-     "m7-ra-einheit"
+     "m7-ra-bogen"
     ]
    },
    {
@@ -8222,8 +8219,7 @@
     "titel": "Übung 3",
     "aufgaben": [
      "m7-ra-schritte",
-     "m7-ra-ausdruck",
-     "m7-ra-baum"
+     "m7-ra-ausdruck"
     ]
    },
    {
@@ -8308,9 +8304,7 @@
     "typ": "aufgaben",
     "titel": "Übung 4",
     "aufgaben": [
-     "m7-ra-speicher",
-     "m7-ir-laufen",
-     "m7-ir-st-kaffee"
+     "m7-ir-laufen"
     ]
    },
    {
@@ -8323,8 +8317,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ra-st-2aus5",
-     "m7-ra-pvparam",
-     "m7-ra-st-zuord",
      "m7-ra-st-becken"
     ]
    }

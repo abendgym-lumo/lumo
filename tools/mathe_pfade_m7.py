@@ -1510,7 +1510,7 @@ Das ist die **mittlere Leistung**.
 > | | konstant | verän\u00adderlich |
 > | Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |""", [g_pv])
 
-A('Übung 1', ['m7-ra-laden', 'm7-ra-deutung'])
+A('Übung 1', ['m7-ra-deutung'])
 
 T('Arbeit aus der Kraft', """Eine Radfahrerin fährt gegen den Wind. Um ihr Tempo zu halten, braucht sie die Kraft F = 40 N in Fahrtrichtung.
 
@@ -1552,7 +1552,7 @@ Die Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist die Arbeit
 
 **Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓""", [g_feder])
 
-A('Übung 2', ['m7-ra-feder', 'm7-ra-bogen', 'm7-ra-einheit'])
+A('Übung 2', ['m7-ra-bogen'])
 
 T('Wasser im Tank', """Zum Zeitpunkt t = 0 sind 150 Liter Regenwasser in einem Tank. Dann beginnt es zu regnen. Die **Zuflussrate** ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20).
 
@@ -1610,7 +1610,7 @@ Die Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in 
 > | L/min | min | L (Wasser\u00admenge) |
 > Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.""", [g_handy])
 
-A('Übung 3', ['m7-ra-schritte', 'm7-ra-ausdruck', 'm7-ra-baum'])
+A('Übung 3', ['m7-ra-schritte', 'm7-ra-ausdruck'])
 
 T('Zufluss und Abfluss', """Zum Zeitpunkt t = 0 sind 200 Liter im Tank. Der Regen lässt nach: Pro Minute fließen 30 − 2t Liter zu. Gleichzeitig pumpt eine Pumpe 10 Liter pro Minute ab. Die Wassermenge ändert sich also mit der Rate
 
@@ -1682,7 +1682,7 @@ Der Cosinus schwankt zwischen −1 und 1, die Luftmenge also zwischen 2,5 L und 
 
 ~ [[∫ 0 bis π/2]] 0,5 · sin(2t) dt = 0,5 L""", [g_atem, g_lunge])
 
-A('Übung 4', ['m7-ra-speicher', 'm7-ir-laufen', 'm7-ir-st-kaffee'])
+A('Übung 4', ['m7-ir-laufen'])
 
 T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.
 
@@ -1702,10 +1702,10 @@ T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Bei konstanten G
 
 **Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(t₂) − P(t₁) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh).""")
 
-A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-pvparam', 'm7-ra-st-zuord', 'm7-ra-st-becken'])
+A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-st-becken'])
 
 PFADE.append({'id': 'v-m7-aenderungsraten', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Baum, Atmen und Kaffee kommen jetzt hier statt im Lernpfad „Integrationsregeln“. Parameteraufgabe im Selbsttest. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
+              'neu': 'Fassung 2: Neuer Name (bisher „Integrale über Änderungsraten“). Kürzer, weniger Aufgaben, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text. Atmen kommt jetzt hier statt im Lernpfad „Integrationsregeln“. Heizlüfter und Radfahrt gegen den Wind zum Selbstregeln, Matura-Tipp „Schau auf die Einheit“. Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
               'titel': 'Weitere Anwendungen des Integrals',
               'beschr': 'Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).',
               'schritte': _s})
