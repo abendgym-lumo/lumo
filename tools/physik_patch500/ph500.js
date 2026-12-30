@@ -340,3 +340,76 @@ ANIM.resonanz={unter:'Messstation: Die Hand bewegt das obere Federende mit einst
     aTxt(x,'Eigenfrequenz f₀ = 1 Hz',330,40,{s:14,b:1});aTxt(x,'Anregung f = '+phN(f,1)+' Hz',330,62,{s:14});aTxt(x,einges?'eingeschwungen':'schwingt noch ein …',330,84,{s:13,c:einges?'#2e7d32':'#c0392b'});
     /* Schrieb */
     const gx=330,gy=250,gw=200;x.strokeStyle='#eee';x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();x.strokeStyle='#1f4e9e';x.lineWidth=1.5;x.beginPath();win.forEach((p,i)=>{const px=gx+gw-(t-p[0])/Math.max(2,2/f)*gw,py=gy+p[1]*SK*0.5;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();aTxt(x,'Auslenkung über die Zeit',gx,gy+40,{s:11,c:'#777'})})}};
+
+/* ---------- Wellen 1: Seilwelle mit Maßstab (Messstation) ---------- */
+ANIM.welle={unter:'Messstation: Frequenz einstellen, Bewegung anhalten, Wellenlänge am Maßstab ablesen. Der Korken zeigt, dass das Seil selbst nicht mitwandert.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Seilwelle mit einstellbarer Frequenz, Maßstab in Metern, Korken auf dem Seil, Umschaltung auf Spiralfeder (Longitudinalwelle)');
+  const d=animCtl(box);let f=1,cc=3,t=0,art='seil';const SK=100,X0=30,Y0=120;const info=animInfo(box);const tab=phTab(box,['Seil','f','λ abgelesen','c = λ·f']);
+  animSlider(d,'Frequenz',0.5,3,0.5,f,v=>'f = '+phN(v,1)+' Hz',v=>{f=v});
+  const d2=animCtl(box);phWahl(d2,[['leichtes Seil (c = 3 m/s)',()=>{cc=3}],['schweres Seil (c = 1,5 m/s)',()=>{cc=1.5}]],0);phWahl(d2,[['Seil (quer)',()=>{art='seil'}],['Spiralfeder (längs)',()=>{art='feder'}]],0);
+  const d3=animCtl(box);let lam=1;animSlider(d3,'λ abgelesen',0.25,5,0.25,lam,v=>'λ = '+phN(v,2)+' m',v=>{lam=v});animBtn(d3,'Eintragen',()=>{tab.add([cc>2?'leicht':'schwer',phN(f,1)+' Hz',phN(lam,2)+' m',phN(lam*f,2)+' m/s'])});animBtn(d3,'Tabelle leeren',()=>tab.clear());
+  animLoop(box,dt=>{t+=dt;const L=cc/f;x.clearRect(0,0,560,300);
+    /* Hand */
+    const yh=Y0+40*Math.sin(2*Math.PI*f*t);x.fillStyle='#ffe0b2';rr(x,4,(art==='seil'?yh:Y0)-14,24,28,6);x.fill();
+    if(art==='seil'){x.strokeStyle='#8d6e63';x.lineWidth=3;x.beginPath();for(let px=0;px<=500;px+=3){const xm=px/SK;const y=Y0+40*Math.sin(2*Math.PI*(f*t-xm/L));px?x.lineTo(X0+px,y):x.moveTo(X0+px,y)}x.stroke();
+      /* Korken bei 2,5 m */
+      const xk=2.5,yk=Y0+40*Math.sin(2*Math.PI*(f*t-xk/L));x.fillStyle='#c0392b';rr(x,X0+xk*SK-7,yk-9,14,18,3);x.fill();aTxt(x,'Korken',X0+xk*SK,Y0-62,{s:11,a:'center',c:'#c0392b'});x.strokeStyle='#ddd';x.setLineDash([3,3]);x.beginPath();x.moveTo(X0+xk*SK,Y0-55);x.lineTo(X0+xk*SK,Y0+60);x.stroke();x.setLineDash([]);
+    }else{x.strokeStyle='#607d8b';x.lineWidth=2;for(let i=0;i<=100;i++){const xm=i*0.05;const dx=0.12*Math.sin(2*Math.PI*(f*t-xm/L));const px=X0+(xm+dx)*SK;x.beginPath();x.moveTo(px,Y0-30);x.lineTo(px,Y0+30);x.stroke()}
+      aTxt(x,'Verdichtung ↔ Verdünnung: die Windungen schwingen längs',X0,Y0-50,{s:12,c:'#555'})}
+    /* Maßstab */
+    x.fillStyle='#fff8e1';x.fillRect(X0,Y0+90,500,26);x.strokeStyle='#999';x.strokeRect(X0,Y0+90,500,26);for(let m=0;m<=50;m++){const px=X0+m*10;x.strokeStyle='#666';x.beginPath();x.moveTo(px,Y0+90);x.lineTo(px,Y0+90+(m%10?(m%5?5:9):14));x.stroke();if(m%10===0)aTxt(x,(m/10)+' m',px,Y0+128,{s:11,a:'center',c:'#555'})}
+    aTxt(x,'f = '+phN(f,1)+' Hz, '+(cc>2?'leichtes':'schweres')+' Seil',330,30,{s:13,c:'#555'});aTxt(x,'Rechts: Wellenberg läuft mit c, Korken bleibt bei 2,5 m',X0,Y0+160,{s:11,c:'#777'})})}};
+
+/* ---------- Wellen 2: stehende Welle auf der Gitarrensaite ---------- */
+ANIM.saite={unter:'Messstation: Grundschwingung und Obertöne einer Saite (c = 624 m/s). Finger auf das Griffbrett: Saite kürzer, Ton höher.',init(box){
+  const {c,x}=animCanvas(box,560,260);c.setAttribute('aria-label','Simulation: stehende Welle auf einer Gitarrensaite mit wählbarer Schwingungsform 1 bis 4 und einstellbarer Länge; Knoten und Bäuche beschriftet; Frequenz berechnet');
+  const d=animCtl(box);let n=1,L=0.6,t=0;const C=624,X0=40,Y0=110,SK=800;const info=animInfo(box);
+  phWahl(d,[['Grundschwingung (n = 1)',()=>{n=1}],['n = 2',()=>{n=2}],['n = 3',()=>{n=3}],['n = 4',()=>{n=4}]],0);
+  const d2=animCtl(box);animSlider(d2,'Saitenlänge',0.3,0.6,0.05,L,v=>'L = '+phN(v*100,0)+' cm',v=>{L=v});
+  animLoop(box,dt=>{t+=dt;x.clearRect(0,0,560,260);const W=L*SK;
+    /* Griffbrett */
+    x.fillStyle='#8d6e63';x.fillRect(X0-20,Y0+40,0.6*SK+40,16);x.fillStyle='#5d4037';for(let b=1;b<=12;b++){const px=X0+0.6*SK-0.6*SK/Math.pow(2,b/12);x.fillRect(px,Y0+40,2,16)}
+    x.fillStyle='#333';x.fillRect(X0-8,Y0-50,8,100);x.fillRect(X0+W,Y0-50,8,100);if(L<0.6){x.fillStyle='#ffe0b2';x.beginPath();x.arc(X0+W+4,Y0+30,12,0,7);x.fill();aTxt(x,'Finger',X0+W+4,Y0+62,{s:11,a:'center',c:'#777'})}
+    /* Hüllkurven */
+    x.strokeStyle='#ddd';x.lineWidth=1;[1,-1].forEach(s=>{x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const y=Y0-s*36*Math.sin(n*Math.PI*u);i?x.lineTo(X0+u*W,y):x.moveTo(X0+u*W,y)}x.stroke()});
+    const fn=n*C/(2*L);const ph=Math.cos(2*Math.PI*1.2*t);x.strokeStyle='#1f4e9e';x.lineWidth=2.5;x.beginPath();for(let i=0;i<=100;i++){const u=i/100;const y=Y0-36*Math.sin(n*Math.PI*u)*ph;i?x.lineTo(X0+u*W,y):x.moveTo(X0+u*W,y)}x.stroke();
+    for(let k=0;k<=n;k++){const px=X0+k/n*W;x.fillStyle='#c0392b';x.beginPath();x.arc(px,Y0,4,0,7);x.fill();aTxt(x,'K',px,Y0-44,{s:11,a:'center',c:'#c0392b'})}
+    for(let k=0;k<n;k++){const px=X0+(k+0.5)/n*W;aTxt(x,'B',px,Y0-44,{s:11,a:'center',c:'#2e7d32'})}
+    aTxt(x,'λ = 2L/n = '+phN(2*L/n*100,0)+' cm',X0,Y0+90,{s:13});aTxt(x,'f = n·c/(2L) = '+phN(fn,0)+' Hz',X0+200,Y0+90,{s:13,b:1});aTxt(x,n+' halbe Wellenlänge'+(n>1?'n':'')+' auf der Saite, '+(n+1)+' Knoten (K), '+n+' Bäuche (B)',X0,Y0+115,{s:12,c:'#555'})})}};
+
+/* ---------- Wellen 3: Dezibel-Messstation ---------- */
+ANIM.dezibel={unter:'Messstation: Wie laut sind viele gleich laute Kinder? Ein Kind: 4 · 10⁻⁸ W/m² = 46 dB.',init(box){
+  const {c,x}=animCanvas(box,560,280);c.setAttribute('aria-label','Simulation: Schallpegelmesser mit Zeiger; Zahl rufender Kinder einstellbar von 1 bis 100; zeigt Intensität und Pegel in Dezibel');
+  const d=animCtl(box);let N=1;const I1=4e-8,I0=1e-12;const tab=phTab(box,['Kinder','I in W/m²','L in dB']);
+  const stufen=[1,2,3,4,5,8,10,20,30,40,50,80,100];let si=0;
+  animSlider(d,'Kinder',0,stufen.length-1,1,0,v=>stufen[v]+(stufen[v]===1?' Kind':' Kinder'),v=>{si=v;N=stufen[v]});
+  animBtn(d,'Eintragen',()=>{const I=N*I1;tab.add([''+N,I.toExponential(1).replace('e-','·10⁻').replace('.',','),phN(10*Math.log10(I/I0),0)])});animBtn(d,'Tabelle leeren',()=>tab.clear());
+  let zeig=46;animLoop(box,dt=>{const I=N*I1,L=10*Math.log10(I/I0);zeig+=(L-zeig)*Math.min(1,dt*4);x.clearRect(0,0,560,280);
+    /* Kinder */
+    const nz=Math.min(N,30);for(let i=0;i<nz;i++){const px=20+(i%10)*28,py=70+Math.floor(i/10)*55;phFigur(x,px,py,34,{c:i%2?'#1f4e9e':'#c0392b',mund:'o',arm:'hoch'});}
+    if(N>30)aTxt(x,'… und '+(N-30)+' weitere',20,245,{s:12,c:'#777'});
+    /* Pegelmesser */
+    const mx=430,my=150,R=95;x.fillStyle='#fafafa';x.strokeStyle='#999';x.beginPath();x.arc(mx,my,R+10,Math.PI,2*Math.PI);x.lineTo(mx+R+10,my+20);x.lineTo(mx-R-10,my+20);x.closePath();x.fill();x.stroke();
+    for(let v=0;v<=130;v+=10){const a=Math.PI+v/130*Math.PI;const x1=mx+Math.cos(a)*(R-4),y1=my+Math.sin(a)*(R-4),x2=mx+Math.cos(a)*R,y2=my+Math.sin(a)*R;x.strokeStyle=v>=85?'#c0392b':'#555';x.lineWidth=2;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();if(v%20===0)aTxt(x,''+v,mx+Math.cos(a)*(R-18),my+Math.sin(a)*(R-18)+4,{s:10,a:'center',c:'#555'})}
+    const a=Math.PI+Math.max(0,Math.min(130,zeig))/130*Math.PI;x.strokeStyle='#c0392b';x.lineWidth=3;x.beginPath();x.moveTo(mx,my);x.lineTo(mx+Math.cos(a)*(R-8),my+Math.sin(a)*(R-8));x.stroke();x.fillStyle='#333';x.beginPath();x.arc(mx,my,5,0,7);x.fill();
+    aTxt(x,phN(L,0)+' dB',mx,my+45,{s:22,b:1,a:'center'});aTxt(x,'I = '+N+' · 4·10⁻⁸ = '+(I*1e8).toFixed(0).replace('.',',')+'·10⁻⁸ W/m²',mx,my+70,{s:12,a:'center',c:'#555'});aTxt(x,N===1?'ein Kind':N+' Kinder',mx,my+92,{s:13,a:'center'});
+    aTxt(x,'rot: ab 85 dB Gehörschutz',mx,my+112,{s:11,a:'center',c:'#c0392b'})})}};
+
+/* ---------- Wellen 4: Doppler-Effekt mit Rettungsauto ---------- */
+ANIM.doppler={unter:'Messstation: Das Rettungsauto (Sirene 600 Hz) fährt nach rechts. Vergleiche die Wellenberge vor und hinter dem Auto. Über 340 m/s: Schallmauer.',init(box){
+  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation: Rettungsauto mit Sirene fährt nach rechts, kreisförmige Wellenfronten; Geschwindigkeit einstellbar bis 400 m/s; gehörte Frequenzen vorne (Mia) und hinten (Tom); Mach-Kegel bei Überschall');
+  const d=animCtl(box);let v=20,t=0,ax=120,fronts=[],emit=0;const C=340,F0=600,CV=70,Y=150;const info=animInfo(box);
+  animSlider(d,'Geschwindigkeit',0,400,10,v,w=>'v = '+phN(w,0)+' m/s'+(w>=C?' (Überschall)':w===0?' (steht)':' = '+phN(w*3.6,0)+' km/h'),w=>{v=w;fronts=[];ax=120});
+  const neu=()=>{ax=120;fronts=[];emit=0};animBtn(d,'Neu starten',neu);
+  animLoop(box,dt=>{t+=dt;const vv=CV*v/C;ax+=vv*dt;emit+=dt;if(emit>=0.4){emit-=0.4;fronts.push({x:ax,r:0})}fronts.forEach(f=>f.r+=CV*dt);fronts=fronts.filter(f=>f.r<700);if(ax>440)neu();
+    x.clearRect(0,0,560,300);x.fillStyle='#eee';x.fillRect(0,Y+22,560,6);
+    x.strokeStyle='#1f4e9e';x.lineWidth=1.3;fronts.forEach(f=>{x.beginPath();x.arc(f.x,Y,f.r,0,7);x.stroke()});
+    if(v>=C&&fronts.length){const a=Math.asin(Math.min(1,C/v));x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();x.moveTo(ax,Y);x.lineTo(ax-400*Math.cos(a),Y-400*Math.sin(a));x.moveTo(ax,Y);x.lineTo(ax-400*Math.cos(a),Y+400*Math.sin(a));x.stroke();aTxt(x,'Mach-Kegel: Überschallknall',ax-150,Y-100,{s:12,c:'#c0392b',b:1})}
+    /* Auto */
+    x.fillStyle='#fff';x.strokeStyle='#c0392b';x.lineWidth=2;rr(x,ax-26,Y-14,52,26,5);x.fill();x.stroke();x.fillStyle='#c0392b';x.fillRect(ax-6,Y-10,12,4);x.fillRect(ax-2,Y-14,4,12);x.fillStyle='#1f4e9e';x.fillRect(ax-10,Y-20,20,6);x.fillStyle='#333';x.beginPath();x.arc(ax-15,Y+13,5,0,7);x.arc(ax+15,Y+13,5,0,7);x.fill();
+    /* Tom links, Mia rechts */
+    phFigur(x,40,Y+22,46,{c:'#1f4e9e',name:'Tom',mund:v>0?'traurig':'lach'});phFigur(x,520,Y+22,46,{c:'#c0392b',name:'Mia',mund:v>0&&v<C?'o':'lach'});
+    const fv=v<C?F0*C/(C-v):null,fh=F0*C/(C+v);
+    aTxt(x,'Sirene: 600 Hz',280,30,{s:14,b:1,a:'center'});
+    aTxt(x,'Tom (hinten) hört '+phN(fh,0)+' Hz',40,270,{s:13,c:'#1f4e9e'});aTxt(x,'Mia (vorne) hört '+(fv?phN(fv,0)+' Hz':'einen Knall'),520,270,{s:13,a:'right',c:'#c0392b'});
+    if(v===0)aTxt(x,'Auto steht: Wellenberge überall gleich weit auseinander',280,55,{s:12,a:'center',c:'#555'});else if(v<C)aTxt(x,'vorne dichter (kürzere λ, höher), hinten weiter (tiefer)',280,55,{s:12,a:'center',c:'#555'});else aTxt(x,'schneller als der Schall: die Wellenberge bleiben hinter dem Auto zurück',280,55,{s:12,a:'center',c:'#555'})})}};

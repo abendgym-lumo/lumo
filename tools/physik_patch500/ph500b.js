@@ -78,3 +78,22 @@
    s+=svgL(rx,ry,bx,by+G,'#bbb',1,'4 4')+svgL(fx,fy,bx,by+G,'#bbb',1,'4 4');
    s+=svgT(20,200,'F_rück = F_G · sin α ≈ (m·g/l) · s',{s:14,c:'#2e7d32'})+svgT(20,222,'kleine Winkel: sin α ≈ s/l',{s:12,c:'#555'})+svgT(20,244,'lineares Kraftgesetz mit k = m·g/l',{s:12,c:'#555'});
    return s}},
+ 'ph-wellenarten':{alt:'Oben eine Transversalwelle auf einem Seil: Das Seil schwingt auf und ab, die Welle läuft nach rechts. Unten eine Longitudinalwelle in einer Spiralfeder: Verdichtungen und Verdünnungen laufen nach rechts, die Windungen schwingen hin und her.',w:560,h:230,mw:440,
+  unter:'Transversalwelle (oben): Schwingung quer zur Ausbreitung. Longitudinalwelle (unten): Schwingung längs der Ausbreitung, Verdichtungen und Verdünnungen.',
+  svg(){let s='';const pf=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return svgL(x1,y1,x2-Math.cos(a)*5,y2-Math.sin(a)*5,c,w||2.5)+svgP([[x2,y2],[x2-k*Math.cos(a-.45),y2-k*Math.sin(a-.45)],[x2-k*Math.cos(a+.45),y2-k*Math.sin(a+.45)]],c)};
+   let p='M';for(let i=0;i<=200;i++){const x=40+i*2.2,y=60-30*Math.sin(i/200*4*Math.PI);p+=(i?' L':'')+f1(x)+' '+f1(y)}s+='<path d="'+p+'" fill="none" stroke="#8d6e63" stroke-width="3"/>';
+   s+=pf(150,60,150,30,'#2e7d32',2.5)+pf(150,60,150,90,'#2e7d32',2.5)+svgT(158,48,'Schwingung',{s:11,c:'#2e7d32'})+pf(330,100,420,100,'#1f4e9e',3)+svgT(335,116,'Ausbreitung c',{s:12,c:'#1f4e9e'});
+   s+=svgL(95,30,95,60,'#999',1,'3 3')+svgL(205,30,205,60,'#999',1,'3 3')+pf(95,22,205,22,'#555',1.5)+pf(205,22,95,22,'#555',1.5)+svgT(150,16,'λ',{s:13,a:'middle'});
+   s+=svgT(500,65,'transversal',{s:13,b:1,a:'end'});
+   for(let i=0;i<=60;i++){const u=i/60;const xx=40+(u+0.035*Math.sin(u*4*Math.PI))*440;s+=svgL(xx,150,xx,200,'#607d8b',1.8)}
+   s+=svgT(500,215,'longitudinal',{s:13,b:1,a:'end'})+pf(150,175,185,175,'#2e7d32',2.5)+pf(150,175,115,175,'#2e7d32',2.5);
+   s+=svgT(95,140,'Verdichtung',{s:11,c:'#555',a:'middle'})+svgT(150,140,'Verdünnung',{s:11,c:'#555',a:'middle'})+svgT(205,140,'Verdichtung',{s:11,c:'#555',a:'middle'})+pf(330,222,420,222,'#1f4e9e',3)+svgT(425,226,'c',{s:12,c:'#1f4e9e'});
+   return s}},
+ 'ph-rotverschiebung':{alt:'Zwei Spektren übereinander, jeweils als Farbband von violett bis rot mit dunklen Absorptionslinien. Oben die Sonne, unten eine ferne Galaxie: dasselbe Linienmuster, aber nach rechts zum Roten verschoben.',w:560,h:170,mw:440,
+  unter:'Dasselbe Linienmuster (Wasserstoff, Kalzium) erscheint bei der fernen Galaxie zum roten Ende verschoben: Sie entfernt sich von uns.',
+  svg(){let s='<defs><linearGradient id="phSpek" x1="0" x2="1"><stop offset="0" stop-color="#7b1fa2"/><stop offset="0.2" stop-color="#1e88e5"/><stop offset="0.4" stop-color="#43a047"/><stop offset="0.6" stop-color="#fdd835"/><stop offset="0.8" stop-color="#fb8c00"/><stop offset="1" stop-color="#c62828"/></linearGradient></defs>';
+   const lin=[0.12,0.19,0.27,0.44,0.55,0.73];const band=(y,dx,name)=>{let r='<rect x="80" y="'+y+'" width="440" height="40" fill="url(#phSpek)"/>';lin.forEach(l=>{const x=80+(l+dx)*440;if(x<520)r+='<rect x="'+f1(x-1.5)+'" y="'+y+'" width="3" height="40" fill="#111"/>'});return r+svgT(8,y+26,name,{s:13,b:1})};
+   s+=band(20,0,'Sonne')+band(100,0.09,'Galaxie');
+   lin.slice(0,3).forEach(l=>{s+=svgL(80+l*440,60,80+(l+0.09)*440,100,'#555',1,'3 3')});
+   s+=svgT(80,80,'violett',{s:11,c:'#555'})+svgT(520,80,'rot',{s:11,c:'#555',a:'end'})+svgT(300,160,'Linien zum Roten verschoben: Galaxie entfernt sich',{s:12,a:'middle',c:'#c62828'});
+   return s}},

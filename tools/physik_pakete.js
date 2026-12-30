@@ -262,5 +262,41 @@
    "ph1-pk-rs-zuord",
    "ph1-pk-rs-stellung-mc"
   ]
+ },
+ {
+  "id": "pk-ph1-wellen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Wellen",
+  "thema": "Wellen",
+  "beschr": "Passt zum Lernpfad „Wellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "wl-schall",
+   "ph1-pk-wl-radio",
+   "ph1-pk-wl-seil-tab",
+   "ph1-pk-wl-zuord",
+   "ph1-pk-wl-saite",
+   "ph1-pk-wl-klick",
+   "ph1-pk-wl-stellung-mc"
+  ]
+ },
+ {
+  "id": "pk-ph1-schall",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "titel": "Übung: Schall und Doppler-Effekt",
+  "thema": "Wellen",
+  "beschr": "Passt zum Lernpfad „Schall und Doppler-Effekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "wl-weltall",
+   "ph1-pk-sc-gewitter",
+   "ph1-pk-sc-db-tab",
+   "ph1-pk-sc-doppler",
+   "ph1-pk-sc-zuord",
+   "ph1-pk-sc-luecke",
+   "ph1-pk-sc-stellung-mc"
+  ]
  }
 ]
