@@ -1376,9 +1376,9 @@ T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Dreh
 
 [[Klick]]
 
-Du integrierst von 0 bis 8:
+Du integrierst von 0 bis 8. **Freu dich über eine Wurzel in f(x):** Beim Quadrieren fällt sie weg.
 
-~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = 64π ≈ 201 cm³
+~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = π · [[∫ 0 bis 8]] 2x dx = 64π ≈ 201 cm³
 
 [[Klick]]
 
@@ -1390,7 +1390,7 @@ Du integrierst von 0 bis 8:
 
 Die Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:
 
-~ π · [[∫ 0 bis b]] (√(2x))² dx = 32π
+~ π · [[∫ 0 bis b]] 2x dx = 32π
 ~ π · b² = 32π | : π
 ~ b² = 32
 ~ b = √32 ≈ 5,66 cm
@@ -1443,14 +1443,14 @@ g_heiz = {'x': 't in h', 'y': 'P in kW', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin
           'neben': True, 'unter': 'Leistung des Heizlüfters'}
 g_pv = {'x': 't in h ab 6 Uhr', 'y': 'P in kW', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 8, 'ystep': 2, 'neben': True,
         'kurven': [{'name': 'P', 'f': '2.4*x-0.2*x^2', 'von': 0, 'bis': 12, 'fuell': {'von': 0, 'bis': 12, 'farbe': GRUEN, 'deck': 0.35}},
-                   {'name': '4,8 kW', 'f': '4.8', 'von': 0, 'bis': 12, 'farbe': '#8e24aa', 'strich': '7 5'}],
-        'unter': 'Die Fläche unter dem Graphen von P ist so groß wie das Rechteck mit der Höhe 4,8.'}
+                   {'name': 'mittlere Leistung', 'f': '4.8', 'von': 0, 'bis': 12, 'farbe': '#8e24aa', 'strich': '7 5'}],
+        'unter': 'Das Rechteck unter der strichlierten Linie ist so groß wie die Fläche unter dem Graphen von P.'}
 g_feder = {'x': 's in m', 'y': 'F in N', 'xmin': 0, 'xmax': 0.6, 'xstep': 0.1, 'ymin': 0, 'ymax': 250, 'ystep': 50,
            'kurven': [{'name': 'F(s) = 400s', 'f': '400*x', 'von': 0, 'bis': 0.6, 'fuell': {'von': 0, 'bis': 0.5, 'farbe': GRUEN, 'deck': 0.35}}],
            'neben': True, 'unter': 'Die nötige Kraft wächst gleichmäßig mit der Dehnung s.'}
 g_regen = {'x': 't in min', 'y': 'z in L/min', 'xmin': 0, 'xmax': 22, 'xstep': 2, 'ymin': 0, 'ymax': 35, 'ystep': 5, 'neben': True,
-           'kurven': [{'name': 'z', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 20, 'fuell': {'von': 0, 'bis': 20, 'farbe': GRUEN, 'deck': 0.35}}],
-           'unter': 'Die grüne Fläche ist das Wasser, das dazukommt.'}
+           'kurven': [{'name': 'z', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 20, 'fuell': {'von': 0, 'bis': 20, 'farbe': '#5dade2', 'deck': 0.5}}],
+           'unter': 'Die blaue Fläche ist das Wasser, das dazukommt.'}
 g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25, 'neben': True,
           'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
           'marken': [{'x': 0.79, 'y': 0.5, 't': 'einatmen', 'pos': 'o', 'punkt': False}, {'x': 2.36, 'y': -0.5, 't': 'ausatmen', 'pos': 'u', 'punkt': False}],
@@ -1486,7 +1486,7 @@ T('Energie aus der Leistung', """Eine Photovoltaikanlage liefert an einem Sommer
 
 Die Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:
 
-~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh
+~ W = [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh
 
 Die Einheit passt: kW · h = kWh.
 
@@ -1501,9 +1501,8 @@ Die Einheit passt: kW · h = kWh.
 Das ist die **mittlere Leistung**.
 
 > **Energie aus der Leistung**
-> | P | Energie W | Fläche |
-> | konstant | P · t | Rechteck |
-> | verän\u00adderlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |""", [g_pv])
+> | | konstant | verän\u00adderlich |
+> | Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |""", [g_pv])
 
 A('Übung 1', ['m7-ra-laden', 'm7-ra-deutung'])
 
@@ -1528,9 +1527,8 @@ Die Einheit passt: N · m = J.
 **Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓
 
 > **Arbeit aus der Kraft**
-> | F | Arbeit W | Fläche |
-> | konstant | F · s | Rechteck |
-> | verän\u00adderlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |""", [g_feder])
+> | | konstant | verän\u00adderlich |
+> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |""", [g_feder])
 
 A('Übung 2', ['m7-ra-feder', 'm7-ra-bogen', 'm7-ra-einheit'])
 

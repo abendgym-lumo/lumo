@@ -7975,7 +7975,7 @@
    {
     "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8:\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] (√(2x))² dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n**Mit Technologie:** GeoGebra-CAS Löse(π*Integral(2x, 0, b) = 32π, b), TI-Nspire solve(π*∫(2x,x,0,b)=32*π,b). Es kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8. **Freu dich über eine Wurzel in f(x):** Beim Quadrieren fällt sie weg.\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = π · [[∫ 0 bis 8]] 2x dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] 2x dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n**Mit Technologie:** GeoGebra-CAS Löse(π*Integral(2x, 0, b) = 32π, b), TI-Nspire solve(π*∫(2x,x,0,b)=32*π,b). Es kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
    },
    {
     "typ": "aufgaben",
@@ -8055,7 +8055,7 @@
    {
     "typ": "text",
     "titel": "Energie aus der Leistung",
-    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | P | Energie W | Fläche |\n> | konstant | P · t | Rechteck |\n> | verän­derlich | [[∫ t₁ bis t₂]] P(t) dt | unter dem Graphen |",
+    "text": "Eine Photovoltaikanlage liefert an einem Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 2,4t − 0,2t² (t in Stunden ab 6 Uhr, P in kW).\n\n**Wie viel Energie liefert sie an diesem Tag?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDie Leistung ist die Änderungsrate der Energie: W′(t) = P(t). Also ist die Energie das Integral der Leistung:\n\n~ W = [[∫ 0 bis 12]] (2,4t − 0,2t²) dt = 57,6 kWh\n\nDie Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie gleich viel geliefert?**\n\n[[Klick]]\n\n~ [[57,6 kWh | 12 h]] = 4,8 kW\n\nDas ist die **mittlere Leistung**.\n\n> **Energie aus der Leistung**\n> | | konstant | verän­derlich |\n> | Energie W | P · t | [[∫ t₁ bis t₂]] P(t) dt |",
     "graphs": [
      {
       "x": "t in h ab 6 Uhr",
@@ -8081,7 +8081,7 @@
         }
        },
        {
-        "name": "4,8 kW",
+        "name": "mittlere Leistung",
         "f": "4.8",
         "von": 0,
         "bis": 12,
@@ -8089,7 +8089,7 @@
         "strich": "7 5"
        }
       ],
-      "unter": "Die Fläche unter dem Graphen von P ist so groß wie das Rechteck mit der Höhe 4,8."
+      "unter": "Das Rechteck unter der strichlierten Linie ist so groß wie die Fläche unter dem Graphen von P."
      }
     ]
    },
@@ -8104,7 +8104,7 @@
    {
     "typ": "text",
     "titel": "Arbeit aus der Kraft",
-    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | F | Arbeit W | Fläche |\n> | konstant | F · s | Rechteck |\n> | verän­derlich | [[∫ s₁ bis s₂]] F(s) ds | unter dem Graphen |",
+    "text": "Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nFür einen Expander (ein Trainingsgerät mit Federn) gilt F(s) = 400s (s = Dehnung in m, F in N).\n\n[[Grafik 1]]\n\n**Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Klick]]\n\nDie Kraft ist die Änderungsrate der Arbeit: W′(s) = F(s). Also ist auch die Arbeit eine Fläche:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 50 J\n\nDie Einheit passt: N · m = J.\n\n[[Klick]]\n\n**Kontrolle im Diagramm:** Die Fläche ist ein Dreieck, [[0,5 · 200 | 2]] = 50 ✓\n\n> **Arbeit aus der Kraft**\n> | | konstant | verän­derlich |\n> | Arbeit W | F · s | [[∫ s₁ bis s₂]] F(s) ds |",
     "graphs": [
      {
       "x": "s in m",
@@ -8167,12 +8167,12 @@
         "fuell": {
          "von": 0,
          "bis": 20,
-         "farbe": "#2ecc71",
-         "deck": 0.35
+         "farbe": "#5dade2",
+         "deck": 0.5
         }
        }
       ],
-      "unter": "Die grüne Fläche ist das Wasser, das dazukommt."
+      "unter": "Die blaue Fläche ist das Wasser, das dazukommt."
      }
     ]
    },
