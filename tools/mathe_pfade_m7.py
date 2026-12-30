@@ -1699,7 +1699,7 @@ PFADE.append({'id': 'v-m7-aenderungsraten', 'm': 7, 'v': 2,
 
 # ---------------------------------------------------------------------------
 # 8  Numerisches Integrieren (AN 4.1): Unter- und Obersumme, Grenzwert, Δx → dx („das Geheimnis der Schreibweise“),
-#    Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten. Erst hier Streifen (Johannes 25.12., 21:12).
+#    Anwendungen als Summe kleiner Produkte. Trapezsumme weg (Johannes 30.12., 22:45: nicht maturarelevant, geprüft AN 4.1). Erst hier Streifen (Johannes 25.12., 21:12).
 # ---------------------------------------------------------------------------
 _s = []
 VIOLETT = '#ce93d8'
@@ -1712,13 +1712,6 @@ g_glocke1 = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin'
                         {'name': 'f', 'f': 'exp(-x^2)', 'von': -0.5, 'bis': 1.5, 'farbe': '#1f4e9e', 'strich': ''}],
              'marken': [{'x': 0.5, 'y': 0.18, 't': '1 · 0,37', 'punkt': False}, {'x': 0.5, 'y': 1.08, 't': '1 · 1', 'punkt': False}],
              'unter': 'Grün: Höhe f(1) ≈ 0,37. Violett: Höhe f(0) = 1.'}
-g_gps = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 45, 'xstep': 10, 'ymin': 0, 'ymax': 8, 'ystep': 2, 'neben': True,
-         'kurven': [{'name': '', 'p': [[10, 0], [10, 6]], 'farbe': '#888', 'strich': '4 4'},
-                    {'name': '', 'p': [[20, 0], [20, 7]], 'farbe': '#888', 'strich': '4 4'},
-                    {'name': '', 'p': [[30, 0], [30, 6]], 'farbe': '#888', 'strich': '4 4'},
-                    {'name': '', 'p': [[40, 0], [40, 5]], 'farbe': '#888', 'strich': '4 4'},
-                    {'name': 'v', 'p': [[0, 4], [10, 6], [20, 7], [30, 6], [40, 5]], 'punkte': True, 'farbe': '#1f4e9e', 'strich': ''}],
-         'unter': 'Messwerte, geradlinig verbunden: vier Trapeze'}
 
 T('Worum geht es?', """Gesucht ist die grüne Fläche unter der Glockenkurve f(x) = e[[^−x²]] zwischen 0 und 1.
 
@@ -1807,11 +1800,11 @@ Beide gehen gegen dieselbe Zahl, das Integral:
 
 A('Übung 1', ['m7-ni-summen'])
 
-T('Das Geheimnis der Schreibweise', """Bei n Streifen addierst du n schmale Rechtecke, jedes mit der Höhe f(xᵢ) und der Breite Δx. Kurz schreibt man das mit dem Summenzeichen Σ:
+T('Das Geheimnis der Schreibweise', """Jeder Streifen ist ein Rechteck mit der Höhe f(xᵢ) und der Breite Δx. Kurz schreibt man die Summe so:
 
 ~ f(x₁) · Δx + … + f(xₙ) · Δx = [[Σ i bis n]] f(xᵢ) · Δx
 
-Σ ist das große griechische S („Sigma“). Für i setzt du der Reihe nach 1, 2, … bis n ein und addierst alles.
+Σ („Sigma“) ist das große griechische S: Setz für i zuerst 1, dann 2, … bis n ein und addiere alles.
 
 **Was wird daraus, wenn es immer mehr Streifen werden?**
 
@@ -1823,12 +1816,19 @@ Die Streifen werden immer schmaler, und aus der Summe wird das Integral:
 
 [[Klick]]
 
+[[Spalten]]
 **Daher kommt die Schreibweise:**
 
 | Summe | Σ | f(xᵢ) | Δx |
 | Integral | ∫ | f(x) | dx |
 
-Gottfried Wilhelm Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.
+Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.
+
+[[Spalte]]
+
+[[Bild portraet-leibniz]]
+
+[[/Spalten]]
 
 > **Das Integral als Grenzwert einer Summe von Produkten**
 > ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] [[Σ i bis n]] f(xᵢ) · Δx""")
@@ -1837,7 +1837,7 @@ T('Jetzt verstehst du die Anwendungen', """**Warum multiplizierst du bei konstan
 
 [[Klick]]
 
-In einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:
+In einem schmalen Streifen ist v fast konstant: Weg ≈ v · Δt. Das Integral addiert alle diese Wege:
 
 ~ [[Σ i bis n]] v(tᵢ) · Δt [[Pfeil n → ∞]] [[∫ a bis b]] v(t) dt
 
@@ -1854,50 +1854,18 @@ In einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist 
 
 [[Klick]]
 
+[[Spalten]]
+
 > **Im Kleinen multiplizieren, dann alles addieren**
-> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte.""")
+> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte.
 
-A('Übung 2', ['m7-ni-bedeutung'])
+[[Spalte]]
 
-T('Trapeze statt Rechtecke', """Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.
+[[Bild ni-streifen]]
 
-| t in s | 0 | 10 | 20 | 30 | 40 |
-| v in m/s | 4 | 6 | 7 | 6 | 5 |
+[[/Spalten]]""")
 
-[[Grafik 1]]
-
-**Wie weit fährt sie in den 40 Sekunden ungefähr?**
-
-[[Klick]]
-
-Verbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:
-
-~ 10 · [[4 + 6 | 2]] = 50
-~ 10 · [[6 + 7 | 2]] = 65
-~~
-~ 10 · [[7 + 6 | 2]] = 65
-~ 10 · [[6 + 5 | 2]] = 55
-
-[[Klick]]
-
-~ s ≈ 50 + 65 + 65 + 55
-~ = 235 m
-
-[[Klick]]
-
-[[Animation trapeze]]
-
-Trapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.
-
-[[Klick]]
-
-> **Trapezsumme**
-> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])
-> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.
-> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.
-> [[Skizze ni-trapez]]""", [g_gps])
-
-A('Übung 3', ['m7-ni-messwerte', 'm7-ni-kruemmung'])
+A('Übung 2', ['m7-ni-bedeutung', 'm7-ni-messwerte'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Streifenbreite | Δx = [[b − a | n]] |
@@ -1905,7 +1873,6 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |
 | Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |
 | Grenzwert | für n → ∞ gehen U und O gegen das Integral |
-| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |
 
 **Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.
 
@@ -1913,16 +1880,16 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.
 
-**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4).
+**Technologie:** GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).
 
-**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen.""")
+**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen.""")
 
-A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-teich'])
+A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-param', 'm7-ni-st-laufband'])
 
 PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.',
+              'neu': 'Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.',
               'titel': 'Numerisches Integrieren',
-              'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).',
+              'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Näherungswerte aus Messwerten (AN 4.1).',
               'schritte': _s})
 
 

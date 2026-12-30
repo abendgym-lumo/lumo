@@ -13247,6 +13247,32 @@ BILDER['ni-trapez']={w:420,h:160,mw:340,alt:'Zwei Bilder mit je einem Trapez. Li
  return`<polygon points="${a},${G} ${a},${f(a).toFixed(1)} ${b},${f(b).toFixed(1)} ${b},${G}" fill="#5dade2" fill-opacity="0.45" stroke="#1a5a8a" stroke-width="2"/>`+svgL(X+6,G,X+186,G,'#444',1.8)+maszEnd(X+194,G,0)+`<polyline points="${fbLi(f,X+14,X+174).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT((a+b)/2+16,G-22,'T',{s:20,b:1,a:'middle',c:'#1a5a8a'})+svgT(X+98,G+25,t1,{s:16,b:1,a:'middle'})};
  return teil(2,t=>24+80*(2*t-t*t),'T zu klein')+teil(216,t=>24+80*t*t,'T zu groß')}};
 /* Ende patch523 */
+/* patch529: Streifen der Breite Δx */
+BILDER['ni-streifen']={w:470,h:242,mw:400,alt:'Graph von f über dem Intervall von a bis b. Die Fläche darunter ist in acht gleich breite Streifen geteilt. Ein Streifen ist violett: Er hat die Breite Delta x, die Höhe f von x i und den Flächeninhalt f von x i mal Delta x.',svg:()=>{const G=186,a=90,d=40,n=8,k=5,V='#7d3c98',pf=(x,y,w)=>`<path d="M0 0 L-9 -4.5 L-9 4.5 Z" fill="${V}" transform="translate(${x} ${y}) rotate(${w})"/>`,f=x=>{const t=(x-a)/(n*d);return G-(62+58*Math.sin(3.5*t)+34*t)},m=a+d*(k+.5),y=f(m);let r='';
+ for(let i=0;i<n;i++){const x=a+i*d,h=f(x+d/2),v=i===k;r+=`<rect x="${x}" y="${h.toFixed(1)}" width="${d}" height="${(G-h).toFixed(1)}" fill="${v?'#a569bd':'#5dade2'}" fill-opacity="${v?.6:.35}" stroke="${v?V:'#1a5a8a'}" stroke-width="${v?2.4:1.4}"/>`}
+ return r+svgL(16,G,438,G,'#444',1.8)+maszEnd(446,G,0)+svgL(50,G+14,50,22,'#444',1.8)+maszEnd(50,14,-90)+svgT(452,G+19,'x',{s:16,a:'middle'})
+ +`<line x1="50" y1="${y.toFixed(1)}" x2="${m}" y2="${y.toFixed(1)}" stroke="${V}" stroke-width="1.6" stroke-dasharray="5 4"/>`+svgT(44,y+5,'f(xᵢ)',{s:16,b:1,a:'end',c:V})
+ +`<polyline points="${fbLi(f,a-14,a+n*d+16).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT(a+n*d+22,f(a+n*d+16)+4,'f',{s:17,b:1,c:'#1f4e9e'})
+ +`<circle cx="${m}" cy="${y.toFixed(1)}" r="4" fill="${V}"/>`+svgL(m+6,y+34,m+44,34,V,1.6)+svgT(m+40,26,'Fläche f(xᵢ) · Δx',{s:17,b:1,a:'middle',c:V})
+ +svgT(a,G+19,'a',{s:16,a:'middle'})+svgT(a+n*d,G+19,'b',{s:16,a:'middle'})+svgT(m,G+19,'xᵢ',{s:16,b:1,a:'middle',c:V})
+ +svgL(m-d/2,G+4,m-d/2,G+38,V,1.2)+svgL(m+d/2,G+4,m+d/2,G+38,V,1.2)+svgL(m-d/2+6,G+32,m+d/2-6,G+32,V,1.8)+pf(m-d/2,G+32,180)+pf(m+d/2,G+32,0)+svgT(m,G+54,'Δx',{s:16,b:1,a:'middle',c:V})}};
+/* Ende patch529 */
+/* patch530: Porträt Leibniz */
+BILDER['portraet-leibniz']={w:440,h:222,alt:'Gottfried Wilhelm Leibniz, 1646 bis 1716: Porträt mit langer dunkler Perücke',
+  svg(){return pmKarte('leibniz',296,'Gottfried Wilhelm Leibniz','1646–1716, Leipzig, Hannover',['Mathematiker, Philosoph und Jurist.','Er entwickelte die Differential- und','Integralrechnung, unabhängig von','Isaac Newton.'],'Gemälde von Christoph Bernhard Francke, um 1695 · gemeinfrei · Wikimedia Commons')}};
+/* Ende patch530 */
+/* patch531: Laufband mit Stufen */
+BILDER['laufband']={w:460,h:300,mw:460,alt:'Oben links läuft eine Person auf einem Laufband. Diagramm: t von 0 bis 2 Minuten, Geschwindigkeit in Meter pro Minute. Vier gleich breite violette Stufen mit den Höhen f von 0, f von 0,5, f von 1 und f von 1,5 steigen wie eine Treppe an. Der Graph von f ist eine steigende Gerade, die jede Stufe am linken Rand berührt.',svg:()=>{const X=t=>58+168*t,Y=v=>250-v*5/6,V='#7d3c98',B='#1f4e9e',f=t=>40*t+120,k=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;let r='';
+ for(let v=40;v<=200;v+=40)r+=svgL(X(0),Y(v),X(2.15),Y(v),'#dde1e6',1)+svgT(X(0)-7,Y(v)+5,v,{s:13,a:'end'});
+ [0,.5,1,1.5].forEach((t,i)=>{r+=`<rect x="${X(t)}" y="${Y(f(t)).toFixed(1)}" width="84" height="${(250-Y(f(t))).toFixed(1)}" fill="#a569bd" fill-opacity="${i%2?.42:.3}" stroke="${V}" stroke-width="1.2" stroke-opacity=".5"/>`+svgL(X(t),Y(f(t)),X(t+.5),Y(f(t)),V,3.4)+svgT(X(t)+42,Y(f(t))+24,'f('+String(t).replace('.',',')+')',{s:15,b:1,a:'middle',c:V})});
+ [0,.5,1,1.5,2].forEach(t=>{r+=svgL(X(t),250,X(t),255,'#444',1.4)+svgT(X(t),270,String(t).replace('.',','),{s:13,a:'middle'})});
+ r+=svgL(X(0),250,432,250,'#444',1.8)+maszEnd(440,250,0)+svgL(X(0),250,X(0),30,'#444',1.8)+maszEnd(X(0),22,-90)+svgT(440,288,'t in min',{s:13,a:'end'})+svgT(10,15,'v in m/min',{s:13});
+ r+=svgL(X(0),Y(120),X(2),Y(200),B,2.6)+svgT(X(2)+8,Y(200)+4,'f',{s:17,b:1,c:B});
+ /* Person am Laufband */
+ r+='<g transform="translate(-14 -9)">'+`<rect x="92" y="112" width="112" height="9" rx="4.5" fill="#5d6d7e"/><circle cx="98" cy="116.5" r="3" fill="#eef1f4"/><circle cx="198" cy="116.5" r="3" fill="#eef1f4"/>`+k('M190 112 L198 66','#5d6d7e',4)+k('M186 65 L204 69','#5d6d7e',6)
+ +`<circle cx="152" cy="42" r="8" fill="#2c3e50"/>`+k('M149 52 L142 78','#2c3e50',7)+k('M149 56 L160 66 L170 60','#2c3e50',4)+k('M148 56 L135 63 L128 54','#2c3e50',4)+k('M142 78 L159 86 L156 108 L163 108','#2c3e50',5)+k('M142 78 L134 95 L116 93 L114 99','#2c3e50',5)+'</g>';
+ return r}};
+/* Ende patch531 */
 /* patch514: Skizzen zum Bauplatz */
 {const X=x=>34+x*4.6,Y=y=>150-y*3.3,f=x=>0.03*x*x+11,P=(a,b,g)=>Array.from({length:41},(_,i)=>{const x=a+(b-a)*i/40;return X(x).toFixed(1)+','+Y(g(x)).toFixed(1)}),
  bp=(kurz,alt,pts,x11)=>({w:200,h:172,mw:210,kurz,alt,svg:()=>`<polygon points="${pts()}" fill="#2ecc71" fill-opacity="0.45"/>`+svgL(X(0),Y(11),X(30),Y(11),'#777',1.5,'5 4')+svgL(X(30),Y(0),X(30),Y(38),'#777',1.5)+svgL(16,150,184,150,'#444',2)+maszEnd(194,150,0)+svgL(34,164,34,16,'#444',2)+maszEnd(34,6,-90)+`<polyline points="${P(0,30.6,f).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`+(x11?svgL(X(11),Y(0),X(11),Y(f(11)),'#777',1.5)+svgT(X(11),168,'11',{s:16,b:1,a:'middle'}):'')+svgT(28,Y(11)+5,'11',{s:16,b:1,a:'end'})+svgT(X(30),168,'30',{s:16,b:1,a:'middle'})+svgT(X(30)-16,24,'f',{s:18,b:1,c:'#1f4e9e',a:'middle'})}),
@@ -14519,7 +14545,6 @@ const SK_FOTO = {
   radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
-  trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
   glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
   sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },

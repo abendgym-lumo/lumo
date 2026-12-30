@@ -1694,7 +1694,7 @@
    "m7-ni-schreibweise",
    "m7-pk-ni-1aus5",
    "m7-pk-ni-2aus5",
-   "m7-pk-ni-zuord",
+   "m7-ni-st-zuord",
    "m7-pk-ni-luecke",
    "m7-pk-ni-zisterne",
    "m7-pk-ni-regen",
