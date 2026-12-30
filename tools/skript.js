@@ -189,6 +189,7 @@ function skErg(t, I) {
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   /* Felder untereinander: nur die Ergebnisse mit Einheit, die Beschriftung steht ohnehin bei der Aufgabe */
   if (t.typ === 'tabelle' && t.formel && t.tab.every(r => r.length < 4 && /^\?/.test(r[1]))) /* skErgebnisse setzt die Formeln */ return t.tab.map(r => (String(tbShow(r[1], I)).replace(/^-(?=\d)/, '−') + (/^(°|%|€|[A-Za-z²³/]+)/.test(r[2] || '') && !/^mal/.test(r[2]) ? (r[2] === '°' ? '' : '\u00a0') + r[2] : ''))).join('; ');
+  if (t.typ === 'tabelle' && t.spalten) return t.tab[0].slice(1).map((c, j) => `${t.tab[0][0]} = ${tbShow(c, I)}: ` + t.tab.slice(1).map(r => tbShow(r[j + 1], I)).join(', ')).join('; ');
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
   if (t.typ === 'zuord') return [...e.matchAll(t.vor ? /(?:^|[\s>])([A-H]) (?=ist |hat )/g : /→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
   return e;

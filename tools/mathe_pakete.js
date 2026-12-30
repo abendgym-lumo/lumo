@@ -1459,8 +1459,8 @@
   "m": 6,
   "v": 1,
   "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
-  "titel": "Übung: Zufallsvariable und Wahrscheinlichkeitsverteilung",
-  "beschr": "Passt zum Lernpfad „Zufallsvariable und Wahrscheinlichkeitsverteilung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "titel": "Übung: Zufallsvariable und Wahrscheinlichkeitsfunktion",
+  "beschr": "Passt zum Lernpfad „Zufallsvariable und Wahrscheinlichkeitsfunktion“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m6-pk-zv-muenzen",
    "m6-v-stab",

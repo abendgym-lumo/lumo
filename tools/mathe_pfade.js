@@ -6335,13 +6335,13 @@
   "m": 6,
   "v": 6,
   "neu": "Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
-  "titel": "Zufallsvariable und Wahrscheinlichkeitsverteilung",
-  "beschr": "Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.",
+  "titel": "Zufallsvariable und Wahrscheinlichkeitsfunktion",
+  "beschr": "Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**\n\n[[Klick]]\n\nFast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. In diesem Lernpfad beschreibst du Zufallsversuche mit **Zufallsvariablen** und ihren **Verteilungen**: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln."
+    "text": "Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**\n\n[[Klick]]\n\nFast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. In diesem Lernpfad beschreibst du Zufallsversuche mit **Zufallsvariablen** und ihren **Wahrscheinlichkeitsfunktionen**: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln."
    },
    {
     "typ": "text",
@@ -6358,16 +6358,16 @@
    {
     "typ": "text",
     "titel": "Ein Würfel: die Zufallsvariable",
-    "text": "Du würfelst einmal mit einem fairen Würfel. Die Augenzahl nennen wir kurz **X**. **Welche Werte kann X annehmen? Und wie wahrscheinlich ist jeder Wert?**\n\n[[Klick]]\n\nX kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:\n\n| k | 1 | 2 | 3 | 4 | 5 | 6 | Σ |\n| P(X = k) | [[+]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[+]] 1 |\n\n[[Klick]]\n\nP(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe.\n\n**Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:\n\n~ [[1 | 6]] + [[1 | 6]] + … + [[1 | 6]] = 6 · [[1 | 6]] = 1\n\n> **Zufallsvariable und Wahrscheinlichkeitsfunktion**\n> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.\n> Die Wertemenge W = {x₁, x₂, …, xₙ} enthält alle Werte, die X annehmen kann.\n> Das Verhalten von X beschreibt die **Wahrscheinlichkeitsfunktion**: Sie ordnet jedem Wert seine Wahrscheinlichkeit zu.\n> Diese **Wahrscheinlichkeitsverteilung** stellt man als Tabelle oder als Stabdiagramm dar:\n> ~~\n> | k | x₁ | x₂ | … | xₙ | Σ |\n> | P(X = k) | p₁ | p₂ | … | pₙ | 1 |\n> **Summencheck:**\n> ~ p₁ + p₂ + … + pₙ = 1\n> ~~\n> [[Skizze st-allg]]"
+    "text": "Du würfelst einmal mit einem fairen Würfel. Die Augenzahl nennen wir kurz **X**. **Welche Werte kann X annehmen? Und wie wahrscheinlich ist jeder Wert?**\n\n[[Klick]]\n\nX kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:\n\n| k | 1 | 2 | 3 | 4 | 5 | 6 | Σ |\n| P(X = k) | [[+]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[+]] 1 |\n\n[[Klick]]\n\nP(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe.\n\n**Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:\n\n~ [[1 | 6]] + [[1 | 6]] + … + [[1 | 6]] = 6 · [[1 | 6]] = 1\n\n> **Zufallsvariable und Wahrscheinlichkeitsfunktion**\n> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.\n> Die Wertemenge W = {x₁, x₂, …, xₙ} enthält alle Werte, die X annehmen kann.\n> Das Verhalten von X beschreibt die **Wahrscheinlichkeitsfunktion**: Sie ordnet jedem Wert seine Wahrscheinlichkeit zu.\n> Man stellt sie als Tabelle oder als Stabdiagramm dar:\n> ~~\n> | k | x₁ | x₂ | … | xₙ | Σ |\n> | P(X = k) | p₁ | p₂ | … | pₙ | 1 |\n> **Summencheck:**\n> ~ p₁ + p₂ + … + pₙ = 1\n> ~~\n> [[Skizze st-allg]]"
    },
    {
     "typ": "text",
-    "titel": "Das Glücksrad: die Verteilung",
+    "titel": "Das Glücksrad: ungleiche Wahrscheinlichkeiten",
     "text": "Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.\n\n[[Bild gluecksrad]]\n\n**Welche Werte kann X annehmen, und wie wahrscheinlich ist jeder?**\n\n[[Klick]]\n\nDie Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis:\n\n~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]\n~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]\n~ P(X = 6) = [[60° | 360°]] = [[1 | 6]]\n\nWieder in einer Tabelle:\n\n| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[+]] [[1 | 2]] | [[++]] [[1 | 3]] | [[++]] [[1 | 6]] | [[+]] 1 |\n\n[[Klick]]\n\n**Summencheck:** Der Zeiger bleibt sicher auf einem Feld stehen.\n\n~ [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = [[3 | 6]] + [[2 | 6]] + [[1 | 6]] = 1\n\nBeim Würfel sind alle Werte gleich wahrscheinlich. Das nennt man **Gleichverteilung**."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Wertemenge und Verteilung",
+    "titel": "Übung 2: Wertemenge und Wahrscheinlichkeitsfunktion",
     "aufgaben": [
      "m6-zv-wertemenge",
      "m6-zv-rad",
@@ -6381,7 +6381,7 @@
    },
    {
     "typ": "text",
-    "titel": "Die Verteilung der Augensumme",
+    "titel": "Die Augensumme zweier Würfel",
     "text": "**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**\n\n[[Klick]]\n\nJe 3 Paare: Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählt man für jede Augensumme die Paare ab und dividiert durch 36:\n\n| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |\n| Anzahl der Paare | [[+]] 1 | [[++]] 2 | [[++]] 3 | [[++]] 4 | [[++]] 5 | [[++]] 6 | [[++]] 5 | [[++]] 4 | [[++]] 3 | [[++]] 2 | [[++]] 1 | [[++]] 36 |\n| P(X = k) | [[+]] [[1 | 36]] | [[++]] [[2 | 36]] | [[++]] [[3 | 36]] | [[++]] [[4 | 36]] | [[++]] [[5 | 36]] | [[++]] [[6 | 36]] | [[++]] [[5 | 36]] | [[++]] [[4 | 36]] | [[++]] [[3 | 36]] | [[++]] [[2 | 36]] | [[++]] [[1 | 36]] | [[++]] 1 |\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Summencheck:** Es sind zusammen 36 Paare, und [[36 | 36]] = 1.\n\nIm Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7. Kleine und große Augensummen sind selten.\n\n**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die Säulen der relativen Häufigkeiten auch das Dach?\n\n[[Animation augensumme]]",
     "graphs": [
      {
@@ -6510,7 +6510,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Schulfest kostet eine Drehung 2,50 €. Dein Freund meint: „Auf der halben Scheibe gibt es Geld, und 6 € sind mehr als das Doppelte vom Einsatz.“\n\n[[Bild gluecksrad]]\n\n**Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nNein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:\n\n| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |"
+    "text": "Am Schulfest kostet eine Drehung 2,50 €. Dein Freund meint: „Auf der halben Scheibe gibt es Geld, und 6 € sind mehr als das Doppelte vom Einsatz.“\n\n[[Bild gluecksrad]]\n\n**Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nNein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Wahrscheinlichkeitsfunktion der Auszahlung X kennst du schon:\n\n| k | 0 | 3 | 6 | Σ |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |"
    },
    {
     "typ": "text",
@@ -11229,7 +11229,7 @@
    {
     "typ": "text",
     "titel": "Zufallsvariable und Erwartungswert",
-    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
+    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsfunktion:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Wahrscheinlichkeitsfunktion schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
    },
    {
     "typ": "text",

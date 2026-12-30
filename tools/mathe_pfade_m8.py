@@ -1587,7 +1587,7 @@ Ein Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder z
 
 [[Klick]]
 
-Die Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:
+Die Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsfunktion:
 
 | k | 0 | 5 | 10 | Σ |
 | P(X = k) | 0,7 | 0,2 | 0,1 | 1 |
@@ -1607,7 +1607,7 @@ Wie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ 
 ~ σ = √11 ≈ 3,32 €
 
 > **Zufallsvariable, Erwartungswert und Standardabweichung**
-> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.
+> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Wahrscheinlichkeitsfunktion schreibt man als Tabelle k | P(X = k), die Summe ist 1.
 > Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:
 > ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …
 > Varianz und Standardabweichung:

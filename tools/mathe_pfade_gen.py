@@ -1606,7 +1606,7 @@ T('Das Wichtigste auf einen Blick',"""| Funktion | so findest du die Parameter |
 A('Selbsttest',['m6-fa-st-param','m6-fa-st-wende','m6-fa-st-temperatur'])
 funktionen_aufsuchen=schritte
 
-# ================= Lernpfad: Zufallsvariable und Wahrscheinlichkeitsverteilung (M6, WS 3.1, WS 2.2) =================
+# ================= Lernpfad: Zufallsvariable und Wahrscheinlichkeitsfunktion (M6, WS 3.1, WS 2.2) =================
 # Johannes 24.12.2026, 11:38: diskrete Wahrscheinlichkeitsrechnung, zuerst Zufallsvariable, dann Erwartungswert und Varianz.
 # 11:38 kurze Pseudo-Simulationen, 11:42 auch eine Verteilung, die keine Gleichverteilung ist, 11:43 Würfeln als Einstieg,
 # Gesetz der großen Zahlen intuitiv, nebenbei kurz Wahrscheinlichkeit und relative Häufigkeit verbinden.
@@ -1620,7 +1620,7 @@ T('Worum geht es?',"""Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann
 
 [[Klick]]
 
-Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. In diesem Lernpfad beschreibst du Zufallsversuche mit **Zufallsvariablen** und ihren **Verteilungen**: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln.""")
+Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. In diesem Lernpfad beschreibst du Zufallsversuche mit **Zufallsvariablen** und ihren **Wahrscheinlichkeitsfunktionen**: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln.""")
 
 T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.
 
@@ -1662,7 +1662,7 @@ P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also
 > Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.
 > Die Wertemenge W = {x₁, x₂, …, xₙ} enthält alle Werte, die X annehmen kann.
 > Das Verhalten von X beschreibt die **Wahrscheinlichkeitsfunktion**: Sie ordnet jedem Wert seine Wahrscheinlichkeit zu.
-> Diese **Wahrscheinlichkeitsverteilung** stellt man als Tabelle oder als Stabdiagramm dar:
+> Man stellt sie als Tabelle oder als Stabdiagramm dar:
 > ~~
 > | k | x₁ | x₂ | … | xₙ | Σ |
 > | P(X = k) | p₁ | p₂ | … | pₙ | 1 |
@@ -1671,7 +1671,7 @@ P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also
 > ~~
 > [[Skizze st-allg]]""")
 
-T('Das Glücksrad: die Verteilung',"""Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.
+T('Das Glücksrad: ungleiche Wahrscheinlichkeiten',"""Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.
 
 [[Bild gluecksrad]]
 
@@ -1698,7 +1698,7 @@ Wieder in einer Tabelle:
 
 Beim Würfel sind alle Werte gleich wahrscheinlich. Das nennt man **Gleichverteilung**.""")
 
-A('Übung 2: Wertemenge und Verteilung',['m6-zv-wertemenge','m6-zv-rad','m6-v-fehlend'])
+A('Übung 2: Wertemenge und Wahrscheinlichkeitsfunktion',['m6-zv-wertemenge','m6-zv-rad','m6-v-fehlend'])
 
 T('Zwei Würfel: 36 Paare',"""Jetzt wirfst du zwei Würfel und addierst die Augen. X ist die Augensumme. **Welche Werte kann X annehmen? Sind alle gleich wahrscheinlich?**
 
@@ -1718,7 +1718,7 @@ Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):
 g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':7/36,'yticks':[i/36 for i in range(8)],'ylab':['0','1/36','','','','','6/36',''],
   'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
   'neben':True,'unter':'Stabdiagramm der Augensumme X zweier Würfel'}
-T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**
+T('Die Augensumme zweier Würfel',"""**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**
 
 [[Klick]]
 
@@ -1834,7 +1834,7 @@ T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund mei
 
 [[Klick]]
 
-Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:
+Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das berechnet und wie stark die Ergebnisse schwanken. Die Wahrscheinlichkeitsfunktion der Auszahlung X kennst du schon:
 
 | k | 0 | 3 | 6 | Σ |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |""")
@@ -2594,7 +2594,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
-   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.','schritte':zufallsvariable},
+   'titel':'Zufallsvariable und Wahrscheinlichkeitsfunktion','beschr':'Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.','schritte':zufallsvariable},
   {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Technologie in einem eigenen Schritt mit Tabelle, Bilder neben dem Text, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
   {'id':'v-m6-kombinatorik','m':6,'v':3,'neu':'Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
@@ -2628,7 +2628,7 @@ for _kurz, _titel, _ids in [
   ('graphisch-ableiten', 'Graphisch ableiten', ['m6-pk-ga-luecke', 'm6-pk-ga-ablesen', 'm6-d-fstrich-graph', 'm6-pk-ga-zuord', 'm6-pk-ga-zuord-exp', 'm6-pk-ga-2aus5', 'm6-pk-ga-wende', 'm6-pk-ga-gleich', 'm6-pk-ga-stausee']),
   ('kurvendiskussion', 'Kurvendiskussion', ['m6-d-kruemmung', 'm6-d-hochpunkt', 'm6-pk-kd-2aus5', 'm6-pk-kd-zuord', 'm6-pk-kd-param', 'm6-pk-kd-x4', 'm6-pk-kd-blutzucker', 'm6-pk-kd-kosten', 'm6-pk-kd-skipiste', 'm6-pk-kd-param-t2']),
   ('funktionen-aufsuchen', 'Aufsuchen von Funktionen', ['m6-pk-af-prop', 'm6-pk-af-handwerker', 'm6-pk-af-gewitter', 'm6-pk-af-bakterien', 'm6-pk-af-symm', 'm6-pk-af-zuord', 'm6-pk-af-erloes', 'm6-pk-af-radweg', 'm6-pk-af-t2']),
-  ('zufallsvariable', 'Zufallsvariable und Wahrscheinlichkeitsverteilung', ['m6-pk-zv-muenzen', 'm6-v-stab', 'm6-pk-zv-wuerfel123', 'm6-pk-zv-2aus5', 'm6-pk-zv-zuord', 'm6-pk-zv-luecke', 'm6-pk-zv-werte', 'm6-pk-zv-wuerfeln', 'm6-pk-zv-rad']),
+  ('zufallsvariable', 'Zufallsvariable und Wahrscheinlichkeitsfunktion', ['m6-pk-zv-muenzen', 'm6-v-stab', 'm6-pk-zv-wuerfel123', 'm6-pk-zv-2aus5', 'm6-pk-zv-zuord', 'm6-pk-zv-luecke', 'm6-pk-zv-werte', 'm6-pk-zv-wuerfeln', 'm6-pk-zv-rad']),
   ('erwartungswert', 'Erwartungswert, Varianz und Standardabweichung', ['m6-v-fair', 'm6-v-erwartung', 'm6-v-wuerfel-2aus5', 'm6-pk-ew-spielwuerfel', 'm6-pk-ew-transform', 'm6-pk-ew-sigma', 'm6-pk-ew-fair', 'm6-pk-ew-quiz', 'm6-pk-ew-lotterie']),
   ('kombinatorik', 'Kombinatorik: Fakultät und Binomialkoeffizient', ['m6-f-kuerzen', 'm6-f-auswahl', 'm6-f-team', 'm6-pk-kb-zuord', 'm6-pk-kb-2aus5', 'm6-pk-kb-lotto', 'm6-pk-kb-fuenf', 'm6-pk-kb-antwort', 'm6-pk-kb-pizza']),
   ('binomialverteilung', 'Binomialverteilung', ['m6-b-genau', 'm6-b-mindestens', 'm6-pk-bv-1aus5', 'm6-pk-bv-2aus5', 'm6-pk-bv-zuord', 'm6-pk-bv-luecke', 'm6-pk-bv-retour', 'm6-pk-bv-kino', 'm6-pk-bv-param'])]:
