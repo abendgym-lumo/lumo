@@ -12985,6 +12985,11 @@ BILDER['rad-rbg']={w:300,h:300,mw:200,alt:'Glücksrad mit drei Feldern: rot mit 
  [['0 €',150,'#f1a9a0'],['1 €',120,'#aed6f1'],['4 €',90,'#a9dfbf']].forEach(([t,g,c])=>{const b=a+g,m=pt((a+b)/2,r*0.76),w=pt((a+b)/2,r*0.36);s+=`<path d="M${cx} ${cy} L${pt(a,r).join(' ')} A${r} ${r} 0 0 1 ${pt(b,r).join(' ')} Z" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${pt(a+5,24).join(' ')} A24 24 0 0 1 ${pt(b-5,24).join(' ')}" fill="none" stroke="${D}" stroke-width="1.6"/>`+svgT(m[0],+m[1]+9,t,{s:27,b:1,a:'middle'})+svgT(w[0],+w[1]+7,g+'°',{s:21,b:1,a:'middle',c:D});a=b});
  return s+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${D}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5" fill="${D}"/><path d="M${cx} 42 L${cx-12} 12 L${cx+12} 12 Z" fill="${D}"/>`}};
 /* Ende patch361 */
+/* patch363: Glücksrad mit 2 Gewinnfeldern */
+BILDER['rad-gewinn']={w:300,h:300,mw:170,alt:'Glücksrad mit 5 gleich großen Feldern, 2 davon sind grün und mit Gewinn beschriftet. Oben sitzt der Zeiger.',svg:()=>{const cx=150,cy=162,r=128,pt=(phi,q)=>[cx+q*Math.sin(phi*Math.PI/180),cy-q*Math.cos(phi*Math.PI/180)].map(v=>v.toFixed(1)),D='#2c3e50';let s='',a=20;
+ [1,0,1,0,0].forEach(g=>{const b=a+72,m=pt(a+36,r*0.63);s+=`<path d="M${cx} ${cy} L${pt(a,r).join(' ')} A${r} ${r} 0 0 1 ${pt(b,r).join(' ')} Z" fill="${g?'#a9dfbf':'#e5e7ea'}" stroke="#fff" stroke-width="3"/>`+(g?svgT(m[0],+m[1]+8,'Gewinn',{s:23,b:1,a:'middle'}):'');a=b});
+ return s+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${D}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5" fill="${D}"/><path d="M${cx} 42 L${cx-12} 12 L${cx+12} 12 Z" fill="${D}"/>`}};
+/* Ende patch363 */
 /* patch353: Smiley-Trick */
 {const V='#8e24aa',g=(alt,c,k,n)=>({w:200,h:176,mw:130,alt,svg:()=>{const y0=k<0?96:138,p=[];for(let i=0;i<=30;i++){const t=-1+i/15;p.push((i?'L':'M')+(100+40*t).toFixed(1)+' '+(y0-k*34*t*t).toFixed(1))}
   return`<circle cx="100" cy="88" r="80" fill="#fff3bf" stroke="#c9a227" stroke-width="3"/><circle cx="72" cy="58" r="7.5" fill="#37474f"/><circle cx="128" cy="58" r="7.5" fill="#37474f"/><path d="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="6.5" stroke-linecap="round"/>`+svgL(58,y0,142,y0,V,3,'7 5')+`<circle cx="100" cy="${y0}" r="7" fill="${V}" stroke="#fff" stroke-width="2"/>`+svgT(100,k<0?y0+31:y0-14,n,{s:25,b:1,a:'middle',c:V})}});

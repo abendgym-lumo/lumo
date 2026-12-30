@@ -2300,10 +2300,11 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 
 [[Klick]]
 
-„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:
+„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:
 
-~ P(X ≤ 8) = 1 − P(X = 9) − P(X = 10)
-~  ≈ 1 − 0,0403 − 0,0060 ≈ 0,954
+~ P(X ≤ 8) = 1 − P(X ≥ 9)
+~  = 1 − (P(X = 9) + P(X = 10))
+~  ≈ 1 − (0,0403 + 0,0060) ≈ 0,954
 
 **Und wie wahrscheinlich trifft er mindestens einmal?**
 
