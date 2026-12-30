@@ -2685,21 +2685,23 @@ PKNEU_M7 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgab
 _STD = 'Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau'
 # Aufgaben, die aus dem Lernpfad ins Paket gewandert sind (Johannes 30.12.2026, 21:28: „Wähle die wichtigsten aus … und gib die anderen in Übung/Schularbeit“)
 PKNEU2_M7 = {'aenderungsraten': 'Fassung 2: Neuer Name, vier Aufgaben aus dem Lernpfad kommen dazu. ',
-              **{k: 'Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('numerisch', 'stetige-zv', 'normalverteilung')}}
+              **{k: 'Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('bestimmtes-integral', 'numerisch', 'stetige-zv', 'normalverteilung')},
+              **{k: 'Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('stammfunktion', 'integrationsregeln', 'wegintegrale')},
+              **{k: 'Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('flaechenberechnung', 'volumsintegrale')}}
 PAKETE_M7 = []
 for _kurz, _titel, _zus, _ids in [
   ('stammfunktion', 'Stammfunktion und unbestimmtes Integral', _STD + ', auch mit Anfangsbedingung und reduziertem Kontext.',
-   ['m7-pk-sf-finden', 'm7-pk-sf-1aus5', 'm7-pk-sf-2aus5', 'm7-pk-sf-zuord', 'm7-pk-sf-luecke', 'm7-pk-sf-bedingung', 'm7-sf-st-speicher', 'm7-pk-sf-param']),
+   ['m7-pk-sf-finden', 'm7-sf-erkennen', 'm7-sf-param2', 'm7-sf-st-zuord', 'm7-pk-sf-1aus5', 'm7-pk-sf-2aus5', 'm7-pk-sf-zuord', 'm7-pk-sf-luecke', 'm7-pk-sf-bedingung', 'm7-sf-st-speicher', 'm7-pk-sf-param']),
   ('integrationsregeln', 'Integrationsregeln', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-ir-finden', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-tunnel', 'm7-pk-ir-param']),
+   ['m7-pk-ir-finden', 'm7-ir-2aus5', 'm7-ir-sinpunkt', 'm7-ir-kx-param', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-tunnel', 'm7-pk-ir-param']),
   ('bestimmtes-integral', 'Bestimmtes Integral', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m-i-berechnen', 'm7-pk-bi-rechnen', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-bi-param-t2']),
+   ['m-i-berechnen', 'm7-bi-regeln', 'm7-bi-st-param', 'm7-pk-bi-rechnen', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-bi-param-t2']),
   ('flaechenberechnung', 'Flächenberechnung', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-fb-leicht', 'm7-pk-bi-1aus5', 'm7-pk-fb-1aus5', 'm7-pk-fb-2aus5', 'm7-pk-fb-zuord', 'm7-pk-fb-luecke', 'm7-pk-fb-zwei', 'm7-pk-fb-logo', 'm7-pk-fb-param']),
+   ['m7-pk-fb-leicht', 'm7-bi-negativ', 'm7-bi-st-2aus5', 'm7-bi-param2', 'm7-fb-drei', 'm7-pk-bi-1aus5', 'm7-pk-fb-1aus5', 'm7-pk-fb-2aus5', 'm7-pk-fb-zuord', 'm7-pk-fb-luecke', 'm7-pk-fb-zwei', 'm7-pk-fb-logo', 'm7-pk-fb-param']),
   ('wegintegrale', 'Wegintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-wi-leicht', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
+   ['m7-pk-wi-leicht', 'm7-wi-ausdruck', 'm7-wi-bedeutung', 'm7-wi-aufzug', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
   ('volumsintegrale', 'Volumsintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-vi-leicht', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
+   ['m7-pk-vi-leicht', 'm7-vi-trog', 'm7-vi-ausdruck', 'm7-vi-nullst', 'm7-vi-fass', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
   ('aenderungsraten', 'Weitere Anwendungen des Integrals', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-ra-leicht', 'm7-ra-laden', 'm7-ra-feder', 'm7-ra-baum', 'm7-ra-speicher', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
   ('numerisch', 'Numerisches Integrieren', _STD + ', mit Messwerten und reduziertem Kontext.',

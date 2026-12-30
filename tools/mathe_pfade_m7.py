@@ -111,7 +111,7 @@ Ein Term mit x² ergibt abgeleitet etwas mit x. Probieren wir:
 
 **Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion.""")
 
-A('Übung 1', ['m7-sf-erkennen', 'm7-sf-rueckwaerts', 'm7-sf-param'])
+A('Übung 1', ['m7-sf-rueckwaerts'])
 
 T('Unendlich viele Stammfunktionen', """Zu f(x) = 2x passt F(x) = x². Aber auch x² + 3 oder x² − 4 haben die Ableitung 2x, denn eine Konstante fällt beim Ableiten weg. Probier es mit den Reglern aus.
 
@@ -186,7 +186,7 @@ Probe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie.""")
 
-A('Übung 2', ['m7-sf-integrale', 'm7-sf-zuord', 'm7-sf-param2'])
+A('Übung 2', ['m7-sf-integrale'])
 
 T('Von der Beschleunigung zum Weg', """Zum Zeitpunkt t = 0 fährt ein E-Auto mit 5 m/s auf die Auffahrt einer Autobahn. Ab dann beschleunigt es mit a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): zuerst stark, dann immer schwächer.
 
@@ -356,10 +356,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet.""")
 
-A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-zuord', 'm7-sf-st-param', 'm7-sf-st-sbahn'])
+A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-sbahn'])
 
 PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 9,
-              'neu': 'Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, neue Selbsttestaufgabe mit Parameter, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+              'neu': 'Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
@@ -412,7 +412,7 @@ Rechts ist die neue Hochzahl −½ + 1 = ½. Durch ½ dividieren heißt mal 2.
 > ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
 > Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.""")
 
-A('Übung 1', ['m7-ir-summen', 'm7-ir-param'])
+A('Übung 1', ['m7-ir-summen'])
 
 T('Der Sonderfall 1/x', """Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.
 
@@ -469,7 +469,7 @@ Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓
 
 **Beispiel:** ∫ (eˣ − 4 · sin x) dx = eˣ + 4 · cos(x) + C""")
 
-A('Übung 2', ['m7-ir-grund', 'm7-ir-2aus5', 'm7-ir-sinpunkt'])
+A('Übung 2', ['m7-ir-grund'])
 
 T('Die Regel für f(k · x)', """Beim Ableiten von f(k · x) kommt k als Faktor dazu, zum Beispiel (sin(3x))′ = 3 · cos(3x).
 
@@ -498,7 +498,7 @@ Probe: ([[1 | 3]] · sin(3x))′ = [[1 | 3]] · 3 · cos(3x) = cos(3x) ✓
 ~ ∫ 6 · e[[^3x]] dx = 6 · [[1 | 3]] · e[[^3x]] + C
 ~ = 2 · e[[^3x]] + C""")
 
-A('Übung 3', ['m7-ir-kx', 'm7-ir-kx-param'])
+A('Übung 3', ['m7-ir-kx'])
 
 T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Integrationsregel.
 
@@ -544,10 +544,10 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 **Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf.""")
 
-A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-param', 'm7-ir-st-zuord', 'm7-ir-st-punkt'])
+A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-punkt'])
 
 PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
-              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
@@ -692,7 +692,7 @@ T('Rechenregeln', """Faktoren bleiben stehen, Summen integrierst du gliedweise. 
 ~ [[∫ 1 bis 4]] 1 dx = 3 · 1
 ~ = 3""")
 
-A('Übung 2', ['m7-bi-regeln', 'm7-bi-teilen'])
+A('Übung 2', ['m7-bi-teilen'])
 
 T('Eine Grenze ist gesucht', """**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**
 
@@ -746,10 +746,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1).""")
 
-A('Selbsttest', ['m7-bi-st-flaechen', 'm7-bi-st-param', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
+A('Selbsttest', ['m7-bi-st-flaechen', 'm7-bi-st-bauplatz'])
 
 PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
+              'neu': 'Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
               'titel': 'Bestimmtes Integral',
               'beschr': 'Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
@@ -826,7 +826,7 @@ Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind
 > ~~
 > [[Skizze fb-unter]]""", [g_unter])
 
-A('Übung 1', ['m7-bi-nullstellen', 'm7-bi-negativ'])
+A('Übung 1', ['m7-bi-nullstellen'])
 
 T('Fläche über Nullstellen hinweg', """GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.
 
@@ -868,7 +868,7 @@ Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gle
 
 **Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral. GeoGebra: abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3)), TI-Nspire: abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3)).""", [g_hook])
 
-A('Übung 2', ['m7-bi-st-2aus5', 'm7-fb-teil', 'm7-bi-param2'])
+A('Übung 2', ['m7-fb-teil'])
 
 T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es liegt zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm). Die Schnittstellen heißen a und b.
 
@@ -919,7 +919,7 @@ Ein Logo braucht 16 cm² Blech.
 
 **Typischer Fehler:** Du tippst die Terme direkt ein und vergisst die Klammer um g(x). Richtig ist 4 - x^2 - (0.5x^2 - 2).""", [g_logo])
 
-A('Übung 3', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
+A('Übung 3', ['m7-fb-gerade', 'm7-fb-oben'])
 
 T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schließen eine Fläche mit zwei Teilen ein.
 
@@ -1004,7 +1004,7 @@ Die Fläche liegt rechts von der y-Achse, also ist a = 1. Dort wechselt die ober
 
 A₂ ist ein Dreieck mit der Grundlinie b − a = 1 und der Höhe a² = 1: A₂ = [[1 · 1 | 2]] = [[1 | 2]].""", [g_zus])
 
-A('Übung 4', ['m7-fb-drei', 'm7-fb-zusammen'])
+A('Übung 4', ['m7-fb-zusammen'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag des Integrals |
@@ -1018,10 +1018,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
-A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-param', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
+A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-st-teich'])
 
 PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
@@ -1107,7 +1107,7 @@ Das ist die **mittlere Geschwindigkeit**.
 > **Mittlere Geschwindigkeit**
 > ~ [[Weg | Zeit]] = [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt""", [g_bim])
 
-A('Übung 1', ['m7-wi-bremsen', 'm7-wi-trapez', 'm7-wi-ausdruck'])
+A('Übung 1', ['m7-wi-bremsen', 'm7-wi-trapez'])
 
 T('Hinauf und wieder hinunter', """Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).
 
@@ -1158,7 +1158,7 @@ Nach 3 s ist der Ball wieder an der Abwurfstelle.
 > Eine Bewegung zurück (v < 0) zählt negativ. Darum integrierst du über Nullstellen von v **hinweg**. Bei Flächen musst du dort teilen.
 > Ist v nie negativ, ist die Ortsänderung auch der zurückgelegte Weg.""", [g_ball])
 
-A('Übung 2', ['m7-wi-stein', 'm7-wi-zug', 'm7-wi-bedeutung'])
+A('Übung 2', ['m7-wi-stein', 'm7-wi-zug'])
 
 T('Die Zeit ist gesucht', """Zum Zeitpunkt t = 0 beginnt ein Auto zu bremsen: v(t) = 20 − 2t (t in s, v in m/s).
 
@@ -1195,10 +1195,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, bei einer Bewegung zurück Beträge addiert wie bei Flächen, Lösungen außerhalb des Zeitraums nicht verworfen.""")
 
-A('Selbsttest', ['m7-wi-st-2aus5', 'm7-wi-aufzug', 'm7-wi-st-roboter', 'm7-wi-st-drohne'])
+A('Selbsttest', ['m7-wi-st-roboter', 'm7-wi-st-drohne'])
 
 PFADE.append({'id': 'v-m7-wegintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, weniger Aufgaben. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
               'titel': 'Wegintegrale',
               'beschr': 'Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, mittlere Geschwindigkeit, Entfernung vom Ausgangspunkt bei Bewegungen hin und zurück (AN 4.3).',
               'schritte': _s})
@@ -1293,7 +1293,7 @@ Der Querschnitt in der Höhe x ist ein Quadrat mit der Seitenlänge s(x). Sie ni
 
 Beide Wege ergeben dasselbe: Das Drittel stimmt.""")
 
-A('Übung 1', ['m7-vi-trog', 'm7-vi-silo', 'm7-vi-ausdruck'])
+A('Übung 1', ['m7-vi-silo'])
 
 g_dreh = {'x': 'x', 'y': 'y', 'xmin': -2, 'xmax': 3, 'xstep': 1, 'ymin': -4, 'ymax': 4, 'ystep': 1, 'neben': True,
           'kurven': [{'name': 'f', 'f': '0.5*x^2+1', 'von': -1, 'bis': 2}, {'f': '-(0.5*x^2+1)', 'von': -1, 'bis': 2, 'farbe': '#7f8c8d', 'strich': '6 4'}],
@@ -1344,7 +1344,7 @@ Setz die Grenzen und den Funktionsterm in die Formel ein:
 
 **Und wenn die Grenzen nicht angegeben sind?** Dann musst du sie zuerst ausrechnen. Oft sind es die Nullstellen von f.""", [g_dreh])
 
-A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-nullst', 'm7-vi-formel'])
+A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-formel'])
 
 T('Woher kommt die Kegelformel?', """Für das Volumen eines Kegels kennst du die Formel V = [[r² · π · h | 3]]. Jetzt kannst du sie herleiten.
 
@@ -1405,7 +1405,7 @@ Der Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schm
 > Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:
 > ~ π · [[∫ 0 bis b]] f(x)² dx = V""")
 
-A('Übung 3', ['m7-vi-kugel', 'm7-vi-fuellhoehe', 'm7-vi-fass'])
+A('Übung 3', ['m7-vi-kugel', 'm7-vi-fuellhoehe'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |
@@ -1422,10 +1422,10 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Typische Fehler:** Klammer vergessen (0.5x^2 statt (0.5x)^2), π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
 
-A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-param', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
+A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-st-glas'])
 
 PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})

@@ -6823,7 +6823,7 @@
   "id": "v-m7-stammfunktion",
   "m": 7,
   "v": 9,
-  "neu": "Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, neue Selbsttestaufgabe mit Parameter, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
+  "neu": "Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
   "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
@@ -6841,9 +6841,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-sf-erkennen",
-     "m7-sf-rueckwaerts",
-     "m7-sf-param"
+     "m7-sf-rueckwaerts"
     ]
    },
    {
@@ -6875,9 +6873,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-sf-integrale",
-     "m7-sf-zuord",
-     "m7-sf-param2"
+     "m7-sf-integrale"
     ]
    },
    {
@@ -6962,8 +6958,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-sf-st-2aus5",
-     "m7-sf-st-zuord",
-     "m7-sf-st-param",
      "m7-sf-st-sbahn"
     ]
    }
@@ -6973,7 +6967,7 @@
   "id": "v-m7-integrationsregeln",
   "m": 7,
   "v": 5,
-  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen (Baum, Atmen, Kaffee) kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, neue Aufgaben mit Parameter und mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
@@ -6991,8 +6985,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ir-summen",
-     "m7-ir-param"
+     "m7-ir-summen"
     ]
    },
    {
@@ -7051,9 +7044,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-ir-grund",
-     "m7-ir-2aus5",
-     "m7-ir-sinpunkt"
+     "m7-ir-grund"
     ]
    },
    {
@@ -7065,8 +7056,7 @@
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-ir-kx",
-     "m7-ir-kx-param"
+     "m7-ir-kx"
     ]
    },
    {
@@ -7092,8 +7082,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ir-st-2aus5",
-     "m7-ir-st-param",
-     "m7-ir-st-zuord",
      "m7-ir-st-punkt"
     ]
    }
@@ -7103,7 +7091,7 @@
   "id": "v-m7-bestimmtes-integral",
   "m": 7,
   "v": 4,
-  "neu": "Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
+  "neu": "Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
   "titel": "Bestimmtes Integral",
   "beschr": "Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).",
   "schritte": [
@@ -7223,7 +7211,6 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-bi-regeln",
      "m7-bi-teilen"
     ]
    },
@@ -7255,8 +7242,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-bi-st-flaechen",
-     "m7-bi-st-param",
-     "m7-bi-st-zuord",
      "m7-bi-st-bauplatz"
     ]
    }
@@ -7266,7 +7251,7 @@
   "id": "v-m7-flaechenberechnung",
   "m": 7,
   "v": 4,
-  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
+  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
   "titel": "Flächenberechnung",
   "beschr": "Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
   "schritte": [
@@ -7321,8 +7306,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-bi-nullstellen",
-     "m7-bi-negativ"
+     "m7-bi-nullstellen"
     ]
    },
    {
@@ -7402,9 +7386,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-bi-st-2aus5",
-     "m7-fb-teil",
-     "m7-bi-param2"
+     "m7-fb-teil"
     ]
    },
    {
@@ -7471,7 +7453,6 @@
     "titel": "Übung 3",
     "aufgaben": [
      "m7-fb-gerade",
-     "m7-fb-zwei",
      "m7-fb-oben"
     ]
    },
@@ -7624,7 +7605,6 @@
     "typ": "aufgaben",
     "titel": "Übung 4",
     "aufgaben": [
-     "m7-fb-drei",
      "m7-fb-zusammen"
     ]
    },
@@ -7638,8 +7618,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-fb-st-2aus5",
-     "m7-fb-param",
-     "m7-fb-st-zuord",
      "m7-fb-st-teich"
     ]
    }
@@ -7649,7 +7627,7 @@
   "id": "v-m7-wegintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, weniger Aufgaben. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
   "titel": "Wegintegrale",
   "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, mittlere Geschwindigkeit, Entfernung vom Ausgangspunkt bei Bewegungen hin und zurück (AN 4.3).",
   "schritte": [
@@ -7745,8 +7723,7 @@
     "titel": "Übung 1",
     "aufgaben": [
      "m7-wi-bremsen",
-     "m7-wi-trapez",
-     "m7-wi-ausdruck"
+     "m7-wi-trapez"
     ]
    },
    {
@@ -7817,8 +7794,7 @@
     "titel": "Übung 2",
     "aufgaben": [
      "m7-wi-stein",
-     "m7-wi-zug",
-     "m7-wi-bedeutung"
+     "m7-wi-zug"
     ]
    },
    {
@@ -7842,8 +7818,6 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m7-wi-st-2aus5",
-     "m7-wi-aufzug",
      "m7-wi-st-roboter",
      "m7-wi-st-drohne"
     ]
@@ -7854,7 +7828,7 @@
   "id": "v-m7-volumsintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
   "beschr": "Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
@@ -7914,9 +7888,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-vi-trog",
-     "m7-vi-silo",
-     "m7-vi-ausdruck"
+     "m7-vi-silo"
     ]
    },
    {
@@ -7963,7 +7935,6 @@
     "titel": "Übung 2",
     "aufgaben": [
      "m7-vi-paraboloid",
-     "m7-vi-nullst",
      "m7-vi-formel"
     ]
    },
@@ -7982,8 +7953,7 @@
     "titel": "Übung 3",
     "aufgaben": [
      "m7-vi-kugel",
-     "m7-vi-fuellhoehe",
-     "m7-vi-fass"
+     "m7-vi-fuellhoehe"
     ]
    },
    {
@@ -7996,8 +7966,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-vi-st-2aus5",
-     "m7-vi-param",
-     "m7-vi-st-zuord",
      "m7-vi-st-glas"
     ]
    }
