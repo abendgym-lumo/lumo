@@ -113,10 +113,9 @@ const SK_KURZ = {
     ' Spiel die Fahrt ab.'
   ],
   'v-m7-volumsintegrale': [
-    ' aus der Animation',
-    ['Spiel das Füllen ab. **', '**'],
-    'Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus. ',
-    ' In der Animation zum Drehkörper findest du es unter „Glas“.'
+    ' Spiel das Füllen ab.',
+    '¶Dreh den Graphen ganz herum',
+    ' aus der Animation'
   ],
   'v-m7-normalverteilung': [
     ' Verändere γ:',
@@ -281,8 +280,8 @@ const SK_FOTO = {
   zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
   paramflaeche: { neben: true, sl: [9], t: 'Graph von f(x) = 9 − x², grün die Fläche zwischen Graph und x-Achse.' },
   flaechenfkt: { neben: true, k: 'x²', sl: [2] },
-  drehkoerper: { k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
-  vasefuellen: {},
+  drehkoerper: { neben: true, vor: 1, k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Violett: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
+  vasefuellen: { neben: true, vor: 1, t: 'Links steigt das Wasser, rechts der Graph der Querschnittsfläche A(x). Die grüne Fläche ist so groß wie die Wassermenge.' },
   trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { k: ['½ h', 'Dichtefunktion'] },
   glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },

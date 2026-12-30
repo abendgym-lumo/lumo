@@ -1205,158 +1205,204 @@ PFADE.append({'id': 'v-m7-wegintegrale', 'm': 7, 'v': 2,
 #    Zuerst allgemein (Vase, Pyramide), dann Drehkörper um die x-Achse, Füllhöhe nur am Rande (21:04).
 # ---------------------------------------------------------------------------
 _s = []
-g_glas = {'x': 'x in cm', 'y': 'A in cm²', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 40, 'ystep': 10,
+g_glas = {'x': 'x in cm', 'y': 'A in cm²', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 40, 'ystep': 10, 'neben': True,
           'kurven': [{'name': 'A = 30', 'f': '30', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 10, 'farbe': GRUEN, 'deck': 0.35}}],
           'marken': [{'x': 5, 'y': 15, 't': '30 · 10 = 300', 'punkt': False}],
-          'unter': 'Das zylindrische Glas hat in jeder Höhe x dieselbe Querschnittsfläche A = 30 cm².'}
-g_pyr = {'x': 'x in m', 'y': 'A in m²', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 0, 'ymax': 40, 'ystep': 5,
+          'unter': 'Querschnittsfläche des Glases in jeder Höhe x'}
+g_pyr = {'x': 'x in m', 'y': 'A in m²', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 0, 'ymax': 40, 'ystep': 10, 'neben': True,
          'kurven': [{'name': 'A(x) = (6 − x)²', 'f': '(6-x)^2', 'von': 0, 'bis': 6, 'fuell': {'von': 0, 'bis': 6, 'farbe': GRUEN, 'deck': 0.35}},
-                    {'name': 'Quader', 'p': [[0, 36], [6, 36], [6, 0]], 'farbe': '#d35400', 'strich': '7 5'}],
+                    {'name': 'Quader', 'p': [[0, 36], [6, 36], [6, 0]], 'farbe': '#8e24aa', 'strich': '7 5'}],
          'marken': [{'x': 1.3, 'y': 8, 't': '72', 'punkt': False}],
-         'unter': 'Grün: die Fläche unter dem Graphen von A, das Volumen der Pyramide (72). Orange gestrichelt: das Rechteck 36 · 6 = 216, das Volumen eines Quaders.'}
-g_wein = {'x': 'x in cm', 'y': 'y in cm', 'xmin': 0, 'xmax': 9, 'xstep': 1, 'ymin': -5, 'ymax': 5, 'ystep': 1,
-          'kurven': [{'name': 'f(x) = √(2x)', 'f': 'sqrt(2*x)', 'von': 0, 'bis': 8,
-                      'fuell': {'von': 0, 'bis': 5.657, 'zu': '-sqrt(2*x)', 'farbe': '#8e44ad', 'deck': 0.3}},
-                     {'f': '-sqrt(2*x)', 'von': 0, 'bis': 8, 'farbe': '#7f8c8d', 'strich': '6 4'}],
-          'unter': 'Das Weinglas liegt hier auf der Seite, x ist die Höhe über dem tiefsten Punkt. Violett: das halbe Volumen, bis zur Höhe 5,66 cm.'}
+         'unter': 'Grün: das Volumen der Pyramide (72). Violett: das Volumen eines Quaders, 36 · 6 = 216.'}
 
-T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Steht das Wasser 10 cm hoch, sind 30 cm² · 10 cm = 300 cm³ drin. Volumen = Grundfläche · Höhe, das kennst du aus der Unterstufe.
-
-Schneidest du das Glas in einer Höhe x waagrecht durch, ist die Schnittfläche immer 30 cm². Diese Fläche heißt **Querschnittsfläche** A(x). Das Diagramm zeigt sie für jede Höhe x.
+T('Worum geht es?', """Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Das Wasser steht 10 cm hoch.
 
 [[Grafik 1]]
+
+~ V = G · h
+~ = 30 · 10
+~ = 300 cm³
+
+Schneidest du das Glas in der Höhe x waagrecht durch, siehst du die **Querschnittsfläche** A(x). Hier ist sie in jeder Höhe 30 cm² groß.
 
 **Wo siehst du die 300 cm³ im Diagramm?**
 
 [[Klick]]
 
-Als Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch. Sein Flächeninhalt ist 10 · 30 = 300.
+Als Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch.
 
-Eine Vase, eine Pyramide oder ein Fass ist aber nicht überall gleich breit. In diesem Lernpfad berechnest du Volumen bei veränderlicher Querschnittsfläche mit dem Integral, zum Schluss auch von Drehkörpern.""", [g_glas])
+**Und wenn ein Körper nicht überall gleich breit ist?** Auch das Volumen einer Vase, einer Pyramide oder eines Weinglases ist eine Fläche.""", [g_glas])
 
-T('Volumen = Fläche unter dem Graphen', """Jetzt wird eine bauchige Vase gefüllt. Ihre Querschnittsfläche ändert sich mit der Höhe: Wo die Vase breit ist, ist auch die Wasseroberfläche groß.
+T('Volumen = Fläche unter dem Graphen', """Eine bauchige Vase wird mit Wasser gefüllt. Wo die Vase breit ist, ist die Querschnittsfläche A(x) groß.
+
+**Vergleiche die grüne Fläche und das eingefüllte Wasser.** Spiel das Füllen ab.
 
 [[Animation vasefuellen]]
 
-Spiel das Füllen ab. **Was haben die grüne Fläche und das eingefüllte Wasser gemeinsam?**
+[[Klick]]
+
+Sie sind immer gleich groß.
+
+**Warum ist das so?**
 
 [[Klick]]
 
-Sie sind immer gleich groß. Das ist kein Zufall: Steigt das Wasser um ein kleines Stück Δx, kommt eine dünne Wasserschicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x), also ist ΔV ≈ A(x) · Δx und [[ΔV | Δx]] ≈ A(x). Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen ist eine Stammfunktion der Querschnittsfläche. Nach dem Hauptsatz ist
+Steigt das Wasser um ein kleines Stück Δx, kommt eine dünne Schicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x):
+
+~ ΔV ≈ A(x) · Δx | : Δx
+~ [[ΔV | Δx]] ≈ A(x)
+
+[[Klick]]
+
+Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen V ist eine Stammfunktion von A. Nach dem Hauptsatz gilt:
 
 ~ [[∫ a bis b]] A(x) dx = V(b) − V(a)
 
-das Volumen zwischen den Höhen a und b.
-
 > **Volumen aus der Querschnittsfläche**
-> | | Unter\u00adstufe | jetzt |
-> | A | konstant | verän\u00adderlich |
-> | V | G · h | [[∫ a bis b]] A(x) dx |
-> | Fläche | Rechteck | unter dem Graphen |""")
+> | A | Volumen | Fläche |
+> | konstant | G · h | Rechteck |
+> | verän\u00adderlich | [[∫ a bis b]] A(x) dx | unter dem Graphen |""")
 
-T('Woher kommt das Drittel?', """Für das Volumen einer Pyramide hast du in der Unterstufe V = [[G · h | 3]] gelernt. **Woher kommt das Drittel?** Rechne nach, an einer Pyramide mit quadratischer Grundfläche 6 m × 6 m und der Höhe 6 m.
+T('Woher kommt das Drittel?', """Für das Volumen einer Pyramide kennst du die Formel V = [[G · h | 3]]. **Woher kommt das Drittel?**
+
+Rechne nach: Die Grundfläche ist ein Quadrat mit 6 m Seitenlänge, die Höhe ist 6 m.
 
 [[Bild pyramide]]
 
+**Wie groß ist die Querschnittsfläche in der Höhe x?**
+
 [[Klick]]
 
-In der Höhe x ist der Querschnitt ein Quadrat. Seine Seitenlänge nimmt gleichmäßig ab, von 6 m am Boden bis 0 an der Spitze: Mit jedem Meter Höhe wird sie um 1 m kürzer, sie ist also 6 − x. Damit ist A(x) = (6 − x)² = 36 − 12x + x², und eine Stammfunktion ist V(x) = 36x − 6x² + [[x³ | 3]].
+Der Querschnitt ist ein Quadrat. Seine Seitenlänge nimmt gleichmäßig von 6 m auf 0 ab, sie ist 6 − x.
+
+~ A(x) = (6 − x)²
+~ = 36 − 12x + x²
+
+**Wie groß ist das Volumen?**
+
+[[Klick]]
 
 ~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx
-~ = 216 − 216 + 72 − 0 = 72
+~ = (36 · 6 − 6 · 6² + [[6³ | 3]]) − 0
+~ = 216 − 216 + 72
+~ = 72 m³
+
+Mit der Formel: [[36 · 6 | 3]] = 72 ✓
 
 [[Klick]]
 
-Die Pyramide hat 72 m³. Die Formel aus der Unterstufe gibt dasselbe: [[36 · 6 | 3]] = 72. Im Diagramm siehst du das Drittel: Die Fläche unter dem Graphen von A ist ein Drittel des Rechtecks 36 · 6 = 216. So viel hätte ein Quader mit derselben Grundfläche und Höhe.
-
 [[Grafik 1]]
+
+Im Diagramm siehst du das Drittel: Die grüne Fläche ist ein Drittel des Rechtecks 36 · 6 = 216. So groß wäre das Volumen eines Quaders mit derselben Grundfläche und Höhe.
 
 **Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).""", [g_pyr])
 
 A('Übung 1', ['m7-vi-trog', 'm7-vi-silo', 'm7-vi-ausdruck'])
 
-T('Drehkörper', """Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x zwischen 0 und 6 wird so ein Kegel.
+T('Drehkörper', """Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x wird ein Kegel.
 
 [[Animation drehkoerper]]
 
-Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus. **Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**
+Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus.
+
+**Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**
 
 [[Klick]]
 
-Der Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist also ein Kreis mit dem Radius f(x), seine Fläche ist A(x) = π · f(x)². Das setzt du in V = ∫ A(x) dx ein:
+Der Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist ein Kreis mit dem Radius r = f(x):
+
+~ A(x) = r² · π
+~ = f(x)² · π
 
 > **Volumen eines Drehkörpers (Drehung um die x-Achse)**
 > ~ V = π · [[∫ a bis b]] f(x)² dx
 > Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben.""")
 
-T('Der Kegel', """**Wie groß ist das Volumen des Kegels aus der Animation (f(x) = 0,5x, 0 ≤ x ≤ 6)?**
+T('Das Volumen eines Kegels', """**Wie groß ist das Volumen des Kegels aus der Animation? Und woher kommt die Formel V = [[r² · π · h | 3]]?**
 
 [[Klick]]
+
+[[Spalten Linie]]
+**Beispiel:** f(x) = 0,5x, 0 ≤ x ≤ 6
 
 ~ V = π · [[∫ 0 bis 6]] (0,5x)² dx
 ~ = π · [[∫ 0 bis 6]] 0,25x² dx
 ~ = π · ([[0,25 · 6³ | 3]] − 0)
-~ = 18π ≈ 56,55
+~ = 18π
+[[Spalte]]
+**Allgemein:** f(x) = [[r | h]] · x, 0 ≤ x ≤ h
 
-Achtung: (0,5x)² = 0,25x², nicht 0,5x². Der Kegel hat den Radius r = f(6) = 3 und die Höhe h = 6. Die Formel aus der Unterstufe gibt dasselbe: [[3² · π · 6 | 3]] = 18π.
+~ V = π · [[∫ 0 bis h]] ([[r | h]] · x)² dx
+~ = π · [[r² | h²]] · [[∫ 0 bis h]] x² dx
+~ = π · [[r² | h²]] · [[h³ | 3]]
+~ = [[r² · π · h | 3]]
+[[/Spalten]]
 
 [[Klick]]
 
-**Das geht auch allgemein.** Ein Kegel mit Radius r und Höhe h entsteht durch Drehung von f(x) = [[r | h]] · x zwischen 0 und h:
+Im Beispiel ist h = 6 und r = f(6) = 3. Die Formel ergibt dasselbe: [[3² · π · 6 | 3]] = 18π ≈ 56,55 ✓
 
-~ V = π · [[∫ 0 bis h]] [[r² | h²]] · x² dx
-~ = π · [[r² | h²]] · [[h³ | 3]]
-~ = [[r² · π · h | 3]]
-
-So kommt das Drittel in die Kegelformel.
+**Typischer Fehler:** (0,5x)² ist 0,25x², nicht 0,5x².
 
 **Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6).""")
 
 A('Übung 2', ['m7-vi-paraboloid', 'm7-vi-kugel', 'm7-vi-formel'])
 
-T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x) um die x-Achse, 0 ≤ x ≤ 8 (x und f(x) in cm). Stell dir das Glas aufgestellt vor: x ist die Höhe über dem tiefsten Punkt. In der Animation zum Drehkörper findest du es unter „Glas“. **Wie hoch steht der Wein, wenn das Glas halb voll ist?**
+T('Wie hoch steht der Wein?', """Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm). Dabei ist x die Höhe über dem tiefsten Punkt.
+
+[[Bild weinglas]]
+
+**Wie hoch steht der Wein, wenn das Glas halb voll ist?**
 
 [[Klick]]
 
-Wegen f(x)² = 2x ist das Volumen bis zur Höhe b
+Es ist f(x)² = 2x, also ist das **Volumen bis zur Höhe b**:
 
-~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²
+~ V(b) = π · [[∫ 0 bis b]] 2x dx
+~ = π · (b² − 0)
+~ = π · b²
 
-Ganz voll sind es V(8) = 64π ≈ 201 cm³, halb voll also 32π:
+[[Klick]]
+
+**Volles Glas:** V(8) = π · 8² = 64π ≈ 201 cm³
+
+**Halb voll:** 32π
 
 ~ π · b² = 32π | : π
 ~ b² = 32
-~ b = √32 ≈ 5,66
+~ b = √32 ≈ 5,66 cm
 
 [[Klick]]
 
-Der Wein steht etwa 5,7 cm hoch, deutlich höher als bei der halben Glashöhe 4 cm. Bei 4 cm wäre nur π · 4² = 16π im Glas, ein Viertel: Unten ist das Glas schmal, oben passt viel mehr hinein.
+Der Wein steht höher als bei der halben Glashöhe 4 cm. Dort wäre erst ein Viertel im Glas: V(4) = 16π. Unten ist das Glas schmal, oben passt viel mehr hinein.
 
-[[Grafik 1]]""", [g_wein])
+> **Füllhöhe gesucht**
+> 1. Volumen bis zur Höhe b mit dem Integral ausrechnen
+> 2. gleich dem gegebenen Volumen setzen und nach b lösen""")
 
-A('Übung 3', ['m7-vi-fuellhoehe', 'm7-vi-param', 'm7-vi-fass'])
+A('Übung 3', ['m7-vi-fuellhoehe', 'm7-vi-fass'])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
-| Querschnitt konstant (Unterstufe) | V = G · h, Rechteck unter dem Graphen von A |
+| Querschnitt konstant | V = G · h, Rechteck unter dem Graphen von A |
 | Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |
 | Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |
 | Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |
 | Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |
 
-**Immer dieselbe Idee:** Wo du in der Unterstufe multipliziert hast, integrierst du jetzt bei veränderlichen Größen.
+**Immer dieselbe Idee:** Bei konstanten Größen multiplizierst du, bei veränderlichen integrierst du.
 
-| Unterstufe (konstant) | jetzt (veränderlich) |
-| s = v · t | s = [[∫ a bis b]] v(t) dt |
-| V = G · h | V = [[∫ a bis b]] A(x) dx |
+| | konstant | verän\u00adderlich |
+| Weg | v · t | [[∫ t₁ bis t₂]] v(t) dt |
+| Volumen | G · h | [[∫ a bis b]] A(x) dx |
 
 **Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).
 
 **Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen.""")
 
-A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-st-luecke', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
+A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-param', 'm7-vi-st-zuord', 'm7-vi-st-glas'])
 
-PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 1,
-              'neu': 'Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
+              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Kegel im Beispiel und allgemein nebeneinander, Weinglas und Cocktailglas mit Skizze, Bilder neben dem Text, Parameteraufgabe im Selbsttest. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})
