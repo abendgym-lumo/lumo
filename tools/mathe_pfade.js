@@ -5840,7 +5840,7 @@
    {
     "typ": "text",
     "titel": "Der NEW-Trick",
-    "text": "**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick3]]\n\nUnter jeder Extremstelle von f liegt eine Nullstelle von f′, unter jeder Wendestelle von f eine Extremstelle von f′. Bei f′ und f″ geht es genauso weiter. Das merkt man sich mit einem Wort:\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | | |\n> | f′ | | **N** | **E** | **W** | |\n> | f″ | | | **N** | **E** | **W** |\n> Lies senkrecht und such das N:\n> • Unter dem E von f steht ein N bei f′. Für die Extremstellen löst man also f′(x) = 0.\n> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0.\n\nOb dort wirklich eine Extremstelle oder eine Wendestelle ist, muss man noch prüfen."
+    "text": "**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**\n\n[[Klick]]\n\n[[Bild newtrick3]]\n\nUnter jeder Extremstelle von f liegt eine Nullstelle von f′, unter jeder Wendestelle von f eine Extremstelle von f′. Bei f′ und f″ geht es genauso weiter. Das merkt man sich mit einem Wort:\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle: Mit jedem Ableiten rückt das Wort **NEW** um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | | |\n> | f′ | | **N** | **E** | **W** | |\n> | f″ | | | **N** | **E** | **W** |\n> Lies senkrecht und such das N:\n> • Unter dem E von f steht ein N bei f′. Für die Extremstellen löst man also f′(x) = 0.\n> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0."
    },
    {
     "typ": "aufgaben",

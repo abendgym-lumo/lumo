@@ -1165,9 +1165,7 @@ Unter jeder Extremstelle von f liegt eine Nullstelle von f′, unter jeder Wende
 > | f″ | | | **N** | **E** | **W** |
 > Lies senkrecht und such das N:
 > • Unter dem E von f steht ein N bei f′. Für die Extremstellen löst man also f′(x) = 0.
-> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0.
-
-Ob dort wirklich eine Extremstelle oder eine Wendestelle ist, muss man noch prüfen.""")
+> • Unter dem W von f steht ein N bei f″. Für die Wendestellen löst man also f″(x) = 0.""")
 
 A('Übung 2: Krümmung und Wendepunkte',['m6-kd-wende','m6-kd-kruemmung','m6-kd-param-wende'])
 
