@@ -1037,14 +1037,11 @@ g_rad = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymi
          'marken': [{'x': 5, 'y': 3, 't': '6 · 10 = 60', 'punkt': False}],
          'unter': 'Geschwindigkeit-Zeit-Diagramm der Radfahrerin'}
 g_ball = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 3.5, 'xticks': [], 'ymin': -20, 'ymax': 20, 'yticks': [], 'neben': True,
-          'stellen': [{'x': 1.5, 'n': '?', 'v': 't = 1,5', 'z': 1, 'pos': 'or'}, {'x': 3, 'n': '3', 'pos': 'or'}],
+          'stellen': [{'x': 1.5, 'n': '?', 'v': 't = 1,5', 'z': 1, 'pos': 'or'}, {'x': 2.5, 'n': '2,5', 'pos': 'or'}],
           'marken': [{'x': 0, 'y': 15, 't': '15', 'pos': 'l'}],
           'kurven': [{'name': 'v(t) = 15 − 10t', 'f': '15-10*x', 'von': 0, 'bis': 3,
-                      'fuell': [{'von': 0, 'bis': 1.5, 'farbe': GRUEN, 'deck': 0.35}, {'von': 1.5, 'bis': 3, 'farbe': ROT, 'deck': 0.3}]}],
+                      'fuell': [{'von': 0, 'bis': 1.5, 'farbe': GRUEN, 'deck': 0.35}, {'von': 1.5, 'bis': 2.5, 'farbe': ROT, 'deck': 0.3}]}],
           'unter': 'Grün: Der Ball fliegt hinauf (v > 0). Rot: Er fällt wieder hinunter (v < 0).'}
-g_ebike = {'x': 't in s', 'y': 'a in m/s²', 'xmin': 0, 'xmax': 5, 'xstep': 1, 'ymin': 0, 'ymax': 2.5, 'ystep': 0.5, 'neben': True,
-           'kurven': [{'name': 'a(t) = 2 − 0,5t', 'f': '2-0.5*x', 'von': 0, 'bis': 4, 'fuell': {'von': 0, 'bis': 4, 'farbe': GRUEN, 'deck': 0.35}}],
-           'unter': 'Die Fläche unter dem a-t-Graphen ist die Zunahme der Geschwindigkeit.'}
 g_bim = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 60, 'xstep': 10, 'ymin': 0, 'ymax': 10, 'ystep': 2, 'neben': True,
          'kurven': [{'name': 'v', 'f': '0.6*x-0.01*x^2', 'von': 0, 'bis': 60, 'fuell': {'von': 0, 'bis': 60, 'farbe': GRUEN, 'deck': 0.35}},
                     {'name': '6 m/s', 'f': '6', 'von': 0, 'bis': 60, 'farbe': '#8e24aa', 'strich': '7 5'}],
@@ -1112,11 +1109,11 @@ Das ist die **mittlere Geschwindigkeit**.
 
 A('Übung 1', ['m7-wi-bremsen', 'm7-wi-trapez', 'm7-wi-ausdruck'])
 
-T('Hinauf und wieder hinunter', """Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).
+T('Hinauf und wieder hinunter', """Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).
 
 [[Grafik 1]]
 
-**Wann ist der Ball am höchsten Punkt?**
+**Wann ist der Ball am höchsten Punkt und wie hoch ist er dort?**
 
 [[Klick]]
 
@@ -1128,54 +1125,38 @@ Am höchsten Punkt ist seine Geschwindigkeit 0:
 
 [[Zeig]]
 
-Danach ist v(t) negativ: Der Ball bewegt sich zurück, er fällt.
+[[Klick]]
+
+~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m
+
+Danach ist v(t) negativ: Der Ball fällt.
 
 [[Klick]]
 
-**Wie weit ist er hinauf und wie weit hinunter geflogen?**
+**Wie hoch ist der Ball nach 2,5 s?**
 
 [[Klick]]
 
 [[Bild wurf-ball]]
 
-~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m
+Integriere einfach von 0 bis 2,5, auch über die Nullstelle hinweg:
 
-~ [[∫ 1,5 bis 3]] (15 − 10t) dt = −11,25 m
+~ [[∫ 0 bis 2,5]] (15 − 10t) dt = 6,25 m
 
-[[Klick]]
-
-> **Ortsänderung und zurückgelegter Weg**
-> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.
-> **Zurückgelegter Weg:** nie über eine Nullstelle von v hinweg integrieren. Teile dort und addiere die Beträge der Teilintegrale.
+Das Fallen zählt von selbst negativ: 11,25 − 5 = 6,25.
 
 [[Klick]]
 
-**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.""", [g_ball])
-
-T('Von der Beschleunigung zur Geschwindigkeit', """Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.
-
-Zum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).
-
-[[Grafik 1]]
-
-**Wie schnell ist sie nach 4 s?**
+**Was bedeutet es, dass [[∫ 0 bis 3]] (15 − 10t) dt = 0 ist?**
 
 [[Klick]]
 
-**Zunahme der Geschwindigkeit:**
+Nach 3 s ist der Ball wieder an der Abwurfstelle.
 
-~ [[∫ 0 bis 4]] (2 − 0,5t) dt = 4 m/s
-
-**Geschwindigkeit nach 4 s:**
-
-~ v(4) = v(0) + 4 = 3 + 4 = 7 m/s
-
-Das sind rund 25 km/h.
-
-> **Fläche unter dem Graphen**
-> | Graph | Fläche darunter | Einheit |
-> | v(t) | Ortsänderung | m |
-> | a(t) | Änderung von v | m/s |""", [g_ebike])
+> **Ortsänderung: Wie weit bist du vom Ausgangspunkt entfernt?**
+> ~ [[∫ t₁ bis t₂]] v(t) dt
+> Eine Bewegung zurück (v < 0) zählt negativ. Darum integrierst du über Nullstellen von v **hinweg**. Bei Flächen musst du dort teilen.
+> Ist v nie negativ, ist die Ortsänderung auch der zurückgelegte Weg.""", [g_ball])
 
 A('Übung 2', ['m7-wi-stein', 'm7-wi-zug', 'm7-wi-bedeutung'])
 
@@ -1207,20 +1188,19 @@ A('Übung 3', ['m7-wi-grenze'])
 T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |
 | v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |
-| Bewegung zurück (v < 0) | zählt im Integral negativ |
-| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |
+| Bewegung zurück (v < 0) | zählt im Integral negativ, über Nullstellen von v hinweg integrieren |
+| Integral ist 0 | wieder am Ausgangspunkt |
 | mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |
-| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |
 | Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |
 
-**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet.""")
+**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, bei einer Bewegung zurück Beträge addiert wie bei Flächen, Lösungen außerhalb des Zeitraums nicht verworfen.""")
 
-A('Selbsttest', ['m7-wi-st-2aus5', 'm7-wi-aufzug', 'm7-wi-st-zuord', 'm7-wi-st-drohne'])
+A('Selbsttest', ['m7-wi-st-2aus5', 'm7-wi-aufzug', 'm7-wi-st-roboter', 'm7-wi-st-drohne'])
 
 PFADE.append({'id': 'v-m7-wegintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
+              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.',
               'titel': 'Wegintegrale',
-              'beschr': 'Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, Ortsänderung und zurückgelegter Weg, mittlere Geschwindigkeit, Geschwindigkeitsänderung aus der Beschleunigung (AN 4.3).',
+              'beschr': 'Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, mittlere Geschwindigkeit, Entfernung vom Ausgangspunkt bei Bewegungen hin und zurück (AN 4.3).',
               'schritte': _s})
 
 

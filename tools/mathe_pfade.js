@@ -7649,9 +7649,9 @@
   "id": "v-m7-wegintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
   "titel": "Wegintegrale",
-  "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, Ortsänderung und zurückgelegter Weg, mittlere Geschwindigkeit, Geschwindigkeitsänderung aus der Beschleunigung (AN 4.3).",
+  "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, mittlere Geschwindigkeit, Entfernung vom Ausgangspunkt bei Bewegungen hin und zurück (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
@@ -7752,7 +7752,7 @@
    {
     "typ": "text",
     "titel": "Hinauf und wieder hinunter",
-    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Wann ist der Ball am höchsten Punkt?**\n\n[[Klick]]\n\nAm höchsten Punkt ist seine Geschwindigkeit 0:\n\n~ 15 − 10t = 0 | + 10t\n~ 15 = 10t | : 10\n~ t = 1,5\n\n[[Zeig]]\n\nDanach ist v(t) negativ: Der Ball bewegt sich zurück, er fällt.\n\n[[Klick]]\n\n**Wie weit ist er hinauf und wie weit hinunter geflogen?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\n~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m\n\n~ [[∫ 1,5 bis 3]] (15 − 10t) dt = −11,25 m\n\n[[Klick]]\n\n> **Ortsänderung und zurückgelegter Weg**\n> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.\n> **Zurückgelegter Weg:** nie über eine Nullstelle von v hinweg integrieren. Teile dort und addiere die Beträge der Teilintegrale.\n\n[[Klick]]\n\n**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.",
+    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Wann ist der Ball am höchsten Punkt und wie hoch ist er dort?**\n\n[[Klick]]\n\nAm höchsten Punkt ist seine Geschwindigkeit 0:\n\n~ 15 − 10t = 0 | + 10t\n~ 15 = 10t | : 10\n~ t = 1,5\n\n[[Zeig]]\n\n[[Klick]]\n\n~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m\n\nDanach ist v(t) negativ: Der Ball fällt.\n\n[[Klick]]\n\n**Wie hoch ist der Ball nach 2,5 s?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\nIntegriere einfach von 0 bis 2,5, auch über die Nullstelle hinweg:\n\n~ [[∫ 0 bis 2,5]] (15 − 10t) dt = 6,25 m\n\nDas Fallen zählt von selbst negativ: 11,25 − 5 = 6,25.\n\n[[Klick]]\n\n**Was bedeutet es, dass [[∫ 0 bis 3]] (15 − 10t) dt = 0 ist?**\n\n[[Klick]]\n\nNach 3 s ist der Ball wieder an der Abwurfstelle.\n\n> **Ortsänderung: Wie weit bist du vom Ausgangspunkt entfernt?**\n> ~ [[∫ t₁ bis t₂]] v(t) dt\n> Eine Bewegung zurück (v < 0) zählt negativ. Darum integrierst du über Nullstellen von v **hinweg**. Bei Flächen musst du dort teilen.\n> Ist v nie negativ, ist die Ortsänderung auch der zurückgelegte Weg.",
     "graphs": [
      {
       "x": "t in s",
@@ -7773,8 +7773,8 @@
         "pos": "or"
        },
        {
-        "x": 3,
-        "n": "3",
+        "x": 2.5,
+        "n": "2,5",
         "pos": "or"
        }
       ],
@@ -7801,7 +7801,7 @@
          },
          {
           "von": 1.5,
-          "bis": 3,
+          "bis": 2.5,
           "farbe": "#e74c3c",
           "deck": 0.3
          }
@@ -7809,39 +7809,6 @@
        }
       ],
       "unter": "Grün: Der Ball fliegt hinauf (v > 0). Rot: Er fällt wieder hinunter (v < 0)."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Von der Beschleunigung zur Geschwindigkeit",
-    "text": "Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.\n\nZum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).\n\n[[Grafik 1]]\n\n**Wie schnell ist sie nach 4 s?**\n\n[[Klick]]\n\n**Zunahme der Geschwindigkeit:**\n\n~ [[∫ 0 bis 4]] (2 − 0,5t) dt = 4 m/s\n\n**Geschwindigkeit nach 4 s:**\n\n~ v(4) = v(0) + 4 = 3 + 4 = 7 m/s\n\nDas sind rund 25 km/h.\n\n> **Fläche unter dem Graphen**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung | m |\n> | a(t) | Änderung von v | m/s |",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "a in m/s²",
-      "xmin": 0,
-      "xmax": 5,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 2.5,
-      "ystep": 0.5,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "a(t) = 2 − 0,5t",
-        "f": "2-0.5*x",
-        "von": 0,
-        "bis": 4,
-        "fuell": {
-         "von": 0,
-         "bis": 4,
-         "farbe": "#2ecc71",
-         "deck": 0.35
-        }
-       }
-      ],
-      "unter": "Die Fläche unter dem a-t-Graphen ist die Zunahme der Geschwindigkeit."
      }
     ]
    },
@@ -7869,7 +7836,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
+    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ, über Nullstellen von v hinweg integrieren |\n| Integral ist 0 | wieder am Ausgangspunkt |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, bei einer Bewegung zurück Beträge addiert wie bei Flächen, Lösungen außerhalb des Zeitraums nicht verworfen."
    },
    {
     "typ": "aufgaben",
@@ -7877,7 +7844,7 @@
     "aufgaben": [
      "m7-wi-st-2aus5",
      "m7-wi-aufzug",
-     "m7-wi-st-zuord",
+     "m7-wi-st-roboter",
      "m7-wi-st-drohne"
     ]
    }

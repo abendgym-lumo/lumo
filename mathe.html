@@ -10751,19 +10751,18 @@ const BANK=[
  fb:['','Das ist die Änderung der Geschwindigkeit in m/s, kein Weg.','Das stimmt nur, wenn er die ganze Zeit mit v(6) fährt. Die Geschwindigkeit ändert sich aber.','Das Integral der Ableitung ist v(6) − v(2), die Änderung der Geschwindigkeit.','Das ist der Weg ab t = 0, nicht erst ab t = 2.'],
  hint:'Der Weg ist die Fläche unter dem Graphen von v im gefragten Zeitintervall.',
  lsg:'Der Weg zwischen t = 2 und t = 6 ist die Fläche unter dem Graphen von v in diesem Intervall:\ns = [[∫ 2 bis 6]] v(t) dt'},
-{id:'m7-wi-stein',typ:'tabelle',bild:'wurf-stein',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Stein nach oben geworfen',text:'Zum Zeitpunkt t = 0 wird ein Stein mit 20 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 20 − 10t (t in s, v in m/s).\nBerechne die Höhe über der Abwurfstelle nach 3 s und den Weg, den der Stein in diesen 3 s zurücklegt.',
- formel:true,tab:[['Höhe nach 3 s =','?15','m'],['zurückgelegter Weg =','?25','m']],gen:0,
- fb:['Die Höhe über der Abwurfstelle ist die Ortsänderung [[∫ 0 bis 3]] v(t) dt.','Bei t = 2 kehrt der Stein um. Teile dort und addiere die Beträge.'],
- fe:{0:[['25','Das ist der zurückgelegte Weg. Die Höhe ist die Ortsänderung, dabei zählt das Fallen negativ.']],1:[['15','Das ist die Ortsänderung. Der Stein ist 20 m hinauf und 5 m wieder hinunter geflogen.'],['20','Das ist nur der Weg hinauf bis t = 2. Dazu kommt das Stück hinunter.']]},
- hint:'Die Höhe ist das Integral von 0 bis 3. Wann ist der Stein oben (v = 0)? Für den Weg teilst du dort.',
- lsg:'Höhe nach 3 s = [[∫ 0 bis 3]] (20 − 10t) dt = 15 m\n\nHöchster Punkt: 20 − 10t = 0, also t = 2\nhinauf: [[∫ 0 bis 2]] (20 − 10t) dt = 20 m\nhinunter: [[∫ 2 bis 3]] (20 − 10t) dt = −5 m\nzurückgelegter Weg = 20 + 5 = 25 m'},
-{id:'m7-wi-zug',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Zug beschleunigt',text:'Zum Zeitpunkt t = 0 fährt ein Zug mit 10 m/s. Dann beschleunigt er 30 s lang mit a(t) = 0,6 − 0,02t (t in s, a in m/s²). Berechne, um wie viel seine Geschwindigkeit in diesen 30 s zunimmt und wie schnell er dann ist.',
- formel:true,tab:[['Zunahme =','?9','m/s'],['v(30) =','?19','m/s']],gen:0,
- fol:{1:'10+c0'},
- fb:['Die Zunahme ist [[∫ 0 bis 30]] a(t) dt, die Fläche unter dem a-t-Graphen.','Zum Zeitpunkt t = 0 fuhr der Zug schon 10 m/s.'],
- fe:{0:[['0','a(30) = 0 heißt nur: Am Ende beschleunigt der Zug nicht mehr. Gefragt ist die ganze Zunahme, das Integral von a.']],1:[['9','Das ist nur die Zunahme. Der Zug fuhr zum Zeitpunkt t = 0 schon 10 m/s.']]},
- hint:'Zunahme der Geschwindigkeit = Integral der Beschleunigung. Dann die Anfangsgeschwindigkeit dazuzählen.',
- lsg:'[[∫ 0 bis 30]] (0,6 − 0,02t) dt = 9 m/s\nv(30) = 10 + 9 = 19 m/s'},
+{id:'m7-wi-stein',typ:'tabelle',bild:'wurf-stein',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Stein nach oben geworfen',text:'Zum Zeitpunkt t = 0 wird ein Stein mit 20 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 20 − 10t (t in s, v in m/s).\nBerechne die größte Höhe des Steins über der Abwurfstelle und seine Höhe nach 3 s.',
+ formel:true,tab:[['größte Höhe =','?20','m'],['Höhe nach 3 s =','?15','m']],gen:0,
+ fb:['Am höchsten Punkt ist v(t) = 0, also t = 2. Integriere v von 0 bis 2.','Integriere v einfach von 0 bis 3. Das Fallen zählt von selbst negativ.'],
+ fe:{0:[['2','t = 2 ist der Zeitpunkt. Gefragt ist die Höhe, also [[∫ 0 bis 2]] v(t) dt.']],1:[['25','Du hast Steigen und Fallen beide positiv gezählt. Für die Höhe integrierst du einfach von 0 bis 3.'],['5','So weit ist der Stein schon wieder gefallen. Gefragt ist die Höhe über der Abwurfstelle.']]},
+ hint:'Wann ist der Stein oben (v = 0)? Die Höhe ist immer das Integral von 0 bis zum gefragten Zeitpunkt.',
+ lsg:'Höchster Punkt: 20 − 10t = 0, also t = 2\ngrößte Höhe = [[∫ 0 bis 2]] (20 − 10t) dt = 20 m\n\nHöhe nach 3 s = [[∫ 0 bis 3]] (20 − 10t) dt = 15 m\nDer Stein ist 20 m gestiegen und 5 m gefallen: 20 − 5 = 15'},
+{id:'m7-wi-zug',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1, AN 4.3',ti:'Zug beschleunigt',text:'Zum Zeitpunkt t = 0 fährt ein Zug mit 10 m/s. Dann beschleunigt er 30 s lang mit a(t) = 0,6 − 0,02t (t in s, a in m/s²). Berechne, wie schnell er nach diesen 30 s fährt.',
+ formel:true,tab:[['v(30) =','?19','m/s']],gen:0,
+ fb:['Integriere a und denk an die Anfangsgeschwindigkeit: Zum Zeitpunkt t = 0 fuhr der Zug schon 10 m/s.'],
+ fe:{0:[['9','Um 9 m/s nimmt die Geschwindigkeit zu. Der Zug fuhr zum Zeitpunkt t = 0 aber schon 10 m/s.'],['10','a(30) = 0 heißt nur: Am Ende beschleunigt der Zug nicht mehr. Bis dahin ist er schneller geworden.']]},
+ hint:'v ist eine Stammfunktion von a, und es gilt v(0) = 10. Oder: Berechne zuerst mit einem bestimmten Integral, um wie viel die Geschwindigkeit zunimmt.',
+ lsg:'Variante 1: unbestimmtes Integral und Anfangsbedingung\nv(t) = ∫ (0,6 − 0,02t) dt = 0,6t − 0,01t² + C\nv(0) = 10, also C = 10\nv(30) = 0,6 · 30 − 0,01 · 30² + 10 = 19 m/s\n\nVariante 2: Zunahme mit dem bestimmten Integral\nZunahme = [[∫ 0 bis 30]] (0,6 − 0,02t) dt = 9 m/s\nv(30) = 10 + 9 = 19 m/s'},
 {id:'m7-wi-bedeutung',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Ein Integral deuten',text:'Eine Läuferin läuft geradeaus, v(t) ist ihre Geschwindigkeit (t in s, v(t) in m/s). Es gilt [[∫ 10 bis 20]] v(t) dt = 52. Welche Aussage ist richtig?',
  opts:['Zwischen t = 10 s und t = 20 s legt sie 52 m zurück.','Nach 20 s hat sie insgesamt 52 m zurückgelegt.','Zwischen t = 10 s und t = 20 s nimmt ihre Geschwindigkeit um 52 m/s zu.','Ihre mittlere Geschwindigkeit zwischen t = 10 s und t = 20 s beträgt 52 m/s.','Nach 20 s läuft sie mit 52 m/s.'],
  fb:['','Das Integral beginnt bei t = 10, nicht bei 0. Über die ersten 10 s sagt es nichts.','Das wäre v(20) − v(10). Das Integral von v ist ein Weg.','Die mittlere Geschwindigkeit ist [[52 m | 10 s]] = 5,2 m/s.','Das Integral ist ein Weg in m, keine Geschwindigkeit.'],
@@ -10794,14 +10793,18 @@ const BANK=[
  paare:[['[[∫ 2 bis 5]] a(t) dt','Änderung der Geschwindigkeit zwischen t = 2 und t = 5'],['[[∫ 2 bis 5]] v(t) dt','Ortsänderung zwischen t = 2 und t = 5']],extra:['Beschleunigung zum Zeitpunkt t = 5','mittlere Geschwindigkeit zwischen t = 2 und t = 5'],
  hint:'Das Integral einer Änderungsrate ist die Änderung der Größe selbst.',
  lsg:'a ist die Änderungsrate von v: [[∫ 2 bis 5]] a(t) dt = v(5) − v(2), die Änderung der Geschwindigkeit.\nv ist die Änderungsrate des Orts: [[∫ 2 bis 5]] v(t) dt = s(5) − s(2), die Ortsänderung.\nDie mittlere Geschwindigkeit wäre [[1 | 3]] · [[∫ 2 bis 5]] v(t) dt.'},
+{id:'m7-wi-st-roboter',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Lagerroboter',text:'Ein Roboter fährt in einem Lager auf einer geraden Schiene hin und her. v(t) ist seine Geschwindigkeit (t in s, v(t) in m/s). Ordne den beiden Gleichungen jeweils ihre Bedeutung aus A bis D zu.',
+ paare:[['[[∫ 0 bis 8]] v(t) dt = 0','Nach 8 s ist der Roboter wieder am Ausgangspunkt.'],['v(8) = 0','Zum Zeitpunkt t = 8 steht der Roboter still.']],extra:['Der Roboter hat sich in den ersten 8 s nicht bewegt.','Der Roboter fährt 8 s lang mit derselben Geschwindigkeit.'],
+ hint:'Das Integral von v gibt an, wie weit der Roboter vom Ausgangspunkt entfernt ist.',
+ lsg:'[[∫ 0 bis 8]] v(t) dt = 0: Hin und zurück heben sich auf. Der Roboter ist wieder am Ausgangspunkt, bewegt hat er sich trotzdem.\nv(8) = 0: Seine Geschwindigkeit ist zum Zeitpunkt t = 8 null, er steht still.'},
 {id:'m7-wi-st-drohne',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.3',ti:'Drohne (Kontext)',
  text:'Eine Drohne befindet sich zum Zeitpunkt t = 0 in 10 m Höhe. In den nächsten 6 Sekunden beschreibt v(t) = 0,75t² − 6t + 9 ihre Geschwindigkeit in senkrechter Richtung (t in s, v(t) in m/s, nach oben positiv). Gib Ergebnisse mit Einheit an.',
  graph:{x:'t in s',y:'v in m/s',xmin:0,xmax:7,xticks:[],ymin:-4,ymax:10,yticks:[],stellen:[{x:2,n:'t₁',pos:'ur'},{x:6,n:'6',pos:'or'}],marken:[{x:0,y:9,t:'9',pos:'l'}],kurven:[{name:'v',f:'0.75*x^2-6*x+9',von:0,bis:6}]},teile:[
  {text:'Berechne die größte Höhe der Drohne in diesem Zeitraum.',f:'18',u:'',eh:'m',tol:0.002,pkt:1,lsg:'v(t) = 0,75 · (t² − 8t + 12) = 0,75 · (t − 2) · (t − 6), also v = 0 bei t = 2 und t = 6\nBis t = 2 steigt die Drohne (v > 0), danach sinkt sie bis t = 6.\n[[∫ 0 bis 2]] v(t) dt = 8\nHöhe bei t = 2: 10 + 8 = 18 m',err:[['8','8 m ist der Höhengewinn. Die Drohne startet in 10 m Höhe.'],['2','t = 2 ist der Zeitpunkt. Gefragt ist die Höhe.']]},
  {typ:'mc',text:'Es gilt [[∫ 0 bis 6]] v(t) dt = 0. Was bedeutet das im Sachzusammenhang?',opts:['Nach 6 s ist die Drohne wieder in 10 m Höhe.','Die Drohne legt in den 6 s keinen Weg zurück.','Nach 6 s steht die Drohne am Boden.','Die mittlere Geschwindigkeit der Drohne beträgt in diesen 6 s genau 6 m/s.'],fb:['','Sie steigt 8 m und sinkt 8 m. Das Integral ist die Ortsänderung, nicht der Weg.','Sie startet in 10 m Höhe. Ortsänderung 0 heißt: wieder in 10 m Höhe.','Die mittlere Geschwindigkeit ist [[1 | 6]] · 0 = 0 m/s.'],pkt:1,lsg:'Das Integral von v ist die Ortsänderung. Sie ist 0, also ist die Drohne nach 6 s wieder in der Ausgangshöhe von 10 m.'},
- {text:'Berechne den Weg, den die Drohne in den 6 Sekunden insgesamt zurücklegt.',f:'16',u:'',eh:'m',tol:0.002,pkt:1,lsg:'Steigen: [[∫ 0 bis 2]] v(t) dt = 8\nSinken: [[∫ 2 bis 6]] v(t) dt = −8\nWeg = |8| + |−8| = 16 m',err:[['0','0 ist die Ortsänderung. Beim Weg zählen Steigen und Sinken beide positiv.'],['8','Das ist nur das Steigen. Dazu kommt das Sinken.']]},
+ {text:'Berechne die Höhe der Drohne nach 4 Sekunden.',f:'14',u:'',eh:'m',tol:0.002,pkt:1,lsg:'Höhe = Anfangshöhe + Integral von v\n10 + [[∫ 0 bis 4]] v(t) dt = 10 + 4 = 14 m',err:[['4','4 m ist die Änderung der Höhe. Die Drohne startet in 10 m Höhe.'],['22','Das Sinken zählt negativ. Integriere einfach von 0 bis 4, auch über die Nullstelle hinweg.']]},
  {text:'Berechne die mittlere Geschwindigkeit der Drohne in den ersten 2 Sekunden.',f:'4',u:'',eh:'m/s',tol:0.002,pkt:1,lsg:'mittlere Geschwindigkeit = [[1 | 2]] · [[∫ 0 bis 2]] v(t) dt = [[8 | 2]] = 4 m/s',err:[['4.5','Das ist der Mittelwert von v(0) = 9 und v(2) = 0. Die Geschwindigkeit nimmt aber nicht gleichmäßig ab: Rechne Weg durch Zeit.'],['9','9 m/s ist die Geschwindigkeit bei t = 0.']]}],
- hint:'Höhe = Anfangshöhe + Ortsänderung. Für den Weg an der Nullstelle von v teilen.'},
+ hint:'Höhe = Anfangshöhe + Integral von v. Wann ist die Drohne ganz oben (v = 0)?'},
 /* --- Volumsintegrale (v-m7-volumsintegrale) --- */
 {id:'m7-vi-trog',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Pflanztrog',text:'Ein Pflanztrog ist 60 cm lang und 40 cm hoch. Nach oben wird er breiter: In der Höhe x ist er b(x) = 15 + 0,5x breit (x und b(x) in cm). Jeder waagrechte Querschnitt ist ein Rechteck. Berechne die Querschnittsfläche A(x) und das Volumen in cm³ und in Litern.',
  formel:true,tab:[['A(x) =','?T:x:60*(15+0.5*x)§900 + 30x'],['V =','?60000','cm³'],['V =','?60','Liter']],gen:0,
@@ -11377,17 +11380,17 @@ const BANK=[
  hint:'Fläche unter dem v-t-Graphen: m/s mal s = m.',
  lsg:'[[∫ 2 bis 6]] v(t) dt ist die Ortsänderung zwischen 2 s und 6 s in Metern. Fährt der Körper nicht zurück, ist das auch der zurückgelegte Weg.'},
 {id:'m7-pk-wi-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Umkehren',text:'Für die Geschwindigkeit v eines Körpers gilt: v(t) > 0 für 0 < t < 4 und v(t) < 0 für 4 < t ≤ 6. Welche zwei Aussagen sind richtig?',
- opts:['Zum Zeitpunkt t = 4 kehrt der Körper um.','Der zurückgelegte Weg im Zeitintervall [0; 6] ist [[∫ 0 bis 4]] v(t) dt − [[∫ 4 bis 6]] v(t) dt.','[[∫ 0 bis 6]] v(t) dt ist der zurückgelegte Weg im Zeitintervall [0; 6].','Zum Zeitpunkt t = 4 ist die Beschleunigung jedenfalls 0.','v′(4) gibt den Weg im Zeitintervall [0; 4] an.'],
- fb:['','','Das ist die Ortsänderung. Das Zurückfahren zählt dabei negativ.','v wechselt das Vorzeichen. Über die Beschleunigung v′(4) sagt das nichts.','v′(4) ist eine Beschleunigung.'],
+ opts:['Zum Zeitpunkt t = 4 kehrt der Körper um.','[[∫ 0 bis 6]] v(t) dt ist die Ortsänderung des Körpers im Zeitintervall [0; 6].','[[∫ 0 bis 6]] v(t) dt ist der zurückgelegte Weg im Zeitintervall [0; 6].','Zum Zeitpunkt t = 4 ist die Beschleunigung jedenfalls 0.','v′(4) gibt den Weg im Zeitintervall [0; 4] an.'],
+ fb:['','','Ab t = 4 fährt der Körper zurück, das zählt im Integral negativ. Nur wenn v nie negativ ist, ist das Integral der zurückgelegte Weg.','v wechselt das Vorzeichen. Über die Beschleunigung v′(4) sagt das nichts.','v′(4) ist eine Beschleunigung.'],
  hint:'v > 0: vorwärts, v < 0: zurück.',
- lsg:'Bei t = 4 wechselt v das Vorzeichen: Der Körper kehrt um ✓\nWeg: Hinweg plus Rückweg, also [[∫ 0 bis 4]] v(t) dt − [[∫ 4 bis 6]] v(t) dt ✓'},
-{id:'m7-pk-wi-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Was bedeutet das Integral?',text:'v(t) ist die Geschwindigkeit und a(t) die Beschleunigung eines Autos (t in s). Ordne den beiden Ausdrücken jeweils die richtige Bedeutung aus A bis D zu.',
- paare:[['[[∫ 0 bis 10]] a(t) dt','die Zunahme der Geschwindigkeit in den ersten 10 s'],['[[1 | 10]] · [[∫ 0 bis 10]] v(t) dt','die mittlere Geschwindigkeit in den ersten 10 s']],extra:['die Beschleunigung nach 10 s','die Geschwindigkeit nach 10 s'],
- hint:'Das Integral einer Änderungsrate ist die Änderung des Bestands.',
- lsg:'[[∫ 0 bis 10]] a(t) dt = v(10) − v(0): Zunahme der Geschwindigkeit\n[[1 | 10]] · [[∫ 0 bis 10]] v(t) dt: Weg durch Zeit = mittlere Geschwindigkeit'},
+ lsg:'Bei t = 4 wechselt v das Vorzeichen: Der Körper kehrt um ✓\n[[∫ 0 bis 6]] v(t) dt ist die Ortsänderung: Wie weit ist der Körper am Ende vom Ausgangspunkt entfernt? ✓'},
+{id:'m7-pk-wi-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Was bedeutet das Integral?',text:'v(t) ist die Geschwindigkeit eines Autos, das nur vorwärts fährt (t in s, v(t) in m/s). Ordne den beiden Ausdrücken jeweils die richtige Bedeutung aus A bis D zu.',
+ paare:[['[[∫ 0 bis 10]] v(t) dt','der Weg in den ersten 10 s'],['[[1 | 10]] · [[∫ 0 bis 10]] v(t) dt','die mittlere Geschwindigkeit in den ersten 10 s']],extra:['die Beschleunigung nach 10 s','die Geschwindigkeit nach 10 s'],
+ hint:'Das Integral von v ist ein Weg. Was bekommst du, wenn du durch die Zeit dividierst?',
+ lsg:'[[∫ 0 bis 10]] v(t) dt: Weg in den ersten 10 s\n[[1 | 10]] · [[∫ 0 bis 10]] v(t) dt: Weg durch Zeit = mittlere Geschwindigkeit'},
 {id:'m7-pk-wi-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Ortsänderung und Weg',text:'Ein Aufzug bewegt sich mit der Geschwindigkeit v(t) = 3 − 1,5t (t in s, v(t) in m/s, 0 ≤ t ≤ 4). Ergänze die Lücken so, dass eine richtige Aussage entsteht: Die Ortsänderung in den 4 Sekunden beträgt {{0 m|6 m|3 m}}, der zurückgelegte Weg {{6 m|0 m|12 m}}.',
  fb:['[[∫ 0 bis 4]] (3 − 1,5t) dt = 12 − 12 = 0: Der Aufzug ist wieder am Ausgangspunkt.','Bis t = 2 fährt er 3 m hinauf, danach 3 m hinunter.'],
- hint:'v(2) = 0: Dort kehrt der Aufzug um.',
+ hint:'v(2) = 0: Dort kehrt der Aufzug um. Beim zurückgelegten Weg zählen hinauf und hinunter beide positiv.',
  lsg:'Ortsänderung: [[∫ 0 bis 4]] v(t) dt = 0\nWeg: [[∫ 0 bis 2]] v(t) dt = 3 m hinauf, dann 3 m hinunter: 6 m'},
 {id:'m7-pk-wi-anfahren',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Ein Zug fährt an',text:'Ein Zug fährt aus dem Bahnhof. Seine Geschwindigkeit ist v(t) = 0,8t − 0,01t² (t in s, v(t) in m/s, 0 ≤ t ≤ 40). Berechne den Weg in den ersten 30 s und die Zeit, nach der er 200 m zurückgelegt hat (Technologie).',
  formel:true,tab:[['Weg in 30 s:','?270'],['200 m nach t ≈','?25,15']],gen:[0,0.05],
@@ -20611,9 +20614,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m7-wegintegrale",
   "m": 7,
   "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, neues Beispiel mit E-Bike, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
+  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Skizzen zum Wurf nach oben, Ausgangspunkt t = 0 immer angegeben, Bilder neben dem Text, Entfernung vom Ausgangspunkt statt zurückgelegter Weg, Parameteraufgabe im Selbsttest. Fassung 1: Radfahrerin mit konstanter Geschwindigkeit (Rechteck), Straßenbahn zwischen zwei Haltestellen mit Animation (die Fläche wächst wie der Weg), mittlere Geschwindigkeit, Wurf nach oben (Ortsänderung und zurückgelegter Weg), von der Beschleunigung zur Geschwindigkeit, Zeit gesucht, Selbsttest mit Drohne.",
   "titel": "Wegintegrale",
-  "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, Ortsänderung und zurückgelegter Weg, mittlere Geschwindigkeit, Geschwindigkeitsänderung aus der Beschleunigung (AN 4.3).",
+  "beschr": "Weg als Fläche unter dem Geschwindigkeit-Zeit-Graphen: konstant multiplizieren, veränderlich integrieren, mittlere Geschwindigkeit, Entfernung vom Ausgangspunkt bei Bewegungen hin und zurück (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
@@ -20714,7 +20717,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Hinauf und wieder hinunter",
-    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Nach 3 s wird er in derselben Höhe wieder gefangen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Wann ist der Ball am höchsten Punkt?**\n\n[[Klick]]\n\nAm höchsten Punkt ist seine Geschwindigkeit 0:\n\n~ 15 − 10t = 0 | + 10t\n~ 15 = 10t | : 10\n~ t = 1,5\n\n[[Zeig]]\n\nDanach ist v(t) negativ: Der Ball bewegt sich zurück, er fällt.\n\n[[Klick]]\n\n**Wie weit ist er hinauf und wie weit hinunter geflogen?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\n~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m\n\n~ [[∫ 1,5 bis 3]] (15 − 10t) dt = −11,25 m\n\n[[Klick]]\n\n> **Ortsänderung und zurückgelegter Weg**\n> **Ortsänderung:** [[∫ t₁ bis t₂]] v(t) dt. Eine Bewegung zurück (v < 0) zählt negativ.\n> **Zurückgelegter Weg:** nie über eine Nullstelle von v hinweg integrieren. Teile dort und addiere die Beträge der Teilintegrale.\n\n[[Klick]]\n\n**Beim Ball:** Die Ortsänderung ist 11,25 − 11,25 = 0 m, er ist wieder am Ausgangspunkt. Der zurückgelegte Weg ist 11,25 + 11,25 = 22,5 m.",
+    "text": "Zum Zeitpunkt t = 0 wird ein Ball mit 15 m/s senkrecht nach oben geworfen. Mit g ≈ 10 m/s² ist v(t) = 15 − 10t (t in s, v in m/s).\n\n[[Grafik 1]]\n\n**Wann ist der Ball am höchsten Punkt und wie hoch ist er dort?**\n\n[[Klick]]\n\nAm höchsten Punkt ist seine Geschwindigkeit 0:\n\n~ 15 − 10t = 0 | + 10t\n~ 15 = 10t | : 10\n~ t = 1,5\n\n[[Zeig]]\n\n[[Klick]]\n\n~ [[∫ 0 bis 1,5]] (15 − 10t) dt = 11,25 m\n\nDanach ist v(t) negativ: Der Ball fällt.\n\n[[Klick]]\n\n**Wie hoch ist der Ball nach 2,5 s?**\n\n[[Klick]]\n\n[[Bild wurf-ball]]\n\nIntegriere einfach von 0 bis 2,5, auch über die Nullstelle hinweg:\n\n~ [[∫ 0 bis 2,5]] (15 − 10t) dt = 6,25 m\n\nDas Fallen zählt von selbst negativ: 11,25 − 5 = 6,25.\n\n[[Klick]]\n\n**Was bedeutet es, dass [[∫ 0 bis 3]] (15 − 10t) dt = 0 ist?**\n\n[[Klick]]\n\nNach 3 s ist der Ball wieder an der Abwurfstelle.\n\n> **Ortsänderung: Wie weit bist du vom Ausgangspunkt entfernt?**\n> ~ [[∫ t₁ bis t₂]] v(t) dt\n> Eine Bewegung zurück (v < 0) zählt negativ. Darum integrierst du über Nullstellen von v **hinweg**. Bei Flächen musst du dort teilen.\n> Ist v nie negativ, ist die Ortsänderung auch der zurückgelegte Weg.",
     "graphs": [
      {
       "x": "t in s",
@@ -20735,8 +20738,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         "pos": "or"
        },
        {
-        "x": 3,
-        "n": "3",
+        "x": 2.5,
+        "n": "2,5",
         "pos": "or"
        }
       ],
@@ -20763,7 +20766,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
          },
          {
           "von": 1.5,
-          "bis": 3,
+          "bis": 2.5,
           "farbe": "#e74c3c",
           "deck": 0.3
          }
@@ -20771,39 +20774,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        }
       ],
       "unter": "Grün: Der Ball fliegt hinauf (v > 0). Rot: Er fällt wieder hinunter (v < 0)."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Von der Beschleunigung zur Geschwindigkeit",
-    "text": "Aus v′(t) = a(t) folgt: Die Fläche unter dem a-t-Graphen ist die Änderung der Geschwindigkeit.\n\nZum Zeitpunkt t = 0 fährt eine Frau mit dem E-Bike 3 m/s schnell. Dann beschleunigt sie 4 s lang mit a(t) = 2 − 0,5t (t in s, a in m/s²).\n\n[[Grafik 1]]\n\n**Wie schnell ist sie nach 4 s?**\n\n[[Klick]]\n\n**Zunahme der Geschwindigkeit:**\n\n~ [[∫ 0 bis 4]] (2 − 0,5t) dt = 4 m/s\n\n**Geschwindigkeit nach 4 s:**\n\n~ v(4) = v(0) + 4 = 3 + 4 = 7 m/s\n\nDas sind rund 25 km/h.\n\n> **Fläche unter dem Graphen**\n> | Graph | Fläche darunter | Einheit |\n> | v(t) | Ortsänderung | m |\n> | a(t) | Änderung von v | m/s |",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "a in m/s²",
-      "xmin": 0,
-      "xmax": 5,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 2.5,
-      "ystep": 0.5,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "a(t) = 2 − 0,5t",
-        "f": "2-0.5*x",
-        "von": 0,
-        "bis": 4,
-        "fuell": {
-         "von": 0,
-         "bis": 4,
-         "farbe": "#2ecc71",
-         "deck": 0.35
-        }
-       }
-      ],
-      "unter": "Die Fläche unter dem a-t-Graphen ist die Zunahme der Geschwindigkeit."
      }
     ]
    },
@@ -20831,7 +20801,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ |\n| zurückgelegter Weg | nie über eine Nullstelle von v integrieren: dort teilen, Beträge addieren |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Beschleunigung | [[∫ t₁ bis t₂]] a(t) dt = v(t₂) − v(t₁), Änderung der Geschwindigkeit |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, Ortsänderung und zurückgelegten Weg verwechselt, Lösungen außerhalb des Zeitraums nicht verworfen, a-t-Fläche als Weg gedeutet."
+    "text": "| Was? | Formel oder Regel |\n| v konstant (Unterstufe) | s = v · t, Rechteck im v-t-Diagramm |\n| v veränderlich | Ortsänderung = [[∫ t₁ bis t₂]] v(t) dt = s(t₂) − s(t₁), Fläche unter dem Graphen |\n| Bewegung zurück (v < 0) | zählt im Integral negativ, über Nullstellen von v hinweg integrieren |\n| Integral ist 0 | wieder am Ausgangspunkt |\n| mittlere Geschwindigkeit | [[1 | t₂ − t₁]] · [[∫ t₁ bis t₂]] v(t) dt |\n| Zeit gesucht | Integral mit b gleich dem Weg setzen, Lösungen prüfen |\n\n**Typische Fehler:** Nur v(t₂) − v(t₁) gerechnet statt des Integrals, bei einer Bewegung zurück Beträge addiert wie bei Flächen, Lösungen außerhalb des Zeitraums nicht verworfen."
    },
    {
     "typ": "aufgaben",
@@ -20839,7 +20809,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m7-wi-st-2aus5",
      "m7-wi-aufzug",
-     "m7-wi-st-zuord",
+     "m7-wi-st-roboter",
      "m7-wi-st-drohne"
     ]
    }
@@ -35022,7 +34992,7 @@ const BILDER={
    s+=maszPf(H,204,P,204,'#1e8449')+svgT((H+P)/2,196,'5 m',{s:21,b:1,a:'middle',c:'#1e8449'});
    s+=maszPf(H,254,Q,254,'#1e8449')+svgT((H+Q)/2,246,'s(5) = ?',{s:21,b:1,a:'middle',c:'#1e8449'});
    return s}},/*moped-schild*/
- 'wurf-ball':{neben:true,w:420,h:340,alt:'Ein Ball fliegt von der Abwurfstelle 11,25 m hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er 11,25 m hinunter bis zur Abwurfstelle.',unter:'Der Ball fliegt senkrecht. Zur besseren Übersicht sind Auf und Ab nebeneinander gezeichnet.',svg:()=>wurfBild({w:420,yE:300,auf:'11,25 m',ab:'11,25 m'})},
+ 'wurf-ball':{neben:true,w:460,h:340,alt:'Ein Ball fliegt von der Abwurfstelle 11,25 m hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er 5 m. Zum Zeitpunkt t = 2,5 ist er 6,25 m über der Abwurfstelle.',unter:'Der Ball fliegt senkrecht. Zur besseren Übersicht sind Auf und Ab nebeneinander gezeichnet.',svg:()=>wurfBild({w:460,yE:164,auf:'11,25 m',ab:'5 m',hoehe:'6,25 m',tE:'t = 2,5'})},
  'wurf-stein':{w:460,h:340,mw:400,alt:'Ein Stein fliegt von der Abwurfstelle hinauf bis zum höchsten Punkt, dort ist v = 0. Danach fällt er. Zum Zeitpunkt t = 3 ist er noch über der Abwurfstelle, gesucht ist seine Höhe.',unter:'Skizze: Auf und Ab sind nebeneinander gezeichnet.',svg:()=>wurfBild({w:460,yE:117,auf:'hinauf',ab:'',hoehe:'Höhe = ?',tE:'t = 3'})},
  weinglas:{neben:true,w:440,h:330,alt:'Ein Weinglas, innen 8 cm hoch. Vom tiefsten Punkt nach oben zeigt die x-Achse. Der Wein steht bis zur Höhe b, die gesucht ist.',unter:'Das Glas ist halb voll. Gesucht ist die Füllhöhe b.',svg:()=>glasBild({k:27,x0:212,h:8,b:5.657,f:x=>Math.sqrt(2*x),c:'#8e2446',hl:'8 cm'})},
  cocktailglas:{w:480,h:290,mw:380,alt:'Ein kegelförmiges Cocktailglas, innen 6 cm hoch. Von der Spitze nach oben zeigt die x-Achse. Der Cocktail steht bis zur Höhe b, die gesucht ist.',unter:'Skizze: gesucht ist die Füllhöhe b bei 100 cm³.',svg:()=>glasBild({k:22,x0:236,h:6,b:4.57,f:x=>x,c:'#e67e22',hl:'6 cm'})},
