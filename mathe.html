@@ -11113,7 +11113,7 @@ const BANK=[
  lsg:'vor 10 Uhr: 0 ≤ X ≤ 2, also [[∫ 0 bis 2]] f(x) dx\nnach 16 Uhr: 8 ≤ X ≤ 10, also [[∫ 8 bis 10]] f(x) dx\n[[∫ 0 bis 10]] f(x) dx = 1, und f(2) ist keine Wahrscheinlichkeit.'},
 {id:'m7-sz-st-akku',typ:'teile',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ2',gk:'WS 3.4',ti:'Akku eines E-Scooters (Kontext)',
  text:'Die Zeit X (in Stunden), die der Akku eines Leih-E-Scooters mit einer Ladung hält, hat die Dichtefunktion f(x) = c · (x − 2) · (8 − x) für 2 ≤ x ≤ 8, sonst f(x) = 0.',
- graph:{x:'x in h',y:'Dichte',xmin:0,xmax:10,xstep:1,ymin:0,ymax:0.3,ystep:0.05,kurven:[{name:'f',f:'(x-2)*(8-x)/36',von:2,bis:8}]},teile:[
+ graph:{x:'x in h',y:'Dichte',xmin:0,xmax:10,xstep:1,ymin:0,ymax:0.3,yticks:[],kurven:[{name:'f',f:'(x-2)*(8-x)/36',von:2,bis:8}]},teile:[
  {text:'Berechne c.',f:'1/36',u:'',tol:0.01,dez:4,pkt:1,lsg:'[[∫ 2 bis 8]] (x − 2) · (8 − x) dx = 36\n36c = 1\nc = [[1 | 36]] ≈ 0,0278',err:[['1/6','Das wäre die Höhe einer Gleichverteilung auf [2; 8]. Hier musst du das Integral gleich 1 setzen.'],['36','Das ist das Integral ohne c. Aus 36c = 1 folgt c = [[1 | 36]].']]},
  {text:'Berechne die Wahrscheinlichkeit, dass der Akku höchstens 3 Stunden hält.',f:'2/27',u:'',tol:0.01,pkt:1,lsg:'P(X ≤ 3) = [[∫ 2 bis 3]] [[1 | 36]] · (x − 2) · (8 − x) dx = [[2 | 27]] ≈ 0,074',err:[['5/36','Das ist f(3), keine Wahrscheinlichkeit. Gesucht ist die Fläche von 2 bis 3.'],['1/6','Das wäre bei einer Gleichverteilung richtig. Hier ist die Dichte am Anfang klein.']]},
  {typ:'mc',text:'Welche Aussage über P(X ≥ 7) ist richtig?',opts:['P(X ≥ 7) = P(X ≤ 3), weil der Graph von f symmetrisch zur Geraden x = 5 ist.','P(X ≥ 7) = 1 − P(X ≤ 3)','P(X ≥ 7) = f(7)','P(X ≥ 7) = 0, weil 7 nahe am Ende des Intervalls liegt.'],fb:['','1 − P(X ≤ 3) ist P(X > 3), die Fläche rechts von 3.','f(7) ist keine Wahrscheinlichkeit.','Zwischen 7 und 8 liegt noch Fläche unter dem Graphen.'],pkt:1,lsg:'(x − 2) · (8 − x) hat die Nullstellen 2 und 8, der Graph ist symmetrisch zu x = 5. 3 und 7 liegen gleich weit von 5 entfernt, also P(X ≥ 7) = P(X ≤ 3).'},
@@ -21411,7 +21411,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Trapeze statt Rechtecke",
-    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.",
+    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~~\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.\n> [[Skizze ni-trapez]]",
     "graphs": [
      {
       "x": "t in s",
@@ -21558,7 +21558,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten sind Flächen",
-    "text": "Alle Wartezeiten zwischen 0 und 10 Minuten sind gleich wahrscheinlich. X ist **gleichverteilt**.\n\n**Wie wahrscheinlich wartest du höchstens 3 Minuten?**\n\n[[Klick]]\n\nDas sind 3 von 10 Minuten:\n\n~ P(X ≤ 3) = [[3 | 10]] = 0,3\n\n**Wie kannst du das zeichnen?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAls Fläche. X liegt sicher zwischen 0 und 10, darum hat das ganze Rechteck die Fläche 1:\n\n~ 10 · Höhe = 1\n~ Höhe = 0,1\n\nGrün ist der Teil von 0 bis 3:\n\n~> P(X ≤ 3) = 3 · 0,1\n~ = 0,3\n\n**Wie wahrscheinlich wartest du genau 3 Minuten?**\n\n[[Klick]]\n\nGenau 3 heißt 3,000…, nicht den kleinsten Bruchteil einer Sekunde mehr oder weniger. Dieser Streifen hat die Breite 0:\n\n~> P(X = 3) = 0 · 0,1\n~ = 0\n\n> **Wahrscheinlichkeiten bei stetigen Zufallsvariablen**\n> Wahrscheinlichkeiten sind Flächen. Ein einzelner Wert hat die Wahrscheinlichkeit 0:\n> ~ P(X = a) = 0\n> Darum ist es egal, ob du < oder ≤ schreibst.",
+    "text": "Alle Wartezeiten zwischen 0 und 10 Minuten sind gleich wahrscheinlich. X ist **gleichverteilt**.\n\n**Wie wahrscheinlich wartest du höchstens 3 Minuten?**\n\n[[Klick]]\n\nDas sind 3 von 10 Minuten:\n\n~ P(X ≤ 3) = [[3 | 10]] = 0,3\n\n**Wie kannst du das zeichnen?**\n\n[[Klick]]\n\nAls Fläche. X liegt sicher zwischen 0 und 10, darum hat das ganze Rechteck die Fläche 1:\n\n~ 10 · Höhe = 1\n~ Höhe = 0,1\n\n[[Klick]]\n\n[[Grafik 1]]\n\nGrün ist der Teil von 0 bis 3:\n\n~> P(X ≤ 3) = 3 · 0,1\n~ = 0,3\n\n**Wie wahrscheinlich wartest du genau 3 Minuten?**\n\n[[Klick]]\n\nGenau 3 heißt 3,000…, nicht den kleinsten Bruchteil einer Sekunde mehr oder weniger. Dieser Streifen hat die Breite 0:\n\n~> P(X = 3) = 0 · 0,1\n~ = 0\n\n> **Wahrscheinlichkeiten bei stetigen Zufallsvariablen**\n> Wahrscheinlichkeiten sind Flächen. Ein einzelner Wert hat die Wahrscheinlichkeit 0:\n> ~ P(X = a) = 0\n> Darum ist es egal, ob du < oder ≤ schreibst.",
     "graphs": [
      {
       "x": "Wartezeit x in min",
@@ -21695,6 +21695,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "ymin": 0,
       "ymax": 1.2,
       "ystep": 0.5,
+      "yticks": [],
       "neben": true,
       "kurven": [
        {
@@ -22061,7 +22062,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "y": "Dichte",
       "xmin": 100,
       "xmax": 260,
-      "xstep": 20,
+      "xticks": [
+       180
+      ],
       "ymin": 0,
       "ymax": 0.025,
       "ystep": 0.005,
@@ -22120,7 +22123,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "y": "Dichte",
       "xmin": 960,
       "xmax": 1100,
-      "xstep": 40,
+      "xticks": [
+       1000
+      ],
       "ymin": 0,
       "ymax": 0.03,
       "ystep": 0.01,
@@ -22141,12 +22146,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        }
       ],
       "marken": [
-       {
-        "x": 1000,
-        "y": 0,
-        "t": "1000",
-        "pos": "o"
-       },
        {
         "x": 985,
         "y": 0.004,
@@ -35554,6 +35553,11 @@ BILDER['fb-zwischen']={w:280,h:156,mw:230,alt:'Zwischen a und b liegt der Graph 
  return`<polygon points="${fbLi(f,112,222).join(' ')} ${fbLi(g,112,222).reverse().join(' ')}" fill="#2ecc71" fill-opacity="0.35"/>`+fbAx(G,280,30)+svgL(112,f(112),112,Math.max(G,g(112)),'#333',1.8)+svgL(222,f(222),222,G,'#555',1.4,'4 3')+`<polyline points="${fbLi(f,58,244).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.6"/><polyline points="${fbLi(g,64,240).join(' ')}" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="8 5"/>`
  +svgT(162,84,'A',{s:20,b:1,a:'middle'})+svgT(97,G+20,'a',{s:18,b:1,a:'middle'})+svgT(222,G+20,'b',{s:18,b:1,a:'middle'})+svgT(196,28,'f',{s:18,b:1,c:'#1f4e9e',a:'middle'})+svgT(196,130,'g',{s:18,b:1,c:'#c0392b',a:'middle'})}};
 /* Ende patch512 */
+/* patch523: Skizze zur Trapezsumme */
+BILDER['ni-trapez']={w:420,h:160,mw:340,alt:'Zwei Bilder mit je einem Trapez. Links ist der Graph rechtsgekrümmt, das blaue Trapez liegt darunter, T ist zu klein. Rechts ist der Graph linksgekrümmt, das blaue Trapez ragt darüber hinaus, T ist zu groß.',svg:()=>{const G=124,teil=(X,h,t1,t2)=>{const f=x=>G-h((x-X-24)/140),a=X+24,b=X+164;
+ return`<polygon points="${a},${G} ${a},${f(a).toFixed(1)} ${b},${f(b).toFixed(1)} ${b},${G}" fill="#5dade2" fill-opacity="0.45" stroke="#1a5a8a" stroke-width="2"/>`+svgL(X+6,G,X+186,G,'#444',1.8)+maszEnd(X+194,G,0)+`<polyline points="${fbLi(f,X+14,X+174).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT((a+b)/2+16,G-22,'T',{s:20,b:1,a:'middle',c:'#1a5a8a'})+svgT(X+98,G+25,t1,{s:16,b:1,a:'middle'})};
+ return teil(2,t=>24+80*(2*t-t*t),'T zu klein')+teil(216,t=>24+80*t*t,'T zu groß')}};
+/* Ende patch523 */
 /* patch514: Skizzen zum Bauplatz */
 {const X=x=>34+x*4.6,Y=y=>150-y*3.3,f=x=>0.03*x*x+11,P=(a,b,g)=>Array.from({length:41},(_,i)=>{const x=a+(b-a)*i/40;return X(x).toFixed(1)+','+Y(g(x)).toFixed(1)}),
  bp=(kurz,alt,pts,x11)=>({w:200,h:172,mw:210,kurz,alt,svg:()=>`<polygon points="${pts()}" fill="#2ecc71" fill-opacity="0.45"/>`+svgL(X(0),Y(11),X(30),Y(11),'#777',1.5,'5 4')+svgL(X(30),Y(0),X(30),Y(38),'#777',1.5)+svgL(16,150,184,150,'#444',2)+maszEnd(194,150,0)+svgL(34,164,34,16,'#444',2)+maszEnd(34,6,-90)+`<polyline points="${P(0,30.6,f).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`+(x11?svgL(X(11),Y(0),X(11),Y(f(11)),'#777',1.5)+svgT(X(11),168,'11',{s:16,b:1,a:'middle'}):'')+svgT(28,Y(11)+5,'11',{s:16,b:1,a:'end'})+svgT(X(30),168,'30',{s:16,b:1,a:'middle'})+svgT(X(30)-16,24,'f',{s:18,b:1,c:'#1f4e9e',a:'middle'})}),

@@ -1822,6 +1822,7 @@ Verbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die 
 
 ~ 10 · [[4 + 6 | 2]] = 50
 ~ 10 · [[6 + 7 | 2]] = 65
+~~
 ~ 10 · [[7 + 6 | 2]] = 65
 ~ 10 · [[6 + 5 | 2]] = 55
 
@@ -1841,7 +1842,8 @@ Trapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 T
 > **Trapezsumme**
 > ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])
 > **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.
-> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.""", [g_gps])
+> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.
+> [[Skizze ni-trapez]]""", [g_gps])
 
 A('Übung 3', ['m7-ni-messwerte', 'm7-ni-kruemmung'])
 
@@ -1887,7 +1889,7 @@ g_paket2 = {'x': 'x in h nach 8 Uhr', 'y': 'Dichte', 'xmin': 0, 'xmax': 10, 'xst
             'kurven': [{'name': 'f', 'f': '0.006*x*(10-x)', 'von': 0, 'bis': 10, 'fuell': {'von': 4, 'bis': 6, 'farbe': GRUEN, 'deck': 0.45}}],
             'unter': 'Grün: Paket kommt zwischen 12 und 14 Uhr'}
 
-g_param9 = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'ymax': 1.2, 'ystep': 0.5, 'neben': True,
+g_param9 = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'ymax': 1.2, 'ystep': 0.5, 'yticks': [], 'neben': True,
             'kurven': [{'name': 'f', 'f': 'x^2/9', 'von': 0, 'bis': 3, 'fuell': {'von': 0, 'bis': 3, 'farbe': GRUEN, 'deck': 0.45}}],
             'marken': [{'x': 2.3, 'y': 0.2, 't': '1', 'punkt': False}],
             'unter': 'Die ganze Fläche muss 1 sein.'}
@@ -1925,12 +1927,14 @@ Das sind 3 von 10 Minuten:
 
 [[Klick]]
 
-[[Grafik 1]]
-
 Als Fläche. X liegt sicher zwischen 0 und 10, darum hat das ganze Rechteck die Fläche 1:
 
 ~ 10 · Höhe = 1
 ~ Höhe = 0,1
+
+[[Klick]]
+
+[[Grafik 1]]
 
 Grün ist der Teil von 0 bis 3:
 
@@ -2089,14 +2093,14 @@ g_premium = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xste
 g_schale = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005, 'neben': True,
             'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 156, 'fuell': {'von': 170, 'bis': 200, 'farbe': GRUEN, 'deck': 0.5}}],
             'unter': 'Gesucht: Fläche zwischen 170 g und 200 g'}
-g_geschenk = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005, 'neben': True,
+g_geschenk = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xticks': [180], 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005, 'neben': True,
               'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 37, 'fuell': {'von': 205.6, 'bis': 260, 'farbe': GRUEN, 'deck': 0.5}}],
               'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'k', 'pos': 'o'}],
               'unter': 'Gesucht: die Grenze k'}
 
-g_brot = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 960, 'xmax': 1100, 'xstep': 40, 'ymin': 0, 'ymax': 0.03, 'ystep': 0.01, 'neben': True,
+g_brot = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 960, 'xmax': 1100, 'xticks': [1000], 'ymin': 0, 'ymax': 0.03, 'ystep': 0.01, 'neben': True,
           'kurven': [{'name': 'f', 'f': 'normD(1030.8,15,x)', 'von': 960, 'bis': 1100, 'at': 140, 'fuell': {'von': 960, 'bis': 1000, 'farbe': GRUEN, 'deck': 0.6}}],
-          'marken': [{'x': 1000, 'y': 0, 't': '1000', 'pos': 'o'}, {'x': 985, 'y': 0.004, 't': '2 %', 'punkt': False}],
+          'marken': [{'x': 985, 'y': 0.004, 't': '2 %', 'punkt': False}],
           'unter': 'Links von 1 000 g liegen nur 2 % der Fläche.'}
 
 T('Worum geht es?', """Ein Obstbauer wiegt 1 000 Äpfel. Die meisten wiegen um die 180 g, sehr leichte und sehr schwere sind selten.

@@ -8432,7 +8432,7 @@
    {
     "typ": "text",
     "titel": "Trapeze statt Rechtecke",
-    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.",
+    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~~\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.\n> [[Skizze ni-trapez]]",
     "graphs": [
      {
       "x": "t in s",
@@ -8579,7 +8579,7 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten sind Flächen",
-    "text": "Alle Wartezeiten zwischen 0 und 10 Minuten sind gleich wahrscheinlich. X ist **gleichverteilt**.\n\n**Wie wahrscheinlich wartest du höchstens 3 Minuten?**\n\n[[Klick]]\n\nDas sind 3 von 10 Minuten:\n\n~ P(X ≤ 3) = [[3 | 10]] = 0,3\n\n**Wie kannst du das zeichnen?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAls Fläche. X liegt sicher zwischen 0 und 10, darum hat das ganze Rechteck die Fläche 1:\n\n~ 10 · Höhe = 1\n~ Höhe = 0,1\n\nGrün ist der Teil von 0 bis 3:\n\n~> P(X ≤ 3) = 3 · 0,1\n~ = 0,3\n\n**Wie wahrscheinlich wartest du genau 3 Minuten?**\n\n[[Klick]]\n\nGenau 3 heißt 3,000…, nicht den kleinsten Bruchteil einer Sekunde mehr oder weniger. Dieser Streifen hat die Breite 0:\n\n~> P(X = 3) = 0 · 0,1\n~ = 0\n\n> **Wahrscheinlichkeiten bei stetigen Zufallsvariablen**\n> Wahrscheinlichkeiten sind Flächen. Ein einzelner Wert hat die Wahrscheinlichkeit 0:\n> ~ P(X = a) = 0\n> Darum ist es egal, ob du < oder ≤ schreibst.",
+    "text": "Alle Wartezeiten zwischen 0 und 10 Minuten sind gleich wahrscheinlich. X ist **gleichverteilt**.\n\n**Wie wahrscheinlich wartest du höchstens 3 Minuten?**\n\n[[Klick]]\n\nDas sind 3 von 10 Minuten:\n\n~ P(X ≤ 3) = [[3 | 10]] = 0,3\n\n**Wie kannst du das zeichnen?**\n\n[[Klick]]\n\nAls Fläche. X liegt sicher zwischen 0 und 10, darum hat das ganze Rechteck die Fläche 1:\n\n~ 10 · Höhe = 1\n~ Höhe = 0,1\n\n[[Klick]]\n\n[[Grafik 1]]\n\nGrün ist der Teil von 0 bis 3:\n\n~> P(X ≤ 3) = 3 · 0,1\n~ = 0,3\n\n**Wie wahrscheinlich wartest du genau 3 Minuten?**\n\n[[Klick]]\n\nGenau 3 heißt 3,000…, nicht den kleinsten Bruchteil einer Sekunde mehr oder weniger. Dieser Streifen hat die Breite 0:\n\n~> P(X = 3) = 0 · 0,1\n~ = 0\n\n> **Wahrscheinlichkeiten bei stetigen Zufallsvariablen**\n> Wahrscheinlichkeiten sind Flächen. Ein einzelner Wert hat die Wahrscheinlichkeit 0:\n> ~ P(X = a) = 0\n> Darum ist es egal, ob du < oder ≤ schreibst.",
     "graphs": [
      {
       "x": "Wartezeit x in min",
@@ -8716,6 +8716,7 @@
       "ymin": 0,
       "ymax": 1.2,
       "ystep": 0.5,
+      "yticks": [],
       "neben": true,
       "kurven": [
        {
@@ -9082,7 +9083,9 @@
       "y": "Dichte",
       "xmin": 100,
       "xmax": 260,
-      "xstep": 20,
+      "xticks": [
+       180
+      ],
       "ymin": 0,
       "ymax": 0.025,
       "ystep": 0.005,
@@ -9141,7 +9144,9 @@
       "y": "Dichte",
       "xmin": 960,
       "xmax": 1100,
-      "xstep": 40,
+      "xticks": [
+       1000
+      ],
       "ymin": 0,
       "ymax": 0.03,
       "ystep": 0.01,
@@ -9162,12 +9167,6 @@
        }
       ],
       "marken": [
-       {
-        "x": 1000,
-        "y": 0,
-        "t": "1000",
-        "pos": "o"
-       },
        {
         "x": 985,
         "y": 0.004,
