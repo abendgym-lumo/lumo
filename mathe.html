@@ -896,6 +896,7 @@ function graphSVG(g,vals,opt){
     if(F.zu){const z=[];for(let j=160;j>=0;j--){const x=a+(b-a)*j/160;let y;try{y=ev(F.zu,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))z.push(X(x).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,y))).toFixed(1))}r0='';r1=' '+z.join(' ')}
     if(q.length)o+=`<polygon points="${r0}${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')}${r1}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
   /*kasten*/if(g.kasten){const k=g.kasten,a=X(k.x[0]),b=X(k.x[1]),c=Y(k.y[1]),d=Y(k.y[0]);o+=`<rect x="${a.toFixed(1)}" y="${c.toFixed(1)}" width="${(b-a).toFixed(1)}" height="${(d-c).toFixed(1)}" fill="#cfa9ec" fill-opacity=".9" stroke="#6a1b9a" stroke-width="2.4"/>`;
+    if(k.t){const u=t=>`<text x="${((a+b)/2).toFixed(1)}" y="${((c+d)/2+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a148c">${esc(t)}</text>`;o+=k.z?`<g class="gz2" data-z="${k.z}" visibility="hidden">${u(k.t)}</g><g class="gz1">${u('?')}</g>`:u(k.t)}
     LBL.unshift({t:k.tx,s:14,col:'#6a1b9a',c:[[(a+b)/2,d+15,'middle']]},{t:k.ty,s:14,col:'#6a1b9a',c:[[b+6,(c+d)/2+5,'start']]})}/*kasten-ende*/
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
@@ -21105,7 +21106,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         15
        ],
        "tx": "2 min",
-       "ty": "5 L/min"
+       "ty": "5 L/min",
+       "t": "10 L"
       },
       "unter": "Die blaue Fläche ist das Wasser, das dazukommt. Ein Kästchen ist 2 min · 5 L/min = 10 L."
      }
@@ -21114,7 +21116,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Schau auf die Einheit",
-    "text": "Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).\n\n[[Grafik 1]]\n\n**Was bedeutet die Fläche unter dem Graphen?**\n\n[[Klick]]\n\nSchau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:\n\n~ 0,5 h · 500 mA = 250 mAh\n\nDie Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.\n\n[[Klick]]\n\n**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:\n\n~ 16 · 250 = 4 000 mAh\n\n[[Klick]]\n\n> **Matura-Tipp: Schau auf die Einheit**\n> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.\n> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.\n> | y-Achse | x-Achse | Fläche |\n> | m/s | s | m (Weg) |\n> | kW | h | kWh (Energie) |\n> | N | m | N · m = J (Arbeit) |\n> | L/min | min | L (Wasser­menge) |\n> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.",
+    "text": "Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).\n\n[[Grafik 1]]\n\n**Was bedeutet die Fläche unter dem Graphen?**\n\n[[Klick]]\n\nSchau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:\n\n~ 0,5 h · 500 mA = 250 mAh\n\n[[Zeig]]\n\nDie Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.\n\n[[Klick]]\n\n**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:\n\n~ 16 · 250 = 4 000 mAh\n\n[[Klick]]\n\n> **Matura-Tipp: Schau auf die Einheit**\n> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.\n> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.\n> | y-Achse | x-Achse | Fläche |\n> | m/s | s | m (Weg) |\n> | kW | h | kWh (Energie) |\n> | N | m | N · m = J (Arbeit) |\n> | L/min | min | L (Wasser­menge) |\n> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.",
     "graphs": [
      {
       "x": "t in h",
@@ -21165,7 +21167,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         1000
        ],
        "tx": "0,5 h",
-       "ty": "500 mA"
+       "ty": "500 mA",
+       "t": "250 mAh",
+       "z": 1
       },
       "unter": "Stromstärke beim Laden eines Handys (vereinfacht)"
      }

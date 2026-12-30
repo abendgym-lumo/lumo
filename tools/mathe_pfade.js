@@ -8116,7 +8116,8 @@
         15
        ],
        "tx": "2 min",
-       "ty": "5 L/min"
+       "ty": "5 L/min",
+       "t": "10 L"
       },
       "unter": "Die blaue Fläche ist das Wasser, das dazukommt. Ein Kästchen ist 2 min · 5 L/min = 10 L."
      }
@@ -8125,7 +8126,7 @@
    {
     "typ": "text",
     "titel": "Schau auf die Einheit",
-    "text": "Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).\n\n[[Grafik 1]]\n\n**Was bedeutet die Fläche unter dem Graphen?**\n\n[[Klick]]\n\nSchau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:\n\n~ 0,5 h · 500 mA = 250 mAh\n\nDie Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.\n\n[[Klick]]\n\n**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:\n\n~ 16 · 250 = 4 000 mAh\n\n[[Klick]]\n\n> **Matura-Tipp: Schau auf die Einheit**\n> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.\n> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.\n> | y-Achse | x-Achse | Fläche |\n> | m/s | s | m (Weg) |\n> | kW | h | kWh (Energie) |\n> | N | m | N · m = J (Arbeit) |\n> | L/min | min | L (Wasser­menge) |\n> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.",
+    "text": "Ein leerer Handy-Akku wird geladen. Das Diagramm zeigt die Stromstärke I (t in h, I in mA).\n\n[[Grafik 1]]\n\n**Was bedeutet die Fläche unter dem Graphen?**\n\n[[Klick]]\n\nSchau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:\n\n~ 0,5 h · 500 mA = 250 mAh\n\n[[Zeig]]\n\nDie Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.\n\n[[Klick]]\n\n**Wie viel ist das?** Unter dem Graphen liegen 16 Kästchen:\n\n~ 16 · 250 = 4 000 mAh\n\n[[Klick]]\n\n> **Matura-Tipp: Schau auf die Einheit**\n> **Rate:** Die Einheit ist meist „pro Zeit“, z. B. L/min, m/s oder W = J/s.\n> **Fläche:** Einheiten der Achsen multiplizieren. **Steigung:** Einheiten dividieren.\n> | y-Achse | x-Achse | Fläche |\n> | m/s | s | m (Weg) |\n> | kW | h | kWh (Energie) |\n> | N | m | N · m = J (Arbeit) |\n> | L/min | min | L (Wasser­menge) |\n> Beim Ankreuzen fallen damit oft gleich mehrere Antworten weg.",
     "graphs": [
      {
       "x": "t in h",
@@ -8176,7 +8177,9 @@
         1000
        ],
        "tx": "0,5 h",
-       "ty": "500 mA"
+       "ty": "500 mA",
+       "t": "250 mAh",
+       "z": 1
       },
       "unter": "Stromstärke beim Laden eines Handys (vereinfacht)"
      }

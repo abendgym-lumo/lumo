@@ -896,6 +896,7 @@ function graphSVG(g,vals,opt){
     if(F.zu){const z=[];for(let j=160;j>=0;j--){const x=a+(b-a)*j/160;let y;try{y=ev(F.zu,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))z.push(X(x).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,y))).toFixed(1))}r0='';r1=' '+z.join(' ')}
     if(q.length)o+=`<polygon points="${r0}${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')}${r1}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
   /*kasten*/if(g.kasten){const k=g.kasten,a=X(k.x[0]),b=X(k.x[1]),c=Y(k.y[1]),d=Y(k.y[0]);o+=`<rect x="${a.toFixed(1)}" y="${c.toFixed(1)}" width="${(b-a).toFixed(1)}" height="${(d-c).toFixed(1)}" fill="#cfa9ec" fill-opacity=".9" stroke="#6a1b9a" stroke-width="2.4"/>`;
+    if(k.t){const u=t=>`<text x="${((a+b)/2).toFixed(1)}" y="${((c+d)/2+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a148c">${esc(t)}</text>`;o+=k.z?`<g class="gz2" data-z="${k.z}" visibility="hidden">${u(k.t)}</g><g class="gz1">${u('?')}</g>`:u(k.t)}
     LBL.unshift({t:k.tx,s:14,col:'#6a1b9a',c:[[(a+b)/2,d+15,'middle']]},{t:k.ty,s:14,col:'#6a1b9a',c:[[b+6,(c+d)/2+5,'start']]})}/*kasten-ende*/
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}

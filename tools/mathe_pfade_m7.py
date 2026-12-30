@@ -1446,12 +1446,12 @@ g_feder = {'x': 's in m', 'y': 'F in N', 'xmin': 0, 'xmax': 0.6, 'xstep': 0.1, '
            'neben': True, 'unter': 'Die nötige Kraft wächst gleichmäßig mit der Dehnung s.'}
 g_regen = {'x': 't in min', 'y': 'z in L/min', 'xmin': 0, 'xmax': 22, 'xstep': 2, 'ymin': 0, 'ymax': 35, 'ystep': 5, 'neben': True,
            'kurven': [{'name': 'z', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 20, 'fuell': {'von': 0, 'bis': 20, 'farbe': '#5dade2', 'deck': 0.5}}],
-           'kasten': {'x': [8, 10], 'y': [10, 15], 'tx': '2 min', 'ty': '5 L/min'},
+           'kasten': {'x': [8, 10], 'y': [10, 15], 'tx': '2 min', 'ty': '5 L/min', 't': '10 L'},
            'unter': 'Die blaue Fläche ist das Wasser, das dazukommt. Ein Kästchen ist 2 min · 5 L/min = 10 L.'}
 g_handy = {'x': 't in h', 'y': 'I in mA', 'xmin': 0, 'xmax': 3, 'xstep': 0.5, 'ymin': 0, 'ymax': 2500, 'ystep': 500, 'neben': True,
            'kurven': [{'f': '2000', 'von': 0, 'bis': 1.5, 'farbe': '#1f4e9e', 'strich': '', 'fuell': {'von': 0, 'bis': 1.5, 'farbe': '#2ecc71', 'deck': 0.36}},
                       {'name': 'I', 'f': '5000-2000*x', 'von': 1.5, 'bis': 2.5, 'farbe': '#1f4e9e', 'strich': '', 'fuell': {'von': 1.5, 'bis': 2.5, 'farbe': '#2ecc71', 'deck': 0.36}}],
-           'kasten': {'x': [0.5, 1], 'y': [500, 1000], 'tx': '0,5 h', 'ty': '500 mA'},
+           'kasten': {'x': [0.5, 1], 'y': [500, 1000], 'tx': '0,5 h', 'ty': '500 mA', 't': '250 mAh', 'z': 1},
            'unter': 'Stromstärke beim Laden eines Handys (vereinfacht)'}
 g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25, 'neben': True,
           'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
@@ -1589,6 +1589,8 @@ T('Schau auf die Einheit', """Ein leerer Handy-Akku wird geladen. Das Diagramm z
 Schau dir ein Kästchen an. Es ist 0,5 h breit und 500 mA hoch:
 
 ~ 0,5 h · 500 mA = 250 mAh
+
+[[Zeig]]
 
 Die Einheit mAh kennst du vom Akku. Die Fläche ist also die **Ladung**, die in den Akku fließt.
 
