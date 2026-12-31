@@ -115,7 +115,8 @@ function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
   return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
-    .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`); /* „k < 1“ bricht nicht um */
+    .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`) /* „k < 1“ bricht nicht um */
+    .replace(/class="pgraph graph bild" data-bild="([^"]+)"/g, (m, n) => BILDER[n]?.dneben ? m.replace('pgraph', 'pgraph gneben') : m); /* dneben: Zeichnung nur im Druck am rechten Rand, die Rechnung daneben */
 }
 /* Bildtexte ohne Bedienungshinweise (Zieh …, Drück …) */
 const SK_BEDIENUNG = /^(\*\*)?(Klick|Drück|Gib|Verändere|Stell|Schalte|Zieh|Nimm|Fahr|Wähl|Probier|Vergleiche|Ändere|Schieb|Tippe|Zeichne|Verbinde|Beobachte|Leg|Mit den? Regler|Mit dem Knopf|Probierfeld|Oben die Personen)|\?$|Regler|Knopf|Knöpfe|\bdrück|\bzieh/;
@@ -158,6 +159,7 @@ function skFoto(n) {
       a.init(box);
       [].concat(f.k || []).forEach(k => { const b = [...box.querySelectorAll('button')].find(b => b.textContent.replace(/\s/g, ' ').includes(k)); if (b) b.click(); });
       (f.sl || []).forEach((v, j) => { const e = box.querySelectorAll('input[type=range]')[j]; if (v != null && e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } });
+      if (f.zeit != null) box.querySelectorAll('.par-g').forEach(e => e._phZeit && e._phZeit(f.zeit));
       Math.random = rnd; window.matchMedia = mm;
       await new Promise(r => setTimeout(r, f.ms || 150));
       return [...box.querySelectorAll('canvas,svg')].filter(e => !e.closest('.anim-ctl,button') && !e.parentElement.closest('svg') && e.getBoundingClientRect().width > 120)
@@ -383,19 +385,21 @@ function skAusgleich(b) {
     }
     return { n: m.n, akt };
   };
+  /* Physik: auch dann nachrücken lassen, wenn keine ganze Seite wegfällt, sonst bleibt vor großen Bildern ein halbes Blatt leer (Johannes, 30.12.: „Platzeinteilung optimieren“) */
+  const voll = window.LZFACH === 'Physik', lage = x => voll ? x.v.reduce((a, c) => a + c, 0) : 0;
   const alt = mess().n; let r = { n: alt, akt: [], z: 1 };
   if (alt > 1) {
     let summe = 0; { const m = mess(); for (let p = 0; p < m.n; p++) summe += SK_H - frei(p, m); }
     if (basis) b.classList.remove(basis);
     for (const z of [1, .96]) {
       if (summe * z * .9 > (alt - 1) * SK_H) continue; /* so viel Platz ist auf den Seiten gar nicht frei */
-      zoom(z); r = { ...lauf(), z }; if (r.n < alt || (z === 1 && basis && r.n === alt)) break;
+      zoom(z); r = { ...lauf(), z }; if (r.n < alt || (z === 1 && (basis || voll) && r.n === alt)) break;
       setz(leer, 0); r = { n: alt, akt: [], z: 1 }; zoom(1);
     }
     if (!r.akt.length && r.z === 1 && basis) b.classList.add(basis);
     /* Verkleinert bleibt nur, was wirklich nötig ist */
-    const t1 = mess().t;
-    for (const L of [...r.akt].reverse()) for (let k = 0; k < L.st; k++) { setz(L, k); const x = mess(); if (x.n <= r.n && x.t <= t1) { L.st = k; break; } setz(L, L.st); }
+    const m1 = mess(), t1 = m1.t, l1 = lage(m1);
+    for (const L of [...r.akt].reverse()) for (let k = 0; k < L.st; k++) { setz(L, k); const x = mess(); if (x.n <= r.n && x.t <= t1 && lage(x) <= l1) { L.st = k; break; } setz(L, L.st); }
   }
   /* freien Rest einer Seite auf ihre Schreibflächen über die ganze Breite verteilen, höchstens doppelte Höhe */
   const m = mess(), breit = G.map((g, i) => ({ g, p: m.g[i] })).filter(x => x.g.e.offsetWidth > 100 * SK_MM), Z = [];

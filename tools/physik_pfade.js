@@ -1416,5 +1416,2378 @@
     "text": "> | Begriff | Das Wichtigste |\n> | Radioaktivität | instabile Kerne wandeln sich von selbst um und senden Strahlung aus |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | β⁻: Elektronen (Neutron → Proton), β⁺: Positronen (Proton → Neutron); Aluminium hält sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |\n> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 6 mSv pro Jahr, am meisten durch Radon |\n> | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
    }
   ]
+ },
+ {
+  "id": "v-ph1-grundlagen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Grundlagen: Größen, Einheiten und Vektoren",
+  "beschr": "Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Physik misst: Größen und Einheiten",
+    "text": "**„Das Auto fährt 80.“ Ist das eine physikalische Angabe?** Was glaubst du: Was fehlt da?\n\n[[Klick]]\n\nDie **Einheit**. Ohne sie weiß niemand, was gemeint ist:\n\n| 80 … | … ist ungefähr so schnell wie |\n| 80 km/h | [[+]] ein Auto auf der Landstraße |\n| 80 m/s | [[+]] ein Rennwagen in der Formel 1 |\n\n[[Klick]]\n\n> **Physikalische Größe = Zahlenwert · Einheit**\n> [[Skizze ph-mb-groesse]]\n\n[[Klick]]\n\nSieben **Basiseinheiten** reichen für die ganze Physik. Die wichtigsten für uns:\n\n| Größe | Formel­zeichen | Basis­einheit |\n| Länge, Weg | l, s | [[+]] Meter (m) |\n| Zeit | t | [[+]] Sekunde (s) |\n| Masse | m | [[+]] Kilogramm (kg) |\n| Stromstärke | I | [[+]] Ampere (A) |\n| Temperatur | T | [[+]] Kelvin (K) |\n\n[[Klick]]\n\nAlle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s². Sie kommen dran, sobald wir sie brauchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsilben und Umrechnen",
+    "text": "**Ein Kraftwerk leistet 1 000 000 000 Watt, ein Haar ist 0,000 1 m dick.** Wer will so viele Nullen schreiben? Dafür gibt es **Vorsilben**:\n\n| Vorsilbe | Faktor | Beispiel |\n| G (Giga) | 10⁹ | [[+]] 1 GW = 1 000 000 000 W |\n| M (Mega) | 10⁶ | [[+]] 1 MW = 1 000 000 W |\n| k (Kilo) | 10³ | [[+]] 1 km = 1000 m |\n| m (Milli) | 10⁻³ | [[+]] 1000 mm = 1 m |\n| µ (Mikro) | 10⁻⁶ | [[+]] 1000 µm = 1 mm |\n| n (Nano) | 10⁻⁹ | [[+]] 1000 nm = 1 µm |\n\n[[Klick]]\n\n**Umrechnen** heißt: die Vorsilbe durch ihren Faktor ersetzen.\n\n**2,5 km in m:**\n\n~ s = 2,5 ⟦k⟧m [[+]] = 2,5 · ⟦1000⟧ m [[+]] = 2500 m\n\n**350 g in kg:**\n\n~ m = 350 g [[+]] = [[350 | 1000]] kg [[+]] = 0,35 kg\n\n[[Klick]]\n\nBei der **Zeit** geht es nicht mit 1000, sondern mit 60. **3 Stunden in Sekunden:**\n\n~ 1 h = 60 · 60 s [[+]] = 3600 s\n~ t = 3 · 3600 s [[+]] = 10 800 s"
+   },
+   {
+    "typ": "text",
+    "titel": "Von m/s zu km/h",
+    "text": "**Tom geht 1 m in jeder Sekunde. Wie weit kommt er in einer Stunde?** Schätze zuerst, dann lass ihn losgehen.\n\n[[Animation kmh]]\n\n[[Klick]]\n\nEine Minute hat 60 Sekunden, eine Stunde hat 60 Minuten. Also zweimal mal 60:\n\n| Zeit | Weg bei 1 m/s |\n| 1 s | [[+]] 1 m |\n| 1 min | [[+]] 60 · 1 m = 60 m |\n| 1 h | [[+]] 60 · 60 m = 3600 m |\n\n[[Klick]]\n\nIn einer Stunde schafft er 3600 m, das sind 3,6 km. Also:\n\n~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n**Und 10 m/s?** Zehnmal so schnell, zehnmal so weit in jeder Stunde:\n\n~ 10 m/s = 10 · 3,6 km/h [[+]] = 36 km/h\n\n[[Klick]]\n\n**Umgekehrt: 72 km/h in m/s.** Wie weit kommt das Auto in einer Sekunde?\n\n~ Δs = 72 km [[+]] = 72 000 m\n~ Δt = 1 h [[+]] = 3600 s\n~ v = [[Δs | Δt]] [[+]] = [[72 000 m | 3600 s]] [[+]] = 20 m/s\n\nKürzer geht es mit 3,6:\n\n~ 72 : 3,6 = 20\n\n[[Klick]]\n\n> **1 m/s = 3,6 km/h**\n> [[Skizze ph-mb-kmh]]\n> **Kontrolle:** Die Zahl bei km/h ist immer die größere.\n\n[[Klick]]\n\n**Diese Paare begegnen dir oft.** Rechne im Kopf:\n\n| | in m/s | in km/h |\n| Rad | 5 | [[+]] 18 |\n| Auto in der Siedlung | 10 | [[+]] 36 |\n| Auto auf der Landstraße | [[+]] 20 | 72 |\n| Auto auf der Autobahn | [[+]] 30 | 108 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Einheiten umrechnen",
+    "aufgaben": [
+     "g-vorsilben",
+     "ph1-gl-kmh-linie-tab",
+     "ph1-gl-kmh-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie genau ist eine Messung?",
+    "text": "**Tom läuft 20 m, fünf Freunde stoppen gleichzeitig mit der Handstoppuhr. Zeigen alle Uhren dieselbe Zeit?**\n\n[[Animation stopper]]\n\n| | Was glaubst du? |\n| A | Ja, es ist ja derselbe Lauf. |\n| B | Nein, und vier der fünf haben falsch gestoppt. |\n| C | Nein, das ist bei jeder Messung so. |\n\n[[Klick]]\n\n**C.** Niemand drückt genau im richtigen Moment. Verlässlicher als eine einzelne Uhr ist der **Mittelwert**:\n\n| | Mia | Ali | Eva | Jan | Lea |\n| t in s | [[+]] 3,4 | [[+]] 3,2 | [[+]] 3,5 | [[+]] 3,3 | [[+]] 3,6 |\n\n[[Klick]]\n\n~ Summe = (3,4 + 3,2 + 3,5 + 3,3 + 3,6) s [[+]] = 17,0 s\n~ Mittelwert = [[Summe | Anzahl]] [[+]] = [[17,0 s | 5]] [[+]] = 3,4 s\n\n[[Klick]]\n\n**Und beim Lineal? Wie lang ist dieser Bleistift?**\n\n[[Bild ph-ablesen]]\n\n| | Ablesung |\n| ganze cm | [[+]] 7 cm |\n| mm-Striche davor | [[+]] 3, also 7,3 cm |\n| dazwischen geschätzt | [[+]] eine halbe Teilung, 0,05 cm |\n| Ergebnis | [[+]] **7,35 cm** |\n\n[[Klick]]\n\n> **Jede Messung hat eine Unsicherheit.**\n> **Skala:** auf eine halbe Teilung genau schätzen, nicht mehr Stellen anschreiben.\n> **Mehrmals messen** und den Mittelwert nehmen.\n\n[[Klick]]\n\n> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Es fällt ohne Vorwarnung, du greifst zu. Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?\n> | gefallen um | 5 cm | 11 cm | 20 cm |\n> | Reaktionszeit | 0,10 s | 0,15 s | 0,20 s |\n> Warum das so ist, zeigt der [[Lernpfad: Freier Fall und Würfe]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Skalar und Vektor",
+    "text": "**Ein Riesenrad dreht sich ganz gleichmäßig, jede Gondel ist mit 2,7 km/h unterwegs. Bleibt die Geschwindigkeit von Toms Gondel gleich?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Animation gondelfahrt]]\n\n[[Klick]]\n\n| | links | oben | rechts | unten |\n| Tempo | [[+]] 2,7 km/h | [[+]] 2,7 km/h | [[+]] 2,7 km/h | [[+]] 2,7 km/h |\n| Richtung | [[+]] ↑ | [[+]] → | [[+]] ↓ | [[+]] ← |\n\n[[Klick]]\n\nNein! Das **Tempo** bleibt gleich, aber die **Richtung** ändert sich dauernd. Zur Geschwindigkeit gehört beides.\n\n[[Klick]]\n\n> **Vektor:** Größe mit Betrag **und Richtung**, gezeichnet als Pfeil.\n> [[Skizze ph-vektor]]\n> **Skalar:** Größe ohne Richtung, nur Zahl mit Einheit.\n\n[[Klick]]\n\n| | Skalar oder Vektor? |\n| Masse 70 kg | [[+]] Skalar |\n| Geschwin­digkeit 20 m/s nach Norden | [[+]] Vektor |\n| Zeit 12 s | [[+]] Skalar |\n| Kraft 500 N nach oben | [[+]] Vektor |\n\n[[Klick]]\n\nEin Vektor ändert sich, wenn sich sein Betrag **oder** seine Richtung ändert. In der Physik heißt jede Änderung der Geschwindigkeit **Beschleunigung**. Toms Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Vektoren addieren: im Boot über den Fluss",
+    "text": "**Tom rudert mit 3 m/s genau auf den Steg am anderen Ufer zu. Der Fluss strömt mit 4 m/s. Wo kommt er an?**\n\n[[Animation bootfluss]]\n\n[[Klick]]\n\n**Wie schnell ist das Boot gegenüber dem Ufer?** 3 + 4 = 7 stimmt nicht, denn die beiden Pfeile zeigen in verschiedene Richtungen. Man hängt sie aneinander:\n\n[[Bild ph-boot]]\n\n~ v² = 3² + 4² [[+]] = 9 + 16 [[+]] = 25\n~ v = √25 [[+]] = 5 m/s\n\n[[Klick]]\n\n> **Vektoren addieren:** Pfeile aneinanderhängen. Der Summenpfeil geht vom Anfang des ersten zur Spitze des letzten.\n> Stehen sie im rechten Winkel aufeinander, hilft der Satz des Pythagoras.\n\n[[Klick]]\n\n**Und wie weit neben dem Steg landet Tom?** Der Fluss ist 60 m breit. Quer schafft das Boot 3 m in jeder Sekunde, der Fluss trägt es 4 m in jeder Sekunde mit:\n\n~ Δt = [[60 m | 3 m/s]] [[+]] = 20 s\n~ Δs = 4 m/s · 20 s [[+]] = 80 m"
+   },
+   {
+    "typ": "text",
+    "titel": "Bezugssystem und Massenpunkt",
+    "text": "**Mia sitzt im Zug, vor ihr steht ein Kaffeebecher. Bewegt sich der Becher?** Schau zuerst mit Tom vom Bahnsteig, dann mit Mia aus dem Zug.\n\n[[Animation zugblick]]\n\n[[Klick]]\n\n| | Becher | Tom |\n| Tom schaut vom Bahnsteig | [[+]] 100 km/h | [[+]] ruht |\n| Mia schaut aus dem Zug | [[+]] ruht | [[+]] 100 km/h nach hinten |\n\n[[Klick]]\n\nBeide haben recht. Es kommt darauf an, **worauf man die Bewegung bezieht**.\n\n> **Bezugssystem:** Ruhe und Bewegung gibt es nur gegenüber einem gewählten Bezugssystem. Meist wählen wir den Boden.\n\n[[Klick]]\n\n**Stellung nehmen:** „Die Sonne geht im Osten auf und wandert über den Himmel.“ Ist dieser Satz falsch?\n\n[[Klick]]\n\nNein. Vom Erdboden aus gesehen wandert die Sonne über den Himmel, von der Sonne aus gesehen dreht sich die Erde. Für die Planetenbahnen ist die zweite Beschreibung viel einfacher (siehe [[Lernpfad: Weltbilder und Kepler]]).\n\n[[Klick]]\n\n**Noch eine Vereinfachung:** Oft reicht es zu wissen, **wo** ein Körper ist. Dann behandeln wir ihn wie einen Punkt.\n\n[[Bild ph-massenpunkt]]\n\n> **Modell Massenpunkt:** Die ganze Masse denken wir uns in einem Punkt. Das passt, wenn nur der Ort zählt, nicht wenn sich der Körper dreht oder verformt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Vektoren und Bezugssysteme",
+    "aufgaben": [
+     "ph1-gl-boot-tab",
+     "ph1-gl-bezug-mc",
+     "ph1-gl-massenpunkt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |\n> | Basiseinheiten | m, s, kg, A, K; alle anderen daraus zusammen­gesetzt |\n> | Vorsilben | G 10⁹, M 10⁶, k 10³, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |\n> | Tempo umrechnen | 1 m/s = 3,6 km/h: auf km/h mal 3,6, auf m/s durch 3,6 |\n> | Messen | halbe Teilung schätzen; mehrmals messen, Mittelwert nehmen |\n> | Skalar | nur Zahl mit Einheit (Masse, Zeit) |\n> | Vektor | Betrag und Richtung, ein Pfeil (Geschwin­digkeit, Kraft) |\n> | Bezugs­system | Ruhe und Bewegung sind relativ, meist zum Boden |\n> | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |\n\n**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob die Geschwindigkeit der Gondel gleich bleibt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Weiter geht es** mit der ersten richtigen Bewegung: [[Lernpfad: Gleichförmig und beschleunigt]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-gl-st-einheit-luecke",
+     "ph1-gl-st-kurve-mc",
+     "g-runden"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-bewegung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Gleichförmig und beschleunigt",
+  "beschr": "Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme, die während der Fahrt entstehen. Etwa 45 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist ein Sprinter?",
+    "text": "**Usain Bolt lief 2009 in Berlin die 100 m in 9,58 s, Weltrekord bis heute.** Wie schnell war er?\n\n[[Klick]]\n\nDafür brauchen wir den zurückgelegten Weg **Δs** und die Zeit **Δt**. Das Zeichen Δ („Delta“) steht für eine Differenz.\n\n~ Weg: Δs = 100 m\n~ Zeit: Δt = 9,58 s\n~ Geschwindigkeit: v = [[Δs | Δt]] = [[100 m | 9,58 s]] ≈ 10,4 m/s\n~ in km/h: v = 10,4 · 3,6 ≈ 37,4 km/h\n\nDas ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 10,4 m weiter. (Warum mal 3,6? Siehe [[Lernpfad: Grundlagen: Größen, Einheiten und Vektoren]].)\n\n[[Klick]]\n\n> **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.\n> ~ v = [[Δs | Δt]]\n> | Zeichen | Bedeutung |\n> | Δs | Weg zwischen zwei Zeitpunkten |\n> | Δt | Zeit dazwischen |\n> ~ 1 m/s = 3,6 km/h"
+   },
+   {
+    "typ": "text",
+    "titel": "War Bolt immer gleich schnell?",
+    "text": "**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Animation sprint]]\n\n[[Klick]]\n\nNein. Das zeigen auch die Zwischenzeiten von damals (gerundet):\n\n| Marke in m | 0 | 20 | 40 | 60 | 80 | 100 |\n| Zeit in s | 0 | [[+]] 2,9 | [[+]] 4,6 | [[+]] 6,3 | [[+]] 7,9 | [[+]] 9,6 |\n\n[[Klick]]\n\n**Wie schnell war er zwischen 20 m und 40 m?**\n\n~ Δs = 40 m − 20 m = 20 m\n~ Δt = 4,6 s − 2,9 s = 1,7 s\n~ v = [[Δs | Δt]] = [[20 m | 1,7 s]] ≈ 11,8 m/s\n\n[[Klick]]\n\nAuf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller.\n\n[[Klick]]\n\n| Am Start | In der Mitte | Am Ende |\n| [[+]] wird schneller (**beschleu­nigt**) | [[+]] läuft fast gleichmäßig | [[+]] wird ein wenig langsamer |\n\n> **Mittlere Geschwindigkeit:** Durchschnitt über eine ganze Strecke.\n> **Momentangeschwindigkeit:** Geschwindigkeit in einem bestimmten Zeitpunkt, so wie auf dem Tacho oder am Sportradar."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichförmig: immer gleich schnell",
+    "text": "**Mia fährt mit dem E-Scooter, 5 m in jeder Sekunde.** Wie wird das Weg-Zeit-Diagramm ihrer Fahrt aussehen? Skizziere es zuerst ins Heft, dann lass Mia losfahren.\n\n[[Animation gleichst]]\n\n[[Klick]]\n\nIn gleichen Zeiten legt Mia gleiche Wege zurück. So eine Bewegung heißt **gleichförmig**. Im Diagramm entsteht eine **Gerade**.\n\n[[Klick]]\n\n**Was sagt die Steigung dieser Geraden?** Wir lesen zwei Punkte ab:\n\n[[Bild ph-st-dreieck]]\n\n| Zeit t | 5 s | 8 s |\n| Weg s | [[+]] 25 m | [[+]] 40 m |\n\n~ Δs = 40 m − 25 m = 15 m\n~ Δt = 8 s − 5 s = 3 s\n~ Steigung = [[Δs | Δt]] = [[15 m | 3 s]] = 5 m/s\n\n[[Klick]]\n\nDas ist genau Mias Geschwindigkeit.\n\n> **Im Weg-Zeit-Diagramm ist die Steigung die Geschwindigkeit.**\n> ~ v = [[Δs | Δt]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Was zeigt Mias Tacho?",
+    "text": "**Mia fährt noch einmal, immer mit 5 m/s.** Wie sieht jetzt das Geschwindigkeit-Zeit-Diagramm aus? Achte auf die Fläche unter der blauen Linie.\n\n[[Animation gleichvt]]\n\n[[Klick]]\n\n**Wie groß ist diese Fläche?** Sie ist ein Rechteck.\n\n[[Bild ph-fl-rechteck]]\n\n~ t = 10 s\n~ v = 5 m/s\n~ Fläche: s = v · t\n~ s = 5 · 10 = 50 m\n\n[[Klick]]\n\nSo weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.\n\n[[Klick]]\n\n> **Gleichförmige Bewegung (gleichförmige Translation):** Die Geschwindigkeit bleibt nach Betrag und Richtung gleich.\n> ~ s = v · t\n> | Weg-Zeit-Diagramm | Geschwin­digkeit-Zeit-Diagramm |\n> | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |\n> | Gerade durch den Ursprung, **Steigung = Geschwin­digkeit** | waagrechte Linie, **Fläche = Weg** |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Geschwindigkeit",
+    "aufgaben": [
+     "ph1-bw-botin-tab",
+     "g-kmh"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Beschleunigen: Tom fährt an",
+    "text": "**Tom steht an der Ampel, sie wird grün.** Schau zuerst nur auf die Straße: Wie viele Meter schafft er in der 1. Sekunde, wie viele in der 2., in der 3.?\n\n[[Animation anfahrtv]]\n\n[[Klick]]\n\n| Sekunde | 1. | 2. | 3. | 4. |\n| Weg in dieser Sekunde | [[+]] 1 m | [[+]] 3 m | [[+]] 5 m | [[+]] 7 m |\n\n[[Klick]]\n\nJedes Wegstück ist länger als das vorige: Tom wird immer schneller.\n\n[[Klick]]\n\n**Wie stark ändert sich seine Geschwindigkeit?** Wir lesen im Diagramm zwei Punkte ab:\n\n[[Bild ph-vt-dreieck]]\n\n| Zeit t | 2 s | 5 s |\n| Geschwin­digkeit v | [[+]] 4 m/s | [[+]] 10 m/s |\n\n~ Δv = 10 m/s − 4 m/s = 6 m/s\n~ Δt = 5 s − 2 s = 3 s\n~ a = [[Δv | Δt]] = [[6 m/s | 3 s]] = 2 m/s²\n\n[[Klick]]\n\nIn jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**.\n\n[[Klick]]\n\n> **Beschleunigung:** Änderung der Geschwindigkeit pro Zeit.\n> ~ a = [[Δv | Δt]]\n> Einheit: (m/s) pro s, geschrieben **m/s²**.\n> Beim Bremsen ist Δv negativ, man spricht von Verzögerung."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie weit kommt Tom?",
+    "text": "**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?\n\n[[Klick]]\n\nZuerst die Geschwindigkeit nach 6 s:\n\n~ v = a · t\n~ v = 2 · 6 = 12 m/s\n\n[[Klick]]\n\n[[Bild ph-fl-dreieck]]\n\nDie Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:\n\n~ t = 6 s\n~ v = 12 m/s\n~ Fläche: s = [[t · v | 2]]\n~ s = [[6 · 12 | 2]] = 36 m\n\n[[Klick]]\n\n**Das geht auch allgemein.** Für v setzen wir a · t ein:\n\n[[Bild ph-fl-dreieck-a]]\n\n~ s = [[t · ⟦v⟧ | 2]] [[+]] = [[t · ⟦a · t⟧ | 2]] [[+]] = [[a · t² | 2]]\n\n[[Klick]]\n\n**Und das Weg-Zeit-Diagramm?** Wird es wieder eine Gerade? Was glaubst du?\n\n[[Animation anfahrts]]\n\n[[Klick]]\n\n> **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):\n> ~ v = a · t\n> ~ s = [[a · t² | 2]]\n> | Weg-Zeit-Diagramm | Geschwin­digkeit-Zeit-Diagramm |\n> | [[Skizze ph-mb-st2]] | [[Skizze ph-mb-vt2]] |\n> | **Parabel:** doppelte Zeit, vierfacher Weg | steigende Gerade, **Steigung = a, Fläche = Weg** |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Diagramme lesen",
+    "aufgaben": [
+     "b-vt-lesen",
+     "b-beschl",
+     "b-st-klick"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bremsen: Warum Tempo so viel ausmacht",
+    "text": "**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.\n\n[[Animation bremsen]]\n\n[[Klick]]\n\nZuerst vergeht rund eine Sekunde, bis der Fuß auf der Bremse ist. In dieser Zeit fährt das Auto ungebremst weiter, das ist der **Reaktionsweg**. Erst dann beginnt der **Bremsweg**.\n\n[[Klick]]\n\n**Wie lang ist der Bremsweg?** Er ist wieder die Fläche unter der blauen Linie, ein Dreieck:\n\n[[Bild ph-fl-brems]]\n\nDie Bremszeit t kennen wir noch nicht:\n\n~ v = a · t | : a\n~ t = [[v | a]]\n\n[[Klick]]\n\nDas setzen wir für t ein:\n\n~ s = [[v | 2]] · ⟦t⟧ [[+]] = [[v | 2]] · ⟦[[v | a]]⟧ [[+]] = [[v² | 2 · a]]\n\n[[Klick]]\n\n> **Zeitfreie Gleichung und Bremsweg:**\n> ~ v² = 2 · a · s\n> ~ s = [[v² | 2 · a]]\n> Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.\n> [[Skizze ph-mb-brems]]\n> **Anhalteweg = Reaktionsweg + Bremsweg**"
+   },
+   {
+    "typ": "text",
+    "titel": "Geht es sich mit dem Reh aus?",
+    "text": "**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.\n\n[[Bild ph-reh]]\n\n| Gegeben | Wert |\n| Tempo | [[+]] 90 km/h |\n| Abstand zum Reh | [[+]] 50 m |\n| Reaktionszeit | [[+]] 1 s |\n| Bremsverzögerung (trockener Asphalt) | [[+]] a = 10 m/s² |\n\n[[Klick]]\n\n~ Tempo: v = 90 : 3,6 = 25 m/s\n~ Reaktionsweg: s₁ = v · t = 25 · 1 = 25 m\n~ Bremsweg: s₂ = [[v² | 2 · a]] = [[25² | 2 · 10]] = [[625 | 20]] ≈ 31 m\n~ Anhalteweg: s₁ + s₂ = 25 + 31 = 56 m\n\nDas sind um 6 m zu viel.\n\n[[Klick]]\n\n**Und mit 72 km/h, also 20 m/s?** Rechne genauso:\n\n|  | 90 km/h | 72 km/h |\n| Reaktions­weg | 25 m | [[+]] 20 m |\n| Bremsweg | 31 m | [[+]] 20 m |\n| Anhalteweg | 56 m | [[+]] 40 m |\n\nDas Reh lebt.\n\n[[Klick]]\n\n**Stellung nehmen:** In vielen Städten gilt in Wohngebieten Tempo 30 statt 50. Eine Autofahrerin sagt: „Das bringt fast nichts, 20 km/h weniger.“ Nimm aus physikalischer Sicht Stellung. Nenne zwei Argumente.\n\n[[Klick]]\n\n**Mögliche Antwort:** Nach wie vielen Metern steht das Auto?\n\n[[Bild ph-tempo30]]\n\n**1. Argument:** Der Bremsweg wächst mit dem Quadrat der Geschwindigkeit. Mit Tempo 30 ist er nicht einmal halb so lang.\n\n[[Klick]]\n\n**2. Argument:** Läuft 15 m vor dem Auto ein Kind auf die Straße, steht das Auto mit Tempo 30 rechtzeitig. Mit Tempo 50 hat es da gerade erst zu bremsen begonnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Bremsen im Diagramm",
+    "aufgaben": [
+     "ph1-bw-anhalte-tab",
+     "ph1-bw-nass-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | gleich­förmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |\n> | beschleu­nigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |\n> | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwin­digkeit |\n> | Diagramme | Steigung der s-t-Linie = Geschwin­digkeit, Fläche unter der v-t-Linie = Weg |\n\n**Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.\n\n**Zum Weiterdenken:** Warum braucht ein Auto zum Anfahren und zum Bremsen eine Kraft, zum Dahinrollen aber fast keine? Das klärt der [[Lernpfad: Newtons Gesetze]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-bw-st-ueberholen",
+     "ph1-bw-st-diagramm",
+     "ph1-bw-st-tempo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-fall",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Freier Fall und Würfe",
+  "beschr": "Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit Animationen in Zeitlupe. Etwa 45 Minuten.",
+  "thema": "Bewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was fällt schneller?",
+    "text": "**Du lässt eine Stahlkugel und eine gleich große Holzkugel gleichzeitig aus 2 m Höhe fallen. Welche ist zuerst unten?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.\n\n[[Klick]]\n\nDie meisten Menschen sagen: die schwere. Das dachte auch Aristoteles vor 2300 Jahren. Galilei zeigte um 1600, dass es nicht stimmt: Die Kugeln kommen gleichzeitig an.\n\n[[Klick]]\n\n**Und Hammer und Feder?** Das probierte 1971 der Astronaut David Scott auf dem Mond aus. Vergleiche mit der Erde:\n\n[[Animation hammerfeder]]\n\n[[Klick]]\n\n| | Erde | Mond |\n| Luft | [[+]] ja | [[+]] nein |\n| Hammer und Feder | [[+]] Hammer zuerst unten | [[+]] gleichzeitig unten |\n\n[[Klick]]\n\nDie Feder fällt bei uns nur deshalb langsamer, weil die Luft sie bremst.\n\n> **Freier Fall:** Fall ohne Luftwiderstand.\n> **Im freien Fall sind alle Körper gleich schnell,** egal wie schwer sie sind."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Erdbeschleunigung g",
+    "text": "**Ein Stein fällt in eine tiefe Schlucht. Wie schnell ist er nach 1 s, nach 2 s, nach 3 s?** Was glaubst du?\n\n[[Klick]]\n\nMessungen zeigen: **In jeder Sekunde wird der Stein um 10 m/s schneller.**\n\n| Zeit t | 0 s | 1 s | 2 s | 3 s |\n| Geschwin­digkeit v | [[+]] 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |\n\n[[Klick]]\n\n[[Bild ph-fall-v]]\n\n**Wie groß ist seine Beschleunigung?** Wir nehmen die Werte bei 1 s und bei 3 s:\n\n~ Δv = 30 m/s − 10 m/s = 20 m/s\n~ Δt = 3 s − 1 s = 2 s\n~ a = [[Δv | Δt]] = [[20 m/s | 2 s]] = 10 m/s²\n\n[[Klick]]\n\n> **Erdbeschleunigung g:** Beschleunigung beim freien Fall auf der Erde.\n> ~ g ≈ 9,81 m/s²\n> Zum Kopfrechnen nehmen wir:\n> ~ g ≈ 10 m/s²\n> In jeder Sekunde wird ein frei fallender Körper um 10 m/s schneller."
+   },
+   {
+    "typ": "text",
+    "titel": "Halbe Zeit, halber Weg?",
+    "text": "**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?\n\n[[Animation fallen]]\n\n[[Klick]]\n\n| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |\n| Fallweg s | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |\n| v in m/s | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |\n\n[[Klick]]\n\nNach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.\n\n[[Klick]]\n\n**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Nur ist jetzt a = g:\n\n~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] = [[10 · t² | 2]] = 5 · t²\n\n[[Klick]]\n\n**Wir prüfen es für t = 2 s:**\n\n~ v = g · t = 10 · 2 = 20 m/s\n~ s = 5 · t² = 5 · 2² = 20 m\n\n[[Klick]]\n\n> **Freier Fall aus der Ruhe:**\n> ~ v = g · t\n> ~ s = [[g · t² | 2]]\n> | doppelte Zeit, vierfacher Fallweg |\n> | [[Skizze ph-mb-fall]] |"
+   },
+   {
+    "typ": "text",
+    "titel": "Und auf dem Mond?",
+    "text": "**Auf dem Mond fällt ein Stein in der 1. Sekunde nur 0,8 m. Wie weit ist er nach 2 s gefallen?** Schätze ohne Formel.\n\n[[Klick]]\n\nDoppelte Zeit, vierfacher Fallweg. Das gilt auch auf dem Mond:\n\n| Zeit t | 1 s | 2 s |\n| Fallweg auf dem Mond | 0,8 m | [[+]] 4 · 0,8 m = 3,2 m |\n| Fallweg auf der Erde | 5 m | [[+]] 4 · 5 m = 20 m |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Luftwiderstand: der Fallschirmsprung",
+    "text": "**Tom springt mit dem Fallschirm aus dem Flugzeug. Wird er bis zum Öffnen des Schirms immer schneller?** Was glaubst du? Achte auf den roten Pfeil.\n\n[[Animation fallschirm]]\n\n[[Klick]]\n\nNein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgeschwindigkeit** erreicht.\n\n[[Klick]]\n\n**Warum?** Je schneller er fällt, desto größer wird der **Luftwiderstand**. Irgendwann ist er genau so groß wie die Gewichtskraft.\n\n[[Klick]]\n\n[[Bild ph-luftkraft]]\n\n| Phase | Geschwin­digkeit |\n| 1. nach dem Absprung | [[+]] wird größer |\n| 2. nach etwa 10 s | [[+]] bleibt 50 m/s (180 km/h) |\n| 3. Schirm geht auf | [[+]] wird kleiner |\n| 4. vor der Landung | [[+]] bleibt 5 m/s (18 km/h) |\n\n[[Klick]]\n\n> **Endgeschwindigkeit:** Ein fallender Körper wird so lange schneller, bis der Luftwiderstand genauso groß ist wie die Gewichtskraft.\n> ~ F_Luft = F_G\n> Ab dann fällt er gleichförmig.\n\n[[Klick]]\n\n**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Freier Fall",
+    "aufgaben": [
+     "ph1-fa-diagramm-tab",
+     "ph1-fa-tab",
+     "ph1-fa-luft-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der waagrechte Wurf: zwei Münzen, ein Klimpern",
+    "text": "**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.\n\n[[Animation wurfpaar]]\n\n[[Klick]]\n\nMan hört nur **ein** Klimpern. In Zeitlupe und aus 5 m Höhe siehst du, warum.\n\n[[Klick]]\n\nBeide Bälle sind in jedem Moment **gleich hoch** und landen gleichzeitig.\n\n[[Klick]]\n\n**Wie weit fliegt der geworfene Ball?** Probiere die drei Geschwindigkeiten aus:\n\n| Abwurf mit v₀ | 2 m/s | 4 m/s | 6 m/s |\n| Fallzeit aus 5 m Höhe | [[+]] 1 s | [[+]] 1 s | [[+]] 1 s |\n| Wurfweite | [[+]] 2 m | [[+]] 4 m | [[+]] 6 m |\n\n[[Klick]]\n\nDie Fallzeit ist immer gleich. Doppelt so schnell geworfen heißt nur: doppelt so weit.\n\n[[Klick]]\n\n[[Bild ph-wurf-waag]]\n\n> **Unabhängigkeitsprinzip:** Die waagrechte und die senkrechte Bewegung beeinflussen einander nicht.\n> **Waagrecht** gleichförmig:\n> ~ s = v₀ · t\n> **Senkrecht** freier Fall:\n> ~ h = [[g · t² | 2]]\n> Die Bahn ist eine **Wurfparabel**."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: der Klippensprung",
+    "text": "**Eine Klippenspringerin springt ins Meer. Am Fuß der Klippe ragen Felsen ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?**\n\n[[Bild ph-klippe]]\n\n[[Klick]]\n\n**1. Wie lange fällt sie?** Dafür zählt nur die Höhe, h = 20 m:\n\n~ h = 5 · t²\n~ 20 = 5 · t² | : 5\n~ 4 = t² | √\n~ t = 2 s\n\n[[Klick]]\n\n**2. Wie schnell muss sie sein?** Waagrecht ist die Bewegung gleichförmig:\n\n~ s = 6 m\n~ t = 2 s\n~ v₀ = [[s | t]] = [[6 m | 2 s]] = 3 m/s\n\n[[Klick]]\n\nSie muss mit mehr als 3 m/s wegspringen, das sind rund 11 km/h: ein paar flotte Laufschritte Anlauf."
+   },
+   {
+    "typ": "text",
+    "titel": "Der schiefe Wurf: Welcher Winkel ist der beste?",
+    "text": "**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?\n\n[[Animation wurfdrei]]\n\n[[Klick]]\n\n| Winkel | 30° | 45° | 60° |\n| Wurfweite | [[+]] 8,7 m | [[+]] 10 m | [[+]] 8,7 m |\n| Flugzeit | [[+]] 1,0 s | [[+]] 1,4 s | [[+]] 1,7 s |\n\n[[Klick]]\n\nAm weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.\n\n[[Klick]]\n\n[[Bild ph-wurf-schief]]\n\n> **Schiefer Wurf:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.\n> Die Bahn ist eine **Parabel**.\n> Ohne Luftwiderstand ist die Wurfweite bei **45°** am größten.\n\n[[Klick]]\n\n**Im Sport ist der beste Winkel meistens kleiner. Warum?**\n\n| Sportart | Winkel | Grund |\n| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt schon in 2 m Höhe los. |\n| Weitsprung | etwa 20° | [[+]] Das Tempo kommt aus dem Anlauf. Wer steiler abspringt, bremst sich ab. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Affenschuss",
+    "text": "**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\n| | schnelle Banane | langsame Banane |\n| Flugzeit | [[+]] 1 s | [[+]] 1,6 s |\n| Banane fällt unter die Ziellinie | [[+]] 5 m | [[+]] 12,8 m |\n| Affe fällt unter den Ast | [[+]] 5 m | [[+]] 12,8 m |\n\n[[Klick]]\n\nSie trifft immer, solange sie nicht vorher am Boden landet. Beide fallen in derselben Zeit um dasselbe Stück:\n\n~ s = [[g · t² | 2]]\n\n[[Klick]]\n\nDas ist wieder das **Unabhängigkeitsprinzip**: Ohne Schwerkraft flöge die Banane gerade zum Affen, und der bliebe am Ast.\n\n[[Klick]]\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Würfe",
+    "aufgaben": [
+     "ph1-fa-unabh-mc",
+     "b-waagrecht",
+     "ph1-fa-schief-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | freier Fall | Fall ohne Luft­widerstand, alle Körper gleich schnell, a = g ≈ 10 m/s² |\n> | Fallformeln | v = g · t, s = g · t²/2 = 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |\n> | Luft­widerstand | wächst mit v; End­geschwin­digkeit, wenn Luft­widerstand = Gewichts­kraft (Fallschirm) |\n> | Unabhängig­keits­prinzip | waagrechte und senkrechte Bewegung stören einander nicht; Wurfbahn = Parabel |\n> | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |\n> | schiefer Wurf | größte Weite bei 45°; 30° und 60° gleich weit; Sport: Winkel kleiner wegen Anlauf |\n\n**Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Münzen geglaubt? Formuliere in einem Satz, was dich überzeugt hat.\n\n**Stellung nehmen:** Der Astronaut Alan Shepard schlug 1971 auf dem Mond zwei Golfbälle. „Mit demselben Schlag fliegt der Ball dort mindestens sechsmal so weit wie bei uns.“ Stimmt das? Denk an die Flugzeit und an die Luft.\n\n[[Klick]]\n\nJa, das stimmt.\n\n**1. Flugzeit:** Am Mond ist die Fallbeschleunigung nur ein Sechstel. Der Ball ist sechsmal so lang in der Luft und kommt in dieser Zeit sechsmal so weit.\n\n**2. Luft:** Auf der Erde bremst zusätzlich der Luftwiderstand, am Mond gibt es keine Luft. Darum „mindestens“.\n\n(Shepard selbst kam nicht so weit: Im steifen Raumanzug konnte er nur mit einer Hand schlagen.)"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-fa-st-bahn-tab",
+     "ph1-fa-st-mond",
+     "ph1-fa-st-stellung"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-newton",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Newtons Gesetze",
+  "beschr": "Trägheit, F = m · a und Wechselwirkung: Einkaufswagen anschieben, Abstoßen auf dem Eis, Bim, Kraftmesser und E-Scooter. Etwa 55 Minuten.",
+  "thema": "Kräfte",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Braucht Bewegung eine Kraft?",
+    "text": "**Ein Eishockey-Puck gleitet über das Eis. Braucht er eine Kraft, damit er in Bewegung bleibt?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-puck]]\n\n| Aristoteles | Galilei und Newton |\n| Ohne Kraft bleibt alles stehen. | [[+]] Ohne Kraft bleibt alles, wie es ist. |\n\nDer Puck wird nur deshalb langsamer, weil ihn die **Reibung** bremst.\n\n[[Klick]]\n\n> **1. Newtonsches Gesetz (Trägheitssatz):** Ein Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter, solange keine resultierende Kraft auf ihn wirkt.\n> **Trägheit:** Jeder Körper wehrt sich gegen eine Änderung seiner Bewegung. Das Maß dafür ist seine **Masse**.\n\n[[Klick]]\n\n**Mini-Experiment:** Stell ein Wasserglas auf ein Blatt Papier. Zieh das Blatt ruckartig weg. Und jetzt langsam. Was ist der Unterschied?\n\n[[Klick]]\n\n**Trägheit im Alltag:**\n\n| Was passiert? | Wer ist träge? |\n| Das Blatt wird ruckartig weggezogen. | [[+]] Das Glas bleibt stehen. |\n| Das Auto bremst. | [[+]] Du bewegst dich weiter, der Gurt hält dich. |\n| Man klopft den Hammerstiel auf den Boden. | [[+]] Der schwere Kopf rutscht weiter und sitzt fest. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Kraft, Masse und Beschleunigung",
+    "text": "**Tom und Mia schieben zwei leere Einkaufswagen an. Mia schiebt doppelt so fest. Um wie viel schneller wird ihr Wagen?** Was glaubst du? Probiere dann auch den vollen Wagen.\n\n[[Animation schieben]]\n\n[[Klick]]\n\n**Um wie viel wird der Wagen in jeder Sekunde schneller?**\n\n| Kraft F | Masse m | Beschleu­nigung a |\n| 20 N | 20 kg | [[+]] 1 m/s² |\n| 40 N | 20 kg | [[+]] 2 m/s² |\n| 20 N | 40 kg | [[+]] 0,5 m/s² |\n\n[[Klick]]\n\nDoppelte Kraft, doppelte Beschleunigung. Doppelte Masse, halbe Beschleunigung.\n\n[[Klick]]\n\n**Wir multiplizieren Masse und Beschleunigung:**\n\n~ 20 · 1 = 20\n~ 20 · 2 = 40\n~ 40 · 0,5 = 20\n\nDas ist jedes Mal genau die Kraft.\n\n[[Klick]]\n\n> **2. Newtonsches Gesetz (dynamisches Grundgesetz):**\n> ~ F = m · a\n> | Zeichen | Bedeutung | Einheit |\n> | F | Kraft | N (Newton) |\n> | m | Masse | kg |\n> | a | Beschleu­nigung | m/s² |\n> ~ 1 N = 1 kg · m/s²\n\n1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g)."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Bim",
+    "text": "**Eine Bim beschleunigt nach der Kurve von 18 km/h auf 54 km/h. Welche Kraft braucht sie dafür?**\n\n[[Bild ph-bim]]\n\n| Gegeben | Wert |\n| Masse | [[+]] 40 t = 40 000 kg |\n| Geschwin­digkeit vorher | [[+]] 18 km/h = 5 m/s |\n| Geschwin­digkeit nachher | [[+]] 54 km/h = 15 m/s |\n| Zeit | [[+]] 10 s |\n\n[[Klick]]\n\n~ Δv = 15 − 5 = 10 m/s\n~ Δt = 10 s\n~ a = [[Δv | Δt]] = [[10 | 10]] = 1 m/s²\n~ F = m · a = 40 000 · 1 = 40 000 N\n\n[[Klick]]\n\n**Und ein Auto mit 1200 kg bei derselben Beschleunigung?**\n\n~ F = 1200 · 1 = 1200 N"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Trägheit und Kraft",
+    "aufgaben": [
+     "ph1-nw-puck-mc",
+     "ph1-nw-scooter-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte treten immer paarweise auf",
+    "text": "**Tom und Mia stehen auf dem Eis. Tom stößt Mia weg, sie hält nur die Hände hin. Bleibt Tom stehen?** Was glaubst du?\n\n[[Animation eislauf]]\n\n[[Klick]]\n\nNein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch wenn nur einer drückt.\n\n[[Klick]]\n\n**Wie schnell werden sie?** Probiere alle drei aus:\n\n| Tom (60 kg) stößt weg | v von Tom | v vom anderen |\n| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |\n| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |\n| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |\n\n[[Klick]]\n\nGleiche Kraft, aber wer weniger Masse hat, wird schneller.\n\n[[Klick]]\n\n> **3. Newtonsches Gesetz (Wechselwirkungsgesetz, „actio = reactio“):** Übt A auf B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an **verschiedenen** Körpern an.\n> [[Skizze ph-mb-wechsel]]\n\n[[Klick]]\n\n**Rückstoß:** Wer etwas nach hinten drückt, wird selbst nach vorne gedrückt.\n\n| | drückt nach hinten | wird nach vorne gedrückt von |\n| Rakete | das Gas | [[+]] dem Gas |\n| Gehen | den Boden | [[+]] dem Boden |\n| Schwimmen | das Wasser | [[+]] dem Wasser |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was zeigt der Kraftmesser?",
+    "text": "**An jeder Schnur hängt 1 kg, das zieht mit 10 N. Zeigt die linke Federwaage 0 N, 10 N oder 20 N?** Alle tippen, dann erst weiter.\n\n[[Bild ph-waage]]\n\n[[Klick]]\n\n**10 N**, genau wie rechts. Auch die Wand muss mit 10 N dagegenhalten, sonst würde das Gewicht die Waage wegziehen. Ohne Gegenkraft kann man an nichts ziehen.\n\n[[Klick]]\n\n**Kraft und Gegenkraft sind immer gleich groß. Warum bewegt sich dann überhaupt etwas?**\n\n[[Klick]]\n\nWeil sie an zwei verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft, auf Tom nur Mias Kraft. Keiner spürt beide."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wechselwirkung",
+    "aufgaben": [
+     "ph1-nw-boote-mc",
+     "ph1-nw-apfel-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte addieren",
+    "text": "**Zwei ziehen an einem Schlitten, einer mit 3 N, einer mit 4 N. Wie groß ist die Kraft zusammen?** Das hängt von der Richtung ab, denn Kraft ist ein **Vektor**.\n\n[[Bild ph-kraftaddition]]\n\n| Richtung | resultierende Kraft |\n| gleich | [[+]] addieren |\n| entgegen­gesetzt | [[+]] subtrahieren |\n| schräg | [[+]] Diagonale im Parallelogramm |\n\n[[Klick]]\n\n> **Gleichgewicht:** Die resultierende Kraft ist null, also ist auch a = 0.\n> | statisches Gleich­gewicht | dynamisches Gleich­gewicht |\n> | Der Körper bleibt in Ruhe. | Der Körper bewegt sich gleich­förmig weiter. |\n> | Buch auf dem Tisch | Fallschirmspringer mit End­geschwin­digkeit |\n\n[[Klick]]\n\n**Nicht verwechseln:**\n\n| | Kräfte wirken auf | Beispiel Buch auf dem Tisch |\n| Gleich­gewicht | denselben Körper | [[+]] Gewichts­kraft und Stützkraft, beide am Buch |\n| Kraft und Gegenkraft | zwei Körper | [[+]] Buch drückt Tisch, Tisch drückt Buch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mia am E-Scooter",
+    "text": "**Mia gibt Vollgas. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-scooter-kraft]]\n\n| Phase | Kräfte | Bewegung |\n| Anfahren | [[+]] Antrieb größer als Widerstand | [[+]] wird schneller |\n| Volle Fahrt | [[+]] beide gleich groß | [[+]] a = 0, bleibt gleich schnell |\n| Ausrollen | [[+]] nur noch Widerstand | [[+]] wird langsamer |\n\nDer Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.\n\n[[Klick]]\n\n**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Was antwortest du? Welches Newtonsche Gesetz steckt dahinter?\n\n[[Klick]]\n\n**Mögliche Antwort:** Das Auto steht nach dem Aufprall, du fliegst wegen deiner **Trägheit** (1. Gesetz) mit 30 km/h weiter. Aus welcher Höhe müsstest du fallen, um so schnell zu werden?\n\n~ v = 30 : 3,6 ≈ 8,3 m/s\n~ h = [[v² | 2 · g]] = [[8,3² | 2 · 10]] ≈ 3,5 m\n\nDas ist ein Sturz aus dem ersten Stock."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Kräfte im Gleichgewicht",
+    "aufgaben": [
+     "ph1-nw-vtkraft-mc",
+     "ph1-nw-gleichgewicht-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Gesetz | Das Wichtigste |\n> | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleich­förmig geradlinig weiter; Maß ist die Masse |\n> | 2. Grundgesetz | F = m · a; 1 N = 1 kg · m/s²; doppelte Kraft, doppelte Beschleu­nigung |\n> | 3. Wechsel­wirkung | Kraft und Gegenkraft gleich groß, entgegen­gesetzt, an zwei Körpern; Rückstoß |\n> | Gleich­gewicht | resultierende Kraft null, a = 0: Ruhe oder konstantes Tempo |\n\n**Rückblick:** Am Anfang ging es um den Puck. Hättest du vorher gesagt, dass er eine Kraft braucht, um weiterzugleiten? Schreib in einem Satz auf, was sich an deiner Vorstellung geändert hat.\n\n**Weiter:** Welche Kräfte gibt es überhaupt? [[Lernpfad: Kräfte im Alltag]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-nw-st-tischtuch-mc",
+     "ph1-nw-st-zug-tab",
+     "ph1-nw-st-gurt-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-kraefte",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Kräfte im Alltag",
+  "beschr": "Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung, Drehmoment an der Wippe und die vier Grundkräfte. Etwa 60 Minuten.",
+  "thema": "Kräfte",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Masse und Gewicht",
+    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-gewicht]]\n\n| | Masse m | Gewichts­kraft F_G |\n| Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmels­körper an ihm zieht |\n| Einheit | kg | N |\n| auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |\n\n[[Klick]]\n\n**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit rund 10 N angezogen, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.\n\n~ Erde: F_G = 70 · 10 = 700 N\n~ Mond: F_G = 70 · 1,6 = 112 N\n\n[[Klick]]\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> | Ort | Ortsfaktor g |\n> | Erde | 9,81 N/kg ≈ 10 N/kg |\n> | Mond | 1,6 N/kg |\n> Es ist dieselbe Zahl wie die Fallbeschleunigung in m/s²."
+   },
+   {
+    "typ": "text",
+    "titel": "Was misst eine Waage?",
+    "text": "**Die Astronautin (70 kg) stellt sich auf dem Mond auf ihre Badezimmerwaage. Was zeigt die Waage an?** Was glaubst du?\n\n[[Klick]]\n\nDie Waage misst eine **Kraft** und rechnet so um, als wäre sie auf der Erde:\n\n~ F_G = 70 · 1,6 = 112 N\n~ Anzeige: 112 : 10 ≈ 11 kg\n\nDie Masse ist aber noch immer 70 kg.\n\n[[Klick]]\n\n**Und in der Raumstation?** Dort zeigt die Waage null. Trotzdem kann man die Masse bestimmen: Die Astronautin schwingt auf einem **Federsitz** hin und her. Je größer die Masse, desto träger ist sie, desto langsamer schwingt sie."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Feder als Kraftmesser",
+    "text": "**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?\n\n[[Animation federdia]]\n\n[[Klick]]\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n| x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |\n\nDoppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.\n\n[[Klick]]\n\n**Welche Kraft bräuchte man für einen ganzen Meter?** Wir nehmen den Punkt bei 4 N:\n\n~ F = 4 N\n~ x = 20 cm = 0,2 m\n~ [[F | x]] = [[4 | 0,2]] = 20 N/m\n\nBei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstante k**.\n\n[[Klick]]\n\n> **Federkraft (Hookesches Gesetz):**\n> ~ F = k · x\n> | Zeichen | Bedeutung |\n> | F | Kraft in N |\n> | k | Federkonstante in N/m: große Zahl, harte Feder |\n> | x | Verlän­gerung in m |\n> Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.\n> [[Skizze ph-mb-feder]]\n\nBeschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: die Federgabel",
+    "text": "**Du stützt dich mit 300 N auf den Lenker deines Mountainbikes, die Gabel sinkt 3 cm ein. Wie weit sinkt sie bei der Landung nach einem Sprung ein, wenn 1000 N wirken?**\n\n[[Bild ph-gabel]]\n\n**1. Wie hart ist die Feder?**\n\n~ F = 300 N\n~ x = 3 cm = 0,03 m\n~ k = [[F | x]] = [[300 | 0,03]] = 10 000 N/m\n\n[[Klick]]\n\n**2. Wie weit bei 1000 N?**\n\n~ F = k · x | : k\n~ x = [[F | k]] = [[1000 | 10 000]] = 0,1 m\n\nDas sind 10 cm. Hat die Gabel nur 8 cm Federweg, schlägt sie durch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gewicht und Feder",
+    "aufgaben": [
+     "k-luecke",
+     "ph1-kr-feder-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte zerlegen: die schiefe Ebene",
+    "text": "**Warum fährt ein Schlitten auf dem steilen Hang schneller als auf dem flachen? Die Gewichtskraft ist doch gleich groß.**\n\n[[Klick]]\n\n[[Bild ph-hang]]\n\nDie Gewichtskraft zeigt schräg zur Piste. Wir **zerlegen** sie in zwei Teile:\n\n| Teil | Richtung | Wirkung |\n| Hangab­triebs­kraft F_H | [[+]] bergab | [[+]] macht den Schlitten schneller |\n| Normal­kraft F_N | [[+]] senkrecht auf die Piste | [[+]] drückt ihn auf den Schnee |\n\n[[Klick]]\n\n> **Je steiler der Hang,**\n> | desto größer F_H | desto kleiner F_N |\n> | F_H = F_G · sin α | F_N = F_G · cos α |\n\nDer Schlitten wird schneller **und** hat weniger Halt."
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung",
+    "text": "**Tom zieht eine Kiste (50 kg) über den Boden. Muss er gleich fest ziehen wie zum Hochheben?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-kiste]]\n\nNein, viel weniger. Wie viel, sagt die **Reibungszahl μ** („mü“). Holz auf Holz hat etwa μ = 0,4:\n\n~ F_G = 50 · 10 = 500 N\n~ F_N = 500 N\n~ F_R = 0,4 · 500 = 200 N\n\nMit 200 N rutscht die Kiste gleichförmig weiter.\n\n[[Klick]]\n\n> **Reibungskraft:**\n> ~ F_R = μ · F_N\n> μ hängt von den beiden Oberflächen ab.\n> | Haft­reibung | Gleit­reibung | Roll­reibung |\n> | nichts rutscht | es rutscht | es rollt |\n> | am größten | kleiner | viel kleiner |\n\n[[Klick]]\n\n**Reifen auf der Straße:**\n\n| Straße | trocken | nass | Schnee | Eis |\n| μ | [[+]] 0,8 | [[+]] 0,5 | [[+]] 0,2 | [[+]] 0,1 |\n\n[[Klick]]\n\n**Reibung ist nicht nur lästig.** Ohne sie könntest du nicht gehen, nicht bremsen und keinen Knoten binden.\n\n**Und ABS?** Es verhindert, dass die Räder blockieren. Rollende Reifen haften, blockierte rutschen nur, und Haften bremst besser."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Hang und Reibung",
+    "aufgaben": [
+     "ph1-kr-hang-mc",
+     "ph1-kr-haft-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drehmoment: die Wippe",
+    "text": "**Tom sitzt 1,5 m von der Mitte. Mia ist schwerer. Muss sie näher zur Mitte oder weiter weg?** Was glaubst du? Probiere auch die beiden anderen.\n\n[[Animation wippen]]\n\n[[Klick]]\n\n| | Kraft F | Abstand r | F · r |\n| Tom | 400 N | 1,5 m | 600 N·m |\n| Mia | 600 N | [[+]] 1 m | [[+]] 600 N·m |\n| Schwester | 300 N | [[+]] 2 m | [[+]] 600 N·m |\n| Mia mit Rucksack | 800 N | [[+]] 0,75 m | [[+]] 600 N·m |\n\n[[Klick]]\n\nNicht die Kraft allein zählt, sondern **Kraft mal Abstand**.\n\n[[Klick]]\n\n> **Drehmoment:**\n> ~ M = F · r\n> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.\n> **Hebelgesetz (Gleichgewicht):**\n> ~ F₁ · r₁ = F₂ · r₂\n> [[Skizze ph-mb-hebel]]\n\n[[Klick]]\n\n**Kleine Kraft, langer Hebelarm:** Türgriff weit weg von den Angeln, langer Schraubenschlüssel, Schubkarre, Nussknacker, Flaschenöffner.\n\n[[Klick]]\n\n**Wann ist die Wippe wirklich in Ruhe?** Wenn sich die Kräfte **und** die Drehmomente aufheben. Sonst würde sie wegfliegen oder sich drehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die vier Grundkräfte",
+    "text": "**Zwei Kräfte haben fast dieselbe Formel:**\n\n| | Gravitation | elektrische Kraft (Coulomb) |\n| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |\n| zwischen | [[+]] Massen | [[+]] Ladungen |\n| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |\n| Stärke | [[+]] extrem schwach | [[+]] extrem stark |\n| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |\n\n[[Klick]]\n\n**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?\n\n[[Klick]]\n\nWeil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].\n\n[[Klick]]\n\n> **Die vier Grundkräfte:**\n> | Grundkraft | zuständig für |\n> | Gravitation | Fall, Planeten, Gezeiten |\n> | elektro­magnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |\n> | starke Kraft (nur im Atomkern) | Zusammen­halt des Atomkerns |\n> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |\n\n[[Klick]]\n\nAlle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Hebel und Grundkräfte",
+    "aufgaben": [
+     "d-wippe",
+     "ph1-kr-grundkraefte-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Masse | kg, überall gleich, Maß für Trägheit und Schwere |\n> | Gewichts­kraft | F_G = m · g, hängt vom Ort ab (Erde 10 N/kg, Mond 1,6 N/kg) |\n> | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |\n> | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normal­kraft F_N = F_G · cos α |\n> | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |\n> | Drehmoment | M = F · r; Gleich­gewicht, wenn links = rechts |\n> | Grundkräfte | Gravitation, elektro­magnetisch, stark, schwach; Alltags­kräfte sind elektro­magnetisch |\n\n**Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-kr-st-waage-mc",
+     "ph1-kr-st-hebel",
+     "ph1-kr-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-energie",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Arbeit und Energie",
+  "beschr": "Arbeit als Fläche, Energieformen und Energiesatz in der Halfpipe, Trampolin und Box-Jump, Krapfen und Liegestütze, Perpetuum mobile. Etwa 65 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was ist Arbeit?",
+    "text": "**Tom trägt einen schweren Koffer durch den Bahnhof, dann hebt er ihn in den Zug. Wann verrichtet er physikalische Arbeit am Koffer?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-koffer]]\n\n| | Tragen | Heben |\n| Kraft zeigt | [[+]] nach oben | [[+]] nach oben |\n| Weg zeigt | [[+]] waagrecht | [[+]] nach oben |\n| Arbeit? | [[+]] nein | [[+]] **ja** |\n\n[[Klick]]\n\nTragen ist anstrengend, aber keine Arbeit am Koffer. Arbeit gibt es nur, wenn die Kraft **entlang des Weges** wirkt.\n\n[[Klick]]\n\n> **Arbeit = Kraft mal Weg:**\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit | J (Joule) |\n> | F | Kraft in Wegrichtung | N |\n> | s | Weg | m |\n> ~ 1 J = 1 N · 1 m\n\nEin Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben."
+   },
+   {
+    "typ": "text",
+    "titel": "Arbeit ist eine Fläche",
+    "text": "**Tom schiebt eine Kiste mit 200 N 5 m weit. Mia spannt eine Feder 0,4 m weit, am Ende braucht sie auch 200 N. Wer verrichtet wie viel Arbeit?**\n\n[[Bild ph-fs]]\n\n**Kiste:** Die Kraft ist immer gleich, das ergibt ein Rechteck.\n\n~ W = 200 · 5 = 1000 J\n\n**Feder:** Die Kraft wächst von 0 bis 200 N, das ergibt ein halbes Rechteck.\n\n~ W = [[200 · 0,4 | 2]] = 40 J\n\n[[Klick]]\n\n**Die wichtigsten Formen der Arbeit:**\n\n| Arbeit | Formel | Beispiel |\n| Heben | m · g · h | [[+]] 70 kg um 3 m: 70 · 10 · 3 = 2100 J |\n| Beschleunigen | [[m · v² | 2]] | [[+]] 80 kg auf 5 m/s: [[80 · 25 | 2]] = 1000 J |\n| Feder spannen | [[k · x² | 2]] | [[+]] 500 N/m um 0,4 m: [[500 · 0,16 | 2]] = 40 J |\n| gegen Reibung schieben | F_R · s | [[+]] 200 N über 5 m: 1000 J |"
+   },
+   {
+    "typ": "text",
+    "titel": "In der Halfpipe",
+    "text": "**Tom rollt in 3,2 m Höhe los. Wie hoch kommt er auf der anderen Seite?** Was glaubst du: höher, gleich hoch oder weniger hoch?\n\n[[Animation halfpipe]]\n\n[[Klick]]\n\nOhne Reibung **genau gleich hoch**. Rechnen wir mit (Tom und Board: 50 kg):\n\n| | oben | halbe Höhe | unten |\n| Höhe h | 3,2 m | 1,6 m | 0 m |\n| m · g · h | [[+]] 1600 J | [[+]] 800 J | [[+]] 0 J |\n| Bewegung | [[+]] 0 J | [[+]] 800 J | [[+]] 1600 J |\n| Summe | [[+]] **1600 J** | [[+]] **1600 J** | [[+]] **1600 J** |\n\n[[Klick]]\n\n> **Energie** ist gespeicherte Arbeit. Einheit Joule.\n> | Energieform | Formel |\n> | Lageenergie (potenzielle Energie) | E_pot = m · g · h |\n> | Bewegungs­energie (kinetische Energie) | E_kin = [[m · v² | 2]] |\n> | Spann­energie (elastische Energie) | E_el = [[k · x² | 2]] |\n> **Energieerhaltungssatz:** Energie wird nur umgewandelt, nie erzeugt oder vernichtet. Die Summe bleibt gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist Tom unten?",
+    "text": "**Oben ist alles Lageenergie, unten alles Bewegungsenergie. Daraus können wir die Geschwindigkeit berechnen.**\n\n~ E_kin = E_pot\n~ [[m · v² | 2]] = m · g · h | : m\n~ [[v² | 2]] = g · h | · 2\n~ v² = 2 · g · h\n~ v = √(2 · g · h)\n\n[[Klick]]\n\n**Mit h = 3,2 m:**\n\n~ v = √(2 · 10 · 3,2) [[+]] = √64 [[+]] = 8 m/s\n\n[[Klick]]\n\nDie Masse hat sich weggekürzt. Ein schwerer Skater ist unten genauso schnell wie ein leichter, wie beim freien Fall.\n\n[[Klick]]\n\n> **Aus der Höhe h ohne Reibung:**\n> ~ v = √(2 · g · h)\n> Das gilt für jede Form der Bahn: Halfpipe, Rutsche, freier Fall."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Arbeit und Energie",
+    "aufgaben": [
+     "ph1-en-fs-tab",
+     "ph1-en-turm-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Am Trampolin",
+    "text": "**Mia springt am Trampolin. Unten im Tuch steht sie kurz still. Wo ist ihre Energie geblieben?** Was glaubst du?\n\n[[Animation trampolinhupf]]\n\n[[Klick]]\n\n| Wo ist Mia? | Welche Energie ist am größten? |\n| ganz oben | [[+]] Lageenergie |\n| kurz vor dem Tuch | [[+]] Bewegungs­energie |\n| ganz unten im Tuch | [[+]] Spann­energie |\n| wieder ganz oben | [[+]] Lageenergie |\n\n[[Klick]]\n\n**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger.** Tuch und Federn machen aus einem Teil der Energie Wärme.\n\n[[Klick]]\n\n**Wie kommt sie höher?** Sie drückt unten die Beine kräftig durch. Ihre Muskeln verrichten Arbeit und stecken neue Energie hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Box-Jump",
+    "text": "**Tom springt auf eine 1 m hohe Kiste. Muss er dafür 1 m hoch springen?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-boxjump]]\n\nNein. Für die Hubarbeit zählt der **Körperschwerpunkt** (roter Punkt).\n\n| | Füße | Schwerpunkt |\n| vorher | [[+]] 0 m | [[+]] 1 m |\n| auf der Kiste | [[+]] 1 m | [[+]] 1,5 m |\n| Unterschied | [[+]] 1 m | [[+]] **0,5 m** |\n\n[[Klick]]\n\n~ W = m · g · h\n~ W = 70 · 10 · 0,5 = 350 J\n\nMit 1 m wären es 700 J. Wer die Beine anzieht, spart die Hälfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelt so schnell, vierfache Energie",
+    "text": "**Eine Radfahrerin (mit Rad 80 kg) fährt zuerst 5 m/s, dann 10 m/s, dann 15 m/s. Wie wächst ihre Bewegungsenergie?**\n\n[[Bild ph-vquadrat]]\n\n| v | E_kin |\n| 5 m/s | [[+]] [[80 · 25 | 2]] = 1000 J |\n| 10 m/s | [[+]] [[80 · 100 | 2]] = 4000 J |\n| 15 m/s | [[+]] [[80 · 225 | 2]] = 9000 J |\n\n[[Klick]]\n\n> **Bewegungsenergie wächst mit v²:**\n> Doppelte Geschwindigkeit, **vierfache** Energie. Dreifache Geschwindigkeit, **neunfache** Energie.\n> Genauso wächst der Bremsweg, denn die Bremsen müssen die ganze Energie in Wärme umwandeln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Energie im Sport",
+    "aufgaben": [
+     "ph1-en-ski-mc",
+     "ph1-en-seil-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wohin verschwindet die Energie?",
+    "text": "**In Wirklichkeit kommt Tom in der Halfpipe jedes Mal weniger hoch. Verschwindet da Energie?** Was glaubst du?\n\n[[Animation halfpipereib]]\n\n[[Klick]]\n\nNein. Durch Reibung und Luftwiderstand wird sie zu **Wärme**: Rollen, Bahn und Luft werden ein wenig wärmer. Die Summe bleibt 1600 J.\n\n[[Klick]]\n\nDiese Wärme bekommt man praktisch nicht mehr zurück. Im Alltag heißt das „Energie verbrauchen“, physikalisch wird sie **entwertet**.\n\n[[Klick]]\n\n> **Vier Grundideen zur Energie:**\n> | Energie wird … | Beispiel |\n> | umgewandelt | Lage wird Bewegung |\n> | erhalten | die Summe bleibt gleich |\n> | transportiert | Stromleitung, Sonnenlicht, Tankwagen |\n> | entwertet | am Ende wird alles zu Wärme |\n\n[[Klick]]\n\n**Perpetuum mobile:** Eine Maschine, die ewig läuft und dabei Arbeit abgibt, müsste Energie aus dem Nichts erzeugen. Das geht nicht. Die Pariser Akademie prüft seit 1775 keine solchen Vorschläge mehr."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viele Liegestütze hat ein Krapfen?",
+    "text": "**Ein Faschingskrapfen hat rund 1200 kJ. Wie viele Liegestütze sind das?** Schätze zuerst.\n\n**Ein Liegestütz:** Tom hebt etwa 40 kg um 30 cm.\n\n~ W = m · g · h\n~ W = 40 · 10 · 0,3 = 120 J\n\n[[Klick]]\n\n**Alle Liegestütze:**\n\n~ 1200 kJ = 1 200 000 J\n~ Anzahl = [[1 200 000 | 120]] = 10 000\n\n[[Klick]]\n\nMuskeln machen aber nur rund ein Viertel der Energie zu Bewegung. Der Rest wird Wärme, darum schwitzt du. Also „nur“ **2500 Liegestütze**.\n\n[[Klick]]\n\n**Stellung nehmen:** „Nach jedem Krapfen müsste ich 2500 Liegestütze machen, sonst nehme ich zu.“ Was fehlt in dieser Rechnung?\n\n[[Klick]]\n\n**Mögliche Antwort:** Dein Körper wandelt auch im Sitzen rund 100 J pro Sekunde um (Herz, Atmung, Gehirn, Körperwärme).\n\n~ t = [[1 200 000 | 100]] = 12 000 s\n\nDas sind gut drei Stunden Dasitzen. Ob man zunimmt, entscheidet die Bilanz über viele Tage."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Erhaltung und Entwertung",
+    "aufgaben": [
+     "ph1-en-ball-tab",
+     "ph1-en-perpetuum-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Arbeit | W = F · s, Kraft entlang des Weges, Fläche im F-s-Diagramm |\n> | Lageenergie | E_pot = m · g · h |\n> | Bewegungs­energie | E_kin = [[m · v² | 2]], doppeltes v, vierfache Energie |\n> | Spann­energie | E_el = [[k · x² | 2]] |\n> | Energiesatz | die Summe bleibt gleich; ohne Reibung v = √(2 · g · h) |\n> | Reibung | macht mechanische Energie zu Wärme: entwertet, nicht vernichtet |\n> | Perpetuum mobile | unmöglich, weil es den Energiesatz verletzt |\n\n**Rückblick:** Hast du bisher „Energie verbrauchen“ gesagt? Was passiert wirklich?\n\n**Weiter:** Wie schnell wird Energie umgewandelt, und wie viel davon kommt an? [[Lernpfad: Leistung und Wirkungsgrad]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-en-arbeit-mc",
+     "ph1-en-st-springteufel-zuord",
+     "ph1-en-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-leistung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Leistung und Wirkungsgrad",
+  "beschr": "Leistung beim Kistenziehen, Kilowattstunde als Fläche, Wirkungsgrad von der Glühlampe bis zum Kran, E-Auto und Wärmepumpe. Etwa 55 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wer leistet mehr?",
+    "text": "**Tom und Mia ziehen beim Umzug gleich schwere Kisten in den zweiten Stock. Tom braucht halb so lang. Wer verrichtet mehr Arbeit?** Was glaubst du?\n\n[[Animation kistenzug]]\n\n[[Klick]]\n\n| | Tom | Mia |\n| Masse | [[+]] 20 kg | [[+]] 20 kg |\n| Höhe | [[+]] 6 m | [[+]] 6 m |\n| Arbeit m · g · h | [[+]] 1200 J | [[+]] 1200 J |\n| Zeit | [[+]] 4 s | [[+]] 8 s |\n\nBeide verrichten **gleich viel** Arbeit. Tom schafft sie aber in der halben Zeit.\n\n[[Klick]]\n\n**Arbeit pro Sekunde:**\n\n~ Tom: [[1200 | 4]] = 300 J/s = 300 W\n~ Mia: [[1200 | 8]] = 150 J/s = 150 W\n\nIm Diagramm ist das die **Steigung** der Linie.\n\n[[Klick]]\n\n> **Leistung = Arbeit durch Zeit:**\n> ~ P = [[W | t]]\n> | Zeichen | Bedeutung | Einheit |\n> | P | Leistung | W (Watt) |\n> | W | Arbeit oder umgewandelte Energie | J |\n> | t | Zeit | s |\n> ~ 1 W = 1 J/s"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ist ein Watt?",
+    "text": "**Ordne zuerst selbst: Mensch, Auto, Föhn, Donaukraftwerk, Pferd. Wer leistet am wenigsten?**\n\n[[Klick]]\n\n| | Leistung |\n| Mensch auf Dauer | [[+]] 100 W |\n| Pferd (1 PS) | [[+]] 735 W |\n| Mensch im Sprint, ganz kurz | [[+]] 1000 W |\n| Föhn | [[+]] 2000 W = 2 kW |\n| Auto | [[+]] 100 000 W = 100 kW |\n| Donau­kraftwerk Freudenau | [[+]] 170 000 000 W = 170 MW |\n\n[[Klick]]\n\n**Mini-Experiment:** Wie groß ist deine Leistung? Mach zehn Kniebeugen so schnell du kannst, jemand stoppt die Zeit. Bei jeder hebst du dich um rund 0,5 m.\n\n[[Klick]]\n\n**Beispiel mit 70 kg und 15 s:**\n\n~ W = 10 · 70 · 10 · 0,5 = 3500 J\n~ P = [[3500 | 15]] ≈ 230 W\n\nWer von euch schafft mehr?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kilowattstunde",
+    "text": "**Was braucht mehr Energie: eine halbe Stunde föhnen oder zehn Stunden am Laptop arbeiten?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-kwh]]\n\n| | Föhn | Laptop |\n| Leistung | [[+]] 2 kW | [[+]] 0,1 kW |\n| Zeit | [[+]] 0,5 h | [[+]] 10 h |\n| Energie P · t | [[+]] 1 kWh | [[+]] 1 kWh |\n\nGleich viel! Die Energie ist die **Fläche** unter der P-t-Linie.\n\n[[Klick]]\n\n> **Energie = Leistung mal Zeit:**\n> ~ E = P · t\n> **1 Kilowattstunde (kWh)** ist die Energie, die ein Gerät mit 1 kW in einer Stunde umwandelt.\n> ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J\n\nAuf der Stromrechnung kostet eine Kilowattstunde rund 30 Cent."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Leistung",
+    "aufgaben": [
+     "ph1-le-wt-tab",
+     "ph1-le-kniebeugen-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wirkungsgrad: Was kommt an?",
+    "text": "**Eine Glühlampe mit 60 W und eine LED mit 8 W leuchten gleich hell. Wo bleiben die restlichen 52 W?** Was glaubst du?\n\n[[Bild ph-wirkungsgrad]]\n\n[[Klick]]\n\nSie werden zu **Wärme**. Die Glühlampe ist eigentlich ein Heizgerät, das nebenbei ein wenig leuchtet.\n\n[[Klick]]\n\n| | Glühlampe | LED |\n| hinein | [[+]] 60 W | [[+]] 8 W |\n| Licht | [[+]] 3 W | [[+]] 3 W |\n| Anteil | [[+]] [[3 | 60]] = 5 % | [[+]] [[3 | 8]] ≈ 38 % |\n\n[[Klick]]\n\n> **Wirkungsgrad = Nutzen durch Aufwand:**\n> ~ η = [[E_nutz | E_zu]] = [[P_nutz | P_zu]]\n> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **immer kleiner als 100 %**."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: der Kran",
+    "text": "**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Motor nimmt 4 kW auf. Wie gut ist er?**\n\n[[Bild ph-kran]]\n\n~ W = m · g · h = 500 · 10 · 12 = 60 000 J\n~ P_nutz = [[60 000 | 20]] = 3000 W\n~ η = [[P_nutz | P_zu]] = [[3000 | 4000]] = 75 %\n\nDie übrigen 1000 W erwärmen Motor und Getriebe.\n\n[[Klick]]\n\n**Typische Wirkungsgrade:**\n\n| Gerät | Wirkungs­grad |\n| Photo­voltaik | [[+]] 20 % |\n| Muskel | [[+]] 25 % |\n| Benzinmotor | [[+]] 30 % |\n| Wasser­kraftwerk | [[+]] 90 % |\n| Elektro­motor | [[+]] 90 % |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wirkungsgrad",
+    "aufgaben": [
+     "ph1-le-eta-tab",
+     "ph1-le-eta-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "E-Auto oder Benzinauto?",
+    "text": "**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das? Rechnen wir mit 100 kWh Brennstoff.\n\n[[Bild ph-ekette]]\n\n**E-Auto mit Strom aus Erdgas:**\n\n~ Gaskraftwerk 50 %: 100 · 0,5 = 50 kWh\n~ Leitung und Laden 90 %: 50 · 0,9 = 45 kWh\n~ Motor 90 %: 45 · 0,9 ≈ 40 kWh\n\n**Benzinauto:**\n\n~ Motor 28 %: 100 · 0,28 = 28 kWh\n\n[[Klick]]\n\nSelbst mit Gasstrom kommt beim E-Auto mehr am Rad an.\n\n[[Klick]]\n\n> **Mehrere Stufen hintereinander:** Die Wirkungsgrade werden **multipliziert**.\n\n[[Klick]]\n\n**Und mit dem österreichischen Strom?**\n\n| Strom­erzeugung in Österreich (etwa) | Anteil |\n| Wasserkraft | [[+]] 60 % |\n| Wind und Sonne | [[+]] 20 % |\n| Erdgas und andere Wärme­kraftwerke | [[+]] 15 % |\n| Biomasse und Sonstiges | [[+]] 5 % |\n\n**Stellung nehmen:** Wie verändert das die Bilanz? Nenne auch ein Argument, das nicht in der Rechnung steckt (Herstellung, Rohstoffe, Lärm)."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wärmepumpe",
+    "text": "**Eine Wärmepumpe macht aus 1 kWh Strom 4 kWh Wärme. Verstößt das gegen den Energiesatz?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-waermepumpe]]\n\n| | Energie |\n| Strom | [[+]] 1 kWh |\n| Wärme aus der kalten Außenluft | [[+]] 3 kWh |\n| Wärme im Haus | [[+]] 4 kWh |\n\nNein. Sie **pumpt** Wärme von draußen herein, so wie ein Kühlschrank Wärme von innen nach außen schafft.\n\n[[Klick]]\n\n**Energie sparen, obwohl sie erhalten bleibt?** Es heißt: weniger wertvolle Energie in lauwarme Umgebung verwandeln.\n\n| Was hilft? | Beispiel |\n| weniger brauchen | [[+]] Dämmung, kurze Wege, Licht aus |\n| besserer Wirkungs­grad | [[+]] LED, Elektro­motor, Wärmepumpe |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Energie im Alltag",
+    "aufgaben": [
+     "ph1-le-tag-tab",
+     "ph1-le-pumpe-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Leistung | P = [[W | t]] in Watt, 1 W = 1 J/s, Steigung im W-t-Diagramm |\n> | Energie aus Leistung | E = P · t, Fläche im P-t-Diagramm |\n> | Kilowattstunde | 1 kWh = 3 600 000 J |\n> | Wirkungs­grad | η = [[E_nutz | E_zu]], immer unter 100 %, der Rest wird Wärme |\n> | mehrere Stufen | Wirkungsgrade multiplizieren |\n> | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |\n\n**Rückblick:** Arbeit und Leistung: Erkläre den Unterschied in einem Satz mit Toms und Mias Kisten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-le-st-luecke",
+     "ph1-le-stellung-mc",
+     "ph1-le-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-impuls",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Impuls und Stöße",
+  "beschr": "Bodycheck und Autodrom: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag. Etwa 50 Minuten.",
+  "thema": "Impuls und Drehbewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wer trifft härter?",
+    "text": "**Bodycheck beim Eishockey: Wer trifft härter, der schwere oder der schnelle Spieler?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-bodycheck]]\n\n| | Spieler A | Spieler B |\n| Masse m | [[+]] 100 kg | [[+]] 70 kg |\n| v in km/h | [[+]] 18 km/h | [[+]] 36 km/h |\n| v in m/s | [[+]] 5 m/s | [[+]] 10 m/s |\n\n[[Klick]]\n\n**Beides zählt. Wir multiplizieren Masse und Geschwindigkeit:**\n\n~ A: 100 · 5 = 500 kg·m/s\n~ B: 70 · 10 = 700 kg·m/s\n\nDer leichtere, schnellere Spieler trifft härter.\n\n[[Klick]]\n\n> **Impuls = Masse mal Geschwindigkeit:**\n> ~ p = m · v\n> | Zeichen | Bedeutung | Einheit |\n> | p | Impuls | kg·m/s |\n> | m | Masse | kg |\n> | v | Geschwin­digkeit | m/s |\n> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus."
+   },
+   {
+    "typ": "text",
+    "titel": "Im Autodrom",
+    "text": "**Tom (mit Wagen 200 kg) fährt mit 3 m/s auf Mias stehenden Wagen (100 kg) auf. Die Wagen verhaken sich. Wie schnell sind beide danach?** Was glaubst du?\n\n[[Animation autodrom]]\n\n[[Klick]]\n\n**Impuls von Tom plus Impuls von Mia:**\n\n~ vorher: 200 · 3 + 100 · 0 = 600\n~ verhakt: 200 · 2 + 100 · 2 = 600\n~ abgeprallt: 200 · 1 + 100 · 4 = 600\n\nDer Impuls wandert von Tom zu Mia. Die **Summe** bleibt gleich.\n\n[[Klick]]\n\n> **Impulserhaltungssatz:** Wirkt keine Kraft von außen, dann bleibt der Gesamtimpuls gleich:\n> ~ vorher = nachher\n> ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′\n> Der Strich ′ bedeutet „nach dem Stoß“.\n\n[[Klick]]\n\n**Warum ist das so?** Beide Wagen spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Tom an Impuls verliert, bekommt Mia dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Rückstoß",
+    "text": "**Mia steht auf dem Skateboard und wirft einen Medizinball nach vorne. Wie schnell rollt sie zurück?**\n\n[[Bild ph-skate]]\n\n| | Medizinball | Mia mit Board |\n| Masse | [[+]] 3 kg | [[+]] 60 kg |\n| v | [[+]] 4 m/s | [[+]] v = ? |\n\n[[Klick]]\n\nVorher steht alles still, der Gesamtimpuls ist **null**. Er muss auch nachher null sein: Mia bekommt gleich viel Impuls nach hinten wie der Ball nach vorne.\n\n~ 60 · v = 3 · 4\n~ 60 · v = 12 | : 60\n~ v = 0,2 m/s\n\n[[Klick]]\n\n**Genauso funktioniert:**\n\n| Was wird weggestoßen? | Was bewegt sich in die Gegen­richtung? |\n| heißes Gas | [[+]] die Rakete |\n| Wasser aus dem Schlauch | [[+]] der Gartenschlauch |\n| eine Person springt vom Boot ans Ufer | [[+]] das Boot |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Impuls und Rückstoß",
+    "aufgaben": [
+     "ph1-im-bodycheck-mc",
+     "ph1-im-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Elastisch oder unelastisch?",
+    "text": "**Zurück ins Autodrom: Der Impuls war immer 600. Bleibt auch die Bewegungsenergie gleich?**\n\nBewegungsenergie (mehr dazu im Lernpfad über die Energie):\n\n~ E_kin = [[m · v² | 2]]\n\n[[Klick]]\n\n| | Tom | Mia | Summe |\n| vorher | [[+]] [[200 · 3² | 2]] = 900 J | [[+]] 0 J | [[+]] **900 J** |\n| prallen ab | [[+]] [[200 · 1² | 2]] = 100 J | [[+]] [[100 · 4² | 2]] = 800 J | [[+]] **900 J** |\n| verhaken sich | [[+]] [[200 · 2² | 2]] = 400 J | [[+]] [[100 · 2² | 2]] = 200 J | [[+]] **600 J** |\n\nBeim Verhaken fehlen 300 J. Sie sind **Wärme** geworden und haben die Stoßstangen verformt.\n\n[[Klick]]\n\n> | | elasti­scher Stoß | unelasti­scher Stoß |\n> | Impuls | bleibt gleich | bleibt gleich |\n> | Bewegungs­energie | bleibt gleich | wird kleiner |\n> | Beispiele | Billard­kugeln, Curling­steine | Knete, Fangen, Ankuppeln |\n\n[[Klick]]\n\n**Elastische Stöße gegen einen ruhenden Körper:**\n\n| Wer stößt? | Was passiert? |\n| beide gleich schwer | [[+]] Der Stoßende bleibt stehen, der andere fährt mit seinem Tempo weiter. |\n| schwer gegen leicht (Golfschläger gegen Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |\n| leicht gegen schwer (Tennisball gegen Wand) | [[+]] Der Leichte prallt zurück. |\n\n[[Klick]]\n\n**Mini-Experiment:** Leg einen Tennisball genau oben auf einen Basketball und lass beide aus Hüfthöhe fallen. Wie hoch springt der Tennisball? (Gesicht weg!) Wer ist hier der „Golfschläger“?"
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: am Verschubbahnhof",
+    "text": "**Ein beladener Güterwagen rollt auf einen leeren, die Kupplung rastet ein. Wie schnell rollen beide weiter?**\n\n[[Bild ph-gueter]]\n\n| Gegeben | Wert |\n| beladener Wagen | [[+]] m₁ = 30 t |\n| seine Geschwin­digkeit | [[+]] v₁ = 2 m/s |\n| leerer Wagen | [[+]] m₂ = 10 t, steht |\n\n[[Klick]]\n\n~ vorher = nachher\n~ 30 · 2 + 10 · 0 = (30 + 10) · v′\n~ 60 = 40 · v′ | : 40\n~ v′ = 1,5 m/s\n\nWeil auf beiden Seiten Tonnen stehen, muss man nicht umrechnen.\n\n[[Klick]]\n\n**Um wie viel ändert sich die Geschwindigkeit?**\n\n| | vorher | nachher | Änderung |\n| schwerer Wagen | 2 m/s | 1,5 m/s | [[+]] 0,5 m/s |\n| leichter Wagen | 0 m/s | 1,5 m/s | [[+]] 1,5 m/s |\n\nDer leichte Wagen ist dreimal so leicht, seine Geschwindigkeit ändert sich **dreimal so stark**. Beim Zusammenstoß trifft es immer den Leichteren stärker."
+   },
+   {
+    "typ": "text",
+    "titel": "Airbag und Knautschzone",
+    "text": "**Beim Unfall muss dein Kopf in jedem Fall von 10 m/s auf 0 abgebremst werden. Was bringt dann ein Airbag?**\n\n[[Bild ph-kraftstoss]]\n\n| Kopf mit 5 kg | ohne Airbag | mit Airbag |\n| Impulsänderung | [[+]] 5 · 10 = 50 kg·m/s | [[+]] 50 kg·m/s |\n| Bremszeit | [[+]] 0,01 s | [[+]] 0,1 s |\n| Kraft | [[+]] [[50 | 0,01]] = 5000 N | [[+]] [[50 | 0,1]] = 500 N |\n\n[[Klick]]\n\nZehnmal so viel Zeit, nur ein Zehntel der Kraft.\n\n[[Klick]]\n\n> **Kraftstoß = Impulsänderung:**\n> ~ F · Δt = Δp\n> Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.\n\n[[Klick]]\n\n**Wo nützt man das noch?** Knautschzone, Helm, dicke Matte beim Hochsprung, Knie beugen beim Landen, Hände mitnehmen beim Ballfangen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Stöße im Diagramm",
+    "aufgaben": [
+     "ph1-im-vt-tab",
+     "ph1-im-curling-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Impuls | p = m · v, Vektor, Einheit kg·m/s |\n> | Impuls­erhaltung | Gesamt­impuls vorher = nachher (ohne Kraft von außen) |\n> | Rückstoß | aus der Ruhe: gleich große Impulse in Gegen­richtung |\n> | elasti­scher Stoß | Bewegungs­energie bleibt gleich; gleich schwere Körper tauschen die Geschwin­digkeit |\n> | unelasti­scher Stoß | ein Teil der Bewegungs­energie wird Wärme; bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |\n> | Kraftstoß | F · Δt = Δp; längere Zeit, kleinere Kraft (Airbag, Knautsch­zone) |\n\n**Rückblick:** Auf wen hast du beim Bodycheck getippt? Erkläre in einem Satz, warum die Masse allein nicht reicht.\n\n**Stellung nehmen:** „In einem großen, schweren Auto bin ich sicherer.“ Stimmt das für dich? Für die anderen? Für alle zusammen?\n\n**Weiter:** Gibt es auch einen Impuls beim Drehen? [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-im-ft-tab",
+     "ph1-im-st-stoss-mc",
+     "ph1-im-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-rotation",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Kreisbewegung und Drehimpuls",
+  "beschr": "Karussell: Umlaufdauer, Winkel- und Bahngeschwindigkeit, Zentripetalkraft; Drehsessel, Headspin und Pulsar: Trägheitsmoment und Drehimpuls. Etwa 50 Minuten.",
+  "thema": "Impuls und Drehbewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Außen oder innen?",
+    "text": "**Tom sitzt im Karussell außen, Mia innen. Wer ist schneller, oder sind beide gleich schnell?** Was glaubst du?\n\n[[Animation kreisen]]\n\n[[Klick]]\n\n**Für eine Runde brauchen beide gleich lang, aber der Weg ist verschieden:**\n\n| | Tom | Mia |\n| Radius r | [[+]] 10 m | [[+]] 5 m |\n| Weg 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |\n| Zeit T | [[+]] 6,28 s | [[+]] 6,28 s |\n\n[[Klick]]\n\n~ v (Tom) = [[62,8 | 6,28]] = 10 m/s\n~ v (Mia) = [[31,4 | 6,28]] = 5 m/s\n\nDoppelter Radius, doppelte Geschwindigkeit.\n\n[[Klick]]\n\n> **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.\n> ~ v = [[2 · r · π | T]]\n> | Zeichen | Bedeutung | Einheit |\n> | r | Radius | m |\n> | T | Umlaufdauer: Zeit für eine Runde | s |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell dreht es sich?",
+    "text": "**Beide sitzen auf demselben Karussell. Was ist bei Tom und Mia gleich?**\n\n[[Klick]]\n\nBeide überstreichen in derselben Zeit denselben **Winkel**. Für eine volle Runde schreibt man statt 360° oft 2π ≈ 6,28 (Bogenmaß, Einheit Radiant, kurz rad).\n\n~ ω = [[Winkel | Zeit]]\n~ ω = [[2π | T]] [[+]] = [[6,28 | 6,28]] [[+]] = 1 rad/s\n\n[[Klick]]\n\n**Und jetzt mal Radius:**\n\n| | Tom | Mia |\n| r · ω | [[+]] 10 · 1 = 10 | [[+]] 5 · 1 = 5 |\n\nDas ist genau die Geschwindigkeit von vorhin.\n\n[[Klick]]\n\n> | Größe | Bedeutung | Formel |\n> | Frequenz f | Runden pro Sekunde, Einheit Hertz (Hz) | [[1 | T]] |\n> | Winkel­geschwin­digkeit ω | Winkel pro Sekunde, Einheit rad/s | [[2π | T]] = 2π · f |\n> | Bahn­geschwin­digkeit v | Weg pro Sekunde, Einheit m/s | r · ω |\n> **Winkelgeschwindigkeit:** überall gleich. **Bahngeschwindigkeit:** außen größer."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kette reißt",
+    "text": "**Du sitzt im Kettenkarussell und die Kette reißt. Fliegst du gerade nach außen oder geradeaus weiter?** Was glaubst du?\n\n[[Animation kettereisst]]\n\n[[Klick]]\n\nGeradeaus, in der Richtung, in die du gerade unterwegs warst (**tangential**). Ohne Kraft bewegt sich ein Körper geradlinig weiter: 1. Newtonsches Gesetz.\n\n[[Klick]]\n\nVorher hat dich die Kette ständig zur Mitte gezogen. Das Tempo bleibt gleich, aber die **Richtung** ändert sich dauernd. Auch das ist eine Beschleunigung.\n\n[[Klick]]\n\n> **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zur Mitte.\n> ~ F_Z = [[m · v² | r]] = m · r · ω²\n> [[Skizze ph-mb-kreis]]\n\n[[Klick]]\n\n| Kreis­bewegung | Wer zieht zur Mitte? |\n| Kettenkarussell | [[+]] die Kette |\n| Auto in der Kurve | [[+]] die Haft­reibung der Reifen |\n| Mond um die Erde | [[+]] die Gravitation |\n\nReicht die Haftreibung nicht (Eis, zu schnell), dann rutscht das Auto geradeaus aus der Kurve."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenbeispiel: Auto in der Kurve",
+    "text": "**Ein Auto (1000 kg) fährt mit 36 km/h durch eine Kurve mit 50 m Radius. Wie viel Reibung braucht es? Und bei doppeltem Tempo?**\n\n| | 36 km/h | 72 km/h |\n| v in m/s | [[+]] 10 m/s | [[+]] 20 m/s |\n| v² | [[+]] 100 | [[+]] 400 |\n| F_Z | [[+]] [[1000 · 100 | 50]] = 2000 N | [[+]] [[1000 · 400 | 50]] = 8000 N |\n\n[[Klick]]\n\nDoppeltes Tempo, **vierfache** Kraft. Halber Radius (engere Kurve), doppelte Kraft.\n\n[[Klick]]\n\n**Und die Fliehkraft?** Im Karussell spürst du, wie es dich nach außen drückt.\n\n| Wer schaut zu? | Was sieht man? |\n| Mia fährt mit | [[+]] Eine Kraft drückt mich nach außen (**Zentrifugalkraft**). |\n| Tom steht daneben | [[+]] Mia will geradeaus weiter. Der Sitz zwingt sie auf die Kreisbahn. |\n\nDie Zentrifugalkraft gibt es nur für den, der sich mitdreht. Man nennt sie **Scheinkraft**. Dahinter steckt die Trägheit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Kreisbewegung",
+    "aufgaben": [
+     "ph1-ro-vr-tab",
+     "ph1-ro-kurve-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Am Drehsessel",
+    "text": "**Mia sitzt am Drehsessel, in jeder Hand eine Hantel, die Arme weit ausgestreckt. Tom schubst sie an. Dann zieht sie die Arme an. Was passiert?**\n\n[[Animation sesseldreh]]\n\n[[Klick]]\n\nSie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zählt nicht nur die Masse, sondern auch, wie weit sie von der Achse weg ist.\n\n[[Klick]]\n\n> **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.\n> ~ J = m₁ · r₁² + m₂ · r₂² + …\n> Einheit kg·m². Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.\n\n[[Klick]]\n\n| | Arme ausgestreckt | Arme angezogen |\n| J | [[+]] 3 kg·m² | [[+]] 1 kg·m² |\n| ω | [[+]] 2 rad/s | [[+]] 6 rad/s |\n| J · ω | [[+]] 3 · 2 = **6** | [[+]] 1 · 6 = **6** |\n\n[[Klick]]\n\n> **Drehimpuls:**\n> ~ L = J · ω\n> **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:\n> ~ J · ω = J′ · ω′\n> Kleineres Trägheitsmoment, schnellere Drehung.\n\n[[Klick]]\n\n**Mini-Experiment:** Bürosessel, zwei volle Wasserflaschen, Füße hoch, anschubsen lassen, Arme anziehen, wieder ausstrecken. Danach kurz sitzen bleiben!"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Headspin zum Pulsar",
+    "text": "**Die Breakdancerin holt mit weit gegrätschten Beinen Schwung. Was macht sie, damit sie richtig loswirbelt? Und wie bremst sie?**\n\n[[Bild ph-headspin]]\n\n| Beine | J | ω |\n| gegrätscht | [[+]] groß | [[+]] klein |\n| zusammen | [[+]] klein | [[+]] groß |\n\nZum Bremsen macht sie die Beine wieder breit. In welchen Sportarten nützt man das noch?\n\n[[Klick]]\n\n**Dasselbe macht ein Stern am Ende seines Lebens:**\n\n| | Radius | eine Drehung |\n| Kern des Sterns | [[+]] einige Tausend km | [[+]] viele Minuten |\n| Pulsar im Krebsnebel | [[+]] rund 10 km | [[+]] 0,03 s (30-mal pro Sekunde) |\n\nDer Kern stürzt in sich zusammen, J wird winzig, ω riesig."
+   },
+   {
+    "typ": "text",
+    "titel": "Zylinderrennen",
+    "text": "**Zwei gleich schwere, gleich große Zylinder rollen eine Rampe hinunter. Einer ist voll, einer hohl. Welcher ist zuerst unten?** Was glaubst du?\n\n[[Animation zylinderrennen]]\n\n[[Klick]]\n\nDer **Vollzylinder** gewinnt.\n\n| | Voll­zylinder | Hohl­zylinder |\n| Masse sitzt | [[+]] auch nahe der Achse | [[+]] ganz außen |\n| Trägheits­moment | [[+]] kleiner | [[+]] größer |\n| Energie in der Drehung | [[+]] ein Drittel | [[+]] die Hälfte |\n| Energie für die Fahrt | [[+]] zwei Drittel | [[+]] die Hälfte |\n\n[[Klick]]\n\n> **Rotationsenergie:**\n> ~ E_rot = [[J · ω² | 2]]\n> Wie E_kin = [[m · v² | 2]], nur mit J statt m und ω statt v."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Drehimpuls",
+    "aufgaben": [
+     "ph1-ro-hantel-mc",
+     "ph1-ro-sessel-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "Geradlinige Bewegung und Drehung gehorchen denselben Gesetzen, nur mit anderen Größen:\n\n> | geradlinig | Drehung |\n> | Weg s | Winkel φ (in rad) |\n> | Geschwin­digkeit v | Winkel­geschwin­digkeit ω, v = r · ω |\n> | Masse m | Trägheits­moment J |\n> | Kraft F | Drehmoment M = F · r |\n> | Impuls p = m · v | Drehimpuls L = J · ω |\n> | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |\n> | Impuls­erhaltung (Autodrom) | Dreh­impuls­erhaltung (Drehsessel, Pulsar) |\n\n> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.\n> **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.\n\n**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-ro-pulsar-mc",
+     "ph1-ro-st-galaxie-mc",
+     "ph1-ro-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-schwingung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Pendel und Schwingungen",
+  "beschr": "Seil am Badesee, Begriffe einer Schwingung, Fadenpendel, g auf dem Mars, Kreisbewegung und Sinuskurve, Affen an der Feder. Etwa 50 Minuten.",
+  "thema": "Schwingungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Das Seil am Badesee",
+    "text": "**Am Badesee hängen zwei gleich lange Seile. Mia und ihr doppelt so schwerer Onkel Franz schwingen gleichzeitig los. Wer ist zuerst wieder zurück?** Was glaubst du?\n\n[[Animation seilsee]]\n\n[[Klick]]\n\n| | Masse | Seil | ein Hin und Her |\n| Mia | 50 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | lang | [[+]] 4 s |\n| Franz | 100 kg | kurz | [[+]] 2 s |\n\n[[Klick]]\n\nDie **Masse** ist egal, wie beim freien Fall: Franz wird doppelt so stark angezogen, ist aber auch doppelt so träge. Nur die **Länge** des Seils zählt.\n\n[[Klick]]\n\n**Mini-Experiment:** Schlüsselbund an eine Schnur, 1 m lang. Stopp 10 Schwingungen. Dann doppelt so viele Schlüssel. Dann die Schnur kürzer."
+   },
+   {
+    "typ": "text",
+    "titel": "Vier Wörter für jede Schwingung",
+    "text": "**Ein Hin und Her um eine Ruhelage heißt Schwingung. Wie beschreibt man sie genau?**\n\n[[Klick]]\n\n[[Bild ph-schwing]]\n\n| Begriff | Bedeutung |\n| Auslenkung y (Elongation) | [[+]] wo der Körper gerade ist |\n| Amplitude r | [[+]] größte Auslenkung |\n| Schwingungs­dauer T | [[+]] Zeit für ein Hin und Her |\n| Frequenz f | [[+]] Schwin­gungen pro Sekunde |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mia am langen Seil.\n\n~ T = 4 s\n~ f = [[1 | T]] [[+]] = [[1 | 4 s]] [[+]] = 0,25 Hz\n\nIn jeder Sekunde schafft sie ein Viertel Hin und Her.\n\n[[Klick]]\n\n> **Frequenz:**\n> ~ f = [[1 | T]]\n> Die Einheit ist **Hertz**: 1 Hz bedeutet eine Schwingung pro Sekunde.\n\n[[Klick]]\n\nSchwingungen sind überall: Gitarrensaite, Stimmgabel, Autofederung, Herzschlag, Wechselstrom (50 Hz)."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang braucht ein Pendel?",
+    "text": "**Ein viermal so langes Pendel: Braucht es auch viermal so lang?** Was glaubst du?\n\n| Länge l | Schwingungs­dauer T |\n| 0,25 m | [[+]] 1 s |\n| 1 m | [[+]] 2 s |\n| 4 m | [[+]] 4 s |\n\n[[Klick]]\n\nNein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **Wurzel** aus der Länge.\n\n[[Klick]]\n\n> **Fadenpendel:**\n> ~ T = 2π · √([[l | g]])\n> [[Skizze ph-mb-pendel]]\n> l misst man bis zur **Mitte** der Kugel. Masse und (kleine) Amplitude kommen in der Formel nicht vor.\n\n[[Klick]]\n\n**Rechenbeispiel:** Mias Seil ist 4 m lang.\n\n~ l = 4 m\n~ g = 10 m/s²\n~ T = 2π · √([[4 | 10]]) [[+]] = 6,28 · 0,63 [[+]] ≈ 4 s\n\nDas passt zur Animation."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit einer Schnur auf dem Mars",
+    "text": "**Eine Astronautin will wissen, wie stark der Mars anzieht. Sie hat nur eine Schnur, einen Stein und eine Uhr.** Reicht das?\n\n[[Klick]]\n\nSie lässt den Stein pendeln und stoppt **10 Schwingungen** auf einmal: 32,6 s.\n\n~ l = 1 m\n~ 10 · T = 32,6 s | : 10\n~ T = 3,26 s\n\n[[Klick]]\n\nSie formt die Pendelformel auf g um:\n\n~ T = 2π · √([[l | g]]) | (…)²\n~ T² = 4π² · [[l | g]] | · g\n~ T² · g = 4π² · l | : T²\n~ g = [[4π² · l | T²]]\n\n[[Klick]]\n\n~ g = [[39,5 · 1 | 3,26²]] [[+]] = [[39,5 | 10,6]] [[+]] ≈ 3,7 m/s²\n\n[[Klick]]\n\n**Warum 10 Schwingungen?** Beim Stoppen verschätzt man sich um etwa 0,2 s.\n\n| Gestoppt | Fehler bei T |\n| 1 Schwingung | [[+]] 0,2 s |\n| 10 Schwin­gungen | [[+]] 0,02 s |\n\n[[Klick]]\n\n**Eine Pendeluhr am Mond:** Dort ist g nur ein Sechstel. Also ist T um den Faktor √6 ≈ 2,4 länger, und die Uhr geht in Zeitlupe. Nach einer Stunde zeigt sie erst 24 Minuten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schwingungsdauer",
+    "aufgaben": [
+     "ph1-sw-lesen-tab",
+     "s-pendel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Schwingung und Kreis",
+    "text": "**Eine Kugel fährt auf einem Drehteller im Kreis. Eine Lampe leuchtet von der Seite. Was macht der Schatten an der Wand?** Was glaubst du?\n\n[[Animation kreisschatten]]\n\n[[Klick]]\n\nDer Schatten **schwingt**, und seine Kurve ist eine **Sinuskurve**. Eine Runde am Teller ist ein Hin und Her an der Wand.\n\n[[Klick]]\n\n**Zahlenbeispiel:** Wo ist der Schatten nach 0,5 s?\n\n~ r = 5 cm\n~ T = 4 s\n~ ω = [[2π | T]] [[+]] = [[6,28 | 4]] [[+]] = 1,57 pro Sekunde\n~ y = r · sin(ω · t) [[+]] = 5 · sin(1,57 · 0,5) [[+]] ≈ 3,5 cm\n\nTaschenrechner auf **RAD** stellen.\n\n[[Klick]]\n\n> **Harmonische Schwingung:**\n> ~ y(t) = r · sin(ω · t)\n> ~ ω = [[2π | T]] = 2π · f\n> r ist die Amplitude, ω die Kreisfrequenz. Sie ist dieselbe Größe wie die Winkelgeschwindigkeit der Kreisbewegung."
+   },
+   {
+    "typ": "text",
+    "titel": "Was zieht das Pendel zurück?",
+    "text": "**Das Pendel ist ausgelenkt. Welche Kraft bringt es zur Mitte zurück?**\n\n[[Klick]]\n\n[[Bild ph-fadenpendel]]\n\nDie Gewichtskraft F_G wird zerlegt. Ein Teil spannt den Faden. Der andere Teil zeigt zur Mitte zurück.\n\n[[Klick]]\n\nFür kleine Winkel gilt:\n\n~ F_rück = [[m · g | l]] · s\n\ns ist der Weg von der Mitte weg.\n\n| Auslenkung s | rücktreibende Kraft |\n| 0 | [[+]] 0 |\n| 1 cm | [[+]] F |\n| 2 cm | [[+]] 2 · F |\n| 3 cm | [[+]] 3 · F |\n\n[[Klick]]\n\n> **Wann ist eine Schwingung harmonisch?** Wenn die rücktreibende Kraft **proportional zur Auslenkung** ist: doppelte Auslenkung, doppelte Kraft.\n> ~ F = k · s\n\n[[Klick]]\n\n**Und warum ist die Masse egal?** Doppelte Masse heißt doppelte Rückstellkraft, aber auch doppelte Trägheit. Das hebt sich auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Affen an der Feder",
+    "text": "**Zwei gleiche Federn. An einer hängt ein kleiner Affe, an der anderen ein viermal so schwerer. Ist die Masse hier auch egal?** Was glaubst du?\n\n[[Animation affenfeder]]\n\n[[Klick]]\n\n| | klein | groß |\n| Masse | 0,5 kg | 2 kg |\n| T | [[+]] 1 s | [[+]] 2 s |\n\nBei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker, er ist aber träger.\n\n[[Klick]]\n\n> **Federpendel:**\n> ~ T = 2π · √([[m | k]])\n> [[Skizze ph-mb-feder]]\n> Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.\n\n[[Klick]]\n\n**Nachgerechnet** für den kleinen Affen:\n\n~ m = 0,5 kg\n~ k = 20 N/m\n~ T = 2π · √([[0,5 | 20]]) [[+]] = 6,28 · 0,158 [[+]] ≈ 1 s\n\n[[Klick]]\n\n**Zum Vergleichen:** Setz beim Fadenpendel für k den Ausdruck aus der rücktreibenden Kraft ein.\n\n~ T = 2π · √([[m | ⟦k⟧]]) [[+]] = 2π · √([[m | ⟦m · g / l⟧]]) [[+]] = 2π · √([[l | g]])\n\nDie Masse kürzt sich.\n\n[[Klick]]\n\n**Nicht harmonisch** schwingen zum Beispiel ein hüpfender Ball (Kraft nur beim Aufprall), das Herz oder ein Pendel mit großer Amplitude."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Feder und harmonische Schwingung",
+    "aufgaben": [
+     "ph1-sw-feder-tab",
+     "ph1-sw-harmonisch-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Schwingung | Hin und Her um die Ruhelage: Auslenkung y, Amplitude r, Schwingungs­dauer T |\n> | Frequenz | f = [[1 | T]] in Hertz |\n> | harmonisch | y = r · sin(ω · t); rücktreibende Kraft proportio­nal zur Auslenkung |\n> | Kreisfrequenz | ω = [[2π | T]] = 2π · f |\n> | Fadenpendel | T = 2π · √([[l | g]]): nur Länge und g |\n> | Federpendel | T = 2π · √([[m | k]]): Masse und Federhärte |\n> | g messen | g = [[4π² · l | T²]], viele Schwin­gungen stoppen |\n\n**Rückblick:** Mia und Onkel Franz am Seil: Was hast du zuerst gedacht? Nenne zwei Größen, die die Schwingungsdauer eines Fadenpendels **nicht** beeinflussen.\n\n**Weiter:** Was passiert, wenn man eine Schwingung im richtigen Takt anstößt? [[Lernpfad: Resonanz]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-sw-marsuhr-mc",
+     "ph1-sw-st-luecke",
+     "ph1-sw-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-resonanz",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Resonanz",
+  "beschr": "Waschmaschine und Schaukel: Eigenfrequenz und Takt, Dämpfung, Resonanzkurve, nützliche und gefährliche Resonanz. Etwa 40 Minuten.",
+  "thema": "Schwingungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum hüpft die Waschmaschine?",
+    "text": "**Die Waschmaschine fährt zum Schleudern hoch. Bei welcher Drehzahl rüttelt sie am stärksten?** Was glaubst du: bei der höchsten?\n\n[[Animation waschmaschine]]\n\n[[Klick]]\n\n| Drehzahl | Ausschlag |\n| 0 U/min | [[+]] 0 mm |\n| 200 U/min | [[+]] 1 mm |\n| 400 U/min | [[+]] 14 mm |\n| 800 U/min | [[+]] 3 mm |\n| 1200 U/min | [[+]] 3 mm |\n\n[[Klick]]\n\nNicht die Stärke zählt, sondern der **Takt**. Die Trommel hängt an Federn und schwingt von selbst in einem bestimmten Takt. Die Wäsche liegt ungleich verteilt und gibt ihr bei jeder Umdrehung einen Stoß. Bei 400 U/min kommt jeder Stoß genau im richtigen Moment."
+   },
+   {
+    "typ": "text",
+    "titel": "Schubsen im richtigen Takt",
+    "text": "**Mia schaukelt. Tom schubst jedes Mal ganz leicht. Was ist besser: im Takt oder möglichst oft?** Probiere beides.\n\n[[Animation schaukel]]\n\n[[Klick]]\n\n| | im Takt | zu schnell |\n| Pause zwischen den Schubsern | 3 s | 1,9 s |\n| Schubser in 24 s | [[+]] 8 | [[+]] 13 |\n| Mias Ausschlag am Ende | [[+]] fast 1 m | [[+]] winzig |\n\n[[Klick]]\n\nIm Takt bringt jeder Schubs Energie dazu. Sie **sammelt sich** Schwingung für Schwingung an: kleine Ursache, große Wirkung.\n\n[[Klick]]\n\n> | Begriff | Bedeutung |\n> | Eigen­frequenz f₀ | so schwingt etwas, wenn man es einmal anstößt und dann in Ruhe lässt (**freie Schwingung**) |\n> | Anregungs­frequenz f | so oft pro Sekunde wird von außen angestoßen (**erzwungene Schwingung**) |\n> | Resonanz | f = f₀: Die Schwingung schaukelt sich auf |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Mias Schaukel braucht 3 s für ein Hin und Her.\n\n~ f₀ = [[1 | T]] [[+]] = [[1 | 3 s]] [[+]] ≈ 0,33 Hz"
+   },
+   {
+    "typ": "text",
+    "titel": "Dämpfung",
+    "text": "**Niemand schubst mehr. Was passiert mit der Schaukel?**\n\n[[Klick]]\n\n[[Bild ph-daempf]]\n\n| | mit der Zeit |\n| Amplitude | [[+]] wird kleiner |\n| Schwingungs­dauer | [[+]] bleibt gleich |\n| Energie | [[+]] wird durch Reibung zu Wärme |\n\n[[Klick]]\n\n> **Dämpfung:** Reibung nimmt der Schwingung Energie weg. Die Amplitude nimmt ab, die Frequenz bleibt gleich.\n\n[[Klick]]\n\nManchmal **will** man Dämpfung: Ohne Stoßdämpfer würde ein Auto nach jeder Bodenwelle lange weiterschaukeln."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Resonanzkurve",
+    "text": "**Zurück zur Waschmaschine. Was bringt ein Dämpfer?** Schalte oben in der Animation um und vergleiche.\n\n[[Klick]]\n\n[[Bild ph-reskurve]]\n\n| | schwache Dämpfung | starke Dämpfung |\n| Form der Kurve | [[+]] hoch und schmal | [[+]] flach und breit |\n| bei der Eigen­frequenz | [[+]] sehr große Amplitude | [[+]] kleine Amplitude |\n| weit weg davon | [[+]] kaum ein Unterschied | [[+]] kaum ein Unterschied |\n\n[[Klick]]\n\n> **Resonanz:** Stimmt die Anregungsfrequenz mit der Eigenfrequenz überein, wird die Amplitude am größten.\n> ~ f = f₀\n> Bei schwacher Dämpfung kann etwas dabei kaputtgehen (**Resonanzkatastrophe**)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung: Resonanz",
+    "aufgaben": [
+     "ph1-rs-kurve-klick",
+     "ph1-rs-kurven-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Resonanz: nützlich oder gefährlich?",
+    "text": "**Wo hilft Resonanz, wo schadet sie?** Überlege zu jeder Spalte ein Beispiel, bevor du weiterklickst.\n\n| nützlich | gefährlich |\n| [[+]] Schaukel | [[+]] Wasch­maschine beim Hochfahren |\n| [[+]] Radio: abgestimmt auf den Sender | [[+]] Brücken: Tacoma 1940 (Wind), London 2000 (Gleich­schritt) |\n| [[+]] Gitarre und Geige: Der Holzkörper verstärkt | [[+]] Häuser bei Erdbeben |\n| [[+]] MRT im Krankenhaus | [[+]] Auto mit kaputten Stoßdämpfern |\n\n[[Klick]]\n\n**Was kann man tun?**\n\n| Maßnahme | Beispiel |\n| Takt vermeiden | [[+]] Soldaten gehen über Brücken nicht im Gleich­schritt |\n| Eigen­frequenz verschieben | [[+]] Bauteil steifer oder schwerer machen |\n| Dämpfer einbauen | [[+]] Stoßdämpfer im Auto, Pendel im Hochhaus |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Hochhaus soll in einem Erdbebengebiet gebaut werden. Erdbebenwellen haben meist 0,1 bis 10 Hz. Was muss die Ingenieurin über das Haus wissen? Welche zwei Maßnahmen schlägst du vor?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | freie Schwingung | schwingt mit der Eigen­frequenz f₀ |\n> | erzwungene Schwingung | schwingt mit der Anregungs­frequenz f mit |\n> | Dämpfung | Reibung: Amplitude nimmt ab, Frequenz bleibt gleich |\n> | Resonanz | f = f₀: größte Amplitude, die Energie sammelt sich an |\n> | Resonanz­kurve | schwache Dämpfung: hoch und schmal; starke Dämpfung: flach und breit |\n\n[[Bild ph-reskurve]]\n\n**Rückblick:** Waschmaschine: Hättest du vorher gesagt, dass „schneller“ auch „ruhiger“ heißen kann? Was könnte der Hersteller tun, damit sie beim Hochfahren weniger rüttelt?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-rs-st-bus-mc",
+     "ph1-rs-luecke",
+     "ph1-rs-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-wellen",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Wellen",
+  "beschr": "Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 55 Minuten.",
+  "thema": "Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Nimmt die Welle die Ente mit?",
+    "text": "**Eine Ente schwimmt am Teich. Du wirfst einen Stein ins Wasser. Trägt die Welle sie ans Ufer?** Was glaubst du?\n\n[[Animation ententeich]]\n\n[[Klick]]\n\n| nach | 1. Wellenberg | Ente |\n| 0 s | [[+]] 0 m | [[+]] 4 m |\n| 2 s | [[+]] 4 m | [[+]] 4 m |\n| 3,6 s | [[+]] 8 m | [[+]] 4 m |\n\n[[Klick]]\n\nNein. Die Ente geht nur **auf und ab**. Genauso bei der La-Ola im Stadion: Die Welle läuft herum, die Leute bleiben auf ihren Plätzen.\n\n[[Klick]]\n\n> **Welle:** eine Schwingung, die sich im Raum ausbreitet. Sie transportiert **Energie, aber keine Materie**.\n\n[[Klick]]\n\n**Wie viel Energie?** Hohe und schnelle Wellen tragen mehr.\n\n| Welle | Energie |\n| doppelte Amplitude | [[+]] 2² = 4-mal so viel |\n| doppelte Frequenz | [[+]] 2² = 4-mal so viel |"
+   },
+   {
+    "typ": "text",
+    "titel": "Quer oder längs?",
+    "text": "**Oben ein Seil, unten eine Spiralfeder. Was ist gleich, was ist verschieden?**\n\n[[Animation querlaengs]]\n\n[[Klick]]\n\n| | quer | längs |\n| Name | [[+]] Transversal­welle | [[+]] Longitu­dinal­welle |\n| Man sieht | [[+]] Berge und Täler | [[+]] dichte und dünne Stellen |\n| Beispiele | [[+]] Seil, Wasser, Licht | [[+]] Schall, Feder |\n\n[[Klick]]\n\n> **Wellenarten:**\n> | Art | Die Teilchen schwingen … |\n> | **Transversal­welle** (Querwelle) | quer zur Laufrichtung |\n> | **Longitu­dinal­welle** (Längswelle) | in Laufrichtung vor und zurück |\n\n[[Klick]]\n\n**Mini-Experiment:** Ein langes Seil auf den Boden legen, ein Ende festhalten lassen und einmal seitlich schlagen. Ein Berg läuft los, das Seil bleibt."
+   },
+   {
+    "typ": "text",
+    "titel": "Schneller schütteln",
+    "text": "**Mia schüttelt das Seil doppelt so schnell. Läuft die Welle dann auch doppelt so schnell?** Was glaubst du?\n\n[[Animation seilwelle]]\n\n[[Klick]]\n\n| Frequenz f | Wellen­länge λ | Tempo c |\n| 1 Hz | [[+]] 4 m | [[+]] 4 m/s |\n| 2 Hz | [[+]] 2 m | [[+]] 4 m/s |\n| 4 Hz | [[+]] 1 m | [[+]] 4 m/s |\n\n[[Klick]]\n\nNein. Das Tempo bleibt gleich, aber die Berge rücken **zusammen**. Der griechische Buchstabe λ heißt „Lambda“.\n\n[[Klick]]\n\n**Zahlenbeispiel** mit 2 Hz: In einer Schwingungsdauer rückt die Welle genau eine Wellenlänge weiter.\n\n~ T = 0,5 s\n~ λ = 2 m\n~ c = [[Weg | Zeit]] [[+]] = [[λ | T]] [[+]] = [[2 m | 0,5 s]] [[+]] = 4 m/s"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wellengleichung",
+    "text": "**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**\n\n[[Klick]]\n\n~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧\n\n[[Klick]]\n\n> **Wellengleichung:**\n> ~ c = λ · f\n> [[Skizze ph-welle]]\n> | Zeichen | Bedeutung |\n> | λ | Wellen­länge: Abstand von Berg zu Berg in m |\n> | f | Frequenz in Hz |\n> | c | Ausbrei­tungs­geschwin­digkeit in m/s |\n> c hängt nur vom **Medium** ab. Doppelte Frequenz heißt also halbe Wellenlänge.\n\n[[Klick]]\n\n| Welle | c |\n| Schall in Luft | [[+]] 340 m/s |\n| Schall in Wasser | [[+]] 1400 m/s |\n| Licht und Funk | [[+]] 300 000 000 m/s |\n\n[[Klick]]\n\n**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?\n\n~ c = 3 · 10⁸ m/s\n~ f = 2,4 · 10⁹ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m\n\nDas sind 12,5 cm, etwa so lang wie dein Handy."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Wellen ablesen",
+    "aufgaben": [
+     "wl-arten",
+     "ph1-wl-seile-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Lärm mit Lärm auslöschen",
+    "text": "**Im Zug brummt es. Ein guter Kopfhörer macht zusätzlichen Schall, und es wird leiser. Wie geht das?** Schalte um.\n\n[[Animation antischall]]\n\n[[Klick]]\n\nTreffen sich zwei Wellen, **addieren** sich ihre Auslenkungen. Das heißt **Interferenz**.\n\n| | Lärm | Gegenwelle | am Ohr |\n| Berg auf Tal | +1 | −1 | [[+]] 0 |\n| Berg auf Berg | +1 | +1 | [[+]] +2 |\n\n[[Klick]]\n\nBei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug) klappt das gut. Stimmen ändern sich zu schnell."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Arten von Interferenz",
+    "text": "**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**\n\n[[Klick]]\n\n[[Bild ph-interferenz]]\n\n| Welle 2 ist verschoben um | Es trifft |\n| 0 | [[+]] Berg auf Berg |\n| [[λ | 2]] | [[+]] Berg auf Tal |\n| λ | [[+]] Berg auf Berg |\n\nDiese Verschiebung heißt **Gangunterschied**.\n\n[[Klick]]\n\n> | Interfe­renz | Gang­unterschied | Ergebnis |\n> | **konstruk­tiv** | 0, λ, 2λ, … | Verstär­kung |\n> | **destruk­tiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |\n\n[[Klick]]\n\n**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Geigensaite",
+    "text": "**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**\n\n[[Animation geigensaite]]\n\n[[Klick]]\n\nDie Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.\n\n| Bild | Knoten | Wellen­länge | Frequenz |\n| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |\n| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |\n| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |\n\n[[Klick]]\n\n**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.\n\n[[Klick]]\n\n**Zahlenbeispiel:** die ganze Saite, ein Bauch.\n\n~ L = 0,33 m\n~ λ = 2 · L [[+]] = 0,66 m\n~ c = 290 m/s\n~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz\n\nDas ist der Kammerton a, nach dem sich das ganze Orchester stimmt."
+   },
+   {
+    "typ": "text",
+    "titel": "Eigenfrequenzen einer Saite",
+    "text": "**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.\n\n[[Klick]]\n\n[[Bild ph-saiten]]\n\n| Bäuche n | Wellen­länge | Frequenz |\n| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |\n| 2 | [[+]] L | [[+]] 2 · f₁ |\n| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |\n| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |\n\n[[Klick]]\n\n> **Saite, an beiden Enden fest:**\n> ~ f = n · [[c | 2 · L]]\n> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.\n\n[[Klick]]\n\n| So wird der Ton höher | Warum |\n| Finger auf die Saite | [[+]] L wird kleiner |\n| Saite stärker spannen | [[+]] c wird größer |\n| dünnere Saite | [[+]] c wird größer |\n\n[[Klick]]\n\nDasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Interferenz und Saite",
+    "aufgaben": [
+     "ph1-wl-summe-tab",
+     "ph1-wl-knoten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |\n> | transversal | Teilchen schwingen quer (Seil, Licht) |\n> | longitu­dinal | Teilchen schwingen längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interfe­renz | Auslen­kungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |\n> | stehende Welle | Knoten in Ruhe; Knoten­abstand ist eine halbe Wellen­länge |\n> | Saite | f = n · [[c | 2 · L]] |\n\n**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-wl-st-luecke",
+     "ph1-wl-interferenz-mc",
+     "ph1-wl-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-schall",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Schall und Doppler-Effekt",
+  "beschr": "Musik aus der Flasche, Tonhöhe und Lautstärke, Ton, Klang und Geräusch, Dezibel mit hundert Fröschen, Doppler-Effekt beim hupenden Zug und bei den Sternen. Etwa 60 Minuten.",
+  "thema": "Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Musik aus der Flasche",
+    "text": "**Zwei gleiche Glasflaschen, eine fast voll mit Wasser, eine fast leer. Du bläst über die Öffnung, bis es tutet. Welche klingt tiefer?** Probiere es aus.\n\n[[Klick]]\n\n[[Bild ph-flaschen]]\n\n| | fast voll | fast leer |\n| Luftsäule | [[+]] kurz | [[+]] lang |\n| schwingt | [[+]] schnell | [[+]] langsam |\n| Ton | [[+]] hoch | [[+]] tief |\n\n[[Klick]]\n\nBeim Blasen schwingt die **Luft** in der Flasche, nicht das Glas. Lange Luftsäulen schwingen langsam, so wie lange Pendel.\n\n[[Klick]]\n\n**Mini-Experiment:** Ein Lineal über die Tischkante halten und anschnipsen. Kürzer herausstehen lassen: schneller, höher."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie kommt der Ton zum Ohr?",
+    "text": "**Was passiert zwischen Lautsprecher und Ohr?** Vergleiche die drei Töne.\n\n[[Animation lautsprecher]]\n\n[[Klick]]\n\nDer Lautsprecher drückt die Luft im Takt zusammen. Dichte und dünne Stellen laufen zum Ohr: **Schall ist eine Longitudinalwelle.**\n\n[[Klick]]\n\n| Was wir hören | Was dahintersteckt |\n| Tonhöhe | [[+]] Frequenz |\n| Lautstärke | [[+]] Amplitude |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Beim tiefen Ton dauert eine Schwingung 4 ms.\n\n~ T = 4 ms [[+]] = 0,004 s\n~ f = [[1 | T]] [[+]] = [[1 | 0,004]] [[+]] = 250 Hz\n\n[[Klick]]\n\n> **Schall** braucht ein **Medium**: In Luft läuft er mit 340 m/s, in Wasser mit 1400 m/s, in Stahl mit 5000 m/s. Im Vakuum gibt es keinen Schall.\n> Menschen hören etwa **20 Hz bis 20 000 Hz**, im Alter weniger."
+   },
+   {
+    "typ": "text",
+    "titel": "Ton, Klang, Geräusch",
+    "text": "**Am Telefon erkennst du eine Freundin schon am „Hallo“, auch wenn jemand anderer gleich hoch spricht. Woran?**\n\n[[Klick]]\n\n[[Bild ph-tonklang]]\n\n| | Kurve | Beispiel |\n| Ton | [[+]] eine Sinuskurve | [[+]] Stimmgabel |\n| Klang | [[+]] Muster, das sich wiederholt | [[+]] Gitarre, Stimme |\n| Geräusch | [[+]] kein festes Muster | [[+]] Rauschen, Rascheln |\n\n[[Klick]]\n\n> **Klang** ist Grundton plus **Obertöne** (2-, 3-, 4-fache Frequenz …). Welche Obertöne wie stark mitklingen, macht die **Klangfarbe**.\n\nDaran erkennst du die Stimme."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Töne",
+    "aufgaben": [
+     "ph1-sc-flasche-mc",
+     "ph1-sc-schirm-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie laut sind 100 Frösche?",
+    "text": "**Am Teich quakt ein Frosch, dann zwei, dann zehn, dann hundert. Ist es dann hundertmal so laut?** Was glaubst du?\n\n[[Animation froschteich]]\n\n[[Klick]]\n\n| Frösche | Intensität | Pegel |\n| 1 | 1-fach | [[+]] 50 dB |\n| 2 | 2-fach | [[+]] 53 dB |\n| 10 | 10-fach | [[+]] 60 dB |\n| 20 | 20-fach | [[+]] 63 dB |\n| 100 | 100-fach | [[+]] 70 dB |\n\n[[Klick]]\n\nZehnmal so viele Frösche empfindet das Ohr nur als **einen Schritt lauter**. Darum misst man die Lautstärke in **Dezibel**.\n\n[[Klick]]\n\n> **Schallpegel:**\n> | Intensität | Pegel |\n> | mal 2 | + 3 dB |\n> | mal 10 | + 10 dB |\n> | mal 100 | + 20 dB |\n> ~ L = 10 · lg([[I | I₀]]) dB\n> I ist die Schallintensität (Leistung pro Quadratmeter), I₀ = 10⁻¹² W/m² die Hörschwelle.\n\n[[Klick]]\n\n**Nachgerechnet** für einen Frosch mit 10⁻⁷ W/m²:\n\n~ L = 10 · lg([[10⁻⁷ | 10⁻¹²]]) [[+]] = 10 · lg(10⁵) [[+]] = 10 · 5 [[+]] = 50 dB"
+   },
+   {
+    "typ": "text",
+    "titel": "Ab wann wird es gefährlich?",
+    "text": "**Kopfhörer am Anschlag: schlimm oder egal?**\n\n[[Klick]]\n\n[[Bild ph-dezibel]]\n\nAb **85 dB** schadet dauernder Lärm dem Gehör. Zerstörte Hörzellen wachsen nicht nach.\n\n| Pegel | höchstens pro Tag |\n| 85 dB | [[+]] 8 Stunden |\n| 88 dB | [[+]] 4 Stunden |\n| 91 dB | [[+]] 2 Stunden |\n| 100 dB | [[+]] 15 Minuten |\n\n3 dB mehr heißt doppelte Intensität, also halbe Zeit.\n\n[[Klick]]\n\n**Hörfläche:** Am empfindlichsten ist das Ohr bei **2000 bis 5000 Hz** (Sprache, Babygeschrei). Sehr tiefe Töne brauchen viel mehr Pegel, um gleich laut zu wirken. Darum piepsen Rauchmelder bei rund 3000 Hz."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Lautstärke",
+    "aufgaben": [
+     "ph1-pk-sc-db-tab",
+     "ph1-sc-klang-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der hupende Zug",
+    "text": "**Ein Schnellzug rast hupend durch den Bahnhof: Tüüüü-tööööö. Genau beim Vorbeifahren kippt der Ton nach unten. Hat der Zug zwei Hupen?** Was glaubst du?\n\n[[Animation zughupe]]\n\n[[Klick]]\n\n| | Wellenberge | Tom hört |\n| Zug steht | überall gleich weit | [[+]] 400 Hz |\n| Zug kommt | [[+]] dicht | [[+]] 453 Hz |\n| Zug fährt weg | [[+]] weit auseinander | [[+]] 358 Hz |\n\n[[Klick]]\n\nNein. Die Hupe macht immer denselben Ton. Aber jeder neue Wellenberg startet ein Stück weiter vorne: **Vorne liegen sie dichter, hinten weiter auseinander.**\n\n[[Klick]]\n\n> **Doppler-Effekt:**\n> [[Skizze ph-mb-doppler]]\n> Quelle kommt näher: **höherer** Ton. Quelle entfernt sich: **tieferer** Ton."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Doppler-Effekt berechnen",
+    "text": "**Um wie viel höher ist der Ton?** Schau eine Sekunde lang zu, während der Zug mit 40 m/s auf Tom zufährt.\n\n[[Klick]]\n\n| In 1 Sekunde | |\n| Wellenberge aus der Hupe | [[+]] 400 |\n| Der Schall kommt weit | [[+]] 340 m |\n| Der Zug kommt weit | [[+]] 40 m |\n\n[[Klick]]\n\nDie 400 Berge haben also nur 340 m − 40 m = 300 m Platz.\n\n~ λ = [[300 m | 400]] [[+]] = 0,75 m\n~ f = [[c | λ]] [[+]] = [[340 | 0,75]] [[+]] ≈ 453 Hz\n\n[[Klick]]\n\n> | Die Quelle … | Tom hört |\n> | kommt näher | f = f₀ · [[c | c − v]] |\n> | entfernt sich | f = f₀ · [[c | c + v]] |\n> f₀ ist die Frequenz der Hupe, c die Schallgeschwindigkeit, v die Geschwindigkeit der Quelle.\n\n[[Klick]]\n\n**Und beim Wegfahren?**\n\n~ f₀ = 400 Hz\n~ c = 340 m/s\n~ v = 40 m/s\n~ f = 400 · [[340 | 340 + 40]] [[+]] = 400 · [[340 | 380]] [[+]] ≈ 358 Hz\n\n[[Klick]]\n\n**Schallmauer:** Fliegt ein Jet schneller als der Schall, türmen sich alle Wellenberge zu einem Kegel auf. Streift er dich, hörst du den **Überschallknall**. In der Animation: „Düsenjet“."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppler bei den Sternen",
+    "text": "**Auch Licht ist eine Welle. Was passiert mit dem Licht eines Sterns, der sich bewegt?**\n\n[[Klick]]\n\n[[Bild ph-dopplerlicht]]\n\n| Der Stern … | Wellen | Linien rücken |\n| kommt näher | [[+]] kürzer | [[+]] zum Blauen |\n| fährt weg | [[+]] länger | [[+]] zum Roten (**Rot­verschie­bung**) |\n\n[[Klick]]\n\n**So findet man fremde Planeten:** Ein großer Planet zieht an seinem Stern. Der Stern „eiert“, und seine Linien wandern im Takt hin und her. So entdeckte man 1995 den ersten Planeten bei einem sonnenähnlichen Stern (Nobelpreis 2019).\n\n[[Klick]]\n\n**Das Universum dehnt sich aus:** Bei fernen Galaxien rücken die Linien fast immer zum Roten, und zwar umso mehr, je weiter sie weg sind (Hubble 1929).\n\n[[Klick]]\n\n| Doppler im Alltag | Was wird gemessen? |\n| Radarpistole | [[+]] Tempo von Autos |\n| Ultraschall beim Arzt | [[+]] Tempo des Blutes |\n| Wetterradar | [[+]] Bewegung des Regens |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Doppler-Effekt",
+    "aufgaben": [
+     "ph1-sc-motorrad-tab",
+     "ph1-sc-doppler-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Schall | Längswelle, in Luft 340 m/s, im Vakuum keiner |\n> | Tonhöhe | Frequenz |\n> | Lautstärke | Amplitude |\n> | Ton, Klang, Geräusch | Sinuskurve; Grundton mit Obertönen; kein festes Muster |\n> | Schallpegel | mal 10: + 10 dB; mal 2: + 3 dB; ab 85 dB Gehörschutz |\n> | Doppler-Effekt | nähern: höher, f₀ · [[c | c − v]]; entfernen: tiefer, f₀ · [[c | c + v]] |\n> | Rot­verschie­bung | Galaxien entfernen sich, das Universum dehnt sich aus |\n\n**Rückblick:** 100 Frösche: Was hast du geschätzt? Um wie viel dB wird es lauter, wenn sich die Zahl der Frösche verdoppelt?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-sc-exoplanet-mc",
+     "ph1-sc-st-luecke",
+     "ph1-sc-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-strom",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Strom, Spannung, Widerstand",
+  "beschr": "Wird Strom verbraucht? Wassermodell, Elektronen im Draht, Ohmsches Gesetz und Kennlinien, Messgeräte, Widerstand eines Drahts. Etwa 55 Minuten.",
+  "thema": "Elektrizität",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wird der Strom verbraucht?",
+    "text": "**Eine Lampe hängt an einer Batterie, mit zwei Drähten: einer hin, einer zurück. Fließt im Rückleiter weniger Strom?** Was glaubst du?\n\n[[Animation stromkreis]]\n\n[[Klick]]\n\n| | hin | zurück |\n| Stromstärke | 0,5 A | [[+]] 0,5 A |\n| Elektronen | alle | [[+]] alle |\n| Energie | viel | [[+]] wenig |\n\n[[Klick]]\n\nNein, es fließt genauso viel zurück. Die Lampe verbraucht keinen Strom. Sie wandelt **Energie** in Licht und Wärme um.\n\n[[Klick]]\n\n> **Stromkreis:** Strom ist fließende Ladung. Sie fließt nur, wenn der Kreis **geschlossen** ist, und sie geht nicht verloren.\n\n[[Klick]]\n\n**Mini-Experiment:** Eine Batterie, ein Lämpchen, **ein einziger** Draht. Bring das Lämpchen zum Leuchten."
+   },
+   {
+    "typ": "text",
+    "titel": "Dasselbe mit Wasser",
+    "text": "**Strom sieht man nicht, Wasser schon. Welche Teile gehören zusammen?**\n\n[[Klick]]\n\n[[Bild ph-wassermodell]]\n\n| Wasser­kreislauf | Stromkreis |\n| Pumpe | [[+]] Batterie |\n| Druck­unterschied | [[+]] Spannung U in Volt |\n| Liter pro Sekunde | [[+]] Stromstärke I in Ampere |\n| Engstelle | [[+]] Widerstand R in Ohm |\n| Wasserrad | [[+]] Lampe |\n\n[[Klick]]\n\nMehr Druck: mehr Wasser pro Sekunde. Engeres Rohr: weniger. Genauso ist es beim Strom."
+   },
+   {
+    "typ": "text",
+    "titel": "Was fließt da eigentlich?",
+    "text": "**Wir schauen in einen Kupferdraht hinein.** Vergleiche: ohne Spannung, mit Spannung.\n\n[[Animation elektronengas]]\n\n[[Klick]]\n\n| Teilchen | Was tun sie? |\n| Atomrümpfe (+) | [[+]] bleiben an ihrem Platz, zappeln |\n| freie Elektronen (−) | [[+]] wandern langsam zum Pluspol |\n\n[[Klick]]\n\nLangsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort, weil **alle** Elektronen im Kreis gleichzeitig losgehen, wie bei einer Fahrradkette.\n\n[[Klick]]\n\n**Zahlenbeispiel:** In 10 s fließt durch die Lampe eine Ladung von 5 Coulomb.\n\n~ Q = 5 C\n~ t = 10 s\n~ I = [[Q | t]] [[+]] = [[5 C | 10 s]] [[+]] = 0,5 A\n\n[[Klick]]\n\n> **Stromstärke:**\n> ~ I = [[Q | t]]\n> 1 Ampere ist 1 Coulomb pro Sekunde, das sind rund 6 · 10¹⁸ Elektronen.\n\n[[Klick]]\n\n| | Richtung |\n| Elektronen | [[+]] von Minus nach Plus |\n| technische Stromrichtung | [[+]] von Plus nach Minus (früher so festgelegt) |\n| Gleichstrom (Batterie) | [[+]] immer gleich |\n| Wechsel­strom (Steckdose, 230 V) | [[+]] schwingt hin und her, 50-mal pro Sekunde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung aufdrehen",
+    "text": "**Wir drehen die Spannung langsam auf. Doppelte Spannung, doppelter Strom?** Was glaubst du?\n\n[[Animation kennlinie]]\n\n[[Klick]]\n\n| U | I bei 10 Ω | I bei 20 Ω |\n| 0 V | [[+]] 0 A | [[+]] 0 A |\n| 4 V | [[+]] 0,4 A | [[+]] 0,2 A |\n| 8 V | [[+]] 0,8 A | [[+]] 0,4 A |\n| 12 V | [[+]] 1,2 A | [[+]] 0,6 A |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Dividiere Spannung durch Stromstärke, einmal bei 4 V und einmal bei 12 V.\n\n~ [[U | I]] = [[4 V | 0,4 A]] [[+]] = 10 Ω\n~ [[U | I]] = [[12 V | 1,2 A]] [[+]] = 10 Ω\n\nEs kommt immer dasselbe heraus: der **Widerstand**.\n\n[[Klick]]\n\n> **Ohmsches Gesetz:**\n> ~ R = [[U | I]]\n> ~ U = R · I\n> 1 Ohm = 1 Volt pro Ampere. Es gilt für viele Leiter, solange sich die Temperatur nicht ändert."
+   },
+   {
+    "typ": "text",
+    "titel": "Kennlinien",
+    "text": "**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**\n\n[[Klick]]\n\n[[Bild ph-kennlinien]]\n\n| Bauteil | Kennlinie |\n| 10 Ω | [[+]] Gerade, steil |\n| 20 Ω | [[+]] Gerade, flach |\n| Glühlampe | [[+]] Kurve, die abbiegt |\n\n[[Klick]]\n\nFlacher heißt: weniger Strom bei gleicher Spannung, also **mehr Widerstand**.\n\n[[Klick]]\n\n> | Leiter | Kennlinie | Beispiel |\n> | **ohmsch** | Gerade durch den Ursprung | Metalldraht bei gleicher Temperatur |\n> | **nicht ohmsch** | gekrümmt | Glühlampe, Diode |\n\n[[Klick]]\n\n**Warum biegt die Kurve der Glühlampe ab?** Ihr Draht wird heiß. Dann zappeln die Atomrümpfe stärker, und die Elektronen stoßen öfter an. In der Animation davor: „Draht glüht“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Ohmsches Gesetz",
+    "aufgaben": [
+     "ph1-el-kenn-tab",
+     "st-ohm"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Strom und Spannung messen",
+    "text": "**Wo steckt man die Messgeräte an?**\n\n[[Klick]]\n\n[[Bild ph-messen]]\n\n| | Amperemeter | Voltmeter |\n| misst | [[+]] Stromstärke | [[+]] Spannung |\n| kommt | [[+]] **in Reihe** | [[+]] **parallel** |\n| Warum? | [[+]] Der Strom muss durch das Gerät. | [[+]] Es vergleicht zwei Punkte. |\n\n[[Klick]]\n\n**Vorsicht:** Ein Amperemeter hat fast keinen Widerstand. Parallel zur Lampe angesteckt, ist es ein Kurzschluss."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Widerstand eines Drahts",
+    "text": "**Der Heizdraht im Toaster glüht, das Kabel zur Steckdose bleibt kühl. Durch beide fließt derselbe Strom. Warum?**\n\n[[Klick]]\n\n[[Bild ph-draehte]]\n\n| Draht | Widerstand |\n| Draht 1 | R |\n| doppelt so lang | [[+]] 2 · R |\n| doppelter Querschnitt | [[+]] [[R | 2]] |\n\n[[Klick]]\n\nLanger Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.\n\n[[Klick]]\n\n> **Widerstand eines Drahts:**\n> ~ R = ρ · [[l | A]]\n> | Zeichen | Bedeutung |\n> | l | Länge in m |\n> | A | Querschnitt in mm² |\n> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab |\n\n[[Klick]]\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n\nDer Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.\n\n[[Klick]]\n\n**Rechenbeispiel:** 2 m Konstantandraht mit 0,2 mm² Querschnitt.\n\n~ l = 2 m\n~ A = 0,2 mm²\n~ ρ = 0,5 Ω · mm²/m\n~ R = ρ · [[l | A]] [[+]] = 0,5 · [[2 | 0,2]] [[+]] = 5 Ω"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum brennt die Lampe beim Einschalten durch?",
+    "text": "**Glühlampen brennen fast immer genau beim Einschalten durch. Warum nicht, während sie leuchten?** Was glaubst du?\n\n[[Klick]]\n\n| 60-W-Lampe an 230 V | kalt | heiß |\n| Widerstand | 60 Ω | 880 Ω |\n| Stromstärke | [[+]] [[230 | 60]] = 3,8 A | [[+]] [[230 | 880]] = 0,26 A |\n\n[[Klick]]\n\nIm ersten Moment ist der Draht noch kalt. Dann fließt rund **15-mal** so viel Strom wie später. Das hält ein alter Draht oft nicht aus.\n\n[[Klick]]\n\n**Konstantan** heißt so, weil sein Widerstand fast nicht von der Temperatur abhängt. Es ist gut für Messwiderstände."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Drähte",
+    "aufgaben": [
+     "ph1-el-draehte-tab",
+     "ph1-el-einschalten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Stromkreis | geschlossen; Ladung bleibt gleich, Energie wird umgewandelt |\n> | Stromstärke | I = [[Q | t]] in Ampere |\n> | Spannung | Antrieb, wie der Druck­unterschied beim Wasser, in Volt |\n> | Ohmsches Gesetz | R = [[U | I]] in Ohm; Kennlinie ist eine Gerade |\n> | nicht ohmsch | Glühlampe: R steigt mit der Temperatur; Diode |\n> | Draht | R = ρ · [[l | A]] |\n> | Messen | Amperemeter in Reihe, Voltmeter parallel |\n\n**Rückblick:** Fließt im Rückleiter weniger Strom? Sag in einem Satz, was im Stromkreis gleich bleibt und was weniger wird.\n\n**Weiter:** Was passiert, wenn mehrere Lampen am selben Kreis hängen, und was kosten zwei Stunden Kekse backen? [[Lernpfad: Schaltungen und elektrische Energie]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-el-st-luecke",
+     "st-messen",
+     "ph1-el-st-oekostrom-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-schaltung",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Schaltungen und elektrische Energie",
+  "beschr": "Lichterkette und Fernseher: Serien- und Parallelschaltung, Kurzschluss mit der Büroklammer, Kilowattstunden, Leistung, Wasserkocher in den USA, Akku und Sicherung. Etwa 55 Minuten.",
+  "thema": "Elektrizität",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Eine Lampe kaputt, alle dunkel?",
+    "text": "**Bei alten Lichterketten geht die ganze Kette aus, wenn ein Lämpchen kaputt ist. Zu Hause bleibt der Fernseher an, wenn die Lampe daneben durchbrennt. Was ist der Unterschied?**\n\n[[Animation lichterkette]]\n\n[[Klick]]\n\n| | Lichterkette | zu Hause |\n| Name | [[+]] Serien­schaltung | [[+]] Parallel­schaltung |\n| Wege | [[+]] ein einziger | [[+]] jede Lampe hat einen |\n| Eine kaputt | [[+]] alle aus | [[+]] die anderen leuchten |\n\n[[Klick]]\n\n**Mini-Experiment:** Zwei Lämpchen und eine Batterie, einmal hintereinander, einmal nebeneinander. Wo leuchten sie heller?"
+   },
+   {
+    "typ": "text",
+    "titel": "Serienschaltung",
+    "text": "**20 Ω und 30 Ω hintereinander an 12 V. Welcher Widerstand bekommt mehr Spannung?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-reihe]]\n\nDer Strom muss durch **beide** Widerstände.\n\n~ R = 20 Ω + 30 Ω [[+]] = 50 Ω\n~ I = [[U | R]] [[+]] = [[12 V | 50 Ω]] [[+]] = 0,24 A\n~ U₁ = R₁ · I [[+]] = 20 · 0,24 [[+]] = 4,8 V\n~ U₂ = R₂ · I [[+]] = 30 · 0,24 [[+]] = 7,2 V\n\n[[Klick]]\n\nProbe: 4,8 V + 7,2 V = 12 V. Der **größere** Widerstand bekommt mehr Spannung.\n\n[[Klick]]\n\n> **Serienschaltung:** ein Weg.\n> | Größe | Regel |\n> | Stromstärke | überall gleich |\n> | Spannung | teilt sich auf: U = U₁ + U₂ |\n> | Widerstand | R = R₁ + R₂ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelschaltung",
+    "text": "**Dieselben Widerstände nebeneinander. Wird der Gesamtwiderstand größer oder kleiner?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-paral]]\n\nAn **beiden** liegen die vollen 12 V.\n\n~ I₁ = [[12 V | 20 Ω]] [[+]] = 0,6 A\n~ I₂ = [[12 V | 30 Ω]] [[+]] = 0,4 A\n~ I = 0,6 A + 0,4 A [[+]] = 1 A\n~ R = [[U | I]] [[+]] = [[12 V | 1 A]] [[+]] = 12 Ω\n\n[[Klick]]\n\n12 Ω ist **kleiner** als jeder einzelne. Das ist wie im Supermarkt: Mit einer zweiten Kassa kommen mehr Leute durch.\n\n[[Klick]]\n\n> **Parallelschaltung:** mehrere Wege.\n> | Größe | Regel |\n> | Spannung | überall gleich |\n> | Stromstärke | teilt sich auf: I = I₁ + I₂ |\n> | Widerstand | [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schaltungen",
+    "aufgaben": [
+     "st-reihe",
+     "ph1-el-parallel-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Tom und die Büroklammer",
+    "text": "**Eine Lampe leuchtet an einer Batterie. Tom klemmt eine Büroklammer von Draht zu Draht, und die Lampe geht aus. Warum?**\n\n[[Klick]]\n\n[[Bild ph-kurz]]\n\n| | Lampe | Büroklammer |\n| Widerstand | groß | [[+]] fast null |\n| Strom | [[+]] fast keiner | [[+]] riesig |\n\n[[Klick]]\n\nDie Klammer liegt **parallel** zur Lampe. Fast der ganze Strom nimmt den bequemen Weg.\n\n[[Klick]]\n\n> **Kurzschluss:** ein Weg fast ohne Widerstand. Der Strom wird riesig, Drähte und Batterie werden heiß.\n\nZu Hause schaltet in diesem Moment die **Sicherung** ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Was kosten zwei Stunden Kekse backen?",
+    "text": "**Das Backrohr hat 2,3 kW, das Handy-Ladegerät 0,02 kW. Was kosten zwei Stunden?** Schätze zuerst.\n\n[[Animation stromzaehler]]\n\n[[Klick]]\n\n**Zahlenbeispiel:** das Backrohr.\n\n~ P = 2,3 kW\n~ t = 2 h\n~ E = P · t [[+]] = 2,3 kW · 2 h [[+]] = 4,6 kWh\n\nBei 30 Cent pro kWh:\n\n~ Kosten = 4,6 · 30 Cent [[+]] = 138 Cent [[+]] = 1,38 €\n\n[[Klick]]\n\n> **Elektrische Energie:**\n> ~ E = P · t\n> Im Diagramm ist sie die Fläche. Im Haushalt misst man sie in **Kilowattstunden**:\n> ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J\n\n[[Klick]]\n\nBezahlt wird also Energie, nicht Strom. Die Elektronen fließen ja alle zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung mal Strom",
+    "text": "**Wie viel Strom zieht das Backrohr?**\n\n[[Klick]]\n\nJedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Leistung:\n\n> **Elektrische Leistung:**\n> ~ P = U · I\n> 1 Watt = 1 Volt · 1 Ampere\n\n[[Klick]]\n\n~ P = 2300 W\n~ U = 230 V\n~ I = [[P | U]] [[+]] = [[2300 | 230]] [[+]] = 10 A\n~ R = [[U | I]] [[+]] = [[230 | 10]] [[+]] = 23 Ω\n\n[[Klick]]\n\n**Mit dem Widerstand** geht es auch:\n\n~ P = ⟦U⟧ · I [[+]] = ⟦R · I⟧ · I [[+]] = R · I²\n\nDoppelter Strom heißt also **vierfache** Wärme."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit dem Wasserkocher in die USA",
+    "text": "**Dein Wasserkocher hat zu Hause 2300 W. In den USA liefert die Steckdose nur halb so viel Spannung. Kocht das Wasser dann halb so schnell?** Was glaubst du?\n\n[[Klick]]\n\n| | Österreich | USA |\n| Spannung | 230 V | 115 V |\n| Heizdraht | 23 Ω | [[+]] 23 Ω |\n| Stromstärke | 10 A | [[+]] [[115 | 23]] = 5 A |\n| Leistung | 2300 W | [[+]] 115 · 5 = 575 W |\n\n[[Klick]]\n\nHalbe Spannung, halber Strom: Das ist nur **ein Viertel** der Leistung. Der Tee braucht viermal so lang."
+   },
+   {
+    "typ": "text",
+    "titel": "Akku und Sicherung",
+    "text": "**Auf deinem Akku steht 4500 mAh. Wie lange kannst du damit Videos schauen?**\n\n[[Klick]]\n\nmAh heißt Milliampere mal Stunden. Das ist eine **Ladung**: Q = I · t. Beim Videoschauen fließen 0,5 A.\n\n~ Q = 4500 mAh = 4,5 Ah\n~ I = 0,5 A\n~ t = [[Q | I]] [[+]] = [[4,5 | 0,5]] [[+]] = 9 Stunden\n\n[[Klick]]\n\n**Wann fällt die Sicherung?** Eine Haushaltssicherung schaltet bei 16 A ab.\n\n~ P = U · I [[+]] = 230 · 16 [[+]] ≈ 3700 W\n\n[[Klick]]\n\n| Geräte an einer Leiste | zusammen | Sicherung |\n| Wasser­kocher (2300 W) | 2300 W | [[+]] hält |\n| + Raclette-Grill (1150 W) | [[+]] 3450 W | [[+]] hält gerade noch |\n| + Föhn (2000 W) | [[+]] 5450 W | [[+]] fällt |\n\nDünne Verlängerungskabel werden schon vorher heiß: Wärme = R · I²."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Leistung und Energie",
+    "aufgaben": [
+     "ph1-el-abend-tab",
+     "ph1-el-kurz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Serie | ein Weg; I gleich, U teilt sich; R = R₁ + R₂ |\n> | parallel | mehrere Wege; U gleich, I teilt sich; [[1 | R]] = [[1 | R₁]] + [[1 | R₂]] |\n> | Kurzschluss | Weg fast ohne Widerstand, riesiger Strom |\n> | Leistung | P = U · I = R · I² |\n> | Energie | E = P · t; 1 kWh = 3,6 Millionen J |\n> | Ladung | Q = I · t; 4500 mAh heißt 4,5 A für 1 Stunde |\n> | Sicherung | 16 A bei 230 V, also rund 3700 W |\n\n**Rückblick:** Lichterkette und Fernseher: Welche Schaltung ist welche, und woran erkennst du es?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-pk-el-luecke",
+     "st-parallel",
+     "ph1-el-st-stellung2-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-kepler",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Weltbilder und Kepler",
+  "beschr": "Marsschleife und Überholen, geozentrisch und heliozentrisch, Keplers drei Gesetze mit einem Kometen, Jahreszeiten auf dem Mars. Etwa 45 Minuten.",
+  "thema": "Himmelsmechanik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum läuft der Mars rückwärts?",
+    "text": "**Der Mars wandert über Wochen vor den Sternen dahin. Dann bleibt er stehen, läuft zurück und dreht wieder um. Bremst er wirklich ab?** Was glaubst du?\n\n[[Animation marsschleife]]\n\n[[Klick]]\n\nNein. Die Erde läuft innen und ist **schneller**. Während sie den Mars überholt, scheint er zurückzubleiben. Das kennst du vom Autofahren: Das langsame Auto neben dir scheint rückwärts zu fahren.\n\n[[Klick]]\n\n| | Erde | Mars |\n| Bahn | [[+]] innen | [[+]] außen |\n| ein Umlauf | [[+]] 1 Jahr | [[+]] 1,9 Jahre |\n| Geschwin­digkeit | [[+]] 30 km/s | [[+]] 24 km/s |"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Weltbilder",
+    "text": "**Früher dachte man, die Erde steht in der Mitte. Wie hat man dann die Schleifen erklärt?**\n\n[[Bild ph-weltbilder]]\n\n| | geo­zentrisch | helio­zentrisch |\n| In der Mitte | [[+]] die Erde | [[+]] die Sonne |\n| Wer? | [[+]] Aristoteles, Ptolemäus (um 150) | [[+]] Kopernikus (1543), Galilei, Kepler |\n| Schleifen | [[+]] zusätzliche Hilfskreise (Epizykel) | [[+]] Überholen |\n\n[[Klick]]\n\n**Warum hat man umgedacht?** Galilei sah 1610 mit dem Fernrohr vier **Jupitermonde**. Sie kreisen nicht um die Erde. Also ist die Erde nicht der Mittelpunkt von allem.\n\n[[Klick]]\n\nKopernikus nahm noch Kreise an. Die richtige Bahnform fand **Johannes Kepler**, 14 Jahre lang Mathematiker in Linz."
+   },
+   {
+    "typ": "text",
+    "titel": "Keplers erstes und zweites Gesetz",
+    "text": "**Ein Komet läuft auf einer Ellipse um die Sonne. Wo ist er am schnellsten?** Was glaubst du?\n\n[[Animation keplerflaechen]]\n\n[[Klick]]\n\n| | nahe bei der Sonne | weit weg |\n| Abstand | [[+]] 1 AE | [[+]] 4 AE |\n| Geschwin­digkeit | [[+]] 38 km/s | [[+]] 9 km/s |\n| Farbfläche | [[+]] kurz und breit | [[+]] lang und schmal |\n\n1 AE (Astronomische Einheit) ist der Abstand Erde–Sonne, rund 150 Millionen km.\n\n[[Klick]]\n\n> **1. Kepler-Gesetz:** Planeten und Kometen laufen auf **Ellipsen**. In einem **Brennpunkt** steht die Sonne.\n> [[Skizze ph-ellipse]]\n> **2. Kepler-Gesetz (Flächensatz):** Die Linie von der Sonne zum Planeten überstreicht in gleichen Zeiten **gleich große Flächen**. Nahe bei der Sonne ist er schneller."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum wird der Komet schneller?",
+    "text": "**Niemand schiebt den Komet an. Warum wird er zur Sonne hin schneller und danach wieder langsamer?**\n\n[[Klick]]\n\n[[Bild ph-bahnkraft]]\n\n| | Anziehung zeigt | Komet wird |\n| Hinweg | [[+]] schräg nach vorne | [[+]] schneller |\n| Rückweg | [[+]] schräg nach hinten | [[+]] langsamer |\n\nWie mit dem Fahrrad: zuerst bergab, dann bergauf.\n\n[[Klick]]\n\n**Jahreszeiten auf dem Mars:** Die Marsbahn ist deutlich elliptischer als unsere. Im Herbst (Nordhalbkugel) ist er der Sonne am nächsten.\n\n| Mars | Dauer |\n| Frühling | [[+]] 193 Marstage |\n| Herbst | [[+]] 143 Marstage |\n\n[[Klick]]\n\n**Achtung:** Die Jahreszeiten selbst kommen von der **schrägen Achse**, nicht vom Abstand. Die Erde ist der Sonne Anfang Jänner am nächsten, mitten in unserem Winter."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schleifen und Ellipsen",
+    "aufgaben": [
+     "ph1-hm-schleife-mc",
+     "ph1-hm-komet-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das dritte Kepler-Gesetz",
+    "text": "**Je weiter ein Planet von der Sonne weg ist, desto länger braucht er. Gibt es dafür eine Regel?** a ist die große Halbachse, T die Umlaufzeit.\n\n| Planet | a in AE | T in Jahren | T² | a³ |\n| Venus | 0,72 | 0,62 | [[+]] 0,38 | [[+]] 0,37 |\n| Erde | 1 | 1 | [[+]] 1 | [[+]] 1 |\n| Mars | 1,52 | 1,88 | [[+]] 3,5 | [[+]] 3,5 |\n| Jupiter | 5,2 | 11,9 | [[+]] 141 | [[+]] 141 |\n\n[[Klick]]\n\nDie letzten beiden Spalten sind gleich.\n\n[[Klick]]\n\n> **3. Kepler-Gesetz:**\n> ~ [[T² | a³]] = immer gleich\n> Für alle Körper, die um dieselbe Sonne (oder denselben Planeten) kreisen. Mit T in **Jahren** und a in **AE** gilt bei unserer Sonne:\n> ~ T² = a³\n\n[[Klick]]\n\n**Rechenbeispiel:** Ein Asteroid braucht 8 Jahre für einen Umlauf. Wie weit ist er von der Sonne weg?\n\n~ a³ = T²\n~ a³ = 8² = 64 | ∛\n~ a = 4 AE\n\nEr läuft zwischen Mars (1,5 AE) und Jupiter (5,2 AE)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Kepler-Gesetze",
+    "aufgaben": [
+     "ph1-hm-ta-tab",
+     "ph1-hm-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Planeten­schleife | die schnellere Erde überholt |\n> | geo­zentrisch | Erde in der Mitte (Ptolemäus) |\n> | helio­zentrisch | Sonne in der Mitte (Kopernikus; Galileis Jupiter­monde sprechen dafür) |\n> | 1. Kepler-Gesetz | Ellipsen, Sonne im Brennpunkt |\n> | 2. Kepler-Gesetz | gleiche Flächen in gleichen Zeiten: nah schnell, fern langsam |\n> | 3. Kepler-Gesetz | [[T² | a³]] ist immer gleich; in Jahren und AE: T² = a³ |\n> | Jahres­zeiten | kommen von der schrägen Achse, nicht vom Abstand |\n\n**Rückblick:** Die Marsschleife: Was hast du zuerst vermutet? Erkläre sie jetzt in zwei Sätzen mit dem Wort „überholen“.\n\n**Weiter:** Kepler beschrieb, **wie** sich die Planeten bewegen. Newton erklärte, **warum**: [[Lernpfad: Gravitation und Satelliten]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph1-hm-st-komet-mc",
+     "hm-kepler",
+     "ph1-hm-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph1-gravitation",
+  "m": 1,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Gravitation und Satelliten",
+  "beschr": "Apfel und Mond, Newtons Kanonenberg, Gravitationsgesetz, Cavendish wiegt die Erde, Kreisbahn, ISS und Schwerelosigkeit, geostationäre Satelliten. Etwa 50 Minuten.",
+  "thema": "Himmelsmechanik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum fällt der Mond nicht herunter?",
+    "text": "**Der Apfel fällt vom Baum. Newton sagt: Dieselbe Kraft zieht auch am Mond. Warum fällt er dann nicht herunter?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-apfelmond]]\n\nEr **fällt** ständig, nur fällt er immer daneben.\n\n| Was wäre, wenn …? | Dann … |\n| der Mond stehen bliebe | [[+]] würde er auf die Erde fallen |\n| es keine Anziehung gäbe | [[+]] würde er geradeaus davonfliegen |\n| beides zusammenwirkt | [[+]] läuft er im Kreis um die Erde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Newtons Kanonenberg",
+    "text": "**Newton dachte sich eine Kanone auf einem sehr hohen Berg. Wie schnell muss die Kugel sein, damit sie nie mehr aufschlägt?** Probiere alle Geschwindigkeiten.\n\n[[Animation kanonenberg]]\n\n[[Klick]]\n\n| Abschuss | Was passiert? |\n| 5 km/s | [[+]] schlägt bald auf |\n| 7 km/s | [[+]] kommt weiter, schlägt auf |\n| 7,9 km/s | [[+]] Kreisbahn um die Erde |\n| 9 km/s | [[+]] Ellipse |\n| 11,2 km/s | [[+]] kommt nie zurück |\n\n[[Klick]]\n\n> **Kosmische Geschwindigkeiten (Erde):**\n> | Name | Wert | Bedeutung |\n> | erste | 7,9 km/s | Kreisbahn knapp über der Erde |\n> | zweite | 11,2 km/s | entkommt der Erde für immer |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark ist die Anziehung?",
+    "text": "**Eine Raumfahrerin wiegt am Boden 720 N. Wie viel wiegt sie in doppelter und dreifacher Entfernung vom Erdmittelpunkt?** Was glaubst du: die Hälfte?\n\n[[Klick]]\n\n[[Bild ph-abstandgesetz]]\n\n| Abstand | Gewichts­kraft |\n| 1 Erdradius | 720 N |\n| 2 Erdradien | [[+]] [[720 | 4]] = 180 N |\n| 3 Erdradien | [[+]] [[720 | 9]] = 80 N |\n\n[[Klick]]\n\nDoppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, also ein **Neuntel**.\n\n[[Klick]]\n\n> **Gravitationsgesetz (Newton 1687):** Je zwei Körper ziehen einander an.\n> ~ F = G · [[M · m | r²]]\n> [[Skizze ph-gravi]]\n> | Zeichen | Bedeutung |\n> | M, m | die beiden Massen in kg |\n> | r | Abstand der Mittelpunkte in m |\n> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ N · m²/kg² |\n> Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde."
+   },
+   {
+    "typ": "text",
+    "titel": "Cavendish wiegt die Erde",
+    "text": "**G ist winzig. Zwei Personen in 1 m Abstand ziehen einander nur mit 0,000 000 3 N an. Wie kann man so etwas messen?**\n\n[[Klick]]\n\n[[Bild ph-cavendish]]\n\nCavendish baute 1798 eine **Drehwaage**:\n\n| Teil | Aufgabe |\n| kleine Kugeln am Stab | [[+]] hängen an einem dünnen Draht und drehen sich ganz leicht |\n| große Bleikugeln | [[+]] ziehen die kleinen an |\n| Lichtstrahl auf der Skala | [[+]] macht die winzige Drehung sichtbar |\n\nDamit kein Luftzug stört, las er die Skala mit einem Fernrohr von draußen ab.\n\n[[Klick]]\n\n**Jetzt kann man die Erde wiegen.** Das Gewicht eines Steins am Boden ist die Gravitationskraft:\n\n~ m · g = G · [[M · m | R²]] | : m\n~ g = [[G · M | R²]] | · R² : G\n~ M = [[g · R² | G]]\n\n[[Klick]]\n\n> **Himmelskörper wiegen:** Aus g an der Oberfläche und dem Radius R folgt die Masse:\n> ~ M = [[g · R² | G]]\n> Erde: rund 6 · 10²⁴ kg. Mars: rund ein Neuntel davon."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gravitation",
+    "aufgaben": [
+     "ph1-hm-gr-tab",
+     "ph1-hm-sonde-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist ein Satellit?",
+    "text": "**Die ISS wiegt 400 Tonnen, ein kleiner Satellit nur 4 kg. Beide kreisen in derselben Höhe. Wer muss schneller sein?** Was glaubst du?\n\n[[Klick]]\n\n**Die Gravitation hält den Satelliten auf der Kreisbahn. Sie ist die Zentripetalkraft:**\n\n~ F_Z = F_G\n~ [[m · v² | r]] = G · [[M · m | r²]] | : m\n~ [[v² | r]] = [[G · M | r²]] | · r\n~ v² = [[G · M | r]]\n\n[[Klick]]\n\nDie Masse m des Satelliten hat sich weggekürzt. **Beide sind gleich schnell.**\n\n[[Klick]]\n\n> **Kreisbahn um einen Himmelskörper der Masse M:**\n> ~ v = √([[G · M | r]])\n> Je weiter weg, desto **langsamer**. Die Masse des Satelliten ist egal.\n\n[[Klick]]\n\n**Schwerelos auf der ISS:**\n\n| | Stimmt? |\n| „In 400 km Höhe gibt es keine Schwerkraft.“ | [[+]] Nein, g ist dort noch 8,7 m/s². |\n| „Alles fällt gemeinsam um die Erde.“ | [[+]] Ja. Nichts drückt gegen den Boden, darum schwebt alles. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Fernsehsatellit steht still",
+    "text": "**Eine Satellitenschüssel zeigt immer auf denselben Punkt. Warum bewegt sich der Satellit nicht weg?**\n\n[[Animation satelliten]]\n\n[[Klick]]\n\nEr braucht für eine Runde genau so lang wie die Erde für eine Drehung: 23 h 56 min. Dafür gibt es nur **eine** passende Höhe.\n\n[[Klick]]\n\n| Bahn | Höhe | Umlauf | v |\n| ISS | [[+]] 400 km | [[+]] 92 min | [[+]] 7,7 km/s |\n| GPS | [[+]] 20 200 km | [[+]] 12 h | [[+]] 3,9 km/s |\n| geo­stationär | [[+]] 35 800 km | [[+]] 23 h 56 min | [[+]] 3,1 km/s |\n| Mond | [[+]] 380 000 km | [[+]] 27 Tage | [[+]] 1,0 km/s |\n\n[[Klick]]\n\n> **Geostationär:** 35 800 km über dem **Äquator**, in Drehrichtung der Erde. Von der Erde aus scheint der Satellit stillzustehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Kein Satellitenfernsehen am Nordpol",
+    "text": "**In Kenia zeigt die Schüssel senkrecht nach oben, in Linz schräg nach Süden. Und am Nordpol?**\n\n[[Klick]]\n\n[[Bild ph-geostationaer]]\n\nAm Pol liegt der Satellit **unter dem Horizont**.\n\n[[Klick]]\n\n**Könnte man einen Satelliten direkt über den Pol hängen?** Nein. Die Gravitation zieht zum Erdmittelpunkt, darum ist er der Mittelpunkt jeder Kreisbahn. Ein Satellit, der über dem Pol „stehen“ will, fällt herunter wie ein Stein.\n\n[[Klick]]\n\n**Auch die Sonne wackelt.** Jupiter zieht an der Sonne genauso stark wie sie an ihm. Beide kreisen um ihren **gemeinsamen Schwerpunkt**, er liegt knapp außerhalb der Sonne. So ein Wackeln verrät Planeten bei fernen Sternen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Satelliten",
+    "aufgaben": [
+     "ph1-hm-vr-tab",
+     "ph1-hm-pol-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Gravita­tions­gesetz | F = G · [[M · m | r²]]; doppelter Abstand, ein Viertel der Kraft |\n> | G messen | Cavendish, Drehwaage (1798) |\n> | Himmels­körper wiegen | M = [[g · R² | G]] |\n> | Kreisbahn | Gravitation = Zentripetalkraft, v² = [[G · M | r]], unabhängig von m |\n> | kosmische Geschwindigkeiten | 7,9 km/s Kreisbahn, 11,2 km/s Flucht |\n> | schwerelos | alles fällt gemeinsam, die Schwerkraft ist noch da |\n> | geo­stationär | 23 h 56 min, 35 800 km hoch, nur über dem Äquator |\n\n**Rückblick:** Warum fällt der Mond nicht herunter? Antworte jetzt mit den Wörtern „fällt“ und „seitwärts“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "hm-iss",
+     "ph1-hm-st-luecke",
+     "ph1-hm-st-stellung2-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-ladung",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Ladung, Influenz und Coulombkraft",
+  "beschr": "Lineal und Konfetti: Ladung und Elementarladung, Influenz, Elektroskop, Coulombsches Gesetz, Vergleich mit der Gravitation. Etwa 50 Minuten.",
+  "thema": "Elektrostatik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum springt das Konfetti aufs Lineal?",
+    "text": "**Reib ein Plastiklineal am Wollpullover und halte es über Konfetti: Die Schnipsel springen hoch. Das Konfetti ist aber gar nicht geladen. Warum wird es angezogen?** Was glaubst du?\n\n[[Animation konfetti]]\n\n[[Klick]]\n\n| | nach dem Reiben |\n| Lineal | [[+]] Elektronen zu viel: **negativ** |\n| Wolle | [[+]] Elektronen fehlen: **positiv** |\n| zusammen | [[+]] gleich viel Ladung wie vorher |\n\n[[Klick]]\n\nReiben erzeugt also keine Ladung. Es **trennt** sie nur.\n\n[[Klick]]\n\n**Mini-Experiment:** Halte das geriebene Lineal auch neben einen dünnen Wasserstrahl oder neben eine leere Dose."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viele Elektronen sind das?",
+    "text": "**Das Lineal trägt −16 Nanocoulomb. Wie viele Elektronen hat es zu viel?** Schätze zuerst.\n\n[[Klick]]\n\n| Ladung | Wert |\n| Lineal | [[+]] 16 nC = 16 · 10⁻⁹ C |\n| ein Elektron | [[+]] 1,6 · 10⁻¹⁹ C |\n\n~ n = [[Q | e]] [[+]] = [[16 · 10⁻⁹ | 1,6 · 10⁻¹⁹]] [[+]] = 10¹¹\n\nHundert Milliarden, und trotzdem nur ein winziger Teil aller Elektronen im Lineal.\n\n[[Klick]]\n\n> **Elektrische Ladung:** Einheit 1 Coulomb (C).\n> ~ Q = n · e\n> | Begriff | Bedeutung |\n> | Elementar­ladung | e = 1,6 · 10⁻¹⁹ C, die kleinste freie Ladung |\n> | Ladungs­erhaltung | Ladung kann man trennen und ausgleichen, nie erzeugen |\n> | gleiche Vorzeichen | stoßen einander ab |\n> | verschiedene Vorzeichen | ziehen einander an |\n\n[[Klick]]\n\n**Kennst du:** Du gehst über den Teppich, greifst zur Türklinke und bekommst einen Schlag. Deine Sohlen haben gerieben, dein Körper hat einige tausend Volt. An der Klinke gleicht sich das aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Influenz: Neutrales wird angezogen",
+    "text": "**Was macht das Lineal im Inneren eines neutralen Körpers?**\n\n[[Klick]]\n\n[[Bild ph-dipol]]\n\n| Material | Was passiert? |\n| Metall | [[+]] freie Elektronen wandern weg |\n| Isolator | [[+]] jedes Atom verschiebt sich ein wenig: **Dipol** |\n| beide | [[+]] Plus ist näher am Lineal |\n\n[[Klick]]\n\nNahe Ladungen spüren die größere Kraft. Darum gewinnt die Anziehung.\n\n[[Klick]]\n\n> **Influenz:** Ein geladener Körper verschiebt die Ladungen in einem Körper in seiner Nähe. Darum zieht er auch **Neutrales** an.\n\n[[Klick]]\n\nWassermoleküle sind schon von sich aus Dipole. Deshalb biegt sich der Wasserstrahl so deutlich."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Elektroskop",
+    "text": "**Mit dem Elektroskop kann man Ladung sehen. Schlägt der Zeiger auch aus, wenn der Stab nur in die Nähe kommt?** Was glaubst du?\n\n[[Animation zeigerspiel]]\n\n[[Klick]]\n\n| | Ausschlag | nachher |\n| Stab nur nähern | [[+]] ja | [[+]] geht zurück |\n| Stab berührt | [[+]] ja | [[+]] bleibt |\n| Metall­löffel | [[+]] verschwindet | [[+]] entladen |\n| trockenes Holz | [[+]] bleibt | [[+]] Isolator! |\n\n[[Klick]]\n\n**Warum schlägt der Zeiger aus?** Stab und Zeiger sind gleich geladen und stoßen einander ab.\n\n[[Klick]]\n\n**Uranerz daneben:** Der Ausschlag sinkt langsam, weil die Strahlung die Luft leitend macht. So fand Victor Franz Hess 1912 im Ballon die **kosmische Strahlung**: In 5 km Höhe entluden sich seine Elektroskope schneller als am Boden. Dafür bekam der Österreicher den Nobelpreis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Ladung und Influenz",
+    "aufgaben": [
+     "ph2-es-reiben-luecke",
+     "ph2-es-elektroskop-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark ist die Kraft?",
+    "text": "**Zwei geladene Kugeln stoßen einander ab. Doppelter Abstand, halbe Kraft?** Was glaubst du?\n\n[[Animation coulombkurve]]\n\n[[Klick]]\n\n| Abstand | Kraft |\n| 1 cm | [[+]] 36 mN |\n| 2 cm | [[+]] 9 mN |\n| 3 cm | [[+]] 4 mN |\n| 6 cm | [[+]] 1 mN |\n\n[[Klick]]\n\nDoppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**. Das kennst du von der Gravitation.\n\n[[Klick]]\n\n**Zahlenbeispiel:** beide Kugeln 20 nC, Abstand 2 cm.\n\n~ Q₁ = Q₂ = 2 · 10⁻⁸ C\n~ r = 0,02 m\n~ F = 9 · 10⁹ · [[2 · 10⁻⁸ · 2 · 10⁻⁸ | 0,02²]] [[+]] = 0,009 N [[+]] = 9 mN\n\n[[Klick]]\n\n> **Coulombsches Gesetz:**\n> [[Skizze ph-mb-coulomb]]\n> ~ F = k · [[Q₁ · Q₂ | r²]]\n> k = 9 · 10⁹ N · m²/C²; beide Körper spüren die gleiche Kraft."
+   },
+   {
+    "typ": "text",
+    "titel": "Coulomb gegen Newton",
+    "text": "**Zwei Elektronen stoßen einander elektrisch ab, und sie ziehen einander durch ihre Masse an. Wer gewinnt?** Was glaubst du?\n\n[[Klick]]\n\n| Kraft | Formel |\n| elektrisch | [[+]] F_C = k · [[e² | r²]] |\n| Gravitation | [[+]] F_G = G · [[m² | r²]] |\n\n[[Klick]]\n\nDividiert man, fällt der Abstand weg:\n\n~ [[F_C | F_G]] = [[k · e² | G · m²]] [[+]] = 4 · 10⁴²\n\nEine 4 mit 42 Nullen, egal wie weit sie voneinander entfernt sind!\n\n[[Klick]]\n\n> | | Gravitation | Coulomb­kraft |\n> | wirkt zwischen | Massen | Ladungen |\n> | Richtung | nur anziehend | anziehend oder abstoßend |\n> | Stärke | winzig | riesig |\n> | regiert | Planeten, Sterne | Atome, Moleküle |\n\n[[Klick]]\n\n**Warum spüren wir dann vor allem die Gravitation?** Weil sich Plus und Minus fast überall ausgleichen. Massen gleichen sich nie aus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Coulombkraft",
+    "aufgaben": [
+     "ph2-es-kurve-tab",
+     "ph2-es-vergleich-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Ladung | Q = n · e, e = 1,6 · 10⁻¹⁹ C; Reiben trennt Elektronen |\n> | Influenz | Ladungen verschieben sich; Neutrales wird angezogen |\n> | Elektroskop | Stab und Zeiger gleich geladen: Ausschlag |\n> | Coulomb | F = k · [[Q₁ · Q₂ | r²]]; doppelter Abstand, ein Viertel der Kraft |\n> | Vergleich | Form wie Gravitation, aber 10⁴²-mal stärker und auch abstoßend |\n\n**Rückblick:** Das Lineal und das Konfetti: Erkläre jetzt mit dem Wort „Influenz“, warum etwas Neutrales angezogen wird.\n\n**Weiter:** Wie „weiß“ das Konfetti, dass das Lineal da ist, ohne es zu berühren? [[Lernpfad: Elektrisches Feld und Kondensator]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-es-st-ladung",
+     "ph2-es-st-luecke",
+     "ph2-es-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-feld",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Elektrisches Feld und Kondensator",
+  "beschr": "Feldlinien, Feldstärke und Spannung, Elektronvolt und Ionentriebwerk, Millikan-Versuch, Kondensator, Faraday-Käfig, Spitzenwirkung und Schrittspannung. Etwa 55 Minuten.",
+  "thema": "Elektrostatik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie „weiß“ das Konfetti, dass das Lineal da ist?",
+    "text": "**Das Lineal zieht Konfetti an, ohne es zu berühren. Wie kommt die Kraft durch die Luft?** Was glaubst du?\n\n[[Klick]]\n\nFaradays Idee: Eine Ladung verändert den Raum um sich herum. Sie macht ein **elektrisches Feld**. Das Konfetti spürt das Feld dort, wo es liegt.\n\n[[Klick]]\n\n[[Bild ph-feldbilder]]\n\n[[Klick]]\n\n> **Feldlinien lesen:**\n> | Im Bild | Bedeutung |\n> | Pfeilrichtung | Kraft auf eine **positive** Ladung, von + nach − |\n> | dicht | starkes Feld |\n> | gleich dicht und parallel | überall gleich stark: **homogenes Feld** |\n> | mehr Linien an einer Ladung | diese Ladung ist größer |\n\nFeldlinien schneiden einander nie, und auf Metall stehen sie senkrecht."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark ist das Feld?",
+    "text": "**Ein Staubkorn mit 2 nC spürt im Feld eine Kraft von 40 µN. Wie groß wäre sie bei 1 C?**\n\n[[Klick]]\n\n~ Q = 2 · 10⁻⁹ C\n~ F = 40 · 10⁻⁶ N\n~ E = [[F | Q]] [[+]] = [[40 · 10⁻⁶ N | 2 · 10⁻⁹ C]] [[+]] = 20 000 N/C\n\n[[Klick]]\n\n> **Elektrische Feldstärke:** Kraft pro Coulomb.\n> ~ E = [[F | Q]]\n> ~ F = Q · E\n\nDasselbe kennst du von der Schwerkraft: 10 N/kg ist die Kraft pro Kilogramm.\n\n[[Klick]]\n\n| Feld | Stärke |\n| zwischen zwei Platten | [[+]] überall gleich |\n| um eine Punktladung | [[+]] E = k · [[Q | r²]], nimmt nach außen schnell ab |"
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung: der elektrische Höhenunterschied",
+    "text": "**Eine Masse hochheben kostet Arbeit. Eine Ladung gegen das Feld schieben auch.**\n\n[[Klick]]\n\n[[Bild ph-schubsen]]\n\n| | Schwerkraft | Feld |\n| Kraft | m · g | [[+]] Q · E |\n| Weg | h | [[+]] d |\n| Arbeit | m · g · h | [[+]] Q · E · d |\n\n[[Klick]]\n\nDer Teil E · d heißt **Spannung** U. Dann bleibt:\n\n~ W = Q · ⟦E · d⟧ [[+]] = Q · ⟦U⟧\n\n[[Klick]]\n\n**Zahlenbeispiel:** Platten im Abstand 2 cm an 1000 V, Ladung 2 µC.\n\n~ U = 1000 V\n~ d = 0,02 m\n~ E = [[U | d]] [[+]] = [[1000 V | 0,02 m]] [[+]] = 50 000 V/m\n~ W = Q · U [[+]] = 2 · 10⁻⁶ · 1000 [[+]] = 0,002 J\n\n[[Klick]]\n\n> **Spannung:** Arbeit pro Ladung, 1 V = 1 J/C.\n> ~ U = [[W | Q]]\n> Im homogenen Feld:\n> ~ U = E · d\n> Alle Punkte mit gleicher Spannung bilden eine **Äquipotentialfläche**, wie eine Höhenschichtlinie im Gebirge.\n\n[[Klick]]\n\n**Schönes Wetter:** Zwischen Boden und Luft liegen rund 130 V pro Meter. Du spürst nichts davon, weil dein Körper leitet."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen beschleunigen: das Elektronvolt",
+    "text": "**Ein Elektron und ein schweres Xenon-Ion durchlaufen beide 1000 V. Wer hat am Ende mehr Energie?** Was glaubst du?\n\n[[Animation voltrennen]]\n\n[[Klick]]\n\n| Spannung | Energie |\n| 0 V | [[+]] 0 eV |\n| 500 V | [[+]] 500 eV |\n| 1000 V | [[+]] 1000 eV |\n\nBeide haben gleich viel, denn beide tragen eine Elementarladung.\n\n[[Klick]]\n\n> **Elektronvolt:** Energie, die ein Teilchen mit einer Elementarladung bei 1 V gewinnt.\n> ~ 1 eV = 1,6 · 10⁻¹⁹ J\n\n[[Klick]]\n\n**Ionentriebwerk einer Raumsonde:** Wie schnell fliegt das Xenon-Ion hinaus?\n\n~ E_kin = 1000 eV [[+]] = 1,6 · 10⁻¹⁶ J\n~ m = 2,2 · 10⁻²⁵ kg\n~ E_kin = [[m · v² | 2]]\n~ v = √([[2 · E_kin | m]]) [[+]] ≈ 38 000 m/s [[+]] = 38 km/s\n\n[[Klick]]\n\nRund zehnmal so schnell wie das Gas einer normalen Rakete. Das leichte Elektron schafft bei gleicher Energie fast 19 000 km/s."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Feld und Spannung",
+    "aufgaben": [
+     "ph2-es-verlauf-tab",
+     "ph2-es-filter-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Millikan: ein Tröpfchen schwebt",
+    "text": "**Wie misst man die Ladung eines einzelnen Elektrons?** Robert Millikan ließ 1909 winzige Öltröpfchen zwischen zwei Platten schweben.\n\n[[Animation oelschweben]]\n\n[[Klick]]\n\n| Tröpfchen | schwebt bei | Ladung |\n| 1 | [[+]] 500 V | [[+]] 3,2 · 10⁻¹⁹ C |\n| 2 | [[+]] 250 V | [[+]] 6,4 · 10⁻¹⁹ C |\n| 3 | [[+]] 200 V | [[+]] 8,0 · 10⁻¹⁹ C |\n\n[[Klick]]\n\n**So rechnet man Tröpfchen 1:** Beim Schweben sind beide Kräfte gleich groß.\n\n~ m = 1,6 · 10⁻¹⁵ kg\n~ d = 0,01 m\n~ U = 500 V\n~ Q · [[U | d]] = m · g\n~ Q = [[m · g · d | U]] [[+]] = [[1,6 · 10⁻¹⁴ · 0,01 | 500]] [[+]] = 3,2 · 10⁻¹⁹ C\n\n[[Klick]]\n\n**Was fällt auf?** 3,2 und 6,4 und 8,0 sind das 2-, 4- und 5-Fache von 1,6. Dazwischen kommt nichts vor.\n\n[[Klick]]\n\n> **Millikan-Versuch:** Ladung gibt es nur in ganzen Portionen. Die kleinste Portion ist die **Elementarladung** e = 1,6 · 10⁻¹⁹ C."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kondensator",
+    "text": "**Ein Blitzgerät lädt sekundenlang auf und gibt alles in einer Tausendstelsekunde ab. Wo steckt die Ladung inzwischen?**\n\n[[Klick]]\n\n> **Kondensator:** zwei Metallflächen mit einem Isolator dazwischen. Er speichert Ladung.\n> ~ Q = C · U\n> C ist die **Kapazität** in Farad (F).\n\n[[Klick]]\n\n[[Bild ph-kapaz]]\n\n| Änderung | Kapazität |\n| doppelte Fläche | [[+]] doppelt so groß |\n| halber Abstand | [[+]] doppelt so groß |\n| Isolator dazwischen | [[+]] größer |\n\n[[Klick]]\n\n| Gerät | Aufgabe des Kondensators |\n| Blitzgerät, Defibrillator | [[+]] langsam laden, blitzschnell entladen |\n| Netzteil | [[+]] Spannung glätten |\n| Touchscreen | [[+]] dein Finger ist die zweite Platte |"
+   },
+   {
+    "typ": "text",
+    "titel": "Käfig und Spitze",
+    "text": "**Warum bricht das Telefonat im Lift ab?** Was glaubst du?\n\n[[Klick]]\n\nDie Liftkabine ist aus Metall. Ihre freien Elektronen verschieben sich so lange, bis **innen kein Feld** mehr übrig ist.\n\n> **Faradayscher Käfig:** Eine geschlossene Metallhülle schirmt elektrische Felder ab. Ein Gitter reicht.\n\nDas nützt man auch: Gitter in der Mikrowellentür, Karosserie des Autos bei Gewitter.\n\n[[Klick]]\n\n**Und an einer Spitze?** Dort drängen sich die Feldlinien zusammen.\n\n[[Bild ph-spitze]]\n\n| An der Spitze | Was passiert? |\n| Feld | [[+]] am stärksten |\n| Luft | [[+]] wird leitend |\n| Elmsfeuer | [[+]] Mastspitzen leuchten vor dem Gewitter |\n| Blitz­ableiter | [[+]] Spitze + dicke Erdleitung |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gewitter im Freien",
+    "text": "**Ein Gewitter überrascht dich auf der Wiese. Hinlegen, weitergehen oder hocken?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-schritt]]\n\nSchlägt ein Blitz ein, fließt der Strom durch den Boden nach allen Seiten weg. Nach außen wird die Spannung kleiner.\n\n| Haltung | Spannung zwischen den Füßen |\n| großer Schritt | [[+]] groß, Strom durch den Körper |\n| Füße zusammen | [[+]] fast null |\n\n[[Klick]]\n\n> **Schrittspannung:** In die Hocke gehen, Füße zusammen, nicht hinlegen, weg von einzelnen Bäumen. Am besten ins Auto.\n\n[[Klick]]\n\nKühe trifft es öfter: Zwischen ihren Vorder- und Hinterbeinen liegen zwei Meter."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Anwendungen",
+    "aufgaben": [
+     "ph2-es-alufolie-mc",
+     "ph2-es-elmsfeuer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Feldstärke | E = [[F | Q]] in N/C = V/m; Feldlinien von + nach −, dicht heißt stark |\n> | homogenes Feld | zwischen zwei Platten überall gleich; U = E · d |\n> | Spannung | U = [[W | Q]], „elektrischer Höhen­unterschied“ |\n> | Elektron­volt | 1 eV = 1,6 · 10⁻¹⁹ J |\n> | Millikan | Ladung nur in Portionen von e = 1,6 · 10⁻¹⁹ C |\n> | Kondensator | Q = C · U; C wächst mit der Fläche und bei kleinem Abstand |\n> | Käfig, Spitze | Metallhülle innen feldfrei; Feld an Spitzen stark |\n\n**Rückblick:** Wie „weiß“ das Konfetti, dass das Lineal da ist? Antworte mit dem Wort „Feld“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-es-millikan-mc",
+     "ph2-es-st-luecke2",
+     "ph2-es-st-stellung2-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-magnet",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Magnetfelder und Lorentzkraft",
+  "beschr": "Nagel und Elementarmagnete, Feldlinien, Erdmagnetfeld, Strom macht Magnetfeld, Spule und Elektromagnet am Schrottplatz, Lorentzkraft, Kreisbahnen, Polarlicht. Etwa 60 Minuten.",
+  "thema": "Elektromagnetismus",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Vom Nagel zum Magneten",
+    "text": "**Tom streicht mit einem Magneten dreimal über einen Nagel. Danach hält der Nagel Büroklammern. Was hat sich im Nagel geändert?** Was glaubst du?\n\n[[Animation nagelmagnet]]\n\n[[Klick]]\n\n| Zustand | Elementar­magnete |\n| nicht magnetisch | [[+]] kreuz und quer |\n| magnetisch | [[+]] alle in eine Richtung |\n| nach dem Hammer | [[+]] wieder durcheinander |\n| sehr heiß (768 °C) | [[+]] wieder durcheinander |\n\n[[Klick]]\n\n**Und wenn man einen Magneten zerbricht?** Jedes Stück hat wieder einen Nord- und einen Südpol.\n\n[[Klick]]\n\n> **Magnete:** Gleiche Pole stoßen einander ab, verschiedene ziehen einander an. Einzelne Pole gibt es nicht.\n> | Eisen | Verhalten |\n> | Weicheisen | verliert den Magnetismus sofort wieder |\n> | Stahl | behält ihn |\n\n[[Klick]]\n\n**Mini-Experiment:** Mach es mit einer Stricknadel nach. Wie viele Büroklammern trägt sie?"
+   },
+   {
+    "typ": "text",
+    "titel": "Feldlinien",
+    "text": "**Kleine Kompassnadeln um einen Stabmagneten: Wohin zeigen sie?**\n\n[[Klick]]\n\n[[Bild ph-stabmagnet]]\n\n| Wo? | Richtung der Feldlinien |\n| außen | [[+]] vom Nordpol zum Südpol |\n| innen | [[+]] vom Südpol zum Nordpol |\n| dicht | [[+]] starkes Feld |\n\n[[Klick]]\n\n> **Magnetische Feldlinien** sind **geschlossen**. Sie zeigen, wohin der Nordpol einer Kompassnadel zeigt, und schneiden einander nie.\n\n[[Klick]]\n\nZwischen den Schenkeln eines Hufeisenmagneten sind sie parallel und gleich dicht: ein **homogenes** Feld."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum zeigt der Kompass nach Norden?",
+    "text": "**Der Nordpol der Kompassnadel zeigt nach Norden. Liegt dort oben also ein magnetischer Nordpol?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-erdfeld]]\n\nNein! Verschiedene Pole ziehen einander an. Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.\n\n[[Klick]]\n\n| Begriff | Bedeutung |\n| Deklination | [[+]] Winkel zwischen Kompass-Nord und echtem Norden |\n| Inklination | [[+]] Neigung der Feldlinien gegen den Boden |\n| am Äquator | [[+]] 0° |\n| in Linz | [[+]] 64° |\n| am magnetischen Pol | [[+]] 90° |\n| Stärke in Österreich | [[+]] rund 50 µT |\n\nDas ist schwach. Zugvögeln und Meeresschildkröten reicht es als Kompass."
+   },
+   {
+    "typ": "text",
+    "titel": "Strom macht ein Magnetfeld",
+    "text": "**1820 legte Hans Christian Oersted einen Draht neben einen Kompass und schaltete den Strom ein. Was passierte?** Was glaubst du?\n\n[[Animation oerstednadel]]\n\n[[Klick]]\n\n| Strom | Kompassnadeln |\n| aus | [[+]] zeigen nach Norden |\n| ein | [[+]] stehen im Kreis um den Draht |\n| umgepolt | [[+]] stehen im Kreis, andersherum |\n\nElektrizität und Magnetismus gehören zusammen!\n\n[[Klick]]\n\n> **Rechte-Faust-Regel:**\n> [[Skizze ph-faust]]\n> Daumen in Richtung des Stroms (von + nach −), dann zeigen die gekrümmten Finger die Richtung der Feldlinien."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark ist das Feld?",
+    "text": "**Beim Starthilfegeben fließen 200 A durch das rote Kabel. Ein Handy misst das Magnetfeld.**\n\n[[Animation starthilfe]]\n\n[[Klick]]\n\n| Abstand | Feld B |\n| 10 cm | [[+]] 400 µT |\n| 20 cm | [[+]] 200 µT |\n| 40 cm | [[+]] 100 µT |\n| 80 cm | [[+]] 50 µT |\n\n[[Klick]]\n\nDoppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.\n\n[[Klick]]\n\n**So rechnet man das aus:** 10 cm neben dem Kabel.\n\n~ I = 200 A\n~ r = 0,1 m\n~ B = 2 · 10⁻⁷ · [[I | r]] [[+]] = 2 · 10⁻⁷ · [[200 | 0,1]] [[+]] = 4 · 10⁻⁴ T [[+]] = 400 µT\n\n[[Klick]]\n\n> **Feld eines geraden Drahts:**\n> ~ B = [[μ₀ | 2π]] · [[I | r]]\n> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A. B heißt **magnetische Flussdichte**, Einheit 1 **Tesla** (T).\n\n[[Klick]]\n\n| Feld | Stärke |\n| Erde | 50 µT |\n| Kühlschrank­magnet | 5 mT |\n| stärkster Dauermagnet | 1 T |\n| MRT im Krankenhaus | 1,5 T bis 3 T |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Magnete und gerader Draht",
+    "aufgaben": [
+     "ph2-em-erdfeld-mc",
+     "ph2-em-kabel-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kran am Schrottplatz",
+    "text": "**Eine Spule mit 1000 Windungen, 20 cm lang, 2 A. Hebt sie ein Auto?** Was glaubst du?\n\n[[Animation schrottmagnet]]\n\n[[Klick]]\n\n**Zahlenbeispiel** ohne Eisenkern:\n\n~ [[N | l]] = [[1000 | 0,2 m]] [[+]] = 5000 Windungen pro Meter\n~ I = 2 A\n~ B = μ₀ · I · [[N | l]] [[+]] = 4π · 10⁻⁷ · 2 · 5000 [[+]] = 0,0126 T\n\n[[Klick]]\n\n| | Flussdichte | hebt |\n| ohne Kern | [[+]] 0,0126 T | [[+]] keine Dose |\n| mit Eisenkern (100-fach) | [[+]] 1,26 T | [[+]] ein Auto |\n\n[[Klick]]\n\n> **Magnetfeld einer langen Spule:**\n> ~ B = μᵣ · μ₀ · I · [[N | l]]\n> μᵣ sagt, wievielmal so stark der Kern das Feld macht: Luft 1, Eisen ab 100. Bei etwa 2 T sind alle Elementarmagnete ausgerichtet, mehr geht kaum.\n\n[[Klick]]\n\n[[Bild ph-spulfeld]]\n\n**Wo ist der Nordpol?** Finger der rechten Hand in Stromrichtung um die Spule legen: Der Daumen zeigt zum Nordpol.\n\n[[Klick]]\n\nElektromagnete kann man **ausschalten**: Türöffner, Relais, Sicherungsautomat, MRT."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Magnetfeld drückt auf den Strom",
+    "text": "**Strom wirkt auf Magnete. Wirkt ein Magnet auch auf Strom?** Wir hängen einen Draht zwischen die Pole.\n\n[[Animation leiterschaukel]]\n\n[[Klick]]\n\n| Strom | Kraft |\n| 0 A | [[+]] 0 N |\n| 5 A | [[+]] 0,3 N |\n| 10 A | [[+]] 0,6 N |\n| 20 A | [[+]] 1,2 N |\n\n[[Klick]]\n\n**Zahlenbeispiel E-Bike-Motor:** 10 cm Draht im Feld 0,6 T, 20 A.\n\n~ B = 0,6 T\n~ I = 20 A\n~ l = 0,1 m\n~ F = B · I · l [[+]] = 0,6 · 20 · 0,1 [[+]] = 1,2 N\n\nMit vielen Windungen reicht das für den Berg.\n\n[[Klick]]\n\n> **Lorentzkraft** auf einen Draht quer zum Feld:\n> ~ F = B · I · l\n> Sie steht quer zum Strom **und** quer zum Feld. Läuft der Draht entlang der Feldlinien, ist sie null.\n\n[[Klick]]\n\n[[Bild ph-uvw]]\n\n**UVW-Regel, rechte Hand:**\n\n| Finger | zeigt |\n| Daumen | [[+]] **U**rsache: Strom I |\n| Zeigefinger | [[+]] **V**ermittlung: Feld B |\n| Mittelfinger | [[+]] **W**irkung: Kraft F |"
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen auf Kreisbahnen",
+    "text": "**Ein geladenes Teilchen fliegt quer durch ein Magnetfeld. Wird es schneller?** Was glaubst du?\n\n[[Animation teilchenkreis]]\n\n[[Klick]]\n\n| | Kreis |\n| doppelt so schnell | [[+]] doppelt so groß |\n| doppeltes Feld | [[+]] halb so groß |\n\nSchneller wird es nie: Die Kraft steht immer **quer** zur Bewegung.\n\n[[Klick]]\n\nDie Lorentzkraft ist hier die Zentripetalkraft:\n\n~ Q · v · B = [[m · v² | r]]  | · r\n~ Q · v · B · r = m · v²  | : (Q · v · B)\n~ r = [[m · v | Q · B]]\n\n[[Klick]]\n\n> **Lorentzkraft auf ein Teilchen** quer zum Feld:\n> ~ F = Q · v · B\n> ~ r = [[m · v | Q · B]]\n\n[[Klick]]\n\n**CERN:** Ein Proton fliegt fast mit Lichtgeschwindigkeit durch 8,3 T.\n\n~ F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 [[+]] = 4 · 10⁻¹⁰ N\n\nFür ein Proton ist das riesig. Nur so bleibt es auf seiner 27 km langen Runde."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Lorentzkraft",
+    "aufgaben": [
+     "ph2-em-kraft-tab",
+     "ph2-em-uvw-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Kopfhörer bis zum Polarlicht",
+    "text": "**Wo arbeitet die Lorentzkraft?**\n\n[[Klick]]\n\n| Gerät | Was passiert? |\n| Kopfhörer | [[+]] Spule im Magnetfeld zittert im Takt der Musik |\n| Elektro­motor | [[+]] Spule dreht sich; Strom wird jede halbe Drehung umgepolt |\n| Teilchenbeschleuniger | [[+]] Magnete halten die Protonen auf der Kreisbahn |\n| Massen­spektro­meter | [[+]] schwere Ionen fliegen größere Kreise |\n\n[[Klick]]\n\n**Polarlicht über Österreich, 11. Mai 2024:** Der Himmel leuchtete auch bei uns rot.\n\n| Schritt | Was passiert? |\n| 1. Sonnensturm | [[+]] Die Sonne schleudert geladene Teilchen weg. |\n| 2. Erdfeld | [[+]] Die Lorentz­kraft wickelt sie um die Feldlinien. |\n| 3. Van-Allen-Gürtel | [[+]] Viele bleiben dort gefangen. |\n| 4. Pole | [[+]] Andere rutschen entlang der Linien in die Luft. |\n| 5. Leuchten | [[+]] Sauer­stoff leuchtet grün und rot, Stickstoff blau. |\n\nDas passiert in 100 bis 300 km Höhe. Je stärker der Sturm, desto weiter südlich sieht man es.\n\n[[Klick]]\n\n**Mini-Experiment:** Halte eine Kompass-App an dein Ladekabel und an einen Kopfhörer. Wie viele µT liest du ab?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Magnete | N und S, keine einzelnen Pole; Elementar­magnete geordnet |\n> | Feldlinien | geschlossen, außen von N nach S |\n> | Erdfeld | magnetischer Südpol im Norden, rund 50 µT |\n> | gerader Draht | B = [[μ₀ | 2π]] · [[I | r]]; Kreise, Rechte-Faust-Regel |\n> | Spule | B = μᵣ · μ₀ · I · [[N | l]]; Eisenkern verstärkt |\n> | Lorentz­kraft | F = B · I · l und F = Q · v · B; UVW-Regel |\n> | Kreisbahn | r = [[m · v | Q · B]] |\n\n**Rückblick:** Welcher magnetische Pol liegt im Norden? Erkläre in einem Satz, warum es so sein muss.\n\n**Weiter:** Strom macht ein Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-em-st-kompass-mc",
+     "ph2-em-st-luecke",
+     "ph2-em-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-induktion",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Induktion, Generator und Stromnetz",
+  "beschr": "Magnet und Spule, bewegter Leiter, magnetischer Fluss, Lenzsche Regel am Kupferrohr, Generator und Wechselspannung, Hochspannung und Transformator, Gefahr Strom und FI-Schalter. Etwa 55 Minuten.",
+  "thema": "Elektromagnetismus",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Macht ein Magnetfeld Strom?",
+    "text": "**Ein starker Magnet liegt ruhig in einer Spule. Zeigt das Voltmeter etwas an?** Was glaubst du?\n\n[[Animation magnetspule]]\n\n[[Klick]]\n\n| Magnet | Spannung |\n| liegt still | [[+]] keine |\n| fährt langsam hinein | [[+]] klein |\n| fährt schnell hinein | [[+]] groß |\n| fährt heraus | [[+]] andere Richtung |\n\n[[Klick]]\n\nDas fand Michael Faraday 1831, nach zehn Jahren Suche.\n\n> **Induktion:** In einer Spule entsteht Spannung, **solange sich das Magnetfeld in ihr ändert**. Schnellere Änderung, stärkeres Feld, mehr Windungen: mehr Spannung.\n\n[[Klick]]\n\nOb sich der Magnet bewegt oder die Spule, ist egal.\n\n[[Klick]]\n\n**Mini-Experiment:** Schüttel-Taschenlampe: Ein Magnet rutscht durch eine Spule. Siehst du ihn?"
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Stange wird zur Batterie",
+    "text": "**Eine Metallstange fährt quer durch ein Magnetfeld. Was machen ihre freien Elektronen?**\n\n[[Animation stangefaehrt]]\n\n[[Klick]]\n\n| Tempo | Spannung |\n| 0 m/s | [[+]] 0 V |\n| 1 m/s | [[+]] 0,1 V |\n| 2 m/s | [[+]] 0,2 V |\n| 4 m/s | [[+]] 0,4 V |\n\n[[Klick]]\n\nDie Lorentzkraft schiebt die Elektronen an ein Ende. Dort ist Minus, am anderen Ende Plus.\n\n[[Klick]]\n\n**Zahlenbeispiel:**\n\n~ B = 0,5 T\n~ l = 0,2 m\n~ v = 4 m/s\n~ U = B · l · v [[+]] = 0,5 · 0,2 · 4 [[+]] = 0,4 V\n\n[[Klick]]\n\n> **Bewegter Leiter** quer zum Feld:\n> ~ U = B · l · v\n\n[[Klick]]\n\n**Flugzeug im Erdfeld:** 60 m Spannweite, 250 m/s.\n\n~ U = 4 · 10⁻⁵ · 60 · 250 [[+]] = 0,6 V\n\nSo viel liegt zwischen den Flügelspitzen. Eine Lampe bringt das nicht zum Leuchten."
+   },
+   {
+    "typ": "text",
+    "titel": "Der magnetische Fluss",
+    "text": "**Warum gibt es in der Spule nur bei einer Änderung Spannung?**\n\n[[Klick]]\n\nZähle die Feldlinien, die durch die Spule gehen. Diese Zahl nennt man den **magnetischen Fluss** Φ („Phi“).\n\n[[Klick]]\n\n| | Fluss Φ | Spannung |\n| Magnet kommt | [[+]] wird größer | [[+]] ja |\n| Magnet liegt still | [[+]] bleibt gleich | [[+]] nein |\n| Magnet geht | [[+]] wird kleiner | [[+]] ja, umgekehrt |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Spule mit 100 Windungen. Der Fluss steigt in 0,5 s von 1 mWb auf 3 mWb.\n\n~ ΔΦ = 3 mWb − 1 mWb [[+]] = 2 mWb = 0,002 Vs\n~ Δt = 0,5 s\n~ U = N · [[ΔΦ | Δt]] [[+]] = 100 · [[0,002 | 0,5]] [[+]] = 0,4 V\n\n[[Klick]]\n\n> **Induktionsgesetz:**\n> ~ U = −N · [[ΔΦ | Δt]]\n> Das Minus steht für die Richtung. Mehr dazu im nächsten Schritt."
+   },
+   {
+    "typ": "text",
+    "titel": "Bremsen ohne Berührung",
+    "text": "**Ein Magnet fällt durch ein Plastikrohr und einer durch ein Kupferrohr. Kupfer ist nicht magnetisch. Welcher ist zuerst unten?** Was glaubst du?\n\n[[Animation kupferrohr]]\n\n[[Klick]]\n\n| Rohr | Fallzeit |\n| Plastik | [[+]] 0,45 s |\n| Kupfer | [[+]] 4,9 s |\n\nDer fallende Magnet induziert Ströme im Kupfer. Die sind selbst Magnete und halten ihn auf.\n\n[[Klick]]\n\n> **Lenzsche Regel:** Der Induktionsstrom wirkt immer seiner **Ursache entgegen**.\n\nDas muss so sein: Elektrische Energie gibt es nicht gratis. Ein Generator geht schwerer, sobald man eine Lampe anschließt.\n\n[[Klick]]\n\n| Anwendung | Was passiert? |\n| Wirbelstrom­bremse | [[+]] Freifallturm, ICE: Magnete bremsen ohne Abrieb |\n| Induktions­herd | [[+]] Ströme im Topfboden machen den Topf heiß |\n| Mikrofon | [[+]] Schall bewegt eine Spule, es entsteht Spannung |\n| Trafo | [[+]] dünne Bleche verhindern störende Ringströme |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Induktion",
+    "aufgaben": [
+     "ph2-in-fluss-tab",
+     "ed-lenz"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Generator",
+    "text": "**Eine Spule dreht sich im Magnetfeld. Welche Spannung entsteht?**\n\n[[Animation sinusdreh]]\n\n[[Klick]]\n\n[[Bild ph-spullage]]\n\n| Seiten der Spule | Spannung |\n| quer zu den Linien | [[+]] am größten |\n| entlang der Linien | [[+]] null |\n| nach einer halben Drehung | [[+]] andere Richtung |\n\n[[Klick]]\n\n> **Wechselspannung:** U schwingt wie ein Sinus.\n> ~ U(t) = U_s · sin(ω · t)\n> ~ U_s = N · B · A · ω  mit  ω = 2π · f\n> Doppelt so schnell gedreht: doppelte Frequenz **und** doppelte Spannung.\n\n[[Klick]]\n\n**Steckdose:**\n\n| Größe | Wert |\n| Frequenz f | [[+]] 50 Hz |\n| Periodendauer T = [[1 | f]] | [[+]] 20 ms |\n| Spitze U_s | [[+]] 325 V |\n| wirkt wie Gleichspannung (Effektivwert) | [[+]] 230 V |\n\n[[Klick]]\n\n> | | Motor | Generator |\n> | hinein | elektrische Energie | Bewegung |\n> | heraus | Bewegung | elektrische Energie |\n> | Physik | Lorentz­kraft | Induktion |\n\nDer Aufbau ist derselbe. Das E-Bike nutzt beides: Bergab wird der Motor zum Generator."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wechselspannung",
+    "aufgaben": [
+     "sn-netz-graph",
+     "ph2-in-dynamo-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum 380 000 Volt?",
+    "text": "**Vom Kraftwerk in die Steckdose:** Wozu hat die Freileitung eine so gefährlich hohe Spannung?\n\n[[Klick]]\n\n[[Bild ph-stromnetz]]\n\n[[Klick]]\n\nDie Leitung hat einen Widerstand und wird warm. Diese Wärme ist verloren:\n\n~ P_V = R · I²\n\n[[Klick]]\n\n**Zahlenbeispiel:** 1 MW durch eine Leitung mit 10 Ω.\n\n| | mit 10 kV | mit 100 kV |\n| Strom I = [[P | U]] | [[+]] 100 A | [[+]] 10 A |\n| Verlust R · I² | [[+]] 100 000 W | [[+]] 1000 W |\n| in Prozent | [[+]] 10 % | [[+]] 0,1 % |\n\nZehnfache Spannung, ein **Hundertstel** Verlust.\n\n[[Klick]]\n\n> **Transformator:** ändert Wechselspannungen durch Induktion.\n> [[Skizze ph-trafo]]\n> ~ [[U₁ | U₂]] = [[N₁ | N₂]]\n\n[[Klick]]\n\n**Drehstrom:** Drei Spulen im Generator, um 120° versetzt, liefern drei Leitungen (Phasen).\n\n| Anschluss | Spannung |\n| Phase gegen Neutralleiter: Steckdose | [[+]] 230 V |\n| Phase gegen Phase: Herd, Wallbox | [[+]] 400 V |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gefahr Strom",
+    "text": "**Was ist gefährlich, die Spannung oder der Strom?** Was glaubst du?\n\n[[Klick]]\n\nDer Strom durch den Körper. Der Körper hat etwa 1000 Ω.\n\n~ I = [[U | R]] [[+]] = [[230 V | 1000 Ω]] [[+]] = 0,23 A [[+]] = 230 mA\n\n[[Klick]]\n\n| Strom durch den Körper | Wirkung |\n| 1 mA | [[+]] Kribbeln |\n| 10 mA | [[+]] Muskel­krampf, Loslassen geht nicht |\n| ab 30 mA | [[+]] Lebensgefahr, Herzkammer­flimmern |\n\n[[Klick]]\n\n**Der FI-Schalter rettet Leben:** Er vergleicht, ob alles zurückkommt.\n\n[[Bild ph-fi]]\n\n| Schutz | schützt |\n| Sicherung (16 A) | [[+]] die **Leitung** vor Überhitzung |\n| FI-Schalter (30 mA) | [[+]] den **Menschen** |\n| Schutz­leiter (gelb-grün) | [[+]] leitet Strom vom Gehäuse zur Erde |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Stromnetz und Sicherheit",
+    "aufgaben": [
+     "ph2-in-verlust-tab",
+     "sn-fi"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Induktion | Spannung nur, solange sich das Feld ändert; U = −N · [[ΔΦ | Δt]] |\n> | bewegter Leiter | U = B · l · v |\n> | Lenz | Induktions­strom wirkt der Ursache entgegen |\n> | Generator | U(t) = U_s · sin(ω · t); 50 Hz, 20 ms, 230 V |\n> | Hoch­spannung | kleiner Strom, wenig Verlust: P_V = R · I² |\n> | Transformator | [[U₁ | U₂]] = [[N₁ | N₂]], nur Wechsel­strom |\n> | Sicherheit | ab 30 mA gefährlich; FI schützt Menschen, Sicherung schützt Leitungen |\n\n**Rückblick:** Der ruhende Magnet in der Spule: Welches Wort im Merksatz ist das wichtigste?\n\n**Weiter:** Ein schwingender Strom macht ein schwingendes Feld, und das löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-in-koerper-mc",
+     "ph2-in-st-luecke",
+     "ph2-in-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-spektrum",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Elektromagnetische Wellen und das Spektrum",
+  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, eine Reise durch das Spektrum über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G. Etwa 50 Minuten.",
+  "thema": "Elektromagnetische Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Braucht Licht ein Medium?",
+    "text": "**Was glaubst du?** Im Weltall hört man keinen Schall. Aber das Licht der Sonne kommt durch 150 Millionen Kilometer leeren Raum zu uns. Was schwingt da eigentlich?\n\n[[Animation funkwelle]]\n\n[[Klick]]\n\nEs schwingen **Felder**. Das ist Induktion, nur ohne Draht: Ändert sich das elektrische Feld, entsteht ein Magnetfeld. Ändert sich das Magnetfeld, entsteht ein elektrisches Feld. So trägt sich die Welle selbst, ganz ohne Medium.\n\n| Maxwell in Worten (um 1860) | erzeugt |\n| ruhende Ladung | [[+]] elektrisches Feld |\n| bewegte Ladung (Strom) | [[+]] Magnetfeld |\n| Magnetfeld, das sich ändert | [[+]] elektrisches Feld |\n| elektrisches Feld, das sich ändert | [[+]] Magnetfeld |\n\n> **Elektromagnetische Welle**\n> [[Skizze ph-emwelle]]\n> E-Feld und B-Feld schwingen **quer** zur Ausbreitung (Transversalwelle) und senkrecht zueinander. Sie brauchen **kein Medium**.\n> Sie entstehen, wenn Ladungen **beschleunigt** werden.\n\n**Mini-Experiment:** Handy in Alufolie einwickeln und anrufen. Die Welle kommt nicht durch (Faraday-Käfig)."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang ist eine Radiowelle?",
+    "text": "**Der Sender aus der Animation strahlt mit 100 MHz.** In 1 Sekunde verlassen 100 Millionen Wellen die Antenne, und die erste ist dann schon 300 000 km weit weg.\n\n[[Bild ph-emwelle]]\n\n~ c = 3 · 10⁸ m/s\n~ f = 100 MHz = 10⁸ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 10⁸]] [[+]] = 3 m\n\n[[Klick]]\n\n| Frequenz | Wellen­länge |\n| 100 MHz | 3 m |\n| 200 MHz | [[+]] 1,5 m |\n| 1000 MHz = 1 GHz | [[+]] 0,3 m = 30 cm |\n\nDoppelte Frequenz, halbe Wellenlänge. Das Produkt bleibt immer gleich.\n\n[[Klick]]\n\n> **Wellengleichung**\n> ~ c = λ · f\n> Im Vakuum sind **alle** elektromagnetischen Wellen gleich schnell:\n> ~ c = 3 · 10⁸ m/s\n\n**In Glas und Wasser ist Licht langsamer:**\n\n~ c_Wasser = [[c | n]] [[+]] = [[3 · 10⁸ | 1,33]] [[+]] = 2,26 · 10⁸ m/s\n\nn heißt Brechzahl (Wasser 1,33, Glas 1,5). Darum sieht der Strohhalm im Wasserglas geknickt aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Reise durch das Spektrum",
+    "text": "**Vom Stromnetz bis zur Gammastrahlung ist alles dieselbe Art von Welle.** Nur Wellenlänge und Frequenz sind verschieden. Was kommt nach dem Infrarot?\n\n[[Animation spektrumreise]]\n\n[[Klick]]\n\n| Strahlung | Entste­hung | Beispiel |\n| Radio­wellen | Elektronen schwingen in der Antenne | [[+]] UKW, DAB+, Fernsehen |\n| Mikro­wellen | Antenne, Magnetron | [[+]] WLAN, Handy, Radar, GPS |\n| Infrarot (IR) | jeder warme Körper | [[+]] Wärmebild, Fern­bedienung |\n| Licht, 750 bis 380 nm | Elektronen springen im Atom | [[+]] rot (750) bis violett (380) |\n| Ultraviolett (UV) | Sonne, Gas­entladung | [[+]] Bräunung, Sonnenbrand |\n| Röntgen | schnelle Elektronen werden gebremst | [[+]] Knochen, Flughafen |\n| Gamma | Atomkern | [[+]] Zerfall, Weltall |\n\n**Mikrowellenherd:** Wassermoleküle sind Dipole. Das Feld (2,45 GHz) dreht sie hin und her, sie stoßen ihre Nachbarn an, das Essen wird warm. Das ist **keine Resonanz**, sonst würde nur die oberste Schicht heiß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Spektrum und Wellengleichung",
+    "aufgaben": [
+     "ph2-ew-lies-tab",
+     "em-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Photonen: Warum UV gefährlich ist und Radio nicht",
+    "text": "**Licht kommt in Portionen, den Photonen.** Um ein Elektron aus einem Atom zu werfen, braucht man etwa 10 eV. Schaffen das viele schwache Photonen gemeinsam?\n\n[[Animation photonenstoss]]\n\n[[Klick]]\n\nNein. Ein Elektron nimmt immer nur **ein** Photon auf. Es zählt nicht, wie viele kommen, sondern wie stark jedes einzelne ist.\n\n[[Klick]]\n\n**Wie viel Energie hat ein rotes Photon?**\n\n~ h = 6,63 · 10⁻³⁴ J·s\n~ λ = 700 nm = 7 · 10⁻⁷ m\n~ f = [[c | λ]] [[+]] = [[3 · 10⁸ | 7 · 10⁻⁷]] [[+]] = 4,3 · 10¹⁴ Hz\n~ E = h · f [[+]] = 6,63 · 10⁻³⁴ · 4,3 · 10¹⁴ [[+]] = 2,8 · 10⁻¹⁹ J\n~ E = [[2,8 · 10⁻¹⁹ | 1,6 · 10⁻¹⁹]] eV [[+]] = 1,8 eV\n\n> **Energie eines Photons**\n> ~ E = h · f   E = [[h · c | λ]]\n> h = 6,63 · 10⁻³⁴ J·s (Planck’sche Konstante), 1 eV = 1,6 · 10⁻¹⁹ J.\n> Hohe Frequenz, kurze Wellenlänge, starke Photonen."
+   },
+   {
+    "typ": "text",
+    "titel": "Was Strahlung im Körper macht",
+    "text": "**Drei Stufen der Wirkung.** Wo auf der Skala liegt dein Handy?\n\n[[Bild ph-wirkung]]\n\n| Strahlung | ein Photon |\n| Handy, 2 GHz | [[+]] 8 µeV |\n| rotes Licht | [[+]] 1,8 eV |\n| Röntgen, 0,1 nm | [[+]] 12 400 eV |\n\n[[Klick]]\n\n| Wirkung | was passiert | Strahlung |\n| Wärme | Moleküle wackeln stärker | [[+]] Radio, Mikro­wellen, Infrarot |\n| photo­chemisch | Moleküle verändern sich: Sehen, Photo­synthese, Sonnenbrand | [[+]] Licht, UV-A, UV-B |\n| ionisie­rend | Elektronen fliegen heraus, Krebsrisiko | [[+]] hartes UV, Röntgen, Gamma |\n\n**Stellung nehmen:** „5G grillt unsere Zellen wie eine Mikrowelle!“ Vergleiche zuerst die Energie eines Photons (8 µeV gegen 10 eV), dann die Leistung (Handy höchstens 2 W, Herd 800 W im geschlossenen Metallkasten). Was ist nachgewiesen, was nicht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Linien: der Fingerabdruck der Atome",
+    "text": "**Eine Prise Kochsalz in der Gasflamme:** Die blaue Flamme wird knallgelb. Woher kommt genau diese Farbe?\n\n[[Animation flammenfarbe]]\n\n[[Klick]]\n\nNach Bohr haben Elektronen im Atom nur bestimmte **Energiestufen**. Im Natrium ist der Sprung 2,1 eV hoch.\n\n~ ΔE = 2,1 eV [[+]] = 2,1 · 1,6 · 10⁻¹⁹ J [[+]] = 3,36 · 10⁻¹⁹ J\n~ f = [[ΔE | h]] [[+]] = [[3,36 · 10⁻¹⁹ | 6,63 · 10⁻³⁴]] [[+]] = 5,07 · 10¹⁴ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 5,07 · 10¹⁴]] [[+]] = 5,9 · 10⁻⁷ m [[+]] = 590 nm\n\nDas ist genau das Gelb der alten Straßenlampen.\n\n> **Bohr’sche Frequenzbedingung**\n> [[Skizze ph-sprung]]\n> ~ ΔE = h · f\n> Umgekehrt kann ein Atom nur Photonen mit genau passender Energie **schlucken** (Absorption)."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Element aus dem Himmel",
+    "text": "**Jedes Element hat sein eigenes Linienmuster.** Wo die hellen Linien des Gases sind, fehlen die Farben, wenn weißes Licht hindurchgeht.\n\n[[Bild ph-spektren]]\n\n| Spektrum | Entste­hung |\n| kontinu­ierlich | [[+]] glühender Körper |\n| Emission, helle Linien | [[+]] leuchtendes Gas |\n| Absorption, dunkle Linien | [[+]] weißes Licht durch kühleres Gas |\n\n[[Klick]]\n\n**Im Sonnenlicht fehlen viele schmale Farben** (Fraunhofer-Linien), weil die kühlere Gashülle der Sonne sie schluckt. 1868 fand man dort eine gelbe Linie, die zu keinem bekannten Stoff passte. Man nannte das neue Element nach der Sonne (griechisch helios) **Helium**. Erst 27 Jahre später fand man es auf der Erde.\n\n**Mini-Experiment:** Schau schräg über eine CD auf eine Energiesparlampe: einzelne Farben. Bei einer Kerze: ein durchgehender Regenbogen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Photonen und Spektren",
+    "aufgaben": [
+     "ph2-ew-stufen-tab",
+     "ph2-ew-wirkung-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | EM-Welle | schwingende E- und B-Felder, transversal, kein Medium |\n> | Wellen­gleichung | c = λ · f mit c = 3 · 10⁸ m/s |\n> | Spektrum | Radio, Mikro­wellen, Infrarot, Licht (750 bis 380 nm), UV, Röntgen, Gamma |\n> | Photon | E = h · f, ionisie­rend ab etwa 10 eV |\n> | Linien | ΔE = h · f, helle Linien (Emission), dunkle Linien (Absorption) |\n\n**Rückblick:** Braucht Licht ein Medium? Was schwingt, und warum kann Schall das nicht?\n\n**Weiter:** Streifen, Filter und glühende Körper: [[Lernpfad: Licht als Welle und Wärmestrahlung]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-ew-st-quecksilber-tab",
+     "ph2-ew-st-luecke",
+     "ph2-ew-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-licht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Licht als Welle und Wärmestrahlung",
+  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen, Polarisation und LCD, Strahlungskurven mit Wien und Stefan-Boltzmann, Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂. Etwa 65 Minuten.",
+  "thema": "Elektromagnetische Wellen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Zwei Lampen, dunkle Streifen?",
+    "text": "**Was glaubst du?** Zwei Taschenlampen leuchten auf dieselbe Wand. Wellen können einander auslöschen. Siehst du dunkle Streifen?\n\n[[Klick]]\n\nNein. In einer Lampe senden Milliarden Atome, jedes wann es will. Für Streifen müssen die Wellen im **gleichen Takt** schwingen: Das Licht muss **kohärent** sein, wie beim Laser.\n\n[[Klick]]\n\n> **Interferenz: Wellen überlagern sich**\n> [[Skizze ph-ueberlag]]\n> **Verstärkung** bei einem Gangunterschied von 0, λ, 2λ, …\n> **Auslöschung** bei einem Gangunterschied von ½ λ, 1½ λ, …\n\nSo arbeitet auch der Kopfhörer mit Antischall.\n\n[[Klick]]\n\n> **Beugung (Huygens)**\n> [[Skizze ph-beugung]]\n> Jeder Punkt einer Welle ist Ausgangspunkt einer neuen kleinen Welle. Je schmaler der Spalt, desto weiter läuft das Licht **in den Schatten** hinein.\n\n| Modell | erklärt |\n| Teilchen (Newton) | [[+]] Schatten, Spiegelung |\n| Welle (Huygens) | [[+]] Brechung, Beugung, Interfe­renz, Polari­sation |\n\n**Mini-Experiment:** Halte zwei Finger ganz eng vor eine helle Lampe und schau durch den Spalt: dunkle Linien!"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Spalte, viele Streifen",
+    "text": "**Thomas Young, 1802:** Er schickt Licht durch zwei enge Spalte. Am Schirm sieht er nicht zwei helle Streifen, sondern viele. Warum?\n\n[[Animation gangunterschied]]\n\n[[Klick]]\n\n| Gang­unterschied | im Punkt P |\n| 0 | hell (Mitte) |\n| ½ λ | [[+]] dunkel |\n| λ | [[+]] hell |\n| 1½ λ | [[+]] dunkel |\n| 2 λ | [[+]] hell |\n\nMit Teilchen kann man das nicht erklären: Licht plus Licht gibt an manchen Stellen **dunkel**. Das können nur Wellen.\n\nEin **Gitter** hat statt zwei Spalten viele hundert. Die hellen Stellen werden dadurch schmal und scharf."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wellenlänge von Licht messen",
+    "text": "**Mit einem Maßband kann man die Wellenlänge von Licht messen.** Der Trick: Im Bild steckt derselbe Winkel α zweimal.\n\n[[Bild ph-doppelspalt]]\n\n~ sin α = [[λ | a]]\n~ tan α = [[b | L]]\n\nBei kleinen Winkeln sind sin α und tan α fast gleich:\n\n~ [[λ | a]] = [[b | L]]  | · a\n~ λ = [[a · b | L]]\n\n[[Klick]]\n\n**Grüner Laserpointer** an einem Gitter mit 80 Linien pro mm:\n\n~ a = [[1 mm | 80]] [[+]] = 0,0125 mm [[+]] = 1,25 · 10⁻⁵ m\n~ L = 1,5 m\n~ b = 6,4 cm = 0,064 m\n~ λ = [[a · b | L]] [[+]] = [[1,25 · 10⁻⁵ · 0,064 | 1,5]] [[+]] = 5,33 · 10⁻⁷ m [[+]] = 533 nm\n\n> **Doppelspalt und Gitter** (erste helle Stelle neben der Mitte)\n> ~ λ = [[a · b | L]]\n> a Abstand der Spalte, b Abstand von der Mitte, L Abstand zum Schirm. **Alles in Meter!**\n\n[[Klick]]\n\n| Änderung | Streifen |\n| Rot statt Grün | [[+]] weiter auseinander (λ größer) |\n| mehr Linien pro mm | [[+]] weiter auseinander (a kleiner) |\n| weißes Licht | [[+]] Regenbogen, nur die Mitte bleibt weiß |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Interferenz am Gitter",
+    "aufgaben": [
+     "ph2-lw-schirm-tab",
+     "ph2-lw-gitter-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Polarisation: Licht durch den Lattenzaun",
+    "text": "**Eine Seilwelle kommt durch einen senkrechten Lattenzaun nur, wenn sie senkrecht schwingt.** Geht das auch mit Licht? Dreh das zweite Filter!\n\n[[Animation polfilter]]\n\n[[Klick]]\n\n| Winkel zwischen den Filtern | Helligkeit |\n| 0° | 100 % |\n| 45° | [[+]] 50 % |\n| 90° (gekreuzt) | [[+]] 0 % |\n\n> **Polarisation**\n> Normales Licht schwingt in allen Richtungen quer zum Strahl. Ein **Polarisationsfilter** lässt nur **eine** Richtung durch. Gekreuzte Filter sperren alles.\n> Das beweist: Licht ist eine **Transversalwelle**. Schall (longitudinal) lässt sich nicht polarisieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Polarisiertes Licht im Alltag",
+    "text": "**Warum tragen viele beim Autofahren und Fischen eine Polbrille?**\n\n[[Bild ph-polbrille]]\n\nLicht, das an Wasser, Glas oder einer nassen Straße gespiegelt wird, ist **waagrecht** polarisiert (beim Brewster-Winkel ganz). Die Brille lässt nur senkrecht schwingendes Licht durch, die Blendung ist weg.\n\n[[Klick]]\n\n**Zucker dreht Licht.** Quarz und Zuckerlösung drehen die Schwingungsrichtung (**optische Aktivität**). Je mehr Zucker, desto größer der Winkel. So misst man den Zuckergehalt.\n\n**Dein Bildschirm (LCD)** nützt beides, schau dir in der Animation oben „LCD-Pixel“ an:\n\n| Spannung am Flüssigkristall | Licht | Pixel |\n| aus | [[+]] wird um 90° gedreht, passt durch Filter 2 | [[+]] hell |\n| ein | [[+]] wird nicht gedreht | [[+]] dunkel |\n\nRote, grüne und blaue Pixel mischen alle Farben.\n\n**Mini-Experiment:** Halte eine Polbrille vor den Laptop und dreh sie: Der Bildschirm wird schwarz. Mit einem Stück Klarsichtfolie dazwischen gibt es bunte Muster."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Polarisation",
+    "aufgaben": [
+     "ph2-lw-polfilter-mc",
+     "ph2-lw-zucker-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Jeder Körper strahlt",
+    "text": "**Ein Tisch strahlt, eine Glühbirne strahlt, die Sonne strahlt.** Warum sehen wir nur zwei davon im Dunkeln leuchten?\n\n[[Animation gluehkurve]]\n\n[[Klick]]\n\n| T | λ_max | λ_max · T |\n| 1450 K | 2000 nm | 2,9 · 10⁻³ K·m |\n| 2900 K | [[+]] 1000 nm | [[+]] 2,9 · 10⁻³ K·m |\n| 5800 K | [[+]] 500 nm | [[+]] 2,9 · 10⁻³ K·m |\n\nDoppelte Temperatur, halbe Wellenlänge. Das Produkt ist immer gleich.\n\n> **Wien’sches Verschiebungsgesetz**\n> [[Skizze ph-mb-wien]]\n> ~ λ_max = [[b | T]]\n> mit b = 2,9 · 10⁻³ K·m. **Je heißer, desto kurzwelliger.**\n\n[[Klick]]\n\n**Wie heiß ist der rötliche Stern Aldebaran?** Er strahlt bei 750 nm am stärksten.\n\n~ λ_max = 750 nm = 7,5 · 10⁻⁷ m\n~ T = [[b | λ_max]] [[+]] = [[2,9 · 10⁻³ | 7,5 · 10⁻⁷]] [[+]] = 3870 K\n\nKühler als die Sonne. Genauso misst das Ohrthermometer Fieber: Es berührt nichts, es misst nur die Wärmestrahlung."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelt so heiß, wie viel mehr?",
+    "text": "**Was glaubst du?** Ein Körper wird von 300 K auf 600 K erhitzt. Strahlt er doppelt, viermal oder sechzehnmal so stark?\n\n[[Klick]]\n\n> **Stefan-Boltzmann-Gesetz**\n> [[Skizze ph-mal16]]\n> ~ P = σ · A · T⁴\n> mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴), A Oberfläche, **T in Kelvin**.\n\n2⁴ = 16, also sechzehnmal so stark.\n\n[[Klick]]\n\n**Wie viel strahlst du ab?** Deine Haut strahlt hinaus, die Wände strahlen zurück:\n\n~ T_Haut = 33 °C = 306 K\n~ T_Raum = 20 °C = 293 K\n~ A = 1,4 m²\n~ P = σ · A · (T_Haut⁴ − T_Raum⁴)\n~ P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) W [[+]] = 111 W\n\nSo viel wie eine alte Glühbirne. Darum friert man ohne Kleidung schon bei 20 °C.\n\n| Körper | λ_max | sichtbar? |\n| Tisch, 300 K | [[+]] rund 10 µm | [[+]] nein, nur Infrarot |\n| Glühfaden, 2800 K | [[+]] rund 1000 nm | [[+]] wenig, fast alles Wärme |\n| Sonne, 5800 K | [[+]] 500 nm | [[+]] ja, Maximum im Sichtbaren |\n| Rigel, 12 000 K | [[+]] 240 nm | [[+]] ja, bläulich, viel UV |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Strahlungsgesetze",
+    "aufgaben": [
+     "ph2-lw-planck-tab",
+     "ph2-lw-schmied-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Treibhauseffekt",
+    "text": "**Die Erde nimmt Sonnenlicht auf und strahlt Infrarot ab.** Im Gleichgewicht ist beides gleich viel. Was passiert, wenn Gase in der Luft einen Teil des Infrarots abfangen?\n\n[[Animation treibhausspiel]]\n\n[[Klick]]\n\n| Atmosphäre | Temperatur |\n| ohne Treibhausgase | −18 °C |\n| mit Treibhausgasen | [[+]] +15 °C |\n| doppelt so viel CO₂ | [[+]] rund +18 °C |\n\n> **Treibhauseffekt**\n> Wasserdampf, CO₂ und Methan lassen **Sonnenlicht durch**, schlucken aber **Infrarot** und strahlen einen Teil zurück. Der Boden wird wärmer, bis wieder gleich viel hinausgeht wie hereinkommt.\n> **Natürlich** (33 °C): macht die Erde bewohnbar. **Vom Menschen verstärkt:** macht sie wärmer, als uns lieb ist."
+   },
+   {
+    "typ": "text",
+    "titel": "CO₂ auf dem Berg und Methan im Stall",
+    "text": "**Seit 1958 misst man auf dem Mauna Loa (Hawaii) das CO₂ in der Luft,** bei uns auch am Sonnblick.\n\n[[Bild ph-co2]]\n\n| Jahr | CO₂ in ppm |\n| vor 1800 | 280 |\n| 1960 | [[+]] 317 |\n| 2000 | [[+]] 370 |\n| 2024 | [[+]] 424 |\n\nppm heißt „Teilchen pro Million Teilchen“. Die Erde ist heute schon mehr als 1 °C wärmer als vor der Industrialisierung.\n\n[[Klick]]\n\n**Die Kuh und das Auto:** 1 kg Methan heizt (über 100 Jahre) wie 28 kg CO₂, 1 kg Lachgas wie 270 kg. Eine Milchkuh rülpst rund 100 kg Methan im Jahr.\n\n~ Kuh = 100 kg · 28 [[+]] = 2800 kg CO₂ im Jahr\n~ Auto = 160 g CO₂ pro km = 0,16 kg pro km\n~ Weg = [[2800 kg | 0,16 kg pro km]] [[+]] = 17 500 km\n\nEine Kuh heizt also ungefähr so stark wie ein Auto, das im Jahr 17 500 km fährt.\n\n**Stellung nehmen:** „CO₂ ist nur 0,04 % der Luft, so wenig kann nichts bewirken.“ Bedenke: Stickstoff und Sauerstoff (99 %) lassen Infrarot einfach durch."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Interfe­renz | kohärentes Licht: Gang­unterschied λ hell, ½ λ dunkel |\n> | Gitter | λ = a · b / L, rot weiter außen als blau |\n> | Polari­sation | nur bei Transversal­wellen, gekreuzte Filter dunkel, LCD |\n> | Wien | λ_max = b / T: je heißer, desto kurzwelliger |\n> | Stefan-Boltzmann | P = σ · A · T⁴: doppelte Temperatur, 16-fache Leistung |\n> | Treibhaus | Sonnenlicht hinein, Infrarot teilweise zurück: +15 °C statt −18 °C |\n\n**Rückblick:** Zurück zu den zwei Taschenlampen: Welches Wort hat gefehlt, damit Streifen entstehen?\n\n**Weiter:** Am Doppelspalt ist Licht eine Welle, am Schirm kommt es als Teilchen an. Das klärt der Lernpfad zur Quantenphysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-lw-st-laser",
+     "ph2-lw-st-treibhaus-mc",
+     "ph2-lw-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-atom",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Quantensprünge und Fotoeffekt",
+  "beschr": "Linienspektren und Bohr’sches Atommodell, Energieleiter und Farbe der Quantensprünge, Hallwachs-Versuch, Einsteins Photonen, h · f = W_A + E_kin mit Zahlen und im Diagramm, Solarzelle, LED und Laser, Stellung nehmen zur Dunkelkammer. Etwa 55 Minuten.",
+  "thema": "Atom- und Quantenphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum leuchtet Feuerwerk rot, grün, gelb?",
+    "text": "**Was glaubst du?** Eine Glühbirne, eine Neonröhre und eine Natriumlampe: Zerlegt man ihr Licht mit einem Gitter, sehen alle drei Spektren gleich aus, nur verschieden hell. Stimmt das?\n\n[[Animation flammenfarbe]]\n\n[[Klick]]\n\nNein. Die Glühbirne gibt einen lückenlosen Regenbogen. Leuchtende Gase senden nur einzelne **Linien** aus:\n\n| Element | Farbe im Feuerwerk |\n| Strontium | [[+]] rot |\n| Barium | [[+]] grün |\n| Natrium | [[+]] gelb |\n| Kupfer | [[+]] blau |\n\n**Warum nur bestimmte Farben?** Die Antwort steckt im Atom."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Atom, das es nicht geben dürfte",
+    "text": "**Rutherford 1911:** Das Atom hat einen winzigen positiven Kern, außen sind die Elektronen. Aber ein kreisendes Elektron müsste strahlen und dabei Energie verlieren.\n\n[[Animation quantensprung]]\n\n[[Klick]]\n\nNach der klassischen Physik wäre jedes Atom nach 0,000 000 01 s kaputt. **Bohr** stellte 1913 neue Regeln auf:\n\n> **Bohr’sche Postulate**\n> **1.** Elektronen gibt es nur auf **erlaubten Bahnen**. Dort strahlen sie nicht.\n> **2.** Jede Bahn hat eine feste Energie, ein **Energieniveau** E₁, E₂, E₃ …\n> **3.** Beim **Quantensprung** wird der Unterschied als **Photon** abgegeben oder aufgenommen.\n\nHeute weiß man: Feste Bahnen gibt es nicht. Die Energieniveaus schon, man kann sie messen."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Farbe hat ein Sprung?",
+    "text": "**Beim Wasserstoff kennt man die Stufen genau.** Die Energien sind negativ, weil das Elektron gebunden ist. Bei 0 eV ist es frei.\n\n[[Bild ph-termschema]]\n\n**Sprung von Stufe 5 auf Stufe 2:**\n\n~ E₅ = −0,54 eV\n~ E₂ = −3,4 eV\n~ ΔE = −0,54 − (−3,4) [[+]] = 2,86 eV\n\n[[Klick]]\n\n**In Joule umrechnen.** 1 Elektronvolt (eV) sind 1,6 · 10⁻¹⁹ J:\n\n~ ΔE = 2,86 · 1,6 · 10⁻¹⁹ J [[+]] = 4,58 · 10⁻¹⁹ J\n\n**Frequenz und Wellenlänge** des Photons, mit E = h · f:\n\n~ f = [[ΔE | h]] [[+]] = [[4,58 · 10⁻¹⁹ J | 6,63 · 10⁻³⁴ J·s]] [[+]] = 6,9 · 10¹⁴ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ m/s | 6,9 · 10¹⁴ Hz]] [[+]] = 434 nm\n\nDas ist die violette Linie.\n\n[[Klick]]\n\n> **Energie des Photons beim Quantensprung**\n> ~ ΔE = h · f = [[h · c | λ]]\n> h = 6,63 · 10⁻³⁴ J·s ist das **Planck’sche Wirkungsquantum**.\n> Großer Sprung: kurze Wellenlänge (blau, UV). Kleiner Sprung: lange Wellenlänge (rot, Infrarot).\n\n[[Klick]]\n\n**Schneller geht es** mit h · c = 1240 eV · nm:\n\n~ λ = [[1240 | ΔE]] [[+]] = [[1240 | 2,86]] [[+]] = 434 nm\n\n| Sprung | ΔE in eV | λ in nm | Farbe |\n| 5 → 2 | [[+]] 2,86 | [[+]] 434 | [[+]] violett |\n| 4 → 2 | [[+]] 2,55 | [[+]] 486 | [[+]] blaugrün |\n| 3 → 2 | [[+]] 1,89 | [[+]] 656 | [[+]] rot |\n| 2 → 1 | [[+]] 10,2 | [[+]] 122 | [[+]] UV, unsichtbar |\n\nSichtbare Photonen haben 1,6 eV (rot) bis 3,3 eV (violett).\n\n**Für Interessierte:** Alle Stufen des Wasserstoffs in einer Formel:\n\n~ E_n = −[[13,6 eV | n²]]\n\nDie Linien heißen nach ihren Entdeckern Balmer (auf Stufe 2), Lyman (auf Stufe 1) und Paschen (auf Stufe 3)."
+   },
+   {
+    "typ": "text",
+    "titel": "Welches Photon wird geschluckt?",
+    "text": "**Jetzt umgekehrt:** Licht trifft auf ein Wasserstoffatom. Reicht es, wenn das Photon genug Energie hat?\n\n[[Animation photonpasst]]\n\n[[Klick]]\n\n| Photon | was passiert |\n| 10,2 eV | [[+]] passt genau von Stufe 1 auf Stufe 2: wird geschluckt |\n| 11 eV | [[+]] passt zu keinem Sprung: geht durch |\n| über 13,6 eV | [[+]] Elektron wird frei (**Ionisation**), der Rest ist Bewegungs­energie |\n\n[[Klick]]\n\nEin Gas schluckt also genau die Farben, die es selbst aussenden kann.\n\n[[Bild ph-spektren]]\n\n| Spektrum | woher |\n| kontinu­ierlich | [[+]] glühende feste Körper, dichte Gase: Glühdraht |\n| Emission, helle Linien | [[+]] leuchtendes dünnes Gas: Neonröhre, Polarlicht |\n| Absorption, dunkle Linien | [[+]] weißes Licht durch kühles Gas: Sonne |\n\n> **Fingerabdruck der Elemente**\n> Helle und dunkle Linien liegen bei jedem Element an **denselben Stellen**.\n> So erkennt man, woraus ein Stern besteht, auch aus vielen Lichtjahren Entfernung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Niveaus und Linien",
+    "aufgaben": [
+     "ph2-qu-stufen-tab",
+     "ph2-qu-absorption-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Licht schlägt Elektronen heraus",
+    "text": "**Was glaubst du?** Eine negativ geladene Zinkplatte entlädt sich im UV-Licht sofort. Mit einer sehr hellen roten Lampe müsste es dann erst recht gehen?\n\n[[Animation zinkplatte]]\n\n[[Klick]]\n\n**Hallwachs 1888:**\n\n| Versuch | Ergebnis |\n| rotes Licht, sehr hell | [[+]] nichts, auch nach Stunden nicht |\n| UV, schwach | [[+]] entlädt sich sofort |\n| UV durch eine Glasscheibe | [[+]] nichts, Glas schluckt UV |\n| Platte positiv geladen | [[+]] nichts, die Elektronen werden zurückgeholt |\n\n> **Fotoeffekt**\n> Licht löst Elektronen aus einem Metall.\n> Ob das passiert, entscheidet die **Frequenz**, nicht die Helligkeit.\n\n[[Klick]]\n\n**Für das Wellenmodell ist das ein Rätsel** (Lenard 1902):\n\n| Änderung | Eine Welle müsste … | Man beobachtet … |\n| helleres Licht | [[+]] schnellere Elektronen geben | [[+]] mehr Elektronen, gleich schnell |\n| sehr schwaches Licht | [[+]] die Platte erst „aufladen“ | [[+]] Elektronen kommen sofort |\n| höhere Frequenz | [[+]] nichts ändern | [[+]] schnellere Elektronen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Einsteins Erklärung: ein Photon, ein Elektron",
+    "text": "**Einstein 1905:** Licht kommt in Portionen, den **Photonen**. Ein Photon trifft ein Elektron und gibt ihm seine ganze Energie. Sparen geht nicht: Viele schwache Photonen helfen nicht.\n\n[[Animation fotobilanz]]\n\n[[Klick]]\n\n**Violettes Licht (400 nm) auf Kalium:**\n\n~ W_A = 2,3 eV\n~ E = [[1240 | 400]] [[+]] = 3,1 eV\n~ E_kin = 3,1 − 2,3 [[+]] = 0,8 eV\n\nW_A ist die **Austrittsarbeit**: So viel Energie kostet es, das Elektron aus dem Metall zu holen.\n\n[[Klick]]\n\n**Wie schnell ist das Elektron?** (m = 9,11 · 10⁻³¹ kg)\n\n~ E_kin = 0,8 · 1,6 · 10⁻¹⁹ J [[+]] = 1,28 · 10⁻¹⁹ J\n~ v = √([[2 · E_kin | m]]) [[+]] = √([[2 · 1,28 · 10⁻¹⁹ | 9,11 · 10⁻³¹]]) [[+]] = 5,3 · 10⁵ m/s\n\nDas sind 530 km in einer Sekunde.\n\n[[Klick]]\n\n> **Energiebilanz beim Fotoeffekt**\n> [[Skizze ph-mb-foto]]\n> ~ h · f = W_A + E_kin\n> **Grenze:** Das Photon hat gerade noch genug Energie, E_kin = 0.\n> ~ h · f_min = W_A\n> Unter der **Grenzfrequenz** f_min kommt nie ein Elektron, egal wie hell das Licht ist.\n\n[[Klick]]\n\n**Bis zu welcher Wellenlänge klappt es bei Kalium?**\n\n~ λ_max = [[1240 | W_A]] [[+]] = [[1240 | 2,3]] [[+]] = 540 nm\n\n| Metall | W_A in eV | λ_max in nm | Farbe |\n| Cäsium | 2,1 | [[+]] 590 | [[+]] gelb |\n| Kalium | 2,3 | [[+]] 540 | [[+]] grün |\n| Zink | 4,3 | [[+]] 290 | [[+]] UV |\n| Silber | 4,7 | [[+]] 260 | [[+]] UV |\n\nDafür bekam Einstein den Nobelpreis 1921, nicht für die Relativitätstheorie."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Diagramm zum Fotoeffekt",
+    "text": "**Was passiert, wenn man die Frequenz langsam erhöht?** Die Energie der Elektronen misst man mit einer Gegenspannung U: Kommt gerade kein Elektron mehr an, ist E_kin = e · U.\n\n[[Animation ekinlinie]]\n\n[[Klick]]\n\n**Wie steil ist die Gerade?** Werte für Kalium:\n\n| f in 10¹⁴ Hz | 5,6 | 10 | 15 |\n| E_kin in eV | [[+]] 0 | [[+]] 1,8 | [[+]] 3,9 |\n\n~ Δf = 15 · 10¹⁴ − 10 · 10¹⁴ [[+]] = 5 · 10¹⁴ Hz\n~ ΔE = 3,9 − 1,8 [[+]] = 2,1 eV [[+]] = 3,36 · 10⁻¹⁹ J\n~ k = [[ΔE | Δf]] [[+]] = [[3,36 · 10⁻¹⁹ J | 5 · 10¹⁴ Hz]] [[+]] = 6,7 · 10⁻³⁴ J·s\n\nDas ist h! Genauer gemessen: 6,63 · 10⁻³⁴ J·s.\n\n[[Klick]]\n\n**Vergleich mit y = k · x + d:**\n\n[[Bild ph-ekin-f]]\n\n~ E_kin = h · f − W_A\n\n| im Diagramm | Bedeutung |\n| Steigung k | [[+]] h, für jedes Metall gleich |\n| Schnittpunkt mit der f-Achse | [[+]] Grenz­frequenz f_min |\n| Verlän­gerung bis zur E-Achse | [[+]] −W_A |\n\n> **E_kin-f-Diagramm**\n> Alle Metalle geben **parallele** Geraden mit der Steigung **h**.\n> Je größer die Austrittsarbeit, desto weiter rechts beginnt die Gerade."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Fotoeffekt",
+    "aufgaben": [
+     "ph2-qu-gerade-tab",
+     "ph2-pk-qu-scheinwerfer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Fotoeffekt zur Solarzelle",
+    "text": "**Was macht das Balkonkraftwerk mit den Photonen?** Fast dasselbe wie Einsteins Metallplatte. Nur bleibt das Elektron im Material, es wird dort frei beweglich: **innerer Fotoeffekt**.\n\n[[Bild ph-solar]]\n\n**Silizium** braucht 1,1 eV:\n\n~ λ_max = [[1240 | 1,1]] [[+]] = 1100 nm\n\nLängeres Infrarot geht ungenutzt durch. Bei kürzeren Wellen wird der Überschuss zu Wärme. Darum schafft eine Solarzelle nur rund 20 %.\n\n[[Klick]]\n\n**Die LED macht es umgekehrt.** Rote LED mit 1,9 eV:\n\n~ λ = [[1240 | 1,9]] [[+]] = 650 nm\n\n[[Klick]]\n\n| Gerät | Was das Licht macht |\n| Handykamera | [[+]] löst in jedem Pixel Elektronen: mehr Photonen, helleres Pixel |\n| Licht­schranke | [[+]] Strom fließt nur bei Licht |\n| Leuchtstoff­lampe | [[+]] Quecksilber­dampf sendet UV, die Leucht­schicht macht Licht daraus |\n| Laser | [[+]] ein Photon löst den Quanten­sprung aus: eine genaue Kopie entsteht |\n\n**Mini-Experiment:** Halte Tonic Water oder Textmarker unter eine UV-LED („Schwarzlicht“). Sie leuchten sichtbar: Das UV-Photon wird geschluckt, seine Energie kommt in kleineren Portionen wieder heraus.\n\n[[Klick]]\n\n**Sonnenbrand:** UV-B-Photonen haben über 3,9 eV. Sie schädigen das Erbgut in der Haut. Die Photonen einer Rotlichtlampe (1,8 eV) können das nicht, egal wie hell sie ist.\n\n**Nimm Stellung:** „In der Dunkelkammer verwendet man rotes Licht, weil es so schwach ist.“ Stimmt die Begründung? Argumentiere mit der Energie pro Photon."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Bohr | erlaubte Energieniveaus E₁, E₂ …; Quanten­sprung: ΔE = h · f |\n> | Linien | Emission hell, Absorption dunkel, an denselben Stellen: Finger­abdruck |\n> | Schnell gerechnet | λ in nm = 1240 / ΔE in eV |\n> | Fotoeffekt | h · f = W_A + E_kin; ein Photon trifft ein Elektron |\n> | Helligkeit | mehr Elektronen, aber nicht schnellere |\n> | Diagramm | Steigung h, Beginn bei f_min, Verlän­gerung bis −W_A |\n> | Anwendung | Solarzelle, Handykamera, Licht­schranke; umgekehrt: LED |\n\n**Rückblick:** Warum hat Feuerwerk nur bestimmte Farben? Und warum passiert mit der hellen roten Lampe an der Zinkplatte nichts?\n\n**Weiter:** Ein Photon nach dem anderen durch den Doppelspalt: [[Lernpfad: Welle oder Teilchen? Doppelspalt und Materiewellen]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-qu-st-led",
+     "ph2-qu-st-luecke",
+     "ph2-qu-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-dualismus",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Welle oder Teilchen? Doppelspalt und Materiewellen",
+  "beschr": "Doppelspalt mit einzelnen Photonen, Wahrscheinlichkeitsdeutung nach Born, Welle-Teilchen-Dualismus, de-Broglie-Wellenlänge vom Elektron bis zu Tom, Elektronenmikroskop, Unbestimmtheit und Nullpunktsenergie, Tunneleffekt an der Wand, Stellung nehmen zur Quantenphysik im Alltag. Etwa 50 Minuten.",
+  "thema": "Atom- und Quantenphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Photon nach dem anderen",
+    "text": "**Was glaubst du?** Man macht Laserlicht so schwach, dass immer nur **ein** Photon unterwegs ist, und schickt es durch einen Doppelspalt. Was zeigt der Schirm nach einer Stunde?\n\n[[Animation einzelphotonen]]\n\n| | Auf dem Schirm sieht man … |\n| A | zwei helle Streifen, hinter jedem Spalt einer |\n| B | viele Streifen wie bei einer Welle |\n| C | gleichmäßig grau, weil einzelne Teilchen nicht interferieren |\n\n[[Klick]]\n\n**B stimmt.**\n\n| Versuch | Was der Schirm zeigt |\n| ein Photon | [[+]] einen Punkt, zufällig irgendwo |\n| tausende Photonen | [[+]] Streifen, manche Stellen bleiben fast leer |\n| ein Spalt zu | [[+]] keine Streifen |\n| Weg gemessen | [[+]] keine Streifen |\n| Fußbälle | [[+]] zwei Haufen, einer hinter jedem Spalt |\n\n**Wo sind die Streifen?** Wie beim [[Lernpfad: Licht als Welle und Wärmestrahlung]]: hell bei einem Gangunterschied von 0, λ, 2λ …, dunkel bei λ/2, 3λ/2 …"
+   },
+   {
+    "typ": "text",
+    "titel": "Unterwegs eine Welle, am Schirm ein Teilchen",
+    "text": "**Wie kann ein einzelnes Photon mit sich selbst interferieren?** Max Born fand 1926 die Antwort: Die Welle sagt nicht, **wo** das Photon ist. Sie sagt, **wie wahrscheinlich** es dort ankommt.\n\n**Ein Beispiel:** Von 1000 Photonen landen in der Mitte 100. Wie viele sind es an anderen Stellen?\n\n| Amplitude der Welle | 1 | 0,5 | 0 |\n| Amplitude² | [[+]] 1 | [[+]] 0,25 | [[+]] 0 |\n| Treffer | [[+]] 100 | [[+]] 25 | [[+]] 0 |\n\n[[Klick]]\n\n> **Wahrscheinlichkeitsdeutung (Born)**\n> Das **Quadrat der Amplitude** gibt an, wie wahrscheinlich ein Teilchen dort auftrifft.\n> Der einzelne Treffer ist **zufällig**, das Muster aus vielen ist **sicher**.\n\nDas liegt nicht an schlechten Messgeräten. Die Natur ist so.\n\n[[Klick]]\n\n**Wo zeigt sich welche Seite?**\n\n| Welle | Teilchen |\n| [[+]] Beugung und Interfe­renz | [[+]] Fotoeffekt |\n| [[+]] Polari­sation | [[+]] Quanten­sprünge im Atom |\n| [[+]] beschrieben durch λ und f | [[+]] beschrieben durch E = h · f |\n\n> **Welle-Teilchen-Dualismus**\n> [[Skizze ph-dualbild]]\n> Licht **breitet sich aus** wie eine Welle.\n> Es wird **abgegeben und aufgenommen** wie ein Teilchen.\n> Beides sind **Modelle**. Keines beschreibt das Licht allein vollständig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Doppelspalt und Dualismus",
+    "aufgaben": [
+     "ph2-qu-treffer-klick",
+     "ph2-qu-dualismus-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Auch Elektronen sind Wellen",
+    "text": "**De Broglie drehte 1924 den Gedanken um:** Wenn Wellen Teilchen sind, sind dann Teilchen auch Wellen? Je größer der Impuls p, desto kürzer sollte die Wellenlänge sein.\n\n**Ein Elektron, mit 100 V beschleunigt** (m = 9,11 · 10⁻³¹ kg):\n\n~ E_kin = e · U [[+]] = 1,6 · 10⁻¹⁹ · 100 [[+]] = 1,6 · 10⁻¹⁷ J\n~ v = √([[2 · E_kin | m]]) [[+]] = √([[2 · 1,6 · 10⁻¹⁷ | 9,11 · 10⁻³¹]]) [[+]] = 5,9 · 10⁶ m/s\n~ p = m · v [[+]] = 5,4 · 10⁻²⁴ kg·m/s\n~ λ = [[h | p]] [[+]] = [[6,63 · 10⁻³⁴ | 5,4 · 10⁻²⁴]] [[+]] = 1,2 · 10⁻¹⁰ m\n\nDas ist ungefähr so groß wie ein Atom. Als Gitter taugt also ein Kristall!\n\n[[Klick]]\n\n> **De-Broglie-Wellenlänge**\n> [[Skizze ph-broglie]]\n> ~ λ = [[h | p]] = [[h | m · v]]\n> Schneller oder schwerer: **kürzere** Wellenlänge.\n\n[[Klick]]\n\n**Und es stimmt:**\n\n| Jahr | Versuch |\n| 1927 | [[+]] Davisson und Germer: Elektronen werden am Kristall gebeugt |\n| 1961 | [[+]] Jönsson: Elektronen am Doppelspalt |\n| 1989 | [[+]] Tonomura: einzeln, Punkt für Punkt |\n| 1999 | [[+]] Zeilinger und Arndt in Wien: Fußball-Moleküle aus 60 Atomen |\n| 2019 | [[+]] Wien: Moleküle aus 2000 Atomen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Kann Tom durch zwei Türen gleichzeitig gehen?",
+    "text": "**Tom hat auch eine Wellenlänge.** Er wiegt 80 kg und geht mit 1 m/s:\n\n~ p = 80 · 1 [[+]] = 80 kg·m/s\n~ λ = [[6,63 · 10⁻³⁴ | 80]] [[+]] = 8,3 · 10⁻³⁶ m\n\n[[Klick]]\n\n| Objekt | λ in m | Vergleich |\n| Elektron (100 V) | [[+]] 1,2 · 10⁻¹⁰ | [[+]] so groß wie ein Atom |\n| Neutron im Reaktor | [[+]] 1,8 · 10⁻¹⁰ | [[+]] so groß wie ein Atom |\n| Fußball-Molekül C₆₀ | [[+]] 2,8 · 10⁻¹² | [[+]] viel kleiner als ein Atom |\n| Staubkorn | [[+]] 6,6 · 10⁻²² | [[+]] viel kleiner als ein Atomkern |\n| Tom | [[+]] 8,3 · 10⁻³⁶ | [[+]] unvorstellbar klein |\n\nStreifen sieht man nur, wenn die Spalte ungefähr so klein sind wie die Wellenlänge. Solche Türen gibt es nicht. Tom muss sich also für eine entscheiden.\n\n[[Klick]]\n\n**Kurze Wellen sind nützlich: das Elektronenmikroskop.** Was viel kleiner ist als die Wellenlänge, sieht man nicht.\n\n| Mikroskop | kleinstes Detail | Was man sieht |\n| mit Licht | [[+]] 200 nm | [[+]] Zellen, große Bakterien |\n| mit Elektronen | [[+]] unter 0,1 nm | [[+]] Viren (100 nm), sogar einzelne Atome |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: De-Broglie-Wellenlänge",
+    "aufgaben": [
+     "ph2-qu-lambda-tab",
+     "ph2-qu-tueren-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Heisenberg: Ganz stillhalten geht nicht",
+    "text": "**Was passiert, wenn man ein Elektron immer enger einsperrt?**\n\n[[Animation eingesperrt]]\n\n[[Klick]]\n\nEine Welle hat keinen genauen Ort. Δx ist die Unschärfe des Orts, Δp die Unschärfe des Impulses:\n\n| Δx | 1 | 0,5 | 0,25 |\n| Δp | [[+]] 1 | [[+]] 2 | [[+]] 4 |\n\nHalber Platz, doppelte Unruhe.\n\n> **Unbestimmtheitsrelation (Heisenberg 1927)**\n> ~ Δx · Δp ≥ [[h | 4 · π]]\n> Je genauer der **Ort** festliegt, desto unbestimmter ist der **Impuls**.\n> Das liegt nicht am Messgerät, sondern an der Natur.\n\n[[Klick]]\n\n**Wie groß ist das in Zahlen?** Mit Δp = m · Δv:\n\n| Objekt | Δx | kleinstes Δv |\n| Elektron im Atom | 10⁻¹⁰ m | [[+]] 580 km in der Sekunde |\n| Fußball | 1 mm | [[+]] 10⁻³¹ m/s, merkt niemand |\n\n[[Klick]]\n\n| Folge | warum |\n| keine Bahnen im Atom | [[+]] Ort **und** Impuls genau: das gibt es nicht |\n| Atome stürzen nicht ein | [[+]] im Kern eingesperrt hätte das Elektron riesige Energie |\n| **Nullpunkts­energie** | [[+]] ein eingesperrtes Teilchen ruht nie, auch nicht bei 0 K; Helium bleibt flüssig |"
+   },
+   {
+    "typ": "text",
+    "titel": "Durch die Wand: der Tunneleffekt",
+    "text": "**Tom wirft einen Ball gegen eine zu hohe Wand.** Der kommt nie hinüber. Und ein Elektron?\n\n[[Animation tunnelwurf]]\n\n[[Klick]]\n\n**Je dicker die Wand, desto seltener:**\n\n| Dicke der Wand | einfach | doppelt | dreifach |\n| Es kommt durch in | [[+]] 30 % | [[+]] 9 % | [[+]] 2,7 % |\n\n~ P = 0,3 · 0,3 [[+]] = 0,09 [[+]] = 9 %\n\nMit jeder Schicht wird die Wahrscheinlichkeit mit demselben Faktor kleiner. Sie nimmt **exponentiell** ab.\n\n[[Klick]]\n\n> **Tunneleffekt**\n> [[Skizze ph-tunnel]]\n> Die Welle reicht in die Wand hinein und klingt dort rasch ab.\n> Ist die Wand dünn, bleibt etwas übrig: Das Teilchen kann **dahinter** auftauchen.\n> Es verliert dabei keine Energie.\n\n„Tunnel“ ist eigentlich kein gutes Wort: Niemand gräbt, die Wand bleibt ganz.\n\n[[Klick]]\n\n| Wo? | Was tunnelt? |\n| Alpha­zerfall | [[+]] das Alphateilchen aus dem Atomkern |\n| Sonne | [[+]] Protonen: So kommen sie sich nahe genug für die Kernfusion |\n| Rastertunnel­mikroskop | [[+]] Elektronen zwischen Spitze und Oberfläche: macht Atome sichtbar |\n| USB-Stick, SSD | [[+]] Elektronen durch eine Isolier­schicht: So wird gespeichert |\n\n**Nimm Stellung:** „Quantenphysik ist nur für Physiker, im Alltag spielt sie keine Rolle.“ Was hast du heute schon benutzt, das ohne sie nicht funktioniert? (LED, Laser, Solarzelle, Handy …)"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Unbestimmtheit und Tunneleffekt",
+    "aufgaben": [
+     "ph2-qu-wand-tab",
+     "ph2-qu-nullpunkt-luecke",
+     "ph2-qu-tunnel-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Doppelspalt | einzelne Photonen: jeder Treffer ein Punkt, viele Treffer geben Streifen |\n> | Born | Amplitude² = Wahrschein­lichkeit, das Teilchen dort zu finden |\n> | Dualismus | unterwegs wie eine Welle, beim Treffer wie ein Teilchen |\n> | De Broglie | λ = h/(m · v); Elektron: atomgroß, Mensch: unvorstellbar klein |\n> | Heisenberg | Δx · Δp ≥ h/(4π): keine Bahnen, Nullpunkts­energie |\n> | Tunnel­effekt | Welle klingt in der Wand ab; Alpha­zerfall, Sonne, USB-Stick |\n\n**Rückblick:** Ein Photon nach dem anderen: Hattest du A, B oder C? Was hat dich überzeugt?\n\n**Weiter:** Was passiert, wenn ein Alphateilchen aus dem Kern tunnelt? Das zeigen die Lernpfade zur Kernphysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-qu-st-elektron-tab",
+     "ph2-qu-st-unbestimmt-mc",
+     "ph2-qu-st-alltag-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-srt",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Lichtuhr, Zeitdilatation und Längenkontraktion",
+  "beschr": "Relativitätsprinzip, das Wettschwimmen von Michelson und Morley, Einsteins Postulate, Gleichzeitigkeit, Lichtuhr und Faktor τ, Reise zu Barnards Stern und Zwillingsparadoxon, Längenkontraktion und Myonen aus beiden Sichten, Stellung nehmen zu „Alles ist relativ“. Etwa 75 Minuten.",
+  "thema": "Relativitätstheorie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Merkt man, dass der Zug fährt?",
+    "text": "**Was glaubst du?** Du sitzt im Railjet, er fährt ganz ruhig mit 200 km/h geradeaus, die Fenster sind verdunkelt. Kannst du mit einem Experiment herausfinden, ob der Zug fährt oder steht?\n\n[[Klick]]\n\nNein. Ein Ball fällt senkrecht, der Kaffee bleibt in der Tasse. Erst Bremsen, Beschleunigen oder eine Kurve spürst du.\n\n> **Relativitätsprinzip (Galilei, Newton)**\n> Ein **Inertialsystem** ist nicht beschleunigt: Es ruht oder bewegt sich gleichförmig.\n> In allen Inertialsystemen laufen die mechanischen Vorgänge **gleich** ab.\n\n[[Klick]]\n\n**So rechnet man klassisch:** Du wirfst im Zug (80 km/h) einen Ball mit 10 km/h nach vorne. Vom Bahndamm aus gesehen ist er schneller:\n\n~ v = 80 km/h + 10 km/h [[+]] = 90 km/h\n\nWeg und Zeit sind dabei für alle gleich, also **absolut**. Stimmt das auch für Licht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Wettschwimmen",
+    "text": "**Wasserwellen brauchen Wasser, Schall braucht Luft.** Also braucht Licht den „Äther“, dachte man. Dann müsste die Erde, die mit 30 km/s um die Sonne rast, einen Ätherwind spüren. Wie misst man das? Mit einem Wettschwimmen!\n\n[[Animation wettschwimmen]]\n\n[[Klick]]\n\n**Tom**, 1 km gegen die Strömung und zurück:\n\n~ t_hin = [[1 km | 2 km/h]] [[+]] = 30 min\n~ t_zurück = [[1 km | 8 km/h]] [[+]] = 7,5 min\n~ t_Tom = 30 + 7,5 [[+]] = 37,5 min\n\n**Mia**, quer hinüber und zurück:\n\n~ v = √(5² − 3²) [[+]] = 4 km/h\n~ t_Mia = [[2 km | 4 km/h]] [[+]] = 30 min\n\nMit Strömung gewinnt immer, wer **quer** schwimmt. Ohne Strömung ist es unentschieden."
+   },
+   {
+    "typ": "text",
+    "titel": "Michelson und Morley: das Wettschwimmen mit Licht",
+    "text": "**1887 lassen Michelson und Morley zwei Lichtstrahlen um die Wette laufen,** einen längs und einen quer zum Ätherwind.\n\n[[Bild ph-michelson]]\n\n| Schritt | was passiert |\n| 1 | Der halbdurchlässige Spiegel teilt das Licht. |\n| 2 | [[+]] Beide Strahlen laufen gleich weit und kommen zurück. |\n| 3 | [[+]] Am Schirm überlagern sie sich, es entstehen Streifen. |\n| 4 | [[+]] Man dreht das Gerät. Gibt es einen Ätherwind, wandern die Streifen. |\n\n[[Klick]]\n\n**Ergebnis: Nichts wandert.** Zu keiner Tageszeit, zu keiner Jahreszeit. Jedes Mal unentschieden. Den Äther gibt es nicht, und Licht ist in alle Richtungen gleich schnell.\n\nManchmal ist das Spannendste an einem Experiment, dass nichts passiert."
+   },
+   {
+    "typ": "text",
+    "titel": "Einsteins Postulate",
+    "text": "**1905, Patentamt Bern:** Albert Einstein ist 26 Jahre alt und nimmt das Ergebnis ernst.\n\n> **Die zwei Postulate von Einstein**\n> **1. Relativitätsprinzip:** Alle Inertialsysteme sind gleichberechtigt. Alle Naturgesetze gelten in jedem gleich, auch die für Licht.\n> **2. Konstanz der Lichtgeschwindigkeit:** Licht ist im Vakuum für **alle** gleich schnell, egal wie sich Lampe und Beobachter bewegen.\n\n[[Klick]]\n\nDer Scheinwerfer eines fahrenden Zuges hat am Bahndamm genau c, nicht c + v. Das hat Folgen:\n\n~ c = [[Weg | Zeit]]\n\nc ist für alle gleich. Also können Weg und Zeit **nicht** für alle gleich sein.\n\n| Größe | Newton | Einstein |\n| Licht­geschwin­digkeit | relativ | [[+]] **absolut** |\n| Zeit | absolut | [[+]] **relativ** |\n| Länge | absolut | [[+]] **relativ** |\n\n**Stellung nehmen:** „Einstein sagt ja auch: Alles ist relativ“, meint jemand am Stammtisch. Was antwortest du?"
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichzeitig? Kommt darauf an!",
+    "text": "**Zwei Blitze schlagen in einen fahrenden Zug ein, einer vorne, einer hinten.** Mia steht am Bahnsteig, der Schaffner mitten im Zug. Wer sieht was zuerst?\n\n[[Animation blitzzug]]\n\n[[Klick]]\n\n| Beobachter | sieht zuerst | sagt |\n| Mia am Bahnsteig | [[+]] beide zugleich | [[+]] „Es war gleichzeitig.“ |\n| Schaffner im Zug | [[+]] den vorderen Blitz | [[+]] „Der vordere war zuerst.“ |\n\nDer Schaffner sitzt genau in der Mitte, und auch für ihn ist das Licht von beiden Seiten gleich schnell. Also muss der vordere Blitz für ihn wirklich früher gewesen sein.\n\n> **Relativität der Gleichzeitigkeit**\n> Was für den einen gleichzeitig ist, ist es für den anderen nicht. **Beide haben recht.**"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Von Newton zu Einstein",
+    "aufgaben": [
+     "rt-zug-mc",
+     "rt-postulate-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Lichtuhr",
+    "text": "**Einsteins einfachste Uhr:** Ein Lichtblitz läuft zwischen zwei Spiegeln auf und ab. Mias Uhr ruht, Toms Uhr fliegt im Raumschiff vorbei. Ticken beide gleich?\n\n[[Animation lichtuhren]]\n\n[[Klick]]\n\n| Toms Geschwin­digkeit | Mias Uhr | Toms Uhr |\n| 0,6 c | 5 Ticks | [[+]] 4 Ticks |\n| 0,8 c | 5 Ticks | [[+]] 3 Ticks |\n\nMia sieht das Licht in Toms Uhr **schräg** laufen. Der Weg ist länger, das Tempo c ist gleich. Also dauert jeder Tick länger."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel langsamer geht die Uhr?",
+    "text": "**Tom fliegt mit 0,6 c.** Während das Licht schräg 5 m weit läuft, fliegt die Uhr 3 m weiter. Wie weit sind die Spiegel voneinander entfernt?\n\n[[Bild ph-lichtweg]]\n\n~ d² = 5² − 3² [[+]] = 16\n~ d = 4 m\n\nFür Tom läuft das Licht also nur 4 m, für Mia 5 m. Beide messen dasselbe c. Darum vergehen bei Tom nur 4 Teile Zeit, wenn bei Mia 5 vergehen:\n\n~ τ = [[4 | 5]] [[+]] = 0,8\n\n[[Klick]]\n\n**Allgemein**, mit t für Mia und t′ für Tom:\n\n~ (c · t)² = (v · t)² + (c · t′)²\n\n> **Zeitdilatation (Zeitdehnung)**\n> ~ t′ = t · τ   τ = √(1 − [[v² | c²]])\n> t Zeit des ruhenden Beobachters, t′ Zeit auf der bewegten Uhr. **Bewegte Uhren gehen langsamer.** Nicht nur Uhren: auch Herzschlag und Altern."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Faktor τ",
+    "text": "**Warum merkt im Alltag niemand etwas davon?** Schau dir die Kurve an.\n\n[[Bild ph-taukurve]]\n\n| v | τ |\n| Flugzeug, 250 m/s | 0,999 999 999 999 7 |\n| 0,1 c | [[+]] 0,995 |\n| 0,6 c | [[+]] 0,8 |\n| 0,8 c | [[+]] 0,6 |\n| 0,99 c | [[+]] 0,14 |\n| c | [[+]] 0 |\n\nBis 0,1 c ist τ praktisch 1. Erst nahe an der Lichtgeschwindigkeit stürzt die Kurve ab.\n\n[[Klick]]\n\n**Nachgemessen:** 1971 flogen Hafele und Keating mit Atomuhren im Linienflugzeug um die Erde. Zurück am Boden zeigten die Uhren eine andere Zeit, genau wie berechnet."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Zwillingsparadoxon",
+    "text": "**Ana und Ben sind Zwillinge, 30 Jahre alt.** Ben fliegt mit 0,8 c zu Barnards Stern (6 Lichtjahre) und wieder zurück. Wie alt sind sie beim Wiedersehen?\n\n[[Animation zwillingsreise]]\n\n[[Klick]]\n\n~ s = 2 · 6 Lj = 12 Lj\n~ v = 0,8 c\n~ t = [[s | v]] [[+]] = [[12 | 0,8]] [[+]] = 15 Jahre auf der Erde\n~ τ = √(1 − 0,8²) [[+]] = √0,36 [[+]] = 0,6\n~ t′ = t · τ [[+]] = 15 · 0,6 [[+]] = 9 Jahre an Bord\n\n| | Ana | Ben |\n| Alter beim Wiedersehen | [[+]] 45 | [[+]] 39 |\n\n[[Klick]]\n\n**Das Paradoxon:** Für Ben hat sich doch die Erde bewegt. Müsste nicht Ana jünger sein?\n\nNein. Ana bleibt immer im selben Inertialsystem. Ben muss beim Stern **umkehren**, also bremsen und beschleunigen. Die beiden sind nicht gleichberechtigt. Ben ist **wirklich** weniger gealtert.\n\n**Dienstjubiläum im Railjet:** Wer 40 Jahre lang mit 180 km/h Lok fährt, ist am Ende rund 3 µs jünger geblieben. Eine Anti-Falten-Creme ist günstiger."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zeitdilatation",
+    "aufgaben": [
+     "ph2-rt-welt-tab",
+     "rt-tau-klick"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Auch Längen schrumpfen",
+    "text": "**Eine Rückfrage an Ben:** Für den Hinflug (6 Lichtjahre) hat seine Borduhr nur 4,5 Jahre gezeigt. War er schneller als das Licht?\n\n[[Klick]]\n\nNein. Aus seiner Sicht war die **Strecke kürzer**:\n\n~ L = 6 Lj\n~ τ = 0,6\n~ L′ = L · τ [[+]] = 6 · 0,6 [[+]] = 3,6 Lj\n~ t′ = [[L′ | v]] [[+]] = [[3,6 | 0,8]] [[+]] = 4,5 Jahre\n\n> **Längenkontraktion (Lorentzkontraktion)**\n> [[Skizze ph-laenge]]\n> ~ L′ = L · τ\n> L Länge in Ruhe, L′ Länge des bewegten Körpers. Verkürzt wird nur **in Bewegungsrichtung**, quer dazu ändert sich nichts.\n\nFür die Leute an Bord ist das Raumschiff normal lang. Aus ihrer Sicht sind **wir** gestaucht."
+   },
+   {
+    "typ": "text",
+    "titel": "Myonen: der Beweis in deiner Hand",
+    "text": "**Halt deine Hand auf:** Etwa jede Sekunde fliegt ein **Myon** hindurch, ein schwerer Verwandter des Elektrons. Es entsteht rund 10 km über dir und lebt nur 2,2 µs. Wie schafft es den Weg?\n\n[[Animation myonenflug]]\n\n[[Klick]]\n\n**Ohne Einstein:**\n\n~ s = v · t′ [[+]] = 3 · 10⁸ · 2,2 · 10⁻⁶ [[+]] = 660 m\n\n**Mit Einstein:** v = 0,998 c, das gibt τ = 0,063.\n\n| Sicht | Rechnung | Ergebnis |\n| Erde: Das Myon lebt länger. | [[+]] t = 2,2 µs : 0,063 = 35 µs | [[+]] Es kommt über 10 km weit. |\n| Myon: Der Weg ist kürzer. | [[+]] L′ = 10 km · 0,063 = 0,63 km | [[+]] 660 m reichen. |\n\nZwei Sichtweisen, dasselbe Ergebnis: **Das Myon kommt an.** Zeitdilatation und Längenkontraktion gehören zusammen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Längenkontraktion und Myonen",
+    "aufgaben": [
+     "rt-rakete-calc",
+     "rt-myon-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Inertial­system | gleich­förmig bewegt, alle gleich­berechtigt |\n> | Michelson und Morley | kein Äther, c in alle Richtungen gleich |\n> | Postulate | c ist absolut, Zeit und Länge sind relativ |\n> | Faktor τ | τ = √(1 − v²/c²): bei 0,6 c → 0,8, bei 0,8 c → 0,6 |\n> | Zeit­dilata­tion | t′ = t · τ: bewegte Uhren gehen langsamer |\n> | Längen­kontrak­tion | L′ = L · τ, nur in Bewegungsrichtung |\n\n**Rückblick:** Was kannst du im verdunkelten Railjet messen, was nicht? Und warum muss die Zeit relativ sein, wenn c absolut ist?\n\n**Weiter:** Warum nichts schneller als Licht wird und warum das Navi Einstein braucht: [[Lernpfad: E = m·c², GPS und Schwarze Löcher]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-rt-st-tauceti-tab",
+     "ph2-rt-st-luecke",
+     "ph2-rt-st-stellung-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-emc",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "E = m·c², GPS und Schwarze Löcher",
+  "beschr": "Dynamische Masse, E = m·c² (Büroklammer, Sonne, Kraftwerk), Äquivalenzprinzip mit Mini-Experiment, Uhren im Gravitationsfeld und GPS, gekrümmter Raum, Lichtablenkung 1919, Schwarzschild-Radius, Stellung nehmen zu Atombombe und Staubsauger. Etwa 50 Minuten.",
+  "thema": "Relativitätstheorie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Schneller als das Licht?",
+    "text": "**Was glaubst du?** Eine Rakete hat einen Antrieb, der ewig gleich stark schiebt. Nach Newton wird sie immer schneller. Überholt sie irgendwann das Licht?\n\n[[Animation ewigantrieb]]\n\n[[Klick]]\n\nNein. Je schneller sie ist, desto schwerer lässt sie sich weiter beschleunigen. Ihre **Masse nimmt zu**.\n\n**Eine 1000-kg-Sonde fliegt mit 0,6 c:**\n\n~ m₀ = 1000 kg\n~ τ = 0,8\n~ m = [[m₀ | τ]] [[+]] = [[1000 | 0,8]] [[+]] = 1250 kg\n\n| v | m : m₀ |\n| 0,6 c | 1,25 |\n| 0,9 c | [[+]] 2,3 |\n| 0,99 c | [[+]] 7,1 |\n| 0,9999 c | [[+]] 71 |\n| c | [[+]] unendlich |\n\n> **Dynamische Masse**\n> ~ m = [[m₀ | τ]]\n> m₀ Masse in Ruhe. **Kein Körper mit Ruhemasse erreicht c.** Nur Teilchen ohne Ruhemasse (Photonen) fliegen mit c.\n\n**Am CERN** haben die Protonen fast c. Ihre Masse ist dort rund 7000-mal so groß wie in Ruhe, darum braucht man riesige Magnete, um sie auf der Bahn zu halten."
+   },
+   {
+    "typ": "text",
+    "titel": "E = m · c²",
+    "text": "**Woher kommt die zusätzliche Masse der Rakete?** Aus der Energie des Antriebs. Masse und Energie sind **gleichwertig**. Wie viel Energie steckt dann in einer Büroklammer mit 1 g?\n\n[[Bild ph-gramm]]\n\n~ m = 1 g = 0,001 kg\n~ c² = (3 · 10⁸)² [[+]] = 9 · 10¹⁶ m²/s²\n~ E = m · c² [[+]] = 0,001 · 9 · 10¹⁶ [[+]] = 9 · 10¹³ J\n\nEin Haushalt braucht im Jahr 4000 kWh, das sind 1,44 · 10¹⁰ J. Wie viele Jahre reicht die Büroklammer?\n\n~ Jahre = [[9 · 10¹³ | 1,44 · 10¹⁰]] [[+]] = 6250\n\n> **Masse und Energie sind gleichwertig**\n> ~ E = m · c²   Δm = [[ΔE | c²]]\n> Wer Energie bekommt, wird **schwerer**. Wer Energie abgibt, wird **leichter**.\n\nIm Alltag merkt man nichts: Eine Feder, die man mit 1000 J spannt, wird um 10⁻¹⁴ kg schwerer."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sonne nimmt ab",
+    "text": "**Die Sonne strahlt jede Sekunde 3,85 · 10²⁶ J ab.** Diese Energie kommt aus der Fusion von Wasserstoff zu Helium. Wie viel Masse verliert sie dabei?\n\n~ Δm = [[ΔE | c²]] [[+]] = [[3,85 · 10²⁶ | 9 · 10¹⁶]] [[+]] = 4,3 · 10⁹ kg\n\nDas sind über **4 Millionen Tonnen in jeder Sekunde**. Bei 2 · 10³⁰ kg Gesamtmasse fällt das auch in Milliarden Jahren kaum auf.\n\n[[Klick]]\n\n| Wer gibt Energie ab? | Massenverlust |\n| Sonne | [[+]] 4,3 Millionen Tonnen pro Sekunde |\n| Kern­kraftwerk, 1000 MW | [[+]] 0,35 kg im ganzen Jahr |\n| Lagerfeuer | [[+]] unmessbar wenig |\n\nMehr zum Massendefekt der Atomkerne: [[Lernpfad: Bindungsenergie und Massendefekt]].\n\n**Stellung nehmen:** „E = m · c² ist die Formel der Atombombe, Einstein ist schuld.“ Was sagt die Formel wirklich, und wer entscheidet über die Anwendung?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Masse und Energie",
+    "aufgaben": [
+     "ph2-rt-masse-tab",
+     "rt-masse-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Äquivalenzprinzip",
+    "text": "**Was glaubst du?** Eine Astronautin sitzt in einer Kabine ohne Fenster. Sie lässt einen Ball los, er fällt mit 10 m/s². Steht die Kabine auf der Erde, oder wird sie im All beschleunigt?\n\n[[Animation raketenball]]\n\n[[Klick]]\n\nSie kann es nicht unterscheiden. Darauf baute Einstein 1915 die **Allgemeine Relativitätstheorie**.\n\n> **Äquivalenzprinzip**\n> [[Skizze ph-aequivalenz]]\n> **Schwerkraft und Beschleunigung sind gleichwertig.**\n> Wer frei fällt, ist schwerelos.\n\n[[Klick]]\n\n| Folge | Beispiel |\n| Freier Fall ist Schwere­losigkeit. | [[+]] Die ISS und ihre Besatzung fallen gemeinsam um die Erde. |\n| Schwerkraft krümmt Licht. | [[+]] Sternenlicht wird an der Sonne abgelenkt. |\n| Uhren gehen bei starker Schwerkraft langsamer. | [[+]] Im Tal altert man etwas langsamer als am Berg. |\n\n**Mini-Experiment:** Stich zwei Löcher in eine PET-Flasche und füll sie mit Wasser: Es spritzt heraus. Lass die Flasche fallen: Während des Falls spritzt **nichts**."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum das Navi Einstein braucht",
+    "text": "**GPS-Satelliten** fliegen in 20 000 km Höhe mit 3,9 km/s. Dein Navi misst, wie lange ihre Signale unterwegs sind. Was passiert, wenn man die Uhren im Satelliten nicht korrigiert?\n\n[[Animation navifehler]]\n\n[[Klick]]\n\n| Effekt | Satelliten­uhr pro Tag |\n| Bewegung (Spezielle Theorie) | [[+]] geht **nach**: −7 µs |\n| schwächere Schwerkraft (Allgemeine Theorie) | [[+]] geht **vor**: +45 µs |\n| zusammen | [[+]] **+38 µs** |\n\n**So weit läuft das Signal in 38 µs:**\n\n~ t = 38 µs = 38 · 10⁻⁶ s\n~ s = c · t [[+]] = 3 · 10⁸ · 38 · 10⁻⁶ [[+]] = 11 400 m\n\nNach nur einem Tag wäre dein Navi um **11 km** daneben. Darum stellt man die Satellitenuhren schon am Boden etwas langsamer ein.\n\n**Einstein im Alltag:** Navi, Kernkraftwerk, Sonne, Teilchenbeschleuniger. Und sogar die gelbe Farbe von Gold kommt von den schnellen Elektronen im Goldatom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Äquivalenzprinzip und GPS",
+    "aufgaben": [
+     "ph2-rt-uhr-tab",
+     "rt-aequivalenz-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der gekrümmte Raum",
+    "text": "**Einsteins neue Idee:** Die Sonne zieht die Erde nicht mit einer Kraft an. Sie **krümmt den Raum** (genauer: die Raumzeit), und die Erde fliegt darin „geradeaus“.\n\n[[Bild ph-trichter]]\n\nAuch Licht folgt der Krümmung, obwohl es keine Masse hat. Kann man das sehen?\n\n[[Klick]]\n\n[[Animation sternverschiebung]]\n\n**Sonnenfinsternis 1919:** Eddington fotografiert Sterne neben der verdunkelten Sonne. Sie stehen scheinbar an der falschen Stelle, und zwar genau um den Winkel, den Einstein berechnet hat. Über Nacht ist Einstein weltberühmt.\n\n**2015** misst man zum ersten Mal **Gravitationswellen**: Zwei Schwarze Löcher sind verschmolzen und haben den Raum zum Zittern gebracht (Nobelpreis 2017)."
+   },
+   {
+    "typ": "text",
+    "titel": "Schwarze Löcher",
+    "text": "**Was glaubst du?** Die Sonne wird plötzlich zu einem Schwarzen Loch, ihre Masse bleibt gleich. Saugt sie die Erde ein?\n\n[[Animation sonnenloch]]\n\n[[Klick]]\n\nNein. Die Gravitation hängt nur von **Masse und Abstand** ab. Gefährlich ist es nur ganz nahe:\n\n> **Schwarzschild-Radius**\n> [[Skizze ph-ereignis]]\n> ~ r_S = [[2 · G · M | c²]]\n> Drückt man eine Masse auf diesen Radius zusammen, entkommt nicht einmal Licht. Die Grenze heißt **Ereignishorizont**.\n\n[[Klick]]\n\n| Masse | r_S |\n| Erde | [[+]] 9 mm, eine Haselnuss |\n| Sonne | [[+]] 3 km, eine Kleinstadt |\n| Zentrum der Milchstraße (4 Millionen Sonnen) | [[+]] 12 Millionen km |\n\n**Woher weiß man, dass es sie gibt?** Im Zentrum der Milchstraße kreisen Sterne um etwas Unsichtbares (Nobelpreis 2020). 2019 gab es das erste „Foto“ aus der Galaxie M87: ein leuchtender Ring aus heißem Gas um einen dunklen Fleck."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | dynamische Masse | m = m₀ / τ: nichts mit Ruhemasse erreicht c |\n> | E = m · c² | 1 g steht für 9 · 10¹³ J, die Sonne wird leichter |\n> | Äquivalenz­prinzip | Schwerkraft = Beschleu­nigung, freier Fall = schwerelos |\n> | GPS | Uhren gehen 38 µs pro Tag vor, das wären 11 km Fehler |\n> | gekrümmter Raum | Massen krümmen den Raum, auch Licht folgt der Krümmung |\n> | Schwarzes Loch | r_S = 2 · G · M / c², Sonne 3 km, Erde 9 mm |\n\n**Rückblick:** Die Rakete mit dem ewigen Antrieb: Wohin geht die Energie, wenn v nicht mehr wächst?\n\n**Weiter:** Sterne, Galaxien und der Urknall: die Lernpfade zur Astrophysik."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-rt-st-schwarzschild",
+     "rt-sl-mc",
+     "ph2-rt-st-sauger-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-sternlicht",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft",
+  "beschr": "Lichtjahr und Parsec, Parallaxe als Daumensprung, dunkle Linien als Fingerabdruck, Doppler-Effekt, Hubble-Gesetz am Hefeteig (Stellung nehmen: Zentrum?), Farbe und Temperatur, Leuchtkraft und Beleuchtungsstärke, Beispiel „Sirius vermessen“. Etwa 60 Minuten.",
+  "thema": "Astrophysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie weit ist das?",
+    "text": "**Was glaubst du?** Niemand war je bei einem Stern. Woher wissen wir trotzdem, wie weit er entfernt und wie heiß er ist?\n\n[[Animation lichtpost]]\n\n| | Woher? |\n| A | Raumsonden waren dort und haben gemessen. |\n| B | Alles steckt in seinem Licht. |\n| C | Das sind nur Schätzungen. |\n\n[[Klick]]\n\n**B stimmt.** Und das Licht ist lange unterwegs: Wir sehen jeden Stern so, wie er **früher** war.\n\n[[Klick]]\n\n**Wie weit kommt das Licht in einem Jahr?**\n\n~ c = 3 · 10⁸ m/s\n~ t = 365 · 24 · 3600 s [[+]] = 3,15 · 10⁷ s\n~ s = c · t [[+]] = 9,5 · 10¹⁵ m\n\n| Einheit | Bedeutung | in Metern |\n| **1 AE** (Astro­nomische Einheit) | [[+]] Abstand Erde–Sonne | [[+]] 1,5 · 10¹¹ m |\n| **1 Lj** (Lichtjahr) | [[+]] Weg des Lichts in einem Jahr | [[+]] 9,5 · 10¹⁵ m |\n| **1 pc** (Parsec) | [[+]] 3,26 Lichtjahre | [[+]] 3,1 · 10¹⁶ m |\n\n> **Lichtjahr**\n> Ein Lichtjahr ist eine **Strecke**, keine Zeit.\n> Wer weit hinausschaut, schaut in die **Vergangenheit**."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Daumensprung am Himmel",
+    "text": "**Mini-Experiment:** Streck den Daumen aus und schließ abwechselnd das linke und das rechte Auge. Der Daumen springt vor dem Hintergrund. Hol ihn näher heran: Springt er mehr oder weniger?\n\n[[Animation sternsprung]]\n\n[[Klick]]\n\nDie beiden „Augen“ sind die Erde im Jänner und im Juli. Der halbe Sprung heißt **Parallaxe** α. Man misst sie in Bogensekunden: 1″ ist der 3600. Teil von einem Grad.\n\n| α in ″ | 1 | 0,5 | 0,1 |\n| Entfernung L in pc | [[+]] 1 | [[+]] 2 | [[+]] 10 |\n\nHalber Winkel, doppelte Entfernung.\n\n[[Klick]]\n\n> **Entfernung aus der Parallaxe**\n> [[Skizze ph-parallaxe]]\n> ~ L = [[1 | α]]\n> L in Parsec, α in Bogensekunden\n\n[[Klick]]\n\n**Der nächste Stern, Proxima Centauri,** hat α = 0,77″:\n\n~ L = [[1 | 0,77]] [[+]] = 1,3 pc\n~ L = 1,3 · 3,26 Lj [[+]] = 4,2 Lj\n\nSchon beim nächsten Stern ist der Winkel so klein wie eine 1-Euro-Münze in 6 km Entfernung. Der Satellit Gaia misst noch viel kleinere Winkel, so kennt man die Entfernung von mehr als einer Milliarde Sternen. Bei fernen Galaxien hilft nur ein anderer Trick. Er kommt gleich."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Entfernungen",
+    "aufgaben": [
+     "ph2-as-winkel-tab",
+     "as-lichtjahr"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Fingerabdruck im Sternlicht",
+    "text": "**Woraus besteht ein Stern?** Zerlegt man sein Licht, fehlen im Regenbogen schmale dunkle Linien.\n\n[[Bild ph-spektren]]\n\n| Schritt | was passiert |\n| 1 | [[+]] Die heiße Oberfläche sendet alle Farben aus. |\n| 2 | [[+]] Das Gas darüber, die Stern­atmosphäre, ist kühler. |\n| 3 | [[+]] Seine Atome schlucken nur die Farben, die zu ihren Energiestufen passen. |\n| 4 | [[+]] Diese Farben fehlen: dunkle Linien. |\n\n[[Klick]]\n\n> **Absorptionslinien**\n> Jedes Element hat sein eigenes Linienmuster, seinen **Fingerabdruck**.\n> So weiß man: Sterne bestehen vor allem aus **Wasserstoff** (rund 73 %) und **Helium** (rund 25 %).\n\nHelium hat man 1868 zuerst in der Sonne entdeckt, erst später auf der Erde. Daher der Name: helios heißt Sonne."
+   },
+   {
+    "typ": "text",
+    "titel": "Kommt er näher oder fliegt er weg?",
+    "text": "**Vom Rettungsauto kennst du es:** Kommt es näher, klingt das Horn höher. Beim Licht geht das auch.\n\n[[Animation dopplerstern]]\n\n[[Klick]]\n\nDie Linien im Labor kennt man genau. Man vergleicht:\n\n| Linien verschoben nach … | Der Stern … |\n| [[+]] **Rot** | [[+]] entfernt sich |\n| [[+]] **Blau** | [[+]] kommt näher |\n| [[+]] gar nicht | [[+]] behält seinen Abstand |\n\n> **Doppler-Effekt beim Licht**\n> [[Skizze ph-doppler]]\n> Je größer die Verschiebung, desto **schneller**.\n\n[[Klick]]\n\n**Wozu das gut ist:** Manche Sterne wackeln regelmäßig, einmal rot, einmal blau. Dann kreist ein Planet um sie, den man selbst gar nicht sieht.\n\nChristian Doppler aus Salzburg hat den Effekt 1842 vorhergesagt."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Weltall geht auf wie ein Hefeteig",
+    "text": "**Edwin Hubble** fand in den 1920er-Jahren: Fast alle Galaxien zeigen Rotverschiebung. Sie fliegen von uns weg! Sind wir also der Mittelpunkt?\n\n[[Animation hefeteig]]\n\n[[Klick]]\n\n| Entfernung R in Mpc | 1 | 10 | 100 |\n| Geschwin­digkeit v in km/s | [[+]] 70 | [[+]] 700 | [[+]] 7000 |\n\n10-mal so weit, 10-mal so schnell. 1 Mpc (Megaparsec) sind rund 3 Millionen Lichtjahre.\n\n> **Hubble-Gesetz**\n> ~ v = H · R\n> H ≈ 70 km/s pro Megaparsec\n> Nicht die Galaxien fliegen, der **Raum selbst** dehnt sich aus.\n\nDas ist der andere Trick: Aus der Rotverschiebung bekommt man v und daraus die Entfernung.\n\n[[Klick]]\n\n**Wie lange ist das her?** Eine Galaxie ist heute 1 Mpc = 3,1 · 10¹⁹ km entfernt und wird mit 70 km/s weitergetragen. Wann war sie bei uns?\n\n~ t = [[R | v]] [[+]] = [[3,1 · 10¹⁹ km | 70 km/s]] [[+]] = 4,4 · 10¹⁷ s\n\nDas sind 14 Milliarden Jahre. Genauer sagt man heute: **13,8 Milliarden Jahre**. Damals war alles dicht beisammen, das war der **Urknall**.\n\n[[Klick]]\n\n**Nimm Stellung:** „Alle fliegen von uns weg, also sind wir das Zentrum.“ Was sagt die Rosine C dazu?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Spektrum und Hubble",
+    "aufgaben": [
+     "ph2-as-flucht-tab",
+     "ph2-as-linien-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Farbe verrät die Temperatur",
+    "text": "**Rot ist kühl, Blau ist heiß.** Bei Sternen ist es umgekehrt wie beim Wasserhahn. Warum?\n\n[[Animation gluehkurve]]\n\n[[Klick]]\n\nJe heißer, desto weiter links liegt das Maximum λ_max ([[Lernpfad: Licht als Welle und Wärmestrahlung]]):\n\n| T in K | 2900 | 5800 | 11600 |\n| λ_max in nm | [[+]] 1000 | [[+]] 500 | [[+]] 250 |\n\nDoppelt so heiß, halbe Wellenlänge.\n\n[[Klick]]\n\n**Wega,** der hellste Stern am Sommerhimmel, hat λ_max = 302 nm:\n\n~ T = [[2,9 · 10⁻³ | λ_max]] [[+]] = [[2,9 · 10⁻³ | 302 · 10⁻⁹]] [[+]] = 9600 K\n\nDarum leuchtet sie bläulich weiß.\n\n[[Klick]]\n\n> **Wien’sches Verschiebungsgesetz**\n> ~ λ_max · T = 2,9 · 10⁻³ K·m\n> ~ T = [[2,9 · 10⁻³ K·m | λ_max]]\n\n[[Klick]]\n\n| Klasse | Farbe | Temperatur | Beispiel |\n| O, B | [[+]] blau | [[+]] über 10 000 K | [[+]] Spica |\n| A, F | [[+]] weiß | [[+]] 6000 bis 10 000 K | [[+]] Sirius |\n| G | [[+]] gelb | [[+]] 5200 bis 6000 K | [[+]] Sonne |\n| K | [[+]] orange | [[+]] 3700 bis 5200 K | [[+]] Arktur |\n| M | [[+]] rot | [[+]] unter 3700 K | [[+]] Antares |\n\nMerkspruch: „Oh, Be A Fine Girl/Guy, Kiss Me.“"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum ferne Sterne schwach leuchten",
+    "text": "**36 Lichtpunkte gehen durch ein Feld.** Wie viele treffen ein Feld, das doppelt so weit weg ist?\n\n[[Animation lichtflaeche]]\n\n[[Klick]]\n\n| Abstand | 1 | 2 | 3 |\n| Felder | [[+]] 1 | [[+]] 4 | [[+]] 9 |\n| Punkte je Feld | [[+]] 36 | [[+]] 9 | [[+]] 4 |\n\nDoppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**.\n\n[[Klick]]\n\n**Wie viel Leistung strahlt die Sonne ab?** Bei der Erde treffen auf 1 m² genau 1360 W (**Solarkonstante**). Diese Quadratmeter liegen auf einer riesigen Kugel mit dem Radius R = 1,5 · 10¹¹ m:\n\n~ A = 4 · R² · π [[+]] = 4 · (1,5 · 10¹¹)² · π [[+]] = 2,8 · 10²³ m²\n~ L = A · E [[+]] = 2,8 · 10²³ · 1360 W [[+]] = 3,8 · 10²⁶ W\n\nIn einer Sekunde ist das mehr Energie, als die ganze Menschheit in 500 000 Jahren braucht.\n\n[[Klick]]\n\n> **Leuchtkraft und Beleuchtungsstärke**\n> [[Skizze ph-leuchtkraft]]\n> ~ L = 4 · R² · π · E\n> **L** ist die gesamte Leistung des Sterns in Watt.\n> **E** kommt bei uns auf 1 m² an."
+   },
+   {
+    "typ": "text",
+    "titel": "Sirius vermessen, ohne vom Sessel aufzustehen",
+    "text": "**Sirius ist der hellste Stern am Nachthimmel.** Drei Dinge hat man gemessen:\n\n| Messung | Wert |\n| Maximum im Spektrum λ_max | [[+]] 293 nm |\n| Beleuch­tungs­stärke E bei uns | [[+]] 1,17 · 10⁻⁷ W/m² |\n| Entfernung R (Parallaxe) | [[+]] 8,14 · 10¹⁶ m |\n\n[[Klick]]\n\n**1. Wie heiß ist er?**\n\n~ T = [[2,9 · 10⁻³ | 293 · 10⁻⁹]] [[+]] = 9900 K\n\n[[Klick]]\n\n**2. Wie viel strahlt er ab?**\n\n~ L = 4 · R² · π · E [[+]] = 4 · (8,14 · 10¹⁶)² · π · 1,17 · 10⁻⁷ [[+]] = 9,7 · 10²⁷ W\n\n[[Klick]]\n\n**3. Wie groß ist er?** Ein heißer Körper strahlt umso mehr ab, je größer seine Oberfläche ist, und noch viel stärker, je heißer er ist:\n\n> **Stefan-Boltzmann-Gesetz**\n> ~ L = σ · 4 · r² · π · T⁴\n> σ = 5,67 · 10⁻⁸ W/(m²·K⁴)\n> Doppelt so heiß: **16-mal** so viel Leistung.\n\n~ r² = [[L | 4 · π · σ · T⁴]] [[+]] = [[9,7 · 10²⁷ | 4 · π · 5,67 · 10⁻⁸ · 9900⁴]] [[+]] = 1,42 · 10¹⁸ m²\n~ r = √(1,42 · 10¹⁸) [[+]] = 1,2 · 10⁹ m\n\n[[Klick]]\n\n**Vergleich mit der Sonne:**\n\n| | Sonne | Sirius | Vergleich |\n| Temperatur | 5800 K | [[+]] 9900 K | [[+]] 1,7-mal so heiß |\n| Leuchtkraft | 3,8 · 10²⁶ W | [[+]] 9,7 · 10²⁷ W | [[+]] 25-mal so stark |\n| Radius | 7 · 10⁸ m | [[+]] 1,2 · 10⁹ m | [[+]] 1,7-mal so groß |\n\n**Kann man das überprüfen?** Ja, an der Sonne: Man rechnet genauso und bekommt fast genau den Radius, den man auch direkt messen kann."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Sterne vermessen",
+    "aufgaben": [
+     "ph2-as-abstand-tab",
+     "as-farbe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Einheiten | 1 AE = 1,5 · 10¹¹ m; 1 Lj = 9,5 · 10¹⁵ m (Strecke!); 1 pc = 3,26 Lj |\n> | Parallaxe | L = 1/α; je kleiner der Winkel, desto weiter der Stern |\n> | Dunkle Linien | Finger­abdruck der Elemente in der Stern­atmosphäre |\n> | Doppler | nach Rot: entfernt sich; nach Blau: kommt näher |\n> | Hubble | v = H · R; der Raum dehnt sich aus; Urknall vor 13,8 Mrd. Jahren |\n> | Wien | λ_max · T = 2,9 · 10⁻³ K·m; rot kühl, blau heiß |\n> | Leuchtkraft | L = 4 · R² · π · E; doppelter Abstand: ein Viertel |\n> | Stefan-Boltzmann | L = σ · 4 · r² · π · T⁴; daraus die Größe des Sterns |\n\n**Rückblick:** Woher kennen wir die Temperatur, die Leuchtkraft und die Größe von Sirius? Und wie prüft man, ob die Methode stimmt?\n\n**Weiter:** Trägt man Leuchtkraft und Temperatur vieler Sterne in ein Diagramm ein, kann man ihr Leben ablesen: [[Lernpfad: Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-as-st-parallaxe-mc",
+     "ph2-as-st-pollux-tab",
+     "ph2-as-st-zentrum-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-sterne",
+  "m": 2,
+  "v": 1,
+  "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
+  "titel": "Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm",
+  "beschr": "Gravitation gegen Gasdruck, Sternentstehung, das HRD Stern für Stern, Größe ablesen (Antares), die Wette um die Lebensdauer, Roter Riese, Supernova, Weißer Zwerg, Neutronenstern und Schwarzes Loch, Stellung nehmen: Sternenstaub. Etwa 60 Minuten.",
+  "thema": "Astrophysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum fällt die Sonne nicht zusammen?",
+    "text": "**Was glaubst du?** Die Gravitation zieht alle Teile der Sonne zur Mitte, seit 4,6 Milliarden Jahren. Warum ist sie noch nicht zusammengestürzt?\n\n[[Animation sterngleichgewicht]]\n\n| | Warum? |\n| A | Sie dreht sich. |\n| B | Der heiße Gasdruck hält dagegen. |\n| C | Sie ist innen hohl. |\n\n[[Klick]]\n\n**B stimmt.** Das ganze Leben eines Sterns ist ein Kräftemessen:\n\n| | wirkt | wird stärker bei |\n| **Gravitation** | [[+]] nach innen | [[+]] mehr Masse |\n| **Gasdruck** | [[+]] nach außen | [[+]] höherer Temperatur |\n\n> **Gleichgewicht im Stern**\n> [[Skizze ph-gleichgewicht]]\n> Die **Kernfusion** heizt nach. Darum bleiben beide gleich stark.\n> Geht der Brennstoff aus, gewinnt die **Gravitation**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie ein Stern entsteht",
+    "text": "**Am Anfang ist eine kalte Wolke** aus Wasserstoff, Helium und etwas Staub.\n\n[[Bild ph-geburt]]\n\n| Schritt | was passiert |\n| 1 | [[+]] Die Gravitation zieht die Wolke zusammen. Dabei wird sie heiß. |\n| 2 | [[+]] Sie dreht sich immer schneller, wie die Eisläuferin mit angelegten Armen. Außen bleibt eine Scheibe. |\n| 3 | [[+]] Bei 10 Millionen Grad zündet die Fusion: Der Stern leuchtet. Aus der Scheibe werden Planeten. |\n\n[[Klick]]\n\n**Wetten wir?** Ein Stern mit 10 Sonnenmassen hat 10-mal so viel Brennstoff wie die Sonne. Tom wettet, dass er auch 10-mal so lang leuchtet. Mia wettet dagegen. Wer gewinnt? Die Antwort kommt nach der ersten Übung."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Diagramm für alle Sterne",
+    "text": "**Um 1910 hatten Hertzsprung und Russell dieselbe Idee:** Jeder Stern bekommt einen Punkt, nach oben die Leuchtkraft, nach rechts die Temperatur. Liegen die Punkte kreuz und quer?\n\n[[Animation hrdwachst]]\n\n[[Klick]]\n\nNein, sie liegen in drei Gruppen:\n\n| Gruppe | Lage | Bedeutung |\n| **Hauptreihe** | [[+]] Diagonale | [[+]] 90 % aller Sterne, auch die Sonne |\n| **Riesen** | [[+]] rechts oben | [[+]] kühl, aber riesig |\n| **Weiße Zwerge** | [[+]] links unten | [[+]] heiß, aber so klein wie die Erde |\n\nL☉ heißt: Leuchtkraft der Sonne."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie groß ist der Stern? Das Diagramm weiß es",
+    "text": "**Zwei Sterne sind gleich heiß.** Dann leuchtet jeder Quadratmeter gleich stark. Einer hat aber die 100-fache Leuchtkraft:\n\n[[Bild ph-hrd]]\n\n| | Leuchtkraft | Oberfläche | Radius |\n| Stern 1 | 1 | 1 | 1 |\n| Stern 2 | 100 | [[+]] 100 | [[+]] 10 |\n\nEr muss 100-mal so viel Fläche haben, also den 10-fachen Radius.\n\n[[Klick]]\n\n> **Größe im HRD**\n> ~ L = σ · 4 · r² · π · T⁴\n> Übereinander im Diagramm heißt: gleich heiß. Der obere Stern ist **größer**.\n> Rechts oben stehen die **größten**, links unten die **kleinsten** Sterne.\n\n[[Klick]]\n\n**Wie groß ist Antares,** das rote Herz des Skorpions? Er hat 76 000 L☉ und nur 3600 K, die Sonne 5800 K.\n\nWäre er so heiß wie die Sonne:\n\n~ r = √(76 000) [[+]] = 276 Sonnenradien\n\nEr ist aber kühler, jeder Quadratmeter leuchtet schwächer. Also muss er noch größer sein:\n\n~ r = 276 · ([[5800 | 3600]])² [[+]] = 276 · 2,6 [[+]] = 718 Sonnenradien\n\nRund 700 Sonnenradien: An der Stelle der Sonne würde er Merkur, Venus, Erde und Mars verschlucken."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Im HRD lesen",
+    "aufgaben": [
+     "as-hrd-klick",
+     "ph2-as-hrd-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wer lebt länger?",
+    "text": "**Jetzt wird die Wette aufgelöst.**\n\n[[Animation sterntank]]\n\n[[Klick]]\n\n| | Sonne | Stern mit 10 Sonnen­massen |\n| Brennstoff | 1 | [[+]] 10-mal so viel |\n| Verbrauch | 1 | [[+]] 5000-mal so viel |\n\n~ t = [[10 | 5000]] · 10 Mrd. Jahre [[+]] = 0,02 Mrd. Jahre [[+]] = 20 Mio. Jahre\n\nMia gewinnt. Der große Stern ist wie ein Sportwagen: großer Tank, aber ständig an der Zapfsäule.\n\n[[Klick]]\n\n**Warum verbraucht er so viel?** Mehr Masse, stärkere Gravitation. Er braucht mehr Gasdruck, also eine höhere Temperatur im Kern. Dann läuft die Fusion viel schneller ([[Lernpfad: Kernfusion]]).\n\n| Stern | Farbe | Lebensdauer |\n| 0,1 Sonnen­massen | [[+]] rot, 3000 K | [[+]] über 1000 Mrd. Jahre |\n| 1 Sonnenmasse | [[+]] gelb, 5800 K | [[+]] 10 Mrd. Jahre |\n| 10 Sonnen­massen | [[+]] blau, 25 000 K | [[+]] 20 Mio. Jahre |\n\n> **Masse und Lebensdauer**\n> Je **größer** die Masse, desto **kürzer** lebt der Stern."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sonne wird ein Roter Riese",
+    "text": "**Und wie geht es mit unserer Sonne weiter?**\n\n[[Animation sonnenleben]]\n\n[[Klick]]\n\n| Zeit | was passiert |\n| heute | [[+]] Hauptreihe: Im Kern wird Wasser­stoff zu Helium. |\n| in 5 Mrd. Jahren | [[+]] Der Wasser­stoff im Kern ist aus. |\n| danach | [[+]] Der Kern schrumpft und wird **heißer**. |\n| | [[+]] Rundherum brennt der Wasser­stoff weiter, die Hülle bläht sich auf. |\n| | [[+]] Außen wird sie kühler und rot: ein **Roter Riese**. |\n\n[[Bild ph-riesenbau]]\n\nMerkur und Venus werden verschluckt. Die Erde ist da schon längst unbewohnbar.\n\n[[Klick]]\n\nIm Kern hat es dann 100 Millionen Grad. Jetzt zündet **Helium** und wird zu Kohlenstoff und Sauerstoff.\n\n> **Roter Riese**\n> Kern: klein und sehr heiß. Hülle: riesig und kühl.\n> Kühl und trotzdem hell, weil die **Oberfläche** so groß ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Leben der Sterne",
+    "aufgaben": [
+     "ph2-as-tank-tab",
+     "as-hrd-riese"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie Sterne enden",
+    "text": "**Leichte Sterne gehen leise, schwere mit einem Knall.** Was passiert in einem schweren Stern?\n\n[[Animation supernova]]\n\n[[Klick]]\n\n**Beim Eisen ist Schluss:** Es hat fast die größte Bindungsenergie pro Nukleon ([[Lernpfad: Bindungsenergie und Massendefekt]]). Verschmelzen bringt keine Energie mehr. Der Kern stürzt in Sekundenbruchteilen zusammen, die Hülle explodiert.\n\n[[Klick]]\n\n> **Die Masse entscheidet**\n> [[Skizze ph-sternleben]]\n\n[[Klick]]\n\n| Überrest | wie groß | wie schwer |\n| **Weißer Zwerg** | [[+]] wie die Erde | [[+]] halbe bis 1,4 Sonnen­massen |\n| **Neutronen­stern** | [[+]] 20 km, wie Wien | [[+]] 1,4 bis 3 Sonnen­massen |\n| **Schwarzes Loch** | [[+]] ab 9 km Radius | [[+]] mehr als 3 Sonnen­massen |\n\nEin **Planetarischer Nebel** hat nichts mit Planeten zu tun. Er ist die abgestoßene Hülle eines Sterns und sah in alten Fernrohren nur so rund aus. Den Hantelnebel im Sternbild Fuchs sieht man schon mit einem guten Fernglas."
+   },
+   {
+    "typ": "text",
+    "titel": "Sind wir Sternenstaub?",
+    "text": "**Woher kommen die Atome in deinem Körper?** Nach dem Urknall gab es fast nur Wasserstoff und Helium.\n\n| Element | im Körper | entstanden in |\n| Wasser­stoff | im Wasser | [[+]] im Urknall |\n| Kohlen­stoff, Sauer­stoff | überall | [[+]] in Sternen, bei der Fusion |\n| Eisen | im Blut | [[+]] in schweren Sternen und Super­novae |\n| Iod | in der Schilddrüse | [[+]] vor allem bei Kollisionen von Neutronensternen |\n\n[[Klick]]\n\nBeim Tod der Sterne werden die Elemente im Weltall verteilt. Daraus entstehen neue Sterne, Planeten und irgendwann du.\n\n**Nimm Stellung:** „Wir sind Sternenstaub.“ Ist das Poesie oder Physik?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Wie Sterne enden",
+    "aufgaben": [
+     "ph2-as-ende-zuord",
+     "ph2-as-neutronenstern-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Gleich­gewicht | Gravitation nach innen, Gasdruck nach außen; die Fusion heizt nach |\n> | Entste­hung | Wolke fällt zusammen, Scheibe, Zündung bei 10 Mio. Grad |\n> | HRD | oben leuchtstark, rechts kühl; Hauptreihe, Riesen, Weiße Zwerge |\n> | Größe | gleich heiß, aber heller heißt größer; Riesen rechts oben |\n> | Lebensdauer | mehr Masse, kürzeres Leben: Sonne 10 Mrd. Jahre, 10 Sonnen­massen 20 Mio. Jahre |\n> | Roter Riese | Kern schrumpft und wird heißer, Hülle bläht sich auf |\n> | Ende | bis 8 Sonnen­massen Weißer Zwerg; schwerer: Supernova, dann Neutronen­stern oder Schwarzes Loch |\n\n**Rückblick:** Warum hat Tom die Wette verloren? Und was hält die Sonne heute auf, damit sie nicht zusammenstürzt?\n\n**Weiter:** Woher die Energie kommt, steht im [[Lernpfad: Kernfusion]]. Wie man Temperatur und Leuchtkraft misst, im [[Lernpfad: Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "ph2-as-st-tagebuch-luecke",
+     "as-hrd-ende",
+     "ph2-as-st-antares-mc"
+    ]
+   }
+  ]
  }
 ]
