@@ -327,7 +327,7 @@ Nein. Das zeigen auch die Zwischenzeiten von damals (gerundet):
 
 [[Klick]]
 
-Auf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller. Das rechnest du in Übung 1 selbst nach.
+Auf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller.
 
 [[Klick]]
 
