@@ -664,11 +664,14 @@
   "thema": "Astrophysik",
   "beschr": "Passt zum Lernpfad „Sternlicht vermessen: Entfernung, Temperatur, Leuchtkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
-   "ph2-pk-as-parsec",
    "ph2-pk-as-einheiten-zuord",
+   "ph2-as-proxima",
    "ph2-pk-as-doppler-mc",
+   "as-rotverschiebung",
    "ph2-pk-as-hubble-tab",
+   "ph2-as-wien",
    "ph2-as-mars",
+   "ph2-as-wega-tab",
    "ph2-pk-as-arktur-tab",
    "ph2-pk-as-stellung-mc"
   ]
@@ -682,12 +685,16 @@
   "thema": "Astrophysik",
   "beschr": "Passt zum Lernpfad „Leben und Tod der Sterne: das Hertzsprung-Russell-Diagramm“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph2-as-gleichgewicht-mc",
    "ph2-pk-as-hrd-zuord",
+   "ph2-as-radius-mc",
+   "ph2-as-lebensdauer-luecke",
    "ph2-pk-as-lebensdauer-mc",
    "ph2-pk-as-riese-luecke",
+   "ph2-as-st-riese-mc",
    "ph2-pk-as-deneb",
-   "ph2-pk-as-schwarzschild",
    "ph2-pk-as-zwiebel-mc",
+   "ph2-pk-as-schwarzschild",
    "ph2-pk-as-sternenstaub-mc"
   ]
  }
