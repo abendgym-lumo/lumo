@@ -579,12 +579,14 @@
   "thema": "Atom- und Quantenphysik",
   "beschr": "Passt zum Lernpfad „Quantensprünge und Fotoeffekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "at-bohr",
+   "ph2-qu-hbeta-tab",
    "ph2-pk-qu-natrium",
    "ph2-pk-qu-lyman-tab",
-   "ph2-pk-qu-silber",
-   "ph2-pk-qu-caesium-tab",
    "ph2-pk-qu-spektren-zuord",
-   "ph2-pk-qu-scheinwerfer-mc",
+   "ph2-qu-kalium-tab",
+   "ph2-qu-unbekannt-tab",
+   "ph2-pk-qu-caesium-tab",
    "ph2-pk-qu-stellung-mc"
   ]
  },
@@ -597,12 +599,15 @@
   "thema": "Atom- und Quantenphysik",
   "beschr": "Passt zum Lernpfad „Welle oder Teilchen? Doppelspalt und Materiewellen“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph2-qu-born-luecke",
+   "ph2-pk-qu-doppelspalt-mc",
+   "ph2-qu-debroglie",
    "ph2-pk-qu-proton-tab",
    "ph2-pk-qu-neutron",
-   "ph2-pk-qu-doppelspalt-mc",
-   "ph2-pk-qu-luecke",
-   "ph2-pk-qu-tunnel-zuord",
+   "ph2-qu-mikroskop-tab",
    "ph2-pk-qu-mikroskop-mc",
+   "at-unschaerfe",
+   "ph2-pk-qu-tunnel-zuord",
    "ph2-pk-qu-dual-stellung-mc"
   ]
  },
