@@ -25,11 +25,15 @@ Schwingungs|dauer Schwingungs|richtung Signal|spannung Sonnen|brille Sonnen|mass
 Spektral|klasse Spektral|linien Spiege|lungen Stern|atmosphäre Stern|temperatur Strahlungs|art Streifen|muster Strom|erzeugung Strom|rechnung
 Teilchen|bewegung Teilchen|verhalten Transversal|welle Transversal|wellen Trägheits|moment Tunnel|effekt Umgebungs|wärme Unabhängig|keits|prinzip
 Verlän|gerung Verschie|bung Wahrschein|lichkeit Wasch|maschine Wasser|kraftwerk Wasser|kreislauf Wasser|modell Wasserstoff|brennen Wechsel|strom
-Wechsel|wirkung Wellen|gleichung Wellen|längen Wellen|modell Wellen|verhalten Winkel|geschwin|digkeit Wirbelstrom|bremse Wirbel|ströme Wirkungs|grad
+Wechsel|wirkung Wellen|gleichung Wellen|länge Ausbrei|tungs|geschwin|digkeit Verstär|kung Auslö|schungn Wellen|modell Wellen|verhalten Winkel|geschwin|digkeit Wirbelstrom|bremse Wirbel|ströme Wirkungs|grad
 Wärmebild|kamera Wärme|kraftwerke Zeit|dilata|tion Zucker|gehalt Zucker|lösung Zusammen|halt beschleu|nigen beschleu|nigt elektro|magnetisch
 elektro|magnetische entgegen|gesetzt ferro|magnetisch geo|stationär geo|zentrisch gleich|berechtigt gleich|förmig gleich|namiger helio|zentrisch
 hinter|einander kontinu|ierlich lebens|gefährlich leucht|kräftig leucht|kräftiger longitu|dinal photo|chemisch proportio|nal ungleich|namig
 un|magnetisch zusammen|gesetzt Äquipotential|flächen Äquivalenz|prinzip Überhol|effekt über|einander
+Formel|zeichen Basis|einheit Serien|schaltung Parallel|schaltung Billard|kugeln Curling|steine elasti|scher unelasti|scher Voll|zylinder
+Hohl|zylinder Hangab|triebs|kraft Normal|kraft Haft|reibung Gleit|reibung Roll|reibung Kohlen|stoff Sauer|stoff Wasser|stoff
+Super|novae Radio|wellen Mikro|wellen Entste|hung ionisie|rend Wasser|kocher Bezeich|nung konstruk|tiv destruk|tiv
+Interfe|renz Wellen|länge
 """
 _TW = {w.replace('|', ''): w.replace('|', '\u00ad') for w in _TRENN.split()}
 
