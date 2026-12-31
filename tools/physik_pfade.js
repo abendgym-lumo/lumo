@@ -2931,61 +2931,74 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Magnetfelder und Lorentzkraft",
-  "beschr": "Kompass, Elementarmagnete und Feldlinien, Erdmagnetfeld, Oersted-Versuch an der Experimentierstation, Spule und Elektromagnet, Lorentzkraft und Kreisbahn an der Messstation, Polarlichter, Stellung nehmen zum Elektrosmog. Etwa 50 Minuten.",
+  "beschr": "Nagel und Elementarmagnete, Feldlinien, Erdmagnetfeld, Strom macht Magnetfeld, Spule und Elektromagnet am Schrottplatz, Lorentzkraft, Kreisbahnen, Polarlicht. Etwa 60 Minuten.",
   "thema": "Elektromagnetismus",
   "schritte": [
    {
     "typ": "text",
+    "titel": "Vom Nagel zum Magneten",
+    "text": "**Tom streicht mit einem Magneten dreimal über einen Nagel. Danach hält der Nagel Büroklammern. Was hat sich im Nagel geändert?** Was glaubst du?\n\n[[Animation nagelmagnet]]\n\n[[Klick]]\n\n| Zustand | Elementar­magnete |\n| nicht magnetisch | [[+]] kreuz und quer |\n| magnetisch | [[+]] alle in eine Richtung |\n| nach dem Hammer | [[+]] wieder durcheinander |\n| sehr heiß (768 °C) | [[+]] wieder durcheinander |\n\n[[Klick]]\n\n**Und wenn man einen Magneten zerbricht?** Jedes Stück hat wieder einen Nord- und einen Südpol.\n\n[[Klick]]\n\n> **Magnete:** Gleiche Pole stoßen einander ab, verschiedene ziehen einander an. Einzelne Pole gibt es nicht.\n> | Eisen | Verhalten |\n> | Weicheisen | verliert den Magnetismus sofort wieder |\n> | Stahl | behält ihn |\n\n[[Klick]]\n\n**Mini-Experiment:** Mach es mit einer Stricknadel nach. Wie viele Büroklammern trägt sie?"
+   },
+   {
+    "typ": "text",
+    "titel": "Feldlinien",
+    "text": "**Kleine Kompassnadeln um einen Stabmagneten: Wohin zeigen sie?**\n\n[[Klick]]\n\n[[Bild ph-stabmagnet]]\n\n| Wo? | Richtung der Feldlinien |\n| außen | [[+]] vom Nordpol zum Südpol |\n| innen | [[+]] vom Südpol zum Nordpol |\n| dicht | [[+]] starkes Feld |\n\n[[Klick]]\n\n> **Magnetische Feldlinien** sind **geschlossen**. Sie zeigen, wohin der Nordpol einer Kompassnadel zeigt, und schneiden einander nie.\n\n[[Klick]]\n\nZwischen den Schenkeln eines Hufeisenmagneten sind sie parallel und gleich dicht: ein **homogenes** Feld."
+   },
+   {
+    "typ": "text",
     "titel": "Warum zeigt der Kompass nach Norden?",
-    "text": "**Was glaubst du?** Der rote Nordpol der Kompassnadel zeigt nach Norden. Liegt dort oben in der Arktis also ein magnetischer **Nordpol**?\n\n[[Klick]]\n\nNein. Ungleichnamige Pole ziehen einander an: Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.\n\n> **Magnetpole:** Gleichnamige Pole stoßen einander ab, ungleichnamige ziehen einander an. Die Kraft nimmt mit dem Abstand ab. **Einzelne Pole gibt es nicht:** Bricht man einen Stabmagneten durch, hat jedes Stück wieder Nord- und Südpol.\n\n> **Mini-Experiment:** Büroklammern-Kette an einen Magneten hängen (magnetische Influenz: jede Klammer wird selbst zum Magneten). Eine Stricknadel mehrmals in dieselbe Richtung mit dem Magneten streichen: Sie wird magnetisch. Dann fallen lassen oder hämmern: Der Magnetismus ist großteils weg.\n\n**Modell der Elementarmagnete:** Eisen, Nickel und Kobalt (ferromagnetisch) bestehen aus winzigen Elementarmagneten, in Bereichen schon gleich ausgerichtet (Weiß’sche Bezirke).\n\n| Zustand | Elementar­magnete |\n| un­magnetisch | ungeordnet, Wirkungen heben sich auf |\n| magnetisiert | gleich ausgerichtet, Wirkungen addieren sich |\n| Weicheisen | dreht leicht, verliert den Magnetismus sofort wieder |\n| Stahl | behält die Ordnung: Rest­magnetis­mus (Remanenz) |\n| über 768 °C (Curie-Temperatur) | Ordnung zerstört, nicht mehr ferro­magnetisch |\n\nStreichen ordnet, Erschüttern und Erhitzen bringen die Unordnung zurück."
+    "text": "**Der Nordpol der Kompassnadel zeigt nach Norden. Liegt dort oben also ein magnetischer Nordpol?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-erdfeld]]\n\nNein! Verschiedene Pole ziehen einander an. Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.\n\n[[Klick]]\n\n| Begriff | Bedeutung |\n| Deklination | [[+]] Winkel zwischen Kompass-Nord und echtem Norden |\n| Inklination | [[+]] Neigung der Feldlinien gegen den Boden |\n| am Äquator | [[+]] 0° |\n| in Linz | [[+]] 64° |\n| am magnetischen Pol | [[+]] 90° |\n| Stärke in Österreich | [[+]] rund 50 µT |\n\nDas ist schwach. Zugvögeln und Meeresschildkröten reicht es als Kompass."
    },
    {
     "typ": "text",
-    "titel": "Feldlinien und das Magnetfeld der Erde",
-    "text": "**Das Magnetfeld sichtbar machen:** Eisenfeilspäne auf einem Blatt über dem Magneten reihen sich zu Linien, kleine Kompassnadeln zeigen die Richtung.\n\n[[Bild ph-stabmagnet]]\n\n> **Magnetische Feldlinien** verlaufen außen vom **Nord- zum Südpol** und sind **geschlossen** (im Inneren von S nach N). Ihre Richtung ist die Richtung des Nordpols einer Kompassnadel. Je **dichter** die Linien, desto stärker das Feld. Sie schneiden einander nie. Zwischen den Schenkeln eines Hufeisenmagneten sind sie parallel und gleich dicht: ein **homogenes** Feld.\n\n[[Klick]]\n\n**Die Erde ist ein Magnet:**\n\n[[Bild ph-erdfeld]]\n\n| Begriff | Bedeutung |\n| Deklination | Winkel zwischen Kompass-Nord und geografisch Nord (Österreich: wenige Grad nach Osten) |\n| Inklination | Neigung der Feldlinien gegen den Boden: Äquator 0°, magnetische Pole 90°, Linz etwa 64° |\n| Stärke | etwa 50 µT (Mikrotesla): schwach, aber Kompass für Zugvögel und Meeres­schildkröten |\n\nDas Erdfeld schützt uns auch vor dem Sonnenwind, dazu später bei den Polarlichtern."
+    "titel": "Strom macht ein Magnetfeld",
+    "text": "**1820 legte Hans Christian Oersted einen Draht neben einen Kompass und schaltete den Strom ein. Was passierte?** Was glaubst du?\n\n[[Animation oerstednadel]]\n\n[[Klick]]\n\n| Strom | Kompassnadeln |\n| aus | [[+]] zeigen nach Norden |\n| ein | [[+]] stehen im Kreis um den Draht |\n| umgepolt | [[+]] stehen im Kreis, andersherum |\n\nElektrizität und Magnetismus gehören zusammen!\n\n[[Klick]]\n\n> **Rechte-Faust-Regel:**\n> [[Skizze ph-faust]]\n> Daumen in Richtung des Stroms (von + nach −), dann zeigen die gekrümmten Finger die Richtung der Feldlinien."
    },
    {
     "typ": "text",
-    "titel": "Experimentierstation: der Oersted-Versuch",
-    "text": "**1820 legte Hans Christian Oersted einen Draht über eine Kompassnadel.** Ohne Strom: nichts. Mit Strom: Die Nadel dreht sich quer. Zwei Gebiete, Elektrizität und Magnetismus, waren plötzlich eines.\n\n[[Animation oersted]]\n\n**So gehst du vor:** Strom auf 3 A, dann umpolen: Was machen die Nadeln? Lies den Ablenkwinkel am 2-cm-Ring und am 6-cm-Ring ab und trag beide ein. Bei welchem Strom zeigt die Nadel am 2-cm-Ring 45° (Leiterfeld gleich Erdfeld)?\n\n[[Klick]]\n\n> **Jeder elektrische Strom erzeugt ein Magnetfeld.** Um einen geraden Leiter verlaufen die Feldlinien kreisförmig. **Rechte-Faust-Regel:** Daumen in Stromrichtung (+ nach −), die gekrümmten Finger zeigen die Feldrichtung.\n> ~ B = μ₀ · I / (2π · r)   mit μ₀ = 4π · 10⁻⁷ T·m/A, also μ₀/(2π) = 2 · 10⁻⁷ T·m/A\n> B ist die **magnetische Flussdichte** in **Tesla (T)**. Doppelter Strom: doppeltes B. Dreifacher Abstand: ein Drittel.\n\n| Magnetfeld | B |\n| Neutronen­stern | 10⁸ T |\n| MRT im Krankenhaus | 1,5 bis 3 T |\n| Neodym-Magnet | bis 1 T |\n| Kühlschrank­magnet | 5 mT |\n| Erdfeld in Österreich | 50 µT |\n| unter einer 380-kV-Leitung | bis 20 µT |\n\n**Beispiel Starthilfekabel:** Beim Starten fließen kurz 200 A. In 10 cm Abstand ist B = 2 · 10⁻⁷ · 200 : 0,1 = 4 · 10⁻⁴ T = **400 µT**, achtmal so viel wie das Erdfeld. Ein Kompass daneben spielt verrückt."
+    "titel": "Wie stark ist das Feld?",
+    "text": "**Beim Starthilfegeben fließen 200 A durch das rote Kabel. Ein Handy misst das Magnetfeld.**\n\n[[Animation starthilfe]]\n\n[[Klick]]\n\n| Abstand | Feld B |\n| 10 cm | [[+]] 400 µT |\n| 20 cm | [[+]] 200 µT |\n| 40 cm | [[+]] 100 µT |\n| 80 cm | [[+]] 50 µT |\n\n[[Klick]]\n\nDoppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.\n\n[[Klick]]\n\n**So rechnet man das aus:** 10 cm neben dem Kabel.\n\n~ I = 200 A\n~ r = 0,1 m\n~ B = 2 · 10⁻⁷ · [[I | r]] [[+]] = 2 · 10⁻⁷ · [[200 | 0,1]] [[+]] = 4 · 10⁻⁴ T [[+]] = 400 µT\n\n[[Klick]]\n\n> **Feld eines geraden Drahts:**\n> ~ B = [[μ₀ | 2π]] · [[I | r]]\n> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A. B heißt **magnetische Flussdichte**, Einheit 1 **Tesla** (T).\n\n[[Klick]]\n\n| Feld | Stärke |\n| Erde | 50 µT |\n| Kühlschrank­magnet | 5 mT |\n| stärkster Dauermagnet | 1 T |\n| MRT im Krankenhaus | 1,5 T bis 3 T |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Magnete und gerader Leiter",
+    "titel": "Übung 1: Magnete und gerader Draht",
     "aufgaben": [
-     "ed-magnet",
      "ph2-em-erdfeld-mc",
-     "ph2-em-bim-tab"
+     "ph2-em-kabel-tab"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: Spule und Elektromagnet",
-    "text": "**Ein Draht allein macht ein schwaches Feld.** Wickelt man ihn zu einer Spule, addieren sich die Felder der Windungen; im Inneren ist das Feld homogen. Ein Eisenkern verstärkt es um das Hundert- bis Tausendfache: der **Elektromagnet**.\n\n[[Animation elektromagnet]]\n\n**So gehst du vor:** Verdopple den Strom: Wie ändert sich B? Verdopple die Windungszahl. Dann den Eisenkern einschalten. Ab wann hilft mehr Strom nicht mehr (Sättigung)?\n\n[[Klick]]\n\n> **Magnetfeld einer langen Spule:**\n> ~ B = μᵣ · μ₀ · I · N / l\n> N/l ist die Wicklungsdichte (Windungen pro Meter). μᵣ (relative Permeabilität) sagt, um welchen Faktor der Kern das Feld verstärkt: Luft 1, Eisen 300 bis über 10 000. Ab etwa 2 T ist Eisen gesättigt.\n\n**Beispiel Schrottplatz:** Der Hebemagnet am Kran hat eine 20 cm lange Spule mit 1000 Windungen, es fließen 2 A. N/l = 1000 : 0,2 m = 5000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 2 · 5000 = 0,0126 T, das hebt keine Dose. Mit Eisenkern (μᵣ = 100): **1,26 T**, das hebt ein Auto. Strom aus, Auto fällt.\n\n**Rechte-Hand-Regel (Spule):** Finger in Stromrichtung der Windungen, der Daumen zeigt zum Nordpol. Elektromagnete kann man ein- und ausschalten und regeln: Lasthebemagnet, Türöffner, Relais, Sicherungsautomat, MRT."
+    "titel": "Der Kran am Schrottplatz",
+    "text": "**Eine Spule mit 1000 Windungen, 20 cm lang, 2 A. Hebt sie ein Auto?** Was glaubst du?\n\n[[Animation schrottmagnet]]\n\n[[Klick]]\n\n**Zahlenbeispiel** ohne Eisenkern:\n\n~ [[N | l]] = [[1000 | 0,2 m]] [[+]] = 5000 Windungen pro Meter\n~ I = 2 A\n~ B = μ₀ · I · [[N | l]] [[+]] = 4π · 10⁻⁷ · 2 · 5000 [[+]] = 0,0126 T\n\n[[Klick]]\n\n| | Flussdichte | hebt |\n| ohne Kern | [[+]] 0,0126 T | [[+]] keine Dose |\n| mit Eisenkern (100-fach) | [[+]] 1,26 T | [[+]] ein Auto |\n\n[[Klick]]\n\n> **Magnetfeld einer langen Spule:**\n> ~ B = μᵣ · μ₀ · I · [[N | l]]\n> μᵣ sagt, wievielmal so stark der Kern das Feld macht: Luft 1, Eisen ab 100. Bei etwa 2 T sind alle Elementarmagnete ausgerichtet, mehr geht kaum.\n\n[[Klick]]\n\n[[Bild ph-spulfeld]]\n\n**Wo ist der Nordpol?** Finger der rechten Hand in Stromrichtung um die Spule legen: Der Daumen zeigt zum Nordpol.\n\n[[Klick]]\n\nElektromagnete kann man **ausschalten**: Türöffner, Relais, Sicherungsautomat, MRT."
    },
    {
     "typ": "text",
-    "titel": "Messstation: die Lorentzkraft",
-    "text": "**Umgekehrt wirkt ein Magnetfeld auf Strom.** Eine Leiterschaukel zwischen den Polen eines Magneten schwingt zur Seite, sobald Strom fließt; umgepolt in die andere Richtung. Dieselbe Kraft wirkt auf jedes einzelne bewegte geladene Teilchen.\n\n[[Animation lorentz]]\n\n**So gehst du vor:** Leiterschaukel: Strom verdoppeln, Feld verdoppeln, umpolen. Elektron: Lies den Bahndurchmesser am Raster ab und vergleiche mit r = m·v/(e·B). Was passiert bei doppelter Geschwindigkeit, bei doppeltem Feld?\n\n[[Klick]]\n\n> **Lorentzkraft** (Strom bzw. Bewegung senkrecht zum Feld):\n> ~ F = B · I · l   F = Q · v · B\n> Sie steht senkrecht auf Strom- und Feldrichtung. Parallel zu den Feldlinien: keine Kraft.\n> Einheit von B: 1 Tesla, 1 T = 1 N/(A·m).\n\n[[Bild ph-uvw]]\n\n**Kreisbahn:** Die Lorentzkraft steht immer senkrecht zur Bewegung, sie ändert nur die Richtung, nicht das Tempo. Sie ist die Zentripetalkraft: Q·v·B = m·v²/r, also **r = m·v/(Q·B)**. Schnelle und schwere Teilchen: große Kreise. Starkes Feld: enge Kreise.\n\n**Beispiel E-Bike-Motor:** Ein 10 cm langer Draht, 20 A, B = 0,6 T: F = 0,6 · 20 · 0,1 = **1,2 N**. Mit vielen Windungen wird daraus genug Schub für den Berg. **Beispiel Teilchen:** Ein Proton im großen Beschleuniger am CERN fliegt fast mit Lichtgeschwindigkeit durch 8,3 T: F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 = **4 · 10⁻¹⁰ N**, für ein Proton riesig."
+    "titel": "Das Magnetfeld drückt auf den Strom",
+    "text": "**Strom wirkt auf Magnete. Wirkt ein Magnet auch auf Strom?** Wir hängen einen Draht zwischen die Pole.\n\n[[Animation leiterschaukel]]\n\n[[Klick]]\n\n| Strom | Kraft |\n| 0 A | [[+]] 0 N |\n| 5 A | [[+]] 0,3 N |\n| 10 A | [[+]] 0,6 N |\n| 20 A | [[+]] 1,2 N |\n\n[[Klick]]\n\n**Zahlenbeispiel E-Bike-Motor:** 10 cm Draht im Feld 0,6 T, 20 A.\n\n~ B = 0,6 T\n~ I = 20 A\n~ l = 0,1 m\n~ F = B · I · l [[+]] = 0,6 · 20 · 0,1 [[+]] = 1,2 N\n\nMit vielen Windungen reicht das für den Berg.\n\n[[Klick]]\n\n> **Lorentzkraft** auf einen Draht quer zum Feld:\n> ~ F = B · I · l\n> Sie steht quer zum Strom **und** quer zum Feld. Läuft der Draht entlang der Feldlinien, ist sie null.\n\n[[Klick]]\n\n[[Bild ph-uvw]]\n\n**UVW-Regel, rechte Hand:**\n\n| Finger | zeigt |\n| Daumen | [[+]] **U**rsache: Strom I |\n| Zeigefinger | [[+]] **V**ermittlung: Feld B |\n| Mittelfinger | [[+]] **W**irkung: Kraft F |"
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen auf Kreisbahnen",
+    "text": "**Ein geladenes Teilchen fliegt quer durch ein Magnetfeld. Wird es schneller?** Was glaubst du?\n\n[[Animation teilchenkreis]]\n\n[[Klick]]\n\n| | Kreis |\n| doppelt so schnell | [[+]] doppelt so groß |\n| doppeltes Feld | [[+]] halb so groß |\n\nSchneller wird es nie: Die Kraft steht immer **quer** zur Bewegung.\n\n[[Klick]]\n\nDie Lorentzkraft ist hier die Zentripetalkraft:\n\n~ Q · v · B = [[m · v² | r]]  | · r\n~ Q · v · B · r = m · v²  | : (Q · v · B)\n~ r = [[m · v | Q · B]]\n\n[[Klick]]\n\n> **Lorentzkraft auf ein Teilchen** quer zum Feld:\n> ~ F = Q · v · B\n> ~ r = [[m · v | Q · B]]\n\n[[Klick]]\n\n**CERN:** Ein Proton fliegt fast mit Lichtgeschwindigkeit durch 8,3 T.\n\n~ F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 [[+]] = 4 · 10⁻¹⁰ N\n\nFür ein Proton ist das riesig. Nur so bleibt es auf seiner 27 km langen Runde."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Spule und Lorentzkraft",
+    "titel": "Übung 2: Lorentzkraft",
     "aufgaben": [
-     "ph2-em-spule",
-     "ph2-em-motor-tab",
+     "ph2-em-kraft-tab",
      "ph2-em-uvw-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Anwendungen: vom Kopfhörer bis zum Polarlicht",
-    "text": "**Wo die Lorentzkraft arbeitet:**\n\n| Anwendung | Prinzip |\n| Kopfhörer | eine winzige Spule sitzt im Feld eines Dauer­magneten und zittert im Takt der Musik; an ihr klebt die Membran |\n| Elektro­motor | drehbare Spule (Rotor) im Feld des Stators; der Kommutator polt jede halbe Drehung um |\n| Synchrotron (CERN) | Ablenk­magnete (8,3 T) halten Protonen auf der Kreisbahn, elektrische Felder beschleu­nigen |\n| Massen­spektro­meter | r = m·v/(Q·B): schwere Ionen fliegen auf größeren Kreisen |\n\n**Polarlicht über Österreich:** In der Nacht auf den 11. Mai 2024 leuchtete der Himmel auch bei uns rot. Zwei Tage davor hatte die Sonne riesige Wolken geladener Teilchen ausgestoßen. Quer durch das Erdfeld kommen sie nicht: Die Lorentzkraft wickelt sie wie eine Schraube um die Feldlinien. Viele bleiben so jahrelang gefangen (Van-Allen-Gürtel). Andere rutschen entlang der Linien bis in die Luft über den Polargebieten und bringen in 100 bis 300 km Höhe Sauerstoff (grün, rot) und Stickstoff (blau, violett) zum Leuchten. Je stärker der Sturm, desto weiter südlich sieht man es.\n\n[[Klick]]\n\n**Stellung nehmen:** „Unter der Hochspannungsleitung wohnen? Nie, der Elektrosmog!“ Was sagt die Physik? Am Boden unter einer 380-kV-Leitung misst man bis 20 µT, das Erdfeld hat 50 µT, ein Föhn in 30 cm Abstand bis 10 µT. Der Grenzwert liegt bei 100 µT. Sammle Argumente: Messwert, Vergleich, Grenzwert, offene Fragen (Langzeitstudien), und formuliere eine begründete Meinung.\n\n**Mini-Experiment:** Mit einer Kompass-App am Handy (Magnetometer) an ein Ladekabel, ein Laptop-Netzteil oder einen Kopfhörer herangehen und die µT-Werte vergleichen."
+    "titel": "Vom Kopfhörer bis zum Polarlicht",
+    "text": "**Wo arbeitet die Lorentzkraft?**\n\n[[Klick]]\n\n| Gerät | Was passiert? |\n| Kopfhörer | [[+]] Spule im Magnetfeld zittert im Takt der Musik |\n| Elektro­motor | [[+]] Spule dreht sich; Strom wird jede halbe Drehung umgepolt |\n| Teilchenbeschleuniger | [[+]] Magnete halten die Protonen auf der Kreisbahn |\n| Massen­spektro­meter | [[+]] schwere Ionen fliegen größere Kreise |\n\n[[Klick]]\n\n**Polarlicht über Österreich, 11. Mai 2024:** Der Himmel leuchtete auch bei uns rot.\n\n| Schritt | Was passiert? |\n| 1. Sonnensturm | [[+]] Die Sonne schleudert geladene Teilchen weg. |\n| 2. Erdfeld | [[+]] Die Lorentz­kraft wickelt sie um die Feldlinien. |\n| 3. Van-Allen-Gürtel | [[+]] Viele bleiben dort gefangen. |\n| 4. Pole | [[+]] Andere rutschen entlang der Linien in die Luft. |\n| 5. Leuchten | [[+]] Sauerstoff leuchtet grün und rot, Stickstoff blau. |\n\nDas passiert in 100 bis 300 km Höhe. Je stärker der Sturm, desto weiter südlich sieht man es.\n\n[[Klick]]\n\n**Mini-Experiment:** Halte eine Kompass-App an dein Ladekabel und an einen Kopfhörer. Wie viele µT liest du ab?"
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Magnete | N und S, keine einzelnen Pole, Elementar­magnete; Feldlinien geschlossen, außen N → S |\n> | Erdfeld | magnetischer Südpol im Norden; Deklination, Inklination (Linz 64°), 50 µT |\n> | Oersted | jeder Strom erzeugt ein Magnetfeld; B = μ₀·I/(2π·r), Rechte-Faust-Regel |\n> | Spule | B = μᵣ·μ₀·I·N/l; Eisenkern verstärkt (μᵣ), Sättigung bei 2 T |\n> | Lorentz­kraft | F = B·I·l, F = Q·v·B, UVW-Regel; Kreisbahn r = m·v/(Q·B) |\n\n**Rückblick:** Was hast du am Anfang geglaubt, welcher Pol im Norden liegt? Erkläre jetzt in einem Satz, warum es so sein muss.\n\n**Weiter:** Strom macht Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Magnete | N und S, keine einzelnen Pole; Elementar­magnete geordnet |\n> | Feldlinien | geschlossen, außen von N nach S |\n> | Erdfeld | magnetischer Südpol im Norden, rund 50 µT |\n> | gerader Draht | B = [[μ₀ | 2π]] · [[I | r]]; Kreise, Rechte-Faust-Regel |\n> | Spule | B = μᵣ · μ₀ · I · [[N | l]]; Eisenkern verstärkt |\n> | Lorentz­kraft | F = B · I · l und F = Q · v · B; UVW-Regel |\n> | Kreisbahn | r = [[m · v | Q · B]] |\n\n**Rückblick:** Welcher magnetische Pol liegt im Norden? Erkläre in einem Satz, warum es so sein muss.\n\n**Weiter:** Strom macht ein Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]]."
    },
    {
     "typ": "aufgaben",
@@ -3004,71 +3017,78 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Induktion, Generator und Stromnetz",
-  "beschr": "Faradays Entdeckung, bewegter Leiter und Magnet in der Spule an der Messstation, Lenz’sche Regel mit Wirbelstrombremse und Induktionsherd, Generator mit Sinusspannung, Hochspannung und Verluste, Drehstrom, Gefahr Strom, Sicherung und FI. Etwa 50 Minuten.",
+  "beschr": "Magnet und Spule, bewegter Leiter, magnetischer Fluss, Lenzsche Regel am Kupferrohr, Generator und Wechselspannung, Hochspannung und Transformator, Gefahr Strom und FI-Schalter. Etwa 55 Minuten.",
   "thema": "Elektromagnetismus",
   "schritte": [
    {
     "typ": "text",
     "titel": "Macht ein Magnetfeld Strom?",
-    "text": "**Was glaubst du?** Ein starker Stabmagnet liegt ruhig in einer Spule, an der ein Voltmeter hängt. Zeigt das Voltmeter eine Spannung?\n\n[[Klick]]\n\nNein. Erst wenn du den Magneten **bewegst**, schlägt der Zeiger aus; beim Herausziehen in die andere Richtung; je schneller, desto mehr. Michael Faraday fand das 1831 nach zehn Jahren Suche, ein gelernter Buchbinder ohne Schulbildung.\n\n> **Induktion:** In einer Spule wird eine Spannung induziert, **solange sich das Magnetfeld in ihr ändert**. Je rascher die Änderung, je stärker das Feld und je mehr Windungen, desto größer die Spannung. Ein Eisenkern verstärkt.\n\n> **Mini-Experiment:** Schüttel-Taschenlampe (ein Magnet rutscht durch eine Spule). Fahrraddynamo. Ein Neodym-Magnet fällt durch ein Kupferrohr wie in Zeitlupe, durch ein Plastikrohr normal.\n\nOb sich der Magnet oder die Spule bewegt, ist gleichgültig: Es zählt die **Relativbewegung**. Das Feld kann sich auch ohne Bewegung ändern, wenn in einer Nachbarspule der Strom ein- und ausgeschaltet wird (Transformator, Induktionsherd, kabelloses Laden)."
+    "text": "**Ein starker Magnet liegt ruhig in einer Spule. Zeigt das Voltmeter etwas an?** Was glaubst du?\n\n[[Animation magnetspule]]\n\n[[Klick]]\n\n| Magnet | Spannung |\n| liegt still | [[+]] keine |\n| fährt langsam hinein | [[+]] klein |\n| fährt schnell hinein | [[+]] groß |\n| fährt heraus | [[+]] andere Richtung |\n\n[[Klick]]\n\nDas fand Michael Faraday 1831, nach zehn Jahren Suche.\n\n> **Induktion:** In einer Spule entsteht Spannung, **solange sich das Magnetfeld in ihr ändert**. Schnellere Änderung, stärkeres Feld, mehr Windungen: mehr Spannung.\n\n[[Klick]]\n\nOb sich der Magnet bewegt oder die Spule, ist egal.\n\n[[Klick]]\n\n**Mini-Experiment:** Schüttel-Taschenlampe: Ein Magnet rutscht durch eine Spule. Siehst du ihn?"
    },
    {
     "typ": "text",
-    "titel": "Messstation: der bewegte Leiter",
-    "text": "**Der einfachste Fall:** Ein Leiterstück der Länge l bewegt sich mit v quer durch ein Feld B.\n\n[[Animation induktion]]\n\n**So gehst du vor:** Verdopple v, dann B, dann l und trag die Spannung ein. Dann „Magnet und Spule“: Bewege den Magneten langsam, schnell, gar nicht. Wann zeigt das Voltmeter null?\n\n[[Klick]]\n\n**Erklärung mit der Lorentzkraft:** Mit dem Leiter bewegen sich seine freien Elektronen durch das Feld. Die Lorentzkraft F = e·v·B schiebt sie an ein Ende: dort Minus, am anderen Ende Plus. Das elektrische Feld der getrennten Ladungen wächst, bis F_C = F_L, also e·E = e·v·B, E = v·B, und mit U = E·l:\n\n> **Induktionsspannung im bewegten Leiter** (v senkrecht zu B):\n> ~ U = B · l · v\n> Richtung mit der UVW-Regel: Daumen Bewegung, Zeigefinger Feld, Mittelfinger technische Stromrichtung.\n\n**Beispiel Flugzeug:** Die Tragflächen (60 m) schneiden bei 900 km/h = 250 m/s das senkrechte Erdfeld (4 · 10⁻⁵ T): U = 4 · 10⁻⁵ · 60 · 250 = **0,6 V** zwischen den Flügelspitzen. Messbar, aber zum Energiegewinnen braucht es viele Windungen, starke Felder und schnelle Bewegung: den Generator.\n\n**Allgemein (Faraday):** Der **magnetische Fluss Φ** ist anschaulich die Zahl der Feldlinien durch die Spule. U = −N · ΔΦ/Δt: Spannung entsteht, wenn sich die Zahl der Feldlinien durch die Spule ändert, und zwar umso mehr, je schneller."
+    "titel": "Eine Stange wird zur Batterie",
+    "text": "**Eine Metallstange fährt quer durch ein Magnetfeld. Was machen ihre freien Elektronen?**\n\n[[Animation stangefaehrt]]\n\n[[Klick]]\n\n| Tempo | Spannung |\n| 0 m/s | [[+]] 0 V |\n| 1 m/s | [[+]] 0,1 V |\n| 2 m/s | [[+]] 0,2 V |\n| 4 m/s | [[+]] 0,4 V |\n\n[[Klick]]\n\nDie Lorentzkraft schiebt die Elektronen an ein Ende. Dort ist Minus, am anderen Ende Plus.\n\n[[Klick]]\n\n**Zahlenbeispiel:**\n\n~ B = 0,5 T\n~ l = 0,2 m\n~ v = 4 m/s\n~ U = B · l · v [[+]] = 0,5 · 0,2 · 4 [[+]] = 0,4 V\n\n[[Klick]]\n\n> **Bewegter Leiter** quer zum Feld:\n> ~ U = B · l · v\n\n[[Klick]]\n\n**Flugzeug im Erdfeld:** 60 m Spannweite, 250 m/s.\n\n~ U = 4 · 10⁻⁵ · 60 · 250 [[+]] = 0,6 V\n\nSo viel liegt zwischen den Flügelspitzen. Eine Lampe bringt das nicht zum Leuchten."
    },
    {
     "typ": "text",
-    "titel": "Lenz’sche Regel: Bremse ohne Berührung",
-    "text": "**In welche Richtung fließt der Induktionsstrom?**\n\n> **Lenz’sche Regel:** Der Induktionsstrom ist stets so gerichtet, dass er **seiner Ursache entgegenwirkt**. Das ist Energieerhaltung: Elektrische Energie entsteht nur, wenn jemand gegen die Bremskraft Arbeit verrichtet. Ein Generator wird schwerer zu drehen, sobald man Verbraucher anschließt.\n\n[[Klick]]\n\n| Anwendung | Was passiert |\n| Magnet im Kupferrohr | Wirbel­ströme im Rohr bremsen den fallenden Magneten (Zeitlupe) |\n| Wirbelstrom­bremse | Magnete über einer Metall­scheibe oder Schiene: bremst ohne Berührung und Verschleiß (Freefall-Tower, ICE, Lkw) |\n| Induktions­herd | Spule mit 20 bis 50 kHz Wechsel­strom induziert Wirbel­ströme im Eisenboden des Topfs; der Topf wird heiß, die Platte kaum; eine Glas­schüssel bleibt kalt |\n| Mikrofon | umgekehrter Kopfhörer: Schall bewegt Membran und Spule im Magnetfeld, Induktion liefert die Signal­spannung |\n| Trafo-Bleche | unerwünschte Wirbel­ströme erwärmen Eisenkerne; darum dünne, isolierte Bleche |\n\n**Mini-Experiment:** Einen starken Magneten an einem Faden über einer Alu- oder Kupferplatte pendeln lassen: Ohne Platte pendelt er lange, über der Platte bleibt er fast sofort stehen."
+    "titel": "Der magnetische Fluss",
+    "text": "**Warum gibt es in der Spule nur bei einer Änderung Spannung?**\n\n[[Klick]]\n\nZähle die Feldlinien, die durch die Spule gehen. Diese Zahl nennt man den **magnetischen Fluss** Φ („Phi“).\n\n[[Klick]]\n\n| | Fluss Φ | Spannung |\n| Magnet kommt | [[+]] wird größer | [[+]] ja |\n| Magnet liegt still | [[+]] bleibt gleich | [[+]] nein |\n| Magnet geht | [[+]] wird kleiner | [[+]] ja, umgekehrt |\n\n[[Klick]]\n\n**Zahlenbeispiel:** Spule mit 100 Windungen. Der Fluss steigt in 0,5 s von 1 mWb auf 3 mWb.\n\n~ ΔΦ = 3 mWb − 1 mWb [[+]] = 2 mWb = 0,002 Vs\n~ Δt = 0,5 s\n~ U = N · [[ΔΦ | Δt]] [[+]] = 100 · [[0,002 | 0,5]] [[+]] = 0,4 V\n\n[[Klick]]\n\n> **Induktionsgesetz:**\n> ~ U = −N · [[ΔΦ | Δt]]\n> Das Minus steht für die Richtung. Mehr dazu im nächsten Schritt."
+   },
+   {
+    "typ": "text",
+    "titel": "Bremsen ohne Berührung",
+    "text": "**Ein Magnet fällt durch ein Plastikrohr und einer durch ein Kupferrohr. Kupfer ist nicht magnetisch. Welcher ist zuerst unten?** Was glaubst du?\n\n[[Animation kupferrohr]]\n\n[[Klick]]\n\n| Rohr | Fallzeit |\n| Plastik | [[+]] 0,45 s |\n| Kupfer | [[+]] 4,9 s |\n\nDer fallende Magnet induziert Ströme im Kupfer. Die sind selbst Magnete und halten ihn auf.\n\n[[Klick]]\n\n> **Lenzsche Regel:** Der Induktionsstrom wirkt immer seiner **Ursache entgegen**.\n\nDas muss so sein: Elektrische Energie gibt es nicht gratis. Ein Generator geht schwerer, sobald man eine Lampe anschließt.\n\n[[Klick]]\n\n| Anwendung | Was passiert? |\n| Wirbelstrom­bremse | [[+]] Freifallturm, ICE: Magnete bremsen ohne Abrieb |\n| Induktions­herd | [[+]] Ströme im Topfboden machen den Topf heiß |\n| Mikrofon | [[+]] Schall bewegt eine Spule, es entsteht Spannung |\n| Trafo | [[+]] dünne Bleche verhindern störende Ringströme |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Induktion und Lenz",
+    "titel": "Übung 1: Induktion",
     "aufgaben": [
-     "ed-induktion",
-     "ph2-in-stange-tab",
+     "ph2-in-fluss-tab",
      "ed-lenz"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: der Generator",
-    "text": "**Woher kommt der Strom aus der Steckdose?** Eine Spule dreht sich im Magnetfeld. Ihre langen Seiten durchschneiden Feldlinien, es wird eine Spannung induziert, die mit der Stellung der Spule schwankt.\n\n[[Animation generator]]\n\n**So gehst du vor:** Lies die Periodendauer T aus dem Diagramm ab und vergleiche mit 1/f. Verdopple die Drehzahl: Was passiert mit T und mit der Spitzenspannung? Beobachte, in welcher Stellung der Spule die Spannung null ist.\n\n[[Klick]]\n\n> **Wechselspannung des Generators:**\n> ~ U(t) = U_s · sin(ω·t)   mit ω = 2π · f, f = 1/T\n> ~ U_s = N · B · A · ω\n> Spulenfläche **parallel** zu den Feldlinien: Die Seiten schneiden quer, **U maximal**. Spulenfläche **senkrecht**: Die Seiten laufen entlang der Linien, **U = 0**. Nach einer halben Drehung wechselt das Vorzeichen. Netz: f = 50 Hz, T = 20 ms, Spitze 325 V, Effektivwert 230 V.\n\nVergleich: Mit dem Stift quer über ein liniertes Blatt fahren kreuzt viele Linien, entlang der Linien keine.\n\n**Schleifringe** liefern Wechselspannung, ein **Kommutator** (wie beim Motor) pulsierende Gleichspannung. Im Kraftwerk dreht sich ein Elektromagnet (Polrad) innen, die Spulen stehen fest außen, angetrieben von einer Wasser- oder Dampfturbine.\n\n> **Motor und Generator haben denselben Aufbau.** Motor: elektrische → mechanische Energie (Lorentzkraft). Generator: mechanische → elektrische Energie (Induktion)."
+    "titel": "Der Generator",
+    "text": "**Eine Spule dreht sich im Magnetfeld. Welche Spannung entsteht?**\n\n[[Animation sinusdreh]]\n\n[[Klick]]\n\n[[Bild ph-spullage]]\n\n| Seiten der Spule | Spannung |\n| quer zu den Linien | [[+]] am größten |\n| entlang der Linien | [[+]] null |\n| nach einer halben Drehung | [[+]] andere Richtung |\n\n[[Klick]]\n\n> **Wechselspannung:** U schwingt wie ein Sinus.\n> ~ U(t) = U_s · sin(ω · t)\n> ~ U_s = N · B · A · ω  mit  ω = 2π · f\n> Doppelt so schnell gedreht: doppelte Frequenz **und** doppelte Spannung.\n\n[[Klick]]\n\n**Steckdose:**\n\n| Größe | Wert |\n| Frequenz f | [[+]] 50 Hz |\n| Periodendauer T = [[1 | f]] | [[+]] 20 ms |\n| Spitze U_s | [[+]] 325 V |\n| wirkt wie Gleichspannung (Effektivwert) | [[+]] 230 V |\n\n[[Klick]]\n\n> | | Motor | Generator |\n> | hinein | elektrische Energie | Bewegung |\n> | heraus | Bewegung | elektrische Energie |\n> | Physik | Lorentz­kraft | Induktion |\n\nDer Aufbau ist derselbe. Das E-Bike nutzt beides: Bergab wird der Motor zum Generator."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Wechselspannung",
     "aufgaben": [
      "sn-netz-graph",
-     "ph2-in-generator-tab",
      "ph2-in-dynamo-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Das Stromnetz: Hochspannung, Drehstrom, Sicherheit",
-    "text": "**Vom Kraftwerk zur Steckdose:**\n\n[[Bild ph-stromnetz]]\n\n**Warum 380 000 Volt?** Die Leitung hat einen Widerstand R und wird warm: Verlustleistung **P_V = I² · R**. Dieselbe Leistung P = U · I kann man mit kleinem U und großem I oder mit großem U und kleinem I übertragen.\n\n| 1 MW, Leitung 10 Ω | 10 kV | 100 kV |\n| I = P/U | 100 A | 10 A |\n| P_V = I²·R | 100 kW (10 %) | 1 kW (0,1 %) |\n\nZehnfache Spannung, ein Hundertstel Verlust. Der **Transformator** macht das: U₁/U₂ = N₁/N₂, und er funktioniert nur mit Wechselstrom (Induktion!).\n\n[[Klick]]\n\n**Drehstrom:** Drei um 120° versetzte Spulen im Generator liefern drei Phasen L1, L2, L3. Phase gegen Neutralleiter: **230 V** (Steckdose). Phase gegen Phase: **400 V** (Herd, Wallbox). Bei gleicher Belastung heben sich die Ströme im Neutralleiter auf, die Fernleitung braucht nur drei Seile.\n\n**Gefahr Strom:** Nicht die Spannung, der Strom durch den Körper zählt. Körperwiderstand etwa 1000 Ω: 230 V → 0,23 A = 230 mA, weit über der Grenze.\n\n| Strom durch den Körper | Wirkung |\n| 1 mA | Kribbeln |\n| 10 bis 15 mA | Muskel­krampf, Loslassen unmöglich |\n| ab 30 mA | lebens­gefährlich (Herzkammer­flimmern) |\n| 230 mA (230 V, 1 kΩ) | tödlich in Sekunden |\n\n| Schutz | wovor |\n| Leitungs­sicherung (10 bis 16 A) | Kabelbrand; schützt die Leitung, nicht den Menschen |\n| Schutz­leiter (gelb-grün) | Spannung am Metall­gehäuse fließt zur Erde ab |\n| FI-Schalter (30 mA) | vergleicht Hin- und Rückstrom; bei Differenz Abschaltung in Milli­sekunden; schützt den Menschen |\n\n**Stellung nehmen:** „Wozu ein FI-Schalter im Bad? Wir haben ja Sicherungen.“ Ein Föhn fällt in die Badewanne: Welcher der beiden schaltet rechtzeitig ab, und warum hilft der andere nicht?"
+    "titel": "Warum 380 000 Volt?",
+    "text": "**Vom Kraftwerk in die Steckdose:** Wozu hat die Freileitung eine so gefährlich hohe Spannung?\n\n[[Klick]]\n\n[[Bild ph-stromnetz]]\n\n[[Klick]]\n\nDie Leitung hat einen Widerstand und wird warm. Diese Wärme ist verloren:\n\n~ P_V = R · I²\n\n[[Klick]]\n\n**Zahlenbeispiel:** 1 MW durch eine Leitung mit 10 Ω.\n\n| | mit 10 kV | mit 100 kV |\n| Strom I = [[P | U]] | [[+]] 100 A | [[+]] 10 A |\n| Verlust R · I² | [[+]] 100 000 W | [[+]] 1000 W |\n| in Prozent | [[+]] 10 % | [[+]] 0,1 % |\n\nZehnfache Spannung, ein **Hundertstel** Verlust.\n\n[[Klick]]\n\n> **Transformator:** ändert Wechselspannungen durch Induktion.\n> [[Skizze ph-trafo]]\n> ~ [[U₁ | U₂]] = [[N₁ | N₂]]\n\n[[Klick]]\n\n**Drehstrom:** Drei Spulen im Generator, um 120° versetzt, liefern drei Leitungen (Phasen).\n\n| Anschluss | Spannung |\n| Phase gegen Neutralleiter: Steckdose | [[+]] 230 V |\n| Phase gegen Phase: Herd, Wallbox | [[+]] 400 V |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gefahr Strom",
+    "text": "**Was ist gefährlich, die Spannung oder der Strom?** Was glaubst du?\n\n[[Klick]]\n\nDer Strom durch den Körper. Der Körper hat etwa 1000 Ω.\n\n~ I = [[U | R]] [[+]] = [[230 V | 1000 Ω]] [[+]] = 0,23 A [[+]] = 230 mA\n\n[[Klick]]\n\n| Strom durch den Körper | Wirkung |\n| 1 mA | [[+]] Kribbeln |\n| 10 mA | [[+]] Muskel­krampf, Loslassen geht nicht |\n| ab 30 mA | [[+]] Lebensgefahr, Herzkammer­flimmern |\n\n[[Klick]]\n\n**Der FI-Schalter rettet Leben:** Er vergleicht, ob alles zurückkommt.\n\n[[Bild ph-fi]]\n\n| Schutz | schützt |\n| Sicherung (16 A) | [[+]] die **Leitung** vor Überhitzung |\n| FI-Schalter (30 mA) | [[+]] den **Menschen** |\n| Schutz­leiter (gelb-grün) | [[+]] leitet Strom vom Gehäuse zur Erde |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Stromnetz und Sicherheit",
     "aufgaben": [
      "ph2-in-verlust-tab",
-     "ph2-in-koerper-mc",
      "sn-fi"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Induktion | Spannung, solange sich das Magnetfeld ändert; U = B·l·v; Fluss Φ, U = −N·ΔΦ/Δt |\n> | Lenz | Induktions­strom wirkt seiner Ursache entgegen (Energie­erhaltung); Wirbelstrom­bremse, Induktions­herd |\n> | Generator | U = U_s·sin(ωt), ω = 2πf, U_s = N·B·A·ω; 50 Hz; Motor umgekehrt |\n> | Stromnetz | Hoch­spannung wegen P_V = I²·R; Trafo; Drehstrom 230/400 V |\n> | Sicherheit | ab 30 mA gefährlich; Sicherung schützt Leitung, FI schützt Menschen |\n\n**Rückblick:** Der ruhende Magnet in der Spule: Warum war deine erste Antwort richtig oder falsch? Welches Wort ist entscheidend?\n\n**Weiter:** Ein Wechselstrom im Draht erzeugt ein wechselndes Magnetfeld, das ein wechselndes elektrisches Feld erzeugt … und beides löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Induktion | Spannung nur, solange sich das Feld ändert; U = −N · [[ΔΦ | Δt]] |\n> | bewegter Leiter | U = B · l · v |\n> | Lenz | Induktions­strom wirkt der Ursache entgegen |\n> | Generator | U(t) = U_s · sin(ω · t); 50 Hz, 20 ms, 230 V |\n> | Hoch­spannung | kleiner Strom, wenig Verlust: P_V = R · I² |\n> | Transformator | [[U₁ | U₂]] = [[N₁ | N₂]], nur Wechsel­strom |\n> | Sicherheit | ab 30 mA gefährlich; FI schützt Menschen, Sicherung schützt Leitungen |\n\n**Rückblick:** Der ruhende Magnet in der Spule: Welches Wort im Merksatz ist das wichtigste?\n\n**Weiter:** Ein schwingender Strom macht ein schwingendes Feld, und das löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph2-in-st-faraday-mc",
+     "ph2-in-koerper-mc",
      "ph2-in-st-luecke",
      "ph2-in-st-stellung-mc"
     ]
@@ -3081,51 +3101,64 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Elektromagnetische Wellen und das Spektrum",
-  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, Wellenrechner über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G. Etwa 40 Minuten.",
+  "beschr": "Licht braucht kein Medium: Maxwell in Worten, c = λ·f, eine Reise durch das Spektrum über 20 Zehnerpotenzen, Photonenenergie und Wirkungen (Wärme, photochemisch, ionisierend), Linienspektren und die Entdeckung des Heliums, Stellung nehmen zu 5G. Etwa 50 Minuten.",
   "thema": "Elektromagnetische Wellen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Braucht Licht ein Medium?",
-    "text": "**Was glaubst du?** Im Weltall hört man keinen Schall, aber das Licht der Sonne kommt durch 150 Millionen Kilometer Vakuum zu uns. Braucht Licht einen „Träger“ wie Schall die Luft?\n\n[[Klick]]\n\nNein. Eine elektromagnetische Welle trägt sich selbst: Ein sich änderndes elektrisches Feld erzeugt ein Magnetfeld, ein sich änderndes Magnetfeld ein elektrisches Feld (Maxwell, um 1860). Das ist Induktion, nur ohne Draht.\n\n[[Bild ph-emwelle]]\n\n> **Elektromagnetische Wellen:** schwingende **elektrische und magnetische Felder**, die einander erzeugen; **Transversalwellen** (E und B schwingen quer zur Ausbreitung und senkrecht zueinander); **kein Medium** nötig; im Vakuum alle gleich schnell:\n> ~ c = 3 · 10⁸ m/s   c = λ · f\n> Sie entstehen, wenn Ladungen **beschleunigt** werden: schwingende Elektronen in der Antenne, Quantensprünge im Atom, abgebremste Elektronen in der Röntgenröhre.\n\n| Maxwell in Worten | |\n| ruhende Ladungen | erzeugen elektrische Felder |\n| bewegte Ladungen (Ströme) | erzeugen Magnet­felder (Oersted) |\n| sich ändernde Magnet­felder | erzeugen elektrische Felder (Faraday) |\n| sich ändernde elektrische Felder | erzeugen Magnet­felder |\n\n> **Mini-Experiment:** Handy in Alufolie einwickeln und anrufen: Die Welle kommt nicht durch (Faraday-Käfig). In Glas und Wasser ist Licht langsamer, c_M = c/n (Wasser n = 1,33, Glas 1,5), darum knickt der Strohhalm im Glas."
+    "text": "**Was glaubst du?** Im Weltall hört man keinen Schall. Aber das Licht der Sonne kommt durch 150 Millionen Kilometer leeren Raum zu uns. Was schwingt da eigentlich?\n\n[[Animation funkwelle]]\n\n[[Klick]]\n\nEs schwingen **Felder**. Das ist Induktion, nur ohne Draht: Ändert sich das elektrische Feld, entsteht ein Magnetfeld. Ändert sich das Magnetfeld, entsteht ein elektrisches Feld. So trägt sich die Welle selbst, ganz ohne Medium.\n\n| Maxwell in Worten (um 1860) | erzeugt |\n| ruhende Ladung | [[+]] elektrisches Feld |\n| bewegte Ladung (Strom) | [[+]] Magnetfeld |\n| Magnetfeld, das sich ändert | [[+]] elektrisches Feld |\n| elektrisches Feld, das sich ändert | [[+]] Magnetfeld |\n\n> **Elektromagnetische Welle**\n> [[Skizze ph-emwelle]]\n> E-Feld und B-Feld schwingen **quer** zur Ausbreitung (Transversalwelle) und senkrecht zueinander. Sie brauchen **kein Medium**.\n> Sie entstehen, wenn Ladungen **beschleunigt** werden.\n\n**Mini-Experiment:** Handy in Alufolie einwickeln und anrufen. Die Welle kommt nicht durch (Faraday-Käfig)."
    },
    {
     "typ": "text",
-    "titel": "Messstation: der Wellenrechner",
-    "text": "**Vom Stromnetz bis zur Gammastrahlung ist alles dieselbe Welle,** nur Frequenz und Wellenlänge unterscheiden sich, über 20 Zehnerpotenzen.\n\n[[Animation spektrum]]\n\n**So gehst du vor:** Stell UKW-Radio (100 MHz), WLAN (2,4 GHz), rotes Licht (4,3 · 10¹⁴ Hz) und Röntgenstrahlung (10¹⁸ Hz) ein. Lies jeweils Wellenlänge und Photonenenergie ab und trag sie ein. Wo liegt die Grenze „ionisierend“?\n\n[[Klick]]\n\n| Strahlungs­art | Entstehung und Verwendung |\n| Wechsel­strom 50 Hz | λ = 6000 km; strahlt praktisch nichts ab |\n| Radiowellen | schwingende Elektronen in der Antenne; UKW 100 MHz, DAB+, DVB-T2 |\n| Mikrowellen | Magnetron, Antennen; Mikrowellen­herd 2,45 GHz, WLAN, Handy, Radar, GPS |\n| Infrarot | jeder warme Körper; Wärmebild­kamera, Fern­bedienung |\n| sichtbares Licht 750 bis 380 nm | Quanten­sprünge in der Atomhülle |\n| UV | Sonne, Gas­entladung; Bräunung, Zellschäden |\n| Röntgen | abgebremste schnelle Elektronen; Knochen absorbieren stark |\n| Gamma | Atomkern (Zerfall); auch aus dem All, Atmosphäre schirmt ab |\n\n**Mikrowellenherd:** Das 2,45-GHz-Feld dreht die Wassermoleküle (Dipole) hin und her, Stöße mit den Nachbarn machen daraus Wärme. Keine Resonanz: Sonst würde nur die oberste Schicht garen."
+    "titel": "Wie lang ist eine Radiowelle?",
+    "text": "**Der Sender aus der Animation strahlt mit 100 MHz.** In 1 Sekunde verlassen 100 Millionen Wellen die Antenne, und die erste ist dann schon 300 000 km weit weg.\n\n[[Bild ph-emwelle]]\n\n~ c = 3 · 10⁸ m/s\n~ f = 100 MHz = 10⁸ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 10⁸]] [[+]] = 3 m\n\n[[Klick]]\n\n| Frequenz | Wellenlänge |\n| 100 MHz | 3 m |\n| 200 MHz | [[+]] 1,5 m |\n| 1000 MHz = 1 GHz | [[+]] 0,3 m = 30 cm |\n\nDoppelte Frequenz, halbe Wellenlänge. Das Produkt bleibt immer gleich.\n\n[[Klick]]\n\n> **Wellengleichung**\n> ~ c = λ · f\n> Im Vakuum sind **alle** elektromagnetischen Wellen gleich schnell:\n> ~ c = 3 · 10⁸ m/s\n\n**In Glas und Wasser ist Licht langsamer:**\n\n~ c_Wasser = [[c | n]] [[+]] = [[3 · 10⁸ | 1,33]] [[+]] = 2,26 · 10⁸ m/s\n\nn heißt Brechzahl (Wasser 1,33, Glas 1,5). Darum sieht der Strohhalm im Wasserglas geknickt aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Reise durch das Spektrum",
+    "text": "**Vom Stromnetz bis zur Gammastrahlung ist alles dieselbe Art von Welle.** Nur Wellenlänge und Frequenz sind verschieden. Was kommt nach dem Infrarot?\n\n[[Animation spektrumreise]]\n\n[[Klick]]\n\n| Strahlung | Entstehung | Beispiel |\n| Radiowellen | Elektronen schwingen in der Antenne | [[+]] UKW, DAB+, Fernsehen |\n| Mikrowellen | Antenne, Magnetron | [[+]] WLAN, Handy, Radar, GPS |\n| Infrarot (IR) | jeder warme Körper | [[+]] Wärmebild, Fern­bedienung |\n| Licht, 750 bis 380 nm | Elektronen springen im Atom | [[+]] rot (750) bis violett (380) |\n| Ultraviolett (UV) | Sonne, Gas­entladung | [[+]] Bräunung, Sonnenbrand |\n| Röntgen | schnelle Elektronen werden gebremst | [[+]] Knochen, Flughafen |\n| Gamma | Atomkern | [[+]] Zerfall, Weltall |\n\n**Mikrowellenherd:** Wassermoleküle sind Dipole. Das Feld (2,45 GHz) dreht sie hin und her, sie stoßen ihre Nachbarn an, das Essen wird warm. Das ist **keine Resonanz**, sonst würde nur die oberste Schicht heiß."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Spektrum und Wellengleichung",
     "aufgaben": [
-     "em-luecke",
-     "ph2-ew-wellen-tab",
-     "em-spektrum"
+     "ph2-ew-lies-tab",
+     "em-luecke"
     ]
    },
    {
     "typ": "text",
-    "titel": "Photonen: Warum UV brennt und Radio nicht",
-    "text": "**Licht wird in Portionen ausgesandt und aufgenommen: Photonen.** Je höher die Frequenz, desto größer die Energie eines Photons:\n\n> **Photonenenergie:**\n> ~ E = h · f = h · c / λ   mit h = 6,63 · 10⁻³⁴ J·s\n> In der Atomphysik rechnet man in Elektronvolt: 1 eV = 1,6 · 10⁻¹⁹ J.\n\n**Beispiele:** rotes Licht 700 nm → E = 6,63 · 10⁻³⁴ · 3 · 10⁸ : 7 · 10⁻⁷ = 2,8 · 10⁻¹⁹ J = **1,8 eV**. Röntgen 0,1 nm → **12 400 eV**. Handy 2 GHz → 6,63 · 10⁻³⁴ · 2 · 10⁹ = 1,3 · 10⁻²⁴ J = **8 µeV**.\n\n[[Klick]]\n\nUm ein Elektron aus einem Atom zu schlagen, braucht **ein** Photon etwa 10 eV (Wasser 12,6 eV). Viele schwache Photonen helfen einander nicht: Eine Million Radio-Photonen ionisieren kein einziges Molekül.\n\n| Wirkung | Strahlung |\n| Wärme | Wechsel­strom, Radio, Mikrowellen, Infrarot (µeV bis 0,1 eV) |\n| photo­chemisch (Sehen, Photo­synthese, Sonnenbrand, DNA-Schäden) | sichtbares Licht, UV-A, UV-B (1,5 bis 4 eV) |\n| ionisierend (Elektronen herausschlagen, Krebsrisiko) | hartes UV, Röntgen, Gamma (ab 10 eV) |\n\n**Stellung nehmen:** „5G grillt unsere Zellen wie eine Mikrowelle!“ Vergleiche Photonenenergie (8 µeV gegen 10 eV) und Leistung (Handy höchstens 2 W, Herd 800 W im geschlossenen Metallkasten). Was ist nachgewiesen (Erwärmung, durch Grenzwerte klein gehalten), was nicht?"
+    "titel": "Photonen: Warum UV gefährlich ist und Radio nicht",
+    "text": "**Licht kommt in Portionen, den Photonen.** Um ein Elektron aus einem Atom zu werfen, braucht man etwa 10 eV. Schaffen das viele schwache Photonen gemeinsam?\n\n[[Animation photonenstoss]]\n\n[[Klick]]\n\nNein. Ein Elektron nimmt immer nur **ein** Photon auf. Es zählt nicht, wie viele kommen, sondern wie stark jedes einzelne ist.\n\n[[Klick]]\n\n**Wie viel Energie hat ein rotes Photon?**\n\n~ h = 6,63 · 10⁻³⁴ J·s\n~ λ = 700 nm = 7 · 10⁻⁷ m\n~ f = [[c | λ]] [[+]] = [[3 · 10⁸ | 7 · 10⁻⁷]] [[+]] = 4,3 · 10¹⁴ Hz\n~ E = h · f [[+]] = 6,63 · 10⁻³⁴ · 4,3 · 10¹⁴ [[+]] = 2,8 · 10⁻¹⁹ J\n~ E = [[2,8 · 10⁻¹⁹ | 1,6 · 10⁻¹⁹]] eV [[+]] = 1,8 eV\n\n> **Energie eines Photons**\n> ~ E = h · f   E = [[h · c | λ]]\n> h = 6,63 · 10⁻³⁴ J·s (Planck’sche Konstante), 1 eV = 1,6 · 10⁻¹⁹ J.\n> Hohe Frequenz, kurze Wellenlänge, starke Photonen."
    },
    {
     "typ": "text",
-    "titel": "Wie Licht entsteht: Linien als Fingerabdruck",
-    "text": "**Nach Bohr können Elektronen im Atom nur bestimmte Energiestufen besetzen.** Springt ein Elektron von einer höheren auf eine tiefere Stufe, sendet das Atom ein Photon aus:\n\n> **Bohr’sche Frequenzbedingung:**\n> ~ ΔE = h · f\n> Umgekehrt kann ein Atom nur Photonen mit genau passender Energie schlucken (Absorption).\n\n**Beispiel Salz in der Flamme:** Eine Prise Kochsalz färbt die Gasflamme gelb. Im Natriumatom fällt ein Elektron um ΔE = 2,10 eV = 3,36 · 10⁻¹⁹ J: f = ΔE/h = 5,07 · 10¹⁴ Hz, λ = c/f = **592 nm**, genau das Gelb alter Straßenlampen (gemessen 589 nm).\n\n[[Klick]]\n\n[[Bild ph-spektren]]\n\n| Spektrum | Entstehung |\n| kontinu­ierlich | glühender fester Körper, Sonnen­oberfläche: alle Wellen­längen |\n| Emission (helle Linien) | leuchtendes Gas: nur die Sprünge seiner Atome |\n| Absorption (dunkle Linien) | weißes Licht durch kühleres Gas: genau diese Wellen­längen fehlen |\n\nJedes Element hat sein eigenes Linienmuster, ein **Fingerabdruck** (Spektralanalyse).\n\n**Ein Element aus dem Himmel:** Im Sonnenlicht fehlen viele schmale Farben (Fraunhofer-Linien), weil die kühlere Gashülle der Sonne sie schluckt. 1868 fand man dort eine gelbe Linie, die zu keinem bekannten Stoff passte. Man taufte das Element nach der Sonne (griechisch helios): **Helium**. Erst 27 Jahre später fand man es auf der Erde. Das Atommodell dahinter kommt im Lernpfad zur Quantenphysik.\n\n**Mini-Experiment:** Durch eine CD (Reflexionsgitter) auf eine Energiesparlampe oder LED-Lampe schauen: Linien statt Regenbogen. Glühbirne oder Kerze: kontinuierlich."
+    "titel": "Was Strahlung im Körper macht",
+    "text": "**Drei Stufen der Wirkung.** Wo auf der Skala liegt dein Handy?\n\n[[Bild ph-wirkung]]\n\n| Strahlung | ein Photon |\n| Handy, 2 GHz | [[+]] 8 µeV |\n| rotes Licht | [[+]] 1,8 eV |\n| Röntgen, 0,1 nm | [[+]] 12 400 eV |\n\n[[Klick]]\n\n| Wirkung | was passiert | Strahlung |\n| Wärme | Moleküle wackeln stärker | [[+]] Radio, Mikrowellen, Infrarot |\n| photo­chemisch | Moleküle verändern sich: Sehen, Photo­synthese, Sonnenbrand | [[+]] Licht, UV-A, UV-B |\n| ionisierend | Elektronen fliegen heraus, Krebsrisiko | [[+]] hartes UV, Röntgen, Gamma |\n\n**Stellung nehmen:** „5G grillt unsere Zellen wie eine Mikrowelle!“ Vergleiche zuerst die Energie eines Photons (8 µeV gegen 10 eV), dann die Leistung (Handy höchstens 2 W, Herd 800 W im geschlossenen Metallkasten). Was ist nachgewiesen, was nicht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Linien: der Fingerabdruck der Atome",
+    "text": "**Eine Prise Kochsalz in der Gasflamme:** Die blaue Flamme wird knallgelb. Woher kommt genau diese Farbe?\n\n[[Animation flammenfarbe]]\n\n[[Klick]]\n\nNach Bohr haben Elektronen im Atom nur bestimmte **Energiestufen**. Im Natrium ist der Sprung 2,1 eV hoch.\n\n~ ΔE = 2,1 eV [[+]] = 2,1 · 1,6 · 10⁻¹⁹ J [[+]] = 3,36 · 10⁻¹⁹ J\n~ f = [[ΔE | h]] [[+]] = [[3,36 · 10⁻¹⁹ | 6,63 · 10⁻³⁴]] [[+]] = 5,07 · 10¹⁴ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 5,07 · 10¹⁴]] [[+]] = 5,9 · 10⁻⁷ m [[+]] = 590 nm\n\nDas ist genau das Gelb der alten Straßenlampen.\n\n> **Bohr’sche Frequenzbedingung**\n> [[Skizze ph-sprung]]\n> ~ ΔE = h · f\n> Umgekehrt kann ein Atom nur Photonen mit genau passender Energie **schlucken** (Absorption)."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Element aus dem Himmel",
+    "text": "**Jedes Element hat sein eigenes Linienmuster.** Wo die hellen Linien des Gases sind, fehlen die Farben, wenn weißes Licht hindurchgeht.\n\n[[Bild ph-spektren]]\n\n| Spektrum | Entstehung |\n| kontinu­ierlich | [[+]] glühender Körper |\n| Emission, helle Linien | [[+]] leuchtendes Gas |\n| Absorption, dunkle Linien | [[+]] weißes Licht durch kühleres Gas |\n\n[[Klick]]\n\n**Im Sonnenlicht fehlen viele schmale Farben** (Fraunhofer-Linien), weil die kühlere Gashülle der Sonne sie schluckt. 1868 fand man dort eine gelbe Linie, die zu keinem bekannten Stoff passte. Man nannte das neue Element nach der Sonne (griechisch helios) **Helium**. Erst 27 Jahre später fand man es auf der Erde.\n\n**Mini-Experiment:** Schau schräg über eine CD auf eine Energiesparlampe: einzelne Farben. Bei einer Kerze: ein durchgehender Regenbogen."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Photonen und Spektren",
     "aufgaben": [
-     "ph2-ew-photon",
-     "ph2-ew-wirkung-zuord",
-     "ph2-ew-helium-mc"
+     "ph2-ew-stufen-tab",
+     "ph2-ew-wirkung-zuord"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | EM-Welle | schwingende E- und B-Felder, transversal, kein Medium, c = 3·10⁸ m/s, c = λ·f |\n> | Spektrum | Wechsel­strom, Radio, Mikrowellen, IR, Licht (750 bis 380 nm), UV, Röntgen, Gamma |\n> | Photon | E = h·f = h·c/λ; 1 eV = 1,6·10⁻¹⁹ J; ionisierend ab etwa 10 eV |\n> | Linien | ΔE = h·f; Emission hell, Absorption dunkel; so fand man das Helium in der Sonne |\n\n**Rückblick:** Braucht Licht ein Medium? Was trägt die Welle, und warum kann Schall das nicht?\n\n**Weiter:** Streifen, Filter und glühende Körper: [[Lernpfad: Licht als Welle und Wärmestrahlung]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | EM-Welle | schwingende E- und B-Felder, transversal, kein Medium |\n> | Wellen­gleichung | c = λ · f mit c = 3 · 10⁸ m/s |\n> | Spektrum | Radio, Mikrowellen, Infrarot, Licht (750 bis 380 nm), UV, Röntgen, Gamma |\n> | Photon | E = h · f, ionisierend ab etwa 10 eV |\n> | Linien | ΔE = h · f, helle Linien (Emission), dunkle Linien (Absorption) |\n\n**Rückblick:** Braucht Licht ein Medium? Was schwingt, und warum kann Schall das nicht?\n\n**Weiter:** Streifen, Filter und glühende Körper: [[Lernpfad: Licht als Welle und Wärmestrahlung]]."
    },
    {
     "typ": "aufgaben",
@@ -3144,65 +3177,82 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Licht als Welle und Wärmestrahlung",
-  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen (Messstation), Polarisation und LCD, Planck-Kurve mit Wien und Stefan-Boltzmann (Messstation), Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂. Etwa 50 Minuten.",
+  "beschr": "Kohärenz, Beugung und Interferenz, Wellenlänge am Gitter messen, Polarisation und LCD, Strahlungskurven mit Wien und Stefan-Boltzmann, Sterntemperaturen, Strahlungsbilanz der Erde und Treibhauseffekt, Stellung nehmen zu CO₂. Etwa 65 Minuten.",
   "thema": "Elektromagnetische Wellen",
   "schritte": [
    {
     "typ": "text",
     "titel": "Zwei Lampen, dunkle Streifen?",
-    "text": "**Was glaubst du?** Zwei Taschenlampen leuchten auf dieselbe Wand. Wellen können sich auslöschen. Siehst du dunkle Streifen?\n\n[[Klick]]\n\nNein. Interferenz braucht **kohärentes** Licht, also Wellen im gleichen Takt. In einer Lampe senden Milliarden Atome unabhängig kurze Wellenzüge aus. Laserlicht ist kohärent, darum geht es mit dem Laser.\n\n> **Interferenz:** Gangunterschied 0, λ, 2λ, … → Berg auf Berg, **Verstärkung** (konstruktiv). Gangunterschied λ/2, 3λ/2, … → Berg auf Tal, **Auslöschung** (destruktiv). Antischall-Kopfhörer nutzen das.\n\n**Beugung (Huygens):** Jeder Punkt einer Wellenfront ist Ausgangspunkt einer Elementarwelle. Hinter einem schmalen Spalt breitet sich die Welle nach allen Seiten aus, auch in den Schatten. Je schmaler der Spalt, desto stärker.\n\n| Modell | Erklärt |\n| Teilchen (Newton) | Schatten, Reflexion |\n| Welle (Huygens) | Reflexion, Brechung, Beugung, Interferenz, Polari­sation |\n\n> **Mini-Experiment:** Zwei Finger ganz eng vor eine helle Lampe halten und durch den Spalt schauen: dunkle Linien (Beugung). Laserpointer schräg auf eine CD: Lichtpunkte an der Wand (Reflexionsgitter)."
+    "text": "**Was glaubst du?** Zwei Taschenlampen leuchten auf dieselbe Wand. Wellen können einander auslöschen. Siehst du dunkle Streifen?\n\n[[Klick]]\n\nNein. In einer Lampe senden Milliarden Atome, jedes wann es will. Für Streifen müssen die Wellen im **gleichen Takt** schwingen: Das Licht muss **kohärent** sein, wie beim Laser.\n\n[[Klick]]\n\n> **Interferenz: Wellen überlagern sich**\n> [[Skizze ph-ueberlag]]\n> **Verstärkung** bei einem Gangunterschied von 0, λ, 2λ, …\n> **Auslöschung** bei einem Gangunterschied von ½ λ, 1½ λ, …\n\nSo arbeitet auch der Kopfhörer mit Antischall.\n\n[[Klick]]\n\n> **Beugung (Huygens)**\n> [[Skizze ph-beugung]]\n> Jeder Punkt einer Welle ist Ausgangspunkt einer neuen kleinen Welle. Je schmaler der Spalt, desto weiter läuft das Licht **in den Schatten** hinein.\n\n| Modell | erklärt |\n| Teilchen (Newton) | [[+]] Schatten, Spiegelung |\n| Welle (Huygens) | [[+]] Brechung, Beugung, Interferenz, Polari­sation |\n\n**Mini-Experiment:** Halte zwei Finger ganz eng vor eine helle Lampe und schau durch den Spalt: dunkle Linien!"
    },
    {
     "typ": "text",
-    "titel": "Messstation: Wellenlänge mit dem Gitter messen",
-    "text": "**Thomas Young, 1802:** Licht durch zwei enge Spalte gibt viele helle und dunkle Streifen, keine zwei Lichtstreifen. Von jedem Spalt geht eine Elementarwelle aus, die beiden überlagern sich.\n\n[[Animation gitter]]\n\n**So gehst du vor:** Lies den Abstand b des 1. Maximums von der Mitte am Lineal ab und berechne λ = a·b/L. Dann rotes statt grünes Licht, dann ein Gitter mit mehr Linien: Was passiert mit b?\n\n[[Klick]]\n\n[[Bild ph-doppelspalt]]\n\n> **Doppelspalt und Gitter** (Maximum 1. Ordnung, kleine Winkel):\n> ~ sin α = λ/a   tan α = b/L   →   b/L = λ/a\n> ~ λ = a · b / L\n> a Spaltabstand bzw. Gitterkonstante, b Abstand des Maximums von der Mitte, L Schirmabstand. Alle Längen in Meter.\n\n**Beispiel grüner Laserpointer:** Gitter mit 80 Linien pro mm → a = 1 mm : 80 = 1,25 · 10⁻⁵ m. L = 1,5 m, b = 6,4 cm: λ = 1,25 · 10⁻⁵ · 0,064 : 1,5 = 5,33 · 10⁻⁷ m = **533 nm**. Typischer Fehler: a nicht in Meter umgerechnet.\n\n| Beobachtung | Grund |\n| Gitter: scharfe Maxima | viele Spalte, Doppelspalt verschmiert |\n| rot weiter außen als blau | b ~ λ (beim Prisma umgekehrt: Blau wird stärker gebrochen) |\n| weißes Licht: Spektren | jede Farbe hat ihr eigenes Maximum, nur das 0. Maximum ist weiß |\n| mehr Linien pro cm | kleineres a, größeres b |"
+    "titel": "Zwei Spalte, viele Streifen",
+    "text": "**Thomas Young, 1802:** Er schickt Licht durch zwei enge Spalte. Am Schirm sieht er nicht zwei helle Streifen, sondern viele. Warum?\n\n[[Animation gangunterschied]]\n\n[[Klick]]\n\n| Gang­unterschied | im Punkt P |\n| 0 | hell (Mitte) |\n| ½ λ | [[+]] dunkel |\n| λ | [[+]] hell |\n| 1½ λ | [[+]] dunkel |\n| 2 λ | [[+]] hell |\n\nMit Teilchen kann man das nicht erklären: Licht plus Licht gibt an manchen Stellen **dunkel**. Das können nur Wellen.\n\nEin **Gitter** hat statt zwei Spalten viele hundert. Die hellen Stellen werden dadurch schmal und scharf."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Wellenlänge von Licht messen",
+    "text": "**Mit einem Maßband kann man die Wellenlänge von Licht messen.** Der Trick: Im Bild steckt derselbe Winkel α zweimal.\n\n[[Bild ph-doppelspalt]]\n\n~ sin α = [[λ | a]]\n~ tan α = [[b | L]]\n\nBei kleinen Winkeln sind sin α und tan α fast gleich:\n\n~ [[λ | a]] = [[b | L]]  | · a\n~ λ = [[a · b | L]]\n\n[[Klick]]\n\n**Grüner Laserpointer** an einem Gitter mit 80 Linien pro mm:\n\n~ a = [[1 mm | 80]] [[+]] = 0,0125 mm [[+]] = 1,25 · 10⁻⁵ m\n~ L = 1,5 m\n~ b = 6,4 cm = 0,064 m\n~ λ = [[a · b | L]] [[+]] = [[1,25 · 10⁻⁵ · 0,064 | 1,5]] [[+]] = 5,33 · 10⁻⁷ m [[+]] = 533 nm\n\n> **Doppelspalt und Gitter** (erste helle Stelle neben der Mitte)\n> ~ λ = [[a · b | L]]\n> a Abstand der Spalte, b Abstand von der Mitte, L Abstand zum Schirm. **Alles in Meter!**\n\n[[Klick]]\n\n| Änderung | Streifen |\n| Rot statt Grün | [[+]] weiter auseinander (λ größer) |\n| mehr Linien pro mm | [[+]] weiter auseinander (a kleiner) |\n| weißes Licht | [[+]] Regenbogen, nur die Mitte bleibt weiß |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Interferenz am Gitter",
     "aufgaben": [
-     "op-doppelspalt",
-     "ph2-lw-gitter-tab",
+     "ph2-lw-schirm-tab",
      "ph2-lw-gitter-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Polarisation: Licht durch den Lattenzaun",
-    "text": "**Eine Seilwelle kommt durch einen senkrechten Schlitz nur, wenn sie senkrecht schwingt.** Licht ist eine Transversalwelle, der elektrische Feldvektor schwingt quer. Normales Licht schwingt in allen Richtungen (unpolarisiert).\n\n[[Animation polarisation]]\n\n**So gehst du vor:** Dreh den zweiten Filter von 0° auf 90°. Bei welchem Winkel ist es dunkel? Dann das LCD-Pixel: Was macht die Spannung?\n\n[[Klick]]\n\n> **Polarisation:** Ein Polarisationsfilter lässt nur **eine** Schwingungsrichtung durch. **Gekreuzte Filter** (90°) sperren alles. Das beweist: Licht ist eine **Transversalwelle**. Schall (longitudinal) lässt sich nicht polarisieren.\n\n| Polari­siertes Licht entsteht | Anwendung |\n| im Polarisa­tions­filter | Sonnen­brille, Fotografie |\n| bei Reflexion an Wasser, nasser Straße, Glas (Brewster-Winkel) | Polbrille schluckt die Spiege­lungen |\n| **optische Aktivität:** Quarz, Zucker­lösung drehen die Schwingungs­richtung | Zucker­gehalt messen, LCD |\n\n**LCD (Flüssigkristallanzeige):** Hintergrundlicht → Filter 1 → Flüssigkristall → Filter 2, um 90° gedreht. Ohne Spannung **dreht** der Kristall die Schwingungsrichtung um 90°: Licht kommt durch, Pixel **hell**. Mit Spannung richten sich die Moleküle aus, keine Drehung, Pixel **dunkel**. Drei Subpixel (rot, grün, blau) mischen alle Farben.\n\n> **Mini-Experiment:** Polarisations-Sonnenbrille vor Laptop oder Handy halten und drehen: Der Bildschirm wird dunkel. Zwei Polbrillen gekreuzt: schwarz. Dazwischen ein Stück Klarsichtfolie oder Plastiklineal: bunte Spannungsmuster."
+    "text": "**Eine Seilwelle kommt durch einen senkrechten Lattenzaun nur, wenn sie senkrecht schwingt.** Geht das auch mit Licht? Dreh das zweite Filter!\n\n[[Animation polfilter]]\n\n[[Klick]]\n\n| Winkel zwischen den Filtern | Helligkeit |\n| 0° | 100 % |\n| 45° | [[+]] 50 % |\n| 90° (gekreuzt) | [[+]] 0 % |\n\n> **Polarisation**\n> Normales Licht schwingt in allen Richtungen quer zum Strahl. Ein **Polarisationsfilter** lässt nur **eine** Richtung durch. Gekreuzte Filter sperren alles.\n> Das beweist: Licht ist eine **Transversalwelle**. Schall (longitudinal) lässt sich nicht polarisieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Polarisiertes Licht im Alltag",
+    "text": "**Warum tragen viele beim Autofahren und Fischen eine Polbrille?**\n\n[[Bild ph-polbrille]]\n\nLicht, das an Wasser, Glas oder einer nassen Straße gespiegelt wird, ist **waagrecht** polarisiert (beim Brewster-Winkel ganz). Die Brille lässt nur senkrecht schwingendes Licht durch, die Blendung ist weg.\n\n[[Klick]]\n\n**Zucker dreht Licht.** Quarz und Zuckerlösung drehen die Schwingungsrichtung (**optische Aktivität**). Je mehr Zucker, desto größer der Winkel. So misst man den Zuckergehalt.\n\n**Dein Bildschirm (LCD)** nützt beides, schau dir in der Animation oben „LCD-Pixel“ an:\n\n| Spannung am Flüssigkristall | Licht | Pixel |\n| aus | [[+]] wird um 90° gedreht, passt durch Filter 2 | [[+]] hell |\n| ein | [[+]] wird nicht gedreht | [[+]] dunkel |\n\nRote, grüne und blaue Pixel mischen alle Farben.\n\n**Mini-Experiment:** Halte eine Polbrille vor den Laptop und dreh sie: Der Bildschirm wird schwarz. Mit einem Stück Klarsichtfolie dazwischen gibt es bunte Muster."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Polarisation",
     "aufgaben": [
      "ph2-lw-polfilter-mc",
-     "ph2-lw-zucker-luecke",
-     "ph2-lw-transversal-mc"
+     "ph2-lw-zucker-luecke"
     ]
    },
    {
     "typ": "text",
-    "titel": "Messstation: Jeder Körper strahlt",
-    "text": "**Ein Tisch strahlt, eine Glühbirne strahlt, die Sonne strahlt:** alles Wärmestrahlung, nur bei verschiedener Temperatur. Welche Wellenlängen wie stark vorkommen, zeigt die **Planck-Kurve**.\n\n[[Animation planck]]\n\n**So gehst du vor:** Stell 300 K (Tisch), 2800 K (Glühfaden), 5800 K (Sonne), 12 000 K (Rigel) ein. Lies jeweils λ_max ab und trag es ein. Prüfe: λ_max · T ist immer gleich. Wie ändert sich die Leistung, wenn du T verdoppelst?\n\n[[Klick]]\n\n> **Wien’sches Verschiebungsgesetz:** Je heißer, desto kurzwelliger das Maximum.\n> ~ λ_max = b / T   mit b = 2,9 · 10⁻³ K·m\n> **Stefan-Boltzmann-Gesetz:** Je heißer, desto mehr Leistung, und zwar mit T⁴.\n> ~ P = σ · A · T⁴   mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴)\n> Doppelte Temperatur (in Kelvin!): sechzehnfache Leistung.\n> Netto gegen die Umgebung:\n> ~ P = σ · A · (T_K⁴ − T_U⁴)\n\n| Körper | λ_max und Spektrum |\n| Tisch, 300 K | 10 µm, nur Infrarot (blau ist er nur im reflektierten Licht) |\n| Glühfaden, 2800 K | 1040 nm, fast alles Infrarot, wenig sichtbar: Glühbirne ist eine Heizung |\n| Sonne, 5800 K | 500 nm, Maximum im Sichtbaren, dazu IR und UV |\n| Rigel, 12 000 K | 240 nm, Maximum im UV, erscheint bläulich-weiß |\n\n**Fieber messen mit Infrarot:** Das Ohrthermometer berührt das Trommelfell nicht, es misst dessen Wärmestrahlung. Dasselbe klappt über Lichtjahre: Der rötliche Stern Aldebaran strahlt bei 750 nm am stärksten, T = b/λ_max = 2,9 · 10⁻³ : 7,5 · 10⁻⁷ = **3870 K**. Kühler als die Sonne.\n\n**Mensch:** Haut 33 °C = 306 K, Raum 20 °C = 293 K, 1,4 m²: P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) ≈ **111 W**. Darum friert man unbekleidet schon bei 20 °C."
+    "titel": "Jeder Körper strahlt",
+    "text": "**Ein Tisch strahlt, eine Glühbirne strahlt, die Sonne strahlt.** Warum sehen wir nur zwei davon im Dunkeln leuchten?\n\n[[Animation gluehkurve]]\n\n[[Klick]]\n\n| T | λ_max | λ_max · T |\n| 1450 K | 2000 nm | 2,9 · 10⁻³ K·m |\n| 2900 K | [[+]] 1000 nm | [[+]] 2,9 · 10⁻³ K·m |\n| 5800 K | [[+]] 500 nm | [[+]] 2,9 · 10⁻³ K·m |\n\nDoppelte Temperatur, halbe Wellenlänge. Das Produkt ist immer gleich.\n\n> **Wien’sches Verschiebungsgesetz**\n> [[Skizze ph-mb-wien]]\n> ~ λ_max = [[b | T]]\n> mit b = 2,9 · 10⁻³ K·m. **Je heißer, desto kurzwelliger.**\n\n[[Klick]]\n\n**Wie heiß ist der rötliche Stern Aldebaran?** Er strahlt bei 750 nm am stärksten.\n\n~ λ_max = 750 nm = 7,5 · 10⁻⁷ m\n~ T = [[b | λ_max]] [[+]] = [[2,9 · 10⁻³ | 7,5 · 10⁻⁷]] [[+]] = 3870 K\n\nKühler als die Sonne. Genauso misst das Ohrthermometer Fieber: Es berührt nichts, es misst nur die Wärmestrahlung."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelt so heiß, wie viel mehr?",
+    "text": "**Was glaubst du?** Ein Körper wird von 300 K auf 600 K erhitzt. Strahlt er doppelt, viermal oder sechzehnmal so stark?\n\n[[Klick]]\n\n> **Stefan-Boltzmann-Gesetz**\n> [[Skizze ph-mal16]]\n> ~ P = σ · A · T⁴\n> mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴), A Oberfläche, **T in Kelvin**.\n\n2⁴ = 16, also sechzehnmal so stark.\n\n[[Klick]]\n\n**Wie viel strahlst du ab?** Deine Haut strahlt hinaus, die Wände strahlen zurück:\n\n~ T_Haut = 33 °C = 306 K\n~ T_Raum = 20 °C = 293 K\n~ A = 1,4 m²\n~ P = σ · A · (T_Haut⁴ − T_Raum⁴)\n~ P = 5,67 · 10⁻⁸ · 1,4 · (306⁴ − 293⁴) W [[+]] = 111 W\n\nSo viel wie eine alte Glühbirne. Darum friert man ohne Kleidung schon bei 20 °C.\n\n| Körper | λ_max | sichtbar? |\n| Tisch, 300 K | [[+]] rund 10 µm | [[+]] nein, nur Infrarot |\n| Glühfaden, 2800 K | [[+]] rund 1000 nm | [[+]] wenig, fast alles Wärme |\n| Sonne, 5800 K | [[+]] 500 nm | [[+]] ja, Maximum im Sichtbaren |\n| Rigel, 12 000 K | [[+]] 240 nm | [[+]] ja, bläulich, viel UV |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Strahlungsgesetze",
     "aufgaben": [
-     "ph2-lw-wien-tab",
-     "ph2-lw-stefan",
+     "ph2-lw-planck-tab",
      "ph2-lw-schmied-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Strahlungsbilanz der Erde und Treibhauseffekt",
-    "text": "**Die Erde bekommt kurzwellige Strahlung von der Sonne und gibt langwellige Infrarotstrahlung ab.** Im Gleichgewicht ist beides gleich groß.\n\n[[Bild ph-treibhaus]]\n\nOhne Atmosphäre läge die Gleichgewichtstemperatur bei **−18 °C**. Tatsächlich sind es **+15 °C**. Den Unterschied macht der **natürliche Treibhauseffekt**: Wasserdampf und CO₂ lassen Sonnenlicht durch, absorbieren aber einen Teil der Infrarotstrahlung des Bodens und strahlen sie teilweise zurück (Gegenstrahlung). Wie das Glas im Gewächshaus.\n\n[[Klick]]\n\n**Anthropogen:** Verbrennen von Kohle, Öl und Gas, Landwirtschaft und Industrie verstärken den Effekt. Die Mitteltemperatur liegt heute schon gut 1 °C über der vorindustriellen.\n\n**CO₂ auf dem Berg:** Auf dem Mauna Loa (Hawaii) wird die Luft seit 1958 laufend gemessen, bei uns auch am Sonnblick. 1960 waren es 317 ppm (Teile pro Million), heute rund 424 ppm, vor der Industrialisierung 280 ppm.\n\n**Die Kuh und das Auto:** Treibhausgase wirken verschieden stark. 1 kg Methan heizt über 100 Jahre gerechnet wie 28 kg CO₂, 1 kg Lachgas wie 270 kg. Eine Milchkuh rülpst im Jahr etwa 100 kg Methan, das entspricht 2800 kg CO₂. Ein Auto mit 160 g CO₂ pro km kommt damit **17 500 km** weit.\n\n**Stellung nehmen:** „CO₂ ist nur 0,04 % der Luft, so wenig kann nichts bewirken.“ Argumentiere mit der Absorption: Stickstoff und Sauerstoff (99 %) absorbieren kein Infrarot, CO₂ schon. Welche Rolle spielt die Menge, welche die Eigenschaft?"
+    "titel": "Der Treibhauseffekt",
+    "text": "**Die Erde nimmt Sonnenlicht auf und strahlt Infrarot ab.** Im Gleichgewicht ist beides gleich viel. Was passiert, wenn Gase in der Luft einen Teil des Infrarots abfangen?\n\n[[Animation treibhausspiel]]\n\n[[Klick]]\n\n| Atmosphäre | Temperatur |\n| ohne Treibhausgase | −18 °C |\n| mit Treibhausgasen | [[+]] +15 °C |\n| doppelt so viel CO₂ | [[+]] rund +18 °C |\n\n> **Treibhauseffekt**\n> Wasserdampf, CO₂ und Methan lassen **Sonnenlicht durch**, schlucken aber **Infrarot** und strahlen einen Teil zurück. Der Boden wird wärmer, bis wieder gleich viel hinausgeht wie hereinkommt.\n> **Natürlich** (33 °C): macht die Erde bewohnbar. **Vom Menschen verstärkt:** macht sie wärmer, als uns lieb ist."
+   },
+   {
+    "typ": "text",
+    "titel": "CO₂ auf dem Berg und Methan im Stall",
+    "text": "**Seit 1958 misst man auf dem Mauna Loa (Hawaii) das CO₂ in der Luft,** bei uns auch am Sonnblick.\n\n[[Bild ph-co2]]\n\n| Jahr | CO₂ in ppm |\n| vor 1800 | 280 |\n| 1960 | [[+]] 317 |\n| 2000 | [[+]] 370 |\n| 2024 | [[+]] 424 |\n\nppm heißt „Teilchen pro Million Teilchen“. Die Erde ist heute schon mehr als 1 °C wärmer als vor der Industrialisierung.\n\n[[Klick]]\n\n**Die Kuh und das Auto:** 1 kg Methan heizt (über 100 Jahre) wie 28 kg CO₂, 1 kg Lachgas wie 270 kg. Eine Milchkuh rülpst rund 100 kg Methan im Jahr.\n\n~ Kuh = 100 kg · 28 [[+]] = 2800 kg CO₂ im Jahr\n~ Auto = 160 g CO₂ pro km = 0,16 kg pro km\n~ Weg = [[2800 kg | 0,16 kg pro km]] [[+]] = 17 500 km\n\nEine Kuh heizt also ungefähr so stark wie ein Auto, das im Jahr 17 500 km fährt.\n\n**Stellung nehmen:** „CO₂ ist nur 0,04 % der Luft, so wenig kann nichts bewirken.“ Bedenke: Stickstoff und Sauerstoff (99 %) lassen Infrarot einfach durch."
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Interferenz | kohärentes Licht; Gang­unterschied n·λ hell, (n + ½)·λ dunkel |\n> | Gitter | λ = a·b/L; a = 1 cm : Linien pro cm; rot weiter außen als blau |\n> | Polari­sation | nur Transversal­wellen; gekreuzte Filter dunkel; Reflexion, optische Aktivität, LCD |\n> | Wien | λ_max = b/T, b = 2,9·10⁻³ K·m; Stern­temperatur aus dem Spektrum |\n> | Stefan-Boltzmann | P = σ·A·T⁴; doppelte Temperatur, 16-fache Leistung |\n> | Treibhaus | Sonnenlicht rein, Infrarot teilweise zurück; −18 °C ohne, +15 °C mit; CO₂ 280 → 424 ppm |\n\n**Rückblick:** Die zwei Taschenlampen: Welches Wort hat gefehlt, damit Streifen entstehen?\n\n**Weiter:** Beim Doppelspalt kommt Licht als Welle an, aber als Teilchen auf dem Schirm: der Lernpfad zur Quantenphysik."
+    "text": "> | Begriff | Das Wichtigste |\n> | Interferenz | kohärentes Licht: Gang­unterschied λ hell, ½ λ dunkel |\n> | Gitter | λ = a · b / L, rot weiter außen als blau |\n> | Polari­sation | nur bei Transversal­wellen, gekreuzte Filter dunkel, LCD |\n> | Wien | λ_max = b / T: je heißer, desto kurzwelliger |\n> | Stefan-Boltzmann | P = σ · A · T⁴: doppelte Temperatur, 16-fache Leistung |\n> | Treibhaus | Sonnenlicht hinein, Infrarot teilweise zurück: +15 °C statt −18 °C |\n\n**Rückblick:** Zurück zu den zwei Taschenlampen: Welches Wort hat gefehlt, damit Streifen entstehen?\n\n**Weiter:** Am Doppelspalt ist Licht eine Welle, am Schirm kommt es als Teilchen an. Das klärt der Lernpfad zur Quantenphysik."
    },
    {
     "typ": "aufgaben",

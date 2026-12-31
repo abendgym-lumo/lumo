@@ -159,6 +159,7 @@ function skFoto(n) {
       a.init(box);
       [].concat(f.k || []).forEach(k => { const b = [...box.querySelectorAll('button')].find(b => b.textContent.replace(/\s/g, ' ').includes(k)); if (b) b.click(); });
       (f.sl || []).forEach((v, j) => { const e = box.querySelectorAll('input[type=range]')[j]; if (v != null && e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } });
+      if (f.zeit != null) box.querySelectorAll('.par-g').forEach(e => e._phZeit && e._phZeit(f.zeit));
       Math.random = rnd; window.matchMedia = mm;
       await new Promise(r => setTimeout(r, f.ms || 150));
       return [...box.querySelectorAll('canvas,svg')].filter(e => !e.closest('.anim-ctl,button') && !e.parentElement.closest('svg') && e.getBoundingClientRect().width > 120)

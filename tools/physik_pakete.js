@@ -490,10 +490,14 @@
   "thema": "Elektromagnetismus",
   "beschr": "Passt zum Lernpfad „Magnetfelder und Lorentzkraft“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ed-magnet",
    "ed-motor",
-   "ph2-pk-em-spule",
-   "ph2-pk-em-lorentz",
+   "ph2-em-bim-tab",
    "ph2-pk-em-leiter-tab",
+   "ph2-em-spule",
+   "ph2-pk-em-spule",
+   "ph2-em-motor-tab",
+   "ph2-pk-em-lorentz",
    "ph2-pk-em-zuord",
    "ph2-pk-em-polarlicht-mc",
    "ph2-pk-em-stellung-mc"
@@ -508,9 +512,13 @@
   "thema": "Elektromagnetismus",
   "beschr": "Passt zum Lernpfad „Induktion, Generator und Stromnetz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
-   "ed-trafo",
+   "ed-induktion",
+   "ph2-in-st-faraday-mc",
+   "ph2-in-stange-tab",
    "ph2-pk-in-flugzeug",
+   "ph2-in-generator-tab",
    "ph2-pk-in-generator-mc",
+   "ed-trafo",
    "ph2-pk-in-verlust",
    "ph2-pk-in-zuord",
    "ph2-pk-in-luecke",
@@ -526,11 +534,15 @@
   "thema": "Elektromagnetische Wellen",
   "beschr": "Passt zum Lernpfad „Elektromagnetische Wellen und das Spektrum“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph2-ew-wellen-tab",
    "em-radio",
+   "em-spektrum",
    "ph2-pk-ew-frequenz",
+   "ph2-ew-photon",
    "ph2-pk-ew-photon-tab",
    "em-uv",
    "ph2-pk-ew-zuord",
+   "ph2-ew-helium-mc",
    "ph2-pk-ew-luecke",
    "ph2-pk-ew-stellung-mc"
   ]
@@ -545,10 +557,15 @@
   "beschr": "Passt zum Lernpfad „Licht als Welle und Wärmestrahlung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
    "op-prisma",
+   "op-doppelspalt",
+   "ph2-lw-gitter-tab",
    "ph2-pk-lw-gitter",
    "ph2-pk-lw-abstand-tab",
+   "ph2-lw-transversal-mc",
    "ph2-pk-lw-pol-zuord",
+   "ph2-lw-wien-tab",
    "ph2-pk-lw-wien",
+   "ph2-lw-stefan",
    "ph2-pk-lw-sonne-mc",
    "ph2-pk-lw-stellung-mc"
   ]

@@ -1,5 +1,7 @@
-"""Physik Modul 2, Themengebiet Elektromagnetismus: Lernpfade „Magnetfelder und Lorentzkraft“ und „Induktion, Generator und Stromnetz“ (30.12.2026).
-Aufgaben ph2-em-* und ph2-in-*. Animationen oersted, elektromagnet, lorentz, induktion, generator. Bilder ph-stabmagnet, ph-erdfeld, ph-uvw, ph-stromnetz."""
+"""Physik Modul 2, Themengebiet Elektromagnetismus: Lernpfade „Magnetfelder und Lorentzkraft“ und „Induktion, Generator und Stromnetz“.
+Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
+Aufgaben ph2-em-* und ph2-in-*. Animationen nagelmagnet, oerstednadel, starthilfe, schrottmagnet, leiterschaukel, teilchenkreis,
+magnetspule, stangefaehrt, kupferrohr, sinusdreh (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(2)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -7,261 +9,534 @@ T, A, PF, PK = B.T, B.A, B.PF, B.PK
 # =====================================================================================================================
 # ELEKTROMAGNETISMUS 1: Magnetfelder und Lorentzkraft
 # =====================================================================================================================
-T('Warum zeigt der Kompass nach Norden?', """**Was glaubst du?** Der rote Nordpol der Kompassnadel zeigt nach Norden. Liegt dort oben in der Arktis also ein magnetischer **Nordpol**?
+T('Vom Nagel zum Magneten', """**Tom streicht mit einem Magneten dreimal über einen Nagel. Danach hält der Nagel Büroklammern. Was hat sich im Nagel geändert?** Was glaubst du?
+
+[[Animation nagelmagnet]]
 
 [[Klick]]
 
-Nein. Ungleichnamige Pole ziehen einander an: Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.
-
-> **Magnetpole:** Gleichnamige Pole stoßen einander ab, ungleichnamige ziehen einander an. Die Kraft nimmt mit dem Abstand ab. **Einzelne Pole gibt es nicht:** Bricht man einen Stabmagneten durch, hat jedes Stück wieder Nord- und Südpol.
-
-> **Mini-Experiment:** Büroklammern-Kette an einen Magneten hängen (magnetische Influenz: jede Klammer wird selbst zum Magneten). Eine Stricknadel mehrmals in dieselbe Richtung mit dem Magneten streichen: Sie wird magnetisch. Dann fallen lassen oder hämmern: Der Magnetismus ist großteils weg.
-
-**Modell der Elementarmagnete:** Eisen, Nickel und Kobalt (ferromagnetisch) bestehen aus winzigen Elementarmagneten, in Bereichen schon gleich ausgerichtet (Weiß’sche Bezirke).
-
 | Zustand | Elementarmagnete |
-| unmagnetisch | ungeordnet, Wirkungen heben sich auf |
-| magnetisiert | gleich ausgerichtet, Wirkungen addieren sich |
-| Weicheisen | dreht leicht, verliert den Magnetismus sofort wieder |
-| Stahl | behält die Ordnung: Restmagnetismus (Remanenz) |
-| über 768 °C (Curie-Temperatur) | Ordnung zerstört, nicht mehr ferromagnetisch |
+| nicht magnetisch | [[+]] kreuz und quer |
+| magnetisch | [[+]] alle in eine Richtung |
+| nach dem Hammer | [[+]] wieder durcheinander |
+| sehr heiß (768 °C) | [[+]] wieder durcheinander |
 
-Streichen ordnet, Erschüttern und Erhitzen bringen die Unordnung zurück.""")
+[[Klick]]
 
-T('Feldlinien und das Magnetfeld der Erde', """**Das Magnetfeld sichtbar machen:** Eisenfeilspäne auf einem Blatt über dem Magneten reihen sich zu Linien, kleine Kompassnadeln zeigen die Richtung.
+**Und wenn man einen Magneten zerbricht?** Jedes Stück hat wieder einen Nord- und einen Südpol.
+
+[[Klick]]
+
+> **Magnete:** Gleiche Pole stoßen einander ab, verschiedene ziehen einander an. Einzelne Pole gibt es nicht.
+> | Eisen | Verhalten |
+> | Weicheisen | verliert den Magnetismus sofort wieder |
+> | Stahl | behält ihn |
+
+[[Klick]]
+
+**Mini-Experiment:** Mach es mit einer Stricknadel nach. Wie viele Büroklammern trägt sie?""")
+
+T('Feldlinien', """**Kleine Kompassnadeln um einen Stabmagneten: Wohin zeigen sie?**
+
+[[Klick]]
 
 [[Bild ph-stabmagnet]]
 
-> **Magnetische Feldlinien** verlaufen außen vom **Nord- zum Südpol** und sind **geschlossen** (im Inneren von S nach N). Ihre Richtung ist die Richtung des Nordpols einer Kompassnadel. Je **dichter** die Linien, desto stärker das Feld. Sie schneiden einander nie. Zwischen den Schenkeln eines Hufeisenmagneten sind sie parallel und gleich dicht: ein **homogenes** Feld.
+| Wo? | Richtung der Feldlinien |
+| außen | [[+]] vom Nordpol zum Südpol |
+| innen | [[+]] vom Südpol zum Nordpol |
+| dicht | [[+]] starkes Feld |
 
 [[Klick]]
 
-**Die Erde ist ein Magnet:**
+> **Magnetische Feldlinien** sind **geschlossen**. Sie zeigen, wohin der Nordpol einer Kompassnadel zeigt, und schneiden einander nie.
+
+[[Klick]]
+
+Zwischen den Schenkeln eines Hufeisenmagneten sind sie parallel und gleich dicht: ein **homogenes** Feld.""")
+
+T('Warum zeigt der Kompass nach Norden?', """**Der Nordpol der Kompassnadel zeigt nach Norden. Liegt dort oben also ein magnetischer Nordpol?** Was glaubst du?
+
+[[Klick]]
 
 [[Bild ph-erdfeld]]
 
-| Begriff | Bedeutung |
-| Deklination | Winkel zwischen Kompass-Nord und geografisch Nord (Österreich: wenige Grad nach Osten) |
-| Inklination | Neigung der Feldlinien gegen den Boden: Äquator 0°, magnetische Pole 90°, Linz etwa 64° |
-| Stärke | etwa 50 µT (Mikrotesla): schwach, aber Kompass für Zugvögel und Meeresschildkröten |
-
-Das Erdfeld schützt uns auch vor dem Sonnenwind, dazu später bei den Polarlichtern.""")
-
-T('Experimentierstation: der Oersted-Versuch', """**1820 legte Hans Christian Oersted einen Draht über eine Kompassnadel.** Ohne Strom: nichts. Mit Strom: Die Nadel dreht sich quer. Zwei Gebiete, Elektrizität und Magnetismus, waren plötzlich eines.
-
-[[Animation oersted]]
-
-**So gehst du vor:** Strom auf 3 A, dann umpolen: Was machen die Nadeln? Lies den Ablenkwinkel am 2-cm-Ring und am 6-cm-Ring ab und trag beide ein. Bei welchem Strom zeigt die Nadel am 2-cm-Ring 45° (Leiterfeld gleich Erdfeld)?
+Nein! Verschiedene Pole ziehen einander an. Nahe dem geografischen Nordpol liegt ein magnetischer **Südpol**.
 
 [[Klick]]
 
-> **Jeder elektrische Strom erzeugt ein Magnetfeld.** Um einen geraden Leiter verlaufen die Feldlinien kreisförmig. **Rechte-Faust-Regel:** Daumen in Stromrichtung (+ nach −), die gekrümmten Finger zeigen die Feldrichtung.
-> ~ B = μ₀ · I / (2π · r)    mit μ₀ = 4π · 10⁻⁷ T·m/A, also μ₀/(2π) = 2 · 10⁻⁷ T·m/A
-> B ist die **magnetische Flussdichte** in **Tesla (T)**. Doppelter Strom: doppeltes B. Dreifacher Abstand: ein Drittel.
+| Begriff | Bedeutung |
+| Deklination | [[+]] Winkel zwischen Kompass-Nord und echtem Norden |
+| Inklination | [[+]] Neigung der Feldlinien gegen den Boden |
+| am Äquator | [[+]] 0° |
+| in Linz | [[+]] 64° |
+| am magnetischen Pol | [[+]] 90° |
+| Stärke in Österreich | [[+]] rund 50 µT |
 
-| Magnetfeld | B |
-| Neutronenstern | 10⁸ T |
-| MRT im Krankenhaus | 1,5 bis 3 T |
-| Neodym-Magnet | bis 1 T |
+Das ist schwach. Zugvögeln und Meeresschildkröten reicht es als Kompass.""")
+
+T('Strom macht ein Magnetfeld', """**1820 legte Hans Christian Oersted einen Draht neben einen Kompass und schaltete den Strom ein. Was passierte?** Was glaubst du?
+
+[[Animation oerstednadel]]
+
+[[Klick]]
+
+| Strom | Kompassnadeln |
+| aus | [[+]] zeigen nach Norden |
+| ein | [[+]] stehen im Kreis um den Draht |
+| umgepolt | [[+]] stehen im Kreis, andersherum |
+
+Elektrizität und Magnetismus gehören zusammen!
+
+[[Klick]]
+
+> **Rechte-Faust-Regel:**
+> [[Skizze ph-faust]]
+> Daumen in Richtung des Stroms (von + nach −), dann zeigen die gekrümmten Finger die Richtung der Feldlinien.""")
+
+T('Wie stark ist das Feld?', """**Beim Starthilfegeben fließen 200 A durch das rote Kabel. Ein Handy misst das Magnetfeld.**
+
+[[Animation starthilfe]]
+
+[[Klick]]
+
+| Abstand | Feld B |
+| 10 cm | [[+]] 400 µT |
+| 20 cm | [[+]] 200 µT |
+| 40 cm | [[+]] 100 µT |
+| 80 cm | [[+]] 50 µT |
+
+[[Klick]]
+
+Doppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.
+
+[[Klick]]
+
+**So rechnet man das aus:** 10 cm neben dem Kabel.
+
+~ I = 200 A
+~ r = 0,1 m
+~ B = 2 · 10⁻⁷ · [[I | r]] [[+]] = 2 · 10⁻⁷ · [[200 | 0,1]] [[+]] = 4 · 10⁻⁴ T [[+]] = 400 µT
+
+[[Klick]]
+
+> **Feld eines geraden Drahts:**
+> ~ B = [[μ₀ | 2π]] · [[I | r]]
+> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A. B heißt **magnetische Flussdichte**, Einheit 1 **Tesla** (T).
+
+[[Klick]]
+
+| Feld | Stärke |
+| Erde | 50 µT |
 | Kühlschrankmagnet | 5 mT |
-| Erdfeld in Österreich | 50 µT |
-| unter einer 380-kV-Leitung | bis 20 µT |
+| stärkster Dauermagnet | 1 T |
+| MRT im Krankenhaus | 1,5 T bis 3 T |""")
 
-**Beispiel Starthilfekabel:** Beim Starten fließen kurz 200 A. In 10 cm Abstand ist B = 2 · 10⁻⁷ · 200 : 0,1 = 4 · 10⁻⁴ T = **400 µT**, achtmal so viel wie das Erdfeld. Ein Kompass daneben spielt verrückt.""")
+A('Übung 1: Magnete und gerader Draht', ['ph2-em-erdfeld-mc', 'ph2-em-kabel-tab'])
 
-A('Übung 1: Magnete und gerader Leiter', ['ed-magnet', 'ph2-em-erdfeld-mc', 'ph2-em-bim-tab'])
+T('Der Kran am Schrottplatz', """**Eine Spule mit 1000 Windungen, 20 cm lang, 2 A. Hebt sie ein Auto?** Was glaubst du?
 
-T('Messstation: Spule und Elektromagnet', """**Ein Draht allein macht ein schwaches Feld.** Wickelt man ihn zu einer Spule, addieren sich die Felder der Windungen; im Inneren ist das Feld homogen. Ein Eisenkern verstärkt es um das Hundert- bis Tausendfache: der **Elektromagnet**.
+[[Animation schrottmagnet]]
 
-[[Animation elektromagnet]]
+[[Klick]]
 
-**So gehst du vor:** Verdopple den Strom: Wie ändert sich B? Verdopple die Windungszahl. Dann den Eisenkern einschalten. Ab wann hilft mehr Strom nicht mehr (Sättigung)?
+**Zahlenbeispiel** ohne Eisenkern:
+
+~ [[N | l]] = [[1000 | 0,2 m]] [[+]] = 5000 Windungen pro Meter
+~ I = 2 A
+~ B = μ₀ · I · [[N | l]] [[+]] = 4π · 10⁻⁷ · 2 · 5000 [[+]] = 0,0126 T
+
+[[Klick]]
+
+| | Flussdichte | hebt |
+| ohne Kern | [[+]] 0,0126 T | [[+]] keine Dose |
+| mit Eisenkern (100-fach) | [[+]] 1,26 T | [[+]] ein Auto |
 
 [[Klick]]
 
 > **Magnetfeld einer langen Spule:**
-> ~ B = μᵣ · μ₀ · I · N / l
-> N/l ist die Wicklungsdichte (Windungen pro Meter). μᵣ (relative Permeabilität) sagt, um welchen Faktor der Kern das Feld verstärkt: Luft 1, Eisen 300 bis über 10 000. Ab etwa 2 T ist Eisen gesättigt.
-
-**Beispiel Schrottplatz:** Der Hebemagnet am Kran hat eine 20 cm lange Spule mit 1000 Windungen, es fließen 2 A. N/l = 1000 : 0,2 m = 5000 /m. Ohne Kern: B = 4π · 10⁻⁷ · 2 · 5000 = 0,0126 T, das hebt keine Dose. Mit Eisenkern (μᵣ = 100): **1,26 T**, das hebt ein Auto. Strom aus, Auto fällt.
-
-**Rechte-Hand-Regel (Spule):** Finger in Stromrichtung der Windungen, der Daumen zeigt zum Nordpol. Elektromagnete kann man ein- und ausschalten und regeln: Lasthebemagnet, Türöffner, Relais, Sicherungsautomat, MRT.""")
-
-T('Messstation: die Lorentzkraft', """**Umgekehrt wirkt ein Magnetfeld auf Strom.** Eine Leiterschaukel zwischen den Polen eines Magneten schwingt zur Seite, sobald Strom fließt; umgepolt in die andere Richtung. Dieselbe Kraft wirkt auf jedes einzelne bewegte geladene Teilchen.
-
-[[Animation lorentz]]
-
-**So gehst du vor:** Leiterschaukel: Strom verdoppeln, Feld verdoppeln, umpolen. Elektron: Lies den Bahndurchmesser am Raster ab und vergleiche mit r = m·v/(e·B). Was passiert bei doppelter Geschwindigkeit, bei doppeltem Feld?
+> ~ B = μᵣ · μ₀ · I · [[N | l]]
+> μᵣ sagt, wievielmal so stark der Kern das Feld macht: Luft 1, Eisen ab 100. Bei etwa 2 T sind alle Elementarmagnete ausgerichtet, mehr geht kaum.
 
 [[Klick]]
 
-> **Lorentzkraft** (Strom bzw. Bewegung senkrecht zum Feld):
-> ~ F = B · I · l        F = Q · v · B
-> Sie steht senkrecht auf Strom- und Feldrichtung. Parallel zu den Feldlinien: keine Kraft.
-> Einheit von B: 1 Tesla, 1 T = 1 N/(A·m).
+[[Bild ph-spulfeld]]
+
+**Wo ist der Nordpol?** Finger der rechten Hand in Stromrichtung um die Spule legen: Der Daumen zeigt zum Nordpol.
+
+[[Klick]]
+
+Elektromagnete kann man **ausschalten**: Türöffner, Relais, Sicherungsautomat, MRT.""")
+
+T('Das Magnetfeld drückt auf den Strom', """**Strom wirkt auf Magnete. Wirkt ein Magnet auch auf Strom?** Wir hängen einen Draht zwischen die Pole.
+
+[[Animation leiterschaukel]]
+
+[[Klick]]
+
+| Strom | Kraft |
+| 0 A | [[+]] 0 N |
+| 5 A | [[+]] 0,3 N |
+| 10 A | [[+]] 0,6 N |
+| 20 A | [[+]] 1,2 N |
+
+[[Klick]]
+
+**Zahlenbeispiel E-Bike-Motor:** 10 cm Draht im Feld 0,6 T, 20 A.
+
+~ B = 0,6 T
+~ I = 20 A
+~ l = 0,1 m
+~ F = B · I · l [[+]] = 0,6 · 20 · 0,1 [[+]] = 1,2 N
+
+Mit vielen Windungen reicht das für den Berg.
+
+[[Klick]]
+
+> **Lorentzkraft** auf einen Draht quer zum Feld:
+> ~ F = B · I · l
+> Sie steht quer zum Strom **und** quer zum Feld. Läuft der Draht entlang der Feldlinien, ist sie null.
+
+[[Klick]]
 
 [[Bild ph-uvw]]
 
-**Kreisbahn:** Die Lorentzkraft steht immer senkrecht zur Bewegung, sie ändert nur die Richtung, nicht das Tempo. Sie ist die Zentripetalkraft: Q·v·B = m·v²/r, also **r = m·v/(Q·B)**. Schnelle und schwere Teilchen: große Kreise. Starkes Feld: enge Kreise.
+**UVW-Regel, rechte Hand:**
 
-**Beispiel E-Bike-Motor:** Ein 10 cm langer Draht, 20 A, B = 0,6 T: F = 0,6 · 20 · 0,1 = **1,2 N**. Mit vielen Windungen wird daraus genug Schub für den Berg. **Beispiel Teilchen:** Ein Proton im großen Beschleuniger am CERN fliegt fast mit Lichtgeschwindigkeit durch 8,3 T: F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 = **4 · 10⁻¹⁰ N**, für ein Proton riesig.""")
+| Finger | zeigt |
+| Daumen | [[+]] **U**rsache: Strom I |
+| Zeigefinger | [[+]] **V**ermittlung: Feld B |
+| Mittelfinger | [[+]] **W**irkung: Kraft F |""")
 
-A('Übung 2: Spule und Lorentzkraft', ['ph2-em-spule', 'ph2-em-motor-tab', 'ph2-em-uvw-mc'])
+T('Teilchen auf Kreisbahnen', """**Ein geladenes Teilchen fliegt quer durch ein Magnetfeld. Wird es schneller?** Was glaubst du?
 
-T('Anwendungen: vom Kopfhörer bis zum Polarlicht', """**Wo die Lorentzkraft arbeitet:**
-
-| Anwendung | Prinzip |
-| Kopfhörer | eine winzige Spule sitzt im Feld eines Dauermagneten und zittert im Takt der Musik; an ihr klebt die Membran |
-| Elektromotor | drehbare Spule (Rotor) im Feld des Stators; der Kommutator polt jede halbe Drehung um |
-| Synchrotron (CERN) | Ablenkmagnete (8,3 T) halten Protonen auf der Kreisbahn, elektrische Felder beschleunigen |
-| Massenspektrometer | r = m·v/(Q·B): schwere Ionen fliegen auf größeren Kreisen |
-
-**Polarlicht über Österreich:** In der Nacht auf den 11. Mai 2024 leuchtete der Himmel auch bei uns rot. Zwei Tage davor hatte die Sonne riesige Wolken geladener Teilchen ausgestoßen. Quer durch das Erdfeld kommen sie nicht: Die Lorentzkraft wickelt sie wie eine Schraube um die Feldlinien. Viele bleiben so jahrelang gefangen (Van-Allen-Gürtel). Andere rutschen entlang der Linien bis in die Luft über den Polargebieten und bringen in 100 bis 300 km Höhe Sauerstoff (grün, rot) und Stickstoff (blau, violett) zum Leuchten. Je stärker der Sturm, desto weiter südlich sieht man es.
+[[Animation teilchenkreis]]
 
 [[Klick]]
 
-**Stellung nehmen:** „Unter der Hochspannungsleitung wohnen? Nie, der Elektrosmog!“ Was sagt die Physik? Am Boden unter einer 380-kV-Leitung misst man bis 20 µT, das Erdfeld hat 50 µT, ein Föhn in 30 cm Abstand bis 10 µT. Der Grenzwert liegt bei 100 µT. Sammle Argumente: Messwert, Vergleich, Grenzwert, offene Fragen (Langzeitstudien), und formuliere eine begründete Meinung.
+| | Kreis |
+| doppelt so schnell | [[+]] doppelt so groß |
+| doppeltes Feld | [[+]] halb so groß |
 
-**Mini-Experiment:** Mit einer Kompass-App am Handy (Magnetometer) an ein Ladekabel, ein Laptop-Netzteil oder einen Kopfhörer herangehen und die µT-Werte vergleichen.""")
+Schneller wird es nie: Die Kraft steht immer **quer** zur Bewegung.
+
+[[Klick]]
+
+Die Lorentzkraft ist hier die Zentripetalkraft:
+
+~ Q · v · B = [[m · v² | r]]  | · r
+~ Q · v · B · r = m · v²  | : (Q · v · B)
+~ r = [[m · v | Q · B]]
+
+[[Klick]]
+
+> **Lorentzkraft auf ein Teilchen** quer zum Feld:
+> ~ F = Q · v · B
+> ~ r = [[m · v | Q · B]]
+
+[[Klick]]
+
+**CERN:** Ein Proton fliegt fast mit Lichtgeschwindigkeit durch 8,3 T.
+
+~ F = 1,6 · 10⁻¹⁹ · 3 · 10⁸ · 8,3 [[+]] = 4 · 10⁻¹⁰ N
+
+Für ein Proton ist das riesig. Nur so bleibt es auf seiner 27 km langen Runde.""")
+
+A('Übung 2: Lorentzkraft', ['ph2-em-kraft-tab', 'ph2-em-uvw-mc'])
+
+T('Vom Kopfhörer bis zum Polarlicht', """**Wo arbeitet die Lorentzkraft?**
+
+[[Klick]]
+
+| Gerät | Was passiert? |
+| Kopfhörer | [[+]] Spule im Magnetfeld zittert im Takt der Musik |
+| Elektromotor | [[+]] Spule dreht sich; Strom wird jede halbe Drehung umgepolt |
+| Teilchenbeschleuniger | [[+]] Magnete halten die Protonen auf der Kreisbahn |
+| Massenspektrometer | [[+]] schwere Ionen fliegen größere Kreise |
+
+[[Klick]]
+
+**Polarlicht über Österreich, 11. Mai 2024:** Der Himmel leuchtete auch bei uns rot.
+
+| Schritt | Was passiert? |
+| 1. Sonnensturm | [[+]] Die Sonne schleudert geladene Teilchen weg. |
+| 2. Erdfeld | [[+]] Die Lorentzkraft wickelt sie um die Feldlinien. |
+| 3. Van-Allen-Gürtel | [[+]] Viele bleiben dort gefangen. |
+| 4. Pole | [[+]] Andere rutschen entlang der Linien in die Luft. |
+| 5. Leuchten | [[+]] Sauerstoff leuchtet grün und rot, Stickstoff blau. |
+
+Das passiert in 100 bis 300 km Höhe. Je stärker der Sturm, desto weiter südlich sieht man es.
+
+[[Klick]]
+
+**Mini-Experiment:** Halte eine Kompass-App an dein Ladekabel und an einen Kopfhörer. Wie viele µT liest du ab?""")
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Magnete | N und S, keine einzelnen Pole, Elementarmagnete; Feldlinien geschlossen, außen N → S |
-> | Erdfeld | magnetischer Südpol im Norden; Deklination, Inklination (Linz 64°), 50 µT |
-> | Oersted | jeder Strom erzeugt ein Magnetfeld; B = μ₀·I/(2π·r), Rechte-Faust-Regel |
-> | Spule | B = μᵣ·μ₀·I·N/l; Eisenkern verstärkt (μᵣ), Sättigung bei 2 T |
-> | Lorentzkraft | F = B·I·l, F = Q·v·B, UVW-Regel; Kreisbahn r = m·v/(Q·B) |
+> | Magnete | N und S, keine einzelnen Pole; Elementarmagnete geordnet |
+> | Feldlinien | geschlossen, außen von N nach S |
+> | Erdfeld | magnetischer Südpol im Norden, rund 50 µT |
+> | gerader Draht | B = [[μ₀ | 2π]] · [[I | r]]; Kreise, Rechte-Faust-Regel |
+> | Spule | B = μᵣ · μ₀ · I · [[N | l]]; Eisenkern verstärkt |
+> | Lorentzkraft | F = B · I · l und F = Q · v · B; UVW-Regel |
+> | Kreisbahn | r = [[m · v | Q · B]] |
 
-**Rückblick:** Was hast du am Anfang geglaubt, welcher Pol im Norden liegt? Erkläre jetzt in einem Satz, warum es so sein muss.
+**Rückblick:** Welcher magnetische Pol liegt im Norden? Erkläre in einem Satz, warum es so sein muss.
 
-**Weiter:** Strom macht Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]].""")
+**Weiter:** Strom macht ein Magnetfeld. Macht ein Magnetfeld auch Strom? [[Lernpfad: Induktion, Generator und Stromnetz]].""")
 
 A('Selbsttest', ['ph2-em-st-kompass-mc', 'ph2-em-st-luecke', 'ph2-em-st-stellung-mc'])
 
 PF('magnet', 'Magnetfelder und Lorentzkraft',
-   'Kompass, Elementarmagnete und Feldlinien, Erdmagnetfeld, Oersted-Versuch an der Experimentierstation, Spule und Elektromagnet, Lorentzkraft und Kreisbahn an der Messstation, Polarlichter, Stellung nehmen zum Elektrosmog.',
+   'Nagel und Elementarmagnete, Feldlinien, Erdmagnetfeld, Strom macht Magnetfeld, Spule und Elektromagnet am Schrottplatz, Lorentzkraft, Kreisbahnen, Polarlicht.',
    'Elektromagnetismus')
-PK('magnet', 'Magnetfelder und Lorentzkraft', ['ed-motor', 'ph2-pk-em-spule', 'ph2-pk-em-lorentz', 'ph2-pk-em-leiter-tab', 'ph2-pk-em-zuord', 'ph2-pk-em-polarlicht-mc', 'ph2-pk-em-stellung-mc'], 'Elektromagnetismus')
+PK('magnet', 'Magnetfelder und Lorentzkraft', ['ed-magnet', 'ed-motor', 'ph2-em-bim-tab', 'ph2-pk-em-leiter-tab', 'ph2-em-spule', 'ph2-pk-em-spule', 'ph2-em-motor-tab', 'ph2-pk-em-lorentz', 'ph2-pk-em-zuord', 'ph2-pk-em-polarlicht-mc', 'ph2-pk-em-stellung-mc'], 'Elektromagnetismus')
 
 # =====================================================================================================================
 # ELEKTROMAGNETISMUS 2: Induktion, Generator und Stromnetz
 # =====================================================================================================================
-T('Macht ein Magnetfeld Strom?', """**Was glaubst du?** Ein starker Stabmagnet liegt ruhig in einer Spule, an der ein Voltmeter hängt. Zeigt das Voltmeter eine Spannung?
+T('Macht ein Magnetfeld Strom?', """**Ein starker Magnet liegt ruhig in einer Spule. Zeigt das Voltmeter etwas an?** Was glaubst du?
+
+[[Animation magnetspule]]
 
 [[Klick]]
 
-Nein. Erst wenn du den Magneten **bewegst**, schlägt der Zeiger aus; beim Herausziehen in die andere Richtung; je schneller, desto mehr. Michael Faraday fand das 1831 nach zehn Jahren Suche, ein gelernter Buchbinder ohne Schulbildung.
-
-> **Induktion:** In einer Spule wird eine Spannung induziert, **solange sich das Magnetfeld in ihr ändert**. Je rascher die Änderung, je stärker das Feld und je mehr Windungen, desto größer die Spannung. Ein Eisenkern verstärkt.
-
-> **Mini-Experiment:** Schüttel-Taschenlampe (ein Magnet rutscht durch eine Spule). Fahrraddynamo. Ein Neodym-Magnet fällt durch ein Kupferrohr wie in Zeitlupe, durch ein Plastikrohr normal.
-
-Ob sich der Magnet oder die Spule bewegt, ist gleichgültig: Es zählt die **Relativbewegung**. Das Feld kann sich auch ohne Bewegung ändern, wenn in einer Nachbarspule der Strom ein- und ausgeschaltet wird (Transformator, Induktionsherd, kabelloses Laden).""")
-
-T('Messstation: der bewegte Leiter', """**Der einfachste Fall:** Ein Leiterstück der Länge l bewegt sich mit v quer durch ein Feld B.
-
-[[Animation induktion]]
-
-**So gehst du vor:** Verdopple v, dann B, dann l und trag die Spannung ein. Dann „Magnet und Spule“: Bewege den Magneten langsam, schnell, gar nicht. Wann zeigt das Voltmeter null?
+| Magnet | Spannung |
+| liegt still | [[+]] keine |
+| fährt langsam hinein | [[+]] klein |
+| fährt schnell hinein | [[+]] groß |
+| fährt heraus | [[+]] andere Richtung |
 
 [[Klick]]
 
-**Erklärung mit der Lorentzkraft:** Mit dem Leiter bewegen sich seine freien Elektronen durch das Feld. Die Lorentzkraft F = e·v·B schiebt sie an ein Ende: dort Minus, am anderen Ende Plus. Das elektrische Feld der getrennten Ladungen wächst, bis F_C = F_L, also e·E = e·v·B, E = v·B, und mit U = E·l:
+Das fand Michael Faraday 1831, nach zehn Jahren Suche.
 
-> **Induktionsspannung im bewegten Leiter** (v senkrecht zu B):
+> **Induktion:** In einer Spule entsteht Spannung, **solange sich das Magnetfeld in ihr ändert**. Schnellere Änderung, stärkeres Feld, mehr Windungen: mehr Spannung.
+
+[[Klick]]
+
+Ob sich der Magnet bewegt oder die Spule, ist egal.
+
+[[Klick]]
+
+**Mini-Experiment:** Schüttel-Taschenlampe: Ein Magnet rutscht durch eine Spule. Siehst du ihn?""")
+
+T('Eine Stange wird zur Batterie', """**Eine Metallstange fährt quer durch ein Magnetfeld. Was machen ihre freien Elektronen?**
+
+[[Animation stangefaehrt]]
+
+[[Klick]]
+
+| Tempo | Spannung |
+| 0 m/s | [[+]] 0 V |
+| 1 m/s | [[+]] 0,1 V |
+| 2 m/s | [[+]] 0,2 V |
+| 4 m/s | [[+]] 0,4 V |
+
+[[Klick]]
+
+Die Lorentzkraft schiebt die Elektronen an ein Ende. Dort ist Minus, am anderen Ende Plus.
+
+[[Klick]]
+
+**Zahlenbeispiel:**
+
+~ B = 0,5 T
+~ l = 0,2 m
+~ v = 4 m/s
+~ U = B · l · v [[+]] = 0,5 · 0,2 · 4 [[+]] = 0,4 V
+
+[[Klick]]
+
+> **Bewegter Leiter** quer zum Feld:
 > ~ U = B · l · v
-> Richtung mit der UVW-Regel: Daumen Bewegung, Zeigefinger Feld, Mittelfinger technische Stromrichtung.
-
-**Beispiel Flugzeug:** Die Tragflächen (60 m) schneiden bei 900 km/h = 250 m/s das senkrechte Erdfeld (4 · 10⁻⁵ T): U = 4 · 10⁻⁵ · 60 · 250 = **0,6 V** zwischen den Flügelspitzen. Messbar, aber zum Energiegewinnen braucht es viele Windungen, starke Felder und schnelle Bewegung: den Generator.
-
-**Allgemein (Faraday):** Der **magnetische Fluss Φ** ist anschaulich die Zahl der Feldlinien durch die Spule. U = −N · ΔΦ/Δt: Spannung entsteht, wenn sich die Zahl der Feldlinien durch die Spule ändert, und zwar umso mehr, je schneller.""")
-
-T('Lenz’sche Regel: Bremse ohne Berührung', """**In welche Richtung fließt der Induktionsstrom?**
-
-> **Lenz’sche Regel:** Der Induktionsstrom ist stets so gerichtet, dass er **seiner Ursache entgegenwirkt**. Das ist Energieerhaltung: Elektrische Energie entsteht nur, wenn jemand gegen die Bremskraft Arbeit verrichtet. Ein Generator wird schwerer zu drehen, sobald man Verbraucher anschließt.
 
 [[Klick]]
 
-| Anwendung | Was passiert |
-| Magnet im Kupferrohr | Wirbelströme im Rohr bremsen den fallenden Magneten (Zeitlupe) |
-| Wirbelstrombremse | Magnete über einer Metallscheibe oder Schiene: bremst ohne Berührung und Verschleiß (Freefall-Tower, ICE, Lkw) |
-| Induktionsherd | Spule mit 20 bis 50 kHz Wechselstrom induziert Wirbelströme im Eisenboden des Topfs; der Topf wird heiß, die Platte kaum; eine Glasschüssel bleibt kalt |
-| Mikrofon | umgekehrter Kopfhörer: Schall bewegt Membran und Spule im Magnetfeld, Induktion liefert die Signalspannung |
-| Trafo-Bleche | unerwünschte Wirbelströme erwärmen Eisenkerne; darum dünne, isolierte Bleche |
+**Flugzeug im Erdfeld:** 60 m Spannweite, 250 m/s.
 
-**Mini-Experiment:** Einen starken Magneten an einem Faden über einer Alu- oder Kupferplatte pendeln lassen: Ohne Platte pendelt er lange, über der Platte bleibt er fast sofort stehen.""")
+~ U = 4 · 10⁻⁵ · 60 · 250 [[+]] = 0,6 V
 
-A('Übung 1: Induktion und Lenz', ['ed-induktion', 'ph2-in-stange-tab', 'ed-lenz'])
+So viel liegt zwischen den Flügelspitzen. Eine Lampe bringt das nicht zum Leuchten.""")
 
-T('Messstation: der Generator', """**Woher kommt der Strom aus der Steckdose?** Eine Spule dreht sich im Magnetfeld. Ihre langen Seiten durchschneiden Feldlinien, es wird eine Spannung induziert, die mit der Stellung der Spule schwankt.
-
-[[Animation generator]]
-
-**So gehst du vor:** Lies die Periodendauer T aus dem Diagramm ab und vergleiche mit 1/f. Verdopple die Drehzahl: Was passiert mit T und mit der Spitzenspannung? Beobachte, in welcher Stellung der Spule die Spannung null ist.
+T('Der magnetische Fluss', """**Warum gibt es in der Spule nur bei einer Änderung Spannung?**
 
 [[Klick]]
 
-> **Wechselspannung des Generators:**
-> ~ U(t) = U_s · sin(ω·t)    mit ω = 2π · f, f = 1/T
-> ~ U_s = N · B · A · ω
-> Spulenfläche **parallel** zu den Feldlinien: Die Seiten schneiden quer, **U maximal**. Spulenfläche **senkrecht**: Die Seiten laufen entlang der Linien, **U = 0**. Nach einer halben Drehung wechselt das Vorzeichen. Netz: f = 50 Hz, T = 20 ms, Spitze 325 V, Effektivwert 230 V.
+Zähle die Feldlinien, die durch die Spule gehen. Diese Zahl nennt man den **magnetischen Fluss** Φ („Phi“).
 
-Vergleich: Mit dem Stift quer über ein liniertes Blatt fahren kreuzt viele Linien, entlang der Linien keine.
+[[Klick]]
 
-**Schleifringe** liefern Wechselspannung, ein **Kommutator** (wie beim Motor) pulsierende Gleichspannung. Im Kraftwerk dreht sich ein Elektromagnet (Polrad) innen, die Spulen stehen fest außen, angetrieben von einer Wasser- oder Dampfturbine.
+| | Fluss Φ | Spannung |
+| Magnet kommt | [[+]] wird größer | [[+]] ja |
+| Magnet liegt still | [[+]] bleibt gleich | [[+]] nein |
+| Magnet geht | [[+]] wird kleiner | [[+]] ja, umgekehrt |
 
-> **Motor und Generator haben denselben Aufbau.** Motor: elektrische → mechanische Energie (Lorentzkraft). Generator: mechanische → elektrische Energie (Induktion).""")
+[[Klick]]
 
-A('Übung 2: Wechselspannung', ['sn-netz-graph', 'ph2-in-generator-tab', 'ph2-in-dynamo-mc'])
+**Zahlenbeispiel:** Spule mit 100 Windungen. Der Fluss steigt in 0,5 s von 1 mWb auf 3 mWb.
 
-T('Das Stromnetz: Hochspannung, Drehstrom, Sicherheit', """**Vom Kraftwerk zur Steckdose:**
+~ ΔΦ = 3 mWb − 1 mWb [[+]] = 2 mWb = 0,002 Vs
+~ Δt = 0,5 s
+~ U = N · [[ΔΦ | Δt]] [[+]] = 100 · [[0,002 | 0,5]] [[+]] = 0,4 V
+
+[[Klick]]
+
+> **Induktionsgesetz:**
+> ~ U = −N · [[ΔΦ | Δt]]
+> Das Minus steht für die Richtung. Mehr dazu im nächsten Schritt.""")
+
+T('Bremsen ohne Berührung', """**Ein Magnet fällt durch ein Plastikrohr und einer durch ein Kupferrohr. Kupfer ist nicht magnetisch. Welcher ist zuerst unten?** Was glaubst du?
+
+[[Animation kupferrohr]]
+
+[[Klick]]
+
+| Rohr | Fallzeit |
+| Plastik | [[+]] 0,45 s |
+| Kupfer | [[+]] 4,9 s |
+
+Der fallende Magnet induziert Ströme im Kupfer. Die sind selbst Magnete und halten ihn auf.
+
+[[Klick]]
+
+> **Lenzsche Regel:** Der Induktionsstrom wirkt immer seiner **Ursache entgegen**.
+
+Das muss so sein: Elektrische Energie gibt es nicht gratis. Ein Generator geht schwerer, sobald man eine Lampe anschließt.
+
+[[Klick]]
+
+| Anwendung | Was passiert? |
+| Wirbelstrombremse | [[+]] Freifallturm, ICE: Magnete bremsen ohne Abrieb |
+| Induktionsherd | [[+]] Ströme im Topfboden machen den Topf heiß |
+| Mikrofon | [[+]] Schall bewegt eine Spule, es entsteht Spannung |
+| Trafo | [[+]] dünne Bleche verhindern störende Ringströme |""")
+
+A('Übung 1: Induktion', ['ph2-in-fluss-tab', 'ed-lenz'])
+
+T('Der Generator', """**Eine Spule dreht sich im Magnetfeld. Welche Spannung entsteht?**
+
+[[Animation sinusdreh]]
+
+[[Klick]]
+
+[[Bild ph-spullage]]
+
+| Seiten der Spule | Spannung |
+| quer zu den Linien | [[+]] am größten |
+| entlang der Linien | [[+]] null |
+| nach einer halben Drehung | [[+]] andere Richtung |
+
+[[Klick]]
+
+> **Wechselspannung:** U schwingt wie ein Sinus.
+> ~ U(t) = U_s · sin(ω · t)
+> ~ U_s = N · B · A · ω  mit  ω = 2π · f
+> Doppelt so schnell gedreht: doppelte Frequenz **und** doppelte Spannung.
+
+[[Klick]]
+
+**Steckdose:**
+
+| Größe | Wert |
+| Frequenz f | [[+]] 50 Hz |
+| Periodendauer T = [[1 | f]] | [[+]] 20 ms |
+| Spitze U_s | [[+]] 325 V |
+| wirkt wie Gleichspannung (Effektivwert) | [[+]] 230 V |
+
+[[Klick]]
+
+> | | Motor | Generator |
+> | hinein | elektrische Energie | Bewegung |
+> | heraus | Bewegung | elektrische Energie |
+> | Physik | Lorentzkraft | Induktion |
+
+Der Aufbau ist derselbe. Das E-Bike nutzt beides: Bergab wird der Motor zum Generator.""")
+
+A('Übung 2: Wechselspannung', ['sn-netz-graph', 'ph2-in-dynamo-mc'])
+
+T('Warum 380 000 Volt?', """**Vom Kraftwerk in die Steckdose:** Wozu hat die Freileitung eine so gefährlich hohe Spannung?
+
+[[Klick]]
 
 [[Bild ph-stromnetz]]
 
-**Warum 380 000 Volt?** Die Leitung hat einen Widerstand R und wird warm: Verlustleistung **P_V = I² · R**. Dieselbe Leistung P = U · I kann man mit kleinem U und großem I oder mit großem U und kleinem I übertragen.
+[[Klick]]
 
-| 1 MW, Leitung 10 Ω | 10 kV | 100 kV |
-| I = P/U | 100 A | 10 A |
-| P_V = I²·R | 100 kW (10 %) | 1 kW (0,1 %) |
+Die Leitung hat einen Widerstand und wird warm. Diese Wärme ist verloren:
 
-Zehnfache Spannung, ein Hundertstel Verlust. Der **Transformator** macht das: U₁/U₂ = N₁/N₂, und er funktioniert nur mit Wechselstrom (Induktion!).
+~ P_V = R · I²
 
 [[Klick]]
 
-**Drehstrom:** Drei um 120° versetzte Spulen im Generator liefern drei Phasen L1, L2, L3. Phase gegen Neutralleiter: **230 V** (Steckdose). Phase gegen Phase: **400 V** (Herd, Wallbox). Bei gleicher Belastung heben sich die Ströme im Neutralleiter auf, die Fernleitung braucht nur drei Seile.
+**Zahlenbeispiel:** 1 MW durch eine Leitung mit 10 Ω.
 
-**Gefahr Strom:** Nicht die Spannung, der Strom durch den Körper zählt. Körperwiderstand etwa 1000 Ω: 230 V → 0,23 A = 230 mA, weit über der Grenze.
+| | mit 10 kV | mit 100 kV |
+| Strom I = [[P | U]] | [[+]] 100 A | [[+]] 10 A |
+| Verlust R · I² | [[+]] 100 000 W | [[+]] 1000 W |
+| in Prozent | [[+]] 10 % | [[+]] 0,1 % |
+
+Zehnfache Spannung, ein **Hundertstel** Verlust.
+
+[[Klick]]
+
+> **Transformator:** ändert Wechselspannungen durch Induktion.
+> [[Skizze ph-trafo]]
+> ~ [[U₁ | U₂]] = [[N₁ | N₂]]
+
+[[Klick]]
+
+**Drehstrom:** Drei Spulen im Generator, um 120° versetzt, liefern drei Leitungen (Phasen).
+
+| Anschluss | Spannung |
+| Phase gegen Neutralleiter: Steckdose | [[+]] 230 V |
+| Phase gegen Phase: Herd, Wallbox | [[+]] 400 V |""")
+
+T('Gefahr Strom', """**Was ist gefährlich, die Spannung oder der Strom?** Was glaubst du?
+
+[[Klick]]
+
+Der Strom durch den Körper. Der Körper hat etwa 1000 Ω.
+
+~ I = [[U | R]] [[+]] = [[230 V | 1000 Ω]] [[+]] = 0,23 A [[+]] = 230 mA
+
+[[Klick]]
 
 | Strom durch den Körper | Wirkung |
-| 1 mA | Kribbeln |
-| 10 bis 15 mA | Muskelkrampf, Loslassen unmöglich |
-| ab 30 mA | lebensgefährlich (Herzkammerflimmern) |
-| 230 mA (230 V, 1 kΩ) | tödlich in Sekunden |
+| 1 mA | [[+]] Kribbeln |
+| 10 mA | [[+]] Muskelkrampf, Loslassen geht nicht |
+| ab 30 mA | [[+]] Lebensgefahr, Herzkammerflimmern |
 
-| Schutz | wovor |
-| Leitungssicherung (10 bis 16 A) | Kabelbrand; schützt die Leitung, nicht den Menschen |
-| Schutzleiter (gelb-grün) | Spannung am Metallgehäuse fließt zur Erde ab |
-| FI-Schalter (30 mA) | vergleicht Hin- und Rückstrom; bei Differenz Abschaltung in Millisekunden; schützt den Menschen |
+[[Klick]]
 
-**Stellung nehmen:** „Wozu ein FI-Schalter im Bad? Wir haben ja Sicherungen.“ Ein Föhn fällt in die Badewanne: Welcher der beiden schaltet rechtzeitig ab, und warum hilft der andere nicht?""")
+**Der FI-Schalter rettet Leben:** Er vergleicht, ob alles zurückkommt.
 
-A('Übung 3: Stromnetz und Sicherheit', ['ph2-in-verlust-tab', 'ph2-in-koerper-mc', 'sn-fi'])
+[[Bild ph-fi]]
+
+| Schutz | schützt |
+| Sicherung (16 A) | [[+]] die **Leitung** vor Überhitzung |
+| FI-Schalter (30 mA) | [[+]] den **Menschen** |
+| Schutzleiter (gelb-grün) | [[+]] leitet Strom vom Gehäuse zur Erde |""")
+
+A('Übung 3: Stromnetz und Sicherheit', ['ph2-in-verlust-tab', 'sn-fi'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
-> | Induktion | Spannung, solange sich das Magnetfeld ändert; U = B·l·v; Fluss Φ, U = −N·ΔΦ/Δt |
-> | Lenz | Induktionsstrom wirkt seiner Ursache entgegen (Energieerhaltung); Wirbelstrombremse, Induktionsherd |
-> | Generator | U = U_s·sin(ωt), ω = 2πf, U_s = N·B·A·ω; 50 Hz; Motor umgekehrt |
-> | Stromnetz | Hochspannung wegen P_V = I²·R; Trafo; Drehstrom 230/400 V |
-> | Sicherheit | ab 30 mA gefährlich; Sicherung schützt Leitung, FI schützt Menschen |
+> | Induktion | Spannung nur, solange sich das Feld ändert; U = −N · [[ΔΦ | Δt]] |
+> | bewegter Leiter | U = B · l · v |
+> | Lenz | Induktionsstrom wirkt der Ursache entgegen |
+> | Generator | U(t) = U_s · sin(ω · t); 50 Hz, 20 ms, 230 V |
+> | Hochspannung | kleiner Strom, wenig Verlust: P_V = R · I² |
+> | Transformator | [[U₁ | U₂]] = [[N₁ | N₂]], nur Wechselstrom |
+> | Sicherheit | ab 30 mA gefährlich; FI schützt Menschen, Sicherung schützt Leitungen |
 
-**Rückblick:** Der ruhende Magnet in der Spule: Warum war deine erste Antwort richtig oder falsch? Welches Wort ist entscheidend?
+**Rückblick:** Der ruhende Magnet in der Spule: Welches Wort im Merksatz ist das wichtigste?
 
-**Weiter:** Ein Wechselstrom im Draht erzeugt ein wechselndes Magnetfeld, das ein wechselndes elektrisches Feld erzeugt … und beides löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]].""")
+**Weiter:** Ein schwingender Strom macht ein schwingendes Feld, und das löst sich vom Draht: [[Lernpfad: Elektromagnetische Wellen und das Spektrum]].""")
 
-A('Selbsttest', ['ph2-in-st-faraday-mc', 'ph2-in-st-luecke', 'ph2-in-st-stellung-mc'])
+A('Selbsttest', ['ph2-in-koerper-mc', 'ph2-in-st-luecke', 'ph2-in-st-stellung-mc'])
 
 PF('induktion', 'Induktion, Generator und Stromnetz',
-   'Faradays Entdeckung, bewegter Leiter und Magnet in der Spule an der Messstation, Lenz’sche Regel mit Wirbelstrombremse und Induktionsherd, Generator mit Sinusspannung, Hochspannung und Verluste, Drehstrom, Gefahr Strom, Sicherung und FI.',
+   'Magnet und Spule, bewegter Leiter, magnetischer Fluss, Lenzsche Regel am Kupferrohr, Generator und Wechselspannung, Hochspannung und Transformator, Gefahr Strom und FI-Schalter.',
    'Elektromagnetismus')
-PK('induktion', 'Induktion, Generator und Stromnetz', ['ed-trafo', 'ph2-pk-in-flugzeug', 'ph2-pk-in-generator-mc', 'ph2-pk-in-verlust', 'ph2-pk-in-zuord', 'ph2-pk-in-luecke', 'ph2-pk-in-stellung-mc'], 'Elektromagnetismus')
+PK('induktion', 'Induktion, Generator und Stromnetz', ['ed-induktion', 'ph2-in-st-faraday-mc', 'ph2-in-stange-tab', 'ph2-pk-in-flugzeug', 'ph2-in-generator-tab', 'ph2-pk-in-generator-mc', 'ed-trafo', 'ph2-pk-in-verlust', 'ph2-pk-in-zuord', 'ph2-pk-in-luecke', 'ph2-pk-in-stellung-mc'], 'Elektromagnetismus')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE
