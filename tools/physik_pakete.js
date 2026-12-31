@@ -615,11 +615,15 @@
   "thema": "Relativitätstheorie",
   "beschr": "Passt zum Lernpfad „Lichtuhr, Zeitdilatation und Längenkontraktion“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph2-rt-boote-tab",
    "rt-effekte-zuord",
+   "rt-gleichzeitig-luecke",
+   "rt-tau-tab",
    "ph2-pk-rt-tau",
    "ph2-pk-rt-urlaub-tab",
+   "rt-zwilling-mc",
    "ph2-pk-rt-rakete-tab",
-   "rt-gleichzeitig-luecke",
+   "ph2-rt-pion-tab",
    "ph2-pk-rt-flugzeug-mc",
    "ph2-pk-rt-stellung-mc"
   ]
@@ -633,10 +637,14 @@
   "thema": "Relativitätstheorie",
   "beschr": "Passt zum Lernpfad „E = m·c², GPS und Schwarze Löcher“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
-   "rt-emc2-calc",
-   "ph2-pk-rt-kkw-tab",
+   "rt-masse-calc",
    "ph2-pk-rt-doppelt",
+   "rt-emc2-calc",
+   "ph2-rt-emc-tab",
+   "ph2-pk-rt-kkw-tab",
    "rt-raum-luecke",
+   "rt-gps-mc",
+   "ph2-rt-gps",
    "ph2-pk-rt-gps-tab",
    "ph2-pk-rt-erde",
    "ph2-pk-rt-gps-stellung-mc"
