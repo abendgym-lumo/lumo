@@ -11,32 +11,60 @@ T('Physik misst: Größen und Einheiten', """**„Das Auto fährt 80.“ Ist das
 
 [[Klick]]
 
-Die **Einheit**. 80 km/h ist etwas ganz anderes als 80 m/s (das wären 288 km/h). In der Physik besteht jede Größe aus **Zahlenwert und Einheit**: m = 70 kg, t = 12 s, v = 80 km/h.
+Die **Einheit**. Ohne sie weiß niemand, was gemeint ist:
 
-> **Physikalische Größe = Zahlenwert · Einheit.** Das Formelzeichen steht für beides zusammen: m = 70 kg.
+| 80 … | … ist ungefähr so schnell wie |
+| 80 km/h | [[+]] ein Auto auf der Landstraße |
+| 80 m/s | [[+]] ein Rennwagen in der Formel 1 |
 
-Sieben **Basiseinheiten** reichen für die ganze Physik (SI, das internationale Einheitensystem). Die wichtigsten für uns:
+[[Klick]]
 
-| Größe | Einheit |
-| Länge l, Weg s | Meter (m) |
-| Masse m | Kilogramm (kg) |
-| Zeit t | Sekunde (s) |
-| Stromstärke I | Ampere (A) |
-| Temperatur T | Kelvin (K) |
+> **Physikalische Größe = Zahlenwert · Einheit**
+> [[Skizze ph-mb-groesse]]
 
-Alle anderen Einheiten sind daraus zusammengesetzt: m/s, m/s², Newton (1 N = 1 kg·m/s²), Joule, Watt. Sie kommen dran, sobald wir sie brauchen.
+[[Klick]]
 
-**Vorsilben** ersparen Nullen:
+Sieben **Basiseinheiten** reichen für die ganze Physik. Die wichtigsten für uns:
 
-| Vorsilbe | Faktor |
-| k (Kilo) | 1000 = 10³ |
-| M (Mega) | 10⁶ |
-| G (Giga) | 10⁹ |
-| m (Milli) | 10⁻³ |
-| µ (Mikro) | 10⁻⁶ |
-| n (Nano) | 10⁻⁹ |
+| Größe | Formelzeichen | Basiseinheit |
+| Länge, Weg | l, s | [[+]] Meter (m) |
+| Zeit | t | [[+]] Sekunde (s) |
+| Masse | m | [[+]] Kilogramm (kg) |
+| Stromstärke | I | [[+]] Ampere (A) |
+| Temperatur | T | [[+]] Kelvin (K) |
 
-**Umrechnen** heißt nur: die Vorsilbe durch ihren Faktor ersetzen. 2,5 km = 2,5 · 1000 m = 2500 m. 350 g = 350 · 0,001 kg = 0,35 kg. Bei der Zeit rechnen wir mit 60 und 3600: 3 h = 3 · 3600 s = 10 800 s.""")
+[[Klick]]
+
+Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s². Sie kommen dran, sobald wir sie brauchen.""")
+
+T('Vorsilben und Umrechnen', """**Ein Kraftwerk leistet 1 000 000 000 Watt, ein Haar ist 0,000 1 m dick.** Wer will so viele Nullen schreiben? Dafür gibt es **Vorsilben**:
+
+| Vorsilbe | Faktor | Beispiel |
+| G (Giga) | 10⁹ | [[+]] 1 GW = 1 000 000 000 W |
+| M (Mega) | 10⁶ | [[+]] 1 MW = 1 000 000 W |
+| k (Kilo) | 10³ | [[+]] 1 km = 1000 m |
+| m (Milli) | 10⁻³ | [[+]] 1000 mm = 1 m |
+| µ (Mikro) | 10⁻⁶ | [[+]] 1000 µm = 1 mm |
+| n (Nano) | 10⁻⁹ | [[+]] 1000 nm = 1 µm |
+
+[[Klick]]
+
+**Umrechnen** heißt: die Vorsilbe durch ihren Faktor ersetzen.
+
+**2,5 km in m:**
+
+~ s = 2,5 ⟦k⟧m [[+]] = 2,5 · ⟦1000⟧ m [[+]] = 2500 m
+
+**350 g in kg:**
+
+~ m = 350 g [[+]] = [[350 | 1000]] kg [[+]] = 0,35 kg
+
+[[Klick]]
+
+Bei der **Zeit** geht es nicht mit 1000, sondern mit 60. **3 Stunden in Sekunden:**
+
+~ 1 h = 60 · 60 s [[+]] = 3600 s
+~ t = 3 · 3600 s [[+]] = 10 800 s""")
 
 T('Von m/s zu km/h', """**Tom geht 1 m in jeder Sekunde. Wie weit kommt er in einer Stunde?** Schätze zuerst, dann lass ihn losgehen.
 
@@ -44,101 +72,213 @@ T('Von m/s zu km/h', """**Tom geht 1 m in jeder Sekunde. Wie weit kommt er in ei
 
 [[Klick]]
 
-**Schritt für Schritt:** Eine Minute hat 60 Sekunden, eine Stunde hat 60 Minuten. Also zweimal mal 60.
+Eine Minute hat 60 Sekunden, eine Stunde hat 60 Minuten. Also zweimal mal 60:
 
 | Zeit | Weg bei 1 m/s |
-| 1 s | 1 m |
-| 1 min = 60 s | 60 · 1 m = 60 m |
-| 1 h = 60 min | 60 · 60 m = 3600 m = **3,6 km** |
-
-> **Umrechnung:**
-> ~ 1 m/s = 3,6 km/h
-> Wer in jeder Sekunde 1 m schafft, schafft in einer Stunde 3600 m, das sind 3,6 km.
+| 1 s | [[+]] 1 m |
+| 1 min | [[+]] 60 · 1 m = 60 m |
+| 1 h | [[+]] 60 · 60 m = 3600 m |
 
 [[Klick]]
 
-**Und bei 10 m/s?** Zehnmal so schnell, also in einer Stunde zehnmal so weit: 10 · 3,6 km = 36 km. Das sind **36 km/h**.
+In einer Stunde schafft er 3600 m, das sind 3,6 km. Also:
 
-**Umgekehrt:** Ein Auto fährt mit 72 km/h. In einer Stunde schafft es 72 km = 72 000 m. Eine Stunde hat 3600 s, also schafft es in jeder Sekunde 72 000 m : 3600 = 20 m. Das sind **20 m/s**. Kürzer: 72 : 3,6 = 20.
-
-> | Umrechnung | Rechnung | Beispiel |
-> | von m/s auf km/h | mal 3,6 | 10 m/s = 36 km/h |
-> | von km/h auf m/s | durch 3,6 | 72 km/h = 20 m/s |
-> **Kontrolle:** Die Zahl bei km/h ist immer die größere.""")
-
-T('Messstation: Skalen ablesen', """**Wie lang ist der Stift genau? Kann man das überhaupt genau wissen?**
-
-[[Animation messen]]
-
-Lies ab, trag deine Ablesung ein und vergleiche. Probiere auch die Zeigerwaage. Wie oft liegst du innerhalb einer halben Skalenteilung?
+~ 1 m/s = 3,6 km/h
 
 [[Klick]]
 
-> **Jede Messung hat eine Unsicherheit.** Man liest die Skala ab und schätzt noch eine halbe Teilung dazu: Lineal mit Millimetern, also auf 0,05 cm genau. Mehr Stellen anzuschreiben wäre eine Täuschung.
-> **Mehrmals messen und mitteln:** Streuen die Werte (Handstoppuhr!), nimm den Mittelwert aus mehreren Messungen. Er ist verlässlicher als jede Einzelmessung.
+**Und 10 m/s?** Zehnmal so schnell, zehnmal so weit in jeder Stunde:
 
-> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Er lässt ohne Vorwarnung los, du greifst zu. Aus der Fallstrecke folgt die Reaktionszeit: 10 cm sind etwa 0,14 s, 20 cm etwa 0,20 s (warum, zeigt der [[Lernpfad: Freier Fall und Würfe]]). Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?""")
-
-A('Übung 1: Einheiten und Messen', ['g-vorsilben', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-gl-kmh-mc', 'ph1-gl-messen-mc'])
-
-T('Skalar und Vektor', """**Das Wiener Riesenrad dreht sich ganz gleichmäßig, jede Gondel ist mit 2,7 km/h unterwegs. Bleibt die Geschwindigkeit deiner Gondel gleich?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
+~ 10 m/s = 10 · 3,6 km/h [[+]] = 36 km/h
 
 [[Klick]]
 
-Nein! Das **Tempo** bleibt zwar gleich, aber die **Richtung** ändert sich dauernd: Links geht es hinauf, oben waagrecht dahin, rechts hinunter. Geschwindigkeit ist mehr als eine Zahl: Sie hat eine Richtung.
+**Umgekehrt: 72 km/h in m/s.** Wie weit kommt das Auto in einer Sekunde?
 
-[[Bild ph-vektor]]
+~ Δs = 72 km [[+]] = 72 000 m
+~ Δt = 1 h [[+]] = 3600 s
+~ v = [[Δs | Δt]] [[+]] = [[72 000 m | 3600 s]] [[+]] = 20 m/s
 
-| Skalar | Vektor |
-| nur eine Zahl mit Einheit | Zahl mit Einheit **und Richtung**, als Pfeil gezeichnet |
-| Masse 70 kg, Zeit 12 s, Energie | Geschwindigkeit 20 m/s nach Norden, Kraft |
+Kürzer geht es mit 3,6:
 
-> **Vektor:** Ein Pfeil. Seine Länge zeigt den Betrag, seine Richtung die Richtung der Größe. Ein Vektor ändert sich, wenn sich der Betrag **oder** die Richtung ändert.
-
-Vektoren addiert man, indem man die Pfeile aneinanderhängt: Ein Boot fährt mit 3 m/s quer über einen Fluss, der mit 4 m/s strömt. Gegenüber dem Ufer bewegt es sich schräg mit 5 m/s (das Dreieck 3-4-5).
-
-In der Physik heißt darum jede Änderung der Geschwindigkeit, auch nur der Richtung, **Beschleunigung**. Deine Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
-
-T('Bezugssystem und Massenpunkt', """**Sitzt du gerade still?** Du sitzt auf deinem Sessel, der Sessel steht im Raum. Aber die Erde dreht sich, und sie fliegt mit rund 30 km/s um die Sonne. Also: ruhst du oder bewegst du dich?
+~ 72 : 3,6 = 20
 
 [[Klick]]
 
-Beides ist richtig, je nachdem, **worauf du die Bewegung beziehst**. Im Zug ruht der Kaffeebecher auf dem Tisch für den Fahrgast, für die Person am Bahnsteig saust er mit 100 km/h vorbei.
-
-> **Bezugssystem:** Ruhe und Bewegung sind immer relativ zu einem gewählten Bezugssystem. Meist wählen wir die Erdoberfläche (den Boden, die Straße, den Bahnsteig).
-
-Damit die Beschreibung nicht zu kompliziert wird, machen wir noch eine Vereinfachung:
-
-> **Modell Massenpunkt:** Wir denken uns die ganze Masse eines Körpers in einem Punkt vereinigt und beschreiben nur die Bewegung dieses Punktes. Das passt, wenn es nur auf den Ort ankommt (Auto auf der Autobahn), nicht wenn sich der Körper dreht oder verformt (Pirouette, Salto).
-
-**Stellung nehmen:** „Die Sonne geht im Osten auf und wandert über den Himmel.“ Ist dieser Satz falsch? Begründe mit dem Bezugssystem.
+> **1 m/s = 3,6 km/h**
+> [[Skizze ph-mb-kmh]]
+> **Kontrolle:** Die Zahl bei km/h ist immer die größere.
 
 [[Klick]]
 
-Nein. Im Bezugssystem Erdoberfläche bewegt sich die Sonne tatsächlich über den Himmel. Im Bezugssystem Sonne dreht sich die Erde. Beide Beschreibungen sind richtig, die zweite ist für die Planetenbahnen viel einfacher (siehe [[Lernpfad: Weltbilder und Kepler]]).""")
+**Diese Paare begegnen dir oft.** Rechne im Kopf:
 
-A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-skalar-zuord', 'ph1-gl-bezug-mc', 'ph1-gl-massenpunkt-mc'])
+| | in m/s | in km/h |
+| Rad | 5 | [[+]] 18 |
+| Auto in der Siedlung | 10 | [[+]] 36 |
+| Auto auf der Landstraße | [[+]] 20 | 72 |
+| Auto auf der Autobahn | [[+]] 30 | 108 |""")
+
+A('Übung 1: Einheiten umrechnen', ['g-vorsilben', 'ph1-gl-kmh-linie-tab', 'ph1-gl-kmh-mc'])
+
+T('Wie genau ist eine Messung?', """**Tom läuft 20 m, fünf Freunde stoppen gleichzeitig mit der Handstoppuhr. Zeigen alle Uhren dieselbe Zeit?**
+
+[[Animation stopper]]
+
+| | Was glaubst du? |
+| A | Ja, es ist ja derselbe Lauf. |
+| B | Nein, und vier der fünf haben falsch gestoppt. |
+| C | Nein, das ist bei jeder Messung so. |
+
+[[Klick]]
+
+**C.** Niemand drückt genau im richtigen Moment. Verlässlicher als eine einzelne Uhr ist der **Mittelwert**:
+
+| | Mia | Ali | Eva | Jan | Lea |
+| t in s | [[+]] 3,4 | [[+]] 3,2 | [[+]] 3,5 | [[+]] 3,3 | [[+]] 3,6 |
+
+[[Klick]]
+
+~ Summe = (3,4 + 3,2 + 3,5 + 3,3 + 3,6) s [[+]] = 17,0 s
+~ Mittelwert = [[Summe | Anzahl]] [[+]] = [[17,0 s | 5]] [[+]] = 3,4 s
+
+[[Klick]]
+
+**Und beim Lineal? Wie lang ist dieser Bleistift?**
+
+[[Bild ph-ablesen]]
+
+| | Ablesung |
+| ganze cm | [[+]] 7 cm |
+| mm-Striche davor | [[+]] 3, also 7,3 cm |
+| dazwischen geschätzt | [[+]] eine halbe Teilung, 0,05 cm |
+| Ergebnis | [[+]] **7,35 cm** |
+
+[[Klick]]
+
+> **Jede Messung hat eine Unsicherheit.**
+> **Skala:** auf eine halbe Teilung genau schätzen, nicht mehr Stellen anschreiben.
+> **Mehrmals messen** und den Mittelwert nehmen.
+
+[[Klick]]
+
+> **Mini-Experiment, Reaktionszeit:** Dein Nachbar hält ein Lineal senkrecht, du hältst Daumen und Zeigefinger offen bei der Null. Es fällt ohne Vorwarnung, du greifst zu. Fünfmal messen, Mittelwert bilden. Wer im Kurs ist am schnellsten?
+> | gefallen um | 5 cm | 11 cm | 20 cm |
+> | Reaktionszeit | 0,10 s | 0,15 s | 0,20 s |
+> Warum das so ist, zeigt der [[Lernpfad: Freier Fall und Würfe]].""")
+
+T('Skalar und Vektor', """**Ein Riesenrad dreht sich ganz gleichmäßig, jede Gondel ist mit 2,7 km/h unterwegs. Bleibt die Geschwindigkeit von Toms Gondel gleich?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
+
+[[Animation gondelfahrt]]
+
+[[Klick]]
+
+| | links | oben | rechts | unten |
+| Tempo | [[+]] 2,7 km/h | [[+]] 2,7 km/h | [[+]] 2,7 km/h | [[+]] 2,7 km/h |
+| Richtung | [[+]] ↑ | [[+]] → | [[+]] ↓ | [[+]] ← |
+
+[[Klick]]
+
+Nein! Das **Tempo** bleibt gleich, aber die **Richtung** ändert sich dauernd. Zur Geschwindigkeit gehört beides.
+
+[[Klick]]
+
+> **Vektor:** Größe mit Betrag **und Richtung**, gezeichnet als Pfeil.
+> [[Skizze ph-vektor]]
+> **Skalar:** Größe ohne Richtung, nur Zahl mit Einheit.
+
+[[Klick]]
+
+| | Skalar oder Vektor? |
+| Masse 70 kg | [[+]] Skalar |
+| Geschwindigkeit 20 m/s nach Norden | [[+]] Vektor |
+| Zeit 12 s | [[+]] Skalar |
+| Kraft 500 N nach oben | [[+]] Vektor |
+
+[[Klick]]
+
+Ein Vektor ändert sich, wenn sich sein Betrag **oder** seine Richtung ändert. In der Physik heißt jede Änderung der Geschwindigkeit **Beschleunigung**. Toms Gondel wird also dauernd beschleunigt, obwohl sie nie schneller wird. Mehr dazu im [[Lernpfad: Kreisbewegung und Drehimpuls]].""")
+
+T('Vektoren addieren: im Boot über den Fluss', """**Tom rudert mit 3 m/s genau auf den Steg am anderen Ufer zu. Der Fluss strömt mit 4 m/s. Wo kommt er an?**
+
+[[Animation bootfluss]]
+
+[[Klick]]
+
+**Wie schnell ist das Boot gegenüber dem Ufer?** 3 + 4 = 7 stimmt nicht, denn die beiden Pfeile zeigen in verschiedene Richtungen. Man hängt sie aneinander:
+
+[[Bild ph-boot]]
+
+~ v² = 3² + 4² [[+]] = 9 + 16 [[+]] = 25
+~ v = √25 [[+]] = 5 m/s
+
+[[Klick]]
+
+> **Vektoren addieren:** Pfeile aneinanderhängen. Der Summenpfeil geht vom Anfang des ersten zur Spitze des letzten.
+> Stehen sie im rechten Winkel aufeinander, hilft der Satz des Pythagoras.
+
+[[Klick]]
+
+**Und wie weit neben dem Steg landet Tom?** Der Fluss ist 60 m breit. Quer schafft das Boot 3 m in jeder Sekunde, der Fluss trägt es 4 m in jeder Sekunde mit:
+
+~ Δt = [[60 m | 3 m/s]] [[+]] = 20 s
+~ Δs = 4 m/s · 20 s [[+]] = 80 m""")
+
+T('Bezugssystem und Massenpunkt', """**Mia sitzt im Zug, vor ihr steht ein Kaffeebecher. Bewegt sich der Becher?** Schau zuerst mit Tom vom Bahnsteig, dann mit Mia aus dem Zug.
+
+[[Animation zugblick]]
+
+[[Klick]]
+
+| | Becher | Tom |
+| Tom schaut vom Bahnsteig | [[+]] 100 km/h | [[+]] ruht |
+| Mia schaut aus dem Zug | [[+]] ruht | [[+]] 100 km/h nach hinten |
+
+[[Klick]]
+
+Beide haben recht. Es kommt darauf an, **worauf man die Bewegung bezieht**.
+
+> **Bezugssystem:** Ruhe und Bewegung gibt es nur gegenüber einem gewählten Bezugssystem. Meist wählen wir den Boden.
+
+[[Klick]]
+
+**Stellung nehmen:** „Die Sonne geht im Osten auf und wandert über den Himmel.“ Ist dieser Satz falsch?
+
+[[Klick]]
+
+Nein. Vom Erdboden aus gesehen wandert die Sonne über den Himmel, von der Sonne aus gesehen dreht sich die Erde. Für die Planetenbahnen ist die zweite Beschreibung viel einfacher (siehe [[Lernpfad: Weltbilder und Kepler]]).
+
+[[Klick]]
+
+**Noch eine Vereinfachung:** Oft reicht es zu wissen, **wo** ein Körper ist. Dann behandeln wir ihn wie einen Punkt.
+
+[[Bild ph-massenpunkt]]
+
+> **Modell Massenpunkt:** Die ganze Masse denken wir uns in einem Punkt. Das passt, wenn nur der Ort zählt, nicht wenn sich der Körper dreht oder verformt.""")
+
+A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-boot-tab', 'ph1-gl-bezug-mc', 'ph1-gl-massenpunkt-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |
-> | SI-Einheiten | m, kg, s, A, K; alle anderen daraus zusammengesetzt |
-> | Vorsilben | k 10³, M 10⁶, G 10⁹, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
+> | Basiseinheiten | m, s, kg, A, K; alle anderen daraus zusammengesetzt |
+> | Vorsilben | G 10⁹, M 10⁶, k 10³, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
 > | Tempo umrechnen | 1 m/s = 3,6 km/h: auf km/h mal 3,6, auf m/s durch 3,6 |
-> | Messen | Skala ablesen, halbe Teilung schätzen; mehrmals messen und mitteln |
-> | Skalar / Vektor | Skalar: Zahl mit Einheit (Masse, Zeit); Vektor: auch Richtung (Geschwindigkeit, Kraft) |
-> | Bezugssystem | Ruhe und Bewegung sind relativ; meist beziehen wir uns auf den Boden |
+> | Messen | halbe Teilung schätzen; mehrmals messen, Mittelwert nehmen |
+> | Skalar | nur Zahl mit Einheit (Masse, Zeit) |
+> | Vektor | Betrag und Richtung, ein Pfeil (Geschwindigkeit, Kraft) |
+> | Bezugssystem | Ruhe und Bewegung sind relativ, meist zum Boden |
 > | Massenpunkt | Modell: ganze Masse in einem Punkt, nur der Ort zählt |
 
-**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob die Gondel am Riesenrad beschleunigt wird. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
+**Rückblick:** Am Anfang hast du überlegt, ob „Das Auto fährt 80“ eine physikalische Angabe ist und ob die Geschwindigkeit der Gondel gleich bleibt. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
 **Weiter geht es** mit der ersten richtigen Bewegung: [[Lernpfad: Gleichförmig und beschleunigt]].""")
 
-A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'ph1-gl-mittelwert-tab', 'g-runden'])
+A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'g-runden'])
 
 PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
-   'Vorspann für Modul 1: physikalische Größen und SI-Einheiten, Vorsilben und Umrechnen, von m/s zu km/h, Skalen ablesen und Messunsicherheit, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 40 Minuten.', 'Bewegungen')
+   'Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['g-basis', 'ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-pk-gl-umrechnen-tab', 'ph1-pk-gl-messung-mc', 'ph1-pk-gl-mittelwert-tab', 'ph1-pk-gl-skalar-mc'], 'Bewegungen')
+PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 1: Gleichförmig und beschleunigt (Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)
@@ -567,7 +707,7 @@ Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgesc
 
 **Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.""")
 
-A('Übung 1: Freier Fall', ['ph1-fa-tab', 'ph1-fa-turm', 'ph1-fa-luft-luecke'])
+A('Übung 1: Freier Fall', ['ph1-fa-diagramm-tab', 'ph1-fa-tab', 'ph1-fa-luft-luecke'])
 
 T('Der waagrechte Wurf: zwei Münzen, ein Klimpern', """**Zwei Münzen liegen am Tischrand. Die eine schnippst du kräftig weg, die andere schubst du im selben Moment nur ganz leicht über die Kante. Welche klimpert zuerst am Boden?** Was glaubst du? Probiere es aus und **hör** genau hin.
 
@@ -708,6 +848,6 @@ A('Selbsttest', ['ph1-fa-st-paket', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
 PF('fall', 'Freier Fall und Würfe',
    'Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit Animationen in Zeitlupe. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('fall', 'Freier Fall und Würfe', ['b-fallzeit', 'ph1-pk-fa-brunnen', 'ph1-pk-fa-hoch', 'ph1-pk-fa-fallschirm', 'ph1-pk-fa-klick', 'ph1-pk-fa-wurf-tab', 'ph1-pk-fa-weitsprung'], 'Bewegungen')
+PK('fall', 'Freier Fall und Würfe', ['ph1-fa-turm', 'b-fallzeit', 'ph1-pk-fa-brunnen', 'ph1-pk-fa-hoch', 'ph1-pk-fa-fallschirm', 'ph1-pk-fa-klick', 'ph1-pk-fa-wurf-tab', 'ph1-pk-fa-weitsprung'], 'Bewegungen')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

@@ -400,7 +400,10 @@ const SK_FOTO = {
   sterntank: { k: ['▶ Zeit laufen lassen'], neben: true, t: '10-mal so viel Brennstoff, 5000-mal so viel Verbrauch: Nach 20 Millionen Jahren ist Schluss. Die Sonne schafft 10 Milliarden.' },
   sonnenleben: { k: ['▶ Zeit laufen lassen'], neben: true, t: 'Weg der Sonne: Hauptreihe, Roter Riese, Planetarischer Nebel, Weißer Zwerg.' },
   supernova: { k: ['▶ Los'], neben: true, t: 'Eisen liefert keine Energie: Der Kern stürzt zusammen, die Hülle explodiert. Übrig bleibt ein Neutronenstern.' },
-  ueberholen: { k: [], ms: 9500, t: 'Die Erde (innen) überholt den Mars. Oben: wo der Mars dabei vor den Sternen zu sehen ist. Gleiche Nummern gehören zusammen. Bei 4 bis 6 läuft er scheinbar rückwärts.' },
+  stopper: { k: ['▶ Loslaufen'], neben: true, t: 'Fünf Freunde stoppen denselben Lauf. Jeder drückt ein wenig zu früh oder zu spät, die Zeiten streuen um den Mittelwert.' },
+  gondelfahrt: { k: ['▶ Eine Runde'], neben: true, t: 'Der blaue Pfeil ist überall gleich lang (gleiches Tempo), aber er zeigt in jedem Moment woanders hin.' },
+  bootfluss: { k: ['Der Fluss strömt mit 4 m/s', '▶ Hinüber'], neben: true, t: 'Tom rudert mit 3 m/s quer zum Fluss. Weil der Fluss mit 4 m/s strömt, fährt das Boot schräg und verfehlt den Steg.' },
+  zugblick: { k: ['▶ Abfahrt'], neben: true, t: 'Tom steht am Bahnsteig: Für ihn saust der Becher mit 100 km/h vorbei. Für Mia im Zug steht er still.' },
   abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
   ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }
