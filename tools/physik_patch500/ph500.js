@@ -102,36 +102,6 @@ function phFigur(x,px,py,h,o){o=o||{};const r=h*0.11,c=o.c||'#1f4e9e',hy=py-h+r;
   x.strokeStyle='#333';x.lineWidth=1.3;x.beginPath();if(o.mund==='o')x.arc(px,hy+r*0.42,r*0.2,0,7);else if(o.mund==='traurig')x.arc(px,hy+r*0.75,r*0.35,Math.PI*1.15,Math.PI*1.85);else x.arc(px,hy+r*0.2,r*0.4,Math.PI*0.15,Math.PI*0.85);x.stroke();
   if(o.name)phT(x,o.name,px,py+16,{s:12,a:'center',c:'#555'})}
 
-/* ---------- Bewegungen 2: Der Affenschuss (Johannes 30.12., 01:57) ---------- */
-ANIM.affenschuss={unter:'Der Affenschuss: Tom zielt mit der Bananenkanone genau auf den Affen. Im Moment des Schusses lässt der Affe los. Trifft die Banane?',init(box){
-  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation Affenschuss: Bananenkanone links unten zielt auf einen Affen, der oben rechts an einem Ast hängt und beim Schuss loslässt');
-  const d=animCtl(box);let run=false,t=0,v0=12,loslassen=true,grav=true,fertig=false,erg='';const G=10,SK=46,GY=262,OX=40,KX=1,KY=1,AX=9.5,AY=4.6;
-  const ang=Math.atan2(AY-KY,AX-KX);const info=animInfo(box);
-  const neu=()=>{run=false;t=0;fertig=false;erg='';info.textContent='';sb.textContent='▶ Schuss'};
-  const sb=animBtn(d,'▶ Schuss',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
-  const d2=animCtl(box);animSlider(d2,'Abschussgeschwindigkeit',8,16,1,v0,v=>'v₀ = '+phN(v,0)+' m/s',v=>{v0=v;neu()});
-  const d3=animCtl(box);animChk(d3,'Affe lässt beim Schuss los',true,v=>{loslassen=v;neu()});animChk(d3,'Schwerkraft ausschalten (Gedankenexperiment)',false,v=>{grav=!v;neu()});
-  const g=()=>grav?G:0,ban=u=>[KX+v0*Math.cos(ang)*u,KY+v0*Math.sin(ang)*u-g()*u*u/2],affe=u=>[AX,Math.max(0.35,AY-(loslassen?g()*u*u/2:0))];
-  const PX=q=>OX+q*SK,PY=q=>GY-q*SK;
-  const affeZ=(px,py,o)=>{x.fillStyle='#8d6e63';x.beginPath();x.ellipse(px,py+14,11,14,0,0,7);x.fill();
-    x.strokeStyle='#8d6e63';x.lineWidth=4;x.beginPath();if(o.haelt){x.moveTo(px,py+4);x.lineTo(px+6,py-24)}else{x.moveTo(px,py+6);x.lineTo(px-12,py+18);x.moveTo(px,py+6);x.lineTo(px+12,py+18)}x.moveTo(px-8,py+24);x.lineTo(px-14,py+34);x.moveTo(px+8,py+24);x.lineTo(px+14,py+34);x.stroke();
-    x.fillStyle='#8d6e63';[-10,10].forEach(k=>{x.beginPath();x.arc(px+k,py-2,5,0,7);x.fill()});x.beginPath();x.arc(px,py,10,0,7);x.fill();
-    x.fillStyle='#ffe0b2';x.beginPath();x.ellipse(px,py+2,7,6,0,0,7);x.fill();x.fillStyle='#333';[-3,3].forEach(k=>{x.beginPath();x.arc(px+k,py-1,1.2,0,7);x.fill()});
-    x.strokeStyle='#333';x.lineWidth=1;x.beginPath();if(o.mund==='o')x.arc(px,py+4,1.8,0,7);else x.arc(px,py+3,3,0.2,2.9);x.stroke()};
-  animLoop(box,dt=>{if(run){t+=dt*0.35;const b=ban(t),a=affe(t);
-      if(b[0]>=a[0]-0.15){const dy=Math.abs(b[1]-a[1]);run=false;fertig=true;sb.textContent='↺ Nochmal';const fall=g()*t*t/2;
-        erg=dy<0.4?'Treffer! Banane und Affe sind in derselben Zeit gleich weit gefallen: '+phN(fall,2)+' m.':(b[1]<a[1]?'Daneben, unter dem Affen vorbei: Die Banane ist '+phN(fall,2)+' m unter die Ziellinie gefallen, der Affe hängt noch oben.':'Daneben.');info.textContent=erg+' Flugzeit '+phN(t,2)+' s.'}
-      else if(b[1]<=0.1){run=false;fertig=true;sb.textContent='↺ Nochmal';erg='Die Banane kommt nicht bis zum Affen, sie ist zu langsam. Stell v₀ höher.';info.textContent=erg}}
-    x.clearRect(0,0,560,300);x.fillStyle='#c8e6c9';x.fillRect(0,GY,560,38);x.strokeStyle='#2e7d32';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
-    x.fillStyle='#795548';x.fillRect(PX(AX)+30,PY(AY)-30,18,GY-PY(AY)+30);x.fillRect(PX(AX)-30,PY(AY)-24,80,8);x.fillStyle='#43a047';x.beginPath();x.arc(PX(AX)+40,PY(AY)-56,38,0,7);x.fill();
-    x.strokeStyle='#999';x.setLineDash([5,5]);x.lineWidth=1;x.beginPath();x.moveTo(PX(KX),PY(KY));x.lineTo(PX(AX),PY(AY));x.stroke();x.setLineDash([]);phT(x,'Ziellinie',PX(5),PY(2.9),{s:11,c:'#999'});
-    const treffer=fertig&&erg.startsWith('Treffer');phFigur(x,PX(KX)-26,GY,60,{c:'#1f4e9e',name:'Tom',mund:fertig?(treffer?'lach':'traurig'):'lach'});
-    x.save();x.translate(PX(KX),PY(KY));x.rotate(-ang);x.fillStyle='#455a64';rr(x,-8,-7,40,14,4);x.fill();x.restore();x.fillStyle='#37474f';x.beginPath();x.arc(PX(KX),PY(KY),9,0,7);x.fill();
-    x.strokeStyle='rgba(192,57,43,.5)';x.lineWidth=1.5;x.beginPath();for(let u=0;u<=t;u+=0.02){const p=ban(u);u?x.lineTo(PX(p[0]),PY(p[1])):x.moveTo(PX(p[0]),PY(p[1]))}x.stroke();
-    const b=ban(t);if(t>0){x.strokeStyle='#f9a825';x.lineWidth=5;x.beginPath();x.arc(PX(b[0]),PY(b[1])-6,9,0.3,2.8);x.stroke()}
-    const a=affe(t);affeZ(PX(a[0]),PY(a[1])-14,{haelt:t===0||!loslassen,mund:treffer?'o':'lach'});
-    phT(x,'Stoppuhr: '+phN(t,2)+' s',380,30,{s:16,b:1});if(t===0)phT(x,'Was glaubst du: auf den Affen zielen, darüber oder darunter?',40,30,{s:13,c:'#777'})})}};
-
 /* ---------- Kräfte 1: Wagen mit konstanter Zugkraft (F = m · a) ---------- */
 ANIM.kraftwagen={unter:'Messstation: Ein Wagen wird mit konstanter Kraft gezogen. Miss die Zeit bis zur Lichtschranke bei 1 m und berechne a = 2 · s / t². Ändere dann Kraft und Masse.',init(box){
   const {c,x}=animCanvas(box,560,250);c.setAttribute('aria-label','Simulation: Wagen auf einer 2-Meter-Schiene wird mit einstellbarer Kraft gezogen; Stoppuhr, Lichtschranke bei 1 m, einstellbare Masse');

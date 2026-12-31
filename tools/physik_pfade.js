@@ -1528,9 +1528,8 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Geschwindigkeit",
     "aufgaben": [
-     "g-kmh",
-     "b-mittelv",
-     "ph1-bw-bolt-tab"
+     "ph1-bw-botin-tab",
+     "g-kmh"
     ]
    },
    {
@@ -1647,7 +1646,7 @@
    {
     "typ": "text",
     "titel": "Der Affenschuss",
-    "text": "**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus, auch mit ausgeschalteter Schwerkraft.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\nSie trifft immer, wenn sie schnell genug ist.\n\n[[Klick]]\n\n| | Banane | Affe |\n| ohne Schwerkraft | [[+]] fliegt gerade zum Affen | [[+]] bleibt am Ast |\n| mit Schwerkraft | [[+]] fällt um g · t²/2 unter die Ziellinie | [[+]] fällt um g · t²/2 unter den Ast |\n\n[[Klick]]\n\nBeide fallen in derselben Zeit um dasselbe Stück. Das ist wieder das **Unabhängigkeitsprinzip**.\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
+    "text": "**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\n| | schnelle Banane | langsame Banane |\n| Flugzeit | [[+]] 1 s | [[+]] 1,6 s |\n| Banane fällt unter die Ziellinie | [[+]] 5 m | [[+]] 12,8 m |\n| Affe fällt unter den Ast | [[+]] 5 m | [[+]] 12,8 m |\n\n[[Klick]]\n\nSie trifft immer, solange sie nicht vorher am Boden landet. Beide fallen in derselben Zeit um dasselbe Stück:\n\n~ s = [[g · t² | 2]]\n\n[[Klick]]\n\nDas ist wieder das **Unabhängigkeitsprinzip**: Ohne Schwerkraft flöge die Banane gerade zum Affen, und der bliebe am Ast.\n\n[[Klick]]\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",
@@ -1667,7 +1666,7 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-fa-st-paket",
+     "ph1-fa-st-bahn-tab",
      "ph1-fa-st-mond",
      "ph1-fa-st-stellung"
     ]

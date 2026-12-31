@@ -111,6 +111,7 @@
   "thema": "Bewegungen",
   "beschr": "Passt zum Lernpfad „Gleichförmig und beschleunigt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-bw-bolt-tab",
    "ph1-pk-bw-radweg",
    "ph1-pk-bw-mondlaser",
    "ph1-pk-bw-luecke",
@@ -137,7 +138,8 @@
    "ph1-pk-fa-fallschirm",
    "ph1-pk-fa-klick",
    "ph1-pk-fa-wurf-tab",
-   "ph1-pk-fa-weitsprung"
+   "ph1-pk-fa-weitsprung",
+   "ph1-fa-st-paket"
   ]
  },
  {

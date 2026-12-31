@@ -1939,6 +1939,11 @@ const BANK=[
    Konzeptfragen mit typischen Fehlvorstellungen als Distraktoren, „Stellung nehmen“-Aufgaben mit Begründungen. */
 
 /* --- Bewegungen 1: Gleichförmig und beschleunigt --- */
+{id:'ph1-bw-botin-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Radbotin mit Pizza',text:'Mia bringt mit dem Rad eine Pizza zu einem Kunden. Unterwegs steht sie bei einer roten Ampel. Lies aus dem Weg-Zeit-Diagramm ab.',
+ graph:{x:'t in s',y:'s in m',xmax:40,ymax:200,xstep:5,ystep:20,kurven:[{p:[[0,0],[10,80],[20,80],[40,200]],farbe:'#d35400'}]},
+ tab:[['Frage','Wert'],['v vor der Ampel in m/s','?8'],['Wartezeit an der Ampel in s','?10'],['v nach der Ampel in m/s','?6'],['mittlere Geschwindigkeit der ganzen Fahrt in m/s','?5']],gen:[0.2,0.3,0.2,0.2],fol:{},
+ fe:{1:[['20','Sie steht von 10 s bis 20 s.']],2:[['5','Das wäre 200 : 40, die ganze Fahrt. Gesucht ist Δs : Δt nur für das letzte Stück: 120 m in 20 s.'],['10','Δs ist 200 m − 80 m = 120 m.']],3:[['7','Nicht den Mittelwert der beiden Geschwindigkeiten nehmen: ganzer Weg durch ganze Zeit.'],['6.67','Die Wartezeit gehört zur Fahrzeit dazu: 200 : 40.']]},
+ hint:'v = Δs : Δt. Lies für jedes Stück beide Differenzen ab.',lsg:'Vor der Ampel: 80 m in 10 s, also 8 m/s. Sie wartet 10 s. Danach: Δs = 200 m − 80 m = 120 m, Δt = 40 s − 20 s = 20 s, also 6 m/s. Ganze Fahrt: 200 m : 40 s = 5 m/s.'},
 {id:'ph1-bw-bolt-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Zwischenzeiten auswerten',text:'Usain Bolt lief 2009 die 100 m in 9,6 s (gerundet). Die Tabelle zeigt gerundete Zwischenzeiten. Berechne für die angegebenen Abschnitte die mittlere Geschwindigkeit in m/s (auf eine Dezimalstelle).\n| Marke in m | 0 | 20 | 40 | 60 | 80 | 100 |\n| Zeit in s | 0 | 2,9 | 4,6 | 6,3 | 7,9 | 9,6 |',
  tab:[['Abschnitt','Weg Δs','Zeit Δt','v = Δs/Δt'],['0 m bis 20 m','20 m','2,9 s','?6,9'],['60 m bis 80 m','20 m','?1,6','?12,5'],['ganze Strecke','100 m','9,6 s','?10,4']],gen:0.15,fol:{2:'20/c1'},
  fe:{0:[['58','Du hast multipliziert. Geschwindigkeit ist Weg durch Zeit: 20 : 2,9.']],1:[['7.9','Δt ist die Zeit zwischen den beiden Marken: 7,9 s − 6,3 s.']],2:[['32','Du hast multipliziert. Teile 20 m durch 1,6 s.']],3:[['960','Du hast multipliziert. Teile 100 m durch 9,6 s.']]},
@@ -2004,6 +2009,11 @@ const BANK=[
  opts:['Bei 45° fliegt er am weitesten; 30° und 60° geben dieselbe Weite.','Je steiler der Abwurf, desto weiter fliegt der Ball.','Je flacher der Abwurf, desto weiter fliegt der Ball.','Die Wurfweite hängt nur von der Geschwindigkeit ab, nicht vom Winkel.'],
  fb:['','Bei steilem Abwurf fliegt der Ball zwar lang, aber kaum nach vorne. Am weitesten kommt er bei 45°.','Bei flachem Abwurf ist die Flugzeit kurz, der Ball ist schnell am Boden. Am weitesten kommt er bei 45°.','Bei gleicher Geschwindigkeit hängt die Weite stark vom Winkel ab: bei 45° am größten, bei 30° und 60° gleich, bei 90° null.'],
  hint:'Vergleiche in der Animation 30°, 45° und 60°.',lsg:'Ohne Luftwiderstand ist die Wurfweite bei 45° am größten. Winkel, die gleich weit von 45° entfernt sind (30° und 60°), ergeben dieselbe Weite.'},
+{id:'ph1-fa-st-bahn-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Die Möwe und der Fisch',text:'Eine Möwe fliegt waagrecht übers Meer, da rutscht ihr der Fisch aus dem Schnabel. Das Diagramm zeigt die Bahn des Fisches (ohne Luftwiderstand, g = 10 m/s²). Lies ab und rechne.',
+ graph:{x:'waagrecht in m',y:'Höhe in m',xmax:20,ymax:25,xstep:2,ystep:5,kurven:[{f:'20-5*(x/8)^2',von:0,bis:16,farbe:'#d35400'}]},
+ tab:[['Frage','Wert'],['Wie hoch fliegt die Möwe? (in m)','?20'],['Wie weit kommt der Fisch waagrecht? (in m)','?16'],['Wie lange fällt er? (in s)','?2'],['Wie schnell fliegt die Möwe? (in m/s)','?8']],gen:[0.5,0.4,0.05,0.3],fol:{2:'sqrt(c0/5)',3:'c1/c2'},
+ fe:{2:[['4','20 = 5 · t² gibt t² = 4. Zieh noch die Wurzel.'],['1.6','Die Fallzeit hängt nur von der Höhe ab: 20 = 5 · t².']],3:[['32','Du hast multipliziert. Geschwindigkeit ist Weg durch Zeit: 16 : 2.'],['20','Das ist die Geschwindigkeit nach unten beim Aufprall. Gefragt ist die waagrechte.']]},
+ hint:'Zuerst die Fallzeit aus der Höhe: h = 5 · t². Waagrecht gilt v = s : t.',lsg:'Höhe 20 m, Weite 16 m. 20 = 5 · t², also t² = 4 und t = 2 s. Waagrecht bleibt der Fisch gleich schnell wie die Möwe: v = 16 m : 2 s = 8 m/s.'},
 {id:'ph1-fa-st-paket',m:1,th:'Bewegungen',ti:'Hilfspaket aus dem Flugzeug',text:'Ein Flugzeug fliegt waagrecht mit {v} m/s in {h} m Höhe und soll ein Hilfspaket abwerfen. Wie viele Meter vor dem Ziel muss das Paket losgelassen werden? (g = 10 m/s², kein Luftwiderstand)',vars:{h:{w:[80,125]},v:{w:[50,60]}},f:'v*sqrt(2*h/10)',u:'m',
  hint:'Das Paket fliegt waagrecht mit dem Tempo des Flugzeugs weiter. Wie lange fällt es?',lsg:'Fallzeit: {h} = 5 · t², t = √{=h/5} = {=sqrt(h/5)} s. In dieser Zeit kommt das Paket {v} · {=sqrt(h/5)} = {=ERG} m weit.',err:[['v*sqrt(h/10)','Aus h = g · t² : 2 folgt t = √(2 · h : g). Der Faktor 2 fehlt.'],['v*2*h/10','Zieh bei der Fallzeit noch die Wurzel.'],['sqrt(2*h/10)','Das ist die Fallzeit. Multipliziere noch mit der Geschwindigkeit.']]},
 {id:'ph1-fa-st-mond',m:1,th:'Bewegungen',ti:'Fall am Mond',text:'Am Mond ist die Fallbeschleunigung nur 1,6 m/s². Ein Astronaut lässt einen Hammer aus {h} m Höhe fallen. Wie lange dauert der Fall?',vars:{h:{w:[5,20,45]}},f:'sqrt(2*h/1.6)',u:'s',
@@ -5691,9 +5701,8 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "typ": "aufgaben",
     "titel": "Übung 1: Geschwindigkeit",
     "aufgaben": [
-     "g-kmh",
-     "b-mittelv",
-     "ph1-bw-bolt-tab"
+     "ph1-bw-botin-tab",
+     "g-kmh"
     ]
    },
    {
@@ -5810,7 +5819,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Der Affenschuss",
-    "text": "**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus, auch mit ausgeschalteter Schwerkraft.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\nSie trifft immer, wenn sie schnell genug ist.\n\n[[Klick]]\n\n| | Banane | Affe |\n| ohne Schwerkraft | [[+]] fliegt gerade zum Affen | [[+]] bleibt am Ast |\n| mit Schwerkraft | [[+]] fällt um g · t²/2 unter die Ziellinie | [[+]] fällt um g · t²/2 unter den Ast |\n\n[[Klick]]\n\nBeide fallen in derselben Zeit um dasselbe Stück. Das ist wieder das **Unabhängigkeitsprinzip**.\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
+    "text": "**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.\n\n[[Animation affenschuss]]\n\n[[Klick]]\n\n| | schnelle Banane | langsame Banane |\n| Flugzeit | [[+]] 1 s | [[+]] 1,6 s |\n| Banane fällt unter die Ziellinie | [[+]] 5 m | [[+]] 12,8 m |\n| Affe fällt unter den Ast | [[+]] 5 m | [[+]] 12,8 m |\n\n[[Klick]]\n\nSie trifft immer, solange sie nicht vorher am Boden landet. Beide fallen in derselben Zeit um dasselbe Stück:\n\n~ s = [[g · t² | 2]]\n\n[[Klick]]\n\nDas ist wieder das **Unabhängigkeitsprinzip**: Ohne Schwerkraft flöge die Banane gerade zum Affen, und der bliebe am Ast.\n\n[[Klick]]\n\nWie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",
@@ -5830,7 +5839,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "ph1-fa-st-paket",
+     "ph1-fa-st-bahn-tab",
      "ph1-fa-st-mond",
      "ph1-fa-st-stellung"
     ]
@@ -8069,6 +8078,7 @@ const PK_VORLAGEN=/*PAKETE*/[
   "thema": "Bewegungen",
   "beschr": "Passt zum Lernpfad „Gleichförmig und beschleunigt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
   "aufgaben": [
+   "ph1-bw-bolt-tab",
    "ph1-pk-bw-radweg",
    "ph1-pk-bw-mondlaser",
    "ph1-pk-bw-luecke",
@@ -8095,7 +8105,8 @@ const PK_VORLAGEN=/*PAKETE*/[
    "ph1-pk-fa-fallschirm",
    "ph1-pk-fa-klick",
    "ph1-pk-fa-wurf-tab",
-   "ph1-pk-fa-weitsprung"
+   "ph1-pk-fa-weitsprung",
+   "ph1-fa-st-paket"
   ]
  },
  {
@@ -16259,36 +16270,6 @@ function phFigur(x,px,py,h,o){o=o||{};const r=h*0.11,c=o.c||'#1f4e9e',hy=py-h+r;
   x.strokeStyle='#333';x.lineWidth=1.3;x.beginPath();if(o.mund==='o')x.arc(px,hy+r*0.42,r*0.2,0,7);else if(o.mund==='traurig')x.arc(px,hy+r*0.75,r*0.35,Math.PI*1.15,Math.PI*1.85);else x.arc(px,hy+r*0.2,r*0.4,Math.PI*0.15,Math.PI*0.85);x.stroke();
   if(o.name)phT(x,o.name,px,py+16,{s:12,a:'center',c:'#555'})}
 
-/* ---------- Bewegungen 2: Der Affenschuss (Johannes 30.12., 01:57) ---------- */
-ANIM.affenschuss={unter:'Der Affenschuss: Tom zielt mit der Bananenkanone genau auf den Affen. Im Moment des Schusses lässt der Affe los. Trifft die Banane?',init(box){
-  const {c,x}=animCanvas(box,560,300);c.setAttribute('aria-label','Simulation Affenschuss: Bananenkanone links unten zielt auf einen Affen, der oben rechts an einem Ast hängt und beim Schuss loslässt');
-  const d=animCtl(box);let run=false,t=0,v0=12,loslassen=true,grav=true,fertig=false,erg='';const G=10,SK=46,GY=262,OX=40,KX=1,KY=1,AX=9.5,AY=4.6;
-  const ang=Math.atan2(AY-KY,AX-KX);const info=animInfo(box);
-  const neu=()=>{run=false;t=0;fertig=false;erg='';info.textContent='';sb.textContent='▶ Schuss'};
-  const sb=animBtn(d,'▶ Schuss',()=>{if(fertig)neu();run=true;sb.textContent='❚❚ läuft'});animBtn(d,'↺ Neu',neu);
-  const d2=animCtl(box);animSlider(d2,'Abschussgeschwindigkeit',8,16,1,v0,v=>'v₀ = '+phN(v,0)+' m/s',v=>{v0=v;neu()});
-  const d3=animCtl(box);animChk(d3,'Affe lässt beim Schuss los',true,v=>{loslassen=v;neu()});animChk(d3,'Schwerkraft ausschalten (Gedankenexperiment)',false,v=>{grav=!v;neu()});
-  const g=()=>grav?G:0,ban=u=>[KX+v0*Math.cos(ang)*u,KY+v0*Math.sin(ang)*u-g()*u*u/2],affe=u=>[AX,Math.max(0.35,AY-(loslassen?g()*u*u/2:0))];
-  const PX=q=>OX+q*SK,PY=q=>GY-q*SK;
-  const affeZ=(px,py,o)=>{x.fillStyle='#8d6e63';x.beginPath();x.ellipse(px,py+14,11,14,0,0,7);x.fill();
-    x.strokeStyle='#8d6e63';x.lineWidth=4;x.beginPath();if(o.haelt){x.moveTo(px,py+4);x.lineTo(px+6,py-24)}else{x.moveTo(px,py+6);x.lineTo(px-12,py+18);x.moveTo(px,py+6);x.lineTo(px+12,py+18)}x.moveTo(px-8,py+24);x.lineTo(px-14,py+34);x.moveTo(px+8,py+24);x.lineTo(px+14,py+34);x.stroke();
-    x.fillStyle='#8d6e63';[-10,10].forEach(k=>{x.beginPath();x.arc(px+k,py-2,5,0,7);x.fill()});x.beginPath();x.arc(px,py,10,0,7);x.fill();
-    x.fillStyle='#ffe0b2';x.beginPath();x.ellipse(px,py+2,7,6,0,0,7);x.fill();x.fillStyle='#333';[-3,3].forEach(k=>{x.beginPath();x.arc(px+k,py-1,1.2,0,7);x.fill()});
-    x.strokeStyle='#333';x.lineWidth=1;x.beginPath();if(o.mund==='o')x.arc(px,py+4,1.8,0,7);else x.arc(px,py+3,3,0.2,2.9);x.stroke()};
-  animLoop(box,dt=>{if(run){t+=dt*0.35;const b=ban(t),a=affe(t);
-      if(b[0]>=a[0]-0.15){const dy=Math.abs(b[1]-a[1]);run=false;fertig=true;sb.textContent='↺ Nochmal';const fall=g()*t*t/2;
-        erg=dy<0.4?'Treffer! Banane und Affe sind in derselben Zeit gleich weit gefallen: '+phN(fall,2)+' m.':(b[1]<a[1]?'Daneben, unter dem Affen vorbei: Die Banane ist '+phN(fall,2)+' m unter die Ziellinie gefallen, der Affe hängt noch oben.':'Daneben.');info.textContent=erg+' Flugzeit '+phN(t,2)+' s.'}
-      else if(b[1]<=0.1){run=false;fertig=true;sb.textContent='↺ Nochmal';erg='Die Banane kommt nicht bis zum Affen, sie ist zu langsam. Stell v₀ höher.';info.textContent=erg}}
-    x.clearRect(0,0,560,300);x.fillStyle='#c8e6c9';x.fillRect(0,GY,560,38);x.strokeStyle='#2e7d32';x.lineWidth=2;x.beginPath();x.moveTo(0,GY);x.lineTo(560,GY);x.stroke();
-    x.fillStyle='#795548';x.fillRect(PX(AX)+30,PY(AY)-30,18,GY-PY(AY)+30);x.fillRect(PX(AX)-30,PY(AY)-24,80,8);x.fillStyle='#43a047';x.beginPath();x.arc(PX(AX)+40,PY(AY)-56,38,0,7);x.fill();
-    x.strokeStyle='#999';x.setLineDash([5,5]);x.lineWidth=1;x.beginPath();x.moveTo(PX(KX),PY(KY));x.lineTo(PX(AX),PY(AY));x.stroke();x.setLineDash([]);phT(x,'Ziellinie',PX(5),PY(2.9),{s:11,c:'#999'});
-    const treffer=fertig&&erg.startsWith('Treffer');phFigur(x,PX(KX)-26,GY,60,{c:'#1f4e9e',name:'Tom',mund:fertig?(treffer?'lach':'traurig'):'lach'});
-    x.save();x.translate(PX(KX),PY(KY));x.rotate(-ang);x.fillStyle='#455a64';rr(x,-8,-7,40,14,4);x.fill();x.restore();x.fillStyle='#37474f';x.beginPath();x.arc(PX(KX),PY(KY),9,0,7);x.fill();
-    x.strokeStyle='rgba(192,57,43,.5)';x.lineWidth=1.5;x.beginPath();for(let u=0;u<=t;u+=0.02){const p=ban(u);u?x.lineTo(PX(p[0]),PY(p[1])):x.moveTo(PX(p[0]),PY(p[1]))}x.stroke();
-    const b=ban(t);if(t>0){x.strokeStyle='#f9a825';x.lineWidth=5;x.beginPath();x.arc(PX(b[0]),PY(b[1])-6,9,0.3,2.8);x.stroke()}
-    const a=affe(t);affeZ(PX(a[0]),PY(a[1])-14,{haelt:t===0||!loslassen,mund:treffer?'o':'lach'});
-    phT(x,'Stoppuhr: '+phN(t,2)+' s',380,30,{s:16,b:1});if(t===0)phT(x,'Was glaubst du: auf den Affen zielen, darüber oder darunter?',40,30,{s:13,c:'#777'})})}};
-
 /* ---------- Kräfte 1: Wagen mit konstanter Zugkraft (F = m · a) ---------- */
 ANIM.kraftwagen={unter:'Messstation: Ein Wagen wird mit konstanter Kraft gezogen. Miss die Zeit bis zur Lichtschranke bei 1 m und berechne a = 2 · s / t². Ändere dann Kraft und Masse.',init(box){
   const {c,x}=animCanvas(box,560,250);c.setAttribute('aria-label','Simulation: Wagen auf einer 2-Meter-Schiene wird mit einstellbarer Kraft gezogen; Stoppuhr, Lichtschranke bei 1 m, einstellbare Masse');
@@ -18417,6 +18398,20 @@ ANIM.zugblick={unter:'Mia sitzt im Zug, Tom steht am Bahnsteig. Dieselbe Fahrt, 
     if(!fertig&&t)s+=k?phPf(tx-18,200,tx-74,200,PH_V,5):phPf(zx+222,96,zx+278,96,PH_V,5);
     return[phAnz(2,166,'Becher',k?'0':'100','km/h',PH_V)+phAnz(176,152,'Tom',k?'100':'0','km/h','#a04000')+phAb(26,s),k?'Aus dem Zug gesehen steht der Becher still, Tom und der Bahnsteig fahren mit 100 Kilometer pro Stunde nach hinten.':'Vom Bahnsteig aus gesehen fährt der Becher mit 100 Kilometer pro Stunde vorbei, Tom ruht.']},
   text(t,fertig){return k?(fertig?['Für Mia ruht der Becher','Tom, Bäume und Bahnsteig sind nach hinten gesaust.']:['Mia schaut aus dem Zug','Der Becher steht vor ihr. Und Tom?']):(fertig?['Für Tom ist der Becher vorbeigesaust','Und wie sieht Mia dieselbe Fahrt?']:['Tom steht am Bahnsteig','Was macht der Becher im Zug?'])}})}};
+/* ---------- Affenschuss (31.12.2026): Banane und Affe fallen in derselben Zeit um dasselbe Stück ---------- */
+ANIM.affenschuss={unter:'Tom zielt mit der Bananenkanone genau auf den Affen. Im Moment des Schusses lässt der Affe los. Grün: um wie viel jeder schon gefallen ist.',init(box){
+  let k=0;const M=[56,180],A=[282,70],TF=[1,1.6,1],GY=228;
+  const affe=(x,y,h,o)=>{const c='#8d6e63';return svgL(x-4,y+30,x-10,y+42,c,4.5)+svgL(x+4,y+30,x+10,y+42,c,4.5)+`<path d="M${f1(x+9)} ${f1(y+28)} q14 6 10 -10" fill="none" stroke="${c}" stroke-width="3"/>`+(h?svgL(x-7,y+12,x-7,y-20,c,4.5)+svgL(x+7,y+12,x+7,y-20,c,4.5):svgL(x-6,y+14,x-19,y+(o==='o'?4:20),c,4.5)+svgL(x+6,y+14,x+17,y+(o==='o'?4:20),c,4.5))+`<ellipse cx="${f1(x)}" cy="${f1(y+21)}" rx="10" ry="13" fill="${c}"/><circle cx="${f1(x-10)}" cy="${f1(y-1)}" r="4.5" fill="${c}"/><circle cx="${f1(x+10)}" cy="${f1(y-1)}" r="4.5" fill="${c}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="10.5" fill="${c}"/><ellipse cx="${f1(x)}" cy="${f1(y+2)}" rx="7.4" ry="6.4" fill="#ffe0b2"/><circle cx="${f1(x-3)}" cy="${f1(y-1)}" r="1.3" fill="#222"/><circle cx="${f1(x+3)}" cy="${f1(y-1)}" r="1.3" fill="#222"/>`+(o==='o'?`<circle cx="${f1(x)}" cy="${f1(y+5)}" r="2" fill="#222"/>`:`<path d="M${f1(x-3)} ${f1(y+3.6)} q3 3 6 0" fill="none" stroke="#222" stroke-width="1.3"/>`)};
+  const ban=(x,y)=>`<path d="M${f1(x-9)} ${f1(y-5)} q9 13 19 1 q-3 14 -13 11 q-7 -3 -6 -12 Z" fill="#f4d03f" stroke="#7d6608" stroke-width="1.5"/>`;
+  phSzene(box,{h:280,T:()=>TF[k],tempo:.32,start:'▶ Schuss',akt:0,wahl:[['schnelle Banane',()=>{k=0}],['langsame Banane',()=>{k=1}],['ohne Schwerkraft',()=>{k=2}]],mal(t,fertig){const f=q=>k===2?0:50*q*q,P=q=>[M[0]+(A[0]-M[0])*q/TF[k],M[1]+(A[1]-M[1])*q/TF[k]],n=k===1?.4:.25;let s=phRe(0,0,360,GY,'#eaf4fb')+phRe(0,GY,360,26,'#a9cf8f')+phRe(318,30,18,GY-30,'#795548')+svgL(260,48,326,40,'#795548',8)+`<circle cx="336" cy="32" r="29" fill="#58a55c"/>`;
+    s+=svgL(...M,...A,'#7f8c8d',1.8,'6 5')+svgT(150,116,'Ziellinie',{s:14,a:'end',c:'#566573'});
+    if(t>0){let d='';for(let q=0;q<=t+1e-9;q+=t/30){const p=P(q);d+=(d?' L':'M')+f1(p[0])+' '+f1(p[1]+f(q))}s+=`<path d="${d}" fill="none" stroke="#d35400" stroke-width="2.6"/>`}
+    for(let q=n;q<t-.02;q+=n){const p=P(q);if(k<2)s+=svgL(p[0],p[1],p[0],p[1]+f(q),PH_G,3);s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1]+f(q))}" r="4" fill="#d35400"/>`}
+    const p=P(t),b=[p[0],p[1]+f(t)],a=A[1]+f(t);if(k<2&&t>0){s+=phPf(A[0]+27,A[1],A[0]+27,a,PH_G,4)+svgL(A[0]+12,A[1],A[0]+33,A[1],PH_G,1.6);if(!fertig)s+=phPf(p[0],p[1],b[0],b[1],PH_G,4)}
+    s+=phTomS(24,GY+8,1.05,{arme:fertig?[[-13,-13],[13,-13]]:[[-9,10],[15,-3]]})+`<g transform="translate(${M[0]} ${M[1]}) rotate(${f1(-Math.atan2(M[1]-A[1],A[0]-M[0])*57.3)})"><rect x="-22" y="-9" width="42" height="18" rx="5" fill="#566573" stroke="#2c3e50" stroke-width="1.6"/></g>`+svgL(M[0]-4,M[1]+6,M[0]-12,GY,'#2c3e50',4)+svgL(M[0]-4,M[1]+6,M[0]+8,GY,'#2c3e50',4);
+    s+=affe(A[0],a,t===0||k===2,t>0&&k<2&&!fertig?'o':'');if(t>0||k===9)s+=ban(b[0]-(fertig?16:0),b[1]+(fertig?6:0));if(fertig)s+=svgT(k===2?240:250,k===2?a-22:k?a+16:a+34,'Mahlzeit!',{s:15,b:1,a:'end',c:'#4a235a',bg:'#eaf4fb'});
+    const z=f(t)/10;return[phAnz(2,70,'t',phZ1(t),'s','#333')+phAnz(78,140,'Banane fällt',phZ1(z),'m','#a04000',12.5)+phAnz(224,120,'Affe fällt',phZ1(z),'m',PH_G,12.5)+phAb(26,s),k===2?'Ohne Schwerkraft fliegt die Banane gerade zum Affen, der am Ast bleibt.':`Banane und Affe fallen in derselben Zeit um dasselbe Stück: nach ${phZ1(t)} Sekunden ${phZ1(z)} Meter. Die Banane trifft.`]},
+  text(t,fertig){return!t?(k===2?['Und wenn es keine Schwerkraft gäbe?','Dann fällt niemand, weder der Affe noch die Banane.']:['Der Affe lässt beim Schuss los','Trifft die Banane, fliegt sie drüber oder drunter?']):fertig?(k===2?['Treffer, ganz ohne Bogen','Die Banane fliegt gerade, der Affe hängt am Ast.']:k?['Treffer, nur weiter unten','Länger unterwegs, also sind beide tiefer gefallen.']:['Treffer!','Banane und Affe sind um dasselbe Stück gefallen.']):(k===2?['Die Banane bleibt auf der Ziellinie','Nichts zieht sie nach unten.']:['Beide fallen gleichzeitig','Vergleiche die beiden grünen Pfeile.'])}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -19216,7 +19211,7 @@ const BILDER={
  'ph-taukurve':{alt:'Diagramm: Zeitdehnungsfaktor Tau in Abhängigkeit von der Geschwindigkeit. Bis 0,3 c fast 1, bei 0,6 c und 0,8 c markierte Punkte, bei c fällt die Kurve auf null.',w:400,h:232,mw:480,dneben:true,svg(){const X=v=>52+v*310,Y=v=>194-v*160;let s=svgT(4,18,'τ',{s:18,b:1,c:'#1f4e9e'});for(const v of[0,.2,.4,.6,.8,1])s+=svgL(X(v),194,X(v),34,'#e3e6ea',1.2)+svgL(52,Y(v),362,Y(v),'#e3e6ea',1.2)+svgT(X(v),212,v===0?'0':String(v).replace('.',','),{s:14,a:'middle',c:'#333'})+(v?svgT(46,Y(v)+5,String(v).replace('.',','),{s:14,a:'end',c:'#333'}):'');s+=phPf(52,194,386,194,'#222',1.6)+phPf(52,194,52,16,'#222',1.6)+svgT(394,228,'v in c',{s:15,b:1,a:'end',c:'#1f4e9e'});let P=[];for(let i=0;i<=100;i++){const v=Math.sin(i*Math.PI/200);P.push([X(v),Y(Math.sqrt(Math.max(0,1-v*v)))])}s+=phZug(P,'#1f4e9e',3.6);for(const v of[.6,.8]){const u=Math.sqrt(1-v*v);s+=svgL(X(v),194,X(v),Y(u),'#d35400',2,'5 4')+svgL(52,Y(u),X(v),Y(u),'#d35400',2,'5 4')+`<circle cx="${X(v)}" cy="${Y(u)}" r="5.6" fill="#d35400"/>`}return s}},
  'ph-laenge':{alt:'Oben ein Raumschiff in Ruhe mit der Länge L. Unten dasselbe Raumschiff im Flug: gleich hoch, aber in Flugrichtung kürzer, Länge L Strich.',w:310,h:178,mw:340,svg(){return phRak(176,34,190,36,'#ecf0f1',0)+maszPf(81,66,271,66,'#d35400')+svgT(176,84,'L',{s:18,b:1,a:'middle',c:'#a04000'})+phRak(176,122,130,36,'#ecf0f1',1)+maszPf(111,154,241,154,'#d35400')+svgT(176,173,'L′',{s:18,b:1,a:'middle',c:'#a04000'})+svgT(4,18,'in Ruhe',{s:14.5,b:1})+svgT(4,108,'im Flug',{s:14.5,b:1})+phPf(254,122,300,122,'#1f4e9e',4)+svgT(276,112,'v',{s:17,b:1,a:'middle',c:'#1f4e9e'})}},
  'ph-gramm':{alt:'Links eine Büroklammer mit 1 Gramm Masse, Pfeil, rechts viele kleine Häuser.',w:400,h:130,mw:480,dneben:true,svg(){let s=`<path d="M40 40 l0 40 a14 14 0 0 0 28 0 l0 -50 a9 9 0 0 0 -18 0 l0 44 a4 4 0 0 0 8 0 l0 -34" fill="none" stroke="#1f4e9e" stroke-width="4" stroke-linecap="round"/>`+svgT(54,122,'1 g',{s:17,b:1,a:'middle'})+phPf(88,58,150,58,'#c0392b',5)+svgT(118,46,'· c²',{s:17,b:1,a:'middle',c:'#c0392b'});for(let i=0;i<24;i++){const x=172+(i%8)*28,y=26+Math.floor(i/8)*28;s+=phRe(x,y-6,17,13,'#f5cba7',' stroke="#784212" stroke-width="1"')+`<path d="M${x-3} ${y-6} l11.5 -10 l11.5 10 Z" fill="#a04000"/>`+phRe(x+6,y-1,5,8,'#f4d03f')}return s+svgT(280,122,'Strom für sehr viele Häuser',{s:15,b:1,a:'middle'})}},
- 'ph-ereignis':{alt:'Ein schwarzer Kreis mit dem Radius r_S um die Masse in der Mitte. Ein Lichtstrahl weit draußen wird abgelenkt, einer knapp außerhalb kommt gerade noch weg, einer von innen kehrt um.',w:320,h:190,mw:350,svg(){let s=phRe(0,0,320,190,'#0b1330',' rx="10"')+`<circle cx="130" cy="104" r="52" fill="#000" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 5"/>`+`<circle cx="130" cy="104" r="4" fill="#fff"/>`+phPf(130,104,178,86,'#f5b041',2.6)+svgT(146,86,'r_S',{s:17,b:1,c:'#f5b041'});s+=`<path d="M10 22 Q130 26 300 66" fill="none" stroke="#f4d03f" stroke-width="3"/>`+phPf(284,62,304,67,'#f4d03f',3)+`<path d="M120 122 Q152 158 160 122" fill="none" stroke="#f4d03f" stroke-width="3"/>`+phPf(159,128,160,114,'#f4d03f',3);return s+svgT(214,48-14,'Licht kommt weg',{s:14.5,b:1,a:'middle',c:'#f9e79f'})+svgT(196,130,'Ereignishorizont',{s:14.5,b:1,c:'#f5b041'})+svgT(196,150,'von innen kommt',{s:14.5,c:'#fff'})+svgT(196,168,'nichts heraus',{s:14.5,c:'#fff'})}},
+ 'ph-ereignis':{alt:'Ein schwarzer Kreis mit dem Radius r_S um die Masse in der Mitte. Ein Lichtstrahl weit draußen wird abgelenkt, einer knapp außerhalb kommt gerade noch weg, einer von innen kehrt um.',w:320,h:190,mw:287,svg(){let s=phRe(0,0,320,190,'#0b1330',' rx="10"')+`<circle cx="130" cy="104" r="52" fill="#000" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 5"/>`+`<circle cx="130" cy="104" r="4" fill="#fff"/>`+phPf(130,104,178,86,'#f5b041',2.6)+svgT(146,86,'r_S',{s:17,b:1,c:'#f5b041'});s+=`<path d="M10 22 Q130 26 300 66" fill="none" stroke="#f4d03f" stroke-width="3"/>`+phPf(284,62,304,67,'#f4d03f',3)+`<path d="M120 122 Q152 158 160 122" fill="none" stroke="#f4d03f" stroke-width="3"/>`+phPf(159,128,160,114,'#f4d03f',3);return s+svgT(214,48-14,'Licht kommt weg',{s:14.5,b:1,a:'middle',c:'#f9e79f'})+svgT(196,130,'Ereignishorizont',{s:14.5,b:1,c:'#f5b041'})+svgT(196,150,'von innen kommt',{s:14.5,c:'#fff'})+svgT(196,168,'nichts heraus',{s:14.5,c:'#fff'})}},
  'ph-mb-foto':{alt:'Links ein hoher Balken: Energie des Photons h mal f. Rechts ein gleich hoher Balken aus zwei Teilen: unten die Austrittsarbeit W_A, oben die Bewegungsenergie E_kin.',w:310,h:166,mw:340,svg(){return phRe(56,16,52,120,'#8e44ad')+phRe(176,64,52,72,'#f0b27a')+phRe(176,16,52,48,'#1f4e9e')+svgL(40,136,280,136,'#333',2)+svgL(108,16,176,16,'#888',1.6,'5 4')+svgT(82,82,'h · f',{s:17,b:1,a:'middle',c:'#fff'})+svgT(202,106,'W_A',{s:17,b:1,a:'middle'})+svgT(202,46,'E_kin',{s:16,b:1,a:'middle',c:'#fff'})+svgT(142,84,'=',{s:26,b:1,a:'middle'})+svgT(82,156,'Photon',{s:15,b:1,a:'middle',c:'#6c3483'})+svgT(202,156,'Elektron',{s:15,b:1,a:'middle'})}},
  'ph-solar':{alt:'Links Solarzelle: Ein Photon hebt ein Elektron über eine Energielücke nach oben, es fließt Strom. Rechts LED: Ein Elektron fällt über die Lücke hinunter und sendet ein Photon aus.',w:420,h:176,mw:480,dneben:true,svg(){let s='';for(const [x,n] of[[10,'Solarzelle'],[222,'LED']])s+=phRe(x,30,130,26,'#d6eaf8',' stroke="#2874a6" stroke-width="1.6"')+phRe(x,116,130,26,'#d5d8dc',' stroke="#555" stroke-width="1.6"')+svgT(x+65,166,n,{s:16,b:1,a:'middle'})+svgT(x+65,18,'frei beweglich',{s:14,a:'middle',c:'#2874a6'});s+=phE(58,129,8)+phE(58,43,8)+phPf(58,118,58,56,'#1f4e9e',4)+phLw(188,96,88,13,7,'#d4a106',3)+phPf(98,88,72,88,'#d4a106',3)+svgT(150,76,'Licht',{s:15,b:1,a:'middle',c:'#7d6608'});s+=phE(262,43,8)+phE(262,129,8)+phPf(262,54,262,116,'#1f4e9e',4)+phLw(276,372,88,13,7,'#c0392b',3)+phPf(372,88,392,88,'#c0392b',3)+svgT(376,76,'Licht',{s:15,b:1,a:'middle',c:'#c0392b'});return s}},
  'ph-broglie':{alt:'Oben ein langsames Elektron mit einer langen Welle, unten ein schnelles Elektron mit einer kurzen Welle.',w:320,h:136,mw:350,svg(){return phLw(88,310,36,74,18,'#1f4e9e',3)+phE(24,36,9)+phPf(36,36,62,36,'#1f4e9e',4)+phLw(88,310,100,24.7,18,'#1f4e9e',3)+phE(24,100,9)+phPf(36,100,84,100,'#1f4e9e',4)+svgT(8,14,'langsam',{s:14.5,b:1})+svgT(8,80,'schnell',{s:14.5,b:1})+maszPf(106,64,180,64,'#d35400')+svgT(190,69,'λ groß',{s:15,b:1,c:'#a04000'})+maszPf(94,128,119,128,'#d35400')+svgT(128,133,'λ klein',{s:15,b:1,c:'#a04000'})}},
@@ -21466,6 +21461,7 @@ const SK_FOTO = {
   zerfallsarten: { k: 'α-Zerfall', ms: 1500, t: 'Beispiel α-Zerfall: Der Kern schleudert 2 Protonen und 2 Neutronen gemeinsam heraus.' },
   magnetfeld: { ms: 4000 },
   /* Physik M1 Bewegungen: Bewegung und Diagramm laufen gleichzeitig, gedruckt das Ende */
+  affenschuss: { k: ['▶ Schuss'], neben: true, t: 'Banane und Affe fallen in derselben Zeit um dasselbe Stück (grün), darum trifft die Banane immer.' },
   kmh: { k: ['▶ Losgehen'], neben: true, t: 'Tom geht 1 m in jeder Sekunde: in einer Minute 60 m, in einer Stunde 3600 m, also 3,6 km. Jeder Balken steckt im nächsten 60-mal.' },
   sprint: { k: ['▶ Start'], neben: true, t: 'Usain Bolt (gelb) gegen einen gedachten Läufer (grau gestrichelt), der immer gleich schnell ist. Beide brauchen 9,58 s. Bolts Linie beginnt flacher und wird dann steiler.' },
   gleichst: { k: ['▶ Losfahren'], neben: true, t: 'Mia fährt gleichmäßig 5 m/s. Orange ist überall der Weg: Jede Sekunde kommen auf der Straße und im Diagramm 5 m dazu.' },

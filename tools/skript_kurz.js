@@ -302,6 +302,7 @@ const SK_FOTO = {
   zerfallsarten: { k: 'α-Zerfall', ms: 1500, t: 'Beispiel α-Zerfall: Der Kern schleudert 2 Protonen und 2 Neutronen gemeinsam heraus.' },
   magnetfeld: { ms: 4000 },
   /* Physik M1 Bewegungen: Bewegung und Diagramm laufen gleichzeitig, gedruckt das Ende */
+  affenschuss: { k: ['▶ Schuss'], neben: true, t: 'Banane und Affe fallen in derselben Zeit um dasselbe Stück (grün), darum trifft die Banane immer.' },
   kmh: { k: ['▶ Losgehen'], neben: true, t: 'Tom geht 1 m in jeder Sekunde: in einer Minute 60 m, in einer Stunde 3600 m, also 3,6 km. Jeder Balken steckt im nächsten 60-mal.' },
   sprint: { k: ['▶ Start'], neben: true, t: 'Usain Bolt (gelb) gegen einen gedachten Läufer (grau gestrichelt), der immer gleich schnell ist. Beide brauchen 9,58 s. Bolts Linie beginnt flacher und wird dann steiler.' },
   gleichst: { k: ['▶ Losfahren'], neben: true, t: 'Mia fährt gleichmäßig 5 m/s. Orange ist überall der Weg: Jede Sekunde kommen auf der Straße und im Diagramm 5 m dazu.' },

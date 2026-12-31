@@ -392,7 +392,7 @@ So weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.
 > | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |
 > | Gerade durch den Ursprung, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
 
-A('Übung 1: Geschwindigkeit', ['g-kmh', 'b-mittelv', 'ph1-bw-bolt-tab'])
+A('Übung 1: Geschwindigkeit', ['ph1-bw-botin-tab', 'g-kmh'])
 
 T('Beschleunigen: Tom fährt an', """**Tom steht an der Ampel, sie wird grün.** Schau zuerst nur auf die Straße: Wie viele Meter schafft er in der 1. Sekunde, wie viele in der 2., in der 3.?
 
@@ -573,7 +573,7 @@ A('Selbsttest', ['ph1-bw-st-ueberholen', 'ph1-bw-st-diagramm', 'ph1-bw-st-tempo'
 PF('bewegung', 'Gleichförmig und beschleunigt',
    'Vom 100-m-Lauf zum Bremsweg: Geschwindigkeit, gleichförmige und beschleunigte Bewegung, s-t- und v-t-Diagramme, die während der Fahrt entstehen. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-pk-bw-radweg', 'ph1-pk-bw-mondlaser', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'b-bremsweg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
+PK('bewegung', 'Gleichförmig und beschleunigt', ['ph1-bw-bolt-tab', 'ph1-pk-bw-radweg', 'ph1-pk-bw-mondlaser', 'ph1-pk-bw-luecke', 'b-vt-klick', 'ph1-pk-bw-beschl', 'ph1-pk-bw-weg', 'b-bremsweg', 'ph1-pk-bw-diagramm'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 2: Freier Fall und Würfe (freier Fall, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf)
@@ -799,23 +799,28 @@ Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich we
 | Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt schon in 2 m Höhe los. |
 | Weitsprung | etwa 20° | [[+]] Das Tempo kommt aus dem Anlauf. Wer steiler abspringt, bremst sich ab. |""")
 
-T('Der Affenschuss', """**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus, auch mit ausgeschalteter Schwerkraft.
+T('Der Affenschuss', """**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.
 
 [[Animation affenschuss]]
 
 [[Klick]]
 
-Sie trifft immer, wenn sie schnell genug ist.
+| | schnelle Banane | langsame Banane |
+| Flugzeit | [[+]] 1 s | [[+]] 1,6 s |
+| Banane fällt unter die Ziellinie | [[+]] 5 m | [[+]] 12,8 m |
+| Affe fällt unter den Ast | [[+]] 5 m | [[+]] 12,8 m |
 
 [[Klick]]
 
-| | Banane | Affe |
-| ohne Schwerkraft | [[+]] fliegt gerade zum Affen | [[+]] bleibt am Ast |
-| mit Schwerkraft | [[+]] fällt um g · t²/2 unter die Ziellinie | [[+]] fällt um g · t²/2 unter den Ast |
+Sie trifft immer, solange sie nicht vorher am Boden landet. Beide fallen in derselben Zeit um dasselbe Stück:
+
+~ s = [[g · t² | 2]]
 
 [[Klick]]
 
-Beide fallen in derselben Zeit um dasselbe Stück. Das ist wieder das **Unabhängigkeitsprinzip**.
+Das ist wieder das **Unabhängigkeitsprinzip**: Ohne Schwerkraft flöge die Banane gerade zum Affen, und der bliebe am Ast.
+
+[[Klick]]
 
 Wie hoch und wie schnell etwas fliegt, kann man auch ohne Zeiten ausrechnen, nur mit der Energie: [[Lernpfad: Arbeit und Energie]].""")
 
@@ -843,11 +848,11 @@ Ja, das stimmt.
 
 (Shepard selbst kam nicht so weit: Im steifen Raumanzug konnte er nur mit einer Hand schlagen.)""")
 
-A('Selbsttest', ['ph1-fa-st-paket', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
+A('Selbsttest', ['ph1-fa-st-bahn-tab', 'ph1-fa-st-mond', 'ph1-fa-st-stellung'])
 
 PF('fall', 'Freier Fall und Würfe',
    'Was fällt schneller? Erdbeschleunigung, Fallformeln, Luftwiderstand und Fallschirm, Unabhängigkeitsprinzip, waagrechter und schiefer Wurf im Sport. Mit Animationen in Zeitlupe. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('fall', 'Freier Fall und Würfe', ['ph1-fa-turm', 'b-fallzeit', 'ph1-pk-fa-brunnen', 'ph1-pk-fa-hoch', 'ph1-pk-fa-fallschirm', 'ph1-pk-fa-klick', 'ph1-pk-fa-wurf-tab', 'ph1-pk-fa-weitsprung'], 'Bewegungen')
+PK('fall', 'Freier Fall und Würfe', ['ph1-fa-turm', 'b-fallzeit', 'ph1-pk-fa-brunnen', 'ph1-pk-fa-hoch', 'ph1-pk-fa-fallschirm', 'ph1-pk-fa-klick', 'ph1-pk-fa-wurf-tab', 'ph1-pk-fa-weitsprung', 'ph1-fa-st-paket'], 'Bewegungen')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE
