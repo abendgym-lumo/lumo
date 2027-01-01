@@ -1394,6 +1394,7 @@ PFAD('kurvendiskussion', 'Kurvendiskussion',
 
 # ---------------------------------------------------------------- 11 Integral
 T('Stammfunktion', """> **Stammfunktion**
+> F ist Stammfunktion von f:
 > ~ F′(x) = f(x)
 > ~ ∫ f(x) dx = F(x) + C
 > | f(x) | F(x) |
