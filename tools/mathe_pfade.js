@@ -7056,7 +7056,7 @@
    {
     "typ": "text",
     "titel": "Zuerst umformen",
-    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den uns bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
    },
    {
     "typ": "aufgaben",
@@ -8291,14 +8291,14 @@
   "id": "v-m7-numerisch",
   "m": 7,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.",
+  "neu": "Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.",
   "titel": "Numerisches Integrieren",
-  "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).",
+  "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Näherungswerte aus Messwerten (AN 4.1).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Gesucht ist die grüne Fläche unter der Glockenkurve f(x) = e[[^−x²]] zwischen 0 und 1.\n\n[[Grafik 1]]\n\n**Kannst du sie mit einer Stammfunktion berechnen?**\n\n[[Klick]]\n\nNein. Zu e[[^−x²]] kann man keine Stammfunktion mit den bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.\n\n[[Klick]]\n\n**Zwischen welchen Werten liegt die Fläche sicher?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nDas grüne Rechteck liegt unter dem Graphen, das violette ragt darüber hinaus. Beide sind 1 breit:\n\n~ 1 · f(1) < [[∫ 0 bis 1]] e[[^−x²]] dx < 1 · f(0)\n~ 0,37 < [[∫ 0 bis 1]] e[[^−x²]] dx < 1\n\nMit schmaleren Rechtecken wird es genauer.",
+    "text": "Gesucht ist die grüne Fläche unter der Glockenkurve f(x) = e[[^−x²]] zwischen 0 und 1.\n\n[[Grafik 1]]\n\n**Kannst du sie mit einer Stammfunktion berechnen?**\n\n[[Klick]]\n\nNein. Zu e[[^−x²]] kann man keine Stammfunktion mit den uns bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.\n\n[[Klick]]\n\n**Zwischen welchen Werten liegt die Fläche sicher?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nDas grüne Rechteck liegt unter dem Graphen, das violette ragt darüber hinaus. Beide sind 1 breit:\n\n~ 1 · f(1) < [[∫ 0 bis 1]] e[[^−x²]] dx < 1 · f(0)\n~ 0,37 < [[∫ 0 bis 1]] e[[^−x²]] dx < 1\n\nMit schmaleren Rechtecken wird es genauer.",
     "graphs": [
      {
       "x": "x",
@@ -8412,148 +8412,33 @@
    {
     "typ": "text",
     "titel": "Das Geheimnis der Schreibweise",
-    "text": "Bei n Streifen ist die Summe der Rechtecke\n\n~ f(x₁) · Δx + f(x₂) · Δx + … + f(xₙ) · Δx\n\nJeder Summand ist ein schmales Rechteck: Höhe f(x) mal Breite Δx.\n\n**Erkennst du, woher die Schreibweise [[∫ a bis b]] f(x) dx kommt?**\n\n[[Klick]]\n\n| Rechtecke | Integral |\n| Summe | ∫ (langes S) |\n| f(x) · Δx | f(x) dx |\n| Breite Δx | dx (Breite → 0) |\n\nGottfried Wilhelm Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.\n\n> **Das Integral als Grenzwert einer Summe von Produkten**\n> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] (f(x₁) · Δx + … + f(xₙ) · Δx)"
+    "text": "Jeder Streifen ist ein Rechteck mit der Höhe f(xᵢ) und der Breite Δx. Kurz schreibt man die Summe so:\n\n~ f(x₁) · Δx + … + f(xₙ) · Δx = [[Σ i bis n]] f(xᵢ) · Δx\n\nΣ („Sigma“) ist das große griechische S: Setz für i zuerst 1, dann 2, … bis n ein und addiere alles.\n\n**Was wird daraus, wenn es immer mehr Streifen werden?**\n\n[[Klick]]\n\nDie Streifen werden immer schmaler, und aus der Summe wird das Integral:\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n[[Klick]]\n\n[[Spalten]]\n**Daher kommt die Schreibweise:**\n\n| Summe | Σ | f(xᵢ) | Δx |\n| Integral | ∫ | f(x) | dx |\n\nLeibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.\n\n[[Spalte]]\n\n[[Bild portraet-leibniz]]\n\n[[/Spalten]]\n\n> **Das Integral als Grenzwert einer Summe von Produkten**\n> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] [[Σ i bis n]] f(xᵢ) · Δx"
    },
    {
     "typ": "text",
     "titel": "Jetzt verstehst du die Anwendungen",
-    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:\n\n~ v(t₁) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte."
+    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem schmalen Streifen ist v fast konstant: Weg ≈ v · Δt. Das Integral addiert alle diese Wege:\n\n~ [[Σ i bis n]] v(tᵢ) · Δt [[Pfeil n → ∞]] [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n[[Spalten]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte.\n\n[[Spalte]]\n\n[[Bild ni-streifen]]\n\n[[/Spalten]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-ni-bedeutung"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Trapeze statt Rechtecke",
-    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~~\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.\n> [[Skizze ni-trapez]]",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "v in m/s",
-      "xmin": 0,
-      "xmax": 45,
-      "xstep": 10,
-      "ymin": 0,
-      "ymax": 8,
-      "ystep": 2,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "",
-        "p": [
-         [
-          10,
-          0
-         ],
-         [
-          10,
-          6
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          20,
-          0
-         ],
-         [
-          20,
-          7
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          30,
-          0
-         ],
-         [
-          30,
-          6
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          40,
-          0
-         ],
-         [
-          40,
-          5
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "v",
-        "p": [
-         [
-          0,
-          4
-         ],
-         [
-          10,
-          6
-         ],
-         [
-          20,
-          7
-         ],
-         [
-          30,
-          6
-         ],
-         [
-          40,
-          5
-         ]
-        ],
-        "punkte": true,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "unter": "Messwerte, geradlinig verbunden: vier Trapeze"
-     }
-    ]
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3",
-    "aufgaben": [
-     "m7-ni-messwerte",
-     "m7-ni-kruemmung"
+     "m7-ni-bedeutung",
+     "m7-ni-messwerte"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |\n\n**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen."
+    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n\n**Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ni-st-2aus5",
-     "m7-ni-st-teich"
+     "m7-ni-st-param",
+     "m7-ni-st-laufband"
     ]
    }
   ]

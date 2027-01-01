@@ -194,6 +194,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 /* patch511 */:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg{flex-direction:column;align-items:center;margin:.08em .16em .08em .04em}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl{display:contents}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span{line-height:1;white-space:nowrap;font-size:1.04em}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span:first-child{order:-1}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span:last-child{order:1}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.ints{font-size:1.8em;line-height:1;margin:-.06em 0 .02em}/* Ende patch511 */
 /* patch513 css */.rech.kette{display:grid;grid-template-columns:auto minmax(0,1fr);width:auto;align-items:baseline;margin-right:0}.rech.kette>.kz{display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em .45em;padding:0;white-space:normal}.rech.kette .kg{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap;padding:.14em 0}.merke .rech.kette.mformel{width:max-content}@media (max-width:420px){.rech.kette{font-size:.91em}}@media (max-width:640px){.merke .rech.kette.mformel{width:auto}.merke .rech.kette.mformel>.kz{display:inline}.merke .rech.kette.mformel .kg{margin-left:.35em}}/* Ende patch513 css */
 /* patch526 css */.dbr:has(>span:last-child .frac){position:relative;top:.32em}.dbr>span:last-child .frac{font-size:.88em}.dbr>span:first-child{padding-left:.4em;padding-right:.4em}/* Ende patch526 css */
+/* patch528 css */.sumg,.pflg{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;white-space:nowrap}.sumg{margin:.08em .2em .08em .1em}.sumg>span:not(.sums):not(.sr-only){font-size:.66em}.sumg>.sums{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.65em;line-height:.98}.pflg{margin:0 .5em}.pflg>.pflt{font-size:.72em;padding:.3em .7em 0 .5em}.pflg>.pfls{position:relative;align-self:stretch;border-top:1.5px solid currentColor;margin-top:.95em}.pflg>.pfls::after{content:'';position:absolute;right:-.12em;top:-.32em;border-left:.5em solid currentColor;border-top:.26em solid transparent;border-bottom:.26em solid transparent}/* Ende patch528 css */
 /* patch514 css */.opts:has(.tskz){grid-template-columns:repeat(auto-fit,minmax(min(46%,150px),1fr))}.opts label:has(.tskz){align-items:flex-start;padding:8px}.opts label:has(.tskz)>span{flex:1;min-width:0}.opts .tskz{max-width:210px;margin:0 auto}.opts .tskz svg,.sk-mc .tskz svg{background:#fff;border-radius:6px}#skBlatt .sk-mc:has(.tskz){display:grid;grid-template-columns:repeat(5,1fr);gap:1mm 2mm;width:100%}#skBlatt .sk-mc li:has(.tskz){gap:1mm;align-items:flex-start}#skBlatt .sk-mc li:has(.tskz)>span:last-child{display:flex;flex:1;min-width:0;align-items:flex-start}#skBlatt .sk-mc .tskz{flex:1;min-width:0;max-width:none;margin:0}/* Ende patch514 css */
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
@@ -459,6 +460,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-kopf i{float:right;font-size:8.5pt;color:#555}
 .sk-teil{display:flex;gap:2mm;margin-top:1.5mm;break-inside:avoid}
 .sk-teil>div{flex:1;min-width:0}
+.sk-teil.sk-unterm{clear:both}
 .sk-hin{font-size:9pt;font-style:italic;color:#444}
 .sk-mc{list-style:none;margin:1mm 0 0;padding:0}
 .sk-mc.sk-2{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
@@ -795,9 +797,9 @@ const BTR=/\[\[Betrag\]\]\s*([\s\S]*?)\s*\[\[\/Betrag\]\]/g;/* patch515 */
 /* patch509: Stammfunktion mit Strich und Grenzen */
 const IKR=/\[\[Strich\]\]\s*((?:(?!\[\[Strich)[\s\S])*?)\s*\[\[Strich\s+([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,iklS=c=>{let t=String(c).replace(/\[\[[^\]]*\]\]/g,'x'),u;do{u=t;t=t.replace(/\([^()]*\)/g,'x')}while(t!==u);return/\S\s*[+−]\s*\S/.test(t)?'('+c+')':c};
 const SKZ_RE=/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,skzIn=h=>h.includes('[[Skizze')?h.replace(SKZ_RE,(m,n)=>skzHTML(n.toLowerCase())):h,skzKurz=x=>String(x).replace(SKZ_RE,(m,n)=>'Bild: '+(BILDER[n.toLowerCase()]?.kurz||n));/* patch514 */
-const rT=h=>skzIn(pktNW(absU(rT0(h)))),rT0=h=>wzH(absS(vkH(String(h)))).replace(BTR,(m,c)=>`<span class="btr"><span class="sr-only">Betrag von </span><span>${c}</span></span>`).replace(IKR,(m,c,a,b)=>`<span class="ikl"><span class="ikli"><span>${iklS(c)}</span></span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> in den Grenzen von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>')/* patch616 Anfang */.replace(/\[\[_\s*([^\[\]|]+?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<sub class="ix"><span class="sr-only"> im Intervall </span>[${a.trim()};\u00a0${b.trim()}]</sub>`)/* patch616 Ende */.replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`).replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>`<span class="frac dbr"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)/*patch526*/;
+const rT=h=>skzIn(pktNW(absU(rT0(h)))),rT0=h=>wzH(absS(vkH(String(h)))).replace(BTR,(m,c)=>`<span class="btr"><span class="sr-only">Betrag von </span><span>${c}</span></span>`).replace(IKR,(m,c,a,b)=>`<span class="ikl"><span class="ikli"><span>${iklS(c)}</span></span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> in den Grenzen von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>')/* patch616 Anfang */.replace(/\[\[_\s*([^\[\]|]+?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<sub class="ix"><span class="sr-only"> im Intervall </span>[${a.trim()};\u00a0${b.trim()}]</sub>`)/* patch616 Ende */.replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`).replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>`<span class="frac dbr"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)/*patch526*/.replace(/\[\[Σ\s*([a-z])\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="sumg"><span aria-hidden="true">${b.trim()}</span><span class="sums" aria-hidden="true">Σ</span><span aria-hidden="true">${a} = 1</span><span class="sr-only"> Summe von ${a} = 1 bis ${b.trim()} über </span></span>`).replace(/\[\[Pfeil\s+([^\[\]|]+?)\]\]/g,(m,a)=>`<span class="pflg"><span class="pfls" aria-hidden="true"></span><span class="pflt" aria-hidden="true">${a.trim()}</span><span class="sr-only"> geht für ${a.trim()} gegen </span></span>`)/*patch528*/;
 /* dasselbe als reiner Text für Word */
-const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(BTR,(m,c)=>'|'+c+'|').replace(IKR,(m,c,a,b)=>iklS(c)+' | von '+a.trim()+' bis '+b.trim()).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')')/*patch526*/.replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(BTR,(m,c)=>'|'+c+'|').replace(IKR,(m,c,a,b)=>iklS(c)+' | von '+a.trim()+' bis '+b.trim()).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')')/*patch526*/.replace(/\[\[Σ\s*([a-z])\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'Σ (von '+a+' = 1 bis '+b.trim()+') ').replace(/\[\[Pfeil\s+([^\[\]|]+?)\]\]/g,(m,a)=>'→ (für '+a.trim()+')')/*patch528*/.replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.gerade?'Gerade zeichnen':t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zP=(t,l,r)=>t.vor?r+' '+l:l+' → '+r;
@@ -6144,8 +6146,8 @@ ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entste
     if(ful){g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')} L${xsA.slice().reverse().map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')} Z" fill="#aed6f1" fill-opacity=".45" stroke="none"/>`;
       const rb=F.f(F.b);if(rb>0.05)g+=`<ellipse cx="${f1(X(F.b))}" cy="${Y0}" rx="${f1(kk*rb*s)}" ry="${f1(rb*s)}" fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.6"/>`}
     /* Ringe und Mantellinien, so weit schon gedreht */
-    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
-      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"/>`}}
+    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';/*patch527*/if(ful&&i<nR){for(const q of [0,1]){p='';for(let j=0;j<=24;j++)p+=(j?' L':'M')+pt(P(x,r,Math.PI*(q+j/24)));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity="${q?.8:.55}"${q?'':' stroke-dasharray="4 4"'}/>`}continue}for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
+      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"${ful&&th<180?' stroke-dasharray="4 5" opacity=".7"':''}/>`}}
     /* die sich drehende Fläche unter dem Graphen */
     if(!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')} L${f1(X(F.b))} ${Y0} L${f1(X(F.a))} ${Y0} Z" fill="#2ecc71" fill-opacity=".35" stroke="none"/>`;
     g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
@@ -6153,7 +6155,7 @@ ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entste
     if(phi>0.5&&!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
     /* Querschnitt an der Stelle x0 */
     const r0=F.f(x0),C=[X(x0),Y0];
-    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#ce93d8" fill-opacity=".4" stroke="#8e24aa" stroke-width="2.6"/>`;
+    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#ce93d8" fill-opacity=".4"/>`+[0,1].map(q=>{const a=f1(Y0-r0*s),b=f1(Y0+r0*s),v=x0>F.b-1e-6;return`<path d="M${f1(C[0])} ${a} A${f1(kk*r0*s)} ${f1(r0*s)} 0 0 ${q} ${f1(C[0])} ${b}" fill="none" stroke="#8e24aa" stroke-width="${q&&!v?1.8:2.6}"${q&&!v?' stroke-dasharray="6 5"':''}/>`}).join('');
       else if(phi>0.5){const m=Math.max(2,Math.ceil(phi/5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x0,r0,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#8e24aa" stroke-width="2.6"/>`}
       const Q=P(x0,r0,ful?0:ph);g+=`<line x1="${f1(C[0])}" y1="${Y0}" x2="${f1(Q[0])}" y2="${f1(Q[1])}" stroke="#8e24aa" stroke-width="2.4"/>`+abPkt(C[0],Y0,'#8e24aa',3.5)+abPkt(Q[0],Q[1],'#8e24aa',6);
       const M=[(C[0]+Q[0])/2,(Y0+Q[1])/2];g+=abT(M[0]-8,M[1]+5,'r = f(x)',{a:'end',c:'#8e24aa',s:13});if(ful)g+=abT(C[0]+kk*r0*s*.8+9,Y0+r0*s*.62+5,'A(x)',{a:'start',c:'#8e24aa',s:15})}
@@ -13377,6 +13379,32 @@ BILDER['ni-trapez']={w:420,h:160,mw:340,alt:'Zwei Bilder mit je einem Trapez. Li
  return`<polygon points="${a},${G} ${a},${f(a).toFixed(1)} ${b},${f(b).toFixed(1)} ${b},${G}" fill="#5dade2" fill-opacity="0.45" stroke="#1a5a8a" stroke-width="2"/>`+svgL(X+6,G,X+186,G,'#444',1.8)+maszEnd(X+194,G,0)+`<polyline points="${fbLi(f,X+14,X+174).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT((a+b)/2+16,G-22,'T',{s:20,b:1,a:'middle',c:'#1a5a8a'})+svgT(X+98,G+25,t1,{s:16,b:1,a:'middle'})};
  return teil(2,t=>24+80*(2*t-t*t),'T zu klein')+teil(216,t=>24+80*t*t,'T zu groß')}};
 /* Ende patch523 */
+/* patch529: Streifen der Breite Δx */
+BILDER['ni-streifen']={w:470,h:242,mw:400,alt:'Graph von f über dem Intervall von a bis b. Die Fläche darunter ist in acht gleich breite Streifen geteilt. Ein Streifen ist violett: Er hat die Breite Delta x, die Höhe f von x i und den Flächeninhalt f von x i mal Delta x.',svg:()=>{const G=186,a=90,d=40,n=8,k=5,V='#7d3c98',pf=(x,y,w)=>`<path d="M0 0 L-9 -4.5 L-9 4.5 Z" fill="${V}" transform="translate(${x} ${y}) rotate(${w})"/>`,f=x=>{const t=(x-a)/(n*d);return G-(62+58*Math.sin(3.5*t)+34*t)},m=a+d*(k+.5),y=f(m);let r='';
+ for(let i=0;i<n;i++){const x=a+i*d,h=f(x+d/2),v=i===k;r+=`<rect x="${x}" y="${h.toFixed(1)}" width="${d}" height="${(G-h).toFixed(1)}" fill="${v?'#a569bd':'#5dade2'}" fill-opacity="${v?.6:.35}" stroke="${v?V:'#1a5a8a'}" stroke-width="${v?2.4:1.4}"/>`}
+ return r+svgL(16,G,438,G,'#444',1.8)+maszEnd(446,G,0)+svgL(50,G+14,50,22,'#444',1.8)+maszEnd(50,14,-90)+svgT(452,G+19,'x',{s:16,a:'middle'})
+ +`<line x1="50" y1="${y.toFixed(1)}" x2="${m}" y2="${y.toFixed(1)}" stroke="${V}" stroke-width="1.6" stroke-dasharray="5 4"/>`+svgT(44,y+5,'f(xᵢ)',{s:16,b:1,a:'end',c:V})
+ +`<polyline points="${fbLi(f,a-14,a+n*d+16).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT(a+n*d+22,f(a+n*d+16)+4,'f',{s:17,b:1,c:'#1f4e9e'})
+ +`<circle cx="${m}" cy="${y.toFixed(1)}" r="4" fill="${V}"/>`+svgL(m+6,y+34,m+44,34,V,1.6)+svgT(m+40,26,'Fläche f(xᵢ) · Δx',{s:17,b:1,a:'middle',c:V})
+ +svgT(a,G+19,'a',{s:16,a:'middle'})+svgT(a+n*d,G+19,'b',{s:16,a:'middle'})+svgT(m,G+19,'xᵢ',{s:16,b:1,a:'middle',c:V})
+ +svgL(m-d/2,G+4,m-d/2,G+38,V,1.2)+svgL(m+d/2,G+4,m+d/2,G+38,V,1.2)+svgL(m-d/2+6,G+32,m+d/2-6,G+32,V,1.8)+pf(m-d/2,G+32,180)+pf(m+d/2,G+32,0)+svgT(m,G+54,'Δx',{s:16,b:1,a:'middle',c:V})}};
+/* Ende patch529 */
+/* patch530: Porträt Leibniz */
+BILDER['portraet-leibniz']={w:440,h:222,alt:'Gottfried Wilhelm Leibniz, 1646 bis 1716: Porträt mit langer dunkler Perücke',
+  svg(){return pmKarte('leibniz',296,'Gottfried Wilhelm Leibniz','1646–1716, Leipzig, Hannover',['Mathematiker, Philosoph und Jurist.','Er entwickelte die Differential- und','Integralrechnung, unabhängig von','Isaac Newton.'],'Gemälde von Christoph Bernhard Francke, um 1695 · gemeinfrei · Wikimedia Commons')}};
+/* Ende patch530 */
+/* patch531: Laufband mit Stufen */
+BILDER['laufband']={w:460,h:300,mw:460,alt:'Oben links läuft eine Person auf einem Laufband. Diagramm: t von 0 bis 2 Minuten, Geschwindigkeit in Meter pro Minute. Vier gleich breite violette Stufen mit den Höhen f von 0, f von 0,5, f von 1 und f von 1,5 steigen wie eine Treppe an. Der Graph von f ist eine steigende Gerade, die jede Stufe am linken Rand berührt.',svg:()=>{const X=t=>58+168*t,Y=v=>250-v*5/6,V='#7d3c98',B='#1f4e9e',f=t=>40*t+120,k=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;let r='';
+ for(let v=40;v<=200;v+=40)r+=svgL(X(0),Y(v),X(2.15),Y(v),'#dde1e6',1)+svgT(X(0)-7,Y(v)+5,v,{s:13,a:'end'});
+ [0,.5,1,1.5].forEach((t,i)=>{r+=`<rect x="${X(t)}" y="${Y(f(t)).toFixed(1)}" width="84" height="${(250-Y(f(t))).toFixed(1)}" fill="#a569bd" fill-opacity="${i%2?.42:.3}" stroke="${V}" stroke-width="1.2" stroke-opacity=".5"/>`+svgL(X(t),Y(f(t)),X(t+.5),Y(f(t)),V,3.4)+svgT(X(t)+42,Y(f(t))+24,'f('+String(t).replace('.',',')+')',{s:15,b:1,a:'middle',c:V})});
+ [0,.5,1,1.5,2].forEach(t=>{r+=svgL(X(t),250,X(t),255,'#444',1.4)+svgT(X(t),270,String(t).replace('.',','),{s:13,a:'middle'})});
+ r+=svgL(X(0),250,432,250,'#444',1.8)+maszEnd(440,250,0)+svgL(X(0),250,X(0),30,'#444',1.8)+maszEnd(X(0),22,-90)+svgT(440,288,'t in min',{s:13,a:'end'})+svgT(10,15,'v in m/min',{s:13});
+ r+=svgL(X(0),Y(120),X(2),Y(200),B,2.6)+svgT(X(2)+8,Y(200)+4,'f',{s:17,b:1,c:B});
+ /* Person am Laufband */
+ r+='<g transform="translate(-14 -9)">'+`<rect x="92" y="112" width="112" height="9" rx="4.5" fill="#5d6d7e"/><circle cx="98" cy="116.5" r="3" fill="#eef1f4"/><circle cx="198" cy="116.5" r="3" fill="#eef1f4"/>`+k('M190 112 L198 66','#5d6d7e',4)+k('M186 65 L204 69','#5d6d7e',6)
+ +`<circle cx="152" cy="42" r="8" fill="#2c3e50"/>`+k('M149 52 L142 78','#2c3e50',7)+k('M149 56 L160 66 L170 60','#2c3e50',4)+k('M148 56 L135 63 L128 54','#2c3e50',4)+k('M142 78 L159 86 L156 108 L163 108','#2c3e50',5)+k('M142 78 L134 95 L116 93 L114 99','#2c3e50',5)+'</g>';
+ return r}};
+/* Ende patch531 */
 /* patch514: Skizzen zum Bauplatz */
 {const X=x=>34+x*4.6,Y=y=>150-y*3.3,f=x=>0.03*x*x+11,P=(a,b,g)=>Array.from({length:41},(_,i)=>{const x=a+(b-a)*i/40;return X(x).toFixed(1)+','+Y(g(x)).toFixed(1)}),
  bp=(kurz,alt,pts,x11)=>({w:200,h:172,mw:210,kurz,alt,svg:()=>`<polygon points="${pts()}" fill="#2ecc71" fill-opacity="0.45"/>`+svgL(X(0),Y(11),X(30),Y(11),'#777',1.5,'5 4')+svgL(X(30),Y(0),X(30),Y(38),'#777',1.5)+svgL(16,150,184,150,'#444',2)+maszEnd(194,150,0)+svgL(34,164,34,16,'#444',2)+maszEnd(34,6,-90)+`<polyline points="${P(0,30.6,f).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`+(x11?svgL(X(11),Y(0),X(11),Y(f(11)),'#777',1.5)+svgT(X(11),168,'11',{s:16,b:1,a:'middle'}):'')+svgT(28,Y(11)+5,'11',{s:16,b:1,a:'end'})+svgT(X(30),168,'30',{s:16,b:1,a:'middle'})+svgT(X(30)-16,24,'f',{s:18,b:1,c:'#1f4e9e',a:'middle'})}),
@@ -14992,7 +15020,6 @@ const SK_FOTO = {
   radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
-  trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
   glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
   sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
@@ -15357,7 +15384,16 @@ function skFest(b) {
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
   });
 }
-/* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
+/* Teilaufgabe zum Ankreuzen neben einem Bild: Stehen lange Antworten in der schmalen Spalte, wird sie sehr hoch und unter dem Bild
+   bleibt es leer. Dann beginnt der Teil erst unter dem Bild und bekommt die ganze Breite, wenn die Aufgabe dadurch kürzer wird
+   (Johannes, 30.12.: „Platzaufteilung problematisch“). */
+function skUnter(b) {
+  b.querySelectorAll('.sk-q.sk-lang:has(>.graph)>.sk-teil:has(.sk-mc)').forEach(e => {
+    const q = e.parentElement, f = q.querySelector(':scope>.graph'), h = q.offsetHeight;
+    if (getComputedStyle(f).float !== 'right' || e.getBoundingClientRect().top >= f.getBoundingClientRect().bottom) return;
+    e.classList.add('sk-unterm'); if (q.offsetHeight > h - 3 * SK_MM) e.classList.remove('sk-unterm');
+  });
+}
 /* Zeichen, die es in der fetten Bildschrift nicht gibt (∈, ∥, ℝ …), verstärkt der Browser künstlich. Manche PDF-Betrachter füllen sie dann ganz aus (Johannes, 01.01.2027, 20:40). In Zeichnungen daher normal statt fett. */
 function skSymbole(b) {
   const Z = /([⁰⁺⁻₊ₙₛℂℕℚℝℤ⇆⇒∈∉∛∥∪∩⊂⊥⋅⋮⋯✓✕✗]+)/, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => Z.test(n.data) && n.parentElement.closest('svg text') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT }), T = [];
@@ -15372,6 +15408,7 @@ function skKlick(b) {
   if (typeof KLICK === 'undefined') return;
   b.querySelectorAll('.graph.bild[data-bild],.graph[data-klg]').forEach(e => { const n = e.dataset.klg || BILDER[e.dataset.bild]?.kl; if (n && KLICK[n] && !e.querySelector('.sk-kl')) e.insertAdjacentHTML('beforeend', '<span class="sk-kl">▶</span>'); });
 }
+/* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
   const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
@@ -15456,7 +15493,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skUnter(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

@@ -271,7 +271,6 @@ const SK_FOTO = {
   radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
-  trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
   glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
   sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },

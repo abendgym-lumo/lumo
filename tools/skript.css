@@ -33,6 +33,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-kopf i{float:right;font-size:8.5pt;color:#555}
 .sk-teil{display:flex;gap:2mm;margin-top:1.5mm;break-inside:avoid}
 .sk-teil>div{flex:1;min-width:0}
+.sk-teil.sk-unterm{clear:both}
 .sk-hin{font-size:9pt;font-style:italic;color:#444}
 .sk-mc{list-style:none;margin:1mm 0 0;padding:0}
 .sk-mc.sk-2{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}

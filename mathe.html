@@ -194,6 +194,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 /* patch511 */:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg{flex-direction:column;align-items:center;margin:.08em .16em .08em .04em}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl{display:contents}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span{line-height:1;white-space:nowrap;font-size:1.04em}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span:first-child{order:-1}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.intl>span:last-child{order:1}:is(.rech,p>b:only-child,.ptab td,.ptab th) .intg>.ints{font-size:1.8em;line-height:1;margin:-.06em 0 .02em}/* Ende patch511 */
 /* patch513 css */.rech.kette{display:grid;grid-template-columns:auto minmax(0,1fr);width:auto;align-items:baseline;margin-right:0}.rech.kette>.kz{display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em .45em;padding:0;white-space:normal}.rech.kette .kg{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap;padding:.14em 0}.merke .rech.kette.mformel{width:max-content}@media (max-width:420px){.rech.kette{font-size:.91em}}@media (max-width:640px){.merke .rech.kette.mformel{width:auto}.merke .rech.kette.mformel>.kz{display:inline}.merke .rech.kette.mformel .kg{margin-left:.35em}}/* Ende patch513 css */
 /* patch526 css */.dbr:has(>span:last-child .frac){position:relative;top:.32em}.dbr>span:last-child .frac{font-size:.88em}.dbr>span:first-child{padding-left:.4em;padding-right:.4em}/* Ende patch526 css */
+/* patch528 css */.sumg,.pflg{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;white-space:nowrap}.sumg{margin:.08em .2em .08em .1em}.sumg>span:not(.sums):not(.sr-only){font-size:.66em}.sumg>.sums{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.65em;line-height:.98}.pflg{margin:0 .5em}.pflg>.pflt{font-size:.72em;padding:.3em .7em 0 .5em}.pflg>.pfls{position:relative;align-self:stretch;border-top:1.5px solid currentColor;margin-top:.95em}.pflg>.pfls::after{content:'';position:absolute;right:-.12em;top:-.32em;border-left:.5em solid currentColor;border-top:.26em solid transparent;border-bottom:.26em solid transparent}/* Ende patch528 css */
 /* patch514 css */.opts:has(.tskz){grid-template-columns:repeat(auto-fit,minmax(min(46%,150px),1fr))}.opts label:has(.tskz){align-items:flex-start;padding:8px}.opts label:has(.tskz)>span{flex:1;min-width:0}.opts .tskz{max-width:210px;margin:0 auto}.opts .tskz svg,.sk-mc .tskz svg{background:#fff;border-radius:6px}#skBlatt .sk-mc:has(.tskz){display:grid;grid-template-columns:repeat(5,1fr);gap:1mm 2mm;width:100%}#skBlatt .sk-mc li:has(.tskz){gap:1mm;align-items:flex-start}#skBlatt .sk-mc li:has(.tskz)>span:last-child{display:flex;flex:1;min-width:0;align-items:flex-start}#skBlatt .sk-mc .tskz{flex:1;min-width:0;max-width:none;margin:0}/* Ende patch514 css */
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
@@ -459,6 +460,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-kopf i{float:right;font-size:8.5pt;color:#555}
 .sk-teil{display:flex;gap:2mm;margin-top:1.5mm;break-inside:avoid}
 .sk-teil>div{flex:1;min-width:0}
+.sk-teil.sk-unterm{clear:both}
 .sk-hin{font-size:9pt;font-style:italic;color:#444}
 .sk-mc{list-style:none;margin:1mm 0 0;padding:0}
 .sk-mc.sk-2{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
@@ -795,9 +797,9 @@ const BTR=/\[\[Betrag\]\]\s*([\s\S]*?)\s*\[\[\/Betrag\]\]/g;/* patch515 */
 /* patch509: Stammfunktion mit Strich und Grenzen */
 const IKR=/\[\[Strich\]\]\s*((?:(?!\[\[Strich)[\s\S])*?)\s*\[\[Strich\s+([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,iklS=c=>{let t=String(c).replace(/\[\[[^\]]*\]\]/g,'x'),u;do{u=t;t=t.replace(/\([^()]*\)/g,'x')}while(t!==u);return/\S\s*[+−]\s*\S/.test(t)?'('+c+')':c};
 const SKZ_RE=/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,skzIn=h=>h.includes('[[Skizze')?h.replace(SKZ_RE,(m,n)=>skzHTML(n.toLowerCase())):h,skzKurz=x=>String(x).replace(SKZ_RE,(m,n)=>'Bild: '+(BILDER[n.toLowerCase()]?.kurz||n));/* patch514 */
-const rT=h=>skzIn(pktNW(absU(rT0(h)))),rT0=h=>wzH(absS(vkH(String(h)))).replace(BTR,(m,c)=>`<span class="btr"><span class="sr-only">Betrag von </span><span>${c}</span></span>`).replace(IKR,(m,c,a,b)=>`<span class="ikl"><span class="ikli"><span>${iklS(c)}</span></span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> in den Grenzen von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>')/* patch616 Anfang */.replace(/\[\[_\s*([^\[\]|]+?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<sub class="ix"><span class="sr-only"> im Intervall </span>[${a.trim()};\u00a0${b.trim()}]</sub>`)/* patch616 Ende */.replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`).replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>`<span class="frac dbr"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)/*patch526*/;
+const rT=h=>skzIn(pktNW(absU(rT0(h)))),rT0=h=>wzH(absS(vkH(String(h)))).replace(BTR,(m,c)=>`<span class="btr"><span class="sr-only">Betrag von </span><span>${c}</span></span>`).replace(IKR,(m,c,a,b)=>`<span class="ikl"><span class="ikli"><span>${iklS(c)}</span></span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> in den Grenzen von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>')/* patch616 Anfang */.replace(/\[\[_\s*([^\[\]|]+?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<sub class="ix"><span class="sr-only"> im Intervall </span>[${a.trim()};\u00a0${b.trim()}]</sub>`)/* patch616 Ende */.replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`).replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>`<span class="frac dbr"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)/*patch526*/.replace(/\[\[Σ\s*([a-z])\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="sumg"><span aria-hidden="true">${b.trim()}</span><span class="sums" aria-hidden="true">Σ</span><span aria-hidden="true">${a} = 1</span><span class="sr-only"> Summe von ${a} = 1 bis ${b.trim()} über </span></span>`).replace(/\[\[Pfeil\s+([^\[\]|]+?)\]\]/g,(m,a)=>`<span class="pflg"><span class="pfls" aria-hidden="true"></span><span class="pflt" aria-hidden="true">${a.trim()}</span><span class="sr-only"> geht für ${a.trim()} gegen </span></span>`)/*patch528*/;
 /* dasselbe als reiner Text für Word */
-const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(BTR,(m,c)=>'|'+c+'|').replace(IKR,(m,c,a,b)=>iklS(c)+' | von '+a.trim()+' bis '+b.trim()).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')')/*patch526*/.replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(BTR,(m,c)=>'|'+c+'|').replace(IKR,(m,c,a,b)=>iklS(c)+' | von '+a.trim()+' bis '+b.trim()).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\[\[([^\[\]÷]+?)÷([^\[\]÷]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')')/*patch526*/.replace(/\[\[Σ\s*([a-z])\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'Σ (von '+a+' = 1 bis '+b.trim()+') ').replace(/\[\[Pfeil\s+([^\[\]|]+?)\]\]/g,(m,a)=>'→ (für '+a.trim()+')')/*patch528*/.replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.gerade?'Gerade zeichnen':t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zP=(t,l,r)=>t.vor?r+' '+l:l+' → '+r;
@@ -10948,12 +10950,15 @@ const BANK=[
  fe:{0:[['13.5','Das ist die Arbeit ab 0 m. Die Feder war aber schon 0,1 m gedehnt: von 0,1 bis 0,3 integrieren.'],['18','Das wäre die größte Kraft 90 N auf dem ganzen Weg von 0,2 m. Am Anfang ist die Kraft kleiner.']]},
  hint:'Arbeit = Integral der Kraft über den Weg, von 0,1 bis 0,3.',
  lsg:'Arbeit = [[∫ 0,1 bis 0,3]] 300s ds = 12 J'},
-{id:'m7-ra-bogen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Bogen spannen',text:'Beim Spannen eines Sportbogens wurde die Kraft gemessen. Die Abbildung zeigt die Kraft F in Abhängigkeit vom Auszug s (s in m, F in N). Berechne die Arbeit, die man beim Spannen auf 0,5 m verrichtet.',
- graph:{x:'s in m',y:'F in N',xmin:0,xmax:0.6,xstep:0.1,ymin:0,ymax:200,ystep:20,kurven:[{name:'F',p:[[0,0],[0.2,120],[0.5,180]]}]},
- formel:true,tab:[['Arbeit =','?57','J']],gen:0.5,
- fe:{0:[['90','Das wäre die größte Kraft 180 N auf dem ganzen Weg. Am Anfang ist die Kraft viel kleiner.'],['45','Das ist nur das Trapez von 0,2 m bis 0,5 m. Dazu kommt das Dreieck von 0 bis 0,2 m.'],['12','Das ist nur das Dreieck von 0 bis 0,2 m.']]},
- hint:'Die Arbeit ist die Fläche unter dem Graphen. Zerleg sie in ein Dreieck und ein Trapez.',
- lsg:'Dreieck von 0 bis 0,2 m: [[0,2 · 120 | 2]] = 12\nTrapez von 0,2 bis 0,5 m: 0,3 · [[120 + 180 | 2]] = 45\nArbeit = 12 + 45\n= 57 J'},
+{id:'m7-ra-bogen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Bogen spannen',text:'Die Abbildung zeigt die Kraft F beim Spannen eines Sportbogens in Abhängigkeit vom Auszug s (s in m, F in N). Für 0 ≤ s ≤ 0,2 gilt F(s) = 800s − 1500s², danach verläuft der Graph geradlinig. Berechne die Arbeit W, die man beim Spannen auf 0,5 m verrichtet.',
+ graph:{x:'s in m',y:'F in N',xmin:0,xmax:0.6,xstep:0.1,ymin:0,ymax:180,ystep:20,kurven:[{f:'800*x-1500*x^2',von:0,bis:0.2,farbe:'#1f4e9e'},{name:'F',p:[[0.2,100],[0.5,160]],farbe:'#1f4e9e',strich:''}]},
+ formel:true,tab:[['W von 0 bis 0,2 m =','?12','J'],['W von 0,2 bis 0,5 m =','?39','J'],['W gesamt =','?51','J']],gen:0.05,
+ fb:['Hier ist der Graph gekrümmt: Integriere F(s) = 800s − 1500s² von 0 bis 0,2.','Hier ist der Graph gerade. Die Fläche darunter ist ein Trapez.','Zähl die beiden Teile zusammen.'],
+ fe:{0:[['10','Das wäre ein Dreieck. Der Graph ist hier aber gekrümmt, du brauchst das Integral.'],['20','Das wäre ein Rechteck mit der Höhe 100 N. Am Anfang ist die Kraft kleiner.'],['100','Das ist die Kraft F(0,2). Gesucht ist die Fläche unter dem Graphen.']],
+  1:[['25.5','Der Funktionsterm gilt nur bis 0,2 m. Danach ist der Graph gerade: Trapez.'],['48','Das wäre ein Rechteck mit der Höhe 160 N. Die Kraft wächst aber erst von 100 N auf 160 N.'],['30','Das ist nur das Rechteck mit der Höhe 100 N. Das Dreieck darüber fehlt.']],
+  2:[['37.5','Der Funktionsterm gilt nur bis 0,2 m. Danach ist der Graph gerade.'],['80','Das wäre die größte Kraft 160 N auf dem ganzen Weg. Am Anfang ist die Kraft kleiner.']]},
+ hint:'Die Arbeit ist die Fläche unter dem Graphen. Zerleg sie bei s = 0,2: links mit dem Integral, rechts ein Trapez.',
+ lsg:'Von 0 bis 0,2 m mit dem Integral: [[∫ 0 bis 0,2]] (800s − 1500s²) ds = 12\nVon 0,2 bis 0,5 m ein Trapez: 0,3 · [[100 + 160 | 2]] = 39\nW = 12 + 39 = 51 J'},
 {id:'m7-ra-einheit',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Kiste verschieben',text:'Eine Kiste wird geradlinig verschoben. F(s) ist die Kraft in Wegrichtung (s in m, F(s) in N). Welche Bedeutung hat [[∫ 0 bis 5]] F(s) ds?',
  opts:['die Arbeit in J, die auf den ersten 5 m verrichtet wird','die Kraft in N nach 5 m','die mittlere Kraft in N auf den ersten 5 m','die Leistung in W auf den ersten 5 m','die Änderung der Kraft in N auf den ersten 5 m'],
  fb:['','Das wäre F(5). Das Integral der Kraft über den Weg ist eine Arbeit.','Die mittlere Kraft ist [[1 | 5]] · [[∫ 0 bis 5]] F(s) ds.','Leistung ist Arbeit pro Zeit. Hier wird über den Weg integriert, nicht über die Zeit.','Das wäre F(5) − F(0).'],
@@ -10980,13 +10985,13 @@ const BANK=[
  fe:{0:[['8','Ab t = 5 ist r(t) negativ: Dann fließt Wasser ab.'],['0','Am Anfang ist r(0) = 30 > 0, die Menge nimmt noch zu.']],1:[['75','Das ist nur die Zunahme. Zu Beginn waren schon 500 m³ im Becken.'],['530','r(0) = 30 ist eine Rate in m³ pro Stunde, keine Wassermenge.']],2:[['48','Das ist nur die Änderung. Dazu kommen die 500 m³ vom Anfang.'],['602','Die Fläche von 5 bis 8 liegt unter der t-Achse: Dieses Wasser fließt ab, es zählt negativ.']]},
  hint:'Bestand = Anfangsmenge + Integral der Rate. Das Maximum liegt bei der Nullstelle von r.',
  lsg:'30 − 6t = 0, also t = 5, davor positiv, danach negativ: Maximum bei t = 5 h\n\n500 + [[∫ 0 bis 5]] (30 − 6t) dt = 500 + 75 = 575 m³\n500 + [[∫ 0 bis 8]] (30 − 6t) dt = 500 + 48 = 548 m³'},
-{id:'m7-ra-schritte',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Schrittzähler',text:'Beim Joggen misst eine Uhr die Schrittfrequenz f (t in min, f in Schritten pro Minute). Bestimme, wie viele Schritte ein Kästchen bedeutet und wie viele Schritte es in diesen 30 Minuten insgesamt sind.',
- graph:{x:'t in min',y:'f in Schritte/min',xmin:0,xmax:35,xstep:5,ymin:0,ymax:160,ystep:20,kurven:[{name:'f',p:[[0,80],[10,140],[30,140]]}]},
- formel:true,tab:[['Ein Kästchen =','?100','Schritte'],['30 Minuten =','?3900','Schritte']],gen:0,
- fb:['Ein Kästchen ist 5 min breit und 20 Schritte/min hoch.','Die Anzahl der Schritte ist die Fläche unter dem Graphen von 0 bis 30.'],
- fe:{0:[['25','Nicht addieren: Bei der Fläche werden Breite und Höhe multipliziert.'],['4','Du hast dividiert. Bei der Fläche werden Breite und Höhe multipliziert.']],1:[['4200','So viele Schritte wären es, wenn die Frequenz von Anfang an 140 wäre. In den ersten 10 Minuten ist sie kleiner.'],['2800','Das sind nur die Schritte von 10 bis 30 Minuten. Die ersten 10 Minuten fehlen noch.'],['1100','Das sind nur die Schritte in den ersten 10 Minuten.']]},
- hint:'Einheit der Fläche: min · Schritte/min. Zerleg die Fläche in ein Trapez und ein Rechteck.',
- lsg:'Ein Kästchen: 5 min · 20 Schritte/min = 100 Schritte\n\nTrapez von 0 bis 10: [[80 + 140 | 2]] · 10 = 1100\nRechteck von 10 bis 30: 140 · 20 = 2800\n1100 + 2800 = 3900 Schritte'},
+{id:'m7-ra-schritte',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Kalorien beim Joggen',text:'Eine Fitnessuhr zeigt beim Joggen den Energieumsatz z an (t in min, z in kcal pro Minute). Bestimme, wie viel Energie ein Kästchen bedeutet und wie viel Energie in diesen 30 Minuten insgesamt umgesetzt wird.',
+ graph:{x:'t in min',y:'z in kcal/min',xmin:0,xmax:35,xstep:5,ymin:0,ymax:14,ystep:2,kurven:[{name:'z',p:[[0,6],[10,12],[30,12]]}]},
+ formel:true,tab:[['Ein Kästchen =','?10','kcal'],['30 Minuten =','?330','kcal']],gen:0,
+ fb:['Ein Kästchen ist 5 min breit und 2 kcal/min hoch.','Die umgesetzte Energie ist die Fläche unter dem Graphen von 0 bis 30.'],
+ fe:{0:[['7','Nicht addieren: Bei der Fläche werden Breite und Höhe multipliziert.'],['2.5','Du hast dividiert. Bei der Fläche werden Breite und Höhe multipliziert.']],1:[['360','So viel wäre es, wenn der Umsatz von Anfang an 12 kcal/min wäre. In den ersten 10 Minuten ist er kleiner.'],['240','Das ist nur die Energie von 10 bis 30 Minuten. Die ersten 10 Minuten fehlen noch.'],['90','Das ist nur die Energie in den ersten 10 Minuten.']]},
+ hint:'Einheit der Fläche: min · kcal/min. Zerleg die Fläche in ein Trapez und ein Rechteck.',
+ lsg:'Ein Kästchen: 5 min · 2 kcal/min = 10 kcal\n\nTrapez von 0 bis 10: [[6 + 12 | 2]] · 10 = 90\nRechteck von 10 bis 30: 12 · 20 = 240\n90 + 240 = 330 kcal'},
 {id:'m7-ra-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Wassermenge im Behälter',text:'Die Funktion z beschreibt die Zuflussrate von Wasser in einen Behälter (t in min, z(t) in Liter pro Minute). Zum Zeitpunkt t = 0 sind 50 Liter im Behälter. Welche Bedeutung hat der Ausdruck 50 + [[∫ 0 bis 10]] z(t) dt?',
  opts:['die Wassermenge in Litern, die nach 10 Minuten im Behälter ist','die Wassermenge in Litern, die in den ersten 10 Minuten zufließt','die Zuflussrate in Litern pro Minute nach 10 Minuten','die mittlere Zuflussrate in den ersten 10 Minuten','die Wassermenge in Litern, die nach 50 Minuten im Behälter ist'],
  fb:['','Das ist nur [[∫ 0 bis 10]] z(t) dt. Die 50 Liter vom Anfang kommen dazu.','Das wäre z(10). Das Integral der Rate ist eine Wassermenge.','Die mittlere Zuflussrate wäre [[1 | 10]] · [[∫ 0 bis 10]] z(t) dt.','Die 50 sind Liter, keine Minuten. Die obere Grenze 10 ist die Zeit.'],
@@ -11034,7 +11039,7 @@ const BANK=[
  lsg:'f steigt: Der kleinste Wert im Streifen liegt am linken Rand. Die Untersumme verwendet also die Werte am linken Rand.'},
 {id:'m7-ni-schreibweise',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Die richtige Summe',text:'Das Intervall [0; 4] wird in 8 gleich breite Streifen geteilt. Welcher Ausdruck ist ein Näherungswert für [[∫ 0 bis 4]] f(x) dx?',
  opts:['0,5 · (f(0) + f(0,5) + f(1) + … + f(3,5))','f(0) + f(0,5) + f(1) + … + f(3,5)','8 · (f(0) + f(0,5) + f(1) + … + f(3,5))','0,5 · (f(0) + f(1) + f(2) + f(3))','4 · (f(0) + f(4))'],
- fb:['','Die Breite Δx = 0,5 fehlt: Jedes Rechteck ist Höhe mal Breite.','8 ist die Anzahl der Streifen, nicht ihre Breite. Δx = [[4 | 8]] = 0,5.','Das sind nur 4 Funktionswerte. Bei 8 Streifen brauchst du 8 Rechtecke.','Das ist doppelt so viel wie ein einziges Trapez von 0 bis 4.'],
+ fb:['','Die Breite Δx = 0,5 fehlt: Jedes Rechteck ist Höhe mal Breite.','8 ist die Anzahl der Streifen, nicht ihre Breite. Δx = [[4 | 8]] = 0,5.','Das sind nur 4 Funktionswerte. Bei 8 Streifen brauchst du 8 Rechtecke.','Das sind zwei Rechtecke mit der Breite 4. Das ganze Intervall ist aber nur 4 breit.'],
  hint:'Δx = [[b − a | n]]. Jedes Rechteck: Höhe f(x) mal Breite Δx.',
  lsg:'Δx = [[4 | 8]] = 0,5. Die Rechtecke haben die Höhen f(0), f(0,5), …, f(3,5) (linker Rand), also 0,5 · (f(0) + f(0,5) + … + f(3,5)).'},
 {id:'m7-ni-bedeutung',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Geschwindigkeit eines Läufers',text:'Die Funktion v beschreibt die Geschwindigkeit eines Läufers (t in s, v(t) in m/s). Welche Bedeutung hat der Ausdruck 2 · v(0) + 2 · v(2) + 2 · v(4) + 2 · v(6)?',
@@ -11048,13 +11053,13 @@ const BANK=[
  fe:{0:[['0.4','Δx = [[2 | 10]] = 0,2, nicht 0,1.'],['8','8 ist O − U für einen einzigen Streifen. Für n = 10 ist Δx = 0,2.']],1:[['40','Δx = [[2 | n]], nicht [[1 | n]].'],['8','Setz [[8 | n]] ≤ 0,1 und löse nach n.']]},
  hint:'Bei einer monotonen Funktion gilt O − U = Δx · (größter − kleinster Funktionswert).',
  lsg:'O − U = Δx · (f(2) − f(0)) = [[2 | n]] · 4 = [[8 | n]]\nn = 10: O − U = 0,8\n[[8 | n]] ≤ 0,1 ergibt n ≥ 80: mindestens 80 Streifen.'},
-{id:'m7-ni-messwerte',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Elektro-Lkw am Berg',text:'Bei einer Bergfahrt misst ein Elektro-Lkw jede halbe Stunde die Leistung des Motors:\n\n| t in h | 0 | 0,5 | 1 | 1,5 | 2 |\n| P in kW | 20 | 28 | 32 | 24 | 16 |\n\nBerechne mit der Trapezsumme die Energie in diesen 2 Stunden und die mittlere Leistung.',
- formel:true,tab:[['Energie ≈','?51','kWh'],['mittlere Leistung ≈','?25,5','kW']],gen:0,
+{id:'m7-ni-messwerte',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Fahrt mit dem Elektroauto',text:'Ein Elektroauto misst während einer Fahrt jede halbe Stunde die Leistung des Motors:\n\n| t in h | 0 | 0,5 | 1 | 1,5 | 2 |\n| P in kW | 20 | 28 | 32 | 24 | 16 |\n\nBerechne die Energie in diesen 2 Stunden näherungsweise mit Rechtecken. Die Höhe ist jeweils der Messwert am Beginn der halben Stunde. Berechne damit auch die mittlere Leistung.',
+ formel:true,tab:[['Energie ≈','?52','kWh'],['mittlere Leistung ≈','?26','kW']],gen:0,
  fol:{1:'c0/2'},
- fb:['T = 0,5 · ([[20 + 28 | 2]] + [[28 + 32 | 2]] + [[32 + 24 | 2]] + [[24 + 16 | 2]]).','mittlere Leistung = Energie : Zeit.'],
- fe:{0:[['102','Du hast nicht mit der Breite Δt = 0,5 h multipliziert.'],['60','Du hast alle fünf Messwerte voll gezählt. Beim Trapez zählen der erste und der letzte Wert nur halb.']],1:[['102','Dividiere die Energie durch die Zeit 2 h.'],['51','51 kWh ist die Energie. Mittlere Leistung = Energie : 2 h.']]},
- hint:'Trapez = Breite · Mittelwert der beiden Höhen. Breite hier 0,5 h.',
- lsg:'T = 0,5 · ([[20 + 28 | 2]] + [[28 + 32 | 2]] + [[32 + 24 | 2]] + [[24 + 16 | 2]])\n= 0,5 · (24 + 30 + 28 + 20)\n= 51 kWh\n\nmittlere Leistung = 51 kWh : 2 h\n= 25,5 kW'},
+ fb:['Vier Rechtecke mit der Breite 0,5 h und den Höhen 20, 28, 32 und 24.','mittlere Leistung = Energie : Zeit.'],
+ fe:{0:[['104','Du hast nicht mit der Breite Δt = 0,5 h multipliziert.'],['60','Das sind fünf Rechtecke. In 2 Stunden gibt es nur vier halbe Stunden, der Messwert bei t = 2 zählt nicht mehr.'],['50','Du hast die Messwerte am Ende der halben Stunden genommen. Gefragt sind die am Beginn.']],1:[['104','Dividiere die Energie durch die Zeit 2 h.'],['52','52 kWh ist die Energie. Mittlere Leistung = Energie : 2 h.']]},
+ hint:'Jedes Rechteck ist P · Δt mit Δt = 0,5 h.',
+ lsg:'E ≈ 0,5 · (20 + 28 + 32 + 24)\n= 0,5 · 104\n= 52 kWh\n\nmittlere Leistung ≈ 52 kWh : 2 h\n= 26 kW'},
 {id:'m7-ni-trapez',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Trapeze statt Rechtecke',text:'Gegeben ist wieder f(x) = x² + 1 im Intervall [0; 2] mit 4 gleich breiten Streifen. Berechne die Trapezsumme T und um wie viel Prozent sie vom exakten Wert [[14 | 3]] abweicht.',
  formel:true,tab:[['T =','?4,75'],['Abweichung in % ≈','?1,79']],gen:[0,0.02],
  fol:{1:'(c0-14/3)/(14/3)*100'},
@@ -11062,7 +11067,7 @@ const BANK=[
  fe:{0:[['9.5','Du hast nicht mit der Breite Δx = 0,5 multipliziert.'],['5.75','Das ist die Obersumme.']],1:[['0.0179','Das ist die relative Abweichung als Dezimalzahl. Gefragt ist sie in Prozent.'],['0.08','Das ist die Abweichung absolut. Dividiere durch den exakten Wert.']]},
  hint:'Trapez = Breite · Mittelwert der beiden Höhen.',
  lsg:'T = 0,5 · (1,125 + 1,625 + 2,625 + 4,125) = 0,5 · 9,5 = 4,75\nAbweichung: [[4,75 − 4,667 | 4,667]] ≈ 0,0179, also etwa 1,79 % zu groß (der Graph ist linksgekrümmt).'},
-{id:'m7-ni-kruemmung',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Was ist am größten?',text:'Die Funktion f ist im Intervall [a; b] streng monoton steigend, positiv und linksgekrümmt. Mit derselben Anzahl an Streifen sind U die Untersumme, O die Obersumme und T die Trapezsumme. I = [[∫ a bis b]] f(x) dx. Welche Reihung ist richtig?',
+{id:'m7-ni-kruemmung',typ:'mc',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Was ist am größten?',text:'Die Funktion f ist im Intervall [a; b] streng monoton steigend, positiv und linksgekrümmt. Mit derselben Anzahl an Streifen sind U die Untersumme, O die Obersumme und T die Trapezsumme. I = [[∫ a bis b]] f(x) dx. Welche Reihung ist richtig?',
  opts:['U < I < T < O','U < T < I < O','I < U < T < O','U < T < O < I','T < U < I < O'],
  fb:['','Bei einem linksgekrümmten Graphen liegen die Trapeze über dem Graphen: T ist größer als I.','Die Untersumme bleibt unter dem Graphen: U ist kleiner als I.','Die Obersumme ragt über den Graphen hinaus: O ist größer als I.','Bei steigendem f ist T der Mittelwert von U und O, also größer als U.'],
  hint:'Wo liegen die Trapeze bei einem linksgekrümmten Graphen?',
@@ -11079,20 +11084,27 @@ const BANK=[
  lsg:'Δx = 2 : 2 = 1\nf steigt, also liegen die größten Werte am rechten Rand, bei x = 1 und x = 2.\n\nO = f(1) · 1 + f(2) · 1\n= a · 1² + a · 2²\n= 5a\n\n5a = 15 | : 5\na = 3'},
 {id:'m7-ni-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Woher die Schreibweise kommt',text:'Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Das Integralzeichen ∫ ist ein langgezogenes {{S für Summe|I für Integral|F für Fläche}}. In [[∫ a bis b]] f(x) dx erinnert dx an {{die Breite der Streifen|die Ableitung von x|die Höhe der Streifen}}.',
  fb:['Leibniz schrieb das S für „summa“: Das Integral ist der Grenzwert einer Summe.','f(x) · Δx ist Höhe mal Breite eines Streifens. Aus Δx wird dx.'],
- hint:'Das Integral ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx.',
+ hint:'Das Integral ist der Grenzwert der Summe [[Σ i bis n]] f(xᵢ) · Δx.',
  lsg:'∫ ist ein langgezogenes S für Summe (Leibniz, 1675).\ndx erinnert an die Streifenbreite Δx, die gegen 0 geht.'},
 {id:'m7-ni-st-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Summen zuordnen',text:'Die Funktion f ist im Intervall [0; 2] streng monoton fallend und positiv. Ordne den beiden Ausdrücken jeweils die passende Bezeichnung aus A bis D zu.',
- paare:[['f(0) · 1 + f(1) · 1','Obersumme mit 2 Streifen'],['f(1) · 1 + f(2) · 1','Untersumme mit 2 Streifen']],extra:['Trapezsumme mit 2 Streifen','genauer Wert von [[∫ 0 bis 2]] f(x) dx'],
+ paare:[['f(0) · 1 + f(1) · 1','Obersumme mit 2 Streifen'],['f(1) · 1 + f(2) · 1','Untersumme mit 2 Streifen']],extra:['Untersumme mit 4 Streifen','genauer Wert von [[∫ 0 bis 2]] f(x) dx'],
  hint:'Bei einer fallenden Funktion ist der Wert am linken Streifenrand der größte.',
- lsg:'f fällt: Die Werte am linken Rand (f(0), f(1)) sind die größten, das ist die Obersumme. Die Werte am rechten Rand (f(1), f(2)) ergeben die Untersumme.\nDie Trapezsumme wäre 1 · ([[f(0) + f(1) | 2]] + [[f(1) + f(2) | 2]]).'},
+ lsg:'f fällt: Die Werte am linken Rand (f(0), f(1)) sind die größten, das ist die Obersumme. Die Werte am rechten Rand (f(1), f(2)) ergeben die Untersumme.'},
+{id:'m7-ni-st-laufband',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.1, AN 4.3',ti:'Training am Laufband (Kontext)',
+ text:'Ein Laufband wird jede halbe Minute schneller. Dazwischen bleibt die Geschwindigkeit konstant. Die neue Geschwindigkeit ist jeweils ein Funktionswert von f(t) = 40t + 120 (t in min, f(t) in m pro min).',
+ bild:'laufband',teile:[
+ {text:'Berechne den Weg, den man in den 2 Minuten am Laufband zurücklegt.',f:'300',u:'',eh:'m',tol:0.001,dez:0,pkt:1,lsg:'f(0) = 120, f(0,5) = 140, f(1) = 160, f(1,5) = 180\n\ns = 0,5 · (120 + 140 + 160 + 180)\n= 0,5 · 600\n= 300 m',err:[['600','Multipliziere noch mit der Dauer einer Stufe, 0,5 min.'],['320','Das ist die Fläche unter dem Graphen von f. Das Laufband folgt aber den Stufen.'],['340','Du hast die Funktionswerte am Ende der halben Minuten genommen. Das Band läuft mit dem Wert vom Beginn.'],['400','Das sind fünf Stufen. In 2 Minuten gibt es nur vier.']]},
+ {text:'Die Stufen werden nun immer kürzer. Berechne, welchem Wert sich der Weg in den 2 Minuten nähert.',f:'320',u:'',eh:'m',tol:0.001,dez:0,pkt:1,lsg:'Aus der Summe f(tᵢ) · Δt wird das Integral:\n[[∫ 0 bis 2]] f(t) dt = 320 m',err:[['300','Das ist der Weg mit den vier Stufen.']]},
+ {typ:'mc',text:'Warum ist der Weg mit den Stufen kleiner als [[∫ 0 bis 2]] f(t) dt?',opts:['f steigt, die Stufen liegen unter dem Graphen von f.','Rechtecke sind immer kleiner als das Integral.','f ist eine lineare Funktion.','Alle Stufen dauern gleich lang.'],fb:['','Würde f fallen, wären die Stufen zu hoch und der Weg größer.','Das stimmt, erklärt es aber nicht: Auch eine fallende Funktion kann linear sein.','Das stimmt, erklärt es aber nicht.'],pkt:1,lsg:'f steigt: Der Wert am Beginn ist in jeder halben Minute der kleinste. Die Stufen bilden eine Untersumme.'}],
+ hint:'Weg auf einer Stufe = Geschwindigkeit · 0,5 min.'},
 {id:'m7-ni-st-teich',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.1',ti:'Speicherteich für Schneekanonen (Kontext)',
  text:'Ein Messgerät erfasst stündlich die Zuflussrate z eines Speicherteichs (t in h, z in m³ pro Stunde). Gemessen wurden z(0) = 20, z(1) = 32, z(2) = 38, z(3) = 38 und z(4) = 32. Die Messwerte passen genau zur Funktion z(t) = −3t² + 15t + 20. Gib Ergebnisse mit Einheit an.',
  graph:{x:'t in h',y:'z in m³/h',xmin:0,xmax:5,xstep:1,ymin:0,ymax:40,ystep:10,kurven:[{name:'z',f:'-3*x^2+15*x+20',von:0,bis:4}]},teile:[
- {text:'Berechne mit der Trapezsumme näherungsweise die Wassermenge, die in den 4 Stunden zufließt.',f:'134',u:'',eh:'m³',tol:0.002,dez:0,pkt:1,lsg:'T = 1 · ([[20 + 32 | 2]] + [[32 + 38 | 2]] + [[38 + 38 | 2]] + [[38 + 32 | 2]])\n= 26 + 35 + 38 + 35\n= 134 m³',err:[['160','Du hast alle fünf Messwerte voll gezählt. Beim Trapez zählen der erste und der letzte Wert nur halb.'],['128','Das ist die Summe mit den Werten am linken Rand der Streifen, keine Trapezsumme.']]},
- {text:'Berechne die zugeflossene Wassermenge exakt.',f:'136',u:'',eh:'m³',tol:0.002,dez:0,pkt:1,lsg:'[[∫ 0 bis 4]] z(t) dt = 136 m³',err:[['134','Das ist die Trapezsumme. Gesucht ist das Integral der Funktion z.']]},
- {typ:'mc',text:'Warum ist die Trapezsumme hier kleiner als der exakte Wert?',opts:['Der Graph von z ist rechtsgekrümmt, die Trapeze liegen unter dem Graphen.','Der Graph von z ist linksgekrümmt, die Trapeze liegen unter dem Graphen.','Die Funktion z ist im ganzen Intervall monoton steigend.','Die Trapeze liegen über dem Graphen.'],fb:['','z″(t) = −6 < 0: Der Graph ist rechtsgekrümmt, nicht linksgekrümmt.','z fällt ab t = 2,5. Und die Monotonie entscheidet nicht, ob T zu groß oder zu klein ist, sondern die Krümmung.','Dann wäre die Trapezsumme größer als der exakte Wert.'],pkt:1,lsg:'z″(t) = −6 < 0: Der Graph ist rechtsgekrümmt. Die geraden Trapezseiten liegen unter dem Graphen, die Trapezsumme ist zu klein.'},
- {text:'Berechne mit dem exakten Wert die mittlere Zuflussrate in diesen 4 Stunden.',f:'34',u:'',eh:'m³ pro Stunde',tol:0.002,pkt:1,lsg:'mittlere Zuflussrate = [[136 | 4]] = 34 m³ pro Stunde',err:[['33.5','Das ist 134 : 4 mit der Trapezsumme. Nimm den exakten Wert 136 m³.'],['32','Das ist der Mittelwert der fünf Messwerte. Gesucht ist Wassermenge durch Zeit.']]}],
- hint:'Trapez = Breite · Mittelwert der beiden Höhen. Krümmung: Vorzeichen von z″.'},
+ {text:'Berechne näherungsweise mit 4 Rechtecken, wie viel Wasser in den 4 Stunden zufließt. Die Höhe ist jeweils der Messwert am Beginn der Stunde.',f:'128',u:'',eh:'m³',tol:0.002,dez:0,pkt:1,lsg:'1 · 20 + 1 · 32 + 1 · 38 + 1 · 38 = 128 m³',err:[['160','Das sind fünf Rechtecke. In 4 Stunden gibt es nur vier Streifen, z(4) zählt nicht mehr.'],['140','Du hast die Messwerte am Ende der Stunden genommen. Gefragt sind die am Beginn.']]},
+ {typ:'mc',text:'Welcher Ausdruck ist ein genauerer Näherungswert für diese Wassermenge?',opts:['0,5 · (z(0) + z(0,5) + z(1) + … + z(3,5))','z(0) + z(0,5) + z(1) + … + z(3,5)','0,5 · (z(0) + z(1) + z(2) + z(3))','2 · (z(0) + z(2))','4 · z(0)'],fb:['','Die Breite Δt = 0,5 h fehlt.','Mit der Breite 0,5 h braucht man 8 Rechtecke für 4 Stunden, nicht 4.','Das sind nur 2 breite Rechtecke. Schmalere Streifen sind genauer.','Das ist nur ein einziges Rechteck mit der Höhe z(0).'],pkt:1,lsg:'8 Streifen mit der Breite Δt = 0,5 h: 0,5 · (z(0) + z(0,5) + … + z(3,5)) = 132,5 m³. Je schmaler die Streifen, desto genauer.'},
+ {text:'Berechne die zugeflossene Wassermenge exakt.',f:'136',u:'',eh:'m³',tol:0.002,dez:0,pkt:1,lsg:'[[∫ 0 bis 4]] z(t) dt = 136 m³',err:[['128','Das ist der Näherungswert mit 4 Rechtecken. Gesucht ist das Integral der Funktion z.']]},
+ {text:'Berechne mit dem exakten Wert die mittlere Zuflussrate in diesen 4 Stunden.',f:'34',u:'',eh:'m³ pro Stunde',tol:0.002,pkt:1,lsg:'mittlere Zuflussrate = [[136 | 4]] = 34 m³ pro Stunde',err:[['32','Das ist 128 : 4 mit dem Näherungswert. Nimm den exakten Wert 136 m³.'],['136','Das ist die Wassermenge in 4 Stunden. Dividiere durch die Zeit.']]}],
+ hint:'Jedes Rechteck ist z(t) · Δt. Je schmaler die Streifen, desto genauer.'},
 /* --- Stetige Zufallsvariablen (v-m7-stetige-zv) --- */
 {id:'m7-sz-ubahn',typ:'tabelle',m:7,th:'Stetige Zufallsvariablen',stufe:'training',gk:'WS 3.4',ti:'Warten auf die U-Bahn',text:'Eine U-Bahn fährt alle 5 Minuten. Du kommst zu einer zufälligen Zeit zur Station. X ist die Wartezeit in Minuten, alle Werte zwischen 0 und 5 sind gleich wahrscheinlich. Berechne die Höhe der Dichtefunktion und die beiden Wahrscheinlichkeiten.',
  formel:true,tab:[['Höhe der Dichtefunktion =','?0,2'],['P(X ≤ 2) =','?0,4'],['P(1 ≤ X ≤ 4) =','?0,6']],gen:0,
@@ -11572,7 +11584,7 @@ const BANK=[
  fb:['','','dx ist keine Zahl. Es erinnert an Δx → 0.','f(x) · dx erinnert an einen einzelnen, sehr schmalen Streifen.','Das gilt nur in Sonderfällen. Das Integral ist der Grenzwert der Summen.'],
  hint:'Summe von Streifen f(x) · Δx, Δx wird immer kleiner.',
  lsg:'∫ ist ein langgezogenes S für Summe ✓\nAus Δx wird dx: immer schmälere Streifen ✓'},
-{id:'m7-pk-ni-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.1',ti:'Trapezsumme und Krümmung',text:'T ist eine Trapezsumme und I das Integral von f im Intervall [a; b]. Ordne den beiden Aussagen über f jeweils die passende Folgerung aus A bis D zu.',
+{id:'m7-pk-ni-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.1',ti:'Trapezsumme und Krümmung',text:'T ist eine Trapezsumme und I das Integral von f im Intervall [a; b]. Ordne den beiden Aussagen über f jeweils die passende Folgerung aus A bis D zu.',
  paare:[['f ist im Intervall linksgekrümmt.','T ist größer als I.'],['f ist im Intervall rechtsgekrümmt.','T ist kleiner als I.']],extra:['T ist gleich der Obersumme.','T ist immer gleich I.'],
  hint:'Wo liegen die schrägen Trapezseiten, über oder unter dem Graphen?',
  lsg:'Linksgekrümmt: Die Sehnen liegen über dem Graphen, T > I.\nRechtsgekrümmt: Die Sehnen liegen unter dem Graphen, T < I.'},
@@ -11580,25 +11592,25 @@ const BANK=[
  fb:['Streifenbreite 2, kleinste Werte rechts: 2 · (4 + 2 + 0) = 12.','Größte Werte links: 2 · (6 + 4 + 2) = 24.'],
  hint:'f fällt: Der kleinste Wert in jedem Streifen liegt rechts.',
  lsg:'U = 2 · (f(2) + f(4) + f(6)) = 2 · (4 + 2 + 0) = 12\nO = 2 · (f(0) + f(2) + f(4)) = 2 · (6 + 4 + 2) = 24\nZum Vergleich: [[∫ 0 bis 6]] (6 − x) dx = 18'},
-{id:'m7-pk-ni-zisterne',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.1, AN 4.3',ti:'Regenwasser in die Zisterne',text:'Bei einem Gewitter wird alle 2 Minuten gemessen, wie viel Wasser pro Minute in eine Zisterne fließt:\n\n| t in min | z in Liter pro min |\n| 0 | 10 |\n| 2 | 14 |\n| 4 | 16 |\n| 6 | 15 |\n| 8 | 11 |\n\nBerechne mit der Trapezsumme die zugeflossene Wassermenge in diesen 8 Minuten und den mittleren Zufluss.',
- formel:true,tab:[['Wassermenge in Liter ≈','?111'],['mittlerer Zufluss in Liter pro min ≈','?13,875']],gen:[0,0.01],
+{id:'m7-pk-ni-zisterne',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.1, AN 4.3',ti:'Regenwasser in die Zisterne',text:'Bei einem Gewitter wird alle 2 Minuten gemessen, wie viel Wasser pro Minute in eine Zisterne fließt:\n\n| t in min | z in Liter pro min |\n| 0 | 10 |\n| 2 | 14 |\n| 4 | 16 |\n| 6 | 15 |\n| 8 | 11 |\n\nBerechne die zugeflossene Wassermenge in diesen 8 Minuten näherungsweise mit Rechtecken. Die Höhe ist jeweils der Messwert am Beginn der 2 Minuten. Berechne damit auch den mittleren Zufluss.',
+ formel:true,tab:[['Wassermenge in Liter ≈','?110'],['mittlerer Zufluss in Liter pro min ≈','?13,75']],gen:[0,0.01],
  fol:{1:'c0/8'},
- fe:{0:[['132','Das ist die Obersumme mit den linken Werten. Beim Trapez zählen die Randwerte nur halb.'],['55.5','Multipliziere noch mit der Streifenbreite 2.']]},
- hint:'T = Δt · ([[z₀ | 2]] + z₁ + z₂ + z₃ + [[z₄ | 2]]) mit Δt = 2.',
- lsg:'T = 2 · (5 + 14 + 16 + 15 + 5,5) = 2 · 55,5 = 111 Liter\nMittlerer Zufluss: [[111 | 8]] ≈ 13,9 Liter pro Minute'},
+ fe:{0:[['132','Das sind fünf Rechtecke. In 8 Minuten gibt es nur vier Streifen, der letzte Messwert zählt nicht mehr.'],['112','Du hast die Messwerte am Ende der Streifen genommen. Gefragt sind die am Beginn.'],['55','Multipliziere noch mit der Streifenbreite 2.']]},
+ hint:'Jedes Rechteck ist z · Δt mit Δt = 2 min.',
+ lsg:'V ≈ 2 · (10 + 14 + 16 + 15)\n= 2 · 55\n= 110 Liter\n\nMittlerer Zufluss: [[110 | 8]] = 13,75 Liter pro Minute'},
 {id:'m7-pk-ni-regen',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.1, AN 4.3',ti:'Regenmessung (Typ 2)',
  text:'Bei einem Regenschauer wird jede halbe Stunde die Niederschlagsrate r gemessen (r in Millimeter pro Stunde). 1 mm Niederschlag bedeutet 1 Liter Wasser pro m².\n\n| t in h | r in mm pro h |\n| 0 | 0 |\n| 0,5 | 7 |\n| 1 | 10 |\n| 1,5 | 8 |\n| 2 | 0 |',teile:[
- {text:'Berechne mit der Trapezsumme den gesamten Niederschlag in mm.',f:'12.5',u:'',tol:0.003,pkt:1,lsg:'T = 0,5 · (0 + 7 + 10 + 8 + 0) = 0,5 · 25 = 12,5 mm (die Randwerte sind 0)',err:[['25','Multipliziere noch mit der Streifenbreite 0,5 h.']]},
+ {text:'Berechne den gesamten Niederschlag in mm näherungsweise mit Rechtecken. Die Höhe ist jeweils der Messwert am Beginn der halben Stunde.',f:'12.5',u:'',tol:0.003,pkt:1,lsg:'0,5 · (0 + 7 + 10 + 8) = 0,5 · 25 = 12,5 mm',err:[['25','Multipliziere noch mit der Streifenbreite 0,5 h.']]},
  {text:'Berechne, wie viele Liter Regen auf ein Dach mit 80 m² Grundfläche fallen.',f:'1000',u:'',tol:0.003,pkt:1,lsg:'12,5 mm = 12,5 Liter pro m²\n12,5 · 80 = 1 000 Liter'},
- {typ:'mc',text:'Der Verlauf wird durch r(t) = 10t · (2 − t) modelliert. Die Trapezsumme dieses Modells mit Δt = 0,5 ist kleiner als das Integral. Warum?',opts:['Der Graph von r ist rechtsgekrümmt, die Sehnen liegen unter dem Graphen.','Der Graph von r ist linksgekrümmt, die Sehnen liegen über dem Graphen.','Die Trapezsumme ist immer kleiner als das Integral.','Die Streifen sind zu breit, mit schmäleren Streifen würde T größer als das Integral.'],fb:['','r″(t) = −20 < 0: rechtsgekrümmt.','Bei linksgekrümmten Graphen ist T größer als das Integral.','Mit schmäleren Streifen nähert sich T dem Integral, bleibt aber darunter.'],pkt:1,lsg:'r″(t) = −20 < 0: Der Graph ist rechtsgekrümmt. Die geraden Trapezseiten liegen unter dem Graphen, also T < Integral.'},
+ {typ:'mc',text:'Der Verlauf wird durch r(t) = 10t · (2 − t) modelliert. Welche Aussage über [[∫ 0 bis 2]] r(t) dt ist richtig?',opts:['Es ist der Grenzwert der Summe r(t₁) · Δt + … + r(tₙ) · Δt für n → ∞ und gibt den Niederschlag in mm an.','Es gibt die mittlere Niederschlagsrate in mm pro Stunde an.','Es gibt an, wie stark es nach 2 Stunden regnet.','Es ist bei jeder Funktion r gleich der Summe der vier Rechtecke.'],fb:['','Dafür müsste man noch durch 2 Stunden dividieren.','Das wäre der Funktionswert r(2).','Die Summe der Rechtecke ist nur ein Näherungswert. Erst für n → ∞ entsteht das Integral.'],pkt:1,lsg:'mm pro Stunde mal Stunde ergibt mm: Das Integral ist der gesamte Niederschlag. Es ist der Grenzwert der Rechtecksummen, wenn die Streifen immer schmaler werden.'},
  {text:'Berechne den Niederschlag in mm mit dem Modell r exakt.',f:'40/3',u:'',tol:0.003,pkt:1,lsg:'[[∫ 0 bis 2]] (20t − 10t²) dt = 40 − [[80 | 3]] = [[40 | 3]] ≈ 13,3 mm'}],
- hint:'Trapezsumme mit Streifenbreite 0,5. Niederschlag in mm = Liter pro m².'},
+ hint:'Jedes Rechteck ist r · Δt mit Δt = 0,5 h. Niederschlag in mm = Liter pro m².'},
 {id:'m7-pk-ni-param',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.1',ti:'Streifen unter 1/x (Typ 2, reduzierter Kontext)',
  text:'Gegeben ist f(x) = [[1 | x]] im Intervall [1; 3]. Das Intervall wird in n gleich breite Streifen geteilt.',teile:[
  {text:'Berechne die Untersumme U für n = 2.',f:'5/6',u:'',tol:0.003,pkt:1,lsg:'Streifenbreite 1, f fällt: kleinste Werte rechts\nU = 1 · (f(2) + f(3)) = [[1 | 2]] + [[1 | 3]] = [[5 | 6]] ≈ 0,833',err:[['1.5','Das ist die Obersumme. f fällt, also liegt der kleinste Wert rechts im Streifen.']]},
  {text:'Berechne den exakten Wert [[∫ 1 bis 3]] [[1 | x]] dx.',f:'ln(3)',u:'',tol:0.003,pkt:1,lsg:'[[∫ 1 bis 3]] [[1 | x]] dx = ln(3) ≈ 1,099'},
  {text:'Für O − U gilt O − U = [[2 | n]] · (f(1) − f(3)). Bestimme die kleinste Anzahl n, für die O − U < 0,01 ist.',f:'134',u:'',tol:0,pkt:1,lsg:'[[2 | n]] · (1 − [[1 | 3]]) = [[4 | 3n]] < 0,01\nn > 133,3, also n = 134',err:[['133','Für n = 133 ist [[4 | 399]] ≈ 0,01003, also noch nicht kleiner als 0,01.']]},
- {typ:'mc',text:'Für n = 2 ist die Trapezsumme T = [[7 | 6]] ≈ 1,167. Welche Aussage ist richtig?',opts:['T > ln(3), weil der Graph von f linksgekrümmt ist.','T < ln(3), weil der Graph von f rechtsgekrümmt ist.','T = ln(3), weil T der Mittelwert von U und O ist.','T > ln(3), weil f fällt.'],fb:['','f″(x) = [[2 | x³]] > 0: f ist linksgekrümmt, nicht rechtsgekrümmt.','T ist der Mittelwert von U und O, aber nicht gleich dem Integral.','Ob T zu groß oder zu klein ist, hängt von der Krümmung ab, nicht vom Fallen.'],pkt:1,lsg:'f″(x) = [[2 | x³]] > 0: linksgekrümmt. Die Sehnen liegen über dem Graphen: T ≈ 1,167 > ln(3) ≈ 1,099.'}],
+ {typ:'mc',text:'Bei der Obersumme ist die Höhe jedes Rechtecks der Funktionswert am linken Rand des Streifens. Welche Eigenschaft von f ist der Grund dafür?',opts:['f ist im Intervall [1; 3] streng monoton fallend.','f ist im Intervall [1; 3] linksgekrümmt.','f ist im Intervall [1; 3] positiv.','Die Streifen sind alle gleich breit.'],fb:['','Die Krümmung sagt nichts darüber, wo der größte Wert im Streifen liegt.','Auch steigende Funktionen können positiv sein. Dort liegt der größte Wert am rechten Rand.','Die Breite sagt nichts darüber, wo der größte Wert im Streifen liegt.'],pkt:1,lsg:'f fällt: Der größte Funktionswert in jedem Streifen liegt am linken Rand.'}],
  hint:'f fällt: Untersumme mit den rechten Werten, Obersumme mit den linken.'},
 /* --- Übung: Stetige Zufallsvariablen (kurz) --- */
 {id:'m7-pk-sz-bus',typ:'tabelle',m:7,th:'Stetige Zufallsvariablen',stufe:'training',gk:'WS 3.4',ti:'Warten auf den Bus',text:'Ein Bus fährt alle 15 Minuten. Die Wartezeit X (in Minuten) einer zufällig ankommenden Person ist im Intervall [0; 15] gleichverteilt. Gib die Dichtefunktion an und berechne die Wahrscheinlichkeiten.',
@@ -20170,7 +20182,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zuerst umformen",
-    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den uns bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
    },
    {
     "typ": "aufgaben",
@@ -21405,14 +21417,14 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m7-numerisch",
   "m": 7,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.",
+  "neu": "Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.",
   "titel": "Numerisches Integrieren",
-  "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).",
+  "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Näherungswerte aus Messwerten (AN 4.1).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Gesucht ist die grüne Fläche unter der Glockenkurve f(x) = e[[^−x²]] zwischen 0 und 1.\n\n[[Grafik 1]]\n\n**Kannst du sie mit einer Stammfunktion berechnen?**\n\n[[Klick]]\n\nNein. Zu e[[^−x²]] kann man keine Stammfunktion mit den bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.\n\n[[Klick]]\n\n**Zwischen welchen Werten liegt die Fläche sicher?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nDas grüne Rechteck liegt unter dem Graphen, das violette ragt darüber hinaus. Beide sind 1 breit:\n\n~ 1 · f(1) < [[∫ 0 bis 1]] e[[^−x²]] dx < 1 · f(0)\n~ 0,37 < [[∫ 0 bis 1]] e[[^−x²]] dx < 1\n\nMit schmaleren Rechtecken wird es genauer.",
+    "text": "Gesucht ist die grüne Fläche unter der Glockenkurve f(x) = e[[^−x²]] zwischen 0 und 1.\n\n[[Grafik 1]]\n\n**Kannst du sie mit einer Stammfunktion berechnen?**\n\n[[Klick]]\n\nNein. Zu e[[^−x²]] kann man keine Stammfunktion mit den uns bekannten Funktionen hinschreiben. Dann rechnet man **numerisch**: Man nähert die Fläche an, zum Beispiel durch Rechtecke.\n\n[[Klick]]\n\n**Zwischen welchen Werten liegt die Fläche sicher?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nDas grüne Rechteck liegt unter dem Graphen, das violette ragt darüber hinaus. Beide sind 1 breit:\n\n~ 1 · f(1) < [[∫ 0 bis 1]] e[[^−x²]] dx < 1 · f(0)\n~ 0,37 < [[∫ 0 bis 1]] e[[^−x²]] dx < 1\n\nMit schmaleren Rechtecken wird es genauer.",
     "graphs": [
      {
       "x": "x",
@@ -21526,148 +21538,33 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Geheimnis der Schreibweise",
-    "text": "Bei n Streifen ist die Summe der Rechtecke\n\n~ f(x₁) · Δx + f(x₂) · Δx + … + f(xₙ) · Δx\n\nJeder Summand ist ein schmales Rechteck: Höhe f(x) mal Breite Δx.\n\n**Erkennst du, woher die Schreibweise [[∫ a bis b]] f(x) dx kommt?**\n\n[[Klick]]\n\n| Rechtecke | Integral |\n| Summe | ∫ (langes S) |\n| f(x) · Δx | f(x) dx |\n| Breite Δx | dx (Breite → 0) |\n\nGottfried Wilhelm Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.\n\n> **Das Integral als Grenzwert einer Summe von Produkten**\n> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] (f(x₁) · Δx + … + f(xₙ) · Δx)"
+    "text": "Jeder Streifen ist ein Rechteck mit der Höhe f(xᵢ) und der Breite Δx. Kurz schreibt man die Summe so:\n\n~ f(x₁) · Δx + … + f(xₙ) · Δx = [[Σ i bis n]] f(xᵢ) · Δx\n\nΣ („Sigma“) ist das große griechische S: Setz für i zuerst 1, dann 2, … bis n ein und addiere alles.\n\n**Was wird daraus, wenn es immer mehr Streifen werden?**\n\n[[Klick]]\n\nDie Streifen werden immer schmaler, und aus der Summe wird das Integral:\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n[[Klick]]\n\n[[Spalten]]\n**Daher kommt die Schreibweise:**\n\n| Summe | Σ | f(xᵢ) | Δx |\n| Integral | ∫ | f(x) | dx |\n\nLeibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.\n\n[[Spalte]]\n\n[[Bild portraet-leibniz]]\n\n[[/Spalten]]\n\n> **Das Integral als Grenzwert einer Summe von Produkten**\n> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] [[Σ i bis n]] f(xᵢ) · Δx"
    },
    {
     "typ": "text",
     "titel": "Jetzt verstehst du die Anwendungen",
-    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem sehr schmalen Streifen ist die Geschwindigkeit fast konstant. Dort ist der Weg ungefähr v · Δt. Das Integral addiert alle diese kleinen Wege:\n\n~ v(t₁) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte."
+    "text": "**Warum multiplizierst du bei konstanter Geschwindigkeit, integrierst aber bei veränderlicher?**\n\n[[Klick]]\n\nIn einem schmalen Streifen ist v fast konstant: Weg ≈ v · Δt. Das Integral addiert alle diese Wege:\n\n~ [[Σ i bis n]] v(tᵢ) · Δt [[Pfeil n → ∞]] [[∫ a bis b]] v(t) dt\n\n[[Klick]]\n\n**Bei den anderen Anwendungen ist es genauso:**\n\n| Größe | [[+]] ein Streifen | [[++]] alle Streifen |\n| Weg s | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen V | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie W | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit W | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser V | z · Δt | [[∫ a bis b]] z(t) dt |\n\n[[Klick]]\n\n[[Spalten]]\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> In einem schmalen Streifen ist die veränderliche Größe fast konstant. Das Integral ist der Grenzwert der Summe dieser Produkte.\n\n[[Spalte]]\n\n[[Bild ni-streifen]]\n\n[[/Spalten]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2",
     "aufgaben": [
-     "m7-ni-bedeutung"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Trapeze statt Rechtecke",
-    "text": "Eine Radfahrerin misst alle 10 Sekunden ihre Geschwindigkeit. Einen Funktionsterm gibt es nicht.\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nVerbinde die Messpunkte geradlinig. Darunter liegen vier Trapeze. Jedes hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n~ 10 · [[4 + 6 | 2]] = 50\n~ 10 · [[6 + 7 | 2]] = 65\n~~\n~ 10 · [[7 + 6 | 2]] = 65\n~ 10 · [[6 + 5 | 2]] = 55\n\n[[Klick]]\n\n~> s ≈ 50 + 65 + 65 + 55\n~ = 235 m\n\n[[Klick]]\n\n[[Animation trapeze]]\n\nTrapeze sind meist genauer als Rechtecke: Bei der Glockenkurve ergeben schon 4 Trapeze 0,743. Der genaue Wert ist 0,7468.\n\n[[Klick]]\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> **Rechtskrümmung:** Die Trapeze liegen unter dem Graphen, T ist zu klein.\n> **Linkskrümmung:** Die Trapeze ragen über den Graphen hinaus, T ist zu groß.\n> [[Skizze ni-trapez]]",
-    "graphs": [
-     {
-      "x": "t in s",
-      "y": "v in m/s",
-      "xmin": 0,
-      "xmax": 45,
-      "xstep": 10,
-      "ymin": 0,
-      "ymax": 8,
-      "ystep": 2,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "",
-        "p": [
-         [
-          10,
-          0
-         ],
-         [
-          10,
-          6
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          20,
-          0
-         ],
-         [
-          20,
-          7
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          30,
-          0
-         ],
-         [
-          30,
-          6
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "",
-        "p": [
-         [
-          40,
-          0
-         ],
-         [
-          40,
-          5
-         ]
-        ],
-        "farbe": "#888",
-        "strich": "4 4"
-       },
-       {
-        "name": "v",
-        "p": [
-         [
-          0,
-          4
-         ],
-         [
-          10,
-          6
-         ],
-         [
-          20,
-          7
-         ],
-         [
-          30,
-          6
-         ],
-         [
-          40,
-          5
-         ]
-        ],
-        "punkte": true,
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "unter": "Messwerte, geradlinig verbunden: vier Trapeze"
-     }
-    ]
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3",
-    "aufgaben": [
-     "m7-ni-messwerte",
-     "m7-ni-kruemmung"
+     "m7-ni-bedeutung",
+     "m7-ni-messwerte"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |\n\n**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen."
+    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n\n**Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-ni-st-2aus5",
-     "m7-ni-st-teich"
+     "m7-ni-st-param",
+     "m7-ni-st-laufband"
     ]
    }
   ]
@@ -25248,7 +25145,7 @@ const PK_VORLAGEN=[
    "m7-ni-schreibweise",
    "m7-pk-ni-1aus5",
    "m7-pk-ni-2aus5",
-   "m7-pk-ni-zuord",
+   "m7-ni-st-zuord",
    "m7-pk-ni-luecke",
    "m7-pk-ni-zisterne",
    "m7-pk-ni-regen",
@@ -27404,8 +27301,8 @@ ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entste
     if(ful){g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')} L${xsA.slice().reverse().map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')} Z" fill="#aed6f1" fill-opacity=".45" stroke="none"/>`;
       const rb=F.f(F.b);if(rb>0.05)g+=`<ellipse cx="${f1(X(F.b))}" cy="${Y0}" rx="${f1(kk*rb*s)}" ry="${f1(rb*s)}" fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.6"/>`}
     /* Ringe und Mantellinien, so weit schon gedreht */
-    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
-      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"/>`}}
+    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';/*patch527*/if(ful&&i<nR){for(const q of [0,1]){p='';for(let j=0;j<=24;j++)p+=(j?' L':'M')+pt(P(x,r,Math.PI*(q+j/24)));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity="${q?.8:.55}"${q?'':' stroke-dasharray="4 4"'}/>`}continue}for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
+      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"${ful&&th<180?' stroke-dasharray="4 5" opacity=".7"':''}/>`}}
     /* die sich drehende Fläche unter dem Graphen */
     if(!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')} L${f1(X(F.b))} ${Y0} L${f1(X(F.a))} ${Y0} Z" fill="#2ecc71" fill-opacity=".35" stroke="none"/>`;
     g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
@@ -27413,7 +27310,7 @@ ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entste
     if(phi>0.5&&!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
     /* Querschnitt an der Stelle x0 */
     const r0=F.f(x0),C=[X(x0),Y0];
-    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#ce93d8" fill-opacity=".4" stroke="#8e24aa" stroke-width="2.6"/>`;
+    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#ce93d8" fill-opacity=".4"/>`+[0,1].map(q=>{const a=f1(Y0-r0*s),b=f1(Y0+r0*s),v=x0>F.b-1e-6;return`<path d="M${f1(C[0])} ${a} A${f1(kk*r0*s)} ${f1(r0*s)} 0 0 ${q} ${f1(C[0])} ${b}" fill="none" stroke="#8e24aa" stroke-width="${q&&!v?1.8:2.6}"${q&&!v?' stroke-dasharray="6 5"':''}/>`}).join('');
       else if(phi>0.5){const m=Math.max(2,Math.ceil(phi/5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x0,r0,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#8e24aa" stroke-width="2.6"/>`}
       const Q=P(x0,r0,ful?0:ph);g+=`<line x1="${f1(C[0])}" y1="${Y0}" x2="${f1(Q[0])}" y2="${f1(Q[1])}" stroke="#8e24aa" stroke-width="2.4"/>`+abPkt(C[0],Y0,'#8e24aa',3.5)+abPkt(Q[0],Q[1],'#8e24aa',6);
       const M=[(C[0]+Q[0])/2,(Y0+Q[1])/2];g+=abT(M[0]-8,M[1]+5,'r = f(x)',{a:'end',c:'#8e24aa',s:13});if(ful)g+=abT(C[0]+kk*r0*s*.8+9,Y0+r0*s*.62+5,'A(x)',{a:'start',c:'#8e24aa',s:15})}
@@ -34637,6 +34534,32 @@ BILDER['ni-trapez']={w:420,h:160,mw:340,alt:'Zwei Bilder mit je einem Trapez. Li
  return`<polygon points="${a},${G} ${a},${f(a).toFixed(1)} ${b},${f(b).toFixed(1)} ${b},${G}" fill="#5dade2" fill-opacity="0.45" stroke="#1a5a8a" stroke-width="2"/>`+svgL(X+6,G,X+186,G,'#444',1.8)+maszEnd(X+194,G,0)+`<polyline points="${fbLi(f,X+14,X+174).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT((a+b)/2+16,G-22,'T',{s:20,b:1,a:'middle',c:'#1a5a8a'})+svgT(X+98,G+25,t1,{s:16,b:1,a:'middle'})};
  return teil(2,t=>24+80*(2*t-t*t),'T zu klein')+teil(216,t=>24+80*t*t,'T zu groß')}};
 /* Ende patch523 */
+/* patch529: Streifen der Breite Δx */
+BILDER['ni-streifen']={w:470,h:242,mw:400,alt:'Graph von f über dem Intervall von a bis b. Die Fläche darunter ist in acht gleich breite Streifen geteilt. Ein Streifen ist violett: Er hat die Breite Delta x, die Höhe f von x i und den Flächeninhalt f von x i mal Delta x.',svg:()=>{const G=186,a=90,d=40,n=8,k=5,V='#7d3c98',pf=(x,y,w)=>`<path d="M0 0 L-9 -4.5 L-9 4.5 Z" fill="${V}" transform="translate(${x} ${y}) rotate(${w})"/>`,f=x=>{const t=(x-a)/(n*d);return G-(62+58*Math.sin(3.5*t)+34*t)},m=a+d*(k+.5),y=f(m);let r='';
+ for(let i=0;i<n;i++){const x=a+i*d,h=f(x+d/2),v=i===k;r+=`<rect x="${x}" y="${h.toFixed(1)}" width="${d}" height="${(G-h).toFixed(1)}" fill="${v?'#a569bd':'#5dade2'}" fill-opacity="${v?.6:.35}" stroke="${v?V:'#1a5a8a'}" stroke-width="${v?2.4:1.4}"/>`}
+ return r+svgL(16,G,438,G,'#444',1.8)+maszEnd(446,G,0)+svgL(50,G+14,50,22,'#444',1.8)+maszEnd(50,14,-90)+svgT(452,G+19,'x',{s:16,a:'middle'})
+ +`<line x1="50" y1="${y.toFixed(1)}" x2="${m}" y2="${y.toFixed(1)}" stroke="${V}" stroke-width="1.6" stroke-dasharray="5 4"/>`+svgT(44,y+5,'f(xᵢ)',{s:16,b:1,a:'end',c:V})
+ +`<polyline points="${fbLi(f,a-14,a+n*d+16).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="2.8"/>`+svgT(a+n*d+22,f(a+n*d+16)+4,'f',{s:17,b:1,c:'#1f4e9e'})
+ +`<circle cx="${m}" cy="${y.toFixed(1)}" r="4" fill="${V}"/>`+svgL(m+6,y+34,m+44,34,V,1.6)+svgT(m+40,26,'Fläche f(xᵢ) · Δx',{s:17,b:1,a:'middle',c:V})
+ +svgT(a,G+19,'a',{s:16,a:'middle'})+svgT(a+n*d,G+19,'b',{s:16,a:'middle'})+svgT(m,G+19,'xᵢ',{s:16,b:1,a:'middle',c:V})
+ +svgL(m-d/2,G+4,m-d/2,G+38,V,1.2)+svgL(m+d/2,G+4,m+d/2,G+38,V,1.2)+svgL(m-d/2+6,G+32,m+d/2-6,G+32,V,1.8)+pf(m-d/2,G+32,180)+pf(m+d/2,G+32,0)+svgT(m,G+54,'Δx',{s:16,b:1,a:'middle',c:V})}};
+/* Ende patch529 */
+/* patch530: Porträt Leibniz */
+BILDER['portraet-leibniz']={w:440,h:222,alt:'Gottfried Wilhelm Leibniz, 1646 bis 1716: Porträt mit langer dunkler Perücke',
+  svg(){return pmKarte('leibniz',296,'Gottfried Wilhelm Leibniz','1646–1716, Leipzig, Hannover',['Mathematiker, Philosoph und Jurist.','Er entwickelte die Differential- und','Integralrechnung, unabhängig von','Isaac Newton.'],'Gemälde von Christoph Bernhard Francke, um 1695 · gemeinfrei · Wikimedia Commons')}};
+/* Ende patch530 */
+/* patch531: Laufband mit Stufen */
+BILDER['laufband']={w:460,h:300,mw:460,alt:'Oben links läuft eine Person auf einem Laufband. Diagramm: t von 0 bis 2 Minuten, Geschwindigkeit in Meter pro Minute. Vier gleich breite violette Stufen mit den Höhen f von 0, f von 0,5, f von 1 und f von 1,5 steigen wie eine Treppe an. Der Graph von f ist eine steigende Gerade, die jede Stufe am linken Rand berührt.',svg:()=>{const X=t=>58+168*t,Y=v=>250-v*5/6,V='#7d3c98',B='#1f4e9e',f=t=>40*t+120,k=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;let r='';
+ for(let v=40;v<=200;v+=40)r+=svgL(X(0),Y(v),X(2.15),Y(v),'#dde1e6',1)+svgT(X(0)-7,Y(v)+5,v,{s:13,a:'end'});
+ [0,.5,1,1.5].forEach((t,i)=>{r+=`<rect x="${X(t)}" y="${Y(f(t)).toFixed(1)}" width="84" height="${(250-Y(f(t))).toFixed(1)}" fill="#a569bd" fill-opacity="${i%2?.42:.3}" stroke="${V}" stroke-width="1.2" stroke-opacity=".5"/>`+svgL(X(t),Y(f(t)),X(t+.5),Y(f(t)),V,3.4)+svgT(X(t)+42,Y(f(t))+24,'f('+String(t).replace('.',',')+')',{s:15,b:1,a:'middle',c:V})});
+ [0,.5,1,1.5,2].forEach(t=>{r+=svgL(X(t),250,X(t),255,'#444',1.4)+svgT(X(t),270,String(t).replace('.',','),{s:13,a:'middle'})});
+ r+=svgL(X(0),250,432,250,'#444',1.8)+maszEnd(440,250,0)+svgL(X(0),250,X(0),30,'#444',1.8)+maszEnd(X(0),22,-90)+svgT(440,288,'t in min',{s:13,a:'end'})+svgT(10,15,'v in m/min',{s:13});
+ r+=svgL(X(0),Y(120),X(2),Y(200),B,2.6)+svgT(X(2)+8,Y(200)+4,'f',{s:17,b:1,c:B});
+ /* Person am Laufband */
+ r+='<g transform="translate(-14 -9)">'+`<rect x="92" y="112" width="112" height="9" rx="4.5" fill="#5d6d7e"/><circle cx="98" cy="116.5" r="3" fill="#eef1f4"/><circle cx="198" cy="116.5" r="3" fill="#eef1f4"/>`+k('M190 112 L198 66','#5d6d7e',4)+k('M186 65 L204 69','#5d6d7e',6)
+ +`<circle cx="152" cy="42" r="8" fill="#2c3e50"/>`+k('M149 52 L142 78','#2c3e50',7)+k('M149 56 L160 66 L170 60','#2c3e50',4)+k('M148 56 L135 63 L128 54','#2c3e50',4)+k('M142 78 L159 86 L156 108 L163 108','#2c3e50',5)+k('M142 78 L134 95 L116 93 L114 99','#2c3e50',5)+'</g>';
+ return r}};
+/* Ende patch531 */
 /* patch514: Skizzen zum Bauplatz */
 {const X=x=>34+x*4.6,Y=y=>150-y*3.3,f=x=>0.03*x*x+11,P=(a,b,g)=>Array.from({length:41},(_,i)=>{const x=a+(b-a)*i/40;return X(x).toFixed(1)+','+Y(g(x)).toFixed(1)}),
  bp=(kurz,alt,pts,x11)=>({w:200,h:172,mw:210,kurz,alt,svg:()=>`<polygon points="${pts()}" fill="#2ecc71" fill-opacity="0.45"/>`+svgL(X(0),Y(11),X(30),Y(11),'#777',1.5,'5 4')+svgL(X(30),Y(0),X(30),Y(38),'#777',1.5)+svgL(16,150,184,150,'#444',2)+maszEnd(194,150,0)+svgL(34,164,34,16,'#444',2)+maszEnd(34,6,-90)+`<polyline points="${P(0,30.6,f).join(' ')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`+(x11?svgL(X(11),Y(0),X(11),Y(f(11)),'#777',1.5)+svgT(X(11),168,'11',{s:16,b:1,a:'middle'}):'')+svgT(28,Y(11)+5,'11',{s:16,b:1,a:'end'})+svgT(X(30),168,'30',{s:16,b:1,a:'middle'})+svgT(X(30)-16,24,'f',{s:18,b:1,c:'#1f4e9e',a:'middle'})}),
@@ -36252,7 +36175,6 @@ const SK_FOTO = {
   radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
   zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
   streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
-  trapeze: { neben: true, t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
   dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
   glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
   sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
@@ -36617,7 +36539,16 @@ function skFest(b) {
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
   });
 }
-/* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
+/* Teilaufgabe zum Ankreuzen neben einem Bild: Stehen lange Antworten in der schmalen Spalte, wird sie sehr hoch und unter dem Bild
+   bleibt es leer. Dann beginnt der Teil erst unter dem Bild und bekommt die ganze Breite, wenn die Aufgabe dadurch kürzer wird
+   (Johannes, 30.12.: „Platzaufteilung problematisch“). */
+function skUnter(b) {
+  b.querySelectorAll('.sk-q.sk-lang:has(>.graph)>.sk-teil:has(.sk-mc)').forEach(e => {
+    const q = e.parentElement, f = q.querySelector(':scope>.graph'), h = q.offsetHeight;
+    if (getComputedStyle(f).float !== 'right' || e.getBoundingClientRect().top >= f.getBoundingClientRect().bottom) return;
+    e.classList.add('sk-unterm'); if (q.offsetHeight > h - 3 * SK_MM) e.classList.remove('sk-unterm');
+  });
+}
 /* Zeichen, die es in der fetten Bildschrift nicht gibt (∈, ∥, ℝ …), verstärkt der Browser künstlich. Manche PDF-Betrachter füllen sie dann ganz aus (Johannes, 01.01.2027, 20:40). In Zeichnungen daher normal statt fett. */
 function skSymbole(b) {
   const Z = /([⁰⁺⁻₊ₙₛℂℕℚℝℤ⇆⇒∈∉∛∥∪∩⊂⊥⋅⋮⋯✓✕✗]+)/, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => Z.test(n.data) && n.parentElement.closest('svg text') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT }), T = [];
@@ -36632,6 +36563,7 @@ function skKlick(b) {
   if (typeof KLICK === 'undefined') return;
   b.querySelectorAll('.graph.bild[data-bild],.graph[data-klg]').forEach(e => { const n = e.dataset.klg || BILDER[e.dataset.bild]?.kl; if (n && KLICK[n] && !e.querySelector('.sk-kl')) e.insertAdjacentHTML('beforeend', '<span class="sk-kl">▶</span>'); });
 }
+/* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
   const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
@@ -36716,7 +36648,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skUnter(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {
