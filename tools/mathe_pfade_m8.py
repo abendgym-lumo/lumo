@@ -1354,6 +1354,7 @@ A('Anwenden: Vom Graphen von f′ zu f', ['m8-an-fstrich-parabel'])
 T('Eigenschaften in Gleichungen übersetzen', """> **Eigenschaften und Gleichungen**
 > | Eigenschaft von f | Gleichung |
 > | Der Graph geht durch P = (a | b). | f(a) = b |
+> | a ist eine Nullstelle. | f(a) = 0 |
 > | a ist eine Extremstelle. | f′(a) = 0 |
 > | a ist eine Wendestelle. | f″(a) = 0 |
 > | Die Tangente bei a hat die Steigung k. | f′(a) = k |
