@@ -24,7 +24,7 @@ function puLK(art,an){const zu={b:1,d:1,g:1,k:1}[art],rot='#c0392b',bl='#2c3e50'
   if(art==='f')s+=K('M53 78 '+F,rot)+K('M89 70 C89 44 118 40 136 46',bl)+`<g transform="translate(136 46) rotate(22)">${puSch(0,0,false)}</g>`+K('M179 63 C200 74 222 128 261 128',bl)+puTx(196,34,'Schalter offen',{s:13,a:'start'});
   if(art==='g')s+=K('M53 78 '+F,rot)+K('M89 70 C89 44 118 40 136 46',bl)+`<g transform="translate(140 48) rotate(22)">${puPa('M0 0 H40 a7 7 0 0 1 0 14 H8 a5 5 0 0 1 0 -10 H36',0,'#7f8c8d',3)}</g>`+K('M178 63 C200 74 222 128 261 128',bl)+puTx(178,40,'Büroklammer',{s:13,a:'start'});
   return s+puGl(270,146,an&&zu?1:0)+(an&&art==='c'?puTx(300,166,'wird heiß!',{s:13,c:PU_Q}):'')}
-ANIM.puleuchtet={unter:'Flachbatterie, Lämpchen, zwei Kabel. Entscheide zuerst, dann drück.',foto:{tx:'**Spiel „Leuchtet es?“:** Baut die Schaltungen von der vorigen Seite nach oder spielt das Spiel gemeinsam am Beamer.'},init(box){const J=['Leuchtet','Leuchtet nicht'],R=(a,f,r,w)=>[z=>puLK(a,z>=0),f,J,r,w];
+ANIM.puleuchtet={unter:'Flachbatterie, Lämpchen, zwei Kabel. Entscheide zuerst, dann drück.',foto:{tx:'**Spiel „Leuchtet es?“:** Baut eure Schaltungen aus dem Schritt davor nach oder spielt das Spiel gemeinsam am Beamer.'},init(box){const J=['Leuchtet','Leuchtet nicht'],R=(a,f,r,w)=>[z=>puLK(a,z>=0),f,J,r,w];
   puQuiz(box,{h:178,R:[R('a','Ein Kabel vom Pluspol zum Fußpunkt der Lampe.',1,'Ein Weg hin genügt nicht. Es fehlt der Weg zurück zur Batterie.'),
    R('b','Ein Kabel zum Fußpunkt, eines zum Gewinde.',0,'Der Kreis ist geschlossen: hinein beim Fußpunkt, durch den Glühdraht, hinaus beim Gewinde.'),
    R('c','Beide Kabel berühren das Gewinde.',1,'Der Strom nimmt die Abkürzung über das Gewinde und geht nicht durch den Glühdraht. Das ist ein Kurzschluss.'),

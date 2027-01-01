@@ -717,7 +717,8 @@ So kannst du beginnen: „Ich glaube …, weil …“
 
 | Licht | ergibt |
 | Rot + Grün | [[+]] Gelb |
-| Rot + Blau | [[+]] Pink |
+| Rot + Blau | [[+]] Magenta (Pink) |
+| Grün + Blau | [[+]] Cyan (Türkis) |
 | Rot + Grün + Blau | [[+]] Weiß |
 
 [[Klick]]

@@ -96,7 +96,7 @@ A('Übung 2', ['pu3-kr-reib-mc', 'pu3-kr-zug-tab', 'pu3-kr-rad-ein'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Merke |
 > | Kraft | ändert die Bewegung oder die Form |
-> | Einheit | Newton (N), 100 g ziehen mit 1 N |
+> | Einheit | Newton (N), rund 1 N für 100 g |
 > | Masse | überall gleich, in kg |
 > | Gewichts­kraft | am Mond nur ein Sechstel |
 > | Reibung | rau und fest gedrückt: groß |

@@ -5194,7 +5194,7 @@
    {
     "typ": "text",
     "titel": "Aus Rot und Grün wird Gelb",
-    "text": "**Was passiert, wenn zwei Lampen zusammen leuchten?** Schau auf das weiße T-Shirt.\n\n| Licht | ergibt |\n| Rot + Grün | [[+]] Gelb |\n| Rot + Blau | [[+]] Pink |\n| Rot + Grün + Blau | [[+]] Weiß |\n\n[[Klick]]\n\n**Versuch:** Setz einen winzigen Wassertropfen auf ein weißes Handydisplay. Was siehst du?\n\n[[Klick]]\n\nkleine rote, grüne und blaue Punkte"
+    "text": "**Was passiert, wenn zwei Lampen zusammen leuchten?** Schau auf das weiße T-Shirt.\n\n| Licht | ergibt |\n| Rot + Grün | [[+]] Gelb |\n| Rot + Blau | [[+]] Magenta (Pink) |\n| Grün + Blau | [[+]] Cyan (Türkis) |\n| Rot + Grün + Blau | [[+]] Weiß |\n\n[[Klick]]\n\n**Versuch:** Setz einen winzigen Wassertropfen auf ein weißes Handydisplay. Was siehst du?\n\n[[Klick]]\n\nkleine rote, grüne und blaue Punkte"
    },
    {
     "typ": "aufgaben",
@@ -5738,7 +5738,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), 100 g ziehen mit 1 N |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Auf einer Federwaage würde auf dem Mond weniger stehen. Was zeigt eine Balkenwaage mit Gewichtsstücken?"
+    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), rund 1 N für 100 g |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Auf einer Federwaage würde auf dem Mond weniger stehen. Was zeigt eine Balkenwaage mit Gewichtsstücken?"
    },
    {
     "typ": "aufgaben",
@@ -5813,7 +5813,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), 100 g ziehen mit 1 N |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Ergänze: „Auf dem Mond ist die Masse …, aber die Gewichtskraft ist …“"
+    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), rund 1 N für 100 g |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Ergänze: „Auf dem Mond ist die Masse …, aber die Gewichtskraft ist …“"
    },
    {
     "typ": "aufgaben",
