@@ -1,0 +1,44 @@
+/* Prüfwerkzeug für die Physik-Unterstufe (t_physik.html auf Port 8765, siehe bau.sh). Ausgabe nach /tmp/pu.
+   node pu.js schritte KURZ[,KURZ] [BREITE=390] [praes]   alle Schritte als Bilderbogen, meldet Überlauf   (KURZ z. B. 3-stromkreis)
+   node pu.js anim NAME [NAME …] | alle:RX                Animationen zu festen Zeiten, meldet Text über dem Rand und übereinander
+   node pu.js bild NAME …                                 Zeichnungen
+   node pu.js pdf KURZ                                    Skriptum als PDF */
+const{chromium}=require('playwright');const fs=require('fs');const[cmd,...A]=process.argv.slice(2);const w=ms=>new Promise(r=>setTimeout(r,ms));const O='/tmp/pu/';
+const kurs=m=>({id:'KPU'+m,name:'Ph '+m+'A',fach:'Physik',modul:+m,stufe:'Klasse',nr:String(m),sek:1,schulart:'ahs',label:'Klasse '+m+'A',l:'Schüler:innen',e:'Schüler:in',themen:[],archiviert:false,n:0});
+async function seite(b,m,W,H,sc){const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:sc||1});await c.route('https://**',r=>r.abort());const p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));p.on('console',x=>{if(/error|warning/.test(x.type())&&/Animation|Error/.test(x.text()))p.er.push(x.text().slice(0,200))});
+ await p.addInitScript(k=>{localStorage.setItem('lumo.sitzung',JSON.stringify({name:'J L',email:'j.l@ahs.at',lehrkraft:true,kurse:[k],ts:Date.now()}));window.print=()=>{}},kurs(m));await p.goto('http://localhost:8765/t_physik.html?kurs=KPU'+m+'&tab=pfade&v=999999999999');await w(900);return p}
+(async()=>{const b=await chromium.launch();
+if(cmd==='schritte')for(const k of A[0].split(',')){const m=k[0],W=+A[1]||390,PR=A[2]==='praes';const p=await seite(b,m,W,PR?800:900);
+ const ok=await p.evaluate(async v=>{if(!PF_VORLAGEN.find(x=>x.id===v))return 0;await H.pfVorlage(v);return st.pfade.at(-1).schritte.length},'v-pu'+k);if(!ok){console.log(k,'fehlt');continue}
+ await p.evaluate(PR=>PR?H.praesPf(st.pfade.at(-1).id):H.testPf(st.pfade.at(-1).id),PR);await w(300);const B=[];
+ for(let i=0;i<ok;i++){await p.evaluate(i=>{st.curS=i;st.praesK=0;render()},i);await w(160);if(PR)await p.evaluate(()=>document.querySelectorAll('.praes [data-k]').forEach(e=>{e.setAttribute('data-auf','1');e.style.visibility='visible'}));
+  await p.evaluate(()=>{document.getElementById('toast')?.remove();document.querySelectorAll('.anim-box .par-g').forEach(g=>g._phZeit&&g._phZeit(1e9))});await w(60);
+  const o=await p.evaluate(()=>{const r=[],W=document.documentElement.clientWidth;if(document.documentElement.scrollWidth>W+1)r.push('SEITE '+document.documentElement.scrollWidth);document.querySelectorAll('.merke,.rz,.rech,.rechn,table,.tw,.scroll,main p,main svg,button').forEach(e=>{const q=e.getBoundingClientRect();if(q.width<1)return;const d=e.scrollWidth-e.clientWidth;if((e.tagName!=='svg'&&e.tagName!=='BUTTON'&&d>1)||q.right>W+1)r.push(e.tagName+' '+(d>1?d:Math.round(q.right-W))+' „'+(e.textContent||'').trim().slice(0,50)+'“')});return[...new Set(r)]});
+  if(o.length)console.log(k,W,'Schritt',i+1,o.slice(0,3).join(' | '));const f=O+`s_${k}_${i}.png`;const el=PR?null:await p.$('main');await(el||p).screenshot({path:f});B.push(f)}
+ if(p.er.length)console.log(k,'FEHLER',[...new Set(p.er)].slice(0,4));await p.context().close();await bogen(b,B,O+`${k}_${W}${PR?'p':''}`,PR?2:W<600?5:3,PR?3:1)}
+if(cmd==='anim'){const p=await seite(b,3,1500,900);let N=A;if(/^alle:/.test(A[0]||'')){N=await p.evaluate(r=>Object.keys(ANIM).filter(k=>new RegExp(r).test(k)),A[0].slice(5))}
+ for(const n of N){const M=await p.evaluate(n=>{const pu={S:n.split('@')[1]||''};n=n.split('@')[0];if(!ANIM[n])return['fehlt '+n];document.body.innerHTML='<div id="q" style="display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:6px;width:1480px"></div><style>#q .anim-ctl,#q .anim-box .agross{display:none!important}#q .par-info{min-height:0!important}#q .par-info p{font-size:13.5px!important;margin:0!important;min-height:0!important}</style>';const q=document.getElementById('q'),M=[];
+   const neu=()=>{const d=document.createElement('div');d.className='anim-box';d.style.width='360px';q.appendChild(d);ANIM[n].init(d);return d};const pr=(d,x)=>{const s=d.querySelector('.par-g svg');if(!s)return;const R=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].map(e=>[e.textContent.replace(/\u200b/g,''),e.getBoundingClientRect()]).filter(e=>e[0].trim());
+    t.forEach(([a,r])=>{if(r.left<R.left-1||r.right>R.right+1||r.top<R.top-3||r.bottom>R.bottom+3)M.push(n+' '+x+' über dem Rand: '+a)});
+    for(let a=0;a<t.length;a++)for(let c=a+1;c<t.length;c++){const A=t[a][1],C=t[c][1],h=Math.min(A.bottom,C.bottom)-Math.max(A.top,C.top),u=Math.min(A.right,C.right)-Math.max(A.left,C.left);if(h>5&&u>3)M.push(n+' '+x+' überlappt: '+t[a][0]+' / '+t[c][0])}};
+   const d0=neu(),g=d0.querySelector('.par-g'),wz=d0.classList.contains('pu-quiz')?0:d0.querySelectorAll('.ph-wahl').length||1;
+   if(g._puQ){const R=d0.querySelector('.par-g');d0.remove();for(let i=0;i<20;i++){const d=neu(),z=d.querySelector('.par-g');try{z._puQ(i,-1)}catch(e){d.remove();break}const e2=[...d.querySelectorAll('.anim-ctl button')];const t=d.textContent;pr(d,'Frage '+(i+1));z._puQ(i,i%2)}}
+   else if(d0.querySelector('input[type=range]')&&!g._phT){d0.remove();const V=(pu.S||'').split(';').filter(Boolean);(V.length?V:['0','.34','.67','1']).forEach((f,q)=>{const d=neu();if(wz>1)d.querySelectorAll('.ph-wahl')[q%wz].click();const F=f.split(',');d.querySelectorAll('input[type=range]').forEach((e,j)=>{const a=+e.min,b=+e.max,x=+(F[j]??F[0]);e.value=a+(b-a)*x;e.dispatchEvent(new Event('input',{bubbles:true}))});const z=d.querySelector('.par-g');z._puTick&&z._puTick(7);pr(d,'Regler '+f)})}
+   else{d0.remove();for(let i=0;i<wz;i++)for(const f of(g._phT?(wz>1?[0,.35,.7,1]:[0,.15,.35,.55,.8,1]):g._puTick?[0,60]:[0])){const d=neu(),z=d.querySelector('.par-g');const k=d.querySelectorAll('.ph-wahl')[i];k&&k.click();if(z._phT){z._phZeit(1e9);z._phZeit(z._phT()*f);if(f===1)z._phZeit(1e9)}else if(z._puTick&&f)z._puTick(f);pr(d,i+'/'+f)}}
+   return[...new Set(M)]},n);M.slice(0,12).forEach(x=>console.log(x));if(p.er.length)console.log(n,'FEHLER',p.er.splice(0));const e=await p.$('#q');if(e)await e.screenshot({path:O+'a_'+n.split('@')[0]+'.png'})}}
+if(cmd==='bild'){const p=await seite(b,3,1300,900);const M=await p.evaluate(N=>{document.body.innerHTML='<div id="q" style="display:flex;flex-wrap:wrap;gap:12px;background:#fff;padding:6px;width:1280px"></div>';const M=[];N.flatMap(n=>/^alle:/.test(n)?Object.keys(BILDER).filter(k=>new RegExp(n.slice(5)).test(k)):[n]).forEach(n=>{const d=document.createElement('div');d.innerHTML=BILDER[n]?`<small>${n}</small><br>`+bildTaskHTML(n):'fehlt '+n;d.style.width=Math.min(620,(BILDER[n]?.mw||BILDER[n]?.w||560))+'px';document.getElementById('q').append(d);
+   const s=d.querySelector('svg');if(!s)return;const R=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].map(e=>[e.textContent.replace(/\u200b/g,''),e.getBoundingClientRect()]).filter(e=>e[0].trim());t.forEach(([a,r])=>{if(r.left<R.left-1||r.right>R.right+1||r.top<R.top-3||r.bottom>R.bottom+3)M.push(n+' über dem Rand: '+a)});for(let a=0;a<t.length;a++)for(let c=a+1;c<t.length;c++){const A=t[a][1],C=t[c][1],h=Math.min(A.bottom,C.bottom)-Math.max(A.top,C.top),u=Math.min(A.right,C.right)-Math.max(A.left,C.left);if(h>5&&u>3)M.push(n+' überlappt: '+t[a][0]+' / '+t[c][0])}});return M},A);M.forEach(x=>console.log(x));await(await p.$('#q')).screenshot({path:O+'bilder.png'});if(p.er.length)console.log('FEHLER',p.er)}
+if(cmd==='pdf')for(const k of A){const p=await seite(b,k[0],794,1100);await p.evaluate(async v=>{await H.pfVorlage(v)},'v-pu'+k);await p.evaluate(()=>H.skAuf(st.pfade.at(-1).id));await w(2500);for(let i=0;i<30&&await p.evaluate(()=>!!document.querySelector('#skBlatt .anim-ctl'));i++)await w(300);await p.pdf({path:O+k+'.pdf',printBackground:true,preferCSSPageSize:true});console.log(O+k+'.pdf',p.er.length?p.er:'');await p.context().close()}
+await b.close()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
+async function bogen(b,B,ziel,sp,teile){/* Bilderbogen über Python (PIL) */const{execFileSync}=require('child_process');fs.writeFileSync('/tmp/pu/_b.py',`import sys
+from PIL import Image
+sp=int(sys.argv[1]);ziel=sys.argv[2];L=[Image.open(f).convert('RGB') for f in sys.argv[3:]]
+n=sp*2 if sp>2 else 6
+for t in range(0,len(L),n):
+  M=L[t:t+n];w=max(i.width for i in M);Z=[M[k:k+sp] for k in range(0,len(M),sp)];H=[max(i.height for i in z) for z in Z]
+  o=Image.new('RGB',(w*sp,sum(H)),'#999');y=0
+  for z,h in zip(Z,H):
+    for k,i in enumerate(z):o.paste(i,(k*w,y))
+    y+=h
+  f=min(1,2000/max(o.width,1),2600/max(o.height,1));o=o.resize((int(o.width*f),int(o.height*f)));o.save(f'{ziel}_{t//n+1}.png');print(f'{ziel}_{t//n+1}.png',o.size)
+`);console.log(execFileSync('python3',['/tmp/pu/_b.py',String(sp),ziel,...B]).toString().trim())}

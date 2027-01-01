@@ -727,6 +727,10 @@ _sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import physik_pfade_m1 as _m1, physik_pfade_m2 as _m2
 v += _m1.PFADE + _m2.PFADE
 PAKETE += _m1.PAKETE + _m2.PAKETE
+# Unterstufe (2. bis 4. Klasse, AHS und Mittelschule, ab 01.01.2027): physik_pfade_u2.py bis _u4.py, Aufgaben in physik_u2.js bis _u4.js
+import physik_pfade_u as _u
+v += _u.PFADE
+PAKETE += _u.PAKETE
 _ids = [x['id'] for x in v] + [x['id'] for x in PAKETE]
 assert len(_ids) == len(set(_ids)), 'doppelte id: ' + str([i for i in _ids if _ids.count(i) > 1])
 pathlib.Path(__file__).with_name('physik_pakete.js').write_text(json.dumps(PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

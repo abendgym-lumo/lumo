@@ -701,5 +701,23 @@
    "ph2-pk-as-schwarzschild",
    "ph2-pk-as-sternenstaub-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-stromkreis",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Der Stromkreis",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Der Stromkreis“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-sk-pk-wo-mc",
+   "pu3-sk-pk-stoff-ein",
+   "pu3-sk-pk-klingel-luecke",
+   "pu3-sk-pk-weihnacht-mc",
+   "pu3-sk-pk-kette-zuord",
+   "pu3-sk-pk-taschenlampe-mc",
+   "pu3-sk-pk-messen-mc"
+  ]
  }
 ]

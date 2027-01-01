@@ -409,3 +409,5 @@ const SK_FOTO = {
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
   ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }
 };
+/* Animationen der Physik-Unterstufe (patch700) tragen ihr Standbild selbst: ANIM.x.foto */
+for (const n in ANIM) if (ANIM[n].foto && !SK_FOTO[n]) SK_FOTO[n] = ANIM[n].foto;

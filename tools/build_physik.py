@@ -301,7 +301,7 @@ rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("to
 _a = out.index("const BANK=[")
 _b = out.index("\n];", _a)
 # dazu die Aufgaben der Lernpfade und Pakete für Modul 1 und 2 (tools/physik_m1.js, tools/physik_m2.js, 30.12.2026)
-_zus = [pathlib.Path("tools/physik_kp_pakete.js")] + [q for q in (pathlib.Path("tools/physik_m1.js"), pathlib.Path("tools/physik_m2.js")) if q.exists()]
+_zus = [pathlib.Path("tools/physik_kp_pakete.js")] + [q for q in (pathlib.Path("tools/physik_m1.js"), pathlib.Path("tools/physik_m2.js"), *sorted(pathlib.Path("tools").glob("physik_u[0-9]*.js"))) if q.exists()]  # physik_u*.js: Unterstufe (sek:1)
 out = out[:_b] + "".join(",\n" + q.read_text(encoding="utf-8").strip().rstrip(",") for q in _zus) + out[_b:]
 # Fertige Aufgabenpakete für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*PAKETE*/ braucht build_mathe.py.
 rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=/*PAKETE*/" + pathlib.Path("tools/physik_pakete.js").read_text(encoding="utf-8").strip() + "/*PAKETE*/;")
@@ -323,7 +323,7 @@ rep("</style>", "\n" + pathlib.Path("tools/skript.css").read_text(encoding="utf-
 rep("st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();\n}", "st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();\n  await infLaden();\n}")
 rep("const taskById=id=>allTasks().find(t=>t.id===id);", "const taskById=id=>allTasks().find(t=>t.id===id)||INF_T.find(t=>t.id===id);")
 rep("Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${pfadCards()}", "Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${pfadCards()}")
-rep("""${locked?'disabled':''} aria-label="Antwort"></div>`;""", """${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;""")
+rep("""${locked?'disabled':''} aria-label="Antwort"></div>`;""", """${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked,t)}`;""")
 rep("""</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)}""", """</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked,t)}""")
 rep("${skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}", "${pf.info?'':skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}")
 rep("</style>", "\n" + pathlib.Path("tools/infos.css").read_text(encoding="utf-8") + "</style>")

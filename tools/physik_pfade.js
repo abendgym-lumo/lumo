@@ -3789,5 +3789,94 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-pu3-stromkreis",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Der Stromkreis",
+  "beschr": "Ein Lämpchen zum Leuchten bringen, Schaltplan zeichnen, Elektronen zählen, Leiter und Nichtleiter erforschen. Mit dem Spiel „Leuchtet es?“. Etwa 150 Minuten.",
+  "thema": "Stromkreis",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4, 7 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen (Schritt 1) | 5 |\n| Lämpchen zum Leuchten bringen | 15 |\n| Spiel „Leuchtet es?“, Merksatz | 15 |\n| Schalt­plan | 10 |\n| Elektronen und Fahrradkette | 20 |\n| Leiter und Nichtleiter mit Protokoll | 25 |\n| Zwei Lampen | 10 |\n\n**Material je Gruppe:** Flachbatterie 4,5 V, Glühlämpchen 3,5 V ohne Fassung, zwei Kabel mit Krokodilklemmen, Büroklammer, Nagel, Alufolie, Holzstab, Plastiklineal, Bleistift (an beiden Enden gespitzt). Erst danach Fassungen austeilen, sonst sieht niemand die zwei Anschlüsse.\n\n**Das glauben viele:** „Ein Kabel genügt.“ „Die Lampe verbraucht Strom.“ „Der Strom muss erst bis zur Lampe rinnen.“ Diese Sätze nicht gleich verbessern, sondern mit Schritt 7 prüfen lassen.\n\n**Hintergrund:** „Stromverbrauch“ ist Alltagssprache und meint Energie. Messgeräte zeigen vor und nach der Lampe denselben Wert. Die technische Stromrichtung (Plus nach Minus) ist umgekehrt zur Bewegung der Elektronen. Das muss hier noch nicht vorkommen. Serien- und Parallelschaltung nur beschreiben, nicht rechnen.\n\n**Sicherheit:** Kurzschluss vermeiden, keine Lithium-Akkus verwenden. Nie an der Steckdose.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Lampe hängt mit zwei Kabeln an einer Batterie und leuchtet. Wie viel Strom fließt im zweiten Kabel zur Batterie zurück?**\n\n| | Meine Vermu­tung |\n| A | Keiner. Ein Kabel zur Lampe würde reichen. |\n| B | Weniger. Die Lampe verbraucht einen Teil. |\n| C | Gleich viel wie im ersten Kabel. |\n| D | Mehr als im ersten Kabel. |\n\nÜberleg zuerst allein. Dann vergleicht ihr zu zweit und stimmt mit Handzeichen ab.\n\n**Schreib deinen Buchstaben ins Heft.** Am Ende schauen wir nach."
+   },
+   {
+    "typ": "text",
+    "titel": "Bring das Lämpchen zum Leuchten",
+    "text": "**Ihr habt eine Flachbatterie, ein Lämpchen und zwei Kabel.** Wie viele Arten findet ihr, das Lämpchen zum Leuchten zu bringen?\n\n| Zu zweit | |\n| 1 | Probiert verschiedene Anschlüsse aus. |\n| 2 | Zeichnet jeden Versuch ins Heft, auch die, bei denen es dunkel bleibt. |\n| 3 | Vergleicht: Was haben alle Versuche gemeinsam, bei denen es leuchtet? |\n\n[[Klick]]\n\n> **Vorsicht, Kurzschluss:** Verbinde nie die beiden Blechzungen der Batterie direkt mit einem Kabel. Kabel und Batterie werden heiß.\n> Nimm für Versuche immer eine Batterie, **nie die Steckdose**."
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtet es?",
+    "text": "**Sieben Schaltungen. Entscheide jedes Mal zuerst, dann drück.**\n\n[[Animation puleuchtet]]\n\n[[Klick]]\n\nWas müssen alle Schaltungen haben, bei denen es leuchtet? Ergänze im Heft: „Das Lämpchen leuchtet nur, wenn …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Der geschlossene Kreis",
+    "text": "**Wo geht der Strom in der Lampe?** Fahr den Weg mit dem Finger nach.\n\n[[Bild pu-sk-lampe]]\n\n[[Klick]]\n\nEin Lämpchen hat zwei Anschlüsse: den **Fußpunkt** unten und das **Gewinde** an der Seite. Dazwischen liegt der Glühdraht. Nur wenn der Strom durch ihn durchgeht, leuchtet er.\n\n[[Klick]]\n\n> **Stromkreis:** Strom fließt nur, wenn der Kreis **geschlossen** ist: von einem Pol der Batterie durch die Lampe zum anderen Pol.\n> Ein **Schalter** öffnet und schließt den Kreis."
+   },
+   {
+    "typ": "text",
+    "titel": "Schaltplan zeichnen",
+    "text": "**Kabel und Batterien genau zu zeichnen dauert lang.** Darum gibt es Zeichen, die auf der ganzen Welt verstanden werden.\n\n[[Bild pu-sk-plan]]\n\n[[Klick]]\n\n| Bauteil | Zeichen |\n| Batterie | [[+]] [[Skizze pu-sz-batterie]] |\n| Lampe | [[+]] [[Skizze pu-sz-lampe]] |\n| Schalter (offen) | [[+]] [[Skizze pu-sz-schalter]] |\n| Kabel | [[+]] [[Skizze pu-sz-kabel]] |\n\n[[Klick]]\n\n**Im Heft:** Zeichne den Schaltplan deiner Schaltung von vorhin. Kabel zeichnet man mit dem Lineal, Ecken sind rechte Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-sk-zeichen-zuord",
+     "pu3-sk-finger-mc",
+     "pu3-sk-haus-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was fließt da eigentlich?",
+    "text": "**In Metallen gibt es winzige Teilchen, die sich bewegen können: die Elektronen.** Bleiben welche in der Lampe stecken? Schau auf die beiden Zähler.\n\n[[Animation pukreis]]\n\n[[Klick]]\n\n| | vor der Lampe | nach der Lampe |\n| Elektronen | [[+]] gleich viele | [[+]] gleich viele |\n\n[[Klick]]\n\nDie Elektronen sind **immer** im Draht, auch wenn kein Strom fließt. Die Batterie schiebt sie nur an. Weil alle gleichzeitig losgehen, leuchtet die Lampe sofort. Jedes einzelne Elektron wandert dabei ganz langsam, nur etwa 1 mm in der Sekunde oder weniger.\n\n[[Klick]]\n\n> **Elektrischer Strom** ist wandernde Ladung. In Metallen wandern **Elektronen**.\n> Sie gehen in der Lampe **nicht** verloren."
+   },
+   {
+    "typ": "text",
+    "titel": "Und was kommt dann bei der Lampe an?",
+    "text": "**Die Lampe wird hell und warm, und die Batterie ist irgendwann leer. Irgendetwas wird also abgegeben. Was?**\n\n[[Animation pukette]]\n\n[[Klick]]\n\n| Fahrrad | Strom­kreis |\n| deine Beine | [[+]] Batterie |\n| Kette | [[+]] Elektronen |\n| Hinterrad | [[+]] Lampe |\n| Die Kette kommt ganz zurück. | [[+]] Alle Elektronen kommen zurück. |\n\n[[Klick]]\n\n> Die Batterie gibt **Energie** ab, nicht Strom. Die Lampe wandelt die Energie in Licht und Wärme um.\n> Der Strom ist vor und nach der Lampe **gleich groß**.\n\n[[Klick]]\n\n**Kein Modell stimmt ganz.** Was ist beim Stromkreis anders als bei der Fahrradkette? Findet zu zweit einen Unterschied.\n\n| | [[?]] Zum Beispiel |\n| Was sieht man? | [[?]] Die Kette sieht man, Elektronen nicht. |\n| Was, wenn es abreißt? | [[?]] Die Kette fällt herunter. Die Elektronen bleiben im Draht, sie stehen nur still. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Was leitet den Strom?",
+    "text": "**Eine Lücke im Kreis, acht Gegenstände.** Bei welchen leuchtet die Lampe? Schreib zuerst deine Vermutung auf.\n\n[[Animation puleiter]]\n\n[[Klick]]\n\nSo sieht ein Protokoll aus. Übertrag es ins Heft und such dir selbst noch zwei Gegenstände aus.\n\n| Gegenstand | Vermu­tung | Ergebnis |\n| Eisennagel | | |\n| Holzstab | | |\n| Bleistiftmine | | |\n\n[[Klick]]\n\n> **Leiter** lassen den Strom durch: alle **Metalle**, auch Grafit (die Bleistiftmine) und dein Körper.\n> **Nichtleiter** lassen ihn nicht durch: Kunststoff, Glas, trockenes Holz, Gummi. Darum sind Kabel mit Kunststoff überzogen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Lampen, zwei Möglichkeiten",
+    "text": "**Bei einer alten Lichterkette sind alle Lämpchen dunkel, wenn eines kaputt ist. Zu Hause brennt das Licht in der Küche weiter, auch wenn die Lampe im Bad kaputt ist. Was ist anders?**\n\n[[Animation lichterkette]]\n\n[[Klick]]\n\n| | Lichterkette | zu Hause |\n| Name | [[+]] Serien­schaltung | [[+]] Parallel­schaltung |\n| Wege für den Strom | [[+]] ein einziger | [[+]] jede Lampe hat ihren eigenen |\n| Eine Lampe kaputt | [[+]] alle dunkel | [[+]] die anderen leuchten weiter |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-sk-ampere-mc",
+     "pu3-sk-leiter-ein",
+     "pu3-sk-verbrauch-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Strom­kreis | Er muss geschlossen sein: von einem Pol zum anderen. |\n> | Strom | In Metallen wandern Elektronen. |\n> | Vor und nach der Lampe | gleich viel Strom |\n> | Die Lampe | wandelt Energie um, sie verbraucht keine Elektronen |\n> | Leiter und Nichtleiter | Metalle leiten, Kunst­stoff und Glas nicht |\n> | Serie und parallel | ein Weg für alle, oder jede Lampe mit eigenem Weg |\n\n**Rückblick:** Welchen Buchstaben hast du am Anfang aufgeschrieben? Richtig ist C. Erklär in einem Satz, warum B nicht stimmt, obwohl es viele glauben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-sk-st-mc",
+     "pu3-sk-st-plan-mc",
+     "pu3-sk-st-mia-mc"
+    ]
+   }
+  ]
  }
 ]

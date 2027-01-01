@@ -114,7 +114,8 @@ function skPapier(pf, s) {
 function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
-  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
+  /* Antworten zum Aufdecken: im Skriptum offen, in der Mitschrift ein leeres Feld */
+  return rich(x, G).replace(/<details class="aufd"><summary>.*?<\/summary>([\s\S]*?)<\/details>/g, SK.art === 'mitschrift' ? '<span class="sk-aufd"></span>' : '$1').replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
     .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`) /* „k < 1“ bricht nicht um */
     .replace(/class="pgraph graph bild" data-bild="([^"]+)"/g, (m, n) => BILDER[n]?.dneben ? m.replace('pgraph', 'pgraph gneben') : m); /* dneben: Zeichnung nur im Druck am rechten Rand, die Rechnung daneben */
 }
@@ -149,7 +150,11 @@ function skFoto(n) {
   if (SK_BILD[n]) return SK_BILD[n];
   const a = ANIM[n], f = SK_FOTO[n] || {};
   if (!a || f.weg) return SK_BILD[n] = Promise.resolve('');
-  return SK_BILD[n] = (async () => {
+  /* auch: zweites Standbild derselben Animation mit eigenen Einstellungen, zum Beispiel minus nach plus */
+  return SK_BILD[n] = skFoto1(n, a, f).then(async h => f.auch ? h + await skFoto1(n, a, f.auch) : h);
+}
+function skFoto1(n, a, f) {
+  return (async () => {
     const box = document.createElement('div'); box.className = 'anim-box sk-foto0'; $('#skript').appendChild(box);
     /* fester Zufall und „weniger Bewegung“: Das Bild ist sofort fertig und bei jedem Ausdruck gleich */
     const rnd = Math.random, mm = window.matchMedia; let z = 20261225, i = 0;
@@ -157,7 +162,7 @@ function skFoto(n) {
     window.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : mm.call(window, q);
     try {
       a.init(box);
-      [].concat(f.k || []).forEach(k => { const b = [...box.querySelectorAll('button')].find(b => b.textContent.replace(/\s/g, ' ').includes(k)); if (b) b.click(); });
+      [].concat(f.k || []).forEach(k => { const B = [...box.querySelectorAll('button')], x = b => b.textContent.replace(/\s/g, ' '), b = B.find(b => x(b) === k) || B.find(b => x(b).includes(k)); if (b) b.click(); });
       (f.sl || []).forEach((v, j) => { const e = box.querySelectorAll('input[type=range]')[j]; if (v != null && e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } });
       if (f.zeit != null) box.querySelectorAll('.par-g').forEach(e => e._phZeit && e._phZeit(f.zeit));
       Math.random = rnd; window.matchMedia = mm;
@@ -173,10 +178,10 @@ const skBildText = n => SK_FOTO[n]?.t ?? skOhneBed(ANIM[n].unter);
 /* Animationen im Blatt durch ihr Standbild ersetzen; Pfeil und Nummer sagen, wo die Animation in Lumo ist */
 async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
-    const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
+    const n = el.dataset.anim, tx = SK_FOTO[n]?.tx, h = tx || SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
-    f.innerHTML = h + `<figcaption>${h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    f.innerHTML = h + `<figcaption>${tx ? umbrH(richInline(tx)) + ' ' : h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
     for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }
