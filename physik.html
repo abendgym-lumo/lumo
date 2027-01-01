@@ -12154,10 +12154,10 @@ const BILDER={
   L.forEach(([t1,t2,f,hyp],j)=>{const c=j%2,r=Math.floor(j/2),tx=12+c*176+72,oy=70+r*158,F=lfAx({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:oy+52,gx:1,gy:1,lab:false,xn:'',yn:'',fs:11}),X=F.X,Y=F.Y;
    s+=F.s;if(hyp)s+=qfKurve(X,Y,f,-2.4,-0.05,-2.6,2.6,{c:QF_B})+qfKurve(X,Y,f,0.05,2.4,-2.6,2.6,{c:QF_B});else s+=qfKurve(X,Y,f,-2.4,2.4,-2.6,2.6,{c:QF_B});
    s+=trTx(tx,oy+68,t1,{s:12,c:'#222',b:true})+trTx(tx,oy+84,t2,{s:12,c:'#555',b:false})});return s}},
- 'm8-ziehen':{neben:true,w:420,h:270,alt:'Baumdiagramm für zwei Züge ohne Zurücklegen aus 3 roten und 2 blauen Kugeln. Erste Stufe: rot 3 Fünftel, blau 2 Fünftel. Nach rot: rot 2 Viertel, blau 2 Viertel. Nach blau: rot 3 Viertel, blau 1 Viertel. Pfadwahrscheinlichkeiten 6, 6, 6 und 2 Zwanzigstel.',
+ 'm8-ziehen':{neben:true,w:452,h:270,alt:'Baumdiagramm für zwei Züge ohne Zurücklegen aus 3 roten und 2 blauen Kugeln. Erste Stufe: rot 3 Fünftel, blau 2 Fünftel. Nach rot: rot 2 Viertel, blau 2 Viertel. Nach blau: rot 3 Viertel, blau 1 Viertel. Pfadwahrscheinlichkeiten 6, 6, 6 und 2 Zwanzigstel, zusammen ergeben sie 1 (Summe 1).',
   svg(){const R=(p,c,e)=>bmK('r',p,c,{ast:'#c0392b',col:'#c0392b',...(e?{end:e}:{})}),B=(p,c,e)=>bmK('b',p,c,{ast:'#1f4e9e',col:'#1f4e9e',...(e?{end:e}:{})});
    return bmBaumAb({L:72,R:416,y0:26,dy:84,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:36,
-    wurzel:{c:[R(['3','5'],[R(['2','4'],null,['6','20']),B(['2','4'],null,['6','20'])]),B(['2','5'],[R(['3','4'],null,['6','20']),B(['1','4'],null,['2','20'])])]}})}},
+    wurzel:{c:[R(['3','5'],[R(['2','4'],null,['6','20']),B(['2','4'],null,['6','20'])]),B(['2','5'],[R(['3','4'],null,['6','20']),B(['1','4'],null,['2','20'])])]}})+/*sc*/[158,244,330].map(x=>abT(x,235,'+',{s:17})).join('')+abT(394,235,'= 1 ✓',{s:17,a:'start',c:'#1e8449'})/*sce*/}},
 /* ende patch600 */
  'pot-typen':{w:350,h:478,neben:true,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
  'pot-pizza':{w:350,h:300,neben:true,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 6 € für 20 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},

@@ -1673,9 +1673,20 @@ In einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurüc
 
 [[Bild m8-ziehen]]
 
-~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3
-~~
-~ P(mindestens eine blaue) = 1 − 0,3 = 0,7""")
+~ P(r, r) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3
+
+[[Klick]]
+
+**Mindestens eine blaue, direkt:**
+
+~ P = P(r, b) + P(b, r) + P(b, b)
+~ = [[6 | 20]] + [[6 | 20]] + [[2 | 20]] = [[14 | 20]] = 0,7
+
+[[Klick]]
+
+**Einfacher mit dem Gegenereignis:**
+
+~ P = 1 − P(r, r) = 1 − 0,3 = 0,7""")
 
 A('Anwenden: Gegenereignis', ['m8-ws-ereignis-zuord', 'm8-ws-ziehen-n'])
 
