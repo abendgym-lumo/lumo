@@ -1557,7 +1557,7 @@ T('Häufigkeiten und Histogramm', """**7 von 20 Studierenden kommen mit dem Bus.
 
 [[Klick]]
 
-Messwerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**
+Messwerte wie Fahrzeiten fasst man zu **Klassen** zusammen. Der Flächeninhalt jeder Säule entspricht der **absoluten Häufigkeit** H. **Wie hoch sind die Säulen im Histogramm?**
 
 [[Grafik 1]]
 
@@ -1572,8 +1572,8 @@ Messwerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die 
 > ~ relative Häufigkeit h = [[H | n]]
 > | Diagramm | Formel | Zeichnung |
 > | Kreisdiagramm | α = h · 360° | [[Skizze m8-fo-kreis]] |
-> | Histogramm | Höhe = [[H | b]] | [[Skizze m8-fo-histo]] |
-> Im Histogramm ist die **Fläche** der Säule die Häufigkeit H, b ist die Klassenbreite.""", [g_hi])
+> | Histogramm | Höhe = [[H | b]] oder [[h | b]] | [[Skizze m8-fo-histo]] |
+> Im Histogramm entspricht der **Flächeninhalt** der Säule der absoluten Häufigkeit H oder der relativen Häufigkeit h. Das steht in der Angabe. b ist die Klassenbreite.""", [g_hi])
 
 A('Anwenden: Histogramm', ['m8-ws-pk-histo'])
 
