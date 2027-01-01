@@ -22659,7 +22659,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 10,
+  "v": 11,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren und Geraden",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).",
@@ -22703,7 +22703,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Lage zweier Geraden",
-    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]\n\n[[Klick]]\n\n~ I: 1 + t = 1 + 2s\n~ II: 2t = 3 + s\n~ III: 4 − t = 1 + s\n\nAus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.\n\n[[Klick]]\n\n**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve({1+t=1+2s,2t=3+s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
+    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]\n\nDie Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:\n\n[[Klick]]\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ III: 4 − t = 1 + s\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Aus I und II: t und s berechnen**\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ I + II: 1 + 3t = 7 | − 1\n~ 3t = 6 | : 3\n~ t = 2\n\nt = 2 in I einsetzen:\n\n~ 1 + 2 = 2 + s | − 2\n~ 1 = s\n\n[[Spalte]]\n\n**Mit III: kontrollieren**\n\n~ III: 4 − t = 1 + s\n~ 4 − 2 = 1 + 1\n~ 2 = 2 ✓\n\nAlle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:\n\n~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]\n\nStimmt III nicht, sind g und h windschief.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
    },
    {
     "typ": "aufgaben",

@@ -883,25 +883,54 @@ T('Lage zweier Geraden', """**Wie können zwei Geraden zueinander liegen?**
 
 ~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]
 ~~
-~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]
+~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]
+
+Die Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:
 
 [[Klick]]
 
-~ I: 1 + t = 1 + 2s
-~ II: 2t = 3 + s
+~ I: 1 + t = 2 + s
+~ II: 2t = 5 − s
 ~ III: 4 − t = 1 + s
 
-Aus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.
-
 [[Klick]]
 
-**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.
+[[Spalten Linie]]
+
+**Aus I und II: t und s berechnen**
+
+~ I: 1 + t = 2 + s
+~ II: 2t = 5 − s
+~ I + II: 1 + 3t = 7 | − 1
+~ 3t = 6 | : 3
+~ t = 2
+
+t = 2 in I einsetzen:
+
+~ 1 + 2 = 2 + s | − 2
+~ 1 = s
+
+[[Spalte]]
+
+**Mit III: kontrollieren**
+
+~ III: 4 − t = 1 + s
+~ 4 − 2 = 1 + 1
+~ 2 = 2 ✓
+
+Alle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:
+
+~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]
+
+Stimmt III nicht, sind g und h windschief.
+
+[[/Spalten]]
 
 [[Klick]]
 
 > **Technologie: Schnittpunkt**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve({1+t=1+2s,2t=3+s,4-t=1+s},{t,s}) |
+> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |
 > Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false.""")
 
 A('Anwenden: Lage im Raum', ['m8-ag-ger3d-lage'])
@@ -909,7 +938,7 @@ A(MT, ['m8-ag-mt-vek-dreieck', 'm8-ag-mt-t2-schiffe'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).',
      ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-ger-lage',
-      'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=10, pkv=5)
+      'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=11, pkv=5)
 
 # ---------------------------------------------------------------- 8 Trigonometrie und Sinusfunktion
 T('Rechtwinkeliges Dreieck', """**Wie berechnet man eine Seite, wie einen Winkel?**
