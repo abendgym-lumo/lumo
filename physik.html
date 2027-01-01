@@ -220,7 +220,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 /* patch606 css */.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-tab-"]{width:min(100%,40vh)!important;margin:6px 0 8px}.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-graph-"]{width:min(100%,40vh)!important;margin:6px 0 0}
 /* patch607 css */.ptab:has(svg[aria-label^="Formelskizze"]) tr:has(td .tskz){border-top:0}.ptab:has(svg[aria-label^="Formelskizze"]) td .tskz{width:130px;margin:0 auto!important}.praes .ptab:has(svg[aria-label^="Formelskizze"]) td .tskz{width:min(190px,19vh);max-width:none!important}.ptab:has(svg[aria-label^="Formelskizze"]) :is(th,td){vertical-align:middle}.ptab:has(svg[aria-label^="Formelskizze"]) td:has(.tskz){background:#fff;padding-top:3px;padding-bottom:3px}@media screen and (max-width:480px){.merke .ptab:has(svg[aria-label^="Formelskizze"]){display:block;width:100%}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tbody{display:block}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr:not(:has(.tskz)){display:none}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr{display:grid;grid-template-columns:1fr 126px}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(1){grid-area:1/1;display:block;text-align:left}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(2){grid-area:2/1;display:block}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(3){grid-area:1/2/3/3;display:grid;place-items:center}.merke .ptab:has(svg[aria-label^="Formelskizze"]) td:not(:only-child) .tskz{width:112px;max-width:112px!important}}.ptab br.zb{display:block;content:"";margin-top:.3em}.ptab:has(br.zb) td:last-child{white-space:nowrap}.ptab:has(br.zb) :is(th,td){text-align:center}.praes .ptab:has(br.zb) :is(th,td){padding-left:8px;padding-right:8px}@media screen and (max-width:480px){.merke .ptab:has(br.zb),.merke .ptab:has(br.zb) tbody{display:block;width:100%}.merke .ptab:has(br.zb) tr:first-child{display:none}.merke .ptab:has(br.zb) tr{display:grid;grid-template-columns:96px 1fr}.merke .ptab:has(br.zb) tr>:first-child{grid-column:1/-1;text-align:left}.merke .ptab:has(br.zb) :is(th,td){padding:5px 6px}}
 /* patch612 css */@media screen and (max-width:480px){.merke .ptab:has(svg[aria-label^="Formelskizze: Der Graph von c"]) tr>:nth-child(2){grid-area:2/1/3/3!important;padding-left:3px;padding-right:3px;font-size:.92em}.merke .ptab:has(svg[aria-label^="Formelskizze: Der Graph von c"]) tr>:nth-child(3){grid-area:1/2/2/3!important}.merke .ptab:has(svg[aria-label^="Formelskizze: Der Graph von c"]) tr>:nth-child(1){display:grid!important;align-items:center}}
-.pgraph{margin:8px 0 14px}
+/* M8 LP14 */@media screen and (max-width:480px){.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(-n+2){padding-left:6px;padding-right:6px}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(2){text-align:center;font-size:.94em}}/* M8 LP14 Ende */.pgraph{margin:8px 0 14px}
 @media (max-width:480px){.merke .ptab:has(td .tskz) :is(th,td){padding-left:5px;padding-right:5px}.merke .ptab td:not(:only-child) .tskz{max-width:88px!important}}/* patch352 Handy */
 .tsin{display:inline-block;width:1.5em;height:1.5em;margin:-.25em 0 -.25em .35em;vertical-align:-.3em}.tsin svg{display:block;width:100%;height:100%}@media (max-width:480px){.merke .ptab td .tsin{display:block;margin:3px auto 0}}/* patch354 Zeile */
 .rsp3 .rsp:has(+.rsp svg[aria-label^="Allgemeines Stabdiagramm"]) .ptab{margin-left:auto;margin-right:auto}
@@ -13765,6 +13765,33 @@ BILDER['m8-sva']={w:376,h:170,mw:480,alt:'Pfeildiagramm mit drei Kästchen: Weg 
  e('pfade',68,'Baumdiagramm, zwei Pfade sind hervorgehoben.',()=>L(l,U[0])+L(r,U[3])+L(R,l,LF_G)+L(l,U[1],LF_G)+L(R,r,LF_R)+L(r,U[2],LF_R)+[U[0],U[3]].map(p=>K(p)).join('')+[l,U[1]].map(p=>K(p,LF_G)).join('')+[r,U[2]].map(p=>K(p,LF_R)).join('')+K(R,'#333')+abT(52,65,'+',{s:16}));
  e('gegen',44,'Ein Balken mit der Länge 1 besteht aus keinmal und mindestens einmal.',()=>`<rect x="4" y="6" width="30" height="20" fill="#d5dae3" stroke="#555" stroke-width="1.3"/><rect x="34" y="6" width="66" height="20" fill="#58d68d" stroke="#555" stroke-width="1.3"/>`+abT(19,21,'0',{s:14})+abT(67,21,'≥ 1',{s:14})+`<path d="M4 30 v4 h96 v-4" fill="none" stroke="#444" stroke-width="1.3"/>`+abT(52,43,'1',{s:13}))}
 /* patch614 Ende */
+/* patch615 Anfang */
+{const px=h=>h.replace(/<text([^>]*?) font-size="([\d.]+)(?:px)?"/g,'<text$1 style="font-size:$2px"'),bl='#1f4e9e',gn='#1e8449',
+  e=(n,h,alt,svg)=>BILDER['m8-fo-'+n]={w:104,h,mw:150,alt:'Formelskizze: '+alt,svg:()=>px(svg())},X=i=>10+i*14,
+  stab=(v,b,m)=>()=>[10,20,31,40,31,20,10].map((h,i)=>`<rect x="${X(i)-4.5}" y="${46-h}" width="9" height="${h}" fill="${i>=v&&i<=b?bl:'#cdd3dd'}"/>`).join('')+svgL(2,46,102,46,'#555',1.6)+m.map(([i,t])=>abT(X(i),61,t,{s:14})).join('');
+ e('hoechst',64,'Stabdiagramm, alle Stäbe bis a sind blau, auch a.',stab(0,2,[[2,'a']]));
+ e('mindest',64,'Stabdiagramm, alle Stäbe ab a sind blau, auch a.',stab(2,6,[[2,'a']]));
+ e('vonbis',64,'Stabdiagramm, die Stäbe von a bis b sind blau.',stab(2,5,[[2,'a'],[5,'b']]));
+ const gl=(u,v,m)=>()=>nvFl(52,16,40,46,52+u,52+v,.5)+nvLi(52,16,40,46,4,100,2)+svgL(2,46,102,46,'#444',1.6)+m.map(([d,t])=>svgL(52+d,46,52+d,46-40*Math.exp(-.5*(d/16)**2),gn,1.6)+abT(52+d,61,t,{s:14})).join('');
+ e('nvl',64,'Glockenkurve, die Fläche links von a ist grün.',gl(-48,12,[[12,'a']]));
+ e('nvr',64,'Glockenkurve, die Fläche rechts von a ist grün.',gl(12,48,[[12,'a']]));
+ e('nvz',64,'Glockenkurve, die Fläche zwischen a und b ist grün.',gl(-12,20,[[-12,'a'],[20,'b']]));
+ /* Glockenkurve: q = 0 Ausgangskurve, q = 1 größeres μ (links) und größeres σ (rechts) */
+ const GR='#8a93a3',G=132,gk=(c,sg,h,a,b,f,w,d)=>`<polyline points="${nvGl(c,sg,h,G,a,b)}" fill="none" stroke="${f}" stroke-width="${w}"${d?' stroke-dasharray="6 5"':''}/>`,
+  gb=q=>{const c1=76+46*q,sg=20+15*q,h=100*20/sg,c2=332;
+   return px(nvFl(c1,20,100,G,10,206,.3)+gk(76,20,100,10,206,GR,2,1)+gk(c1,20,100,10,206,bl,2.8)+svgL(8,G,208,G,'#444',1.8)
+    +svgL(76,G,76,G-100,GR,1.6,'4 4')+abT(76,G+20,'μ',{s:18,c:'#555'})+(q>.35?svgL(c1,G,c1,G-100,bl,1.8,'4 4')+abT(c1,G+20,'μ'+String.fromCharCode(8242),{s:18,c:bl}):'')+(q>.35?exPfeil(80,18,c1-2,18,LF_R,2.4):'')+abT(108,G+46,'μ größer',{s:18,c:'#222'})
+    +nvFl(c2,sg,h,G,232,432,.3)+gk(c2,20,100,232,432,GR,2,1)+gk(c2,sg,h,232,432,bl,2.8)+svgL(230,G,434,G,'#444',1.8)+svgL(c2,G,c2,G-100,GR,1.6,'4 4')+abT(c2,G+20,'μ',{s:18,c:'#555'})
+    +(y=>exPfeil(c2,y,c2+sg-2,y,LF_R,2.4)+abT(c2+sg/2,y+18,'σ',{s:18,c:LF_R}))(G-h*Math.exp(-.5))+abPkt(c2+sg,G-h*Math.exp(-.5),LF_R,4.5)+abPkt(c2-sg,G-h*Math.exp(-.5),LF_R,4.5)+abT(c2,G+46,'σ größer',{s:18,c:'#222'}))},
+  w=klWeg([[0,900,2600],[1,2200]]);
+ KLICK.glocke={unter:'Größeres μ: nach rechts. Größeres σ: breiter und flacher.',ges:w.ges,halte:w.halte,bild(ms){return gb(w.f(ms).v)}};
+ BILDER['m8-glocke']={w:440,h:186,neben:true,alt:'Zwei Zeichnungen. Links: Bei größerem μ ist die Glockenkurve nach rechts verschoben, ihre Form bleibt gleich. Rechts: Bei größerem σ ist die Glockenkurve breiter und flacher, das Maximum liegt weiterhin bei μ.',svg:()=>gb(1),kl:'glocke'};
+ /* Grenzen gesucht */
+ const gr=(t,m)=>()=>px(t.map(([u,v,o])=>nvFl(130,38,96,112,130+u*38,130+v*38,o)).join('')+nvLi(130,38,96,112,12,248,2.6)+svgL(8,112,252,112,'#444',1.8)+m);
+ const K=(z,t)=>svgL(130+z*38,112,130+z*38,112-96*Math.exp(-.5*z*z),gn,2.2)+abT(130+z*38,131,t,{s:17,c:gn});
+ BILDER['m8-nv-k']={w:260,h:140,mw:260,alt:'Glockenkurve: Links von der Grenze k liegen 90 % der Fläche, rechts davon 10 %.',svg:gr([[-3.1,1.28,.45]],K(1.28,'k')+abT(130,88,'90 %',{s:17,c:gn})+abT(216,86,'10 %',{s:16,c:'#555'}))};
+ BILDER['m8-nv-sym']={w:260,h:140,mw:260,alt:'Glockenkurve: Zwischen den Grenzen k₁ und k₂ liegen 90 % der Fläche, links und rechts davon je 5 %.',svg:gr([[-1.645,1.645,.45]],K(-1.645,'k₁')+K(1.645,'k₂')+abT(130,88,'90 %',{s:17,c:gn})+abT(36,88,'5 %',{s:16,c:'#555'})+abT(224,88,'5 %',{s:16,c:'#555'}))}}
+/* patch615 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -14927,7 +14954,6 @@ const SK_FOTO = {
   boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
-  'nv8-glocke': { neben: true, sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { neben: true, k: 'links von a', sl: [498], t: 'Mehlpackungen mit μ = 500 g und σ = 4 g. Grün: die Fläche links von a = 498 g.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
   steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },

@@ -10270,7 +10270,7 @@
    {
     "typ": "text",
     "titel": "Baumdiagramm und Gegenereignis",
-    "text": "> **Wahrscheinlichkeit**\n> | Regel | Formel | Zeichnung |\n> | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |\n> | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |\n> | mehrere Pfade | Wahrscheinlichkeiten addieren | [[Skizze m8-fo-pfade]] |\n> | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |\n> **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.\n\n[[Klick]]\n\nIn einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7"
+    "text": "> **Wahrscheinlichkeit**\n> | Regel | Formel | Zeichnung |\n> | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |\n> | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |\n> | mehrere Pfade | Produkte addieren | [[Skizze m8-fo-pfade]] |\n> | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |\n> **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.\n\n[[Klick]]\n\nIn einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7"
    },
    {
     "typ": "aufgaben",
@@ -10300,7 +10300,7 @@
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze zv-le]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze zv-ge]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze zv-von]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |"
+    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze m8-fo-hoechst]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze m8-fo-mindest]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze m8-fo-vonbis]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |"
    },
    {
     "typ": "aufgaben",
@@ -10323,7 +10323,7 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Glockenkurve, μ und σ, σ-Regeln, Wahrscheinlichkeiten und Grenzen mit Technologie (WS 3.4, WS 3.5).",
@@ -10331,43 +10331,43 @@
    {
     "typ": "text",
     "titel": "Die Glockenkurve",
-    "text": "> **Normalverteilung mit μ und σ**\n> ~~\n> symmetrisch zur Geraden x = μ\n> Maximum bei μ\n> Wendestellen bei μ − σ und μ + σ\n> ~~\n> [[Skizze nv-allg]]\n\n[[Klick]]\n\n**Wie ändert sich die Glockenkurve, wenn μ größer wird? Und wenn σ größer wird?**\n\n[[Animation nv8-glocke]]\n\n[[Klick]]\n\nBei größerem μ wandert sie nach rechts. Bei größerem σ wird sie breiter und flacher, denn die ganze Fläche ist immer 1.\n\n**Querverbindung:** Die Wahrscheinlichkeit ist ein Integral der Dichtefunktion f:\n\n~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n\nEin einzelner Wert hat die Wahrscheinlichkeit 0. Darum ist es egal, ob man < oder ≤ schreibt."
+    "text": "> **Normalverteilung mit μ und σ**\n> ~~\n> symmetrisch zur Geraden x = μ\n> Maximum bei μ\n> Wendestellen bei μ − σ und μ + σ\n> ~~\n> [[Skizze nv-allg]]\n\n[[Klick]]\n\n**Wie ändert sich die Glockenkurve, wenn μ größer wird? Und wenn σ größer wird?**\n\n[[Klick]]\n\n[[Bild m8-glocke]]\n\nBei größerem μ wandert sie nach rechts. Bei größerem σ wird sie breiter und flacher, denn die Fläche unter der ganzen Kurve ist immer 1.\n\n[[Klick]]\n\n**Querverbindung:** Die Wahrscheinlichkeit ist ein Integral der Dichtefunktion f:\n\n~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n\nEin einzelner Wert hat die Wahrscheinlichkeit 0. Darum ist es egal, ob man < oder ≤ schreibt."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Glockenkurve",
     "aufgaben": [
-     "m8-ws-nv-param-zuord",
      "m8-ws-nv-ablesen"
     ]
    },
    {
     "typ": "text",
     "titel": "σ-Regeln",
-    "text": "> **σ-Regeln** (stehen in der Formelsammlung)\n> ~~\n> ~ μ ± σ: ≈ 68,3 %\n> ~ μ ± 2σ: ≈ 95,4 %\n> ~ μ ± 3σ: ≈ 99,7 %\n> ~~\n> [[Skizze nv-sigma]]\n\n[[Klick]]\n\nMehlpackungen wiegen im Mittel 500 g, die Standardabweichung ist 4 g. **Wie viel Prozent der Packungen wiegen mehr als 504 g?**\n\n[[Klick]]\n\n504 g ist μ + σ. Außerhalb von μ ± σ liegen 100 % − 68,3 % = 31,7 %, rechts davon die Hälfte: etwa 15,9 %."
+    "text": "> **σ-Regeln** (stehen in der Formelsammlung)\n> ~~\n> ~ P(μ − σ ≤ X ≤ μ + σ) ≈ 0,683\n> ~ P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 0,954\n> ~ P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 0,997\n> ~~\n> [[Skizze nv-sigma]]\n\n[[Klick]]\n\nMehlpackungen wiegen im Mittel 500 g, die Standardabweichung ist 4 g. **Wie viel Prozent der Packungen wiegen mehr als 504 g?**\n\n[[Klick]]\n\n504 g ist μ + σ. Außerhalb von μ ± σ liegen 100 % − 68,3 % = 31,7 %.\n\nRechts davon liegt die Hälfte: Etwa 15,9 % der Packungen wiegen mehr als 504 g."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: σ-Regeln",
     "aufgaben": [
-     "m8-ws-nv-regeln"
+     "m8-ws-nv-ausdruecke",
+     "m8-ws-nv-flaeche"
     ]
    },
    {
     "typ": "text",
-    "titel": "Rechnen mit Technologie",
-    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n> **Wahrscheinlichkeit gesucht**\n> [[Skizze nv-flaechen]]\n> | gesucht | Rechnung |\n> | links von a | P(X ≤ a) |\n> | rechts von a | 1 − P(X ≤ a) |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |\n\n[[Klick]]\n\n> **Technologie: Wahrscheinlichkeit gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |\n> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |\n> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen."
+    "titel": "Wahrscheinlichkeit gesucht",
+    "text": "> **Wahrscheinlichkeit gesucht**\n> | gesucht | Rechnung | Zeichnung |\n> | links von a | P(X ≤ a) | [[Skizze m8-fo-nvl]] |\n> | rechts von a | 1 − P(X ≤ a) | [[Skizze m8-fo-nvr]] |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) | [[Skizze m8-fo-nvz]] |\n\n[[Klick]]\n\nMehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n[[Klick]]\n\n> **Technologie: Wahrscheinlichkeit gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |\n> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |\n> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen."
    },
    {
     "typ": "text",
-    "titel": "Grenze gesucht",
-    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\nLinks von der Grenze k liegen 90 %:\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\nLinks und rechts bleiben je 5 %:\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> | k₂ | InversNormal(500, 4, 0.95) | invNorm(0.95,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
+    "titel": "Grenze oder σ gesucht",
+    "text": "Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\nDie Maschine wird neu eingestellt. μ bleibt 500 g, und nur 1 % der Packungen soll weniger als 495 g wiegen. **Welche Standardabweichung σ braucht es dafür?**\n\n[[Klick]]\n\n~ P(X ≤ 495) = 0,01\n~ σ ≈ 2,15\n\nDie Standardabweichung muss auf etwa 2,15 g sinken.\n\n[[Klick]]\n\n> **Technologie: Grenze oder σ gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> | σ | NLöse(Normal(500, s, 495) = 0.01, s = 2) | nSolve(normCdf(−∞,495,500,s)=0.01,s) |\n> Immer die Fläche **links** von der Grenze eingeben."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Technologie",
     "aufgaben": [
-     "m8-ws-nv-technik"
+     "m8-ws-nv-ausschuss"
     ]
    },
    {

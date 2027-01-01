@@ -288,12 +288,15 @@
  {
   "id": "pk-m8-normalverteilung",
   "m": 8,
-  "v": 3,
+  "v": 4,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Normalverteilung",
   "beschr": "Passt zum Lernpfad „Normalverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-nv-sigma",
+   "m8-ws-nv-param-zuord",
+   "m8-ws-nv-regeln",
+   "m8-ws-nv-technik",
    "m8-ws-hue-nv-intervall",
    "m8-ws-hue-nv-graph",
    "m8-ws-hue-nv-luecke",

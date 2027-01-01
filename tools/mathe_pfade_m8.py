@@ -1646,7 +1646,7 @@ T('Baumdiagramm und Gegenereignis', """> **Wahrscheinlichkeit**
 > | Regel | Formel | Zeichnung |
 > | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |
 > | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |
-> | mehrere Pfade | Wahrscheinlichkeiten addieren | [[Skizze m8-fo-pfade]] |
+> | mehrere Pfade | Produkte addieren | [[Skizze m8-fo-pfade]] |
 > | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |
 > **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.
 
@@ -1724,9 +1724,9 @@ Simuliere viele Tests und vergleiche die Säulen mit der Formel.""")
 
 T('Höchstens, mindestens, wie oft?', """> **Höchstens und mindestens**
 > | gesucht | Rechnung | Zeichnung |
-> | höchstens a | P(X ≤ a) | [[Skizze zv-le]] |
-> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze zv-ge]] |
-> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze zv-von]] |
+> | höchstens a | P(X ≤ a) | [[Skizze m8-fo-hoechst]] |
+> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze m8-fo-mindest]] |
+> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze m8-fo-vonbis]] |
 > ~ P(X ≥ 1) = 1 − (1 − p)ⁿ
 
 [[Klick]]
@@ -1790,11 +1790,13 @@ T('Die Glockenkurve', """> **Normalverteilung mit μ und σ**
 
 **Wie ändert sich die Glockenkurve, wenn μ größer wird? Und wenn σ größer wird?**
 
-[[Animation nv8-glocke]]
-
 [[Klick]]
 
-Bei größerem μ wandert sie nach rechts. Bei größerem σ wird sie breiter und flacher, denn die ganze Fläche ist immer 1.
+[[Bild m8-glocke]]
+
+Bei größerem μ wandert sie nach rechts. Bei größerem σ wird sie breiter und flacher, denn die Fläche unter der ganzen Kurve ist immer 1.
+
+[[Klick]]
 
 **Querverbindung:** Die Wahrscheinlichkeit ist ein Integral der Dichtefunktion f:
 
@@ -1802,13 +1804,13 @@ Bei größerem μ wandert sie nach rechts. Bei größerem σ wird sie breiter un
 
 Ein einzelner Wert hat die Wahrscheinlichkeit 0. Darum ist es egal, ob man < oder ≤ schreibt.""")
 
-A('Anwenden: Glockenkurve', ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen'])
+A('Anwenden: Glockenkurve', ['m8-ws-nv-ablesen'])
 
 T('σ-Regeln', """> **σ-Regeln** (stehen in der Formelsammlung)
 > ~~
-> ~ μ ± σ: ≈ 68,3 %
-> ~ μ ± 2σ: ≈ 95,4 %
-> ~ μ ± 3σ: ≈ 99,7 %
+> ~ P(μ − σ ≤ X ≤ μ + σ) ≈ 0,683
+> ~ P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 0,954
+> ~ P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 0,997
 > ~~
 > [[Skizze nv-sigma]]
 
@@ -1818,24 +1820,27 @@ Mehlpackungen wiegen im Mittel 500 g, die Standardabweichung ist 4 g. **Wie viel
 
 [[Klick]]
 
-504 g ist μ + σ. Außerhalb von μ ± σ liegen 100 % − 68,3 % = 31,7 %, rechts davon die Hälfte: etwa 15,9 %.""")
+504 g ist μ + σ. Außerhalb von μ ± σ liegen 100 % − 68,3 % = 31,7 %.
 
-A('Anwenden: σ-Regeln', ['m8-ws-nv-regeln'])
+Rechts davon liegt die Hälfte: Etwa 15,9 % der Packungen wiegen mehr als 504 g.""")
 
-T('Rechnen mit Technologie', """Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**
+A('Anwenden: σ-Regeln', ['m8-ws-nv-ausdruecke', 'm8-ws-nv-flaeche'])
+
+T('Wahrscheinlichkeit gesucht', """> **Wahrscheinlichkeit gesucht**
+> | gesucht | Rechnung | Zeichnung |
+> | links von a | P(X ≤ a) | [[Skizze m8-fo-nvl]] |
+> | rechts von a | 1 − P(X ≤ a) | [[Skizze m8-fo-nvr]] |
+> | zwischen a und b | P(X ≤ b) − P(X ≤ a) | [[Skizze m8-fo-nvz]] |
+
+[[Klick]]
+
+Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**
 
 [[Animation nv8-rechner]]
 
 [[Klick]]
 
 ~ P(X ≤ 498) ≈ 0,309
-
-> **Wahrscheinlichkeit gesucht**
-> [[Skizze nv-flaechen]]
-> | gesucht | Rechnung |
-> | links von a | P(X ≤ a) |
-> | rechts von a | 1 − P(X ≤ a) |
-> | zwischen a und b | P(X ≤ b) − P(X ≤ a) |
 
 [[Klick]]
 
@@ -1845,7 +1850,7 @@ T('Rechnen mit Technologie', """Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrs
 > | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |
 > Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.""")
 
-T('Grenze gesucht', """Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
+T('Grenze oder σ gesucht', """Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
 
 [[Klick]]
 
@@ -1853,7 +1858,7 @@ T('Grenze gesucht', """Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewi
 
 **Die schwersten 10 %**
 
-Links von der Grenze k liegen 90 %:
+[[Skizze m8-nv-k]]
 
 ~ P(X ≤ k) = 0,9
 ~ k ≈ 505,1
@@ -1864,7 +1869,7 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 
 **Der mittlere Bereich mit 90 %**
 
-Links und rechts bleiben je 5 %:
+[[Skizze m8-nv-sym]]
 
 ~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4
 ~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6
@@ -1873,16 +1878,29 @@ Links und rechts bleiben je 5 %:
 
 [[/Spalten]]
 
-> **Technologie: Grenze gesucht**
+[[Klick]]
+
+Die Maschine wird neu eingestellt. μ bleibt 500 g, und nur 1 % der Packungen soll weniger als 495 g wiegen. **Welche Standardabweichung σ braucht es dafür?**
+
+[[Klick]]
+
+~ P(X ≤ 495) = 0,01
+~ σ ≈ 2,15
+
+Die Standardabweichung muss auf etwa 2,15 g sinken.
+
+[[Klick]]
+
+> **Technologie: Grenze oder σ gesucht**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
 > | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
-> | k₂ | InversNormal(500, 4, 0.95) | invNorm(0.95,500,4) |
+> | σ | NLöse(Normal(500, s, 495) = 0.01, s = 2) | nSolve(normCdf(−∞,495,500,s)=0.01,s) |
 > Immer die Fläche **links** von der Grenze eingeben.""")
 
-A('Anwenden: Technologie', ['m8-ws-nv-technik'])
+A('Anwenden: Technologie', ['m8-ws-nv-ausschuss'])
 A(MT, ['m8-ws-mt-nv-sigma', 'm8-ws-mt-t2-eier'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Glockenkurve, μ und σ, σ-Regeln, Wahrscheinlichkeiten und Grenzen mit Technologie (WS 3.4, WS 3.5).',
-     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-nv-2aus5', 'm8-ws-pk-nv-param', 'm8-ws-nv-tr-becher',
-      'm8-ws-kontext-led', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen'], v=9, pkv=3)
+     ['m-nv-sigma', 'm8-ws-nv-param-zuord', 'm8-ws-nv-regeln', 'm8-ws-nv-technik', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-nv-2aus5', 'm8-ws-pk-nv-param', 'm8-ws-nv-tr-becher',
+      'm8-ws-kontext-led', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen'], v=10, pkv=4)
