@@ -754,6 +754,125 @@
   ]
  },
  {
+  "id": "pk-pu2-tagnacht",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Tag, Nacht und Jahreszeiten",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Tag, Nacht und Jahreszeiten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-tn-pk-zuord",
+   "pu2-tn-pk-luecke",
+   "pu2-tn-pk-graph-mc",
+   "pu2-tn-pk-tab",
+   "pu2-tn-pk-balkon-mc",
+   "pu2-tn-pk-gerade-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-mond",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Mondphasen",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Mondphasen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-mo-pk-ein",
+   "pu2-mo-pk-tab",
+   "pu2-mo-pk-luecke",
+   "pu2-mo-pk-tag-mc",
+   "pu2-mo-pk-krimi-mc",
+   "pu2-mo-pk-mann-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-hoeren",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie wir hören",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Wie wir hören“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-ho-pk-zuord",
+   "pu2-ho-pk-luecke",
+   "pu2-ho-pk-tab",
+   "pu2-ho-pk-echo-mc",
+   "pu2-ho-pk-hund-mc",
+   "pu2-ho-pk-becher-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-schutz",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Ohren und Augen schützen",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Ohren und Augen schützen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-sz-pk-zuord",
+   "pu2-sz-pk-tipp-ein",
+   "pu2-sz-pk-tab",
+   "pu2-sz-pk-moped-mc",
+   "pu2-sz-pk-laser-mc",
+   "pu2-sz-pk-boxen-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-bilder",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Lochkamera und Spiegel",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Lochkamera und Spiegel“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-bi-pk-ein",
+   "pu2-bi-pk-luecke",
+   "pu2-bi-pk-tab",
+   "pu2-bi-pk-rettung-mc",
+   "pu2-bi-pk-peri-mc",
+   "pu2-bi-pk-see-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-linsen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Linsen, Auge und optische Geräte",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Linsen, Auge und optische Geräte“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-ln-pk-zuord",
+   "pu2-ln-pk-luecke",
+   "pu2-ln-pk-tab",
+   "pu2-ln-pk-tropfen-mc",
+   "pu2-ln-pk-beamer-mc",
+   "pu2-ln-pk-halb-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-farben",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Farben und Spektrum",
+  "thema": "Farben und Spektrum",
+  "beschr": "Passt zum Lernpfad „Farben und Spektrum“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-fa-pk-ein",
+   "pu2-fa-pk-luecke",
+   "pu2-fa-pk-tab",
+   "pu2-fa-pk-fleisch-mc",
+   "pu2-fa-pk-folie-mc",
+   "pu2-fa-pk-uv-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-tempo",
   "sek": 1,
   "m": 3,

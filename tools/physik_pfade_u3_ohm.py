@@ -134,9 +134,9 @@ Das heißt: Für jedes Ampere braucht man hier 3 V.
 A('Übung 2', ['pu3-oh-je-luecke', 'pu3-oh-diagramm-tab', 'pu3-oh-rechnen-tab'])
 
 T('Das Wichtigste auf einen Blick', """> | Größe | sagt | Einheit |
-> | Spannung U | wie stark der Antrieb ist | Volt (V) |
-> | Strom­stärke I | wie viel vorbei­fließt | Ampere (A) |
-> | Wider­stand R | wie stark gebremst wird | Ohm (Ω) |
+> | Span­nung U | Wie stark ist der An­trieb? | Volt (V) |
+> | Strom­stärke I | Wie viel fließt? | Am­pere (A) |
+> | Wider­stand R | Wie stark wird ge­bremst? | Ohm (Ω) |
 > Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.
 
 **Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?""")

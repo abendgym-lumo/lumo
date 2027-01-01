@@ -3621,6 +3621,113 @@ const BANK=[
  opts:['Physik im Wortsinn: Kohlenstoff, Sauerstoff, Calcium und Eisen in unserem Körper entstanden durch Fusion in Sternen und wurden bei Supernovae ins All verteilt. Nur Wasserstoff stammt direkt aus dem Urknall.','Nur Poesie: Alle Elemente entstanden auf der Erde.','Nur das Gold stammt aus Sternen, der Rest aus dem Urknall.','Alle Elemente entstanden beim Urknall in heutiger Menge.'],
  fb:['','Auf der Erde entstehen keine neuen Elemente (außer in Reaktoren und Beschleunigern).','Alles schwerer als Helium stammt aus Sternen; Gold und Uran aus Supernovae und Neutronenstern-Kollisionen.','Der Urknall lieferte fast nur Wasserstoff und Helium.'],
  hint:'Woher kommt der Kohlenstoff?',lsg:'Physik: Die Atome unseres Körpers waren einmal in einem Stern, der vor der Sonne gelebt hat und gestorben ist.'},
+/* ===== Physik 2. Klasse: Tag, Nacht, Jahreszeiten (2.4), Mondphasen (2.5), ab 01.01.2027 ===== */
+{id:'pu2-tn-dreh-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Warum wird es Nacht?',text:'Warum wird es in Linz am Abend dunkel?',
+ opts:['Die Erde dreht sich, Linz kommt auf die Seite ohne Sonnenlicht.','Die Sonne geht aus.','Die Sonne versteckt sich hinter dem Mond.','Die Erde fliegt von der Sonne weg.'],
+ fb:['','Sie leuchtet immer.','Das passiert nur bei einer Sonnenfinsternis.','Der Abstand ändert sich an einem Tag fast nicht.'],
+ hint:'Denk an den Globus vor der Lampe.',lsg:'Die Erde dreht sich weiter, Linz wandert in den Schatten.'},
+{id:'pu2-tn-zeit-tab',typ:'tabelle',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Wie weit dreht sich die Erde?',text:'In 24 Stunden dreht sich die Erde einmal herum, das sind 360°.',
+ tab:[['Zeit','Drehung'],['24 h','360°'],['12 h','?180°'],['6 h','?90°'],['1 h','?15°']],gen:0.01,fol:{},
+ hint:'Halbe Zeit, halbe Drehung.',lsg:'360 : 2 = 180°; 180 : 2 = 90°; 90 : 6 = 15°.'},
+{id:'pu2-tn-luecke',typ:'luecke',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Ein Tag in Linz',text:'Die Erde dreht sich von Westen nach {{Osten|Norden|unten}}. Darum scheint die Sonne im {{Osten|Westen|Norden}} aufzugehen. Zu Mittag steht sie im {{Süden|Norden|Osten}} am höchsten. Am Abend geht sie im {{Westen|Osten|Süden}} unter.',
+ hint:'Im Osten geht die Sonne auf, im Süden nimmt sie ihren Lauf …',lsg:'Osten; Osten; Süden; Westen.'},
+{id:'pu2-tn-jahr-ein',typ:'einordnen',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Sommer oder Winter?',text:'Was gehört in Linz wozu?',
+ felder:[{t:'Sommer'},{t:'Winter'}],karten:[['Die Sonne steht zu Mittag hoch.','Sommer'],['Schatten zu Mittag sind lang.','Winter'],['Um 20 Uhr ist es noch hell.','Sommer'],['Die Nordhälfte ist von der Sonne weg geneigt.','Winter'],['Das Licht trifft steil auf den Boden.','Sommer'],['Es ist nur 8 Stunden hell.','Winter']],
+ hint:'Denk an Juni und Dezember in der Animation.',lsg:'Sommer: Sonne hoch, lange hell, Licht steil. Winter: lange Schatten, Nordhälfte weg geneigt, 8 Stunden hell.'},
+{id:'pu2-tn-austral-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Weihnachten in Australien',text:'In Australien feiert man Weihnachten am Strand. Warum ist dort im Dezember Sommer?',
+ opts:['Im Dezember ist die Südhälfte zur Sonne geneigt.','Australien ist näher bei der Sonne.','Dort gibt es keinen Winter.','Das Meer heizt das Land.'],
+ fb:['','Der Abstand spielt dafür keine Rolle.','Doch, im Juni, Juli und August.','Das Meer ist auch im Winter da.'],
+ hint:'Ist die Nordhälfte weg geneigt, dann ist die Südhälfte …',lsg:'Die schiefe Achse: Bekommt der Norden wenig Licht, bekommt der Süden viel.'},
+{id:'pu2-tn-schatten-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Solarzellen am Dach',text:'Eine Solarzelle liefert zu Mittag im Juni viel mehr Strom als zu Mittag im Dezember, auch bei blauem Himmel. Warum?',
+ opts:['Im Juni trifft das Licht steiler auf, auf jeden Quadratmeter kommt mehr.','Im Juni ist die Sonne näher.','Im Dezember scheint die Sonne nicht.','Solarzellen brauchen Wärme.'],
+ fb:['','Im Juni ist sie sogar etwas weiter weg als im Jänner.','Sie scheint, aber flach und kurz.','Sie brauchen Licht, Hitze schadet ihnen eher.'],
+ hint:'Denk an das Lichtbündel auf dem Boden.',lsg:'Flaches Licht verteilt sich auf eine große Fläche.'},
+{id:'pu2-tn-st-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Wie lange dauert es?',text:'Die Erde dreht sich einmal um sich selbst. Wie lange dauert das?',
+ opts:['einen Tag','ein Jahr','einen Monat','eine Stunde'],
+ fb:['','So lange braucht sie für den Weg um die Sonne.','So lange dauern ungefähr die Mondphasen.','Dann gäbe es an jedem Tag 24 Sonnenaufgänge.'],
+ hint:'Tag und Nacht zusammen.',lsg:'24 Stunden, also ein Tag.'},
+{id:'pu2-tn-st-jahr-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Warum Jahreszeiten?',text:'Was ist der Grund für die Jahreszeiten?',
+ opts:['die schiefe Erdachse','der verschieden große Abstand zur Sonne','die Wolken','der Mond'],
+ fb:['','Im Jänner ist die Erde der Sonne am nächsten, und bei uns ist Winter.','Wolken gibt es das ganze Jahr.','Der Mond macht keine Jahreszeiten.'],
+ hint:'Was zeigt immer in dieselbe Richtung?',lsg:'Weil die Achse schief steht, ist einmal die Nordhälfte und einmal die Südhälfte zur Sonne geneigt.'},
+{id:'pu2-tn-st-pol-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Am Nordpol',text:'Du stehst im Juni am Nordpol. Wann geht dort die Sonne unter?',
+ opts:['gar nicht, sie ist den ganzen Tag zu sehen','um 21 Uhr','zu Mittag','Sie ist im Juni nie zu sehen.'],
+ fb:['','Das ist bei uns in Linz so.','Da steht sie bei uns am höchsten.','So ist es dort im Dezember.'],
+ hint:'Schau in der Animation auf das „N“ im Juni: Kommt es jemals in den Schatten?',lsg:'Im Juni ist der Nordpol zur Sonne geneigt. Auch wenn sich die Erde dreht, bleibt er im Licht: Mitternachtssonne.'},
+{id:'pu2-tn-pk-zuord',typ:'zuord',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Zeiten am Himmel',text:'Was gehört zusammen?',
+ paare:[['24 Stunden','Die Erde dreht sich um sich selbst.'],['365 Tage','Die Erde wandert um die Sonne.'],['21. Juni','längster Tag bei uns'],['21. Dezember','kürzester Tag bei uns']],
+ hint:'Tag oder Jahr?',lsg:'24 h: Drehung. 365 Tage: um die Sonne. Juni: längster Tag. Dezember: kürzester Tag.'},
+{id:'pu2-tn-pk-luecke',typ:'luecke',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Telefonieren mit New York',text:'In Linz ist es 14 Uhr, in New York erst 8 Uhr. New York liegt {{westlich|östlich|südlich}} von uns. Dort kommt man {{später|früher|nie}} ins Sonnenlicht. Wenn es in Linz 20 Uhr ist, ist es in New York {{14 Uhr|2 Uhr|20 Uhr}}.',
+ hint:'Der Unterschied ist immer 6 Stunden.',lsg:'Westlich; später; 20 − 6 = 14 Uhr.'},
+{id:'pu2-tn-pk-graph-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Wie lange ist es hell?',text:'Das Diagramm zeigt für Linz, wie viele Stunden es in jedem Monat hell ist (1 = Jänner). Was liest du ab?',
+ graph:{x:'Monat',y:'Stunden hell',xmax:12,ymax:20,xstep:1,ystep:4,kurven:[{p:[[1,8.5],[2,10],[3,12],[4,13.7],[5,15.2],[6,16],[7,15.5],[8,14],[9,12.5],[10,11],[11,9.2],[12,8.2]],farbe:'#c05a00'}]},
+ opts:['Im Juni ist es doppelt so lang hell wie im Dezember.','Im März ist es am längsten hell.','Es ist das ganze Jahr gleich lang hell.','Im Dezember ist es 12 Stunden hell.'],
+ fb:['','Der höchste Punkt liegt bei 6, das ist der Juni.','Dann wäre die Linie waagrecht.','Lies bei 12 nach oben ab.'],
+ hint:'Lies bei Monat 6 und bei Monat 12 ab.',lsg:'Juni: 16 Stunden, Dezember: etwa 8 Stunden.'},
+{id:'pu2-tn-pk-tab',typ:'tabelle',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Hell und dunkel',text:'Ein Tag hat 24 Stunden. Ergänze.',
+ tab:[['Linz','hell','dunkel'],['21. Juni','16 h','?8 h'],['21. März','12 h','?12 h'],['21. Dezember','?8 h','16 h']],gen:0.01,fol:{},
+ hint:'Hell und dunkel sind zusammen 24 h.',lsg:'24 − 16 = 8 h; 24 − 12 = 12 h; 24 − 16 = 8 h.'},
+{id:'pu2-tn-pk-balkon-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Der Balkon',text:'Oma möchte am Nachmittag und am Abend Sonne am Balkon. In welche Richtung soll er schauen?',
+ opts:['nach Westen','nach Osten','nach Norden','egal'],
+ fb:['','Dort scheint die Sonne in der Früh.','Von Norden scheint bei uns zu Mittag nie die Sonne.','Die Sonne steht am Abend nicht überall.'],
+ hint:'Wo geht die Sonne unter?',lsg:'Am Nachmittag und Abend steht die Sonne im Westen.'},
+{id:'pu2-tn-pk-gerade-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Wenn die Achse gerade wäre',text:'Stell dir vor, die Erdachse wäre nicht schief, sondern gerade. Was wäre anders?',
+ opts:['Es gäbe keine Jahreszeiten, jeder Tag wäre 12 Stunden hell.','Es gäbe keine Nacht mehr.','Ein Jahr wäre kürzer.','Überall auf der Erde wäre es gleich warm.'],
+ fb:['','Die Erde würde sich trotzdem drehen.','Der Weg um die Sonne bliebe gleich.','Am Äquator träfe das Licht noch immer steiler auf als am Pol.'],
+ hint:'Was ändert sich im März und September, wenn keine Hälfte bevorzugt ist?',lsg:'Es wäre das ganze Jahr wie im März: 12 Stunden Tag, immer dieselbe Sonnenhöhe.'},
+/* --- 2.5 Mondphasen --- */
+{id:'pu2-mo-phase-zuord',typ:'zuord',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Wie heißt die Phase?',text:'Ordne zu.',
+ paare:[['alles hell','Vollmond'],['alles dunkel','Neumond'],['rechte Hälfte hell','zunehmender Halbmond'],['linke Hälfte hell','abnehmender Halbmond']],
+ hint:'Rechts hell: Er nimmt zu.',lsg:'Alles hell: Vollmond. Dunkel: Neumond. Rechts: zunehmend. Links: abnehmend.'},
+{id:'pu2-mo-tage-tab',typ:'tabelle',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Mondkalender',text:'Rechne mit 30 Tagen von Neumond zu Neumond. Am 1. ist Neumond.',
+ tab:[['Phase','Tag im Monat'],['Neumond','1.'],['Vollmond','?16'],['nächster Neumond','?31']],gen:0.5,fol:{},
+ hint:'Von Neumond bis Vollmond sind es 15 Tage.',lsg:'1 + 15 = 16; 1 + 30 = 31.'},
+{id:'pu2-mo-halb-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Wie viel ist beleuchtet?',text:'Am Himmel siehst du eine schmale Sichel. Wie viel vom Mond wird gerade von der Sonne beleuchtet?',
+ opts:['genau die Hälfte, wir sehen nur einen kleinen Teil davon','nur die schmale Sichel','der ganze Mond','gar nichts'],
+ fb:['','Das ist nur der Teil, den wir sehen.','Eine Seite liegt immer im Dunkeln.','Dann würde man nichts sehen.'],
+ hint:'Schau in der Animation auf das linke Bild.',lsg:'Die Sonne beleuchtet immer eine ganze Hälfte, auch bei Neumond.'},
+{id:'pu2-mo-finster-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Phase oder Finsternis?',text:'Was ist der Unterschied zwischen Neumond und Mondfinsternis?',
+ opts:['Bei Neumond zeigt die dunkle Seite zu uns. Bei der Finsternis ist der Mond im Schatten der Erde.','Es gibt keinen Unterschied.','Neumond gibt es nur im Winter.','Bei Neumond ist der Mond weit weg.'],
+ fb:['','Neumond ist jeden Monat, eine Finsternis selten und nur bei Vollmond.','Er kommt jeden Monat.','Der Abstand ist dafür egal.'],
+ hint:'Wo steht der Mond, wo die Sonne?',lsg:'Neumond: Der Mond steht zwischen Erde und Sonne. Mondfinsternis: Die Erde steht zwischen Sonne und Mond.'},
+{id:'pu2-mo-luecke',typ:'luecke',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Der Mond in Worten',text:'Der Mond kreist um die {{Erde|Sonne|Venus}}. Er leuchtet nicht {{selbst|hell|immer}}, sondern wirft {{Sonnenlicht|Strom|Wärme}} zurück. Von Neumond zu Neumond vergeht ungefähr {{ein Monat|ein Tag|ein Jahr}}.',
+ hint:'Im Wort Monat steckt das Wort Mond.',lsg:'Erde; selbst; Sonnenlicht; ein Monat.'},
+{id:'pu2-mo-erde-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Die Erde vom Mond aus',text:'Eine Astronautin steht am Mond. Bei uns ist gerade Neumond. Wie sieht sie die Erde?',
+ opts:['ganz hell, als „Vollerde“','ganz dunkel','halb beleuchtet','gar nicht, der Mond verdeckt sie'],
+ fb:['','Sie schaut auf die Seite der Erde, auf die die Sonne scheint.','Halb wäre es bei Halbmond.','Sie steht ja auf dem Mond und schaut zur Erde.'],
+ hint:'Der Mond steht zwischen Sonne und Erde. Woher kommt das Licht?',lsg:'Die Sonne ist in ihrem Rücken und beleuchtet die Erde voll.'},
+{id:'pu2-mo-st-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Warum ändert sich der Mond?',text:'Warum sieht der Mond jeden Tag etwas anders aus?',
+ opts:['Er wandert um die Erde, und wir sehen verschieden viel von seiner hellen Hälfte.','Der Schatten der Erde wandert über ihn.','Er wird größer und kleiner.','Er dreht seine Lampe auf und zu.'],
+ fb:['','Das ist nur bei einer Mondfinsternis so.','Seine Größe bleibt gleich.','Er leuchtet nicht selbst.'],
+ hint:'Denk an die Styroporkugel.',lsg:'Es kommt darauf an, von welcher Seite wir auf die helle Hälfte schauen.'},
+{id:'pu2-mo-st-form-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Nach der Party',text:'Am Abend ist eine schmale Sichel zu sehen, rechts hell. Wie sieht der Mond in einer Woche aus?',
+ opts:['ungefähr halb oder etwas mehr, rechts hell','ganz dunkel','genau gleich','halb, links hell'],
+ fb:['','Dunkel war er vor ein paar Tagen.','In einer Woche ändert er sich deutlich.','Links hell ist er erst nach dem Vollmond.'],
+ hint:'Rechts hell: Er nimmt zu.',lsg:'Er nimmt zu: von der Sichel zum Halbmond und darüber hinaus.'},
+{id:'pu2-mo-st-vollmond-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Wann geht der Vollmond auf?',text:'Bei Vollmond steht der Mond genau gegenüber der Sonne. Wann geht er dann ungefähr auf?',
+ opts:['wenn die Sonne untergeht','zu Mittag','wenn die Sonne aufgeht','um Mitternacht'],
+ fb:['','Zu Mittag steht die Sonne hoch, der Vollmond ist dann auf der anderen Seite der Erde.','Da geht er unter.','Um Mitternacht steht er am höchsten.'],
+ hint:'Gegenüber heißt: Die Sonne ist im Westen, der Mond im …',lsg:'Geht die Sonne im Westen unter, geht der Vollmond im Osten auf.'},
+{id:'pu2-mo-pk-ein',typ:'einordnen',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'basis',ti:'Stimmt das?',text:'Ordne die Sätze zu.',
+ felder:[{t:'stimmt'},{t:'stimmt nicht'}],karten:[['Der Mond kreist um die Erde.','stimmt'],['Der Mond leuchtet selbst.','stimmt nicht'],['Manchmal sieht man den Mond am Tag.','stimmt'],['Bei Neumond gibt es den Mond nicht.','stimmt nicht'],['Der Mond ist kleiner als die Erde.','stimmt'],['Der Erdschatten macht die Mondphasen.','stimmt nicht']],
+ hint:'Drei Sätze stimmen.',lsg:'Richtig: kreist um die Erde, am Tag sichtbar, kleiner als die Erde.'},
+{id:'pu2-mo-pk-tab',typ:'tabelle',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Auf dem Mond',text:'Am Mond wiegt alles nur ein Sechstel. Was zeigt eine Waage mit Kilogramm-Anzeige dort?',
+ tab:[['','Erde','Mond'],['Schultasche','6 kg','?1 kg'],['Lena','42 kg','?7 kg'],['Anzug','?120 kg','20 kg']],gen:0.01,fol:{},
+ hint:'Durch 6 rechnen.',lsg:'6 : 6 = 1; 42 : 6 = 7; 20 · 6 = 120.'},
+{id:'pu2-mo-pk-luecke',typ:'luecke',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Wo steht der Mond?',text:'Steht der Mond zwischen Erde und Sonne, ist {{Neumond|Vollmond|Halbmond}}. Steht die Erde zwischen Mond und Sonne, ist {{Vollmond|Neumond|Halbmond}}. Nach dem Vollmond {{nimmt er ab|nimmt er zu|bleibt er gleich}}, hell ist dann die {{linke|rechte|obere}} Seite.',
+ hint:'Denk an den Versuch mit der Kugel.',lsg:'Neumond; Vollmond; nimmt er ab; linke.'},
+{id:'pu2-mo-pk-tag-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'training',ti:'Mond am Vormittag',text:'Am Vormittag steht ein blasser halber Mond am blauen Himmel. Ist das möglich?',
+ opts:['Ja, der Mond ist oft auch am Tag über dem Horizont.','Nein, der Mond kommt nur in der Nacht heraus.','Ja, aber nur bei Sonnenfinsternis.','Nein, das ist ein Flugzeug.'],
+ fb:['','Er wandert unabhängig von Tag und Nacht.','Da ist er vor der Sonne und dunkel.','Ein Flugzeug bewegt sich und ist nicht halbrund.'],
+ hint:'Wann gehen abnehmende Monde auf?',lsg:'Der abnehmende Halbmond geht um Mitternacht auf und ist bis Mittag zu sehen.'},
+{id:'pu2-mo-pk-krimi-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Der Krimi',text:'In einem Krimi steht: „Um Mitternacht ging die schmale Sichel des zunehmenden Mondes auf.“ Was stimmt daran nicht?',
+ opts:['Die zunehmende Sichel steht nahe bei der Sonne und geht schon am Abend unter.','Mondsicheln sieht man nur am Nordpol.','Um Mitternacht geht nie ein Mond auf.','Eine Sichel kann nicht zunehmen.'],
+ fb:['','Man sieht sie überall.','Doch, der abnehmende Halbmond.','Doch, kurz nach Neumond.'],
+ hint:'Wo steht der Mond kurz nach Neumond, und wo ist die Sonne um Mitternacht?',lsg:'Kurz nach Neumond ist der Mond fast in derselben Richtung wie die Sonne. Um Mitternacht sind beide unter dem Horizont.'},
+{id:'pu2-mo-pk-mann-mc',typ:'mc',sek:1,m:2,th:'Tag, Nacht und Mondphasen',stufe:'knobeln',ti:'Immer dasselbe Gesicht',text:'Wir sehen immer dieselbe Seite des Mondes. Wie muss er sich dafür bewegen? Probiert es aus: Eine Person ist die Erde, die andere geht im Kreis herum und schaut sie immer an.',
+ opts:['Er dreht sich in einem Umlauf genau einmal um sich selbst.','Er dreht sich gar nicht.','Er dreht sich sehr schnell.','Er steht still.'],
+ fb:['','Achtet beim Spiel auf die Wände: Der „Mond“ schaut nacheinander in alle Richtungen.','Dann würden wir auch die Rückseite sehen.','Er wandert um die Erde.'],
+ hint:'Schaut die Person, die herumgeht, immer zur selben Wand?',lsg:'Sie schaut nacheinander zu allen vier Wänden, dreht sich also einmal herum.'},
 /* ===== Physik 2. Klasse: Sehen (2.1), Licht (2.2), Schatten (2.3), ab 01.01.2027 ===== */
 {id:'pu2-se-quelle-ein',typ:'einordnen',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Lichtquelle oder beleuchtet?',text:'Was leuchtet selbst?',
  felder:[{t:'leuchtet selbst'},{t:'wird beleuchtet'}],karten:[['Lagerfeuer','leuchtet selbst'],['Reflektor am Rad','wird beleuchtet'],['Stern','leuchtet selbst'],['Mond','wird beleuchtet'],['Glühwürmchen','leuchtet selbst'],['weiße Wand','wird beleuchtet'],['Blitz','leuchtet selbst']],
@@ -3769,7 +3876,7 @@ const BANK=[
  hint:'Wann steht die Sonne tief?',lsg:'Je tiefer die Sonne, desto länger der Schatten.'},
 {id:'pu2-sc-pk-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Schattentheater',text:'Die Figuren sind zwischen der {{Lampe und dem Tuch|Bühne und dem Publikum|Decke und dem Boden}}. Damit ein Riese entsteht, hält man die Figur nahe an {{die Lampe|das Tuch}}. Der Schatten ist am schärfsten, wenn die Figur nahe an {{das Tuch|die Lampe}} gehalten wird. Bunte Folien lassen {{farbiges Licht|keinen Schall|Wärme}} durch.',
  hint:'Direkt an der Wand war der Schatten der Katze klein und scharf.',lsg:'Lampe und dem Tuch; die Lampe; das Tuch; farbiges Licht.'},
-{id:'pu2-sc-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie hoch ist der Baum?',text:'Zur selben Zeit sind alle Schatten gleich oft so lang wie der Gegenstand. Gerade ist jeder Schatten **doppelt** so lang.',
+{id:'pu2-sc-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie hoch ist der Baum?',text:'Zur selben Zeit sind alle Schatten gleich oft so lang wie der Gegenstand. Gerade ist jeder Schatten doppelt so lang.',
  tab:[['','Höhe','Schatten'],['Stab','1 m','2 m'],['Mia','1,5 m','?3 m'],['Baum','?10 m','20 m'],['Kirchturm','?40 m','80 m']],gen:0.01,fol:{},
  hint:'Vom Schatten zur Höhe: halbieren.',lsg:'2 · 1,5 = 3 m; 20 : 2 = 10 m; 80 : 2 = 40 m.'},
 {id:'pu2-sc-pk-op-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Die Lampe im Operationssaal',text:'Operationslampen bestehen aus vielen Lampen, die im Kreis angeordnet sind. Warum?',
@@ -3780,6 +3887,272 @@ const BANK=[
  opts:['Von manchen Stellen aus sieht man nur einen Teil der Röhre: Halbschatten am Rand.','Die Röhre ist zu dunkel.','LED-Licht geht nicht geradeaus.','Die Röhre bewegt sich.'],
  fb:['','Auch eine helle Röhre macht verschwommene Schatten.','Auch LED-Licht geht geradeaus.','Sie hängt ganz still.'],
  hint:'Die Röhre ist wie viele kleine Lampen nebeneinander.',lsg:'Viele Lampen nebeneinander haben viele Halbschatten, der Rand wird weich.'},
+/* ===== Physik 2. Klasse: Lochkamera und Spiegel (2.8), Linsen und Auge (2.9), Farben (2.10), ab 01.01.2027 ===== */
+{id:'pu2-bi-kopf-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Warum auf dem Kopf?',text:'Warum steht das Bild in der Lochkamera auf dem Kopf?',
+ opts:['Licht von oben geht durch das Loch geradeaus nach unten und umgekehrt.','Das Loch dreht das Licht um.','Das Butterpapier ist verkehrt eingespannt.','Die Kerze fällt um.'],
+ fb:['','Das Loch ändert die Richtung nicht.','Auch umgedreht zeigt das Papier dasselbe.','Die Kerze steht ganz normal.'],
+ hint:'Verfolge die rote und die blaue Linie.',lsg:'Die Lichtwege kreuzen sich im Loch.'},
+{id:'pu2-bi-loch-luecke',typ:'luecke',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Das richtige Loch',text:'Ein kleines Loch macht ein {{scharfes|verschwommenes|aufrechtes}} Bild, aber es ist {{dunkel|hell|bunt}}. Macht man das Loch größer, wird das Bild {{heller|dunkler}} und {{verschwommen|scharf|aufrecht}}.',
+ hint:'Bei einem großen Loch überdecken sich viele Lichtflecke.',lsg:'Scharfes; dunkel; heller; verschwommen.'},
+{id:'pu2-bi-groesse-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Größeres Bild',text:'Du möchtest mit der Lochkamera ein größeres Bild der Kerze. Was machst du?',
+ opts:['näher zur Kerze gehen','weiter weg gehen','das Loch größer machen','die Kamera umdrehen'],
+ fb:['','Dann wird das Bild kleiner.','Dann wird es heller und unscharf, aber die Größe bleibt.','Dann steht es nur anders herum.'],
+ hint:'Probier den zweiten Regler.',lsg:'Näher: Die Lichtwege laufen hinter dem Loch weiter auseinander, das Bild wird größer.'},
+{id:'pu2-bi-winkel-tab',typ:'tabelle',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Winkel am Spiegel',text:'Ergänze. Winkel misst man vom Lot aus.',
+ tab:[['Einfall','Reflexion','zusammen'],['40°','?40°','?80°'],['?25°','25°','?50°'],['?60°','?60°','120°']],gen:0.01,fol:{},
+ hint:'Beide Winkel sind gleich groß.',lsg:'40° und 80°; 25° und 50°; 120 : 2 = 60°, zweimal.'},
+{id:'pu2-bi-spiegel-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Wie groß muss der Spiegel sein?',text:'Lena ist 160 cm groß. Wie hoch muss ein Wandspiegel mindestens sein, damit sie sich ganz sieht?',
+ opts:['80 cm','160 cm','40 cm','320 cm'],
+ fb:['','So groß ist nicht nötig. Denk an den blauen Teil in der Animation.','Damit sieht sie sich nur halb.','Das wäre höher als das Zimmer.'],
+ hint:'Halb so groß wie sie selbst.',lsg:'160 : 2 = 80 cm, wenn er richtig aufgehängt ist.'},
+{id:'pu2-bi-lkw-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Neben dem Lkw',text:'Du stehst mit dem Rad neben einem Lkw an der Ampel. Im Spiegel siehst du den Fahrer nicht. Was heißt das?',
+ opts:['Er sieht dich auch nicht. Bleib zurück, bis er abgebogen ist.','Er sieht dich sicher, du bist ja groß genug.','Er ist ausgestiegen.','Du hast Vorrang, also fährst du los.'],
+ fb:['','Auf die Größe kommt es nicht an, sondern auf den Lichtweg.','Darauf darf man sich nicht verlassen.','Vorrang hilft dir nichts, wenn er dich nicht sieht.'],
+ hint:'Der Lichtweg ist in beide Richtungen gleich.',lsg:'Du bist im toten Winkel. Hinter dem Lkw warten ist sicher.'},
+{id:'pu2-bi-st-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Das Reflexionsgesetz',text:'Was sagt das Reflexionsgesetz?',
+ opts:['Einfallswinkel und Reflexionswinkel sind gleich groß.','Licht geht immer dorthin zurück, wo es herkommt.','Der Reflexionswinkel ist doppelt so groß.','Spiegel verschlucken Licht.'],
+ fb:['','Nur wenn es genau senkrecht auftrifft.','Sie sind gleich.','Ein guter Spiegel wirft fast alles zurück.'],
+ hint:'Denk an das Zielspiel.',lsg:'Winkel hinein = Winkel hinaus, gemessen vom Lot.'},
+{id:'pu2-bi-st-dist-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Abstand zum Spiegelbild',text:'Du stehst 2 m vor einem Spiegel. Wie weit ist dein Spiegelbild von dir entfernt?',
+ opts:['4 m','2 m','1 m','0 m'],
+ fb:['','So weit ist es vom Spiegel weg. Gefragt ist der Abstand zu dir.','Es ist gleich weit hinter dem Spiegel wie du davor.','Es scheint hinter dem Spiegel zu sein, nicht darauf.'],
+ hint:'2 m bis zum Spiegel und noch einmal …',lsg:'2 m + 2 m = 4 m. Ein Selfie im Spiegel muss die Kamera auf 4 m scharf stellen.'},
+{id:'pu2-bi-st-ecke-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'knobeln',ti:'Um die Ecke schauen',text:'In einem Gang mit rechtwinkeliger Kurve hängt ein Spiegel in der Ecke. Das Licht soll genau um die Ecke gelenkt werden (90°). Wie groß sind Einfalls- und Reflexionswinkel?',
+ opts:['je 45°','je 90°','je 30°','0° und 90°'],
+ fb:['','Bei 90° würde das Licht am Spiegel entlangstreifen.','Dann wären beide zusammen nur 60°.','Beide müssen gleich groß sein.'],
+ hint:'Beide Winkel sind gleich groß und zusammen 90°.',lsg:'90 : 2 = 45°. Der Spiegel steht schräg in der Ecke.'},
+{id:'pu2-bi-pk-ein',typ:'einordnen',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Spiegelt es?',text:'In welchen Dingen kannst du dich spiegeln?',
+ felder:[{t:'glatt, spiegelt'},{t:'rau, streut'}],karten:[['ruhiger See','glatt, spiegelt'],['Zeitungspapier','rau, streut'],['schwarzes Handydisplay','glatt, spiegelt'],['zerknüllte Alufolie','rau, streut'],['Fensterscheibe am Abend','glatt, spiegelt'],['Schnee','rau, streut']],
+ hint:'Ist die Oberfläche ganz glatt?',lsg:'Glatt: See, Display, Fensterscheibe. Rau: Zeitung, zerknüllte Folie, Schnee.'},
+{id:'pu2-bi-pk-luecke',typ:'luecke',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Leuchtpunkt und Bildpunkt',text:'Von jedem {{Leuchtpunkt|Spiegel|Schatten}} der Kerze geht Licht in alle Richtungen. Durch das Loch kommt nur ein {{schmales Bündel|roter Strahl|ganzer Mond}}. Am Schirm entsteht daraus ein {{Bildpunkt|Loch|Schatten}}. Alle zusammen ergeben das {{Bild|Loch|Licht}}.',
+ hint:'Viele Punkte ergeben ein Bild, wie am Display.',lsg:'Leuchtpunkt; schmales Bündel; Bildpunkt; Bild.'},
+{id:'pu2-bi-pk-tab',typ:'tabelle',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Bildgröße in der Lochkamera',text:'Ist die Kerze doppelt so weit vom Loch weg wie der Schirm, ist das Bild halb so groß wie die Kerze.',
+ tab:[['Kerze','Abstand','Schirm','Bild'],['10 cm','20 cm','10 cm','?5 cm'],['10 cm','10 cm','10 cm','?10 cm'],['12 cm','30 cm','10 cm','?4 cm']],gen:0.01,fol:{},
+ hint:'Abstand durch Schirm: So oft ist das Bild kleiner.',lsg:'20 : 10 = 2, 10 : 2 = 5 cm; gleicher Abstand: 10 cm; 30 : 10 = 3, 12 : 3 = 4 cm.'},
+{id:'pu2-bi-pk-rettung-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Schrift am Rettungsauto',text:'Vorne am Rettungsauto steht das Wort oft in Spiegelschrift. Warum?',
+ opts:['Der Fahrer davor liest es im Rückspiegel richtig.','Der Maler hat sich geirrt.','Damit es in der Nacht leuchtet.','Weil Spiegelschrift größer ist.'],
+ fb:['','Es ist Absicht.','Leuchten kann jede Schrift.','Sie ist gleich groß.'],
+ hint:'Wer schaut von vorne auf das Rettungsauto?',lsg:'Im Rückspiegel wird die Spiegelschrift wieder normal.'},
+{id:'pu2-bi-pk-peri-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Das Periskop',text:'Mit einem Periskop schaut man aus einem U-Boot über das Wasser. Wie viele Spiegel braucht es mindestens, damit man waagrecht hineinschaut und waagrecht hinausschaut?',
+ opts:['2','1','4','keinen'],
+ fb:['','Mit einem Spiegel schaut man nach oben oder unten hinein.','Es geht auch mit weniger.','Licht geht nicht von selbst um die Ecke.'],
+ hint:'Einmal um die Ecke nach unten, dann noch einmal um die Ecke.',lsg:'Der obere Spiegel lenkt das Licht nach unten, der untere ins Auge. Beide stehen auf 45°.'},
+{id:'pu2-bi-pk-see-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'knobeln',ti:'Links und rechts',text:'Du hebst vor dem Spiegel die rechte Hand, an der du eine Uhr trägst. Welche Hand hebt dein Spiegelbild?',
+ opts:['die Hand, die der Uhr genau gegenüberliegt','die Hand auf der anderen Seite','beide Hände','keine'],
+ fb:['','Probier es aus: Die Uhr bleibt auf derselben Seite.','Nur eine hebt sich.','Es macht alles mit.'],
+ hint:'Stell dich wirklich vor einen Spiegel.',lsg:'Rechts bleibt rechts, oben bleibt oben. Der Spiegel vertauscht nur vorne und hinten.'},
+/* --- 2.9 Linsen --- */
+{id:'pu2-ln-brech-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Der geknickte Halm',text:'Ein Trinkhalm im Wasserglas schaut geknickt aus. Warum?',
+ opts:['Das Licht knickt beim Übergang vom Wasser in die Luft.','Das Wasser macht den Halm weich.','Das Glas ist schief.','Der Halm ist wirklich geknickt.'],
+ fb:['','Zieh ihn heraus: Er ist gerade.','Auch in einem geraden Glas ist es so.','Zieh ihn heraus und schau nach.'],
+ hint:'Denk an die Münze.',lsg:'Brechung: Das Licht vom unteren Teil kommt aus einer anderen Richtung ins Auge.'},
+{id:'pu2-ln-luecke',typ:'luecke',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Die Linse in Worten',text:'Eine Sammellinse ist in der Mitte {{dicker|dünner|dunkler}} als am Rand. Sie {{bricht|erzeugt|verschluckt}} das Licht so, dass es in einem {{Bildpunkt|Schatten|Spiegel}} zusammenkommt. Steht der Schirm an der falschen Stelle, ist das Bild {{verschwommen|verschwunden|spiegelverkehrt}}.',
+ hint:'Denk an eine Lupe.',lsg:'Dicker; bricht; Bildpunkt; verschwommen.'},
+{id:'pu2-ln-bild-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Kamera scharf stellen',text:'Zuerst fotografierst du einen Berg, dann eine Blume ganz nahe. Was muss die Kamera tun, damit auch die Blume scharf ist?',
+ opts:['den Abstand zwischen Linse und Chip vergrößern','den Abstand zwischen Linse und Chip verkleinern','mehr Licht machen','nichts'],
+ fb:['','Nahes wird erst weiter hinten scharf.','Das macht das Bild heller, nicht schärfer.','Dann ist die Blume verschwommen.'],
+ hint:'Nahe Kerze: Wo war das Bild scharf?',lsg:'Je näher der Gegenstand, desto weiter hinter der Linse ist das Bild scharf.'},
+{id:'pu2-ln-auge-zuord',typ:'zuord',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Auge und Kamera',text:'Was macht im Auge dasselbe?',
+ paare:[['Chip der Kamera','Netzhaut'],['Blende der Kamera','Pupille'],['Objektiv der Kamera','Augenlinse'],['Kabel zum Computer','Sehnerv']],
+ hint:'Wo entsteht das Bild?',lsg:'Chip: Netzhaut. Blende: Pupille. Objektiv: Augenlinse. Kabel: Sehnerv.'},
+{id:'pu2-ln-brille-ein',typ:'einordnen',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Kurzsichtig oder weitsichtig?',text:'Ordne zu.',
+ felder:[{t:'kurzsichtig'},{t:'weitsichtig'}],karten:[['Die Tafel ist verschwommen.','kurzsichtig'],['Das Buch ist verschwommen.','weitsichtig'],['Der Augapfel ist zu lang.','kurzsichtig'],['Brille mit Sammellinsen','weitsichtig'],['Brille mit Zerstreuungslinsen','kurzsichtig'],['Der Augapfel ist zu kurz.','weitsichtig']],
+ hint:'Kurzsichtig heißt: In kurzer Entfernung sieht man gut.',lsg:'Kurzsichtig: Tafel verschwommen, Auge zu lang, Zerstreuungslinse. Weitsichtig: Buch verschwommen, Auge zu kurz, Sammellinse.'},
+{id:'pu2-ln-foto-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Das lustige Foto',text:'Du hast ein lustiges Foto von einem Mitschüler gemacht. Was ist richtig?',
+ opts:['Ich frage ihn, bevor ich es jemandem schicke.','Ich darf es überall hinschicken, es ist ja mein Handy.','Ich schicke es nur an die Klasse, das ist immer erlaubt.','Ich schicke es und lösche es danach.'],
+ fb:['','Dein Handy, aber sein Gesicht.','Auch dafür braucht es sein Ja.','Was einmal verschickt ist, holst du nicht zurück.'],
+ hint:'Jeder Mensch hat ein Recht am eigenen Bild.',lsg:'Erst fragen. Sagt er Nein, bleibt das Bild bei dir, oder du löschst es.'},
+{id:'pu2-ln-st-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Was macht eine Sammellinse?',text:'Was macht eine Sammellinse?',
+ opts:['Sie bringt das Licht eines Punktes wieder in einem Punkt zusammen.','Sie macht mehr Licht.','Sie wirft das Licht zurück.','Sie macht weißes Licht rot.'],
+ fb:['','Mehr Licht als hineingeht kommt nicht heraus.','Das macht ein Spiegel.','Die Farbe bleibt.'],
+ hint:'Der Name sagt es schon.',lsg:'Sie sammelt das Licht: Aus einem Leuchtpunkt wird ein Bildpunkt.'},
+{id:'pu2-ln-st-auge-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Im Dunkeln große Pupillen',text:'Warum wird die Pupille im Dunkeln größer?',
+ opts:['damit mehr Licht ins Auge kommt','damit man weiter sieht','damit das Auge wärmer wird','damit das Bild aufrecht steht'],
+ fb:['','Auch mit großen Pupillen sieht man nicht weiter.','Die Wärme spielt keine Rolle.','Das Bild steht auf der Netzhaut immer auf dem Kopf.'],
+ hint:'Die Pupille ist wie das Loch der Lochkamera.',lsg:'Größeres Loch, mehr Licht.'},
+{id:'pu2-ln-st-fisch-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'knobeln',ti:'Fischen mit dem Speer',text:'Jemand möchte vom Ufer aus einen Fisch mit dem Speer treffen. Wohin muss er zielen?',
+ opts:['etwas unter die Stelle, an der er den Fisch sieht','genau auf die Stelle, an der er ihn sieht','etwas über den Fisch','neben den Fisch'],
+ fb:['','Dort ist der Fisch nicht, das Licht ist geknickt.','Er schwimmt tiefer, als es aussieht, nicht höher.','Seitlich ist nichts verschoben.'],
+ hint:'Wo schien die Münze zu liegen, wo lag sie wirklich?',lsg:'Wie die Münze scheint der Fisch höher zu sein, als er ist.'},
+{id:'pu2-ln-pk-zuord',typ:'zuord',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'Welches Gerät?',text:'Womit schaust du dir das an?',
+ paare:[['Zwiebelzellen','Mikroskop'],['Krater am Mond','Fernrohr'],['kleine Schrift','Lupe'],['Magen von innen','Glasfaserkamera']],
+ hint:'Klein, weit weg oder versteckt?',lsg:'Mikroskop, Fernrohr, Lupe, Glasfaserkamera.'},
+{id:'pu2-ln-pk-luecke',typ:'luecke',sek:1,m:2,th:'Spiegel und Linsen',stufe:'basis',ti:'So sieht dein Auge',text:'Licht kommt durch die {{Pupille|Netzhaut|Wimper}} ins Auge. Die {{Augenlinse|Pupille|Träne}} bündelt es. Auf der {{Netzhaut|Linse|Hornhaut}} entsteht ein kleines Bild, das {{auf dem Kopf steht|aufrecht steht|schwarzweiß ist}}. Der {{Sehnerv|Muskel|Spiegel}} leitet es zum Gehirn.',
+ hint:'Von vorne nach hinten.',lsg:'Pupille; Augenlinse; Netzhaut; auf dem Kopf steht; Sehnerv.'},
+{id:'pu2-ln-pk-tab',typ:'tabelle',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Unter dem Mikroskop',text:'Die Vergrößerung sagt, wievielmal so groß etwas erscheint.',
+ tab:[['in echt','Vergrößerung','sieht aus wie'],['0,1 mm','100-fach','?10 mm'],['0,5 mm','?40-fach','20 mm'],['?0,2 mm','200-fach','40 mm']],gen:0.0001,fol:{},
+ hint:'In echt mal Vergrößerung.',lsg:'0,1 · 100 = 10 mm; 20 : 0,5 = 40; 40 : 200 = 0,2 mm.'},
+{id:'pu2-ln-pk-tropfen-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Tropfen auf der Zeitung',text:'Ein Wassertropfen liegt auf einer Folie über der Zeitung. Die Buchstaben darunter sind größer. Warum?',
+ opts:['Der Tropfen ist in der Mitte dicker und wirkt wie eine Lupe.','Wasser macht Papier größer.','Die Buchstaben saugen sich voll.','Der Tropfen ist ein Spiegel.'],
+ fb:['','Dazwischen ist die Folie.','Wegen der Folie werden sie nicht nass.','Dann würdest du dich selbst sehen.'],
+ hint:'Welche Form hat ein Tropfen?',lsg:'Ein gewölbter Tropfen ist eine kleine Sammellinse.'},
+{id:'pu2-ln-pk-beamer-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'training',ti:'Der verschwommene Beamer',text:'Der Beamer wird näher zur Leinwand gestellt, und das Bild ist verschwommen. Was hilft?',
+ opts:['am Ring die Linse verschieben','das Bild heller machen','die Leinwand nass machen','das Kabel tauschen'],
+ fb:['','Dann ist es hell und verschwommen.','Das hilft sicher nicht.','Am Kabel liegt es nicht, das Bild ist ja da.'],
+ hint:'Was hast du in der Animation verschoben?',lsg:'Ändert sich ein Abstand, muss man den anderen anpassen: scharf stellen.'},
+{id:'pu2-ln-pk-halb-mc',typ:'mc',sek:1,m:2,th:'Spiegel und Linsen',stufe:'knobeln',ti:'Fliege auf der Linse',text:'Auf der Linse eines Beamers sitzt eine Fliege. Was sieht man auf der Leinwand?',
+ opts:['das ganze Bild, nur ein bisschen dunkler','eine riesige Fliege','ein Loch im Bild','das Bild steht auf dem Kopf'],
+ fb:['','Scharf abgebildet wird nur, was im richtigen Abstand ist, nicht was auf der Linse sitzt.','Der Rest der Linse macht noch immer das ganze Bild.','Die Fliege dreht das Licht nicht um.'],
+ hint:'Denk an die halb zugehaltene Lupe.',lsg:'Jeder Teil der Linse macht das ganze Bild. Fehlt ein Teil, fehlt nur etwas Licht.'},
+/* --- 2.10 Farben --- */
+{id:'pu2-fa-rot-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'basis',ti:'Warum ist die Tomate rot?',text:'Weißes Licht fällt auf eine Tomate. Warum sehen wir sie rot?',
+ opts:['Sie wirft das rote Licht zurück und verschluckt den Rest.','Sie leuchtet selbst rot.','Sie verschluckt das rote Licht.','Sie färbt das Licht rot.'],
+ fb:['','Im Dunkeln sieht man sie nicht.','Dann käme gerade kein Rot in dein Auge.','Sie kann nichts dazugeben, nur etwas wegnehmen.'],
+ hint:'Was kommt in dein Auge?',lsg:'Nur das rote Licht kommt zurück.'},
+{id:'pu2-fa-misch-zuord',typ:'zuord',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Licht mischen',text:'Was entsteht?',
+ paare:[['Rot + Grün','Gelb'],['Rot + Blau','Magenta'],['Grün + Blau','Cyan'],['Rot + Grün + Blau','Weiß']],
+ hint:'Schau auf das weiße T-Shirt.',lsg:'Gelb, Magenta, Cyan, Weiß.'},
+{id:'pu2-fa-tab',typ:'tabelle',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Farben als Zahlen',text:'Am Computer hat jede Farbe drei Zahlen für Rot, Grün und Blau, von 0 (aus) bis 255 (ganz hell).',
+ tab:[['','R','G','B'],['Rot','255','0','0'],['Gelb','255','?255','0'],['Weiß','255','255','?255'],['Schwarz','0','?0','0']],gen:0.1,fol:{},
+ hint:'Gelb ist Rot und Grün.',lsg:'Gelb: 255, 255, 0. Weiß: alle 255. Schwarz: alle 0.'},
+{id:'pu2-fa-prisma-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Färbt das Prisma?',text:'Woran erkennt man, dass das Prisma das Licht nicht färbt?',
+ opts:['Rotes Licht bleibt nach dem Prisma rot.','Das Prisma ist durchsichtig.','Das Prisma ist dreieckig.','Nach dem Prisma ist es dunkel.'],
+ fb:['','Auch buntes Glas ist durchsichtig.','Die Form sagt nichts über die Farbe.','Es ist ja bunt dahinter.'],
+ hint:'Was passierte im Versuch mit rotem Licht?',lsg:'Würde es färben, müssten auch aus rotem Licht viele Farben werden.'},
+{id:'pu2-fa-spek-luecke',typ:'luecke',sek:1,m:2,th:'Farben und Spektrum',stufe:'basis',ti:'Die Farben der Reihe nach',text:'Im Spektrum kommt nach Rot und Orange {{Gelb|Blau|Violett}}, dann {{Grün|Rot|Rosa}}, Blau und {{Violett|Orange|Weiß}}. Neben Rot liegt das unsichtbare {{Infrarot|Ultraviolett}}, neben Violett das {{Ultraviolett|Infrarot}}.',
+ hint:'Wie beim Regenbogen.',lsg:'Gelb; Grün; Violett; Infrarot; Ultraviolett.'},
+{id:'pu2-fa-bogen-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Wo ist der Regenbogen?',text:'Es regnet im Osten, die Sonne steht am Abend im Westen. Wohin musst du schauen?',
+ opts:['nach Osten, die Sonne ist im Rücken','nach Westen zur Sonne','senkrecht nach oben','nach Norden'],
+ fb:['','Dort blendet dich nur die Sonne.','Der Regen ist im Osten.','Dort ist weder Regen noch Sonne.'],
+ hint:'Die Tropfen werfen das Licht zu dir zurück.',lsg:'Regenbogen: Sonne im Rücken, Regen vor dir.'},
+{id:'pu2-fa-st-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'basis',ti:'Weißes Licht',text:'Was ist weißes Licht?',
+ opts:['eine Mischung aus allen Farben','Licht ohne Farbe','sehr schnelles Licht','Licht, das durch Milch geht'],
+ fb:['','Das Prisma zeigt, dass alle Farben drin sind.','Alle Farben sind im Weltall gleich schnell.','Mit Milch hat das nichts zu tun.'],
+ hint:'Was kam aus dem Prisma?',lsg:'Alle Farben zusammen ergeben Weiß.'},
+{id:'pu2-fa-st-banane-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Blaues Licht',text:'Ein Raum wird nur mit blauem Licht beleuchtet. Wie sieht eine rote Jacke aus?',
+ opts:['fast schwarz','rot','blau','weiß'],
+ fb:['','Im blauen Licht ist kein Rot, das sie zurückwerfen könnte.','Blau würde sie nur aussehen, wenn sie Blau zurückwirft.','Weiß braucht alle Farben.'],
+ hint:'Was macht ein roter Stoff mit blauem Licht?',lsg:'Sie verschluckt das Blau, es kommt fast nichts zurück.'},
+{id:'pu2-fa-st-tv-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'knobeln',ti:'Gelb am Display',text:'Am Handy siehst du eine gelbe Banane. Unter der Lupe gibt es keinen einzigen gelben Punkt. Wie kann das sein?',
+ opts:['Rote und grüne Punkte leuchten so nahe beisammen, dass das Auge Gelb sieht.','Die Lupe schluckt das Gelb.','Das Display ist kaputt.','Die gelben Punkte sind unter den blauen versteckt.'],
+ fb:['','Eine Lupe verschluckt keine Farben.','Es ist bei jedem Display so.','Die blauen Punkte sind bei Gelb dunkel.'],
+ hint:'Rot und Grün ergeben …',lsg:'Die Punkte sind winzig. Im Auge mischt sich ihr Licht zu Gelb.'},
+{id:'pu2-fa-pk-ein',typ:'einordnen',sek:1,m:2,th:'Farben und Spektrum',stufe:'basis',ti:'Sichtbar im roten Licht?',text:'Im roten Licht: Was ist hell, was ist fast schwarz?',
+ felder:[{t:'hell (rot)'},{t:'fast schwarz'}],karten:[['weißes Papier','hell (rot)'],['grüne Gurke','fast schwarz'],['rote Paprika','hell (rot)'],['blaue Jeans','fast schwarz'],['gelbe Zitrone','hell (rot)','Gelb wirft Rot und Grün zurück.'],['schwarze Schuhe','fast schwarz']],
+ hint:'Wer wirft Rot zurück?',lsg:'Hell: Papier, Paprika, Zitrone. Dunkel: Gurke, Jeans, Schuhe.'},
+{id:'pu2-fa-pk-luecke',typ:'luecke',sek:1,m:2,th:'Farben und Spektrum',stufe:'basis',ti:'Schwarz und Weiß',text:'Ein weißes Blatt wirft {{alle Farben|nur Rot|nichts}} zurück. Ein schwarzes {{verschluckt alle Farben|wirft alle zurück|leuchtet schwarz}}. Darum wird ein schwarzes Auto in der Sonne {{heißer|kühler|heller}}. Schwarz ist also {{kein Licht|dunkles Licht|blaues Licht}}.',
+ hint:'Was kommt ins Auge?',lsg:'Alle Farben; verschluckt alle Farben; heißer; kein Licht.'},
+{id:'pu2-fa-pk-tab',typ:'tabelle',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Welcher Scheinwerfer ist an?',text:'Schreib 1 für ein und 0 für aus.',
+ tab:[['T-Shirt','Rot','Grün','Blau'],['grün','?0','1','0'],['gelb','?1','?1','0'],['cyan','?0','1','1'],['weiß','1','?1','1']],gen:0.01,fol:{},
+ hint:'Gelb: Rot und Grün. Cyan: Grün und Blau.',lsg:'Grün: 0 1 0. Gelb: 1 1 0. Cyan: 0 1 1. Weiß: 1 1 1.'},
+{id:'pu2-fa-pk-fleisch-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Licht an der Fleischtheke',text:'Über der Fleischtheke leuchtet oft rötliches Licht. Warum?',
+ opts:['Das Fleisch wirkt röter und frischer.','Rotes Licht kühlt das Fleisch.','Rotes Licht ist billiger.','Im roten Licht wiegt es mehr.'],
+ fb:['','Licht kühlt nicht.','Auf den Preis kommt es hier nicht an.','Licht ändert das Gewicht nicht.'],
+ hint:'Was wirft Fleisch zurück?',lsg:'Mehr rotes Licht, mehr Rot kommt zurück. Im Tageslicht schaut es anders aus.'},
+{id:'pu2-fa-pk-folie-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'training',ti:'Zwei Folien',text:'Weißes Licht geht durch eine rote und danach durch eine grüne Folie. Was kommt heraus?',
+ opts:['fast kein Licht','gelbes Licht','weißes Licht','grünes Licht'],
+ fb:['','Gelb entsteht, wenn man rotes und grünes Licht mischt. Folien nehmen Licht weg.','Die Folien verschlucken ja etwas.','Nach der roten Folie ist kein Grün mehr da.'],
+ hint:'Was lässt die erste Folie durch? Kann das durch die zweite?',lsg:'Die rote lässt nur Rot durch, und Rot verschluckt die grüne.'},
+{id:'pu2-fa-pk-uv-mc',typ:'mc',sek:1,m:2,th:'Farben und Spektrum',stufe:'knobeln',ti:'Die unsichtbare Fernbedienung',text:'Eine Fernbedienung sendet Infrarot. Schaust du sie durch die Handykamera an, siehst du die Lampe blinken. Was lernst du daraus?',
+ opts:['Die Kamera kann etwas empfangen, das unser Auge nicht sieht.','Die Kamera macht aus der Fernbedienung eine Taschenlampe.','Infrarot ist nur eingebildet.','Das Handy schaltet den Fernseher ein.'],
+ fb:['','Die Fernbedienung macht immer dasselbe.','Der Fernseher reagiert ja darauf.','Die Kamera empfängt nur.'],
+ hint:'Ein anderer Empfänger, eine andere Grenze.',lsg:'Viele Handykameras reagieren noch auf nahes Infrarot und zeigen es als helles Licht. Bei manchen Handys hält ein Filter es ab.'},
+/* ===== Physik 2. Klasse: Hören (2.6), Ohren und Augen schützen (2.7), ab 01.01.2027 ===== */
+{id:'pu2-ho-schwing-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Was schwingt hier?',text:'Du zupfst eine Gitarrensaite. Wie kommt der Ton in dein Ohr?',
+ opts:['Die Saite schwingt und bringt die Luft zum Schwingen.','Die Saite schickt kleine Saitenstücke aus.','Die Gitarre bläst Luft in dein Ohr.','Dein Ohr zieht den Ton an.'],
+ fb:['','Dann wäre die Saite bald weg.','Halte eine Kerze davor: Sie flackert nicht im Wind.','Das Ohr ist Empfänger, es zieht nichts an.'],
+ hint:'Denk an das rote Teilchen.',lsg:'Saite schwingt, Luft schwingt, Trommelfell schwingt.'},
+{id:'pu2-ho-luecke',typ:'luecke',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Schall in Worten',text:'Schall entsteht, wenn etwas {{schwingt|leuchtet|ruht}}. Die Luftteilchen schwingen {{hin und her|im Kreis|gar nicht}}. Schwingen sie weit, ist der Ton {{laut|hoch|leise}}. Schwingen sie sehr oft in einer Sekunde, ist er {{hoch|laut|tief}}.',
+ hint:'Lautstärke und Tonhöhe sind zwei verschiedene Dinge.',lsg:'Schwingt; hin und her; laut; hoch.'},
+{id:'pu2-ho-laut-ein',typ:'einordnen',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Hoch oder laut?',text:'Was beschreibt die Tonhöhe, was die Lautstärke?',
+ felder:[{t:'Tonhöhe'},{t:'Lautstärke'}],karten:[['viele Schwingungen in einer Sekunde','Tonhöhe'],['weite Schwingungen','Lautstärke'],['Maus piepst, Kuh muht','Tonhöhe'],['flüstern oder schreien','Lautstärke'],['misst man in Hertz','Tonhöhe'],['misst man in Dezibel','Lautstärke']],
+ hint:'Kann eine Maus auch leise piepsen?',lsg:'Tonhöhe: viele Schwingungen, Maus und Kuh, Hertz. Lautstärke: weite Schwingungen, flüstern, Dezibel.'},
+{id:'pu2-ho-weg-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Die richtige Reihenfolge',text:'In welcher Reihenfolge geht der Schall durch das Ohr?',
+ opts:['Gehörgang, Trommelfell, Gehörknöchelchen, Schnecke','Schnecke, Trommelfell, Gehörgang, Gehörknöchelchen','Trommelfell, Gehörgang, Schnecke, Gehörknöchelchen','Gehörknöchelchen, Schnecke, Trommelfell, Gehörgang'],
+ fb:['','Die Schnecke liegt ganz innen.','Zum Trommelfell kommt man erst durch den Gehörgang.','Die Knöchelchen liegen hinter dem Trommelfell.'],
+ hint:'Von außen nach innen.',lsg:'Ohrmuschel, Gehörgang, Trommelfell, Gehörknöchelchen, Schnecke, Hörnerv.'},
+{id:'pu2-ho-donner-tab',typ:'tabelle',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Wie weit kommt der Schall?',text:'Der Schall schafft in einer Sekunde 340 m.',
+ tab:[['Zeit','Weg'],['1 s','340 m'],['2 s','?680 m'],['10 s','?3400 m'],['?0,5 s','170 m']],gen:0.001,fol:{},
+ hint:'Doppelte Zeit, doppelter Weg.',lsg:'2 · 340 = 680 m; 10 · 340 = 3400 m; 170 m ist die Hälfte: 0,5 s.'},
+{id:'pu2-ho-all-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Der Wecker unter der Glocke',text:'Ein Wecker läutet unter einer Glasglocke. Man pumpt die Luft heraus. Was passiert?',
+ opts:['Man hört ihn immer leiser, aber man sieht ihn noch.','Man hört ihn lauter.','Man sieht ihn nicht mehr.','Er bleibt stehen.'],
+ fb:['','Es ist immer weniger da, was schwingen kann.','Licht braucht keine Luft, sonst sähen wir die Sonne nicht.','Dem Wecker macht das nichts.'],
+ hint:'Was braucht Schall, was braucht Licht?',lsg:'Ohne Luft kein Schall. Licht kommt auch durch den leeren Raum.'},
+{id:'pu2-ho-st-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Was ist Schall?',text:'Was ist Schall?',
+ opts:['eine Schwingung, die sich ausbreitet','ein Wind vom Mund zum Ohr','kleine Schallteilchen','unsichtbares Licht'],
+ fb:['','Beim Flüstern weht kein Wind durch das Zimmer.','Es gibt nur die Luftteilchen, und die bleiben da.','Licht und Schall sind ganz verschieden.'],
+ hint:'Denk an das Weitergeben des Schubses.',lsg:'Die Teilchen schwingen, die Schwingung wandert.'},
+{id:'pu2-ho-st-ton-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Zwei Töne',text:'Ton A hat 200 Hz, Ton B hat 800 Hz. Was weißt du sicher?',
+ opts:['B ist höher als A.','B ist lauter als A.','B ist schneller am Ohr.','B kann man nicht hören.'],
+ fb:['','Über die Lautstärke sagen Hertz nichts.','Alle Töne sind gleich schnell.','Menschen hören bis etwa 20 000 Hz.'],
+ hint:'Hertz: Schwingungen in einer Sekunde.',lsg:'Mehr Schwingungen in der Sekunde: höherer Ton.'},
+{id:'pu2-ho-st-eisen-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'knobeln',ti:'Ohr an der Heizung',text:'Jemand klopft im Keller leise an das Heizungsrohr. Im dritten Stock hörst du es, wenn du das Ohr ans Rohr legst, sonst nicht. Warum?',
+ opts:['Auch feste Stoffe leiten Schall, und Eisen leitet ihn besonders gut.','Im Rohr ist es finster.','Das Wasser im Rohr fließt schneller als der Schall.','Das Rohr macht den Ton höher.'],
+ fb:['','Mit Licht hat das nichts zu tun.','Der Schall ist viel schneller als das Wasser.','Die Tonhöhe bleibt gleich.'],
+ hint:'Braucht Schall unbedingt Luft?',lsg:'Schall braucht irgendeinen Stoff. In Eisen ist er sogar 15-mal so schnell wie in Luft und bleibt im Rohr.'},
+{id:'pu2-ho-pk-zuord',typ:'zuord',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Teile des Ohrs',text:'Was macht welcher Teil?',
+ paare:[['Ohrmuschel','fängt den Schall auf'],['Trommelfell','schwingt mit'],['Schnecke','macht daraus ein Nervensignal'],['Hörnerv','leitet zum Gehirn']],
+ hint:'Von außen nach innen.',lsg:'Ohrmuschel: auffangen. Trommelfell: mitschwingen. Schnecke: Signal. Hörnerv: leiten.'},
+{id:'pu2-ho-pk-luecke',typ:'luecke',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Beim Telefonieren',text:'Du sprichst: Deine {{Stimmbänder|Zähne|Ohren}} schwingen. Das Mikrofon macht aus der Schwingung {{Strom|Wasser|Farbe}}. Am anderen Ende bringt der Lautsprecher wieder die {{Luft|Sonne|Batterie}} zum Schwingen. Der Empfänger ist {{das Ohr|das Auge|der Mund}}.',
+ hint:'Sender, Weg, Empfänger.',lsg:'Stimmbänder; Strom; Luft; das Ohr.'},
+{id:'pu2-ho-pk-tab',typ:'tabelle',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Schwingungen zählen',text:'Frequenz heißt: Schwingungen in einer Sekunde.',
+ tab:[['','Schwingungen','Zeit','Frequenz'],['Flügel einer Taube','18','3 s','?6 Hz'],['Hummel','400','2 s','?200 Hz'],['Mücke','?1200','2 s','600 Hz']],gen:0.01,fol:{},
+ hint:'Schwingungen durch Sekunden.',lsg:'18 : 3 = 6 Hz; 400 : 2 = 200 Hz; 600 · 2 = 1200 Schwingungen.'},
+{id:'pu2-ho-pk-echo-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Echo',text:'Du rufst gegen eine Felswand und hörst das Echo nach 2 Sekunden. Wie weit ist die Wand weg? (Schall: 340 m in 1 s)',
+ opts:['340 m','680 m','170 m','2 km'],
+ fb:['','680 m ist der ganze Weg, hin und zurück.','So weit kommt er in einer halben Sekunde.','Für 2 km braucht der Schall etwa 6 Sekunden.'],
+ hint:'Der Schall muss hin und wieder zurück.',lsg:'1 Sekunde hin, 1 Sekunde zurück: 340 m.'},
+{id:'pu2-ho-pk-hund-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Die Hundepfeife',text:'Eine Hundepfeife macht einen Ton mit 25 000 Hz. Warum hören nur Hunde ihn?',
+ opts:['Menschen hören nur bis etwa 20 000 Hz, Hunde bis 45 000 Hz.','Der Ton ist sehr leise.','Hunde haben größere Ohren.','Die Pfeife macht gar keinen Ton.'],
+ fb:['','Er kann sogar laut sein, er ist nur zu hoch.','Auch kleine Hunde hören ihn.','Sonst würde der Hund nicht kommen.'],
+ hint:'Schau in die Animation mit den Balken.',lsg:'25 000 Hz liegt über unserer Grenze. So hohe Töne heißen Ultraschall.'},
+{id:'pu2-ho-pk-becher-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'knobeln',ti:'Das Bechertelefon',text:'Zwei Joghurtbecher sind mit einer Schnur verbunden. Es funktioniert nur, wenn die Schnur gespannt ist. Warum?',
+ opts:['Nur eine gespannte Schnur gibt die Schwingung weiter.','Eine lockere Schnur ist zu lang.','In der gespannten Schnur fließt Strom.','Der Schall rutscht die Schnur hinunter.'],
+ fb:['','Auch kurze lockere Schnüre funktionieren nicht.','Da ist kein Strom.','Es geht auch bergauf.'],
+ hint:'Wie wird ein Zittern weitergegeben?',lsg:'Zieht ein Teil der Schnur am nächsten, wandert die Schwingung. Ist sie locker, verliert sie sich.'},
+/* --- 2.7 Schutz --- */
+{id:'pu2-sz-laut-ein',typ:'einordnen',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Gefährlich auf Dauer?',text:'Ab 85 dB wird es auf Dauer gefährlich. Ordne zu.',
+ felder:[{t:'unter 85 dB'},{t:'über 85 dB'}],karten:[['flüstern, 30 dB','unter 85 dB'],['Gespräch, 60 dB','unter 85 dB'],['Motorsäge, 110 dB','über 85 dB'],['Kopfhörer auf voller Lautstärke, 100 dB','über 85 dB'],['Staubsauger, 70 dB','unter 85 dB'],['Böller, 150 dB','über 85 dB']],
+ hint:'Vergleiche jede Zahl mit 85.',lsg:'Unter 85: flüstern, Gespräch, Staubsauger. Über 85: Motorsäge, Kopfhörer voll, Böller.'},
+{id:'pu2-sz-halb-tab',typ:'tabelle',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'3 dB mehr, halbe Zeit',text:'85 dB sind 8 Stunden am Tag sicher. Je 3 dB mehr halbieren die Zeit.',
+ tab:[['Lautstärke','sichere Zeit'],['85 dB','8 h'],['88 dB','?4 h'],['91 dB','?2 h'],['94 dB','?1 h'],['97 dB','?30 min']],gen:0.01,fol:{},
+ hint:'Immer halbieren.',lsg:'8 : 2 = 4 h; 4 : 2 = 2 h; 2 : 2 = 1 h; 60 : 2 = 30 min.'},
+{id:'pu2-sz-kopf-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Kopfhörer im Bus',text:'Im Bus ist es laut. Wie hörst du am gesündesten Musik?',
+ opts:['mit Kopfhörern, die das Ohr gut abdichten, und leise eingestellt','lauter drehen, bis man den Bus nicht mehr hört','nur einen Ohrhörer verwenden und den laut stellen','abwechselnd sehr laut und sehr leise'],
+ fb:['','Dann ist die Musik lauter als der Lärm, das können über 90 dB sein.','Dann leidet dieses Ohr.','Die lauten Stellen schaden trotzdem.'],
+ hint:'Wie kommt weniger Lärm ans Ohr?',lsg:'Wer den Lärm abhält, muss nicht so laut aufdrehen.'},
+{id:'pu2-sz-brille-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Welche Sonnenbrille?',text:'Welche Sonnenbrille schützt am besten?',
+ opts:['helle Gläser mit UV 400 und CE-Zeichen','ganz dunkle Gläser ohne Angaben','blaue Gläser vom Flohmarkt','zwei Brillen übereinander'],
+ fb:['','Dunkel heißt nicht, dass UV-Licht abgehalten wird.','Die Farbe sagt nichts über den Schutz.','Auch zwei ohne Schutz sind kein Schutz.'],
+ hint:'Nicht die Dunkelheit zählt.',lsg:'UV 400 heißt: Das schädliche UV-Licht wird abgehalten.'},
+{id:'pu2-sz-auge-ein',typ:'einordnen',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Gut oder schlecht für die Augen?',text:'Ordne zu.',
+ felder:[{t:'gut'},{t:'schlecht'}],karten:[['beim Schifahren eine Schibrille tragen','gut'],['mit dem Laserpointer in den Spiegel leuchten','schlecht'],['beim Lernen Pausen machen und aus dem Fenster schauen','gut'],['mit dem Fernrohr in die Sonne schauen','schlecht'],['beim Lesen genug Licht einschalten','gut'],['beim Schweißen zuschauen','schlecht']],
+ hint:'Wo kommt sehr viel Licht ins Auge?',lsg:'Gut: Schibrille, Pausen, Licht beim Lesen. Schlecht: Laser, Fernrohr in die Sonne, Schweißen.'},
+{id:'pu2-sz-luecke',typ:'luecke',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Warum bleibt der Schaden?',text:'In der {{Schnecke|Ohrmuschel|Nase}} sitzen feine {{Härchen|Knochen|Linsen}}. Zu viel Lärm {{zerstört|vermehrt|kühlt}} sie. Sie wachsen {{nicht nach|in einer Woche nach|im Sommer nach}}.',
+ hint:'Denk an die zertrampelte Wiese.',lsg:'Schnecke; Härchen; zerstört; nicht nach.'},
+{id:'pu2-sz-st-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Dezibel',text:'Was misst man in Dezibel?',
+ opts:['die Lautstärke','die Tonhöhe','die Helligkeit','den Abstand'],
+ fb:['','Die Tonhöhe misst man in Hertz.','Das hat mit Schall nichts zu tun.','Den Abstand misst man in Meter.'],
+ hint:'100 dB bei der Box.',lsg:'dB: Lautstärke. Hz: Tonhöhe.'},
+{id:'pu2-sz-st-disco-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Am Festival',text:'Ihr bleibt zwei Stunden am Festival. Was schützt eure Ohren am besten?',
+ opts:['weit weg von den Boxen stehen und Ohrstöpsel tragen','ganz vorne stehen, aber die Augen schließen','nach jedem Lied klatschen','vorher laute Musik hören, damit sich das Ohr daran gewöhnt'],
+ fb:['','Die Augen helfen den Ohren nicht.','Klatschen ist auch laut.','Ohren gewöhnen sich nicht, sie nehmen Schaden.'],
+ hint:'Was ändert die Lautstärke am Ohr?',lsg:'Abstand und Ohrstöpsel senken beide die Lautstärke am Ohr.'},
+{id:'pu2-sz-st-ski-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'knobeln',ti:'Im Schnee',text:'Warum braucht man am Gletscher eine bessere Sonnenbrille als auf einer Wiese?',
+ opts:['Schnee wirft viel Licht von unten zurück, und in der Höhe ist mehr UV-Licht.','Am Gletscher ist die Sonne viel näher.','Kälte macht die Augen empfindlich für Farben.','Auf Wiesen gibt es keine Sonne.'],
+ fb:['','3 km sind gegen 150 Millionen km nichts.','Die Kälte ist nicht das Problem.','Dort wirft das Gras nur wenig Licht zurück.'],
+ hint:'Was macht weißer Schnee mit dem Licht?',lsg:'Das Licht kommt von oben und von unten. Ohne Schutz wird man schneeblind, das tut sehr weh.'},
+{id:'pu2-sz-pk-zuord',typ:'zuord',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Wie laut ist das?',text:'Ordne zu (ungefähre Werte).',
+ paare:[['flüstern','30 dB'],['Gespräch','60 dB'],['vor der Box','100 dB'],['Düsenflugzeug beim Start','130 dB']],
+ hint:'Von leise nach laut.',lsg:'30, 60, 100, 130 dB.'},
+{id:'pu2-sz-pk-tipp-ein',typ:'einordnen',sek:1,m:2,th:'Schall und Hören',stufe:'basis',ti:'Ohr oder Auge?',text:'Was wird hier geschützt?',
+ felder:[{t:'Ohren'},{t:'Augen'}],karten:[['Kapselgehörschutz auf der Baustelle','Ohren'],['Schweißerhelm mit dunklem Glas','Augen'],['UV 400','Augen'],['Musik leiser stellen','Ohren'],['Finsternisbrille','Augen'],['Abstand zur Box','Ohren']],
+ hint:'Schall oder Licht?',lsg:'Ohren: Kapselgehörschutz, leiser stellen, Abstand. Augen: Schweißerhelm, UV 400, Finsternisbrille.'},
+{id:'pu2-sz-pk-tab',typ:'tabelle',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Mit Ohrstöpseln',text:'Ohrstöpsel machen alles um 15 dB leiser.',
+ tab:[['','ohne','mit'],['Konzert','100 dB','?85 dB'],['Motorsäge','110 dB','?95 dB'],['Rasenmäher','?90 dB','75 dB']],gen:0.01,fol:{},
+ hint:'15 abziehen.',lsg:'100 − 15 = 85; 110 − 15 = 95; 75 + 15 = 90 dB.'},
+{id:'pu2-sz-pk-moped-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Schlafen an der Straße',text:'Ein Schlafzimmer liegt an einer lauten Straße. Was hilft nicht gegen den Lärm?',
+ opts:['das Zimmer dunkel machen','dichte Fenster','ein Zimmer auf der anderen Seite des Hauses','eine Lärmschutzwand'],
+ fb:['','Das hilft: Weniger Schall kommt herein.','Das hilft: Das Haus hält Schall ab.','Das hilft: Sie wirft den Schall zurück.'],
+ hint:'Was hat nur mit Licht zu tun?',lsg:'Dunkelheit hält Licht ab, aber keinen Schall.'},
+{id:'pu2-sz-pk-laser-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'training',ti:'Laser aus dem Internet',text:'Warum ist ein Laserpointer für das Auge gefährlicher als eine helle Lampe?',
+ opts:['Sein ganzes Licht trifft auf einen winzigen Punkt der Netzhaut.','Laserlicht ist schneller.','Laserlicht ist heiß wie Feuer.','Er macht einen lauten Ton.'],
+ fb:['','Alles Licht ist gleich schnell.','Auf der Hand spürst du ihn nicht. Gefährlich wird es, weil die Augenlinse das Licht bündelt.','Man hört ihn nicht.'],
+ hint:'Denk an das schmale Lichtbündel.',lsg:'Die Lampe verteilt ihr Licht in alle Richtungen, der Laser sammelt es in einem Punkt.'},
+{id:'pu2-sz-pk-boxen-mc',typ:'mc',sek:1,m:2,th:'Schall und Hören',stufe:'knobeln',ti:'Zwei Boxen',text:'Eine Box macht 90 dB. Eine zweite, gleich laute kommt dazu. Wie laut ist es jetzt ungefähr?',
+ opts:['93 dB','180 dB','90 dB','45 dB'],
+ fb:['','180 dB wäre lauter als jeder Raketenstart. Dezibel darf man nicht einfach addieren.','Zwei Boxen sind doch lauter als eine.','Leiser wird es sicher nicht.'],
+ hint:'Doppelt so viel Schall halbiert die sichere Zeit. Wie viel dB waren das?',lsg:'Doppelt so viel Schall heißt 3 dB mehr. Darum darf man dann nur halb so lang zuhören.'},
 /* ===== Physik 3. Klasse, Bewegungen (3.1 bis 3.3), ab 01.01.2027. Aufbau wie physik_u3_strom.js ===== */
 /* --- 3.1 Ort, Tempo, Geschwindigkeit --- */
 {id:'pu3-te-groesser-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Wer ist schneller?',text:'Lena läuft 60 m in 10 s. Ali läuft 60 m in 12 s. Wer ist schneller?',
@@ -3968,8 +4341,8 @@ const BANK=[
  fb:['','Energie verschwindet nie ganz.','Die Wärme verteilt sich, sie kommt nicht als Bewegung zurück.','Strom entsteht hier keiner.'],
  hint:'Zähl die Wärme dazu.',lsg:'40 von 100 Teilen wurden zu Wärme (und ein bisschen Schall). Die Summe bleibt gleich.'},
 {id:'pu3-en-grad-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Nützlich und verloren',text:'Ergänze. Alles, was nicht genützt wird, wird Wärme.',
- tab:[['','hinein','nutzbar','Wärme'],['LED','100 J','40 J','?60 J'],['Mixer','200 J','?150 J','50 J'],['E-Rad','?500 J','400 J','100 J']],gen:0.1,fol:{},
- hint:'Nützlich und Wärme ergeben zusammen das, was hineingeht.',lsg:'100 − 40 = 60 J; 200 − 50 = 150 J; 400 + 100 = 500 J.'},
+ tab:[['','rein','genutzt','Wärme'],['LED','100 J','40 J','?60 J'],['Mixer','200 J','?150 J','50 J'],['E-Rad','500 J','?400 J','100 J']],gen:0.1,fol:{},
+ hint:'Nützlich und Wärme ergeben zusammen das, was hineingeht.',lsg:'100 − 40 = 60 J; 200 − 50 = 150 J; 500 − 100 = 400 J.'},
 {id:'pu3-en-st-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Die wichtigste Regel',text:'Welcher Satz stimmt?',
  opts:['Energie kann man nur umwandeln, nicht erzeugen oder vernichten.','Energie wird beim Verwenden immer weniger.','Ein Kraftwerk macht Energie aus dem Nichts.','Nur bewegte Dinge haben Energie.'],
  fb:['','Die Summe bleibt gleich, aber immer mehr davon wird Wärme.','Es wandelt zum Beispiel Lageenergie von Wasser um.','Auch ein ruhiger Stausee hat Energie.'],
@@ -9025,7 +9398,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was passiert, wenn Licht auftrifft?",
-    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht trifft auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Richtungen zurück | [[+]] Streuung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Reflexion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Absorption |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
+    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Rich­tungen zurück | [[+]] Streu­ung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Refle­xion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Ab­sorp­tion |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
    },
    {
     "typ": "aufgaben",
@@ -9122,6 +9495,509 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
      "pu2-sc-st-mc",
      "pu2-sc-st-baum-mc",
      "pu2-sc-st-mond-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-tagnacht",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Tag, Nacht und Jahreszeiten",
+  "beschr": "Die Erde dreht sich und wandert mit schiefer Achse um die Sonne. Mit Globus und Lampe, und mit der Frage, warum es im Winter kalt ist. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Tag und Nacht | 15 |\n| Globus und Lampe | 30 |\n| Jahr und Jahres­zeiten | 20 |\n| Steil oder flach | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Globus oder Ball, Klebepunkt, helle Lampe, Taschenlampe, kariertes Papier.\n\n**Das glauben viele:** „Im Sommer sind wir näher bei der Sonne.“ Gegenbeweis: Im Jänner ist der Abstand mit rund 147 Millionen km am kleinsten, im Juli mit rund 152 Millionen km am größten. Auf der Südhalbkugel ist gleichzeitig Sommer.\n\n**Hintergrund:** Achsneigung 23,4°. Höhe der Sonne in Linz (48,3° Nord) zu Mittag: 65° im Juni, 42° im März und September, 18° im Dezember. Die Animation von oben zeigt die Ellipse nur wegen der schrägen Ansicht, die Bahn ist fast ein Kreis.\n\n**Fächer verbinden:** Geografie (Zeitzonen, Klimazonen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Warum ist es im Sommer warm und im Winter kalt?**\n\n| | Meine Vermu­tung |\n| A | Im Sommer ist die Erde näher bei der Sonne. |\n| B | Im Sommer brennt die Sonne stärker. |\n| C | Im Sommer steht die Sonne höher, und die Tage sind länger. |\n| D | Im Winter verdecken die Wolken die Sonne. |\n\nDenk auch daran: Wenn bei uns Winter ist, ist in Australien Sommer."
+   },
+   {
+    "typ": "text",
+    "titel": "Tag und Nacht",
+    "text": "**Geht wirklich die Sonne auf?** Dreh die Erde und schau rechts, was man in Linz sieht.\n\n[[Animation putag]]\n\n[[Klick]]\n\n> Die **Erde dreht sich** in 24 Stunden einmal um sich selbst.\n> Auf der Seite zur Sonne ist **Tag**, auf der anderen **Nacht**.\n\n[[Klick]]\n\nWir sagen „Die Sonne geht auf“. In Wirklichkeit drehen wir uns ins Licht hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: eure eigene Erde",
+    "text": "**Der Globus ist die Erde, die Lampe ist die Sonne.** Ohne Globus geht es auch mit einem Ball und einem Klebepunkt für Linz.\n\n| | So geht es | Beobach­tung |\n| 1 | Dreht den Globus von Westen nach Osten. Wann ist in Linz Mittag? | |\n| 2 | Wo ist gerade Nacht, wenn in Linz Mittag ist? | |\n| 3 | Kippt die Achse zur Lampe. Wie lang ist Linz jetzt im Licht? | |\n| 4 | Kippt die Achse von der Lampe weg. | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-tn-dreh-mc",
+     "pu2-tn-zeit-tab",
+     "pu2-tn-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Jahr um die Sonne",
+    "text": "**Die Erdachse ist schief.** Lass die Erde ein Jahr lang um die Sonne wandern. Was ändert sich in Linz?\n\n[[Animation pujahr]]\n\n[[Klick]]\n\n| | Juni | Dezember |\n| Sonne zu Mittag | [[+]] 65° hoch | [[+]] 18° hoch |\n| so lange hell | [[+]] 16 h | [[+]] 8 h |\n\n[[Klick]]\n\n> Die Erde braucht **ein Jahr** für einen Weg um die Sonne.\n> Weil ihre **Achse schief** ist, bekommt einmal die Nordhälfte und einmal die Südhälfte mehr Licht."
+   },
+   {
+    "typ": "text",
+    "titel": "Steil oder flach?",
+    "text": "**Dieselbe Sonne, dasselbe Licht. Warum wärmt es im Dezember so wenig?**\n\n[[Animation pusommer]]\n\n[[Klick]]\n\n**Zum Nachmachen:** Leuchte mit der Taschenlampe einmal gerade, einmal schräg auf ein kariertes Blatt. Zähl die beleuchteten Kästchen.\n\n[[Klick]]\n\n> **Sommer:** Sonne hoch, lange Tage, viel Licht auf jeden Quadratmeter.\n> **Winter:** Sonne tief, kurze Tage, wenig Licht auf jeden Quadratmeter.\n\n[[Klick]]\n\n**Am Anfang war C richtig.** Und A? Anfang Jänner ist die Erde der Sonne sogar am **nächsten**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-tn-jahr-ein",
+     "pu2-tn-austral-mc",
+     "pu2-tn-schatten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Tag und Nacht | Die Erde dreht sich in 24 h um sich selbst. |\n> | Jahr | Die Erde wandert einmal um die Sonne. |\n> | Jahres­zeiten | Die Achse ist schief. |\n> | Sommer | Sonne hoch, Tage lang |\n> | Winter | Sonne tief, Tage kurz |\n\n**Rückblick:** Spielt es nach: Eine Person ist die Sonne, eine ist die Erde und dreht sich, während sie langsam um die Sonne geht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-tn-st-mc",
+     "pu2-tn-st-jahr-mc",
+     "pu2-tn-st-pol-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-mond",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Mondphasen",
+  "beschr": "Warum sieht der Mond jeden Tag anders aus? Mit Kugel und Lampe nachspielen und im Mondquiz bestehen. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 5 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Mond von oben und von Linz | 20 |\n| Kopf als Erde | 30 |\n| Phasen benennen, Quiz | 25 |\n| Wie weit, wie groß? | 10 |\n| Üben | 40 |\n\n**Material:** eine helle Lampe ohne Schirm in der Mitte des abgedunkelten Raums, je Person eine Styroporkugel (5 bis 8 cm) auf einem Stift. Basketball, Tennisball, Maßband.\n\n**Das glauben viele:** „Der Schatten der Erde macht die Mondphasen.“ Das ist die hartnäckigste falsche Vorstellung. Der Versuch mit der Kugel widerlegt sie, weil man den Schatten des eigenen Kopfes nur bei Vollmond sieht.\n\n**Hintergrund:** Der Mond braucht 27,3 Tage für einen Umlauf und 29,5 Tage von Neumond zu Neumond, weil die Erde inzwischen weiterwandert. Nicht jeder Vollmond ist eine Finsternis, weil die Mondbahn um 5° geneigt ist. Rechts und links gelten für die Nordhalbkugel, am Äquator liegt die Sichel wie ein Boot.\n\n**Fächer verbinden:** Religion (Ostern, Ramadan und der Mondkalender), Geografie (Gezeiten).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Heute ist Halbmond. Warum ist die andere Hälfte des Mondes dunkel?**\n\n| | Meine Vermu­tung |\n| A | Der Schatten der Erde fällt auf den Mond. |\n| B | Dort bekommt der Mond gerade kein Sonnenlicht. |\n| C | Wolken sind davor. |\n| D | Die Hälfte des Mondes fehlt. |\n\nHast du heute schon den Mond gesehen? Wie sieht er gerade aus?"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Mond wandert um die Erde",
+    "text": "**Links schaust du aus dem Weltall, rechts von Linz aus.** Lass den Mond einen Monat lang wandern.\n\n[[Animation pumond]]\n\n[[Klick]]\n\n> Die Sonne beleuchtet **immer eine Hälfte** des Mondes.\n> Von der Erde aus sehen wir davon einmal mehr, einmal weniger. Das sind die **Mondphasen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Dein Kopf ist die Erde",
+    "text": "**Dunkelt das Zimmer ab. Eine Lampe ist die Sonne, eine Styroporkugel auf einem Stift ist der Mond.**\n\n| | So geht es | Was siehst du auf der Kugel? |\n| 1 | Halte die Kugel zur Lampe. | [[+]] dunkel: Neumond |\n| 2 | Dreh dich eine Viertel­drehung nach links. | [[+]] rechts hell: Halbmond |\n| 3 | Dreh dich, bis die Lampe hinter dir ist. Halte die Kugel über den Kopf. | [[+]] ganz hell: Vollmond |\n| 4 | Noch eine Viertel­drehung nach links. | [[+]] links hell: Halbmond |\n\n[[Klick]]\n\nWas passiert bei Schritt 3, wenn du die Kugel **nicht** hoch hältst?\n\n[[Klick]]\n\nDein Kopf wirft einen Schatten auf die Kugel: eine Mondfinsternis."
+   },
+   {
+    "typ": "text",
+    "titel": "Neumond, Vollmond und zurück",
+    "text": "**Ein ganzer Durchgang dauert 29 bis 30 Tage, also ungefähr einen Monat.**\n\n| Tag | Phase | hell ist |\n| 0 | Neumond | [[+]] nichts |\n| 7 | zunehmender Halbmond | [[+]] die rechte Hälfte |\n| 15 | Vollmond | [[+]] alles |\n| 22 | abnehmender Halbmond | [[+]] die linke Hälfte |\n\n[[Klick]]\n\n> **Rechts hell:** Der Mond **nimmt zu**.\n> **Links hell:** Der Mond **nimmt ab**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-mo-phase-zuord",
+     "pu2-mo-tage-tab",
+     "pu2-mo-halb-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mondquiz",
+    "text": "**Fünf Monde, fünf Fragen.** Alle heben zuerst die Hand, dann wird aufgelöst.\n\n[[Animation puphase]]\n\n[[Klick]]\n\n**Auftrag für einen Monat:** Zeichne jeden zweiten Abend den Mond in eine kleine Tabelle. Schreib Datum und Uhrzeit dazu. Manchmal musst du ihn am Vormittag suchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie weit, wie groß?",
+    "text": "**Ist die Erde ein Basketball, dann ist der Mond ein Tennisball.** Wie weit muss man den Tennisball weghalten?\n\n| | Meine Vermu­tung |\n| A | 50 cm |\n| B | 2 m |\n| C | 7 m |\n\n[[Klick]]\n\nC ist richtig: 7 m, das ist fast quer durch die Klasse. Stellt es nach!\n\n[[Klick]]\n\nIn Wirklichkeit ist der Mond 384 000 km entfernt. Ein Raumschiff braucht dafür etwa drei Tage."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-mo-finster-mc",
+     "pu2-mo-luecke",
+     "pu2-mo-erde-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Mond | leuchtet nicht selbst, immer zur Hälfte beleuchtet |\n> | Phasen | Wir sehen verschieden viel von der hellen Hälfte. |\n> | ein Durchgang | 29 bis 30 Tage |\n> | zunehmend | rechts hell |\n> | abnehmend | links hell |\n\n**Rückblick:** B war richtig. Erklär mit Lampe und Kugel, warum A nicht stimmt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-mo-st-mc",
+     "pu2-mo-st-form-mc",
+     "pu2-mo-st-vollmond-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-hoeren",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie wir hören",
+  "beschr": "Vom tanzenden Reis bis ins Gehirn: Schall ist eine Schwingung. Mit Hörtest und dem Weg durch das Ohr. Etwa 150 Minuten.",
+  "thema": "Schall und Hören",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Hand an den Hals | 10 |\n| Schall ist Zittern | 15 |\n| Tanzender Reis | 25 |\n| Weg durch das Ohr | 15 |\n| Hörtest | 15 |\n| Schall braucht Zeit | 10 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schüssel, Frischhaltefolie, Reiskörner, Topf und Kochlöffel. Dazu Stimmgabel mit Wasserglas, wenn vorhanden.\n\n**Hörtest:** Die Animation spielt leise Töne von 1,5 Sekunden. Viele Klassenlautsprecher schaffen die ganz tiefen und die ganz hohen Töne nicht, das sagt dann nichts über die Ohren. Kinder, die schlecht hören, nicht bloßstellen: Alle schließen die Augen.\n\n**Das glauben viele:** „Beim Reden strömt Luft bis zum anderen.“ „Lauter ist höher.“ Beides zeigt die Animation mit den zwei Reglern.\n\n**Hintergrund:** In der Animation ist Bewegung und Abstand der Teilchen stark übertrieben. Gezeichnet ist nur die geordnete Bewegung durch den Schall, nicht die ungeordnete Wärmebewegung.\n\n**Fächer verbinden:** Musik (Kammerton 440 Hz), Biologie (Ohr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Deine Freundin ruft dich über den Schulhof. Was kommt dabei von ihrem Mund bis zu deinem Ohr?**\n\n| | Meine Vermu­tung |\n| A | Luft, sie strömt wie Wind von ihr zu dir. |\n| B | Eine Schwingung, die Luft­teilchen selbst bleiben fast am Platz. |\n| C | Kleine Schallteilchen, die durch die Luft fliegen. |\n| D | Nichts, das Ohr holt sich den Ton. |\n\nLeg die Hand an deinen Hals und summ einen Ton. Was spürst du?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schall ist Zittern",
+    "text": "**Verfolge das rote Teilchen.** Wandert es bis zum Ohr?\n\n[[Animation puschall]]\n\n[[Klick]]\n\n> **Schall** ist eine Schwingung, die sich ausbreitet.\n> Die Teilchen schwingen nur **hin und her**. Die Schwingung wandert weiter.\n\n[[Klick]]\n\n| | so schwingen die Teilchen |\n| laut | [[+]] weit |\n| leise | [[+]] nur ein bisschen |\n| hoher Ton | [[+]] oft in einer Sekunde |\n| tiefer Ton | [[+]] selten in einer Sekunde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Tanzender Reis",
+    "text": "**Kann man Schall sehen?** Spannt Frischhaltefolie fest über eine Schüssel und streut ein paar Reiskörner darauf.\n\n| | So geht es | Was macht der Reis? |\n| 1 | Schlagt knapp daneben auf einen Topfdeckel. | |\n| 2 | Singt laut und tief in die Nähe der Folie (nicht blasen). | |\n| 3 | Geht weiter weg und versucht es noch einmal. | |\n\n[[Klick]]\n\nDie Folie macht dasselbe wie das **Trommelfell** in deinem Ohr: Sie schwingt mit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ho-schwing-mc",
+     "pu2-ho-luecke",
+     "pu2-ho-laut-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg durch das Ohr",
+    "text": "**Sechs Stationen bis zum Gehirn.** Tipp sie der Reihe nach an.\n\n[[Animation puohr]]\n\n[[Klick]]\n\n> **Sender** (Mund), **Weg** (Luft), **Empfänger** (Ohr): wie beim Sehen.\n> Hören tust du erst im **Gehirn**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch hörst du?",
+    "text": "**Stellt den Ton zuerst leise.** Die Lehrkraft spielt immer höhere Töne. Hand herunter, sobald du nichts mehr hörst.\n\n[[Animation puton]]\n\n[[Klick]]\n\n> Wie oft etwas in einer Sekunde schwingt, heißt **Frequenz**. Man misst sie in **Hertz** (Hz).\n> Menschen hören von etwa 20 Hz bis 20 000 Hz.\n\n[[Klick]]\n\nMit dem Alter hört man hohe Töne immer schlechter. Wer hat am längsten aufgezeigt?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schall braucht Zeit",
+    "text": "**Schall ist schnell, aber viel langsamer als Licht.** In einer Sekunde schafft er etwa 340 m.\n\n| Zeit zwischen Blitz und Donner | so weit weg |\n| 3 s | [[+]] 1 km |\n| 6 s | [[+]] 2 km |\n| 15 s | [[+]] 5 km |\n\n[[Klick]]\n\n**Und im Weltall?**\n\n[[Klick]]\n\nDort gibt es keine Luft, also nichts, was schwingen kann. Im Weltall ist es völlig still, auch wenn es in Filmen kracht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ho-weg-mc",
+     "pu2-ho-donner-tab",
+     "pu2-ho-all-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schall | Schwingung, die sich ausbreitet |\n> | Frequenz | Schwin­gungen in einer Sekunde, in Hz |\n> | laut | Die Teilchen schwingen weit. |\n> | hoch | Sie schwingen oft. |\n> | Tempo | 340 m in 1 s, 1 km in 3 s |\n> | ohne Luft | kein Schall |\n\n**Rückblick:** B war richtig. Spielt es nach: Stellt euch in einer Reihe auf, Hände auf die Schultern der Person vor euch, und gebt einen leichten Schubs weiter."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ho-st-mc",
+     "pu2-ho-st-ton-mc",
+     "pu2-ho-st-eisen-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-schutz",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Ohren und Augen schützen",
+  "beschr": "Wie lange darf man vor der Box stehen? Lautstärke schätzen und messen, und worauf es bei einer Sonnenbrille ankommt. Etwa 125 Minuten.",
+  "thema": "Schall und Hören",
+  "lehr": "**Zeit:** 2 bis 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Abstand hilft | 20 |\n| Warum macht Lärm taub? | 10 |\n| Lautstärke messen | 30 |\n| Augen schützen | 15 |\n| Üben, Plakat | 45 |\n\n**Material:** ein Handy mit Schallpegel-App für die Klasse, Föhn, Maßband, ein Paar Schaumstoff-Ohrstöpsel zum Herzeigen, Sonnenbrillen mit CE-Zeichen. Handy-Apps messen nur ungefähr (auf 5 dB genau).\n\n**Hintergrund:** Grundlage ist die Regel aus dem Arbeitsschutz: 85 dB für 8 Stunden am Tag, je 3 dB mehr halbe Zeit. Im Freien sinkt der Pegel bei doppeltem Abstand um rund 6 dB, in der Disco wegen der Wände weniger. Einzelne Knalle (Böller, 150 dB und mehr) können sofort schaden.\n\n**Das glauben viele:** „Das Ohr gewöhnt sich an Lärm.“ „Dunkle Gläser schützen immer.“\n\n**Fächer verbinden:** Biologie (Ohr, Auge), Musik, Gesundheitsförderung.\n\n**Berufe:** Tontechnik, Hörakustik, Augenoptik, Schweißerei.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Konzert steht jemand direkt vor der Box. Wie lange ist das sicher für die Ohren?**\n\n| | Meine Vermu­tung |\n| A | so lange man will, das Ohr gewöhnt sich daran |\n| B | etwa 4 Stunden |\n| C | etwa 15 Minuten |\n| D | nur eine Sekunde |\n\nHat es bei dir nach lauter Musik schon einmal im Ohr gepfiffen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Abstand hilft",
+    "text": "**Schick Mia weiter weg von der Box.** Schau, was mit der sicheren Zeit passiert.\n\n[[Animation pulaut]]\n\n[[Klick]]\n\n| Abstand | am Ohr | sicher |\n| 1 m | 100 dB | [[+]] 15 Minuten |\n| 2 m | 94 dB | [[+]] 1 Stunde |\n| 4 m | 88 dB | [[+]] 4 Stunden |\n\n[[Klick]]\n\n> **Lautstärke** misst man in **Dezibel** (dB).\n> Ab **85 dB** wird es auf Dauer gefährlich. Je **3 dB mehr** darf man nur **halb so lang** zuhören."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum macht Lärm taub?",
+    "text": "**In der Schnecke sitzen feine Härchen.** Sie machen aus der Schwingung ein Signal für das Gehirn.\n\n[[Klick]]\n\nStell dir eine Wiese vor. Gehst du einmal darüber, stehen die Halme wieder auf. Trampeln viele Leute stundenlang darauf, bleiben sie liegen.\n\n[[Klick]]\n\n> Zerstörte Härchen **wachsen nicht nach**. Ein Hörschaden bleibt für immer.\n\n[[Klick]]\n\n**Pfeift es im Ohr oder hörst du wie durch Watte?**\n\n[[Klick]]\n\nDas ist eine Warnung. Gönn den Ohren einen ruhigen Tag. Ist es am nächsten Tag nicht weg, geh zur Ärztin oder zum Arzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wie laut ist es hier?",
+    "text": "**Messt mit einer Schallpegel-App.** Ein Handy für die ganze Klasse genügt. Schätzt immer zuerst.\n\n| Ort oder Geräusch | geschätzt | gemessen |\n| ganz stille Klasse | | |\n| ein Mensch redet | | |\n| alle reden | | |\n| Gang in der Pause | | |\n| Föhn in 50 cm Abstand | | |\n\n[[Klick]]\n\nWelche Regel würdet ihr für eure Klasse vorschlagen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sz-laut-ein",
+     "pu2-sz-halb-tab",
+     "pu2-sz-kopf-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Auch Augen brauchen Schutz",
+    "text": "**Zu viel Licht schadet den Augen. Man spürt es oft erst Stunden später.**\n\n| Gefahr | So schützt du dich |\n| Sonne am Schnee oder Wasser | [[+]] Sonnen­brille mit „UV 400“ und CE-Zeichen |\n| direkt in die Sonne schauen | [[+]] nie, auch nicht mit Sonnen­brille |\n| Laser­pointer | [[+]] nie auf Menschen oder Tiere richten |\n| helles Licht beim Schweißen | [[+]] wegschauen, Schweißer tragen einen Spezialhelm |\n| lange am Bildschirm | [[+]] alle 20 Minuten kurz in die Ferne schauen |\n\n[[Klick]]\n\n> Eine dunkle Brille **ohne** UV-Schutz ist schlechter als keine: Die Pupillen werden groß und lassen noch mehr UV-Licht hinein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sz-brille-mc",
+     "pu2-sz-auge-ein",
+     "pu2-sz-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Lautstärke | misst man in dB |\n> | ab 85 dB | auf Dauer gefährlich |\n> | 3 dB mehr | nur mehr halb so lang |\n> | Ohren schützen | leiser, weiter weg, kürzer, Ohrstöpsel |\n> | Augen schützen | UV 400, nie in Sonne oder Laser schauen |\n\n**Rückblick:** Bei der Box war C richtig. Gestaltet ein kleines Plakat: drei Tipps für das nächste Konzert."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sz-st-mc",
+     "pu2-sz-st-disco-mc",
+     "pu2-sz-st-ski-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-bilder",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Lochkamera und Spiegel",
+  "beschr": "Eine Kamera aus einer Dose bauen, mit Licht ein Ziel treffen und verstehen, was ein toter Winkel ist. Etwa 165 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen, Loch­kamera am Beamer | 20 |\n| Loch­kamera bauen | 45 |\n| Spiegel, Ziel treffen | 20 |\n| Spiegel­bild | 20 |\n| Toter Winkel | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Kartonröhre oder Dose ohne Boden, Alufolie, Butterpapier, Gummiringe, Nadel, schwarzes Papier. Kleiner Spiegel, Taschenlampe, Geodreieck.\n\n**Das glauben viele:** „Der Spiegel vertauscht links und rechts.“ Er vertauscht vorne und hinten: Was von dir wegzeigt, zeigt im Spiegel zu dir. „Aus größerer Entfernung sehe ich im Spiegel mehr von mir.“ Der Ausschnitt bleibt gleich.\n\n**Hintergrund:** Leuchtpunkt und Bildpunkt sind Lehrplanbegriffe. Der schiefe Winkel wird immer vom Lot aus gemessen, das ist der häufigste Fehler.\n\n**Sicherheit:** Mit dem Spiegel nie jemandem Sonnenlicht ins Gesicht lenken.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein stockfinsteres Zimmer mit einem winzigen Loch im Fensterladen. Draußen scheint die Sonne. Was sieht man innen an der Wand gegenüber?**\n\n| | Meine Vermu­tung |\n| A | nur einen hellen Punkt |\n| B | die Straße und die Häuser, aber auf dem Kopf |\n| C | die Straße und die Häuser, ganz normal |\n| D | gar nichts |\n\nDas hat man schon vor über tausend Jahren beobachtet."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Leuchtpunkt zum Bildpunkt",
+    "text": "**Eine Schachtel mit einem Loch, das ist schon eine Kamera.** Verändere zuerst das Loch, dann den Abstand der Kerze.\n\n[[Animation pulochkamera]]\n\n[[Klick]]\n\n> Jeder Punkt der Kerze schickt Licht durch das Loch. Aus einem **Leuchtpunkt** wird ein **Bildpunkt**.\n> Weil das Licht geradeaus geht, steht das Bild **auf dem Kopf**.\n\n[[Klick]]\n\n| Loch | Bild |\n| klein | [[+]] scharf, aber dunkel |\n| groß | [[+]] hell, aber verschwommen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Baut eine Lochkamera",
+    "text": "**Ihr braucht eine Dose oder Kartonröhre, Alufolie, Butterpapier, Gummiringe und eine Nadel.**\n\n| | So geht es |\n| 1 | Eine Seite mit Alufolie schließen, mit der Nadel ein Loch in die Mitte stechen. |\n| 2 | Die andere Seite mit Butterpapier bespannen, das ist der Schirm. |\n| 3 | Schwarzes Papier um den Schirm wickeln, damit es dort dunkel ist. |\n| 4 | Auf ein helles Fenster oder eine Kerze richten. |\n\n[[Klick]]\n\nWas passiert, wenn du das Fenster von links nach rechts anschaust? Und wenn du ein zweites Loch stichst?\n\n[[Klick]]\n\nDas Bild wandert verkehrt herum. Mit zwei Löchern siehst du zwei Bilder."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-bi-kopf-mc",
+     "pu2-bi-loch-luecke",
+     "pu2-bi-groesse-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Spiegel: Triff das Ziel",
+    "text": "**Das Licht prallt vom Spiegel ab wie ein Ball vom Boden.** Stell den Winkel so ein, dass du das Ziel triffst. Schätz zuerst!\n\n[[Animation puspiegel]]\n\n[[Klick]]\n\n> **Reflexionsgesetz:** Einfallswinkel = Reflexionswinkel.\n> Man misst beide Winkel vom **Lot** aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ist das Spiegelbild?",
+    "text": "**Mia steht 1,5 m vor dem Spiegel. Wo scheint ihr Spiegelbild zu stehen?**\n\n[[Animation pubild]]\n\n[[Klick]]\n\n> Das Spiegelbild ist **gleich groß** und **gleich weit** hinter dem Spiegel wie du davor.\n\n[[Klick]]\n\n**Zum Ausprobieren:** Wie groß muss ein Spiegel sein, damit du dich ganz siehst?\n\n[[Klick]]\n\nHalb so groß wie du. Der blaue Teil in der Animation genügt, egal wie weit weg du stehst."
+   },
+   {
+    "typ": "text",
+    "titel": "Der tote Winkel",
+    "text": "**Im Auto, im Bus und im Lkw sieht der Fahrer mit den Spiegeln nicht alles.** Was er nicht sieht, heißt toter Winkel.\n\n[[Klick]]\n\nWarum kann dich der Lkw-Fahrer nicht sehen, wenn du rechts neben ihm stehst?\n\n[[Klick]]\n\nVon dir kommt kein Licht über den Spiegel in sein Auge.\n\n[[Klick]]\n\n> **Merksatz für die Straße:** Siehst du im Spiegel die Augen des Fahrers **nicht**, dann sieht er dich auch nicht.\n\n[[Klick]]\n\nWarum stimmt das?\n\n[[Klick]]\n\nDer Lichtweg ist in beide Richtungen derselbe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-bi-winkel-tab",
+     "pu2-bi-spiegel-mc",
+     "pu2-bi-lkw-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Loch­kamera | Bild steht auf dem Kopf |\n> | kleines Loch | scharf, aber dunkel |\n> | Reflexions­gesetz | Einfallswinkel = Reflexionswinkel |\n> | Spiegel­bild | gleich groß, gleich weit dahinter |\n> | toter Winkel | Augen im Spiegel suchen |\n\n**Rückblick:** B war richtig. Zeichne das Zimmer mit dem Loch und zwei Lichtstrahlen: einen vom Dach eines Hauses, einen von der Straße."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-bi-st-mc",
+     "pu2-bi-st-dist-mc",
+     "pu2-bi-st-ecke-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-linsen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Linsen, Auge und optische Geräte",
+  "beschr": "Die Münze, die plötzlich auftaucht, ein Fenster auf Papier und die Frage, was eine Brille macht. Etwa 170 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Münze im Häferl | 20 |\n| Licht knickt | 10 |\n| Sammel­linse am Beamer | 20 |\n| Fenster auf Papier | 30 |\n| Auge und Brille | 20 |\n| Optische Geräte, Diskussion | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Häferl (nicht durchsichtig), Münze, Wasserkrug, Lupe (Brennweite 10 bis 20 cm), weißes Papier, Lineal.\n\n**Das glauben viele:** „Halbe Linse, halbes Bild.“ „Das Auge sendet etwas aus.“ „Die Brille macht alles größer.“\n\n**Hintergrund:** In der Animation hat die Linse 20 cm Brennweite. Beim Auge bricht die Hornhaut das Licht stärker als die Linse. Die Linse stellt auf nah und fern scharf. Weitsichtige junge Menschen können das oft ausgleichen und merken es nur an müden Augen.\n\n**Berufe:** Augenoptik, Fotografie, Feinoptik.\n\n**Fächer verbinden:** Biologie (Auge), Digitale Grundbildung (Recht am eigenen Bild).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Münze liegt am Boden eines Häferls. Du schaust so, dass der Rand sie gerade verdeckt. Jetzt gießt jemand Wasser hinein. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Nichts, der Rand ist ja noch immer im Weg. |\n| B | Die Münze wird sichtbar, obwohl sich nichts bewegt hat. |\n| C | Die Münze schwimmt nach oben. |\n| D | Das Wasser wird zum Spiegel, man sieht sich selbst. |\n\nProbiert es zu dritt aus: eine schaut, eine hält die Münze fest, einer gießt."
+   },
+   {
+    "typ": "text",
+    "titel": "Licht knickt",
+    "text": "**Gieß langsam Wasser hinein und verfolge den Weg des Lichts.**\n\n[[Animation pumuenze]]\n\n[[Klick]]\n\n> Geht Licht **schräg** von Wasser oder Glas in Luft, ändert es an der Grenze seine Richtung. Das heißt **Brechung**.\n\n[[Klick]]\n\nDarum schaut ein Trinkhalm im Glas geknickt aus. Und darum ist das Wasser im Schwimmbad tiefer, als es wirkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sammellinse",
+    "text": "**Eine Linse aus Glas bricht das Licht so, dass es wieder zusammenkommt.** Schieb den Schirm, bis das Bild scharf ist.\n\n[[Animation pulinse]]\n\n[[Klick]]\n\n| Kerze | scharfes Bild |\n| weit weg | [[+]] nahe bei der Linse, klein |\n| nahe | [[+]] weit weg von der Linse, groß |\n\n[[Klick]]\n\n> Eine **Sammellinse** sammelt das Licht eines Leuchtpunkts wieder in **einem Bildpunkt**.\n> Anders als das kleine Loch lässt sie viel Licht durch: Das Bild ist **hell und scharf**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Fenster auf Papier",
+    "text": "**Ihr braucht nur eine Lupe und ein weißes Blatt.** Stellt euch weit weg vom Fenster.\n\n| | So geht es | Beobach­tung |\n| 1 | Haltet das Blatt an die Wand gegenüber vom Fenster und die Lupe davor. | |\n| 2 | Bewegt die Lupe langsam vor und zurück, bis etwas scharf wird. | |\n| 3 | Messt den Abstand zwischen Lupe und Blatt. | |\n| 4 | Haltet die Lupe halb mit der Hand zu. Was ändert sich am Bild? | |\n\n[[Klick]]\n\nBei 4 glauben viele, dass das halbe Bild fehlt.\n\n[[Klick]]\n\nEs bleibt ganz, es wird nur dunkler. Jeder Teil der Linse macht das ganze Bild.\n\n[[Klick]]\n\n**Achtung:** Nie mit der Lupe in die Sonne schauen, und nie Sonnenlicht damit sammeln. Papier kann brennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ln-brech-mc",
+     "pu2-ln-luecke",
+     "pu2-ln-bild-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dein Auge ist eine Kamera",
+    "text": "**Vorne eine Linse, hinten die Netzhaut als Schirm.** Was ist bei Kurzsichtigen anders? Setz ihnen die Brille auf.\n\n[[Animation puauge]]\n\n[[Klick]]\n\n| Kamera | Auge |\n| Linse | [[+]] Augen­linse und Hornhaut |\n| Blende | [[+]] Pupille |\n| Chip | [[+]] Netzhaut |\n\n[[Klick]]\n\n> Wer **kurzsichtig** ist, sieht Nahes gut und braucht eine **Zerstreuungslinse**.\n> Wer **weitsichtig** ist, braucht eine **Sammellinse**.\n\n[[Klick]]\n\nAuch auf der Netzhaut steht das Bild auf dem Kopf. Dein Gehirn dreht es um."
+   },
+   {
+    "typ": "text",
+    "titel": "Optische Geräte",
+    "text": "**Was bringen sie, und was muss man bedenken?**\n\n| Gerät | Nutzen | Risiko |\n| Mikro­skop | [[+]] zeigt Bakterien | [[+]] kaum eines |\n| Glas­faser | [[+]] schnelles Inter­net, Blick in den Magen | [[+]] kaum eines |\n| Handy­kamera | [[+]] Erin­nerungen, Video­anruf | [[+]] Bilder ohne Erlaub­nis |\n| Über­wa­chungs­kamera | [[+]] klärt Straf­taten auf | [[+]] Man wird beob­achtet. |\n\n[[Klick]]\n\n**Redet darüber:** Soll am Schulhof eine Kamera hängen? Jede Gruppe sammelt zwei Gründe dafür und zwei dagegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ln-auge-zuord",
+     "pu2-ln-brille-ein",
+     "pu2-ln-foto-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Brechung | Licht knickt beim Übergang in einen anderen Stoff |\n> | Sammel­linse | sammelt Licht in einem Bildpunkt |\n> | Auge | Linse, Pupille, Netzhaut |\n> | kurz­sichtig | Zerstreu­ungs­linse |\n> | weit­sichtig | Sammel­linse |\n\n**Rückblick:** B war richtig. Zeichne das Häferl mit Wasser und den geknickten Lichtweg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ln-st-mc",
+     "pu2-ln-st-auge-mc",
+     "pu2-ln-st-fisch-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-farben",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Farben und Spektrum",
+  "beschr": "Im roten Licht ist das Blatt schwarz. Farben mischen auf der Bühne, weißes Licht zerlegen mit Prisma und CD. Etwa 135 Minuten.",
+  "thema": "Farben und Spektrum",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Bühne | 25 |\n| Farben mischen, Wassertropfen | 20 |\n| Prisma | 15 |\n| CD und Lampen | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** alte CD, verschiedene Lampen, rotes und grünes Transparentpapier, farbige Gegenstände, Pipette oder Trinkhalm für den Wassertropfen. Ein Prisma für die Klasse.\n\n**Das glauben viele:** „Das Prisma färbt das Licht.“ „Farbe steckt im Gegenstand.“ „Rot und Grün gibt Braun.“ Das gilt für Malfarben, die Licht verschlucken, nicht für Licht.\n\n**Hintergrund:** Die Animation rechnet nur mit drei Farben (Rot, Grün, Blau), so wie ein Display und wie die drei Sorten Zapfen im Auge. Die Banane wird im grünen Licht darum grün. Echte Farben hängen vom ganzen Spektrum ab.\n\n**Fächer verbinden:** Kunst (Mischen von Malfarben dagegenhalten), Biologie (Zapfen im Auge, Rot-Grün-Schwäche).\n\n**Rücksicht:** Rund 8 von 100 Buben und weniger als 1 von 100 Mädchen unterscheiden Rot und Grün schlecht. Farben immer auch benennen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**In einem finsteren Raum leuchtet nur eine rote Lampe. Welche Farbe hat dort ein grünes Blatt?**\n\n| | Meine Vermu­tung |\n| A | grün, denn Blätter sind immer grün |\n| B | rot |\n| C | fast schwarz |\n| D | gelb |\n\nSchreib deinen Buchstaben auf. Gleich kannst du es testen."
+   },
+   {
+    "typ": "text",
+    "titel": "Bühne frei",
+    "text": "**Drei Scheinwerfer, fünf Dinge.** Sag vorher an, welche Farbe jedes Ding haben wird.\n\n[[Animation pufarbe]]\n\n[[Klick]]\n\n| | im weißen Licht | nur rotes Licht |\n| weißes T-Shirt | weiß | [[+]] rot |\n| Tomate | rot | [[+]] rot |\n| Blatt | grün | [[+]] fast schwarz |\n\n[[Klick]]\n\n> Ein **rotes** Ding wirft nur **rotes** Licht zurück und verschluckt den Rest.\n> Eine Farbe sieht man nur, wenn sie im Licht auch **enthalten** ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus Rot und Grün wird Gelb",
+    "text": "**Mischt man farbiges Licht, wird es immer heller.** Probier es auf der Bühne aus, schau dabei auf das weiße T-Shirt.\n\n| Licht | ergibt |\n| Rot + Grün | [[+]] Gelb |\n| Rot + Blau | [[+]] Magenta (Pink) |\n| Grün + Blau | [[+]] Cyan (Türkis) |\n| Rot + Grün + Blau | [[+]] Weiß |\n\n[[Klick]]\n\n**Versuch:** Setz mit dem Finger einen winzigen Wassertropfen auf ein weißes Handydisplay. Er wirkt wie eine Lupe. Was siehst du?\n\n[[Klick]]\n\nLauter kleine rote, grüne und blaue Punkte. Daraus macht das Display alle Farben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-fa-rot-mc",
+     "pu2-fa-misch-zuord",
+     "pu2-fa-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im weißen Licht?",
+    "text": "**Ein Prisma ist ein dreieckiges Stück Glas. Was macht es mit weißem Licht?** Teste danach rotes und blaues Licht.\n\n[[Animation puprisma]]\n\n[[Klick]]\n\n> Weißes Licht besteht aus **allen Farben**. Zerlegt man es, entsteht das **Spektrum**:\n> Rot, Orange, Gelb, Grün, Blau, Violett.\n\n[[Klick]]\n\nNeben Rot liegt **Infrarot** (spürt man als Wärme), neben Violett **Ultraviolett** (macht Sonnenbrand). Beides können wir nicht sehen. Drück auf „Was ist daneben?“."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Regenbogen von der CD",
+    "text": "**Nehmt eine alte CD und leuchtet darauf.** Vergleicht verschiedene Lampen.\n\n| Licht | Welche Farben sehe ich? |\n| Tageslicht vom Fenster | |\n| LED-Lampe | |\n| Handylampe | |\n| Kerze | |\n\n[[Klick]]\n\n**Regenbogen:** Stell dich mit dem Rücken zur Sonne und sprüh Wasser in die Luft. Was übernimmt die Arbeit des Prismas?\n\n[[Klick]]\n\nDie Wassertropfen. Sie brechen das Sonnenlicht und werfen es zu dir zurück."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-fa-prisma-mc",
+     "pu2-fa-spek-luecke",
+     "pu2-fa-bogen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | weißes Licht | enthält alle Farben |\n> | Spektrum | Rot, Orange, Gelb, Grün, Blau, Violett |\n> | Körper­farbe | Was nicht verschluckt wird, kommt zurück. |\n> | schwarz | verschluckt alles |\n> | weiß | wirft alles zurück |\n> | Display | mischt Rot, Grün und Blau |\n\n**Rückblick:** C war richtig. Warum soll man Gewand vor dem Kauf bei Tageslicht anschauen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-fa-st-mc",
+     "pu2-fa-st-banane-mc",
+     "pu2-fa-st-tv-mc"
     ]
    }
   ]
@@ -9799,7 +10675,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Größe | sagt | Einheit |\n> | Spannung U | wie stark der Antrieb ist | Volt (V) |\n> | Strom­stärke I | wie viel vorbei­fließt | Ampere (A) |\n> | Wider­stand R | wie stark gebremst wird | Ohm (Ω) |\n> Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.\n\n**Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?"
+    "text": "> | Größe | sagt | Einheit |\n> | Span­nung U | Wie stark ist der An­trieb? | Volt (V) |\n> | Strom­stärke I | Wie viel fließt? | Am­pere (A) |\n> | Wider­stand R | Wie stark wird ge­bremst? | Ohm (Ω) |\n> Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.\n\n**Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?"
    },
    {
     "typ": "aufgaben",
@@ -10942,6 +11818,125 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu2-sc-pk-tab",
    "pu2-sc-pk-op-mc",
    "pu2-sc-pk-mars-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-tagnacht",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Tag, Nacht und Jahreszeiten",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Tag, Nacht und Jahreszeiten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-tn-pk-zuord",
+   "pu2-tn-pk-luecke",
+   "pu2-tn-pk-graph-mc",
+   "pu2-tn-pk-tab",
+   "pu2-tn-pk-balkon-mc",
+   "pu2-tn-pk-gerade-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-mond",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Mondphasen",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Mondphasen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-mo-pk-ein",
+   "pu2-mo-pk-tab",
+   "pu2-mo-pk-luecke",
+   "pu2-mo-pk-tag-mc",
+   "pu2-mo-pk-krimi-mc",
+   "pu2-mo-pk-mann-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-hoeren",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie wir hören",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Wie wir hören“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-ho-pk-zuord",
+   "pu2-ho-pk-luecke",
+   "pu2-ho-pk-tab",
+   "pu2-ho-pk-echo-mc",
+   "pu2-ho-pk-hund-mc",
+   "pu2-ho-pk-becher-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-schutz",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Ohren und Augen schützen",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Ohren und Augen schützen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-sz-pk-zuord",
+   "pu2-sz-pk-tipp-ein",
+   "pu2-sz-pk-tab",
+   "pu2-sz-pk-moped-mc",
+   "pu2-sz-pk-laser-mc",
+   "pu2-sz-pk-boxen-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-bilder",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Lochkamera und Spiegel",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Lochkamera und Spiegel“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-bi-pk-ein",
+   "pu2-bi-pk-luecke",
+   "pu2-bi-pk-tab",
+   "pu2-bi-pk-rettung-mc",
+   "pu2-bi-pk-peri-mc",
+   "pu2-bi-pk-see-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-linsen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Linsen, Auge und optische Geräte",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Linsen, Auge und optische Geräte“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-ln-pk-zuord",
+   "pu2-ln-pk-luecke",
+   "pu2-ln-pk-tab",
+   "pu2-ln-pk-tropfen-mc",
+   "pu2-ln-pk-beamer-mc",
+   "pu2-ln-pk-halb-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-farben",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Farben und Spektrum",
+  "thema": "Farben und Spektrum",
+  "beschr": "Passt zum Lernpfad „Farben und Spektrum“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-fa-pk-ein",
+   "pu2-fa-pk-luecke",
+   "pu2-fa-pk-tab",
+   "pu2-fa-pk-fleisch-mc",
+   "pu2-fa-pk-folie-mc",
+   "pu2-fa-pk-uv-mc"
   ]
  },
  {
@@ -23309,12 +24304,12 @@ ANIM.pubuendel={unter:'Ein leuchtender Punkt sendet Licht in alle Richtungen. Ei
   puWerk(box,{h:240,S:{l:3,x:2},reg:[['l','Loch',1,6,1,v=>v+' cm'],['x','Blende',1,4,1,v=>v*10+' cm vom Licht']],mal(S){const Lx=36,y0=124,bx=Lx+S.x*62,h=S.l*6.4,sx=346,f=(sx-Lx)/(bx-Lx),H=h/2*f;let s=phRe(0,24,360,206,'#232b45',' rx="8"');
       for(let i=0;i<48;i++){const w=i*Math.PI/24+.03,c=Math.cos(w),q=Math.sin(w);let r=400;if(c>0){const yb=q/c*(bx-Lx);if(Math.abs(yb)>h/2)r=Math.min(r,(bx-Lx)/c);else r=(sx-Lx)/c}if(q<0)r=Math.min(r,(y0-28)/-q);if(q>0)r=Math.min(r,(226-y0)/q);if(c<0)r=Math.min(r,(Lx-4)/-c);s+=svgL(Lx+9*c,y0+9*q,Lx+r*c,y0+r*q,'#f7dc6f',1.1)}
       s+=puPo([[bx,y0-h/2],[sx,y0-H],[sx,y0+H],[bx,y0+h/2]],'#f7dc6f',0,0,' opacity=".55"')+phRe(bx-4,28,8,y0-h/2-28,'#b98d5a')+phRe(bx-4,y0+h/2,8,226-y0-h/2,'#b98d5a')+phRe(sx,28,8,198,'#95a5a6')+phRe(sx-1,Math.max(28,y0-H),9,Math.min(198,2*H),'#fffbe0')+puKr(Lx,y0,8,'#fff6b8','#f39c12',2)+puTx(bx,44,'Blende',{s:13,c:'#fff',bg:'#232b45'})+puTx(338,44,'Schirm',{s:13,a:'end',c:'#fff',bg:'#232b45'});
-      return[phAnz(2,128,'Lichtfleck',abZ(S.l*50/(S.x*10),1),'cm','#a06800')+s,`Loch ${S.l} cm, Blende ${S.x*10} cm vom Licht.`]},
+      return[phAnz(2,150,'Lichtfleck',abZ(S.l*50/(S.x*10),1),'cm','#a06800')+s,`Loch ${S.l} cm, Blende ${S.x*10} cm vom Licht.`]},
     text(S){return S.l===1?['Kleines Loch: ein schmales Lichtbündel','Ein einzelner Lichtstrahl ist nur gedacht, so schmal wird es nie.']:S.x===1?['Blende nahe am Licht: Das Bündel geht weit auseinander','Der Lichtfleck wird groß.']:['Das Licht geht immer geradeaus','Um die Kante herum kommt es nicht.']}})}};
 /* gerade Linie bis zum Mond und zur Sonne */
 ANIM.pulichtzeit={unter:'Wie lange ist Licht unterwegs? Größen und Abstände sind nicht im richtigen Verhältnis gezeichnet.',foto:{k:['zum Mond','▶ Licht ein'],neben:true,t:'Zum Mond braucht das Licht 1,3 Sekunden, von der Sonne zu uns 8 Minuten und 20 Sekunden.'},init(box){let k=0;
   phSzene(box,{h:176,T:()=>k?5:1.3,tempo:1,start:'▶ Licht ein',wahl:[['zum Mond',()=>{k=0}],['Sonne zur Erde',()=>{k=1}]],mal(t,fertig){const T=k?5:1.3,q=t/T,a=k?64:70,b=k?306:318;let s=phSte(40,360,150,0,26)+(k?puKr(36,100,26,'#f7c600','#e67e22',3)+phEr(322,100,13):phEr(44,100,24)+puKr(330,100,9,'#d5d8dc','#888',1.5));s+=svgL(a,100,b,100,'#5d6d9a',1.4,1);if(t>0)s+=svgL(a,100,a+(b-a)*q,100,'#f7dc6f',4)+puKr(a+(b-a)*q,100,5,'#fff');
-      s+=puTx(180,134,k?'150 000 000 km':'384 000 km',{s:14.5,c:'#fff'});const z=k?Math.round(t*100):t;return[phAnz(2,k?132:84,'t',k?Math.floor(z/60)+' min '+String(z%60).padStart(2,'0'):abZ(t,1),'s','#333')+(k?puTx(352,17,'100-mal schneller gezeigt',{s:13,a:'end',b:0}):puTx(352,17,'echte Zeit',{s:13,a:'end',b:0}))+s,'Weg des Lichts.']},
+      s+=puTx(180,134,k?'150 000 000 km':'384 000 km',{s:14.5,c:'#fff'});const z=k?Math.round(t*100):t;return[phAnz(2,k?132:84,'t',k?Math.floor(z/60)+' min '+String(z%60).padStart(2,'0'):abZ(t,1),'s','#333')+(k?puTx(330,17,'100-mal schneller gezeigt',{s:13,a:'end',b:0}):puTx(330,17,'echte Zeit',{s:13,a:'end',b:0}))+s,'Weg des Lichts.']},
     text(t,fertig){return!t?[k?'Wie lange braucht das Licht von der Sonne zu uns?':'Wie lange braucht das Licht bis zum Mond?','Schätz zuerst.']:!fertig?['Das Licht ist unterwegs','In jeder Sekunde schafft es 300 000 km.']:k?['8 Minuten und 20 Sekunden','Ein Flugzeug wäre 19 Jahre unterwegs.']:['Nur 1,3 Sekunden','Ein Flugzeug wäre 18 Tage unterwegs.']}})}};
 const puKatze=(x,y,s,c,o)=>{const P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s);return puPa(`M${P(-14,0)} V${f1(y-16*s)} Q${P(-15,-23)} ${P(-6,-24)} L${P(4,-24)} Q${P(5,-30)} ${P(5,-40)} L${P(10,-34)} H${f1(x+16*s)} L${P(21,-40)} Q${P(23,-26)} ${P(16,-21)} L${P(14,-16)} V${f1(y)} H${f1(x+9*s)} V${f1(y-11*s)} H${f1(x-7*s)} V${f1(y)} Z M${P(-13,-18)} Q${P(-24,-20)} ${P(-20,-34)} Q${P(-18,-38)} ${P(-16,-34)} Q${P(-19,-24)} ${P(-11,-23)} Z`,c,o||c,1.4)+(o?puKr(x+10*s,y-29*s,1.6*s,'#f7dc6f')+puKr(x+16*s,y-29*s,1.6*s,'#f7dc6f'):'')};
 ANIM.puschatten={unter:'Links von der Seite: Taschenlampe, Katze (20 cm hoch) und Wand. Rechts der Schatten, wie man ihn auf der Wand sieht.',foto:{sl:[.25],neben:true,t:'Je näher die Katze bei der Lampe ist, desto größer ist ihr Schatten.'},init(box){
@@ -23343,6 +24338,124 @@ ANIM.pufinster={unter:'Oben der Blick ins Weltall, rechts unten der Blick von de
     text(t,fertig){const q=Math.abs((t-3)/3);return!t?[k?'Was passiert, wenn der Mond hinter die Erde wandert?':'Was passiert, wenn der Mond vor die Sonne wandert?','Achte auf den Schatten.']:fertig?[k?'Der Mond ist wieder im Licht':'Es ist wieder hell',k?'Eine Mondfinsternis sehen alle, bei denen gerade Nacht ist.':'Nur ein schmaler Streifen der Erde war im Schatten des Mondes.']:q<.14?[k?'Der Mond ist im Schatten der Erde':'Der Mond verdeckt die Sonne ganz',k?'Er schimmert rötlich.':'Mitten am Tag wird es für wenige Minuten dunkel.']:['Der Mond wandert weiter','']}})}};
 /* sichtbarer Rest einer Scheibe (cx, cy, r), wenn eine Scheibe (mx, cy) mit Radius R davor ist (ohne clipPath) */
 const puRest=(cx,cy,r,mx,R,f)=>{const d=Math.abs(mx-cx);if(d>=r+R)return puKr(cx,cy,r,f);if(d<=R-r)return'';const z=mx>cx?1:-1,a=(d*d+r*r-R*R)/(2*d),h=Math.sqrt(Math.max(0,r*r-a*a)),x=cx+z*a,sw=z>0?0:1;return puPa(`M${f1(x)} ${f1(cy-h)} A${r} ${r} 0 ${a>0?1:0} ${sw} ${f1(x)} ${f1(cy+h)} A${R} ${R} 0 ${d-a<0?1:0} ${1-sw} ${f1(x)} ${f1(cy-h)} Z`,f)};
+
+/* ---------- 2. Klasse: 2.4 Tag, Nacht und Jahreszeiten, 2.5 Mondphasen ---------- */
+const puStrahl=(x,y0,y1,n,l)=>Array.from({length:n},(_,i)=>{const y=y0+(y1-y0)*i/(n-1);return phPf(x,y,x+(l||26),y,'#f7c600',2.4)}).join('');
+const puHaus2=(x,y,s,c)=>phRe(x-12*s,y-16*s,24*s,16*s,c||'#f5cba7',' stroke="#333" stroke-width="1.4"')+puPo([[x-15*s,y-16*s],[x,y-28*s],[x+15*s,y-16*s]],'#c0392b','#333',1.4)+phRe(x-4*s,y-10*s,7*s,10*s,'#6e4e2a');
+ANIM.putag={unter:'Links die Erde von oben, mit Blick auf den Nordpol. Die Sonne ist weit weg, ihr Licht kommt von links. Rechts schaust du in Linz nach Süden.',foto:{sl:[.35],neben:true,t:'Die Erde dreht sich. Linz kommt am Morgen ins Licht und am Abend in den Schatten.'},init(box){
+  puWerk(box,{h:212,S:{h:8},start:'▶ Erde drehen',reg:[['h','Uhrzeit',0,24,.5,v=>Math.floor(v)+':'+(v%1>=.5?'30':'00')+' Uhr']],tick(S,dt){S.h=(S.h+dt*2.6)%24},mal(S){const a=(S.h-12)*Math.PI/12,X=104,Y=108,R=58;let s=phSte(30,176,212)+puTx(20,24,'Sonne',{s:13,c:'#f7c600',a:'start'})+puStrahl(4,44,172,6,24);
+      s+=puKr(X,Y,R,'#2e86de')+`<g transform="rotate(${f1(-a*180/Math.PI)} ${X} ${Y})"><path d="M${X-44} ${Y-14} q-8 14 4 22 q14 6 16 -8 q12 -4 4 -16 q-14 -12 -24 2 z M${X+10} ${Y-34} q26 2 30 22 q-12 14 -24 -2 q-12 -8 -6 -20 z M${X+4} ${Y+26} q20 -4 26 8 q-10 16 -22 8 z" fill="#27ae60"/></g>`+puPa(`M${X} ${Y-R} A${R} ${R} 0 0 1 ${X} ${Y+R} Z`,'#05070f',0,0,' opacity=".62"')+puKr(X,Y,3,'#fff')+'';
+      const px=X-Math.cos(a)*38,py=Y+Math.sin(a)*38;s+=puTx(X+(px>X?-6:6),Y+(py>Y?-6:15),'Nordpol',{s:12.5,a:px>X?'end':'start',c:'#fff',b:0});s+=puKr(px,py,5.5,'#e74c3c','#fff',2)+puTx(px>X+25?px:px+(px>X?10:-10),py+(px>X+25?-11:Math.abs(py-Y)>25?(py>Y?17:-9):5),'Linz',{s:13,c:'#fff',a:px>X+25?'middle':px>X?'start':'end',bg:'#1b2440'});s+=puPa(`M${X-18} ${Y+R+13} A74 74 0 0 0 ${X+20} ${Y+R+12}`,0,'#fff',2.2)+phPf(X+17,Y+R+13,X+28,Y+R+9,'#fff',2.2);
+      const al=Math.cos(a)*.72-.02,hell=Math.max(0,Math.min(1,(al+.18)/.4)),himmel=puH(al>0?'#f5b041':'#0b1330',al>0?'#8fc8ee':'#a5502b',al>0?al/.3:(al+.2)/.2);s+=phRe(184,0,176,212,himmel);if(hell<.35)s+=phSte(22,172,90,186,2);s+=al>-.14?puKr(272-Math.sin(-a)*78*1,178-al*190,15,'#f7c600','#e67e22',2):'';s+=phRe(184,178,176,34,puH('#1d2b1f','#7dbb6a',hell))+puHaus2(226,186,.95,hell<.3?'#f7dc6f':'#f5cba7')+puTx(192,206,'Osten',{s:13,a:'start',c:'#fff'})+puTx(272,206,'Süden',{s:13,c:'#fff'})+puTx(354,206,'Westen',{s:13,a:'end',c:'#fff'});
+      return[s,`Erde um ${Math.floor(S.h)} Uhr.`]},
+    text(S){const h=S.h;return h<5.5||h>=18.8?['Nacht: Linz ist auf der Seite, die kein Licht bekommt','Auf der anderen Seite der Erde ist gerade Tag.']:h<7?['Morgen: Linz dreht sich ins Licht','Von uns aus schaut es aus, als ginge die Sonne im Osten auf.']:h<11?['Vormittag','Nicht die Sonne wandert, wir drehen uns.']:h<=13?['Mittag: Die Sonne steht im Süden am höchsten','']:h<17?['Nachmittag','Die Erde dreht sich weiter.']:['Abend: Linz dreht sich aus dem Licht hinaus','Von uns aus geht die Sonne im Westen unter.']}})}};
+ANIM.pujahr={unter:'Oben wandert die Erde in einem Jahr um die Sonne. Ihre Achse ist schief und zeigt immer in dieselbe Richtung. Unten ein Tag in Linz.',foto:{sl:[.45],neben:true,t:'Im Juni ist die Nordhalbkugel zur Sonne geneigt: hohe Sonne, lange Tage.'},init(box){
+  const MN=['','Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];puWerk(box,{h:280,S:{m:3},start:'▶ Ein Jahr',reg:[['m','Monat',1,12,1,v=>MN[Math.round(v)]]],tick(S,dt){S.m+=dt*1.1;if(S.m>12.49)S.m-=12},mal(S){const a=(S.m-6)*Math.PI/6,X=180,Y=86,ex=X-Math.cos(a)*126,ey=Y+Math.sin(a)*46,e=23.4*Math.PI/180,R=18;let s=phSte(44,360,166);
+      s+=puEl(X,Y,126,46,'none','#5d6d9a',1.5,' stroke-dasharray="4 5"');const So=puKr(X,Y,17,'#f7c600','#e67e22',3),u=Math.atan2(Y-ey,X-ex),c=Math.cos(u),q=Math.sin(u);
+      const E=puKr(ex,ey,R,'#2e86de')+`<g transform="rotate(23.4 ${f1(ex)} ${f1(ey)})">`+puPa(`M${f1(ex-9)} ${f1(ey-14)} q8 -3 14 2 q4 8 -4 12 q-10 2 -10 -14 z`,'#27ae60')+svgL(ex-R,ey,ex+R,ey,'#fff',1.2)+svgL(ex,ey-R-10,ex,ey-R,'#fff',2.4)+svgL(ex,ey+R,ex,ey+R+10,'#fff',2.4)+`</g>`+puPa(`M${f1(ex-q*R)} ${f1(ey+c*R)} A${R} ${R} 0 0 1 ${f1(ex+q*R)} ${f1(ey-c*R)} Z`,'#05070f',0,0,' opacity=".6"')+puTx(ex+Math.sin(e)*(R+17),ey-Math.cos(e)*(R+17)+4,'N',{s:13,c:'#fff'});s+=ey<Y?E+So:So+E;
+      s+=[['Juni',54,Y-32,-1],['Dezember',306,Y-32,1]].map(([t,x,y])=>Math.abs(ex-x)>40?puTx(x,Y+5,t,{s:12.5,c:'#aab7d8',b:0}):'').join('')+(Math.abs(ey-40)+Math.abs(ex-X)>50?puTx(X,32,'März',{s:12.5,c:'#aab7d8',b:0}):'')+(Math.abs(ey-132)+Math.abs(ex-X)>50?puTx(X,148,'September',{s:12.5,c:'#aab7d8',b:0}):'')+puTx(8,18,MN[Math.round(S.m)||12],{s:16,a:'start',c:'#fff'});
+      const d=23.4*Math.cos(a),h=41.7+d,hr=h*Math.PI/180,t=24/Math.PI*Math.acos(-Math.tan(48.3*Math.PI/180)*Math.tan(d*Math.PI/180)),t2=Math.round(t*2)/2;s+=phRe(0,172,172,108,'#d6eaf8',' rx="6"')+phRe(0,264,172,16,'#7dbb6a')+puHaus2(36,266,1,0);const hx=36,hy=262,sx=hx+104*Math.cos(hr),sy=hy-78*Math.sin(hr);s+=svgL(hx,hy,sx,sy,'#e67e22',1.8,1)+svgL(hx,hy,hx+112,hy,'#555',1.4)+puKr(sx,sy,10,'#f7c600','#e67e22',2)+puTx(hx+66,hy-7,Math.round(h)+'°',{s:14,c:'#a04000'})+puTx(166,276,'Sonne zu Mittag',{s:12.5,a:'end',b:0});
+      const W=160;s+=puTx(186,188,'Ein Tag in Linz',{s:12.5,a:'start',b:0})+phRe(186,200,W,30,'#1b2440')+phRe(186+W*(1-t/24)/2,200,W*t/24,30,'#f7dc6f')+`<rect x="186" y="200" width="${W}" height="30" fill="none" stroke="#333" stroke-width="1.6"/>`+puTx(186+W/2,220,abZ(t2,1)+' h hell',{s:14})+puTx(186,246,'0 Uhr',{s:12,a:'start',b:0})+puTx(186+W,246,'24 Uhr',{s:12,a:'end',b:0})+puTx(186+W/2,268,abZ(24-t2,1)+' h dunkel',{s:14,c:'#1b2440'});return[s,`${MN[Math.round(S.m)||12]}: Sonne zu Mittag ${Math.round(h)} Grad hoch, ${abZ(t2,1)} Stunden Tag.`]},
+    text(S){const m=Math.round(S.m)||12;return m>=5&&m<=7?['Sommer: Unsere Hälfte ist zur Sonne geneigt','Die Sonne steht hoch, die Tage sind lang.']:m>=11||m===1?['Winter: Unsere Hälfte ist von der Sonne weg geneigt','Die Sonne steht tief, die Tage sind kurz.']:m===3||m===9?['Tag und Nacht sind gleich lang','Keine Hälfte der Erde ist bevorzugt.']:m<5?['Die Tage werden länger','']:['Die Tage werden kürzer','']}})}};
+ANIM.pusommer={unter:'Dasselbe Lichtbündel trifft zu Mittag in Linz auf den Boden, einmal steil und einmal flach.',foto:{k:['Dezember'],neben:true,t:'Im Dezember kommt das Licht flach, es verteilt sich auf eine große Fläche.'},init(box){
+  puWerk(box,{h:206,S:{h:65},wahl:[['Juni',S=>{S.h=65}],['März',S=>{S.h=42}],['Dezember',S=>{S.h=18}]],mal(S){const w=S.h*Math.PI/180,b=27,f=b/Math.sin(w),X=S.h<30?206:200,Y=172,L=400,u=[-Math.cos(w),-Math.sin(w)];let s=phRe(0,0,360,206,'#d6eaf8',' rx="8"')+puPo([[X-f,Y],[X+f,Y],[X+f+L*u[0],Y+L*u[1]],[X-f+L*u[0],Y+L*u[1]]],'#f7dc6f',0,0,' opacity=".75"');
+      s+=[-.66,0,.66].map(q=>phPf(X+f*q+110*u[0],Y+110*u[1],X+f*q+8*u[0],Y+8*u[1],'#e0a000',2.6)).join('')+phRe(0,Y,360,34,'#8bbf74')+phRe(X-f,Y,2*f,9,puH('#f4e7a1','#ffb000',(1.95-f/b*1)/1))+maszPf(X-f,Y+21,X+f,Y+21,'#333',{w:2,k:6});
+      const ax=X+f+6;s+=puTx(352,26,S.h+'° hoch',{s:16,a:'end',c:'#a04000'});return[s,`Sonne ${S.h} Grad hoch.`]},
+    text(S){return S.h>60?['Juni: Das Licht trifft steil auf eine kleine Fläche','Viel Licht auf jeden Quadratmeter: Es wird warm.']:S.h>30?['März: schon deutlich flacher','']:['Dezember: Dasselbe Licht verteilt sich auf dreimal so viel Boden','Jeder Quadratmeter bekommt weniger: Es bleibt kalt.']}})}};
+/* Mond von der Nordhalbkugel aus, a = Winkel seit Neumond (0 … 2π) */
+const puMo=(x,y,r,a)=>{const k=Math.cos(a),zu=Math.sin(a)>=0,R=f1(Math.max(.5,Math.abs(k)*r));return puKr(x,y,r,'#39415f','#5d6788',1)+(k>.995?'':puPa(`M${x} ${y-r} A${r} ${r} 0 0 ${zu?1:0} ${x} ${y+r} A${R} ${r} 0 0 ${(k>0)===zu?0:1} ${x} ${y-r} Z`,'#f4f0dc')+(k<.2?[[-.3,-.2,.14],[.25,.3,.18],[.2,-.45,.1]].map(([p,q,m])=>{const X=x+p*r;const im=zu?(X-x)/Math.sqrt(1-q*q)/r>k+.16:(X-x)/Math.sqrt(1-q*q)/r<-k-.16;return im?puKr(X,y+q*r,m*r,'#d9d2b4'):''}).join(''):''))};
+const puMoN=d=>{d=((d%29.5)+29.5)%29.5;return d<1.3||d>28.2?'Neumond':d<6?'zunehmende Sichel':d<8.8?'zunehmender Halbmond':d<13.4?'zunehmender Mond':d<16.1?'Vollmond':d<20.7?'abnehmender Mond':d<23.5?'abnehmender Halbmond':'abnehmende Sichel'};
+ANIM.pumond={unter:'Links der Blick von oben: Die Sonne beleuchtet immer eine Hälfte des Mondes. Rechts der Mond, wie du ihn von Linz aus siehst.',foto:{sl:[.17],neben:true,t:'Der Mond ist immer zur Hälfte beleuchtet. Von der Erde aus sehen wir davon einmal mehr, einmal weniger.'},init(box){
+  puWerk(box,{h:214,S:{d:4},start:'▶ Ein Monat',reg:[['d','Tag',0,29,1,v=>Math.round(v)+' nach Neumond']],tick(S,dt){S.d=(S.d+dt*3)%29.5},mal(S){const a=S.d/29.5*2*Math.PI,X=128,Y=108,O=72,mx=X-Math.cos(a)*O,my=Y+Math.sin(a)*O,halb=(x,y,r)=>puPa(`M${f1(x)} ${f1(y-r)} A${r} ${r} 0 0 1 ${f1(x)} ${f1(y+r)} Z`,'#05070f',0,0,' opacity=".66"');let s=phSte(40,360,214)+puTx(6,20,'Sonne',{s:13,a:'start',c:'#f7c600'})+puStrahl(3,36,186,6,22)+puEl(X,Y,O,O,'none','#5d6d9a',1.4,' stroke-dasharray="4 5"')+phEr(X,Y,19)+halb(X,Y,19);
+      s+=puKr(mx,my,10,'#f4f0dc')+halb(mx,my,10);const dx=mx-X,dy=my-Y,l=Math.hypot(dx,dy);s+=svgL(X+dx/l*23,Y+dy/l*23,X+dx/l*58,Y+dy/l*58,'#7fb3d5',2,1)+puTx(X,Y+36>my-12&&Math.abs(mx-X)<30&&my>Y?Y-26:Y+34,'Erde',{s:13,c:'#fff'});
+      s+=phRe(222,0,138,214,'#101836')+svgL(222,0,222,214,'#5d6d9a',1.4)+puTx(291,24,'Blick von Linz',{s:13,c:'#aab7d8',b:0})+puMo(291,102,46,a);const n=puMoN(S.d).split(' ');s+=n.length>1?puTx(291,178,n[0],{s:14.5,c:'#fff'})+puTx(291,196,n[1],{s:14.5,c:'#fff'}):puTx(291,186,n[0],{s:16,c:'#fff'});return[s,puMoN(S.d)]},
+    text(S){const n=puMoN(S.d);return n==='Neumond'?['Neumond: Die helle Seite zeigt von uns weg','Der Mond steht am Tag am Himmel, wir sehen ihn nicht.']:n==='Vollmond'?['Vollmond: Wir sehen die ganze helle Seite','']:n.startsWith('zun')?[n[0].toUpperCase()+n.slice(1),'Rechts hell: Er wird von Tag zu Tag voller.']:[n[0].toUpperCase()+n.slice(1),'Links hell: Er wird von Tag zu Tag schmäler.']}})}};
+ANIM.puphase={unter:'Fünf Monde. Was kannst du aus ihrer Form ablesen?',foto:{tx:'**Mondquiz:** rechts hell = zunehmend, links hell = abnehmend. Vom Neumond zum Vollmond dauert es rund zwei Wochen.'},init(box){const B=d=>()=>phSte(40,360,170)+puMo(180,86,58,d/29.5*2*Math.PI);
+  puQuiz(box,{h:170,R:[[B(4),'Nimmt dieser Mond zu oder ab?',['Er nimmt zu.','Er nimmt ab.'],0,'Rechts hell: In den nächsten Tagen wird er voller.'],[B(25),'Und dieser?',['Er nimmt zu.','Er nimmt ab.'],1,'Links hell: Bald ist Neumond.'],[B(14.75),'Wann war Neumond?',['gestern','vor ungefähr zwei Wochen','vor einem Monat'],1,'Von Neumond zu Neumond sind es 29 bis 30 Tage, bis zum Vollmond die Hälfte.'],[B(7.4),'In welcher Zeit wird daraus ein Vollmond?',['in einer Nacht','in einer Woche','in einem Monat'],1,'Ein Viertel des Monats, also gut 7 Tage.'],[B(11),'Was macht die dunkle Stelle links?',['der Schatten der Erde','Dort ist auf dem Mond gerade Nacht.','eine Wolke'],1,'Nur bei einer Mondfinsternis trifft ihn der Schatten der Erde.']]})}};
+
+/* ---------- 2. Klasse: 2.6 Wie wir hören, 2.7 Ohren und Augen schützen ---------- */
+const puOhr=(x,y,s,o)=>{o=o||{};const P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s);return puPa(`M${P(-4,22)} Q${P(-14,16)} ${P(-10,4)} Q${P(-22,-10)} ${P(-8,-22)} Q${P(8,-30)} ${P(13,-14)} Q${P(16,0)} ${P(6,8)} Q${P(4,20)} ${P(-4,22)} Z`,'#f5cba7','#333',1.8)+puPa(`M${P(-10,-12)} Q${P(-2,-22)} ${P(6,-13)} Q${P(8,-4)} ${P(0,2)} Q${P(-6,4)} ${P(-3,10)}`,0,'#a0673c',1.8)};
+const puBox2=(x,y,s,q)=>phRe(x,y-34*s,34*s,68*s,'#34495e',' rx="4" stroke="#111" stroke-width="1.6"')+puEl(x+17*s,y+12*s,12*s,12*s,'#7f8c8d','#111',1.6)+puEl(x+17*s,y+12*s,(6+(q||0))*s,(6+(q||0))*s,'#2c3e50')+puKr(x+17*s,y-18*s,6*s,'#7f8c8d','#111',1.4);
+ANIM.puschall={unter:'Links ein Lautsprecher, rechts ein Ohr, dazwischen Luftteilchen (stark vergrößert, stark verlangsamt). Ein Teilchen ist rot, damit du es verfolgen kannst.',foto:{knopf:1,sl:[.34,.5],zeit:.5,neben:true,t:'Jedes Teilchen schwingt nur hin und her. Die Verdichtung wandert bis zum Ohr.'},init(box){
+  puWerk(box,{h:176,S:{f:2,a:2,t:0},start:'▶ Ton an',reg:[['f','Tonhöhe',1,4,1,v=>['','tief','mittel','hoch','sehr hoch'][v]],['a','Lautstärke',1,3,1,v=>['','leise','mittel','laut'][v]]],neu(S,k){if(k==='f')S.t=Math.max(S.t,0)},knopf:[['↺',S=>{S.t=0}]],tick(S,dt){S.t+=dt},mal(S){const la=150/S.f,k=2*Math.PI/la,v=62,w=k*v,A=S.a*Math.min(6.4,la/20),U=x=>{const q=S.t-x/v;return q<=0?0:A*Math.sin(w*q)*Math.min(1,q*3)};let s=phRe(0,0,360,176,'#eef5fa',' rx="8"');
+      for(let j=0;j<7;j++)for(let i=0;i<29;i++){const x0=i*9.4+(phRn(i*13+j*7)-.5)*5,y=22+j*21+(phRn(i*5+j*31)-.5)*9,r=i===12&&j===3;s+=puKr(58+x0+U(x0),y,r?6:3.4,r?PU_Q:'#5d9cc9')}
+      {const i=12,j=3,x0=i*9.4+(phRn(i*13+j*7)-.5)*5;s+=puKr(58+x0+U(x0),22+j*21+(phRn(i*5+j*31)-.5)*9,6,PU_Q,'#fff',1)}const m=U(0);s+=phRe(6,46,34,84,'#34495e',' rx="5" stroke="#111" stroke-width="1.6"')+puPa(`M40 60 L${f1(50+m)} 70 V106 L40 116 Z`,'#95a5a6','#222',1.8)+puOhr(338,88,1.55);const an=S.t>275/v;s+=an?puTx(322,24,'Ton!',{s:15,c:PU_Q}):'';return[s,'Schall wandert vom Lautsprecher zum Ohr.']},
+    text(S){return!S.t?['Wandert die Luft vom Lautsprecher bis zum Ohr?','Schau genau auf das rote Teilchen.']:S.t<275/62?['Die Verdichtung wandert, das rote Teilchen nicht','Es schwingt nur hin und her.']:[S.f>2?'Hoher Ton: viele Schwingungen in einer Sekunde':S.f<2?'Tiefer Ton: wenige Schwingungen in einer Sekunde':'Der Ton ist beim Ohr angekommen',S.a>2?'Laut: Die Teilchen schwingen weit aus.':S.a<2?'Leise: Die Teilchen schwingen nur wenig.':'Ändere Tonhöhe und Lautstärke.']}})}};
+ANIM.puohr={unter:'Ein Ohr im Querschnitt, vereinfacht. Tipp die Teile in der Reihenfolge an, in der der Schall hier vorbeikommt.',foto:{tx:'**Der Weg des Schalls im Ohr:** Ohrmuschel, Gehörgang, Trommelfell, Gehörknöchelchen, Schnecke, Hörnerv.'},init(box){
+  const D=[['Ohrmuschel','Sie fängt den Schall auf wie ein Trichter.'],['Gehörgang','Er leitet den Schall nach innen.'],['Trommelfell','Eine dünne Haut, sie schwingt mit.'],['Gehörknöchelchen','Hammer, Amboss und Steigbügel geben die Schwingung weiter und verstärken sie.'],['Schnecke','Feine Härchen machen aus der Schwingung ein Nervensignal. Sie wachsen nicht nach!'],['Hörnerv','Er bringt das Signal ins Gehirn. Erst dort hörst du.']];
+  puWerk(box,{h:230,S:{i:0,f:-1},klick(S,k){k=+k;if(S.i>5)return;if(k===S.i){S.i++;S.f=-1}else if(k>S.i)S.f=k},knopf:[['↺ Von vorne',S=>{S.i=0;S.f=-1}]],mal(S){const an=i=>i<S.i,c=(i,a,b)=>an(i)?a:b;let s=phRe(0,0,360,230,'#fdf6ee',' rx="8"')+phRe(104,10,256,210,'#f6d9bf',' rx="18"');
+      const K=(i,z,lx,ly,a,tx,ty)=>puKl(i,an(i)?D[i][0]:'Teil',z+(S.f===i?puKr(tx,ty,22,'none',PU_Q,3):''),an(i))+(an(i)?puTx(lx,ly,(i+1)+' '+(i===3?'Gehör-':D[i][0]),{s:13,a})+(i===3?puTx(lx,ly+15,'knöchelchen',{s:13,a}):''):'');
+      s+=K(1,phRe(92,96,92,28,c(1,'#fff','#fdebd9'),' stroke="#b9855a" stroke-width="2"'),152,143,'middle',136,110);
+      s+=K(0,`<g transform="translate(62 112) scale(3.1)">`+puPa('M8 24 Q-6 18 -8 4 Q-20 -12 -4 -27 Q14 -33 16 -10 L14 -4 V4 Q14 12 10 14 Q12 22 8 24 Z',c(0,'#f0b27a','#f5cba7'),'#333',.7)+puPa('M-8 -14 Q0 -26 9 -15 Q11 -6 4 -2 L12 0 M4 4 Q-2 10 3 16',0,'#a0673c',.7)+`</g>`,12,222,'start',56,86);
+      s+=K(2,puPa('M184 88 Q198 110 184 132',0,c(2,'#c0392b','#cd8a5e'),6)+`<rect x="176" y="84" width="24" height="52" fill="transparent"/>`,186,78,'middle',188,110);
+      s+=K(3,puPa('M196 108 L210 100 L222 108 L234 104',0,c(3,'#f4f6f7','#e8dfd3'),7)+puPa('M196 108 L210 100 L222 108 L234 104',0,'#555',1.4)+[[210,100],[222,108],[234,104]].map(p=>puKr(p[0],p[1],4.5,c(3,'#fff','#e8dfd3'),'#555',1.3)).join('')+`<rect x="200" y="86" width="40" height="36" fill="transparent"/>`,206,160,'middle',218,104);
+      let sp='';for(let q=0;q<=70;q++){const w=q/70*2.6*2*Math.PI,r=30-q/70*25;sp+=(q?'L':'M')+f1(270+r*Math.cos(w+Math.PI))+' '+f1(106+r*Math.sin(w+Math.PI))}s+=K(5,puPa('M288 130 Q312 150 356 150',0,c(5,'#f1c40f','#e5cf9b'),9)+`<rect x="302" y="134" width="56" height="28" fill="transparent"/>`,352,176,'end',322,148);s+=K(4,puKr(270,106,33,c(4,'#aed6f1','#dfe6ea'),'#4a6d8c',1.6)+puPa(sp,0,'#4a6d8c',5),270,62,'middle',270,106);
+      return[s,`Ohr im Querschnitt, ${S.i} von 6 Teilen gefunden.`]},
+    text(S){return S.i>5?['Geschafft: Sechs Stationen vom Schall bis zum Gehirn',D[5][1]]:[S.i?'Und wohin kommt der Schall dann?':'Wohin kommt der Schall zuerst?',S.f>=0?'Dorthin kommt er erst später.':S.i?'✓ '+D[S.i-1][0]+': '+D[S.i-1][1]:'Tipp auf den richtigen Teil.']}})}};
+ANIM.puton={unter:'Hertz (Hz) heißt: Schwingungen in einer Sekunde. Der Ton kommt aus deinem Gerät. Stell es zuerst leise.',foto:{sl:[.5],neben:true,t:'Menschen hören von etwa 20 Hz bis 20 000 Hz, Hunde und Fledermäuse noch viel höhere Töne.'},init(box){
+  const F=[50,100,200,440,1000,2000,4000,8000,10000,12000,14000,16000,18000],N=[['Elefant',16,12000],['Mensch',20,20000],['Hund',15,45000],['Fledermaus',1000,110000]],X=f=>92+Math.log10(f/10)*62,z=f=>String(f).replace(/(\d)(?=(\d{3})+$)/g,'$1 ');let ac=null;
+  const ton=S=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=F[S.i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.08);g.gain.setValueAtTime(.07,t+1.3);g.gain.linearRampToValueAtTime(0,t+1.45);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.5);S.k=1}catch(e){S.k=-1}};
+  puWerk(box,{h:206,S:{i:3,k:0},reg:[['i','Ton',0,12,1,v=>z(F[v])+' Hz']],knopf:[['▶ Ton abspielen',ton]],mal(S){let s='';const f=F[S.i];N.forEach((n,i)=>{const y=34+i*36,an=f>=n[1]&&f<=n[2];s+=puTx(86,y+14,n[0],{s:13.5,a:'end'})+phRe(X(10),y,X(100000)-X(10)+8,20,'#eef1f4',' rx="4"')+phRe(X(Math.max(10,n[1])),y,X(Math.min(n[2],130000))-X(Math.max(10,n[1])),20,an?'#58b368':'#b8c4cc',' rx="4"')});[100,1000,10000].forEach(q=>{s+=svgL(X(q),30,X(q),172,'#99a',1,1)+puTx(X(q),188,z(q),{s:12.5,b:0})});s+=puTx(352,204,'Hz',{s:12.5,a:'end',b:0})+svgL(X(f),22,X(f),174,PU_Q,2.6)+puTx(Math.max(118,Math.min(314,X(f))),16,z(f)+' Hz',{s:14.5,c:PU_Q});return[s,`Ton mit ${f} Hertz.`]},
+    text(S){const f=F[S.i];return S.k<0?['Dieses Gerät kann keinen Ton abspielen','']:f<=100?['Ein sehr tiefer Ton','Kleine Lautsprecher schaffen ihn oft nicht.']:f>=14000?['So hohe Töne hören viele Erwachsene nicht mehr','Hand heben, wer ihn hört!']:f===440?['440 Hz: der Kammerton a','Danach stimmt ein Orchester.']:['Mehr Schwingungen in der Sekunde: höherer Ton','']}})}};
+ANIM.pulaut={unter:'Eine Box am Konzert: in 1 m Abstand 100 dB. Bei doppeltem Abstand sind es im Freien ungefähr 6 dB weniger. Grün: So lange am Tag gilt es noch als sicher.',foto:{k:['1 m'],neben:true,t:'Direkt vor der Box (100 dB) gilt schon nach 15 Minuten: genug für heute.'},init(box){
+  puWerk(box,{h:212,S:{d:1,o:0},wahl:[1,2,4,8].map(d=>[d+' m',S=>{S.d=d}]),knopf:[['Ohrstöpsel',S=>{S.o^=1}]],mal(S){const b=100-6*Math.log2(S.d)-(S.o?15:0),h=8*Math.pow(2,(85-b)/3),x=62+S.d*27;let s=phRe(0,24,360,120,'#2d2149',' rx="6"')+phRe(0,140,360,10,'#4a3b6b');for(let i=1;i<=7;i++){const r=i*34;s+=puPa(`M${f1(44+r*.87)} ${f1(98-r*.5)} A${r} ${r} 0 0 1 ${f1(44+r*.87)} ${f1(98+r*.5)}`,0,`rgba(247,198,0,${(.85/i).toFixed(2)})`,3)}s+=phRe(0,144,360,6,'#4a3b6b')+phRe(0,150,360,62,'#fff')+puBox2(10,106,1,1.5)+puMia(x,142,1.3,{mund:h<1?'o':'lach'})+(S.o?[-1,1].map(q=>puKr(x+q*8.4,142-59.5,2.9,'#f39c12','#333',1)).join(''):'')+maszPf(46,134,x-8,134,'#fff',{w:1.8,k:5})+puTx((38+x)/2+2,128,S.d+' m',{s:13.5,c:'#fff',bg:'#2d2149'});
+      const cx=40,cy=181,R=25,q=Math.min(1,h/8),w=q*2*Math.PI;s+=puKr(cx,cy,R,'#f8c9c4','#333',2)+(q>=1?puKr(cx,cy,R-1,'#58b368'):puPa(`M${cx} ${cy} V${cy-R+1} A${R-1} ${R-1} 0 ${q>.5?1:0} 1 ${f1(cx+(R-1)*Math.sin(w))} ${f1(cy-(R-1)*Math.cos(w))} Z`,'#58b368'))+puTx(76,178,h>=8?'mehr als 8 Stunden':h>=1?Math.round(h)+(h<1.5?' Stunde':' Stunden'):Math.round(h*60)+' Minuten',{s:17,a:'start',c:h<1?PU_Q:'#1e8449'})+puTx(76,197,'am Tag sicher (Kreis = 8 Stunden)',{s:12.5,a:'start',b:0});
+      return[phAnz(2,126,'am Ohr',String(Math.round(b)),'dB',PU_M)+s,`${S.d} m Abstand, ${Math.round(b)} Dezibel.`]},
+    text(S){const b=100-6*Math.log2(S.d)-(S.o?15:0);return b>=100?['100 dB: nach 15 Minuten ist es genug','Je 3 dB mehr halbieren die sichere Zeit.']:b>85?[S.o?'Mit Ohrstöpseln viel besser':'Ein paar Schritte weg hilft schon viel','']:['So bleibt das Ohr gesund','Abstand und Ohrstöpsel zusammen wirken am besten.']}})}};
+
+/* ---------- 2. Klasse: 2.8 Lochkamera und Spiegel, 2.9 Linsen und Auge, 2.10 Farben ---------- */
+/* Kerze, Fußpunkt (x | y), Höhe 60·s, auf = -1 steht kopf */
+const puKerze=(x,y,s,o)=>{o=o||{};const q=o.kopf?-1:1,P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s*q);return`<g${o.op!=null?` opacity="${o.op}"`:''}>`+puPa(`M${P(-7,0)} H${f1(x+7*s)} V${f1(y-38*s*q)} H${f1(x-7*s)} Z`,'#2e86c1',o.op!=null?0:'#1b4f72',1.4)+puPa(`M${P(0,-38)} L${P(0,-43)}`,0,'#333',1.6)+puPa(`M${P(0,-60)} Q${P(9,-47)} ${P(0,-41)} Q${P(-9,-47)} ${P(0,-60)} Z`,'#e74c3c',o.op!=null?0:'#a93226',1.2)+`</g>`};
+ANIM.pulochkamera={unter:'Eine Schachtel mit einem kleinen Loch, von der Seite. Rot: Licht von der Flamme. Blau: Licht vom Fuß der Kerze. Rechts der Schirm von vorne.',foto:{sl:[0,.5],neben:true,t:'Das Licht geht geradeaus durch das Loch. Von oben kommt es unten an, von unten oben: Das Bild steht auf dem Kopf.'},init(box){
+  puWerk(box,{h:206,S:{l:1,d:100},reg:[['l','Loch',1,5,1,v=>['','winzig','klein','mittel','groß','sehr groß'][v]],['d','Kerze',70,130,10,v=>v/10+' cm weg']],mal(S){const Lx=160,B=92,y0=102,ox=Lx-S.d,l=S.l*3,f=B/S.d,x2=Lx+B;let s=phRe(Lx,26,B,152,'#2f3640')+phRe(Lx-4,22,8,80-l/2,'#8d6e63')+phRe(Lx-4,y0+l/2,8,80-l/2,'#8d6e63')+phRe(Lx,22,B+4,5,'#8d6e63')+phRe(Lx,177,B+4,5,'#8d6e63')+phRe(x2,26,4,152,'#ecf0f1');
+      const K=(yo,c)=>{const g=e=>y0+e+(y0+e-yo)*f,P=[[ox,yo],[Lx,y0-l/2],[x2,g(-l/2)],[x2,g(l/2)],[Lx,y0+l/2]];return puPo(P,c,0,0,' opacity=".55"')+svgL(ox,yo,x2,y0+(y0-yo)*f,c,1.6)};s+=K(y0-27,'#e74c3c')+K(y0+28,'#3498db')+puKerze(ox,y0+30,1)+svgL(ox-16,y0+31,ox+16,y0+31,'#555',3);
+      const X=308,bl=l*(1+f),n=S.l===1?1:S.l<3?5:9;s+=phRe(264,26,92,152,'#11151c',' stroke="#8d6e63" stroke-width="4"');for(let i=0;i<n;i++){const w=i/Math.max(1,n-1)*2*Math.PI,r=n===1||i===n-1?0:bl*.55;s+=puKerze(X+r*Math.cos(w),y0-30*f+r*Math.sin(w),f*.98,{kopf:1,op:n===1?.62:Math.min(.95,.9/n*2+S.l*.03)})}
+      s+=puTx(Lx+B/2,198,'Schachtel',{s:13,b:0})+puTx(310,198,'Schirm',{s:13,b:0});return[s,'Lochkamera: Das Bild steht auf dem Kopf.']},
+    text(S){return S.l===1?['Scharf, aber dunkel, und auf dem Kopf','Zu jedem Punkt der Kerze gehört genau ein kleiner Punkt am Schirm.']:S.l>3?['Hell, aber verschwommen','Aus jedem Punkt der Kerze wird ein Fleck, und die Flecken überdecken sich.']:S.d<90?['Kerze näher: Das Bild wird größer','']:['Größeres Loch: heller, aber unschärfer','']}})}};
+ANIM.puspiegel={unter:'Ein Lichtbündel trifft auf einen Spiegel am Boden. Die strichlierte Linie steht senkrecht auf dem Spiegel, das ist das Lot.',foto:{sl:[.5],neben:true,t:'Der Einfallswinkel ist immer gleich groß wie der Reflexionswinkel.'},init(box){
+  const Z=[30,60,45,70,20],C='#c05a00',G='#1e8449';puWerk(box,{h:226,S:{w:50,z:0,n:0},reg:[['w','Einfallswinkel',10,80,5,v=>v+'°']],neu(S){},knopf:[['Nächstes Ziel',S=>{S.z=(S.z+1)%Z.length}]],mal(S){const X=180,Y=196,r=S.w*Math.PI/180,L=150,z=Z[S.z]*Math.PI/180,tr=S.w===Z[S.z],E=[X-Math.sin(r)*L,Y-Math.cos(r)*L],q=[X+Math.sin(r)*(tr?L-14:320),Y-Math.cos(r)*(tr?L-14:320)],T=[X+Math.sin(z)*L,Y-Math.cos(z)*L];let s=phRe(0,0,360,226,'#1f2a44',' rx="8"')+phRe(30,Y,300,8,'#d6e6f2',' stroke="#fff" stroke-width="1"')+phRe(30,Y+8,300,6,'#7f8c8d')+svgL(X,Y,X,34,'#cfd6e4',1.6,1)+puTx(X,28,'Lot',{s:13.5,c:'#cfd6e4'});
+      s+=svgL(E[0],E[1],X,Y,'#f7dc6f',5)+svgL(X,Y,q[0],q[1],'#f7dc6f',5);const bo=(sg,c)=>puPa(`M${X} ${Y-46} A46 46 0 0 ${sg>0?1:0} ${f1(X+sg*46*Math.sin(r))} ${f1(Y-46*Math.cos(r))}`,0,c,3.4)+puTx(X+sg*(S.w<40?104:68)*Math.sin(Math.max(.17,r/2)),Y-(S.w<40?104:68)*Math.cos(r/2)+5,S.w+'°',{s:14.5,c,bg:'#1f2a44'});s+=bo(-1,'#f5b041')+bo(1,'#7dcea0');
+      s+=`<g transform="translate(${f1(E[0])} ${f1(E[1])}) rotate(${f1(90-S.w)})">`+phRe(-26,-9,34,18,'#7f8c8d',' rx="4" stroke="#fff" stroke-width="1.4"')+phRe(6,-11,8,22,'#bdc3c7')+`</g>`;s+=puKr(T[0],T[1],14,tr?'#2ecc71':'#e74c3c','#fff',2.4)+puKr(T[0],T[1],6,'#fff')+(tr?puTx(Math.min(300,T[0]),T[1]-22,'Treffer!',{s:15,c:'#7dcea0'}):'');return[s,`Einfallswinkel ${S.w} Grad, Reflexionswinkel ${S.w} Grad.`]},
+    text(S){return S.w===Z[S.z]?['Getroffen! Winkel hinein = Winkel hinaus','Weiter mit dem nächsten Ziel.']:['Stell den Winkel so ein, dass das Licht das Ziel trifft','Schätz zuerst, dann schieb den Regler.']}})}};
+ANIM.pubild={unter:'Mia steht vor einem Spiegel, von der Seite gesehen. Das Licht von ihrem Schuh kommt über den Spiegel in ihr Auge.',foto:{sl:[.5],neben:true,t:'Das Spiegelbild scheint gleich weit hinter dem Spiegel zu sein, wie Mia davor steht.'},init(box){
+  puWerk(box,{h:226,S:{d:1.5},reg:[['d','Abstand',1,2,.5,v=>abZ(v,1)+' m vor dem Spiegel']],mal(S){const X=180,F=196,k=68,a=X-S.d*k,b=X+S.d*k,sc=2.3,A=[a+6,F-46*sc-1],au=F-A[1];let s=phRe(0,0,180,F,'#fdf6e9')+phRe(180,0,180,F,'#e8eef4')+phRe(0,F,360,30,'#d9c3a0')+puMia(a,F,sc)+`<g opacity=".45" transform="translate(${2*X} 0) scale(-1 1)">${puMia(a,F,sc)}</g>`;
+      const m=F-au/2;s+=phRe(X-3,F-122,6,118,'#85929e')+phRe(X-4,m-3-30,8,au/2+3-20,'#3498db',0);s+=svgL(a+10,F-4,X,m,'#e0a000',3)+phPf(X,m,A[0]+8,A[1]+4,'#e0a000',3)+svgL(X,m,b-10,F-4,'#e0a000',2,1);
+      s+=maszPf(a,F+12,X,F+12,PU_U,{w:2,k:S.d<1?4:7})+maszPf(X,F+12,b,F+12,PU_U,{w:2,k:S.d<1?4:7})+puTx((a+X)/2,F+27,abZ(S.d,1)+' m',{s:13.5,c:PU_U})+puTx((b+X)/2,F+27,abZ(S.d,1)+' m',{s:13.5,c:PU_U})+puTx(8,20,'vor dem Spiegel',{s:13,a:'start',b:0})+puTx(326,20,'Spiegelbild',{s:13,a:'end',b:0});return[s,`Mia ${abZ(S.d,1)} Meter vor dem Spiegel.`]},
+    text(S){return[`Das Spiegelbild ist auch ${abZ(S.d,1)} m vom Spiegel entfernt`,'Hinter dem Spiegel ist natürlich niemand. Für das Auge kommt das Licht geradeaus von dort.']}})}};
+ANIM.pumuenze={unter:'Eine Münze liegt in einem Häferl, das nicht durchsichtig ist. Das Auge schaut knapp über den Rand. Dann gießt jemand Wasser hinein.',foto:{sl:[1],neben:true,t:'Im Wasser knickt das Licht an der Oberfläche. Plötzlich ist die Münze zu sehen.'},init(box){
+  const E=[326,52],R=[210,120],BO=210,LI=90,t1=(E[0]-R[0])/(R[1]-E[1]),t2=Math.tan(Math.asin(Math.sin(Math.atan(t1))/1.33)),PX=h=>{const xs=R[0]-t1*(90-h);return[xs,xs-t2*h]};
+  puWerk(box,{h:232,S:{w:0},start:'▶ Wasser eingießen',reg:[['w','Wasser',0,80,5,v=>abZ(v/10,1)+' cm']],tick(S,dt){S.w=Math.min(80,S.w+dt*18);return S.w<80},mal(S){const[xs,px]=PX(S.w),ys=BO-S.w,cx=113,an=px>103;let s=phRe(0,0,360,232,'#fdf8ea',' rx="8"')+phRe(0,220,360,12,'#c8a77a');s+=S.w>0?phRe(LI,ys,R[0]-LI,S.w,'#7fc4ec',' opacity=".75"')+svgL(LI,ys,R[0],ys,'#2e86c1',2.4):'';
+      s+=puPa(`M${LI} 112 V${BO} H${R[0]} V${R[1]}`,0,'#8e3b2e',8)+puPa(`M${LI-4} 138 Q50 140 54 168 Q58 196 ${LI-4} 192`,0,'#8e3b2e',7)+phRe(cx-13,BO-9,26,5,'#f1c40f',' stroke="#7d6608" stroke-width="1.4"');
+      if(an){const zx=cx-4,f=(px-zx),xo=xs-f;s+=svgL(zx,BO-9,xo,ys,'#e67e22',3)+svgL(xo,ys,E[0]-20,E[1]+12+(xo-xs)*.1,'#e67e22',3);const sy=ys+ (xo-zx)/t1;s+=svgL(xo,ys,zx+6,Math.min(BO-14,ys+(xo-zx-6)/t1),'#e67e22',1.8,1)+`<rect x="${f1(zx-9)}" y="${f1(Math.min(BO-20,sy-2))}" width="26" height="5" fill="#f1c40f" opacity=".55" stroke="#7d6608" stroke-dasharray="2 2"/>`}
+      else{const q=px<LI?(R[1]+(R[0]-LI)/t1):0;s+=svgL(E[0]-20,E[1]+12,S.w>0&&xs>LI?xs:LI+4,S.w>0&&xs>LI?ys:Math.min(BO-4,R[1]+(R[0]-LI-4)/t1),'#999',2,1)+(S.w>0&&xs>LI?svgL(xs,ys,Math.max(LI+4,px),px<LI+4?ys+(xs-LI-4)/t2:BO-4,'#999',2,1):'')}
+      s+=puAuge(E[0]-4,E[1],22)+puTx(354,E[1]-26,an?'Da ist sie!':'keine Münze',{s:14,a:'end',c:an?PU_G:PU_Q});return[s,`Häferl mit ${abZ(S.w/10,1)} Zentimetern Wasser, Münze ${an?'sichtbar':'nicht sichtbar'}.`]},
+    text(S){const an=PX(S.w)[1]>103;return!S.w?['Der Rand verdeckt die Münze','Kann man sie sehen, ohne den Kopf oder das Häferl zu bewegen?']:!an?['Noch nicht …','Das Licht knickt an der Wasseroberfläche.']:['Das Licht knickt: Jetzt kommt es über den Rand ins Auge','Die Münze scheint höher zu liegen, als sie wirklich liegt.']}})}};
+ANIM.pulinse={unter:'Eine Sammellinse sammelt das Licht, das von einem Punkt kommt, wieder in einem Punkt. Rechts oben der Schirm von vorne.',foto:{k:['mittel'],sl:[.333],neben:true,t:'Steht der Schirm genau dort, wo sich das Licht wieder trifft, ist das Bild scharf.'},init(box){
+  puWerk(box,{h:232,S:{g:40,s:60},reg:[['s','Schirm',25,70,5,v=>v+' cm hinter der Linse']],wahl:[['Kerze nahe',S=>{S.g=30}],['mittel',S=>{S.g=40}],['weit weg',S=>{S.g=60}]],akt:1,mal(S){const X=148,Y=160,k=2.05,b=20*S.g/(S.g-20),H=26,A=34,ox=X-S.g*k,ix=X+b*k,h2=H*b/S.g,sx=X+S.s*k;let s=phRe(0,0,360,232,'#fff')+svgL(6,Y,354,Y,'#9aa5b1',1.2,1);
+      const st=(yo,c)=>{const yi=Y+(Y-yo)*b/S.g,g=ya=>ya+(yi-ya)*S.s/b;return puPo([[ox,yo],[X,Y-A],[X,Y+A]],c,0,0,' opacity=".28"')+(S.s<=b?puPo([[X,Y-A],[sx,g(Y-A)],[sx,g(Y+A)],[X,Y+A]],c,0,0,' opacity=".28"'):puPo([[X,Y-A],[ix,yi],[X,Y+A]],c,0,0,' opacity=".28"')+puPo([[ix,yi],[sx,g(Y-A)],[sx,g(Y+A)]],c,0,0,' opacity=".28"'))+[-1,0,1].map(q=>svgL(ox,yo,X,Y+q*A,c,1.4)+svgL(X,Y+q*A,sx,g(Y+q*A),c,1.4)).join('')};
+      s+=st(Y-H,'#e74c3c')+puPa(`M${X} ${Y-A-4} Q${X+13} ${Y} ${X} ${Y+A+4} Q${X-13} ${Y} ${X} ${Y-A-4} Z`,'#aed6f1','#2e86c1',2,' fill-opacity=".8"')+puTx(X,Y+A+22,'Linse',{s:13,b:0})+`<g>${puKerze(ox,Y,H/60)}</g>`+puTx(ox,Y+22,'Kerze',{s:13,b:0})+phRe(sx-2,Y-52,5,104,'#566573')+puTx(Math.min(326,sx),Y+68,'Schirm',{s:13,b:0});
+      const bl=Math.abs(S.s-b)/b*A,z=S.s/S.g*H/60*1.5,cx=276,cy=52,n=bl<1?1:9;s+=phRe(222,4,108,94,'#11151c',' stroke="#566573" stroke-width="3"');for(let i=0;i<n;i++){const w=i/Math.max(1,n-1)*2*Math.PI,r=n===1||i===n-1?0:Math.min(26,bl*1.2);s+=puKerze(cx+r*Math.cos(w),cy-30*z+r*Math.sin(w),z,{kopf:1,op:n===1?1:.24})}if(n===1)s+=puTx(214,30,'scharf!',{s:16,a:'end',c:PU_G});return[s,`Kerze ${S.g} cm vor der Linse, Schirm ${S.s} cm dahinter.`]},
+    text(S){const b=20*S.g/(S.g-20);return Math.abs(S.s-b)<1?['Scharf! Alles Licht von einem Punkt trifft sich in einem Punkt',S.s>S.g?'Das Bild ist größer als die Kerze, wie beim Beamer.':S.s<S.g?'Das Bild ist kleiner als die Kerze, wie im Handy.':'Bild und Kerze sind gleich groß.']:S.s<b?['Verschwommen: Der Schirm ist zu nahe','Das Licht hat sich noch nicht getroffen.']:['Verschwommen: Der Schirm ist zu weit weg','Das Licht läuft schon wieder auseinander.']}})}};
+ANIM.puauge={unter:'Ein Auge im Querschnitt, in die Ferne gerichtet. Auf der Netzhaut (rot) soll ein scharfes Bild entstehen.',foto:{k:['kurzsichtig'],neben:true,t:'Kurzsichtig: Der Augapfel ist zu lang, das Licht trifft sich schon vor der Netzhaut.'},init(box){
+  puWerk(box,{h:210,S:{t:0,b:0},wahl:[['gut',S=>{S.t=0;S.b=0}],['kurzsichtig',S=>{S.t=1;S.b=0}],['weitsichtig',S=>{S.t=2;S.b=0}]],knopf:[['Brille auf / ab',S=>{S.b^=1}]],mal(S){const Y=128,VX=214,L=[92,110,78][S.t],nx=VX+L,n0=92,ohne=VX+n0,m=(S.b&&S.t)?nx:(S.b?ohne:ohne),f=S.b&&S.t?nx:ohne,G=132;let s=phRe(0,0,360,210,'#fdfaf3',' rx="8"');
+      s+=puEl(VX-8+L/2+4,Y,L/2+8,50,'#fff','#555',2.4)+puPa(`M${nx-10} ${Y-36} Q${nx+12} ${Y} ${nx-10} ${Y+36}`,0,'#e74c3c',5)+puPa(`M${nx} ${Y+14} q20 8 30 20`,0,'#e5b98a',9);
+      const o=17,gl=S.b&&S.t?(S.t===1?22:12.5):o;[-1,0,1].forEach(q=>{const y1=Y+q*o,y2=Y+q*gl;s+=svgL(8,y1,S.b&&S.t?G:VX,y1,'#e0a000',2.4)+(S.b&&S.t?svgL(G,y1,VX,y2,'#e0a000',2.4):'');const ye=Y+q*gl*(1-(nx-VX)/(f-VX));s+=svgL(VX,y2,nx,ye,'#e0a000',2.4);if(f>nx)s+=svgL(nx,ye,f,Y,'#e0a000',1.6,1)});
+      s+=puEl(VX,Y,8,26,'#aed6f1','#2e86c1',2,' fill-opacity=".85"')+puPa(`M${VX-10} ${Y-34} Q${VX-26} ${Y} ${VX-10} ${Y+34}`,0,'#555',2.4);if(S.b)s+=S.t===1?puPa(`M${G-7} ${Y-34} H${G+7} Q${G-1} ${Y} ${G+7} ${Y+34} H${G-7} Q${G+1} ${Y} ${G-7} ${Y-34} Z`,'#d6eaf8','#2e86c1',2):S.t===2?puPa(`M${G} ${Y-34} Q${G+13} ${Y} ${G} ${Y+34} Q${G-13} ${Y} ${G} ${Y-34} Z`,'#d6eaf8','#2e86c1',2):phRe(G-2,Y-34,4,68,'#d6eaf8',' stroke="#2e86c1" stroke-width="1.6"');
+      if(S.b)s+=puTx(G,Y+52,S.t===1?'Zerstreuungslinse':S.t===2?'Sammellinse':'Fensterglas',{s:13,b:0});s+=puTx(VX-4,Y+66,'Augenlinse',{s:13,b:0})+puTx(354,Y-50,'Netzhaut',{s:13,a:'end',b:0});
+      const sch=S.t===0||S.b;s+=phRe(8,6,118,56,'#fff',' stroke="#555" stroke-width="1.8"');(sch?[0]:[-5,-2.5,0,2.5,5]).forEach(d=>{s+=`<g opacity="${sch?1:.26}">`+puTx(67+d,42+d*.5,'LUMO',{s:24,c:'#1b2631'})+`</g>`});s+=puTx(134,40,'So sieht man es',{s:13,a:'start',b:0});return[s,['Gutes Auge','Kurzsichtig','Weitsichtig'][S.t]+(S.b?' mit Brille':'')+'.']},
+    text(S){return S.t===0?['Das Licht trifft sich genau auf der Netzhaut: scharf','Dort machen Millionen Sinneszellen daraus Signale für das Gehirn.']:S.b?['Mit der Brille trifft es wieder genau die Netzhaut',S.t===1?'Die Zerstreuungslinse schiebt den Treffpunkt nach hinten.':'Die Sammellinse holt den Treffpunkt nach vorne.']:S.t===1?['Kurzsichtig: Der Treffpunkt liegt vor der Netzhaut','Nahes sieht man gut, Fernes verschwommen.']:['Weitsichtig: Der Treffpunkt läge hinter der Netzhaut','Besonders Nahes, zum Beispiel ein Buch, ist verschwommen.']}})}};
+ANIM.pufarbe={unter:'Auf der Bühne stehen ein weißes T-Shirt, eine Tomate, ein Blatt, ein blauer Ball und eine Banane. Schalte die drei Scheinwerfer ein und aus.',foto:{neben:true,t:'Im weißen Licht sieht man alle Farben. Im roten Licht sehen T-Shirt, Tomate und Banane rot aus, der Rest fast schwarz.'},init(box){
+  const O=[[1,1,1],[1,.1,.08],[.1,.8,.2],[.08,.25,1],[1,.88,.08]],c=(L,o)=>'rgb('+L.map((v,i)=>Math.round(18+v*o[i]*237)).join(',')+')',NA={'000':'kein Licht','100':'rotes Licht','010':'grünes Licht','001':'blaues Licht','110':'Rot + Grün = Gelb','101':'Rot + Blau = Magenta','011':'Grün + Blau = Cyan','111':'Rot + Grün + Blau = Weiß'};
+  puWerk(box,{h:226,S:{l:[1,1,1]},klick(S,k){S.l[k]^=1},knopf:[['Rot',S=>{S.l[0]^=1}],['Grün',S=>{S.l[1]^=1}],['Blau',S=>{S.l[2]^=1}]],mal(S){const L=S.l,X=i=>40+i*70,fl=c(L,[.62,.62,.62]);let s=phRe(0,0,360,226,'#15171d',' rx="8"')+phRe(0,178,360,48,fl);['#e74c3c','#2ecc71','#3f6df5'].forEach((f,i)=>{const x=90+i*90;if(L[i])s+=puPo([[x-8,34],[x+8,34],[x+92,178],[x-92,178]],f,0,0,' opacity=".17"');s+=puKl(i,['Rot','Grün','Blau'][i],phRe(x-18,8,36,24,L[i]?f:'#4b5160',' rx="5" stroke="#cfd6e4" stroke-width="1.6"'),!!L[i])});
+      const st='#8c93a3',a=i=>c(L,O[i]);s+=puPa(`M${X(0)-13} 122 L${X(0)-30} 134 L${X(0)-23} 148 L${X(0)-16} 144 V184 H${X(0)+16} V144 L${X(0)+23} 148 L${X(0)+30} 134 L${X(0)+13} 122 Q${X(0)} 131 ${X(0)-13} 122 Z`,a(0),st,1.6);s+=puKr(X(1),162,22,a(1),st,1.6)+puPa(`M${X(1)-9} 142 L${X(1)} 147 L${X(1)+9} 142 M${X(1)} 147 V137`,0,c(L,O[2]),3.4);s+=puPa(`M${X(2)} 184 Q${X(2)-28} 160 ${X(2)} 124 Q${X(2)+28} 160 ${X(2)} 184 Z`,a(2),st,1.6)+svgL(X(2),190,X(2),138,st,1.4);s+=puKr(X(3),162,22,a(3),st,1.6);s+=puPa(`M${X(4)-26} 138 Q${X(4)-16} 176 ${X(4)+24} 172 Q${X(4)+28} 178 ${X(4)+20} 183 Q${X(4)-26} 188 ${X(4)-34} 142 Z`,a(4),st,1.6);
+      s+=puTx(180,214,NA[L.join('')],{s:15.5,c:L.join('')==='111'||L.join('')==='110'||L.join('')==='011'?'#111':'#fff'});return[s,NA[L.join('')]]},
+    text(S){const k=S.l.join('');return k==='000'?['Ohne Licht keine Farben','']:k==='111'?['Weißes Licht: Jeder Gegenstand zeigt seine Farbe','Schalte jetzt alles aus bis auf Rot. Welche Farbe hat dann das Blatt?']:k==='100'?['Nur Rot: Blatt und Ball sind fast schwarz','Das Blatt wirft nur Grün zurück. Aber Grün ist gerade nicht da.']:k==='010'?['Nur Grün: Die Tomate ist fast schwarz','Sie wirft nur Rot zurück.']:k==='001'?['Nur Blau: Hier ist auch die Banane dunkel','Gelb heißt: Sie wirft Rot und Grün zurück, aber kein Blau.']:[NA[k],'Das weiße T-Shirt zeigt immer die Farbe des Lichts.']}})}};
+ANIM.puprisma={unter:'Ein schmales Lichtbündel trifft auf ein Prisma aus Glas.',foto:{neben:true,t:'Weißes Licht besteht aus allen Farben. Im Prisma knickt Violett am stärksten, Rot am wenigsten.'},init(box){
+  puWerk(box,{h:224,S:{k:0,u:0},wahl:[['weißes Licht',S=>{S.k=0}],['rotes Licht',S=>{S.k=1}],['blaues Licht',S=>{S.k=2}]],knopf:[['Was ist daneben?',S=>{S.u^=1}]],mal(S){const A=[150,34],B=[90,150],C=[210,150],P=[121,90],Q=[173,80],sx=318,Y=q=>92+q*74;let s=phRe(0,0,360,224,'#171a24',' rx="8"');const F=S.k===0?[...Array(36).keys()].map(i=>[i/36,phFa(740-i*10)]):S.k===1?[[.14,phFa(655)],[.16,phFa(655)]]:[[.76,phFa(465)],[.78,phFa(465)]];const c0=S.k===0?'#fff':F[0][1];
+      s+=svgL(6,P[1]+30,P[0],P[1],c0,7);const q0=q=>[Q[0]+q*9,Q[1]+q*17],d=S.k===0?1/36:.03;if(S.k)s+=svgL(P[0],P[1],...q0(F[0][0]),F[0][1],6)+svgL(...q0(F[0][0]),sx+6,Y(F[0][0]),F[0][1],6);else F.forEach(([q,f])=>{const a=q0(q),b=q0(q+d);s+=puPo([[P[0],P[1]-2],[a[0],a[1]],[b[0],b[1]+.6],[P[0],P[1]+2]],f,0,0,' opacity=".85"')+puPo([[a[0],a[1]],[sx,Y(q)],[sx,Y(q+d)+.7],[b[0],b[1]+.6]],f,0,0,' opacity=".9"')+phRe(sx,Y(q),12,d*74+.7,f)});
+      s+=puPo([A,B,C],'#cfe8f7','#fff',2,' fill-opacity=".22"')+puTx(150,172,'Prisma',{s:13,c:'#cfd6e4',b:0})+phRe(sx+12,50,4,166,'#99a3ad');if(S.k===0)s+=puTx(sx-4,88,'Rot',{s:13,a:'end',c:'#ff8a75'})+puTx(sx-6,186,'Violett',{s:13,a:'end',c:'#c39bd3'});
+      if(S.u)s+=phRe(sx-1,56,14,32,'none',' stroke="#ff8a75" stroke-width="1.8" stroke-dasharray="4 3"')+puTx(sx-6,62,'Infrarot: warm',{s:13,a:'end',c:'#ffb3a5'})+phRe(sx-1,170,14,36,'none',' stroke="#c39bd3" stroke-width="1.8" stroke-dasharray="4 3"')+puTx(sx-6,208,'Ultraviolett: Sonnenbrand',{s:13,a:'end',c:'#d7bde2'});return[s,S.k===0?'Weißes Licht wird in ein Spektrum zerlegt.':'Einfarbiges Licht bleibt einfarbig.']},
+    text(S){return S.u?['Neben Rot und Violett geht es weiter, nur sehen wir es nicht','Infrarot spürt man als Wärme, Ultraviolett macht Sonnenbrand.']:S.k===0?['Aus Weiß werden alle Farben: das Spektrum','Jede Farbe knickt ein bisschen anders.']:['Eine reine Farbe bleibt, wie sie ist','Das Prisma färbt also nichts. Die Farben waren schon im weißen Licht.']}})}};
 
 /* ---------- 3.1 bis 3.3 Bewegungen ---------- */
 const puMia=(x,y,s,o)=>phTomS(x,y,s,Object.assign({hemd:'#8e44ad',haar:'#6e2c00'},o));

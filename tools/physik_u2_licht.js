@@ -146,7 +146,7 @@
  hint:'Wann steht die Sonne tief?',lsg:'Je tiefer die Sonne, desto länger der Schatten.'},
 {id:'pu2-sc-pk-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Schattentheater',text:'Die Figuren sind zwischen der {{Lampe und dem Tuch|Bühne und dem Publikum|Decke und dem Boden}}. Damit ein Riese entsteht, hält man die Figur nahe an {{die Lampe|das Tuch}}. Der Schatten ist am schärfsten, wenn die Figur nahe an {{das Tuch|die Lampe}} gehalten wird. Bunte Folien lassen {{farbiges Licht|keinen Schall|Wärme}} durch.',
  hint:'Direkt an der Wand war der Schatten der Katze klein und scharf.',lsg:'Lampe und dem Tuch; die Lampe; das Tuch; farbiges Licht.'},
-{id:'pu2-sc-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie hoch ist der Baum?',text:'Zur selben Zeit sind alle Schatten gleich oft so lang wie der Gegenstand. Gerade ist jeder Schatten **doppelt** so lang.',
+{id:'pu2-sc-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie hoch ist der Baum?',text:'Zur selben Zeit sind alle Schatten gleich oft so lang wie der Gegenstand. Gerade ist jeder Schatten doppelt so lang.',
  tab:[['','Höhe','Schatten'],['Stab','1 m','2 m'],['Mia','1,5 m','?3 m'],['Baum','?10 m','20 m'],['Kirchturm','?40 m','80 m']],gen:0.01,fol:{},
  hint:'Vom Schatten zur Höhe: halbieren.',lsg:'2 · 1,5 = 3 m; 20 : 2 = 10 m; 80 : 2 = 40 m.'},
 {id:'pu2-sc-pk-op-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Die Lampe im Operationssaal',text:'Operationslampen bestehen aus vielen Lampen, die im Kreis angeordnet sind. Warum?',

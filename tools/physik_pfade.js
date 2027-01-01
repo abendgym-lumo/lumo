@@ -3906,7 +3906,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn Licht auftrifft?",
-    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht trifft auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Richtungen zurück | [[+]] Streuung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Reflexion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Absorption |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
+    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Rich­tungen zurück | [[+]] Streu­ung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Refle­xion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Ab­sorp­tion |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
    },
    {
     "typ": "aufgaben",
@@ -4003,6 +4003,509 @@
      "pu2-sc-st-mc",
      "pu2-sc-st-baum-mc",
      "pu2-sc-st-mond-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-tagnacht",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Tag, Nacht und Jahreszeiten",
+  "beschr": "Die Erde dreht sich und wandert mit schiefer Achse um die Sonne. Mit Globus und Lampe, und mit der Frage, warum es im Winter kalt ist. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Tag und Nacht | 15 |\n| Globus und Lampe | 30 |\n| Jahr und Jahres­zeiten | 20 |\n| Steil oder flach | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Globus oder Ball, Klebepunkt, helle Lampe, Taschenlampe, kariertes Papier.\n\n**Das glauben viele:** „Im Sommer sind wir näher bei der Sonne.“ Gegenbeweis: Im Jänner ist der Abstand mit rund 147 Millionen km am kleinsten, im Juli mit rund 152 Millionen km am größten. Auf der Südhalbkugel ist gleichzeitig Sommer.\n\n**Hintergrund:** Achsneigung 23,4°. Höhe der Sonne in Linz (48,3° Nord) zu Mittag: 65° im Juni, 42° im März und September, 18° im Dezember. Die Animation von oben zeigt die Ellipse nur wegen der schrägen Ansicht, die Bahn ist fast ein Kreis.\n\n**Fächer verbinden:** Geografie (Zeitzonen, Klimazonen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Warum ist es im Sommer warm und im Winter kalt?**\n\n| | Meine Vermu­tung |\n| A | Im Sommer ist die Erde näher bei der Sonne. |\n| B | Im Sommer brennt die Sonne stärker. |\n| C | Im Sommer steht die Sonne höher, und die Tage sind länger. |\n| D | Im Winter verdecken die Wolken die Sonne. |\n\nDenk auch daran: Wenn bei uns Winter ist, ist in Australien Sommer."
+   },
+   {
+    "typ": "text",
+    "titel": "Tag und Nacht",
+    "text": "**Geht wirklich die Sonne auf?** Dreh die Erde und schau rechts, was man in Linz sieht.\n\n[[Animation putag]]\n\n[[Klick]]\n\n> Die **Erde dreht sich** in 24 Stunden einmal um sich selbst.\n> Auf der Seite zur Sonne ist **Tag**, auf der anderen **Nacht**.\n\n[[Klick]]\n\nWir sagen „Die Sonne geht auf“. In Wirklichkeit drehen wir uns ins Licht hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: eure eigene Erde",
+    "text": "**Der Globus ist die Erde, die Lampe ist die Sonne.** Ohne Globus geht es auch mit einem Ball und einem Klebepunkt für Linz.\n\n| | So geht es | Beobach­tung |\n| 1 | Dreht den Globus von Westen nach Osten. Wann ist in Linz Mittag? | |\n| 2 | Wo ist gerade Nacht, wenn in Linz Mittag ist? | |\n| 3 | Kippt die Achse zur Lampe. Wie lang ist Linz jetzt im Licht? | |\n| 4 | Kippt die Achse von der Lampe weg. | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-tn-dreh-mc",
+     "pu2-tn-zeit-tab",
+     "pu2-tn-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Jahr um die Sonne",
+    "text": "**Die Erdachse ist schief.** Lass die Erde ein Jahr lang um die Sonne wandern. Was ändert sich in Linz?\n\n[[Animation pujahr]]\n\n[[Klick]]\n\n| | Juni | Dezember |\n| Sonne zu Mittag | [[+]] 65° hoch | [[+]] 18° hoch |\n| so lange hell | [[+]] 16 h | [[+]] 8 h |\n\n[[Klick]]\n\n> Die Erde braucht **ein Jahr** für einen Weg um die Sonne.\n> Weil ihre **Achse schief** ist, bekommt einmal die Nordhälfte und einmal die Südhälfte mehr Licht."
+   },
+   {
+    "typ": "text",
+    "titel": "Steil oder flach?",
+    "text": "**Dieselbe Sonne, dasselbe Licht. Warum wärmt es im Dezember so wenig?**\n\n[[Animation pusommer]]\n\n[[Klick]]\n\n**Zum Nachmachen:** Leuchte mit der Taschenlampe einmal gerade, einmal schräg auf ein kariertes Blatt. Zähl die beleuchteten Kästchen.\n\n[[Klick]]\n\n> **Sommer:** Sonne hoch, lange Tage, viel Licht auf jeden Quadratmeter.\n> **Winter:** Sonne tief, kurze Tage, wenig Licht auf jeden Quadratmeter.\n\n[[Klick]]\n\n**Am Anfang war C richtig.** Und A? Anfang Jänner ist die Erde der Sonne sogar am **nächsten**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-tn-jahr-ein",
+     "pu2-tn-austral-mc",
+     "pu2-tn-schatten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Tag und Nacht | Die Erde dreht sich in 24 h um sich selbst. |\n> | Jahr | Die Erde wandert einmal um die Sonne. |\n> | Jahres­zeiten | Die Achse ist schief. |\n> | Sommer | Sonne hoch, Tage lang |\n> | Winter | Sonne tief, Tage kurz |\n\n**Rückblick:** Spielt es nach: Eine Person ist die Sonne, eine ist die Erde und dreht sich, während sie langsam um die Sonne geht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-tn-st-mc",
+     "pu2-tn-st-jahr-mc",
+     "pu2-tn-st-pol-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-mond",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Mondphasen",
+  "beschr": "Warum sieht der Mond jeden Tag anders aus? Mit Kugel und Lampe nachspielen und im Mondquiz bestehen. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 5 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Mond von oben und von Linz | 20 |\n| Kopf als Erde | 30 |\n| Phasen benennen, Quiz | 25 |\n| Wie weit, wie groß? | 10 |\n| Üben | 40 |\n\n**Material:** eine helle Lampe ohne Schirm in der Mitte des abgedunkelten Raums, je Person eine Styroporkugel (5 bis 8 cm) auf einem Stift. Basketball, Tennisball, Maßband.\n\n**Das glauben viele:** „Der Schatten der Erde macht die Mondphasen.“ Das ist die hartnäckigste falsche Vorstellung. Der Versuch mit der Kugel widerlegt sie, weil man den Schatten des eigenen Kopfes nur bei Vollmond sieht.\n\n**Hintergrund:** Der Mond braucht 27,3 Tage für einen Umlauf und 29,5 Tage von Neumond zu Neumond, weil die Erde inzwischen weiterwandert. Nicht jeder Vollmond ist eine Finsternis, weil die Mondbahn um 5° geneigt ist. Rechts und links gelten für die Nordhalbkugel, am Äquator liegt die Sichel wie ein Boot.\n\n**Fächer verbinden:** Religion (Ostern, Ramadan und der Mondkalender), Geografie (Gezeiten).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Heute ist Halbmond. Warum ist die andere Hälfte des Mondes dunkel?**\n\n| | Meine Vermu­tung |\n| A | Der Schatten der Erde fällt auf den Mond. |\n| B | Dort bekommt der Mond gerade kein Sonnenlicht. |\n| C | Wolken sind davor. |\n| D | Die Hälfte des Mondes fehlt. |\n\nHast du heute schon den Mond gesehen? Wie sieht er gerade aus?"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Mond wandert um die Erde",
+    "text": "**Links schaust du aus dem Weltall, rechts von Linz aus.** Lass den Mond einen Monat lang wandern.\n\n[[Animation pumond]]\n\n[[Klick]]\n\n> Die Sonne beleuchtet **immer eine Hälfte** des Mondes.\n> Von der Erde aus sehen wir davon einmal mehr, einmal weniger. Das sind die **Mondphasen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Dein Kopf ist die Erde",
+    "text": "**Dunkelt das Zimmer ab. Eine Lampe ist die Sonne, eine Styroporkugel auf einem Stift ist der Mond.**\n\n| | So geht es | Was siehst du auf der Kugel? |\n| 1 | Halte die Kugel zur Lampe. | [[+]] dunkel: Neumond |\n| 2 | Dreh dich eine Viertel­drehung nach links. | [[+]] rechts hell: Halbmond |\n| 3 | Dreh dich, bis die Lampe hinter dir ist. Halte die Kugel über den Kopf. | [[+]] ganz hell: Vollmond |\n| 4 | Noch eine Viertel­drehung nach links. | [[+]] links hell: Halbmond |\n\n[[Klick]]\n\nWas passiert bei Schritt 3, wenn du die Kugel **nicht** hoch hältst?\n\n[[Klick]]\n\nDein Kopf wirft einen Schatten auf die Kugel: eine Mondfinsternis."
+   },
+   {
+    "typ": "text",
+    "titel": "Neumond, Vollmond und zurück",
+    "text": "**Ein ganzer Durchgang dauert 29 bis 30 Tage, also ungefähr einen Monat.**\n\n| Tag | Phase | hell ist |\n| 0 | Neumond | [[+]] nichts |\n| 7 | zunehmender Halbmond | [[+]] die rechte Hälfte |\n| 15 | Vollmond | [[+]] alles |\n| 22 | abnehmender Halbmond | [[+]] die linke Hälfte |\n\n[[Klick]]\n\n> **Rechts hell:** Der Mond **nimmt zu**.\n> **Links hell:** Der Mond **nimmt ab**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-mo-phase-zuord",
+     "pu2-mo-tage-tab",
+     "pu2-mo-halb-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mondquiz",
+    "text": "**Fünf Monde, fünf Fragen.** Alle heben zuerst die Hand, dann wird aufgelöst.\n\n[[Animation puphase]]\n\n[[Klick]]\n\n**Auftrag für einen Monat:** Zeichne jeden zweiten Abend den Mond in eine kleine Tabelle. Schreib Datum und Uhrzeit dazu. Manchmal musst du ihn am Vormittag suchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie weit, wie groß?",
+    "text": "**Ist die Erde ein Basketball, dann ist der Mond ein Tennisball.** Wie weit muss man den Tennisball weghalten?\n\n| | Meine Vermu­tung |\n| A | 50 cm |\n| B | 2 m |\n| C | 7 m |\n\n[[Klick]]\n\nC ist richtig: 7 m, das ist fast quer durch die Klasse. Stellt es nach!\n\n[[Klick]]\n\nIn Wirklichkeit ist der Mond 384 000 km entfernt. Ein Raumschiff braucht dafür etwa drei Tage."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-mo-finster-mc",
+     "pu2-mo-luecke",
+     "pu2-mo-erde-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Mond | leuchtet nicht selbst, immer zur Hälfte beleuchtet |\n> | Phasen | Wir sehen verschieden viel von der hellen Hälfte. |\n> | ein Durchgang | 29 bis 30 Tage |\n> | zunehmend | rechts hell |\n> | abnehmend | links hell |\n\n**Rückblick:** B war richtig. Erklär mit Lampe und Kugel, warum A nicht stimmt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-mo-st-mc",
+     "pu2-mo-st-form-mc",
+     "pu2-mo-st-vollmond-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-hoeren",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie wir hören",
+  "beschr": "Vom tanzenden Reis bis ins Gehirn: Schall ist eine Schwingung. Mit Hörtest und dem Weg durch das Ohr. Etwa 150 Minuten.",
+  "thema": "Schall und Hören",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Hand an den Hals | 10 |\n| Schall ist Zittern | 15 |\n| Tanzender Reis | 25 |\n| Weg durch das Ohr | 15 |\n| Hörtest | 15 |\n| Schall braucht Zeit | 10 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schüssel, Frischhaltefolie, Reiskörner, Topf und Kochlöffel. Dazu Stimmgabel mit Wasserglas, wenn vorhanden.\n\n**Hörtest:** Die Animation spielt leise Töne von 1,5 Sekunden. Viele Klassenlautsprecher schaffen die ganz tiefen und die ganz hohen Töne nicht, das sagt dann nichts über die Ohren. Kinder, die schlecht hören, nicht bloßstellen: Alle schließen die Augen.\n\n**Das glauben viele:** „Beim Reden strömt Luft bis zum anderen.“ „Lauter ist höher.“ Beides zeigt die Animation mit den zwei Reglern.\n\n**Hintergrund:** In der Animation ist Bewegung und Abstand der Teilchen stark übertrieben. Gezeichnet ist nur die geordnete Bewegung durch den Schall, nicht die ungeordnete Wärmebewegung.\n\n**Fächer verbinden:** Musik (Kammerton 440 Hz), Biologie (Ohr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Deine Freundin ruft dich über den Schulhof. Was kommt dabei von ihrem Mund bis zu deinem Ohr?**\n\n| | Meine Vermu­tung |\n| A | Luft, sie strömt wie Wind von ihr zu dir. |\n| B | Eine Schwingung, die Luft­teilchen selbst bleiben fast am Platz. |\n| C | Kleine Schallteilchen, die durch die Luft fliegen. |\n| D | Nichts, das Ohr holt sich den Ton. |\n\nLeg die Hand an deinen Hals und summ einen Ton. Was spürst du?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schall ist Zittern",
+    "text": "**Verfolge das rote Teilchen.** Wandert es bis zum Ohr?\n\n[[Animation puschall]]\n\n[[Klick]]\n\n> **Schall** ist eine Schwingung, die sich ausbreitet.\n> Die Teilchen schwingen nur **hin und her**. Die Schwingung wandert weiter.\n\n[[Klick]]\n\n| | so schwingen die Teilchen |\n| laut | [[+]] weit |\n| leise | [[+]] nur ein bisschen |\n| hoher Ton | [[+]] oft in einer Sekunde |\n| tiefer Ton | [[+]] selten in einer Sekunde |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Tanzender Reis",
+    "text": "**Kann man Schall sehen?** Spannt Frischhaltefolie fest über eine Schüssel und streut ein paar Reiskörner darauf.\n\n| | So geht es | Was macht der Reis? |\n| 1 | Schlagt knapp daneben auf einen Topfdeckel. | |\n| 2 | Singt laut und tief in die Nähe der Folie (nicht blasen). | |\n| 3 | Geht weiter weg und versucht es noch einmal. | |\n\n[[Klick]]\n\nDie Folie macht dasselbe wie das **Trommelfell** in deinem Ohr: Sie schwingt mit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ho-schwing-mc",
+     "pu2-ho-luecke",
+     "pu2-ho-laut-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg durch das Ohr",
+    "text": "**Sechs Stationen bis zum Gehirn.** Tipp sie der Reihe nach an.\n\n[[Animation puohr]]\n\n[[Klick]]\n\n> **Sender** (Mund), **Weg** (Luft), **Empfänger** (Ohr): wie beim Sehen.\n> Hören tust du erst im **Gehirn**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch hörst du?",
+    "text": "**Stellt den Ton zuerst leise.** Die Lehrkraft spielt immer höhere Töne. Hand herunter, sobald du nichts mehr hörst.\n\n[[Animation puton]]\n\n[[Klick]]\n\n> Wie oft etwas in einer Sekunde schwingt, heißt **Frequenz**. Man misst sie in **Hertz** (Hz).\n> Menschen hören von etwa 20 Hz bis 20 000 Hz.\n\n[[Klick]]\n\nMit dem Alter hört man hohe Töne immer schlechter. Wer hat am längsten aufgezeigt?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schall braucht Zeit",
+    "text": "**Schall ist schnell, aber viel langsamer als Licht.** In einer Sekunde schafft er etwa 340 m.\n\n| Zeit zwischen Blitz und Donner | so weit weg |\n| 3 s | [[+]] 1 km |\n| 6 s | [[+]] 2 km |\n| 15 s | [[+]] 5 km |\n\n[[Klick]]\n\n**Und im Weltall?**\n\n[[Klick]]\n\nDort gibt es keine Luft, also nichts, was schwingen kann. Im Weltall ist es völlig still, auch wenn es in Filmen kracht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ho-weg-mc",
+     "pu2-ho-donner-tab",
+     "pu2-ho-all-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schall | Schwingung, die sich ausbreitet |\n> | Frequenz | Schwin­gungen in einer Sekunde, in Hz |\n> | laut | Die Teilchen schwingen weit. |\n> | hoch | Sie schwingen oft. |\n> | Tempo | 340 m in 1 s, 1 km in 3 s |\n> | ohne Luft | kein Schall |\n\n**Rückblick:** B war richtig. Spielt es nach: Stellt euch in einer Reihe auf, Hände auf die Schultern der Person vor euch, und gebt einen leichten Schubs weiter."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ho-st-mc",
+     "pu2-ho-st-ton-mc",
+     "pu2-ho-st-eisen-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-schutz",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Ohren und Augen schützen",
+  "beschr": "Wie lange darf man vor der Box stehen? Lautstärke schätzen und messen, und worauf es bei einer Sonnenbrille ankommt. Etwa 125 Minuten.",
+  "thema": "Schall und Hören",
+  "lehr": "**Zeit:** 2 bis 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Abstand hilft | 20 |\n| Warum macht Lärm taub? | 10 |\n| Lautstärke messen | 30 |\n| Augen schützen | 15 |\n| Üben, Plakat | 45 |\n\n**Material:** ein Handy mit Schallpegel-App für die Klasse, Föhn, Maßband, ein Paar Schaumstoff-Ohrstöpsel zum Herzeigen, Sonnenbrillen mit CE-Zeichen. Handy-Apps messen nur ungefähr (auf 5 dB genau).\n\n**Hintergrund:** Grundlage ist die Regel aus dem Arbeitsschutz: 85 dB für 8 Stunden am Tag, je 3 dB mehr halbe Zeit. Im Freien sinkt der Pegel bei doppeltem Abstand um rund 6 dB, in der Disco wegen der Wände weniger. Einzelne Knalle (Böller, 150 dB und mehr) können sofort schaden.\n\n**Das glauben viele:** „Das Ohr gewöhnt sich an Lärm.“ „Dunkle Gläser schützen immer.“\n\n**Fächer verbinden:** Biologie (Ohr, Auge), Musik, Gesundheitsförderung.\n\n**Berufe:** Tontechnik, Hörakustik, Augenoptik, Schweißerei.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Konzert steht jemand direkt vor der Box. Wie lange ist das sicher für die Ohren?**\n\n| | Meine Vermu­tung |\n| A | so lange man will, das Ohr gewöhnt sich daran |\n| B | etwa 4 Stunden |\n| C | etwa 15 Minuten |\n| D | nur eine Sekunde |\n\nHat es bei dir nach lauter Musik schon einmal im Ohr gepfiffen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Abstand hilft",
+    "text": "**Schick Mia weiter weg von der Box.** Schau, was mit der sicheren Zeit passiert.\n\n[[Animation pulaut]]\n\n[[Klick]]\n\n| Abstand | am Ohr | sicher |\n| 1 m | 100 dB | [[+]] 15 Minuten |\n| 2 m | 94 dB | [[+]] 1 Stunde |\n| 4 m | 88 dB | [[+]] 4 Stunden |\n\n[[Klick]]\n\n> **Lautstärke** misst man in **Dezibel** (dB).\n> Ab **85 dB** wird es auf Dauer gefährlich. Je **3 dB mehr** darf man nur **halb so lang** zuhören."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum macht Lärm taub?",
+    "text": "**In der Schnecke sitzen feine Härchen.** Sie machen aus der Schwingung ein Signal für das Gehirn.\n\n[[Klick]]\n\nStell dir eine Wiese vor. Gehst du einmal darüber, stehen die Halme wieder auf. Trampeln viele Leute stundenlang darauf, bleiben sie liegen.\n\n[[Klick]]\n\n> Zerstörte Härchen **wachsen nicht nach**. Ein Hörschaden bleibt für immer.\n\n[[Klick]]\n\n**Pfeift es im Ohr oder hörst du wie durch Watte?**\n\n[[Klick]]\n\nDas ist eine Warnung. Gönn den Ohren einen ruhigen Tag. Ist es am nächsten Tag nicht weg, geh zur Ärztin oder zum Arzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wie laut ist es hier?",
+    "text": "**Messt mit einer Schallpegel-App.** Ein Handy für die ganze Klasse genügt. Schätzt immer zuerst.\n\n| Ort oder Geräusch | geschätzt | gemessen |\n| ganz stille Klasse | | |\n| ein Mensch redet | | |\n| alle reden | | |\n| Gang in der Pause | | |\n| Föhn in 50 cm Abstand | | |\n\n[[Klick]]\n\nWelche Regel würdet ihr für eure Klasse vorschlagen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sz-laut-ein",
+     "pu2-sz-halb-tab",
+     "pu2-sz-kopf-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Auch Augen brauchen Schutz",
+    "text": "**Zu viel Licht schadet den Augen. Man spürt es oft erst Stunden später.**\n\n| Gefahr | So schützt du dich |\n| Sonne am Schnee oder Wasser | [[+]] Sonnen­brille mit „UV 400“ und CE-Zeichen |\n| direkt in die Sonne schauen | [[+]] nie, auch nicht mit Sonnen­brille |\n| Laser­pointer | [[+]] nie auf Menschen oder Tiere richten |\n| helles Licht beim Schweißen | [[+]] wegschauen, Schweißer tragen einen Spezialhelm |\n| lange am Bildschirm | [[+]] alle 20 Minuten kurz in die Ferne schauen |\n\n[[Klick]]\n\n> Eine dunkle Brille **ohne** UV-Schutz ist schlechter als keine: Die Pupillen werden groß und lassen noch mehr UV-Licht hinein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sz-brille-mc",
+     "pu2-sz-auge-ein",
+     "pu2-sz-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Lautstärke | misst man in dB |\n> | ab 85 dB | auf Dauer gefährlich |\n> | 3 dB mehr | nur mehr halb so lang |\n> | Ohren schützen | leiser, weiter weg, kürzer, Ohrstöpsel |\n> | Augen schützen | UV 400, nie in Sonne oder Laser schauen |\n\n**Rückblick:** Bei der Box war C richtig. Gestaltet ein kleines Plakat: drei Tipps für das nächste Konzert."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sz-st-mc",
+     "pu2-sz-st-disco-mc",
+     "pu2-sz-st-ski-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-bilder",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Lochkamera und Spiegel",
+  "beschr": "Eine Kamera aus einer Dose bauen, mit Licht ein Ziel treffen und verstehen, was ein toter Winkel ist. Etwa 165 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen, Loch­kamera am Beamer | 20 |\n| Loch­kamera bauen | 45 |\n| Spiegel, Ziel treffen | 20 |\n| Spiegel­bild | 20 |\n| Toter Winkel | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Kartonröhre oder Dose ohne Boden, Alufolie, Butterpapier, Gummiringe, Nadel, schwarzes Papier. Kleiner Spiegel, Taschenlampe, Geodreieck.\n\n**Das glauben viele:** „Der Spiegel vertauscht links und rechts.“ Er vertauscht vorne und hinten: Was von dir wegzeigt, zeigt im Spiegel zu dir. „Aus größerer Entfernung sehe ich im Spiegel mehr von mir.“ Der Ausschnitt bleibt gleich.\n\n**Hintergrund:** Leuchtpunkt und Bildpunkt sind Lehrplanbegriffe. Der schiefe Winkel wird immer vom Lot aus gemessen, das ist der häufigste Fehler.\n\n**Sicherheit:** Mit dem Spiegel nie jemandem Sonnenlicht ins Gesicht lenken.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein stockfinsteres Zimmer mit einem winzigen Loch im Fensterladen. Draußen scheint die Sonne. Was sieht man innen an der Wand gegenüber?**\n\n| | Meine Vermu­tung |\n| A | nur einen hellen Punkt |\n| B | die Straße und die Häuser, aber auf dem Kopf |\n| C | die Straße und die Häuser, ganz normal |\n| D | gar nichts |\n\nDas hat man schon vor über tausend Jahren beobachtet."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Leuchtpunkt zum Bildpunkt",
+    "text": "**Eine Schachtel mit einem Loch, das ist schon eine Kamera.** Verändere zuerst das Loch, dann den Abstand der Kerze.\n\n[[Animation pulochkamera]]\n\n[[Klick]]\n\n> Jeder Punkt der Kerze schickt Licht durch das Loch. Aus einem **Leuchtpunkt** wird ein **Bildpunkt**.\n> Weil das Licht geradeaus geht, steht das Bild **auf dem Kopf**.\n\n[[Klick]]\n\n| Loch | Bild |\n| klein | [[+]] scharf, aber dunkel |\n| groß | [[+]] hell, aber verschwommen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Baut eine Lochkamera",
+    "text": "**Ihr braucht eine Dose oder Kartonröhre, Alufolie, Butterpapier, Gummiringe und eine Nadel.**\n\n| | So geht es |\n| 1 | Eine Seite mit Alufolie schließen, mit der Nadel ein Loch in die Mitte stechen. |\n| 2 | Die andere Seite mit Butterpapier bespannen, das ist der Schirm. |\n| 3 | Schwarzes Papier um den Schirm wickeln, damit es dort dunkel ist. |\n| 4 | Auf ein helles Fenster oder eine Kerze richten. |\n\n[[Klick]]\n\nWas passiert, wenn du das Fenster von links nach rechts anschaust? Und wenn du ein zweites Loch stichst?\n\n[[Klick]]\n\nDas Bild wandert verkehrt herum. Mit zwei Löchern siehst du zwei Bilder."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-bi-kopf-mc",
+     "pu2-bi-loch-luecke",
+     "pu2-bi-groesse-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Spiegel: Triff das Ziel",
+    "text": "**Das Licht prallt vom Spiegel ab wie ein Ball vom Boden.** Stell den Winkel so ein, dass du das Ziel triffst. Schätz zuerst!\n\n[[Animation puspiegel]]\n\n[[Klick]]\n\n> **Reflexionsgesetz:** Einfallswinkel = Reflexionswinkel.\n> Man misst beide Winkel vom **Lot** aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ist das Spiegelbild?",
+    "text": "**Mia steht 1,5 m vor dem Spiegel. Wo scheint ihr Spiegelbild zu stehen?**\n\n[[Animation pubild]]\n\n[[Klick]]\n\n> Das Spiegelbild ist **gleich groß** und **gleich weit** hinter dem Spiegel wie du davor.\n\n[[Klick]]\n\n**Zum Ausprobieren:** Wie groß muss ein Spiegel sein, damit du dich ganz siehst?\n\n[[Klick]]\n\nHalb so groß wie du. Der blaue Teil in der Animation genügt, egal wie weit weg du stehst."
+   },
+   {
+    "typ": "text",
+    "titel": "Der tote Winkel",
+    "text": "**Im Auto, im Bus und im Lkw sieht der Fahrer mit den Spiegeln nicht alles.** Was er nicht sieht, heißt toter Winkel.\n\n[[Klick]]\n\nWarum kann dich der Lkw-Fahrer nicht sehen, wenn du rechts neben ihm stehst?\n\n[[Klick]]\n\nVon dir kommt kein Licht über den Spiegel in sein Auge.\n\n[[Klick]]\n\n> **Merksatz für die Straße:** Siehst du im Spiegel die Augen des Fahrers **nicht**, dann sieht er dich auch nicht.\n\n[[Klick]]\n\nWarum stimmt das?\n\n[[Klick]]\n\nDer Lichtweg ist in beide Richtungen derselbe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-bi-winkel-tab",
+     "pu2-bi-spiegel-mc",
+     "pu2-bi-lkw-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Loch­kamera | Bild steht auf dem Kopf |\n> | kleines Loch | scharf, aber dunkel |\n> | Reflexions­gesetz | Einfallswinkel = Reflexionswinkel |\n> | Spiegel­bild | gleich groß, gleich weit dahinter |\n> | toter Winkel | Augen im Spiegel suchen |\n\n**Rückblick:** B war richtig. Zeichne das Zimmer mit dem Loch und zwei Lichtstrahlen: einen vom Dach eines Hauses, einen von der Straße."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-bi-st-mc",
+     "pu2-bi-st-dist-mc",
+     "pu2-bi-st-ecke-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-linsen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Linsen, Auge und optische Geräte",
+  "beschr": "Die Münze, die plötzlich auftaucht, ein Fenster auf Papier und die Frage, was eine Brille macht. Etwa 170 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Münze im Häferl | 20 |\n| Licht knickt | 10 |\n| Sammel­linse am Beamer | 20 |\n| Fenster auf Papier | 30 |\n| Auge und Brille | 20 |\n| Optische Geräte, Diskussion | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Häferl (nicht durchsichtig), Münze, Wasserkrug, Lupe (Brennweite 10 bis 20 cm), weißes Papier, Lineal.\n\n**Das glauben viele:** „Halbe Linse, halbes Bild.“ „Das Auge sendet etwas aus.“ „Die Brille macht alles größer.“\n\n**Hintergrund:** In der Animation hat die Linse 20 cm Brennweite. Beim Auge bricht die Hornhaut das Licht stärker als die Linse. Die Linse stellt auf nah und fern scharf. Weitsichtige junge Menschen können das oft ausgleichen und merken es nur an müden Augen.\n\n**Berufe:** Augenoptik, Fotografie, Feinoptik.\n\n**Fächer verbinden:** Biologie (Auge), Digitale Grundbildung (Recht am eigenen Bild).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Münze liegt am Boden eines Häferls. Du schaust so, dass der Rand sie gerade verdeckt. Jetzt gießt jemand Wasser hinein. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Nichts, der Rand ist ja noch immer im Weg. |\n| B | Die Münze wird sichtbar, obwohl sich nichts bewegt hat. |\n| C | Die Münze schwimmt nach oben. |\n| D | Das Wasser wird zum Spiegel, man sieht sich selbst. |\n\nProbiert es zu dritt aus: eine schaut, eine hält die Münze fest, einer gießt."
+   },
+   {
+    "typ": "text",
+    "titel": "Licht knickt",
+    "text": "**Gieß langsam Wasser hinein und verfolge den Weg des Lichts.**\n\n[[Animation pumuenze]]\n\n[[Klick]]\n\n> Geht Licht **schräg** von Wasser oder Glas in Luft, ändert es an der Grenze seine Richtung. Das heißt **Brechung**.\n\n[[Klick]]\n\nDarum schaut ein Trinkhalm im Glas geknickt aus. Und darum ist das Wasser im Schwimmbad tiefer, als es wirkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sammellinse",
+    "text": "**Eine Linse aus Glas bricht das Licht so, dass es wieder zusammenkommt.** Schieb den Schirm, bis das Bild scharf ist.\n\n[[Animation pulinse]]\n\n[[Klick]]\n\n| Kerze | scharfes Bild |\n| weit weg | [[+]] nahe bei der Linse, klein |\n| nahe | [[+]] weit weg von der Linse, groß |\n\n[[Klick]]\n\n> Eine **Sammellinse** sammelt das Licht eines Leuchtpunkts wieder in **einem Bildpunkt**.\n> Anders als das kleine Loch lässt sie viel Licht durch: Das Bild ist **hell und scharf**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Fenster auf Papier",
+    "text": "**Ihr braucht nur eine Lupe und ein weißes Blatt.** Stellt euch weit weg vom Fenster.\n\n| | So geht es | Beobach­tung |\n| 1 | Haltet das Blatt an die Wand gegenüber vom Fenster und die Lupe davor. | |\n| 2 | Bewegt die Lupe langsam vor und zurück, bis etwas scharf wird. | |\n| 3 | Messt den Abstand zwischen Lupe und Blatt. | |\n| 4 | Haltet die Lupe halb mit der Hand zu. Was ändert sich am Bild? | |\n\n[[Klick]]\n\nBei 4 glauben viele, dass das halbe Bild fehlt.\n\n[[Klick]]\n\nEs bleibt ganz, es wird nur dunkler. Jeder Teil der Linse macht das ganze Bild.\n\n[[Klick]]\n\n**Achtung:** Nie mit der Lupe in die Sonne schauen, und nie Sonnenlicht damit sammeln. Papier kann brennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ln-brech-mc",
+     "pu2-ln-luecke",
+     "pu2-ln-bild-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dein Auge ist eine Kamera",
+    "text": "**Vorne eine Linse, hinten die Netzhaut als Schirm.** Was ist bei Kurzsichtigen anders? Setz ihnen die Brille auf.\n\n[[Animation puauge]]\n\n[[Klick]]\n\n| Kamera | Auge |\n| Linse | [[+]] Augen­linse und Hornhaut |\n| Blende | [[+]] Pupille |\n| Chip | [[+]] Netzhaut |\n\n[[Klick]]\n\n> Wer **kurzsichtig** ist, sieht Nahes gut und braucht eine **Zerstreuungslinse**.\n> Wer **weitsichtig** ist, braucht eine **Sammellinse**.\n\n[[Klick]]\n\nAuch auf der Netzhaut steht das Bild auf dem Kopf. Dein Gehirn dreht es um."
+   },
+   {
+    "typ": "text",
+    "titel": "Optische Geräte",
+    "text": "**Was bringen sie, und was muss man bedenken?**\n\n| Gerät | Nutzen | Risiko |\n| Mikro­skop | [[+]] zeigt Bakterien | [[+]] kaum eines |\n| Glas­faser | [[+]] schnelles Inter­net, Blick in den Magen | [[+]] kaum eines |\n| Handy­kamera | [[+]] Erin­nerungen, Video­anruf | [[+]] Bilder ohne Erlaub­nis |\n| Über­wa­chungs­kamera | [[+]] klärt Straf­taten auf | [[+]] Man wird beob­achtet. |\n\n[[Klick]]\n\n**Redet darüber:** Soll am Schulhof eine Kamera hängen? Jede Gruppe sammelt zwei Gründe dafür und zwei dagegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ln-auge-zuord",
+     "pu2-ln-brille-ein",
+     "pu2-ln-foto-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Brechung | Licht knickt beim Übergang in einen anderen Stoff |\n> | Sammel­linse | sammelt Licht in einem Bildpunkt |\n> | Auge | Linse, Pupille, Netzhaut |\n> | kurz­sichtig | Zerstreu­ungs­linse |\n> | weit­sichtig | Sammel­linse |\n\n**Rückblick:** B war richtig. Zeichne das Häferl mit Wasser und den geknickten Lichtweg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ln-st-mc",
+     "pu2-ln-st-auge-mc",
+     "pu2-ln-st-fisch-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-farben",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Farben und Spektrum",
+  "beschr": "Im roten Licht ist das Blatt schwarz. Farben mischen auf der Bühne, weißes Licht zerlegen mit Prisma und CD. Etwa 135 Minuten.",
+  "thema": "Farben und Spektrum",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Bühne | 25 |\n| Farben mischen, Wassertropfen | 20 |\n| Prisma | 15 |\n| CD und Lampen | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** alte CD, verschiedene Lampen, rotes und grünes Transparentpapier, farbige Gegenstände, Pipette oder Trinkhalm für den Wassertropfen. Ein Prisma für die Klasse.\n\n**Das glauben viele:** „Das Prisma färbt das Licht.“ „Farbe steckt im Gegenstand.“ „Rot und Grün gibt Braun.“ Das gilt für Malfarben, die Licht verschlucken, nicht für Licht.\n\n**Hintergrund:** Die Animation rechnet nur mit drei Farben (Rot, Grün, Blau), so wie ein Display und wie die drei Sorten Zapfen im Auge. Die Banane wird im grünen Licht darum grün. Echte Farben hängen vom ganzen Spektrum ab.\n\n**Fächer verbinden:** Kunst (Mischen von Malfarben dagegenhalten), Biologie (Zapfen im Auge, Rot-Grün-Schwäche).\n\n**Rücksicht:** Rund 8 von 100 Buben und weniger als 1 von 100 Mädchen unterscheiden Rot und Grün schlecht. Farben immer auch benennen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**In einem finsteren Raum leuchtet nur eine rote Lampe. Welche Farbe hat dort ein grünes Blatt?**\n\n| | Meine Vermu­tung |\n| A | grün, denn Blätter sind immer grün |\n| B | rot |\n| C | fast schwarz |\n| D | gelb |\n\nSchreib deinen Buchstaben auf. Gleich kannst du es testen."
+   },
+   {
+    "typ": "text",
+    "titel": "Bühne frei",
+    "text": "**Drei Scheinwerfer, fünf Dinge.** Sag vorher an, welche Farbe jedes Ding haben wird.\n\n[[Animation pufarbe]]\n\n[[Klick]]\n\n| | im weißen Licht | nur rotes Licht |\n| weißes T-Shirt | weiß | [[+]] rot |\n| Tomate | rot | [[+]] rot |\n| Blatt | grün | [[+]] fast schwarz |\n\n[[Klick]]\n\n> Ein **rotes** Ding wirft nur **rotes** Licht zurück und verschluckt den Rest.\n> Eine Farbe sieht man nur, wenn sie im Licht auch **enthalten** ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus Rot und Grün wird Gelb",
+    "text": "**Mischt man farbiges Licht, wird es immer heller.** Probier es auf der Bühne aus, schau dabei auf das weiße T-Shirt.\n\n| Licht | ergibt |\n| Rot + Grün | [[+]] Gelb |\n| Rot + Blau | [[+]] Magenta (Pink) |\n| Grün + Blau | [[+]] Cyan (Türkis) |\n| Rot + Grün + Blau | [[+]] Weiß |\n\n[[Klick]]\n\n**Versuch:** Setz mit dem Finger einen winzigen Wassertropfen auf ein weißes Handydisplay. Er wirkt wie eine Lupe. Was siehst du?\n\n[[Klick]]\n\nLauter kleine rote, grüne und blaue Punkte. Daraus macht das Display alle Farben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-fa-rot-mc",
+     "pu2-fa-misch-zuord",
+     "pu2-fa-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im weißen Licht?",
+    "text": "**Ein Prisma ist ein dreieckiges Stück Glas. Was macht es mit weißem Licht?** Teste danach rotes und blaues Licht.\n\n[[Animation puprisma]]\n\n[[Klick]]\n\n> Weißes Licht besteht aus **allen Farben**. Zerlegt man es, entsteht das **Spektrum**:\n> Rot, Orange, Gelb, Grün, Blau, Violett.\n\n[[Klick]]\n\nNeben Rot liegt **Infrarot** (spürt man als Wärme), neben Violett **Ultraviolett** (macht Sonnenbrand). Beides können wir nicht sehen. Drück auf „Was ist daneben?“."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Regenbogen von der CD",
+    "text": "**Nehmt eine alte CD und leuchtet darauf.** Vergleicht verschiedene Lampen.\n\n| Licht | Welche Farben sehe ich? |\n| Tageslicht vom Fenster | |\n| LED-Lampe | |\n| Handylampe | |\n| Kerze | |\n\n[[Klick]]\n\n**Regenbogen:** Stell dich mit dem Rücken zur Sonne und sprüh Wasser in die Luft. Was übernimmt die Arbeit des Prismas?\n\n[[Klick]]\n\nDie Wassertropfen. Sie brechen das Sonnenlicht und werfen es zu dir zurück."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-fa-prisma-mc",
+     "pu2-fa-spek-luecke",
+     "pu2-fa-bogen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | weißes Licht | enthält alle Farben |\n> | Spektrum | Rot, Orange, Gelb, Grün, Blau, Violett |\n> | Körper­farbe | Was nicht verschluckt wird, kommt zurück. |\n> | schwarz | verschluckt alles |\n> | weiß | wirft alles zurück |\n> | Display | mischt Rot, Grün und Blau |\n\n**Rückblick:** C war richtig. Warum soll man Gewand vor dem Kauf bei Tageslicht anschauen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-fa-st-mc",
+     "pu2-fa-st-banane-mc",
+     "pu2-fa-st-tv-mc"
     ]
    }
   ]
@@ -4680,7 +5183,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Größe | sagt | Einheit |\n> | Spannung U | wie stark der Antrieb ist | Volt (V) |\n> | Strom­stärke I | wie viel vorbei­fließt | Ampere (A) |\n> | Wider­stand R | wie stark gebremst wird | Ohm (Ω) |\n> Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.\n\n**Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?"
+    "text": "> | Größe | sagt | Einheit |\n> | Span­nung U | Wie stark ist der An­trieb? | Volt (V) |\n> | Strom­stärke I | Wie viel fließt? | Am­pere (A) |\n> | Wider­stand R | Wie stark wird ge­bremst? | Ohm (Ω) |\n> Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.\n\n**Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?"
    },
    {
     "typ": "aufgaben",
