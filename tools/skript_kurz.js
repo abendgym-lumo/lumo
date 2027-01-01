@@ -283,7 +283,6 @@ const SK_FOTO = {
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
   'm8-parabel': { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
-  'm8-sinus': { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
   'm8-steigung': { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
   'm8-einheitskreis': { neben: true, ohne: '2. Quadrant' },
   'm8-anzahl': { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },

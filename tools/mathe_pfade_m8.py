@@ -765,9 +765,7 @@ PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
       'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin'], v=9, pkv=5)
 
 # ---------------------------------------------------------------- 7 Vektoren und Geraden (2D und 3D gemeinsam)
-T('Rechnen mit Vektoren', """In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.
-
-**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**
+T('Rechnen mit Vektoren', """**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?** In der Ebene rechnet man gleich, nur mit zwei Koordinaten.
 
 | gesucht | [[+]] Ergebnis |
 | [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |
@@ -805,7 +803,7 @@ T('Punkte und Vektoren', """> **Punkte und Vektoren**
 
 [[Klick]]
 
-Eine Drohne fliegt gerade von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**
+Eine Drohne fliegt von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**
 
 [[Klick]]
 
@@ -870,7 +868,7 @@ if TEILEN:
     A(MT, ['m8-ag-mt-para', 'm8-ag-mt-quadrat'])
     PFAD('vektoren', 'Vektoren',
          'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).',
-         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=13, pkv=7)
+         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=14, pkv=7)
 else:
     A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
 
@@ -1055,6 +1053,7 @@ T('Rechtwinkeliges Dreieck', """**Wie berechnet man eine Seite, wie einen Winkel
 > | gesucht | so geht es |
 > | Seite | sin, cos oder tan anschreiben und umformen |
 > | Winkel | sin⁻¹, cos⁻¹ oder tan⁻¹ |
+> Kein rechtwinkeliges Dreieck zu sehen? **Hilfslinie** einzeichnen.
 > Tiefenwinkel und Höhenwinkel misst man von der **Waagrechten** aus.
 
 [[Klick]]
@@ -1130,7 +1129,7 @@ A('Anwenden: Einheitskreis', ['m8-ag-ek-quadrant'])
 
 T('Sinusfunktion', """**Was ändert sich am Graphen, wenn man r oder ω verändert?**
 
-[[Animation m8-sinus]]
+[[Bild m8-sin-allg]]
 
 [[Klick]]
 
@@ -1139,7 +1138,7 @@ T('Sinusfunktion', """**Was ändert sich am Graphen, wenn man r oder ω verände
 > | Größe | Bedeutung |
 > | r | Amplitude, größter Funktionswert |
 > | ω | Schwingungen in [0; 2π] |
-> | T = [[2π | ω]] | Periode, Dauer einer Schwingung |
+> | T = [[2π | ω]] | Periode: je größer ω, desto kürzer |
 > **Ableitungen:**
 > ~ (sin x)′ = cos x
 > ~ (cos x)′ = −sin x
@@ -1156,12 +1155,12 @@ Ein Pendel braucht für eine Schwingung 3 Sekunden und schlägt 4 cm weit aus. *
 
 f(t) = 4 · sin(2,09 · t), mit t in Sekunden und f(t) in Zentimetern.""")
 
-A('Anwenden: Sinusfunktion', ['m8-fa-sin-param'])
-A(MT, ['m8-fa-mt-sin-ableitung', 'm8-ag-mt-t2-seilbahn'])
+A('Anwenden: Sinusfunktion', ['m8-fa-sin-param', 'm8-fa-sin-allg'])
+A(MT, ['m8-ag-mt-trig-skizze', 'm8-fa-mt-sin-ableitung', 'm8-ag-mt-t2-seilbahn'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).',
-     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-fa-pk-sin-tangente', 'm8-ag-pk-warte',
-      'm8-fa-pk-sin-param'], v=10, pkv=4)
+     ['m-trig-tan', 'm8-ag-trig-damm', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-fa-pk-sin-tangente', 'm8-ag-pk-warte',
+      'm8-fa-pk-sin-param'], v=12, pkv=5)
 
 # ---------------------------------------------------------------- 9 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000, 'neben': True,

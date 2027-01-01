@@ -9628,7 +9628,7 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 13,
+  "v": 14,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
@@ -9636,12 +9636,12 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
+    "text": "**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?** In der Ebene rechnet man gleich, nur mit zwei Koordinaten.\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
    },
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel | Zeichnung |\n> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |\n> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |\n\n[[Klick]]\n\nEine Drohne fliegt gerade von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang, die Mitte ist der Punkt (2 | 1 | 2,5)."
+    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel | Zeichnung |\n> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |\n> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |\n\n[[Klick]]\n\nEine Drohne fliegt von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang, die Mitte ist der Punkt (2 | 1 | 2,5)."
    },
    {
     "typ": "text",
@@ -9735,7 +9735,7 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 10,
+  "v": 12,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).",
@@ -9743,7 +9743,7 @@
    {
     "typ": "text",
     "titel": "Rechtwinkeliges Dreieck",
-    "text": "**Wie berechnet man eine Seite, wie einen Winkel?**\n\n[[Bild tr-ueberblick]]\n\n[[Klick]]\n\n> **Rechtwinkeliges Dreieck**\n> | gesucht | so geht es |\n> | Seite | sin, cos oder tan anschreiben und umformen |\n> | Winkel | sin⁻¹, cos⁻¹ oder tan⁻¹ |\n> Tiefenwinkel und Höhenwinkel misst man von der **Waagrechten** aus.\n\n[[Klick]]\n\nEin Zelt wird mit einer 2,5 m langen Schnur abgespannt. Sie bildet mit dem Boden einen Winkel von 40°. **Wie weit vom Fuß der Zeltstange steckt der Hering?**\n\n[[Klick]]\n\nGegeben ist die Hypotenuse, gesucht die Ankathete von 40°:\n\n~ cos 40° = [[x | 2,5]] | · 2,5\n~ 2,5 · cos 40° = x\n~ x ≈ 1,92\n\nDer Hering steckt etwa 1,92 m vom Fuß der Zeltstange entfernt."
+    "text": "**Wie berechnet man eine Seite, wie einen Winkel?**\n\n[[Bild tr-ueberblick]]\n\n[[Klick]]\n\n> **Rechtwinkeliges Dreieck**\n> | gesucht | so geht es |\n> | Seite | sin, cos oder tan anschreiben und umformen |\n> | Winkel | sin⁻¹, cos⁻¹ oder tan⁻¹ |\n> Kein rechtwinkeliges Dreieck zu sehen? **Hilfslinie** einzeichnen.\n> Tiefenwinkel und Höhenwinkel misst man von der **Waagrechten** aus.\n\n[[Klick]]\n\nEin Zelt wird mit einer 2,5 m langen Schnur abgespannt. Sie bildet mit dem Boden einen Winkel von 40°. **Wie weit vom Fuß der Zeltstange steckt der Hering?**\n\n[[Klick]]\n\nGegeben ist die Hypotenuse, gesucht die Ankathete von 40°:\n\n~ cos 40° = [[x | 2,5]] | · 2,5\n~ 2,5 · cos 40° = x\n~ x ≈ 1,92\n\nDer Hering steckt etwa 1,92 m vom Fuß der Zeltstange entfernt."
    },
    {
     "typ": "text",
@@ -9773,19 +9773,21 @@
    {
     "typ": "text",
     "titel": "Sinusfunktion",
-    "text": "**Was ändert sich am Graphen, wenn man r oder ω verändert?**\n\n[[Animation m8-sinus]]\n\n[[Klick]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> | Größe | Bedeutung |\n> | r | Amplitude, größter Funktionswert |\n> | ω | Schwingungen in [0; 2π] |\n> | T = [[2π | ω]] | Periode, Dauer einer Schwingung |\n> **Ableitungen:**\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(x) = a · sin(b · x). Dann ist a die Amplitude, und b hat die Rolle von ω.\n\n[[Klick]]\n\nEin Pendel braucht für eine Schwingung 3 Sekunden und schlägt 4 cm weit aus. **Welche Sinusfunktion passt dazu?**\n\n[[Klick]]\n\n~ ω = [[2π | T]] = [[2π | 3]] ≈ 2,09\n\nf(t) = 4 · sin(2,09 · t), mit t in Sekunden und f(t) in Zentimetern."
+    "text": "**Was ändert sich am Graphen, wenn man r oder ω verändert?**\n\n[[Bild m8-sin-allg]]\n\n[[Klick]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> | Größe | Bedeutung |\n> | r | Amplitude, größter Funktionswert |\n> | ω | Schwingungen in [0; 2π] |\n> | T = [[2π | ω]] | Periode: je größer ω, desto kürzer |\n> **Ableitungen:**\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(x) = a · sin(b · x). Dann ist a die Amplitude, und b hat die Rolle von ω.\n\n[[Klick]]\n\nEin Pendel braucht für eine Schwingung 3 Sekunden und schlägt 4 cm weit aus. **Welche Sinusfunktion passt dazu?**\n\n[[Klick]]\n\n~ ω = [[2π | T]] = [[2π | 3]] ≈ 2,09\n\nf(t) = 4 · sin(2,09 · t), mit t in Sekunden und f(t) in Zentimetern."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Sinusfunktion",
     "aufgaben": [
-     "m8-fa-sin-param"
+     "m8-fa-sin-param",
+     "m8-fa-sin-allg"
     ]
    },
    {
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
+     "m8-ag-mt-trig-skizze",
      "m8-fa-mt-sin-ableitung",
      "m8-ag-mt-t2-seilbahn"
     ]

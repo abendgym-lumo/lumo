@@ -164,12 +164,13 @@
  {
   "id": "pk-m8-trigonometrie",
   "m": 8,
-  "v": 4,
+  "v": 5,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Trigonometrie und Sinusfunktion",
   "beschr": "Passt zum Lernpfad „Trigonometrie und Sinusfunktion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-trig-tan",
+   "m8-ag-trig-damm",
    "m8-ag-hue-trig-baum",
    "m8-fa-hue-sin-ableitung",
    "m8-ag-pk-ek-param",
