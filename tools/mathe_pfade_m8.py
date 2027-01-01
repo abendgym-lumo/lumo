@@ -650,8 +650,8 @@ T('Linear oder exponentiell?', """**Was passiert mit dem Funktionswert, wenn x u
 [[Klick]]
 
 > **Linear oder exponentiell?**
-> **Linear:** In gleich langen Schritten kommt immer derselbe Betrag dazu.
-> **Exponentiell:** In gleich langen Schritten wird immer mit demselben Faktor multipliziert.
+> **Linear:** In gleichen Zeiten gleiche absolute Änderung, es kommt immer derselbe Betrag dazu.
+> **Exponentiell:** In gleichen Zeiten gleiche relative Änderung, es wird immer mit demselben Faktor multipliziert.
 
 **Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor.""")
 
@@ -1167,7 +1167,7 @@ g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax'
            'kurven': [{'name': 'P', 'f': '20000+200*x+80*x^2', 'at': 190}, {'p': [[0, 20000], [5, 23000]], 'farbe': ROT, 'strich': '7 5'},
                       {'p': [[0, 20000], [5, 20000], [5, 23000]], 'farbe': GRUEN, 'strich': ''}],
            'marken': [{'x': 2.5, 'y': 20000, 't': 'Δt = 5', 'pos': 'u', 'punkt': False}, {'x': 5, 'y': 21500, 't': 'ΔP', 'pos': 'r', 'punkt': False}]}
-T('Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**
+T('Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie gibt man diese Änderung an?**
 
 [[Grafik 1]]
 
@@ -1177,7 +1177,9 @@ T('Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren
 > | Maß | Formel und Beispiel |
 > | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |
 > | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |
-> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |""", [g_stadt])
+> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |
+> **Lineares Wachstum:** in gleichen Zeiten gleiche absolute Änderung
+> **Exponentielles Wachstum:** in gleichen Zeiten gleiche relative Änderung""", [g_stadt])
 
 A('Anwenden: Änderungsmaße', ['m8-an-ae-zuord'])
 
@@ -1260,7 +1262,7 @@ f′(x) = 12x² + 6 · cos(3x)
 
 [[Klick]]
 
-**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.""")
+**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Die momentane Änderungsrate ist also direkt proportional zum Bestand.""")
 
 A('Anwenden: Ableitungsregeln', ['m8-an-abl-param', 'm8-an-regeln-allg'])
 A(MT, ['m8-an-mt-dq-grenze', 'm8-an-mt-t2-oel'])

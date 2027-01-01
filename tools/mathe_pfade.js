@@ -9534,7 +9534,7 @@
    {
     "typ": "text",
     "titel": "Linear oder exponentiell?",
-    "text": "**Was passiert mit dem Funktionswert, wenn x um 1 oder um 7 größer wird?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Linear:** f(x) = k · x + d\n\n[[Bild m8-tab-lin]]\n\n[[Bild m8-graph-lin]]\n\n[[Spalte]]\n\n**Exponentiell:** f(x) = c · aˣ\n\n[[Bild m8-tab-exp]]\n\n[[Bild m8-graph-exp]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Linear oder exponentiell?**\n> **Linear:** In gleich langen Schritten kommt immer derselbe Betrag dazu.\n> **Exponentiell:** In gleich langen Schritten wird immer mit demselben Faktor multipliziert.\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor."
+    "text": "**Was passiert mit dem Funktionswert, wenn x um 1 oder um 7 größer wird?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Linear:** f(x) = k · x + d\n\n[[Bild m8-tab-lin]]\n\n[[Bild m8-graph-lin]]\n\n[[Spalte]]\n\n**Exponentiell:** f(x) = c · aˣ\n\n[[Bild m8-tab-exp]]\n\n[[Bild m8-graph-exp]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Linear oder exponentiell?**\n> **Linear:** In gleichen Zeiten gleiche absolute Änderung, es kommt immer derselbe Betrag dazu.\n> **Exponentiell:** In gleichen Zeiten gleiche relative Änderung, es wird immer mit demselben Faktor multipliziert.\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor."
    },
    {
     "typ": "text",
@@ -9805,7 +9805,7 @@
    {
     "typ": "text",
     "titel": "Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Änderungsmaße im Intervall [a; b]**\n> | Maß | Formel und Beispiel |\n> | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie gibt man diese Änderung an?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Änderungsmaße im Intervall [a; b]**\n> | Maß | Formel und Beispiel |\n> | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |\n> **Lineares Wachstum:** in gleichen Zeiten gleiche absolute Änderung\n> **Exponentielles Wachstum:** in gleichen Zeiten gleiche relative Änderung",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -9902,7 +9902,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |\n> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate."
+    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |\n> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Die momentane Änderungsrate ist also direkt proportional zum Bestand."
    },
    {
     "typ": "aufgaben",
