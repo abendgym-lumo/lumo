@@ -10361,7 +10361,7 @@
    {
     "typ": "text",
     "titel": "Grenze gesucht",
-    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
+    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ x) = 0,9\n~ x ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ x₁) = 0,05 ⇒ x₁ ≈ 493,4\n~ P(X ≤ x₂) = 0,95 ⇒ x₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
    },
    {
     "typ": "aufgaben",

@@ -13788,8 +13788,8 @@ BILDER['m8-sva']={w:376,h:170,mw:480,alt:'Pfeildiagramm mit drei Kästchen: Weg 
  /* Grenzen gesucht */
  const gr=(t,m)=>()=>px(t.map(([u,v,o])=>nvFl(130,38,96,112,130+u*38,130+v*38,o)).join('')+nvLi(130,38,96,112,12,248,2.6)+svgL(8,112,252,112,'#444',1.8)+m);
  const K=(z,t)=>svgL(130+z*38,112,130+z*38,112-96*Math.exp(-.5*z*z),gn,2.2)+abT(130+z*38,131,t,{s:17,c:gn});
- BILDER['m8-nv-k']={w:260,h:140,mw:260,alt:'Glockenkurve: Links von der Grenze k liegen 90 % der Fläche, rechts davon 10 %.',svg:gr([[-3.1,1.28,.45]],K(1.28,'k')+abT(130,88,'90 %',{s:17,c:gn})+abT(216,86,'10 %',{s:16,c:'#555'}))};
- BILDER['m8-nv-sym']={w:260,h:140,mw:260,alt:'Glockenkurve: Zwischen den Grenzen k₁ und k₂ liegen 90 % der Fläche, links und rechts davon je 5 %.',svg:gr([[-1.645,1.645,.45]],K(-1.645,'k₁')+K(1.645,'k₂')+abT(130,88,'90 %',{s:17,c:gn})+abT(36,88,'5 %',{s:16,c:'#555'})+abT(224,88,'5 %',{s:16,c:'#555'}))}}
+ BILDER['m8-nv-k']={w:260,h:140,mw:260,alt:'Glockenkurve: Links von der Grenze x liegen 90 % der Fläche, rechts davon 10 %.',svg:gr([[-3.1,1.28,.45]],K(1.28,'x')+abT(130,88,'90 %',{s:17,c:gn})+abT(216,86,'10 %',{s:16,c:'#555'}))};
+ BILDER['m8-nv-sym']={w:260,h:140,mw:260,alt:'Glockenkurve: Zwischen den Grenzen x₁ und x₂ liegen 90 % der Fläche, links und rechts davon je 5 %.',svg:gr([[-1.645,1.645,.45]],K(-1.645,'x₁')+K(1.645,'x₂')+abT(130,88,'90 %',{s:17,c:gn})+abT(36,88,'5 %',{s:16,c:'#555'})+abT(224,88,'5 %',{s:16,c:'#555'}))}}
 /* patch615 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */

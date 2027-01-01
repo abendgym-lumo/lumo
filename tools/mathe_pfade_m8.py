@@ -1905,8 +1905,8 @@ X ~ N(μ = 500; σ = 4)
 
 [[Skizze m8-nv-k]]
 
-~ P(X ≤ k) = 0,9
-~ k ≈ 505,1
+~ P(X ≤ x) = 0,9
+~ x ≈ 505,1
 
 Nur 10 % der Packungen wiegen mehr als 505,1 g.
 
@@ -1916,8 +1916,8 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 
 [[Skizze m8-nv-sym]]
 
-~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4
-~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6
+~ P(X ≤ x₁) = 0,05 ⇒ x₁ ≈ 493,4
+~ P(X ≤ x₂) = 0,95 ⇒ x₂ ≈ 506,6
 
 90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.
 
@@ -1927,8 +1927,8 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 
 > **Technologie: Grenze gesucht**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
-> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
+> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
+> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
 > Immer die Fläche **links** von der Grenze eingeben.""")
 
 A('Anwenden: Technologie', ['m8-ws-nv-ausschuss'])
