@@ -1720,7 +1720,7 @@ A('Anwenden: Faires Spiel', ['m8-ws-mt-fair-param'])
 
 T('Die Binomialverteilung', """> **Binomialverteilung**
 > X zählt die Erfolge bei n unabhängigen Versuchen mit gleicher Erfolgswahrscheinlichkeit p.
-> Dann ist X **binomialverteilt** mit den Parametern n und p. Es gilt die **Bernoulli-Formel**:
+> Dann ist X **binomialverteilt**, kurz **X ~ Bin(n; p)**. Es gilt die **Bernoulli-Formel**:
 > ~ P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]]
 > | Teil | Bedeutung |
 > | [[n über k]] | so viele Möglichkeiten für k Erfolge bei n Versuchen |
@@ -1735,7 +1735,8 @@ Ein Test hat 10 Fragen mit je 4 Antworten, nur eine ist richtig. Jemand kreuzt b
 
 [[Klick]]
 
-Die Anzahl X der richtigen Antworten ist binomialverteilt mit n = 10 und p = 0,25.
+X … Anzahl der richtigen Antworten bei 10 Fragen
+X ~ Bin(n = 10; p = 0,25)
 
 ~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸
 ~ = 45 · 0,25² · 0,75⁸
@@ -1764,7 +1765,8 @@ In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva 
 
 [[Klick]]
 
-X ist binomialverteilt mit n = 8 und p = 0,3.
+X … Anzahl der Gutscheine beim Kauf von 8 Packungen
+X ~ Bin(n = 8; p = 0,3)
 
 ~ P(X ≤ 2) ≈ 0,552
 ~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448
@@ -1785,6 +1787,9 @@ X ist binomialverteilt mit n = 8 und p = 0,3.
 
 [[Klick]]
 
+Jetzt ist n gesucht: X ~ Bin(n; p = 0,3)
+
+~ P(X ≥ 1) ≥ 0,99
 ~ 1 − 0,7ⁿ ≥ 0,99 | − 1
 ~ −0,7ⁿ ≥ −0,01 | · (−1)
 ~ 0,7ⁿ ≤ 0,01 | ln
@@ -1809,7 +1814,7 @@ PFAD('wahrscheinlichkeit', 'Wahrscheinlichkeit und Binomialverteilung',
       'm8-ws-kontext-heuschnupfen', 'm8-ws-tr-flug'], v=4, pkv=3)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
-T('Die Glockenkurve', """> **Normalverteilung mit μ und σ**
+T('Die Glockenkurve', """> **Normalverteilung X ~ N(μ; σ)**
 > ~~
 > symmetrisch zur Geraden x = μ
 > Maximum bei μ
@@ -1851,6 +1856,9 @@ Mehlpackungen wiegen im Mittel 500 g, die Standardabweichung ist 4 g. **Wie viel
 
 [[Klick]]
 
+X … Masse einer Packung in g
+X ~ N(μ = 500; σ = 4)
+
 504 g ist μ + σ. Außerhalb von μ ± σ liegen 100 % − 68,3 % = 31,7 %.
 
 Rechts davon liegt die Hälfte: Etwa 15,9 % der Packungen wiegen mehr als 504 g.""")
@@ -1865,7 +1873,10 @@ T('Wahrscheinlichkeit gesucht', """> **Wahrscheinlichkeit gesucht**
 
 [[Klick]]
 
-Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**
+X … Masse einer Mehlpackung in g
+X ~ N(μ = 500; σ = 4)
+
+**Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**
 
 [[Animation nv8-rechner]]
 
@@ -1881,7 +1892,10 @@ Mehlpackungen: μ = 500 g, σ = 4 g. **Wie wahrscheinlich wiegt eine Packung wen
 > | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |
 > Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.""")
 
-T('Grenze oder σ gesucht', """Mehlpackungen: μ = 500 g, σ = 4 g. **Über welchem Gewicht liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
+T('Grenze oder σ gesucht', """X … Masse einer Mehlpackung in g
+X ~ N(μ = 500; σ = 4)
+
+**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
 
 [[Klick]]
 
@@ -1914,6 +1928,9 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 Die Maschine wird neu eingestellt. μ bleibt 500 g, und nur 1 % der Packungen soll weniger als 495 g wiegen. **Welche Standardabweichung σ braucht es dafür?**
 
 [[Klick]]
+
+X … Masse einer Packung in g
+X ~ N(μ = 500; σ)
 
 ~ P(X ≤ 495) = 0,01
 ~ σ ≈ 2,15
