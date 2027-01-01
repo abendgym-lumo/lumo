@@ -1892,7 +1892,7 @@ X ~ N(μ = 500; σ = 4)
 > | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |
 > Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.""")
 
-T('Grenze oder σ gesucht', """X … Masse einer Mehlpackung in g
+T('Grenze gesucht', """X … Masse einer Mehlpackung in g
 X ~ N(μ = 500; σ = 4)
 
 **Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**
@@ -1925,29 +1925,14 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 
 [[Klick]]
 
-Die Maschine wird neu eingestellt. μ bleibt 500 g, und nur 1 % der Packungen soll weniger als 495 g wiegen. **Welche Standardabweichung σ braucht es dafür?**
-
-[[Klick]]
-
-X … Masse einer Packung in g
-X ~ N(μ = 500; σ)
-
-~ P(X ≤ 495) = 0,01
-~ σ ≈ 2,15
-
-Die Standardabweichung muss auf etwa 2,15 g sinken.
-
-[[Klick]]
-
-> **Technologie: Grenze oder σ gesucht**
+> **Technologie: Grenze gesucht**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
 > | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
-> | σ | NLöse(Normal(500, s, 495) = 0.01, s = 2) | nSolve(normCdf(−∞,495,500,s)=0.01,s) |
 > Immer die Fläche **links** von der Grenze eingeben.""")
 
 A('Anwenden: Technologie', ['m8-ws-nv-ausschuss'])
-A(MT, ['m8-ws-mt-nv-sigma', 'm8-ws-mt-t2-eier'])
+A(MT, ['m8-ws-mt-t2-eier'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Glockenkurve, μ und σ, σ-Regeln, Wahrscheinlichkeiten und Grenzen mit Technologie (WS 3.4, WS 3.5).',
      ['m-nv-sigma', 'm8-ws-nv-param-zuord', 'm8-ws-nv-regeln', 'm8-ws-nv-technik', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-nv-2aus5', 'm8-ws-pk-nv-param', 'm8-ws-nv-tr-becher',

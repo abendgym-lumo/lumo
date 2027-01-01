@@ -10360,8 +10360,8 @@
    },
    {
     "typ": "text",
-    "titel": "Grenze oder σ gesucht",
-    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\nDie Maschine wird neu eingestellt. μ bleibt 500 g, und nur 1 % der Packungen soll weniger als 495 g wiegen. **Welche Standardabweichung σ braucht es dafür?**\n\n[[Klick]]\n\nX … Masse einer Packung in g\nX ~ N(μ = 500; σ)\n\n~ P(X ≤ 495) = 0,01\n~ σ ≈ 2,15\n\nDie Standardabweichung muss auf etwa 2,15 g sinken.\n\n[[Klick]]\n\n> **Technologie: Grenze oder σ gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> | σ | NLöse(Normal(500, s, 495) = 0.01, s = 2) | nSolve(normCdf(−∞,495,500,s)=0.01,s) |\n> Immer die Fläche **links** von der Grenze eingeben."
+    "titel": "Grenze gesucht",
+    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ k₁) = 0,05 ⇒ k₁ ≈ 493,4\n~ P(X ≤ k₂) = 0,95 ⇒ k₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | k₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
    },
    {
     "typ": "aufgaben",
@@ -10374,7 +10374,6 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-mt-nv-sigma",
      "m8-ws-mt-t2-eier"
     ]
    }
