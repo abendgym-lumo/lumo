@@ -1164,5 +1164,90 @@
    "pu4-wt-pk-fell-mc",
    "pu4-wt-pk-topf-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-wind",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Luftdruck und Wind",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Luftdruck und Wind“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-wi-pk-zuord",
+   "pu4-wi-pk-luecke",
+   "pu4-wi-pk-tab",
+   "pu4-wi-pk-hut-mc",
+   "pu4-wi-pk-nacht-mc",
+   "pu4-wi-pk-dose-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-wetter",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Wetter messen, Wetterextreme",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Wetter messen, Wetterextreme“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-wm-pk-ein",
+   "pu4-wm-pk-luecke",
+   "pu4-wm-pk-tab",
+   "pu4-wm-pk-foehn-mc",
+   "pu4-wm-pk-graph-mc",
+   "pu4-wm-pk-auto-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-treibhaus",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Energiehaushalt der Erde, Treibhauseffekt",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Energiehaushalt der Erde, Treibhauseffekt“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-tr-pk-zuord",
+   "pu4-tr-pk-luecke",
+   "pu4-tr-pk-tab",
+   "pu4-tr-pk-venus-mc",
+   "pu4-tr-pk-wolken-mc",
+   "pu4-tr-pk-ozon-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-klimawandel",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Klimawandel: Daten und Ursachen",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Klimawandel: Daten und Ursachen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-kw-pk-zuord",
+   "pu4-kw-pk-luecke",
+   "pu4-kw-pk-tab",
+   "pu4-kw-pk-graph-mc",
+   "pu4-kw-pk-eis-mc",
+   "pu4-kw-pk-profil-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-klimaschutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Klimaschutz: Was bringt wie viel?",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Klimaschutz: Was bringt wie viel?“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-ks-pk-zuord",
+   "pu4-ks-pk-luecke",
+   "pu4-ks-pk-tab",
+   "pu4-ks-pk-graph-mc",
+   "pu4-ks-pk-regional-mc",
+   "pu4-ks-pk-baum-mc"
+  ]
  }
 ]

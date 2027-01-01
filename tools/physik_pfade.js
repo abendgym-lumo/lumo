@@ -5618,7 +5618,7 @@
    {
     "typ": "text",
     "titel": "Temperatur messen",
-    "text": "**Wähle das richtige Messgerät.**\n\n| Gerät | So misst es | Gut für |\n| Flüssigkeits­thermometer | [[+]] Flüssigkeit dehnt sich aus. | [[+]] Zimmer, Wetter |\n| digitales Thermometer | [[+]] Wider­stand ändert sich. | [[+]] Fieber, Küche |\n| Infrarot­thermometer | [[+]] fängt Wärme­strahlung auf. | [[+]] heiße Pfanne, ohne Berühren |\n\n[[Klick]]\n\n**Messt zu dritt:** Wand, Fenster, Heizkörper, Handfläche, Boden. Schätzt immer zuerst."
+    "text": "**Wähle das richtige Messgerät.**\n\n| Gerät | So misst es | Gut für |\n| mit Flüssig­keit | [[+]] Flüssig­keit dehnt sich aus. | [[+]] Zimmer, Wetter |\n| digital | [[+]] Wider­stand ändert sich. | [[+]] Fieber, Küche |\n| Infra­rot | [[+]] fängt Wärme­strahlung auf. | [[+]] heiße Pfanne, ohne Be­rühren |\n\n[[Klick]]\n\n**Messt zu dritt:** Wand, Fenster, Heizkörper, Handfläche, Boden. Schätzt immer zuerst."
    },
    {
     "typ": "aufgaben",
@@ -5784,6 +5784,366 @@
      "pu4-wt-st-mc",
      "pu4-wt-st-sonne-mc",
      "pu4-wt-st-gitter-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-wind",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Luftdruck und Wind",
+  "beschr": "Die Karte, die Wasser hält, die zerdrückte Flasche und die Frage, warum am Strand mittags Wind aufkommt. Etwa 130 Minuten.",
+  "thema": "Wetter und Klima",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Karte und Flasche | 35 |\n| Luftsäule | 15 |\n| Wie Wind entsteht | 20 |\n| Spiel | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Glas mit glattem Rand, Postkarte, Plastikflasche mit Schraubverschluss. Die Lehrkraft gießt das heiße Wasser ein (höchstens 60 °C).\n\n**Das glauben viele:** „Ein Vakuum saugt.“ Es drückt immer die andere Seite. „Wind kommt von den Bäumen.“ „Warme Luft will nach oben.“ Sie wird von der kälteren, dichteren Luft hinaufgedrückt.\n\n**Hintergrund:** Die Druckwerte sind Mittelwerte. In 5500 m Höhe ist etwa die Hälfte erreicht. Auf den Wetterkarten im Fernsehen sind die Werte auf Meereshöhe umgerechnet, darum hat Linz dort auch rund 1013 hPa. Wegen der Erddrehung weht der Wind großräumig nicht direkt von H nach T, sondern wird nach rechts abgelenkt.\n\n**Sicherheit:** Versuch 1 über dem Becken, Glas nicht aus dünnem Material.\n\n**Fächer verbinden:** Geografie (Föhn, Monsun, Passat), Sport (Segeln).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein volles Glas Wasser, eine Postkarte darauf. Man hält die Karte fest, dreht alles um und lässt die Karte los. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Das Wasser rinnt sofort aus. |\n| B | Die Karte klebt am Glas, weil Wasser klebrig ist. |\n| C | Die Luft drückt die Karte von unten an das Glas. |\n| D | Das Wasser wird leichter. |\n\nProbiert es gleich aus, über einem Waschbecken!"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Karte und Flasche",
+    "text": "**Zwei Versuche, eine Erklärung.**\n\n| | So geht es | Beobach­tung |\n| 1 | Glas randvoll füllen, Karte darauf, umdrehen, Hand weg. | |\n| 2 | Plastikflasche mit etwas heißem Wasser (60 °C) ausschwenken, ausleeren, gleich zuschrauben. Kaltes Wasser darüber. | |\n\n[[Klick]]\n\nWarum wird die Flasche zerdrückt?\n\n[[Klick]]\n\nInnen kühlt die Luft ab, der Druck sinkt. Die Luft **außen** drückt jetzt stärker und quetscht die Flasche zusammen.\n\n[[Klick]]\n\n> Luft drückt von **allen Seiten**, auch von unten. Auf jeden Quadratzentimeter drückt sie so stark wie eine Masse von 1 kg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch liegt die Luft?",
+    "text": "**Über dir ist eine Säule aus Luft, viele Kilometer hoch.** Steig mit Mia hinauf. Was passiert mit dem Luftdruck und mit der Chipspackung?\n\n[[Animation puluftdruck]]\n\n[[Klick]]\n\n> Den **Luftdruck** misst man in Hektopascal (hPa). Am Meer sind es rund **1000 hPa**.\n> Je höher man steigt, desto weniger Luft ist darüber: Der Druck **sinkt**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wi-karte-mc",
+     "pu4-wi-luecke",
+     "pu4-wi-hoehe-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie Wind entsteht",
+    "text": "**Ein heißer Tag am Strand.** Von wo weht der Wind? Schätz zuerst, dann drück auf Los. Was ist in der Nacht anders?\n\n[[Animation puseewind]]\n\n[[Klick]]\n\n| am Tag | |\n| 1 | [[+]] Das Land wird schneller heiß als das Meer. |\n| 2 | [[+]] Warme Luft steigt auf, unten sinkt der Druck (T). |\n| 3 | [[+]] Vom höheren Druck (H) strömt Luft nach: Wind! |\n\n[[Klick]]\n\n> **Wind** ist Luft, die vom **hohen** zum **niedrigen** Druck strömt.\n> Der Antrieb ist die Sonne, weil sie nicht überall gleich stark heizt."
+   },
+   {
+    "typ": "text",
+    "titel": "Wohin strömt die Luft?",
+    "text": "**Fünf Bilder.** Zeigt mit dem Arm in die Richtung, bevor ihr antwortet.\n\n[[Animation puwind]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wi-ein",
+     "pu4-wi-wind-mc",
+     "pu4-wi-graph-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Luft­druck | Gewicht der Luft darüber |\n> | am Meer | rund 1000 hPa |\n> | in 5500 m | nur mehr die Hälfte |\n> | warme Luft | steigt auf, unten entsteht ein T |\n> | Wind | strömt von H nach T |\n\n**Rückblick:** C war richtig. Warum trinkt man mit dem Strohhalm eigentlich mit Hilfe der Luft?\n\n[[Klick]]\n\nDu machst im Mund den Druck kleiner. Die Luft außen drückt das Getränk hinauf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wi-st-mc",
+     "pu4-wi-st-ohr-mc",
+     "pu4-wi-st-saug-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-wetter",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Wetter messen, Wetterextreme",
+  "beschr": "Eine Wolke in der Flasche, sechs Messgeräte, ein eigener Regenmesser und was 100 mm Regen bedeuten. Etwa 150 Minuten.",
+  "thema": "Wetter und Klima",
+  "lehr": "**Zeit:** 3 bis 4 Stunden, dazu eine Woche Messen (je 5 Minuten). Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Wolke in der Flasche | 25 |\n| Eine Wolke entsteht | 15 |\n| Messgeräte | 15 |\n| Regenmesser bauen | 25 |\n| Wetterextreme | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** 1,5-Liter-Flasche, warmes Wasser, Streichhölzer (nur Lehrkraft). Für den Regenmesser: gerade Flasche, Schere, Lineal, Klebeband.\n\n**Das glauben viele:** „Wolken sind Dampf.“ „Regen kommt, wenn Wolken zusammenstoßen.“ „Donner macht Regen.“\n\n**Hintergrund:** Trockene Luft kühlt beim Aufsteigen um 1 °C je 100 m ab, in der Wolke nur um etwa 0,6 °C, weil beim Kondensieren Energie frei wird. In der Animation ist das berücksichtigt. Jede Wolke braucht Kondensationskerne (Staub, Salz, Ruß), darum der Rauch. Starkregen: Im September 2024 fielen in Teilen Niederösterreichs über 300 mm in fünf Tagen.\n\n**Aktuell bleiben:** Warnkarte auf warnungen.geosphere.at, am besten an einem Tag mit Warnung öffnen.\n\n**Berufe:** Meteorologie, Flugsicherung, Lawinenwarndienst.\n\n**Fächer verbinden:** Geografie (Wetterkarte), Mathematik (Mittelwert der Woche).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woraus besteht eine Wolke?**\n\n| | Meine Vermu­tung |\n| A | aus Wasserdampf |\n| B | aus Watte oder Rauch |\n| C | aus winzigen Wassertröpfchen und Eiskristallen |\n| D | aus kalter Luft |\n\nUnd warum fällt sie nicht herunter?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wolke in der Flasche",
+    "text": "**Ihr braucht eine große Plastikflasche, etwas warmes Wasser und ein Streichholz (das zündet die Lehrkraft an).**\n\n| | So geht es |\n| 1 | Ein wenig warmes Wasser einfüllen und schütteln. |\n| 2 | Streichholz ausblasen und den Rauch in die Flasche ziehen lassen. Zuschrauben. |\n| 3 | Fest zusammendrücken, ein paar Sekunden halten, dann plötzlich loslassen. |\n\n[[Klick]]\n\nWas seht ihr beim Loslassen?\n\n[[Klick]]\n\nNebel! Die Luft dehnt sich aus, wird dabei kühler, und der Wasserdampf kondensiert an den Rauchteilchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Wolke entsteht",
+    "text": "**In der Natur geht es ohne Zusammendrücken.** Was passiert mit feuchter Luft, die aufsteigt?\n\n[[Animation puwolke]]\n\n[[Klick]]\n\n> Steigende Luft wird **kühler**, etwa **1 °C je 100 m**.\n> Wird sie zu kühl für den Wasserdampf, **kondensiert** er: eine Wolke.\n\n[[Klick]]\n\nUnd warum fällt sie nicht herunter?\n\n[[Klick]]\n\nDie Tröpfchen sind so winzig, dass der Aufwind sie trägt. Erst wenn sie zusammenstoßen und größer werden, regnet es."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wm-wolke-mc",
+     "pu4-wm-luecke",
+     "pu4-wm-hoehe-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sechs Messgeräte",
+    "text": "**Womit misst man was?** Wer es weiß, zeigt auf. Dann tippt jemand.\n\n[[Animation puwstation]]\n\n[[Klick]]\n\n| gemessen wird | Einheit |\n| Temperatur | [[+]] °C |\n| Luft­druck | [[+]] hPa |\n| Luft­feuchtig­keit | [[+]] % |\n| Nieder­schlag | [[+]] mm oder Liter je m² |\n| Windgeschwindigkeit | [[+]] km/h |"
+   },
+   {
+    "typ": "text",
+    "titel": "Baut einen Regenmesser",
+    "text": "**Eine Flasche, eine Schere, ein Lineal.** Messt eine Woche lang, immer zur selben Zeit.\n\n| | So geht es |\n| 1 | Flasche oben abschneiden, den Trichter umgekehrt hineinstecken. |\n| 2 | Unten gerade auffüllen (Steine und Wasser bis zur Nullmarke). |\n| 3 | Lineal außen ankleben und im Freien aufstellen. |\n\n[[Klick]]\n\n| | Mo | Di | Mi | Do | Fr |\n| Regen in mm | | | | | |\n| Temperatur | | | | | |\n| Himmel | | | | | |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn das Wetter extrem wird",
+    "text": "**1 mm Regen klingt wenig. Was bedeutet er?** Schieb den Regler bis 100 mm.\n\n[[Animation puregen]]\n\n[[Klick]]\n\n| Extrem | So schützt du dich |\n| Gewitter | [[+]] ins Haus oder Auto, nie unter einen Baum |\n| Starkregen | [[+]] weg von Bächen, nie in Keller oder Unterführungen |\n| Sturm | [[+]] nicht in den Wald, Fenster zu |\n| Hitze | [[+]] trinken, Schatten, auf Ältere schauen |\n\n[[Klick]]\n\n**Warnfarben** von GeoSphere Austria: Gelb (aufpassen), Orange (gefährlich), Rot (sehr gefährlich)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wm-geraet-zuord",
+     "pu4-wm-regen-tab",
+     "pu4-wm-blitz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Wolke | Tröpfchen und Eiskristalle |\n> | aufstei­gende Luft | wird kühler, 1 °C je 100 m |\n> | Baro­meter | misst den Luft­druck |\n> | Hygro­meter | misst die Luft­feuchtig­keit |\n> | 1 mm Regen | 1 Liter auf 1 m² |\n\n**Rückblick:** C war richtig. Schaut euch heute Abend den Wetterbericht an: Welche der sechs Messgrößen kommen vor?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wm-st-mc",
+     "pu4-wm-st-berg-mc",
+     "pu4-wm-st-karte-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-treibhaus",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Energiehaushalt der Erde, Treibhauseffekt",
+  "beschr": "Warum die Erde warm ist und der Mond nicht: hinein, hinaus und was Treibhausgase dazwischen tun. Etwa 130 Minuten.",
+  "thema": "Wetter und Klima",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Hell und dunkel | 30 |\n| Was macht der Boden? | 15 |\n| Treibhaus­effekt | 20 |\n| Nachspielen | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Lampe (Halogen oder Rotlicht, LED heizt zu wenig), zwei Thermometer, schwarzes und weißes Papier.\n\n**Das glauben viele:** „Der Treibhauseffekt kommt vom Ozonloch.“ „Die Gase sind wie ein Spiegel oder ein Deckel.“ „Der Treibhauseffekt ist nur schlecht.“ Das Ozonloch ist ein anderes Problem (UV-Strahlung).\n\n**Hintergrund:** Die Zahlen „10 hinein“ sind Portionen, nicht Watt. −18 °C ergibt sich, wenn die Erde gleich viel Sonnenlicht zurückwirft wie heute und keine Treibhausgase hätte. Bei verdoppeltem CO₂ nennt der Weltklimarat eine Erwärmung von 2,5 bis 4 °C (wahrscheinlichster Wert 3 °C). Das meiste trägt Wasserdampf bei, seine Menge richtet sich aber nach der Temperatur: Wird es durch CO₂ wärmer, kommt mehr Wasserdampf dazu.\n\n**Modellkritik** ist im Lehrplan verlangt: Nach dem Rollenspiel unbedingt fragen, was daran nicht stimmt.\n\n**Fächer verbinden:** Geografie (Arktis), Biologie (Kohlenstoffkreislauf).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond hat es im Mittel weit unter 0 °C, auf der Erde rund 15 °C. Warum?**\n\n| | Meine Vermu­tung |\n| A | Die Erde ist größer und heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme­strahlung zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Hell und dunkel",
+    "text": "**Ihr braucht eine Lampe, zwei Thermometer, schwarzes und weißes Papier.** Steckt je ein Thermometer in eine gefaltete Papiertasche und leuchtet aus 20 cm Abstand darauf.\n\n| Zeit in min | 0 | 2 | 4 | 6 | 8 |\n| schwarz | | | | | |\n| weiß | | | | | |\n\n[[Klick]]\n\nWas muss bei beiden gleich sein, damit der Versuch fair ist?\n\n[[Klick]]\n\nAbstand zur Lampe, Größe der Taschen, Starttemperatur."
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht der Boden mit dem Licht?",
+    "text": "**Von zehn Portionen Sonnenlicht: Wie viele kommen zurück, wie viele bleiben?** Schätz, bevor du umschaltest.\n\n[[Animation pualbedo]]\n\n[[Klick]]\n\n> Helle Flächen werfen Licht **zurück**, dunkle verschlucken es und werden **warm**.\n\n[[Klick]]\n\nIn der Arktis schmilzt helles Eis, darunter ist dunkles Meer. Was folgt daraus?\n\n[[Klick]]\n\nDas Meer verschluckt mehr Licht, wird wärmer, und noch mehr Eis schmilzt. So etwas heißt Rückkopplung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-tr-hell-ein",
+     "pu4-tr-eis-mc",
+     "pu4-tr-auto-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Treibhauseffekt",
+    "text": "**Die Erde bekommt Licht von der Sonne und gibt Wärmestrahlung ab.** Nimm zuerst alle Treibhausgase weg. Gib dann immer mehr dazu.\n\n[[Animation putreib]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Sonnenlicht kommt durch die Luft und wärmt den Boden. |\n| 2 | [[+]] Der Boden strahlt Infrarot ab. |\n| 3 | [[+]] Treibhaus­gase fangen einen Teil ab und schicken ihn zurück. |\n| 4 | [[+]] Die Erde wird wärmer, bis wieder gleich viel hinausgeht wie hereinkommt. |\n\n[[Klick]]\n\n> Treibhausgase sind zum Beispiel **Wasserdampf**, **CO₂** und **Methan**.\n> Ohne sie hätte die Erde **−18 °C**. Mit mehr davon wird es **wärmer**."
+   },
+   {
+    "typ": "text",
+    "titel": "Spielt es nach",
+    "text": "**Die Klasse wird zur Lufthülle.** Zehn Kinder sind Wärmestrahlung, drei sind CO₂, der Rest schaut zu.\n\n| | Regeln |\n| 1 | Die Strahlung geht vom Boden (Tafel) Richtung Weltall (Rückwand). |\n| 2 | Wer von einem CO₂-Kind berührt wird, dreht sich einmal und geht in die neue Richtung weiter. |\n| 3 | Zählt: Wie viele sind nach 20 Sekunden im Weltall? |\n| 4 | Wiederholt es mit sechs CO₂-Kindern. |\n\n[[Klick]]\n\nWas ist am Spiel richtig, was ist falsch?\n\n[[Klick]]\n\nRichtig: Die Strahlung wird in alle Richtungen weitergeschickt, auch zurück. Falsch: In Wirklichkeit sind es unzählige Teilchen, und sie greifen nicht, sondern nehmen Energie auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-tr-luecke",
+     "pu4-tr-reihe-mc",
+     "pu4-tr-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | herein | sichtbares Licht der Sonne |\n> | hinaus | Infrarot der warmen Erde |\n> | Treib­hausgase | fangen Infrarot ab |\n> | ohne sie | −18 °C |\n> | mehr davon | Es wird wärmer. |\n\n**Rückblick:** B war richtig. Warum ist „Treibhaus“ kein ganz guter Vergleich?\n\n[[Klick]]\n\nEin Glashaus bleibt vor allem warm, weil die warme Luft nicht hinausströmen kann. In der Lufthülle geht es um Strahlung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-tr-st-mc",
+     "pu4-tr-st-gut-mc",
+     "pu4-tr-st-nacht-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-klimawandel",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Klimawandel: Daten und Ursachen",
+  "beschr": "Hitzetage in Linz, Messreihen selbst lesen, Eis im Glas und sechs Behauptungen prüfen. Etwa 150 Minuten.",
+  "thema": "Wetter und Klima",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 9.\n\n| Ablauf | Minuten |\n| Hitzetage schätzen | 10 |\n| Messungen lesen | 20 |\n| Woher kommt es? | 15 |\n| Eis im Glas | 20 (dann 40 warten) |\n| Stimmt das? | 20 |\n| Schlagzeilen | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** zwei gleiche Gläser, Steine, Eiswürfel, wasserfester Stift.\n\n**Quellen (nachgesehen am 1. Jänner 2027):** CO₂: NOAA, Mauna Loa (1960 bis 2020), Weltmittel 2024: 423,9 ppm (WMO). Temperatur je Jahrzehnt: NASA GISTEMP, hier als Unterschied zu den 1880er-Jahren. 2025 war es laut WMO 1,43 °C wärmer als 1850 bis 1900. Österreich: rund 3,1 °C seit 1900 (Zweiter Österreichischer Sachstandsbericht Klimawandel, 2025). Hitzetage Linz: 5 im Mittel 1961 bis 1990, 38 im Jahr 2024 (Klimarückblick Oberösterreich 2024).\n\n**Das glauben viele:** siehe Schritt 7. Nicht beschämen: Wer so einen Satz sagt, hat ihn meist gehört. Immer die Prüffragen stellen lassen.\n\n**Gefühle ernst nehmen:** Das Thema macht manchen Angst. Darum folgt gleich der Lernpfad [[Lernpfad: Klimaschutz: Was bringt wie viel?]].\n\n**Schlagzeile 2** ist erfunden, damit sie nicht veraltet. Den echten Stand gemeinsam auf geosphere.at nachschauen.\n\n**Fächer verbinden:** Geografie, Politische Bildung, Digitale Grundbildung (Quellen prüfen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Wie viele Hitzetage (30 °C oder mehr) hatte Linz früher im Durchschnitt, und wie viele waren es 2024?**\n\n| | früher (1961 bis 1990) | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\nSchau erst dann nach:\n\n[[Animation puhitze]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Was sagen die Messungen?",
+    "text": "**Seit 1958 misst man auf Hawaii das CO₂ in der Luft.** Schieb den Regler Jahr für Jahr weiter.\n\n[[Animation pudaten]]\n\n[[Klick]]\n\n| Lies ab | |\n| CO₂ im Jahr 1960 | [[+]] 317 ppm |\n| CO₂ im Jahr 2024 | [[+]] 424 ppm |\n| wärmer seit den 1880er-Jahren | [[+]] 1,3 °C |\n\n[[Klick]]\n\n> **ppm** heißt „Teilchen je Million“. 424 ppm: Von einer Million Luftteilchen sind 424 CO₂."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt das zusätzliche CO₂?",
+    "text": "**Vor 1850 waren es rund 280 ppm, über Jahrtausende fast gleich.** Was hat sich dann geändert?\n\n[[Klick]]\n\n| Quelle | Beispiele |\n| Kohle, Öl, Gas verbrennen | [[+]] Heizen, Autos, Strom, Industrie |\n| Wälder roden | [[+]] Bäume speichern dann kein CO₂ mehr. |\n| Landwirtschaft | [[+]] Methan von Kühen und Reisfeldern |\n| Zement brennen | [[+]] Beim Brennen von Kalk entsteht CO₂. |\n\n[[Klick]]\n\n> Das Klima hat sich seit 1850 vor allem durch den **Menschen** erwärmt.\n> **Wetter** ist, was heute passiert. **Klima** ist der Durchschnitt über **30 Jahre**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-kw-graph-mc",
+     "pu4-kw-ein",
+     "pu4-kw-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Steigt das Wasser?",
+    "text": "**Zwei gleiche Gläser, in beiden liegen Steine.** Gebt gleich viele Eiswürfel dazu und markiert sofort den Wasserstand.\n\n| | Glas 1 | Glas 2 |\n| Eis | schwimmt im Wasser | liegt auf den Steinen über dem Wasser |\n| steht für | Nordpol | Gletscher, Grönland |\n| Wasser­stand danach | | |\n\n[[Klick]]\n\nWas kommt heraus?\n\n[[Klick]]\n\nIn Glas 1 bleibt der Stand gleich. In Glas 2 steigt er. Nur schmelzendes Eis **an Land** hebt den Meeresspiegel, dazu kommt die Ausdehnung des warmen Wassers."
+   },
+   {
+    "typ": "text",
+    "titel": "Stimmt das?",
+    "text": "**Sechs Sätze, die man oft hört.** Steht auf, wenn ihr glaubt, dass der Satz stimmt.\n\n[[Animation puklimafakt]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Zwei Schlagzeilen prüfen",
+    "text": "**Beide Schlagzeilen sind erfunden. Welche könnte in einer guten Zeitung stehen?**\n\n| | |\n| 1 | „Forscher: Kältester April seit Jahren, Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Prüf­frage | Schlagzeile 1 | Schlagzeile 2 |\n| Wer sagt es? | [[+]] irgendwelche „Forscher“ | [[+]] ein genanntes Institut |\n| Ein Monat oder viele Jahre? | [[+]] ein Monat | [[+]] viele Jahre |\n| Kann ich es nachprüfen? | [[+]] nein | [[+]] ja, auf geosphere.at |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-kw-quelle-mc",
+     "pu4-kw-luecke",
+     "pu4-kw-folge-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | CO₂ | von 280 auf rund 424 ppm |\n> | Erde | etwa 1,4 °C wärmer als um 1850 |\n> | Öster­reich | etwa 3 °C wärmer |\n> | Ursache | vor allem Kohle, Öl und Gas |\n> | Folgen | mehr Hitze, Stark­regen, weniger Eis |\n\n**Rückblick:** C war richtig. Warum erwärmt sich Österreich stärker als die ganze Erde?\n\n[[Klick]]\n\nLand wird schneller warm als das Meer, und in den Alpen geht heller Schnee verloren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-kw-st-mc",
+     "pu4-kw-st-winter-mc",
+     "pu4-kw-st-linie-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-klimaschutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Klimaschutz: Was bringt wie viel?",
+  "beschr": "Die CO₂-Badewanne steuern, große und kleine Brocken unterscheiden, den eigenen Tag auswerten und diskutieren. Etwa 155 Minuten.",
+  "thema": "Wetter und Klima",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen und reihen | 10 |\n| Badewanne | 20 |\n| Was bringt wie viel? | 15 |\n| Drei Ebenen | 15 |\n| Mein Tag | 25 |\n| Vier-Ecken-Diskussion | 25 |\n| Üben | 45 |\n\n**Material:** vier Zettel für die Ecken.\n\n**Zahlen (gerundet, je Person und Jahr):** Verkehr: Umweltbundesamt, Emissionskennzahlen für das Jahr 2024 (Pkw 137 g, Bahn 3 g, Linienbus 40 g, Flugzeug bis 4000 km 248 g je Personenkilometer, mit Zusatzwirkung in großer Höhe). Flug Wien–Mallorca und zurück: 2600 km, also rund 650 kg. Fleisch halbieren: 410 kg (BOKU). Heizung: altes Einfamilienhaus mit vier Personen, Ölkessel gegen Wärmepumpe. Die kleinen Werte (Sackerl, Ladegerät, LED) sind eigene Schätzungen.\n\n**Badewanne:** Die Erwärmung wächst mit der gesamten ausgestoßenen Menge (0,45 °C je 1000 Milliarden Tonnen CO₂, Weltklimarat). Andere Gase sind nicht berücksichtigt. Dass es bei null Ausstoß kaum mehr wärmer wird, ist Stand der Forschung und eine gute Nachricht.\n\n**Ohne Zeigefinger:** Nicht nach dem Lebensstil der Familien fragen. Wer mit dem Auto gebracht wird, hat oft keinen Bus. Darum ist die zweite Ebene so wichtig.\n\n**Berufe:** Energieberatung, Raumplanung, Photovoltaik- und Installationstechnik.\n\n**Fächer verbinden:** Politische Bildung, Geografie, Deutsch (Brief an die Gemeinde).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Mensch möchte sein CO₂ verringern. Was bringt am meisten?**\n\n| | Meine Vermu­tung |\n| A | nie mehr ein Plastiksackerl |\n| B | das Ladegerät immer ausstecken |\n| C | ein Flug nach Mallorca weniger |\n| D | alle Lampen gegen LED tauschen |\n\nReiht alle vier: Was bringt am meisten, was am wenigsten?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Badewanne",
+    "text": "**Die Luft ist wie eine Badewanne: CO₂ rinnt hinein, nur ein Teil rinnt wieder ab.** Schaffst du es, bis 2100 unter 2 °C zu bleiben?\n\n[[Animation puwanne]]\n\n[[Klick]]\n\n| Ausstoß der Welt | Der Pegel |\n| bleibt gleich | [[+]] steigt immer weiter |\n| halbiert sich | [[+]] steigt langsamer |\n| sinkt auf null | [[+]] bleibt stehen |\n\n[[Klick]]\n\n> **Klimaneutral** heißt: nicht mehr CO₂ ausstoßen, als Wälder und Technik wieder aufnehmen.\n> Die EU will das bis **2050** schaffen, Österreich schon bis **2040**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bringt wie viel?",
+    "text": "**Fünf Paare. Was spart mehr?** Schätzt zuerst, dann abstimmen.\n\n[[Animation puspar]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-ks-wanne-mc",
+     "pu4-ks-tab",
+     "pu4-ks-gross-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wer kann was tun?",
+    "text": "**Klimaschutz passiert auf drei Ebenen.** Findet zu jeder Ebene ein eigenes Beispiel.\n\n| Ebene | Beispiel | Wer entscheidet? |\n| ich und meine Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |\n| Gemeinde, Land | [[+]] Radwege, mehr Busse, Schule mit Solar­dach | [[+]] Gemeinderat, Landtag |\n| Welt | [[+]] Pariser Abkommen: deutlich unter 2 °C bleiben | [[+]] die Staaten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Mein Tag in CO₂",
+    "text": "**Schreib einen ganz normalen Tag auf.** Ein Auto verursacht rund 140 g je Kilometer und Person, die Bahn 3 g, ein Linienbus 40 g, das Rad 0 g.\n\n| Weg | Kilometer | womit | CO₂ |\n| zur Schule | 5 km | Auto | [[+]] 700 g |\n| zur Schule | 5 km | Bus | [[+]] 200 g |\n| mein Weg: | | | |\n| mein Weg: | | | |\n\n[[Klick]]\n\nRechnet für die ganze Klasse zusammen. Was könnte sich leicht ändern, was nicht, und warum?"
+   },
+   {
+    "typ": "text",
+    "titel": "Diskussion: Was ist fair?",
+    "text": "**Vier Meinungen. Wo stellst du dich hin?** Jede Ecke des Zimmers ist eine Meinung. Erklärt euch gegenseitig eure Gründe.\n\n| Ecke | Meinung |\n| 1 | „Jeder Mensch soll selbst entscheiden.“ |\n| 2 | „Der Staat soll klare Regeln machen.“ |\n| 3 | „Wer viel ausstößt, soll viel zahlen.“ |\n| 4 | „Zuerst sollen die reichen Länder sparen.“ |\n\n[[Klick]]\n\nWer wechselt nach der Diskussion die Ecke? Welcher Grund hat dich überzeugt?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-ks-ebene-ein",
+     "pu4-ks-weg-tab",
+     "pu4-ks-werbung-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | große Brocken | Heizen, Auto, Flüge, Fleisch |\n> | kleine Brocken | Sackerl, Lade­geräte |\n> | klima­neutral | nicht mehr hinein, als wieder hinaus­geht |\n> | drei Ebenen | ich, Gemeinde, Welt |\n\n**Rückblick:** C war richtig, dann D, A und B. Schreib einen Vorschlag an eure Gemeinde: Was würde vielen gleichzeitig helfen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-ks-st-mc",
+     "pu4-ks-st-halb-mc",
+     "pu4-ks-st-ebene-mc"
     ]
    }
   ]
