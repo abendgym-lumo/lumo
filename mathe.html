@@ -33668,7 +33668,7 @@ const BILDER={
   svg:()=>{let s='';const L=(ox,oy,u)=>[x=>ox+x*u,y=>oy-y*u];
    let [X,Y]=L(22,140,26);s+=svgT(20,22,'Länge',{s:15,b:1});
    s+=svgL(X(0),Y(0),X(4),Y(0),'#888',1.6,'5 4')+svgL(X(4),Y(0),X(4),Y(3),'#888',1.6,'5 4');
-   s+=`<path d="M${f1(X(4)-10)},${f1(Y(0))} v-10 h10" fill="none" stroke="#888" stroke-width="1.2"/>`;
+   s+=rwBogen([X(4),Y(0)],[-17,0],[0,-17],'#555',1.4,1.8);
    s+=vkPf(X,Y,[0,0],[4,3],'#1f4e9e',3);
    s+=svgT(X(2),Y(0)+17,'4',{s:15,c:'#555'})+svgT(X(4)+12,Y(1.5)+5,'3',{s:15,c:'#555',a:'start'})+vkName(X(1.7)-10,Y(1.5)-6,'a',{s:16,c:'#1f4e9e',b:1,a:'end'});
    s+=svgT(20,180,'|',{s:16,a:'start'})+vkName(26,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(38,180,'| = √(4² + 3²)',{s:16,a:'start'})+svgT(38,204,'= 5',{s:16,a:'start'});
@@ -34789,7 +34789,7 @@ function m8Sin(r,om,lauf,satz){const W=372,H=272,ox=34,oy=122,R0=56,T0=150,T=T0/
 /* 20:25: Winkel mit Buchstaben angeben (Carport: a, b, c, d; Damm: a, b, h) */
 function m8Wi(p,q,r,rad,t,c){const u=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);return[x/l,y/l]},a=u(p,q),b=u(p,r),m=[a[0]+b[0],a[1]+b[1]],l=Math.hypot(...m),sw=a[0]*b[1]-a[1]*b[0]>0?1:0;
   return`<path d="M${f1(p[0])},${f1(p[1])} L${f1(p[0]+a[0]*rad)},${f1(p[1]+a[1]*rad)} A${rad},${rad} 0 0 ${sw} ${f1(p[0]+b[0]*rad)},${f1(p[1]+b[1]*rad)} Z" fill="#f6e3b4" stroke="${c}" stroke-width="1.8"/>`+svgT(p[0]+m[0]/l*rad*.64,p[1]+m[1]/l*rad*.64+6,t,{s:18,a:'middle',c,b:1})}
-const m8Li=(p,q,c,w,d)=>svgL(p[0],p[1],q[0],q[1],c,w,d),m8Re=(p,x,y)=>`<path d="M${p[0]+13*x},${p[1]} v${13*y} h${-13*x}" fill="none" stroke="#222" stroke-width="1.5"/>`;
+const m8Li=(p,q,c,w,d)=>svgL(p[0],p[1],q[0],q[1],c,w,d),m8Re=(p,x,y)=>rwBogen(p,[22*x,0],[0,22*y],'#222',1.6,2);
 function m8Carport(){const A=[46,206],B=[276,206],C=[276,48],D=[46,128],t=(x,y,n,c)=>svgT(x,y,n,{s:20,a:'middle',c,b:1});
   return svgL(14,206,312,206,'#777',1.4)+`<path d="M${[A,B,C,D].map(p=>p.join(',')).join(' L')} Z" fill="#eef4fb"/>`+m8Wi(C,D,B,50,'φ','#8a5a00')+m8Re(A,1,-1)+m8Re(B,-1,-1)+m8Li(A,B,LF_B,3.4)+m8Li(A,D,LF_R,3.4)+m8Li(B,C,LF_R,3.4)+m8Li(D,C,LF_G,4.4)+t(161,228,'a',LF_B)+t(30,173,'b',LF_R)+t(294,134,'d',LF_R)+t(152,74,'c',LF_G)}
 function m8Damm(){const A=[18,160],B=[322,160],C=[226,56],D=[114,56],t=(x,y,n,c)=>svgT(x,y,n,{s:20,a:'middle',c,b:1});
