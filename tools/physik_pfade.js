@@ -7451,6 +7451,81 @@
   ]
  },
  {
+  "id": "v-pu4-temperatur-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Temperatur und Teilchen",
+  "beschr": "Drei Schüsseln täuschen die Hand, Teilchen rasen, eine Brücke wird länger. Was Temperatur wirklich ist. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "leicht": "v-pu4-temperatur",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Beim Fühlen sagen alle „Das Metall ist kälter“. Erst das Thermometer überzeugt, darum wirklich beide Stühle messen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Stühle angreifen | 10 |\n| Drei Schüsseln | 25 |\n| Teilchen | 15 |\n| Spiel Temperatur oder Energie | 15 |\n| Brücke, Messgeräte | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** drei Schüsseln, Thermometer, warmes und kaltes Wasser. Dazu ein Infrarot- und ein Fieberthermometer zum Herzeigen.\n\n**Das glauben viele:** „Metall ist von Natur aus kalt.“ „Die Kälte kommt herein.“ „Wolle wärmt.“ „Mehr Wärme heißt höhere Temperatur.“ Die Begriffe Temperatur, innere Energie und Wärme sauber trennen, das verlangt der Lehrplan.\n\n**Hintergrund:** Die Geschwindigkeiten in der Animation stehen im richtigen Verhältnis (Wurzel aus der absoluten Temperatur). Die Brücke: Stahl dehnt sich je Meter und °C um 0,012 mm aus, also 100 m bei 10 °C um 1,2 cm. Der tiefste Punkt liegt genau bei −273,15 °C.\n\n**Sicherheit:** Warmes Wasser höchstens 40 °C. Infrarotthermometer haben oft einen Zielpunkt-Laser, nicht in Augen richten.\n\n**Fächer verbinden:** Chemie (Teilchenmodell), Biologie (Temperatursinn).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Metallstuhl und ein Holzstuhl stehen seit gestern im selben Zimmer. Der Metallstuhl fühlt sich kälter an. Was zeigt das Thermometer?**\n\n| | Ich glaube |\n| A | Der Metallstuhl ist wirklich kälter. |\n| B | Beide haben dieselbe Temperatur. |\n| C | Der Holzstuhl ist kälter. |\n| D | Metall hat keine Temperatur. |\n\nGreif zuerst selbst auf Metall und auf Holz.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| das Teilchen | der winzige Baustein von jedem Stoff |\n| schwingen | hin und her zittern |\n| sich ausdehnen | größer werden |\n| leiten | weitergeben |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Schüsseln",
+    "text": "**Ist deine Hand ein gutes Thermometer?** Füllt drei Schüsseln: kalt, lauwarm und warm (höchstens 40 °C).\n\n| | So geht es |\n| 1 | Linke Hand ins kalte, rechte Hand ins warme Wasser. 1 Minute warten. |\n| 2 | Dann beide Hände ins lauwarme Wasser. |\n| 3 | Was spürt die linke Hand? Was spürt die rechte? |\n\n[[Klick]]\n\n| | Ich spüre |\n| linke Hand | [[+]] warm! |\n| rechte Hand | [[+]] kalt! |\n\n[[Klick]]\n\n> Die Haut ist kein Thermometer. Sie spürt, ob Energie **in die Hand hinein** oder **aus ihr heraus** geht.\n\n[[Klick]]\n\nMetall leitet die Energie schnell aus der Hand weg. Darum fühlt es sich kalt an."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist Temperatur?",
+    "text": "**In jedem Stoff bewegen sich die Teilchen.** Schieb den Regler nach links und nach rechts. Was ändert sich?\n\n[[Animation puteilchen]]\n\n[[Klick]]\n\n| Die Teilchen sind | Der Stoff ist |\n| schnell | [[+]] heiß |\n| langsam | [[+]] kalt |\n\n[[Klick]]\n\n> Die **Temperatur** sagt, wie heftig sich die Teilchen bewegen.\n> Bei **−273 °C** stehen sie praktisch still. Kälter geht es nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur oder Energie?",
+    "text": "**Ein Funke ist viel heißer als eine volle Badewanne. Was hat mehr Energie?**\n\n[[Animation puheiss]]\n\n[[Klick]]\n\n> **Temperatur:** Wie schnell sind die Teilchen?\n> **Innere Energie:** Wie schnell sind sie **und wie viele** sind es?\n\n[[Klick]]\n\n**Wärme** geht von selbst immer vom Heißen zum Kalten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-tp-hand-mc-l",
+     "pu4-tp-luecke-l",
+     "pu4-tp-energie-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum Brücken Lücken haben",
+    "text": "**Wird etwas warm, brauchen die Teilchen mehr Platz.** Was macht dann eine lange Brücke?\n\n[[Animation puausdehn]]\n\n[[Klick]]\n\n> Fast alle Stoffe **dehnen sich aus**, wenn sie wärmer werden.\n\n[[Klick]]\n\n**Trick für daheim:** Geht ein Schraubdeckel nicht auf? Lass heißes Wasser darüberrinnen. Der Deckel wird ein wenig größer."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur messen",
+    "text": "**Welches Thermometer nimmst du?**\n\n| Thermometer | Gut für |\n| mit Flüssigkeit | [[+]] Zimmer und Wetter |\n| digital | [[+]] Fieber und Küche |\n| Infrarot | [[+]] heiße Pfanne, ohne sie zu berühren |\n\n[[Klick]]\n\n**Messt zu dritt:** Wand, Fenster, Heizkörper. Schätzt immer zuerst: „Ich schätze … Grad.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-tp-bruecke-tab-l",
+     "pu4-tp-geraet-zuord-l",
+     "pu4-tp-null-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Temperatur | Wie schnell sind die Teilchen? |\n> | innere Energie | Energie aller Teilchen zusammen |\n> | Wärme | geht vom Heißen zum Kalten |\n> | tiefste Temperatur | −273 °C |\n> | Ausdehnung | wärmer braucht mehr Platz |\n\n**Rückblick:** B war richtig. Ergänze: „Metall fühlt sich kalt an, weil es die Energie …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-tp-st-mc-l",
+     "pu4-tp-st-fliese-mc-l",
+     "pu4-tp-st-mische-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-schmelzen",
   "sek": 1,
   "m": 4,
@@ -7525,6 +7600,81 @@
   ]
  },
  {
+  "id": "v-pu4-schmelzen-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Schmelzen und Verdampfen",
+  "beschr": "Die Platte heizt, aber die Temperatur bleibt stehen. Warum? Mit Eisversuch, Teilchen und Alltagsspiel. Etwa 145 Minuten.",
+  "thema": "Wärmelehre",
+  "leicht": "v-pu4-schmelzen",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Der Dampf über dem Topf ist unsichtbar. Was man weiß sieht, sind schon wieder kleine Wassertropfen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Zustände | 15 |\n| Eis erwärmen, Diagramm | 40 |\n| Temperatur macht Pause | 15 |\n| Spiel und Verdunsten | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Glas, zerkleinertes Eis, Schüssel mit warmem Wasser (40 °C), Thermometer, Uhr. Rühren ist wichtig, sonst misst man an einer Stelle mehr als 0 °C.\n\n**Das glauben viele:** „Der weiße Nebel über dem Topf ist Dampf.“ Nebel sind schon wieder Tröpfchen, Dampf ist unsichtbar. „In den Blasen ist Luft.“ Beim Sieden ist es Wasserdampf. „Mehr Hitze, höhere Siedetemperatur.“\n\n**Hintergrund:** In der Animation heizt die Platte mit 1000 W und ohne Verluste. Eis erwärmen (20 °C) 42 kJ, schmelzen 334 kJ, auf 100 °C erwärmen 419 kJ, verdampfen 2257 kJ. 100 °C gilt auf Meereshöhe, am Großglockner (3798 m) siedet Wasser schon bei etwa 88 °C.\n\n**Sicherheit:** Kein Versuch mit siedendem Wasser in Schülerhand.\n\n**Fächer verbinden:** Chemie (Aggregatzustände), Geografie (Stadtklima).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Nudelwasser kocht schon. Du drehst die Platte noch höher auf. Was passiert mit der Temperatur?**\n\n| | Ich glaube |\n| A | Sie steigt auf 120 °C. |\n| B | Sie bleibt bei 100 °C. |\n| C | Sie sinkt. |\n| D | Sie steigt langsam immer weiter. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| fest | wie Eis |\n| flüssig | wie Wasser |\n| gasförmig | wie Dampf |\n| sieden | kochen |\n| verdunsten | langsam verdampfen, ohne zu kochen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Fest, flüssig, gasförmig",
+    "text": "**Eis, Wasser und Dampf: Es sind immer dieselben Teilchen.** Schalte um.\n\n[[Animation puzustand]]\n\n[[Klick]]\n\n| Übergang | heißt |\n| fest → flüssig | [[+]] schmelzen |\n| flüssig → fest | [[+]] erstarren |\n| flüssig → gasförmig | [[+]] verdampfen |\n| gasförmig → flüssig | [[+]] kondensieren |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eis erwärmen",
+    "text": "**Ihr braucht ein Glas mit viel Eis und wenig Wasser und ein Thermometer.** Stellt es in warmes Wasser. Rührt immer um.\n\n| Zeit in min | 0 | 2 | 4 | 6 |\n| Temperatur in °C | | | | |\n\n[[Klick]]\n\nWas fällt euch auf? Ergänzt: „Solange Eis im Glas ist, zeigt das Thermometer ungefähr … Grad.“\n\n[[Klick]]\n\nEs bleibt nahe bei **0 °C**. Erst wenn das Eis weg ist, wird es wärmer."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Temperatur macht Pause",
+    "text": "**1 kg Eis kommt auf die Herdplatte.** Zeig mit dem Finger: Wie verläuft die Temperatur?\n\n[[Animation puschmelz]]\n\n[[Klick]]\n\n> Beim **Schmelzen** und beim **Sieden** bleibt die Temperatur stehen.\n> Die Energie **trennt** dann die Teilchen voneinander.\n\n[[Klick]]\n\n| Wasser | bei |\n| schmilzt | [[+]] 0 °C |\n| siedet | [[+]] 100 °C |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sm-teilchen-zuord-l",
+     "pu4-sm-kurve-mc-l",
+     "pu4-sm-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert hier?",
+    "text": "**Fünf Bilder.** Zeigt mit den Fingern: 1 schmelzen, 2 erstarren, 3 verdampfen, 4 kondensieren.\n\n[[Animation puphasen]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Schwitzen kühlt",
+    "text": "**Gib einen Tropfen Wasser auf die Hand und blas darüber.** Was spürst du?\n\n[[Klick]]\n\n> Beim **Verdunsten** nimmt das Wasser Energie mit. Deine Haut wird kühler.\n\n[[Klick]]\n\n| | Darum |\n| Schwitzen | [[+]] Der Schweiß verdunstet und kühlt dich. |\n| nasser Bade­anzug im Wind | [[+]] Viel Wasser verdunstet, dir wird kalt. |\n| Bäume in der Stadt | [[+]] Sie verdunsten Wasser und kühlen die Straße. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sm-ein-l",
+     "pu4-sm-dampf-mc-l",
+     "pu4-sm-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | fest | Teilchen am festen Platz |\n> | flüssig | gleiten aneinander vorbei |\n> | gasförmig | fliegen frei |\n> | schmelzen, verdampfen | braucht Energie |\n> | erstarren, kondensieren | gibt Energie ab |\n> | währenddessen | Die Temperatur bleibt gleich. |\n\n**Rückblick:** B war richtig. Tipp für daheim: Dreh die Platte zurück, sobald das Wasser kocht. Die Nudeln brauchen gleich lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sm-st-mc-l",
+     "pu4-sm-st-eis-mc-l",
+     "pu4-sm-st-brille-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-waerme",
   "sek": 1,
   "m": 4,
@@ -7594,6 +7744,76 @@
   ]
  },
  {
+  "id": "v-pu4-waerme-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Wie Wärme übertragen wird",
+  "beschr": "Warum ein Wollpullover Eis kalt hält: Leitung, Strömung, Strahlung und ein Haus, das ihr selbst dämmt. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "leicht": "v-pu4-waerme",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Der Pullover wärmt“ steckt tief in der Sprache. Den Satz „Der Pullover bremst die Wärme“ oft laut sagen lassen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drei Wege | 20 |\n| Drei Löffel | 35 |\n| Thermoskanne | 15 |\n| Haus dämmen | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** hohes Glas, heißes Wasser (höchstens 60 °C, die Lehrkraft gießt ein), drei Löffel aus verschiedenen Stoffen, Butter, drei Erbsen, Uhr. Der Versuch zum Rückblick geht auch wirklich: zwei Eiswürfel, einer in Alufolie, einer in Wolle.\n\n**Variablen kontrollieren** ist eine Grundfertigkeit im Lehrplan: nur eine Größe ändern, alles andere gleich lassen. In Schritt 3 die Klasse selbst darauf kommen lassen.\n\n**Hintergrund:** Die Stäbe der Animation sind 15 cm hoch und dick, die Abkühlung an der Luft ist nicht berücksichtigt. Zahlen: Kupfer leitet etwa 9-mal so gut wie Stahl und etwa 700-mal so gut wie Wasser. Das Beispielhaus ist mit gerundeten Werten erfunden, die Größenordnung passt für unsanierte Einfamilienhäuser. Lüften ist weggelassen.\n\n**Klima (fächerübergreifend):** Heizen ist ein großer Teil des Energieverbrauchs im Haushalt, siehe [[Lernpfad: Klimaschutz: Was bringt wie viel?]].\n\n**Berufe:** Energieberatung, Installations- und Gebäudetechnik, Bauphysik.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Dein Eis soll im heißen Auto lange kalt bleiben. Worin wickelst du es ein?**\n\n| | Ich glaube |\n| A | in Alufolie |\n| B | in einen dicken Wollpullover |\n| C | in nichts |\n| D | in ein nasses Papier |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Leitung | Wärme geht von Teilchen zu Teilchen. |\n| die Strömung | Warme Luft oder warmes Wasser wandert. |\n| die Strahlung | Energie reist ohne Teilchen, wie von der Sonne. |\n| dämmen | Wärme bremsen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Wege der Wärme",
+    "text": "**Wärme kommt auf drei Arten von einem Ort zum anderen.** Was bewegt sich?\n\n[[Animation puwaerme]]\n\n[[Klick]]\n\n> | Weg | Was passiert? |\n> | Leitung | Teilchen stoßen ihre Nachbarn an. |\n> | Strömung | Warme Teilchen wandern mit. |\n> | Strahlung | Energie reist ohne Teilchen. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Löffel",
+    "text": "**Stellt einen Löffel aus Metall, einen aus Plastik und einen aus Holz in heißes Wasser (60 °C).** Klebt oben mit Butter eine Erbse an. Welche fällt zuerst?\n\n[[Animation puwleiter]]\n\n[[Klick]]\n\n| | leitet Wärme |\n| Metall | [[+]] gut |\n| Holz | [[+]] schlecht |\n| Plastik | [[+]] schlecht |\n| Luft | [[+]] sehr schlecht |\n\n[[Klick]]\n\nErgänzt: „Der Griff einer Pfanne ist aus Holz oder Plastik, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wt-weg-ein-l",
+     "pu4-wt-luecke-l",
+     "pu4-wt-fair-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Thermoskanne",
+    "text": "**Die Thermoskanne hält den Tee heiß.** Was bremst welchen Weg?\n\n| Teil | bremst |\n| leerer Raum zwischen zwei Wänden | [[+]] Leitung und Strömung |\n| Wand wie ein Spiegel | [[+]] Strahlung |\n| Deckel | [[+]] Strömung |\n\n[[Klick]]\n\nHält sie auch Eistee kalt?\n\n[[Klick]]\n\nJa. Sie bremst die Wärme in beide Richtungen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Haus dämmen",
+    "text": "**Ein altes Haus verliert viel Wärme.** Ihr habt nur Geld für zwei Dinge. Was wählt ihr?\n\n[[Animation puhausw]]\n\n[[Klick]]\n\n> **Dämmen** heißt: Wärme bremsen. Die meisten Dämmstoffe halten **Luft** fest, denn ruhende Luft leitet sehr schlecht.\n\n[[Klick]]\n\n**Richtig lüften:** Fenster 5 Minuten ganz auf, dann zu. Die Luft ist neu, und die Wände bleiben warm."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wt-haus-tab-l",
+     "pu4-wt-pullover-mc-l",
+     "pu4-wt-heiz-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Weg | Beispiel | Bremse |\n> | Leitung | Löffel in der Suppe | Holz, Luft |\n> | Strö­mung | Luft über dem Heiz­körper | Deckel |\n> | Strah­lung | Sonne, Lager­feuer | Spiegel |\n\n**Rückblick:** B war richtig. Ergänze: „Der Pullover macht nichts warm. Er … die Wärme.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wt-st-mc-l",
+     "pu4-wt-st-sonne-mc-l",
+     "pu4-wt-st-gitter-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-wind",
   "sek": 1,
   "m": 4,
@@ -7658,6 +7878,76 @@
      "pu4-wi-st-mc",
      "pu4-wi-st-ohr-mc",
      "pu4-wi-st-saug-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-wind-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Luftdruck und Wind",
+  "beschr": "Die Karte, die Wasser hält, die zerdrückte Flasche und die Frage, warum am Strand mittags Wind aufkommt. Etwa 130 Minuten.",
+  "thema": "Wetter und Klima",
+  "leicht": "v-pu4-wind",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Saugen“ erklärt nichts. Immer fragen: „Wer drückt stärker, die Luft innen oder die Luft außen?“\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Karte und Flasche | 35 |\n| Luftsäule | 15 |\n| Wie Wind entsteht | 20 |\n| Spiel | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Glas mit glattem Rand, Postkarte, Plastikflasche mit Schraubverschluss. Die Lehrkraft gießt das heiße Wasser ein (höchstens 60 °C).\n\n**Das glauben viele:** „Ein Vakuum saugt.“ Es drückt immer die andere Seite. „Wind kommt von den Bäumen.“ „Warme Luft will nach oben.“ Sie wird von der kälteren, dichteren Luft hinaufgedrückt.\n\n**Hintergrund:** Die Druckwerte sind Mittelwerte. In 5500 m Höhe ist etwa die Hälfte erreicht. Auf den Wetterkarten im Fernsehen sind die Werte auf Meereshöhe umgerechnet, darum hat Linz dort auch rund 1013 hPa. Wegen der Erddrehung weht der Wind großräumig nicht direkt von H nach T, sondern wird nach rechts abgelenkt.\n\n**Sicherheit:** Versuch 1 über dem Becken, Glas nicht aus dünnem Material.\n\n**Fächer verbinden:** Geografie (Föhn, Monsun, Passat), Sport (Segeln).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein volles Glas Wasser, eine Postkarte darauf. Man dreht das Glas um und lässt die Karte los. Was passiert?**\n\n| | Ich glaube |\n| A | Das Wasser rinnt sofort aus. |\n| B | Die Karte klebt am Glas. |\n| C | Die Luft drückt die Karte von unten an das Glas. |\n| D | Das Wasser wird leichter. |\n\nProbiert es gleich aus, über einem Waschbecken!\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Luft­druck | So stark drückt die Luft. |\n| aufsteigen | nach oben gehen |\n| strömen | fließen |\n| sinken | weniger werden, nach unten gehen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Karte und Flasche",
+    "text": "**Was macht die Luft mit einer Flasche?**\n\n| | So geht es |\n| 1 | Etwas heißes Wasser (60 °C) in eine Plastikflasche geben und schwenken. |\n| 2 | Ausleeren und gleich zuschrauben. |\n| 3 | Kaltes Wasser darüberlaufen lassen. |\n\n[[Klick]]\n\nDie Flasche wird zerdrückt! Innen ist jetzt weniger Druck. Die Luft **außen** drückt stärker.\n\n[[Klick]]\n\n> Luft drückt von **allen Seiten**, auch von unten."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch liegt die Luft?",
+    "text": "**Über dir ist sehr viel Luft.** Steig mit Mia auf den Berg. Was macht die Chipspackung?\n\n[[Animation puluftdruck]]\n\n[[Klick]]\n\n| | Luft­druck |\n| am Meer | [[+]] hoch, rund 1000 hPa |\n| am Berg | [[+]] kleiner |\n\n[[Klick]]\n\n> Den **Luftdruck** misst man in Hektopascal (hPa).\n> Je höher man steigt, desto weniger Luft ist darüber: Der Druck **sinkt**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wi-karte-mc-l",
+     "pu4-wi-luecke-l",
+     "pu4-wi-hoehe-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie Wind entsteht",
+    "text": "**Ein heißer Tag am Strand.** Von wo weht der Wind? Schätz zuerst, dann drück auf Los.\n\n[[Animation puseewind]]\n\n[[Klick]]\n\n| | am Tag |\n| 1 | [[+]] Das Land wird schnell heiß. |\n| 2 | [[+]] Warme Luft steigt auf. |\n| 3 | [[+]] Vom Meer strömt Luft nach: Wind! |\n\n[[Klick]]\n\n> **Wind** ist Luft, die vom **hohen** zum **niedrigen** Druck strömt."
+   },
+   {
+    "typ": "text",
+    "titel": "Wohin strömt die Luft?",
+    "text": "**Fünf Bilder.** Zeigt mit dem Arm, wohin die Luft strömt.\n\n[[Animation puwind]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wi-ein-l",
+     "pu4-wi-wind-mc-l",
+     "pu4-wi-graph-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Luft­druck | Gewicht der Luft darüber |\n> | am Meer | rund 1000 hPa |\n> | am Berg | kleiner |\n> | warme Luft | steigt auf |\n> | Wind | strömt vom hohen zum niedrigen Druck |\n\n**Rückblick:** C war richtig. Zeichne das Glas mit der Karte. Zeichne Pfeile: So drückt die Luft."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wi-st-mc-l",
+     "pu4-wi-st-ohr-mc-l",
+     "pu4-wi-st-saug-mc-l"
     ]
    }
   ]
@@ -7737,6 +8027,81 @@
   ]
  },
  {
+  "id": "v-pu4-wetter-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Wetter messen, Wetterextreme",
+  "beschr": "Eine Wolke in der Flasche, sechs Messgeräte, ein eigener Regenmesser und was 100 mm Regen bedeuten. Etwa 150 Minuten.",
+  "thema": "Wetter und Klima",
+  "leicht": "v-pu4-wetter",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Wasserdampf ist unsichtbar. Alles, was man weiß sieht (Wolke, Nebel, Atem im Winter), sind schon Tropfen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden, dazu eine Woche Messen (je 5 Minuten). Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Wolke in der Flasche | 25 |\n| Eine Wolke entsteht | 15 |\n| Messgeräte | 15 |\n| Regenmesser bauen | 25 |\n| Wetterextreme | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** 1,5-Liter-Flasche, warmes Wasser, Streichhölzer (nur Lehrkraft). Für den Regenmesser: gerade Flasche, Schere, Lineal, Klebeband.\n\n**Das glauben viele:** „Wolken sind Dampf.“ „Regen kommt, wenn Wolken zusammenstoßen.“ „Donner macht Regen.“\n\n**Hintergrund:** Trockene Luft kühlt beim Aufsteigen um 1 °C je 100 m ab, in der Wolke nur um etwa 0,6 °C, weil beim Kondensieren Energie frei wird. In der Animation ist das berücksichtigt. Jede Wolke braucht Kondensationskerne (Staub, Salz, Ruß), darum der Rauch. Starkregen: Im September 2024 fielen in Teilen Niederösterreichs über 300 mm in fünf Tagen.\n\n**Aktuell bleiben:** Warnkarte auf warnungen.geosphere.at, am besten an einem Tag mit Warnung öffnen.\n\n**Berufe:** Meteorologie, Flugsicherung, Lawinenwarndienst.\n\n**Fächer verbinden:** Geografie (Wetterkarte), Mathematik (Mittelwert der Woche).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woraus ist eine Wolke?**\n\n| | Ich glaube |\n| A | aus Wasserdampf |\n| B | aus Watte oder Rauch |\n| C | aus winzigen Wassertropfen und Eis |\n| D | aus kalter Luft |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Wasserdampf | unsichtbares Wasser in der Luft |\n| kondensieren | Dampf wird wieder zu Wasser. |\n| der Nieder­schlag | Regen, Schnee, Hagel |\n| extrem | viel stärker als normal |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wolke in der Flasche",
+    "text": "**Wir machen eine Wolke in der Flasche.** Das Streichholz nimmt nur die Lehrkraft.\n\n| | So geht es |\n| 1 | Warmes Wasser in eine große Plastikflasche geben und schütteln. |\n| 2 | Ein wenig Rauch vom Streichholz hinein. Zuschrauben. |\n| 3 | Fest drücken, dann plötzlich loslassen. |\n\n[[Klick]]\n\nNebel! Beim Loslassen wird die Luft **kühler**. Aus Wasserdampf werden kleine **Tropfen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Wolke entsteht",
+    "text": "**Was passiert mit feuchter Luft, die aufsteigt?**\n\n[[Animation puwolke]]\n\n[[Klick]]\n\n> Steigende Luft wird **kühler**, etwa **1 °C je 100 m**.\n> Wird sie zu kühl für den Wasserdampf, **kondensiert** er: eine Wolke.\n\n[[Klick]]\n\nWarum fällt die Wolke nicht herunter?\n\n[[Klick]]\n\nDie Tropfen sind winzig. Die Luft, die aufsteigt, trägt sie. Werden sie größer, regnet es."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wm-wolke-mc-l",
+     "pu4-wm-luecke-l",
+     "pu4-wm-hoehe-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sechs Messgeräte",
+    "text": "**Womit misst man was?** Wer es weiß, zeigt auf.\n\n[[Animation puwstation]]\n\n[[Klick]]\n\n| Wir messen | Einheit |\n| Temperatur | [[+]] °C |\n| Luft­druck | [[+]] hPa |\n| Regen | [[+]] mm |\n| Wind | [[+]] km/h |"
+   },
+   {
+    "typ": "text",
+    "titel": "Baut einen Regenmesser",
+    "text": "**Baut einen Regenmesser aus einer Plastikflasche.**\n\n| | So geht es |\n| 1 | Flasche oben abschneiden. Den Trichter verkehrt hineinstecken. |\n| 2 | Steine hinein. Wasser bis zu einem Strich füllen: Das ist null. |\n| 3 | Lineal außen ankleben. Ins Freie stellen. |\n\n[[Klick]]\n\n| | Mo | Di | Mi | Do | Fr |\n| Regen in mm | | | | | |\n| Himmel | | | | | |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn das Wetter extrem wird",
+    "text": "**1 mm Regen klingt wenig.** Schieb den Regler bis 100 mm.\n\n[[Animation puregen]]\n\n[[Klick]]\n\n| Gefahr | Was tun? |\n| Gewitter | [[+]] ins Haus oder ins Auto, nie unter einen Baum |\n| viel Regen | [[+]] weg vom Bach, nicht in den Keller |\n| Sturm | [[+]] nicht in den Wald |\n| Hitze | [[+]] trinken, in den Schatten |\n\n[[Klick]]\n\n**Warnfarben:** Gelb (aufpassen), Orange (gefährlich), Rot (sehr gefährlich)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wm-geraet-zuord-l",
+     "pu4-wm-regen-tab-l",
+     "pu4-wm-blitz-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Wolke | Tröpfchen und Eiskristalle |\n> | aufsteigende Luft | wird kühler, 1 °C je 100 m |\n> | Barometer | misst den Luft­druck |\n> | Hygrometer | misst die Luft­feuchtigkeit |\n> | 1 mm Regen | 1 Liter auf 1 m² |\n\n**Rückblick:** C war richtig. Schau heute den Wetterbericht an. Schreib auf: Temperatur, Regen, Wind."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wm-st-mc-l",
+     "pu4-wm-st-berg-mc-l",
+     "pu4-wm-st-karte-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-treibhaus",
   "sek": 1,
   "m": 4,
@@ -7801,6 +8166,76 @@
      "pu4-tr-st-mc",
      "pu4-tr-st-gut-mc",
      "pu4-tr-st-nacht-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-treibhaus-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Energiehaushalt der Erde, Treibhauseffekt",
+  "beschr": "Warum die Erde warm ist und der Mond nicht: hinein, hinaus und was Treibhausgase dazwischen tun. Etwa 130 Minuten.",
+  "thema": "Wetter und Klima",
+  "leicht": "v-pu4-treibhaus",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Der Treibhauseffekt ist nicht dasselbe wie das Ozonloch. Und: Ohne ihn gäbe es uns nicht, nur zu viel davon ist ein Problem.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1, 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Hell und dunkel | 30 |\n| Was macht der Boden? | 15 |\n| Treibhaus­effekt | 20 |\n| Nachspielen | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Lampe (Halogen oder Rotlicht, LED heizt zu wenig), zwei Thermometer, schwarzes und weißes Papier.\n\n**Das glauben viele:** „Der Treibhauseffekt kommt vom Ozonloch.“ „Die Gase sind wie ein Spiegel oder ein Deckel.“ „Der Treibhauseffekt ist nur schlecht.“ Das Ozonloch ist ein anderes Problem (UV-Strahlung).\n\n**Hintergrund:** Die Zahlen „10 hinein“ sind Portionen, nicht Watt. −18 °C ergibt sich, wenn die Erde gleich viel Sonnenlicht zurückwirft wie heute und keine Treibhausgase hätte. Bei verdoppeltem CO₂ nennt der Weltklimarat eine Erwärmung von 2,5 bis 4 °C (wahrscheinlichster Wert 3 °C). Das meiste trägt Wasserdampf bei, seine Menge richtet sich aber nach der Temperatur: Wird es durch CO₂ wärmer, kommt mehr Wasserdampf dazu.\n\n**Modellkritik** ist im Lehrplan verlangt: Nach dem Rollenspiel unbedingt fragen, was daran nicht stimmt.\n\n**Fächer verbinden:** Geografie (Arktis), Biologie (Kohlenstoffkreislauf).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond ist es im Mittel viel kälter. Warum?**\n\n| | Ich glaube |\n| A | Die Erde heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Lufthülle | die Luft rund um die Erde |\n| das Infrarot | Strahlung, die man als Wärme spürt |\n| das Treibhausgas | ein Gas, das Wärme­strahlung auffängt |\n| verschlucken | aufnehmen, nicht zurückgeben |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Hell und dunkel",
+    "text": "**Was wird wärmer: schwarzes oder weißes Papier?** Ihr braucht eine Lampe und zwei Thermometer.\n\n| | So geht es |\n| 1 | Steckt ein Thermometer in schwarzes, eines in weißes Papier. |\n| 2 | Leuchtet auf beide, gleich weit weg. |\n| 3 | Lest alle 2 Minuten ab. |\n\n[[Klick]]\n\n| Zeit in min | 0 | 2 | 4 | 6 |\n| schwarz | | | | |\n| weiß | | | | |\n\n[[Klick]]\n\nErgänzt: „Das … Papier wird wärmer, weil es das Licht …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht der Boden mit dem Licht?",
+    "text": "**Zehn Portionen Sonnenlicht fallen auf den Boden. Wie viele kommen zurück?** Schätz zuerst.\n\n[[Animation pualbedo]]\n\n[[Klick]]\n\n| | Das Licht wird |\n| Schnee | [[+]] zurückgeworfen |\n| dunkles Meer | [[+]] verschluckt |\n\n[[Klick]]\n\n> Helle Flächen werfen Licht **zurück**, dunkle verschlucken es und werden **warm**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-tr-hell-ein-l",
+     "pu4-tr-eis-mc-l",
+     "pu4-tr-auto-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Treibhauseffekt",
+    "text": "**Die Sonne wärmt die Erde. Die Erde strahlt Wärme wieder ab.** Nimm zuerst alle Treibhausgase weg. Gib dann immer mehr dazu.\n\n[[Animation putreib]]\n\n[[Klick]]\n\n| | Das passiert |\n| 1 | [[+]] Sonnenlicht wärmt den Boden. |\n| 2 | [[+]] Der Boden strahlt Infrarot ab. |\n| 3 | [[+]] Treibhaus­gase fangen einen Teil ab und schicken ihn zurück. |\n\n[[Klick]]\n\n> Treibhausgase sind zum Beispiel **Wasserdampf**, **CO₂** und **Methan**.\n> Ohne sie hätte die Erde **−18 °C**. Mit mehr davon wird es **wärmer**."
+   },
+   {
+    "typ": "text",
+    "titel": "Spielt es nach",
+    "text": "**Wir spielen die Lufthülle.** Zehn Kinder sind Wärmestrahlung. Drei Kinder sind CO₂.\n\n| | Regeln |\n| 1 | Die Strahlung geht von der Tafel zur Rückwand (Weltall). |\n| 2 | Berührt dich ein CO₂-Kind? Dreh dich einmal und geh in die neue Richtung weiter. |\n| 3 | Nach 20 Sekunden: Wie viele sind im Weltall? |\n| 4 | Noch einmal mit sechs CO₂-Kindern. |\n\n[[Klick]]\n\nErgänzt: „Mit mehr CO₂ kommen … Kinder ins Weltall.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-tr-luecke-l",
+     "pu4-tr-reihe-mc-l",
+     "pu4-tr-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | herein | Licht der Sonne |\n> | hinaus | Infrarot der warmen Erde |\n> | Treibhaus­gase | fangen Infrarot ab |\n> | ohne sie | −18 °C |\n> | mehr davon | Es wird wärmer. |\n\n**Rückblick:** B war richtig. Zeichne Sonne, Erde und zwei Pfeile: einen herein, einen hinaus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-tr-st-mc-l",
+     "pu4-tr-st-gut-mc-l",
+     "pu4-tr-st-nacht-mc-l"
     ]
    }
   ]
@@ -7880,6 +8315,81 @@
   ]
  },
  {
+  "id": "v-pu4-klimawandel-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Klimawandel: Daten und Ursachen",
+  "beschr": "Hitzetage in Linz, Messreihen selbst lesen, Eis im Glas und sechs Behauptungen prüfen. Etwa 150 Minuten.",
+  "thema": "Wetter und Klima",
+  "leicht": "v-pu4-klimawandel",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Manche Kinder machen sich Sorgen. Nach diesem Lernpfad gleich mit 4.8 weitermachen: Was kann man tun?\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 9.\n\n| Ablauf | Minuten |\n| Hitzetage schätzen | 10 |\n| Messungen lesen | 20 |\n| Woher kommt es? | 15 |\n| Eis im Glas | 20 (dann 40 warten) |\n| Stimmt das? | 20 |\n| Schlagzeilen | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** zwei gleiche Gläser, Steine, Eiswürfel, wasserfester Stift.\n\n**Quellen (nachgesehen am 1. Jänner 2027):** CO₂: NOAA, Mauna Loa (1960 bis 2020), Weltmittel 2024: 423,9 ppm (WMO). Temperatur je Jahrzehnt: NASA GISTEMP, hier als Unterschied zu den 1880er-Jahren. 2025 war es laut WMO 1,43 °C wärmer als 1850 bis 1900. Österreich: rund 3,1 °C seit 1900 (Zweiter Österreichischer Sachstandsbericht Klimawandel, 2025). Hitzetage Linz: 5 im Mittel 1961 bis 1990, 38 im Jahr 2024 (Klimarückblick Oberösterreich 2024).\n\n**Das glauben viele:** siehe Schritt 7. Nicht beschämen: Wer so einen Satz sagt, hat ihn meist gehört. Immer die Prüffragen stellen lassen.\n\n**Gefühle ernst nehmen:** Das Thema macht manchen Angst. Darum folgt gleich der Lernpfad [[Lernpfad: Klimaschutz: Was bringt wie viel?]].\n\n**Schlagzeile 2** ist erfunden, damit sie nicht veraltet. Den echten Stand gemeinsam auf geosphere.at nachschauen.\n\n**Fächer verbinden:** Geografie, Politische Bildung, Digitale Grundbildung (Quellen prüfen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Hitzetag hat 30 °C oder mehr. Wie viele gab es früher in Linz, und wie viele 2024?**\n\n| | früher | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\n[[Klick]]\n\nSchau erst jetzt nach:\n\n[[Animation puhitze]]\n\n[[Klick]]\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| das Wetter | wie es heute ist |\n| das Klima | wie es im Durchschnitt über 30 Jahre ist |\n| der Durch­schnitt | der mittlere Wert |\n| die Ursache | der Grund |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was sagen die Messungen?",
+    "text": "**CO₂ ist ein Treibhausgas. Wie viel davon ist in der Luft?** Schieb den Regler Jahr für Jahr weiter.\n\n[[Animation pudaten]]\n\n[[Klick]]\n\n| Jahr | CO₂ in ppm |\n| 1960 | [[+]] 317 |\n| 2024 | [[+]] 424 |\n\n[[Klick]]\n\n> **ppm** heißt „Teilchen je Million“. 424 ppm: Von einer Million Luftteilchen sind 424 CO₂."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt das zusätzliche CO₂?",
+    "text": "**Früher waren es immer rund 280 ppm. Woher kommt das zusätzliche CO₂?**\n\n[[Klick]]\n\n| Woher? | Beispiel |\n| Kohle, Öl, Gas | [[+]] heizen, Auto fahren, Strom |\n| Wald abholzen | [[+]] Die Bäume fehlen. |\n| Landwirtschaft | [[+]] Kühe machen Methan. |\n\n[[Klick]]\n\n> Das Klima hat sich seit 1850 vor allem durch den **Menschen** erwärmt.\n> **Wetter** ist, was heute passiert. **Klima** ist der Durchschnitt über **30 Jahre**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-kw-graph-mc-l",
+     "pu4-kw-ein-l",
+     "pu4-kw-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Steigt das Wasser?",
+    "text": "**Eis schmilzt. Steigt dann das Wasser?** Ihr braucht zwei Gläser mit Steinen und Eiswürfel.\n\n| | So geht es |\n| Glas 1 | Das Eis schwimmt im Wasser. |\n| Glas 2 | Das Eis liegt oben auf den Steinen. |\n\nMacht in beiden Gläsern sofort einen Strich beim Wasser. Wartet, bis das Eis weg ist.\n\n[[Klick]]\n\n| | Das Wasser |\n| Glas 1 (wie am Nordpol) | [[+]] bleibt gleich hoch |\n| Glas 2 (wie in Grönland) | [[+]] steigt |\n\n[[Klick]]\n\nNur schmelzendes Eis **an Land** lässt das Meer steigen. Dazu kommt: Warmes Wasser braucht mehr Platz."
+   },
+   {
+    "typ": "text",
+    "titel": "Stimmt das?",
+    "text": "**Sechs Sätze, die man oft hört.** Steht auf, wenn ihr glaubt: Das stimmt.\n\n[[Animation puklimafakt]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Zwei Schlagzeilen prüfen",
+    "text": "**Zwei erfundene Schlagzeilen. Welcher würdest du glauben?**\n\n| | |\n| 1 | „Kältester April seit Jahren, die Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Frage | Nr. 1 | Nr. 2 |\n| Wer sagt es? | [[+]] steht nicht da | [[+]] ein Institut |\n| Wie lange? | [[+]] ein Monat | [[+]] viele Jahre |\n\n[[Klick]]\n\nNr. 2 kann man nachprüfen. Nr. 1 verwechselt **Wetter** und **Klima**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-kw-quelle-mc-l",
+     "pu4-kw-luecke-l",
+     "pu4-kw-folge-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | CO₂ | von 280 auf rund 424 ppm |\n> | Erde | etwa 1,4 °C wärmer als um 1850 |\n> | Österreich | etwa 3 °C wärmer |\n> | Ursache | vor allem Kohle, Öl und Gas |\n> | Folgen | mehr Hitze, Starkregen, weniger Eis |\n\n**Rückblick:** C war richtig. Ergänze: „Wetter ist heute. Klima ist …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-kw-st-mc-l",
+     "pu4-kw-st-winter-mc-l",
+     "pu4-kw-st-linie-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-klimaschutz",
   "sek": 1,
   "m": 4,
@@ -7949,6 +8459,81 @@
      "pu4-ks-st-mc",
      "pu4-ks-st-halb-mc",
      "pu4-ks-st-ebene-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-klimaschutz-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Klimaschutz: Was bringt wie viel?",
+  "beschr": "Die CO₂-Badewanne steuern, große und kleine Brocken unterscheiden, den eigenen Tag auswerten und diskutieren. Etwa 155 Minuten.",
+  "thema": "Wetter und Klima",
+  "leicht": "v-pu4-klimaschutz",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Kinder entscheiden nicht, wie daheim geheizt oder Urlaub gemacht wird. Keine Schuldgefühle machen. Gut ist die Frage: Was können wir gemeinsam vorschlagen?\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen und reihen | 10 |\n| Badewanne | 20 |\n| Was bringt wie viel? | 15 |\n| Drei Ebenen | 15 |\n| Mein Tag | 25 |\n| Vier-Ecken-Diskussion | 25 |\n| Üben | 45 |\n\n**Material:** vier Zettel für die Ecken.\n\n**Zahlen (gerundet, je Person und Jahr):** Verkehr: Umweltbundesamt, Emissionskennzahlen für das Jahr 2024 (Pkw 137 g, Bahn 3 g, Linienbus 40 g, Flugzeug bis 4000 km 248 g je Personenkilometer, mit Zusatzwirkung in großer Höhe). Flug Wien–Mallorca und zurück: 2600 km, also rund 650 kg. Fleisch halbieren: 410 kg (BOKU). Heizung: altes Einfamilienhaus mit vier Personen, Ölkessel gegen Wärmepumpe. Die kleinen Werte (Sackerl, Ladegerät, LED) sind eigene Schätzungen.\n\n**Badewanne:** Die Erwärmung wächst mit der gesamten ausgestoßenen Menge (0,45 °C je 1000 Milliarden Tonnen CO₂, Weltklimarat). Andere Gase sind nicht berücksichtigt. Dass es bei null Ausstoß kaum mehr wärmer wird, ist Stand der Forschung und eine gute Nachricht.\n\n**Ohne Zeigefinger:** Nicht nach dem Lebensstil der Familien fragen. Wer mit dem Auto gebracht wird, hat oft keinen Bus. Darum ist die zweite Ebene so wichtig.\n\n**Berufe:** Energieberatung, Raumplanung, Photovoltaik- und Installationstechnik.\n\n**Fächer verbinden:** Politische Bildung, Geografie, Deutsch (Brief an die Gemeinde).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Womit spart ein Mensch am meisten CO₂?**\n\n| | Ich glaube |\n| A | nie mehr ein Plastiksackerl |\n| B | das Ladegerät immer ausstecken |\n| C | einmal nicht nach Mallorca fliegen |\n| D | alle Lampen gegen LED tauschen |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| sparen | weniger verbrauchen |\n| der Ausstoß | was in die Luft geblasen wird |\n| klima­neutral | nicht mehr CO₂ hinein, als wieder hinausgeht |\n| die Gemeinde | dein Ort |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Badewanne",
+    "text": "**Die Luft ist wie eine Badewanne. CO₂ rinnt hinein, nur wenig rinnt ab.** Dreh am Hahn!\n\n[[Animation puwanne]]\n\n[[Klick]]\n\n| Der Hahn | Das Wasser |\n| bleibt gleich offen | [[+]] steigt immer weiter |\n| ist halb zu | [[+]] steigt langsamer |\n| ist zu | [[+]] steigt nicht mehr |\n\n[[Klick]]\n\n> **Klimaneutral** heißt: nicht mehr CO₂ ausstoßen, als Wälder und Technik wieder aufnehmen.\n> Die EU will das bis **2050** schaffen, Österreich schon bis **2040**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bringt wie viel?",
+    "text": "**Fünf Paare. Was spart mehr?** Zeigt links oder rechts.\n\n[[Animation puspar]]\n\n[[Klick]]\n\nViel sparen: **Heizen, Auto, Flüge, Fleisch**. Wenig sparen: Sackerl und Ladegerät."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-ks-wanne-mc-l",
+     "pu4-ks-tab-l",
+     "pu4-ks-gross-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wer kann was tun?",
+    "text": "**Wer kann etwas tun?** Findet zu jeder Zeile ein eigenes Beispiel.\n\n| Wer? | Beispiel |\n| ich und meine Familie | [[+]] mit dem Rad fahren, weniger Fleisch essen |\n| die Gemeinde | [[+]] Radwege, mehr Busse, Solardach |\n| alle Länder zusammen | [[+]] Vertrag von Paris: unter 2 °C bleiben |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Mein Tag in CO₂",
+    "text": "**Wie viel CO₂ macht dein Schulweg?** So viel ist es für **1 km** und eine Person:\n\n| Auto | Bus | Bahn | Rad |\n| 140 g | 40 g | 3 g | 0 g |\n\n[[Klick]]\n\n| Weg | womit | CO₂ |\n| 5 km | Auto | [[+]] 700 g |\n| 5 km | Bus | [[+]] 200 g |\n| mein Weg: | | |\n\n[[Klick]]\n\nErgänze: „Ich komme mit … Das macht … Gramm CO₂.“"
+   },
+   {
+    "typ": "text",
+    "titel": "Diskussion: Was ist fair?",
+    "text": "**Vier Meinungen, vier Ecken. Wo stellst du dich hin?**\n\n| Ecke | Meinung |\n| 1 | „Jeder Mensch soll selbst entscheiden.“ |\n| 2 | „Der Staat soll Regeln machen.“ |\n| 3 | „Wer viel CO₂ macht, soll viel zahlen.“ |\n| 4 | „Zuerst sollen die reichen Länder sparen.“ |\n\n[[Klick]]\n\nSag deinen Grund: „Ich stehe hier, weil …“ Du darfst danach die Ecke wechseln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-ks-ebene-ein-l",
+     "pu4-ks-weg-tab-l",
+     "pu4-ks-werbung-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | spart viel | Heizen, Auto, Flüge, Fleisch |\n> | spart wenig | Sackerl, Ladegeräte |\n> | klimaneutral | nicht mehr hinein, als wieder hinausgeht |\n> | wer? | ich, Gemeinde, Welt |\n\n**Rückblick:** C war richtig. Schreibt einen Satz an eure Gemeinde: „Wir wünschen uns …, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-ks-st-mc-l",
+     "pu4-ks-st-halb-mc-l",
+     "pu4-ks-st-ebene-mc-l"
     ]
    }
   ]
@@ -8028,6 +8613,81 @@
   ]
  },
  {
+  "id": "v-pu4-kraftwerke-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Kraftwerke im Vergleich",
+  "beschr": "Ein Windrad bauen, sechs Kraftwerke vergleichen, eine kleine Stadt versorgen und im Gemeinderat abstimmen. Etwa 190 Minuten.",
+  "thema": "Kraftwerke und Energieversorgung",
+  "leicht": "v-pu4-kraftwerke",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Beim Rollenspiel geben die Satzanfänge Sicherheit. Wer nicht spielen will, zählt die Stimmen oder schreibt die Gründe auf.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 5, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Windrad bauen | 40 |\n| Kraftwerkstypen | 20 |\n| Eine Stadt versorgen | 25 |\n| Steckbriefe | 25 |\n| Gemeinderat | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** festes Papier, Holzspieß, dicker Trinkhalm, Faden, Büroklammern, Klebeband, ein Föhn für alle.\n\n**Zahlen:** Stromerzeugung Österreich 2025: 73,1 TWh, Verbrauch 71,5 TWh (E-Control, Austrian Power Grid). CO₂ je Kilowattstunde: mittlere Werte mit Bau und Brennstoff, Weltklimarat 2014. Zwentendorf: 5. November 1978, 50,47 % Nein.\n\n**Modell der Stadt:** mittlerer Bedarf 2 Megawatt, Windrad 3 Megawatt, Solardach 5 Kilowatt-Peak, Speicher 8 Megawattstunden. Der trübe Tag ist das eigentliche Problem. Weisen Sie darauf hin, dass ein Jahr mehr ist als drei Tage.\n\n**Das glauben viele:** „Im Kraftwerk werden Elektronen erzeugt.“ „Strom kann man im Netz speichern.“ „Atomkraftwerke machen den Strom direkt aus Strahlung.“ Auch dort wird Wasser gekocht.\n\n**Ethisch bewerten:** Der Lehrplan verlangt es. Trennen Sie Tatsachen und Werte, und lassen Sie jede begründete Meinung gelten.\n\n**Berufe:** Elektrotechnik, Mechatronik, Solarteurin und Solarteur, Energietechnik (HTL, Lehre).\n\n**Fächer verbinden:** Geografie, Politische Bildung, Technisches Werken.\n\n**Sicherheit:** Föhn nur kalt und nicht in Wassernähe.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher kommt in Österreich der meiste Strom?**\n\n| | Ich glaube |\n| A | aus Atomkraft |\n| B | aus Wind |\n| C | aus Wasserkraft |\n| D | aus Kohle |\n\n[[Klick]]\n\n| Von 100 Lampen brennen | mit |\n| [[+]] 51 | Wasser |\n| [[+]] 13 | Sonne |\n| [[+]] 13 | Gas |\n| [[+]] 12 | Wind |\n| [[+]] 11 | Holz und anderem |\n\n[[Klick]]\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Generator | macht aus Bewegung Strom |\n| erneuerbar | geht nie aus: Wasser, Wind, Sonne |\n| der Speicher | hebt Energie für später auf |\n| der Haushalt | alle, die in einer Wohnung leben |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Windrad hebt Büroklammern",
+    "text": "**Baut ein Windrad, das Büroklammern hebt.** Ihr braucht Papier, einen Holzspieß, einen Trinkhalm und einen Faden.\n\n| | So geht es |\n| 1 | Papierrad falten und auf den Spieß stecken. |\n| 2 | Spieß durch den Halm schieben. Halm am Tisch ankleben. |\n| 3 | Faden mit Klammern an den Spieß binden. Mit dem Föhn (kalt) blasen. |\n\n[[Klick]]\n\n| | Wie viele Klammern? |\n| 2 Flügel | |\n| 4 Flügel | |\n\n[[Klick]]\n\nErgänzt: „Der Wind bewegt das …, das Rad hebt die …“"
+   },
+   {
+    "typ": "text",
+    "titel": "So wird Strom gemacht",
+    "text": "**Sechs Kraftwerke. Welcher Teil kommt fast überall vor?**\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n> Fast jedes Kraftwerk dreht einen **Generator**. Er macht aus Bewegung Strom.\n> Nur die **Solarzelle** macht aus Licht direkt Strom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-kr-kette-luecke-l",
+     "pu4-kr-ein-l",
+     "pu4-kr-dampf-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Stadt versorgen",
+    "text": "**Du bist für den Strom in einer kleinen Stadt zuständig.** Was baust du? Schaffst du es auch am trüben Tag?\n\n[[Animation pudorf]]\n\n[[Klick]]\n\nErgänzt: „In der Nacht macht die … keinen Strom. Dann brauchen wir …“\n\n[[Klick]]\n\n> Strom muss genau dann gemacht werden, **wenn er gebraucht wird**.\n> Sonne und Wind brauchen darum **Speicher** und **Leitungen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Steckbrief der Kraftwerke",
+    "text": "**Jedes Kraftwerk hat Vorteile und Nachteile.** Jede Gruppe stellt eines vor.\n\n| | gut | schlecht |\n| Wasser | [[+]] Tag und Nacht | [[+]] stört die Fische |\n| Wind | [[+]] stark im Winter | [[+]] weht nicht immer |\n| Sonne | [[+]] Platz am Dach | [[+]] in der Nacht nichts |\n| Gas | [[+]] läuft sofort an | [[+]] viel CO₂ |\n| Atom | [[+]] wenig CO₂ | [[+]] gefährlicher Abfall |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Gemeinderat entscheidet",
+    "text": "**Neben dem Dorf sollen zwei Windräder stehen.** Zieht eine Rolle. Was ist dir wichtig?\n\n| Rolle | Mir ist wichtig |\n| Bürger­meisterin | Geld für das Dorf |\n| Nachbar | Ruhe, schöne Aussicht |\n| Firma | viel Wind |\n| Vogel­schützer | Vögel |\n| Jugend­liche | gutes Klima |\n\n[[Klick]]\n\nSag: „Ich bin … Ich bin dafür (dagegen), weil …“ Am Ende stimmt ihr ab."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-kr-graph-mc-l",
+     "pu4-kr-tab-l",
+     "pu4-kr-argument-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Generator | macht aus Bewegung Strom |\n> | erneuerbar | Wasser, Wind, Sonne, Holz |\n> | fossil | Kohle, Öl, Gas: viel CO₂ |\n> | Problem | Strom wird nicht immer dann gemacht, wenn man ihn braucht |\n> | Lösung | Speicher, Leitungen, Sparen |\n\n**Rückblick:** C war richtig. Wo ist das nächste Kraftwerk bei euch? Frag jemanden zu Hause."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-kr-st-mc-l",
+     "pu4-kr-st-solar-mc-l",
+     "pu4-kr-st-plan-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-strahlung",
   "sek": 1,
   "m": 4,
@@ -8092,6 +8752,76 @@
      "pu4-sr-st-mc",
      "pu4-sr-st-glas-mc",
      "pu4-sr-st-schnell-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-strahlung-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Strahlung im Alltag und in der Medizin",
+  "beschr": "Infrarot mit dem Handy sehen, UV-Perlen, die Strahlen-Familie und was durch Hand, Glas und Blei kommt. Etwa 155 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "leicht": "v-pu4-strahlung",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Beim Wort „Strahlung“ denken viele sofort an Gefahr. Darum zuerst die Lampe und das Lagerfeuer nennen lassen. Zum Abdecken der Perlen nur Creme und Stoff verwenden.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Fern­bedienung und Perlen | 30 |\n| Strahlen-Familie | 20 |\n| Was kommt durch? | 20 |\n| Nachrichten und Recherche | 35 |\n| Üben | 45 |\n\n**Material:** Fernbedienung, Handy (die vordere Kamera zeigt Infrarot oft besser), UV-Perlen (20 Stück unter 5 Euro), Sonnencreme, T-Shirt, Glasscheibe. Hinter dem Fenster werden die Perlen etwas bunt, weil ein Teil des UV (UV-A) durchkommt. Das ist ein guter Anlass zum Nachdenken: Die Animation zeigt das UV, das Sonnenbrand macht (UV-B).\n\n**Handystrahlung:** Die Internationale Agentur für Krebsforschung stuft Radiowellen seit 2011 als „möglicherweise krebserregend“ ein, das heißt: Ein Zusammenhang ist nicht bewiesen und nicht ganz ausgeschlossen. Große Auswertungen für die Weltgesundheitsorganisation (2024) fanden keinen Zusammenhang mit Hirntumoren.\n\n**Das glauben viele:** „Strahlung ist immer radioaktiv.“ „Die Mikrowelle macht das Essen radioaktiv.“ „Röntgenstrahlen bleiben im Körper.“ „Bei Wolken gibt es kein UV.“\n\n**Sicherheit:** Nie direkt in die Sonne oder in einen Laser schauen.\n\n**Berufe:** Radiologietechnologie, Nachrichtentechnik, Augenoptik.\n\n**Fächer verbinden:** Biologie (Haut), Digitale Grundbildung (Quellen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Was davon ist Strahlung?** Steht bei jedem auf, bei dem ihr Ja sagt.\n\n| | |\n| A | das Signal vom WLAN |\n| B | die Wärme vom Lagerfeuer |\n| C | das Licht einer Lampe |\n| D | das Röntgenbild beim Arzt |\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| unsichtbar | Man kann es nicht sehen. |\n| das Infrarot | Wärme­strahlung |\n| UV | macht Sonnenbrand |\n| das Röntgen | zeigt Knochen |\n| schädigen | krank oder kaputt machen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Unsichtbares sehen",
+    "text": "**Haltet eine Fernbedienung vor die Handykamera und drückt eine Taste.** Was seht ihr am Handy?\n\n[[Klick]]\n\nEin Licht blinkt! Die Fernbedienung sendet **Infrarot**. Unser Auge sieht es nicht, manche Kameras schon.\n\n[[Klick]]\n\n**Zweiter Versuch: UV-Perlen.** Sie werden in der Sonne bunt. Deckt sie ab und wartet eine Minute.\n\n| Schutz | Wird die Perle bunt? |\n| ohne | |\n| Sonnencreme | |\n| T-Shirt | |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Strahlen-Familie",
+    "text": "**Radio, Licht und Röntgen sind Verwandte.** Tipp sie der Reihe nach an.\n\n[[Animation pustrahlen]]\n\n[[Klick]]\n\n| Strahlung | Das kenne ich |\n| Radio­wellen | [[+]] Radio, WLAN, Handy |\n| Infrarot | [[+]] Wärme vom Feuer |\n| Licht | [[+]] alles, was ich sehe |\n| UV | [[+]] Sonnenbrand |\n| Röntgen | [[+]] Bild von Knochen |\n\n[[Klick]]\n\n> Alle sind gleich schnell wie Licht.\n> **UV**, **Röntgen** und **Gamma** können Zellen schädigen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sr-zuord-l",
+     "pu4-sr-ein-l",
+     "pu4-sr-hitze-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt durch?",
+    "text": "**Zehn Strahlen fliegen auf eine Wand. Wie viele kommen durch?** Schätzt zuerst.\n\n[[Animation pudurch]]\n\n[[Klick]]\n\n| | Glas | Hand | Blei |\n| Licht | [[+]] ja | [[+]] kaum | [[+]] nein |\n| UV | [[+]] kaum | [[+]] nein | [[+]] nein |\n| Röntgen | [[+]] ja | [[+]] Haut ja, Knochen kaum | [[+]] nein |"
+   },
+   {
+    "typ": "text",
+    "titel": "Nachrichten mit Strahlung",
+    "text": "**Du schaust ein Video. Welche Strahlung bringt es zu dir?**\n\n| Weg | Strahlung |\n| WLAN im Zimmer | [[+]] Radio­wellen |\n| Glasfaser unter der Straße | [[+]] Infrarot |\n| Bildschirm zum Auge | [[+]] Licht |\n\n[[Klick]]\n\n**Sucht im Internet:** „Ist Handystrahlung gefährlich?“ Fragt bei jeder Seite:\n\n| Frage | ja oder nein? |\n| Steht da, wer es geschrieben hat? | |\n| Gibt es Messungen? | |\n| Will jemand etwas verkaufen? | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sr-uv-mc-l",
+     "pu4-sr-luecke-l",
+     "pu4-sr-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Radio, Mikro­wellen | Nachrichten, Kochen |\n> | Infrarot | Wärme, Fern­bedienung |\n> | Licht | das Einzige, was wir sehen |\n> | UV | Sonnenbrand: Schatten, T-Shirt, Creme |\n> | Röntgen, Gamma | Medizin, nur so viel wie nötig |\n\n**Rückblick:** Alle vier sind Strahlung. Nicht jede Strahlung ist gefährlich. Nenne eine harmlose und eine gefährliche."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sr-st-mc-l",
+     "pu4-sr-st-glas-mc-l",
+     "pu4-sr-st-schnell-mc-l"
     ]
    }
   ]
@@ -8171,6 +8901,81 @@
   ]
  },
  {
+  "id": "v-pu4-zerfall-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Radioaktiver Zerfall",
+  "beschr": "Mit 50 Würfeln die Halbwertszeit entdecken, drei Strahlenarten und das Alter von Ötzi. Etwa 130 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "leicht": "v-pu4-zerfall",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Hier mit Münzen statt mit Würfeln arbeiten: Bei jedem Wurf kommt die Hälfte weg, ein Wurf ist also genau eine Halbwertszeit.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Würfel | 25 |\n| Zufall mit Plan | 10 |\n| Halbwertszeit | 15 |\n| Drei Arten | 20 |\n| Ötzi | 10 |\n| Üben | 45 |\n\n**Material je Gruppe:** 50 kleine Würfel. Ersatz: 50 Centmünzen, „Zahl“ scheidet aus, dann ist die Halbwertszeit genau ein Wurf. Auch die ganze Klasse kann spielen: Alle stehen auf und werfen eine Münze, wer Zahl hat, setzt sich.\n\n**Das glauben viele:** „Nach zwei Halbwertszeiten ist alles weg.“ „Alte Kerne zerfallen eher als junge.“ „Was bestrahlt wird, wird radioaktiv.“ Das Würfeln hilft: Der Würfel weiß nicht, wie oft er schon geworfen wurde.\n\n**Hintergrund:** Beim Betazerfall fliegt noch ein zweites, kaum nachweisbares Teilchen mit (Antineutrino), hier weggelassen. Bei 60 Würfeln beträgt die „Halbwertszeit“ rechnerisch 3,8 Würfe. Ötzi: gefunden 1991, gestorben um 3250 vor Christus. Radiokarbonwerte müssen mit Baumringen geeicht werden, daher die gerundeten Zahlen.\n\n**Für Schnelle:** Die Animation [[Lernpfad: Ionisierende Strahlung: Nutzen und Schutz]] führt weiter.\n\n**Fächer verbinden:** Mathematik (Zufall, halbieren), Geschichte (Altersbestimmung), Chemie (Atombau).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**100 Atome. Nach einer Stunde sind noch 50 da, die anderen sind zerfallen. Wie viele sind es nach zwei Stunden?**\n\n| | Ich glaube |\n| A | 0 |\n| B | 25 |\n| C | 50 |\n| D | 100 |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Kern | die Mitte von einem Atom |\n| zerfallen | auseinandergehen, zu etwas anderem werden |\n| der Zufall | Man kann es nicht vorhersagen, wie beim Würfeln. |\n| die Hälfte | einer von zwei gleichen Teilen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Würfel zerfallen",
+    "text": "**Jede Gruppe hat 50 Münzen.** Werft alle. Wer „Zahl“ zeigt, ist zerfallen und kommt weg. Zählt, was übrig ist.\n\n| Wurf | 0 | 1 | 2 | 3 | 4 |\n| übrig | 50 | | | | |\n\n[[Klick]]\n\nErgänzt: „Bei jedem Wurf kommt ungefähr die … weg.“\n\n[[Klick]]\n\nUngefähr die **Hälfte**. Ganz genau kann man es nie vorhersagen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zufall mit Plan",
+    "text": "**60 Würfel. Weißt du, welcher als Nächster wegkommt?**\n\n[[Animation puwuerfel]]\n\n[[Klick]]\n\n> Wann **ein** Kern zerfällt, ist **Zufall**.\n> Von **sehr vielen** zerfällt in gleicher Zeit immer der gleiche **Anteil**."
+   },
+   {
+    "typ": "text",
+    "titel": "Halbwertszeit",
+    "text": "**In einer Halbwertszeit zerfällt die Hälfte der Kerne.** Und dann?\n\n| Halbwerts­zeiten | übrig |\n| 0 | 800 |\n| 1 | [[+]] 400 |\n| 2 | [[+]] 200 |\n| 3 | [[+]] 100 |\n\n[[Klick]]\n\nJeder Stoff hat seine eigene Halbwertszeit:\n\n| Stoff | Halbwerts­zeit |\n| Technetium (Medizin) | 6 Stunden |\n| Radon (Luft im Keller) | 4 Tage |\n| Plutonium (Atommüll) | 24 000 Jahre |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-ze-hz-tab-l",
+     "pu4-ze-zufall-mc-l",
+     "pu4-ze-graph-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was fliegt heraus?",
+    "text": "**Beim Zerfall fliegt etwas heraus.** Es gibt drei Arten von Strahlung.\n\n[[Animation pustrahler]]\n\n[[Klick]]\n\n| | Was hält es auf? |\n| α (Alpha) | [[+]] ein Blatt Papier |\n| β (Beta) | [[+]] ein paar mm Aluminium |\n| γ (Gamma) | [[+]] dickes Blei schwächt es |\n\n[[Klick]]\n\n> **Radioaktiv** ist ein Stoff, dessen Kerne von selbst zerfallen und dabei Strahlung aussenden."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie alt ist Ötzi?",
+    "text": "**In jedem Lebewesen ist ein wenig Kohlenstoff-14. Nach dem Tod zerfällt es.** So findet man heraus, wie alt etwas ist.\n\n| übrig | Jahre vergangen |\n| alles | 0 |\n| die Hälfte | [[+]] 5700 |\n| ein Viertel | [[+]] 11 400 |\n\n[[Klick]]\n\nBei Ötzi war noch etwas mehr als die Hälfte da. Ist er älter oder jünger als 5700 Jahre?\n\n[[Klick]]\n\nJünger: Er ist rund **5300 Jahre** alt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-ze-arten-zuord-l",
+     "pu4-ze-luecke-l",
+     "pu4-ze-alter-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | radioaktiv | Der Kern zerfällt von selbst. |\n> | ein Kern | Zufall |\n> | viele Kerne | In der Halbwertszeit zerfällt die Hälfte. |\n> | α, β, γ | Papier, Aluminium, dickes Blei |\n\n**Rückblick:** B war richtig. Ergänze: „Es zerfällt immer die Hälfte von dem, was …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-ze-st-mc-l",
+     "pu4-ze-st-drei-mc-l",
+     "pu4-ze-st-muenze-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu4-schutz",
   "sek": 1,
   "m": 4,
@@ -8240,6 +9045,81 @@
      "pu4-is-st-mc",
      "pu4-is-st-schutz-mc",
      "pu4-is-st-zelle-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-schutz-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Ionisierende Strahlung: Nutzen und Schutz",
+  "beschr": "Woher die Strahlung kommt, was mehr Dosis bringt und wie man sich schützt: Abstand, Aufenthalt, Abschirmung. Etwa 140 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "leicht": "v-pu4-schutz",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Krebs kann in der Familie ein Thema sein. Das Beispiel „Strahlen gegen Krebs“ ruhig und sachlich halten, niemand muss etwas erzählen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Quellen | 15 |\n| Dosis-Spiel | 15 |\n| Drei A | 20 |\n| Papier, Alu, Blei | 15 |\n| Nutzen und Risiko | 25 |\n| Üben | 45 |\n\n**Kein Versuch mit Strahlern nötig.** Wer einen Geigerzähler hat: Die natürliche Strahlung im Klassenzimmer messen (Nulleffekt), dann an einer Granitplatte. Schulstrahler nur nach den geltenden Vorschriften verwenden.\n\n**Zahlen:** Durchschnitt in Österreich rund 6 mSv im Jahr, davon 4,3 natürlich (Radon rund 3) und 1,7 Medizin (Strahlenschutzbericht des Bundes). Grenzwert für die Bevölkerung durch künstliche Quellen (ohne Medizin): 1 mSv im Jahr, für beruflich Exponierte 20 mSv. Strahlenkrankheit erst ab rund 1000 mSv in kurzer Zeit.\n\n**Radonkarte:** Auf geoland.at und radon.gv.at kann man die eigene Gemeinde nachschauen.\n\n**Das glauben viele:** „Nach dem Röntgen strahlt man selbst.“ „Künstliche Strahlung ist gefährlicher als natürliche.“ Dem Körper ist die Herkunft egal, es zählen Art und Dosis.\n\n**Behutsam sein:** In vielen Familien gibt es Krebskranke. Betonen, dass Bestrahlung vielen Menschen hilft.\n\n**Berufe:** Radiologietechnologie, Strahlenschutz, Medizintechnik.\n\n**Fächer verbinden:** Biologie (Zelle, Erbgut), Geografie (Granit, Radon), Geschichte (Marie Curie, Tschernobyl).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher bekommen Menschen in Österreich die meiste ionisierende Strahlung?**\n\n| | Ich glaube |\n| A | aus Atomkraftwerken |\n| B | vom Handy |\n| C | aus dem Boden und aus der Medizin |\n| D | aus dem Mikrowellen­herd |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| ionisie­rend | so stark, dass sie Zellen schaden kann |\n| die Dosis | wie viel man abbekommt |\n| Radon | ein Gas aus dem Boden |\n| der Aufenthalt | wie lange man dort ist |\n| die Abschirmung | eine Wand, die Strahlung aufhält |"
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt sie?",
+    "text": "**In einem Jahr bekommt jeder Mensch etwas ab, im Durchschnitt rund 6 mSv.** Woher kommt das meiste?\n\n| Woher? | mSv im Jahr |\n| Radon aus dem Boden | [[+]] 3 |\n| Medizin (Röntgen, CT) | [[+]] 1,7 |\n| Weltall, Gestein, Essen | [[+]] 1,3 |\n| Atomkraftwerke | [[+]] unter 0,1 |\n\n[[Klick]]\n\n> **Ionisierende** Strahlung reißt Elektronen aus Atomen. Das kann Zellen beschädigen.\n> Die **Dosis** misst man in **Millisievert** (mSv).\n\n[[Klick]]\n\n**Gegen Radon hilft:** den Keller lüften."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo bekommt man mehr ab?",
+    "text": "**Wo bekommt man mehr ab?** Zeigt links oder rechts.\n\n[[Animation pudosen]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-is-quelle-ein-l",
+     "pu4-is-dosis-tab-l",
+     "pu4-is-radon-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die drei A: Abstand, Aufenthalt, Abschirmung",
+    "text": "**Abstand, Aufenthalt, Abschirmung: So schützt man sich.** Probier alle drei aus. Wird es leiser?\n\n[[Animation pugeiger]]\n\n[[Klick]]\n\n| | Das hilft |\n| Abstand | [[+]] weit weg bleiben |\n| Aufenthalt | [[+]] nur kurz bleiben |\n| Abschirmung | [[+]] Blei oder dicker Beton |\n\n[[Klick]]\n\n> Doppelt so weit weg: nur mehr ein Viertel.\n> Halb so lang: nur mehr die Hälfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Papier, Aluminium, Blei",
+    "text": "**Papier, Aluminium, Blei: Was hält welche Strahlung auf?**\n\n[[Animation abschirmung]]\n\n[[Klick]]\n\n| Strahlung | Das genügt |\n| α | [[+]] Papier |\n| β | [[+]] Aluminium |\n| γ | [[+]] dickes Blei (schwächt sie) |\n\n[[Klick]]\n\nAchtung: Atmet man einen α-Strahler ein, trifft er die Zellen direkt. Darum ist Radon ein Problem."
+   },
+   {
+    "typ": "text",
+    "titel": "Nutzen und Risiko",
+    "text": "**Strahlung kann schaden. Strahlung kann auch helfen.** Dafür oder dagegen? Daumen hoch oder runter.\n\n| Fall | Warum? |\n| Röntgen nach einem Sturz | [[+]] gut: Man sieht den Bruch. |\n| CT bei Schnupfen | [[+]] nicht gut: Es nützt nichts. |\n| Strahlen gegen Krebs | [[+]] gut: Sie töten kranke Zellen. |\n\n[[Klick]]\n\n> Ist der **Nutzen größer** als das **Risiko**?\n> So wenig **wie möglich**, so viel **wie nötig**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-is-schutz-ein-l",
+     "pu4-is-abstand-tab-l",
+     "pu4-is-risiko-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | ionisie­rend | α, β, γ und Röntgen |\n> | 6 mSv | im Jahr, Durchschnitt in Österreich |\n> | größte Quelle | Radon: lüften! |\n> | Schutz | Abstand, Aufenthalt, Abschirmung |\n> | Medizin | Nutzen größer als Risiko |\n\n**Rückblick:** C war richtig. Sag die drei A auf, ohne hinzuschauen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-is-st-mc-l",
+     "pu4-is-st-schutz-mc-l",
+     "pu4-is-st-zelle-mc-l"
     ]
    }
   ]
@@ -8319,6 +9199,86 @@
      "pu4-fo-st-mc",
      "pu4-fo-st-wissen-mc",
      "pu4-fo-st-motor-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-forschung-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Woran Physik heute forscht",
+  "beschr": "Vom Weltall zum Quark, Teilchen gegen Krebs, drei Nachrichten aus Österreich und: Forschung oder Unsinn? Etwa 155 Minuten.",
+  "thema": "Physik heute",
+  "leicht": "v-pu4-forschung",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Beim Plakat genügen drei Antworten. Gute Seiten zum Suchen: science.ORF.at und die Seiten der Universitäten.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden, der Vortrag kommt später dazu. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Vom Weltall zum Quark | 15 |\n| CERN | 10 |\n| Ionen gegen Krebs | 15 |\n| Drei Nachrichten | 25 |\n| Forschung oder Unsinn? | 15 |\n| Eigene Nachricht | 45 |\n| Üben | 25 |\n\n**Zum Nachlesen (gelesen am 1. Jänner 2027):** Atomkernuhr: tuwien.at, 8. Oktober 2026, Fachzeitschrift Nature (TU Wien und PTB Braunschweig, eine zweite Gruppe in China). Quantencomputer: news.at, 30. November 2026 (Universität Innsbruck, Firma AQT, 20 Qubits). MedAustron: news.at, 9. Oktober 2026, 3700 Behandelte seit 2016. CERN: home.cern, letzte Zusammenstöße am 27. Juni 2026, Neustart etwa Mitte 2030.\n\n**Bitte jährlich prüfen:** Dieser Lernpfad veraltet am schnellsten. Ersetzen Sie die drei Nachrichten durch neue, der Aufbau bleibt.\n\n**Das glauben viele:** „Forschung weiß immer alles sicher.“ „Wenn Forschende ihre Meinung ändern, haben sie versagt.“ Gerade das Nachprüfen und Verbessern macht Forschung stark.\n\n**Ausflüge:** Ars Electronica Center Linz, Technisches Museum Wien, Lange Nacht der Forschung, CERN (Führungen für Schulklassen).\n\n**Berufe:** Physiklaborantin und Physiklaborant (Lehre), Medizintechnik, Radiologietechnologie, Studium Physik.\n\n**Fächer verbinden:** Deutsch (Nachricht zusammenfassen), Digitale Grundbildung, Englisch.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Was davon gibt es wirklich in Österreich?** Steht bei jedem auf, das ihr glaubt.\n\n| | |\n| A | einen Computer, der mit einzelnen Atomen rechnet |\n| B | eine Uhr, die mit Atomkernen tickt |\n| C | eine Anlage, die Krebs mit schnellen Teilchen bestrahlt |\n| D | einen Motor, der ohne Energie ewig läuft |\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| forschen | etwas herausfinden, das noch niemand weiß |\n| der Beschleu­niger | eine Maschine, die Teilchen sehr schnell macht |\n| der Tumor | kranke Zellen, die wachsen |\n| die Quelle | Woher hast du das? |"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Weltall zum Quark",
+    "text": "**Physik erforscht das Größte und das Kleinste.** Rate vor jedem Schritt: Was kommt jetzt?\n\n[[Animation pugroesse]]\n\n[[Klick]]\n\nWas möchtest du wissen? Schreib eine Frage auf: „Ich möchte wissen, warum …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen prallen zusammen",
+    "text": "**Winzige Teilchen stoßen zusammen, fast so schnell wie Licht.** Was kommt heraus?\n\n[[Animation puring]]\n\n[[Klick]]\n\n> Ein **Teilchenbeschleuniger** macht Teilchen sehr schnell.\n> Beim Zusammenstoß wird aus **Energie** neue **Materie**.\n\n[[Klick]]\n\nDer große Ring am CERN wird gerade umgebaut. Um **2030** soll er wieder laufen. Wie alt bist du dann?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung, die heilt",
+    "text": "**In Wiener Neustadt hilft ein Beschleuniger kranken Menschen.** Wo geben die Strahlen ihre Energie ab?\n\n[[Animation puprot]]\n\n[[Klick]]\n\n| | Röntgen | schnelle Teilchen |\n| vor dem Tumor | [[+]] viel | [[+]] wenig |\n| im Tumor | [[+]] mittel | [[+]] am meisten |\n| hinter dem Tumor | [[+]] noch etwas | [[+]] fast nichts |\n\n[[Klick]]\n\nErgänzt: „Die schnellen Teilchen sind besser für das gesunde Gewebe, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-fo-zuord-l",
+     "pu4-fo-gross-tab-l",
+     "pu4-fo-ionen-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Nachrichten aus Österreich",
+    "text": "**Drei Nachrichten aus Österreich.** Jede Gruppe erklärt eine in zwei Sätzen.\n\n| Wo? | Was? |\n| Wien | Eine Uhr tickt mit Atomkernen. Sie geht in 30 Millionen Jahren eine Sekunde falsch. |\n| Innsbruck | Ein Computer rechnet mit einzelnen Atomen. |\n| Wiener Neustadt | 3700 Menschen wurden schon mit schnellen Teilchen bestrahlt. |\n\n[[Klick]]\n\nSag: „In … gibt es … Das ist gut für …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung oder Unsinn?",
+    "text": "**Stimmt das, was im Internet steht?** Stell immer drei Fragen:\n\n| | |\n| 1 | Wer sagt es? |\n| 2 | Hat es jemand nachgeprüft? |\n| 3 | Will mir jemand etwas verkaufen? |\n\n[[Animation pumeldung]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eine echte Nachricht",
+    "text": "**Sucht eine Nachricht aus der Physik.** Macht ein Plakat.\n\n| Frage | Unsere Antwort |\n| Was ist neu? | |\n| Wer hat es herausgefunden? | |\n| Wozu ist es gut? | |\n\n[[Klick]]\n\n**Zum Vorstellen:** „Unsere Nachricht kommt aus … Neu ist, dass …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-fo-quelle-ein-l",
+     "pu4-fo-luecke-l",
+     "pu4-fo-kosten-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Forschung | fragt, misst, und andere prüfen nach |\n> | CERN | neue Teilchen aus Energie |\n> | schnelle Teilchen | treffen den Tumor, schonen den Rest |\n> | Quanten­computer | rechnet mit Atomen |\n> | gute Quelle | Name, Messung, zweite Gruppe |\n\n**Rückblick:** A, B und C gibt es. D kann es nicht geben, denn Energie entsteht nicht aus nichts."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-fo-st-mc-l",
+     "pu4-fo-st-wissen-mc-l",
+     "pu4-fo-st-motor-mc-l"
     ]
    }
   ]

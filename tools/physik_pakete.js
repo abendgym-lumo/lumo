@@ -1554,6 +1554,23 @@
   ]
  },
  {
+  "id": "pk-pu4-temperatur-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Temperatur und Teilchen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Temperatur und Teilchen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-tp-pk-ein-l",
+   "pu4-tp-pk-luecke-l",
+   "pu4-tp-pk-tab-l",
+   "pu4-tp-pk-glas-mc-l",
+   "pu4-tp-pk-schlafsack-mc-l"
+  ],
+  "leicht": "pk-pu4-temperatur"
+ },
+ {
   "id": "pk-pu4-schmelzen",
   "sek": 1,
   "m": 4,
@@ -1569,6 +1586,23 @@
    "pu4-sm-pk-berg-mc",
    "pu4-sm-pk-frost-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-schmelzen-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Schmelzen und Verdampfen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Schmelzen und Verdampfen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-sm-pk-zuord-l",
+   "pu4-sm-pk-luecke-l",
+   "pu4-sm-pk-graph-mc-l",
+   "pu4-sm-pk-tab-l",
+   "pu4-sm-pk-berg-mc-l"
+  ],
+  "leicht": "pk-pu4-schmelzen"
  },
  {
   "id": "pk-pu4-waerme",
@@ -1588,6 +1622,24 @@
   ]
  },
  {
+  "id": "pk-pu4-waerme-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Wie Wärme übertragen wird",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Wie Wärme übertragen wird“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-wt-pk-zuord-l",
+   "pu4-wt-pk-luecke-l",
+   "pu4-wt-pk-tab-l",
+   "pu4-wt-pk-rettung-mc-l",
+   "pu4-wt-pk-fell-mc-l",
+   "pu4-wt-pk-topf-mc-l"
+  ],
+  "leicht": "pk-pu4-waerme"
+ },
+ {
   "id": "pk-pu4-wind",
   "sek": 1,
   "m": 4,
@@ -1603,6 +1655,24 @@
    "pu4-wi-pk-nacht-mc",
    "pu4-wi-pk-dose-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-wind-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Luftdruck und Wind",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Luftdruck und Wind“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-wi-pk-zuord-l",
+   "pu4-wi-pk-luecke-l",
+   "pu4-wi-pk-tab-l",
+   "pu4-wi-pk-hut-mc-l",
+   "pu4-wi-pk-nacht-mc-l",
+   "pu4-wi-pk-dose-mc-l"
+  ],
+  "leicht": "pk-pu4-wind"
  },
  {
   "id": "pk-pu4-wetter",
@@ -1622,6 +1692,24 @@
   ]
  },
  {
+  "id": "pk-pu4-wetter-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Wetter messen, Wetterextreme",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Wetter messen, Wetterextreme“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-wm-pk-ein-l",
+   "pu4-wm-pk-luecke-l",
+   "pu4-wm-pk-tab-l",
+   "pu4-wm-pk-foehn-mc-l",
+   "pu4-wm-pk-graph-mc-l",
+   "pu4-wm-pk-auto-mc-l"
+  ],
+  "leicht": "pk-pu4-wetter"
+ },
+ {
   "id": "pk-pu4-treibhaus",
   "sek": 1,
   "m": 4,
@@ -1637,6 +1725,24 @@
    "pu4-tr-pk-wolken-mc",
    "pu4-tr-pk-ozon-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-treibhaus-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Energiehaushalt der Erde, Treibhauseffekt",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Energiehaushalt der Erde, Treibhauseffekt“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-tr-pk-zuord-l",
+   "pu4-tr-pk-luecke-l",
+   "pu4-tr-pk-tab-l",
+   "pu4-tr-pk-venus-mc-l",
+   "pu4-tr-pk-wolken-mc-l",
+   "pu4-tr-pk-ozon-mc-l"
+  ],
+  "leicht": "pk-pu4-treibhaus"
  },
  {
   "id": "pk-pu4-klimawandel",
@@ -1656,6 +1762,24 @@
   ]
  },
  {
+  "id": "pk-pu4-klimawandel-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Klimawandel: Daten und Ursachen",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Klimawandel: Daten und Ursachen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-kw-pk-zuord-l",
+   "pu4-kw-pk-luecke-l",
+   "pu4-kw-pk-tab-l",
+   "pu4-kw-pk-graph-mc-l",
+   "pu4-kw-pk-eis-mc-l",
+   "pu4-kw-pk-profil-mc-l"
+  ],
+  "leicht": "pk-pu4-klimawandel"
+ },
+ {
   "id": "pk-pu4-klimaschutz",
   "sek": 1,
   "m": 4,
@@ -1671,6 +1795,23 @@
    "pu4-ks-pk-regional-mc",
    "pu4-ks-pk-baum-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-klimaschutz-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Klimaschutz: Was bringt wie viel?",
+  "thema": "Wetter und Klima",
+  "beschr": "Passt zum Lernpfad „Klimaschutz: Was bringt wie viel?“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-ks-pk-zuord-l",
+   "pu4-ks-pk-luecke-l",
+   "pu4-ks-pk-tab-l",
+   "pu4-ks-pk-graph-mc-l",
+   "pu4-ks-pk-regional-mc-l"
+  ],
+  "leicht": "pk-pu4-klimaschutz"
  },
  {
   "id": "pk-pu4-kraftwerke",
@@ -1690,6 +1831,24 @@
   ]
  },
  {
+  "id": "pk-pu4-kraftwerke-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Kraftwerke im Vergleich",
+  "thema": "Kraftwerke und Energieversorgung",
+  "beschr": "Passt zum Lernpfad „Kraftwerke im Vergleich“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-kr-pk-zuord-l",
+   "pu4-kr-pk-luecke-l",
+   "pu4-kr-pk-tab-l",
+   "pu4-kr-pk-graph-mc-l",
+   "pu4-kr-pk-pump-mc-l",
+   "pu4-kr-pk-atom-mc-l"
+  ],
+  "leicht": "pk-pu4-kraftwerke"
+ },
+ {
   "id": "pk-pu4-strahlung",
   "sek": 1,
   "m": 4,
@@ -1705,6 +1864,24 @@
    "pu4-sr-pk-ofen-mc",
    "pu4-sr-pk-wolke-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-strahlung-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Strahlung im Alltag und in der Medizin",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Strahlung im Alltag und in der Medizin“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-sr-pk-zuord-l",
+   "pu4-sr-pk-luecke-l",
+   "pu4-sr-pk-tab-l",
+   "pu4-sr-pk-index-mc-l",
+   "pu4-sr-pk-ofen-mc-l",
+   "pu4-sr-pk-wolke-mc-l"
+  ],
+  "leicht": "pk-pu4-strahlung"
  },
  {
   "id": "pk-pu4-zerfall",
@@ -1724,6 +1901,24 @@
   ]
  },
  {
+  "id": "pk-pu4-zerfall-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Radioaktiver Zerfall",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Radioaktiver Zerfall“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-ze-pk-zuord-l",
+   "pu4-ze-pk-luecke-l",
+   "pu4-ze-pk-tab-l",
+   "pu4-ze-pk-graph-mc-l",
+   "pu4-ze-pk-rest-mc-l",
+   "pu4-ze-pk-gedaecht-mc-l"
+  ],
+  "leicht": "pk-pu4-zerfall"
+ },
+ {
   "id": "pk-pu4-schutz",
   "sek": 1,
   "m": 4,
@@ -1741,6 +1936,24 @@
   ]
  },
  {
+  "id": "pk-pu4-schutz-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Ionisierende Strahlung: Nutzen und Schutz",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Ionisierende Strahlung: Nutzen und Schutz“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-is-pk-zuord-l",
+   "pu4-is-pk-luecke-l",
+   "pu4-is-pk-tab-l",
+   "pu4-is-pk-flug-mc-l",
+   "pu4-is-pk-schuerze-mc-l",
+   "pu4-is-pk-lebens-mc-l"
+  ],
+  "leicht": "pk-pu4-schutz"
+ },
+ {
   "id": "pk-pu4-forschung",
   "sek": 1,
   "m": 4,
@@ -1756,5 +1969,23 @@
    "pu4-fo-pk-uhr-mc",
    "pu4-fo-pk-meldung-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-forschung-l",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Woran Physik heute forscht",
+  "thema": "Physik heute",
+  "beschr": "Passt zum Lernpfad „Woran Physik heute forscht“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu4-fo-pk-zuord-l",
+   "pu4-fo-pk-luecke-l",
+   "pu4-fo-pk-tab-l",
+   "pu4-fo-pk-cern-mc-l",
+   "pu4-fo-pk-uhr-mc-l",
+   "pu4-fo-pk-meldung-mc-l"
+  ],
+  "leicht": "pk-pu4-forschung"
  }
 ]
