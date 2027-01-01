@@ -17,7 +17,7 @@
     var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Mathematik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',voll:!!k.voll,
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',voll:!!k.voll,sa:String(k.schulart||''),teil:Array.isArray(k.teil)?k.teil.map(function(t){return{e:String(t.e||''),n:String(t.n||'')}}):[],
       /* Schulstufe: 1 = Mittelschule/Unterstufe (eigene Aufgaben), 2 = Oberstufe/Abendgymnasium (eingebaute Aufgabenbank) */
       stufe:k.stufe==='Klasse'||(!k.stufe&&k.schulart&&k.schulart!=='abendgym')?'Klasse':'Modul',nr:+k.nr||+k.modul||1,
       sek:k.sek!=null?(+k.sek===1?1:2):(k.schulart==='ms'?1:2),
@@ -225,6 +225,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rtx sup.hz,sup.hz{font-size:.72em;line-height:0;vertical-align:.55em}button.wzu{font-weight:700;font-size:16px;min-height:42px;padding:8px 16px;border-width:2px;border-color:#1d2b53;color:#1d2b53}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(min-width:900px){.step.inkon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}.step.inkon>.inkbox{position:sticky;top:12px;margin-top:0;max-height:calc(100vh - 24px);overflow:auto}.praes .step.inkon>.inkbox{top:72px;max-height:calc(100vh - 84px)}}.inkmcg{display:grid;gap:18px;margin-top:12px}.inkmcg>*{min-width:0}.inkmcg>.inkbox{order:-1;margin:0}.inkmcl>:first-child{margin-top:0!important}@media(min-width:900px){.inkmcg{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}.inkmcg>.inkbox{order:0}}.pfnr{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;padding:0 .35em;margin-right:.4em;border-radius:.45em;background:#2c3e7a;color:#fff;font-size:.78em;font-weight:700;vertical-align:.12em}.knr{margin-left:auto;padding-left:.6em;font-size:.88em;color:var(--mut);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.par-g svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.skizze{margin:10px 0 4px}.skizze svg{width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.skizze figcaption{max-width:520px}.par-sl{display:grid;gap:0;margin-top:6px}
 .vk-zf.vk-greif svg{cursor:grab}.vk-zf.vk-zieht,.vk-zf.vk-zieht svg{cursor:grabbing}.vk-zf:focus-visible{outline:3px solid #1d2b53;outline-offset:3px;border-radius:10px}.par-bsp{font-size:14px;color:var(--mut)}.praes .par .par-bsp{font-size:.6em}.par-sl .anim-sl span{min-width:4.5em;font-weight:700}.par-info{margin-top:6px}.par-f{margin:0 0 6px;font-weight:700;font-size:1.1em}.par-s{margin:0 0 6px;color:var(--acc);font-weight:600}.par-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.45}.par-d span,.par-d b{display:block}.par-d.ok{background:var(--okl)}.par-d.eins{background:var(--warnl)}.par-d.kein{background:var(--badl)}.par-d.lin{background:var(--pan2)}
 /* patch500 */.agfrei .merke .ptab.ptab th:has(.tskz){background:#fff}.ph-ers{border:1.5px dashed #6b8ccb;border-radius:.28em;padding:0 .2em;margin:0 .06em;display:inline-block;line-height:1.25}sub.pt{font-size:.72em;line-height:0;vertical-align:-.28em}.ph-tab{border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}.ph-tab td,.ph-tab th{border:1px solid #cfd8dc;padding:2px 8px;text-align:center}.ph-tab th{background:#eef3fb}.praes .ph-tab{font-size:.75em}@media(max-width:480px){.ph-tab{font-size:12px}.ph-tab td,.ph-tab th{padding:2px 4px}}.anim-ctl .ph-wahl[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}.merke .ptab:has(.tskz[style*="172px"]){width:100%;max-width:620px;margin-left:auto;margin-right:auto;table-layout:fixed}.merke .ptab:has(.tskz[style*="172px"]) :is(th,td){background:#fff;font-weight:400;text-align:center;white-space:normal}.merke .ptab:has(.tskz[style*="172px"]) tr:first-child>*{font-weight:700;background:var(--pan2)}.merke.merke .ptab.ptab .tskz[style*="172px"]{max-width:172px!important}.merke.merke .ptab.ptab:has(.tskz[style*="330px"]){width:100%;table-layout:fixed;border:0}.merke.merke .ptab.ptab:has(.tskz[style*="330px"]) :is(td,th,tr){background:none;border:0}.merke.merke .ptab.ptab .tskz[style*="330px"]{width:330px;max-width:min(330px,100%)!important}.ph-ctl button{min-width:44px;font-weight:600}.ph-kn{display:inline-grid}.ph-kn>span,.ph-kn::after{grid-area:1/1}.ph-kn::after{content:attr(data-lang);visibility:hidden;height:0;overflow:hidden}.anim-ctl button.ph-aus{opacity:.45;cursor:default}html.agfrei .anim.frei:not(.anim-gross){position:relative}html.agfrei .anim.frei:not(.anim-gross) .ph-ctl .anim-gb{position:static;margin-left:auto;min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;border-width:1.5px}@media(max-width:520px){.ph-ctl .gb-t{display:none}}html.agfrei .anim.frei:not(.anim-gross)>.anim-gb{position:static;display:block;margin:0 0 6px auto;min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;border-width:1.5px}html.agfrei .anim-gross.frei{font-size:clamp(17px,1.8vw,44px)}html.agfrei .anim-gross.frei .par-info{font-size:.85em}@media(max-width:700px){html.agfrei .anim.anim-gross.frei{padding-bottom:66px}html.agfrei .anim.anim-gross.frei .par-info{margin-right:0}}html:has(.anim-gross.frei){overflow:hidden}@media print{.anim-gb.anim-gb{display:none!important}}
+/* patch400 */.ttab input.tbW{width:6.2em}.aufd summary{white-space:nowrap;cursor:pointer;color:var(--acc);padding:6px 0;min-height:24px}.aufd[open] summary{font-size:.8em}.aufd[open] span:first-child,.aufd:not([open]) summary span+span{display:none}.praes .anim:not(.anim-gross) .us-rechts{padding-right:26px;box-sizing:border-box}.us-tast{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:350px}.us-tast button{min-height:38px;padding:0;font-size:19px;font-weight:700;border-radius:8px}.us-auf{display:block;margin:2px 0;color:var(--ink);font-weight:600}.us-auf.ok{color:#17703d}.us-zahl{display:block;font-variant-numeric:tabular-nums}.us-spiel{max-width:460px;background:#fff;color:#222;border:1px solid var(--line);border-radius:12px;padding:10px 8px}.us-zeile{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;margin:6px 0}.us-zeile>b{font-size:22px}.us-gr{display:inline-flex;gap:3px}.us-spiel .us-karte,.us-spiel .us-platz{min-width:44px;min-height:50px;padding:4px 6px;font-size:23px;font-weight:700;border-radius:9px;border:2px solid #1f4e9e;background:#eef3fb;color:#1d2b53}.us-spiel .us-karte:disabled{opacity:.28}.us-spiel .us-platz{border-style:dashed;border-color:#667;background:#fff}.us-spiel .us-platz.voll{border-style:solid;background:#fff4d6}.us-spiel .us-karte.an{background:#1f4e9e;color:#fff}.us-spiel .us-karte.ok{background:#dff3e4;border-color:#1e8449}.us-spiel .us-karte.gr{min-width:62px;min-height:66px;font-size:27px}.us-spiel .us-karte.op{background:#fff}.us-rech{font-size:20px;gap:5px}.us-rech .us-karte{min-width:42px}.us-kl{color:#c0392b;font-size:34px!important;line-height:1}.us-kette{text-align:center;font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums}.us-ziele{font-size:15px}.us-chip{display:inline-block;padding:3px 12px;border-radius:999px;border:1.5px solid #8a93a8;font-weight:700;background:#fff}.us-chip.ok{background:#dff3e4;border-color:#1e8449;color:#145a32}.us-chip.ziel{font-size:25px;border-color:#c0392b;color:#c0392b}.praes .us-spiel{max-width:none}.praes .us-spiel .us-karte,.praes .us-spiel .us-platz{font-size:1.15em;min-width:2.1em;min-height:2.2em}.praes .us-spiel .us-karte.gr{font-size:1.35em}.praes .us-kette,.praes .us-rech{font-size:.95em}.praes .us-ziele{font-size:.8em}.praes .us-chip.ziel{font-size:1.4em}.praes .us-tast{max-width:none}.praes .us-tast button{font-size:.95em;min-height:1.7em}.praes .anim-gross .us-spiel{container-type:inline-size;padding:2cqw 1cqw}.praes .anim-gross .us-spiel .us-karte,.praes .anim-gross .us-spiel .us-platz,.praes .anim-gross .us-zeile>b{font-size:5cqw}.praes .anim-gross .us-spiel .us-karte.gr{font-size:7cqw}.praes .anim-gross .us-kette,.praes .anim-gross .us-rech{font-size:4cqw}.praes .anim-gross .us-kl{font-size:7cqw!important}.praes .anim-gross .us-ziele{font-size:3cqw}.praes .anim-gross .us-chip.ziel{font-size:5cqw}@property --z{syntax:'<length>';inherits:true;initial-value:28px}.us-selbst{container-type:inline-size}.us-sg{--z:min(28px,100cqw/11.6);display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:calc(var(--z)*26)}.us-li,.us-co{font-size:calc(var(--z)*.56);line-height:1.35}.us-kopf{margin:0 0 6px;min-height:calc(var(--z)*1.1);line-height:calc(var(--z)*1.1);font-size:calc(var(--z)*.6)}.us-rf{display:grid;grid-template-columns:repeat(11,var(--z));width:calc(var(--z)*11);background:#fff linear-gradient(#cfdcec 1px,transparent 1px) 0 0/var(--z) var(--z);background-image:linear-gradient(#d5e0ee 1px,transparent 1px),linear-gradient(90deg,#d5e0ee 1px,transparent 1px);background-size:var(--z) var(--z);border-right:1px solid #d5e0ee;border-bottom:1px solid #d5e0ee;color:#222;font-variant-numeric:tabular-nums}.us-rf>span{display:flex;align-items:center;justify-content:center;font-size:calc(var(--z)*.68);font-weight:600;line-height:1}.us-rf .us-sw{font-size:calc(var(--z)*.46);color:#5c6577;align-items:flex-end;padding-bottom:2px}.us-rf .us-rt{font-size:calc(var(--z)*.52);justify-content:flex-start;padding-left:.4em}.us-rf .us-nu{color:#717a8a}.us-rf .us-b,.us-kopf .us-b{color:#1f4e9e;font-weight:700}.us-rf .us-g{color:#17703d}.us-rf .us-o{color:#a84b00}.us-rf .us-r{color:#b3261e}.us-rf .us-v{color:#6b3fa0}.us-rf>.us-ue{font-size:calc(var(--z)*.5)}.us-rf>.us-ma{background:#ffe9a8;border-radius:5px}.us-rf>.us-ln{border-bottom:2px solid #222;pointer-events:none}.us-rf>.us-ob{border-bottom:0;border-top:3px solid #a84b00}.us-lee,.us-selbst input.us-ph{box-sizing:border-box;border:1.5px dashed #7b8598;border-radius:5px;background:#fff;margin:1px}.us-selbst input.us-ph,.us-lee.an{border:2.5px solid #1f4e9e;background:#fff8dd}.us-selbst input.us-ph{display:inline-block;width:calc(var(--z) - 2px);height:calc(var(--z) - 2px);min-width:0;min-height:0;padding:0;text-align:center;font:700 calc(var(--z)*.62)/1 inherit;font-family:inherit;color:#1d2b53;vertical-align:middle}.us-selbst input.us-ph:focus{outline:3px solid #f5b800;outline-offset:1px}.us-selbst .no,.us-selbst input.us-ph.no{border-color:#b3261e;background:#fdeceb;color:#b3261e;text-decoration:line-through}.us-kopf .us-lee{display:inline-block;width:var(--z);height:calc(var(--z)*.9)}.us-cb{position:relative;min-height:calc(var(--z)*4.55);display:flex;align-items:center}.us-cb p{margin:0}.us-st{position:absolute;inset:0;display:flex;align-items:center;font-size:1.05em}.us-fig{flex:none;width:calc(var(--z)*3.2);opacity:0;transform:translate(-30%,-60%) scale(.5) rotate(-12deg)}.us-selbst .us-fig svg{display:block;width:100%;height:auto;border:0;background:none;padding:0;border-radius:0}.us-selbst~.anim-ctl button[aria-pressed=true]{background:#dfe8f8;color:#1d2b53;box-shadow:inset 0 0 0 2px #1d2b53}.us-ef,.us-cb.froh .us-ea{display:none}.us-cb.froh .us-ef{display:inline}.us-cb .us-bl{visibility:hidden;position:relative;flex:1;min-width:0;margin-left:calc(var(--z)*.5);padding:.5em .7em;border:2px solid #1d2b53;border-radius:14px;background:#fff;color:#1d2b53;font-weight:600}.us-bl::before{content:'';position:absolute;left:-10px;top:50%;width:15px;height:15px;margin-top:-9px;background:#fff;border:2px solid #1d2b53;border-width:0 0 2px 2px;transform:rotate(45deg)}.us-cb.da .us-bl{visibility:visible}.us-cb.da .us-st{visibility:hidden}.us-cb.da .us-fig{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.4,.6,1),opacity .2s}.us-ta{display:grid;grid-template-columns:repeat(5,1fr) 1.9fr;gap:5px;margin-top:4px}.us-ta button{min-height:max(40px,calc(var(--z)*1.5));padding:0;font-size:calc(var(--z)*.72);font-weight:700;border-radius:9px}.us-ta .us-hi{grid-area:1/6/3/7;font-size:calc(var(--z)*.6);line-height:1.2;background:#ffd166;color:#1d2b53;border:2px solid #1d2b53}.us-ta .us-hi:disabled{opacity:.55}@container(min-width:620px){.us-sg{--z:min(28px,100cqw/23.5);grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--z)*.8);align-items:start}}.rtx .pgraph.anim[data-anim$=coach]:not(.anim-gross){float:none;width:100%;max-width:none;margin:0}.praes .us-sg{--z:min(1.45em,100cqw/11.6)}@container(min-width:620px){.praes .us-sg{--z:min(1.75em,100cqw/23.5)}.praes .anim-gross .us-sg{--z:calc(100cqw/23.5)}}@media(prefers-reduced-motion:reduce){.us-cb.da .us-fig{transition:none}}
+/* patch700 */.pu-quiz .par-f{min-height:2.6em}.pu-quiz .par-v{min-height:2.8em}.par-v.pu-ok{color:#17703d;font-weight:600}.par-v.pu-no{color:#a5281b;font-weight:600}.anim-ctl button.pu-r{background:#dff3e4;border-color:#1e8449;color:#145a32;font-weight:700}.anim-ctl button.pu-f{background:#fdeceb;border-color:#b3261e;color:#8e1b12}.par-g [data-pk]:focus-visible{outline:3px solid #f5b800;outline-offset:2px}.pu .rtx .ptab td:not(:has(svg)),.pu #skBlatt .ptab td:not(:has(svg)){text-align:left}.pu .rtx .ptab td:empty,.pu #skBlatt .ptab td:empty{min-width:2.8em}@media(max-width:480px){.pu .rtx .ptab td:empty{min-width:1.9em}}.fb.warn .hilf+.hilf{margin-top:8px;padding-top:8px;border-top:1px dashed #d9b75a}
 .zv-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.6;background:var(--pan2)}.praes .par .anim-sl{font-size:.75em}.praes .par .anim-ctl button{font-size:.68em}.praes .par-info{font-size:.8em}.praes .par .anim-sl input{width:min(320px,30vw)}.pw-gl p{margin:.15em 0;font-weight:600}.pw-gl .pw-ok{color:#1e8449}.pw-gl .pw-no{color:#c0392b}.anim-ctl.anim-haupt{gap:8px 14px;margin-top:10px}.anim-ctl.anim-haupt button.pri{font-weight:700}.praes .par-g.ab2 svg{max-height:54vh;width:auto;max-width:100%;margin:0 auto}.gmulti{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 14px;margin:10px 0}.gmulti figure{margin:0;border:1px solid #d5d8dc;border-radius:10px;padding:6px 8px 4px;background:#fff;color:#222}.gmulti figcaption{font-weight:700;font-size:1.05em;margin:0 0 2px 4px}.gmulti svg{width:100%;height:auto;display:block}.praes .gmulti{grid-template-columns:repeat(auto-fill,minmax(min(30vw,420px),1fr))}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
@@ -572,6 +574,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
 #skBlatt .sk-halb .graph{float:none;width:100%;margin:1mm 0 0}
 /* Stufen aus skPasst (tools/skript.js): Bilder am Rand und Abstände etwas kleiner, nur wenn dadurch eine Seite wegfällt */
+#skBlatt .sk-aufd{display:block;min-width:55mm;height:9mm}
 #skBlatt.sk-eng1{--skb:.93}#skBlatt.sk-eng2,#skBlatt.sk-eng3{--skb:.87}
 #skBlatt.sk-eng3 h2{padding:3mm 0 1mm}#skBlatt.sk-eng3 .sk-e p{margin-bottom:1.3mm}#skBlatt.sk-eng3 .sk-q{padding:1.5mm 0 2mm}#skBlatt.sk-eng3 .sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt.sk-eng3 .sk-e .rech{margin-bottom:1.5mm}
 #skBlatt .sk-knapp h2{padding:3mm 0 1mm}#skBlatt .sk-knapp.sk-e p{margin-bottom:1.3mm}#skBlatt .sk-knapp .sk-q{padding:1.5mm 0 2mm}#skBlatt .sk-knapp.sk-e .merke{margin:2mm 0 2.2mm;padding:1.5mm 4mm .5mm}#skBlatt .sk-knapp.sk-e .rech{margin-bottom:1.5mm}
@@ -669,6 +672,23 @@ input.bad,.lk.bad,select.bad{border-color:var(--bad)}
 /* Sprunglink: erst sichtbar, wenn er den Tastaturfokus hat */
 .lz-skip{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#1d2b53;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
 .lz-skip:focus{top:12px}
+
+/* Zwei Fassungen: normal und leichter, siehe tools/fassungen.js */
+.lzfas{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;min-height:34px;margin:2px 0 0;padding:5px 10px;border:1px solid #cfd5e6;border-radius:8px;background:#f5f7fc;font-size:14px;font-weight:400;color:#1d2b53;text-align:left}
+.lzfas-w{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.lzneu.lzfasl{margin-bottom:14px;background:#eef2fb;border-color:#b9c4e0}.lzfasl .sm{background:#fff}
+.fasseg{display:inline-flex;border:1px solid #767d90;border-radius:8px;overflow:hidden;vertical-align:middle}
+.fasseg button{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-height:36px;padding:5px 14px;border:0;border-radius:0;background:#fff;color:#1d2b53;font-size:14px;font-weight:600}
+.fasseg button+button{border-left:1px solid #767d90}.fasseg button.an{background:#1d2b53;color:#fff}
+.fasstd{margin-left:10px}.fasalle{gap:6px 10px;margin:0 0 10px}
+.fastab td,.fastab th{text-align:left;vertical-align:middle;overflow-wrap:anywhere}.fastab td:first-child{font-weight:600}
+.fasaus button{display:block;text-align:left;padding:2px 0;font-size:14px}
+.faszwei{display:grid;gap:16px}@media(min-width:900px){.faszwei{grid-template-columns:1fr 1fr}}
+.faska h3{margin:0 0 4px}.faszl{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.faszl .lzk-b{display:flex;flex-wrap:wrap;gap:8px}
+.fastest{gap:8px 12px;margin:0 0 16px}
+.faslehr table{min-width:min(100%,360px)}
+@media(max-width:600px){.fastab,.fastab tbody{display:block}.fastab thead{display:none}.fastab tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fastab td{border:0;padding:2px 4px}.fastab td:first-child{flex:1 0 100%}.fasaus>.mut{display:none}.fasaus{flex:1 0 100%}}
+.lzstart{text-align:center}.lzstart p{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -769,9 +789,10 @@ const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.g
 const L8='abcdefgh',G8='ABCDEFGH';
 const zP=(t,l,r)=>t.vor?r+' '+l:l+' → '+r;
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
-const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
+const STUFEN={basis:'Basis',training:'Training',matura:'Matura',knobeln:'Knobeln'};/* patch400: Knobeln nur in der Unterstufe, Matura nur in der Oberstufe */
+const stufenE=x=>Object.entries(STUFEN).filter(([k])=>k!==(x===1?'matura':'knobeln'));
 const FORMATE={typ1:'Typ 1',typ2:'Typ 2'};
-const katChips=t=>(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
+const katChips=t=>(fasT(t)?'<span class="chip kat">leichter</span>':'')+(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
 const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm',einordnen:'Einordnen'};
 const artOf=t=>isMulti(t)?'multi':t.typ||'calc';
 const fkA=v=>Array.isArray(v)?v:(v?[v]:[]);
@@ -791,7 +812,7 @@ document.addEventListener('input',e=>{if(!e.target.classList?.contains('fq'))ret
 function fkBar(list){
   const f=st.fk||{};const has=k=>list.some(t=>t[k]);const arts=[...new Set(list.map(artOf))];
   const grp=(k,lab,opts)=>`<div class="fkrow"><span class="small mut">${lab}</span>${[['','Alle'],...opts].map(([v,l])=>`<button type="button" class="fk${(v===''?!fkA(f[k]).length:fkA(f[k]).includes(v))?' on':''}" aria-pressed="${v===''?!fkA(f[k]).length:fkA(f[k]).includes(v)}" data-act="fk" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  const out=(has('stufe')?grp('stufe','Stufe',Object.entries(STUFEN)):'')+(has('format')&&fkA(f.stufe).includes('matura')?grp('format','Format',Object.entries(FORMATE)):'')+(arts.length>1?grp('art','Art',arts.map(a=>[a,ARTEN[a]||a])):'');   return fqIn()+(out?`<div class="fkbar">${out}</div>`:''); }
+  const out=(has('stufe')?grp('stufe','Stufe',stufenE(curSek())):'')+(has('format')&&fkA(f.stufe).includes('matura')?grp('format','Format',Object.entries(FORMATE)):'')+(arts.length>1?grp('art','Art',arts.map(a=>[a,ARTEN[a]||a])):'');   return fqIn()+(out?`<div class="fkbar">${out}</div>`:''); }
 const TVAL={},TSEL={};
 const LKRE=/\{\{([^{}]+)\}\}/g;
 function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
@@ -12349,7 +12370,7 @@ const BANK=[
 function prep(t){
   if(t._p)return t;
   if(t.typ==='luecke')t._lk=lkParts(t.text);
-  else if(t.typ==='teile')t.teile.forEach((x,j)=>{x.id=x.id||t.id+'#'+j;x.m=t.m;x.th=t.th;prep(x)});
+  else if(t.typ==='teile')t.teile.forEach((x,j)=>{x.id=x.id||t.id+'#'+j;x.m=t.m;x.th=t.th;x.sek=t.sek;prep(x)});
   else if(!isCh(t)&&!isOffen(t)&&t.eh){t._u=parseUnit(t.eh);t._disp=t.eh;t._du={f:1,d:t._u.d}}
   else if(!isCh(t)&&!isOffen(t)){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
   t._p=1;return t;
@@ -12407,8 +12428,10 @@ function ehCheck(t,I,a,tol){
   const x=+(a.x*u.f/t._u.f).toPrecision(12);
   if(!sameDim(u.d,t._u.d)||(eh==='°C'&&!t.diff&&/K/.test(un)))return zahl(a.x).ok?{ok:false,near:true,code:'einheit-falsch',msg:`Die Zahl stimmt, aber „${a.unit}“ ist hier nicht die richtige Einheit. Schau in der Angabe nach, in welchen Einheiten die Größen stehen.`}:{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist hier nicht die richtige Einheit. Überleg, welche Größe gesucht ist.`};
   return zahl(x)}
+/* patch400: 40 305 (überall) und 40.305 (Unterstufe, wenn das Ergebnis mindestens 1000 ist) als eine Zahl lesen */
+const tausN=(t,x,V)=>{const f=(m,a,b,c)=>a+b+c.replace(/\D/g,'');let s=String(x??'').replace(/(^|[^\d.,])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?!\d)/g,f);if(tSek(t)===1&&V>=1000&&Number.isInteger(V))s=s.replace(/(^|[^\d.,])(\d{1,3})((?:\.\d{3})+)(?![\d.,])/g,f);return s};
 function check(t,I,input,tol){
-  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=(t.eh&&uhrA(input,t.eh))||parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
+  prep(t);input=tausN(t,input,I?.V);if(t.rech)return rechCheck(t,I,input,tol);if(tSek(t)===1){const q=parseAnswer(input);if(!q)return{ok:false,code:'format',msg:'Das kann ich nicht lesen. Trag eine Zahl ein, zum Beispiel 25.'};if(q.rechnung)return{ok:false,code:'format',msg:'Das ist noch eine Rechnung. Rechne sie aus und trag das Ergebnis ein.'}}if(t.tol!=null)tol=+t.tol;const a=(t.eh&&uhrA(input,t.eh))||parseAnswer(input);if(t.eh)return ehCheck(t,I,a,tol);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -12469,7 +12492,7 @@ const testPool=()=>allTasks().filter(isTestT);
 const usedIn=id=>[...st.pakete.filter(p=>p.aufgaben.includes(id)).map(p=>'Paket „'+p.titel+'“'),...st.pfade.filter(pf=>pf.schritte.some(x=>(x.aufgaben||[]).includes(id))).map(pf=>'Lernpfad „'+pf.titel+'“')];
 const klasseById=id=>st.klassen.find(k=>k.id===id);
 /* Ausgeblendet (versteckt:true): nur für die Lehrkraft sichtbar. In der Ansicht der Studierenden (auch Testmodus) nicht. */
-const sichtbar=p=>!(p&&p.versteckt&&st.role==='schueler');
+const sichtbar=p=>!(p&&p.versteckt&&st.role==='schueler')&&fasSicht(p);
 const ausChip=p=>p.versteckt?'<span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':'';
 const zurBtn=(p,kind)=>p.vorlage?`<button data-act="zur${kind}" data-v="${esc(p.id)}" title="Aus dem Kurs nehmen und zurück zu den fertigen ${kind==='Pf'?'Lernpfaden':'Aufgabenpaketen'} legen. Fortschritte bleiben gespeichert. Zurückholen geht in der Übersicht unter „Noch nicht im Kurs“.">Zurücklegen</button>`:'';
 /* Zurücklegen/Zurückholen: was 'pf'|'pk' */
@@ -12484,7 +12507,7 @@ const ausBtn=(p,kind)=>`<button data-act="aus${kind}" data-v="${esc(p.id)}" titl
 
 async function loadTeacher(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
-  st.testIds=tp?.ids||[];
+  st.testIds=tp?.ids||[];await fasLaden(window.LUMO_KURS);
   st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pkZ=pk.filter(p=>p.zurueck);st.pfZ=pf.filter(p=>p.zurueck);st.pakete=pk.filter(p=>!p.zurueck).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf.filter(p=>!p.zurueck).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));pfNrSync();
   if(S.canTeach)try{if(!await dget('config/pksichtbar')){const zs=st.pakete.filter(x=>x.vorlage&&x.versteckt&&!x.frist);for(const x of zs){delete x.versteckt;await dset('pakete/'+x.id,x)}await dset('config/pksichtbar',{ts:Date.now(),n:zs.length})}}catch(e){}
   try{st.tests=S.canTeach?await dlist('tests'):[]}catch(e){st.tests=[]}lzOrdne();
@@ -12497,7 +12520,7 @@ async function loadTeacher(){
 }
 async function loadPublic(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
-  st.testIds=tp?.ids||[];
+  st.testIds=tp?.ids||[];await fasLaden(window.LUMO_KURS);
   st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk.filter(p=>!p.zurueck);st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();
   await infLaden();
 }
@@ -12529,7 +12552,7 @@ function renderTeacher(){
   let h=`<nav class="row lztabs" aria-label="Bereiche des Kurses" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${ist(k)?'pri':''}"${ist(k)?' aria-current="page"':''}>${l}</button>`).join('')}${KZ?`<a href="./#kurs=${esc(KZ)}">Studierende${(()=>{const n=((window.LUMO_SITZUNG||{}).kurse||[]).find(x=>x.id===KZ)?.n;return n!=null?` (${+n})`:''})()}</a><a class="lzgear" href="./#einstellungen=${esc(KZ)}" title="Einstellungen"><span aria-hidden="true">⚙</span><span class="sr-only">Einstellungen</span></a>`:''}</nav>`;
   if(ERG)h+=`<div class="lzseg" role="group" aria-label="Ergebnisse anzeigen">${[['auswertung','Je Aufgabenpaket'],['diagnose','Lernstand je Thema']].map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-pressed="${st.ltab===k}">${l}</button>`).join('')}</div>`;
   if(st.ltab==='start')return h+lumoStart();
-  if(st.ltab==='infos')return h+infLehrer();
+  if(st.ltab==='infos')return h+infLehrer();if(st.ltab==='fas')return h+fasSeite();
   if(st.ltab==='klassen')st.ltab='start';
   if(window.LUMO_SITZUNG&&!st.klassen.length&&['pakete','pfade','test','auswertung','diagnose'].includes(st.ltab))return h+'<div class="empty">Legen Sie zuerst in Lumo einen Mathe-Kurs an. <a href="./#neu=Mathematik">Kurs anlegen →</a></div>';
   if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();
@@ -12545,7 +12568,7 @@ function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started
 function paketList(){if(st.wahl?.was==='pk')return wahlHTML('pk');
   if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>`;
   return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>${pkVorlagenUpdHTML()}
-  ${lzGruppen(st.pakete,'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<div class="grid lzkg">${L.map(pkKachel).join('')}</div>`)).join('')}`;
+  ${lzGruppen(fasN(st.pakete),'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<div class="grid lzkg">${L.map(pkKachel).join('')}</div>`)).join('')}`;
 }
 function paketEditor(){
   const p=st.editP;const k=klasseById(p.klasse)||st.klassen[0];const mod=k?.modul||1;
@@ -12569,7 +12592,7 @@ function paketEditor(){
 /* patch42: Aufgabe aus der Vorschau direkt in ein Paket, einen Übungsschritt eines Lernpfads oder einen Test legen (nur im Lumo-Kurs). */
 const TW={e:'Schularbeit',neu:'+ Neue Schularbeit',nur:'Aufgaben im Testpool passen nur in eine Schularbeit.'};
 function addBox(t){const kl=window.LUMO_KURS;if(!kl||!S.canTeach)return'';const tp=isTestT(t),a=st.addSel||{},drin=' (schon enthalten)';
-  const pk=st.pakete.filter(p=>p.klasse===kl),pf=st.pfade.filter(p=>p.klasse===kl),ts=(st.tests||[]).filter(x=>x.klasse===kl);
+  const pk=fasN(st.pakete).filter(p=>p.klasse===kl),pf=fasN(st.pfade).filter(p=>p.klasse===kl),ts=(st.tests||[]).filter(x=>x.klasse===kl);
   const row=(lab,id,opts,k)=>`<div class="addrow"><label for="${id}">${lab}</label><select id="${id}">${opts}</select><button data-act="addTo" data-v="${k}">Hinzufügen</button></div>`;
   const oP=pk.map(p=>`<option value="${esc(p.id)}"${a.p===p.id?' selected':''}>${esc(p.titel)}${p.aufgaben.includes(t.id)?drin:''}</option>`).join('')+`<option value="+"${a.p==='+'?' selected':''}>+ Neues Aufgabenpaket</option>`;
   const oPf=pf.map(p=>{const n=pfNr(p);const o=p.schritte.map((x,i)=>x.typ==='aufgaben'?`<option value="${esc(p.id)}|${i}"${a.pf===p.id+'|'+i?' selected':''}>${n?n+'.'+(i+1)+' ':'Schritt '+(i+1)+': '}${esc(x.titel||'Übung')}${(x.aufgaben||[]).includes(t.id)?drin:''}</option>`:'').join('');return o?`<optgroup label="${esc((n?n+' ':'')+p.titel)}">${o}</optgroup>`:''}).join('');
@@ -12581,7 +12604,7 @@ function bankView(){
   const t=st.sel&&taskById(st.sel);
   return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenbank</h2><span class="sp"></span><button data-act="newT">Eigene Aufgabe</button><button class="pri" data-act="kiOpen">Mit KI erstellen</button></div>
   <div class="row" style="margin-bottom:14px">${bmList().map(m=>`<button data-act="bm" data-v="${m}" class="${st.bm===m?'pri':''}">${bmL(m)}</button>`).join('')}<span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
-  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${thOf(st.bm).map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}${curSek()===2&&TH_EXTRA[st.bm]?.length?`<optgroup label="Andere Schularten">${TH_EXTRA[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`:''}</select><span class="mut small" id="bankN">${list.length} Aufgaben</span></div>${s1?`<label class="inl small" style="margin:-6px 0 12px"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>`:''}${fkBar(list0)}
+  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${thOf(st.bm).map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}${curSek()===2&&TH_EXTRA[st.bm]?.length?`<optgroup label="Andere Schularten">${TH_EXTRA[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`:''}</select><span class="mut small" id="bankN">${list.length} Aufgaben</span></div>${s1?`<div class="row" style="gap:4px 18px;margin:-6px 0 12px"><label class="inl small" style="margin:0"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>${fasBox(curK())}</div>`:''}${fkBar(list0)}
   <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" data-q="${esc(qText(x))}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span>${katChips(x)}</button>`).join('')||(s1?`<p class="mut">Noch keine Aufgaben für die ${esc(bmL(st.bm))}. Mit „Eigene Aufgabe“ legen Sie welche an.${st.oberst?'':' Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet.'}</p>`:'<p class="mut">Keine Aufgaben.</p>')}</div>
   <div class="bankpv">${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur bei den Schularbeiten.</p>':''}${t?preview(t)+addBox(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
 }
@@ -12591,7 +12614,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow${t.vor?' zvor':''}">${t.vor?'':`<span class="zl">${tpl(p[0],I.vals,{})}</span>`}<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select>${t.vor?`<span class="zl">${tpl(p[0],I.vals,{})}</span>`:''}</div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked,t)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':/^\?(\d{1,3}(\s\d{3}){2,}|\d{7,})$/.test(c)?' tbW':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked,t)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.gerade?'<p class="small mut gk-tip gk-tip-p">Tippe auf zwei Gitterpunkte, die auf der Geraden liegen. Die Gerade wird dann gezeichnet. Nochmals tippen löscht einen Punkt.</p>':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{}).replace(/\n/g,'<br>')+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -12600,7 +12623,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
   else if(t.bruch&&istBr(t.f))h+=`<div class="ans">${brFeld('ans-'+esc(key),tv,'',"",locked)}</div>`;
-  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std||t.eh?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std||t.eh?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked,t)}`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
@@ -12621,7 +12644,7 @@ function lsgIn0(t,I){
 }
 function preview(t){
   let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
-  return`<div class="card"><div class="row small mut"><span class="chip">Modul ${t.m}</span><span class="chip">${esc(t.th)}</span>${katChips(t)}${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
+  return`<div class="card"><div class="row small mut"><span class="chip">${bmL(t.m,tSek(t))}</span><span class="chip">${esc(t.th)}</span>${katChips(t)}${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
   <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'prev',false)}
   <div class="row" style="margin-top:12px">${isOffen(t)?'':'<button class="pri" data-act="prevCheck">Prüfen</button>'}<button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
   ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${tpl(t.hint,I.vals||{},{})}</p>`:''}
@@ -12645,7 +12668,7 @@ function taskEditor(){
   <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option><option value="zuord" ${t.typ==='zuord'?'selected':''}>Zuordnung</option><option value="offen" ${t.typ==='offen'?'selected':''}>Offene Frage (nur Test)</option></select></label></div>
   <label>Aufgabentext<textarea id="tText" placeholder="${t.typ==='luecke'?'Die Einheit der Kraft ist {{Newton|Joule|Watt}}.':'Ein Auto fährt mit {v} km/h …'}">${esc(t.text)}</textarea><span class="small mut">${t.typ==='luecke'?'Lücken in doppelten Klammern: {{richtig|falsch|falsch}}. Das erste Wort ist richtig, die Reihenfolge wird gemischt.':'Variablen in geschwungenen Klammern, z. B. {v}.'}</span></label>
   <label>Diagramm (optional)<textarea id="tGraph" class="mono" placeholder="x: t in s; 0 bis 10 Schritt 2&#10;y: v in m/s; 0 bis 20 Schritt 5&#10;Kurve A: 0 0; 4 20; 10 20&#10;Kurve B: f(x)=2*x">${esc(graphToText(t.graph))}</textarea><span class="small mut">Achsen „x:“ und „y:“, dann je Kurve Punkte oder eine Formel in x.</span></label>
-  <div class="f3"><label>Stufe<select id="tStufe"><option value="">–</option>${Object.entries(STUFEN).map(([v,l])=>`<option value="${v}" ${t.stufe===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Format<select id="tFormat"><option value="">–</option>${Object.entries(FORMATE).map(([v,l])=>`<option value="${v}" ${t.format===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Grundkompetenz<input id="tGk" value="${esc(t.gk||'')}" placeholder="z. B. AN 3.3"></label></div>
+  <div class="f3"><label>Stufe<select id="tStufe"><option value="">–</option>${stufenE(tSek(t)).map(([v,l])=>`<option value="${v}" ${t.stufe===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Format<select id="tFormat"><option value="">–</option>${Object.entries(FORMATE).map(([v,l])=>`<option value="${v}" ${t.format===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Grundkompetenz<input id="tGk" value="${esc(t.gk||'')}" placeholder="z. B. AN 3.3"></label></div>
   ${t.typ==='luecke'||t.typ==='offen'?'':t.typ==='zuord'?`<label>Paare (eine pro Zeile: links | rechts)<textarea id="tPaare" placeholder="f(x) = x² | f′(x) = 2x">${esc((t.paare||[]).map(p=>p[0]+' | '+p[1]).join('\n'))}</textarea></label><label>Zusätzliche falsche Antworten rechts (eine pro Zeile, optional)<textarea id="tExtra">${esc((t.extra||[]).join('\n'))}</textarea></label>`:t.typ==='mc'?`<label>Richtige Antworten<select id="tN"><option value="1">1 (normale Auswahl)</option><option value="2" ${+t.n===2?'selected':''}>2 (z. B. „2 aus 5“)</option></select></label><label>Antworten (eine pro Zeile, die ersten ${+t.n>1?t.n:'eine'} ${+t.n>1?'sind':'ist'} richtig; optional „| Rückmeldung“ für falsche Antworten)<textarea id="tOpts">${esc((t.opts||[]).map((o,i)=>o+(t.fb?.[i]?' | '+t.fb[i]:'')).join('\n'))}</textarea></label>`:`
   <label>Zufallsvariablen (eine pro Zeile)<textarea id="tVars" class="mono" placeholder="v: 36; 54; 72; 90&#10;m: 2 bis 10 Schritt 2">${esc(varsToText(t.vars))}</textarea><span class="small mut">Am besten schöne Werte als Liste („v: 36; 54; 72“) oder als Bereich („m: 2 bis 10 Schritt 2“).</span></label>
   <label>Formel für das Ergebnis in SI-Einheiten<input id="tF" class="mono" value="${esc(t.f)}" placeholder="v/3.6"><span class="small mut">Erlaubt: + − * / ^ ( ), sqrt, sind, cosd, tand, asin, ln, log, pi und die Konstanten g, G, kC, hP, eC, cL, cW.</span></label>
@@ -12685,10 +12708,10 @@ function validateTask(o){
 }
 function auswertung(){
   if(!st.pakete.length)return`<div class="empty">Noch keine Pakete.</div>`;
-  const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];
+  const p=st.pakete.find(x=>x.id===st.aus)||fasN(st.pakete)[0];
   const tasks=p.aufgaben.map(taskById).filter(Boolean);
   const subs=realAbg().filter(a=>a.pakete?.[p.id]).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  let h=`<div class="row" style="margin-bottom:14px"><h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel)}</option>`).join('')}</select><button data-act="reload">Aktualisieren</button></div>`;
+  let h=`<div class="row" style="margin-bottom:14px"><h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.filter(x=>!fasL(x)||x.id===p.id||stats(x).started).map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel+fasW(x))}</option>`).join('')}</select><button data-act="reload">Aktualisieren</button></div>`;
   if(!subs.length)return h+`<div class="empty">Zu „${esc(p.titel)}“ gibt es noch keine Bearbeitungen.<br>Mit „Testen“ bei den Paketen kannst du es selbst ausprobieren.</div>`;
   const cell=(r,max)=>{if(!r||!r.v)return['open','–'];if(r.ok)return r.v===1?['ok1','✓']:['ok2','✓'+r.v];if(max&&r.v>=max)return['bad','✗'];return['try','…']};
   const per=tasks.map(t=>{let ok=0,first=0,tried=0;const errs={};subs.forEach(s=>{const r=s.pakete[p.id].tasks?.[t.id];if(r?.v){tried++;if(r.ok)ok++;if(r.ok&&r.v===1)first++;(r.f||[]).forEach(c=>errs[c]=(errs[c]||0)+1)}});return{t,ok,first,tried,errs}});
@@ -12718,7 +12741,7 @@ function renderStudent(){
   const k=klasseById(st.stud.klasse);const ps=st.pakete.filter(p=>p.klasse===st.stud.klasse&&sichtbar(p)).sort((a,b)=>String(a.frist||'9').localeCompare(String(b.frist||'9')));
   if(st.curPf)return renderPfad();
   if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
-   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${lzStud(ps)}<div style="margin-top:32px">${myLernstand()}</div>`;
+   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${fasTestHTML()}${infStudent()}${lzStud(ps)}<div style="margin-top:32px">${myLernstand()}</div>`;
   const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
   const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const ik='pk|'+p.id+'|'+t.id;inkPre('pk|'+p.id+'|');const r=rec.tasks[t.id]||{v:0};
   const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
@@ -12730,8 +12753,8 @@ function renderStudent(){
   <div class="card"><div class="row small mut"><span class="chip">Aufgabe ${st.curT+1}</span><span class="chip">${esc(t.th)}</span><span class="sp"></span>${max?`<span>Versuch ${Math.min(r.v+ (locked?0:1),max)} von ${max}</span>`:r.v?`<span>${r.v} Versuche</span>`:''}${inkBtn(ik)}</div>
    <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'s',locked)}${inkBox(ik,'',2)}
    ${r.a&&!isCh(t)?`<p class="small mut">Deine letzte Antwort: ${esc(r.a)}</p>`:''}
-   <div class="row" style="margin-top:12px">${locked?'':`<button class="pri" data-act="sCheck">Prüfen</button>`}${t.hint&&!r.ok?`<button data-act="sHint">${r.h?'Hinweis':'Hinweis anzeigen'}</button>`:''}${(!locked&&r.v>=1&&!max)?`<button class="link" data-act="sShowL">Lösung ansehen</button>`:''}</div>
-   ${r.h&&!r.ok&&t.hint?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:''}
+   <div class="row" style="margin-top:12px">${locked?'':`<button class="pri" data-act="sCheck">Prüfen</button>`}${t.hint&&!r.ok&&hilfK(t,r.h||0)!==''?`<button data-act="sHint">${hilfK(t,r.h||0)||(r.h?'Hinweis':'Hinweis anzeigen')}</button>`:''}${(!locked&&r.v>=1&&!max)?`<button class="link" data-act="sShowL">Lösung ansehen</button>`:''}</div>
+   ${r.h&&!r.ok&&t.hint?hilfH(t,I,r.h):''}
    ${fbHTML(st.fb[t.id]||(r.ok?{ok:true}:null))}
    ${(max&&r.v>=max&&!r.ok)?`<div class="fb bad"><b>Keine Versuche mehr.</b>Schau dir den Lösungsweg an.</div>`:''}
    ${showL?lsgHTML(t,I):''}
@@ -12773,7 +12796,7 @@ function simGo(){cancelAnimationFrame(simAnim);if(matchMedia('(prefers-reduced-m
 async function saveStudent(){if(!st.stud)return;await queueSave('abgaben/'+st.stud.key,st.sdoc)}
 async function openStudent(name,klasse,test){
   const key=test?'test-'+klasse:S.lumoKey?S.lumoKey+'-'+klasse:S.mode==='db'&&S.uid?S.uid:'lokal-'+name.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-')+'-'+klasse;
-  st.stud={name,klasse,key};
+  st.stud={name,klasse,key};if(st.zut?.kurs!==klasse)await fasLaden(klasse);
   let d=null;try{d=await dget('abgaben/'+key)}catch(e){}
   st.sdoc=d||{name,klasse,pakete:{}};st.sdoc.name=name;st.sdoc.klasse=klasse;st.sdoc.key=key;if(test)st.sdoc.test=true;else delete st.sdoc.test;st.curP=null;st.fb={};
   LS.setItem('mathe:lastName',name);LS.setItem('mathe:login',JSON.stringify({name,klasse}));
@@ -12815,14 +12838,14 @@ const H={
   delT:async v=>{try{await ddel('aufgaben/'+v);st.eigene=st.eigene.filter(t=>t.id!==v);st.sel=null}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   addK:async()=>{const n=$('#kName').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}const m=+$('#kMod').value;const code='PH'+m+'-'+Math.random().toString(36).slice(2,7).toUpperCase();const list=[...st.klassen,{id:'k'+uid(),name:n,modul:m,code}];try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}render()},
   delK:async v=>{const list=st.klassen.filter(k=>k.id!==v);try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}st.delAsk=null;render()},
-  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];const tasks=p.aufgaben.map(taskById).filter(Boolean);const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(i+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
+  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||fasN(st.pakete)[0];const tasks=p.aufgaben.map(taskById).filter(Boolean);const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(i+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
   login:async()=>{const name=$('#sName').value.trim(),code=$('#sCode').value.trim().toUpperCase();const k=st.klassen.find(x=>x.code.toUpperCase()===code);if(!name){$('#loginErr').textContent='Bitte gib deinen Namen ein.';return}if(!k){$('#loginErr').textContent='Diesen Klassencode gibt es nicht.';return}await openStudent(name,k.id);render()},
   logout:()=>{location.href='./'},
   openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
   closeP:async()=>{st.curP=null;if(st.testVon)return H.backTeacher();render()},
   thZu:v=>{const i=v.indexOf('|'),k=lzZuK(v.slice(0,i),v.slice(i+1)),z=lzZu();z.has(k)?z.delete(k):z.add(k);try{localStorage.setItem(LZ_ZU,JSON.stringify([...z]))}catch(e){}render();document.querySelector(`.thtog[data-v="${CSS.escape(v)}"]`)?.focus()},
   goT:v=>{st.curT=+v;st.askSubmit=false;render();const c=document.querySelector('.two.st > .card');window.scrollTo({top:c?Math.max(0,c.getBoundingClientRect().top+window.scrollY-8):0,behavior:'smooth'})},
-  sHint:()=>{const t=curTask();const r=curRec(t);if(!r.h){r.h=1;saveStudent()}render()},
+  sHint:()=>{const t=curTask();const r=curRec(t);if((r.h||0)<hilfA(t).length){r.h=(r.h||0)+1;saveStudent()}render()},
   sShowL:()=>{const t=curTask();st.showL[t.id]=1;const r=curRec(t);r.l=1;saveStudent();render()},
   sCheck:()=>{const p=st.pakete.find(x=>x.id===st.curP);const t=curTask();const r=curRec(t);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);
     let res,ans;if(isCh(t)){res=mcCheck(t,'s',I,(+p.tol||2)/100);if(res.code==='format'){toast(res.msg);return}ans=res.ans}
@@ -12868,7 +12891,8 @@ function mcCheck(t,key,I,tol){
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?tbFn(x,TT[n]):null);const HC=v.map(tbHatC);
     const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0&&TT[tb].w){const D=TT.map(T=>T&&T.d||'').join(' '),vk=[TT[tb].v,...TT[tb].w],vs=vk.some(x=>D.includes(x))||!vk.some(x=>D.includes(x.toUpperCase()))?vk:vk.map(x=>x.toUpperCase());return{ok:false,code:'format',msg:`„${v[tb]}“ kann ich nicht lesen. Der Term darf hier nur die Variablen ${vs.slice(0,-1).join(', ')} und ${vs.at(-1)} enthalten.${/x/i.test(v[tb])&&!vs.some(q=>/x/i.test(q))?' Das Malzeichen ist *.':''}`}}if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
-    const nums=v.map((x,n)=>TT[n]?0:tbNum(x));const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ kann ich nicht lesen. Trag eine Zahl oder eine Rechnung ein, z. B. 6,1 oder 3*4^2.`};
+    if(tSek(t)===1&&!t.rechOk){const v1=v.map((x,n)=>TT[n]?x:tausN(t,x,tbNum(tbShow(t.tab[cs[n][0]][cs[n][1]],I))));const q=v1.findIndex((x,n)=>!TT[n]&&!t.bruch&&!isFinite(tbNum0(ohneGl(x)))&&isFinite(tbNum(x)));if(q>=0)return{ok:false,code:'format',msg:`„${v[q]}“ ist noch eine Rechnung. Rechne sie aus und trag das Ergebnis ein.`};const u=v1.findIndex((x,n)=>!TT[n]&&!isFinite(tbNum(x)));if(u>=0)return{ok:false,code:'format',msg:`„${v[u]}“ kann ich nicht lesen. Trag eine Zahl ein.`}}
+    const nums=v.map((x,n)=>TT[n]?0:tbNum(tausN(t,x,tbNum(tbShow(t.tab[cs[n][0]][cs[n][1]],I)))));const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ kann ich nicht lesen. Trag eine Zahl oder eine Rechnung ein, z. B. 6,1 oder 3*4^2.`};
     const tW=n=>{const T=TT[n],e=tplRaw(T.e,I.vals,{}).replace(/−/g,'-');return z=>{try{return tbEv(e,T,z,I.vals)}catch(_){return NaN}}};
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
@@ -26215,17 +26239,19 @@ const PK_VORLAGEN=[
   ]
  }
 ];
-const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
+/* patch400: Vorlagen mit sek:1 gehören zur Klasse (nr) der Unterstufe, alle anderen zum Modul */
+const vorOk=(v,k)=>!!k&&!v.leicht&&(tSek(v)===1?kSek(k)===1&&+v.m===+(k.nr||k.modul):(kSek(k)===2||!!st.oberst)&&+v.m===+k.modul);
+const pkVorlagen=()=>{const k=klasseById(defKl());return PK_VORLAGEN.filter(v=>vorOk(v,k)&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
 const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,vorlageV:t.v||1,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
 /* patch80 (23.12.2026): Fertige Aufgabenpakete haben wie Lernpfade eine Fassung v. Ist die Vorlage neuer als die Kopie im Kurs, erscheint „Neue Fassung verfügbar“. */
 const pkVorlagenNeu=()=>{const k=defKl();return st.pakete.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PK_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
-function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Neue Fassung verfügbar</h3>${us.length>1?'<button data-act="pkVorlageUpdAlle">Alle aktualisieren</button>':''}</div>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pkVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt die Aufgaben der neuen Fassung. Frist, Toleranz und Versuche bleiben, eigene Änderungen an der Aufgabenliste gehen verloren. Bisherige Antworten bleiben gespeichert.</p></div>`:''}
+function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Neue Fassung verfügbar</h3>${us.length>1?'<button data-act="pkVorlageUpdAlle">Alle aktualisieren</button>':''}</div>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel+fasW(p))}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pkVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt die Aufgaben der neuen Fassung. Frist, Toleranz und Versuche bleiben, eigene Änderungen an der Aufgabenliste gehen verloren. Bisherige Antworten bleiben gespeichert.</p></div>`:''}
 const istZur=(was,vid,k)=>(was==='pf'?st.pfZ:st.pkZ||[])?.some(z=>z.vorlage===vid&&(!k||z.klasse===k.id));
 const zurMark=was=>` <span class="lzzur" title="Du hast ${was==='pf'?'diesen Lernpfad':'dieses Aufgabenpaket'} zurückgelegt. Zurückholen bringt ${was==='pf'?'ihn':'es'} mit allen Fortschritten wieder in den Kurs.">zurückgelegt</span>`;
 function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${lzGruppen(vs,'pk').map(([th,L])=>`<h4 class="lzvg">${esc(th||'Ohne Themengebiet')}</h4>`+L.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:6px 0 12px;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')).join('')}<p class="small mut" style="margin:0">Ein einzeln übernommenes Paket ist gleich eingeblendet. Bei „Alle übernehmen“ sind die Pakete zuerst ausgeblendet, damit du sie nach und nach einblenden kannst. Die Frist setzt du unter „Bearbeiten“.</p></div>`}
-const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
+const pfVorlagen=()=>{const k=klasseById(defKl());return PF_VORLAGEN.filter(v=>vorOk(v,k)&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
-function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
+function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel+fasW(p))}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){return pfVorlagenUpdHTML()+pfVorlagenKarte()}
 function pfVorlagenKarte(){const vs=pfVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pfVorlageAlle">Alle übernehmen</button>':''}</div>${lzGruppen(vs,'pf').map(([th,L])=>`<h4 class="lzvg">${esc(th||'Ohne Themengebiet')}</h4>`+L.map(v=>{const zr=istZur('pf',v.id,k);return`<div class="row" style="margin:6px 0 12px;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pf'):''}<br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
@@ -26275,7 +26301,7 @@ function aGrossZu(){const el=aGross();if(!el)return;const b=el.querySelector('.a
 /* größte Breite --gw, bei der alles ohne Scrollen auf den Bildschirm passt */
 function aGrossPass(){const el=aGross();if(!el)return;
   if(el.dataset.gb){const v=el.querySelector(':scope>svg').viewBox.baseVal,c=el.querySelector(':scope>.pcap'),h=Math.max(c?c.offsetHeight+12:0,56);el.style.setProperty('--gw',Math.floor(Math.min(el.clientWidth-40,(el.clientHeight-30-h)*v.width/v.height))+'px');return}
-  const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas')?.getBoundingClientRect().width||0;
+  const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas,.us-spiel')?.getBoundingClientRect().width||0;
   const passt=()=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&box.scrollWidth<=box.clientWidth+1;
   const suche=seite=>{el.classList.toggle('anim-seite',seite);let a=240,z=el.clientWidth;const setz=w=>el.style.setProperty('--gw',w+'px');setz(a);if(!passt())return{w:a,b:0};
     while(z-a>4){const m=(a+z)/2;setz(m);if(passt())a=m;else z=m}setz(a);return{w:a,b:bild()}};
@@ -35958,6 +35984,359 @@ ANIM.affenschuss={unter:'Tom zielt mit der Bananenkanone genau auf den Affen. Im
     const z=f(t)/10;return[phAnz(2,70,'t',phZ1(t),'s','#333')+phAnz(78,140,'Banane fällt',phZ1(z),'m','#a04000',12.5)+phAnz(224,120,'Affe fällt',phZ1(z),'m',PH_G,12.5)+phAb(26,s),k===2?'Ohne Schwerkraft fliegt die Banane gerade zum Affen, der am Ast bleibt.':`Banane und Affe fallen in derselben Zeit um dasselbe Stück: nach ${phZ1(t)} Sekunden ${phZ1(z)} Meter. Die Banane trifft.`]},
   text(t,fertig){return!t?(k===2?['Und wenn es keine Schwerkraft gäbe?','Dann fällt niemand, weder der Affe noch die Banane.']:['Der Affe lässt beim Schuss los','Trifft die Banane, fliegt sie drüber oder drunter?']):fertig?(k===2?['Treffer, ganz ohne Bogen','Die Banane fliegt gerade, der Affe hängt am Ast.']:k?['Treffer, nur weiter unten','Länger unterwegs, also sind beide tiefer gefallen.']:['Treffer!','Banane und Affe sind um dasselbe Stück gefallen.']):(k===2?['Die Banane bleibt auf der Ziellinie','Nichts zieht sie nach unten.']:['Beide fallen gleichzeitig','Vergleiche die beiden grünen Pfeile.'])}})}};
 /* ---------- Ende Physik Oberstufe (patch500) ---------- */
+/* ---------- Unterstufe 1. Klasse (patch400): Werkzeuge zum Ausprobieren und Spiele. Johannes 29.12.2026: „die schüler sollen ja probieren, experimentieren. Vielleicht geht das da auch spielerisch“ ---------- */
+const usZuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const US_E=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'],US_Z=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+function usW3(n){const h=Math.floor(n/100),r=n%100;return(h?US_E[h]+'hundert':'')+(r<20?US_E[r]:(r%10?US_E[r%10]+'und':'')+US_Z[Math.floor(r/10)])}
+/* Zahl in Worten bis 999 999 999 */
+function usWort(n){if(!n)return'null';const M=Math.floor(n/1e6),T=Math.floor(n/1e3)%1000,R=n%1000;let s=(T?usW3(T)+'tausend':'')+(R?usW3(R):'');if(R%100===1)s+='s';return[M===1?'eine Million':M?usW3(M)+' Millionen':'',s].filter(Boolean).join(' ')}
+const usKreis=(x,y,r,c,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"${o?` opacity="${o}"`:''}/>`;
+const usRe=(x,y,w,h,f,s,r)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" rx="${r||0}" fill="${f||'none'}"${s?` stroke="${s}" stroke-width="1.6"`:''}/>`;
+/* Spiel-Leiste: Auftrag mit Häkchen */
+const usAuf=(ok,t)=>`<span class="us-auf${ok?' ok':''}">${ok?'✓':'○'} ${rT(esc(t))}</span>`;
+/* wiederholt fn alle ms, bis sie false liefert; ohne Bewegung sofort bis zum Ende */
+function usTakt(box,ms,fn){if(qgRuhig()){let k=0;while(fn()!==false&&k++<500);return{stop(){}}}let an=true;const id=setInterval(()=>{if(!box.isConnected||!an||fn()===false){clearInterval(id);an=false}},ms);return{stop(){an=false;clearInterval(id)}}}
+
+/* ---- Umfrage-Baukasten ---- */
+const US_SP=['Fußball','Schwimmen','Klettern','Tanzen','Radfahren'],US_FA=[QF_B,'#0e8a9c',QF_G,QF_V,'#8a5a00'];
+/* Strichliste: n Striche ab x, je fünf ein Päckchen */
+function usStriche(x,y,n,c){let s='';for(let i=0;i<n;i++){const g=Math.floor(i/5),k=i%5,a=x+g*30;s+=k<4?svgL(a+k*5,y-13,a+k*5,y,c||'#222',2):svgL(a-4,y-2,a+19,y-11,c||'#222',2)}return s}
+/* Säulen- (oder Balken-)diagramm. D = [[Name, Wert, Farbe?]…] */
+function usDia(x,y,w,h,D,o){o=o||{};const mx=o.max||10,st=o.st||2,B=!!o.balken;let s='';
+  if(B){const L=x+(o.lw||78),T=y+4,H=h-34,b=H/D.length,X=v=>L+(w-(o.lw||78)-12)*v/mx;for(let v=0;v<=mx;v+=st)s+=svgL(X(v),T,X(v),T+H,v?'#d5dae3':'#444',v?1:2)+trTx(X(v),T+H+15,abZ(v),{s:11,b:false});
+    D.forEach((d,i)=>{s+=usRe(L,T+i*b+b*.17,X(d[1])-L,b*.66,d[2]||QF_B)+trTx(L-6,T+i*b+b/2+4,d[0],{s:12,a:'end',b:false});if(o.wert&&d[1])s+=trTx(X(d[1])+10,T+i*b+b/2+4,abZ(d[1]),{s:12})});
+    s+=svgL(L,T+H,X(mx),T+H,'#444',2);if(o.yn)s+=trTx((L+X(mx))/2,T+H+30,o.yn,{s:11.5,b:false});return s}
+  const L=x+28,T=y+(o.yn?20:8),BO=y+h-20,b=(x+w-L)/D.length,Y=v=>BO-(BO-T)*v/mx;for(let v=0;v<=mx;v+=st)s+=svgL(L,Y(v),x+w,Y(v),v?'#d5dae3':'#444',v?1:2)+trTx(L-6,Y(v)+4,abZ(v),{s:11,a:'end',b:false});
+  D.forEach((d,i)=>{s+=usRe(L+i*b+b*.18,Y(d[1]),b*.64,BO-Y(d[1]),d[2]||QF_B)+trTx(L+i*b+b/2,BO+15,d[0],{s:o.fs||11,b:false});if(o.wert&&d[1])s+=trTx(L+i*b+b/2,Y(d[1])-5,abZ(d[1]),{s:12})});
+  s+=svgL(L,T,L,BO,'#444',2);if(o.yn)s+=trTx(x,y+9,o.yn,{s:11.5,a:'start',b:false});return s}
+const US_RA=[
+ [['Insgesamt sind es 20 Stimmen.',c=>c.reduce((a,b)=>a+b)===20],['Fußball hat 8 Stimmen.',c=>c[0]===8],['Tanzen hat halb so viele Stimmen wie Fußball.',c=>c[0]>0&&2*c[3]===c[0]],['Schwimmen und Klettern haben zusammen 6 Stimmen.',c=>c[1]+c[2]===6],['Schwimmen hat 2 Stimmen mehr als Klettern.',c=>c[1]===c[2]+2]],
+ [['Insgesamt sind es 24 Stimmen.',c=>c.reduce((a,b)=>a+b)===24],['Klettern und Radfahren haben je 5 Stimmen.',c=>c[2]===5&&c[4]===5],['Schwimmen hat doppelt so viele Stimmen wie Tanzen.',c=>c[3]>0&&c[1]===2*c[3]],['Fußball hat doppelt so viele Stimmen wie Schwimmen.',c=>c[1]>0&&c[0]===2*c[1]]],
+ [['Insgesamt sind es 15 Stimmen, jede Sportart hat mindestens eine.',c=>c.reduce((a,b)=>a+b)===15&&c.every(v=>v>0)],['Alle fünf Säulen sind verschieden hoch.',c=>new Set(c).size===5],['Klettern hat fünfmal so viele Stimmen wie Fußball.',c=>c[0]>0&&c[2]===5*c[0]],['Tanzen liegt zwischen Radfahren und Schwimmen. Schwimmen hat davon am meisten.',c=>c[4]<c[3]&&c[3]<c[1]]]];
+ANIM.usumfrage={unter:'Jeder Klick ist eine Stimme: oben ein Strich in der Strichliste, unten wächst das Diagramm mit.',init(box){
+  const {gd,pf,pd}=brBox(box);let c=[3,2,0,1,0],alt=[],bal=false,r=-1;
+  function mal(){let s='';US_SP.forEach((n,i)=>{const y=18+i*21;s+=trTx(8,y,n,{s:13,a:'start',c:US_FA[i]})+usStriche(104,y+1,c[i],US_FA[i])+trTx(196,y,String(c[i]),{s:14,a:'end'})+(i<4?svgL(6,y+6,200,y+6,'#d5dae3',1):'')});
+    s+=svgL(6,111,200,111,'#444',1.6)+trTx(8,127,'Summe',{s:13,a:'start'})+trTx(196,127,String(c.reduce((a,b)=>a+b)),{s:14,a:'end'});
+    const ku=['Fußb.','Schw.','Klett.','Tanz.','Rad'];
+    s+=bal?usDia(6,136,340,160,US_SP.map((n,i)=>[n,c[i],US_FA[i]]),{balken:true,yn:'Anzahl der Stimmen'}):usDia(6,136,340,160,ku.map((n,i)=>[n,c[i],US_FA[i]]),{yn:'Anzahl der Stimmen',fs:12});
+    gd.innerHTML=brSvg(350,302,s,'Strichliste und '+(bal?'Balken':'Säulen')+'diagramm: '+US_SP.map((n,i)=>n+' '+c[i]).join(', '));
+    if(r<0){pf.textContent='Stimmen: '+c.join(' + ')+' = '+c.reduce((a,b)=>a+b);pd.textContent='Fünf Striche bilden ein Päckchen, der fünfte geht quer. So zählst du schnell.'}
+    else{const ok=US_RA[r].map(x=>x[1](c)),al=ok.every(Boolean);pf.textContent=al?'Gelöst! Alle Hinweise stimmen.':'Rätsel '+(r+1)+': '+ok.filter(Boolean).length+' von '+ok.length+' Hinweisen stimmen';pd.innerHTML=US_RA[r].map((x,i)=>usAuf(ok[i],x[0])).join('')}
+    bz.disabled=!alt.length;br.textContent=r<0?'Rätsel: Diagramm-Detektiv':r<US_RA.length-1?'Nächstes Rätsel':'Rätsel beenden'}
+  const d1=animCtl(box);US_SP.forEach((n,i)=>animBtn(d1,'+ '+n,()=>{if(c[i]>=10)return;alt.push(c.slice());c[i]++;mal()}));
+  const d2=animCtl(box);const bz=animBtn(d2,'↶ Zurück',()=>{if(alt.length)c=alt.pop();mal()});animBtn(d2,'Alles löschen',()=>{alt.push(c.slice());c=[0,0,0,0,0];mal()});animBtn(d2,'Säulen ⇄ Balken',()=>{bal=!bal;mal()});
+  const br=animBtn(d2,'Rätsel: Diagramm-Detektiv',()=>{r=r<US_RA.length-1?r+1:-1;alt=[];c=[0,0,0,0,0];mal()});br.classList.add('pri');mal()}};
+
+/* ---- Stellenwerttafel mit Plättchen ---- */
+const US_ST=['M','HT','ZT','T','H','Z','E'],US_SN=['Millionen','Hunderttausender','Zehntausender','Tausender','Hunderter','Zehner','Einer'];
+const US_SF=['#7d3c98','#1e8449','#2e7d32','#1e8449','#1f4e9e','#2e5fb0','#1f4e9e'];
+const US_AU=[['Lege 40 305.',c=>usWert(c)===40305&&usFrei(c)],['Lege mit genau 3 Plättchen eine Zahl zwischen 1 000 und 2 000.',c=>usSu(c)===3&&usWert(c)>1000&&usWert(c)<2000],['Lege 200 mit genau 11 Plättchen.',c=>usSu(c)===11&&usWert(c)===200],['Lege mit genau 5 Plättchen eine gerade Zahl, die kleiner als 50 ist.',c=>usSu(c)===5&&usWert(c)%2===0&&usWert(c)<50],['Lege mit genau 2 Plättchen die größte sechsstellige Zahl.',c=>usSu(c)===2&&usWert(c)===200000]];
+const usSu=c=>c.reduce((a,b)=>a+b,0),usWert=c=>c.reduce((a,b)=>a*10+b,0),usFrei=c=>c.every(v=>v<10);
+ANIM.usstellen={unter:'Jedes Plättchen zählt so viel, wie oben an seiner Spalte steht. Ab zehn Plättchen in einer Spalte kannst du bündeln.',init(box){
+  const {gd,pf,pd}=brBox(box);gd.classList.add('us-rechts');let c=[0,0,0,0,3,0,4],a=-1;const W=350,b=50;const z=document.createElement('div'),k=document.createElement('div');gd.append(z,k);k.className='us-tast';
+  function mal(){let s='';for(let i=0;i<7;i++){const x=i*b,v=c[i]>9;s+=usRe(x+1,1,b-2,26,i<1?'#efe6f5':i<4?'#e6f3ea':'#e6edf8')+usRe(x+1,1,b-2,198,'none','#9aa5b8')+trTx(x+25,19,US_ST[i],{s:14});if(v)s+=usRe(x+4,30,b-8,130,'#fff6d6','#b58900',6);
+      for(let n=0;n<c[i];n++)s+=usKreis(x+16+(n%2)*18,150-Math.floor(n/2)*18,7.4,US_SF[i]);
+      s+=svgL(x+1,166,x+b-1,166,'#9aa5b8',1.4)+trTx(x+25,189,String(c[i]),{s:17,c:v?'#8a5a00':'#222'})}
+    z.innerHTML=brSvg(W,200,s,'Stellenwerttafel: '+US_SN.map((n,i)=>c[i]+' '+n).filter((_,i)=>c[i]).join(', ')+(usSu(c)?'':'leer'));
+    const w=usWert(c),j=c.map(v=>v>9).lastIndexOf(true),au=a>=0?US_AU[a]:null;
+    pf.innerHTML=(au?usAuf(au[1](c),au[0]):'')+(a>=0?`<span class="us-zahl">${abZ(w)}</span>`:'Zahl: '+abZ(w));
+    pd.textContent=j>=0?`In der Spalte ${US_SN[j]} liegen ${c[j]} Plättchen. In jeder Spalte soll höchstens 9 stehen: Wechsle zehn gegen eines in der Spalte links daneben.`:w?`${usWort(w)} · ${usSu(c)} Plättchen`:'Leg Plättchen in die Tafel.';
+    bu.disabled=j<1;tk.forEach(([p,m],i)=>{p.disabled=c[i]>=(i?14:9);m.disabled=!c[i]});ba.textContent=a<0?'Aufträge':a<US_AU.length-1?'Nächster Auftrag':'Aufträge beenden'}
+  const tk=US_ST.map((n,i)=>['+','−'].map((t,q)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.style.gridArea=`${q+1}/${i+1}`;e.setAttribute('aria-label',(q?'Plättchen weg bei ':'Plättchen dazu bei ')+US_SN[i]);e.addEventListener('click',()=>{c[i]+=q?-1:1;mal()});k.appendChild(e);return e}));
+  const d2=animCtl(box);const bu=animBtn(d2,'▶ 10 bündeln',()=>{const j=c.map(v=>v>9).lastIndexOf(true);if(j>0){c[j]-=10;c[j-1]++}mal()});bu.classList.add('pri');animBtn(d2,'Leeren',()=>{c=c.map(()=>0);mal()});
+  const ba=animBtn(d2,'Aufträge',()=>{a=a<US_AU.length-1?a+1:-1;c=c.map(()=>0);mal()});mal()}};
+
+/* ---- Zahlenstrahl ---- */
+/* Strahl von v0 bis v1; fein/grob = Schrittweiten der Striche, lab = Liste der beschrifteten Zahlen, P = [[Zahl, Text, Farbe]] */
+function usStrahl(x,y,w,v0,v1,fein,grob,lab,P,o){o=o||{};const X=v=>x+w*(v-v0)/(v1-v0);let s=svgL(x-(v0?8:0),y,x+w+10,y,'#444',2)+`<path d="M${f1(x+w+20)} ${y}l-11 -5v10z" fill="#444"/>`;
+  if(fein)for(let v=v0;v<=v1+1e-9;v+=fein)s+=svgL(X(v),y-4,X(v),y+4,'#444',1.2);if(grob)for(let v=v0;v<=v1+1e-9;v+=grob)s+=svgL(X(v),y-8,X(v),y+8,'#444',2);
+  (lab||[]).forEach(v=>s+=trTx(X(v),y+24,abZ(v),{s:o.fs||12,b:false}));(P||[]).forEach(p=>s+=svgL(X(p[0]),y-26,X(p[0]),y-8,p[2]||QF_R,2.4)+`<path d="M${f1(X(p[0]))} ${y-3}l-5 -9h10z" fill="${p[2]||QF_R}"/>`+trTx(X(p[0]),y-32,p[1],{s:14,c:p[2]||QF_R}));return s}
+const US_TB=[[0,100],[0,1000],[0,10000],[0,1000000]];
+ANIM.ustreffer={unter:'Der Strahl hat fast keine Striche. Schätze, wo die Zahl liegt: Tipp auf den Strahl oder zieh den Regler. Je näher, desto mehr Punkte (höchstens 10).',init(box){
+  const {gd,pf,pd}=brBox(box);let L=1,z=700,p=.5,f=false,n=0,su=0;const X0=20,W=296;
+  const neu=()=>{const [a,b]=US_TB[L],st=[1,10,100,10000][L];let q;do{q=a+usZuf(4,96)*(b-a)/100}while(q===z||q===(a+b)/2);z=Math.round(q/st)*st;f=false;p=.5};
+  function mal(){const [a,b]=US_TB[L],V=a+p*(b-a),X=v=>X0+W*(v-a)/(b-a);let s=usStrahl(X0,76,W,a,b,f?(b-a)/10:0,(b-a)/2,f?[a,(b-a)/2,b]:[a,b],[],{fs:12});
+    s+=svgL(X(V),34,X(V),76,QF_B,3)+usKreis(X(V),30,8,QF_B)+trTx(X(V),16,'du',{s:13,c:QF_B});
+    if(f)s+=svgL(X(z),76,X(z),112,QF_R,3)+`<path d="M${f1(X(z))} 80l-6 12h12z" fill="${QF_R}"/>`+trTx(Math.max(38,Math.min(312,X(z))),126,abZ(z),{s:14,c:QF_R});
+    gd.innerHTML=brSvg(350,134,s,`Zahlenstrahl von ${abZ(a)} bis ${abZ(b)}. Dein Zeiger steht bei ${Math.round(p*100)} von 100 Teilen.`+(f?` Richtig wäre ${abZ(z)}.`:''));
+    const d=Math.abs(V-z)/(b-a)*100,pu=Math.max(0,10-Math.max(0,Math.ceil(d-1)));
+    pf.textContent=f?`${pu} ${pu===1?'Punkt':'Punkte'}!`+(d<=1?' Volltreffer!':''):'Wo liegt '+abZ(z)+'?';
+    pd.textContent=f?`Dein Zeiger stand bei etwa ${abZ(Math.round(V/[1,10,100,10000][L])*[1,10,100,10000][L])}. Runde ${n} von 5, zusammen ${su} Punkte.`+(n===5?` Fertig! ${su>=45?'Du hast ein Adlerauge.':su>=30?'Gut geschätzt.':'Tipp: Such zuerst die Mitte, dann die Viertel.'}`:''):'Tipp: Wo ist die Mitte? Liegt die Zahl links oder rechts davon?';
+    bt.textContent=!f?'Prüfen':n===5?'↺ Neues Spiel':'▶ Nächste Zahl';sl.i.disabled=f}
+  const d2=animCtl(box);const bt=animBtn(d2,'Prüfen',()=>{if(!f){const [a,b]=US_TB[L],d=Math.abs(p-(z-a)/(b-a))*100;su+=Math.max(0,10-Math.max(0,Math.ceil(d-1)));n++;f=true;mal()}else{if(n===5){n=0;su=0}neu();sl.i.value=500;mal()}});bt.classList.add('pri');
+  const bl=animBtn(d2,'Strahl bis 1 000',()=>{L=(L+1)%4;n=0;su=0;neu();sl.i.value=500;bl.textContent='Strahl bis '+abZ(US_TB[L][1]);mal()});
+  const cl=animCtl(box);cl.classList.add('par-sl');const sl=animSlider(cl,'Zeiger verschieben',0,1000,1,500,()=>'Zeiger',v=>{if(f)return;p=v/1000;mal()});
+  gd.style.cursor='pointer';gd.addEventListener('pointerdown',e=>{if(f)return;const q=gd.querySelector('svg').getBoundingClientRect();p=Math.max(0,Math.min(1,((e.clientX-q.left)/q.width*350-X0)/W));sl.i.value=Math.round(p*1000);mal()});mal()}};
+const US_RS=[[10,'Zehner','Einerstelle'],[100,'Hunderter','Zehnerstelle'],[1000,'Tausender','Hunderterstelle']];
+ANIM.usrunden={unter:'Der Berg steht zwischen den beiden Nachbarn. Die Kugel rollt immer zum näheren. Genau am Gipfel gilt die Vereinbarung: aufrunden.',init(box){
+  const {gd,pf,pd}=brBox(box);let n=3467,s=1,q=0,lauf=null;const Y=t=>112-62*Math.sin(Math.PI*t)**2,X=t=>40+270*t;
+  function mal(){const [p,nm,st]=US_RS[s],u=Math.floor(n/p)*p,t=(n-u)/p,auf=t>=.5,e=auf?u+p:u,x=t+((auf?1:0)-t)*q;let g='M'+X(0)+' '+Y(0);for(let i=1;i<=40;i++)g+=` L${f1(X(i/40))} ${f1(Y(i/40))}`;
+    let v=`<path d="${g} L${X(1)} 116 L${X(0)} 116 Z" fill="#e3efe0" stroke="${QF_G}" stroke-width="2.4"/>`+svgL(X(.5),Y(.5),X(.5),116,'#7a8',1.4,'4 4')+svgL(14,116,336,116,'#444',2);
+    [[0,u],[.5,u+p/2],[1,u+p]].forEach(([k,w])=>v+=svgL(X(k),112,X(k),120,'#444',2)+trTx(X(k),136,abZ(w),{s:k===.5?12:14,b:k!==.5&&(q>=1?w===e:true),c:q>=1&&w===e?QF_R:'#222'}));
+    v+=usKreis(X(x),Y(x)-9,9,QF_B)+(q>0&&q<1?'':trTx(Math.max(30,Math.min(320,X(x))),Y(x)-24,q>=1?'':abZ(n),{s:14,c:QF_B}));
+    gd.innerHTML=brSvg(350,144,v,`Rundungsberg zwischen ${abZ(u)} und ${abZ(u+p)}, die Kugel liegt bei ${abZ(q>=1?e:n)}`);
+    const zi=Math.floor(n/(p/10))%10;pf.textContent=q>=1?(t?`${abZ(n)} ≈ ${abZ(e)}`:`${abZ(n)} bleibt ${abZ(n)}`):`${abZ(n)} auf ${nm} runden`;
+    pd.textContent=q>=1?(t?`An der ${st} steht ${zi}: ${zi<5?'abrunden':'aufrunden'}.`:`Die Zahl ist schon ein ganzer ${nm}.`):'Was glaubst du: Wohin rollt die Kugel?';bt.textContent=q>=1?'↺ Zurück':'▶ Rollen lassen'}
+  const set=v=>{if(lauf)lauf.stop();n=Math.max(3000,Math.min(3999,v));q=0;mal()};
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Rollen lassen',()=>{if(q>=1){q=0;mal();return}if(lauf)lauf.stop();lauf=usTakt(box,25,()=>{q=Math.min(1,q+.04);mal();return q<1})});bt.classList.add('pri');
+  const bs=animBtn(d2,'auf Hunderter',()=>{s=(s+1)%3;bs.textContent='auf '+US_RS[s][1];set(n)});animBtn(d2,'−1',()=>{set(n-1);sl.i.value=n});animBtn(d2,'+1',()=>{set(n+1);sl.i.value=n});
+  const cl=animCtl(box);cl.classList.add('par-sl');const sl=animSlider(cl,'Zahl',3000,3999,1,n,()=>'Zahl wählen',v=>set(v));mal()}};
+
+/* ---- Sprünge am Zahlenstrahl ---- */
+const US_SG=[[47,85],[38,96],[64,93],[29,101],[85,47]];
+ANIM.ussprung={unter:'Grün: Sprünge nach rechts (plus). Violett: Sprünge nach links (minus).',init(box){
+  const {gd,pf,pd}=brBox(box);let r=0,J=[];const minJ=d=>{d=Math.abs(d);const t=Math.floor(d/10),u=d%10;return Math.min(t+u,t+1+10-u)};
+  function mal(){const [a,b]=US_SG[r],lo=Math.floor(Math.min(a,b)/10)*10-10,hi=Math.ceil(Math.max(a,b)/10)*10+10,x0=16,w=306,X=v=>x0+w*(v-lo)/(hi-lo),y=92;let s=usStrahl(x0,y,w,lo,hi,1,10,Array.from({length:(hi-lo)/10+1},(_,i)=>lo+10*i),[],{fs:11}),p=a;
+    J.forEach(d=>{const q=p+d,c=d>0?QF_G:QF_V,h=Math.abs(d)>1?30:15,m=(X(p)+X(q))/2;s+=`<path d="M${f1(X(p))} ${y-6}Q${f1(m)} ${y-6-2*h} ${f1(X(q))} ${y-6}" fill="none" stroke="${c}" stroke-width="2.4"/>`+(Math.abs(d)>1?trTx(m,y-h-12,(d>0?'+':'−')+Math.abs(d),{s:12,c}):'');p=q});
+    s+=`<path d="M${f1(X(b))} ${y-6}v-62" stroke="${QF_R}" stroke-width="2" stroke-dasharray="4 4"/><path d="M${f1(X(b))} ${y-68}h20l-5 6 5 6h-20z" fill="${QF_R}"/>`+trTx(X(b),y-74,'Ziel '+b,{s:13,c:QF_R});
+    s+=usKreis(X(a),y,5,QF_B)+trTx(X(a),y+40,'Start '+a,{s:13,c:QF_B})+usKreis(X(p),y,7.5,QF_O);
+    gd.innerHTML=brSvg(350,138,s,`Zahlenstrahl von ${lo} bis ${hi}: Start ${a}, Ziel ${b}, du stehst bei ${p}`);
+    const f=p===b,su=J.map((d,i)=>(d<0?(i?' − ':'−'):(i?' + ':''))+Math.abs(d)).join(''),mi=minJ(b-a);
+    pf.textContent=f?`Geschafft: ${a} ${b>a?'+':'−'} ${Math.abs(b-a)} = ${b}`:`Spring von ${a} nach ${b}. Du stehst bei ${p}.`;
+    pd.textContent=f?`${J.length} Sprünge. ${J.length===mi?'Mit weniger geht es nicht!':'Es geht auch mit '+mi+'. Findest du den Weg?'} Unterschied: ${Math.max(a,b)} − ${Math.min(a,b)} = ${Math.abs(b-a)}`:J.length?'Deine Sprünge: '+su:'Schaffst du es mit möglichst wenigen Sprüngen?';
+    B.forEach(([e,d])=>e.disabled=f||J.length>=16||p+d<lo||p+d>hi);bz.disabled=!J.length;bn.classList.toggle('pri',f)}
+  const d1=animCtl(box),B=[-10,-1,1,10].map(d=>[animBtn(d1,(d>0?'+ ':'− ')+Math.abs(d),()=>{J.push(d);mal()}),d]);
+  const d2=animCtl(box);const bz=animBtn(d2,'↶ Zurück',()=>{J.pop();mal()});animBtn(d2,'Von vorne',()=>{J=[];mal()});const bn=animBtn(d2,'Nächste Aufgabe',()=>{r=(r+1)%US_SG.length;J=[];mal()});mal()}};
+
+/* ---- Schriftlich rechnen, Schritt für Schritt ---- */
+const usZi=n=>String(n).split('').map(Number);
+/* Ziffern rechtsbündig: letzte Ziffer in Spalte c (Breite 24) */
+const usZl=(n,c,y,o)=>{o=o||{};const d=String(n).split('');return d.map((z,i)=>trTx(o.x+(c-d.length+1+i)*24,y,z,{s:19,c:o.c||'#222',b:!!o.b})).join('')};
+/* Zahl auf die höchste Stelle (oder die ersten st Stellen) gerundet */
+const usUe=(n,st)=>{const p=10**Math.max(0,String(n).length-(st||1));return Math.round(n/p)*p};
+function usPlusSch(a,b,op){const A=usZi(a).reverse(),B=usZi(b).reverse(),S=[];let u=0,N=Math.max(A.length,B.length);
+  for(let i=0;i<N;i++){const x=A[i]||0,y=B[i]||0,n=['Einer','Zehner','Hunderter','Tausender'][i],vu=u;if(op==='+'){const s=x+y+u;S.push({i,z:s%10,u:s>9?1:0,t:`${n}: ${x} + ${y}${u?' + 1':''} = ${s}. Schreib ${s%10}${s>9?', 1 weiter':''}.`});u=s>9?1:0}
+    else{const y2=y+u,g=x<y2?x+10:x;S.push({i,z:g-y2,u:x<y2?1:0,t:`${n}: ${u?`${y} + 1 = ${y2}. `:''}Von ${y2} auf ${g} fehlt ${g-y2}. ${i===N-1&&g===y2?'Eine 0 ganz vorne schreibst du nicht an.':`Schreib ${g-y2}${x<y2?', 1 weiter':''}.`}`,v:i===N-1&&g===y2});u=x<y2?1:0}}
+  if(op==='+'&&u)S.push({i:N,z:1,u:0,t:'Der letzte Übertrag kommt ganz nach vorne.'});return S}
+ANIM.usplus={unter:'Von rechts nach links, Spalte für Spalte. Die kleine 1 ist der Übertrag.',init(box){
+  const {gd,pf,pd}=brBox(box);const Z={'+':[[478,356],[2746,1385],[609,294]],'−':[[823,357],[1204,568],[700,246]]};let op='+',k=0,q=0;
+  function mal(){const [a,b]=Z[op][k%3],S=usPlusSch(a,b,op),f=q>=S.length,x=108,R=5;let s='';if(!f){const c=R-S[q].i;s+=usRe(x+c*24-12,8,24,120,'#fff6d6')}
+    s+=usZl(a,R,32,{x})+usZl(b,R,60,{x})+trTx(x+24,60,op,{s:19})+svgL(x+10,90,x+R*24+14,90,'#222',2);
+    S.slice(0,q).forEach(e=>{s+=trTx(x+(R-e.i)*24,114,e.v?'':String(e.z),{s:19,c:QF_B});if(e.u)s+=trTx(x+(R-e.i-1)*24,82,'1',{s:13,c:QF_R})});
+    if(f){s+=svgL(x+10,122,x+R*24+14,122,QF_B,1.6)+svgL(x+10,126,x+R*24+14,126,QF_B,1.6)}
+    const e=op==='+'?a+b:a-b,ua=usUe(a),ub=usUe(b);gd.innerHTML=brSvg(350,136,s,`Schriftliche Rechnung ${a} ${op} ${b}, ${q} von ${S.length} Schritten`);
+    pf.textContent=f?`${abZ(a)} ${op} ${abZ(b)} = ${abZ(e)}`:q?S[q-1].t:`Überschlag: ${abZ(ua)} ${op} ${abZ(ub)} = ${abZ(op==='+'?ua+ub:ua-ub)}`;
+    pd.textContent=f?S[q-1].t+(op==='+'?` Der Überschlag war ${abZ(ua+ub)}, das passt.`:` Probe: ${abZ(e)} + ${abZ(b)} = ${abZ(a)}`):q?`Weiter mit den ${['Einern','Zehnern','Hundertern','Tausendern','vordersten Ziffern'][S[q].i]}.`:'Dann genau rechnen. Fang bei den Einern an.';bt.textContent=f?'↺ Von vorne':'▶ Nächster Schritt'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q>=usPlusSch(...Z[op][k%3],op).length?0:q+1;mal()});bt.classList.add('pri');
+  const bo=animBtn(d2,'Zu Minus wechseln',()=>{op=op==='+'?'−':'+';bo.textContent=op==='+'?'Zu Minus wechseln':'Zu Plus wechseln';q=0;mal()});animBtn(d2,'Andere Zahlen',()=>{k++;q=0;mal()});mal()}};
+ANIM.usmal={unter:'Zuerst mit der Zehnerziffer, dann mit der Einerziffer. Die graue Null zeigt, dass die erste Zeile Zehner sind.',init(box){
+  const {gd,pf,pd}=brBox(box);const Z=[[347,26],[208,34],[59,73]];let k=0,q=0;
+  const sch=(a,b)=>{const A=usZi(a).reverse(),S=[];[Math.floor(b/10),b%10].forEach((m,z)=>{let u=0;A.forEach((x,i)=>{const p=m*x+u,l=i===A.length-1;S.push({z,i,p,t:`${m} · ${x} = ${m*x}${u?`, plus ${u} ist ${p}`:''}. ${l?`Schreib ${p}.`:`Schreib ${p%10}${p>9?`, merk dir ${Math.floor(p/10)}`:''}.`}`,l});u=Math.floor(p/10)})});S.push({s:1,t:'Jetzt die beiden Zeilen addieren.'});return S};
+  function mal(){const [a,b]=Z[k%3],S=sch(a,b),f=q>=S.length,x=62,la=String(a).length,c0=la,cz=c0+1.6,ce=cz+1;let s=usZl(a,c0,30,{x})+trTx(x+(c0+.8)*24,30,'·',{s:19})+usZl(Math.floor(b/10),cz,30,{x})+usZl(b%10,ce,30,{x})+svgL(x+8,40,x+ce*24+12,40,'#222',2);
+    const F=[QF_G,QF_V];[0,1].forEach(z=>{const T=S.slice(0,q).filter(e=>e.z===z);T.forEach(e=>{const y=64+z*28,c=(z?ce:cz)-e.i;s+=e.l?usZl(e.p,c,y,{x,c:F[z]}):trTx(x+c*24,y,String(e.p%10),{s:19,c:F[z],b:false})});if(!z&&T.length)s+=trTx(x+ce*24,64,'0',{s:19,c:'#8b93a1',b:false})});
+    const n=S[q];if(n&&!n.s){s+=usKreis(x+(n.z?ce:cz)*24,24,13,F[n.z],.18)+usKreis(x+(c0-n.i)*24,24,13,F[n.z],.18)}
+    if(f)s+=svgL(x-6,100,x+ce*24+12,100,'#222',2)+usZl(a*b,ce,124,{x,c:QF_B,b:true});
+    const ua=usUe(a),ub=usUe(b);gd.innerHTML=brSvg(350,136,s,`Schriftliche Multiplikation ${a} mal ${b}, ${q} von ${S.length} Schritten`);
+    pf.textContent=f?`${abZ(a)} · ${b} = ${abZ(a*b)}`:q?S[q-1].t:`Überschlag: ${abZ(ua)} · ${ub} = ${abZ(ua*ub)}`;
+    pd.textContent=f?`${abZ(a*Math.floor(b/10)*10)} + ${abZ(a*(b%10))} = ${abZ(a*b)}. Der Überschlag war ${abZ(ua*ub)}, die Größenordnung passt.`:n.s?'Beide Zeilen sind fertig.':n.z?`Mit den ${b%10} Einern: ${abZ(a)} · ${b%10}`:`Mit den ${Math.floor(b/10)} Zehnern: ${abZ(a)} · ${Math.floor(b/10)*10}`;bt.textContent=f?'↺ Von vorne':'▶ Nächster Schritt'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q>=sch(...Z[k%3]).length?0:q+1;mal()});bt.classList.add('pri');animBtn(d2,'Andere Zahlen',()=>{k++;q=0;mal()});mal()}};
+ANIM.usdurch={unter:'Immer dieselben drei Schritte: Wie oft geht es hinein? Rest anschreiben. Nächste Ziffer herunterholen.',init(box){
+  const {gd,pf,pd}=brBox(box);const Z=[[861,7],[912,24],[1256,6],[2380,34]];let k=0,q=0;
+  const sch=(a,b)=>{const A=usZi(a),S=[];let i=0,r=0;do{r=r*10+A[i++]}while(r<b&&i<A.length);S.push({a:'start',i:i-1,r,t:`Beginne vorne: ${b} geht in ${r}.`});
+    for(;;){const z=Math.floor(r/b),re=r-z*b;S.push({a:'z',i:i-1,z,re,t:`Wie oft geht ${b} in ${r}? ${z}-mal, denn ${z} · ${b} = ${z*b}. Rest: ${r} − ${z*b} = ${re}.`});if(i>=A.length)break;r=re*10+A[i];S.push({a:'h',i,re,d:A[i],t:`Hol die ${A[i]} herunter: ${re?re:'0'} und ${A[i]} wird ${r}.`});i++}return S};
+  function mal(){const [a,b]=Z[k%4],S=sch(a,b),f=q>=S.length,x=20,la=String(a).length,lb=String(b).length,qe=Math.floor(a/b),re=a%b;let s='';const T=S.slice(0,q),z=T.filter(e=>e.a==='z').map(e=>e.z);
+    if(T.length){const e0=S[0];s+=svgL(x+12,9,x+(e0.i+1)*24+9,9,QF_O,2.4)}
+    s+=usZl(a,la,32,{x})+trTx(x+(la+1)*24,32,':',{s:19})+usZl(b,la+1+lb,32,{x})+trTx(x+(la+lb+2.1)*24,32,'=',{s:19})+(z.length?usZl(z.join(''),la+lb+3+z.length-1,32,{x,c:QF_B,b:true}):'');
+    let zl=0;T.forEach(e=>{if(e.a==='z'){zl++;s+=usZl(e.re,e.i+1,32+zl*26,{x,c:QF_G})}else if(e.a==='h')s+=trTx(x+(e.i+1)*24,32+zl*26,String(e.d),{s:19,c:QF_O,b:false})});
+    if(f)s+=trTx(x+(la+1)*24+4,32+zl*26,'Rest',{s:14,c:QF_G,a:'start'});
+    const ub=usUe(b),uz=Math.max(1,Math.round(a/ub/10**(String(qe).length-1)))*10**(String(qe).length-1);gd.innerHTML=brSvg(350,150,s,`Schriftliche Division ${a} durch ${b}, ${q} von ${S.length} Schritten`);
+    pf.textContent=f?`${abZ(a)} : ${b} = ${abZ(qe)}${re?' Rest '+re:''}`:q?S[q-1].t:`Überschlag: ${abZ(ub*uz)} : ${ub} = ${abZ(uz)}`;
+    pd.textContent=f?`Probe: ${abZ(qe)} · ${b}${re?' + '+re:''} = ${abZ(a)}`:q?(S[q].a==='h'?'Als Nächstes: eine Ziffer herunterholen.':'Als Nächstes: Wie oft geht es hinein?'):`Das Ergebnis hat ${String(qe).length} Stellen.`;bt.textContent=f?'↺ Von vorne':'▶ Nächster Schritt'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q>=sch(...Z[k%4]).length?0:q+1;mal()});bt.classList.add('pri');animBtn(d2,'Andere Zahlen',()=>{k++;q=0;mal()});mal()}};
+
+/* ---- Spiel: Ziffernkarten ---- */
+ANIM.usziel={unter:'Tipp auf eine Karte, sie wandert auf den nächsten freien Platz. Tipp auf einen Platz, und die Karte kommt zurück.',init(box){
+  const {gd,pf,pd}=brBox(box);let K=[2,3,5,6,8,9],P=[-1,-1,-1,-1,-1,-1],op='+',best=null,zeig=false;gd.classList.add('us-spiel');
+  const ziel=()=>op==='+'?1000:100,wert=p=>{const z=i=>K[p[i]],a=z(0)*100+z(1)*10+z(2),b=z(3)*100+z(4)*10+z(5);return[a,b,op==='+'?a+b:a-b]};
+  const opt=()=>{let b=null;const g=(p,r)=>{if(!r.length){const w=wert(p),d=w[2]<0?1e9:Math.abs(w[2]-ziel());if(!b||d<b[0])b=[d,w];return}r.forEach((x,i)=>g([...p,x],r.filter((_,j)=>j!==i)))};g([],[0,1,2,3,4,5]);return b};
+  function mal(){const voll=P.every(i=>i>=0),pl=i=>`<button type="button" class="us-platz${P[i]>=0?' voll':''}" data-p="${i}" aria-label="Platz ${i+1}: ${P[i]>=0?K[P[i]]:'leer'}">${P[i]>=0?K[P[i]]:''}</button>`;
+    gd.innerHTML=`<div class="us-zeile"><span class="us-gr">${pl(0)}${pl(1)}${pl(2)}</span><b>${op}</b><span class="us-gr">${pl(3)}${pl(4)}${pl(5)}</span></div><div class="us-zeile">${K.map((v,i)=>`<button type="button" class="us-karte" data-ka="${i}"${P.includes(i)?' disabled':''} aria-label="Karte ${v}">${v}</button>`).join('')}</div>`;
+    gd.querySelectorAll('[data-ka]').forEach(e=>e.addEventListener('click',()=>{const i=P.indexOf(-1);if(i<0)return;P[i]=+e.dataset.ka;zeig=false;mal();fok()}));gd.querySelectorAll('[data-p]').forEach(e=>e.addEventListener('click',()=>{P[+e.dataset.p]=-1;zeig=false;mal();fok()}));
+    const Z=ziel();if(voll){const [a,b,e]=wert(P),d=Math.abs(e-Z);if(e>=0&&(!best||d<best[0]))best=[d,`${a} ${op} ${b}`];pf.textContent=e<0?`${a} − ${b}: Die zweite Zahl ist größer.`:`${a} ${op} ${b} = ${abZ(e)}`;pd.textContent=e<0?'Tausch die beiden Zahlen.':(d?`${d} neben dem Ziel ${abZ(Z)}.`:'Genau getroffen!')+(best?` Dein bester Versuch: ${best[1]}, ${best[0]} daneben.`:'')}
+    else{pf.textContent=`Triff möglichst genau ${abZ(Z)}.`;pd.textContent=best?`Dein bester Versuch: ${best[1]}, ${best[0]} daneben.`:'Überlege: Welche Ziffern gehören an die Hunderterstellen?'}
+    if(zeig){const o=opt();pd.textContent=`Am nächsten kommt zum Beispiel ${o[1][0]}\u00a0${op}\u00a0${o[1][1]}\u00a0= ${abZ(o[1][2])}, das ist ${o[0]} daneben.`}}
+  const fok=()=>{const e=gd.querySelector('.us-karte:not([disabled])');if(e)e.focus({preventScroll:true})};
+  const d2=animCtl(box);animBtn(d2,'Karten zurück',()=>{P=P.map(()=>-1);zeig=false;mal()});animBtn(d2,'Neue Karten',()=>{const s=new Set;while(s.size<6)s.add(usZuf(1,9));K=[...s].sort((a,b)=>a-b);P=P.map(()=>-1);best=null;zeig=false;mal()}).classList.add('pri');
+  const bo=animBtn(d2,'Spiel mit Minus',()=>{op=op==='+'?'−':'+';bo.textContent=op==='+'?'Spiel mit Minus':'Spiel mit Plus';P=P.map(()=>-1);best=null;zeig=false;mal()});animBtn(d2,'Beste Lösung zeigen',()=>{zeig=true;mal()});mal()}};
+
+/* ---- Punktmuster ---- */
+function usPunkte(a,b,t,H){const d=Math.min(326/b,(H-10)/a,26),r=Math.max(2.2,d*.36),x0=175-d*(b-1)/2,y0=H/2-d*(a-1)/2;let s='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)s+=usKreis(x0+j*d,y0+i*d,f1(r),t&&j>=t?QF_O:QF_B);if(t)s+=svgL(x0+(t-.5)*d,y0-d*.6,x0+(t-.5)*d,y0+(a-.4)*d,'#222',2,'5 4');return s}
+ANIM.uspunkte={unter:'Dreh das Muster oder teil es mit dem Trennstrich.',init(box){
+  const {gd,pf,pd}=brBox(box);let a=4,b=7,t=0,v='Zählen dauert lang. Rechne: Reihen mal Punkte pro Reihe.';
+  function mal(){gd.innerHTML=brSvg(350,200,usPunkte(a,b,t,200),`Punktmuster mit ${a} Reihen zu je ${b} Punkten`+(t?`, geteilt nach ${t} Punkten`:''));
+    pf.textContent=t?`${a} · ${b} = ${a} · ${t} + ${a} · ${b-t} = ${a*t} + ${a*(b-t)} = ${a*b}`:`${a} · ${b} = ${a*b}`;pd.textContent=t?`Blau: ${a} · ${t} = ${a*t}. Orange: ${a} · ${b-t} = ${a*(b-t)}.`:v}
+  const d2=animCtl(box);animBtn(d2,'↻ Drehen',()=>{const x=a;a=Math.min(20,b);b=x;t=0;A.i.value=a;A.i.dispatchEvent(new Event('input'));B.i.value=b;B.i.dispatchEvent(new Event('input'));v='Gleich viele Punkte, nur anders angeschaut.';mal()}).classList.add('pri');
+  const cl=animCtl(box);cl.classList.add('par-sl');const N='Zählen dauert lang. Rechne: Reihen mal Punkte pro Reihe.';
+  const A=animSlider(cl,'Reihen',1,20,1,a,x=>'Reihen: '+x,x=>{a=x;v=N;mal()}),B=animSlider(cl,'Punkte pro Reihe',1,20,1,b,x=>'pro Reihe: '+x,x=>{b=x;t=0;T.i.max=b-1;T.i.value=0;T.i.dispatchEvent(new Event('input'));v=N;mal()}),T=animSlider(cl,'Trennstrich nach',0,19,1,0,x=>x?'Strich nach '+x:'ohne Strich',x=>{t=Math.min(x,b-1);mal()});T.i.max=b-1;mal()}};
+ANIM.usjagd={unter:'Gesucht sind alle Rechtecke mit dieser Anzahl von Punkten. Gedrehte Rechtecke zählen nur einmal.',init(box){
+  const {gd,pf,pd}=brBox(box);const Z=[12,24,16,17,20];let k=0,a=2,b=5,F=new Set;const alle=n=>{const r=[];for(let i=1;i*i<=n;i++)if(n%i===0)r.push(i+' · '+n/i);return r};
+  function mal(){const n=Z[k],p=a*b,S=Math.min(a,b)+' · '+Math.max(a,b);if(p===n)F.add(S);const L=alle(n);gd.innerHTML=brSvg(350,200,usPunkte(a,b,0,200),`Rechteck mit ${a} Reihen zu je ${b} Punkten`);
+    pf.textContent=`Gesucht: ${n} Punkte`;pd.textContent=`Du hast ${a} · ${b} = ${p}. `+(p===n?'Treffer! ':p<n?`${n-p} zu wenig. `:`${p-n} zu viel. `)+(F.size?'Gefunden: '+[...F].join(', ')+'. ':'')+(F.size===L.length?(L.length===1?`Mehr gibt es nicht! Bei ${n} geht nur eine einzige Reihe.`:`Alle ${L.length} gefunden!`):F.size?'Es gibt noch mehr.':'');bn.classList.toggle('pri',F.size===L.length)}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Reihen',1,24,1,a,x=>'Reihen: '+x,x=>{a=x;mal()});animSlider(cl,'Punkte pro Reihe',1,24,1,b,x=>'pro Reihe: '+x,x=>{b=x;mal()});
+  const d2=animCtl(box);const bn=animBtn(d2,'Nächste Zahl',()=>{k=(k+1)%Z.length;F=new Set;mal()});mal()}};
+
+/* ---- Teilen und Messen ---- */
+ANIM.usteilen={unter:'Verteilen: Wie viele bekommt jedes Kind? Einpacken: Wie viele Sackerl werden es?',init(box){
+  const {gd,pf,pd}=brBox(box);gd.classList.add('us-rechts');let n=20,d=4,m=0,q=0,l=null;
+  function mal(){const e=Math.floor(n/d),r=n-e*d,g=e*d,f=q>=g;let s='';const pu=(x,y,c)=>usKreis(x,y,5.6,c||'#a9713a')+usKreis(x-1.6,y-1.4,1.1,'#5b3a1a')+usKreis(x+1.8,y+1,1.1,'#5b3a1a');
+    for(let i=0;i<n-q;i++)s+=pu(16+(i%20)*16.6,14+Math.floor(i/20)*17);s+=svgL(6,42,344,42,'#c9d1de',1.4);
+    if(!m){const w=338/d,p=Math.max(2,Math.min(4,Math.floor((w-10)/13.5)));for(let i=0;i<d;i++){const x=6+i*w;s+=usRe(x+2,50,w-4,112,'#eef3fb','#8fa3c7',8)+trTx(x+w/2,178,d>5?String(i+1):'Kind '+(i+1),{s:12,b:false});const c=Math.floor(q/d)+(i<q%d?1:0);for(let j=0;j<c;j++)s+=pu(x+w/2-(p-1)*6.75+(j%p)*13.5,152-Math.floor(j/p)*13.5)}}
+    else for(let i=0;i<e;i++){const x=6+(i%5)*68,y=50+Math.floor(i/5)*44;const c=Math.max(0,Math.min(d,q-i*d));if(c)s+=usRe(x+2,y,63,38,'#fdf3e4','#c49a5a',7);for(let j=0;j<c;j++)s+=pu(x+13+(j%4)*13.5,y+12+Math.floor(j/4)*14)}
+    gd.innerHTML=brSvg(350,186,s,(m?`${n} Kekse in Sackerl zu je ${d}`:`${n} Kekse an ${d} Kinder`)+(f?`: ${e}${r?', Rest '+r:''}`:''));
+    pf.textContent=f?`${n} : ${d} = ${e}${r?` Rest ${r}`:''}, denn ${d} · ${e}${r?' + '+r:''} = ${n}`:`${n} : ${d} = ?`;
+    pd.textContent=f?(m?`Es werden ${e} Sackerl zu je ${d} Keksen`:`Jedes der ${d} Kinder bekommt ${e} Kekse`)+(r?`, ${r} ${r===1?'bleibt':'bleiben'} übrig.`:'.'):m?`${n} Kekse werden verpackt, immer ${d} in ein Sackerl. Wie viele Sackerl werden es?`:`${n} Kekse werden an ${d} Kinder verteilt. Wie viele bekommt jedes?`;bt.textContent=f?'↺ Zurück':m?'▶ Einpacken':'▶ Verteilen'}
+  const neu=()=>{if(l)l.stop();l=null;q=0;mal()};
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Verteilen',()=>{const g=n-n%d;if(q>=g){neu();return}if(l)l.stop();l=usTakt(box,130,()=>{q=Math.min(g,q+(m?d:1));mal();return q<g})});bt.classList.add('pri');const bm=animBtn(d2,'Lieber einpacken',()=>{m=1-m;bm.textContent=m?'Lieber verteilen':'Lieber einpacken';neu()});
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Anzahl der Kekse',8,30,1,n,x=>'Kekse: '+x,x=>{n=x;neu()});animSlider(cl,'geteilt durch',2,8,1,d,x=>'durch: '+x,x=>{d=x;neu()});mal()}};
+
+/* ---- Klammern setzen ---- */
+const usOp={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'·':(a,b)=>a*b,':':(a,b)=>a/b};
+/* Token-Liste (Zahlen, Zeichen, Klammern) Schritt für Schritt ausrechnen: Liste der Zeilen, letzte = Ergebnis */
+function usSchritte(T){const Z=[T.slice()];T=T.slice();while(T.length>1){let e=T.indexOf(')'),a=0;if(e<0)e=T.length;else a=T.lastIndexOf('(',e)+1;const S=T.slice(a,e);let i=S.findIndex(x=>x==='·'||x===':');if(i<0)i=1;const v=usOp[S[i]](S[i-1],S[i+1]);S.splice(i-1,3,v);const kl=e<T.length;T=S.length===1&&kl?[...T.slice(0,a-1),v,...T.slice(e+1)]:[...T.slice(0,a),...S,...T.slice(e)];Z.push(T.slice());if(v<0||v%1)return{Z,f:v<0?'neg':'rest'}}return{Z,v:T[0]}}
+const usTxt=T=>T.map(x=>typeof x==='number'?abZ(x):x).join(' ').replace(/\( /g,'(').replace(/ \)/g,')');
+const US_KL=[{t:[8,'−',2,'·',3,'+',1],z:[19,0,24,1]},{t:[3,'+',4,'·',5,'−',2],z:[33,15]},{t:[20,'−',8,':',4,'+',2],z:[5,16,2]},{t:[12,'+',6,':',3,'·',2],z:[12,13,28,3]}];
+ANIM.usklammer={unter:'Tipp zuerst auf die Zahl, bei der die Klammer beginnt, dann auf die Zahl, bei der sie endet.',init(box){
+  const {gd,pf,pd}=brBox(box);let k=0,P=[],s0=-1,F=new Set,m='';gd.classList.add('us-spiel');
+  const bau=()=>{const t=US_KL[k].t,o=[];t.forEach((x,i)=>{P.forEach(p=>{if(p[0]===i)o.push('(')});o.push(x);P.forEach(p=>{if(p[1]===i)o.push(')')})});return o};
+  function tipp(i){m='';if(s0<0){s0=i;mal();return}let p=[Math.min(s0,i),Math.max(s0,i)];s0=-1;const n=US_KL[k].t.length-1;if(p[0]===p[1])m='Eine Klammer braucht mindestens zwei Zahlen.';else if(p[0]===0&&p[1]===n)m='Eine Klammer um alles ändert nichts.';else if(P.some(r=>r[0]===p[0]&&r[1]===p[1]))m='Diese Klammer gibt es schon.';else{P=P.filter(r=>r[1]<p[0]||r[0]>p[1]);P.push(p)}mal()}
+  function mal(){const t=US_KL[k].t;const h=t.map((x,i)=>{const a=P.filter(p=>p[0]===i).map(()=>'<b class="us-kl">(</b>').join(''),e=P.filter(p=>p[1]===i).map(()=>'<b class="us-kl">)</b>').join('');return a+(typeof x==='number'?`<button type="button" class="us-karte${s0===i?' an':''}" data-i="${i}" aria-pressed="${s0===i}">${x}</button>`:`<b>${x}</b>`)+e}).join('');
+    const T=bau(),R=usSchritte(T);if(R.v!=null&&US_KL[k].z.includes(R.v))F.add(R.v);
+    const L=R.Z.slice(1).map((z,i,A)=>i===A.length-1&&R.f==='rest'?'= … geht nicht ohne Rest':i===A.length-1&&R.f==='neg'?'= … kleiner als null':'= '+usTxt(z));
+    gd.innerHTML=`<div class="us-zeile us-rech">${h}</div><div class="us-kette">${[0,1,2].map(i=>`<div>${L[i]||'&nbsp;'}</div>`).join('')}</div><div class="us-zeile us-ziele"><span>Ziele:</span>${US_KL[k].z.map(z=>`<span class="us-chip${F.has(z)?' ok':''}">${F.has(z)?'✓ ':''}${z}</span>`).join('')}</div>`;
+    gd.querySelectorAll('[data-i]').forEach(e=>e.addEventListener('click',()=>{const i=+e.dataset.i;tipp(i);gd.querySelector(`[data-i="${i}"]`)?.focus({preventScroll:true})}));
+    pf.textContent=R.v!=null?usTxt(T)+' = '+abZ(R.v):usTxt(T)+(R.f==='rest'?' geht nicht ohne Rest':' wäre kleiner als null');
+    pd.textContent=m||(s0>=0?'Und wo endet die Klammer?':F.size===US_KL[k].z.length?'Alle Ziele erreicht! Hol dir die nächste Rechnung.':P.length?'Was in der Klammer steht, wird zuerst gerechnet.':'Ohne Klammer: Punkt vor Strich. Setz Klammern und triff die Ziele.')}
+  const d2=animCtl(box);animBtn(d2,'Klammern weg',()=>{P=[];s0=-1;m='';mal()});animBtn(d2,'Nächste Rechnung',()=>{k=(k+1)%US_KL.length;P=[];s0=-1;m='';F=new Set;mal()}).classList.add('pri');mal()}};
+
+/* ---- Spiel: Zielzahl ---- */
+/* verbindet zwei Karten {v,e,p}: p = 1 Strich, 2 Punkt, 3 Zahl; null, wenn nicht erlaubt */
+function usVerb(a,o,b){const v=usOp[o](a.v,b.v);if(!(v>=0)||v%1||(o===':'&&!b.v))return null;const k=(x,j)=>j?'('+x.e+')':x.e,pu=o==='·'||o===':';return{v,p:pu?2:1,e:k(a,pu&&a.p<2)+' '+o+' '+k(b,pu?(o===':'?b.p<3:b.p<2):o==='−'&&b.p<2)}}
+function usLoes(K,z){if(K.length===1)return K[0].v===z?K[0].e:null;for(let i=0;i<K.length;i++)for(let j=0;j<K.length;j++)if(i!==j)for(const o of['+','−','·',':']){if((o==='+'||o==='·')&&i>j)continue;const c=usVerb(K[i],o,K[j]);if(!c)continue;const r=usLoes([...K.filter((_,q)=>q!==i&&q!==j),c],z);if(r)return r}return null}
+const usKa=n=>({v:n,e:String(n),p:3});
+ANIM.uszielzahl={unter:'Tipp auf eine Karte, dann auf ein Rechenzeichen, dann auf die zweite Karte. Jede Karte wird genau einmal verwendet.',init(box){
+  const {gd,pf,pd}=brBox(box);let S=[2,3,4,6],z=30,K=S.map(usKa),alt=[],a=-1,o='',m='';gd.classList.add('us-spiel');
+  function karte(i){m='';if(a<0||!o){a=a===i?-1:i;mal();return}if(a===i){a=-1;o='';mal();return}const c=usVerb(K[a],o,K[i]);if(!c)m=o===':'?`${K[a].v} : ${K[i].v} geht nicht ohne Rest.`:`${K[a].v} − ${K[i].v} wäre kleiner als null.`;else{alt.push(K);K=[...K.filter((_,q)=>q!==a&&q!==i),c]}a=-1;o='';mal()}
+  function mal(){const f=K.length===1;gd.innerHTML=`<div class="us-zeile us-ziele"><span>Zielzahl</span><span class="us-chip ziel">${z}</span></div><div class="us-zeile">${K.map((c,i)=>`<button type="button" class="us-karte gr${a===i?' an':''}${f&&c.v===z?' ok':''}" data-ka="${i}" aria-pressed="${a===i}">${abZ(c.v)}</button>`).join('')}</div><div class="us-zeile">${['+','−','·',':'].map(c=>`<button type="button" class="us-karte op${o===c?' an':''}" data-o="${c}" aria-label="${{'+':'plus','−':'minus','·':'mal',':':'durch'}[c]}" aria-pressed="${o===c}"${a<0?' disabled':''}>${c}</button>`).join('')}</div>`;
+    gd.querySelectorAll('[data-ka]').forEach(e=>e.addEventListener('click',()=>{karte(+e.dataset.ka);gd.querySelector(a>=0?'[data-o]':'[data-ka]')?.focus({preventScroll:true})}));gd.querySelectorAll('[data-o]').forEach(e=>e.addEventListener('click',()=>{o=e.dataset.o;m='';mal();gd.querySelector('[data-ka][aria-pressed=false]')?.focus({preventScroll:true})}));
+    pf.textContent=f?`${K[0].e} = ${K[0].v}`:K.some(c=>c.p<3)?K.filter(c=>c.p<3).map(c=>c.e+' = '+c.v).join('   '):`Mach aus ${S.join(', ')} die Zahl ${z}.`;
+    pd.textContent=m||(f?(K[0].v===z?'Geschafft! So sieht dein Weg als eine einzige Rechnung aus.':`Das ist ${K[0].v}, gesucht ist ${z}. Geh zurück und probier einen anderen Weg.`):a<0?'Wähl eine Karte.':!o?'Wähl ein Rechenzeichen.':'Wähl die zweite Karte.');bz.disabled=!alt.length;bn.classList.toggle('pri',f&&K[0].v===z)}
+  const neu=()=>{K=S.map(usKa);alt=[];a=-1;o='';m=''};
+  const d2=animCtl(box);const bz=animBtn(d2,'↶ Zurück',()=>{if(alt.length)K=alt.pop();a=-1;o='';m='';mal()});
+  const bn=animBtn(d2,'Neue Zahlen',()=>{for(let v=0;v<200;v++){S=Array.from({length:4},()=>usZuf(2,10));let T=S.map(usKa),mal2=false;while(T.length>1){const i=usZuf(0,T.length-1);let j;do{j=usZuf(0,T.length-1)}while(j===i);const q=['+','−','·','·',':'][usZuf(0,4)],c=usVerb(T[i],q,T[j]);if(!c||c.v>120){T=[];break}if(q==='·')mal2=true;T=[...T.filter((_,x)=>x!==i&&x!==j),c]}if(T.length===1&&mal2&&T[0].v>9&&T[0].v<=100){z=T[0].v;break}S=[2,3,4,6];z=30}neu();mal()});
+  animBtn(d2,'Lösung zeigen',()=>{const l=usLoes(S.map(usKa),z);m='Ein möglicher Weg: '+l+' = '+z;mal()});mal()}};
+
+/* ---- Bilder ---- */
+const US_UM=[['Fußball',8],['Schwimmen',6],['Klettern',5],['Tanzen',3],['Radfahren',2]];
+function usBild(art){let s='';
+  if(art==='strich'){s+=trTx(10,18,'Sportart',{s:13,a:'start'})+trTx(118,18,'Striche',{s:13,a:'start'})+trTx(290,18,'Häufigkeit',{s:13,a:'end'})+svgL(6,25,296,25,'#222',2);US_UM.forEach(([n,v],i)=>{const y=46+i*25;s+=trTx(10,y,n,{s:14,a:'start',c:US_FA[i]})+usStriche(122,y+1,v,US_FA[i])+trTx(272,y,String(v),{s:15})+svgL(6,y+8,296,y+8,'#d5dae3',1)});return s+svgL(6,154,296,154,'#222',2)+trTx(10,173,'Summe',{s:14,a:'start'})+trTx(272,173,'24',{s:15})}
+  if(art==='saeulen')return usDia(6,4,330,196,[['Fußb.',8,QF_B],['Schw.',6,QF_B],['Klett.',5,QF_B],['Tanz.',3,QF_B],['Rad',2,QF_B]],{yn:'Anzahl der Stimmen',fs:12});
+  if(art==='balken')return usDia(2,4,336,182,US_UM.map(d=>[d[0],d[1],'#0e8a9c']),{balken:true,yn:'Anzahl der Stimmen'});
+  if(art==='pikto'){US_UM.forEach(([n,v],i)=>{const y=22+i*26;s+=trTx(82,y+4,n,{s:13,a:'end',b:false});for(let k=0;k<v/2;k++){const x=102+k*28,h=v/2-k<1;s+=h?`<path d="M${x} ${y-10}a10 10 0 0 0 0 20z" fill="${QF_B}"/>`:usKreis(x,y,10,QF_B)}});return s+svgL(90,8,90,140,'#444',2)+usKreis(102,158,10,QF_B)+trTx(118,163,'= 2 Stimmen',{s:13,a:'start',b:false})}
+  if(art==='fehler'){const L=40,B=170,Y=[[0,0],[2,30],[4,60],[5,90],[10,120]];Y.forEach(([v,h])=>s+=svgL(L,B-h,330,B-h,v?'#d5dae3':'#444',v?1:2)+trTx(L-6,B-h+4,String(v),{s:12,a:'end',b:false}));s+=svgL(L,34,L,B,'#444',2);
+    [['Hund',6,60,34],['Katze',9,122,34],['Hamster',4,186,66],['Fische',3,270,34]].forEach(([n,v,x,w])=>{const h=v<=4?v*15:v<=5?60+(v-4)*30:90+(v-5)*6;s+=usRe(x,B-h,w,h,QF_V)+trTx(x+w/2,B+16,n,{s:12,b:false})});return s}
+  if(art==='tiere')return usDia(6,4,330,196,[['Hund',6],['Katze',9],['Hamster',3],['Fische',4],['keines',5]].map(d=>[...d,QF_G]),{yn:'Anzahl der Kinder',fs:12});
+  if(art==='schulweg')return usDia(2,4,336,162,[['zu Fuß',7],['Bus',12],['Rad',3],['Auto',4]].map(d=>[...d,QF_V]),{balken:true,max:14,yn:'Anzahl der Kinder',lw:58});
+  if(art==='eis'){[['Vanille',7],['Schoko',10],['Erdbeer',5],['Zitrone',3]].forEach(([n,v],i)=>{const y=22+i*28;s+=trTx(68,y+4,n,{s:13,a:'end',b:false});for(let k=0;k<v/2;k++){const x=90+k*30,h=v/2-k<1;s+=h?`<path d="M${x} ${y-10}a10 10 0 0 0 0 20z" fill="${QF_O}"/>`:usKreis(x,y,10,QF_O)}});return s+svgL(76,8,76,120,'#444',2)+usKreis(90,142,10,QF_O)+trTx(106,147,'= 2 Kinder',{s:13,a:'start',b:false})}
+  if(art==='regen')return usDia(6,4,330,196,[['Mo',12],['Di',4],['Mi',0],['Do',18],['Fr',10]].map(d=>[...d,'#0e8a9c']),{yn:'Regen in Millimetern',fs:12,max:20,st:4});
+  if(art==='buecher')return usDia(6,4,330,196,[['Sept.',30],['Okt.',45],['Nov.',60],['Dez.',35]].map(d=>[...d,QF_B]),{yn:'ausgeborgte Bücher',fs:12,max:70,st:10});
+  if(art==='mond'){s+=usRe(0,0,350,120,'#10203f',null,10);[[30,20],[90,96],[150,22],[210,100],[255,30],[320,98],[120,60]].forEach(([x,y])=>s+=usKreis(x,y,1.4,'#fff'));s+=usKreis(48,60,28,'#2e86c1')+`<path d="M32 48q12 -12 20 0q8 8 -4 16q-12 2 -16 -16zM56 70q10 -4 12 4q-6 8 -12 -4z" fill="#3c9d5a"/>`+usKreis(306,60,9,'#d9dde3')+usKreis(303,57,2,'#aeb6c2')+usKreis(309,63,1.6,'#aeb6c2');s+=`<path d="M82 60H288" stroke="#ffe082" stroke-width="2" stroke-dasharray="6 5"/><path d="M80 60l9 -5v10zM292 60l-9 -5v10z" fill="#ffe082"/>`;return s+trTx(186,50,'384 400 km',{s:16,c:'#fff',h:0})+trTx(48,106,'Erde',{s:12,c:'#fff',h:0})+trTx(306,88,'Mond',{s:12,c:'#fff',h:0})}
+  if(art==='strahl1')return usStrahl(18,56,306,0,1000,50,100,[0,500,1000],[[150,'A',QF_R],[400,'B',QF_B],[650,'C',QF_G],[900,'D',QF_V]]);
+  if(art==='strahl2')return usStrahl(18,56,306,0,80000,2000,10000,[0,40000,80000],[[14000,'A',QF_R],[30000,'B',QF_B],[56000,'C',QF_G],[72000,'D',QF_V]]);
+  if(art==='strahl3')return usStrahl(18,56,306,2000,3000,20,100,[2000,2500,3000],[[2160,'A',QF_R],[2440,'B',QF_B],[2780,'C',QF_G]]);
+  if(art==='strahlk')return usStrahl(18,46,306,0,1000,0,100,[0,300,500,800,1000],[[300,'',QF_B],[800,'',QF_R]])+trTx(18+306*.55,16,'300 < 800',{s:15});
+  if(art==='sticker'){const u=3.4,x=10;s+=usRe(x,14,47*u,30,'#dbe6f7',QF_B)+trTx(x+47*u/2,34,'Sara: 47',{s:14,c:QF_B})+usRe(x,64,85*u,30,'#e3f3e6',QF_G)+trTx(x+85*u/2,84,'Luka: 85',{s:14,c:QF_G});s+=svgL(x+47*u,14,x+47*u,64,'#888',1.4,'4 4')+usRe(x+47*u,14,38*u,30,'none',QF_R)+trTx(x+47*u+19*u,34,'?',{s:18,c:QF_R});return s}
+  if(art==='diff'){const u=.9;[['605',605,14,QF_B],['300',300,54,QF_G]].forEach(([t,v,y,c])=>{s+=usRe(20,y,v*.45,26,c==QF_B?'#dbe6f7':'#e3f3e6',c)});s+=trTx(150,32,'603',{s:14,c:QF_B})+trTx(86,72,'298',{s:14,c:QF_G});s+=`<path d="M156 92H291" stroke="${QF_R}" stroke-width="2"/><path d="M155 92l9 -5v10zM292 92l-9 -5v10z" fill="${QF_R}"/>`+trTx(224,110,'Unterschied',{s:13,c:QF_R});s+=usRe(292,14,14,26,'#ffe9a8','#8a5a00')+trTx(313,32,'+ 2',{s:13,a:'start',c:'#8a5a00'})+usRe(155,54,14,26,'#ffe9a8','#8a5a00')+trTx(176,72,'+ 2',{s:13,a:'start',c:'#8a5a00'});return s}
+  if(art==='sessel'){for(let i=0;i<7;i++)for(let j=0;j<8;j++){const x=28+j*37,y=36+i*19;s+=usRe(x,y,24,9,'#b03a2e',null,3)+usRe(x+3,y-6,18,7,'#d98880',null,3)}return usRe(90,6,170,14,'#d5dbe5','#7f8c9f',4)+trTx(175,17,'Bühne',{s:11,b:false})+s}
+  if(art==='verteil'){const x=44,y=26,h=74,a=122,b=78;s+=usRe(x,y,a,h,'#dbe6f7',QF_B)+usRe(x+a,y,b,h,'#fde6d4',QF_O);return s+trTx(x+a/2,y+h/2+5,'a · b',{s:16,c:QF_B})+trTx(x+a+b/2,y+h/2+5,'a · c',{s:16,c:QF_O})+trTx(x-12,y+h/2+5,'a',{s:16})+trTx(x+a/2,y-8,'b',{s:16})+trTx(x+a+b/2,y-8,'c',{s:16})}
+  if(art==='rechteck'){const F=(x,a,b)=>{for(let i=0;i<a;i++)for(let j=0;j<b;j++)s+=usKreis(x+j*18,30+i*18,6,QF_B)};F(24,3,5);F(190,5,3);return s+trTx(60,12,'3 · 5',{s:14})+trTx(208,12,'5 · 3',{s:14})+trTx(138,52,'=',{s:20})}
+  if(art==='kino'){s+=usRe(8,12,92,54,'#fff1c9','#b58900',8)+trTx(54,36,'Eintritt',{s:13,b:false})+trTx(54,55,'8 €',{s:16});[0,1,2].forEach(i=>{const x=128+i*74;s+=`<path d="M${x} 28h44l-6 40h-32z" fill="#fff" stroke="${QF_R}" stroke-width="2"/>`+svgL(x+14,29,x+16,67,QF_R,4)+svgL(x+30,29,x+28,67,QF_R,4);for(let k=0;k<5;k++)s+=usKreis(x+6+k*8,24-(k%2)*5,6,'#fdebb0')+`<circle cx="${x+6+k*8}" cy="${24-(k%2)*5}" r="6" fill="none" stroke="#d4ac0d"/>`;s+=trTx(x+22,86,'4 €',{s:15})});return s}
+  if(art==='tore')return usDia(2,4,336,162,[['Adler',25],['Bären',15],['Füchse',40],['Luchse',30]].map(d=>[...d,QF_B]),{balken:true,max:50,st:10,yn:'Tore',lw:58});
+  if(art==='weckerl'){[['Montag',7],['Dienstag',4],['Mittwoch',9]].forEach(([n,v],i)=>{const y=22+i*28;s+=trTx(74,y+4,n,{s:13,a:'end',b:false});for(let k=0;k<v/2;k++){const x=96+k*30,h=v/2-k<1;s+=h?`<path d="M${x} ${y-10}a10 10 0 0 0 0 20z" fill="#a06a2c"/>`:usKreis(x,y,10,'#a06a2c')}});return s+svgL(82,8,82,92,'#444',2)+usKreis(96,114,10,'#a06a2c')+trTx(112,119,'= 10 Weckerl',{s:13,a:'start',b:false})}
+  if(art==='schnee')return usDia(6,4,330,196,[['Dez.',30],['Jänner',60],['Feb.',70],['März',20]].map(d=>[...d,'#0e8a9c']),{yn:'Schneehöhe in cm',fs:12,max:80,st:20});
+  if(art==='mauer'){const st=(x,y,t,c)=>{s+=usRe(x,y,84,34,c?'#fff4d6':'#eef3fb','#5a6b8c',3)+trTx(x+42,y+23,t,{s:17,c:c||'#222'})};st(94,6,'C',QF_R);st(50,44,'40');st(138,44,'B',QF_R);st(6,82,'18');st(94,82,'A',QF_R);st(182,82,'25');return s}
+  return s}
+
+/* ---- Selbst rechnen mit Coach. Johannes 29.12.2026: „Wenn der Schüler nicht weiter weiß, kann er Hilfe drücken und dann kommt ein couch (engerl, oder sonst was) und sagt mit sprechblase: jetzt tu mal den Stellenwert bestimmen... und wie oft geht 6 in 45“; „und dann muss der schüler immer den nächsten schritt machen (Zahl in vorgegebenen Platzhalter eintragen)“ ---- */
+const US_CS=['Einer','Zehner','Hunderter','Tausender','Zehntausender'];
+function usEngerl(){return`<svg viewBox="0 0 100 108" aria-hidden="true" focusable="false"><path d="M38 60C22 34 3 40 5 58c1 9 6 12 10 13-2 9 10 14 25 9zM62 60C78 34 97 40 95 58c-1 9-6 12-10 13 2 9-10 14-25 9z" fill="#eaf3ff" stroke="#7f9fcb" stroke-width="2"/><path d="M50 50C37 50 31 78 26 98q24 9 48 0C69 78 63 50 50 50z" fill="#1d2b53"/><path d="M54 68a9 9 0 1 0 5 13 10 10 0 0 1-5-13z" fill="#ffd166"/><path d="M61 62q10 3 18-7" fill="none" stroke="#1d2b53" stroke-width="8" stroke-linecap="round"/><circle cx="81" cy="52" r="5" fill="#ffdca8"/><path d="M39 62q-8 5-9 13" fill="none" stroke="#33457c" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="77" r="4.6" fill="#ffdca8"/><g fill="#e9a93a"><circle cx="33" cy="27" r="7"/><circle cx="38" cy="18" r="8"/><circle cx="50" cy="15" r="8.5"/><circle cx="62" cy="18" r="8"/><circle cx="67" cy="27" r="7"/></g><circle cx="50" cy="34" r="19" fill="#ffdca8"/><g fill="#f29a8b" opacity=".65"><circle cx="38" cy="40" r="3.4"/><circle cx="62" cy="40" r="3.4"/></g><g class="us-ea" fill="#1d2b53"><circle cx="43" cy="33" r="2.5"/><circle cx="57" cy="33" r="2.5"/></g><path class="us-ef" d="M39.5 34q3.5-5 7 0M53.5 34q3.5-5 7 0" fill="none" stroke="#1d2b53" stroke-width="2.4" stroke-linecap="round"/><path d="M43 41q7 7 14 0" fill="none" stroke="#1d2b53" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="50" cy="5.5" rx="15" ry="4" fill="none" stroke="#f5b800" stroke-width="3"/></svg>`}
+/* Baut das Rechenfeld. o.st = [[Name, Startzahlen, Zufall()], …], o.sch(...Zahlen) = {f: feste Zeichen [Spalte, Zeile, Text, Klasse], l: Striche [Zeile, von, bis, ab Schritt], S: Schritte, kopf, name, ende}.
+   Schritt: c, r = Platz der letzten Ziffer; z = Ziffern; h = drei Hilfen; x(v) = Meldung bei falscher Zahl; m, m2 = Markierungen ab Hilfe 1 oder 2; ok = Zusatz nach der richtigen Zahl; ab = Platzhalter sichtbar ab Schritt; k = Klasse */
+function usSelbst(box,o){
+  const {gd}=brBox(box);box.querySelector('.par-info').remove();gd.className='par-g us-selbst';let j=0,A,q=0,h=0,buf='',falsch='',hilfen=0,fehler=0;
+  gd.innerHTML=`<div class="us-sg"><div class="us-li"><p class="us-kopf"></p><div class="us-rf"></div></div><div class="us-co"><div role="status" class="us-cb"><p class="us-st"></p><div class="us-fig">${usEngerl()}</div><p class="us-bl"></p></div><div class="us-ta">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-ka="${n}">${n}</button>`).join('')}<button type="button" class="us-hi">Hilfe</button></div></div></div>`;
+  const $=c=>gd.querySelector(c),rf=$('.us-rf'),ko=$('.us-kopf'),cb=$('.us-cb'),st=$('.us-st'),bl=$('.us-bl'),hi=$('.us-hi');
+  rf.style.gridTemplateRows=`repeat(${o.ze},var(--z))`;const T=t=>rT(esc(t.replace(/ ([·:+−=]) (?=[\d…])/g,'\u00a0$1\u00a0').replace(/(\d) (?=(Einer|Zehner|Hunderter|Tausender))/g,'$1\u00a0'))).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),sagt=t=>{bl.innerHTML=T(t);cb.classList.add('da')},still=t=>{st.innerHTML='<span>'+T(t)+'</span>';cb.classList.remove('da','froh')};
+  const inp=(s,i,n)=>`<input class="us-ph${falsch?' no':''}" inputmode="none" autocomplete="off" maxlength="2" value="${falsch?falsch[i]:''}" aria-label="Nächste Zahl${n>1?`, Ziffer ${i+1} von ${n}`:''}"${falsch?' aria-invalid="true"':''}>`;
+  function mal(){const S=A.S,s=S[q],fok=gd.contains(document.activeElement)&&document.activeElement.tagName==='INPUT',pos=(c,r)=>`grid-area:${r}/${c}`;let t='';
+    const M=new Set((h||falsch?[...(s?.m||[]),...(h>1||falsch?s?.m2||[]:[])]:[]).map(e=>e.join()));
+    A.f.forEach(([c,r,z,k,ab])=>{if((ab||0)<=q)t+=`<span class="${k||''}${M.has(c+','+r)?' us-ma':''}" style="${pos(c,r)}${z.length>1?'/auto/span '+Math.ceil(z.length*.7):''}">${z}</span>`});
+    (A.l||[]).forEach(([r,a,b,ab,k])=>{if((ab||0)<=q)t+=`<i class="us-ln ${k||''}" style="grid-area:${r}/${a}/auto/${b+1}"></i>`});
+    let kf='';S.forEach((e,n)=>{const Z=[...e.z];Z.forEach((z,i)=>{const c=e.c-Z.length+1+i,w=n<q?`<span class="${e.k||''}${M.has(c+','+e.r)?' us-ma':''}"`:n===q?i===(falsch?0:buf.length)?inp(e,i,Z.length):`<span class="us-lee an${falsch?' no':''}"`:(e.ab??n)<=q?'<span class="us-lee"':'';if(!w)return;
+      const x=w[1]==='i'?w:w+(e.kopf?'':` style="${pos(c,e.r)}"`)+`>${n<q?z:n===q?(falsch?falsch[i]:buf[i]||''):''}</span>`;if(e.kopf)kf+=x;else t+=w[1]==='i'?x.replace('<input','<input style="'+pos(c,e.r)+'"'):x})});
+    rf.innerHTML=t;ko.innerHTML=T(A.kopf).replace('□',kf);
+    const I=gd.querySelector('input');if(I){I.addEventListener('input',e=>{const d=(e.data||I.value).replace(/\D/g,'').slice(-1);if(d)tipp(d);else if(falsch||buf){falsch='';buf=buf.slice(0,-1);mal()}else I.value=''});I.addEventListener('focus',()=>I.select());I.addEventListener('keydown',e=>{if(e.key==='Backspace'&&buf&&!falsch){e.preventDefault();buf=buf.slice(0,-1);mal()}});if(fok)I.focus({preventScroll:true})}
+    hi.disabled=!s||h>2;hi.textContent=h&&s?'Mehr Hilfe':'Hilfe';gd.querySelectorAll('[data-ka]').forEach(b=>b.disabled=!s)}
+  function tipp(d){const s=A.S[q];if(!s)return;if(falsch){falsch='';buf=''}buf+=d;if(buf.length<s.z.length){mal();return}const v=buf;buf='';
+    if(v===s.z){q++;h=0;if(q>=A.S.length){cb.classList.add('froh');sagt((hilfen?'Geschafft! ':fehler?'Ohne Hilfe geschafft! ':'Super, alles richtig! ')+A.ende)}else still(`✓ Richtig.${s.ok?' '+s.ok:''} Und weiter?`)}
+    else{falsch=v;fehler++;sagt(s.x(+v))}const drin=gd.contains(document.activeElement);mal();if(q>=A.S.length&&drin)bn.focus({preventScroll:true})}
+  const neu=Z=>{A=o.sch(...Z);q=h=hilfen=fehler=0;buf=falsch='';still('Trag die erste Zahl in das gelbe Feld ein.');mal()};
+  gd.querySelectorAll('[data-ka]').forEach(b=>b.addEventListener('click',()=>tipp(b.dataset.ka)));
+  hi.addEventListener('click',()=>{const s=A.S[q];if(!s||h>2)return;h++;hilfen++;falsch='';buf='';sagt(s.h[h-1]);mal();if(hi.disabled)gd.querySelector('input')?.focus({preventScroll:true})});
+  gd.addEventListener('keydown',e=>{if(/^\d$/.test(e.key)){e.stopPropagation();if(e.target.tagName!=='INPUT'){e.preventDefault();tipp(e.key)}}});
+  const d1=animCtl(box);if(o.st.length>1){abPresets(d1,o.st.map((s,i)=>[s[0],i]),0,i=>{j=i;neu(o.st[j][1])});d1.querySelector('.par-bsp').textContent=o.lab}
+  const bn=animBtn(d1,'Andere Zahlen',()=>neu(o.st[j][2]()));bn.classList.add('pri');neu(o.st[0][1]);
+  box._us=()=>({A,q,h})}
+const usZif=(n,c,r,k,ab)=>usZi(n).map((z,i,a)=>[c-a.length+1+i,r,String(z),k,ab]);
+/* a : b */
+function usDivA(a,b){const D=usZi(a),la=D.length,lb=String(b).length,S=[],e=Math.floor(a/b),rs=a%b,le=String(e).length,w=la+1+lb+1+le,o=Math.ceil((11-w)/2),qc=o+la+lb+3,za=abZ(a),f=[...usZif(a,o+la,2),[o+la+1,2,':'],...usZif(b,o+la+1+lb,2),[o+la+lb+2,2,'=']];
+  D.forEach((_,i)=>f.push([o+1+i,1,'EZHT'[la-1-i],'us-sw']));[...String(e)].forEach((_,i)=>f.push([qc+i,1,'EZHT'[le-1-i],'us-sw',1]));
+  let i=0,r=0;do{r=r*10+D[i++]}while(r<b&&i<la);const r0=r,i0=i-1,n0=US_CS[la-1],n1=US_CS[la-1-i0],T0=D.slice(0,i).map((_,k)=>[o+1+k,2]),B=[...String(b)].map((_,k)=>[o+la+2+k,2]);
+  const NL=US_CS.slice(0,le).reverse();
+  S.push({kopf:1,c:0,r:0,z:String(le),k:'us-b',m:T0.slice(0,1),m2:T0,h:[`Bestimme zuerst den Stellenwert: Geht ${b} in ${D[0]} ${n0}? Sonst nimm die nächste Ziffer dazu.`,`${b} geht in ${r} ${n1}. Also beginnt das Ergebnis bei den ${n1}n. Wie viele Stellen hat es dann?`,`${NL.slice(0,-1).join(', ')} und Einer: Das sind ${le} Stellen. Trag ${le} ein.`],
+    x:v=>v>la?`Das sind zu viele. Schon ${za} hat nur ${la} Stellen.`:v>le?`Das sind zu viele. ${b} geht nicht in ${D.slice(0,la-v+1).join('')} ${US_CS[v-1]}.`:`Das sind zu wenige. ${b} geht schon in ${r0} ${n1}. Zähl von dort bis zu den Einern.`});
+  let zl=2,T=T0,k=0;for(;;){const z=Math.floor(r/b),p=z*b,re=r-p,R=r,ci=o+i,TT=T,dl=D[i-1];
+    S.push({c:qc+k,r:2,z:String(z),ab:1,k:'us-b',m:[...TT,...B],h:[`Wie oft geht ${b} in ${R}?`,z?`Rechne: ${[z-1,z,z+1].filter(t=>t>0).map(t=>`${t} · ${b} = ${t*b}`).join(', ')}. Was passt noch in ${R}?`:`${b} ist größer als ${R}. Geht ${b} da überhaupt einmal hinein?`,z?`${b} geht ${z}-mal in ${R}, denn ${z} · ${b} = ${p}. Trag ${z} ein.`:`${b} geht 0-mal in ${R}. Trag 0 ein. Die 0 im Ergebnis ist wichtig.`],
+      x:v=>v*b>R?`${v} · ${b} = ${v*b}. Das ist mehr als ${R}. Nimm eine kleinere Zahl.`:`${v} · ${b} = ${v*b}. Da geht ${b} noch ${z-v===1?'einmal':'öfter'} hinein.`});
+    zl++;S.push({c:ci,r:zl,z:String(re),k:'us-g',m:[...TT,...B,[qc+k,2]],h:z?[`Jetzt kommt der Rest. Rechne ${z} · ${b}. Wie viel fehlt dann noch auf ${R}?`,`${z} · ${b} = ${p}. Wie viel fehlt von ${p} auf ${R}?`,re?`Von ${p} auf ${R} fehlt ${re}. Trag ${re} ein.`:`Von ${p} auf ${R} fehlt nichts. Trag 0 ein.`]:[`Jetzt kommt der Rest. 0 · ${b} = 0. Wie viel bleibt von ${R} übrig?`,'Du hast nichts weggenommen. Also bleibt alles übrig.',`Es bleibt ${re} übrig. Trag ${re} ein.`],
+      x:v=>v>=b?`Der Rest muss kleiner als ${b} sein. Rechne noch einmal.`:`${p} + ${v} = ${p+v}, nicht ${R}. Rechne noch einmal.`});
+    if(i>=la)break;const d=D[i];r=re*10+d;T=[...(re?[...String(re)].map((_,t,a)=>[ci-a.length+1+t,zl]):[]),[ci+1,zl]];
+    S.push({c:ci+1,r:zl,z:String(d),k:'us-o',m2:[[o+i+1,2]],h:['Hol die nächste Ziffer herunter.',`Schau auf die markierte Ziffer in ${za}. Die kommt jetzt herunter.`,`${re?`Aus ${re} und ${d} wird ${r}.`:`Jetzt rechnest du mit ${d} weiter.`} Trag ${d} ein.`],x:()=>`Schau auf die markierte Ziffer in ${za}. Die kommt jetzt herunter.`});i++;k++}
+  f.push([o+la+1,zl,'Rest','us-g us-rt',S.length]);
+  return{f,l:[[2,o+1,o+1+i0,1,'us-ob']],S,kopf:'Das Ergebnis hat □ Stellen.',ende:`${za} : ${b} = ${abZ(e)}${rs?`, Rest ${rs}`:''}. Probe: ${abZ(e)} · ${b}${rs?` + ${rs}`:''} = ${za}.`}}
+/* a + b und a − b */
+function usPmA(a,b,op){const X=usZi(a).reverse(),Y=usZi(b).reverse(),N=X.length,R=8,S=[],p=op==='+',e=p?a+b:a-b;let u=0;
+  for(let i=0;i<N;i++){const x=X[i],da=i<Y.length,y=Y[i]||0,U=u,n=US_CS[i],n2=US_CS[i+1],c=R-i,m=[[c,1],...(da?[[c,2]]:[]),...(U?[[c,3]]:[])],vor=i?`Jetzt die ${n}. `:'Fang bei den Einern an. ',P=U?' + 1':'';
+    if(p){const s=x+y+U,l=i===N-1,g=Math.max(x,y),k=Math.min(x,y),re=da?`${x} + ${y}${P}`:`${x}${P}`;u=s>9?1:0;
+      S.push({c,r:4,ab:0,k:'us-b',m,z:l?String(s):String(s%10),h:[vor+(da||U?`Wie viel ist ${re}?`:`Unten steht nichts mehr. Hol die ${x} herunter.`),da?(k?`Zähl von ${g} um ${k} weiter.`:'0 dazu ändert nichts.')+(U?' Dann kommt noch der Übertrag 1 dazu.':''):U?`Zähl zur ${x} den Übertrag 1 dazu.`:`Es kommt nichts dazu. Es bleibt ${x}.`,(da||U?`${re} = ${s}. `:'')+(s>9?l?`Das ist die letzte Spalte. Schreib ${s} ganz hin.`:`Schreib die ${s%10} zu den ${n}n.`:`Trag ${s} ein.`)],
+        x:v=>!l&&s>9&&v===1&&s!==11?`Das ist die vordere Ziffer von ${s}. Hierher kommt die hintere.`:U&&v%10===(x+y)%10?`Vergiss den Übertrag nicht: ${re}.`:`Rechne noch einmal: ${re}.`});
+      if(u&&!l)S.push({c:c-1,r:3,z:'1',k:'us-r us-ue',m:[[c,4]],h:[`${s} hat zwei Ziffern. Was kommt in die nächste Spalte?`,`Die ${s%10} steht schon da. Welche Ziffer von ${s} fehlt noch?`,`Schreib die 1 klein zu den ${n2}n. Sie zählt dort mit. Trag 1 ein.`],x:()=>`Die ${s%10} steht schon da. Welche Ziffer von ${s} fehlt noch?`})}
+    else{const y2=y+U,g=x<y2?x+10:x,d=g-y2,ne=x<y2;u=ne?1:0;
+      S.push({c,r:4,ab:0,k:'us-b',m,z:String(d),h:[(U&&da?'':vor)+(U?da?`Die gemerkte 1 zählt unten mit: ${y} + 1 = ${y2}. `:'Unten steht nur die gemerkte 1. ':da?'':`Unten steht nichts mehr. Hol die ${x} herunter.`)+(y2||da?u?`Von ${y2} auf ${x} geht nicht. Wie viel fehlt von ${y2} auf ${g}?`:`Wie viel fehlt von ${y2} auf ${x}?`:''),d?y2?`Zähl von ${y2} weiter bis ${g}.`:`Unten steht nichts, das du wegnimmst. Es bleibt ${x}.`:'Beide Zahlen sind gleich. Fehlt dann noch etwas?',y2?d?`Von ${y2} auf ${g} fehlt ${d}. Trag ${d} ein.`:'Es fehlt nichts. Trag 0 ein.':`Trag ${d} ein.`],
+        x:v=>ne&&v===y2-x?`Du hast ${y2} − ${x} gerechnet. Rechne von unten nach oben: von ${y2} auf ${g}.`:U&&v===(x-y+10)%10?`Vergiss die gemerkte 1 nicht. Unten sind es ${y2}.`:`${y2} + ${v} = ${y2+v}, nicht ${g}. Rechne noch einmal.`});
+      if(u)S.push({c:c-1,r:3,z:'1',k:'us-r us-ue',m:[[c,1]],h:[`Du hast oben 10 ${n} dazugenommen. Was merkst du dir dafür bei den ${n2}n?`,`10 ${n} sind genau ein ${n2}.`,`Schreib die 1 klein zu den ${n2}n. Trag 1 ein.`],x:()=>`10 ${n} sind genau ein ${n2}. Also merkst du dir 1.`})}}
+  const ua=usUe(a),ub=usUe(b);return{f:[...usZif(a,R,1),...usZif(b,R,2),[R-N,2,op]],l:[[3,R-N,R]],S,kopf:`Rechne **${abZ(a)} ${op} ${abZ(b)}**.`,ende:`${abZ(a)} ${op} ${abZ(b)} = ${abZ(e)}. ${p?`Überschlag: ${abZ(ua)} + ${abZ(ub)} = ${abZ(ua+ub)}, das passt dazu.`:`Probe: ${abZ(e)} + ${abZ(b)} = ${abZ(a)}.`}`}}
+/* a · b mit einstelligem oder zweistelligem b */
+function usMaA(a,b){const X=usZi(a).reverse(),la=X.length,Q=usZi(b),lb=Q.length,o=Math.floor((11-la-lb-1)/2),E=o+la+1+lb,S=[],f=[...usZif(a,o+la,1),[o+la+1,1,'·'],...usZif(b,E,1)],l=[[1,o+1,E]];
+  Q.forEach((m,z)=>{const base=E-(lb-1-z),k=lb>1?(z?'us-v':'us-g'):'us-b',ab=S.length;let u=0;if(lb>1&&!z)f.push([E,2,'0','us-nu']);
+    X.forEach((x,i)=>{const U=u,g=m*x,p=g+U,L=i===la-1,re=`${m} · ${x}${U?` + ${U}`:''}`,vz=Math.floor(p/10);u=vz;
+      S.push({c:base-i,r:2+z,z:L?String(p):String(p%10),k,ab,m:[[o+la+2+z,1],[o+la-i,1]],ok:!L&&u?`Merk dir ${u}.`:'',h:[(i?'':lb>1?z?`Jetzt mit den Einern, also mit der ${m}. `:`Beginne mit den Zehnern, also mit der ${m}. `:'Fang bei den Einern an. ')+`Wie viel ist ${m} · ${x}?`+(U?` Dazu kommt die gemerkte ${U}.`:''),(x?m>1?`${m-1} · ${x} = ${(m-1)*x}. Dann noch einmal ${x} dazu`:`1 · ${x} ist einfach ${x}`:'Mal 0 ergibt immer 0')+(U?x?`, und dann die gemerkte ${U}.`:`. Dann kommt die gemerkte ${U} dazu.`:'.'),`${m} · ${x} = ${g}${U?`, plus ${U} ist ${p}`:''}. ${L?`Schreib ${p} ganz hin.`:p>9?`Schreib ${p%10} und merk dir ${u}.`:`Trag ${p} ein.`}`],
+        x:v=>!L&&p>9&&v===vz&&v!==g%10?`Das ist die vordere Ziffer von ${p}. Schreib die hintere und merk dir die vordere.`:U&&v===(L?g:g%10)?`Vergiss die gemerkte ${U} nicht: ${re}.`:`Rechne noch einmal: ${re}.`})})});
+  if(lb>1){const Z1=usZi(a*Q[0]*10).reverse(),Z2=usZi(a*Q[1]).reverse(),n=usZi(a*b).length,ab=S.length;l.push([3,E-Math.max(n,la+2)+1,E,ab]);let u=0;for(let i=0;i<n;i++){const x=Z1[i],y=Z2[i],G=[x,y].filter(t=>t!=null),U=u,s=(x||0)+(y||0)+U,re=[...G,...(U?[1]:[])].join(' + '),c=E-i;u=s>9?1:0;const nur=G.length+(U?1:0)<2;
+      S.push({c,r:4,z:String(s%10),k:'us-b',ab,m:[...(x!=null?[[c,2]]:[]),...(y!=null?[[c,3]]:[])],ok:u?'Merk dir 1.':'',h:[(i?'':'Jetzt zählst du beide Zeilen zusammen. ')+(nur?U?'Hier ist nur noch die gemerkte 1.':`Hier steht nur die ${G[0]}.`:`Wie viel ist ${re}?`),nur?'Es kommt nichts dazu.':G.length>1&&Math.min(...G)>0?`Zähl von ${Math.max(...G)} um ${Math.min(...G)} weiter.${U?' Dann noch die gemerkte 1 dazu.':''}`:U?'Zähl die gemerkte 1 dazu.':'0 dazu ändert nichts.',nur?`Trag ${s} ein.`:`${re} = ${s}. ${s>9?`Schreib ${s%10} und merk dir 1.`:`Trag ${s} ein.`}`],
+        x:v=>U&&!nur&&v===(s-1)%10?`Vergiss die gemerkte 1 nicht: ${re}.`:nur?'Schau genau: Hier kommt nichts dazu.':`Rechne noch einmal: ${re}.`})}}
+  const ua=usUe(a),ub=lb>1?usUe(b):b;return{f,l,S,kopf:`Rechne **${abZ(a)} · ${b}**.`,ende:`${abZ(a)} · ${b} = ${abZ(a*b)}. Überschlag: ${abZ(ua)} · ${ub} = ${abZ(ua*ub)}, das passt dazu.`}}
+const usBis=(z,ok)=>{for(;;){const e=z();if(ok(...e))return e}};
+const US_CO='Du kannst die Tastatur oder die Zifferntasten verwenden.';
+ANIM.usdivcoach={unter:US_CO,init(box){const n=(a,b)=>String(Math.floor(a/b));usSelbst(box,{ze:6,lab:'Stufe:',sch:usDivA,st:[
+  ['leicht',[861,7],()=>usBis(()=>[usZuf(201,998),usZuf(3,9)],(a,b)=>!/0/.test(n(a,b)))],
+  ['mittel',[4567,6],()=>usBis(()=>[usZuf(1201,9989),usZuf(4,9)],(a,b)=>/0/.test(n(a,b))===Math.random()<.4)],
+  ['schwer',[912,24],()=>usBis(()=>[usZuf(401,9800),usZuf(12,39)],(a,b)=>b%10>0)]]})}};
+ANIM.uspmcoach={unter:US_CO,init(box){const P=()=>[usZuf(145,4998),usZuf(118,3998)];usSelbst(box,{ze:4,lab:'Rechnung:',sch:usPmA,st:[
+  ['Addieren',[478,356,'+'],()=>[...usBis(P,(a,b)=>a>b&&usPlusSch(a,b,'+').filter(e=>e.u).length>0),'+']],
+  ['Subtrahieren',[823,357,'−'],()=>[...usBis(P,(a,b)=>a>b&&String(a-b).length===String(a).length&&usPlusSch(a,b,'−').some(e=>e.u)),'−']]]})}};
+ANIM.usmalcoach={unter:US_CO,init(box){usSelbst(box,{ze:4,lab:'Stufe:',sch:usMaA,st:[
+  ['leicht',[347,6],()=>[usZuf(123,989),usZuf(3,9)]],['schwer',[347,26],()=>usBis(()=>[usZuf(112,989),usZuf(12,98)],(a,b)=>b%10>1)]]})}};
+/* ---------- Ende Unterstufe (patch400) ---------- */
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -36775,6 +37154,33 @@ const BILDER={
   s+=phRe(240,6,214,146,'#eaf4fb',' rx="10" stroke="#a9b8c6" stroke-width="1.6"')+phRe(240,30,56,8,'#8d6e63')+phRe(241,128,212,23,'#7fb3d5',' rx="8"');for(const[x,y,a]of[[306,46,35],[384,72,190]])s+=`<g transform="rotate(${a} ${x} ${y})">${phTomS(x,y+26,1.05,{arme:[[2,17],[11,13]]})}</g>`;s+=`<path d="M300 26 C360 14 408 50 420 112" fill="none" stroke="#7f8c8d" stroke-width="1.8" stroke-dasharray="5 5"/>`;
   return s+svgT(113,178,'✓ nur der Ort zählt',{s:16,b:1,a:'middle',c:PH_G})+svgT(347,178,'✗ er dreht sich',{s:16,b:1,a:'middle',c:PH_R})}},
  /* Ende Physik Oberstufe (patch500) */
+ /* Unterstufe 1. Klasse (patch400) */
+ 'us-strich':{w:302,h:182,mw:330,neben:true,alt:'Strichliste zur Umfrage: Fußball 8, Schwimmen 6, Klettern 5, Tanzen 3, Radfahren 2, Summe 24. Je fünf Striche bilden ein Päckchen.',svg:()=>usBild('strich')},
+ 'us-saeulen':{w:342,h:202,mw:360,neben:true,alt:'Säulendiagramm zur Umfrage. Senkrecht die Anzahl der Stimmen von 0 bis 10, waagrecht die Sportarten: Fußball 8, Schwimmen 6, Klettern 5, Tanzen 3, Radfahren 2.',svg:()=>usBild('saeulen')},
+ 'us-balken':{w:354,h:190,mw:360,neben:true,alt:'Balkendiagramm zur selben Umfrage: Die Balken liegen waagrecht, Fußball 8, Schwimmen 6, Klettern 5, Tanzen 3, Radfahren 2.',svg:()=>'<g transform="translate(12 0)">'+usBild('balken')+'</g>'},
+ 'us-pikto':{w:270,h:174,mw:280,neben:true,alt:'Piktogramm zur Umfrage: Ein Kreis steht für 2 Stimmen. Fußball 4 Kreise, Schwimmen 3, Klettern zweieinhalb, Tanzen eineinhalb, Radfahren 1.',svg:()=>'<g transform="translate(10 0)">'+usBild('pikto')+'</g>'},
+ 'us-fehler':{w:342,h:194,mw:380,neben:true,alt:'Emils Säulendiagramm. An der senkrechten Achse stehen in gleichen Abständen 0, 2, 4, 5, 10. Säulen für Hund, Katze, Hamster und Fische. Die Säule beim Hamster ist doppelt so breit wie die anderen. Titel und Achsenbeschriftung fehlen.',svg:()=>usBild('fehler')},
+ 'us-tiere':{w:342,h:202,mw:360,alt:'Säulendiagramm: Haustiere in der 1C. Hund 6, Katze 9, Hamster 3, Fische 4, keines 5 Kinder. Die Achse ist in Zweierschritten beschriftet.',svg:()=>usBild('tiere')},
+ 'us-schulweg':{w:342,h:170,mw:360,alt:'Balkendiagramm: So kommen die Kinder in die Schule. Zu Fuß 7, Bus 12, Rad 3, Auto 4.',svg:()=>usBild('schulweg')},
+ 'us-eis':{w:270,h:160,mw:290,alt:'Piktogramm zu Eissorten, ein Kreis steht für 2 Kinder: Vanille dreieinhalb Kreise, Schoko 5, Erdbeer zweieinhalb, Zitrone eineinhalb.',svg:()=>usBild('eis')},
+ 'us-regen':{w:342,h:202,mw:360,alt:'Säulendiagramm: Regen in Millimetern. Montag 12, Dienstag 4, Mittwoch 0, Donnerstag 18, Freitag 10. Die Achse ist in Viererschritten beschriftet.',svg:()=>usBild('regen')},
+ 'us-buecher':{w:342,h:202,mw:360,alt:'Säulendiagramm: ausgeborgte Bücher in der Schulbibliothek. September 30, Oktober 45, November 60, Dezember 35. Die Achse ist in Zehnerschritten beschriftet.',svg:()=>usBild('buecher')},
+ 'us-mond':{w:350,h:120,mw:420,mitte:true,alt:'Erde und Mond, dazwischen ein Pfeil mit der Beschriftung 384 400 Kilometer. Die Entfernung ist nicht maßstäblich gezeichnet.',svg:()=>usBild('mond')},
+ 'us-strahl1':{w:350,h:88,mw:420,alt:'Zahlenstrahl von 0 bis 1 000, beschriftet sind 0, 500 und 1 000. Lange Striche bei jedem Hunderter, kurze bei jedem Fünfziger. A steht beim kurzen Strich nach dem ersten langen, B beim vierten langen, C beim kurzen nach dem sechsten langen, D beim neunten langen Strich.',svg:()=>usBild('strahl1')},
+ 'us-strahl2':{w:350,h:88,mw:420,alt:'Zahlenstrahl von 0 bis 80 000, beschriftet sind 0, 40 000 und 80 000. Lange Striche teilen ihn in acht gleiche Teile, jeder Teil hat fünf kleine Schritte. A steht zwei kleine Schritte nach dem ersten langen Strich, B beim dritten langen, C drei kleine Schritte nach dem fünften langen, D einen kleinen Schritt nach dem siebten langen Strich.',svg:()=>usBild('strahl2')},
+ 'us-strahl3':{w:350,h:88,mw:420,alt:'Ausschnitt des Zahlenstrahls von 2 000 bis 3 000, beschriftet sind 2 000, 2 500 und 3 000. Zehn lange Abschnitte mit je fünf kleinen Schritten. A steht drei kleine Schritte nach dem ersten langen Strich, B zwei kleine Schritte nach dem vierten, C vier kleine Schritte nach dem siebten.',svg:()=>usBild('strahl3')},
+ 'us-strahlk':{w:350,h:76,mw:400,mitte:true,alt:'Zahlenstrahl von 0 bis 1 000. 300 liegt weiter links als 800, also 300 < 800.',svg:()=>usBild('strahlk')},
+ 'us-sticker':{w:310,h:104,mw:340,neben:true,alt:'Zwei Streifen: Sara 47, Luka 85. Neben Saras Streifen ist das fehlende Stück bis 85 mit einem Fragezeichen markiert.',svg:()=>usBild('sticker')},
+ 'us-diff':{w:345,h:120,mw:360,neben:true,alt:'Zwei Streifen, oben 603, unten 298. Beide werden um 2 länger. Der Unterschied bleibt gleich groß.',svg:()=>usBild('diff')},
+ 'us-sessel':{w:350,h:166,mw:350,neben:true,alt:'Vor einer Bühne stehen 7 Reihen mit je 8 Sesseln.',svg:()=>usBild('sessel')},
+ 'us-rechteck':{w:250,h:114,mw:270,neben:true,alt:'Links ein Punktmuster mit 3 Reihen zu 5 Punkten, rechts gedreht: 5 Reihen zu 3 Punkten. Es sind gleich viele.',svg:()=>usBild('rechteck')},
+ 'mb-us-verteil':{w:260,h:108,mw:280,alt:'Rechteck mit der Seite a. Die andere Seite ist in b und c geteilt. Es besteht aus den Teilen a · b und a · c.',svg:()=>usBild('verteil')},
+ 'us-kino':{w:350,h:94,mw:380,neben:true,alt:'Eine Eintrittskarte um 8 Euro und drei Sackerl Popcorn um je 4 Euro.',svg:()=>usBild('kino')},
+ 'us-tore':{w:342,h:170,mw:360,alt:'Balkendiagramm: Tore in dieser Saison. Adler 25, Bären 15, Füchse 40, Luchse 30. Die Achse ist in Zehnerschritten beschriftet.',svg:()=>usBild('tore')},
+ 'us-weckerl':{w:260,h:132,mw:280,alt:'Piktogramm, ein Kreis steht für 10 Weckerl: Montag dreieinhalb Kreise, Dienstag 2, Mittwoch viereinhalb.',svg:()=>usBild('weckerl')},
+ 'us-schnee':{w:342,h:202,mw:360,alt:'Säulendiagramm: Schneehöhe in Zentimetern. Dezember 30, Jänner 60, Februar 70, März 20. Die Achse ist in Zwanzigerschritten beschriftet.',svg:()=>usBild('schnee')},
+ 'us-mauer':{w:272,h:122,mw:290,alt:'Zahlenmauer. Untere Reihe: 18, A, 25. Mittlere Reihe: 40, B. Spitze: C.',svg:()=>usBild('mauer')},
+ /* Ende Unterstufe (patch400) */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{neben:true,w:306,h:280,mw:306,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein grüner Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -37786,8 +38192,8 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
-      const mk=c=>(c.match(/^\[\[(\+\+?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[\+\+?\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
-      const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${umbrZ(richInline(ohne(c)))}</span>`:umbrZ(richInline(ohne(c)))};
+      const mk=c=>(c.match(/^\[\[(\+\+?|\?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[(?:\+\+?|\?)\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
+      const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='?'&&!st.praes)return`<details class="aufd"><summary><span>Aufdecken</span><span>Verdecken</span></summary>${richInline(ohne(c))}</details>`;/* patch400 */if(m==='+'||m==='?'||(m&&!K))++K;return m?`<span data-k="${K}">${umbrZ(richInline(ohne(c)))}</span>`:umbrZ(richInline(ohne(c)))};
       const gl=/^\s*\|\s*\[\[=\]\]/.test(ls[0]);if(gl)ls=[ls[0].replace('[[=]]',''),...ls.slice(1)];const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||(j===0&&!gl)?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
@@ -37851,7 +38257,7 @@ function pkKachel(p){const s=stats(p),late=p.frist&&p.frist<today(),sk=typeof sk
 function pfadList(){if(st.wahl?.was==='pf')return wahlHTML('pf');
   const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Lernpfade</h2><span class="sp"></span><button data-act="kpOpen">Mit KI erstellen</button><button class="pri" data-act="wahl" data-v="pf">+ Lernpfad</button></div><p class="mut" style="margin-top:0">Ein Lernpfad führt Schritt für Schritt durch ein Thema: Video, kurze Erklärung, dann Übungsaufgaben mit sofortiger Rückmeldung.</p>`;
   if(!st.pfade.length)return head+pfVorlagenUpdHTML()+`<div class="empty">Noch keine Lernpfade.<br><button class="pri" data-act="wahl" data-v="pf" style="margin-top:12px">+ Lernpfad</button></div>`;
-  return head+pfVorlagenUpdHTML()+lzGruppen(st.pfade,'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<div class="grid lzkg">${L.map(pfKachel).join('')}</div>`)).join('');
+  return head+pfVorlagenUpdHTML()+lzGruppen(fasN(st.pfade),'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<div class="grid lzkg">${L.map(pfKachel).join('')}</div>`)).join('');
 }
 function pfadEditor(){
   const pf=st.editPf;const k=klasseById(pf.klasse)||st.klassen[0];const mod=k?.modul||1;const bank=uebTasks().filter(t=>inKurs(t,k));
@@ -37876,16 +38282,18 @@ function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#
 function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
 /* patch40: Nummer des Lernpfads im Kurs. Einmal vergeben (pf.nr) bleibt sie. Ohne nr: nach Erstellung,
    ein Stapel „Alle übernehmen“ in der Reihenfolge der Vorlagen. Aufgaben heißen dann Lernpfad.Schritt.Aufgabe. */
-function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl);let mx=Math.max(0,...l.map(p=>+p.nr||0));const vi=p=>{const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};
-  l.forEach(p=>{if(p.nr)o[p.id]=+p.nr});l.filter(p=>!p.nr).sort((a,b)=>Math.floor((a.erstellt||0)/6e4)-Math.floor((b.erstellt||0)/6e4)||vi(a)-vi(b)||(a.erstellt||0)-(b.erstellt||0)).forEach(p=>{o[p.id]=++mx});return o}
+function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl&&!fasL(p));let mx=Math.max(0,...l.map(p=>+p.nr||0));const vi=p=>{const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};
+  l.forEach(p=>{if(p.nr)o[p.id]=+p.nr});l.filter(p=>!p.nr).sort((a,b)=>Math.floor((a.erstellt||0)/6e4)-Math.floor((b.erstellt||0)/6e4)||vi(a)-vi(b)||(a.erstellt||0)-(b.erstellt||0)).forEach(p=>{o[p.id]=++mx});l.forEach(p=>{o[p.id+'-l']=o[p.id]});return o}
+/* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
+/* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};
 const pfNrB=pf=>{const n=pfNr(pf);return n?`<span class="pfnr" aria-label="Lernpfad ${n}">${n}</span>`:''};
 /* patch41: Reihenfolge überall: Neues kommt ans Ende. Lernpfade nach ihrer Nummer, Pakete und Tests nach Erstellung;
    ein Stapel „Alle übernehmen“ (gleiche Minute) in der Reihenfolge der Vorlagen. */
-function lzOrdne(){const alt=(a,b)=>(a.erstellt||0)-(b.erstellt||0),mi=x=>Math.floor((x.erstellt||0)/6e4),vk=x=>{const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};
+function lzOrdne(){fasAbgleich();const alt=(a,b)=>(a.erstellt||0)-(b.erstellt||0),mi=x=>Math.floor((x.erstellt||0)/6e4),vk=x=>{const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};
   st.pakete.sort((a,b)=>mi(a)-mi(b)||vk(a)-vk(b)||alt(a,b));if(st.tests)st.tests.sort(alt);
   const m={};[...new Set(st.pfade.map(x=>x.klasse))].forEach(kl=>Object.assign(m,pfNrs(kl)));st.pfade.sort((a,b)=>(m[a.id]||1e9)-(m[b.id]||1e9)||alt(a,b))}
-function pfNrSync(){if(!S.canTeach)return;const neu=[];[...new Set(st.pfade.map(p=>p.klasse))].forEach(kl=>{const o=pfNrs(kl);st.pfade.filter(p=>p.klasse===kl&&!p.nr).forEach(p=>{p.nr=o[p.id];neu.push(p)})});
+function pfNrSync(){if(!S.canTeach)return;const neu=[];[...new Set(st.pfade.map(p=>p.klasse))].forEach(kl=>{const o=pfNrs(kl);st.pfade.filter(p=>p.klasse===kl&&!p.nr&&!fasL(p)).forEach(p=>{p.nr=o[p.id];neu.push(p)})});
   neu.forEach(p=>Promise.resolve().then(()=>dset('pfade/'+p.id,p)).catch(()=>{}))}
 /* patch45: Schreibfläche der Lehrkraft für Nebenrechnungen (Surface-Stift, Maus, Finger). Nur mit Lehrkraft-Rechten
    (Testmodus/Präsentation). Gespeichert als Striche unter notiz/<Lernpfad-id>|<Schritt>|<Aufgaben-id>:
@@ -37999,8 +38407,8 @@ function inkInit(){inkPlace();document.querySelectorAll('canvas.ink').forEach(cv
   const up=e=>{if(!cur||(e&&e.pointerId!==cur.id))return;const c=cur;cur=null;if(c.fo){if(c.f&&!inkFKlein(c)){d.s.push({c:c.c,w:c.w,f:c.f,p:c.p,...(c.o?{o:c.o}:{})});if(c.p[1][1]+5>d.h)d.h=Math.min(3000,Math.round(c.p[1][1])+30);inkSave(k);INKC.f='';inkBarUpd()}inkDraw(cv,x,d);return}if(c.ln&&Math.hypot(c.p[1][0]-c.p[0][0],c.p[1][1]-c.p[0][1])<4){inkDraw(cv,x,d);return}if(!c.er){if(!c.ln&&c.q)inkFix(c,c.q.length-1);if(!c.ln&&c.raw){const l=c.p[c.p.length-1];if(Math.hypot(c.raw[0]-l[0],c.raw[1]-l[1])>0.5)c.p.push(c.pr!=null?[...c.raw,r2(c.pr)]:c.raw)}d.s.push({c:c.c,w:c.w,p:c.p});const my=Math.max(...c.p.map(q=>q[1]));if(my+30>d.h)d.h=Math.min(3000,my+60)}inkDraw(cv,x,d);inkSave(k)};
   cv.onpointerup=up;cv.onpointercancel=up;cv.onlostpointercapture=up})}
 window.addEventListener('resize',()=>{clearTimeout(INKT);INKT=setTimeout(inkInit,150)});
-const zurTxt=()=>{const v=st.testVon?.ltab;return v==='pfade'?'← Zurück zu den Lernpfaden':v==='pakete'?'← Zurück zu den Aufgabenpaketen':'← Zurück zur Übersicht'};
-function renderPfad(){{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk&&st.virt.id===st.curPf?st.virt:null);if(pf0)inkPre(pf0.id+'|')}
+const zurTxt=()=>{const v=st.testVon?.ltab;return v==='fas'?'← Zurück zu den Fassungen':v==='pfade'?'← Zurück zu den Lernpfaden':v==='pakete'?'← Zurück zu den Aufgabenpaketen':'← Zurück zur Übersicht'};
+function renderPfad(){document.documentElement.classList.toggle('pu',window.LZFACH==='Physik'&&tSek(curPfad())===1);{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk&&st.virt.id===st.curPf?st.virt:null);if(pf0)inkPre(pf0.id+'|')}
   const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
   const rec=pfRec(pf.id);const n=pf.schritte.length;const dn=pf.schritte.filter((_,i)=>rec.done[i]).length;
   if(!n)return`<button class="wzu" data-act="closePf">${zurTxt()}</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
@@ -38010,8 +38418,8 @@ function renderPfad(){{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk
   if(s.typ==='text'){main+=`<div class="task rtx" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(st.praes?'':rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
   if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
     main+=(st.praes?'':`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`)+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
-      const nr=pfNr(pf),ik=pf.id+'|'+i+'|'+t.id,inr=nr?nr+'.'+(i+1)+'.'+(j+1):'',imc=!!st.praes&&t.typ==='mc',ion=!!st.inkOpen?.[ik]&&!imc&&INKC.pos==='neben';return`<div class="step${ion?' inkon':''}"><div class="steptx"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${pf.pk?i+1:j+1}</span><b>${esc(t.ti)}</b>${nr?`<span class="knr" title="Lernpfad ${nr}, Schritt ${i+1}, Aufgabe ${j+1}">Nr. ${inr}</span>`:''}${inkBtn(ik)}</div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&(r.v||st.praes)?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
-      ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>${inkBox(ik,inr,1,imc)}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
+      const nr=pfNr(pf),ik=pf.id+'|'+i+'|'+t.id,inr=nr?nr+'.'+(i+1)+'.'+(j+1):'',imc=!!st.praes&&t.typ==='mc',ion=!!st.inkOpen?.[ik]&&!imc&&INKC.pos==='neben';return`<div class="step${ion?' inkon':''}"><div class="steptx"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${pf.pk?i+1:j+1}</span><b>${esc(t.ti)}</b>${nr?`<span class="knr" title="Lernpfad ${nr}, Schritt ${i+1}, Aufgabe ${j+1}">Nr. ${inr}</span>`:''}${inkBtn(ik)}</div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint&&hilfK(t,st.pfHint[t.id]||0)!==''?`<button data-act="pfHint" data-v="${esc(t.id)}">${hilfK(t,st.pfHint[t.id]||0)||'Hinweis'}</button>`:''}${!r.ok&&(r.v||st.praes)?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
+      ${st.pfHint[t.id]&&!r.ok?hilfH(t,I,st.pfHint[t.id]):''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>${inkBox(ik,inr,1,imc)}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
     if(ts.length&&rec.done[i]&&!st.praes)main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
   if(st.praes)return praesHTML(pf,i,n,main);
   main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
@@ -38034,7 +38442,7 @@ function pfadCards(){
 /* ---------- Testgenerator ---------- */
 const NOTEN=['Sehr gut','Gut','Befriedigend','Genügend'];
 const GR='ABCD';
-function newTest(){return{id:'t'+uid(),neu:true,titel:'1. Schularbeit',klasse:defKl(),datum:today(),dauer:50,gruppen:2,platz:'normal',aufg:[],noten:[88,75,63,50],seed:uid()}}
+function newTest(){return{id:'t'+uid(),neu:true,titel:'1. Schularbeit',klasse:defKl(),datum:today(),dauer:LZFACH==='Physik'&&kSek(klasseById(defKl()))===1?15:50,gruppen:2,platz:'normal',aufg:[],noten:[88,75,63,50],seed:uid()}}
 const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t);
 const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
 function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
@@ -38066,7 +38474,7 @@ function testEditor(){queueMicrotask(teVorPos);
    <label>Titel<input id="teTitel" value="${esc(x.titel)}"></label>
    <div class="f3"><label>Kurs<select id="teKlasse">${klOpts(x.klasse)}</select></label><label>Datum<input id="teDatum" type="date" value="${esc(x.datum)}"></label></div>
    <div class="f3"><label>Arbeitszeit (min)<input id="teDauer" type="number" min="5" max="300" value="${esc(x.dauer)}"></label><label>Gruppen<select id="teGruppen">${[1,2,3,4].map(n=>`<option value="${n}" ${+x.gruppen===n?'selected':''}>${n} (${GR.slice(0,n).split('').join(', ')})</option>`).join('')}</select></label></div>
-   <label>Platz zum Rechnen<select id="tePlatz">${PLATZ_OPT.map(([v,l])=>`<option value="${v}" ${(x.platz||'normal')===v?'selected':''}>${l}</option>`).join('')}</select></label>
+   ${LZFACH==='Physik'&&kSek(k)===1?`<p class="small mut" style="margin:-4px 0 10px">In der Unterstufe darf ein Test höchstens 15 Minuten dauern (§ 8 LBVO).</p>`:''}<label>Platz zum Rechnen<select id="tePlatz">${PLATZ_OPT.map(([v,l])=>`<option value="${v}" ${(x.platz||'normal')===v?'selected':''}>${l}</option>`).join('')}</select></label>
    <h3 style="margin-top:6px">Aufgaben (${tt.length}, ${testTot(x)} Punkte)</h3>
    ${tt.length?`<div class="tlist">${tt.map((a,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp small">${esc(a.t.ti)}</span><input id="te-pk-${i}" type="number" min="0" max="50" step="0.5" value="${esc(a.pkt)}" aria-label="Punkte" style="width:72px;padding:6px 8px"><span class="small mut">P.</span><button class="link" data-act="teMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="teMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<tt.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="tePick" data-v="${esc(a.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle unten Aufgaben aus oder lass dir welche vorschlagen.</p>'}
    
@@ -38265,7 +38673,7 @@ Object.assign(H,{
   savePf:async()=>{syncPf();const pf=st.editPf;
     /* Diagramme nur neu lesen, wenn der Text geändert wurde (Vorlagen-Diagramme haben mehr Angaben, als das Textformat kennt) */
     for(const [i,x] of pf.schritte.entries()){if(x.typ!=='text'||x._gr===undefined)continue;if(x._gr.trim()!==grText(x.graphs).trim()){try{x.graphs=x._gr.split(/\n\s*-{3,}\s*\n/).map(textToGraph).filter(Boolean)}catch(e){toast('Schritt '+(i+1)+', Diagramm: '+e.message);return}}delete x._gr}if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
-    const o={id:pf.id,...(pf.nr?{nr:pf.nr}:{}),...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>({...(s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),...(s.praes===false?{praes:false}:{})})),erstellt:pf.erstellt||Date.now(),...(pf.versteckt?{versteckt:true}:{})};
+    const o={id:pf.id,...(pf.nr?{nr:pf.nr}:{}),...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>({...(s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),...(s.praes===false?{praes:false}:{})})),erstellt:pf.erstellt||Date.now(),...(pf.versteckt?{versteckt:true}:{}),...(pf.sek?{sek:pf.sek}:{}),...(pf.thema?{thema:pf.thema}:{})};
     try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.push(o):st.pfade[i]=o;pfNrSync();lzOrdne();st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
@@ -38287,7 +38695,7 @@ Object.assign(H,{
     if(pv0!==undefined){H.pfGo(pv0);st.praesK=999;render()}},
   pfGo:v=>{st.curS=+v;st.pfFb={};st.praesK=0;render();const pr=document.querySelector('.praes'),c=document.querySelector('.two.st > .card');if(pr||!c){window.scrollTo({top:0,behavior:'smooth'});pr?.scrollTo(0,0);return}window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+window.scrollY-8),behavior:'smooth'})},
   pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
-  pfHint:v=>{st.pfHint[v]=1;render()},
+  pfHint:v=>{st.pfHint[v]=(st.pfHint[v]||0)+1;render()},
   pfShowL:v=>{st.pfShow[v]=1;render()},
   pfCheck:v=>{const pf=curPfad();const s=pf.schritte[st.curS];const t=taskById(s.aufgaben[+v]);const key='pf'+v;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const rec=pfRec(pf.id);const r=rec.tasks[t.id]||(rec.tasks[t.id]={v:0});
     let res,ans;if(isCh(t)){res=mcCheck(t,key,I,0.02);if(res.code==='format'){toast(res.msg);return}}else{ans=$('#ans-'+key).value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,0.02)}
@@ -38395,9 +38803,9 @@ addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Z
 async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')return;for(const p of [...st.pakete,...(st.pkZ||[])]){if(!p.vorlage||!/^Hausübung: /.test(p.titel||''))continue;const v=PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!v||!/^Übung: /.test(v.titel)||p.titel!=='Hausübung: '+v.titel.slice(7))continue;p.titel=v.titel;try{await dset('pakete/'+p.id,p)}catch(e){}}}
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
-  const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[];
-  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o)}
-   for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o)}
+  const ps=fasN(st.pakete).filter(p=>p.klasse===von),pfs=fasN(st.pfade).filter(p=>p.klasse===von),neuP=[],neuPf=[];
+  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);await fasMitKopie(p,o,'pakete/');neuP.push(o)}
+   for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);await fasMitKopie(p,o,'pfade/');neuPf.push(o)}
    await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length})}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
   if(k.id===window.LUMO_KURS){const q=klasseById(von);const n1=neuP.length,n2=neuPf.length;
@@ -38452,20 +38860,20 @@ const sekOk=(t,k)=>tSek(t)===kSek(k)||(kSek(k)===1&&st.oberst);
 const stufenTh=k=>kSek(k)===1&&k.stufen?[...new Set(Object.values(k.stufen).flat())]:ALLTH;
 const klThemen=k=>k?.themen?.length?(kSek(k)===1?k.themen.slice():(typeof thNeu==='function'?thNeu(k.themen):k.themen).filter(th=>ALLTH.includes(th)&&(k.schulart&&k.schulart!=='abendgym'||typeof TH_EXTRA==='undefined'||!Object.values(TH_EXTRA).flat().includes(th)))):(THEMEN[k?.modul||1]||[]);
 const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...stufenTh(k).filter(th=>!b.includes(th))]:b};
-const inKurs=(t,k)=>sekOk(t,k)&&pickThemen(k).includes(t.th);
+const inKurs=(t,k)=>(!fasT(t)||fasBank())&&sekOk(t,k)&&pickThemen(k).includes(t.th);
 /* Aufgaben, die Studierende eines Kurses selbst üben: passende Schulstufe oder im Kurs verwendet */
 const kursIds=k=>{const ids=new Set();st.pakete.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.aufgaben.forEach(i=>ids.add(i)));st.pfade.filter(p=>p.klasse===k?.id&&sichtbar(p)).forEach(p=>p.schritte.forEach(x=>(x.aufgaben||[]).forEach(i=>ids.add(i))));return ids};
-const kursUeb=k=>{const ids=kursIds(k),x=kSek(k);return uebTasks().filter(t=>tSek(t)===x||ids.has(t.id))};
+const kursUeb=k=>{const ids=kursIds(k),x=kSek(k);return uebTasks().filter(t=>(tSek(t)===x||ids.has(t.id))&&fasUeb(t))};
 /* Aufgabenbank: Module (Abendgymnasium, Oberstufe) oder Klassen (Sek I) des aktuellen Kurses */
 const curK=()=>klasseById(st.lumoKurs);const curSek=()=>kSek(curK());
 const planSek=x=>{if(x!==1)return THEMEN;const a=curK();if(a&&kSek(a)===1&&a.stufen)return a.stufen;const b=st.klassen.find(k=>kSek(k)===1&&k.stufen);return b?b.stufen:{}};
 const bmList=(x=curSek())=>{const p=planSek(x);return Object.keys(p).map(Number).filter(m=>p[m]?.length)};
 const thOf=(m,x=curSek())=>planSek(x)[m]||[];
 const bmL=(m,x=curSek())=>x===1?m+'. Klasse':'Modul '+m;
-const inBm=t=>{if(curSek()===1)return tSek(t)===1?t.m===st.bm:!!st.oberst&&thOf(st.bm).includes(t.th);return tSek(t)===2&&t.m===st.bm};
+const inBm=t=>{if(fasT(t)&&!fasBank())return false;if(curSek()===1)return tSek(t)===1?t.m===st.bm:!!st.oberst&&thOf(st.bm).includes(t.th);return tSek(t)===2&&t.m===st.bm};
 const defKl=()=>(klasseById(st.lumoKurs)||st.klassen.find(k=>!k.archiviert)||st.klassen[0])?.id;
-const allModBox=k=>{k=k||curK();const kl=k?.stufe==='Klasse';return`<div class="row" style="gap:4px 18px;margin:0 0 8px"><label class="inl small" style="margin:0"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen ${kl?'Klassen':'Modulen'} zeigen</label>${kSek(k)===1?`<label class="inl small" style="margin:0"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>`:''}</div>`};
-const sekHint=(k,n)=>kSek(k)===1&&!n?`<p class="small mut">${st.oberst?'Auch in der Oberstufe gibt es zu diesen Themen keine Aufgaben.':'Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet. Legen Sie in der Aufgabenbank eigene Aufgaben für Ihre Klassen an oder blenden Sie die Oberstufen-Aufgaben ein.'}</p>`:'';
+const allModBox=k=>{k=k||curK();const kl=k?.stufe==='Klasse';return`<div class="row" style="gap:4px 18px;margin:0 0 8px"><label class="inl small" style="margin:0"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen ${kl?'Klassen':'Modulen'} zeigen</label>${kSek(k)===1?`<label class="inl small" style="margin:0"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>${fasBox(k)}`:''}</div>`};
+const sekHint=(k,n)=>kSek(k)===1&&!n?`<p class="small mut">${st.oberst?'Auch in der Oberstufe gibt es zu diesen Themen keine Aufgaben.':'Zu diesen Themen gibt es noch keine fertigen Aufgaben für die Unterstufe. Leg in der Aufgabenbank eigene Aufgaben an oder blende die Aufgaben der Oberstufe ein.'}</p>`:'';
 function kursThemen(kid){
   const k=klasseById(kid);const base=klThemen(k);const extra=new Set();
   const addId=id=>{const t=taskById(id);if(t&&!base.includes(t.th))extra.add(t.th)};
@@ -39113,6 +39521,8 @@ const SK_FOTO = {
   zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
   ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }
 };
+/* Animationen der Physik-Unterstufe (patch700) tragen ihr Standbild selbst: ANIM.x.foto */
+for (const n in ANIM) if (ANIM[n].foto && !SK_FOTO[n]) SK_FOTO[n] = ANIM[n].foto;
 /* Drucken (A4) für Lernpfade und Aufgabenpakete. Drei Fassungen für Lernpfade (Johannes, 25.12.2026):
      skriptum    Erklärungen gekürzt, Merkboxen, Standbilder der Animationen, Übungsangaben (nicht durchgerechnet)
      mitschrift  wie ein Heft: Fragen und Beispielangaben mit Platz zum Ausfüllen, Merksätze, Übungsangaben
@@ -39229,7 +39639,8 @@ function skPapier(pf, s) {
 function skRich(bl, s, rest) {
   const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
   const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
-  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
+  /* Antworten zum Aufdecken: im Skriptum offen, in der Mitschrift ein leeres Feld */
+  return rich(x, G).replace(/<details class="aufd"><summary>.*?<\/summary>([\s\S]*?)<\/details>/g, SK.art === 'mitschrift' ? '<span class="sk-aufd"></span>' : '$1').replace(/<button[^>]*class="link pflink"[^>]*>(.*?)([ \u00a0]→)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
     .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`) /* „k < 1“ bricht nicht um */
     .replace(/class="pgraph graph bild" data-bild="([^"]+)"/g, (m, n) => BILDER[n]?.dneben ? m.replace('pgraph', 'pgraph gneben') : m); /* dneben: Zeichnung nur im Druck am rechten Rand, die Rechnung daneben */
 }
@@ -39264,7 +39675,11 @@ function skFoto(n) {
   if (SK_BILD[n]) return SK_BILD[n];
   const a = ANIM[n], f = SK_FOTO[n] || {};
   if (!a || f.weg) return SK_BILD[n] = Promise.resolve('');
-  return SK_BILD[n] = (async () => {
+  /* auch: zweites Standbild derselben Animation mit eigenen Einstellungen, zum Beispiel minus nach plus */
+  return SK_BILD[n] = skFoto1(n, a, f).then(async h => f.auch ? h + await skFoto1(n, a, f.auch) : h);
+}
+function skFoto1(n, a, f) {
+  return (async () => {
     const box = document.createElement('div'); box.className = 'anim-box sk-foto0'; $('#skript').appendChild(box);
     /* fester Zufall und „weniger Bewegung“: Das Bild ist sofort fertig und bei jedem Ausdruck gleich */
     const rnd = Math.random, mm = window.matchMedia; let z = 20261225, i = 0;
@@ -39272,7 +39687,7 @@ function skFoto(n) {
     window.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : mm.call(window, q);
     try {
       a.init(box);
-      [].concat(f.k || []).forEach(k => { const b = [...box.querySelectorAll('button')].find(b => b.textContent.replace(/\s/g, ' ').includes(k)); if (b) b.click(); });
+      [].concat(f.k || []).forEach(k => { const B = [...box.querySelectorAll('button')], x = b => b.textContent.replace(/\s/g, ' '), b = B.find(b => x(b) === k) || B.find(b => x(b).includes(k)); if (b) b.click(); });
       (f.sl || []).forEach((v, j) => { const e = box.querySelectorAll('input[type=range]')[j]; if (v != null && e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } });
       if (f.zeit != null) box.querySelectorAll('.par-g').forEach(e => e._phZeit && e._phZeit(f.zeit));
       Math.random = rnd; window.matchMedia = mm;
@@ -39288,10 +39703,10 @@ const skBildText = n => SK_FOTO[n]?.t ?? skOhneBed(ANIM[n].unter);
 /* Animationen im Blatt durch ihr Standbild ersetzen; Pfeil und Nummer sagen, wo die Animation in Lumo ist */
 async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
-    const n = el.dataset.anim, h = SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
+    const n = el.dataset.anim, tx = SK_FOTO[n]?.tx, h = tx || SK_FOTO[n]?.nurHinweis ? '' : await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
     const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); f.dataset.n = n; /* neben: Bild rechts, der folgende Text links */
-    f.innerHTML = h + `<figcaption>${h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+    f.innerHTML = h + `<figcaption>${tx ? umbrH(richInline(tx)) + ' ' : h ? umbrH(richInline(skBildText(n))) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
     for (let k = SK_FOTO[n]?.vor || 0, v; k-- && (v = f.previousElementSibling)?.matches('p');) v.before(f); /* vor: so viele Absätze davor stehen auch neben dem Bild */
   }));
 }
@@ -39609,7 +40024,11 @@ var INF_T = [
         tab: [['ein Viertel', '?0,25'], ['3² (drei hoch zwei)', '?9'], ['√16 (Wurzel aus 16)', '?4']], fb: ['Tipp 1/4 oder 0,25.', 'Tipp 3^2. Das Zeichen ^ heißt „hoch“.', 'Tipp sqrt(16) oder gleich das Ergebnis.'],
         hint: 'Bruch: 1/4, Hochzahl: 3^2, Wurzel: sqrt(16)', lsg: '1/4 = 0,25 und 3^2 = 9 und sqrt(16) = 4. Lumo nimmt die Rechnung und das Ergebnis.' }
     : { id: 'lz-e-form', th: '', ti: 'Ein Ergebnis mit Einheit eintippen', text: 'Ein Fahrrad fährt {s} m in 4 s. Wie schnell ist es? Tipp Zahl und Einheit ein. Hilfe findest du unter „Wie tippe ich das ein?“.', vars: { s: { w: [20, 24, 40] } }, f: 's/4', u: 'm/s', std: 'm/s',
-        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' }
+        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' },
+  /* Unterstufe (29.12.2026): nur Zahlen, keine Brüche, Hochzahlen und Wurzeln */
+  { id: 'lz-e-form1', typ: 'tabelle', sek: 1, th: '', ti: 'Zahlen eintippen', text: 'Schreib diese Zahlen mit Ziffern.',
+    tab: [['zwölf', '?12'], ['zweihundert', '?200'], ['tausend', '?1\u00a0000']], gen: 0, fb: ['Tipp 12.', 'Tipp 200.', 'Tipp 1000 oder 1 000. Beides ist richtig.'],
+    hint: 'Klick in ein Feld und tipp die Zahl ein.', lsg: '12, 200 und 1\u00a0000. Große Zahlen darfst du mit oder ohne Abstand schreiben.' }
 ];
 
 function infPfad(kl) {
@@ -39623,7 +40042,7 @@ function infPfad(kl) {
 | „Weiter“ | Du kommst zum nächsten Schritt. |
 
 **Jetzt du:** Klick unten zuerst auf „Verstanden“ und dann auf „Weiter“.`),
-    A('Antworten und prüfen', ['lz-e-falsch', 'lz-e-form']),
+    A('Antworten und prüfen', ['lz-e-falsch', kSek(klasseById(kl)) === 1 ? 'lz-e-form1' : 'lz-e-form']),
     T('Hilfe holen und abgeben', `**Fehler gehören dazu.** Wenn du nicht weiterkommst:
 
 | Knopf | Das bekommst du |
@@ -39694,10 +40113,12 @@ function infStudent() {
   ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
+var INF_TIPP_U = [['3 · 4', '3*4'], ['12 : 4', '12:4'], ['die ganze Zeile', '3*4+2=14']];
 function infTipp(locked, t) {
   if (locked || st.role !== 'schueler' || st.praes) return '';
+  const sek1 = tSek(t) === 1; if (sek1 && !t.rech && t.m === 1) return ''; /* 1. Klasse: Es werden nur Zahlen eingetippt */
   const vek = infVek(t);
-  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
+  return `<details class="inftipp"><summary>Wie tippe ich das ein?${vek ? ' (ohne Vektorpfeile, Malzeichen *)' : ''}</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${(vek ? INF_TIPP_VEK : sek1 && t.m === 1 ? INF_TIPP_U : INF_TIPP).map(z => `<tr><td>${rT(esc(z[0]))}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table>${vek ? '<p class="small">Den Stern * findest du am Computer mit der Umschalttaste auf der Taste +, am Handy bei den Zahlen und Zeichen. Lumo macht daraus gleich einen Malpunkt.</p>' : ''}</details>`;
 }
 /* Feld für einen Term: aus * wird sofort ·, dann steht es da wie im Heft. Geprüft wird beides gleich. */
 function infMal(e) {
@@ -39782,15 +40203,15 @@ function lzSchalter(x, kind) {
   return `<button class="lzsw" role="switch" aria-checked="${an}" data-act="lzSw" data-v="${esc(kind + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ für Studierende eingeblendet')}" title="${an ? 'Studierende sehen das. Klick blendet es aus.' : 'Studierende sehen das nicht. Klick blendet es ein.'}"><i aria-hidden="true"></i><span aria-hidden="true">${an ? 'Eingeblendet' : 'Ausgeblendet'}</span></button>`;
 }
 function lzKachelPf(pf) {
-  const subs = pfadSubs(pf), fe = subs.filter(a => pfDone(pf, a.pfade[pf.id])).length, fo = st.fortPf === pf.id;
+  const subs = fasSubs(pf), fe = subs.filter(x => pfDone(x.pf, x.a.pfade[x.pf.id])).length, fo = st.fortPf === pf.id;
   const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : ''].filter(Boolean).join(' · ');
-  return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${delBtn(pf.id, 'Pf')}`)}</div>
+  return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${fasLehr(pf) ? `<button data-act="fasAuf" data-v="${esc(fasB(pf))}">So unterrichtest du das</button>` : ''}${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${delBtn(pf.id, 'Pf')}`)}</div>
    <p class="small mut lzk-i">${info}</p>
-   <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${lzSchalter(pf, 'Pf')}
-   ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(a => `<tr><td>${esc(a.name || 'ohne Namen')}</td>${pf.schritte.map((_, i) => a.pfade[pf.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+   <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${fasKachel(pf)}${lzSchalter(pf, 'Pf')}
+   ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(({ a, pf: x }) => `<tr><td>${esc((a.name || 'ohne Namen') + fasW(x))}</td>${pf.schritte.map((_, i) => a.pfade[x.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 }
 function lzKachelPk(p) {
-  const s = stats(p), late = p.frist && p.frist < today();
+  const s = fasStats(p), late = p.frist && p.frist < today();
   const info = [p.aufgaben.length + (p.aufgaben.length === 1 ? ' Aufgabe' : ' Aufgaben'), p.frist ? (late ? 'Frist vorbei: ' : 'Frist: ') + dateDe(p.frist) : 'ohne Frist', s.started ? s.started + ' begonnen, ' + s.done + ' abgegeben' : ''].filter(Boolean).join(' · ');
   const del = st.delAsk === p.id ? `<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>` : `<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`;
   return `<div class="card lzk lzt lzt-pk${p.versteckt ? ' aus' : ''}"><div class="lzt-k"><h4>${esc(p.titel)}</h4>${lzMenu(p.titel, `<button data-act="oP" data-v="${esc(p.id)}">Bearbeiten und Frist setzen</button><button data-act="ausw" data-v="${esc(p.id)}">Ergebnisse</button>${skBtnP(p)}${zurBtn(p, 'P')}${del}`)}</div>
@@ -39811,8 +40232,8 @@ function lzThemen() {
   const m = new Map(), g = th => m.get(th) || (m.set(th, { th, pf: [], pk: [], ex: [] }), m.get(th));
   const leg = (L, was, feld) => lzGruppen(L, was).forEach(([th, X]) => X.forEach(x => feld === 'ex' ? g(th).ex.push([x, was]) : g(th)[feld].push(x)));
   const klein = x => lzExtra(x) && x.versteckt;
-  leg(st.pfade.filter(x => !klein(x)), 'pf', 'pf'); leg(st.pakete.filter(x => !klein(x)), 'pk', 'pk');
-  leg([...st.pfade.filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...st.pakete.filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
+  leg(fasN(st.pfade).filter(x => !klein(x)), 'pf', 'pf'); leg(fasN(st.pakete).filter(x => !klein(x)), 'pk', 'pk');
+  leg([...fasN(st.pfade).filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...fasN(st.pakete).filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
   const ord = klThemen(klasseById(defKl())), r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
   return [...m.values()].sort((a, b) => r(a.th) - r(b.th));
 }
@@ -39829,11 +40250,17 @@ function lzThemaHTML(t, i) {
    ${lzPaar(t.pf.map(lzKachelPf), t.pk.map(lzKachelPk))}
    ${t.ex.length ? `<div class="lzex"><h4 class="lzth-u">Extras zum Einblenden</h4><ul>${t.ex.map(([x, w]) => lzExtraZeile(x, w)).join('')}</ul></div>` : ''}</div></section>`;
 }
+/* Leerer Kurs: Fertiges mit einem Klick holen */
+function lzLeer() {
+  const a = pfVorlagen().filter(x => !lzExtra(x)).length, b = pkVorlagen().filter(x => !lzExtra(x)).length;
+  return a + b ? `<div class="empty lzstart"><p>In diesem Kurs ist noch nichts. Lumo hat dafür ${[a ? lzWort(a, 'pf') : '', b ? lzWort(b, 'pk') : ''].filter(Boolean).join(' und ')} vorbereitet.</p><button class="pri" data-act="lzAlles">Alles in den Kurs holen</button><p class="small mut" style="margin:10px 0 0">Lernpfade sind gleich sichtbar, Aufgabenpakete blendest du ein, wenn sie dran sind. Einzeln auswählen kannst du unten.</p></div>`
+    : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>';
+}
 function lumoStart() {
   const k = klasseById(window.LUMO_KURS);
   if (!k) return `<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const neu = pfVorlagenNeu(), neuPk = pkVorlagenNeu(), T = lzThemen();
-  const fass = (L, was, act) => L.length ? `<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> für ${L.length === 1 ? '' : lzWort(L.length, was) + ': '}${L.map(({ p }) => esc(p.titel)).join(', ')}</span><button class="sm" data-act="${act}">Ansehen</button></div>` : '';
+  const fass = (L, was, act) => L.length ? `<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> für ${L.length === 1 ? '' : lzWort(L.length, was) + ': '}${L.map(({ p }) => esc(p.titel + fasW(p))).join(', ')}</span><button class="sm" data-act="${act}">Ansehen</button></div>` : '';
   /* Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
   return `<div class="lzqa" role="group" aria-label="Schnellaktionen">
    <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
@@ -39841,7 +40268,7 @@ function lumoStart() {
    <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
   </div>${fass(neu, 'pf', 'oPfUpd')}${fass(neuPk, 'pk', 'oPkV')}
   <h2 class="sr-only">Inhalte des Kurses</h2>
-  ${T.length ? `<p class="small mut lzhin">Studierende sehen nur, was eingeblendet ist.</p>${T.map(lzThemaHTML).join('')}` : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>'}
+  ${T.length ? `${fasLeiste()}<p class="small mut lzhin">Studierende sehen nur, was eingeblendet ist.</p>${T.map(lzThemaHTML).join('')}` : lzLeer()}
   ${verfBereich()}`;
 }
 
@@ -39870,6 +40297,7 @@ async function lumoFuellen() {
 
 const lzFokus = (act, v) => document.querySelector(`[data-act="${act}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 Object.assign(H, {
+  lzAlles: async () => { const a = pfVorlagen().length, b = pkVorlagen().length; if (a) await H.pfVorlageAlle(); if (b) await H.pkVorlageAlle(); st.ltab = 'start'; render(); window.scrollTo({ top: 0 }); },
   lzSw: async v => {
     const i = v.indexOf('|'), kind = v.slice(0, i), y = window.scrollY;
     await (kind === 'Pf' ? H.ausPf : H.ausP)(v.slice(i + 1));
@@ -39890,7 +40318,7 @@ for (const pf of [true, false]) {
   H[name] = async () => {
     const L = () => pf ? st.pfade : st.pakete, da = new Set([...L(), ...((pf ? st.pfZ : st.pkZ) || [])].map(p => p.id));
     await alle();
-    const neu = L().filter(p => !da.has(p.id) && (!pf || lzExtra(p)));
+    const neu = fasN(L()).filter(p => !da.has(p.id) && (!pf || lzExtra(p)));
     try { for (const p of neu) { await dset((pf ? 'pfade/' : 'pakete/') + p.id, { ...p, versteckt: true }); p.versteckt = true; } } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); return; }
     if (neu.length) render();
     if (!pf && neu.length) toast(`${lzWort(neu.length, 'pk')} hinzugefügt und noch ausgeblendet. Blende sie ein, wenn sie dran sind.`);
@@ -39917,6 +40345,165 @@ function lzStud(ps) {
   const offen = k?.archiviert ? [] : ps.filter(p => p.frist && !st.sdoc.pakete[p.id]?.abgegeben);
   return `${offen.length ? `<div class="lzneu lzfr"><b>Abzugeben</b>${offen.map(p => `<button class="sm" data-act="openP" data-v="${esc(p.id)}">${esc(p.titel)} (${p.frist < today() ? 'Frist war ' : 'bis '}${dateDe(p.frist)})</button>`).join('')}</div>` : ''}${[...m.entries()].sort((a, b) => rg(a[0]) - rg(b[0])).map(([th, t]) => `<section class="lzth"><h3>${esc(th || 'Weitere Inhalte')}</h3><div class="lzth-i">${lzPaar(t.pf.map(pfK), t.pk.map(pkK))}</div></section>`).join('')}`;
 }
+/* ---------- Zwei Fassungen: normal und leichter (Johannes 01.01.2027, 01:49) ----------
+   „Der Lehrer sollte den einzelnen Schülern dann die Lernpfade zuweisen können (schwierig oder leicht).“
+   Zu einer Vorlage v-x / pk-x gibt es die Vorlage v-x-l / pk-x-l (tools/physik_leicht_lib.py, Feld leicht).
+   Im Kurs steht nur die normale Kopie. Die leichtere hängt daran: id der Kopie + '-l', gleiche Nummer, Sichtbarkeit und Frist.
+   Gespeichert wird sie erst, wenn die Lehrkraft sie bearbeitet.
+   zuteilung/<Kurs> = { an?: true|false, std: {<Kurzschlüssel>: 'l'}, pf: {<Lernpfad>: {<Kurzschlüssel>: 'l'|'n'}} }
+   Ohne Eintrag gilt „normal“. Schüler:innen sehen nur ihre Fassung und nirgends ein Etikett. */
+function fasL(x) { return /-l$/.test(x?.id || ''); }
+function fasN(L) { return (L || []).filter(x => !fasL(x)); }
+function fasW(x) { return fasL(x) ? ' (leichter)' : ''; }
+/* Gemeinsamer Name von Lernpfad und Paket, zum Beispiel pu3-magnete */
+function fasB(x) { const v = String(x?.vorlage || x?.id || '').replace(/-l$/, ''); return /^(v|pk)-/.test(v) ? v.replace(/^(v|pk)-/, '') : ''; }
+function fasVorl(x, pf) { return x?.vorlage && (pf ? PF_VORLAGEN : PK_VORLAGEN).find(v => v.id === x.vorlage + '-l'); }
+function fasPaar(x) { return [...(st.pfade || []), ...(st.pakete || [])].find(y => y.id === x.id + '-l'); }
+
+/* Leichtere Kopien an die normalen hängen. Läuft bei jedem Ordnen der Listen und vor jedem Zeichnen der Lehrkraft-Ansicht. */
+function fasAbgleich() {
+  const G = st.fasG = st.fasG || {};
+  for (const pf of [true, false]) {
+    const L = pf ? st.pfade : st.pakete, aus = [];
+    if (!L) continue;
+    L.forEach(x => { if (fasL(x)) G[x.id] = x; });
+    fasN(L).forEach(n => {
+      aus.push(n);
+      const id = n.id + '-l', t = fasVorl(n, pf);
+      if (!G[id] && t) G[id] = pf ? { ...JSON.parse(JSON.stringify(t)), id, vorlage: t.id, vorlageV: t.v || 1 } : { ...pkAusVorlage(t, n.klasse, n.erstellt), id };
+      const e = G[id]; if (!e) return;
+      e.klasse = n.klasse; e.erstellt = n.erstellt; delete e.nr;
+      if (n.versteckt) e.versteckt = true; else delete e.versteckt;
+      if (!pf) { e.frist = n.frist; e.tol = n.tol; e.versuche = n.versuche; }
+      aus.push(e);
+    });
+    if (aus.length !== L.length || aus.some((x, i) => x !== L[i])) { if (pf) st.pfade = aus; else st.pakete = aus; }
+  }
+}
+/* Kurs kopieren: eine bearbeitete leichtere Fassung kommt mit */
+async function fasMitKopie(alt, neu, ort) {
+  const e = await dget(ort + alt.id + '-l').catch(() => null); if (!e) return;
+  await dset(ort + neu.id + '-l', { ...e, id: neu.id + '-l', klasse: neu.klasse });
+}
+
+/* ---------- Wer bekommt was? ---------- */
+function fasHash(s) { let a = 0xdeadbeef, b = 0x41c6ce57; for (const c of String(s)) { const k = c.codePointAt(0); a = Math.imul(a ^ k, 2654435761); b = Math.imul(b ^ k, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return ((b >>> 0).toString(36) + (a >>> 0).toString(36)); }
+async function fasLaden(kid) { let d = null; try { d = await dget('zuteilung/' + kid); } catch (e) {} st.zut = { kurs: kid, std: {}, pf: {}, ...(d || {}) }; }
+/* Gibt es in diesem Kurs überhaupt leichtere Fassungen? */
+function fasGibt(k) { return !!k && kSek(k) === 1 && PF_VORLAGEN.some(v => v.leicht && +v.m === +(k.nr || k.modul)); }
+/* In der Mittelschule von Anfang an eingeschaltet, in der AHS auf Wunsch */
+function fasAn(k) { return fasGibt(k) && (st.zut?.kurs === k.id && st.zut.an != null ? !!st.zut.an : k.sa === 'ms'); }
+function fasVon(b, h) { const z = st.zut || {}; return z.pf?.[b]?.[h] || z.std?.[h] || 'n'; }
+/* Fassung für die Person, deren Ansicht gerade offen ist */
+function fasIch(b) {
+  const k = klasseById(st.stud?.klasse); if (!fasAn(k)) return 'n';
+  if (/^test-/.test(st.stud.key)) return /-l$/.test(st.curPf || st.curP || '') ? 'l' : st.fasTest || 'n';
+  return fasVon(b, fasHash(st.stud.key));
+}
+function fasSicht(x) {
+  if (st.role !== 'schueler') return !fasL(x);
+  const b = fasB(x); if (!b || !(fasL(x) || fasPaar(x))) return true;
+  return fasIch(b) === (fasL(x) ? 'l' : 'n');
+}
+/* Aufgabenbank und „Üben“ */
+function fasT(t) { return /^pu\d-.*-l$/.test(t?.id || ''); }
+function fasBank() { return !!st.fasBank || fasL(st.editP) || fasL(st.editPf); }
+let FAS_TB = null; /* Aufgabe -> Lernpfad, für „Üben“ */
+function fasTB(id) {
+  if (!FAS_TB) { FAS_TB = new Map(); [...PF_VORLAGEN, ...PK_VORLAGEN].filter(v => v.sek === 1).forEach(v => (v.aufgaben || v.schritte.flatMap(s => s.aufgaben || [])).forEach(a => FAS_TB.set(a, fasB(v)))); }
+  return FAS_TB.get(id);
+}
+/* Eigenes Üben: nur Aufgaben der Fassung, die die Person bei diesem Lernpfad hat */
+function fasUeb(t) {
+  if (!/^pu\d-/.test(t.id)) return true;
+  if (st.role !== 'schueler') return !fasT(t);
+  const b = fasTB(t.id); return !b || fasIch(b) === (fasT(t) ? 'l' : 'n');
+}
+const fasBox = k => fasGibt(k) ? `<label class="inl small" style="margin:0"><input type="checkbox" id="fasBank" ${fasBank() ? 'checked' : ''}> Auch leichtere Fassungen zeigen</label>` : '';
+
+const fasSlug = e => String(e).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function fasLeute(k) {
+  const m = new Map();
+  (k.teil || []).forEach(t => { const key = 'lumo-' + fasSlug(t.e) + '-' + k.id; if (!m.has(key)) m.set(key, { h: fasHash(key), name: t.n || t.e, neu: !t.n }); });
+  (st.abgaben || []).filter(a => a.klasse === k.id && !a.test && a.key && !m.has(a.key)).forEach(a => m.set(a.key, { h: fasHash(a.key), name: a.name || 'ohne Namen' }));
+  return [...m.values()];
+}
+const fasZahl = (k, b) => { const L = fasLeute(k), l = L.filter(x => (b ? fasVon(b, x.h) : st.zut?.std?.[x.h] || 'n') === 'l').length; return { n: L.length - l, l, alle: L.length }; };
+/* Zahlen und Fortschritt beider Fassungen zusammen */
+function fasSubs(pf) { const e = fasPaar(pf); return [...pfadSubs(pf).map(a => ({ a, pf })), ...(e ? pfadSubs(e).map(a => ({ a, pf: e })) : [])]; }
+function fasStats(p) { const s = stats(p), e = fasPaar(p), q = e ? stats(e) : { started: 0, done: 0 }; return { started: s.started + q.started, done: s.done + q.done }; }
+
+/* ---------- Ansicht der Lehrkraft ---------- */
+function fasKachel(pf) {
+  const k = klasseById(pf.klasse), b = fasB(pf); if (!b || !fasPaar(pf) || !fasAn(k)) return '';
+  const z = fasZahl(k, b);
+  return `<button class="lzfas" data-act="fasAuf" data-v="${esc(b)}" aria-label="${esc('Fassungen von „' + pf.titel + '“ ansehen und zuteilen')}"><span>${z.alle ? `<b>${z.n}</b> normal · <b>${z.l}</b> leichter` : 'Normal und leichter'}</span><span class="lzfas-w">${z.alle ? 'Zuteilen' : 'Ansehen'}</span></button>`;
+}
+function fasLeiste() {
+  const k = klasseById(window.LUMO_KURS); if (!fasGibt(k) || !st.pfade.some(p => fasL(p))) return '';
+  if (!fasAn(k)) return `<p class="small mut lzhin">Zu jedem Lernpfad gibt es auch eine leichtere Fassung, die du einzelnen Studierenden zuteilen kannst. <button class="link" data-act="fasEin" data-v="1">Einschalten</button></p>`;
+  const z = fasZahl(k, '');
+  return `<div class="lzneu lzfasl"><span style="flex:1"><b>Zwei Fassungen:</b> Jeden Lernpfad gibt es normal und leichter. Studierende sehen nur ihre eigene.${z.alle ? ` Derzeit <b>${z.n}</b> normal, <b>${z.l}</b> leichter.` : ''}</span><button class="sm" data-act="fasAuf" data-v="">Zuteilen</button></div>`;
+}
+const fasSchalter = (b, p, w, std) => `<div class="fasseg" role="group" aria-label="${esc('Fassung für ' + p.name)}">${[['n', 'normal'], ['l', 'leichter']].map(([v, t]) => `<button data-act="fasSet" data-v="${esc(b + '|' + p.h + '|' + v)}" aria-pressed="${w === v}" class="${w === v ? 'an' : ''}">${t}</button>`).join('')}</div>${std ? `<span class="small mut fasstd">Ausnahme</span>` : ''}`;
+function fasLehr(x) { return x?.lehr || PF_VORLAGEN.find(v => v.id === (x?.vorlage || x?.id))?.lehr || ''; }
+function fasSeite() {
+  const k = klasseById(window.LUMO_KURS), b = st.fas?.b || '', an = fasAn(k), L = fasLeute(k);
+  const zur = `<button class="wzu" data-act="fasZu">← Zurück</button>`;
+  const leer = `<div class="empty">Noch ist niemand in diesem Kurs. Sobald Studierende dabei sind, teilst du sie hier zu. Bis dahin gilt für alle die normale Fassung.<br><a class="btn" style="margin-top:12px" href="./#kurs=${esc(k.id)}&hinzu">+ Studierende</a></div>`;
+  const tab = (kopf, zeilen) => `<div class="scroll"><table class="ev fastab"><thead><tr><th>Name</th>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>`;
+  const nm = p => `<td>${esc(p.name)}${p.neu ? '<br><span class="small mut">eingeladen</span>' : ''}</td>`;
+  const alle = L.length > 1 ? `<div class="row fasalle"><span class="small mut">Für alle ${L.length}:</span><button class="sm" data-act="fasAlle" data-v="${esc(b)}|n">normal</button><button class="sm" data-act="fasAlle" data-v="${esc(b)}|l">leichter</button></div>` : '';
+  const hin = `<p class="small mut" style="margin:10px 0 0">Wechseln geht jederzeit. Was jemand schon gelöst hat, bleibt in beiden Fassungen gespeichert. Studierende sehen kein Etikett: Titel, Nummern und Schritte sind gleich.</p>`;
+  if (!b) {
+    const pfs = fasN(st.pfade).filter(p => fasPaar(p));
+    const zeile = p => {
+      const s = st.zut?.std?.[p.h] || 'n', A = pfs.filter(x => { const w = st.zut?.pf?.[fasB(x)]?.[p.h]; return w && w !== s; });
+      return `<tr>${nm(p)}<td>${fasSchalter('', p, s)}</td><td class="fasaus">${A.length ? A.map(x => `<button class="link" data-act="fasAuf" data-v="${esc(fasB(x))}">${esc((pfNr(x) ? pfNr(x) + ' ' : '') + x.titel)}: ${fasVon(fasB(x), p.h) === 'l' ? 'leichter' : 'normal'}</button>`).join('') : '<span class="small mut">keine</span>'}</td></tr>`;
+    };
+    return `<div class="row" style="margin-bottom:6px">${zur}<h2 style="margin:0">Fassungen zuteilen</h2></div>
+     <p class="mut" style="margin-top:0">Hier legst du fest, welche Fassung jemand in allen Lernpfaden und Aufgabenpaketen bekommt. Für einen einzelnen Lernpfad kannst du es auf seiner Kachel anders einstellen.</p>
+     ${L.length ? `<div class="card">${alle}${tab('<th>Alle Lernpfade</th><th>Ausnahmen</th>', L.map(zeile).join(''))}${hin}</div>` : leer}
+     ${k.sa === 'ms' ? '' : `<p class="small mut" style="margin-top:14px"><button class="link" data-act="fasEin" data-v="0">Leichtere Fassungen in diesem Kurs ausschalten</button></p>`}`;
+  }
+  const pf = fasN(st.pfade).find(p => fasB(p) === b), pk = fasN(st.pakete).find(p => fasB(p) === b);
+  if (!pf && !pk) return `<div class="row">${zur}</div><div class="empty">Diesen Lernpfad gibt es im Kurs nicht mehr.</div>`;
+  const X = pf || pk, nr = pf ? pfNr(pf) : '', eP = pf && fasPaar(pf), eK = pk && fasPaar(pk), zwei = an && (eP || eK);
+  const lt = fasLehr(pf), kurz = eP ? fasLehr(eP).split(/\n\n\*\*Aus dem normalen Lernpfad:\*\*/)[0] : '';
+  const kn = (x, art) => x ? `<div class="faszl"><span>${art === 'pf' ? 'Lernpfad' : 'Aufgabenpaket'}<br><span class="small mut">${art === 'pf' ? x.schritte.length + ' Schritte' : x.aufgaben.length + ' Aufgaben'}</span></span><div class="lzk-b"><button data-act="${art === 'pf' ? 'praesPf' : 'praesPk'}" data-v="${esc(x.id)}">▶ Präsentieren</button><button data-act="${art === 'pf' ? 'testPf' : 'testP'}" data-v="${esc(x.id)}">Testen</button>${art === 'pf' ? skBtn(x) : skBtnP(x)}<button data-act="${art === 'pf' ? 'oPf' : 'oP'}" data-v="${esc(x.id)}">Bearbeiten</button></div></div>` : '';
+  const karte = (t, a, c) => `<div class="card faska"><h3>${t}</h3>${kn(a, 'pf')}${kn(c, 'pk')}</div>`;
+  const zeile = p => { const s = st.zut?.std?.[p.h] || 'n', w = fasVon(b, p.h); return `<tr>${nm(p)}<td>${fasSchalter(b, p, w, w !== s)}</td></tr>`; };
+  return `<div class="row" style="margin-bottom:12px">${zur}<h2 style="margin:0">${nr ? nr + ' ' : ''}${esc(X.titel)}</h2></div>
+   ${zwei ? `<div class="faszwei">${karte('Normal', pf, pk)}${karte('Leichter', eP, eK)}</div><p class="small mut" style="margin:8px 2px 0">Jede Fassung lässt sich einzeln bearbeiten. Änderst du die eine, bleibt die andere, wie sie ist.</p>
+   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Wer bekommt welche Fassung?</h3>${L.length ? `${alle}${tab('<th>Fassung</th>', L.map(zeile).join(''))}${hin}` : leer}</div>` : ''}
+   ${zwei && kurz ? `<div class="card rtx" style="margin-top:16px"><h3 style="margin-top:0">Zur leichteren Fassung</h3>${rich(kurz, [])}</div>` : ''}
+   ${lt ? `<div class="card rtx faslehr" style="margin-top:16px"><h3 style="margin-top:0">So unterrichtest du das</h3>${rich(lt, [])}</div>` : ''}`;
+}
+async function fasSichern(aend) {
+  const k = klasseById(window.LUMO_KURS); if (!S.canTeach || !k) return;
+  await fasLaden(k.id); aend(st.zut);
+  /* Einträge, die gleich sind wie die Grundeinstellung, braucht es nicht */
+  for (const h in st.zut.std) if (st.zut.std[h] !== 'l') delete st.zut.std[h];
+  for (const b in st.zut.pf) { for (const h in st.zut.pf[b]) if (st.zut.pf[b][h] === (st.zut.std[h] || 'n')) delete st.zut.pf[b][h]; if (!Object.keys(st.zut.pf[b]).length) delete st.zut.pf[b]; }
+  try { await dset('zuteilung/' + k.id, { ...st.zut, ts: Date.now() }); } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); await fasLaden(k.id); }
+}
+const fasSetz = (z, b, h, v) => { if (b) (z.pf[b] = z.pf[b] || {})[h] = v; else z.std[h] = v; };
+Object.assign(H, {
+  fasAuf: v => { st.fas = { b: v, von: st.ltab === 'fas' ? st.fas?.von : st.ltab, zur: st.ltab === 'fas' ? st.fas : null, y: window.scrollY }; st.ltab = 'fas'; render(); window.scrollTo({ top: 0 }); },
+  fasZu: () => { const f = st.fas; if (f?.zur) st.fas = f.zur; else st.ltab = f?.von || 'start'; render(); window.scrollTo({ top: f?.y || 0 }); },
+  fasSet: async v => { const [b, h, w] = v.split('|'), y = window.scrollY; await fasSichern(z => fasSetz(z, b, h, w)); render(); window.scrollTo(0, y); document.querySelector(`[data-act="fasSet"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true }); },
+  fasAlle: async v => { const [b, w] = v.split('|'), L = fasLeute(klasseById(window.LUMO_KURS)); await fasSichern(z => L.forEach(p => fasSetz(z, b, p.h, w))); render(); toast(`Alle ${L.length} bekommen die ${w === 'l' ? 'leichtere' : 'normale'} Fassung.`); },
+  fasEin: async v => { await fasSichern(z => { z.an = v === '1'; }); if (v !== '1') st.ltab = 'start'; render(); toast(v === '1' ? 'Auf jeder Kachel kannst du jetzt zwischen normal und leichter zuteilen.' : 'Ausgeschaltet: Alle sehen die normale Fassung.'); },
+  fasTest: v => { st.fasTest = v; render(); }
+});
+/* Testansicht der Lehrkraft: zwischen den Fassungen umschalten */
+function fasTestHTML() {
+  if (!S.canTeach || !/^test-/.test(st.stud?.key || '') || !fasAn(klasseById(st.stud.klasse)) || !st.pfade.some(fasL)) return '';
+  const w = st.fasTest || 'n';
+  return `<div class="row fastest"><span class="small mut">Ansicht für Studierende mit der Fassung</span><div class="fasseg" role="group" aria-label="Fassung in der Testansicht">${[['n', 'normal'], ['l', 'leichter']].map(([v, t]) => `<button data-act="fasTest" data-v="${v}" aria-pressed="${w === v}" class="${w === v ? 'an' : ''}">${t}</button>`).join('')}</div></div>`;
+}
+document.addEventListener('change', e => { if (e.target.id !== 'fasBank') return; syncP(); syncPf(); syncTest(); st.fasBank = e.target.checked; render(); });
+{ const _r = render; render = function () { if (st.role === 'lehrer') fasAbgleich(); return _r.apply(this, arguments); }; }
 /* Barrierefreiheit (WCAG 2.1 AA) für physik.html und mathe.html.
    Wird von tools/build_physik.py am Ende der Seite eingesetzt und gilt damit für alle Werkzeug-Seiten.
    Die App zeichnet ihre Ansichten mit innerHTML neu. Diese Schicht ergänzt danach, was Tastatur und Screenreader brauchen:

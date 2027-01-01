@@ -6,6 +6,9 @@ Aufruf (im Repo-Ordner): python3 tools/build_mathe.py"""
 import sys, re, json, subprocess, pathlib
 
 out = pathlib.Path("physik.html").read_text(encoding="utf-8")
+# Animationen der Physik-Unterstufe (patch700) braucht Mathe nicht
+_a, _b = out.find("/* ---------- Physik Unterstufe (patch700"), out.find("/* ---------- Ende Physik Unterstufe (patch700) ---------- */")
+if 0 <= _a < _b: out = out[:_a] + out[_b:]
 
 def rep(old, new, count=1):
     global out

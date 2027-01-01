@@ -489,12 +489,17 @@
     return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: sa, l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert,
       stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "", voll: !!k.voll };
   }
+  /* Namen für „Fassungen zuteilen“ (tools/fassungen.js): zuerst die Beigetretenen, dann die Eingeladenen (nur Adresse) */
+  function teilnehmende(k) {
+    var bt = beitritte(k.id).sort(nachName), da = bt.map(function (b) { return b.von; });
+    return bt.map(function (b) { return { e: b.von, n: b.name || b.von }; }).concat((k.eingeladen || []).filter(function (a) { return da.indexOf(a) < 0; }).map(function (a) { return { e: a, n: "" }; }));
+  }
   function sitzungSchreiben(alsLehrkraft) {
     if (!konto) return;
     var kurse = alsLehrkraft ? eigeneKursZeilen().map(function (z) { return z.inhalt; }) : meineKurse();
     localStorage.setItem("lumo.sitzung", JSON.stringify({
       name: meinName(), email: konto.username, lehrkraft: istLehrkraft(), schule: schulName(),
-      kurse: kurse.map(function (k) { var o = kursKurz(k); if (alsLehrkraft) o.n = beitritte(k.id).length; return o; }), ts: Date.now()
+      kurse: kurse.map(function (k) { var o = kursKurz(k); if (alsLehrkraft) { o.n = beitritte(k.id).length; if (kursSek(k) === 1) o.teil = teilnehmende(k); } return o; }), ts: Date.now()
     }));
   }
   function abmeldenUndAufraeumen() { localStorage.removeItem("lumo.sitzung"); localStorage.removeItem(PROFIL); abmelden(); }

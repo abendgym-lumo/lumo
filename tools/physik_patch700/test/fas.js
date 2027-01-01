@@ -1,0 +1,46 @@
+/* Zwei Fassungen und Zuteilung prüfen (t_physik.html auf Port 8765). Bilder nach /tmp/pu/fas_*.png */
+const{chromium}=require('playwright');const w=ms=>new Promise(r=>setTimeout(r,ms));let F=0;
+const ok=(t,x,i)=>{console.log((x?'ok   ':'FEHLT ')+t+(x?'':' '+JSON.stringify(i??'')));if(!x)F++};
+const LT=[['Amir Yilmaz','amir@ms.at'],['Anna Bauer','anna@ms.at'],['Ben Huber','ben@ms.at'],['Elif Demir','elif@ms.at'],['Jonas Wolf','jonas@ms.at']];
+const SEK1=(()=>{global.window={};require('/home/user/lumo/config.js');const W=window.LUMO_CONFIG||Object.values(window)[0];const f=o=>{if(!o||typeof o!=='object')return null;if(o.sek1&&o.sek1['2']?.includes('Schall und Hören'))return o.sek1;for(const k in o){const r=f(o[k]);if(r)return r}return null};return f(W)})();
+const kurs=(sa,T)=>({id:'KF',name:'Ph 3B',fach:'Physik',modul:3,stufe:'Klasse',nr:'3',sek:1,schulart:sa,label:'Klasse 3B',l:'Schüler:innen',e:'Schüler:in',themen:[],stufen:SEK1,archiviert:false,n:5,...(T?{teil:[...LT.map(([n,e])=>({e,n})),{e:'neu.kind@ms.at',n:''}]}:{})});
+(async()=>{const b=await chromium.launch();
+ const c=await b.newContext({viewport:{width:1366,height:800}});await c.route('https://**',r=>r.abort());const er=[];
+ const seite=async(mail,name,lk,sa='ms',q='')=>{const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8765/leer.html');await p.evaluate(s=>localStorage.setItem('lumo.sitzung',JSON.stringify(s)),{name,email:mail,lehrkraft:lk,kurse:[kurs(sa,lk)],ts:Date.now()});await p.goto('http://localhost:8765/t_physik.html?kurs=KF&v=999999999999'+q);await w(700);return p};
+ let p=await seite('j.l@ms.at','J L',true);
+ await p.evaluate(async()=>{document.querySelector('[data-act=lzAlles]').click();await new Promise(r=>setTimeout(r,1500));document.getElementById('toast')?.remove()});await w(200);
+ let d=await p.evaluate(()=>({pf:st.pfade.length,n:fasN(st.pfade).length,pk:st.pakete.length,ls:Object.keys(localStorage).filter(k=>/phys:(pfade|pakete)\//.test(k)).length,ka:document.querySelectorAll('.lzfas').length,nr:fasN(st.pfade).map(x=>pfNr(x)),nrl:st.pfade.filter(fasL).map(x=>pfNr(x)),leicht:/\(leichter\)/.test(document.querySelector('main').textContent),verf:!!document.querySelector('.lzverf')}));
+ ok('14 normale + 14 leichtere Lernpfade im Kurs',d.n===14&&d.pf===28&&d.pk===28,d);ok('leichtere nicht gespeichert',d.ls===28,d.ls);ok('Zeile auf jeder Kachel',d.ka===14,d.ka);ok('gleiche Nummern',''+d.nr===''+d.nrl,d);ok('nichts mehr „Noch nicht im Kurs“',!d.verf);
+ await p.screenshot({path:'/tmp/pu/fas_start.png'});
+ await p.evaluate(()=>H.fasAuf(''));await w(100);const H0=await p.evaluate(()=>fasLeute(klasseById('KF')).map(x=>x.h));ok('6 Personen',H0.length===6);
+ await p.click('.fastab tbody tr:nth-child(1) .fasseg button:nth-child(2)');await p.click('.fastab tbody tr:nth-child(4) .fasseg button:nth-child(2)');
+ const b0='pu3-stromkreis';await p.evaluate(b=>H.fasAuf(b),b0);await w(100);
+ await p.click('.fastab tbody tr:nth-child(1) .fasseg button:nth-child(1)');await p.click('.fastab tbody tr:nth-child(2) .fasseg button:nth-child(2)');await w(100);
+ await p.screenshot({path:'/tmp/pu/fas_pfad.png',fullPage:true});await p.evaluate(()=>H.fasZu());await w(60);await p.screenshot({path:'/tmp/pu/fas_alle.png'});
+ d=await p.evaluate(()=>JSON.parse(localStorage.getItem('phys:zuteilung/KF')));ok('Zuteilung gespeichert',Object.keys(d.std).length===2&&Object.keys(d.pf[b0]||{}).length===2,d);ok('keine Namen im Speicher',!/amir|anna|ms\.at/i.test(JSON.stringify(d)));
+ /* Frist und Ausblenden wirken auf beide */
+ await p.evaluate(async b=>{const k=fasN(st.pakete).find(x=>fasB(x)==='pu3-magnete');k.frist='2027-02-01';delete k.versteckt;await dset('pakete/'+k.id,k);const f=fasN(st.pfade).find(x=>fasB(x)==='pu3-waage'||fasB(x)==='pu3-tempo');await H.ausPf(f.id);st.ltab='start';render()},b0);
+ const sicht=async(m,n)=>{const q=await seite(m,n,false);const r=await q.evaluate(()=>({v:Object.fromEntries(st.pfade.filter(sichtbar).map(x=>[fasB(x),fasL(x)?'l':'n'])),pk:st.pakete.filter(sichtbar).map(x=>[fasB(x),fasL(x)?'l':'n',x.frist]),t:document.querySelector('main').textContent,role:st.role}));return[q,r]};
+ let[q1,r1]=await sicht('amir@ms.at','Amir Yilmaz');ok('Amir: überall leichter, Stromkreis normal',Object.keys(r1.v).length===13&&r1.v[b0]==='n'&&Object.entries(r1.v).every(([k,v])=>k===b0?v==='n':v==='l'),r1.v);ok('Amir: Paket leichter mit Frist',r1.pk.length===1&&r1.pk[0][1]==='l'&&r1.pk[0][2]==='2027-02-01',r1.pk);ok('kein Wort „leicht“ auf der Seite',!/leicht/i.test(r1.t),r1.t.match(/.{20}leicht.{20}/i)?.[0]);
+ let[q2,r2]=await sicht('anna@ms.at','Anna Bauer');ok('Anna: nur Stromkreis leichter',r2.v[b0]==='l'&&Object.entries(r2.v).filter(x=>x[1]==='l').length===1,r2.v);
+ let[q3,r3]=await sicht('ben@ms.at','Ben Huber');ok('Ben: alles normal',Object.values(r3.v).every(x=>x==='n')&&Object.keys(r3.v).length===13,r3.v);
+ ok('Titel und Reihenfolge gleich',await q1.evaluate(()=>[...document.querySelectorAll('.lzt h4')].map(x=>x.textContent).join())===await q3.evaluate(()=>[...document.querySelectorAll('.lzt h4')].map(x=>x.textContent).join()));
+ /* Amir arbeitet, dann wechselt die Lehrkraft die Fassung */
+ await q1.evaluate(async()=>{const x=st.pfade.find(y=>fasB(y)==='pu3-magnete'&&sichtbar(y));H.openPf(x.id);pfRec(x.id).done={0:1};await saveStudent()});await w(900);await q1.screenshot({path:'/tmp/pu/fas_kind.png'});
+ ok('Üben: Aufgaben der eigenen Fassung',await q1.evaluate(()=>{const u=kursUeb(klasseById('KF')).filter(t=>/^pu3-mg/.test(t.id));return u.length>5&&u.every(t=>/-l$/.test(t.id))}));ok('Üben normal: keine leichteren',await q3.evaluate(()=>kursUeb(klasseById('KF')).every(t=>!/-l$/.test(t.id))));
+ p=await seite('j.l@ms.at','J L',true);d=await p.evaluate(()=>{const x=fasN(st.pfade).find(y=>fasB(y)==='pu3-magnete');H.fortPf(x.id);const k=[...document.querySelectorAll('.lzt')].find(e=>/Magnete/.test(e.textContent)&&/Präsentieren/.test(e.textContent));return{s:fasSubs(x).length,t:k.textContent}});ok('Fortschritt zeigt beide Fassungen',d.s===1&&/Amir Yilmaz \(leichter\)/.test(d.t),d);
+ /* Bearbeiten der leichteren Fassung */
+ d=await p.evaluate(async()=>{const e=st.pfade.find(y=>y.vorlage==='v-pu3-magnete-l');H.oPf(e.id);render();document.getElementById('pfBeschr').value='Geändert';await H.savePf();await loadTeacher();render();const f=st.pfade.filter(y=>y.vorlage==='v-pu3-magnete-l');return{n:f.length,b:f[0]?.beschr,sek:f[0]?.sek,nr:pfNr(f[0]),nn:pfNr(fasN(st.pfade).find(y=>fasB(y)==='pu3-magnete')),ges:st.pfade.length}});ok('bearbeitete leichtere Fassung bleibt',d.n===1&&d.b==='Geändert'&&d.sek===1&&d.nr===d.nn&&d.ges===28,d);
+ /* Aufgabenbank */
+ d=await p.evaluate(()=>{H.ltab('bank');const a=document.querySelectorAll('.bitem').length;document.getElementById('fasBank').click();const c=document.querySelectorAll('.bitem').length;const ch=document.querySelectorAll('.bitem .chip.kat').length;document.getElementById('fasBank').click();return[a,c,ch]});ok('Aufgabenbank ohne/mit leichteren',d[1]>d[0]&&d[2]>0,d);
+ /* Testansicht */
+ d=await p.evaluate(async()=>{H.ltab('start');await H.role('schueler');const a=st.pfade.filter(sichtbar).every(x=>!fasL(x));H.fasTest('l');const c=st.pfade.filter(sichtbar).every(fasL);return[a,c]});ok('Testansicht umschaltbar',d[0]&&d[1],d);await p.screenshot({path:'/tmp/pu/fas_test.png'});
+ d=await p.evaluate(async()=>{H.fasTest('n');await H.backTeacher();H.fasAuf('pu3-ohm');const e=st.pfade.find(y=>y.vorlage==='v-pu3-ohm-l');await H.testPf(e.id);const t=document.querySelector('main').textContent;await H.closePf();return[/Spannung|Widerstand/.test(t),st.ltab,!!document.querySelector('.faska')]});ok('Testen und zurück zur Zuteilung',d[0]&&d[1]==='fas'&&d[2],d);
+ /* Handy */
+ await p.setViewportSize({width:375,height:800});for(const[n,v]of[['alle',''],['pfad',b0]]){await p.evaluate(v=>{H.ltab('start');H.fasAuf(v)},v);await w(100);await p.evaluate(()=>document.getElementById('toast')?.remove());const u=await p.evaluate(()=>document.documentElement.scrollWidth);ok('Handy '+n+' ohne Überlauf',u<=376,u);await p.screenshot({path:`/tmp/pu/fas_h_${n}.png`,fullPage:true})}
+ await p.evaluate(()=>H.ltab('start'));await p.screenshot({path:'/tmp/pu/fas_h_start.png'});
+ /* AHS: zuerst aus, einschaltbar */
+ const c2=await b.newContext({viewport:{width:1366,height:800}});await c2.route('https://**',r=>r.abort());const a=await c2.newPage();a.on('pageerror',e=>er.push(e.message));await a.addInitScript(s=>localStorage.setItem('lumo.sitzung',JSON.stringify(s)),{name:'J',email:'j@ahs.at',lehrkraft:true,kurse:[kurs('ahs',true)],ts:Date.now()});await a.goto('http://localhost:8765/t_physik.html?kurs=KF&v=999999999999');await w(700);
+ await a.screenshot({path:'/tmp/pu/fas_leer.png'});
+ d=await a.evaluate(async()=>{await H.pfVorlageAlle();H.ltab('start');const x=document.querySelectorAll('.lzfas').length,t=/Einschalten/.test(document.querySelector('main').textContent);await H.fasEin('1');return[x,t,document.querySelectorAll('.lzfas').length]});ok('AHS: zuerst aus, dann ein',d[0]===0&&d[1]&&d[2]===14,d);
+ ok('keine Fehler',!er.length,[...new Set(er)].slice(0,4));console.log(F?F+' offen':'alles ok');await b.close()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,600));process.exit(1)});

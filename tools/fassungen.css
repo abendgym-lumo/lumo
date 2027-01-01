@@ -1,0 +1,16 @@
+/* Zwei Fassungen: normal und leichter, siehe tools/fassungen.js */
+.lzfas{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;min-height:34px;margin:2px 0 0;padding:5px 10px;border:1px solid #cfd5e6;border-radius:8px;background:#f5f7fc;font-size:14px;font-weight:400;color:#1d2b53;text-align:left}
+.lzfas-w{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.lzneu.lzfasl{margin-bottom:14px;background:#eef2fb;border-color:#b9c4e0}.lzfasl .sm{background:#fff}
+.fasseg{display:inline-flex;border:1px solid #767d90;border-radius:8px;overflow:hidden;vertical-align:middle}
+.fasseg button{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-height:36px;padding:5px 14px;border:0;border-radius:0;background:#fff;color:#1d2b53;font-size:14px;font-weight:600}
+.fasseg button+button{border-left:1px solid #767d90}.fasseg button.an{background:#1d2b53;color:#fff}
+.fasstd{margin-left:10px}.fasalle{gap:6px 10px;margin:0 0 10px}
+.fastab td,.fastab th{text-align:left;vertical-align:middle;overflow-wrap:anywhere}.fastab td:first-child{font-weight:600}
+.fasaus button{display:block;text-align:left;padding:2px 0;font-size:14px}
+.faszwei{display:grid;gap:16px}@media(min-width:900px){.faszwei{grid-template-columns:1fr 1fr}}
+.faska h3{margin:0 0 4px}.faszl{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.faszl .lzk-b{display:flex;flex-wrap:wrap;gap:8px}
+.fastest{gap:8px 12px;margin:0 0 16px}
+.faslehr table{min-width:min(100%,360px)}
+@media(max-width:600px){.fastab,.fastab tbody{display:block}.fastab thead{display:none}.fastab tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fastab td{border:0;padding:2px 4px}.fastab td:first-child{flex:1 0 100%}.fasaus>.mut{display:none}.fasaus{flex:1 0 100%}}
+.lzstart{text-align:center}.lzstart p{margin:0 0 12px}

@@ -12,15 +12,15 @@ function lzSchalter(x, kind) {
   return `<button class="lzsw" role="switch" aria-checked="${an}" data-act="lzSw" data-v="${esc(kind + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ für Studierende eingeblendet')}" title="${an ? 'Studierende sehen das. Klick blendet es aus.' : 'Studierende sehen das nicht. Klick blendet es ein.'}"><i aria-hidden="true"></i><span aria-hidden="true">${an ? 'Eingeblendet' : 'Ausgeblendet'}</span></button>`;
 }
 function lzKachelPf(pf) {
-  const subs = pfadSubs(pf), fe = subs.filter(a => pfDone(pf, a.pfade[pf.id])).length, fo = st.fortPf === pf.id;
+  const subs = fasSubs(pf), fe = subs.filter(x => pfDone(x.pf, x.a.pfade[x.pf.id])).length, fo = st.fortPf === pf.id;
   const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : ''].filter(Boolean).join(' · ');
-  return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${delBtn(pf.id, 'Pf')}`)}</div>
+  return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${fasLehr(pf) ? `<button data-act="fasAuf" data-v="${esc(fasB(pf))}">So unterrichtest du das</button>` : ''}${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${delBtn(pf.id, 'Pf')}`)}</div>
    <p class="small mut lzk-i">${info}</p>
-   <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${lzSchalter(pf, 'Pf')}
-   ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(a => `<tr><td>${esc(a.name || 'ohne Namen')}</td>${pf.schritte.map((_, i) => a.pfade[pf.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+   <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${fasKachel(pf)}${lzSchalter(pf, 'Pf')}
+   ${fo ? `<div class="scroll" style="margin-top:6px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s, i) => `<th title="${esc(s.titel)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${subs.map(({ a, pf: x }) => `<tr><td>${esc((a.name || 'ohne Namen') + fasW(x))}</td>${pf.schritte.map((_, i) => a.pfade[x.id].done?.[i] ? '<td class="c ok1">✓</td>' : '<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 }
 function lzKachelPk(p) {
-  const s = stats(p), late = p.frist && p.frist < today();
+  const s = fasStats(p), late = p.frist && p.frist < today();
   const info = [p.aufgaben.length + (p.aufgaben.length === 1 ? ' Aufgabe' : ' Aufgaben'), p.frist ? (late ? 'Frist vorbei: ' : 'Frist: ') + dateDe(p.frist) : 'ohne Frist', s.started ? s.started + ' begonnen, ' + s.done + ' abgegeben' : ''].filter(Boolean).join(' · ');
   const del = st.delAsk === p.id ? `<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>` : `<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`;
   return `<div class="card lzk lzt lzt-pk${p.versteckt ? ' aus' : ''}"><div class="lzt-k"><h4>${esc(p.titel)}</h4>${lzMenu(p.titel, `<button data-act="oP" data-v="${esc(p.id)}">Bearbeiten und Frist setzen</button><button data-act="ausw" data-v="${esc(p.id)}">Ergebnisse</button>${skBtnP(p)}${zurBtn(p, 'P')}${del}`)}</div>
@@ -41,8 +41,8 @@ function lzThemen() {
   const m = new Map(), g = th => m.get(th) || (m.set(th, { th, pf: [], pk: [], ex: [] }), m.get(th));
   const leg = (L, was, feld) => lzGruppen(L, was).forEach(([th, X]) => X.forEach(x => feld === 'ex' ? g(th).ex.push([x, was]) : g(th)[feld].push(x)));
   const klein = x => lzExtra(x) && x.versteckt;
-  leg(st.pfade.filter(x => !klein(x)), 'pf', 'pf'); leg(st.pakete.filter(x => !klein(x)), 'pk', 'pk');
-  leg([...st.pfade.filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...st.pakete.filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
+  leg(fasN(st.pfade).filter(x => !klein(x)), 'pf', 'pf'); leg(fasN(st.pakete).filter(x => !klein(x)), 'pk', 'pk');
+  leg([...fasN(st.pfade).filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...fasN(st.pakete).filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
   const ord = klThemen(klasseById(defKl())), r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
   return [...m.values()].sort((a, b) => r(a.th) - r(b.th));
 }
@@ -59,11 +59,17 @@ function lzThemaHTML(t, i) {
    ${lzPaar(t.pf.map(lzKachelPf), t.pk.map(lzKachelPk))}
    ${t.ex.length ? `<div class="lzex"><h4 class="lzth-u">Extras zum Einblenden</h4><ul>${t.ex.map(([x, w]) => lzExtraZeile(x, w)).join('')}</ul></div>` : ''}</div></section>`;
 }
+/* Leerer Kurs: Fertiges mit einem Klick holen */
+function lzLeer() {
+  const a = pfVorlagen().filter(x => !lzExtra(x)).length, b = pkVorlagen().filter(x => !lzExtra(x)).length;
+  return a + b ? `<div class="empty lzstart"><p>In diesem Kurs ist noch nichts. Lumo hat dafür ${[a ? lzWort(a, 'pf') : '', b ? lzWort(b, 'pk') : ''].filter(Boolean).join(' und ')} vorbereitet.</p><button class="pri" data-act="lzAlles">Alles in den Kurs holen</button><p class="small mut" style="margin:10px 0 0">Lernpfade sind gleich sichtbar, Aufgabenpakete blendest du ein, wenn sie dran sind. Einzeln auswählen kannst du unten.</p></div>`
+    : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>';
+}
 function lumoStart() {
   const k = klasseById(window.LUMO_KURS);
   if (!k) return `<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const neu = pfVorlagenNeu(), neuPk = pkVorlagenNeu(), T = lzThemen();
-  const fass = (L, was, act) => L.length ? `<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> für ${L.length === 1 ? '' : lzWort(L.length, was) + ': '}${L.map(({ p }) => esc(p.titel)).join(', ')}</span><button class="sm" data-act="${act}">Ansehen</button></div>` : '';
+  const fass = (L, was, act) => L.length ? `<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> für ${L.length === 1 ? '' : lzWort(L.length, was) + ': '}${L.map(({ p }) => esc(p.titel + fasW(p))).join(', ')}</span><button class="sm" data-act="${act}">Ansehen</button></div>` : '';
   /* Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
   return `<div class="lzqa" role="group" aria-label="Schnellaktionen">
    <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
@@ -71,7 +77,7 @@ function lumoStart() {
    <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
   </div>${fass(neu, 'pf', 'oPfUpd')}${fass(neuPk, 'pk', 'oPkV')}
   <h2 class="sr-only">Inhalte des Kurses</h2>
-  ${T.length ? `<p class="small mut lzhin">Studierende sehen nur, was eingeblendet ist.</p>${T.map(lzThemaHTML).join('')}` : '<div class="empty">In diesem Kurs ist noch nichts. Erstelle oben einen eigenen Lernpfad oder ein eigenes Aufgabenpaket.</div>'}
+  ${T.length ? `${fasLeiste()}<p class="small mut lzhin">Studierende sehen nur, was eingeblendet ist.</p>${T.map(lzThemaHTML).join('')}` : lzLeer()}
   ${verfBereich()}`;
 }
 
@@ -100,6 +106,7 @@ async function lumoFuellen() {
 
 const lzFokus = (act, v) => document.querySelector(`[data-act="${act}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 Object.assign(H, {
+  lzAlles: async () => { const a = pfVorlagen().length, b = pkVorlagen().length; if (a) await H.pfVorlageAlle(); if (b) await H.pkVorlageAlle(); st.ltab = 'start'; render(); window.scrollTo({ top: 0 }); },
   lzSw: async v => {
     const i = v.indexOf('|'), kind = v.slice(0, i), y = window.scrollY;
     await (kind === 'Pf' ? H.ausPf : H.ausP)(v.slice(i + 1));
@@ -120,7 +127,7 @@ for (const pf of [true, false]) {
   H[name] = async () => {
     const L = () => pf ? st.pfade : st.pakete, da = new Set([...L(), ...((pf ? st.pfZ : st.pkZ) || [])].map(p => p.id));
     await alle();
-    const neu = L().filter(p => !da.has(p.id) && (!pf || lzExtra(p)));
+    const neu = fasN(L()).filter(p => !da.has(p.id) && (!pf || lzExtra(p)));
     try { for (const p of neu) { await dset((pf ? 'pfade/' : 'pakete/') + p.id, { ...p, versteckt: true }); p.versteckt = true; } } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); return; }
     if (neu.length) render();
     if (!pf && neu.length) toast(`${lzWort(neu.length, 'pk')} hinzugefügt und noch ausgeblendet. Blende sie ein, wenn sie dran sind.`);
