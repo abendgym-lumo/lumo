@@ -1504,12 +1504,14 @@ Das Rad fährt in den ersten 5 Sekunden 25 m weit.
 
 [[Klick]]
 
-> **Das Integral einer Änderungsrate ist die Änderung der Größe**
-> | y-Achse | x-Achse | Integral |
-> | v in m/s | s | Weg in m |
-> | P in kW | h | Energie in kWh |
-> | F in N | m | Arbeit in J |
-> | A(x) in cm² | cm | Volumen in cm³ |
+> **Das Integral als verallgemeinertes Produkt**
+> Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.
+> | Größe | konstant | veränderlich |
+> | Weg in m | s = v · t | s = [[∫ a bis b]] v(t) dt |
+> | Energie in kWh | E = P · t | E = [[∫ a bis b]] P(t) dt |
+> | Arbeit in J | W = F · s | W = [[∫ a bis b]] F(s) ds |
+> | Volumen in cm³ | V = A · h | V = [[∫ a bis b]] A(x) dx |
+> | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |
 
 > **Mittelwert von f im Intervall [a; b]**
 > ~~
