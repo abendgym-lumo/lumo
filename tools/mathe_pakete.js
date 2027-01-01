@@ -245,11 +245,13 @@
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 4,
+  "v": 5,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Beschreibende Statistik",
   "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-ws-kennzahl",
+   "m8-ws-boxplot",
    "m-stat-median",
    "m8-ws-mittel-median",
    "m8-ws-hue-boxplot-luecke",
@@ -264,11 +266,13 @@
  {
   "id": "pk-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 2,
+  "v": 3,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-ws-gegen",
+   "m8-ws-binom-param",
    "m8-ws-baum",
    "m8-ws-hue-laplace",
    "m8-ws-kc-erw",

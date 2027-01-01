@@ -10125,7 +10125,7 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 10,
+  "v": 11,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Beschreibende Statistik",
   "beschr": "Häufigkeiten und Histogramm, Mittelwert und Median, Standardabweichung, Boxplot (WS 1.1 bis 1.4).",
@@ -10133,7 +10133,84 @@
    {
     "typ": "text",
     "titel": "Häufigkeiten und Histogramm",
-    "text": "**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**\n\n[[Bild umfrage-diagramme]]\n\n[[Klick]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nMesswerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**\n\n| Klasse | H | [[+]] Höhe der Säule |\n| [10; 20[ | 5 | 5 : 10 = 0,5 |\n| [20; 30[ | 7 | 7 : 10 = 0,7 |\n| [40; 60[ | 3 | 3 : 20 = 0,15 |\n\n[[Klick]]\n\n> **Häufigkeiten**\n> ~ relative Häufigkeit h = [[H | n]]\n> ~ Winkel im Kreisdiagramm = h · 360°\n> **Histogramm:** Die **Fläche** der Säule ist die Häufigkeit H.\n> ~ Höhe = [[H | Klassenbreite]]"
+    "text": "**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**\n\n[[Bild umfrage-diagramme]]\n\n[[Klick]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nMesswerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**\n\n[[Grafik 1]]\n\n| Klasse | H | [[+]] Höhe der Säule |\n| [10; 20[ | 5 | 5 : 10 = 0,5 |\n| [20; 30[ | 9 | 9 : 10 = 0,9 |\n| [30; 50[ | 6 | 6 : 20 = 0,3 |\n\n[[Klick]]\n\n> **Häufigkeiten**\n> ~ relative Häufigkeit h = [[H | n]]\n> | Diagramm | Formel | Zeichnung |\n> | Kreisdiagramm | α = h · 360° | [[Skizze m8-fo-kreis]] |\n> | Histogramm | Höhe = [[H | b]] | [[Skizze m8-fo-histo]] |\n> Im Histogramm ist die **Fläche** der Säule die Häufigkeit H, b ist die Klassenbreite.",
+    "graphs": [
+     {
+      "x": "Fahrzeit in Minuten",
+      "y": "Personen pro Minute",
+      "xmin": 0,
+      "xmax": 60,
+      "ymin": 0,
+      "ymax": 1,
+      "xstep": 10,
+      "ystep": 0.1,
+      "neben": true,
+      "kurven": [
+       {
+        "p": [
+         [
+          10,
+          0
+         ],
+         [
+          10,
+          0.5
+         ],
+         [
+          20,
+          0.5
+         ],
+         [
+          20,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          20,
+          0.5
+         ],
+         [
+          20,
+          0.9
+         ],
+         [
+          30,
+          0.9
+         ],
+         [
+          30,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          30,
+          0.3
+         ],
+         [
+          50,
+          0.3
+         ],
+         [
+          50,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -10145,7 +10222,7 @@
    {
     "typ": "text",
     "titel": "Mittelwert, Median und Modus",
-    "text": "Fünf Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**\n\n[[Klick]]\n\n~ arithmetisches Mittel: x̄ = [[20 600 | 5]] = 4 120 €\n~~\n~ Median: 2 200 €\n\nDer Median passt besser. Das hohe Einkommen zieht das arithmetische Mittel nach oben, der Median ändert sich dadurch nicht.\n\n> **Zentralmaße**\n> | Kennzahl | Bedeutung |\n> | Mittel x̄ | [[Summe aller Werte | Anzahl n]] |\n> | Median | Mitte der geordneten Liste |\n> | Modus | häufigster Wert |\n> ~ Summe aller Werte = n · x̄"
+    "text": "Fünf Personen verdienen 1 500 €, 2 000 €, 2 500 €, 3 000 € und 11 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**\n\n[[Bild m8-ausreisser]]\n\n[[Klick]]\n\n~ x̄ = [[20 000 | 5]] = 4 000 €\n~~\n~ Median = 2 500 €\n\nDer Median passt besser. Das hohe Einkommen zieht das arithmetische Mittel nach oben, der Median ändert sich dadurch nicht.\n\n> **Zentralmaße**\n> | Kennzahl | Bedeutung |\n> | Mittel x̄ | [[Summe aller Werte | Anzahl n]] |\n> | Median | Mitte der geordneten Liste |\n> | Modus | häufigster Wert |\n> ~ Summe aller Werte = n · x̄"
    },
    {
     "typ": "text",
@@ -10156,27 +10233,27 @@
     "typ": "aufgaben",
     "titel": "Anwenden: Kennzahlen",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-mt-mittel-neu"
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-median-t",
+     "m8-ws-stb"
     ]
    },
    {
     "typ": "text",
     "titel": "Boxplot",
-    "text": "[[Bild boxvergleich]]\n\n**Kann man das aus den Boxplots ablesen?**\n\n| Aussage | [[+]] ablesbar? |\n| Im Winter braucht mindestens die Hälfte 30 min oder länger. | ja, der Median ist 30 min |\n| Der Quartils­abstand ist im Winter größer. | ja, 20 min statt 16 min |\n| Im Winter brauchen alle länger als im Herbst. | nein, einzelne Personen sieht man nicht |\n| Im Herbst ist das arithmetische Mittel 24,5 min. | nein, 24,5 min ist der Median |\n\n[[Klick]]\n\n> **Boxplot**\n> zeigt Minimum, q₁, Median, q₃ und Maximum.\n> In jedem der vier Teile liegt etwa ein Viertel der Werte.\n> ~ Spannweite = Maximum − Minimum\n> ~ Quartilsabstand = q₃ − q₁"
+    "text": "[[Bild boxvergleich]]\n\n**Kann man das aus den Boxplots ablesen?**\n\n| Aussage | [[+]] ablesbar? |\n| Im Winter braucht mindestens die Hälfte 30 min oder länger. | ja, der Median ist 30 min |\n| Der Quartils­abstand ist im Winter größer. | ja, 20 min statt 16 min |\n| Im Winter brauchen alle länger als im Herbst. | nein, einzelne Personen sieht man nicht |\n| Im Herbst ist das arithmetische Mittel 24,5 min. | nein, 24,5 min ist der Median |\n\n[[Klick]]\n\n> **Boxplot**\n> ~~\n> In jedem der vier Teile liegt etwa ein Viertel der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁\n> ~~\n> [[Skizze m8-box]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Boxplot",
     "aufgaben": [
-     "m8-ws-boxplot"
+     "m8-ws-mt-boxvergleich"
     ]
    },
    {
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-mt-boxvergleich",
      "m8-ws-mt-t2-akkus"
     ]
    }
@@ -10185,7 +10262,7 @@
  {
   "id": "v-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 3,
+  "v": 4,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert, Bernoulli-Formel (WS 2, WS 3.1 bis 3.3).",
@@ -10193,13 +10270,14 @@
    {
     "typ": "text",
     "titel": "Baumdiagramm und Gegenereignis",
-    "text": "In einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7\n\n[[Klick]]\n\n> **Wahrscheinlichkeit**\n> **Laplace:** Alle Ausgänge sind gleich wahrscheinlich.\n> ~ P(E) = [[Anzahl der günstigen Ausgänge | Anzahl aller Ausgänge]]\n> **Pfadregeln:** entlang eines Pfades multiplizieren, mehrere Pfade addieren\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)\n> **Viele Versuche:** Die relative Häufigkeit pendelt sich bei der Wahrscheinlichkeit ein."
+    "text": "> **Wahrscheinlichkeit**\n> | Regel | Formel | Zeichnung |\n> | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |\n> | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |\n> | mehrere Pfade | Wahrscheinlichkeiten addieren | [[Skizze m8-fo-pfade]] |\n> | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |\n> **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.\n\n[[Klick]]\n\nIn einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Gegenereignis",
     "aufgaben": [
-     "m8-ws-gegen"
+     "m8-ws-ereignis-zuord",
+     "m8-ws-ziehen-n"
     ]
    },
    {
@@ -10222,7 +10300,7 @@
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen."
+    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze zv-le]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze zv-ge]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze zv-von]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |"
    },
    {
     "typ": "aufgaben",
@@ -10236,7 +10314,7 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-binom-param",
+     "m8-ws-binom-diagramm",
      "m8-ws-mt-t2-kontrolle"
     ]
    }

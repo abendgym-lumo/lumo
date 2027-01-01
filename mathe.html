@@ -12471,6 +12471,15 @@ const BANK=[
 {id:'m8-an-mt-speicher-2aus5',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.1, AN 1.3',ti:'Wasserspeicher',text:'Das Wasservolumen in einem Speicher ist V(t) = t² − 20 · t + 500 (V in m³, t in Stunden, 0 ≤ t ≤ 10). Welche zwei Aussagen sind richtig?',opts:['Im Intervall [0; 4] nimmt das Volumen im Mittel um 16 m³ pro Stunde ab.','V′(4) = −12 bedeutet: Zum Zeitpunkt t = 4 nimmt das Volumen momentan um 12 m³ pro Stunde ab.','Die absolute Änderung im Intervall [0; 4] beträgt −16 m³.','Die relative Änderung im Intervall [0; 4] beträgt −16 %.','Nach 4 Stunden sind 12 m³ Wasser im Speicher.'],fb:['','','Die absolute Änderung ist V(4) − V(0) = 436 − 500 = −64 m³.','Die relative Änderung ist [[−64 | 500]] = −12,8 %.','V(4) = 436 m³. V′(4) ist eine Änderungsrate, kein Volumen.'],hint:'Achte auf die Einheiten: m³ ist ein Volumen, m³ pro Stunde eine Änderungsrate.',lsg:'V(0) = 500, V(4) = 436\nabsolute Änderung: −64 m³\nmittlere Änderungsrate: [[−64 | 4]] = −16 m³ pro Stunde\nV′(t) = 2 · t − 20, V′(4) = −12 m³ pro Stunde'},
 {id:'m8-an-mt-t2-oel',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.1, AN 1.3, AN 2.1',ti:'Ölteppich (Typ 2)',text:'Nach einem Unfall breitet sich ein Ölteppich auf dem Meer aus. Seine Fläche ist A(t) = 0,4 · t² + 2 · t (A in km², t in Tagen nach dem Unfall). Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die mittlere Änderungsrate von A im Intervall [0; 5] in km² pro Tag.',f:'4',lsg:'A(0) = 0, A(5) = 0,4 · 25 + 10 = 20\n[[20 − 0 | 5 − 0]] = 4\nIm Mittel wächst die Fläche um 4 km² pro Tag.',err:[['20','20 km² ist die absolute Änderung. Dividiere durch die 5 Tage.']],pkt:1,u:'',tol:0.002},{text:'Berechne A′(5).',f:'6',lsg:'A′(t) = 0,8 · t + 2\nA′(5) = 4 + 2 = 6',err:[['4','Das ist die mittlere Änderungsrate in [0; 5]. A′(5) ist die momentane Änderungsrate.']],pkt:1,u:'',tol:0.002},{typ:'mc',text:'Was bedeutet A′(5) = 6 im Kontext?',opts:['5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.','5 Tage nach dem Unfall ist der Ölteppich 6 km² groß.','In den ersten 5 Tagen wächst die Fläche um 6 km².','In den ersten 5 Tagen wächst die Fläche im Mittel um 6 km² pro Tag.','6 Tage nach dem Unfall ist der Ölteppich 5 km² groß.'],fb:['','A(5) = 20 km². A′(5) ist eine Änderungsrate.','Der Zuwachs in den ersten 5 Tagen ist A(5) − A(0) = 20 km².','Die mittlere Änderungsrate in [0; 5] ist 4 km² pro Tag.','Hier sind Zeit und Fläche vertauscht.'],lsg:'Einheit: km² pro Tag\nA′(5) = 6: 5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.',pkt:1},{text:'Berechne den Zeitpunkt, zu dem die momentane Änderungsrate gleich der mittleren Änderungsrate im Intervall [0; 10] ist.',f:'5',lsg:'mittlere Änderungsrate: [[A(10) − A(0) | 10]] = [[40 + 20 | 10]] = 6\nA′(t) = 0,8 · t + 2 = 6\nt = 5\n5 Tage nach dem Unfall.',err:[['6','6 km² pro Tag ist die Änderungsrate. Gesucht ist der Zeitpunkt t mit A′(t) = 6.']],pkt:1,u:'',tol:0.002},{typ:'luecke',text:'Vom 5. bis zum 10. Tag nach dem Unfall beträgt die absolute Änderung der Fläche {{40 km²|60 km²|8 km²}} und die relative Änderung {{200 %|300 %|67 %}}.',lsg:'A(5) = 20, A(10) = 60\nabsolute Änderung: 60 − 20 = 40 km²\nrelative Änderung: [[40 | 20]] = 2 = 200 %',pkt:1}],hint:'Mittlere Änderungsrate: Differenzenquotient. Momentane Änderungsrate: Ableitung. Relative Änderung: durch den Anfangswert dividieren.',lsg:''},
 {id:'m8-an-poly3-punkte',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Hochpunkt und Tiefpunkt bekannt',text:'Der Graph einer Polynomfunktion f vom Grad 3 hat den Hochpunkt H = (−2 | 5) und den Tiefpunkt T = (4 | −1). Welche zwei Aussagen sind richtig?',opts:['f hat an der Stelle x = 1 eine Wendestelle.','f hat genau drei Nullstellen.','f ist im Intervall [−2; 4] durchgehend linksgekrümmt.','f ist für x > 4 streng monoton fallend.','f′(1) = 0'],fb:['','','Beim Hochpunkt ist der Graph rechtsgekrümmt, beim Tiefpunkt linksgekrümmt. Dazwischen wechselt die Krümmung.','Nach dem Tiefpunkt steigt der Graph.','Bei x = 1 liegt die Wendestelle, dort fällt der Graph. Waagrecht ist die Tangente nur bei −2 und 4.'],hint:'Mach eine Skizze mit H und T. Bei Grad 3 liegt der Wendepunkt genau in der Mitte zwischen H und T.',lsg:'Die Wendestelle liegt in der Mitte zwischen −2 und 4, also bei x = 1.\nH liegt über der x-Achse, T darunter: je eine Nullstelle vor H, zwischen H und T und nach T, also drei.'},
+{id:'m8-ws-median-t',typ:'tabelle',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Median bekannt, Wert gesucht',text:'Sechs Läufe über dieselbe Strecke dauern 310 s, 325 s, 348 s, 371 s, 402 s und t Sekunden. Der Median aller sechs Zeiten ist 355 s. Berechne t.',formel:true,fluss:true,platz:24,tab:[['t =','?362','s']],gen:0,
+ fe:{0:[['355','Bei sechs Werten ist der Median das Mittel der beiden mittleren Werte.'],['339','Die mittleren Werte sind hier 348 und t, nicht 371 und t.'],['374','Das ist das arithmetische Mittel aller sechs Werte gleich 355. Gegeben ist der Median.']]},
+ hint:'Bei einer geraden Anzahl ist der Median das Mittel der beiden mittleren Werte.',lsg:'Der Median 355 liegt zwischen 348 und 371. Die beiden mittleren Werte müssen also 348 und t sein.\n[[348 + t | 2]] = 355\n348 + t = 710\nt = 362\nProbe: 310, 325, 348, 362, 371, 402 ist geordnet ✓'},
+{id:'m8-ws-stb',typ:'zuord',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.3',ti:'Stängel-Blatt-Diagramm',text:'Das Stängel-Blatt-Diagramm zeigt das Alter von neun Personen in einem Kurs. Der Stängel gibt die Zehner an, die Blätter die Einer.\n| Stängel | Blätter |\n| 1 | 8 9 |\n| 2 | 1 1 4 7 |\n| 3 | 0 5 |\n| 4 | 8 |\nOrdne den beiden Werten jeweils die passende Kennzahl aus A bis D zu.',paare:[['24','Median'],['30','Spannweite']],extra:['arithmetisches Mittel','Modus'],hint:'Schreib die neun Werte als geordnete Liste auf.',lsg:'geordnete Liste: 18, 19, 21, 21, 24, 27, 30, 35, 48\nMedian: der 5. von 9 Werten, also 24\nSpannweite: 48 − 18 = 30\nModus: 21\narithmetisches Mittel: [[243 | 9]] = 27'},
+{id:'m8-ws-ereignis-zuord',typ:'zuord',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 2.3, WS 3.2',ti:'Freiwürfe',text:'Mira trifft beim Basketball jeden Freiwurf unabhängig von den anderen mit der Wahrscheinlichkeit 0,7. Sie wirft n-mal (n > 2). Ordne den beiden Wahrscheinlichkeiten jeweils das passende Ereignis aus A bis D zu.',paare:[['1 − 0,7ⁿ','Mira trifft mindestens einmal nicht.'],['1 − 0,3ⁿ','Mira trifft mindestens einmal.']],extra:['Mira trifft kein einziges Mal.','Mira trifft jedes Mal.'],hint:'Überleg zuerst, was 0,7ⁿ und 0,3ⁿ bedeuten. „1 −“ ist das Gegenereignis.',lsg:'0,7ⁿ: Mira trifft jedes Mal. Das Gegenereignis ist „mindestens einmal nicht“.\n0,3ⁿ: Mira trifft kein einziges Mal. Das Gegenereignis ist „mindestens einmal“.'},
+{id:'m8-ws-ziehen-n',typ:'tabelle',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Pralinen',text:'In einer Schachtel sind n Pralinen, genau 4 davon mit Nuss. Jemand nimmt zufällig zwei Pralinen. Stell mithilfe von n einen Ausdruck für die Wahrscheinlichkeit auf, dass beide mit Nuss sind.',formel:true,fluss:true,platz:24,tab:[['P =','?T:n:12/(n*(n-1))§[[4 | n]] · [[3 | n − 1]]']],gen:0,
+ fe:{0:[['16/n^2','Die erste Praline kommt nicht zurück. Beim zweiten Mal sind nur noch 3 mit Nuss unter n − 1 Pralinen.'],['12/n^2','Beim zweiten Mal sind nur noch n − 1 Pralinen in der Schachtel.'],['4/n+3/(n-1)','Entlang eines Pfades wird multipliziert, nicht addiert.'],['4/n','Das ist nur die Wahrscheinlichkeit für die erste Praline.']]},
+ hint:'Zeichne den Pfad „Nuss, Nuss“. Wie viele Pralinen sind beim zweiten Mal noch da?',lsg:'erste Praline mit Nuss: [[4 | n]]\nzweite Praline mit Nuss: [[3 | n − 1]]\nEntlang des Pfades multiplizieren: P = [[4 | n]] · [[3 | n − 1]] = [[12 | n · (n − 1)]]'},
+{id:'m8-ws-binom-diagramm',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Diagramm einer Binomialverteilung',text:'X ist binomialverteilt mit n = 20 und der Erfolgswahrscheinlichkeit p. Die Abbildung zeigt die Wahrscheinlichkeiten P(X = k). Welche zwei Aussagen sind richtig?',graph:{x:'k',y:'P(X = k)',xmin:-0.5,xmax:20,ymin:0,ymax:0.2,xstep:1,ystep:0.05,kurven:[{stab:true,p:[[0,0.0008],[1,0.0068],[2,0.0278],[3,0.0716],[4,0.1304],[5,0.1789],[6,0.1916],[7,0.1643],[8,0.1144],[9,0.0654],[10,0.0308],[11,0.0120],[12,0.0039],[13,0.0010],[14,0.0002]]}]},opts:['p < 0,5','1 − P(X ≤ 9) < 0,5','E(X) = 10','P(2 ≤ X ≤ 10) = 1','P(X = 4) > P(X = 7)'],fb:['','','Der Erwartungswert liegt beim höchsten Stab, hier bei 6.','Auch kleinere und größere Werte sind möglich, nur sehr unwahrscheinlich. Die Summe ist etwas kleiner als 1.','Der Stab bei 7 ist höher als der Stab bei 4.'],hint:'Der höchste Stab steht beim Erwartungswert n · p.',lsg:'Der höchste Stab steht bei k = 6, also ist n · p etwa 6 und p etwa 0,3 < 0,5.\n1 − P(X ≤ 9) = P(X ≥ 10): Diese Stäbe rechts sind zusammen viel kleiner als 0,5.'},
 {id:'m8-an-stamm-xmax',typ:'tabelle',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.1',ti:'Stammfunktion am Graphen',text:'Abgebildet ist der Graph einer quadratischen Funktion f. F ist eine Stammfunktion von f. Gib die Maximumstelle und die Wendestelle von F an.',graph:{x:'x',y:'f(x)',xmin:-3,xmax:5,ymin:-3,ymax:6,xstep:1,ystep:1,kurven:[{name:'f',f:'0.5*x^2-x-1.5',von:-2.8,bis:4.8}]},formel:true,fluss:true,platz:24,tab:[['Maximumstelle von F:','?−1'],['Wendestelle von F:','?1']],gen:0,
  fe:{0:[['3','Bei x = 3 wechselt f von − nach +. Dort hat F ein Minimum.'],['1','Bei x = 1 hat f den Tiefpunkt. F hat dort eine Wendestelle.']],1:[['-1','Bei x = −1 ist f gleich 0. Dort hat F eine Extremstelle.'],['3','Bei x = 3 ist f gleich 0. Dort hat F eine Extremstelle.'],['-2','−2 ist der Funktionswert von f. Gesucht ist die Stelle x.']]},
  hint:'F′ = f. Maximumstelle von F: f wechselt von + nach −. Wendestelle von F: Extremstelle von f.',lsg:'f ist die Ableitung von F.\nBei x = −1 wechselt f von + nach −: F steigt zuerst und fällt danach, also Maximumstelle.\nBei x = 1 hat f eine Extremstelle: F hat dort eine Wendestelle.'},
@@ -23226,7 +23235,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 10,
+  "v": 11,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Beschreibende Statistik",
   "beschr": "Häufigkeiten und Histogramm, Mittelwert und Median, Standardabweichung, Boxplot (WS 1.1 bis 1.4).",
@@ -23234,7 +23243,84 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Häufigkeiten und Histogramm",
-    "text": "**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**\n\n[[Bild umfrage-diagramme]]\n\n[[Klick]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nMesswerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**\n\n| Klasse | H | [[+]] Höhe der Säule |\n| [10; 20[ | 5 | 5 : 10 = 0,5 |\n| [20; 30[ | 7 | 7 : 10 = 0,7 |\n| [40; 60[ | 3 | 3 : 20 = 0,15 |\n\n[[Klick]]\n\n> **Häufigkeiten**\n> ~ relative Häufigkeit h = [[H | n]]\n> ~ Winkel im Kreisdiagramm = h · 360°\n> **Histogramm:** Die **Fläche** der Säule ist die Häufigkeit H.\n> ~ Höhe = [[H | Klassenbreite]]"
+    "text": "**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**\n\n[[Bild umfrage-diagramme]]\n\n[[Klick]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nMesswerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**\n\n[[Grafik 1]]\n\n| Klasse | H | [[+]] Höhe der Säule |\n| [10; 20[ | 5 | 5 : 10 = 0,5 |\n| [20; 30[ | 9 | 9 : 10 = 0,9 |\n| [30; 50[ | 6 | 6 : 20 = 0,3 |\n\n[[Klick]]\n\n> **Häufigkeiten**\n> ~ relative Häufigkeit h = [[H | n]]\n> | Diagramm | Formel | Zeichnung |\n> | Kreisdiagramm | α = h · 360° | [[Skizze m8-fo-kreis]] |\n> | Histogramm | Höhe = [[H | b]] | [[Skizze m8-fo-histo]] |\n> Im Histogramm ist die **Fläche** der Säule die Häufigkeit H, b ist die Klassenbreite.",
+    "graphs": [
+     {
+      "x": "Fahrzeit in Minuten",
+      "y": "Personen pro Minute",
+      "xmin": 0,
+      "xmax": 60,
+      "ymin": 0,
+      "ymax": 1,
+      "xstep": 10,
+      "ystep": 0.1,
+      "neben": true,
+      "kurven": [
+       {
+        "p": [
+         [
+          10,
+          0
+         ],
+         [
+          10,
+          0.5
+         ],
+         [
+          20,
+          0.5
+         ],
+         [
+          20,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          20,
+          0.5
+         ],
+         [
+          20,
+          0.9
+         ],
+         [
+          30,
+          0.9
+         ],
+         [
+          30,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          30,
+          0.3
+         ],
+         [
+          50,
+          0.3
+         ],
+         [
+          50,
+          0
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -23246,7 +23332,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Mittelwert, Median und Modus",
-    "text": "Fünf Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**\n\n[[Klick]]\n\n~ arithmetisches Mittel: x̄ = [[20 600 | 5]] = 4 120 €\n~~\n~ Median: 2 200 €\n\nDer Median passt besser. Das hohe Einkommen zieht das arithmetische Mittel nach oben, der Median ändert sich dadurch nicht.\n\n> **Zentralmaße**\n> | Kennzahl | Bedeutung |\n> | Mittel x̄ | [[Summe aller Werte | Anzahl n]] |\n> | Median | Mitte der geordneten Liste |\n> | Modus | häufigster Wert |\n> ~ Summe aller Werte = n · x̄"
+    "text": "Fünf Personen verdienen 1 500 €, 2 000 €, 2 500 €, 3 000 € und 11 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**\n\n[[Bild m8-ausreisser]]\n\n[[Klick]]\n\n~ x̄ = [[20 000 | 5]] = 4 000 €\n~~\n~ Median = 2 500 €\n\nDer Median passt besser. Das hohe Einkommen zieht das arithmetische Mittel nach oben, der Median ändert sich dadurch nicht.\n\n> **Zentralmaße**\n> | Kennzahl | Bedeutung |\n> | Mittel x̄ | [[Summe aller Werte | Anzahl n]] |\n> | Median | Mitte der geordneten Liste |\n> | Modus | häufigster Wert |\n> ~ Summe aller Werte = n · x̄"
    },
    {
     "typ": "text",
@@ -23257,27 +23343,27 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Anwenden: Kennzahlen",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-mt-mittel-neu"
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-median-t",
+     "m8-ws-stb"
     ]
    },
    {
     "typ": "text",
     "titel": "Boxplot",
-    "text": "[[Bild boxvergleich]]\n\n**Kann man das aus den Boxplots ablesen?**\n\n| Aussage | [[+]] ablesbar? |\n| Im Winter braucht mindestens die Hälfte 30 min oder länger. | ja, der Median ist 30 min |\n| Der Quartils­abstand ist im Winter größer. | ja, 20 min statt 16 min |\n| Im Winter brauchen alle länger als im Herbst. | nein, einzelne Personen sieht man nicht |\n| Im Herbst ist das arithmetische Mittel 24,5 min. | nein, 24,5 min ist der Median |\n\n[[Klick]]\n\n> **Boxplot**\n> zeigt Minimum, q₁, Median, q₃ und Maximum.\n> In jedem der vier Teile liegt etwa ein Viertel der Werte.\n> ~ Spannweite = Maximum − Minimum\n> ~ Quartilsabstand = q₃ − q₁"
+    "text": "[[Bild boxvergleich]]\n\n**Kann man das aus den Boxplots ablesen?**\n\n| Aussage | [[+]] ablesbar? |\n| Im Winter braucht mindestens die Hälfte 30 min oder länger. | ja, der Median ist 30 min |\n| Der Quartils­abstand ist im Winter größer. | ja, 20 min statt 16 min |\n| Im Winter brauchen alle länger als im Herbst. | nein, einzelne Personen sieht man nicht |\n| Im Herbst ist das arithmetische Mittel 24,5 min. | nein, 24,5 min ist der Median |\n\n[[Klick]]\n\n> **Boxplot**\n> ~~\n> In jedem der vier Teile liegt etwa ein Viertel der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁\n> ~~\n> [[Skizze m8-box]]"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Boxplot",
     "aufgaben": [
-     "m8-ws-boxplot"
+     "m8-ws-mt-boxvergleich"
     ]
    },
    {
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-mt-boxvergleich",
      "m8-ws-mt-t2-akkus"
     ]
    }
@@ -23286,7 +23372,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 3,
+  "v": 4,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert, Bernoulli-Formel (WS 2, WS 3.1 bis 3.3).",
@@ -23294,13 +23380,14 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Baumdiagramm und Gegenereignis",
-    "text": "In einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7\n\n[[Klick]]\n\n> **Wahrscheinlichkeit**\n> **Laplace:** Alle Ausgänge sind gleich wahrscheinlich.\n> ~ P(E) = [[Anzahl der günstigen Ausgänge | Anzahl aller Ausgänge]]\n> **Pfadregeln:** entlang eines Pfades multiplizieren, mehrere Pfade addieren\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)\n> **Viele Versuche:** Die relative Häufigkeit pendelt sich bei der Wahrscheinlichkeit ein."
+    "text": "> **Wahrscheinlichkeit**\n> | Regel | Formel | Zeichnung |\n> | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |\n> | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |\n> | mehrere Pfade | Wahrscheinlichkeiten addieren | [[Skizze m8-fo-pfade]] |\n> | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |\n> **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.\n\n[[Klick]]\n\nIn einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**\n\n[[Klick]]\n\n[[Bild m8-ziehen]]\n\n~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3\n~~\n~ P(mindestens eine blaue) = 1 − 0,3 = 0,7"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Gegenereignis",
     "aufgaben": [
-     "m8-ws-gegen"
+     "m8-ws-ereignis-zuord",
+     "m8-ws-ziehen-n"
     ]
    },
    {
@@ -23323,7 +23410,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**\n\n| gesucht | [[+]] Rechnung |\n| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |\n| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |\n| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen."
+    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze zv-le]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze zv-ge]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze zv-von]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |"
    },
    {
     "typ": "aufgaben",
@@ -23337,7 +23424,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-binom-param",
+     "m8-ws-binom-diagramm",
      "m8-ws-mt-t2-kontrolle"
     ]
    }
@@ -23652,11 +23739,13 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 4,
+  "v": 5,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Beschreibende Statistik",
   "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-ws-kennzahl",
+   "m8-ws-boxplot",
    "m-stat-median",
    "m8-ws-mittel-median",
    "m8-ws-hue-boxplot-luecke",
@@ -23671,11 +23760,13 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 2,
+  "v": 3,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-ws-gegen",
+   "m8-ws-binom-param",
    "m8-ws-baum",
    "m8-ws-hue-laplace",
    "m8-ws-kc-erw",
@@ -34900,6 +34991,35 @@ BILDER['m8-sva']={w:376,h:170,mw:480,alt:'Pfeildiagramm mit drei Kästchen: Weg 
   const P=(a,c,k)=>{if(c-a<.005)return'';const p=[];for(let i=0;i<=30;i++){const x=a+(c-a)*i/30;p.push(f1(X(x))+','+f1(Y(q(x))))}return`<polygon points="${f1(X(a))},${f1(Y(0))} ${p.join(' ')} ${f1(X(c))},${f1(Y(0))}" fill="${k}" fill-opacity=".38"/>`},z=v=>((Math.abs(v)<.005?0:v).toFixed(2)).replace('.',',').replace('-','−');
   return g0.replace('<polyline',P(0,Math.min(b,1),'#c0392b')+(b>1?P(1,b,'#1e8449'):'')+'<polyline')+svgL(X(b),Y(0),X(b),Y(q(b)),'#333',2)+abPkt(X(b),Y(q(b)),'#333',5)+abT(X(.08),Y(3.35),'Integral: '+z(I),{s:19,a:'start',c:I<-.005?LF_R:'#222'})+abT(X(.08),Y(2.6),'Flächeninhalt: '+z(Af),{s:19,a:'start',c:LF_G})}}}
 /* patch612 Ende */
+/* patch613 Anfang */
+{const GR='#2ecc71',OR='#e67e22',V='#8e24aa',px=h=>h.replace(/<text([^>]*?) font-size="([\d.]+)(?:px)?"/g,'<text$1 style="font-size:$2px"');
+ const e=(n,h,alt,svg)=>BILDER['m8-fo-'+n]={w:104,h,mw:150,alt:'Formelskizze: '+alt,svg:()=>px(svg())};
+ e('kreis',74,'Kreisdiagramm, ein Sektor mit dem Winkel α ist gefärbt.',()=>{const c=[52,37],r=32,w=t=>[f1(c[0]+r*Math.cos(t)),f1(c[1]-r*Math.sin(t))],a=w(0),b=w(1.9),q=t=>[f1(c[0]+13*Math.cos(t)),f1(c[1]-13*Math.sin(t))],m=q(0),n=q(1.9);
+  return`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#eef2f7" stroke="#555" stroke-width="1.6"/><path d="M${c} L${a} A${r} ${r} 0 0 0 ${b} Z" fill="${GR}" fill-opacity=".6" stroke="#555" stroke-width="1.6"/><path d="M${m} A13 13 0 0 0 ${n}" fill="none" stroke="#222" stroke-width="1.6"/>`+abT(c[0]+13,c[1]-13,'α',{s:16})});
+ e('histo',74,'Histogramm: eine schmale hohe und eine breite niedrige Säule. In der zweiten steht H, die Breite ist mit b beschriftet.',()=>`<rect x="14" y="10" width="26" height="42" fill="${GR}" fill-opacity=".5" stroke="#1e8449" stroke-width="1.6"/><rect x="40" y="26" width="52" height="26" fill="${OR}" fill-opacity=".45" stroke="#a04000" stroke-width="1.6"/>`+svgL(6,52,100,52,'#444',1.8)+abT(66,45,'H',{s:16})+`<path d="M41 57 v5 h50 v-5" fill="none" stroke="#444" stroke-width="1.3"/>`+abT(66,73,'b',{s:14}));
+ /* allgemeiner Boxplot */
+ BILDER['m8-box']={w:330,h:150,mw:330,alt:'Allgemeiner Boxplot mit Minimum, q₁, Median, q₃ und Maximum. In jedem der vier Teile stehen 25 %. Darunter der Quartilsabstand von q₁ bis q₃ und die Spannweite vom Minimum bis zum Maximum.',svg:()=>{const P=[20,104,158,232,312],y=56,h=22,
+   kl=(a,b,yy,t,c)=>svgL(a,yy,b,yy,c,2)+svgL(a,yy-5,a,yy+5,c,2)+svgL(b,yy-5,b,yy+5,c,2)+abT((a+b)/2,yy+17,t,{s:14,c});
+  return px(`<rect x="${P[1]}" y="${y-h}" width="${P[3]-P[1]}" height="${2*h}" fill="#d6eaf8" stroke="${LF_B}" stroke-width="2.4"/>`+svgL(P[0],y,P[1],y,LF_B,2.4)+svgL(P[3],y,P[4],y,LF_B,2.4)+svgL(P[0],y-11,P[0],y+11,LF_B,2.4)+svgL(P[4],y-11,P[4],y+11,LF_B,2.4)+svgL(P[2],y-h,P[2],y+h,LF_R,3.2)
+   +['Min','q₁','Median','q₃','Max'].map((t,i)=>abT(P[i]+(i===0?4:i===4?-4:0),i===0||i===4?y-18:y-h-9,t,{s:15,c:i===2?LF_R:'#222'})).join('')+[0,1,2,3].map(i=>abT((P[i]+P[i+1])/2,i===0||i===3?y+18:y+5,'25 %',{s:13,c:'#555'})).join('')+kl(P[1],P[3],y+h+13,'Quartilsabstand',LF_G)+kl(P[0],P[4],y+h+48,'Spannweite',V)).replace(/^/,'')}};
+ /* Mittel und Median: v = fünfter Wert in 1 000 € */
+ const bild=v=>{const X=x=>24+x*25,y=78,m=(9+v)/5,W=[1.5,2,2.5,3,v];let s=exPfeil(12,y,326,y,'#333',1.6);for(let i=0;i<=11;i++)s+=svgL(X(i),y-4,X(i),y+4,'#333',1.3)+(i%2?'':abT(X(i),y+20,String(i),{s:13}));
+  s+=abT(326,y+37,'Einkommen in 1 000 €',{s:13,a:'end'})+svgL(X(2.5),y-2,X(2.5),34,LF_G,2.4)+abT(X(2.5)-5,28,'Median 2,5',{s:15,c:LF_G,a:m-2.5<2.4?'end':'middle'}).replace('text-anchor="end"','text-anchor="end"')+svgL(X(m),y-2,X(m),46,LF_R,2.4,'5 3')+abT(X(m)+5,44,'x̄ = '+(Math.round(m*10)/10).toFixed(1).replace('.',','),{s:15,c:LF_R,a:'start'});
+  return px(s+W.map((w,i)=>abPkt(X(w),y,i===4?'#d35400':LF_B,6.5)).join(''))};
+ const w=klWeg([[3.5,900,3200],[11,1900]]);
+ KLICK.ausreisser={unter:'Ein Wert wird immer größer: Das Mittel wandert mit, der Median bleibt.',ges:w.ges,halte:w.halte,bild(ms){return bild(w.f(ms).v)}};
+ BILDER['m8-ausreisser']={w:336,h:122,mw:420,alt:'Fünf Einkommen auf einer Zahlengeraden: 1 500 €, 2 000 €, 2 500 €, 3 000 € und weit rechts 11 000 €. Der Median liegt bei 2 500 €, das arithmetische Mittel bei 4 000 €.',svg:()=>bild(11),kl:'ausreisser'}}
+/* patch613 Ende */
+/* patch614 Anfang */
+{const px=h=>h.replace(/<text([^>]*?) font-size="([\d.]+)(?:px)?"/g,'<text$1 style="font-size:$2px"'),
+  e=(n,h,alt,svg)=>BILDER['m8-fo-'+n]={w:104,h,mw:150,alt:'Formelskizze: '+alt,svg:()=>px(svg())},
+  L=(a,b,on)=>svgL(a[0],a[1],b[0],b[1],on||'#b8bec9',on?3:1.6),K=(p,on)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${on||'#b8bec9'}"/>`,
+  R=[52,6],l=[26,32],r=[78,32],U=[[11,60],[41,60],[63,60],[93,60]];
+ e('laplace',44,'Von sechs gleich großen Feldern sind zwei grün.',()=>[0,1,2,3,4,5].map(i=>`<rect x="${8+(i%3)*30}" y="${3+Math.floor(i/3)*20}" width="28" height="18" rx="2" fill="${i===0||i===4?'#58d68d':'#eef2f7'}" stroke="#555" stroke-width="1.3"/>`).join(''));
+ e('pfad',68,'Baumdiagramm, ein Pfad mit p₁ und p₂ ist hervorgehoben.',()=>L(R,r)+L(l,U[1])+L(r,U[2])+L(r,U[3])+L(R,l,LF_G)+L(l,U[0],LF_G)+[r,U[1],U[2],U[3]].map(p=>K(p)).join('')+[R,l,U[0]].map(p=>K(p,LF_G)).join('')+abT(28,17,'p₁',{s:14,c:LF_G,a:'end'})+abT(11,48,'p₂',{s:14,c:LF_G,a:'end'}).replace('x="11.0"','x="15"').replace('x="11"','x="15"'));
+ e('pfade',68,'Baumdiagramm, zwei Pfade sind hervorgehoben.',()=>L(l,U[0])+L(r,U[3])+L(R,l,LF_G)+L(l,U[1],LF_G)+L(R,r,LF_R)+L(r,U[2],LF_R)+[U[0],U[3]].map(p=>K(p)).join('')+[l,U[1]].map(p=>K(p,LF_G)).join('')+[r,U[2]].map(p=>K(p,LF_R)).join('')+K(R,'#333')+abT(52,65,'+',{s:16}));
+ e('gegen',44,'Ein Balken mit der Länge 1 besteht aus keinmal und mindestens einmal.',()=>`<rect x="4" y="6" width="30" height="20" fill="#d5dae3" stroke="#555" stroke-width="1.3"/><rect x="34" y="6" width="66" height="20" fill="#58d68d" stroke="#555" stroke-width="1.3"/>`+abT(19,21,'0',{s:14})+abT(67,21,'≥ 1',{s:14})+`<path d="M4 30 v4 h96 v-4" fill="none" stroke="#444" stroke-width="1.3"/>`+abT(52,43,'1',{s:13}))}
+/* patch614 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};

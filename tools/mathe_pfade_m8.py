@@ -1528,6 +1528,8 @@ PFAD('integral', 'Integral',
       'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=10, pkv=4)
 
 # ---------------------------------------------------------------- 12 Beschreibende Statistik
+g_hi = {'x': 'Fahrzeit in Minuten', 'y': 'Personen pro Minute', 'xmin': 0, 'xmax': 60, 'ymin': 0, 'ymax': 1, 'xstep': 10, 'ystep': 0.1, 'neben': True,
+        'kurven': [{'p': [[10, 0], [10, 0.5], [20, 0.5], [20, 0]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[20, 0.5], [20, 0.9], [30, 0.9], [30, 0]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[30, 0.3], [50, 0.3], [50, 0]], 'farbe': '#1f4e9e', 'strich': ''}]}
 T('Häufigkeiten und Histogramm', """**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**
 
 [[Bild umfrage-diagramme]]
@@ -1542,28 +1544,33 @@ T('Häufigkeiten und Histogramm', """**7 von 20 Studierenden kommen mit dem Bus.
 
 Messwerte wie Fahrzeiten fasst man zu **Klassen** zusammen. **Wie hoch sind die Säulen im Histogramm?**
 
+[[Grafik 1]]
+
 | Klasse | H | [[+]] Höhe der Säule |
 | [10; 20[ | 5 | 5 : 10 = 0,5 |
-| [20; 30[ | 7 | 7 : 10 = 0,7 |
-| [40; 60[ | 3 | 3 : 20 = 0,15 |
+| [20; 30[ | 9 | 9 : 10 = 0,9 |
+| [30; 50[ | 6 | 6 : 20 = 0,3 |
 
 [[Klick]]
 
 > **Häufigkeiten**
 > ~ relative Häufigkeit h = [[H | n]]
-> ~ Winkel im Kreisdiagramm = h · 360°
-> **Histogramm:** Die **Fläche** der Säule ist die Häufigkeit H.
-> ~ Höhe = [[H | Klassenbreite]]""")
+> | Diagramm | Formel | Zeichnung |
+> | Kreisdiagramm | α = h · 360° | [[Skizze m8-fo-kreis]] |
+> | Histogramm | Höhe = [[H | b]] | [[Skizze m8-fo-histo]] |
+> Im Histogramm ist die **Fläche** der Säule die Häufigkeit H, b ist die Klassenbreite.""", [g_hi])
 
 A('Anwenden: Histogramm', ['m8-ws-pk-histo'])
 
-T('Mittelwert, Median und Modus', """Fünf Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**
+T('Mittelwert, Median und Modus', """Fünf Personen verdienen 1 500 €, 2 000 €, 2 500 €, 3 000 € und 11 000 €. **Beschreibt das arithmetische Mittel oder der Median die Gruppe besser?**
+
+[[Bild m8-ausreisser]]
 
 [[Klick]]
 
-~ arithmetisches Mittel: x̄ = [[20 600 | 5]] = 4 120 €
+~ x̄ = [[20 000 | 5]] = 4 000 €
 ~~
-~ Median: 2 200 €
+~ Median = 2 500 €
 
 Der Median passt besser. Das hohe Einkommen zieht das arithmetische Mittel nach oben, der Median ändert sich dadurch nicht.
 
@@ -1605,7 +1612,7 @@ Die Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei
 > | s | Standardabweichung(w) | stDevPop(w) |
 > Ergebnis: x̄ = 20, Median 20, s ≈ 1,41""")
 
-A('Anwenden: Kennzahlen', ['m8-ws-kennzahl', 'm8-ws-mt-mittel-neu'])
+A('Anwenden: Kennzahlen', ['m8-ws-mt-mittel-neu', 'm8-ws-median-t', 'm8-ws-stb'])
 
 T('Boxplot', """[[Bild boxvergleich]]
 
@@ -1620,20 +1627,32 @@ T('Boxplot', """[[Bild boxvergleich]]
 [[Klick]]
 
 > **Boxplot**
-> zeigt Minimum, q₁, Median, q₃ und Maximum.
+> ~~
 > In jedem der vier Teile liegt etwa ein Viertel der Werte.
-> ~ Spannweite = Maximum − Minimum
-> ~ Quartilsabstand = q₃ − q₁""")
+> ~ Spannweite = Max − Min
+> ~ Quartilsabstand = q₃ − q₁
+> ~~
+> [[Skizze m8-box]]""")
 
-A('Anwenden: Boxplot', ['m8-ws-boxplot'])
-A(MT, ['m8-ws-mt-boxvergleich', 'm8-ws-mt-t2-akkus'])
+A('Anwenden: Boxplot', ['m8-ws-mt-boxvergleich'])
+A(MT, ['m8-ws-mt-t2-akkus'])
 PFAD('statistik', 'Beschreibende Statistik',
      'Häufigkeiten und Histogramm, Mittelwert und Median, Standardabweichung, Boxplot (WS 1.1 bis 1.4).',
-     ['m-stat-median', 'm8-ws-mittel-median', 'm8-ws-hue-boxplot-luecke', 'm8-ws-tr-lauf', 'm8-ws-pk-fehlend', 'm8-ws-pk-streuung', 'm8-ws-tr-verspaetung',
-      'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=10, pkv=4)
+     ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm-stat-median', 'm8-ws-mittel-median', 'm8-ws-hue-boxplot-luecke', 'm8-ws-tr-lauf', 'm8-ws-pk-fehlend', 'm8-ws-pk-streuung', 'm8-ws-tr-verspaetung',
+      'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=11, pkv=5)
 
 # ---------------------------------------------------------------- 13 Wahrscheinlichkeit und Binomialverteilung
-T('Baumdiagramm und Gegenereignis', """In einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**
+T('Baumdiagramm und Gegenereignis', """> **Wahrscheinlichkeit**
+> | Regel | Formel | Zeichnung |
+> | Laplace | [[günstige Ausgänge | alle Ausgänge]] | [[Skizze m8-fo-laplace]] |
+> | ein Pfad | p₁ · p₂ | [[Skizze m8-fo-pfad]] |
+> | mehrere Pfade | Wahrscheinlichkeiten addieren | [[Skizze m8-fo-pfade]] |
+> | mindestens einmal | 1 − P(keinmal) | [[Skizze m8-fo-gegen]] |
+> **Viele Versuche:** Die relative Häufigkeit ist ein Schätzwert für die Wahrscheinlichkeit.
+
+[[Klick]]
+
+In einem Säckchen sind 3 rote und 2 blaue Kugeln. Man zieht zweimal ohne Zurücklegen. **Wie wahrscheinlich sind zwei rote Kugeln? Und wie wahrscheinlich ist mindestens eine blaue?**
 
 [[Klick]]
 
@@ -1641,19 +1660,9 @@ T('Baumdiagramm und Gegenereignis', """In einem Säckchen sind 3 rote und 2 blau
 
 ~ P(rot, rot) = [[3 | 5]] · [[2 | 4]] = [[6 | 20]] = 0,3
 ~~
-~ P(mindestens eine blaue) = 1 − 0,3 = 0,7
+~ P(mindestens eine blaue) = 1 − 0,3 = 0,7""")
 
-[[Klick]]
-
-> **Wahrscheinlichkeit**
-> **Laplace:** Alle Ausgänge sind gleich wahrscheinlich.
-> ~ P(E) = [[Anzahl der günstigen Ausgänge | Anzahl aller Ausgänge]]
-> **Pfadregeln:** entlang eines Pfades multiplizieren, mehrere Pfade addieren
-> **Gegenereignis:**
-> ~ P(mindestens einmal) = 1 − P(keinmal)
-> **Viele Versuche:** Die relative Häufigkeit pendelt sich bei der Wahrscheinlichkeit ein.""")
-
-A('Anwenden: Gegenereignis', ['m8-ws-gegen'])
+A('Anwenden: Gegenereignis', ['m8-ws-ereignis-zuord', 'm8-ws-ziehen-n'])
 
 T('Zufallsvariable und Erwartungswert', """Eine Runde an diesem Glücksrad kostet 2 € Einsatz. X ist die Auszahlung in Euro. **Ist das Spiel fair?**
 
@@ -1713,12 +1722,31 @@ Die Standardabweichung ist √(10 · 0,25 · 0,75) ≈ 1,37.
 
 Simuliere viele Tests und vergleiche die Säulen mit der Formel.""")
 
-T('Höchstens, mindestens, wie oft?', """In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. X ist die Anzahl der Gutscheine. **Wie berechnet man die Wahrscheinlichkeiten?**
+T('Höchstens, mindestens, wie oft?', """> **Höchstens und mindestens**
+> | gesucht | Rechnung | Zeichnung |
+> | höchstens a | P(X ≤ a) | [[Skizze zv-le]] |
+> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze zv-ge]] |
+> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze zv-von]] |
+> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ
 
-| gesucht | [[+]] Rechnung |
-| höchstens 2 Gutscheine | P(X ≤ 2) ≈ 0,552 mit Technologie |
-| mindestens 3 Gutscheine | 1 − P(X ≤ 2) ≈ 0,448 |
-| mindestens 1 Gutschein | 1 − P(X = 0) = 1 − 0,7⁸ ≈ 0,942 |
+[[Klick]]
+
+In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**
+
+[[Klick]]
+
+~ P(X ≤ 2) ≈ 0,552
+~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448
+~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942
+
+[[Klick]]
+
+> **Technologie: Binomialverteilung**
+> | gesucht | GeoGebra CAS | TI-Nspire CAS |
+> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |
+> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |
+> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |
+> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.
 
 [[Klick]]
 
@@ -1738,20 +1766,16 @@ Bei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 P
 
 [[Klick]]
 
-> **Technologie: Binomialverteilung**
+> **Technologie: n gesucht**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |
-> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |
-> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |
-> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |
-> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.""")
+> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |""")
 
 A('Anwenden: Binomialverteilung', ['m6-b-term', 'm8-ws-binom-erw'])
-A(MT, ['m8-ws-binom-param', 'm8-ws-mt-t2-kontrolle'])
+A(MT, ['m8-ws-binom-diagramm', 'm8-ws-mt-t2-kontrolle'])
 PFAD('wahrscheinlichkeit', 'Wahrscheinlichkeit und Binomialverteilung',
      'Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert, Bernoulli-Formel (WS 2, WS 3.1 bis 3.3).',
-     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-kc-erw', 'm6-kb-st-folgen', 'm6-b-hoechstens', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens', 'm8-ws-tr-ampeln',
-      'm8-ws-kontext-heuschnupfen', 'm8-ws-tr-flug'], v=3, pkv=2)
+     ['m8-ws-gegen', 'm8-ws-binom-param', 'm8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-kc-erw', 'm6-kb-st-folgen', 'm6-b-hoechstens', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens', 'm8-ws-tr-ampeln',
+      'm8-ws-kontext-heuschnupfen', 'm8-ws-tr-flug'], v=4, pkv=3)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 T('Die Glockenkurve', """> **Normalverteilung mit μ und σ**
