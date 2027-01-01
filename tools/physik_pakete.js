@@ -1113,5 +1113,56 @@
    "pu3-ge-pk-luecke",
    "pu3-ge-pk-app-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-temperatur",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Temperatur und Teilchen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Temperatur und Teilchen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-tp-pk-ein",
+   "pu4-tp-pk-luecke",
+   "pu4-tp-pk-tab",
+   "pu4-tp-pk-glas-mc",
+   "pu4-tp-pk-schlafsack-mc",
+   "pu4-tp-pk-kueche-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-schmelzen",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Schmelzen und Verdampfen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Schmelzen und Verdampfen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-sm-pk-zuord",
+   "pu4-sm-pk-luecke",
+   "pu4-sm-pk-graph-mc",
+   "pu4-sm-pk-tab",
+   "pu4-sm-pk-berg-mc",
+   "pu4-sm-pk-frost-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-waerme",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Wie Wärme übertragen wird",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Wie Wärme übertragen wird“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-wt-pk-zuord",
+   "pu4-wt-pk-luecke",
+   "pu4-wt-pk-tab",
+   "pu4-wt-pk-rettung-mc",
+   "pu4-wt-pk-fell-mc",
+   "pu4-wt-pk-topf-mc"
+  ]
  }
 ]

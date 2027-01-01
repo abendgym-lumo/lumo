@@ -4932,7 +4932,165 @@ const BANK=[
 {id:'pu3-em-pk-stromausfall-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Sicher auf dem Schrottplatz',text:'Ein Kran trägt mit dem Elektromagneten eine schwere Last. Welche Regel ist darum besonders wichtig?',
  opts:['Nie unter der Last stehen, denn bei Stromausfall fällt sie herunter.','Keine Handys in die Nähe bringen, sonst werden sie eingeschaltet.','Die Last anfassen, damit sie nicht schaukelt.','Den Strom nach dem Anheben ausschalten, um Energie zu sparen.'],
  fb:['','Handys werden davon nicht eingeschaltet. Es gibt eine viel größere Gefahr.','Dann steht man direkt neben oder unter der Last.','Dann fällt die Last sofort herunter.'],
- hint:'Was ist ein Elektromagnet ohne Strom?',lsg:'Kein Strom, kein Magnet. Deshalb haben solche Kräne zusätzlich eine Notbatterie, und unter der Last darf niemand stehen.'}
+ hint:'Was ist ein Elektromagnet ohne Strom?',lsg:'Kein Strom, kein Magnet. Deshalb haben solche Kräne zusätzlich eine Notbatterie, und unter der Last darf niemand stehen.'},
+/* ===== Physik 4. Klasse: Temperatur (4.1), Schmelzen und Verdampfen (4.2), Wärme übertragen (4.3), ab 01.01.2027 ===== */
+{id:'pu4-tp-hand-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Die Hand als Thermometer',text:'Warum fühlt sich dasselbe lauwarme Wasser für die eine Hand warm und für die andere kalt an?',
+ opts:['Die Haut spürt nur, ob sie wärmer oder kälter wird.','Das Wasser hat an zwei Stellen verschiedene Temperaturen.','Eine Hand ist immer kaputt.','Wasser hat keine Temperatur.'],
+ fb:['','Das Thermometer zeigt überall gleich viel.','Tauschst du die Hände, ist es umgekehrt.','Alles hat eine Temperatur.'],
+ hint:'Woher kommt jede Hand?',lsg:'Aus dem Kalten kommend wird die Hand wärmer, aus dem Warmen kommend kälter.'},
+{id:'pu4-tp-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Teilchen und Temperatur',text:'Je höher die Temperatur, desto {{schneller|langsamer|größer}} bewegen sich die Teilchen. Bei {{−273 °C|0 °C|−100 °C}} stehen sie praktisch still. Die Energie aller Teilchen zusammen heißt {{innere Energie|Temperatur|Kälte}}. Wärme geht von selbst immer vom {{Heißen zum Kalten|Kalten zum Heißen|Großen zum Kleinen}}.',
+ hint:'Denk an die Schachtel mit dem Helium.',lsg:'Schneller; −273 °C; innere Energie; vom Heißen zum Kalten.'},
+{id:'pu4-tp-energie-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Zwei Töpfe',text:'In einem Topf sind 1 Liter, in einem zweiten 3 Liter Wasser, beide mit 50 °C. Was stimmt?',
+ opts:['Die Temperatur ist gleich, im großen Topf steckt mehr innere Energie.','Im großen Topf ist es heißer.','Beides ist gleich.','Im kleinen Topf steckt mehr innere Energie.'],
+ fb:['','Beide haben 50 °C.','Es sind dreimal so viele Teilchen.','Weniger Teilchen, weniger Energie.'],
+ hint:'Gleich schnelle Teilchen, aber wie viele?',lsg:'Dreimal so viel Wasser, dreimal so viele Teilchen, gleiche Temperatur.'},
+{id:'pu4-tp-bruecke-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Die Brücke wird länger',text:'Eine 100 m lange Stahlbrücke wird je 10 °C um 1,2 cm länger.',
+ tab:[['Brücke','wärmer um','länger um'],['100 m','10 °C','1,2 cm'],['100 m','20 °C','?2,4 cm'],['200 m','10 °C','?2,4 cm'],['200 m','50 °C','?12 cm']],gen:0.01,fol:{},
+ hint:'Doppelte Länge oder doppelter Unterschied: doppelt so viel.',lsg:'2 · 1,2 = 2,4 cm; ebenso 2,4 cm; 2 · 5 · 1,2 = 12 cm.'},
+{id:'pu4-tp-geraet-zuord',typ:'zuord',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Womit messen?',text:'Welches Thermometer passt am besten?',
+ paare:[['Temperatur im Garten','Flüssigkeitsthermometer'],['Fieber beim Kind','digitales Fieberthermometer'],['glühendes Eisen aus 2 m Abstand','Infrarotthermometer'],['Kerntemperatur vom Braten','Fühler zum Hineinstecken']],
+ hint:'Darf man es berühren? Muss es hinein?',lsg:'Garten: Flüssigkeit. Fieber: digital. Glühendes Eisen: Infrarot. Braten: Fühler.'},
+{id:'pu4-tp-null-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Minus 300 Grad?',text:'In einem Computerspiel hat es auf einem Planeten −300 °C. Warum gibt es das nicht?',
+ opts:['Bei −273 °C stehen die Teilchen still, noch weniger geht nicht.','So weit reicht kein Thermometer.','Die Sonne scheint überall hin.','Minusgrade gibt es nur auf der Erde.'],
+ fb:['','An der Skala liegt es nicht.','Weit weg von Sternen ist es fast −270 °C kalt.','Auch im Weltall gibt es sie.'],
+ hint:'Was tun die Teilchen beim Abkühlen?',lsg:'Temperatur ist Bewegung. Weniger als keine Bewegung gibt es nicht.'},
+{id:'pu4-tp-st-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Was sagt die Temperatur?',text:'Was sagt die Temperatur eines Körpers?',
+ opts:['wie heftig sich seine Teilchen bewegen','wie viele Teilchen er hat','wie schwer er ist','wie viel Kälte in ihm steckt'],
+ fb:['','Das gehört zur inneren Energie.','Die Masse ist etwas anderes.','Kälte ist kein Stoff.'],
+ hint:'Denk an die Animation mit dem Regler.',lsg:'Schnelle Teilchen: hohe Temperatur.'},
+{id:'pu4-tp-st-fliese-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Kalte Fliesen',text:'Barfuß im Bad: Die Fliesen fühlen sich kälter an als der Teppich daneben. Warum?',
+ opts:['Die Fliesen leiten die Energie schneller aus dem Fuß weg.','Die Fliesen haben eine niedrigere Temperatur.','Der Teppich erzeugt Wärme.','Im Teppich sind keine Teilchen.'],
+ fb:['','Beide haben Raumtemperatur.','Er bremst sie nur.','Teilchen gibt es überall.'],
+ hint:'Wie beim Metallstuhl.',lsg:'Gleiche Temperatur, aber verschieden schnelle Wärmeleitung.'},
+{id:'pu4-tp-st-mische-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Mischen',text:'Du mischst 1 Liter Wasser mit 80 °C und 3 Liter mit 20 °C. Welche Temperatur hat die Mischung?',
+ opts:['35 °C','50 °C','100 °C','25 °C'],
+ fb:['','Das wäre richtig, wenn gleich viel heißes und kaltes Wasser da wäre.','Temperaturen darf man nicht addieren.','Zu kalt. Die 60 °C Unterschied verteilen sich auf 4 Liter.'],
+ hint:'1 Liter bringt 60 °C zu viel mit. Auf wie viele Liter verteilt sich das?',lsg:'60 : 4 = 15, also 20 + 15 = 35 °C.'},
+{id:'pu4-tp-pk-ein',typ:'einordnen',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Temperatur oder innere Energie?',text:'Worum geht es?',
+ felder:[{t:'Temperatur'},{t:'innere Energie'}],karten:[['misst man mit dem Thermometer','Temperatur'],['ist im vollen Kessel größer als im halb vollen','innere Energie'],['wie schnell die Teilchen sind','Temperatur'],['Energie aller Teilchen zusammen','innere Energie'],['37 °C','Temperatur'],['gibt man in Joule an','innere Energie']],
+ hint:'Hängt es davon ab, wie viel Stoff da ist?',lsg:'Temperatur: Thermometer, Schnelligkeit, 37 °C. Innere Energie: voller Kessel, alle Teilchen, Joule.'},
+{id:'pu4-tp-pk-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Das Thermometer',text:'Wird es wärmer, bewegen sich die Teilchen der Flüssigkeit {{schneller|langsamer|gar nicht}}. Sie brauchen {{mehr|weniger|keinen}} Platz. Darum {{steigt|sinkt|gefriert}} die Flüssigkeit im dünnen Röhrchen. Das heißt {{Wärmeausdehnung|Wärmeleitung|Strahlung}}.',
+ hint:'Wie bei der Brücke.',lsg:'Schneller; mehr; steigt; Wärmeausdehnung.'},
+{id:'pu4-tp-pk-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Celsius und Kelvin',text:'Forscher zählen oft ab dem tiefsten Punkt: 0 Kelvin (K) sind −273 °C. Ein Schritt ist gleich groß.',
+ tab:[['','in °C','in K'],['tiefster Punkt','−273','0'],['Eis schmilzt','0','?273'],['Zimmer','20','?293'],['Backrohr','?200','473']],gen:0.1,fol:{},
+ hint:'273 dazu oder weg.',lsg:'0 + 273 = 273; 20 + 273 = 293; 473 − 273 = 200.'},
+{id:'pu4-tp-pk-glas-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Das gesprungene Glas',text:'Jemand gießt kochendes Wasser in ein dickes, kaltes Glas. Es springt. Warum?',
+ opts:['Innen dehnt es sich schon aus, außen noch nicht.','Das Wasser drückt es auseinander.','Glas schmilzt bei 100 °C.','Im Glas ist Luft.'],
+ fb:['','Kaltes Wasser ist gleich schwer, und da springt es nicht.','Glas wird erst über 500 °C weich.','Auch Glas ohne Luftblasen springt.'],
+ hint:'Glas leitet Wärme schlecht.',lsg:'Innen heiß und größer, außen kalt und klein: Die Spannung sprengt das Glas.'},
+{id:'pu4-tp-pk-schlafsack-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Im Schlafsack',text:'Woher kommt die Wärme, wenn dir im Schlafsack warm wird?',
+ opts:['von deinem Körper, der Schlafsack bremst sie nur','aus den Federn im Schlafsack','von der Kälte, die draußen bleibt','vom Reißverschluss'],
+ fb:['','Ein leerer Schlafsack bleibt kalt.','Kälte kann weder hinein noch hinaus.','Der leitet Wärme sogar hinaus.'],
+ hint:'Ist ein leerer Schlafsack warm?',lsg:'Dein Körper heizt mit etwa 80 Watt. Der Schlafsack hält die warme Luft fest.'},
+{id:'pu4-tp-pk-kueche-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Kühlschranktür offen',text:'Im Sommer lässt jemand die Kühlschranktür offen, um die Küche zu kühlen. Was passiert nach ein paar Stunden?',
+ opts:['Die Küche wird sogar wärmer.','Die Küche wird so kalt wie der Kühlschrank.','Die Temperatur bleibt genau gleich.','Der Kühlschrank wird zur Heizung und geht kaputt.'],
+ fb:['','Greif einmal hinter den Kühlschrank.','Der Motor braucht Strom, und der wird zu Wärme.','Er läuft nur ständig.'],
+ hint:'Was ist hinten am Kühlschrank?',lsg:'Hinten gibt er die Wärme wieder ab, und der Strom für den Motor kommt noch dazu.'},
+/* --- 4.2 --- */
+{id:'pu4-sm-teilchen-zuord',typ:'zuord',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Was tun die Teilchen?',text:'Ordne zu.',
+ paare:[['im Eis','schwingen am festen Platz'],['im Wasser','gleiten aneinander vorbei'],['im Wasserdampf','fliegen frei herum']],
+ hint:'Wer hat am meisten Platz?',lsg:'Fest: am Platz. Flüssig: gleiten. Gasförmig: fliegen.'},
+{id:'pu4-sm-kurve-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Die Linie ist waagrecht',text:'Was passiert im Topf, während die Temperaturkurve waagrecht bei 0 °C verläuft?',
+ opts:['Eis wird zu Wasser.','Die Platte ist ausgeschaltet.','Nichts, das Thermometer hängt.','Wasser wird zu Dampf.'],
+ fb:['','Sie heizt die ganze Zeit mit 1000 W.','Später steigt es ja wieder.','Das passiert bei 100 °C.'],
+ hint:'Wohin geht die Energie, wenn die Teilchen nicht schneller werden?',lsg:'Die Energie löst die Teilchen von ihren Plätzen: Das Eis schmilzt.'},
+{id:'pu4-sm-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Übergänge',text:'Wird ein Stoff flüssig, {{schmilzt|erstarrt|verdampft}} er. Wird er gasförmig, {{verdampft|schmilzt|kondensiert}} er. Dafür braucht er {{Energie|Kälte|Luft}}. Währenddessen bleibt die Temperatur {{gleich|unter 0 °C|beim Zimmer}}.',
+ hint:'Denk an die Kurve mit den Pausen.',lsg:'Schmilzt; verdampft; Energie; gleich.'},
+{id:'pu4-sm-ein',typ:'einordnen',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Energie hinein oder heraus?',text:'Braucht der Vorgang Energie oder gibt er welche ab?',
+ felder:[{t:'braucht Energie'},{t:'gibt Energie ab'}],karten:[['Eis schmilzt','braucht Energie'],['Wasser verdunstet','braucht Energie'],['Dampf kondensiert','gibt Energie ab'],['Wachs wird hart','gibt Energie ab'],['Schokolade wird flüssig','braucht Energie'],['See friert zu','gibt Energie ab']],
+ hint:'Werden die Teilchen getrennt oder kommen sie zusammen?',lsg:'Braucht: schmelzen, verdunsten. Gibt ab: kondensieren, hart werden, zufrieren.'},
+{id:'pu4-sm-dampf-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Was ist der weiße Nebel?',text:'Über dem kochenden Wasser siehst du weißen Nebel. Was ist das?',
+ opts:['winzige Wassertröpfchen, der Dampf ist schon wieder kondensiert','Wasserdampf','Rauch','heiße Luft'],
+ fb:['','Wasserdampf ist unsichtbar. Schau knapp über den Ausguss eines Teekessels: Dort siehst du nichts.','Es brennt ja nichts.','Auch heiße Luft ist unsichtbar.'],
+ hint:'Ein Gas wie Wasserdampf sieht man nicht.',lsg:'An der kühleren Luft wird der Dampf zu Tröpfchen, wie bei einer Wolke.'},
+{id:'pu4-sm-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Fest, flüssig oder gasförmig?',text:'Bei welchen Temperaturen wird was flüssig und gasförmig? Ergänze: Wie ist der Stoff bei 20 °C? Schreib 1 für fest, 2 für flüssig, 3 für gasförmig.',
+ tab:[['Stoff','schmilzt','siedet','bei 20 °C'],['Eisen','1538 °C','2860 °C','?1'],['Alkohol','−114 °C','78 °C','?2'],['Sauerstoff','−219 °C','−183 °C','?3']],gen:0.01,fol:{},
+ hint:'Ist 20 °C unter dem Schmelzpunkt, dazwischen oder über dem Siedepunkt?',lsg:'Eisen: fest (1). Alkohol: flüssig (2). Sauerstoff: gasförmig (3).'},
+{id:'pu4-sm-st-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Kochendes Wasser',text:'Wasser kocht auf kleiner Flamme. Was bringt eine größere Flamme?',
+ opts:['Das Wasser verdampft schneller, bleibt aber bei 100 °C.','Das Wasser wird heißer als 100 °C.','Das Wasser kühlt ab.','Gar nichts ändert sich.'],
+ fb:['','Im offenen Topf geht das nicht.','Warum sollte es?','Es brodelt stärker und wird schneller weniger.'],
+ hint:'Schau auf das rechte Ende der Kurve.',lsg:'Mehr Energie je Sekunde, mehr Dampf je Sekunde, aber dieselbe Temperatur.'},
+{id:'pu4-sm-st-eis-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Eiswürfel im Saft',text:'Was kühlt ein Glas Saft stärker: 50 g Eis mit 0 °C oder 50 g Wasser mit 0 °C?',
+ opts:['das Eis, weil das Schmelzen zusätzlich Energie braucht','beide gleich, beide haben 0 °C','das Wasser, weil es sich besser mischt','keines von beiden'],
+ fb:['','Gleiche Temperatur, aber das Eis muss erst schmelzen.','Gemischt ist es schnell, aber es nimmt weniger Energie auf.','Der Saft ist wärmer als 0 °C, also wird er kühler.'],
+ hint:'Was passiert mit dem Eis, mit dem Wasser nicht?',lsg:'Zum Schmelzen holt sich das Eis viel Energie aus dem Saft.'},
+{id:'pu4-sm-st-brille-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Beschlagene Brille',text:'Im Winter beschlägt die Brille. Wann genau?',
+ opts:['wenn man aus der Kälte in ein warmes Zimmer kommt','wenn man vom warmen Zimmer in die Kälte geht','immer, wenn es schneit','nur, wenn sie schmutzig ist'],
+ fb:['','Dann ist die Brille warm, und an warmem Glas kondensiert nichts.','Am Schnee liegt es nicht.','Auch saubere Brillen beschlagen.'],
+ hint:'Wo ist viel Wasserdampf, und was ist kalt?',lsg:'Im warmen Zimmer ist viel Wasserdampf in der Luft. An der kalten Brille kondensiert er.'},
+{id:'pu4-sm-pk-zuord',typ:'zuord',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Wie heißt das?',text:'Ordne zu.',
+ paare:[['Butter in der Pfanne','schmelzen'],['Lava wird zu Stein','erstarren'],['Pfütze verschwindet','verdunsten'],['Tau am Morgen','kondensieren']],
+ hint:'Vorher, nachher: fest, flüssig, gasförmig?',lsg:'Schmelzen, erstarren, verdunsten, kondensieren.'},
+{id:'pu4-sm-pk-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Warum Schwitzen hilft',text:'Auf der Haut {{verdunstet|gefriert|schmilzt}} der Schweiß. Dafür braucht er {{Energie|Luft|Salz}}, und die holt er sich aus {{der Haut|der Sonne|dem Boden}}. Im Wind geht das {{schneller|langsamer|nicht}}.',
+ hint:'Denk an den Tropfen am Handrücken.',lsg:'Verdunstet; Energie; der Haut; schneller.'},
+{id:'pu4-sm-pk-graph-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Kerzenwachs kühlt ab',text:'Flüssiges Wachs kühlt ab. Bei welcher Temperatur erstarrt es?',
+ graph:{x:'Zeit in min',y:'Temperatur in °C',xmax:20,ymax:100,xstep:5,ystep:20,kurven:[{p:[[0,90],[5,60],[13,60],[20,30]],farbe:'#c0392b'}]},
+ opts:['60 °C','90 °C','30 °C','0 °C'],fb:['','Das ist der Anfang.','Da ist es schon lange fest.','So weit geht die Kurve gar nicht.'],
+ hint:'Wo macht die Temperatur Pause?',lsg:'Zwischen 5 und 13 Minuten bleibt sie bei 60 °C stehen: Hier erstarrt das Wachs.'},
+{id:'pu4-sm-pk-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Energie zum Schmelzen',text:'Um 1 kg Eis mit 0 °C zu schmelzen, braucht man rund 330 kJ. Um 1 kg Wasser um 1 °C zu erwärmen, rund 4 kJ.',
+ tab:[['Aufgabe','Energie'],['2 kg Eis schmelzen','?660 kJ'],['1 kg Wasser um 10 °C erwärmen','?40 kJ'],['1 kg Wasser um 80 °C erwärmen','?320 kJ']],gen:0.01,fol:{},
+ hint:'Immer malnehmen.',lsg:'2 · 330 = 660 kJ; 10 · 4 = 40 kJ; 80 · 4 = 320 kJ. Schmelzen braucht also fast so viel wie um 80 °C erwärmen!'},
+{id:'pu4-sm-pk-berg-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Eier am Berg',text:'Auf einer hohen Berghütte kocht das Wasser schon bei 90 °C. Was heißt das für ein weiches Ei?',
+ opts:['Es braucht länger als im Tal.','Es wird schneller fertig.','Es ist in derselben Zeit fertig.','Es wird nie warm.'],
+ fb:['','Das Wasser kocht früher, ist aber kühler.','Kühleres Wasser gart langsamer.','90 °C sind noch sehr heiß.'],
+ hint:'Wie heiß kann das Wasser dort höchstens werden?',lsg:'Mehr als 90 °C schafft das Wasser dort nicht. Kühler heißt länger.'},
+{id:'pu4-sm-pk-frost-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Regen gegen Frost',text:'In Frostnächten besprühen Obstbauern die blühenden Bäume mit Wasser. Es gefriert auf den Blüten. Warum schützt das?',
+ opts:['Beim Gefrieren gibt das Wasser Energie ab und hält die Blüten bei 0 °C.','Das Eis ist warm.','Das Wasser wäscht den Frost weg.','Gefrorene Blüten können nicht erfrieren.'],
+ fb:['','Eis ist höchstens 0 °C warm. Gerade das genügt aber.','Frost kann man nicht abwaschen.','Die Blüte im Eis bleibt ungefroren, weil es dort nicht kälter als 0 °C wird.'],
+ hint:'Erstarren: Energie hinein oder heraus?',lsg:'Solange Wasser gefriert, bleibt es bei 0 °C. Die Blüten halten bis etwa −2 °C aus.'},
+/* --- 4.3 --- */
+{id:'pu4-wt-weg-ein',typ:'einordnen',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Welcher Weg?',text:'Wie kommt die Wärme hier ans Ziel?',
+ felder:[{t:'Leitung'},{t:'Strömung'},{t:'Strahlung'}],karten:[['Löffelstiel wird in der Suppe heiß','Leitung'],['Sonne wärmt dein Gesicht','Strahlung'],['warme Luft steigt zur Decke','Strömung'],['Bügeleisen auf dem Hemd','Leitung'],['warmes Meerwasser fließt nach Norden','Strömung'],['Glut vom Griller wärmt die Hand daneben','Strahlung']],
+ hint:'Stoßen, mitwandern oder ohne Teilchen?',lsg:'Leitung: Löffel, Bügeleisen. Strömung: Luft, Meerwasser. Strahlung: Sonne, Glut.'},
+{id:'pu4-wt-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Die drei Wege',text:'Bei der {{Leitung|Strahlung|Strömung}} stoßen Teilchen ihre Nachbarn an. Bei der {{Strömung|Leitung|Strahlung}} wandern warme Teilchen mit. Nur die {{Strahlung|Leitung|Strömung}} kommt durch das leere Weltall. Ruhende Luft leitet Wärme {{schlecht|gut}}.',
+ hint:'Was braucht Teilchen, was nicht?',lsg:'Leitung; Strömung; Strahlung; schlecht.'},
+{id:'pu4-wt-fair-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Ein fairer Versuch?',text:'Lena vergleicht: dicker Metalllöffel in 80 °C, dünner Holzlöffel in 50 °C. Der Metalllöffel ist schneller heiß. Was sagt der Versuch?',
+ opts:['Nichts Sicheres: Es war mehr als eine Sache verschieden.','Metall leitet besser als Holz.','Dicke Löffel leiten besser.','Heißes Wasser leitet besser.'],
+ fb:['','Das stimmt zwar, aber dieser Versuch zeigt es nicht.','Das könnte man so nicht wissen.','Auch das bleibt offen.'],
+ hint:'Was darf sich ändern, was muss gleich bleiben?',lsg:'Stoff, Dicke und Wassertemperatur waren verschieden. Ändern darf man immer nur eines.'},
+{id:'pu4-wt-haus-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Heizkosten sparen',text:'Familie Huber zahlt 2000 € im Jahr fürs Heizen. Was sparen die Maßnahmen?',
+ tab:[['Maßnahme','spart','in €'],['Dach dämmen','25 %','?500 €'],['neue Fenster','10 %','?200 €'],['1 °C weniger','6 %','?120 €']],gen:0.01,fol:{},
+ hint:'1 % von 2000 € sind 20 €.',lsg:'25 · 20 = 500 €; 10 · 20 = 200 €; 6 · 20 = 120 €.'},
+{id:'pu4-wt-pullover-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Zwei dünne oder ein dicker?',text:'Warum wärmen zwei dünne Pullover oft besser als ein gleich schwerer dicker?',
+ opts:['Zwischen ihnen ist eine zusätzliche Schicht Luft.','Zwei Pullover erzeugen doppelt so viel Wärme.','Dünne Wolle ist wärmer.','Man sieht besser aus.'],
+ fb:['','Pullover erzeugen keine Wärme.','Alle Wolle hat Zimmertemperatur.','Das hilft nicht gegen die Kälte.'],
+ hint:'Was leitet sehr schlecht?',lsg:'Ruhende Luft ist einer der besten Dämmstoffe.'},
+{id:'pu4-wt-heiz-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Heizkörper hinter dem Vorhang',text:'Ein dicker Vorhang hängt vor dem Heizkörper. Warum ist das schlecht?',
+ opts:['Die warme Luft kann nicht ins Zimmer strömen.','Der Vorhang wird zu schwer.','Der Heizkörper wird kalt.','Der Vorhang erzeugt Kälte.'],
+ fb:['','Das Gewicht spielt keine Rolle.','Er bleibt heiß, aber das Zimmer kühl.','Kälte kann man nicht erzeugen, nur Wärme wegnehmen.'],
+ hint:'Denk an den Kreis, den die Luft macht.',lsg:'Strömung und Strahlung sind blockiert, die Wärme bleibt beim Fenster.'},
+{id:'pu4-wt-st-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Topfgriff',text:'Warum sind Griffe von Töpfen oft aus Kunststoff?',
+ opts:['Kunststoff leitet Wärme schlecht.','Kunststoff ist immer kalt.','Kunststoff ist schwerer.','Metall gibt es nicht in Schwarz.'],
+ fb:['','Er hat die Temperatur der Umgebung.','Er ist leichter als Metall.','Die Farbe ist egal.'],
+ hint:'Welcher Weg der Wärme wird gebremst?',lsg:'Die Leitung vom heißen Topf zur Hand wird gebremst.'},
+{id:'pu4-wt-st-sonne-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Von der Sonne zu uns',text:'Wie kommt die Energie der Sonne zur Erde?',
+ opts:['durch Strahlung','durch Leitung','durch Strömung','durch heiße Luft im Weltall'],
+ fb:['','Dazwischen sind keine Teilchen, die sich anstoßen könnten.','Dazu müssten Teilchen herwandern.','Im Weltall ist keine Luft.'],
+ hint:'Zwischen Sonne und Erde ist fast nichts.',lsg:'Nur Strahlung braucht keine Teilchen.'},
+{id:'pu4-wt-st-gitter-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Fußbodenheizung',text:'Kühlgeräte montiert man oft an der Decke, Heizungen im Boden. Warum?',
+ opts:['Kalte Luft sinkt, warme Luft steigt.','An der Decke ist mehr Platz.','Kalte Luft steigt, warme Luft sinkt.','So sieht man sie nicht.'],
+ fb:['','Am Platz liegt es nicht.','Genau umgekehrt.','Das ist nicht der Grund.'],
+ hint:'Wie bewegt sich die Luft über dem Heizkörper?',lsg:'So entsteht von selbst eine Strömung durch das ganze Zimmer.'},
+{id:'pu4-wt-pk-zuord',typ:'zuord',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Thermoskanne',text:'Was bremst welchen Weg?',
+ paare:[['leerer Raum in der Wand','Leitung'],['spiegelnde Wand','Strahlung'],['Deckel','Strömung']],
+ hint:'Wo sind keine Teilchen? Wo wird etwas zurückgeworfen?',lsg:'Vakuum: Leitung. Spiegel: Strahlung. Deckel: Strömung.'},
+{id:'pu4-wt-pk-luecke',typ:'luecke',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Im Winter lüften',text:'Ein gekipptes Fenster kühlt die {{Wände|Sonne|Straße}} aus. Besser ist {{Stoßlüften|Dauerlüften|gar nicht lüften}}: {{5 Minuten|5 Stunden|5 Sekunden}} ganz aufmachen. Kalte Luft kommt dabei {{unten|oben}} herein.',
+ hint:'Kalte Luft sinkt.',lsg:'Wände; Stoßlüften; 5 Minuten; unten.'},
+{id:'pu4-wt-pk-tab',typ:'tabelle',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Wie dick muss die Wand sein?',text:'Styropor dämmt so gut wie eine 20-mal so dicke Ziegelwand.',
+ tab:[['Styropor','gleich gut wie Ziegel'],['1 cm','20 cm'],['5 cm','?100 cm'],['?10 cm','200 cm'],['20 cm','?400 cm']],gen:0.01,fol:{},
+ hint:'Mal 20 oder durch 20.',lsg:'5 · 20 = 100 cm; 200 : 20 = 10 cm; 20 · 20 = 400 cm.'},
+{id:'pu4-wt-pk-rettung-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Die Rettungsdecke',text:'Eine Rettungsdecke ist dünn wie Alufolie. Warum hält sie Verletzte trotzdem warm?',
+ opts:['Sie wirft die Wärmestrahlung des Körpers zurück und hält den Wind ab.','Sie erzeugt Wärme.','Metall leitet schlecht.','Sie ist schwer.'],
+ fb:['','Ohne Körper darunter bleibt sie kalt.','Metall leitet sehr gut, aber die Folie spiegelt.','Sie wiegt nur etwa 60 g.'],
+ hint:'Sie glänzt wie ein Spiegel.',lsg:'Strahlung wird gespiegelt, und die Luft darunter kann nicht wegströmen.'},
+{id:'pu4-wt-pk-fell-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'training',ti:'Der aufgeplusterte Spatz',text:'Im Winter plustern sich Vögel auf. Was bringt das?',
+ opts:['Zwischen den Federn ist mehr Luft, sie dämmt.','Sie wirken größer und erschrecken die Kälte.','Die Federn werden heißer.','Sie fangen mehr Wind.'],
+ fb:['','Kälte kann man nicht erschrecken.','Federn heizen nicht.','Der würde sie auskühlen.'],
+ hint:'Was ist der beste Dämmstoff?',lsg:'Mehr eingesperrte Luft: weniger Wärme geht verloren.'},
+{id:'pu4-wt-pk-topf-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'knobeln',ti:'Die heiße Pizza',text:'Der Käse auf der Pizza verbrennt dir die Zunge, der Teig mit derselben Temperatur nicht. Warum?',
+ opts:['Der Käse leitet die Wärme besser und hat viel mehr Energie gespeichert als der luftige Teig.','Der Käse ist heißer als der Ofen.','Der Teig hat keine Temperatur.','Die Zunge mag keinen Käse.'],
+ fb:['','Heißer als der Ofen kann nichts werden.','Beide haben dieselbe.','Mit Geschmack hat das nichts zu tun.'],
+ hint:'Was ist im Teig drin?',lsg:'Im Teig ist viel Luft: wenig Energie, schlechte Leitung. Im Käse ist viel Wasser.'}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -11062,6 +11220,223 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     ]
    }
   ]
+ },
+ {
+  "id": "v-pu4-temperatur",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Temperatur und Teilchen",
+  "beschr": "Drei Schüsseln täuschen die Hand, Teilchen rasen, eine Brücke wird länger. Was Temperatur wirklich ist. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Stühle angreifen | 10 |\n| Drei Schüsseln | 25 |\n| Teilchen | 15 |\n| Spiel Temperatur oder Energie | 15 |\n| Brücke, Messgeräte | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** drei Schüsseln, Thermometer, warmes und kaltes Wasser. Dazu ein Infrarot- und ein Fieberthermometer zum Herzeigen.\n\n**Das glauben viele:** „Metall ist von Natur aus kalt.“ „Die Kälte kommt herein.“ „Wolle wärmt.“ „Mehr Wärme heißt höhere Temperatur.“ Die Begriffe Temperatur, innere Energie und Wärme sauber trennen, das verlangt der Lehrplan.\n\n**Hintergrund:** Die Geschwindigkeiten in der Animation stehen im richtigen Verhältnis (Wurzel aus der absoluten Temperatur). Die Brücke: Stahl dehnt sich je Meter und °C um 0,012 mm aus, also 100 m bei 10 °C um 1,2 cm. Der tiefste Punkt liegt genau bei −273,15 °C.\n\n**Sicherheit:** Warmes Wasser höchstens 40 °C. Infrarotthermometer haben oft einen Zielpunkt-Laser, nicht in Augen richten.\n\n**Fächer verbinden:** Chemie (Teilchenmodell), Biologie (Temperatursinn).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Metallstuhl und ein Holzstuhl stehen seit gestern im selben Zimmer. Der Metallstuhl fühlt sich kälter an. Was zeigt das Thermometer?**\n\n| | Meine Vermu­tung |\n| A | Der Metallstuhl ist wirklich kälter. |\n| B | Beide haben dieselbe Temperatur. |\n| C | Der Holzstuhl ist kälter. |\n| D | Metall hat keine Temperatur. |\n\nGreif zuerst selbst auf Metall und auf Holz. Stimmt dann ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Schüsseln",
+    "text": "**Wie gut ist deine Hand als Thermometer?** Füllt drei Schüsseln: kaltes, lauwarmes und gut warmes Wasser (höchstens 40 °C).\n\n| | So geht es |\n| 1 | Linke Hand ins kalte, rechte Hand ins warme Wasser, 1 Minute lang. |\n| 2 | Dann beide Hände zugleich ins lauwarme Wasser. |\n| 3 | Was meldet die linke Hand, was die rechte? |\n| 4 | Messt alle drei Schüsseln mit dem Thermometer. |\n\n[[Klick]]\n\n| | Sie meldet |\n| linke Hand | [[+]] warm! |\n| rechte Hand | [[+]] kalt! |\n| Thermometer | [[+]] überall im lauwarmen Wasser gleich viel |\n\n[[Klick]]\n\n> Die Haut ist kein Thermometer. Sie spürt, ob Energie **in die Hand hinein** oder **aus ihr heraus** geht.\n\n[[Klick]]\n\nDarum wirkt der Metallstuhl kalt: Metall leitet die Energie schnell aus der Hand weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist Temperatur?",
+    "text": "**In jedem Stoff bewegen sich die Teilchen, immer.** Schieb den Regler ganz nach links. Gibt es eine tiefste Temperatur?\n\n[[Animation puteilchen]]\n\n[[Klick]]\n\n> Die **Temperatur** sagt, wie heftig sich die Teilchen bewegen.\n> Bei **−273 °C** stehen sie praktisch still. Kälter geht es nicht.\n\n[[Klick]]\n\nGibt es auch eine höchste Temperatur?\n\n[[Klick]]\n\nNein, schneller geht immer noch. Im Inneren der Sonne hat es 15 Millionen °C."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur oder Energie?",
+    "text": "**Alle Teilchen zusammen haben Energie. Sie heißt innere Energie.** Wo steckt mehr davon?\n\n[[Animation puheiss]]\n\n[[Klick]]\n\n> | | hängt ab von |\n> | Temperatur | wie schnell die Teilchen sind |\n> | innere Energie | wie schnell sie sind **und wie viele** es sind |\n\n[[Klick]]\n\n**Wärme** ist Energie, die unterwegs ist. Sie geht von selbst immer vom Heißen zum Kalten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-tp-hand-mc",
+     "pu4-tp-luecke",
+     "pu4-tp-energie-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum Brücken Lücken haben",
+    "text": "**Wärmer heißt: Die Teilchen schwingen stärker und brauchen mehr Platz.** Was bedeutet das für eine 100 m lange Brücke?\n\n[[Animation puausdehn]]\n\n[[Klick]]\n\n> Fast alle Stoffe **dehnen sich aus**, wenn sie wärmer werden.\n\n[[Klick]]\n\n| | Das nützt man aus |\n| Flüssigkeits­thermometer | [[+]] Die Flüssigkeit steigt im Röhrchen. |\n| fester Schraub­verschluss | [[+]] Heißes Wasser darüber, der Deckel wird weiter. |\n| Eisen­bahn­schienen | [[+]] Man schweißt sie bei mittlerer Temperatur fest. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur messen",
+    "text": "**Wähle das richtige Messgerät.**\n\n| Gerät | So misst es | Gut für |\n| Flüssigkeits­thermometer | [[+]] Flüssigkeit dehnt sich aus. | [[+]] Zimmer, Wetter |\n| digitales Thermometer | [[+]] Wider­stand ändert sich. | [[+]] Fieber, Küche |\n| Infrarot­thermometer | [[+]] fängt Wärme­strahlung auf. | [[+]] heiße Pfanne, ohne Berühren |\n\n[[Klick]]\n\n**Messt zu dritt:** Wand, Fenster, Heizkörper, Handfläche, Boden. Schätzt immer zuerst."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-tp-bruecke-tab",
+     "pu4-tp-geraet-zuord",
+     "pu4-tp-null-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Temperatur | Wie schnell sind die Teilchen? |\n> | innere Energie | Energie aller Teilchen zusammen |\n> | Wärme | geht vom Heißen zum Kalten |\n> | tiefste Tempe­ratur | −273 °C |\n> | Aus­dehnung | wärmer braucht mehr Platz |\n\n**Rückblick:** B war richtig, beide Stühle haben Zimmertemperatur. Und was ist mit einer Mütze: Wärmt sie einen Schneemann?\n\n[[Klick]]\n\nNein. Eine Mütze macht nichts warm, sie bremst nur die Wärme. Der Schneemann schmilzt damit sogar langsamer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-tp-st-mc",
+     "pu4-tp-st-fliese-mc",
+     "pu4-tp-st-mische-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-schmelzen",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Schmelzen und Verdampfen",
+  "beschr": "Die Platte heizt, aber die Temperatur bleibt stehen. Warum? Mit Eisversuch, Teilchen und Alltagsspiel. Etwa 145 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Zustände | 15 |\n| Eis erwärmen, Diagramm | 40 |\n| Temperatur macht Pause | 15 |\n| Spiel und Verdunsten | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Glas, zerkleinertes Eis, Schüssel mit warmem Wasser (40 °C), Thermometer, Uhr. Rühren ist wichtig, sonst misst man an einer Stelle mehr als 0 °C.\n\n**Das glauben viele:** „Der weiße Nebel über dem Topf ist Dampf.“ Nebel sind schon wieder Tröpfchen, Dampf ist unsichtbar. „In den Blasen ist Luft.“ Beim Sieden ist es Wasserdampf. „Mehr Hitze, höhere Siedetemperatur.“\n\n**Hintergrund:** In der Animation heizt die Platte mit 1000 W und ohne Verluste. Eis erwärmen (20 °C) 42 kJ, schmelzen 334 kJ, auf 100 °C erwärmen 419 kJ, verdampfen 2257 kJ. 100 °C gilt auf Meereshöhe, am Großglockner (3798 m) siedet Wasser schon bei etwa 88 °C.\n\n**Sicherheit:** Kein Versuch mit siedendem Wasser in Schülerhand.\n\n**Fächer verbinden:** Chemie (Aggregatzustände), Geografie (Stadtklima).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Nudelwasser kocht schon. Du drehst die Platte noch höher auf. Was passiert mit der Temperatur des Wassers?**\n\n| | Meine Vermu­tung |\n| A | Sie steigt auf 120 °C. |\n| B | Sie bleibt bei 100 °C. |\n| C | Sie sinkt, weil Dampf entweicht. |\n| D | Sie steigt langsam immer weiter. |\n\nWerden die Nudeln dadurch schneller fertig?"
+   },
+   {
+    "typ": "text",
+    "titel": "Fest, flüssig, gasförmig",
+    "text": "**Es sind immer dieselben Teilchen.** Schalte um und lies den Namen des Übergangs.\n\n[[Animation puzustand]]\n\n[[Klick]]\n\n| Übergang | heißt |\n| fest → flüssig | [[+]] schmelzen |\n| flüssig → fest | [[+]] erstarren |\n| flüssig → gasförmig | [[+]] verdampfen |\n| gasförmig → flüssig | [[+]] kondensieren |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eis erwärmen",
+    "text": "**Ihr braucht ein Glas mit viel Eis und wenig Wasser, ein Thermometer und eine Uhr.** Stellt das Glas in warmes Wasser und rührt ständig um.\n\n| Zeit in min | 0 | 2 | 4 | 6 | 8 | 10 |\n| Temperatur in °C | | | | | | |\n\n[[Klick]]\n\nZeichnet die Werte in ein Diagramm. Was fällt auf?\n\n[[Klick]]\n\nSolange Eis da ist, bleibt das Thermometer nahe bei 0 °C. Erst danach steigt es."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Temperatur macht Pause",
+    "text": "**1 kg Eis kommt auf die Herdplatte.** Zeichne zuerst mit dem Finger in die Luft, wie die Temperaturkurve verläuft.\n\n[[Animation puschmelz]]\n\n[[Klick]]\n\n> Beim **Schmelzen** und beim **Sieden** bleibt die Temperatur stehen.\n> Die Energie macht die Teilchen dann nicht schneller, sie **trennt** sie voneinander.\n\n[[Klick]]\n\n| Wasser | bei |\n| schmilzt und gefriert | [[+]] 0 °C |\n| siedet und kondensiert | [[+]] 100 °C |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sm-teilchen-zuord",
+     "pu4-sm-kurve-mc",
+     "pu4-sm-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert hier?",
+    "text": "**Fünf Bilder aus dem Alltag.** Stimmt mit den Fingern ab: 1 schmelzen, 2 erstarren, 3 verdampfen, 4 kondensieren.\n\n[[Animation puphasen]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Schwitzen kühlt",
+    "text": "**Gib einen Tropfen Wasser auf den Handrücken und blas darüber.** Was spürst du?\n\n[[Klick]]\n\n> Beim **Verdunsten** nimmt das Wasser Energie mit. Deine Haut wird kühler.\n\n[[Klick]]\n\n| | Was steckt dahinter? |\n| Schwitzen | [[+]] Der Schweiß verdunstet und kühlt dich. |\n| nasser Badeanzug im Wind | [[+]] Viel Wasser verdunstet, dir wird kalt. |\n| Brandblase durch Dampf | [[+]] Dampf kondensiert auf der Haut und gibt die ganze Energie ab. |\n| Bäume in der Stadt | [[+]] Sie verdunsten Wasser und kühlen die Straße. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sm-ein",
+     "pu4-sm-dampf-mc",
+     "pu4-sm-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | fest | Teilchen am festen Platz |\n> | flüssig | gleiten aneinander vorbei |\n> | gas­förmig | fliegen frei |\n> | schmelzen, verdampfen | braucht Energie |\n> | erstarren, konden­sieren | gibt Energie ab |\n> | während­dessen | Die Temperatur bleibt gleich. |\n\n**Rückblick:** B war richtig. Was spart also beim Nudelkochen Strom?\n\n[[Klick]]\n\nZurückdrehen, sobald das Wasser kocht, und Deckel drauf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sm-st-mc",
+     "pu4-sm-st-eis-mc",
+     "pu4-sm-st-brille-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-waerme",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Wie Wärme übertragen wird",
+  "beschr": "Warum ein Wollpullover Eis kalt hält: Leitung, Strömung, Strahlung und ein Haus, das ihr selbst dämmt. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drei Wege | 20 |\n| Drei Löffel | 35 |\n| Thermoskanne | 15 |\n| Haus dämmen | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** hohes Glas, heißes Wasser (höchstens 60 °C, die Lehrkraft gießt ein), drei Löffel aus verschiedenen Stoffen, Butter, drei Erbsen, Uhr. Der Versuch zum Rückblick geht auch wirklich: zwei Eiswürfel, einer in Alufolie, einer in Wolle.\n\n**Variablen kontrollieren** ist eine Grundfertigkeit im Lehrplan: nur eine Größe ändern, alles andere gleich lassen. In Schritt 3 die Klasse selbst darauf kommen lassen.\n\n**Hintergrund:** Die Stäbe der Animation sind 15 cm hoch und dick, die Abkühlung an der Luft ist nicht berücksichtigt. Zahlen: Kupfer leitet etwa 9-mal so gut wie Stahl und etwa 700-mal so gut wie Wasser. Das Beispielhaus ist mit gerundeten Werten erfunden, die Größenordnung passt für unsanierte Einfamilienhäuser. Lüften ist weggelassen.\n\n**Klima (fächerübergreifend):** Heizen ist ein großer Teil des Energieverbrauchs im Haushalt, siehe [[Lernpfad: Klimaschutz: Was bringt wie viel?]].\n\n**Berufe:** Energieberatung, Installations- und Gebäudetechnik, Bauphysik.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du willst ein Eis am Stiel im heißen Auto möglichst lange kalt halten. Worin wickelst du es ein?**\n\n| | Meine Vermu­tung |\n| A | in Alufolie, die ist kühl |\n| B | in einen dicken Wollpullover |\n| C | in nichts, sonst wird es warm |\n| D | in ein nasses Papier |\n\nWollpullover wärmen doch. Oder?"
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Wege der Wärme",
+    "text": "**Wärme kommt auf drei Arten von einem Ort zum anderen.** Was bewegt sich jeweils?\n\n[[Animation puwaerme]]\n\n[[Klick]]\n\n> | Weg | Was passiert? |\n> | Leitung | Teilchen stoßen ihre Nachbarn an. |\n> | Strömung | Warme Teilchen wandern mit. |\n> | Strahlung | Energie reist ohne Teilchen. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Löffel",
+    "text": "**Stellt einen Metall-, einen Plastik- und einen Holzlöffel in heißes Wasser (60 °C).** Klebt oben mit Butter je eine Erbse an.\n\n[[Klick]]\n\nIhr wollt wissen, welcher Stoff besser leitet. Was muss bei allen drei Löffeln **gleich** sein?\n\n[[Klick]]\n\nLänge, Dicke, Menge der Butter, Tiefe im Wasser. Nur der Stoff darf verschieden sein, sonst ist der Versuch nicht fair.\n\n[[Klick]]\n\nVergleicht mit dem Versuch im Labor:\n\n[[Animation puleiter]]\n\n[[Klick]]\n\n| leitet gut | leitet schlecht (dämmt) |\n| [[+]] Kupfer, Aluminium, Eisen | [[+]] Holz, Plastik, Styropor, Wolle, Luft |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wt-weg-ein",
+     "pu4-wt-luecke",
+     "pu4-wt-fair-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Thermoskanne",
+    "text": "**Sie muss alle drei Wege versperren.** Überlege mit deinem Nachbarn: Was hilft gegen welchen Weg?\n\n| Bauteil | bremst |\n| leerer Raum (Vakuum) zwischen zwei Wänden | [[+]] Leitung und Strömung: keine Teilchen |\n| spiegelnde Wand | [[+]] Strahlung: Sie wird zurückgeworfen. |\n| Deckel | [[+]] Strömung und Verdunsten |\n\n[[Klick]]\n\nHält eine Thermoskanne auch Eistee kalt?\n\n[[Klick]]\n\nJa. Sie bremst die Wärme in beide Richtungen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Haus dämmen",
+    "text": "**Ein altes Haus verliert im Winter viel Wärme.** Ihr habt nur Geld für zwei Maßnahmen. Welche wählt ihr?\n\n[[Animation puhausw]]\n\n[[Klick]]\n\n> **Dämmen** heißt: Wärme bremsen. Die meisten Dämmstoffe halten **Luft** fest, denn ruhende Luft leitet sehr schlecht.\n\n[[Klick]]\n\n**Stoßlüften:** Warum 5 Minuten ganz auf und nicht den halben Tag gekippt?\n\n[[Klick]]\n\nDie Luft ist schnell getauscht, aber die Wände bleiben warm."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wt-haus-tab",
+     "pu4-wt-pullover-mc",
+     "pu4-wt-heiz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Weg | Beispiel | Bremse |\n> | Leitung | Löffel in der Suppe | Holz, Luft |\n> | Strö­mung | Luft über dem Heiz­körper | Deckel, Fenster zu |\n> | Strah­lung | Sonne, Lager­feuer | spie­gelnde Fläche |\n\n**Rückblick:** B war richtig. Der Pullover wärmt nicht, er **bremst** die Wärme, hier auf dem Weg zum Eis. Erklär das jemandem zu Hause."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wt-st-mc",
+     "pu4-wt-st-sonne-mc",
+     "pu4-wt-st-gitter-mc"
+    ]
+   }
+  ]
  }
 ]/*VORLAGEN*/;
 /* Fertige Aufgabenpakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
@@ -12179,6 +12554,57 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu3-ge-pk-graph-mc",
    "pu3-ge-pk-luecke",
    "pu3-ge-pk-app-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-temperatur",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Temperatur und Teilchen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Temperatur und Teilchen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-tp-pk-ein",
+   "pu4-tp-pk-luecke",
+   "pu4-tp-pk-tab",
+   "pu4-tp-pk-glas-mc",
+   "pu4-tp-pk-schlafsack-mc",
+   "pu4-tp-pk-kueche-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-schmelzen",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Schmelzen und Verdampfen",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Schmelzen und Verdampfen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-sm-pk-zuord",
+   "pu4-sm-pk-luecke",
+   "pu4-sm-pk-graph-mc",
+   "pu4-sm-pk-tab",
+   "pu4-sm-pk-berg-mc",
+   "pu4-sm-pk-frost-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-waerme",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Wie Wärme übertragen wird",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Wie Wärme übertragen wird“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-wt-pk-zuord",
+   "pu4-wt-pk-luecke",
+   "pu4-wt-pk-tab",
+   "pu4-wt-pk-rettung-mc",
+   "pu4-wt-pk-fell-mc",
+   "pu4-wt-pk-topf-mc"
   ]
  }
 ]/*PAKETE*/;
@@ -24851,6 +25277,83 @@ ANIM.pugen={unter:'Ein Magnet dreht sich vor einer Spule mit Eisenkern, wie im F
       return[s,`Generator, Drehzahl ${S.v}.`]},
     text(S){return!S.v?['Der Magnet steht: keine Spannung','Ein ruhender Magnet erzeugt nichts, auch wenn er stark ist.']:S.v<3?['Der Zeiger schlägt nach beiden Seiten aus','Das nennt man Wechselspannung.']:['Schneller drehen: größere Spannung','Die Lampe leuchtet heller, und es geht öfter hin und her.']}})}};
 BILDER['pu-mo-paar']={alt:'Oben der Motor: Strom hinein, Bewegung heraus. Unten der Generator: Bewegung hinein, Strom heraus.',w:420,h:190,mw:460,svg(){const K=(y,t,f,a,b,ca,cb)=>phRe(150,y,120,58,f,' rx="10" stroke="#333" stroke-width="2"')+puTx(210,y+35,t,{s:17})+phPf(70,y+29,146,y+29,ca,7)+phPf(274,y+29,350,y+29,cb,7)+puTx(74,y+14,a,{s:14.5,c:ca})+puTx(346,y+14,b,{s:14.5,c:cb});return K(20,'Motor','#fdf2e0','Strom','Bewegung',PU_I,PU_G)+K(112,'Generator','#eafaf1','Bewegung','Strom',PU_G,PU_I)}};
+
+/* ---------- 4. Klasse: 4.1 Temperatur und Teilchen, 4.2 Schmelzen und Verdampfen, 4.3 Wie Wärme übertragen wird ---------- */
+const puThm=(x,y,h,q,c)=>{const H=h-26;return phRe(x-7,y,14,h-12,'#fff',' rx="7" stroke="#555" stroke-width="2"')+puKr(x,y+h-10,13,c,'#555',2)+phRe(x-3.5,y+6+(H-6)*(1-q),7,(H-6)*q+10,c)};
+ANIM.puteilchen={unter:'In der Schachtel ist das Gas Helium. Die Teilchen sind riesig vergrößert und stark verlangsamt.',foto:{knopf:1,sl:[.6],zeit:.6,neben:true,t:'Je höher die Temperatur, desto schneller bewegen sich die Teilchen.'},init(box){
+  const TT=[-273,-250,-200,-100,0,20,100,200,500,1000],N=20;const P=[...Array(N).keys()].map(i=>{const w=phRn(i*7+2)*2*Math.PI;return[100+phRn(i*3+1)*244,18+phRn(i*5+4)*166,Math.cos(w),Math.sin(w)*.96+.05]});
+  puWerk(box,{h:204,S:{i:5},start:'▶ Bewegung an',reg:[['i','Temperatur',0,9,1,v=>String(TT[v]).replace('-','−')+' °C']],tick(S,dt){const v=78*Math.sqrt((TT[S.i]+273)/293);P.forEach(p=>{p[0]+=p[2]*v*dt;p[1]+=p[3]*v*dt;if(p[0]<97){p[0]=97;p[2]=Math.abs(p[2])}if(p[0]>347){p[0]=347;p[2]=-Math.abs(p[2])}if(p[1]<15){p[1]=15;p[3]=Math.abs(p[3])}if(p[1]>189){p[1]=189;p[3]=-Math.abs(p[3])}})},
+    mal(S){const T=TT[S.i],q=S.i/9,c=puH('#2471a3','#e74c3c',q),v=Math.sqrt((T+273)/293)*17;let s=phRe(88,6,268,192,puH('#eaf3fa','#fdeae6',q),' rx="6" stroke="#333" stroke-width="2.4"');P.forEach((p,i)=>{if(v>1)s+=svgL(Math.max(90,Math.min(354,p[0]-p[2]*v)),Math.max(8,Math.min(196,p[1]-p[3]*v)),p[0],p[1],i?c:'#111',i?2:3);s+=puKr(p[0],p[1],7,i?c:'#f7c600',i?'#fff':'#111',i?1.2:2)});s+=puThm(38,26,166,.06+.9*q,'#e74c3c')+puTx(38,17,String(T).replace('-','−')+' °C',{s:14.5,c:PU_Q});return[s,`Heliumteilchen bei ${T} Grad.`]},
+    text(S){const T=TT[S.i];return T===-273?['−273 °C: Kälter geht es nicht','Die Teilchen stehen praktisch still. Weniger als still geht nicht.']:T<-150?['Sehr kalt: Die Teilchen sind langsam','So kalt ist es weit draußen im Weltall.']:T<50?['So schnell sind sie auch in deinem Zimmer','Wirklich fliegen Heliumteilchen hier über 1 km in der Sekunde.']:T<300?['Heißer: Die Teilchen sind schneller','Sie prallen heftiger gegen die Wand.']:['Sehr heiß: Die Teilchen rasen','1000 °C hat es in einer Kerzenflamme.']}})}};
+ANIM.puausdehn={unter:'Eine 100 m lange Brücke aus Stahl, verglichen mit −20 °C. Unten ist die Lücke am Ende (Dehnungsfuge) vergrößert gezeichnet.',foto:{sl:[.333],neben:true,t:'Wird es wärmer, wird die Brücke länger. Die Fuge lässt ihr Platz.'},init(box){
+  puWerk(box,{h:224,S:{T:10},reg:[['T','Temperatur',-20,40,10,v=>String(v).replace('-','−')+' °C']],mal(S){const d=1.2*(S.T+20)/10,g=8-d,px=g*8.5,q=(S.T+20)/60;let s=phRe(0,24,360,82,puH('#dbe9f4','#fdebd0',q))+(S.T>15?puSo(318,52,12):S.T<5?[...Array(9).keys()].map(i=>puTx(20+i*41,46+(i*29)%38,'*',{s:17,c:'#fff'})).join(''):'');
+      s+=puPa('M0 106 H54 L66 92 H0 Z M360 106 H306 L294 92 H360 Z','#9c8b73')+phRe(54,96,252,10,'#85c1e9')+phRe(40,80,278,8,'#5d6d7e')+[110,180,250].map(x=>phRe(x-5,88,10,18,'#839192')).join('')+phRe(0,80,40,12,'#9c8b73')+phRe(320,80,40,12,'#9c8b73')+puKr(319,84,15,0,PU_Q,2.4)+svgL(308,95,250,122,PU_Q,1.8)+svgL(330,95,350,122,PU_Q,1.8);
+      s+=phRe(6,122,348,98,'#fdfefe',' rx="6" stroke="#c0392b" stroke-width="2"')+phRe(8,150,232-px,34,'#5d6d7e')+phRe(242,150,110,68,'#9c8b73')+puTx((240-px)/2+2,172,'Brücke',{s:15,c:'#fff'})+puTx(298,190,'Ufer',{s:15,c:'#fff'})+maszPf(240-px,143,242,143,PU_U,{w:2,k:5})+puTx(Math.min(290,241-px/2),138,abZ(g,1)+' cm',{s:14.5,c:PU_U});
+      return[phAnz(2,136,'länger um',abZ(d,1),'cm',PU_Q)+s,`Brücke bei ${S.T} Grad, Fuge ${abZ(g,1)} Zentimeter.`]},
+    text(S){return S.T<=-20?['Im kalten Winter ist die Lücke groß','Was passiert, wenn es wärmer wird?']:S.T>=40?['Heißer Sommertag: Die Lücke ist fast zu','Ohne Fuge würde sich die Brücke verbiegen.']:['Je 10 °C mehr: 1,2 cm länger','Die Teilchen schwingen stärker und brauchen mehr Platz.']}})}};
+/* Dinge für das Temperatur-Spiel, (x | y) = Mitte unten */
+const puZeug=(n,x,y,kalt)=>{const P=(a,b)=>f1(x+a)+' '+f1(y+b),da=(a,b)=>kalt?'':puPa(`M${P(a,b)} q-6 -8 0 -15 t0 -15`,0,'#aab7b8',2.6);
+  if(n==='tasse')return da(-8,-52)+da(8,-52)+puPa(`M${P(22,-38)} q20 0 16 16 q-4 10 -20 8`,0,'#c0392b',5)+puPa(`M${P(-24,-46)} H${f1(x+24)} L${P(18,0)} H${f1(x-18)} Z`,'#e74c3c','#7b241c',2)+puEl(x,y-46,24,6,'#a0522d','#7b241c',2);
+  if(n==='wanne')return da(-20,-52)+da(20,-52)+puPa(`M${P(-66,-44)} H${f1(x+66)} Q${P(62,-4)} ${P(40,-4)} H${f1(x-40)} Q${P(-62,-4)} ${P(-66,-44)} Z`,'#fff','#555',2.4)+phRe(x-60,y-40,120,10,'#85c1e9')+phRe(x-40,y-4,8,6,'#555')+phRe(x+32,y-4,8,6,'#555')+puPa(`M${P(56,-44)} v-20 h-14 v6`,0,'#7f8c8d',5);
+  if(n==='funke')return svgL(x,y,x,y-40,'#555',3)+svgL(x,y-40,x,y-66,'#873600',5)+[...Array(12).keys()].map(i=>{const w=i*Math.PI/6,r=18+(i%3)*9;return svgL(x+6*Math.cos(w),y-66+6*Math.sin(w),x+r*Math.cos(w),y-66+r*Math.sin(w),'#f39c12',2.4)+puKr(x+r*Math.cos(w),y-66+r*Math.sin(w),2.4,'#f7c600')}).join('');
+  if(n==='topf')return da(-10,-50)+da(12,-50)+phRe(x-38,y-42,76,42,'#aab7b8',' rx="5" stroke="#333" stroke-width="2"')+phRe(x-52,y-34,14,7,'#333')+phRe(x+38,y-34,14,7,'#333')+puEl(x,y-42,38,7,'#85c1e9','#333',2);
+  if(n==='eisberg')return phRe(x-74,y-34,148,36,'#5dade2')+puPa(`M${P(-58,0)} L${P(-50,-34)} L${P(-30,-62)} L${P(-12,-52)} L${P(8,-84)} L${P(34,-50)} L${P(52,-34)} L${P(60,0)} Z`,'#eaf6fb','#7fb3d5',2)+phRe(x-74,y-33,148,35,'#3498db',' opacity=".35"');
+  return''};
+ANIM.puheiss={unter:'Temperatur und Energie sind nicht dasselbe. Fünf Fragen, auch zum Abstimmen mit der Hand.',foto:{tx:'**Spiel „Temperatur oder Energie?“** In der vollen Badewanne (40 °C) steckt mehr innere Energie als in einer Tasse Tee (80 °C), weil dort viel mehr Teilchen sind.'},init(box){
+  const Z=(a,ta,na,b,tb,nb)=>()=>phRe(0,24,360,160,'#f6f8fb',' rx="8"')+svgL(180,34,180,174,'#c5ccd6',2)+puZeug(a,90,142)+puZeug(b,270,142,tb==='20 °C')+puTx(90,166,na+', '+ta,{s:14})+puTx(270,166,nb+', '+tb,{s:14});
+  puQuiz(box,{h:190,R:[[Z('tasse','80 °C','Tee','wanne','40 °C','Badewanne'),'Wo ist die Temperatur höher?',['in der Teetasse','in der Badewanne'],0,'80 °C ist mehr als 40 °C. Die Teilchen im Tee sind schneller.'],
+    [Z('tasse','80 °C','Tee','wanne','40 °C','Badewanne'),'Und wo steckt insgesamt mehr Energie in den Teilchen?',['in der Teetasse','in der Badewanne'],1,'Dort sind rund 500-mal so viele Teilchen. Zusammen haben sie viel mehr Energie.'],
+    [Z('funke','1000 °C','Funke','topf','60 °C','Wasser'),'Woran verbrennst du dich ärger?',['an einem Funken vom Sternspritzer','am Wasser im Topf'],1,'Der Funke ist heißer, aber winzig. Er hat kaum Energie, das Wasser sehr viel.'],
+    [Z('eisberg','0 °C','Eisberg','tasse','90 °C','Kakao'),'Wo steckt mehr innere Energie?',['im Eisberg','im Kakao'],0,'Auch im Eis schwingen die Teilchen, und es sind unvorstellbar viele.'],
+    [Z('tasse','60 °C','Kakao','tasse','20 °C','Kakao'),'Ein heißer Kakao wird kalt. Wohin geht seine Energie?',['in die Luft und den Tisch','sie verschwindet','die Kälte kriecht hinein'],0,'Energie geht immer vom Heißen zum Kalten. „Kälte“ kann nicht kriechen.']]})}};
+/* --- 4.2 --- */
+ANIM.puzustand={unter:'Wasserteilchen ganz stark vergrößert. Es sind immer dieselben Teilchen, nur ihre Bewegung ändert sich.',foto:{k:['flüssig'],zeit:.1,neben:true,t:'Im Eis schwingen die Teilchen am Platz, im Wasser gleiten sie aneinander vorbei, im Dampf fliegen sie frei.'},init(box){
+  const N=24,G=[...Array(N).keys()].map(i=>{const w=phRn(i*11+5)*6.28;return[20+phRn(i*3+9)*320,26+phRn(i*7+3)*140,Math.cos(w),Math.sin(w)]}),NA={'01':'schmelzen','10':'erstarren (gefrieren)','12':'verdampfen','21':'kondensieren','02':'sublimieren','20':'resublimieren'};
+  const um=(S,z)=>{if(z===S.z)return;S.n=NA[''+S.z+z]||'';S.z=z};
+  puWerk(box,{h:196,S:{z:0,t:0,n:''},start:'▶ Bewegung an',wahl:[['fest',S=>um(S,0)],['flüssig',S=>um(S,1)],['gasförmig',S=>um(S,2)]],tick(S,dt){S.t+=dt;if(S.z===2)G.forEach(p=>{p[0]+=p[2]*120*dt;p[1]+=p[3]*120*dt;if(p[0]<18){p[0]=18;p[2]=Math.abs(p[2])}if(p[0]>342){p[0]=342;p[2]=-Math.abs(p[2])}if(p[1]<34){p[1]=34;p[3]=Math.abs(p[3])}if(p[1]>174){p[1]=174;p[3]=-Math.abs(p[3])}})},
+    mal(S){const t=S.t,B=['#eaf3fa','#e3f1fb','#fdf1ee'][S.z],c=['#5dade2','#2e86c1','#e67e22'][S.z];let s=phRe(4,20,352,168,B,' rx="6" stroke="#333" stroke-width="2.4"');if(S.z===1)s+=phRe(6,100,348,86,'#aed6f1');
+      for(let i=0;i<N;i++){let x,y;if(S.z===0){x=92+(i%8)*25+1.9*Math.sin(t*17+i*1.9);y=111+Math.floor(i/8)*25+1.9*Math.cos(t*15+i*2.7)}else if(S.z===1){const r=Math.floor(i/8),d=r%2?-1:1,u=((i%8)*43+d*t*13+r*17+4000)%344;x=8+u;y=117+r*26+6*Math.sin(t*2.3+i*2.1);x=Math.max(16,Math.min(344,x))}else{x=G[i][0];y=G[i][1]}s+=puKr(x,y,11.5,c,'#1b4f72',1.6)}
+      if(S.n)s+=puTx(180,50,S.n,{s:18,c:PU_Q,bg:B});return[s,['Eis: Teilchen schwingen am Platz','Wasser: Teilchen gleiten aneinander vorbei','Wasserdampf: Teilchen fliegen frei'][S.z]]},
+    text(S){return[['Eis: Jedes Teilchen hat seinen Platz','Es schwingt nur hin und her. Darum behält Eis seine Form.'],['Wasser: Die Teilchen gleiten aneinander vorbei','Darum kann man es ausleeren.'],['Wasserdampf: Die Teilchen fliegen frei herum','Er ist unsichtbar und braucht rund 1700-mal so viel Platz wie Wasser.']][S.z]}})}};
+ANIM.puschmelz={unter:'1 kg Eis aus dem Gefrierfach auf einer Herdplatte, die immer gleich stark heizt (1000 W).',foto:{knopf:1,zeit:.55,neben:true,t:'Beim Schmelzen und beim Sieden bleibt die Temperatur stehen, obwohl die Platte weiter heizt.'},init(box){
+  const TE=11,F=m=>m<.7?-20+20*m/.7:m<6.3?0:m<13.3?100*(m-6.3)/7:100;
+  phSzene(box,{h:252,T:TE,tempo:1,start:'▶ Einschalten',akt:0,wahl:[],mal(t,fertig){const m=20*t/TE,T=F(m),e=m<.7?1:m<6.3?1-(m-.7)/5.6:0,w=1-e,d=m>13.3,X=v=>164+v*9.2,Y=v=>198-(v+20)*1.12;let s=phRe(14,112,104,68,'#dfe6ea',' rx="5" stroke="#333" stroke-width="2.4"')+phRe(0,120,14,8,'#333')+phRe(118,120,14,8,'#333');
+      const hW=52*(d?1-(m-13.3)*.026:1);if(w>0)s+=phRe(17,178-hW*Math.min(1,.25+.75*w),98,hW*Math.min(1,.25+.75*w),'#85c1e9');for(let i=0;i<8;i++){const q=Math.max(0,Math.min(1,e*1.5-(7-i)*.07));if(q>.05){const a=23*Math.sqrt(q);s+=phRe(20+(i%4)*24.4+(23-a)/2,(i<4?128:153)+(23-a),a,a,'#f4fbff',' rx="4" stroke="#7fb3d5" stroke-width="1.8"')}}
+      if(d)for(let i=0;i<7;i++){const u=(t*1.6+i*.37)%1;s+=puKr(28+i*13,174-u*40,2+2*u,'#eaf6fb','#5499c7',1)+(i<4?puPa(`M${30+i*24} ${f1(106-u*50)} q-6 -7 0 -13 t0 -13`,0,`rgba(140,155,165,${(1-u).toFixed(2)})`,3):'')}
+      s+=phRe(8,182,116,9,t?'#e74c3c':'#7f8c8d',' rx="3"')+phRe(0,192,132,12,'#566573')+puTx(66,222,'1000 W',{s:14,c:t?PU_Q:'#555'})+puTx(66,240,m<.7?'Eis':m<6.3?'Eis und Wasser':d?'Wasser und Dampf':'Wasser',{s:14.5});
+      for(const v of[-20,0,20,40,60,80,100])s+=svgL(X(0),Y(v),X(20),Y(v),v%100?'#e6e9ee':'#aab2bd',1)+puTx(158,Y(v)+5,String(v).replace('-','−'),{s:12.5,a:'end',b:0});s+=puTx(136,54,'°C',{s:13,a:'start'})+phPf(X(0),Y(-20),X(0),44,'#222',1.6)+phPf(X(0),Y(-20),356,Y(-20),'#222',1.6);for(const v of[0,5,10,15,20])s+=puTx(X(v),214,v,{s:12.5,b:0});s+=puTx(352,232,'Zeit in min',{s:13,a:'end'});
+      let p='';[0,.7,6.3,13.3,20].forEach(v=>{if(v<m)p+=(p?'L':'M')+f1(X(v))+' '+f1(Y(F(v)))});p+=(p?'L':'M')+f1(X(m))+' '+f1(Y(T));s+=puPa(p,0,PU_Q,4)+puKr(X(m),Y(T),5.5,PU_Q,'#fff',1.4);if(m>7.6)s+=puTx(X(3.4),Y(0)-9,'schmilzt',{s:13.5,c:PU_I,bg:'#fff'});if(m>16)s+=puTx(X(16.6),Y(100)-9,'siedet',{s:13.5,c:PU_I,bg:'#fff'});
+      return[phAnz(2,92,'t',String(Math.round(m)),'min','#333')+phAnz(104,106,'T',String(Math.round(T)).replace('-','−'),'°C',PU_Q)+s,`Nach ${Math.round(m)} Minuten: ${Math.round(T)} Grad.`]},
+    text(t,fertig){const m=20*t/TE;return!t?['Steigt die Temperatur gleichmäßig?','Zeichne zuerst mit dem Finger in die Luft, wie die Linie verlaufen wird.']:m<.7?['Das Eis wird wärmer','Die Teilchen schwingen stärker.']:m<6.3?['0 °C: Die Temperatur bleibt stehen','Die ganze Energie löst jetzt Teilchen von ihren Plätzen.']:m<13.3?['Alles geschmolzen, jetzt wird das Wasser wärmer','Die Teilchen werden schneller.']:['100 °C: Die Temperatur bleibt wieder stehen','Die Energie trennt die Teilchen voneinander. Alles zu verdampfen würde noch über 30 Minuten dauern.']}})}};
+ANIM.puphasen={unter:'Fünf Situationen aus dem Alltag. Welcher Übergang ist es?',foto:{tx:'**Spiel „Was passiert hier?“** Der Schneemann schmilzt, am Badezimmerspiegel kondensiert Wasserdampf, Wäsche trocknet (verdunsten), Wachs erstarrt, Nudelwasser verdampft.'},init(box){
+  const O=['schmelzen','erstarren','verdampfen','kondensieren'],bg=c=>phRe(0,24,360,150,c,' rx="8"'),tr=(x,y,r)=>puPa(`M${x} ${y-r*1.7} Q${x+r*1.1} ${y-r*.2} ${x+r*.9} ${y+r*.2} A${r*.95} ${r*.95} 0 1 1 ${x-r*.9} ${y+r*.2} Q${x-r*1.1} ${y-r*.2} ${x} ${y-r*1.7} Z`,'#5dade2','#1f618d',1.4);
+  puQuiz(box,{h:182,R:[
+    [()=>bg('#d6eaf8')+puSo(310,62,16)+phRe(0,150,360,24,'#a9dfbf')+puEl(180,153,76,9,'#aed6f1')+puKr(180,122,31,'#fff','#99a3a4',2)+puKr(182,77,20,'#fff','#99a3a4',2)+puKr(176,73,2.4,'#222')+puKr(189,73,2.4,'#222')+puPa('M182 79 l20 5 l-20 2 Z','#e67e22')+phRe(160,50,42,6,'#222',' transform="rotate(-9 180 53)"')+phRe(167,30,28,22,'#222',' transform="rotate(-9 180 41)"')+tr(146,136,5)+tr(218,128,5),'Frühling: Der Schneemann wird kleiner.',O,0,'Festes Eis wird flüssig. Dafür braucht es Energie, die kommt von der Sonne.'],
+    [()=>bg('#fdf2e9')+phRe(112,34,136,104,'#d5e8ef',' rx="8" stroke="#a04000" stroke-width="5"')+[...Array(20).keys()].map(i=>tr(126+phRn(i*3+1)*108,54+phRn(i*5+2)*74,3+phRn(i)*3)).join('')+puPa('M90 170 q8 -14 20 -14 h140 q12 0 20 14 Z','#fff','#888',2)+puPa('M40 160 q-10 -14 0 -28 t0 -28 M62 160 q-10 -14 0 -28 t0 -28',0,'#bfc9ca',4),'Nach dem Duschen ist der Spiegel nass.',O,3,'Unsichtbarer Wasserdampf trifft auf die kalte Scheibe und wird wieder flüssig.'],
+    [()=>bg('#d6eaf8')+puSo(36,58,14)+phRe(0,154,360,20,'#a9dfbf')+svgL(70,40,70,160,'#7e5109',6)+svgL(300,40,300,160,'#7e5109',6)+svgL(70,48,300,48,'#555',2)+puPa('M104 50 h44 l16 16 l-10 12 l-8 -6 v44 h-40 v-44 l-8 6 l-10 -12 Z','#e74c3c','#7b241c',2)+puPa('M196 50 h44 l4 66 h-18 l-8 -44 l-8 44 h-18 Z','#2e86c1','#1b4f72',2)+[120,146,206,236].map(x=>puPa(`M${x} 44 q-5 -5 0 -10 t0 -9`,0,'#8fa5b5',2)).join(''),'Die Wäsche trocknet an der Leine.',O,2,'Flüssiges Wasser wird Dampf, auch weit unter 100 °C. Dann sagt man „verdunsten“.'],
+    [()=>bg('#fef9e7')+phRe(0,150,360,24,'#b9770e')+phRe(162,76,36,74,'#f9e79f',' stroke="#b7950b" stroke-width="2"')+puPa('M180 74 v-10',0,'#333',2.4)+puPa('M180 64 q-12 -14 0 -34 q12 20 0 34 Z','#f39c12','#d35400',1.6)+puPa('M196 78 q10 4 8 26 q-2 12 -6 10 q-3 -2 -2 -36 Z M162 84 q-8 4 -7 30 q1 30 6 34 h2 Z','#f9e79f','#b7950b',2)+puEl(212,151,18,5,'#f9e79f','#b7950b',1.6),'Ein Wachstropfen rinnt herunter und wird hart.',O,1,'Flüssiges Wachs wird fest und gibt dabei Energie ab. Darum ist ein Tropfen auf der Haut so heiß.'],
+    [()=>bg('#fdf6ee')+phRe(0,150,360,24,'#566573')+phRe(118,146,124,6,'#e74c3c')+puZeug('topf',180,146)+[150,166,196,212].map((x,i)=>puPa(`M${x} ${92-i%2*6} q-8 -9 0 -18 t0 -18`,0,'#aab7b8',4)).join('')+[160,172,186,198].map(x=>puKr(x,104,3.4,'#fff','#2e86c1',1)).join(''),'Das Nudelwasser brodelt.',O,2,'Bei 100 °C wird das Wasser überall zu Dampf, auch unten im Topf. Darum die Blasen.']]})}};
+/* --- 4.3 --- */
+ANIM.puleiter={unter:'Drei Stäbe stecken in heißem Wasser (80 °C). Am oberen Ende klebt je eine Erbse mit Butter. Butter schmilzt bei etwa 32 °C.',foto:{knopf:1,zeit:.35,neben:true,t:'Kupfer leitet die Wärme schnell nach oben, Stahl langsamer, Holz fast gar nicht.'},init(box){
+  const TE=9,L=[['Kupfer',1.1e-4,1],['Stahl',1.2e-5,10],['Holz',1.5e-7,1e9]],ef=z=>{const t=1/(1+.3275911*z);return(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z)};
+  phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Uhr starten',akt:0,wahl:[],mal(t,fertig){const m=12*t/TE;let s=phRe(40,150,280,60,'#fadbd8',' rx="4" stroke="#555" stroke-width="2.4"')+phRe(42,158,276,50,'#f5b7b1')+puTx(180,202,'heißes Wasser, 80 °C',{s:14,c:'#922b21'});
+      L.forEach(([n,D,z],i)=>{const x=90+i*90,f=m*60;for(let k=0;k<20;k++){const h=(k+.5)/20*.15,T=f>0?ef(h/(2*Math.sqrt(D*f))):0,y=158-(k+1)*5;s+=phRe(x-6,y,12,5.4,puH(['#d9a441','#b2babb','#d7b48a'][i],'#e5281c',T))}s+=phRe(x-6,158,12,24,'#e5281c')+phRe(x-6,58,12,124,'none',' stroke="#444" stroke-width="1.6"');const a=m>=z,q=a?Math.min(1,(m-z)*2.2):0;if(!a)s+=puKr(x+8,62,4,'#f7dc6f');s+=puKr(x+14+q*11,60+q*q*84,7,'#58b368','#1e8449',1.8)+puTx(x,46,n,{s:15})});
+      return[phAnz(2,100,'t',String(Math.floor(m+.02)),'min','#333')+s,`Nach ${Math.floor(m)} Minuten.`]},
+    text(t,fertig){const m=12*t/TE;return!t?['Welche Erbse fällt zuerst?','Und fällt die dritte auch?']:m<1?['Die Wärme wandert nach oben','']:m<10?['Kupfer war am schnellsten','Metalle leiten Wärme gut.']:['Jetzt auch Stahl, das Holz bleibt oben kalt','Darum haben Pfannen oft einen Holz- oder Kunststoffgriff.']}})}};
+ANIM.puwaerme={unter:'Drei Wege der Wärme. Bei jedem bewegt sich etwas anderes.',foto:{k:['Strömung'],knopf:1,zeit:.7,neben:true,t:'Strömung: Warme Luft steigt am Heizkörper auf und nimmt ihre Energie mit.'},init(box){
+  puWerk(box,{h:212,S:{z:0,t:0},start:'▶ Los',wahl:[['Leitung',S=>{S.z=0;S.t=0}],['Strömung',S=>{S.z=1;S.t=0}],['Strahlung',S=>{S.z=2;S.t=0}]],tick(S,dt){S.t+=dt},mal(S){const t=S.t;let s;
+      if(S.z===0){s=phRe(0,0,360,212,'#fdf6ee',' rx="8"')+puPa(`M20 196 q-12 -26 10 -52 q4 16 14 22 q0 -22 14 -34 q22 34 8 64 Z`,'#f39c12','#d35400',2)+puPa(`M32 196 q-4 -14 8 -26 q14 12 8 26 Z`,'#f7dc6f')+phRe(8,86,344,46,'#eef1f4',' rx="6" stroke="#555" stroke-width="2.4"')+puTx(352,76,'Metallstab, stark vergrößert',{s:13.5,a:'end',b:0});for(let i=0;i<15;i++){const a=Math.max(0,Math.min(1,(t*3.2-i)/3)),A=.5+3.6*a*(1-i*.022);s+=[97,121].map((y,j)=>puKr(22+i*22.5+(t?A*Math.sin(t*21+i*1.7+j):0),y+(t?A*.8*Math.cos(t*19+i*2.3+j*2):0),8,puH('#5dade2','#e74c3c',a),'#1b2631',1.4)).join('')}s+=puTx(200,170,'Die Bewegung wandert weiter,',{s:14,c:PU_Q})+puTx(200,188,'die Teilchen bleiben am Platz.',{s:14,c:PU_Q})}
+      else if(S.z===1){s=phRe(0,0,360,212,'#fbfcfd',' rx="8" stroke="#555" stroke-width="2.4"')+phRe(6,30,10,74,'#aed6f1',' stroke="#555" stroke-width="1.6"')+[0,1,2,3].map(i=>phRe(20+i*10,126,8,66,'#e74c3c',' rx="3" stroke="#7b241c" stroke-width="1.4"')).join('')+phRe(0,200,360,12,'#c8a27a')+puMia(220,198,1.25);const W=620;for(let i=0;i<22;i++){const u=((i/22*W+t*46)%W);let x,y;if(u<150){x=40;y=178-u}else if(u<400){x=40+(u-150)*1.12;y=28}else if(u<550&&u>=400){x=320;y=28+(u-400)}else{x=320-(u-550)*4;y=178}const k=u<150?u/150:u<400?1-(u-150)/420:u<550?.4-(u-400)/375:0;s+=puKr(x+4*Math.sin(i*5),y+5*Math.cos(i*3),6,puH('#5dade2','#e74c3c',k),'#fff',1)}s+=phPf(66,150,66,96,PU_Q,4)+phPf(150,50,220,50,'#d98880',4)+phPf(296,70,296,124,'#5dade2',4)+puTx(134,112,'warme Luft steigt',{s:13.5,c:PU_Q})}
+      else{s=phRe(0,0,360,212,'#1c2340',' rx="8"')+phRe(0,186,360,26,'#3b4a2f')+puPa('M34 186 q-16 -34 10 -74 q4 26 16 32 q2 -34 18 -50 q32 50 12 92 Z','#f39c12','#d35400',2)+puPa('M48 186 q-6 -22 12 -40 q20 20 10 40 Z','#f7dc6f')+svgL(26,188,102,180,'#6e4b2a',9)+svgL(28,180,100,190,'#7d5632',9)+puMia(290,188,1.7,{blick:-1});for(let j=0;j<4;j++){const u=(t*.9+j*.25)%1,x=108+u*132,y=112+j*18;let p=`M${f1(x)} ${y}`;for(let q=1;q<=9;q++)p+=` L${f1(x+q*4)} ${f1(y+5*Math.sin(q*1.4))}`;s+=puPa(p,0,'#ff7b61',3)+phPf(x+36,y,x+46,y,'#ff7b61',3)}s+=puTx(180,34,'Infrarot-Strahlung, unsichtbar',{s:14.5,c:'#ffc2b5'})+puTx(180,54,'(hier rot gezeichnet)',{s:13,b:0,c:'#ffc2b5'})}
+      return[s,['Wärmeleitung in einem Stab','Warme Luft strömt im Zimmer','Strahlung vom Lagerfeuer'][S.z]]},
+    text(S){return[['Leitung: Teilchen stoßen ihre Nachbarn an','Gut in Metallen, schlecht in Holz, Styropor und Luft.'],['Strömung: Warme Teilchen wandern und nehmen Energie mit','Geht nur in Luft und Flüssigkeiten. Auch Meeresströmungen arbeiten so.'],['Strahlung: Energie ohne Teilchen dazwischen','So kommt die Wärme der Sonne durch das leere Weltall. Im Rücken bleibt es kalt.']][S.z]}})}};
+ANIM.puhausw={unter:'Ein altes Haus als Beispiel. Tipp auf Dach, Wand, Fenster und Keller, um sie besser zu dämmen.',foto:{neben:true,t:'Ungedämmt geht durch Dach und Wände am meisten Wärme verloren.'},init(box){
+  const A={d:30,w:35,f:20,b:15},N={d:5,w:10,f:10,b:5},NA={d:'Dach',w:'Wände',f:'Fenster',b:'Boden'};
+  puWerk(box,{h:238,S:{d:0,w:0,f:0,b:0,l:''},klick(S,k){S[k]^=1;S.l=k},knopf:[['↺ Altes Haus',S=>{S.d=S.w=S.f=S.b=0;S.l=''}]],mal(S){const v=k=>S[k]?N[k]:A[k],su=v('d')+v('w')+v('f')+v('b'),D='#f4d03f',pf=(x1,y1,x2,y2,k)=>phPf(x1,y1,x2,y2,'#e74c3c',2+v(k)*.3);let s=phRe(0,24,360,172,'#d9e6f2')+phRe(0,196,360,42,'#a08462')+puTx(44,50,'außen 0 °C',{s:13,c:PU_I});
+      s+=puKl('d','Dach',puPo([[74,106],[180,44],[286,106]],S.d?D:'#b55239','#5b2c1d',S.d?8:4)+puPo([[104,104],[180,60],[256,104]],'#fdebd0'),S.d)+puKl('w','Wände',phRe(90,106,180,90,S.w?D:'#c9b79c',' stroke="#5b4a35" stroke-width="3"')+phRe(S.w?106:98,106,S.w?148:164,90,'#fdebd0'),S.w)+puKl('b','Boden',phRe(86,192,188,S.b?14:7,S.b?D:'#7f8c8d',' stroke="#444" stroke-width="2"')+`<rect x="86" y="180" width="188" height="32" fill="transparent"/>`,S.b);
+      const fe=x=>phRe(x,124,34,36,'#d6eaf8',` stroke="${S.f?'#1e8449':'#6e5a44'}" stroke-width="${S.f?6:3}"`)+svgL(x+17,124,x+17,160,S.f?'#1e8449':'#6e5a44',2.4);s+=puKl('f','Fenster',fe(118)+fe(208),S.f)+puTx(180,182,'innen 20 °C',{s:13.5,c:PU_Q});s+=pf(150,64,132,34,'d')+pf(212,64,230,34,'d')+pf(92,176,46,176,'w')+pf(268,176,314,176,'w')+pf(134,120,134,98,'f')+pf(226,120,226,98,'f')+pf(180,208,180,236,'b');
+      s+=puTx(262,50,'Dach '+v('d')+' %',{s:13.5,a:'start',c:PU_Q})+puTx(322,142,'Wände',{s:13.5,c:PU_Q})+puTx(322,158,v('w')+' %',{s:13.5,c:PU_Q})+puTx(180,140,'Fenster',{s:12.5,c:PU_Q})+puTx(180,156,v('f')+' %',{s:13,c:PU_Q})+puTx(204,229,'Boden '+v('b')+' %',{s:13.5,a:'start',c:'#fff'});return[phAnz(2,150,'Heizen',String(su),'%',PU_Q)+s,`Das Haus braucht ${su} Prozent der früheren Heizenergie.`]},
+    text(S){const n=S.d+S.w+S.f+S.b,su=(S.d?5:30)+(S.w?10:35)+(S.f?10:20)+(S.b?5:15);return!n?['Wo geht am meisten Wärme hinaus?','Was würdest du zuerst dämmen, wenn nur Geld für eines da ist?']:n>3?['Nur noch 30 %: Das spart 70 % Heizenergie','Dämmstoffe bestehen fast nur aus eingesperrter Luft.']:[`${S[S.l]?NA[S.l]+' gedämmt':'Dämmung weg'}: Heizen braucht ${su} %`,'Gelb: Dämmung. Grün: neue Fenster.']}})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};

@@ -5570,5 +5570,222 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-pu4-temperatur",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Temperatur und Teilchen",
+  "beschr": "Drei Schüsseln täuschen die Hand, Teilchen rasen, eine Brücke wird länger. Was Temperatur wirklich ist. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Stühle angreifen | 10 |\n| Drei Schüsseln | 25 |\n| Teilchen | 15 |\n| Spiel Temperatur oder Energie | 15 |\n| Brücke, Messgeräte | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** drei Schüsseln, Thermometer, warmes und kaltes Wasser. Dazu ein Infrarot- und ein Fieberthermometer zum Herzeigen.\n\n**Das glauben viele:** „Metall ist von Natur aus kalt.“ „Die Kälte kommt herein.“ „Wolle wärmt.“ „Mehr Wärme heißt höhere Temperatur.“ Die Begriffe Temperatur, innere Energie und Wärme sauber trennen, das verlangt der Lehrplan.\n\n**Hintergrund:** Die Geschwindigkeiten in der Animation stehen im richtigen Verhältnis (Wurzel aus der absoluten Temperatur). Die Brücke: Stahl dehnt sich je Meter und °C um 0,012 mm aus, also 100 m bei 10 °C um 1,2 cm. Der tiefste Punkt liegt genau bei −273,15 °C.\n\n**Sicherheit:** Warmes Wasser höchstens 40 °C. Infrarotthermometer haben oft einen Zielpunkt-Laser, nicht in Augen richten.\n\n**Fächer verbinden:** Chemie (Teilchenmodell), Biologie (Temperatursinn).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Metallstuhl und ein Holzstuhl stehen seit gestern im selben Zimmer. Der Metallstuhl fühlt sich kälter an. Was zeigt das Thermometer?**\n\n| | Meine Vermu­tung |\n| A | Der Metallstuhl ist wirklich kälter. |\n| B | Beide haben dieselbe Temperatur. |\n| C | Der Holzstuhl ist kälter. |\n| D | Metall hat keine Temperatur. |\n\nGreif zuerst selbst auf Metall und auf Holz. Stimmt dann ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Schüsseln",
+    "text": "**Wie gut ist deine Hand als Thermometer?** Füllt drei Schüsseln: kaltes, lauwarmes und gut warmes Wasser (höchstens 40 °C).\n\n| | So geht es |\n| 1 | Linke Hand ins kalte, rechte Hand ins warme Wasser, 1 Minute lang. |\n| 2 | Dann beide Hände zugleich ins lauwarme Wasser. |\n| 3 | Was meldet die linke Hand, was die rechte? |\n| 4 | Messt alle drei Schüsseln mit dem Thermometer. |\n\n[[Klick]]\n\n| | Sie meldet |\n| linke Hand | [[+]] warm! |\n| rechte Hand | [[+]] kalt! |\n| Thermometer | [[+]] überall im lauwarmen Wasser gleich viel |\n\n[[Klick]]\n\n> Die Haut ist kein Thermometer. Sie spürt, ob Energie **in die Hand hinein** oder **aus ihr heraus** geht.\n\n[[Klick]]\n\nDarum wirkt der Metallstuhl kalt: Metall leitet die Energie schnell aus der Hand weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist Temperatur?",
+    "text": "**In jedem Stoff bewegen sich die Teilchen, immer.** Schieb den Regler ganz nach links. Gibt es eine tiefste Temperatur?\n\n[[Animation puteilchen]]\n\n[[Klick]]\n\n> Die **Temperatur** sagt, wie heftig sich die Teilchen bewegen.\n> Bei **−273 °C** stehen sie praktisch still. Kälter geht es nicht.\n\n[[Klick]]\n\nGibt es auch eine höchste Temperatur?\n\n[[Klick]]\n\nNein, schneller geht immer noch. Im Inneren der Sonne hat es 15 Millionen °C."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur oder Energie?",
+    "text": "**Alle Teilchen zusammen haben Energie. Sie heißt innere Energie.** Wo steckt mehr davon?\n\n[[Animation puheiss]]\n\n[[Klick]]\n\n> | | hängt ab von |\n> | Temperatur | wie schnell die Teilchen sind |\n> | innere Energie | wie schnell sie sind **und wie viele** es sind |\n\n[[Klick]]\n\n**Wärme** ist Energie, die unterwegs ist. Sie geht von selbst immer vom Heißen zum Kalten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-tp-hand-mc",
+     "pu4-tp-luecke",
+     "pu4-tp-energie-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum Brücken Lücken haben",
+    "text": "**Wärmer heißt: Die Teilchen schwingen stärker und brauchen mehr Platz.** Was bedeutet das für eine 100 m lange Brücke?\n\n[[Animation puausdehn]]\n\n[[Klick]]\n\n> Fast alle Stoffe **dehnen sich aus**, wenn sie wärmer werden.\n\n[[Klick]]\n\n| | Das nützt man aus |\n| Flüssigkeits­thermometer | [[+]] Die Flüssigkeit steigt im Röhrchen. |\n| fester Schraub­verschluss | [[+]] Heißes Wasser darüber, der Deckel wird weiter. |\n| Eisen­bahn­schienen | [[+]] Man schweißt sie bei mittlerer Temperatur fest. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur messen",
+    "text": "**Wähle das richtige Messgerät.**\n\n| Gerät | So misst es | Gut für |\n| Flüssigkeits­thermometer | [[+]] Flüssigkeit dehnt sich aus. | [[+]] Zimmer, Wetter |\n| digitales Thermometer | [[+]] Wider­stand ändert sich. | [[+]] Fieber, Küche |\n| Infrarot­thermometer | [[+]] fängt Wärme­strahlung auf. | [[+]] heiße Pfanne, ohne Berühren |\n\n[[Klick]]\n\n**Messt zu dritt:** Wand, Fenster, Heizkörper, Handfläche, Boden. Schätzt immer zuerst."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-tp-bruecke-tab",
+     "pu4-tp-geraet-zuord",
+     "pu4-tp-null-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Temperatur | Wie schnell sind die Teilchen? |\n> | innere Energie | Energie aller Teilchen zusammen |\n> | Wärme | geht vom Heißen zum Kalten |\n> | tiefste Tempe­ratur | −273 °C |\n> | Aus­dehnung | wärmer braucht mehr Platz |\n\n**Rückblick:** B war richtig, beide Stühle haben Zimmertemperatur. Und was ist mit einer Mütze: Wärmt sie einen Schneemann?\n\n[[Klick]]\n\nNein. Eine Mütze macht nichts warm, sie bremst nur die Wärme. Der Schneemann schmilzt damit sogar langsamer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-tp-st-mc",
+     "pu4-tp-st-fliese-mc",
+     "pu4-tp-st-mische-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-schmelzen",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Schmelzen und Verdampfen",
+  "beschr": "Die Platte heizt, aber die Temperatur bleibt stehen. Warum? Mit Eisversuch, Teilchen und Alltagsspiel. Etwa 145 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Zustände | 15 |\n| Eis erwärmen, Diagramm | 40 |\n| Temperatur macht Pause | 15 |\n| Spiel und Verdunsten | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Glas, zerkleinertes Eis, Schüssel mit warmem Wasser (40 °C), Thermometer, Uhr. Rühren ist wichtig, sonst misst man an einer Stelle mehr als 0 °C.\n\n**Das glauben viele:** „Der weiße Nebel über dem Topf ist Dampf.“ Nebel sind schon wieder Tröpfchen, Dampf ist unsichtbar. „In den Blasen ist Luft.“ Beim Sieden ist es Wasserdampf. „Mehr Hitze, höhere Siedetemperatur.“\n\n**Hintergrund:** In der Animation heizt die Platte mit 1000 W und ohne Verluste. Eis erwärmen (20 °C) 42 kJ, schmelzen 334 kJ, auf 100 °C erwärmen 419 kJ, verdampfen 2257 kJ. 100 °C gilt auf Meereshöhe, am Großglockner (3798 m) siedet Wasser schon bei etwa 88 °C.\n\n**Sicherheit:** Kein Versuch mit siedendem Wasser in Schülerhand.\n\n**Fächer verbinden:** Chemie (Aggregatzustände), Geografie (Stadtklima).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Nudelwasser kocht schon. Du drehst die Platte noch höher auf. Was passiert mit der Temperatur des Wassers?**\n\n| | Meine Vermu­tung |\n| A | Sie steigt auf 120 °C. |\n| B | Sie bleibt bei 100 °C. |\n| C | Sie sinkt, weil Dampf entweicht. |\n| D | Sie steigt langsam immer weiter. |\n\nWerden die Nudeln dadurch schneller fertig?"
+   },
+   {
+    "typ": "text",
+    "titel": "Fest, flüssig, gasförmig",
+    "text": "**Es sind immer dieselben Teilchen.** Schalte um und lies den Namen des Übergangs.\n\n[[Animation puzustand]]\n\n[[Klick]]\n\n| Übergang | heißt |\n| fest → flüssig | [[+]] schmelzen |\n| flüssig → fest | [[+]] erstarren |\n| flüssig → gasförmig | [[+]] verdampfen |\n| gasförmig → flüssig | [[+]] kondensieren |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eis erwärmen",
+    "text": "**Ihr braucht ein Glas mit viel Eis und wenig Wasser, ein Thermometer und eine Uhr.** Stellt das Glas in warmes Wasser und rührt ständig um.\n\n| Zeit in min | 0 | 2 | 4 | 6 | 8 | 10 |\n| Temperatur in °C | | | | | | |\n\n[[Klick]]\n\nZeichnet die Werte in ein Diagramm. Was fällt auf?\n\n[[Klick]]\n\nSolange Eis da ist, bleibt das Thermometer nahe bei 0 °C. Erst danach steigt es."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Temperatur macht Pause",
+    "text": "**1 kg Eis kommt auf die Herdplatte.** Zeichne zuerst mit dem Finger in die Luft, wie die Temperaturkurve verläuft.\n\n[[Animation puschmelz]]\n\n[[Klick]]\n\n> Beim **Schmelzen** und beim **Sieden** bleibt die Temperatur stehen.\n> Die Energie macht die Teilchen dann nicht schneller, sie **trennt** sie voneinander.\n\n[[Klick]]\n\n| Wasser | bei |\n| schmilzt und gefriert | [[+]] 0 °C |\n| siedet und kondensiert | [[+]] 100 °C |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sm-teilchen-zuord",
+     "pu4-sm-kurve-mc",
+     "pu4-sm-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert hier?",
+    "text": "**Fünf Bilder aus dem Alltag.** Stimmt mit den Fingern ab: 1 schmelzen, 2 erstarren, 3 verdampfen, 4 kondensieren.\n\n[[Animation puphasen]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Schwitzen kühlt",
+    "text": "**Gib einen Tropfen Wasser auf den Handrücken und blas darüber.** Was spürst du?\n\n[[Klick]]\n\n> Beim **Verdunsten** nimmt das Wasser Energie mit. Deine Haut wird kühler.\n\n[[Klick]]\n\n| | Was steckt dahinter? |\n| Schwitzen | [[+]] Der Schweiß verdunstet und kühlt dich. |\n| nasser Badeanzug im Wind | [[+]] Viel Wasser verdunstet, dir wird kalt. |\n| Brandblase durch Dampf | [[+]] Dampf kondensiert auf der Haut und gibt die ganze Energie ab. |\n| Bäume in der Stadt | [[+]] Sie verdunsten Wasser und kühlen die Straße. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sm-ein",
+     "pu4-sm-dampf-mc",
+     "pu4-sm-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | fest | Teilchen am festen Platz |\n> | flüssig | gleiten aneinander vorbei |\n> | gas­förmig | fliegen frei |\n> | schmelzen, verdampfen | braucht Energie |\n> | erstarren, konden­sieren | gibt Energie ab |\n> | während­dessen | Die Temperatur bleibt gleich. |\n\n**Rückblick:** B war richtig. Was spart also beim Nudelkochen Strom?\n\n[[Klick]]\n\nZurückdrehen, sobald das Wasser kocht, und Deckel drauf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sm-st-mc",
+     "pu4-sm-st-eis-mc",
+     "pu4-sm-st-brille-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-waerme",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Wie Wärme übertragen wird",
+  "beschr": "Warum ein Wollpullover Eis kalt hält: Leitung, Strömung, Strahlung und ein Haus, das ihr selbst dämmt. Etwa 140 Minuten.",
+  "thema": "Wärmelehre",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drei Wege | 20 |\n| Drei Löffel | 35 |\n| Thermoskanne | 15 |\n| Haus dämmen | 20 |\n| Üben | 45 |\n\n**Material je Gruppe:** hohes Glas, heißes Wasser (höchstens 60 °C, die Lehrkraft gießt ein), drei Löffel aus verschiedenen Stoffen, Butter, drei Erbsen, Uhr. Der Versuch zum Rückblick geht auch wirklich: zwei Eiswürfel, einer in Alufolie, einer in Wolle.\n\n**Variablen kontrollieren** ist eine Grundfertigkeit im Lehrplan: nur eine Größe ändern, alles andere gleich lassen. In Schritt 3 die Klasse selbst darauf kommen lassen.\n\n**Hintergrund:** Die Stäbe der Animation sind 15 cm hoch und dick, die Abkühlung an der Luft ist nicht berücksichtigt. Zahlen: Kupfer leitet etwa 9-mal so gut wie Stahl und etwa 700-mal so gut wie Wasser. Das Beispielhaus ist mit gerundeten Werten erfunden, die Größenordnung passt für unsanierte Einfamilienhäuser. Lüften ist weggelassen.\n\n**Klima (fächerübergreifend):** Heizen ist ein großer Teil des Energieverbrauchs im Haushalt, siehe [[Lernpfad: Klimaschutz: Was bringt wie viel?]].\n\n**Berufe:** Energieberatung, Installations- und Gebäudetechnik, Bauphysik.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du willst ein Eis am Stiel im heißen Auto möglichst lange kalt halten. Worin wickelst du es ein?**\n\n| | Meine Vermu­tung |\n| A | in Alufolie, die ist kühl |\n| B | in einen dicken Wollpullover |\n| C | in nichts, sonst wird es warm |\n| D | in ein nasses Papier |\n\nWollpullover wärmen doch. Oder?"
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Wege der Wärme",
+    "text": "**Wärme kommt auf drei Arten von einem Ort zum anderen.** Was bewegt sich jeweils?\n\n[[Animation puwaerme]]\n\n[[Klick]]\n\n> | Weg | Was passiert? |\n> | Leitung | Teilchen stoßen ihre Nachbarn an. |\n> | Strömung | Warme Teilchen wandern mit. |\n> | Strahlung | Energie reist ohne Teilchen. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Drei Löffel",
+    "text": "**Stellt einen Metall-, einen Plastik- und einen Holzlöffel in heißes Wasser (60 °C).** Klebt oben mit Butter je eine Erbse an.\n\n[[Klick]]\n\nIhr wollt wissen, welcher Stoff besser leitet. Was muss bei allen drei Löffeln **gleich** sein?\n\n[[Klick]]\n\nLänge, Dicke, Menge der Butter, Tiefe im Wasser. Nur der Stoff darf verschieden sein, sonst ist der Versuch nicht fair.\n\n[[Klick]]\n\nVergleicht mit dem Versuch im Labor:\n\n[[Animation puleiter]]\n\n[[Klick]]\n\n| leitet gut | leitet schlecht (dämmt) |\n| [[+]] Kupfer, Aluminium, Eisen | [[+]] Holz, Plastik, Styropor, Wolle, Luft |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-wt-weg-ein",
+     "pu4-wt-luecke",
+     "pu4-wt-fair-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Thermoskanne",
+    "text": "**Sie muss alle drei Wege versperren.** Überlege mit deinem Nachbarn: Was hilft gegen welchen Weg?\n\n| Bauteil | bremst |\n| leerer Raum (Vakuum) zwischen zwei Wänden | [[+]] Leitung und Strömung: keine Teilchen |\n| spiegelnde Wand | [[+]] Strahlung: Sie wird zurückgeworfen. |\n| Deckel | [[+]] Strömung und Verdunsten |\n\n[[Klick]]\n\nHält eine Thermoskanne auch Eistee kalt?\n\n[[Klick]]\n\nJa. Sie bremst die Wärme in beide Richtungen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Haus dämmen",
+    "text": "**Ein altes Haus verliert im Winter viel Wärme.** Ihr habt nur Geld für zwei Maßnahmen. Welche wählt ihr?\n\n[[Animation puhausw]]\n\n[[Klick]]\n\n> **Dämmen** heißt: Wärme bremsen. Die meisten Dämmstoffe halten **Luft** fest, denn ruhende Luft leitet sehr schlecht.\n\n[[Klick]]\n\n**Stoßlüften:** Warum 5 Minuten ganz auf und nicht den halben Tag gekippt?\n\n[[Klick]]\n\nDie Luft ist schnell getauscht, aber die Wände bleiben warm."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-wt-haus-tab",
+     "pu4-wt-pullover-mc",
+     "pu4-wt-heiz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Weg | Beispiel | Bremse |\n> | Leitung | Löffel in der Suppe | Holz, Luft |\n> | Strö­mung | Luft über dem Heiz­körper | Deckel, Fenster zu |\n> | Strah­lung | Sonne, Lager­feuer | spie­gelnde Fläche |\n\n**Rückblick:** B war richtig. Der Pullover wärmt nicht, er **bremst** die Wärme, hier auf dem Weg zum Eis. Erklär das jemandem zu Hause."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-wt-st-mc",
+     "pu4-wt-st-sonne-mc",
+     "pu4-wt-st-gitter-mc"
+    ]
+   }
+  ]
  }
 ]
