@@ -779,11 +779,16 @@ T('Rechnen mit Vektoren', """In der Ebene hat ein Vektor zwei Koordinaten, im Ra
 Das Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.
 
 > **Rechnen mit Vektoren**
-> ~ Länge: |[[→a]]| = √(a₁² + a₂² + a₃²)
-> ~ Skalarprodukt: [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
-> ~ normal: [[→a]] · [[→b]] = 0
-> ~ parallel: [[→b]] = r · [[→a]]
+> ~~
+> **Länge:**
+> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)
+> **Skalarprodukt:**
+> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
 > In der Ebene fällt die dritte Koordinate weg.
+> ~~
+> | Lage | Formel | Zeichnung |
+> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |
+> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |
 
 [[Klick]]
 
@@ -794,11 +799,11 @@ Das Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.
 > | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |""")
 
 T('Punkte und Vektoren', """> **Punkte und Vektoren**
-> | gesucht | Formel |
-> | Vektor von A nach B | [[→AB]] = B − A |
-> | Abstand von A und B | |[[→AB]]| |
-> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) |
-> | Parallelo­gramm ABCD | D = A + [[→BC]] |
+> | gesucht | Formel | Zeichnung |
+> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |
+> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |
+> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |
+> | Parallelo­gramm ABCD | D = A + [[→BC]] | [[Skizze m8-fo-para]] |
 
 [[Klick]]
 
@@ -814,7 +819,7 @@ Eine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Ang
 
 Der Weg ist 3 km lang. Nach der Hälfte ist die Drohne im Punkt (2 | 1 | 2,5).""")
 
-A('Anwenden: Vektoren', ['m8-ag-vek-deuten', 'm8-ag-vek-normal3d'])
+A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-korb', 'm8-ag-vek-normal3d'])
 
 T('Geraden in Parameterform', """**Wie kommt man zu jedem Punkt der Geraden g?**
 
@@ -845,22 +850,17 @@ T('Geraden in der Ebene', """[[Bild kd-richtung]]
 
 **Wie beschreibt man die Gerade g?**
 
-| Darstellung | [[+]] hier |
-| y = k · x + d | y = 0,75 · x + 6 |
-| Richtungs­vektor | k = 0,75 = [[3 | 4]], also [[→r]] = [[vek 4; 3]] |
-| Parameter­form | X = [[vek 0; 6]] + t · [[vek 4; 3]] |
-| Normal­vektor | [[→r]] kippen: [[→n]] = [[vek 3; −4]] |
-| Gleichung | 3x − 4y = −24 |
-
 [[Klick]]
 
-> **Normalvektorform (nur in der Ebene)**
-> ~ [[→n]] · X = [[→n]] · P
-> Ausgerechnet ergibt das die Gleichung
-> ~ a · x + b · y = c mit [[→n]] = [[vek a; b]]
-> **Kippen:** Koordinaten vertauschen und bei einer das Vorzeichen ändern.
-
-**Querverbindung:** Die Steigung k der linearen Funktion steckt im Richtungsvektor: 4 nach rechts, 3 nach oben.""")
+> **Darstellungen einer Geraden in der Ebene**
+> | Darstellung | man braucht | Formel, Beispiel g |
+> | Lineare Funktion | k und d | y = k · x + d[[br]]y = 0,75 · x + 6 |
+> | Parameter­form | Punkt P, Richtungs­vektor [[→r]] | X = P + t · [[→r]][[br]]X = [[vek 0; 6]] + t · [[vek 4; 3]] |
+> | Normal­vektorform | Punkt P, Normal­vektor [[→n]] | [[→n]] · X = [[→n]] · P[[br]][[vek 3; −4]] · X = [[vek 3; −4]] · [[vek 0; 6]] |
+> | Gleichung | Punkt P, [[→n]] = [[vek a; b]] | a · x + b · y = c[[br]]3x − 4y = −24 |
+> **Von k zu [[→r]]:** [[→r]] = [[vek 1; k]], hier [[vek 1; 0,75]] ∥ [[vek 4; 3]]
+> **Von [[→r]] zu [[→n]]:** Koordinaten vertauschen, bei einer das Vorzeichen ändern (kippen)
+> Im Raum gibt es nur die Parameterform.""")
 
 A('Anwenden: Darstellungen einer Geraden', ['m8-ag-ger-kd'])
 
@@ -909,7 +909,7 @@ A(MT, ['m8-ag-mt-vek-dreieck', 'm8-ag-mt-t2-schiffe'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).',
      ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-ger-lage',
-      'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=9, pkv=5)
+      'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=10, pkv=5)
 
 # ---------------------------------------------------------------- 8 Trigonometrie und Sinusfunktion
 T('Rechtwinkeliges Dreieck', """**Wie berechnet man eine Seite, wie einen Winkel?**

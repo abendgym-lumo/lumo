@@ -218,6 +218,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .task .atab{margin:8px 0}
 /* patch605 css */.pcap .kl-b{min-height:32px;min-width:7.2em;padding:4px 10px 4px 0;margin:0;border:0;background:none;color:var(--acc);font-weight:700;font-size:1em;text-align:left;text-decoration:underline;text-underline-offset:3px}.pcap .kl-b:hover{text-decoration-thickness:2px}.praes .pcap .kl-b{font-size:1em;min-height:0}#skript .kl-z{display:none}
 /* patch606 css */.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-tab-"]{width:min(100%,40vh)!important;margin:6px 0 8px}.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-graph-"]{width:min(100%,40vh)!important;margin:6px 0 0}
+/* patch607 css */.ptab:has(svg[aria-label^="Formelskizze"]) tr:has(td .tskz){border-top:0}.ptab:has(svg[aria-label^="Formelskizze"]) td .tskz{width:130px;margin:0 auto!important}.praes .ptab:has(svg[aria-label^="Formelskizze"]) td .tskz{width:min(190px,19vh);max-width:none!important}.ptab:has(svg[aria-label^="Formelskizze"]) :is(th,td){vertical-align:middle}.ptab:has(svg[aria-label^="Formelskizze"]) td:has(.tskz){background:#fff;padding-top:3px;padding-bottom:3px}@media screen and (max-width:480px){.merke .ptab:has(svg[aria-label^="Formelskizze"]){display:block;width:100%}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tbody{display:block}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr:not(:has(.tskz)){display:none}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr{display:grid;grid-template-columns:1fr 126px}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(1){grid-area:1/1;display:block;text-align:left}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(2){grid-area:2/1;display:block}.merke .ptab:has(svg[aria-label^="Formelskizze"]) tr>:nth-child(3){grid-area:1/2/3/3;display:grid;place-items:center}.merke .ptab:has(svg[aria-label^="Formelskizze"]) td:not(:only-child) .tskz{width:112px;max-width:112px!important}}.ptab br.zb{display:block;content:"";margin-top:.3em}.ptab:has(br.zb) td:last-child{white-space:nowrap}.ptab:has(br.zb) :is(th,td){text-align:center}.praes .ptab:has(br.zb) :is(th,td){padding-left:8px;padding-right:8px}@media screen and (max-width:480px){.merke .ptab:has(br.zb),.merke .ptab:has(br.zb) tbody{display:block;width:100%}.merke .ptab:has(br.zb) tr:first-child{display:none}.merke .ptab:has(br.zb) tr{display:grid;grid-template-columns:96px 1fr}.merke .ptab:has(br.zb) tr>:first-child{grid-column:1/-1;text-align:left}.merke .ptab:has(br.zb) :is(th,td){padding:5px 6px}}
 .pgraph{margin:8px 0 14px}
 @media (max-width:480px){.merke .ptab:has(td .tskz) :is(th,td){padding-left:5px;padding-right:5px}.merke .ptab td:not(:only-child) .tskz{max-width:88px!important}}/* patch352 Handy */
 .tsin{display:inline-block;width:1.5em;height:1.5em;margin:-.25em 0 -.25em .35em;vertical-align:-.3em}.tsin svg{display:block;width:100%;height:100%}@media (max-width:480px){.merke .ptab td .tsin{display:block;margin:3px auto 0}}/* patch354 Zeile */
@@ -614,6 +615,9 @@ body.skript-an>*:not(#skript){display:none!important}
 /* M6 Zufallsvariable und Erwartungswert: kleine Stabdiagramme in Merkboxen, Glücksräder A und B kompakter */
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) :is(th,td){padding:.3mm 3mm}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]){margin-left:8mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) .tskz{width:19mm;margin:.3mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) :is(th,td){padding:.3mm 5mm}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) .tskz{width:22.5mm;margin:0 auto}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Wendepunkt W von f, Links"]) .tskz{width:60mm;max-width:none!important}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{padding-top:.35mm;padding-bottom:.35mm}#skBlatt .sk-e .merke .ptab:has(td .tskz) td{text-align:center}
+/* 7.4 Gerade durch A und B: größer */#skBlatt .sk-e .graph:has(svg[aria-label^="Gitter mit der Geraden g durch A(1 | 2)"]){width:calc(122mm*var(--skb,1))}
+/* M8 7.5: Merkbox mit Tabelle neben dem Bild */#skBlatt .sk-e:has(.merke br.zb) .graph.gneben:has(svg[aria-label^="Gitter mit der Geraden y gleich 0,75 x plus 6"]){width:60mm}#skBlatt .sk-e .merke .ptab:has(br.zb) :is(th,td){padding:.6mm 2mm}
+/* M8 7.1, 7.2: kleine Zeichnungen neben den Formeln */#skBlatt .sk-e .ptab:has(svg[aria-label^="Formelskizze"]) tr:has(td .tskz){border-top:0}#skBlatt .sk-e .ptab:has(svg[aria-label^="Formelskizze"]) td .tskz{width:20.5mm;margin:0 auto!important}#skBlatt .sk-e .ptab:has(svg[aria-label^="Formelskizze"]) td:has(.tskz){padding:.3mm 2.5mm}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Kleine Streuung"]) .tskz{width:30mm;margin:.6mm auto .3mm}
 #skBlatt .rsp .sk-foto[data-n^="streuung"]{max-width:66mm;margin-left:0}
 #skBlatt section:has(svg[aria-label^="Stabdiagramm, höchstens a"]){clear:both}
@@ -13568,6 +13572,46 @@ Object.assign(BILDER,{
  'm8-graph-lin':{w:324,h:258,neben:true,kl:'schritt-lin',alt:'Steigende Gerade durch (0 | d). Rotes Dreieck ab x = 0: 1 nach rechts, k nach oben. Grünes Dreieck ab x = 2: 7 nach rechts, 7 mal k nach oben.',svg:()=>m8Schritt('lin')},
  'm8-graph-exp':{w:324,h:258,neben:true,kl:'schritt-exp',alt:'Graph einer steigenden Exponentialfunktion durch (0 | c). Rot von x = 0 auf 1: Die Höhe wird mit a multipliziert. Grün von x = 2 auf 9: Die Höhe wird mit a hoch 7 multipliziert.',svg:()=>m8Schritt('exp')}});
 /* patch606 Ende */
+/* patch607 Anfang */
+function brZ(h){return h.replace(/\[\[br\]\]/g,'<br class="zb">')}
+function m8Fo(n){const X=x=>x,Y=y=>y,B=LF_B,R=LF_R,G=LF_G,gr='#8a8a8a',T=19;let s='';
+  const pk=(p,t,dx,dy,a,c)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.8" fill="${c||'#222'}"/>`+abT(p[0]+dx,p[1]+dy,t,{s:T,a:a||'middle',c:c||'#222'}),pf=(a,b,c,w,d)=>vkPf(X,Y,a,b,c,w||2.8,d),
+    li=(a,b,c,w,d)=>svgL(a[0],a[1],b[0],b[1],c,w,d),mi=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  if(n==='ab'){const O=[62,63],P=[22,30],Q=[108,14];s+=li(O,P,gr,1.6,'4 4')+li(O,Q,gr,1.6,'4 4')+pf(P,Q,B)+pk(O,'O',12,4,'start',gr)+pk(P,'A',-9,6,'end')+pk(Q,'B',8,6,'start')}
+  if(n==='laenge'){const P=[22,60],Q=[108,34],v=[-26/90*24,-86/90*24],a=[P[0]+v[0],P[1]+v[1]],b=[Q[0]+v[0],Q[1]+v[1]],k=mi(P,Q);
+    s+=li(P,a,gr,1.2)+li(Q,b,gr,1.2)+li(mi(P,a,.8),mi(Q,b,.8),R,2);
+    [[mi(P,a,.8),mi(Q,b,.8)],[mi(Q,b,.8),mi(P,a,.8)]].forEach(([p,q])=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/l,(q[1]-p[1])/l];s+=`<path d="M${f1(p[0])},${f1(p[1])} L${f1(p[0]+u[0]*9-u[1]*3.6)},${f1(p[1]+u[1]*9+u[0]*3.6)} L${f1(p[0]+u[0]*9+u[1]*3.6)},${f1(p[1]+u[1]*9-u[0]*3.6)} Z" fill="${R}"/>`});
+    s+=li(P,Q,B,2.6)+pk(P,'A',-9,6,'end')+pk(Q,'B',8,8,'start')+abT(k[0]-11,k[1]-28,'Länge',{s:16,c:R})}
+  if(n==='mitte'){const P=[20,46],Q=[110,16],m=mi(P,Q);s+=li(P,Q,B,2.6);[.25,.75].forEach(t=>{const c=mi(P,Q,t),u=[-.335,-.942].map(z=>z*7);s+=li([c[0]-u[0],c[1]-u[1]],[c[0]+u[0],c[1]+u[1]],'#222',2)});
+    s+=pk(P,'A',-8,6,'end')+pk(Q,'B',8,6,'start')+pk(m,'M',5,23,'middle',R)}
+  if(n==='para'){const a=[24,58],b=[92,58],d=[42,14],c=[110,14];s+=li(a,b,'#222',1.8)+li(d,c,'#222',1.8)+pf(b,c,B)+pf(a,d,B)+pk(a,'A',-8,6,'end')+pk(b,'B',8,8,'start')+pk(c,'C',8,6,'start')+pk(d,'D',-9,6,'end',R)}
+  if(n==='normal'){const P=[46,61],u=[62,-16],w=[-13,-50.4];s+=vkRW(X,Y,P,u,w,R,11)+pf(P,[P[0]+u[0],P[1]+u[1]],B)+pf(P,[P[0]+w[0],P[1]+w[1]],G)+vkName(112,66,'a',{s:T,c:B,b:1})+vkName(23,36,'b',{s:T,c:G,b:1})}
+  if(n==='parallel'){s+=pf([14,36],[62,20],B)+pf([24,62],[116,31.3],G)+vkName(28,21,'a',{s:T,c:B,b:1})+vkName(86,66,'b',{s:T,c:G,b:1})}
+  return s}
+{const e=(n,alt,h)=>BILDER['m8-fo-'+n]={w:134,h:h||70,mw:150,alt:'Formelskizze: '+alt,svg:()=>m8Fo(n)};
+ e('ab','Ursprung O mit gestrichelten Linien zu den Punkten A und B, blauer Vektor von A nach B.');
+ e('laenge','Strecke von A nach B mit einer roten Maßlinie, die ihre Länge zeigt.');
+ e('mitte','Strecke von A nach B, in der Mitte rot der Punkt M. Beide Hälften sind als gleich lang markiert.',62);
+ e('para','Parallelogramm ABCD. Der blaue Vektor von B nach C führt auch von A zum roten Punkt D.');
+ e('normal','Blauer Vektor a und grüner Vektor b beginnen im selben Punkt und stehen im rechten Winkel aufeinander.');
+ e('parallel','Blauer Vektor a und grüner Vektor b zeigen in dieselbe Richtung, b ist länger.')}
+/* 7.4 (19:44): g durch A (t = 0) und B (t = 1), dazu t = −1 und t = 1,5; größer. t = null: fertige Zeichnung */
+function m8Ger(t,halt,i){const F=vkGitter({x0:-2,x1:7,y0:0,y1:5,u:42,ox:22,oy:236}),X=F.X,Y=F.Y,g=x=>.5*x+1.5,cr='#c0392b',cg='#1f4e9e',pt=t=>[1+2*t,2+t],zz=t=>abZ(t,1),pk=(t,c,r)=>`<circle cx="${f1(X(pt(t)[0]))}" cy="${f1(Y(pt(t)[1]))}" r="${r||5}" fill="${c}"/>`;let s=F.s;
+  s+=svgL(X(-2),Y(g(-2)),X(7),Y(g(7)),cg,1.8);const T=t==null?[-1,0,1,1.5,2]:[0,1,1.5,2.5,-1].filter((k,j)=>j<2||(j<=i&&!(halt&&Math.abs(k-t)<.01)));
+  if(t==null)s+=vkPf(X,Y,pt(0),pt(1),cr,3.6)+vkName(X(2)-4,Y(2.5)-11,'r',{s:18,c:cr,b:1});else if(Math.abs(t)>.17)s+=vkPf(X,Y,pt(0),pt(t),cr,3.6);
+  T.forEach(k=>s+=pk(k,cg));
+  const mark=k=>abT(X(pt(k)[0])+(k<0?-5:5),Y(pt(k)[1])+(k<0?-10:21),'t = '+zz(k),{s:14,a:k<0?'end':'start'});
+  (t==null?T:[]).forEach(k=>s+=mark(k));
+  s+=abT(X(1)-6,Y(2)-10,'A',{s:18,a:'end'})+abT(X(3)-6,Y(3)-10,'B',{s:18,a:'end'})+abT(X(7)-2,Y(g(7))+26,'g',{s:17,a:'end',c:cg});
+  if(t!=null){const P=pt(t);s+=pk(t,cr,5.5)+abT(X(P[0])+6,Y(P[1])+22,'X',{s:18,a:'start',c:cr})}
+  const x0=424;s+=svgT(x0,46,'g: X = A + t ·',{s:16,a:'start'})+vkName(x0+101,46,'r',{s:17,c:cr,b:1,a:'start'})+vkName(x0,104,'r',{s:17,c:cr,b:1,a:'start'})+svgT(x0+14,104,'=',{s:16,a:'start'})+vkName(x0+30,104,'AB',{s:17,c:cr,b:1,a:'start'})+svgT(x0+58,104,'=',{s:16,a:'start'})+vkSpalte(x0+92,98,['2','1'],cr,16).s;
+  if(t==null)s+=svgT(x0,164,'t zwischen 0 und 1:',{s:14,a:'start',c:'#444'})+svgT(x0,183,'X zwischen A und B',{s:14,a:'start',c:'#444'});
+  else s+=svgT(x0,166,'t = '+zz(t),{s:17,a:'start',b:1,c:cr})+(halt?svgT(x0,192,'X = ('+zz(pt(t)[0])+' | '+zz(pt(t)[1])+')',{s:17,a:'start',b:1,c:cr}):'');
+  return s}
+{const w=klWeg([[0,600,800],[1,800,500],[1.5,900,700],[2.5,800,1500],[-1,1000]]);
+ KLICK.gerade={unter:'Zu jedem t gehört ein Punkt X auf g.',ges:w.ges,halte:w.halte,bild(ms){const q=w.f(ms);return m8Ger(q.v,q.halt,q.i)}};
+ BILDER['m8-gerade']={w:584,h:262,alt:'Gitter mit der Geraden g durch A(1 | 2) und B(3 | 3). Roter Vektor r von A nach B, r ist gleich dem Vektor AB gleich 2, 1. Auf g liegen die Punkte zu t gleich minus 1, 0 (Punkt A), 1 (Punkt B), 1,5 und 2. Für t zwischen 0 und 1 liegt X zwischen A und B.',svg:()=>m8Ger(null),kl:'gerade'}}
+/* patch607 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -13578,7 +13622,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set(),ZK={};let MK=0,K=
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
       const mk=c=>(c.match(/^\[\[(\+\+?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[\+\+?\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
-      const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${umbrZ(richInline(ohne(c)))}</span>`:umbrZ(richInline(ohne(c)))};
+      const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${/* patch607 */brZ(umbrZ(richInline(ohne(c))))}</span>`:/* patch607 */brZ(umbrZ(richInline(ohne(c))))};
       const gl=/^\s*\|\s*\[\[=\]\]/.test(ls[0]);if(gl)ls=[ls[0].replace('[[=]]',''),...ls.slice(1)];const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||(j===0&&!gl)?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */

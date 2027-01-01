@@ -9628,7 +9628,7 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren und Geraden",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).",
@@ -9636,18 +9636,19 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~ Länge: |[[→a]]| = √(a₁² + a₂² + a₃²)\n> ~ Skalarprodukt: [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~ normal: [[→a]] · [[→b]] = 0\n> ~ parallel: [[→b]] = r · [[→a]]\n> In der Ebene fällt die dritte Koordinate weg.\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
+    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> In der Ebene fällt die dritte Koordinate weg.\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
    },
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel |\n> | Vektor von A nach B | [[→AB]] = B − A |\n> | Abstand von A und B | |[[→AB]]| |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) |\n> | Parallelo­gramm ABCD | D = A + [[→BC]] |\n\n[[Klick]]\n\nEine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Angaben in Kilometern. **Wie lang ist der Weg, und wo ist die Drohne nach der Hälfte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang. Nach der Hälfte ist die Drohne im Punkt (2 | 1 | 2,5)."
+    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel | Zeichnung |\n> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |\n> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |\n> | Parallelo­gramm ABCD | D = A + [[→BC]] | [[Skizze m8-fo-para]] |\n\n[[Klick]]\n\nEine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Angaben in Kilometern. **Wie lang ist der Weg, und wo ist die Drohne nach der Hälfte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang. Nach der Hälfte ist die Drohne im Punkt (2 | 1 | 2,5)."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Vektoren",
     "aufgaben": [
-     "m8-ag-vek-deuten",
+     "m8-ag-vek-foodtruck",
+     "m8-ag-vek-korb",
      "m8-ag-vek-normal3d"
     ]
    },
@@ -9659,7 +9660,7 @@
    {
     "typ": "text",
     "titel": "Geraden in der Ebene",
-    "text": "[[Bild kd-richtung]]\n\n**Wie beschreibt man die Gerade g?**\n\n| Darstellung | [[+]] hier |\n| y = k · x + d | y = 0,75 · x + 6 |\n| Richtungs­vektor | k = 0,75 = [[3 | 4]], also [[→r]] = [[vek 4; 3]] |\n| Parameter­form | X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n| Normal­vektor | [[→r]] kippen: [[→n]] = [[vek 3; −4]] |\n| Gleichung | 3x − 4y = −24 |\n\n[[Klick]]\n\n> **Normalvektorform (nur in der Ebene)**\n> ~ [[→n]] · X = [[→n]] · P\n> Ausgerechnet ergibt das die Gleichung\n> ~ a · x + b · y = c mit [[→n]] = [[vek a; b]]\n> **Kippen:** Koordinaten vertauschen und bei einer das Vorzeichen ändern.\n\n**Querverbindung:** Die Steigung k der linearen Funktion steckt im Richtungsvektor: 4 nach rechts, 3 nach oben."
+    "text": "[[Bild kd-richtung]]\n\n**Wie beschreibt man die Gerade g?**\n\n[[Klick]]\n\n> **Darstellungen einer Geraden in der Ebene**\n> | Darstellung | man braucht | Formel, Beispiel g |\n> | Lineare Funktion | k und d | y = k · x + d[[br]]y = 0,75 · x + 6 |\n> | Parameter­form | Punkt P, Richtungs­vektor [[→r]] | X = P + t · [[→r]][[br]]X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n> | Normal­vektorform | Punkt P, Normal­vektor [[→n]] | [[→n]] · X = [[→n]] · P[[br]][[vek 3; −4]] · X = [[vek 3; −4]] · [[vek 0; 6]] |\n> | Gleichung | Punkt P, [[→n]] = [[vek a; b]] | a · x + b · y = c[[br]]3x − 4y = −24 |\n> **Von k zu [[→r]]:** [[→r]] = [[vek 1; k]], hier [[vek 1; 0,75]] ∥ [[vek 4; 3]]\n> **Von [[→r]] zu [[→n]]:** Koordinaten vertauschen, bei einer das Vorzeichen ändern (kippen)\n> Im Raum gibt es nur die Parameterform."
    },
    {
     "typ": "aufgaben",
