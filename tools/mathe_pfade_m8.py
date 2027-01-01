@@ -868,7 +868,7 @@ if TEILEN:
     A(MT, ['m8-ag-mt-para', 'm8-ag-mt-quadrat'])
     PFAD('vektoren', 'Vektoren',
          'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).',
-         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=15, pkv=7)
+         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=16, pkv=7)
 else:
     A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
 
@@ -1163,29 +1163,23 @@ PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
       'm8-fa-pk-sin-param'], v=12, pkv=5)
 
 # ---------------------------------------------------------------- 9 Änderungsraten und Ableitung
-g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000, 'neben': True,
+g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
            'kurven': [{'name': 'P', 'f': '20000+200*x+80*x^2', 'at': 190}, {'p': [[0, 20000], [5, 23000]], 'farbe': ROT, 'strich': '7 5'},
                       {'p': [[0, 20000], [5, 20000], [5, 23000]], 'farbe': GRUEN, 'strich': ''}],
            'marken': [{'x': 2.5, 'y': 20000, 't': 'Δt = 5', 'pos': 'u', 'punkt': False}, {'x': 5, 'y': 21500, 't': 'ΔP', 'pos': 'r', 'punkt': False}]}
-T('Vier Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**
+T('Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**
 
 [[Grafik 1]]
 
-| Änderungsmaß | [[+]] hier |
-| absolut | 23 000 − 20 000 = 3 000 Personen |
-| relativ | [[3 000 | 20 000]] = 0,15 = 15 % |
-| mittlere Änderungs­rate | [[3 000 | 5]] = 600 Personen pro Jahr |
-
 [[Klick]]
 
-> **Änderungsmaße**
-> | Maß | Formel |
-> | absolute Änderung | f(b) − f(a) |
-> | relative Änderung | [[f(b) − f(a) | f(a)]] |
-> | mittlere Änderungs­rate, **Differenzen­quotient** | [[Δf | Δx]] = [[f(b) − f(a) | b − a]] |
-> | momentane Änderungs­rate, **Differenzial­quotient** | f′(x) |""", [g_stadt])
+> **Änderungsmaße im Intervall [a; b]**
+> | Maß | Formel und Beispiel |
+> | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |
+> | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |
+> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |""", [g_stadt])
 
-A('Anwenden: Änderungsmaße', ['m8-an-relativ', 'm8-an-dq-temp'])
+A('Anwenden: Änderungsmaße', ['m8-an-ae-zuord'])
 
 T('Mittlere und momentane Änderungsrate', """[[Spalten Linie]]
 
@@ -1205,7 +1199,7 @@ Steigung der **Tangente**
 
 [[/Spalten]]
 
-> **Ableitung**
+> **Ableitung: momentane Änderungsrate, Differenzialquotient**
 > ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]
 > Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.
 > **Einheit von f′:** Einheit von f pro Einheit von x
@@ -1231,44 +1225,46 @@ s(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke a
 | s′(4) | momentane Geschwindigkeit nach 4 s in m/s |
 | s″(4) | Beschleunigung nach 4 s in m/s² |""")
 
-A('Anwenden: Ableitung deuten', ['m8-an-abl-deuten'])
+A('Anwenden: Ableitung deuten', ['m8-an-dq-graph', 'm8-an-abl-deuten'])
 
-T('Ableitungsregeln', """**Wie lautet die Ableitung?**
-
-| f(x) | [[+]] f′(x) |
-| 4x³ − 5x + 7 | 12x² − 5 |
-| [[6 | x]] = 6 · x⁻¹ | −6 · x⁻² = −[[6 | x²]] |
-| √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |
-| 5 · cos(4x) | −20 · sin(4x) |
-| 2 · e[[^0,3x]] | 0,6 · e[[^0,3x]] |
+T('Ableitungsregeln', """> **Ableitungsregeln**
+> | f(x) | f′(x) |
+> | a · xⁿ | a · n · xⁿ⁻¹ |
+> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |
+> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |
+> | sin(k · x) | k · cos(k · x) |
+> | cos(k · x) | −k · sin(k · x) |
+> | e[[^k · x]] | k · e[[^k · x]] |
+> Summen leitet man gliedweise ab.
+> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.
 
 [[Klick]]
 
-> **Ableitungsregeln**
-> ~ (xⁿ)′ = n · xⁿ⁻¹
-> ~ (k · f(x))′ = k · f′(x)
-> ~ (f(k · x))′ = k · f′(k · x)
-> Summen werden gliedweise abgeleitet.
-> ~ (sin x)′ = cos x
-> ~ (cos x)′ = −sin x
-> ~ (eˣ)′ = eˣ
+**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**
 
-**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.
+[[Klick]]
+
+f′(x) = 12x² + 6 · cos(3x)
 
 [[Klick]]
 
 > **Technologie: Ableitung**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Funktion | f(x) := 4x^3 - 5x + 7 | f(x):=4x^3-5x+7 |
+> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |
 > | Ableitung | f'(x) | d(f(x),x) |
-> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |""")
+> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |
+> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.
 
-A('Anwenden: Ableitungsregeln', ['m8-an-kette'])
-A(MT, ['m8-an-mt-speicher-2aus5', 'm8-an-mt-t2-oel'])
+[[Klick]]
+
+**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.""")
+
+A('Anwenden: Ableitungsregeln', ['m8-an-abl-param', 'm8-an-regeln-allg'])
+A(MT, ['m8-an-mt-dq-grenze', 'm8-an-mt-t2-oel'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).',
-     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-dq-param',
-      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=9, pkv=4)
+     ['m8-an-relativ', 'm8-an-dq-temp', 'm8-an-mt-speicher-2aus5', 'm6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-dq-param',
+      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=10, pkv=5)
 
 # ---------------------------------------------------------------- 10 Kurvendiskussion
 T('Monotonie und Krümmung', """**Was verraten f′ und f″ über den Wanderweg f(x) = −25x³ + 150x²?**

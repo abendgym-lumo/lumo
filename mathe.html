@@ -12455,6 +12455,16 @@ const BANK=[
  hint:'Zeichne die Höhe h links bei der oberen Kante ein. So entsteht ein rechtwinkeliges Dreieck mit dem Winkel φ.',
  lsg:'Ankathete: [[a − b | 2]], Gegenkathete: h\ntan φ = h : [[a − b | 2]] = [[2h | a − b]]\nφ = tan⁻¹([[2h | a − b]])'},
 {id:'m8-ag-mt-t2-seilbahn',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 4.1, FA 6.3',ti:'Seilbahn (Typ 2)',text:'Eine Seilbahn überwindet auf einer geraden, 1 200 m langen Fahrstrecke einen Höhenunterschied von 300 m. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne den Steigungswinkel α der Fahrstrecke in Grad. Runde auf eine Nachkommastelle.',f:'asin(0.25)*180/pi',dez:1,lsg:'Die 1 200 m sind die Hypotenuse, die 300 m die Gegenkathete von α.\nsin α = [[300 | 1 200]] = 0,25\nα ≈ {=ERG}°',err:[['14.0362','tan α nimmt die 1 200 m als Ankathete. Die schräge Strecke ist aber die Hypotenuse: sin α = [[300 | 1 200]].'],['75.5225','Das ist der Winkel zur Senkrechten. Für α gilt sin α = [[300 | 1 200]].']],pkt:1,u:'',tol:0.002},{typ:'mc',text:'Welcher Ausdruck gibt die waagrechte Entfernung zwischen Tal- und Bergstation an?',opts:['1 200 · cos(α)','1 200 · sin(α)','[[1 200 | cos(α)]]','300 · tan(α)','[[300 | sin(α)]]'],fb:['','Das ist die Gegenkathete, also der Höhenunterschied von 300 m.','Die waagrechte Strecke ist kürzer als die schräge, nicht länger.','300 · tan(α) ≈ 77 m ist viel zu klein. Richtig wäre [[300 | tan(α)]].','[[300 | sin(α)]] = 1 200 m ist die schräge Strecke.'],lsg:'cos α = [[waagrechte Entfernung | 1 200]]\nwaagrechte Entfernung = 1 200 · cos(α) ≈ 1 161,9 m',pkt:1},{text:'Berechne die mittlere Steigung der Fahrstrecke in Prozent.',f:'300/sqrt(1200^2-300^2)*100',tol:0.003,lsg:'waagrecht: √(1 200² − 300²) ≈ 1 161,9 m\nk = [[300 | 1 161,9]] ≈ 0,258\nDie Steigung beträgt etwa 25,8 %.',err:[['25','[[300 | 1 200]] bezieht sich auf die schräge Strecke. Steigung ist Höhenunterschied durch waagrechte Entfernung.']],pkt:1,u:''},{typ:'luecke',text:'Bei einem Windstoß schwingt eine Kabine seitlich. Ihre Auslenkung ist y(t) = 0,4 · sin(2,5 · t) (y in m, t in s). Die Amplitude ist {{0,4 m|2,5 m|0,8 m}}, die Periodendauer beträgt etwa {{2,51 s|0,4 s|15,7 s}}.',lsg:'Amplitude: 0,4 m\nPeriodendauer: [[2π | 2,5]] ≈ 2,51 s',pkt:1},{typ:'mc',text:'Bei stärkerem Wind schwingt die Kabine doppelt so weit aus, die Periodendauer bleibt gleich. Welcher Term beschreibt die Auslenkung?',opts:['y(t) = 0,8 · sin(2,5 · t)','y(t) = 0,4 · sin(5 · t)','y(t) = 0,8 · sin(5 · t)','y(t) = 0,4 · sin(1,25 · t)','y(t) = 0,2 · sin(2,5 · t)'],fb:['','Hier halbiert sich die Periodendauer, die Amplitude bleibt.','Hier ändert sich auch die Periodendauer.','Hier verdoppelt sich die Periodendauer.','Hier halbiert sich die Amplitude.'],lsg:'doppelte Auslenkung: Amplitude 0,8\ngleiche Periodendauer: 2,5 bleibt\ny(t) = 0,8 · sin(2,5 · t)',pkt:1}],hint:'Die schräge Strecke ist die Hypotenuse. Bei a · sin(b · t) ist a die Amplitude und [[2π | b]] die Periodendauer.',lsg:''},
+{id:'m8-an-ae-zuord',typ:'zuord',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.1',ti:'Änderungsmaße mit Termen',text:'F(t) ist die Zahl der Fahrgäste einer Bahnlinie im Jahr t. Ordne den beiden Fragen jeweils den passenden Ausdruck aus A bis D zu.',paare:[['Um wie viel Prozent ist die Zahl der Fahrgäste von 2020 bis 2025 gestiegen?','[[F(2025) − F(2020) | F(2020)]] · 100'],['Um wie viele Fahrgäste pro Jahr ist die Zahl von 2020 bis 2025 im Mittel gestiegen?','[[F(2025) − F(2020) | 5]]']],extra:['[[F(2025) | F(2020)]] · 100','[[F(2025) − F(2020) | F(2025)]] · 100'],hint:'Prozent: Durch welchen Wert dividiert man, durch den alten oder den neuen? Pro Jahr: Wie viele Jahre liegen dazwischen?',lsg:'Relative Änderung: Die Änderung wird auf den alten Wert F(2020) bezogen, mal 100 ergibt Prozent.\nMittlere Änderungsrate: absolute Änderung dividiert durch 5 Jahre\n[[F(2025) | F(2020)]] · 100 gibt an, wie viel Prozent des alten Werts der neue ist, zum Beispiel 115 %. Gestiegen ist die Zahl dann um 15 %.'},
+{id:'m8-an-dq-graph',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.3',ti:'Differenzen- und Differenzialquotient',text:'Abgebildet ist der Graph einer quadratischen Funktion f. Welche zwei Aussagen sind richtig?',graph:{x:'x',y:'f(x)',xmin:0,xmax:8,ymin:0,ymax:5,xstep:1,ystep:1,kurven:[{name:'f',f:'4.5-0.25*(x-4)^2'}]},opts:['Der Differenzenquotient von f im Intervall [3; 5] ist 0.','f′(1) ist größer als der Differenzenquotient von f im Intervall [1; 3].','f′(5) = 0','f′(3) ist größer als f′(1).','Der Differenzenquotient von f im Intervall [1; 5] ist negativ.'],fb:['','','f′(5) ist die Steigung der Tangente bei x = 5, und dort fällt der Graph. Waagrecht ist die Tangente nur beim Scheitel x = 4.','Der Graph steigt bei x = 1 steiler als bei x = 3.','Die Sekante von x = 1 nach x = 5 steigt: f(5) ist größer als f(1).'],hint:'Differenzenquotient: Steigung der Sekante. f′: Steigung der Tangente. Lege das Lineal an.',lsg:'Die Parabel ist symmetrisch zu x = 4, also ist f(3) = f(5). Die Sekante ist waagrecht, der Differenzenquotient ist 0.\nZwischen x = 1 und x = 3 wird der Graph immer flacher. Die Tangente bei x = 1 ist daher steiler als die Sekante in [1; 3].'},
+{id:'m8-an-abl-param',typ:'tabelle',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 2.1',ti:'Ableiten mit Parametern',text:'a, b, c und k sind Konstanten. Ergänze die Ableitungen.',formel:true,fluss:true,platz:12,tab:[['f(x) = a · x³ + b'],['f′(x) =','?T:ab:3*a§3a','· x²'],['g(t) = a · sin(b · t)'],['g′(t) =','?T:ab:a*b§a · b','· cos(b · t)'],['h(t) = c · e[[^−k · t]]'],['h′(t) =','?T:ck:-c*k§−c · k','· e[[^−k · t]]']],gen:0,
+ fb:['Hochzahl nach vorne, b fällt weg','Der Faktor b aus b · t kommt dazu.','Der Faktor −k kommt dazu.'],
+ fe:{0:[['a','Die Hochzahl 3 kommt als Faktor nach vorne.'],['3*a+b','Die Konstante b fällt beim Ableiten weg.']],1:[['a','Es fehlt der Faktor b aus der Regel für f(k · x).'],['-a*b','Das Minus gehört zur Ableitung von cos.'],['b','Der Faktor a bleibt stehen.']],2:[['c','Es fehlt der Faktor −k.'],['c*k','Die Hochzahl ist −k · t, der Faktor ist also −k.'],['-k','Der Faktor c bleibt stehen.']]},
+ hint:'Behandle a, b, c und k wie Zahlen. Bei sin(b · t) und e[[^−k · t]] kommt der Faktor vor t dazu.',lsg:'f′(x) = 3a · x²\ng′(t) = a · b · cos(b · t)\nh′(t) = −c · k · e[[^−k · t]]'},
+{id:'m8-an-regeln-allg',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 2.1',ti:'Regeln für f und g',text:'f und g sind Funktionen, die man überall ableiten kann. Welche zwei Aussagen sind auf jeden Fall richtig?',opts:['(3 · f(x) − g(x))′ = 3 · f′(x) − g′(x)','(f(2x))′ = 2 · f′(2x)','(f(x) + 5)′ = f′(x) + 5','(f(4x))′ = f′(4x)','(−f(x))′ = f′(−x)'],fb:['','','Die Konstante 5 fällt beim Ableiten weg.','Es fehlt der Faktor 4 vor f′(4x).','Der Faktor −1 bleibt vor f′(x) stehen: −f′(x).'],hint:'Probiere jede Aussage mit einem einfachen Beispiel, etwa f(x) = x².',lsg:'Faktoren bleiben stehen, Summen und Differenzen leitet man gliedweise ab: (3 · f(x) − g(x))′ = 3 · f′(x) − g′(x)\nRegel für f(k · x) mit k = 2: (f(2x))′ = 2 · f′(2x)'},
+{id:'m8-an-mt-dq-grenze',typ:'tabelle',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.3',ti:'Intervallgrenze gesucht',text:'Gegeben ist f(x) = x² − 4x + 1. Die mittlere Änderungsrate von f im Intervall [1; b] ist 3. Berechne b.',formel:true,fluss:true,platz:44,tab:[['f(1) =','?−2'],['f(b) − f(1) = b² −','?4','· b +','?3'],['b =','?6']],gen:0,
+ fe:{0:[['2','1 − 4 + 1 = −2']],2:[['1','Ziehe f(1) = −2 noch ab: 1 − (−2) = 3.'],['-1','f(1) = −2, und minus minus ergibt plus: 1 − (−2) = 1 + 2 = 3.']],3:[['1','b = 1 löst die Gleichung, aber dann hätte das Intervall [1; b] die Länge 0.'],['5','Dividiere durch b − 1, nicht durch b.']]},
+ hint:'Mittlere Änderungsrate: [[f(b) − f(1) | b − 1]] = 3. Multipliziere mit b − 1 und löse die quadratische Gleichung.',lsg:'f(1) = 1 − 4 + 1 = −2\nf(b) − f(1) = b² − 4b + 1 + 2 = b² − 4b + 3\n[[b² − 4b + 3 | b − 1]] = 3\nb² − 4b + 3 = 3b − 3\nb² − 7b + 6 = 0\nb₁ = 1, b₂ = 6\nb = 1 geht nicht, weil das Intervall dann keine Länge hat. Also ist b = 6.'},
 {id:'m8-an-mt-speicher-2aus5',typ:'mc',n:2,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.1, AN 1.3',ti:'Wasserspeicher',text:'Das Wasservolumen in einem Speicher ist V(t) = t² − 20 · t + 500 (V in m³, t in Stunden, 0 ≤ t ≤ 10). Welche zwei Aussagen sind richtig?',opts:['Im Intervall [0; 4] nimmt das Volumen im Mittel um 16 m³ pro Stunde ab.','V′(4) = −12 bedeutet: Zum Zeitpunkt t = 4 nimmt das Volumen momentan um 12 m³ pro Stunde ab.','Die absolute Änderung im Intervall [0; 4] beträgt −16 m³.','Die relative Änderung im Intervall [0; 4] beträgt −16 %.','Nach 4 Stunden sind 12 m³ Wasser im Speicher.'],fb:['','','Die absolute Änderung ist V(4) − V(0) = 436 − 500 = −64 m³.','Die relative Änderung ist [[−64 | 500]] = −12,8 %.','V(4) = 436 m³. V′(4) ist eine Änderungsrate, kein Volumen.'],hint:'Achte auf die Einheiten: m³ ist ein Volumen, m³ pro Stunde eine Änderungsrate.',lsg:'V(0) = 500, V(4) = 436\nabsolute Änderung: −64 m³\nmittlere Änderungsrate: [[−64 | 4]] = −16 m³ pro Stunde\nV′(t) = 2 · t − 20, V′(4) = −12 m³ pro Stunde'},
 {id:'m8-an-mt-t2-oel',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.1, AN 1.3, AN 2.1',ti:'Ölteppich (Typ 2)',text:'Nach einem Unfall breitet sich ein Ölteppich auf dem Meer aus. Seine Fläche ist A(t) = 0,4 · t² + 2 · t (A in km², t in Tagen nach dem Unfall). Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die mittlere Änderungsrate von A im Intervall [0; 5] in km² pro Tag.',f:'4',lsg:'A(0) = 0, A(5) = 0,4 · 25 + 10 = 20\n[[20 − 0 | 5 − 0]] = 4\nIm Mittel wächst die Fläche um 4 km² pro Tag.',err:[['20','20 km² ist die absolute Änderung. Dividiere durch die 5 Tage.']],pkt:1,u:'',tol:0.002},{text:'Berechne A′(5).',f:'6',lsg:'A′(t) = 0,8 · t + 2\nA′(5) = 4 + 2 = 6',err:[['4','Das ist die mittlere Änderungsrate in [0; 5]. A′(5) ist die momentane Änderungsrate.']],pkt:1,u:'',tol:0.002},{typ:'mc',text:'Was bedeutet A′(5) = 6 im Kontext?',opts:['5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.','5 Tage nach dem Unfall ist der Ölteppich 6 km² groß.','In den ersten 5 Tagen wächst die Fläche um 6 km².','In den ersten 5 Tagen wächst die Fläche im Mittel um 6 km² pro Tag.','6 Tage nach dem Unfall ist der Ölteppich 5 km² groß.'],fb:['','A(5) = 20 km². A′(5) ist eine Änderungsrate.','Der Zuwachs in den ersten 5 Tagen ist A(5) − A(0) = 20 km².','Die mittlere Änderungsrate in [0; 5] ist 4 km² pro Tag.','Hier sind Zeit und Fläche vertauscht.'],lsg:'Einheit: km² pro Tag\nA′(5) = 6: 5 Tage nach dem Unfall wächst die Fläche momentan um 6 km² pro Tag.',pkt:1},{text:'Berechne den Zeitpunkt, zu dem die momentane Änderungsrate gleich der mittleren Änderungsrate im Intervall [0; 10] ist.',f:'5',lsg:'mittlere Änderungsrate: [[A(10) − A(0) | 10]] = [[40 + 20 | 10]] = 6\nA′(t) = 0,8 · t + 2 = 6\nt = 5\n5 Tage nach dem Unfall.',err:[['6','6 km² pro Tag ist die Änderungsrate. Gesucht ist der Zeitpunkt t mit A′(t) = 6.']],pkt:1,u:'',tol:0.002},{typ:'luecke',text:'Vom 5. bis zum 10. Tag nach dem Unfall beträgt die absolute Änderung der Fläche {{40 km²|60 km²|8 km²}} und die relative Änderung {{200 %|300 %|67 %}}.',lsg:'A(5) = 20, A(10) = 60\nabsolute Änderung: 60 − 20 = 40 km²\nrelative Änderung: [[40 | 20]] = 2 = 200 %',pkt:1}],hint:'Mittlere Änderungsrate: Differenzenquotient. Momentane Änderungsrate: Ableitung. Relative Änderung: durch den Anfangswert dividieren.',lsg:''},
 {id:'m8-an-mt-sattel',typ:'mc',n:1,m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'f′ und f″ an derselben Stelle 0',text:'Für eine Polynomfunktion f vom Grad 3 gilt f′(2) = 0 und f″(2) = 0. Welche Aussage über die Stelle x = 2 ist richtig?',opts:['Bei x = 2 hat f eine Wendestelle mit waagrechter Tangente (Sattelpunkt), aber keine Extremstelle.','Bei x = 2 hat f ein lokales Maximum.','Bei x = 2 hat f ein lokales Minimum.','Bei x = 2 hat f eine Extremstelle, ob Maximum oder Minimum, lässt sich nicht sagen.','f ist eine konstante Funktion.'],fb:['','Für ein Maximum müsste f′ bei x = 2 von + nach − wechseln. f′ hat dort aber seinen Scheitel und wechselt das Vorzeichen nicht.','Für ein Minimum müsste f′ bei x = 2 von − nach + wechseln. f′ hat dort aber seinen Scheitel und wechselt das Vorzeichen nicht.','f′ wechselt bei x = 2 das Vorzeichen nicht, also gibt es dort keine Extremstelle.','f hat Grad 3, ist also nicht konstant.'],hint:'Extremstelle: f′ wechselt das Vorzeichen. Wendestelle: f″ wechselt das Vorzeichen.',lsg:'f″ ist linear und nicht konstant (Grad 3). Wegen f″(2) = 0 wechselt f″ dort das Vorzeichen: Wendestelle.\nf′ ist quadratisch und hat bei x = 2 seinen Scheitel (dort ist f″ = 0). Wegen f′(2) = 0 berührt der Graph von f′ die x-Achse nur, f′ wechselt das Vorzeichen nicht: keine Extremstelle.\nBeispiel: f(x) = (x − 2)³'},
@@ -12492,8 +12502,8 @@ const BANK=[
  hint:'Kippe [[→AB]]. Es gibt zwei Möglichkeiten: Eine Skizze zeigt, welche nach oben führt. Diesen Vektor hängst du an A und an B an.',
  lsg:'[[→AB]] = B − A = [[vek 4; −1]]\ngekippt: [[vek 1; 4]] oder [[vek −1; −4]], nach oben führt [[→n]] = [[vek 1; 4]]\nC = B + [[→n]] = [[vek 3; 1]] + [[vek 1; 4]] = [[vek 4; 5]]\nD = A + [[→n]] = [[vek −1; 2]] + [[vek 1; 4]] = [[vek 0; 6]]'},
 {id:'m8-ag-vek-muster',typ:'tabelle',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Vektoren im Fliesenmuster',bild:'m8-muster',text:'Ein Boden besteht aus gleichen Parallelogrammen. Der Vektor [[→a]] ist drei Fliesenseiten lang, der Vektor [[→b]] zwei. Drücke die Vektoren durch [[→a]] und [[→b]] aus.',
- bruch:true,formel:true,fluss:true,tab:[['[[→PQ]] =','?1/3','· [[→a]] +','?1','· [[→b]]'],['[[→QR]] =','?4/3','· [[→a]] +','?−1/2','· [[→b]]']],
- gen:0.0006,fe:{0:[['1','Von P nach Q geht es nur eine Fliese nach rechts, [[→a]] ist drei Fliesen lang.'],['3','Eine Fliese ist ein Drittel von [[→a]].']],1:[['2','Zwei Fliesenseiten sind genau einmal [[→b]].']],2:[['4','Vier Fliesen nach rechts: [[→a]] ist drei Fliesen lang, also [[4 | 3]].'],['3/4','Umgekehrt: vier Fliesen durch drei Fliesen.']],3:[['1/2','Gegen die Richtung von [[→b]] zählt mit Minus.'],['-1','Eine Fliesenseite ist nur die Hälfte von [[→b]].']]},
+ formel:true,fluss:true,tab:[['[[→PQ]] =','?1/3','· [[→a]] +','?1','· [[→b]]'],['[[→QR]] =','?4/3','· [[→a]] +','?−1/2','· [[→b]]']],
+ gen:0.0006,fe:{0:[['1','Von P nach Q geht es nur eine Fliese nach rechts, [[→a]] ist drei Fliesen lang.'],['3','Eine Fliese ist ein Drittel von [[→a]].'],['0.33','0,33 ist gerundet. Gib den Bruch ein: 1/3']],1:[['2','Zwei Fliesenseiten sind genau einmal [[→b]].']],2:[['4','Vier Fliesen nach rechts: [[→a]] ist drei Fliesen lang, also [[4 | 3]].'],['3/4','Umgekehrt: vier Fliesen durch drei Fliesen.'],['1.33','1,33 ist gerundet. Gib den Bruch ein: 4/3']],3:[['1/2','Gegen die Richtung von [[→b]] zählt mit Minus.'],['-1','Eine Fliesenseite ist nur die Hälfte von [[→b]].']]},
  hint:'Zähl zuerst die Fliesenseiten. Eine Seite nach rechts ist [[1 | 3]] · [[→a]], eine Seite nach oben ist [[1 | 2]] · [[→b]].',
  lsg:'Von P nach Q: eine Fliese in Richtung [[→a]], zwei in Richtung [[→b]]\n[[→PQ]] = [[1 | 3]] · [[→a]] + [[→b]]\nVon Q nach R: vier Fliesen in Richtung [[→a]], eine gegen die Richtung von [[→b]]\n[[→QR]] = [[4 | 3]] · [[→a]] − [[1 | 2]] · [[→b]]'},
 {id:'m8-ag-mt-para',typ:'mc',n:2,m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Gleichungen im Parallelogramm',text:'ABCD ist ein Parallelogramm, aber kein Rechteck und keine Raute. M ist der Schnittpunkt der Diagonalen. Welche zwei Gleichungen sind richtig?',opts:['D = A + [[→BC]]','M = A + [[1 | 2]] · ([[→AB]] + [[→AD]])','D = B + [[→AC]]','[[→AB]] = [[→CD]]','[[→AC]] · [[→BD]] = 0'],fb:['','','Von B aus führt [[→AC]] aus dem Parallelogramm hinaus. Richtig ist D = A + [[→BC]].','Die Seiten sind gleich lang, aber die Richtungen sind entgegengesetzt: [[→AB]] = [[→DC]].','Die Diagonalen stehen nur in einer Raute normal aufeinander.'],hint:'Fertige eine Skizze an und beschrifte A, B, C, D gegen den Uhrzeigersinn.',lsg:'[[→BC]] = [[→AD]], also D = A + [[→BC]] ✓\n[[→AB]] + [[→AD]] = [[→AC]], und M halbiert die Diagonale AC ✓'},
@@ -22703,7 +22713,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 15,
+  "v": 16,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
@@ -22872,15 +22882,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Vier Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**\n\n[[Grafik 1]]\n\n| Änderungsmaß | [[+]] hier |\n| absolut | 23 000 − 20 000 = 3 000 Personen |\n| relativ | [[3 000 | 20 000]] = 0,15 = 15 % |\n| mittlere Änderungs­rate | [[3 000 | 5]] = 600 Personen pro Jahr |\n\n[[Klick]]\n\n> **Änderungsmaße**\n> | Maß | Formel |\n> | absolute Änderung | f(b) − f(a) |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[Δf | Δx]] = [[f(b) − f(a) | b − a]] |\n> | momentane Änderungs­rate, **Differenzial­quotient** | f′(x) |",
+    "titel": "Änderungsmaße",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Änderungsmaße im Intervall [a; b]**\n> | Maß | Formel und Beispiel |\n> | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -22891,7 +22901,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "ymax": 24000,
       "xstep": 1,
       "ystep": 1000,
-      "neben": true,
       "kurven": [
        {
         "name": "P",
@@ -22954,14 +22963,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Anwenden: Änderungsmaße",
     "aufgaben": [
-     "m8-an-relativ",
-     "m8-an-dq-temp"
+     "m8-an-ae-zuord"
     ]
    },
    {
     "typ": "text",
     "titel": "Mittlere und momentane Änderungsrate",
-    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
+    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung: momentane Änderungsrate, Differenzialquotient**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
    },
    {
     "typ": "text",
@@ -22972,26 +22980,28 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Anwenden: Ableitung deuten",
     "aufgaben": [
+     "m8-an-dq-graph",
      "m8-an-abl-deuten"
     ]
    },
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "**Wie lautet die Ableitung?**\n\n| f(x) | [[+]] f′(x) |\n| 4x³ − 5x + 7 | 12x² − 5 |\n| [[6 | x]] = 6 · x⁻¹ | −6 · x⁻² = −[[6 | x²]] |\n| √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n| 5 · cos(4x) | −20 · sin(4x) |\n| 2 · e[[^0,3x]] | 0,6 · e[[^0,3x]] |\n\n[[Klick]]\n\n> **Ableitungsregeln**\n> ~ (xⁿ)′ = n · xⁿ⁻¹\n> ~ (k · f(x))′ = k · f′(x)\n> ~ (f(k · x))′ = k · f′(k · x)\n> Summen werden gliedweise abgeleitet.\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n> ~ (eˣ)′ = eˣ\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 - 5x + 7 | f(x):=4x^3-5x+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |"
+    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |\n> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Ableitungsregeln",
     "aufgaben": [
-     "m8-an-kette"
+     "m8-an-abl-param",
+     "m8-an-regeln-allg"
     ]
    },
    {
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-an-mt-speicher-2aus5",
+     "m8-an-mt-dq-grenze",
      "m8-an-mt-t2-oel"
     ]
    }
@@ -23560,11 +23570,14 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-ableitung",
   "m": 8,
-  "v": 4,
+  "v": 5,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Änderungsraten und Ableitung",
   "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-an-relativ",
+   "m8-an-dq-temp",
+   "m8-an-mt-speicher-2aus5",
    "m6-d-potenz",
    "m6-ae-2aus5",
    "m6-ar-st-2aus5",

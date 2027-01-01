@@ -182,11 +182,14 @@
  {
   "id": "pk-m8-ableitung",
   "m": 8,
-  "v": 4,
+  "v": 5,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Änderungsraten und Ableitung",
   "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-an-relativ",
+   "m8-an-dq-temp",
+   "m8-an-mt-speicher-2aus5",
    "m6-d-potenz",
    "m6-ae-2aus5",
    "m6-ar-st-2aus5",

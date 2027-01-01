@@ -9628,7 +9628,7 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 15,
+  "v": 16,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
@@ -9797,15 +9797,15 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Vier Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**\n\n[[Grafik 1]]\n\n| Änderungsmaß | [[+]] hier |\n| absolut | 23 000 − 20 000 = 3 000 Personen |\n| relativ | [[3 000 | 20 000]] = 0,15 = 15 % |\n| mittlere Änderungs­rate | [[3 000 | 5]] = 600 Personen pro Jahr |\n\n[[Klick]]\n\n> **Änderungsmaße**\n> | Maß | Formel |\n> | absolute Änderung | f(b) − f(a) |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[Δf | Δx]] = [[f(b) − f(a) | b − a]] |\n> | momentane Änderungs­rate, **Differenzial­quotient** | f′(x) |",
+    "titel": "Änderungsmaße",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000. **Wie kann man diese Änderung angeben?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n> **Änderungsmaße im Intervall [a; b]**\n> | Maß | Formel und Beispiel |\n> | absolute Änderung | f(b) − f(a)[[br]]23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]][[br]][[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungs­rate, **Differenzen­quotient** | [[f(b) − f(a) | b − a]][[br]][[3 000 | 5]] = 600 Personen pro Jahr |",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -9816,7 +9816,6 @@
       "ymax": 24000,
       "xstep": 1,
       "ystep": 1000,
-      "neben": true,
       "kurven": [
        {
         "name": "P",
@@ -9879,14 +9878,13 @@
     "typ": "aufgaben",
     "titel": "Anwenden: Änderungsmaße",
     "aufgaben": [
-     "m8-an-relativ",
-     "m8-an-dq-temp"
+     "m8-an-ae-zuord"
     ]
    },
    {
     "typ": "text",
     "titel": "Mittlere und momentane Änderungsrate",
-    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
+    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung: momentane Änderungsrate, Differenzialquotient**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
    },
    {
     "typ": "text",
@@ -9897,26 +9895,28 @@
     "typ": "aufgaben",
     "titel": "Anwenden: Ableitung deuten",
     "aufgaben": [
+     "m8-an-dq-graph",
      "m8-an-abl-deuten"
     ]
    },
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "**Wie lautet die Ableitung?**\n\n| f(x) | [[+]] f′(x) |\n| 4x³ − 5x + 7 | 12x² − 5 |\n| [[6 | x]] = 6 · x⁻¹ | −6 · x⁻² = −[[6 | x²]] |\n| √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n| 5 · cos(4x) | −20 · sin(4x) |\n| 2 · e[[^0,3x]] | 0,6 · e[[^0,3x]] |\n\n[[Klick]]\n\n> **Ableitungsregeln**\n> ~ (xⁿ)′ = n · xⁿ⁻¹\n> ~ (k · f(x))′ = k · f′(x)\n> ~ (f(k · x))′ = k · f′(k · x)\n> Summen werden gliedweise abgeleitet.\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n> ~ (eˣ)′ = eˣ\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate.\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 - 5x + 7 | f(x):=4x^3-5x+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |"
+    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |\n> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Exponentielles Wachstum bedeutet also: Je größer der Bestand, desto größer die momentane Änderungsrate."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Ableitungsregeln",
     "aufgaben": [
-     "m8-an-kette"
+     "m8-an-abl-param",
+     "m8-an-regeln-allg"
     ]
    },
    {
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-an-mt-speicher-2aus5",
+     "m8-an-mt-dq-grenze",
      "m8-an-mt-t2-oel"
     ]
    }
