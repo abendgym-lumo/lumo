@@ -805,6 +805,23 @@
   ]
  },
  {
+  "id": "pk-pu3-magnete",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Magnete",
+  "thema": "Magnetismus",
+  "beschr": "Passt zum Lernpfad „Magnete“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-mg-pk-zuord",
+   "pu3-mg-pk-schrott-mc",
+   "pu3-mg-pk-luecke",
+   "pu3-mg-pk-schwebe-mc",
+   "pu3-mg-pk-tuer-ein",
+   "pu3-mg-pk-nadel-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-stromkreis",
   "sek": 1,
   "m": 3,
@@ -856,6 +873,40 @@
    "pu3-em-pk-tab",
    "pu3-em-pk-kupfer-mc",
    "pu3-em-pk-stromausfall-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-gefahren",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Gefahren und Schutz",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Gefahren und Schutz“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-gf-pk-ja-ein",
+   "pu3-gf-pk-zahl-zuord",
+   "pu3-gf-pk-tab",
+   "pu3-gf-pk-luecke",
+   "pu3-gf-pk-drachen-mc",
+   "pu3-gf-pk-baustelle-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-motor",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Elektromotor und Generator",
+  "thema": "Elektromotor und Generator",
+  "beschr": "Passt zum Lernpfad „Elektromotor und Generator“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-mo-pk-ein",
+   "pu3-mo-pk-lampe-mc",
+   "pu3-mo-pk-luecke",
+   "pu3-mo-pk-tab",
+   "pu3-mo-pk-stark-mc",
+   "pu3-mo-pk-perpetuum-mc"
   ]
  }
 ]

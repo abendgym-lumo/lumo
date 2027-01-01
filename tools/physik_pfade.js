@@ -4225,6 +4225,85 @@
   ]
  },
  {
+  "id": "v-pu3-magnete",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Magnete",
+  "beschr": "Was wird angezogen? Pole, Magnetfeld mit Kompass und Eisenspänen, und ein Modell, das erklärt, warum man einen einzelnen Pol nie findet. Etwa 200 Minuten.",
+  "thema": "Magnetismus",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3, 7 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Was zieht ein Magnet an? | 25 |\n| Pole | 15 |\n| Magnet­feld mit Eisenspänen | 25 |\n| Erde und Kompass | 15 |\n| Modell, Draht teilen | 45 |\n| Üben | 40 |\n\n**Material je Gruppe:** zwei Stabmagnete, Eisendraht (weich genug für die Zange, zum Beispiel aufgebogene Büroklammer), Zange, Kompass, Eisenfeilspäne in einer verschlossenen flachen Schale.\n\n**Das glauben viele:** „Magnete ziehen alle Metalle an.“ „Große Magnete sind immer stärker.“ „Nordpol ist plus, Südpol ist minus.“ Magnetische Pole und elektrische Ladungen sind zwei verschiedene Dinge.\n\n**Hintergrund:** Das Eisen-Magnet-Modell steht wörtlich im Lehrplan, ebenso das Vergleichen von Modellen mit eigenen Beobachtungen. 1-, 2- und 5-Cent-Münzen bestehen aus Stahl mit einer Kupferschicht, 10 bis 50 Cent nicht.\n\n**Sicherheit:** Menschen mit Herzschrittmacher halten von starken Magneten Abstand. Kleine Neodym-Magnete sind beim Verschlucken lebensgefährlich, nicht austeilen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du brichst einen Stabmagneten genau in der Mitte auseinander. Was bekommst du?**\n\n| | Meine Vermu­tung |\n| A | ein Stück nur mit Nordpol und ein Stück nur mit Südpol |\n| B | zwei kleinere Magnete, jeder mit Nordpol und Südpol |\n| C | zwei Stücke Eisen, die nicht mehr magnetisch sind |\n| D | einen stärkeren und einen schwächeren Magneten |\n\nSchreib deinen Buchstaben ins Heft."
+   },
+   {
+    "typ": "text",
+    "titel": "Was zieht ein Magnet an?",
+    "text": "**Alle Metalle? Nur glänzende Dinge? Alles, was Strom leitet?** Schreib zuerst deine Vermutung zu allen acht Gegenständen auf.\n\n[[Animation pumagnet]]\n\n[[Klick]]\n\n**Mit echten Sachen:** Testet zehn Dinge aus der Federschachtel und aus der Klasse.\n\n[[Klick]]\n\n> Magnete ziehen Dinge aus **Eisen** an (auch Nickel und Kobalt).\n> Aluminium, Kupfer, Gold und Silber sind Metalle, werden aber **nicht** angezogen.\n\n[[Klick]]\n\n**Achtung:** Haltet starke Magnete von Bankomatkarten und Handys fern. Kleine Magnete nie in den Mund nehmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Pole",
+    "text": "**Jeder Magnet hat zwei Enden, die Pole.** Was passiert, wenn zwei Magnete einander nahekommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| | |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an.\n> Der Pol, der nach Norden zeigt, heißt **Nordpol**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-mg-eisen-ein",
+     "pu3-mg-pole-mc",
+     "pu3-mg-dose-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Raum um den Magneten",
+    "text": "**Ein Magnet wirkt, ohne etwas zu berühren.** Mit Kompassen kann man sichtbar machen, was rund um ihn los ist. Tipp ins Bild.\n\n[[Animation pufeld]]\n\n[[Klick]]\n\n**Zum Nachmachen:** Magnet unter ein Blatt Papier legen, Eisenfeilspäne darüberstreuen, leicht klopfen.\n\n[[Klick]]\n\n> Rund um einen Magneten ist ein **Magnetfeld**. Es zeigt vom Nordpol zum Südpol.\n> An den **Polen** ist es am stärksten."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Erde ist ein Magnet",
+    "text": "**Warum zeigt eine Kompassnadel nach Norden?**\n\n[[Bild pu-mg-erde]]\n\n[[Klick]]\n\nAuch die Erde hat ein Magnetfeld. Die Kompassnadel richtet sich darin aus.\n\n[[Klick]]\n\n**Zum Knobeln:** Der Nordpol der Nadel wird nach Norden gezogen. Welcher magnetische Pol liegt also im Norden der Erde?\n\n[[Klick]]\n\nEin magnetischer Südpol, denn verschiedene Pole ziehen einander an."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum ist Eisen magnetisch?",
+    "text": "**Ein Nagel ist normalerweise kein Magnet. Streichst du mit einem Magneten darüber, wird er einer.** Was passiert im Inneren?\n\n[[Animation nagelmagnet]]\n\n[[Klick]]\n\nMan stellt sich vor: Im Eisen sind unzählige winzige Magnete. Zeigen sie durcheinander, merkt man außen nichts. Sind sie **geordnet**, ist der ganze Nagel ein Magnet.\n\n[[Klick]]\n\n| Das beobachtet man | So erklärt es das Modell |\n| Streichen macht magnetisch. | [[+]] Die kleinen Magnete werden geordnet. |\n| Draufhauen macht es wieder weg. | [[+]] Die Ordnung geht verloren. |\n| Nach dem Brechen hat man zwei Magnete. | [[+]] In jedem Stück sind die kleinen Magnete noch geordnet. |\n\n[[Klick]]\n\n> **Eisen-Magnet-Modell:** Magnetisches Eisen besteht aus vielen kleinen, geordneten Magneten.\n> Einen einzelnen Pol gibt es nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Draht magnetisieren und teilen",
+    "text": "**Prüft das Modell nach.** Ihr braucht ein Stück Eisendraht, einen Magneten, eine Zange und einen Kompass.\n\n| | So geht es | Beobach­tung |\n| 1 | Streicht zwanzigmal in **dieselbe** Richtung über den Draht. | |\n| 2 | Haltet beide Enden an den Kompass. | |\n| 3 | Zwickt den Draht in der Mitte durch und prüft alle vier Enden. | |\n| 4 | Klopft ein Stück fest auf den Tisch und prüft noch einmal. | |\n\n[[Klick]]\n\nStimmen eure Beobachtungen mit dem Modell überein?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-mg-modell-luecke",
+     "pu3-mg-teilen-mc",
+     "pu3-mg-hitze-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | angezogen wird | Eisen, Nickel, Kobalt |\n> | Pole | gleiche stoßen ab, verschiedene ziehen an |\n> | Magnet­feld | vom Nordpol zum Südpol |\n> | Modell | viele kleine geordnete Magnete |\n> | Teilen | ergibt immer zwei ganze Magnete |\n\n**Rückblick:** B war richtig. Erklär das mit einer Zeichnung der kleinen Magnete im Heft."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-mg-st-mc",
+     "pu3-mg-st-kompass-mc",
+     "pu3-mg-st-stab-mc"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-stromkreis",
   "sek": 1,
   "m": 3,
@@ -4467,6 +4546,154 @@
      "pu3-em-st-mc",
      "pu3-em-st-fair-mc",
      "pu3-em-st-klingel-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-gefahren",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Gefahren und Schutz",
+  "beschr": "Ein Suchbild mit sechs Gefahren, Sicherung und FI verstehen, richtig handeln bei einem Stromunfall. Mit dem Spiel „Sechs Gefahren“. Etwa 140 Minuten.",
+  "thema": "Stromkreis",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf einer Hochspannungsleitung sitzt ein Vogel. Warum passiert ihm nichts?**\n\n| | Meine Vermu­tung |\n| A | Seine Füße leiten nicht. |\n| B | Die Leitung ist mit Kunst­stoff überzogen. |\n| C | Er berührt nur einen Draht, es gibt keinen Weg zu einem zweiten Punkt. |\n| D | In der Leitung fließt gerade kein Strom. |\n\nDenk an den geschlossenen Kreis, bevor du abstimmst."
+   },
+   {
+    "typ": "text",
+    "titel": "Sechs Gefahren",
+    "text": "**In dieser Wohnung ist einiges nicht in Ordnung. Findest du alles?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\n**Hausübung:** Geh mit einem Erwachsenen durch eure Wohnung. Was ist gut gelöst? Was würdest du ändern? (Nur schauen, nichts angreifen.)"
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht Strom mit dem Körper?",
+    "text": "**Auch dein Körper leitet Strom, er besteht großteils aus Salzwasser.** Die Muskeln werden von winzigen Strömen gesteuert. Kommt ein Strom von außen, verkrampfen sie.\n\n[[Klick]]\n\n| Strom­stärke | Wirkung |\n| 1 mA | [[+]] leichtes Kribbeln |\n| 10 mA | [[+]] Muskeln verkrampfen, man kann nicht mehr loslassen |\n| 50 mA | [[+]] Das Herz kann aus dem Takt kommen: Lebensgefahr |\n\nZum Vergleich: Durch ein Glühlämpchen fließen etwa 200 mA.\n\n[[Klick]]\n\n> Mit der **Steckdose** (230 V) darf man nie Versuche machen.\n> Nasse Haut leitet viel besser als trockene."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sicherung",
+    "text": "**Vier Geräte an einer Leitung. Welche zwei dürfen nicht gleichzeitig laufen?** Rechne im Kopf, dann schalte ein.\n\n[[Animation pusicher]]\n\n[[Klick]]\n\n> Der **Leitungsschutzschalter** („Sicherung“) schaltet ab, wenn **zu viel Strom** fließt: bei einem Kurzschluss oder bei zu vielen Geräten.\n> Er schützt die **Leitung** vor dem Heißwerden, also vor einem Brand.\n\n[[Klick]]\n\n**Versuch der Lehrkraft:** Ein paar Fäden Stahlwolle werden zwischen zwei Klemmen an eine Flachbatterie angeschlossen. Was seht ihr?\n\n[[Klick]]\n\nDie dünnen Fäden glühen und brennen durch. So funktioniert eine Schmelzsicherung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-gf-verhalten-ein",
+     "pu3-gf-leiste-tab",
+     "pu3-gf-vogel-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der FI rettet Leben",
+    "text": "**Die Sicherung schaltet erst bei 16 A ab. Für einen Menschen sind schon 0,05 A gefährlich.** Darum gibt es einen zweiten Schalter.\n\n[[Animation pufi]]\n\n[[Klick]]\n\n> Der **Fehlerstrom-Schutzschalter** (FI) vergleicht den Strom **hin** und **zurück**.\n> Fehlen mehr als 30 mA, schaltet er in einem Augenblick ab. Er schützt **Menschen**.\n\n[[Klick]]\n\n**Daheim nachschauen:** Im Sicherungskasten hat der FI eine Prüftaste („T“). Zweimal im Jahr soll ein Erwachsener sie drücken."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelter Schutz: der dritte Draht",
+    "text": "**Warum hat ein Schukostecker zusätzlich zwei Metallstreifen?**\n\n[[Klick]]\n\n| Bauteil | Wozu? |\n| zwei Stifte | [[+]] hin und zurück, das ist der Strom­kreis |\n| Metallstreifen an der Seite (Schutz­leiter) | [[+]] verbindet das Gehäuse mit der Erde |\n| Kunststoffgehäuse | [[+]] isoliert, man kann nichts Gefährliches berühren |\n\n[[Klick]]\n\nBerührt innen ein loser Draht das Metallgehäuse, fließt der Strom über den **Schutzleiter** ab und nicht durch dich. Sicherung oder FI schalten sofort aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Was tun bei einem Stromunfall?",
+    "text": "**Bring die Schritte in die richtige Reihenfolge. Dann deck auf.**\n\nRettung anrufen (144), Strom abschalten, Erste Hilfe leisten, nicht berühren!\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] **Nicht berühren!** Sonst fließt der Strom auch durch dich. |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung ausschalten, Stecker ziehen. |\n| 3 | [[+]] **144** anrufen. |\n| 4 | [[+]] **Erste Hilfe** leisten, bis die Rettung kommt. |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-gf-schutz-zuord",
+     "pu3-gf-fi-mc",
+     "pu3-gf-hilfe-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Schutz | schützt vor |\n> | Sicherung | zu viel Strom, Brand |\n> | FI | Strom durch den Menschen |\n> | Schutz­leiter | Spannung am Gehäuse |\n> | Isolierung | Berühren |\n> | du selbst | Strom und Wasser trennen, nichts Kaputtes verwenden |\n\n**Rückblick:** Beim Vogel war C richtig. Warum darf man trotzdem nie auf einen Mast klettern oder in der Nähe einen Drachen steigen lassen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-gf-st-mc",
+     "pu3-gf-st-fi-mc",
+     "pu3-gf-st-bad-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-motor",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Elektromotor und Generator",
+  "beschr": "Verstehen, warum sich ein Motor dreht, den einfachsten Motor der Welt bauen und ihn umgekehrt als Generator verwenden. Etwa 190 Minuten.",
+  "thema": "Elektromotor und Generator",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 5 und 6. Der Motorbau ist das Erlebnis, aber er braucht Geduld.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Warum dreht sich ein Motor? | 20 |\n| Motor bauen | 60 |\n| Generator | 20 |\n| Zwei Richtungen, zwei Motoren | 25 |\n| Üben | 40 |\n\n**Material je Gruppe:** Monozelle (D) oder Mignonzelle, runder Magnet, 50 cm Kupferlackdraht (0,5 bis 0,8 mm), zwei große Büroklammern, Gummiring, Schleifpapier. Für die ganze Klasse: zwei kleine Spielzeugmotoren, zwei Kabel, Fahrraddynamo.\n\n**Wenn der Motor nicht läuft:** Meistens ist der Lack nicht sauber ab oder die Spule nicht ausgewuchtet. Leicht anstoßen, Magnet umdrehen.\n\n**Das glauben viele:** „Ein Generator erzeugt Energie.“ Er wandelt Bewegungsenergie um. Wer Strom entnimmt, muss fester kurbeln. Das führt zum Lernpfad „Energie bleibt erhalten“.\n\n**Hintergrund:** Die Animation zeigt die Spule als Elektromagneten. Das genügt für die 3. Klasse. Die Kraft auf den Leiter kommt erst in der Oberstufe. Viele moderne Motoren drehen den Magneten und lassen die Spulen ruhen.\n\n**Berufe:** Mechatronik, Kraftwerkstechnik, Kfz-Technik.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im E-Scooter steckt ein Elektromotor. Beim Bremsen wird der Akku wieder ein wenig geladen. Wie geht das?**\n\n| | Meine Vermu­tung |\n| A | Im Scooter ist zusätzlich ein zweites Gerät, das Strom macht. |\n| B | Derselbe Motor arbeitet beim Bremsen umgekehrt und macht Strom. |\n| C | Die Bremse reibt, und aus der Wärme wird Strom. |\n| D | Das stimmt nicht, ein Motor braucht immer nur Strom. |\n\nSchreib deinen Buchstaben ins Heft."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum dreht sich ein Motor?",
+    "text": "**Zwei Dauermagnete, dazwischen eine Spule. Fließt Strom, ist auch die Spule ein Magnet.** Überleg zuerst: Dreht sie sich immer weiter oder bleibt sie stehen?\n\n[[Animation pumotor]]\n\n[[Klick]]\n\n**Ohne Umpolen** bleibt sie stehen, sobald Nordpol und Südpol einander gegenüberstehen.\n\n[[Klick]]\n\n> Ein **Elektromotor** dreht sich, weil sich Pole anziehen und abstoßen.\n> Nach jeder halben Drehung wird die **Stromrichtung umgekehrt**. Darum hört er nicht auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau den einfachsten Motor der Welt",
+    "text": "**Batterie, Magnet, zwei Büroklammern und ein Stück Draht. Mehr braucht es nicht.**\n\n| | So geht es |\n| 1 | Wickelt 50 cm Kupferlackdraht zehnmal um eine Batterie. Zieht die Spule ab und lasst an zwei Seiten je 3 cm gerade wegstehen. |\n| 2 | Ein Ende rundherum blank schaben, das andere **nur auf der oberen Hälfte**. |\n| 3 | Biegt zwei Büro­klammern zu Haltern und befestigt sie mit einem Gummiring an den Polen der Batterie. |\n| 4 | Magnet auf die Batterie, Spule einlegen, leicht anstoßen. |\n\n[[Klick]]\n\n**Warum nur die halbe Seite blank?**\n\n[[Klick]]\n\nSo fließt nur bei der halben Drehung Strom. Die andere Hälfte dreht die Spule mit Schwung weiter. Das ersetzt das Umpolen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-mo-teile-zuord",
+     "pu3-mo-umpolen-mc",
+     "pu3-mo-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Und umgekehrt?",
+    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch andersherum?** Dreh den Magneten vor der Spule und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| | |\n| Der Magnet steht. | [[+]] keine Spannung |\n| Der Magnet dreht sich. | [[+]] Der Zeiger schlägt hin und her aus. |\n| Er dreht sich schneller. | [[+]] mehr Spannung, die Lampe ist heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Richtungen, eine Maschine",
+    "text": "**Motor und Generator sind gleich gebaut.** Nur die Richtung ist anders.\n\n[[Bild pu-mo-paar]]\n\n[[Klick]]\n\n| Motor | Generator |\n| [[+]] Wasch­maschine | [[+]] Windrad |\n| [[+]] E-Scooter beim Anfahren | [[+]] E-Scooter beim Bremsen |\n| [[+]] Ventilator | [[+]] Fahrrad­dynamo |\n| [[+]] Lift nach oben | [[+]] Wasser­kraftwerk |\n\n[[Klick]]\n\n**Versuch:** Verbindet zwei kleine Motoren mit zwei Kabeln. Dreht einen mit der Hand. Was macht der andere?\n\n[[Klick]]\n\nEr dreht sich auch. Der erste ist der Generator, der zweite der Motor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-mo-richtung-ein",
+     "pu3-mo-dynamo-mc",
+     "pu3-mo-wind-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Motor | Strom hinein, Bewegung heraus |\n> | Generator | Bewegung hinein, Strom heraus |\n> | Umpolen | damit der Motor nicht stehen bleibt |\n> | mehr Spannung | schneller drehen, stärkerer Magnet, mehr Windungen |\n\n**Rückblick:** Beim E-Scooter war B richtig. Das nennt man Rekuperation. Welche Fahrzeuge in Österreich machen das noch?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-mo-st-mc",
+     "pu3-mo-st-gen-mc",
+     "pu3-mo-st-hand-mc"
     ]
    }
   ]
