@@ -784,7 +784,6 @@ Das Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.
 > ~ |[[→a]]| = √(a₁² + a₂² + a₃²)
 > **Skalarprodukt:**
 > ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
-> In der Ebene fällt die dritte Koordinate weg.
 > ~~
 > | Lage | Formel | Zeichnung |
 > | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |
@@ -803,11 +802,10 @@ T('Punkte und Vektoren', """> **Punkte und Vektoren**
 > | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |
 > | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |
 > | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |
-> | Parallelo­gramm ABCD | D = A + [[→BC]] | [[Skizze m8-fo-para]] |
 
 [[Klick]]
 
-Eine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Angaben in Kilometern. **Wie lang ist der Weg, und wo ist die Drohne nach der Hälfte?**
+Eine Drohne fliegt gerade von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**
 
 [[Klick]]
 
@@ -817,9 +815,64 @@ Eine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Ang
 ~~
 ~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]
 
-Der Weg ist 3 km lang. Nach der Hälfte ist die Drohne im Punkt (2 | 1 | 2,5).""")
+Der Weg ist 3 km lang, die Mitte ist der Punkt (2 | 1 | 2,5).""")
 
-A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-korb', 'm8-ag-vek-normal3d'])
+T('Parallelogramm und Quadrat', """**Wie findet man die fehlenden Eckpunkte?**
+
+[[Spalten Linie]]
+
+**Parallelogramm:** A, B und C gegeben
+
+[[Bild m8-para3]]
+
+~ D = A + [[→BC]]
+~ D = [[vek 1; 2]] + [[vek 2; 2]] = [[vek 3; 4]]
+
+[[Spalte]]
+
+**Quadrat:** A und B gegeben
+
+[[Bild m8-quad2]]
+
+~ [[→AB]] = [[vek 3; 1]] ⇒ [[→n]] = [[vek −1; 3]]
+~ C = B + [[→n]] = [[vek 4; 5]]
+~ D = A + [[→n]] = [[vek 1; 4]]
+
+[[/Spalten]]
+
+[[Klick]]
+
+> **Fehlende Eckpunkte von ABCD**
+> | Figur | gegeben | Rechnung |
+> | Parallelo­gramm | A, B, C | D = A + [[→BC]] |
+> | Quadrat | A, B | [[→AB]] = [[vek a; b]], [[→n]] = [[vek −b; a]][[br]]C = B + [[→n]],  D = A + [[→n]] |
+> [[→n]] = [[vek −b; a]] kippt nach links. Nach rechts gekippt, liegt das Quadrat auf der anderen Seite von AB.""")
+
+T('Vektoren im Parkettmuster', """**Wie kommt man entlang der Seiten von A nach H, wie von N nach A?**
+
+[[Bild parkett-weg]]
+
+[[Klick]]
+
+~ [[→AH]] = [[→u]] + [[→v]] + [[→u]] + [[→v]] = 2 · [[→u]] + 2 · [[→v]]
+~ [[→NA]] = −[[→w]] − [[→v]] − [[→w]] = −[[→v]] − 2 · [[→w]]
+
+[[Klick]]
+
+> **Vektoren in Mustern**
+> Entlang der Seiten gehen und zählen.
+> Gegen die Richtung eines Vektors: **minus**
+> Jeder Weg zwischen zwei Punkten ergibt denselben Vektor.""")
+
+TEILEN = True   # Karte vom 01.01.2027, 20:14: in „Vektoren“ und „Geraden“ teilen
+if TEILEN:
+    A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-korb', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
+    A(MT, ['m8-ag-mt-para', 'm8-ag-mt-quadrat'])
+    PFAD('vektoren', 'Vektoren',
+         'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).',
+         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=13, pkv=7)
+else:
+    A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
 
 T('Geraden in Parameterform', """**Wie kommt man zu jedem Punkt der Geraden g?**
 
@@ -832,21 +885,9 @@ T('Geraden in Parameterform', """**Wie kommt man zu jedem Punkt der Geraden g?**
 > ~ g: X = P + t · [[→r]]
 > **durch zwei Punkte A und B:**
 > ~ g: X = A + t · [[→AB]]
-> **Punkt auf der Geraden:** Alle Koordinaten ergeben dasselbe t.
-> **Bewegung:** [[→r]] ist der Geschwindigkeitsvektor [[→v]], seine Länge die Geschwindigkeit. Nicht kürzen!
+> **Bewegung:** [[→r]] ist der Geschwindigkeitsvektor [[→v]], seine Länge die Geschwindigkeit. Nicht kürzen!""")
 
-[[Klick]]
-
-**Liegt Q = (9 | 6) auf der Geraden g im Bild?**
-
-[[Klick]]
-
-~ I: 9 = 1 + 2t ⇒ t = 4
-~ II: 6 = 2 + t ⇒ t = 4
-
-Beide Gleichungen ergeben t = 4, also liegt Q auf g.""")
-
-T('Geraden in der Ebene', """[[Bild kd-richtung]]
+T('Geraden in der Ebene (2D)', """[[Bild kd-richtung]]
 
 **Wie beschreibt man die Gerade g?**
 
@@ -862,20 +903,78 @@ T('Geraden in der Ebene', """[[Bild kd-richtung]]
 > **Von [[→r]] zu [[→n]]:** Koordinaten vertauschen, bei einer das Vorzeichen ändern (kippen)
 > Im Raum gibt es nur die Parameterform.""")
 
-A('Anwenden: Darstellungen einer Geraden', ['m8-ag-ger-kd'])
+T('Punkt und Gerade', """**Liegt der Punkt Q = (12 | 15) auf der Geraden g von vorhin?** Das geht mit jeder Darstellung:
 
-T('Lage zweier Geraden', """**Wie können zwei Geraden zueinander liegen?**
+| Darstellung von g | [[+]] Q einsetzen |
+| y = 0,75 · x + 6 | 0,75 · 12 + 6 = 15 ✓ |
+| 3x − 4y = −24 | 3 · 12 − 4 · 15 = −24 ✓ |
+| X = [[vek 0; 6]] + t · [[vek 4; 3]] | I: 12 = 4t ⇒ t = 3[[br]]II: 15 = 6 + 3t ⇒ t = 3 ✓ |
+
+[[Klick]]
+
+Q liegt auf g.
+
+> **Liegt ein Punkt auf der Geraden?**
+> ~~
+> **in der Ebene (2D)**
+> in eine Darstellung einsetzen
+> Die Gleichung muss stimmen.
+> ~~
+> **im Raum (3D)**
+> in die Parameterform einsetzen
+> dreimal dasselbe t
+> ~~
+> [[Skizze wk-punkt]]""")
+
+T('Lage zweier Geraden in der Ebene (2D)', """**Wie können zwei Geraden in der Ebene liegen?**
+
+[[Klick]]
+
+> **Lage zweier Geraden in der Ebene (2D)**
+> ~~
+> **schneidend**
+> [[Skizze wk-schneidend]]
+> Richtungen nicht parallel
+> ~~
+> **parallel und verschieden**
+> [[Skizze wk-parallel]]
+> Richtungen parallel,
+> ohne gemeinsamen Punkt
+> ~~
+> **ident**
+> [[Skizze wk-ident]]
+> Richtungen parallel,
+> mit gemeinsamem Punkt
+
+[[Klick]]
+
+**Wie liegen g: y = 0,75 · x + 6 und h: X = [[vek 4; 9]] + s · [[vek −8; −6]] zueinander?**
+
+| Frage | [[+]] Rechnung |
+| Richtungen parallel? | g hat [[vek 4; 3]], und [[vek −8; −6]] = −2 · [[vek 4; 3]] ✓ |
+| Liegt (4 | 9) auf g? | 0,75 · 4 + 6 = 9 ✓ |
+
+[[Klick]]
+
+g und h sind ident.
+
+**Querverbindung:** Den Schnittpunkt berechnet man mit einem System aus zwei Gleichungen.""")
+
+A('Anwenden: Geraden in der Ebene (2D)', ['m8-ag-ger-ident', 'm8-ag-ger-kd'])
+
+T('Lage zweier Geraden im Raum (3D)', """**Was ist im Raum anders?**
 
 [[Bild m8-lagen3d]]
 
 [[Klick]]
 
-> **Lage zweier Geraden**
-> | Richtung | Lage |
-> | parallel | ident oder parallel und verschieden |
-> | nicht parallel | schneidend oder windschief |
-> Mit gemeinsamem Punkt sind sie ident oder schneidend.
-> Windschiefe Geraden gibt es nur im Raum.
+> **Lage zweier Geraden im Raum (3D)**
+> | Richtungen und Probe | Lage |
+> | nicht parallel, III stimmt | schneidend |
+> | nicht parallel, III stimmt nicht | windschief |
+> | parallel, gemeinsamer Punkt | ident |
+> | parallel, kein gemeinsamer Punkt | parallel und verschieden |
+> Windschiefe Geraden gibt es nur im Raum, weil dort eine dritte Gleichung stimmen muss.
 
 [[Klick]]
 
@@ -933,12 +1032,17 @@ Stimmt III nicht, sind g und h windschief.
 > | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |
 > Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false.""")
 
-A('Anwenden: Lage im Raum', ['m8-ag-ger3d-lage'])
-A(MT, ['m8-ag-mt-vek-dreieck', 'm8-ag-mt-t2-schiffe'])
-PFAD('vektoren', 'Vektoren und Geraden',
-     'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).',
-     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-ger-lage',
-      'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=11, pkv=5)
+A('Anwenden: Geraden im Raum (3D)', ['m8-ag-ger3d-punkt', 'm8-ag-ger3d-lage'])
+A(MT, ['m8-ag-mt-ger-punkt', 'm8-ag-mt-t2-schiffe'] if TEILEN else ['m8-ag-mt-quadrat', 'm8-ag-mt-ger-punkt', 'm8-ag-mt-t2-schiffe'])
+if TEILEN:
+    PFAD('geraden', 'Geraden in Ebene und Raum',
+         'Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).',
+         ['m-ger-param', 'm8-ag-ger-lage', 'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-kontext-billard'], v=1, pkv=1)
+else:
+    PFAD('vektoren', 'Vektoren und Geraden',
+         'Vektoren in Ebene und Raum, fehlende Eckpunkte, Geraden in der Ebene und im Raum, Lage zweier Geraden (AG 3).',
+         ['m-ger-param', 'm8-ag-vek-korb', 'm8-ag-mt-para', 'm8-ag-mt-vek-dreieck', 'm8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-ger-lage',
+          'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-pk-pyramide', 'm8-ag-kontext-billard'], v=13, pkv=7)
 
 # ---------------------------------------------------------------- 8 Trigonometrie und Sinusfunktion
 T('Rechtwinkeliges Dreieck', """**Wie berechnet man eine Seite, wie einen Winkel?**
@@ -998,21 +1102,29 @@ T('Steigung und Steigungswinkel', """**Wie hängen Steigung und Steigungswinkel 
 
 A('Anwenden: Dreieck und Steigung', ['m8-ag-trig-turm', 'm8-ag-steig-param'])
 
-T('Einheitskreis', """**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**
+T('Einheitskreis', """**Was liest man am Einheitskreis ab?**
 
 [[Animation m8-einheitskreis]]
 
 [[Klick]]
 
-Für 30° und für 180° − 30° = 150°.
-
-Beide Punkte liegen gleich hoch.
-
 > **Einheitskreis**
 > P = (cos α | sin α)
 > ~ sin²α + cos²α = 1
 > ~ sin(180° − α) = sin α
-> ~ cos(180° − α) = −cos α""")
+> ~ cos(180° − α) = −cos α
+
+[[Klick]]
+
+**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**
+
+[[Klick]]
+
+~ α₁ = sin⁻¹(0,5) = 30°
+~~
+~ α₂ = 180° − 30° = 150°
+
+Für 30° und für 150°: Beide Punkte liegen gleich hoch.""")
 
 A('Anwenden: Einheitskreis', ['m8-ag-ek-quadrant'])
 
@@ -1049,7 +1161,7 @@ A(MT, ['m8-fa-mt-sin-ableitung', 'm8-ag-mt-t2-seilbahn'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).',
      ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-fa-pk-sin-tangente', 'm8-ag-pk-warte',
-      'm8-fa-pk-sin-param'], v=9, pkv=4)
+      'm8-fa-pk-sin-param'], v=10, pkv=4)
 
 # ---------------------------------------------------------------- 9 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000, 'neben': True,

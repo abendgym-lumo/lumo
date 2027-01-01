@@ -9628,20 +9628,30 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 11,
+  "v": 13,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
-  "titel": "Vektoren und Geraden",
-  "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Geraden in Parameterform und Normalvektorform, Lage zweier Geraden (AG 3).",
+  "titel": "Vektoren",
+  "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> In der Ebene fällt die dritte Koordinate weg.\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
+    "text": "In der Ebene hat ein Vektor zwei Koordinaten, im Raum drei. Gerechnet wird gleich.\n\n**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?**\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
    },
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel | Zeichnung |\n> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |\n> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |\n> | Parallelo­gramm ABCD | D = A + [[→BC]] | [[Skizze m8-fo-para]] |\n\n[[Klick]]\n\nEine Drohne fliegt geradlinig von A = (1 | 0 | 2) nach B = (3 | 2 | 3), alle Angaben in Kilometern. **Wie lang ist der Weg, und wo ist die Drohne nach der Hälfte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang. Nach der Hälfte ist die Drohne im Punkt (2 | 1 | 2,5)."
+    "text": "> **Punkte und Vektoren**\n> | gesucht | Formel | Zeichnung |\n> | Vektor von A nach B | [[→AB]] = B − A | [[Skizze m8-fo-ab]] |\n> | Abstand von A und B | |[[→AB]]| | [[Skizze m8-fo-laenge]] |\n> | Mittelpunkt von AB | M = [[1 | 2]] · (A + B) | [[Skizze m8-fo-mitte]] |\n\n[[Klick]]\n\nEine Drohne fliegt gerade von A = (1 | 0 | 2) nach B = (3 | 2 | 3), in km. **Wie weit ist das? Wo ist die Mitte?**\n\n[[Klick]]\n\n~ [[→AB]] = [[vek 3; 2; 3]] − [[vek 1; 0; 2]] = [[vek 2; 2; 1]]\n~~\n~ |[[→AB]]| = √(2² + 2² + 1²) = 3\n~~\n~ M = [[1 | 2]] · ([[vek 1; 0; 2]] + [[vek 3; 2; 3]]) = [[vek 2; 1; 2,5]]\n\nDer Weg ist 3 km lang, die Mitte ist der Punkt (2 | 1 | 2,5)."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelogramm und Quadrat",
+    "text": "**Wie findet man die fehlenden Eckpunkte?**\n\n[[Spalten Linie]]\n\n**Parallelogramm:** A, B und C gegeben\n\n[[Bild m8-para3]]\n\n~ D = A + [[→BC]]\n~ D = [[vek 1; 2]] + [[vek 2; 2]] = [[vek 3; 4]]\n\n[[Spalte]]\n\n**Quadrat:** A und B gegeben\n\n[[Bild m8-quad2]]\n\n~ [[→AB]] = [[vek 3; 1]] ⇒ [[→n]] = [[vek −1; 3]]\n~ C = B + [[→n]] = [[vek 4; 5]]\n~ D = A + [[→n]] = [[vek 1; 4]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Fehlende Eckpunkte von ABCD**\n> | Figur | gegeben | Rechnung |\n> | Parallelo­gramm | A, B, C | D = A + [[→BC]] |\n> | Quadrat | A, B | [[→AB]] = [[vek a; b]], [[→n]] = [[vek −b; a]][[br]]C = B + [[→n]],  D = A + [[→n]] |\n> [[→n]] = [[vek −b; a]] kippt nach links. Nach rechts gekippt, liegt das Quadrat auf der anderen Seite von AB."
+   },
+   {
+    "typ": "text",
+    "titel": "Vektoren im Parkettmuster",
+    "text": "**Wie kommt man entlang der Seiten von A nach H, wie von N nach A?**\n\n[[Bild parkett-weg]]\n\n[[Klick]]\n\n~ [[→AH]] = [[→u]] + [[→v]] + [[→u]] + [[→v]] = 2 · [[→u]] + 2 · [[→v]]\n~ [[→NA]] = −[[→w]] − [[→v]] − [[→w]] = −[[→v]] − 2 · [[→w]]\n\n[[Klick]]\n\n> **Vektoren in Mustern**\n> Entlang der Seiten gehen und zählen.\n> Gegen die Richtung eines Vektors: **minus**\n> Jeder Weg zwischen zwei Punkten ergibt denselben Vektor."
    },
    {
     "typ": "aufgaben",
@@ -9649,35 +9659,66 @@
     "aufgaben": [
      "m8-ag-vek-foodtruck",
      "m8-ag-vek-korb",
-     "m8-ag-vek-normal3d"
+     "m8-ag-vek-quadrat",
+     "m8-ag-vek-muster"
     ]
    },
    {
+    "typ": "aufgaben",
+    "titel": "Matura-Training",
+    "aufgaben": [
+     "m8-ag-mt-para",
+     "m8-ag-mt-quadrat"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m8-geraden",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "titel": "Geraden in Ebene und Raum",
+  "beschr": "Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).",
+  "schritte": [
+   {
     "typ": "text",
     "titel": "Geraden in Parameterform",
-    "text": "**Wie kommt man zu jedem Punkt der Geraden g?**\n\n[[Bild m8-gerade]]\n\n[[Klick]]\n\n> **Parameterdarstellung**\n> in der Ebene und im Raum\n> ~ g: X = P + t · [[→r]]\n> **durch zwei Punkte A und B:**\n> ~ g: X = A + t · [[→AB]]\n> **Punkt auf der Geraden:** Alle Koordinaten ergeben dasselbe t.\n> **Bewegung:** [[→r]] ist der Geschwindigkeitsvektor [[→v]], seine Länge die Geschwindigkeit. Nicht kürzen!\n\n[[Klick]]\n\n**Liegt Q = (9 | 6) auf der Geraden g im Bild?**\n\n[[Klick]]\n\n~ I: 9 = 1 + 2t ⇒ t = 4\n~ II: 6 = 2 + t ⇒ t = 4\n\nBeide Gleichungen ergeben t = 4, also liegt Q auf g."
+    "text": "**Wie kommt man zu jedem Punkt der Geraden g?**\n\n[[Bild m8-gerade]]\n\n[[Klick]]\n\n> **Parameterdarstellung**\n> in der Ebene und im Raum\n> ~ g: X = P + t · [[→r]]\n> **durch zwei Punkte A und B:**\n> ~ g: X = A + t · [[→AB]]\n> **Bewegung:** [[→r]] ist der Geschwindigkeitsvektor [[→v]], seine Länge die Geschwindigkeit. Nicht kürzen!"
    },
    {
     "typ": "text",
-    "titel": "Geraden in der Ebene",
+    "titel": "Geraden in der Ebene (2D)",
     "text": "[[Bild kd-richtung]]\n\n**Wie beschreibt man die Gerade g?**\n\n[[Klick]]\n\n> **Darstellungen einer Geraden in der Ebene**\n> | Darstellung | man braucht | Formel, Beispiel g |\n> | Lineare Funktion | k und d | y = k · x + d[[br]]y = 0,75 · x + 6 |\n> | Parameter­form | Punkt P, Richtungs­vektor [[→r]] | X = P + t · [[→r]][[br]]X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n> | Normal­vektorform | Punkt P, Normal­vektor [[→n]] | [[→n]] · X = [[→n]] · P[[br]][[vek 3; −4]] · X = [[vek 3; −4]] · [[vek 0; 6]] |\n> | Gleichung | Punkt P, [[→n]] = [[vek a; b]] | a · x + b · y = c[[br]]3x − 4y = −24 |\n> **Von k zu [[→r]]:** [[→r]] = [[vek 1; k]], hier [[vek 1; 0,75]] ∥ [[vek 4; 3]]\n> **Von [[→r]] zu [[→n]]:** Koordinaten vertauschen, bei einer das Vorzeichen ändern (kippen)\n> Im Raum gibt es nur die Parameterform."
    },
    {
+    "typ": "text",
+    "titel": "Punkt und Gerade",
+    "text": "**Liegt der Punkt Q = (12 | 15) auf der Geraden g von vorhin?** Das geht mit jeder Darstellung:\n\n| Darstellung von g | [[+]] Q einsetzen |\n| y = 0,75 · x + 6 | 0,75 · 12 + 6 = 15 ✓ |\n| 3x − 4y = −24 | 3 · 12 − 4 · 15 = −24 ✓ |\n| X = [[vek 0; 6]] + t · [[vek 4; 3]] | I: 12 = 4t ⇒ t = 3[[br]]II: 15 = 6 + 3t ⇒ t = 3 ✓ |\n\n[[Klick]]\n\nQ liegt auf g.\n\n> **Liegt ein Punkt auf der Geraden?**\n> ~~\n> **in der Ebene (2D)**\n> in eine Darstellung einsetzen\n> Die Gleichung muss stimmen.\n> ~~\n> **im Raum (3D)**\n> in die Parameterform einsetzen\n> dreimal dasselbe t\n> ~~\n> [[Skizze wk-punkt]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Lage zweier Geraden in der Ebene (2D)",
+    "text": "**Wie können zwei Geraden in der Ebene liegen?**\n\n[[Klick]]\n\n> **Lage zweier Geraden in der Ebene (2D)**\n> ~~\n> **schneidend**\n> [[Skizze wk-schneidend]]\n> Richtungen nicht parallel\n> ~~\n> **parallel und verschieden**\n> [[Skizze wk-parallel]]\n> Richtungen parallel,\n> ohne gemeinsamen Punkt\n> ~~\n> **ident**\n> [[Skizze wk-ident]]\n> Richtungen parallel,\n> mit gemeinsamem Punkt\n\n[[Klick]]\n\n**Wie liegen g: y = 0,75 · x + 6 und h: X = [[vek 4; 9]] + s · [[vek −8; −6]] zueinander?**\n\n| Frage | [[+]] Rechnung |\n| Richtungen parallel? | g hat [[vek 4; 3]], und [[vek −8; −6]] = −2 · [[vek 4; 3]] ✓ |\n| Liegt (4 | 9) auf g? | 0,75 · 4 + 6 = 9 ✓ |\n\n[[Klick]]\n\ng und h sind ident.\n\n**Querverbindung:** Den Schnittpunkt berechnet man mit einem System aus zwei Gleichungen."
+   },
+   {
     "typ": "aufgaben",
-    "titel": "Anwenden: Darstellungen einer Geraden",
+    "titel": "Anwenden: Geraden in der Ebene (2D)",
     "aufgaben": [
+     "m8-ag-ger-ident",
      "m8-ag-ger-kd"
     ]
    },
    {
     "typ": "text",
-    "titel": "Lage zweier Geraden",
-    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]\n\nDie Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:\n\n[[Klick]]\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ III: 4 − t = 1 + s\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Aus I und II: t und s berechnen**\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ I + II: 1 + 3t = 7 | − 1\n~ 3t = 6 | : 3\n~ t = 2\n\nt = 2 in I einsetzen:\n\n~ 1 + 2 = 2 + s | − 2\n~ 1 = s\n\n[[Spalte]]\n\n**Mit III: kontrollieren**\n\n~ III: 4 − t = 1 + s\n~ 4 − 2 = 1 + 1\n~ 2 = 2 ✓\n\nAlle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:\n\n~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]\n\nStimmt III nicht, sind g und h windschief.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
+    "titel": "Lage zweier Geraden im Raum (3D)",
+    "text": "**Was ist im Raum anders?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden im Raum (3D)**\n> | Richtungen und Probe | Lage |\n> | nicht parallel, III stimmt | schneidend |\n> | nicht parallel, III stimmt nicht | windschief |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel und verschieden |\n> Windschiefe Geraden gibt es nur im Raum, weil dort eine dritte Gleichung stimmen muss.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]\n\nDie Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:\n\n[[Klick]]\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ III: 4 − t = 1 + s\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Aus I und II: t und s berechnen**\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ I + II: 1 + 3t = 7 | − 1\n~ 3t = 6 | : 3\n~ t = 2\n\nt = 2 in I einsetzen:\n\n~ 1 + 2 = 2 + s | − 2\n~ 1 = s\n\n[[Spalte]]\n\n**Mit III: kontrollieren**\n\n~ III: 4 − t = 1 + s\n~ 4 − 2 = 1 + 1\n~ 2 = 2 ✓\n\nAlle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:\n\n~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]\n\nStimmt III nicht, sind g und h windschief.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
    },
    {
     "typ": "aufgaben",
-    "titel": "Anwenden: Lage im Raum",
+    "titel": "Anwenden: Geraden im Raum (3D)",
     "aufgaben": [
+     "m8-ag-ger3d-punkt",
      "m8-ag-ger3d-lage"
     ]
    },
@@ -9685,7 +9726,7 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ag-mt-vek-dreieck",
+     "m8-ag-mt-ger-punkt",
      "m8-ag-mt-t2-schiffe"
     ]
    }
@@ -9694,7 +9735,7 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).",
@@ -9720,7 +9761,7 @@
    {
     "typ": "text",
     "titel": "Einheitskreis",
-    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Animation m8-einheitskreis]]\n\n[[Klick]]\n\nFür 30° und für 180° − 30° = 150°.\n\nBeide Punkte liegen gleich hoch.\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin²α + cos²α = 1\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α"
+    "text": "**Was liest man am Einheitskreis ab?**\n\n[[Animation m8-einheitskreis]]\n\n[[Klick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin²α + cos²α = 1\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n\n[[Klick]]\n\n**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Klick]]\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~~\n~ α₂ = 180° − 30° = 150°\n\nFür 30° und für 150°: Beide Punkte liegen gleich hoch."
    },
    {
     "typ": "aufgaben",

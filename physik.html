@@ -13612,6 +13612,36 @@ function m8Ger(t,halt,i){const F=vkGitter({x0:-2,x1:7,y0:0,y1:5,u:42,ox:22,oy:23
  KLICK.gerade={unter:'Zu jedem t gehört ein Punkt X auf g.',ges:w.ges,halte:w.halte,bild(ms){const q=w.f(ms);return m8Ger(q.v,q.halt,q.i)}};
  BILDER['m8-gerade']={w:584,h:262,alt:'Gitter mit der Geraden g durch A(1 | 2) und B(3 | 3). Roter Vektor r von A nach B, r ist gleich dem Vektor AB gleich 2, 1. Auf g liegen die Punkte zu t gleich minus 1, 0 (Punkt A), 1 (Punkt B), 1,5 und 2. Für t zwischen 0 und 1 liegt X zwischen A und B.',svg:()=>m8Ger(null),kl:'gerade'}}
 /* patch607 Ende */
+/* patch608 Anfang */
+const m8Eck=()=>vkGitter({x0:0,x1:7,y0:0,y1:6,u:42,ox:26,oy:272});
+/* t = null: fertige Zeichnung; sonst 0 … 1: Kopie von BC rückt von B nach A */
+function m8Para(t){const F=m8Eck(),X=F.X,Y=F.Y,B=LF_B,R=LF_R,a=[1,2],b=[4,1],c=[6,3],d=[3,4],li=(p,q,w,ds)=>svgL(X(p[0]),Y(p[1]),X(q[0]),Y(q[1]),'#222',w||1.8,ds),f=t==null||t>.995;let s=F.s;
+  s+=li(a,b)+(f?li(d,c):'')+vkPf(X,Y,b,c,B,3.4);
+  const k=t==null?1:t,p=[b[0]+(a[0]-b[0])*k,b[1]+(a[1]-b[1])*k];
+  if(t==null||t>.02)s+=vkPf(X,Y,p,[p[0]+2,p[1]+2],B,3.4);
+  s+=vkPkt(X,Y,a,'A','#222','l')+vkPkt(X,Y,b,'B','#222','ur')+vkPkt(X,Y,c,'C','#222','r')+(f?vkPkt(X,Y,d,'D',R,'ol'):'');
+  s+=vkName(X(5)+22,Y(2)+14,'BC',{s:17,c:B,b:1});if(f)s+=vkName(X(2)-20,Y(3)-4,'BC',{s:17,c:B,b:1});return s}
+/* t = null: fertig; 0 … 1: AB dreht sich um A nach links; 1 … 2: n rückt von A nach B */
+function m8Quad(t){const F=m8Eck(),X=F.X,Y=F.Y,B=LF_B,R=LF_R,G=LF_G,a=[2,1],b=[5,2],c=[4,5],d=[1,4],li=(p,q)=>svgL(X(p[0]),Y(p[1]),X(q[0]),Y(q[1]),'#222',1.8),f=t==null||t>1.995,dr=t==null||t>.995;let s=F.s;
+  if(f)s+=li(d,c);if(dr)s+=vkRW(X,Y,a,[3,1],[-1,3],G,12);
+  s+=vkPf(X,Y,a,b,B,3.4);
+  if(t!=null&&t>.02&&t<=.995){const w=t*Math.PI/2,e=[3*Math.cos(w)-Math.sin(w),3*Math.sin(w)+Math.cos(w)];s+=vkPf(X,Y,a,[a[0]+e[0],a[1]+e[1]],G,3.4)}
+  if(dr)s+=vkPf(X,Y,a,d,G,3.4)+vkName(X(1.5)-16,Y(2.5)+2,'n',{s:18,c:G,b:1});
+  if(t==null||t>1.02){const k=t==null?1:t-1,p=[a[0]+3*k,a[1]+k];s+=vkPf(X,Y,p,[p[0]-1,p[1]+3],G,3.4);if(f)s+=vkName(X(4.5)+18,Y(3.5)+2,'n',{s:18,c:G,b:1})}
+  s+=vkPkt(X,Y,a,'A','#222','ul')+vkPkt(X,Y,b,'B','#222','r')+(f?vkPkt(X,Y,c,'C',R,'or'):'')+(dr?vkPkt(X,Y,d,'D',R,'ol'):'')+vkName(X(3.5)+6,Y(1.5)+28,'AB',{s:17,c:B,b:1});return s}
+{const p=klWeg([[0,700,1700],[1,2200]]),q=klWeg([[0,700,1500],[1,1100,1400],[2,2200]]);
+ KLICK.para3={unter:'Der Vektor von B nach C führt auch von A nach D.',ges:p.ges,halte:p.halte,bild(ms){return m8Para(p.f(ms).v)}};
+ KLICK.quad2={unter:'Der Vektor von A nach B wird um 90° nach links gedreht und an A und B angehängt.',ges:q.ges,halte:q.halte,bild(ms){return m8Quad(q.f(ms).v)}};
+ BILDER['m8-para3']={w:344,h:292,alt:'Gitter mit dem Parallelogramm ABCD: A(1 | 2), B(4 | 1), C(6 | 3). Der blaue Vektor von B nach C ist auch von A aus eingezeichnet und führt zum roten Punkt D.',svg:()=>m8Para(null),kl:'para3'};
+ BILDER['m8-quad2']={w:344,h:292,alt:'Gitter mit dem Quadrat ABCD: A(2 | 1), B(5 | 2). Der grüne Vektor n steht normal auf den blauen Vektor von A nach B und ist gleich lang. Von A aus führt er zum roten Punkt D, von B aus zum roten Punkt C.',svg:()=>m8Quad(null),kl:'quad2'}}
+/* Aufgabe: Boden aus gleichen Parallelogrammen, a nach rechts, b nach rechts oben */
+BILDER['m8-muster']={w:470,h:262,alt:'Boden aus vier mal drei gleichen Parallelogrammen. Vektor a ist eine Seite nach rechts, Vektor b eine Seite nach rechts oben. P liegt unten, vier Seiten a vom linken unteren Eck entfernt. Q liegt zwei Reihen höher, eine Seite a vom linken Rand. R liegt in der Mitte zwischen zwei Ecken auf der obersten Linie, zweieinhalb Seiten a vom linken Rand.',
+ svg:()=>{const X=x=>x,Y=y=>y,a=[82,0],b=[34,-70],O=[22,236],p=(i,j)=>[O[0]+i*a[0]+j*b[0],O[1]+j*b[1]],fl=['#eef4fb','#fbf1e3'];let s='';
+  for(let j=0;j<3;j++)for(let i=0;i<4;i++)s+=`<polygon points="${[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)].map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${fl[(i+j)%2]}" stroke="#8a949c" stroke-width="1.5"/>`;
+  s+=vkPf(X,Y,p(0,0),p(1,0),LF_B,3.6)+vkPf(X,Y,p(0,0),p(0,1),LF_G,3.6)+vkName(p(0,0)[0]+44,p(0,0)[1]+22,'a',{s:19,c:LF_B,b:1})+vkName(p(0,0)[0]+35,p(0,1)[1]+36,'b',{s:19,c:LF_G,b:1});
+  const pk=(q,n,dx,dy)=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="5.5" fill="${LF_R}"/>`+abT(q[0]+dx,q[1]+dy,n,{s:20,a:'start',c:LF_R});
+  return s+pk(p(4,0),'P',9,6)+pk(p(1,2),'Q',9,-9)+pk(p(2.5,3),'R',8,21)}};
+/* patch608 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};

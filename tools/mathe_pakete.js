@@ -130,22 +130,34 @@
  {
   "id": "pk-m8-vektoren",
   "m": 8,
-  "v": 5,
+  "v": 7,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
-  "titel": "Übung: Vektoren und Geraden",
-  "beschr": "Passt zum Lernpfad „Vektoren und Geraden“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "titel": "Übung: Vektoren",
+  "beschr": "Passt zum Lernpfad „Vektoren“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m-ger-param",
    "m8-ag-hue-vek-laenge",
    "m8-ag-vek-normal-a",
+   "m8-ag-vek-normal3d",
    "m8-ag-vek-parallelogramm",
    "m8-ag-hue-vek-zuord",
+   "m8-ag-mt-vek-dreieck",
+   "m8-ag-pk-pyramide"
+  ]
+ },
+ {
+  "id": "pk-m8-geraden",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
+  "titel": "Übung: Geraden in Ebene und Raum",
+  "beschr": "Passt zum Lernpfad „Geraden in Ebene und Raum“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m-ger-param",
    "m8-ag-ger-lage",
    "m8-ag-hue-ger-normalform",
    "m8-ag-vek-tr-kurse",
    "m8-ag-pk-ger-param",
    "m8-ag-ger-tr-faehre",
-   "m8-ag-pk-pyramide",
    "m8-ag-kontext-billard"
   ]
  },
