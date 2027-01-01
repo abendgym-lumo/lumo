@@ -719,5 +719,41 @@
    "pu3-sk-pk-taschenlampe-mc",
    "pu3-sk-pk-messen-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-ohm",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Spannung, Stromstärke, Widerstand",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Spannung, Stromstärke, Widerstand“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-oh-pk-werte-zuord",
+   "pu3-oh-pk-voltmeter-mc",
+   "pu3-oh-pk-kabel-mc",
+   "pu3-oh-pk-dimmer-luecke",
+   "pu3-oh-pk-tab",
+   "pu3-oh-pk-tom-mc",
+   "pu3-oh-pk-fair-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-emagnet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Wirkungen des Stroms und Elektromagnet",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Wirkungen des Stroms und Elektromagnet“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-em-pk-wirkung-zuord",
+   "pu3-em-pk-kern-mc",
+   "pu3-em-pk-pole-mc",
+   "pu3-em-pk-luecke",
+   "pu3-em-pk-tab",
+   "pu3-em-pk-kupfer-mc",
+   "pu3-em-pk-stromausfall-mc"
+  ]
  }
 ]

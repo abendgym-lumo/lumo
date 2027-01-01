@@ -3680,7 +3680,123 @@ const BANK=[
 {id:'pu3-sk-pk-messen-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Leitet Wasser?',text:'Du willst wissen, ob Salz im Wasser etwas daran ändert, wie gut Wasser leitet. Welcher Versuch ist fair?',
  opts:['Zwei gleiche Gläser mit gleich viel Wasser, nur in eines kommt Salz. Alles andere bleibt gleich.','Ein Glas mit Salzwasser und ein Glas mit Apfelsaft.','Ein großes Glas mit Salzwasser und ein kleines Glas mit Leitungswasser.','Nur ein Glas mit Salzwasser, denn das genügt.'],
  fb:['','Dann ändern sich zwei Dinge. Du weißt nicht, woran es liegt.','Auch die Größe des Glases ist verschieden. Woran liegt dann der Unterschied?','Ohne Vergleich weißt du nicht, ob das Salz etwas ändert.'],
- hint:'Bei einem fairen Versuch ändert man nur eine Sache.',lsg:'Nur das Salz darf verschieden sein. Dann weißt du, dass es am Salz liegt. (Ergebnis: Salzwasser leitet viel besser. Mit Batterie, nie mit der Steckdose!)'}
+ hint:'Bei einem fairen Versuch ändert man nur eine Sache.',lsg:'Nur das Salz darf verschieden sein. Dann weißt du, dass es am Salz liegt. (Ergebnis: Salzwasser leitet viel besser. Mit Batterie, nie mit der Steckdose!)'},
+/* --- 3.9 Spannung, Stromstärke, Widerstand --- */
+{id:'pu3-oh-groesse-zuord',typ:'zuord',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Drei Größen',text:'Was passt zusammen?',
+ paare:[['Spannung','Volt'],['Stromstärke','Ampere'],['Widerstand','Ohm'],['elektrische Ladung wandert','Strom']],
+ hint:'Die Messgeräte heißen Voltmeter und Amperemeter.',lsg:'Spannung in Volt, Stromstärke in Ampere, Widerstand in Ohm. Wandernde Ladung heißt Strom.'},
+{id:'pu3-oh-falsch-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Die Lampe bleibt dunkel',bild:'pu-oh-falsch',text:'Mia will die Spannung an der Lampe messen. Nach dem Anstecken bleibt die Lampe dunkel. Was muss Mia ändern?',
+ opts:['Das Voltmeter neben die Lampe anstecken, an beiden Seiten.','Eine stärkere Batterie nehmen.','Das Voltmeter zwischen Schalter und Batterie einbauen.','Die Anschlüsse am Voltmeter vertauschen.'],
+ fb:['','Das Voltmeter lässt fast keinen Strom durch, egal wie stark die Batterie ist.','Dann steckt es noch immer im Kreis und sperrt den Strom.','Dann zeigt es nur ein anderes Vorzeichen. Der Strom ist weiter gesperrt.'],
+ hint:'Spannung misst man zwischen zwei Punkten.',hilf:['Ein Voltmeter lässt fast keinen Strom durch. Wo stört das nicht?'],lsg:'Im Kreis sperrt das Voltmeter den Strom. Es gehört neben die Lampe, mit je einem Kabel an beide Seiten.'},
+{id:'pu3-oh-druck-luecke',typ:'luecke',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Warum wandern sie?',text:'Am Minuspol sind die Elektronen {{dicht gedrängt|dünn verteilt|verschwunden}}. Der Unterschied zwischen den beiden Polen heißt {{Spannung|Stromstärke|Widerstand}}. Ist der Unterschied größer, fließt {{mehr|weniger|gleich viel}} Strom. Zwei Mignon-Batterien hintereinander haben zusammen {{3 V|1,5 V|0 V}}.',
+ hint:'Denk an das Bild mit dem Gedränge.',hilf:['Eine Mignon-Batterie hat 1,5 V.'],lsg:'Dicht gedrängt; Spannung; mehr; 1,5 V + 1,5 V = 3 V.'},
+{id:'pu3-oh-je-luecke',typ:'luecke',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Je mehr, desto …',text:'Je größer die Spannung, desto {{größer|kleiner}} die Stromstärke. Je größer der Widerstand, desto {{kleiner|größer}} die Stromstärke. Je länger die Bleistiftmine, desto {{größer|kleiner}} ihr Widerstand und desto {{dunkler|heller}} die Lampe.',
+ hint:'Stell dir die Lampe vor: Wird sie heller oder dunkler?',lsg:'Größer; kleiner; größer; dunkler.'},
+{id:'pu3-oh-diagramm-tab',typ:'tabelle',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Zwei Widerstände im Diagramm',text:'Das Diagramm zeigt zwei Messreihen, eine blau und eine grün. Lies ab.',
+ graph:{x:'U in V',y:'I in A',xmax:8,ymax:4,xstep:2,ystep:1,kurven:[{p:[[0,0],[8,4]],farbe:'#1f4e9e'},{p:[[0,0],[8,2]],farbe:'#1e8449'}]},
+ tab:[['Frage','Wert'],['Stromstärke bei 4 V, blau, in A','?2'],['Stromstärke bei 4 V, grün, in A','?1'],['Spannung für 2 A, grün, in V','?8']],gen:0.1,fol:{},
+ fe:{0:[['1','Das ist der grüne Widerstand.']],1:[['2','Das ist der blaue Widerstand.']],2:[['4','Das wäre der blaue Widerstand.']]},
+ hint:'Geh bei 4 V senkrecht hinauf bis zur Linie, dann waagrecht nach links.',lsg:'Blau bei 4 V: 2 A. Grün bei 4 V: 1 A. Für 2 A braucht der grüne Widerstand 8 V. Er ist also doppelt so groß.'},
+{id:'pu3-oh-rechnen-tab',typ:'tabelle',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Kopfrechnen mit Ohm',text:'Berechne die fehlenden Werte im Kopf.',
+ tab:[['','U','I','R'],['Radlampe','6 V','2 A','?3 Ω'],['Autolicht','12 V','4 A','?3 Ω'],['Lötkolben','24 V','?2 A','12 Ω']],gen:0.01,fol:{},
+ fe:{0:[['12','Nicht mal nehmen, sondern teilen: 6 : 2.']],1:[['48','Nicht mal nehmen, sondern teilen: 12 : 4.']]},
+ hint:'Widerstand = Spannung : Stromstärke',hilf:['Radlampe: 6 : 2','Lötkolben: Wie viel Mal passen 12 Ω in 24 V?'],lsg:'Radlampe 6 : 2 = 3 Ω. Autolicht 12 : 4 = 3 Ω. Lötkolben 24 : 12 = 2 A.'},
+{id:'pu3-oh-st-modell-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Was heißt Spannung?',text:'Was sagt die Spannung einer Batterie aus?',
+ opts:['wie stark sie die Elektronen antreibt','wie viele Elektronen in ihr stecken','wie schnell die Elektronen sind','wie lang sie hält'],
+ fb:['','Die Elektronen sind im ganzen Kreis, nicht nur in der Batterie.','Die Elektronen wandern immer ganz langsam.','Eine kleine und eine große 1,5-V-Batterie treiben gleich stark an, die große hält länger.'],
+ hint:'Denk an den Unterschied zwischen Minus- und Plusseite.',lsg:'Die Spannung sagt, wie stark die Elektronen angetrieben werden.'},
+{id:'pu3-oh-st-mine-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Der Regler',text:'Du schiebst eine Klemme auf der Bleistiftmine so, dass die Lampe heller wird. Was ist passiert?',
+ opts:['Der Weg durch die Mine ist kürzer, der Widerstand ist kleiner.','Der Weg durch die Mine ist länger, der Widerstand ist größer.','Die Spannung der Batterie ist größer geworden.','Die Mine hat zusätzlichen Strom erzeugt.'],
+ fb:['','Dann würde die Lampe dunkler.','Die Batterie ist dieselbe geblieben.','Die Mine treibt nichts an, sie behindert nur.'],
+ hint:'Heller heißt: Es fließt mehr Strom.',lsg:'Heller heißt mehr Strom. Bei gleicher Batterie geht das nur mit kleinerem Widerstand, also mit kürzerem Weg.'},
+{id:'pu3-oh-st-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Halb so viel Strom',text:'Durch ein Bauteil fließt 1 A. Jetzt soll nur mehr halb so viel Strom fließen. Was hilft sicher?',
+ opts:['die halbe Spannung nehmen','die doppelte Spannung nehmen','das Amperemeter an eine andere Stelle im Kreis setzen','dickere Kabel nehmen'],
+ fb:['','Doppelte Spannung gibt mehr Strom.','Die Stromstärke ist überall im Kreis gleich.','Dickere Kabel haben weniger Widerstand, es fließt eher mehr Strom.'],
+ hint:'Je kleiner die Spannung, desto …',lsg:'Halbe Spannung, halbe Stromstärke: Die Messpunkte liegen auf einer Geraden durch null.'},
+/* Paket 3.9 */
+{id:'pu3-oh-pk-werte-zuord',typ:'zuord',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Wie viel Volt?',text:'Ordne die Spannungen zu.',
+ paare:[['Batterie in der Fernbedienung','1,5 V'],['Ladekabel fürs Handy','5 V'],['Autobatterie','12 V'],['Steckdose','230 V']],
+ hint:'Fang mit der Steckdose an, sie hat die größte Spannung.',lsg:'Fernbedienung 1,5 V, Ladekabel 5 V, Autobatterie 12 V, Steckdose 230 V.'},
+{id:'pu3-oh-pk-voltmeter-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Wohin mit dem Gerät?',text:'Du willst wissen, wie viel Strom durch einen Motor fließt. Was machst du?',
+ opts:['ein Amperemeter in den Kreis einbauen','ein Voltmeter in den Kreis einbauen','ein Amperemeter neben den Motor anstecken','ein Voltmeter neben den Motor anstecken'],
+ fb:['','Ein Voltmeter misst die Spannung und sperrt den Strom fast ganz.','Das ist eine Abkürzung für den Strom, also ein Kurzschluss.','Damit misst du die Spannung am Motor, nicht die Stromstärke.'],
+ hint:'Stromstärke misst man in Ampere.',lsg:'Der ganze Strom muss durch das Amperemeter. Es kommt in den Kreis.'},
+{id:'pu3-oh-pk-kabel-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Warum so dick?',text:'Das Kabel einer Herdplatte ist viel dicker als das Kabel einer LED-Lampe. Warum?',
+ opts:['Durch die Herdplatte fließt viel Strom. Ein dickes Kabel hat wenig Widerstand und wird nicht heiß.','Dicke Kabel haben mehr Widerstand, das braucht man zum Heizen.','Die Spannung ist beim Herd kleiner.','Im dicken Kabel sind die Elektronen schneller.'],
+ fb:['','Umgekehrt: Je dicker, desto kleiner der Widerstand. Heiß werden soll die Platte, nicht das Kabel.','Beide hängen am Stromnetz, der Herd hat keine kleinere Spannung.','Auf die Geschwindigkeit kommt es nicht an. Im dicken Draht haben einfach mehr Elektronen Platz.'],
+ hint:'Was würde mit einem dünnen Kabel passieren, durch das viel Strom fließt?',lsg:'Ein dünnes Kabel hätte zu viel Widerstand und würde heiß. Darum braucht viel Strom ein dickes Kabel.'},
+{id:'pu3-oh-pk-dimmer-luecke',typ:'luecke',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Der Lautstärkeregler',text:'In alten Radios ist der Lautstärkeregler ein veränderbarer Widerstand, ähnlich wie die {{Bleistiftmine|Batterie|Lampe}}. Dreht man leiser, wird der Widerstand {{größer|kleiner}}. Dadurch fließt {{weniger|mehr}} Strom zum Lautsprecher. Die Spannung der Batterie bleibt {{gleich|halb so groß|null}}.',
+ hint:'Leiser heißt: weniger Strom.',lsg:'Bleistiftmine; größer; weniger; gleich.'},
+{id:'pu3-oh-pk-tab',typ:'tabelle',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Die Messreihe geht weiter',text:'An einem Widerstand wurde gemessen. Setze die Messreihe fort.',
+ tab:[['Spannung','Stromstärke'],['2 V','0,1 A'],['4 V','0,2 A'],['6 V','?0,3 A'],['10 V','?0,5 A']],gen:0.001,fol:{},fe:{1:[['0.4','Schau genau: Von 6 V auf 10 V sind es 4 V mehr, also 0,2 A mehr.']]},
+ hint:'Wie viel Strom kommt bei je 2 V dazu?',lsg:'Je 2 V mehr kommen 0,1 A dazu: 6 V gibt 0,3 A, 10 V gibt 0,5 A.'},
+{id:'pu3-oh-pk-tom-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Tom und die zwei Lämpchen',text:'Zwei gleiche Lämpchen hängen hintereinander (in Serie) an einer Batterie. Beide leuchten schwächer als eines allein. Warum?',
+ opts:['Zwei Lämpchen hintereinander haben zusammen mehr Widerstand, darum fließt weniger Strom.','Das erste Lämpchen verbraucht die Hälfte des Stroms.','Der Strom teilt sich auf zwei Wege auf.','Die Batterie merkt, dass zwei Lämpchen da sind, und spart.'],
+ fb:['','Dann müsste das erste heller sein als das zweite. Beide leuchten aber gleich.','Hintereinander gibt es nur einen Weg.','Eine Batterie hat immer dieselbe Spannung.'],
+ hint:'Denk an die lange Bleistiftmine.',hilf:['Der Strom muss durch beide Glühdrähte. Was heißt das für den Widerstand?'],lsg:'Der Strom muss durch beide Glühdrähte. Der Widerstand ist größer, bei gleicher Spannung fließt weniger Strom.'},
+{id:'pu3-oh-pk-fair-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Dick oder dünn?',text:'Du willst herausfinden, ob ein dicker Draht weniger Widerstand hat als ein dünner. Welche Drähte vergleichst du?',
+ opts:['zwei Eisendrähte, beide 1 m lang, einer dick und einer dünn','einen dicken Kupferdraht und einen dünnen Eisendraht, beide 1 m lang','einen dicken Eisendraht mit 1 m und einen dünnen Eisendraht mit 2 m','zwei gleich dicke Eisendrähte, einer 1 m und einer 2 m lang'],
+ fb:['','Auch das Material ist verschieden. Woran liegt dann der Unterschied?','Auch die Länge ist verschieden.','Damit findest du etwas über die Länge heraus, nicht über die Dicke.'],
+ hint:'Nur eine Sache darf verschieden sein.',lsg:'Gleiches Material, gleiche Länge, nur die Dicke ist verschieden.'},
+/* --- 3.10 Wirkungen des Stroms und Elektromagnet --- */
+{id:'pu3-em-wirkung-ein',typ:'einordnen',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Vier Wirkungen',text:'Welche Wirkung des Stroms wird genützt?',
+ felder:[{t:'Wärme'},{t:'Licht'},{t:'Magnet'},{t:'chemisch'}],karten:[['Herdplatte','Wärme'],['Bügeleisen','Wärme'],['Ampel mit LEDs','Licht'],['Elektromotor im E-Scooter','Magnet'],['Lautsprecher','Magnet'],['Akku der Spielkonsole laden','chemisch']],
+ hint:'Was soll das Gerät liefern?',lsg:'Wärme: Herdplatte, Bügeleisen. Licht: Ampel. Magnet: Motor, Lautsprecher. Chemisch: Akku laden.'},
+{id:'pu3-em-stark-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Stärker, bitte!',text:'Dein Elektromagnet hält nur zwei Büroklammern. Was macht ihn stärker?',
+ opts:['mehr Windungen um den Nagel wickeln','den Eisennagel durch einen Holzstab ersetzen','eine schwächere Batterie nehmen','den Draht abwickeln und neben den Nagel legen'],
+ fb:['','Ohne Eisenkern wird er viel schwächer.','Weniger Spannung heißt weniger Strom, also schwächer.','Dann ist es keine Spule mehr.'],
+ hint:'Drei Dinge machen ihn stärker. Welches steht hier?',lsg:'Mehr Windungen, mehr Strom oder ein Eisenkern machen ihn stärker.'},
+{id:'pu3-em-oersted-luecke',typ:'luecke',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Ørsteds Kompass',text:'Ohne Strom zeigt die Kompassnadel nach {{Norden|Westen|oben}}. Mit Strom wird sie {{zur Seite gedreht|nicht verändert|magnetisch}}. Dreht man die Stromrichtung um, schlägt sie {{zur anderen Seite|zur gleichen Seite|gar nicht}} aus. Also hat der Strom ein {{Magnetfeld|Gewicht|Gefälle}}.',
+ hint:'Eine Kompassnadel ist ein kleiner Magnet.',lsg:'Norden; zur Seite gedreht; zur anderen Seite; Magnetfeld.'},
+{id:'pu3-em-tuer-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Die Brandschutztür',text:'Brandschutztüren im Schulhaus werden von Elektromagneten offen gehalten. Bei Alarm wird der Strom ausgeschaltet. Was passiert?',
+ opts:['Der Magnet lässt los, die Tür fällt von selbst zu.','Der Magnet wird stärker und drückt die Tür zu.','Die Tür bleibt offen, bis jemand sie schließt.','Der Magnet zieht jetzt das Türschloss an.'],
+ fb:['','Ohne Strom ist er kein Magnet mehr.','Ohne Strom hält sie nichts mehr. Ein Türschließer drückt sie zu.','Ohne Strom zieht er nichts an.'],
+ hint:'Was ist ein Elektromagnet ohne Strom?',lsg:'Kein Strom, kein Magnet: Die Tür wird nicht mehr gehalten und schließt sich. Das klappt sogar bei Stromausfall.'},
+{id:'pu3-em-vergleich-ein',typ:'einordnen',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Welcher Magnet passt?',text:'Wofür nimmt man einen Dauermagneten, wofür einen Elektromagneten?',
+ felder:[{t:'Dauermagnet'},{t:'Elektromagnet'}],karten:[['Zettel an der Tafel festhalten','Dauermagnet'],['Kompassnadel','Dauermagnet'],['Schrottkran','Elektromagnet','Er muss loslassen können.'],['elektrischer Türöffner','Elektromagnet'],['Verschluss einer Handtasche','Dauermagnet'],['Klingel','Elektromagnet']],
+ hint:'Muss man ihn ausschalten können?',lsg:'Dauermagnet: Tafel, Kompass, Handtasche. Elektromagnet: Kran, Türöffner, Klingel, denn dort muss man ein- und ausschalten.'},
+{id:'pu3-em-messung-tab',typ:'tabelle',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Büroklammern zählen',text:'Lea hat bei gleicher Stromstärke gezählt. Setze ihre Messreihe sinnvoll fort.',
+ tab:[['Windungen','Büroklammern'],['10','3'],['20','6'],['30','?9'],['40','?12']],gen:1,fol:{},
+ hint:'Wie viele Klammern kommen bei zehn Windungen mehr dazu?',lsg:'Je zehn Windungen kommen etwa drei Klammern dazu: 9 und 12. Beim echten Versuch kann es um eine Klammer abweichen.'},
+{id:'pu3-em-st-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Was ist ein Elektromagnet?',text:'Woraus besteht ein Elektromagnet?',
+ opts:['aus einer Spule, durch die Strom fließt, und einem Eisenkern','aus einem Dauermagneten mit einem Schalter','aus einem Eisenstück, das elektrisch geladen ist','aus einer Batterie mit Nordpol und Südpol'],
+ fb:['','Einen Dauermagneten kann man nicht ausschalten.','Geladenes Eisen ist noch kein Magnet.','Batterien haben Plus- und Minuspol.'],
+ hint:'Was hast du beim Forschen gebaut?',lsg:'Spule mit Strom und Eisenkern.'},
+{id:'pu3-em-st-fair-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Was hat Tom herausgefunden?',text:'Tom vergleicht 20 Windungen mit 1 A und 40 Windungen mit 2 A. Der zweite Magnet ist stärker. Was weiß Tom jetzt?',
+ opts:['Nicht, ob es an den Windungen oder am Strom liegt, denn er hat beides geändert.','Dass mehr Windungen den Magneten stärker machen.','Dass mehr Strom den Magneten stärker macht.','Dass der zweite Nagel aus besserem Eisen ist.'],
+ fb:['','Das stimmt zwar, aber aus diesem Versuch folgt es nicht.','Das stimmt zwar, aber aus diesem Versuch folgt es nicht.','Über den Nagel steht nichts in der Angabe.'],
+ hint:'Wie viele Dinge hat Tom gleichzeitig verändert?',lsg:'Er hat zwei Dinge gleichzeitig geändert. Für einen fairen Versuch ändert man nur eines.'},
+{id:'pu3-em-st-klingel-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Wenn der Kontakt klemmt',text:'Bei einer alten Klingel klebt der Kontakt zusammen und öffnet sich nicht mehr. Was hörst du, wenn du drückst?',
+ opts:['Ein einziges „Ding“, dann bleibt der Klöppel an der Glocke.','Ein lautes Dauerläuten.','Gar nichts, weil kein Strom fließt.','Ein ganz langsames Läuten.'],
+ fb:['','Zum Läuten muss der Klöppel immer wieder zurück. Dafür muss der Strom kurz weg sein.','Der Kreis ist geschlossen, es fließt Strom.','Zurück kommt der Klöppel nur, wenn der Magnet loslässt. Das tut er hier nie.'],
+ hint:'Wann holt die Feder den Klöppel zurück?',hilf:['Die Feder gewinnt nur, wenn die Spule kein Magnet ist.'],lsg:'Der Strom wird nicht mehr unterbrochen. Die Spule hält den Klöppel fest: einmal „Ding“.'},
+/* Paket 3.10 */
+{id:'pu3-em-pk-wirkung-zuord',typ:'zuord',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Geräte und Wirkungen',text:'Welche Wirkung des Stroms ist hier am wichtigsten?',
+ paare:[['Wasserkocher','Wärme'],['Bildschirm','Licht'],['Ventilator','Magnet'],['Autobatterie laden','chemisch']],
+ hint:'Im Ventilator steckt ein Motor.',lsg:'Wasserkocher: Wärme. Bildschirm: Licht. Ventilator: Magnet (Motor). Batterie laden: chemisch.'},
+{id:'pu3-em-pk-kern-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'basis',ti:'Der richtige Kern',text:'Welcher Kern macht eine Spule zu einem starken Elektromagneten?',
+ opts:['ein Eisenstab','ein Kupferstab','ein Glasstab','ein Aluminiumstab'],
+ fb:['','Kupfer leitet gut, ist aber nicht magnetisch.','Glas ist nicht magnetisch.','Aluminium ist ein Metall, aber nicht magnetisch.'],
+ hint:'Welches Metall bleibt an einem Magneten hängen?',lsg:'Nur Eisen (auch Nickel und Kobalt) verstärkt das Magnetfeld so stark.'},
+{id:'pu3-em-pk-pole-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Plus und Minus vertauscht',text:'Mia vertauscht bei ihrem Elektromagneten die Anschlüsse an der Batterie. Was ändert sich?',
+ opts:['Nordpol und Südpol sind vertauscht.','Er stößt jetzt Büroklammern ab.','Er ist kein Magnet mehr.','Er ist doppelt so stark.'],
+ fb:['','Büroklammern aus Eisen werden von beiden Polen angezogen.','Es fließt weiter Strom, nur in die andere Richtung.','Windungen und Stromstärke sind gleich geblieben.'],
+ hint:'Denk an Ørsteds Kompass: Was macht die andere Stromrichtung?',lsg:'Andere Stromrichtung, andere Richtung des Magnetfelds: Die Pole sind vertauscht. Eisen zieht er gleich gut an.'},
+{id:'pu3-em-pk-luecke',typ:'luecke',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Der Türöffner',text:'Oma drückt auf den Türöffner. Dadurch ist der {{Stromkreis|Türspalt|Magnet}} geschlossen. In der Tür wird eine {{Spule|Batterie|Lampe}} zum Magneten und zieht einen Riegel aus {{Eisen|Kupfer|Holz}} weg. Lässt Oma los, schiebt eine {{Feder|Lampe|Batterie}} den Riegel zurück.',
+ hint:'Vergleiche mit der Klingel.',lsg:'Stromkreis; Spule; Eisen; Feder.'},
+{id:'pu3-em-pk-tab',typ:'tabelle',sek:1,m:3,th:'Stromkreis',stufe:'training',ti:'Doppelt und dreifach',text:'Ein Elektromagnet hält bei 1 A genau 4 Büroklammern. Doppelte Windungen oder doppelte Stromstärke heißt hier: doppelt so viele Klammern.',
+ tab:[['Was wird geändert?','Büroklammern'],['doppelte Windungen','?8'],['dreifache Stromstärke','?12'],['Strom aus','?0'],['doppelte Windungen und doppelte Stromstärke','?16']],gen:0.1,fol:{},
+ fe:{3:[['8','Beides wirkt gleichzeitig: zuerst verdoppeln, dann noch einmal verdoppeln.']]},
+ hint:'Beginne jedes Mal mit 4 Klammern.',lsg:'4 · 2 = 8; 4 · 3 = 12; ohne Strom 0; 4 · 2 · 2 = 16.'},
+{id:'pu3-em-pk-kupfer-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Blanker Draht',text:'Jemand wickelt Draht ohne Isolierung eng um den Eisennagel. Der Magnet ist ganz schwach. Warum?',
+ opts:['Der Strom nimmt die Abkürzung durch den Nagel und von Windung zu Windung.','Blanker Draht leitet den Strom nicht.','Eisen zieht nur isolierten Draht an.','Ohne Isolierung entweicht der Strom in die Luft.'],
+ fb:['','Gerade blankes Kupfer leitet sehr gut.','Auf das Anziehen von Draht kommt es nicht an.','Luft ist ein Nichtleiter.'],
+ hint:'Wo berührt der blanke Draht andere Metalle?',lsg:'Der Strom fließt nicht im Kreis herum, sondern direkt durch den Nagel. Ohne Windungen kein starkes Magnetfeld.'},
+{id:'pu3-em-pk-stromausfall-mc',typ:'mc',sek:1,m:3,th:'Stromkreis',stufe:'knobeln',ti:'Sicher auf dem Schrottplatz',text:'Ein Kran trägt mit dem Elektromagneten eine schwere Last. Welche Regel ist darum besonders wichtig?',
+ opts:['Nie unter der Last stehen, denn bei Stromausfall fällt sie herunter.','Keine Handys in die Nähe bringen, sonst werden sie eingeschaltet.','Die Last anfassen, damit sie nicht schaukelt.','Den Strom nach dem Anheben ausschalten, um Energie zu sparen.'],
+ fb:['','Handys werden davon nicht eingeschaltet. Es gibt eine viel größere Gefahr.','Dann steht man direkt neben oder unter der Last.','Dann fällt die Last sofort herunter.'],
+ hint:'Was ist ein Elektromagnet ohne Strom?',lsg:'Kein Strom, kein Magnet. Deshalb haben solche Kräne zusätzlich eine Notbatterie, und unter der Last darf niemand stehen.'}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -8118,6 +8234,164 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     ]
    }
   ]
+ },
+ {
+  "id": "v-pu3-ohm",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Spannung, Stromstärke, Widerstand",
+  "beschr": "Was treibt die Elektronen an? Messgeräte richtig anstecken, mit einer Bleistiftmine das Licht regeln und Messpunkte sammeln. Mit dem Spiel „Richtig angesteckt?“. Etwa 200 Minuten.",
+  "thema": "Stromkreis",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 4, 5, 7, 8. Die Rechnung (Schritt 9) ist Ausbau, sie ist im Lehrplan nicht verlangt.\n\n| Ablauf | Minuten |\n| Abstimmen, Spannung | 20 |\n| Werte zuordnen | 10 |\n| Strom­stärke, Messgeräte | 25 |\n| Bleistiftmine als Versuch | 25 |\n| Messreihe mit Diagramm | 30 |\n| Rechnen und üben | 40 |\n\n**Material je Gruppe:** Flachbatterie 4,5 V, Lämpchen 3,5 V mit Fassung, drei Kabel mit Klemmen, längs gespaltener Bleistift (weich, 2B bis 6B), Multimeter.\n\n**Das glauben viele:** „Spannung fließt.“ „Die Batterie liefert immer gleich viel Strom.“ Hilfreicher Satz: Spannung liegt **zwischen** zwei Punkten, Strom fließt **durch** ein Bauteil.\n\n**Hintergrund:** Das Bild von Gedränge und freiem Platz ist das **Elektronengasmodell**, das im Lehrplan steht. Die Unterschiede in der Dichte sind in Wirklichkeit winzig. In der Animation ist das stark übertrieben. Ein Glühlämpchen ist kein konstanter Widerstand, darum wird in Schritt 8 mit einem Widerstand gemessen.\n\n**Sicherheit:** Das Amperemeter nie direkt an die Batterie. Die Mine wird bei kurzem Weg heiß, nur kurz einschalten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Lämpchen leuchtet an einer Batterie. Jetzt schaltest du eine zweite Batterie dazu, hintereinander wie in der Taschenlampe. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Nichts. Mehr als leuchten kann es nicht. |\n| B | Es leuchtet heller, und im Kabel fließt mehr Strom. |\n| C | Es leuchtet heller, aber im Kabel fließt gleich viel Strom. |\n| D | Es leuchtet gleich hell, dafür doppelt so lang. |\n\nSchreib deinen Buchstaben ins Heft und begründe ihn in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung: Was die Elektronen antreibt",
+    "text": "**In jedem Kabel sind Elektronen. Warum wandern sie los, wenn eine Batterie dabei ist?** Vergleiche die linke und die rechte Seite.\n\n[[Animation pudruck]]\n\n[[Klick]]\n\nAuf der Minusseite sind die Elektronen dicht gedrängt, auf der Plusseite ist viel Platz. Dieser **Unterschied** treibt sie an. Ähnlich ist es, wenn du einen Luftballon loslässt: Die Luft strömt von innen, wo es eng ist, nach außen.\n\n[[Klick]]\n\n> Die **Spannung** U gibt an, wie stark die Elektronen angetrieben werden.\n> Man misst sie in **Volt** (V), immer **zwischen zwei Punkten**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Volt hat das?",
+    "text": "**Ordne die Werte zu, bevor du aufdeckst:** 1,5 V, 5 V, 12 V, 230 V, 380 000 V\n\n| | [[?]] Spannung |\n| AA-Batterie | [[?]] 1,5 V |\n| USB-Ladegerät | [[?]] 5 V |\n| Autobatterie | [[?]] 12 V |\n| Steckdose | [[?]] 230 V |\n| große Hochspan­nungsleitung | [[?]] 380 000 V |\n\n[[Klick]]\n\n> **Gefährlich** sind Steckdosen und alle Leitungen im Haus. Batterien bis 12 V spürst du mit trockenen Händen nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Stromstärke: Wie viel fließt?",
+    "text": "**Wenn du Autos auf einer Straße zählst, zählst du: Wie viele fahren in einer Minute vorbei?** Beim Strom macht man es genauso, nur mit Elektronen.\n\n[[Klick]]\n\n> Die **Stromstärke** I gibt an, wie viele Elektronen in jeder Sekunde vorbeikommen.\n> Man misst sie in **Ampere** (A). 1 A = 1000 mA (Milliampere).\n\n[[Klick]]\n\n| | [[?]] Strom­stärke |\n| LED | [[?]] 0,02 A |\n| Glüh­lämpchen | [[?]] 0,2 A |\n| Handy beim Laden | [[?]] 2 A |\n| Wasser­kocher | [[?]] 9 A |\n| Blitz | [[?]] 20 000 A |\n\nWelcher Wert überrascht dich am meisten?"
+   },
+   {
+    "typ": "text",
+    "titel": "Richtig angesteckt?",
+    "text": "**Ein Messgerät hilft nur, wenn es richtig angesteckt ist.** Sechs Schaltpläne. Entscheide jedes Mal zuerst, dann drück.\n\n[[Animation pumess]]\n\n[[Klick]]\n\n[[Bild pu-oh-mess]]\n\n[[Klick]]\n\n> **Amperemeter:** Es kommt **in** den Kreis, der Strom muss durch.\n> **Voltmeter:** Es kommt **neben** das Bauteil und vergleicht zwei Punkte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-oh-groesse-zuord",
+     "pu3-oh-falsch-mc",
+     "pu3-oh-druck-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Bleistiftmine als Lichtregler",
+    "text": "**Die Batterie bleibt gleich, nur der Weg durch die Bleistiftmine wird länger. Was macht die Lampe?**\n\n[[Animation pumine]]\n\n[[Klick]]\n\n**Zum Selbermachen:** Batterie 4,5 V, Lämpchen, drei Kabel und ein Bleistift, der längs gespalten ist.\n\n[[Klick]]\n\nDie Elektronen stoßen auf ihrem Weg immer wieder an die Atome der Mine. Je länger der Weg, desto stärker werden sie gebremst.\n\n[[Klick]]\n\n> Der **Widerstand** R gibt an, wie stark ein Bauteil den Strom behindert.\n> Man misst ihn in **Ohm** (Ω).\n\n[[Klick]]\n\n| Der Wider­stand ist größer, wenn der Draht | |\n| länger ist | [[+]] Die Elektronen stoßen öfter an. |\n| dünner ist | [[+]] Es ist weniger Platz für die Elektronen. |\n| aus Eisen ist und nicht aus Kupfer | [[+]] Kupfer leitet besser. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Spannung und Stromstärke",
+    "text": "**Doppelt so viele Batterien: Fließt dann auch doppelt so viel Strom?** Sag zuerst voraus, wo der nächste Messpunkt liegt. Dann miss.\n\n[[Animation puohm]]\n\n[[Klick]]\n\nBeim Widerstand mit 15 Ω:\n\n| Spannung | 1,5 V | 3 V | 4,5 V | 6 V |\n| Strom­stärke | [[+]] 0,1 A | [[+]] 0,2 A | [[+]] 0,3 A | [[+]] 0,4 A |\n\n[[Klick]]\n\n> **Je größer die Spannung, desto größer die Stromstärke.**\n> **Je größer der Widerstand, desto kleiner die Stromstärke.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Kurz gerechnet",
+    "text": "**An einem Widerstand liegen 6 V an, es fließen 2 A. Wie groß ist er?**\n\n> ~ Widerstand = [[Spannung | Stromstärke]]\n\n[[Klick]]\n\n~ R = [[6 V | 2 A]] [[+]] = 3 Ω\n\n[[Klick]]\n\nDas heißt: Für jedes Ampere braucht man hier 3 V.\n\n[[Klick]]\n\n**Jetzt du:** Derselbe Widerstand mit 3 Ω hängt an 12 V. Wie viel Strom fließt?\n\n~ I = [[12 V | 3 Ω]] [[+]] = 4 A"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-oh-je-luecke",
+     "pu3-oh-diagramm-tab",
+     "pu3-oh-rechnen-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Größe | sagt | Einheit |\n> | Spannung U | wie stark der Antrieb ist | Volt (V) |\n> | Strom­stärke I | wie viel vorbei­fließt | Ampere (A) |\n> | Wider­stand R | wie stark gebremst wird | Ohm (Ω) |\n> Voltmeter **neben** das Bauteil, Amperemeter **in** den Kreis.\n\n**Rückblick:** Am Anfang war B richtig. Zwei Batterien hintereinander haben die doppelte Spannung, darum fließt mehr Strom. Was stimmt bei D nicht?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-oh-st-modell-mc",
+     "pu3-oh-st-mine-mc",
+     "pu3-oh-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-emagnet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Wirkungen des Stroms und Elektromagnet",
+  "beschr": "Vier Wirkungen erkennen, Ørsteds Entdeckung nachmachen, einen Elektromagneten bauen und eine Klingel verstehen. Mit dem Spiel „Welche Wirkung?“. Etwa 150 Minuten.",
+  "thema": "Stromkreis",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4. Klingel und Vergleich sind Ausbau.\n\n| Ablauf | Minuten |\n| Abstimmen, Spiel zu den Wirkungen | 20 |\n| Ørsted, mit echtem Kompass | 15 |\n| Elektro­magnet bauen und zählen | 40 |\n| Dauer­magnet oder Elektro­magnet | 10 |\n| Klingel | 15 |\n| Üben | 30 |\n\n**Material je Gruppe:** Eisennagel (etwa 10 cm), 2 m isolierter Kupferdraht, Flachbatterie, zehn Büroklammern, Kompass.\n\n**Das glauben viele:** „Der Strom fließt durch den Nagel.“ Der Draht ist isoliert, der Nagel wird nur magnetisch. „Kupfer wird von Magneten angezogen.“ Mit einem Kühlschrankmagneten prüfen lassen.\n\n**Hintergrund:** Der Eisenkern verstärkt das Feld der Spule, weil sich im Eisen viele kleine Magnete ausrichten (Lernpfad „Magnete“). Nach dem Ausschalten bleibt der Nagel oft ein wenig magnetisch. Die Zahlen in der Animation sind vereinfacht. Im echten Versuch wächst die Zahl der Klammern nicht so gleichmäßig.\n\n**Berufe:** Elektrotechnik, Mechatronik, Schrottwirtschaft, Medizintechnik (MRT).\n\n**Sicherheit:** Spule mit wenig Windungen ist fast ein Kurzschluss. Immer nur einige Sekunden einschalten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf dem Schrottplatz hebt ein Kran ein ganzes Auto, ohne Haken und ohne Zange. Dann lässt er es einfach fallen. Wie geht das?**\n\n| | Meine Vermu­tung |\n| A | In der Scheibe ist ein starker Dauer­magnet. |\n| B | In der Scheibe fließt Strom, darum ist sie ein Magnet. |\n| C | Die Scheibe saugt das Auto mit Luft an. |\n| D | Die Scheibe ist elektrisch geladen wie ein geriebener Luftballon. |\n\nÜberleg: Welche Vermutungen erklären auch, dass das Auto wieder herunterfällt?"
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Wirkung ist das?",
+    "text": "**Strom sieht man nicht. Man erkennt ihn nur an dem, was er bewirkt.** Sieben Geräte, vier Wirkungen.\n\n[[Animation puwirkung]]\n\n[[Klick]]\n\n| Wirkung | Beispiele |\n| Wärme | [[+]] Toaster, Föhn, Herdplatte |\n| Licht | [[+]] LED, Bildschirm |\n| Magnet | [[+]] Lautsprecher, Motor, Klingel |\n| chemisch | [[+]] Akku laden, versilbern |\n\n[[Klick]]\n\n**Suchauftrag:** Finde zu Hause oder in der Klasse zu jeder Wirkung ein weiteres Gerät."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Entdeckung im Hörsaal",
+    "text": "**Kopenhagen, 1820.** Hans Christian Ørsted schaltet bei einer Vorlesung einen Strom ein. Zufällig liegt ein Kompass unter dem Draht. Was macht die Nadel?\n\n[[Animation puoersted]]\n\n[[Klick]]\n\nBis dahin dachte man: Strom und Magnete haben nichts miteinander zu tun.\n\n[[Klick]]\n\n> **Jeder elektrische Strom hat ein Magnetfeld.** Schaltet man den Strom aus, ist das Magnetfeld weg.\n\n[[Klick]]\n\n**Nachmachen:** Halte ein Kabel über einen Kompass und tippe damit **ganz kurz** an die zweite Zunge der Flachbatterie. Das ist ein Kurzschluss, also höchstens eine Sekunde."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Bau dir einen Elektromagneten",
+    "text": "**Wickelt man den Draht oft um einen Nagel, wird aus dem schwachen Magnetfeld ein starkes.** Wovon hängt es ab, wie stark er ist?\n\n[[Animation puspule]]\n\n[[Klick]]\n\nÄndert immer **nur eine** Sache. Alles andere bleibt gleich.\n\n| Ich ändere | Gleich bleibt | Magnet |\n| die Windungen | [[+]] Strom und Nagel | [[+]] mehr: stärker |\n| die Strom­stärke | [[+]] Windungen und Nagel | [[+]] mehr: stärker |\n| den Kern | [[+]] Windungen und Strom | [[+]] mit Eisen viel stärker |\n\n[[Klick]]\n\n> Ein **Elektromagnet** ist eine Spule mit Eisenkern.\n> Er wird stärker durch **mehr Windungen**, **mehr Strom** und einen **Kern aus Eisen**.\n> Man kann ihn **ein- und ausschalten**.\n\n[[Klick]]\n\n**Mit echtem Material:** Eisennagel, 2 m isolierter Draht, Flachbatterie, Büroklammern. Zähle nach 10, 20 und 30 Windungen. Nur kurz einschalten, der Draht wird warm."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-em-wirkung-ein",
+     "pu3-em-stark-mc",
+     "pu3-em-oersted-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dauermagnet oder Elektromagnet?",
+    "text": "**Beide ziehen Eisen an. Wozu braucht man dann zwei Arten?**\n\n| | Dauer­magnet | Elektro­magnet |\n| braucht Strom | [[+]] nein | [[+]] ja |\n| aus­schaltbar | [[+]] nein | [[+]] ja |\n| Stärke ver­änderbar | [[+]] nein | [[+]] ja |\n| Pole ver­tauschen | [[+]] nur durch Umdrehen | [[+]] Strom­richtung ändern |\n| gut für | [[+]] Kompass, Kühl­schrank | [[+]] Kran, Türöffner |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Klingel, die sich selbst ausschaltet",
+    "text": "**Du drückst einmal und es läutet viele Male. Warum bleibt der Klöppel nicht einfach an der Glocke kleben?** Schau auf den roten Kontakt.\n\n[[Animation puklingel]]\n\n[[Klick]]\n\nBring die Sätze in die richtige Reihenfolge, dann deck auf.\n\n| | |\n| 1 | [[+]] Der Kreis ist geschlossen, die Spule wird zum Magneten. |\n| 2 | [[+]] Sie zieht den Klöppel an, er schlägt auf die Glocke. |\n| 3 | [[+]] Dabei reißt der Kontakt ab, der Strom ist weg. |\n| 4 | [[+]] Die Feder holt den Klöppel zurück, der Kontakt schließt wieder. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-em-tuer-mc",
+     "pu3-em-vergleich-ein",
+     "pu3-em-messung-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Wirkungen des Stroms | Wärme, Licht, Magnet, chemisch |\n> | Ørsted 1820 | Jeder Strom hat ein Magnet­feld. |\n> | Elektro­magnet | Spule mit Eisenkern, ein- und ausschaltbar |\n> | stärker wird er durch | mehr Windungen, mehr Strom, Eisenkern |\n\n**Rückblick:** Beim Kran war B richtig. Was müsste der Kranführer tun, wenn A stimmen würde und er das Auto wieder loswerden will?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-em-st-mc",
+     "pu3-em-st-fair-mc",
+     "pu3-em-st-klingel-mc"
+    ]
+   }
+  ]
  }
 ]/*VORLAGEN*/;
 /* Fertige Aufgabenpakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
@@ -8841,6 +9115,42 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu3-sk-pk-kette-zuord",
    "pu3-sk-pk-taschenlampe-mc",
    "pu3-sk-pk-messen-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-ohm",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Spannung, Stromstärke, Widerstand",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Spannung, Stromstärke, Widerstand“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-oh-pk-werte-zuord",
+   "pu3-oh-pk-voltmeter-mc",
+   "pu3-oh-pk-kabel-mc",
+   "pu3-oh-pk-dimmer-luecke",
+   "pu3-oh-pk-tab",
+   "pu3-oh-pk-tom-mc",
+   "pu3-oh-pk-fair-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-emagnet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Wirkungen des Stroms und Elektromagnet",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Wirkungen des Stroms und Elektromagnet“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-em-pk-wirkung-zuord",
+   "pu3-em-pk-kern-mc",
+   "pu3-em-pk-pole-mc",
+   "pu3-em-pk-luecke",
+   "pu3-em-pk-tab",
+   "pu3-em-pk-kupfer-mc",
+   "pu3-em-pk-stromausfall-mc"
   ]
  }
 ]/*PAKETE*/;
@@ -21054,7 +21364,7 @@ ANIM.pumine={unter:'Eine Klemme lässt sich auf der Bleistiftmine verschieben. D
   puWerk(box,{h:206,S:{l:2},reg:[['l','Länge',2,14,1,v=>v+' cm']],mal(S){const l=S.l,x0=70,x=x0+l*17,h=Math.max(.08,1.15-.08*l);let s=puPa(`M58 76 V158 H${x0} V146`,0,'#c0392b',3)+puPa(`M${x} 146 C${x} 176 330 178 330 132 V120`,0,'#2c3e50',3)+puPa('M58 30 V16 H330 V40',0,'#c0392b',0.01);
       s+=puPa('M90 54 H266',0,'#333',3)+phRe(40,34,52,42,'#34495e',' rx="5"')+phRe(40,34,52,18,'#e67e22',' rx="5"')+puTx(66,48,'+',{s:15,c:'#fff'})+puTx(66,71,'−',{s:17,c:'#fff'})+puPa('M330 120 V54 H300',0,'#333',3)+phLp(284,54,h,19);
       s+=phRe(56,126,266,18,'#e8b04a',' rx="3" stroke="#8d5a00" stroke-width="1.6"')+phRe(56,131,266,8,'#2f2f2f')+phRe(x0,131,x-x0,8,PU_U)+phRe(x0-6,120,12,28,'#c0392b',' rx="3" stroke="#333" stroke-width="1.2"')+phRe(x-6,120,12,28,'#2c3e50',' rx="3" stroke="#333" stroke-width="1.2"');
-      s+=maszPf(x0,106,x,106,PU_U,{w:2})+puTx((x0+x)/2,98,l+' cm',{s:15,c:PU_U,bg:'#fff'});return[s+puTx(180,196,'Bleistiftmine, der Länge nach aufgeschnitten',{s:12.5,b:0,c:'#555'}),`Stromkreis mit ${l} Zentimeter Bleistiftmine. Die Lampe leuchtet ${h>.8?'hell':h>.4?'mittel':'schwach'}.`]},
+      s+=maszPf(x0,106,x,106,PU_U,{w:2})+puTx((x0+x)/2,98,l+' cm',{s:15,c:PU_U,bg:'#fff'});return[s+puTx(180,196,'Bleistift, der Länge nach aufgeschnitten',{s:12.5,b:0,c:'#555'}),`Stromkreis mit ${l} Zentimeter Bleistiftmine. Die Lampe leuchtet ${h>.8?'hell':h>.4?'mittel':'schwach'}.`]},
     text(S){const l=S.l;return l<5?['Kurzes Stück Mine, helle Lampe','Der Strom kommt leicht durch.']:l<10?['Längeres Stück, die Lampe wird dunkler','Es kommt weniger Strom durch.']:['Langes Stück Mine, die Lampe glimmt nur','Der Widerstand ist groß.']}})}};
 /* Spannung und Stromstärke: Messpunkte sammeln */
 ANIM.puohm={unter:'Ein Widerstand, null bis vier Batterien zu 1,5 V. Jeder Messwert kommt ins Diagramm.',foto:{k:['Alle messen'],neben:true,t:'Die Messpunkte liegen auf einer Geraden: doppelte Spannung, doppelte Stromstärke.'},init(box){
@@ -21102,15 +21412,15 @@ ANIM.puoersted={unter:'Ein Draht liegt über einem Kompass, zuerst ohne Strom, d
 /* Elektrische Klingel: unterbricht sich selbst */
 ANIM.puklingel={unter:'Eine alte Türglocke, stark verlangsamt. Gelb: Hier fließt gerade Strom.',foto:{k:['▶ Drücken'],zeit:1,neben:true,t:'Der Magnet zieht den Klöppel zur Glocke. Dabei reißt der Kontakt ab, der Magnet lässt los, und alles beginnt von vorne.'},init(box){
   const ab=t=>{if(t<=0)return 0;const p=(t%2)/2;return p<.35?Math.pow(p/.35,2):p<.5?1:p<.85?1-(p-.5)/.35:0};const TE=9.1;
-  phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Drücken',mal(t,fertig){const a=ab(t),an=t>0,kont=an&&a<.25&&(t%2)/2<.5||an&&a<.06,c=kont?'#f1c40f':'#6b7785';let s=puKr(62,74,40,'#f7c600','#7d6608',3)+puKr(62,74,8,'#b7950b');const G=(d)=>puPa(d,0,'#333',5)+puPa(d,0,c,3);
+  phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Drücken',mal(t,fertig){const a=ab(t),an=t>0,kont=an&&a<.25&&(t%2)/2<.5||an&&a<.06,c=kont?'#f1c40f':'#6b7785';let s=puKr(84,74,40,'#f7c600','#7d6608',3)+puKr(84,74,8,'#b7950b');const G=(d)=>puPa(d,0,'#333',5)+puPa(d,0,c,3);
       const w=-a*9;/* Anker mit Klöppel, Drehpunkt unten */const R=(x,y)=>{const q=w*Math.PI/180,dx=x-196,dy=y-176;return[196+dx*Math.cos(q)-dy*Math.sin(q),176+dx*Math.sin(q)+dy*Math.cos(q)]};
       s+=G('M196 180 V204 H40 V188')+G('M214 118 H336 V196')+G('M300 196 H262 V150 H170 V144')+G('M170 92 V86 H130 V150');s+=G('M130 150 V160 H80 V188');
       [0,1,2,3,4].forEach(i=>s+=svgL(158,98+i*10,182,103+i*10,kont?'#d35400':'#a0522d',6));s+=phRe(164,90,12,58,'#aab4be',' stroke="#333" stroke-width="1.6"');
       const A=R(196,176),B=R(196,74),K=R(150,62);s+=svgL(A[0],A[1],B[0],B[1],'#2c3e50',6)+svgL(B[0],B[1],K[0],K[1],'#2c3e50',4)+puKr(K[0],K[1],8,'#2c3e50');const E=R(196,118);s+=phRe(E[0]-7,E[1]-22,7,44,'#8796a5',' stroke="#333" stroke-width="1.4"');
       s+=svgL(214,118,202,118,c,4)+puKr(202,118,4,'#c0392b')+puKr(196,178,4,'#333');
       s+=phRe(40,176,40,34,'#34495e',' rx="4"')+phRe(40,176,13,34,'#e67e22',' rx="4"')+phRe(290,182,52,30,'#ecf0f1',' rx="6" stroke="#333" stroke-width="2"')+puKr(316,an?199:195,8,an?'#c0392b':'#e74c3c','#333',1.6);
-      if(an&&a>.92)s+=[0,1,2].map(i=>puPa(`M${16-i*6} ${52+i*2} q-6 20 0 ${40-i*2}`,0,'#b7950b',2.4)).join('')+puTx(64,26,'Ding!',{s:16,c:'#7d6608'});
-      s+=puTx(232,100,'Kontakt',{s:13,a:'start',c:'#c0392b'})+puTx(118,120,'Spule',{s:13,a:'end',c:'#a04000'})+puTx(316,172,'Taster',{s:13,c:'#333'});
+      if(an&&a>.92)s+=[0,1,2].map(i=>puPa(`M${36-i*6} ${52+i*2} q-6 20 0 ${40-i*2}`,0,'#b7950b',2.4)).join('')+puTx(84,26,'Ding!',{s:16,c:'#7d6608'});
+      s+=puTx(232,100,'Kontakt',{s:13,a:'start',c:'#c0392b'})+puTx(124,136,'Spule',{s:13,a:'end',c:'#a04000'})+puTx(316,172,'Taster',{s:13,c:'#333'});
       return[s,`Elektrische Klingel. ${!an?'Der Taster ist nicht gedrückt.':kont?'Strom fließt, die Spule zieht den Klöppel an.':'Der Kontakt ist offen, der Klöppel schwingt zurück.'}`]},
     text(t,fertig){const a=ab(t),p=(t%2)/2;return!t?['Noch ist der Kreis offen','Drück auf die Klingel und schau auf den roten Kontakt.']:fertig||p>=.95?['Wieder zu: Alles beginnt von vorne','So läutet die Glocke viele Male in der Sekunde.']:p<.25?['Kreis geschlossen: Die Spule wird zum Magneten','Sie zieht den Klöppel an.']:p<.55?['Ding! Jetzt ist der Kontakt offen','Kein Strom, kein Magnet.']:['Die Feder holt den Klöppel zurück','Gleich berührt er wieder den Kontakt.']}})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */

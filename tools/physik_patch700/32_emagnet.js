@@ -31,14 +31,14 @@ ANIM.puoersted={unter:'Ein Draht liegt über einem Kompass, zuerst ohne Strom, d
 /* Elektrische Klingel: unterbricht sich selbst */
 ANIM.puklingel={unter:'Eine alte Türglocke, stark verlangsamt. Gelb: Hier fließt gerade Strom.',foto:{k:['▶ Drücken'],zeit:1,neben:true,t:'Der Magnet zieht den Klöppel zur Glocke. Dabei reißt der Kontakt ab, der Magnet lässt los, und alles beginnt von vorne.'},init(box){
   const ab=t=>{if(t<=0)return 0;const p=(t%2)/2;return p<.35?Math.pow(p/.35,2):p<.5?1:p<.85?1-(p-.5)/.35:0};const TE=9.1;
-  phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Drücken',mal(t,fertig){const a=ab(t),an=t>0,kont=an&&a<.25&&(t%2)/2<.5||an&&a<.06,c=kont?'#f1c40f':'#6b7785';let s=puKr(62,74,40,'#f7c600','#7d6608',3)+puKr(62,74,8,'#b7950b');const G=(d)=>puPa(d,0,'#333',5)+puPa(d,0,c,3);
+  phSzene(box,{h:226,T:TE,tempo:1,start:'▶ Drücken',mal(t,fertig){const a=ab(t),an=t>0,kont=an&&a<.25&&(t%2)/2<.5||an&&a<.06,c=kont?'#f1c40f':'#6b7785';let s=puKr(84,74,40,'#f7c600','#7d6608',3)+puKr(84,74,8,'#b7950b');const G=(d)=>puPa(d,0,'#333',5)+puPa(d,0,c,3);
       const w=-a*9;/* Anker mit Klöppel, Drehpunkt unten */const R=(x,y)=>{const q=w*Math.PI/180,dx=x-196,dy=y-176;return[196+dx*Math.cos(q)-dy*Math.sin(q),176+dx*Math.sin(q)+dy*Math.cos(q)]};
       s+=G('M196 180 V204 H40 V188')+G('M214 118 H336 V196')+G('M300 196 H262 V150 H170 V144')+G('M170 92 V86 H130 V150');s+=G('M130 150 V160 H80 V188');
       [0,1,2,3,4].forEach(i=>s+=svgL(158,98+i*10,182,103+i*10,kont?'#d35400':'#a0522d',6));s+=phRe(164,90,12,58,'#aab4be',' stroke="#333" stroke-width="1.6"');
       const A=R(196,176),B=R(196,74),K=R(150,62);s+=svgL(A[0],A[1],B[0],B[1],'#2c3e50',6)+svgL(B[0],B[1],K[0],K[1],'#2c3e50',4)+puKr(K[0],K[1],8,'#2c3e50');const E=R(196,118);s+=phRe(E[0]-7,E[1]-22,7,44,'#8796a5',' stroke="#333" stroke-width="1.4"');
       s+=svgL(214,118,202,118,c,4)+puKr(202,118,4,'#c0392b')+puKr(196,178,4,'#333');
       s+=phRe(40,176,40,34,'#34495e',' rx="4"')+phRe(40,176,13,34,'#e67e22',' rx="4"')+phRe(290,182,52,30,'#ecf0f1',' rx="6" stroke="#333" stroke-width="2"')+puKr(316,an?199:195,8,an?'#c0392b':'#e74c3c','#333',1.6);
-      if(an&&a>.92)s+=[0,1,2].map(i=>puPa(`M${16-i*6} ${52+i*2} q-6 20 0 ${40-i*2}`,0,'#b7950b',2.4)).join('')+puTx(64,26,'Ding!',{s:16,c:'#7d6608'});
-      s+=puTx(232,100,'Kontakt',{s:13,a:'start',c:'#c0392b'})+puTx(118,120,'Spule',{s:13,a:'end',c:'#a04000'})+puTx(316,172,'Taster',{s:13,c:'#333'});
+      if(an&&a>.92)s+=[0,1,2].map(i=>puPa(`M${36-i*6} ${52+i*2} q-6 20 0 ${40-i*2}`,0,'#b7950b',2.4)).join('')+puTx(84,26,'Ding!',{s:16,c:'#7d6608'});
+      s+=puTx(232,100,'Kontakt',{s:13,a:'start',c:'#c0392b'})+puTx(124,136,'Spule',{s:13,a:'end',c:'#a04000'})+puTx(316,172,'Taster',{s:13,c:'#333'});
       return[s,`Elektrische Klingel. ${!an?'Der Taster ist nicht gedrückt.':kont?'Strom fließt, die Spule zieht den Klöppel an.':'Der Kontakt ist offen, der Klöppel schwingt zurück.'}`]},
     text(t,fertig){const a=ab(t),p=(t%2)/2;return!t?['Noch ist der Kreis offen','Drück auf die Klingel und schau auf den roten Kontakt.']:fertig||p>=.95?['Wieder zu: Alles beginnt von vorne','So läutet die Glocke viele Male in der Sekunde.']:p<.25?['Kreis geschlossen: Die Spule wird zum Magneten','Sie zieht den Klöppel an.']:p<.55?['Ding! Jetzt ist der Kontakt offen','Kein Strom, kein Magnet.']:['Die Feder holt den Klöppel zurück','Gleich berührt er wieder den Kontakt.']}})}};
