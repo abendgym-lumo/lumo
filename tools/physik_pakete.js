@@ -1249,5 +1249,90 @@
    "pu4-ks-pk-regional-mc",
    "pu4-ks-pk-baum-mc"
   ]
+ },
+ {
+  "id": "pk-pu4-kraftwerke",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Kraftwerke im Vergleich",
+  "thema": "Kraftwerke und Energieversorgung",
+  "beschr": "Passt zum Lernpfad „Kraftwerke im Vergleich“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-kr-pk-zuord",
+   "pu4-kr-pk-luecke",
+   "pu4-kr-pk-tab",
+   "pu4-kr-pk-graph-mc",
+   "pu4-kr-pk-pump-mc",
+   "pu4-kr-pk-atom-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-strahlung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Strahlung im Alltag und in der Medizin",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Strahlung im Alltag und in der Medizin“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-sr-pk-zuord",
+   "pu4-sr-pk-luecke",
+   "pu4-sr-pk-tab",
+   "pu4-sr-pk-index-mc",
+   "pu4-sr-pk-ofen-mc",
+   "pu4-sr-pk-wolke-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-zerfall",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Radioaktiver Zerfall",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Radioaktiver Zerfall“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-ze-pk-zuord",
+   "pu4-ze-pk-luecke",
+   "pu4-ze-pk-tab",
+   "pu4-ze-pk-graph-mc",
+   "pu4-ze-pk-rest-mc",
+   "pu4-ze-pk-gedaecht-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-schutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Ionisierende Strahlung: Nutzen und Schutz",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Ionisierende Strahlung: Nutzen und Schutz“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-is-pk-zuord",
+   "pu4-is-pk-luecke",
+   "pu4-is-pk-tab",
+   "pu4-is-pk-flug-mc",
+   "pu4-is-pk-schuerze-mc",
+   "pu4-is-pk-lebens-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-forschung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Woran Physik heute forscht",
+  "thema": "Physik heute",
+  "beschr": "Passt zum Lernpfad „Woran Physik heute forscht“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-fo-pk-zuord",
+   "pu4-fo-pk-luecke",
+   "pu4-fo-pk-tab",
+   "pu4-fo-pk-cern-mc",
+   "pu4-fo-pk-uhr-mc",
+   "pu4-fo-pk-meldung-mc"
+  ]
  }
 ]

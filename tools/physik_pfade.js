@@ -5944,7 +5944,7 @@
    {
     "typ": "text",
     "titel": "Was glaubst du?",
-    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond hat es im Mittel weit unter 0 °C, auf der Erde rund 15 °C. Warum?**\n\n| | Meine Vermu­tung |\n| A | Die Erde ist größer und heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme­strahlung zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nBegründe deine Wahl in einem Satz."
+    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond hat es im Mittel deutlich unter 0 °C, auf der Erde rund 15 °C. Warum?**\n\n| | Meine Vermu­tung |\n| A | Die Erde ist größer und heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme­strahlung zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nBegründe deine Wahl in einem Satz."
    },
    {
     "typ": "text",
@@ -6013,7 +6013,7 @@
    {
     "typ": "text",
     "titel": "Was glaubst du?",
-    "text": "**Wie viele Hitzetage (30 °C oder mehr) hatte Linz früher im Durchschnitt, und wie viele waren es 2024?**\n\n| | früher (1961 bis 1990) | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\nSchau erst dann nach:\n\n[[Animation puhitze]]"
+    "text": "**Wie viele Hitzetage (30 °C oder mehr) hatte Linz früher im Durchschnitt, und wie viele waren es 2024?**\n\n| | früher (1961 bis 1990) | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\n[[Klick]]\n\nSchau erst jetzt nach:\n\n[[Animation puhitze]]"
    },
    {
     "typ": "text",
@@ -6047,7 +6047,7 @@
    {
     "typ": "text",
     "titel": "Forschen: Zwei Schlagzeilen prüfen",
-    "text": "**Beide Schlagzeilen sind erfunden. Welche könnte in einer guten Zeitung stehen?**\n\n| | |\n| 1 | „Forscher: Kältester April seit Jahren, Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Prüf­frage | Schlagzeile 1 | Schlagzeile 2 |\n| Wer sagt es? | [[+]] irgendwelche „Forscher“ | [[+]] ein genanntes Institut |\n| Ein Monat oder viele Jahre? | [[+]] ein Monat | [[+]] viele Jahre |\n| Kann ich es nachprüfen? | [[+]] nein | [[+]] ja, auf geosphere.at |"
+    "text": "**Beide Schlagzeilen sind erfunden. Welche könnte in einer guten Zeitung stehen?**\n\n| | |\n| 1 | „Forscher: Kältester April seit Jahren, Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Prüf­frage | Nr. 1 | Nr. 2 |\n| Wer sagt es? | [[+]] „Forscher“ | [[+]] ein Institut mit Namen |\n| Wie lange? | [[+]] ein Monat | [[+]] viele Jahre |\n| Kann ich es nachprüfen? | [[+]] nein | [[+]] ja, auf deren Seite |"
    },
    {
     "typ": "aufgaben",
@@ -6111,7 +6111,7 @@
    {
     "typ": "text",
     "titel": "Wer kann was tun?",
-    "text": "**Klimaschutz passiert auf drei Ebenen.** Findet zu jeder Ebene ein eigenes Beispiel.\n\n| Ebene | Beispiel | Wer entscheidet? |\n| ich und meine Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |\n| Gemeinde, Land | [[+]] Radwege, mehr Busse, Schule mit Solar­dach | [[+]] Gemeinderat, Landtag |\n| Welt | [[+]] Pariser Abkommen: deutlich unter 2 °C bleiben | [[+]] die Staaten |"
+    "text": "**Klimaschutz passiert auf drei Ebenen.** Findet zu jeder Ebene ein eigenes Beispiel.\n\n| Ebene | Beispiel | Wer ent­scheidet? |\n| Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |\n| Ge­meinde, Land | [[+]] Radwege, mehr Busse, Solar­dach | [[+]] Politik vor Ort |\n| Welt | [[+]] Vertrag von Paris: unter 2 °C bleiben | [[+]] die Staaten |"
    },
    {
     "typ": "text",
@@ -6144,6 +6144,376 @@
      "pu4-ks-st-mc",
      "pu4-ks-st-halb-mc",
      "pu4-ks-st-ebene-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-kraftwerke",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Kraftwerke im Vergleich",
+  "beschr": "Ein Windrad bauen, sechs Kraftwerke vergleichen, eine kleine Stadt versorgen und im Gemeinderat abstimmen. Etwa 190 Minuten.",
+  "thema": "Kraftwerke und Energieversorgung",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 5, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Windrad bauen | 40 |\n| Kraftwerkstypen | 20 |\n| Eine Stadt versorgen | 25 |\n| Steckbriefe | 25 |\n| Gemeinderat | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** festes Papier, Holzspieß, dicker Trinkhalm, Faden, Büroklammern, Klebeband, ein Föhn für alle.\n\n**Zahlen:** Stromerzeugung Österreich 2025: 73,1 TWh, Verbrauch 71,5 TWh (E-Control, Austrian Power Grid). CO₂ je Kilowattstunde: mittlere Werte mit Bau und Brennstoff, Weltklimarat 2014. Zwentendorf: 5. November 1978, 50,47 % Nein.\n\n**Modell der Stadt:** mittlerer Bedarf 2 Megawatt, Windrad 3 Megawatt, Solardach 5 Kilowatt-Peak, Speicher 8 Megawattstunden. Der trübe Tag ist das eigentliche Problem. Weisen Sie darauf hin, dass ein Jahr mehr ist als drei Tage.\n\n**Das glauben viele:** „Im Kraftwerk werden Elektronen erzeugt.“ „Strom kann man im Netz speichern.“ „Atomkraftwerke machen den Strom direkt aus Strahlung.“ Auch dort wird Wasser gekocht.\n\n**Ethisch bewerten:** Der Lehrplan verlangt es. Trennen Sie Tatsachen und Werte, und lassen Sie jede begründete Meinung gelten.\n\n**Berufe:** Elektrotechnik, Mechatronik, Solarteurin und Solarteur, Energietechnik (HTL, Lehre).\n\n**Fächer verbinden:** Geografie, Politische Bildung, Technisches Werken.\n\n**Sicherheit:** Föhn nur kalt und nicht in Wassernähe.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher kommt der Strom in Österreich? Welche Quelle liefert am meisten?**\n\n| | Meine Vermu­tung |\n| A | Atomkraft |\n| B | Wind |\n| C | Wasserkraft |\n| D | Kohle |\n\n[[Klick]]\n\nSchätzt zuerst, wie viele von 100 Lampen diese Quelle betreibt.\n\n| Quelle | Lampen von 100 (2025) |\n| Wasser | [[+]] 51 |\n| Sonne | [[+]] 13 |\n| Gas | [[+]] 13 |\n| Wind | [[+]] 12 |\n| Holz, Biogas und anderes | [[+]] 11 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Windrad hebt Büroklammern",
+    "text": "**Baut ein Windrad aus Papier, einem Holzspieß und einem Trinkhalm.** An den Spieß kommt ein Faden mit Büroklammern.\n\n| | So geht es |\n| 1 | Papierrad falten und fest auf den Spieß stecken. |\n| 2 | Spieß durch den Trinkhalm schieben, den Halm am Tischrand ankleben. |\n| 3 | Mit dem Föhn (kalt) aus 50 cm Abstand anblasen. |\n\n| Ich ändere | Klammern gehoben |\n| 2 Flügel | |\n| 4 Flügel | |\n| stärker gedrehte Flügel | |\n\n[[Klick]]\n\nWelche Energie wird hier in welche umgewandelt?\n\n[[Klick]]\n\nBewegung der Luft in Bewegung des Rades, dann in Lageenergie der Klammern."
+   },
+   {
+    "typ": "text",
+    "titel": "So wird Strom gemacht",
+    "text": "**Sechs Kraftwerke, fast immer dieselbe Idee. Welcher Teil kommt fast überall vor?**\n\n[[Animation pukette]]\n\n[[Klick]]\n\n> Fast jedes Kraftwerk dreht einen **Generator**: Ein Magnet dreht sich neben Spulen, und Strom fließt.\n> Nur die **Solarzelle** macht aus Licht direkt Strom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-kr-kette-luecke",
+     "pu4-kr-ein",
+     "pu4-kr-dampf-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Stadt versorgen",
+    "text": "**Du planst den Strom für 5000 Haushalte.** Schaffst du an allen drei Tagen mehr als 90 % ohne Gas?\n\n[[Animation pudorf]]\n\n[[Klick]]\n\n| | Was habt ihr gebaut? | erneuerbar |\n| Sommer­tag | | |\n| Winter­tag | | |\n| trüber Tag | | |\n\n[[Klick]]\n\n> Strom muss genau dann gemacht werden, **wenn er gebraucht wird**.\n> Sonne und Wind brauchen darum **Speicher** und **Leitungen** zu den Nachbarn."
+   },
+   {
+    "typ": "text",
+    "titel": "Steckbrief der Kraftwerke",
+    "text": "**Jede Gruppe übernimmt ein Kraftwerk und verteidigt es.** Die anderen suchen die Schwächen.\n\n| | gut | schlecht |\n| Wasser | [[+]] Tag und Nacht, regelbar | [[+]] stört Fluss und Fische |\n| Wind | [[+]] stark im Winter | [[+]] schwankt, weit sichtbar |\n| Sonne | [[+]] am Dach ist Platz | [[+]] nachts nichts, im Winter wenig |\n| Gas | [[+]] läuft sofort an | [[+]] CO₂, muss gekauft werden |\n| Atom | [[+]] wenig CO₂, viel Strom | [[+]] Abfall, Unfallgefahr, teuer |\n| Bio­masse | [[+]] regelbar, von hier | [[+]] braucht viel Wald und Feld |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Gemeinderat entscheidet",
+    "text": "**Am Hügel neben dem Dorf sollen zwei Windräder stehen.** Zieht eine Rolle, bereitet euch fünf Minuten vor und stimmt am Ende ab.\n\n| Rolle | Was ist dir wichtig? |\n| Bürger­meisterin | Geld für die Gemeinde, Frieden im Dorf |\n| Anrainer | Ruhe, schöne Aussicht |\n| Energie­firma | viel Wind, kurze Leitung |\n| Vogel­schützer | Brutplätze, Zugvögel |\n| Jugend­liche | Klima in 50 Jahren |\n\n[[Klick]]\n\nWelche Gründe sind **messbar** (Lärm, Strom, Geld), welche sind **Werte**?\n\nWirklich passiert: 1978 stand in Zwentendorf ein fertiges Atomkraftwerk. Bei einer Volksabstimmung sagten 50,5 % Nein. Es ging nie in Betrieb."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-kr-graph-mc",
+     "pu4-kr-tab",
+     "pu4-kr-argument-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Generator | macht aus Bewegung Strom |\n> | erneuer­bar | Wasser, Wind, Sonne, Holz |\n> | fossil | Kohle, Öl, Gas: viel CO₂ |\n> | Problem | Strom wird nicht immer dann gemacht, wenn man ihn braucht |\n> | Lösung | Speicher, Leitungen, Sparen |\n\n**Rückblick:** C war richtig. Im Winter kauft Österreich oft Strom aus dem Ausland. Warum gerade im Winter?\n\n[[Klick]]\n\nDie Flüsse führen wenig Wasser, die Sonne scheint kurz, und man braucht mehr Strom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-kr-st-mc",
+     "pu4-kr-st-solar-mc",
+     "pu4-kr-st-plan-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-strahlung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Strahlung im Alltag und in der Medizin",
+  "beschr": "Infrarot mit dem Handy sehen, UV-Perlen, die Strahlen-Familie und was durch Hand, Glas und Blei kommt. Etwa 155 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Fern­bedienung und Perlen | 30 |\n| Strahlen-Familie | 20 |\n| Was kommt durch? | 20 |\n| Nachrichten und Recherche | 35 |\n| Üben | 45 |\n\n**Material:** Fernbedienung, Handy (die vordere Kamera zeigt Infrarot oft besser), UV-Perlen (20 Stück unter 5 Euro), Sonnencreme, T-Shirt, Glasscheibe. Hinter dem Fenster werden die Perlen etwas bunt, weil ein Teil des UV (UV-A) durchkommt. Das ist ein guter Anlass zum Nachdenken: Die Animation zeigt das UV, das Sonnenbrand macht (UV-B).\n\n**Handystrahlung:** Die Internationale Agentur für Krebsforschung stuft Radiowellen seit 2011 als „möglicherweise krebserregend“ ein, das heißt: Ein Zusammenhang ist nicht bewiesen und nicht ganz ausgeschlossen. Große Auswertungen für die Weltgesundheitsorganisation (2024) fanden keinen Zusammenhang mit Hirntumoren.\n\n**Das glauben viele:** „Strahlung ist immer radioaktiv.“ „Die Mikrowelle macht das Essen radioaktiv.“ „Röntgenstrahlen bleiben im Körper.“ „Bei Wolken gibt es kein UV.“\n\n**Sicherheit:** Nie direkt in die Sonne oder in einen Laser schauen.\n\n**Berufe:** Radiologietechnologie, Nachrichtentechnik, Augenoptik.\n\n**Fächer verbinden:** Biologie (Haut), Digitale Grundbildung (Quellen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Was davon ist Strahlung?**\n\n| | |\n| A | das Signal vom WLAN |\n| B | die Wärme vom Lagerfeuer |\n| C | das Licht einer Lampe |\n| D | das Röntgenbild beim Arzt |\n\nSteht bei jedem Punkt auf, bei dem ihr Ja sagt. Was ist gefährlich, was nicht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Unsichtbares sehen",
+    "text": "**Ihr braucht eine Fernbedienung und ein Handy.** Haltet die Fernbedienung vor die Handykamera und drückt eine Taste.\n\n| | Mit dem Auge | Am Handybild |\n| Fern­bedienung vorne | | |\n\n[[Klick]]\n\nWas sendet die Fernbedienung?\n\n[[Klick]]\n\nInfrarot. Unser Auge sieht es nicht, manche Kameras schon.\n\n**Zweiter Versuch: UV-Perlen.** Sie werden in der Sonne bunt. Deckt je eine Perle ab und wartet eine Minute am offenen Fenster.\n\n| ohne Schutz | Sonnen­creme | T-Shirt | Fenster­glas |\n| | | | |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Strahlen-Familie",
+    "text": "**Radio, Licht und Röntgen sind Verwandte.** Tipp die Mitglieder der Reihe nach an.\n\n[[Animation pustrahlen]]\n\n[[Klick]]\n\n> Alle sind **elektromagnetische Wellen** und gleich schnell wie Licht.\n> Je **kürzer** die Welle, desto mehr Energie hat jede einzelne Portion.\n> **UV**, **Röntgen** und **Gamma** können Zellen schädigen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sr-zuord",
+     "pu4-sr-ein",
+     "pu4-sr-hitze-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt durch?",
+    "text": "**Jede Strahlung hat andere Lieblingshindernisse.** Schätzt zuerst: Wie viele von zehn kommen durch?\n\n[[Animation pudurch]]\n\n[[Klick]]\n\n| | Glas | Stoff | Hand | Blei |\n| Radio | [[+]] ja | [[+]] ja | [[+]] ja | [[+]] nein |\n| Licht | [[+]] ja | [[+]] wenig | [[+]] kaum | [[+]] nein |\n| UV | [[+]] kaum | [[+]] kaum | [[+]] nein | [[+]] nein |\n| Rönt­gen | [[+]] ja | [[+]] ja | [[+]] Haut ja, Knochen kaum | [[+]] nein |"
+   },
+   {
+    "typ": "text",
+    "titel": "Nachrichten mit Strahlung",
+    "text": "**Wenn du ein Video schaust, reist es mit mehreren Strahlen.** Wo fährt welche?\n\n| Weg | Strahlung |\n| Satellit zur Schüssel | [[+]] Mikro­wellen |\n| Glasfaser unter der Straße | [[+]] Infrarot (Laser) |\n| WLAN im Zimmer | [[+]] Radio­wellen |\n| Bildschirm zum Auge | [[+]] Licht |\n\n[[Klick]]\n\n**Recherche:** „Ist Handystrahlung gefährlich?“ Sucht zwei Antworten und bewertet sie.\n\n| Prüffrage | Quelle 1 | Quelle 2 |\n| Wer schreibt das? | | |\n| Gibt es Messungen? | | |\n| Will jemand etwas verkaufen? | | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sr-uv-mc",
+     "pu4-sr-luecke",
+     "pu4-sr-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Radio, Mikro­wellen | Nachrichten, Kochen |\n> | Infra­rot | Wärme, Fern­bedienung |\n> | Licht | das Einzige, was wir sehen |\n> | UV | Sonnen­brand: Schatten, T-Shirt, Creme |\n> | Röntgen, Gamma | Medizin, nur so viel wie nötig |\n\n**Rückblick:** Alle vier Antworten sind Strahlung. „Strahlung“ heißt also noch lange nicht „gefährlich“. Worauf kommt es an?\n\n[[Klick]]\n\nAuf die Art, die Stärke und die Dauer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sr-st-mc",
+     "pu4-sr-st-glas-mc",
+     "pu4-sr-st-schnell-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-zerfall",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Radioaktiver Zerfall",
+  "beschr": "Mit 50 Würfeln die Halbwertszeit entdecken, drei Strahlenarten und das Alter von Ötzi. Etwa 130 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Würfel | 25 |\n| Zufall mit Plan | 10 |\n| Halbwertszeit | 15 |\n| Drei Arten | 20 |\n| Ötzi | 10 |\n| Üben | 45 |\n\n**Material je Gruppe:** 50 kleine Würfel. Ersatz: 50 Centmünzen, „Zahl“ scheidet aus, dann ist die Halbwertszeit genau ein Wurf. Auch die ganze Klasse kann spielen: Alle stehen auf und werfen eine Münze, wer Zahl hat, setzt sich.\n\n**Das glauben viele:** „Nach zwei Halbwertszeiten ist alles weg.“ „Alte Kerne zerfallen eher als junge.“ „Was bestrahlt wird, wird radioaktiv.“ Das Würfeln hilft: Der Würfel weiß nicht, wie oft er schon geworfen wurde.\n\n**Hintergrund:** Beim Betazerfall fliegt noch ein zweites, kaum nachweisbares Teilchen mit (Antineutrino), hier weggelassen. Bei 60 Würfeln beträgt die „Halbwertszeit“ rechnerisch 3,8 Würfe. Ötzi: gefunden 1991, gestorben um 3250 vor Christus. Radiokarbonwerte müssen mit Baumringen geeicht werden, daher die gerundeten Zahlen.\n\n**Für Schnelle:** Die Animation [[Lernpfad: Ionisierende Strahlung: Nutzen und Schutz]] führt weiter.\n\n**Fächer verbinden:** Mathematik (Zufall, halbieren), Geschichte (Altersbestimmung), Chemie (Atombau).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**100 radioaktive Atome. Nach einer Stunde sind noch 50 übrig. Wie viele sind es nach zwei Stunden?**\n\n| | Meine Vermu­tung |\n| A | 0 |\n| B | 25 |\n| C | 50 |\n| D | 100 |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Würfel zerfallen",
+    "text": "**Jede Gruppe braucht 50 Würfel (oder 50 Münzen).** Alle werfen. Wer eine Sechs zeigt, scheidet aus. Zählt die übrigen.\n\n| Wurf | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n| übrig | 50 | | | | | | |\n\n[[Klick]]\n\nZeichnet die Zahlen in ein Diagramm. Nach wie vielen Würfen ist die Hälfte weg? Vergleicht mit den anderen Gruppen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zufall mit Plan",
+    "text": "**Hier sind 60 Würfel. Kannst du vorhersagen, welcher als Nächster ausscheidet?**\n\n[[Animation puwuerfel]]\n\n[[Klick]]\n\n> Wann **ein** Kern zerfällt, ist **Zufall**.\n> Von **sehr vielen** zerfällt in gleicher Zeit immer der gleiche **Anteil**."
+   },
+   {
+    "typ": "text",
+    "titel": "Halbwertszeit",
+    "text": "**Nach einer Halbwertszeit ist die Hälfte der Kerne zerfallen.** Und dann?\n\n| Halbwerts­zeiten | übrig von 800 |\n| 0 | 800 |\n| 1 | [[+]] 400 |\n| 2 | [[+]] 200 |\n| 3 | [[+]] 100 |\n| 4 | [[+]] 50 |\n\n[[Klick]]\n\n| Stoff | Halbwerts­zeit | Wo? |\n| Tech­netium | 6 Stunden | Medizin |\n| Radon | 4 Tage | Luft im Keller |\n| Kohlen­stoff-14 | 5700 Jahre | Alter von Knochen |\n| Pluto­nium | 24 000 Jahre | Atommüll |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-ze-hz-tab",
+     "pu4-ze-zufall-mc",
+     "pu4-ze-graph-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was fliegt heraus?",
+    "text": "**Ein instabiler Kern wird etwas los.** Es gibt drei Arten.\n\n[[Animation pustrahler]]\n\n[[Klick]]\n\n| | Was ist es? | Was hält es auf? |\n| α (Alpha) | [[+]] 2 Protonen und 2 Neutronen | [[+]] ein Blatt Papier |\n| β (Beta) | [[+]] ein schnelles Elektron | [[+]] ein paar mm Aluminium |\n| γ (Gamma) | [[+]] Strahlung wie Licht, aber viel stärker | [[+]] dickes Blei schwächt es |\n\n[[Klick]]\n\n> **Radioaktiv** ist ein Stoff, dessen Kerne von selbst zerfallen und dabei Strahlung aussenden."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie alt ist Ötzi?",
+    "text": "**Solange ein Mensch lebt, nimmt er mit dem Essen Kohlenstoff-14 auf. Danach zerfällt es.** Bei Ötzi war noch etwas mehr als die Hälfte da.\n\n| Anteil übrig | Jahre vergangen |\n| alles | 0 |\n| die Hälfte | [[+]] 5700 |\n| ein Viertel | [[+]] 11 400 |\n\n[[Klick]]\n\nÖtzi hatte noch rund 53 %. Ist er älter oder jünger als 5700 Jahre?\n\n[[Klick]]\n\nJünger: rund 5300 Jahre."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-ze-arten-zuord",
+     "pu4-ze-luecke",
+     "pu4-ze-alter-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | radio­aktiv | Der Kern zerfällt von selbst. |\n> | ein Kern | Zufall |\n> | viele Kerne | In der Halbwerts­zeit zerfällt die Hälfte. |\n> | α, β, γ | Papier, Aluminium, dickes Blei |\n\n**Rückblick:** B war richtig. Warum nicht 0?\n\n[[Klick]]\n\nEs zerfällt immer die Hälfte von dem, was noch da ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-ze-st-mc",
+     "pu4-ze-st-drei-mc",
+     "pu4-ze-st-muenze-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-schutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Ionisierende Strahlung: Nutzen und Schutz",
+  "beschr": "Woher die Strahlung kommt, was mehr Dosis bringt und wie man sich schützt: Abstand, Aufenthalt, Abschirmung. Etwa 140 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Quellen | 15 |\n| Dosis-Spiel | 15 |\n| Drei A | 20 |\n| Papier, Alu, Blei | 15 |\n| Nutzen und Risiko | 25 |\n| Üben | 45 |\n\n**Kein Versuch mit Strahlern nötig.** Wer einen Geigerzähler hat: Die natürliche Strahlung im Klassenzimmer messen (Nulleffekt), dann an einer Granitplatte. Schulstrahler nur nach den geltenden Vorschriften verwenden.\n\n**Zahlen:** Durchschnitt in Österreich rund 6 mSv im Jahr, davon 4,3 natürlich (Radon rund 3) und 1,7 Medizin (Strahlenschutzbericht des Bundes). Grenzwert für die Bevölkerung durch künstliche Quellen (ohne Medizin): 1 mSv im Jahr, für beruflich Exponierte 20 mSv. Strahlenkrankheit erst ab rund 1000 mSv in kurzer Zeit.\n\n**Radonkarte:** Auf geoland.at und radon.gv.at kann man die eigene Gemeinde nachschauen.\n\n**Das glauben viele:** „Nach dem Röntgen strahlt man selbst.“ „Künstliche Strahlung ist gefährlicher als natürliche.“ Dem Körper ist die Herkunft egal, es zählen Art und Dosis.\n\n**Behutsam sein:** In vielen Familien gibt es Krebskranke. Betonen, dass Bestrahlung vielen Menschen hilft.\n\n**Berufe:** Radiologietechnologie, Strahlenschutz, Medizintechnik.\n\n**Fächer verbinden:** Biologie (Zelle, Erbgut), Geografie (Granit, Radon), Geschichte (Marie Curie, Tschernobyl).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher bekommen Menschen in Österreich die meiste ionisierende Strahlung?**\n\n| | Meine Vermu­tung |\n| A | aus Atomkraftwerken |\n| B | vom Handy |\n| C | aus dem Boden und aus der Medizin |\n| D | aus dem Mikrowellen­herd |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt sie?",
+    "text": "**Im Durchschnitt sind es rund 6 mSv (Millisievert) im Jahr.** Schätzt zuerst die Anteile.\n\n| Quelle | mSv im Jahr |\n| Radon, ein Gas aus dem Boden | [[+]] 3 |\n| Medizin (Röntgen, CT) | [[+]] 1,7 |\n| Weltall, Gestein, Essen | [[+]] 1,3 |\n| Atomkraftwerke, Tschernobyl | [[+]] unter 0,1 |\n\n[[Klick]]\n\n> **Ionisierend** heißt: Die Strahlung reißt Elektronen aus Atomen. So kann sie das Erbgut in den Zellen beschädigen.\n> Die **Dosis** misst man in **Millisievert** (mSv).\n\n[[Klick]]\n\nWas tun gegen Radon?\n\n[[Klick]]\n\nIm Keller lüften, Risse im Boden abdichten. Oberösterreich hat Gebiete mit viel Granit und viel Radon."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo bekommt man mehr ab?",
+    "text": "**Fünf Paare.** Zeigt links oder rechts, bevor jemand tippt.\n\n[[Animation pudosen]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-is-quelle-ein",
+     "pu4-is-dosis-tab",
+     "pu4-is-radon-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die drei A: Abstand, Aufenthalt, Abschirmung",
+    "text": "**Wie schützt sich jemand, der mit Strahlung arbeitet?** Probier alle drei Möglichkeiten.\n\n[[Animation pugeiger]]\n\n[[Klick]]\n\n| | Regel |\n| Abstand | [[+]] doppelt so weit weg: nur ein Viertel |\n| Aufenthalt | [[+]] halb so lang: nur die Hälfte |\n| Abschirmung | [[+]] Blei oder dicker Beton |"
+   },
+   {
+    "typ": "text",
+    "titel": "Papier, Aluminium, Blei",
+    "text": "**Welche Strahlung wird wo aufgehalten?** Nimm die Platten der Reihe nach weg.\n\n[[Animation abschirmung]]\n\n[[Klick]]\n\nα-Strahlen schafft schon ein Blatt Papier. Warum sind sie trotzdem gefährlich?\n\n[[Klick]]\n\nWenn man den Stoff einatmet oder verschluckt, treffen sie die Zellen direkt. Darum ist Radon ein Problem."
+   },
+   {
+    "typ": "text",
+    "titel": "Nutzen und Risiko",
+    "text": "**Strahlung schadet, und Strahlung heilt.** Entscheidet bei jedem Fall: dafür oder dagegen?\n\n| Fall | Nutzen | Risiko |\n| Röntgen nach einem Sturz | [[+]] Man sieht den Bruch. | [[+]] sehr klein |\n| CT bei Schnupfen | [[+]] keiner | [[+]] unnötige Dosis |\n| Strahlen gegen Krebs | [[+]] töten kranke Zellen | [[+]] treffen auch gesunde |\n| Rauch­melder mit Strahler | [[+]] warnt vor Feuer | [[+]] schwer zu ent­sorgen |\n\n[[Klick]]\n\n> Man wägt immer ab: Ist der **Nutzen größer** als das **Risiko**?\n> Und dann gilt: so wenig **wie möglich**, so viel **wie nötig**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-is-schutz-ein",
+     "pu4-is-abstand-tab",
+     "pu4-is-risiko-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | ioni­sierend | α, β, γ und Röntgen |\n> | 6 mSv | im Jahr, Durchschnitt in Österreich |\n> | größte Quelle | Radon: lüften! |\n> | Schutz | Abstand, Aufenthalt, Abschirmung |\n> | Medizin | Nutzen größer als Risiko |\n\n**Rückblick:** C war richtig. Warum zählen Handy und Mikrowellenherd hier nicht?\n\n[[Klick]]\n\nIhre Portionen sind zu schwach, um Elektronen aus Atomen zu reißen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-is-st-mc",
+     "pu4-is-st-schutz-mc",
+     "pu4-is-st-zelle-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-forschung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Woran Physik heute forscht",
+  "beschr": "Vom Weltall zum Quark, Teilchen gegen Krebs, drei Nachrichten aus Österreich und: Forschung oder Unsinn? Etwa 155 Minuten.",
+  "thema": "Physik heute",
+  "lehr": "**Zeit:** 3 Stunden, der Vortrag kommt später dazu. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Vom Weltall zum Quark | 15 |\n| CERN | 10 |\n| Ionen gegen Krebs | 15 |\n| Drei Nachrichten | 25 |\n| Forschung oder Unsinn? | 15 |\n| Eigene Nachricht | 45 |\n| Üben | 25 |\n\n**Zum Nachlesen (gelesen am 1. Jänner 2027):** Atomkernuhr: tuwien.at, 8. Oktober 2026, Fachzeitschrift Nature (TU Wien und PTB Braunschweig, eine zweite Gruppe in China). Quantencomputer: news.at, 30. November 2026 (Universität Innsbruck, Firma AQT, 20 Qubits). MedAustron: news.at, 9. Oktober 2026, 3700 Behandelte seit 2016. CERN: home.cern, letzte Zusammenstöße am 27. Juni 2026, Neustart etwa Mitte 2030.\n\n**Bitte jährlich prüfen:** Dieser Lernpfad veraltet am schnellsten. Ersetzen Sie die drei Nachrichten durch neue, der Aufbau bleibt.\n\n**Das glauben viele:** „Forschung weiß immer alles sicher.“ „Wenn Forschende ihre Meinung ändern, haben sie versagt.“ Gerade das Nachprüfen und Verbessern macht Forschung stark.\n\n**Ausflüge:** Ars Electronica Center Linz, Technisches Museum Wien, Lange Nacht der Forschung, CERN (Führungen für Schulklassen).\n\n**Berufe:** Physiklaborantin und Physiklaborant (Lehre), Medizintechnik, Radiologietechnologie, Studium Physik.\n\n**Fächer verbinden:** Deutsch (Nachricht zusammenfassen), Digitale Grundbildung, Englisch.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Welche dieser Maschinen gibt es wirklich in Österreich?**\n\n| | |\n| A | einen Computer, der mit einzelnen Atomen rechnet |\n| B | eine Uhr, die mit Atomkernen tickt |\n| C | eine Anlage, die Krebs mit schnellen Teilchen bestrahlt |\n| D | einen Motor, der ohne Energie ewig läuft |\n\nSteht bei jedem Punkt auf, den ihr für wahr haltet."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Weltall zum Quark",
+    "text": "**Physik forscht am Größten und am Kleinsten.** Schätzt vor jedem Schritt: Was kommt als Nächstes?\n\n[[Animation pugroesse]]\n\n[[Klick]]\n\nWelche dieser Welten würde dich interessieren? Schreib eine eigene Frage dazu auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen prallen zusammen",
+    "text": "**Was kommt heraus, wenn winzige Teilchen fast mit Lichtgeschwindigkeit zusammenstoßen?**\n\n[[Animation puring]]\n\n[[Klick]]\n\n> Ein **Teilchenbeschleuniger** macht Teilchen sehr schnell.\n> Beim Zusammenstoß wird aus **Energie** neue **Materie**.\n\n[[Klick]]\n\nDer große Ring am CERN steht seit Sommer 2026 still und wird umgebaut. Um **2030** soll er mit viel mehr Zusammenstößen wieder anlaufen. Wie alt bist du dann?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung, die heilt",
+    "text": "**In Wiener Neustadt steht auch ein Beschleuniger, aber für Kranke.** Wo geben die Strahlen ihre Energie ab? Vergleiche.\n\n[[Animation puprot]]\n\n[[Klick]]\n\n| | Röntgen | Ionen |\n| vor dem Tumor | [[+]] viel | [[+]] wenig |\n| im Tumor | [[+]] mittel | [[+]] am meisten |\n| hinter dem Tumor | [[+]] noch etwas | [[+]] fast nichts |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-fo-zuord",
+     "pu4-fo-gross-tab",
+     "pu4-fo-ionen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Nachrichten aus Österreich",
+    "text": "**Jede Gruppe nimmt eine Nachricht und erklärt sie den anderen in drei Sätzen.**\n\n| Wo? | Was? | Wozu? |\n| Wien, Oktober 2026 | Eine Uhr tickt mit Atom­kernen: in 30 Millionen Jahren eine Sekunde falsch. | [[+]] genauer messen, neue Physik finden |\n| Inns­bruck, Nov. 2026 | Ein Quanten­computer mit 20 Qubits hilft allen Uni­versitäten. | [[+]] neue Stoffe be­rechnen |\n| Wiener Neu­stadt | 3700 Menschen wurden schon mit schnellen Teil­chen bestrahlt. | [[+]] Krebs heilen, Gesundes schonen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung oder Unsinn?",
+    "text": "**Drei Fragen helfen dir bei jeder Meldung.**\n\n| | |\n| 1 | Wer sagt es? |\n| 2 | Hat es jemand nachgeprüft? |\n| 3 | Will mir jemand etwas verkaufen? |\n\n[[Animation pumeldung]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eine echte Nachricht",
+    "text": "**Sucht eine Nachricht aus der Physik, die nicht älter als ein Jahr ist.** Macht daraus ein Plakat oder zwei Minuten Vortrag.\n\n| Frage | Unsere Antwort |\n| Was wurde herausgefunden? | |\n| Wer hat geforscht, und wo steht es? | |\n| Wozu ist es gut? | |\n| Was weiß man noch nicht? | |\n| Wie sicher sind wir (1 bis 5)? | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-fo-quelle-ein",
+     "pu4-fo-luecke",
+     "pu4-fo-kosten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Forschung | fragt, misst, und andere prüfen nach |\n> | CERN | neue Teilchen aus Energie |\n> | Ionen | treffen den Tumor, schonen den Rest |\n> | Quanten­computer | rechnet mit Atomen |\n> | gute Quelle | Name, Messung, zweite Gruppe |\n\n**Rückblick:** A, B und C gibt es. D kann es nicht geben. Warum nicht?\n\n[[Klick]]\n\nEnergie entsteht nicht aus nichts. Jede Reibung bremst den Motor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-fo-st-mc",
+     "pu4-fo-st-wissen-mc",
+     "pu4-fo-st-motor-mc"
     ]
    }
   ]

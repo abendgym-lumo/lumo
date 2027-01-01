@@ -5035,8 +5035,8 @@ const BANK=[
  opts:['Nein, der Stand bleibt gleich.','Ja, es kommt ja Wasser dazu.','Ja, weil Wasser mehr Platz braucht als Eis.','Nein, weil das Eis verdunstet.'],
  fb:['','Das Eis war schon vorher im Wasser.','Umgekehrt: Eis braucht mehr Platz, darum schaut ein Teil heraus.','Es schmilzt zuerst.'],
  hint:'Probier es aus!',lsg:'Das Schmelzwasser füllt genau den Platz, den der Eiswürfel im Wasser eingenommen hat.'},
-{id:'pu4-kw-pk-profil-mc',typ:'mc',sek:1,m:4,th:'Wetter und Klima',stufe:'knobeln',ti:'Die große Klammer',text:'Woran erkennt man, dass das zusätzliche CO₂ aus Kohle, Öl und Gas kommt?',
- opts:['Es hat einen anderen „Fingerabdruck“ (Kohlenstoffarten) als CO₂ aus Vulkanen und Meer.','Es ist schwarz.','Es riecht nach Benzin.','Man kann es nicht wissen.'],
+{id:'pu4-kw-pk-profil-mc',typ:'mc',sek:1,m:4,th:'Wetter und Klima',stufe:'knobeln',ti:'Der Fingerabdruck',text:'Woran erkennt man, dass das zusätzliche CO₂ aus Kohle, Öl und Gas kommt?',
+ opts:['Es hat einen anderen „Fingerabdruck“ (weniger C-14) als CO₂ aus Vulkanen und Meer.','Es ist schwarz.','Es riecht nach Benzin.','Man kann es nicht wissen.'],
  fb:['','CO₂ ist immer unsichtbar.','CO₂ riecht nach nichts.','Doch, im Labor lässt es sich messen.'],
  hint:'Kohle ist Millionen Jahre alt. Radioaktiver Kohlenstoff ist darin längst zerfallen.',lsg:'In altem Kohlenstoff fehlt C-14. Sein Anteil in der Luft nimmt ab, weil altes CO₂ dazukommt.'},
 /* --- 4.8 --- */
@@ -5092,6 +5092,269 @@ const BANK=[
  opts:['700','70','7','7000'],
  fb:['','70 Bäume schaffen nur 700 kg.','Das wären 70 kg.','Das wären 70 000 kg.'],
  hint:'7000 : 10.',lsg:'7000 : 10 = 700 Bäume je Person, über 6 Milliarden für alle. Bäume helfen, aber sie ersetzen das Sparen nicht.'},
+/* ===== Physik 4. Klasse: Kraftwerke (4.9), Physik heute (4.13), ab 01.01.2027 ===== */
+{id:'pu4-kr-kette-luecke',typ:'luecke',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Vom Stausee zur Steckdose',text:'Oben im Stausee hat das Wasser {{Lageenergie|Wärme|Kernenergie}}. Es fällt hinunter und dreht die {{Turbine|Solarzelle|Batterie}}. Diese dreht den {{Generator|Stausee|Mast}}. Darin dreht sich ein Magnet neben {{Spulen|Glasfasern|Spiegeln}}, und es fließt Strom.',
+ hint:'Stausee, Turbine, Generator, Netz.',lsg:'Lageenergie; Turbine; Generator; Spulen.'},
+{id:'pu4-kr-ein',typ:'einordnen',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Erneuerbar oder fossil?',text:'Wächst oder kommt es immer wieder nach?',
+ felder:[{t:'erneuerbar'},{t:'fossil'}],karten:[['Wind','erneuerbar'],['Erdgas','fossil'],['Sonne','erneuerbar'],['Kohle','fossil'],['Wasserkraft','erneuerbar'],['Erdöl','fossil']],
+ hint:'Was ist vor Millionen Jahren entstanden?',lsg:'Erneuerbar: Wind, Sonne, Wasserkraft. Fossil: Erdgas, Kohle, Erdöl.'},
+{id:'pu4-kr-dampf-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Was haben sie gemeinsam?',text:'Was haben Kohlekraftwerk, Atomkraftwerk und Biomassekraftwerk gemeinsam?',
+ opts:['Heißer Dampf dreht eine Turbine.','Sie verbrennen etwas.','Sie stoßen gleich viel CO₂ aus.','Sie brauchen Sonnenschein.'],
+ fb:['','Im Atomkraftwerk brennt nichts, da werden Kerne gespalten.','Kohle stößt am meisten aus.','Sie laufen auch in der Nacht.'],
+ hint:'Was steht in der Kette vor der Turbine?',lsg:'Alle drei machen Wasser heiß. Der Dampf dreht die Turbine.'},
+{id:'pu4-kr-graph-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Solardach und Verbrauch',text:'Orange: Strom vom Solardach. Schwarz: Verbrauch eines Haushalts. Wann muss Strom zugekauft werden?',
+ graph:{x:'Uhrzeit',y:'Leistung in kW',xmax:24,ymax:5,xstep:4,ystep:1,kurven:[{p:[[0,0],[6,0],[8,1],[10,3],[12,4],[14,4],[16,3],[18,1],[20,0],[24,0]],farbe:'#e67e22'},{p:[[0,0.5],[6,0.5],[8,1.5],[10,1],[16,1],[18,2],[20,2.5],[22,1.5],[24,0.5]],farbe:'#222222'}]},
+ opts:['am Abend und in der Nacht','zu Mittag','um 14 Uhr','nie'],fb:['','Da liefert das Dach viel mehr, als man braucht.','Da sind es 4 kW vom Dach.','In der Nacht liefert das Dach nichts.'],
+ hint:'Wo liegt Schwarz über Orange?',lsg:'Am Abend und in der Nacht liegt die schwarze Linie über der orangen. Eine Batterie könnte den Mittagsstrom aufheben.'},
+{id:'pu4-kr-tab',typ:'tabelle',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Wie viele Haushalte?',text:'Ein Haushalt braucht im Jahr rund 3000 kWh. Wie viele Haushalte versorgt das?',
+ tab:[['Anlage','kWh im Jahr','Haushalte'],['Solardach','6000','?2'],['Bach­kraftwerk','3 000 000','?1000'],['Windrad','9 000 000','?3000']],gen:0.01,fol:{},
+ hint:'Teile durch 3000. Nullen kürzen!',lsg:'6000 : 3000 = 2; 3 000 000 : 3000 = 1000; 9 000 000 : 3000 = 3000.'},
+{id:'pu4-kr-argument-ein',typ:'einordnen',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Messbar oder Werturteil?',text:'Kann man das messen, oder ist es eine Meinung?',
+ felder:[{t:'messbar'},{t:'Meinung'}],karten:[['Das Windrad ist 200 m hoch.','messbar'],['Windräder sind hässlich.','Meinung'],['Es macht im Dorf 35 dB Lärm.','messbar'],['Unser Dorf soll Vorbild sein.','Meinung'],['Es liefert 9 Millionen kWh im Jahr.','messbar'],['Wasserkraft ist mir lieber.','Meinung']],
+ hint:'Gibt es dafür ein Messgerät?',lsg:'Messbar: Höhe, Lärm, Strommenge. Meinungen: hässlich, Vorbild, lieber. Beides zählt bei einer Entscheidung, aber auf verschiedene Art.'},
+{id:'pu4-kr-st-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Was macht ein Generator?',text:'Was macht ein Generator?',
+ opts:['Er macht aus Bewegung Strom.','Er macht aus Strom Bewegung.','Er speichert Strom.','Er verbrennt Kohle.'],
+ fb:['','Das ist ein Motor.','Das macht eine Batterie oder ein Pumpspeicher.','Das passiert im Kessel.'],
+ hint:'Denk an den Fahrraddynamo.',lsg:'Ein Magnet dreht sich neben Spulen, und Strom fließt.'},
+{id:'pu4-kr-st-solar-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Ohne Drehen',text:'Welches Kraftwerk braucht weder Turbine noch Generator?',
+ opts:['Photovoltaik','Windkraftwerk','Atomkraftwerk','Wasserkraftwerk'],
+ fb:['','Der Rotor dreht einen Generator.','Dampf dreht dort die Turbine.','Das Wasser dreht die Turbine.'],
+ hint:'Was liegt still am Dach?',lsg:'Die Solarzelle macht aus Licht direkt Strom.'},
+{id:'pu4-kr-st-plan-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'knobeln',ti:'Nur Solar?',text:'Ein Dorf will nur mehr Solardächer bauen und sonst nichts. Was sagst du dazu?',
+ opts:['In der Nacht und im Winter fehlt Strom, es braucht auch Speicher, Wind oder Wasser.','Gute Idee, die Sonne scheint ja immer.','Solarzellen machen zu viel CO₂.','Solarzellen funktionieren nur in Afrika.'],
+ fb:['','Nicht in der Nacht.','Sie gehören zu den sauberen Quellen.','Auch bei uns liefern sie viel, vor allem im Sommer.'],
+ hint:'Denk an die kleine Stadt am trüben Tag.',lsg:'Eine gute Mischung hilft: Im Winter weht oft Wind, im Sommer scheint die Sonne, Speicher überbrücken die Nacht.'},
+{id:'pu4-kr-pk-zuord',typ:'zuord',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Wer bin ich?',text:'Ordne zu.',
+ paare:[['Ich brauche ein Gefälle.','Wasserkraftwerk'],['Ich spalte schwere Atomkerne.','Atomkraftwerk'],['Ich liege still am Dach.','Photovoltaik'],['Ich stehe gern am Hügel.','Windkraftwerk']],
+ hint:'Was braucht jedes Kraftwerk?',lsg:'Gefälle: Wasser. Kerne: Atom. Dach: Photovoltaik. Hügel: Wind.'},
+{id:'pu4-kr-pk-luecke',typ:'luecke',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'basis',ti:'Strom für Österreich',text:'Der meiste Strom in Österreich kommt aus {{Wasserkraft|Kohle|Atomkraft}}. Ein fertiges {{Atomkraftwerk|Windrad|Solardach}} in Zwentendorf ging nie in Betrieb. Im {{Winter|Sommer}} muss oft Strom zugekauft werden. Strom muss genau dann gemacht werden, wenn man ihn {{braucht|bezahlt|misst}}.',
+ hint:'51 von 100 Lampen.',lsg:'Wasserkraft; Atomkraftwerk; Winter; braucht.'},
+{id:'pu4-kr-pk-tab',typ:'tabelle',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'CO₂ sparen',text:'Gaskraftwerk: 500 g CO₂ je kWh. Solardach: 50 g je kWh. Wie viel kommt zusammen?',
+ tab:[['Strom','Gas','Solar'],['1 kWh','500 g','50 g'],['10 kWh','?5 kg','?0,5 kg'],['3000 kWh','?1500 kg','?150 kg']],gen:0.001,fol:{},
+ hint:'1000 g = 1 kg. 2 kWh aus Gas sind 1 kg.',lsg:'10 kWh: 5 kg und 0,5 kg. 3000 kWh: 1500 kg und 150 kg. Gespart: 1350 kg im Jahr.'},
+{id:'pu4-kr-pk-graph-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Wind und Sonne im Jahr',text:'Orange: Sonne. Blau: Wind. Was zeigt das Diagramm?',
+ graph:{x:'Monat',y:'Strom (vereinfacht)',xmax:12,ymax:10,xstep:1,ystep:2,kurven:[{p:[[1,1.5],[3,4.5],[5,8],[7,9],[9,6],[11,2],[12,1]],farbe:'#e67e22'},{p:[[1,9],[3,7.5],[5,5],[7,4],[9,5],[11,8],[12,9]],farbe:'#1f4e9e'}]},
+ opts:['Wind und Sonne ergänzen einander.','Im Winter gibt es am meisten Sonnenstrom.','Im Sommer weht nie Wind.','Beide sind immer gleich stark.'],
+ fb:['','Im Winter ist die orange Linie unten.','Die blaue Linie geht nicht auf null.','Die Linien kreuzen sich zweimal.'],
+ hint:'Was ist oben, wenn das andere unten ist?',lsg:'Im Sommer ist viel Sonne, im Winter viel Wind. Darum ist eine Mischung gut.'},
+{id:'pu4-kr-pk-pump-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'training',ti:'Pumpspeicher',text:'Ein Pumpspeicher-Kraftwerk in den Bergen pumpt zu Mittag Wasser hinauf und lässt es am Abend herunter. Wozu?',
+ opts:['Es hebt Strom als Lageenergie für später auf.','Damit das Wasser sauber bleibt.','Es macht dabei mehr Energie, als es braucht.','Damit die Fische wandern können.'],
+ fb:['','Ums Putzen geht es nicht.','Das geht nie: Rund ein Viertel geht verloren.','Die Fische haben davon nichts.'],
+ hint:'Was passiert mit zu viel Mittagsstrom?',lsg:'Oben hat das Wasser Lageenergie. Am Abend dreht es wieder die Turbine.'},
+{id:'pu4-kr-pk-atom-mc',typ:'mc',sek:1,m:4,th:'Kraftwerke und Energieversorgung',stufe:'knobeln',ti:'Zwei Meinungen zur Atomkraft',text:'Anna ist für Atomkraft, Ben dagegen. Welches Paar von Gründen ist richtig?',
+ opts:['Anna: Sie macht wenig CO₂. Ben: Der Abfall strahlt sehr lange.','Anna: Sie macht keinen Abfall. Ben: Sie macht viel CO₂.','Anna: Sie ist ungefährlich. Ben: Sie läuft nur bei Wind.','Anna: Uran wächst nach. Ben: Sie macht zu wenig Strom.'],
+ fb:['','Umgekehrt: viel gefährlicher Abfall, wenig CO₂.','Unfälle sind selten, aber möglich. Wind braucht sie nicht.','Uran wird abgebaut wie Kohle, ein Kraftwerk macht sehr viel Strom.'],
+ hint:'Schau auf den Steckbrief.',lsg:'Beide Gründe stimmen. Was schwerer wiegt, ist eine Wertfrage. Darum gab es 1978 eine Volksabstimmung.'},
+/* --- 4.13 --- */
+{id:'pu4-fo-zuord',typ:'zuord',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Wer erforscht was?',text:'Ordne zu.',
+ paare:[['Teleskop im Weltall','Galaxien'],['Elektronenmikroskop','Viren'],['CERN','Quarks'],['Klimamodell','Erde']],
+ hint:'Vom Größten zum Kleinsten.',lsg:'Teleskop: Galaxien. Elektronenmikroskop: Viren. CERN: Quarks. Klimamodell: Erde.'},
+{id:'pu4-fo-gross-tab',typ:'tabelle',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Immer kleiner',text:'Jeder Schritt ist zehnmal kleiner. Ergänze.',
+ tab:[['','Größe'],['Sandkorn','1 mm'],['Haar','?0,1 mm'],['Zelle','?0,01 mm'],['Bakterium','?0,001 mm']],gen:0.0000001,fol:{},
+ hint:'Durch 10: Das Komma rückt eine Stelle.',lsg:'0,1 mm; 0,01 mm; 0,001 mm.'},
+{id:'pu4-fo-ionen-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Warum Ionen?',text:'Warum bestrahlt man manche Tumore mit Ionen statt mit Röntgenstrahlen?',
+ opts:['Ionen geben die meiste Energie genau im Tumor ab.','Ionen gehen gerade durch den ganzen Körper.','Ionen sind warm.','Ionen sind billiger.'],
+ fb:['','Das machen Röntgenstrahlen.','Mit Wärme hat das wenig zu tun.','Im Gegenteil, die Anlage ist sehr teuer.'],
+ hint:'Wo war der Strahl am rötesten?',lsg:'Kurz vor dem Ende bremsen sie stark ab und geben dort die meiste Energie ab. Der Rest bleibt geschont.'},
+{id:'pu4-fo-quelle-ein',typ:'einordnen',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Gutes Zeichen oder Warnzeichen?',text:'Was sagt dir das über eine Meldung?',
+ felder:[{t:'gutes Zeichen'},{t:'Warnzeichen'}],karten:[['Eine zweite Gruppe hat dasselbe gemessen.','gutes Zeichen'],['Nur heute um 49 €!','Warnzeichen'],['Name und Institut stehen dabei.','gutes Zeichen'],['Schick das an 10 Leute weiter!','Warnzeichen'],['Es steht dabei, was man noch nicht weiß.','gutes Zeichen'],['Die Wahrheit wird verschwiegen!','Warnzeichen']],
+ hint:'Wer hat nachgeprüft? Wer will etwas?',lsg:'Gut: zweite Gruppe, Name, ehrliche Grenzen. Warnzeichen: Verkauf, Weiterschicken, Geheimnis.'},
+{id:'pu4-fo-luecke',typ:'luecke',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Wie Forschung geht',text:'Am Anfang steht eine {{Frage|Werbung|Note}}. Dann wird {{gemessen|geraten|verkauft}}. Das Ergebnis wird veröffentlicht, und andere Gruppen {{prüfen es nach|löschen es|glauben es einfach}}. Passt etwas nicht, wird die Idee {{verbessert|verboten|versteckt}}.',
+ hint:'Wie bei euren eigenen Versuchen.',lsg:'Frage; gemessen; prüfen es nach; verbessert.'},
+{id:'pu4-fo-kosten-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Wozu das viele Geld?',text:'Das CERN kostet viel Geld und sucht nach winzigen Teilchen. Was kam nebenbei heraus und benutzt du fast jeden Tag?',
+ opts:['das World Wide Web','das Fahrrad','der Kaugummi','das Flugzeug'],
+ fb:['','Das ist über 200 Jahre alt.','Nein, der kommt nicht aus der Physik.','Das gab es lange vorher.'],
+ hint:'Womit ladest du Seiten?',lsg:'1989 erfand Tim Berners-Lee am CERN das Web, damit Forschende leichter Daten austauschen können.'},
+{id:'pu4-fo-st-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Was macht ein Teilchenbeschleuniger?',text:'Was macht ein Teilchenbeschleuniger?',
+ opts:['Er macht winzige Teilchen sehr schnell und lässt sie zusammenstoßen.','Er macht Autos schneller.','Er macht Teilchen größer.','Er misst das Wetter.'],
+ fb:['','Dafür gibt es Motoren.','Die Größe bleibt gleich.','Dafür gibt es Wetterstationen.'],
+ hint:'Denk an den Ring.',lsg:'Aus der Energie des Zusammenstoßes entstehen neue Teilchen.'},
+{id:'pu4-fo-st-wissen-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Die Forschung ändert sich',text:'Jemand sagt: „Früher hat die Forschung etwas anderes gesagt, also kann man ihr nicht trauen.“ Was antwortest du?',
+ opts:['Sie wird mit neuen Messungen genauer, das ist ihre Stärke.','Stimmt, am besten glaubt man nichts.','Forschende raten nur.','Früher war alles richtig.'],
+ fb:['','Dann dürfte man auch keinem Handy trauen.','Sie messen und prüfen nach.','Früher dachte man auch, die Sonne kreist um die Erde.'],
+ hint:'Was passiert, wenn man nachprüft?',lsg:'Nachprüfen und Verbessern gehört dazu. Gut geprüftes Wissen bleibt meist und wird nur genauer.'},
+{id:'pu4-fo-st-motor-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'knobeln',ti:'Der ewige Motor',text:'Im Internet siehst du einen Motor, der angeblich ohne Energie ewig läuft. Was ist die beste Frage?',
+ opts:['Woher kommt die Energie, die durch Reibung verloren geht?','Welche Farbe hat er?','Wie viele Leute haben das Video gesehen?','Gibt es ihn auch kleiner?'],
+ fb:['','Die Farbe ist egal.','Viele Zuseher sind kein Beweis.','Auch klein kann er nicht ewig laufen.'],
+ hint:'Energie entsteht nicht aus nichts.',lsg:'Jeder Motor verliert Energie durch Reibung. Ohne Nachschub bleibt er stehen. Meist ist irgendwo eine Batterie versteckt.'},
+{id:'pu4-fo-pk-zuord',typ:'zuord',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Forschung in Österreich',text:'Was gibt es wo?',
+ paare:[['Wien','Uhr aus Atomkernen'],['Innsbruck','Quantencomputer'],['Wiener Neustadt','Ionen gegen Krebs'],['bei Genf (Schweiz)','CERN']],
+ hint:'Eine Stadt liegt nicht in Österreich.',lsg:'Wien: Uhr. Innsbruck: Quantencomputer. Wiener Neustadt: Ionen. Genf: CERN.'},
+{id:'pu4-fo-pk-luecke',typ:'luecke',sek:1,m:4,th:'Physik heute',stufe:'basis',ti:'Vom Atom zum Quark',text:'Ein Haar ist rund {{0,1 mm|1 cm|0,001 mm}} dick. Viel kleiner ist ein {{Atom|Sandkorn|Floh}}. In seiner Mitte ist der {{Kern|Mond|Motor}}. Er besteht aus Protonen und {{Neutronen|Elektronen|Viren}}. Diese bestehen wieder aus {{Quarks|Zellen|Haaren}}.',
+ hint:'Haar, Atom, Kern, Quarks.',lsg:'0,1 mm; Atom; Kern; Neutronen; Quarks.'},
+{id:'pu4-fo-pk-tab',typ:'tabelle',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Runden im Ring',text:'Ein Teilchen läuft im Ring am CERN rund 11 000-mal in einer Sekunde herum. Eine Runde sind rund 27 km.',
+ tab:[['Runden','Weg'],['1','27 km'],['10','?270 km'],['?100','2700 km'],['1000','?27 000 km']],gen:0.01,fol:{},
+ hint:'Mal 27.',lsg:'270 km; 100 Runden; 27 000 km. In einer Sekunde sind es fast 300 000 km, das ist beinahe Lichtgeschwindigkeit.'},
+{id:'pu4-fo-pk-cern-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Warum im Kreis?',text:'Warum baut man große Beschleuniger als Ring und nicht als gerade Strecke?',
+ opts:['Die Teilchen kommen immer wieder an derselben Stelle vorbei und werden jedes Mal angeschoben.','Im Kreis ist es lustiger.','Gerade Strecken sind verboten.','Teilchen fliegen von selbst im Kreis.'],
+ fb:['','Das ist kein Grund.','Es gibt auch gerade Beschleuniger.','Von selbst fliegen sie geradeaus, Magnete lenken sie.'],
+ hint:'Wie schaukelt man höher?',lsg:'So kann man ein kurzes Stück sehr oft benutzen. Starke Magnete halten die Teilchen auf der Bahn.'},
+{id:'pu4-fo-pk-uhr-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'training',ti:'Wozu so genaue Uhren?',text:'Wozu braucht man Uhren, die auf Milliardstel Sekunden genau gehen?',
+ opts:['für die Ortung mit Satelliten wie GPS','damit man nie zu spät in die Schule kommt','damit der Tag länger wird','zum Kochen von Eiern'],
+ fb:['','Dafür reicht die Armbanduhr.','Der Tag bleibt gleich lang.','Da genügt eine Minute genau.'],
+ hint:'Licht kommt in einer Milliardstel Sekunde 30 cm weit.',lsg:'Das Handy misst, wie lange das Signal vom Satelliten braucht. Eine Milliardstel Sekunde falsch sind schon 30 cm.'},
+{id:'pu4-fo-pk-meldung-mc',typ:'mc',sek:1,m:4,th:'Physik heute',stufe:'knobeln',ti:'Eine Meldung verbessern',text:'„Forscher: Schokolade macht schlau!“ Getestet wurden 8 Personen, bezahlt hat eine Schokoladenfirma. Was ist das größte Problem?',
+ opts:['Nur 8 Personen, und die Firma hat ein Interesse am Ergebnis.','Schokolade kann man nicht messen.','Forscher essen keine Schokolade.','Es steht kein Bild dabei.'],
+ fb:['','Man kann sie abwiegen.','Das wissen wir nicht.','Ein Bild wäre kein Beweis.'],
+ hint:'Wer zahlt? Wie viele wurden getestet?',lsg:'Mit 8 Personen kann das Zufall sein. Andere Gruppen müssten es mit vielen Personen nachprüfen.'},
+/* ===== Physik 4. Klasse: Strahlung im Alltag (4.10), Zerfall (4.11), ionisierende Strahlung (4.12), ab 01.01.2027 ===== */
+{id:'pu4-sr-zuord',typ:'zuord',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Wozu dient welche Strahlung?',text:'Ordne zu.',
+ paare:[['Radiowellen','WLAN und Handy'],['Mikrowellen','Essen wärmen'],['Infrarot','Fernbedienung'],['Röntgen','Knochen sehen']],
+ hint:'Was hast du mit dem Handy sichtbar gemacht?',lsg:'Radio: WLAN. Mikrowellen: Essen. Infrarot: Fernbedienung. Röntgen: Knochen.'},
+{id:'pu4-sr-ein',typ:'einordnen',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Kann es Zellen schädigen?',text:'Welche Strahlung kann das Erbgut in den Zellen schädigen?',
+ felder:[{t:'kann Zellen schädigen'},{t:'kann das nicht'}],karten:[['UV','kann Zellen schädigen'],['Radio','kann das nicht'],['Röntgen','kann Zellen schädigen'],['Licht der Lampe','kann das nicht'],['Gamma','kann Zellen schädigen'],['Infrarot der Fernbedienung','kann das nicht']],
+ hint:'Die kurzen Wellen sind die starken.',lsg:'Schädigen können UV, Röntgen und Gamma.'},
+{id:'pu4-sr-hitze-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Die Wärmebildkamera',text:'Die Feuerwehr sucht im dunklen, verrauchten Haus eine Person mit der Wärmebildkamera. Warum klappt das?',
+ opts:['Warme Körper senden Infrarot aus.','Die Kamera leuchtet mit UV.','Menschen senden sichtbares Licht aus.','Die Kamera hört den Herzschlag.'],
+ fb:['','Sie sendet nichts, sie empfängt nur.','Dann könnte man im Dunkeln jeden sehen.','Eine Kamera hört nichts.'],
+ hint:'Was sendet alles Warme aus?',lsg:'Jeder warme Körper sendet Infrarot aus, auch im Dunkeln.'},
+{id:'pu4-sr-uv-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Im Freibad',text:'Was schützt am besten vor Sonnenbrand?',
+ opts:['Schatten und ein T-Shirt, dazu Creme','ins Wasser gehen','nur am Vormittag eincremen','eine Sonnenbrille'],
+ fb:['','UV geht auch ein Stück ins Wasser.','Man muss nachcremen, vor allem nach dem Baden.','Die schützt nur die Augen.'],
+ hint:'Was ließ am wenigsten UV durch?',lsg:'Ein dichtes T-Shirt hält fast alles UV ab, Schatten hält viel ab. Creme hilft für den Rest.'},
+{id:'pu4-sr-luecke',typ:'luecke',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Das Röntgenbild',text:'Röntgenstrahlen gehen gut durch {{Haut und Muskeln|Blei|Gold}}. {{Knochen|Haare|Kleider}} halten mehr davon auf. Darum sieht man sie am Bild {{hell|gar nicht|bunt}}. Den Rest des Körpers schützt man mit einer Schürze aus {{Blei|Baumwolle|Glas}}.',
+ hint:'Denk an die Hand in der Animation.',lsg:'Haut und Muskeln; Knochen; hell; Blei.'},
+{id:'pu4-sr-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Wie lange mit Creme?',text:'Lena bekommt ohne Schutz nach 10 Minuten einen Sonnenbrand. Creme mit Faktor 5 verlängert die Zeit auf das Fünffache (im besten Fall).',
+ tab:[['Faktor','Zeit'],['ohne','10 min'],['5','?50 min'],['15','?150 min'],['?30','300 min']],gen:0.01,fol:{},
+ hint:'10 min mal Faktor.',lsg:'50 min, 150 min, Faktor 30. Nachcremen verlängert die Zeit nicht. Man soll sie nie ganz ausnutzen.'},
+{id:'pu4-sr-st-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Strahlung und Gefahr',text:'Welcher Satz stimmt?',
+ opts:['Es kommt auf die Art, die Stärke und die Dauer der Strahlung an.','Jede Strahlung ist gefährlich.','Keine Strahlung ist gefährlich.','Strahlung gibt es nur in Kraftwerken.'],
+ fb:['','Auch Licht ist Strahlung.','UV und Röntgen können schaden.','Die Sonne schickt uns jeden Tag Strahlung.'],
+ hint:'Lampe und Röntgengerät sind nicht dasselbe.',lsg:'Art, Stärke und Dauer zählen.'},
+{id:'pu4-sr-st-glas-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Sonnenbrand im Auto?',text:'Warum bekommt man hinter einer Glasscheibe kaum Sonnenbrand?',
+ opts:['Glas hält den größten Teil des gefährlichen UV auf.','Glas macht das Licht kälter.','Im Auto scheint keine Sonne.','Glas macht aus UV Radiowellen.'],
+ fb:['','Im Auto wird es sogar sehr heiß.','Hell ist es trotzdem.','Nein, es verschluckt das UV.'],
+ hint:'Was zeigte die Animation bei UV und Glas?',lsg:'Das UV, das Sonnenbrand macht, bleibt im Glas stecken. Ein Teil des schwächeren UV kommt aber durch.'},
+{id:'pu4-sr-st-schnell-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Wer ist schneller?',text:'Vom Mond wird gleichzeitig ein Radiosignal und ein Lichtblitz zur Erde geschickt. Was kommt zuerst an?',
+ opts:['beide gleichzeitig','das Licht','das Radiosignal','keines kommt an'],
+ fb:['','Radio ist ein Verwandter des Lichts.','Radiowellen sind länger, aber nicht schneller.','Beide kommen durch das leere Weltall.'],
+ hint:'Alle in der Familie haben dasselbe Tempo.',lsg:'Alle elektromagnetischen Wellen sind im Weltall gleich schnell: rund 300 000 km/s. Vom Mond brauchen sie gut 1 s.'},
+{id:'pu4-sr-pk-zuord',typ:'zuord',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Was hält es auf?',text:'Womit kann man sich am einfachsten schützen?',
+ paare:[['UV','T-Shirt und Schatten'],['Röntgen','Bleischürze'],['helles Licht','Sonnenbrille'],['Infrarot vom Ofen','Abstand halten']],
+ hint:'Denk an Alltag und Arzt.',lsg:'UV: T-Shirt. Röntgen: Blei. Licht: Sonnenbrille. Infrarot: Abstand.'},
+{id:'pu4-sr-pk-luecke',typ:'luecke',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Die Strahlen-Familie',text:'Die längsten Wellen haben {{Radiowellen|Gammastrahlen|UV-Strahlen}}. Unser Auge sieht nur {{Licht|Infrarot|Röntgen}}. Je kürzer die Welle, desto {{mehr|weniger}} Energie hat jede Portion. Alle sind gleich {{schnell|lang|gefährlich}}.',
+ hint:'Links im Bild sind die langen Wellen.',lsg:'Radiowellen; Licht; mehr; schnell.'},
+{id:'pu4-sr-pk-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Wie lange ist das Signal unterwegs?',text:'Radiosignale legen in 1 s rund 300 000 km zurück.',
+ tab:[['Weg','Zeit'],['300 000 km','1 s'],['600 000 km','?2 s'],['150 000 000 km (Sonne)','?500 s'],['?3 000 000 km','10 s']],gen:0.01,fol:{},
+ hint:'Teile den Weg durch 300 000 km.',lsg:'2 s; 150 000 000 : 300 000 = 500 s, gut 8 Minuten; 3 000 000 km.'},
+{id:'pu4-sr-pk-index-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Der UV-Index',text:'Das Diagramm zeigt den UV-Index an einem Sommertag. Ab 3 braucht man Sonnenschutz. Wann ist das?',
+ graph:{x:'Uhrzeit',y:'UV-Index',xmax:20,ymax:8,xstep:2,ystep:1,kurven:[{p:[[6,0],[8,1],[10,4],[12,6.5],[13,7],[14,6.5],[16,4],[18,1],[20,0]],farbe:'#8e44ad'}]},
+ opts:['ungefähr von 9 bis 17 Uhr','nur um 13 Uhr','den ganzen Tag','nur am Abend'],fb:['','Da ist der Index am höchsten, aber er ist viel länger über 3.','In der Früh und am Abend ist er unter 3.','Am Abend ist er klein.'],
+ hint:'Wo ist die Linie über 3?',lsg:'Von etwa 9:20 bis 16:40 liegt die Linie über 3. Zu Mittag am besten in den Schatten.'},
+{id:'pu4-sr-pk-ofen-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Essen aus der Mikrowelle',text:'Ist Essen aus dem Mikrowellenherd radioaktiv?',
+ opts:['Nein, die Wellen machen es nur warm, dann sind sie weg.','Ja, darum muss man es stehen lassen.','Nur wenn man es zu lange wärmt.','Ja, aber nur Fleisch.'],
+ fb:['','Stehen lassen soll man es, weil es innen heiß sein kann.','Es wird nur heißer.','Auch Fleisch wird nur warm.'],
+ hint:'Radioaktiv sind Stoffe, deren Kerne zerfallen.',lsg:'Mikrowellen ändern keine Atomkerne. Schaltet man den Herd aus, ist die Strahlung sofort weg, wie beim Licht.'},
+{id:'pu4-sr-pk-wolke-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Skitag mit dünnen Wolken',text:'Tom war im März Ski fahren, der Himmel war leicht bewölkt. Am Abend hat er einen Sonnenbrand im Gesicht. Warum?',
+ opts:['UV geht durch dünne Wolken, und Schnee wirft es zurück.','Der Schnee war heiß.','Kälte macht Sonnenbrand.','Im März ist die Erde näher am Mond.'],
+ fb:['','Schnee hat höchstens 0 °C.','Kälte kann die Haut reizen, aber verbrannt hat sie das UV.','Der Mond hat damit nichts zu tun.'],
+ hint:'Was macht Schnee mit Licht und UV?',lsg:'Am Berg ist das UV stärker, dünne Wolken halten wenig ab, und der Schnee schickt es von unten noch einmal ins Gesicht.'},
+/* --- 4.11 --- */
+{id:'pu4-ze-hz-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Immer die Hälfte',text:'Ein Stoff für die Medizin hat eine Halbwertszeit von 6 Stunden. Am Anfang sind es 1600 Kerne.',
+ tab:[['Stunden','übrig'],['0','1600'],['6','?800'],['12','?400'],['?18','200']],gen:0.01,fol:{},
+ hint:'Alle 6 Stunden halbieren.',lsg:'800, 400, nach 18 Stunden 200.'},
+{id:'pu4-ze-zufall-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Welcher Kern ist der nächste?',text:'Vor dir liegen zwei gleiche radioaktive Kerne. Welcher zerfällt zuerst?',
+ opts:['Das kann niemand vorhersagen.','der ältere','der größere','beide genau gleichzeitig'],
+ fb:['','Kerne altern nicht, der Würfel merkt sich auch nichts.','Sie sind gleich groß.','Das wäre ein großer Zufall.'],
+ hint:'Denk an die Würfel.',lsg:'Der Zerfall eines einzelnen Kerns ist Zufall.'},
+{id:'pu4-ze-graph-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Halbwertszeit ablesen',text:'Wie groß ist die Halbwertszeit?',
+ graph:{x:'Tage',y:'übrig',xmax:16,ymax:80,xstep:2,ystep:10,kurven:[{p:[[0,80],[2,56.6],[4,40],[6,28.3],[8,20],[10,14.1],[12,10],[14,7.1],[16,5]],farbe:'#7d3c98'}]},
+ opts:['4 Tage','2 Tage','8 Tage','16 Tage'],fb:['','Nach 2 Tagen sind noch über 50 da.','Da ist nur mehr ein Viertel übrig.','Da ist fast alles weg.'],
+ hint:'Wann sind aus 80 genau 40 geworden?',lsg:'Nach 4 Tagen sind 40 übrig, nach 8 Tagen 20, nach 12 Tagen 10.'},
+{id:'pu4-ze-arten-zuord',typ:'zuord',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Alpha, Beta, Gamma',text:'Ordne zu.',
+ paare:[['α-Strahlen','Papier hält sie auf'],['β-Strahlen','Aluminium hält sie auf'],['γ-Strahlen','dickes Blei schwächt sie']],
+ hint:'Die großen Teilchen bleiben zuerst stecken.',lsg:'α: Papier. β: Aluminium. γ: Blei.'},
+{id:'pu4-ze-luecke',typ:'luecke',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Was ist radioaktiv?',text:'Ein Stoff ist radioaktiv, wenn seine {{Kerne|Elektronen|Farben}} von selbst {{zerfallen|schmelzen|leuchten}}. Dabei senden sie {{Strahlung|Strom|Wasser}} aus. Die Zeit, in der die Hälfte zerfällt, heißt {{Halbwertszeit|Halbzeit|Freizeit}}.',
+ hint:'Denk an den Merksatz.',lsg:'Kerne; zerfallen; Strahlung; Halbwertszeit.'},
+{id:'pu4-ze-alter-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Ein alter Mammutzahn',text:'In einem Mammutzahn ist nur mehr ein Achtel des Kohlenstoff-14 übrig. Die Halbwertszeit ist rund 5700 Jahre. Wie alt ist er ungefähr?',
+ opts:['17 100 Jahre','5700 Jahre','45 600 Jahre','11 400 Jahre'],
+ fb:['','Da wäre noch die Hälfte übrig.','Nicht mal 8: Ein Achtel sind drei Halbierungen.','Da wäre noch ein Viertel übrig.'],
+ hint:'Hälfte, Viertel, Achtel: Wie oft halbiert?',lsg:'Drei Halbwertszeiten: 3 · 5700 = 17 100 Jahre.'},
+{id:'pu4-ze-st-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Halbwertszeit',text:'Was bedeutet Halbwertszeit?',
+ opts:['die Zeit, in der die Hälfte der Kerne zerfällt','die Zeit, bis alles zerfallen ist','die halbe Zeit, bis alles zerfallen ist','die Zeit, die ein Kern lebt'],
+ fb:['','Alles ist erst nach sehr langer Zeit weg.','Nach zwei Halbwertszeiten ist noch ein Viertel da.','Ein einzelner Kern kann sofort oder erst viel später zerfallen.'],
+ hint:'800, 400, 200 …',lsg:'In jeder Halbwertszeit zerfällt die Hälfte von dem, was noch da ist.'},
+{id:'pu4-ze-st-drei-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Nach drei Halbwertszeiten',text:'Von 400 Kernen sind nach drei Halbwertszeiten noch wie viele übrig?',
+ opts:['50','0','100','133'],
+ fb:['','Es bleibt immer die Hälfte.','Das ist nach zwei Halbwertszeiten.','Nicht durch 3 teilen, sondern dreimal halbieren.'],
+ hint:'Dreimal halbieren.',lsg:'400, 200, 100, 50.'},
+{id:'pu4-ze-st-muenze-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Die ganze Schule wirft Münzen',text:'640 Kinder werfen eine Münze. Wer „Zahl“ wirft, setzt sich. Nach wie vielen Würfen stehen ungefähr noch 10?',
+ opts:['6','2','10','64'],
+ fb:['','Da stehen noch rund 160.','Da steht fast niemand mehr.','Nicht teilen, sondern halbieren.'],
+ hint:'640, 320, 160 …',lsg:'640, 320, 160, 80, 40, 20, 10: sechs Würfe.'},
+{id:'pu4-ze-pk-zuord',typ:'zuord',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Was fliegt heraus?',text:'Ordne zu.',
+ paare:[['Alphazerfall','2 Protonen und 2 Neutronen'],['Betazerfall','ein Elektron'],['Gammastrahlung','nur Energie']],
+ hint:'Das größte Paket hat vier Teile.',lsg:'Alpha: vier Teilchen. Beta: ein Elektron. Gamma: nur Energie.'},
+{id:'pu4-ze-pk-luecke',typ:'luecke',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Aus Radium wird Radon',text:'Radium hat 88 Protonen. Beim Alphazerfall verliert der Kern {{2|4|88}} Protonen und {{2|4|0}} Neutronen. Übrig bleibt ein Kern mit {{86|84|90}} Protonen. Das ist ein anderes {{Element|Gerät|Gewicht}}: Radon.',
+ hint:'88 minus 2.',lsg:'2; 2; 86; Element.'},
+{id:'pu4-ze-pk-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Radon in der Flasche',text:'Radon hat eine Halbwertszeit von rund 4 Tagen. In einer Flasche sind 320 Kerne.',
+ tab:[['Tage','übrig','zerfallen'],['0','320','0'],['4','?160','?160'],['8','?80','?240']],gen:0.01,fol:{},
+ hint:'Halbieren. Übrig und zerfallen sind zusammen 320.',lsg:'Nach 4 Tagen 160 und 160, nach 8 Tagen 80 und 240.'},
+{id:'pu4-ze-pk-graph-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Zwei Stoffe',text:'Welcher Stoff hat die längere Halbwertszeit?',
+ graph:{x:'Stunden',y:'übrig',xmax:12,ymax:100,xstep:2,ystep:25,kurven:[{p:[[0,100],[2,50],[4,25],[6,12.5],[8,6.3],[10,3.1],[12,1.6]],farbe:'#c0392b'},{p:[[0,100],[2,79.4],[4,63],[6,50],[8,39.7],[10,31.5],[12,25]],farbe:'#1f4e9e'}]},
+ opts:['der blaue','der rote','beide gleich','das sieht man nicht'],fb:['','Der rote ist schon nach 2 Stunden auf 50.','Die Linien sind verschieden steil.','Schau, wann jede Linie bei 50 ist.'],
+ hint:'Wann ist jede Linie bei 50?',lsg:'Rot: 2 Stunden. Blau: 6 Stunden.'},
+{id:'pu4-ze-pk-rest-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Kurz oder lang?',text:'Für eine Untersuchung im Krankenhaus bekommt man einen radioaktiven Stoff gespritzt. Warum nimmt man einen mit kurzer Halbwertszeit?',
+ opts:['Damit er nach der Untersuchung schnell aus dem Körper verschwindet.','Damit er ewig wirkt.','Weil er schöner leuchtet.','Weil kurze Halbwertszeit ungefährlich heißt.'],
+ fb:['','Das will man gerade nicht.','Man sieht ihn nicht.','Ungefährlich ist er nicht, aber bald weg.'],
+ hint:'6 Stunden oder 24 000 Jahre?',lsg:'Nach einem Tag (vier Halbwertszeiten) ist nur mehr ein Sechzehntel da.'},
+{id:'pu4-ze-pk-gedaecht-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Der faule Würfel',text:'Ein Würfel hat seit 20 Würfen keine Sechs gezeigt. Wie groß ist die Chance beim nächsten Wurf?',
+ opts:['wieder 1 von 6','größer, er ist schon überfällig','kleiner, er mag keine Sechs','sicher'],
+ fb:['','Der Würfel hat kein Gedächtnis.','Auch das merkt er sich nicht.','Sicher ist beim Würfeln nichts.'],
+ hint:'Weiß der Würfel, was vorher war?',lsg:'Immer 1 von 6. Genauso hat ein alter Kern dieselbe Chance zu zerfallen wie ein neuer.'},
+/* --- 4.12 --- */
+{id:'pu4-is-quelle-ein',typ:'einordnen',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Natürlich oder künstlich?',text:'Woher kommt diese ionisierende Strahlung?',
+ felder:[{t:'natürlich'},{t:'vom Menschen gemacht'}],karten:[['Radon aus dem Boden','natürlich'],['Röntgengerät','vom Menschen gemacht'],['Strahlung aus dem Weltall','natürlich'],['CT im Krankenhaus','vom Menschen gemacht'],['Kalium in der Banane','natürlich'],['Abfall aus dem Atomkraftwerk','vom Menschen gemacht']],
+ hint:'Gab es das schon vor 1000 Jahren?',lsg:'Natürlich: Radon, Weltall, Banane. Vom Menschen: Röntgen, CT, Atommüll.'},
+{id:'pu4-is-dosis-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Dosis zusammenzählen',text:'Ein Lungenröntgen bringt 0,02 mSv, ein Flug nach New York 0,05 mSv.',
+ tab:[['','Dosis'],['10 Lungenröntgen','?0,2 mSv'],['Flug hin und zurück','?0,1 mSv'],['10 Flüge hin und zurück','?1 mSv']],gen:0.0001,fol:{},
+ hint:'Mal 10: Komma eine Stelle nach rechts.',lsg:'0,2 mSv; 0,1 mSv; 1 mSv.'},
+{id:'pu4-is-radon-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Radon im Keller',text:'Was hilft am einfachsten gegen Radon im Haus?',
+ opts:['gut lüften','Licht ausschalten','Handy weglegen','Wände bunt anmalen'],
+ fb:['','Radon ist ein Gas, Licht stört es nicht.','Das Handy hat damit nichts zu tun.','Farbe hält ein Gas kaum auf.'],
+ hint:'Radon ist ein Gas.',lsg:'Beim Lüften zieht das Gas hinaus. Auch Risse im Kellerboden soll man abdichten.'},
+{id:'pu4-is-schutz-ein',typ:'einordnen',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Welches A ist das?',text:'Ordne jede Maßnahme zu.',
+ felder:[{t:'Abstand'},{t:'Aufenthalt'},{t:'Abschirmung'}],karten:[['mit einer langen Zange greifen','Abstand'],['Arbeit vorher üben, dann geht es schneller','Aufenthalt'],['Bleischürze anziehen','Abschirmung'],['beim Röntgen aus dem Zimmer gehen','Abstand'],['sich nach 10 Minuten ablösen','Aufenthalt'],['dicke Betonwand','Abschirmung']],
+ hint:'Weiter weg, kürzer oder dahinter?',lsg:'Abstand: Zange, hinausgehen. Aufenthalt: üben, ablösen. Abschirmung: Schürze, Wand.'},
+{id:'pu4-is-abstand-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Doppelt so weit weg',text:'In 1 m Abstand zählt das Gerät 400 Treffer in der Minute. Doppelter Abstand heißt ein Viertel.',
+ tab:[['Abstand','Treffer'],['1 m','400'],['2 m','?100'],['4 m','?25'],['?10 m','4']],gen:0.01,fol:{},
+ hint:'2 m: durch 4. 4 m: noch einmal durch 4. Zehnfacher Abstand: durch 100.',lsg:'400 : 4 = 100; 100 : 4 = 25; 400 : 100 = 4, also 10 m.'},
+{id:'pu4-is-risiko-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'CT oder nicht?',text:'Mia hat leichtes Bauchweh. Jemand verlangt sofort eine CT. Was sagt eine gute Ärztin?',
+ opts:['Zuerst untersuchen und Ultraschall, eine CT nur, wenn sie wirklich nötig ist.','Ja, je mehr Bilder, desto besser.','Nein, eine CT ist immer schlecht.','Eine CT hat keine Strahlung.'],
+ fb:['','Jede CT bringt rund 10 mSv.','Bei schweren Unfällen rettet sie Leben.','Eine CT besteht aus vielen Röntgenbildern.'],
+ hint:'Nutzen und Risiko abwägen.',lsg:'Ultraschall arbeitet mit Schall, ganz ohne ionisierende Strahlung.'},
+{id:'pu4-is-st-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Was heißt ionisierend?',text:'Was heißt ionisierend?',
+ opts:['Die Strahlung kann Elektronen aus Atomen reißen.','Die Strahlung ist sichtbar.','Die Strahlung kommt aus dem Handy.','Die Strahlung ist sehr laut.'],
+ fb:['','Im Gegenteil, man sieht sie nicht.','Handystrahlung ist zu schwach dafür.','Strahlung hört man nicht.'],
+ hint:'Was passiert mit den Atomen?',lsg:'Fehlen Elektronen, kann das Erbgut in der Zelle beschädigt werden.'},
+{id:'pu4-is-st-schutz-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Warum geht sie hinaus?',text:'Beim Röntgen geht die Fachkraft aus dem Zimmer, du bleibst drin. Ist das unfair?',
+ opts:['Nein, sie macht viele Bilder am Tag, für dich ist es nur eines.','Ja, sie denkt nur an sich.','Sie geht hinaus, weil es drinnen zu hell ist.','Sie holt inzwischen Kaffee.'],
+ fb:['','Ein Bild bringt dir nur ganz wenig Dosis, aber großen Nutzen.','Röntgenstrahlen sieht man nicht.','Sie schaut durch ein Bleiglasfenster zu.'],
+ hint:'Einmal 0,02 mSv oder tausendmal?',lsg:'Bei tausend Bildern im Jahr wäre ihre Dosis tausendmal so groß, und sie hätte keinen Nutzen davon.'},
+{id:'pu4-is-st-zelle-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Strahlt man nach dem Röntgen?',text:'Ben hatte ein Röntgen. Sein Bruder will nicht neben ihm sitzen, „weil du jetzt strahlst“. Was stimmt?',
+ opts:['Ben strahlt nicht, die Röntgenstrahlen waren nach dem Ausschalten sofort weg.','Ben strahlt noch einen Tag lang.','Ben strahlt, aber nur, wenn es dunkel ist.','Ben ist jetzt radioaktiv.'],
+ fb:['','Das gilt nur, wenn man einen radioaktiven Stoff gespritzt bekommt.','Mit der Helligkeit hat das nichts zu tun.','Radioaktiv sind nur Stoffe mit zerfallenden Kernen.'],
+ hint:'Bleibt Licht im Zimmer, wenn du die Lampe ausschaltest?',lsg:'Wie bei einer Lampe: Ausgeschaltet ist die Strahlung weg.'},
+{id:'pu4-is-pk-zuord',typ:'zuord',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Wie viel Dosis?',text:'Ordne zu (gerundet).',
+ paare:[['Lungenröntgen','0,02 mSv'],['Flug Wien – New York','0,05 mSv'],['alles zusammen in einem Jahr','6 mSv'],['CT vom Bauch','10 mSv']],
+ hint:'Die CT ist am größten.',lsg:'0,02; 0,05; 6; 10 mSv.'},
+{id:'pu4-is-pk-luecke',typ:'luecke',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Schutz vor Strahlung',text:'Die drei A heißen {{Abstand|Abfall|Anzug}}, Aufenthalt und {{Abschirmung|Abkühlung|Abwarten}}. Doppelter Abstand heißt nur mehr {{ein Viertel|die Hälfte|das Doppelte}} der Treffer. Halb so lang bleiben heißt {{die Hälfte|ein Viertel|gleich viel}}.',
+ hint:'144 und 36 Treffer.',lsg:'Abstand; Abschirmung; ein Viertel; die Hälfte.'},
+{id:'pu4-is-pk-tab',typ:'tabelle',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Dicke Wände',text:'Eine 6 cm dicke Betonwand lässt die Hälfte der γ-Strahlen durch. Anfangs sind es 800.',
+ tab:[['Dicke','dahinter'],['0 cm','800'],['6 cm','?400'],['12 cm','?200'],['?18 cm','100']],gen:0.01,fol:{},
+ hint:'Je 6 cm halbieren.',lsg:'400, 200, 18 cm. Das ist wie bei der Halbwertszeit, nur mit der Dicke.'},
+{id:'pu4-is-pk-flug-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'training',ti:'Strahlung im Flugzeug',text:'Warum bekommt man im Flugzeug mehr Strahlung ab als am Boden?',
+ opts:['Über dem Flugzeug ist weniger Luft, die Strahlung aus dem Weltall abfängt.','Das Flugzeug ist radioaktiv.','Die Motoren senden Gammastrahlen aus.','Man ist näher an der Sonne und verbrennt.'],
+ fb:['','Es besteht aus Aluminium und Kunststoff.','Sie verbrennen Treibstoff.','Die 10 km sind gegen 150 Millionen km nichts.'],
+ hint:'Was schützt uns am Boden?',lsg:'Die Lufthülle schützt uns wie eine dicke Wand.'},
+{id:'pu4-is-pk-schuerze-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'basis',ti:'Warum Blei?',text:'Warum sind Schürzen beim Röntgen aus Blei?',
+ opts:['Blei hält schon dünn sehr viel Strahlung auf.','Blei ist leicht.','Blei ist durchsichtig.','Blei ist warm.'],
+ fb:['','Im Gegenteil, die Schürze ist schwer.','Durch Blei sieht man nicht durch.','Es geht nicht um Wärme.'],
+ hint:'Was ließ in der Animation nichts durch?',lsg:'Blei hat große, schwere Atome, die Röntgenstrahlen gut verschlucken.'},
+{id:'pu4-is-pk-lebens-mc',typ:'mc',sek:1,m:4,th:'Strahlung und Radioaktivität',stufe:'knobeln',ti:'Strahlen gegen Krebs',text:'Strahlung kann Krebs auslösen und Krebs heilen. Wie passt das zusammen?',
+ opts:['Starke, genau gezielte Strahlung zerstört die Krebszellen.','Das stimmt nicht, nur eines davon ist wahr.','Zum Heilen nimmt man sichtbares Licht.','Krebszellen mögen Strahlung.'],
+ fb:['','Beides ist richtig.','Man nimmt Röntgen-, Gamma- oder Teilchenstrahlen.','Sie gehen davon sogar leichter kaputt als gesunde Zellen.'],
+ hint:'Wohin trifft der Strahl, und wie stark ist er?',lsg:'Man bestrahlt aus mehreren Richtungen. So trifft viel Dosis den Tumor und wenig den Rest.'},
 /* ===== Physik 4. Klasse: Temperatur (4.1), Schmelzen und Verdampfen (4.2), Wärme übertragen (4.3), ab 01.01.2027 ===== */
 {id:'pu4-tp-hand-mc',typ:'mc',sek:1,m:4,th:'Wärmelehre',stufe:'basis',ti:'Die Hand als Thermometer',text:'Warum fühlt sich dasselbe lauwarme Wasser für die eine Hand warm und für die andere kalt an?',
  opts:['Die Haut spürt nur, ob sie wärmer oder kälter wird.','Das Wasser hat an zwei Stellen verschiedene Temperaturen.','Eine Hand ist immer kaputt.','Wasser hat keine Temperatur.'],
@@ -11858,7 +12121,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was glaubst du?",
-    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond hat es im Mittel weit unter 0 °C, auf der Erde rund 15 °C. Warum?**\n\n| | Meine Vermu­tung |\n| A | Die Erde ist größer und heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme­strahlung zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nBegründe deine Wahl in einem Satz."
+    "text": "**Mond und Erde sind gleich weit von der Sonne weg. Am Mond hat es im Mittel deutlich unter 0 °C, auf der Erde rund 15 °C. Warum?**\n\n| | Meine Vermu­tung |\n| A | Die Erde ist größer und heizt von innen. |\n| B | Die Lufthülle der Erde hält Wärme­strahlung zurück. |\n| C | Am Mond scheint die Sonne schwächer. |\n| D | Auf der Erde gibt es mehr Heizungen. |\n\nBegründe deine Wahl in einem Satz."
    },
    {
     "typ": "text",
@@ -11927,7 +12190,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was glaubst du?",
-    "text": "**Wie viele Hitzetage (30 °C oder mehr) hatte Linz früher im Durchschnitt, und wie viele waren es 2024?**\n\n| | früher (1961 bis 1990) | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\nSchau erst dann nach:\n\n[[Animation puhitze]]"
+    "text": "**Wie viele Hitzetage (30 °C oder mehr) hatte Linz früher im Durchschnitt, und wie viele waren es 2024?**\n\n| | früher (1961 bis 1990) | 2024 |\n| A | 15 | 18 |\n| B | 5 | 12 |\n| C | 5 | 38 |\n| D | 20 | 20 |\n\n[[Klick]]\n\nSchau erst jetzt nach:\n\n[[Animation puhitze]]"
    },
    {
     "typ": "text",
@@ -11961,7 +12224,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Forschen: Zwei Schlagzeilen prüfen",
-    "text": "**Beide Schlagzeilen sind erfunden. Welche könnte in einer guten Zeitung stehen?**\n\n| | |\n| 1 | „Forscher: Kältester April seit Jahren, Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Prüf­frage | Schlagzeile 1 | Schlagzeile 2 |\n| Wer sagt es? | [[+]] irgendwelche „Forscher“ | [[+]] ein genanntes Institut |\n| Ein Monat oder viele Jahre? | [[+]] ein Monat | [[+]] viele Jahre |\n| Kann ich es nachprüfen? | [[+]] nein | [[+]] ja, auf geosphere.at |"
+    "text": "**Beide Schlagzeilen sind erfunden. Welche könnte in einer guten Zeitung stehen?**\n\n| | |\n| 1 | „Forscher: Kältester April seit Jahren, Erwärmung war ein Irrtum!“ |\n| 2 | „GeoSphere Austria: Zehn der elf wärmsten Jahre liegen nach 2010“ |\n\n[[Klick]]\n\n| Prüf­frage | Nr. 1 | Nr. 2 |\n| Wer sagt es? | [[+]] „Forscher“ | [[+]] ein Institut mit Namen |\n| Wie lange? | [[+]] ein Monat | [[+]] viele Jahre |\n| Kann ich es nachprüfen? | [[+]] nein | [[+]] ja, auf deren Seite |"
    },
    {
     "typ": "aufgaben",
@@ -12025,7 +12288,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Wer kann was tun?",
-    "text": "**Klimaschutz passiert auf drei Ebenen.** Findet zu jeder Ebene ein eigenes Beispiel.\n\n| Ebene | Beispiel | Wer entscheidet? |\n| ich und meine Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |\n| Gemeinde, Land | [[+]] Radwege, mehr Busse, Schule mit Solar­dach | [[+]] Gemeinderat, Landtag |\n| Welt | [[+]] Pariser Abkommen: deutlich unter 2 °C bleiben | [[+]] die Staaten |"
+    "text": "**Klimaschutz passiert auf drei Ebenen.** Findet zu jeder Ebene ein eigenes Beispiel.\n\n| Ebene | Beispiel | Wer ent­scheidet? |\n| Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |\n| Ge­meinde, Land | [[+]] Radwege, mehr Busse, Solar­dach | [[+]] Politik vor Ort |\n| Welt | [[+]] Vertrag von Paris: unter 2 °C bleiben | [[+]] die Staaten |"
    },
    {
     "typ": "text",
@@ -12058,6 +12321,376 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
      "pu4-ks-st-mc",
      "pu4-ks-st-halb-mc",
      "pu4-ks-st-ebene-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-kraftwerke",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Kraftwerke im Vergleich",
+  "beschr": "Ein Windrad bauen, sechs Kraftwerke vergleichen, eine kleine Stadt versorgen und im Gemeinderat abstimmen. Etwa 190 Minuten.",
+  "thema": "Kraftwerke und Energieversorgung",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 5, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Windrad bauen | 40 |\n| Kraftwerkstypen | 20 |\n| Eine Stadt versorgen | 25 |\n| Steckbriefe | 25 |\n| Gemeinderat | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** festes Papier, Holzspieß, dicker Trinkhalm, Faden, Büroklammern, Klebeband, ein Föhn für alle.\n\n**Zahlen:** Stromerzeugung Österreich 2025: 73,1 TWh, Verbrauch 71,5 TWh (E-Control, Austrian Power Grid). CO₂ je Kilowattstunde: mittlere Werte mit Bau und Brennstoff, Weltklimarat 2014. Zwentendorf: 5. November 1978, 50,47 % Nein.\n\n**Modell der Stadt:** mittlerer Bedarf 2 Megawatt, Windrad 3 Megawatt, Solardach 5 Kilowatt-Peak, Speicher 8 Megawattstunden. Der trübe Tag ist das eigentliche Problem. Weisen Sie darauf hin, dass ein Jahr mehr ist als drei Tage.\n\n**Das glauben viele:** „Im Kraftwerk werden Elektronen erzeugt.“ „Strom kann man im Netz speichern.“ „Atomkraftwerke machen den Strom direkt aus Strahlung.“ Auch dort wird Wasser gekocht.\n\n**Ethisch bewerten:** Der Lehrplan verlangt es. Trennen Sie Tatsachen und Werte, und lassen Sie jede begründete Meinung gelten.\n\n**Berufe:** Elektrotechnik, Mechatronik, Solarteurin und Solarteur, Energietechnik (HTL, Lehre).\n\n**Fächer verbinden:** Geografie, Politische Bildung, Technisches Werken.\n\n**Sicherheit:** Föhn nur kalt und nicht in Wassernähe.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher kommt der Strom in Österreich? Welche Quelle liefert am meisten?**\n\n| | Meine Vermu­tung |\n| A | Atomkraft |\n| B | Wind |\n| C | Wasserkraft |\n| D | Kohle |\n\n[[Klick]]\n\nSchätzt zuerst, wie viele von 100 Lampen diese Quelle betreibt.\n\n| Quelle | Lampen von 100 (2025) |\n| Wasser | [[+]] 51 |\n| Sonne | [[+]] 13 |\n| Gas | [[+]] 13 |\n| Wind | [[+]] 12 |\n| Holz, Biogas und anderes | [[+]] 11 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Windrad hebt Büroklammern",
+    "text": "**Baut ein Windrad aus Papier, einem Holzspieß und einem Trinkhalm.** An den Spieß kommt ein Faden mit Büroklammern.\n\n| | So geht es |\n| 1 | Papierrad falten und fest auf den Spieß stecken. |\n| 2 | Spieß durch den Trinkhalm schieben, den Halm am Tischrand ankleben. |\n| 3 | Mit dem Föhn (kalt) aus 50 cm Abstand anblasen. |\n\n| Ich ändere | Klammern gehoben |\n| 2 Flügel | |\n| 4 Flügel | |\n| stärker gedrehte Flügel | |\n\n[[Klick]]\n\nWelche Energie wird hier in welche umgewandelt?\n\n[[Klick]]\n\nBewegung der Luft in Bewegung des Rades, dann in Lageenergie der Klammern."
+   },
+   {
+    "typ": "text",
+    "titel": "So wird Strom gemacht",
+    "text": "**Sechs Kraftwerke, fast immer dieselbe Idee. Welcher Teil kommt fast überall vor?**\n\n[[Animation pukette]]\n\n[[Klick]]\n\n> Fast jedes Kraftwerk dreht einen **Generator**: Ein Magnet dreht sich neben Spulen, und Strom fließt.\n> Nur die **Solarzelle** macht aus Licht direkt Strom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-kr-kette-luecke",
+     "pu4-kr-ein",
+     "pu4-kr-dampf-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Stadt versorgen",
+    "text": "**Du planst den Strom für 5000 Haushalte.** Schaffst du an allen drei Tagen mehr als 90 % ohne Gas?\n\n[[Animation pudorf]]\n\n[[Klick]]\n\n| | Was habt ihr gebaut? | erneuerbar |\n| Sommer­tag | | |\n| Winter­tag | | |\n| trüber Tag | | |\n\n[[Klick]]\n\n> Strom muss genau dann gemacht werden, **wenn er gebraucht wird**.\n> Sonne und Wind brauchen darum **Speicher** und **Leitungen** zu den Nachbarn."
+   },
+   {
+    "typ": "text",
+    "titel": "Steckbrief der Kraftwerke",
+    "text": "**Jede Gruppe übernimmt ein Kraftwerk und verteidigt es.** Die anderen suchen die Schwächen.\n\n| | gut | schlecht |\n| Wasser | [[+]] Tag und Nacht, regelbar | [[+]] stört Fluss und Fische |\n| Wind | [[+]] stark im Winter | [[+]] schwankt, weit sichtbar |\n| Sonne | [[+]] am Dach ist Platz | [[+]] nachts nichts, im Winter wenig |\n| Gas | [[+]] läuft sofort an | [[+]] CO₂, muss gekauft werden |\n| Atom | [[+]] wenig CO₂, viel Strom | [[+]] Abfall, Unfallgefahr, teuer |\n| Bio­masse | [[+]] regelbar, von hier | [[+]] braucht viel Wald und Feld |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Gemeinderat entscheidet",
+    "text": "**Am Hügel neben dem Dorf sollen zwei Windräder stehen.** Zieht eine Rolle, bereitet euch fünf Minuten vor und stimmt am Ende ab.\n\n| Rolle | Was ist dir wichtig? |\n| Bürger­meisterin | Geld für die Gemeinde, Frieden im Dorf |\n| Anrainer | Ruhe, schöne Aussicht |\n| Energie­firma | viel Wind, kurze Leitung |\n| Vogel­schützer | Brutplätze, Zugvögel |\n| Jugend­liche | Klima in 50 Jahren |\n\n[[Klick]]\n\nWelche Gründe sind **messbar** (Lärm, Strom, Geld), welche sind **Werte**?\n\nWirklich passiert: 1978 stand in Zwentendorf ein fertiges Atomkraftwerk. Bei einer Volksabstimmung sagten 50,5 % Nein. Es ging nie in Betrieb."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-kr-graph-mc",
+     "pu4-kr-tab",
+     "pu4-kr-argument-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Generator | macht aus Bewegung Strom |\n> | erneuer­bar | Wasser, Wind, Sonne, Holz |\n> | fossil | Kohle, Öl, Gas: viel CO₂ |\n> | Problem | Strom wird nicht immer dann gemacht, wenn man ihn braucht |\n> | Lösung | Speicher, Leitungen, Sparen |\n\n**Rückblick:** C war richtig. Im Winter kauft Österreich oft Strom aus dem Ausland. Warum gerade im Winter?\n\n[[Klick]]\n\nDie Flüsse führen wenig Wasser, die Sonne scheint kurz, und man braucht mehr Strom."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-kr-st-mc",
+     "pu4-kr-st-solar-mc",
+     "pu4-kr-st-plan-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-strahlung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Strahlung im Alltag und in der Medizin",
+  "beschr": "Infrarot mit dem Handy sehen, UV-Perlen, die Strahlen-Familie und was durch Hand, Glas und Blei kommt. Etwa 155 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Fern­bedienung und Perlen | 30 |\n| Strahlen-Familie | 20 |\n| Was kommt durch? | 20 |\n| Nachrichten und Recherche | 35 |\n| Üben | 45 |\n\n**Material:** Fernbedienung, Handy (die vordere Kamera zeigt Infrarot oft besser), UV-Perlen (20 Stück unter 5 Euro), Sonnencreme, T-Shirt, Glasscheibe. Hinter dem Fenster werden die Perlen etwas bunt, weil ein Teil des UV (UV-A) durchkommt. Das ist ein guter Anlass zum Nachdenken: Die Animation zeigt das UV, das Sonnenbrand macht (UV-B).\n\n**Handystrahlung:** Die Internationale Agentur für Krebsforschung stuft Radiowellen seit 2011 als „möglicherweise krebserregend“ ein, das heißt: Ein Zusammenhang ist nicht bewiesen und nicht ganz ausgeschlossen. Große Auswertungen für die Weltgesundheitsorganisation (2024) fanden keinen Zusammenhang mit Hirntumoren.\n\n**Das glauben viele:** „Strahlung ist immer radioaktiv.“ „Die Mikrowelle macht das Essen radioaktiv.“ „Röntgenstrahlen bleiben im Körper.“ „Bei Wolken gibt es kein UV.“\n\n**Sicherheit:** Nie direkt in die Sonne oder in einen Laser schauen.\n\n**Berufe:** Radiologietechnologie, Nachrichtentechnik, Augenoptik.\n\n**Fächer verbinden:** Biologie (Haut), Digitale Grundbildung (Quellen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Was davon ist Strahlung?**\n\n| | |\n| A | das Signal vom WLAN |\n| B | die Wärme vom Lagerfeuer |\n| C | das Licht einer Lampe |\n| D | das Röntgenbild beim Arzt |\n\nSteht bei jedem Punkt auf, bei dem ihr Ja sagt. Was ist gefährlich, was nicht?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Unsichtbares sehen",
+    "text": "**Ihr braucht eine Fernbedienung und ein Handy.** Haltet die Fernbedienung vor die Handykamera und drückt eine Taste.\n\n| | Mit dem Auge | Am Handybild |\n| Fern­bedienung vorne | | |\n\n[[Klick]]\n\nWas sendet die Fernbedienung?\n\n[[Klick]]\n\nInfrarot. Unser Auge sieht es nicht, manche Kameras schon.\n\n**Zweiter Versuch: UV-Perlen.** Sie werden in der Sonne bunt. Deckt je eine Perle ab und wartet eine Minute am offenen Fenster.\n\n| ohne Schutz | Sonnen­creme | T-Shirt | Fenster­glas |\n| | | | |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Strahlen-Familie",
+    "text": "**Radio, Licht und Röntgen sind Verwandte.** Tipp die Mitglieder der Reihe nach an.\n\n[[Animation pustrahlen]]\n\n[[Klick]]\n\n> Alle sind **elektromagnetische Wellen** und gleich schnell wie Licht.\n> Je **kürzer** die Welle, desto mehr Energie hat jede einzelne Portion.\n> **UV**, **Röntgen** und **Gamma** können Zellen schädigen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-sr-zuord",
+     "pu4-sr-ein",
+     "pu4-sr-hitze-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt durch?",
+    "text": "**Jede Strahlung hat andere Lieblingshindernisse.** Schätzt zuerst: Wie viele von zehn kommen durch?\n\n[[Animation pudurch]]\n\n[[Klick]]\n\n| | Glas | Stoff | Hand | Blei |\n| Radio | [[+]] ja | [[+]] ja | [[+]] ja | [[+]] nein |\n| Licht | [[+]] ja | [[+]] wenig | [[+]] kaum | [[+]] nein |\n| UV | [[+]] kaum | [[+]] kaum | [[+]] nein | [[+]] nein |\n| Rönt­gen | [[+]] ja | [[+]] ja | [[+]] Haut ja, Knochen kaum | [[+]] nein |"
+   },
+   {
+    "typ": "text",
+    "titel": "Nachrichten mit Strahlung",
+    "text": "**Wenn du ein Video schaust, reist es mit mehreren Strahlen.** Wo fährt welche?\n\n| Weg | Strahlung |\n| Satellit zur Schüssel | [[+]] Mikro­wellen |\n| Glasfaser unter der Straße | [[+]] Infrarot (Laser) |\n| WLAN im Zimmer | [[+]] Radio­wellen |\n| Bildschirm zum Auge | [[+]] Licht |\n\n[[Klick]]\n\n**Recherche:** „Ist Handystrahlung gefährlich?“ Sucht zwei Antworten und bewertet sie.\n\n| Prüffrage | Quelle 1 | Quelle 2 |\n| Wer schreibt das? | | |\n| Gibt es Messungen? | | |\n| Will jemand etwas verkaufen? | | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-sr-uv-mc",
+     "pu4-sr-luecke",
+     "pu4-sr-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Radio, Mikro­wellen | Nachrichten, Kochen |\n> | Infra­rot | Wärme, Fern­bedienung |\n> | Licht | das Einzige, was wir sehen |\n> | UV | Sonnen­brand: Schatten, T-Shirt, Creme |\n> | Röntgen, Gamma | Medizin, nur so viel wie nötig |\n\n**Rückblick:** Alle vier Antworten sind Strahlung. „Strahlung“ heißt also noch lange nicht „gefährlich“. Worauf kommt es an?\n\n[[Klick]]\n\nAuf die Art, die Stärke und die Dauer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-sr-st-mc",
+     "pu4-sr-st-glas-mc",
+     "pu4-sr-st-schnell-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-zerfall",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Radioaktiver Zerfall",
+  "beschr": "Mit 50 Würfeln die Halbwertszeit entdecken, drei Strahlenarten und das Alter von Ötzi. Etwa 130 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Würfel | 25 |\n| Zufall mit Plan | 10 |\n| Halbwertszeit | 15 |\n| Drei Arten | 20 |\n| Ötzi | 10 |\n| Üben | 45 |\n\n**Material je Gruppe:** 50 kleine Würfel. Ersatz: 50 Centmünzen, „Zahl“ scheidet aus, dann ist die Halbwertszeit genau ein Wurf. Auch die ganze Klasse kann spielen: Alle stehen auf und werfen eine Münze, wer Zahl hat, setzt sich.\n\n**Das glauben viele:** „Nach zwei Halbwertszeiten ist alles weg.“ „Alte Kerne zerfallen eher als junge.“ „Was bestrahlt wird, wird radioaktiv.“ Das Würfeln hilft: Der Würfel weiß nicht, wie oft er schon geworfen wurde.\n\n**Hintergrund:** Beim Betazerfall fliegt noch ein zweites, kaum nachweisbares Teilchen mit (Antineutrino), hier weggelassen. Bei 60 Würfeln beträgt die „Halbwertszeit“ rechnerisch 3,8 Würfe. Ötzi: gefunden 1991, gestorben um 3250 vor Christus. Radiokarbonwerte müssen mit Baumringen geeicht werden, daher die gerundeten Zahlen.\n\n**Für Schnelle:** Die Animation [[Lernpfad: Ionisierende Strahlung: Nutzen und Schutz]] führt weiter.\n\n**Fächer verbinden:** Mathematik (Zufall, halbieren), Geschichte (Altersbestimmung), Chemie (Atombau).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**100 radioaktive Atome. Nach einer Stunde sind noch 50 übrig. Wie viele sind es nach zwei Stunden?**\n\n| | Meine Vermu­tung |\n| A | 0 |\n| B | 25 |\n| C | 50 |\n| D | 100 |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Würfel zerfallen",
+    "text": "**Jede Gruppe braucht 50 Würfel (oder 50 Münzen).** Alle werfen. Wer eine Sechs zeigt, scheidet aus. Zählt die übrigen.\n\n| Wurf | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n| übrig | 50 | | | | | | |\n\n[[Klick]]\n\nZeichnet die Zahlen in ein Diagramm. Nach wie vielen Würfen ist die Hälfte weg? Vergleicht mit den anderen Gruppen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zufall mit Plan",
+    "text": "**Hier sind 60 Würfel. Kannst du vorhersagen, welcher als Nächster ausscheidet?**\n\n[[Animation puwuerfel]]\n\n[[Klick]]\n\n> Wann **ein** Kern zerfällt, ist **Zufall**.\n> Von **sehr vielen** zerfällt in gleicher Zeit immer der gleiche **Anteil**."
+   },
+   {
+    "typ": "text",
+    "titel": "Halbwertszeit",
+    "text": "**Nach einer Halbwertszeit ist die Hälfte der Kerne zerfallen.** Und dann?\n\n| Halbwerts­zeiten | übrig von 800 |\n| 0 | 800 |\n| 1 | [[+]] 400 |\n| 2 | [[+]] 200 |\n| 3 | [[+]] 100 |\n| 4 | [[+]] 50 |\n\n[[Klick]]\n\n| Stoff | Halbwerts­zeit | Wo? |\n| Tech­netium | 6 Stunden | Medizin |\n| Radon | 4 Tage | Luft im Keller |\n| Kohlen­stoff-14 | 5700 Jahre | Alter von Knochen |\n| Pluto­nium | 24 000 Jahre | Atommüll |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-ze-hz-tab",
+     "pu4-ze-zufall-mc",
+     "pu4-ze-graph-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was fliegt heraus?",
+    "text": "**Ein instabiler Kern wird etwas los.** Es gibt drei Arten.\n\n[[Animation pustrahler]]\n\n[[Klick]]\n\n| | Was ist es? | Was hält es auf? |\n| α (Alpha) | [[+]] 2 Protonen und 2 Neutronen | [[+]] ein Blatt Papier |\n| β (Beta) | [[+]] ein schnelles Elektron | [[+]] ein paar mm Aluminium |\n| γ (Gamma) | [[+]] Strahlung wie Licht, aber viel stärker | [[+]] dickes Blei schwächt es |\n\n[[Klick]]\n\n> **Radioaktiv** ist ein Stoff, dessen Kerne von selbst zerfallen und dabei Strahlung aussenden."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie alt ist Ötzi?",
+    "text": "**Solange ein Mensch lebt, nimmt er mit dem Essen Kohlenstoff-14 auf. Danach zerfällt es.** Bei Ötzi war noch etwas mehr als die Hälfte da.\n\n| Anteil übrig | Jahre vergangen |\n| alles | 0 |\n| die Hälfte | [[+]] 5700 |\n| ein Viertel | [[+]] 11 400 |\n\n[[Klick]]\n\nÖtzi hatte noch rund 53 %. Ist er älter oder jünger als 5700 Jahre?\n\n[[Klick]]\n\nJünger: rund 5300 Jahre."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-ze-arten-zuord",
+     "pu4-ze-luecke",
+     "pu4-ze-alter-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | radio­aktiv | Der Kern zerfällt von selbst. |\n> | ein Kern | Zufall |\n> | viele Kerne | In der Halbwerts­zeit zerfällt die Hälfte. |\n> | α, β, γ | Papier, Aluminium, dickes Blei |\n\n**Rückblick:** B war richtig. Warum nicht 0?\n\n[[Klick]]\n\nEs zerfällt immer die Hälfte von dem, was noch da ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-ze-st-mc",
+     "pu4-ze-st-drei-mc",
+     "pu4-ze-st-muenze-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-schutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Ionisierende Strahlung: Nutzen und Schutz",
+  "beschr": "Woher die Strahlung kommt, was mehr Dosis bringt und wie man sich schützt: Abstand, Aufenthalt, Abschirmung. Etwa 140 Minuten.",
+  "thema": "Strahlung und Radioaktivität",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 3, 5, 7 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Quellen | 15 |\n| Dosis-Spiel | 15 |\n| Drei A | 20 |\n| Papier, Alu, Blei | 15 |\n| Nutzen und Risiko | 25 |\n| Üben | 45 |\n\n**Kein Versuch mit Strahlern nötig.** Wer einen Geigerzähler hat: Die natürliche Strahlung im Klassenzimmer messen (Nulleffekt), dann an einer Granitplatte. Schulstrahler nur nach den geltenden Vorschriften verwenden.\n\n**Zahlen:** Durchschnitt in Österreich rund 6 mSv im Jahr, davon 4,3 natürlich (Radon rund 3) und 1,7 Medizin (Strahlenschutzbericht des Bundes). Grenzwert für die Bevölkerung durch künstliche Quellen (ohne Medizin): 1 mSv im Jahr, für beruflich Exponierte 20 mSv. Strahlenkrankheit erst ab rund 1000 mSv in kurzer Zeit.\n\n**Radonkarte:** Auf geoland.at und radon.gv.at kann man die eigene Gemeinde nachschauen.\n\n**Das glauben viele:** „Nach dem Röntgen strahlt man selbst.“ „Künstliche Strahlung ist gefährlicher als natürliche.“ Dem Körper ist die Herkunft egal, es zählen Art und Dosis.\n\n**Behutsam sein:** In vielen Familien gibt es Krebskranke. Betonen, dass Bestrahlung vielen Menschen hilft.\n\n**Berufe:** Radiologietechnologie, Strahlenschutz, Medizintechnik.\n\n**Fächer verbinden:** Biologie (Zelle, Erbgut), Geografie (Granit, Radon), Geschichte (Marie Curie, Tschernobyl).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Woher bekommen Menschen in Österreich die meiste ionisierende Strahlung?**\n\n| | Meine Vermu­tung |\n| A | aus Atomkraftwerken |\n| B | vom Handy |\n| C | aus dem Boden und aus der Medizin |\n| D | aus dem Mikrowellen­herd |\n\nBegründe deine Wahl in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt sie?",
+    "text": "**Im Durchschnitt sind es rund 6 mSv (Millisievert) im Jahr.** Schätzt zuerst die Anteile.\n\n| Quelle | mSv im Jahr |\n| Radon, ein Gas aus dem Boden | [[+]] 3 |\n| Medizin (Röntgen, CT) | [[+]] 1,7 |\n| Weltall, Gestein, Essen | [[+]] 1,3 |\n| Atomkraftwerke, Tschernobyl | [[+]] unter 0,1 |\n\n[[Klick]]\n\n> **Ionisierend** heißt: Die Strahlung reißt Elektronen aus Atomen. So kann sie das Erbgut in den Zellen beschädigen.\n> Die **Dosis** misst man in **Millisievert** (mSv).\n\n[[Klick]]\n\nWas tun gegen Radon?\n\n[[Klick]]\n\nIm Keller lüften, Risse im Boden abdichten. Oberösterreich hat Gebiete mit viel Granit und viel Radon."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo bekommt man mehr ab?",
+    "text": "**Fünf Paare.** Zeigt links oder rechts, bevor jemand tippt.\n\n[[Animation pudosen]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-is-quelle-ein",
+     "pu4-is-dosis-tab",
+     "pu4-is-radon-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die drei A: Abstand, Aufenthalt, Abschirmung",
+    "text": "**Wie schützt sich jemand, der mit Strahlung arbeitet?** Probier alle drei Möglichkeiten.\n\n[[Animation pugeiger]]\n\n[[Klick]]\n\n| | Regel |\n| Abstand | [[+]] doppelt so weit weg: nur ein Viertel |\n| Aufenthalt | [[+]] halb so lang: nur die Hälfte |\n| Abschirmung | [[+]] Blei oder dicker Beton |"
+   },
+   {
+    "typ": "text",
+    "titel": "Papier, Aluminium, Blei",
+    "text": "**Welche Strahlung wird wo aufgehalten?** Nimm die Platten der Reihe nach weg.\n\n[[Animation abschirmung]]\n\n[[Klick]]\n\nα-Strahlen schafft schon ein Blatt Papier. Warum sind sie trotzdem gefährlich?\n\n[[Klick]]\n\nWenn man den Stoff einatmet oder verschluckt, treffen sie die Zellen direkt. Darum ist Radon ein Problem."
+   },
+   {
+    "typ": "text",
+    "titel": "Nutzen und Risiko",
+    "text": "**Strahlung schadet, und Strahlung heilt.** Entscheidet bei jedem Fall: dafür oder dagegen?\n\n| Fall | Nutzen | Risiko |\n| Röntgen nach einem Sturz | [[+]] Man sieht den Bruch. | [[+]] sehr klein |\n| CT bei Schnupfen | [[+]] keiner | [[+]] unnötige Dosis |\n| Strahlen gegen Krebs | [[+]] töten kranke Zellen | [[+]] treffen auch gesunde |\n| Rauch­melder mit Strahler | [[+]] warnt vor Feuer | [[+]] schwer zu ent­sorgen |\n\n[[Klick]]\n\n> Man wägt immer ab: Ist der **Nutzen größer** als das **Risiko**?\n> Und dann gilt: so wenig **wie möglich**, so viel **wie nötig**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-is-schutz-ein",
+     "pu4-is-abstand-tab",
+     "pu4-is-risiko-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | ioni­sierend | α, β, γ und Röntgen |\n> | 6 mSv | im Jahr, Durchschnitt in Österreich |\n> | größte Quelle | Radon: lüften! |\n> | Schutz | Abstand, Aufenthalt, Abschirmung |\n> | Medizin | Nutzen größer als Risiko |\n\n**Rückblick:** C war richtig. Warum zählen Handy und Mikrowellenherd hier nicht?\n\n[[Klick]]\n\nIhre Portionen sind zu schwach, um Elektronen aus Atomen zu reißen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-is-st-mc",
+     "pu4-is-st-schutz-mc",
+     "pu4-is-st-zelle-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu4-forschung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Woran Physik heute forscht",
+  "beschr": "Vom Weltall zum Quark, Teilchen gegen Krebs, drei Nachrichten aus Österreich und: Forschung oder Unsinn? Etwa 155 Minuten.",
+  "thema": "Physik heute",
+  "lehr": "**Zeit:** 3 Stunden, der Vortrag kommt später dazu. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Aufstehen | 5 |\n| Vom Weltall zum Quark | 15 |\n| CERN | 10 |\n| Ionen gegen Krebs | 15 |\n| Drei Nachrichten | 25 |\n| Forschung oder Unsinn? | 15 |\n| Eigene Nachricht | 45 |\n| Üben | 25 |\n\n**Zum Nachlesen (gelesen am 1. Jänner 2027):** Atomkernuhr: tuwien.at, 8. Oktober 2026, Fachzeitschrift Nature (TU Wien und PTB Braunschweig, eine zweite Gruppe in China). Quantencomputer: news.at, 30. November 2026 (Universität Innsbruck, Firma AQT, 20 Qubits). MedAustron: news.at, 9. Oktober 2026, 3700 Behandelte seit 2016. CERN: home.cern, letzte Zusammenstöße am 27. Juni 2026, Neustart etwa Mitte 2030.\n\n**Bitte jährlich prüfen:** Dieser Lernpfad veraltet am schnellsten. Ersetzen Sie die drei Nachrichten durch neue, der Aufbau bleibt.\n\n**Das glauben viele:** „Forschung weiß immer alles sicher.“ „Wenn Forschende ihre Meinung ändern, haben sie versagt.“ Gerade das Nachprüfen und Verbessern macht Forschung stark.\n\n**Ausflüge:** Ars Electronica Center Linz, Technisches Museum Wien, Lange Nacht der Forschung, CERN (Führungen für Schulklassen).\n\n**Berufe:** Physiklaborantin und Physiklaborant (Lehre), Medizintechnik, Radiologietechnologie, Studium Physik.\n\n**Fächer verbinden:** Deutsch (Nachricht zusammenfassen), Digitale Grundbildung, Englisch.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Welche dieser Maschinen gibt es wirklich in Österreich?**\n\n| | |\n| A | einen Computer, der mit einzelnen Atomen rechnet |\n| B | eine Uhr, die mit Atomkernen tickt |\n| C | eine Anlage, die Krebs mit schnellen Teilchen bestrahlt |\n| D | einen Motor, der ohne Energie ewig läuft |\n\nSteht bei jedem Punkt auf, den ihr für wahr haltet."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Weltall zum Quark",
+    "text": "**Physik forscht am Größten und am Kleinsten.** Schätzt vor jedem Schritt: Was kommt als Nächstes?\n\n[[Animation pugroesse]]\n\n[[Klick]]\n\nWelche dieser Welten würde dich interessieren? Schreib eine eigene Frage dazu auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilchen prallen zusammen",
+    "text": "**Was kommt heraus, wenn winzige Teilchen fast mit Lichtgeschwindigkeit zusammenstoßen?**\n\n[[Animation puring]]\n\n[[Klick]]\n\n> Ein **Teilchenbeschleuniger** macht Teilchen sehr schnell.\n> Beim Zusammenstoß wird aus **Energie** neue **Materie**.\n\n[[Klick]]\n\nDer große Ring am CERN steht seit Sommer 2026 still und wird umgebaut. Um **2030** soll er mit viel mehr Zusammenstößen wieder anlaufen. Wie alt bist du dann?"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung, die heilt",
+    "text": "**In Wiener Neustadt steht auch ein Beschleuniger, aber für Kranke.** Wo geben die Strahlen ihre Energie ab? Vergleiche.\n\n[[Animation puprot]]\n\n[[Klick]]\n\n| | Röntgen | Ionen |\n| vor dem Tumor | [[+]] viel | [[+]] wenig |\n| im Tumor | [[+]] mittel | [[+]] am meisten |\n| hinter dem Tumor | [[+]] noch etwas | [[+]] fast nichts |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu4-fo-zuord",
+     "pu4-fo-gross-tab",
+     "pu4-fo-ionen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Nachrichten aus Österreich",
+    "text": "**Jede Gruppe nimmt eine Nachricht und erklärt sie den anderen in drei Sätzen.**\n\n| Wo? | Was? | Wozu? |\n| Wien, Oktober 2026 | Eine Uhr tickt mit Atom­kernen: in 30 Millionen Jahren eine Sekunde falsch. | [[+]] genauer messen, neue Physik finden |\n| Inns­bruck, Nov. 2026 | Ein Quanten­computer mit 20 Qubits hilft allen Uni­versitäten. | [[+]] neue Stoffe be­rechnen |\n| Wiener Neu­stadt | 3700 Menschen wurden schon mit schnellen Teil­chen bestrahlt. | [[+]] Krebs heilen, Gesundes schonen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung oder Unsinn?",
+    "text": "**Drei Fragen helfen dir bei jeder Meldung.**\n\n| | |\n| 1 | Wer sagt es? |\n| 2 | Hat es jemand nachgeprüft? |\n| 3 | Will mir jemand etwas verkaufen? |\n\n[[Animation pumeldung]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Eine echte Nachricht",
+    "text": "**Sucht eine Nachricht aus der Physik, die nicht älter als ein Jahr ist.** Macht daraus ein Plakat oder zwei Minuten Vortrag.\n\n| Frage | Unsere Antwort |\n| Was wurde herausgefunden? | |\n| Wer hat geforscht, und wo steht es? | |\n| Wozu ist es gut? | |\n| Was weiß man noch nicht? | |\n| Wie sicher sind wir (1 bis 5)? | |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu4-fo-quelle-ein",
+     "pu4-fo-luecke",
+     "pu4-fo-kosten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Forschung | fragt, misst, und andere prüfen nach |\n> | CERN | neue Teilchen aus Energie |\n> | Ionen | treffen den Tumor, schonen den Rest |\n> | Quanten­computer | rechnet mit Atomen |\n> | gute Quelle | Name, Messung, zweite Gruppe |\n\n**Rückblick:** A, B und C gibt es. D kann es nicht geben. Warum nicht?\n\n[[Klick]]\n\nEnergie entsteht nicht aus nichts. Jede Reibung bremst den Motor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu4-fo-st-mc",
+     "pu4-fo-st-wissen-mc",
+     "pu4-fo-st-motor-mc"
     ]
    }
   ]
@@ -13314,6 +13947,91 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu4-ks-pk-graph-mc",
    "pu4-ks-pk-regional-mc",
    "pu4-ks-pk-baum-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-kraftwerke",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Kraftwerke im Vergleich",
+  "thema": "Kraftwerke und Energieversorgung",
+  "beschr": "Passt zum Lernpfad „Kraftwerke im Vergleich“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-kr-pk-zuord",
+   "pu4-kr-pk-luecke",
+   "pu4-kr-pk-tab",
+   "pu4-kr-pk-graph-mc",
+   "pu4-kr-pk-pump-mc",
+   "pu4-kr-pk-atom-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-strahlung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Strahlung im Alltag und in der Medizin",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Strahlung im Alltag und in der Medizin“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-sr-pk-zuord",
+   "pu4-sr-pk-luecke",
+   "pu4-sr-pk-tab",
+   "pu4-sr-pk-index-mc",
+   "pu4-sr-pk-ofen-mc",
+   "pu4-sr-pk-wolke-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-zerfall",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Radioaktiver Zerfall",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Radioaktiver Zerfall“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-ze-pk-zuord",
+   "pu4-ze-pk-luecke",
+   "pu4-ze-pk-tab",
+   "pu4-ze-pk-graph-mc",
+   "pu4-ze-pk-rest-mc",
+   "pu4-ze-pk-gedaecht-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-schutz",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Ionisierende Strahlung: Nutzen und Schutz",
+  "thema": "Strahlung und Radioaktivität",
+  "beschr": "Passt zum Lernpfad „Ionisierende Strahlung: Nutzen und Schutz“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-is-pk-zuord",
+   "pu4-is-pk-luecke",
+   "pu4-is-pk-tab",
+   "pu4-is-pk-flug-mc",
+   "pu4-is-pk-schuerze-mc",
+   "pu4-is-pk-lebens-mc"
+  ]
+ },
+ {
+  "id": "pk-pu4-forschung",
+  "sek": 1,
+  "m": 4,
+  "v": 1,
+  "titel": "Übung: Woran Physik heute forscht",
+  "thema": "Physik heute",
+  "beschr": "Passt zum Lernpfad „Woran Physik heute forscht“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu4-fo-pk-zuord",
+   "pu4-fo-pk-luecke",
+   "pu4-fo-pk-tab",
+   "pu4-fo-pk-cern-mc",
+   "pu4-fo-pk-uhr-mc",
+   "pu4-fo-pk-meldung-mc"
   ]
  }
 ]/*PAKETE*/;
@@ -26101,7 +26819,7 @@ ANIM.puwstation={unter:'Sechs Messgeräte einer Wetterstation. Tipp auf das rich
   puWerk(box,{h:226,S:{i:0,d:{},f:-1},klick(S,k){k=+k;if(S.i>5)return;if(k===F[S.i][0]){S.d[k]=1;S.i++;S.f=-1}else S.f=k},knopf:[['↺ Von vorne',S=>{S.i=0;S.d={};S.f=-1}]],mal(S){let s='';for(let k=0;k<6;k++){const x=62+(k%3)*118,y=52+Math.floor(k/3)*114;s+=puKl(k,S.d[k]?N[k]:'Gerät '+(k+1),phRe(x-57,y-50,114,108,S.d[k]?'#e8f6ec':'#f6f8fb',` rx="8" stroke="${S.f===k?PU_Q:S.d[k]?'#58b368':'#c5ccd6'}" stroke-width="${S.f===k?3:1.6}"`)+I[k](x,y-6)+(S.d[k]?puTx(x,y+50,N[k],{s:12.5,c:'#1e8449'}):''),!!S.d[k])}return[s,`Wetterstation, ${S.i} von 6 Geräten gefunden.`]},
     text(S){return S.i>5?['Alle sechs gefunden',F[5][2]]:['Womit misst man '+F[S.i][1]+'?',S.f>=0?'Das misst etwas anderes. Schau dir die Form genau an.':S.i?'✓ '+N[F[S.i-1][0]]+': '+F[S.i-1][2]:'Tipp auf das Gerät.']}})}};
 ANIM.puwolke={unter:'Ein Paket warmer, feuchter Luft steigt auf. Je 100 m kühlt es um etwa 1 °C ab, in der Wolke langsamer.',foto:{knopf:1,zeit:.75,neben:true,t:'Steigt Luft auf, kühlt sie ab. Ab 1000 m kondensiert hier der Wasserdampf: Eine Wolke entsteht.'},init(box){
-  const TE=9;phSzene(box,{h:262,T:TE,tempo:1,start:'▶ Aufsteigen',akt:0,wahl:[],mal(t,fertig){const h=2000*t/TE,T=h<1000?25-h/100:15-(h-1000)/167,Y=v=>232-v*.094,y=Y(h),w=h>1000?(h-1000)/1000:0;let s=phRe(0,24,360,210,'#cfe6f7')+phRe(0,234,360,28,'#8bc34a')+puSo(322,54,13);for(const v of[0,500,1000,1500,2000])s+=svgL(56,Y(v),350,Y(v),v===1000?'#7f8c8d':'#fff',v===1000?1.8:1,v===1000?'6 5':'')+puTx(50,Y(v)+5,v+' m',{s:12.5,a:'end',b:0});
+  const TE=9;phSzene(box,{h:262,T:TE,tempo:1,start:'▶ Aufsteigen',akt:0,wahl:[],mal(t,fertig){const h=2000*t/TE,T=h<1000?25-h/100:15-(h-1000)/167,Y=v=>232-v*.083,y=Y(h),w=h>1000?(h-1000)/1000:0;let s=phRe(0,24,360,210,'#cfe6f7')+phRe(0,234,360,28,'#8bc34a')+puSo(322,54,13);for(const v of[0,500,1000,1500,2000])s+=svgL(56,Y(v),350,Y(v),v===1000?'#7f8c8d':'#fff',v===1000?1.8:1,v===1000?'6 5':'')+puTx(50,Y(v)+5,v+' m',{s:12.5,a:'end',b:0});
       if(w){const c=(x,b,r)=>puKr(x,b,r,'#fff',0,0,` opacity="${(.5+.5*w).toFixed(2)}"`),q=.5+.5*w,B=Y(1000);s+=c(205-44*q,B-16*q,20*q)+c(205-16*q,B-30*q,27*q)+c(205+18*q,B-36*q,31*q)+c(205+48*q,B-16*q,20*q)+phRe(205-46*q,B-20*q,96*q,20*q,'#fff',` rx="${f1(8*q)}" opacity="${(.5+.5*w).toFixed(2)}"`)}
       const g=18+h*.0045;s+=puEl(205,y,g*1.5,g,'rgba(231,76,60,.16)','#c0392b',2,' stroke-dasharray="5 4"');for(let i=0;i<12;i++){const a=i*2.4,r=g*(.25+.65*phRn(i+3)),x=205+r*1.4*Math.cos(a),yy=y+r*.85*Math.sin(a),tr=w&&yy<Y(1000)+4&&i%4!==0;s+=puKr(x,yy,tr?5.4:3,tr?'#2e86c1':'#e67e22',tr?'#1b4f72':0,1.2)}
       if(fertig||w>.85)for(let i=0;i<12;i++)s+=svgL(160+i*8.4,Y(1000)+10+(i*23)%60,157+i*8.4,Y(1000)+20+(i*23)%60,'#2e86c1',2);s+=phPf(290,y+14,290,y-16,PU_Q,4);if(h>900)s+=puTx(344,Y(1000)+18,'hier kondensiert es',{s:13,a:'end',c:'#34495e',bg:'#cfe6f7'});s+=puKr(74,250,3.4,'#e67e22')+puTx(82,255,'Dampf (unsichtbar)',{s:12.5,a:'start',b:0})+puKr(222,250,5,'#2e86c1','#1b4f72',1.2)+puTx(232,255,'Tröpfchen',{s:12.5,a:'start',b:0});
@@ -26167,6 +26885,134 @@ ANIM.puspar={unter:'Ungefähre Werte je Person und Jahr für Österreich (Umwelt
     Q(['halb so viel Fleisch',410,'410 kg'],['10 Glühlampen gegen LED tauschen',25,'25 kg'],0,'Für 1 kg Rindfleisch braucht es viel Futter, und Kühe stoßen Methan aus.'),
     Q(['5000 km Bahn statt Auto',670,'670 kg'],['Ölheizung gegen Wärmepumpe tauschen',2200,'2200 kg'],1,'Ein altes Haus mit Ölheizung ist ein riesiger Brocken. Das können nur Erwachsene entscheiden, aber man kann darüber reden.'),
     Q(['ich allein fahre ein Jahr Rad',500,'500 kg'],['die Gemeinde baut Radwege, 200 fahren mit',100000,'100 000 kg'],1,'Regeln und Wege für alle wirken viel stärker als Einzelne. Beides gehört zusammen.')]})}};
+
+/* ---------- 4. Klasse: 4.9 Kraftwerke im Vergleich ---------- */
+const puTurb=(x,y,r,a)=>{let s=puKr(x,y,r,'#eaf2f8','#34495e',2);for(let i=0;i<8;i++){const q=a+i*Math.PI/4;s+=puPa(`M${f1(x+r*.2*Math.cos(q))} ${f1(y+r*.2*Math.sin(q))} Q${f1(x+r*.7*Math.cos(q+.1))} ${f1(y+r*.7*Math.sin(q+.1))} ${f1(x+r*.88*Math.cos(q+.42))} ${f1(y+r*.88*Math.sin(q+.42))}`,0,'#2874a6',3.4)}return s+puKr(x,y,r*.2,'#34495e')};
+const puGene=(x,y,a)=>{const B=(u,v,c)=>puPo([[u,-7],[v,-7],[v,7],[u,7]].map(([p,q])=>[x+p*Math.cos(a)-q*Math.sin(a),y+p*Math.sin(a)+q*Math.cos(a)]),c,'#333',1.2);return phRe(x-27,y-20,8,40,'#ca6f1e',' rx="2" stroke="#6e2c00" stroke-width="1.2"')+phRe(x+19,y-20,8,40,'#ca6f1e',' rx="2" stroke="#6e2c00" stroke-width="1.2"')+[-14,-7,0,7,14].map(d=>svgL(x-27,y+d,x-19,y+d+2,'#6e2c00',1)+svgL(x+19,y+d,x+27,y+d+2,'#6e2c00',1)).join('')+B(0,16,'#e74c3c')+B(-16,0,'#58b368')};
+const puMast=(x,y,s,c)=>puPa(`M${x-9*s} ${y} L${x} ${y-44*s} L${x+9*s} ${y} M${x-15*s} ${y-34*s} H${x+15*s} M${x-11*s} ${y-24*s} H${x+11*s} M${x-7*s} ${y-10*s} L${x+4*s} ${y-22*s} M${x+7*s} ${y-10*s} L${x-4*s} ${y-22*s}`,0,c||'#566573',2);
+const puFlam=(x,y,s,t)=>puPa(`M${f1(x-11*s)} ${y} C${f1(x-16*s)} ${f1(y-16*s)} ${f1(x-3*s)} ${f1(y-18*s)} ${f1(x+Math.sin(t*9)*2)} ${f1(y-36*s)} C${f1(x+5*s)} ${f1(y-20*s)} ${f1(x+16*s)} ${f1(y-14*s)} ${f1(x+11*s)} ${y} Z`,'#e67e22','#ba4a00',1.4)+puPa(`M${f1(x-5*s)} ${y} C${f1(x-7*s)} ${f1(y-9*s)} ${f1(x)} ${f1(y-10*s)} ${f1(x+1)} ${f1(y-19*s)} C${f1(x+4*s)} ${f1(y-10*s)} ${f1(x+8*s)} ${f1(y-8*s)} ${f1(x+5*s)} ${y} Z`,'#f7dc6f');
+const PU_KW=[
+  ['Wasser','Stausee',['Stausee','Turbine','Generator','Netz'],[['Lageenergie',1,'#1e8449'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'24 g','Läuft Tag und Nacht, verändert aber den Fluss.'],
+  ['Wind','Wind',['Wind','Rotor','Generator','Netz'],[['Bewegung',3,'#1f4e9e'],['Strom',1,'#c05a00']],'11 g','Kein Brennstoff, aber nur wenn der Wind weht.'],
+  ['Kohle, Gas','Feuer',['Feuer','Dampf','Turbine','Generator','Netz'],[['chemische Energie',1,'#7d6608'],['Wärme',1,'#c0392b'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'490 bis 820 g','Läuft, wann man will, aber heizt das Klima auf.'],
+  ['Atom','Kern­spaltung',['Kernspaltung','Dampf','Turbine','Generator','Netz'],[['Kernenergie',1,'#7d3c98'],['Wärme',1,'#c0392b'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'12 g','Fast kein CO₂, aber Abfall, der sehr lange strahlt.'],
+  ['Biomasse','Holz',['Holz','Dampf','Turbine','Generator','Netz'],[['chemische Energie',1,'#7d6608'],['Wärme',1,'#c0392b'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'rund 230 g','Holz wächst nach, aber nur langsam.'],
+  ['Sonne','Sonne',['Sonne','Solarzelle','Umrichter','Netz'],[['Licht',1,'#9a7d0a'],['Strom',3,'#c05a00']],'rund 45 g','Nichts dreht sich! Liefert aber nur am Tag.']];
+ANIM.pukette={unter:'Vom Kraftwerk zur Steckdose. CO₂ je Kilowattstunde mit Bau und Brennstoff, mittlere Werte (Weltklimarat).',foto:{k:['Kohle, Gas'],knopf:1,zeit:.4,neben:true,t:'Fast alle Kraftwerke drehen einen Generator. Nur die Solarzelle kommt ohne Drehen aus.'},init(box){
+  const art={Stausee:(x,t)=>phRe(x-32,44,40,44,'#5dade2')+puPo([[x+8,40],[x+14,40],[x+28,100],[x+8,100]],'#95a5a6','#555',1.5)+svgL(x+2,84,x+32,98,'#aed6f1',5)+phRe(x-32,88,40,12,'#7d6608'),
+    Wind:(x,t)=>[0,1,2].map(i=>{const u=((t*.9+i*.33)%1)*14-7;return puPa(`M${f1(x-26+u)} ${54+i*17} q10 -8 20 0 t20 0`,0,'#5dade2',3)}).join(''),
+    Feuer:(x,t)=>phRe(x-26,90,52,10,'#2c3e50',' rx="3"')+puFlam(x,90,1.15,t),Holz:(x,t)=>[0,1,2].map(i=>puKr(x-16+i*16,92,8,'#d7a86e','#6e2c00',1.6)+puKr(x-16+i*16,92,3.4,0,'#6e2c00',1)).join('')+puFlam(x,83,1,t),
+    Kernspaltung:(x,t)=>{const u=(t*.8)%1;return puKr(x-9-u*9,72,11,'#af7ac5','#5b2c6f',1.6)+puKr(x+9+u*9,70,9,'#d2b4de','#5b2c6f',1.6)+(u>.2?[[-1,-1],[1.1,-.9],[.2,1.2]].map(([a,b])=>puKr(x+a*u*24,70+b*u*24,3.2,'#34495e')).join(''):'')},
+    Dampf:(x,t)=>phRe(x-22,70,44,30,'#7f8c8d',' rx="6" stroke="#333" stroke-width="1.6"')+phRe(x-18,82,36,14,'#5dade2',' rx="3"')+[-10,0,10].map((d,i)=>puPa(`M${x+d} ${f1(64-((t*14+i*5)%9))} q4 -5 0 -10 t0 -10`,0,'#aab7b8',2.6)).join(''),
+    Turbine:(x,t)=>puTurb(x,72,24,t*4),Rotor:(x,t)=>{let s=svgL(x,62,x,102,'#7f8c8d',4);for(let i=0;i<3;i++){const a=t*3+i*2.094;s+=svgL(x,62,x+27*Math.cos(a),62+27*Math.sin(a),'#34495e',4)}return s+puKr(x,62,4,'#34495e')},
+    Generator:(x,t)=>puGene(x,72,t*4),Netz:(x,t)=>puMast(x,102,1.3)+[0,1].map(i=>puKr(x-28+((t*30+i*28)%56),58,3,PU_U)).join('')+svgL(x-30,58,x+30,58,PU_U,1.6),
+    Sonne:(x)=>puSo(x,70,17),Solarzelle:(x)=>puPo([[x-28,96],[x+14,96],[x+28,48],[x-14,48]],'#1f4e9e','#111',1.6)+[1,2].map(i=>svgL(x-28+14*i,96,x-14+14*i,48,'#85c1e9',1.2)+svgL(x-28+i*4.7,96-i*16,x+14+i*4.7,96-i*16,'#85c1e9',1.2)).join(''),
+    Umrichter:(x)=>phRe(x-25,48,50,50,'#f4f6f7',' rx="5" stroke="#333" stroke-width="1.8"')+svgL(x-25,98,x+25,48,'#333',1.6)+svgL(x-18,60,x-2,60,PU_U,2.6)+puPa(`M${x+2} 86 q4 -10 8 0 t8 0`,0,PU_U,2.6)};
+  puWerk(box,{h:196,S:{k:0,t:.3},start:'▶ Los',akt:0,wahl:PU_KW.map(([n],i)=>[n,S=>{S.k=i}]),tick(S,dt){S.t+=dt},mal(S){const K=PU_KW[S.k],L=K[2],n=L.length,w=n===5?64:76,g=n===5?8.5:16,x0=(360-n*w-(n-1)*g)/2;let s='';L.forEach((q,i)=>{const x=x0+i*(w+g);s+=phRe(x,30,w,80,i===n-1?'#fff8ee':'#f4f8fb',' rx="8" stroke="#c5ccd6" stroke-width="1.4"')+art[q](x+w/2,S.t)+puTx(x+w/2,126,q,{s:n===5?(q.length>10?10.8:12.5):13.5});if(i)s+=phPf(x-g+.5,70,x-.5,70,'#333',n===5?2.6:3)});
+      let x=x0,b=0;K[3].forEach(([t,z,c])=>{const W=z*w+(z-1)*g;s+=phRe(x,138,W,24,c,' rx="5"')+(t==='chemische Energie'?puTx(x+W/2,148,'chemische',{s:11.5,c:'#fff'})+puTx(x+W/2,159,'Energie',{s:11.5,c:'#fff'}):puTx(x+W/2,155,t,{s:t.length>9&&z===1?(n===5?10.8:12):13,c:'#fff'}));x+=W+g});
+      s+=puTx(180,186,'CO₂ je kWh: '+K[4],{s:14.5,c:S.k===2?PU_Q:S.k===4?'#9a7d0a':PU_G})+puTx(180,20,({0:'Wasserkraftwerk',1:'Windkraftwerk',2:'Kohle- oder Gaskraftwerk',3:'Atomkraftwerk',4:'Biomassekraftwerk',5:'Photovoltaik'})[S.k],{s:15.5});return[s,`${K[0]}: ${L.join(', dann ')}.`]},
+    text(S){return[['Wasser fällt und dreht die Turbine','Der Wind dreht den Rotor','Feuer macht Dampf, Dampf dreht die Turbine','Kernspaltung macht Dampf, Dampf dreht die Turbine','Holz verbrennt, Dampf dreht die Turbine','Die Solarzelle macht aus Licht direkt Strom'][S.k],PU_KW[S.k][5]]}})}};
+/* Ein Tag in einer kleinen Stadt: 5000 Haushalte, im Mittel 2 MW */
+const PU_BED=h=>{const g=(m,b,a)=>a*Math.exp(-((h-m)**2)/(2*b*b));return 1.15+g(7.5,1.6,.9)+g(12.5,2.6,1.05)+g(19,2.2,1.75)};
+function puStadt(S){const n=96,W=S.w,wi=[.1,.8,.12][W],pv=[3.6,1.0,.45][W],ta=[7.5,4.3,4.3][W];let so=4,Z=[];for(let d=0;d<2;d++){Z=[];for(let i=0;i<n;i++){const h=i*24/n,b=PU_BED(h),wa=[1,.8,.8][W],wd=S.wi*3*wi*(1+.14*Math.sin(h*.9+1)),son=S.pv/1000*pv*Math.max(0,1-((h-12.5)/ta)**2)**1.2;let r=b-wa-wd-son,sp=0,zu=0;if(r<0){zu=-r;if(S.sp){const l=Math.min(zu,2,(8-so)*4);so+=l/4;zu-=l}}else if(S.sp){sp=Math.min(r,2,so*4);so-=sp/4;r-=sp}Z.push({h,b,wa,wd,son,sp,gas:Math.max(0,r),zu})}}const q=k=>Z.reduce((a,z)=>a+z[k],0);return{Z,ee:1-q('gas')/q('b'),zu:q('zu')}}
+ANIM.pudorf={unter:'Eine kleine Stadt mit 5000 Haushalten, ein Tag von 0 bis 24 Uhr. Ein Flusskraftwerk läuft immer. Was fehlt, liefert ein Gaskraftwerk. Vereinfachtes Modell.',foto:{sl:[.34,.5],neben:true,t:'Sonne und Wind ergänzen einander. Was fehlt, liefert hier Gas.'},init(box){
+  puWerk(box,{h:250,S:{w:0,wi:0,pv:0,sp:0},reg:[['wi','Windräder',0,3,1],['pv','Solardächer',0,2000,500]],akt:0,wahl:[['Sommertag',S=>{S.w=0}],['windiger Wintertag',S=>{S.w=1}],['trüber Tag',S=>{S.w=2}]],knopf:[['Speicher ein / aus',S=>{S.sp=S.sp?0:1}]],
+    mal(S){const{Z,ee}=puStadt(S),X=h=>34+h*13.3,Y=v=>204-v*25,n=Z.length;let s='';for(let v=0;v<=6;v+=2)s+=svgL(34,Y(v),353,Y(v),v?'#e1e5ea':'#222',v?1:1.5)+puTx(28,Y(v)+5,v,{s:12.5,a:'end',b:0});for(let h=0;h<=24;h+=6)s+=puTx(X(h),220,h,{s:12.5,b:0});s+=puTx(36,38,'MW',{s:12.5,a:'start',b:0})+puTx(353,234,'Uhrzeit',{s:12.5,a:'end',b:0});
+      const un=Array(n).fill(0),F=(k,c)=>{const o=Z.map((z,i)=>un[i]+(k==='zu'?0:z[k])),P=Z.map((z,i)=>[X(z.h),Y(Math.min(6.9,o[i]))]).concat([[X(24),Y(Math.min(6.9,o[n-1]))],[X(24),Y(Math.min(6.9,un[n-1]))]]),Q=Z.map((z,i)=>[X(z.h),Y(Math.min(6.9,un[i]))]).reverse();s+=puPo(P.concat(Q),c);for(let i=0;i<n;i++)un[i]=o[i]};
+      F('wa','#2e86c1');F('wd','#76d7c4');F('son','#f7c600');F('sp','#8e44ad');F('gas','#e74c3c');s+=puPa('M'+Z.map(z=>f1(X(z.h))+' '+f1(Y(z.b))).join(' L')+` L${f1(X(24))} ${f1(Y(PU_BED(24)))}`,0,'#111',3);
+      const Lg=[['Fluss','#2e86c1',34],['Wind','#76d7c4',88],['Sonne','#f7c600',140],['Speicher','#8e44ad',199],['Gas','#e74c3c',274]];Lg.forEach(([t,c,x])=>{s+=phRe(x,238,10,10,c,' stroke="#555" stroke-width=".8"')+puTx(x+14,247.5,t,{s:12.5,a:'start',b:t==='Gas'})});
+      return[phAnz(2,148,'erneuerbar',String(Math.round(ee*100)),'%',PU_G)+phAnz(158,92,'Gas',String(100-Math.round(ee*100)),'%',PU_Q)+puTx(256,17,S.sp?'Speicher ein':'ohne Speicher',{s:12.5,a:'start',c:S.sp?'#8e44ad':'#7f8c8d'})+s,`Ein Tag: ${Math.round(ee*100)} Prozent erneuerbar.`]},
+    text(S){const{ee,zu}=puStadt(S);return ee>.985?['Geschafft: an diesem Tag ganz ohne Gas!','Prüf jetzt auch die anderen zwei Tage.']:!S.wi&&!S.pv?['Schwarze Linie: So viel Strom braucht die Stadt','Ersetz das rote Gas durch Wind und Sonne.']:zu>24&&!S.sp?['Mittags ist zu viel da, am Abend fehlt Strom','Was könnte helfen?'].map((t,i)=>S.w===0?t:i?'Ein Speicher hebt ihn für später auf.':'Zeitweise ist zu viel Strom da'):S.w===2?['Trüb und windstill: Jetzt ist es schwierig','Dafür braucht es Speicher, Nachbarländer oder Reservekraftwerke.']:['Was fehlt noch?','Schau, zu welcher Uhrzeit das Rot am größten ist.']}})}};
+
+/* ---------- 4. Klasse: 4.10 Strahlung im Alltag, 4.11 Zerfall, 4.12 Nutzen und Schutz ---------- */
+const PU_STR=[['Radio','#7f8c8d','Radio, WLAN, Handy','Trägt Musik, Nachrichten und Videos','Für Menschen in den erlaubten Stärken kein nachgewiesener Schaden.'],['Mikro­wellen','#a04000','Mikrowellenherd, Radar','Bringt Wasserteilchen im Essen zum Schwingen','Im Herd sehr stark, darum ist er abgeschirmt.'],['Infra­rot','#c0392b','Wärmebild, Fernbedienung','Jeder warme Körper sendet es aus','Zu viel davon verbrennt die Haut (Glut, Herdplatte).'],['Licht','#1e8449','Sehen, Foto, Glasfaser','Der einzige Teil, den unser Auge sieht','Nie in die Sonne oder in einen Laser schauen!'],['UV','#7d3c98','Sonne, Solarium','Macht in der Haut Vitamin D','Sonnenbrand, Hautkrebs: Schatten, T-Shirt, Creme!'],['Rönt­gen','#1f4e9e','Arzt, Flughafen','Geht durch Haut und Muskeln, kaum durch Knochen','Nur so viel wie nötig, mit Bleischürze.'],['Gamma','#111','Krebstherapie, Weltall','Kommt aus Atomkernen, geht durch fast alles','Abstand halten, Blei oder dicker Beton.']];
+ANIM.pustrahlen={unter:'Alle diese Strahlen sind Verwandte des Lichts und gleich schnell. Nach rechts werden die Wellen kürzer und die einzelnen Portionen stärker.',foto:{tx:'**Animation „Die Strahlen-Familie“** Radio, Mikrowellen, Infrarot, Licht, UV, Röntgen, Gamma: gleiche Familie, verschiedene Wellenlänge.'},init(box){
+  const bild=[x=>puMast(x,138,1.4)+[1,2].map(k=>puPa(`M${x+13*k} ${72-5*k} q${5+3*k} ${8+3*k} 0 ${16+6*k}`,0,'#7f8c8d',2.6)+puPa(`M${x-13*k} ${72-5*k} q${-5-3*k} ${8+3*k} 0 ${16+6*k}`,0,'#7f8c8d',2.6)).join(''),
+    x=>phRe(x-44,70,88,56,'#ecf0f1',' rx="6" stroke="#333" stroke-width="2"')+phRe(x-38,76,56,44,'#566573',' rx="4"')+puPa(`M${x-26} 106 h32 l-5 10 h-22 Z`,'#f5b041','#333',1.4)+puPa(`M${x-20} 100 q4 -6 0 -12 M${x-10} 100 q4 -6 0 -12 M${x} 100 q4 -6 0 -12`,0,'#fdfefe',2)+puKr(x+31,90,6,'#aab7b8','#333',1.4)+puKr(x+31,108,6,'#aab7b8','#333',1.4),
+    x=>phRe(x-34,62,68,68,'#1b2a6b',' rx="6"')+puPa(`M${x-26} 130 Q${x-24} 108 ${x-8} 106 h16 Q${x+24} 108 ${x+26} 130 Z`,'#8e44ad')+puEl(x,90,16,19,'#e67e22')+puEl(x,90,11,14,'#f4d03f')+puKr(x,94,3,'#5dade2'),
+    x=>puAuge(x,96,34),x=>puSo(x-18,80,15)+phRe(x+8,78,30,46,'#f5b041',' rx="5" stroke="#9c640c" stroke-width="1.8"')+phRe(x+14,124,18,12,'#fdfefe',' rx="2" stroke="#9c640c" stroke-width="1.8"')+puTx(x+23,98,'LSF',{s:12})+puTx(x+23,113,'50',{s:13}),
+    x=>phRe(x-36,60,72,70,'#17202a',' rx="5"')+puHandK(x,128,.62),x=>{let s=puKr(x,96,13,'#111');for(let i=0;i<3;i++){const a=-Math.PI/2+i*2.094,P=(r,b)=>f1(x+r*Math.cos(a+b))+' '+f1(96+r*Math.sin(a+b));s+=puPa(`M${P(13,-.5)} L${P(34,-.5)} A34 34 0 0 1 ${P(34,.5)} L${P(13,.5)} A13 13 0 0 0 ${P(13,-.5)} Z`,'#111')}return phRe(x-40,56,80,80,'#f7c600',' rx="8" stroke="#333" stroke-width="2"')+s+puKr(x,96,13,'#f7c600')+puKr(x,96,8,'#111')}];
+  const welle=()=>{let d='M4 30',ph=0;for(let x=4;x<=356;x+=.7){ph+=.7*.055*Math.pow(2,(x-4)/62);d+=` L${f1(x)} ${f1(30-9*Math.sin(Math.min(ph,1e4)))}`}return d};const W=welle();
+  puWerk(box,{h:216,S:{k:3},klick(S,k){S.k=+k},mal(S){let s=puPa(W,0,'#34495e',1.6);PU_STR.forEach(([n,c],i)=>{const x=3+i*50.8,an=S.k===i;s+=puKl(i,n.replace(/­/g,''),phRe(x,150,48.5,40,an?c:'#f4f6f8',` rx="6" stroke="${c}" stroke-width="2"`)+(n.includes('­')?n.split('­').map((t,j)=>puTx(x+24,167+j*14,t+(j?'':'-'),{s:12.5,c:an?'#fff':c})).join(''):puTx(x+24,174,n,{s:n==='Gamma'?11.8:12.5,c:an?'#fff':c})),an)});
+      s+=phRe(207,198,150,17,'#fdecea',' rx="5"')+puTx(282,211,'schädigt Zellen',{s:12.5,c:PU_Q})+puTx(104,211,'lange Wellen, schwache Portionen',{s:12,b:0,c:'#555'});const[n,c,w,t,g]=PU_STR[S.k];s+=phRe(3,48,354,96,'#fbfcfe',` rx="10" stroke="${c}" stroke-width="2"`)+bild[S.k](62)+[w].map(q=>puTx(118,76,q,{s:14.5,a:'start',c})).join('');const zl=(q,y)=>{const L=[];let z='';q.split(' ').forEach(u=>{if((z+' '+u).length>33){L.push(z);z=u}else z=z?z+' '+u:u});L.push(z);return L.map((l,i)=>puTx(118,y+i*16,l,{s:13.5,a:'start',b:0})).join('')};return[s+zl(t,100),`${n.replace(/­/g,'')}: ${w}.`]},
+    text(S){return[PU_STR[S.k][0].replace(/­/g,'')+(S.k<4?'':': kann Zellen schädigen'),PU_STR[S.k][4]]}})}};
+/* Hand (Umriss) und Handknochen, Handgelenk unten bei (x | y) */
+const PU_FI=[[-30,-46,-50,-66],[-16,-62,-22,-100],[-2,-66,-2,-110],[12,-63,18,-102],[25,-56,36,-84]];
+const puHandU=(x,y,s,c)=>{const P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s);return PU_FI.map(([a,b,d,e])=>svgL(x+a*s*.8,y+b*s*.72,x+d*s,y+e*s,c,13*s)).join('')+puPa(`M${P(-15,0)} L${P(-17,-20)} L${P(-31,-44)} L${P(-20,-66)} L${P(20,-66)} L${P(30,-54)} L${P(19,-20)} L${P(16,0)} Z`,c,c,6*s)};
+const puHandK=(x,y,s)=>{const K=(a,b,d,e,w)=>svgL(x+a*s,y+b*s,x+d*s,y+e*s,'#f8f9f9',w*s);let q=K(-7,0,-7,-12,7)+K(7,0,7,-12,7)+[-10,-2,6,13].map(a=>puKr(x+a*s,y-21*s,4.2*s,'#f8f9f9')).join('');PU_FI.forEach(([a,b,d,e],i)=>{const p=(u)=>[a+(d-a)*u,b+(e-b)*u],m=i?3:2,x0=[-12,-9,-2,6,13][i];q+=K(x0,-28,a*.96,b*.97,4.4);for(let j=0;j<m;j++){const A=p(j/m+.05),B=p((j+1)/m-.07);q+=K(A[0],A[1],B[0],B[1],4.2-j*.5)}});return q};
+ANIM.pudurch={unter:'Zehn Portionen Strahlung treffen auf ein Hindernis. Wie viele kommen durch? (gerundete Werte)',foto:{k:['Röntgen'],sl:[.667],neben:true,t:'Röntgenstrahlen gehen leichter durch Haut und Muskeln als durch Knochen.'},init(box){
+  const A=[['Radio','#7f8c8d'],['Infrarot','#c0392b'],['Licht','#d4ac0d'],['UV','#8e44ad'],['Röntgen','#1f4e9e']],M=['Fensterglas','T-Shirt','Hand','Bleiplatte 2 mm'],D=[[9,1,9,1,8],[10,2,3,1,10],[9,0,1,0,6],[0,0,0,0,0]];
+  const T=[['Radio geht durchs Fenster','Darum hast du auch im Haus Empfang.'],['Infrarot bleibt im Glas stecken','Darum bleibt die Wärme im Glashaus.'],['Licht geht durch Glas','Dafür sind Fenster da.'],['Fensterglas hält das meiste UV ab','Hinter Glas bekommt man kaum Sonnenbrand.'],['Röntgen geht durch dünnes Glas','Es ist viel stärker als Licht.'],['Radio geht durch Stoff','Das Handy läutet auch in der Hosentasche.'],['Stoff hält Wärmestrahlung zurück','Darum halten Kleider warm.'],['Ein wenig Licht kommt durch','Halt dein T-Shirt gegen das Fenster!'],['Ein dichtes T-Shirt schützt vor UV','Besser als jede Creme.'],['Röntgen geht durch Stoff','Knöpfe aus Metall sieht man am Bild.'],['Radio geht fast ungestört durch','Darum kann man das Handy in die Hand nehmen.'],['Infrarot wärmt nur die Haut','Tiefer kommt es nicht.'],['Fast alles Licht bleibt stecken','Leuchte mit der Handylampe durch die Finger: Nur etwas Rot kommt durch.'],['UV bleibt in der Haut stecken','Genau dort macht es den Sonnenbrand.'],['Durch Haut gut, durch Knochen schlecht','So entsteht das Röntgenbild.'],...Array(4).fill(['Blei lässt nichts durch','']),['Blei hält auch Röntgen auf','Darum bekommst du beim Arzt eine Bleischürze.']];
+  puWerk(box,{h:204,S:{a:2,m:0},reg:[['m','Hindernis',0,3,1,v=>M[v]]],akt:2,wahl:A.map(([n],i)=>[n,S=>{S.a=i}]),mal(S){const[n,c]=A[S.a],d=D[S.m][S.a],x=170,hr=S.m===2&&S.a===4,lo=hr?[2,5,7,9]:[];let s=phRe(0,24,360,180,'#f4f8fb',' rx="8"'),z=0;const P=S.m;s+=phRe(300,32,56,164,hr?'#17202a':'#fff',' rx="4" stroke="#555" stroke-width="2"');
+      if(P===0)s+=phRe(x-5,32,10,164,'rgba(133,193,233,.45)',' stroke="#2e86c1" stroke-width="1.6"');if(P===1)s+=puPo([[x-14,31],[x+14,31],[x+30,52],[x+20,68],[x+15,62],[x+15,197],[x-15,197],[x-15,62],[x-20,68],[x-30,52]],'#f5b041','#9c640c',2);if(P===2)s+=puHandU(x,196,1.34,'#f5cba7');if(P===3)s+=phRe(x-8,32,16,164,'#5d6d7e',' stroke="#1b2631" stroke-width="1.8"');
+      const durch=i=>hr?!lo.includes(i):[4,7,1,9,5,2,0,8,3,6].indexOf(i)<d;for(let i=0;i<10;i++){const y=40+i*16.4,k=durch(i);s+=phPf(8,y,x-(P===3?10:P===0?6:16),y,c,3);if(k)s+=svgL(x-14,y,x+18,y,c,1.6,'3 4')+phPf(x+(P===1?18:P===2?30:8),y,296,y,c,3);else s+=puKr(x-(P===3?10:0),y,4.4,c,'#fff',1.2)}
+      if(hr)s+=puHandK(328,152,.56);else if(d)for(let i=0;i<10;i++)if(durch(i))s+=puKr(328,40+i*16.4,5,c,0,0,' opacity=".75"');return[phAnz(2,116,'hinein','10','',c)+phAnz(126,122,'kommt durch',String(d),'',c)+s,`${n} trifft auf ${M[P]}: ${d} von 10 kommen durch.`]},
+    text(S){return T[S.m*5+S.a]}})}};
+/* --- 4.11 --- */
+ANIM.puwuerfel={unter:'60 Würfel. Bei jedem Wurf scheidet aus, wer eine Sechs hat. Grau gestrichelt: im Durchschnitt zu erwarten.',foto:{knopf:5,neben:true,t:'Welcher Würfel ausscheidet, ist Zufall. Nach knapp vier Würfen ist trotzdem etwa die Hälfte weg.'},init(box){
+  const N=60,neu=S=>{S.W=Array.from({length:N},(_,i)=>1+i*7%5);S.R=[N]};const S0={};neu(S0);const AU={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[1,1],[-1,1],[1,-1],[-1,0],[1,0]]};
+  puWerk(box,{h:220,S:S0,knopf:[['🎲 Würfeln',S=>{if(S.R[S.R.length-1]===0||S.R.length>13)return;S.W=S.W.map(w=>w>=6?0:w?1+Math.floor(Math.random()*6):0);S.R.push(S.W.filter(w=>w&&w<6).length)}],['↺ Neu',neu]],mal(S){let s='';S.W.forEach((w,i)=>{const x=4+(i%6)*23,y=28+Math.floor(i/6)*18.4;if(!w){s+=phRe(x,y,15,15,'#eef1f4',' rx="3"');return}s+=phRe(x,y,16,16,w===6?'#e74c3c':'#fff',` rx="3.5" stroke="${w===6?'#922b21':'#555'}" stroke-width="1.3"`)+AU[w].map(([a,b])=>puKr(x+8+a*4.3,y+8+b*4.3,1.7,w===6?'#fff':'#222')).join('')});
+      const X=i=>178+i*13.2,Y=v=>188-v*2.5;for(const v of[0,15,30,45,60])s+=svgL(178,Y(v),352,Y(v),v===30?'#e59866':v?'#e1e5ea':'#222',v===30?1.6:v?1:1.5,v===30?'5 4':'')+puTx(172,Y(v)+4.5,v,{s:12,a:'end',b:v===30});for(let i=0;i<=12;i+=2)s+=puTx(X(i),203,i,{s:12,b:0});s+=puTx(352,217,'Wurf',{s:12,a:'end',b:0});s+=puPa('M'+Array.from({length:14},(_,i)=>f1(X(i))+' '+f1(Y(60*Math.pow(5/6,i)))).join(' L'),0,'#95a5a6',1.8,' stroke-dasharray="4 4"')+puPa('M'+S.R.map((r,i)=>f1(X(i))+' '+f1(Y(r))).join(' L'),0,PU_I,2.4)+S.R.map((r,i)=>puKr(X(i),Y(r),3.8,PU_I,'#fff',1)).join('');
+      return[phAnz(2,88,'Wurf',String(S.R.length-1),'','#333')+phAnz(96,128,'übrig',String(S.R[S.R.length-1]),'Würfel',PU_I)+s,`Nach ${S.R.length-1} Würfen sind ${S.R[S.R.length-1]} Würfel übrig.`]},
+    text(S){const n=S.R.length-1,r=S.R[n],h=S.R.findIndex(v=>v<=30);return!n?['Welcher Würfel scheidet als Erster aus?','Das kann niemand sagen. Und wie viele sind es nach einem Wurf ungefähr?']:h<0?['Rot = Sechs: Diese Würfel sind „zerfallen“',n===1?'Erwartet waren 10 von 60.':'Jeder Würfel hat bei jedem Wurf dieselbe Chance, egal wie oft er schon übrig war.']:r===0?['Alle zerfallen','']:['Nach '+h+(h===1?' Wurf':' Würfen')+' war weniger als die Hälfte übrig','Mach es nochmal: Die Linie wird ein wenig anders, aber ähnlich.']}})}};
+const puKern=(x,y,Z,N,r)=>{const n=Z+N,P=[];for(let i=0;i<n;i++){const q=Math.sqrt((i+.5)/n),a=i*2.39996;P.push([x+q*r*Math.cos(a),y+q*r*Math.sin(a),i])}let z=0;return P.map(([a,b,i])=>{const p=Math.floor((i+1)*Z/n)>Math.floor(i*Z/n);return[a,b,p]}).sort((a,b)=>Math.hypot(b[0]-x,b[1]-y)-Math.hypot(a[0]-x,a[1]-y)).map(([a,b,p])=>puKr(a,b,7.2,p?'#e74c3c':'#aab7b8','#333',1)).join('')};
+ANIM.pustrahler={unter:'Rot: Protonen, grau: Neutronen. Große Kerne sind vereinfacht gezeichnet.',foto:{k:['Alpha'],knopf:1,zeit:.55,neben:true,t:'Beim Alphazerfall fliegt ein Paket aus 2 Protonen und 2 Neutronen weg.'},init(box){let a=0;
+  const Q=[['Radium','Radon',88,86,138,136],['Kohlenstoff','Stickstoff',6,7,8,7],['Technetium','Technetium',43,43,56,56]];
+  phSzene(box,{h:190,T:4,tempo:1,start:'▶ Zerfall',akt:0,wahl:[['Alpha',()=>{a=0}],['Beta',()=>{a=1}],['Gamma',()=>{a=2}]],mal(t,fertig){const q=Q[a],v=t>1,u=Math.max(0,(t-1)/3),zi=!v&&t>0?Math.sin(t*50)*1.6:0,x=100+zi,y=106;let s=phRe(0,24,360,166,'#f7f9fb',' rx="8"');const r=a===1?20:a===0?44:38;
+      s+=a===1?puKern(x,y,v?7:6,v?7:8,r):puKern(x,y,a===0?(v?21:22):20,a===0?(v?31:32):26,r);
+      if(v){const X=100+r+14+u*(236-r-14);if(a===0)s+=[[-7,-6,1],[7,6,1],[7,-6,0],[-7,6,0]].map(([b,c,p])=>puKr(X+b,y+c,7.2,p?'#e74c3c':'#aab7b8','#333',1)).join('')+puTx(Math.max(188,Math.min(X,300)),y-26,'α-Teilchen',{s:14});if(a===1)s+=puKr(X,y,5,'#2e86c1','#1b4f72',1.4)+puTx(X,y+4,'−',{s:11,c:'#fff'})+puTx(Math.min(X,310),y-18,'Elektron',{s:14});if(a===2){s+=puPa(`M${f1(X-34)} ${y} `+Array.from({length:6},(_,i)=>`q3 ${i%2?9:-9} 6 0`).join(' '),0,'#8e44ad',2.6)+phPf(X+2,y,X+12,y,'#8e44ad',3)+puTx(Math.min(X,296),y-22,'γ-Strahl',{s:14})}}
+      s+=puTx(100,178,v?q[1]:q[0],{s:15.5})+puTx(100,44,(v?q[3]:q[2])+' Protonen',{s:13.5,c:PU_Q});if(fertig)s+=puTx(254,160,['88 − 2 = 86: ein anderes Element!','6 + 1 = 7: ein anderes Element!','43 bleibt 43: dasselbe Element'][a],{s:13.5,c:'#5b2c6f'});return[s,`${q[0]}: ${['Alpha','Beta','Gamma'][a]}zerfall.`]},
+    text(t,fertig){return t<=1?[['Ein großer Kern ist instabil','Ein Kern mit zu vielen Neutronen','Ein Kern hat zu viel Energie'][a],t?'Gleich …':'Was fliegt heraus? Und wie viele Protonen bleiben übrig?']:[['Ein Paket aus 2 Protonen und 2 Neutronen fliegt weg','Ein Neutron wird zum Proton, ein Elektron fliegt weg','Der Kern gibt Energie als Strahl ab'][a],fertig?['Ein Blatt Papier hält α-Teilchen auf.','Ein paar Millimeter Aluminium halten β-Teilchen auf.','γ-Strahlen schwächt erst dickes Blei oder Beton.'][a]:'']}})}};
+/* --- 4.12 --- */
+ANIM.pugeiger={unter:'Ein Geigerzähler klickt bei jedem Treffer. Die Zahlen sind erfunden, die Verhältnisse stimmen. Gezeichnet ist nur eine flache Scheibe der Strahlen.',foto:{sl:[.34,0],neben:true,t:'Doppelter Abstand: nur mehr ein Viertel der Treffer.'},init(box){
+  const Q=[1,.25,.1];puWerk(box,{h:206,S:{r:1,z:1,b:0},reg:[['r','Abstand',1,4,1,v=>v+' m'],['z','Zeit',1,5,1,v=>v+' min']],akt:0,wahl:[['ohne Schutz',S=>{S.b=0}],['Ziegelwand',S=>{S.b=1}],['Blei',S=>{S.b=2}]],mal(S){const x0=34,y0=118,X=x0+S.r*72,k=Math.round(144/S.r/S.r*Q[S.b]*S.z);let s=phRe(0,24,360,182,'#f7f9fb',' rx="8"');const xb=x0+34;
+      for(let i=0;i<72;i++){const a=i*Math.PI*2/72+.02,ux=Math.cos(a),uy=Math.sin(a),tr=ux>0&&Math.abs(uy/ux)*(xb-x0)<58;let L=Math.min(ux>0?(356-x0)/ux:(x0-2)/-ux,uy>0?(190-y0)/uy:uy<0?(y0-28)/-uy:999);if(S.b&&tr){const keep=S.b===1?i%4===0:i%10===0;if(!keep)L=Math.min(L,(xb-x0)/ux)}const yt=y0+uy/ux*(X-x0),hit=ux>0&&Math.abs(yt-118)<36&&L>(X-x0)/ux;if(hit)L=(X-x0)/ux;s+=svgL(x0,y0,x0+ux*L,y0+uy*L,hit?'#e74c3c':'#d5a6bd',hit?2:1);if(hit)s+=puKr(X,yt,3.4,'#e74c3c')}
+      if(S.b)s+=phRe(xb,60,S.b===1?16:9,116,S.b===1?'#c0694a':'#5d6d7e',' stroke="#333" stroke-width="1.6"');s+=puKr(x0,y0,13,'#f7c600','#333',2)+puTx(x0,y0+5,'☢',{s:16})+phTomS(X+8,154,1.5,{mund:S.r===1&&!S.b?'o':'lach'})+svgL(0,180,360,180,'#7f8c8d',1.4);for(let m=1;m<=4;m++)s+=svgL(x0+m*72,176,x0+m*72,184,'#555',1.6)+puTx(x0+m*72,198,m+' m',{s:12.5,b:m===S.r});
+      return[phAnz(2,120,'Treffer',String(k),'',PU_Q)+puTx(132,17,`in ${S.z} min`,{s:13.5,a:'start',c:'#333'})+s,`${k} Treffer in ${S.z} Minuten bei ${S.r} Meter Abstand.`]},
+    text(S){return S.b?[S.b===1?'Die Ziegelwand lässt ein Viertel durch':'2 cm Blei lassen nur ein Zehntel durch','Abschirmung: je dicker und schwerer, desto besser.']:S.r===1&&S.z===1?['1 Meter, 1 Minute: 144 Treffer','Wie viele sind es bei 2 Metern? Und wie viele bei 2 Minuten?']:S.r>1&&S.z===1?[['','Doppelter Abstand: ein Viertel der Treffer','Dreifacher Abstand: ein Neuntel der Treffer','Vierfacher Abstand: ein Sechzehntel der Treffer'][S.r-1],'Die Strahlen verteilen sich auf eine immer größere Fläche.']:S.r===1?[S.z+' Minuten: '+S.z+'-mal so viele Treffer','Kurz bleiben schützt auch.']:['Abstand und Zeit wirken zusammen','144 : '+(S.r*S.r)+' · '+S.z+' = '+Math.round(144/S.r/S.r*S.z)]}})}};
+ANIM.pudosen={unter:'Angaben in Millisievert (mSv), gerundet. In Österreich bekommt jeder Mensch im Durchschnitt rund 6 mSv im Jahr, das meiste vom Radon aus dem Boden und aus der Medizin.',foto:{tx:'**Spiel „Wo bekommt man mehr Strahlung ab?“** Lungenröntgen 0,02 mSv, Flug nach New York 0,05 mSv, natürliche Strahlung in einem Jahr 4,3 mSv, Bauch-CT 10 mSv.'},init(box){
+  const Q=(a,b,r,t)=>[w=>puBalk(a,b,w,'#af7ac5'),'Wo bekommt man mehr Strahlung ab?',[a[0],b[0]],r,t];
+  puQuiz(box,{h:172,R:[Q(['ein Lungenröntgen',.02,'0,02 mSv'],['ein Flug Wien – New York',.05,'0,05 mSv'],1,'In 10 km Höhe ist weniger Luft über dir, die vor Strahlung aus dem Weltall schützt.'),
+    Q(['ein Jahr neben einem Atomkraftwerk',.01,'unter 0,01 mSv'],['ein Jahr im Keller mit viel Radon',5,'mehrere mSv'],1,'Radon ist ein Gas aus dem Boden. Lüften hilft!'),
+    Q(['ein Jahr natürliche Strahlung',4.3,'4,3 mSv'],['ein Lungenröntgen',.02,'0,02 mSv'],0,'Ein Lungenröntgen ist so viel wie zwei Tage natürliche Strahlung.'),
+    Q(['eine CT-Aufnahme vom Bauch',10,'10 mSv'],['ein Jahr natürliche Strahlung',4.3,'4,3 mSv'],0,'Darum macht man eine CT nur, wenn sie wirklich nützt. Dann ist der Nutzen viel größer als das Risiko.'),
+    Q(['Handy eine Stunde am Ohr',0,'0 mSv'],['eine Banane essen',.0001,'0,0001 mSv'],1,'Handystrahlung ist nicht ionisierend, sie zählt hier nicht. In jeder Banane ist ein wenig radioaktives Kalium, das ist völlig harmlos.')]})}};
+
+/* ---------- 4. Klasse: 4.13 Woran Physik heute forscht ---------- */
+const PU_GR=[['Milchstraße','100 000 Lichtjahre','Teleskope im Weltall','Woraus besteht das Weltall? 95 % davon kennen wir nicht.'],['Sonnensystem','Milliarden km','Raumsonden','Gibt es unter dem Eis der Jupitermonde Leben?'],['Erde','13 000 km','Satelliten, Klimamodelle','Wie ändert sich das Klima in deiner Gegend?'],['Mensch','1,5 m','Medizintechnik','Wie findet man Krankheiten früher, ohne aufzuschneiden?'],['Haar','0,1 mm','Materialforschung','Wie baut man Solarzellen, die dünner sind als ein Haar?'],['Zelle','0,01 mm','Biophysik','Wie bewegen sich Zellen, und was treibt sie an?'],['Virus','0,000 1 mm','Elektronenmikroskope','Zu klein für Licht: Hier braucht es Elektronen.'],['Atom','ein Zehnmillionstel mm','Quantencomputer, Innsbruck','Können einzelne Atome für uns rechnen?'],['Atomkern','100 000-mal kleiner','Atomkernuhr, Wien','Die genauesten Uhren der Zukunft ticken im Kern.'],['Quarks','zu klein zum Messen','CERN bei Genf','Woraus besteht alles? Und was war am Anfang?']];
+ANIM.pugroesse={unter:'Von ganz groß bis ganz klein. Jeder Schritt ist eine eigene Welt für die Physik.',foto:{tx:'**Animation „Reise vom Weltall zum Quark“** Milchstraße, Sonnensystem, Erde, Mensch, Haar (0,1 mm), Zelle (0,01 mm), Virus, Atom, Atomkern, Quarks.'},init(box){
+  const X=92,Y=106,N=(d,w,h)=>phRe(8,30,168,150,d||'#0b1330',' rx="10"');const B=[()=>N()+puEl(X,Y,70,26,'#5b6bb5',0,0,' opacity=".45"')+puEl(X,Y,44,15,'#aab7ee',0,0,' opacity=".6"')+[0,Math.PI].map(a=>{let d='';for(let i=0;i<=30;i++){const q=a+i*.13,r=8+i*2.1;d+=(i?'L':'M')+f1(X+r*Math.cos(q))+' '+f1(Y+r*.38*Math.sin(q))}return puPa(d,0,'#dfe6ff',4,' opacity=".8"')}).join('')+puEl(X,Y,15,9,'#fff6c9')+[...Array(40).keys()].map(i=>puKr(12+phRn(i*2)*160,34+phRn(i*2+1)*142,i%5?.8:1.5,'#fff')).join(''),
+    ()=>N()+puKr(X-62,Y,14,'#f7c600')+[24,40,58,84,110].map((r,i)=>puPa(`M${f1(X-62+r*Math.cos(-.75))} ${f1(Y+r*Math.sin(-.75))} A${r} ${r} 0 0 1 ${f1(X-62+r*Math.cos(.75))} ${f1(Y+r*Math.sin(.75))}`,0,'#5d6fa8',1.4)+puKr(X-62+r*Math.cos([.5,-.4,.15,-.3,.35][i]),Y+r*Math.sin([.5,-.4,.15,-.3,.35][i]),[2.4,3.4,3.8,8,6.6][i],['#bbb','#e9c46a','#2e86de','#d9a066','#e8d39a'][i])).join('')+puEl(X-62+110*Math.cos(.35),Y+110*Math.sin(.35),12,3.2,0,'#e8d39a',1.6),
+    ()=>N()+phEr(X,Y,50),()=>N('#eaf4fb')+phRe(8,166,168,14,'#8bc34a')+puMia(X,166,2.25,{}),
+    ()=>N('#fdf2e9')+phRe(X-26,30,52,150,'#a0522d')+phRe(X-14,30,12,150,'#cd853f')+[40,62,84,106,128,150].map(y=>puPa(`M${X-26} ${y} q26 12 52 0`,0,'#6e2c00',2)).join(''),
+    ()=>N('#fdeef4')+puEl(X,Y,62,52,'#f9c5d5','#c2185b',3)+puKr(X+10,Y-4,19,'#9b59b6','#5b2c6f',2)+puKr(X+13,Y-6,6,'#5b2c6f')+[[-36,10],[-22,-26],[-10,30],[38,28],[-44,-12]].map(([a,b],i)=>puEl(X+a,Y+b,9,4.6,i%2?'#f5b041':'#58d68d','#555',1)).join(''),
+    ()=>N('#eef5ea')+[...Array(16).keys()].map(i=>{const a=i*Math.PI/8;return svgL(X+40*Math.cos(a),Y+40*Math.sin(a),X+56*Math.cos(a),Y+56*Math.sin(a),'#c0392b',3)+puKr(X+58*Math.cos(a),Y+58*Math.sin(a),5,'#e74c3c','#7b241c',1)}).join('')+puKr(X,Y,42,'#a9dfbf','#1e8449',3)+puPa(`M${X-22} ${Y} q7 -16 14 0 t14 0 t14 0`,0,'#1e8449',3),
+    ()=>N('#f2f4fb')+puKr(X,Y,64,'#85c1e9',0,0,' opacity=".35"')+puKr(X,Y,44,'#5dade2',0,0,' opacity=".4"')+puKr(X,Y,24,'#3498db',0,0,' opacity=".45"')+puKr(X,Y,2.6,'#c0392b')+puNot(150,46,X+4,Y-4,'Kern',{dx:2}),
+    ()=>N('#f7f4fb')+puKern(X,Y,14,18,40),
+    ()=>N('#f4f0fa')+puKr(X,Y,58,'#e8daef','#7d3c98',2.4,' stroke-dasharray="6 5"')+[[0,-26,'u','#e74c3c'],[-24,18,'u','#2e86c1'],[24,18,'d','#58b368']].map(([a,b,t,c])=>puKr(X+a,Y+b,15,c,'#333',1.6)+puTx(X+a,Y+b+6,t,{s:17,c:'#fff'})).join('')+puPa(`M${X-8} ${Y-12} L${X-16} ${Y+4} M${X+8} ${Y-12} L${X+16} ${Y+4} M${X-8} ${Y+20} H${X+8}`,0,'#7f8c8d',2.4)+puTx(X,172,'im Proton',{s:12.5,c:'#5b2c6f'})];
+  puWerk(box,{h:206,S:{k:0},reg:[['k','immer kleiner',0,9,1,v=>(v+1)+' von 10']],mal(S){const[n,g,w]=PU_GR[S.k];let s=B[S.k]();const zl=(q,y,o)=>{const L=[];let z='';q.split(' ').forEach(u=>{if(z&&(z+' '+u).length>20){L.push(z);z=u}else z=z?z+' '+u:u});L.push(z);return L.map((l,i)=>puTx(188,y+i*17,l,Object.assign({s:14.5,a:'start'},o))).join('')};s+=puTx(188,50,n,{s:18,a:'start',c:PU_I})+puTx(188,78,'Größe',{s:12.5,a:'start',b:0,c:'#666'})+zl(g,95)+puTx(188,136,'Wer forscht?',{s:12.5,a:'start',b:0,c:'#666'})+zl(w,153,{c:PU_G});for(let i=0;i<10;i++)s+=puKr(20+i*35.5,194,i===S.k?7:4,i===S.k?PU_I:'#c5ccd6')+(i<9?svgL(20+i*35.5+(i===S.k?8:5),194,20+(i+1)*35.5-(i+1===S.k?8:5),194,'#c5ccd6',1.6):'');return[s,`${n}, Größe ${g}.`]},
+    text(S){return[PU_GR[S.k][0]+(S.k?'':': Hier beginnt die Reise'),PU_GR[S.k][3]]}})}};
+ANIM.puring={unter:'Der Ring am CERN ist 27 km lang und liegt 100 m unter der Erde. Die Teilchen laufen in Wirklichkeit rund 11 000-mal in der Sekunde herum.',foto:{knopf:1,zeit:.99,neben:true,t:'Zwei Protonenstrahlen laufen gegeneinander und stoßen zusammen. Aus der Energie entstehen neue Teilchen.'},init(box){
+  phSzene(box,{h:212,T:7,tempo:1,start:'▶ Beschleunigen',akt:0,wahl:[],mal(t,fertig){const X=130,Y=116,a=96,b=72,w=Math.PI*2*(.1*t+.19*t*t),k=t>6.2,z=(t-6.2)/.8;let s=phRe(0,0,360,212,'#eef6e9',' rx="8"')+puPa('M0 40 L60 12 L110 34 L170 6 L240 36 L300 14 L360 38 V0 H0 Z','#d4e6f1')+puEl(X,Y,a,b,0,'#7f8c8d',13)+puEl(X,Y,a,b,0,'#ecf0f1',8);const P=q=>[X+a*Math.cos(q),Y+b*Math.sin(q)];
+      const E=Math.PI*2*(.62+7.3036),e=Math.min(1,t/6.2),W=Math.PI*2*Math.round(.1*6.2+.19*6.2*6.2)*(e*.14+e*e*.86);if(!k){const[c,d]=P(W),[f,g]=P(Math.PI*2-W);const sch=(q,r,col)=>[1,2,3].map(i=>{const[u,v]=P(q-r*i*.05*(1+e*3));return puKr(u,v,5-i,col,0,0,` opacity="${.5-.13*i}"`)}).join('');s+=sch(W,1,'#e74c3c')+sch(-W,-1,'#2e86c1')+puKr(c,d,6,'#e74c3c','#fff',1.4)+puKr(f,g,6,'#2e86c1','#fff',1.4)}
+      s+=phRe(X+a-15,Y-19,30,38,k?'#fff3cd':'#f8f9fa',' rx="5" stroke="#34495e" stroke-width="2"')+(k?'':'')+puTx(X+a+20,Y+5,k?'':'Detektor',{s:13,a:'start'});if(k){const r=12+Math.min(1,z)*104;for(let i=0;i<22;i++){const q=i*.2856+phRn(i)*.2,l=r*(.5+.5*phRn(i+9)),x=X+a+l*Math.cos(q),y=Y+l*.8*Math.sin(q);s+=puPa(`M${X+a} ${Y} Q${f1(X+a+l*.5*Math.cos(q+.25))} ${f1(Y+l*.4*Math.sin(q+.25))} ${f1(x)} ${f1(y)}`,0,['#e74c3c','#8e44ad','#2e86c1','#1e8449','#e67e22'][i%5],2)}s+=puKr(X+a,Y,8,'#f7c600')}
+      s+=(k?puTx(276,204,'Zusammenstoß!',{s:14.5,c:PU_Q}):puTx(X,Y-4,'Tempo',{s:13.5,b:0,c:'#333'}))+(k?'':phRe(X-45,Y+6,90,12,'#fff',' rx="6" stroke="#7f8c8d" stroke-width="1.3"')+phRe(X-44,Y+7,88*(1-Math.pow(1-e,3)),10,PU_I,' rx="5"'));return[s,k?'Zusammenstoß im Detektor.':'Zwei Teilchenstrahlen laufen gegeneinander im Ring.']},
+    text(t,fertig){return!t?['Zwei Teilchen, entgegengesetzte Richtung','Was entsteht, wenn sie mit fast Lichtgeschwindigkeit zusammenstoßen?']:t<6.2?['Magnete halten die Teilchen auf der Bahn','In jeder Runde werden sie ein wenig angeschoben.']:['Aus Bewegungsenergie entstehen neue Teilchen','Der Detektor zeichnet ihre Spuren auf. So fand man 2012 das Higgs-Teilchen.']}})}};
+ANIM.puprot={unter:'Querschnitt durch den Körper, vereinfacht. Je röter, desto mehr Energie gibt der Strahl an dieser Stelle ab.',foto:{k:['Ionen'],knopf:1,zeit:1,neben:true,t:'Ionen geben die meiste Energie erst ganz am Ende ab, genau im Tumor.'},init(box){let a=0;
+  const D=u=>a?(u>1?0:.24+.06*u+.7*Math.exp(-((1-u)**2)/.004)):Math.exp(-u*.62)*.86;
+  phSzene(box,{h:214,T:3,tempo:1,start:'▶ Bestrahlen',akt:0,wahl:[['Röntgen',()=>{a=0}],['Ionen',()=>{a=1}]],mal(t,fertig){const x0=70,xt=216,x1=312,v=Math.min(1,t/2.6),vor=x0+(a?xt+14-x0:x1-x0)*v;let s=phRe(0,24,360,106,'#f7f9fb',' rx="8"')+puPa(`M${x0} 78 C${x0} 34 130 30 191 30 C252 30 ${x1} 34 ${x1} 78 C${x1} 122 252 126 191 126 C130 126 ${x0} 122 ${x0} 78 Z`,'#fbe3d6','#c98b6b',2);
+      for(let x=x0;x<vor;x+=4){const d=D((x-x0)/(xt+10-x0));s+=phRe(x,68,4.3,20,`rgba(214,40,40,${(Math.min(1,d)*.95).toFixed(2)})`)}s+=puKr(xt,78,17,0,'#5b2c6f',2.6,' stroke-dasharray="5 3"')+puTx(xt,50,'Tumor',{s:13.5,c:'#5b2c6f'});if(t)s+=phPf(6,78,x0-6,78,a?'#8e44ad':PU_I,5)+(!a&&v>=1?phPf(x1+6,78,352,78,PU_I,3):'');else s+=phPf(6,78,x0-6,78,'#aab7b8',5);
+      const Y=q=>200-q*52;s+=svgL(x0,200,x1,200,'#222',1.5)+puTx(x0-4,150,'Energie',{s:12.5,a:'end',b:0})+puTx(x0-4,164,'im Körper',{s:12.5,a:'end',b:0})+phRe(xt-17,142,34,58,'#ead7f3');const P=[];for(let x=x0;x<=vor+.1;x+=3)P.push(f1(x)+' '+f1(Y(D((x-x0)/(xt+10-x0)))));if(t&&P.length>1)s+=puPa(`M${x0} 200 L`+P.join(' L')+` L${f1(Math.min(vor,x1))} 200 Z`,'rgba(231,76,60,.3)',PU_Q,2);return[s,`Bestrahlung mit ${a?'Ionen':'Röntgenstrahlen'}.`]},
+    text(t,fertig){return!t?['Der Tumor soll viel abbekommen, alles andere wenig',a?'Wo geben Ionen ihre Energie ab?':'Wo gibt Röntgenstrahlung ihre Energie ab?']:a?['Ionen bremsen ab und geben zuletzt die meiste Energie ab','Hinter dem Tumor kommt fast nichts mehr an.']:['Röntgen trifft auch alles vor und hinter dem Tumor','Darum bestrahlt man aus mehreren Richtungen.']}})}};
+ANIM.pumeldung={unter:'Erfundene, aber typische Meldungen. Drei Fragen helfen: Wer sagt es? Hat es jemand nachgeprüft? Will mir jemand etwas verkaufen?',foto:{tx:'**Spiel „Forschung oder Unsinn?“** Wer sagt es? Hat es jemand nachgeprüft? Will mir jemand etwas verkaufen?'},init(box){
+  const K=(k,Z,f)=>w=>phRe(0,24,360,140,'#eef3f7',' rx="8"')+phRe(18,34,324,120,'#fff',' rx="8" stroke="#95a5a6" stroke-width="1.6"')+phRe(18,34,324,24,f||'#34495e',' rx="8"')+phRe(18,48,324,10,f||'#34495e')+puTx(30,51,k,{s:13.5,a:'start',c:'#fff'})+Z.map((z,i)=>puTx(30,82+i*21,z,{s:i?14:15,a:'start',b:!i})).join('');
+  const Q=(b,r,t)=>[b,'Was hältst du davon?',['glaubwürdig','Vorsicht!'],r,t];
+  puQuiz(box,{h:172,R:[Q(K('Universität, Presse',['Neue Atomkernuhr läuft 24 Stunden','Veröffentlicht in einer Fachzeitschrift,','eine zweite Gruppe hat Ähnliches gemessen.']),0,'Name, Fachzeitschrift, zweite Gruppe: So soll es sein.'),
+    Q(K('ANZEIGE',['Quanten-Armband heilt alles!','Nur heute 49,90 € statt 199 €.','„Seither bin ich nie mehr müde.“ (Petra K.)'],'#c0392b'),1,'Jemand will etwas verkaufen, und das schlaue Wort „Quanten“ soll Eindruck machen.'),
+    Q(K('Video, 2 Millionen Aufrufe',['Motor läuft ewig, ganz ohne Energie','Der Erfinder zeigt ihn nur von vorne.','„Die Industrie verschweigt ihn!“'],'#7d3c98'),1,'Energie kann man nicht aus nichts machen. Viele Aufrufe sind kein Beweis.'),
+    Q(K('Forschungsinstitut',['Neue Batterie hält doppelt so lang','Getestet: 12 kleine Zellen.','„Bis zum Handy dauert es noch Jahre.“']),0,'Wer sagt, was er noch nicht weiß, ist meist glaubwürdig.'),
+    Q(K('Kettennachricht',['Morgen verdunkelt sich die Erde 6 Tage!','Das sagt „ein Forscher der NASA“.','Bitte sofort an 10 Leute weiterschicken!'],'#1e8449'),1,'Kein Name, Zeitdruck, Weiterschicken: drei Warnzeichen. Auf der Seite der NASA steht davon nichts.'),
+    Q(K('Wetterdienst',['Satelliten messen: Das Meer steigt','4 bis 5 mm im Jahr, seit 1993 gemessen.','Alle Daten stehen frei im Internet.']),0,'Gemessen über viele Jahre, und jeder darf nachrechnen.')]})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};

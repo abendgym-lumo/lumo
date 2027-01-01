@@ -256,8 +256,8 @@ T('Wer kann was tun?', """**Klimaschutz passiert auf drei Ebenen.** Findet zu je
 
 | Ebene | Beispiel | Wer ent­scheidet? |
 | Familie | [[+]] Rad statt Auto, weniger Fleisch | [[+]] wir |
-| Gemeinde, Land | [[+]] Radwege, mehr Busse, Schule mit Solar­dach | [[+]] Gemeinde­rat, Landtag |
-| Welt | [[+]] Pariser Abkommen: deutlich unter 2 °C bleiben | [[+]] die Staaten |""")
+| Ge­meinde, Land | [[+]] Radwege, mehr Busse, Solar­dach | [[+]] Politik vor Ort |
+| Welt | [[+]] Vertrag von Paris: unter 2 °C bleiben | [[+]] die Staaten |""")
 
 T('Forschen: Mein Tag in CO₂', """**Schreib einen ganz normalen Tag auf.** Ein Auto verursacht rund 140 g je Kilometer und Person, die Bahn 3 g, ein Linienbus 40 g, das Rad 0 g.
 
