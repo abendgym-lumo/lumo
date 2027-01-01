@@ -9989,7 +9989,7 @@
   "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Integral",
-  "beschr": "Stammfunktion, bestimmtes Integral, Flächen, Integral einer Änderungsrate im Kontext (AN 3.1, AN 4.1 bis 4.3).",
+  "beschr": "Stammfunktion, bestimmtes Integral, Flächen, Integral als verallgemeinertes Produkt (AN 3.1, AN 4.1 bis 4.3).",
   "schritte": [
    {
     "typ": "text",
@@ -10061,7 +10061,7 @@
    {
     "typ": "text",
     "titel": "Integral im Kontext",
-    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n[[Klick]]\n\n> **Das Integral als verallgemeinertes Produkt**\n> Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.\n> | Größe | konstant | veränderlich |\n> | Weg in m | s = v · t | s = [[∫ a bis b]] v(t) dt |\n> | Energie in kWh | E = P · t | E = [[∫ a bis b]] P(t) dt |\n> | Arbeit in J | W = F · s | W = [[∫ a bis b]] F(s) ds |\n> | Volumen in cm³ | V = A · h | V = [[∫ a bis b]] A(x) dx |\n> | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |\n\n> **Mittelwert von f im Intervall [a; b]**\n> ~~\n> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.\n> ~~\n> [[Skizze m8-mittel]]\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
+    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n[[Klick]]\n\n> **Das Integral als verallgemeinertes Produkt**\n> Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.\n> | Größe | konstant | veränderlich |\n> | Weg | s = v · t | s = [[∫ a bis b]] v(t) dt |\n> | Energie | E = P · t | E = [[∫ a bis b]] P(t) dt |\n> | Arbeit | W = F · s | W = [[∫ a bis b]] F(s) ds |\n> | Volumen | V = A · h | V = [[∫ a bis b]] A(x) dx |\n> | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |\n\n> **Mittelwert von f im Intervall [a; b]**\n> ~~\n> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.\n> ~~\n> [[Skizze m8-mittel]]\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
     "graphs": [
      {
       "kl": "radweg",

@@ -1507,10 +1507,10 @@ Das Rad fährt in den ersten 5 Sekunden 25 m weit.
 > **Das Integral als verallgemeinertes Produkt**
 > Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.
 > | Größe | konstant | veränderlich |
-> | Weg in m | s = v · t | s = [[∫ a bis b]] v(t) dt |
-> | Energie in kWh | E = P · t | E = [[∫ a bis b]] P(t) dt |
-> | Arbeit in J | W = F · s | W = [[∫ a bis b]] F(s) ds |
-> | Volumen in cm³ | V = A · h | V = [[∫ a bis b]] A(x) dx |
+> | Weg | s = v · t | s = [[∫ a bis b]] v(t) dt |
+> | Energie | E = P · t | E = [[∫ a bis b]] P(t) dt |
+> | Arbeit | W = F · s | W = [[∫ a bis b]] F(s) ds |
+> | Volumen | V = A · h | V = [[∫ a bis b]] A(x) dx |
 > | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |
 
 > **Mittelwert von f im Intervall [a; b]**
@@ -1538,7 +1538,7 @@ Nach 6 Sekunden.
 A('Anwenden: Integral deuten', ['m8-an-int-schnee'])
 A(MT, ['m8-an-mt-int-2aus5', 'm8-an-mt-t2-solar'])
 PFAD('integral', 'Integral',
-     'Stammfunktion, bestimmtes Integral, Flächen, Integral einer Änderungsrate im Kontext (AN 3.1, AN 4.1 bis 4.3).',
+     'Stammfunktion, bestimmtes Integral, Flächen, Integral als verallgemeinertes Produkt (AN 3.1, AN 4.1 bis 4.3).',
      ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-int-param', 'm8-an-pk-int-param',
       'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=10, pkv=4)
 
