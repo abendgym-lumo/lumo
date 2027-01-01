@@ -1216,7 +1216,8 @@ Nach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab.""")
 T('Weg, Geschwindigkeit, Beschleunigung', """> **Weg, Geschwindigkeit, Beschleunigung**
 > [[Bild m8-sva]]
 > **Weg im Intervall [a; b]:**
-> ~ [[∫ a bis b]] v(t) dt = s(b) − s(a)
+> ~ s[[_ a bis b]] = [[∫ a bis b]] v(t) dt
+> ~ = s(b) − s(a)
 
 s(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**
 

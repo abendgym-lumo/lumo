@@ -9889,7 +9889,7 @@
    {
     "typ": "text",
     "titel": "Weg, Geschwindigkeit, Beschleunigung",
-    "text": "> **Weg, Geschwindigkeit, Beschleunigung**\n> [[Bild m8-sva]]\n> **Weg im Intervall [a; b]:**\n> ~ [[∫ a bis b]] v(t) dt = s(b) − s(a)\n\ns(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**\n\n| Ausdruck | [[+]] Bedeutung |\n| s(10) − s(4) | Weg zwischen t = 4 und t = 10 in m |\n| [[s(10) − s(4) | 6]] | mittlere Geschwindigkeit in m/s |\n| [[1 | 6]] · [[∫ 4 bis 10]] v(t) dt | auch mittlere Geschwindigkeit in m/s (Weg durch Zeit) |\n| s′(4) | momentane Geschwindigkeit nach 4 s in m/s |\n| s″(4) | Beschleunigung nach 4 s in m/s² |"
+    "text": "> **Weg, Geschwindigkeit, Beschleunigung**\n> [[Bild m8-sva]]\n> **Weg im Intervall [a; b]:**\n> ~> s[[_ a bis b]] = [[∫ a bis b]] v(t) dt\n> ~ = s(b) − s(a)\n\ns(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**\n\n| Ausdruck | [[+]] Bedeutung |\n| s(10) − s(4) | Weg zwischen t = 4 und t = 10 in m |\n| [[s(10) − s(4) | 6]] | mittlere Geschwindigkeit in m/s |\n| [[1 | 6]] · [[∫ 4 bis 10]] v(t) dt | auch mittlere Geschwindigkeit in m/s (Weg durch Zeit) |\n| s′(4) | momentane Geschwindigkeit nach 4 s in m/s |\n| s″(4) | Beschleunigung nach 4 s in m/s² |"
    },
    {
     "typ": "aufgaben",
