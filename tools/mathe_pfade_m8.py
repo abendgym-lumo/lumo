@@ -1201,7 +1201,7 @@ Steigung der **Tangente**
 
 > **Ableitung: momentane Änderungsrate, Differenzialquotient**
 > ~ f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
-> ~ f′(a) = [[lim Δx → 0]] [[Δf | Δx]]
+> ~ = [[lim Δx → 0]] [[Δf | Δx]]
 > Rückt b immer näher an a, wird aus der Sekante die Tangente.
 > **Einheit von f′:** Einheit von f pro Einheit von x
 
@@ -1451,7 +1451,7 @@ Nein. Mit Technologie:
 **Flächeninhalt:**
 
 ~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx
-~ A = [[2 | 3]] + [[4 | 3]] = 2
+~ = [[2 | 3]] + [[4 | 3]] = 2
 
 Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.
 
