@@ -9797,7 +9797,7 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 10,
+  "v": 11,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).",
@@ -9884,12 +9884,12 @@
    {
     "typ": "text",
     "titel": "Mittlere und momentane Änderungsrate",
-    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung: momentane Änderungsrate, Differenzialquotient**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
+    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung: momentane Änderungsrate, Differenzialquotient**\n> ~ f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n> ~ f′(a) = [[lim Δx → 0]] [[Δf | Δx]]\n> Rückt b immer näher an a, wird aus der Sekante die Tangente.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
    },
    {
     "typ": "text",
     "titel": "Weg, Geschwindigkeit, Beschleunigung",
-    "text": "> **Weg, Geschwindigkeit, Beschleunigung**\n> ~ v(t) = s′(t)\n> ~ a(t) = v′(t) = s″(t)\n> Ableiten führt vom Weg zur Geschwindigkeit und zur Beschleunigung, Integrieren wieder zurück.\n\ns(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**\n\n| Ausdruck | [[+]] Bedeutung |\n| s(10) − s(4) | Weg zwischen t = 4 und t = 10 in m |\n| [[s(10) − s(4) | 6]] | mittlere Geschwindigkeit in m/s |\n| s′(4) | momentane Geschwindigkeit nach 4 s in m/s |\n| s″(4) | Beschleunigung nach 4 s in m/s² |"
+    "text": "> **Weg, Geschwindigkeit, Beschleunigung**\n> [[Bild m8-sva]]\n> **Weg im Intervall [a; b]:**\n> ~ [[∫ a bis b]] v(t) dt = s(b) − s(a)\n\ns(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**\n\n| Ausdruck | [[+]] Bedeutung |\n| s(10) − s(4) | Weg zwischen t = 4 und t = 10 in m |\n| [[s(10) − s(4) | 6]] | mittlere Geschwindigkeit in m/s |\n| [[1 | 6]] · [[∫ 4 bis 10]] v(t) dt | auch mittlere Geschwindigkeit in m/s (Weg durch Zeit) |\n| s′(4) | momentane Geschwindigkeit nach 4 s in m/s |\n| s″(4) | Beschleunigung nach 4 s in m/s² |"
    },
    {
     "typ": "aufgaben",
@@ -9925,7 +9925,7 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Krümmung, Extrem- und Wendepunkte, Graph von f und f′, Funktionen aus Eigenschaften (AN 3.2, AN 3.3).",
@@ -9933,24 +9933,24 @@
    {
     "typ": "text",
     "titel": "Monotonie und Krümmung",
-    "text": "**Was verraten f′ und f″ über den Wanderweg f(x) = −25x³ + 150x²?**\n\n[[Bild kd-weg]]\n\n[[Klick]]\n\n> **Monotonie und Krümmung**\n> | Vorzeichen | Graph von f |\n> | f′(x) > 0 | steigt |\n> | f′(x) < 0 | fällt |\n> | f″(x) > 0 | linksgekrümmt (positiv) |\n> | f″(x) < 0 | rechtsgekrümmt (negativ) |"
+    "text": "**Was verraten f′ und f″ über den Wanderweg f(x) = −25x³ + 150x²?**\n\n[[Bild kd-weg]]\n\n[[Klick]]\n\n> **Monotonie und Krümmung**\n> | Vorzeichen | Graph von f | Zeichnung |\n> | f′(x) > 0 | steigt | [[Skizze m8-fo-steigt]] |\n> | f′(x) < 0 | fällt | [[Skizze m8-fo-faellt]] |\n> | f″(x) > 0 | links­gekrümmt (positiv) | [[Skizze m8-fo-links]] |\n> | f″(x) < 0 | rechts­gekrümmt (negativ) | [[Skizze m8-fo-rechts]] |"
    },
    {
     "typ": "text",
     "titel": "Besondere Punkte berechnen",
-    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung |\n> | Hochpunkt | f′(x) = 0 und f″(x) < 0 |\n> | Tiefpunkt | f′(x) = 0 und f″(x) > 0 |\n> | Wendepunkt | f″(x) = 0, Vorzeichen­wechsel von f″ |\n> | Sattelpunkt | Wendepunkt mit f′(x) = 0 |\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: besondere Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |\n> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |\n> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |"
+    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung | Zeichnung |\n> | Hochpunkt | f′(x) = 0, f″(x) < 0 | [[Skizze m8-fo-hoch]] |\n> | Tiefpunkt | f′(x) = 0, f″(x) > 0 | [[Skizze m8-fo-tief]] |\n> | Wende­punkt | f″(x) = 0, f″ wechselt das Vorzeichen | [[Skizze m8-fo-wende]] |\n> | Sattel­punkt | Wendepunkt mit f′(x) = 0 | [[Skizze m8-fo-sattel]] |\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: besondere Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |\n> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |\n> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Bedingungen lesen",
     "aufgaben": [
-     "m8-an-max-2aus5"
+     "m8-an-poly3-punkte"
     ]
    },
    {
     "typ": "text",
     "titel": "Der Graph von f und der Graph von f′",
-    "text": "**Was ist f′ dort, wo f einen Hochpunkt hat?**\n\n[[Animation ableitung-kub]]\n\n[[Klick]]\n\nDort hat f′ eine Nullstelle: Die Tangente ist waagrecht.\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle rücken beim Ableiten um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | |\n> | f′ | | **N** | **E** | **W** |\n> f steigt, wo f′ > 0 ist. f fällt, wo f′ < 0 ist.\n> Wechselt f′ von + nach −, hat f ein Maximum, von − nach + ein Minimum.\n\n**Matura-Tipp:** Zuerst nachsehen, welcher Graph abgebildet ist, der von f oder der von f′."
+    "text": "**Was ist f′ dort, wo f einen Hochpunkt hat?**\n\n[[Bild m8-new]]\n\n[[Klick]]\n\nDort hat f′ eine Nullstelle: Die Tangente ist waagrecht.\n\n> **Der NEW-Trick**\n> **N**ullstelle, **E**xtremstelle, **W**endestelle rücken beim Ableiten um einen Platz nach rechts.\n> | f | **N** | **E** | **W** | |\n> | f′ | | **N** | **E** | **W** |\n> f steigt, wo f′ > 0 ist. f fällt, wo f′ < 0 ist.\n> Wechselt f′ von + nach −, hat f ein Maximum, von − nach + ein Minimum.\n\n**Matura-Tipp:** Zuerst nachsehen, welcher Graph abgebildet ist, der von f oder der von f′."
    },
    {
     "typ": "aufgaben",
@@ -9962,13 +9962,14 @@
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "**Welche Gleichung steckt in jeder Angabe?**\n\n| Angabe | [[+]] Gleichung |\n| Der Graph geht durch P = (1 | 3). | f(1) = 3 |\n| Bei x = 2 ist ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 4 ist ein Wendepunkt. | f″(4) = 0 |\n| Die Tangente bei x = 5 hat die Steigung −2. | f′(5) = −2 |\n| H = (6 | 7) ist ein Hochpunkt. | f(6) = 7 und f′(6) = 0 |\n\n[[Klick]]\n\n> **Funktion aus Eigenschaften**\n> So viele Gleichungen aufstellen, wie es Koeffizienten gibt.\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = 1 ⇒ c = 1\n~ II: f(2) = 5 ⇒ 4a + 2b + c = 5\n~ III: f′(2) = 0 ⇒ 4a + b = 0\n\nDie Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.\n\n[[Klick]]\n\n> **Technologie: Funktion aus Eigenschaften**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |\n> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |"
+    "text": "> **Eigenschaften und Gleichungen**\n> | Eigenschaft von f | Gleichung |\n> | Der Graph geht durch P = (a | b). | f(a) = b |\n> | a ist eine Extremstelle. | f′(a) = 0 |\n> | a ist eine Wendestelle. | f″(a) = 0 |\n> | Die Tangente bei a hat die Steigung k. | f′(a) = k |\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten. So viele Gleichungen braucht man.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = 1 ⇒ c = 1\n~ II: f(2) = 5 ⇒ 4a + 2b + 1 = 5\n~ III: f′(2) = 0 ⇒ 4a + b = 0\n\n[[Klick]]\n\n~ II: 4a + 2b = 4\n~ III: 4a + b = 0\n~ II − III: b = 4\n\nb = 4 in III ergibt a = −1, also f(x) = −x² + 4x + 1.\n\n[[Klick]]\n\n> **Technologie: Funktion aus Eigenschaften**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |\n> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |"
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Bedingungen aufstellen",
     "aufgaben": [
-     "m8-an-bed-zuord"
+     "m8-an-bed-zuord",
+     "m8-an-wp-aufstellen"
     ]
    },
    {

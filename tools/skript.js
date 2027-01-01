@@ -346,6 +346,11 @@ function skSymbole(b) {
     n.replaceWith(...n.data.split(Z).filter(x => x).map(x => { if (!Z.test(x)) return x; const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); t.setAttribute('font-weight', '400'); t.textContent = x; return t; }));
   });
 }
+/* Zeichnungen, die sich in Lumo beim Anklicken bewegen, bekommen ein ▶ in der Ecke (erklärt unter dem Titel); ohne eigene Zeile, damit sich die Seiten nicht verschieben */
+function skKlick(b) {
+  if (typeof KLICK === 'undefined') return;
+  b.querySelectorAll('.graph.bild[data-bild],.graph[data-klg]').forEach(e => { const n = e.dataset.klg || BILDER[e.dataset.bild]?.kl; if (n && KLICK[n] && !e.querySelector('.sk-kl')) e.insertAdjacentHTML('beforeend', '<span class="sk-kl">▶</span>'); });
+}
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
   const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
@@ -430,7 +435,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skSymbole(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

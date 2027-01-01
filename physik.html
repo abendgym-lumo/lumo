@@ -637,6 +637,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .graph svg[aria-label^="Zahlenmengen als ineinander"] text{font-size:14.5px}
 #skBlatt .sk-e .graph.gneben:has(+.scroll tr:nth-child(9)>td:nth-child(3)){width:calc(60mm*var(--skb,1))}
 #skBlatt .sk-e .graph.gneben+.scroll:has(tr:nth-child(9)) :is(th:nth-child(1),td:nth-child(3)){white-space:nowrap}
+/* ▶ an Zeichnungen mit Animation */#skBlatt .graph:has(>.sk-kl){position:relative}#skBlatt .sk-kl{position:absolute;right:0;top:0;font-size:9pt;line-height:1;color:#1f5fa8}
+/* M8 10.4: Pfeildiagramm links, Formel rechts daneben */#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"]){display:grid;grid-template-columns:98mm 1fr;grid-template-rows:auto auto 1fr;column-gap:6mm;align-items:start}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>*{grid-column:2}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>:first-child{grid-column:1/-1}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>.graph{grid-area:2/1/4/2;width:98mm;max-width:none;margin:0}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -13667,6 +13669,50 @@ function m8Damm(){const A=[18,160],B=[322,160],C=[226,56],D=[114,56],t=(x,y,n,c)
 BILDER['m8-carport']={w:326,h:238,alt:'Querschnitt eines Carports als Viereck. Unten der waagrechte Boden a, links die kürzere Wand b, rechts die längere Wand d, beide senkrecht auf den Boden. Oben das schräge Dach c. Der Winkel φ liegt oben rechts zwischen der Wand d und dem Dach c.',svg:()=>m8Carport()};
 BILDER['m8-damm']={w:340,h:194,alt:'Querschnitt eines Damms als symmetrisches Trapez. Unten die Breite a, oben die Breite b, in der Mitte strichliert die Höhe h. Der Winkel φ liegt unten links zwischen Boden und Böschung.',svg:()=>m8Damm()};
 /* patch609 Ende */
+/* patch611 Anfang */
+function m8Ku(n){const B=LF_B,R=LF_R,S='#8e24aa',W=104,H=54,ku=(f,c,a,b)=>{let p='';for(let i=0;i<=40;i++){const t=(a||0)+((b??1)-(a||0))*i/40;p+=(i?'L':'M')+f1(10+84*t)+','+f1(H-8-38*f(t))}return`<path d="${p}" fill="none" stroke="${c||B}" stroke-width="3" stroke-linecap="round"/>`},
+    pk=(t,y)=>`<circle cx="${f1(10+84*t)}" cy="${f1(H-8-38*y)}" r="4.6" fill="${R}"/>`,wa=(t,y)=>svgL(10+84*t-22,H-8-38*y,10+84*t+22,H-8-38*y,R,2);
+  const s3=t=>.5+4*(t-.5)**3,wp=t=>3*t*t-2*t*t*t;
+  return n==='steigt'?ku(t=>t*.55+.45*t*t):n==='faellt'?ku(t=>1-t*.55-.45*t*t):n==='links'?ku(t=>4*(t-.5)**2):n==='rechts'?ku(t=>1-4*(t-.5)**2):n==='hoch'?ku(t=>.95-3.6*(t-.5)**2)+wa(.5,.95)+pk(.5,.95):n==='tief'?ku(t=>.05+3.6*(t-.5)**2)+wa(.5,.05)+pk(.5,.05):n==='wende'?ku(wp)+pk(.5,.5):ku(s3)+wa(.5,.5)+pk(.5,.5)}
+{const e=(n,alt)=>BILDER['m8-fo-'+n]={w:104,h:54,mw:150,alt:'Formelskizze: '+alt,svg:()=>m8Ku(n)};
+ e('steigt','Der Graph steigt.');e('faellt','Der Graph fällt.');e('links','Der Graph ist linksgekrümmt, offen nach oben.');e('rechts','Der Graph ist rechtsgekrümmt, offen nach unten.');
+ e('hoch','Hochpunkt mit waagrechter Tangente.');e('tief','Tiefpunkt mit waagrechter Tangente.');e('wende','Wendepunkt zwischen Linkskrümmung und Rechtskrümmung.');e('sattel','Sattelpunkt: Wendepunkt mit waagrechter Tangente.')}
+/* f über f′: x = null fertige Zeichnung, sonst wandert die Tangente und f′ entsteht */
+function m8New(x,halt){const W=336,X=v=>150+v*66,Y=v=>92-v*26,Z=v=>262-v*13,f=v=>v**3-3*v,g=v=>3*v*v-3,cf=LF_B,cg=LF_R,ce='#b85c00',L=-2.02,R=2.02;let s='';
+  const ku=(h,T,a,b,c,w,d)=>{let p='';for(let i=0;i<=80;i++){const t=a+(b-a)*i/80;p+=(i?'L':'M')+f1(X(t))+','+f1(T(h(t)))}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`},
+    ach=(y0,o,u)=>exPfeil(8,y0,W-14,y0,'#333',1.4)+exPfeil(X(0),u,X(0),o,'#333',1.4)+abT(W-20,y0+19,'x',{s:15,a:'end'});
+  s+=ach(Y(0),22,160)+ach(Z(0),186,322);
+  for(const a of[-1,1])s+=svgL(X(a),Y(f(a)),X(a),Z(g(a)),'#8a8a8a',1.4,'4 4');
+  s+=ku(f,Y,L,R,cf,3)+abT(X(2.02)+8,Y(1.9),'f',{s:18,a:'start',c:cf});
+  s+=x==null?ku(g,Z,-1.72,1.72,cg,3):ku(g,Z,-1.72,1.72,'#e9b9b3',2,'5 4')+(x>-1.72?ku(g,Z,-1.72,Math.min(x,1.72),cg,3):'');
+  s+=abT(X(1.72)+8,Z(5),'f′',{s:18,a:'start',c:cg});
+  const P=(a,y,t,dx,dy,c)=>`<circle cx="${f1(X(a))}" cy="${f1(y)}" r="5" fill="${c}"/>`+abT(X(a)+dx,y+dy,t,{s:17,c});
+  s+=P(-1,Y(2),'E',0,-11,ce)+P(0,Y(0),'W',13,-9,ce)+P(1,Y(-2),'E',0,23,ce)+P(-1,Z(0),'N',-12,-9,ce)+P(0,Z(-3),'E',13,18,ce)+P(1,Z(0),'N',13,-9,ce);
+  if(x!=null){const m=g(x)*26/66,l=44/Math.hypot(1,m),px=X(x),py=Y(f(x)),c=Math.abs(g(x))<.05?'#222':g(x)>0?LF_G:LF_R;
+    s+=svgL(px-l,py+m*l,px+l,py-m*l,c,3.6)+`<circle cx="${f1(px)}" cy="${f1(py)}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;if(Math.abs(x)<=1.72)s+=svgL(px,Z(0),px,Z(g(x)),c,3)+`<circle cx="${f1(px)}" cy="${f1(Z(g(x)))}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/>`}
+  return s}
+{const w=klWeg([[-1.7,300,1300],[-1,900,1300],[0,900,1300],[1,900,1000],[1.7,500]]);
+ KLICK.neu={unter:'Die Steigung der Tangente oben ist der Funktionswert unten.',ges:w.ges,halte:w.halte,bild(ms){const q=w.f(ms);return m8New(q.v,q.halt)}};
+ BILDER['m8-new']={w:336,h:330,mw:340,alt:'Oben der Graph von f mit Hochpunkt, Wendepunkt und Tiefpunkt, darunter der Graph von f′. Unter den Extremstellen E von f liegen die Nullstellen N von f′, unter der Wendestelle W von f liegt die Extremstelle E von f′.',svg:()=>m8New(null),kl:'neu'}}
+/* LP 10 (20:44): „roten Punkt gegen a bewegen und dann springt Sekante in Tangente“; (20:45) Differenzialquotient mit b → a */
+function m8Tang(q){const X=x=>58+x*50,Y=y=>236-y*40,f=x=>.6+.22*x*x,a=1.4,fa=f(a),V='#8e24aa',ge=(m,x0,x1,c,w,d)=>svgL(X(x0),Y(fa+m*(x0-a)),X(x1),Y(fa+m*(x1-a)),c,w,d),steil=q=>.22*(q+a),da=q-a<.02;let s=
+   exPfeil(58,236,320,236,'#333',1.5)+exPfeil(58,236,58,14,'#333',1.5)+abT(318,256,'x',{s:15,a:'end'})+abT(66,22,'f(x)',{s:15,a:'start'})+svgL(X(a),236,X(a),Y(fa),'#999',1,'4 4')+svgL(58,Y(fa),X(a),Y(fa),'#999',1,'4 4')+abT(X(a),256,'a',{s:15})+abT(51,Y(fa)+5,'f(a)',{s:14,a:'end'});
+  const B=(q,t)=>svgL(X(q),236,X(q),Y(f(q)),'#999',1,'4 4')+(t?abT(X(q),256,'b',{s:15,c:LF_R}):''),ku=()=>exKurve(X,Y,f,0,4.4,0,6,LF_B,3),pk=q=>abPkt(X(q),Y(f(q)),LF_R,5);
+  if(q==null)return s+B(3.9,1)+exPfeil(X(3.9)-11,251,X(a)+13,251,LF_R,1.6)+[3.9,2.7].map(q=>ge(steil(q),.95,q+.35,LF_R,1.6,'6 5')).join('')+ge(.44*a,.1,4.7,V,2.8)+ku()+pk(3.9)+pk(2.7)+abPkt(X(a),Y(fa),'#222',5.5)+abT(X(3.55),Y(fa+1.33)+26,'Tangente',{s:14,a:'start',c:V})+abT(X(2.6),Y(3.5),'Sekanten',{s:14,a:'end',c:LF_R});
+  if(da)return s+ge(.44*a,.1,4.7,V,3.6)+ku()+abPkt(X(a),Y(fa),'#222',5.5)+abT(X(3.55),Y(fa+1.33)+26,'Tangente',{s:16,a:'start',c:V});
+  s+=B(q,q-a>.28)+ge(steil(q),.3,Math.min(4.6,q+1),LF_R,2.4,'7 5')+svgL(X(a),Y(fa),X(q),Y(fa),LF_G,2.4)+svgL(X(q),Y(fa),X(q),Y(f(q)),LF_G,2.4)+ku();
+  if(q-a>1)s+=abT((X(a)+X(q))/2,Y(fa)+19,'b − a',{s:14,c:LF_G});if(q>3)s+=abT(X(q)+7,(Y(fa)+Y(f(q)))/2+5,'f(b) − f(a)',{s:14,a:'start',c:LF_G});
+  return s+abT(X(2.1),Y(2.9),'Sekante',{s:16,a:'end',c:LF_R})+pk(q)+abPkt(X(a),Y(fa),'#222',5.5)}
+{const w=klWeg([[3.9,800,3000],[1.62,350,120],[1.4,2200]]);
+ KLICK.tangente={unter:'b rückt zu a, die Sekante wird zur Tangente.',ges:w.ges,halte:w.halte,bild(ms){return m8Tang(w.f(ms).v)}};
+ BILDER['m8-tangente']={w:344,h:262,neben:true,alt:'Der Graph von f mit zwei rot gestrichelten Sekanten durch den Punkt (a | f(a)). Die Stelle b rückt zu a, die Sekanten nähern sich der violetten Tangente.',svg:()=>m8Tang(null),kl:'tangente'}}
+/* LP 10 (20:46): „mit Pfeildiagramm veranschaulichen ... auch gleich mit Umkehrung integrieren“, allgemeine Fassung von umkehrung (M7) */
+BILDER['m8-sva']={w:376,h:170,mw:480,alt:'Pfeildiagramm mit drei Kästchen: Weg s(t) in m, Geschwindigkeit v(t) = s′(t) in m/s, Beschleunigung a(t) = v′(t) = s″(t) in m/s². Oben führen blaue Pfeile „ableiten“ nach rechts, unten grüne Pfeile „integrieren“ zurück nach links.',svg(){let s='';
+  const B=(x,z)=>{s+=`<rect x="${x-58}" y="44" width="116" height="82" rx="10" fill="#fff" stroke="#1c2833" stroke-width="1.8"/>`;const y0=44+(82-z.length*18)/2+13.5;z.forEach((t,i)=>s+=abT(x,y0+i*18,t,{s:i?13:17,c:i?'#333':'#1c2833'}))},
+    pf=(x1,x2,y,c,k,t)=>{const d=x2>x1?1:-1,ym=y+k*30;s+=`<path d="M${x1} ${y} Q${(x1+x2)/2} ${ym} ${x2-d*5} ${y+k*4}" fill="none" stroke="${c}" stroke-width="2.6"/><polygon points="${x2},${y} ${x2-d*12},${y+k*1} ${x2-d*6},${y+k*11}" fill="${c}"/>`+abT((x1+x2)/2,k<0?ym+9:ym+3,t,{s:15,c})};
+  B(62,['s(t)','Weg','in m']);B(188,['v(t)','= s′(t)','Geschwindigkeit','in m/s']);B(314,['a(t)','= v′(t) = s″(t)','Beschleunigung','in m/s²']);
+  pf(76,174,41,LF_B,-1,'ableiten');pf(202,300,41,LF_B,-1,'ableiten');pf(174,76,129,LF_G,1,'integrieren');pf(300,202,129,LF_G,1,'integrieren');return s.replace(/<text([^>]*?) font-size="([\d.]+)(?:px)?"/g,'<text$1 style="font-size:$2px"')}};
+/* patch611 Ende */
 function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -14832,7 +14878,6 @@ const SK_FOTO = {
   'nv8-glocke': { neben: true, sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { neben: true, k: 'links von a', sl: [498], t: 'Mehlpackungen mit μ = 500 g und σ = 4 g. Grün: die Fläche links von a = 498 g.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
-  'ableitung-kub': { neben: true, k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
@@ -15245,6 +15290,11 @@ function skSymbole(b) {
     n.replaceWith(...n.data.split(Z).filter(x => x).map(x => { if (!Z.test(x)) return x; const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); t.setAttribute('font-weight', '400'); t.textContent = x; return t; }));
   });
 }
+/* Zeichnungen, die sich in Lumo beim Anklicken bewegen, bekommen ein ▶ in der Ecke (erklärt unter dem Titel); ohne eigene Zeile, damit sich die Seiten nicht verschieben */
+function skKlick(b) {
+  if (typeof KLICK === 'undefined') return;
+  b.querySelectorAll('.graph.bild[data-bild],.graph[data-klg]').forEach(e => { const n = e.dataset.klg || BILDER[e.dataset.bild]?.kl; if (n && KLICK[n] && !e.querySelector('.sk-kl')) e.insertAdjacentHTML('beforeend', '<span class="sk-kl">▶</span>'); });
+}
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
   const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
@@ -15329,7 +15379,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skSymbole(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

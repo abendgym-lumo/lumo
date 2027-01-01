@@ -1200,8 +1200,9 @@ Steigung der **Tangente**
 [[/Spalten]]
 
 > **Ableitung: momentane Änderungsrate, Differenzialquotient**
-> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]
-> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.
+> ~ f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
+> ~ f′(a) = [[lim Δx → 0]] [[Δf | Δx]]
+> Rückt b immer näher an a, wird aus der Sekante die Tangente.
 > **Einheit von f′:** Einheit von f pro Einheit von x
 
 [[Klick]]
@@ -1213,15 +1214,16 @@ K(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeu
 Nach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab.""")
 
 T('Weg, Geschwindigkeit, Beschleunigung', """> **Weg, Geschwindigkeit, Beschleunigung**
-> ~ v(t) = s′(t)
-> ~ a(t) = v′(t) = s″(t)
-> Ableiten führt vom Weg zur Geschwindigkeit und zur Beschleunigung, Integrieren wieder zurück.
+> [[Bild m8-sva]]
+> **Weg im Intervall [a; b]:**
+> ~ [[∫ a bis b]] v(t) dt = s(b) − s(a)
 
 s(t) ist der Weg in Metern, t die Zeit in Sekunden. **Was geben die Ausdrücke an?**
 
 | Ausdruck | [[+]] Bedeutung |
 | s(10) − s(4) | Weg zwischen t = 4 und t = 10 in m |
 | [[s(10) − s(4) | 6]] | mittlere Geschwindigkeit in m/s |
+| [[1 | 6]] · [[∫ 4 bis 10]] v(t) dt | auch mittlere Geschwindigkeit in m/s (Weg durch Zeit) |
 | s′(4) | momentane Geschwindigkeit nach 4 s in m/s |
 | s″(4) | Beschleunigung nach 4 s in m/s² |""")
 
@@ -1264,7 +1266,7 @@ A(MT, ['m8-an-mt-dq-grenze', 'm8-an-mt-t2-oel'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).',
      ['m8-an-relativ', 'm8-an-dq-temp', 'm8-an-mt-speicher-2aus5', 'm6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-dq-param',
-      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=10, pkv=5)
+      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=11, pkv=5)
 
 # ---------------------------------------------------------------- 10 Kurvendiskussion
 T('Monotonie und Krümmung', """**Was verraten f′ und f″ über den Wanderweg f(x) = −25x³ + 150x²?**
@@ -1274,18 +1276,18 @@ T('Monotonie und Krümmung', """**Was verraten f′ und f″ über den Wanderweg
 [[Klick]]
 
 > **Monotonie und Krümmung**
-> | Vorzeichen | Graph von f |
-> | f′(x) > 0 | steigt |
-> | f′(x) < 0 | fällt |
-> | f″(x) > 0 | linksgekrümmt (positiv) |
-> | f″(x) < 0 | rechtsgekrümmt (negativ) |""")
+> | Vorzeichen | Graph von f | Zeichnung |
+> | f′(x) > 0 | steigt | [[Skizze m8-fo-steigt]] |
+> | f′(x) < 0 | fällt | [[Skizze m8-fo-faellt]] |
+> | f″(x) > 0 | links­gekrümmt (positiv) | [[Skizze m8-fo-links]] |
+> | f″(x) < 0 | rechts­gekrümmt (negativ) | [[Skizze m8-fo-rechts]] |""")
 
 T('Besondere Punkte berechnen', """> **Besondere Punkte**
-> | Punkt | Bedingung |
-> | Hochpunkt | f′(x) = 0 und f″(x) < 0 |
-> | Tiefpunkt | f′(x) = 0 und f″(x) > 0 |
-> | Wendepunkt | f″(x) = 0, Vorzeichen­wechsel von f″ |
-> | Sattelpunkt | Wendepunkt mit f′(x) = 0 |
+> | Punkt | Bedingung | Zeichnung |
+> | Hochpunkt | f′(x) = 0, f″(x) < 0 | [[Skizze m8-fo-hoch]] |
+> | Tiefpunkt | f′(x) = 0, f″(x) > 0 | [[Skizze m8-fo-tief]] |
+> | Wende­punkt | f″(x) = 0, f″ wechselt das Vorzeichen | [[Skizze m8-fo-wende]] |
+> | Sattel­punkt | Wendepunkt mit f′(x) = 0 | [[Skizze m8-fo-sattel]] |
 > Die zweite Koordinate berechnet man immer mit f.
 
 [[Klick]]
@@ -1324,11 +1326,11 @@ Dort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.
 > | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |
 > | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |""")
 
-A('Anwenden: Bedingungen lesen', ['m8-an-max-2aus5'])
+A('Anwenden: Bedingungen lesen', ['m8-an-poly3-punkte'])
 
 T('Der Graph von f und der Graph von f′', """**Was ist f′ dort, wo f einen Hochpunkt hat?**
 
-[[Animation ableitung-kub]]
+[[Bild m8-new]]
 
 [[Klick]]
 
@@ -1345,20 +1347,13 @@ Dort hat f′ eine Nullstelle: Die Tangente ist waagrecht.
 
 A('Anwenden: Vom Graphen von f′ zu f', ['m8-an-fstrich-parabel'])
 
-T('Eigenschaften in Gleichungen übersetzen', """**Welche Gleichung steckt in jeder Angabe?**
-
-| Angabe | [[+]] Gleichung |
-| Der Graph geht durch P = (1 | 3). | f(1) = 3 |
-| Bei x = 2 ist ein Extrempunkt. | f′(2) = 0 |
-| Bei x = 4 ist ein Wendepunkt. | f″(4) = 0 |
-| Die Tangente bei x = 5 hat die Steigung −2. | f′(5) = −2 |
-| H = (6 | 7) ist ein Hochpunkt. | f(6) = 7 und f′(6) = 0 |
-
-[[Klick]]
-
-> **Funktion aus Eigenschaften**
-> So viele Gleichungen aufstellen, wie es Koeffizienten gibt.
-> Ein Polynom vom Grad n hat n + 1 Koeffizienten.
+T('Eigenschaften in Gleichungen übersetzen', """> **Eigenschaften und Gleichungen**
+> | Eigenschaft von f | Gleichung |
+> | Der Graph geht durch P = (a | b). | f(a) = b |
+> | a ist eine Extremstelle. | f′(a) = 0 |
+> | a ist eine Wendestelle. | f″(a) = 0 |
+> | Die Tangente bei a hat die Steigung k. | f′(a) = k |
+> Ein Polynom vom Grad n hat n + 1 Koeffizienten. So viele Gleichungen braucht man.
 
 [[Klick]]
 
@@ -1367,10 +1362,16 @@ T('Eigenschaften in Gleichungen übersetzen', """**Welche Gleichung steckt in je
 [[Klick]]
 
 ~ I: f(0) = 1 ⇒ c = 1
-~ II: f(2) = 5 ⇒ 4a + 2b + c = 5
+~ II: f(2) = 5 ⇒ 4a + 2b + 1 = 5
 ~ III: f′(2) = 0 ⇒ 4a + b = 0
 
-Die Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.
+[[Klick]]
+
+~ II: 4a + 2b = 4
+~ III: 4a + b = 0
+~ II − III: b = 4
+
+b = 4 in III ergibt a = −1, also f(x) = −x² + 4x + 1.
 
 [[Klick]]
 
@@ -1379,12 +1380,12 @@ Die Lösung ist a = −1, b = 4 und c = 1, also f(x) = −x² + 4x + 1.
 > | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |
 > | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |""")
 
-A('Anwenden: Bedingungen aufstellen', ['m8-an-bed-zuord'])
+A('Anwenden: Bedingungen aufstellen', ['m8-an-bed-zuord', 'm8-an-wp-aufstellen'])
 A(MT, ['m8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Krümmung, Extrem- und Wendepunkte, Graph von f und f′, Funktionen aus Eigenschaften (AN 3.2, AN 3.3).',
-     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm8-an-vzw-luecke', 'm8-an-stamm-graph', 'm8-an-pk-kd-param',
-      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=9, pkv=3)
+     ['m8-an-max-2aus5', 'm-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm8-an-vzw-luecke', 'm8-an-stamm-graph', 'm8-an-pk-kd-param',
+      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=10, pkv=4)
 
 # ---------------------------------------------------------------- 11 Integral
 T('Stammfunktion', """> **Stammfunktion**

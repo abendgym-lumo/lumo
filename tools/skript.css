@@ -212,3 +212,5 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .graph svg[aria-label^="Zahlenmengen als ineinander"] text{font-size:14.5px}
 #skBlatt .sk-e .graph.gneben:has(+.scroll tr:nth-child(9)>td:nth-child(3)){width:calc(60mm*var(--skb,1))}
 #skBlatt .sk-e .graph.gneben+.scroll:has(tr:nth-child(9)) :is(th:nth-child(1),td:nth-child(3)){white-space:nowrap}
+/* ▶ an Zeichnungen mit Animation */#skBlatt .graph:has(>.sk-kl){position:relative}#skBlatt .sk-kl{position:absolute;right:0;top:0;font-size:9pt;line-height:1;color:#1f5fa8}
+/* M8 10.4: Pfeildiagramm links, Formel rechts daneben */#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"]){display:grid;grid-template-columns:98mm 1fr;grid-template-rows:auto auto 1fr;column-gap:6mm;align-items:start}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>*{grid-column:2}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>:first-child{grid-column:1/-1}#skBlatt .sk-e .merke:has(>.graph svg[aria-label^="Pfeildiagramm mit drei"])>.graph{grid-area:2/1/4/2;width:98mm;max-width:none;margin:0}

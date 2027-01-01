@@ -203,11 +203,12 @@
  {
   "id": "pk-m8-kurvendiskussion",
   "m": 8,
-  "v": 3,
+  "v": 4,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Kurvendiskussion",
   "beschr": "Passt zum Lernpfad „Kurvendiskussion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-an-max-2aus5",
    "m-d-graph-achsen",
    "m8-an-hue-wende",
    "m8-an-hue-fstrich-tab",
