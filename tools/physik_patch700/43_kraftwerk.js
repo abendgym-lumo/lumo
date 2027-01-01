@@ -10,7 +10,7 @@ const PU_KW=[
   ['Atom','Kern­spaltung',['Kernspaltung','Dampf','Turbine','Generator','Netz'],[['Kernenergie',1,'#7d3c98'],['Wärme',1,'#c0392b'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'12 g','Fast kein CO₂, aber Abfall, der sehr lange strahlt.'],
   ['Biomasse','Holz',['Holz','Dampf','Turbine','Generator','Netz'],[['chemische Energie',1,'#7d6608'],['Wärme',1,'#c0392b'],['Bewegung',2,'#1f4e9e'],['Strom',1,'#c05a00']],'rund 230 g','Holz wächst nach, aber nur langsam.'],
   ['Sonne','Sonne',['Sonne','Solarzelle','Umrichter','Netz'],[['Licht',1,'#9a7d0a'],['Strom',3,'#c05a00']],'rund 45 g','Nichts dreht sich! Liefert aber nur am Tag.']];
-ANIM.pukette={unter:'Vom Kraftwerk zur Steckdose. CO₂ je Kilowattstunde mit Bau und Brennstoff, mittlere Werte (Weltklimarat).',foto:{k:['Kohle, Gas'],knopf:1,zeit:.4,neben:true,t:'Fast alle Kraftwerke drehen einen Generator. Nur die Solarzelle kommt ohne Drehen aus.'},init(box){
+ANIM.pukwkette={unter:'Vom Kraftwerk zur Steckdose. CO₂ je Kilowattstunde mit Bau und Brennstoff, mittlere Werte (Weltklimarat).',foto:{k:['Kohle, Gas'],knopf:1,zeit:.4,neben:true,t:'Fast alle Kraftwerke drehen einen Generator. Nur die Solarzelle kommt ohne Drehen aus.'},init(box){
   const art={Stausee:(x,t)=>phRe(x-32,44,40,44,'#5dade2')+puPo([[x+8,40],[x+14,40],[x+28,100],[x+8,100]],'#95a5a6','#555',1.5)+svgL(x+2,84,x+32,98,'#aed6f1',5)+phRe(x-32,88,40,12,'#7d6608'),
     Wind:(x,t)=>[0,1,2].map(i=>{const u=((t*.9+i*.33)%1)*14-7;return puPa(`M${f1(x-26+u)} ${54+i*17} q10 -8 20 0 t20 0`,0,'#5dade2',3)}).join(''),
     Feuer:(x,t)=>phRe(x-26,90,52,10,'#2c3e50',' rx="3"')+puFlam(x,90,1.15,t),Holz:(x,t)=>[0,1,2].map(i=>puKr(x-16+i*16,92,8,'#d7a86e','#6e2c00',1.6)+puKr(x-16+i*16,92,3.4,0,'#6e2c00',1)).join('')+puFlam(x,83,1,t),

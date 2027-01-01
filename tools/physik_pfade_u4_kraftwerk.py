@@ -41,7 +41,7 @@ Welche Energie wird hier in welche umgewandelt? [[+]] Bewegung der Luft in Beweg
 
 T('So wird Strom gemacht', """**Sechs Kraftwerke, fast immer dieselbe Idee. Welcher Teil kommt fast überall vor?**
 
-[[Animation pukette]]
+[[Animation pukwkette]]
 
 [[Klick]]
 

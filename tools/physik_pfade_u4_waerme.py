@@ -266,7 +266,7 @@ Ihr wollt wissen, welcher Stoff besser leitet. Was muss bei allen drei Löffeln 
 
 Vergleicht mit dem Versuch im Labor:
 
-[[Animation puleiter]]
+[[Animation puwleiter]]
 
 [[Klick]]
 

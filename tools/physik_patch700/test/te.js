@@ -17,7 +17,7 @@ const w=ms=>new Promise(r=>setTimeout(r,ms));
    if(!t.th||!t.ti||!t.text)R.push(id+': th/ti/text fehlt');if(!t.lsg)R.push(id+': lsg fehlt');
    if(t.bild&&!BILDER[t.bild])R.push(id+': Bild '+t.bild+' fehlt');
    const parts=t.typ==='teile'?t.teile:[t];
-   if(t.typ==='mc'){if(t.opts.length!==4)R.push(id+': '+t.opts.length+' Optionen');if((t.fb||[]).length!==t.opts.length)R.push(id+': fb '+(t.fb||[]).length);if(t.fb&&t.fb.slice(1).some(x=>!x))R.push(id+': fb leer bei Distraktor')}
+   if(t.typ==='mc'){if(t.opts.length!==(/-l$/.test(t.id)?3:4))R.push(id+': '+t.opts.length+' Optionen');if((t.fb||[]).length!==t.opts.length)R.push(id+': fb '+(t.fb||[]).length);if(t.fb&&t.fb.slice(1).some(x=>!x))R.push(id+': fb leer bei Distraktor')}
    if(t.typ==='zuord'){if(!t.paare||t.paare.length<3)R.push(id+': zuord '+(t.paare||[]).length)}
    if(t.typ==='luecke'){const g=t._lk.gaps;if(!g.length||g.some(q=>q.length<2))R.push(id+': Lücken '+g.map(q=>q.length).join('/'))}
    if(t.typ==='klick'){if(!t.graph)R.push(id+': klick ohne graph');if(!t.bereiche&&!t.punkte)R.push(id+': klick ohne bereiche')}

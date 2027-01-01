@@ -9,6 +9,8 @@ def rep(a, b):
     if b in s: return
     assert s.count(a) == 1, (s.count(a), a[:90]); s = s.replace(a, b)
 A = '\n'.join(f.read_text(encoding='utf-8') for f in sorted(D.glob('*.js')))
+from collections import Counter
+DO = [n for n, z in Counter(re.findall(r'^ANIM\.(\w+)=', A, re.M)).items() if z > 1]; assert not DO, ('Animation doppelt', DO)
 KA = '/* ---------- Physik Unterstufe (patch700'; EA = '/* ---------- Ende Physik Unterstufe (patch700) ---------- */\n'
 assert A.startswith(KA); A += EA
 if KA in s:

@@ -3865,6 +3865,81 @@
   ]
  },
  {
+  "id": "v-pu2-sehen-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Warum sehen wir etwas?",
+  "beschr": "Lampe, Buch, Auge: Licht muss ins Auge kommen. Mit Guckloch-Schachtel und der Frage, wer in der Nacht gesehen wird. Etwa 135 Minuten.",
+  "thema": "Sehen und Licht",
+  "leicht": "v-pu2-sehen",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Viele denken, das Auge schickt etwas aus. Lassen Sie den Lichtweg immer mit dem Finger von der Lampe über das Buch zum Auge zeigen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Der Weg des Lichts | 20 |\n| Schachtel mit Guckloch | 30 |\n| Lichtquellen, Sender und Empfänger | 20 |\n| Sichtbar in der Nacht | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schuhkarton mit zwei Löchern, kleines Spielzeug, Taschenlampe. Dazu Reflektoren, ein heller und ein dunkler Stoff.\n\n**Das glauben viele:** „Das Auge schickt einen Sehstrahl aus.“ „Im Dunkeln gewöhnen sich die Augen, dann sieht man alles.“ „Der Mond leuchtet selbst.“ Darum gehen die Pfeile in allen Zeichnungen **zum** Auge.\n\n**Hintergrund:** Das Sender-Empfänger-Modell und die Sicherheit im Straßenverkehr stehen im Lehrplan. Die Entfernungen 25 m, 40 m und 140 m nennt der ÖAMTC. 40 m ist auch ungefähr der Anhalteweg bei 50 km/h nach der Faustformel.\n\n**Fächer verbinden:** Biologie (Auge), Verkehrserziehung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Es ist ganz dunkel. Kein Licht, kein Fenster. Vor dir sitzt eine weiße Katze. Was siehst du?**\n\n| | Ich glaube |\n| A | die Katze, weil sie weiß ist |\n| B | nach einer Zeit die Umrisse |\n| C | nur ihre Augen |\n| D | gar nichts |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Sender | schickt Licht weg, zum Beispiel die Lampe |\n| der Empfänger | bekommt das Licht, zum Beispiel das Auge |\n| beleuchten | Licht auf etwas scheinen lassen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg des Lichts",
+    "text": "**Lampe, Buch, Auge. Wann sieht man das Buch?**\n\n| | Tipp darauf |\n| 1 | Schalte die Lampe ein und aus. |\n| 2 | Stell ein Brett in den Weg. |\n| 3 | Mach das Auge zu. |\n\n[[Animation pusehen]]\n\n[[Klick]]\n\n> Wir sehen etwas nur, wenn **Licht von dort in unser Auge** kommt."
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtet es selbst?",
+    "text": "**Manche Dinge machen selbst Licht. Andere werfen Licht nur zurück.**\n\n| | Macht es selbst Licht? |\n| Sonne | [[+]] ja |\n| Kerze | [[+]] ja |\n| Handy | [[+]] ja |\n| Mond | [[+]] nein |\n| Spiegel | [[+]] nein |\n\n[[Klick]]\n\n> Was selbst Licht macht, heißt **Lichtquelle**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: die Schachtel mit dem Guckloch",
+    "text": "**Ihr braucht einen Schuhkarton mit einem kleinen Loch vorne und einer Klappe oben.**\n\n| | So geht es | Was sehe ich? |\n| 1 | Legt ein Spielzeug hinein. Deckel zu! | |\n| 2 | Klappe zu: Schaut durch das Loch. | |\n| 3 | Klappe auf, Taschen­lampe hinein: Schaut noch einmal. | |\n\n[[Klick]]\n\n**Bei der Katze war D richtig.** Ohne Licht sieht man gar nichts."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-se-quelle-ein-l",
+     "pu2-se-weg-mc-l",
+     "pu2-se-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sender, Weg, Empfänger",
+    "text": "**Zum Sehen braucht man immer drei Teile.**\n\n| Sender | Weg | Empfänger |\n| Lampe | Luft | Auge |\n| Ampel | Luft | [[+]] Auge |\n| Fern­bedienung | Luft | [[+]] Fernseher |\n\n[[Klick]]\n\nFehlt ein Teil, sieht man nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Siehst du mich?",
+    "text": "**In der Nacht: Wer wird zuerst gesehen?** Wähle das Gewand und lass das Auto fahren.\n\n[[Animation pureflektor]]\n\n[[Klick]]\n\n| | Das Auto sieht dich ab |\n| dunkles Gewand | [[+]] 25 m |\n| helles Gewand | [[+]] 40 m |\n| Reflektor | [[+]] 140 m |\n\n[[Klick]]\n\n**Auftrag:** Zähl die Reflektoren auf deiner Schultasche."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-se-sender-zuord-l",
+     "pu2-se-nacht-mc-l",
+     "pu2-se-mond-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sehen | Licht kommt ins Auge. |\n> | Licht­quelle | macht selbst Licht |\n> | beleuchtet | wirft Licht zurück |\n> | Reflektor | Man sieht dich schon aus 140 m. |\n\n**Rückblick:** Zeichne eine Lampe, einen Apfel und ein Auge. Zeichne Pfeile: So läuft das Licht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-se-st-mc-l",
+     "pu2-se-st-apfel-mc-l",
+     "pu2-se-st-blick-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-lichtweg",
   "sek": 1,
   "m": 2,
@@ -3929,6 +4004,76 @@
      "pu2-li-st-mc",
      "pu2-li-st-karten-mc",
      "pu2-li-st-stern-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-lichtweg-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie Licht sich ausbreitet",
+  "beschr": "Lichtbündel, drei Karten mit Loch und das Tempo des Lichts. Dazu: Was passiert, wenn Licht auf Papier, Spiegel, Glas oder schwarzen Stoff trifft? Etwa 130 Minuten.",
+  "thema": "Sehen und Licht",
+  "leicht": "v-pu2-lichtweg",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Licht ist unsichtbar“ klingt verrückt. Zeigen Sie es mit ausgeklopftem Kreidestaub, das überzeugt mehr als jede Erklärung.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Blende und Lichtbündel | 20 |\n| Drei Karten | 25 |\n| Wie schnell ist Licht? | 15 |\n| Licht trifft auf Dinge | 25 |\n| Üben | 40 |\n\n**Material je Gruppe:** drei Karten mit Loch (alle gleich gelocht), Knetmasse, Schnur, Taschenlampe, kleiner Spiegel, weißes und schwarzes Papier.\n\n**Das glauben viele:** „Licht bleibt bei der Lampe.“ „Lichtstrahlen kann man sehen.“ Sehen kann man nur, was Licht ins Auge streut.\n\n**Hintergrund:** Geradlinig gilt, solange das Licht im selben Stoff bleibt. Beim Übergang in Wasser oder Glas knickt es, das kommt im Lernpfad „Linsen, Auge und optische Geräte“.\n\n**Sicherheit:** Nie in die Sonne, in starke Lampen oder in Laser schauen. Laserpointer sind für diesen Versuch nicht nötig.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Nebel sieht man das Licht vom Auto als hellen Streifen. In sauberer Luft nicht. Warum?**\n\n| | Ich glaube |\n| A | Man sieht nur die Tröpfchen, auf die das Licht fällt. |\n| B | In sauberer Luft gibt es kein Licht. |\n| C | Das Licht ist zu schnell. |\n| D | Die Scheinwerfer sind kaputt. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| geradlinig | gerade wie eine Schnur |\n| die Blende | eine Platte mit einem Loch |\n| das Lichtbündel | das Licht, das durch das Loch kommt |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Loch lässt Licht durch",
+    "text": "**Was lässt die Blende durch?**\n\n| | Probier aus |\n| 1 | Mach das Loch kleiner. |\n| 2 | Schieb die Blende weiter weg. |\n| 3 | Wann ist der helle Fleck klein? |\n\n[[Animation pubuendel]]\n\n[[Klick]]\n\n> Licht geht **geradlinig** und **in alle Richtungen**.\n> Was durch das Loch kommt, heißt **Lichtbündel**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: drei Karten mit Loch",
+    "text": "**Ist Licht so gerade wie eine Schnur?** Ihr braucht drei Karten mit Loch, Knetmasse und eine Taschenlampe.\n\n| | So geht es | Kommt Licht durch? |\n| 1 | Alle Löcher in einer Linie. | [[+]] ja |\n| 2 | Mittlere Karte zur Seite schieben. | [[+]] nein |\n| 3 | Mit einer Schnur wieder gerade machen. | [[+]] ja |\n\n[[Klick]]\n\nBei der Frage am Anfang war **A** richtig. Die Tröpfchen werfen das Licht in dein Auge."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-li-gerade-mc-l",
+     "pu2-li-luecke-l",
+     "pu2-li-loch-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist Licht?",
+    "text": "**Wie lange braucht das Licht zum Mond? Und von der Sonne zu uns?** Schätz zuerst.\n\n[[Animation pulichtzeit]]\n\n[[Klick]]\n\n| | Das Licht braucht |\n| vom Mond | [[+]] gut 1 Sekunde |\n| von der Sonne | [[+]] gut 8 Minuten |\n\n[[Klick]]\n\n> Licht schafft **300 000 km in einer Sekunde**. Schneller ist nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn Licht auftrifft?",
+    "text": "**Leuchte mit der Taschenlampe auf vier Dinge.**\n\n| Licht auf | Was passiert? |\n| weißes Papier | [[+]] geht in alle Richtungen zurück |\n| Spiegel | [[+]] geht in **eine** Richtung zurück |\n| Fensterglas | [[+]] geht durch |\n| schwarzer Stoff | [[+]] bleibt drinnen |\n\n[[Klick]]\n\nHalte ein weißes Blatt neben dein Gesicht und leuchte darauf. Was sehen die anderen?\n\n[[Klick]]\n\nDein Gesicht wird heller."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-li-auftreff-zuord-l",
+     "pu2-li-zeit-tab-l",
+     "pu2-li-blitz-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Aus­breitung | geradlinig, in alle Richtungen |\n> | Tempo | 300 000 km in 1 s |\n> | Papier | Streuung: zurück in alle Richtungen |\n> | Spiegel | Reflexion: zurück in eine Richtung |\n\n**Rückblick:** Ergänze den Satz: „Im Nebel sieht man das Licht, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-li-st-mc-l",
+     "pu2-li-st-karten-mc-l",
+     "pu2-li-st-stern-mc-l"
     ]
    }
   ]
@@ -4008,6 +4153,81 @@
   ]
  },
  {
+  "id": "v-pu2-schatten-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Schatten",
+  "beschr": "Aus der Katze wird ein Monster: Schattenraum, Schattenbild, Kern- und Halbschatten, Finsternisse. Mit dem Spiel „Wer war’s?“. Etwa 150 Minuten.",
+  "thema": "Sehen und Licht",
+  "leicht": "v-pu2-schatten",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Das Wort „Schattenraum“ mit einem Blatt Papier erlebbar machen: Wo wird das Blatt dunkel?\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Schattentiere | 15 |\n| Größe des Schattens | 20 |\n| Schattenraum, zwei Lampen | 35 |\n| Spiel „Wer war's?“ | 15 |\n| Schatten im Weltall | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** zwei Taschenlampen, ein Ball, weißes Papier, verschiedene Gegenstände für das Rätsel.\n\n**Das glauben viele:** „Der Schatten ist etwas, das aus dem Gegenstand herauskommt.“ „Der Schatten ist nur an der Wand.“ Das Absuchen mit dem Blatt hilft gegen beides.\n\n**Hintergrund:** Schattenraum und Schattenbild stehen als Begriffe im Lehrplan. Echte Lampen sind nicht punktförmig, darum ist der Rand des Schattens verwaschen. Die Sonnenfinsternis vom 12. August 2026 war in Österreich nur teilweise zu sehen. Die nächste am 2. August 2027 ist in Nordafrika und Südspanien total, bei uns teilweise.\n\n**Fächer verbinden:** Kunst (Schattentheater), Geografie (Sonnenuhr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du machst mit der Hand einen Schatten an der Wand. Wie wird der Schatten größer?**\n\n| | Ich glaube |\n| A | mit der Hand näher zur Wand |\n| B | mit der Hand näher zur Lampe |\n| C | mit einer stärkeren Lampe |\n| D | Der Schatten ist immer gleich groß. |\n\nProbiert es gleich aus!\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Schatten | Hier kommt kein Licht hin. |\n| der Kern­schatten | ganz dunkel |\n| der Halb­schatten | nur halb dunkel |"
+   },
+   {
+    "typ": "text",
+    "titel": "Aus der Katze wird ein Monster",
+    "text": "**Die Katze geht zur Lampe. Was macht ihr Schatten?** Schieb den Regler langsam.\n\n[[Animation puschatten]]\n\n[[Klick]]\n\n| Die Katze ist | Der Schatten ist |\n| bei der Wand | [[+]] klein |\n| nahe bei der Lampe | [[+]] groß |\n\n[[Klick]]\n\n> Ein **Schatten** entsteht, wo etwas dem Licht im Weg ist.\n> **Näher zur Lampe** heißt: größerer Schatten."
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten ist mehr als ein Bild",
+    "text": "**Mia geht an der Wand entlang. Wann sieht sie die Lampe nicht?**\n\n[[Animation puraum]]\n\n[[Klick]]\n\n> Hinter dem Gegenstand ist ein ganzer **Schattenraum** ohne Licht.\n\n[[Klick]]\n\nMit zwei Lampen:\n\n| Mia sieht | Hier ist |\n| beide Lampen | [[+]] Licht |\n| eine Lampe | [[+]] Halb­schatten |\n| keine Lampe | [[+]] Kern­schatten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wo ist der Schattenraum?",
+    "text": "**Sucht den Schattenraum mit einem Blatt Papier ab.** Ihr braucht eine Lampe, einen Ball und ein weißes Blatt.\n\n| | So geht es | Beobach­tung |\n| 1 | Haltet das Blatt knapp hinter den Ball. | |\n| 2 | Geht mit dem Blatt langsam weiter weg. | |\n| 3 | Schaltet eine zweite Lampe daneben ein. | |\n\n[[Klick]]\n\nWie viele Schatten seht ihr bei zwei Lampen? Wo ist es am dunkelsten?\n\n[[Klick]]\n\nZwei Schatten. Wo sie sich überdecken, ist der Kernschatten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sc-gross-mc-l",
+     "pu2-sc-tab-l",
+     "pu2-sc-lampen-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Wer war’s?",
+    "text": "**Ein Ding, zwei Schatten.** Zeig mit den Fingern 1, 2 oder 3.\n\n[[Animation puwerwars]]\n\n[[Klick]]\n\n**Macht selbst ein Rätsel:** Haltet ein Ding hinter ein beleuchtetes Blatt. Wer errät es?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten im Weltall",
+    "text": "**Auch Erde und Mond haben Schatten.** Schau dir beide Finsternisse an.\n\n[[Animation pufinster]]\n\n[[Klick]]\n\n| | In der Mitte steht |\n| Sonnen­finsternis | [[+]] der Mond |\n| Mond­finsternis | [[+]] die Erde |\n\n[[Klick]]\n\n**Achtung:** Schau nie ohne spezielle Brille in die Sonne!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sc-finster-ein-l",
+     "pu2-sc-uhr-luecke-l",
+     "pu2-sc-wolke-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schatten | Hier kommt kein Licht hin. |\n> | größer | näher zur Lampe |\n> | Kern­schatten | von keiner Lampe beleuchtet |\n> | Halb­schatten | nur von einer Lampe beleuchtet |\n\n**Rückblick:** B war richtig. Ergänze: „Der Schatten wird größer, wenn …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sc-st-mc-l",
+     "pu2-sc-st-baum-mc-l",
+     "pu2-sc-st-mond-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-tagnacht",
   "sek": 1,
   "m": 2,
@@ -4072,6 +4292,76 @@
      "pu2-tn-st-mc",
      "pu2-tn-st-jahr-mc",
      "pu2-tn-st-pol-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-tagnacht-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Tag, Nacht und Jahreszeiten",
+  "beschr": "Die Erde dreht sich und wandert mit schiefer Achse um die Sonne. Mit Globus und Lampe, und mit der Frage, warum es im Winter kalt ist. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "leicht": "v-pu2-tagnacht",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Näher bei der Sonne“ ist die häufigste Vorstellung. Anfang Jänner ist die Erde der Sonne am nächsten, und trotzdem ist bei uns Winter.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Tag und Nacht | 15 |\n| Globus und Lampe | 30 |\n| Jahr und Jahres­zeiten | 20 |\n| Steil oder flach | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Globus oder Ball, Klebepunkt, helle Lampe, Taschenlampe, kariertes Papier.\n\n**Das glauben viele:** „Im Sommer sind wir näher bei der Sonne.“ Gegenbeweis: Im Jänner ist der Abstand mit rund 147 Millionen km am kleinsten, im Juli mit rund 152 Millionen km am größten. Auf der Südhalbkugel ist gleichzeitig Sommer.\n\n**Hintergrund:** Achsneigung 23,4°. Höhe der Sonne in Linz (48,3° Nord) zu Mittag: 65° im Juni, 42° im März und September, 18° im Dezember. Die Animation von oben zeigt die Ellipse nur wegen der schrägen Ansicht, die Bahn ist fast ein Kreis.\n\n**Fächer verbinden:** Geografie (Zeitzonen, Klimazonen).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Warum ist es im Sommer warm und im Winter kalt?**\n\n| | Ich glaube |\n| A | Im Sommer ist die Erde näher bei der Sonne. |\n| B | Im Sommer brennt die Sonne stärker. |\n| C | Im Sommer steht die Sonne höher, und die Tage sind länger. |\n| D | Im Winter sind immer Wolken da. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| sich drehen | im Kreis bewegen wie ein Kreisel |\n| die Erdachse | eine gedachte Stange durch die Erde |\n| schief | nicht gerade |"
+   },
+   {
+    "typ": "text",
+    "titel": "Tag und Nacht",
+    "text": "**Geht wirklich die Sonne auf?** Dreh die Erde langsam. Wo ist Linz?\n\n[[Animation putag]]\n\n[[Klick]]\n\n| Linz ist | In Linz ist |\n| auf der Seite zur Sonne | [[+]] Tag |\n| auf der anderen Seite | [[+]] Nacht |\n\n[[Klick]]\n\n> Die **Erde dreht sich** in 24 Stunden einmal um sich selbst."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: eure eigene Erde",
+    "text": "**Der Globus ist die Erde, die Lampe ist die Sonne.** Klebt einen Punkt auf Linz.\n\n| | So geht es |\n| 1 | Dreht den Globus langsam. |\n| 2 | Wann ist in Linz Tag? Wann ist Nacht? |\n| 3 | Kippt die Achse zur Lampe: In Linz ist jetzt länger Tag. |\n\n[[Klick]]\n\nSagt laut mit: „Jetzt ist in Linz Tag. Jetzt ist in Linz Nacht.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-tn-dreh-mc-l",
+     "pu2-tn-zeit-tab-l",
+     "pu2-tn-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Jahr um die Sonne",
+    "text": "**Die Erde wandert in einem Jahr um die Sonne. Ihre Achse ist schief.**\n\n[[Animation pujahr]]\n\n[[Klick]]\n\n| In Linz | Juni | Dezember |\n| Die Sonne steht | [[+]] hoch | [[+]] tief |\n| Es ist hell | [[+]] 16 Stunden | [[+]] 8 Stunden |\n\n[[Klick]]\n\n> Die Erde braucht **ein Jahr** für einen Weg um die Sonne.\n> Weil ihre **Achse schief** ist, gibt es Sommer und Winter."
+   },
+   {
+    "typ": "text",
+    "titel": "Steil oder flach?",
+    "text": "**Warum wärmt die Sonne im Dezember so wenig?** Vergleiche die hellen Flecken.\n\n[[Animation pusommer]]\n\n[[Klick]]\n\n| | Sommer | Winter |\n| Licht kommt | [[+]] steil | [[+]] flach |\n| Der Fleck ist | [[+]] klein und warm | [[+]] groß und kühl |\n\n[[Klick]]\n\n> **Sommer:** Sonne hoch, lange Tage.\n> **Winter:** Sonne tief, kurze Tage.\n\nAm Anfang war **C** richtig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-tn-jahr-ein-l",
+     "pu2-tn-austral-mc-l",
+     "pu2-tn-schatten-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Tag und Nacht | Die Erde dreht sich um sich selbst: 24 h. |\n> | ein Jahr | Die Erde wandert um die Sonne. |\n> | Sommer | Sonne hoch, Tage lang |\n> | Winter | Sonne tief, Tage kurz |\n\n**Rückblick:** Spielt es nach. Eine Person ist die Sonne. Eine ist die Erde, dreht sich und geht um die Sonne."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-tn-st-mc-l",
+     "pu2-tn-st-jahr-mc-l",
+     "pu2-tn-st-pol-mc-l"
     ]
    }
   ]
@@ -4151,6 +4441,81 @@
   ]
  },
  {
+  "id": "v-pu2-mond-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Mondphasen",
+  "beschr": "Warum sieht der Mond jeden Tag anders aus? Mit Kugel und Lampe nachspielen und im Mondquiz bestehen. Etwa 130 Minuten.",
+  "thema": "Tag, Nacht und Mondphasen",
+  "leicht": "v-pu2-mond",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Mondphase und Mondfinsternis werden oft verwechselt. Beim Nachspielen mit der Kugel beides zeigen: Kugel hoch (Vollmond), Kugel im Kopfschatten (Finsternis).\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 5 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Mond von oben und von Linz | 20 |\n| Kopf als Erde | 30 |\n| Phasen benennen, Quiz | 25 |\n| Wie weit, wie groß? | 10 |\n| Üben | 40 |\n\n**Material:** eine helle Lampe ohne Schirm in der Mitte des abgedunkelten Raums, je Person eine Styroporkugel (5 bis 8 cm) auf einem Stift. Basketball, Tennisball, Maßband.\n\n**Das glauben viele:** „Der Schatten der Erde macht die Mondphasen.“ Das ist die hartnäckigste falsche Vorstellung. Der Versuch mit der Kugel widerlegt sie, weil man den Schatten des eigenen Kopfes nur bei Vollmond sieht.\n\n**Hintergrund:** Der Mond braucht 27,3 Tage für einen Umlauf und 29,5 Tage von Neumond zu Neumond, weil die Erde inzwischen weiterwandert. Nicht jeder Vollmond ist eine Finsternis, weil die Mondbahn um 5° geneigt ist. Rechts und links gelten für die Nordhalbkugel, am Äquator liegt die Sichel wie ein Boot.\n\n**Fächer verbinden:** Religion (Ostern, Ramadan und der Mondkalender), Geografie (Gezeiten).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Heute sehen wir einen halben Mond. Warum ist die andere Hälfte dunkel?**\n\n| | Ich glaube |\n| A | Die Erde wirft einen Schatten darauf. |\n| B | Dort scheint gerade keine Sonne hin. |\n| C | Eine Wolke ist davor. |\n| D | Die Hälfte vom Mond fehlt. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Vollmond | Man sieht den ganzen Mond. |\n| der Neumond | Man sieht den Mond nicht. |\n| zunehmen | mehr werden |\n| abnehmen | weniger werden |"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Mond wandert um die Erde",
+    "text": "**Der Mond wandert um die Erde.** Links: Blick aus dem Weltall. Rechts: So sieht man ihn in Linz.\n\n[[Animation pumond]]\n\n[[Klick]]\n\n> Die Sonne beleuchtet **immer eine Hälfte** vom Mond.\n> Wir sehen davon einmal mehr, einmal weniger. Das sind die **Mondphasen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Dein Kopf ist die Erde",
+    "text": "**Eine Lampe ist die Sonne. Eine Kugel ist der Mond. Dein Kopf ist die Erde.**\n\n| | So geht es | Die Kugel ist |\n| 1 | Halte die Kugel zur Lampe. | [[+]] dunkel: Neumond |\n| 2 | Dreh dich ein Viertel nach links. | [[+]] halb hell: Halbmond |\n| 3 | Dreh dich, bis die Lampe hinter dir ist. Kugel hoch! | [[+]] ganz hell: Vollmond |"
+   },
+   {
+    "typ": "text",
+    "titel": "Neumond, Vollmond und zurück",
+    "text": "**Von Neumond zu Neumond vergeht ungefähr ein Monat.**\n\n| Tag | So heißt er | hell ist |\n| 0 | Neumond | [[+]] nichts |\n| 7 | Halbmond | [[+]] rechts |\n| 15 | Vollmond | [[+]] alles |\n| 22 | Halbmond | [[+]] links |\n\n[[Klick]]\n\n> **Rechts hell:** Der Mond **nimmt zu**.\n> **Links hell:** Der Mond **nimmt ab**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-mo-phase-zuord-l",
+     "pu2-mo-tage-tab-l",
+     "pu2-mo-halb-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mondquiz",
+    "text": "**Fünf Monde, fünf Fragen.** Hebt zuerst die Hand.\n\n[[Animation puphase]]\n\n[[Klick]]\n\n**Auftrag:** Zeichne eine Woche lang jeden Abend den Mond. Schreib das Datum dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie weit, wie groß?",
+    "text": "**Die Erde ist ein Basketball. Dann ist der Mond ein Tennisball.** Wie weit ist er weg?\n\n| | Ich glaube |\n| A | 50 cm |\n| B | 2 m |\n| C | 7 m |\n\n[[Klick]]\n\nC ist richtig. Stellt es in der Klasse nach!\n\n[[Klick]]\n\nIn echt ist der Mond **384 000 km** weit weg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-mo-finster-mc-l",
+     "pu2-mo-luecke-l",
+     "pu2-mo-erde-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Mond | leuchtet nicht selbst |\n> | immer | Eine Hälfte ist beleuchtet. |\n> | Voll­mond | Wir sehen alles. |\n> | Neu­mond | Wir sehen nichts. |\n> | ein Durch­gang | etwa ein Monat |\n\n**Rückblick:** B war richtig. Zeig es mit Lampe und Kugel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-mo-st-mc-l",
+     "pu2-mo-st-form-mc-l",
+     "pu2-mo-st-vollmond-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-hoeren",
   "sek": 1,
   "m": 2,
@@ -4225,6 +4590,81 @@
   ]
  },
  {
+  "id": "v-pu2-hoeren-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie wir hören",
+  "beschr": "Vom tanzenden Reis bis ins Gehirn: Schall ist eine Schwingung. Mit Hörtest und dem Weg durch das Ohr. Etwa 150 Minuten.",
+  "thema": "Schall und Hören",
+  "leicht": "v-pu2-hoeren",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Luft strömt zum Ohr“ ist eine hartnäckige Vorstellung. Die Schubs-Reihe im Rückblick hilft mehr als jeder Text, am besten schon nach Schritt 2 machen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Hand an den Hals | 10 |\n| Schall ist Zittern | 15 |\n| Tanzender Reis | 25 |\n| Weg durch das Ohr | 15 |\n| Hörtest | 15 |\n| Schall braucht Zeit | 10 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schüssel, Frischhaltefolie, Reiskörner, Topf und Kochlöffel. Dazu Stimmgabel mit Wasserglas, wenn vorhanden.\n\n**Hörtest:** Die Animation spielt leise Töne von 1,5 Sekunden. Viele Klassenlautsprecher schaffen die ganz tiefen und die ganz hohen Töne nicht, das sagt dann nichts über die Ohren. Kinder, die schlecht hören, nicht bloßstellen: Alle schließen die Augen.\n\n**Das glauben viele:** „Beim Reden strömt Luft bis zum anderen.“ „Lauter ist höher.“ Beides zeigt die Animation mit den zwei Reglern.\n\n**Hintergrund:** In der Animation ist Bewegung und Abstand der Teilchen stark übertrieben. Gezeichnet ist nur die geordnete Bewegung durch den Schall, nicht die ungeordnete Wärmebewegung.\n\n**Fächer verbinden:** Musik (Kammerton 440 Hz), Biologie (Ohr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Jemand ruft dich. Was kommt vom Mund bis zu deinem Ohr?**\n\n| | Ich glaube |\n| A | Luft, wie ein Wind |\n| B | ein Zittern der Luft |\n| C | kleine Schallteilchen |\n| D | nichts |\n\nLeg die Hand auf deinen Hals und summ. Was spürst du?\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| schwingen | schnell hin und her zittern |\n| der Schall | das Zittern, das wir hören |\n| die Frequenz | wie oft etwas in einer Sekunde zittert |"
+   },
+   {
+    "typ": "text",
+    "titel": "Schall ist Zittern",
+    "text": "**Schau nur auf das rote Teilchen.** Kommt es beim Ohr an?\n\n[[Animation puschall]]\n\n[[Klick]]\n\n> **Schall** ist ein Zittern (eine **Schwingung**), das weiterwandert.\n> Die Teilchen selbst bleiben fast am Platz.\n\n[[Klick]]\n\n| | Die Teilchen zittern |\n| laut | [[+]] weit |\n| leise | [[+]] nur wenig |\n| hoher Ton | [[+]] sehr schnell |\n| tiefer Ton | [[+]] langsam |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Tanzender Reis",
+    "text": "**Kann man Schall sehen?** Spannt Frischhaltefolie fest über eine Schüssel und streut ein paar Reiskörner darauf.\n\n| | So geht es | Was macht der Reis? |\n| 1 | Schlagt knapp daneben auf einen Topfdeckel. | |\n| 2 | Singt laut und tief in die Nähe der Folie (nicht blasen). | |\n| 3 | Geht weiter weg und versucht es noch einmal. | |\n\n[[Klick]]\n\nDie Folie macht dasselbe wie das **Trommelfell** in deinem Ohr: Sie schwingt mit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ho-schwing-mc-l",
+     "pu2-ho-luecke-l",
+     "pu2-ho-laut-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg durch das Ohr",
+    "text": "**Wie kommt der Schall ins Gehirn?** Tipp die Stationen der Reihe nach an.\n\n[[Animation puohr]]\n\n[[Klick]]\n\n| | Station |\n| 1 | [[+]] Gehörgang |\n| 2 | [[+]] Trommel­fell: zittert mit |\n| 3 | [[+]] kleine Knochen |\n| 4 | [[+]] Schnecke |\n| 5 | [[+]] Gehirn: Jetzt hörst du! |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch hörst du?",
+    "text": "**Wie hohe Töne hörst du?** Alle heben die Hand. Wer nichts mehr hört, gibt sie herunter.\n\n[[Animation puton]]\n\n[[Klick]]\n\n> Wie oft etwas in einer Sekunde schwingt, heißt **Frequenz**. Man misst sie in **Hertz** (Hz).\n> Menschen hören bis etwa 20 000 Hz.\n\n[[Klick]]\n\nÄltere Menschen hören hohe Töne schlechter."
+   },
+   {
+    "typ": "text",
+    "titel": "Schall braucht Zeit",
+    "text": "**Zähl die Sekunden zwischen Blitz und Donner.** 3 Sekunden heißt: 1 km weit weg.\n\n| Zeit | So weit weg |\n| 3 s | 1 km |\n| 6 s | [[+]] 2 km |\n| 9 s | [[+]] 3 km |\n\n[[Klick]]\n\nIm Weltall ist keine Luft. Hört man dort etwas?\n\n[[Klick]]\n\nNein, dort ist es ganz still. Es gibt nichts, was zittern kann."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ho-weg-mc-l",
+     "pu2-ho-donner-tab-l",
+     "pu2-ho-all-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schall | ein Zittern, das weiter­wandert |\n> | laut | Es zittert weit. |\n> | hoch | Es zittert schnell. |\n> | Tempo | 1 km in 3 s |\n> | ohne Luft | kein Schall |\n\n**Rückblick:** B war richtig. Stellt euch in eine Reihe und gebt einen leichten Schubs weiter. Was wandert? Wer bleibt am Platz?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ho-st-mc-l",
+     "pu2-ho-st-ton-mc-l",
+     "pu2-ho-st-eisen-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-schutz",
   "sek": 1,
   "m": 2,
@@ -4289,6 +4729,76 @@
      "pu2-sz-st-mc",
      "pu2-sz-st-disco-mc",
      "pu2-sz-st-ski-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-schutz-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Ohren und Augen schützen",
+  "beschr": "Wie lange darf man vor der Box stehen? Lautstärke schätzen und messen, und worauf es bei einer Sonnenbrille ankommt. Etwa 125 Minuten.",
+  "thema": "Schall und Hören",
+  "leicht": "v-pu2-schutz",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Keine Angst machen, sondern Regeln üben: leiser, weiter weg, kürzer. Ohrstöpsel zum Ausprobieren mitbringen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 2 bis 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Abstand hilft | 20 |\n| Warum macht Lärm taub? | 10 |\n| Lautstärke messen | 30 |\n| Augen schützen | 15 |\n| Üben, Plakat | 45 |\n\n**Material:** ein Handy mit Schallpegel-App für die Klasse, Föhn, Maßband, ein Paar Schaumstoff-Ohrstöpsel zum Herzeigen, Sonnenbrillen mit CE-Zeichen. Handy-Apps messen nur ungefähr (auf 5 dB genau).\n\n**Hintergrund:** Grundlage ist die Regel aus dem Arbeitsschutz: 85 dB für 8 Stunden am Tag, je 3 dB mehr halbe Zeit. Im Freien sinkt der Pegel bei doppeltem Abstand um rund 6 dB, in der Disco wegen der Wände weniger. Einzelne Knalle (Böller, 150 dB und mehr) können sofort schaden.\n\n**Das glauben viele:** „Das Ohr gewöhnt sich an Lärm.“ „Dunkle Gläser schützen immer.“\n\n**Fächer verbinden:** Biologie (Ohr, Auge), Musik, Gesundheitsförderung.\n\n**Berufe:** Tontechnik, Hörakustik, Augenoptik, Schweißerei.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du stehst im Konzert ganz nahe bei der Box. Wie lange ist das sicher?**\n\n| | Ich glaube |\n| A | so lange ich will |\n| B | 4 Stunden |\n| C | 15 Minuten |\n| D | nur eine Sekunde |\n\nHat es nach lauter Musik schon einmal in deinem Ohr gepfiffen?\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Lautstärke | wie laut etwas ist |\n| das Dezibel (dB) | damit misst man die Lautstärke |\n| UV-Licht | unsichtbares Licht von der Sonne, macht Sonnenbrand |"
+   },
+   {
+    "typ": "text",
+    "titel": "Abstand hilft",
+    "text": "**Geh mit Mia weiter weg von der Box.** Was passiert mit der sicheren Zeit?\n\n[[Animation pulaut]]\n\n[[Klick]]\n\n| Abstand | sicher |\n| 1 m | [[+]] 15 Minuten |\n| 2 m | [[+]] 1 Stunde |\n| 4 m | [[+]] 4 Stunden |\n\n[[Klick]]\n\n> **Lautstärke** misst man in **Dezibel** (dB).\n> Ab **85 dB** wird es auf Dauer gefährlich."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum macht Lärm taub?",
+    "text": "**Tief im Ohr sitzen feine Härchen. Sie melden dem Gehirn den Ton.**\n\nDenk an eine Wiese:\n\n| Was passiert? | Das Gras |\n| Du gehst einmal darüber. | [[+]] steht wieder auf |\n| Hundert Leute trampeln darauf. | [[+]] bleibt liegen |\n\n[[Klick]]\n\n> Kaputte Härchen **wachsen nicht nach**.\n\n[[Klick]]\n\nPfeift es im Ohr? Dann brauchen deine Ohren **Ruhe**. Ist es am nächsten Tag nicht weg, geh zum Arzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wie laut ist es hier?",
+    "text": "**Messt mit einer Schallpegel-App.** Ein Handy für die ganze Klasse genügt. Schätzt immer zuerst.\n\n| Ort oder Geräusch | geschätzt | gemessen |\n| ganz stille Klasse | | |\n| ein Mensch redet | | |\n| alle reden | | |\n| Gang in der Pause | | |\n| Föhn in 50 cm Abstand | | |\n\n[[Klick]]\n\nWelche Regel würdet ihr für eure Klasse vorschlagen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sz-laut-ein-l",
+     "pu2-sz-halb-tab-l",
+     "pu2-sz-kopf-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Auch Augen brauchen Schutz",
+    "text": "**Auch Augen brauchen Schutz.**\n\n| Gefahr | So schützt du dich |\n| Sonne am Schnee | [[+]] Sonnen­brille mit „UV 400“ |\n| in die Sonne schauen | [[+]] nie! |\n| Laserpointer | [[+]] nie auf Menschen richten |\n| lange am Bildschirm | [[+]] oft in die Ferne schauen |\n\n[[Klick]]\n\n> Kauf nur Sonnenbrillen mit **UV 400**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sz-brille-mc-l",
+     "pu2-sz-auge-ein-l",
+     "pu2-sz-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Laut­stärke | misst man in dB |\n> | ab 85 dB | auf Dauer gefährlich |\n> | Ohren | leiser, weiter weg, kürzer |\n> | Augen | UV 400, nie in die Sonne schauen |\n\n**Rückblick:** C war richtig. Macht ein Plakat: drei Tipps für das nächste Konzert."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sz-st-mc-l",
+     "pu2-sz-st-disco-mc-l",
+     "pu2-sz-st-ski-mc-l"
     ]
    }
   ]
@@ -4368,6 +4878,81 @@
   ]
  },
  {
+  "id": "v-pu2-bilder-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Lochkamera und Spiegel",
+  "beschr": "Eine Kamera aus einer Dose bauen, mit Licht ein Ziel treffen und verstehen, was ein toter Winkel ist. Etwa 165 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "leicht": "v-pu2-bilder",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Beim toten Winkel in den Hof gehen: ein Auto der Lehrkraft, ein Kind am Steuer (Motor aus, Schlüssel weg), die anderen stellen sich rundherum auf. Wen sieht es im Spiegel?\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3, 5, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen, Loch­kamera am Beamer | 20 |\n| Loch­kamera bauen | 45 |\n| Spiegel, Ziel treffen | 20 |\n| Spiegel­bild | 20 |\n| Toter Winkel | 15 |\n| Üben | 45 |\n\n**Material je Gruppe:** Kartonröhre oder Dose ohne Boden, Alufolie, Butterpapier, Gummiringe, Nadel, schwarzes Papier. Kleiner Spiegel, Taschenlampe, Geodreieck.\n\n**Das glauben viele:** „Der Spiegel vertauscht links und rechts.“ Er vertauscht vorne und hinten: Was von dir wegzeigt, zeigt im Spiegel zu dir. „Aus größerer Entfernung sehe ich im Spiegel mehr von mir.“ Der Ausschnitt bleibt gleich.\n\n**Hintergrund:** Leuchtpunkt und Bildpunkt sind Lehrplanbegriffe. Der schiefe Winkel wird immer vom Lot aus gemessen, das ist der häufigste Fehler.\n\n**Sicherheit:** Mit dem Spiegel nie jemandem Sonnenlicht ins Gesicht lenken.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein dunkles Zimmer mit einem winzigen Loch im Fensterladen. Was sieht man innen an der Wand?**\n\n| | Ich glaube |\n| A | nur einen hellen Punkt |\n| B | die Straße, aber auf dem Kopf |\n| C | die Straße, ganz normal |\n| D | gar nichts |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Schirm | Hier sieht man das Bild, zum Beispiel auf Papier. |\n| scharf | gut zu sehen, nicht verschwommen |\n| der Winkel | sagt, wie schräg etwas ist |"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Leuchtpunkt zum Bildpunkt",
+    "text": "**Eine Schachtel mit einem Loch ist schon eine Kamera.**\n\n| | Probier aus |\n| 1 | Mach das Loch größer und kleiner. |\n| 2 | Schieb die Kerze näher. |\n\n[[Animation pulochkamera]]\n\n[[Klick]]\n\n> Licht geht geradeaus durch das Loch. Darum steht das Bild **auf dem Kopf**.\n\n[[Klick]]\n\n| Loch | Bild |\n| klein | [[+]] scharf, aber dunkel |\n| groß | [[+]] hell, aber verschwommen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Baut eine Lochkamera",
+    "text": "**Ihr braucht eine Dose oder Kartonröhre, Alufolie, Butterpapier, Gummiringe und eine Nadel.**\n\n| | So geht es |\n| 1 | Eine Seite mit Alufolie schließen, mit der Nadel ein Loch in die Mitte stechen. |\n| 2 | Die andere Seite mit Butterpapier bespannen, das ist der Schirm. |\n| 3 | Schwarzes Papier um den Schirm wickeln, damit es dort dunkel ist. |\n| 4 | Auf ein helles Fenster oder eine Kerze richten. |\n\n[[Klick]]\n\nWas passiert, wenn du das Fenster von links nach rechts anschaust? Und wenn du ein zweites Loch stichst?\n\n[[Klick]]\n\nDas Bild wandert verkehrt herum. Mit zwei Löchern siehst du zwei Bilder."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-bi-kopf-mc-l",
+     "pu2-bi-loch-luecke-l",
+     "pu2-bi-groesse-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Spiegel: Triff das Ziel",
+    "text": "**Das Licht prallt vom Spiegel ab wie ein Ball.** Stell den Winkel ein und triff das Ziel.\n\n[[Animation puspiegel]]\n\n[[Klick]]\n\n> **Reflexionsgesetz:** Einfallswinkel = Reflexionswinkel.\n> So schräg, wie das Licht kommt, geht es auch wieder weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ist das Spiegelbild?",
+    "text": "**Mia steht vor dem Spiegel. Wo ist ihr Spiegelbild?** Schieb Mia vor und zurück.\n\n[[Animation pubild]]\n\n[[Klick]]\n\n| Mia steht | Das Bild ist hinter dem Spiegel |\n| 1 m davor | [[+]] 1 m |\n| 2 m davor | [[+]] 2 m |\n\n[[Klick]]\n\n> Das Spiegelbild ist **gleich groß** und **gleich weit** hinter dem Spiegel."
+   },
+   {
+    "typ": "text",
+    "titel": "Der tote Winkel",
+    "text": "**Der Fahrer im Lkw sieht im Spiegel nicht alles.** Was er nicht sieht, heißt **toter Winkel**.\n\n[[Klick]]\n\n> Siehst du im Spiegel die Augen vom Fahrer **nicht**, dann sieht er dich auch nicht.\n\n[[Klick]]\n\n| Was tust du neben einem Lkw? | |\n| rechts daneben stehen | [[+]] gefährlich! |\n| dahinter warten | [[+]] richtig |\n| Augen im Spiegel suchen | [[+]] richtig |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-bi-winkel-tab-l",
+     "pu2-bi-spiegel-mc-l",
+     "pu2-bi-lkw-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Loch­kamera | Das Bild steht auf dem Kopf. |\n> | kleines Loch | scharf, aber dunkel |\n> | Spiegel | Winkel hinein = Winkel hinaus |\n> | Spiegel­bild | gleich groß, gleich weit dahinter |\n> | toter Winkel | Augen im Spiegel suchen |\n\n**Rückblick:** B war richtig. Ergänze: „Das Bild steht auf dem Kopf, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-bi-st-mc-l",
+     "pu2-bi-st-dist-mc-l",
+     "pu2-bi-st-ecke-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-linsen",
   "sek": 1,
   "m": 2,
@@ -4442,6 +5027,81 @@
   ]
  },
  {
+  "id": "v-pu2-linsen-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Linsen, Auge und optische Geräte",
+  "beschr": "Die Münze, die plötzlich auftaucht, ein Fenster auf Papier und die Frage, was eine Brille macht. Etwa 170 Minuten.",
+  "thema": "Spiegel und Linsen",
+  "leicht": "v-pu2-linsen",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Die Wörter kurzsichtig und weitsichtig mit Brillen aus der Klasse erklären (freiwillig): Durch welche Brille schaut die Schrift kleiner aus? Das ist die für Kurzsichtige.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 4, 6 und 9.\n\n| Ablauf | Minuten |\n| Münze im Häferl | 20 |\n| Licht knickt | 10 |\n| Sammel­linse am Beamer | 20 |\n| Fenster auf Papier | 30 |\n| Auge und Brille | 20 |\n| Optische Geräte, Diskussion | 25 |\n| Üben | 45 |\n\n**Material je Gruppe:** Häferl (nicht durchsichtig), Münze, Wasserkrug, Lupe (Brennweite 10 bis 20 cm), weißes Papier, Lineal.\n\n**Das glauben viele:** „Halbe Linse, halbes Bild.“ „Das Auge sendet etwas aus.“ „Die Brille macht alles größer.“\n\n**Hintergrund:** In der Animation hat die Linse 20 cm Brennweite. Beim Auge bricht die Hornhaut das Licht stärker als die Linse. Die Linse stellt auf nah und fern scharf. Weitsichtige junge Menschen können das oft ausgleichen und merken es nur an müden Augen.\n\n**Berufe:** Augenoptik, Fotografie, Feinoptik.\n\n**Fächer verbinden:** Biologie (Auge), Digitale Grundbildung (Recht am eigenen Bild).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Münze liegt im Häferl. Du siehst sie gerade nicht mehr. Jetzt gießt jemand Wasser hinein. Was passiert?**\n\n| | Ich glaube |\n| A | Nichts. |\n| B | Man sieht die Münze plötzlich. |\n| C | Die Münze schwimmt. |\n| D | Das Wasser wird zum Spiegel. |\n\nProbiert es aus: Eine Person schaut, eine gießt langsam.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Linse | ein rundes, gewölbtes Stück Glas |\n| die Brechung | Das Licht knickt. |\n| die Netzhaut | der „Schirm“ hinten im Auge |"
+   },
+   {
+    "typ": "text",
+    "titel": "Licht knickt",
+    "text": "**Gieß Wasser hinein. Schau auf den Weg vom Licht.**\n\n[[Animation pumuenze]]\n\n[[Klick]]\n\n> Geht Licht **schräg** aus dem Wasser in die Luft, dann **knickt** es. Das heißt **Brechung**.\n\n[[Klick]]\n\nSteck einen Trinkhalm ins Wasser. Was siehst du?\n\n[[Klick]]\n\nEr schaut geknickt aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sammellinse",
+    "text": "**Eine Lupe ist eine Sammellinse.** Schieb den Schirm, bis das Bild scharf ist.\n\n[[Animation pulinse]]\n\n[[Klick]]\n\n> Eine **Sammellinse** sammelt das Licht von einem Punkt wieder in **einem Punkt**.\n> Dann ist das Bild **hell und scharf**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Fenster auf Papier",
+    "text": "**Ihr braucht eine Lupe und ein weißes Blatt.** Stellt euch weit weg vom Fenster.\n\n| | So geht es |\n| 1 | Haltet das Blatt an die Wand gegenüber vom Fenster. |\n| 2 | Haltet die Lupe davor und bewegt sie langsam. |\n| 3 | Stopp, wenn das Bild scharf ist! |\n\n[[Klick]]\n\nWas seht ihr?\n\n[[Klick]]\n\ndas Fenster, klein und auf dem Kopf\n\n[[Klick]]\n\n**Achtung:** Nie mit der Lupe in die Sonne schauen! Papier kann brennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-ln-brech-mc-l",
+     "pu2-ln-luecke-l",
+     "pu2-ln-bild-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dein Auge ist eine Kamera",
+    "text": "**Dein Auge ist wie eine Kamera.** Setz den Augen die richtige Brille auf.\n\n[[Animation puauge]]\n\n[[Klick]]\n\n| Kamera | Auge |\n| Linse | [[+]] Augen­linse |\n| Loch | [[+]] Pupille |\n| Chip | [[+]] Netzhaut |\n\n[[Klick]]\n\n> **Kurzsichtig:** Man sieht Nahes gut, Fernes schlecht.\n> **Weitsichtig:** Man sieht Fernes gut, Nahes schlecht.\n> Eine **Brille** hilft beiden."
+   },
+   {
+    "typ": "text",
+    "titel": "Optische Geräte",
+    "text": "**Wofür braucht man das?**\n\n| Gerät | Es hilft |\n| Mikroskop | [[+]] ganz Kleines sehen |\n| Fernrohr | [[+]] ganz Fernes sehen |\n| Handy­kamera | [[+]] Fotos machen |\n| Überwachungs­kamera | [[+]] Diebe finden |\n\n[[Klick]]\n\n**Redet darüber:** Soll am Schulhof eine Kamera hängen? „Ich bin dafür, weil …“ „Ich bin dagegen, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-ln-auge-zuord-l",
+     "pu2-ln-brille-ein-l",
+     "pu2-ln-foto-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Brechung | Das Licht knickt. |\n> | Sammel­linse | sammelt Licht in einem Punkt |\n> | Auge | Pupille, Linse, Netz­haut |\n> | kurz­sichtig | sieht Nahes gut |\n> | weit­sichtig | sieht Fernes gut |\n\n**Rückblick:** B war richtig. Ergänze: „Man sieht die Münze, weil das Licht …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-ln-st-mc-l",
+     "pu2-ln-st-auge-mc-l",
+     "pu2-ln-st-fisch-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu2-farben",
   "sek": 1,
   "m": 2,
@@ -4506,6 +5166,76 @@
      "pu2-fa-st-mc",
      "pu2-fa-st-banane-mc",
      "pu2-fa-st-tv-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-farben-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Farben und Spektrum",
+  "beschr": "Im roten Licht ist das Blatt schwarz. Farben mischen auf der Bühne, weißes Licht zerlegen mit Prisma und CD. Etwa 135 Minuten.",
+  "thema": "Farben und Spektrum",
+  "leicht": "v-pu2-farben",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Farbmischen mit Licht und mit Malfarben ist verschieden. Beim Malen werden Mischungen dunkler, beim Licht heller.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Bühne | 25 |\n| Farben mischen, Wassertropfen | 20 |\n| Prisma | 15 |\n| CD und Lampen | 30 |\n| Üben | 45 |\n\n**Material je Gruppe:** alte CD, verschiedene Lampen, rotes und grünes Transparentpapier, farbige Gegenstände, Pipette oder Trinkhalm für den Wassertropfen. Ein Prisma für die Klasse.\n\n**Das glauben viele:** „Das Prisma färbt das Licht.“ „Farbe steckt im Gegenstand.“ „Rot und Grün gibt Braun.“ Das gilt für Malfarben, die Licht verschlucken, nicht für Licht.\n\n**Hintergrund:** Die Animation rechnet nur mit drei Farben (Rot, Grün, Blau), so wie ein Display und wie die drei Sorten Zapfen im Auge. Die Banane wird im grünen Licht darum grün. Echte Farben hängen vom ganzen Spektrum ab.\n\n**Fächer verbinden:** Kunst (Mischen von Malfarben dagegenhalten), Biologie (Zapfen im Auge, Rot-Grün-Schwäche).\n\n**Rücksicht:** Rund 8 von 100 Buben und weniger als 1 von 100 Mädchen unterscheiden Rot und Grün schlecht. Farben immer auch benennen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Zimmer leuchtet nur eine rote Lampe. Welche Farbe hat dort ein grünes Blatt?**\n\n| | Ich glaube |\n| A | grün |\n| B | rot |\n| C | fast schwarz |\n| D | gelb |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Scheinwerfer | eine starke Lampe auf der Bühne |\n| verschlucken | behalten, nicht zurückwerfen |\n| das Spektrum | die Farben vom Regenbogen nebeneinander |"
+   },
+   {
+    "typ": "text",
+    "titel": "Bühne frei",
+    "text": "**Schalte nur das rote Licht ein.** Welche Farbe haben jetzt die Dinge?\n\n[[Animation pufarbe]]\n\n[[Klick]]\n\n| Im roten Licht | |\n| weißes T-Shirt | [[+]] rot |\n| rote Tomate | [[+]] rot |\n| grünes Blatt | [[+]] fast schwarz |\n\n[[Klick]]\n\n> Ein **rotes** Ding wirft nur **rotes** Licht zurück.\n> Fehlt diese Farbe im Licht, schaut es schwarz aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus Rot und Grün wird Gelb",
+    "text": "**Was passiert, wenn zwei Lampen zusammen leuchten?** Schau auf das weiße T-Shirt.\n\n| Licht | ergibt |\n| Rot + Grün | [[+]] Gelb |\n| Rot + Blau | [[+]] Pink |\n| Rot + Grün + Blau | [[+]] Weiß |\n\n[[Klick]]\n\n**Versuch:** Setz einen winzigen Wassertropfen auf ein weißes Handydisplay. Was siehst du?\n\n[[Klick]]\n\nkleine rote, grüne und blaue Punkte"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-fa-rot-mc-l",
+     "pu2-fa-misch-zuord-l",
+     "pu2-fa-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im weißen Licht?",
+    "text": "**Ein Prisma ist ein Stück Glas mit drei Ecken. Was macht es mit weißem Licht?**\n\n[[Animation puprisma]]\n\n[[Klick]]\n\n> In weißem Licht stecken **alle Farben**:\n> Rot, Orange, Gelb, Grün, Blau, Violett.\n\n[[Klick]]\n\n| Daneben liegt | |\n| bei Rot | [[+]] Infrarot: Das spürst du als Wärme. |\n| bei Violett | [[+]] Ultraviolett: Das macht Sonnenbrand. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Regenbogen von der CD",
+    "text": "**Nehmt eine alte CD und leuchtet darauf.** Welche Farben seht ihr?\n\n| Licht | Farben |\n| vom Fenster | |\n| Handylampe | |\n| Kerze | |\n\n[[Klick]]\n\nWer macht beim Regenbogen die Farben?\n\n[[Klick]]\n\nDie Regentropfen. Jeder Tropfen ist wie ein kleines Prisma."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-fa-prisma-mc-l",
+     "pu2-fa-spek-luecke-l",
+     "pu2-fa-bogen-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | weißes Licht | Darin stecken alle Farben. |\n> | rotes Ding | wirft nur Rot zurück |\n> | schwarz | verschluckt alles |\n> | weiß | wirft alles zurück |\n> | Handy | mischt Rot, Grün und Blau |\n\n**Rückblick:** C war richtig. Ergänze: „Das Blatt ist schwarz, weil im Licht kein …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-fa-st-mc-l",
+     "pu2-fa-st-banane-mc-l",
+     "pu2-fa-st-tv-mc-l"
     ]
    }
   ]
@@ -4590,6 +5320,86 @@
   ]
  },
  {
+  "id": "v-pu3-tempo-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Ort, Tempo, Geschwindigkeit",
+  "beschr": "Ein Wettlauf mit einem Gepard, das eigene Gehtempo messen, m/s und km/h, Weg-Zeit-Diagramme lesen. Mit dem Spiel „Welche Geschichte ist das?“. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "leicht": "v-pu3-tempo",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Mit dem Finger mitfahren: Steigt die Linie, bewegt sich jemand. Liegt sie flach, steht jemand. Das hilft mehr als jede Rechnung.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 4, 7, 8. Die Umrechnung in km/h (Schritt 5) kann man später nachholen.\n\n| Ablauf | Minuten |\n| Abstimmen, Bewegt sich Mia? | 15 |\n| Wettlauf, Tempo | 20 |\n| Gehtempo messen | 40 |\n| Einheiten | 15 |\n| Diagramm und Geschichten | 35 |\n| Üben | 40 |\n\n**Material je Gruppe:** Maßband, Kreide, Stoppuhr (oder Uhr mit Sekundenzeiger).\n\n**Das glauben viele:** „Das Diagramm zeigt die Straße.“ Eine fallende Linie wird als bergab gelesen. Hilfreich: die Geschichte immer mit „Nach 2 Minuten ist Mia … Meter weit“ erzählen.\n\n**Hintergrund:** „Tempo“ meint nur den Betrag, „Geschwindigkeit“ Betrag und Richtung. Diese Unterscheidung verlangt der Lehrplan, sie kommt im nächsten Lernpfad. Im Alltag verwendet man beide Wörter gleich.\n\n**Fächer verbinden:** Mathematik (direkte Proportionalität, Diagramme), Bewegung und Sport.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf dem Tacho steht 50 km/h. Das Auto fährt aber erst seit zwei Minuten. Kann das stimmen?**\n\n| | Ich glaube |\n| A | Nein. Man muss dafür eine ganze Stunde fahren. |\n| B | Nein. In zwei Minuten kommt man nur 2 km weit. |\n| C | Ja. In einer ganzen Stunde wären es 50 km. |\n| D | Ja, aber nur, wenn es bergab geht. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| das Tempo | wie schnell etwas ist |\n| der Weg | wie weit man kommt |\n| steil | geht stark nach oben |\n| waagrecht | liegt flach wie ein Tisch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegt sich Mia?",
+    "text": "**Mia sitzt im fahrenden Zug und liest. Bewegt sie sich?** Stimmt zuerst ab.\n\n[[Animation zugblick]]\n\n[[Klick]]\n\n| Wer schaut? | Bewegt sich Mia? |\n| ihr Sitz­nachbar | [[+]] nein |\n| Tom am Bahnsteig | [[+]] ja |\n\n[[Klick]]\n\n> Ob sich etwas bewegt, hängt davon ab, **womit man vergleicht**. Meistens ist das der **Boden**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wer ist schneller?",
+    "text": "**Mia, ein Rad, ein Auto und ein Gepard starten gleichzeitig.** Wer ist nach 3 Sekunden am weitesten?\n\n[[Animation purennen]]\n\n[[Klick]]\n\n| | in 3 s | in 1 s |\n| Mia | 3 m | [[+]] 1 m |\n| Rad | 15 m | [[+]] 5 m |\n| Auto | 42 m | [[+]] 14 m |\n| Gepard | 90 m | [[+]] 30 m |\n\n[[Klick]]\n\n> Wer schneller ist, schafft **mehr Weg in derselben Zeit**.\n> ~ Tempo = [[Weg | Zeit]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Miss dein Gehtempo",
+    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, Kreide und eine Stoppuhr.\n\n| | So geht es |\n| 1 | Messt 10 m ab. Macht zwei Striche mit Kreide. |\n| 2 | Eine Person geht. Eine stoppt. Eine schreibt. |\n| 3 | Dann noch einmal: laufen statt gehen. |\n\n[[Klick]]\n\n| | Weg | Zeit |\n| gehen | 10 m | |\n| laufen | 10 m | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht 10 s.\n\n~ Tempo = [[10 m | 10 s]] [[+]] = 1 m/s\n\n[[Klick]]\n\nSprich so: „Ich schaffe … Meter in jeder Sekunde.“"
+   },
+   {
+    "typ": "text",
+    "titel": "Meter pro Sekunde und Kilometer pro Stunde",
+    "text": "**Mia geht 1 m in jeder Sekunde. Wie weit kommt sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| sehr schnell laufen | 10 | [[+]] 36 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-te-groesser-mc-l",
+     "pu3-te-tempo-tab-l",
+     "pu3-te-einheit-zuord-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Diagramm zeichnet sich selbst",
+    "text": "**Mia fährt immer gleich schnell. Wie sieht das im Diagramm aus?** Zeig es mit dem Finger in der Luft.\n\n[[Animation gleichst]]\n\n[[Klick]]\n\n| Die Linie ist | Das heißt |\n| gerade | [[+]] immer gleich schnell |\n| steil | [[+]] schnell |\n| flach | [[+]] langsam |\n| waagrecht | [[+]] Es steht. |\n\n[[Klick]]\n\n> Im **Weg-Zeit-Diagramm** steht nach rechts die Zeit und nach oben der Weg.\n> Je **steiler** die Linie, desto **schneller**."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Geschichte ist das?",
+    "text": "**Jedes Diagramm erzählt eine Geschichte.** Entscheide zuerst, dann drück.\n\n[[Animation pugesch]]\n\n[[Klick]]\n\n**Jetzt du:** Zeichne deinen Schulweg als Linie. Schreib dazu: „Hier gehe ich.“ „Hier warte ich.“ „Hier fahre ich.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-te-diagramm-tab-l",
+     "pu3-te-linie-luecke-l",
+     "pu3-te-schnitt-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Bewegung | immer im Vergleich zu etwas |\n> | Tempo | Weg durch Zeit |\n> | Einheiten | 1 m/s = 3,6 km/h |\n> | Diagramm | steil = schnell, waagrecht = steht |\n\n**Rückblick:** Am Anfang war C richtig. Der Tacho zeigt, wie schnell das Auto **jetzt** ist. Ergänze: „10 m/s heißt: … Meter in jeder …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-te-st-mc-l",
+     "pu3-te-st-story-mc-l",
+     "pu3-te-st-tacho-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-darstellen",
   "sek": 1,
   "m": 3,
@@ -4659,6 +5469,76 @@
   ]
  },
  {
+  "id": "v-pu3-darstellen-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Bewegungen darstellen",
+  "beschr": "Mit der Drohne ein Paket liefern, Tempo und Geschwindigkeit unterscheiden, Punktspuren lesen und selbst machen. Mit dem Spiel „Drohnenpost“. Etwa 180 Minuten.",
+  "thema": "Bewegungen",
+  "leicht": "v-pu3-darstellen",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Tempo“ und „Geschwindigkeit“ bedeuten im Alltag dasselbe. In der Physik gehört zur Geschwindigkeit die Richtung. Immer mit der Hand zeigen lassen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drohnenpost, Tempo und Geschwin­digkeit | 20 |\n| Punktspuren | 15 |\n| Eigene Punktspur | 45 |\n| Zug im Kreis | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Ball oder Spielzeugauto, schiefes Brett, Kreide, Maßband. Oder ein Tablet der Schule (Aufnahme mit Einzelbildern), ein Blatt Folie, Folienstift.\n\n**Das glauben viele:** „Mehr Punkte heißt schneller.“ Mehr Punkte heißt nur: länger unterwegs. Auf den Abstand achten.\n\n**Hintergrund:** Der Lehrplan verlangt zweidimensionale Bewegungen und digitale Werkzeuge. Für die Videoauswertung gibt es freie Programme. Die Variante mit Kreide und Klatschen zeigt dasselbe Prinzip und geht ohne Gerät.\n\n**Berufe:** Lotsendienst in der Flugsicherung, Drohnenvermessung, Spieleentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei Motorräder fahren aneinander vorbei. Beide Tachos zeigen 80 km/h. Haben sie dieselbe Geschwindigkeit?**\n\n| | Ich glaube |\n| A | Ja, beide Tachos zeigen dasselbe. |\n| B | Nein, sie fahren in verschiedene Richtungen. |\n| C | Das kommt auf die Farbe an. |\n| D | Nein, das schwerere ist schneller. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| das Tempo | wie schnell |\n| die Richtung | wohin |\n| die Geschwindig­keit | wie schnell und wohin |\n| die Spur | was hinten übrig bleibt, zum Beispiel Punkte |"
+   },
+   {
+    "typ": "text",
+    "titel": "Drohnenpost",
+    "text": "**Die Drohne bringt ein Paket zum roten Haus.** Wohin soll sie fliegen? Wie schnell?\n\n[[Animation pudrohne]]\n\n[[Klick]]\n\n> **Tempo:** wie schnell\n> **Geschwindigkeit:** wie schnell **und wohin**\n> Man zeichnet einen **Pfeil**: Länge = Tempo, Spitze = Richtung."
+   },
+   {
+    "typ": "text",
+    "titel": "Punktspuren lesen",
+    "text": "**Die Drohne macht jede Sekunde einen Punkt.** Was verraten die Punkte?\n\n[[Animation pustrobo]]\n\n[[Klick]]\n\n| Der Abstand | Die Drohne fliegt |\n| bleibt gleich | [[+]] gleich schnell |\n| wird größer | [[+]] immer schneller |\n| wird kleiner | [[+]] immer langsamer |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Mach deine eigene Punktspur",
+    "text": "**Wird ein Ball auf einer Rampe schneller?** Macht selbst eine Punktspur.\n\n| | So geht es |\n| 1 | Eine Person klatscht jede Sekunde. |\n| 2 | Bei jedem Klatschen: Macht einen Strich, wo der Ball ist. |\n| 3 | Messt die Abstände. |\n\n[[Klick]]\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Weg in cm | | | |\n\n[[Klick]]\n\nErgänzt: „Die Abstände werden immer … Der Ball wird immer …“\n\n[[Klick]]\n\nDie Abstände werden immer **größer**. Der Ball wird immer **schneller**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-da-was-ein-l",
+     "pu3-da-spur-mc-l",
+     "pu3-da-drohne-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Pfeile auf der Bahn",
+    "text": "**Ein Spielzeugzug fährt im Kreis. Der Tacho zeigt immer dasselbe.** Schau auf die Pfeile.\n\n[[Bild pu-da-kreis]]\n\n[[Klick]]\n\n| Die Pfeile | |\n| Länge | [[+]] immer gleich |\n| Richtung | [[+]] ändert sich |\n\n[[Klick]]\n\n> In einer Kurve ändert sich die **Geschwindigkeit**, auch wenn das **Tempo** gleich bleibt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-da-kurve-mc-l",
+     "pu3-da-pfeil-luecke-l",
+     "pu3-da-weg-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Tempo | wie schnell |\n> | Geschwindig­keit | wie schnell und wohin |\n> | Pfeil | Länge = Tempo, Spitze = Richtung |\n> | Punktspur | großer Abstand = schnell |\n\n**Rückblick:** Bei den Motorrädern war B richtig. Zeichne zwei gleich lange Pfeile: einen nach links, einen nach rechts."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-da-st-mc-l",
+     "pu3-da-st-spur-mc-l",
+     "pu3-da-st-wind-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-aendern",
   "sek": 1,
   "m": 3,
@@ -4723,6 +5603,76 @@
      "pu3-ae-st-mc",
      "pu3-ae-st-weltall-mc",
      "pu3-ae-st-helm-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-aendern-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was Geschwindigkeit ändert",
+  "beschr": "Eine Murmel ablenken, den Stoß in Zeitlupe vorhersagen, Einkaufswagen anschieben. Kraft, Zeit und Masse mit Je-desto-Sätzen. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "leicht": "v-pu3-aendern",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Viele glauben, der Ball vergisst beim Kick seine alte Bewegung. Die Murmel zeigt das Gegenteil, darum zuerst probieren und erst dann reden.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen und zeichnen | 10 |\n| Murmel anblasen | 35 |\n| Stoß in Zeitlupe, Merksatz | 20 |\n| Einkaufswagen | 20 |\n| Alltag erklären | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Murmel, Strohhalm, Klebeband, Lineal als Startrampe, Schachtel zum Fangen.\n\n**Das glauben viele:** „Der Ball fliegt dorthin, wohin ich trete.“ „Ohne Kraft bleibt alles stehen.“ Im Alltag wirkt immer Reibung, darum scheint der zweite Satz zu stimmen. Gute Gegenbeispiele: Eisstock, Luftkissentisch.\n\n**Hintergrund:** Das ist die Newton'sche Bewegungsgleichung in der Form „Kraft mal Zeit ist Masse mal Zusatzgeschwindigkeit“. Der Lehrplan verlangt sie nur mit Je-desto-Sätzen, darum wird hier nicht gerechnet. Der zweidimensionale Zugang mit dem Stoß von der Seite beugt der Verwechslung von Kraft und Geschwindigkeit vor.\n\n**Berufe:** Fahrzeugtechnik, Sportwissenschaft, Unfallforschung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Ball rollt geradeaus. Du kickst ihn kurz genau von der Seite. Wie rollt er danach?**\n\n| | Ich glaube |\n| A | genau in die Richtung, in die ich kicke |\n| B | schräg weiter |\n| C | einen Bogen, dann wieder geradeaus wie vorher |\n| D | gar nicht mehr |\n\nZeichne: den Ball, den Kick und die Spur danach.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Stoß | ein kurzer Schubs |\n| die Kraft | zieht oder drückt |\n| die Masse | wie viel Kilogramm etwas hat |\n| die Zusatz­geschwindigkeit | das Tempo, das dazukommt |"
+   },
+   {
+    "typ": "text",
+    "titel": "Probier es mit einer Murmel",
+    "text": "**Lasst eine Murmel über den Tisch rollen. Blast sie mit einem Strohhalm von der Seite an.**\n\n| | So geht es |\n| 1 | Eine Person rollt die Murmel. |\n| 2 | Die andere bläst von der Seite. |\n| 3 | Wohin rollt die Murmel? Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas passiert, wenn ihr stärker blast?\n\n[[Klick]]\n\nDie Murmel wird stärker abgelenkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Stoß in Zeitlupe",
+    "text": "**Ein Stoß von der Seite, von hinten oder von vorne.** Zeig zuerst mit dem Finger, wie die Kugel weiterrollt.\n\n[[Animation pustoss]]\n\n[[Klick]]\n\n| Der Stoß kommt | Die Kugel wird |\n| von hinten | [[+]] schneller |\n| von vorne | [[+]] langsamer |\n| von der Seite | [[+]] abgelenkt |\n\n[[Klick]]\n\n> ~ alte Geschwindigkeit + Zusatzgeschwindigkeit = neue Geschwindigkeit\n> Ohne Kraft bleibt alles **gleich**: gleiches Tempo, gleiche Richtung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ae-was-zuord-l",
+     "pu3-ae-elfer-mc-l",
+     "pu3-ae-ohne-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ändert sich?",
+    "text": "**Mia schiebt einen Einkaufswagen an.** Wann wird er schnell? Ändert immer nur einen Regler.\n\n[[Animation puwagen]]\n\n[[Klick]]\n\n| Mia schiebt | Der Wagen wird |\n| stärker | [[+]] schneller |\n| länger | [[+]] schneller |\n| einen vollen Wagen | [[+]] nicht so schnell |\n\n[[Klick]]\n\n> Stark und lang schieben bringt viel. Ein voller Wagen ist schwerer in Fahrt zu bringen und **schwerer zu bremsen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo steckt das im Alltag?",
+    "text": "**Warum ist das so?** Überlegt zu zweit, dann deckt auf.\n\n| | [[?]] Darum |\n| Ein Lkw braucht lange zum Bremsen. | [[?]] Er hat viel Masse. |\n| Beim Werfen holt man weit aus. | [[?]] Die Kraft wirkt länger. |\n| Auf Eis kommt man nicht um die Kurve. | [[?]] Die Kraft von der Seite fehlt. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ae-je-luecke-l",
+     "pu3-ae-matte-mc-l",
+     "pu3-ae-wagen-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | ohne Kraft | nichts ändert sich |\n> | mit Kraft | neue Geschwin­digkeit = alte + Zusatz |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick war B richtig. Der Ball rollt noch geradeaus, und der Kick kommt dazu. Vergleiche mit deiner Zeichnung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ae-st-mc-l",
+     "pu3-ae-st-weltall-mc-l",
+     "pu3-ae-st-helm-mc-l"
     ]
    }
   ]
@@ -4802,6 +5752,81 @@
   ]
  },
  {
+  "id": "v-pu3-kraefte-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kräfte im Alltag",
+  "beschr": "Sechs Kräfte erkennen, mit der Feder messen, eine Gummiringwaage bauen und Kisten über Eis und Teppich ziehen. Mit dem Spiel „Welche Kraft?“. Etwa 200 Minuten.",
+  "thema": "Kräfte",
+  "leicht": "v-pu3-kraefte",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Im Alltag sagt man „Ich wiege 60 Kilo“. Das ist die Masse. Beides nebeneinander hinschreiben: kg für die Masse, N für die Kraft.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Kräfte-Quiz | 20 |\n| Feder und Newton | 20 |\n| Gummiringwaage | 40 |\n| Reibung | 20 |\n| Welt ohne Reibung | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Gummiring, Plastikbecher, Schnur, Lineal, zehn gleiche Münzen, Radiergummi. Für die ganze Klasse: Kraftmesser, Holzklotz, verschiedene Unterlagen.\n\n**Das glauben viele:** „Am Mond gibt es keine Schwerkraft.“ „Masse und Gewicht sind dasselbe.“ „Kraft steckt in einem Körper.“ Besser: Eine Kraft wirkt immer **zwischen** zwei Dingen. Das kommt im nächsten Lernpfad.\n\n**Hintergrund:** Im Alltag sagen wir „Gewicht“ und meinen Kilogramm. Eine Balkenwaage vergleicht Massen und zeigt am Mond dasselbe wie auf der Erde. Ein Gummiring dehnt sich nicht so gleichmäßig wie eine Feder. Das darf beim Diagramm auffallen.\n\n**Berufe:** Orthopädietechnik, Schitechnik, Reifenentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Astronautin hat auf der Erde 60 kg. Was ändert sich auf dem Mond?**\n\n| | Ich glaube |\n| A | Sie hat weniger Masse. |\n| B | Ihre Masse bleibt gleich, aber sie wird schwächer angezogen. |\n| C | Es ändert sich nichts. |\n| D | Sie schwebt. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Masse | wie viel Stoff da ist, in Kilogramm |\n| die Gewichts­kraft | wie stark man angezogen wird, in Newton |\n| dehnen | lang ziehen |\n| rau | nicht glatt, wie Sandpapier |"
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Kraft ist das?",
+    "text": "**Kräfte sieht man nicht. Man sieht nur, was sie machen.** Sechs Bilder, rate mit.\n\n[[Animation pukraftquiz]]\n\n[[Klick]]\n\n| Kraft | Beispiel |\n| Gewichts­kraft | [[+]] Der Apfel fällt. |\n| Reibung | [[+]] Die Bremse bremst. |\n| Federkraft | [[+]] Der Gummiring zieht. |\n| Magnetkraft | [[+]] Der Magnet hält am Kühlschrank. |\n| elektrische Kraft | [[+]] Der geriebene Ballon klebt an der Wand. |\n| Auftrieb | [[+]] Der Ball schwimmt. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gewicht: eine Feder misst mit",
+    "text": "**Häng Schokolade an die Feder.** Wie lang wird sie bei vier Tafeln? Schätz zuerst.\n\n[[Animation pufeder]]\n\n[[Klick]]\n\n> Kräfte misst man in **Newton** (N).\n> 100 g zieht die Erde mit **1 N** an, 1 kg mit **10 N**.\n\n[[Klick]]\n\n| 600 g Schokolade | Erde | Mond |\n| Masse | 600 g | [[+]] 600 g |\n| Gewichts­kraft | 6 N | [[+]] 1 N |\n\n[[Klick]]\n\n> Die **Masse** ist überall gleich.\n> Die **Gewichtskraft** ist auf dem Mond kleiner."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau eine Gummiringwaage",
+    "text": "**Baut eine Waage aus einem Gummiring, einem Becher und einem Lineal.**\n\n| | So geht es |\n| 1 | Hängt den Becher mit einer Schnur an den Gummiring. |\n| 2 | Haltet das Lineal daneben. Wo ist der Rand vom Becher? |\n| 3 | Legt Münzen hinein. Wie weit geht der Becher nach unten? |\n\n[[Klick]]\n\n| Münzen | 1 | 2 | 3 |\n| Dehnung in mm | | | |\n\n[[Klick]]\n\nErgänzt: „Je mehr Münzen, desto … der Gummiring.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-kr-kraft-ein-l",
+     "pu3-kr-gewicht-tab-l",
+     "pu3-kr-masse-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung: manchmal lästig, manchmal lebenswichtig",
+    "text": "**Tom zieht eine Kiste über Eis, Holz und Teppich. Wo muss er am stärksten ziehen?**\n\n[[Animation pureib]]\n\n[[Klick]]\n\n> Die Reibung ist größer, wenn die Flächen **rauer** sind und **stärker aneinandergedrückt** werden.\n\n[[Klick]]\n\n| Hier brauche ich | Reibung |\n| Schuhsohle | [[+]] viel |\n| Fahrradbremse | [[+]] viel |\n| Schi auf Schnee | [[+]] wenig |\n| Rutsche | [[+]] wenig |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Reibung: eine verrückte Welt",
+    "text": "**Stell dir vor: Ab morgen gibt es keine Reibung mehr.** Was passiert in der Früh?\n\n[[Klick]]\n\n| | [[?]] Ohne Reibung |\n| Aufstehen | [[?]] Die Füße rutschen weg. |\n| Schuhe binden | [[?]] Der Knoten geht auf. |\n| Essen | [[?]] Das Brot rutscht aus der Hand. |\n| Schreiben | [[?]] Der Bleistift schreibt nicht. |\n\n[[Klick]]\n\nErfinde noch einen Satz: „Ohne Reibung …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-kr-reib-mc-l",
+     "pu3-kr-zug-tab-l",
+     "pu3-kr-rad-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), 100 g ziehen mit 1 N |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Ergänze: „Auf dem Mond ist die Masse …, aber die Gewichtskraft ist …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-kr-st-mond-mc-l",
+     "pu3-kr-st-mc-l",
+     "pu3-kr-st-feder-tab-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-gegenkraft",
   "sek": 1,
   "m": 3,
@@ -4876,6 +5901,81 @@
   ]
  },
  {
+  "id": "v-pu3-gegenkraft-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kraft und Gegenkraft",
+  "beschr": "Zwei Boote mit einem Seil, zwei Federwaagen, eine Ballonrakete: Kräfte treten immer zu zweit auf. Mit dem Spiel „Such die Gegenkraft“. Etwa 170 Minuten.",
+  "thema": "Kräfte",
+  "leicht": "v-pu3-gegenkraft",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Wer zieht, der bewegt den anderen“ ist die häufigste Vorstellung. Mit zwei Rollbrettern und einem Seil sieht man sofort, dass sich beide bewegen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 10 |\n| Zwei Boote, Merksatz | 20 |\n| Zwei Federwaagen | 20 |\n| Such die Gegenkraft | 15 |\n| Ballonrakete | 40 |\n| Warum heben sie sich nicht auf? | 15 |\n| Üben | 30 |\n\n**Material je Gruppe:** zwei Kraftmesser, lange Schnur, Strohhalm, Luftballon, Klebeband. Schön für die ganze Klasse: zwei Rollbretter oder Drehsessel mit Rollen und ein Seil.\n\n**Das glauben viele:** „Der Stärkere zieht stärker.“ „Bei einem Zusammenstoß drückt der Lkw stärker auf das Auto als das Auto auf den Lkw.“ Die Kräfte sind gleich groß, die Folgen sind verschieden, weil die Massen verschieden sind.\n\n**Hintergrund:** Das ist das Wechselwirkungsgesetz, das im Lehrplan ausdrücklich steht. Gewichtskraft und die Kraft des Bodens auf ein liegendes Buch sind **kein** solches Paar, denn beide wirken auf das Buch.\n\n**Sicherheit:** Auf Rollbrettern sitzen, nicht stehen. Helm empfohlen.\n\n**Berufe:** Raumfahrttechnik, Schiffbau, Sportwissenschaft.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei gleiche Boote, dazwischen ein Seil. Tom hält sein Ende nur fest. Mia zieht. Was passiert?**\n\n| | Ich glaube |\n| A | Nur Toms Boot bewegt sich. |\n| B | Nur Mias Boot bewegt sich. |\n| C | Beide Boote bewegen sich aufeinander zu. |\n| D | Kein Boot bewegt sich. |\n\nSpielt es zuerst mit den Händen nach.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Gegenkraft | die Kraft, die zurückwirkt |\n| entgegen­gesetzt | genau in die andere Richtung |\n| sich abstoßen | sich wegdrücken |"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Boote, ein Seil",
+    "text": "**Jetzt ziehen sie wirklich.** Sag jedes Mal zuerst, was passiert.\n\n[[Animation puboote]]\n\n[[Klick]]\n\n| Wer zieht? | Was passiert? |\n| nur Mia | [[+]] Beide Boote bewegen sich. |\n| nur Tom | [[+]] Beide Boote bewegen sich. |\n\n[[Klick]]\n\n> **Kräfte treten immer zu zweit auf.**\n> Kraft und Gegenkraft sind **gleich groß** und zeigen in **entgegengesetzte Richtungen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Zwei Federwaagen",
+    "text": "**Hängt zwei Kraftmesser ineinander und zieht.** Zeigt einer mehr als der andere?\n\n| Wer zieht? | linker Kraft­messer | rechter Kraft­messer |\n| nur links | | |\n| nur rechts | | |\n| beide | | |\n\n[[Klick]]\n\n**Ergebnis:** Beide zeigen immer **dasselbe**.\n\n[[Klick]]\n\n**Ohne Kraftmesser:** Nehmt zwei gleiche Gummiringe. Beide werden gleich lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-gk-tauzieh-mc-l",
+     "pu3-gk-paar-zuord-l",
+     "pu3-gk-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Such die Gegenkraft",
+    "text": "**Beim Schwimmen drückst du das Wasser nach hinten. Was macht das Wasser?** Fünf Bilder.\n\n[[Animation pugegen]]\n\n[[Klick]]\n\n| | Das wird nach hinten gedrückt |\n| gehen | [[+]] der Boden |\n| schwimmen | [[+]] das Wasser |\n| Rakete | [[+]] das Gas |\n\n[[Klick]]\n\n> Man drückt etwas **nach hinten**. Die Gegenkraft schiebt uns **nach vorne**."
+   },
+   {
+    "typ": "text",
+    "titel": "Versuch: Die Ballonrakete",
+    "text": "**Ein Luftballon fährt an einer Schnur durch die Klasse.**\n\n| | So geht es |\n| 1 | Fädelt eine lange Schnur durch einen Strohhalm. Spannt die Schnur. |\n| 2 | Blast einen Ballon auf und haltet ihn zu. |\n| 3 | Klebt ihn an den Strohhalm. Loslassen! |\n\n[[Klick]]\n\nErgänzt: „Der Ballon drückt die Luft nach … Die Luft drückt den Ballon nach …“\n\n[[Klick]]\n\nDer Ballon drückt die Luft nach **hinten**. Die Luft drückt den Ballon nach **vorne**."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum heben sie sich nicht auf?",
+    "text": "**Mia zieht an Tom. Tom zieht gleich stark an Mia. Warum bleibt nicht alles stehen?**\n\n[[Klick]]\n\n| | Wer spürt die Kraft? |\n| Mia zieht an Tom | [[+]] Tom |\n| Tom zieht an Mia | [[+]] Mia |\n\n[[Klick]]\n\n> Kraft und Gegenkraft wirken auf **zwei verschiedene Körper**. Darum heben sie sich nicht auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-gk-apfel-mc-l",
+     "pu3-gk-eis-mc-l",
+     "pu3-gk-wer-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft und Gegenkraft | immer gleich groß, entgegen­gesetzt |\n> | Sie wirken auf | zwei verschiedene Körper |\n> | Antrieb | nach hinten drücken, nach vorne kommen |\n\n**Rückblick:** Bei den Booten war C richtig. Zeig es mit einem Partner: Drückt die Handflächen gegeneinander. Wer spürt etwas?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-gk-st-mc-l",
+     "pu3-gk-st-rakete-mc-l",
+     "pu3-gk-st-lkw-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-verkehr",
   "sek": 1,
   "m": 3,
@@ -4940,6 +6040,76 @@
      "pu3-vk-st-mc",
      "pu3-vk-st-weg-mc",
      "pu3-vk-st-zone-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-verkehr-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Sicher unterwegs",
+  "beschr": "Die eigene Reaktionszeit messen, den Anhalteweg mit und ohne Ablenkung vergleichen, Helm und Gurt verstehen. Mit dem fallenden Lineal. Etwa 180 Minuten.",
+  "thema": "Kräfte",
+  "leicht": "v-pu3-verkehr",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Die Strecken wirklich abgehen lassen. 18 m und 54 m am Gang oder im Hof sagen mehr als jede Zahl. Wer selbst einen Unfall erlebt hat, muss nicht erzählen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen und abschreiten | 10 |\n| Reaktions­zeit messen | 30 |\n| Anhalte­weg | 25 |\n| Was macht den Weg länger? | 15 |\n| Helm und Gurt, Eierversuch | 30 |\n| Üben | 40 |\n\n**Material:** je Zweiergruppe ein 30-cm-Lineal. Für den Eierversuch: Eier, Sackerl, Schachtel, Zeitungspapier.\n\n**Das glauben viele:** „Doppelt so schnell heißt doppelt so langer Weg.“ „Mit dem Gurt kann man sich auch mit den Händen abstützen.“ Bei 50 km/h müsste man mehr als das Zwanzigfache seines Gewichts halten.\n\n**Hintergrund:** Die Faustformeln aus der Fahrschule: Reaktionsweg = Tempo durch 10 mal 3, Bremsweg = Tempo durch 10 mal Tempo durch 10. Bei einer Notbremsung ist der Bremsweg ungefähr halb so lang.\n\n**Fächer verbinden:** Verkehrs- und Mobilitätsbildung (fächerübergreifendes Thema), Mathematik, Bewegung und Sport.\n\n**Achtung:** In manchen Klassen gibt es Kinder mit Unfällen in der Familie. Keine Unfallbilder zeigen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Mit 30 km/h braucht ein Auto etwa 18 m, bis es steht. Wie viel braucht es mit 60 km/h?**\n\n| | Ich glaube |\n| A | auch ungefähr 18 m |\n| B | ungefähr 25 m |\n| C | ungefähr 36 m, das Doppelte |\n| D | ungefähr 54 m, das Dreifache |\n\nGeht eure Länge am Gang ab.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| reagieren | etwas sehen und dann handeln |\n| der Reaktions­weg | So weit fährt man, bevor man bremst. |\n| der Bremsweg | So weit fährt man beim Bremsen. |\n| abgelenkt | Man denkt an etwas anderes. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell reagierst du?",
+    "text": "**Ein Lineal fällt, du fängst es.** Je weniger Zentimeter, desto schneller bist du.\n\n| | So geht es |\n| 1 | Eine Person hält das Lineal oben. Deine Finger sind unten bei 0 cm. |\n| 2 | Das Lineal fällt. Du fängst es. Lies ab! |\n| 3 | Noch einmal: Zähl dabei laut 7, 14, 21, 28 … |\n\n[[Klick]]\n\n[[Animation pulineal]]\n\n[[Klick]]\n\n> Die **Reaktionszeit** ist die Zeit vom Sehen bis zum Handeln. Wer abgelenkt ist, reagiert **viel später**."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Ball auf der Straße",
+    "text": "**Ein Ball rollt auf die Straße. Kann das Auto noch anhalten?** Sag zuerst, was passiert.\n\n[[Animation puanhalt]]\n\n[[Klick]]\n\n> ~ Anhalteweg = Reaktionsweg + Bremsweg\n\n[[Klick]]\n\n| km/h | Reaktion | Bremsen | Summe |\n| 30 | 9 m | 9 m | [[+]] 18 m |\n| 60 | 18 m | 36 m | [[+]] 54 m |\n\n[[Klick]]\n\n> **Doppeltes Tempo:** doppelter Reaktionsweg, aber **vierfacher** Bremsweg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-vk-was-ein-l",
+     "pu3-vk-anhalt-tab-l",
+     "pu3-vk-ablenk-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht den Weg länger?",
+    "text": "**Was wird länger: der Reaktionsweg oder der Bremsweg?** Überleg zuerst.\n\n| | [[?]] Länger wird |\n| Blick aufs Handy | [[?]] der Reaktions­weg |\n| sehr müde sein | [[?]] der Reaktions­weg |\n| nasse Straße | [[?]] der Bremsweg |\n| schneller fahren | [[?]] beide |\n\n[[Klick]]\n\n**Ausprobieren:** Ein Rad fährt 5 m in jeder Sekunde. Du schaust eine Sekunde aufs Handy. Geht die 5 m ab: So weit fährst du blind."
+   },
+   {
+    "typ": "text",
+    "titel": "Helm, Gurt und Knautschzone",
+    "text": "**Helm, Gurt und Knautschzone machen dasselbe: Das Bremsen dauert länger.** Warum hilft das?\n\n[[Klick]]\n\nDauert das Bremsen länger, ist die **Kraft kleiner**.\n\n[[Klick]]\n\n**Versuch:** Lasst ein rohes Ei aus 1 m Höhe fallen.\n\n| | Das Ei |\n| auf den Boden (in einem Sackerl) | [[+]] zerbricht |\n| in eine Schachtel mit Zeitungspapier | [[+]] bleibt meistens ganz |\n\n[[Klick]]\n\n> Ein Helm hilft nur, wenn er **fest sitzt** und der Riemen **zu** ist. Nach einem Sturz braucht man einen neuen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-vk-helm-luecke-l",
+     "pu3-vk-nass-mc-l",
+     "pu3-vk-handy-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Reaktions­weg | Gefahr gesehen, noch nicht gebremst |\n> | Bremsweg | von der Bremse bis zum Stehen |\n> | doppeltes Tempo | Bremsweg viermal so lang |\n> | Ablenkung | Man reagiert viel später. |\n> | Helm, Gurt | längeres Bremsen, kleinere Kraft |\n\n**Rückblick:** Richtig war D. Erzähl es jemandem zu Hause: „Mit 60 km/h braucht ein Auto …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-vk-st-mc-l",
+     "pu3-vk-st-weg-mc-l",
+     "pu3-vk-st-zone-mc-l"
     ]
    }
   ]
@@ -5019,6 +6189,86 @@
      "pu3-mg-st-mc",
      "pu3-mg-st-kompass-mc",
      "pu3-mg-st-stab-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-magnete-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Magnete",
+  "beschr": "Was wird angezogen? Pole, Magnetfeld mit Kompass und Eisenspänen, und ein Modell, das erklärt, warum man einen einzelnen Pol nie findet. Etwa 200 Minuten.",
+  "thema": "Magnetismus",
+  "leicht": "v-pu3-magnete",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Magnete ziehen Metall an“ stimmt nicht. Eine Aludose, ein Stück Kupferdraht und einen Silberring zum Testen mitnehmen. Vorsicht bei Münzen: 1, 2 und 5 Cent sind innen aus Stahl und werden angezogen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3, 7 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Was zieht ein Magnet an? | 25 |\n| Pole | 15 |\n| Magnet­feld mit Eisenspänen | 25 |\n| Erde und Kompass | 15 |\n| Modell, Draht teilen | 45 |\n| Üben | 40 |\n\n**Material je Gruppe:** zwei Stabmagnete, Eisendraht (weich genug für die Zange, zum Beispiel aufgebogene Büroklammer), Zange, Kompass, Eisenfeilspäne in einer verschlossenen flachen Schale.\n\n**Das glauben viele:** „Magnete ziehen alle Metalle an.“ „Große Magnete sind immer stärker.“ „Nordpol ist plus, Südpol ist minus.“ Magnetische Pole und elektrische Ladungen sind zwei verschiedene Dinge.\n\n**Hintergrund:** Das Eisen-Magnet-Modell steht wörtlich im Lehrplan, ebenso das Vergleichen von Modellen mit eigenen Beobachtungen. 1-, 2- und 5-Cent-Münzen bestehen aus Stahl mit einer Kupferschicht, 10 bis 50 Cent nicht.\n\n**Sicherheit:** Menschen mit Herzschrittmacher halten von starken Magneten Abstand. Kleine Neodym-Magnete sind beim Verschlucken lebensgefährlich, nicht austeilen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du brichst einen Stabmagneten in der Mitte auseinander. Was bekommst du?**\n\n| | Ich glaube |\n| A | ein Stück nur mit Nordpol, ein Stück nur mit Südpol |\n| B | zwei kleinere Magnete, jeder mit Nordpol und Südpol |\n| C | zwei Stücke Eisen, nicht mehr magnetisch |\n| D | einen starken und einen schwachen Magneten |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Pol | das Ende von einem Magneten |\n| anziehen | Sie gehen zusammen. |\n| abstoßen | Sie drücken sich weg. |\n| der Kompass | eine Nadel, die nach Norden zeigt |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was zieht ein Magnet an?",
+    "text": "**Was zieht ein Magnet an?** Schreib zuerst auf, was du glaubst.\n\n[[Animation pumagnet]]\n\n[[Klick]]\n\n**Mit echten Sachen:** Testet zehn Dinge aus der Klasse. Macht zwei Haufen: „ja“ und „nein“.\n\n[[Klick]]\n\n> Magnete ziehen **Eisen** an (auch Nickel und Kobalt).\n> Aluminium, Kupfer, Gold und Silber werden **nicht** angezogen.\n\n[[Klick]]\n\n**Achtung:** Starke Magnete nie zu Handys oder Bankomatkarten legen. Kleine Magnete nie in den Mund nehmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Pole",
+    "text": "**Ein Magnet hat zwei Pole: Nord und Süd.** Was passiert, wenn zwei Magnete nahe zusammenkommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| Pole | Was passiert? |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-mg-eisen-ein-l",
+     "pu3-mg-pole-mc-l",
+     "pu3-mg-dose-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Raum um den Magneten",
+    "text": "**Ein Magnet wirkt, ohne etwas zu berühren.** Tipp ins Bild: Die Kompasse zeigen es.\n\n[[Animation pufeld]]\n\n[[Klick]]\n\n**Zum Nachmachen:** Legt ein Blatt auf den Magneten. Streut Eisenspäne darauf. Klopft leicht.\n\n[[Klick]]\n\n> Rund um einen Magneten ist ein **Magnetfeld**. Es zeigt vom Nordpol zum Südpol.\n> An den **Polen** ist es am stärksten."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Erde ist ein Magnet",
+    "text": "**Warum zeigt eine Kompassnadel nach Norden?**\n\n[[Bild pu-mg-erde]]\n\n[[Klick]]\n\nAuch die **Erde ist ein Magnet**. Die Nadel dreht sich so, wie es das Magnetfeld der Erde will.\n\n[[Klick]]\n\nZeigt alle mit dem Arm: Wo ist bei uns Norden? Prüft es mit einem Kompass."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum ist Eisen magnetisch?",
+    "text": "**Ein Nagel ist kein Magnet. Streichst du mit einem Magneten darüber, wird er einer.** Warum?\n\n[[Animation nagelmagnet]]\n\n[[Klick]]\n\nIm Eisen sind sehr viele winzige Magnete.\n\n| Die kleinen Magnete | Der Nagel ist |\n| zeigen durcheinander | [[+]] kein Magnet |\n| sind geordnet | [[+]] ein Magnet |\n\n[[Klick]]\n\n> **Eisen-Magnet-Modell:** Magnetisches Eisen besteht aus vielen kleinen, geordneten Magneten.\n> Einen einzelnen Pol gibt es nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Draht magnetisieren und teilen",
+    "text": "**Macht selbst einen Magneten.** Ihr braucht ein Stück Eisendraht, einen Magneten, eine Zange und einen Kompass.\n\n| | So geht es | Was sehe ich? |\n| 1 | Streicht zwanzigmal in **dieselbe** Richtung über den Draht. | |\n| 2 | Haltet den Draht an den Kompass. | |\n| 3 | Zwickt den Draht durch. Prüft beide Stücke. | |\n\n[[Klick]]\n\nErgänzt: „Nach dem Teilen haben wir … Magnete.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-mg-modell-luecke-l",
+     "pu3-mg-teilen-mc-l",
+     "pu3-mg-hitze-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | angezogen wird | Eisen, Nickel, Kobalt |\n> | Pole | gleiche stoßen ab, verschiedene ziehen an |\n> | Magnet­feld | vom Nordpol zum Südpol |\n> | Modell | viele kleine geordnete Magnete |\n> | Teilen | ergibt immer zwei ganze Magnete |\n\n**Rückblick:** B war richtig. Zeichne einen Magneten und viele kleine Magnete darin. Schneide ihn in der Mitte durch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-mg-st-mc-l",
+     "pu3-mg-st-kompass-mc-l",
+     "pu3-mg-st-stab-mc-l"
     ]
    }
   ]
@@ -5113,6 +6363,96 @@
   ]
  },
  {
+  "id": "v-pu3-stromkreis-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Der Stromkreis",
+  "beschr": "Ein Lämpchen zum Leuchten bringen, Schaltplan zeichnen, Elektronen zählen, Leiter und Nichtleiter erforschen. Mit dem Spiel „Leuchtet es?“. Etwa 150 Minuten.",
+  "thema": "Stromkreis",
+  "leicht": "v-pu3-stromkreis",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Die Lampe verbraucht Strom“ sagt fast jeder, auch im Fernsehen. Besser immer sagen: „Die Lampe braucht Energie.“ Echtes Material zuerst, der Schaltplan danach.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4, 7 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen (Schritt 1) | 5 |\n| Lämpchen zum Leuchten bringen | 15 |\n| Spiel „Leuchtet es?“, Merksatz | 15 |\n| Schalt­plan | 10 |\n| Elektronen und Fahrradkette | 20 |\n| Leiter und Nichtleiter mit Protokoll | 25 |\n| Zwei Lampen | 10 |\n\n**Material je Gruppe:** Flachbatterie 4,5 V, Glühlämpchen 3,5 V ohne Fassung, zwei Kabel mit Krokodilklemmen, Büroklammer, Nagel, Alufolie, Holzstab, Plastiklineal, Bleistift (an beiden Enden gespitzt). Erst danach Fassungen austeilen, sonst sieht niemand die zwei Anschlüsse.\n\n**Das glauben viele:** „Ein Kabel genügt.“ „Die Lampe verbraucht Strom.“ „Der Strom muss erst bis zur Lampe rinnen.“ Diese Sätze nicht gleich verbessern, sondern mit Schritt 7 prüfen lassen.\n\n**Hintergrund:** „Stromverbrauch“ ist Alltagssprache und meint Energie. Messgeräte zeigen vor und nach der Lampe denselben Wert. Die technische Stromrichtung (Plus nach Minus) ist umgekehrt zur Bewegung der Elektronen. Das muss hier noch nicht vorkommen. Serien- und Parallelschaltung nur beschreiben, nicht rechnen.\n\n**Sicherheit:** Kurzschluss vermeiden, keine Lithium-Akkus verwenden. Nie an der Steckdose.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Lampe hängt mit zwei Kabeln an einer Batterie und leuchtet. Wie viel Strom fließt im zweiten Kabel zurück?**\n\n| | Ich glaube |\n| A | Keiner. Ein Kabel würde reichen. |\n| B | Weniger. Die Lampe verbraucht etwas davon. |\n| C | Gleich viel wie im ersten Kabel. |\n| D | Mehr als im ersten Kabel. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Strom­kreis | der ganze Weg vom Strom, einmal rundherum |\n| geschlossen | ohne Lücke |\n| der Pol | Anschluss der Batterie (+ oder −) |\n| der Leiter | lässt Strom durch |"
+   },
+   {
+    "typ": "text",
+    "titel": "Bring das Lämpchen zum Leuchten",
+    "text": "**Ihr habt eine Flachbatterie, ein Lämpchen und zwei Kabel. Bringt das Lämpchen zum Leuchten!**\n\n| | So geht es |\n| 1 | Probiert aus. |\n| 2 | Zeichnet, was ihr gemacht habt. |\n| 3 | Schreibt dazu: „leuchtet“ oder „leuchtet nicht“. |\n\n[[Klick]]\n\n> **Vorsicht, Kurzschluss:** Nie die zwei Blechzungen der Batterie direkt mit einem Kabel verbinden. Es wird heiß.\n> Nimm immer eine Batterie, **nie die Steckdose**."
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtet es?",
+    "text": "**Sieben Schaltungen. Entscheide zuerst, dann drück.** Daumen hoch: Es leuchtet. Daumen runter: Es leuchtet nicht.\n\n[[Animation puleuchtet]]\n\n[[Klick]]\n\nErgänzt: „Das Lämpchen leuchtet nur, wenn der Kreis …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Der geschlossene Kreis",
+    "text": "**Wo geht der Strom in der Lampe?** Fahr den Weg mit dem Finger nach.\n\n[[Bild pu-sk-lampe]]\n\n[[Klick]]\n\nDer Strom muss durch den dünnen **Glühdraht**. Dann leuchtet er.\n\n[[Klick]]\n\n> **Stromkreis:** Strom fließt nur, wenn der Kreis **geschlossen** ist.\n> Ein **Schalter** öffnet und schließt den Kreis."
+   },
+   {
+    "typ": "text",
+    "titel": "Schaltplan zeichnen",
+    "text": "**Statt Bildern zeichnet man Zeichen.** Jeder auf der Welt versteht sie.\n\n[[Bild pu-sk-plan]]\n\n[[Klick]]\n\n| Bauteil | Zeichen |\n| Batterie | [[+]] [[Skizze pu-sz-batterie]] |\n| Lampe | [[+]] [[Skizze pu-sz-lampe]] |\n| Schalter (offen) | [[+]] [[Skizze pu-sz-schalter]] |\n| Kabel | [[+]] [[Skizze pu-sz-kabel]] |\n\n[[Klick]]\n\n**Jetzt du:** Zeichne eine Batterie, einen Schalter und eine Lampe. Verbinde sie mit dem Lineal zu einem Rechteck."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-sk-zeichen-zuord-l",
+     "pu3-sk-finger-mc-l",
+     "pu3-sk-haus-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was fließt da eigentlich?",
+    "text": "**Im Draht sind winzige Teilchen: die Elektronen.** Bleiben welche in der Lampe stecken? Schau auf die zwei Zähler.\n\n[[Animation pukreis]]\n\n[[Klick]]\n\n| | vor der Lampe | nach der Lampe |\n| Elektronen | [[+]] gleich viele | [[+]] gleich viele |\n\n[[Klick]]\n\n> **Strom** heißt: Elektronen wandern durch den Draht.\n> Sie gehen in der Lampe **nicht** verloren."
+   },
+   {
+    "typ": "text",
+    "titel": "Und was kommt dann bei der Lampe an?",
+    "text": "**Kein Elektron geht verloren. Warum ist die Batterie trotzdem irgendwann leer?** Vergleiche mit dem Fahrrad.\n\n[[Animation pukette]]\n\n[[Klick]]\n\n| Fahrrad | Strom­kreis |\n| deine Beine | [[+]] Batterie |\n| Kette | [[+]] Elektronen |\n| Hinterrad | [[+]] Lampe |\n\n[[Klick]]\n\n> Die Batterie gibt **Energie** ab, nicht Strom. Die Lampe macht daraus Licht und Wärme.\n> Der Strom ist vor und nach der Lampe **gleich groß**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Was leitet den Strom?",
+    "text": "**Im Kreis ist eine Lücke. Was kannst du hineinlegen, damit die Lampe leuchtet?** Schreib zuerst auf, was du glaubst.\n\n[[Animation puleiter]]\n\n[[Klick]]\n\n| | Ich glaube | Ergebnis |\n| Eisennagel | | |\n| Holzstab | | |\n| Bleistift­mine | | |\n\n[[Klick]]\n\n> **Leiter** lassen Strom durch: alle **Metalle**, die Bleistiftmine und dein Körper.\n> **Nichtleiter** lassen ihn nicht durch: Kunststoff, Glas, trockenes Holz, Gummi."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Lampen, zwei Möglichkeiten",
+    "text": "**In der alten Lichterkette sind alle Lämpchen dunkel, wenn eines kaputt ist. Zu Hause nicht. Warum?**\n\n[[Animation lichterkette]]\n\n[[Klick]]\n\n| | Lichter­kette | zu Hause |\n| Name | [[+]] Serien­schaltung | [[+]] Parallel­schaltung |\n| Weg | [[+]] ein Weg für alle | [[+]] jede Lampe hat einen eigenen |\n| eine kaputt | [[+]] alle dunkel | [[+]] andere leuchten |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-sk-ampere-mc-l",
+     "pu3-sk-leiter-ein-l",
+     "pu3-sk-verbrauch-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Strom­kreis | Er muss geschlossen sein. |\n> | Strom | Elektronen wandern. |\n> | vor und nach der Lampe | gleich viel Strom |\n> | Leiter und Nichtleiter | Metalle leiten, Kunst­stoff und Glas nicht |\n> | Serie und parallel | ein Weg für alle, oder jede Lampe mit eigenem Weg |\n\n**Rückblick:** Richtig ist C. Ergänze: „Die Lampe verbraucht keinen Strom. Sie macht aus Energie …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-sk-st-mc-l",
+     "pu3-sk-st-plan-mc-l",
+     "pu3-sk-st-mia-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-ohm",
   "sek": 1,
   "m": 3,
@@ -5197,6 +6537,91 @@
   ]
  },
  {
+  "id": "v-pu3-ohm-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Spannung, Stromstärke, Widerstand",
+  "beschr": "Was treibt die Elektronen an? Messgeräte richtig anstecken, mit einer Bleistiftmine das Licht regeln und Messpunkte sammeln. Mit dem Spiel „Richtig angesteckt?“. Etwa 200 Minuten.",
+  "thema": "Stromkreis",
+  "leicht": "v-pu3-ohm",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Immer mit der Frage reden, nicht mit dem Buchstaben: „Wie stark ist der Antrieb?“, „Wie viel fließt?“, „Wie stark wird gebremst?“ Eine Rechnung genügt, die Je-desto-Sätze sind wichtiger.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 4, 5, 7, 8. Die Rechnung (Schritt 9) ist Ausbau, sie ist im Lehrplan nicht verlangt.\n\n| Ablauf | Minuten |\n| Abstimmen, Spannung | 20 |\n| Werte zuordnen | 10 |\n| Strom­stärke, Messgeräte | 25 |\n| Bleistiftmine als Versuch | 25 |\n| Messreihe mit Diagramm | 30 |\n| Rechnen und üben | 40 |\n\n**Material je Gruppe:** Flachbatterie 4,5 V, Lämpchen 3,5 V mit Fassung, drei Kabel mit Klemmen, längs gespaltener Bleistift (weich, 2B bis 6B), Multimeter.\n\n**Das glauben viele:** „Spannung fließt.“ „Die Batterie liefert immer gleich viel Strom.“ Hilfreicher Satz: Spannung liegt **zwischen** zwei Punkten, Strom fließt **durch** ein Bauteil.\n\n**Hintergrund:** Das Bild von Gedränge und freiem Platz ist das **Elektronengasmodell**, das im Lehrplan steht. Die Unterschiede in der Dichte sind in Wirklichkeit winzig. In der Animation ist das stark übertrieben. Ein Glühlämpchen ist kein konstanter Widerstand, darum wird in Schritt 8 mit einem Widerstand gemessen.\n\n**Sicherheit:** Das Amperemeter nie direkt an die Batterie. Die Mine wird bei kurzem Weg heiß, nur kurz einschalten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Lämpchen leuchtet an einer Batterie. Jetzt kommt eine zweite Batterie dazu, hintereinander. Was passiert?**\n\n| | Ich glaube |\n| A | Nichts. |\n| B | Es leuchtet heller, und es fließt mehr Strom. |\n| C | Es leuchtet heller, aber es fließt gleich viel Strom. |\n| D | Es leuchtet gleich hell, aber doppelt so lang. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Spannung | Wie stark ist der Antrieb? In Volt (V) |\n| die Strom­stärke | Wie viel fließt? In Ampere (A) |\n| der Wider­stand | Wie stark wird gebremst? In Ohm (Ω) |"
+   },
+   {
+    "typ": "text",
+    "titel": "Spannung: Was die Elektronen antreibt",
+    "text": "**Warum wandern die Elektronen los?** Vergleiche links und rechts.\n\n[[Animation pudruck]]\n\n[[Klick]]\n\n| Seite | Elektronen |\n| Minus | [[+]] Es ist eng, viele Elektronen. |\n| Plus | [[+]] Es ist viel Platz. |\n\nDarum wandern sie von Minus nach Plus.\n\n[[Klick]]\n\n> Die **Spannung** U gibt an, wie stark die Elektronen angetrieben werden.\n> Man misst sie in **Volt** (V)."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Volt hat das?",
+    "text": "**Wie viel Volt hat das?** Ordne zu: 1,5 V, 5 V, 12 V, 230 V\n\n| | [[?]] Spannung |\n| kleine Batterie (AA) | [[?]] 1,5 V |\n| USB-Ladegerät | [[?]] 5 V |\n| Autobatterie | [[?]] 12 V |\n| Steckdose | [[?]] 230 V |\n\n[[Klick]]\n\n> Die **Steckdose** ist lebensgefährlich. Batterien bis 12 V spürst du mit trockenen Händen nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Stromstärke: Wie viel fließt?",
+    "text": "**Auf einer Straße zählst du Autos: Wie viele fahren in einer Minute vorbei?** Beim Strom zählt man Elektronen.\n\n[[Klick]]\n\n> Die **Stromstärke** I gibt an, wie viele Elektronen in jeder Sekunde vorbeikommen.\n> Man misst sie in **Ampere** (A).\n\n[[Klick]]\n\n| | [[?]] Strom­stärke |\n| LED | [[?]] 0,02 A |\n| Handy beim Laden | [[?]] 2 A |\n| Wasser­kocher | [[?]] 9 A |\n| Blitz | [[?]] 20 000 A |"
+   },
+   {
+    "typ": "text",
+    "titel": "Richtig angesteckt?",
+    "text": "**Zwei Messgeräte, zwei Plätze.** Entscheide zuerst, dann drück.\n\n[[Animation pumess]]\n\n[[Klick]]\n\n[[Bild pu-oh-mess]]\n\n[[Klick]]\n\n> **Amperemeter:** Es kommt **in** den Kreis.\n> **Voltmeter:** Es kommt **neben** das Bauteil."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-oh-groesse-zuord-l",
+     "pu3-oh-falsch-mc-l",
+     "pu3-oh-druck-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Bleistiftmine als Lichtregler",
+    "text": "**Der Weg durch die Bleistiftmine wird länger. Was macht die Lampe?**\n\n[[Animation pumine]]\n\n[[Klick]]\n\n| Der Weg | Die Lampe |\n| kurz | [[+]] hell |\n| lang | [[+]] dunkel |\n\n[[Klick]]\n\nDie Elektronen stoßen in der Mine an. Ein langer Weg bremst sie mehr.\n\n[[Klick]]\n\n> Der **Widerstand** R gibt an, wie stark ein Bauteil den Strom behindert.\n> Man misst ihn in **Ohm** (Ω)."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Spannung und Stromstärke",
+    "text": "**Mehr Batterien: Fließt dann mehr Strom?** Zeig zuerst, wo der nächste Punkt liegt. Dann miss.\n\n[[Animation puohm]]\n\n[[Klick]]\n\n| Spannung | 1,5 V | 3 V | 4,5 V |\n| Strom | [[+]] 0,1 A | [[+]] 0,2 A | [[+]] 0,3 A |\n\n[[Klick]]\n\n> **Je größer die Spannung, desto größer die Stromstärke.**\n> **Je größer der Widerstand, desto kleiner die Stromstärke.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Kurz gerechnet",
+    "text": "**An einem Widerstand liegen 6 V an. Es fließen 2 A. Wie groß ist er?**\n\n> ~ Widerstand = [[Spannung | Stromstärke]]\n\n[[Klick]]\n\n~ R = [[6 V | 2 A]] [[+]] = 3 Ω\n\n[[Klick]]\n\n**Jetzt du:** 10 V und 2 A.\n\n~ R = [[10 V | 2 A]] [[+]] = 5 Ω"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-oh-je-luecke-l",
+     "pu3-oh-diagramm-tab-l",
+     "pu3-oh-rechnen-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Größe | sagt | Einheit |\n> | Span­nung U | Wie stark ist der Antrieb? | Volt (V) |\n> | Strom­stärke I | Wie viel fließt? | Am­pere (A) |\n> | Wider­stand R | Wie stark wird gebremst? | Ohm (Ω) |\n\n**Rückblick:** Am Anfang war B richtig. Ergänze: „Zwei Batterien haben mehr … Darum fließt mehr …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-oh-st-modell-mc-l",
+     "pu3-oh-st-mine-mc-l",
+     "pu3-oh-st-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-emagnet",
   "sek": 1,
   "m": 3,
@@ -5266,6 +6691,81 @@
      "pu3-em-st-mc",
      "pu3-em-st-fair-mc",
      "pu3-em-st-klingel-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-emagnet-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Wirkungen des Stroms und Elektromagnet",
+  "beschr": "Vier Wirkungen erkennen, Ørsteds Entdeckung nachmachen, einen Elektromagneten bauen und eine Klingel verstehen. Mit dem Spiel „Welche Wirkung?“. Etwa 150 Minuten.",
+  "thema": "Stromkreis",
+  "leicht": "v-pu3-emagnet",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Immer nur eine Sache ändern. Das am besten laut sagen lassen: „Ich ändere … Alles andere bleibt gleich.“\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4. Klingel und Vergleich sind Ausbau.\n\n| Ablauf | Minuten |\n| Abstimmen, Spiel zu den Wirkungen | 20 |\n| Ørsted, mit echtem Kompass | 15 |\n| Elektro­magnet bauen und zählen | 40 |\n| Dauer­magnet oder Elektro­magnet | 10 |\n| Klingel | 15 |\n| Üben | 30 |\n\n**Material je Gruppe:** Eisennagel (etwa 10 cm), 2 m isolierter Kupferdraht, Flachbatterie, zehn Büroklammern, Kompass.\n\n**Das glauben viele:** „Der Strom fließt durch den Nagel.“ Der Draht ist isoliert, der Nagel wird nur magnetisch. „Kupfer wird von Magneten angezogen.“ Mit einem Kühlschrankmagneten prüfen lassen.\n\n**Hintergrund:** Der Eisenkern verstärkt das Feld der Spule, weil sich im Eisen viele kleine Magnete ausrichten (Lernpfad „Magnete“). Nach dem Ausschalten bleibt der Nagel oft ein wenig magnetisch. Die Zahlen in der Animation sind vereinfacht. Im echten Versuch wächst die Zahl der Klammern nicht so gleichmäßig.\n\n**Berufe:** Elektrotechnik, Mechatronik, Schrottwirtschaft, Medizintechnik (MRT).\n\n**Sicherheit:** Spule mit wenig Windungen ist fast ein Kurzschluss. Immer nur einige Sekunden einschalten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Kran hebt ein ganzes Auto, ohne Haken. Dann lässt er es fallen. Wie geht das?**\n\n| | Ich glaube |\n| A | In der Scheibe ist ein starker Dauer­magnet. |\n| B | In der Scheibe fließt Strom, darum ist sie ein Magnet. |\n| C | Die Scheibe saugt das Auto mit Luft an. |\n| D | Die Scheibe ist geladen wie ein geriebener Luftballon. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Spule | ein Draht, der oft im Kreis gewickelt ist |\n| die Windung | einmal herum |\n| der Eisenkern | das Eisen in der Mitte |\n| der Dauer­magnet | ein Magnet, der immer wirkt |"
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Wirkung ist das?",
+    "text": "**Strom sieht man nicht. Man merkt nur, was er macht.** Sieben Geräte, vier Wirkungen.\n\n[[Animation puwirkung]]\n\n[[Klick]]\n\n| Wirkung | Beispiele |\n| Wärme | [[+]] Toaster, Föhn |\n| Licht | [[+]] LED, Bildschirm |\n| Magnet | [[+]] Motor, Klingel |\n| chemisch | [[+]] Akku laden |"
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Entdeckung im Hörsaal",
+    "text": "**1820: Hans Christian Ørsted schaltet einen Strom ein. Daneben liegt ein Kompass.** Was macht die Nadel?\n\n[[Animation puoersted]]\n\n[[Klick]]\n\nDie Nadel dreht sich. Der Strom wirkt also wie ein Magnet.\n\n[[Klick]]\n\n> **Jeder elektrische Strom hat ein Magnetfeld.** Schaltet man den Strom aus, ist das Magnetfeld weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Bau dir einen Elektromagneten",
+    "text": "**Ein Draht um einen Nagel, dazu Strom: Fertig ist der Elektromagnet.** Wie wird er stärker?\n\n[[Animation puspule]]\n\n[[Klick]]\n\n| Ich nehme | Der Magnet ist |\n| mehr Windungen | [[+]] stärker |\n| mehr Strom | [[+]] stärker |\n| keinen Eisenkern | [[+]] viel schwächer |\n\n[[Klick]]\n\n> Ein **Elektromagnet** ist eine Spule mit Eisenkern.\n> Man kann ihn **ein- und ausschalten**.\n\n[[Klick]]\n\n**Baut selbst einen:** Eisennagel, 2 m isolierter Draht, Flachbatterie. Wie viele Büroklammern hält er bei 10, 20 und 30 Windungen? Nur kurz einschalten, der Draht wird warm."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-em-wirkung-ein-l",
+     "pu3-em-stark-mc-l",
+     "pu3-em-oersted-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dauermagnet oder Elektromagnet?",
+    "text": "**Beide ziehen Eisen an. Was ist der Unterschied?**\n\n| | Dauer­magnet | Elektro­magnet |\n| braucht Strom | [[+]] nein | [[+]] ja |\n| kann man ausschalten | [[+]] nein | [[+]] ja |\n| gut für | [[+]] Kompass | [[+]] Kran |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Klingel, die sich selbst ausschaltet",
+    "text": "**Du drückst einmal, und es läutet viele Male. Warum?** Schau auf den roten Kontakt.\n\n[[Animation puklingel]]\n\n[[Klick]]\n\n| | Das passiert |\n| 1 | [[+]] Strom fließt, die Spule ist ein Magnet. |\n| 2 | [[+]] Sie zieht den Klöppel an: Ding! |\n| 3 | [[+]] Dabei geht der Kreis auf, der Strom ist weg. |\n| 4 | [[+]] Die Feder holt den Klöppel zurück. Der Kreis ist wieder zu. |\n\nDann geht es wieder bei 1 los."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-em-tuer-mc-l",
+     "pu3-em-vergleich-ein-l",
+     "pu3-em-messung-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Wirkungen des Stroms | Wärme, Licht, Magnet, chemisch |\n> | Ørsted 1820 | Jeder Strom hat ein Magnet­feld. |\n> | Elektro­magnet | Spule mit Eisenkern, ein- und ausschaltbar |\n> | stärker wird er durch | mehr Windungen, mehr Strom, Eisenkern |\n\n**Rückblick:** Beim Kran war B richtig. Ergänze: „Schaltet man den Strom aus, dann …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-em-st-mc-l",
+     "pu3-em-st-fair-mc-l",
+     "pu3-em-st-klingel-mc-l"
     ]
    }
   ]
@@ -5350,6 +6850,86 @@
   ]
  },
  {
+  "id": "v-pu3-gefahren-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Gefahren und Schutz",
+  "beschr": "Ein Suchbild mit sechs Gefahren, Sicherung und FI verstehen, richtig handeln bei einem Stromunfall. Mit dem Spiel „Sechs Gefahren“. Etwa 140 Minuten.",
+  "thema": "Stromkreis",
+  "leicht": "v-pu3-gefahren",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Die vier Schritte beim Stromunfall nachspielen, mit verteilten Rollen. Kinder mit eigenen schlimmen Erlebnissen nicht drängen.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso. Ein echter 16-A-Schalter verträgt 17 A noch eine Weile und schaltet erst ab, wenn es länger dauert. Die Animation schaltet sofort ab.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf einer Hochspannungsleitung sitzt ein Vogel. Warum passiert ihm nichts?**\n\n| | Ich glaube |\n| A | Seine Füße leiten nicht. |\n| B | Die Leitung ist mit Kunst­stoff überzogen. |\n| C | Er berührt nur einen Draht. |\n| D | In der Leitung fließt gerade kein Strom. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Sicherung | schaltet ab, wenn zu viel Strom fließt |\n| der FI | schützt Menschen |\n| das Gehäuse | die Hülle von einem Gerät |\n| verkrampfen | Die Muskeln werden hart, man kann nicht loslassen. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Sechs Gefahren",
+    "text": "**In dieser Wohnung sind sechs Dinge gefährlich. Findest du alle?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\nSag bei jedem Bild: „Das ist gefährlich, weil …“"
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht Strom mit dem Körper?",
+    "text": "**Auch dein Körper leitet Strom.** Kommt ein Strom von außen, verkrampfen die Muskeln.\n\n[[Klick]]\n\n| Strom | Was passiert? |\n| 1 mA | [[+]] Es kribbelt. |\n| 10 mA | [[+]] Man kann nicht mehr loslassen. |\n| 50 mA | [[+]] Lebensgefahr für das Herz |\n\nZum Vergleich: Durch ein kleines Lämpchen fließen etwa 200 mA.\n\n[[Klick]]\n\n> Mit der **Steckdose** (230 V) darf man nie Versuche machen.\n> Nasse Haut leitet viel besser als trockene."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sicherung",
+    "text": "**Vier Geräte, eine Leitung. Welche zwei dürfen nicht gleichzeitig laufen?** Zähl zusammen, dann schalte ein.\n\n[[Animation pusicher]]\n\n[[Klick]]\n\n> Die **Sicherung** schaltet ab, wenn **zu viel Strom** fließt.\n> Sie schützt die **Leitung**, damit es nicht brennt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-gf-verhalten-ein-l",
+     "pu3-gf-leiste-tab-l",
+     "pu3-gf-vogel-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der FI rettet Leben",
+    "text": "**Die Sicherung schützt nur die Leitung. Wer schützt dich?**\n\n[[Animation pufi]]\n\n[[Klick]]\n\n> Der **FI** vergleicht den Strom **hin** und **zurück**.\n> Fehlt etwas, schaltet er sofort ab. Er schützt **Menschen**.\n\n[[Klick]]\n\n**Daheim nachschauen:** Der FI hat eine Taste mit „T“. Ein Erwachsener soll sie zweimal im Jahr drücken."
+   },
+   {
+    "typ": "text",
+    "titel": "Doppelter Schutz: der dritte Draht",
+    "text": "**Ein Schukostecker hat zwei Stifte und zwei Metallstreifen. Wozu?**\n\n[[Klick]]\n\n| Teil | Wozu? |\n| zwei Stifte | [[+]] Strom hin und zurück |\n| Metallstreifen | [[+]] leitet gefährlichen Strom in die Erde |\n| Hülle aus Kunst­stoff | [[+]] Man berührt nichts Gefährliches. |\n\n[[Klick]]\n\nDie Metallstreifen gehören zum **Schutzleiter**. Ist ein Gerät kaputt, fließt der Strom dort weg und nicht durch dich."
+   },
+   {
+    "typ": "text",
+    "titel": "Was tun bei einem Stromunfall?",
+    "text": "**Was tun bei einem Stromunfall?** Bringt es in die richtige Reihenfolge:\n\n144 anrufen, Strom abschalten, Erste Hilfe, nicht berühren!\n\n[[Klick]]\n\n| | Was tun? |\n| 1 | [[+]] **Nicht berühren!** |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung aus |\n| 3 | [[+]] **144** anrufen |\n| 4 | [[+]] **Erste Hilfe** leisten |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-gf-schutz-zuord-l",
+     "pu3-gf-fi-mc-l",
+     "pu3-gf-hilfe-mc-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Schutz | schützt vor |\n> | Sicherung | zu viel Strom, Brand |\n> | FI | Strom durch den Menschen |\n> | Schutz­leiter | Spannung am Gehäuse |\n> | du selbst | Strom und Wasser trennen, nichts Kaputtes verwenden |\n\n**Rückblick:** Beim Vogel war C richtig. Sag die vier Schritte bei einem Stromunfall ohne hinzuschauen auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-gf-st-mc-l",
+     "pu3-gf-st-fi-mc-l",
+     "pu3-gf-st-bad-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-motor",
   "sek": 1,
   "m": 3,
@@ -5414,6 +6994,76 @@
      "pu3-mo-st-mc",
      "pu3-mo-st-gen-mc",
      "pu3-mo-st-hand-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-motor-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Elektromotor und Generator",
+  "beschr": "Verstehen, warum sich ein Motor dreht, den einfachsten Motor der Welt bauen und ihn umgekehrt als Generator verwenden. Etwa 190 Minuten.",
+  "thema": "Elektromotor und Generator",
+  "leicht": "v-pu3-motor",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Die zwei verbundenen Spielzeugmotoren sind der beste Beweis: Dieselbe Maschine kann beides. Beim Motorbau helfen vorbereitete Drahtringe.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 5 und 6. Der Motorbau ist das Erlebnis, aber er braucht Geduld.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Warum dreht sich ein Motor? | 20 |\n| Motor bauen | 60 |\n| Generator | 20 |\n| Zwei Richtungen, zwei Motoren | 25 |\n| Üben | 40 |\n\n**Material je Gruppe:** Monozelle (D) oder Mignonzelle, runder Magnet, 50 cm Kupferlackdraht (0,5 bis 0,8 mm), zwei große Büroklammern, Gummiring, Schleifpapier. Für die ganze Klasse: zwei kleine Spielzeugmotoren, zwei Kabel, Fahrraddynamo.\n\n**Wenn der Motor nicht läuft:** Meistens ist der Lack nicht sauber ab oder die Spule nicht ausgewuchtet. Leicht anstoßen, Magnet umdrehen.\n\n**Das glauben viele:** „Ein Generator erzeugt Energie.“ Er wandelt Bewegungsenergie um. Wer Strom entnimmt, muss fester kurbeln. Das führt zum Lernpfad „Energie bleibt erhalten“.\n\n**Hintergrund:** Die Animation zeigt die Spule als Elektromagneten. Das genügt für die 3. Klasse. Die Kraft auf den Leiter kommt erst in der Oberstufe. Viele moderne Motoren drehen den Magneten und lassen die Spulen ruhen.\n\n**Berufe:** Mechatronik, Kraftwerkstechnik, Kfz-Technik.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im E-Scooter ist ein Elektromotor. Beim Bremsen wird der Akku ein wenig geladen. Wie geht das?**\n\n| | Ich glaube |\n| A | Im Scooter ist noch ein zweites Gerät. |\n| B | Der Motor arbeitet beim Bremsen umgekehrt und macht Strom. |\n| C | Die Bremse wird warm, und die Wärme macht Strom. |\n| D | Das stimmt nicht. Ein Motor braucht immer nur Strom. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Motor | macht aus Strom Bewegung |\n| der Generator | macht aus Bewegung Strom |\n| umpolen | den Strom in die andere Richtung schicken |\n| der Akku | eine Batterie zum Aufladen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum dreht sich ein Motor?",
+    "text": "**In einem Motor ist eine Spule zwischen zwei Magneten.** Fließt Strom, ist auch die Spule ein Magnet. Was passiert?\n\n[[Animation pumotor]]\n\n[[Klick]]\n\n| | Die Spule |\n| ohne Umpolen | [[+]] bleibt bald stehen |\n| mit Umpolen | [[+]] dreht sich weiter |\n\n[[Klick]]\n\n> Ein **Elektromotor** dreht sich, weil sich Pole anziehen und abstoßen.\n> Nach jeder halben Drehung wird der Strom **umgepolt**."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau den einfachsten Motor der Welt",
+    "text": "**Baut einen Motor aus einer Batterie, einem Magneten, zwei Büroklammern und Kupferlackdraht.**\n\n| | So geht es |\n| 1 | Wickelt den Draht zehnmal um die Batterie. Zieht den Ring ab. Zwei Enden stehen weg. |\n| 2 | Kratzt ein Ende ganz blank. Das andere **nur oben**. |\n| 3 | Biegt zwei Büro­klammern zu Haltern. Gummiring darum! |\n| 4 | Magnet auf die Batterie, Ring einlegen, leicht anstoßen. |\n\n[[Klick]]\n\nEr dreht sich nicht? Prüft: Ist der Ring rund? Sind die Enden wirklich blank? Habt ihr angestoßen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-mo-teile-zuord-l",
+     "pu3-mo-umpolen-mc-l",
+     "pu3-mo-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Und umgekehrt?",
+    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch umgekehrt?** Dreh den Magneten und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| Der Magnet | Die Lampe |\n| steht | [[+]] dunkel |\n| dreht sich | [[+]] leuchtet |\n| dreht sich schnell | [[+]] leuchtet heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Richtungen, eine Maschine",
+    "text": "**Motor und Generator sind gleich gebaut.** Nur die Richtung ist anders.\n\n[[Bild pu-mo-paar]]\n\n[[Klick]]\n\n| | Motor oder Generator? |\n| Ventilator | [[+]] Motor |\n| Windrad | [[+]] Generator |\n| Wasch­maschine | [[+]] Motor |\n| Fahrrad­dynamo | [[+]] Generator |\n\n[[Klick]]\n\n**Versuch:** Verbindet zwei kleine Motoren mit zwei Kabeln. Dreht einen mit der Hand. Der andere dreht sich auch!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-mo-richtung-ein-l",
+     "pu3-mo-dynamo-mc-l",
+     "pu3-mo-wind-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Motor | Strom hinein, Bewegung heraus |\n> | Generator | Bewegung hinein, Strom heraus |\n> | Umpolen | damit der Motor nicht stehen bleibt |\n> | mehr Spannung | schneller drehen, stärkerer Magnet, mehr Windungen |\n\n**Rückblick:** Beim E-Scooter war B richtig. Ergänze: „Beim Anfahren ist er ein …, beim Bremsen ist er ein …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-mo-st-mc-l",
+     "pu3-mo-st-gen-mc-l",
+     "pu3-mo-st-hand-mc-l"
     ]
    }
   ]
@@ -5498,6 +7148,86 @@
   ]
  },
  {
+  "id": "v-pu3-energie-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Energie bleibt erhalten",
+  "beschr": "Vom Pendel vor der Nase über die Halfpipe zur wichtigsten Regel der Physik. Dazu: Wie viel Licht kommt aus einer Lampe? Etwa 210 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "leicht": "v-pu3-energie",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** „Energie verbrauchen“ sagt man im Alltag. Hier heißt es: Sie wird zu Wärme, die niemand mehr nutzt. Beim Versuch mit der Kugel nie anstoßen und stehen bleiben.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 bis 5 Stunden. Kernweg: Schritte 1, 2, 3, 5, 6 und 10.\n\n| Ablauf | Minuten |\n| Abstimmen, Pendel vor der Nase | 25 |\n| Energie­formen, Kette | 25 |\n| Halfpipe ohne und mit Reibung | 30 |\n| Wie viel kommt an? | 20 |\n| Forschen mit Bällen | 40 |\n| Üben | 50 |\n\n**Material:** Pendel mit festem Haken in der Decke oder im Turnsaal (zum Beispiel volle Wasserflasche an der Kletterstange), Maßband, verschiedene Bälle.\n\n**Pendel vor der Nase:** Kopf an die Wand lehnen, damit er sich nicht bewegt. Nur loslassen, nie anstoßen. Zuerst die Aufhängung prüfen. Am besten zeigt es die Lehrkraft.\n\n**Das glauben viele:** „Energie wird verbraucht.“ „Oben in der Schaukel hat man keine Energie, weil man stillsteht.“ Kraft und Energie werden oft verwechselt.\n\n**Hintergrund:** Die Zahlen beim Wirkungsgrad sind Richtwerte: Glühlampe rund 5 %, LED 30 bis 50 %, Benzinmotor im Alltag 20 bis 30 %, Elektroauto rund 80 %, Muskeln 20 bis 25 %.\n\n**Fächer verbinden:** Biologie (Nahrungskette), Turnen, Geografie (Kraftwerke).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine schwere Kugel hängt an einer Schnur. Tom hält sie an seine Nase und lässt los. Die Kugel schwingt weg und kommt zurück. Was passiert?**\n\n| | Ich glaube |\n| A | Sie trifft fest auf seine Nase. |\n| B | Sie kommt fast bis zur Nase und dreht um. |\n| C | Sie fliegt über seinen Kopf. |\n| D | Sie bleibt auf der anderen Seite oben. |\n\nSo kannst du beginnen: „Ich glaube …, weil …“\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| die Energie | Man braucht sie zum Bewegen, Wärmen und Leuchten. |\n| die Lage­energie | hat etwas, das oben ist |\n| die Bewegungs­energie | hat etwas, das sich bewegt |\n| umwandeln | aus einer Form eine andere machen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kugel vor der Nase",
+    "text": "**Schau auf die grüne Linie: Wie hoch kommt die Kugel zurück?**\n\n[[Animation pupendel]]\n\n[[Klick]]\n\n| Die Kugel ist | Sie hat viel |\n| oben | [[+]] Lageenergie |\n| unten | [[+]] Bewegungs­energie |\n| wieder oben | [[+]] Lageenergie, aber nie mehr als am Anfang |\n\n[[Klick]]\n\n> Energie wird **umgewandelt**: Lageenergie in Bewegungsenergie und zurück.\n> Dazugewinnen kann man dabei nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Energie hat viele Gesichter",
+    "text": "**Energie steckt in vielen Dingen.**\n\n| Energie­form | Beispiel |\n| Lage­energie | [[+]] Wasser im Stausee |\n| Bewegungs­energie | [[+]] fahrendes Rad |\n| elektrische Energie | [[+]] aus der Steckdose |\n| chemische Energie | [[+]] Jause, Benzin, Akku |\n| Wärme | [[+]] heiße Suppe |\n| Licht | [[+]] Sonnenstrahlen |\n\n[[Klick]]\n\nEnergie misst man in **Joule** (J). Mit 1 J hebst du eine Tafel Schokolade einen Meter hoch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-en-form-ein-l",
+     "pu3-en-wo-mc-l",
+     "pu3-en-tramp-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "In der Halfpipe",
+    "text": "**Tom fährt in die Halfpipe.** Grün ist die Lageenergie, blau ist die Bewegungsenergie. Zähl beide zusammen.\n\n[[Animation halfpipe]]\n\n[[Klick]]\n\n| | grün | blau | Summe |\n| oben | 1600 J | 0 J | [[+]] 1600 J |\n| halb | 800 J | 800 J | [[+]] 1600 J |\n| unten | 0 J | 1600 J | [[+]] 1600 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie geht nicht verloren und entsteht nicht neu. Die **Summe** bleibt gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Und in Wirklichkeit?",
+    "text": "**In Wirklichkeit kommt Tom jedes Mal etwas weniger hoch. Ist Energie verschwunden?**\n\n[[Animation halfpipereib]]\n\n[[Klick]]\n\nNein. Räder, Luft und Boden werden ein wenig **warm**. Reib deine Hände fest aneinander: Du spürst es.\n\n[[Klick]]\n\n> Durch Reibung wird ein Teil zu **Wärme**. Zählt man sie dazu, ist die Summe immer gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel kommt an?",
+    "text": "**Du steckst 100 J in ein Gerät. Wie viel wird zu dem, was du willst?** Schätz zuerst.\n\n[[Animation pufluss]]\n\n[[Klick]]\n\n> Der **Wirkungsgrad** sagt, welchen Teil der Energie man nutzen kann.\n> LED: 40 von 100 J werden Licht, also 40 %. Der Rest wird Wärme."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: der müde Ball",
+    "text": "**Lasst einen Gummiball aus 1 m Höhe fallen. Wie hoch springt er zurück?**\n\n| | 1. Mal | 2. Mal |\n| geschätzt | | |\n| gemessen | | |\n\n[[Klick]]\n\n**Wo ist die fehlende Energie?**\n\n[[Klick]]\n\nBall und Boden sind ein wenig **wärmer**, und man hat den Ball gehört."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-en-ramp-tab-l",
+     "pu3-en-ball-mc-l",
+     "pu3-en-grad-tab-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Energie | braucht man zum Bewegen, Wärmen und Leuchten |\n> | Umwandlung | aus einer Form wird eine andere |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Reibung | macht aus Bewegung Wärme |\n> | Wirkungs­grad | der Teil, den man nutzen kann |\n\n**Rückblick:** B war richtig. Ergänze: „Die Kugel kommt nicht höher zurück, weil sie nicht mehr … bekommt.“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-en-st-mc-l",
+     "pu3-en-st-schaukel-mc-l",
+     "pu3-en-st-kuehl-mc-l"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-geraet",
   "sek": 1,
   "m": 3,
@@ -5567,6 +7297,81 @@
      "pu3-ge-st-mc",
      "pu3-ge-st-kauf-mc",
      "pu3-ge-st-muell-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-geraet-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was steckt in meinem Gerät?",
+  "beschr": "Acht Bauteile im Handy finden, Sensoren verstehen und ausrechnen, welches Gerät auf Dauer günstiger ist. Mit Suchspiel und Kaufentscheidung. Etwa 190 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "leicht": "v-pu3-geraet",
+  "lehr": "**Zu dieser Fassung:** gleiche Schritte, gleiche Nummern und gleicher Merksatz wie im normalen Lernpfad. Die ganze Klasse kann darum gemeinsam schauen, forschen und reden; nur Texte und Aufgaben sind leichter (kürzer, mit Wörtern für heute, Satzanfängen und Tipps). Schüler:innen sehen nicht, dass es zwei Fassungen gibt. Wechseln geht jederzeit.\n\n**Darauf achten:** Nicht alle Kinder haben ein eigenes Handy oder ein neues. Mit einem alten Gerät aus der Schule arbeiten, nicht vergleichen, wer welches hat.\n\n**Aus dem normalen Lernpfad:**\n\n**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Was steckt im Handy? | 25 |\n| Messen, entscheiden, handeln, Spiel | 30 |\n| Kosten vergleichen | 20 |\n| Reparieren oder neu? | 20 |\n| Zwei Geräte vergleichen, vorstellen | 60 |\n| Üben | 40 |\n\n**Material:** Prospekte oder Ausdrucke mit Energielabel, ein altes Handy oder ein anderes Elektrogerät zum Zerlegen. **Vorher den Akku entfernen.** Keine Geräte mit Netzteil und keine Bildschirme öffnen, Kondensatoren können geladen sein.\n\n**Ohne eigene Geräte:** Der Vergleich geht auch mit zwei Prospektseiten an der Tafel.\n\n**Hintergrund:** Der Lehrplan verlangt hier auch Verbraucherbildung: Aufbau und Funktion elektronischer Geräte, Kosten, Nachhaltigkeit. Strompreis im Beispiel: 30 Cent je kWh. Beim Handy entfallen je nach Studie rund drei Viertel der Emissionen auf die Herstellung.\n\n**Reparaturen:** Der Bund hat sie mit der Geräte-Retter-Prämie bis Ende 2026 gefördert (50 %, höchstens 130 €). Ob es eine Fortsetzung gibt, bitte auf oesterreich.gv.at nachsehen.\n\n**Fächer verbinden:** Technik und Design, Digitale Grundbildung, Mathematik (Kosten als Funktion der Zeit).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Sensor misst etwas, zum Beispiel Licht oder Schall. Wie viele Sensoren sind in einem Handy?**\n\n| | Ich glaube |\n| A | gar keiner |\n| B | einer oder zwei |\n| C | etwa fünf |\n| D | mehr als zehn |\n\nSchreib drei Dinge auf, die dein Handy „merkt“.\n\n**Wörter für heute**\n\n| Wort | Das heißt |\n| der Sensor | ein Bauteil, das etwas misst |\n| der Chip | das Gehirn im Gerät, es entscheidet |\n| das Energielabel | zeigt, wie viel Strom ein Gerät braucht |\n| reparieren | etwas Kaputtes wieder ganz machen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im Handy?",
+    "text": "**Lies die Frage und tipp auf das richtige Teil.**\n\n[[Animation puhandy]]\n\n[[Klick]]\n\n> Ein **Sensor** macht aus Licht, Schall, Bewegung oder Wärme ein elektrisches Signal."
+   },
+   {
+    "typ": "text",
+    "titel": "Messen, entscheiden, handeln",
+    "text": "**Viele Geräte machen dasselbe: messen, entscheiden, handeln.**\n\n| Gerät | misst | macht |\n| Tür im Geschäft | [[+]] Bewegung | [[+]] geht auf |\n| Heizung | [[+]] Temperatur | [[+]] heizt |\n| Straßen­lampe | [[+]] Helligkeit | [[+]] leuchtet |\n\n[[Klick]]\n\n> **Sensor** misst → **Chip** entscheidet → **Motor** oder **Lampe** macht etwas.\n\n[[Klick]]\n\n**Spiel:** Drei Personen sind ein Gerät: Sensor, Chip und Motor. Die anderen raten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ge-sensor-zuord-l",
+     "pu3-ge-eva-ein-l",
+     "pu3-ge-kuehl-luecke-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Billig gekauft, teuer bezahlt?",
+    "text": "**Kühlschrank A kostet 200 €, B kostet 320 €. Welchen würdest du kaufen?** Entscheide, dann schieb den Regler.\n\n[[Animation pukauf]]\n\n[[Klick]]\n\n| | A | B |\n| Kaufpreis | 200 € | 320 € |\n| Strom im Jahr | 50 € | 20 € |\n| nach 10 Jahren | [[+]] 700 € | [[+]] 520 € |\n\n[[Klick]]\n\n> Ein Gerät kostet beim Kaufen **und** beim Verwenden.\n> **Energielabel:** **A** (grün) braucht wenig Strom, **G** (rot) viel."
+   },
+   {
+    "typ": "text",
+    "titel": "Reparieren oder neu kaufen?",
+    "text": "**Das Display ist kaputt. Reparatur 120 €, neues Handy 400 €.** Was spricht wofür?\n\n| | Reparieren | Neu kaufen |\n| Geld | [[+]] 120 € | [[+]] 400 € |\n| Müll | [[+]] fast keiner | [[+]] ein Gerät mehr |\n| danach | [[+]] so gut wie vorher | [[+]] neuer, oft schneller |\n\n[[Klick]]\n\nDie meiste Energie braucht das **Herstellen**, nicht das Laden. Verwende ein Handy also möglichst lange.\n\n[[Klick]]\n\n**Kaputte Geräte und Akkus nie in den Restmüll.** Akkus können brennen. Geschäfte nehmen sie zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: zwei Geräte vergleichen",
+    "text": "**Sucht zwei gleiche Arten von Geräten**, zum Beispiel zwei Föhne im Prospekt.\n\n| | Gerät 1 | Gerät 2 |\n| Preis | | |\n| Leistung in W | | |\n| Energielabel | | |\n\n[[Klick]]\n\n**Stellt es vor:** „Wir würden Gerät … kaufen, weil …“"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ge-kosten-tab-l",
+     "pu3-ge-label-mc-l",
+     "pu3-ge-akku-ein-l"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sensor | misst und macht ein elektrisches Signal |\n> | Chip | entscheidet, was geschieht |\n> | Kosten | Kaufpreis und Strom zusammen |\n> | Energielabel | A wenig Strom, G viel Strom |\n> | reparieren | spart Rohstoffe, Müll und meist Geld |\n\n**Rückblick:** D war richtig. Nenne drei Sensoren in deinem Handy."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ge-st-mc-l",
+     "pu3-ge-st-kauf-mc-l",
+     "pu3-ge-st-muell-mc-l"
     ]
    }
   ]
@@ -5742,7 +7547,7 @@
    {
     "typ": "text",
     "titel": "Forschen: Drei Löffel",
-    "text": "**Stellt einen Metall-, einen Plastik- und einen Holzlöffel in heißes Wasser (60 °C).** Klebt oben mit Butter je eine Erbse an.\n\n[[Klick]]\n\nIhr wollt wissen, welcher Stoff besser leitet. Was muss bei allen drei Löffeln **gleich** sein?\n\n[[Klick]]\n\nLänge, Dicke, Menge der Butter, Tiefe im Wasser. Nur der Stoff darf verschieden sein, sonst ist der Versuch nicht fair.\n\n[[Klick]]\n\nVergleicht mit dem Versuch im Labor:\n\n[[Animation puleiter]]\n\n[[Klick]]\n\n| leitet gut | leitet schlecht (dämmt) |\n| [[+]] Kupfer, Aluminium, Eisen | [[+]] Holz, Plastik, Styropor, Wolle, Luft |"
+    "text": "**Stellt einen Metall-, einen Plastik- und einen Holzlöffel in heißes Wasser (60 °C).** Klebt oben mit Butter je eine Erbse an.\n\n[[Klick]]\n\nIhr wollt wissen, welcher Stoff besser leitet. Was muss bei allen drei Löffeln **gleich** sein?\n\n[[Klick]]\n\nLänge, Dicke, Menge der Butter, Tiefe im Wasser. Nur der Stoff darf verschieden sein, sonst ist der Versuch nicht fair.\n\n[[Klick]]\n\nVergleicht mit dem Versuch im Labor:\n\n[[Animation puwleiter]]\n\n[[Klick]]\n\n| leitet gut | leitet schlecht (dämmt) |\n| [[+]] Kupfer, Aluminium, Eisen | [[+]] Holz, Plastik, Styropor, Wolle, Luft |"
    },
    {
     "typ": "aufgaben",
@@ -6171,7 +7976,7 @@
    {
     "typ": "text",
     "titel": "So wird Strom gemacht",
-    "text": "**Sechs Kraftwerke, fast immer dieselbe Idee. Welcher Teil kommt fast überall vor?**\n\n[[Animation pukette]]\n\n[[Klick]]\n\n> Fast jedes Kraftwerk dreht einen **Generator**: Ein Magnet dreht sich neben Spulen, und Strom fließt.\n> Nur die **Solarzelle** macht aus Licht direkt Strom."
+    "text": "**Sechs Kraftwerke, fast immer dieselbe Idee. Welcher Teil kommt fast überall vor?**\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n> Fast jedes Kraftwerk dreht einen **Generator**: Ein Magnet dreht sich neben Spulen, und Strom fließt.\n> Nur die **Solarzelle** macht aus Licht direkt Strom."
    },
    {
     "typ": "aufgaben",
@@ -6407,7 +8212,7 @@
    {
     "typ": "text",
     "titel": "Papier, Aluminium, Blei",
-    "text": "**Welche Strahlung wird wo aufgehalten?** Nimm die Platten der Reihe nach weg.\n\n[[Animation abschirmung]]\n\n[[Klick]]\n\nα-Strahlen schafft schon ein Blatt Papier. Warum sind sie trotzdem gefährlich?\n\n[[Klick]]\n\nWenn man den Stoff einatmet oder verschluckt, treffen sie die Zellen direkt. Darum ist Radon ein Problem."
+    "text": "**Welche Strahlung wird wo aufgehalten?** Nimm die Platten der Reihe nach weg.\n\n[[Animation abschirmung]]\n\n[[Klick]]\n\nα-Strahlen hält schon ein Blatt Papier auf. Warum sind sie trotzdem gefährlich?\n\n[[Klick]]\n\nWenn man den Stoff einatmet oder verschluckt, treffen sie die Zellen direkt. Darum ist Radon ein Problem."
    },
    {
     "typ": "text",

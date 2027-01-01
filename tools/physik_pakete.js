@@ -720,6 +720,23 @@
   ]
  },
  {
+  "id": "pk-pu2-sehen-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Warum sehen wir etwas?",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Warum sehen wir etwas?“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-se-pk-ein-l",
+   "pu2-se-pk-weg-luecke-l",
+   "pu2-se-pk-kino-mc-l",
+   "pu2-se-pk-tab-l",
+   "pu2-se-pk-rad-mc-l"
+  ],
+  "leicht": "pk-pu2-sehen"
+ },
+ {
   "id": "pk-pu2-lichtweg",
   "sek": 1,
   "m": 2,
@@ -735,6 +752,23 @@
    "pu2-li-pk-kleid-mc",
    "pu2-li-pk-galaxie-mc"
   ]
+ },
+ {
+  "id": "pk-pu2-lichtweg-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie Licht sich ausbreitet",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Wie Licht sich ausbreitet“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-li-pk-ein-l",
+   "pu2-li-pk-luecke-l",
+   "pu2-li-pk-tab-l",
+   "pu2-li-pk-tunnel-mc-l",
+   "pu2-li-pk-kleid-mc-l"
+  ],
+  "leicht": "pk-pu2-lichtweg"
  },
  {
   "id": "pk-pu2-schatten",
@@ -754,6 +788,23 @@
   ]
  },
  {
+  "id": "pk-pu2-schatten-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Schatten",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Schatten“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-sc-pk-zuord-l",
+   "pu2-sc-pk-zeit-mc-l",
+   "pu2-sc-pk-luecke-l",
+   "pu2-sc-pk-tab-l",
+   "pu2-sc-pk-op-mc-l"
+  ],
+  "leicht": "pk-pu2-schatten"
+ },
+ {
   "id": "pk-pu2-tagnacht",
   "sek": 1,
   "m": 2,
@@ -769,6 +820,24 @@
    "pu2-tn-pk-balkon-mc",
    "pu2-tn-pk-gerade-mc"
   ]
+ },
+ {
+  "id": "pk-pu2-tagnacht-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Tag, Nacht und Jahreszeiten",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Tag, Nacht und Jahreszeiten“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-tn-pk-zuord-l",
+   "pu2-tn-pk-luecke-l",
+   "pu2-tn-pk-graph-mc-l",
+   "pu2-tn-pk-tab-l",
+   "pu2-tn-pk-balkon-mc-l",
+   "pu2-tn-pk-gerade-mc-l"
+  ],
+  "leicht": "pk-pu2-tagnacht"
  },
  {
   "id": "pk-pu2-mond",
@@ -788,6 +857,22 @@
   ]
  },
  {
+  "id": "pk-pu2-mond-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Mondphasen",
+  "thema": "Tag, Nacht und Mondphasen",
+  "beschr": "Passt zum Lernpfad „Mondphasen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-mo-pk-ein-l",
+   "pu2-mo-pk-tab-l",
+   "pu2-mo-pk-luecke-l",
+   "pu2-mo-pk-tag-mc-l"
+  ],
+  "leicht": "pk-pu2-mond"
+ },
+ {
   "id": "pk-pu2-hoeren",
   "sek": 1,
   "m": 2,
@@ -803,6 +888,23 @@
    "pu2-ho-pk-hund-mc",
    "pu2-ho-pk-becher-mc"
   ]
+ },
+ {
+  "id": "pk-pu2-hoeren-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie wir hören",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Wie wir hören“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-ho-pk-zuord-l",
+   "pu2-ho-pk-luecke-l",
+   "pu2-ho-pk-tab-l",
+   "pu2-ho-pk-echo-mc-l",
+   "pu2-ho-pk-hund-mc-l"
+  ],
+  "leicht": "pk-pu2-hoeren"
  },
  {
   "id": "pk-pu2-schutz",
@@ -822,6 +924,23 @@
   ]
  },
  {
+  "id": "pk-pu2-schutz-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Ohren und Augen schützen",
+  "thema": "Schall und Hören",
+  "beschr": "Passt zum Lernpfad „Ohren und Augen schützen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-sz-pk-zuord-l",
+   "pu2-sz-pk-tipp-ein-l",
+   "pu2-sz-pk-tab-l",
+   "pu2-sz-pk-moped-mc-l",
+   "pu2-sz-pk-laser-mc-l"
+  ],
+  "leicht": "pk-pu2-schutz"
+ },
+ {
   "id": "pk-pu2-bilder",
   "sek": 1,
   "m": 2,
@@ -837,6 +956,23 @@
    "pu2-bi-pk-peri-mc",
    "pu2-bi-pk-see-mc"
   ]
+ },
+ {
+  "id": "pk-pu2-bilder-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Lochkamera und Spiegel",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Lochkamera und Spiegel“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-bi-pk-ein-l",
+   "pu2-bi-pk-luecke-l",
+   "pu2-bi-pk-tab-l",
+   "pu2-bi-pk-rettung-mc-l",
+   "pu2-bi-pk-peri-mc-l"
+  ],
+  "leicht": "pk-pu2-bilder"
  },
  {
   "id": "pk-pu2-linsen",
@@ -856,6 +992,23 @@
   ]
  },
  {
+  "id": "pk-pu2-linsen-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Linsen, Auge und optische Geräte",
+  "thema": "Spiegel und Linsen",
+  "beschr": "Passt zum Lernpfad „Linsen, Auge und optische Geräte“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-ln-pk-zuord-l",
+   "pu2-ln-pk-luecke-l",
+   "pu2-ln-pk-tab-l",
+   "pu2-ln-pk-tropfen-mc-l",
+   "pu2-ln-pk-beamer-mc-l"
+  ],
+  "leicht": "pk-pu2-linsen"
+ },
+ {
   "id": "pk-pu2-farben",
   "sek": 1,
   "m": 2,
@@ -871,6 +1024,23 @@
    "pu2-fa-pk-folie-mc",
    "pu2-fa-pk-uv-mc"
   ]
+ },
+ {
+  "id": "pk-pu2-farben-l",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Farben und Spektrum",
+  "thema": "Farben und Spektrum",
+  "beschr": "Passt zum Lernpfad „Farben und Spektrum“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu2-fa-pk-ein-l",
+   "pu2-fa-pk-luecke-l",
+   "pu2-fa-pk-tab-l",
+   "pu2-fa-pk-fleisch-mc-l",
+   "pu2-fa-pk-folie-mc-l"
+  ],
+  "leicht": "pk-pu2-farben"
  },
  {
   "id": "pk-pu3-tempo",
@@ -890,6 +1060,23 @@
   ]
  },
  {
+  "id": "pk-pu3-tempo-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Ort, Tempo, Geschwindigkeit",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Ort, Tempo, Geschwindigkeit“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-te-pk-rang-zuord-l",
+   "pu3-te-pk-bim-tab-l",
+   "pu3-te-pk-bezug-mc-l",
+   "pu3-te-pk-story-mc-l",
+   "pu3-te-pk-schnecke-tab-l"
+  ],
+  "leicht": "pk-pu3-tempo"
+ },
+ {
   "id": "pk-pu3-darstellen",
   "sek": 1,
   "m": 3,
@@ -905,6 +1092,23 @@
    "pu3-da-pk-ringel-mc",
    "pu3-da-pk-zwei-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-darstellen-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Bewegungen darstellen",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Bewegungen darstellen“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-da-pk-zuord-l",
+   "pu3-da-pk-karte-mc-l",
+   "pu3-da-pk-tab-l",
+   "pu3-da-pk-luecke-l",
+   "pu3-da-pk-ringel-mc-l"
+  ],
+  "leicht": "pk-pu3-darstellen"
  },
  {
   "id": "pk-pu3-aendern",
@@ -924,6 +1128,24 @@
   ]
  },
  {
+  "id": "pk-pu3-aendern-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was Geschwindigkeit ändert",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Was Geschwindigkeit ändert“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-ae-pk-ein-l",
+   "pu3-ae-pk-curling-mc-l",
+   "pu3-ae-pk-luecke-l",
+   "pu3-ae-pk-hund-mc-l",
+   "pu3-ae-pk-tab-l",
+   "pu3-ae-pk-sonde-mc-l"
+  ],
+  "leicht": "pk-pu3-aendern"
+ },
+ {
   "id": "pk-pu3-kraefte",
   "sek": 1,
   "m": 3,
@@ -939,6 +1161,24 @@
    "pu3-kr-pk-expander-tab",
    "pu3-kr-pk-fair-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-kraefte-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kräfte im Alltag",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kräfte im Alltag“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-kr-pk-zuord-l",
+   "pu3-kr-pk-planet-tab-l",
+   "pu3-kr-pk-sand-mc-l",
+   "pu3-kr-pk-luecke-l",
+   "pu3-kr-pk-expander-tab-l",
+   "pu3-kr-pk-fair-mc-l"
+  ],
+  "leicht": "pk-pu3-kraefte"
  },
  {
   "id": "pk-pu3-gegenkraft",
@@ -958,6 +1198,24 @@
   ]
  },
  {
+  "id": "pk-pu3-gegenkraft-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kraft und Gegenkraft",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kraft und Gegenkraft“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-gk-pk-zuord-l",
+   "pu3-gk-pk-sprung-mc-l",
+   "pu3-gk-pk-luecke-l",
+   "pu3-gk-pk-tab-l",
+   "pu3-gk-pk-magnet-mc-l",
+   "pu3-gk-pk-segel-mc-l"
+  ],
+  "leicht": "pk-pu3-gegenkraft"
+ },
+ {
   "id": "pk-pu3-verkehr",
   "sek": 1,
   "m": 3,
@@ -975,6 +1233,24 @@
   ]
  },
  {
+  "id": "pk-pu3-verkehr-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Sicher unterwegs",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Sicher unterwegs“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-vk-pk-zuord-l",
+   "pu3-vk-pk-tab-l",
+   "pu3-vk-pk-kopfhoerer-mc-l",
+   "pu3-vk-pk-luecke-l",
+   "pu3-vk-pk-licht-mc-l",
+   "pu3-vk-pk-dreissig-mc-l"
+  ],
+  "leicht": "pk-pu3-verkehr"
+ },
+ {
   "id": "pk-pu3-magnete",
   "sek": 1,
   "m": 3,
@@ -990,6 +1266,23 @@
    "pu3-mg-pk-tuer-ein",
    "pu3-mg-pk-nadel-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-magnete-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Magnete",
+  "thema": "Magnetismus",
+  "beschr": "Passt zum Lernpfad „Magnete“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-mg-pk-zuord-l",
+   "pu3-mg-pk-schrott-mc-l",
+   "pu3-mg-pk-luecke-l",
+   "pu3-mg-pk-schwebe-mc-l",
+   "pu3-mg-pk-tuer-ein-l"
+  ],
+  "leicht": "pk-pu3-magnete"
  },
  {
   "id": "pk-pu3-stromkreis",
@@ -1010,6 +1303,25 @@
   ]
  },
  {
+  "id": "pk-pu3-stromkreis-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Der Stromkreis",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Der Stromkreis“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-sk-pk-wo-mc-l",
+   "pu3-sk-pk-stoff-ein-l",
+   "pu3-sk-pk-klingel-luecke-l",
+   "pu3-sk-pk-weihnacht-mc-l",
+   "pu3-sk-pk-kette-zuord-l",
+   "pu3-sk-pk-taschenlampe-mc-l",
+   "pu3-sk-pk-messen-mc-l"
+  ],
+  "leicht": "pk-pu3-stromkreis"
+ },
+ {
   "id": "pk-pu3-ohm",
   "sek": 1,
   "m": 3,
@@ -1026,6 +1338,25 @@
    "pu3-oh-pk-tom-mc",
    "pu3-oh-pk-fair-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-ohm-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Spannung, Stromstärke, Widerstand",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Spannung, Stromstärke, Widerstand“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-oh-pk-werte-zuord-l",
+   "pu3-oh-pk-voltmeter-mc-l",
+   "pu3-oh-pk-kabel-mc-l",
+   "pu3-oh-pk-dimmer-luecke-l",
+   "pu3-oh-pk-tab-l",
+   "pu3-oh-pk-tom-mc-l",
+   "pu3-oh-pk-fair-mc-l"
+  ],
+  "leicht": "pk-pu3-ohm"
  },
  {
   "id": "pk-pu3-emagnet",
@@ -1046,6 +1377,24 @@
   ]
  },
  {
+  "id": "pk-pu3-emagnet-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Wirkungen des Stroms und Elektromagnet",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Wirkungen des Stroms und Elektromagnet“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-em-pk-wirkung-zuord-l",
+   "pu3-em-pk-kern-mc-l",
+   "pu3-em-pk-pole-mc-l",
+   "pu3-em-pk-luecke-l",
+   "pu3-em-pk-tab-l",
+   "pu3-em-pk-kupfer-mc-l"
+  ],
+  "leicht": "pk-pu3-emagnet"
+ },
+ {
   "id": "pk-pu3-gefahren",
   "sek": 1,
   "m": 3,
@@ -1063,6 +1412,24 @@
   ]
  },
  {
+  "id": "pk-pu3-gefahren-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Gefahren und Schutz",
+  "thema": "Stromkreis",
+  "beschr": "Passt zum Lernpfad „Gefahren und Schutz“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-gf-pk-ja-ein-l",
+   "pu3-gf-pk-zahl-zuord-l",
+   "pu3-gf-pk-tab-l",
+   "pu3-gf-pk-luecke-l",
+   "pu3-gf-pk-drachen-mc-l",
+   "pu3-gf-pk-baustelle-mc-l"
+  ],
+  "leicht": "pk-pu3-gefahren"
+ },
+ {
   "id": "pk-pu3-motor",
   "sek": 1,
   "m": 3,
@@ -1078,6 +1445,24 @@
    "pu3-mo-pk-stark-mc",
    "pu3-mo-pk-perpetuum-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-motor-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Elektromotor und Generator",
+  "thema": "Elektromotor und Generator",
+  "beschr": "Passt zum Lernpfad „Elektromotor und Generator“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-mo-pk-ein-l",
+   "pu3-mo-pk-lampe-mc-l",
+   "pu3-mo-pk-luecke-l",
+   "pu3-mo-pk-tab-l",
+   "pu3-mo-pk-stark-mc-l",
+   "pu3-mo-pk-perpetuum-mc-l"
+  ],
+  "leicht": "pk-pu3-motor"
  },
  {
   "id": "pk-pu3-energie",
@@ -1098,6 +1483,25 @@
   ]
  },
  {
+  "id": "pk-pu3-energie-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Energie bleibt erhalten",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Energie bleibt erhalten“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-en-pk-zuord-l",
+   "pu3-en-pk-kette-luecke-l",
+   "pu3-en-pk-ski-mc-l",
+   "pu3-en-pk-tab-l",
+   "pu3-en-pk-graph-mc-l",
+   "pu3-en-pk-lampe-mc-l",
+   "pu3-en-pk-ewig-mc-l"
+  ],
+  "leicht": "pk-pu3-energie"
+ },
+ {
   "id": "pk-pu3-geraet",
   "sek": 1,
   "m": 3,
@@ -1113,6 +1517,24 @@
    "pu3-ge-pk-luecke",
    "pu3-ge-pk-app-mc"
   ]
+ },
+ {
+  "id": "pk-pu3-geraet-l",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was steckt in meinem Gerät?",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Was steckt in meinem Gerät?“. Kurze Aufgaben, jede mit einem Tipp.",
+  "aufgaben": [
+   "pu3-ge-pk-zuord-l",
+   "pu3-ge-pk-tab-l",
+   "pu3-ge-pk-lampe-mc-l",
+   "pu3-ge-pk-graph-mc-l",
+   "pu3-ge-pk-luecke-l",
+   "pu3-ge-pk-app-mc-l"
+  ],
+  "leicht": "pk-pu3-geraet"
  },
  {
   "id": "pk-pu4-temperatur",
