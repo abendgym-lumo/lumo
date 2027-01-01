@@ -1409,9 +1409,11 @@ Ein Boot fährt mit v(t) = 2t + 3 (t in Sekunden, v(t) in m/s). Am Anfang ist es
 ~~
 ~ s(0) = 5 ⇒ C = 5
 
-s(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest.""")
+s(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest.
 
-A('Anwenden: Stammfunktion', ['m8-an-stamm-bed'])
+**Querverbindung Kurvendiskussion:** f ist die Ableitung von F. Der NEW-Trick gilt also auch für die Graphen von F und f.""")
+
+A('Anwenden: Stammfunktion', ['m8-an-stamm-xmax'])
 
 T('Bestimmtes Integral', """> **Bestimmtes Integral**
 > ~~
@@ -1419,19 +1421,19 @@ T('Bestimmtes Integral', """> **Bestimmtes Integral**
 > ~ = [[Strich]] F(x) [[Strich a bis b]]
 > ~ = F(b) − F(a)
 > Flächen unter der x-Achse zählen negativ.
+> **Näherung:** Summe aller f(x) · Δx
 > ~~
 > [[Skizze bi-allg]]
 
 [[Klick]]
 
-**Wie rechnet man damit?**
+> **Rechenregeln**
+> | Regel | Formel | Zeichnung |
+> | Faktor | [[∫ a bis b]] c · f(x) dx = c · [[∫ a bis b]] f(x) dx | [[Skizze m8-fo-mal]] |
+> | Summe | [[∫ a bis b]] (f(x) + c) dx = [[∫ a bis b]] f(x) dx + c · (b − a) | [[Skizze m8-fo-plus]] |
+> | Intervall teilen | [[∫ a bis c]] f(x) dx = [[∫ a bis b]] f(x) dx + [[∫ b bis c]] f(x) dx | [[Skizze m8-fo-teil]] |""")
 
-| Regel | [[+]] Beispiel |
-| Faktor herausheben | [[∫ 1 bis 4]] 3 · f(x) dx = 3 · [[∫ 1 bis 4]] f(x) dx |
-| Summe aufteilen | [[∫ 1 bis 4]] (f(x) + 2) dx = [[∫ 1 bis 4]] f(x) dx + 6 |
-| Intervall aufteilen | [[∫ 1 bis 4]] f(x) dx = [[∫ 1 bis 2]] f(x) dx + [[∫ 2 bis 4]] f(x) dx |""")
-
-g_fl = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 3, 'ymin': -2, 'ymax': 4, 'xstep': 1, 'ystep': 1, 'neben': True,
+g_fl = {'kl': 'intfl', 'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 3, 'ymin': -2, 'ymax': 4, 'xstep': 1, 'ystep': 1, 'neben': True,
         'kurven': [{'name': 'f', 'f': 'x^2-1', 'von': -0.5, 'bis': 2.1,
                     'fuell': [{'von': 0, 'bis': 1, 'farbe': ROT, 'deck': 0.3}, {'von': 1, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}]}]}
 T('Fläche oder Integral?', """**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**
@@ -1454,12 +1456,13 @@ Nein. Mit Technologie:
 Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.
 
 > **Flächeninhalt**
-> **Fläche mit der x-Achse:** an den Nullstellen teilen, Beträge der Integrale addieren.
-> **Fläche zwischen zwei Graphen:** an den Schnittstellen teilen.
 > ~~
+> **Mit der x-Achse:** an der Nullstelle n teilen
+> ~ A = [[Betrag]] [[∫ a bis n]] f(x) dx [[/Betrag]] + [[∫ n bis b]] f(x) dx
+> [[Skizze m8-fl-achse]]
+> ~~
+> **Zwischen zwei Graphen:** Oberfunktion − Unterfunktion
 > ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
-> **Oberfunktion − Unterfunktion**
-> ~~
 > [[Skizze fb-zwischen]]
 
 [[Klick]]
@@ -1469,7 +1472,7 @@ Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie daz
 > | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |
 > | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |""", [g_fl])
 
-A('Anwenden: Integral und Fläche', ['m8-an-int-regeln', 'm8-an-int-flaeche'])
+A('Anwenden: Integral und Fläche', ['m8-an-int-ftab', 'm8-an-int-naeherung', 'm8-an-int-flaechen'])
 
 g_rad = {'kl': 'radweg', 'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2, 'neben': True,
          'kurven': [{'name': 'v', 'f': '2*x', 'von': 0, 'bis': 6, 'fuell': {'von': 0, 'bis': 5, 'farbe': GRUEN, 'deck': 0.3}, 'at': 150}],
@@ -1486,14 +1489,21 @@ T('Integral im Kontext', """Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was
 
 Das Rad fährt in den ersten 5 Sekunden 25 m weit.
 
+[[Klick]]
+
 > **Das Integral einer Änderungsrate ist die Änderung der Größe**
 > | y-Achse | x-Achse | Integral |
 > | v in m/s | s | Weg in m |
 > | P in kW | h | Energie in kWh |
 > | F in N | m | Arbeit in J |
 > | A(x) in cm² | cm | Volumen in cm³ |
-> **Mittelwert** von f im Intervall [a; b]:
-> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx
+
+> **Mittelwert von f im Intervall [a; b]**
+> ~~
+> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx
+> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.
+> ~~
+> [[Skizze m8-mittel]]
 
 [[Klick]]
 
@@ -1510,12 +1520,12 @@ Nach 6 Sekunden.
 > | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |
 > Hier zählt nur die positive Lösung.""", [g_rad])
 
-A('Anwenden: Integral deuten', ['m8-an-int-deuten'])
+A('Anwenden: Integral deuten', ['m8-an-int-schnee'])
 A(MT, ['m8-an-mt-int-2aus5', 'm8-an-mt-t2-solar'])
 PFAD('integral', 'Integral',
      'Stammfunktion, bestimmtes Integral, Flächen, Integral einer Änderungsrate im Kontext (AN 3.1, AN 4.1 bis 4.3).',
-     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-int-param', 'm8-an-pk-int-param',
-      'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=9, pkv=3)
+     ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-int-param', 'm8-an-pk-int-param',
+      'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=10, pkv=4)
 
 # ---------------------------------------------------------------- 12 Beschreibende Statistik
 T('Häufigkeiten und Histogramm', """**7 von 20 Studierenden kommen mit dem Bus. Welcher Winkel gehört dazu im Kreisdiagramm?**

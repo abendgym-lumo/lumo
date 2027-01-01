@@ -9986,7 +9986,7 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 9,
+  "v": 10,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Integral",
   "beschr": "Stammfunktion, bestimmtes Integral, Flächen, Integral einer Änderungsrate im Kontext (AN 3.1, AN 4.1 bis 4.3).",
@@ -9994,26 +9994,27 @@
    {
     "typ": "text",
     "titel": "Stammfunktion",
-    "text": "> **Stammfunktion**\n> ~ F′(x) = f(x)\n> ~ ∫ f(x) dx = F(x) + C\n> | f(x) | F(x) |\n> | xⁿ mit n ≠ −1 | [[xⁿ⁺¹ | n + 1]] |\n> | [[1 | x]] | ln(x) für x > 0 |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> | f(k · x) | [[1 | k]] · F(k · x) |\n\n[[Klick]]\n\nEin Boot fährt mit v(t) = 2t + 3 (t in Sekunden, v(t) in m/s). Am Anfang ist es 5 m vom Steg entfernt. **Wie weit ist es nach t Sekunden vom Steg entfernt?**\n\n[[Klick]]\n\n~ s(t) = ∫ (2t + 3) dt = t² + 3t + C\n~~\n~ s(0) = 5 ⇒ C = 5\n\ns(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest."
+    "text": "> **Stammfunktion**\n> ~ F′(x) = f(x)\n> ~ ∫ f(x) dx = F(x) + C\n> | f(x) | F(x) |\n> | xⁿ mit n ≠ −1 | [[xⁿ⁺¹ | n + 1]] |\n> | [[1 | x]] | ln(x) für x > 0 |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> | f(k · x) | [[1 | k]] · F(k · x) |\n\n[[Klick]]\n\nEin Boot fährt mit v(t) = 2t + 3 (t in Sekunden, v(t) in m/s). Am Anfang ist es 5 m vom Steg entfernt. **Wie weit ist es nach t Sekunden vom Steg entfernt?**\n\n[[Klick]]\n\n~ s(t) = ∫ (2t + 3) dt = t² + 3t + C\n~~\n~ s(0) = 5 ⇒ C = 5\n\ns(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest.\n\n**Querverbindung Kurvendiskussion:** f ist die Ableitung von F. Der NEW-Trick gilt also auch für die Graphen von F und f."
    },
    {
     "typ": "aufgaben",
     "titel": "Anwenden: Stammfunktion",
     "aufgaben": [
-     "m8-an-stamm-bed"
+     "m8-an-stamm-xmax"
     ]
    },
    {
     "typ": "text",
     "titel": "Bestimmtes Integral",
-    "text": "> **Bestimmtes Integral**\n> ~~\n> ~> [[∫ a bis b]] f(x) dx\n> ~> = [[Strich]] F(x) [[Strich a bis b]]\n> ~ = F(b) − F(a)\n> Flächen unter der x-Achse zählen negativ.\n> ~~\n> [[Skizze bi-allg]]\n\n[[Klick]]\n\n**Wie rechnet man damit?**\n\n| Regel | [[+]] Beispiel |\n| Faktor herausheben | [[∫ 1 bis 4]] 3 · f(x) dx = 3 · [[∫ 1 bis 4]] f(x) dx |\n| Summe aufteilen | [[∫ 1 bis 4]] (f(x) + 2) dx = [[∫ 1 bis 4]] f(x) dx + 6 |\n| Intervall aufteilen | [[∫ 1 bis 4]] f(x) dx = [[∫ 1 bis 2]] f(x) dx + [[∫ 2 bis 4]] f(x) dx |"
+    "text": "> **Bestimmtes Integral**\n> ~~\n> ~> [[∫ a bis b]] f(x) dx\n> ~> = [[Strich]] F(x) [[Strich a bis b]]\n> ~ = F(b) − F(a)\n> Flächen unter der x-Achse zählen negativ.\n> **Näherung:** Summe aller f(x) · Δx\n> ~~\n> [[Skizze bi-allg]]\n\n[[Klick]]\n\n> **Rechenregeln**\n> | Regel | Formel | Zeichnung |\n> | Faktor | [[∫ a bis b]] c · f(x) dx = c · [[∫ a bis b]] f(x) dx | [[Skizze m8-fo-mal]] |\n> | Summe | [[∫ a bis b]] (f(x) + c) dx = [[∫ a bis b]] f(x) dx + c · (b − a) | [[Skizze m8-fo-plus]] |\n> | Intervall teilen | [[∫ a bis c]] f(x) dx = [[∫ a bis b]] f(x) dx + [[∫ b bis c]] f(x) dx | [[Skizze m8-fo-teil]] |"
    },
    {
     "typ": "text",
     "titel": "Fläche oder Integral?",
-    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n**Integral:**\n\n~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n\n**Flächeninhalt:**\n\n~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx\n~ A = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> **Fläche mit der x-Achse:** an den Nullstellen teilen, Beträge der Integrale addieren.\n> **Fläche zwischen zwei Graphen:** an den Schnittstellen teilen.\n> ~~\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> **Oberfunktion − Unterfunktion**\n> ~~\n> [[Skizze fb-zwischen]]\n\n[[Klick]]\n\n> **Technologie: Integral und Fläche**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |\n> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |",
+    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n**Integral:**\n\n~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n\n**Flächeninhalt:**\n\n~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx\n~ A = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> ~~\n> **Mit der x-Achse:** an der Nullstelle n teilen\n> ~ A = [[Betrag]] [[∫ a bis n]] f(x) dx [[/Betrag]] + [[∫ n bis b]] f(x) dx\n> [[Skizze m8-fl-achse]]\n> ~~\n> **Zwischen zwei Graphen:** Oberfunktion − Unterfunktion\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> [[Skizze fb-zwischen]]\n\n[[Klick]]\n\n> **Technologie: Integral und Fläche**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |\n> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |",
     "graphs": [
      {
+      "kl": "intfl",
       "x": "x",
       "y": "f(x)",
       "xmin": -1,
@@ -10052,14 +10053,15 @@
     "typ": "aufgaben",
     "titel": "Anwenden: Integral und Fläche",
     "aufgaben": [
-     "m8-an-int-regeln",
-     "m8-an-int-flaeche"
+     "m8-an-int-ftab",
+     "m8-an-int-naeherung",
+     "m8-an-int-flaechen"
     ]
    },
    {
     "typ": "text",
     "titel": "Integral im Kontext",
-    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n> **Das Integral einer Änderungsrate ist die Änderung der Größe**\n> | y-Achse | x-Achse | Integral |\n> | v in m/s | s | Weg in m |\n> | P in kW | h | Energie in kWh |\n> | F in N | m | Arbeit in J |\n> | A(x) in cm² | cm | Volumen in cm³ |\n> **Mittelwert** von f im Intervall [a; b]:\n> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
+    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n[[Klick]]\n\n> **Das Integral einer Änderungsrate ist die Änderung der Größe**\n> | y-Achse | x-Achse | Integral |\n> | v in m/s | s | Weg in m |\n> | P in kW | h | Energie in kWh |\n> | F in N | m | Arbeit in J |\n> | A(x) in cm² | cm | Volumen in cm³ |\n\n> **Mittelwert von f im Intervall [a; b]**\n> ~~\n> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.\n> ~~\n> [[Skizze m8-mittel]]\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
     "graphs": [
      {
       "kl": "radweg",
@@ -10107,7 +10109,7 @@
     "typ": "aufgaben",
     "titel": "Anwenden: Integral deuten",
     "aufgaben": [
-     "m8-an-int-deuten"
+     "m8-an-int-schnee"
     ]
    },
    {

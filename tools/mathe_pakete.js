@@ -223,11 +223,15 @@
  {
   "id": "pk-m8-integral",
   "m": 8,
-  "v": 3,
+  "v": 4,
   "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Integral",
   "beschr": "Passt zum Lernpfad „Integral“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m8-an-stamm-bed",
+   "m8-an-int-regeln",
+   "m8-an-int-flaeche",
+   "m8-an-int-deuten",
    "m8-an-hue-int-berechnen",
    "m8-an-hue-int-weg",
    "m8-an-hue-stamm-zuord",
