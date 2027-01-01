@@ -33681,7 +33681,7 @@ const BILDER={
    s+=vkPf(X,Y,O,[4.2,1.4],'#1f4e9e',3)+vkPf(X,Y,O,[0.2,3.4],'#1e8449',3);
    const e1=[3,1].map(v=>v/Math.hypot(3,1)*0.45),e2=[-1,3].map(v=>v/Math.hypot(1,3)*0.45);
    const q=[[O[0]+e1[0],O[1]+e1[1]],[O[0]+e1[0]+e2[0],O[1]+e1[1]+e2[1]],[O[0]+e2[0],O[1]+e2[1]]];
-   s+=`<polyline points="${q.map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`;
+   s+=vkRW(X,Y,O,[3,1],[-1,3],'#555',13);
    s+=vkName(X(3)+4,Y(1)+20,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+vkName(X(0.6)-8,Y(2.2),'b',{s:16,c:'#1e8449',b:1,a:'end'});
    s+=vkName(345,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(362,180,'·',{s:16,a:'start'})+vkName(373,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(389,180,'= 0',{s:16,a:'start'});return s}},
  /* M4 Vektoren (patch162, Wünsche Johannes 27.12.): Gegenvektor, Lösungsskizzen, a − 2b + c, Weg im Parkettmuster */
@@ -34360,7 +34360,7 @@ const BILDER={
   unter:'Welche Kathete Ankathete und welche Gegenkathete ist, hängt vom Winkel ab. Bei der Rampe ist die Ankathete von α 12 m, die Gegenkathete von α 1 m lang (Skizze nicht maßstäblich).',
   svg(){const A=[60,285],B=[470,85],C=[470,285];let o=svgP([A,B,C],'#f7f9fc');
    o+=svgL(...A,...C,'#1f4e9e',5)+svgL(...C,...B,'#c0392b',5)+svgL(...A,...B,'#1e8449',5);
-   o+=`<path d="M448 285 V263 H470" fill="none" stroke="#222" stroke-width="2"/><circle cx="460" cy="275" r="2.5" fill="#222"/>`;
+   o+=rwBogen([470,285],[-30,0],[0,-30],'#222',2,2.6);
    o+=`<path d="M118 285 A58 58 0 0 0 112.1 259.6" fill="none" stroke="#222" stroke-width="2.4"/>`+svgT(128,276,'α',{s:20,b:1});
    o+=svgT(265,316,'Ankathete von α',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(458,178,'Gegenkathete',{s:17,b:1,a:'end',c:'#c0392b'})+svgT(458,200,'von α',{s:17,b:1,a:'end',c:'#c0392b'});
    o+=svgT(255,168,'Hypotenuse',{s:17,b:1,a:'middle',c:'#1e8449',r:-26});
@@ -34390,7 +34390,7 @@ const BILDER={
   unter:'Kegel mit Radius r und Höhe h: V = [[r² · π · h | 3]]',
   svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
    o+=`<path d="M150 280 A130 34 0 0 1 410 280" fill="none" stroke="#1f4e9e" stroke-width="1.8" stroke-dasharray="6 5"/>`;
-   o+=svgL(280,44,280,280,'#c0392b',3,'7 5')+svgL(280,280,410,280,'#1e8449',3)+`<path d="M292 280 V268 H280" fill="none" stroke="#222" stroke-width="1.6"/><circle cx="280" cy="280" r="3.5" fill="#222"/>`;
+   o+=svgL(280,44,280,280,'#c0392b',3,'7 5')+svgL(280,280,410,280,'#1e8449',3)+`${rwBogen([280,280],[18,0],[0,-18],'#222',1.6,2)}<circle cx="280" cy="280" r="3.5" fill="#222"/>`;
    o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}},
  waage:{alt:'Waage im Gleichgewicht: links zwei Kästchen x und 5 Einerkugeln, rechts 11 Einerkugeln.',
   unter:'Eine Gleichung ist wie eine Waage im Gleichgewicht. Nimmt man auf beiden Seiten 5 weg (− 5) und halbiert dann (: 2), bleibt sie im Gleichgewicht: x = 3.',
