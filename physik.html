@@ -15236,6 +15236,15 @@ function skFest(b) {
   });
 }
 /* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
+/* Zeichen, die es in der fetten Bildschrift nicht gibt (∈, ∥, ℝ …), verstärkt der Browser künstlich. Manche PDF-Betrachter füllen sie dann ganz aus (Johannes, 01.01.2027, 20:40). In Zeichnungen daher normal statt fett. */
+function skSymbole(b) {
+  const Z = /([⁰⁺⁻₊ₙₛℂℕℚℝℤ⇆⇒∈∉∛∥∪∩⊂⊥⋅⋮⋯✓✕✗]+)/, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => Z.test(n.data) && n.parentElement.closest('svg text') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT }), T = [];
+  while (w.nextNode()) T.push(w.currentNode);
+  T.forEach(n => {
+    if (+getComputedStyle(n.parentElement).fontWeight < 600) return;
+    n.replaceWith(...n.data.split(Z).filter(x => x).map(x => { if (!Z.test(x)) return x; const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); t.setAttribute('font-weight', '400'); t.textContent = x; return t; }));
+  });
+}
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
   const setz = k => { b.classList.remove(...SK_ENG.slice(1)); if (k) b.classList.add(k); return skHalt(b); };
@@ -15320,7 +15329,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

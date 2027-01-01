@@ -9676,7 +9676,7 @@
  {
   "id": "v-m8-geraden",
   "m": 8,
-  "v": 1,
+  "v": 2,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Geraden in Ebene und Raum",
   "beschr": "Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).",

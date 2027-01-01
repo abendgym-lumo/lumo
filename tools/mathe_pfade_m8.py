@@ -1035,7 +1035,7 @@ A(MT, ['m8-ag-mt-ger-punkt', 'm8-ag-mt-t2-schiffe'] if TEILEN else ['m8-ag-mt-qu
 if TEILEN:
     PFAD('geraden', 'Geraden in Ebene und Raum',
          'Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).',
-         ['m-ger-param', 'm8-ag-ger-lage', 'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-kontext-billard'], v=1, pkv=1)
+         ['m-ger-param', 'm8-ag-ger-lage', 'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-kontext-billard'], v=2, pkv=1)
 else:
     PFAD('vektoren', 'Vektoren und Geraden',
          'Vektoren in Ebene und Raum, fehlende Eckpunkte, Geraden in der Ebene und im Raum, Lage zweier Geraden (AG 3).',
