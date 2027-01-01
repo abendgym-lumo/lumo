@@ -1291,6 +1291,7 @@ T('Besondere Punkte berechnen', """> **Besondere Punkte**
 > | Tiefpunkt | f′(x) = 0, f″(x) > 0 | [[Skizze m8-fo-tief]] |
 > | Wende­punkt | f″(x) = 0, f″ wechselt das Vorzeichen | [[Skizze m8-fo-wende]] |
 > | Sattel­punkt | Wendepunkt mit f′(x) = 0 | [[Skizze m8-fo-sattel]] |
+> Ist f″(x) = 0 und f‴(x) ≠ 0, wechselt f″ dort sicher das Vorzeichen.
 > Die zweite Koordinate berechnet man immer mit f.
 
 [[Klick]]
