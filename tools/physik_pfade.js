@@ -3791,6 +3791,223 @@
   ]
  },
  {
+  "id": "v-pu2-sehen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Warum sehen wir etwas?",
+  "beschr": "Lampe, Buch, Auge: Licht muss ins Auge kommen. Mit Guckloch-Schachtel und der Frage, wer in der Nacht gesehen wird. Etwa 135 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Der Weg des Lichts | 20 |\n| Schachtel mit Guckloch | 30 |\n| Lichtquellen, Sender und Empfänger | 20 |\n| Sichtbar in der Nacht | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schuhkarton mit zwei Löchern, kleines Spielzeug, Taschenlampe. Dazu Reflektoren, ein heller und ein dunkler Stoff.\n\n**Das glauben viele:** „Das Auge schickt einen Sehstrahl aus.“ „Im Dunkeln gewöhnen sich die Augen, dann sieht man alles.“ „Der Mond leuchtet selbst.“ Darum gehen die Pfeile in allen Zeichnungen **zum** Auge.\n\n**Hintergrund:** Das Sender-Empfänger-Modell und die Sicherheit im Straßenverkehr stehen im Lehrplan. Die Entfernungen 25 m, 40 m und 140 m nennt der ÖAMTC. 40 m ist auch ungefähr der Anhalteweg bei 50 km/h nach der Faustformel.\n\n**Fächer verbinden:** Biologie (Auge), Verkehrserziehung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du sitzt in einem Keller ohne Fenster. Das Licht geht aus, es ist völlig dunkel. Vor dir sitzt eine weiße Katze. Was siehst du nach zehn Minuten?**\n\n| | Meine Vermu­tung |\n| A | die Katze, weil sie weiß ist |\n| B | die Umrisse, weil sich die Augen an das Dunkel gewöhnen |\n| C | nur ihre leuchtenden Augen |\n| D | gar nichts |\n\nWie könnte man das ausprobieren?"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg des Lichts",
+    "text": "**Lampe, Buch, Auge. Wann sieht man das Buch?** Tipp auf die Lampe, die Bretter und das Auge. Sag immer **vorher**, was passiert.\n\n[[Animation pusehen]]\n\n[[Klick]]\n\n> Wir sehen etwas nur, wenn **Licht von dort in unser Auge** kommt.\n> Das Auge sendet nichts aus, es **empfängt**."
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtet es selbst?",
+    "text": "**Manche Dinge machen ihr Licht selbst, andere werfen nur Licht zurück.**\n\n| | leuchtet selbst? |\n| Sonne | [[+]] ja |\n| Mond | [[+]] nein, er wirft Sonnenlicht zurück |\n| Kerzen­flamme | [[+]] ja |\n| Spiegel | [[+]] nein |\n| Katzen­augen | [[+]] nein, sie werfen Licht besonders gut zurück |\n| Handy­display | [[+]] ja |\n\n[[Klick]]\n\n> Was selbst Licht aussendet, heißt **Lichtquelle**.\n> Alles andere sehen wir, weil es beleuchtet wird."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: die Schachtel mit dem Guckloch",
+    "text": "**Ein Schuhkarton, ein kleines Loch vorne, ein Loch mit Klappe oben.**\n\n| | So geht es | Was sehe ich? |\n| 1 | Legt ein Spielzeug hinein und macht den Deckel zu. | |\n| 2 | Klappe oben zu: Schaut durch das Guckloch. | |\n| 3 | Klappe öffnen und mit der Taschen­lampe hineinleuchten. | |\n\n[[Klick]]\n\nLasst jemanden raten, was in der Schachtel ist. Ab wann geht es?\n\n[[Klick]]\n\n**Bei der Katze im Keller war also D richtig.** Ganz ohne Licht sieht man nichts. In einem „dunklen“ Zimmer ist fast immer noch ein bisschen Licht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-se-quelle-ein",
+     "pu2-se-weg-mc",
+     "pu2-se-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sender, Weg, Empfänger",
+    "text": "**Beim Sehen gibt es immer drei Teile.** Fehlt einer, sieht man nichts.\n\n| Sender | Weg | Empfänger |\n| Lampe | Luft | Auge |\n| Ampel | [[+]] Luft | [[+]] Auge des Fahrers |\n| Fern­bedienung | [[+]] Luft | [[+]] Fernseher |\n| Sonne | [[+]] Weltall, Luft | [[+]] Solarzelle |\n\n[[Klick]]\n\nAuch beim Reden ist es so: Mund, Luft, Ohr. Das kommt im Lernpfad „Wie wir hören“."
+   },
+   {
+    "typ": "text",
+    "titel": "Siehst du mich?",
+    "text": "**In der Nacht ist das Licht der Scheinwerfer der Sender. Dein Gewand muss es zurückwerfen.** Aus welcher Entfernung sieht dich der Fahrer?\n\n[[Animation pureflektor]]\n\n[[Klick]]\n\n| | sichtbar ab |\n| dunkles Gewand | [[+]] 25 m |\n| helles Gewand | [[+]] 40 m |\n| Reflektor | [[+]] 140 m |\n\n[[Klick]]\n\n**Auftrag:** Wie viele Reflektoren sind auf deiner Schultasche, deiner Jacke, deinem Rad? Leuchte im dunklen Zimmer mit der Taschenlampe darauf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-se-sender-zuord",
+     "pu2-se-nacht-mc",
+     "pu2-se-mond-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sehen | Licht kommt ins Auge |\n> | Licht­quelle | leuchtet selbst |\n> | beleuchtet | wirft Licht zurück |\n> | Sender, Weg, Empfänger | Alle drei braucht man zum Sehen. |\n> | Reflektor | 140 m statt 25 m |\n\n**Rückblick:** Zeichne einen Apfel, eine Lampe und ein Auge. Zeichne mit Pfeilen ein, wie das Licht läuft."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-se-st-mc",
+     "pu2-se-st-apfel-mc",
+     "pu2-se-st-blick-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-lichtweg",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie Licht sich ausbreitet",
+  "beschr": "Lichtbündel, drei Karten mit Loch und das Tempo des Lichts. Dazu: Was passiert, wenn Licht auf Papier, Spiegel, Glas oder schwarzen Stoff trifft? Etwa 130 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Blende und Lichtbündel | 20 |\n| Drei Karten | 25 |\n| Wie schnell ist Licht? | 15 |\n| Licht trifft auf Dinge | 25 |\n| Üben | 40 |\n\n**Material je Gruppe:** drei Karten mit Loch (alle gleich gelocht), Knetmasse, Schnur, Taschenlampe, kleiner Spiegel, weißes und schwarzes Papier.\n\n**Das glauben viele:** „Licht bleibt bei der Lampe.“ „Lichtstrahlen kann man sehen.“ Sehen kann man nur, was Licht ins Auge streut.\n\n**Hintergrund:** Geradlinig gilt, solange das Licht im selben Stoff bleibt. Beim Übergang in Wasser oder Glas knickt es, das kommt im Lernpfad „Linsen, Auge und optische Geräte“.\n\n**Sicherheit:** Nie in die Sonne, in starke Lampen oder in Laser schauen. Laserpointer sind für diesen Versuch nicht nötig.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Kino sieht man manchmal einen hellen Streifen vom Projektor zur Leinwand. In sauberer Luft sieht man ihn nicht. Warum?**\n\n| | Meine Vermu­tung |\n| A | Licht ist unsichtbar. Man sieht nur den Staub, den es beleuchtet. |\n| B | In sauberer Luft gibt es kein Licht. |\n| C | Das Licht ist so schnell, dass man es nicht sieht. |\n| D | Der Streifen ist ein Fehler im Projektor. |\n\nHast du so einen Streifen schon einmal gesehen, zum Beispiel im Wald oder im Nebel?"
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Loch lässt Licht durch",
+    "text": "**Ein kleiner Punkt leuchtet in alle Richtungen. Was lässt die Blende durch?** Verändere das Loch und den Abstand.\n\n[[Animation pubuendel]]\n\n[[Klick]]\n\n> Licht breitet sich **geradlinig** und **in alle Richtungen** aus.\n> Was durch ein Loch kommt, heißt **Lichtbündel**.\n> Ein ganz dünnes Bündel zeichnen wir als Linie: den **Lichtstrahl**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: drei Karten mit Loch",
+    "text": "**Ist Licht wirklich so gerade wie eine Schnur?** Ihr braucht drei gleich große Karten mit einem Loch in der Mitte, Knetmasse und eine Taschenlampe.\n\n| | So geht es | Kommt Licht durch? |\n| 1 | Stellt die Karten hinter­einander, alle Löcher in einer Linie. | [[+]] ja |\n| 2 | Schiebt die mittlere Karte 2 cm zur Seite. | [[+]] nein |\n| 3 | Zieht eine Schnur durch alle drei Löcher und spannt sie. Nehmt sie heraus und leuchtet wieder. | [[+]] ja |\n\n[[Klick]]\n\n**Und was macht den Lichtweg sichtbar?** Klopft über dem Lichtbündel zwei Tafelschwämme aus.\n\n[[Klick]]\n\nDer Staub wirft das Licht in euer Auge. Bei der Frage am Anfang war also A richtig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-li-gerade-mc",
+     "pu2-li-luecke",
+     "pu2-li-loch-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist Licht?",
+    "text": "**Schätz zuerst: Wie lange braucht das Licht bis zum Mond? Und von der Sonne zu uns?**\n\n[[Animation pulichtzeit]]\n\n[[Klick]]\n\n> Licht schafft **300 000 km in einer Sekunde**.\n> Schneller ist nichts.\n\n[[Klick]]\n\nIn einer Sekunde käme das Licht siebeneinhalb Mal um die Erde. Wenn du einen Blitz siehst, ist er also praktisch im selben Moment passiert.\n\n[[Klick]]\n\n**Zum Nachdenken:** Die Sonne, die du siehst, ist 8 Minuten alt. Was heißt das?\n\n[[Klick]]\n\nDas Licht ist vor gut 8 Minuten weggeflogen. Wir sehen sie so, wie sie damals war."
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn Licht auftrifft?",
+    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht trifft auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Richtungen zurück | [[+]] Streuung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Reflexion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Absorption |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-li-auftreff-zuord",
+     "pu2-li-zeit-tab",
+     "pu2-li-blitz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Ausbreitung | geradlinig, in alle Richtungen |\n> | Licht­bündel | Licht, das durch ein Loch kommt |\n> | Licht­strahl | gedachte dünne Linie |\n> | Tempo | 300 000 km in 1 s |\n> | Streuung | zurück in alle Richtungen |\n> | Reflexion | zurück in eine Richtung |\n\n**Rückblick:** Erklär jemandem, warum man im Nebel die Lichtkegel der Autos sieht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-li-st-mc",
+     "pu2-li-st-karten-mc",
+     "pu2-li-st-stern-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-schatten",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Schatten",
+  "beschr": "Aus der Katze wird ein Monster: Schattenraum, Schattenbild, Kern- und Halbschatten, Finsternisse. Mit dem Spiel „Wer war’s?“. Etwa 150 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Schattentiere | 15 |\n| Größe des Schattens | 20 |\n| Schattenraum, zwei Lampen | 35 |\n| Spiel „Wer war's?“ | 15 |\n| Schatten im Weltall | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** zwei Taschenlampen, ein Ball, weißes Papier, verschiedene Gegenstände für das Rätsel.\n\n**Das glauben viele:** „Der Schatten ist etwas, das aus dem Gegenstand herauskommt.“ „Der Schatten ist nur an der Wand.“ Das Absuchen mit dem Blatt hilft gegen beides.\n\n**Hintergrund:** Schattenraum und Schattenbild stehen als Begriffe im Lehrplan. Echte Lampen sind nicht punktförmig, darum ist der Rand des Schattens verwaschen. Die Sonnenfinsternis vom 12. August 2026 war in Österreich nur teilweise zu sehen. Die nächste am 2. August 2027 ist in Nordafrika und Südspanien total, bei uns teilweise.\n\n**Fächer verbinden:** Kunst (Schattentheater), Geografie (Sonnenuhr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du machst mit der Hand ein Schattentier an der Wand. Wie wird der Schatten größer?**\n\n| | Meine Vermu­tung |\n| A | mit der Hand näher zur Wand |\n| B | mit der Hand näher zur Lampe |\n| C | mit einer stärkeren Lampe |\n| D | Der Schatten ist immer so groß wie die Hand. |\n\nDunkelt den Raum ab und probiert es mit einer Taschenlampe."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus der Katze wird ein Monster",
+    "text": "**Die Katze geht auf die Lampe zu. Wie groß wird ihr Schatten?** Schätz bei 50 cm, dann schieb den Regler.\n\n[[Animation puschatten]]\n\n[[Klick]]\n\n| Katze vor der Lampe | Schatten |\n| 100 cm (an der Wand) | [[+]] 20 cm |\n| 50 cm | [[+]] 40 cm |\n\n[[Klick]]\n\n> Ein **Schatten** entsteht, wo ein Gegenstand dem Licht im Weg ist.\n> **Näher zur Lampe** heißt: größerer Schatten."
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten ist mehr als ein Bild",
+    "text": "**Hinter der Säule ist nicht nur an der Wand ein Schatten.** Schick Mia an der Wand entlang. Wann sieht sie die Lampe nicht?\n\n[[Animation puraum]]\n\n[[Klick]]\n\n> Hinter dem Gegenstand ist ein ganzer **Schattenraum** ohne Licht.\n> An der Wand sieht man nur das **Schattenbild**.\n\n[[Klick]]\n\n**Mit zwei Lampen:**\n\n| Mia sieht | Hier ist |\n| beide Lampen | [[+]] volles Licht |\n| eine Lampe | [[+]] Halb­schatten |\n| keine Lampe | [[+]] Kern­schatten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wo ist der Schattenraum?",
+    "text": "**Sucht den Schattenraum mit einem Blatt Papier ab.** Ihr braucht eine Lampe, einen Ball und ein weißes Blatt.\n\n| | So geht es | Beobach­tung |\n| 1 | Haltet das Blatt knapp hinter den Ball. | |\n| 2 | Geht mit dem Blatt langsam weiter weg. | |\n| 3 | Schaltet eine zweite Lampe daneben ein. | |\n\n[[Klick]]\n\nWie viele Schatten seht ihr bei zwei Lampen? Wo ist es am dunkelsten?\n\n[[Klick]]\n\nZwei Schatten. Wo sie sich überdecken, ist der Kernschatten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sc-gross-mc",
+     "pu2-sc-tab",
+     "pu2-sc-lampen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Wer war’s?",
+    "text": "**Ein Gegenstand, zwei Schatten.** Zeig mit den Fingern 1, 2 oder 3, bevor aufgelöst wird.\n\n[[Animation puwerwars]]\n\n[[Klick]]\n\n**Selbst ein Rätsel bauen:** Halte einen Gegenstand hinter ein beleuchtetes Blatt Papier und dreh ihn. Wer errät ihn zuerst?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten im Weltall",
+    "text": "**Auch Erde und Mond werfen Schatten, hunderttausende Kilometer lang.** Was sieht man von der Erde aus?\n\n[[Animation pufinster]]\n\n[[Klick]]\n\n| | Wer steht in der Mitte? | Wann? |\n| Sonnen­finsternis | [[+]] der Mond | [[+]] am Tag, bei Neumond |\n| Mond­finsternis | [[+]] die Erde | [[+]] in der Nacht, bei Vollmond |\n\n[[Klick]]\n\n**Achtung:** Nie ohne spezielle Finsternisbrille in die Sonne schauen. Eine gewöhnliche Sonnenbrille genügt nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sc-finster-ein",
+     "pu2-sc-uhr-luecke",
+     "pu2-sc-wolke-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schatten­raum | der ganze Raum ohne Licht |\n> | Schatten­bild | was man an der Wand sieht |\n> | größer | näher zur Lampe |\n> | Kern­schatten | von keiner Lampe beleuchtet |\n> | Halb­schatten | nur von einer Lampe beleuchtet |\n\n**Rückblick:** Im Stadion hat jeder Spieler vier Schatten. Warum?\n\n[[Klick]]\n\nWeil von vier Seiten Scheinwerfer leuchten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sc-st-mc",
+     "pu2-sc-st-baum-mc",
+     "pu2-sc-st-mond-mc"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-tempo",
   "sek": 1,
   "m": 3,
@@ -4247,7 +4464,7 @@
    {
     "typ": "text",
     "titel": "Zwei Pole",
-    "text": "**Jeder Magnet hat zwei Enden, die Pole.** Was passiert, wenn zwei Magnete einander nahekommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| | |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an.\n> Der Pol, der nach Norden zeigt, heißt **Nordpol**."
+    "text": "**Jeder Magnet hat zwei Enden, die Pole.** Was passiert, wenn zwei Magnete einander nahekommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| Pole | Was passiert? |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an.\n> Der Pol, der nach Norden zeigt, heißt **Nordpol**."
    },
    {
     "typ": "aufgaben",
@@ -4558,7 +4775,7 @@
   "titel": "Gefahren und Schutz",
   "beschr": "Ein Suchbild mit sechs Gefahren, Sicherung und FI verstehen, richtig handeln bei einem Stromunfall. Mit dem Spiel „Sechs Gefahren“. Etwa 140 Minuten.",
   "thema": "Stromkreis",
-  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso. Ein echter 16-A-Schalter verträgt 17 A noch eine Weile und schaltet erst ab, wenn es länger dauert. Die Animation schaltet sofort ab.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
   "schritte": [
    {
     "typ": "text",
@@ -4602,7 +4819,7 @@
    {
     "typ": "text",
     "titel": "Was tun bei einem Stromunfall?",
-    "text": "**Bring die Schritte in die richtige Reihenfolge. Dann deck auf.**\n\nRettung anrufen (144), Strom abschalten, Erste Hilfe leisten, nicht berühren!\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] **Nicht berühren!** Sonst fließt der Strom auch durch dich. |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung ausschalten, Stecker ziehen. |\n| 3 | [[+]] **144** anrufen. |\n| 4 | [[+]] **Erste Hilfe** leisten, bis die Rettung kommt. |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
+    "text": "**Bring die Schritte in die richtige Reihenfolge. Dann deck auf.**\n\nRettung anrufen (144), Strom abschalten, Erste Hilfe leisten, nicht berühren!\n\n[[Klick]]\n\n| | Was tun? |\n| 1 | [[+]] **Nicht berühren!** Sonst fließt der Strom auch durch dich. |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung ausschalten, Stecker ziehen. |\n| 3 | [[+]] **144** anrufen. |\n| 4 | [[+]] **Erste Hilfe** leisten, bis die Rettung kommt. |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
    },
    {
     "typ": "aufgaben",
@@ -4666,7 +4883,7 @@
    {
     "typ": "text",
     "titel": "Und umgekehrt?",
-    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch andersherum?** Dreh den Magneten vor der Spule und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| | |\n| Der Magnet steht. | [[+]] keine Spannung |\n| Der Magnet dreht sich. | [[+]] Der Zeiger schlägt hin und her aus. |\n| Er dreht sich schneller. | [[+]] mehr Spannung, die Lampe ist heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
+    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch andersherum?** Dreh den Magneten vor der Spule und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| Magnet | Spule |\n| Der Magnet steht. | [[+]] keine Spannung |\n| Der Magnet dreht sich. | [[+]] Der Zeiger schlägt hin und her aus. |\n| Er dreht sich schneller. | [[+]] mehr Spannung, die Lampe ist heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
    },
    {
     "typ": "text",
@@ -4694,6 +4911,159 @@
      "pu3-mo-st-mc",
      "pu3-mo-st-gen-mc",
      "pu3-mo-st-hand-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-energie",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Energie bleibt erhalten",
+  "beschr": "Vom Pendel vor der Nase über die Halfpipe zur wichtigsten Regel der Physik. Dazu: Wie viel Licht kommt aus einer Lampe? Etwa 210 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "lehr": "**Zeit:** 4 bis 5 Stunden. Kernweg: Schritte 1, 2, 3, 5, 6 und 10.\n\n| Ablauf | Minuten |\n| Abstimmen, Pendel vor der Nase | 25 |\n| Energie­formen, Kette | 25 |\n| Halfpipe ohne und mit Reibung | 30 |\n| Wie viel kommt an? | 20 |\n| Forschen mit Bällen | 40 |\n| Üben | 50 |\n\n**Material:** Pendel mit festem Haken in der Decke oder im Turnsaal (zum Beispiel volle Wasserflasche an der Kletterstange), Maßband, verschiedene Bälle.\n\n**Pendel vor der Nase:** Kopf an die Wand lehnen, damit er sich nicht bewegt. Nur loslassen, nie anstoßen. Zuerst die Aufhängung prüfen. Am besten zeigt es die Lehrkraft.\n\n**Das glauben viele:** „Energie wird verbraucht.“ „Oben in der Schaukel hat man keine Energie, weil man stillsteht.“ Kraft und Energie werden oft verwechselt.\n\n**Hintergrund:** Die Zahlen beim Wirkungsgrad sind Richtwerte: Glühlampe rund 5 %, LED 30 bis 50 %, Benzinmotor im Alltag 20 bis 30 %, Elektroauto rund 80 %, Muskeln 20 bis 25 %.\n\n**Fächer verbinden:** Biologie (Nahrungskette), Turnen, Geografie (Kraftwerke).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine schwere Kugel hängt an einer langen Schnur. Tom hält sie an seine Nase, lässt los und bleibt stehen. Die Kugel schwingt weg und kommt zurück. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Sie trifft seine Nase mit voller Wucht. |\n| B | Sie kommt fast bis zur Nase und dreht wieder um. |\n| C | Sie kommt höher zurück und fliegt über seinen Kopf. |\n| D | Sie bleibt auf der anderen Seite oben. |\n\nHättest du den Mut, stehen zu bleiben?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kugel vor der Nase",
+    "text": "**Schau auf die grüne Linie: Wie hoch kommt die Kugel?** Probier dann auch, was beim Anstoßen passiert.\n\n[[Animation pupendel]]\n\n[[Klick]]\n\n| Wo ist die Kugel? | Was hat sie? |\n| ganz oben | [[+]] viel Lageenergie, keine Bewegungs­energie |\n| ganz unten | [[+]] viel Bewegungs­energie, wenig Lageenergie |\n| wieder oben | [[+]] wieder Lageenergie, aber nie mehr als am Start |\n\n[[Klick]]\n\n> Energie wird **umgewandelt**: Lageenergie in Bewegungsenergie und zurück.\n> Dazugewinnen kann man dabei nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Energie hat viele Gesichter",
+    "text": "**Energie brauchst du immer, wenn sich etwas bewegen, warm werden oder leuchten soll.**\n\n| Energie­form | Hier steckt sie drin |\n| Lageenergie | [[+]] Wasser im Stausee, Skater oben auf der Rampe |\n| Bewegungs­energie | [[+]] fahrendes Rad, Wind |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| chemische Energie | [[+]] Jause, Benzin, Akku |\n| Wärme | [[+]] heiße Suppe, Heizkörper |\n| Lichtenergie | [[+]] Sonnenstrahlen |\n\n[[Klick]]\n\n**Kette legen:** Sonne, Gras, Kuh, Milch, du, Fahrrad. Welche Energieform kommt wo vor?\n\n[[Klick]]\n\nEnergie misst man in **Joule** (J). 1 J brauchst du, um eine Tafel Schokolade einen Meter hochzuheben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-en-form-ein",
+     "pu3-en-wo-mc",
+     "pu3-en-tramp-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "In der Halfpipe",
+    "text": "**Tom fährt in die Halfpipe. Reibung denken wir uns weg.** Was macht die Summe aus grün und blau?\n\n[[Animation halfpipe]]\n\n[[Klick]]\n\n| | grün | blau | Summe |\n| oben | 1600 J | 0 J | [[+]] 1600 J |\n| halbe Höhe | 800 J | [[+]] 800 J | 1600 J |\n| unten | 0 J | [[+]] 1600 J | 1600 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie geht nicht verloren und entsteht nicht neu. Die **Summe** bleibt gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Und in Wirklichkeit?",
+    "text": "**In Wirklichkeit kommt Tom jedes Mal ein bisschen weniger hoch. Ist da Energie verschwunden?**\n\n[[Animation halfpipereib]]\n\n[[Klick]]\n\nRäder, Luft und Boden werden ein klein wenig **warm**. Die Energie ist noch da, aber man kann mit ihr kaum mehr etwas anfangen.\n\n[[Klick]]\n\n> Durch Reibung wird ein Teil zu **Wärme**. Zählt man sie dazu, ist die Summe immer gleich.\n> „Energie verbrauchen“ heißt also: Energie in Wärme umwandeln, die niemand mehr nutzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel kommt an?",
+    "text": "**Von 100 J, die man hineinsteckt: Wie viel wird zu dem, was man möchte?** Schätz bei allen fünf, bevor du aufdeckst.\n\n[[Animation pufluss]]\n\n[[Klick]]\n\n> Der **Wirkungsgrad** sagt, welcher Teil der Energie so umgewandelt wird, wie man es möchte.\n> LED: 40 von 100 J, also 40 %."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: der müde Ball",
+    "text": "**Lasst einen Gummiball aus 1 m Höhe fallen. Wie hoch kommt er zurück?** Schätzt zuerst. Filmt mit dem Handy oder schaut genau hin.\n\n| | nach dem 1. Mal | nach dem 2. Mal |\n| geschätzt | | |\n| gemessen | | |\n\n[[Klick]]\n\nTestet auch einen anderen Ball und einen anderen Boden. Ändert immer nur **eines**.\n\n[[Klick]]\n\n**Wo ist die fehlende Energie?**\n\n[[Klick]]\n\nBall und Boden sind ein wenig wärmer geworden, und man hat den Aufprall gehört."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-en-ramp-tab",
+     "pu3-en-ball-mc",
+     "pu3-en-grad-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Energie | braucht man zum Bewegen, Wärmen und Leuchten |\n> | Umwandlung | aus einer Form wird eine andere |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Reibung | macht aus Bewegung Wärme |\n> | Wirkungs­grad | der Teil, den man nutzen kann |\n\n**Rückblick:** B war richtig. Erklär mit dem Wort „Lageenergie“, warum Toms Nase sicher ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-en-st-mc",
+     "pu3-en-st-schaukel-mc",
+     "pu3-en-st-kuehl-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-geraet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was steckt in meinem Gerät?",
+  "beschr": "Acht Bauteile im Handy finden, Sensoren verstehen und ausrechnen, welches Gerät auf Dauer günstiger ist. Mit Suchspiel und Kaufentscheidung. Etwa 190 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Was steckt im Handy? | 25 |\n| Messen, entscheiden, handeln, Spiel | 30 |\n| Kosten vergleichen | 20 |\n| Reparieren oder neu? | 20 |\n| Zwei Geräte vergleichen, vorstellen | 60 |\n| Üben | 40 |\n\n**Material:** Prospekte oder Ausdrucke mit Energielabel, ein altes Handy oder ein anderes Elektrogerät zum Zerlegen. **Vorher den Akku entfernen.** Keine Geräte mit Netzteil und keine Bildschirme öffnen, Kondensatoren können geladen sein.\n\n**Ohne eigene Geräte:** Der Vergleich geht auch mit zwei Prospektseiten an der Tafel.\n\n**Hintergrund:** Der Lehrplan verlangt hier auch Verbraucherbildung: Aufbau und Funktion elektronischer Geräte, Kosten, Nachhaltigkeit. Strompreis im Beispiel: 30 Cent je kWh. Beim Handy entfallen je nach Studie rund drei Viertel der Emissionen auf die Herstellung.\n\n**Reparaturen:** Der Bund hat sie mit der Geräte-Retter-Prämie bis Ende 2026 gefördert (50 %, höchstens 130 €). Ob es eine Fortsetzung gibt, bitte auf oesterreich.gv.at nachsehen.\n\n**Fächer verbinden:** Technik und Design, Digitale Grundbildung, Mathematik (Kosten als Funktion der Zeit).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Sensor ist ein Bauteil, das etwas misst, zum Beispiel Licht, Schall oder Bewegung. Wie viele Sensoren stecken in einem Handy?**\n\n| | Meine Vermu­tung |\n| A | gar keiner |\n| B | einer oder zwei |\n| C | etwa fünf |\n| D | mehr als zehn |\n\nSchreib auf, was dein Handy alles „merkt“."
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im Handy?",
+    "text": "**Lies die Frage und tipp auf das richtige Bauteil.** Am Beamer: Zeigt mit dem Finger, bevor jemand tippt.\n\n[[Animation puhandy]]\n\n[[Klick]]\n\n> Ein **Sensor** macht aus Licht, Schall, Bewegung oder Wärme ein elektrisches Signal.\n\n[[Klick]]\n\nWas du schon kennst: Lautsprecher und Vibrationsmotor arbeiten mit **Elektromagneten**, der Kompass spürt das **Magnetfeld** der Erde."
+   },
+   {
+    "typ": "text",
+    "titel": "Messen, entscheiden, handeln",
+    "text": "**Viele Geräte arbeiten nach demselben Muster.** Deck auf und such den Sensor.\n\n| Gerät | misst | macht |\n| auto­matische Tür | [[+]] Bewegung | [[+]] Motor öffnet die Tür |\n| Heizung | [[+]] Temperatur | [[+]] heizt oder schaltet ab |\n| Straßen­lampe | [[+]] Helligkeit | [[+]] geht am Abend an |\n| Airbag | [[+]] starkes Bremsen | [[+]] bläst sich auf |\n\n[[Klick]]\n\n> **Sensor** misst → **Chip** entscheidet → ein **Motor**, eine **Lampe** oder ein **Lautsprecher** macht etwas.\n\n[[Klick]]\n\n**Spiel:** Drei Personen spielen ein Gerät: eine ist Sensor, eine ist Chip, eine ist Motor. Die Klasse errät, welches Gerät das ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ge-sensor-zuord",
+     "pu3-ge-eva-ein",
+     "pu3-ge-kuehl-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Billig gekauft, teuer bezahlt?",
+    "text": "**Kühlschrank A kostet 200 €, B kostet 320 €. Welchen würdest du kaufen?** Entscheide dich, dann schieb den Regler.\n\n[[Animation pukauf]]\n\n[[Klick]]\n\n| | A | B |\n| Kaufpreis | 200 € | 320 € |\n| Strom im Jahr | 50 € | 20 € |\n| nach 4 Jahren | [[+]] 400 € | [[+]] 400 € |\n| nach 10 Jahren | [[+]] 700 € | [[+]] 520 € |\n\n[[Klick]]\n\n> Ein Gerät kostet beim Kaufen **und** beim Verwenden.\n> Das **Energielabel** zeigt es: **A** (grün) braucht wenig Strom, **G** (rot) viel."
+   },
+   {
+    "typ": "text",
+    "titel": "Reparieren oder neu kaufen?",
+    "text": "**Das Display ist kaputt. Reparatur 120 €, neues Handy 400 €.** Was spricht wofür?\n\n| | Reparieren | Neu kaufen |\n| Geld | [[+]] 120 € | [[+]] 400 € |\n| Müll | [[+]] fast keiner | [[+]] ein Gerät mehr |\n| Rohstoffe | [[+]] ein neues Display | [[+]] Gold, Kupfer, Kobalt, Lithium und viel Energie |\n| Gerät danach | [[+]] so gut wie vorher | [[+]] neuer und meist schneller |\n\n[[Klick]]\n\nDer größte Teil der Energie für ein Handy wird schon bei der **Herstellung** gebraucht, nicht beim Laden. Je länger du es verwendest, desto besser.\n\n[[Klick]]\n\n**Kaputte Geräte und Akkus gehören nie in den Restmüll.** Akkus können brennen. Geschäfte und Altstoffzentren nehmen sie zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: zwei Geräte vergleichen",
+    "text": "**Sucht zwei Geräte derselben Art**, zum Beispiel zwei Föhne oder zwei Kopfhörer. Im Prospekt, im Geschäft oder daheim.\n\n| | Gerät 1 | Gerät 2 |\n| Preis | | |\n| Leistung in W | | |\n| Energielabel | | |\n| Akku tauschbar? | | |\n| Ersatzteile? Garantie? | | |\n\n[[Klick]]\n\n**Stellt eure Empfehlung in einer Minute vor.** Sagt dazu, was euch am wichtigsten war und warum."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ge-kosten-tab",
+     "pu3-ge-label-mc",
+     "pu3-ge-akku-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sensor | misst und macht ein elektrisches Signal |\n> | Chip | entscheidet, was geschieht |\n> | Kosten | Kaufpreis und Strom zusammen |\n> | Energielabel | A wenig Strom, G viel Strom |\n> | reparieren | spart Rohstoffe, Müll und meist Geld |\n\n**Rückblick:** D war richtig, moderne Handys haben mehr als zehn Sensoren. Welche davon verwenden Apps, ohne dass du es merkst?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ge-st-mc",
+     "pu3-ge-st-kauf-mc",
+     "pu3-ge-st-muell-mc"
     ]
    }
   ]

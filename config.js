@@ -70,9 +70,9 @@ window.LUMO_CONFIG = {
       klassen: {
         // Sekundarstufe I (Lehrplan 2023, gleich für AHS-Unterstufe und Mittelschule): Physik in der 2.–4. Klasse
         sek1: {
-          "2": ["Sehen und Hören", "Licht und Schatten", "Tag, Nacht und Mondphasen", "Reflexion und Brechung", "Farben und Spektrum"],
-          "3": ["Bewegungen", "Kräfte", "Magnetismus", "Stromkreis", "Energie und Energieerhaltung", "Elektromotor und Generator"],
-          "4": ["Wärmelehre", "Wetter und Klima", "Radioaktivität", "Kraftwerke und Energieversorgung"]
+          "2": ["Sehen und Licht", "Tag, Nacht und Mondphasen", "Schall und Hören", "Spiegel und Linsen", "Farben und Spektrum"],
+          "3": ["Bewegungen", "Kräfte", "Magnetismus", "Stromkreis", "Elektromotor und Generator", "Energie und Energieerhaltung"],
+          "4": ["Wärmelehre", "Wetter und Klima", "Kraftwerke und Energieversorgung", "Strahlung und Radioaktivität", "Physik heute"]
         },
         // AHS-Oberstufe (vorläufige Aufteilung auf die Klassen)
         ahs: {

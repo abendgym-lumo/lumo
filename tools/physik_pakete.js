@@ -703,6 +703,57 @@
   ]
  },
  {
+  "id": "pk-pu2-sehen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Warum sehen wir etwas?",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Warum sehen wir etwas?“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-se-pk-ein",
+   "pu2-se-pk-weg-luecke",
+   "pu2-se-pk-kino-mc",
+   "pu2-se-pk-tab",
+   "pu2-se-pk-rad-mc",
+   "pu2-se-pk-unsichtbar-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-lichtweg",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie Licht sich ausbreitet",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Wie Licht sich ausbreitet“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-li-pk-ein",
+   "pu2-li-pk-luecke",
+   "pu2-li-pk-tab",
+   "pu2-li-pk-tunnel-mc",
+   "pu2-li-pk-kleid-mc",
+   "pu2-li-pk-galaxie-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-schatten",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Schatten",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Schatten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-sc-pk-zuord",
+   "pu2-sc-pk-zeit-mc",
+   "pu2-sc-pk-luecke",
+   "pu2-sc-pk-tab",
+   "pu2-sc-pk-op-mc",
+   "pu2-sc-pk-mars-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-tempo",
   "sek": 1,
   "m": 3,
@@ -907,6 +958,41 @@
    "pu3-mo-pk-tab",
    "pu3-mo-pk-stark-mc",
    "pu3-mo-pk-perpetuum-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-energie",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Energie bleibt erhalten",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Energie bleibt erhalten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-en-pk-zuord",
+   "pu3-en-pk-kette-luecke",
+   "pu3-en-pk-ski-mc",
+   "pu3-en-pk-tab",
+   "pu3-en-pk-graph-mc",
+   "pu3-en-pk-lampe-mc",
+   "pu3-en-pk-ewig-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-geraet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was steckt in meinem Gerät?",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Was steckt in meinem Gerät?“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-ge-pk-zuord",
+   "pu3-ge-pk-tab",
+   "pu3-ge-pk-lampe-mc",
+   "pu3-ge-pk-graph-mc",
+   "pu3-ge-pk-luecke",
+   "pu3-ge-pk-app-mc"
   ]
  }
 ]

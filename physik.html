@@ -3621,6 +3621,165 @@ const BANK=[
  opts:['Physik im Wortsinn: Kohlenstoff, Sauerstoff, Calcium und Eisen in unserem Körper entstanden durch Fusion in Sternen und wurden bei Supernovae ins All verteilt. Nur Wasserstoff stammt direkt aus dem Urknall.','Nur Poesie: Alle Elemente entstanden auf der Erde.','Nur das Gold stammt aus Sternen, der Rest aus dem Urknall.','Alle Elemente entstanden beim Urknall in heutiger Menge.'],
  fb:['','Auf der Erde entstehen keine neuen Elemente (außer in Reaktoren und Beschleunigern).','Alles schwerer als Helium stammt aus Sternen; Gold und Uran aus Supernovae und Neutronenstern-Kollisionen.','Der Urknall lieferte fast nur Wasserstoff und Helium.'],
  hint:'Woher kommt der Kohlenstoff?',lsg:'Physik: Die Atome unseres Körpers waren einmal in einem Stern, der vor der Sonne gelebt hat und gestorben ist.'},
+/* ===== Physik 2. Klasse: Sehen (2.1), Licht (2.2), Schatten (2.3), ab 01.01.2027 ===== */
+{id:'pu2-se-quelle-ein',typ:'einordnen',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Lichtquelle oder beleuchtet?',text:'Was leuchtet selbst?',
+ felder:[{t:'leuchtet selbst'},{t:'wird beleuchtet'}],karten:[['Lagerfeuer','leuchtet selbst'],['Reflektor am Rad','wird beleuchtet'],['Stern','leuchtet selbst'],['Mond','wird beleuchtet'],['Glühwürmchen','leuchtet selbst'],['weiße Wand','wird beleuchtet'],['Blitz','leuchtet selbst']],
+ hint:'Was würdest du in einem völlig dunklen Raum sehen?',lsg:'Selbst leuchten: Lagerfeuer, Stern, Glühwürmchen, Blitz. Beleuchtet werden: Reflektor, Mond, Wand.'},
+{id:'pu2-se-weg-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Der richtige Weg',text:'Du siehst am Nachmittag einen Baum. Welchen Weg nimmt das Licht?',
+ opts:['Sonne, Baum, Auge','Auge, Baum, Sonne','Baum, Sonne, Auge','Auge, Sonne, Baum'],
+ fb:['','Das Auge sendet kein Licht aus.','Der Baum leuchtet nicht selbst.','Das Auge sendet kein Licht aus.'],
+ hint:'Wo beginnt das Licht, wo endet es?',lsg:'Die Sonne leuchtet, der Baum wirft das Licht zurück, das Auge empfängt es.'},
+{id:'pu2-se-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Warum sehe ich das Heft?',text:'Die Lampe {{sendet|empfängt|verschluckt}} Licht aus. Das Heft {{wirft es zurück|erzeugt es|macht es kalt}}. Ein Teil davon kommt in mein {{Auge|Ohr|Heft}}. Ist die Lampe aus und der Raum ganz dunkel, sehe ich {{nichts|nur das Weiße|nur die Umrisse}}.',
+ hint:'Lampe, Heft, Auge.',lsg:'Sendet; wirft es zurück; Auge; nichts.'},
+{id:'pu2-se-sender-zuord',typ:'zuord',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wer empfängt?',text:'Welcher Empfänger gehört zu welchem Sender?',
+ paare:[['Ampel','Auge des Radfahrers'],['Fernbedienung','Fernseher'],['Radio im Zimmer','Ohr'],['Sonne','Solarzelle']],
+ hint:'Bei einem davon geht es nicht um Licht.',lsg:'Ampel: Auge. Fernbedienung: Fernseher. Radio: Ohr. Sonne: Solarzelle.'},
+{id:'pu2-se-nacht-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Am Schulweg',text:'Es ist finster. Ein Auto braucht 40 m zum Stehenbleiben. Warum ist ein Reflektor besser als eine helle Jacke?',
+ opts:['Man sieht ihn schon aus 140 m, der Fahrer hat viel mehr Zeit.','Er leuchtet selbst, auch ohne Scheinwerfer.','Er macht das Auto langsamer.','Er ist leichter als eine Jacke.'],
+ fb:['','Ohne Scheinwerfer ist er dunkel.','Bremsen muss der Fahrer.','Auf das Gewicht kommt es nicht an.'],
+ hint:'Vergleiche die Entfernungen.',lsg:'140 m sind weit mehr als 40 m. Die helle Jacke sieht man erst ab 40 m, das ist knapp.'},
+{id:'pu2-se-mond-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Warum leuchtet der Mond?',text:'Warum ist der Mond in der Nacht hell?',
+ opts:['Er wird von der Sonne beleuchtet.','Auf ihm brennt Feuer.','Er besteht aus leuchtendem Gestein.','Die Straßenlampen der Erde beleuchten ihn.'],
+ fb:['','Ohne Luft brennt dort nichts.','Mondgestein ist dunkelgrau.','Die sind viel zu schwach.'],
+ hint:'Ist er eine Lichtquelle?',lsg:'Er wirft Sonnenlicht zurück, auch wenn bei uns gerade Nacht ist.'},
+{id:'pu2-se-st-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Wann sieht man etwas?',text:'Welcher Satz stimmt?',
+ opts:['Ich sehe etwas, wenn Licht von dort in mein Auge kommt.','Ich sehe etwas, wenn mein Auge Licht aussendet.','Ich sehe etwas, sobald ich hinschaue.','Ich sehe nur Dinge, die selbst leuchten.'],
+ fb:['','Dann könntest du auch im Dunkeln sehen.','Hinschauen genügt nicht, es muss auch hell sein.','Dein Heft leuchtet nicht und du siehst es.'],
+ hint:'Denk an Lampe, Buch und Auge.',lsg:'Das Auge ist ein Empfänger.'},
+{id:'pu2-se-st-apfel-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Hinter der Kurve',text:'Du stehst vor einer Hausecke. Dahinter wartet deine Freundin. Warum siehst du sie nicht, obwohl es hell ist?',
+ opts:['Das Licht von ihr kommt nicht um die Ecke zu deinem Auge.','Hinter der Ecke gibt es kein Licht.','Sie sendet kein Licht aus wie die Sonne.','Dein Auge ist zu schwach.'],
+ fb:['','Dort ist es genauso hell.','Andere Menschen siehst du auch, ohne dass sie leuchten.','Auch ein Adler sieht nicht um die Ecke.'],
+ hint:'Was ist dem Licht im Weg?',lsg:'Das Licht geht geradeaus, die Mauer ist im Weg.'},
+{id:'pu2-se-st-blick-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Von draußen hineinschauen',text:'Am Abend brennt im Wohnzimmer Licht, draußen ist es dunkel. Von draußen sieht man alles im Zimmer. Von drinnen sieht man draußen fast nichts. Warum?',
+ opts:['Von draußen kommt kaum Licht ins Zimmer, aber viel Licht aus dem Zimmer hinaus.','Fensterglas lässt Licht nur in eine Richtung durch.','In der Nacht sind die Augen schwächer.','Das Glas ist innen schwarz.'],
+ fb:['','Am Tag geht es genau umgekehrt. Das Glas ist immer dasselbe.','Von draußen sieht man ja auch in der Nacht gut hinein.','Dann wäre es das auch am Tag.'],
+ hint:'Wo ist der Sender, wo der Empfänger?',lsg:'Wo viel Licht ist, kommt viel Licht ins Auge des anderen. Darum macht man am Abend die Jalousie zu.'},
+{id:'pu2-se-pk-ein',typ:'einordnen',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Sichtbar am Schulweg',text:'Was macht dich in der Nacht gut sichtbar?',
+ felder:[{t:'gut sichtbar'},{t:'schlecht sichtbar'}],karten:[['Reflektorband am Arm','gut sichtbar'],['schwarze Jacke','schlecht sichtbar'],['Licht am Rad','gut sichtbar'],['dunkelblaue Haube','schlecht sichtbar'],['Warnweste','gut sichtbar'],['braune Schultasche ohne Streifen','schlecht sichtbar']],
+ hint:'Was wirft viel Licht zurück oder leuchtet selbst?',lsg:'Gut: Reflektorband, Licht, Warnweste.'},
+{id:'pu2-se-pk-weg-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Im Kino',text:'Der Projektor ist {{eine Lichtquelle|ein Empfänger|ein Spiegel}}. Die Leinwand {{wirft das Licht zurück|leuchtet selbst|verschluckt das Licht}}. Deine Augen sind {{Empfänger|Sender|Lampen}}. Deshalb siehst du {{den Film|nur den Projektor|nichts}}.',
+ hint:'Sender, Weg, Empfänger.',lsg:'Eine Lichtquelle; wirft das Licht zurück; Empfänger; den Film.'},
+{id:'pu2-se-pk-kino-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Warum ist die Leinwand weiß?',text:'Warum nimmt man im Kino eine weiße und keine schwarze Leinwand?',
+ opts:['Weiß wirft viel Licht zurück, Schwarz fast keines.','Weiß leuchtet im Dunkeln von selbst.','Schwarz wäre zu teuer.','Auf Schwarz wäre der Film zu hell.'],
+ fb:['','Ohne Projektor ist auch die weiße Leinwand dunkel.','Auf den Preis kommt es nicht an.','Er wäre im Gegenteil kaum zu sehen.'],
+ hint:'Was muss in die Augen der Zuschauer kommen?',lsg:'Nur was zurückkommt, sehen die Zuschauer.'},
+{id:'pu2-se-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie viel Platz bleibt?',text:'Ein Auto braucht 40 m, um stehen zu bleiben. Wie viele Meter bleiben noch bis zu dir? (Fehlen Meter, schreib ein Minus.)',
+ tab:[['','sichtbar','Rest'],['Reflektor','140 m','?100 m'],['hell','40 m','?0 m'],['dunkel','25 m','?-15 m']],gen:0.1,fol:{},
+ hint:'Sichtbar minus 40 m.',lsg:'140 − 40 = 100 m; 40 − 40 = 0 m; 25 − 40 = −15 m: 15 m fehlen.'},
+{id:'pu2-se-pk-rad-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Licht am Rad',text:'Wozu braucht dein Rad in der Nacht ein Rücklicht, obwohl du damit selbst nichts siehst?',
+ opts:['damit Licht in die Augen der anderen kommt und sie dich sehen','damit du den Weg hinter dir siehst','damit das Rad schneller wird','damit der Reifen nicht rutscht'],
+ fb:['','Du fährst ja nach vorne.','Licht treibt das Rad nicht an.','Mit dem Reifen hat das nichts zu tun.'],
+ hint:'Wer ist hier der Empfänger?',lsg:'Das Rücklicht ist der Sender, die Augen der anderen sind die Empfänger.'},
+{id:'pu2-se-pk-unsichtbar-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Der Unsichtbare',text:'In einer Geschichte ist jemand völlig durchsichtig, auch seine Augen. Alles Licht geht einfach durch ihn hindurch. Was könnte er deshalb nicht?',
+ opts:['sehen, weil seine Augen kein Licht auffangen','gehen, weil seine Beine fehlen','hören, weil Schall durch ihn durchgeht','reden, weil er keinen Mund hat'],
+ fb:['','Die Beine sind noch da, man sieht sie nur nicht.','Mit Schall hat Durchsichtigkeit nichts zu tun.','Der Mund ist noch da.'],
+ hint:'Was müssen Augen mit dem Licht tun?',lsg:'Ein Empfänger muss Licht auffangen. Geht alles durch, kommt nichts an: Er wäre blind.'},
+/* --- 2.2 Ausbreitung --- */
+{id:'pu2-li-gerade-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Woran merkt man es?',text:'Woran merkt man, dass Licht geradeaus geht?',
+ opts:['Man kann nicht um die Ecke sehen.','Lampen sind rund.','Licht ist hell.','Glas ist durchsichtig.'],
+ fb:['','Die Form der Lampe sagt nichts über den Weg.','Das stimmt, sagt aber nichts über den Weg.','Das sagt nur, dass Licht durchkommt.'],
+ hint:'Denk an die drei Karten.',lsg:'Ginge Licht in Kurven, könnte man um Ecken schauen, und es gäbe keine Schatten.'},
+{id:'pu2-li-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Wörter für Licht',text:'Eine Kerze leuchtet {{in alle Richtungen|nur nach oben|nur zu mir}}. Durch ein Loch kommt ein {{Lichtbündel|Lichtjahr|Halbschatten}}. Ist es ganz dünn, zeichnet man es als Linie, den {{Lichtstrahl|Schatten|Spiegel}}. Den Weg des Lichts sieht man nur, wenn {{Staub oder Nebel|Glas|saubere Luft}} in der Luft ist.',
+ hint:'Denk an das Kino.',lsg:'In alle Richtungen; Lichtbündel; Lichtstrahl; Staub oder Nebel.'},
+{id:'pu2-li-loch-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Kleinerer Lichtfleck',text:'Auf dem Schirm soll der Lichtfleck kleiner werden. Die Lampe und der Schirm bleiben, wo sie sind. Was hilft?',
+ opts:['ein kleineres Loch oder die Blende weiter weg von der Lampe','ein größeres Loch','die Blende ganz nahe an die Lampe','eine hellere Lampe'],
+ fb:['','Dann kommt mehr Licht durch, der Fleck wird größer.','Dann läuft das Bündel weit auseinander.','Der Fleck wird heller, aber nicht kleiner.'],
+ hint:'Erinnere dich an die beiden Regler.',lsg:'Kleines Loch und Blende näher beim Schirm: schmales Bündel, kleiner Fleck.'},
+{id:'pu2-li-auftreff-zuord',typ:'zuord',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Licht trifft auf …',text:'Was macht das Licht?',
+ paare:[['Spiegel','geht in eine Richtung zurück'],['weiße Wand','geht in alle Richtungen zurück'],['Fensterglas','geht durch'],['schwarzer Stoff','wird verschluckt']],
+ hint:'Bei zwei Dingen kommt Licht zurück.',lsg:'Spiegel: eine Richtung. Wand: alle Richtungen. Glas: durch. Schwarz: verschluckt.'},
+{id:'pu2-li-zeit-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Lichtwege',text:'Das Licht schafft 300 000 km in 1 s.',
+ tab:[['Zeit','Weg'],['1 s','300 000 km'],['2 s','?600000 km'],['10 s','?3000000 km'],['?3 s','900 000 km']],gen:0.1,fol:{},
+ hint:'Doppelte Zeit, doppelter Weg.',lsg:'2 · 300 000 = 600 000 km; 10 · 300 000 = 3 000 000 km; 900 000 : 300 000 = 3 s.'},
+{id:'pu2-li-blitz-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Blitz und Donner',text:'Du siehst den Blitz und hörst den Donner erst einige Sekunden später. Warum?',
+ opts:['Licht ist viel schneller als Schall.','Der Donner entsteht erst später.','Die Ohren sind langsamer als die Augen.','Der Blitz ist näher als der Donner.'],
+ fb:['','Beide entstehen gleichzeitig.','So langsam sind Ohren nicht.','Beide entstehen am selben Ort.'],
+ hint:'Wer ist schneller da?',lsg:'Das Licht ist sofort da. Der Schall braucht für 1 km etwa 3 Sekunden.'},
+{id:'pu2-li-st-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Was stimmt?',text:'Was stimmt über Licht?',
+ opts:['Es breitet sich geradlinig aus.','Es geht von selbst um Ecken.','Es braucht für 1 km etwa 3 Sekunden.','Es bleibt in der Lampe.'],
+ fb:['','Dann gäbe es keinen Schatten.','Das ist der Schall.','Dann würde man nichts sehen.'],
+ hint:'Denk an die Karten mit dem Loch.',lsg:'Licht geht geradeaus, und zwar 300 000 km in einer Sekunde.'},
+{id:'pu2-li-st-karten-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Karten verrutscht',text:'Drei Lochkarten stehen in einer Reihe, das Licht kommt durch. Jemand schiebt die erste und die dritte Karte 2 cm nach links. Was muss man mit der mittleren tun, damit wieder Licht durchkommt?',
+ opts:['sie auch 2 cm nach links schieben','sie 2 cm nach rechts schieben','nichts','das Loch größer machen, sonst geht es nie'],
+ fb:['','Dann steht sie 4 cm daneben.','Dann passen die Löcher nicht zusammen.','Es geht auch ohne, wenn die Löcher in einer Linie sind.'],
+ hint:'Die drei Löcher müssen auf einer Geraden liegen.',lsg:'Alle drei gleich weit nach links: Die Löcher liegen wieder in einer Linie. Die Lampe muss natürlich auch mit.'},
+{id:'pu2-li-st-stern-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Blick in die Vergangenheit',text:'Das Licht eines Sterns ist 100 Jahre zu uns unterwegs. Was bedeutet das, wenn du ihn heute siehst?',
+ opts:['Du siehst ihn so, wie er vor 100 Jahren war.','Du siehst ihn so, wie er in 100 Jahren sein wird.','Der Stern ist genau 100 Jahre alt.','Er leuchtet nur alle 100 Jahre.'],
+ fb:['','Licht aus der Zukunft gibt es nicht.','Sterne sind viel älter.','Er leuchtet die ganze Zeit.'],
+ hint:'Wann ist das Licht weggeflogen?',lsg:'Das Licht ist vor 100 Jahren gestartet. Ob es den Stern noch gibt, wissen wir erst in 100 Jahren sicher.'},
+{id:'pu2-li-pk-ein',typ:'einordnen',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Kommt Licht durch?',text:'Ordne zu.',
+ felder:[{t:'durchsichtig'},{t:'nur ein bisschen Licht'},{t:'kein Licht'}],karten:[['Fensterglas','durchsichtig'],['Alufolie','kein Licht'],['Butterpapier','nur ein bisschen Licht'],['klares Wasser','durchsichtig'],['Holzbrett','kein Licht'],['Milchglas','nur ein bisschen Licht']],
+ hint:'Könntest du dahinter etwas lesen?',lsg:'Durchsichtig: Glas, Wasser. Ein bisschen: Butterpapier, Milchglas. Kein Licht: Alufolie, Holz.'},
+{id:'pu2-li-pk-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Taschenlampe im Nebel',text:'Im Nebel schweben viele kleine {{Wassertröpfchen|Lampen|Spiegel}}. Sie {{streuen|erzeugen|löschen}} das Licht der Taschenlampe. Ein Teil davon kommt in dein {{Auge|Ohr|Handy}}. Darum siehst du den {{Lichtkegel|Schatten|Nordpol}}.',
+ hint:'Wie beim Staub der Tafelschwämme.',lsg:'Wassertröpfchen; streuen; Auge; Lichtkegel.'},
+{id:'pu2-li-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie weit ist das Gewitter?',text:'Der Schall braucht für 1 km etwa 3 Sekunden. Zähl die Sekunden zwischen Blitz und Donner.',
+ tab:[['Sekunden','Entfernung'],['3','1 km'],['6','?2 km'],['15','?5 km'],['?30','10 km']],gen:0.01,fol:{},
+ hint:'Sekunden durch 3.',lsg:'6 : 3 = 2 km; 15 : 3 = 5 km; 10 · 3 = 30 Sekunden.'},
+{id:'pu2-li-pk-tunnel-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Licht am Ende des Tunnels',text:'In einem geraden Tunnel sieht man von der Mitte aus das Tageslicht. In einem Tunnel mit Kurve nicht. Warum?',
+ opts:['Licht geht geradeaus und trifft in der Kurve auf die Wand.','In Kurven ist das Licht langsamer.','In der Kurve ist weniger Luft.','Gerade Tunnel sind immer kürzer.'],
+ fb:['','Das Tempo ändert sich nicht.','Die Luft ist überall gleich.','Auch ein kurzer Tunnel mit Kurve ist in der Mitte finster.'],
+ hint:'Denk an die Karte, die zur Seite geschoben wird.',lsg:'Die Wand ist dem Licht im Weg.'},
+{id:'pu2-li-pk-kleid-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Weißes oder schwarzes T-Shirt?',text:'In der Sonne wird ein schwarzes T-Shirt heißer als ein weißes. Warum?',
+ opts:['Schwarz verschluckt das Licht und wird davon warm.','Schwarz zieht die Sonne an.','Weiß ist aus Eis.','Weiß leuchtet selbst.'],
+ fb:['','Licht wird nicht angezogen, es trifft auf.','Es ist derselbe Stoff, nur anders gefärbt.','Es wirft das Licht nur zurück.'],
+ hint:'Was macht Schwarz mit dem Licht?',lsg:'Weiß wirft das meiste Licht zurück, Schwarz behält es und wird warm.'},
+{id:'pu2-li-pk-galaxie-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Funken zum Mars',text:'Funksignale sind so schnell wie Licht. Ein Rover am Mars ist gerade 20 Lichtminuten entfernt. Warum kann man ihn nicht mit einem Joystick steuern wie ein Spielzeugauto?',
+ opts:['Das Bild ist 20 Minuten alt, und der Befehl braucht noch einmal 20 Minuten.','Joysticks funktionieren nur auf der Erde.','Funk kommt nicht durch das Weltall.','Am Mars fährt man in die andere Richtung.'],
+ fb:['','Auf den Joystick kommt es nicht an.','Doch, Licht und Funk kommen durch das leere Weltall.','Richtungen gibt es dort genauso.'],
+ hint:'Wie lange dauert es, bis du das Ergebnis siehst?',lsg:'20 min hin und 20 min zurück: 40 Minuten Verspätung. Darum fährt der Rover großteils selbstständig.'},
+/* --- 2.3 Schatten --- */
+{id:'pu2-sc-gross-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Kleinerer Schatten',text:'Der Schatten deiner Hand an der Wand ist riesig. Wie wird er kleiner?',
+ opts:['Hand näher zur Wand','Hand näher zur Lampe','Lampe heller machen','Hand schneller bewegen'],
+ fb:['','Dann wird er noch größer.','Dann ist nur der Rest heller.','Das Tempo ändert nichts an der Größe.'],
+ hint:'Wie groß ist der Schatten direkt an der Wand?',lsg:'Direkt an der Wand ist er so groß wie die Hand.'},
+{id:'pu2-sc-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Schattengrößen',text:'Die Wand ist 100 cm von der Lampe weg. Halber Abstand zur Lampe heißt doppelt so großer Schatten.',
+ tab:[['Figur','Abstand','Schatten'],['10 cm','100 cm','?10 cm'],['10 cm','50 cm','?20 cm'],['10 cm','25 cm','?40 cm'],['?30 cm','50 cm','60 cm']],gen:0.01,fol:{},
+ hint:'100 cm: gleich groß. 50 cm: doppelt. 25 cm: viermal so groß.',lsg:'10 cm; 2 · 10 = 20 cm; 4 · 10 = 40 cm; 60 : 2 = 30 cm.'},
+{id:'pu2-sc-lampen-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Zwei Lampen',text:'Zwei Lampen beleuchten einen Ball. An einer Stelle der Wand ist es ein bisschen dunkler, aber nicht ganz dunkel. Was sieht eine Ameise, die dort sitzt?',
+ opts:['nur eine der beiden Lampen','beide Lampen','keine Lampe','nur den Ball von hinten beleuchtet'],
+ fb:['','Dann wäre es voll hell.','Dann wäre es ganz dunkel.','Irgendeine Lampe muss zu sehen sein, es ist ja noch Licht da.'],
+ hint:'Ein bisschen dunkler heißt: Ein Teil des Lichts fehlt.',lsg:'Halbschatten: Eine Lampe ist verdeckt, die andere nicht.'},
+{id:'pu2-sc-finster-ein',typ:'einordnen',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Welche Finsternis?',text:'Ordne zu.',
+ felder:[{t:'Sonnenfinsternis'},{t:'Mondfinsternis'}],karten:[['Der Mond steht in der Mitte.','Sonnenfinsternis'],['Die Erde steht in der Mitte.','Mondfinsternis'],['Man sieht sie in der Nacht.','Mondfinsternis'],['Es wird am Tag dunkel.','Sonnenfinsternis'],['Der Mond schimmert rötlich.','Mondfinsternis'],['Man braucht eine Schutzbrille.','Sonnenfinsternis']],
+ hint:'Wer wirft den Schatten auf wen?',lsg:'Sonnenfinsternis: Mond in der Mitte, am Tag, Schutzbrille. Mondfinsternis: Erde in der Mitte, in der Nacht, rötlich.'},
+{id:'pu2-sc-uhr-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Schatten am Schulhof',text:'In der Früh steht die Sonne {{tief|hoch|gar nicht}} am Himmel, dein Schatten ist {{lang|kurz|weg}}. Zu Mittag steht sie {{am höchsten|am tiefsten}}, dein Schatten ist {{kurz|lang|doppelt}}. Steht die Sonne im Süden, zeigt der Schatten nach {{Norden|Süden|Osten}}.',
+ hint:'Der Schatten liegt immer auf der anderen Seite der Sonne.',lsg:'Tief; lang; am höchsten; kurz; Norden.'},
+{id:'pu2-sc-wolke-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wo sind die Schatten hin?',text:'Bei dichten Wolken siehst du am Boden keinen Schatten von dir, obwohl es Tag ist. Warum?',
+ opts:['Die Wolken streuen das Licht, es kommt von allen Seiten.','Bei Wolken gibt es kein Licht.','Die Wolken saugen den Schatten auf.','Schatten gibt es nur im Sommer.'],
+ fb:['','Man sieht ja noch alles.','Ein Schatten ist kein Ding, das man aufsaugen kann.','Auch im Winter wirft die Sonne Schatten, sogar längere.'],
+ hint:'Aus wie vielen Richtungen kommt das Licht?',lsg:'Kommt Licht von überall, ist fast keine Stelle dunkler als die anderen.'},
+{id:'pu2-sc-st-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Was ist ein Schattenraum?',text:'Was ist der Schattenraum?',
+ opts:['der ganze Bereich hinter einem Gegenstand, in den kein Licht kommt','der dunkle Fleck an der Wand','ein Zimmer ohne Fenster','die Rückseite der Lampe'],
+ fb:['','Das ist das Schattenbild.','Gemeint ist der Raum hinter einem beleuchteten Gegenstand.','Dort ist es vielleicht dunkel, aber das ist nicht gemeint.'],
+ hint:'Denk an das Absuchen mit dem Blatt Papier.',lsg:'Der Schattenraum reicht vom Gegenstand bis zur Wand.'},
+{id:'pu2-sc-st-baum-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Picknick im Schatten',text:'Ihr sitzt um 13 Uhr im Schatten eines Baumes. Um 15 Uhr sitzt ihr in der Sonne, obwohl ihr euch nicht bewegt habt. Warum?',
+ opts:['Die Sonne steht an einer anderen Stelle, der Schatten ist gewandert.','Der Baum ist gewachsen.','Am Nachmittag gibt es keinen Schatten.','Die Sonne ist heller geworden.'],
+ fb:['','So schnell wächst kein Baum.','Doch, er ist nur woanders.','Auch helles Licht kommt nicht durch den Stamm.'],
+ hint:'Der Schatten liegt immer gegenüber der Sonne.',lsg:'Die Sonne wandert nach Westen, der Schatten nach Osten. So funktioniert auch eine Sonnenuhr.'},
+{id:'pu2-sc-st-mond-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Die Erde ist rund',text:'Schon vor über 2000 Jahren schloss man aus Mondfinsternissen, dass die Erde eine Kugel ist. Was hat man beobachtet?',
+ opts:['Der Schatten der Erde auf dem Mond hat immer einen runden Rand.','Der Mond wird bei einer Finsternis rund.','Die Finsternis dauert immer gleich lang.','Der Mond verschwindet für immer.'],
+ fb:['','Bei Vollmond ist er schon vorher rund.','Die Dauer ist verschieden.','Nach ein paar Stunden ist er wieder da.'],
+ hint:'Welcher Körper hat von jeder Seite einen runden Schatten?',lsg:'Nur eine Kugel wirft aus jeder Richtung einen runden Schatten, wie im Spiel der Ball.'},
+{id:'pu2-sc-pk-zuord',typ:'zuord',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Wörter zum Schatten',text:'Was gehört zusammen?',
+ paare:[['Schattenbild','dunkler Fleck an der Wand'],['Schattenraum','Bereich ohne Licht hinter dem Gegenstand'],['Kernschatten','Keine Lampe ist zu sehen.'],['Halbschatten','Nur ein Teil der Lampen ist zu sehen.']],
+ hint:'Denk an Mia hinter der Säule.',lsg:'Bild: Fleck. Raum: Bereich. Kern: keine Lampe. Halb: ein Teil.'},
+{id:'pu2-sc-pk-zeit-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'basis',ti:'Langer Schatten',text:'Wann ist dein Schatten am Schulhof am längsten?',
+ opts:['knapp nach Sonnenaufgang','zu Mittag','um 13 Uhr im Juni','Er ist immer gleich lang.'],
+ fb:['','Da steht die Sonne hoch, der Schatten ist kurz.','Da steht die Sonne besonders hoch.','Miss einmal nach, in der Früh und zu Mittag.'],
+ hint:'Wann steht die Sonne tief?',lsg:'Je tiefer die Sonne, desto länger der Schatten.'},
+{id:'pu2-sc-pk-luecke',typ:'luecke',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Schattentheater',text:'Die Figuren sind zwischen der {{Lampe und dem Tuch|Bühne und dem Publikum|Decke und dem Boden}}. Damit ein Riese entsteht, hält man die Figur nahe an {{die Lampe|das Tuch}}. Der Schatten ist am schärfsten, wenn die Figur nahe an {{das Tuch|die Lampe}} gehalten wird. Bunte Folien lassen {{farbiges Licht|keinen Schall|Wärme}} durch.',
+ hint:'Direkt an der Wand war der Schatten der Katze klein und scharf.',lsg:'Lampe und dem Tuch; die Lampe; das Tuch; farbiges Licht.'},
+{id:'pu2-sc-pk-tab',typ:'tabelle',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Wie hoch ist der Baum?',text:'Zur selben Zeit sind alle Schatten gleich oft so lang wie der Gegenstand. Gerade ist jeder Schatten **doppelt** so lang.',
+ tab:[['','Höhe','Schatten'],['Stab','1 m','2 m'],['Mia','1,5 m','?3 m'],['Baum','?10 m','20 m'],['Kirchturm','?40 m','80 m']],gen:0.01,fol:{},
+ hint:'Vom Schatten zur Höhe: halbieren.',lsg:'2 · 1,5 = 3 m; 20 : 2 = 10 m; 80 : 2 = 40 m.'},
+{id:'pu2-sc-pk-op-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'training',ti:'Die Lampe im Operationssaal',text:'Operationslampen bestehen aus vielen Lampen, die im Kreis angeordnet sind. Warum?',
+ opts:['Damit die Hände der Ärztin keinen Kernschatten werfen.','Damit es im Raum wärmer wird.','Damit man weniger Strom braucht.','Damit das Licht langsamer ist.'],
+ fb:['','Wärme möchte man eher vermeiden.','Viele Lampen brauchen mehr Strom.','Licht ist immer gleich schnell.'],
+ hint:'Was sieht man von der Operationsstelle aus?',lsg:'Ist eine Lampe verdeckt, leuchten die anderen noch hin.'},
+{id:'pu2-sc-pk-mars-mc',typ:'mc',sek:1,m:2,th:'Sehen und Licht',stufe:'knobeln',ti:'Der scharfe Rand',text:'Eine lange Leuchtstoffröhre macht einen verschwommenen Schatten, eine winzige LED einen scharfen. Warum?',
+ opts:['Von manchen Stellen aus sieht man nur einen Teil der Röhre: Halbschatten am Rand.','Die Röhre ist zu dunkel.','LED-Licht geht nicht geradeaus.','Die Röhre bewegt sich.'],
+ fb:['','Auch eine helle Röhre macht verschwommene Schatten.','Auch LED-Licht geht geradeaus.','Sie hängt ganz still.'],
+ hint:'Die Röhre ist wie viele kleine Lampen nebeneinander.',lsg:'Viele Lampen nebeneinander haben viele Halbschatten, der Rand wird weich.'},
 /* ===== Physik 3. Klasse, Bewegungen (3.1 bis 3.3), ab 01.01.2027. Aufbau wie physik_u3_strom.js ===== */
 /* --- 3.1 Ort, Tempo, Geschwindigkeit --- */
 {id:'pu3-te-groesser-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Wer ist schneller?',text:'Lena läuft 60 m in 10 s. Ali läuft 60 m in 12 s. Wer ist schneller?',
@@ -3791,6 +3950,115 @@ const BANK=[
  opts:['nach oben','schräg nach rechts oben, genau in die neue Richtung','nach links','gar nicht, sie lenkt mit Flügeln'],
  fb:['','Dann würde sie zwar abgelenkt, aber auch viel schneller. Ein Schub quer genügt.','Dann würde sie nur langsamer.','Im Weltall gibt es keine Luft für Flügel.'],
  hint:'Die alte Geschwindigkeit nach rechts hat sie schon. Was fehlt?',lsg:'Alte Geschwindigkeit nach rechts plus Zusatz nach oben ergibt schräg nach rechts oben.'},
+/* ===== Physik 3. Klasse: Energie (3.13), Geräte (3.14), ab 01.01.2027 ===== */
+{id:'pu3-en-form-ein',typ:'einordnen',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Welche Energieform?',text:'Welche Energie ist hier gespeichert?',
+ felder:[{t:'Lageenergie'},{t:'Bewegungsenergie'},{t:'chemische Energie'}],karten:[['Wasser im Stausee','Lageenergie'],['rollender Ball','Bewegungsenergie'],['Müsliriegel','chemische Energie'],['Skifahrer oben am Start','Lageenergie'],['Wind','Bewegungsenergie'],['Benzin im Tank','chemische Energie']],
+ hint:'Liegt es hoch? Bewegt es sich? Kann man es essen oder verbrennen?',lsg:'Lage: Stausee, Skifahrer. Bewegung: Ball, Wind. Chemisch: Müsliriegel, Benzin.'},
+{id:'pu3-en-wo-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Auf der Schaukel',text:'Wo ist Mia auf der Schaukel am schnellsten?',
+ opts:['ganz unten','ganz vorne oben','ganz hinten oben','überall gleich schnell'],
+ fb:['','Dort steht sie einen Augenblick still.','Dort steht sie einen Augenblick still.','Oben hält sie kurz an, sonst könnte sie nicht umdrehen.'],
+ hint:'Wo ist die ganze Lageenergie umgewandelt?',lsg:'Unten ist die Lageenergie am kleinsten und die Bewegungsenergie am größten.'},
+{id:'pu3-en-tramp-luecke',typ:'luecke',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Auf dem Trampolin',text:'Ganz oben hat Mia viel {{Lageenergie|Bewegungsenergie|Licht}}. Beim Fallen wird daraus {{Bewegungsenergie|Lageenergie|Strom}}. Unten ist das Tuch gespannt, es speichert {{Spannenergie|Lageenergie|Licht}}. Wer höher hinauf will, muss {{mit den Beinen Energie dazugeben|weniger wiegen|die Augen schließen}}.',
+ hint:'Was ist in einem gespannten Gummi gespeichert?',lsg:'Lageenergie; Bewegungsenergie; Spannenergie; mit den Beinen Energie dazugeben.'},
+{id:'pu3-en-ramp-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Energie der Skaterin',text:'Lena startet oben mit 1000 J Lageenergie. Die Reibung ist sehr klein, wir lassen sie weg.',
+ tab:[['Ort','Lage','Bewegung'],['oben','1000 J','?0 J'],['weiter unten','600 J','?400 J'],['tiefster Punkt','?0 J','1000 J']],gen:0.1,fol:{},
+ hint:'Lage und Bewegung sind zusammen immer 1000 J.',lsg:'1000 − 1000 = 0 J; 1000 − 600 = 400 J; 1000 − 1000 = 0 J.'},
+{id:'pu3-en-ball-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Wo ist die Energie hin?',text:'Ein Ball fällt aus 1 m Höhe und springt nur 60 cm hoch zurück. Was ist mit dem Rest der Energie passiert?',
+ opts:['Ball und Boden sind ein wenig wärmer geworden.','Sie wurde gelöscht.','Der Boden hat sie aufgesaugt und gibt sie später zurück.','Sie ist in der Erde zu Strom geworden.'],
+ fb:['','Energie verschwindet nie ganz.','Die Wärme verteilt sich, sie kommt nicht als Bewegung zurück.','Strom entsteht hier keiner.'],
+ hint:'Zähl die Wärme dazu.',lsg:'40 von 100 Teilen wurden zu Wärme (und ein bisschen Schall). Die Summe bleibt gleich.'},
+{id:'pu3-en-grad-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Nützlich und verloren',text:'Ergänze. Alles, was nicht genützt wird, wird Wärme.',
+ tab:[['','hinein','nutzbar','Wärme'],['LED','100 J','40 J','?60 J'],['Mixer','200 J','?150 J','50 J'],['E-Rad','?500 J','400 J','100 J']],gen:0.1,fol:{},
+ hint:'Nützlich und Wärme ergeben zusammen das, was hineingeht.',lsg:'100 − 40 = 60 J; 200 − 50 = 150 J; 400 + 100 = 500 J.'},
+{id:'pu3-en-st-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Die wichtigste Regel',text:'Welcher Satz stimmt?',
+ opts:['Energie kann man nur umwandeln, nicht erzeugen oder vernichten.','Energie wird beim Verwenden immer weniger.','Ein Kraftwerk macht Energie aus dem Nichts.','Nur bewegte Dinge haben Energie.'],
+ fb:['','Die Summe bleibt gleich, aber immer mehr davon wird Wärme.','Es wandelt zum Beispiel Lageenergie von Wasser um.','Auch ein ruhiger Stausee hat Energie.'],
+ hint:'Denk an die Summe in der Halfpipe.',lsg:'Energie bleibt erhalten, sie wechselt nur die Form.'},
+{id:'pu3-en-st-schaukel-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Die Schaukel wird langsamer',text:'Niemand gibt Schwung. Nach einer Minute steht die Schaukel still. Was ist mit der Energie geschehen?',
+ opts:['Sie ist durch Reibung an Luft und Aufhängung zu Wärme geworden.','Sie ist aufgebraucht und weg.','Sie steckt jetzt als Lageenergie in der Schaukel.','Die Schaukel hatte nie Energie.'],
+ fb:['','„Weg“ gibt es bei Energie nicht.','Sie hängt jetzt am tiefsten Punkt.','Sonst hätte sie sich nicht bewegt.'],
+ hint:'Was macht Reibung?',lsg:'Reibung wandelt Bewegungsenergie in Wärme um.'},
+{id:'pu3-en-st-kuehl-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'knobeln',ti:'Kühlen mit dem Kühlschrank',text:'Im Sommer ist es in der Küche heiß. Tom lässt den Kühlschrank offen stehen, um die Küche zu kühlen. Was passiert?',
+ opts:['Die Küche wird auf Dauer sogar wärmer.','Die Küche wird kühler.','Es ändert sich nichts.','Die Küche wird so kalt wie der Kühlschrank.'],
+ fb:['','Hinten am Gerät kommt die Wärme wieder heraus.','Der Motor läuft dauernd und braucht Strom. Was wird aus dieser Energie?','Die Wärme bleibt in der Küche.'],
+ hint:'Greif einmal hinter einen Kühlschrank.',lsg:'Er schiebt die Wärme nur von innen nach hinten. Dazu kommt die Energie aus der Steckdose, sie wird auch zu Wärme.'},
+{id:'pu3-en-pk-zuord',typ:'zuord',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Woraus wird was?',text:'Welche Umwandlung passt?',
+ paare:[['Solarzelle','Licht wird Strom'],['Toaster','Strom wird Wärme'],['Windrad','Bewegung wird Strom'],['Bremse am Rad','Bewegung wird Wärme']],
+ hint:'Was geht hinein, was kommt heraus?',lsg:'Solarzelle: Licht zu Strom. Toaster: Strom zu Wärme. Windrad: Bewegung zu Strom. Bremse: Bewegung zu Wärme.'},
+{id:'pu3-en-pk-kette-luecke',typ:'luecke',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Von der Sonne zum Rad',text:'Der Weizen speichert {{Lichtenergie der Sonne|Strom|Bewegungsenergie}} als chemische Energie. Du isst das Brot. Deine Muskeln machen daraus {{Bewegungsenergie|Lichtenergie|Benzin}} und {{Wärme|Licht|Strom}}. Fährst du den Berg hinauf, hast du oben {{Lageenergie|keine Energie mehr|elektrische Energie}}.',
+ hint:'Beim Radfahren wird dir warm.',lsg:'Lichtenergie der Sonne; Bewegungsenergie; Wärme; Lageenergie.'},
+{id:'pu3-en-pk-ski-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Die Hochschaubahn',text:'Der erste Berg einer Hochschaubahn ist 30 m hoch. Danach gibt es keinen Antrieb mehr. Wie hoch darf der zweite Berg höchstens sein?',
+ opts:['etwas niedriger als 30 m','genau so hoch wie er will','genau 30 m, auch mit Reibung','mindestens 40 m'],
+ fb:['','Ohne Antrieb kommt der Wagen nicht höher als am Start.','Ein Teil der Energie wird unterwegs zu Wärme.','Dafür fehlt die Energie.'],
+ hint:'Denk an das Pendel vor der Nase und an die Reibung.',lsg:'Mehr als 30 m ist unmöglich. Wegen der Reibung muss der zweite Berg sogar etwas niedriger sein.'},
+{id:'pu3-en-pk-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Mit Reibung',text:'Tom fährt mit 800 J los. Ergänze die Energie nach jeder Runde.',
+ tab:[['Runde','Lage und Bewegung','Wärme'],['Start','800 J','0 J'],['1','700 J','?100 J'],['2','?600 J','200 J'],['3','500 J','?300 J']],gen:0.1,fol:{},
+ hint:'Beides zusammen ist immer 800 J.',lsg:'800 − 700 = 100 J; 800 − 200 = 600 J; 800 − 500 = 300 J.'},
+{id:'pu3-en-pk-graph-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Diagramm lesen',text:'Ein Ball wird hochgeworfen. Grün ist die Lageenergie, blau die Bewegungsenergie. Was ist bei t = 1 s?',
+ graph:{x:'t in s',y:'E in J',xmax:2,ymax:50,xstep:0.5,ystep:10,kurven:[{p:[[0,0],[.1,7.6],[.2,14.4],[.3,20.4],[.4,25.6],[.5,30],[.6,33.6],[.7,36.4],[.8,38.4],[.9,39.6],[1,40],[1.1,39.6],[1.2,38.4],[1.3,36.4],[1.4,33.6],[1.5,30],[1.6,25.6],[1.7,20.4],[1.8,14.4],[1.9,7.6],[2,0]],farbe:'#1e8449'},{p:[[0,40],[.1,32.4],[.2,25.6],[.3,19.6],[.4,14.4],[.5,10],[.6,6.4],[.7,3.6],[.8,1.6],[.9,.4],[1,0],[1.1,.4],[1.2,1.6],[1.3,3.6],[1.4,6.4],[1.5,10],[1.6,14.4],[1.7,19.6],[1.8,25.6],[1.9,32.4],[2,40]],farbe:'#1f4e9e'}]},
+ opts:['Der Ball ist ganz oben und steht einen Augenblick still.','Der Ball trifft auf dem Boden auf.','Der Ball ist am schnellsten.','Der Ball hat gar keine Energie.'],
+ fb:['','Am Boden ist die Lageenergie null.','Blau ist hier null, er bewegt sich gerade nicht.','Grün zeigt 40 J.'],
+ hint:'Wie groß sind grün und blau bei 1 s?',lsg:'Lageenergie 40 J, Bewegungsenergie 0 J: höchster Punkt.'},
+{id:'pu3-en-pk-lampe-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Gleich hell',text:'Eine alte Glühlampe braucht 60 W. Eine LED, die gleich hell ist, braucht etwa',
+ opts:['7 W','60 W','120 W','300 W'],
+ fb:['','Die LED macht viel weniger Wärme, sie braucht daher weniger.','Dann wäre sie schlechter als die Glühlampe.','So viel braucht ein kleiner Mixer.'],
+ hint:'Die LED macht aus derselben Energie achtmal so viel Licht.',lsg:'60 : 8 ergibt ungefähr 7 W. Der Rest war bei der Glühlampe nur Wärme.'},
+{id:'pu3-en-pk-ewig-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'knobeln',ti:'Die Maschine, die nie anhält',text:'Im Internet verkauft jemand ein Wasserrad: Es pumpt das Wasser, das es antreibt, selbst wieder hinauf und lädt dabei noch dein Handy. Warum kann das nicht stimmen?',
+ opts:['Es müsste mehr Energie abgeben, als es bekommt.','Wasser kann man nicht pumpen.','Wasserräder drehen sich nur in Flüssen.','Handys laden nur an der Steckdose.'],
+ fb:['','Pumpen gibt es überall.','Jedes fallende Wasser kann ein Rad drehen.','Ein Akku lädt mit jedem passenden Strom.'],
+ hint:'Was sagt die Energieerhaltung?',lsg:'Schon ohne Handy wird es wegen der Reibung langsamer. Energie aus dem Nichts gibt es nicht.'},
+/* --- 3.14 Geräte --- */
+{id:'pu3-ge-sensor-zuord',typ:'zuord',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Was misst der Sensor?',text:'Ordne zu.',
+ paare:[['Lagesensor','wohin die Gewichtskraft zieht'],['Mikrofon','Schall'],['Thermometer im Backrohr','Temperatur'],['Helligkeitssensor','Licht']],
+ hint:'Der Name verrät viel.',lsg:'Lagesensor: Gewichtskraft. Mikrofon: Schall. Thermometer: Temperatur. Helligkeitssensor: Licht.'},
+{id:'pu3-ge-eva-ein',typ:'einordnen',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Misst es oder macht es etwas?',text:'Ordne die Bauteile zu.',
+ felder:[{t:'misst'},{t:'macht etwas'}],karten:[['Mikrofon','misst'],['Lautsprecher','macht etwas'],['Vibrationsmotor','macht etwas'],['Kamera','misst'],['Magnetfeldsensor','misst'],['Bildschirm','macht etwas','Er leuchtet. Das Tippen spürt eine eigene Schicht davor.']],
+ hint:'Sensoren nehmen etwas auf.',lsg:'Misst: Mikrofon, Kamera, Magnetfeldsensor. Macht etwas: Lautsprecher, Vibrationsmotor, Bildschirm.'},
+{id:'pu3-ge-kuehl-luecke',typ:'luecke',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Wie hält der Kühlschrank 5 °C?',text:'Ein Sensor misst die {{Temperatur|Helligkeit|Lautstärke}}. Ist es innen wärmer als eingestellt, {{schaltet der Chip den Motor ein|geht die Tür auf|wird das Licht heller}}. Ist es kalt genug, {{schaltet er ihn aus|heizt er|piept er}}. Lässt man die Tür offen, läuft der Motor {{länger|kürzer|gar nicht}} und braucht mehr Strom.',
+ hint:'Messen, entscheiden, handeln.',lsg:'Temperatur; schaltet der Chip den Motor ein; schaltet er ihn aus; länger.'},
+{id:'pu3-ge-kosten-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Zwei Waschmaschinen',text:'A kostet 400 € und im Jahr 60 € Strom. B kostet 500 € und im Jahr 40 € Strom. Wie viel hat man insgesamt bezahlt?',
+ tab:[['nach','A','B'],['1 Jahr','460 €','?540 €'],['5 Jahren','?700 €','?700 €'],['10 Jahren','?1000 €','900 €']],gen:0.1,fol:{},
+ hint:'Kaufpreis plus Jahre mal Stromkosten.',lsg:'B nach 1 Jahr: 500 + 40 = 540 €. Nach 5 Jahren: 400 + 300 = 700 € und 500 + 200 = 700 €. A nach 10 Jahren: 400 + 600 = 1000 €.'},
+{id:'pu3-ge-label-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Das Energielabel',text:'Auf einem Fernseher steht ein rotes G. Was bedeutet das?',
+ opts:['Er braucht im Vergleich viel Strom.','Er ist besonders gut.','Er ist groß.','Er darf nur gebraucht verkauft werden.'],
+ fb:['','Gute Werte stehen bei A und sind grün.','Die Größe steht in Zentimetern dabei.','Das hat mit dem Label nichts zu tun.'],
+ hint:'A bis G, grün bis rot.',lsg:'A ist die sparsamste Stufe, G die schlechteste.'},
+{id:'pu3-ge-akku-ein',typ:'einordnen',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Wohin damit?',text:'Wohin gehört das?',
+ felder:[{t:'Altstoffzentrum oder Geschäft'},{t:'Restmüll'}],karten:[['kaputtes Handy','Altstoffzentrum oder Geschäft'],['leere Batterie','Altstoffzentrum oder Geschäft'],['zerbrochener Teller','Restmüll'],['alter Akku vom Rad','Altstoffzentrum oder Geschäft'],['Staubsaugerbeutel','Restmüll'],['singende Glückwunschkarte','Altstoffzentrum oder Geschäft','Darin steckt eine Knopfzelle.']],
+ hint:'Steckt eine Batterie oder ein Kabel drin?',lsg:'Alles mit Batterie, Akku oder Kabel gehört ins Altstoffzentrum oder zurück ins Geschäft.'},
+{id:'pu3-ge-st-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Was ist ein Sensor?',text:'Was macht ein Sensor?',
+ opts:['Er macht aus dem, was er misst, ein elektrisches Signal.','Er speichert Strom.','Er macht aus Strom Schall.','Er schützt vor zu viel Strom.'],
+ fb:['','Das macht der Akku.','Das macht der Lautsprecher.','Das macht die Sicherung.'],
+ hint:'Denk an Mikrofon und Helligkeitssensor.',lsg:'Ein Sensor misst etwas und gibt es als elektrisches Signal weiter.'},
+{id:'pu3-ge-st-kauf-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Drucker kaufen',text:'Drucker A kostet 50 €, eine Patrone 30 €. Drucker B kostet 110 €, eine Patrone 10 €. Ab wie vielen Patronen ist B günstiger?',
+ opts:['ab der 4. Patrone','sofort','nie','ab der 10. Patrone'],
+ fb:['','Am Anfang ist A um 60 € billiger.','Jede Patrone ist bei B um 20 € billiger.','Rechne nach: Nach 3 Patronen ist Gleichstand.'],
+ hint:'Wie viel spart man bei jeder Patrone?',hilf:['A ist beim Kaufen um 60 € billiger.','B spart bei jeder Patrone 20 €.'],lsg:'60 : 20 = 3. Nach 3 Patronen kosten beide 140 €, ab der 4. ist B günstiger.'},
+{id:'pu3-ge-st-muell-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Länger verwenden',text:'Warum hilft es der Umwelt, ein Handy vier statt zwei Jahre zu verwenden?',
+ opts:['Die meiste Energie und die meisten Rohstoffe braucht die Herstellung.','Alte Handys brauchen keinen Strom.','Alte Akkus laden sich selbst auf.','Neue Handys sind schwerer.'],
+ fb:['','Auch alte Geräte muss man laden.','Das kann kein Akku.','Das Gewicht ändert sich kaum.'],
+ hint:'Wie viele Handys braucht man in vier Jahren?',lsg:'Ein Handy statt zwei: Die Herstellung fällt nur einmal an.'},
+{id:'pu3-ge-pk-zuord',typ:'zuord',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'basis',ti:'Wer hat es gemerkt?',text:'Welcher Sensor steckt dahinter?',
+ paare:[['Licht am Haustor geht an, wenn jemand kommt','Bewegungsmelder'],['Das Auto piept beim Rückwärtsfahren','Abstandssensor'],['Der Scheibenwischer startet von selbst','Regensensor'],['Der Rauchmelder schlägt Alarm','Rauchsensor']],
+ hint:'Was ändert sich in der Umgebung?',lsg:'Bewegungsmelder, Abstandssensor, Regensensor, Rauchsensor.'},
+{id:'pu3-ge-pk-tab',typ:'tabelle',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Was kostet eine Stunde?',text:'1 kWh kostet 30 Cent. Ein Gerät mit 1000 W braucht in einer Stunde 1 kWh.',
+ tab:[['Gerät','Leistung','1 Stunde'],['Heizofen','2000 W','?60 Cent'],['Staubsauger','1000 W','?30 Cent'],['Fernseher','100 W','?3 Cent'],['LED-Lampe','10 W','?0,3 Cent']],gen:0.001,fol:{},
+ hint:'1000 W: 30 Cent. 100 W ist ein Zehntel davon.',lsg:'2 · 30 = 60 Cent; 30 Cent; 30 : 10 = 3 Cent; 3 : 10 = 0,3 Cent.'},
+{id:'pu3-ge-pk-lampe-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Was spart am meisten?',text:'Familie Huber will Strom sparen. Was bringt am meisten?',
+ opts:['den elektrischen Heizofen jeden Tag eine Stunde kürzer verwenden','das Ladegerät des Handys immer ausstecken','eine LED-Lampe eine Stunde früher abdrehen','den Wecker ausstecken'],
+ fb:['','Das ist gut, bringt aber nur ein paar Cent im Jahr.','Das spart jeden Tag weniger als einen Cent.','Ein Wecker braucht fast nichts.'],
+ hint:'Alles, was heizt, braucht viel Strom.',lsg:'Der Heizofen braucht 2000 W, das sind 200-mal so viel wie eine LED-Lampe.'},
+{id:'pu3-ge-pk-graph-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Kosten im Diagramm',text:'Orange: Gerät A, blau: Gerät B. Was zeigt der Punkt, an dem sich die Linien kreuzen?',
+ graph:{x:'Jahre',y:'Kosten in €',xmax:8,ymax:500,xstep:1,ystep:100,kurven:[{p:[[0,100],[8,500]],farbe:'#d35400'},{p:[[0,200],[8,400]],farbe:'#1f4e9e'}]},
+ opts:['Nach 4 Jahren haben beide gleich viel gekostet.','Nach 4 Jahren sind beide kaputt.','Gerät A ist immer teurer.','Gerät B kostet beim Kaufen weniger.'],
+ fb:['','Das Diagramm zeigt nur die Kosten.','Bis 4 Jahre liegt A darunter.','Bei 0 Jahren steht B bei 200 €, A bei 100 €.'],
+ hint:'Lies am Kreuzungspunkt beide Achsen ab.',lsg:'Kreuzungspunkt bei 4 Jahren und 300 €: gleiche Kosten. Danach ist B günstiger.'},
+{id:'pu3-ge-pk-luecke',typ:'luecke',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'training',ti:'Der Airbag',text:'Bei einem Unfall wird das Auto sehr schnell {{langsamer|lauter|wärmer}}. Ein Sensor {{misst|leuchtet|heizt}} das. Der Chip {{entscheidet|bremst|lenkt}} in wenigen Tausendstelsekunden. Dann wird der Airbag {{aufgeblasen|abgeschaltet|gekühlt}}.',
+ hint:'Messen, entscheiden, handeln.',lsg:'Langsamer; misst; entscheidet; aufgeblasen.'},
+{id:'pu3-ge-pk-app-mc',typ:'mc',sek:1,m:3,th:'Energie und Energieerhaltung',stufe:'knobeln',ti:'Die neugierige App',text:'Eine Taschenlampen-App möchte das Mikrofon und deinen Standort verwenden. Was ist klug?',
+ opts:['ablehnen, denn zum Leuchten braucht sie das nicht','erlauben, sonst leuchtet es nicht','das Handy in Alufolie wickeln','den Akku ausbauen'],
+ fb:['','Zum Leuchten braucht die App nur die Lampe.','Dann kann man auch nicht mehr telefonieren.','Das löst das Problem nicht und ist gefährlich.'],
+ hint:'Welche Sensoren braucht eine Taschenlampe?',lsg:'Keine. Wer so etwas verlangt, will vermutlich Daten sammeln.'},
 /* ===== Physik 3. Klasse, Kräfte (3.4 bis 3.6), ab 01.01.2027. Aufbau wie physik_u3_strom.js ===== */
 /* --- 3.4 Kräfte im Alltag --- */
 {id:'pu3-kr-kraft-ein',typ:'einordnen',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Welche Kraft wirkt?',text:'Ordne die Beispiele der wichtigsten Kraft zu.',
@@ -8642,6 +8910,223 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   ]
  },
  {
+  "id": "v-pu2-sehen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Warum sehen wir etwas?",
+  "beschr": "Lampe, Buch, Auge: Licht muss ins Auge kommen. Mit Guckloch-Schachtel und der Frage, wer in der Nacht gesehen wird. Etwa 135 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 4, 6 und 7.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Der Weg des Lichts | 20 |\n| Schachtel mit Guckloch | 30 |\n| Lichtquellen, Sender und Empfänger | 20 |\n| Sichtbar in der Nacht | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** Schuhkarton mit zwei Löchern, kleines Spielzeug, Taschenlampe. Dazu Reflektoren, ein heller und ein dunkler Stoff.\n\n**Das glauben viele:** „Das Auge schickt einen Sehstrahl aus.“ „Im Dunkeln gewöhnen sich die Augen, dann sieht man alles.“ „Der Mond leuchtet selbst.“ Darum gehen die Pfeile in allen Zeichnungen **zum** Auge.\n\n**Hintergrund:** Das Sender-Empfänger-Modell und die Sicherheit im Straßenverkehr stehen im Lehrplan. Die Entfernungen 25 m, 40 m und 140 m nennt der ÖAMTC. 40 m ist auch ungefähr der Anhalteweg bei 50 km/h nach der Faustformel.\n\n**Fächer verbinden:** Biologie (Auge), Verkehrserziehung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du sitzt in einem Keller ohne Fenster. Das Licht geht aus, es ist völlig dunkel. Vor dir sitzt eine weiße Katze. Was siehst du nach zehn Minuten?**\n\n| | Meine Vermu­tung |\n| A | die Katze, weil sie weiß ist |\n| B | die Umrisse, weil sich die Augen an das Dunkel gewöhnen |\n| C | nur ihre leuchtenden Augen |\n| D | gar nichts |\n\nWie könnte man das ausprobieren?"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Weg des Lichts",
+    "text": "**Lampe, Buch, Auge. Wann sieht man das Buch?** Tipp auf die Lampe, die Bretter und das Auge. Sag immer **vorher**, was passiert.\n\n[[Animation pusehen]]\n\n[[Klick]]\n\n> Wir sehen etwas nur, wenn **Licht von dort in unser Auge** kommt.\n> Das Auge sendet nichts aus, es **empfängt**."
+   },
+   {
+    "typ": "text",
+    "titel": "Leuchtet es selbst?",
+    "text": "**Manche Dinge machen ihr Licht selbst, andere werfen nur Licht zurück.**\n\n| | leuchtet selbst? |\n| Sonne | [[+]] ja |\n| Mond | [[+]] nein, er wirft Sonnenlicht zurück |\n| Kerzen­flamme | [[+]] ja |\n| Spiegel | [[+]] nein |\n| Katzen­augen | [[+]] nein, sie werfen Licht besonders gut zurück |\n| Handy­display | [[+]] ja |\n\n[[Klick]]\n\n> Was selbst Licht aussendet, heißt **Lichtquelle**.\n> Alles andere sehen wir, weil es beleuchtet wird."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: die Schachtel mit dem Guckloch",
+    "text": "**Ein Schuhkarton, ein kleines Loch vorne, ein Loch mit Klappe oben.**\n\n| | So geht es | Was sehe ich? |\n| 1 | Legt ein Spielzeug hinein und macht den Deckel zu. | |\n| 2 | Klappe oben zu: Schaut durch das Guckloch. | |\n| 3 | Klappe öffnen und mit der Taschen­lampe hineinleuchten. | |\n\n[[Klick]]\n\nLasst jemanden raten, was in der Schachtel ist. Ab wann geht es?\n\n[[Klick]]\n\n**Bei der Katze im Keller war also D richtig.** Ganz ohne Licht sieht man nichts. In einem „dunklen“ Zimmer ist fast immer noch ein bisschen Licht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-se-quelle-ein",
+     "pu2-se-weg-mc",
+     "pu2-se-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Sender, Weg, Empfänger",
+    "text": "**Beim Sehen gibt es immer drei Teile.** Fehlt einer, sieht man nichts.\n\n| Sender | Weg | Empfänger |\n| Lampe | Luft | Auge |\n| Ampel | [[+]] Luft | [[+]] Auge des Fahrers |\n| Fern­bedienung | [[+]] Luft | [[+]] Fernseher |\n| Sonne | [[+]] Weltall, Luft | [[+]] Solarzelle |\n\n[[Klick]]\n\nAuch beim Reden ist es so: Mund, Luft, Ohr. Das kommt im Lernpfad „Wie wir hören“."
+   },
+   {
+    "typ": "text",
+    "titel": "Siehst du mich?",
+    "text": "**In der Nacht ist das Licht der Scheinwerfer der Sender. Dein Gewand muss es zurückwerfen.** Aus welcher Entfernung sieht dich der Fahrer?\n\n[[Animation pureflektor]]\n\n[[Klick]]\n\n| | sichtbar ab |\n| dunkles Gewand | [[+]] 25 m |\n| helles Gewand | [[+]] 40 m |\n| Reflektor | [[+]] 140 m |\n\n[[Klick]]\n\n**Auftrag:** Wie viele Reflektoren sind auf deiner Schultasche, deiner Jacke, deinem Rad? Leuchte im dunklen Zimmer mit der Taschenlampe darauf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-se-sender-zuord",
+     "pu2-se-nacht-mc",
+     "pu2-se-mond-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sehen | Licht kommt ins Auge |\n> | Licht­quelle | leuchtet selbst |\n> | beleuchtet | wirft Licht zurück |\n> | Sender, Weg, Empfänger | Alle drei braucht man zum Sehen. |\n> | Reflektor | 140 m statt 25 m |\n\n**Rückblick:** Zeichne einen Apfel, eine Lampe und ein Auge. Zeichne mit Pfeilen ein, wie das Licht läuft."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-se-st-mc",
+     "pu2-se-st-apfel-mc",
+     "pu2-se-st-blick-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-lichtweg",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Wie Licht sich ausbreitet",
+  "beschr": "Lichtbündel, drei Karten mit Loch und das Tempo des Lichts. Dazu: Was passiert, wenn Licht auf Papier, Spiegel, Glas oder schwarzen Stoff trifft? Etwa 130 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1, 2, 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Blende und Lichtbündel | 20 |\n| Drei Karten | 25 |\n| Wie schnell ist Licht? | 15 |\n| Licht trifft auf Dinge | 25 |\n| Üben | 40 |\n\n**Material je Gruppe:** drei Karten mit Loch (alle gleich gelocht), Knetmasse, Schnur, Taschenlampe, kleiner Spiegel, weißes und schwarzes Papier.\n\n**Das glauben viele:** „Licht bleibt bei der Lampe.“ „Lichtstrahlen kann man sehen.“ Sehen kann man nur, was Licht ins Auge streut.\n\n**Hintergrund:** Geradlinig gilt, solange das Licht im selben Stoff bleibt. Beim Übergang in Wasser oder Glas knickt es, das kommt im Lernpfad „Linsen, Auge und optische Geräte“.\n\n**Sicherheit:** Nie in die Sonne, in starke Lampen oder in Laser schauen. Laserpointer sind für diesen Versuch nicht nötig.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Im Kino sieht man manchmal einen hellen Streifen vom Projektor zur Leinwand. In sauberer Luft sieht man ihn nicht. Warum?**\n\n| | Meine Vermu­tung |\n| A | Licht ist unsichtbar. Man sieht nur den Staub, den es beleuchtet. |\n| B | In sauberer Luft gibt es kein Licht. |\n| C | Das Licht ist so schnell, dass man es nicht sieht. |\n| D | Der Streifen ist ein Fehler im Projektor. |\n\nHast du so einen Streifen schon einmal gesehen, zum Beispiel im Wald oder im Nebel?"
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Loch lässt Licht durch",
+    "text": "**Ein kleiner Punkt leuchtet in alle Richtungen. Was lässt die Blende durch?** Verändere das Loch und den Abstand.\n\n[[Animation pubuendel]]\n\n[[Klick]]\n\n> Licht breitet sich **geradlinig** und **in alle Richtungen** aus.\n> Was durch ein Loch kommt, heißt **Lichtbündel**.\n> Ein ganz dünnes Bündel zeichnen wir als Linie: den **Lichtstrahl**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: drei Karten mit Loch",
+    "text": "**Ist Licht wirklich so gerade wie eine Schnur?** Ihr braucht drei gleich große Karten mit einem Loch in der Mitte, Knetmasse und eine Taschenlampe.\n\n| | So geht es | Kommt Licht durch? |\n| 1 | Stellt die Karten hinter­einander, alle Löcher in einer Linie. | [[+]] ja |\n| 2 | Schiebt die mittlere Karte 2 cm zur Seite. | [[+]] nein |\n| 3 | Zieht eine Schnur durch alle drei Löcher und spannt sie. Nehmt sie heraus und leuchtet wieder. | [[+]] ja |\n\n[[Klick]]\n\n**Und was macht den Lichtweg sichtbar?** Klopft über dem Lichtbündel zwei Tafelschwämme aus.\n\n[[Klick]]\n\nDer Staub wirft das Licht in euer Auge. Bei der Frage am Anfang war also A richtig."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-li-gerade-mc",
+     "pu2-li-luecke",
+     "pu2-li-loch-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell ist Licht?",
+    "text": "**Schätz zuerst: Wie lange braucht das Licht bis zum Mond? Und von der Sonne zu uns?**\n\n[[Animation pulichtzeit]]\n\n[[Klick]]\n\n> Licht schafft **300 000 km in einer Sekunde**.\n> Schneller ist nichts.\n\n[[Klick]]\n\nIn einer Sekunde käme das Licht siebeneinhalb Mal um die Erde. Wenn du einen Blitz siehst, ist er also praktisch im selben Moment passiert.\n\n[[Klick]]\n\n**Zum Nachdenken:** Die Sonne, die du siehst, ist 8 Minuten alt. Was heißt das?\n\n[[Klick]]\n\nDas Licht ist vor gut 8 Minuten weggeflogen. Wir sehen sie so, wie sie damals war."
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn Licht auftrifft?",
+    "text": "**Leuchte mit der Taschenlampe im dunklen Raum auf verschiedene Dinge.**\n\n| Licht trifft auf | Was passiert? | Name |\n| weißes Papier | [[+]] geht in alle Richtungen zurück | [[+]] Streuung |\n| Spiegel | [[+]] geht in **eine** Richtung zurück | [[+]] Reflexion |\n| Fenster­glas | [[+]] geht großteils durch | [[+]] durch­sichtig |\n| schwarzen Stoff | [[+]] bleibt drinnen und macht ihn warm | [[+]] Absorption |\n\n[[Klick]]\n\n**Probier aus:** Halte ein weißes Blatt neben dein Gesicht und leuchte darauf. Dann nimm ein schwarzes. Was sieht dein Gegenüber?\n\n[[Klick]]\n\nMit dem weißen Blatt wird dein Gesicht heller, weil das Papier Licht dorthin streut."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-li-auftreff-zuord",
+     "pu2-li-zeit-tab",
+     "pu2-li-blitz-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Ausbreitung | geradlinig, in alle Richtungen |\n> | Licht­bündel | Licht, das durch ein Loch kommt |\n> | Licht­strahl | gedachte dünne Linie |\n> | Tempo | 300 000 km in 1 s |\n> | Streuung | zurück in alle Richtungen |\n> | Reflexion | zurück in eine Richtung |\n\n**Rückblick:** Erklär jemandem, warum man im Nebel die Lichtkegel der Autos sieht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-li-st-mc",
+     "pu2-li-st-karten-mc",
+     "pu2-li-st-stern-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu2-schatten",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Schatten",
+  "beschr": "Aus der Katze wird ein Monster: Schattenraum, Schattenbild, Kern- und Halbschatten, Finsternisse. Mit dem Spiel „Wer war’s?“. Etwa 150 Minuten.",
+  "thema": "Sehen und Licht",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 9.\n\n| Ablauf | Minuten |\n| Abstimmen, Schattentiere | 15 |\n| Größe des Schattens | 20 |\n| Schattenraum, zwei Lampen | 35 |\n| Spiel „Wer war's?“ | 15 |\n| Schatten im Weltall | 20 |\n| Üben | 40 |\n\n**Material je Gruppe:** zwei Taschenlampen, ein Ball, weißes Papier, verschiedene Gegenstände für das Rätsel.\n\n**Das glauben viele:** „Der Schatten ist etwas, das aus dem Gegenstand herauskommt.“ „Der Schatten ist nur an der Wand.“ Das Absuchen mit dem Blatt hilft gegen beides.\n\n**Hintergrund:** Schattenraum und Schattenbild stehen als Begriffe im Lehrplan. Echte Lampen sind nicht punktförmig, darum ist der Rand des Schattens verwaschen. Die Sonnenfinsternis vom 12. August 2026 war in Österreich nur teilweise zu sehen. Die nächste am 2. August 2027 ist in Nordafrika und Südspanien total, bei uns teilweise.\n\n**Fächer verbinden:** Kunst (Schattentheater), Geografie (Sonnenuhr).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Du machst mit der Hand ein Schattentier an der Wand. Wie wird der Schatten größer?**\n\n| | Meine Vermu­tung |\n| A | mit der Hand näher zur Wand |\n| B | mit der Hand näher zur Lampe |\n| C | mit einer stärkeren Lampe |\n| D | Der Schatten ist immer so groß wie die Hand. |\n\nDunkelt den Raum ab und probiert es mit einer Taschenlampe."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus der Katze wird ein Monster",
+    "text": "**Die Katze geht auf die Lampe zu. Wie groß wird ihr Schatten?** Schätz bei 50 cm, dann schieb den Regler.\n\n[[Animation puschatten]]\n\n[[Klick]]\n\n| Katze vor der Lampe | Schatten |\n| 100 cm (an der Wand) | [[+]] 20 cm |\n| 50 cm | [[+]] 40 cm |\n\n[[Klick]]\n\n> Ein **Schatten** entsteht, wo ein Gegenstand dem Licht im Weg ist.\n> **Näher zur Lampe** heißt: größerer Schatten."
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten ist mehr als ein Bild",
+    "text": "**Hinter der Säule ist nicht nur an der Wand ein Schatten.** Schick Mia an der Wand entlang. Wann sieht sie die Lampe nicht?\n\n[[Animation puraum]]\n\n[[Klick]]\n\n> Hinter dem Gegenstand ist ein ganzer **Schattenraum** ohne Licht.\n> An der Wand sieht man nur das **Schattenbild**.\n\n[[Klick]]\n\n**Mit zwei Lampen:**\n\n| Mia sieht | Hier ist |\n| beide Lampen | [[+]] volles Licht |\n| eine Lampe | [[+]] Halb­schatten |\n| keine Lampe | [[+]] Kern­schatten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Wo ist der Schattenraum?",
+    "text": "**Sucht den Schattenraum mit einem Blatt Papier ab.** Ihr braucht eine Lampe, einen Ball und ein weißes Blatt.\n\n| | So geht es | Beobach­tung |\n| 1 | Haltet das Blatt knapp hinter den Ball. | |\n| 2 | Geht mit dem Blatt langsam weiter weg. | |\n| 3 | Schaltet eine zweite Lampe daneben ein. | |\n\n[[Klick]]\n\nWie viele Schatten seht ihr bei zwei Lampen? Wo ist es am dunkelsten?\n\n[[Klick]]\n\nZwei Schatten. Wo sie sich überdecken, ist der Kernschatten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu2-sc-gross-mc",
+     "pu2-sc-tab",
+     "pu2-sc-lampen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Spiel: Wer war’s?",
+    "text": "**Ein Gegenstand, zwei Schatten.** Zeig mit den Fingern 1, 2 oder 3, bevor aufgelöst wird.\n\n[[Animation puwerwars]]\n\n[[Klick]]\n\n**Selbst ein Rätsel bauen:** Halte einen Gegenstand hinter ein beleuchtetes Blatt Papier und dreh ihn. Wer errät ihn zuerst?"
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten im Weltall",
+    "text": "**Auch Erde und Mond werfen Schatten, hunderttausende Kilometer lang.** Was sieht man von der Erde aus?\n\n[[Animation pufinster]]\n\n[[Klick]]\n\n| | Wer steht in der Mitte? | Wann? |\n| Sonnen­finsternis | [[+]] der Mond | [[+]] am Tag, bei Neumond |\n| Mond­finsternis | [[+]] die Erde | [[+]] in der Nacht, bei Vollmond |\n\n[[Klick]]\n\n**Achtung:** Nie ohne spezielle Finsternisbrille in die Sonne schauen. Eine gewöhnliche Sonnenbrille genügt nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu2-sc-finster-ein",
+     "pu2-sc-uhr-luecke",
+     "pu2-sc-wolke-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Schatten­raum | der ganze Raum ohne Licht |\n> | Schatten­bild | was man an der Wand sieht |\n> | größer | näher zur Lampe |\n> | Kern­schatten | von keiner Lampe beleuchtet |\n> | Halb­schatten | nur von einer Lampe beleuchtet |\n\n**Rückblick:** Im Stadion hat jeder Spieler vier Schatten. Warum?\n\n[[Klick]]\n\nWeil von vier Seiten Scheinwerfer leuchten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu2-sc-st-mc",
+     "pu2-sc-st-baum-mc",
+     "pu2-sc-st-mond-mc"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-tempo",
   "sek": 1,
   "m": 3,
@@ -9098,7 +9583,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Zwei Pole",
-    "text": "**Jeder Magnet hat zwei Enden, die Pole.** Was passiert, wenn zwei Magnete einander nahekommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| | |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an.\n> Der Pol, der nach Norden zeigt, heißt **Nordpol**."
+    "text": "**Jeder Magnet hat zwei Enden, die Pole.** Was passiert, wenn zwei Magnete einander nahekommen?\n\n[[Animation pupole]]\n\n[[Klick]]\n\n| Pole | Was passiert? |\n| Nord zu Süd | [[+]] anziehen |\n| Nord zu Nord | [[+]] abstoßen |\n| Süd zu Süd | [[+]] abstoßen |\n\n[[Klick]]\n\n> **Gleiche** Pole stoßen einander ab, **verschiedene** ziehen einander an.\n> Der Pol, der nach Norden zeigt, heißt **Nordpol**."
    },
    {
     "typ": "aufgaben",
@@ -9409,7 +9894,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   "titel": "Gefahren und Schutz",
   "beschr": "Ein Suchbild mit sechs Gefahren, Sicherung und FI verstehen, richtig handeln bei einem Stromunfall. Mit dem Spiel „Sechs Gefahren“. Etwa 140 Minuten.",
   "thema": "Stromkreis",
-  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
+  "lehr": "**Zeit:** 3 Stunden. Kernweg: Schritte 1 bis 4, 6 und 8.\n\n| Ablauf | Minuten |\n| Abstimmen, Suchbild | 20 |\n| Strom und Körper | 15 |\n| Sicherung, Stahlwolle | 30 |\n| FI und Schutz­leiter | 30 |\n| Stromunfall | 15 |\n| Üben | 30 |\n\n**Nur die Lehrkraft:** Stahlwolle (fein, 000) auf feuerfester Unterlage, Flachbatterie, Schutzbrille, Wasser oder Löschdecke bereit. Nur wenige Fäden nehmen, Abstand zur Klasse halten.\n\n**Das glauben viele:** „Die Sicherung schützt mich vor einem Stromschlag.“ Sie schützt die Leitung. Für Menschen ist der FI da.\n\n**Hintergrund:** Die Grenzen in mA sind grobe Richtwerte für Wechselstrom durch den ganzen Körper und hängen von Dauer und Weg ab. In der Animation sind Elektronen gezeichnet, die im Kreis wandern. Im Stromnetz pendeln sie in Wirklichkeit hin und her. Der Vergleich im FI funktioniert genauso. Ein echter 16-A-Schalter verträgt 17 A noch eine Weile und schaltet erst ab, wenn es länger dauert. Die Animation schaltet sofort ab.\n\n**Berufe:** Elektrikerin und Elektriker, Brandschutz, Rettungsdienst.\n\n**Fächer verbinden:** Erste Hilfe (Biologie), Verbraucherbildung.",
   "schritte": [
    {
     "typ": "text",
@@ -9453,7 +9938,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was tun bei einem Stromunfall?",
-    "text": "**Bring die Schritte in die richtige Reihenfolge. Dann deck auf.**\n\nRettung anrufen (144), Strom abschalten, Erste Hilfe leisten, nicht berühren!\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] **Nicht berühren!** Sonst fließt der Strom auch durch dich. |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung ausschalten, Stecker ziehen. |\n| 3 | [[+]] **144** anrufen. |\n| 4 | [[+]] **Erste Hilfe** leisten, bis die Rettung kommt. |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
+    "text": "**Bring die Schritte in die richtige Reihenfolge. Dann deck auf.**\n\nRettung anrufen (144), Strom abschalten, Erste Hilfe leisten, nicht berühren!\n\n[[Klick]]\n\n| | Was tun? |\n| 1 | [[+]] **Nicht berühren!** Sonst fließt der Strom auch durch dich. |\n| 2 | [[+]] **Strom abschalten:** FI oder Sicherung ausschalten, Stecker ziehen. |\n| 3 | [[+]] **144** anrufen. |\n| 4 | [[+]] **Erste Hilfe** leisten, bis die Rettung kommt. |\n\n[[Klick]]\n\n> Nach jedem Stromschlag zur Ärztin oder zum Arzt, auch wenn man sich gut fühlt."
    },
    {
     "typ": "aufgaben",
@@ -9517,7 +10002,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Und umgekehrt?",
-    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch andersherum?** Dreh den Magneten vor der Spule und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| | |\n| Der Magnet steht. | [[+]] keine Spannung |\n| Der Magnet dreht sich. | [[+]] Der Zeiger schlägt hin und her aus. |\n| Er dreht sich schneller. | [[+]] mehr Spannung, die Lampe ist heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
+    "text": "**Ein Motor macht aus Strom Bewegung. Geht es auch andersherum?** Dreh den Magneten vor der Spule und schau auf den Zeiger.\n\n[[Animation pugen]]\n\n[[Klick]]\n\n| Magnet | Spule |\n| Der Magnet steht. | [[+]] keine Spannung |\n| Der Magnet dreht sich. | [[+]] Der Zeiger schlägt hin und her aus. |\n| Er dreht sich schneller. | [[+]] mehr Spannung, die Lampe ist heller |\n\n[[Klick]]\n\n> Ein **Generator** macht aus Bewegung Strom.\n> **Bewegt** sich ein Magnet bei einer Spule, entsteht in ihr eine Spannung."
    },
    {
     "typ": "text",
@@ -9545,6 +10030,159 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
      "pu3-mo-st-mc",
      "pu3-mo-st-gen-mc",
      "pu3-mo-st-hand-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-energie",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Energie bleibt erhalten",
+  "beschr": "Vom Pendel vor der Nase über die Halfpipe zur wichtigsten Regel der Physik. Dazu: Wie viel Licht kommt aus einer Lampe? Etwa 210 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "lehr": "**Zeit:** 4 bis 5 Stunden. Kernweg: Schritte 1, 2, 3, 5, 6 und 10.\n\n| Ablauf | Minuten |\n| Abstimmen, Pendel vor der Nase | 25 |\n| Energie­formen, Kette | 25 |\n| Halfpipe ohne und mit Reibung | 30 |\n| Wie viel kommt an? | 20 |\n| Forschen mit Bällen | 40 |\n| Üben | 50 |\n\n**Material:** Pendel mit festem Haken in der Decke oder im Turnsaal (zum Beispiel volle Wasserflasche an der Kletterstange), Maßband, verschiedene Bälle.\n\n**Pendel vor der Nase:** Kopf an die Wand lehnen, damit er sich nicht bewegt. Nur loslassen, nie anstoßen. Zuerst die Aufhängung prüfen. Am besten zeigt es die Lehrkraft.\n\n**Das glauben viele:** „Energie wird verbraucht.“ „Oben in der Schaukel hat man keine Energie, weil man stillsteht.“ Kraft und Energie werden oft verwechselt.\n\n**Hintergrund:** Die Zahlen beim Wirkungsgrad sind Richtwerte: Glühlampe rund 5 %, LED 30 bis 50 %, Benzinmotor im Alltag 20 bis 30 %, Elektroauto rund 80 %, Muskeln 20 bis 25 %.\n\n**Fächer verbinden:** Biologie (Nahrungskette), Turnen, Geografie (Kraftwerke).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine schwere Kugel hängt an einer langen Schnur. Tom hält sie an seine Nase, lässt los und bleibt stehen. Die Kugel schwingt weg und kommt zurück. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Sie trifft seine Nase mit voller Wucht. |\n| B | Sie kommt fast bis zur Nase und dreht wieder um. |\n| C | Sie kommt höher zurück und fliegt über seinen Kopf. |\n| D | Sie bleibt auf der anderen Seite oben. |\n\nHättest du den Mut, stehen zu bleiben?"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kugel vor der Nase",
+    "text": "**Schau auf die grüne Linie: Wie hoch kommt die Kugel?** Probier dann auch, was beim Anstoßen passiert.\n\n[[Animation pupendel]]\n\n[[Klick]]\n\n| Wo ist die Kugel? | Was hat sie? |\n| ganz oben | [[+]] viel Lageenergie, keine Bewegungs­energie |\n| ganz unten | [[+]] viel Bewegungs­energie, wenig Lageenergie |\n| wieder oben | [[+]] wieder Lageenergie, aber nie mehr als am Start |\n\n[[Klick]]\n\n> Energie wird **umgewandelt**: Lageenergie in Bewegungsenergie und zurück.\n> Dazugewinnen kann man dabei nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Energie hat viele Gesichter",
+    "text": "**Energie brauchst du immer, wenn sich etwas bewegen, warm werden oder leuchten soll.**\n\n| Energie­form | Hier steckt sie drin |\n| Lageenergie | [[+]] Wasser im Stausee, Skater oben auf der Rampe |\n| Bewegungs­energie | [[+]] fahrendes Rad, Wind |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| chemische Energie | [[+]] Jause, Benzin, Akku |\n| Wärme | [[+]] heiße Suppe, Heizkörper |\n| Lichtenergie | [[+]] Sonnenstrahlen |\n\n[[Klick]]\n\n**Kette legen:** Sonne, Gras, Kuh, Milch, du, Fahrrad. Welche Energieform kommt wo vor?\n\n[[Klick]]\n\nEnergie misst man in **Joule** (J). 1 J brauchst du, um eine Tafel Schokolade einen Meter hochzuheben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-en-form-ein",
+     "pu3-en-wo-mc",
+     "pu3-en-tramp-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "In der Halfpipe",
+    "text": "**Tom fährt in die Halfpipe. Reibung denken wir uns weg.** Was macht die Summe aus grün und blau?\n\n[[Animation halfpipe]]\n\n[[Klick]]\n\n| | grün | blau | Summe |\n| oben | 1600 J | 0 J | [[+]] 1600 J |\n| halbe Höhe | 800 J | [[+]] 800 J | 1600 J |\n| unten | 0 J | [[+]] 1600 J | 1600 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie geht nicht verloren und entsteht nicht neu. Die **Summe** bleibt gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "Und in Wirklichkeit?",
+    "text": "**In Wirklichkeit kommt Tom jedes Mal ein bisschen weniger hoch. Ist da Energie verschwunden?**\n\n[[Animation halfpipereib]]\n\n[[Klick]]\n\nRäder, Luft und Boden werden ein klein wenig **warm**. Die Energie ist noch da, aber man kann mit ihr kaum mehr etwas anfangen.\n\n[[Klick]]\n\n> Durch Reibung wird ein Teil zu **Wärme**. Zählt man sie dazu, ist die Summe immer gleich.\n> „Energie verbrauchen“ heißt also: Energie in Wärme umwandeln, die niemand mehr nutzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel kommt an?",
+    "text": "**Von 100 J, die man hineinsteckt: Wie viel wird zu dem, was man möchte?** Schätz bei allen fünf, bevor du aufdeckst.\n\n[[Animation pufluss]]\n\n[[Klick]]\n\n> Der **Wirkungsgrad** sagt, welcher Teil der Energie so umgewandelt wird, wie man es möchte.\n> LED: 40 von 100 J, also 40 %."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: der müde Ball",
+    "text": "**Lasst einen Gummiball aus 1 m Höhe fallen. Wie hoch kommt er zurück?** Schätzt zuerst. Filmt mit dem Handy oder schaut genau hin.\n\n| | nach dem 1. Mal | nach dem 2. Mal |\n| geschätzt | | |\n| gemessen | | |\n\n[[Klick]]\n\nTestet auch einen anderen Ball und einen anderen Boden. Ändert immer nur **eines**.\n\n[[Klick]]\n\n**Wo ist die fehlende Energie?**\n\n[[Klick]]\n\nBall und Boden sind ein wenig wärmer geworden, und man hat den Aufprall gehört."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-en-ramp-tab",
+     "pu3-en-ball-mc",
+     "pu3-en-grad-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Energie | braucht man zum Bewegen, Wärmen und Leuchten |\n> | Umwandlung | aus einer Form wird eine andere |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Reibung | macht aus Bewegung Wärme |\n> | Wirkungs­grad | der Teil, den man nutzen kann |\n\n**Rückblick:** B war richtig. Erklär mit dem Wort „Lageenergie“, warum Toms Nase sicher ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-en-st-mc",
+     "pu3-en-st-schaukel-mc",
+     "pu3-en-st-kuehl-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-geraet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was steckt in meinem Gerät?",
+  "beschr": "Acht Bauteile im Handy finden, Sensoren verstehen und ausrechnen, welches Gerät auf Dauer günstiger ist. Mit Suchspiel und Kaufentscheidung. Etwa 190 Minuten.",
+  "thema": "Energie und Energieerhaltung",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 2, 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Was steckt im Handy? | 25 |\n| Messen, entscheiden, handeln, Spiel | 30 |\n| Kosten vergleichen | 20 |\n| Reparieren oder neu? | 20 |\n| Zwei Geräte vergleichen, vorstellen | 60 |\n| Üben | 40 |\n\n**Material:** Prospekte oder Ausdrucke mit Energielabel, ein altes Handy oder ein anderes Elektrogerät zum Zerlegen. **Vorher den Akku entfernen.** Keine Geräte mit Netzteil und keine Bildschirme öffnen, Kondensatoren können geladen sein.\n\n**Ohne eigene Geräte:** Der Vergleich geht auch mit zwei Prospektseiten an der Tafel.\n\n**Hintergrund:** Der Lehrplan verlangt hier auch Verbraucherbildung: Aufbau und Funktion elektronischer Geräte, Kosten, Nachhaltigkeit. Strompreis im Beispiel: 30 Cent je kWh. Beim Handy entfallen je nach Studie rund drei Viertel der Emissionen auf die Herstellung.\n\n**Reparaturen:** Der Bund hat sie mit der Geräte-Retter-Prämie bis Ende 2026 gefördert (50 %, höchstens 130 €). Ob es eine Fortsetzung gibt, bitte auf oesterreich.gv.at nachsehen.\n\n**Fächer verbinden:** Technik und Design, Digitale Grundbildung, Mathematik (Kosten als Funktion der Zeit).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Sensor ist ein Bauteil, das etwas misst, zum Beispiel Licht, Schall oder Bewegung. Wie viele Sensoren stecken in einem Handy?**\n\n| | Meine Vermu­tung |\n| A | gar keiner |\n| B | einer oder zwei |\n| C | etwa fünf |\n| D | mehr als zehn |\n\nSchreib auf, was dein Handy alles „merkt“."
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im Handy?",
+    "text": "**Lies die Frage und tipp auf das richtige Bauteil.** Am Beamer: Zeigt mit dem Finger, bevor jemand tippt.\n\n[[Animation puhandy]]\n\n[[Klick]]\n\n> Ein **Sensor** macht aus Licht, Schall, Bewegung oder Wärme ein elektrisches Signal.\n\n[[Klick]]\n\nWas du schon kennst: Lautsprecher und Vibrationsmotor arbeiten mit **Elektromagneten**, der Kompass spürt das **Magnetfeld** der Erde."
+   },
+   {
+    "typ": "text",
+    "titel": "Messen, entscheiden, handeln",
+    "text": "**Viele Geräte arbeiten nach demselben Muster.** Deck auf und such den Sensor.\n\n| Gerät | misst | macht |\n| auto­matische Tür | [[+]] Bewegung | [[+]] Motor öffnet die Tür |\n| Heizung | [[+]] Temperatur | [[+]] heizt oder schaltet ab |\n| Straßen­lampe | [[+]] Helligkeit | [[+]] geht am Abend an |\n| Airbag | [[+]] starkes Bremsen | [[+]] bläst sich auf |\n\n[[Klick]]\n\n> **Sensor** misst → **Chip** entscheidet → ein **Motor**, eine **Lampe** oder ein **Lautsprecher** macht etwas.\n\n[[Klick]]\n\n**Spiel:** Drei Personen spielen ein Gerät: eine ist Sensor, eine ist Chip, eine ist Motor. Die Klasse errät, welches Gerät das ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ge-sensor-zuord",
+     "pu3-ge-eva-ein",
+     "pu3-ge-kuehl-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Billig gekauft, teuer bezahlt?",
+    "text": "**Kühlschrank A kostet 200 €, B kostet 320 €. Welchen würdest du kaufen?** Entscheide dich, dann schieb den Regler.\n\n[[Animation pukauf]]\n\n[[Klick]]\n\n| | A | B |\n| Kaufpreis | 200 € | 320 € |\n| Strom im Jahr | 50 € | 20 € |\n| nach 4 Jahren | [[+]] 400 € | [[+]] 400 € |\n| nach 10 Jahren | [[+]] 700 € | [[+]] 520 € |\n\n[[Klick]]\n\n> Ein Gerät kostet beim Kaufen **und** beim Verwenden.\n> Das **Energielabel** zeigt es: **A** (grün) braucht wenig Strom, **G** (rot) viel."
+   },
+   {
+    "typ": "text",
+    "titel": "Reparieren oder neu kaufen?",
+    "text": "**Das Display ist kaputt. Reparatur 120 €, neues Handy 400 €.** Was spricht wofür?\n\n| | Reparieren | Neu kaufen |\n| Geld | [[+]] 120 € | [[+]] 400 € |\n| Müll | [[+]] fast keiner | [[+]] ein Gerät mehr |\n| Rohstoffe | [[+]] ein neues Display | [[+]] Gold, Kupfer, Kobalt, Lithium und viel Energie |\n| Gerät danach | [[+]] so gut wie vorher | [[+]] neuer und meist schneller |\n\n[[Klick]]\n\nDer größte Teil der Energie für ein Handy wird schon bei der **Herstellung** gebraucht, nicht beim Laden. Je länger du es verwendest, desto besser.\n\n[[Klick]]\n\n**Kaputte Geräte und Akkus gehören nie in den Restmüll.** Akkus können brennen. Geschäfte und Altstoffzentren nehmen sie zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: zwei Geräte vergleichen",
+    "text": "**Sucht zwei Geräte derselben Art**, zum Beispiel zwei Föhne oder zwei Kopfhörer. Im Prospekt, im Geschäft oder daheim.\n\n| | Gerät 1 | Gerät 2 |\n| Preis | | |\n| Leistung in W | | |\n| Energielabel | | |\n| Akku tauschbar? | | |\n| Ersatzteile? Garantie? | | |\n\n[[Klick]]\n\n**Stellt eure Empfehlung in einer Minute vor.** Sagt dazu, was euch am wichtigsten war und warum."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ge-kosten-tab",
+     "pu3-ge-label-mc",
+     "pu3-ge-akku-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Sensor | misst und macht ein elektrisches Signal |\n> | Chip | entscheidet, was geschieht |\n> | Kosten | Kaufpreis und Strom zusammen |\n> | Energielabel | A wenig Strom, G viel Strom |\n> | reparieren | spart Rohstoffe, Müll und meist Geld |\n\n**Rückblick:** D war richtig, moderne Handys haben mehr als zehn Sensoren. Welche davon verwenden Apps, ohne dass du es merkst?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ge-st-mc",
+     "pu3-ge-st-kauf-mc",
+     "pu3-ge-st-muell-mc"
     ]
    }
   ]
@@ -10256,6 +10894,57 @@ const PK_VORLAGEN=/*PAKETE*/[
   ]
  },
  {
+  "id": "pk-pu2-sehen",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Warum sehen wir etwas?",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Warum sehen wir etwas?“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-se-pk-ein",
+   "pu2-se-pk-weg-luecke",
+   "pu2-se-pk-kino-mc",
+   "pu2-se-pk-tab",
+   "pu2-se-pk-rad-mc",
+   "pu2-se-pk-unsichtbar-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-lichtweg",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Wie Licht sich ausbreitet",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Wie Licht sich ausbreitet“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-li-pk-ein",
+   "pu2-li-pk-luecke",
+   "pu2-li-pk-tab",
+   "pu2-li-pk-tunnel-mc",
+   "pu2-li-pk-kleid-mc",
+   "pu2-li-pk-galaxie-mc"
+  ]
+ },
+ {
+  "id": "pk-pu2-schatten",
+  "sek": 1,
+  "m": 2,
+  "v": 1,
+  "titel": "Übung: Schatten",
+  "thema": "Sehen und Licht",
+  "beschr": "Passt zum Lernpfad „Schatten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu2-sc-pk-zuord",
+   "pu2-sc-pk-zeit-mc",
+   "pu2-sc-pk-luecke",
+   "pu2-sc-pk-tab",
+   "pu2-sc-pk-op-mc",
+   "pu2-sc-pk-mars-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-tempo",
   "sek": 1,
   "m": 3,
@@ -10460,6 +11149,41 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu3-mo-pk-tab",
    "pu3-mo-pk-stark-mc",
    "pu3-mo-pk-perpetuum-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-energie",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Energie bleibt erhalten",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Energie bleibt erhalten“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-en-pk-zuord",
+   "pu3-en-pk-kette-luecke",
+   "pu3-en-pk-ski-mc",
+   "pu3-en-pk-tab",
+   "pu3-en-pk-graph-mc",
+   "pu3-en-pk-lampe-mc",
+   "pu3-en-pk-ewig-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-geraet",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was steckt in meinem Gerät?",
+  "thema": "Energie und Energieerhaltung",
+  "beschr": "Passt zum Lernpfad „Was steckt in meinem Gerät?“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-ge-pk-zuord",
+   "pu3-ge-pk-tab",
+   "pu3-ge-pk-lampe-mc",
+   "pu3-ge-pk-graph-mc",
+   "pu3-ge-pk-luecke",
+   "pu3-ge-pk-app-mc"
   ]
  }
 ]/*PAKETE*/;
@@ -22561,6 +23285,65 @@ const puH=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a
 /* Pfeil mit Beschriftung */
 const puNot=(x1,y1,x2,y2,t,o)=>svgL(x1,y1,x2,y2,'#555',1.6)+puKr(x2,y2,2.6,'#555')+puTx(x1+(o?.dx||0),y1+(o?.dy??-5),t,Object.assign({s:13.5,c:'#333'},o));
 
+/* ---------- 2. Klasse: 2.1 Sehen, 2.2 Ausbreitung des Lichts, 2.3 Schatten ---------- */
+const puBuch=(x,y,an)=>puPo([[x-30,y-20],[x,y-14],[x+30,y-20],[x+30,y+12],[x,y+18],[x-30,y+12]],an?'#c0392b':'#4a4f59','#111',2)+svgL(x,y-14,x,y+18,'#111',2)+puPo([[x-26,y-18],[x-1,y-13],[x-1,y+13],[x-26,y+8]],an?'#fdfefe':'#6b717c')+puPo([[x+26,y-18],[x+1,y-13],[x+1,y+13],[x+26,y+8]],an?'#fdfefe':'#6b717c');
+const puAuge=(x,y,r,zu)=>zu?puPa(`M${x-r} ${y} Q${x} ${y+r*.8} ${x+r} ${y}`,0,'#333',2.6)+[-.6,0,.6].map(q=>svgL(x+q*r,y+r*.4,x+q*r*1.2,y+r*.75,'#333',1.8)).join(''):puPa(`M${x-r} ${y} Q${x} ${y-r*.95} ${x+r} ${y} Q${x} ${y+r*.95} ${x-r} ${y} Z`,'#fff','#333',2)+puKr(x-r*.12,y,r*.42,'#2e86c1')+puKr(x-r*.12,y,r*.2,'#111');
+ANIM.pusehen={unter:'Tipp auf die Lampe, die zwei Bretter und das Auge. Die Linien zeigen den Weg des Lichts.',foto:{neben:true,t:'Die Lampe sendet Licht aus. Das Buch wirft es in alle Richtungen zurück. Ein Teil kommt ins Auge.'},init(box){
+  puWerk(box,{h:246,S:{l:1,a:0,b:0,z:0},klick(S,k){S[k]=S[k]?0:1},knopf:[['Lampe',S=>{S.l^=1}],['Brett A',S=>{S.a^=1}],['Brett B',S=>{S.b^=1}],['Auge',S=>{S.z^=1}]],mal(S){const hell=S.l&&!S.a,sieht=hell&&!S.b&&!S.z;let s=phRe(0,0,360,246,S.l?'#fdf8ea':'#3a3f4b',' rx="8"')+phRe(0,222,360,24,S.l?'#d9c3a0':'#2b2f38');const Lx=54,Ly=46,Bx=170,By=186,Ax=306,Ay=112,g='#e0a800';
+      if(S.l){const E=[[-20,70],[8,110],[120,20],[90,-22],[-34,10]];s+=E.map(([a,b])=>phPf(Lx+a*.3,Ly+b*.3,Lx+a*.72,Ly+b*.72,g,2)).join('');const q=S.a?.4:.84;s+=[[-14,-4],[0,0],[14,4]].map(([d,e])=>phPf(Lx+14+d*.3,Ly+18+e,Lx+14+d*.3+(Bx-26+d-Lx)*q,Ly+18+e+(By-22+e-Ly-18)*q,g,2.6)).join('')}
+      if(hell){s+=[[-62,-44],[-24,-74],[30,-80],[74,-8]].map(([a,b])=>phPf(Bx+a*.3,By-14+b*.3,Bx+a,By-14+b,'#e67e22',2.2)).join('');const q=S.b?.42:.86;s+=phPf(Bx+22,By-20,Bx+22+(Ax-26-Bx-22)*q,By-20+(Ay+6-By+20)*q,'#e67e22',3.4)}
+      s+=phRe(Bx-52,By+18,104,7,'#8d5a2b')+svgL(Bx-42,By+25,Bx-42,222,'#8d5a2b',5)+svgL(Bx+42,By+25,Bx+42,222,'#8d5a2b',5);s+=puBuch(Bx,By-2,hell);
+      s+=puKl('l','Lampe',`<rect x="${Lx-30}" y="6" width="60" height="62" fill="transparent"/>`+svgL(Lx,0,Lx,20,S.l?'#333':'#aaa',2.6)+puPa(`M${Lx-9} 20 H${Lx+9} V30 H${Lx-9} Z`,'#7f8c8d','#222',1.6)+puKr(Lx,Ly-2,15,S.l?'#fff3a0':'#7b818c','#222',2),!!S.l);
+      const br=(k,x,y,w,an)=>puKl(k,'Brett '+k.toUpperCase(),`<g transform="translate(${x} ${y}) rotate(${w})"><rect x="-10" y="-38" width="20" height="76" fill="${an?'#a0703c':'transparent'}" stroke="${an?'#4e342e':S.l?'#8d8d8d':'#aab'}" stroke-width="2"${an?'':' stroke-dasharray="5 5"'} rx="2"/></g>`+puTx(x+(k==='a'?-22:22),y+(k==='a'?24:-26),k.toUpperCase(),{s:15,c:S.l?'#333':'#eee'}),!!an);s+=br('a',108,110,-40,S.a)+br('b',246,144,34,S.b);
+      s+=puKl('z','Auge',`<rect x="${Ax-34}" y="${Ay-26}" width="68" height="52" fill="transparent"/>`+puKr(Ax,Ay,30,'#f5cba7','#333',1.6)+puAuge(Ax-2,Ay,20,S.z),!S.z);
+      s+=puPa('M224 12 h122 q10 0 10 10 v36 q0 10 -10 10 h-24 l-10 16 l-4 -16 h-84 q-10 0 -10 -10 v-36 q0 -10 10 -10 z',sieht?'#fff':'#2b2f38','#555',1.8)+(sieht?`<g transform="translate(252 42) scale(.72)">${puBuch(0,0,1)}</g>`+puTx(312,36,'Ich sehe',{s:13.5})+puTx(312,53,'das Buch!',{s:13.5}):puTx(286,46,'kein Buch',{s:14,c:'#fff'}));return[s,`Lampe ${S.l?'ein':'aus'}, Brett A ${S.a?'im Weg':'weg'}, Brett B ${S.b?'im Weg':'weg'}, Auge ${S.z?'zu':'offen'}: Das Buch ist ${sieht?'zu sehen':'nicht zu sehen'}.`]},
+    text(S){return!S.l?['Ohne Licht sieht man nichts','Auch nicht, wenn man lange wartet und die besten Augen hat.']:S.a?['Das Licht kommt nicht bis zum Buch','Das Buch leuchtet nicht selbst, also kommt auch von ihm kein Licht.']:S.b?['Vom Buch kommt Licht, aber nicht bis ins Auge','Brett B fängt es ab.']:S.z?['Das Licht kommt nur bis zum Augenlid','']:['Lampe, Buch, Auge: Der Weg ist frei','Das Buch wirft das Licht in alle Richtungen zurück. Ein Teil kommt ins Auge.']}})}};
+ANIM.pureflektor={unter:'Mia geht in der Nacht am Straßenrand. Ein Auto kommt mit 50 km/h. Ab wann sieht der Fahrer sie? Die Entfernungen sind Richtwerte.',foto:{k:['dunkle Kleidung','▶ Losfahren'],neben:true,t:'Dunkle Kleidung sieht man erst aus 25 m. Das ist zu spät zum Anhalten, dafür braucht das Auto 40 m.'},init(box){let k=0;
+  const D=[25,40,140],C=['#2c3e50','#f4f6f7','#2c3e50'],v=14,X=d=>20+(150-d)*2.05,tr=()=>(150-D[k])/v,a=v*v/50,pos=t=>{const t0=tr();if(t<t0+15/v)return 150-v*t;const q=t-t0-15/v,te=v/a;return D[k]-15-(q<te?v*q-a*q*q/2:25)},TE=()=>{const t0=tr()+15/v;if(D[k]>=40)return t0+v/a;const r=D[k]-15;return t0+(v-Math.sqrt(v*v-2*a*r))/a};
+  phSzene(box,{h:196,T:TE,tempo:2.1,start:'▶ Losfahren',wahl:[['dunkle Kleidung',()=>{k=0}],['helle Kleidung',()=>{k=1}],['mit Reflektor',()=>{k=2}]],mal(t,fertig){const d=pos(t),g=t>=tr()-1e-6,x=X(d);let s=phRe(0,0,360,196,'#1b2440',' rx="8"')+phSte(26,360,70)+phRe(0,140,360,40,'#39414f')+[0,1,2,3,4,5,6].map(i=>phRe(i*56,158,30,4,'#cfd6dc')).join('');
+      s+=puPo([[x,142],[Math.min(358,x+96),118],[Math.min(358,x+96),166],[x,148]],'#f9e79f',0,0,' opacity=".38"');s+=puAuto(x-25,156,1.05,'#e67e22');const mx=X(0)+14,se=g||fertig;s+=(se?puEl(mx,112,17,33,'#f9e79f',0,0,' opacity=".45"'):'')+`<g opacity="${se?1:k===1?.34:.2}">`+puMia(mx,140,1.35,{hemd:C[k],mund:'lach'})+`</g>`+(k===2?phRe(mx-7,110,14,4,g?'#fff200':'#8d8a3a')+(g?puKr(mx,112,13,'#fff200',0,0,' opacity=".4"'):''):'');
+      if(g){const y=92,x1=X(D[k]);s+=maszPf(x1,y,X(0),y,'#f7dc6f',{w:2.2,k:D[k]<50?6:10})+puTx(Math.min(300,(x1+X(0))/2),y-9,D[k]+' m',{s:16,c:'#f7dc6f'})}
+      if(fertig)s+=D[k]>=40?puTx(x-26,190,'steht',{s:14.5,c:'#7dcea0'}):puTx(200,192,'noch fast 40 km/h schnell!',{s:14.5,c:'#f5b7b1'});return[s+puTx(8,20,se?'Der Fahrer sieht Mia.':'Der Fahrer sieht nichts.',{s:14.5,a:'start',c:'#fff'}),'Auto bei Nacht.']},
+    text(t,fertig){return!t?['Aus welcher Entfernung ist Mia zu sehen?','Zum Anhalten braucht das Auto bei 50 km/h rund 40 m.']:!fertig?[pos(t)>D[k]?'Noch ist sie nicht zu sehen':'Jetzt sieht er sie und bremst','']:k===0?['25 m: zu spät zum Anhalten','Dunkler Stoff wirft fast kein Licht zurück.']:k===1?['40 m: Es geht sich gerade noch aus','Heller Stoff wirft mehr Licht zurück.']:['140 m: Er hat viel Zeit','Der Reflektor wirft das Licht genau zum Auto zurück.']}})}};
+ANIM.pubuendel={unter:'Ein leuchtender Punkt sendet Licht in alle Richtungen. Eine Blende (Karton mit Loch) lässt nur einen Teil durch.',foto:{sl:[.5,.5],neben:true,t:'Das Licht geht geradeaus weiter. Hinter dem Loch entsteht ein Lichtbündel und auf dem Schirm ein heller Fleck.'},init(box){
+  puWerk(box,{h:240,S:{l:3,x:2},reg:[['l','Loch',1,6,1,v=>v+' cm'],['x','Blende',1,4,1,v=>v*10+' cm vom Licht']],mal(S){const Lx=36,y0=124,bx=Lx+S.x*62,h=S.l*6.4,sx=346,f=(sx-Lx)/(bx-Lx),H=h/2*f;let s=phRe(0,24,360,206,'#232b45',' rx="8"');
+      for(let i=0;i<48;i++){const w=i*Math.PI/24+.03,c=Math.cos(w),q=Math.sin(w);let r=400;if(c>0){const yb=q/c*(bx-Lx);if(Math.abs(yb)>h/2)r=Math.min(r,(bx-Lx)/c);else r=(sx-Lx)/c}if(q<0)r=Math.min(r,(y0-28)/-q);if(q>0)r=Math.min(r,(226-y0)/q);if(c<0)r=Math.min(r,(Lx-4)/-c);s+=svgL(Lx+9*c,y0+9*q,Lx+r*c,y0+r*q,'#f7dc6f',1.1)}
+      s+=puPo([[bx,y0-h/2],[sx,y0-H],[sx,y0+H],[bx,y0+h/2]],'#f7dc6f',0,0,' opacity=".55"')+phRe(bx-4,28,8,y0-h/2-28,'#b98d5a')+phRe(bx-4,y0+h/2,8,226-y0-h/2,'#b98d5a')+phRe(sx,28,8,198,'#95a5a6')+phRe(sx-1,Math.max(28,y0-H),9,Math.min(198,2*H),'#fffbe0')+puKr(Lx,y0,8,'#fff6b8','#f39c12',2)+puTx(bx,44,'Blende',{s:13,c:'#fff',bg:'#232b45'})+puTx(338,44,'Schirm',{s:13,a:'end',c:'#fff',bg:'#232b45'});
+      return[phAnz(2,128,'Lichtfleck',abZ(S.l*50/(S.x*10),1),'cm','#a06800')+s,`Loch ${S.l} cm, Blende ${S.x*10} cm vom Licht.`]},
+    text(S){return S.l===1?['Kleines Loch: ein schmales Lichtbündel','Ein einzelner Lichtstrahl ist nur gedacht, so schmal wird es nie.']:S.x===1?['Blende nahe am Licht: Das Bündel geht weit auseinander','Der Lichtfleck wird groß.']:['Das Licht geht immer geradeaus','Um die Kante herum kommt es nicht.']}})}};
+/* gerade Linie bis zum Mond und zur Sonne */
+ANIM.pulichtzeit={unter:'Wie lange ist Licht unterwegs? Größen und Abstände sind nicht im richtigen Verhältnis gezeichnet.',foto:{k:['zum Mond','▶ Licht ein'],neben:true,t:'Zum Mond braucht das Licht 1,3 Sekunden, von der Sonne zu uns 8 Minuten und 20 Sekunden.'},init(box){let k=0;
+  phSzene(box,{h:176,T:()=>k?5:1.3,tempo:1,start:'▶ Licht ein',wahl:[['zum Mond',()=>{k=0}],['Sonne zur Erde',()=>{k=1}]],mal(t,fertig){const T=k?5:1.3,q=t/T,a=k?64:70,b=k?306:318;let s=phSte(40,360,150,0,26)+(k?puKr(36,100,26,'#f7c600','#e67e22',3)+phEr(322,100,13):phEr(44,100,24)+puKr(330,100,9,'#d5d8dc','#888',1.5));s+=svgL(a,100,b,100,'#5d6d9a',1.4,1);if(t>0)s+=svgL(a,100,a+(b-a)*q,100,'#f7dc6f',4)+puKr(a+(b-a)*q,100,5,'#fff');
+      s+=puTx(180,134,k?'150 000 000 km':'384 000 km',{s:14.5,c:'#fff'});const z=k?Math.round(t*100):t;return[phAnz(2,k?132:84,'t',k?Math.floor(z/60)+' min '+String(z%60).padStart(2,'0'):abZ(t,1),'s','#333')+(k?puTx(352,17,'100-mal schneller gezeigt',{s:13,a:'end',b:0}):puTx(352,17,'echte Zeit',{s:13,a:'end',b:0}))+s,'Weg des Lichts.']},
+    text(t,fertig){return!t?[k?'Wie lange braucht das Licht von der Sonne zu uns?':'Wie lange braucht das Licht bis zum Mond?','Schätz zuerst.']:!fertig?['Das Licht ist unterwegs','In jeder Sekunde schafft es 300 000 km.']:k?['8 Minuten und 20 Sekunden','Ein Flugzeug wäre 19 Jahre unterwegs.']:['Nur 1,3 Sekunden','Ein Flugzeug wäre 18 Tage unterwegs.']}})}};
+const puKatze=(x,y,s,c,o)=>{const P=(a,b)=>f1(x+a*s)+' '+f1(y+b*s);return puPa(`M${P(-14,0)} V${f1(y-16*s)} Q${P(-15,-23)} ${P(-6,-24)} L${P(4,-24)} Q${P(5,-30)} ${P(5,-40)} L${P(10,-34)} H${f1(x+16*s)} L${P(21,-40)} Q${P(23,-26)} ${P(16,-21)} L${P(14,-16)} V${f1(y)} H${f1(x+9*s)} V${f1(y-11*s)} H${f1(x-7*s)} V${f1(y)} Z M${P(-13,-18)} Q${P(-24,-20)} ${P(-20,-34)} Q${P(-18,-38)} ${P(-16,-34)} Q${P(-19,-24)} ${P(-11,-23)} Z`,c,o||c,1.4)+(o?puKr(x+10*s,y-29*s,1.6*s,'#f7dc6f')+puKr(x+16*s,y-29*s,1.6*s,'#f7dc6f'):'')};
+ANIM.puschatten={unter:'Links von der Seite: Taschenlampe, Katze (20 cm hoch) und Wand. Rechts der Schatten, wie man ihn auf der Wand sieht.',foto:{sl:[.25],neben:true,t:'Je näher die Katze bei der Lampe ist, desto größer ist ihr Schatten.'},init(box){
+  puWerk(box,{h:216,S:{d:80},reg:[['d','Katze',40,100,5,v=>v+' cm vor der Lampe']],mal(S){const Lx=20,F=196,W=208,x=Lx+S.d*1.8,f=100/S.d,H=34*f;let s=phRe(0,26,226,186,'#f3ead8')+phRe(0,F,226,16,'#c8a77a')+phRe(W,26,18,170,'#d5c4a1',' stroke="#8d7b55" stroke-width="1.5"')+phRe(236,26,124,186,'#fdf3c9',' stroke="#8d7b55" stroke-width="1.5"');
+      const yl=F-2,top=yl-H;s+=puPo([[Lx,yl],[W,Math.max(28,yl-H*2.2)],[W,top],[x,yl-34]],'#f9e79f',0,0,' opacity=".7"')+svgL(Lx,yl,W,Math.max(28,top),'#d4a300',1.8)+phRe(W-2,top,6,H,'#222')+puKatze(x,F,.85,'#8d6e63','#4e342e');s+=puPa('M2 188 h12 l7 -4 v16 l-7 -4 h-12 z','#7f8c8d','#333',1.6);s+=puKatze(298-4*f*.6,206,.85*f*.98,'#22252b');
+      return[phAnz(2,186,'Schatten',String(Math.round(20*f)),'cm hoch','#333')+s+puTx(298,20,'auf der Wand',{s:13,b:0}),`Katze ${S.d} cm vor der Lampe, Schatten ${Math.round(20*f)} cm hoch.`]},
+    text(S){return S.d<=45?['Ein Monster!','Nahe an der Lampe deckt die Katze viel Licht ab.']:S.d>=95?['Direkt an der Wand: Der Schatten ist so groß wie die Katze','Und er ist ganz scharf.']:S.d===50?['Genau in der Mitte: doppelt so groß','20 cm Katze, 40 cm Schatten.']:['Hinter der Katze ist ein Raum ohne Licht','Auf der Wand sieht man davon nur das Schattenbild.']}})}};
+ANIM.puraum={unter:'Blick von oben auf eine Säule. Mia geht an der Wand entlang. Welche Lampen kann sie sehen?',foto:{k:['zwei Lampen'],sl:[.5],neben:true,t:'Im Kernschatten sieht Mia keine Lampe, im Halbschatten nur eine.'},init(box){
+  const C=[150,124],R=27,W=330,LA={1:[[30,124]],2:[[30,78],[30,170]]};const blk=(L,P)=>{const dx=P[0]-L[0],dy=P[1]-L[1],l=Math.hypot(dx,dy);return Math.abs(dx*(C[1]-L[1])-dy*(C[0]-L[0]))/l<R};
+  puWerk(box,{h:238,S:{n:1,y:124},reg:[['y','Mia',34,214,2,v=>v<90?'weiter oben':v>158?'weiter unten':'in der Mitte']],wahl:[['eine Lampe',S=>{S.n=1}],['zwei Lampen',S=>{S.n=2}]],mal(S){const Q=LA[S.n],P=[W-16,S.y];let s=phRe(0,10,360,222,'#fff6cf',' rx="6"');Q.forEach(L=>{const dx=C[0]-L[0],dy=C[1]-L[1],d=Math.hypot(dx,dy),b=Math.atan2(dy,dx),a=Math.asin(R/d),t=Math.sqrt(d*d-R*R);const e=[b-a,b+a].map(w=>[[L[0]+t*Math.cos(w),L[1]+t*Math.sin(w)],[W,Math.max(10,Math.min(232,L[1]+Math.tan(w)*(W-L[0])))]]);s+=puPo([e[0][0],e[0][1],e[1][1],e[1][0]],'#39414f',0,0,` opacity="${S.n===1?.72:.5}"`)});
+      let n=0;Q.forEach((L,i)=>{const z=!blk(L,P);if(z)n++;s+=svgL(L[0],L[1],P[0],P[1],z?'#e0a800':PU_Q,z?3:2.2,!z)});s+=phRe(W,10,14,222,'#8d7b55')+puKr(C[0],C[1],R,'#b98d5a','#4e342e',2.4)+puTx(C[0],C[1]+5,'Säule',{s:13});Q.forEach((L,i)=>{s+=puKr(L[0],L[1],12,'#fff3a0','#d68910',2.4)+(S.n>1?puTx(L[0],L[1]+5,String(i+1),{s:14}):'')});s+=`<g transform="translate(${P[0]} ${P[1]})"><ellipse rx="7" ry="13" fill="#8e44ad" stroke="#fff" stroke-width="1.5"/><circle r="7" fill="#6e2c00"/></g>`;if(S.n===2)s+=puTx(262,128,'Kern',{s:13,c:'#fff'})+puTx(262,72,'Halb',{s:13,c:'#222'})+puTx(262,186,'Halb',{s:13,c:'#222'});return[s,`Mia sieht ${n} von ${S.n} Lampen.`]},
+    text(S){const n=LA[S.n].filter(L=>!blk(L,[W-16,S.y])).length;return n===S.n?[S.n===1?'Mia sieht die Lampe: Sie steht im Licht':'Mia sieht beide Lampen: Sie steht im vollen Licht','']:n===1?['Mia sieht nur eine Lampe: Halbschatten','Hier ist es ein bisschen dunkler.']:['Mia sieht keine Lampe: '+(S.n===1?'Schattenraum':'Kernschatten'),'Die Säule ist im Weg.']}})}};
+/* Spiel: Körper am Schatten erkennen */
+ANIM.puwerwars={unter:'Ein Körper, zwei Schatten: einmal von vorne beleuchtet, einmal von oben. Welcher Körper ist es?',foto:{tx:'**Spiel „Wer war’s?“:** Kreis und Rechteck: Dose. Kreis und Kreis: Ball. Dreieck und Kreis: Partyhut. Rechteck und Rechteck: Buch.'},init(box){
+  const F={k:(x,y)=>puKr(x,y,34,'#22252b'),r:(x,y)=>phRe(x-28,y-38,56,76,'#22252b'),d:(x,y)=>puPo([[x,y-40],[x+32,y+36],[x-32,y+36]],'#22252b'),b:(x,y)=>phRe(x-34,y-9,68,18,'#22252b')};const B=(a,b)=>()=>[[90,a,'von vorne'],[270,b,'von oben']].map(([x,f,t])=>phRe(x-70,30,140,110,'#fdf3c9',' rx="6" stroke="#8d7b55" stroke-width="1.6"')+F[f](x,85)+puTx(x,158,t,{s:14})).join('');
+  puQuiz(box,{h:170,R:[[B('r','k'),'Wer wirft diese zwei Schatten?',['Ball','Konservendose','Partyhut'],1,'Von vorne sieht die Dose aus wie ein Rechteck, von oben wie ein Kreis.'],[B('k','k'),'Und wer ist das?',['Ball','Münze','Dose'],0,'Nur ein Ball hat von jeder Seite einen runden Schatten.'],[B('d','k'),'Spitz und rund?',['Pyramide','Würfel','Partyhut'],2,'Eine Pyramide hätte von oben einen viereckigen Schatten.'],[B('b','r'),'Flach und eckig?',['Buch','Teller','Stift'],0,'Von der Kante her ist ein Buch nur ein schmaler Streifen.'],[B('k','b'),'Achtung, schwierig!',['Ball','aufgestellte Münze','Ei'],1,'Die Münze steht auf ihrem Rand: von vorne rund, von oben nur ein Strich.']]})}};
+/* Finsternisse */
+ANIM.pufinster={unter:'Oben der Blick ins Weltall, rechts unten der Blick von der Erde. Größen und Abstände stimmen nicht, sonst wäre nichts zu erkennen.',foto:{k:['Sonnenfinsternis','▶ Start'],zeit:.5,neben:true,t:'Der Mond steht zwischen Sonne und Erde. Sein Schatten trifft nur einen kleinen Teil der Erde.'},init(box){let k=0;
+  phSzene(box,{h:262,T:6,tempo:1,start:'▶ Start',wahl:[['Sonnenfinsternis',()=>{k=0}],['Mondfinsternis',()=>{k=1}]],mal(t,fertig){const E=[232,76],q=(t-3)/3;let s=phSte(50,360,156)+puKr(30,76,24,'#f7c600','#e67e22',3);const M=k?[E[0]+68,76-q*56]:[E[0]-66,76+q*56],mr=7,er=21;
+      if(k)s+=puPo([[E[0],55],[360,64],[360,88],[E[0],97]],'#05070f',0,0,' opacity=".85"');else s+=puPo([[M[0],M[1]-7],[E[0],M[1]-2+(M[1]-76)*.3],[E[0],M[1]+2+(M[1]-76)*.3],[M[0],M[1]+7]],'#05070f',0,0,' opacity=".85"');s+=puEl(E[0],76,67,56,'none','#4c5a86',1.3,' stroke-dasharray="4 5"');s+=phEr(E[0],76,er)+puPa(`M${E[0]} ${76-er} A${er} ${er} 0 0 1 ${E[0]} ${76+er} Z`,'#05070f',0,0,' opacity=".55"');
+      const imS=k&&Math.abs(M[1]-76)<10;s+=puKr(M[0],M[1],mr,imS?'#a04a2a':'#d5d8dc','#888',1)+(imS?'':puPa(`M${M[0]} ${f1(M[1]-mr)} A${mr} ${mr} 0 0 1 ${M[0]} ${f1(M[1]+mr)} Z`,'#05070f',0,0,' opacity=".6"'));if(!k&&Math.abs(M[1]-76)<16)s+=puKr(E[0]-er+2,76+(M[1]-76)*.9,3.2,'#000');
+      s+=puTx(30,118,'Sonne',{s:13,c:'#fff'})+puTx(E[0]-2,116,'Erde',{s:13,c:'#fff'})+puTx(M[0]+(k?14:-14),M[1]+5,'Mond',{s:13,c:'#fff',a:k?'start':'end'});
+      const cx=180,cy=210,r=34;s+=phRe(0,162,360,98,k?'#0b1330':Math.abs(q)<.1?'#1c2746':'#8fc3ea',' rx="8"')+puTx(10,182,'Von der Erde',{s:13,a:'start',c:k||Math.abs(q)<.1?'#fff':'#1b2631'})+puTx(10,198,'aus gesehen',{s:13,a:'start',c:k||Math.abs(q)<.1?'#fff':'#1b2631'});
+      if(!k)s+=(Math.abs(q)<.1?puKr(cx,cy,r+9,'#f4f6ff',0,0,' opacity=".45"')+puKr(cx,cy,r,'#111729'):'')+puRest(cx,cy,r,cx-q*80,r*1.03,'#f7c600');
+      else{const im=Math.abs(q)<.17;s+=puKr(cx,cy,r-6,im?'#a04a2a':'#3b3038')+(im?'':puRest(cx,cy,r-6,cx+q*120,72,'#eef0f2'))}return[s,k?'Mondfinsternis.':'Sonnenfinsternis.']},
+    text(t,fertig){const q=Math.abs((t-3)/3);return!t?[k?'Was passiert, wenn der Mond hinter die Erde wandert?':'Was passiert, wenn der Mond vor die Sonne wandert?','Achte auf den Schatten.']:fertig?[k?'Der Mond ist wieder im Licht':'Es ist wieder hell',k?'Eine Mondfinsternis sehen alle, bei denen gerade Nacht ist.':'Nur ein schmaler Streifen der Erde war im Schatten des Mondes.']:q<.14?[k?'Der Mond ist im Schatten der Erde':'Der Mond verdeckt die Sonne ganz',k?'Er schimmert rötlich.':'Mitten am Tag wird es für wenige Minuten dunkel.']:['Der Mond wandert weiter','']}})}};
+/* sichtbarer Rest einer Scheibe (cx, cy, r), wenn eine Scheibe (mx, cy) mit Radius R davor ist (ohne clipPath) */
+const puRest=(cx,cy,r,mx,R,f)=>{const d=Math.abs(mx-cx);if(d>=r+R)return puKr(cx,cy,r,f);if(d<=R-r)return'';const z=mx>cx?1:-1,a=(d*d+r*r-R*R)/(2*d),h=Math.sqrt(Math.max(0,r*r-a*a)),x=cx+z*a,sw=z>0?0:1;return puPa(`M${f1(x)} ${f1(cy-h)} A${r} ${r} 0 ${a>0?1:0} ${sw} ${f1(x)} ${f1(cy+h)} A${R} ${R} 0 ${d-a<0?1:0} ${1-sw} ${f1(x)} ${f1(cy-h)} Z`,f)};
+
 /* ---------- 3.1 bis 3.3 Bewegungen ---------- */
 const puMia=(x,y,s,o)=>phTomS(x,y,s,Object.assign({hemd:'#8e44ad',haar:'#6e2c00'},o));
 const puRad=(x,y,s,q)=>{const r=9*s,A=(a)=>puKr(a,y-r,r,'#fff','#333',2*s)+[0,1].map(i=>{const w=q+i*Math.PI/2;return svgL(a-r*Math.cos(w),y-r-r*Math.sin(w),a+r*Math.cos(w),y-r+r*Math.sin(w),'#aaa',1)}).join('');return A(x-13*s)+A(x+13*s)+puPa(`M${x-13*s} ${y-r} L${x-3*s} ${y-r} L${x+8*s} ${y-22*s} L${x-6*s} ${y-22*s} L${x-3*s} ${y-r} M${x+13*s} ${y-r} L${x+7*s} ${y-28*s}`,0,'#c0392b',2.6*s)+puKr(x-2*s,y-46*s,5.5*s,'#f5cba7','#333',1.4)+puPa(`M${x-5*s} ${y-25*s} L${x-3*s} ${y-40*s} L${x+7*s} ${y-29*s}`,0,'#2874a6',4*s)+puPa(`M${x-5*s} ${y-25*s} L${x+1*s} ${y-16*s} L${x-1*s} ${y-7*s}`,0,'#34495e',3.4*s)+puPa(`M${x-8*s} ${y-48*s} a6 6 0 0 1 ${12*s} 0 z`,'#f39c12','#333',1)};
@@ -22707,6 +23490,35 @@ ANIM.pufeld={unter:'Ein Stabmagnet von oben. Tipp in das Bild: Dort legst du ein
     text(S){return S.m===0?['Wohin zeigt die rote Spitze?','Leg Kompasse rund um den Magneten und folge den Nadeln.']:S.m===1?['Jeder Eisenspan ist ein winziger Kompass','Wo sie dicht liegen, ist das Feld stark.']:['Feldlinien: vom Nordpol zum Südpol','Sie sind gezeichnete Hilfslinien. An den Polen sind sie am dichtesten.']}})}};
 BILDER['pu-mg-erde']={alt:'Die Erde als Magnet. Der geografische Nordpol liegt oben, in seiner Nähe ist innen ein magnetischer Südpol. Kompassnadeln zeigen nach Norden.',w:360,h:270,mw:400,dneben:true,svg(){let s=phEr(180,140,82).replace('#2e86de','#aed6f1').replace('#27ae60','#a9dfbf');s+=`<g transform="rotate(-10 180 140)">`+phRe(168,82,24,58,'#27ae60',' stroke="#222" stroke-width="1.6"')+phRe(168,140,24,58,'#e74c3c',' stroke="#222" stroke-width="1.6"')+puTx(180,112,'S',{s:18,c:'#fff'})+puTx(180,180,'N',{s:18,c:'#fff'})+`</g>`;s+=svgL(180,34,180,54,'#333',2)+svgL(180,226,180,246,'#333',2)+puTx(180,26,'Nordpol der Erde',{s:14})+puTx(180,262,'Südpol der Erde',{s:14});
   [[52,110],[52,175],[308,110],[308,175]].forEach(([x,y],i)=>{s+=puKr(x,y,17,'#fff','#7d6608',2.2)+puNad(x,y,-90+(i%2?0:(i<2?14:-14)),14)});return s+puTx(180,208,'',{})}};
+
+/* ---------- 3.13 Energie bleibt erhalten, 3.14 Was steckt in meinem Gerät? ---------- */
+ANIM.pupendel={unter:'Eine Kugel hängt an einer langen Schnur. Tom hält sie an seine Nase und lässt los. Rechts die Energie: grün Lageenergie, blau Bewegungsenergie.',foto:{k:['nur loslassen','▶ Los'],zeit:.55,neben:true,t:'Die Kugel kommt zurück, aber nie höher als am Start. Toms Nase bleibt heil.'},init(box){let k=0;
+  const PX=178,PY=14,L=150,G0=35*Math.PI/180,GA=47*Math.PI/180,w=2*Math.PI/3,ph=Math.acos(35/47),TE=()=>k?(2*Math.PI-2*ph)/w:3.1;
+  const W=t=>t<=0?-G0:k?-GA*Math.cos(w*t+ph):-G0*Math.cos(w*t)*Math.exp(-.012*t);
+  phSzene(box,{h:244,T:TE,tempo:.75,start:'▶ Los',wahl:[['nur loslassen',()=>{k=0}],['fest anstoßen',()=>{k=1}]],mal(t,fertig){const a=W(t),x=PX+L*Math.sin(a),y=PY+L*Math.cos(a),y0=PY+L*Math.cos(G0),bum=k&&fertig;let s=phRe(0,0,360,10,'#b0a89a')+phRe(0,232,360,12,'#c8b08a')+phRe(0,10,26,222,'#e5dccb');
+      s+=svgL(40,y0,310,y0,PU_G,1.6,1)+puTx(306,y0+27,'Starthöhe',{s:13,c:PU_G,a:'end'});s+=phTomS(64-(bum?6:0),232,1.9,{mund:bum?'o':t>1.6&&!fertig?'o':'lach'});
+      s+=svgL(PX,10,x,y,'#555',2.4)+puKr(x,y,14,'#5d4e8c','#222',2)+puKr(x-4,y-5,3,'#b7a9e0');if(bum)s+=puPa('M84 120 l8 -14 l3 13 l13 -6 l-6 12 l12 5 l-13 4 l4 12 l-12 -7 l-6 11 l-3 -14 l-14 1 l10 -9 z','#f7dc6f',PU_Q,2)+puTx(100,98,'Au!',{s:18,c:PU_Q});
+      const h=(L*(1-Math.cos(a)))/(L*(1-Math.cos(GA))),g=k?1:(1-Math.cos(G0))/(1-Math.cos(GA)),H=116*h,B=t>0?Math.max(0,116*g-H):0;s+=phRe(322,206-H-B,24,B,PU_I)+phRe(322,206-H,24,H,PU_G)+`<rect x="322" y="86" width="24" height="120" fill="none" stroke="#555" stroke-width="1.6"/>`+puTx(357,224,'Energie',{s:13,a:'end'});
+      return[s,k?'Kugelpendel, angestoßen.':'Kugelpendel, nur losgelassen.']},
+    text(t,fertig){return!t?[k?'Und wenn Tom die Kugel anstößt?':'Trifft die Kugel Toms Nase, wenn sie zurückkommt?','Tom bleibt ganz ruhig stehen.']:k?fertig?['Diesmal trifft sie ihn!','Beim Anstoßen hat Tom ihr zusätzliche Energie gegeben.']:['Sie schwingt höher als am Start','']:fertig?['Sie kommt fast genau bis zur Nase zurück','Höher geht es nicht: Mehr Energie als am Start hat sie nie.']:Math.abs(W(t))<.18?['Unten ist sie am schnellsten','Aus Lageenergie ist Bewegungsenergie geworden.']:Math.cos(w*t)<-.8?['Drüben kommt sie gleich hoch','Dort steht sie einen Augenblick still.']:['','']}})}};
+ANIM.pufluss={unter:'Von 100 J, die hineingehen, wird nur ein Teil so umgewandelt, wie man es möchte. Die Zahlen sind ungefähr.',foto:{k:['Glühlampe','Aufdecken'],neben:true,t:'Von 100 J werden bei der alten Glühlampe nur etwa 5 J zu Licht, der Rest wird Wärme.'},init(box){
+  const D=[['Glühlampe',5,'Strom','Licht','Darum werden Glühlampen kaum mehr verkauft.'],['LED',40,'Strom','Licht','Achtmal so viel Licht wie bei der Glühlampe.'],['Benzinauto',25,'Benzin','Bewegung','Der Motor wird sehr heiß, er braucht einen Kühler.'],['E-Auto',80,'Strom','Bewegung','Der Elektromotor wird nur wenig warm.'],['Radfahrer',25,'Essen','Bewegung','Darum schwitzt du beim Radfahren.']];
+  puWerk(box,{h:250,S:{d:0,z:0},wahl:D.map((d,i)=>[d[0],S=>{S.d=i;S.z=0}]),knopf:[['Aufdecken',S=>{S.z=1}]],mal(S){const[n,e,a,b]=D[S.d],w=100-e,Y=44;let s=phRe(14,Y,138,100,'#f5b041')+puTx(84,Y+46,'100 J',{s:20})+puTx(84,Y+66,a,{s:15})+puTx(180,20,n,{s:17});
+      if(!S.z)return[s+phRe(152,Y,70,100,'#eceff1',' stroke="#9aa5b1" stroke-width="2"')+puTx(187,Y+64,'?',{s:42,c:'#5b6275'})+puTx(280,Y+56,'Schätz zuerst!',{s:15}),n+', noch verdeckt.'];
+      const py=Y+116,r=16,bx=152,X=300;s+=puPa(`M${bx} ${Y} H${X} l${Math.max(12,e*.35)} ${e/2} l${-Math.max(12,e*.35)} ${e/2} H${bx} Z`,'#27ae60')+(e<14?svgL(X-2,Y+e/2,X+20,Y+e/2,'#27ae60',e):'');s+=puPa(`M${bx} ${Y+e} A${r+w} ${r+w} 0 0 1 ${bx+r+w} ${py} V202 l${-w/2} ${Math.max(14,w*.32)} l${-w/2} ${-Math.max(14,w*.32)} V${py} A${r} ${r} 0 0 0 ${bx} ${Y+100} Z`,'#e74c3c');
+      s+=puTx(232,e<30?Y-7:Y+e/2+6,e+' J '+b,{s:15.5,c:e<30?'#1e8449':'#fff'});s+=w>40?puTx(bx+r+w/2,186,w+' J',{s:16,c:'#fff'})+puTx(bx+r+w/2,204,'Wärme',{s:14.5,c:'#fff'}):puTx(bx+r+w+8,196,w+' J Wärme',{s:15.5,a:'start',c:PU_Q});return[s,`${n}: von 100 Joule werden ${e} Joule ${b} und ${w} Joule Wärme.`]},
+    text(S){const d=D[S.d];return S.z?[`${d[1]} J ${d[3]}, ${100-d[1]} J Wärme`,d[4]+` Zusammen: ${d[1]} + ${100-d[1]} = 100 J.`]:[`Wie viel von 100 J wird ${d[3]}?`,'Schreib deine Schätzung auf, dann deck auf.']}})}};
+/* Handy geöffnet: Aufgabe lesen, richtigen Bauteil antippen */
+ANIM.puhandy={unter:'Ein Handy ohne Rückwand, vereinfacht. Lies die Frage und tipp auf das richtige Bauteil.',foto:{tx:'**Suchspiel „Was steckt im Handy?“:** Kamera (Licht), Helligkeitssensor, Lagesensor, Magnetfeldsensor (Kompass), Mikrofon, Lautsprecher, Vibrationsmotor, Akku.'},init(box){
+  const D=[['Lagesensor','Du drehst das Handy, und das Bild dreht sich mit. Wer hat das gemerkt?','Er spürt, wohin die Gewichtskraft zieht.'],['Akku','Woher kommt der Strom?','Er speichert Energie und gibt sie als Strom ab.'],['Magnetfeldsensor','Die Landkarte zeigt dir, wo Norden ist. Wer weiß das?','Er spürt das Magnetfeld der Erde.'],['Mikrofon','Wer macht aus Schall ein elektrisches Signal?','Eine winzige Membran schwingt mit deiner Stimme mit.'],['Helligkeits­sensor','In der Sonne wird der Bildschirm heller. Wer hat das gemerkt?','Er misst, wie viel Licht auf das Handy fällt.'],['Vibrationsmotor','Das Handy brummt am Tisch. Wer macht das?','Ein kleiner Motor bewegt ein Gewicht hin und her.'],['Kamera','Wer macht aus Licht ein Bild?','Eine Linse und ein Chip mit Millionen kleiner Lichtsensoren.'],['Lautsprecher','Wer macht aus Strom Schall?','Ein kleiner Elektromagnet bewegt eine Membran.']];
+  const P=[[200,76],[180,146],[200,104],[148,232],[178,26],[212,222],[146,38],[180,232]],T=[[250,80,'start'],[110,150,'end'],[250,112,'start'],[110,214,'end'],[250,30,'start'],[250,206,'start'],[110,42,'end'],[250,238,'start']];
+  puWerk(box,{h:258,S:{i:0,z:{},f:null},klick(S,k){if(S.i>7)return;k=+k;if(k===S.i){S.z[k]=1;S.f=[1,k];S.i++}else S.f=[0,k]},knopf:[['↺ Von vorne',S=>{S.i=0;S.z={};S.f=null}]],mal(S){let s=phRe(118,4,124,250,'#2c3e50',' rx="18" stroke="#111" stroke-width="2"')+phRe(125,11,110,236,'#1e6b4f',' rx="12"')+[0,1,2,3].map(i=>puPa(`M${132+i*6} ${90+i*5} V${198-i*4} H${170+i*10}`,0,'#58b892',1.3)).join('');
+      const Z=[(x,y)=>phRe(x-13,y-10,26,20,'#222',' rx="2" stroke="#ccc" stroke-width="1.2"')+phPf(x,y-6,x,y+7,'#2ecc71',2.4),(x,y)=>phRe(x-42,y-26,84,62,'#bfc9ca',' rx="5" stroke="#333" stroke-width="2"')+puTx(x,y+10,'3,8 V',{s:14}),(x,y)=>phRe(x-13,y-10,26,20,'#222',' rx="2" stroke="#ccc" stroke-width="1.2"')+phNS(x,y,20,7,-60),(x,y)=>puKr(x,y,7,'#d5d8dc','#333',1.6)+puKr(x,y,2,'#333'),(x,y)=>puKr(x,y,6,'#f9e79f','#333',1.6),(x,y)=>phRe(x-13,y-12,26,18,'#e59866',' rx="8" stroke="#333" stroke-width="1.8"')+puPa(`M${x-5} ${y-3} A5 5 0 0 1 ${x+5} ${y-3} Z`,'#6e2c00'),(x,y)=>phRe(x-16,y-16,32,32,'#111',' rx="8" stroke="#ccc" stroke-width="1.6"')+puKr(x,y,10,'#34495e','#85929e',2)+puKr(x-3,y-3,2.6,'#fff'),(x,y)=>phRe(x-17,y-7,34,14,'#7f8c8d',' rx="5" stroke="#333" stroke-width="1.6"')+[-9,-3,3,9].map(d=>svgL(x+d,y-4,x+d,y+4,'#222',2)).join('')];
+      D.forEach((d,i)=>{const[x,y]=P[i],an=S.z[i],r=i===1?0:22;s+=puKl(i,an?d[0]:'Bauteil '+(i+1),(r?`<rect x="${x-r+4}" y="${y-14}" width="${2*r-8}" height="28" fill="transparent"/>`:'')+Z[i](x,y)+(S.f&&S.f[1]===i?i===1?`<rect x="134" y="116" width="92" height="70" rx="7" fill="none" stroke="${S.f[0]?'#2ecc71':'#e74c3c'}" stroke-width="3.4"/>`:puKr(x,y,i===6?20:17,'none',S.f[0]?'#2ecc71':'#e74c3c',3.4):''),!!an);if(an){const[a,b,c]=T[i],n=d[0].replace('­','');const W=n.length>12?n.startsWith('Magnet')?['Magnetfeld-','sensor']:n.startsWith('Hell')?['Helligkeits-','sensor']:['Vibrations-','motor']:[n];s+=svgL(c==='end'?114:246,b-4,x+(i===1?-42:0),i===1?y+4:y,'#f39c12',1.8)+W.map((q,j)=>puTx(a,b+j*14,q,{s:13,a:c})).join('')}});return[s,`Handy von innen, ${Object.keys(S.z).length} von 8 Bauteilen gefunden.`]},
+    text(S){const f=S.f,v=f?(f[0]?'✓ '+D[f[1]][0]+': '+D[f[1]][2]:'Das war es nicht. Such weiter.'):'Tipp auf ein Bauteil.';return S.i>7?['Alle acht gefunden!',v]:[`${S.i+1} von 8: `+D[S.i][1],v]}})}};
+ANIM.pukauf={unter:'Zwei Kühlschränke. Grau ist der Kaufpreis, orange kommt Jahr für Jahr der Strom dazu.',foto:{sl:[.75],neben:true,t:'Nach 4 Jahren haben beide gleich viel gekostet. Danach ist B günstiger.'},init(box){
+  puWerk(box,{h:190,S:{j:0},reg:[['j','Jahre',0,8,1,v=>v===1?'1 Jahr':v+' Jahre']],mal(S){const K=[['A',200,50],['B',320,20]],X=e=>44+e*.5;let s='';K.forEach(([n,p,j],i)=>{const y=34+i*66,g=p+j*S.j;s+=phRe(6,y-6,28,40,'#ecf0f1',' rx="3" stroke="#333" stroke-width="2"')+svgL(6,y+8,34,y+8,'#333',1.6)+puTx(20,y+28,n,{s:15})+phRe(44,y,p*.5,28,'#95a5a6')+puTx(44+p*.25,y+19,p+' €',{s:14,c:'#1b2631'})+phRe(X(p),y,j*S.j*.5,28,'#f39c12')+[...Array(S.j).keys()].map(q=>svgL(X(p+j*q),y,X(p+j*q),y+28,'#fff',1.6)).join('')+puTx(44,y-8,`Kaufpreis ${p} €, Strom ${j} € im Jahr`,{s:13,a:'start',b:0})+puTx(Math.min(X(g)+6,308),y+19,g+' €',{s:15.5,a:'start',c:PU_Q})});return[s+svgL(44,164,350,164,'#777',1.4)+[0,100,200,300,400,500,600].map(e=>svgL(X(e),164,X(e),169,'#777',1.4)+puTx(e===600?358:X(e),183,e+(e===600?' €':''),{s:12.5,b:0,a:e===600?'end':'middle'})).join(''),`Nach ${S.j} Jahren: A ${200+50*S.j} Euro, B ${320+20*S.j} Euro.`]},
+    text(S){const a=200+50*S.j,b=320+20*S.j;return!S.j?['A ist beim Kaufen billiger','Ab wann ist B die bessere Wahl? Schätz zuerst.']:a<b?[`A ist noch um ${b-a} € günstiger`,'Schieb weiter.']:a===b?['Nach 4 Jahren: genau gleich viel','Ein Kühlschrank läuft oft 15 Jahre.']:[`B ist jetzt um ${a-b} € günstiger`,'Und er braucht weniger Strom, das hilft auch dem Klima.']}})}};
 
 /* ---------- 3. Klasse: Stromkreis (3.8 bis 3.10) ---------- */
 /* Schaltzeichen, Mitte (x | y), waagrecht in der Leitung */
