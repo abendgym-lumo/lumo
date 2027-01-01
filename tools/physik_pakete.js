@@ -703,6 +703,57 @@
   ]
  },
  {
+  "id": "pk-pu3-tempo",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Ort, Tempo, Geschwindigkeit",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Ort, Tempo, Geschwindigkeit“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-te-pk-rang-zuord",
+   "pu3-te-pk-bim-tab",
+   "pu3-te-pk-bezug-mc",
+   "pu3-te-pk-story-mc",
+   "pu3-te-pk-schnecke-tab",
+   "pu3-te-pk-mittel-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-darstellen",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Bewegungen darstellen",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Bewegungen darstellen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-da-pk-zuord",
+   "pu3-da-pk-karte-mc",
+   "pu3-da-pk-tab",
+   "pu3-da-pk-luecke",
+   "pu3-da-pk-ringel-mc",
+   "pu3-da-pk-zwei-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-aendern",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was Geschwindigkeit ändert",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Was Geschwindigkeit ändert“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-ae-pk-ein",
+   "pu3-ae-pk-curling-mc",
+   "pu3-ae-pk-luecke",
+   "pu3-ae-pk-hund-mc",
+   "pu3-ae-pk-tab",
+   "pu3-ae-pk-sonde-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-stromkreis",
   "sek": 1,
   "m": 3,

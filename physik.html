@@ -3621,6 +3621,176 @@ const BANK=[
  opts:['Physik im Wortsinn: Kohlenstoff, Sauerstoff, Calcium und Eisen in unserem Körper entstanden durch Fusion in Sternen und wurden bei Supernovae ins All verteilt. Nur Wasserstoff stammt direkt aus dem Urknall.','Nur Poesie: Alle Elemente entstanden auf der Erde.','Nur das Gold stammt aus Sternen, der Rest aus dem Urknall.','Alle Elemente entstanden beim Urknall in heutiger Menge.'],
  fb:['','Auf der Erde entstehen keine neuen Elemente (außer in Reaktoren und Beschleunigern).','Alles schwerer als Helium stammt aus Sternen; Gold und Uran aus Supernovae und Neutronenstern-Kollisionen.','Der Urknall lieferte fast nur Wasserstoff und Helium.'],
  hint:'Woher kommt der Kohlenstoff?',lsg:'Physik: Die Atome unseres Körpers waren einmal in einem Stern, der vor der Sonne gelebt hat und gestorben ist.'},
+/* ===== Physik 3. Klasse, Bewegungen (3.1 bis 3.3), ab 01.01.2027. Aufbau wie physik_u3_strom.js ===== */
+/* --- 3.1 Ort, Tempo, Geschwindigkeit --- */
+{id:'pu3-te-groesser-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Wer ist schneller?',text:'Lena läuft 60 m in 10 s. Ali läuft 60 m in 12 s. Wer ist schneller?',
+ opts:['Lena, sie braucht für denselben Weg weniger Zeit.','Ali, er hat die größere Zahl.','Beide gleich, der Weg ist gleich lang.','Das kann man ohne Diagramm nicht sagen.'],
+ fb:['','Die größere Zahl ist hier die Zeit. Mehr Zeit für denselben Weg heißt langsamer.','Der Weg ist gleich, die Zeit aber nicht.','Weg und Zeit genügen.'],
+ hint:'Der Weg ist gleich. Worauf kommt es dann an?',lsg:'Gleicher Weg, weniger Zeit: Lena ist schneller.'},
+{id:'pu3-te-tempo-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Tempo im Kopf',text:'Wie viele Meter sind es in jeder Sekunde?',
+ tab:[['','Weg','Zeit','Tempo in m/s'],['Spazieren','10 m','10 s','?1'],['Rad','30 m','5 s','?6'],['Bim','100 m','10 s','?10'],['Wanderfalke','160 m','2 s','?80']],gen:0.01,fol:{},
+ fe:{1:[['150','Teilen, nicht mal nehmen: 30 m auf 5 Sekunden aufteilen.']],3:[['320','Teilen, nicht mal nehmen: 160 m auf 2 Sekunden aufteilen.']]},
+ hint:'Tempo = Weg : Zeit',hilf:['Rad: 30 m auf 5 Sekunden aufteilen.'],lsg:'10 : 10 = 1; 30 : 5 = 6; 100 : 10 = 10; 160 : 2 = 80.'},
+{id:'pu3-te-einheit-zuord',typ:'zuord',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Was passt ungefähr?',text:'Ordne jedem Tempo etwas Passendes zu.',
+ paare:[['5 km/h','Fußgängerin'],['20 km/h','Fahrrad'],['50 km/h','Auto im Ort'],['900 km/h','Verkehrsflugzeug']],
+ hint:'1 m/s sind 3,6 km/h. Wie schnell gehst du?',lsg:'Fußgängerin 5 km/h, Fahrrad 20 km/h, Auto im Ort 50 km/h, Flugzeug 900 km/h.'},
+{id:'pu3-te-diagramm-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Der Weg zum Bäcker',text:'Das Diagramm zeigt, wie weit Jana von zu Hause weg ist. Lies ab.',
+ graph:{x:'t in min',y:'s in m',xmax:12,ymax:400,xstep:2,ystep:100,kurven:[{p:[[0,0],[4,400],[6,400],[12,0]],farbe:'#8e44ad'}]},
+ tab:[['Frage','Wert'],['Wie weit ist der Bäcker weg? (in m)','?400'],['Wie lange ist sie beim Bäcker? (in min)','?2'],['Wie lange dauert der Heimweg? (in min)','?6']],gen:0.1,fol:{},
+ fe:{1:[['6','Bei 6 min geht sie wieder los. Angekommen ist sie bei 4 min.']],2:[['12','Bei 12 min ist sie zu Hause. Losgegangen ist sie bei 6 min.']]},
+ hint:'Waagrecht heißt: Der Weg ändert sich nicht.',lsg:'Der Bäcker ist 400 m weit weg. Von 4 min bis 6 min ist sie dort: 2 min. Heimweg von 6 min bis 12 min: 6 min.'},
+{id:'pu3-te-linie-luecke',typ:'luecke',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Linien lesen',text:'Im Weg-Zeit-Diagramm steht nach rechts die {{Zeit|Strecke|Richtung}}. Eine steile Linie heißt {{schnell|langsam|bergauf}}. Eine waagrechte Linie heißt: Das Ding {{steht|fährt gleichmäßig|fährt zurück}}. Geht die Linie nach unten, kommt es {{zum Start zurück|einen Berg hinunter|langsamer voran}}.',
+ hint:'Erzähl die Geschichte laut: „Nach 2 Minuten ist es … Meter weit.“',lsg:'Zeit; schnell; steht; zum Start zurück.'},
+{id:'pu3-te-schnitt-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Zwei Linien',text:'Paul (blau) und Sara (orange) gehen denselben Weg. Was stimmt?',
+ graph:{x:'t in min',y:'s in m',xmax:8,ymax:400,xstep:2,ystep:100,kurven:[{p:[[0,0],[8,400]],farbe:'#1f4e9e'},{p:[[2,0],[6,400]],farbe:'#d35400'}]},
+ opts:['Sara startet 2 min später und holt Paul ein.','Sara und Paul starten gleichzeitig.','Paul ist schneller als Sara.','Ihre Wege kreuzen sich nur auf der Landkarte.'],
+ fb:['','Wo beginnt die orange Linie?','Welche Linie ist steiler?','Der Schnittpunkt heißt: gleiche Zeit, gleicher Weg. Sie treffen einander wirklich.'],
+ hint:'Schau, wo jede Linie beginnt und welche steiler ist.',lsg:'Sara startet bei 2 min, ihre Linie ist steiler. Beim Schnittpunkt (4 min, 200 m) holt sie Paul ein.'},
+{id:'pu3-te-st-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Was heißt 8 m/s?',text:'Ein Hund läuft mit 8 m/s. Was heißt das?',
+ opts:['Er schafft in jeder Sekunde 8 m.','Er braucht für 1 m genau 8 s.','Er läuft 8 s lang.','Er hat 8 m zurückgelegt.'],
+ fb:['','Umgekehrt: 8 Meter in einer Sekunde.','Wie lange er läuft, sagt das Tempo nicht.','Wie weit er gelaufen ist, sagt das Tempo nicht.'],
+ hint:'Lies die Einheit laut vor: Meter pro Sekunde.',lsg:'8 m/s heißt: 8 Meter in jeder Sekunde.'},
+{id:'pu3-te-st-story-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Die passende Geschichte',text:'Welche Geschichte passt zum Diagramm?',
+ graph:{x:'t in min',y:'s in m',xmax:10,ymax:500,xstep:2,ystep:100,kurven:[{p:[[0,0],[2,300],[6,300],[10,500]],farbe:'#8e44ad'}]},
+ opts:['Zuerst laufen, dann auf jemanden warten, dann gehen.','Zuerst gehen, dann warten, dann laufen.','Zuerst bergauf, dann eben, dann wieder bergauf.','Zuerst laufen, dann langsam gehen, dann stehen.'],
+ fb:['','Welches Stück ist steiler, das erste oder das letzte?','Nach oben steht der Weg, nicht die Höhe.','Waagrecht heißt stehen. Wo ist die Linie waagrecht?'],
+ hint:'Steil heißt schnell, waagrecht heißt stehen.',lsg:'Steil (laufen), waagrecht (warten), flacher (gehen).'},
+{id:'pu3-te-st-tacho-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Hin und zurück',text:'Ein Moped fährt in einer Stunde 30 km. Was weißt du dann sicher?',
+ opts:['Im Durchschnitt war es mit 30 km/h unterwegs.','Der Tacho hat die ganze Zeit 30 km/h gezeigt.','Es war nie schneller als 30 km/h.','Es hat nie angehalten.'],
+ fb:['','Es kann auch einmal schneller und einmal langsamer gewesen sein.','Bei einer roten Ampel stand es. Dann musste es woanders schneller sein.','Das weiß man nicht. Es kann gestanden sein und danach schneller gefahren.'],
+ hint:'Ganzer Weg durch ganze Zeit ist nur ein Durchschnitt.',lsg:'30 km in 1 h ist das durchschnittliche Tempo. Dazwischen kann der Tacho alles Mögliche gezeigt haben.'},
+/* Paket 3.1 */
+{id:'pu3-te-pk-rang-zuord',typ:'zuord',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Tiere beim Wettlauf',text:'Wie weit kommen die Tiere in einer Sekunde?',
+ paare:[['Schnecke','1 mm'],['Katze, sie schleicht','50 cm'],['Hase auf der Flucht','18 m'],['Gepard bei der Jagd','30 m']],
+ hint:'Beginne mit dem langsamsten und dem schnellsten Tier.',lsg:'Schnecke 1 mm, schleichende Katze 50 cm, Hase 18 m, Gepard 30 m.'},
+{id:'pu3-te-pk-bim-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Unterwegs in der Stadt',text:'Ergänze die Tabelle im Kopf.',
+ tab:[['','Tempo','Zeit','Weg'],['Bus','10 m/s','6 s','?60 m'],['Rad','5 m/s','20 s','?100 m'],['zu Fuß','1 m/s','?50 s','50 m']],gen:0.1,fol:{},
+ hint:'Das Rad schafft in jeder Sekunde 5 m. Wie viel in 20 s?',lsg:'10 · 6 = 60 m; 5 · 20 = 100 m; 50 m mit 1 m/s dauern 50 s.'},
+{id:'pu3-te-pk-bezug-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Auf der Rolltreppe',text:'Du stehst still auf einer Rolltreppe, die nach oben fährt. Was stimmt?',
+ opts:['Für jemanden, der unten steht, bewegst du dich. Für die Person auf der Stufe neben dir nicht.','Du bewegst dich nicht, denn du machst keinen Schritt.','Du bewegst dich für alle gleich.','Nur die Rolltreppe bewegt sich, du nicht.'],
+ fb:['','Im Vergleich zum Boden kommst du aber weiter.','Wer mitfährt, sieht dich immer an derselben Stelle.','Du fährst ja mit ihr mit.'],
+ hint:'Womit vergleichst du?',lsg:'Ob sich etwas bewegt, hängt davon ab, womit man vergleicht.'},
+{id:'pu3-te-pk-story-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Der Aufzug',text:'Das Diagramm zeigt, in welcher Höhe ein Aufzug ist. Was macht er zwischen 10 s und 20 s?',
+ graph:{x:'t in s',y:'Höhe in m',xmax:30,ymax:12,xstep:5,ystep:3,kurven:[{p:[[0,0],[10,9],[20,9],[30,3]],farbe:'#1f4e9e'}]},
+ opts:['Er steht in einer Höhe von 9 m.','Er fährt gleichmäßig nach oben.','Er fährt waagrecht weiter.','Er fährt nach unten.'],
+ fb:['','Dann müsste die Linie steigen.','Ein Aufzug fährt nicht waagrecht. Die Linie zeigt die Höhe zu jeder Zeit.','Nach unten fährt er erst ab 20 s.'],
+ hint:'Wie hoch ist er bei 10 s, wie hoch bei 20 s?',lsg:'Die Höhe bleibt bei 9 m, er steht.'},
+{id:'pu3-te-pk-schnecke-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Schneckenpost',text:'Eine Weinbergschnecke kriecht 6 cm in einer Minute.',
+ tab:[['Frage','Wert'],['Weg in 10 min (in cm)','?60'],['Weg in 1 h (in cm)','?360'],['Zeit für einen 30 cm breiten Weg (in min)','?5']],gen:0.01,fol:{},
+ hint:'1 Stunde hat 60 Minuten.',lsg:'6 · 10 = 60 cm; 6 · 60 = 360 cm; 30 : 6 = 5 min.'},
+{id:'pu3-te-pk-mittel-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Lohnt sich das Rasen?',text:'Ein Weg ist 10 km lang. Frau Huber fährt mit 50 km/h und braucht 12 min. Herr Maier fährt mit verbotenen 60 km/h. Wie viel Zeit spart er?',
+ opts:['2 min','6 min','10 min','gar keine'],
+ fb:['','So viel wäre es bei doppeltem Tempo.','Das ist der Unterschied der Geschwindigkeiten in km/h, nicht die Zeit.','Ein wenig schneller ist er schon. 60 km/h heißt: 1 km in jeder Minute.'],
+ hint:'60 km/h heißt: 60 km in 60 min. Wie lange dauert dann 1 km?',hilf:['Mit 60 km/h braucht man für 1 km genau 1 min.'],lsg:'Mit 60 km/h dauert 1 km eine Minute, 10 km also 10 min. Er spart nur 2 min und braucht dafür einen viel längeren Bremsweg.'},
+/* --- 3.2 Bewegungen darstellen --- */
+{id:'pu3-da-was-ein',typ:'einordnen',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Tempo oder Geschwindigkeit?',text:'Ist nur das Tempo angegeben oder auch die Richtung?',
+ felder:[{t:'nur Tempo'},{t:'Geschwindigkeit'}],karten:[['50 km/h','nur Tempo'],['20 m/s nach Westen','Geschwindigkeit'],['5 m/s nach oben','Geschwindigkeit'],['schnell wie der Wind','nur Tempo'],['80 km/h Richtung Linz','Geschwindigkeit'],['3 m in jeder Sekunde','nur Tempo']],
+ hint:'Weißt du auch, wohin?',lsg:'Geschwindigkeit: nach Westen, nach oben, Richtung Linz. Beim Rest fehlt die Richtung.'},
+{id:'pu3-da-spur-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Der Ball im Gras',text:'Ein Ball rollt im hohen Gras aus. Jede Sekunde wird ein Punkt gezeichnet. Wie sieht die Spur aus?',
+ opts:['Die Abstände werden immer kleiner.','Die Abstände werden immer größer.','Alle Abstände sind gleich.','Man sieht nur einen einzigen Punkt.'],
+ fb:['','Dann würde er immer schneller.','Dann würde er gleich schnell weiterrollen.','Nur wenn er von Anfang an liegt.'],
+ hint:'Wird der Ball schneller oder langsamer?',lsg:'Er wird langsamer, also schafft er in jeder Sekunde weniger Weg.'},
+{id:'pu3-da-drohne-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Flugplan',text:'Eine Drohne fliegt zuerst 4 s lang mit 10 m/s nach Norden und dann 3 s lang mit 10 m/s nach Osten.',
+ tab:[['Frage','Wert'],['Wie weit ist sie nach Norden geflogen? (in m)','?40'],['Wie weit ist sie nach Osten geflogen? (in m)','?30'],['Wie lang ist die ganze Flugstrecke? (in m)','?70']],gen:0.1,fol:{},
+ hint:'10 m/s heißt: 10 m in jeder Sekunde.',lsg:'4 · 10 = 40 m, 3 · 10 = 30 m, zusammen 70 m.'},
+{id:'pu3-da-kurve-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Im Kreisverkehr',text:'Ein Auto fährt mit gleichbleibenden 20 km/h im Kreisverkehr. Was stimmt?',
+ opts:['Das Tempo bleibt gleich, die Geschwindigkeit ändert sich.','Tempo und Geschwindigkeit bleiben gleich.','Das Tempo ändert sich, die Geschwindigkeit bleibt gleich.','Beides ändert sich.'],
+ fb:['','Wohin zeigt das Auto nach einer halben Runde?','Der Tacho zeigt das Tempo. Er zeigt immer 20 km/h.','Der Tacho zeigt das Tempo. Er zeigt immer 20 km/h.'],
+ hint:'Zur Geschwindigkeit gehört auch die Richtung.',lsg:'Der Tacho bleibt auf 20 km/h. Die Richtung ändert sich dauernd, also auch die Geschwindigkeit.'},
+{id:'pu3-da-pfeil-luecke',typ:'luecke',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Pfeile zeichnen',text:'Die Geschwindigkeit zeichnet man als Pfeil. Seine Länge zeigt das {{Tempo|Gewicht|Ziel}}, seine Spitze die {{Richtung|Zeit|Strecke}}. Fährt ein Auto doppelt so schnell, ist der Pfeil {{doppelt so lang|halb so lang|doppelt so dick}}. Bei einem stehenden Auto gibt es {{keinen Pfeil|einen Pfeil nach unten|einen langen Pfeil}}.',
+ hint:'Denk an die Drohne.',lsg:'Tempo; Richtung; doppelt so lang; keinen Pfeil.'},
+{id:'pu3-da-weg-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Eine Punktspur auswerten',text:'Ein Wagen rollt eine Rampe hinunter. Jede Sekunde wird gemessen, wie weit er insgesamt gekommen ist: nach 1 s 10 cm, nach 2 s 40 cm, nach 3 s 90 cm.',
+ tab:[['Abschnitt','Weg in cm'],['1. Sekunde','?10'],['2. Sekunde','?30'],['3. Sekunde','?50']],gen:0.1,fol:{},
+ fe:{1:[['40','40 cm ist der ganze Weg vom Start. Wie viel ist in der 2. Sekunde dazugekommen?']],2:[['90','90 cm ist der ganze Weg vom Start. Wie viel ist in der 3. Sekunde dazugekommen?']]},
+ hint:'Wie viel ist in dieser Sekunde dazugekommen?',lsg:'10 cm, dann 40 − 10 = 30 cm, dann 90 − 40 = 50 cm. Er wird immer schneller.'},
+{id:'pu3-da-st-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Was ist Geschwindigkeit?',text:'Welche Angabe beschreibt eine Geschwindigkeit vollständig?',
+ opts:['30 m/s nach Süden','30 m/s','Richtung Süden','30 m in Richtung Süden'],
+ fb:['','Wohin?','Wie schnell?','Das ist ein Weg. Es fehlt, wie lange man dafür braucht.'],
+ hint:'Wie schnell und wohin?',lsg:'Tempo und Richtung: 30 m/s nach Süden.'},
+{id:'pu3-da-st-spur-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Zwei Spuren',text:'Zwei Autos hinterlassen jede Sekunde einen Punkt. Die Spur von A hat 10 Punkte mit je 5 m Abstand, die Spur von B hat 4 Punkte mit je 20 m Abstand. Was stimmt?',
+ opts:['B ist schneller, A war länger unterwegs.','A ist schneller, denn A hat mehr Punkte.','Beide sind gleich schnell.','B ist langsamer, denn B hat weniger Punkte.'],
+ fb:['','Mehr Punkte heißt nur: mehr Sekunden unterwegs.','Vergleiche den Weg in einer Sekunde.','Die Zahl der Punkte zeigt die Dauer. Das Tempo zeigt der Abstand.'],
+ hint:'Was zeigt der Abstand, was zeigt die Anzahl?',lsg:'Abstand = Weg in einer Sekunde: A 5 m/s, B 20 m/s.'},
+{id:'pu3-da-st-wind-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Drohne im Wind',text:'Eine Drohne fliegt mit 10 m/s nach Norden. Gleichzeitig bläst der Wind sie mit 3 m/s nach Osten. Wohin bewegt sie sich über dem Boden?',
+ opts:['schräg, vor allem nach Norden und ein wenig nach Osten','genau nach Norden','genau nach Osten','schräg, vor allem nach Osten und ein wenig nach Norden'],
+ fb:['','Der Wind trägt sie dabei zur Seite.','Sie fliegt ja auch selbst.','Welcher der beiden Pfeile ist länger?'],
+ hint:'Zeichne beide Pfeile, den zweiten an die Spitze des ersten.',lsg:'In jeder Sekunde kommt sie 10 m nach Norden und 3 m nach Osten: schräg, aber vor allem nach Norden.'},
+/* Paket 3.2 */
+{id:'pu3-da-pk-zuord',typ:'zuord',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Spur und Bewegung',text:'Welche Punktspur gehört zu welcher Bewegung?',
+ paare:[['gleiche Abstände auf einer Geraden','Zug auf freier Strecke'],['Abstände werden größer','Sprinterin nach dem Startschuss'],['Abstände werden kleiner','Auto vor der roten Ampel'],['gleiche Abstände auf einem Kreis','Gondel am Riesenrad']],
+ hint:'Großer Abstand heißt schnell.',lsg:'Zug: gleiche Abstände. Sprinterin: größer. Auto vor der Ampel: kleiner. Riesenrad: gleiche Abstände auf einem Kreis.'},
+{id:'pu3-da-pk-karte-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Gegenverkehr',text:'Zwei Radfahrerinnen fahren mit 15 km/h aufeinander zu. Wie zeichnest du die Geschwindigkeiten?',
+ opts:['zwei gleich lange Pfeile in entgegengesetzte Richtungen','zwei gleich lange Pfeile in dieselbe Richtung','einen langen und einen kurzen Pfeil','gar keine Pfeile, die Geschwindigkeiten heben sich auf'],
+ fb:['','Dann würden sie hintereinander fahren.','Beide haben dasselbe Tempo.','Jede fährt für sich. Da hebt sich nichts auf.'],
+ hint:'Länge = Tempo, Spitze = Richtung.',lsg:'Gleiches Tempo: gleich lang. Aufeinander zu: entgegengesetzte Richtungen.'},
+{id:'pu3-da-pk-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Schrittweise nach Hause',text:'Eine Brieftaube fliegt zuerst 20 s mit 15 m/s, dann 10 s mit 20 m/s.',
+ tab:[['Frage','Wert'],['Weg im ersten Teil (in m)','?300'],['Weg im zweiten Teil (in m)','?200'],['ganzer Weg (in m)','?500'],['ganze Zeit (in s)','?30']],gen:0.1,fol:{},
+ hint:'Weg = Tempo mal Zeit',lsg:'15 · 20 = 300 m; 20 · 10 = 200 m; zusammen 500 m in 30 s.'},
+{id:'pu3-da-pk-luecke',typ:'luecke',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Videobeweis',text:'Beim Schirennen filmt eine Kamera 25 Bilder in jeder {{Sekunde|Minute|Stunde}}. Legt man die Bilder übereinander, sieht man viele Läufer. Im steilen Stück sind die Abstände {{groß|klein|null}}, denn dort ist sie {{schnell|langsam}}. In der Kurve ändert sich vor allem die {{Richtung|Farbe|Masse}} der Geschwindigkeit.',
+ hint:'Das ist eine Punktspur mit Bildern.',lsg:'Sekunde; groß; schnell; Richtung.'},
+{id:'pu3-da-pk-ringel-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Am Ringelspiel',text:'Ein Ringelspiel dreht sich gleichmäßig. Lea sitzt innen, Jan sitzt außen. Wer hat das größere Tempo?',
+ opts:['Jan, denn er legt in derselben Zeit mehr Weg zurück.','Lea, denn ihr Kreis ist kleiner.','Beide gleich, denn sie brauchen für eine Runde gleich lang.','Keiner, sie kommen ja immer wieder zum selben Punkt.'],
+ fb:['','Ein kleinerer Kreis heißt weniger Weg in derselben Zeit.','Die Zeit ist gleich, der Weg aber nicht.','Unterwegs bewegen sie sich die ganze Zeit.'],
+ hint:'Wer hat in einer Runde den längeren Weg?',lsg:'Gleiche Zeit, aber Jan hat den größeren Kreis: mehr Weg, größeres Tempo.'},
+{id:'pu3-da-pk-zwei-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Am Fließband',text:'Ein Förderband läuft mit 1 m/s nach rechts. Ein Käfer krabbelt auf dem Band mit 1 m/s nach links. Was siehst du, wenn du daneben stehst?',
+ opts:['Der Käfer bleibt an derselben Stelle.','Der Käfer bewegt sich mit 2 m/s nach links.','Der Käfer bewegt sich mit 1 m/s nach links.','Der Käfer bewegt sich mit 2 m/s nach rechts.'],
+ fb:['','Das Band trägt ihn in die andere Richtung.','So sähe es jemand, der auf dem Band sitzt.','Dann müsste er auch nach rechts krabbeln.'],
+ hint:'Zeichne zwei Pfeile.',lsg:'Zwei gleich lange Pfeile in entgegengesetzte Richtungen: Für dich bleibt er auf der Stelle, wie auf einem Laufband.'},
+/* --- 3.3 Was Geschwindigkeit ändert --- */
+{id:'pu3-ae-was-zuord',typ:'zuord',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Kraft und Wirkung',text:'Was bewirkt die Kraft?',
+ paare:[['Rückenwind beim Radfahren','schneller'],['Handbremse ziehen','langsamer'],['Seitenwind','andere Richtung'],['gar keine Kraft','nichts ändert sich']],
+ hint:'Aus welcher Richtung wirkt die Kraft?',lsg:'Von hinten schneller, von vorne langsamer, von der Seite andere Richtung, ohne Kraft keine Änderung.'},
+{id:'pu3-ae-elfer-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Die Flanke',text:'Ein Ball rollt von links nach rechts. Eine Spielerin kickt ihn genau in Richtung Tor, quer zur Rollrichtung. Der Ball geht rechts am Tor vorbei. Warum?',
+ opts:['Er behält seine alte Geschwindigkeit nach rechts, der Kick kommt nur dazu.','Sie hat nicht fest genug gekickt, sonst fliegt er genau ins Tor.','Bälle fliegen immer einen Bogen nach rechts.','Der Kick hat die alte Geschwindigkeit gelöscht.'],
+ fb:['','Ein festerer Kick hilft, aber ein wenig nach rechts rollt er immer.','Auch ohne Drall geht er daneben.','Dann wäre er genau zum Tor geflogen.'],
+ hint:'Alte Geschwindigkeit plus Zusatzgeschwindigkeit.',hilf:['Zeichne einen Pfeil nach rechts und daran einen Pfeil zum Tor.'],lsg:'Neu ist alt plus Zusatz: Er fliegt schräg. Die Spielerin muss ein wenig nach links zielen.'},
+{id:'pu3-ae-ohne-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Am Luftkissentisch',text:'Auf einem Luftkissentisch gibt es fast keine Reibung. Eine Scheibe gleitet, niemand berührt sie. Was macht sie?',
+ opts:['Sie gleitet geradeaus gleich schnell weiter.','Sie wird von selbst langsamer, weil nichts mehr schiebt.','Sie wird immer schneller.','Sie bleibt sofort stehen.'],
+ fb:['','Zum Langsamerwerden braucht es eine Kraft, zum Beispiel Reibung.','Zum Schnellerwerden braucht es eine Kraft.','Zum Anhalten braucht es eine Kraft.'],
+ hint:'Ohne Kraft ändert sich …',lsg:'Ohne Einwirkung bleiben Tempo und Richtung gleich.'},
+{id:'pu3-ae-je-luecke',typ:'luecke',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Je mehr, desto …',text:'Je stärker man schiebt, desto {{größer|kleiner}} ist die Zusatzgeschwindigkeit. Je länger man schiebt, desto {{schneller|langsamer}} wird der Wagen. Ein voller Wagen hat mehr {{Masse|Kraft|Tempo}}, er wird bei gleichem Schieben {{weniger schnell|schneller}}.',
+ hint:'Denk an den Einkaufswagen.',lsg:'Größer; schneller; Masse; weniger schnell.'},
+{id:'pu3-ae-matte-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Weich gelandet',text:'Beim Hochsprung landet man auf einer dicken Matte. Warum tut das weniger weh als auf dem Hallenboden?',
+ opts:['Auf der Matte dauert das Abbremsen länger, darum ist die Kraft kleiner.','Auf der Matte ist man beim Aufprall langsamer.','Die Matte macht den Körper leichter.','Auf der Matte wirkt keine Kraft.'],
+ fb:['','Gefallen ist man gleich tief, also kommt man gleich schnell an.','Die Masse bleibt gleich.','Ohne Kraft würde man weiterfallen.'],
+ hint:'Was ist anders: das Tempo beim Ankommen oder die Dauer des Bremsens?',lsg:'Gleiche Änderung der Geschwindigkeit in längerer Zeit: kleinere Kraft. So wirken auch Airbag und Knautschzone.'},
+{id:'pu3-ae-wagen-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Anschieben',text:'Ein leerer Wagen wird durch einen Schub 2 m/s schnell. Wie schnell wird er hier?',
+ tab:[['Was ist anders?','m/s'],['doppelte Kraft','?4'],['dreimal so lang geschoben','?6'],['doppelte Masse','?1'],['doppelte Kraft und doppelte Masse','?2']],gen:0.01,fol:{},
+ fe:{2:[['4','Mehr Masse macht ihn langsamer, nicht schneller.']]},
+ hint:'Doppelte Kraft: doppelte Zusatzgeschwindigkeit. Doppelte Masse: halbe Zusatzgeschwindigkeit.',lsg:'2 · 2 = 4; 2 · 3 = 6; 2 : 2 = 1; verdoppeln und halbieren hebt sich auf: 2.'},
+{id:'pu3-ae-st-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Wozu braucht es eine Kraft?',text:'Wofür braucht man eine Kraft?',
+ opts:['um die Geschwindigkeit zu ändern','um gleich schnell geradeaus weiterzugleiten','nur um etwas schneller zu machen','nur um etwas anzuheben'],
+ fb:['','Dafür braucht es keine Kraft. Auf der Erde muss man nur die Reibung ausgleichen.','Auch zum Bremsen und für Kurven braucht es eine Kraft.','Auch zum Anschieben, Bremsen und Lenken.'],
+ hint:'Schneller, langsamer, andere Richtung.',lsg:'Eine Kraft ändert die Geschwindigkeit: schneller, langsamer oder andere Richtung.'},
+{id:'pu3-ae-st-weltall-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Motor aus',text:'Eine Raumsonde ist weit weg von allen Sternen und Planeten. Ihr Triebwerk wird ausgeschaltet. Was passiert?',
+ opts:['Sie fliegt gleich schnell geradeaus weiter.','Sie wird langsamer und bleibt stehen.','Sie fällt nach unten.','Sie kehrt zur Erde zurück.'],
+ fb:['','Dort gibt es keine Luft und keine Reibung, die sie bremsen könnten.','Weit weg von allen Sternen gibt es kein Unten.','Dafür bräuchte sie eine Kraft in Richtung Erde.'],
+ hint:'Welche Kraft wirkt auf sie?',lsg:'Keine Kraft, keine Änderung: Sie fliegt gleich schnell geradeaus weiter.'},
+{id:'pu3-ae-st-helm-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Nur eine Sache ändern',text:'Du willst herausfinden, ob schwerere Murmeln beim Anblasen weniger abgelenkt werden. Was musst du gleich lassen?',
+ opts:['Tempo und Größe der Murmeln, Stärke und Dauer des Blasens','nur die Farbe der Murmeln','die Masse der Murmeln','gar nichts, Hauptsache es sind viele Versuche'],
+ fb:['','Auf die Farbe kommt es nicht an. Auf anderes schon.','Gerade die Masse willst du ja verändern.','Wenn sich mehreres ändert, weißt du nicht, woran es liegt.'],
+ hint:'Was könnte die Ablenkung noch beeinflussen?',lsg:'Verändert wird nur die Masse. Alles andere, was die Ablenkung beeinflusst, muss gleich bleiben.'},
+/* Paket 3.3 */
+{id:'pu3-ae-pk-ein',typ:'einordnen',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Ändert sich die Geschwindigkeit?',text:'Denk daran: Zur Geschwindigkeit gehört auch die Richtung.',
+ felder:[{t:'ändert sich'},{t:'bleibt gleich'}],karten:[['Der Bus fährt an.','ändert sich'],['Die Bim fährt um die Kurve.','ändert sich','Die Richtung ändert sich.'],['Das Auto fährt auf gerader Straße mit 100 km/h.','bleibt gleich'],['Der Zug bremst.','ändert sich'],['Das Buch liegt am Tisch.','bleibt gleich','Es ruht, und das bleibt so.'],['Der Ball prallt von der Wand ab.','ändert sich']],
+ hint:'Schneller, langsamer oder andere Richtung?',lsg:'Gleich bleibt sie nur beim Auto auf gerader Straße und beim Buch.'},
+{id:'pu3-ae-pk-curling-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'basis',ti:'Eisstockschießen',text:'Warum gleitet ein Eisstock auf Eis viel weiter als auf Asphalt?',
+ opts:['Auf Eis ist die Reibung viel kleiner, er wird kaum gebremst.','Auf Eis ist der Eisstock leichter.','Auf Eis wirkt die Kraft der Hand länger nach.','Auf Eis wird er von selbst schneller.'],
+ fb:['','Seine Masse ist überall gleich.','Nach dem Loslassen wirkt die Hand nicht mehr.','Schneller wird er nach dem Loslassen nicht mehr.'],
+ hint:'Welche Kraft macht ihn langsamer?',lsg:'Nach dem Loslassen ändert nur die Reibung seine Geschwindigkeit. Auf Eis ist sie klein.'},
+{id:'pu3-ae-pk-luecke',typ:'luecke',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Kurve bei Regen',text:'Um eine Kurve zu fahren, braucht das Rad eine Kraft {{von der Seite|von hinten|von oben}}. Sie kommt von der {{Reibung|Batterie|Klingel}} zwischen Reifen und Straße. Auf nassem Laub ist diese Kraft {{kleiner|größer}}. Das Rad rutscht dann {{geradeaus weiter|nach innen|rückwärts}}.',
+ hint:'Was tut ein Körper ohne Kraft?',lsg:'Von der Seite; Reibung; kleiner; geradeaus weiter.'},
+{id:'pu3-ae-pk-hund-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Groß gegen klein',text:'Ein Zwergpudel (5 kg) und ein Bernhardiner (80 kg) laufen gleich schnell auf dich zu. Warum ist der Bernhardiner schwerer aufzuhalten?',
+ opts:['Er hat mehr Masse. Um ihn zu stoppen, braucht man mehr Kraft oder mehr Zeit.','Er ist schneller, weil er schwerer ist.','Er hat vier Beine und daher mehr Reibung.','Auf ihn wirkt von selbst eine Kraft nach vorne.'],
+ fb:['','Beide laufen gleich schnell.','Der Pudel hat auch vier Beine.','Ohne Abstoßen wirkt keine Kraft nach vorne.'],
+ hint:'Je größer die Masse, desto …',lsg:'Gleiche Änderung der Geschwindigkeit bei 16-mal so viel Masse: 16-mal so viel Kraft oder 16-mal so lang.'},
+{id:'pu3-ae-pk-tab',typ:'tabelle',sek:1,m:3,th:'Bewegungen',stufe:'training',ti:'Kugel auf der Bahn',text:'Eine Kugel rollt mit 3 m/s nach rechts. Ein Stoß gibt ihr eine Zusatzgeschwindigkeit in derselben oder in der Gegenrichtung.',
+ tab:[['Zusatz','neue Geschwindigkeit in m/s'],['2 m/s nach rechts','?5'],['1 m/s nach links','?2'],['3 m/s nach links','?0']],gen:0.01,fol:{},
+ hint:'Nach rechts dazuzählen, nach links abziehen.',lsg:'3 + 2 = 5; 3 − 1 = 2; 3 − 3 = 0, sie bleibt stehen.'},
+{id:'pu3-ae-pk-sonde-mc',typ:'mc',sek:1,m:3,th:'Bewegungen',stufe:'knobeln',ti:'Kurs ändern',text:'Eine Raumsonde fliegt geradeaus nach rechts und soll danach schräg nach rechts oben fliegen. In welche Richtung muss das Triebwerk sie kurz drücken?',
+ opts:['nach oben','schräg nach rechts oben, genau in die neue Richtung','nach links','gar nicht, sie lenkt mit Flügeln'],
+ fb:['','Dann würde sie zwar abgelenkt, aber auch viel schneller. Ein Schub quer genügt.','Dann würde sie nur langsamer.','Im Weltall gibt es keine Luft für Flügel.'],
+ hint:'Die alte Geschwindigkeit nach rechts hat sie schon. Was fehlt?',lsg:'Alte Geschwindigkeit nach rechts plus Zusatz nach oben ergibt schräg nach rechts oben.'},
 /* ===== Physik 3. Klasse, Stromkreis (3.8 bis 3.10): Aufgaben zu Lernpfaden und Paketen, ab 01.01.2027 =====
    sek:1, m = Klasse, stufe basis | training | knobeln. hint = Hilfe 1, hilf = weitere Hilfen (gestuft). Kopfrechen-Zahlen, kurze Sätze. */
 /* --- 3.8 Der Stromkreis --- */
@@ -8147,6 +8317,223 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   ]
  },
  {
+  "id": "v-pu3-tempo",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Ort, Tempo, Geschwindigkeit",
+  "beschr": "Ein Wettlauf mit einem Gepard, das eigene Gehtempo messen, m/s und km/h, Weg-Zeit-Diagramme lesen. Mit dem Spiel „Welche Geschichte ist das?“. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 4, 7, 8. Die Umrechnung in km/h (Schritt 5) kann man später nachholen.\n\n| Ablauf | Minuten |\n| Abstimmen, Bewegt sich Mia? | 15 |\n| Wettlauf, Tempo | 20 |\n| Gehtempo messen | 40 |\n| Einheiten | 15 |\n| Diagramm und Geschichten | 35 |\n| Üben | 40 |\n\n**Material je Gruppe:** Maßband, Kreide, Stoppuhr (oder Uhr mit Sekundenzeiger).\n\n**Das glauben viele:** „Das Diagramm zeigt die Straße.“ Eine fallende Linie wird als bergab gelesen. Hilfreich: die Geschichte immer mit „Nach 2 Minuten ist Mia … Meter weit“ erzählen.\n\n**Hintergrund:** „Tempo“ meint nur den Betrag, „Geschwindigkeit“ Betrag und Richtung. Diese Unterscheidung verlangt der Lehrplan, sie kommt im nächsten Lernpfad. Im Alltag verwendet man beide Wörter gleich.\n\n**Fächer verbinden:** Mathematik (direkte Proportionalität, Diagramme), Bewegung und Sport.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf dem Tacho steht 50 km/h. Das Auto ist aber erst vor zwei Minuten losgefahren. Kann das stimmen?**\n\n| | Meine Vermu­tung |\n| A | Nein. Für 50 km/h muss man eine ganze Stunde fahren. |\n| B | Nein. In zwei Minuten kommt man nur 2 km weit. |\n| C | Ja. Würde es eine Stunde lang so weiterfahren, käme es 50 km weit. |\n| D | Ja, aber nur, wenn es bergab geht. |\n\nSchreib deinen Buchstaben ins Heft. Am Ende schauen wir nach."
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegt sich Mia?",
+    "text": "**Mia sitzt im fahrenden Zug und liest. Bewegt sie sich?** Stimmt zuerst ab.\n\n[[Animation zugblick]]\n\n[[Klick]]\n\n| Wer schaut? | Bewegt sich Mia? |\n| ihr Sitznachbar | [[+]] nein |\n| Tom am Bahnsteig | [[+]] ja |\n\n[[Klick]]\n\n> Ob sich etwas bewegt, hängt davon ab, **womit man vergleicht**.\n> Im Alltag vergleichen wir mit dem **Boden**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wer ist schneller?",
+    "text": "**Mia geht, ein Rad, ein Auto und ein Gepard starten gleichzeitig.** Wie weit kommt jeder in 3 Sekunden? Schätz zuerst und schreib es auf.\n\n[[Animation purennen]]\n\n[[Klick]]\n\nAlle hatten gleich lang Zeit. Wer schneller ist, schafft **mehr Weg in derselben Zeit**.\n\n[[Klick]]\n\n| | in 3 s | in 1 s |\n| Mia | 3 m | [[+]] 1 m |\n| Rad | 15 m | [[+]] 5 m |\n| Auto im Ort | 42 m | [[+]] 14 m |\n| Gepard | 90 m | [[+]] 30 m |\n\n[[Klick]]\n\n> Das **Tempo** sagt, wie viel Weg man in jeder Sekunde (oder in jeder Stunde) schafft.\n> ~ Tempo = [[Weg | Zeit]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Miss dein Gehtempo",
+    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal? [[+]] Man drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
+   },
+   {
+    "typ": "text",
+    "titel": "Meter pro Sekunde und Kilometer pro Stunde",
+    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Sprint eines Weltklasseläufers | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 (gerundet) |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-te-groesser-mc",
+     "pu3-te-tempo-tab",
+     "pu3-te-einheit-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Diagramm zeichnet sich selbst",
+    "text": "**Mia fährt immer gleich schnell mit dem E-Scooter. Wie sieht ihre Fahrt im Diagramm aus?** Zeig mit dem Finger in die Luft, bevor du startest.\n\n[[Animation gleichst]]\n\n[[Klick]]\n\nIn jeder Sekunde kommt gleich viel Weg dazu. Darum entsteht eine **gerade Linie**.\n\n[[Klick]]\n\n> Im **Weg-Zeit-Diagramm** steht nach rechts die Zeit und nach oben der Weg.\n> Je **steiler** die Linie, desto **schneller**. Eine **waagrechte** Linie heißt: Es steht."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Geschichte ist das?",
+    "text": "**Sechs Diagramme, sechs kleine Geschichten.** Entscheide zuerst, dann drück.\n\n[[Animation pugesch]]\n\n[[Klick]]\n\n**Im Heft:** Zeichne deinen Schulweg als Weg-Zeit-Diagramm. Wo gehst du, wo wartest du, wo fährst du? Tauscht die Hefte und erzählt die Geschichte des anderen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-te-diagramm-tab",
+     "pu3-te-linie-luecke",
+     "pu3-te-schnitt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Bewegung | immer im Vergleich zu etwas, meist zum Boden |\n> | Tempo | Weg durch Zeit |\n> | Einheiten | 1 m/s = 3,6 km/h |\n> | Weg-Zeit-Diagramm | steil = schnell, waagrecht = steht |\n\n**Rückblick:** Am Anfang war C richtig. 50 km/h sagt, wie schnell das Auto **jetzt** ist, nicht wie lange es schon fährt. In zwei Minuten kommt es dabei keine 2 km weit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-te-st-mc",
+     "pu3-te-st-story-mc",
+     "pu3-te-st-tacho-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-darstellen",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Bewegungen darstellen",
+  "beschr": "Mit der Drohne ein Paket liefern, Tempo und Geschwindigkeit unterscheiden, Punktspuren lesen und selbst machen. Mit dem Spiel „Drohnenpost“. Etwa 180 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drohnenpost, Tempo und Geschwin­digkeit | 20 |\n| Punktspuren | 15 |\n| Eigene Punktspur | 45 |\n| Zug im Kreis | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Ball oder Spielzeugauto, schiefes Brett, Kreide, Maßband. Oder ein Tablet der Schule (Aufnahme mit Einzelbildern), ein Blatt Folie, Folienstift.\n\n**Das glauben viele:** „Mehr Punkte heißt schneller.“ Mehr Punkte heißt nur: länger unterwegs. Auf den Abstand achten.\n\n**Hintergrund:** Der Lehrplan verlangt zweidimensionale Bewegungen und digitale Werkzeuge. Für die Videoauswertung gibt es freie Programme. Die Variante mit Kreide und Klatschen zeigt dasselbe Prinzip und geht ohne Gerät.\n\n**Berufe:** Lotsendienst in der Flugsicherung, Drohnenvermessung, Spieleentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei Motorräder fahren auf einer langen Straße aneinander vorbei. Beide Tachos zeigen 80 km/h. Haben sie dieselbe Geschwindigkeit?**\n\n| | Meine Vermu­tung |\n| A | Ja, beide Tachos zeigen dasselbe. |\n| B | Nein, sie fahren in verschiedene Richtungen. |\n| C | Das kommt auf die Farbe der Motorräder an. |\n| D | Nein, das schwerere ist schneller. |\n\nSchreib deinen Buchstaben ins Heft und begründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Drohnenpost",
+    "text": "**Die Drohne soll ein Paket zum roten Haus bringen.** Du hast zwei Möglichkeiten: Wohin soll sie fliegen? Wie schnell?\n\n[[Animation pudrohne]]\n\n[[Klick]]\n\nNur „schnell“ genügt nicht. Man muss auch die **Richtung** sagen.\n\n[[Klick]]\n\n> **Tempo:** wie schnell (zum Beispiel 10 m/s).\n> **Geschwindigkeit:** wie schnell **und wohin** (zum Beispiel 10 m/s nach Norden).\n> Man zeichnet sie als **Pfeil**: Länge = Tempo, Spitze = Richtung."
+   },
+   {
+    "typ": "text",
+    "titel": "Punktspuren lesen",
+    "text": "**Die Drohne hat jede Sekunde einen Punkt hinterlassen.** Was verraten solche Punkte? Fünf Spuren, entscheide zuerst.\n\n[[Animation pustrobo]]\n\n[[Klick]]\n\n| Die Punkte | Die Bewegung |\n| gleicher Abstand | [[+]] immer gleich schnell |\n| Abstand wird größer | [[+]] immer schneller |\n| Abstand wird kleiner | [[+]] immer langsamer |\n| auf einer Kurve | [[+]] Die Richtung ändert sich. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Mach deine eigene Punktspur",
+    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| Mit Kreide | Mit einem Gerät der Schule |\n| Jemand klatscht jede Sekunde. | Ball von der Seite filmen. |\n| Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiterschalten. |\n| | Die Stellen auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?** [[+]] Auf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-da-was-ein",
+     "pu3-da-spur-mc",
+     "pu3-da-drohne-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Pfeile auf der Bahn",
+    "text": "**Ein Spielzeugzug fährt im Kreis, der Tacho zeigt immer dasselbe.** Wie sehen die Pfeile an den vier Stellen aus?\n\n[[Bild pu-da-kreis]]\n\n[[Klick]]\n\n| | Was bleibt gleich? |\n| Länge der Pfeile | [[+]] gleich, das Tempo ändert sich nicht |\n| Richtung der Pfeile | [[+]] ändert sich dauernd |\n\n[[Klick]]\n\n> In einer Kurve ändert sich die **Geschwindigkeit**, auch wenn das **Tempo** gleich bleibt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-da-kurve-mc",
+     "pu3-da-pfeil-luecke",
+     "pu3-da-weg-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Tempo | wie schnell |\n> | Geschwin­digkeit | wie schnell und wohin |\n> | Pfeil | Länge = Tempo, Spitze = Richtung |\n> | Punktspur | großer Abstand = schnell |\n> | Kurve | Die Geschwin­digkeit ändert sich immer. |\n\n**Rückblick:** Bei den Motorrädern war B richtig: gleiches Tempo, aber verschiedene Geschwindigkeiten. Wie würdest du die beiden Pfeile zeichnen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-da-st-mc",
+     "pu3-da-st-spur-mc",
+     "pu3-da-st-wind-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-aendern",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was Geschwindigkeit ändert",
+  "beschr": "Eine Murmel ablenken, den Stoß in Zeitlupe vorhersagen, Einkaufswagen anschieben. Kraft, Zeit und Masse mit Je-desto-Sätzen. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen und zeichnen | 10 |\n| Murmel anblasen | 35 |\n| Stoß in Zeitlupe, Merksatz | 20 |\n| Einkaufswagen | 20 |\n| Alltag erklären | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Murmel, Strohhalm, Klebeband, Lineal als Startrampe, Schachtel zum Fangen.\n\n**Das glauben viele:** „Der Ball fliegt dorthin, wohin ich trete.“ „Ohne Kraft bleibt alles stehen.“ Im Alltag wirkt immer Reibung, darum scheint der zweite Satz zu stimmen. Gute Gegenbeispiele: Eisstock, Luftkissentisch.\n\n**Hintergrund:** Das ist die Newton'sche Bewegungsgleichung in der Form „Kraft mal Zeit ist Masse mal Zusatzgeschwindigkeit“. Der Lehrplan verlangt sie nur mit Je-desto-Sätzen, darum wird hier nicht gerechnet. Der zweidimensionale Zugang mit dem Stoß von der Seite beugt der Verwechslung von Kraft und Geschwindigkeit vor.\n\n**Berufe:** Fahrzeugtechnik, Sportwissenschaft, Unfallforschung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Ball rollt geradeaus. Du kickst ihn kurz genau von der Seite. Wie rollt er danach?**\n\n| | Meine Vermu­tung |\n| A | genau in die Richtung, in die ich gekickt habe |\n| B | schräg weiter |\n| C | einen Bogen und dann wieder geradeaus wie vorher |\n| D | gar nicht mehr |\n\nZeichne deine Vermutung ins Heft: Ball, Stoß und die Spur danach."
+   },
+   {
+    "typ": "text",
+    "titel": "Probier es mit einer Murmel",
+    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast? [[+]] Die Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt? [[+]] Sie wird weniger abgelenkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Stoß in Zeitlupe",
+    "text": "**Von der Seite, von hinten, von vorne oder gar nicht.** Zeig jedes Mal zuerst mit dem Finger, wie die Kugel weiterrollt.\n\n[[Animation pustoss]]\n\n[[Klick]]\n\nDie Kugel vergisst ihre alte Geschwindigkeit nicht. Der Stoß gibt ihr eine **Zusatzgeschwindigkeit** dazu.\n\n[[Klick]]\n\n> ~ alte Geschwindigkeit + Zusatzgeschwindigkeit = neue Geschwindigkeit\n> Ohne Einwirkung von außen bleibt die Geschwindigkeit **gleich**: gleiches Tempo, gleiche Richtung.\n\n[[Klick]]\n\n| Die Kraft wirkt | Das passiert |\n| von hinten | [[+]] schneller |\n| von vorne | [[+]] langsamer |\n| von der Seite | [[+]] andere Richtung |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ae-was-zuord",
+     "pu3-ae-elfer-mc",
+     "pu3-ae-ohne-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ändert sich?",
+    "text": "**Mia schiebt Einkaufswagen an.** Wovon hängt ab, wie schnell der Wagen wird? Ändert immer nur einen Regler.\n\n[[Animation puwagen]]\n\n[[Klick]]\n\n| Je … | desto … |\n| größer die Kraft | [[+]] größer die Zusatzgeschwindigkeit |\n| länger die Kraft wirkt | [[+]] größer die Zusatzgeschwindigkeit |\n| größer die Masse | [[+]] kleiner die Zusatzgeschwindigkeit |\n\n[[Klick]]\n\n> **Kraft mal Zeit** bewirkt **Masse mal Zusatzgeschwindigkeit**.\n> In Worten: Stark und lang schieben bringt viel. Ein voller Wagen ist schwerer in Fahrt zu bringen und **schwerer zu bremsen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo steckt das im Alltag?",
+    "text": "**Erkläre jedes Beispiel mit Kraft, Zeit oder Masse.** Überleg zu zweit, dann deck auf.\n\n| | [[?]] Erklä­rung |\n| Beim Handball holt man weit aus. | [[?]] Die Kraft wirkt länger, der Ball wird schneller. |\n| Beim Fangen geht man mit den Händen zurück. | [[?]] Das Bremsen dauert länger, die Kraft ist kleiner. |\n| Ein Lkw braucht einen längeren Bremsweg. | [[?]] Er hat viel mehr Masse. |\n| Auf Glatteis kommt man nicht um die Kurve. | [[?]] Es fehlt die Kraft von der Seite. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ae-je-luecke",
+     "pu3-ae-matte-mc",
+     "pu3-ae-wagen-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | ohne Kraft | Tempo und Richtung bleiben gleich. |\n> | mit Kraft | Es kommt eine Zusatzgeschwindigkeit dazu. |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ae-st-mc",
+     "pu3-ae-st-weltall-mc",
+     "pu3-ae-st-helm-mc"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-stromkreis",
   "sek": 1,
   "m": 3,
@@ -9097,6 +9484,57 @@ const PK_VORLAGEN=/*PAKETE*/[
    "ph2-pk-as-zwiebel-mc",
    "ph2-pk-as-schwarzschild",
    "ph2-pk-as-sternenstaub-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-tempo",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Ort, Tempo, Geschwindigkeit",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Ort, Tempo, Geschwindigkeit“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-te-pk-rang-zuord",
+   "pu3-te-pk-bim-tab",
+   "pu3-te-pk-bezug-mc",
+   "pu3-te-pk-story-mc",
+   "pu3-te-pk-schnecke-tab",
+   "pu3-te-pk-mittel-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-darstellen",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Bewegungen darstellen",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Bewegungen darstellen“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-da-pk-zuord",
+   "pu3-da-pk-karte-mc",
+   "pu3-da-pk-tab",
+   "pu3-da-pk-luecke",
+   "pu3-da-pk-ringel-mc",
+   "pu3-da-pk-zwei-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-aendern",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Was Geschwindigkeit ändert",
+  "thema": "Bewegungen",
+  "beschr": "Passt zum Lernpfad „Was Geschwindigkeit ändert“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-ae-pk-ein",
+   "pu3-ae-pk-curling-mc",
+   "pu3-ae-pk-luecke",
+   "pu3-ae-pk-hund-mc",
+   "pu3-ae-pk-tab",
+   "pu3-ae-pk-sonde-mc"
   ]
  },
  {
@@ -21251,6 +21689,65 @@ const puSch=(x,y,zu)=>puKr(x,y,4,'#333')+puKr(x+46,y,4,'#333')+(zu?svgL(x,y,x+46
 const puH=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,t)))).join(',')+')'};
 /* Pfeil mit Beschriftung */
 const puNot=(x1,y1,x2,y2,t,o)=>svgL(x1,y1,x2,y2,'#555',1.6)+puKr(x2,y2,2.6,'#555')+puTx(x1+(o?.dx||0),y1+(o?.dy??-5),t,Object.assign({s:13.5,c:'#333'},o));
+
+/* ---------- 3.1 bis 3.3 Bewegungen ---------- */
+const puMia=(x,y,s,o)=>phTomS(x,y,s,Object.assign({hemd:'#8e44ad',haar:'#6e2c00'},o));
+const puRad=(x,y,s,q)=>{const r=9*s,A=(a)=>puKr(a,y-r,r,'#fff','#333',2*s)+[0,1].map(i=>{const w=q+i*Math.PI/2;return svgL(a-r*Math.cos(w),y-r-r*Math.sin(w),a+r*Math.cos(w),y-r+r*Math.sin(w),'#aaa',1)}).join('');return A(x-13*s)+A(x+13*s)+puPa(`M${x-13*s} ${y-r} L${x-3*s} ${y-r} L${x+8*s} ${y-22*s} L${x-6*s} ${y-22*s} L${x-3*s} ${y-r} M${x+13*s} ${y-r} L${x+7*s} ${y-28*s}`,0,'#c0392b',2.6*s)+puKr(x-2*s,y-46*s,5.5*s,'#f5cba7','#333',1.4)+puPa(`M${x-5*s} ${y-25*s} L${x-3*s} ${y-40*s} L${x+7*s} ${y-29*s}`,0,'#2874a6',4*s)+puPa(`M${x-5*s} ${y-25*s} L${x+1*s} ${y-16*s} L${x-1*s} ${y-7*s}`,0,'#34495e',3.4*s)+puPa(`M${x-8*s} ${y-48*s} a6 6 0 0 1 ${12*s} 0 z`,'#f39c12','#333',1)};
+const puAuto=(x,y,s,f)=>puPa(`M${x-24*s} ${y-5*s} V${y-14*s} L${x-15*s} ${y-16*s} L${x-8*s} ${y-25*s} H${x+7*s} L${x+15*s} ${y-16*s} L${x+24*s} ${y-13*s} V${y-5*s} Z`,f||'#2e86de','#333',1.8)+puPa(`M${x-11*s} ${y-16*s} L${x-6*s} ${y-22*s} H${x-1*s} V${y-16*s} Z M${x+2*s} ${y-16*s} V${y-22*s} H${x+6*s} L${x+11*s} ${y-16*s} Z`,'#d6eaf8','#333',1)+[-14,14].map(d=>puKr(x+d*s,y-5*s,5.5*s,'#333')+puKr(x+d*s,y-5*s,2.2*s,'#ccc')).join('');
+const puGepard=(x,y,s,q)=>{const a=Math.sin(q)*7*s;return puEl(x,y-16*s,18*s,7*s,'#f0b64a','#7d5a00',1.6)+puKr(x+20*s,y-21*s,6*s,'#f0b64a','#7d5a00',1.6)+puKr(x+22*s,y-22*s,1.2*s,'#333')+puPa(`M${x-17*s} ${y-18*s} q${-10*s} ${-8*s} ${-20*s} ${-2*s}`,0,'#d99a2b',3*s)+[[-12,1],[-8,-1],[10,1],[14,-1]].map(([d,z])=>puPa(`M${x+d*s} ${y-11*s} L${x+d*s+a*z} ${y}`,0,'#d99a2b',3*s)).join('')+[[-10,-18],[-4,-14],[2,-18],[8,-14],[-1,-20]].map(([c,d])=>puKr(x+c*s,y+d*s,1.5*s,'#5d4300')).join('')};
+ANIM.purennen={unter:'Vier starten gleichzeitig. Die Bahn ist 100 m lang. Nach 3 Sekunden stoppt das Bild.',foto:{k:['▶ Start'],neben:true,t:'Nach 3 Sekunden: Mia geht 3 m, das Rad fährt 15 m, das Auto 42 m, der Gepard läuft 90 m.'},init(box){
+  const V=[1,5,14,30],N=['Mia geht','Rad','Auto im Ort','Gepard'],X=m=>50+m*2.9;phSzene(box,{h:262,T:3,tempo:.6,start:'▶ Start',mal(t,fertig){let s='';V.forEach((v,i)=>{const y=70+i*54,m=v*t,x=X(m);s+=phRe(0,y-4,360,8,i%2?'#dfe6ea':'#e9eef1')+svgL(X(0),y-40,X(0),y+4,'#999',1.4)+svgL(X(100),y-40,X(100),y+4,'#c0392b',2);if(t>0)s+=maszPf(X(0),y+10,x,y+10,PU_U,{w:2.4,k:m<5?3:10});s+=i===0?puMia(x,y,.82,{lauf:t>0&&!fertig?t*6:null}):i===1?puRad(x,y,.85,t*8):i===2?puAuto(x,y,.95):puGepard(x-10,y,.95,t*26);
+      s+=puTx(i===3||i===2?X(0)+(t>.2?4:-22):x+(i?26:16),i>1?y-29:y-24,t>.2&&i===3&&m<60?'':N[i],{s:13,a:'start',c:'#333'});if(fertig)s+=puTx(i===3?x-54:x+(i===2?34:i?26:16),y-9,m+' m',{s:14.5,a:'start',c:PU_U,bg:'#fff'})});
+      return[phAnz(2,76,'t',abZ(t,1),'s','#333')+puTx(X(100),18,'100 m',{s:13,c:'#c0392b'})+phAb(4,s),`Wettlauf nach ${abZ(t,1)} Sekunden.`]},
+    text(t,fertig){return!t?['Wer ist nach 3 Sekunden wie weit?','Schätz zuerst: Wie viele Meter schafft jeder?']:fertig?['In jeder Sekunde: 1 m, 5 m, 14 m, 30 m','Das Auto fährt 50 km/h, der Gepard läuft über 100 km/h.']:['Gleiche Zeit, verschieden lange Wege','Orange ist der Weg.']}})}};
+/* Weg-Zeit-Diagramm als kleine Zeichnung: L = [[punkte, farbe, name]] in Einheiten (Minuten, 100 m) */
+const puSt=(L,o)=>{o=o||{};const X=t=>46+t*(o.tx||27),Y=s=>158-s*(o.sy||26);let s='';for(let i=0;i<=(o.tm||10);i+=2)s+=svgL(X(i),Y(0),X(i),Y(o.sm||5),'#e3e8ee',1)+svgT(X(i),174,i,{s:12.5,a:'middle',c:'#444'});for(let i=0;i<=(o.sm||5);i++)s+=svgL(X(0),Y(i),X(o.tm||10),Y(i),'#e3e8ee',1)+(i?svgT(40,Y(i)+4,i*(o.sf||100),{s:12.5,a:'end',c:PU_U}):'');
+  s+=phPf(46,158,346,158,'#222',1.5)+phPf(46,158,46,16,'#222',1.5)+svgT(54,22,'Weg in m',{s:12.5,b:1,c:PU_U})+svgT(346,188,o.te||'Zeit in min',{s:12.5,b:1,a:'end'});
+  if(o.rot)s+=phRe(X(o.rot[0]),Y(o.sm||5),X(o.rot[1])-X(o.rot[0]),Y(0)-Y(o.sm||5),'#fdebd0',' opacity=".8"');
+  L.forEach(([P,c,n])=>{s+=puPa('M'+P.map(p=>f1(X(p[0]))+' '+f1(Y(p[1]))).join(' L'),0,c,3.4);if(n){const e=P[P.length-1];s+=puTx(X(e[0])+4,Y(e[1])-5,n,{s:14,a:'end',c,bg:'#fff'})}});return s};
+ANIM.pugesch={unter:'Ein Weg-Zeit-Diagramm erzählt eine Geschichte. Nach rechts die Zeit, nach oben der Weg.',foto:{tx:'**Spiel „Welche Geschichte?“:** Sechs Weg-Zeit-Diagramme. Steil heißt schnell, waagrecht heißt: steht. Gemeinsam am Beamer spielen.'},init(box){const M='#8e44ad',T='#2874a6';
+  puQuiz(box,{h:194,R:[[()=>puSt([[[[0,0],[5,4]],M,'Mia'],[[[0,0],[10,4]],T,'Tom']]),'Mia und Tom starten gleichzeitig. Wer ist schneller?',['Mia','Tom','beide gleich'],0,'Mia ist schon nach 5 Minuten bei 400 m. Steiler heißt schneller.'],
+   [()=>puSt([[[[0,0],[3,2],[7,2],[10,5]],M]],{rot:[3,7]}),'Was macht Mia im orangen Bereich?',['Sie geht langsam weiter.','Sie steht.','Sie geht zurück.'],1,'Die Zeit vergeht, aber der Weg bleibt bei 200 m.'],
+   [()=>puSt([[[[0,0],[4,4],[6,4],[10,0]],T]],{rot:[6,10]}),'Der Weg zählt ab zu Hause. Was macht Tom im orangen Bereich?',['Er geht bergab.','Er geht nach Hause zurück.','Er läuft schneller.'],1,'Die Linie geht zu 0 m zurück. Ein Diagramm ist kein Bild von einem Berg.'],
+   [()=>puSt([[[[0,0],[10,4]],T,'Tom'],[[[2,0],[7,4]],M,'Mia']]),'Was passiert dort, wo sich die Linien kreuzen?',['Mia überholt Tom.','Die Wege kreuzen sich auf der Landkarte.','Beide bleiben stehen.'],0,'Beide sind zur gleichen Zeit gleich weit. Danach liegt Mia vorne.'],
+   [()=>puSt([[[[0,0],[4,1],[7,5]],M]]),'Welche Geschichte passt?',['Zuerst mit dem Bus, dann zu Fuß.','Zuerst zu Fuß, dann mit dem Bus.','Die ganze Zeit mit dem Bus.'],1,'Zuerst flach (langsam), dann steil (schnell).'],
+   [()=>puSt([[[[0,0],[5,2.5],[10,5]],T]]),'Wie schnell ist Tom unterwegs?',['50 m in jeder Minute','100 m in jeder Minute','500 m in jeder Minute'],0,'500 m in 10 Minuten, das sind 50 m in jeder Minute.']]})}};
+/* Drohne: Richtung mit der Windrose, Tempo mit dem Regler */
+const puDR=[['N',0,-1],['NO',.7071,-.7071],['O',1,0],['SO',.7071,.7071],['S',0,1],['SW',-.7071,.7071],['W',-1,0],['NW',-.7071,-.7071]];
+const puHaus=(x,y,s,f)=>phRe(x-13*s,y-18*s,26*s,18*s,'#fdf2e0',' stroke="#333" stroke-width="1.6"')+puPo([[x-17*s,y-17*s],[x,y-32*s],[x+17*s,y-17*s]],f||'#c0392b','#333',1.6)+phRe(x-4*s,y-11*s,8*s,11*s,'#8d5a2b');
+const puBaum=(x,y,s)=>phRe(x-2*s,y-10*s,4*s,10*s,'#8d5a2b')+puKr(x,y-17*s,10*s,'#58a55c','#2e7d32',1.4);
+const puDro=(x,y,q)=>[[-11,-7],[11,-7],[-11,7],[11,7]].map(([a,b])=>svgL(x,y,x+a,y+b,'#333',2.6)+puEl(x+a,y+b,7,q?2+2*Math.abs(Math.sin(q+a)):4,'#cfd8dc','#555',1.2)).join('')+phRe(x-6,y-6,12,12,'#34495e',' rx="3"')+phRe(x-4,y-1,8,7,'#c8965a');
+ANIM.pudrohne={unter:'Blick von oben auf die Landkarte. Tipp auf die Windrose für die Richtung, stell mit dem Regler das Tempo ein. Jede Sekunde bleibt ein Punkt zurück.',foto:{tx:'**Spiel „Drohnenpost“:** Die Drohne muss zum roten Haus. Ihr sagt Richtung und Tempo an, jemand bedient den Beamer.'},init(box){
+  const neu=S=>{S.x=46;S.y=214;S.t=0;S.P=[[46,214]];S.da=false;S.raus=false},S0={r:0,v:2};neu(S0);puWerk(box,{h:262,S:S0,start:'▶ Fliegen',reg:[['v','Tempo',0,4,1,v=>v*5+' m/s']],knopf:[['↺ Von vorne',neu]],klick(S,k){S.r=+k},
+    tick(S,dt){if(S.da||S.raus)return false;const d=puDR[S.r],a=Math.floor(S.t);S.x+=d[1]*S.v*14*dt;S.y+=d[2]*S.v*14*dt;S.t+=dt;if(Math.floor(S.t)>a)S.P.push([S.x,S.y]);if(Math.hypot(S.x-238,S.y-52)<15){S.da=true;return false}if(S.x<12||S.x>348||S.y<12||S.y>250){S.raus=true;S.x=Math.max(12,Math.min(348,S.x));S.y=Math.max(12,Math.min(250,S.y));return false}},
+    mal(S){let s=phRe(0,0,360,262,'#eaf5e6',' rx="8"')+puPa('M0 118 C70 100 110 150 170 132 S270 96 360 128',0,'#aed6f1',18)+puPa('M96 262 V0',0,'#d5d0c4',9);[[140,70,1],[300,186,1],[30,70,.9],[150,196,.9],[180,224,1],[330,60,.9]].forEach(a=>s+=puBaum(...a));s+=puHaus(60,48,.8,'#7f8c8d')+puHaus(238,68,1.15)+puKr(238,52,22,'none','#c0392b',2,' stroke-dasharray="5 4"');
+      s+=phRe(28,222,36,12,'#bdc3c7',' rx="2"')+puTx(46,248,'Post',{s:13});S.P.forEach(p=>s+=puKr(p[0],p[1],3.4,PU_U));const d=puDR[S.r];if(S.v)s+=phPf(S.x+d[1]*12,S.y+d[2]*12,S.x+d[1]*(12+S.v*14),S.y+d[2]*(12+S.v*14),PU_I,3.4);s+=puDro(S.x,S.y,S.t*30);
+      s+=puKr(300,210,46,'#fff','#555',1.6,' opacity=".93"');puDR.forEach((q,i)=>{const a=300+q[1]*33,b=210+q[2]*33;s+=puKl(i,'Richtung '+q[0],puKr(a,b,12,i===S.r?PU_I:'#eef3f8','#555',1.3)+puTx(a,b+4.4,q[0],{s:11.5,c:i===S.r?'#fff':'#333'}),i===S.r)});return[s+phPf(300-d[1]*12,210-d[2]*12,300+d[1]*14,210+d[2]*14,PU_I,3),`Karte mit Drohne. Richtung ${d[0]}, Tempo ${S.v*5} Meter pro Sekunde.`]},
+    text(S){const d=puDR[S.r][0];return S.da?[`Paket geliefert, nach ${Math.round(S.t)} Sekunden`,'Wie geht es mit weniger Richtungswechseln?']:S.raus?['Über den Kartenrand geflogen','Drück auf „Von vorne“.']:!S.v?['Tempo 0: Die Drohne schwebt auf der Stelle','Ohne Tempo gibt es keinen Pfeil.']:[`Geschwindigkeit: ${S.v*5} m/s Richtung ${d}`,'Länge des Pfeils: Tempo. Spitze des Pfeils: Richtung.']}})}};
+const puSpur=(P,c)=>P.map((p,i)=>puKr(p[0],p[1],6,c||PU_U,'#fff',1)+puTx(p[0],p[1]+22,i,{s:12,b:0,c:'#555'})).join('');
+ANIM.pustrobo={unter:'Jede Sekunde ein Foto, alle Fotos in einem Bild. Die Zahlen sind die Sekunden.',foto:{tx:'**Spiel „Punktspuren lesen“:** Fünf Punktspuren. Gleicher Abstand heißt gleiches Tempo, größerer Abstand heißt schneller.'},init(box){const A=['immer gleich schnell','immer schneller','immer langsamer'],g=(D,y)=>{let x=30;return D.map(d=>[x+=d,y])};
+  puQuiz(box,{h:160,R:[[()=>puSpur(g([0,45,45,45,45,45,45],80)),'Ein Ball rollt von links nach rechts. Wie rollt er?',A,0,'Der Abstand ist immer gleich: in jeder Sekunde gleich viel Weg.'],[()=>puSpur(g([0,8,20,34,48,62,78],80)),'Und dieser Ball?',A,1,'Der Abstand wird größer: in jeder Sekunde mehr Weg.'],[()=>puSpur(g([0,86,68,50,34,20,8],80)),'Und dieser?',A,2,'Der Abstand wird kleiner. So rollt ein Ball im hohen Gras aus.'],
+   [()=>puSpur([0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1-i/6);return[180+110*Math.cos(a),118-92*Math.sin(a)]})),'Ein Modellauto fährt eine Kurve. Was ändert sich?',['nur das Tempo','nur die Richtung','gar nichts'],1,'Die Abstände sind gleich, das Tempo bleibt also gleich. Aber die Richtung ändert sich dauernd.'],
+   [()=>puTx(20,42,'A',{c:PU_U})+puTx(20,112,'B',{c:PU_I})+puSpur(g([10,30,30,30,30,30,30],38))+puSpur(g([10,60,60,60,60],108),PU_I),'Welcher Ball ist schneller?',['A','B','beide gleich'],1,'B schafft in jeder Sekunde den doppelten Weg. Dass bei A mehr Punkte sind, heißt nur: Er war länger unterwegs.']]})}};
+/* Kugel quer anstoßen: alte Geschwindigkeit + Zusatzgeschwindigkeit */
+ANIM.pustoss={unter:'Blick von oben auf eine rollende Kugel. In der Mitte bekommt sie einen kurzen Stoß. Blau: Geschwindigkeit, grün: Stoß und Zusatzgeschwindigkeit, orange Punkte: alle 0,5 Sekunden.',foto:{k:['von der Seite','▶ Rollen'],neben:true,t:'Stoß von der Seite: Die Kugel rollt schräg weiter. Alte Geschwindigkeit und Zusatzgeschwindigkeit ergeben zusammen die neue.'},init(box){
+  const Z=[[0,-36],[36,0],[-26,0],[0,0]],N=['von unten','von links','von rechts',''];let k=0;const V=46,T1=2.4,X0=24,Y0=150;
+  phSzene(box,{h:236,T:5,tempo:1,start:'▶ Rollen',wahl:[['von der Seite',()=>{k=0}],['von hinten',()=>{k=1}],['von vorne',()=>{k=2}],['ohne Stoß',()=>{k=3}]],mal(t,fertig){const z=Z[k],P=q=>q<T1?[X0+V*q,Y0]:[X0+V*T1+(V+z[0])*(q-T1),Y0+z[1]*(q-T1)],p=P(t);let s=phRe(0,28,360,208,'#eef2f5',' rx="8"')+svgL(X0,Y0,352,Y0,'#b8c0cc',1.6,'5 6');
+      for(let q=0;q<=t+1e-6;q+=.5){const a=P(q);s+=puKr(a[0],a[1],3.2,PU_U)}const M=X0+V*T1;
+      if(k<3&&Math.abs(t-T1)<.28){const d=[z[0],z[1]],L=Math.hypot(...d),u=[d[0]/L,d[1]/L];s+=phPf(M-u[0]*62,Y0-u[1]*62,M-u[0]*15,Y0-u[1]*15,PU_G,6)+puTx(M-u[0]*62+(k?0:34),Y0-u[1]*62+(k?-14:0),'Stoß',{c:PU_G})}
+      const v=t<T1?[V,0]:[V+z[0],z[1]];s+=puKr(p[0],p[1],12,'#95a5a6','#333',2)+puKr(p[0]-4,p[1]-4,3.4,'#ecf0f1')+phPf(p[0]+12*v[0]/Math.hypot(...v),p[1]+12*v[1]/Math.hypot(...v),p[0]+v[0]*.95,p[1]+v[1]*.95,PU_I,4);
+      if(fertig&&k<3){const x=k===0?30:40,y=218;s+=phRe(8,168,214,62,'#fff',' rx="6" stroke="#b8c0cc" stroke-width="1.2"');if(k===0)s+=phPf(x,y,x+V,y,PU_I,3.4)+phPf(x+V,y,x+V,y-36,'#2e9e5b',3.4)+phPf(x,y,x+V,y-36,'#0b2f6b',4)+puTx(146,188,'alt + Zusatz',{s:13,c:'#333'})+puTx(146,206,'= neu',{s:13,c:'#0b2f6b'});else{const e=V+z[0];s+=phPf(x,184,x+V,184,PU_I,3.4)+phPf(k===1?x+V:x+V,k===1?184:194,k===1?x+V+z[0]:x+V+z[0],k===1?184:194,'#2e9e5b',3.4)+phPf(x,214,x+e,214,'#0b2f6b',4.4)+puTx(178,190,'alt + Zusatz',{s:13,c:'#333'})+puTx(178,218,'= neu',{s:13,c:'#0b2f6b'})}}
+      return[s+puTx(180,18,k===3?'Kein Stoß':'Stoß '+['von der Seite','von hinten','von vorne'][k],{s:14,c:'#333'}),`Kugel von oben, ${abZ(t,1)} Sekunden.`]},
+    text(t,fertig){return t<T1?['Wie rollt die Kugel nach dem Stoß weiter?','Zeig die Richtung mit dem Finger, bevor du startest.']:[['Sie rollt schräg weiter, nicht nach oben weg','Was sie vorher hatte, behält sie. Die Zusatzgeschwindigkeit kommt dazu.'],['Sie rollt in dieselbe Richtung, nur schneller','Die Zusatzgeschwindigkeit zeigt nach vorne.'],['Sie rollt weiter, aber langsamer','Die Zusatzgeschwindigkeit zeigt nach hinten.'],['Ohne Stoß rollt sie gleich weiter','Gleiches Tempo, gleiche Richtung.']][k]}})}};
+/* Einkaufswagen anschieben: Kraft, Dauer, Masse */
+ANIM.puwagen={unter:'Mia schiebt einen Einkaufswagen an und lässt ihn dann los (ohne Reibung gerechnet).',foto:{sl:[2,2,1],neben:true,t:'Doppelte Kraft und doppelt so lang geschoben: Der leere Wagen wird viermal so schnell.'},init(box){
+  const v=S=>S.f*S.d/S.m;puWerk(box,{h:196,S:{f:1,d:1,m:1,t:0},start:'▶ Anschieben',neu(S){S.t=0},reg:[['f','Kraft',1,3,1,x=>['klein','mittel','groß'][x-1]],['d','Dauer',1,3,1,x=>x+' s'],['m','Wagen',1,3,1,x=>['leer','halb voll','voll'][x-1]]],tick(S,dt){if(S.fe){S.t=0;S.fe=false}S.t+=dt;const a=S.f/S.m,x=S.t<S.d?a*S.t*S.t/2:a*S.d*S.d/2+a*S.d*(S.t-S.d);if(x*26>215||S.t>S.d+4){S.fe=true;return false}},
+    mal(S){const a=S.f/S.m,V=S.t<S.d?a*S.t:a*S.d,x=70+26*(S.t<S.d?a*S.t*S.t/2:a*S.d*S.d/2+a*S.d*(S.t-S.d)),sch=S.t<S.d,y=150,lx=sch?x-38:70+26*a*S.d*S.d/2-38;let s=phRe(0,y,360,8,'#dfe6ea')+puMia(lx,y,1,{arme:[[16,0],[16,4]],lauf:S.t>0&&sch?S.t*5:null});
+      s+=puPa(`M${x-22} ${y-44} L${x-14} ${y-40} H${x+26} L${x+20} ${y-18} H${x-8} Z`,'#ecf0f1','#333',2)+[0,1,2,3].map(i=>svgL(x-6+i*8,y-39,x-4+i*7,y-19,'#95a5a6',1.2)).join('');const W=[[2,-44,'#c0392b'],[12,-46,'#f39c12'],[-6,-45,'#27ae60'],[6,-56,'#2980b9'],[16,-58,'#8e44ad'],[-3,-57,'#d35400']];W.slice(0,(S.m-1)*3).forEach(w=>s+=phRe(x+w[0]-5,y+w[1]-5,11,12,w[2],' rx="2" stroke="#333" stroke-width="1"'));s+=svgL(x-8,y-18,x-10,y-8,'#333',2)+svgL(x+20,y-18,x+20,y-8,'#333',2)+puKr(x-10,y-5,5,'#333')+puKr(x+20,y-5,5,'#333');
+      if(sch)s+=phPf(x-14,y-74,x-8+S.f*18,y-74,PU_G,5)+puTx(x-10+S.f*9,y-86,'Kraft',{s:13,c:PU_G});if(V>.02)s+=phPf(x+28,y-28,x+28+Math.min(V*9,360-x-32),y-28,PU_I,4);
+      return[phAnz(2,186,'Geschwindigkeit',(V/2).toFixed(1).replace('.',','),'m/s',PU_I)+phRe(196,6,Math.min(158,v(S)*17),12,'#d4e3f7',' rx="3"')+phRe(196,6,Math.min(158,V*17),12,PU_I,' rx="3"')+phAb(6,s),`Einkaufswagen, Geschwindigkeit ${abZ(V/2,1)} Meter pro Sekunde.`]},
+    text(S){return S.fe?[`Am Ende ${abZ(v(S)/2,1)} m/s`,'Ändere jetzt nur einen Regler. Wird der Wagen schneller oder langsamer?']:S.t>=S.d?['Losgelassen: Er rollt gleich schnell weiter','Ohne Kraft ändert sich die Geschwindigkeit nicht.']:S.t>0?['Solange Mia schiebt, wird er schneller','']:['Wie schnell wird der Wagen?','Der helle Balken zeigt, wie schnell er am Ende sein wird.']}})}};
+BILDER['pu-da-kreis']={alt:'Spielzeugzug auf einer Kreisbahn, von oben. An vier Stellen zeigt ein gleich langer Pfeil in Fahrtrichtung.',w:360,h:230,mw:360,dneben:true,svg(){let s=puKr(180,115,72,'none','#b0a08a',12)+puKr(180,115,72,'none','#fff',6);[0,90,180,270].forEach(a=>{const r=a*Math.PI/180,x=180+72*Math.cos(r),y=115+72*Math.sin(r),u=-Math.sin(r),v=Math.cos(r);s+=phRe(x-15,y-8,30,16,'#c0392b',` rx="4" stroke="#333" stroke-width="1.6" transform="rotate(${a+90} ${f1(x)} ${f1(y)})"`)+phPf(x+u*17,y+v*17,x+u*62,y+v*62,PU_I,4)});return s+puTx(180,120,'von oben',{s:13,b:0,c:'#555'})}};
 
 /* ---------- 3. Klasse: Stromkreis (3.8 bis 3.10) ---------- */
 /* Schaltzeichen, Mitte (x | y), waagrecht in der Leitung */

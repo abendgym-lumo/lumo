@@ -3791,6 +3791,223 @@
   ]
  },
  {
+  "id": "v-pu3-tempo",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Ort, Tempo, Geschwindigkeit",
+  "beschr": "Ein Wettlauf mit einem Gepard, das eigene Gehtempo messen, m/s und km/h, Weg-Zeit-Diagramme lesen. Mit dem Spiel „Welche Geschichte ist das?“. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1, 3, 4, 7, 8. Die Umrechnung in km/h (Schritt 5) kann man später nachholen.\n\n| Ablauf | Minuten |\n| Abstimmen, Bewegt sich Mia? | 15 |\n| Wettlauf, Tempo | 20 |\n| Gehtempo messen | 40 |\n| Einheiten | 15 |\n| Diagramm und Geschichten | 35 |\n| Üben | 40 |\n\n**Material je Gruppe:** Maßband, Kreide, Stoppuhr (oder Uhr mit Sekundenzeiger).\n\n**Das glauben viele:** „Das Diagramm zeigt die Straße.“ Eine fallende Linie wird als bergab gelesen. Hilfreich: die Geschichte immer mit „Nach 2 Minuten ist Mia … Meter weit“ erzählen.\n\n**Hintergrund:** „Tempo“ meint nur den Betrag, „Geschwindigkeit“ Betrag und Richtung. Diese Unterscheidung verlangt der Lehrplan, sie kommt im nächsten Lernpfad. Im Alltag verwendet man beide Wörter gleich.\n\n**Fächer verbinden:** Mathematik (direkte Proportionalität, Diagramme), Bewegung und Sport.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Auf dem Tacho steht 50 km/h. Das Auto ist aber erst vor zwei Minuten losgefahren. Kann das stimmen?**\n\n| | Meine Vermu­tung |\n| A | Nein. Für 50 km/h muss man eine ganze Stunde fahren. |\n| B | Nein. In zwei Minuten kommt man nur 2 km weit. |\n| C | Ja. Würde es eine Stunde lang so weiterfahren, käme es 50 km weit. |\n| D | Ja, aber nur, wenn es bergab geht. |\n\nSchreib deinen Buchstaben ins Heft. Am Ende schauen wir nach."
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegt sich Mia?",
+    "text": "**Mia sitzt im fahrenden Zug und liest. Bewegt sie sich?** Stimmt zuerst ab.\n\n[[Animation zugblick]]\n\n[[Klick]]\n\n| Wer schaut? | Bewegt sich Mia? |\n| ihr Sitznachbar | [[+]] nein |\n| Tom am Bahnsteig | [[+]] ja |\n\n[[Klick]]\n\n> Ob sich etwas bewegt, hängt davon ab, **womit man vergleicht**.\n> Im Alltag vergleichen wir mit dem **Boden**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wer ist schneller?",
+    "text": "**Mia geht, ein Rad, ein Auto und ein Gepard starten gleichzeitig.** Wie weit kommt jeder in 3 Sekunden? Schätz zuerst und schreib es auf.\n\n[[Animation purennen]]\n\n[[Klick]]\n\nAlle hatten gleich lang Zeit. Wer schneller ist, schafft **mehr Weg in derselben Zeit**.\n\n[[Klick]]\n\n| | in 3 s | in 1 s |\n| Mia | 3 m | [[+]] 1 m |\n| Rad | 15 m | [[+]] 5 m |\n| Auto im Ort | 42 m | [[+]] 14 m |\n| Gepard | 90 m | [[+]] 30 m |\n\n[[Klick]]\n\n> Das **Tempo** sagt, wie viel Weg man in jeder Sekunde (oder in jeder Stunde) schafft.\n> ~ Tempo = [[Weg | Zeit]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Miss dein Gehtempo",
+    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal? [[+]] Man drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
+   },
+   {
+    "typ": "text",
+    "titel": "Meter pro Sekunde und Kilometer pro Stunde",
+    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Sprint eines Weltklasseläufers | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 (gerundet) |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-te-groesser-mc",
+     "pu3-te-tempo-tab",
+     "pu3-te-einheit-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Diagramm zeichnet sich selbst",
+    "text": "**Mia fährt immer gleich schnell mit dem E-Scooter. Wie sieht ihre Fahrt im Diagramm aus?** Zeig mit dem Finger in die Luft, bevor du startest.\n\n[[Animation gleichst]]\n\n[[Klick]]\n\nIn jeder Sekunde kommt gleich viel Weg dazu. Darum entsteht eine **gerade Linie**.\n\n[[Klick]]\n\n> Im **Weg-Zeit-Diagramm** steht nach rechts die Zeit und nach oben der Weg.\n> Je **steiler** die Linie, desto **schneller**. Eine **waagrechte** Linie heißt: Es steht."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Geschichte ist das?",
+    "text": "**Sechs Diagramme, sechs kleine Geschichten.** Entscheide zuerst, dann drück.\n\n[[Animation pugesch]]\n\n[[Klick]]\n\n**Im Heft:** Zeichne deinen Schulweg als Weg-Zeit-Diagramm. Wo gehst du, wo wartest du, wo fährst du? Tauscht die Hefte und erzählt die Geschichte des anderen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-te-diagramm-tab",
+     "pu3-te-linie-luecke",
+     "pu3-te-schnitt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Bewegung | immer im Vergleich zu etwas, meist zum Boden |\n> | Tempo | Weg durch Zeit |\n> | Einheiten | 1 m/s = 3,6 km/h |\n> | Weg-Zeit-Diagramm | steil = schnell, waagrecht = steht |\n\n**Rückblick:** Am Anfang war C richtig. 50 km/h sagt, wie schnell das Auto **jetzt** ist, nicht wie lange es schon fährt. In zwei Minuten kommt es dabei keine 2 km weit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-te-st-mc",
+     "pu3-te-st-story-mc",
+     "pu3-te-st-tacho-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-darstellen",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Bewegungen darstellen",
+  "beschr": "Mit der Drohne ein Paket liefern, Tempo und Geschwindigkeit unterscheiden, Punktspuren lesen und selbst machen. Mit dem Spiel „Drohnenpost“. Etwa 180 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 4 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen | 5 |\n| Drohnenpost, Tempo und Geschwin­digkeit | 20 |\n| Punktspuren | 15 |\n| Eigene Punktspur | 45 |\n| Zug im Kreis | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Ball oder Spielzeugauto, schiefes Brett, Kreide, Maßband. Oder ein Tablet der Schule (Aufnahme mit Einzelbildern), ein Blatt Folie, Folienstift.\n\n**Das glauben viele:** „Mehr Punkte heißt schneller.“ Mehr Punkte heißt nur: länger unterwegs. Auf den Abstand achten.\n\n**Hintergrund:** Der Lehrplan verlangt zweidimensionale Bewegungen und digitale Werkzeuge. Für die Videoauswertung gibt es freie Programme. Die Variante mit Kreide und Klatschen zeigt dasselbe Prinzip und geht ohne Gerät.\n\n**Berufe:** Lotsendienst in der Flugsicherung, Drohnenvermessung, Spieleentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei Motorräder fahren auf einer langen Straße aneinander vorbei. Beide Tachos zeigen 80 km/h. Haben sie dieselbe Geschwindigkeit?**\n\n| | Meine Vermu­tung |\n| A | Ja, beide Tachos zeigen dasselbe. |\n| B | Nein, sie fahren in verschiedene Richtungen. |\n| C | Das kommt auf die Farbe der Motorräder an. |\n| D | Nein, das schwerere ist schneller. |\n\nSchreib deinen Buchstaben ins Heft und begründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Drohnenpost",
+    "text": "**Die Drohne soll ein Paket zum roten Haus bringen.** Du hast zwei Möglichkeiten: Wohin soll sie fliegen? Wie schnell?\n\n[[Animation pudrohne]]\n\n[[Klick]]\n\nNur „schnell“ genügt nicht. Man muss auch die **Richtung** sagen.\n\n[[Klick]]\n\n> **Tempo:** wie schnell (zum Beispiel 10 m/s).\n> **Geschwindigkeit:** wie schnell **und wohin** (zum Beispiel 10 m/s nach Norden).\n> Man zeichnet sie als **Pfeil**: Länge = Tempo, Spitze = Richtung."
+   },
+   {
+    "typ": "text",
+    "titel": "Punktspuren lesen",
+    "text": "**Die Drohne hat jede Sekunde einen Punkt hinterlassen.** Was verraten solche Punkte? Fünf Spuren, entscheide zuerst.\n\n[[Animation pustrobo]]\n\n[[Klick]]\n\n| Die Punkte | Die Bewegung |\n| gleicher Abstand | [[+]] immer gleich schnell |\n| Abstand wird größer | [[+]] immer schneller |\n| Abstand wird kleiner | [[+]] immer langsamer |\n| auf einer Kurve | [[+]] Die Richtung ändert sich. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Mach deine eigene Punktspur",
+    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| Mit Kreide | Mit einem Gerät der Schule |\n| Jemand klatscht jede Sekunde. | Ball von der Seite filmen. |\n| Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiterschalten. |\n| | Die Stellen auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?** [[+]] Auf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-da-was-ein",
+     "pu3-da-spur-mc",
+     "pu3-da-drohne-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Pfeile auf der Bahn",
+    "text": "**Ein Spielzeugzug fährt im Kreis, der Tacho zeigt immer dasselbe.** Wie sehen die Pfeile an den vier Stellen aus?\n\n[[Bild pu-da-kreis]]\n\n[[Klick]]\n\n| | Was bleibt gleich? |\n| Länge der Pfeile | [[+]] gleich, das Tempo ändert sich nicht |\n| Richtung der Pfeile | [[+]] ändert sich dauernd |\n\n[[Klick]]\n\n> In einer Kurve ändert sich die **Geschwindigkeit**, auch wenn das **Tempo** gleich bleibt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-da-kurve-mc",
+     "pu3-da-pfeil-luecke",
+     "pu3-da-weg-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Tempo | wie schnell |\n> | Geschwin­digkeit | wie schnell und wohin |\n> | Pfeil | Länge = Tempo, Spitze = Richtung |\n> | Punktspur | großer Abstand = schnell |\n> | Kurve | Die Geschwin­digkeit ändert sich immer. |\n\n**Rückblick:** Bei den Motorrädern war B richtig: gleiches Tempo, aber verschiedene Geschwindigkeiten. Wie würdest du die beiden Pfeile zeichnen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-da-st-mc",
+     "pu3-da-st-spur-mc",
+     "pu3-da-st-wind-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-aendern",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Was Geschwindigkeit ändert",
+  "beschr": "Eine Murmel ablenken, den Stoß in Zeitlupe vorhersagen, Einkaufswagen anschieben. Kraft, Zeit und Masse mit Je-desto-Sätzen. Etwa 200 Minuten.",
+  "thema": "Bewegungen",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen und zeichnen | 10 |\n| Murmel anblasen | 35 |\n| Stoß in Zeitlupe, Merksatz | 20 |\n| Einkaufswagen | 20 |\n| Alltag erklären | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Murmel, Strohhalm, Klebeband, Lineal als Startrampe, Schachtel zum Fangen.\n\n**Das glauben viele:** „Der Ball fliegt dorthin, wohin ich trete.“ „Ohne Kraft bleibt alles stehen.“ Im Alltag wirkt immer Reibung, darum scheint der zweite Satz zu stimmen. Gute Gegenbeispiele: Eisstock, Luftkissentisch.\n\n**Hintergrund:** Das ist die Newton'sche Bewegungsgleichung in der Form „Kraft mal Zeit ist Masse mal Zusatzgeschwindigkeit“. Der Lehrplan verlangt sie nur mit Je-desto-Sätzen, darum wird hier nicht gerechnet. Der zweidimensionale Zugang mit dem Stoß von der Seite beugt der Verwechslung von Kraft und Geschwindigkeit vor.\n\n**Berufe:** Fahrzeugtechnik, Sportwissenschaft, Unfallforschung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Ein Ball rollt geradeaus. Du kickst ihn kurz genau von der Seite. Wie rollt er danach?**\n\n| | Meine Vermu­tung |\n| A | genau in die Richtung, in die ich gekickt habe |\n| B | schräg weiter |\n| C | einen Bogen und dann wieder geradeaus wie vorher |\n| D | gar nicht mehr |\n\nZeichne deine Vermutung ins Heft: Ball, Stoß und die Spur danach."
+   },
+   {
+    "typ": "text",
+    "titel": "Probier es mit einer Murmel",
+    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast? [[+]] Die Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt? [[+]] Sie wird weniger abgelenkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Stoß in Zeitlupe",
+    "text": "**Von der Seite, von hinten, von vorne oder gar nicht.** Zeig jedes Mal zuerst mit dem Finger, wie die Kugel weiterrollt.\n\n[[Animation pustoss]]\n\n[[Klick]]\n\nDie Kugel vergisst ihre alte Geschwindigkeit nicht. Der Stoß gibt ihr eine **Zusatzgeschwindigkeit** dazu.\n\n[[Klick]]\n\n> ~ alte Geschwindigkeit + Zusatzgeschwindigkeit = neue Geschwindigkeit\n> Ohne Einwirkung von außen bleibt die Geschwindigkeit **gleich**: gleiches Tempo, gleiche Richtung.\n\n[[Klick]]\n\n| Die Kraft wirkt | Das passiert |\n| von hinten | [[+]] schneller |\n| von vorne | [[+]] langsamer |\n| von der Seite | [[+]] andere Richtung |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-ae-was-zuord",
+     "pu3-ae-elfer-mc",
+     "pu3-ae-ohne-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ändert sich?",
+    "text": "**Mia schiebt Einkaufswagen an.** Wovon hängt ab, wie schnell der Wagen wird? Ändert immer nur einen Regler.\n\n[[Animation puwagen]]\n\n[[Klick]]\n\n| Je … | desto … |\n| größer die Kraft | [[+]] größer die Zusatzgeschwindigkeit |\n| länger die Kraft wirkt | [[+]] größer die Zusatzgeschwindigkeit |\n| größer die Masse | [[+]] kleiner die Zusatzgeschwindigkeit |\n\n[[Klick]]\n\n> **Kraft mal Zeit** bewirkt **Masse mal Zusatzgeschwindigkeit**.\n> In Worten: Stark und lang schieben bringt viel. Ein voller Wagen ist schwerer in Fahrt zu bringen und **schwerer zu bremsen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo steckt das im Alltag?",
+    "text": "**Erkläre jedes Beispiel mit Kraft, Zeit oder Masse.** Überleg zu zweit, dann deck auf.\n\n| | [[?]] Erklä­rung |\n| Beim Handball holt man weit aus. | [[?]] Die Kraft wirkt länger, der Ball wird schneller. |\n| Beim Fangen geht man mit den Händen zurück. | [[?]] Das Bremsen dauert länger, die Kraft ist kleiner. |\n| Ein Lkw braucht einen längeren Bremsweg. | [[?]] Er hat viel mehr Masse. |\n| Auf Glatteis kommt man nicht um die Kurve. | [[?]] Es fehlt die Kraft von der Seite. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-ae-je-luecke",
+     "pu3-ae-matte-mc",
+     "pu3-ae-wagen-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | ohne Kraft | Tempo und Richtung bleiben gleich. |\n> | mit Kraft | Es kommt eine Zusatzgeschwindigkeit dazu. |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-ae-st-mc",
+     "pu3-ae-st-weltall-mc",
+     "pu3-ae-st-helm-mc"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-pu3-stromkreis",
   "sek": 1,
   "m": 3,

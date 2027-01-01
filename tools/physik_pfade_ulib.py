@@ -49,6 +49,8 @@ class BauU:
         self._l = None
 
     def T(self, titel, text, graphs=None):
+        # „Frage? [[+]] Antwort“ im Fließtext: [[+]] geht nur in Tabellen und Rechenzeilen, darum eigener Klick-Absatz
+        text = '\n'.join(z if z[:1] in '|~>' or ' [[+]] ' not in z else z.replace(' [[+]] ', '\n\n[[Klick]]\n\n') for z in text.split('\n'))
         self._s.append({'typ': 'text', 'titel': titel, 'text': _trennU(_trennO(_nb(_einh(text)))), **({'graphs': graphs} if graphs else {})})
 
     def A(self, titel, ids):
