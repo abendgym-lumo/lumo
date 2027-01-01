@@ -9628,7 +9628,7 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 14,
+  "v": 15,
   "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
@@ -9646,7 +9646,7 @@
    {
     "typ": "text",
     "titel": "Parallelogramm und Quadrat",
-    "text": "**Wie findet man die fehlenden Eckpunkte?**\n\n[[Spalten Linie]]\n\n**Parallelogramm:** A, B und C gegeben\n\n[[Bild m8-para3]]\n\n~ D = A + [[→BC]]\n~ D = [[vek 1; 2]] + [[vek 2; 2]] = [[vek 3; 4]]\n\n[[Spalte]]\n\n**Quadrat:** A und B gegeben\n\n[[Bild m8-quad2]]\n\n~ [[→AB]] = [[vek 3; 1]] ⇒ [[→n]] = [[vek −1; 3]]\n~ C = B + [[→n]] = [[vek 4; 5]]\n~ D = A + [[→n]] = [[vek 1; 4]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Fehlende Eckpunkte von ABCD**\n> | Figur | gegeben | Rechnung |\n> | Parallelo­gramm | A, B, C | D = A + [[→BC]] |\n> | Quadrat | A, B | [[→AB]] = [[vek a; b]], [[→n]] = [[vek −b; a]][[br]]C = B + [[→n]],  D = A + [[→n]] |\n> [[→n]] = [[vek −b; a]] kippt nach links. Nach rechts gekippt, liegt das Quadrat auf der anderen Seite von AB."
+    "text": "**Wie findet man die fehlenden Eckpunkte?**\n\n[[Spalten Linie]]\n\n**Parallelogramm:** A, B und C gegeben\n\n[[Bild m8-para3]]\n\n~ D = A + [[→BC]]\n~ D = [[vek 1; 2]] + [[vek 2; 2]] = [[vek 3; 4]]\n\n[[Spalte]]\n\n**Quadrat:** A und B gegeben\n\n[[Bild m8-quad2]]\n\n~ [[→AB]] = [[vek 3; 1]] ⇒ [[→n]] = [[vek −1; 3]]\n~ C = B + [[→n]] = [[vek 4; 5]]\n~ D = A + [[→n]] = [[vek 1; 4]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Fehlende Eckpunkte von ABCD**\n> | Figur | gegeben | Rechnung |\n> | Parallelo­gramm | A, B, C | D = A + [[→BC]] |\n> | Quadrat | A, B | [[→AB]] = [[vek a; b]], [[→n]] = [[vek −b; a]][[br]]C = B + [[→n]],  D = A + [[→n]] |\n> Andere Kipprichtung [[→n]] = [[vek b; −a]]: Das Quadrat liegt auf der anderen Seite von AB."
    },
    {
     "typ": "text",

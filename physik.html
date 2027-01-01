@@ -13630,16 +13630,16 @@ function m8Quad(t){const F=m8Eck(),X=F.X,Y=F.Y,B=LF_B,R=LF_R,G=LF_G,a=[2,1],b=[5
   s+=vkPkt(X,Y,a,'A','#222','ul')+vkPkt(X,Y,b,'B','#222','r')+(f?vkPkt(X,Y,c,'C',R,'or'):'')+(dr?vkPkt(X,Y,d,'D',R,'ol'):'')+vkName(X(3.5)+6,Y(1.5)+28,'AB',{s:17,c:B,b:1});return s}
 {const p=klWeg([[0,700,1700],[1,2200]]),q=klWeg([[0,700,1500],[1,1100,1400],[2,2200]]);
  KLICK.para3={unter:'Der Vektor von B nach C führt auch von A nach D.',ges:p.ges,halte:p.halte,bild(ms){return m8Para(p.f(ms).v)}};
- KLICK.quad2={unter:'Der Vektor von A nach B wird um 90° nach links gedreht und an A und B angehängt.',ges:q.ges,halte:q.halte,bild(ms){return m8Quad(q.f(ms).v)}};
+ KLICK.quad2={unter:'Der Vektor von A nach B wird gekippt und an A und B angehängt.',ges:q.ges,halte:q.halte,bild(ms){return m8Quad(q.f(ms).v)}};
  BILDER['m8-para3']={w:344,h:292,alt:'Gitter mit dem Parallelogramm ABCD: A(1 | 2), B(4 | 1), C(6 | 3). Der blaue Vektor von B nach C ist auch von A aus eingezeichnet und führt zum roten Punkt D.',svg:()=>m8Para(null),kl:'para3'};
  BILDER['m8-quad2']={w:344,h:292,alt:'Gitter mit dem Quadrat ABCD: A(2 | 1), B(5 | 2). Der grüne Vektor n steht normal auf den blauen Vektor von A nach B und ist gleich lang. Von A aus führt er zum roten Punkt D, von B aus zum roten Punkt C.',svg:()=>m8Quad(null),kl:'quad2'}}
-/* Aufgabe: Boden aus gleichen Parallelogrammen, a nach rechts, b nach rechts oben */
-BILDER['m8-muster']={w:470,h:262,alt:'Boden aus vier mal drei gleichen Parallelogrammen. Vektor a ist eine Seite nach rechts, Vektor b eine Seite nach rechts oben. P liegt unten, vier Seiten a vom linken unteren Eck entfernt. Q liegt zwei Reihen höher, eine Seite a vom linken Rand. R liegt in der Mitte zwischen zwei Ecken auf der obersten Linie, zweieinhalb Seiten a vom linken Rand.',
- svg:()=>{const X=x=>x,Y=y=>y,a=[82,0],b=[34,-70],O=[22,236],p=(i,j)=>[O[0]+i*a[0]+j*b[0],O[1]+j*b[1]],fl=['#eef4fb','#fbf1e3'];let s='';
-  for(let j=0;j<3;j++)for(let i=0;i<4;i++)s+=`<polygon points="${[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)].map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${fl[(i+j)%2]}" stroke="#8a949c" stroke-width="1.5"/>`;
-  s+=vkPf(X,Y,p(0,0),p(1,0),LF_B,3.6)+vkPf(X,Y,p(0,0),p(0,1),LF_G,3.6)+vkName(p(0,0)[0]+44,p(0,0)[1]+22,'a',{s:19,c:LF_B,b:1})+vkName(p(0,0)[0]+35,p(0,1)[1]+36,'b',{s:19,c:LF_G,b:1});
-  const pk=(q,n,dx,dy)=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="5.5" fill="${LF_R}"/>`+abT(q[0]+dx,q[1]+dy,n,{s:20,a:'start',c:LF_R});
-  return s+pk(p(4,0),'P',9,6)+pk(p(1,2),'Q',9,-9)+pk(p(2.5,3),'R',8,21)}};
+/* Aufgabe (20:30: „lange Grundpfeile, also Skalare auch kleiner 1“): a über drei, b über zwei Fliesen */
+BILDER['m8-muster']={w:486,h:290,alt:'Boden aus sechs mal vier gleichen Parallelogrammen. Vektor a geht vom linken unteren Eck drei Fliesen nach rechts, Vektor b zwei Fliesen nach rechts oben. P liegt eine Fliese rechts und eine Reihe über dem linken unteren Eck. Q liegt von P aus eine Fliese nach rechts und zwei Reihen nach oben. R liegt von Q aus vier Fliesen nach rechts und eine Reihe nach unten.',
+ svg:()=>{const X=x=>x,Y=y=>y,a=[60,0],b=[22,-58],O=[18,256],p=(i,j)=>[O[0]+i*a[0]+j*b[0],O[1]+j*b[1]],fl=['#eef4fb','#fbf1e3'];let s='';
+  for(let j=0;j<4;j++)for(let i=0;i<6;i++)s+=`<polygon points="${[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)].map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${fl[(i+j)%2]}" stroke="#8a949c" stroke-width="1.4"/>`;
+  s+=vkPf(X,Y,p(0,0),p(3,0),LF_B,4)+vkPf(X,Y,p(0,0),p(0,2),LF_G,4)+vkName(p(1.5,0)[0],p(0,0)[1]+26,'a',{s:21,c:LF_B,b:1})+vkName(p(0,1)[0]-17,p(0,1)[1]+2,'b',{s:21,c:LF_G,b:1});
+  const pk=(q,n,dx,dy)=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" fill="${LF_R}"/>`+abT(q[0]+dx,q[1]+dy,n,{s:21,a:'start',c:LF_R});
+  return s+pk(p(1,1),'P',10,22)+pk(p(2,3),'Q',10,-9)+pk(p(6,2),'R',11,7)}};
 /* patch608 Ende */
 /* patch609 Anfang */
 /* r, om: Vielfache der Ausgangswerte; lauf: Vergleichskurve und Satz dazu */

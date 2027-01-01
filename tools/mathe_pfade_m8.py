@@ -844,7 +844,7 @@ T('Parallelogramm und Quadrat', """**Wie findet man die fehlenden Eckpunkte?**
 > | Figur | gegeben | Rechnung |
 > | Parallelo­gramm | A, B, C | D = A + [[→BC]] |
 > | Quadrat | A, B | [[→AB]] = [[vek a; b]], [[→n]] = [[vek −b; a]][[br]]C = B + [[→n]],  D = A + [[→n]] |
-> [[→n]] = [[vek −b; a]] kippt nach links. Nach rechts gekippt, liegt das Quadrat auf der anderen Seite von AB.""")
+> Andere Kipprichtung [[→n]] = [[vek b; −a]]: Das Quadrat liegt auf der anderen Seite von AB.""")
 
 T('Vektoren im Parkettmuster', """**Wie kommt man entlang der Seiten von A nach H, wie von N nach A?**
 
@@ -868,7 +868,7 @@ if TEILEN:
     A(MT, ['m8-ag-mt-para', 'm8-ag-mt-quadrat'])
     PFAD('vektoren', 'Vektoren',
          'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).',
-         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=14, pkv=7)
+         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=15, pkv=7)
 else:
     A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
 
