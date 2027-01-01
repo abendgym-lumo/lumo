@@ -1415,9 +1415,7 @@ Ein Boot fährt mit v(t) = 2t + 3 (t in Sekunden, v(t) in m/s). Am Anfang ist es
 ~~
 ~ s(0) = 5 ⇒ C = 5
 
-s(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest.
-
-**Querverbindung Kurvendiskussion:** f ist die Ableitung von F. Der NEW-Trick gilt also auch für die Graphen von F und f.""")
+s(t) = t² + 3t + 5. Erst die **Anfangsbedingung** s(0) = 5 legt C fest.""")
 
 A('Anwenden: Stammfunktion', ['m8-an-stamm-xmax'])
 
