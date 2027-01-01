@@ -1432,10 +1432,13 @@ T('Bestimmtes Integral', """> **Bestimmtes Integral**
 [[Klick]]
 
 > **Rechenregeln**
-> | Regel | Formel | Zeichnung |
-> | Faktor | [[∫ a bis b]] c · f(x) dx = c · [[∫ a bis b]] f(x) dx | [[Skizze m8-fo-mal]] |
-> | Summe | [[∫ a bis b]] (f(x) + c) dx = [[∫ a bis b]] f(x) dx + c · (b − a) | [[Skizze m8-fo-plus]] |
-> | Intervall teilen | [[∫ a bis c]] f(x) dx = [[∫ a bis b]] f(x) dx + [[∫ b bis c]] f(x) dx | [[Skizze m8-fo-teil]] |""")
+> ~~
+> | Regel | Formel |
+> | Faktor | [[∫ a bis b]] c · f(x) dx [[br]]= c · [[∫ a bis b]] f(x) dx |
+> | Summe | [[∫ a bis b]] (f(x) + g(x)) dx [[br]]= [[∫ a bis b]] f(x) dx + [[∫ a bis b]] g(x) dx |
+> | Intervall teilen | [[∫ a bis c]] f(x) dx [[br]]= [[∫ a bis b]] f(x) dx + [[∫ b bis c]] f(x) dx |
+> ~~
+> [[Skizze m8-int-teil]]""")
 
 g_fl = {'kl': 'intfl', 'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 3, 'ymin': -2, 'ymax': 4, 'xstep': 1, 'ystep': 1, 'neben': True,
         'kurven': [{'name': 'f', 'f': 'x^2-1', 'von': -0.5, 'bis': 2.1,
@@ -1452,7 +1455,11 @@ Nein. Mit Technologie:
 
 ~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]
 
-**Flächeninhalt:**
+**Flächeninhalt:** Zuerst die Nullstelle berechnen.
+
+~ f(x) = 0 ⇒ x² − 1 = 0 ⇒ x₁ = −1, x₂ = 1
+
+Zwischen 0 und 2 liegt nur x = 1. Dort wird geteilt:
 
 ~ A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx
 ~ = [[2 | 3]] + [[4 | 3]] = 2
@@ -1460,8 +1467,9 @@ Nein. Mit Technologie:
 Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.
 
 > **Flächeninhalt**
+> Beim Integrieren zählen Flächen unter der x-Achse **negativ**. Deshalb der Betrag.
 > ~~
-> **Mit der x-Achse:** an der Nullstelle n teilen
+> **Mit der x-Achse:** f(x) = 0 lösen, an der Nullstelle n teilen
 > ~ A = [[Betrag]] [[∫ a bis n]] f(x) dx [[/Betrag]] + [[∫ n bis b]] f(x) dx
 > [[Skizze m8-fl-achse]]
 > ~~
@@ -1474,6 +1482,7 @@ Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie daz
 > **Technologie: Integral und Fläche**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |
+> | Nullstelle | Löse(x^2 - 1 = 0, x) | solve(x^2-1=0,x) |
 > | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |""", [g_fl])
 
 A('Anwenden: Integral und Fläche', ['m8-an-int-ftab', 'm8-an-int-naeherung', 'm8-an-int-flaechen'])
