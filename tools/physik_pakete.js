@@ -754,6 +754,57 @@
   ]
  },
  {
+  "id": "pk-pu3-kraefte",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kräfte im Alltag",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kräfte im Alltag“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-kr-pk-zuord",
+   "pu3-kr-pk-planet-tab",
+   "pu3-kr-pk-sand-mc",
+   "pu3-kr-pk-luecke",
+   "pu3-kr-pk-expander-tab",
+   "pu3-kr-pk-fair-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-gegenkraft",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kraft und Gegenkraft",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kraft und Gegenkraft“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-gk-pk-zuord",
+   "pu3-gk-pk-sprung-mc",
+   "pu3-gk-pk-luecke",
+   "pu3-gk-pk-tab",
+   "pu3-gk-pk-magnet-mc",
+   "pu3-gk-pk-segel-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-verkehr",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Sicher unterwegs",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Sicher unterwegs“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-vk-pk-zuord",
+   "pu3-vk-pk-tab",
+   "pu3-vk-pk-kopfhoerer-mc",
+   "pu3-vk-pk-luecke",
+   "pu3-vk-pk-licht-mc",
+   "pu3-vk-pk-dreissig-mc"
+  ]
+ },
+ {
   "id": "pk-pu3-stromkreis",
   "sek": 1,
   "m": 3,

@@ -15,7 +15,7 @@ if KA in s:
     a = s.index(KA); s = s[:a] + A + s[s.index(EA) + len(EA):]
 else:
     mk = "const pfNr=pf=>pf?"; assert s.count(mk) == 1; s = s.replace(mk, A + mk)
-CSS = '''/* patch700 */.pu-quiz .par-f{min-height:2.6em}.pu-quiz .par-v{min-height:2.8em}.par-v.pu-ok{color:#17703d;font-weight:600}.par-v.pu-no{color:#a5281b;font-weight:600}.anim-ctl button.pu-r{background:#dff3e4;border-color:#1e8449;color:#145a32;font-weight:700}.anim-ctl button.pu-f{background:#fdeceb;border-color:#b3261e;color:#8e1b12}.par-g [data-pk]:focus-visible{outline:3px solid #f5b800;outline-offset:2px}.pu .rtx .ptab td:not(:has(svg)),.pu #skBlatt .ptab td:not(:has(svg)){text-align:left}.fb.warn .hilf+.hilf{margin-top:8px;padding-top:8px;border-top:1px dashed #d9b75a}
+CSS = '''/* patch700 */.pu-quiz .par-f{min-height:2.6em}.pu-quiz .par-v{min-height:2.8em}.par-v.pu-ok{color:#17703d;font-weight:600}.par-v.pu-no{color:#a5281b;font-weight:600}.anim-ctl button.pu-r{background:#dff3e4;border-color:#1e8449;color:#145a32;font-weight:700}.anim-ctl button.pu-f{background:#fdeceb;border-color:#b3261e;color:#8e1b12}.par-g [data-pk]:focus-visible{outline:3px solid #f5b800;outline-offset:2px}.pu .rtx .ptab td:not(:has(svg)),.pu #skBlatt .ptab td:not(:has(svg)){text-align:left}.pu .rtx .ptab td:empty,.pu #skBlatt .ptab td:empty{min-width:2.8em}@media(max-width:480px){.pu .rtx .ptab td:empty{min-width:1.9em}}.fb.warn .hilf+.hilf{margin-top:8px;padding-top:8px;border-top:1px dashed #d9b75a}
 '''
 if '/* patch700 */' in s: s = re.sub(r'/\* patch700 \*/[^\n]*\n', lambda m: CSS, s, count=1)
 else:

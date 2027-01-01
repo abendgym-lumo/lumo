@@ -26,7 +26,7 @@ function puQuiz(box,o){const{E,gd,pf,pd}=puBox(box),R=o.R,n=R.length;let i=0,p=0
   const c=animCtl(box),c2=animCtl(box);c2.classList.add('ph-ctl');
   const mal=()=>{c.textContent='';c2.textContent='';
     if(fertig){gd.innerHTML=puSvg(o.h,puPokal(180,o.h/2-6,p,n),`${p} von ${n} richtig`);puText(pf,`${p} von ${n} richtig`);puText(pd,p===n?'Alles richtig. Erklär die schwierigste Frage jemandem, der nicht dabei war.':p>=n*.6?'Gut. Schau dir die Fragen an, bei denen du unsicher warst.':'Probier es gleich noch einmal, du hast die Erklärungen jetzt gelesen.');animBtn(c2,'↺ Nochmal',()=>{i=p=0;w=-1;fertig=false;mal()}).className='pri';return}
-    const[b,f,O,r,wa]=R[i];gd.innerHTML=puSvg(o.h,(b?b(w):'')+svgT(326,16,`${i+1} von ${n}`,{s:13,b:1,a:'end',c:'#5b6275'}),f);puText(pf,f);
+    const[b,f,O,r,wa]=R[i];gd.innerHTML=puSvg(o.h,(b?b(w):'')+svgT(326,16,`${i+1} von ${n}`,{s:13,b:1,a:'end',c:'#5b6275',bg:'#fff'}),f);puText(pf,f);
     puText(pd,w<0?'':(w===r?'✓ Richtig. ':'✗ Nicht ganz. ')+wa);pd.className='par-v'+(w<0?'':w===r?' pu-ok':' pu-no');
     O.forEach((t,j)=>{const k=animBtn(c,(w>=0?(j===r?'✓ ':j===w?'✗ ':''):'')+t,()=>{if(w>=0)return;w=j;if(j===r)p++;mal();c2.querySelector('button')?.focus({preventScroll:true})});k.className='ph-wahl'+(w>=0&&j===r?' pu-r':w===j?' pu-f':'');if(w>=0)k.setAttribute('aria-disabled','true')});
     if(w>=0)animBtn(c2,i<n-1?'Weiter ▶':'Ergebnis ▶',()=>{if(i<n-1){i++;w=-1}else fertig=true;mal();(c.querySelector('button')||c2.querySelector('button')).focus({preventScroll:true})}).className='pri'};

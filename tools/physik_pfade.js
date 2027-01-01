@@ -3818,12 +3818,12 @@
    {
     "typ": "text",
     "titel": "Miss dein Gehtempo",
-    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal? [[+]] Man drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
+    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal?\n\n[[Klick]]\n\nMan drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
    },
    {
     "typ": "text",
     "titel": "Meter pro Sekunde und Kilometer pro Stunde",
-    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Sprint eines Weltklasseläufers | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 (gerundet) |"
+    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Welt­rekord im Sprint | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 |"
    },
    {
     "typ": "aufgaben",
@@ -3897,7 +3897,7 @@
    {
     "typ": "text",
     "titel": "Forschen: Mach deine eigene Punktspur",
-    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| Mit Kreide | Mit einem Gerät der Schule |\n| Jemand klatscht jede Sekunde. | Ball von der Seite filmen. |\n| Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiterschalten. |\n| | Die Stellen auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?** [[+]] Auf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
+    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| | Mit Kreide | Mit einem Gerät der Schule |\n| 1 | Jemand klatscht jede Sekunde. | Den Ball von der Seite filmen. |\n| 2 | Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiter­schalten, jede Stelle auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?**\n\n[[Klick]]\n\nAuf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
    },
    {
     "typ": "aufgaben",
@@ -3956,7 +3956,7 @@
    {
     "typ": "text",
     "titel": "Probier es mit einer Murmel",
-    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast? [[+]] Die Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt? [[+]] Sie wird weniger abgelenkt."
+    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast?\n\n[[Klick]]\n\nDie Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt?\n\n[[Klick]]\n\nSie wird weniger abgelenkt."
    },
    {
     "typ": "text",
@@ -3994,7 +3994,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Merke |\n> | ohne Kraft | Tempo und Richtung bleiben gleich. |\n> | mit Kraft | Es kommt eine Zusatzgeschwindigkeit dazu. |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
+    "text": "> | Begriff | Merke |\n> | ohne Kraft | nichts ändert sich |\n> | mit Kraft | neue Geschwin­digkeit = alte + Zusatz |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
    },
    {
     "typ": "aufgaben",
@@ -4003,6 +4003,223 @@
      "pu3-ae-st-mc",
      "pu3-ae-st-weltall-mc",
      "pu3-ae-st-helm-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-kraefte",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kräfte im Alltag",
+  "beschr": "Sechs Kräfte erkennen, mit der Feder messen, eine Gummiringwaage bauen und Kisten über Eis und Teppich ziehen. Mit dem Spiel „Welche Kraft?“. Etwa 200 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Kräfte-Quiz | 20 |\n| Feder und Newton | 20 |\n| Gummiringwaage | 40 |\n| Reibung | 20 |\n| Welt ohne Reibung | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Gummiring, Plastikbecher, Schnur, Lineal, zehn gleiche Münzen, Radiergummi. Für die ganze Klasse: Kraftmesser, Holzklotz, verschiedene Unterlagen.\n\n**Das glauben viele:** „Am Mond gibt es keine Schwerkraft.“ „Masse und Gewicht sind dasselbe.“ „Kraft steckt in einem Körper.“ Besser: Eine Kraft wirkt immer **zwischen** zwei Dingen. Das kommt im nächsten Lernpfad.\n\n**Hintergrund:** Im Alltag sagen wir „Gewicht“ und meinen Kilogramm. Eine Balkenwaage vergleicht Massen und zeigt am Mond dasselbe wie auf der Erde. Ein Gummiring dehnt sich nicht so gleichmäßig wie eine Feder. Das darf beim Diagramm auffallen.\n\n**Berufe:** Orthopädietechnik, Schitechnik, Reifenentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Astronautin wiegt auf der Erde 60 kg. Was ändert sich, wenn sie auf dem Mond steht?**\n\n| | Meine Vermu­tung |\n| A | Sie hat weniger Masse und wird leichter angezogen. |\n| B | Ihre Masse bleibt gleich, aber sie wird schwächer angezogen. |\n| C | Es ändert sich nichts. |\n| D | Sie schwebt, denn auf dem Mond gibt es keine Schwerkraft. |\n\nSchreib deinen Buchstaben ins Heft."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Kraft ist das?",
+    "text": "**Kräfte sieht man nicht. Man erkennt sie an ihrer Wirkung:** Etwas wird schneller, langsamer, ändert die Richtung oder wird verformt. Sechs Bilder, rate mit.\n\n[[Animation pukraftquiz]]\n\n[[Klick]]\n\n| Kraft | Woher kommt sie? |\n| Gewichts­kraft | [[+]] Die Erde zieht alles an. |\n| Reibung | [[+]] Zwei Oberflächen berühren einander. |\n| Federkraft | [[+]] Etwas Gespanntes will in seine alte Form zurück. |\n| Magnetkraft | [[+]] Magnete ziehen Eisen an. |\n| elektrische Kraft | [[+]] Geladene Dinge ziehen an oder stoßen ab. |\n| Auftrieb | [[+]] Wasser oder Luft drückt von unten. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gewicht: eine Feder misst mit",
+    "text": "**Häng eine Tafel Schokolade nach der anderen an die Feder.** Wie weit wird sie bei vier Tafeln gedehnt? Schätz, bevor du schiebst.\n\n[[Animation pufeder]]\n\n[[Klick]]\n\n> Kräfte misst man in **Newton** (N), mit einem **Kraftmesser**.\n> 100 g werden auf der Erde mit ungefähr **1 N** angezogen, 1 kg mit **10 N**.\n\n[[Klick]]\n\n| | Erde | Mond |\n| Masse der Schokolade | 600 g | [[+]] 600 g |\n| Gewichts­kraft | 6 N | [[+]] 1 N |\n\n[[Klick]]\n\n> **Masse** (in kg): wie viel Stoff da ist. Sie ist überall gleich.\n> **Gewichtskraft** (in N): wie stark man angezogen wird. Sie hängt vom Ort ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau eine Gummiringwaage",
+    "text": "**Aus einem Gummiring, einem Becher und einem Lineal wird eine Waage.**\n\n| | So geht es |\n| 1 | Hängt den Becher mit einer Schnur an den Gummiring. |\n| 2 | Haltet das Lineal daneben und merkt euch, wo der Rand des leeren Bechers steht. |\n| 3 | Legt Münzen hinein: eine, zwei, drei … und notiert die Dehnung. |\n\n[[Klick]]\n\n| Münzen | 1 | 2 | 3 | 4 |\n| Dehnung in mm | | | | |\n\n[[Klick]]\n\n**Jetzt misst die Waage:** Legt einen Radiergummi hinein. Wie viele Münzen wiegt er?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-kr-kraft-ein",
+     "pu3-kr-gewicht-tab",
+     "pu3-kr-masse-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung: manchmal lästig, manchmal lebenswichtig",
+    "text": "**Tom zieht eine Kiste über Eis, Holz und Teppich. Wo muss er am stärksten ziehen?** Und was ändert sich, wenn Bücher darauf liegen?\n\n[[Animation pureib]]\n\n[[Klick]]\n\n> Die Reibung ist größer, wenn die Flächen **rauer** sind und **stärker aneinandergedrückt** werden.\n\n[[Klick]]\n\n| Hier will man viel Reibung | Hier will man wenig Reibung |\n| [[+]] Schuhsohle | [[+]] Schi auf Schnee |\n| [[+]] Fahrradbremse | [[+]] Radlager |\n| [[+]] Autoreifen | [[+]] Rutsche |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Reibung: eine verrückte Welt",
+    "text": "**Stell dir vor, ab morgen gibt es keine Reibung mehr.** Was würde in der Früh passieren? Schreibt zu zweit fünf Sätze.\n\n[[Klick]]\n\n| | [[?]] Ohne Reibung … |\n| Aufstehen | [[?]] Die Füße rutschen am Boden weg. |\n| Anziehen | [[?]] Jeder Knoten geht von selbst auf. |\n| Frühstück | [[?]] Das Brot rutscht aus der Hand. |\n| Schulweg | [[?]] Der Bus fährt nicht an und kann nicht bremsen. |\n| Schreiben | [[?]] Der Bleistift hinterlässt keine Spur. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-kr-reib-mc",
+     "pu3-kr-zug-tab",
+     "pu3-kr-rad-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), 100 g ziehen mit 1 N |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Auf einer Federwaage würde auf dem Mond weniger stehen. Was zeigt eine Balkenwaage mit Gewichtsstücken?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-kr-st-mond-mc",
+     "pu3-kr-st-mc",
+     "pu3-kr-st-feder-tab"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-gegenkraft",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kraft und Gegenkraft",
+  "beschr": "Zwei Boote mit einem Seil, zwei Federwaagen, eine Ballonrakete: Kräfte treten immer zu zweit auf. Mit dem Spiel „Such die Gegenkraft“. Etwa 170 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 10 |\n| Zwei Boote, Merksatz | 20 |\n| Zwei Federwaagen | 20 |\n| Such die Gegenkraft | 15 |\n| Ballonrakete | 40 |\n| Warum heben sie sich nicht auf? | 15 |\n| Üben | 30 |\n\n**Material je Gruppe:** zwei Kraftmesser, lange Schnur, Strohhalm, Luftballon, Klebeband. Schön für die ganze Klasse: zwei Rollbretter oder Drehsessel mit Rollen und ein Seil.\n\n**Das glauben viele:** „Der Stärkere zieht stärker.“ „Bei einem Zusammenstoß drückt der Lkw stärker auf das Auto als das Auto auf den Lkw.“ Die Kräfte sind gleich groß, die Folgen sind verschieden, weil die Massen verschieden sind.\n\n**Hintergrund:** Das ist das Wechselwirkungsgesetz, das im Lehrplan ausdrücklich steht. Gewichtskraft und die Kraft des Bodens auf ein liegendes Buch sind **kein** solches Paar, denn beide wirken auf das Buch.\n\n**Sicherheit:** Auf Rollbrettern sitzen, nicht stehen. Helm empfohlen.\n\n**Berufe:** Raumfahrttechnik, Schiffbau, Sportwissenschaft.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei gleiche Boote, dazwischen ein Seil. Tom hält sein Ende nur fest, Mia zieht. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Nur Toms Boot bewegt sich zu Mia. |\n| B | Nur Mias Boot bewegt sich zu Tom. |\n| C | Beide Boote bewegen sich aufeinander zu. |\n| D | Kein Boot bewegt sich, denn Mia sitzt selbst im Boot. |\n\nSpielt es mit den Händen nach, bevor ihr abstimmt."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Boote, ein Seil",
+    "text": "**Jetzt ziehen sie wirklich.** Probiert alle vier Fälle aus und sagt jedes Mal zuerst, was passiert.\n\n[[Animation puboote]]\n\n[[Klick]]\n\n| Wer zieht? | Welches Boot bewegt sich? |\n| nur Mia | [[+]] beide, gleich weit |\n| nur Tom | [[+]] beide, gleich weit |\n| Tom hat Steine im Boot | [[+]] beide, aber Toms Boot weniger weit |\n\n[[Klick]]\n\n> **Kräfte treten immer zu zweit auf.** Zieht Mia an Tom, dann zieht Tom gleich stark an Mia.\n> Kraft und Gegenkraft sind **gleich groß** und zeigen in **entgegengesetzte Richtungen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Zwei Federwaagen",
+    "text": "**Hängt zwei Kraftmesser ineinander und zieht.** Zeigt einer mehr als der andere, wenn nur eine Person zieht?\n\n| | linker Kraft­messer | rechter Kraft­messer |\n| nur links ziehen | | |\n| nur rechts ziehen | | |\n| beide ziehen | | |\n\n[[Klick]]\n\n**Ergebnis:** Beide zeigen immer **dasselbe**, egal wer zieht.\n\n[[Klick]]\n\n**Ohne Kraftmesser:** Zwei gleiche Gummiringe ineinanderhängen und ziehen. Beide werden immer gleich lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-gk-tauzieh-mc",
+     "pu3-gk-paar-zuord",
+     "pu3-gk-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Such die Gegenkraft",
+    "text": "**Schwimmen, Gehen, Fliegen: Ohne Gegenkraft kommt man nicht vom Fleck.** Fünf Bilder.\n\n[[Animation pugegen]]\n\n[[Klick]]\n\n> Um voranzukommen, drückt man etwas **nach hinten**: den Boden, das Wasser oder Gas.\n> Die Gegenkraft schiebt uns **nach vorne**."
+   },
+   {
+    "typ": "text",
+    "titel": "Versuch: Die Ballonrakete",
+    "text": "**Ein Luftballon fährt an einer Schnur quer durch die Klasse.**\n\n| | So geht es |\n| 1 | Fädelt eine lange Schnur durch einen Strohhalm und spannt sie quer durch den Raum. |\n| 2 | Blast einen Luftballon auf und haltet ihn zu. |\n| 3 | Klebt ihn mit Klebeband an den Strohhalm und lasst los. |\n\n[[Klick]]\n\n**Wettbewerb:** Welche Gruppe kommt am weitesten? Ändert immer nur eine Sache: wie viel Luft, wie lang der Ballon, wie straff die Schnur.\n\n[[Klick]]\n\nErklärt den Flug mit den Wörtern **Kraft** und **Gegenkraft**:\n\n[[Klick]]\n\nDer Ballon drückt die Luft nach hinten. Die Luft drückt den Ballon gleich stark nach vorne."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum heben sie sich nicht auf?",
+    "text": "**Wenn beide Kräfte gleich groß sind, müsste dann nicht alles stehen bleiben?** Diskutiert zu zweit.\n\n[[Klick]]\n\n| | wirkt auf |\n| Mia zieht an Tom | [[+]] Tom |\n| Tom zieht an Mia | [[+]] Mia |\n\n[[Klick]]\n\n> Kraft und Gegenkraft wirken auf **zwei verschiedene Körper**. Darum heben sie sich nicht auf.\n\n[[Klick]]\n\n**Und die Erde?** Springst du hoch, zieht dich die Erde herunter. Ziehst du auch die Erde an?\n\n[[Klick]]\n\nJa, gleich stark. Aber sie hat so viel Masse, dass man nichts davon merkt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-gk-apfel-mc",
+     "pu3-gk-eis-mc",
+     "pu3-gk-wer-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft und Gegenkraft | immer gleich groß, entgegen­gesetzt |\n> | Sie wirken auf | zwei verschiedene Körper |\n> | Antrieb | nach hinten drücken, nach vorne kommen |\n> | verschiedene Massen | Der leichtere Körper wird schneller. |\n\n**Rückblick:** Bei den Booten war C richtig. Findest du heute auf dem Heimweg drei Beispiele für Kraft und Gegenkraft?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-gk-st-mc",
+     "pu3-gk-st-rakete-mc",
+     "pu3-gk-st-lkw-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-verkehr",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Sicher unterwegs",
+  "beschr": "Die eigene Reaktionszeit messen, den Anhalteweg mit und ohne Ablenkung vergleichen, Helm und Gurt verstehen. Mit dem fallenden Lineal. Etwa 180 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen und abschreiten | 10 |\n| Reaktions­zeit messen | 30 |\n| Anhalte­weg | 25 |\n| Was macht den Weg länger? | 15 |\n| Helm und Gurt, Eierversuch | 30 |\n| Üben | 40 |\n\n**Material:** je Zweiergruppe ein 30-cm-Lineal. Für den Eierversuch: Eier, Sackerl, Schachtel, Zeitungspapier.\n\n**Das glauben viele:** „Doppelt so schnell heißt doppelt so langer Weg.“ „Mit dem Gurt kann man sich auch mit den Händen abstützen.“ Bei 50 km/h müsste man mehr als das Zwanzigfache seines Gewichts halten.\n\n**Hintergrund:** Die Faustformeln aus der Fahrschule: Reaktionsweg = Tempo durch 10 mal 3, Bremsweg = Tempo durch 10 mal Tempo durch 10. Bei einer Notbremsung ist der Bremsweg ungefähr halb so lang.\n\n**Fächer verbinden:** Verkehrs- und Mobilitätsbildung (fächerübergreifendes Thema), Mathematik, Bewegung und Sport.\n\n**Achtung:** In manchen Klassen gibt es Kinder mit Unfällen in der Familie. Keine Unfallbilder zeigen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Mit 30 km/h braucht ein Auto etwa 18 m, bis es steht. Wie viel braucht es mit 60 km/h?**\n\n| | Meine Vermu­tung |\n| A | auch ungefähr 18 m |\n| B | ungefähr 25 m |\n| C | ungefähr 36 m, also das Doppelte |\n| D | ungefähr 54 m, also das Dreifache |\n\nSchreitet die Länge, die ihr gewählt habt, auf dem Gang ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell reagierst du?",
+    "text": "**Ein Lineal fällt, du fängst es.** Je weniger Zentimeter, desto schneller warst du.\n\n| | So geht es |\n| 1 | Jemand hält das Lineal oben. Du hältst Daumen und Zeigefinger bei 0 cm offen. |\n| 2 | Es fällt ohne Vorwarnung. Du fängst es und liest ab. |\n| 3 | Macht fünf Versuche. |\n| 4 | Jetzt noch einmal: Dabei zählst du laut in Siebenerschritten. |\n\n[[Klick]]\n\n[[Animation pulineal]]\n\n[[Klick]]\n\n| gefangen bei | Zeit |\n| 5 cm | 0,1 s |\n| 11 cm | 0,15 s |\n| 20 cm | 0,2 s |\n| 31 cm | 0,25 s |\n\n[[Klick]]\n\n> Die **Reaktionszeit** ist die Zeit vom Sehen bis zum Handeln. Wer abgelenkt ist, reagiert **viel später**."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Ball auf der Straße",
+    "text": "**Ein Ball rollt auf die Straße. Kann das Auto noch anhalten?** Wählt Tempo und Situation, sagt zuerst, was passiert.\n\n[[Animation puanhalt]]\n\n[[Klick]]\n\n> ~ Anhalteweg = Reaktionsweg + Bremsweg\n> **Reaktionsweg:** Man hat die Gefahr gesehen, aber noch nicht gebremst.\n> **Bremsweg:** Die Bremse wirkt.\n\n[[Klick]]\n\n| km/h | Reaktion | Bremsen | Summe |\n| 30 | 9 m | 9 m | [[+]] 18 m |\n| 60 | 18 m | 36 m | [[+]] 54 m |\n\n[[Klick]]\n\n> **Doppeltes Tempo:** doppelter Reaktionsweg, aber **vierfacher** Bremsweg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-vk-was-ein",
+     "pu3-vk-anhalt-tab",
+     "pu3-vk-ablenk-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht den Weg länger?",
+    "text": "**Reaktionsweg oder Bremsweg?** Was wird jeweils länger? Überleg zuerst.\n\n| | [[?]] Länger wird |\n| Blick aufs Handy | [[?]] der Reaktions­weg |\n| Müdigkeit, Alkohol | [[?]] der Reaktions­weg |\n| nasse oder eisige Straße | [[?]] der Bremsweg |\n| abgefahrene Reifen | [[?]] der Bremsweg |\n| höheres Tempo | [[?]] beide |\n\n[[Klick]]\n\n**Ausprobieren:** Eine Sekunde aufs Handy schauen, und das Rad fährt mit 18 km/h weiter. Wie weit kommst du blind?\n\n[[Klick]]\n\n18 km/h sind 5 m/s. Du fährst 5 m, ohne hinzuschauen. Schreitet es ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Helm, Gurt und Knautschzone",
+    "text": "**Alle drei machen dasselbe: Sie verlängern die Zeit beim Abbremsen.** Warum hilft das?\n\n[[Klick]]\n\nDer Kopf muss von seinem Tempo auf null kommen. Dauert das länger, ist die **Kraft kleiner**.\n\n[[Klick]]\n\n**Versuch:** Lasst ein rohes Ei aus 1 m Höhe fallen, einmal auf den Boden (in einem Sackerl) und einmal in eine Schachtel mit Zeitungspapier.\n\n[[Klick]]\n\n| | ohne Schutz | mit Helm |\n| Der Kopf bremst auf | [[+]] wenigen Millimetern | [[+]] zwei bis drei Zentimetern |\n| Die Kraft ist | [[+]] sehr groß | [[+]] viel kleiner |\n\n[[Klick]]\n\n> Ein Helm wirkt nur, wenn er **fest sitzt** und der Riemen **geschlossen** ist. Nach einem Sturz braucht man einen neuen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-vk-helm-luecke",
+     "pu3-vk-nass-mc",
+     "pu3-vk-handy-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Reaktions­weg | Gefahr gesehen, noch nicht gebremst |\n> | Bremsweg | von der Bremse bis zum Stehen |\n> | doppeltes Tempo | Bremsweg viermal so lang |\n> | Ablenkung | Reaktions­weg doppelt oder mehr |\n> | Helm, Gurt | längeres Abbremsen, kleinere Kraft |\n\n**Rückblick:** Richtig war D. Das überrascht fast alle. Erklär es jemandem zu Hause mit dem Auto deiner Familie als Beispiel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-vk-st-mc",
+     "pu3-vk-st-weg-mc",
+     "pu3-vk-st-zone-mc"
     ]
    }
   ]

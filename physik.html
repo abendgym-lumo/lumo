@@ -3791,6 +3791,169 @@ const BANK=[
  opts:['nach oben','schräg nach rechts oben, genau in die neue Richtung','nach links','gar nicht, sie lenkt mit Flügeln'],
  fb:['','Dann würde sie zwar abgelenkt, aber auch viel schneller. Ein Schub quer genügt.','Dann würde sie nur langsamer.','Im Weltall gibt es keine Luft für Flügel.'],
  hint:'Die alte Geschwindigkeit nach rechts hat sie schon. Was fehlt?',lsg:'Alte Geschwindigkeit nach rechts plus Zusatz nach oben ergibt schräg nach rechts oben.'},
+/* ===== Physik 3. Klasse, Kräfte (3.4 bis 3.6), ab 01.01.2027. Aufbau wie physik_u3_strom.js ===== */
+/* --- 3.4 Kräfte im Alltag --- */
+{id:'pu3-kr-kraft-ein',typ:'einordnen',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Welche Kraft wirkt?',text:'Ordne die Beispiele der wichtigsten Kraft zu.',
+ felder:[{t:'Gewichtskraft'},{t:'Reibung'},{t:'Federkraft'}],karten:[['Der Regen fällt.','Gewichtskraft'],['Das Rad bremst.','Reibung'],['Der Bogen schießt den Pfeil ab.','Federkraft'],['Die Schaukel zieht dich wieder nach unten.','Gewichtskraft'],['Der Kugelschreiber klickt zurück.','Federkraft'],['Die Hände werden beim Reiben warm.','Reibung']],
+ hint:'Fällt etwas? Reibt etwas? Ist etwas gespannt?',lsg:'Gewichtskraft: Regen, Schaukel. Reibung: Rad, Hände. Federkraft: Bogen, Kugelschreiber.'},
+{id:'pu3-kr-gewicht-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Wie viel Newton?',text:'Auf der Erde wird 1 kg mit ungefähr 10 N angezogen.',
+ tab:[['','Masse','Kraft'],['Apfel','200 g','?2 N'],['Schultasche','6 kg','?60 N'],['Hund','?15 kg','150 N']],gen:0.01,fol:{},
+ fe:{0:[['20','200 g sind nur 0,2 kg. 100 g ziehen mit 1 N.'],['2000','Nicht mit Gramm rechnen: 100 g ziehen mit 1 N.']]},
+ hint:'100 g ziehen mit 1 N, 1 kg zieht mit 10 N.',lsg:'200 g: 2 N. 6 kg: 60 N. 150 N: 15 kg.'},
+{id:'pu3-kr-masse-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Masse und Gewichtskraft',text:'Wie viel Stoff in einem Körper steckt, sagt die {{Masse|Gewichtskraft|Reibung}}. Sie wird in {{Kilogramm|Newton|Meter}} angegeben und ist auf dem Mond {{gleich groß|kleiner|null}}. Wie stark der Mond den Körper anzieht, sagt die {{Gewichtskraft|Masse}}. Sie wird in {{Newton|Kilogramm}} angegeben.',
+ hint:'Denk an die Schokolade am Mond.',lsg:'Masse; Kilogramm; gleich groß; Gewichtskraft; Newton.'},
+{id:'pu3-kr-reib-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Streuen bei Glatteis',text:'Warum streut man bei Glatteis Splitt auf den Gehsteig?',
+ opts:['Die Oberfläche wird rauer, die Reibung wird größer.','Der Splitt macht das Eis wärmer.','Die Reibung wird kleiner, man rutscht leichter drüber.','Der Splitt macht die Schuhe schwerer.'],
+ fb:['','Splitt schmilzt das Eis nicht. Das macht Salz.','Dann würde man noch leichter ausrutschen.','Am Gewicht ändert sich nichts.'],
+ hint:'Rau oder glatt: Wo ist die Reibung größer?',lsg:'Raue Oberflächen haben mehr Reibung. Dann rutscht man nicht aus.'},
+{id:'pu3-kr-zug-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Kisten ziehen',text:'Eine leere Kiste auf dem Holzboden braucht 3 N. Jedes Buch ist so schwer wie die leere Kiste.',
+ tab:[['Kiste','Zugkraft in N'],['leer','3'],['mit 1 Buch','?6'],['mit 2 Büchern','?9'],['mit 4 Büchern','?15']],gen:0.1,fol:{},
+ fe:{2:[['12','4 Bücher und die Kiste selbst, das sind fünfmal 3 N.']]},
+ hint:'Wie oft ist das Gewicht der leeren Kiste da?',lsg:'Kiste + 1 Buch: 2 · 3 = 6. Kiste + 2 Bücher: 3 · 3 = 9. Kiste + 4 Bücher: 5 · 3 = 15.'},
+{id:'pu3-kr-rad-ein',typ:'einordnen',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Am Fahrrad',text:'Wo soll am Fahrrad viel Reibung sein, wo wenig?',
+ felder:[{t:'viel Reibung'},{t:'wenig Reibung'}],karten:[['Reifen auf der Straße','viel Reibung'],['Bremsbeläge','viel Reibung'],['Lager im Rad','wenig Reibung'],['Kette am Zahnrad','wenig Reibung','Darum ölt man sie.'],['Griffe am Lenker','viel Reibung'],['Schuhe auf dem Pedal','viel Reibung']],
+ hint:'Soll es halten oder soll es sich leicht drehen?',lsg:'Viel Reibung: Reifen, Bremsen, Griffe, Pedal. Wenig Reibung: Lager und Kette, darum werden sie geölt.'},
+{id:'pu3-kr-st-mond-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Eine Reise zum Mond',text:'Was ist bei einer 2-kg-Hantel auf dem Mond anders als auf der Erde?',
+ opts:['Sie wird schwächer angezogen, es sind aber noch immer 2 kg.','Sie hat nur mehr ungefähr 0,3 kg.','Sie schwebt, weil es keine Anziehung gibt.','Gar nichts ist anders.'],
+ fb:['','Die Masse ändert sich nicht, es geht ja kein Metall verloren.','Auch der Mond zieht an, nur schwächer als die Erde.','Man könnte sie viel leichter hochheben.'],
+ hint:'Masse oder Gewichtskraft: Was hängt vom Ort ab?',lsg:'Die Masse bleibt 2 kg, die Gewichtskraft sinkt von 20 N auf etwa 3 N.'},
+{id:'pu3-kr-st-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Woran erkennt man eine Kraft?',text:'Bei welchem Beispiel sieht man sicher, dass eine Kraft etwas verändert?',
+ opts:['Ein Ball wird beim Aufprall kurz platt.','Ein Zug fährt mit gleichem Tempo geradeaus.','Ein Auto hat 1200 kg Masse.','Ein Ball ist rot.'],
+ fb:['','Hier ändert sich weder Tempo noch Richtung noch Form.','Das ist eine Eigenschaft, keine Veränderung.','Die Farbe hat mit Kräften nichts zu tun.'],
+ hint:'Schneller, langsamer, andere Richtung oder andere Form.',lsg:'Der Ball wird verformt, das ist eine Wirkung einer Kraft.'},
+{id:'pu3-kr-st-feder-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Eine Feder als Waage',text:'Eine Feder wird von 1 N um 2 cm gedehnt. Doppelte Kraft, doppelte Dehnung.',
+ tab:[['Kraft','Dehnung'],['1 N','2 cm'],['3 N','?6 cm'],['?5 N','10 cm'],['8 N','?16 cm']],gen:0.01,fol:{},
+ hint:'Wie viele Zentimeter kommen je Newton dazu?',lsg:'3 · 2 = 6 cm; 10 : 2 = 5 N; 8 · 2 = 16 cm.'},
+/* Paket 3.4 */
+{id:'pu3-kr-pk-zuord',typ:'zuord',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Kräfte und Gegenstände',text:'Wo steckt welche Kraft dahinter?',
+ paare:[['Sprungfeder in der Matratze','Federkraft'],['Kompassnadel dreht sich','Magnetkraft'],['Haare stehen nach dem Kämmen ab','elektrische Kraft'],['Heißluftballon steigt','Auftrieb']],
+ hint:'Was drückt, was zieht?',lsg:'Matratze: Federkraft. Kompass: Magnetkraft. Haare: elektrische Kraft. Ballon: Auftrieb.'},
+{id:'pu3-kr-pk-planet-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Auf anderen Himmelskörpern',text:'So stark wird 1 kg angezogen: Erde 10 N, Mars 4 N, Jupiter 25 N. Ein Rucksack hat 4 kg.',
+ tab:[['Ort','Gewichtskraft in N'],['Erde','?40'],['Mars','?16'],['Jupiter','?100']],gen:0.1,fol:{},
+ hint:'4 kg heißt: viermal so viel wie bei 1 kg.',lsg:'4 · 10 = 40 N, 4 · 4 = 16 N, 4 · 25 = 100 N. Die Masse ist überall 4 kg.'},
+{id:'pu3-kr-pk-sand-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Der volle Rucksack',text:'Du ziehst einen Schlitten. Jetzt setzt sich dein Bruder darauf. Warum brauchst du mehr Kraft?',
+ opts:['Der Schlitten wird stärker auf den Schnee gedrückt, die Reibung ist größer.','Der Schnee wird durch das Gewicht rauer.','Der Schlitten hat jetzt weniger Masse.','Dein Bruder zieht in die andere Richtung.'],
+ fb:['','Die Oberfläche bleibt dieselbe.','Es kommt Masse dazu.','Er sitzt nur darauf.'],
+ hint:'Wovon hängt die Reibung ab?',lsg:'Mehr Gewicht drückt stärker auf den Schnee: mehr Reibung.'},
+{id:'pu3-kr-pk-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Beim Klettern',text:'Kletterschuhe haben eine Sohle aus weichem Gummi. Dadurch ist die {{Reibung|Gewichtskraft|Masse}} am Fels groß. Ein wenig Magnesia trocknet die Hände, damit sie nicht {{rutschen|kleben|brennen}}. Das Seil dehnt sich beim Sturz ein wenig, es wirkt wie eine {{Feder|Bremse aus Holz|Waage}}. Nach unten zieht die {{Gewichtskraft|Reibung|Magnetkraft}}.',
+ hint:'Was soll am Fels groß sein?',lsg:'Reibung; rutschen; Feder; Gewichtskraft.'},
+{id:'pu3-kr-pk-expander-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Diagramm einer Feder',text:'Das Diagramm zeigt, wie weit eine Feder bei verschiedenen Kräften gedehnt wird. Lies ab.',
+ graph:{x:'Kraft in N',y:'Dehnung in cm',xmax:10,ymax:5,xstep:2,ystep:1,kurven:[{p:[[0,0],[10,5]],farbe:'#1e8449'}]},
+ tab:[['Frage','Wert'],['Dehnung bei 4 N (in cm)','?2'],['Kraft für 4 cm (in N)','?8'],['Dehnung bei 10 N (in cm)','?5']],gen:0.1,fol:{},
+ fe:{1:[['2','Umgekehrt: Geh bei 4 cm waagrecht zur Linie und dann hinunter.']]},
+ hint:'Geh bei 4 N hinauf bis zur Linie und dann nach links.',lsg:'4 N: 2 cm. 4 cm: 8 N. 10 N: 5 cm.'},
+{id:'pu3-kr-pk-fair-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'knobeln',ti:'Welcher Schuh rutscht am wenigsten?',text:'Ihr wollt herausfinden, welche Sohle die größte Reibung hat. Was ist wichtig?',
+ opts:['Alle Schuhe auf demselben Boden ziehen und gleich schwer machen.','Jeden Schuh auf einem anderen Boden ziehen.','Große und kleine Schuhe so lassen, wie sie sind.','Die schweren Schuhe schneller ziehen.'],
+ fb:['','Dann liegt der Unterschied vielleicht am Boden.','Ein schwerer Schuh hat mehr Reibung, auch mit derselben Sohle.','Dann ändert ihr noch etwas Zweites.'],
+ hint:'Was darf verschieden sein, was muss gleich sein?',hilf:['Reibung hängt von den Flächen und vom Gewicht ab.'],lsg:'Nur die Sohle darf verschieden sein. Boden und Gewicht müssen gleich sein, zum Beispiel mit Steinen im leichteren Schuh.'},
+/* --- 3.5 Kraft und Gegenkraft --- */
+{id:'pu3-gk-tauzieh-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Zwei Kraftmesser',text:'Zwei Kraftmesser hängen ineinander. Jana zieht mit 8 N, Luis hält nur fest. Was zeigt der Kraftmesser von Luis?',
+ opts:['8 N','0 N','4 N','16 N'],
+ fb:['','Auch wer nur festhält, zieht zurück. Sonst würde ihm der Kraftmesser aus der Hand gezogen.','Die Kraft wird nicht aufgeteilt.','Die Kräfte werden nicht zusammengezählt.'],
+ hint:'Kraft und Gegenkraft sind immer …',lsg:'Kraft und Gegenkraft sind gleich groß: Beide zeigen 8 N.'},
+{id:'pu3-gk-paar-zuord',typ:'zuord',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Finde die Gegenkraft',text:'Was ist die Gegenkraft?',
+ paare:[['Der Fuß drückt den Boden nach hinten.','Der Boden drückt den Fuß nach vorne.'],['Das Ruder drückt das Wasser nach hinten.','Das Wasser drückt das Ruder nach vorne.'],['Die Erde zieht den Apfel an.','Der Apfel zieht die Erde an.'],['Der Magnet zieht den Nagel an.','Der Nagel zieht den Magneten an.']],
+ hint:'Vertausche die beiden Körper.',lsg:'Die Gegenkraft bekommt man, wenn man die beiden Körper vertauscht.'},
+{id:'pu3-gk-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Kurz und genau',text:'Kräfte treten immer {{zu zweit|allein|zu dritt}} auf. Kraft und Gegenkraft sind {{gleich groß|verschieden groß}} und zeigen in {{entgegengesetzte Richtungen|dieselbe Richtung}}. Sie wirken auf {{zwei verschiedene Körper|denselben Körper}}.',
+ hint:'Mia und Tom in den Booten.',lsg:'Zu zweit; gleich groß; entgegengesetzte Richtungen; zwei verschiedene Körper.'},
+{id:'pu3-gk-apfel-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Apfel und Erde',text:'Die Erde zieht einen Apfel mit 2 N an. Wie stark zieht der Apfel die Erde an?',
+ opts:['mit 2 N','gar nicht','viel schwächer als 2 N','viel stärker als 2 N'],
+ fb:['','Kräfte treten immer zu zweit auf.','Die Kraft ist gleich groß. Nur die Wirkung ist verschieden, weil die Erde so viel Masse hat.','Gleich groß, nicht stärker.'],
+ hint:'Kraft und Gegenkraft.',lsg:'Auch mit 2 N. Die Erde bewegt sich nur unmerklich, weil ihre Masse so riesig ist.'},
+{id:'pu3-gk-eis-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Am Eislaufplatz',text:'Opa (80 kg) und Emma (40 kg) stehen am Eis und stoßen sich voneinander ab. Was passiert?',
+ opts:['Beide gleiten weg, Emma wird schneller.','Nur Emma gleitet weg, Opa bleibt stehen.','Beide gleiten gleich schnell weg.','Opa wird schneller, weil er stärker ist.'],
+ fb:['','Auf Opa wirkt dieselbe Kraft in die andere Richtung.','Gleiche Kraft, aber Emma hat nur die halbe Masse.','Die Kräfte sind gleich groß. Schneller wird, wer weniger Masse hat.'],
+ hint:'Gleiche Kraft, verschiedene Masse.',lsg:'Die Kräfte sind gleich groß. Emma hat halb so viel Masse und wird doppelt so schnell.'},
+{id:'pu3-gk-wer-ein',typ:'einordnen',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Womit kommt man voran?',text:'Was wird beim Fortbewegen nach hinten gedrückt?',
+ felder:[{t:'der Boden'},{t:'Wasser'},{t:'Luft oder Gas'}],karten:[['Laufen','der Boden'],['Radfahren','der Boden'],['Rudern','Wasser'],['Delfin schwimmt','Wasser'],['Propellerflugzeug','Luft oder Gas'],['Rakete','Luft oder Gas','Sie stößt heißes Gas aus.']],
+ hint:'Womit hat das Fahrzeug oder das Tier Kontakt?',lsg:'Boden: Laufen, Radfahren. Wasser: Rudern, Delfin. Luft oder Gas: Flugzeug, Rakete.'},
+{id:'pu3-gk-st-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Gleich oder nicht?',text:'Du drückst mit 50 N gegen die Wand. Was macht die Wand?',
+ opts:['Sie drückt mit 50 N zurück.','Sie drückt nicht, sie steht ja nur.','Sie drückt mit weniger als 50 N zurück.','Sie drückt mit mehr als 50 N zurück, darum fällt sie nicht um.'],
+ fb:['','Ohne Gegenkraft würde deine Hand durch die Wand gehen.','Kraft und Gegenkraft sind gleich groß.','Kraft und Gegenkraft sind gleich groß. Sie fällt nicht um, weil sie fest gebaut ist.'],
+ hint:'Kraft und Gegenkraft.',lsg:'Genau 50 N, in die andere Richtung.'},
+{id:'pu3-gk-st-rakete-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Im leeren Raum',text:'Im Weltall gibt es keine Luft. Wie kann eine Rakete dort schneller werden?',
+ opts:['Sie stößt Gas nach hinten aus, das Gas drückt sie nach vorne.','Sie stößt sich von der Luft auf der Erde ab.','Gar nicht, im Weltall geht das nicht.','Das Gas drückt gegen den leeren Raum.'],
+ fb:['','Die Erde ist dort schon weit weg.','Raumsonden ändern ihren Kurs mit kleinen Triebwerken.','Am leeren Raum kann man sich nicht abstoßen.'],
+ hint:'Wer drückt wen?',lsg:'Rakete und Gas drücken aufeinander. Dazu braucht es keine Luft.'},
+{id:'pu3-gk-st-lkw-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'knobeln',ti:'Gelse und Windschutzscheibe',text:'Eine Gelse prallt gegen die Windschutzscheibe eines Autos. Was stimmt für die Kräfte beim Aufprall?',
+ opts:['Auf Gelse und Auto wirkt gleich viel Kraft.','Auf die Gelse wirkt viel mehr Kraft als auf das Auto.','Auf das Auto wirkt gar keine Kraft.','Auf das Auto wirkt mehr Kraft, weil es mehr Masse hat.'],
+ fb:['','Die Folgen sind für die Gelse schlimmer, aber die Kraft ist gleich groß.','Dann gäbe es eine Kraft ohne Gegenkraft.','Die Masse entscheidet über die Wirkung, nicht über die Größe der Gegenkraft.'],
+ hint:'Unterscheide Kraft und Wirkung.',lsg:'Kraft und Gegenkraft sind gleich groß. Das Auto hat so viel Masse, dass es nichts davon merkt.'},
+/* Paket 3.5 */
+{id:'pu3-gk-pk-zuord',typ:'zuord',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Wer schiebt?',text:'Welche Gegenkraft treibt an?',
+ paare:[['Langlaufen','der Schnee schiebt am Stock'],['Tintenfisch','das ausgestoßene Wasser schiebt'],['Hochsprung','der Boden schiebt nach oben'],['Hubschrauber','die nach unten gedrückte Luft trägt']],
+ hint:'Was wird weggedrückt?',lsg:'Langlaufen: Schnee. Tintenfisch: Wasser. Hochsprung: Boden. Hubschrauber: Luft.'},
+{id:'pu3-gk-pk-sprung-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Vom Boot auf den Steg',text:'Selma springt von einem kleinen Boot auf den Steg. Was macht das Boot?',
+ opts:['Es bewegt sich vom Steg weg.','Es bewegt sich zum Steg hin.','Es bleibt, wo es ist.','Es geht unter.'],
+ fb:['','Selma drückt es beim Abspringen weg.','Selma drückt sich am Boot ab. Auf das Boot wirkt die Gegenkraft.','Es schwimmt weiter, ohne Selma sogar höher.'],
+ hint:'Wohin drückt Selma das Boot beim Abspringen?',lsg:'Selma drückt das Boot nach hinten, das Boot drückt Selma nach vorne. Darum vorher festbinden!'},
+{id:'pu3-gk-pk-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Der Gartenschlauch',text:'Dreht man das Wasser voll auf, schlägt der Gartenschlauch wild umher. Der Schlauch drückt das Wasser {{nach vorne|nach hinten|nach oben}}, das Wasser drückt den Schlauch {{nach hinten|nach vorne}}. Diese beiden Kräfte sind {{gleich groß|verschieden groß}}. Feuerwehrleute halten den Schlauch darum {{zu zweit|mit einer Hand|am Ende}}.',
+ hint:'Wie bei der Ballonrakete.',lsg:'Nach vorne; nach hinten; gleich groß; zu zweit.'},
+{id:'pu3-gk-pk-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Ergänze die Gegenkraft',text:'Wie groß ist die Gegenkraft?',
+ tab:[['Wer auf wen?','Kraft in N'],['Hund zieht an der Leine','30'],['Leine zieht am Hund','?30'],['Buch drückt auf den Tisch','5'],['Tisch drückt auf das Buch','?5'],['Erde zieht den Mond an','200 Trillionen'],['Mond zieht die Erde an, in Trillionen','?200']],gen:0.01,fol:{},
+ hint:'Gleich groß, immer.',lsg:'30 N, 5 N, 200 Trillionen N. Auch zwischen Himmelskörpern gilt: gleich groß.'},
+{id:'pu3-gk-pk-magnet-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Magnet und Schraube',text:'Ein Magnet und eine gleich schwere Eisenschraube liegen auf zwei kleinen Korkschiffchen im Wasser. Was passiert?',
+ opts:['Beide schwimmen aufeinander zu.','Nur die Schraube schwimmt zum Magneten.','Nur der Magnet schwimmt zur Schraube.','Nichts, im Wasser wirken Magnete nicht.'],
+ fb:['','Die Schraube zieht auch den Magneten an.','Der Magnet zieht auch die Schraube an.','Magnete wirken auch durch Wasser.'],
+ hint:'Zwei Boote, ein Seil.',lsg:'Kraft und Gegenkraft: Beide werden gleich stark angezogen und treffen einander in der Mitte.'},
+{id:'pu3-gk-pk-segel-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'knobeln',ti:'Der Trick mit dem Föhn',text:'Tom sitzt auf einem Wagen mit Segel und bläst mit einem starken Föhn selbst in das Segel. Warum ist das keine gute Idee?',
+ opts:['Die Luft drückt den Föhn nach hinten und das Segel nach vorne. Beides sitzt am selben Wagen.','Die Luft aus dem Föhn ist zu warm.','Ein Segel funktioniert nur im Wasser.','Der Föhn hat keine Gegenkraft.'],
+ fb:['','Auf die Temperatur kommt es nicht an.','Auch Strandsegler haben Räder.','Jede Kraft hat eine Gegenkraft.'],
+ hint:'Was macht die Gegenkraft mit dem Föhn?',hilf:['Zeichne alle Kräfte ein, die auf den Wagen samt Tom wirken.'],lsg:'Die zwei Kräfte auf den Wagen heben sich fast auf. Besser: das Segel weg und den Föhn nach hinten blasen lassen.'},
+/* --- 3.6 Sicher unterwegs --- */
+{id:'pu3-vk-was-ein',typ:'einordnen',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Reaktionsweg oder Bremsweg?',text:'Was wird dadurch länger?',
+ felder:[{t:'Reaktionsweg'},{t:'Bremsweg'}],karten:[['Nachricht am Handy lesen','Reaktionsweg'],['Glatteis','Bremsweg'],['Müdigkeit','Reaktionsweg'],['abgefahrene Reifen','Bremsweg'],['laute Kopfhörer','Reaktionsweg','Man hört die Gefahr später.'],['nasses Laub','Bremsweg']],
+ hint:'Liegt es am Menschen oder an der Straße und den Reifen?',lsg:'Am Menschen liegt der Reaktionsweg (Handy, Müdigkeit, Kopfhörer), an Straße und Reifen der Bremsweg.'},
+{id:'pu3-vk-anhalt-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Anhalteweg berechnen',text:'Anhalteweg = Reaktionsweg + Bremsweg. Wie lang ist er bei 20, 40 und 50 km/h?',
+ tab:[['km/h','Reaktion','Bremsen','Summe'],['20','6 m','4 m','?10 m'],['40','12 m','16 m','?28 m'],['50','15 m','?25 m','40 m']],gen:0.1,fol:{},
+ hint:'Zusammenzählen, in der letzten Zeile abziehen.',lsg:'6 + 4 = 10 m; 12 + 16 = 28 m; 40 − 15 = 25 m.'},
+{id:'pu3-vk-ablenk-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Kurz aufs Handy geschaut',text:'Ein Auto fährt mit 50 km/h, das sind rund 14 m in jeder Sekunde. Die Fahrerin schaut 2 s aufs Handy. Wie weit fährt sie, ohne hinzuschauen?',
+ opts:['rund 28 m','rund 7 m','rund 14 m','rund 100 m'],
+ fb:['','Mal 2, nicht durch 2.','So weit kommt sie in einer Sekunde.','Das sind nur zwei Sekunden: 14 m + 14 m.'],
+ hint:'In jeder Sekunde 14 m.',lsg:'2 · 14 m = 28 m, das ist so lang wie ein Basketballfeld.'},
+{id:'pu3-vk-helm-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Warum ein Helm hilft',text:'Beim Sturz muss der Kopf von seinem Tempo auf {{null|doppeltes Tempo|30 km/h}} kommen. Der Schaumstoff im Helm wird zusammengedrückt, dadurch dauert das Abbremsen {{länger|kürzer|gar nicht}}. Die Kraft auf den Kopf ist {{kleiner|größer}}. Nach einem Sturz ist der Schaumstoff {{verbraucht|härter und besser|wie neu}}, man braucht einen neuen Helm.',
+ hint:'Denk an die Matte beim Hochsprung.',lsg:'Null; länger; kleiner; verbraucht.'},
+{id:'pu3-vk-nass-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Regen am Schulweg',text:'Es regnet. Warum sollst du mit dem Rad langsamer fahren als sonst?',
+ opts:['Die Reibung zwischen Reifen und Straße ist kleiner, der Bremsweg wird länger.','Die Reaktionszeit ist bei Regen immer null.','Nasse Räder sind schwerer.','Bei Regen ist die Gewichtskraft größer.'],
+ fb:['','Reagieren musst du auch bei Regen erst.','Das bisschen Wasser macht fast nichts aus.','Die Gewichtskraft hängt nicht vom Wetter ab.'],
+ hint:'Was bremst dich?',lsg:'Auf nasser Straße ist die Reibung kleiner. Man braucht mehr Weg zum Bremsen.'},
+{id:'pu3-vk-handy-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Mit und ohne Ablenkung',text:'Ein E-Scooter fährt mit 5 m/s. Wie lang ist der Reaktionsweg?',
+ tab:[['','Zeit','Weg'],['aufmerksam','1 s','?5 m'],['Musik im Ohr','2 s','?10 m'],['Nachricht lesen','3 s','?15 m']],gen:0.1,fol:{},
+ hint:'In jeder Sekunde 5 m.',lsg:'1 · 5 = 5 m; 2 · 5 = 10 m; 3 · 5 = 15 m.'},
+{id:'pu3-vk-st-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Was ist der Reaktionsweg?',text:'Was ist der Reaktionsweg?',
+ opts:['der Weg vom Erkennen der Gefahr bis zum Beginn des Bremsens','der Weg vom Beginn des Bremsens bis zum Stehen','der Abstand zum Auto davor','der Weg, den man in einer Stunde fährt'],
+ fb:['','Das ist der Bremsweg.','Das ist der Sicherheitsabstand.','Das wäre bei 50 km/h ein Weg von 50 km.'],
+ hint:'In dieser Zeit ist noch nichts gebremst.',lsg:'Man hat die Gefahr gesehen, aber das Fahrzeug fährt noch ungebremst weiter.'},
+{id:'pu3-vk-st-weg-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Doppelt so schnell',text:'Bei 40 km/h ist der Bremsweg etwa 16 m lang. Wie lang ist er bei 80 km/h?',
+ opts:['ungefähr 64 m','ungefähr 32 m','ungefähr 16 m','ungefähr 160 m'],
+ fb:['','Doppeltes Tempo heißt beim Bremsweg nicht doppelt, sondern mehr.','Schnellere Autos brauchen länger zum Anhalten.','Das wäre das Zehnfache.'],
+ hint:'Doppeltes Tempo, vierfacher Bremsweg.',lsg:'4 · 16 m = 64 m.'},
+{id:'pu3-vk-st-zone-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'knobeln',ti:'Die Knautschzone',text:'Früher baute man Autos vorne ganz steif. Heute knicken sie vorne absichtlich ein. Warum ist das sicherer?',
+ opts:['Das Abbremsen dauert länger, darum ist die Kraft auf die Menschen kleiner.','Das Auto wird beim Aufprall leichter.','Der Aufprall findet dann gar nicht statt.','Steife Autos brauchen mehr Benzin.'],
+ fb:['','Die Masse bleibt gleich.','Der Aufprall ist da, aber weicher.','Mit der Sicherheit beim Aufprall hat das nichts zu tun.'],
+ hint:'Was haben Helm, Matte und Knautschzone gemeinsam?',lsg:'Ein paar Zehntel Meter mehr Bremsweg und damit mehr Zeit: Die Kraft wird viel kleiner.'},
+/* Paket 3.6 */
+{id:'pu3-vk-pk-zuord',typ:'zuord',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Schutz und Wirkung',text:'Was schützt wovor?',
+ paare:[['Helm','vor großer Kraft auf den Kopf'],['Gurt','davor, nach vorne zu fliegen'],['Reflektor','davor, übersehen zu werden'],['gutes Reifenprofil','vor einem langen Bremsweg']],
+ hint:'Was passiert ohne diesen Schutz?',lsg:'Helm: Kopf. Gurt: hält fest. Reflektor: gesehen werden. Profil: bremsen.'},
+{id:'pu3-vk-pk-tab',typ:'tabelle',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Faustformel der Fahrschule',text:'Bremsweg in Metern: Tempo durch 10, dann mit sich selbst malnehmen. Beispiel 30 km/h: 3 · 3 = 9 m.',
+ tab:[['Tempo','Bremsweg'],['50 km/h','?25 m'],['70 km/h','?49 m'],['100 km/h','?100 m']],gen:0.1,fol:{},
+ fe:{0:[['10','5 mal 5, nicht 5 plus 5.']]},
+ hint:'50 : 10 = 5, und dann 5 · 5.',lsg:'5 · 5 = 25 m; 7 · 7 = 49 m; 10 · 10 = 100 m.'},
+{id:'pu3-vk-pk-kopfhoerer-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'basis',ti:'Musik am Rad',text:'Warum ist laute Musik über Kopfhörer beim Radfahren gefährlich?',
+ opts:['Man hört Autos und Klingeln später oder gar nicht.','Der Bremsweg wird durch die Musik länger.','Kopfhörer machen das Rad schwerer.','Musik macht die Straße glatter.'],
+ fb:['','Auf das Bremsen selbst hat die Musik keinen Einfluss. Aber man beginnt später.','Das macht fast nichts aus.','Die Straße bleibt, wie sie ist.'],
+ hint:'Wie bemerkst du ein Auto hinter dir?',lsg:'Man bemerkt die Gefahr später. Der Reaktionsweg beginnt dann zu spät.'},
+{id:'pu3-vk-pk-luecke',typ:'luecke',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Der Airbag',text:'Bei einem Aufprall bläst sich der Airbag in etwa 0,03 {{Sekunden|Minuten|Stunden}} auf. Der Kopf bremst dadurch {{langsamer und weicher|sofort}} ab. Die Kraft auf den Kopf wird {{kleiner|größer}}. Ohne {{Gurt|Helm|Musik}} ist ein Airbag aber gefährlich, weil man ihm entgegenfliegt.',
+ hint:'Wie bei Helm und Matte.',lsg:'Sekunden; langsamer und weicher; kleiner; Gurt.'},
+{id:'pu3-vk-pk-licht-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'training',ti:'Gesehen werden',text:'Mit dunkler Kleidung sieht man dich in der Nacht erst aus 25 m, mit Reflektoren aus 130 m. Ein Auto mit 50 km/h hat einen Anhalteweg von 40 m. Was folgt daraus?',
+ opts:['Ohne Reflektoren kann das Auto nicht mehr rechtzeitig anhalten.','Ohne Reflektoren hält das Auto gerade noch rechtzeitig an.','Reflektoren verkürzen den Bremsweg.','Es ist egal, das Auto braucht immer 40 m.'],
+ fb:['','40 m sind mehr als 25 m.','Der Bremsweg bleibt gleich, aber man wird früher gesehen.','Genau darum muss man dich aus mehr als 40 m sehen.'],
+ hint:'Vergleiche 25 m, 40 m und 130 m.',lsg:'25 m sind zu wenig für 40 m Anhalteweg. Mit Reflektoren bleiben 90 m Reserve.'},
+{id:'pu3-vk-pk-dreissig-mc',typ:'mc',sek:1,m:3,th:'Kräfte',stufe:'knobeln',ti:'Warum Tempo 30?',text:'Ein Kind läuft 18 m vor dem Auto auf die Straße. Mit 30 km/h hält das Auto gerade rechtzeitig. Wie schnell ist ein Auto an dieser Stelle, das 50 km/h gefahren ist? (Reaktionsweg 15 m)',
+ opts:['Es hat erst 3 m gebremst und ist noch fast 50 km/h schnell.','Es ist noch 20 km/h schnell, also 50 minus 30.','Es steht auch schon, nur ein wenig später.','Es ist noch genau 30 km/h schnell.'],
+ fb:['','So rechnet man es gern, aber es stimmt nicht. Schau, wie viel Weg zum Bremsen übrig war.','Sein Anhalteweg ist 40 m, nicht 18 m.','Schau, wie viel Weg zum Bremsen übrig war.'],
+ hint:'18 m minus 15 m Reaktionsweg: Wie viel Weg bleibt zum Bremsen?',lsg:'Von 18 m gehen 15 m für die Reaktion auf. Nach nur 3 m Bremsen ist das Auto noch fast so schnell wie vorher. Darum gilt vor Schulen Tempo 30.'},
 /* ===== Physik 3. Klasse, Stromkreis (3.8 bis 3.10): Aufgaben zu Lernpfaden und Paketen, ab 01.01.2027 =====
    sek:1, m = Klasse, stufe basis | training | knobeln. hint = Hilfe 1, hilf = weitere Hilfen (gestuft). Kopfrechen-Zahlen, kurze Sätze. */
 /* --- 3.8 Der Stromkreis --- */
@@ -8344,12 +8507,12 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Miss dein Gehtempo",
-    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal? [[+]] Man drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
+    "text": "**Wie schnell gehst du?** Ihr braucht ein Maßband, zwei Stück Kreide und eine Stoppuhr.\n\n| Zu dritt | |\n| 1 | Messt auf dem Gang oder im Hof 10 m ab. |\n| 2 | Eine Person geht, eine stoppt, eine schreibt. |\n| 3 | Jede Strecke dreimal messen. |\n\n[[Klick]]\n\n| | Weg | Zeit | Tempo |\n| gehen | 10 m | | |\n| schnell gehen | 10 m | | |\n| laufen | 10 m | | |\n\n[[Klick]]\n\n**Beispiel:** Tom braucht zum Gehen 8 s. Wie schnell ist er?\n\n~ Tempo = [[10 m | 8 s]] [[+]] = 1,25 m/s\n\n[[Klick]]\n\nWarum messt ihr dreimal?\n\n[[Klick]]\n\nMan drückt immer ein wenig zu früh oder zu spät. Der mittlere Wert ist verlässlicher."
    },
    {
     "typ": "text",
     "titel": "Meter pro Sekunde und Kilometer pro Stunde",
-    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Sprint eines Weltklasseläufers | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 (gerundet) |"
+    "text": "**Mia geht 1 m in jeder Sekunde. Wie viele Kilometer schafft sie in einer Stunde?** Schätz zuerst.\n\n[[Animation kmh]]\n\n[[Klick]]\n\n> ~ 1 m/s = 3,6 km/h\n\n[[Klick]]\n\n| | m/s | km/h |\n| langsam gehen | 1 | [[+]] 3,6 |\n| Rad fahren | 5 | [[+]] 18 |\n| Welt­rekord im Sprint | 10 | [[+]] 36 |\n| Autobahn | 36 | [[+]] 130 |"
    },
    {
     "typ": "aufgaben",
@@ -8423,7 +8586,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Forschen: Mach deine eigene Punktspur",
-    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| Mit Kreide | Mit einem Gerät der Schule |\n| Jemand klatscht jede Sekunde. | Ball von der Seite filmen. |\n| Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiterschalten. |\n| | Die Stellen auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?** [[+]] Auf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
+    "text": "**Wie rollt ein Ball auf einer Rampe? Wird er immer schneller?** Macht eure eigene Punktspur.\n\n| | Mit Kreide | Mit einem Gerät der Schule |\n| 1 | Jemand klatscht jede Sekunde. | Den Ball von der Seite filmen. |\n| 2 | Bei jedem Klatschen die Stelle mit Kreide markieren. | Bild für Bild weiter­schalten, jede Stelle auf eine Folie zeichnen. |\n\n[[Klick]]\n\nMesst die Abstände zwischen den Punkten und tragt sie ein.\n\n| | 1. Sekunde | 2. Sekunde | 3. Sekunde |\n| Rampe | | | |\n| ebener Boden | | | |\n\n[[Klick]]\n\n**Was kommt heraus?**\n\n[[Klick]]\n\nAuf der Rampe werden die Abstände größer. Auf dem Boden bleiben sie fast gleich und werden langsam kleiner."
    },
    {
     "typ": "aufgaben",
@@ -8482,7 +8645,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Probier es mit einer Murmel",
-    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast? [[+]] Die Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt? [[+]] Sie wird weniger abgelenkt."
+    "text": "**Lasst eine Murmel über den Tisch rollen und blast sie mit einem Strohhalm von der Seite an.**\n\n| Zu zweit | |\n| 1 | Klebt mit Klebeband eine gerade Startlinie. |\n| 2 | Blast immer an derselben Stelle und quer zur Bahn. |\n| 3 | Markiert, wo die Murmel vom Tisch rollt. Fangt sie mit einer Schachtel. |\n\n[[Klick]]\n\nWas ändert sich, wenn ihr stärker blast?\n\n[[Klick]]\n\nDie Murmel wird stärker abgelenkt.\n\nWas ändert sich, wenn die Murmel schneller rollt?\n\n[[Klick]]\n\nSie wird weniger abgelenkt."
    },
    {
     "typ": "text",
@@ -8520,7 +8683,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Merke |\n> | ohne Kraft | Tempo und Richtung bleiben gleich. |\n> | mit Kraft | Es kommt eine Zusatzgeschwindigkeit dazu. |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
+    "text": "> | Begriff | Merke |\n> | ohne Kraft | nichts ändert sich |\n> | mit Kraft | neue Geschwin­digkeit = alte + Zusatz |\n> | mehr Kraft, mehr Zeit | größere Änderung |\n> | mehr Masse | kleinere Änderung |\n\n**Rückblick:** Beim Kick von der Seite war B richtig. Vergleiche mit deiner Zeichnung im Heft. Warum kann A nicht stimmen?"
    },
    {
     "typ": "aufgaben",
@@ -8529,6 +8692,223 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
      "pu3-ae-st-mc",
      "pu3-ae-st-weltall-mc",
      "pu3-ae-st-helm-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-kraefte",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kräfte im Alltag",
+  "beschr": "Sechs Kräfte erkennen, mit der Feder messen, eine Gummiringwaage bauen und Kisten über Eis und Teppich ziehen. Mit dem Spiel „Welche Kraft?“. Etwa 200 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 4 Stunden. Kernweg: Schritte 1 bis 3 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen, Kräfte-Quiz | 20 |\n| Feder und Newton | 20 |\n| Gummiringwaage | 40 |\n| Reibung | 20 |\n| Welt ohne Reibung | 15 |\n| Üben | 40 |\n\n**Material je Gruppe:** Gummiring, Plastikbecher, Schnur, Lineal, zehn gleiche Münzen, Radiergummi. Für die ganze Klasse: Kraftmesser, Holzklotz, verschiedene Unterlagen.\n\n**Das glauben viele:** „Am Mond gibt es keine Schwerkraft.“ „Masse und Gewicht sind dasselbe.“ „Kraft steckt in einem Körper.“ Besser: Eine Kraft wirkt immer **zwischen** zwei Dingen. Das kommt im nächsten Lernpfad.\n\n**Hintergrund:** Im Alltag sagen wir „Gewicht“ und meinen Kilogramm. Eine Balkenwaage vergleicht Massen und zeigt am Mond dasselbe wie auf der Erde. Ein Gummiring dehnt sich nicht so gleichmäßig wie eine Feder. Das darf beim Diagramm auffallen.\n\n**Berufe:** Orthopädietechnik, Schitechnik, Reifenentwicklung.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Eine Astronautin wiegt auf der Erde 60 kg. Was ändert sich, wenn sie auf dem Mond steht?**\n\n| | Meine Vermu­tung |\n| A | Sie hat weniger Masse und wird leichter angezogen. |\n| B | Ihre Masse bleibt gleich, aber sie wird schwächer angezogen. |\n| C | Es ändert sich nichts. |\n| D | Sie schwebt, denn auf dem Mond gibt es keine Schwerkraft. |\n\nSchreib deinen Buchstaben ins Heft."
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Kraft ist das?",
+    "text": "**Kräfte sieht man nicht. Man erkennt sie an ihrer Wirkung:** Etwas wird schneller, langsamer, ändert die Richtung oder wird verformt. Sechs Bilder, rate mit.\n\n[[Animation pukraftquiz]]\n\n[[Klick]]\n\n| Kraft | Woher kommt sie? |\n| Gewichts­kraft | [[+]] Die Erde zieht alles an. |\n| Reibung | [[+]] Zwei Oberflächen berühren einander. |\n| Federkraft | [[+]] Etwas Gespanntes will in seine alte Form zurück. |\n| Magnetkraft | [[+]] Magnete ziehen Eisen an. |\n| elektrische Kraft | [[+]] Geladene Dinge ziehen an oder stoßen ab. |\n| Auftrieb | [[+]] Wasser oder Luft drückt von unten. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Gewicht: eine Feder misst mit",
+    "text": "**Häng eine Tafel Schokolade nach der anderen an die Feder.** Wie weit wird sie bei vier Tafeln gedehnt? Schätz, bevor du schiebst.\n\n[[Animation pufeder]]\n\n[[Klick]]\n\n> Kräfte misst man in **Newton** (N), mit einem **Kraftmesser**.\n> 100 g werden auf der Erde mit ungefähr **1 N** angezogen, 1 kg mit **10 N**.\n\n[[Klick]]\n\n| | Erde | Mond |\n| Masse der Schokolade | 600 g | [[+]] 600 g |\n| Gewichts­kraft | 6 N | [[+]] 1 N |\n\n[[Klick]]\n\n> **Masse** (in kg): wie viel Stoff da ist. Sie ist überall gleich.\n> **Gewichtskraft** (in N): wie stark man angezogen wird. Sie hängt vom Ort ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau eine Gummiringwaage",
+    "text": "**Aus einem Gummiring, einem Becher und einem Lineal wird eine Waage.**\n\n| | So geht es |\n| 1 | Hängt den Becher mit einer Schnur an den Gummiring. |\n| 2 | Haltet das Lineal daneben und merkt euch, wo der Rand des leeren Bechers steht. |\n| 3 | Legt Münzen hinein: eine, zwei, drei … und notiert die Dehnung. |\n\n[[Klick]]\n\n| Münzen | 1 | 2 | 3 | 4 |\n| Dehnung in mm | | | | |\n\n[[Klick]]\n\n**Jetzt misst die Waage:** Legt einen Radiergummi hinein. Wie viele Münzen wiegt er?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-kr-kraft-ein",
+     "pu3-kr-gewicht-tab",
+     "pu3-kr-masse-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Reibung: manchmal lästig, manchmal lebenswichtig",
+    "text": "**Tom zieht eine Kiste über Eis, Holz und Teppich. Wo muss er am stärksten ziehen?** Und was ändert sich, wenn Bücher darauf liegen?\n\n[[Animation pureib]]\n\n[[Klick]]\n\n> Die Reibung ist größer, wenn die Flächen **rauer** sind und **stärker aneinandergedrückt** werden.\n\n[[Klick]]\n\n| Hier will man viel Reibung | Hier will man wenig Reibung |\n| [[+]] Schuhsohle | [[+]] Schi auf Schnee |\n| [[+]] Fahrradbremse | [[+]] Radlager |\n| [[+]] Autoreifen | [[+]] Rutsche |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Reibung: eine verrückte Welt",
+    "text": "**Stell dir vor, ab morgen gibt es keine Reibung mehr.** Was würde in der Früh passieren? Schreibt zu zweit fünf Sätze.\n\n[[Klick]]\n\n| | [[?]] Ohne Reibung … |\n| Aufstehen | [[?]] Die Füße rutschen am Boden weg. |\n| Anziehen | [[?]] Jeder Knoten geht von selbst auf. |\n| Frühstück | [[?]] Das Brot rutscht aus der Hand. |\n| Schulweg | [[?]] Der Bus fährt nicht an und kann nicht bremsen. |\n| Schreiben | [[?]] Der Bleistift hinterlässt keine Spur. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-kr-reib-mc",
+     "pu3-kr-zug-tab",
+     "pu3-kr-rad-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft | ändert die Bewegung oder die Form |\n> | Einheit | Newton (N), 100 g ziehen mit 1 N |\n> | Masse | überall gleich, in kg |\n> | Gewichts­kraft | am Mond nur ein Sechstel |\n> | Reibung | rau und fest gedrückt: groß |\n\n**Rückblick:** Bei der Astronautin war B richtig. Auf einer Federwaage würde auf dem Mond weniger stehen. Was zeigt eine Balkenwaage mit Gewichtsstücken?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-kr-st-mond-mc",
+     "pu3-kr-st-mc",
+     "pu3-kr-st-feder-tab"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-gegenkraft",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Kraft und Gegenkraft",
+  "beschr": "Zwei Boote mit einem Seil, zwei Federwaagen, eine Ballonrakete: Kräfte treten immer zu zweit auf. Mit dem Spiel „Such die Gegenkraft“. Etwa 170 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3 und 5.\n\n| Ablauf | Minuten |\n| Abstimmen | 10 |\n| Zwei Boote, Merksatz | 20 |\n| Zwei Federwaagen | 20 |\n| Such die Gegenkraft | 15 |\n| Ballonrakete | 40 |\n| Warum heben sie sich nicht auf? | 15 |\n| Üben | 30 |\n\n**Material je Gruppe:** zwei Kraftmesser, lange Schnur, Strohhalm, Luftballon, Klebeband. Schön für die ganze Klasse: zwei Rollbretter oder Drehsessel mit Rollen und ein Seil.\n\n**Das glauben viele:** „Der Stärkere zieht stärker.“ „Bei einem Zusammenstoß drückt der Lkw stärker auf das Auto als das Auto auf den Lkw.“ Die Kräfte sind gleich groß, die Folgen sind verschieden, weil die Massen verschieden sind.\n\n**Hintergrund:** Das ist das Wechselwirkungsgesetz, das im Lehrplan ausdrücklich steht. Gewichtskraft und die Kraft des Bodens auf ein liegendes Buch sind **kein** solches Paar, denn beide wirken auf das Buch.\n\n**Sicherheit:** Auf Rollbrettern sitzen, nicht stehen. Helm empfohlen.\n\n**Berufe:** Raumfahrttechnik, Schiffbau, Sportwissenschaft.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Zwei gleiche Boote, dazwischen ein Seil. Tom hält sein Ende nur fest, Mia zieht. Was passiert?**\n\n| | Meine Vermu­tung |\n| A | Nur Toms Boot bewegt sich zu Mia. |\n| B | Nur Mias Boot bewegt sich zu Tom. |\n| C | Beide Boote bewegen sich aufeinander zu. |\n| D | Kein Boot bewegt sich, denn Mia sitzt selbst im Boot. |\n\nSpielt es mit den Händen nach, bevor ihr abstimmt."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Boote, ein Seil",
+    "text": "**Jetzt ziehen sie wirklich.** Probiert alle vier Fälle aus und sagt jedes Mal zuerst, was passiert.\n\n[[Animation puboote]]\n\n[[Klick]]\n\n| Wer zieht? | Welches Boot bewegt sich? |\n| nur Mia | [[+]] beide, gleich weit |\n| nur Tom | [[+]] beide, gleich weit |\n| Tom hat Steine im Boot | [[+]] beide, aber Toms Boot weniger weit |\n\n[[Klick]]\n\n> **Kräfte treten immer zu zweit auf.** Zieht Mia an Tom, dann zieht Tom gleich stark an Mia.\n> Kraft und Gegenkraft sind **gleich groß** und zeigen in **entgegengesetzte Richtungen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Forschen: Zwei Federwaagen",
+    "text": "**Hängt zwei Kraftmesser ineinander und zieht.** Zeigt einer mehr als der andere, wenn nur eine Person zieht?\n\n| | linker Kraft­messer | rechter Kraft­messer |\n| nur links ziehen | | |\n| nur rechts ziehen | | |\n| beide ziehen | | |\n\n[[Klick]]\n\n**Ergebnis:** Beide zeigen immer **dasselbe**, egal wer zieht.\n\n[[Klick]]\n\n**Ohne Kraftmesser:** Zwei gleiche Gummiringe ineinanderhängen und ziehen. Beide werden immer gleich lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-gk-tauzieh-mc",
+     "pu3-gk-paar-zuord",
+     "pu3-gk-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Such die Gegenkraft",
+    "text": "**Schwimmen, Gehen, Fliegen: Ohne Gegenkraft kommt man nicht vom Fleck.** Fünf Bilder.\n\n[[Animation pugegen]]\n\n[[Klick]]\n\n> Um voranzukommen, drückt man etwas **nach hinten**: den Boden, das Wasser oder Gas.\n> Die Gegenkraft schiebt uns **nach vorne**."
+   },
+   {
+    "typ": "text",
+    "titel": "Versuch: Die Ballonrakete",
+    "text": "**Ein Luftballon fährt an einer Schnur quer durch die Klasse.**\n\n| | So geht es |\n| 1 | Fädelt eine lange Schnur durch einen Strohhalm und spannt sie quer durch den Raum. |\n| 2 | Blast einen Luftballon auf und haltet ihn zu. |\n| 3 | Klebt ihn mit Klebeband an den Strohhalm und lasst los. |\n\n[[Klick]]\n\n**Wettbewerb:** Welche Gruppe kommt am weitesten? Ändert immer nur eine Sache: wie viel Luft, wie lang der Ballon, wie straff die Schnur.\n\n[[Klick]]\n\nErklärt den Flug mit den Wörtern **Kraft** und **Gegenkraft**:\n\n[[Klick]]\n\nDer Ballon drückt die Luft nach hinten. Die Luft drückt den Ballon gleich stark nach vorne."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum heben sie sich nicht auf?",
+    "text": "**Wenn beide Kräfte gleich groß sind, müsste dann nicht alles stehen bleiben?** Diskutiert zu zweit.\n\n[[Klick]]\n\n| | wirkt auf |\n| Mia zieht an Tom | [[+]] Tom |\n| Tom zieht an Mia | [[+]] Mia |\n\n[[Klick]]\n\n> Kraft und Gegenkraft wirken auf **zwei verschiedene Körper**. Darum heben sie sich nicht auf.\n\n[[Klick]]\n\n**Und die Erde?** Springst du hoch, zieht dich die Erde herunter. Ziehst du auch die Erde an?\n\n[[Klick]]\n\nJa, gleich stark. Aber sie hat so viel Masse, dass man nichts davon merkt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-gk-apfel-mc",
+     "pu3-gk-eis-mc",
+     "pu3-gk-wer-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Kraft und Gegenkraft | immer gleich groß, entgegen­gesetzt |\n> | Sie wirken auf | zwei verschiedene Körper |\n> | Antrieb | nach hinten drücken, nach vorne kommen |\n> | verschiedene Massen | Der leichtere Körper wird schneller. |\n\n**Rückblick:** Bei den Booten war C richtig. Findest du heute auf dem Heimweg drei Beispiele für Kraft und Gegenkraft?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-gk-st-mc",
+     "pu3-gk-st-rakete-mc",
+     "pu3-gk-st-lkw-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-pu3-verkehr",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Sicher unterwegs",
+  "beschr": "Die eigene Reaktionszeit messen, den Anhalteweg mit und ohne Ablenkung vergleichen, Helm und Gurt verstehen. Mit dem fallenden Lineal. Etwa 180 Minuten.",
+  "thema": "Kräfte",
+  "lehr": "**Zeit:** 3 bis 4 Stunden. Kernweg: Schritte 1 bis 3, 5 und 6.\n\n| Ablauf | Minuten |\n| Abstimmen und abschreiten | 10 |\n| Reaktions­zeit messen | 30 |\n| Anhalte­weg | 25 |\n| Was macht den Weg länger? | 15 |\n| Helm und Gurt, Eierversuch | 30 |\n| Üben | 40 |\n\n**Material:** je Zweiergruppe ein 30-cm-Lineal. Für den Eierversuch: Eier, Sackerl, Schachtel, Zeitungspapier.\n\n**Das glauben viele:** „Doppelt so schnell heißt doppelt so langer Weg.“ „Mit dem Gurt kann man sich auch mit den Händen abstützen.“ Bei 50 km/h müsste man mehr als das Zwanzigfache seines Gewichts halten.\n\n**Hintergrund:** Die Faustformeln aus der Fahrschule: Reaktionsweg = Tempo durch 10 mal 3, Bremsweg = Tempo durch 10 mal Tempo durch 10. Bei einer Notbremsung ist der Bremsweg ungefähr halb so lang.\n\n**Fächer verbinden:** Verkehrs- und Mobilitätsbildung (fächerübergreifendes Thema), Mathematik, Bewegung und Sport.\n\n**Achtung:** In manchen Klassen gibt es Kinder mit Unfällen in der Familie. Keine Unfallbilder zeigen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was glaubst du?",
+    "text": "**Mit 30 km/h braucht ein Auto etwa 18 m, bis es steht. Wie viel braucht es mit 60 km/h?**\n\n| | Meine Vermu­tung |\n| A | auch ungefähr 18 m |\n| B | ungefähr 25 m |\n| C | ungefähr 36 m, also das Doppelte |\n| D | ungefähr 54 m, also das Dreifache |\n\nSchreitet die Länge, die ihr gewählt habt, auf dem Gang ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell reagierst du?",
+    "text": "**Ein Lineal fällt, du fängst es.** Je weniger Zentimeter, desto schneller warst du.\n\n| | So geht es |\n| 1 | Jemand hält das Lineal oben. Du hältst Daumen und Zeigefinger bei 0 cm offen. |\n| 2 | Es fällt ohne Vorwarnung. Du fängst es und liest ab. |\n| 3 | Macht fünf Versuche. |\n| 4 | Jetzt noch einmal: Dabei zählst du laut in Siebenerschritten. |\n\n[[Klick]]\n\n[[Animation pulineal]]\n\n[[Klick]]\n\n| gefangen bei | Zeit |\n| 5 cm | 0,1 s |\n| 11 cm | 0,15 s |\n| 20 cm | 0,2 s |\n| 31 cm | 0,25 s |\n\n[[Klick]]\n\n> Die **Reaktionszeit** ist die Zeit vom Sehen bis zum Handeln. Wer abgelenkt ist, reagiert **viel später**."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Ball auf der Straße",
+    "text": "**Ein Ball rollt auf die Straße. Kann das Auto noch anhalten?** Wählt Tempo und Situation, sagt zuerst, was passiert.\n\n[[Animation puanhalt]]\n\n[[Klick]]\n\n> ~ Anhalteweg = Reaktionsweg + Bremsweg\n> **Reaktionsweg:** Man hat die Gefahr gesehen, aber noch nicht gebremst.\n> **Bremsweg:** Die Bremse wirkt.\n\n[[Klick]]\n\n| km/h | Reaktion | Bremsen | Summe |\n| 30 | 9 m | 9 m | [[+]] 18 m |\n| 60 | 18 m | 36 m | [[+]] 54 m |\n\n[[Klick]]\n\n> **Doppeltes Tempo:** doppelter Reaktionsweg, aber **vierfacher** Bremsweg."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "pu3-vk-was-ein",
+     "pu3-vk-anhalt-tab",
+     "pu3-vk-ablenk-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was macht den Weg länger?",
+    "text": "**Reaktionsweg oder Bremsweg?** Was wird jeweils länger? Überleg zuerst.\n\n| | [[?]] Länger wird |\n| Blick aufs Handy | [[?]] der Reaktions­weg |\n| Müdigkeit, Alkohol | [[?]] der Reaktions­weg |\n| nasse oder eisige Straße | [[?]] der Bremsweg |\n| abgefahrene Reifen | [[?]] der Bremsweg |\n| höheres Tempo | [[?]] beide |\n\n[[Klick]]\n\n**Ausprobieren:** Eine Sekunde aufs Handy schauen, und das Rad fährt mit 18 km/h weiter. Wie weit kommst du blind?\n\n[[Klick]]\n\n18 km/h sind 5 m/s. Du fährst 5 m, ohne hinzuschauen. Schreitet es ab."
+   },
+   {
+    "typ": "text",
+    "titel": "Helm, Gurt und Knautschzone",
+    "text": "**Alle drei machen dasselbe: Sie verlängern die Zeit beim Abbremsen.** Warum hilft das?\n\n[[Klick]]\n\nDer Kopf muss von seinem Tempo auf null kommen. Dauert das länger, ist die **Kraft kleiner**.\n\n[[Klick]]\n\n**Versuch:** Lasst ein rohes Ei aus 1 m Höhe fallen, einmal auf den Boden (in einem Sackerl) und einmal in eine Schachtel mit Zeitungspapier.\n\n[[Klick]]\n\n| | ohne Schutz | mit Helm |\n| Der Kopf bremst auf | [[+]] wenigen Millimetern | [[+]] zwei bis drei Zentimetern |\n| Die Kraft ist | [[+]] sehr groß | [[+]] viel kleiner |\n\n[[Klick]]\n\n> Ein Helm wirkt nur, wenn er **fest sitzt** und der Riemen **geschlossen** ist. Nach einem Sturz braucht man einen neuen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "pu3-vk-helm-luecke",
+     "pu3-vk-nass-mc",
+     "pu3-vk-handy-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Merke |\n> | Reaktions­weg | Gefahr gesehen, noch nicht gebremst |\n> | Bremsweg | von der Bremse bis zum Stehen |\n> | doppeltes Tempo | Bremsweg viermal so lang |\n> | Ablenkung | Reaktions­weg doppelt oder mehr |\n> | Helm, Gurt | längeres Abbremsen, kleinere Kraft |\n\n**Rückblick:** Richtig war D. Das überrascht fast alle. Erklär es jemandem zu Hause mit dem Auto deiner Familie als Beispiel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "pu3-vk-st-mc",
+     "pu3-vk-st-weg-mc",
+     "pu3-vk-st-zone-mc"
     ]
    }
   ]
@@ -9535,6 +9915,57 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu3-ae-pk-hund-mc",
    "pu3-ae-pk-tab",
    "pu3-ae-pk-sonde-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-kraefte",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kräfte im Alltag",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kräfte im Alltag“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-kr-pk-zuord",
+   "pu3-kr-pk-planet-tab",
+   "pu3-kr-pk-sand-mc",
+   "pu3-kr-pk-luecke",
+   "pu3-kr-pk-expander-tab",
+   "pu3-kr-pk-fair-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-gegenkraft",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Kraft und Gegenkraft",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Kraft und Gegenkraft“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-gk-pk-zuord",
+   "pu3-gk-pk-sprung-mc",
+   "pu3-gk-pk-luecke",
+   "pu3-gk-pk-tab",
+   "pu3-gk-pk-magnet-mc",
+   "pu3-gk-pk-segel-mc"
+  ]
+ },
+ {
+  "id": "pk-pu3-verkehr",
+  "sek": 1,
+  "m": 3,
+  "v": 1,
+  "titel": "Übung: Sicher unterwegs",
+  "thema": "Kräfte",
+  "beschr": "Passt zum Lernpfad „Sicher unterwegs“. Zuerst leichte Aufgaben, dann Training, am Schluss etwas zum Knobeln.",
+  "aufgaben": [
+   "pu3-vk-pk-zuord",
+   "pu3-vk-pk-tab",
+   "pu3-vk-pk-kopfhoerer-mc",
+   "pu3-vk-pk-luecke",
+   "pu3-vk-pk-licht-mc",
+   "pu3-vk-pk-dreissig-mc"
   ]
  },
  {
@@ -21665,7 +22096,7 @@ function puQuiz(box,o){const{E,gd,pf,pd}=puBox(box),R=o.R,n=R.length;let i=0,p=0
   const c=animCtl(box),c2=animCtl(box);c2.classList.add('ph-ctl');
   const mal=()=>{c.textContent='';c2.textContent='';
     if(fertig){gd.innerHTML=puSvg(o.h,puPokal(180,o.h/2-6,p,n),`${p} von ${n} richtig`);puText(pf,`${p} von ${n} richtig`);puText(pd,p===n?'Alles richtig. Erklär die schwierigste Frage jemandem, der nicht dabei war.':p>=n*.6?'Gut. Schau dir die Fragen an, bei denen du unsicher warst.':'Probier es gleich noch einmal, du hast die Erklärungen jetzt gelesen.');animBtn(c2,'↺ Nochmal',()=>{i=p=0;w=-1;fertig=false;mal()}).className='pri';return}
-    const[b,f,O,r,wa]=R[i];gd.innerHTML=puSvg(o.h,(b?b(w):'')+svgT(326,16,`${i+1} von ${n}`,{s:13,b:1,a:'end',c:'#5b6275'}),f);puText(pf,f);
+    const[b,f,O,r,wa]=R[i];gd.innerHTML=puSvg(o.h,(b?b(w):'')+svgT(326,16,`${i+1} von ${n}`,{s:13,b:1,a:'end',c:'#5b6275',bg:'#fff'}),f);puText(pf,f);
     puText(pd,w<0?'':(w===r?'✓ Richtig. ':'✗ Nicht ganz. ')+wa);pd.className='par-v'+(w<0?'':w===r?' pu-ok':' pu-no');
     O.forEach((t,j)=>{const k=animBtn(c,(w>=0?(j===r?'✓ ':j===w?'✗ ':''):'')+t,()=>{if(w>=0)return;w=j;if(j===r)p++;mal();c2.querySelector('button')?.focus({preventScroll:true})});k.className='ph-wahl'+(w>=0&&j===r?' pu-r':w===j?' pu-f':'');if(w>=0)k.setAttribute('aria-disabled','true')});
     if(w>=0)animBtn(c2,i<n-1?'Weiter ▶':'Ergebnis ▶',()=>{if(i<n-1){i++;w=-1}else fertig=true;mal();(c.querySelector('button')||c2.querySelector('button')).focus({preventScroll:true})}).className='pri'};
@@ -21748,6 +22179,69 @@ ANIM.puwagen={unter:'Mia schiebt einen Einkaufswagen an und lässt ihn dann los 
       return[phAnz(2,186,'Geschwindigkeit',(V/2).toFixed(1).replace('.',','),'m/s',PU_I)+phRe(196,6,Math.min(158,v(S)*17),12,'#d4e3f7',' rx="3"')+phRe(196,6,Math.min(158,V*17),12,PU_I,' rx="3"')+phAb(6,s),`Einkaufswagen, Geschwindigkeit ${abZ(V/2,1)} Meter pro Sekunde.`]},
     text(S){return S.fe?[`Am Ende ${abZ(v(S)/2,1)} m/s`,'Ändere jetzt nur einen Regler. Wird der Wagen schneller oder langsamer?']:S.t>=S.d?['Losgelassen: Er rollt gleich schnell weiter','Ohne Kraft ändert sich die Geschwindigkeit nicht.']:S.t>0?['Solange Mia schiebt, wird er schneller','']:['Wie schnell wird der Wagen?','Der helle Balken zeigt, wie schnell er am Ende sein wird.']}})}};
 BILDER['pu-da-kreis']={alt:'Spielzeugzug auf einer Kreisbahn, von oben. An vier Stellen zeigt ein gleich langer Pfeil in Fahrtrichtung.',w:360,h:230,mw:360,dneben:true,svg(){let s=puKr(180,115,72,'none','#b0a08a',12)+puKr(180,115,72,'none','#fff',6);[0,90,180,270].forEach(a=>{const r=a*Math.PI/180,x=180+72*Math.cos(r),y=115+72*Math.sin(r),u=-Math.sin(r),v=Math.cos(r);s+=phRe(x-15,y-8,30,16,'#c0392b',` rx="4" stroke="#333" stroke-width="1.6" transform="rotate(${a+90} ${f1(x)} ${f1(y)})"`)+phPf(x+u*17,y+v*17,x+u*62,y+v*62,PU_I,4)});return s+puTx(180,120,'von oben',{s:13,b:0,c:'#555'})}};
+
+/* ---------- 3.4 bis 3.6 Kräfte ---------- */
+/* Federwaage von (x|y) nach unten, Dehnung d px, Skala n Striche */
+const puFeder=(x,y,d)=>{let p=`M${x} ${y+16}`;const L=44+d;for(let i=0;i<8;i++)p+=` L${f1(x+(i%2?-9:9))} ${f1(y+16+(i+.5)*L/8)}`;return svgL(x,y,x,y+16,'#333',2.4)+puPa(p+` L${x} ${f1(y+16+L)}`,0,'#7f8c8d',2.6)+svgL(x,y+16+L,x,y+26+L,'#333',2.4)};
+const puSchoko=(x,y)=>phRe(x-17,y,34,12,'#6e2c00',' rx="2" stroke="#3e1800" stroke-width="1.2"')+phRe(x-7,y,24,12,'#e67e22',' rx="2"');
+ANIM.pufeder={unter:'An der Feder hängen Tafeln Schokolade zu je 100 g. Orange: wie weit die Feder gedehnt ist. Grün: die Gewichtskraft.',foto:{sl:[4],neben:true,t:'Vier Tafeln dehnen die Feder viermal so weit wie eine.'},init(box){
+  puWerk(box,{h:262,S:{n:1,m:0},reg:[['n','Tafeln',0,6,1]],wahl:[['Erde',S=>{S.m=0}],['Mond',S=>{S.m=1}]],mal(S){const F=S.m?S.n/6:S.n,d=F*15,y0=28,x=118,ye=y0+70+d;let s=phRe(0,0,360,262,S.m?'#1c2541':'#eef6fb',' rx="8"');if(S.m)s+=phSt(40,360,262)+phEr(310,56,20);else s+=puSo(316,46,15);
+      s+=phRe(40,18,150,10,'#8d6e63',' rx="3"')+puFeder(x,y0,d);const c=S.m?'#fff':'#333';for(let i=0;i<=6;i++){const y=y0+70+i*15;s+=svgL(150,y,160,y,c,1.6)+svgT(165,y+4.5,i+' N',{s:12.5,c})}s+=svgL(x+4,ye,149,ye,'#e67e22',2,'4 3');
+      if(S.n)s+=phRe(x-20,ye-1,40,3,'#333')+Array.from({length:S.n},(_,i)=>puSchoko(x,ye+2+i*12.5)).join('');if(d>3)s+=maszPf(72,y0+70,72,ye,'#e67e22',{w:2.4})+puTx(60,y0+74+d/2,'Dehnung',{s:13,a:'middle',c:S.m?'#f5b041':PU_U,r:-90});
+      if(S.n)s+=phPf(262,104,262,104+F*20,S.m?'#58d68d':PU_G,6)+puTx(262,94,'Gewichtskraft',{s:14,c:S.m?'#58d68d':PU_G});
+      return[s+puTx(262,248,S.m?'am Mond':'auf der Erde',{s:14,c}),`Federwaage mit ${S.n} Tafeln Schokolade ${S.m?'am Mond':'auf der Erde'}: ${abZ(F,1)} Newton.`]},
+    text(S){const F=S.m?S.n/6:S.n;return!S.n?['Noch hängt nichts an der Feder','Häng mit dem Regler Schokolade an.']:S.m?[`Am Mond nur etwa ${abZ(F,1)} N`,`Die Masse ist gleich: ${S.n*100} g Schokolade. Der Mond zieht nur ein Sechstel so stark.`]:[`${S.n*100} g Schokolade: ${S.n} N`,'Jede Tafel dehnt die Feder gleich viel weiter.']}})}};
+ANIM.pureib={unter:'Tom zieht eine Kiste gleichmäßig über den Boden. Der Kraftmesser zeigt, wie stark er ziehen muss.',foto:{k:['Teppich'],sl:[2],neben:true,t:'Auf dem Teppich mit Büchern muss Tom viel stärker ziehen als auf dem Eis.'},init(box){
+  const M=[1,3,6],N=['Eis','Holzboden','Teppich'],C=['#d6ecf7','#d7a86e','#b03a2e'];puWerk(box,{h:190,S:{b:0,g:1,x:0},start:'▶ Ziehen',reg:[['b','Bücher',0,3,1]],akt:1,wahl:N.map((n,i)=>[n,S=>{S.g=i}]),tick(S,dt){S.x+=dt*34;if(S.x>120){S.x=0;return false}},
+    mal(S){const F=M[S.g]*(1+S.b),x=70+S.x,y=146;let s=phRe(0,y,360,34,C[S.g])+(S.g===2?Array.from({length:30},(_,i)=>svgL(6+i*12,y,4+i*12,y-4,'#7b241c',2)).join(''):S.g===1?[0,1,2,3].map(i=>svgL(i*96+((20)%96),y+2,i*96+20,y+34,'#a87b45',1.6)).join(''):puPa(`M30 ${y+10} l40 4 M150 ${y+18} l50 -5 M260 ${y+9} l44 5`,0,'#fff',2.4));
+      s+=phRe(x-34,y-36,60,36,'#d8a25a',' rx="2" stroke="#7d5a2b" stroke-width="2"')+svgL(x-34,y-18,x+26,y-18,'#b27f3c',1.4);for(let i=0;i<S.b;i++)s+=phRe(x-27,y-47-i*11,46,10,['#2874a6','#1e8449','#8e44ad'][i],' rx="1.5" stroke="#333" stroke-width="1"');
+      s+=svgL(x+26,y-22,x+50,y-22,'#333',2)+phRe(x+50,y-29,40,14,'#fff',' rx="4" stroke="#333" stroke-width="1.8"')+phRe(x+52,y-27,Math.min(36,F*1.5),10,PU_G)+svgL(x+90,y-22,x+106,y-22,'#333',2)+phTomS(x+120,y,1,{arme:[[-15,4],[-15,1]],lauf:S.x>0?S.x*.16:null});
+      s+=phPf(x-36,y-7,x-36-F*2.2,y-7,PU_Q,5)+phPf(x+30,y-64,x+30+F*2.2,y-64,PU_G,5)+puTx(x+34+F*1.1+10,y-74,'Zugkraft',{s:13,c:PU_G});return[phAnz(2,120,'Zugkraft',F,'N',PU_G)+phAnz(128,120,'Reibung',F,'N',PU_Q)+phAb(6,s),`Kiste mit ${S.b} Büchern auf ${N[S.g]}: Zugkraft ${F} Newton.`]},
+    text(S){return[`${N[S.g]}, ${S.b?S.b+(S.b>1?' Bücher':' Buch'):'leere Kiste'}: ${M[S.g]*(1+S.b)} N`,S.g===0?'Auf Eis rutscht die Kiste ganz leicht.':S.g===2?'Raue Oberflächen verhaken sich stark ineinander.':'Vergleiche mit Eis und Teppich.']}})}};
+const puKB={apfel:()=>puBaum(100,150,3.4)+puKr(206,104,10,'#c0392b','#7b241c',1.6)+svgL(206,94,209,88,'#6e2c00',2)+[-7,0,7].map(d=>svgL(206+d,74,206+d,86,'#aaa',1.6)).join('')+phRe(40,150,280,6,'#58a55c'),
+  brems:()=>puKr(180,84,56,'none','#333',5)+puKr(180,84,46,'none','#bbb',2)+[0,1,2,3,4,5].map(i=>svgL(180,84,180+46*Math.cos(i*1.047),84+46*Math.sin(i*1.047),'#aaa',1.3)).join('')+phRe(122,70,14,28,'#c0392b',' rx="3" stroke="#333" stroke-width="1.6"')+phRe(224,70,14,28,'#c0392b',' rx="3" stroke="#333" stroke-width="1.6"')+puPa('M129 70 C130 30 168 12 180 12 C192 12 230 30 231 70',0,'#333',4),
+  tramp:()=>puPa('M90 116 Q180 166 270 116',0,'#2c3e50',5)+svgL(90,116,90,156,'#555',5)+svgL(270,116,270,156,'#555',5)+puMia(180,139,1.35,{arme:[[-15,-12],[15,-12]]}),
+  kuehl:()=>phRe(120,14,120,142,'#ecf0f1',' rx="8" stroke="#333" stroke-width="2.4"')+svgL(120,58,240,58,'#333',2)+phRe(228,70,5,34,'#777')+phRe(146,76,48,48,'#fff9c4',' stroke="#999" stroke-width="1.2"')+puTx(170,104,'Milch!',{s:13})+puKr(170,76,7,'#c0392b','#333',1.4),
+  ballon:()=>phRe(70,10,14,146,'#d5b895')+puEl(112,76,28,34,'#e74c3c','#922b21',2)+puPa('M112 110 q6 18 -2 40',0,'#555',1.6)+puMia(210,154,1.5,{arme:[[-14,6],[14,8]]})+puTx(262,40,'am Haar gerieben',{s:13,b:0}),
+  boot:()=>phRe(20,98,320,54,'#aed6f1')+puPa('M110 88 H250 L230 120 H130 Z','#b9770e','#6e4500',2.4)+svgL(180,88,180,18,'#6e4500',4)+puPo([[184,20],[236,76],[184,76]],'#fff','#555',1.8)};
+ANIM.pukraftquiz={unter:'Sechs Bilder. Welche Kraft ist hier am Werk?',foto:{tx:'**Spiel „Welche Kraft?“:** Apfel, Bremse, Trampolin, Zettel am Kühlschrank, Luftballon an der Wand, Segelboot. Ratet: Gewichtskraft, Reibung, Federkraft, Magnetkraft, elektrische Kraft, Auftrieb.'},init(box){const R=(b,f,O,r,w)=>[()=>puKB[b](),f,O,r,w];
+  puQuiz(box,{h:166,R:[R('apfel','Der Apfel fällt vom Baum.',['Gewichtskraft','Reibung','Magnetkraft'],0,'Die Erde zieht ihn an.'),R('brems','Die Bremsbacken drücken auf die Felge.',['Federkraft','Reibung','Auftrieb'],1,'Gummi reibt auf Metall, das Rad wird langsamer.'),R('tramp','Das Trampolin wirft Mia hoch.',['Gewichtskraft','Reibung','Federkraft'],2,'Das gespannte Tuch will wieder gerade werden.'),R('kuehl','Der Zettel hält am Kühlschrank.',['Magnetkraft','Gewichtskraft','Auftrieb'],0,'Der Magnet zieht die Tür aus Eisenblech an.'),R('ballon','Der geriebene Luftballon bleibt an der Wand kleben.',['Magnetkraft','elektrische Kraft','Federkraft'],1,'Durch das Reiben ist er elektrisch geladen.'),R('boot','Das Boot geht nicht unter.',['Reibung','Magnetkraft','Auftrieb'],2,'Das Wasser drückt von unten gegen das Boot.')]})}};
+/* Zwei Boote, ein Seil */
+ANIM.puboote={unter:'Zwei Boote auf einem See, dazwischen ein Seil. Grün: die Kräfte auf die beiden Boote.',foto:{k:['nur Mia zieht','▶ Ziehen'],zeit:.6,neben:true,t:'Nur Mia zieht, trotzdem bewegen sich beide Boote.'},init(box){let k=0;const D=()=>k===3?[70/4,70*3/4]:[35,35];
+  phSzene(box,{h:206,T:4.2,tempo:1,start:'▶ Ziehen',wahl:[['nur Mia zieht',()=>{k=0}],['nur Tom zieht',()=>{k=1}],['beide ziehen',()=>{k=2}],['Tom hat Steine im Boot',()=>{k=3}]],mal(t,fertig){const q=Math.pow(Math.min(1,t/4),1.6),d=D(),x1=78+(k===3?d[1]:d[0])*q*1.02,x2=282-(k===3?d[0]:d[1])*q*1.02,y=142;let s=phRe(0,28,360,104,'#eaf4fb')+phRe(0,132,360,74,'#85c1e9');for(let i=0;i<9;i++)s+=puPa(`M${i*42+6} ${160+(i%3)*12} q8 -5 16 0 t16 0`,0,'#d6eaf8',1.8);
+      const B=(x,f)=>puPa(`M${x-50} ${y-16} H${x+50} L${x+36} ${y+12} H${x-36} Z`,f,'#5d3a00',2.2),zm=t>0&&!fertig&&k!==1,zt=t>0&&!fertig&&k!==0;
+      s+=puMia(x1,y-6,1.15,{arme:zm||k===3&&!fertig?[[15,2+2*Math.sin(t*6)],[15,5]]:[[15,3],[15,4]]})+phTomS(x2,y-6,1.15,{arme:zt?[[-15,2+2*Math.sin(t*6)],[-15,5]]:[[-15,3],[-15,4]]})+svgL(x1+17,y-36,x2-17,y-36,'#8d6e63',3);if(k===3)s+=[0,1,2,3].map(i=>puEl(x2+18+(i%2)*13,y-20-Math.floor(i/2)*9,8,6,'#7f8c8d','#444',1.4)).join('');
+      s+=B(x1,'#c0392b')+B(x2,'#2874a6')+puTx(x1,y+3,'Mia',{s:13.5,c:'#fff'})+puTx(x2,y+3,'Tom',{s:13.5,c:'#fff'});if(t>0&&!fertig)s+=phPf(x1+20,y-74,x1+58,y-74,PU_G,5)+phPf(x2-20,y-74,x2-58,y-74,PU_G,5);
+      s+=svgL(78,188,78,200,'#1b4f72',2)+svgL(282,188,282,200,'#1b4f72',2);if(t>0)s+=phPf(78,194,x1,194,PU_U,2.6)+phPf(282,194,x2,194,PU_U,2.6);return[s+puTx(180,20,['Nur Mia zieht am Seil','Nur Tom zieht am Seil','Beide ziehen am Seil','Tom hat Steine im Boot, Mia zieht'][k],{s:14.5}),'Zwei Boote mit einem Seil.']},
+    text(t,fertig){return!t?[k===3?'Welches Boot bewegt sich weiter?':'Welches Boot bewegt sich?','Sag es zuerst, dann start.']:fertig?k===3?['Das schwere Boot bewegt sich weniger weit','Die Kräfte sind gleich groß, aber Toms Boot hat mehr Masse.']:['Beide Boote bewegen sich gleich weit',k===2?'Genau wie vorher, nur schneller, wenn beide fest ziehen.':'Es ist egal, wer zieht.']:['Das Seil zieht an beiden Booten gleich stark','Kraft und Gegenkraft']}})}};
+const puWB={schwimm:()=>phRe(0,60,360,106,'#aed6f1')+puKr(238,62,13,'#f5cba7','#333',2)+puPa('M226 66 L150 78 L104 72 M150 78 L106 88',0,'#f5cba7',9)+puPa('M222 68 L160 78',0,'#8e44ad',11)+puPa('M218 70 Q196 104 168 104',0,'#f5cba7',7),
+  rakete:()=>phRe(0,0,360,166,'#1c2541',' rx="6"')+phSt(34,360,166)+puPa('M180 14 C196 30 198 60 194 92 H166 C162 60 164 30 180 14 Z','#ecf0f1','#333',2)+puPo([[166,70],[150,100],[166,92]],'#c0392b','#333',1.6)+puPo([[194,70],[210,100],[194,92]],'#c0392b','#333',1.6)+puKr(180,50,7,'#5dade2','#333',1.6)+puPa('M168 92 Q180 150 192 92 Z','#f39c12')+puPa('M174 92 Q180 126 186 92 Z','#fdf2c0'),
+  gehen:()=>phRe(0,146,360,20,'#a9b7c0')+phTomS(180,146,2,{lauf:1.2}),
+  ballon:()=>puEl(190,78,54,36,'#e74c3c','#922b21',2.4)+puPo([[136,72],[122,68],[122,88],[136,84]],'#c0392b','#922b21',1.6)+[0,1,2].map(i=>svgL(112-i*6,70+i*8,84-i*6,68+i*10,'#5dade2',2.6)).join(''),
+  skate:()=>phRe(300,20,18,126,'#b08968',' stroke="#5d3a00" stroke-width="2"')+phRe(0,146,360,8,'#a9b7c0')+phRe(226,132,54,6,'#d35400',' rx="3"')+puKr(236,142,4.5,'#333')+puKr(270,142,4.5,'#333')+puMia(252,132,1.8,{arme:[[25,-2],[25,4]]})};
+ANIM.pugegen={unter:'Fünf Bilder. Grün: die Kraft. Rot: die Gegenkraft.',foto:{tx:'**Spiel „Such die Gegenkraft“:** Schwimmen, Rakete, Gehen, Luftballon, Skateboard. Wer drückt worauf, und was drückt zurück?'},init(box){const P=(x1,y1,x2,y2,c)=>phPf(x1,y1,x2,y2,c,5.5);
+  puQuiz(box,{h:172,R:[[w=>puWB.schwimm()+P(160,122,96,122,PU_G)+(w<0?'':P(180,40,250,40,PU_Q)),'Die Schwimmerin drückt das Wasser nach hinten (grün). Und das Wasser?',['drückt sie nach vorne','drückt sie nach unten','drückt gar nicht'],0,'Gleich stark, aber in die andere Richtung. So kommt sie voran.'],
+   [w=>puWB.rakete()+P(240,92,240,148,'#58d68d')+(w<0?'':P(120,80,120,22,'#ff7b6b')),'Die Rakete stößt Gas nach unten aus. Was drückt die Rakete nach oben?',['der Boden unter ihr','das ausgestoßene Gas','die Luft ringsherum'],1,'Die Gegenkraft kommt vom Gas. Darum fliegt eine Rakete auch dort, wo keine Luft ist.'],
+   [w=>puWB.gehen()+P(150,158,92,158,PU_G)+(w<0?'':P(210,132,272,132,PU_Q)),'Beim Gehen drückt Toms Fuß den Boden nach hinten. Was schiebt Tom nach vorne?',['der Boden','die Luft hinter ihm','nur sein Wille'],0,'Der Boden schiebt zurück. Auf Glatteis klappt das nicht.'],
+   [w=>puWB.ballon()+P(112,108,62,108,PU_G)+(w<0?'':P(250,78,312,78,PU_Q)),'Aus dem Luftballon strömt Luft nach links. Wohin fliegt er?',['nach links','nach rechts','nach oben'],1,'Er drückt die Luft nach links, die Luft drückt ihn nach rechts.'],
+   [w=>puWB.skate()+P(304,60,348,60,PU_G)+(w<0?'':P(220,76,160,76,PU_Q)),'Mia stößt sich am Skateboard von der Wand ab. Wie stark drückt die Wand zurück?',['schwächer als Mia','gleich stark wie Mia','stärker als Mia'],1,'Kraft und Gegenkraft sind immer gleich groß. Die Wand bleibt stehen, weil sie mit dem ganzen Haus verbunden ist.']]})}};
+/* Anhalteweg nach den Faustformeln der Fahrschule (Notbremsung: halber Bremsweg wird im Text erwähnt) */
+ANIM.puanhalt={unter:'Ein Ball rollt auf die Straße. Gelb: Reaktionsweg, rot: Bremsweg. Gerechnet mit den Faustformeln der Fahrschule.',foto:{sl:[50],neben:true,t:'Mit 50 km/h: 15 m Reaktionsweg und 25 m Bremsweg. Der Ball war nur 30 m entfernt.'},init(box){
+  const X=m=>40+m*3.4,RW=S=>S.v/10*3*(S.h===1?2:1),BW=S=>S.v*S.v/100*(S.h===2?2:1);puWerk(box,{h:190,S:{v:30,h:0,s:0,fe:false},start:'▶ Fahren',neu(S){S.s=0;S.fe=false},reg:[['v','Tempo',20,60,10,v=>v+' km/h']],wahl:[['aufmerksam',S=>{S.h=0;S.s=0;S.fe=false}],['Blick aufs Handy',S=>{S.h=1;S.s=0;S.fe=false}],['nasse Straße',S=>{S.h=2;S.s=0;S.fe=false}]],
+    tick(S,dt){if(S.fe){S.s=0;S.fe=false}const r=RW(S),b=BW(S),v0=S.v*.8,v=S.s<r?v0:v0*Math.sqrt(Math.max(0,1-(S.s-r)/b));S.s+=Math.max(.6,v)*dt;if(S.s>=r+b){S.s=r+b;S.fe=true;return false}},
+    mal(S){const r=RW(S),b=BW(S),a=r+b,y=112,s0=S.s;let s=phRe(0,y-20,360,40,'#7f8c8d')+[0,1,2,3,4,5,6,7].map(i=>phRe(8+i*48,y-1,24,3,'#ecf0f1')).join('')+phRe(0,30,360,62,'#eaf5e6')+puHaus(300,92,1.2,'#a04000')+puBaum(60,92,1.6)+puBaum(170,92,1.4);
+      s+=phRe(X(0),y+4,(Math.min(s0,r))*3.4,9,'#f5b700')+(s0>r?phRe(X(r),y+4,(s0-r)*3.4,9,'#d63031'):'')+puKr(X(30),y-6,7,'#e67e22','#333',1.6)+svgL(X(30),y-18,X(30),y+18,'#fff',2,'4 3')+puAuto(X(s0)-24,y+9,1);
+      const Y=150;s+=phRe(X(0),Y,r*3.4,14,'#f5b700',' stroke="#333" stroke-width="1"')+phRe(X(r),Y,b*3.4,14,'#d63031',' stroke="#333" stroke-width="1"');for(let m=0;m<=90;m+=10)s+=svgL(X(m),Y+14,X(m),Y+19,'#333',1.2)+(m%20?'':svgT(X(m),Y+32,m+' m',{s:12.5,a:'middle',c:'#333'}));
+      s+=svgL(X(30),Y-10,X(30),Y+19,PU_U,2,'4 3');return[phAnz(2,118,'Reaktion',r,'m','#8a6400')+phAnz(124,118,'Bremsen',b,'m','#a61c1c')+phAnz(246,110,'gesamt',a,'m','#333')+s,`Auto mit ${S.v} km/h: Anhalteweg ${a} Meter.`]},
+    text(S){const a=RW(S)+BW(S);return[a<=30?`Anhalteweg ${a} m: Es geht sich aus`:`Anhalteweg ${a} m: Das Auto fährt über den Ball`,S.h===1?'Zwei Sekunden statt einer: Der Reaktionsweg ist doppelt so lang.':S.h===2?'Auf nasser Straße ist der Bremsweg ungefähr doppelt so lang.':'Der Ball liegt 30 m vor dem Auto.']}})}};
+/* Fallendes Lineal: Reaktionszeit */
+ANIM.pulineal={unter:'Das Lineal fällt irgendwann los. Drück so schnell du kannst auf „Fang!“.',foto:{tx:'**Reaktionszeit mit dem Lineal:** Jemand hält ein 30-cm-Lineal, du hältst Daumen und Zeigefinger bei 0 cm offen. Es fällt ohne Vorwarnung, du fängst es. 5 cm heißt 0,1 s, 11 cm 0,15 s, 20 cm 0,2 s, 31 cm 0,25 s.'},init(box){
+  puWerk(box,{h:250,S:{z:0,t:0,w:2,d:0,L:[]},start:'▶ Bereit',knopf:[['Fang!',S=>{if(S.z===2){S.z=3;S.t=Math.sqrt(S.d/490);S.L.push(Math.round(S.d));if(S.L.length>5)S.L.shift()}else if(S.z===1)S.z=4}]],tick(S,dt){if(S.z===0||S.z>2){S.z=1;S.t=0;S.d=0;S.w=1.2+((S.L.length*7+3)%5)*.45+(typeof performance==='undefined'?0:(performance.now()%1000)/900)}S.t+=dt;if(S.z===1&&S.t>S.w){S.z=2;S.t=0}if(S.z===2){S.d=490*S.t*S.t;if(S.d>30){S.d=30;S.z=5;return false}}if(S.z===3||S.z===4)return false},
+    mal(S){const x=110,y0=196-180+S.d*6*.98;let s=phRe(x-16,Math.min(y0,190),32,180,'#f9e79f',' stroke="#7d6608" stroke-width="2"');for(let c=0;c<=30;c+=1){const y=y0+180-c*6;if(y<246)s+=svgL(x-16,y,x-16+(c%5?6:11),y,'#7d6608',c%5?1:1.6)+(c%5?'':svgT(x+13,y+4,c,{s:11,a:'end',c:'#5d4b00'}))}
+      const o=S.z===3?0:9;s+=phRe(0,246,360,4,'#fff')+puPa(`M30 226 C50 200 70 196 ${x-17-o} 196`,0,'#f5cba7',17)+puPa(`M200 236 C170 226 150 210 ${x+17+o} 196`,0,'#f5cba7',17)+phRe(0,230,60,20,'#8e44ad',' rx="6"');
+      s+=puTx(276,40,'Deine Versuche',{s:14});S.L.forEach((c,i)=>s+=phRe(224,54+i*26,c*3.4,16,i===S.L.length-1?PU_U:'#f0c9a4',' rx="2"')+svgT(230+c*3.4,67+i*26,`${c} cm`,{s:13,b:1,c:PU_U}));
+      return[s,`Lineal, ${Math.round(S.d)} Zentimeter gefallen.`]},
+    text(S){const c=Math.round(S.d);return S.z===3?[`${c} cm, das sind ${abZ(Math.sqrt(c/490),2)} Sekunden`,'Mach fünf Versuche. Werden sie besser?']:S.z===4?['Zu früh gedrückt','Warte, bis das Lineal wirklich fällt.']:S.z===5?['Zu spät, es liegt am Boden','Noch einmal!']:S.z===1?['Achtung …','Es kann jeden Moment fallen.']:S.z===2?['Jetzt!','']:['Wie schnell reagierst du?','Drück auf „Bereit“ und leg den Finger auf „Fang!“.']}})}};
 
 /* ---------- 3. Klasse: Stromkreis (3.8 bis 3.10) ---------- */
 /* Schaltzeichen, Mitte (x | y), waagrecht in der Leitung */
