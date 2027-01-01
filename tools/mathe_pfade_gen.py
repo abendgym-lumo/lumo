@@ -2683,29 +2683,34 @@ for _kurz, _titel, _ids in [
 PKV_M7 = 1
 PKNEU_M7 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 _STD = 'Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau'
+# Aufgaben, die aus dem Lernpfad ins Paket gewandert sind (Johannes 30.12.2026, 21:28: „Wähle die wichtigsten aus … und gib die anderen in Übung/Schularbeit“)
+PKNEU2_M7 = {'aenderungsraten': 'Fassung 2: Neuer Name, vier Aufgaben aus dem Lernpfad kommen dazu. ',
+              **{k: 'Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('bestimmtes-integral', 'numerisch', 'stetige-zv', 'normalverteilung')},
+              **{k: 'Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('stammfunktion', 'wegintegrale')},
+              **{k: 'Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('integrationsregeln', 'flaechenberechnung', 'volumsintegrale')}}
 PAKETE_M7 = []
 for _kurz, _titel, _zus, _ids in [
   ('stammfunktion', 'Stammfunktion und unbestimmtes Integral', _STD + ', auch mit Anfangsbedingung und reduziertem Kontext.',
-   ['m7-pk-sf-finden', 'm7-pk-sf-1aus5', 'm7-pk-sf-2aus5', 'm7-pk-sf-zuord', 'm7-pk-sf-luecke', 'm7-pk-sf-bedingung', 'm7-sf-st-speicher', 'm7-pk-sf-param']),
+   ['m7-pk-sf-finden', 'm7-sf-erkennen', 'm7-sf-param2', 'm7-sf-st-zuord', 'm7-pk-sf-1aus5', 'm7-pk-sf-2aus5', 'm7-pk-sf-zuord', 'm7-pk-sf-luecke', 'm7-pk-sf-bedingung', 'm7-sf-st-speicher', 'm7-pk-sf-param']),
   ('integrationsregeln', 'Integrationsregeln', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-ir-finden', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-tunnel', 'm7-pk-ir-param']),
+   ['m7-pk-ir-finden', 'm7-ir-summen', 'm7-ir-2aus5', 'm7-ir-sinpunkt', 'm7-ir-kx-param', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-tunnel', 'm7-pk-ir-param']),
   ('bestimmtes-integral', 'Bestimmtes Integral', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m-i-berechnen', 'm7-pk-bi-rechnen', 'm7-pk-bi-1aus5', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-bi-param-t2']),
+   ['m-i-berechnen', 'm7-bi-regeln', 'm7-bi-st-param', 'm7-pk-bi-rechnen', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-bi-param-t2']),
   ('flaechenberechnung', 'Flächenberechnung', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-fb-leicht', 'm7-pk-fb-1aus5', 'm7-pk-fb-2aus5', 'm7-pk-fb-zuord', 'm7-pk-fb-luecke', 'm7-pk-fb-zwei', 'm7-pk-fb-logo', 'm7-pk-fb-param']),
+   ['m7-pk-fb-leicht', 'm7-bi-negativ', 'm7-bi-st-2aus5', 'm7-bi-param2', 'm7-fb-drei', 'm7-pk-bi-1aus5', 'm7-pk-fb-1aus5', 'm7-pk-fb-2aus5', 'm7-pk-fb-zuord', 'm7-pk-fb-luecke', 'm7-pk-fb-zwei', 'm7-pk-fb-logo', 'm7-pk-fb-param']),
   ('wegintegrale', 'Wegintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-wi-leicht', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
+   ['m7-pk-wi-leicht', 'm7-wi-ausdruck', 'm7-wi-bedeutung', 'm7-wi-aufzug', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
   ('volumsintegrale', 'Volumsintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-vi-leicht', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
-  ('aenderungsraten', 'Integrale über Änderungsraten', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-ra-leicht', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
+   ['m7-pk-vi-leicht', 'm7-vi-trog', 'm7-vi-ausdruck', 'm7-vi-nullst', 'm7-vi-fass', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
+  ('aenderungsraten', 'Weitere Anwendungen des Integrals', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
+   ['m7-pk-ra-leicht', 'm7-ra-laden', 'm7-ra-feder', 'm7-ra-baum', 'm7-ra-speicher', 'm7-pk-ra-1aus5', 'm7-pk-ra-2aus5', 'm7-pk-ra-zuord', 'm7-pk-ra-luecke', 'm7-pk-ra-seilzug', 'm7-pk-ra-herz', 'm7-pk-ra-param']),
   ('numerisch', 'Numerisches Integrieren', _STD + ', mit Messwerten und reduziertem Kontext.',
-   ['m7-pk-ni-leicht', 'm7-pk-ni-1aus5', 'm7-pk-ni-2aus5', 'm7-pk-ni-zuord', 'm7-pk-ni-luecke', 'm7-pk-ni-zisterne', 'm7-pk-ni-regen', 'm7-pk-ni-param']),
+   ['m7-pk-ni-leicht', 'm7-ni-aussage', 'm7-ni-schreibweise', 'm7-pk-ni-1aus5', 'm7-pk-ni-2aus5', 'm7-ni-st-zuord', 'm7-pk-ni-luecke', 'm7-pk-ni-zisterne', 'm7-pk-ni-regen', 'm7-pk-ni-param']),
   ('stetige-zv', 'Stetige Zufallsvariablen', 'Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.',
-   ['m-sz-luecke', 'm7-pk-sz-bus', 'm7-pk-sz-1aus5', 'm7-pk-sz-2aus5', 'm7-pk-sz-param', 'm7-pk-sz-t2']),
+   ['m-sz-luecke', 'm7-sz-stetig', 'm7-sz-dichte', 'm7-pk-sz-bus', 'm7-pk-sz-1aus5', 'm7-pk-sz-2aus5', 'm7-pk-sz-param', 'm7-pk-sz-t2']),
   ('normalverteilung', 'Normalverteilung', 'Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.',
-   ['m-nv-graph', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
-    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7, 'neu': PKNEU_M7, 'titel': 'Übung: ' + _titel,
+   ['m-nv-graph', 'm7-nv-eigenschaft', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-nv-intervall', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
+    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7 + (_kurz in PKNEU2_M7), 'neu': PKNEU2_M7.get(_kurz, '') + PKNEU_M7, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
 pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m2.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')
