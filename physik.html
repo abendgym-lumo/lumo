@@ -216,6 +216,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab th~th{text-align:center}
 .task .atx{display:block}
 .task .atab{margin:8px 0}
+/* patch605 css */.pcap .kl-b{min-height:32px;min-width:7.2em;padding:4px 10px 4px 0;margin:0;border:0;background:none;color:var(--acc);font-weight:700;font-size:1em;text-align:left;text-decoration:underline;text-underline-offset:3px}.pcap .kl-b:hover{text-decoration-thickness:2px}.praes .pcap .kl-b{font-size:1em;min-height:0}#skript .kl-z{display:none}
+/* patch606 css */.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-tab-"]{width:min(100%,40vh)!important;margin:6px 0 8px}.praes .rtx .rspalten.rsp2 .pgraph.bild[data-bild^="m8-graph-"]{width:min(100%,40vh)!important;margin:6px 0 0}
 .pgraph{margin:8px 0 14px}
 @media (max-width:480px){.merke .ptab:has(td .tskz) :is(th,td){padding-left:5px;padding-right:5px}.merke .ptab td:not(:only-child) .tskz{max-width:88px!important}}/* patch352 Handy */
 .tsin{display:inline-block;width:1.5em;height:1.5em;margin:-.25em 0 -.25em .35em;vertical-align:-.3em}.tsin svg{display:block;width:100%;height:100%}@media (max-width:480px){.merke .ptab td .tsin{display:block;margin:3px auto 0}}/* patch354 Zeile */
@@ -4086,7 +4088,7 @@ function aGrossPass(){const el=aGross();if(!el)return;
     while(z-a>4){const m=(a+z)/2;setz(m);if(passt())a=m;else z=m}setz(a);return{w:a,b:bild()}};
   const s=suche(true),u=suche(false),seite=s.b>u.b;el.classList.toggle('anim-seite',seite);el.style.setProperty('--gw',(seite?s:u).w+'px')}
 window.addEventListener('resize',aGrossPass);
-{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart();bildGrossKnopf()})}).observe(document.documentElement,{childList:true,subtree:true})}
+{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart();bildGrossKnopf();kliStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
 function animCanvas(box,w,h){const c=document.createElement('canvas'),r=box.closest('.praes')?3:Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
 function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
 function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
@@ -10246,6 +10248,43 @@ ANIM['m8-rechteck']={unter:'Zieh an der rechten Seite des Rechtecks. Der Umfang 
     ort:px,zieh(p){lauf=false;beide(wo===1?(p[0]-L[0])/u:(p[0]-AX.ox)/AX.ux)},taste(dx,dy){lauf=false;beide(x+(dx||dy)*.5)}});
   mal()}};
 /* patch602 Ende */
+/* patch604 Anfang */
+ANIM['m8-hyperbel']={unter:'',init(box){
+  box.classList.add('par');const W=350,H=384,f=x=>12/x,ST=[1,2,3,4,6,12],V=700,P=650;
+  let x=1,art='ruhe',halt=true,da=[],ms=0,uhr=0,nr=-1;/* ruhe: Zeichnung wie im Skriptum, lauf: wandert, pause: Punkt lässt sich ziehen */
+  const gd=document.createElement('div');gd.className='par-g';gd.style.cursor='pointer';box.appendChild(gd);
+  const L=klLink('Der Punkt wandert über den Graphen und nimmt das Rechteck mit.',()=>klick());box.appendChild(L.p);
+  const AX={x0:0,x1:13,y0:0,y1:13,ux:23,uy:20,ox:26,oy:290,gx:1,gy:1,lx:2,ly:2,xn:'x',yn:'f(x)',fs:11};
+  const malgl=(a,b)=>{const g=Math.abs(b*100-Math.round(b*100))<1e-6;return abZ(a,1)+' · '+abZ(b,2)+(g?' = ':' ≈ ')+'12'};
+  function mal(){let s,al;L.z(art==='ruhe'?'▶ Animation':art==='lauf'?'❚❚ Pause':'▶ Weiter');
+    if(art==='ruhe'){s=ipBild('ueberblick');al='Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3. Beide haben den Flächeninhalt 12.'}
+    else{const F=lfAx(AX),X=F.X,Y=F.Y,y=f(x);s=F.s;
+      s+=`<rect x="${f1(X(0))}" y="${f1(Y(y))}" width="${f1(X(x)-X(0))}" height="${f1(Y(0)-Y(y))}" fill="${QF_R}" fill-opacity="0.2"/>`+svgL(X(0),Y(y),X(x),Y(y),QF_R,1.8)+svgL(X(x),Y(y),X(x),Y(0),QF_R,1.8);
+      s+=qfKurve(X,Y,f,12/13,13,0,13,{c:QF_B});
+      da.forEach(v=>{if(Math.abs(v-x)>.05)s+=`<circle cx="${f1(X(v))}" cy="${f1(Y(f(v)))}" r="4" fill="#fff" stroke="${QF_R}" stroke-width="1.8"/>`});
+      s+=fgP(X,Y,[x,y],QF_R,5.5);
+      if(halt)s+=trTx(X(x)+(x>10?6:10),Y(y)-(x>10?14:9),'('+abZ(x,1)+' | '+abZ(y,2)+')',{s:14,c:QF_R,a:x>10?'end':'start'});
+      s+=qfLegende(32,Y(0)+42,[[QF_B,'f(x) = 12 : x',false],[QF_R,halt?'Rechteck '+malgl(x,y):'Rechteck x · f(x) = 12',false]]);
+      al='Hyperbel f(x) = 12 : x. Rechteck mit der Ecke ('+abZ(x,1)+' | '+abZ(y,2)+'), Flächeninhalt 12.'}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`}
+  const GES=ST.length*(V+P)-V+900;/* jede Stelle P ms halten, dazwischen V ms wandern, am Ende etwas länger */
+  const ort=t=>{const i=Math.min(ST.length-1,Math.floor(t/(V+P))),r=t-i*(V+P);if(i===ST.length-1||r<P){halt=true;if(!da.includes(ST[i]))da.push(ST[i]);return ST[i]}
+    halt=false;const u=(r-P)/V,w=u*u*(3-2*u);return ST[i]*Math.pow(ST[i+1]/ST[i],w)};
+  const lauf=()=>{art='lauf';const n=++nr;uhr=performance.now();const g=z=>{if(n!==nr||art!=='lauf')return;if(!box.isConnected){art='ruhe';return}
+      ms+=Math.max(0,z-uhr);uhr=z;if(ms>=GES){zurueck();return}x=ort(ms);mal();requestAnimationFrame(g)};requestAnimationFrame(g)};
+  const zurueck=()=>{art='ruhe';nr++;ms=0;da=[];x=1;mal()};
+  const klick=()=>{
+    if(qgRuhig()){const i=art==='ruhe'?0:ST.findIndex(v=>v>x+1e-9);if(i<0){zurueck();return}art='pause';halt=true;x=ST[i];da.push(x);mal();return}
+    if(art==='lauf'){art='pause';x=Math.max(1,Math.min(12,Math.round(x*2)/2));halt=true;mal()}
+    else{if(art==='ruhe'){ms=0;da=[]}else{/* nach der Pause bei der nächsten Stelle weiter */const i=ST.findIndex(v=>v>=x-1e-9);ms=(i<0?ST.length-1:i)*(V+P)}lauf()}};
+  const px=e=>{const r=gd.querySelector('svg').getBoundingClientRect(),k=W/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+  const setz=v=>{art='pause';halt=true;x=Math.max(1,Math.min(12,Math.round(v*2)/2));mal()};
+  vkZieh(gd,{label:'Zeichnung, Eingabetaste startet die Animation, Pfeiltasten verschieben den Punkt',
+    griff(e){if(art==='ruhe')return false;const p=px(e);return Math.hypot(p[0]-AX.ox-x*AX.ux,p[1]-AX.oy+f(x)*AX.uy)<20},
+    ort:px,zieh(p){setz((p[0]-AX.ox)/AX.ux)},tipp(){klick()},taste(dx,dy){setz((art==='ruhe'?2:x)+(dx||-dy)*.5)}});
+  gd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();klick()}});
+  mal()}};
+/* patch604 Ende */
 /* ---------- Animation: Beet mit 20 m Zaun ---------- */
 ANIM.fkbeet={unter:'Lena hat 20 m Zaun für ein rechteckiges Beet. Breite x und Länge 10 − x ergeben zusammen 10 m. Unten: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x).',init(box){
   box.classList.add('par');const W=350,H=440,NB='\u00a0';let x=3,lauf=false,still=false,fertig=false;const besucht=new Set([3]);
@@ -10822,7 +10861,7 @@ ANIM.iprechteck={unter:'Tanzfläche mit 24 m²: x ist die Breite, y die Länge (
   mal()}};
 /* ---------- Animation: Parameter a, beide Äste ---------- */
 /* patch236 Anfang */
-ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box){
+ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box,wart=1.5){
   box.classList.add('par');const W=350,H=356,T='▶ c verändern';let c=3,lauf=false,still=false,fertig=false,spur=[];
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -10849,7 +10888,7 @@ ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Par
     c=3;spur=[3];setC(3);mal();lauf=true;const t0=performance.now();
     /* 1,5 s halten, 2 s nach oben, 2 s halten bei D = 0, 2 s nach oben, dann Ende */
     const weg=t=>t<1.5?3:t<3.5?3+(t-1.5)/2:t<5.5?4:t<7.5?4+(t-5.5)/2:5;
-    const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const t=(z-t0)/1000;if(t>=7.5){ende();return}
+    const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const t=(z-t0)/1000+1.5-wart;if(t>=7.5){ende();return}
       const n=Math.round(weg(t)*50)/50;if(n!==c){c=n;if(c>=4&&!spur.includes(4))spur.push(4);setC(Math.round(c*2)/2);mal()}requestAnimationFrame(g)};requestAnimationFrame(g)}
   const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
   mal()}};
@@ -13389,7 +13428,147 @@ BILDER['zv-gegen5']={neben:true,w:456,h:130,mw:470,alt:'Die Augensummen 2 bis 12
 /* patch354 Smiley */Object.assign(BILDER,{'smi-t':{inl:true,alt:'trauriger Smiley',svg:()=>krSmiley(18,18,-1,16)},'smi-l':{inl:true,alt:'lachender Smiley',svg:()=>krSmiley(18,18,1,16)}});
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild" data-bild="${esc(n)}"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${umbrH(richInline(b.unter))}</p>`:''}</div>`}
-function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
+/* patch605 Anfang */
+/* KLICK[name]: Animation zu einer stillstehenden Zeichnung (BILDER mit kl:name, Diagramm mit kl:name). ges = Dauer in ms, bild(ms) = Inhalt des SVG,
+   halte = Zeitpunkte für reduzierte Bewegung, bleibt = letztes Bild stehen lassen, start() vor jedem Lauf, sag() Text für Vorlesehilfen.
+   Im Ruhezustand steht immer die ursprüngliche Zeichnung, der Druck ändert sich nicht. */
+const KLICK={};
+function klLink(text,fn){const p=document.createElement('p');p.className='pcap kl-z';const b=document.createElement('button');b.type='button';b.className='kl-b';b.textContent='▶ Animation';b.addEventListener('click',fn);p.append(b);
+  if(text){const t=document.createElement('span');t.innerHTML=umbrH(richInline(text));p.append(t)}return{p,z:t=>{if(b.textContent!==t)b.textContent=t}}}
+function kliStart(){document.querySelectorAll('.graph.bild[data-bild]:not([data-kl]),.graph[data-klg]:not([data-kl])').forEach(el=>{
+  const n=el.dataset.klg||BILDER[el.dataset.bild]?.kl,K=n&&KLICK[n],v=el.querySelector(':scope>svg');el.dataset.kl='1';if(!K||!v||el.closest('#skript,.sk-blatt'))return;
+  const ruhe=v.innerHTML,anf=K.knopf||'▶ Animation';let art='ruhe',ms=0,uhr=0,nr=0,hi=-1;const live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+  const L=klLink(K.unter,()=>klick());L.z(anf);L.p.append(live);el.append(L.p);v.style.cursor='pointer';
+  const ende=()=>{nr++;art='ruhe';ms=0;hi=-1;L.z(anf);if(K.bleibt)v.innerHTML=K.bild(K.ges,el);else v.innerHTML=ruhe;if(K.sag)live.textContent=K.sag(el)};
+  const lauf=()=>{art='lauf';L.z(K.bleibt?anf:'❚❚ Pause');const m=++nr;uhr=performance.now();const g=z=>{if(m!==nr||art!=='lauf')return;if(!el.isConnected){art='ruhe';return}
+    ms+=Math.max(0,Math.min(100,z-uhr));uhr=z;if(ms>=K.ges){ende();return}v.innerHTML=K.bild(ms,el);requestAnimationFrame(g)};requestAnimationFrame(g)};
+  const klick=()=>{if(qgRuhig()){if(K.bleibt){K.start?.(el);ende();return}if(++hi>=K.halte.length){ende();return}v.innerHTML=K.bild(K.halte[hi],el);L.z(hi===K.halte.length-1?'↺ Zurück':'▶ Weiter');return}
+    if(art==='lauf'){if(K.bleibt)return;art='pause';L.z('▶ Weiter');return}if(art==='ruhe'){ms=0;K.start?.(el)}lauf()};
+  v.addEventListener('click',klick)})}
+/* Ort auf einem Weg aus Haltepunkten [Wert, Haltezeit, Wegzeit zum nächsten] */
+const klWeg=W=>{const ges=W.reduce((a,w)=>a+w[1]+(w[2]||0),0),f=t=>{for(let i=0;i<W.length;i++){const[v,h,z]=W[i];if(t<h||i===W.length-1)return{v,halt:true,i};t-=h;if(t<z){const u=t/z,w=u*u*(3-2*u);return{v:v+(W[i+1][0]-v)*w,halt:false,i}}t-=z}};let q=0;return{ges,f,halte:W.map(w=>{const r=q+w[1]/2;q+=w[1]+(w[2]||0);return r})}};
+const klInnen=h=>h.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+
+/* LP 7: X wandert auf g, t · r wächst mit */
+{const w=klWeg([[0,600,700],[1,700,700],[2,700,700],[3,700,1400],[-1,900]]);
+KLICK.gerade={unter:'Zu jedem t gehört ein Punkt X auf g.',ges:w.ges,halte:w.halte,bild(ms){const{v:t,halt,i}=w.f(ms),F=vkGitter({x0:-1,x1:7,y0:0,y1:5,u:36,ox:30,oy:220}),X=F.X,Y=F.Y,g=x=>0.5*x+1.5,P=[1+2*t,2+t],cr='#c0392b',cg='#1f4e9e';let s=F.s;
+  s+=svgL(X(-1),Y(g(-1)),X(7),Y(g(7)),cg,1.6,'7 5');if(Math.abs(t)>.17)s+=vkPf(X,Y,[1,2],P,cr,3.2);
+  [0,1,2,3].filter(k=>k<=i&&!(halt&&Math.abs(k-t)<.01)).forEach(k=>{s+=`<circle cx="${f1(X(1+2*k))}" cy="${f1(Y(2+k))}" r="4.5" fill="${cg}"/>`});
+  s+=abT(X(1)-4,Y(2)-11,'P',{s:15,a:'end'})+`<circle cx="${f1(X(P[0]))}" cy="${f1(Y(P[1]))}" r="4.5" fill="${cr}"/>`+abT(X(P[0])+(t>2.5?0:4),Y(P[1])+22,'X',{s:15,a:t>2.5?'middle':'start',c:cr})+abT(X(7)-4,Y(g(7))-10,'g',{s:15,a:'end',c:cg});
+  s+=svgT(352,52,'g: X = P + t ·',{s:15,a:'start'})+vkName(460,52,'r',{s:16,c:cr,b:1,a:'start'})+svgT(352,100,'P = (1 | 2)',{s:15,a:'start'})+vkName(352,150,'r',{s:16,c:cr,b:1,a:'start'})+svgT(368,150,'=',{s:15})+vkSpalte(410,144,['2','1'],cr,15).s;
+  s+=svgT(352,206,'t = '+abZ(t,1)+(halt?':  X = ('+abZ(P[0],1)+' | '+abZ(P[1],1)+')':''),{s:16,a:'start',b:1,c:cr});return s}}}
+
+/* LP 7: Blickwinkel der vier Lagen schwenkt (Drehung um die senkrechte Achse), y bleibt gleich */
+KLICK.lagen={unter:'Der Blickwinkel schwenkt. Bei windschiefen Geraden sieht man, dass sie aneinander vorbeigehen.',ges:7000,halte:[1750,5250],bild(ms){let s='';const th=1.25*Math.sin(2*Math.PI*ms/7000),C=Math.cos(th),S=Math.sin(th),cg='#2e86c1',ch='#8e24aa',cx=124.2;
+  const T=[['schneidend','g ∩ h = {S}'],['windschief','g ∩ h = { }'],['parallel und verschieden','g ∩ h = { }'],['ident','g = h']],kreuz=[[[40,60],[214,134],0],[[34,122],[220,68],0]];
+  const G=[kreuz,[[[40,60],[214,134],-48],[[34,122],[220,68],48]],[[[36,82],[212,134],0],[[56,50],[222,99],0]],[[[40,60],[190,124],0]]];/* dritte Zahl: Abstand nach vorn */
+  [[10,10],[290,10],[10,175],[290,175]].forEach(([x0,y0],k)=>{s+=`<rect x="${x0}" y="${y0}" width="260" height="155" rx="8" fill="#fff" stroke="#d5d8dc"/>`+svgT(x0+12,y0+22,T[k][0],{s:15,b:1})+svgT(x0+12,y0+146,T[k][1],{s:14,c:'#555'});
+    const pr=([x,y],z)=>[x0+cx+(x-cx)*C+z*S,y0+y],L=G[k].map(([a,b,z],j)=>({a:pr(a,z),b:pr(b,z),c:j?ch:cg,n:j?'h':k===3?'g = h':'g'}));
+    const li=(l,c,w,d)=>`<line x1="${f1(l.a[0])}" y1="${f1(l.a[1])}" x2="${f1(l.b[0])}" y2="${f1(l.b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+    /* Lücke in der hinteren Geraden g, nur wo h davor vorbeigeht */
+    const luecke=(g,h)=>{const ux=g.b[0]-g.a[0],uy=g.b[1]-g.a[1],vx=h.b[0]-h.a[0],vy=h.b[1]-h.a[1],D=ux*vy-uy*vx;if(Math.abs(D)<1)return'';const wx=h.a[0]-g.a[0],wy=h.a[1]-g.a[1],q=(wx*uy-wy*ux)/D,r=(wx*vy-wy*vx)/D,lh=Math.hypot(vx,vy);
+      const b=Math.min(1,Math.min(q,1-q)*lh/14,Math.min(r,1-r)*Math.hypot(ux,uy)/14);if(b<=.05)return'';const px=h.a[0]+q*vx,py=h.a[1]+q*vy,n=Math.min(28,Math.min(q,1-q)*lh);return svgL(px-vx/lh*n,py-vy/lh*n,px+vx/lh*n,py+vy/lh*n,'#fff',17*b).replace('round','butt')};
+    if(k===3)s+=li(L[0],cg,3.2)+li(L[0],ch,3.2,'9 9');else{s+=li(L[0],cg,3.2);if(k===1)s+=luecke(L[0],L[1]);s+=li(L[1],ch,3.2)}
+    if(k===0)s+=`<circle cx="${f1(x0+cx)}" cy="${f1(y0+95.8)}" r="4.8" fill="#c0392b"/>`+abT(x0+cx,y0+120,'S',{s:16,c:'#c0392b'});
+    L.forEach(l=>{const r=l.b[0]>=l.a[0];s+=abT(l.b[0]+(k===3?28:13)*(r?1:-1),l.b[1]+(l.n==='h'?4:6),l.n,{s:17,c:l.c})})});return s}};
+
+/* LP 9: zweiter Punkt rückt an a heran, die Sekante wird zur Tangente */
+{const w=klWeg([[4.1,700,3600],[1.4,1500]]);
+KLICK.tangente={unter:'Der zweite Punkt rückt an a heran.',ges:w.ges,halte:[300,2300,5000],bild(ms){let s='';const q=w.f(ms).v,X=x=>58+x*50,Y=y=>236-y*40,f=x=>0.6+0.22*x*x,a=1.4,fa=f(a),d=q-a,V='#8e24aa',ge=(m,x0,x1,c,b,da)=>svgL(X(x0),Y(fa+m*(x0-a)),X(x1),Y(fa+m*(x1-a)),c,b,da);
+  s+=exPfeil(58,236,320,236,'#333',1.5)+exPfeil(58,236,58,14,'#333',1.5)+abT(318,256,'x',{s:15,a:'end'})+abT(66,22,'f(x)',{s:15,a:'start'});
+  s+=svgL(X(a),236,X(a),Y(fa),'#999',1,'4 4')+svgL(58,Y(fa),X(a),Y(fa),'#999',1,'4 4')+abT(X(a),256,'a',{s:15})+abT(51,Y(fa)+5,'f(a)',{s:14,a:'end'});
+  s+=ge(0.44*a,0.1,4.7,V,2.8);
+  if(d>.02){s+=ge(0.22*(q+a),0.75,4.45,LF_R,2.2,'7 5')+svgL(X(a),Y(fa),X(q),Y(fa),LF_G,2.4)+svgL(X(q),Y(fa),X(q),Y(f(q)),LF_G,2.4)}
+  s+=exKurve(X,Y,f,0,4.4,0,6,LF_B,3);
+  if(d>.55)s+=abT((X(a)+X(q))/2,Y(fa)+18,'Δx',{s:14,c:LF_G});if(d>1.3)s+=abT(X(q)-7,Y(fa+(f(q)-fa)*.25)+5,'Δf',{s:14,a:'end',c:LF_G});
+  if(d>.25)s+=abT(X(2.6),Y(3.75),'Sekante',{s:14,a:'end',c:LF_R});s+=abT(328,Y(2.3),'Tangente',{s:14,a:'end',c:V});
+  if(d>.02)s+=abPkt(X(q),Y(f(q)),LF_R,5);return s+abPkt(X(a),Y(fa),'#222',5.5)}}}
+
+/* LP 10: Tangente wandert über den Wanderweg, f′ und f″ leuchten mit */
+{const w=klWeg([[0,500,1900],[2,900,1900],[4,900,1600],[6,600]]);
+KLICK.wanderweg={unter:'Die Tangente wandert mit. Unten leuchtet das Vorzeichen auf, das gerade gilt.',ges:w.ges,halte:w.halte,bild(ms){const x=w.f(ms).v,X=v=>62+v*79,Y=v=>262-v*228/900,f=v=>-25*v**3+150*v*v,m=(-75*x*x+300*x)*228/900/79,l=70/Math.hypot(1,m),px=X(x),py=Y(f(x));let s=kdWeg();
+  const rahmen=(a,b,y)=>`<rect x="${f1(X(a)+1.5)}" y="${y+1.5}" width="${f1(X(b)-X(a)-3)}" height="25" fill="none" stroke="#f4c542" stroke-width="4"/>`,nul=(a,y)=>`<rect x="${f1(X(a)-11)}" y="${y}" width="22" height="28" rx="5" fill="#f4c542" stroke="#333" stroke-width="2"/><text x="${f1(X(a))}" y="${y+19}" text-anchor="middle" font-size="15" font-weight="700">0</text>`,e=.02;
+  s+=Math.abs(x-4)<e?nul(4,304):x<4?rahmen(0,4,304):rahmen(4,6,304);s+=Math.abs(x-2)<e?nul(2,342):x<2?rahmen(0,2,342):rahmen(2,6,342);
+  const weiss=(a,y)=>`<rect x="${f1(X(a)-9)}" y="${y+3}" width="18" height="22" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="${f1(X(a))}" y="${y+19}" text-anchor="middle" font-size="14" font-weight="700" fill="#333">0</text>`;
+  if(Math.abs(x-4)>=e)s+=weiss(4,304);if(Math.abs(x-2)>=e)s+=weiss(2,342);
+  s+=svgL(px,py,px,300,'#222',1.6,'3 4')+`<g clip-path="url(#kdweg)">`+svgL(px-l,py+m*l,px+l,py-m*l,'#222',3.4)+'</g>'+abPkt(px,py,'#222',7);return s}}}
+
+/* LP 6: Halbwertszeit. Egal, wo man beginnt: 2 Jahre später ist es die Hälfte */
+{const w=klWeg([[0,900,4200],[3,1200]]);let g0='';
+KLICK.halbwert={unter:'Egal, wo man beginnt: Nach 2 Jahren ist es die Hälfte.',ges:w.ges,halte:[400,2800,5600],bild(ms){const t=w.f(ms).v,G={x:'t in Jahren',y:'W(t) in €',xmin:0,xmax:8,ymin:0,ymax:900,xstep:1,ystep:100,kurven:[{name:'W',f:'800*0.5^(x/2)',at:150}]},{X,Y}=gSkala(G),W=800*Math.pow(.5,t/2),R='#c0392b',N='#1e8449';g0=g0||klInnen(graphSVG(G));
+  return g0+svgL(X(t),Y(0),X(t),Y(W),R,5)+svgL(X(t+2),Y(0),X(t+2),Y(W/2),N,5)+exPfeil(X(t)+5,Y(W/2),X(t+2)-4,Y(W/2),'#333',2)+abT(X(t+1),Y(W/2)+17,'2 Jahre',{s:14})
+    +abT(X(t)+8,Y(W*.7)+5,'W',{s:15,a:'start',c:R})+abT(X(t+2)+9,Y(W/4)+5,'½ W',{s:15,a:'start',c:N})+abPkt(X(t),Y(W),R,6)+abPkt(X(t+2),Y(W/2),N,6)}}}
+
+/* LP 11: kleine Wege v · Δt ergeben zusammen den ganzen Weg */
+{let g0='';const GR='#1e8449';
+KLICK.radweg={unter:'Jeder Streifen ist ein kleiner Weg v · Δt. Alle zusammen ergeben den ganzen Weg.',ges:6400,halte:[1500,3300,4100,5800],bild(ms){const G={x:'t in s',y:'v in m/s',xmin:0,xmax:6,ymin:0,ymax:12,xstep:1,ystep:2,kurven:[{name:'v',f:'2*x',von:0,bis:6,at:150}]},{X,Y}=gSkala(G);g0=g0||klInnen(graphSVG(G));let s=g0,v='';
+  const n=ms<3600?10:ms<4300?20:ms<5000?40:0,k=ms<3000?Math.floor(ms/300)+1:n;
+  if(!n)v=`<polygon points="${f1(X(0))},${f1(Y(0))} ${f1(X(5))},${f1(Y(10))} ${f1(X(5))},${f1(Y(0))}" fill="${GR}" fill-opacity=".38"/>`;
+  else for(let i=0;i<k;i++){const a=5*i/n,b=5*(i+1)/n,h=a+b,neu=ms<3000&&i===k-1;v+=`<rect x="${f1(X(a))}" y="${f1(Y(h))}" width="${f1(X(b)-X(a))}" height="${f1(Y(0)-Y(h))}" fill="${neu?'#d35400':GR}" fill-opacity="${neu?.6:.38}" stroke="${neu?'#a04000':GR}" stroke-width="1"/>`}
+  s=s.replace('<polyline',v+'<polyline');s+=abT(72,62,ms<3000?'kleiner Weg: v · Δt':ms<5000?'schmälere Streifen, genauer':'zusammen: der ganze Weg',{s:16,a:'start',c:ms<3000?'#a04000':GR});return s}}}
+
+/* LP 13: Glücksrad dreht sich, jede Runde liefert einen Wert von X */
+{const F=Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €',x:10}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €',x:5}:{c:'#eceff1',t:'0 €',tc:'#555',x:0}),Z=el=>el._rad||(el._rad={wi:0,von:0,i:0,n:0});let teil=null;
+KLICK.rad={knopf:'▶ Drehen',unter:'Jede Runde liefert einen Wert von X.',ges:2600,halte:[],bleibt:true,start(el){const z=Z(el);z.n++;z.von=((z.wi%360)+360)%360;z.i=Math.floor(Math.random()*10);let e=-36*z.i+(Math.random()-.5)*26;while(e<z.von+720)e+=360;z.wi=e},
+  sag(el){const z=Z(el);return'Runde '+z.n+': X = '+F[z.i].x},
+  bild(ms,el){const z=Z(el);if(!teil){const g=glRad(120,114,86,F,{fs:14,tr:.7}),a=g.indexOf('<circle'),b=g.lastIndexOf('<',g.indexOf('#d62828'));teil=[g.slice(0,a),g.slice(a,b),g.slice(b)]}
+    const u=Math.min(1,ms/2200),w=z.von+(z.wi-z.von)*(1-Math.pow(1-u,3));
+    return teil[0]+`<g transform="rotate(${w.toFixed(2)} 120 114)">${teil[1]}</g>`+teil[2]+svgT(4,18,'Runde '+z.n,{s:14,c:'#555'})+(u>=1?svgT(238,20,'X = '+F[z.i].x,{s:18,a:'end',b:1,c:'#c0392b'}):'')}}}
+
+/* Zeichnungen in M8, die auf Klick laufen */
+BILDER['m8-gerade'].kl='gerade';BILDER['kd-weg'].kl='wanderweg';BILDER['m8-rad-fair'].kl='rad';
+BILDER['m8-tangente']={...BILDER['ae-tangente'],kl:'tangente'};BILDER['m8-lagen3d']={...BILDER.lagen3d,unter:'',kl:'lagen'};
+
+/* Vorhandene Animationen in M8: Klick auf die Zeichnung = ▶-Knopf. Nur Regler: m8Fahrt bewegt sie der Reihe nach und stellt sie zurück. */
+function m8Klick(box,fn){const gd=box.querySelector('.par-g');if(!gd)return;let p=null;gd.style.cursor='pointer';gd.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY]});
+  gd.addEventListener('click',e=>{if(p&&Math.hypot(e.clientX-p[0],e.clientY-p[1])>6)return;fn()})}
+const m8Knopf=(box,re)=>{const b=[...box.querySelectorAll('button')].find(x=>re.test(x.textContent));if(b){b.classList.add('pri');m8Klick(box,()=>b.click())}};
+/* weg: [Regler, Wert, Raster] der Reihe nach */
+function m8Fahrt(box,weg){const R=[...box.querySelectorAll('input[type=range]')],step=R.map(r=>r.step);let an=false,nr=0,selbst=false,anf=null,hi=-1;
+  const set=(i,v)=>{selbst=true;R[i].value=v;R[i].dispatchEvent(new Event('input',{bubbles:true}));selbst=false};
+  const c=document.createElement('div');c.className='anim-ctl';const b=animBtn(c,'▶ Animation',()=>los());b.classList.add('pri');b.style.minWidth='8.2em';R[0].closest('.anim-ctl').before(c);
+  const aus=()=>{an=false;nr++;R.forEach((r,i)=>{r.step=step[i]});b.textContent='▶ Animation'};
+  box.addEventListener('input',()=>{if(!selbst&&an)aus()});
+  const los=()=>{if(qgRuhig()){if(hi<0)anf=R.map(r=>+r.value);if(++hi<weg.length)set(weg[hi][0],weg[hi][1]);else{anf.forEach((v,i)=>set(i,v));hi=-1}return}
+    if(an){aus();return}an=true;const m=++nr;b.textContent='❚❚ Anhalten';anf=R.map(r=>+r.value);R.forEach(r=>{r.step='any'});let k=0,von=anf[weg[0][0]],t0=performance.now(),alt=null;
+    const f=z=>{if(m!==nr)return;if(!box.isConnected){an=false;return}const[i,ziel,ras]=weg[k],D=900,u=Math.min(1,(z-t0)/D),w=u*u*(3-2*u),v=u>=1?ziel:Math.round((von+(ziel-von)*w)/ras)*ras;
+      if(v!==alt){alt=v;set(i,+v.toFixed(4))}
+      if(z-t0>=D+350){k++;if(k>=weg.length){aus();anf.forEach((q,j)=>{if(+R[j].value!==q)set(j,q)});return}von=+R[weg[k][0]].value;t0=z;alt=null}requestAnimationFrame(f)};requestAnimationFrame(f)};
+  m8Klick(box,los)}
+{const um=(n,fn,u)=>{const a=ANIM[n];ANIM[n]={unter:u||a.unter,init(box){a.init(box);fn(box)}}};
+  um('m8-lgs',b=>m8Fahrt(b,[[0,6,.2],[0,1,.2]]));
+  um('m8-rechteck',b=>m8Knopf(b,/Ganzer Graph/));
+  um('ableitung-kub',b=>m8Knopf(b,/^▶/));
+  um('m8-raten',b=>m8Knopf(b,/^1 Test/));
+  um('nv8-glocke',b=>m8Fahrt(b,[[0,506,.25],[0,500,.25],[1,6,.1],[1,2.5,.1],[1,4,.1]]));
+  um('nv8-rechner',b=>m8Fahrt(b,[[0,508,.25],[0,490,.25],[0,498,.25]]))}
+ANIM['m8-anzahl']={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box){ANIM.qfanzahl.init(box,.2);m8Knopf(box,/^▶/)}};
+ANIM['m8-parabel']={unter:'Parabel f(x) = a · x² + b · x + c. Das farbige Feld zeigt die Diskriminante D = b² − 4ac und die Nullstellen.',init(box){ANIM.parabel.init(box);m8Fahrt(box,[[0,3,.1],[0,-1,.1],[0,1,.1],[1,2,.25],[1,-4,.25],[2,7,.25],[2,3,.25]])}};
+ANIM['m8-steigung']={unter:'Gerade mit der Steigung k und Steigungsdreieck (Δx = 1, Δy = k). Der Steigungswinkel φ wird von der positiven x-Richtung aus gemessen: tan φ = k.',init(box){ANIM.steigung.init(box);m8Fahrt(box,[[0,2,.05],[0,-1,.05],[0,.5,.05]])}};
+ANIM['m8-einheitskreis']={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. P = (cos α | sin α).',init(box){ANIM.einheitskreis.init(box);m8Knopf(box,/^▶/)}};
+ANIM['m8-sinus']={unter:'f(t) = r · sin(ω · t): Die orange Strecke ist die Periode T. Grau gestrichelt: sin(t) zum Vergleich.',init(box){ANIM.sinus.init(box);m8Fahrt(box,[[0,3,.1],[0,1,.1],[0,2,.1],[1,2,.05],[1,1,.05]])}};
+/* patch605 Ende */
+/* patch606 Anfang */
+function m8Schritt(art,u,h,gr){const W=324,H=258,ox=36,oy=214,X=x=>ox+x*25,Y=y=>oy-y,lin=art==='lin',f=lin?x=>36+14*x:x=>36*Math.pow(1.185,x),C=LF_R,G=LF_G,lauf=u!=null;
+  let s=svgL(ox-18,oy,W-10,oy,'#222',1.4)+`<path d="M${W-5},${oy} l-8,-4 v8 z" fill="#222"/>`+svgL(ox,oy+14,ox,14,'#222',1.4)+`<path d="M${ox},9 l-4,8 h8 z" fill="#222"/>`+svgT(W-8,oy+36,'x',{s:14,a:'end'})+svgT(ox+8,18,'f(x)',{s:14});
+  const kurve=exKurve(X,Y,f,0,9.8,0,200,LF_B,2.8),tik=(x,t)=>svgT(X(x),oy+17,t,{s:13,a:'middle'});
+  const schritt=(a,b,c,d,o)=>{let t='';if(lin){t+=svgL(X(a),Y(f(a)),X(a),oy,'#999',1,'4 4')+svgL(X(b),Y(f(a)),X(b),oy,'#999',1,'4 4')+svgL(X(a),Y(f(a)),X(b),Y(f(a)),c,2.6)+svgL(X(b),Y(f(a)),X(b),Y(f(b)),c,2.6)+abT((X(a)+X(b))/2,Y(f(a))+15,d,{s:b-a>2?14:13,c})+abT(X(b)+(b-a>2?6:4),(Y(f(a))+Y(f(b)))/2+6,o,{s:b-a>2?14:13,a:'start',c})}
+    else t+=svgL(X(a),oy,X(a),Y(f(a)),c,3)+svgL(X(b),oy,X(b),Y(f(b)),c,3);return t};
+  const hupf=(a,b,c,d,o)=>lin?'':exHupf(X,Y,[a,f(a)],[b,f(b)],b-a>2?26:24,c,d,o,b-a>2?{yw:Y(13)}:{dx:5,yw:Y(13)});
+  const S=lauf?[[u,u+h,gr?G:C,'+ '+h,lin?(h>1?'+ '+h+' · k':'+ k'):(h>1?'· a⁷':'· a')]]:[[0,1,C,'+ 1',lin?'+ k':'· a'],[2,9,G,'+ 7',lin?'+ 7 · k':'· a⁷']];
+  S.forEach(q=>s+=schritt(...q));s+=kurve+abT(X(9.7)+8,Y(f(9.7))+(lin?4:2),'f',{s:15,a:'start',c:LF_B});S.forEach(q=>s+=hupf(...q));
+  S.forEach(q=>[q[0],q[1]].forEach(x=>s+=lfP(X,Y,[x,f(x)])));s+=abT(ox-8,Y(f(0))+5,lin?'d':'c',{s:15,a:'end'});
+  if(lauf)s+=tik(u,'x')+tik(u+h,'x + '+h);else s+=tik(1,'1')+tik(2,'2')+tik(9,'9');return s}
+const m8SchrTab=lin=>lfPfeilTab(['x','f(x)',40],[['0',lin?'d':'c',34],['1',lin?'d + k':'c · a',52],['2',lin?'d + 2 · k':'c · a²',66],['…','…',26],['9',lin?'d + 9 · k':'c · a⁹',72]],[[0,1,'+ 1',lin?'+ k':'· a',LF_R],[1,2,'+ 1',lin?'+ k':'· a',LF_R],[2,4,'+ 7',lin?'+ 7 · k':'· a⁷',LF_G]]);
+{const w1=klWeg([[0,500,3400],[7,700]]),w7=klWeg([[0,700,1500],[2,900]]);
+  ['lin','exp'].forEach(a=>{KLICK['schritt-'+a]={unter:a==='lin'?'Egal, wo man beginnt: + 1 gibt immer + k.':'Egal, wo man beginnt: + 1 gibt immer · a.',ges:w1.ges+w7.ges,halte:[200,2200,4200,4900,7400],bild:ms=>ms<w1.ges?m8Schritt(a,w1.f(ms).v,1,false):m8Schritt(a,w7.f(ms-w1.ges).v,7,true)}})}
+Object.assign(BILDER,{
+ 'm8-tab-lin':{w:298,h:152,neben:true,alt:'Tabelle einer linearen Funktion. x: 0, 1, 2, …, 9. f(x): d; d plus k; d plus 2 mal k; …; d plus 9 mal k. Rote Pfeile von 0 auf 1 und von 1 auf 2: x plus 1, Funktionswert plus k. Grüner Pfeil von 2 auf 9: x plus 7, Funktionswert plus 7 mal k.',svg:()=>m8SchrTab(true)},
+ 'm8-tab-exp':{w:298,h:152,neben:true,alt:'Tabelle einer Exponentialfunktion. x: 0, 1, 2, …, 9. f(x): c; c mal a; c mal a hoch 2; …; c mal a hoch 9. Rote Pfeile von 0 auf 1 und von 1 auf 2: x plus 1, Funktionswert mal a. Grüner Pfeil von 2 auf 9: x plus 7, Funktionswert mal a hoch 7.',svg:()=>m8SchrTab(false)},
+ 'm8-graph-lin':{w:324,h:258,neben:true,kl:'schritt-lin',alt:'Steigende Gerade durch (0 | d). Rotes Dreieck ab x = 0: 1 nach rechts, k nach oben. Grünes Dreieck ab x = 2: 7 nach rechts, 7 mal k nach oben.',svg:()=>m8Schritt('lin')},
+ 'm8-graph-exp':{w:324,h:258,neben:true,kl:'schritt-exp',alt:'Graph einer steigenden Exponentialfunktion durch (0 | c). Rot von x = 0 auf 1: Die Höhe wird mit a multipliziert. Grün von x = 2 auf 9: Die Höhe wird mit a hoch 7 multipliziert.',svg:()=>m8Schritt('exp')}});
+/* patch606 Ende */
+function richGraph(g){return g?`<div class="pgraph${g.neben?' gneben':''} graph"${g.kl?` data-klg="${esc(g.kl)}"`:''}>${graphBox(g,{})}${g.unter?`<p class="pcap">${umbrH(richInline(g.unter))}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set(),ZK={};let MK=0,K=0;
@@ -14544,6 +14723,7 @@ const SK_FOTO = {
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   'm8-lgs': { neben: true, sl: [4, 2], t: 'a = 4 und b = 2: Die Normalvektoren sind parallel, die Geraden sind parallel und verschieden.' },
+  'm8-hyperbel': { neben: true, t: 'Die Ecken aller Rechtecke mit dem Flächeninhalt 12 liegen auf dem Graphen.' },
   'm8-rechteck': { k: 'Ganzer Graph', ms: 4200, t: 'Bei x = 3 m ist das Rechteck 7 m hoch und 21 m² groß. Grün die Definitionsmenge D, violett die Wertemenge W.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
   ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
@@ -14600,9 +14780,11 @@ const SK_FOTO = {
   nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
-  steigung: { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
-  sinus: { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
-  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-parabel': { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-sinus': { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
+  'm8-steigung': { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
+  'm8-einheitskreis': { neben: true, ohne: '2. Quadrant' },
+  'm8-anzahl': { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },

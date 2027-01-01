@@ -470,7 +470,7 @@ T('Satz von Vieta', """**Welche Gleichung x² + p · x + q = 0 hat die Lösungen
 
 T('Die Diskriminante', """**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**
 
-[[Animation qfanzahl]]
+[[Animation m8-anzahl]]
 
 [[Klick]]
 
@@ -498,7 +498,7 @@ A('Anwenden: Diskriminante und Vieta', ['m8-ag-qg-c', 'm8-ag-qg-vieta-param'])
 
 T('Quadratische Funktionen', """**Was ändert sich am Graphen, wenn man a, b oder c verändert?**
 
-[[Animation parabel]]
+[[Animation m8-parabel]]
 
 [[Klick]]
 
@@ -560,7 +560,7 @@ T('Potenzfunktionen', """[[Bild pot-typen]]
 
 T('Indirekte Proportionalität', """**Was haben die beiden Rechtecke gemeinsam?**
 
-[[Bild ip-ueberblick]]
+[[Animation m8-hyperbel]]
 
 [[Klick]]
 
@@ -625,26 +625,35 @@ PFAD('polynome', 'Potenz- und Polynomfunktionen',
       'm8-fa-pk-poly-graph-werte', 'm8-fa-pk-poly-param', 'm8-fa-pk-schaukelstuhl', 'm8-fa-kontext-bus'], v=9, pkv=4)
 
 # ---------------------------------------------------------------- 6 Exponentialfunktionen, Wachstum und Zerfall
-g_linexp = {'x': 't in Jahren', 'y': 'Guthaben in €', 'xmin': 0, 'xmax': 15, 'ymin': 0, 'ymax': 4500, 'xstep': 1, 'ystep': 500, 'neben': True,
-            'kurven': [{'name': '100 € mehr', 'f': '1000+100*x'}, {'name': '10 % mehr', 'f': '1000*1.1^x'}]}
-T('Linear oder exponentiell?', """Auf einem Konto liegen 1000 €. **Was ist besser: jedes Jahr 100 € mehr oder jedes Jahr 10 % mehr?**
+T('Linear oder exponentiell?', """**Was passiert mit dem Funktionswert, wenn x um 1 oder um 7 größer wird?**
 
-[[Grafik 1]]
+[[Klick]]
 
-| Jahr | 0 | 1 | 2 | 10 |
-| 100 € mehr | 1000 | [[+]] 1100 | [[++]] 1200 | [[++]] 2000 |
-| 10 % mehr | 1000 | [[+]] 1100 | [[++]] 1210 | [[++]] 2594 |
+[[Spalten Linie]]
+
+**Linear:** f(x) = k · x + d
+
+[[Bild m8-tab-lin]]
+
+[[Bild m8-graph-lin]]
+
+[[Spalte]]
+
+**Exponentiell:** f(x) = c · aˣ
+
+[[Bild m8-tab-exp]]
+
+[[Bild m8-graph-exp]]
+
+[[/Spalten]]
 
 [[Klick]]
 
 > **Linear oder exponentiell?**
-> | | linear | exponentiell |
-> | Term | k · x + d | c · aˣ |
-> | Start f(0) | d | c |
-> | x + 1 | + k | · a |
-> | x + h | + h · k | · aʰ |
+> **Linear:** In gleich langen Schritten kommt immer derselbe Betrag dazu.
+> **Exponentiell:** In gleich langen Schritten wird immer mit demselben Faktor multipliziert.
 
-**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor.""", [g_linexp])
+**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor.""")
 
 T('Faktor und Prozent', """**Wie groß ist der Faktor a pro Jahr?**
 
@@ -663,7 +672,7 @@ T('Faktor und Prozent', """**Wie groß ist der Faktor a pro Jahr?**
 
 A('Anwenden: Faktor und Prozent', ['m8-fa-exp-param', 'm8-fa-exp-zehn'])
 
-g_handy = {'x': 't in Jahren', 'y': 'W(t) in €', 'xmin': 0, 'xmax': 8, 'ymin': 0, 'ymax': 900, 'xstep': 1, 'ystep': 100, 'neben': True,
+g_handy = {'kl': 'halbwert', 'x': 't in Jahren', 'y': 'W(t) in €', 'xmin': 0, 'xmax': 8, 'ymin': 0, 'ymax': 900, 'xstep': 1, 'ystep': 100, 'neben': True,
            'kurven': [{'name': 'W', 'f': '800*0.5^(x/2)', 'at': 150}],
            'marken': [{'x': 0, 'y': 800, 't': '800 €', 'pos': 'r'}, {'x': 2, 'y': 400, 't': '400 €', 'pos': 'or'}, {'x': 4, 'y': 200, 't': '200 €', 'pos': 'or'}]}
 T('Halbwertszeit und Verdopplungszeit', """Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**
@@ -687,20 +696,24 @@ Für 150 € braucht man den Faktor pro Jahr:
 
 Nach knapp 5 Jahren ist das Handy nur noch 150 € wert.
 
-> **Halbwertszeit und Verdopplungszeit τ**
-> ~ Halbwertszeit: a[[^τ]] = 0,5
-> ~ Verdopplungszeit: a[[^τ]] = 2
-> Beide hängen nicht vom Startzeitpunkt ab.
-> Einen Zeitpunkt berechnet man mit dem Logarithmus:
-> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]
-
 [[Klick]]
+
+**Oder die Gleichung gleich mit Technologie lösen:**
 
 > **Technologie: Faktor und Zeitpunkt**
 > | gesucht | GeoGebra CAS | TI-Nspire CAS |
 > | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |
 > | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |
-> Für den Faktor zählt nur die positive Lösung.""", [g_handy])
+> Für den Faktor zählt nur die positive Lösung.
+
+[[Klick]]
+
+> **Halbwertszeit und Verdopplungszeit τ**
+> ~ Halbwertszeit: a[[^τ]] = 0,5
+> ~ Verdopplungszeit: a[[^τ]] = 2
+> Beide hängen nicht vom Startzeitpunkt ab.
+> Einen Zeitpunkt berechnet man mit dem Logarithmus:
+> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]""", [g_handy])
 
 A('Anwenden: Halbwertszeit und Verdopplungszeit', ['m8-fa-exp-tr-caesium', 'm8-fa-exp-param-t'])
 
@@ -853,7 +866,7 @@ A('Anwenden: Darstellungen einer Geraden', ['m8-ag-ger-kd'])
 
 T('Lage zweier Geraden', """**Wie können zwei Geraden zueinander liegen?**
 
-[[Bild lagen3d]]
+[[Bild m8-lagen3d]]
 
 [[Klick]]
 
@@ -927,7 +940,7 @@ Der Hering steckt etwa 1,92 m vom Fuß der Zeltstange entfernt.""")
 
 T('Steigung und Steigungswinkel', """**Wie hängen Steigung und Steigungswinkel zusammen?**
 
-[[Animation steigung]]
+[[Animation m8-steigung]]
 
 [[Klick]]
 
@@ -958,7 +971,7 @@ A('Anwenden: Dreieck und Steigung', ['m8-ag-trig-turm', 'm8-ag-steig-param'])
 
 T('Einheitskreis', """**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**
 
-[[Animation einheitskreis]]
+[[Animation m8-einheitskreis]]
 
 [[Klick]]
 
@@ -976,7 +989,7 @@ A('Anwenden: Einheitskreis', ['m8-ag-ek-quadrant'])
 
 T('Sinusfunktion', """**Was ändert sich am Graphen, wenn man r oder ω verändert?**
 
-[[Animation sinus]]
+[[Animation m8-sinus]]
 
 [[Klick]]
 
@@ -1046,7 +1059,7 @@ Steigung der **Sekante**
 
 **Momentane Änderungsrate**
 
-[[Bild ae-tangente]]
+[[Bild m8-tangente]]
 
 Steigung der **Tangente**
 
@@ -1321,7 +1334,7 @@ Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie daz
 
 A('Anwenden: Integral und Fläche', ['m8-an-int-regeln', 'm8-an-int-flaeche'])
 
-g_rad = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2, 'neben': True,
+g_rad = {'kl': 'radweg', 'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2, 'neben': True,
          'kurven': [{'name': 'v', 'f': '2*x', 'von': 0, 'bis': 6, 'fuell': {'von': 0, 'bis': 5, 'farbe': GRUEN, 'deck': 0.3}, 'at': 150}],
          'kasten': {'x': [3, 4], 'y': [2, 4], 'tx': '1 s', 'ty': '2 m/s', 't': '2 m'}}
 T('Integral im Kontext', """Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**

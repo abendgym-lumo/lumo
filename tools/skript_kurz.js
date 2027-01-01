@@ -225,6 +225,7 @@ const SK_FOTO = {
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   'm8-lgs': { neben: true, sl: [4, 2], t: 'a = 4 und b = 2: Die Normalvektoren sind parallel, die Geraden sind parallel und verschieden.' },
+  'm8-hyperbel': { neben: true, t: 'Die Ecken aller Rechtecke mit dem Flächeninhalt 12 liegen auf dem Graphen.' },
   'm8-rechteck': { k: 'Ganzer Graph', ms: 4200, t: 'Bei x = 3 m ist das Rechteck 7 m hoch und 21 m² groß. Grün die Definitionsmenge D, violett die Wertemenge W.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
   ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
@@ -281,9 +282,11 @@ const SK_FOTO = {
   nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
-  steigung: { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
-  sinus: { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
-  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-parabel': { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-sinus': { neben: true, t: 'Blau: f(t) = 2 · sin(t) mit der Amplitude 2. Grau gestrichelt: sin(t).' },
+  'm8-steigung': { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
+  'm8-einheitskreis': { neben: true, ohne: '2. Quadrant' },
+  'm8-anzahl': { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },

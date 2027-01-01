@@ -9415,7 +9415,7 @@
    {
     "typ": "text",
     "titel": "Die Diskriminante",
-    "text": "**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**\n\n[[Animation qfanzahl]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel."
+    "text": "**Wie viele Nullstellen hat f(x) = x² − 4x + c? Woran erkennt man das in der Rechnung?**\n\n[[Animation m8-anzahl]]\n\n[[Klick]]\n\n> **Diskriminante**\n> ~ D = b² − 4ac\n> | D | Gleichung | Parabel |\n> | D > 0 | zwei Lösungen | zwei Nullstellen |\n> | D = 0 | eine Lösung | berührt die x-Achse |\n> | D < 0 | keine reelle Lösung | keine Nullstelle |\n\n[[Klick]]\n\n**Für welche Werte von b hat x² + b · x + 9 = 0 genau eine Lösung?**\n\n[[Klick]]\n\n~ D = 0\n~ b² − 4 · 1 · 9 = 0 | + 36\n~ b² = 36 | ±√\n~ b = ±6\n\nSteht in der Angabe ein Parameter und wird nach der Anzahl der Lösungen gefragt, führt fast immer die Diskriminante zum Ziel."
    },
    {
     "typ": "aufgaben",
@@ -9428,7 +9428,7 @@
    {
     "typ": "text",
     "titel": "Quadratische Funktionen",
-    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | symmetrisch zur y-Achse, S = (0 | c) |\n> Bei b = 0 ist f eine **gerade Funktion**: f(−x) = f(x)."
+    "text": "**Was ändert sich am Graphen, wenn man a, b oder c verändert?**\n\n[[Animation m8-parabel]]\n\n[[Klick]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c\n> | Parameter | Graph |\n> | a > 0 | nach oben offen |\n> | a < 0 | nach unten offen |\n> | c = f(0) | Schnitt mit der y-Achse |\n> | b = 0 | symmetrisch zur y-Achse, S = (0 | c) |\n> Bei b = 0 ist f eine **gerade Funktion**: f(−x) = f(x)."
    },
    {
     "typ": "text",
@@ -9469,7 +9469,7 @@
    {
     "typ": "text",
     "titel": "Indirekte Proportionalität",
-    "text": "**Was haben die beiden Rechtecke gemeinsam?**\n\n[[Bild ip-ueberblick]]\n\n[[Klick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Doppeltes x, halbes f(x).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = c\n\n[[Klick]]\n\n**Welche der beiden Tabellen gehört zu einer indirekten Proportionalität?**\n\n| x | 2 | 4 | 8 |\n| f(x) | 12 | 6 | 3 |\n| g(x) | 12 | 10 | 6 |\n\n[[Klick]]\n\nNur f: Das Produkt x · f(x) ist immer 24. Bei g sind die Produkte 24, 40 und 48. „Je mehr, desto weniger“ allein reicht also nicht."
+    "text": "**Was haben die beiden Rechtecke gemeinsam?**\n\n[[Animation m8-hyperbel]]\n\n[[Klick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Doppeltes x, halbes f(x).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = c\n\n[[Klick]]\n\n**Welche der beiden Tabellen gehört zu einer indirekten Proportionalität?**\n\n| x | 2 | 4 | 8 |\n| f(x) | 12 | 6 | 3 |\n| g(x) | 12 | 10 | 6 |\n\n[[Klick]]\n\nNur f: Das Produkt x · f(x) ist immer 24. Bei g sind die Produkte 24, 40 und 48. „Je mehr, desto weniger“ allein reicht also nicht."
    },
    {
     "typ": "aufgaben",
@@ -9534,30 +9534,7 @@
    {
     "typ": "text",
     "titel": "Linear oder exponentiell?",
-    "text": "Auf einem Konto liegen 1000 €. **Was ist besser: jedes Jahr 100 € mehr oder jedes Jahr 10 % mehr?**\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 10 |\n| 100 € mehr | 1000 | [[+]] 1100 | [[++]] 1200 | [[++]] 2000 |\n| 10 % mehr | 1000 | [[+]] 1100 | [[++]] 1210 | [[++]] 2594 |\n\n[[Klick]]\n\n> **Linear oder exponentiell?**\n> | | linear | exponentiell |\n> | Term | k · x + d | c · aˣ |\n> | Start f(0) | d | c |\n> | x + 1 | + k | · a |\n> | x + h | + h · k | · aʰ |\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor.",
-    "graphs": [
-     {
-      "x": "t in Jahren",
-      "y": "Guthaben in €",
-      "xmin": 0,
-      "xmax": 15,
-      "ymin": 0,
-      "ymax": 4500,
-      "xstep": 1,
-      "ystep": 500,
-      "neben": true,
-      "kurven": [
-       {
-        "name": "100 € mehr",
-        "f": "1000+100*x"
-       },
-       {
-        "name": "10 % mehr",
-        "f": "1000*1.1^x"
-       }
-      ]
-     }
-    ]
+    "text": "**Was passiert mit dem Funktionswert, wenn x um 1 oder um 7 größer wird?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Linear:** f(x) = k · x + d\n\n[[Bild m8-tab-lin]]\n\n[[Bild m8-graph-lin]]\n\n[[Spalte]]\n\n**Exponentiell:** f(x) = c · aˣ\n\n[[Bild m8-tab-exp]]\n\n[[Bild m8-graph-exp]]\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Linear oder exponentiell?**\n> **Linear:** In gleich langen Schritten kommt immer derselbe Betrag dazu.\n> **Exponentiell:** In gleich langen Schritten wird immer mit demselben Faktor multipliziert.\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(t) = a · bᵗ. Dann ist a der Startwert und b der Faktor."
    },
    {
     "typ": "text",
@@ -9575,9 +9552,10 @@
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit",
-    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]\n\n[[Klick]]\n\n> **Technologie: Faktor und Zeitpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |\n> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |\n> Für den Faktor zählt nur die positive Lösung.",
+    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n[[Klick]]\n\n**Oder die Gleichung gleich mit Technologie lösen:**\n\n> **Technologie: Faktor und Zeitpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |\n> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |\n> Für den Faktor zählt nur die positive Lösung.\n\n[[Klick]]\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]",
     "graphs": [
      {
+      "kl": "halbwert",
       "x": "t in Jahren",
       "y": "W(t) in €",
       "xmin": 0,
@@ -9693,7 +9671,7 @@
    {
     "typ": "text",
     "titel": "Lage zweier Geraden",
-    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]\n\n[[Klick]]\n\n~ I: 1 + t = 1 + 2s\n~ II: 2t = 3 + s\n~ III: 4 − t = 1 + s\n\nAus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.\n\n[[Klick]]\n\n**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve({1+t=1+2s,2t=3+s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
+    "text": "**Wie können zwei Geraden zueinander liegen?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden**\n> | Richtung | Lage |\n> | parallel | ident oder parallel und verschieden |\n> | nicht parallel | schneidend oder windschief |\n> Mit gemeinsamem Punkt sind sie ident oder schneidend.\n> Windschiefe Geraden gibt es nur im Raum.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 1; 3; 1]] + s · [[vek 2; 1; 1]]\n\n[[Klick]]\n\n~ I: 1 + t = 1 + 2s\n~ II: 2t = 3 + s\n~ III: 4 − t = 1 + s\n\nAus I folgt t = 2s. Eingesetzt in II: 4s = 3 + s, also s = 1 und t = 2.\n\n[[Klick]]\n\n**Kontrolle in III:** 4 − 2 = 2 und 1 + 1 = 2. Die Gleichung stimmt, also schneiden die Geraden einander. t = 2 in g eingesetzt ergibt S = (3 | 4 | 2). Wäre III falsch, wären sie windschief.\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 1 + 2s, 2t = 3 + s, 4 - t = 1 + s}, {t, s}) | solve({1+t=1+2s,2t=3+s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
    },
    {
     "typ": "aufgaben",
@@ -9728,7 +9706,7 @@
    {
     "typ": "text",
     "titel": "Steigung und Steigungswinkel",
-    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).\n\n[[Klick]]\n\n> **Technologie: Winkelfunktionen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |\n> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |\n> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß."
+    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation m8-steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).\n\n[[Klick]]\n\n> **Technologie: Winkelfunktionen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |\n> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |\n> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß."
    },
    {
     "typ": "aufgaben",
@@ -9741,7 +9719,7 @@
    {
     "typ": "text",
     "titel": "Einheitskreis",
-    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Animation einheitskreis]]\n\n[[Klick]]\n\nFür 30° und für 180° − 30° = 150°.\n\nBeide Punkte liegen gleich hoch.\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin²α + cos²α = 1\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α"
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Animation m8-einheitskreis]]\n\n[[Klick]]\n\nFür 30° und für 180° − 30° = 150°.\n\nBeide Punkte liegen gleich hoch.\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin²α + cos²α = 1\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α"
    },
    {
     "typ": "aufgaben",
@@ -9753,7 +9731,7 @@
    {
     "typ": "text",
     "titel": "Sinusfunktion",
-    "text": "**Was ändert sich am Graphen, wenn man r oder ω verändert?**\n\n[[Animation sinus]]\n\n[[Klick]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> | Größe | Bedeutung |\n> | r | Amplitude, größter Funktionswert |\n> | ω | Schwingungen in [0; 2π] |\n> | T = [[2π | ω]] | Periode, Dauer einer Schwingung |\n> **Ableitungen:**\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(x) = a · sin(b · x). Dann ist a die Amplitude, und b hat die Rolle von ω.\n\n[[Klick]]\n\nEin Pendel braucht für eine Schwingung 3 Sekunden und schlägt 4 cm weit aus. **Welche Sinusfunktion passt dazu?**\n\n[[Klick]]\n\n~ ω = [[2π | T]] = [[2π | 3]] ≈ 2,09\n\nf(t) = 4 · sin(2,09 · t), mit t in Sekunden und f(t) in Zentimetern."
+    "text": "**Was ändert sich am Graphen, wenn man r oder ω verändert?**\n\n[[Animation m8-sinus]]\n\n[[Klick]]\n\n> **Allgemeine Sinusfunktion**\n> ~ f(t) = r · sin(ω · t)\n> | Größe | Bedeutung |\n> | r | Amplitude, größter Funktionswert |\n> | ω | Schwingungen in [0; 2π] |\n> | T = [[2π | ω]] | Periode, Dauer einer Schwingung |\n> **Ableitungen:**\n> ~ (sin x)′ = cos x\n> ~ (cos x)′ = −sin x\n\n**Andere Buchstaben:** In Maturaaufgaben steht oft f(x) = a · sin(b · x). Dann ist a die Amplitude, und b hat die Rolle von ω.\n\n[[Klick]]\n\nEin Pendel braucht für eine Schwingung 3 Sekunden und schlägt 4 cm weit aus. **Welche Sinusfunktion passt dazu?**\n\n[[Klick]]\n\n~ ω = [[2π | T]] = [[2π | 3]] ≈ 2,09\n\nf(t) = 4 · sin(2,09 · t), mit t in Sekunden und f(t) in Zentimetern."
    },
    {
     "typ": "aufgaben",
@@ -9864,7 +9842,7 @@
    {
     "typ": "text",
     "titel": "Mittlere und momentane Änderungsrate",
-    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild ae-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
+    "text": "[[Spalten Linie]]\n\n**Mittlere Änderungsrate**\n\n[[Bild ae-sekante]]\n\nSteigung der **Sekante**\n\n[[Spalte]]\n\n**Momentane Änderungsrate**\n\n[[Bild m8-tangente]]\n\nSteigung der **Tangente**\n\n[[/Spalten]]\n\n> **Ableitung**\n> ~ f′(x) = [[lim Δx → 0]] [[Δf | Δx]]\n> Wird Δx immer kleiner, geht die Steigung der Sekante in die Steigung der Tangente über.\n> **Einheit von f′:** Einheit von f pro Einheit von x\n\n[[Klick]]\n\nK(t) ist die Temperatur eines Kaffees in °C, t die Zeit in Minuten. **Was bedeutet K′(5) = −3?**\n\n[[Klick]]\n\nNach 5 Minuten nimmt die Temperatur momentan um 3 °C pro Minute ab."
    },
    {
     "typ": "text",
@@ -10039,6 +10017,7 @@
     "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n> **Das Integral einer Änderungsrate ist die Änderung der Größe**\n> | y-Achse | x-Achse | Integral |\n> | v in m/s | s | Weg in m |\n> | P in kW | h | Energie in kWh |\n> | F in N | m | Arbeit in J |\n> | A(x) in cm² | cm | Volumen in cm³ |\n> **Mittelwert** von f im Intervall [a; b]:\n> ~ [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
     "graphs": [
      {
+      "kl": "radweg",
       "x": "t in s",
       "y": "v in m/s",
       "xmin": 0,
