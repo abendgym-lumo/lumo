@@ -1718,8 +1718,9 @@ Auf lange Sicht werden pro Runde 2 € ausbezahlt, genau der Einsatz. Das Spiel 
 
 A('Anwenden: Faires Spiel', ['m8-ws-mt-fair-param'])
 
-T('Die Bernoulli-Formel', """> **Bernoulli-Formel**
-> X zählt die Erfolge bei n unabhängigen Versuchen mit der Erfolgswahrscheinlichkeit p.
+T('Die Binomialverteilung', """> **Binomialverteilung**
+> X zählt die Erfolge bei n unabhängigen Versuchen mit gleicher Erfolgswahrscheinlichkeit p.
+> Dann ist X **binomialverteilt** mit den Parametern n und p. Es gilt die **Bernoulli-Formel**:
 > ~ P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]]
 > | Teil | Bedeutung |
 > | [[n über k]] | so viele Möglichkeiten für k Erfolge bei n Versuchen |
@@ -1733,6 +1734,8 @@ T('Die Bernoulli-Formel', """> **Bernoulli-Formel**
 Ein Test hat 10 Fragen mit je 4 Antworten, nur eine ist richtig. Jemand kreuzt blind an. **Wie wahrscheinlich sind genau 2 richtige Antworten?**
 
 [[Klick]]
+
+Die Anzahl X der richtigen Antworten ist binomialverteilt mit n = 10 und p = 0,25.
 
 ~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸
 ~ = 45 · 0,25² · 0,75⁸
@@ -1760,6 +1763,8 @@ T('Höchstens, mindestens, wie oft?', """> **Höchstens und mindestens**
 In jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**
 
 [[Klick]]
+
+X ist binomialverteilt mit n = 8 und p = 0,3.
 
 ~ P(X ≤ 2) ≈ 0,552
 ~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448
