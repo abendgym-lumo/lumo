@@ -731,6 +731,11 @@ PAKETE += _m1.PAKETE + _m2.PAKETE
 import physik_pfade_u as _u
 v += _u.PFADE
 PAKETE += _u.PAKETE
+# AHS-Oberstufe (Tagesschule, 02.01.2027): eigene Lernpfade v-po-… in physik_pfade_o_*.py, Plan je Klasse in oberstufe.js
+import physik_pfade_o as _o
+v += _o.PFADE
+PAKETE += _o.PAKETE
+_o.pruefen([x['id'] for x in v])
 _ids = [x['id'] for x in v] + [x['id'] for x in PAKETE]
 assert len(_ids) == len(set(_ids)), 'doppelte id: ' + str([i for i in _ids if _ids.count(i) > 1])
 pathlib.Path(__file__).with_name('physik_pakete.js').write_text(json.dumps(PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

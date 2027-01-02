@@ -1,0 +1,11 @@
+/* node af.js OUT name[:zeit[:knopftext]] … : Animationen und Bilder in einem Bogen */
+const{chromium}=require('playwright');const[out,...N]=process.argv.slice(2);(async()=>{const b=await chromium.launch();const p=await(await b.newContext({viewport:{width:1250,height:900}})).newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
+await p.route('https://**',r=>r.abort());await p.addInitScript(k=>localStorage.setItem('lumo.sitzung',JSON.stringify({name:'J',email:'j@ahs.at',lehrkraft:true,kurse:[k],ts:Date.now()})),{id:'O5',name:'Ph 5A',fach:'Physik',modul:1,stufe:'Klasse',nr:'5',sek:2,schulart:'ahs',zweig:'r',label:'x',l:'Schüler:innen',e:'Schüler:in',themen:['Energie'],n:0});
+await p.goto('http://localhost:8765/t_physik.html?kurs=O5&v=999999999999');await p.waitForTimeout(900);
+await p.evaluate(async N=>{document.body.innerHTML='<div id="bg" class="rtx" style="display:flex;flex-wrap:wrap;gap:12px;padding:8px;background:#fff"></div>';const g=document.getElementById('bg');const w=ms=>new Promise(r=>setTimeout(r,ms));
+ for(const q of N){const[n,z,...k]=q.split(':');const d=document.createElement('div');d.style.cssText='width:380px;border:1px solid #ccc;padding:4px';g.appendChild(d);if(BILDER[n]){const B=BILDER[n];d.innerHTML=`<b>${n}</b><svg viewBox="0 0 ${B.w} ${B.h}" width="372" font-family="Arial">${B.svg()}</svg>`;continue}
+  if(!ANIM[n]){d.textContent='FEHLT '+n;continue}const t=document.createElement('b');t.textContent=q;d.appendChild(t);const c=document.createElement('div');c.className='anim';d.appendChild(c);ANIM[n].init(c);
+  const ks=k.join(':');if(ks)for(const x of ks.split('+')){const m=/^(\d+)=(.*)$/.exec(x);if(m){const r=c.querySelectorAll('input[type=range]')[+m[1]];r.value=m[2];r.dispatchEvent(new Event('input',{bubbles:true}));continue}const bt=[...c.querySelectorAll('button')].find(y=>y.textContent.replace(/\s/g,' ').includes(x));bt?bt.click():console.log('kein Knopf',x)}
+  if(+z){const gd=c.querySelector('.par-g');const s=[...c.querySelectorAll('button')].find(y=>/^▶/.test(y.textContent));if(gd&&gd._puTick&&!gd._puNo&&s){gd._puTick(+z*20)}else if(s){s.click()}d._z=+z}}
+ const mz=Math.max(0,...[...g.children].map(d=>d._z&&!d.querySelector('.par-g')?._puTick?d._z:0));if(mz)await w(mz*1000)},N);
+await p.screenshot({path:out,fullPage:true});console.log(er.length?er:'ok');await b.close()})()

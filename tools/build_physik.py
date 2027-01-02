@@ -241,7 +241,7 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;
    Zwei Quellen: von Lumo (Vorlagen) und eigene aus anderen Kursen mit demselben Modul. Inhalte von Kolleg:innen
    brauchen den gemeinsamen Speicher der Schule und kämen hier als dritte Quelle dazu. */
 function verfEigene(was){const k=klasseById(window.LUMO_KURS);if(!k)return[];const da=was==='pf'?st.pfade:st.pakete,nm=x=>(x.titel||'').trim().toLowerCase(),seen=new Set();
-  return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1?+q.nr===+k.nr:+q.modul===+k.modul)})
+  return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1||ahsPlan(k)?q.stufe===k.stufe&&+q.nr===+k.nr:+q.modul===+k.modul)})
    .filter(x=>!da.some(d=>d.quelle===x.id||nm(d)===nm(x))).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)).filter(x=>!seen.has(nm(x))&&seen.add(nm(x)))}
 function verfHTML(was){const pf=was==='pf',k=klasseById(window.LUMO_KURS),V=(pf?pfVorlagen():pkVorlagen()).filter(x=>!lzExtra(x)),E=verfEigene(was),W=pf?'Lernpfade':'Aufgabenpakete',n=x=>{const z=(pf?x.schritte:x.aufgaben)?.length||0;return z+(pf?(z===1?' Schritt':' Schritte'):(z===1?' Aufgabe':' Aufgaben'))},dau=x=>{const m=/(?:Etwa|etwa) (\\d+) Minuten/.exec(x.beschr||'');return m?' · etwa '+m[1]+' Minuten':''};
   const zeile=(x,info,q)=>{const zr=q==='l'&&istZur(was,x.id,k),w=zr?'Zurückholen':'+ Hinzufügen',ik=was+'|'+q+'|'+x.id,auf=st.verfInf===ik;return`<li><span><b>${esc(x.titel)}</b>${zr?zurMark(was):''}<br><span class="small mut">${esc(info)}</span></span><span class="lzbtns">${x.beschr?`<button class="sm" data-act="verfInf" data-v="${esc(ik)}" aria-expanded="${auf}" aria-label="${esc('Worum geht es in „'+x.titel+'“?')}">Info</button>`:''}<button class="sm" data-act="verfHol" data-v="${esc(was+'|'+q+'|'+x.id)}" aria-label="${esc('„'+x.titel+'“ '+(zr?'zurückholen':'hinzufügen'))}">${w}</button></span>${auf?`<p class="small lzvinf">${esc(x.beschr)}</p>`:''}</li>`};
@@ -301,7 +301,7 @@ rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("to
 _a = out.index("const BANK=[")
 _b = out.index("\n];", _a)
 # dazu die Aufgaben der Lernpfade und Pakete für Modul 1 und 2 (tools/physik_m1.js, tools/physik_m2.js, 30.12.2026)
-_zus = [pathlib.Path("tools/physik_kp_pakete.js")] + [q for q in (pathlib.Path("tools/physik_m1.js"), pathlib.Path("tools/physik_m2.js"), *sorted(pathlib.Path("tools").glob("physik_u[0-9]*.js"))) if q.exists()]  # physik_u*.js: Unterstufe (sek:1)
+_zus = [pathlib.Path("tools/physik_kp_pakete.js")] + [q for q in (pathlib.Path("tools/physik_m1.js"), pathlib.Path("tools/physik_m2.js"), *sorted(pathlib.Path("tools").glob("physik_u[0-9]*.js")), *sorted(pathlib.Path("tools").glob("physik_o_*.js"))) if q.exists()]  # physik_u*.js: Unterstufe (sek:1)
 out = out[:_b] + "".join(",\n" + q.read_text(encoding="utf-8").strip().rstrip(",") for q in _zus) + out[_b:]
 # Fertige Aufgabenpakete für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*PAKETE*/ braucht build_mathe.py.
 rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=/*PAKETE*/" + pathlib.Path("tools/physik_pakete.js").read_text(encoding="utf-8").strip() + "/*PAKETE*/;")
@@ -344,7 +344,7 @@ rep("</style>", "\n" + pathlib.Path("tools/stift.css").read_text(encoding="utf-8
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/stift.js").read_text(encoding="utf-8") + pathlib.Path("tools/fassungen.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/oberstufe.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/stift.js").read_text(encoding="utf-8") + pathlib.Path("tools/fassungen.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 # Zwei Fassungen (normal und leichter) und Zuteilung an einzelne Schüler:innen (01.01.2027). Siehe tools/fassungen.js.
 rep("&&st.role==='schueler');", "&&st.role==='schueler')&&fasSicht(p);")
@@ -374,11 +374,32 @@ rep("return v==='pfade'?'← Zurück zu den Lernpfaden'", "return v==='fas'?'←
 rep("st.stud={name,klasse,key};", "st.stud={name,klasse,key};if(st.zut?.kurs!==klasse)await fasLaden(klasse);")
 rep("  st.testIds=tp?.ids||[];", "  st.testIds=tp?.ids||[];await fasLaden(window.LUMO_KURS);", 0)
 rep("${infStudent()}${lzStud(ps)}", "${fasTestHTML()}${infStudent()}${lzStud(ps)}")
-rep("voll:!!k.voll,\n", "voll:!!k.voll,sa:String(k.schulart||''),teil:Array.isArray(k.teil)?k.teil.map(function(t){return{e:String(t.e||''),n:String(t.n||'')}}):[],\n")
+rep("voll:!!k.voll,\n", "voll:!!k.voll,sa:String(k.schulart||''),zweig:k.zweig==='r'?'r':'g',teil:Array.isArray(k.teil)?k.teil.map(function(t){return{e:String(t.e||''),n:String(t.n||'')}}):[],\n")
 # Physik-Test in der Unterstufe: höchstens 15 Minuten (§ 8 LBVO)
 rep("datum:today(),dauer:50,", "datum:today(),dauer:LZFACH==='Physik'&&kSek(klasseById(defKl()))===1?15:50,")
 rep('<label>Platz zum Rechnen<select id="tePlatz">', "${LZFACH==='Physik'&&kSek(k)===1?`<p class=\"small mut\" style=\"margin:-4px 0 10px\">In der Unterstufe darf ein Test höchstens 15 Minuten dauern (§ 8 LBVO).</p>`:''}"+'<label>Platz zum Rechnen<select id="tePlatz">')
 rep("</style>", "\n" + pathlib.Path("tools/fassungen.css").read_text(encoding="utf-8") + "</style>")
+
+# Physik in der AHS-Oberstufe (5. bis 8. Klasse, 02.01.2027): gemeinsame Lernpfade mit dem Abendgymnasium, Plan je Klasse und Zweig. Siehe tools/oberstufe.js.
+rep("const TH_EXTRA={1:['Grundlagen','Wärmelehre'],2:['Optik']};", "const TH_EXTRA={1:['Grundlagen','Wärmelehre','Energie und Nachhaltigkeit','Klimaphysik'],2:['Optik','Strom im Alltag','Elektronik','Strahlung in der Medizin','Teilchenphysik und Kosmologie','Physik heute']};")
+rep("(k.schulart&&k.schulart!=='abendgym'||typeof TH_EXTRA", "(k.stufe==='Klasse'||typeof TH_EXTRA")
+rep("const vorOk=(v,k)=>!!k&&!v.leicht&&(", "const vorOk=(v,k)=>!!k&&!v.leicht&&(ahsPlan(k)?ahsPos(v,k)>=0:")
+rep("const pkVorlagen=()=>{const k=klasseById(defKl());return PK_VORLAGEN.filter(", "const pkVorlagen=()=>{const k=klasseById(defKl());return ahsOrd(PK_VORLAGEN,k).filter(")
+rep("const pfVorlagen=()=>{const k=klasseById(defKl());return PF_VORLAGEN.filter(", "const pfVorlagen=()=>{const k=klasseById(defKl());return ahsOrd(PF_VORLAGEN,k).filter(")
+rep("function lzThema(x,was){if(x.thema)return x.thema;", "function lzThema(x,was){const at=ahsTh(x);if(at)return at;if(x.thema)return x.thema;")
+rep("vi=p=>{const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};", "vi=p=>{const a=ahsPos(p,klasseById(p.klasse));if(a>=0)return a;const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};")
+rep("vk=x=>{const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};", "vk=x=>{const a=ahsPos(x,klasseById(x.klasse));if(a>=0)return a;const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};")
+# Aufgabenbank und Testgenerator: in der AHS-Oberstufe nach Klassen statt nach Modulen
+rep("const bmList=(x=curSek())=>{const p=planSek(x);", "const bmList=(x)=>{const p=planSek(x);")
+rep("const thOf=(m,x=curSek())=>planSek(x)[m]||[];", "const thOf=(m,x)=>planSek(x)[m]||[];")
+rep("const bmL=(m,x=curSek())=>x===1?", "const bmL=(m,x)=>(x??curSek())===1||x==null&&ahsPlan(curK())?")
+rep("const planSek=x=>{if(x!==1)return THEMEN;", "const planSek=x=>{if(x==null){const a=curK();if(ahsPlan(a)&&a.stufen)return a.stufen;x=curSek()}if(x!==1)return THEMEN;")
+rep("return tSek(t)===2&&t.m===st.bm};", "return tSek(t)===2&&(ahsPlan(curK())?thOf(st.bm).includes(t.th):t.m===st.bm)};")
+rep("const plan=planSek(x)||{};const seen=new Set();const cur=+k?.modul||0;", "const ahs=ahsPlan(k)&&k.stufen;const plan=(ahs||planSek(x))||{};const seen=new Set();const cur=+(ahs?k.nr:k?.modul)||0;")
+rep("<span class=\"small mut\">${esc(bmL(m,x))}</span>${th.map(", "<span class=\"small mut\">${esc(ahs?m+'. Klasse':bmL(m,x))}</span>${th.map(")
+rep("...(curSek()===1?{sek:1}:{}),m:st.bm,th:st.bth||thOf(st.bm)[0]||'',", "...(curSek()===1?{sek:1}:{}),m:ahsPlan(curK())?ahsM(st.bth||thOf(st.bm)[0]):st.bm,th:st.bth||thOf(st.bm)[0]||'',")
+rep("st.editT=null;st.bm=o.m;", "st.editT=null;if(!ahsPlan(curK()))st.bm=o.m;")
+rep("if(k0)st.bm=kSek(k0)===1?k0.nr:", "if(k0)st.bm=kSek(k0)===1||ahsPlan(k0)?k0.nr:")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")

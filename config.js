@@ -74,12 +74,17 @@ window.LUMO_CONFIG = {
           "3": ["Bewegungen", "Kräfte", "Magnetismus", "Stromkreis", "Elektromotor und Generator", "Energie und Energieerhaltung"],
           "4": ["Wärmelehre", "Wetter und Klima", "Kraftwerke und Energieversorgung", "Strahlung und Radioaktivität", "Physik heute"]
         },
-        // AHS-Oberstufe (vorläufige Aufteilung auf die Klassen)
+        // AHS-Oberstufe im Schuljahr 2027/28: 5. Klasse nach dem neuen Lehrplan (BGBl. II 323/2026), 6. bis 8. Klasse noch nach dem bisherigen.
+        // ahs = Gymnasium und wirtschaftskundliches Realgymnasium, ahsR = Realgymnasium (mehr Physikstunden). Lernpfade je Klasse: tools/oberstufe.js
         ahs: {
-          "5": ["Grundlagen", "Bewegungen", "Kräfte"],
-          "6": ["Energie", "Impuls und Drehbewegungen", "Himmelsmechanik", "Wärmelehre"],
-          "7": ["Schwingungen", "Wellen", "Elektrostatik", "Elektrizität", "Elektromagnetismus"],
-          "8": ["Elektromagnetische Wellen", "Optik", "Atom- und Quantenphysik", "Kernphysik", "Relativitätstheorie", "Astrophysik"]
+          "5": ["Grundlagen", "Energie", "Energie und Nachhaltigkeit", "Klimaphysik", "Elektrizität", "Strom im Alltag", "Elektronik"],
+          "6": ["Grundlagen", "Bewegungen", "Kräfte", "Impuls und Drehbewegungen", "Energie", "Wärmelehre", "Schwingungen", "Wellen", "Elektrizität", "Himmelsmechanik"],
+          "7": ["Elektrostatik", "Elektromagnetismus", "Energie und Nachhaltigkeit", "Strom im Alltag", "Elektromagnetische Wellen", "Klimaphysik", "Atom- und Quantenphysik"],
+          "8": ["Kernphysik", "Strahlung in der Medizin", "Relativitätstheorie", "Teilchenphysik und Kosmologie", "Astrophysik", "Physik heute"]
+        },
+        ahsR: {
+          "6": ["Impuls und Drehbewegungen", "Schwingungen", "Wellen", "Optik", "Elektrizität", "Energie und Nachhaltigkeit", "Elektrostatik", "Elektromagnetismus"],
+          "7": ["Elektromagnetismus", "Energie und Nachhaltigkeit", "Strom im Alltag", "Elektromagnetische Wellen", "Klimaphysik", "Atom- und Quantenphysik"]
         }
       }
     },

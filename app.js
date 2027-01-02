@@ -219,19 +219,30 @@
   function schulName() { var x = schuleErkannt(); return x ? x.name : B().name; }
 
   // Lehrplan eines Fachs für eine Schulart: { "Stufe": [Themen] }
-  function plan(fach, sa) {
+  // zw = Zweig in der AHS-Oberstufe: "r" = Realgymnasium, sonst Gymnasium (nur Fächer mit klassen.ahsR)
+  function plan(fach, sa, zw) {
     var f = F[fach] || {}; sa = sa || meineSchulart();
     if (!istKlasse(sa)) return f.module || {};
     var kl = f.klassen || {}, o = {};
     Object.keys(kl.sek1 || {}).forEach(function (n) { o[n] = kl.sek1[n]; });
     if (sa === "ahs") Object.keys(kl.ahs || {}).forEach(function (n) { o[n] = kl.ahs[n]; });
+    if (sa === "ahs" && zw === "r") Object.keys(kl.ahsR || {}).forEach(function (n) { o[n] = kl.ahsR[n]; });
     return o;
   }
+  function hatZweig(fach, modul, sa) { return sa === "ahs" && +modul >= 5 && !!(F[fach] && F[fach].klassen && F[fach].klassen.ahsR); }
+  function zweigVon(k) { return k && k.zweig === "r" && hatZweig(k.fach, k.modul, kursSa(k)) ? "r" : ""; }
+  var ZWEIGE = [["", "Gymnasium oder wirtschaftskundliches Realgymnasium"], ["r", "Realgymnasium"]];
+  // Physik in der 5. Klasse steht in der Stundentafel nur im Realgymnasium
+  function zweigStandard(fach, modul, sa) { return hatZweig(fach, modul, sa) && String(modul) === "5" ? "r" : ""; }
   function modulNummern(fach, sa) { return Object.keys(plan(fach, sa)); }
   function istWiederholung(fach, modul, sa) { return !istKlasse(sa) && !!(F[fach] && (F[fach].wiederholung || []).indexOf(String(modul)) >= 0); }
-  function alleThemen(fach, sa) { var a = [], p = plan(fach, sa); Object.keys(p).forEach(function (m) { p[m].forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); }); }); return a; }
+  function alleThemen(fach, sa, zw) {
+    var a = [];
+    [plan(fach, sa, zw), plan(fach, sa, zw === "r" ? "" : "r")].forEach(function (p) { Object.keys(p).forEach(function (m) { p[m].forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); }); }); });
+    return a;
+  }
   // Ein Wiederholungsmodul (z. B. M8) bekommt alle Themen der anderen Module
-  function standardThemen(fach, modul, sa) { return istWiederholung(fach, modul, sa) ? alleThemen(fach, sa) : (plan(fach, sa)[String(modul)] || []).slice(); }
+  function standardThemen(fach, modul, sa, zw) { return istWiederholung(fach, modul, sa) ? alleThemen(fach, sa) : (plan(fach, sa, zw)[String(modul)] || []).slice(); }
   function stufeName(sa, n) { return istKlasse(sa) ? n + ". Klasse" : B(sa).stufe + " " + n; }
   function themenVorlaeufig(fach, sa) { return !!(F[fach] && F[fach].vorlaeufig) || istKlasse(sa); }
   function pruefungen(fach) { return (F[fach] && F[fach].pruefungen) || "Tests"; }
@@ -263,6 +274,7 @@
     var sa = kursSa(k), t = [kursLabel(k)];
     if (k.semester) t.push(istKlasse(sa) ? "Schuljahr " + k.semester : k.semester);
     if (!istKlasse(sa) && k.variante === "f") t.push("Fernkurs");
+    if (zweigVon(k)) t.push("Realgymnasium");
     return t.join(" · ");
   }
   // Die Aufgabenbank ist nach den Modulen des Abendgymnasiums geordnet: passendstes Modul zu den Themen des Kurses
@@ -284,11 +296,11 @@
   function linkDaten(k) {
     var sa = kursSa(k);
     var o = { i: k.id, f: k.fach, m: k.modul, n: k.name, s: k.semester || "", l: (k.lehrer && k.lehrer.name) || "" };
-    if (sa !== "abendgym") { o.a = sa; if (k.variante) o.v = k.variante; }
+    if (sa !== "abendgym") { o.a = sa; if (k.variante) o.v = k.variante; if (zweigVon(k)) o.z = "r"; }
     if (techVon(k)) o.g = techVon(k).join(",");
     // abweichende Themen als Nummern im Fächerkatalog (hält den QR-Code klein)
-    if ((k.themen || []).join("|") !== standardThemen(k.fach, k.modul, sa).join("|")) {
-      var alle = alleThemen(k.fach, sa);
+    if ((k.themen || []).join("|") !== standardThemen(k.fach, k.modul, sa, zweigVon(k)).join("|")) {
+      var alle = alleThemen(k.fach, sa, zweigVon(k));
       o.t = (k.themen || []).map(function (th) { return alle.indexOf(th); }).filter(function (i) { return i >= 0; });
     }
     return o;
@@ -298,12 +310,12 @@
     try {
       var o = JSON.parse(unb64(s));
       if (!/^[A-Z0-9]{4,10}$/.test(o.i) || !F[o.f] || typeof o.n !== "string") return null;
-      var sa = SA[o.a] ? o.a : "abendgym";
+      var sa = SA[o.a] ? o.a : "abendgym", zw = o.z === "r" && hatZweig(o.f, o.m, sa) ? "r" : "";
       return { id: o.i, fach: o.f, modul: String(o.m), name: o.n.slice(0, 80), semester: String(o.s || "").slice(0, 20), schulart: sa,
         variante: /^[A-Za-z]?$/.test(o.v || "") ? String(o.v || "") : "",
         lehrer: { name: String(o.l || "").slice(0, 80) },
         tech: techVon({ tech: String(o.g || "").split(",") }) || undefined,
-        themen: Array.isArray(o.t) ? o.t.slice(0, 60).map(function (i) { return alleThemen(o.f, sa)[i]; }).filter(Boolean) : standardThemen(o.f, o.m, sa) };
+        themen: Array.isArray(o.t) ? o.t.slice(0, 60).map(function (i) { return alleThemen(o.f, sa, zw)[i]; }).filter(Boolean) : standardThemen(o.f, o.m, sa, zw), zweig: zw || undefined };
     } catch (e) { return null; }
   }
   // Aus „Max Muster“, „Muster, Max“ oder einer Adresse wird eine Schuladresse
@@ -444,7 +456,7 @@
   async function beitreten(k) {
     if (meineBeitritte().some(function (b) { return b.kurs === k.id; })) return { ok: true, text: "Sie sind bereits im Kurs „" + k.name + "“." };
     try {
-      var kopie = { id: k.id, fach: k.fach, modul: k.modul, name: k.name, semester: k.semester || "", schulart: kursSa(k), variante: k.variante || "", themen: k.themen || [], lehrer: { name: (k.lehrer && k.lehrer.name) || "" }, archiviert: !!k.archiviert };
+      var kopie = { id: k.id, fach: k.fach, modul: k.modul, name: k.name, semester: k.semester || "", schulart: kursSa(k), variante: k.variante || "", zweig: zweigVon(k) || undefined, themen: k.themen || [], lehrer: { name: (k.lehrer && k.lehrer.name) || "" }, archiviert: !!k.archiviert };
       if (techVon(k)) kopie.tech = techVon(k);
       await zeileNeu("beitritt", k.id, { name: meinName(), email: konto.username, kurs: kopie });
       return { ok: true, text: "Willkommen im Kurs „" + k.name + "“!" + (lokal() ? " (vorerst nur in diesem Browser gespeichert)" : "") };
@@ -489,7 +501,7 @@
   // stufen = Klassen bzw. Module derselben Schulstufe mit ihren Themen (für „Aufgaben aus allen Klassen“)
   function kursSek(k) { var sa = kursSa(k); return istKlasse(sa) && +k.modul <= 4 ? 1 : 2; }
   function kursStufen(k) {
-    var sa = kursSa(k), p = plan(k.fach, sa), sek = kursSek(k), o = {};
+    var sa = kursSa(k), p = plan(k.fach, sa, zweigVon(k)), sek = kursSek(k), o = {};
     if (!istKlasse(sa)) return p;
     Object.keys(p).forEach(function (n) { if ((+n <= 4 ? 1 : 2) === sek) o[n] = p[n]; });
     return o;
@@ -497,7 +509,7 @@
   function kursKurz(k) {
     var sa = kursSa(k), b = B(sa);
     return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: sa, l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert,
-      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "", voll: !!k.voll, tech: techVon(k) };
+      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "", voll: !!k.voll, zweig: zweigVon(k), tech: techVon(k) };
   }
   /* Namen für „Fassungen zuteilen“ (tools/fassungen.js): zuerst die Beigetretenen, dann die Eingeladenen (nur Adresse) */
   function teilnehmende(k) {
@@ -705,7 +717,8 @@
     };
     if (!s.fach) return faecherWahl();
     if (!s.modul) s.modul = modulNummern(s.fach, sa)[0];
-    if (!s.themen) s.themen = standardThemen(s.fach, s.modul, sa);
+    s.zweig = k ? zweigVon(k) : zweigStandard(s.fach, s.modul, sa);
+    if (!s.themen) s.themen = standardThemen(s.fach, s.modul, sa, s.zweig);
 
     function auswahl(werte, aktuell, onch, label) {
       var sel = h("select", { "aria-label": label });
@@ -718,7 +731,7 @@
     function nameAuto() { if (!s.nameHand) { s.name = kursName(s.fach, s.modul, s.variante, s.semester, sa); nameIn.value = s.name; } }
     var themenBox = h("div");
     function themenZeichnen() {
-      var std = standardThemen(s.fach, s.modul, sa), pl = plan(s.fach, sa);
+      var std = standardThemen(s.fach, s.modul, sa, s.zweig), pl = plan(s.fach, sa, s.zweig);
       function box(th) {
         var c = h("input", { type: "checkbox" }); c.checked = s.themen.indexOf(th) >= 0;
         c.addEventListener("change", function () {
@@ -753,6 +766,17 @@
         })),
         h("p", { class: "muted small", style: "margin:6px 0 0", text: "Lernpfade und Lösungen zeigen nur die Befehle der gewählten Programme. Sind alle gewählt, stehen sie nebeneinander." }));
     }
+    // Physik in der AHS-Oberstufe: Gymnasium oder Realgymnasium
+    var zweigBox = h("div");
+    function neuerZweig() { s.zweig = zweigStandard(s.fach, s.modul, sa) || (hatZweig(s.fach, s.modul, sa) ? s.zweig : ""); zweigZeichnen(); }
+    function zweigZeichnen() {
+      if (!hatZweig(s.fach, s.modul, sa)) { zweigBox.replaceChildren(); return; }
+      zweigBox.replaceChildren(
+        h("label", { class: "block" }, h("span", { text: "Zweig" }), auswahl(ZWEIGE, s.zweig, function (v) {
+          s.zweig = v; s.themen = standardThemen(s.fach, s.modul, sa, s.zweig); themenZeichnen();
+        }, "Zweig")),
+        h("p", { class: "muted small", style: "margin:4px 0 0", text: "Im Realgymnasium gibt es mehr Physikstunden und mehr Lehrstoff. Die zusätzlichen Lernpfade sind dort von Anfang an dabei, im Gymnasium stehen sie zum Einblenden bereit." }));
+    }
     var modulSel = h("span"), varSel = h("span");
     function varZeichnen() {
       varSel.replaceChildren(kl ? auswahl(BUCHSTABEN, s.variante, function (v) { s.variante = v; nameAuto(); }, "Klassenbuchstabe")
@@ -776,9 +800,10 @@
             if (q) {
               s.modul = String(q.modul); s.themen = (q.themen || []).slice();
               s.variante = kl ? (q.variante || "") : (q.variante === "f" ? "f" : "");
-              if (!s.themen.length) s.themen = standardThemen(s.fach, s.modul, sa);
+              s.zweig = zweigVon(q);
+              if (!s.themen.length) s.themen = standardThemen(s.fach, s.modul, sa, s.zweig);
               s.tech = techVon(q) || TECH.map(function (x) { return x[0]; });
-              modulZeichnen(); varZeichnen(); themenZeichnen(); techZeichnen(); nameAuto();
+              modulZeichnen(); varZeichnen(); zweigZeichnen(); themenZeichnen(); techZeichnen(); nameAuto();
             }
             kopieZeichnen();
           }, "Inhalte übernehmen aus")),
@@ -788,15 +813,15 @@
     }
     function modulZeichnen() {
       modulSel.replaceChildren(auswahl(modulNummern(s.fach, sa).map(function (m) { return [m, stufeName(sa, m)]; }), s.modul, function (v) {
-        s.modul = v; s.themen = standardThemen(s.fach, s.modul, sa); nameAuto(); themenZeichnen();
+        s.modul = v; neuerZweig(); s.themen = standardThemen(s.fach, s.modul, sa, s.zweig); nameAuto(); themenZeichnen();
       }, b.stufe));
     }
     var fachFeld = k || faecher.length < 2 ? h("b", { text: s.fach }) : auswahl(faecher.map(function (f) { return [f, f]; }), s.fach, function (v) {
-      s.fach = v; s.modul = modulNummern(v, sa)[0]; s.themen = standardThemen(s.fach, s.modul, sa); s.kopieVon = ""; modulZeichnen(); nameAuto(); themenZeichnen(); kopieZeichnen(); techZeichnen();
+      s.fach = v; s.modul = modulNummern(v, sa)[0]; neuerZweig(); s.themen = standardThemen(s.fach, s.modul, sa, s.zweig); s.kopieVon = ""; modulZeichnen(); nameAuto(); themenZeichnen(); kopieZeichnen(); techZeichnen();
     }, "Fach");
     var semWerte = zeitraumListe(sa); if (s.semester && semWerte.indexOf(s.semester) < 0) semWerte.unshift(s.semester);
     var fehler = h("p", { class: "msg warn", hidden: "" });
-    modulZeichnen(); varZeichnen(); kopieZeichnen(); themenZeichnen(); techZeichnen(); nameAuto();
+    modulZeichnen(); varZeichnen(); zweigZeichnen(); kopieZeichnen(); themenZeichnen(); techZeichnen(); nameAuto();
 
     async function speichern() {
       s.name = nameIn.value.trim();
@@ -807,6 +832,7 @@
       var neu = Object.assign({}, k || {}, { fach: s.fach, modul: s.modul, variante: s.variante, semester: s.semester, name: s.name, schulart: sa,
         themen: basis.concat(s.themen.filter(function (th) { return basis.indexOf(th) < 0; })).filter(function (th) { return s.themen.indexOf(th) >= 0; }) });
       if (hatTech(s.fach) && techVon({ tech: s.tech })) neu.tech = techVon({ tech: s.tech }); else delete neu.tech;
+      if (hatZweig(s.fach, s.modul, sa) && s.zweig) neu.zweig = s.zweig; else delete neu.zweig;
       try {
         if (z) await zeileAendern(z, neu);
         else {
@@ -824,8 +850,8 @@
     async function inhaltSetzen(neu, text) { await zeileAendern(z, Object.assign({}, kursZeile(id).inhalt, neu)); kursMeldung = text ? { ok: true, text: text } : null; kursForm(id); }
     // Reihenfolge: zuerst die Themen in Katalogreihenfolge (eigenes Modul, dann die anderen)
     function std0() {
-      var a = standardThemen(s.fach, s.modul, sa);
-      alleThemen(s.fach, sa).forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); });
+      var a = standardThemen(s.fach, s.modul, sa, s.zweig);
+      alleThemen(s.fach, sa, s.zweig).forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); });
       return a;
     }
     show(k ? kursKopf(k, "einstellungen") : null, meldungBox(meldung), h("div", { class: "card" },
@@ -837,6 +863,7 @@
         h("label", null, h("span", { text: b.stufe }), modulSel),
         h("label", null, h("span", { text: kl ? "Klassenbuchstabe" : "Kursart" }), varSel),
         h("label", null, h("span", { text: b.zeitraum }), auswahl(semWerte.map(function (x) { return [x, x]; }), s.semester, function (v) { s.semester = v; nameAuto(); }, b.zeitraum))),
+      zweigBox,
       h("label", { class: "block" }, h("span", { text: "Kursname" }), nameIn),
       h("p", { class: "muted small", style: "margin:4px 0 0", text: kl
         ? "Wird aus Fach, Klasse und Schuljahr gebildet, z. B. „" + kursName(s.fach, "3", "B", zeitraumListe(sa)[0], sa) + "“. Sie können ihn frei ändern."

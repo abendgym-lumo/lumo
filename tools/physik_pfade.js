@@ -9288,5 +9288,520 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-po-energie",
+  "m": 5,
+  "v": 1,
+  "titel": "Energie im Alltag und in der Physik",
+  "beschr": "Energieformen, Erhaltung und Entwertung, die Kilowattstunde und woher Österreichs Energie kommt. Etwa 50 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Kann man Energie sparen?",
+    "text": "**In der Physik heißt es: Energie bleibt immer erhalten. Warum sagen dann alle, wir sollen Energie sparen?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die Physik meint etwas anderes als der Alltag. |\n| B | Energie wird doch verbraucht, nur sehr langsam. |\n| C | Die Energie ist noch da, aber man kann weniger damit anfangen. |\n| D | Der Satz gilt nur im Weltall. |\n\nBegründe deine Wahl in einem Satz. Am Ende kommen wir darauf zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo steckt Energie?",
+    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lageenergie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Wärme) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Ball verliert nichts",
+    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lageenergie ganz oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-energie-kette-zuord",
+     "po-energie-schaukel-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum man sie nicht zurückbekommt",
+    "text": "**Die 10 J des Balls stecken jetzt als Wärme im Boden. Kann der Boden den Ball damit wieder hochwerfen?**\n\n[[Klick]]\n\nNein. Beim Ball haben sich alle Teilchen **gemeinsam** bewegt. Jetzt zappeln unzählige Teilchen von Ball, Boden und Luft **durcheinander**.\n\n[[Klick]]\n\n| hochwertig: fast alles ist damit möglich | entwertet: fast nichts mehr |\n| elektrische Energie | [[+]] lauwarme Zimmerluft |\n| Benzin | [[+]] Abgas und warmer Motor |\n| Wasser im Stausee | [[+]] Wasser im Tal |\n\n[[Klick]]\n\n> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil der Energie zu Wärme, die sich in der Umgebung verteilt. Diese Energie ist noch da, aber kaum mehr nutzbar.\n\n„Energie sparen“ heißt also genau genommen: **weniger Energie entwerten**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ist viel?",
+    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | J oder kWh |\n> | P | Leistung | W oder kW |\n> | t | Zeit | s oder h |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wofür braucht Österreich Energie?",
+    "text": "**Kommt der größte Teil unserer Energie aus der Steckdose?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild po-endverbrauch]]\n\n| | Anteil 2024 |\n| Erdölprodukte (Benzin, Diesel, Heizöl) | [[+]] 35 % |\n| Strom | [[+]] 22 % |\n| Holz, Umgebungs­wärme und andere Erneuerbare | [[+]] 20 % |\n| Erdgas | [[+]] 15 % |\n| Fernwärme | [[+]] 7 % |\n| Kohle und Abfälle | [[+]] 2 % |\n\n[[Klick]]\n\nNur gut ein Fünftel ist Strom. Wer über die Energiewende redet, muss also auch über **Autos** und **Heizungen** reden.\n\nQuelle: Statistik Austria, energetischer Endverbrauch 2024, gerundet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-energie-geraete-tab",
+     "po-energie-wert-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**\n\n| Aussage | Physikalisch genauer |\n| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in Wärme. |\n| „Die Heizung verbraucht 12 000 kWh.“ | [[+]] Sie wandelt 12 000 kWh um. Die Wärme geht durch Wände und Fenster ins Freie. |\n| „Windräder erzeugen Energie.“ | [[+]] Sie wandeln Bewegungs­energie der Luft in elektrische Energie um. |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man im Alltag „Energie verbrauchen“ sagen dürfen? Nenn ein Argument dafür und eines dagegen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheit | 1 kWh = 3,6 Millionen J |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-energie-st-mc",
+     "po-energie-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-kraftwerke",
+  "m": 5,
+  "v": 1,
+  "titel": "Kraftwerke und Stromversorgung",
+  "beschr": "Woher Österreichs Strom kommt, warum Erzeugung und Bedarf immer gleich groß sein müssen, Speicher und faire Kriterien zum Bewerten. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Reicht das Wasser?",
+    "text": "**Österreich ist ein Wasserkraftland. Woher kam 2025 der Strom, als die Flüsse wenig Wasser führten?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Aus noch mehr Wasser­kraft, man öffnet einfach die Schleusen. |\n| B | Mehr aus Sonne und Gas, und aus dem Ausland. |\n| C | Alle mussten Strom sparen. |\n| D | Der Wind hat immer genug geliefert. |\n\n[[Klick]]\n\n[[Bild po-strommix]]\n\n| | 2024 | 2025 |\n| Wasser­kraft | 60 % | [[+]] 51 % |\n| Photo­voltaik | 10 % | [[+]] 13 % |\n| Windkraft | 15 % | [[+]] 12 % |\n\n2025 kamen dazu 13 % aus Erdgas, 6 % aus Biomasse und rund 5 % aus anderen Quellen.\n\n[[Klick]]\n\n**B** passt. Die Anteile hängen vom **Wetter** ab. Das macht die Planung spannend."
+   },
+   {
+    "typ": "text",
+    "titel": "Fast überall dreht sich etwas",
+    "text": "**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?**\n\n[[Klick]]\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n| Kraftwerk | treibt die Turbine an | CO₂ beim Betrieb |\n| Laufkraftwerk an der Donau | [[+]] fließendes Wasser | [[+]] keines |\n| Windrad | [[+]] bewegte Luft | [[+]] keines |\n| Kohle, Gas, Biomasse | [[+]] heißer Dampf oder heißes Gas | [[+]] viel (bei Holz wächst es wieder nach) |\n| Kern­kraftwerk | [[+]] Dampf, erhitzt durch Kernspaltung | [[+]] keines |\n| Photo­voltaik | [[+]] nichts, es gibt keine Turbine | [[+]] keines |\n\n[[Klick]]\n\n> Eine **Turbine** dreht einen **Generator**. Der wandelt Bewegungsenergie in elektrische Energie um. Nur die Solarzelle macht es ohne Drehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie gut ist ein Kraftwerk?",
+    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| Solarzelle | [[+]] rund 22 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | keine, oft in % |\n> | E_nutz | genutzte Energie | J |\n> | E_zu | zugeführte Energie | J |\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-kraftwerke-eta-tab",
+     "po-kraftwerke-dreh-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Tag im Netz",
+    "text": "**Strom muss genau dann erzeugt werden, wenn ihn jemand braucht.** Deine Aufgabe: ein Sommertag ohne Gas. Stell Solarfläche, Wind und Pumpspeicher ein.\n\n[[Animation ponetz]]\n\n[[Klick]]\n\n| | Was passiert? |\n| viel Sonne, kein Speicher | [[+]] Mittags zu viel, abends muss Gas einspringen. |\n| viel Sonne, großer Speicher | [[+]] Der Überschuss vom Mittag reicht in den Abend. |\n| wenig Wind, wenig Sonne | [[+]] Gas läuft fast den ganzen Tag. |\n\n[[Klick]]\n\n> In jedem Augenblick gilt: **Erzeugung = Bedarf**. Was zu viel ist, muss in Speicher, ins Ausland, oder die Anlagen werden gedrosselt."
+   },
+   {
+    "typ": "text",
+    "titel": "Strom auf Vorrat",
+    "text": "**Wie speichert man Strom für ein ganzes Dorf?**\n\n[[Klick]]\n\n[[Bild po-pumpspeicher]]\n\n**Pumpspeicherkraftwerk:** Bei Überschuss pumpt man Wasser hinauf. Bei Bedarf lässt man es durch die Turbine hinunter.\n\n[[Klick]]\n\n**Zahlenbeispiel:** 100 kWh gehen in die Pumpe.\n\n| | kWh |\n| hinein | 100 |\n| Wasser oben (Lageenergie) | [[+]] 90 |\n| zurück ins Netz | [[+]] 80 |\n\n~ η = [[80 kWh | 100 kWh]] [[+]] = 80 %\n\n[[Klick]]\n\n| Speicher | gut für |\n| Akku | [[+]] Sekunden bis Stunden |\n| Pump­speicher | [[+]] Stunden bis Tage |\n| Speicher­see in den Alpen | [[+]] Monate (Schmelzwasser für den Winter) |\n| Wasser­stoff | [[+]] Monate, aber nur etwa ein Drittel kommt zurück |"
+   },
+   {
+    "typ": "text",
+    "titel": "Fünf Fragen an jedes Kraftwerk",
+    "text": "**Welches Kraftwerk ist das beste?** So einfach geht es nicht. Man muss Kriterien abwägen.\n\n| | Klima | planbar? | Eingriff in die Natur |\n| Laufwasser | [[+]] gut | [[+]] ziemlich | [[+]] Fluss, Fische |\n| Wind | [[+]] gut | [[+]] nein | [[+]] Landschaft, Vögel |\n| Photo­voltaik | [[+]] gut | [[+]] nein | [[+]] gering am Dach |\n| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Förderung, Lecks |\n| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfallrisiko |\n\n[[Klick]]\n\nDazu kommen **Kosten** und **Abhängigkeit**: Woher kommt der Brennstoff?\n\n[[Klick]]\n\n**CO₂ je kWh, mit Bau und Brennstoff** (Weltklimarat, mittlere Werte): Kohle 820 g, Gas 490 g, Photovoltaik rund 45 g, Wasser 24 g, Kernkraft 12 g, Wind 11 g."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-kraftwerke-netz-tab",
+     "po-kraftwerke-krit-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Gemeinderatssitzung:** Am Fluss soll ein neues Kraftwerk gebaut werden. Es würde 3000 Haushalte versorgen. Dafür verschwindet ein Stück freie Fließstrecke.\n\n| Rolle | denkt zuerst an |\n| Energieversorger | sicheren, planbaren Strom |\n| Fischereiverein | Fischwanderung, Kiesbänke |\n| Klimabündnis | weniger Gas im Winter |\n| Gemeinde | Kosten, Einnahmen, Badeplatz |\n\n[[Klick]]\n\nSchreib aus einer Rolle drei Sätze: **Behauptung, Begründung mit Zahl oder Fakt, Antwort auf ein Gegenargument.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Kraftwerk | wandelt Energie in elektrische um, meist mit Turbine und Generator |\n> | Wirkungs­grad | nutzbarer Anteil der zugeführten Energie |\n> | Netz | Erzeugung und Bedarf müssen immer gleich groß sein |\n> | Speicher | Akku für Stunden, Pump­speicher für Tage, Speicher­see für Monate |\n> | bewerten | Klima, Planbarkeit, Natur, Kosten, Abhängigkeit |\n\n**Rückblick:** Warum kann man bei Trockenheit nicht „einfach die Schleusen öffnen“?\n\n[[Klick]]\n\nEin Laufkraftwerk hat fast keinen Vorrat. Es nutzt nur, was der Fluss gerade bringt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-kraftwerke-st-mc",
+     "po-kraftwerke-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-pv",
+  "m": 5,
+  "v": 1,
+  "titel": "Photovoltaik: messen und modellieren",
+  "beschr": "Wie ein Solarmodul arbeitet, welcher Winkel am meisten bringt, Messwerte mit Unsicherheit angeben und ein Modell prüfen. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wohin mit den Modulen?",
+    "text": "**Familie Huber will Solarmodule. Dach nach Süden, Dach nach Osten oder senkrecht am Balkon?** Was glaubst du, was im ganzen Jahr am meisten bringt?\n\n| | Meine Vermu­tung |\n| A | flach aufs Garagendach |\n| B | schräg nach Süden |\n| C | senkrecht nach Süden |\n| D | schräg nach Osten |\n\n[[Klick]]\n\nWir finden es mit einem **Modell** und mit **Messungen** heraus."
+   },
+   {
+    "typ": "text",
+    "titel": "Was das Modul macht",
+    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleichstrom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Modell für den Winkel",
+    "text": "**Du drehst das Modul von der Sonne weg. Wird die Leistung kleiner? Und wie stark?** Drück bei jedem Winkel mehrmals auf „Messen“.\n\n[[Animation popv]]\n\n[[Klick]]\n\n| Winkel zur Sonne | Leistung (Mittel) |\n| 0° | [[+]] rund 200 W |\n| 30° | [[+]] rund 175 W |\n| 60° | [[+]] rund 100 W |\n| 90° | [[+]] rund 0 W |\n\n[[Klick]]\n\n**Warum?** Schräg fängt das Modul weniger Licht ein. Bei 60° ist sein „Schatten“ nur mehr halb so breit.\n\n[[Klick]]\n\n> **Modell:** Die Leistung ist am größten, wenn das Licht **senkrecht** auf das Modul trifft. Bei 60° ist es nur mehr die Hälfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Keine zwei Messungen sind gleich",
+    "text": "**Du misst fünfmal bei 30°. Warum kommt nicht fünfmal dasselbe heraus?**\n\n| Messung | 1 | 2 | 3 | 4 | 5 |\n| P in W | 172 | 179 | 175 | 170 | 174 |\n\n[[Klick]]\n\nDunst, kleine Wolken, ungenauer Winkel, Messgerät: Jede Messung streut.\n\n[[Klick]]\n\n~ Mittelwert = [[172 + 179 + 175 + 170 + 174 | 5]] W [[+]] = [[870 | 5]] W [[+]] = 174 W\n\nGrößte Abweichung vom Mittelwert:\n\n[[Klick]]\n\n179 W − 174 W = 5 W\n\n[[Klick]]\n\n> **Messergebnis:** P = (174 ± 5) W\n> Der wahre Wert liegt vermutlich zwischen 169 W und 179 W.\n\n[[Klick]]\n\nDas Modell sagt 173 W. Passt das?\n\n[[Klick]]\n\nJa, 173 W liegt im Bereich. Bei (174 ± 0,5) W würde es nicht passen: Dann wäre das Modell oder die Messung falsch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-pv-mittel-tab",
+     "po-pv-modell-mc",
+     "po-pv-genauer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Modell zum Dach",
+    "text": "**Die Sonne wandert. Welches Dach gewinnt über das ganze Jahr?**\n\n[[Klick]]\n\n[[Bild po-pvtag]]\n\n| Ausrichtung | Ertrag im Jahr, verglichen mit dem besten Dach |\n| Süden, 30° geneigt | [[+]] 100 % |\n| flach | [[+]] rund 87 % |\n| Osten oder Westen, 30° geneigt | [[+]] rund 80 % |\n| Süden, senkrecht | [[+]] rund 70 % |\n| Norden, 30° geneigt | [[+]] rund 60 % |\n\n[[Klick]]\n\n**Daumenregel in Österreich:** 1 kW Modulleistung (etwa 5 m²) liefert im Jahr rund **1000 kWh**.\n\n~ E = 8 kW · 1000 h [[+]] = 8000 kWh\n\nDas ist mehr, als eine Familie an Haushaltsstrom braucht. Trotzdem ist sie nicht unabhängig. Warum?\n\n[[Klick]]\n\nIm Juli kommt etwa fünfmal so viel wie im Dezember, und in der Nacht nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo das Modell aufhört",
+    "text": "**Unser Modell kennt nur den Winkel. Was fehlt?**\n\n| Effekt | Folge |\n| Wolken | [[+]] weniger direktes Licht, aber Streulicht bleibt |\n| Hitze | [[+]] je 10 °C mehr rund 3 bis 4 % weniger Leistung |\n| Schatten vom Kamin | [[+]] ein Modul kann die ganze Reihe bremsen |\n| Schmutz und Schnee | [[+]] weniger Licht |\n\n[[Klick]]\n\n> Ein **Modell** lässt Dinge weg, damit man rechnen kann. Ein gutes Modell sagt Messwerte im Rahmen der Unsicherheit voraus. Passt es nicht mehr, wird es verbessert.\n\n[[Klick]]\n\nDeshalb liefert ein kühler, klarer Apriltag oft mehr als ein heißer Julitag zur selben Uhrzeit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-pv-ertrag-tab",
+     "po-pv-osten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Selbst messen",
+    "text": "**Ihr braucht:** ein kleines Solarmodul, ein Multimeter, eine Lampe oder die Sonne, ein Geodreieck.\n\n| | |\n| 1 | Modul an das Multimeter anschließen, Kurzschlussstrom messen (Bereich A oder mA). |\n| 2 | Winkel 0°, 30°, 60°, 90° einstellen, jeweils **fünfmal** messen. |\n| 3 | Mittel­wert und größte Abweichung berechnen. |\n| 4 | Mit dem Modell vergleichen: bei 60° die Hälfte von 0°. |\n\n[[Klick]]\n\nWarum darf die Lampe dabei nicht näher rücken?\n\n[[Klick]]\n\nSonst ändern sich zwei Dinge gleichzeitig: Winkel und Helligkeit. Dann weiß man nicht, woran es liegt."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Solarzelle | Licht macht Elektronen frei, Gleichstrom |\n> | bester Winkel | Licht trifft senkrecht auf |\n> | messen | mehrmals, Mittel­wert ± größte Abweichung |\n> | Modell | vereinfacht, wird an Messungen geprüft |\n> | Daumenregel | 1 kW bringt rund 1000 kWh im Jahr |\n\n**Rückblick:** B gewinnt im ganzen Jahr. Wann wäre C besser?\n\n[[Klick]]\n\nIm Winter: Die Sonne steht tief, und Schnee bleibt nicht liegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-pv-st-mc",
+     "po-pv-st-mess-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-mobil",
+  "m": 5,
+  "v": 1,
+  "titel": "Nachhaltige Mobilität",
+  "beschr": "Wohin die Energie beim Fahren geht, Benzin und Strom im Vergleich, CO₂ je Person und Kilometer und wie man Argumente prüft. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was bewegt uns?",
+    "text": "**Ein Auto wiegt 1500 kg, der Mensch darin 75 kg. Welcher Teil der Energie im Benzin bewegt wirklich den Menschen?** Was glaubst du?\n\n| | |\n| A | rund 90 % |\n| B | rund 50 % |\n| C | rund 10 % |\n| D | rund 1 % |\n\n[[Klick]]\n\nVon 100 J im Benzin kommen rund 25 J an den Rädern an. Davon entfällt auf den Menschen nur ein Zwanzigstel: **rund 1 J**. Antwort D."
+   },
+   {
+    "typ": "text",
+    "titel": "Wogegen man anfährt",
+    "text": "**Warum braucht ein Auto überhaupt Energie, wenn es mit gleichem Tempo dahinfährt?** Dreh am Tempo.\n\n[[Animation pofahr]]\n\n[[Klick]]\n\n| Tempo | Rollen | Luft | zusammen je 100 km |\n| 50 km/h | 5 kWh | [[+]] 2 kWh | [[+]] 7 kWh |\n| 100 km/h | 5 kWh | [[+]] 8 kWh | [[+]] 13 kWh |\n| 130 km/h | 5 kWh | [[+]] 14 kWh | [[+]] 19 kWh |\n\n[[Klick]]\n\n> **Luftwiderstand:** doppeltes Tempo, **vierfache** Kraft. Ab etwa 80 km/h bremst die Luft mehr als die Reifen.\n\nWas hilft also?\n\n[[Klick]]\n\nLangsamer fahren, windschnittig bauen, kleinere Stirnfläche. Die Masse zählt vor allem beim Anfahren und bergauf."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Motoren im Vergleich",
+    "text": "**Gleich viel Energie an den Rädern. Wie viel muss man tanken oder laden?**\n\n[[Klick]]\n\n[[Bild po-motoren]]\n\n| | Benzinmotor | Elektro­motor |\n| von 100 J an die Räder | [[+]] rund 25 J | [[+]] rund 80 J |\n| Rest | [[+]] Wärme im Abgas und Kühler | [[+]] Laden, Akku, Motor |\n| beim Bremsen | [[+]] Bremsen werden heiß | [[+]] Motor lädt den Akku |\n\n[[Klick]]\n\n**Zahlenbeispiel:** An die Räder sollen 15 kWh.\n\n~ E_Benzin = [[15 kWh | 0,25]] [[+]] = 60 kWh\n~ E_Strom = [[15 kWh | 0,8]] [[+]] ≈ 19 kWh\n\n60 kWh stecken in rund 7 Litern Benzin."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-mobil-luft-tab",
+     "po-mobil-stau-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt hinten heraus?",
+    "text": "**Wie viel Treibhausgas verursacht eine Person auf 1 km?** Schätz die Reihenfolge.\n\n[[Klick]]\n\n| Verkehrsmittel | g CO₂ je Person und km |\n| Flugzeug, Kurzstrecke | [[+]] 236 |\n| Auto im Durchschnitt | [[+]] 137 |\n| Linienbus | [[+]] 40 |\n| Elektroauto (Strommix) | [[+]] rund 25 |\n| Bahn in Österreich | [[+]] 3 |\n| Rad, zu Fuß | [[+]] fast 0 |\n\nQuelle: Umweltbundesamt, Daten für 2024, mit Herstellung von Treibstoff und Strom, **ohne Bau der Fahrzeuge**.\n\n[[Klick]]\n\nIm Durchschnitt sitzen in einem Auto nur **1,1 Personen**. Was passiert mit dem Wert, wenn vier mitfahren?\n\n[[Klick]]\n\nEr sinkt auf rund ein Viertel."
+   },
+   {
+    "typ": "text",
+    "titel": "Und der Akku?",
+    "text": "**„Die Herstellung der Batterie ist so schmutzig, dass E-Autos schlechter sind.“ Stimmt das?** Rechnen wir nach.\n\n| g CO₂ je km | Benzinauto | E-Auto |\n| Herstellung des Autos | 62 | 79 |\n| Fahren samt Treibstoff oder Strom | 190 | 29 |\n| zusammen | [[+]] 252 | [[+]] 108 |\n\nQuelle: Umweltbundesamt, Österreich 2024, je gefahrenem Kilometer über die Lebensdauer.\n\n[[Klick]]\n\nDer Satz hat einen wahren Kern:\n\n[[Klick]]\n\nDie Herstellung verursacht beim E-Auto mehr CO₂.\n\nDie Folgerung ist trotzdem falsch:\n\n[[Klick]]\n\nÜber die Lebensdauer ist es weniger als die Hälfte.\n\n[[Klick]]\n\n> **Ein Argument prüfen:**\n> | | Frage |\n> | 1 | Stimmt die Tatsache? |\n> | 2 | Woher kommt die Zahl, und was ist mitgerechnet? |\n> | 3 | Folgt der Schluss wirklich daraus? |\n> | 4 | Was wurde weggelassen? |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-mobil-argu-ein",
+     "po-mobil-reise-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Deine Gemeinde hat 100 000 € für bessere Mobilität.** Was bringt am meisten?\n\n| Vorschlag | |\n| A | fünf Ladestationen für E-Autos |\n| B | ein Abendbus zum Bahnhof, ein Jahr lang |\n| C | ein sicherer Radweg zur Schule |\n| D | Zuschuss für neue, sparsame Autos |\n\n[[Klick]]\n\nReihe die Vorschläge. Begründe Platz 1 mit einer **Zahl** aus diesem Lernpfad und antworte auf das stärkste **Gegenargument**. Bedenke auch: Wer kann sich was leisten, wer hat kein Auto?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Energie beim Fahren | gegen Roll­widerstand und Luft­widerstand |\n> | Luft­widerstand | doppeltes Tempo, vierfache Kraft |\n> | Motor | Benzin rund 25 %, Elektro rund 80 % an die Räder |\n> | je Person | Bahn und Rad weit vorne, Besetzung zählt |\n> | Argument prüfen | Tatsache, Quelle, Schluss, Weggelassenes |\n\n**Rückblick:** Warum bewegt ein Auto vor allem sich selbst?\n\n[[Klick]]\n\nEs ist zwanzigmal so schwer wie der Mensch darin."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-mobil-st-mc",
+     "po-mobil-st-schluss-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-treibhaus",
+  "m": 5,
+  "v": 1,
+  "titel": "Strahlungshaushalt und Treibhauseffekt",
+  "beschr": "Warum die Erde 15 °C hat, was Treibhausgase mit Infrarot machen und woran man den Einfluss des Menschen erkennt. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum ist es nicht −18 °C?",
+    "text": "**Man kann berechnen, wie warm die Erde sein müsste. Ohne Luft käme −18 °C heraus. Gemessen werden im Mittel rund +15 °C. Woher kommen die 33 Grad?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | vom heißen Erdkern |\n| B | von Gasen in der Luft, die Wärme­strahlung zurückhalten |\n| C | vom Ozonloch, durch das mehr Sonne kommt |\n| D | von den Heizungen der Menschen |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Alles strahlt",
+    "text": "**Warum sieht eine Wärmebildkamera dich im Dunkeln?**\n\n[[Klick]]\n\nJeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** und desto **kurzwelliger**.\n\n[[Klick]]\n\n| | Temperatur | strahlt vor allem |\n| Sonne | rund 5500 °C | [[+]] sichtbares Licht |\n| Erde | rund 15 °C | [[+]] Infrarot (Wärme­strahlung) |\n\n[[Klick]]\n\n> Die Energie kommt als **sichtbares Licht** zur Erde und verlässt sie als **Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleich viel herein wie hinaus",
+    "text": "**Eine Herdplatte heizt einen Topf. Warum wird er nicht unendlich heiß?**\n\n[[Klick]]\n\nJe wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.\n\nBei der Erde ist es genauso. Nimm zuerst alle Treibhausgase weg.\n\n[[Animation pobilanz]]\n\n[[Klick]]\n\n| Einstellung | Temperatur |\n| ohne Treib­haus­gase | [[+]] −18 °C |\n| wie heute | [[+]] rund 15 °C |\n| mehr Treib­haus­gase | [[+]] höher |\n| mehr helles Eis (mehr Licht zurück) | [[+]] niedriger |\n\n[[Klick]]\n\n> **Strahlungsgleichgewicht:** Ist die Zustrahlung größer als die Abstrahlung, wird die Erde wärmer. Sie strahlt dann mehr ab, bis beides wieder gleich groß ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-treibhaus-bilanz-tab",
+     "po-treibhaus-mehr-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was machen die Treibhausgase?",
+    "text": "**Die Luft besteht zu 99 % aus Stickstoff und Sauerstoff. Warum kommt es dann auf das eine Prozent an?**\n\n[[Klick]]\n\n[[Bild po-co2schwing]]\n\n| Gas | schwingt mit, wenn Infrarot kommt? |\n| Stickstoff, Sauer­stoff (je zwei gleiche Atome) | [[+]] nein, durchsichtig für Infrarot |\n| Wasser­dampf, CO₂, Methan | [[+]] ja, sie nehmen Infrarot auf |\n\n[[Klick]]\n\nEin Treibhausgas-Teilchen nimmt Infrarot auf und gibt die Energie wieder ab, **in alle Richtungen**, auch zurück zum Boden.\n\n[[Klick]]\n\n> **Treibhauseffekt:** Sonnenlicht kommt fast ungehindert durch die Luft. Die Wärmestrahlung der Erde wird von Treibhausgasen teilweise aufgenommen und zum Teil zurückgestrahlt. Dadurch ist es am Boden wärmer."
+   },
+   {
+    "typ": "text",
+    "titel": "Natürlich und verstärkt",
+    "text": "**Ist der Treibhauseffekt etwas Schlechtes?**\n\n[[Klick]]\n\n| | natürlich | vom Menschen verstärkt |\n| Ursache | [[+]] Wasser­dampf, CO₂ von Natur aus | [[+]] zusätzliches CO₂, Methan, Lachgas |\n| Wirkung | [[+]] +33 °C, macht Leben möglich | [[+]] bisher rund +1,4 °C dazu |\n\n[[Klick]]\n\n[[Bild po-co2kurve]]\n\n| Jahr | CO₂ in der Luft |\n| vor 1850 | 280 ppm |\n| 1960 | [[+]] 317 ppm |\n| 2024 | [[+]] 424 ppm |\n\nppm heißt: Teilchen je Million Luftteilchen.\n\n~ [[424 | 280]] ≈ 1,5 [[+]] = 50 % mehr als früher\n\nQuellen: NOAA, WMO. Die Temperatur 2025 lag 1,43 °C über dem Mittel von 1850 bis 1900."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher weiß man, dass es der Mensch ist?",
+    "text": "**Könnte nicht die Sonne schuld sein?** So prüfen Forschende das:\n\n| Wenn die Sonne stärker würde … | Gemessen wird … |\n| müsste auch die hohe Atmosphäre wärmer werden | [[+]] Oben wird es kälter, unten wärmer. |\n| müsste die Sonnen­strahlung zunehmen | [[+]] Sie ist seit 1980 etwa gleich geblieben. |\n| wäre das zusätzliche CO₂ beliebig zusammen­gesetzt | [[+]] Es trägt den „Finger­abdruck“ von Kohle, Öl und Gas (wenig C-13, kein C-14). |\n\n[[Klick]]\n\n> **So arbeitet Naturwissenschaft:** Aus jeder Erklärung folgen Vorhersagen. Man misst nach und verwirft, was nicht passt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-treibhaus-effekt-luecke",
+     "po-treibhaus-ozon-mc",
+     "po-treibhaus-nacht-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Modellkritik",
+    "text": "**Der Name „Treibhaus“ kommt vom Glashaus. Passt der Vergleich?**\n\n| | Glashaus | Atmosphäre |\n| Licht kommt herein | ja | [[+]] ja |\n| bleibt warm, weil … | warme Luft nicht hinauskann | [[+]] Infrarot zurückgehalten wird |\n| es gibt einen Deckel | ja | [[+]] nein |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man den Namen trotzdem verwenden? Nenn einen Vorteil und einen Nachteil des Bildes."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | herein | sichtbares Licht der Sonne |\n> | hinaus | Infrarot der Erde |\n> | Gleich­gewicht | herein = hinaus, dann bleibt die Temperatur gleich |\n> | Treib­haus­gase | Wasser­dampf, CO₂, Methan; nehmen Infrarot auf |\n> | natürlich | rund +33 °C |\n> | verstärkt | CO₂ um die Hälfte mehr, bisher rund +1,4 °C |\n\n**Rückblick:** B ist richtig. Warum nicht A?\n\n[[Klick]]\n\nAus dem Erdinneren kommen nur rund 0,1 W je m², von der Sonne bleiben 238 W je m²."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-treibhaus-st-mc",
+     "po-treibhaus-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-klima",
+  "m": 5,
+  "v": 1,
+  "titel": "Rückkopplungen und Klimamodelle",
+  "beschr": "Was das Klima verstärkt und was es bremst, wie man mit Modellen rechnet und was ein Szenario aussagt. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Mikrofon-Effekt",
+    "text": "**Hält man ein Mikrofon vor den Lautsprecher, pfeift es immer lauter. Kann so etwas auch beim Klima passieren?** Was glaubst du?\n\n[[Klick]]\n\nDas Mikrofon nimmt einen Ton auf, der Lautsprecher verstärkt ihn, das Mikrofon nimmt ihn wieder auf: Die Wirkung verstärkt ihre eigene Ursache. Das nennt man **Rückkopplung**.\n\n[[Klick]]\n\n| | |\n| A | Nein, das Klima gleicht alles von selbst aus. |\n| B | Ja, und dann wird es unendlich heiß. |\n| C | Ja, manche Vorgänge verstärken die Erwärmung, andere bremsen sie. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Kreise, die verstärken",
+    "text": "**Das Eis am Meer schmilzt. Was folgt daraus, und was folgt daraus wieder?**\n\n[[Klick]]\n\n[[Bild po-eiskreis]]\n\n| | |\n| 1 | Es wird wärmer. |\n| 2 | [[+]] Helles Eis schmilzt. |\n| 3 | [[+]] Dunkles Meer nimmt mehr Sonnenlicht auf. |\n| 4 | [[+]] Es wird noch wärmer. |\n\n[[Klick]]\n\n| Rück­kopplung | verstärkt oder bremst? |\n| wärmere Luft enthält mehr Wasser­dampf | [[+]] verstärkt |\n| Eis schmilzt, Meer wird dunkel | [[+]] verstärkt |\n| Permafrost taut, Methan entweicht | [[+]] verstärkt |\n| wärmere Erde strahlt mehr ab | [[+]] bremst (sehr stark) |\n| Pflanzen wachsen mit mehr CO₂ schneller | [[+]] bremst ein wenig |\n\n[[Klick]]\n\n> **Positive Rückkopplung** verstärkt eine Änderung, **negative** bremst sie. „Positiv“ heißt hier nicht „gut“."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark verstärkt es?",
+    "text": "**Doppelt so viel CO₂ würde allein rund 1,2 °C bringen. Was machen die Rückkopplungen daraus?** Schalte sie einzeln ein.\n\n[[Animation porueck]]\n\n[[Klick]]\n\n| eingeschaltet | Erwärmung bei doppeltem CO₂ |\n| keine | 1,2 °C |\n| Wasser­dampf | [[+]] rund 2 °C |\n| Wasser­dampf und Eis | [[+]] rund 2,5 °C |\n| alle drei | [[+]] rund 3 °C |\n\n[[Klick]]\n\nWarum wird es nicht unendlich heiß?\n\n[[Klick]]\n\nJede Runde bringt weniger als die vorige. Die Summe nähert sich einem festen Wert.\n\n[[Klick]]\n\nDer Weltklimarat gibt für doppeltes CO₂ **2,5 bis 4 °C** an, am ehesten 3 °C. Am unsichersten sind die **Wolken**: Niedrige kühlen, hohe wärmen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-klima-art-ein",
+     "po-klima-runden-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist ein Klimamodell?",
+    "text": "**Niemand kann die Zukunft messen. Wie kommt man dann auf Zahlen für 2100?**\n\n[[Klick]]\n\n[[Bild po-gitter]]\n\n| | |\n| 1 | [[+]] Man teilt Luft und Meer in Millionen Kästchen. |\n| 2 | [[+]] In jedem gelten die Gesetze der Physik: Energie­erhaltung, Strömung, Strahlung. |\n| 3 | [[+]] Der Computer rechnet Schritt für Schritt weiter, für jedes Kästchen. |\n| 4 | [[+]] Man prüft das Modell an der Vergangenheit. |\n\n[[Klick]]\n\n**Wetter oder Klima?** Das Wetter in drei Wochen kann niemand vorhersagen. Warum dann das Klima in 50 Jahren?\n\n[[Klick]]\n\nEin Würfelwurf ist Zufall. Der Mittelwert von 1000 Würfen ist gut vorhersagbar. Klima ist das Mittel über mindestens 30 Jahre."
+   },
+   {
+    "typ": "text",
+    "titel": "Vier Wege in die Zukunft",
+    "text": "**Welche Temperatur wir 2100 haben, hängt vor allem davon ab, was wir tun.** Darum rechnet man mit **Szenarien**.\n\n[[Klick]]\n\n[[Bild po-szenarien]]\n\n| Szenario | Erwärmung bis 2100 |\n| Emissionen rasch auf null | [[+]] rund 1,4 bis 1,8 °C |\n| langsam sinkend | [[+]] rund 2,7 °C |\n| weiter steigend | [[+]] rund 3,6 °C |\n| stark steigend | [[+]] rund 4,4 °C |\n\nQuelle: Weltklimarat (IPCC, 2021), beste Schätzwerte gegenüber 1850 bis 1900.\n\n[[Klick]]\n\n> Ein **Szenario** ist keine Vorhersage, sondern eine „Wenn-dann“-Aussage: **Wenn** so viel ausgestoßen wird, **dann** wird es ungefähr so warm."
+   },
+   {
+    "typ": "text",
+    "titel": "Selbst Modell spielen",
+    "text": "**Ihr braucht:** einen Becher mit Loch im Boden und einen Wasserhahn.\n\n| Becher | bedeutet |\n| Wasser, das hineinrinnt | [[+]] Strahlung der Sonne |\n| Wasser, das unten hinausrinnt | [[+]] Abstrahlung der Erde |\n| Wasserstand | [[+]] Temperatur |\n| Loch teilweise zuhalten | [[+]] mehr Treib­haus­gase |\n\n[[Klick]]\n\nBeobachtet: Bei halb zugehaltenem Loch steigt das Wasser. Läuft der Becher über?\n\n[[Klick]]\n\nNicht unbedingt: Steht das Wasser höher, drückt es stärker, und unten rinnt wieder mehr hinaus. Ein neues Gleichgewicht stellt sich ein.\n\nWas kann dieses Modell **nicht** zeigen?\n\n[[Klick]]\n\nZum Beispiel Rückkopplungen, Jahreszeiten, Unterschiede zwischen Land und Meer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-klima-wetter-mc",
+     "po-klima-test-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**„Solange die Modelle unsicher sind, brauchen wir nichts zu tun.“** Was hältst du davon?\n\nZwei Gedanken zum Abwägen:\n\n| | |\n| 1 | Die Unsicherheit geht in beide Richtungen: Es kann auch schlimmer kommen. |\n| 2 | Im Alltag handeln wir ständig unter Unsicherheit: Gurt, Versicherung, Impfung. |\n\n[[Klick]]\n\nSchreib eine Antwort in drei Sätzen. Verwende die Wörter **Szenario**, **Unsicherheit** und **Folgen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | positive Rück­kopplung | verstärkt: Wasser­dampf, schmelzendes Eis |\n> | negative Rück­kopplung | bremst: wärmere Erde strahlt mehr ab |\n> | doppeltes CO₂ | rund 3 °C, möglich sind 2,5 bis 4 °C |\n> | Klima­modell | Physik in Millionen Kästchen, an der Vergangenheit geprüft |\n> | Szenario | Wenn-dann-Aussage, keine Vorhersage |\n\n**Rückblick:** C ist richtig. Die Abstrahlung ist die stärkste Bremse, darum wird es nicht unendlich heiß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-klima-st-luecke",
+     "po-klima-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-klimahandeln",
+  "m": 5,
+  "v": 1,
+  "titel": "Handeln: Klimaschutz, Anpassung und faire Argumente",
+  "beschr": "Klimaschutz und Anpassung, warum „ein bisschen weniger“ nicht reicht, und fünf Tricks, mit denen Forschung bestritten wird. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Löschen oder ausweichen?",
+    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Starkregen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Badewanne",
+    "text": "**Die Welt stößt gleich viel CO₂ aus wie letztes Jahr. Bleibt die Menge in der Luft gleich?** Was glaubst du?\n\n[[Animation puwanne]]\n\n[[Klick]]\n\n| Zulauf | Wasserstand (CO₂ in der Luft) |\n| wie heute | [[+]] steigt weiter |\n| halb so viel | [[+]] steigt kaum mehr |\n| null | [[+]] sinkt langsam |\n\n[[Klick]]\n\n> Solange mehr CO₂ dazukommt, als Meer und Wälder aufnehmen, steigt der CO₂-Gehalt. Damit es nicht weiter wärmer wird, müssen die Emissionen auf **netto null**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ansetzen?",
+    "text": "**Was verursacht in Österreich die Emissionen, und was kann man tun?**\n\n| Bereich | Maßnahme |\n| Verkehr | [[+]] Bahn, Rad, Bus, E-Antrieb, kürzere Wege |\n| Industrie | [[+]] Strom und Wasser­stoff statt Kohle im Stahlwerk |\n| Gebäude | [[+]] dämmen, Wärme­pumpe, Fernwärme |\n| Landwirtschaft | [[+]] weniger Rinder, weniger Dünger, Moore schützen |\n| Energie | [[+]] Wind, Sonne, Wasser, Speicher |\n\n[[Klick]]\n\nÖsterreich hat 2024 rund **66,6 Millionen Tonnen** Treibhausgase ausgestoßen. Wie viel ist das je Person bei 9,2 Millionen Menschen?\n\n~ m = [[66,6 | 9,2]] t [[+]] ≈ 7,2 t\n\nDazu kommt, was in eingeführten Waren steckt.\n\n[[Klick]]\n\n**Wo spart man selbst am meisten?** Schätz zuerst!\n\n[[Animation puspar]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-klimahandeln-zwei-ein",
+     "po-klimahandeln-wanne-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fünf Tricks",
+    "text": "**Manche Leute bestreiten Ergebnisse der Forschung mit immer denselben Tricks.** Man merkt sie sich mit **PLURV**.\n\n| | Trick | So klingt es |\n| P | Pseudo-Experten | [[+]] „Ein Professor für Kunst sagt …“ |\n| L | Logik­fehler | [[+]] „Klima hat sich immer geändert, also sind wir nicht schuld.“ |\n| U | unerfüllbare Erwartungen | [[+]] „Erst wenn die Modelle 100 % sicher sind …“ |\n| R | Rosinen­picken | [[+]] „1998 war heißer als 2008, es kühlt ab!“ |\n| V | Verschwörungs­mythen | [[+]] „Alle Forscher stecken unter einer Decke.“ |\n\n[[Klick]]\n\n[[Bild po-rosine]]\n\nWer nur die roten Punkte zeigt, sieht eine Abkühlung.\n\n[[Klick]]\n\nErst alle Punkte zusammen zeigen, was wirklich geschieht."
+   },
+   {
+    "typ": "text",
+    "titel": "Erkennst du den Trick?",
+    "text": "**Sechs erfundene Kommentare.** Stimmt in der Klasse ab, bevor ihr antwortet.\n\n[[Animation potrick]]\n\n[[Klick]]\n\n> **Vor dem Teilen fragen:** Wer sagt das, und was weiß die Person davon? Woher kommen die Zahlen? Was sagen andere, unabhängige Quellen? Was soll ich fühlen oder kaufen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Was Wissenschaft kann und was nicht",
+    "text": "**„Die Wissenschaft war sich schon oft uneinig.“ Ist das ein Argument gegen sie?**\n\n[[Klick]]\n\n| Naturwissenschaft … | |\n| prüft Aussagen an Messungen | [[+]] Darum ändern sich Ergebnisse, wenn bessere Daten kommen. |\n| lässt andere kontrollieren | [[+]] Fachleute begutachten jede Arbeit vor der Veröffentlichung. |\n| gibt Unsicherheiten an | [[+]] Das ist eine Stärke, keine Schwäche. |\n| entscheidet nicht, was wir tun sollen | [[+]] Das müssen wir politisch und persönlich aushandeln. |\n\n[[Klick]]\n\nBeispiel: Physik kann sagen, wie viel CO₂ ein Tempolimit spart. Ob es kommen **soll**, ist eine Frage von Werten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-klimahandeln-plurv-zuord",
+     "po-klimahandeln-logik-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Euer Plan",
+    "text": "**Eure Schule bekommt 20 000 € für Klima-Maßnahmen.** Plant in Gruppen.\n\n| Idee | Klima­schutz oder Anpassung? |\n| Bäume im Schulhof | |\n| Solarmodule am Dach | |\n| Trinkbrunnen | |\n| Außenjalousien | |\n| LED statt Leuchtstoffröhren | |\n\n[[Klick]]\n\nWählt zwei bis drei Ideen. Schreibt zu jeder:\n\n| | |\n| Wirkung | Was wird besser, und wie könnte man es messen? |\n| Kosten | geschätzt, mit Quelle |\n| Gegenargument | und eure Antwort darauf |\n\nStellt euren Plan in zwei Minuten vor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Klima­schutz (Mitigation) | Ursachen verringern, bis netto null |\n> | Anpassung (Adaption) | mit den Folgen leben lernen |\n> | Österreich | rund 7 t je Person und Jahr im Inland |\n> | PLURV | fünf Tricks, mit denen Forschung bestritten wird |\n> | Wissenschaft | beantwortet, was ist, nicht, was sein soll |\n\n**Rückblick:** Löschen oder ausweichen?\n\n[[Klick]]\n\nBeides gleichzeitig, aber ohne Löschen hilft das Ausweichen nicht lange."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-klimahandeln-st-mc",
+     "po-klimahandeln-st-rosine-mc"
+    ]
+   }
+  ]
  }
 ]

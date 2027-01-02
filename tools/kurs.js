@@ -77,7 +77,7 @@ function lzThemenZeile(x, was) {
   return T.length > 1 ? `<p class="small lzt-th">Themen: ${esc(T.slice(0, 4).join(', '))}${T.length > 4 ? ' und ' + (T.length - 4) + ' weitere' : ''}</p>` : '';
 }
 
-function lzExtra(x) { return /^(Übung: )?Extra\b/.test(x.titel || ''); }
+function lzExtra(x) { return /^(Übung: )?Extra\b/.test(x.titel || '') || ahsExtra(x); }
 function lzMin(x) { const m = /[Ee]twa (\d+) Minuten/.exec(x.beschr || ''); return m ? 'etwa ' + m[1] + ' min' : ''; }
 function lzWort(n, was) { return n + ' ' + (was === 'pf' ? (n === 1 ? 'Lernpfad' : 'Lernpfade') : (n === 1 ? 'Aufgabenpaket' : 'Aufgabenpakete')); }
 
@@ -88,7 +88,7 @@ function lzSchalter(x, kind) {
 }
 function lzKachelPf(pf) {
   const subs = fasSubs(pf), fe = subs.filter(x => pfDone(x.pf, x.a.pfade[x.pf.id])).length, fo = st.fortPf === pf.id;
-  const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : ''].filter(Boolean).join(' · ');
+  const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : '', ahsNurR(pf) ? 'Realgymnasium' : ''].filter(Boolean).join(' · ');
   return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${fasLehr(pf) ? `<button data-act="fasAuf" data-v="${esc(fasB(pf))}">So unterrichtest du das</button>` : ''}${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${lzZielBtn(pf, 'pf')}${delBtn(pf.id, 'Pf')}`)}</div>
    <p class="small mut lzk-i">${info}</p>${lzThemenZeile(pf, 'pf')}
    <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${fasKachel(pf)}${lzSchalter(pf, 'Pf')}
@@ -108,7 +108,7 @@ pfKachel = lzKachelPf; pkKachel = lzKachelPk;
 /* Kleine Voransicht für Extras: noch nicht im Kurs oder ausgeblendet */
 function lzExtraZeile(x, was) {
   const pf = was === 'pf', n = (pf ? x.schritte : x.aufgaben).length, v = pf ? null : PK_VORLAGEN.find(y => y.id === (x.vorlage || x.id));
-  const info = [n + (pf ? (n === 1 ? ' Schritt' : ' Schritte') : (n === 1 ? ' Aufgabe' : ' Aufgaben')), pf ? lzMin(x) : 'Aufgabenpaket'].filter(Boolean).join(' · ');
+  const info = [n + (pf ? (n === 1 ? ' Schritt' : ' Schritte') : (n === 1 ? ' Aufgabe' : ' Aufgaben')), pf ? lzMin(x) : 'Aufgabenpaket', ahsNurR(x) ? 'Realgymnasium' : ''].filter(Boolean).join(' · ');
   const text = (x.beschr || v?.beschr || '').replace(/\s*[Ee]twa \d+ Minuten\.?/, '');
   return `<li><div><b>${esc(x.titel)}</b><br><span class="small mut">${info}</span>${text ? `<p class="small" title="${esc(text)}">${esc(text)}</p>` : ''}</div><button class="sm" data-act="lzExEin" data-v="${esc(was + '|' + (x.vorlage || '') + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ einblenden')}">Einblenden</button></li>`;
 }
@@ -166,17 +166,17 @@ async function lumoFuellen() {
   try { if (await dget('startinhalt/' + k.id)) return; } catch (e) { return; }
   if ([...st.pfade, ...st.pakete, ...(st.pfZ || []), ...(st.pkZ || [])].some(x => x.klasse === k.id)) return;
   /* Themengebiete, die beim Anlegen abgewählt wurden, bleiben leer */
-  const alle = THEMEN[k.modul] || [], meine = klThemen(k), passt = was => v => { const t = lzThema(v, was); return +v.m === +k.modul && !lzExtra(v) && (!alle.includes(t) || meine.includes(t)); };
+  const alle = THEMEN[k.modul] || [], meine = klThemen(k), passt = was => v => { const t = lzThema(v, was); return (ahsPlan(k) ? ahsPos(v, k) >= 0 : +v.m === +k.modul) && !lzExtra(v) && (!alle.includes(t) || meine.includes(t)); };
   const now = Date.now();
   try {
     await dset('startinhalt/' + k.id, { ts: now });
-    const pfs = PF_VORLAGEN.filter(passt('pf'));
+    const pfs = ahsOrd(PF_VORLAGEN.filter(passt('pf')), k);
     for (let i = 0; i < pfs.length; i++) {
       const t = pfs[i], o = JSON.parse(JSON.stringify(t)); ['m', 'v', 'neu'].forEach(f => delete o[f]);
       Object.assign(o, { id: 'pf' + uid(), vorlage: t.id, vorlageV: t.v || 1, klasse: k.id, nr: i + 1, erstellt: now + i });
       await dset('pfade/' + o.id, o); st.pfade.push(o);
     }
-    const pks = PK_VORLAGEN.filter(passt('pk'));
+    const pks = ahsOrd(PK_VORLAGEN.filter(passt('pk')), k);
     for (let i = 0; i < pks.length; i++) { const o = { ...pkAusVorlage(pks[i], k.id, now + i), versteckt: true }; await dset('pakete/' + o.id, o); st.pakete.push(o); }
   } catch (e) { setTimeout(() => toast('Nicht alle Inhalte konnten gespeichert werden. Der Rest steht unter „Noch nicht im Kurs“.'), 400); }
   lzOrdne();
@@ -190,7 +190,7 @@ async function lumoPakete() {
   if (!S.canTeach || !k || k.archiviert || kSek(k) !== 2) return 0;
   const da = L => (L || []).filter(x => x.klasse === k.id && x.vorlage).map(x => x.vorlage);
   const pfs = new Set(da(st.pfade)), pks = new Set([...da(st.pakete), ...da(st.pkZ)]);
-  const passend = PF_VORLAGEN.filter(v => +v.m === +k.modul && pfs.has(v.id) && !lzExtra(v)).map(pkZuPf).filter(Boolean);
+  const passend = ahsOrd(PF_VORLAGEN, k).filter(v => (ahsPlan(k) ? ahsPos(v, k) >= 0 : +v.m === +k.modul) && pfs.has(v.id) && !lzExtra(v)).map(pkZuPf).filter(Boolean);
   let war, n = 0;
   try {
     war = await dget('paketedazu/' + k.id) || k.kopieVon && await dget('paketedazu/' + k.kopieVon);

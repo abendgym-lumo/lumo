@@ -1987,5 +1987,117 @@
    "pu4-fo-pk-meldung-mc-l"
   ],
   "leicht": "pk-pu4-forschung"
+ },
+ {
+  "id": "pk-po-energie",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Energie im Alltag und in der Physik",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Energie im Alltag und in der Physik“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-energie-pk-formen-ein",
+   "po-energie-pk-trampolin-tab",
+   "po-energie-pk-kosten",
+   "po-energie-pk-waage-mc",
+   "po-energie-pk-uh-tab",
+   "po-energie-pk-perpetuum-mc"
+  ]
+ },
+ {
+  "id": "pk-po-kraftwerke",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kraftwerke und Stromversorgung",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Kraftwerke und Stromversorgung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-kraftwerke-pk-kraft-zuord",
+   "po-kraftwerke-pk-wind-mc",
+   "po-kraftwerke-pk-dorf-tab",
+   "po-kraftwerke-pk-pump",
+   "po-kraftwerke-pk-dunkel-mc",
+   "po-kraftwerke-pk-kriterien-mc"
+  ]
+ },
+ {
+  "id": "pk-po-pv",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Photovoltaik: messen und modellieren",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Photovoltaik: messen und modellieren“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-pv-pk-zelle-luecke",
+   "po-pv-pk-reihe-tab",
+   "po-pv-pk-auswertung-tab",
+   "po-pv-pk-hitze-mc",
+   "po-pv-pk-fehlerart-mc",
+   "po-pv-pk-balkon-mc"
+  ]
+ },
+ {
+  "id": "pk-po-mobil",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Nachhaltige Mobilität",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Nachhaltige Mobilität“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-mobil-pk-hilft-zuord",
+   "po-mobil-pk-laden",
+   "po-mobil-pk-mitfahren-tab",
+   "po-mobil-pk-wasserstoff-mc",
+   "po-mobil-pk-quelle-mc",
+   "po-mobil-pk-rebound-mc"
+  ]
+ },
+ {
+  "id": "pk-po-treibhaus",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Strahlungshaushalt und Treibhauseffekt",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Strahlungshaushalt und Treibhauseffekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-treibhaus-pk-strahlung-ein",
+   "po-treibhaus-pk-albedo-tab",
+   "po-treibhaus-pk-ausgleich-mc",
+   "po-treibhaus-pk-kamera-mc",
+   "po-treibhaus-pk-wasser-mc",
+   "po-treibhaus-pk-ppm"
+  ]
+ },
+ {
+  "id": "pk-po-klima",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Rückkopplungen und Klimamodelle",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Rückkopplungen und Klimamodelle“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-klima-pk-kreise-zuord",
+   "po-klima-pk-mittel-tab",
+   "po-klima-pk-vulkan-mc",
+   "po-klima-pk-kaestchen-mc",
+   "po-klima-pk-kipp-mc",
+   "po-klima-pk-sicher-mc"
+  ]
+ },
+ {
+  "id": "pk-po-klimahandeln",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Handeln: Klimaschutz, Anpassung und faire Argumente",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Handeln: Klimaschutz, Anpassung und faire Argumente“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-klimahandeln-pk-weg-tab",
+   "po-klimahandeln-pk-baum",
+   "po-klimahandeln-pk-hitze-mc",
+   "po-klimahandeln-pk-klein-mc",
+   "po-klimahandeln-pk-frage-mc",
+   "po-klimahandeln-pk-tricks-luecke"
+  ]
  }
 ]

@@ -17,7 +17,7 @@
     var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Physik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',voll:!!k.voll,sa:String(k.schulart||''),teil:Array.isArray(k.teil)?k.teil.map(function(t){return{e:String(t.e||''),n:String(t.n||'')}}):[],
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,kopieVon:k.kopieVon?String(k.kopieVon):'',voll:!!k.voll,sa:String(k.schulart||''),zweig:k.zweig==='r'?'r':'g',teil:Array.isArray(k.teil)?k.teil.map(function(t){return{e:String(t.e||''),n:String(t.n||'')}}):[],
       /* Schulstufe: 1 = Mittelschule/Unterstufe (eigene Aufgaben), 2 = Oberstufe/Abendgymnasium (eingebaute Aufgabenbank) */
       stufe:k.stufe==='Klasse'||(!k.stufe&&k.schulart&&k.schulart!=='abendgym')?'Klasse':'Modul',nr:+k.nr||+k.modul||1,
       sek:k.sek!=null?(+k.sek===1?1:2):(k.schulart==='ms'?1:2),
@@ -1372,7 +1372,7 @@ function ev(expr,vars){
 /* Module des Abendgymnasiums nach den Themenpools Physik 2026 (mündliche Matura). Optik mit Linsen, Wärmelehre und Grundlagen sind keine Pools:
    ihre Aufgaben bleiben für andere Schularten (TH_EXTRA). TH_ALT übersetzt alte Themennamen gespeicherter Kurse. */
 const THEMEN={1:['Bewegungen','Kräfte','Energie','Impuls und Drehbewegungen','Schwingungen','Wellen','Elektrizität','Himmelsmechanik'],2:['Elektrostatik','Elektromagnetismus','Elektromagnetische Wellen','Atom- und Quantenphysik','Kernphysik','Relativitätstheorie','Astrophysik']};
-const TH_EXTRA={1:['Grundlagen','Wärmelehre'],2:['Optik']};
+const TH_EXTRA={1:['Grundlagen','Wärmelehre','Energie und Nachhaltigkeit','Klimaphysik'],2:['Optik','Strom im Alltag','Elektronik','Strahlung in der Medizin','Teilchenphysik und Kosmologie','Physik heute']};
 const TH_ALT={'Erhaltungsgrößen':['Energie','Impuls und Drehbewegungen'],'Drehbewegungen':['Impuls und Drehbewegungen'],'Stromkreis':['Elektrizität'],'Elektrodynamik':['Elektromagnetismus'],'Stromnetz':['Elektromagnetismus'],'EM-Wellen':['Elektromagnetische Wellen'],'Atomphysik':['Atom- und Quantenphysik']};
 const thNeu=a=>[...new Set((a||[]).flatMap(th=>TH_ALT[th]||[th]))];
 /* Sterne für das Hertzsprung-Russell-Diagramm, fest erzeugt (alle sehen dieselben): [T in K, L in Sonnen-Leuchtkräften, Farbe] */
@@ -6242,7 +6242,94 @@ const BANK=[
 {"id":"pu4-fo-pk-tab-l","typ":"tabelle","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Runden am CERN","text":"Eine Runde im großen Ring sind rund 27 km. Tipp: mal 2, mal 10, mal 100","tab":[["Runden","Weg"],["1","27 km"],["2","?54 km"],["10","?270 km"],["100","?2700 km"]],"gen":0.0001,"fol":{},"lsg":"2 · 27 = 54 und 10 · 27 = 270."},
 {"id":"pu4-fo-pk-cern-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Warum im Kreis?","text":"Warum baut man große Beschleuniger als Ring und nicht als gerade Strecke? Tipp: Wie schaukelt man höher?","opts":["Die Teilchen kommen immer wieder an derselben Stelle vorbei und werden jedes Mal angeschoben.","Im Kreis ist es lustiger.","Gerade Strecken sind verboten."],"fb":["","Das ist kein Grund.","Es gibt auch gerade Beschleuniger."],"lsg":"So kann man ein kurzes Stück sehr oft benutzen. Starke Magnete halten die Teilchen auf der Bahn."},
 {"id":"pu4-fo-pk-uhr-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Wozu so genaue Uhren?","text":"Wozu braucht man Uhren, die auf Milliardstel Sekunden genau gehen? Tipp: Licht kommt in einer Milliardstel Sekunde 30 cm weit.","opts":["für die Ortung mit Satelliten wie GPS","damit man nie zu spät in die Schule kommt","damit der Tag länger wird"],"fb":["","Dafür reicht die Armbanduhr.","Der Tag bleibt gleich lang."],"lsg":"Das Handy misst, wie lange das Signal vom Satelliten braucht. Eine Milliardstel Sekunde falsch sind schon 30 cm."},
-{"id":"pu4-fo-pk-meldung-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Gute Quelle","text":"Welcher Nachricht kannst du am ehesten trauen? Tipp: Name, Messung, zweite Gruppe.","opts":["„Universität Wien: Zwei Gruppen haben es gemessen.“","„Mein Cousin hat gehört, dass …“","„Nur heute! Wundermittel um 99 €!“"],"fb":["","Wer hat es nachgeprüft?","Hier will jemand etwas verkaufen."],"lsg":"Hier weiß man, wer es sagt und dass es nachgeprüft wurde."}
+{"id":"pu4-fo-pk-meldung-mc-l","typ":"mc","sek":1,"m":4,"th":"Physik heute","stufe":"basis","ti":"Gute Quelle","text":"Welcher Nachricht kannst du am ehesten trauen? Tipp: Name, Messung, zweite Gruppe.","opts":["„Universität Wien: Zwei Gruppen haben es gemessen.“","„Mein Cousin hat gehört, dass …“","„Nur heute! Wundermittel um 99 €!“"],"fb":["","Wer hat es nachgeprüft?","Hier will jemand etwas verkaufen."],"lsg":"Hier weiß man, wer es sagt und dass es nachgeprüft wurde."},
+/* Aufgaben zu den Lernpfaden v-po-…, erzeugt von tools/physik_pfade_o.py, nicht von Hand ändern */
+{"id": "po-energie-kette-zuord", "m": 1, "th": "Energie", "ti": "Woher, wohin?", "text": "Welche Energie wird hier vor allem in welche umgewandelt?", "hint": "Was geht hinein, was kommt heraus?", "lsg": "Motor: elektrisch zu Bewegung. Solarzelle: Strahlung zu elektrisch. Bremse: Bewegung zu Wärme. Laden: elektrisch zu chemisch.", "typ": "zuord", "paare": [["Elektromotor", "elektrisch → Bewegung"], ["Solarzelle", "Strahlung → elektrisch"], ["Bremsen beim Fahrrad", "Bewegung → Wärme"], ["Akku laden", "elektrisch → chemisch"]]},
+{"id": "po-energie-schaukel-tab", "m": 1, "th": "Energie", "ti": "Auf der Schaukel", "text": "Lea schaukelt. Ganz oben hat sie 300 J Lageenergie. Unten hat sie 270 J Bewegungsenergie. Auf der anderen Seite kommt sie nur mehr auf 240 J Lageenergie.", "hint": "Die Summe ist immer 300 J.", "lsg": "300 J − 270 J = 30 J und 300 J − 240 J = 60 J sind in Wärme übergegangen.", "typ": "tabelle", "tab": [["Stelle", "mechanisch", "Wärme bis hierher"], ["links oben", "300 J", "?0"], ["unten", "270 J", "?30"], ["rechts oben", "240 J", "?60"]], "gen": [0.1, 0.5, 0.5], "fol": {}, "fe": {"2": [["30", "Zähle alles seit dem Start: 300 J − 240 J."]]}},
+{"id": "po-energie-geraete-tab", "m": 1, "th": "Energie", "ti": "Ein Abend zu Hause", "text": "Berechne die Energie in kWh.", "hint": "E = P · t, Leistung in kW, Zeit in h.", "lsg": "Backrohr 2 · 1 = 2 kWh, Fernseher 0,1 · 3 = 0,3 kWh, Lampe 0,01 · 5 = 0,05 kWh. Eine Stunde backen braucht so viel wie die Lampe in 200 Stunden.", "typ": "tabelle", "tab": [["Gerät", "Leistung", "Zeit", "Energie in kWh"], ["Backrohr", "2 kW", "1 h", "?2"], ["Fernseher", "0,1 kW", "3 h", "?0,3"], ["LED-Lampe", "0,01 kW", "5 h", "?0,05"]], "gen": [0.04, 0.006, 0.001], "fol": {}, "fe": {}},
+{"id": "po-energie-wert-mc", "m": 1, "th": "Energie", "ti": "Gleich viel Energie, gleich viel wert?", "text": "Eine Badewanne mit lauwarmem Wasser enthält mehr Energie gegenüber kaltem Wasser als ein voller Laptopakku. Warum kann man damit trotzdem keinen Laptop betreiben?", "hint": "Denk an geordnete und ungeordnete Bewegung.", "lsg": "Die Energie ist da, aber entwertet. Der Temperaturunterschied zur Umgebung ist klein, darum lässt sich fast nichts davon in elektrische Energie umwandeln.", "typ": "mc", "opts": ["Die Energie ist auf ungeordnete Bewegung vieler Teilchen verteilt und lässt sich nur zu einem winzigen Teil in elektrische umwandeln.", "Wasser leitet den Strom zu schlecht.", "Lauwarmes Wasser enthält in Wirklichkeit gar keine Energie.", "Man müsste nur ein Ladekabel für Wasser erfinden."], "fb": ["", "Um Leitfähigkeit geht es hier nicht, sondern um die Art der Energie.", "Doch: Um es zu erwärmen, war sehr viel Energie nötig.", "Die Grenze setzt die Physik, nicht die Technik: Wärme bei kleinem Temperaturunterschied ist entwertete Energie."]},
+{"id": "po-energie-st-mc", "m": 1, "th": "Energie", "ti": "Der Rest", "text": "Ein Mixer nimmt 300 J elektrische Energie auf und rührt damit Teig. Eine halbe Stunde später ist alles still. Wo sind die 300 J?", "hint": "Was passiert durch das Reiben im Teig?", "lsg": "Alles ist durch Reibung zu Wärme geworden und hat sich verteilt.", "typ": "mc", "opts": ["in der Umgebung, als etwas wärmerer Teig, Mixer und Luft", "Sie sind verbraucht, es gibt sie nicht mehr.", "im Stromnetz, sie fließen zurück", "im Mixer, für das nächste Mal gespeichert"], "fb": ["", "Energie verschwindet nie.", "Zurück fließt nur die Ladung, nicht die umgewandelte Energie.", "Ein Mixer hat keinen Speicher."]},
+{"id": "po-energie-st-luecke", "m": 1, "th": "Energie", "ti": "Kurz gesagt", "text": "Energie bleibt {{erhalten|nur kurz da|nie gleich}}. Bei jeder Umwandlung wird ein Teil {{entwertet|vernichtet|erzeugt}}: Er verteilt sich als {{Wärme|Strom|Lageenergie}} in der Umgebung. Eine Kilowattstunde ist eine Einheit für {{Energie|Leistung|Zeit}}.", "hint": "Erhaltung und Entwertung gelten gleichzeitig.", "lsg": "Energie bleibt erhalten, wird aber entwertet, meist zu Wärme. kWh ist eine Energieeinheit, kW eine Leistungseinheit.", "typ": "luecke"},
+{"id": "po-energie-pk-formen-ein", "m": 1, "th": "Energie", "ti": "Gespeichert oder unterwegs?", "text": "Welche Energieform steckt dahinter?", "hint": "Was müsste passieren, damit die Energie frei wird?", "lsg": "Chemisch: Holz, Akku. Lage: Schnee, Radfahrerin am Gipfel. Bewegung: Wind, Kugel.", "typ": "einordnen", "felder": [{"t": "chemische Energie"}, {"t": "Lageenergie"}, {"t": "Bewegungsenergie"}], "karten": [["Holzscheit", "chemische Energie"], ["Schnee oben am Hang", "Lageenergie"], ["Wind", "Bewegungsenergie"], ["voller Akku", "chemische Energie"], ["Radfahrerin am Gipfel", "Lageenergie"], ["rollende Kugel", "Bewegungsenergie"]]},
+{"id": "po-energie-pk-trampolin-tab", "m": 1, "th": "Energie", "ti": "Flummi", "text": "Ein Flummi hat vor dem Fallen 2 J Lageenergie. Bei jedem Aufprall geht die Hälfte der mechanischen Energie in Wärme über.", "hint": "Immer halbieren. Die Summe bleibt 2 J.", "lsg": "Mechanisch 1 J; 0,5 J; 0,25 J. Wärme: der Rest auf 2 J.", "typ": "tabelle", "tab": [["nach Aufprall Nr.", "mechanisch in J", "Wärme in J"], ["1", "?1", "?1"], ["2", "?0,5", "?1,5"], ["3", "?0,25", "?1,75"]], "gen": [0.02, 0.02, 0.01, 0.03, 0.005, 0.035], "fol": {}, "fe": {}},
+{"id": "po-energie-pk-kosten", "m": 1, "th": "Energie", "ti": "Der alte Kühlschrank", "text": "Ein alter Kühlschrank braucht im Mittel {P} W, ein neuer 10 W. Wie viele kWh spart der neue in einem Jahr (rund 8800 Stunden)?", "hint": "Unterschied der Leistungen mal Zeit.", "lsg": "ΔP = {P} W − 10 W = {=P-10} W. {=P-10} W · 8800 h = {=(P-10)*8800} Wh = {=ERG} kWh.", "vars": {"P": {"w": [30, 35, 40, 50]}}, "f": "(P-10)*8800*3600", "u": "J", "err": [["P*8800*3600", "Das ist der ganze Bedarf des alten. Gesucht ist der Unterschied."]], "ziel": "kWh"},
+{"id": "po-energie-pk-waage-mc", "m": 1, "th": "Energie", "ti": "Wer braucht mehr?", "text": "Was entwertet in einer Woche am meisten Energie?", "hint": "Wasser erwärmen braucht sehr viel Energie.", "lsg": "10 Minuten duschen sind rund 3 kWh, in der Woche rund 20 kWh. Lampe 1,7 kWh, Laptop 0,8 kWh, Handy 0,1 kWh.", "typ": "mc", "opts": ["jeden Tag 10 Minuten heiß duschen", "eine LED-Lampe (10 W), die die ganze Woche brennt", "jeden Tag das Handy laden", "jeden Tag 4 Stunden Laptop (30 W)"], "fb": ["", "10 W · 168 h sind nur 1,7 kWh.", "Ein Handyakku fasst etwa 0,015 kWh.", "30 W · 28 h sind nicht einmal 1 kWh."]},
+{"id": "po-energie-pk-uh-tab", "m": 1, "th": "Energie", "ti": "Ein Haushalt im Jahr", "text": "Eine Familie braucht im Jahr 20 000 kWh. Ergänze.", "hint": "1 % sind 200 kWh.", "lsg": "11 000 : 200 = 55 %. 30 % sind 6000 kWh, 15 % sind 3000 kWh. Am meisten bringt es, beim Heizen und Fahren anzusetzen.", "typ": "tabelle", "tab": [["wofür", "kWh", "Anteil in %"], ["Heizung und Warmwasser", "11000", "?55"], ["Auto", "?6000", "30"], ["Strom für Geräte und Licht", "?3000", "15"]], "gen": [1.1, 120.0, 60.0], "fol": {}, "fe": {}},
+{"id": "po-energie-pk-perpetuum-mc", "m": 1, "th": "Energie", "ti": "Das Rad, das nie stehen bleibt", "text": "Im Internet wird ein Rad verkauft, das angeblich ohne Antrieb ewig läuft und dabei noch eine Lampe betreibt. Was ist der beste Einwand?", "hint": "Was geht hinaus, was kommt herein?", "lsg": "Licht und Reibungswärme gehen dauernd hinaus. Ohne Zufuhr muss die Energie des Rades abnehmen, es bleibt stehen.", "typ": "mc", "opts": ["Die Lampe gibt ständig Energie ab, und es kommt keine nach. Das widerspricht der Energieerhaltung.", "Das Rad ist sicher zu teuer.", "Lampen brauchen Gleichstrom.", "So etwas darf man in Österreich nicht verkaufen."], "fb": ["", "Der Preis sagt nichts darüber, ob es geht.", "Die Stromart ist nicht das Problem.", "Ein Verbot wäre kein physikalisches Argument."]},
+{"id": "po-kraftwerke-eta-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Kraftwerke vergleichen", "text": "Ergänze die Tabelle.", "hint": "Wirkungsgrad = heraus : hinein.", "lsg": "300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.", "typ": "tabelle", "tab": [["Kraftwerk", "hinein", "heraus", "Wirkungsgrad in %"], ["Gas", "500 MJ", "300 MJ", "?60"], ["Wasser", "200 MJ", "180 MJ", "?90"], ["Kohle, Werte in MJ", "1000", "?400", "40"]], "gen": [1.2, 1.8, 8.0], "fol": {}, "fe": {}},
+{"id": "po-kraftwerke-dreh-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Der Außenseiter", "text": "Welches Kraftwerk kommt ohne Generator aus?", "hint": "Wo dreht sich nichts?", "lsg": "In der Solarzelle setzt Licht direkt Elektronen in Bewegung.", "typ": "mc", "opts": ["Photovoltaikanlage", "Windpark", "Gaskraftwerk", "Gezeitenkraftwerk"], "fb": ["", "Im Windrad sitzt der Generator in der Gondel.", "Dort treibt heißes Gas eine Turbine mit Generator.", "Dort dreht strömendes Meerwasser eine Turbine."]},
+{"id": "po-kraftwerke-netz-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Mittag und Abend", "text": "In einer Gemeinde wird gemessen. Was muss der Speicher leisten? Laden positiv, Entladen negativ.", "hint": "Speicher = Erzeugung − Bedarf.", "lsg": "9 − 5 = 4 MW laden, um 16 Uhr nichts, 2 − 7 = −5 MW: entladen.", "typ": "tabelle", "tab": [["Uhrzeit", "Erzeugung in MW", "Bedarf in MW", "Speicher in MW"], ["12 Uhr", "9", "5", "?4"], ["16 Uhr", "6", "6", "?0"], ["20 Uhr", "2", "7", "?-5"]], "gen": [0.1, 0.1, 0.1], "fol": {}, "fe": {"2": [["5", "Der Betrag stimmt, aber der Speicher gibt ab: Vorzeichen minus."]]}},
+{"id": "po-kraftwerke-krit-ein", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Pro oder kontra Windpark?", "text": "In deiner Gemeinde ist ein Windpark geplant. Sortiere die Sätze.", "hint": "Ein Sachargument kann man überprüfen.", "lsg": "Dafür: kein CO₂, Winterstrom. Dagegen: Vögel, Flaute. Die anderen zwei sagen nichts über den Windpark.", "typ": "einordnen", "felder": [{"t": "spricht dafür"}, {"t": "spricht dagegen"}, {"t": "kein Sachargument"}], "karten": [["Er liefert Strom ohne CO₂ im Betrieb.", "spricht dafür"], ["Er liefert auch im Winter, wenn die Sonne schwach ist.", "spricht dafür"], ["Die Räder stören seltene Vögel.", "spricht dagegen"], ["Bei Flaute braucht es Ersatz.", "spricht dagegen"], ["Mein Onkel mag den Bürgermeister nicht.", "kein Sachargument"], ["Alle vernünftigen Leute sind dafür.", "kein Sachargument"]]},
+{"id": "po-kraftwerke-st-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Zu viel Sonne", "text": "An einem Sonntag im Mai liefern die Solaranlagen mittags mehr, als gebraucht wird. Was ist sinnvoll?", "hint": "Wohin mit Energie, die man am Abend braucht?", "lsg": "Pumpspeicher nehmen den Überschuss auf und geben rund 80 % später zurück.", "typ": "mc", "opts": ["Wasser in die Speicherseen hinaufpumpen", "Gaskraftwerke zusätzlich einschalten", "nichts, das Netz speichert den Überschuss in den Leitungen", "die Spannung in den Haushalten verdoppeln"], "fb": ["", "Dann wird der Überschuss noch größer.", "Leitungen können keine Energie speichern.", "Das würde alle Geräte zerstören."]},
+{"id": "po-kraftwerke-st-zuord", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Was passt?", "text": "Ordne zu.", "hint": "Wo steckt die Energie?", "lsg": "Pumpspeicher: Lageenergie. Akku: chemisch. Gas: schnell regelbar, aber CO₂. Photovoltaik: keine Turbine.", "typ": "zuord", "paare": [["Pumpspeicher", "Lageenergie von Wasser"], ["Akku", "chemische Energie"], ["Gaskraftwerk", "springt schnell ein, stößt CO₂ aus"], ["Photovoltaik", "ohne Turbine"]]},
+{"id": "po-kraftwerke-pk-kraft-zuord", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Was treibt an?", "text": "Ordne jedem Kraftwerk seinen Antrieb zu.", "hint": "Lies die Namen genau.", "lsg": "Laufkraftwerk: Fluss. Speicher: großer Höhenunterschied. Biomasse: Holzfeuer. Geothermie: Erdwärme.", "typ": "zuord", "paare": [["Laufkraftwerk", "Fluss"], ["Speicherkraftwerk", "Wasser aus großer Höhe"], ["Biomassekraftwerk", "Dampf aus der Holzfeuerung"], ["Geothermiekraftwerk", "Dampf oder heißes Wasser aus der Erde"]]},
+{"id": "po-kraftwerke-pk-wind-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Doppelter Wind", "text": "Die Leistung des Windes wächst mit der dritten Potenz der Geschwindigkeit. Wie viel mehr Leistung steckt in Wind mit 10 m/s als in Wind mit 5 m/s?", "hint": "Zweimal so schnell: 2 · 2 · 2.", "lsg": "2³ = 8. Darum sucht man windige Standorte und baut hohe Türme.", "typ": "mc", "opts": ["8-mal so viel", "2-mal so viel", "4-mal so viel", "gleich viel"], "fb": ["", "So wäre es, wenn die Leistung mit v wachsen würde.", "So wäre es bei v².", "Mehr Wind bringt immer mehr Leistung, bis das Rad abschaltet."]},
+{"id": "po-kraftwerke-pk-dorf-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Versorgung eines Dorfs", "text": "Ein Haushalt braucht im Jahr 4000 kWh.", "hint": "Durch 4000 kWh teilen.", "lsg": "500, 3000 und 2 Haushalte. Beim Dach kommt der Strom aber vor allem im Sommer.", "typ": "tabelle", "tab": [["", "Strom im Jahr", "versorgt Haushalte"], ["Kleinwasserkraftwerk", "2 000 000 kWh", "?500"], ["Windrad", "12 000 000 kWh", "?3000"], ["PV-Anlage am Dach", "8000 kWh", "?2"]], "gen": [10.0, 60.0, 0.04], "fol": {}, "fe": {}},
+{"id": "po-kraftwerke-pk-pump", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Pumpspeicher", "text": "Ein Pumpspeicher hat einen Wirkungsgrad von 80 %. Mittags werden {E} kWh hineingesteckt. Wie viel kommt abends zurück?", "hint": "80 % von {E} kWh.", "lsg": "0,8 · {E} kWh = {=ERG} kWh. Der Rest ist Wärme in Pumpe, Rohr und Turbine.", "vars": {"E": {"w": [500, 2000, 5000]}}, "f": "E*0.8*3.6e6", "u": "J", "err": [["E*0.2*3.6e6", "Das ist der Anteil, der verloren geht."], ["E/0.8*3.6e6", "Es kann nicht mehr herauskommen, als man hineinsteckt."]], "ziel": "kWh"},
+{"id": "po-kraftwerke-pk-dunkel-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Dunkelflaute", "text": "Im Jänner scheint eine Woche lang keine Sonne, und es ist windstill. Welche Lösung hilft am ehesten die ganze Woche?", "hint": "Wie viele Stunden hat eine Woche, und welcher Speicher reicht so lang?", "lsg": "Große Speicherseen, regelbare Kraftwerke und der europäische Verbund überbrücken längere Flauten.", "typ": "mc", "opts": ["Wasser aus großen Speicherseen, Gas oder Strom aus Nachbarländern", "die Akkus der Haushalte", "zusätzliche Solaranlagen", "den Strom in den Hochspannungsleitungen verwenden"], "fb": ["", "Hausakkus reichen für einen Tag, nicht für eine Woche.", "Ohne Sonne helfen auch viele Anlagen wenig.", "Leitungen speichern keine Energie."]},
+{"id": "po-kraftwerke-pk-kriterien-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Was sagt die Zahl?", "text": "„Solarzellen haben nur 22 % Wirkungsgrad, Kohlekraftwerke 40 %. Also ist Kohle besser.“ Was ist an dem Argument faul?", "hint": "Was kostet das, was nicht genutzt wird?", "lsg": "Bei der Kohle bedeutet jeder ungenutzte Teil verbrannte Kohle und CO₂. Ungenutztes Sonnenlicht schadet niemandem.", "typ": "mc", "opts": ["Wirkungsgrade sagen nichts über CO₂ und Brennstoff: Sonnenlicht ist gratis und geht nicht aus.", "Die Zahlen stimmen nicht, Solarzellen schaffen 90 %.", "Wirkungsgrade darf man nie vergleichen.", "Nichts, das Argument ist vollständig."], "fb": ["", "22 % ist ein realistischer Wert für heutige Module.", "Man darf schon, aber man muss wissen, was verglichen wird.", "Es lässt Klima, Brennstoff und Kosten weg."]},
+{"id": "po-pv-mittel-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Messreihe am Balkon", "text": "Fünf Messungen in W: 98, 104, 101, 95, 102. Werte sie aus.", "hint": "Summe durch 5. Dann den Wert suchen, der am weitesten weg ist.", "lsg": "Summe 500, Mittelwert 100 W. Am weitesten weg ist 95 W, also ± 5 W: 95 W bis 105 W.", "typ": "tabelle", "tab": [["", "Wert in W"], ["Mittelwert", "?100"], ["größte Abweichung", "?5"], ["kleinster vermuteter Wert", "?95"], ["größter vermuteter Wert", "?105"]], "gen": [0.5, 0.3, 0.5, 0.5], "fol": {}, "fe": {}},
+{"id": "po-pv-modell-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Passt das Modell?", "text": "Das Modell sagt 120 W voraus. Welche Messung widerspricht dem Modell?", "hint": "Liegt 120 W im Bereich?", "lsg": "108 + 4 = 112 W, da ist 120 W nicht dabei. Messung und Modell passen nicht zusammen.", "typ": "mc", "opts": ["(108 ± 4) W", "(117 ± 5) W", "(122 ± 3) W", "(126 ± 8) W"], "fb": ["", "Der Bereich geht bis 122 W, 120 W liegt drin.", "Der Bereich beginnt bei 119 W.", "Der Bereich beginnt bei 118 W."]},
+{"id": "po-pv-genauer-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Genauer messen", "text": "Was macht das Ergebnis bei einer streuenden Messung verlässlicher?", "hint": "Zufällige Abweichungen gehen nach oben und unten.", "lsg": "Beim Mitteln heben sich zufällige Abweichungen zum Teil auf.", "typ": "mc", "opts": ["öfter messen und den Mittelwert nehmen", "nur den größten Wert nehmen", "mehr Kommastellen aufschreiben", "unpassende Werte stillschweigend weglassen"], "fb": ["", "Der größte Wert ist meist ein Ausreißer.", "Kommastellen machen eine Messung nicht genauer.", "Das verfälscht das Ergebnis. Ausreißer muss man begründen."]},
+{"id": "po-pv-ertrag-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Was bringt das Dach?", "text": "Rechne mit 1000 kWh je kW im Jahr bei bester Ausrichtung.", "hint": "Zuerst mal 1000, dann den Prozentsatz nehmen.", "lsg": "6000 kWh, 0,8 · 5000 = 4000 kWh, 0,7 · 1000 = 700 kWh.", "typ": "tabelle", "tab": [["Dach", "Leistung", "Ertrag im Jahr in kWh"], ["Süden", "6 kW", "?6000"], ["Osten (80 %)", "5 kW", "?4000"], ["senkrecht nach Süden (70 %)", "1 kW", "?700"]], "gen": [120.0, 80.0, 14.0], "fol": {}, "fe": {}},
+{"id": "po-pv-osten-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Ost und West", "text": "Auf einem Büro liegen die Module zur Hälfte nach Osten und zur Hälfte nach Westen. Im Jahr bringt das weniger als Süden. Warum kann es trotzdem klug sein?", "hint": "Wann arbeitet das Büro?", "lsg": "Man verbraucht mehr Strom selbst, statt mittags einen hohen Überschuss ins Netz zu schicken.", "typ": "mc", "opts": ["Der Strom kommt gleichmäßiger über den Tag verteilt, auch am Morgen und am Nachmittag.", "Im Osten ist die Sonne stärker.", "Die Module werden dort nicht schmutzig.", "Es ist nie klug."], "fb": ["", "Die Sonne ist überall gleich stark, nur der Winkel ist anders.", "Schmutz trifft alle Dächer.", "Entscheidend ist auch, wann man den Strom braucht."]},
+{"id": "po-pv-st-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Abends", "text": "Warum liefert ein flaches Modul am Abend fast nichts, obwohl die Sonne noch scheint?", "hint": "Denk an den Winkel.", "lsg": "Schräger Einfall: weniger Licht je Quadratmeter. Dazu schluckt und streut die Luft mehr.", "typ": "mc", "opts": ["Das Licht trifft sehr schräg auf, und es hat einen langen Weg durch die Luft hinter sich.", "Das Modul ist müde und muss abkühlen.", "Abends ist das Licht kein richtiges Licht mehr.", "Abends ist die Erde weiter von der Sonne weg."], "fb": ["", "Kühle Module arbeiten sogar besser.", "Rotes Licht ist auch Licht und macht Elektronen frei.", "Der Abstand ändert sich an einem Tag praktisch nicht."]},
+{"id": "po-pv-st-mess-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Zwei Gruppen", "text": "Gruppe 1 misst (50 ± 2) mA, Gruppe 2 misst (53 ± 3) mA. Was kann man sagen?", "hint": "Schreib beide Bereiche auf.", "lsg": "48 bis 52 mA und 50 bis 56 mA überlappen zwischen 50 und 52 mA.", "typ": "mc", "opts": ["Die Ergebnisse sind vereinbar, die Bereiche überlappen.", "Gruppe 2 hat falsch gemessen.", "Der wahre Wert ist sicher 51,5 mA.", "Man kann gar nichts sagen."], "fb": ["", "Dafür gibt es keinen Hinweis.", "Sicher ist das nicht, es gibt nur einen wahrscheinlichen Bereich.", "Doch: Man kann die Bereiche vergleichen."]},
+{"id": "po-pv-pk-zelle-luecke", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "So arbeitet die Solarzelle", "text": "Trifft {{Licht|Wärme|Wind}} auf das Silizium, werden {{Elektronen|Protonen|Neutronen}} frei. Es entsteht {{Gleichspannung|Wechselspannung}}, die der {{Wechselrichter|Generator|Transformator}} für das Hausnetz umwandelt.", "hint": "Wärme allein reicht nicht.", "lsg": "Licht macht Elektronen frei, es entsteht Gleichspannung, der Wechselrichter macht Wechselspannung daraus.", "typ": "luecke"},
+{"id": "po-pv-pk-reihe-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Zellen hintereinander", "text": "Jede Zelle liefert 0,6 V.", "hint": "In Serie addieren sich die Spannungen.", "lsg": "10 · 0,6 = 6 V, 60 · 0,6 = 36 V, 60 : 0,6 = 100 Zellen.", "typ": "tabelle", "tab": [["Zellen in Serie", "Spannung in V"], ["1", "0,6"], ["10", "?6"], ["60", "?36"], ["?100", "60"]], "gen": [0.12, 0.72, 2.0], "fol": {}, "fe": {}},
+{"id": "po-pv-pk-auswertung-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Messung bei 60°", "text": "Vier Messwerte in mA: 41, 39, 43, 37. Bei 0° waren es 82 mA.", "hint": "Mittelwert: Summe 160 durch 4.", "lsg": "Mittel 40 mA, größte Abweichung 3 mA. Das Modell sagt 41 mA, das liegt im Bereich 37 bis 43 mA: Es passt.", "typ": "tabelle", "tab": [["", "Wert in mA"], ["Mittelwert", "?40"], ["größte Abweichung", "?3"], ["Vorhersage des Modells (halb so viel wie bei 0°)", "?41"]], "gen": [0.4, 0.2, 0.4], "fol": {}, "fe": {}},
+{"id": "po-pv-pk-hitze-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Hitzetag", "text": "Ein Modul liefert bei 25 °C 400 W. In der Julihitze wird es 65 °C heiß. Je 10 °C mehr fällt die Leistung um rund 4 %. Was ist zu erwarten?", "hint": "40 °C mehr: viermal 4 %.", "lsg": "16 % von 400 W sind 64 W, es bleiben rund 336 W, also etwa 340 W.", "typ": "mc", "opts": ["rund 340 W", "rund 400 W", "rund 460 W", "rund 240 W"], "fb": ["", "40 °C mehr machen etwas aus.", "Wärmer heißt hier weniger, nicht mehr.", "Das wären 40 % weniger. Gerechnet sind es viermal 4 %."]},
+{"id": "po-pv-pk-fehlerart-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Immer zu wenig", "text": "Das Messgerät zeigt bei jeder Messung 3 W zu wenig. Hilft öfter messen?", "hint": "Gehen die Abweichungen in beide Richtungen?", "lsg": "Das ist ein systematischer Fehler. Er bleibt beim Mitteln erhalten.", "typ": "mc", "opts": ["Nein, alle Werte sind gleich verschoben, auch der Mittelwert. Man muss das Gerät prüfen.", "Ja, nach 100 Messungen ist der Fehler weg.", "Ja, wenn man den größten Wert nimmt.", "Nein, aber das ist egal, weil 3 W immer wenig sind."], "fb": ["", "Nur zufällige Abweichungen mitteln sich heraus.", "Auch der größte Wert ist um 3 W zu klein.", "Bei einem kleinen Modul mit 10 W wären 3 W sehr viel."]},
+{"id": "po-pv-pk-balkon-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Balkonkraftwerk", "text": "Ein Balkonmodul (0,8 kW) kostet 400 € und bringt 560 kWh im Jahr. Lea braucht davon die Hälfte selbst und spart je kWh 0,25 €. Nach wie vielen Jahren hat es sich ungefähr bezahlt gemacht?", "hint": "Zuerst: Wie viel spart sie in einem Jahr?", "lsg": "280 kWh · 0,25 € = 70 € im Jahr. 400 : 70 ergibt rund 5,7 Jahre. Mehr Eigenverbrauch verkürzt die Zeit.", "typ": "mc", "opts": ["nach knapp 6 Jahren", "nach knapp 3 Jahren", "nach 1 Jahr", "nie"], "fb": ["", "Dann müsste sie alles selbst verbrauchen.", "Im Jahr spart sie nur rund 70 €.", "400 € : 70 € im Jahr ist endlich."]},
+{"id": "po-mobil-luft-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Auf der Autobahn", "text": "Die Luft kostet bei 50 km/h rund 2 kWh auf 100 km.", "hint": "Doppeltes Tempo: 2 · 2. Dreifaches: 3 · 3.", "lsg": "Faktor 4 und 9, also 8 kWh und 18 kWh.", "typ": "tabelle", "tab": [["Tempo", "Faktor", "Luft in kWh je 100 km"], ["50 km/h", "1", "2"], ["100 km/h", "?4", "?8"], ["150 km/h", "?9", "?18"]], "gen": [0.08, 0.16, 0.18, 0.36], "fol": {}, "fe": {"0": [["2", "Das Tempo verdoppelt sich, die Kraft vervierfacht sich."]], "2": [["3", "Quadratisch: 3 · 3."]]}},
+{"id": "po-mobil-stau-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Stop and go", "text": "In der Stadt braucht ein Benzinauto oft mehr als am Land bei 80 km/h, ein E-Auto weniger. Warum?", "hint": "Was passiert bei jeder roten Ampel?", "lsg": "Rückgewinnung (Rekuperation): Der Motor arbeitet beim Bremsen als Generator.", "typ": "mc", "opts": ["Das E-Auto gewinnt beim Bremsen einen Teil der Bewegungsenergie zurück, das Benzinauto macht daraus Wärme.", "E-Autos sind leichter.", "In der Stadt ist die Luft dicker.", "Benzin verbrennt in der Stadt schlechter."], "fb": ["", "Sie sind durch den Akku meist schwerer.", "Die Luftdichte ist praktisch gleich.", "Entscheidend ist, was beim Bremsen geschieht."]},
+{"id": "po-mobil-argu-ein", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Gut begründet?", "text": "Jemand ist gegen Tempo 100 auf der Autobahn, jemand anderer dafür. Sortiere die Sätze.", "hint": "Kann man es messen oder nachrechnen?", "lsg": "Messbar: Luftwiderstand, Zeitunterschied. Wertungen: Zeit wichtiger, Freiheit. Falsch: Der Verbrauch steigt mit dem Tempo stark an.", "typ": "einordnen", "felder": [{"t": "überprüfbare Tatsache"}, {"t": "Wertung oder Meinung"}, {"t": "falsche Tatsache"}], "karten": [["Bei 130 km/h ist der Luftwiderstand fast 1,7-mal so groß wie bei 100 km/h.", "überprüfbare Tatsache"], ["Zeit ist wichtiger als Klimaschutz.", "Wertung oder Meinung"], ["Für 50 km braucht man bei 100 km/h rund 7 Minuten länger.", "überprüfbare Tatsache"], ["Schnell fahren gehört zur Freiheit.", "Wertung oder Meinung"], ["Ab 100 km/h spielt das Tempo beim Verbrauch keine Rolle mehr.", "falsche Tatsache"], ["Langsamer fahren braucht mehr Energie, weil man länger unterwegs ist.", "falsche Tatsache"]]},
+{"id": "po-mobil-reise-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Linz nach Wien", "text": "Die Strecke ist rund 190 km lang, rechne mit 200 km. Nimm die Werte je Person und km aus der Tabelle.", "hint": "Mal 200, dann durch 1000.", "lsg": "27 400 g = 27,4 kg, 8 kg, 0,6 kg. Die Bahn verursacht rund ein Fünfundvierzigstel.", "typ": "tabelle", "tab": [["", "g je km", "kg CO₂ je Person"], ["Auto allein", "137", "?27,4"], ["Linienbus", "40", "?8"], ["Bahn", "3", "?0,6"]], "gen": [0.548, 0.16, 0.012], "fol": {}, "fe": {}},
+{"id": "po-mobil-st-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Dachbox", "text": "Eine Dachbox bleibt das ganze Jahr leer am Auto. Wann schadet das am meisten?", "hint": "Womit wächst der Luftwiderstand?", "lsg": "Der Luftwiderstand wächst mit der Stirnfläche und mit dem Quadrat des Tempos.", "typ": "mc", "opts": ["bei schnellen Autobahnfahrten, weil die Stirnfläche größer ist", "im Stau", "beim Parken", "bei Fahrten mit 30 km/h im Ort"], "fb": ["", "Im Stau ist der Luftwiderstand klein.", "Da wirkt gar kein Luftwiderstand.", "Bei 30 km/h spielt die Luft kaum eine Rolle."]},
+{"id": "po-mobil-st-schluss-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Logik", "text": "„Ein E-Auto braucht bei der Herstellung mehr CO₂, also ist es schlechter fürs Klima.“ Was fehlt?", "hint": "Was kommt nach der Herstellung?", "lsg": "Beim Fahren spart das E-Auto viel mehr ein, als die Herstellung zusätzlich kostet.", "typ": "mc", "opts": ["der Vergleich über die ganze Lebensdauer, samt Fahren", "die Farbe des Autos", "nichts, der Schluss stimmt", "der Preis der Batterie"], "fb": ["", "Sie hat mit dem Klima nichts zu tun.", "Die Tatsache stimmt, der Schluss folgt aber nicht daraus.", "Der Preis sagt nichts über CO₂."]},
+{"id": "po-mobil-pk-hilft-zuord", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Was hilft wogegen?", "text": "Ordne zu.", "hint": "Was wird dadurch kleiner?", "lsg": "Form: Luft. Reifendruck: Rollen. Masse: Beschleunigen und Bergfahren. Rückgewinnung: Bremsen.", "typ": "zuord", "paare": [["Stromlinienform", "Luftwiderstand"], ["richtiger Reifendruck", "Rollwiderstand"], ["weniger Gepäck", "Energie beim Anfahren und bergauf"], ["Rückgewinnung", "Energieverlust beim Bremsen"]]},
+{"id": "po-mobil-pk-laden", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Wie weit?", "text": "Ein E-Auto hat {E} kWh im Akku und braucht 16 kWh auf 100 km. Wie weit kommt es?", "hint": "Wie oft passen 16 kWh in {E} kWh?", "lsg": "{E} : 16 = {=E/16}, also {=E/16} · 100 km = {=ERG} km.", "vars": {"E": {"w": [32, 48, 64, 80]}}, "f": "E/16*100000", "u": "m", "err": [["E*16*1000", "Teilen, nicht malnehmen."]], "ziel": "km"},
+{"id": "po-mobil-pk-mitfahren-tab", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Fahrgemeinschaft", "text": "Ein Auto verursacht 150 g CO₂ je km. Wie viel ist das je Person?", "hint": "Durch die Zahl der Personen teilen.", "lsg": "150, 75 und 30 g. Zu fünft ist das Auto besser als ein schwach besetzter Bus.", "typ": "tabelle", "tab": [["Personen im Auto", "g je Person und km"], ["1", "?150"], ["2", "?75"], ["5", "?30"]], "gen": [3.0, 1.5, 0.6], "fol": {}, "fe": {}},
+{"id": "po-mobil-pk-wasserstoff-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Wasserstoff im Auto", "text": "Aus 100 kWh Ökostrom kommen über Wasserstoff und Brennstoffzelle rund 30 kWh an die Räder, über einen Akku rund 75 kWh. Was folgt daraus?", "hint": "Vergleiche 75 und 30.", "lsg": "75 : 30 = 2,5. Darum setzt man Wasserstoff dort ein, wo Akkus nicht gehen.", "typ": "mc", "opts": ["Für dieselbe Strecke braucht man mit Wasserstoff mehr als doppelt so viel Strom.", "Wasserstoff ist eine unerschöpfliche Energiequelle.", "Beide Wege sind gleich gut.", "Wasserstoff ist nirgends sinnvoll."], "fb": ["", "Wasserstoff muss man erst mit Energie herstellen, er ist ein Speicher.", "30 und 75 sind nicht gleich.", "Für Stahlwerke, Schiffe oder lange Speicherung kann er sinnvoll sein."]},
+{"id": "po-mobil-pk-quelle-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Zahl ohne Quelle", "text": "Auf einem Plakat steht: „Dieses Auto fährt mit 0 g CO₂!“ Was fragst du zuerst?", "hint": "Wo endet die Rechnung?", "lsg": "Am Auspuff stimmt 0 g. Mit Strom und Herstellung sind es in Österreich rund 108 g je km.", "typ": "mc", "opts": ["Was ist mitgerechnet: nur der Auspuff oder auch Strom und Herstellung?", "Welche Farben gibt es?", "Wer hat das Plakat gedruckt?", "Ob CO₂ giftig ist."], "fb": ["", "Das hilft beim Prüfen nicht.", "Der Absender ist wichtig, aber die Druckerei nicht.", "Für die Zahl spielt das keine Rolle."]},
+{"id": "po-mobil-pk-rebound-mc", "m": 1, "th": "Energie und Nachhaltigkeit", "ti": "Sparsam und trotzdem mehr", "text": "Motoren wurden in 30 Jahren viel sparsamer, der Verbrauch des Autoverkehrs sank aber kaum. Welche Erklärung ist plausibel?", "hint": "Was hat sich außer dem Motor geändert?", "lsg": "So ein Effekt heißt Rebound: Die Ersparnis wird durch mehr Nutzung oder größere Geräte aufgefressen.", "typ": "mc", "opts": ["Autos wurden größer und schwerer, und es wird mehr gefahren.", "Benzin enthält heute weniger Energie.", "Die Erdanziehung ist gestiegen.", "Sparsame Motoren gibt es nur im Labor."], "fb": ["", "Der Energiegehalt ist fast gleich geblieben.", "Die ist konstant.", "Sie fahren überall auf den Straßen."]},
+{"id": "po-treibhaus-bilanz-tab", "m": 1, "th": "Klimaphysik", "ti": "Was kommt an?", "text": "Von der Sonne kommen im Mittel 340 W auf jeden Quadratmeter der Erde. 30 % davon werfen Wolken, Eis und helle Flächen zurück.", "hint": "30 % von 340. Im Gleichgewicht geht gleich viel hinaus, wie bleibt.", "lsg": "0,3 · 340 = 102 W, es bleiben 238 W. Genau so viel muss als Infrarot hinaus.", "typ": "tabelle", "tab": [["", "W je m²"], ["zurückgeworfen", "?102"], ["bleibt", "?238"], ["im Gleichgewicht ins Weltall abgestrahlt", "?238"]], "gen": [2.04, 4.76, 4.76], "fol": {}, "fe": {}},
+{"id": "po-treibhaus-mehr-mc", "m": 1, "th": "Klimaphysik", "ti": "Aus dem Gleichgewicht", "text": "Die Erde nimmt derzeit etwas mehr Energie auf, als sie abgibt. Was ist die Folge?", "hint": "Denk an den Topf auf der Herdplatte.", "lsg": "Der Überschuss wird gespeichert, zu rund 90 % im Meer. Darum steigt die Temperatur noch weiter.", "typ": "mc", "opts": ["Sie erwärmt sich, vor allem die Meere, bis wieder ein Gleichgewicht erreicht ist.", "Nichts, die Energie verschwindet.", "Sie kühlt ab.", "Die Sonne wird schwächer."], "fb": ["", "Energie bleibt erhalten.", "Es kommt mehr herein, als hinausgeht.", "Die Sonne weiß davon nichts."]},
+{"id": "po-treibhaus-effekt-luecke", "m": 1, "th": "Klimaphysik", "ti": "Schritt für Schritt", "text": "Die Sonne schickt vor allem {{sichtbares Licht|Infrarot|Schall}}. Der Boden nimmt es auf und gibt {{Infrarot|ultraviolettes Licht|Radioaktivität}} ab. Treibhausgase {{nehmen einen Teil davon auf|lassen alles durch|erzeugen neue Energie}} und strahlen {{in alle Richtungen|nur ins Weltall|nur nach Osten}} weiter.", "hint": "Herein kommt Licht, hinaus geht Wärmestrahlung.", "lsg": "Sichtbares Licht herein, Infrarot hinaus, Treibhausgase nehmen einen Teil auf und strahlen in alle Richtungen.", "typ": "luecke"},
+{"id": "po-treibhaus-ozon-mc", "m": 1, "th": "Klimaphysik", "ti": "Zwei verschiedene Probleme", "text": "„Der Klimawandel kommt vom Ozonloch.“ Was antwortest du?", "hint": "Welche Strahlung hält Ozon ab?", "lsg": "Ozonloch: mehr UV-Strahlung, verursacht durch FCKW. Klimawandel: mehr Treibhausgase, weniger Infrarot entkommt.", "typ": "mc", "opts": ["Das sind zwei verschiedene Dinge: Ozon schützt vor UV-Strahlung, der Klimawandel kommt vor allem von CO₂ und Methan.", "Stimmt, durch das Loch kommt Hitze herein.", "Stimmt, das CO₂ hat das Loch gemacht.", "Ozon gibt es gar nicht."], "fb": ["", "Durch weniger Ozon kommt mehr UV, das erwärmt die Erde kaum.", "Das Ozonloch haben FCKW verursacht.", "In rund 20 km Höhe gibt es eine Ozonschicht."]},
+{"id": "po-treibhaus-nacht-mc", "m": 1, "th": "Klimaphysik", "ti": "Klare Nacht", "text": "Warum kühlt es in klaren Nächten stärker ab als in bewölkten?", "hint": "Wolken wirken ähnlich wie Treibhausgase.", "lsg": "Ohne Wolken entkommt mehr Wärmestrahlung ins Weltall.", "typ": "mc", "opts": ["Wolken nehmen Infrarot auf und strahlen einen Teil zum Boden zurück.", "Bei klarem Himmel ist der Mond kalt.", "Wolken erzeugen Wärme durch Reibung.", "In klaren Nächten weht immer Wind."], "fb": ["", "Der Mond hat damit nichts zu tun.", "Nein, sie halten Strahlung zurück.", "Oft ist es gerade windstill."]},
+{"id": "po-treibhaus-st-mc", "m": 1, "th": "Klimaphysik", "ti": "Der Schlüssel", "text": "Warum halten Treibhausgase das Sonnenlicht nicht genauso auf wie die Strahlung der Erde?", "hint": "Was ist der Unterschied zwischen den beiden Strahlungen?", "lsg": "Es kommt auf die Wellenlänge an: sichtbares Licht geht durch, Infrarot wird teilweise aufgenommen.", "typ": "mc", "opts": ["Sonnenlicht ist vor allem sichtbares Licht, und dafür sind sie durchsichtig. Die Erde strahlt Infrarot.", "Das Sonnenlicht ist schneller.", "Sie lassen nur Strahlung von oben nach unten durch.", "Sonnenlicht enthält keine Energie."], "fb": ["", "Licht und Infrarot sind gleich schnell.", "Die Richtung spielt keine Rolle, nur die Wellenlänge.", "Doch, es ist die Energiequelle der Erde."]},
+{"id": "po-treibhaus-st-zuord", "m": 1, "th": "Klimaphysik", "ti": "Planeten", "text": "Ordne zu.", "hint": "Viel Treibhausgas: heiß.", "lsg": "Venus 460 °C, Erde 15 °C, ohne Treibhausgase −18 °C, Mars −60 °C.", "typ": "zuord", "paare": [["Venus, 96 % CO₂, sehr dicke Luft", "rund 460 °C"], ["Erde", "rund 15 °C"], ["Mars, sehr dünne Luft", "rund −60 °C"], ["Erde ohne Treibhausgase", "rund −18 °C"]]},
+{"id": "po-treibhaus-pk-strahlung-ein", "m": 1, "th": "Klimaphysik", "ti": "Sichtbar oder Infrarot?", "text": "Welche Strahlung ist hier gemeint?", "hint": "Sehr heiß: sichtbar.", "lsg": "Sonne und Lichtbogen sind Tausende Grad heiß: sichtbar. Wand, Hand und Boden: Infrarot.", "typ": "einordnen", "felder": [{"t": "vor allem sichtbares Licht"}, {"t": "vor allem Infrarot"}], "karten": [["Licht der Sonne", "vor allem sichtbares Licht"], ["Strahlung einer Hauswand", "vor allem Infrarot"], ["Strahlung deiner Hand", "vor allem Infrarot"], ["Lichtbogen beim Schweißen", "vor allem sichtbares Licht"], ["Strahlung des Erdbodens", "vor allem Infrarot"]]},
+{"id": "po-treibhaus-pk-albedo-tab", "m": 1, "th": "Klimaphysik", "ti": "Weniger Eis", "text": "Zustrahlung 340 W je m². Wie viel bleibt?", "hint": "Bleibt: 70 %, 71 %, 60 % von 340.", "lsg": "238 W; 241,4 W; 204 W. Schon 1 % weniger Rückstrahlung bringt 3,4 W je m² mehr, das ist viel.", "typ": "tabelle", "tab": [["zurückgeworfen", "bleibt in W je m²"], ["30 %", "?238"], ["29 %", "?241,4"], ["40 %", "?204"]], "gen": [1, 0.5, 1], "fol": {}, "fe": {}},
+{"id": "po-treibhaus-pk-ausgleich-mc", "m": 1, "th": "Klimaphysik", "ti": "Nie wieder Ruhe?", "text": "Der CO₂-Gehalt wird erhöht und bleibt dann gleich. Was macht die Temperatur?", "hint": "Denk an den Topf.", "lsg": "Neues Gleichgewicht auf höherem Niveau, verzögert durch die Meere.", "typ": "mc", "opts": ["Sie steigt und nähert sich einem neuen, höheren Wert.", "Sie steigt ohne Ende.", "Sie springt sofort auf den neuen Wert.", "Sie sinkt, weil mehr abgestrahlt wird."], "fb": ["", "Eine wärmere Erde strahlt mehr ab, es stellt sich ein Gleichgewicht ein.", "Die Meere brauchen Jahrzehnte, um warm zu werden.", "Mehr abgestrahlt wird erst, weil es wärmer ist."]},
+{"id": "po-treibhaus-pk-kamera-mc", "m": 1, "th": "Klimaphysik", "ti": "Blick durch CO₂", "text": "Im Labor steht eine Kerze hinter einem Rohr. Eine Wärmebildkamera sieht sie. Dann füllt man CO₂ ins Rohr, und das Bild der Kerze wird dunkel. Mit dem Auge sieht man die Kerze weiterhin. Was zeigt der Versuch?", "hint": "Vergleiche, was Auge und Kamera sehen.", "lsg": "Genau diese Eigenschaft macht CO₂ zum Treibhausgas.", "typ": "mc", "opts": ["CO₂ ist für sichtbares Licht durchsichtig, nimmt aber Infrarot auf.", "CO₂ hat die Kerze gelöscht.", "CO₂ ist schwarz.", "Die Kamera ist kaputt."], "fb": ["", "Mit dem Auge sieht man sie ja noch brennen.", "Dann würde auch das Auge nichts sehen.", "Ohne CO₂ funktioniert sie wieder."]},
+{"id": "po-treibhaus-pk-wasser-mc", "m": 1, "th": "Klimaphysik", "ti": "Wasserdampf", "text": "„Wasserdampf ist das stärkste Treibhausgas, also ist CO₂ egal.“ Was ist der Denkfehler?", "hint": "Was passiert mit warmer Luft über dem Meer?", "lsg": "Wärmere Luft kann mehr Wasserdampf enthalten. So verstärkt er die Erwärmung durch CO₂.", "typ": "mc", "opts": ["Wie viel Wasserdampf in der Luft ist, hängt von der Temperatur ab. CO₂ gibt den Anstoß, der Wasserdampf verstärkt ihn.", "Wasserdampf ist gar kein Treibhausgas.", "Es gibt keinen Denkfehler.", "Wasserdampf kühlt die Erde immer."], "fb": ["", "Doch, er trägt sogar am meisten bei.", "Der erste Teil stimmt, der Schluss nicht.", "Wolken können kühlen, Dampf erwärmt."]},
+{"id": "po-treibhaus-pk-ppm", "m": 1, "th": "Klimaphysik", "ti": "Teilchen je Million", "text": "In der Luft sind 424 ppm CO₂. Wie viele CO₂-Teilchen sind in {n} Millionen Luftteilchen?", "hint": "424 in jeder Million.", "lsg": "{n} · 424 = {=ERG}.", "vars": {"n": {"w": [2, 5, 10]}}, "f": "n*424", "u": "", "err": [["n*424/1000", "ppm heißt je Million, nicht je Tausend."]]},
+{"id": "po-klima-art-ein", "m": 1, "th": "Klimaphysik", "ti": "Verstärkt oder bremst?", "text": "Was für eine Rückkopplung ist das?", "hint": "Wird die Ursache durch die Folge größer oder kleiner?", "lsg": "Verstärkt: Gerücht, Schnee, Waldbrand. Bremst: Thermostat, Schwitzen.", "typ": "einordnen", "felder": [{"t": "verstärkt"}, {"t": "bremst"}], "karten": [["Ein Thermostat schaltet die Heizung ab, wenn es warm ist.", "bremst"], ["Ein Gerücht wird weitererzählt, immer mehr Leute erzählen es.", "verstärkt"], ["Schnee schmilzt, der dunkle Boden wird wärmer.", "verstärkt"], ["Wer schwitzt, kühlt ab.", "bremst"], ["Ein Waldbrand trocknet das Holz daneben.", "verstärkt"]]},
+{"id": "po-klima-runden-tab", "m": 1, "th": "Klimaphysik", "ti": "Runde für Runde", "text": "Eine Erwärmung von 1,2 °C wird durch eine Rückkopplung in jeder Runde um die Hälfte der letzten Runde ergänzt.", "hint": "Immer halbieren und dazuzählen.", "lsg": "0,6; 0,3; 0,15. Summen 1,8; 2,1; 2,25. Am Ende nähert sie sich 2,4 °C.", "typ": "tabelle", "tab": [["Runde", "kommt dazu in °C", "Summe in °C"], ["Anfang", "1,2", "1,2"], ["1", "?0,6", "?1,8"], ["2", "?0,3", "?2,1"], ["3", "?0,15", "?2,25"]], "gen": [0.012, 0.036, 0.006, 0.042, 0.003, 0.045], "fol": {}, "fe": {}},
+{"id": "po-klima-wetter-mc", "m": 1, "th": "Klimaphysik", "ti": "Kalter Winter", "text": "„Heuer war es im Jänner eiskalt. Also gibt es keinen Klimawandel.“ Was stimmt daran nicht?", "hint": "Ein Wurf oder tausend Würfe?", "lsg": "Kalte Wochen gibt es weiterhin, sie werden nur seltener.", "typ": "mc", "opts": ["Ein einzelner Monat ist Wetter. Klima ist das Mittel über Jahrzehnte.", "Im Jänner misst man nie.", "Klimawandel gibt es nur im Sommer.", "Nichts, das ist ein Beweis."], "fb": ["", "Gemessen wird immer.", "Auch die Winter werden im Mittel wärmer.", "Ein Einzelfall beweist nichts."]},
+{"id": "po-klima-test-mc", "m": 1, "th": "Klimaphysik", "ti": "Modell prüfen", "text": "Wie prüft man am besten, ob ein Klimamodell brauchbar ist?", "hint": "Für welche Zeit kennt man die Messwerte schon?", "lsg": "Passt die Rechnung für 1900 bis heute, vertraut man ihr auch für die nächsten Jahrzehnte eher.", "typ": "mc", "opts": ["Man lässt es 1900 starten und vergleicht die Rechnung mit den Messungen bis heute.", "Man wartet bis 2100.", "Man stimmt darüber ab.", "Man nimmt das Modell mit dem schlimmsten Ergebnis."], "fb": ["", "Dann ist es zum Handeln zu spät.", "Über Messwerte kann man nicht abstimmen.", "Ob ein Ergebnis schlimm ist, sagt nichts über seine Güte."]},
+{"id": "po-klima-st-luecke", "m": 1, "th": "Klimaphysik", "ti": "Rückkopplung", "text": "Schmilzt helles Eis, wird {{mehr|weniger|gleich viel}} Sonnenlicht aufgenommen. Das ist eine {{positive|negative}} Rückkopplung, sie {{verstärkt|bremst}} die Erwärmung. Dass eine wärmere Erde mehr abstrahlt, {{bremst|verstärkt}} die Erwärmung.", "hint": "Positiv heißt verstärkend.", "lsg": "Mehr Licht aufgenommen, positiv, verstärkt. Die stärkere Abstrahlung bremst.", "typ": "luecke"},
+{"id": "po-klima-st-mc", "m": 1, "th": "Klimaphysik", "ti": "Was heißt das?", "text": "Ein Bericht sagt: „Im mittleren Szenario 2,7 °C bis 2100.“ Was bedeutet das?", "hint": "Wenn … dann …", "lsg": "Ein Szenario beschreibt die Folgen einer Annahme.", "typ": "mc", "opts": ["Wenn die Emissionen so verlaufen wie angenommen, sind rund 2,7 °C zu erwarten.", "Es wird sicher genau 2,7 °C wärmer.", "Jeder Tag wird um 2,7 °C wärmer als heute.", "Es ist geraten."], "fb": ["", "Ein Szenario hat eine Bedingung und eine Bandbreite.", "Es geht um das Mittel der ganzen Erde, verglichen mit 1850 bis 1900.", "Dahinter stecken physikalische Modelle."]},
+{"id": "po-klima-pk-kreise-zuord", "m": 1, "th": "Klimaphysik", "ti": "Ursache und Folge", "text": "Was folgt direkt?", "hint": "Nur der nächste Schritt.", "lsg": "Permafrost: Methan. Warme Luft: Wasserdampf. Schnee weg: dunkler. Brand: CO₂.", "typ": "zuord", "paare": [["Permafrost taut", "Methan entweicht"], ["Luft wird wärmer", "mehr Wasserdampf in der Luft"], ["Schnee schmilzt", "Boden wird dunkler"], ["Wald brennt", "CO₂ wird frei"]]},
+{"id": "po-klima-pk-mittel-tab", "m": 1, "th": "Klimaphysik", "ti": "Ein Jahrzehnt", "text": "Mitteltemperaturen eines Orts: früher im Schnitt 9,0 °C. Die letzten fünf Jahre: 10,2 °C, 9,8 °C, 11,0 °C, 10,6 °C, 10,9 °C.", "hint": "Summe 52,5.", "lsg": "52,5 : 5 = 10,5 °C, also 1,5 °C mehr. Die Jahre schwanken um 1,2 °C: Ein Jahr allein sagt wenig.", "typ": "tabelle", "tab": [["", "°C"], ["Mittel der fünf Jahre", "?10,5"], ["wärmer als früher um", "?1,5"], ["Unterschied zwischen wärmstem und kühlstem Jahr", "?1,2"]], "gen": [0.1, 0.1, 0.1], "fol": {}, "fe": {}},
+{"id": "po-klima-pk-vulkan-mc", "m": 1, "th": "Klimaphysik", "ti": "Der Ausbruch", "text": "1991 brach der Pinatubo aus. Modelle sagten eine Abkühlung um etwa 0,5 °C für ein bis zwei Jahre voraus, weil feine Tröpfchen Sonnenlicht abhalten. Genau das wurde danach gemessen. Was zeigt das?", "hint": "Was macht eine gute Vorhersage aus?", "lsg": "Sie wurde vor der Messung gemacht und hätte auch scheitern können.", "typ": "mc", "opts": ["Die Modelle haben eine Vorhersage bestanden, das stärkt das Vertrauen in sie.", "Vulkane lösen das Klimaproblem.", "Modelle stimmen immer.", "Der Klimawandel kommt von Vulkanen."], "fb": ["", "Nach zwei Jahren war der Effekt vorbei.", "Eine bestandene Prüfung heißt nicht „immer richtig“.", "Der Ausbruch hat gekühlt, nicht gewärmt."]},
+{"id": "po-klima-pk-kaestchen-mc", "m": 1, "th": "Klimaphysik", "ti": "Kleinere Kästchen", "text": "Warum rechnet man Klimamodelle nicht einfach mit Kästchen von 1 m Größe?", "hint": "Wie viele Kubikmeter Luft gibt es?", "lsg": "Halb so große Kästchen heißt schon achtmal so viele und dazu kürzere Zeitschritte.", "typ": "mc", "opts": ["Die Zahl der Kästchen wäre so groß, dass kein Computer fertig würde.", "Kleine Kästchen sind ungenauer.", "Die Physik gilt nur für große Kästchen.", "Weil man dann das Wetter vorhersagen könnte."], "fb": ["", "Feinere Gitter sind genauer, aber teurer.", "Die Gesetze gelten in jeder Größe.", "Das wäre kein Nachteil."]},
+{"id": "po-klima-pk-kipp-mc", "m": 1, "th": "Klimaphysik", "ti": "Kipppunkt", "text": "Ein Sessel kippt langsam zurück. Bis zu einem Punkt kommt er von selbst wieder nach vorne, danach fällt er. Was ist ein Kipppunkt im Klima?", "hint": "Was passiert nach der Schwelle?", "lsg": "Jenseits der Schwelle lässt sich die Änderung auch mit Abkühlung kaum mehr rückgängig machen.", "typ": "mc", "opts": ["eine Schwelle, ab der eine Veränderung von selbst weiterläuft, etwa beim Schmelzen großer Eisschilde", "der Tag, an dem die Welt untergeht", "die höchste je gemessene Temperatur", "der Zeitpunkt, an dem die Sonne untergeht"], "fb": ["", "Es geht um einzelne Teile des Klimasystems.", "Ein Rekord ist noch keine Schwelle.", "Mit dem Tageslauf hat das nichts zu tun."]},
+{"id": "po-klima-pk-sicher-mc", "m": 1, "th": "Klimaphysik", "ti": "Was ist sicher?", "text": "Welche Aussage ist am besten abgesichert?", "hint": "Was folgt direkt aus der Physik?", "lsg": "Der Zusammenhang CO₂ und Temperatur ist durch Labor, Messung und Modell belegt. Einzelheiten sind unsicherer.", "typ": "mc", "opts": ["Mehr CO₂ führt zu einer wärmeren Erde.", "Im Jahr 2063 gibt es in Linz genau 41 Hitzetage.", "Der nächste Sommer wird der heißeste aller Zeiten.", "Wolken kühlen die Erde in Zukunft immer stärker."], "fb": ["", "So genau kann kein Modell rechnen.", "Das ist Wetter eines Jahres.", "Gerade die Wolken sind besonders unsicher."]},
+{"id": "po-klimahandeln-zwei-ein", "m": 1, "th": "Klimaphysik", "ti": "Klimaschutz oder Anpassung?", "text": "Ordne die Maßnahmen zu.", "hint": "Ursache oder Folge?", "lsg": "Klimaschutz: Windräder, Wärmepumpe, Bahn. Anpassung: Bäume, Kanäle, Trinkwasser.", "typ": "einordnen", "felder": [{"t": "Klimaschutz"}, {"t": "Anpassung"}], "karten": [["Windräder bauen", "Klimaschutz"], ["Bäume als Schatten in der Stadt", "Anpassung"], ["größere Kanäle für Starkregen", "Anpassung"], ["Öl- durch Wärmepumpenheizung ersetzen", "Klimaschutz"], ["Trinkwasser für Hitzewellen sichern", "Anpassung"], ["mit der Bahn statt mit dem Flugzeug reisen", "Klimaschutz"]]},
+{"id": "po-klimahandeln-wanne-mc", "m": 1, "th": "Klimaphysik", "ti": "Ein bisschen weniger", "text": "Ein Land senkt seinen jährlichen CO₂-Ausstoß um 10 %. Was geschieht mit dem CO₂ in der Luft, wenn alle es so machen?", "hint": "Denk an die Badewanne mit etwas weniger aufgedrehtem Hahn.", "lsg": "Der Zulauf ist noch immer größer als der Abfluss.", "typ": "mc", "opts": ["Es nimmt weiter zu, nur etwas langsamer.", "Es nimmt sofort ab.", "Es bleibt gleich.", "Es verschwindet in einem Jahr."], "fb": ["", "Dafür müsste weniger dazukommen, als aufgenommen wird.", "Dafür müssten Zulauf und Abfluss gleich sein.", "CO₂ bleibt zu einem großen Teil sehr lange in der Luft."]},
+{"id": "po-klimahandeln-plurv-zuord", "m": 1, "th": "Klimaphysik", "ti": "Welcher Trick?", "text": "Ordne zu.", "hint": "PLURV.", "lsg": "Pilot: kein Klimafachmann. Ein Schneetag: Rosine. 100 %: gibt es nie. Heimliche Steuerung: Mythos ohne Beleg.", "typ": "zuord", "paare": [["„Mein Nachbar ist Pilot, der kennt sich beim Klima aus.“", "Pseudo-Experten"], ["„Heuer hat es im Mai geschneit!“", "Rosinenpicken"], ["„Beweist es zu 100 %, sonst ist alles falsch.“", "unerfüllbare Erwartungen"], ["„Die Messstationen werden heimlich gesteuert.“", "Verschwörungsmythos"]]},
+{"id": "po-klimahandeln-logik-mc", "m": 1, "th": "Klimaphysik", "ti": "Immer schon", "text": "„Das Klima hat sich immer schon geändert, also ist der Mensch nicht schuld.“ Welcher Vergleich zeigt den Denkfehler am besten?", "hint": "Kann dieselbe Wirkung verschiedene Ursachen haben?", "lsg": "Aus früheren natürlichen Ursachen folgt nicht, dass es heute dieselben sind.", "typ": "mc", "opts": ["„Es hat immer schon Waldbrände durch Blitze gegeben, also kann dieser nicht gelegt worden sein.“", "„Im Winter ist es kälter als im Sommer.“", "„Alle Vögel können fliegen.“", "„Wer viel lernt, schreibt bessere Noten.“"], "fb": ["", "Das ist einfach richtig.", "Das ist eine falsche Tatsache, aber ein anderer Fehler.", "Das ist eine Vermutung über einen Zusammenhang."]},
+{"id": "po-klimahandeln-st-mc", "m": 1, "th": "Klimaphysik", "ti": "Netto null", "text": "Was bedeutet „netto null“?", "hint": "Zulauf und Abfluss der Badewanne.", "lsg": "Was noch entsteht, muss durch Wälder, Böden oder Technik wieder gebunden werden.", "typ": "mc", "opts": ["Es wird nur noch so viel Treibhausgas ausgestoßen, wie auch wieder gebunden wird.", "In der Luft gibt es kein CO₂ mehr.", "Niemand darf mehr ausatmen.", "Der CO₂-Gehalt steigt jedes Jahr gleich viel."], "fb": ["", "Ganz ohne CO₂ könnten Pflanzen nicht leben.", "Das CO₂ der Atmung haben Pflanzen kurz vorher gebunden.", "Dann wäre man weit weg von null."]},
+{"id": "po-klimahandeln-st-rosine-mc", "m": 1, "th": "Klimaphysik", "ti": "Rosinen", "text": "Jemand zeigt eine Grafik, auf der die Temperatur sieben Jahre lang fällt. Was verlangst du als Erstes?", "hint": "Was könnte weggelassen worden sein?", "lsg": "Erst im längeren Zeitraum sieht man den Trend.", "typ": "mc", "opts": ["die Daten davor und danach", "eine schönere Farbe", "die Unterschrift eines Ministers", "nichts, sieben Jahre reichen"], "fb": ["", "Farben ändern die Aussage nicht.", "Ämter ersetzen keine Daten.", "Für Klima braucht man Jahrzehnte."]},
+{"id": "po-klimahandeln-pk-weg-tab", "m": 1, "th": "Klimaphysik", "ti": "Bis 2040", "text": "Ein Betrieb stößt jetzt 1000 t CO₂ im Jahr aus. Jedes Jahr sollen es 50 t weniger sein.", "hint": "50 t je Jahr abziehen.", "lsg": "950 t, 1000 − 500 = 500 t, nach 1000 : 50 = 20 Jahren null.", "typ": "tabelle", "tab": [["nach … Jahren", "Ausstoß in t"], ["1", "?950"], ["10", "?500"], ["?20", "0"]], "gen": [19.0, 10.0, 0.4], "fol": {}, "fe": {}},
+{"id": "po-klimahandeln-pk-baum", "m": 1, "th": "Klimaphysik", "ti": "Bäume pflanzen", "text": "Ein Baum bindet rund 10 kg CO₂ im Jahr. Wie viele Bäume braucht man, um {m} t CO₂ im Jahr zu binden?", "hint": "1 t = 1000 kg.", "lsg": "{m} t = {=m*1000} kg, geteilt durch 10 kg: {=ERG} Bäume.", "vars": {"m": {"w": [1, 2, 7]}}, "f": "m*1000/10", "u": "", "err": [["m*10", "Zuerst Tonnen in Kilogramm umrechnen."]]},
+{"id": "po-klimahandeln-pk-hitze-mc", "m": 1, "th": "Klimaphysik", "ti": "Kühle Stadt", "text": "Welche Maßnahme ist zugleich Klimaschutz und Anpassung?", "hint": "Zwei Fliegen mit einer Klappe.", "lsg": "Dämmung spart Heizenergie und hält die Hitze draußen.", "typ": "mc", "opts": ["ein Haus gut dämmen: weniger Heizen im Winter, kühler im Sommer", "eine Klimaanlage mit Strom aus Kohle", "den Parkplatz schwarz asphaltieren", "im Sommer wegfliegen, wo es kühler ist"], "fb": ["", "Sie kühlt den Raum, verursacht aber CO₂.", "Dunkle Flächen heizen sich auf.", "Der Flug verursacht viel CO₂."]},
+{"id": "po-klimahandeln-pk-klein-mc", "m": 1, "th": "Klimaphysik", "ti": "Österreich ist so klein", "text": "„Österreich verursacht nur 0,2 % der weltweiten Emissionen. Unser Beitrag ist egal.“ Was ist ein gutes Gegenargument?", "hint": "Wie ist es beim Wählen oder Steuerzahlen?", "lsg": "Je Person liegt Österreich über dem Weltdurchschnitt, und kleine Beiträge summieren sich.", "typ": "mc", "opts": ["Viele Länder verursachen jeweils wenig, zusammen aber einen großen Teil. Wenn alle so denken, tut niemand etwas.", "Die Zahl ist erfunden.", "Österreich ist das größte Land der Welt.", "Emissionen schaden nur dort, wo sie entstehen."], "fb": ["", "Die Größenordnung stimmt.", "Das ist offensichtlich falsch.", "CO₂ verteilt sich in der ganzen Atmosphäre."]},
+{"id": "po-klimahandeln-pk-frage-mc", "m": 1, "th": "Klimaphysik", "ti": "Messen oder werten?", "text": "Welche Frage kann die Physik allein beantworten?", "hint": "Was kann man messen oder berechnen?", "lsg": "CO₂-Mengen kann man berechnen. Die anderen Fragen brauchen Werte, dabei helfen Fakten.", "typ": "mc", "opts": ["Wie viel CO₂ spart eine Wärmepumpe gegenüber einer Gasheizung?", "Ist es gerecht, dass alle gleich viel CO₂-Steuer zahlen?", "Sollen Inlandsflüge verboten werden?", "Wie viel ist uns eine schöne Landschaft wert?"], "fb": ["", "Gerechtigkeit ist eine Wertfrage.", "Ein Verbot muss politisch entschieden werden.", "Das ist eine Wertfrage."]},
+{"id": "po-klimahandeln-pk-tricks-luecke", "m": 1, "th": "Klimaphysik", "ti": "Tricks erkennen", "text": "Wer nur passende Daten zeigt, betreibt {{Rosinenpicken|Klimaschutz|Modellbildung}}. Wer einen Schauspieler als Fachmann auftreten lässt, nutzt {{Pseudo-Experten|Messreihen|Szenarien}}. Wer absolute Sicherheit verlangt, stellt {{unerfüllbare Erwartungen|faire Fragen|Messgeräte}} auf.", "hint": "PLURV.", "lsg": "Rosinenpicken, Pseudo-Experten, unerfüllbare Erwartungen.", "typ": "luecke"}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -6709,12 +6796,12 @@ const H={
   prevNew:()=>{st.prevSeed=uid();st.prevFb=null;render()},
   prevL:()=>{st.prevShow=!st.prevShow;render()},
   prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t||isOffen(t))return;const I=inst(t,st.prevSeed+t.id);st.prevFb=isCh(t)?mcCheck(t,'prev',I,0.02):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
-  newT:()=>{if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;st.editT={id:'eig-'+uid(),neu:true,...(curSek()===1?{sek:1}:{}),m:st.bm,th:st.bth||thOf(st.bm)[0]||'',ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
+  newT:()=>{if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;st.editT={id:'eig-'+uid(),neu:true,...(curSek()===1?{sek:1}:{}),m:ahsPlan(curK())?ahsM(st.bth||thOf(st.bm)[0]):st.bm,th:st.bth||thOf(st.bm)[0]||'',ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
   copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;if(curSek()===1&&tSek(t)===2){t.sek=1;if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;t.m=st.bm;if(!thOf(st.bm).includes(t.th))t.th=thOf(st.bm)[0]||t.th}st.editT=t;st.editErr='';st.ltab='bank';render()},
   editT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;st.editT=t;st.editErr='';render()},
   cancelT:()=>{st.editT=null;render()},
   testT:()=>{try{const o=readTaskForm();const t=validateTask(o);st.editT={...o,_ok:t};st.editErr='';st.prevFb=null}catch(e){st.editT={...st.editT};st.editErr=e.message}render()},
-  saveT:async()=>{let o;try{o=readTaskForm();validateTask(o)}catch(e){st.editErr=e.message;render();return}delete o.neu;delete o._ok;delete o.eigen;delete o._p;try{await dset('aufgaben/'+o.id,JSON.parse(JSON.stringify(o)));const i=st.eigene.findIndex(x=>x.id===o.id);const e={...o,eigen:true};i<0?st.eigene.push(e):st.eigene[i]=e;st.editT=null;st.bm=o.m;st.bth='';st.sel=o.id;toast('Aufgabe gespeichert.')}catch(e){st.editErr='Speichern fehlgeschlagen: '+(e?.message||e)}render()},
+  saveT:async()=>{let o;try{o=readTaskForm();validateTask(o)}catch(e){st.editErr=e.message;render();return}delete o.neu;delete o._ok;delete o.eigen;delete o._p;try{await dset('aufgaben/'+o.id,JSON.parse(JSON.stringify(o)));const i=st.eigene.findIndex(x=>x.id===o.id);const e={...o,eigen:true};i<0?st.eigene.push(e):st.eigene[i]=e;st.editT=null;if(!ahsPlan(curK()))st.bm=o.m;st.bth='';st.sel=o.id;toast('Aufgabe gespeichert.')}catch(e){st.editErr='Speichern fehlgeschlagen: '+(e?.message||e)}render()},
   delT:async v=>{try{await ddel('aufgaben/'+v);st.eigene=st.eigene.filter(t=>t.id!==v);st.sel=null}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   addK:async()=>{const n=$('#kName').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}const m=+$('#kMod').value;const code='PH'+m+'-'+Math.random().toString(36).slice(2,7).toUpperCase();const list=[...st.klassen,{id:'k'+uid(),name:n,modul:m,code}];try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}render()},
   delK:async v=>{const list=st.klassen.filter(k=>k.id!==v);try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}st.delAsk=null;render()},
@@ -16091,6 +16178,521 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     ]
    }
   ]
+ },
+ {
+  "id": "v-po-energie",
+  "m": 5,
+  "v": 1,
+  "titel": "Energie im Alltag und in der Physik",
+  "beschr": "Energieformen, Erhaltung und Entwertung, die Kilowattstunde und woher Österreichs Energie kommt. Etwa 50 Minuten.",
+  "thema": "Energie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Kann man Energie sparen?",
+    "text": "**In der Physik heißt es: Energie bleibt immer erhalten. Warum sagen dann alle, wir sollen Energie sparen?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Die Physik meint etwas anderes als der Alltag. |\n| B | Energie wird doch verbraucht, nur sehr langsam. |\n| C | Die Energie ist noch da, aber man kann weniger damit anfangen. |\n| D | Der Satz gilt nur im Weltall. |\n\nBegründe deine Wahl in einem Satz. Am Ende kommen wir darauf zurück."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo steckt Energie?",
+    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lageenergie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Wärme) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Ball verliert nichts",
+    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lageenergie ganz oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-energie-kette-zuord",
+     "po-energie-schaukel-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Warum man sie nicht zurückbekommt",
+    "text": "**Die 10 J des Balls stecken jetzt als Wärme im Boden. Kann der Boden den Ball damit wieder hochwerfen?**\n\n[[Klick]]\n\nNein. Beim Ball haben sich alle Teilchen **gemeinsam** bewegt. Jetzt zappeln unzählige Teilchen von Ball, Boden und Luft **durcheinander**.\n\n[[Klick]]\n\n| hochwertig: fast alles ist damit möglich | entwertet: fast nichts mehr |\n| elektrische Energie | [[+]] lauwarme Zimmerluft |\n| Benzin | [[+]] Abgas und warmer Motor |\n| Wasser im Stausee | [[+]] Wasser im Tal |\n\n[[Klick]]\n\n> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil der Energie zu Wärme, die sich in der Umgebung verteilt. Diese Energie ist noch da, aber kaum mehr nutzbar.\n\n„Energie sparen“ heißt also genau genommen: **weniger Energie entwerten**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel ist viel?",
+    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | J oder kWh |\n> | P | Leistung | W oder kW |\n> | t | Zeit | s oder h |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wofür braucht Österreich Energie?",
+    "text": "**Kommt der größte Teil unserer Energie aus der Steckdose?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild po-endverbrauch]]\n\n| | Anteil 2024 |\n| Erdölprodukte (Benzin, Diesel, Heizöl) | [[+]] 35 % |\n| Strom | [[+]] 22 % |\n| Holz, Umgebungs­wärme und andere Erneuerbare | [[+]] 20 % |\n| Erdgas | [[+]] 15 % |\n| Fernwärme | [[+]] 7 % |\n| Kohle und Abfälle | [[+]] 2 % |\n\n[[Klick]]\n\nNur gut ein Fünftel ist Strom. Wer über die Energiewende redet, muss also auch über **Autos** und **Heizungen** reden.\n\nQuelle: Statistik Austria, energetischer Endverbrauch 2024, gerundet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-energie-geraete-tab",
+     "po-energie-wert-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**\n\n| Aussage | Physikalisch genauer |\n| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in Wärme. |\n| „Die Heizung verbraucht 12 000 kWh.“ | [[+]] Sie wandelt 12 000 kWh um. Die Wärme geht durch Wände und Fenster ins Freie. |\n| „Windräder erzeugen Energie.“ | [[+]] Sie wandeln Bewegungs­energie der Luft in elektrische Energie um. |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man im Alltag „Energie verbrauchen“ sagen dürfen? Nenn ein Argument dafür und eines dagegen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheit | 1 kWh = 3,6 Millionen J |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-energie-st-mc",
+     "po-energie-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-kraftwerke",
+  "m": 5,
+  "v": 1,
+  "titel": "Kraftwerke und Stromversorgung",
+  "beschr": "Woher Österreichs Strom kommt, warum Erzeugung und Bedarf immer gleich groß sein müssen, Speicher und faire Kriterien zum Bewerten. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Reicht das Wasser?",
+    "text": "**Österreich ist ein Wasserkraftland. Woher kam 2025 der Strom, als die Flüsse wenig Wasser führten?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Aus noch mehr Wasser­kraft, man öffnet einfach die Schleusen. |\n| B | Mehr aus Sonne und Gas, und aus dem Ausland. |\n| C | Alle mussten Strom sparen. |\n| D | Der Wind hat immer genug geliefert. |\n\n[[Klick]]\n\n[[Bild po-strommix]]\n\n| | 2024 | 2025 |\n| Wasser­kraft | 60 % | [[+]] 51 % |\n| Photo­voltaik | 10 % | [[+]] 13 % |\n| Windkraft | 15 % | [[+]] 12 % |\n\n2025 kamen dazu 13 % aus Erdgas, 6 % aus Biomasse und rund 5 % aus anderen Quellen.\n\n[[Klick]]\n\n**B** passt. Die Anteile hängen vom **Wetter** ab. Das macht die Planung spannend."
+   },
+   {
+    "typ": "text",
+    "titel": "Fast überall dreht sich etwas",
+    "text": "**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?**\n\n[[Klick]]\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n| Kraftwerk | treibt die Turbine an | CO₂ beim Betrieb |\n| Laufkraftwerk an der Donau | [[+]] fließendes Wasser | [[+]] keines |\n| Windrad | [[+]] bewegte Luft | [[+]] keines |\n| Kohle, Gas, Biomasse | [[+]] heißer Dampf oder heißes Gas | [[+]] viel (bei Holz wächst es wieder nach) |\n| Kern­kraftwerk | [[+]] Dampf, erhitzt durch Kernspaltung | [[+]] keines |\n| Photo­voltaik | [[+]] nichts, es gibt keine Turbine | [[+]] keines |\n\n[[Klick]]\n\n> Eine **Turbine** dreht einen **Generator**. Der wandelt Bewegungsenergie in elektrische Energie um. Nur die Solarzelle macht es ohne Drehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie gut ist ein Kraftwerk?",
+    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| Solarzelle | [[+]] rund 22 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | keine, oft in % |\n> | E_nutz | genutzte Energie | J |\n> | E_zu | zugeführte Energie | J |\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-kraftwerke-eta-tab",
+     "po-kraftwerke-dreh-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Tag im Netz",
+    "text": "**Strom muss genau dann erzeugt werden, wenn ihn jemand braucht.** Deine Aufgabe: ein Sommertag ohne Gas. Stell Solarfläche, Wind und Pumpspeicher ein.\n\n[[Animation ponetz]]\n\n[[Klick]]\n\n| | Was passiert? |\n| viel Sonne, kein Speicher | [[+]] Mittags zu viel, abends muss Gas einspringen. |\n| viel Sonne, großer Speicher | [[+]] Der Überschuss vom Mittag reicht in den Abend. |\n| wenig Wind, wenig Sonne | [[+]] Gas läuft fast den ganzen Tag. |\n\n[[Klick]]\n\n> In jedem Augenblick gilt: **Erzeugung = Bedarf**. Was zu viel ist, muss in Speicher, ins Ausland, oder die Anlagen werden gedrosselt."
+   },
+   {
+    "typ": "text",
+    "titel": "Strom auf Vorrat",
+    "text": "**Wie speichert man Strom für ein ganzes Dorf?**\n\n[[Klick]]\n\n[[Bild po-pumpspeicher]]\n\n**Pumpspeicherkraftwerk:** Bei Überschuss pumpt man Wasser hinauf. Bei Bedarf lässt man es durch die Turbine hinunter.\n\n[[Klick]]\n\n**Zahlenbeispiel:** 100 kWh gehen in die Pumpe.\n\n| | kWh |\n| hinein | 100 |\n| Wasser oben (Lageenergie) | [[+]] 90 |\n| zurück ins Netz | [[+]] 80 |\n\n~ η = [[80 kWh | 100 kWh]] [[+]] = 80 %\n\n[[Klick]]\n\n| Speicher | gut für |\n| Akku | [[+]] Sekunden bis Stunden |\n| Pump­speicher | [[+]] Stunden bis Tage |\n| Speicher­see in den Alpen | [[+]] Monate (Schmelzwasser für den Winter) |\n| Wasser­stoff | [[+]] Monate, aber nur etwa ein Drittel kommt zurück |"
+   },
+   {
+    "typ": "text",
+    "titel": "Fünf Fragen an jedes Kraftwerk",
+    "text": "**Welches Kraftwerk ist das beste?** So einfach geht es nicht. Man muss Kriterien abwägen.\n\n| | Klima | planbar? | Eingriff in die Natur |\n| Laufwasser | [[+]] gut | [[+]] ziemlich | [[+]] Fluss, Fische |\n| Wind | [[+]] gut | [[+]] nein | [[+]] Landschaft, Vögel |\n| Photo­voltaik | [[+]] gut | [[+]] nein | [[+]] gering am Dach |\n| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Förderung, Lecks |\n| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfallrisiko |\n\n[[Klick]]\n\nDazu kommen **Kosten** und **Abhängigkeit**: Woher kommt der Brennstoff?\n\n[[Klick]]\n\n**CO₂ je kWh, mit Bau und Brennstoff** (Weltklimarat, mittlere Werte): Kohle 820 g, Gas 490 g, Photovoltaik rund 45 g, Wasser 24 g, Kernkraft 12 g, Wind 11 g."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-kraftwerke-netz-tab",
+     "po-kraftwerke-krit-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Gemeinderatssitzung:** Am Fluss soll ein neues Kraftwerk gebaut werden. Es würde 3000 Haushalte versorgen. Dafür verschwindet ein Stück freie Fließstrecke.\n\n| Rolle | denkt zuerst an |\n| Energieversorger | sicheren, planbaren Strom |\n| Fischereiverein | Fischwanderung, Kiesbänke |\n| Klimabündnis | weniger Gas im Winter |\n| Gemeinde | Kosten, Einnahmen, Badeplatz |\n\n[[Klick]]\n\nSchreib aus einer Rolle drei Sätze: **Behauptung, Begründung mit Zahl oder Fakt, Antwort auf ein Gegenargument.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Kraftwerk | wandelt Energie in elektrische um, meist mit Turbine und Generator |\n> | Wirkungs­grad | nutzbarer Anteil der zugeführten Energie |\n> | Netz | Erzeugung und Bedarf müssen immer gleich groß sein |\n> | Speicher | Akku für Stunden, Pump­speicher für Tage, Speicher­see für Monate |\n> | bewerten | Klima, Planbarkeit, Natur, Kosten, Abhängigkeit |\n\n**Rückblick:** Warum kann man bei Trockenheit nicht „einfach die Schleusen öffnen“?\n\n[[Klick]]\n\nEin Laufkraftwerk hat fast keinen Vorrat. Es nutzt nur, was der Fluss gerade bringt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-kraftwerke-st-mc",
+     "po-kraftwerke-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-pv",
+  "m": 5,
+  "v": 1,
+  "titel": "Photovoltaik: messen und modellieren",
+  "beschr": "Wie ein Solarmodul arbeitet, welcher Winkel am meisten bringt, Messwerte mit Unsicherheit angeben und ein Modell prüfen. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wohin mit den Modulen?",
+    "text": "**Familie Huber will Solarmodule. Dach nach Süden, Dach nach Osten oder senkrecht am Balkon?** Was glaubst du, was im ganzen Jahr am meisten bringt?\n\n| | Meine Vermu­tung |\n| A | flach aufs Garagendach |\n| B | schräg nach Süden |\n| C | senkrecht nach Süden |\n| D | schräg nach Osten |\n\n[[Klick]]\n\nWir finden es mit einem **Modell** und mit **Messungen** heraus."
+   },
+   {
+    "typ": "text",
+    "titel": "Was das Modul macht",
+    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleichstrom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Modell für den Winkel",
+    "text": "**Du drehst das Modul von der Sonne weg. Wird die Leistung kleiner? Und wie stark?** Drück bei jedem Winkel mehrmals auf „Messen“.\n\n[[Animation popv]]\n\n[[Klick]]\n\n| Winkel zur Sonne | Leistung (Mittel) |\n| 0° | [[+]] rund 200 W |\n| 30° | [[+]] rund 175 W |\n| 60° | [[+]] rund 100 W |\n| 90° | [[+]] rund 0 W |\n\n[[Klick]]\n\n**Warum?** Schräg fängt das Modul weniger Licht ein. Bei 60° ist sein „Schatten“ nur mehr halb so breit.\n\n[[Klick]]\n\n> **Modell:** Die Leistung ist am größten, wenn das Licht **senkrecht** auf das Modul trifft. Bei 60° ist es nur mehr die Hälfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Keine zwei Messungen sind gleich",
+    "text": "**Du misst fünfmal bei 30°. Warum kommt nicht fünfmal dasselbe heraus?**\n\n| Messung | 1 | 2 | 3 | 4 | 5 |\n| P in W | 172 | 179 | 175 | 170 | 174 |\n\n[[Klick]]\n\nDunst, kleine Wolken, ungenauer Winkel, Messgerät: Jede Messung streut.\n\n[[Klick]]\n\n~ Mittelwert = [[172 + 179 + 175 + 170 + 174 | 5]] W [[+]] = [[870 | 5]] W [[+]] = 174 W\n\nGrößte Abweichung vom Mittelwert:\n\n[[Klick]]\n\n179 W − 174 W = 5 W\n\n[[Klick]]\n\n> **Messergebnis:** P = (174 ± 5) W\n> Der wahre Wert liegt vermutlich zwischen 169 W und 179 W.\n\n[[Klick]]\n\nDas Modell sagt 173 W. Passt das?\n\n[[Klick]]\n\nJa, 173 W liegt im Bereich. Bei (174 ± 0,5) W würde es nicht passen: Dann wäre das Modell oder die Messung falsch."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-pv-mittel-tab",
+     "po-pv-modell-mc",
+     "po-pv-genauer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Modell zum Dach",
+    "text": "**Die Sonne wandert. Welches Dach gewinnt über das ganze Jahr?**\n\n[[Klick]]\n\n[[Bild po-pvtag]]\n\n| Ausrichtung | Ertrag im Jahr, verglichen mit dem besten Dach |\n| Süden, 30° geneigt | [[+]] 100 % |\n| flach | [[+]] rund 87 % |\n| Osten oder Westen, 30° geneigt | [[+]] rund 80 % |\n| Süden, senkrecht | [[+]] rund 70 % |\n| Norden, 30° geneigt | [[+]] rund 60 % |\n\n[[Klick]]\n\n**Daumenregel in Österreich:** 1 kW Modulleistung (etwa 5 m²) liefert im Jahr rund **1000 kWh**.\n\n~ E = 8 kW · 1000 h [[+]] = 8000 kWh\n\nDas ist mehr, als eine Familie an Haushaltsstrom braucht. Trotzdem ist sie nicht unabhängig. Warum?\n\n[[Klick]]\n\nIm Juli kommt etwa fünfmal so viel wie im Dezember, und in der Nacht nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo das Modell aufhört",
+    "text": "**Unser Modell kennt nur den Winkel. Was fehlt?**\n\n| Effekt | Folge |\n| Wolken | [[+]] weniger direktes Licht, aber Streulicht bleibt |\n| Hitze | [[+]] je 10 °C mehr rund 3 bis 4 % weniger Leistung |\n| Schatten vom Kamin | [[+]] ein Modul kann die ganze Reihe bremsen |\n| Schmutz und Schnee | [[+]] weniger Licht |\n\n[[Klick]]\n\n> Ein **Modell** lässt Dinge weg, damit man rechnen kann. Ein gutes Modell sagt Messwerte im Rahmen der Unsicherheit voraus. Passt es nicht mehr, wird es verbessert.\n\n[[Klick]]\n\nDeshalb liefert ein kühler, klarer Apriltag oft mehr als ein heißer Julitag zur selben Uhrzeit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-pv-ertrag-tab",
+     "po-pv-osten-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Selbst messen",
+    "text": "**Ihr braucht:** ein kleines Solarmodul, ein Multimeter, eine Lampe oder die Sonne, ein Geodreieck.\n\n| | |\n| 1 | Modul an das Multimeter anschließen, Kurzschlussstrom messen (Bereich A oder mA). |\n| 2 | Winkel 0°, 30°, 60°, 90° einstellen, jeweils **fünfmal** messen. |\n| 3 | Mittel­wert und größte Abweichung berechnen. |\n| 4 | Mit dem Modell vergleichen: bei 60° die Hälfte von 0°. |\n\n[[Klick]]\n\nWarum darf die Lampe dabei nicht näher rücken?\n\n[[Klick]]\n\nSonst ändern sich zwei Dinge gleichzeitig: Winkel und Helligkeit. Dann weiß man nicht, woran es liegt."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Solarzelle | Licht macht Elektronen frei, Gleichstrom |\n> | bester Winkel | Licht trifft senkrecht auf |\n> | messen | mehrmals, Mittel­wert ± größte Abweichung |\n> | Modell | vereinfacht, wird an Messungen geprüft |\n> | Daumenregel | 1 kW bringt rund 1000 kWh im Jahr |\n\n**Rückblick:** B gewinnt im ganzen Jahr. Wann wäre C besser?\n\n[[Klick]]\n\nIm Winter: Die Sonne steht tief, und Schnee bleibt nicht liegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-pv-st-mc",
+     "po-pv-st-mess-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-mobil",
+  "m": 5,
+  "v": 1,
+  "titel": "Nachhaltige Mobilität",
+  "beschr": "Wohin die Energie beim Fahren geht, Benzin und Strom im Vergleich, CO₂ je Person und Kilometer und wie man Argumente prüft. Etwa 50 Minuten.",
+  "thema": "Energie und Nachhaltigkeit",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was bewegt uns?",
+    "text": "**Ein Auto wiegt 1500 kg, der Mensch darin 75 kg. Welcher Teil der Energie im Benzin bewegt wirklich den Menschen?** Was glaubst du?\n\n| | |\n| A | rund 90 % |\n| B | rund 50 % |\n| C | rund 10 % |\n| D | rund 1 % |\n\n[[Klick]]\n\nVon 100 J im Benzin kommen rund 25 J an den Rädern an. Davon entfällt auf den Menschen nur ein Zwanzigstel: **rund 1 J**. Antwort D."
+   },
+   {
+    "typ": "text",
+    "titel": "Wogegen man anfährt",
+    "text": "**Warum braucht ein Auto überhaupt Energie, wenn es mit gleichem Tempo dahinfährt?** Dreh am Tempo.\n\n[[Animation pofahr]]\n\n[[Klick]]\n\n| Tempo | Rollen | Luft | zusammen je 100 km |\n| 50 km/h | 5 kWh | [[+]] 2 kWh | [[+]] 7 kWh |\n| 100 km/h | 5 kWh | [[+]] 8 kWh | [[+]] 13 kWh |\n| 130 km/h | 5 kWh | [[+]] 14 kWh | [[+]] 19 kWh |\n\n[[Klick]]\n\n> **Luftwiderstand:** doppeltes Tempo, **vierfache** Kraft. Ab etwa 80 km/h bremst die Luft mehr als die Reifen.\n\nWas hilft also?\n\n[[Klick]]\n\nLangsamer fahren, windschnittig bauen, kleinere Stirnfläche. Die Masse zählt vor allem beim Anfahren und bergauf."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Motoren im Vergleich",
+    "text": "**Gleich viel Energie an den Rädern. Wie viel muss man tanken oder laden?**\n\n[[Klick]]\n\n[[Bild po-motoren]]\n\n| | Benzinmotor | Elektro­motor |\n| von 100 J an die Räder | [[+]] rund 25 J | [[+]] rund 80 J |\n| Rest | [[+]] Wärme im Abgas und Kühler | [[+]] Laden, Akku, Motor |\n| beim Bremsen | [[+]] Bremsen werden heiß | [[+]] Motor lädt den Akku |\n\n[[Klick]]\n\n**Zahlenbeispiel:** An die Räder sollen 15 kWh.\n\n~ E_Benzin = [[15 kWh | 0,25]] [[+]] = 60 kWh\n~ E_Strom = [[15 kWh | 0,8]] [[+]] ≈ 19 kWh\n\n60 kWh stecken in rund 7 Litern Benzin."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-mobil-luft-tab",
+     "po-mobil-stau-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt hinten heraus?",
+    "text": "**Wie viel Treibhausgas verursacht eine Person auf 1 km?** Schätz die Reihenfolge.\n\n[[Klick]]\n\n| Verkehrsmittel | g CO₂ je Person und km |\n| Flugzeug, Kurzstrecke | [[+]] 236 |\n| Auto im Durchschnitt | [[+]] 137 |\n| Linienbus | [[+]] 40 |\n| Elektroauto (Strommix) | [[+]] rund 25 |\n| Bahn in Österreich | [[+]] 3 |\n| Rad, zu Fuß | [[+]] fast 0 |\n\nQuelle: Umweltbundesamt, Daten für 2024, mit Herstellung von Treibstoff und Strom, **ohne Bau der Fahrzeuge**.\n\n[[Klick]]\n\nIm Durchschnitt sitzen in einem Auto nur **1,1 Personen**. Was passiert mit dem Wert, wenn vier mitfahren?\n\n[[Klick]]\n\nEr sinkt auf rund ein Viertel."
+   },
+   {
+    "typ": "text",
+    "titel": "Und der Akku?",
+    "text": "**„Die Herstellung der Batterie ist so schmutzig, dass E-Autos schlechter sind.“ Stimmt das?** Rechnen wir nach.\n\n| g CO₂ je km | Benzinauto | E-Auto |\n| Herstellung des Autos | 62 | 79 |\n| Fahren samt Treibstoff oder Strom | 190 | 29 |\n| zusammen | [[+]] 252 | [[+]] 108 |\n\nQuelle: Umweltbundesamt, Österreich 2024, je gefahrenem Kilometer über die Lebensdauer.\n\n[[Klick]]\n\nDer Satz hat einen wahren Kern:\n\n[[Klick]]\n\nDie Herstellung verursacht beim E-Auto mehr CO₂.\n\nDie Folgerung ist trotzdem falsch:\n\n[[Klick]]\n\nÜber die Lebensdauer ist es weniger als die Hälfte.\n\n[[Klick]]\n\n> **Ein Argument prüfen:**\n> | | Frage |\n> | 1 | Stimmt die Tatsache? |\n> | 2 | Woher kommt die Zahl, und was ist mitgerechnet? |\n> | 3 | Folgt der Schluss wirklich daraus? |\n> | 4 | Was wurde weggelassen? |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-mobil-argu-ein",
+     "po-mobil-reise-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**Deine Gemeinde hat 100 000 € für bessere Mobilität.** Was bringt am meisten?\n\n| Vorschlag | |\n| A | fünf Ladestationen für E-Autos |\n| B | ein Abendbus zum Bahnhof, ein Jahr lang |\n| C | ein sicherer Radweg zur Schule |\n| D | Zuschuss für neue, sparsame Autos |\n\n[[Klick]]\n\nReihe die Vorschläge. Begründe Platz 1 mit einer **Zahl** aus diesem Lernpfad und antworte auf das stärkste **Gegenargument**. Bedenke auch: Wer kann sich was leisten, wer hat kein Auto?"
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Energie beim Fahren | gegen Roll­widerstand und Luft­widerstand |\n> | Luft­widerstand | doppeltes Tempo, vierfache Kraft |\n> | Motor | Benzin rund 25 %, Elektro rund 80 % an die Räder |\n> | je Person | Bahn und Rad weit vorne, Besetzung zählt |\n> | Argument prüfen | Tatsache, Quelle, Schluss, Weggelassenes |\n\n**Rückblick:** Warum bewegt ein Auto vor allem sich selbst?\n\n[[Klick]]\n\nEs ist zwanzigmal so schwer wie der Mensch darin."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-mobil-st-mc",
+     "po-mobil-st-schluss-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-treibhaus",
+  "m": 5,
+  "v": 1,
+  "titel": "Strahlungshaushalt und Treibhauseffekt",
+  "beschr": "Warum die Erde 15 °C hat, was Treibhausgase mit Infrarot machen und woran man den Einfluss des Menschen erkennt. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Warum ist es nicht −18 °C?",
+    "text": "**Man kann berechnen, wie warm die Erde sein müsste. Ohne Luft käme −18 °C heraus. Gemessen werden im Mittel rund +15 °C. Woher kommen die 33 Grad?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | vom heißen Erdkern |\n| B | von Gasen in der Luft, die Wärme­strahlung zurückhalten |\n| C | vom Ozonloch, durch das mehr Sonne kommt |\n| D | von den Heizungen der Menschen |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Alles strahlt",
+    "text": "**Warum sieht eine Wärmebildkamera dich im Dunkeln?**\n\n[[Klick]]\n\nJeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** und desto **kurzwelliger**.\n\n[[Klick]]\n\n| | Temperatur | strahlt vor allem |\n| Sonne | rund 5500 °C | [[+]] sichtbares Licht |\n| Erde | rund 15 °C | [[+]] Infrarot (Wärme­strahlung) |\n\n[[Klick]]\n\n> Die Energie kommt als **sichtbares Licht** zur Erde und verlässt sie als **Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleich viel herein wie hinaus",
+    "text": "**Eine Herdplatte heizt einen Topf. Warum wird er nicht unendlich heiß?**\n\n[[Klick]]\n\nJe wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.\n\nBei der Erde ist es genauso. Nimm zuerst alle Treibhausgase weg.\n\n[[Animation pobilanz]]\n\n[[Klick]]\n\n| Einstellung | Temperatur |\n| ohne Treib­haus­gase | [[+]] −18 °C |\n| wie heute | [[+]] rund 15 °C |\n| mehr Treib­haus­gase | [[+]] höher |\n| mehr helles Eis (mehr Licht zurück) | [[+]] niedriger |\n\n[[Klick]]\n\n> **Strahlungsgleichgewicht:** Ist die Zustrahlung größer als die Abstrahlung, wird die Erde wärmer. Sie strahlt dann mehr ab, bis beides wieder gleich groß ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-treibhaus-bilanz-tab",
+     "po-treibhaus-mehr-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was machen die Treibhausgase?",
+    "text": "**Die Luft besteht zu 99 % aus Stickstoff und Sauerstoff. Warum kommt es dann auf das eine Prozent an?**\n\n[[Klick]]\n\n[[Bild po-co2schwing]]\n\n| Gas | schwingt mit, wenn Infrarot kommt? |\n| Stickstoff, Sauer­stoff (je zwei gleiche Atome) | [[+]] nein, durchsichtig für Infrarot |\n| Wasser­dampf, CO₂, Methan | [[+]] ja, sie nehmen Infrarot auf |\n\n[[Klick]]\n\nEin Treibhausgas-Teilchen nimmt Infrarot auf und gibt die Energie wieder ab, **in alle Richtungen**, auch zurück zum Boden.\n\n[[Klick]]\n\n> **Treibhauseffekt:** Sonnenlicht kommt fast ungehindert durch die Luft. Die Wärmestrahlung der Erde wird von Treibhausgasen teilweise aufgenommen und zum Teil zurückgestrahlt. Dadurch ist es am Boden wärmer."
+   },
+   {
+    "typ": "text",
+    "titel": "Natürlich und verstärkt",
+    "text": "**Ist der Treibhauseffekt etwas Schlechtes?**\n\n[[Klick]]\n\n| | natürlich | vom Menschen verstärkt |\n| Ursache | [[+]] Wasser­dampf, CO₂ von Natur aus | [[+]] zusätzliches CO₂, Methan, Lachgas |\n| Wirkung | [[+]] +33 °C, macht Leben möglich | [[+]] bisher rund +1,4 °C dazu |\n\n[[Klick]]\n\n[[Bild po-co2kurve]]\n\n| Jahr | CO₂ in der Luft |\n| vor 1850 | 280 ppm |\n| 1960 | [[+]] 317 ppm |\n| 2024 | [[+]] 424 ppm |\n\nppm heißt: Teilchen je Million Luftteilchen.\n\n~ [[424 | 280]] ≈ 1,5 [[+]] = 50 % mehr als früher\n\nQuellen: NOAA, WMO. Die Temperatur 2025 lag 1,43 °C über dem Mittel von 1850 bis 1900."
+   },
+   {
+    "typ": "text",
+    "titel": "Woher weiß man, dass es der Mensch ist?",
+    "text": "**Könnte nicht die Sonne schuld sein?** So prüfen Forschende das:\n\n| Wenn die Sonne stärker würde … | Gemessen wird … |\n| müsste auch die hohe Atmosphäre wärmer werden | [[+]] Oben wird es kälter, unten wärmer. |\n| müsste die Sonnen­strahlung zunehmen | [[+]] Sie ist seit 1980 etwa gleich geblieben. |\n| wäre das zusätzliche CO₂ beliebig zusammen­gesetzt | [[+]] Es trägt den „Finger­abdruck“ von Kohle, Öl und Gas (wenig C-13, kein C-14). |\n\n[[Klick]]\n\n> **So arbeitet Naturwissenschaft:** Aus jeder Erklärung folgen Vorhersagen. Man misst nach und verwirft, was nicht passt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-treibhaus-effekt-luecke",
+     "po-treibhaus-ozon-mc",
+     "po-treibhaus-nacht-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Modellkritik",
+    "text": "**Der Name „Treibhaus“ kommt vom Glashaus. Passt der Vergleich?**\n\n| | Glashaus | Atmosphäre |\n| Licht kommt herein | ja | [[+]] ja |\n| bleibt warm, weil … | warme Luft nicht hinauskann | [[+]] Infrarot zurückgehalten wird |\n| es gibt einen Deckel | ja | [[+]] nein |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man den Namen trotzdem verwenden? Nenn einen Vorteil und einen Nachteil des Bildes."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | herein | sichtbares Licht der Sonne |\n> | hinaus | Infrarot der Erde |\n> | Gleich­gewicht | herein = hinaus, dann bleibt die Temperatur gleich |\n> | Treib­haus­gase | Wasser­dampf, CO₂, Methan; nehmen Infrarot auf |\n> | natürlich | rund +33 °C |\n> | verstärkt | CO₂ um die Hälfte mehr, bisher rund +1,4 °C |\n\n**Rückblick:** B ist richtig. Warum nicht A?\n\n[[Klick]]\n\nAus dem Erdinneren kommen nur rund 0,1 W je m², von der Sonne bleiben 238 W je m²."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-treibhaus-st-mc",
+     "po-treibhaus-st-zuord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-klima",
+  "m": 5,
+  "v": 1,
+  "titel": "Rückkopplungen und Klimamodelle",
+  "beschr": "Was das Klima verstärkt und was es bremst, wie man mit Modellen rechnet und was ein Szenario aussagt. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Mikrofon-Effekt",
+    "text": "**Hält man ein Mikrofon vor den Lautsprecher, pfeift es immer lauter. Kann so etwas auch beim Klima passieren?** Was glaubst du?\n\n[[Klick]]\n\nDas Mikrofon nimmt einen Ton auf, der Lautsprecher verstärkt ihn, das Mikrofon nimmt ihn wieder auf: Die Wirkung verstärkt ihre eigene Ursache. Das nennt man **Rückkopplung**.\n\n[[Klick]]\n\n| | |\n| A | Nein, das Klima gleicht alles von selbst aus. |\n| B | Ja, und dann wird es unendlich heiß. |\n| C | Ja, manche Vorgänge verstärken die Erwärmung, andere bremsen sie. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Kreise, die verstärken",
+    "text": "**Das Eis am Meer schmilzt. Was folgt daraus, und was folgt daraus wieder?**\n\n[[Klick]]\n\n[[Bild po-eiskreis]]\n\n| | |\n| 1 | Es wird wärmer. |\n| 2 | [[+]] Helles Eis schmilzt. |\n| 3 | [[+]] Dunkles Meer nimmt mehr Sonnenlicht auf. |\n| 4 | [[+]] Es wird noch wärmer. |\n\n[[Klick]]\n\n| Rück­kopplung | verstärkt oder bremst? |\n| wärmere Luft enthält mehr Wasser­dampf | [[+]] verstärkt |\n| Eis schmilzt, Meer wird dunkel | [[+]] verstärkt |\n| Permafrost taut, Methan entweicht | [[+]] verstärkt |\n| wärmere Erde strahlt mehr ab | [[+]] bremst (sehr stark) |\n| Pflanzen wachsen mit mehr CO₂ schneller | [[+]] bremst ein wenig |\n\n[[Klick]]\n\n> **Positive Rückkopplung** verstärkt eine Änderung, **negative** bremst sie. „Positiv“ heißt hier nicht „gut“."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie stark verstärkt es?",
+    "text": "**Doppelt so viel CO₂ würde allein rund 1,2 °C bringen. Was machen die Rückkopplungen daraus?** Schalte sie einzeln ein.\n\n[[Animation porueck]]\n\n[[Klick]]\n\n| eingeschaltet | Erwärmung bei doppeltem CO₂ |\n| keine | 1,2 °C |\n| Wasser­dampf | [[+]] rund 2 °C |\n| Wasser­dampf und Eis | [[+]] rund 2,5 °C |\n| alle drei | [[+]] rund 3 °C |\n\n[[Klick]]\n\nWarum wird es nicht unendlich heiß?\n\n[[Klick]]\n\nJede Runde bringt weniger als die vorige. Die Summe nähert sich einem festen Wert.\n\n[[Klick]]\n\nDer Weltklimarat gibt für doppeltes CO₂ **2,5 bis 4 °C** an, am ehesten 3 °C. Am unsichersten sind die **Wolken**: Niedrige kühlen, hohe wärmen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-klima-art-ein",
+     "po-klima-runden-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist ein Klimamodell?",
+    "text": "**Niemand kann die Zukunft messen. Wie kommt man dann auf Zahlen für 2100?**\n\n[[Klick]]\n\n[[Bild po-gitter]]\n\n| | |\n| 1 | [[+]] Man teilt Luft und Meer in Millionen Kästchen. |\n| 2 | [[+]] In jedem gelten die Gesetze der Physik: Energie­erhaltung, Strömung, Strahlung. |\n| 3 | [[+]] Der Computer rechnet Schritt für Schritt weiter, für jedes Kästchen. |\n| 4 | [[+]] Man prüft das Modell an der Vergangenheit. |\n\n[[Klick]]\n\n**Wetter oder Klima?** Das Wetter in drei Wochen kann niemand vorhersagen. Warum dann das Klima in 50 Jahren?\n\n[[Klick]]\n\nEin Würfelwurf ist Zufall. Der Mittelwert von 1000 Würfen ist gut vorhersagbar. Klima ist das Mittel über mindestens 30 Jahre."
+   },
+   {
+    "typ": "text",
+    "titel": "Vier Wege in die Zukunft",
+    "text": "**Welche Temperatur wir 2100 haben, hängt vor allem davon ab, was wir tun.** Darum rechnet man mit **Szenarien**.\n\n[[Klick]]\n\n[[Bild po-szenarien]]\n\n| Szenario | Erwärmung bis 2100 |\n| Emissionen rasch auf null | [[+]] rund 1,4 bis 1,8 °C |\n| langsam sinkend | [[+]] rund 2,7 °C |\n| weiter steigend | [[+]] rund 3,6 °C |\n| stark steigend | [[+]] rund 4,4 °C |\n\nQuelle: Weltklimarat (IPCC, 2021), beste Schätzwerte gegenüber 1850 bis 1900.\n\n[[Klick]]\n\n> Ein **Szenario** ist keine Vorhersage, sondern eine „Wenn-dann“-Aussage: **Wenn** so viel ausgestoßen wird, **dann** wird es ungefähr so warm."
+   },
+   {
+    "typ": "text",
+    "titel": "Selbst Modell spielen",
+    "text": "**Ihr braucht:** einen Becher mit Loch im Boden und einen Wasserhahn.\n\n| Becher | bedeutet |\n| Wasser, das hineinrinnt | [[+]] Strahlung der Sonne |\n| Wasser, das unten hinausrinnt | [[+]] Abstrahlung der Erde |\n| Wasserstand | [[+]] Temperatur |\n| Loch teilweise zuhalten | [[+]] mehr Treib­haus­gase |\n\n[[Klick]]\n\nBeobachtet: Bei halb zugehaltenem Loch steigt das Wasser. Läuft der Becher über?\n\n[[Klick]]\n\nNicht unbedingt: Steht das Wasser höher, drückt es stärker, und unten rinnt wieder mehr hinaus. Ein neues Gleichgewicht stellt sich ein.\n\nWas kann dieses Modell **nicht** zeigen?\n\n[[Klick]]\n\nZum Beispiel Rückkopplungen, Jahreszeiten, Unterschiede zwischen Land und Meer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-klima-wetter-mc",
+     "po-klima-test-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**„Solange die Modelle unsicher sind, brauchen wir nichts zu tun.“** Was hältst du davon?\n\nZwei Gedanken zum Abwägen:\n\n| | |\n| 1 | Die Unsicherheit geht in beide Richtungen: Es kann auch schlimmer kommen. |\n| 2 | Im Alltag handeln wir ständig unter Unsicherheit: Gurt, Versicherung, Impfung. |\n\n[[Klick]]\n\nSchreib eine Antwort in drei Sätzen. Verwende die Wörter **Szenario**, **Unsicherheit** und **Folgen**."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | positive Rück­kopplung | verstärkt: Wasser­dampf, schmelzendes Eis |\n> | negative Rück­kopplung | bremst: wärmere Erde strahlt mehr ab |\n> | doppeltes CO₂ | rund 3 °C, möglich sind 2,5 bis 4 °C |\n> | Klima­modell | Physik in Millionen Kästchen, an der Vergangenheit geprüft |\n> | Szenario | Wenn-dann-Aussage, keine Vorhersage |\n\n**Rückblick:** C ist richtig. Die Abstrahlung ist die stärkste Bremse, darum wird es nicht unendlich heiß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-klima-st-luecke",
+     "po-klima-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-klimahandeln",
+  "m": 5,
+  "v": 1,
+  "titel": "Handeln: Klimaschutz, Anpassung und faire Argumente",
+  "beschr": "Klimaschutz und Anpassung, warum „ein bisschen weniger“ nicht reicht, und fünf Tricks, mit denen Forschung bestritten wird. Etwa 50 Minuten.",
+  "thema": "Klimaphysik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Löschen oder ausweichen?",
+    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Starkregen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Badewanne",
+    "text": "**Die Welt stößt gleich viel CO₂ aus wie letztes Jahr. Bleibt die Menge in der Luft gleich?** Was glaubst du?\n\n[[Animation puwanne]]\n\n[[Klick]]\n\n| Zulauf | Wasserstand (CO₂ in der Luft) |\n| wie heute | [[+]] steigt weiter |\n| halb so viel | [[+]] steigt kaum mehr |\n| null | [[+]] sinkt langsam |\n\n[[Klick]]\n\n> Solange mehr CO₂ dazukommt, als Meer und Wälder aufnehmen, steigt der CO₂-Gehalt. Damit es nicht weiter wärmer wird, müssen die Emissionen auf **netto null**."
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ansetzen?",
+    "text": "**Was verursacht in Österreich die Emissionen, und was kann man tun?**\n\n| Bereich | Maßnahme |\n| Verkehr | [[+]] Bahn, Rad, Bus, E-Antrieb, kürzere Wege |\n| Industrie | [[+]] Strom und Wasser­stoff statt Kohle im Stahlwerk |\n| Gebäude | [[+]] dämmen, Wärme­pumpe, Fernwärme |\n| Landwirtschaft | [[+]] weniger Rinder, weniger Dünger, Moore schützen |\n| Energie | [[+]] Wind, Sonne, Wasser, Speicher |\n\n[[Klick]]\n\nÖsterreich hat 2024 rund **66,6 Millionen Tonnen** Treibhausgase ausgestoßen. Wie viel ist das je Person bei 9,2 Millionen Menschen?\n\n~ m = [[66,6 | 9,2]] t [[+]] ≈ 7,2 t\n\nDazu kommt, was in eingeführten Waren steckt.\n\n[[Klick]]\n\n**Wo spart man selbst am meisten?** Schätz zuerst!\n\n[[Animation puspar]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-klimahandeln-zwei-ein",
+     "po-klimahandeln-wanne-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fünf Tricks",
+    "text": "**Manche Leute bestreiten Ergebnisse der Forschung mit immer denselben Tricks.** Man merkt sie sich mit **PLURV**.\n\n| | Trick | So klingt es |\n| P | Pseudo-Experten | [[+]] „Ein Professor für Kunst sagt …“ |\n| L | Logik­fehler | [[+]] „Klima hat sich immer geändert, also sind wir nicht schuld.“ |\n| U | unerfüllbare Erwartungen | [[+]] „Erst wenn die Modelle 100 % sicher sind …“ |\n| R | Rosinen­picken | [[+]] „1998 war heißer als 2008, es kühlt ab!“ |\n| V | Verschwörungs­mythen | [[+]] „Alle Forscher stecken unter einer Decke.“ |\n\n[[Klick]]\n\n[[Bild po-rosine]]\n\nWer nur die roten Punkte zeigt, sieht eine Abkühlung.\n\n[[Klick]]\n\nErst alle Punkte zusammen zeigen, was wirklich geschieht."
+   },
+   {
+    "typ": "text",
+    "titel": "Erkennst du den Trick?",
+    "text": "**Sechs erfundene Kommentare.** Stimmt in der Klasse ab, bevor ihr antwortet.\n\n[[Animation potrick]]\n\n[[Klick]]\n\n> **Vor dem Teilen fragen:** Wer sagt das, und was weiß die Person davon? Woher kommen die Zahlen? Was sagen andere, unabhängige Quellen? Was soll ich fühlen oder kaufen?"
+   },
+   {
+    "typ": "text",
+    "titel": "Was Wissenschaft kann und was nicht",
+    "text": "**„Die Wissenschaft war sich schon oft uneinig.“ Ist das ein Argument gegen sie?**\n\n[[Klick]]\n\n| Naturwissenschaft … | |\n| prüft Aussagen an Messungen | [[+]] Darum ändern sich Ergebnisse, wenn bessere Daten kommen. |\n| lässt andere kontrollieren | [[+]] Fachleute begutachten jede Arbeit vor der Veröffentlichung. |\n| gibt Unsicherheiten an | [[+]] Das ist eine Stärke, keine Schwäche. |\n| entscheidet nicht, was wir tun sollen | [[+]] Das müssen wir politisch und persönlich aushandeln. |\n\n[[Klick]]\n\nBeispiel: Physik kann sagen, wie viel CO₂ ein Tempolimit spart. Ob es kommen **soll**, ist eine Frage von Werten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-klimahandeln-plurv-zuord",
+     "po-klimahandeln-logik-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Euer Plan",
+    "text": "**Eure Schule bekommt 20 000 € für Klima-Maßnahmen.** Plant in Gruppen.\n\n| Idee | Klima­schutz oder Anpassung? |\n| Bäume im Schulhof | |\n| Solarmodule am Dach | |\n| Trinkbrunnen | |\n| Außenjalousien | |\n| LED statt Leuchtstoffröhren | |\n\n[[Klick]]\n\nWählt zwei bis drei Ideen. Schreibt zu jeder:\n\n| | |\n| Wirkung | Was wird besser, und wie könnte man es messen? |\n| Kosten | geschätzt, mit Quelle |\n| Gegenargument | und eure Antwort darauf |\n\nStellt euren Plan in zwei Minuten vor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Klima­schutz (Mitigation) | Ursachen verringern, bis netto null |\n> | Anpassung (Adaption) | mit den Folgen leben lernen |\n> | Österreich | rund 7 t je Person und Jahr im Inland |\n> | PLURV | fünf Tricks, mit denen Forschung bestritten wird |\n> | Wissenschaft | beantwortet, was ist, nicht, was sein soll |\n\n**Rückblick:** Löschen oder ausweichen?\n\n[[Klick]]\n\nBeides gleichzeitig, aber ohne Löschen hilft das Ausweichen nicht lange."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-klimahandeln-st-mc",
+     "po-klimahandeln-st-rosine-mc"
+    ]
+   }
+  ]
  }
 ]/*VORLAGEN*/;
 /* Fertige Aufgabenpakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
@@ -18083,11 +18685,123 @@ const PK_VORLAGEN=/*PAKETE*/[
    "pu4-fo-pk-meldung-mc-l"
   ],
   "leicht": "pk-pu4-forschung"
+ },
+ {
+  "id": "pk-po-energie",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Energie im Alltag und in der Physik",
+  "thema": "Energie",
+  "beschr": "Passt zum Lernpfad „Energie im Alltag und in der Physik“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-energie-pk-formen-ein",
+   "po-energie-pk-trampolin-tab",
+   "po-energie-pk-kosten",
+   "po-energie-pk-waage-mc",
+   "po-energie-pk-uh-tab",
+   "po-energie-pk-perpetuum-mc"
+  ]
+ },
+ {
+  "id": "pk-po-kraftwerke",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Kraftwerke und Stromversorgung",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Kraftwerke und Stromversorgung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-kraftwerke-pk-kraft-zuord",
+   "po-kraftwerke-pk-wind-mc",
+   "po-kraftwerke-pk-dorf-tab",
+   "po-kraftwerke-pk-pump",
+   "po-kraftwerke-pk-dunkel-mc",
+   "po-kraftwerke-pk-kriterien-mc"
+  ]
+ },
+ {
+  "id": "pk-po-pv",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Photovoltaik: messen und modellieren",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Photovoltaik: messen und modellieren“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-pv-pk-zelle-luecke",
+   "po-pv-pk-reihe-tab",
+   "po-pv-pk-auswertung-tab",
+   "po-pv-pk-hitze-mc",
+   "po-pv-pk-fehlerart-mc",
+   "po-pv-pk-balkon-mc"
+  ]
+ },
+ {
+  "id": "pk-po-mobil",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Nachhaltige Mobilität",
+  "thema": "Energie und Nachhaltigkeit",
+  "beschr": "Passt zum Lernpfad „Nachhaltige Mobilität“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-mobil-pk-hilft-zuord",
+   "po-mobil-pk-laden",
+   "po-mobil-pk-mitfahren-tab",
+   "po-mobil-pk-wasserstoff-mc",
+   "po-mobil-pk-quelle-mc",
+   "po-mobil-pk-rebound-mc"
+  ]
+ },
+ {
+  "id": "pk-po-treibhaus",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Strahlungshaushalt und Treibhauseffekt",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Strahlungshaushalt und Treibhauseffekt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-treibhaus-pk-strahlung-ein",
+   "po-treibhaus-pk-albedo-tab",
+   "po-treibhaus-pk-ausgleich-mc",
+   "po-treibhaus-pk-kamera-mc",
+   "po-treibhaus-pk-wasser-mc",
+   "po-treibhaus-pk-ppm"
+  ]
+ },
+ {
+  "id": "pk-po-klima",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Rückkopplungen und Klimamodelle",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Rückkopplungen und Klimamodelle“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-klima-pk-kreise-zuord",
+   "po-klima-pk-mittel-tab",
+   "po-klima-pk-vulkan-mc",
+   "po-klima-pk-kaestchen-mc",
+   "po-klima-pk-kipp-mc",
+   "po-klima-pk-sicher-mc"
+  ]
+ },
+ {
+  "id": "pk-po-klimahandeln",
+  "m": 5,
+  "v": 1,
+  "titel": "Übung: Handeln: Klimaschutz, Anpassung und faire Argumente",
+  "thema": "Klimaphysik",
+  "beschr": "Passt zum Lernpfad „Handeln: Klimaschutz, Anpassung und faire Argumente“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-klimahandeln-pk-weg-tab",
+   "po-klimahandeln-pk-baum",
+   "po-klimahandeln-pk-hitze-mc",
+   "po-klimahandeln-pk-klein-mc",
+   "po-klimahandeln-pk-frage-mc",
+   "po-klimahandeln-pk-tricks-luecke"
+  ]
  }
 ]/*PAKETE*/;
 /* patch400: Vorlagen mit sek:1 gehören zur Klasse (nr) der Unterstufe, alle anderen zum Modul */
-const vorOk=(v,k)=>!!k&&!v.leicht&&(tSek(v)===1?kSek(k)===1&&+v.m===+(k.nr||k.modul):(kSek(k)===2||!!st.oberst)&&+v.m===+k.modul);
-const pkVorlagen=()=>{const k=klasseById(defKl());return PK_VORLAGEN.filter(v=>vorOk(v,k)&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
+const vorOk=(v,k)=>!!k&&!v.leicht&&(ahsPlan(k)?ahsPos(v,k)>=0:tSek(v)===1?kSek(k)===1&&+v.m===+(k.nr||k.modul):(kSek(k)===2||!!st.oberst)&&+v.m===+k.modul);
+const pkVorlagen=()=>{const k=klasseById(defKl());return ahsOrd(PK_VORLAGEN,k).filter(v=>vorOk(v,k)&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
 const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,vorlageV:t.v||1,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
 /* patch80 (23.12.2026): Fertige Aufgabenpakete haben wie Lernpfade eine Fassung v. Ist die Vorlage neuer als die Kopie im Kurs, erscheint „Neue Fassung verfügbar“. */
 const pkVorlagenNeu=()=>{const k=defKl();return st.pakete.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PK_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
@@ -18095,7 +18809,7 @@ function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div cla
 const istZur=(was,vid,k)=>(was==='pf'?st.pfZ:st.pkZ||[])?.some(z=>z.vorlage===vid&&(!k||z.klasse===k.id));
 const zurMark=was=>` <span class="lzzur" title="Du hast ${was==='pf'?'diesen Lernpfad':'dieses Aufgabenpaket'} zurückgelegt. Zurückholen bringt ${was==='pf'?'ihn':'es'} mit allen Fortschritten wieder in den Kurs.">zurückgelegt</span>`;
 function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${lzGruppen(vs,'pk').map(([th,L])=>`<h4 class="lzvg">${esc(th||'Ohne Themengebiet')}</h4>`+L.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:6px 0 12px;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')).join('')}<p class="small mut" style="margin:0">Ein einzeln übernommenes Paket ist gleich eingeblendet. Bei „Alle übernehmen“ sind die Pakete zuerst ausgeblendet, damit du sie nach und nach einblenden kannst. Die Frist setzt du unter „Bearbeiten“.</p></div>`}
-const pfVorlagen=()=>{const k=klasseById(defKl());return PF_VORLAGEN.filter(v=>vorOk(v,k)&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
+const pfVorlagen=()=>{const k=klasseById(defKl());return ahsOrd(PF_VORLAGEN,k).filter(v=>vorOk(v,k)&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id))};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel+fasW(p))}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){return pfVorlagenUpdHTML()+pfVorlagenKarte()}
@@ -30126,7 +30840,7 @@ const pfDone=(pf,r)=>pf.schritte.length&&pf.schritte.every((_,i)=>r?.done?.[i]);
 function wahlHTML(was){const pf=was==='pf',k=klasseById(defKl()),karte=pf?pfVorlagenKarte():pkVorlagenHTML();
   return`<div class="row" style="margin-bottom:6px"><button class="wzu" data-act="wahlZu">← Zurück</button><h2 style="margin:0">${pf?'Lernpfad':'Aufgabenpaket'} hinzufügen</h2><span class="sp"></span><button data-act="${pf?'newPf':'newP'}">${pf?'+ Eigenen Lernpfad erstellen':'+ Eigenes Aufgabenpaket erstellen'}</button></div><p class="mut" style="margin-top:0">${pf?'Fertige Lernpfade übernimmst du mit einem Klick und passt sie danach an, wenn du willst.':'Fertige Aufgabenpakete übernimmst du mit einem Klick. Frist und Aufgaben änderst du danach unter „Bearbeiten“.'}</p>${karte||`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige ${pf?'Lernpfade':'Aufgabenpakete'}</h3><p class="small mut" style="margin:0">Für ${esc(k?.name||'diesen Kurs')} gibt es keine fertigen ${pf?'Lernpfade':'Aufgabenpakete'}, die du noch nicht übernommen hast.</p></div>`}`}
 /* patch98: Themengebiet = Feld thema, sonst das der Vorlage, sonst das häufigste Thema der enthaltenen Aufgaben */
-function lzThema(x,was){if(x.thema)return x.thema;const V=(was==='pf'?PF_VORLAGEN:PK_VORLAGEN).find(v=>v.id===(x.vorlage||x.id));if(V?.thema)return V.thema;
+function lzThema(x,was){const at=ahsTh(x);if(at)return at;if(x.thema)return x.thema;const V=(was==='pf'?PF_VORLAGEN:PK_VORLAGEN).find(v=>v.id===(x.vorlage||x.id));if(V?.thema)return V.thema;
   const ids=was==='pf'?(x.schritte||[]).flatMap(s=>s.typ==='aufgaben'?(s.aufgaben||[]):[]):(x.aufgaben||[]);const c={};ids.forEach(id=>{const t=taskById(id);if(t?.th)c[t.th]=(c[t.th]||0)+1});
   const kk=klasseById(defKl()),ord=kk?klThemen(kk):[],E=Object.entries(c),E2=E.filter(([k])=>ord.includes(k));/* Themen des Kurses haben Vorrang (M8-Paket mit M6-Aufgaben → Analysis) */
   let b='',n=0;for(const [k,v] of (E2.length?E2:E))if(v>n){b=k;n=v}return b}
@@ -30177,7 +30891,7 @@ function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#
 function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
 /* patch40: Nummer des Lernpfads im Kurs. Einmal vergeben (pf.nr) bleibt sie. Ohne nr: nach Erstellung,
    ein Stapel „Alle übernehmen“ in der Reihenfolge der Vorlagen. Aufgaben heißen dann Lernpfad.Schritt.Aufgabe. */
-function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl&&!fasL(p));let mx=Math.max(0,...l.map(p=>+p.nr||0));const vi=p=>{const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};
+function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl&&!fasL(p));let mx=Math.max(0,...l.map(p=>+p.nr||0));const vi=p=>{const a=ahsPos(p,klasseById(p.klasse));if(a>=0)return a;const k=PF_VORLAGEN.findIndex(v=>v.id===p.vorlage);return k<0?1e4:k},o={};
   l.forEach(p=>{if(p.nr)o[p.id]=+p.nr});l.filter(p=>!p.nr).sort((a,b)=>Math.floor((a.erstellt||0)/6e4)-Math.floor((b.erstellt||0)/6e4)||vi(a)-vi(b)||(a.erstellt||0)-(b.erstellt||0)).forEach(p=>{o[p.id]=++mx});l.forEach(p=>{o[p.id+'-l']=o[p.id]});return o}
 /* ---------- Physik Unterstufe (patch700, ab 01.01.2027) ----------
    Animationen pu…, Bilder 'pu-…' für 2. bis 4. Klasse. Hilfen aus patch500 (phSzene, phAnz, phPf, phRe, phTomS …).
@@ -31112,13 +31826,84 @@ ANIM.pumeldung={unter:'Erfundene, aber typische Meldungen. Drei Fragen helfen: W
     Q(K('Forschungsinstitut',['Neue Batterie hält doppelt so lang','Getestet: 12 kleine Zellen.','„Bis zum Handy dauert es noch Jahre.“']),0,'Wer sagt, was er noch nicht weiß, ist meist glaubwürdig.'),
     Q(K('Kettennachricht',['Morgen verdunkelt sich die Erde 6 Tage!','Das sagt „ein Forscher der NASA“.','Bitte sofort an 10 Leute weiterschicken!'],'#1e8449'),1,'Kein Name, Zeitdruck, Weiterschicken: drei Warnzeichen. Auf der Seite der NASA steht davon nichts.'),
     Q(K('Wetterdienst',['Satelliten messen: Das Meer steigt','4 bis 5 mm im Jahr, seit 1993 gemessen.','Alle Daten stehen frei im Internet.']),0,'Gemessen über viele Jahre, und jeder darf nachrechnen.')]})}};
+
+/* ---------- AHS-Oberstufe, 5. Klasse: Energie und Nachhaltigkeit (po…, 02.01.2027) ---------- */
+const poBalk=(y,t,p,c,o)=>puTx(146,y+15,t,{s:13.5,a:'end',b:0,c:'#222'})+phRe(152,y,p*(o?.k||3.4),20,c,' rx="3"')+puTx(158+p*(o?.k||3.4),y+15,(o?.v||p)+(o?.e||' %'),{s:14,a:'start'});
+/* Achsenkreuz: Bereich x0..x1, y0 (unten) bis y1 (oben) */
+const poAch=(x0,x1,y0,y1,tx,ty)=>phPf(x0,y0,x1,y0,'#222',1.6)+phPf(x0,y0,x0,y1,'#222',1.6)+puTx(x1,y0+30,tx,{s:13.5,a:'end'})+puTx(x0+7,y1+8,ty,{s:13.5,a:'start'});
+const poLin=(P,c,w,d)=>P.length>1?puPa('M'+P.map(p=>f1(p[0])+' '+f1(p[1])).join(' L'),0,c,w||2.8,d?` stroke-dasharray="${d}"`:''):'';
+ANIM.poball={unter:'Ein Ball (Lageenergie am Anfang 10 J) springt. Bei jedem Aufprall werden 30 % der Energie zu Wärme. Grün: Lageenergie, blau: Bewegungsenergie, rot: Wärme.',foto:{knopf:1,zeit:.45,neben:true,t:'Die drei Balken ergeben immer zusammen 10 J. Mit jedem Aufprall wächst der rote.'},init(box){
+  const g=10,H=1.25;const Z=t=>{let E=10,T=Math.sqrt(2*H/g),n=0,a=t;if(a<T)return{h:H-g*a*a/2,E,n};a-=T;while(n<12){E*=.7;n++;const v=Math.sqrt(2*g*H*E/10),D=2*v/g;if(a<D)return{h:v*a-g*a*a/2,E,n};a-=D}return{h:0,E:0,n:99}};
+  phSzene(box,{h:236,T:7,tempo:1,start:'▶ Loslassen',mal(t,fertig){let{h,E,n}=Z(t);if(fertig){h=0;E=0;n=99}const L=10*h/H,K=Math.max(0,E-L),W=10-E;let s=phRe(0,196,150,14,'#a1887f')+svgL(20,196-H*120,120,196-H*120,'#bbb',1.4,'5 5')+puKr(70,183-h*120,13,'#e67e22','#7e3f00',2);if(n>0)s+=phRe(50,198,40,8,puH('#a1887f','#e74c3c',W/10),' rx="4"');
+      const Y=v=>200-v*14.5,x=[176,232,288];[[L,PU_G,'Lage'],[K,PU_I,'Bewegung'],[W,PU_Q,'Wärme']].forEach(([v,c,t],i)=>{s+=phRe(x[i],Y(v),40,200-Y(v),c)+puTx(x[i]+20,Y(v)-5,abZ(v,1),{s:13.5,c})+puTx(x[i]+20,218,t,{s:i===1?12:13})});s+=svgL(168,200,340,200,'#333',1.6)+puTx(254,36,'Summe: 10 J',{s:15});return[s,`Ball, ${n>90?'Ende':n+' Aufpralle'}: Wärme ${abZ(W,1)} J`]},
+    text(t,f){const{n}=Z(t);return!t?['Wird die Summe der Balken kleiner?','Achte auf den roten Balken.']:f||n>90?['Der Ball liegt, alle 10 J sind Wärme','Die Energie ist noch da, aber niemand kann sie mehr nutzen.']:n===0?['Lageenergie wird zu Bewegungsenergie','']:[`${n}. Aufprall: wieder ein Teil als Wärme weg`,'Die Summe bleibt 10 J.']}})}};
+ANIM.ponetz={unter:'Ein Sommertag in einem vereinfachten Land. Schwarz: Bedarf. Blau: Wasserkraft, grün: Wind, gelb: Sonne, violett: aus dem Speicher, rot: Gas. Schraffiert: Überschuss. Der Speicher ist um Mitternacht zu einem Drittel voll.',foto:{sl:[.7,.3,.6],neben:true,t:'Viel Sonne und ein Speicher: Der Überschuss vom Mittag deckt einen Teil des Abends.'},init(box){
+  const B=h=>6+1.6*Math.exp(-Math.pow((h-9)/3.5,2))+2.6*Math.exp(-Math.pow((h-19)/2.6,2))-1.2*Math.exp(-Math.pow((h-3.5)/3,2)),R=S=>{const o=[];let sp=S.k*.35;for(let h=0;h<24;h+=.5){const so=S.s*Math.max(0,Math.sin((h-5.5)/15*Math.PI))*1,w=S.w*(1+.25*Math.sin(h/3+1)),wa=3,b=B(h);let r=b-wa-w-so,e=0,g=0,u=0;if(r<0){const l=Math.min(-r*.5*.8,S.k-sp);sp+=l;u=-r-l/.5/.8}else{e=Math.min(r,sp/.5);sp-=e*.5;g=r-e}o.push({h,b,wa,w,so,e,g,u,sp})}return o};
+  puWerk(box,{h:262,S:{s:3,w:1,k:0},reg:[['s','Sonne',0,10,.5,v=>v+' GW'],['w','Wind',0,4,.5,v=>String(v).replace('.',',')+' GW'],['k','Speicher',0,30,2,v=>v+' GWh']],mal(S){const o=R(S),X=h=>34+h*12.9,Y=p=>222-p*13.6;let s='';
+      const fl=(u,o2,c,x)=>puPa('M'+o.map((q,i)=>f1(X(q.h))+' '+f1(Y(o2(q)))).join(' L')+' L'+o.slice().reverse().map(q=>f1(X(q.h))+' '+f1(Y(u(q)))).join(' L')+' Z',c,0,0,x||'');
+      const a=q=>q.wa,b=q=>a(q)+q.w,c=q=>b(q)+q.so,d=q=>Math.max(c(q),c(q)+q.e),e=q=>d(q)+q.g;s+=fl(()=>0,a,'#5dade2')+fl(a,b,'#82c091')+fl(b,c,'#f7dc6f')+fl(c,d,'#a569bd')+fl(d,e,'#e57368');
+      s+=`<defs><pattern id="poNz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7d6608" stroke-width="2"/></pattern></defs>`+fl(q=>c(q)-q.u,c,'url(#poNz)');
+      s+=poAch(34,350,222,34,'Uhrzeit','Leistung in GW')+[0,6,12,18,24].map(h=>puTx(X(h)+(h===24?-4:0),238,h,{s:13,b:0})).join('')+[5,10].map(p=>svgL(30,Y(p),34,Y(p),'#222',1.5)+puTx(27,Y(p)+5,p,{s:13,a:'end',b:0})).join('')+poLin(o.map(q=>[X(q.h),Y(q.b)]),'#1b2631',3);
+      const G=o.reduce((z,q)=>z+q.g*.5,0),U=o.reduce((z,q)=>z+q.u*.5,0);S.G=G;S.U=U;s=phAnz(104,114,'Gas',Math.round(G),'GWh',PU_Q)+phAnz(224,134,'zu viel',Math.round(U),'GWh','#7d6608')+s;return[s,`Gas ${Math.round(G)} GWh, Überschuss ${Math.round(U)} GWh.`]},
+    text(S){return S.G<1&&S.U<3?['Geschafft: ein Tag fast ohne Gas und ohne Überschuss','Im Winter ist es viel schwerer. Warum?']:S.G<1?['Kein Gas nötig, aber viel Überschuss','Geht es auch mit weniger Anlagen?']:S.U>8?['Mittags zu viel, abends zu wenig','Was hilft: mehr Sonne oder mehr Speicher?']:['Es fehlt noch Strom, Gas springt ein','Wann am Tag fehlt am meisten?']}})}};
+ANIM.popv={unter:'Messstation: Modul mit 200 W bei senkrechtem Licht. Stell den Winkel ein und miss mehrmals. Jede Messung streut ein wenig. Grau gestrichelt: das Modell.',foto:{sl:[.333],k:['Mehrmals messen'],neben:true,t:'Die Messpunkte liegen um das Modell herum, aber nie genau darauf.'},init(box){let z=7;
+  const V=w=>200*Math.cos(w*Math.PI/180),mess=S=>{const r=(phRn(z++)+phRn(z++)+phRn(z++)-1.5)*9;S.M.push([S.w,Math.max(0,Math.round(V(S.w)+r*(S.w>85?.25:1)))])};
+  puWerk(box,{h:262,S:{w:0,M:[]},reg:[['w','Winkel',0,90,15,v=>v+'°']],knopf:[['Messen',mess],['Mehrmals messen',S=>{for(let i=0;i<5;i++)mess(S)}],['↺ Löschen',S=>{S.M=[]}]],mal(S){let s=phRe(0,24,150,210,'#d6ecfa',' rx="8"')+puSo(75,46,12);const a=S.w*Math.PI/180,c=Math.cos(a)*50,q=Math.sin(a)*50;for(let i=-3;i<=3;i++){const x=75+i*15,tr=Math.abs(i*15)<=c;const y=tr?160+(c>1?(i*15)/c*q:0)-4:222;s+=svgL(x,72,x,y,tr?'#f39c12':'#f5d9a8',tr?3:2)}
+      s+=svgL(75-c,160-q,75+c,160+q,'#1b2631',9)+svgL(75-c,160-q,75+c,160+q,'#2e6da4',5)+svgL(75,160,75,214,'#666',4)+phRe(40,214,70,8,'#888')+puTx(75,250,'Breite im Licht: '+Math.round(Math.cos(a)*100)+' %',{s:13.5});
+      const X=w=>186+w*1.68,Y=p=>220-p*.78;s+=poAch(186,352,220,44,'Winkel in °','P in W')+[30,60,90].map(w=>puTx(X(w),236,w,{s:12.5,b:0})).join('')+[100,200].map(p=>svgL(182,Y(p),350,Y(p),'#e3e8ee',1)+puTx(181,Y(p)+4,p,{s:12.5,a:'end',b:0})).join('');
+      s+=poLin(Array.from({length:31},(_,i)=>[X(i*3),Y(V(i*3))]),'#8a94a0',2.2,'6 5')+S.M.map(m=>puKr(X(m[0]),Y(m[1]),4,'#c0392b','#fff',1)).join('');
+      const A=S.M.filter(m=>m[0]===S.w).map(m=>m[1]);S.A=A;return[s,`Winkel ${S.w} Grad, ${A.length} Messungen.`]},
+    text(S){const A=S.A;if(!A.length)return['Drück auf „Messen“','Was erwartest du bei diesem Winkel?'];const m=A.reduce((a,b)=>a+b,0)/A.length,d=Math.max(...A.map(x=>Math.abs(x-m)));return[`Letzte Messung: ${A[A.length-1]} W`,A.length<3?'Miss noch ein paar Mal beim selben Winkel.':`${A.length} Messungen: im Mittel ${Math.round(m)} W, größte Abweichung ${Math.round(d)} W. Modell: ${Math.round(V(S.w))} W.`]}})}};
+ANIM.pofahr={unter:'Ein Auto fährt mit gleichbleibendem Tempo. Rot: Luftwiderstand, braun: Rollwiderstand, grün: Kraft des Motors. Unten: Energie an den Rädern für 100 km.',foto:{sl:[.75],neben:true,t:'Bei hohem Tempo kostet die Luft viel mehr als die Reifen.'},init(box){
+  puWerk(box,{h:250,S:{v:50,x:0,b:0},start:'▶ Fahren',reg:[['v','Tempo',20,140,10,v=>v+' km/h']],wahl:[['Auto',S=>{S.b=0}],['mit Dachbox',S=>{S.b=1}]],tick(S,dt){S.x+=S.v*dt*2.2},mal(S){const L=2.1*S.v*S.v/2500*(S.b?1.25:1),R=5;let s=phRe(0,28,360,96,'#d6ecfa',' rx="6"')+phRe(0,124,360,16,'#6b7280');for(let i=0;i<7;i++){const x=((i*64-S.x)%448+448)%448-40;s+=phRe(x,130,30,4,'#fff')}
+      for(let i=0;i<4;i++){const x=((i*110-S.x*.35)%440+440)%440-50;s+=puEl(x,120,26,20,'#a9d18e')+phRe(x-3,116,6,10,'#8d6e63')}
+      const x=150;s+=puPa(`M${x-58} 112 v-18 q2 -8 14 -9 l16 -20 q2 -3 8 -3 h34 q6 0 10 5 l16 19 q16 2 17 10 v16 Z`,'#c0392b','#5b1a13',2)+puPa(`M${x-22} 84 l12 -16 h14 v16 Z M${x+10} 84 v-16 h14 l12 16 Z`,'#d6ecfa','#5b1a13',1.5)+[x-34,x+34].map(a=>puKr(a,113,12,'#2b2b2b','#111',1.5)+puKr(a,113,5,'#c8ced6')+svgL(a,113,a+11*Math.cos(S.x/8),113+11*Math.sin(S.x/8),'#c8ced6',1.6)).join('');if(S.b)s+=phRe(x-26,48,58,13,'#34495e',' rx="6"');
+      s+=phPf(x+60,86,x+66+L*6.4,86,PU_Q,6).replace('','')+puTx(x+70,74,'Luft',{s:13.5,a:'start',c:PU_Q})+phPf(x-64,104,x-70-R*6.4,104,'#8d6e63',5);s=s.replace(phPf(x+60,86,x+66+L*6.4,86,PU_Q,6),phPf(x+66+L*6.4,86,x+62,86,PU_Q,6)).replace(phPf(x-64,104,x-70-R*6.4,104,'#8d6e63',5),phPf(x-60,104,x-62-R*6.4,104,'#8d6e63',5))+puTx(x-66,96,'Rollen',{s:13.5,a:'end',c:'#6d4c41'});
+      const k=9.6;s+=puTx(8,172,'Energie an den Rädern für 100 km',{s:14,a:'start'})+phRe(8,182,R*k,26,'#a1887f')+phRe(8+R*k,182,L*k,26,'#e57368')+puTx(8+R*k/2,200,'5',{s:14,c:'#fff'})+(L>1.2?puTx(8+R*k+L*k/2,200,abZ(L,L<10?1:0),{s:14,c:'#fff'}):'')+puTx(16+(R+L)*k,200,Math.round(R+L)+' kWh',{s:15,a:'start'})+puTx(8,230,'braun: Rollwiderstand, rot: Luftwiderstand',{s:13,a:'start',b:0});S.L=L;return[s,`Tempo ${S.v} km/h: Rollen 5 kWh, Luft ${abZ(L,1)} kWh.`]},
+    text(S){return S.L<3.5?['Langsam: Die Reifen kosten mehr als die Luft','Verdopple das Tempo. Was macht der rote Balken?']:S.L<6.5?['Ungefähr gleich viel für Reifen und Luft','']:['Schnell: Die Luft kostet am meisten','Doppeltes Tempo heißt vierfacher Luftwiderstand.']}})}};
+BILDER['po-endverbrauch']={alt:'Balken: Energieverbrauch in Österreich 2024. Erdölprodukte 35 Prozent, Strom 22, Erneuerbare 20, Erdgas 15, Fernwärme 7, Kohle und Abfälle 2.',w:420,h:196,mw:460,svg(){return[['Erdölprodukte',35,'#7f8c8d'],['Strom',22,'#2e86c1'],['Holz, Umwelt …',20,'#27ae60'],['Erdgas',15,'#e57368'],['Fernwärme',7,'#e67e22'],['Kohle, Abfälle',2,'#4d5656']].map(([t,p,c],i)=>poBalk(10+i*30,t,p,c,{k:5.6})).join('')}};
+BILDER['po-strommix']={alt:'Stromerzeugung in Österreich 2025: Wasserkraft 51 Prozent, Photovoltaik 13, Erdgas 13, Windkraft 12, Biomasse 6, anderes 5.',w:420,h:196,mw:460,svg(){return[['Wasserkraft',51,'#2e86c1'],['Photovoltaik',13,'#f1c40f'],['Erdgas',13,'#e57368'],['Windkraft',12,'#58b368'],['Biomasse',6,'#8d6e63'],['anderes',5,'#95a5a6']].map(([t,p,c],i)=>poBalk(10+i*30,t,p,c,{k:4.2})).join('')}};
+BILDER['po-pumpspeicher']={alt:'Pumpspeicherkraftwerk: oberer See, unterer See, dazwischen ein Rohr mit Maschinenhaus. Mittags wird Wasser hinaufgepumpt, abends fließt es hinunter.',w:420,h:220,mw:460,svg(){return phRe(0,0,420,220,'#eaf5fc')+puPa('M0 60 H96 Q150 62 190 130 T330 186 H420 V220 H0 Z','#9fb98a')+puPa('M10 44 H100 Q92 66 60 66 H30 Q14 66 10 44 Z','#3d8fd1')+puPa('M310 184 H414 Q410 206 380 206 H340 Q316 206 310 184 Z','#3d8fd1')+puPa('M90 58 L270 176 H316',0,'#1f618d',9)+phRe(244,150,46,34,'#fdf6e3',' stroke="#333" stroke-width="2"')+puTx(267,172,'M/G',{s:14})+phPf(226,118,148,68,PU_Q,4)+phPf(118,98,196,150,PU_I,4)+puTx(232,82,'mittags: hinauf',{s:15,a:'start',c:PU_Q})+puTx(232,100,'(pumpen)',{s:13.5,a:'start',b:0})+puTx(28,140,'abends: hinunter',{s:15,a:'start',c:PU_I})+puTx(28,158,'(Strom erzeugen)',{s:13.5,a:'start',b:0})+puTx(56,34,'oberer See',{s:14})+puTx(362,176,'unterer See',{s:14})}};
+BILDER['po-solarzelle']={alt:'Schnitt durch eine Solarzelle: Licht trifft auf Silizium, Elektronen wandern zur oberen Schicht und fließen durch den äußeren Stromkreis mit einer Lampe.',w:420,h:210,mw:460,svg(){let s=puSo(40,34,16);for(const x of[90,140,190])s+=phPf(x-34,30,x,76,'#f39c12',4);s+=phRe(50,80,200,44,'#9ec9ef',' stroke="#333" stroke-width="1.6"')+phRe(50,124,200,54,'#f6cba8',' stroke="#333" stroke-width="1.6"')+svgL(50,124,250,124,'#333',2.6,'7 5')+puTx(150,98,'Silizium, Schicht 1 (−)',{s:14})+puTx(150,168,'Silizium, Schicht 2 (+)',{s:14});for(const x of[84,150,216])s+=puKr(x,140,6,PU_I,'#fff',1.4)+phPf(x,132,x,106,PU_I,2.6);s+=puPa('M250 92 H352 V112 M352 156 V168 H250',0,'#444',3)+puGl(352,156,.8,.62)+phPf(286,92,314,92,PU_I,3)+puTx(300,82,'Elektronen',{s:13.5,c:PU_I})+puTx(300,190,'Gleichstrom',{s:13.5});return s}};
+BILDER['po-pvtag']={alt:'Leistung über den Tag: Süddach mit hohem Gipfel zu Mittag, Ostdach mit Gipfel am Vormittag, Westdach mit Gipfel am Nachmittag.',w:420,h:220,mw:460,svg(){const X=h=>44+(h-5)*24,Y=p=>184-p*140,K=(m,b,a,c)=>poLin(Array.from({length:57},(_,i)=>{const h=5+i/4;return[X(h),Y(a*Math.exp(-Math.pow((h-m)/b,2))*Math.min(1,Math.max(0,(h-5)/1.5),Math.max(0,(19-h)/1.5)))]}),c,3.2);return poAch(44,404,184,26,'Uhrzeit','Leistung')+[6,9,12,15,18].map(h=>puTx(X(h),200,h,{s:13.5,b:0})).join('')+K(12,3.6,.96,PU_Q)+K(9.8,3.1,.8,PU_U)+K(14.2,3.1,.8,PU_I)+puTx(X(12),36,'Süden',{s:14.5,c:PU_Q})+puTx(X(7.1),86,'Osten',{s:14.5,c:PU_U})+puTx(X(17),86,'Westen',{s:14.5,c:PU_I})}};
+BILDER['po-motoren']={alt:'Von 100 Joule kommen beim Benzinmotor 25 an die Räder und 75 werden Wärme, beim Elektromotor 80 an die Räder und 20 Wärme.',w:420,h:190,mw:460,svg(){const Z=(y,t,n,c)=>puTx(6,y-8,t,{s:15,a:'start'})+phRe(6,y,n*3.9,42,c)+phRe(6+n*3.9,y,(100-n)*3.9,42,'#f5b7b1')+puTx(6+n*1.95,y+27,n+' J Räder',{s:14.5,c:'#fff'})+puTx(6+n*3.9+(100-n)*1.95,y+27,(100-n)+' J'+(n<50?' Wärme':''),{s:14.5,c:'#7b241c'});return Z(30,'Benzinmotor: 100 J aus dem Tank',25,'#b9770e')+Z(124,'Elektromotor: 100 J aus der Steckdose',80,'#1e8449')}};
+
+/* ---------- AHS-Oberstufe: Klimaphysik ---------- */
+ANIM.pobilanz={unter:'Modell mit einer Gasschicht. Gelb: Sonnenlicht, orange: zurückgeworfen, rot: Infrarot. Zahlen in Watt je Quadratmeter.',foto:{sl:[.78,.3],knopf:1,zeit:1,neben:true,t:'Im Gleichgewicht geht gleich viel hinaus, wie bleibt.'},init(box){
+  const Ts=S=>340*(1-S.a/100)/(1-S.g/200),sig=5.67e-8,T=q=>Math.pow(q/sig,.25)-272.95;
+  puWerk(box,{h:250,S:{g:78,a:30,q:390,t:0},start:'▶ Zeit laufen lassen',reg:[['g','Treibhausgase',0,100,1,v=>v===0?'keine':v<76?'weniger':v<=80?'wie heute':'mehr'],['a','zurückgeworfen',10,60,5,v=>v+' %']],knopf:[['↺ wie heute',S=>{S.g=78;S.a=30;S.q=390}]],tick(S,dt){S.t+=dt;const z=Ts(S);S.q+=(z-S.q)*Math.min(1,dt*1.3);if(Math.abs(z-S.q)<.3)S.q=z},mal(S){const R=340*S.a/100,bl=340-R,hin=S.q*(1-S.g/200),rk=S.q*S.g/200,w=v=>Math.max(1.6,v/34);let s=phRe(0,26,360,176,'#12203f')+phRe(0,110,360,92,'#9cc9ea')+phRe(0,202,360,48,puH('#dfeaf2','#7cb342',Math.min(1,Math.max(0,(T(S.q)+12)/24))));
+      s+=phRe(0,112,360,20,`rgba(192,57,43,${(.08+S.g/180).toFixed(2)})`)+puTx(352,127,S.g?'Treibhausgase':'keine Treibhausgase',{s:13,a:'end',c:'#fff',bg:'#5b2a2a'});
+      s+=puSo(28,54,13)+phPf(62,44,96,196,'#f1c40f',w(340))+puTx(60,74,'340',{s:14,c:'#f7dc6f',a:'start'}).replace('x="60.0"','x="82.0"')+phPf(104,190,138,52,'#f39c12',w(R))+puTx(146,74,Math.round(R),{s:14,c:'#fad7a0',a:'start'})+phPf(226,196,226,138,'#e74c3c',w(S.q))+puTx(196,176,Math.round(S.q),{s:14,a:'end',c:'#7b241c'})+phPf(226,108,226,46,'#e74c3c',w(hin))+puTx(238,74,Math.round(hin)+' hinaus',{s:14,a:'start',c:'#f5b7b1'});if(rk>2)s+=phPf(284,138,284,196,'#e74c3c',w(rk))+puTx(296,176,Math.round(rk),{s:14,a:'start',c:'#7b241c'});
+      const t=T(S.q);S.d=bl-hin;s+=puTx(180,234,'Boden: '+(t<0?'−':'')+Math.abs(Math.round(t))+' °C',{s:18});return[s,`Boden ${Math.round(t)} Grad, hinein ${Math.round(bl)}, hinaus ${Math.round(hin)} Watt je Quadratmeter.`]},
+    text(S){const b=Math.round(340*(1-S.a/100));return Math.abs(S.d)<2?[`Im Gleichgewicht: ${b} W bleiben, ${b} W gehen hinaus`,'Verändere etwas und lass die Zeit laufen.']:S.d>0?['Es geht weniger hinaus, als bleibt','Lass die Zeit laufen: Was macht die Temperatur?']:['Es geht mehr hinaus, als bleibt','Lass die Zeit laufen: Was macht die Temperatur?']}})}};
+ANIM.porueck={unter:'Rechnung für doppelt so viel CO₂. Jeder Balken ist eine Runde: Was die Rückkopplung aus der letzten Runde noch dazumacht. Vereinfachtes Modell.',foto:{k:['Wasserdampf','Eis','Wolken'],knopf:1,zeit:6,neben:true,t:'Jede Runde bringt weniger dazu. Die Summe nähert sich rund 3 °C.'},init(box){
+  const F=S=>(S.f[0]?.4:0)+(S.f[1]?.12:0)+(S.f[2]?.08:0),z=i=>S=>{S.f[i]=S.f[i]?0:1;S.n=0;S.t=0};
+  puWerk(box,{h:240,S:{f:[0,0,0],n:0,t:0},start:'▶ Runden rechnen',knopf:[['Wasserdampf',z(0)],['Eis',z(1)],['Wolken',z(2)]],tick(S,dt){if(S.n>=9)return false;S.t+=dt;if(S.t>.55){S.t=0;S.n++}},mal(S){const f=F(S),X=i=>52+i*30,Y=v=>200-v*46;let s=poAch(40,352,200,38,'Runde','Erwärmung in °C');[1,2,3].forEach(v=>{s+=svgL(40,Y(v),348,Y(v),'#e3e8ee',1)+puTx(34,Y(v)+5,v,{s:13,a:'end',b:0})});let u=0;for(let i=0;i<=S.n;i++){const d=1.2*Math.pow(f,i);if(i===0||d>.0005){s+=phRe(X(i),Y(u+d),22,Math.max(.5,Y(u)-Y(u+d)),i?'#e67e22':'#c0392b');if(u)s+=phRe(X(i),Y(u),22,200-Y(u),'#f6d5c0');u+=d}else s+=phRe(X(i),Y(u),22,200-Y(u),'#f6d5c0');s+=puTx(X(i)+11,216,i,{s:12.5,b:0})}
+      ['Wasserdampf','Eis','Wolken'].forEach((t,i)=>{s+=puTx(190+(i===0?-20:i===1?58:112),24,(S.f[i]?'✓ ':'✗ ')+t,{s:13.5,c:S.f[i]?PU_G:'#8a94a0'})});S.u=u;s+=puTx(X(S.n)+11,Y(u)-6,abZ(u,1),{s:15,c:'#7b241c'});return[s,`Nach ${S.n} Runden ${abZ(u,1)} Grad.`]},
+    text(S){const f=F(S);return S.n===0?['Das CO₂ allein: 1,2 °C',f?'Jetzt „Runden rechnen“.':'Schalte eine oder mehrere Rückkopplungen ein.']:!f?['Ohne Rückkopplung kommt nichts dazu','']:S.n<9?['Jede Runde bringt etwas dazu','Aber immer weniger.']:[`Ergebnis: rund ${abZ(S.u,1)} °C`,f>.55?'Das ist der wahrscheinlichste Wert des Weltklimarats.':'Schalte noch eine Rückkopplung dazu.']}})}};
+ANIM.potrick={unter:'Erfundene Kommentare aus einem sozialen Netzwerk. Welcher Trick steckt dahinter?',foto:{tx:'**Spiel „Erkennst du den Trick?“** Kunstprofessor zum Klima: Pseudo-Experte. „Es schneit, wo bleibt die Erwärmung?“: Rosinenpicken. „Erst bei 100 % Sicherheit“: unerfüllbare Erwartung. „Früher gab es auch Warmzeiten“: Logikfehler. „Alle Daten sind gefälscht“: Verschwörungsmythos. „Der Meeresspiegel stieg seit 1993 um rund 11 cm“: kein Trick, überprüfbar.'},init(box){
+  const K=(n,Z,f)=>()=>phRe(18,30,324,128,'#fff',' rx="14" stroke="#c5ccd6" stroke-width="2"')+puKr(46,58,16,f)+puTx(46,63,n[0],{s:16,c:'#fff'})+puTx(70,63,n,{s:14.5,a:'start',c:'#444'})+Z.map((z,i)=>puTx(34,94+i*23,z,{s:15.5,a:'start',b:0})).join('');
+  const P='Pseudo-Experte',L='Logikfehler',U='unerfüllbar',R='Rosinenpicken',V='Mythos',O='kein Trick';
+  puQuiz(box,{h:170,R:[[K('Kurt',['„Professor Berger sagt, CO₂ schadet nicht.','Er unterrichtet seit 30 Jahren Kunst!“'],'#8e44ad'),'Welcher Trick?',[P,R,V],0,'Ein Titel allein reicht nicht. Entscheidend ist, ob jemand vom Fach ist.'],
+    [K('Rosi',['„Schnee im April! Und wo bleibt jetzt','die Erderwärmung?“'],'#c0392b'),'Welcher Trick?',[U,R,V],1,'Ein einzelner Tag wird herausgepickt. Klima ist ein Mittel über Jahrzehnte.'],
+    [K('Uwe',['„Die Modelle sind nicht zu 100 % sicher.','Also glaube ich gar nichts.“'],'#2e86c1'),'Welcher Trick?',[L,P,U],2,'Absolute Sicherheit gibt es in keiner Wissenschaft, auch nicht in der Medizin.'],
+    [K('Lotte',['„Der Meeresspiegel ist seit 1993 um rund','11 cm gestiegen, sagt die Welt-','wetterorganisation.“'],'#1e8449'),'Welcher Trick?',[O,R,P],0,'Zahl, Zeitraum und Quelle sind angegeben. Das kann man nachprüfen.'],
+    [K('Leo',['„Im Mittelalter war es auch einmal warm,','ganz ohne Autos. Also sind Autos egal.“'],'#d35400'),'Welcher Trick?',[V,L,O],1,'Aus einer früheren natürlichen Ursache folgt nicht, dass es heute dieselbe ist.'],
+    [K('Vera',['„Alle Messstationen der Welt werden','heimlich verstellt!“'],'#34495e'),'Welcher Trick?',[R,P,V],2,'Tausende Stationen, Satelliten und Schiffe in vielen Ländern zeigen unabhängig dasselbe.']]})}};
+BILDER['po-co2schwing']={alt:'Stickstoff mit zwei gleichen Atomen: Infrarot geht vorbei. Kohlendioxid: Die äußeren Atome schwingen, Infrarot wird aufgenommen und in alle Richtungen abgegeben.',w:420,h:200,mw:460,svg(){const W=(x,y,n,c)=>puPa(`M${x} ${y} `+Array.from({length:n},(_,i)=>`q5 ${i%2?8:-8} 10 0`).join(' '),0,c||'#e74c3c',2.6);return puTx(105,20,'Stickstoff N₂',{s:15})+puTx(315,20,'Kohlendioxid CO₂',{s:15})+svgL(210,10,210,190,'#d5dbe2',1.5)+W(14,70,17,'#e74c3c')+phPf(184,70,200,70,'#e74c3c',2.6)+svgL(80,112,130,112,'#555',4)+puKr(80,112,17,'#3f7fbf','#1f3f60',2)+puKr(130,112,17,'#3f7fbf','#1f3f60',2)+puTx(105,160,'Infrarot geht vorbei',{s:14})+W(222,100,4)+puKr(315,100,15,'#4a4f55','#111',2)+svgL(300,98,282,90,'#555',4)+svgL(330,98,348,90,'#555',4)+puKr(276,87,14,'#d9534f','#7b241c',2)+puKr(354,87,14,'#d9534f','#7b241c',2)+phPf(276,70,276,54,'#7b241c',2)+phPf(354,70,354,54,'#7b241c',2)+phPf(315,122,315,134,'#555',2)+phPf(376,100,402,84,'#e74c3c',3)+phPf(372,118,394,140,'#e74c3c',3)+phPf(258,118,236,140,'#e74c3c',3)+puTx(315,160,'Atome schwingen,',{s:14})+puTx(315,178,'Infrarot wird aufgenommen',{s:14})}};
+BILDER['po-co2kurve']={alt:'CO₂-Gehalt der Luft von 1750 bis 2024: lange bei 280 ppm, seit 1950 steil ansteigend auf 424 ppm.',w:420,h:210,mw:460,svg(){const P=[[1750,278],[1800,283],[1850,286],[1900,296],[1930,307],[1950,311],[1960,317],[1970,326],[1980,339],[1990,354],[2000,370],[2010,390],[2020,414],[2024,424]],X=j=>48+(j-1750)*1.24,Y=v=>172-(v-260)*.86;return poAch(48,404,172,16,'Jahr','CO₂ in ppm')+[300,350,400].map(v=>svgL(48,Y(v),396,Y(v),'#e3e8ee',1)+puTx(43,Y(v)+5,v,{s:13,a:'end',b:0})).join('')+[1750,1850,1950].map(j=>puTx(X(j),188,j,{s:13,b:0})).join('')+poLin(P.map(p=>[X(p[0]),Y(p[1])]),PU_Q,3.4)+puKr(X(2024),Y(424),5,PU_Q,'#fff',1.4)+puTx(X(2024)-8,Y(424)+2,'2024: 424',{s:14,a:'end',c:PU_Q})}};
+const poKreis=(Z,c)=>{const M=[[210,30],[344,104],[210,178],[76,104]];let s='';const A=[[278,44,326,76],[326,132,282,160],[140,162,96,134],[92,76,140,46]];A.forEach(a=>{s+=phPf(a[0],a[1],a[2],a[3],c,4)});Z.forEach((z,i)=>{s+=phRe(M[i][0]-66,M[i][1]-22,132,44,'#fff',` rx="10" stroke="${c}" stroke-width="2"`)+z.map((t,k)=>puTx(M[i][0],M[i][1]+(z.length>1?-3+k*17:5),t,{s:13.5})).join('')});return s};
+BILDER['po-eiskreis']={alt:'Kreislauf: Es wird wärmer, helles Eis schmilzt, dunkles Meer nimmt mehr Licht auf, noch mehr Wärme, und wieder von vorne.',w:420,h:210,mw:440,svg(){return poKreis([['Es wird wärmer.'],['Helles Eis','schmilzt.'],['Dunkles Meer','nimmt Licht auf.'],['Mehr Energie','bleibt da.']],PU_Q)+puTx(210,110,'verstärkt',{s:16,c:PU_Q})}};
+BILDER['po-gitter']={alt:'Erdkugel mit einem Gitter aus Kästchen, daneben ein einzelnes Kästchen mit Pfeilen für Luft, Strahlung und Wasserdampf.',w:420,h:210,mw:460,svg(){let s=puKr(108,104,84,'#4aa3df','#1f4e79',2)+puPa('M70 50 q30 -12 44 6 q-4 22 -30 24 q-22 -6 -14 -30 Z M104 96 q36 -8 44 20 q-10 40 -34 46 q-16 -28 -10 -66 Z','#7cb342');for(const k of[-.66,-.33,0,.33,.66])s+=puEl(108,104,84*Math.abs(Math.sin(k*1.5)),84,0,'#fff',1,' opacity=".8"')+svgL(108-84*Math.cos(k*1.35),104+84*Math.sin(k*1.35),108+84*Math.cos(k*1.35),104+84*Math.sin(k*1.35),'#fff',1);s+=phRe(130,74,20,18,'none',' stroke="#c0392b" stroke-width="2.6"')+svgL(150,74,262,40,'#c0392b',1.4,'5 4')+svgL(150,92,262,160,'#c0392b',1.4,'5 4');s+=puPo([[262,60],[362,60],[362,160],[262,160]],'#eaf5fc','#c0392b',2)+puPo([[262,60],[284,40],[384,40],[362,60]],'#dceefa','#c0392b',2)+puPo([[362,60],[384,40],[384,140],[362,160]],'#cfe6f6','#c0392b',2)+phPf(238,128,282,128,PU_I,4)+phPf(344,128,404,128,PU_I,4)+phPf(278,22,284,82,'#f39c12',4)+phPf(338,110,338,50,PU_Q,3.4)+puTx(312,148,'Luft',{s:13.5,c:PU_I})+puTx(270,30,'Licht',{s:13.5,a:'end',c:'#9a6a00'})+puTx(320,100,'Infrarot',{s:13,c:PU_Q,a:'end'})+puTx(312,190,'ein Kästchen von vielen',{s:14});return s}};
+BILDER['po-szenarien']={alt:'Temperaturkurven bis 2100: bisher plus 1,4 Grad, danach vier Szenarien mit rund 1,4 bis 1,8, 2,7, 3,6 und 4,4 Grad.',w:420,h:226,mw:460,svg(){const X=j=>40+(j-1960)*2.16,Y=v=>188-v*34,B=[[1960,.25],[1980,.45],[2000,.8],[2010,1.0],[2025,1.4]],Z=(e,m,c,t)=>poLin([[2025,1.4],[2050,m],[2075,(m+e)/2+(e>2?.12*(e-2):.04)],[2100,e]].map(p=>[X(p[0]),Y(p[1])]),c,3)+puTx(X(2100)+6,Y(e)+5,t,{s:14,c,a:'start'});return poAch(40,388,188,14,'Jahr','Erwärmung in °C').replace('','')+[1,2,3,4].map(v=>svgL(40,Y(v),344,Y(v),'#e3e8ee',1)+puTx(35,Y(v)+5,v,{s:13,a:'end',b:0})).join('')+[1960,2000,2050,2100].map(j=>puTx(X(j),204,j,{s:13,b:0})).join('')+poLin(B.map(p=>[X(p[0]),Y(p[1])]),'#222',3.4)+Z(4.4,2.4,'#7b241c','4,4')+Z(3.6,2.1,'#c0392b','3,6')+Z(2.7,2.0,'#d68910','2,7')+Z(1.6,1.65,'#1e8449','1,4–1,8')+puTx(X(1978),Y(1.0),'bisher',{s:13.5})}};
+BILDER['po-rosine']={alt:'Erfundene Temperaturwerte über viele Jahre steigen insgesamt. Ein paar rote Punkte herausgegriffen scheinen zu fallen.',w:420,h:200,mw:460,svg(){const P=[3,2,4,3.4,5,4.2,3.8,5.4,4.8,7.6,7,6.5,6.1,5.8,7.2,8,7.4,8.8,8.3,9.6],X=i=>54+i*17.4,Y=v=>162-v*13;return poAch(44,404,162,14,'Jahr','Temperatur')+svgL(X(0),Y(2.5),X(19),Y(9),'#8a94a0',2,'7 5')+poLin([9,10,11,12,13].map(i=>[X(i),Y(P[i])]),PU_Q,3)+P.map((v,i)=>puKr(X(i),Y(v),i>8&&i<14?6:4.6,i>8&&i<14?PU_Q:'#34495e','#fff',1.2)).join('')+puTx(X(8),Y(9.6),'„Es wird kälter!“',{s:14,c:PU_Q})+puTx(X(5),Y(.6),'alle Punkte: Es wird wärmer.',{s:13.5,c:'#34495e',a:'start'})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};
 const pfNrB=pf=>{const n=pfNr(pf);return n?`<span class="pfnr" aria-label="Lernpfad ${n}">${n}</span>`:''};
 /* patch41: Reihenfolge überall: Neues kommt ans Ende. Lernpfade nach ihrer Nummer, Pakete und Tests nach Erstellung;
    ein Stapel „Alle übernehmen“ (gleiche Minute) in der Reihenfolge der Vorlagen. */
-function lzOrdne(){fasAbgleich();const alt=(a,b)=>(a.erstellt||0)-(b.erstellt||0),mi=x=>Math.floor((x.erstellt||0)/6e4),vk=x=>{const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};
+function lzOrdne(){fasAbgleich();const alt=(a,b)=>(a.erstellt||0)-(b.erstellt||0),mi=x=>Math.floor((x.erstellt||0)/6e4),vk=x=>{const a=ahsPos(x,klasseById(x.klasse));if(a>=0)return a;const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};
   st.pakete.sort((a,b)=>mi(a)-mi(b)||vk(a)-vk(b)||alt(a,b));if(st.tests)st.tests.sort(alt);
   const m={};[...new Set(st.pfade.map(x=>x.klasse))].forEach(kl=>Object.assign(m,pfNrs(kl)));st.pfade.sort((a,b)=>(m[a.id]||1e9)-(m[b.id]||1e9)||alt(a,b))}
 function pfNrSync(){if(!S.canTeach)return;const neu=[];[...new Set(st.pfade.map(p=>p.klasse))].forEach(kl=>{const o=pfNrs(kl);st.pfade.filter(p=>p.klasse===kl&&!p.nr&&!fasL(p)).forEach(p=>{p.nr=o[p.id];neu.push(p)})});
@@ -31289,9 +32074,9 @@ function teVorPos(){const tv=document.querySelector('.tevor');if(!tv)return;cons
 document.addEventListener('scroll',e=>{if(e.target?.classList?.contains('tevor'))st.teSc=e.target.scrollTop},true);
 const teChip=(th,ths)=>`<button type="button" class="fk${ths.includes(th)?' on':''}" data-act="teTh" data-v="${esc(th)}" aria-pressed="${ths.includes(th)}">${esc(th)}</button>`;
 /* Themen der anderen Module (Klassen) je Zeile, frühere zuerst */
-function teAltTh(k,ths){const x=kSek(k);const eig=klThemen(k);const alle=stufenTh(k).filter(th=>!eig.includes(th));const plan=planSek(x)||{};const seen=new Set();const cur=+k?.modul||0;
+function teAltTh(k,ths){const x=kSek(k);const eig=klThemen(k);const alle=stufenTh(k).filter(th=>!eig.includes(th));const ahs=ahsPlan(k)&&k.stufen;const plan=(ahs||planSek(x))||{};const seen=new Set();const cur=+(ahs?k.nr:k?.modul)||0;
   const ms=Object.keys(plan).map(Number).filter(m=>m!==cur).sort((a,b)=>(a>cur)-(b>cur)||a-b);
-  const rows=ms.map(m=>{const th=(plan[m]||[]).filter(h=>alle.includes(h)&&!seen.has(h));th.forEach(h=>seen.add(h));return th.length?`<div class="fkrow tealt"><span class="small mut">${esc(bmL(m,x))}</span>${th.map(h=>teChip(h,ths)).join('')}</div>`:''});
+  const rows=ms.map(m=>{const th=(plan[m]||[]).filter(h=>alle.includes(h)&&!seen.has(h));th.forEach(h=>seen.add(h));return th.length?`<div class="fkrow tealt"><span class="small mut">${esc(ahs?m+'. Klasse':bmL(m,x))}</span>${th.map(h=>teChip(h,ths)).join('')}</div>`:''});
   const rest=alle.filter(h=>!seen.has(h));if(rest.length)rows.push(`<div class="fkrow tealt"><span class="small mut">Weitere</span>${rest.map(h=>teChip(h,ths)).join('')}</div>`);
   return`<div class="tealtbox" role="group" aria-label="Themen anderer ${k?.stufe==='Klasse'?'Klassen':'Module'}">${rows.join('')}</div>`}
 function testEditor(){queueMicrotask(teVorPos);
@@ -31646,7 +32431,7 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;
    Zwei Quellen: von Lumo (Vorlagen) und eigene aus anderen Kursen mit demselben Modul. Inhalte von Kolleg:innen
    brauchen den gemeinsamen Speicher der Schule und kämen hier als dritte Quelle dazu. */
 function verfEigene(was){const k=klasseById(window.LUMO_KURS);if(!k)return[];const da=was==='pf'?st.pfade:st.pakete,nm=x=>(x.titel||'').trim().toLowerCase(),seen=new Set();
-  return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1?+q.nr===+k.nr:+q.modul===+k.modul)})
+  return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1||ahsPlan(k)?q.stufe===k.stufe&&+q.nr===+k.nr:+q.modul===+k.modul)})
    .filter(x=>!da.some(d=>d.quelle===x.id||nm(d)===nm(x))).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)).filter(x=>!seen.has(nm(x))&&seen.add(nm(x)))}
 function verfHTML(was){const pf=was==='pf',k=klasseById(window.LUMO_KURS),V=(pf?pfVorlagen():pkVorlagen()).filter(x=>!lzExtra(x)),E=verfEigene(was),W=pf?'Lernpfade':'Aufgabenpakete',n=x=>{const z=(pf?x.schritte:x.aufgaben)?.length||0;return z+(pf?(z===1?' Schritt':' Schritte'):(z===1?' Aufgabe':' Aufgaben'))},dau=x=>{const m=/(?:Etwa|etwa) (\d+) Minuten/.exec(x.beschr||'');return m?' · etwa '+m[1]+' Minuten':''};
   const zeile=(x,info,q)=>{const zr=q==='l'&&istZur(was,x.id,k),w=zr?'Zurückholen':'+ Hinzufügen',ik=was+'|'+q+'|'+x.id,auf=st.verfInf===ik;return`<li><span><b>${esc(x.titel)}</b>${zr?zurMark(was):''}<br><span class="small mut">${esc(info)}</span></span><span class="lzbtns">${x.beschr?`<button class="sm" data-act="verfInf" data-v="${esc(ik)}" aria-expanded="${auf}" aria-label="${esc('Worum geht es in „'+x.titel+'“?')}">Info</button>`:''}<button class="sm" data-act="verfHol" data-v="${esc(was+'|'+q+'|'+x.id)}" aria-label="${esc('„'+x.titel+'“ '+(zr?'zurückholen':'hinzufügen'))}">${w}</button></span>${auf?`<p class="small lzvinf">${esc(x.beschr)}</p>`:''}</li>`};
@@ -31686,7 +32471,7 @@ const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALL
 const kSek=k=>k?.sek===1?1:2;const tSek=t=>t?.sek===1?1:2;
 const sekOk=(t,k)=>tSek(t)===kSek(k)||(kSek(k)===1&&st.oberst);
 const stufenTh=k=>kSek(k)===1&&k.stufen?[...new Set(Object.values(k.stufen).flat())]:ALLTH;
-const klThemen=k=>k?.themen?.length?(kSek(k)===1?k.themen.slice():(typeof thNeu==='function'?thNeu(k.themen):k.themen).filter(th=>ALLTH.includes(th)&&(k.schulart&&k.schulart!=='abendgym'||typeof TH_EXTRA==='undefined'||!Object.values(TH_EXTRA).flat().includes(th)))):(THEMEN[k?.modul||1]||[]);
+const klThemen=k=>k?.themen?.length?(kSek(k)===1?k.themen.slice():(typeof thNeu==='function'?thNeu(k.themen):k.themen).filter(th=>ALLTH.includes(th)&&(k.stufe==='Klasse'||typeof TH_EXTRA==='undefined'||!Object.values(TH_EXTRA).flat().includes(th)))):(THEMEN[k?.modul||1]||[]);
 const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...stufenTh(k).filter(th=>!b.includes(th))]:b};
 const inKurs=(t,k)=>(!fasT(t)||fasBank())&&sekOk(t,k)&&pickThemen(k).includes(t.th);
 /* Aufgaben, die Studierende eines Kurses selbst üben: passende Schulstufe oder im Kurs verwendet */
@@ -31694,11 +32479,11 @@ const kursIds=k=>{const ids=new Set();st.pakete.filter(p=>p.klasse===k?.id&&sich
 const kursUeb=k=>{const ids=kursIds(k),x=kSek(k);return uebTasks().filter(t=>(tSek(t)===x||ids.has(t.id))&&fasUeb(t))};
 /* Aufgabenbank: Module (Abendgymnasium, Oberstufe) oder Klassen (Sek I) des aktuellen Kurses */
 const curK=()=>klasseById(st.lumoKurs);const curSek=()=>kSek(curK());
-const planSek=x=>{if(x!==1)return THEMEN;const a=curK();if(a&&kSek(a)===1&&a.stufen)return a.stufen;const b=st.klassen.find(k=>kSek(k)===1&&k.stufen);return b?b.stufen:{}};
-const bmList=(x=curSek())=>{const p=planSek(x);return Object.keys(p).map(Number).filter(m=>p[m]?.length)};
-const thOf=(m,x=curSek())=>planSek(x)[m]||[];
-const bmL=(m,x=curSek())=>x===1?m+'. Klasse':'Modul '+m;
-const inBm=t=>{if(fasT(t)&&!fasBank())return false;if(curSek()===1)return tSek(t)===1?t.m===st.bm:!!st.oberst&&thOf(st.bm).includes(t.th);return tSek(t)===2&&t.m===st.bm};
+const planSek=x=>{if(x==null){const a=curK();if(ahsPlan(a)&&a.stufen)return a.stufen;x=curSek()}if(x!==1)return THEMEN;const a=curK();if(a&&kSek(a)===1&&a.stufen)return a.stufen;const b=st.klassen.find(k=>kSek(k)===1&&k.stufen);return b?b.stufen:{}};
+const bmList=(x)=>{const p=planSek(x);return Object.keys(p).map(Number).filter(m=>p[m]?.length)};
+const thOf=(m,x)=>planSek(x)[m]||[];
+const bmL=(m,x)=>(x??curSek())===1||x==null&&ahsPlan(curK())?m+'. Klasse':'Modul '+m;
+const inBm=t=>{if(fasT(t)&&!fasBank())return false;if(curSek()===1)return tSek(t)===1?t.m===st.bm:!!st.oberst&&thOf(st.bm).includes(t.th);return tSek(t)===2&&(ahsPlan(curK())?thOf(st.bm).includes(t.th):t.m===st.bm)};
 const defKl=()=>(klasseById(st.lumoKurs)||st.klassen.find(k=>!k.archiviert)||st.klassen[0])?.id;
 const allModBox=k=>{k=k||curK();const kl=k?.stufe==='Klasse';return`<div class="row" style="gap:4px 18px;margin:0 0 8px"><label class="inl small" style="margin:0"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen ${kl?'Klassen':'Modulen'} zeigen</label>${kSek(k)===1?`<label class="inl small" style="margin:0"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>${fasBox(k)}`:''}</div>`};
 const sekHint=(k,n)=>kSek(k)===1&&!n?`<p class="small mut">${st.oberst?'Auch in der Oberstufe gibt es zu diesen Themen keine Aufgaben.':'Zu diesen Themen gibt es noch keine fertigen Aufgaben für die Unterstufe. Leg in der Aufgabenbank eigene Aufgaben an oder blende die Aufgaben der Oberstufe ein.'}</p>`:'';
@@ -31928,7 +32713,7 @@ async function start(){
   st.role=S.canTeach?'lehrer':'schueler';
   const jm=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(jm){st.joinCode=jm[1].toUpperCase();st.role='schueler';}
   try{S.canTeach?await loadTeacher():await loadPublic()}catch(e){toast('Daten konnten nicht geladen werden.');st.klassen=DEF_KL}
-  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';{const k0=klasseById(kc);if(k0)st.bm=kSek(k0)===1?k0.nr:(+k0.modul||1)}if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}
+  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';{const k0=klasseById(kc);if(k0)st.bm=kSek(k0)===1||ahsPlan(k0)?k0.nr:(+k0.modul||1)}if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}
   if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');const jk=st.joinCode&&st.klassen.find(x=>x.code.toUpperCase()===st.joinCode);if(l&&klasseById(l.klasse)&&(!jk||jk.id===l.klasse))await openStudent(l.name,l.klasse)}catch(e){}}
   render();
 }
@@ -33044,6 +33829,47 @@ Object.assign(H, {
 document.addEventListener('input', e => { if (e.target.id !== 'infTx' || !st.infEd) return; st.infEd.text = e.target.value; $('#infVor').innerHTML = rich(e.target.value); $('#infWarn').hidden = !infOffen(e.target.value); });
 document.addEventListener('change', async e => { if (e.target.id !== 'infDr') return; const d = { ...(st.infos || {}), druck: e.target.value };
   try { await infSichern(d); st.infos = d; toast(d.druck ? `Empfehlung gespeichert: ${INF_DRUCK[d.druck][0]}.` : 'Keine Empfehlung. Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
+/* ---------- Physik in der AHS-Oberstufe (Johannes 02.01.2027) ----------
+   Welche Lernpfade zu welcher Klasse gehören, steht hier. Die Lernpfade selbst sind dieselben Vorlagen wie am Abendgymnasium
+   (v-ph1-…, v-ph2-…): Wird dort etwas überarbeitet, gilt es auch hier. Dazu kommen eigene Lernpfade v-po-… (tools/physik_pfade_o.py).
+   Stand Schuljahr 2027/28: 5. Klasse neuer Lehrplan (BGBl. II 323/2026), 6. bis 8. Klasse noch der bisherige.
+   Ab 2028/29 gilt der neue Lehrplan auch in der 6. Klasse, dann ist hier 6g/6r zu ändern.
+   Schlüssel: Klasse + Zweig. g = Gymnasium und wirtschaftskundliches Realgymnasium (bis 7 Wochenstunden), r = Realgymnasium (über 7).
+   n = im Kurs von Anfang an, x = „Zum Einblenden“ beim jeweiligen Themengebiet. Die Reihenfolge ist die Reihenfolge im Kurs.
+   Lernpfad v-<Name> und Aufgabenpaket pk-<Name> stehen gemeinsam als <Name>. */
+const AHS_PLAN = (() => {
+  const P = {
+    '5': { n: 'ph1-grundlagen po-energie ph1-leistung po-kraftwerke po-pv po-mobil po-treibhaus po-klima po-klimahandeln ph1-strom ph1-schaltung po-haushalt po-feldalltag po-spulekond po-diode po-transistor po-mini', x: '' },
+    '6g': { n: 'po-groessen ph1-grundlagen ph1-bewegung ph1-fall ph1-newton ph1-kraefte ph1-impuls ph1-rotation ph1-energie ph1-leistung po-waerme po-entropie ph1-schwingung ph1-resonanz ph1-wellen ph1-schall ph1-strom ph1-schaltung',
+      x: 'po-drehmoment po-brechung po-batterie ph1-kepler ph1-gravitation' },
+    '6r': { n: 'ph1-impuls ph1-rotation po-drehmoment ph1-schwingung ph1-resonanz ph1-wellen ph1-schall po-brechung ph1-strom ph1-schaltung po-batterie po-pv ph2-ladung ph2-feld ph2-magnet',
+      x: 'ph1-grundlagen ph1-bewegung ph1-fall ph1-newton ph1-kraefte ph1-energie ph1-leistung po-waerme po-entropie ph1-kepler ph1-gravitation' },
+    '7g': { n: 'ph2-ladung ph2-feld ph2-magnet ph2-induktion po-kraftwerke po-haushalt ph2-spektrum ph2-licht po-treibhaus ph2-atom ph2-dualismus', x: 'po-feldalltag po-pv po-mobil po-klima po-klimahandeln' },
+    '7r': { n: 'ph2-induktion po-kraftwerke po-haushalt ph2-spektrum ph2-licht po-treibhaus po-klima ph2-atom ph2-dualismus', x: 'ph2-ladung ph2-feld ph2-magnet po-feldalltag po-klimahandeln po-mobil' },
+    '8g': { n: 'ph2-atomkern ph2-bindung ph2-radioaktivitaet po-medizin ph2-srt po-teilchen po-urknall po-forschung', x: 'ph2-spaltung ph2-fusion ph2-emc po-standardmodell ph2-sternlicht ph2-sterne' },
+    '8r': { n: 'ph2-atomkern ph2-bindung ph2-spaltung ph2-fusion ph2-radioaktivitaet po-medizin ph2-srt ph2-emc po-teilchen po-standardmodell po-urknall po-forschung', x: 'ph2-sternlicht ph2-sterne' }
+  }, o = {};
+  for (const k in P) o[k] = { n: P[k].n.split(' ').filter(Boolean), x: P[k].x.split(' ').filter(Boolean) };
+  return o;
+})();
+/* Andere Überschrift als am Abendgymnasium */
+const AHS_TH = { 'ph1-grundlagen': 'Grundlagen' };
+const ahsNr = k => LZFACH === 'Physik' && k && k.stufe === 'Klasse' && kSek(k) === 2 ? String(k.nr) : '';
+function ahsPlan(k) { const n = ahsNr(k); return n ? AHS_PLAN[n] || AHS_PLAN[n + (k.zweig === 'r' ? 'r' : 'g')] || null : null; }
+const ahsB = x => String(x?.vorlage || x?.id || '').replace(/^(v|pk)-/, '');
+const ahsK = x => klasseById(x?.klasse || defKl());
+/* Platz im Plan: 0, 1, 2 … oder -1 */
+function ahsPos(x, k) { const p = ahsPlan(k); if (!p) return -1; const b = ahsB(x), i = p.n.indexOf(b); if (i >= 0) return i; const j = p.x.indexOf(b); return j < 0 ? -1 : 1000 + j; }
+function ahsTh(x) { return ahsPlan(ahsK(x)) ? AHS_TH[ahsB(x)] || '' : ''; }
+const ahsExtra = x => ahsPos(x, ahsK(x)) >= 1000;
+const ahsOrd = (L, k) => ahsPlan(k) ? L.slice().sort((a, b) => ahsPos(a, k) - ahsPos(b, k)) : L;
+/* Hinweis auf der Kachel: Stoff, den in dieser Klasse nur das Realgymnasium verlangt */
+function ahsNurR(x) {
+  const k = ahsK(x), n = ahsNr(k); if (!n || !AHS_PLAN[n + 'r']) return false;
+  const b = ahsB(x); return AHS_PLAN[n + 'r'].n.includes(b) && !AHS_PLAN[n + 'g'].n.includes(b) && Object.keys(AHS_PLAN).every(s => !/g$/.test(s) || !AHS_PLAN[s].n.includes(b));
+}
+/* Modul der Aufgabenbank zu einem Thema (neue eigene Aufgabe in einem AHS-Kurs) */
+const ahsM = th => +(Object.keys(THEMEN).find(m => THEMEN[m].includes(th) || (TH_EXTRA[m] || []).includes(th)) || 1);
 /* ---------- Kursansicht nach Themengebieten (Johannes 29.12.2026) ----------
    Jedes Themengebiet ist ein Abschnitt, darin stehen Lernpfade und Aufgabenpakete als Kacheln.
    Neuer Kurs (Kursfeld voll, siehe app.js): alle Lernpfade von Lumo eingeblendet, alle Aufgabenpakete ausgeblendet.
@@ -33123,7 +33949,7 @@ function lzThemenZeile(x, was) {
   return T.length > 1 ? `<p class="small lzt-th">Themen: ${esc(T.slice(0, 4).join(', '))}${T.length > 4 ? ' und ' + (T.length - 4) + ' weitere' : ''}</p>` : '';
 }
 
-function lzExtra(x) { return /^(Übung: )?Extra\b/.test(x.titel || ''); }
+function lzExtra(x) { return /^(Übung: )?Extra\b/.test(x.titel || '') || ahsExtra(x); }
 function lzMin(x) { const m = /[Ee]twa (\d+) Minuten/.exec(x.beschr || ''); return m ? 'etwa ' + m[1] + ' min' : ''; }
 function lzWort(n, was) { return n + ' ' + (was === 'pf' ? (n === 1 ? 'Lernpfad' : 'Lernpfade') : (n === 1 ? 'Aufgabenpaket' : 'Aufgabenpakete')); }
 
@@ -33134,7 +33960,7 @@ function lzSchalter(x, kind) {
 }
 function lzKachelPf(pf) {
   const subs = fasSubs(pf), fe = subs.filter(x => pfDone(x.pf, x.a.pfade[x.pf.id])).length, fo = st.fortPf === pf.id;
-  const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : ''].filter(Boolean).join(' · ');
+  const info = [pf.schritte.length + (pf.schritte.length === 1 ? ' Schritt' : ' Schritte'), lzMin(pf), subs.length ? subs.length + ' begonnen, ' + fe + ' fertig' : '', ahsNurR(pf) ? 'Realgymnasium' : ''].filter(Boolean).join(' · ');
   return `<div class="card lzk lzt${pf.versteckt ? ' aus' : ''}${fo ? ' voll' : ''}"><div class="lzt-k"><h4>${pfNrB(pf)}${esc(pf.titel)}</h4>${lzMenu(pf.titel, `<button data-act="oPf" data-v="${esc(pf.id)}">Bearbeiten</button>${fasLehr(pf) ? `<button data-act="fasAuf" data-v="${esc(fasB(pf))}">So unterrichtest du das</button>` : ''}${skBtn(pf)}${subs.length ? `<button data-act="fortPf" data-v="${esc(pf.id)}">${fo ? 'Fortschritt schließen' : 'Fortschritt ansehen'}</button>` : ''}${zurBtn(pf, 'Pf')}${lzZielBtn(pf, 'pf')}${delBtn(pf.id, 'Pf')}`)}</div>
    <p class="small mut lzk-i">${info}</p>${lzThemenZeile(pf, 'pf')}
    <div class="lzk-b"><button data-act="praesPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ am Beamer präsentieren')}">▶ Präsentieren</button><button data-act="testPf" data-v="${esc(pf.id)}" aria-label="${esc('Lernpfad „' + pf.titel + '“ testen')}">Testen</button></div>${fasKachel(pf)}${lzSchalter(pf, 'Pf')}
@@ -33154,7 +33980,7 @@ pfKachel = lzKachelPf; pkKachel = lzKachelPk;
 /* Kleine Voransicht für Extras: noch nicht im Kurs oder ausgeblendet */
 function lzExtraZeile(x, was) {
   const pf = was === 'pf', n = (pf ? x.schritte : x.aufgaben).length, v = pf ? null : PK_VORLAGEN.find(y => y.id === (x.vorlage || x.id));
-  const info = [n + (pf ? (n === 1 ? ' Schritt' : ' Schritte') : (n === 1 ? ' Aufgabe' : ' Aufgaben')), pf ? lzMin(x) : 'Aufgabenpaket'].filter(Boolean).join(' · ');
+  const info = [n + (pf ? (n === 1 ? ' Schritt' : ' Schritte') : (n === 1 ? ' Aufgabe' : ' Aufgaben')), pf ? lzMin(x) : 'Aufgabenpaket', ahsNurR(x) ? 'Realgymnasium' : ''].filter(Boolean).join(' · ');
   const text = (x.beschr || v?.beschr || '').replace(/\s*[Ee]twa \d+ Minuten\.?/, '');
   return `<li><div><b>${esc(x.titel)}</b><br><span class="small mut">${info}</span>${text ? `<p class="small" title="${esc(text)}">${esc(text)}</p>` : ''}</div><button class="sm" data-act="lzExEin" data-v="${esc(was + '|' + (x.vorlage || '') + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ einblenden')}">Einblenden</button></li>`;
 }
@@ -33212,17 +34038,17 @@ async function lumoFuellen() {
   try { if (await dget('startinhalt/' + k.id)) return; } catch (e) { return; }
   if ([...st.pfade, ...st.pakete, ...(st.pfZ || []), ...(st.pkZ || [])].some(x => x.klasse === k.id)) return;
   /* Themengebiete, die beim Anlegen abgewählt wurden, bleiben leer */
-  const alle = THEMEN[k.modul] || [], meine = klThemen(k), passt = was => v => { const t = lzThema(v, was); return +v.m === +k.modul && !lzExtra(v) && (!alle.includes(t) || meine.includes(t)); };
+  const alle = THEMEN[k.modul] || [], meine = klThemen(k), passt = was => v => { const t = lzThema(v, was); return (ahsPlan(k) ? ahsPos(v, k) >= 0 : +v.m === +k.modul) && !lzExtra(v) && (!alle.includes(t) || meine.includes(t)); };
   const now = Date.now();
   try {
     await dset('startinhalt/' + k.id, { ts: now });
-    const pfs = PF_VORLAGEN.filter(passt('pf'));
+    const pfs = ahsOrd(PF_VORLAGEN.filter(passt('pf')), k);
     for (let i = 0; i < pfs.length; i++) {
       const t = pfs[i], o = JSON.parse(JSON.stringify(t)); ['m', 'v', 'neu'].forEach(f => delete o[f]);
       Object.assign(o, { id: 'pf' + uid(), vorlage: t.id, vorlageV: t.v || 1, klasse: k.id, nr: i + 1, erstellt: now + i });
       await dset('pfade/' + o.id, o); st.pfade.push(o);
     }
-    const pks = PK_VORLAGEN.filter(passt('pk'));
+    const pks = ahsOrd(PK_VORLAGEN.filter(passt('pk')), k);
     for (let i = 0; i < pks.length; i++) { const o = { ...pkAusVorlage(pks[i], k.id, now + i), versteckt: true }; await dset('pakete/' + o.id, o); st.pakete.push(o); }
   } catch (e) { setTimeout(() => toast('Nicht alle Inhalte konnten gespeichert werden. Der Rest steht unter „Noch nicht im Kurs“.'), 400); }
   lzOrdne();
@@ -33236,7 +34062,7 @@ async function lumoPakete() {
   if (!S.canTeach || !k || k.archiviert || kSek(k) !== 2) return 0;
   const da = L => (L || []).filter(x => x.klasse === k.id && x.vorlage).map(x => x.vorlage);
   const pfs = new Set(da(st.pfade)), pks = new Set([...da(st.pakete), ...da(st.pkZ)]);
-  const passend = PF_VORLAGEN.filter(v => +v.m === +k.modul && pfs.has(v.id) && !lzExtra(v)).map(pkZuPf).filter(Boolean);
+  const passend = ahsOrd(PF_VORLAGEN, k).filter(v => (ahsPlan(k) ? ahsPos(v, k) >= 0 : +v.m === +k.modul) && pfs.has(v.id) && !lzExtra(v)).map(pkZuPf).filter(Boolean);
   let war, n = 0;
   try {
     war = await dget('paketedazu/' + k.id) || k.kopieVon && await dget('paketedazu/' + k.kopieVon);
