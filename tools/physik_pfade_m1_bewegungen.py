@@ -35,7 +35,41 @@ Sieben **Basiseinheiten** reichen für die ganze Physik. Die wichtigsten für un
 
 [[Klick]]
 
-Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s². Sie kommen dran, sobald wir sie brauchen.""")
+Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s².""")
+
+T('Temperatur: Grad Celsius und Kelvin', """**Heißer geht immer. Geht es auch immer kälter?** Was glaubst du?
+
+[[Klick]]
+
+Nein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.
+
+[[Klick]]
+
+[[Bild ph-temperatur]]
+
+**Grad Celsius** ist mit Wasser festgelegt: Bei 0 °C schmilzt Eis, bei 100 °C siedet Wasser. Dazwischen liegen 100 gleiche Teile.
+
+**Kelvin** beginnt beim absoluten Nullpunkt. Die Schritte sind gleich groß wie bei Grad Celsius.
+
+| | in °C | in K |
+| absoluter Nullpunkt | −273 | [[+]] 0 |
+| Eis schmilzt | 0 | [[+]] 273 |
+| Wasser siedet | 100 | [[+]] 373 |
+
+[[Klick]]
+
+**Im Klassenzimmer hat es 20 °C. Wie viel Kelvin sind das?**
+
+~ T = 20 + 273 [[+]] = 293 K
+
+**Und wenn es um 5 °C wärmer wird?** Dann sind es auch 5 K mehr:
+
+~ T = 293 + 5 [[+]] = 298 K
+
+[[Klick]]
+
+> **Absoluter Nullpunkt:** die tiefste mögliche Temperatur, 0 K = −273 °C (genau −273,15 °C).
+> **Umrechnen:** von °C auf K plus 273, von K auf °C minus 273.""")
 
 T('Vorsilben und Umrechnen', """**Ein Kraftwerk leistet 1 000 000 000 Watt, ein Haar ist 0,000 1 m dick.** Wer will so viele Nullen schreiben? Dafür gibt es **Vorsilben**:
 
@@ -87,37 +121,31 @@ In einer Stunde schafft er 3600 m, das sind 3,6 km. Also:
 
 [[Klick]]
 
-**Und 10 m/s?** Zehnmal so schnell, zehnmal so weit in jeder Stunde:
-
-~ 10 m/s = 10 · 3,6 km/h [[+]] = 36 km/h
-
-[[Klick]]
-
-**Umgekehrt: 72 km/h in m/s.** Wie weit kommt das Auto in einer Sekunde?
-
-~ Δs = 72 km [[+]] = 72 000 m
-~ Δt = 1 h [[+]] = 3600 s
-~ v = [[Δs | Δt]] [[+]] = [[72 000 m | 3600 s]] [[+]] = 20 m/s
-
-Kürzer geht es mit 3,6:
-
-~ 72 : 3,6 = 20
-
-[[Klick]]
-
 > **1 m/s = 3,6 km/h**
 > [[Skizze ph-mb-kmh]]
 > **Kontrolle:** Die Zahl bei km/h ist immer die größere.
 
 [[Klick]]
 
+**10 m/s in km/h:** mal 3,6
+
+~ v = 10 · 3,6 [[+]] = 36 km/h
+
+[[Klick]]
+
+**72 km/h in m/s:** durch 3,6
+
+~ v = 72 : 3,6 [[+]] = 20 m/s
+
+[[Klick]]
+
 **Diese Paare begegnen dir oft.** Rechne im Kopf:
 
-| | in m/s | in km/h |
-| Rad | 5 | [[+]] 18 |
-| Auto in der Siedlung | 10 | [[+]] 36 |
-| Auto auf der Landstraße | [[+]] 20 | 72 |
-| Auto auf der Autobahn | [[+]] 30 | 108 |""")
+| | in m/s | umrechnen | in km/h |
+| Rad | 5 | [[Skizze ph-pf-mal]] | [[+]] 18 |
+| Auto in der Siedlung | 10 | [[Skizze ph-pf-mal]] | [[+]] 36 |
+| Auto auf der Landstraße | [[+]] 20 | [[Skizze ph-pf-durch]] | 72 |
+| Auto auf der Autobahn | [[+]] 30 | [[Skizze ph-pf-durch]] | 108 |""")
 
 A('Übung 1: Einheiten umrechnen', ['g-vorsilben', 'ph1-gl-kmh-linie-tab', 'ph1-gl-kmh-mc'])
 
@@ -221,8 +249,8 @@ T('Vektoren addieren: im Boot über den Fluss', """**Tom rudert mit 3 m/s genau 
 
 **Und wie weit neben dem Steg landet Tom?** Der Fluss ist 60 m breit. Quer schafft das Boot 3 m in jeder Sekunde, der Fluss trägt es 4 m in jeder Sekunde mit:
 
-~ Δt = [[60 m | 3 m/s]] [[+]] = 20 s
-~ Δs = 4 m/s · 20 s [[+]] = 80 m""")
+~ Zeit für die Überfahrt: t = 60 : 3 [[+]] = 20 s
+~ Weg mit dem Fluss: s = 4 · 20 [[+]] = 80 m""")
 
 T('Bezugssystem und Massenpunkt', """**Mia sitzt im Zug, vor ihr steht ein Kaffeebecher. Bewegt sich der Becher?** Schau zuerst mit Tom vom Bahnsteig, dann mit Mia aus dem Zug.
 
@@ -261,6 +289,7 @@ A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-boot-tab', 'ph1-gl-bezug-mc',
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |
 > | Basiseinheiten | m, s, kg, A, K; alle anderen daraus zusammengesetzt |
+> | Temperatur | 0 K = −273 °C ist der absolute Nullpunkt; von °C auf K plus 273 |
 > | Vorsilben | G 10⁹, M 10⁶, k 10³, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
 > | Tempo umrechnen | 1 m/s = 3,6 km/h: auf km/h mal 3,6, auf m/s durch 3,6 |
 > | Messen | halbe Teilung schätzen; mehrmals messen, Mittelwert nehmen |
@@ -278,7 +307,7 @@ A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'g-runden'])
 PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
    'Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
+PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-pk-gl-kelvin-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 1: Gleichförmig und beschleunigt (Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)
@@ -301,10 +330,10 @@ Das ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 1
 
 > **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.
 > ~ v = [[Δs | Δt]]
-> | Zeichen | Bedeutung |
-> | Δs | Weg zwischen zwei Zeitpunkten |
-> | Δt | Zeit dazwischen |
-> ~ 1 m/s = 3,6 km/h""")
+> | Zeichen | Bedeutung | Einheit |
+> | v | Geschwindigkeit | m/s |
+> | Δs | gelaufener Weg | m |
+> | Δt | Zeit dafür | s |""")
 
 T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
@@ -312,27 +341,32 @@ T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War
 
 [[Klick]]
 
-Nein. Das zeigen auch die Zwischenzeiten von damals (gerundet):
+**Wo ist Bolt alle 2 Sekunden?** (auf Meter gerundet)
 
-| Marke in m | 0 | 20 | 40 | 60 | 80 | 100 |
-| Zeit in s | 0 | [[+]] 2,9 | [[+]] 4,6 | [[+]] 6,3 | [[+]] 7,9 | [[+]] 9,6 |
-
-[[Klick]]
-
-**Wie schnell war er zwischen 20 m und 40 m?**
-
-~ Δs = 40 m − 20 m = 20 m
-~ Δt = 4,6 s − 2,9 s = 1,7 s
-~ v = [[Δs | Δt]] = [[20 m | 1,7 s]] ≈ 11,8 m/s
+| Zeit t in s | 0 | 2 | 4 | 6 | 8 |
+| Weg s in m | 0 | [[+]] 11 | [[+]] 33 | [[+]] 56 | [[+]] 81 |
 
 [[Klick]]
 
-Auf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller.
+**Wie schnell war er zwischen 2 s und 4 s?**
+
+[[Bild ph-bolt-dreieck]]
+
+~ Δs = 33 m − 11 m = 22 m
+~ Δt = 4 s − 2 s = 2 s
+~ v = [[Δs | Δt]] = [[22 m | 2 s]] = 11 m/s
 
 [[Klick]]
 
-| Am Start | In der Mitte | Am Ende |
-| [[+]] wird schneller (**beschleunigt**) | [[+]] läuft fast gleichmäßig | [[+]] wird ein wenig langsamer |
+**Und davor und danach?** Δt ist immer 2 s.
+
+| Zeit in s | 0–2 | 2–4 | 4–6 | 6–8 |
+| Δs in m | [[+]] 11 | 22 | [[+]] 23 | [[+]] 25 |
+| v in m/s | [[+]] 5,5 | 11 | [[+]] 11,5 | [[+]] 12,5 |
+
+[[Klick]]
+
+Bolt war also nicht immer gleich schnell. In gleichen Zeiten kommt er immer weiter: Er **beschleunigt**, am Start am stärksten. Erst kurz vor dem Ziel wird er wieder ein wenig langsamer.
 
 > **Mittlere Geschwindigkeit:** Durchschnitt über eine ganze Strecke.
 > **Momentangeschwindigkeit:** Geschwindigkeit in einem bestimmten Zeitpunkt, so wie auf dem Tacho oder am Sportradar.""")
@@ -390,9 +424,31 @@ So weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.
 > ~ s = v · t
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |
-> | Gerade durch den Ursprung, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
+> | Gerade, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
 
 A('Übung 1: Geschwindigkeit', ['ph1-bw-botin-tab', 'g-kmh'])
+
+T('Ist das Diagramm realistisch?', """**Schau dir das Diagramm der Radbotin noch einmal an. Kann Mia wirklich so fahren?** Nimm Stellung: Was passiert genau bei t = 10 s und bei t = 20 s?
+
+[[Klick]]
+
+[[Bild ph-knick]]
+
+**Mögliche Antwort:** Nein. An den Knicken springt ihre Geschwindigkeit:
+
+| Knick | kurz davor | kurz danach |
+| t = 10 s | [[+]] 8 m/s | [[+]] 0 m/s |
+| t = 20 s | [[+]] 0 m/s | [[+]] 6 m/s |
+
+Mia müsste **unendlich stark bremsen** und danach **unendlich stark beschleunigen**. Das schafft niemand.
+
+In Wirklichkeit dauern Bremsen und Anfahren ein paar Sekunden. Die Linie hat dort eine Rundung statt eines Knicks.
+
+[[Klick]]
+
+**Warum zeichnen wir es trotzdem so?** Weil man damit einfach rechnen kann. Bei einer längeren Fahrt machen die paar Sekunden kaum etwas aus.
+
+> **Vereinfachen gehört zur Physik:** Wir lassen Unwichtiges weg, damit wir rechnen können. So ein vereinfachtes Bild heißt **Modell**. Man muss aber wissen, was man weggelassen hat.""")
 
 T('Beschleunigen: Tom fährt an', """**Tom steht an der Ampel, sie wird grün.** Schau zuerst nur auf die Straße: Wie viele Meter schafft er in der 1. Sekunde, wie viele in der 2., in der 3.?
 
@@ -428,7 +484,10 @@ In jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**
 
 > **Beschleunigung:** Änderung der Geschwindigkeit pro Zeit.
 > ~ a = [[Δv | Δt]]
-> Einheit: (m/s) pro s, geschrieben **m/s²**.
+> | Zeichen | Bedeutung | Einheit |
+> | a | Beschleunigung | m/s pro s = m/s² |
+> | Δv | Änderung von v | m/s |
+> | Δt | Zeit dafür | s |
 > Beim Bremsen ist Δv negativ, man spricht von Verzögerung.""")
 
 T('Wie weit kommt Tom?', """**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?
@@ -467,14 +526,22 @@ Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 
 [[Klick]]
 
+**Und die Beschleunigung?** Sie ist die ganze Zeit gleich groß. Das Beschleunigung-Zeit-Diagramm (kurz a-t-Diagramm) zeigt eine waagrechte Linie:
+
+[[Bild ph-at]]
+
+[[Klick]]
+
 > **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):
 > ~ v = a · t
 > ~ s = [[a · t² | 2]]
+> Die zweite Formel heißt **Weg-Zeit-Gesetz**. Wir nennen sie auch **Galileo-Formel**: Galileo Galilei ließ um 1600 Kugeln eine schiefe Rinne hinunterrollen und entdeckte: doppelte Zeit, vierfacher Weg.
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st2]] | [[Skizze ph-mb-vt2]] |
-> | **Parabel:** doppelte Zeit, vierfacher Weg | steigende Gerade, **Steigung = a, Fläche = Weg** |""")
+> | **Parabel** | steigende Gerade, **Steigung = a, Fläche = Weg** |
+> Im a-t-Diagramm liegt eine waagrechte Linie, weil a gleich bleibt.""")
 
-A('Übung 2: Diagramme lesen', ['b-vt-lesen', 'b-beschl', 'b-st-klick'])
+A('Übung 2: Diagramme lesen', ['ph1-bw-ampel-tab', 'b-st-klick'])
 
 T('Bremsen: Warum Tempo so viel ausmacht', """**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.
 
@@ -504,10 +571,10 @@ Das setzen wir für t ein:
 [[Klick]]
 
 > **Zeitfreie Gleichung und Bremsweg:**
+> [[Skizze ph-mb-brems]]
 > ~ v² = 2 · a · s
 > ~ s = [[v² | 2 · a]]
 > Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.
-> [[Skizze ph-mb-brems]]
 > **Anhalteweg = Reaktionsweg + Bremsweg**""""")
 
 T('Geht es sich mit dem Reh aus?', """**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.
@@ -560,9 +627,9 @@ A('Übung 3: Bremsen im Diagramm', ['ph1-bw-anhalte-tab', 'ph1-bw-nass-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |
-> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |
+> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2 (Galileo-Formel); s-t-Parabel, a-t waagrecht |
 > | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |
-> | Diagramme | Steigung der s-t-Linie = Geschwindigkeit, Fläche unter der v-t-Linie = Weg |
+> | Diagramme | Steigung der s-t-Linie = Geschwindigkeit, Steigung der v-t-Linie = Beschleunigung, Fläche unter der v-t-Linie = Weg |
 
 **Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
@@ -607,28 +674,28 @@ T('Die Erdbeschleunigung g', """**Ein Stein fällt in eine tiefe Schlucht. Wie s
 
 [[Klick]]
 
-Messungen zeigen: **In jeder Sekunde wird der Stein um 10 m/s schneller.**
+Messungen zeigen: **In jeder Sekunde wird der Stein um rund 10 m/s schneller.**
 
 | Zeit t | 0 s | 1 s | 2 s | 3 s |
-| Geschwindigkeit v | [[+]] 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |
+| v gemessen | 0 m/s | [[+]] 9,81 m/s | [[+]] 19,62 m/s | [[+]] 29,43 m/s |
+| v gerundet | 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |
 
 [[Klick]]
 
 [[Bild ph-fall-v]]
 
-**Wie groß ist seine Beschleunigung?** Wir nehmen die Werte bei 1 s und bei 3 s:
+**Wie groß ist seine Beschleunigung?** Wir nehmen die gerundeten Werte bei 1 s und bei 3 s:
 
 ~ Δv = 30 m/s − 10 m/s = 20 m/s
 ~ Δt = 3 s − 1 s = 2 s
-~ a = [[Δv | Δt]] = [[20 m/s | 2 s]] = 10 m/s²
+~ a = [[Δv | Δt]] ≈ [[20 m/s | 2 s]] = 10 m/s²
 
 [[Klick]]
 
 > **Erdbeschleunigung g:** Beschleunigung beim freien Fall auf der Erde.
-> ~ g ≈ 9,81 m/s²
-> Zum Kopfrechnen nehmen wir:
-> ~ g ≈ 10 m/s²
-> In jeder Sekunde wird ein frei fallender Körper um 10 m/s schneller.""")
+> ~ g = 9,81 m/s² (bei uns in Österreich)
+> Zum Kopfrechnen runden wir, der Fehler ist nur 2 %:
+> ~ g ≈ 10 m/s²""")
 
 T('Halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?
 
@@ -636,9 +703,9 @@ T('Halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine W
 
 [[Klick]]
 
-| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |
-| Fallweg s | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |
-| v in m/s | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |
+| Zeit t | 0 s | 0,5 s | 1 s | 1,5 s | 2 s |
+| Fallweg s | 0 m | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |
+| v in m/s | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |
 
 [[Klick]]
 
@@ -646,24 +713,24 @@ Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.
 
 [[Klick]]
 
-**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Nur ist jetzt a = g:
+**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Wir nehmen die Galileo-Formel (das Weg-Zeit-Gesetz) und setzen a = g ein:
 
-~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] = [[10 · t² | 2]] = 5 · t²
+~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] ≈ [[10 · t² | 2]] = 5 · t²
 
 [[Klick]]
 
 **Wir prüfen es für t = 2 s:**
 
-~ v = g · t = 10 · 2 = 20 m/s
-~ s = 5 · t² = 5 · 2² = 20 m
+~ v = g · t ≈ 10 · 2 = 20 m/s
+~ s ≈ 5 · t² = 5 · 2² = 20 m
 
 [[Klick]]
 
 > **Freier Fall aus der Ruhe:**
+> [[Skizze ph-mb-fall]]
 > ~ v = g · t
 > ~ s = [[g · t² | 2]]
-> | doppelte Zeit, vierfacher Fallweg |
-> | [[Skizze ph-mb-fall]] |""")
+> Doppelte Zeit, vierfacher Fallweg.""")
 
 T('Und auf dem Mond?', """**Auf dem Mond fällt ein Stein in der 1. Sekunde nur 0,8 m. Wie weit ist er nach 2 s gefallen?** Schätze ohne Formel.
 
@@ -685,9 +752,15 @@ Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgesc
 
 [[Klick]]
 
-**Warum?** Je schneller er fällt, desto größer wird der **Luftwiderstand**. Irgendwann ist er genau so groß wie die Gewichtskraft.
+**Warum?** Auf Tom wirken zwei **Kräfte**. Zur Erinnerung aus der Unterstufe: Eine Kraft zieht oder drückt in eine bestimmte Richtung. Man zeichnet sie als Pfeil und misst sie in Newton (N).
+
+| Kraft | Was tut sie? |
+| Gewichtskraft F_G | [[+]] Die Erde zieht Tom nach unten, immer gleich stark. |
+| Luftwiderstand F_Luft | [[+]] Die Luft bremst ihn, sie drückt nach oben. Je schneller er fällt, desto stärker. |
 
 [[Klick]]
+
+Irgendwann ist der Luftwiderstand genau so groß wie die Gewichtskraft.
 
 [[Bild ph-luftkraft]]
 
@@ -705,7 +778,9 @@ Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgesc
 
 [[Klick]]
 
-**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.""")
+**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.
+
+Mehr über Kräfte kommt im [[Lernpfad: Newtons Gesetze]].""")
 
 A('Übung 1: Freier Fall', ['ph1-fa-diagramm-tab', 'ph1-fa-tab', 'ph1-fa-luft-luecke'])
 
@@ -769,7 +844,7 @@ T('Rechenbeispiel: der Klippensprung', """**Eine Klippenspringerin springt ins M
 
 Sie muss mit mehr als 3 m/s wegspringen, das sind rund 11 km/h: ein paar flotte Laufschritte Anlauf.""")
 
-T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du?
+T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen, Weitsprung: Alle „werfen“ schräg nach oben. Bei welchem Winkel fliegt ein Körper am weitesten?** Was glaubst du? Die Bälle landen hier auf derselben Höhe, auf der sie abgeworfen werden.
 
 [[Animation wurfdrei]]
 
@@ -781,22 +856,22 @@ T('Der schiefe Wurf: Welcher Winkel ist der beste?', """**Fußball, Kugelstoßen
 
 [[Klick]]
 
-Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.
+Am weitesten fliegt der Ball bei **45°**. Das gilt, wenn Abwurf und Landung **gleich hoch** sind. Mit 30° und 60° fliegt er gleich weit, der steile Wurf geht aber höher und dauert länger.
 
 [[Klick]]
 
 [[Bild ph-wurf-schief]]
 
-> **Schiefer Wurf:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
+> **Schiefer Wurf** (auch: schräger Wurf)**:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
 > Die Bahn ist eine **Parabel**.
-> Ohne Luftwiderstand ist die Wurfweite bei **45°** am größten.
+> Sind Abwurf und Landung **gleich hoch**, ist die Wurfweite ohne Luftwiderstand bei **45°** am größten.
 
 [[Klick]]
 
 **Im Sport ist der beste Winkel meistens kleiner. Warum?**
 
 | Sportart | Winkel | Grund |
-| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt schon in 2 m Höhe los. |
+| Kugelstoßen | etwa 40° | [[+]] Die Kugel fliegt in 2 m Höhe los, landet aber am Boden. |
 | Weitsprung | etwa 20° | [[+]] Das Tempo kommt aus dem Anlauf. Wer steiler abspringt, bremst sich ab. |""")
 
 T('Der Affenschuss', """**Tom zielt mit der Bananenkanone genau auf den Affen. Der Affe sieht den Schuss und lässt sich fallen. Trifft die Banane trotzdem?** Entscheide dich, dann probiere es aus.
@@ -828,11 +903,11 @@ A('Übung 2: Würfe', ['ph1-fa-unabh-mc', 'b-waagrecht', 'ph1-fa-schief-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | freier Fall | Fall ohne Luftwiderstand, alle Körper gleich schnell, a = g ≈ 10 m/s² |
-> | Fallformeln | v = g · t, s = g · t²/2 = 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |
+> | Fallformeln | v = g · t, s = g · t²/2 ≈ 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |
 > | Luftwiderstand | wächst mit v; Endgeschwindigkeit, wenn Luftwiderstand = Gewichtskraft (Fallschirm) |
 > | Unabhängigkeitsprinzip | waagrechte und senkrechte Bewegung stören einander nicht; Wurfbahn = Parabel |
 > | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |
-> | schiefer Wurf | größte Weite bei 45°; 30° und 60° gleich weit; Sport: Winkel kleiner wegen Anlauf |
+> | schiefer Wurf | größte Weite bei 45°, wenn Abwurf und Landung gleich hoch sind; 30° und 60° gleich weit; im Sport meistens kleinerer Winkel |
 
 **Rückblick:** Was hast du am Anfang bei „schwer und leicht“ und bei den zwei Münzen geglaubt? Formuliere in einem Satz, was dich überzeugt hat.
 

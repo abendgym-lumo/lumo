@@ -74,7 +74,11 @@ Langsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort
 
 > **Stromstärke:**
 > ~ I = [[Q | t]]
-> 1 Ampere ist 1 Coulomb pro Sekunde, das sind rund 6 · 10¹⁸ Elektronen.
+> | Zeichen | Bedeutung | Einheit |
+> | I | Stromstärke | 1 C/s = 1 A (Ampere) |
+> | Q | Ladung | C (Coulomb) |
+> | t | Zeit | s |
+> Bei 1 A fließen in jeder Sekunde rund 6 · 10¹⁸ Elektronen vorbei.
 
 [[Klick]]
 
@@ -110,7 +114,11 @@ Es kommt immer dasselbe heraus: der **Widerstand**.
 > **Ohmsches Gesetz:**
 > ~ R = [[U | I]]
 > ~ U = R · I
-> 1 Ohm = 1 Volt pro Ampere. Es gilt für viele Leiter, solange sich die Temperatur nicht ändert.""")
+> | Zeichen | Bedeutung | Einheit |
+> | R | Widerstand | 1 V/A = 1 Ω (Ohm) |
+> | U | Spannung | V (Volt) |
+> | I | Stromstärke | A |
+> Es gilt für viele Leiter, solange sich die Temperatur nicht ändert.""")
 
 T('Kennlinien', """**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**
 
@@ -173,10 +181,11 @@ Langer Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.
 
 > **Widerstand eines Drahts:**
 > ~ R = ρ · [[l | A]]
-> | Zeichen | Bedeutung |
-> | l | Länge in m |
-> | A | Querschnitt in mm² |
-> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab |
+> | Zeichen | Bedeutung | Einheit |
+> | R | Widerstand | Ω |
+> | l | Länge | m |
+> | A | Querschnitt | mm² |
+> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | Ω · mm²/m |
 
 [[Klick]]
 
@@ -360,7 +369,10 @@ Jedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Lei
 
 > **Elektrische Leistung:**
 > ~ P = U · I
-> 1 Watt = 1 Volt · 1 Ampere
+> | Zeichen | Bedeutung | Einheit |
+> | P | Leistung | 1 V · A = 1 W (Watt) |
+> | U | Spannung | V |
+> | I | Stromstärke | A |
 
 [[Klick]]
 

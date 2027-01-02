@@ -53,7 +53,9 @@ In jeder Sekunde schafft sie ein Viertel Hin und Her.
 
 > **Frequenz:**
 > ~ f = [[1 | T]]
-> Die Einheit ist **Hertz**: 1 Hz bedeutet eine Schwingung pro Sekunde.
+> | Zeichen | Bedeutung | Einheit |
+> | f | Frequenz: Schwingungen pro Sekunde | 1/s = 1 Hz (Hertz) |
+> | T | Schwingungsdauer | s |
 
 [[Klick]]
 
@@ -73,8 +75,8 @@ Nein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **W
 [[Klick]]
 
 > **Fadenpendel:**
-> ~ T = 2π · √([[l | g]])
 > [[Skizze ph-mb-pendel]]
+> ~ T = 2π · √([[l | g]])
 > l misst man bis zur **Mitte** der Kugel. Masse und (kleine) Amplitude kommen in der Formel nicht vor.
 
 [[Klick]]
@@ -82,8 +84,8 @@ Nein. Vierfache Länge, nur **doppelte** Schwingungsdauer. T wächst mit der **W
 **Rechenbeispiel:** Mias Seil ist 4 m lang.
 
 ~ l = 4 m
-~ g = 10 m/s²
-~ T = 2π · √([[4 | 10]]) [[+]] = 6,28 · 0,63 [[+]] ≈ 4 s
+~ g ≈ 10 m/s²
+~ T ≈ 2π · √([[4 | 10]]) [[+]] = 6,28 · 0,63 [[+]] ≈ 4 s
 
 Das passt zur Animation.""")
 
@@ -196,8 +198,8 @@ Bei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker
 [[Klick]]
 
 > **Federpendel:**
+> [[Skizze ph-mb-federpendel]]
 > ~ T = 2π · √([[m | k]])
-> [[Skizze ph-mb-feder]]
 > Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.
 
 [[Klick]]

@@ -122,7 +122,11 @@ Doppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.
 
 > **Feld eines geraden Drahts:**
 > ~ B = [[μ₀ | 2π]] · [[I | r]]
-> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A. B heißt **magnetische Flussdichte**, Einheit 1 **Tesla** (T).
+> | Zeichen | Bedeutung | Einheit |
+> | B | magnetische Flussdichte | T (Tesla) |
+> | I | Stromstärke | A |
+> | r | Abstand vom Draht | m |
+> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A
 
 [[Klick]]
 
@@ -195,6 +199,11 @@ Mit vielen Windungen reicht das für den Berg.
 
 > **Lorentzkraft** auf einen Draht quer zum Feld:
 > ~ F = B · I · l
+> | Zeichen | Bedeutung | Einheit |
+> | F | Kraft | N |
+> | B | magnetische Flussdichte | 1 N/(A · m) = 1 T (Tesla) |
+> | I | Stromstärke | A |
+> | l | Länge des Drahts im Feld | m |
 > Sie steht quer zum Strom **und** quer zum Feld. Läuft der Draht entlang der Feldlinien, ist sie null.
 
 [[Klick]]
@@ -383,6 +392,11 @@ Zähle die Feldlinien, die durch die Spule gehen. Diese Zahl nennt man den **mag
 
 > **Induktionsgesetz:**
 > ~ U = −N · [[ΔΦ | Δt]]
+> | Zeichen | Bedeutung | Einheit |
+> | U | induzierte Spannung | V |
+> | N | Zahl der Windungen | keine |
+> | ΔΦ | Änderung des magnetischen Flusses | 1 V · s = 1 Wb (Weber) |
+> | Δt | dafür gebrauchte Zeit | s |
 > Das Minus steht für die Richtung. Mehr dazu im nächsten Schritt.""")
 
 T('Bremsen ohne Berührung', """**Ein Magnet fällt durch ein Plastikrohr und einer durch ein Kupferrohr. Kupfer ist nicht magnetisch. Welcher ist zuerst unten?** Was glaubst du?

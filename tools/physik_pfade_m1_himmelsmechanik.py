@@ -191,12 +191,13 @@ Doppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, a
 [[Klick]]
 
 > **Gravitationsgesetz (Newton 1687):** Je zwei Körper ziehen einander an.
-> ~ F = G · [[M · m | r²]]
 > [[Skizze ph-gravi]]
-> | Zeichen | Bedeutung |
-> | M, m | die beiden Massen in kg |
-> | r | Abstand der Mittelpunkte in m |
-> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ N · m²/kg² |
+> ~ F = G · [[M · m | r²]]
+> | Zeichen | Bedeutung | Einheit |
+> | F | Anziehungskraft | N |
+> | M, m | die beiden Massen | kg |
+> | r | Abstand der Mittelpunkte | m |
+> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ | N · m²/kg² |
 > Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde.""")
 
 T('Cavendish wiegt die Erde', """**G ist winzig. Zwei Personen in 1 m Abstand ziehen einander nur mit 0,000 000 3 N an. Wie kann man so etwas messen?**

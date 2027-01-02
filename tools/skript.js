@@ -292,12 +292,21 @@ function skSeiten(b, f) {
   const alt = b.style.cssText; b.style.cssText = `box-sizing:content-box;width:${SK_W}mm;height:${SK_H}mm;columns:${SK_W}mm;column-gap:20mm;column-fill:auto;padding:0;margin:0`;
   try { return f(e => { const r = e.getClientRects()[0]; return r ? Math.floor((r.left - b.getBoundingClientRect().left + 2) / ((SK_W + 20) * SK_MM)) : 0; }); } finally { b.style.cssText = alt; }
 }
+/* Physik: Steht rechts schon eine Animation und wandert die nächste Zeichnung deshalb darunter, kommt sie links in die Textspalte, wenn der Abschnitt dadurch kürzer wird (Johannes, 2.1.2027: „Platzmanagement optimieren“) */
+function skLinks(b) {
+  if (b.dataset.links || !b.querySelector('[data-bild^="ph-"]')) return; b.dataset.links = '1';
+  const kurz = (e, an, aus) => { const s = e.parentElement, h = () => s.getBoundingClientRect().height, h0 = h(); an(e.classList); if (h() > h0 - 6 * SK_MM) aus(e.classList); };
+  b.querySelectorAll('section.sk-e>.sk-foto.neben~.graph.gneben').forEach(g => kurz(g, c => c.replace('gneben', 'glinks'), c => c.replace('glinks', 'gneben')));
+  /* kurze Merkboxen neben das Bild statt darunter, mit Tabelle nur, wenn sie dort ganz Platz hat */
+  b.querySelectorAll('section.sk-e>:is(.sk-foto.neben,.graph.gneben)~.merke:not(:has(svg))').forEach(m => { kurz(m, c => c.add('sk-schmal'), c => c.remove('sk-schmal')); if ([...m.querySelectorAll('.scroll')].some(x => x.scrollWidth > x.clientWidth + 1)) m.classList.remove('sk-schmal'); });
+}
 /* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */
 function skHalt(b) {
   /* auch Tabellen mit kleinen Skizzen am linken Rand (skript.css) */
   const R = e => e.getBoundingClientRect(), bild = '.graph.gneben,.sk-foto.neben,.scroll:has(svg[aria-label^="Graph steigt immer schneller"])', L = [];
   b.querySelectorAll('.sk-zw').forEach(d => d.replaceWith(...d.childNodes));
+  skLinks(b);
   /* Merkboxen und Aufgaben mit einem Bild am Rand als Block in der Zeile: Chromium schiebt sie sonst auf die nächste Seite, auch wenn Platz wäre */
   b.querySelectorAll('.sk-e>.merke:has(.graph),.sk-zus:has(.graph),section>.sk-q:not(.sk-lang):not(.sk-halb):has(.graph)').forEach(e => { if (e.offsetWidth > 170 * SK_MM) e.classList.add('sk-ganz'); });
   const da = new Set(); /* Text, der schon neben einem früheren Bild steht */

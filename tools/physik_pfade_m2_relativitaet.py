@@ -299,7 +299,7 @@ Mehr zum Massendefekt der Atomkerne: [[Lernpfad: Bindungsenergie und Massendefek
 
 A('Übung 1: Masse und Energie', ['ph2-rt-masse-tab', 'rt-masse-mc'])
 
-T('Das Äquivalenzprinzip', """**Was glaubst du?** Eine Astronautin sitzt in einer Kabine ohne Fenster. Sie lässt einen Ball los, er fällt mit 10 m/s². Steht die Kabine auf der Erde, oder wird sie im All beschleunigt?
+T('Das Äquivalenzprinzip', """**Was glaubst du?** Eine Astronautin sitzt in einer Kabine ohne Fenster. Sie lässt einen Ball los, er fällt mit rund 10 m/s². Steht die Kabine auf der Erde, oder wird sie im All beschleunigt?
 
 [[Animation raketenball]]
 
