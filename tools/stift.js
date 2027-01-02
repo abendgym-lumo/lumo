@@ -17,6 +17,15 @@ const zsSym=()=>inkSvg('<path d="M3 17l1-4L13.5 3.5l3 3L7 16z"/><path d="M11.5 5
 const zsDaten=k=>INK[k]||(INK[k]={id:k,h:0,s:[]});
 const zsSicht=e=>e.checkVisibility?e.checkVisibility({visibilityProperty:true}):!!e.getClientRects().length;
 
+/* ----- Strichstärke: ein Knopf, der dünn, mittel, dick durchschaltet. Gilt für Schreibfläche (INKC.w) und Folie (Faktor), im Browser gemerkt. ----- */
+const ZS_ST=[['dünn',.6,1.2],['mittel',1,2.6],['dick',2,5.5]];
+let ZS_SI=1;try{const i=parseInt(localStorage.getItem('lumo.strich'),10);if(ZS_ST[i])ZS_SI=i}catch(e){}
+const zsStF=()=>ZS_ST[ZS_SI][1];INKC.w=3*zsStF();
+function zsStZeig(b){const[n,,d]=ZS_ST[ZS_SI],t=`Strichstärke: ${n}. Klicken für ${ZS_ST[(ZS_SI+1)%3][0]}`;b.innerHTML=`<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="${d}" stroke-linecap="round" aria-hidden="true"><path d="M3.5 14.5L16.5 5.5"/></svg>`;b.title=t;b.setAttribute('aria-label',t)}
+function zsStWeiter(){ZS_SI=(ZS_SI+1)%3;INKC.w=3*zsStF();try{localStorage.setItem('lumo.strich',ZS_SI)}catch(e){}document.querySelectorAll('.inkst,[data-zsb="st"]').forEach(zsStZeig)}
+/* Knopf in die Leiste jeder Schreibfläche, gleich nach den Farben */
+function zsStKnopf(){document.querySelectorAll('.inkbar').forEach(l=>{if(l.querySelector('.inkst'))return;const b=document.createElement('button');b.type='button';b.className='inkst';b.addEventListener('click',zsStWeiter);zsStZeig(b);[...l.querySelectorAll('.inkc')].pop()?.after(b)})}
+
 /* ----- Wo? Fläche W (Folie, Karte oder vergrößerte Zeichnung) und ihre Bereiche {k,el} ----- */
 function zsFlaeche(){const g=st.praes&&aGross();if(g)return g;if(st.praes)return document.querySelector('.praes-main');const b=document.querySelector('#app .inkbtn:not(.inkq)[data-v]');return b?b.closest('.card'):null}
 function zsBereiche(){const W=st.praes?document.querySelector('.praes-main'):zsFlaeche();if(!W)return[];
@@ -81,10 +90,10 @@ function zsKnoepfe(W){const gr=W.matches('.bild-gross,.anim-gross'),bar=document
   const p=zsPal(gr&&!ZS.an);p._an=ZS.an;if(ort===bar)bar.querySelector('.zs-btn').before(p);else{if(!gr)p.classList.add('zs-fest');ort.append(p)}if(gr)aGrossPass()}
 /* nurAn: vergrößerte Zeichnung, Schreiben noch aus: nur der Einschaltknopf */
 function zsPal(nurAn){const d=document.createElement('div');d.className='zs-pal';d.setAttribute('role','toolbar');d.setAttribute('aria-label','Schreiben auf Text und Zeichnungen');const B=(id,lab,txt)=>`<button type="button" data-zsb="${id}" title="${lab}" aria-label="${lab}">${txt}</button>`;
-  d.innerHTML=nurAn?B('an','In die Zeichnung schreiben',zsSym()):INK_FARBEN.map(([c,n])=>B(c,'Farbe '+n,`<span class="inkdot" style="background:${c}"></span>`)).join('')+ZS_HELL.map(([c,n])=>B(c,'Leuchtstift '+n+': über Wörter oder in der Zeichnung ziehen',`<span class="inkdot zs-hell" style="background:${c}"></span>`)).join('')
+  d.innerHTML=nurAn?B('an','In die Zeichnung schreiben',zsSym()):INK_FARBEN.map(([c,n])=>B(c,'Farbe '+n,`<span class="inkdot" style="background:${c}"></span>`)).join('')+ZS_HELL.map(([c,n])=>B(c,'Leuchtstift '+n+': über Wörter oder in der Zeichnung ziehen',`<span class="inkdot zs-hell" style="background:${c}"></span>`)).join('')+B('st','Strichstärke','')
     +B('ln','Lineal: gerade Linie, rastet im Diagramm am Gitter ein','📏')+B('re','Rechteck: von einer Ecke zur anderen ziehen, rastet im Diagramm an Gitter, Achsen und Graph ein',INK_FORM.re[2])+B('er','Radierer (auch die Rückseite des Stifts)','🧽')+B('un','Rückgängig','↶')+B('weg',st.praes?'Alles auf dieser Folie Geschriebene löschen':'Alles hier Geschriebene löschen','🗑')+B('zu','Schreiben beenden','✕');
-  const zeig=()=>{d.querySelectorAll('[data-zsb]').forEach(b=>{const i=b.dataset.zsb,hell=ZS_HELL.some(h=>h[0]===i);if(hell)b.setAttribute('aria-pressed',String(ZS.t==='hl'&&ZS.h===i));else if(i[0]==='#')b.setAttribute('aria-pressed',String(ZS.c===i&&ZS.t!=='er'&&ZS.t!=='hl'));else if(['ln','re','er'].includes(i))b.setAttribute('aria-pressed',String(ZS.t===i))});zsCur()};
-  d.addEventListener('click',e=>{const b=e.target.closest('[data-zsb]');if(!b)return;const i=b.dataset.zsb;
+  const zeig=()=>{d.querySelectorAll('[data-zsb]').forEach(b=>{const i=b.dataset.zsb,hell=ZS_HELL.some(h=>h[0]===i);if(hell)b.setAttribute('aria-pressed',String(ZS.t==='hl'&&ZS.h===i));else if(i[0]==='#')b.setAttribute('aria-pressed',String(ZS.c===i&&ZS.t!=='er'&&ZS.t!=='hl'));else if(['ln','re','er'].includes(i))b.setAttribute('aria-pressed',String(ZS.t===i))});zsCur()};{const b=d.querySelector('[data-zsb="st"]');if(b)zsStZeig(b)}
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-zsb]');if(!b)return;const i=b.dataset.zsb;if(i==='st'){zsStWeiter();return}
     if(ZS_HELL.some(h=>h[0]===i)){ZS.h=i;ZS.t='hl'}else if(i[0]==='#'){if(ZS.c===i||ZS.t==='er'||ZS.t==='hl')ZS.t='stift';ZS.c=i}
     else if(i==='an')zsModus(true);else if(i==='zu')zsModus(false);
     else if(i==='un'){const z=ZS.un.pop();if(z){z.forEach(([k,s])=>{zsDaten(k).s=s;inkSave(k)});zsPass(true)}else toast('Nichts zum Zurücknehmen.')}
@@ -122,7 +131,7 @@ function zsGerade(L,a,p){const b=[zsNah(L.x,p[0],6),zsNah(L.y,p[1],6)];if(!a)ret
     const B=BB.find(b=>b.el.contains(e.target))||[...BB].sort((a,b)=>d(a)-d(b))[0];if(!B)return;
     const bild=zsBilder(B).find(b=>{const r=b.el.getBoundingClientRect();return W.contains(b.el)&&zsSicht(b.el)&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom})||null;if(!bild&&W!==document.querySelector('.praes-main')&&st.praes)return;
     const t=e.button===5||(e.buttons&32)?'er':ZS.t;c={id:e.pointerId,art:e.pointerType,W,O,B,bild,t,vor:[]};const p=[e.clientX-O.x,e.clientY-O.y];ZS.zug=true;
-    const br=bild?bild.el.getBoundingClientRect().width:0;c.c=t==='hl'?ZS.h:ZS.c;c.w=t==='hl'?Math.max(12,br*.03):bild?Math.max(2,br*.005):Math.max(2,zsEm({startContainer:{parentElement:B.el.querySelector('.task')||B.el}})*.11);
+    const br=bild?bild.el.getBoundingClientRect().width:0;c.c=t==='hl'?ZS.h:ZS.c;c.w=zsStF()*(t==='hl'?Math.max(12,br*.03):bild?Math.max(2,br*.005):Math.max(2,zsEm({startContainer:{parentElement:B.el.querySelector('.task')||B.el}})*.11));
     if(t==='er'){wisch(c,p);return}c.A=zsLage(W);c.T=zsText(B.el);c.raw=p;c.start=p;
     if(t==='hl'&&!bild){c.i=caret(e);return}
     c.L=zsLinien(bild,O);if(t==='hl')c.hl=1;c.a=t==='ln'?zsGerade(c.L,null,p):p;const q=pr(e);c.pr=t==='hl'?null:q;c.q=[c.pr!=null?[...p,q]:p];c.p=[c.q[0].slice()];c.sm=p;if(t==='stift'||t==='hl')c.x=zsMal(W,c.A,t==='stift'?{c:c.c,w:c.w,p:c.p}:null)},true);
@@ -152,5 +161,5 @@ function zsGerade(L,a,p){const b=[zsNah(L.x,p[0],6),zsNah(L.y,p[1],6)];if(!a)ret
 /* Esc beendet zuerst das Schreiben, erst danach die Vergrößerung oder die Präsentation */
 document.addEventListener('keydown',e=>{if(!ZS.an)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();zsModus(false)}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches?.('input,textarea')){e.preventDefault();document.querySelector('.zs-pal [data-zsb="un"]')?.click()}},true);
 {let w=false,nach=0;const lauf=()=>{w=false;zsPass()};
-  new MutationObserver(()=>{if(ZS.W!==zsFlaeche()||(ZS.W&&!ZS.W.isConnected)){zsPass();return}if(!w){w=true;setTimeout(()=>requestAnimationFrame(lauf),60)}clearTimeout(nach);nach=setTimeout(lauf,350)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-auf']});
+  new MutationObserver(()=>{zsStKnopf();if(ZS.W!==zsFlaeche()||(ZS.W&&!ZS.W.isConnected)){zsPass();return}if(!w){w=true;setTimeout(()=>requestAnimationFrame(lauf),60)}clearTimeout(nach);nach=setTimeout(lauf,350)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-auf']});
   window.addEventListener('resize',()=>zsPass())}
