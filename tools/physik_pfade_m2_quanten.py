@@ -68,7 +68,7 @@ Das ist die violette Linie.
 > **Energie des Photons beim Quantensprung**
 > ~ ΔE = h · f = [[h · c | λ]]
 > h = 6,63 · 10⁻³⁴ J·s ist das **Planck’sche Wirkungsquantum**.
-> Großer Sprung: kurze Wellenlänge (blau, UV). Kleiner Sprung: lange Wellenlänge (rot, Infrarot).
+> **In Worten:** Je größer der Sprung, desto kürzer die Wellenlänge. Große Sprünge geben blaues Licht und UV, kleine rotes Licht und Infrarot.
 
 [[Klick]]
 
@@ -176,6 +176,7 @@ Das sind 530 km in einer Sekunde.
 > **Grenze:** Das Photon hat gerade noch genug Energie, E_kin = 0.
 > ~ h · f_min = W_A
 > Unter der **Grenzfrequenz** f_min kommt nie ein Elektron, egal wie hell das Licht ist.
+> **In Worten:** Ein Teil der Photonenenergie löst das Elektron heraus, der Rest wird Bewegungsenergie.
 
 [[Klick]]
 
@@ -353,7 +354,7 @@ Das ist ungefähr so groß wie ein Atom. Als Gitter taugt also ein Kristall!
 > **De-Broglie-Wellenlänge**
 > [[Skizze ph-broglie]]
 > ~ λ = [[h | p]] = [[h | m · v]]
-> Schneller oder schwerer: **kürzere** Wellenlänge.
+> **In Worten:** Je schwerer und je schneller ein Teilchen, desto **kürzer** seine Wellenlänge.
 
 [[Klick]]
 
@@ -407,7 +408,7 @@ Halber Platz, doppelte Unruhe.
 
 > **Unbestimmtheitsrelation (Heisenberg 1927)**
 > ~ Δx · Δp ≥ [[h | 4 · π]]
-> Je genauer der **Ort** festliegt, desto unbestimmter ist der **Impuls**.
+> **In Worten:** Je genauer der **Ort** festliegt, desto unbestimmter ist der **Impuls**.
 > Das liegt nicht am Messgerät, sondern an der Natur.
 
 [[Klick]]

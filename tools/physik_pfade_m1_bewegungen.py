@@ -425,7 +425,8 @@ In gleichen Zeiten legt Mia gleiche Wege zurück. So eine Bewegung heißt **glei
 Das ist genau Mias Geschwindigkeit.
 
 > **Im Weg-Zeit-Diagramm ist die Steigung die Geschwindigkeit.**
-> ~ v = [[Δs | Δt]]""")
+> ~ v = [[Δs | Δt]]
+> **In Worten:** Je steiler die Linie, desto größer die Geschwindigkeit.""")
 
 T('Was zeigt Mias Tacho?', """**Mia fährt noch einmal, immer mit 5 m/s.** Wie sieht jetzt das Geschwindigkeit-Zeit-Diagramm aus? Achte auf die Fläche unter der blauen Linie.
 
@@ -452,7 +453,8 @@ So weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.
 > ~ s = v · t
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |
-> | Gerade, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
+> | Gerade, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |
+> **In Worten:** Je schneller und je länger du unterwegs bist, desto weiter kommst du.""")
 
 A('Übung 1: Geschwindigkeit', ['ph1-bw-botin-tab', 'g-kmh'])
 
@@ -489,7 +491,7 @@ T('Beschleunigen: Tom fährt an', """**Tom steht an der Ampel, sie wird grün.**
 
 [[Klick]]
 
-Jedes Wegstück ist länger als das vorige: Tom wird immer schneller.
+Tom wird also immer schneller.
 
 [[Klick]]
 
@@ -516,7 +518,8 @@ In jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**
 > | a | Beschleunigung | [a] = 1 m/s pro s = 1 m/s² |
 > | Δv | Änderung von v | [Δv] = 1 m/s |
 > | Δt | Zeit dafür | [Δt] = 1 s |
-> Beim Bremsen ist Δv negativ, man spricht von Verzögerung.""")
+> Beim Bremsen ist Δv negativ (Verzögerung).
+> **In Worten:** Je rascher sich v ändert, desto größer ist a.""")
 
 T('Wie weit kommt Tom?', """**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?
 
@@ -563,11 +566,11 @@ Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 > **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):
 > ~ v = a · t
 > ~ s = [[a · t² | 2]]
-> Die zweite Formel heißt **Weg-Zeit-Gesetz**. Wir nennen sie auch **Galileo-Formel**: Galileo Galilei ließ um 1600 Kugeln eine schiefe Rinne hinunterrollen und entdeckte: doppelte Zeit, vierfacher Weg.
+> Die zweite Formel heißt **Weg-Zeit-Gesetz**. Wir nennen sie auch **Galileo-Formel**: Galileo Galilei entdeckte sie um 1600 mit Kugeln, die eine schiefe Rinne hinunterrollen.
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st2]] | [[Skizze ph-mb-vt2]] |
 > | **Parabel** | steigende Gerade, **Steigung = a, Fläche = Weg** |
-> Im a-t-Diagramm liegt eine waagrechte Linie, weil a gleich bleibt.""")
+> **In Worten:** Doppelte Zeit: doppelte Geschwindigkeit, aber vierfacher Weg.""")
 
 A('Übung 2: Diagramme lesen', ['ph1-bw-ampel-tab', 'b-st-klick'])
 
@@ -845,7 +848,8 @@ Die Fallzeit ist immer gleich. Doppelt so schnell geworfen heißt nur: doppelt s
 > ~ s = v₀ · t
 > **Senkrecht** freier Fall:
 > ~ h = [[g · t² | 2]]
-> Die Bahn ist eine **Wurfparabel**.""")
+> Die Bahn ist eine **Wurfparabel**.
+> **In Worten:** Aus derselben Höhe doppelt so schnell abgeworfen: gleiche Fallzeit, doppelte Weite.""")
 
 T('Rechenbeispiel: der Klippensprung', """**Eine Klippenspringerin springt ins Meer. Am Fuß der Klippe ragen Felsen ins Wasser. Wie schnell muss sie mindestens waagrecht abspringen?**
 

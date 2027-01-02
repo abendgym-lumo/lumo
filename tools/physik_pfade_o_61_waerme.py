@@ -174,7 +174,7 @@ Wie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?
 > | c | spezifische Wärmekapazität | [c] = 1 J/(kg · °C) |
 > | m | Masse | [m] = 1 kg |
 > | ΔT | Temperaturänderung | [ΔT] = 1 °C oder 1 K |
-> **In Worten:** Man braucht umso mehr Wärme, je größer die Masse, je größer die Temperaturänderung und je größer die Wärmekapazität des Stoffs ist.""")
+> **In Worten:** Doppelte Masse: doppelt so viel Wärme. Doppelte Temperaturänderung: auch doppelt so viel. Die Zahl c sagt, wie viel 1 kg für 1 °C braucht.""")
 A('Übung 1', [
  tab('waermen', 'Wie viel Energie?', 'Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.', [['', 'm in kg', 'ΔT in °C', 'Q in kJ'], ['Teewasser', '1', '80', '?320'], ['Babybad', '20', '25', '?2000'], ['Wärmflasche', '2', '?40', '320']], 'Q = c · m · ΔT', '4000 · 1 · 80 = 320 000 J = 320 kJ; 4000 · 20 · 25 = 2 000 000 J = 2000 kJ; 320 000 : 8000 = 40 °C.'),
  mc('see', 'Milder Herbst', 'Am Attersee ist der Herbst milder als im Umland. Warum?', ['Der See hat im Sommer viel Energie gespeichert und gibt sie langsam ab.', 'Im See ist es immer 20 °C.', 'Wasser erzeugt Wärme, wenn es kalt wird.', 'Am See scheint die Sonne länger.'], ['Er kühlt auch ab, nur sehr langsam.', 'Energie entsteht nicht, sie war gespeichert.', 'Die Sonnenscheindauer ist fast gleich.'], 'Wasser hat eine große Wärmekapazität.', 'Große Masse, große Wärmekapazität: ein riesiger Wärmespeicher.'),
@@ -228,7 +228,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Temperatur | mittlere Bewegungsenergie der Teilchen |
 > | innere Energie U | Energie aller Teilchen zusammen |
 > | Wärme Q | geht von selbst von heiß nach kalt |
-> | erwärmen | Q = c · m · ΔT: mehr Masse, mehr Grad, mehr Wärme |
+> | erwärmen | Q = c · m · ΔT: doppelte Masse, doppelte Wärme |
 > | Wasser | speichert besonders viel: 4200 J für 1 kg und 1 °C |
 > | schmelzen, verdampfen | viel Energie, gleiche Temperatur |
 > | erster Hauptsatz | ΔU = Q + W: Wärme und Arbeit ändern die innere Energie |
@@ -321,7 +321,7 @@ Ohne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an di
 > | η | Wirkungsgrad im besten Fall | ohne Einheit |
 > | T_kalt | Temperatur der kalten Seite | [T] = 1 K |
 > | T_heiß | Temperatur der heißen Seite | [T] = 1 K |
-> **In Worten:** Je heißer die heiße und je kälter die kalte Seite, desto mehr von der Wärme kann man höchstens nutzen.
+> **In Worten:** Es zählt das Verhältnis der Temperaturen in Kelvin. Hat die kalte Seite die halbe Temperatur der heißen, kann man höchstens die Hälfte der Wärme nutzen. Hat sie ein Drittel, sind es höchstens zwei Drittel.
 
 Beispiel Dampfkraftwerk mit 900 K und 300 K:
 

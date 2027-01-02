@@ -1,6 +1,6 @@
 """Physik Modul 1, Themengebiet Impuls und Drehbewegungen: Lernpfade „Impuls und Stöße“ und „Kreisbewegung und Drehimpuls“.
 Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
-Aufgaben: ph1-im-*, ph1-ro-*. Animationen airhockey, skatewurf, kreisen, kettereisst, sesseldreh, zylinderrennen (ph500v.js)."""
+Aufgaben: ph1-im-*, ph1-ro-*. Animationen airhockey, skatewurf, kreisen, schnurreisst, sesseldreh, zylinderrennen (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -37,7 +37,8 @@ Der leichtere, schnellere Spieler trifft härter.
 > | p | Impuls | [p] = 1 kg·m/s |
 > | m | Masse | [m] = 1 kg |
 > | v | Geschwindigkeit | [v] = 1 m/s |
-> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus.""")
+> Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus.
+> **In Worten:** Je schwerer und je schneller ein Körper ist, desto größer sein Impuls.""")
 
 T('Stoß am Airhockeytisch', """**Scheibe 1 (200 g) gleitet mit 3 m/s auf die ruhende Scheibe 2 (100 g). Wie schnell sind beide nach dem Stoß?** Was glaubst du?
 
@@ -60,6 +61,7 @@ Impuls wandert von Scheibe 1 zu Scheibe 2. Die **Summe** bleibt gleich: 0,6 kg·
 > ~ vorher = nachher
 > ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′
 > Der Strich ′ bedeutet „nach dem Stoß“.
+> **In Worten:** Was der eine Körper an Impuls verliert, bekommt der andere dazu.
 
 [[Klick]]
 
@@ -172,13 +174,23 @@ Zehnmal so viel Zeit, nur ein Zehntel der Kraft.
 
 [[Klick]]
 
+**Woher kommt das?** Aus F = m · a. Die Beschleunigung ist Δv durch Δt:
+
+~ F = m · ⟦a⟧ [[+]] = m · ⟦[[Δv | Δt]]⟧ | · Δt
+~ F · Δt = m · Δv
+
+Die Masse bleibt gleich. Darum ist m · Δv genau die Änderung von p = m · v, also **Δp**.
+
+[[Klick]]
+
 > **Kraftstoß = Impulsänderung:**
 > ~ F · Δt = Δp
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | [F] = 1 N |
+> | F | mittlere Kraft | [F] = 1 N |
 > | Δt | Dauer des Stoßes | [Δt] = 1 s |
 > | Δp | Impulsänderung | [Δp] = 1 N · s = 1 kg · m/s |
-> Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.
+> Im F-t-Diagramm ist das die Fläche unter der Linie. Ist Δp vorgegeben wie beim Airbag: längere Zeit, kleinere Kraft.
+> **In Worten:** Je größer die Kraft und je länger sie wirkt, desto stärker ändert sich der Impuls.
 
 [[Klick]]
 
@@ -216,35 +228,56 @@ T('Außen oder innen?', """**Tom sitzt im Karussell außen, Mia innen. Wer ist s
 
 [[Klick]]
 
+**Wie lang ist eine Runde?** So lang wie der **Kreisumfang**. Lass ein Rad einmal abrollen:
+
+[[Bild ph-umfang]]
+
+Der Umfang ist bei jedem Kreis rund 3,14-mal so lang wie der Durchmesser. Diese Zahl heißt **π** (Pi).
+
+~ Umfang = Durchmesser · π [[+]] = 2 · r · π
+
+[[Klick]]
+
 **Für eine Runde brauchen beide gleich lang, aber der Weg ist verschieden:**
 
 | | Tom | Mia |
 | Radius r | [[+]] 10 m | [[+]] 5 m |
-| Weg 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |
+| Weg = Umfang 2 · r · π | [[+]] 62,8 m | [[+]] 31,4 m |
 | Zeit T | [[+]] 6,28 s | [[+]] 6,28 s |
-
-[[Klick]]
-
-~ v (Tom) = [[62,8 | 6,28]] = 10 m/s
-~ v (Mia) = [[31,4 | 6,28]] = 5 m/s
+| v = Weg : Zeit | [[+]] [[62,8 | 6,28]] = 10 m/s | [[+]] [[31,4 | 6,28]] = 5 m/s |
 
 Doppelter Radius, doppelte Geschwindigkeit.
 
 [[Klick]]
 
-> **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.
+> **Bahngeschwindigkeit:** Kreisumfang durch Zeit für eine Runde.
 > [[Skizze ph-mb-bahn]]
 > ~ v = [[2 · r · π | T]]
 > | Zeichen | Bedeutung | Einheit |
 > | v | Bahngeschwindigkeit | [v] = 1 m/s |
+> | 2 · r · π | Kreisumfang: Weg einer Runde | [U] = 1 m |
 > | r | Radius | [r] = 1 m |
-> | T | Umlaufdauer: Zeit für eine Runde | [T] = 1 s |""")
+> | T | Umlaufdauer (eine Runde) | [T] = 1 s |
+> **In Worten:** Je größer der Kreis und je kürzer die Umlaufdauer, desto größer die Geschwindigkeit.""")
 
 T('Wie schnell dreht es sich?', """**Beide sitzen auf demselben Karussell. Was ist bei Tom und Mia gleich?**
 
 [[Klick]]
 
-Beide überstreichen in derselben Zeit denselben **Winkel**. Für eine volle Runde schreibt man statt 360° oft 2π ≈ 6,28 (Bogenmaß, Einheit Radiant, kurz rad).
+Beide überstreichen in derselben Zeit denselben **Winkel**.
+
+[[Klick]]
+
+**Winkel ohne Grad:** Man zählt, wie oft der Radius in den Bogen passt. Passt er genau einmal hinein, ist das **1 Radiant** (1 rad). Der Name kommt vom Radius.
+
+[[Bild ph-radiant]]
+
+~ Winkel = [[Bogen | Radius]]
+~ 360° = [[2 · r · π | r]] [[+]] = 2π [[+]] ≈ 6,28 rad
+
+[[Klick]]
+
+**Winkel pro Zeit, für beide gleich:**
 
 ~ ω = [[Winkel | Zeit]]
 ~ ω = [[2π | T]] [[+]] = [[6,28 | 6,28]] [[+]] = 1 rad/s
@@ -266,28 +299,31 @@ Das ist genau die Geschwindigkeit von vorhin.
 > | Bahngeschwindigkeit v: Weg pro Sekunde | r · ω | [v] = 1 m/s |
 > **Winkelgeschwindigkeit:** überall gleich. **Bahngeschwindigkeit:** außen größer.""")
 
-T('Die Kette reißt', """**Du sitzt im Kettenkarussell und die Kette reißt. Fliegst du gerade nach außen oder geradeaus weiter?** Was glaubst du?
+T('Die Schnur reißt', """**Ein Puck kreist an einer Schnur am Airhockeytisch, du schaust von oben zu. Die Schnur reißt. Gleitet er nach außen oder geradeaus weiter?** Was glaubst du?
 
-[[Animation kettereisst]]
-
-[[Klick]]
-
-Geradeaus, in der Richtung, in die du gerade unterwegs warst (**tangential**). Ohne Kraft bewegt sich ein Körper geradlinig weiter: 1. Newtonsches Gesetz.
+[[Animation schnurreisst]]
 
 [[Klick]]
 
-Vorher hat dich die Kette ständig zur Mitte gezogen. Das Tempo bleibt gleich, aber die **Richtung** ändert sich dauernd. Auch das ist eine Beschleunigung.
+Geradeaus, in der Richtung, in die er gerade unterwegs war (**tangential**). Der Tisch trägt ihn, Reibung gibt es fast keine. Ohne resultierende Kraft bewegt sich ein Körper geradlinig weiter: 1. Newtonsches Gesetz.
 
 [[Klick]]
+
+Vorher hat ihn die Schnur ständig zur Mitte gezogen. Das Tempo bleibt gleich, aber die **Richtung** ändert sich dauernd.
+
+[[Klick]]
+
+Auch eine Richtungsänderung ist eine Beschleunigung, und dafür braucht es eine Kraft:
 
 > **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zur Mitte.
 > [[Skizze ph-mb-kreis]]
 > ~ F_Z = [[m · v² | r]] = m · r · ω²
+> **In Worten:** Je schwerer, je schneller und je enger die Kurve, desto mehr Kraft braucht es zur Mitte.
 
 [[Klick]]
 
 | Kreisbewegung | Wer zieht zur Mitte? |
-| Kettenkarussell | [[+]] die Kette |
+| Hammerwurf | [[+]] das Seil, an dem die Werferin zieht |
 | Auto in der Kurve | [[+]] die Haftreibung der Reifen |
 | Mond um die Erde | [[+]] die Gravitation |
 
@@ -349,6 +385,7 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 > **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:
 > ~ J · ω = J′ · ω′
 > Kleineres Trägheitsmoment, schnellere Drehung.
+> **In Worten:** Je größer das Trägheitsmoment und je schneller die Drehung, desto größer der Drehimpuls.
 
 [[Klick]]
 
@@ -392,7 +429,8 @@ Der **Vollzylinder** gewinnt.
 
 > **Rotationsenergie:**
 > ~ E_rot = [[J · ω² | 2]]
-> Wie E_kin = [[m · v² | 2]], nur mit J statt m und ω statt v.""")
+> Wie E_kin = [[m · v² | 2]], nur mit J statt m und ω statt v.
+> **In Worten:** Je größer das Trägheitsmoment und je schneller die Drehung, desto mehr Energie. Doppeltes ω: vierfache Energie.""")
 
 A('Übung 2: Drehimpuls', ['ph1-ro-hantel-mc', 'ph1-ro-sessel-tab'])
 
@@ -406,10 +444,10 @@ T('Das Wichtigste auf einen Blick', """Geradlinige Bewegung und Drehung gehorche
 > | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |
 > | Impulserhaltung (Airhockey) | Drehimpulserhaltung (Drehsessel, Pulsar) |
 
-> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.
+> **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Seil, Reibung oder Gravitation liefern sie.
 > **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.
 
-**Rückblick:** Die Kette reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?""")
+**Rückblick:** Die Schnur reißt. Was hast du am Anfang gesagt? Welche Beobachtung verleitet einen zu „nach außen“?""")
 
 A('Selbsttest', ['ph1-ro-pulsar-mc', 'ph1-ro-st-galaxie-mc', 'ph1-ro-st-stellung-mc'])
 

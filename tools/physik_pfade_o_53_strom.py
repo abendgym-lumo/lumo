@@ -54,7 +54,7 @@ Ein Mensch mit feuchten Händen hat rund 1000 Ω. Er berührt 230 V.
 
 [[Klick]]
 
-> Gefährlich ist der **Strom** durch den Körper. Er ist umso größer, je höher die **Spannung** und je kleiner der **Widerstand** ist. Nässe macht den Widerstand klein.""")
+> Gefährlich ist der **Strom** durch den Körper. Halber **Widerstand**: doppelter Strom. Doppelte **Spannung**: auch doppelter Strom. Nässe macht den Widerstand klein.""")
 A('Übung 1', [
  tab('koerper', 'Trocken oder nass', 'Jemand berührt eine Spannungsquelle. Ergänze den Strom.', [['Spannung', 'Widerstand', 'Strom in mA'], ['5 V', '5000 Ω', '?1'], ['230 V', '10 000 Ω', '?23'], ['230 V', '1000 Ω', '?230']], 'I = U : R, dann mal 1000 für mA.', '5 : 5000 = 0,001 A = 1 mA. 230 : 10 000 = 23 mA. 230 : 1000 = 230 mA.'),
  mc('badezimmer', 'Im Badezimmer', 'Warum sind elektrische Geräte neben der Badewanne besonders gefährlich?', ['Nasse Haut hat einen kleinen Widerstand, und das Wasser verbindet den Körper gut mit der Erde.', 'Im Bad ist die Spannung höher.', 'Wasser lädt sich von selbst auf.', 'Warme Luft leitet den Strom.'], ['Auch im Bad sind es 230 V.', 'Wasser ist keine Spannungsquelle.', 'Luft ist ein sehr guter Isolator.'], 'Was ändert sich am Widerstand?', 'Kleiner Widerstand heißt großer Strom. Darum gibt es im Bad strenge Abstände für Steckdosen.'),
@@ -92,7 +92,7 @@ Aus der Leistung kann man den Strom berechnen. Ein Wasserkocher hat 2300 W:
 > | I | Stromstärke | [I] = 1 A |
 > | P | Leistung | [P] = 1 W |
 > | U | Spannung | [U] = 1 V |
-> **In Worten:** Bei gleicher Spannung gilt: Je größer die Leistung, desto größer der Strom.
+> **In Worten:** Bei gleicher Spannung gilt: doppelte Leistung, doppelter Strom.
 
 [[Klick]]
 
@@ -114,7 +114,7 @@ Bei 30 Cent je kWh sind das 30 Cent.
 > | E | elektrische Energie | [E] = 1 kWh |
 > | P | Leistung | [P] = 1 kW |
 > | t | Zeit | [t] = 1 h |
-> **In Worten:** Ein Gerät braucht umso mehr Energie, je größer seine Leistung ist und je länger es läuft.
+> **In Worten:** Ein Gerät mit doppelter Leistung braucht in derselben Zeit doppelt so viel Energie. Läuft es doppelt so lange, braucht es auch doppelt so viel.
 
 [[Klick]]
 

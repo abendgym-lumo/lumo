@@ -130,7 +130,8 @@ Für Tom läuft das Licht also nur 4 m, für Mia 5 m. Beide messen dasselbe c. D
 
 > **Zeitdilatation (Zeitdehnung)**
 > ~ t′ = t · τ        τ = √(1 − [[v² | c²]])
-> t Zeit des ruhenden Beobachters, t′ Zeit auf der bewegten Uhr. **Bewegte Uhren gehen langsamer.** Nicht nur Uhren: auch Herzschlag und Altern.""")
+> t Zeit des ruhenden Beobachters, t′ Zeit auf der bewegten Uhr. **Bewegte Uhren gehen langsamer.** Nicht nur Uhren: auch Herzschlag und Altern.
+> **In Worten:** Je schneller sich eine Uhr bewegt, desto langsamer geht sie, vom ruhenden Beobachter aus gesehen.""")
 
 T('Der Faktor τ', """**Warum merkt im Alltag niemand etwas davon?** Schau dir die Kurve an.
 
@@ -190,6 +191,7 @@ Nein. Aus seiner Sicht war die **Strecke kürzer**:
 > [[Skizze ph-laenge]]
 > ~ L′ = L · τ
 > L Länge in Ruhe, L′ Länge des bewegten Körpers. Verkürzt wird nur **in Bewegungsrichtung**, quer dazu ändert sich nichts.
+> **In Worten:** Je schneller ein Körper, desto kürzer ist er in Bewegungsrichtung, vom ruhenden Beobachter aus gesehen.
 
 Für die Leute an Bord ist das Raumschiff normal lang. Aus ihrer Sicht sind **wir** gestaucht.""")
 
@@ -259,6 +261,7 @@ Nein. Je schneller sie ist, desto schwerer lässt sie sich weiter beschleunigen.
 > **Dynamische Masse**
 > ~ m = [[m₀ | τ]]
 > m₀ Masse in Ruhe. **Kein Körper mit Ruhemasse erreicht c.** Nur Teilchen ohne Ruhemasse (Photonen) fliegen mit c.
+> **In Worten:** Je näher an der Lichtgeschwindigkeit, desto größer die Masse, ohne Grenze.
 
 **Am CERN** haben die Protonen fast c. Ihre Masse ist dort rund 7000-mal so groß wie in Ruhe, darum braucht man riesige Magnete, um sie auf der Bahn zu halten.""")
 
@@ -276,7 +279,7 @@ Ein Haushalt braucht im Jahr 4000 kWh, das sind 1,44 · 10¹⁰ J. Wie viele Jah
 
 > **Masse und Energie sind gleichwertig**
 > ~ E = m · c²        Δm = [[ΔE | c²]]
-> Wer Energie bekommt, wird **schwerer**. Wer Energie abgibt, wird **leichter**.
+> **In Worten:** Wer Energie bekommt, wird **schwerer**. Wer Energie abgibt, wird **leichter**.
 
 Im Alltag merkt man nichts: Eine Feder, die man mit 1000 J spannt, wird um 10⁻¹⁴ kg schwerer.""")
 
@@ -369,6 +372,7 @@ Nein. Die Gravitation hängt nur von **Masse und Abstand** ab. Gefährlich ist e
 > [[Skizze ph-ereignis]]
 > ~ r_S = [[2 · G · M | c²]]
 > Drückt man eine Masse auf diesen Radius zusammen, entkommt nicht einmal Licht. Die Grenze heißt **Ereignishorizont**.
+> **In Worten:** Je mehr Masse, desto größer der Radius: doppelte Masse, doppelter Radius.
 
 [[Klick]]
 

@@ -20,7 +20,7 @@ T('Alles strahlt', """**Warum sieht eine Wärmebildkamera dich im Dunkeln?**
 
 [[Klick]]
 
-Jeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** und desto **kurzwelliger**.
+Jeder Körper sendet Strahlung aus, auch du. Ein heißer Körper strahlt **mehr** und **kurzwelliger** als ein kalter. Bei doppelter Temperatur (in Kelvin) ist es sogar 16-mal so viel Strahlung.
 
 [[Klick]]
 

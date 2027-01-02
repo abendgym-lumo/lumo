@@ -32,6 +32,7 @@ Tragen ist anstrengend, aber keine Arbeit am Koffer. Arbeit gibt es nur, wenn di
 > | W | Arbeit | [W] = 1 N · m = 1 J (Joule) |
 > | F | Kraft in Wegrichtung | [F] = 1 N |
 > | s | Weg | [s] = 1 m |
+> **In Worten:** Je größer die Kraft und je länger der Weg, desto mehr Arbeit.
 
 Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.""")
 
@@ -86,7 +87,8 @@ Ohne Reibung **genau gleich hoch**. Rechnen wir mit (Tom und Board: 50 kg):
 > | Lageenergie (potenzielle Energie) | E_pot = m · g · h |
 > | Bewegungsenergie (kinetische Energie) | E_kin = [[m · v² | 2]] |
 > | Spannenergie (elastische Energie) | E_el = [[k · x² | 2]] |
-> **Ohne Reibung** und Luftwiderstand bleibt die Summe dieser drei gleich.""")
+> **Ohne Reibung** und Luftwiderstand bleibt die Summe dieser drei gleich.
+> **In Worten:** Je höher, desto mehr Lageenergie. Je schneller, desto mehr Bewegungsenergie. Je stärker gespannt, desto mehr Spannenergie.""")
 
 T('Wie schnell ist Tom unten?', """**Oben ist alles Lageenergie, unten alles Bewegungsenergie. Daraus können wir die Geschwindigkeit berechnen.**
 
@@ -112,7 +114,8 @@ Die Masse hat sich weggekürzt. Ein schwerer Skater ist unten genauso schnell wi
 
 > **Start aus der Ruhe in der Höhe h, ohne Reibung:**
 > ~ v = √(2 · g · h)
-> Das gilt für jede Form der Bahn: Halfpipe, Rutsche, freier Fall.""")
+> Das gilt für jede Form der Bahn: Halfpipe, Rutsche, freier Fall.
+> **In Worten:** Je höher der Start, desto schneller bist du unten. Die Masse ist egal.""")
 
 T('Innere Energie', """**Mia radelt mit 25 km/h und bremst bis zum Stillstand. Wo ist ihre Bewegungsenergie hin?** Was glaubst du?
 
@@ -376,7 +379,8 @@ Im Diagramm ist das die **Steigung** der Linie.
 > | Zeichen | Bedeutung | Einheit |
 > | P | Leistung | [P] = 1 J/s = 1 W (Watt) |
 > | W | Arbeit oder umgewandelte Energie | [W] = 1 J |
-> | t | Zeit | [t] = 1 s |""")
+> | t | Zeit | [t] = 1 s |
+> **In Worten:** Je mehr Arbeit in je kürzerer Zeit, desto größer die Leistung.""")
 
 T('Wie viel ist ein Watt?', """**Ordne zuerst selbst: Mensch, Auto, Föhn, Donaukraftwerk, Pferd. Wer leistet am wenigsten?**
 
@@ -426,6 +430,7 @@ Gleich viel! Die Energie ist die **Fläche** unter der P-t-Linie.
 > | t | Zeit | [t] = 1 s oder 1 h |
 > **1 Kilowattstunde (kWh)** ist die Energie, die ein Gerät mit 1 kW in einer Stunde umwandelt.
 > ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J
+> **In Worten:** Je größer die Leistung und je länger das Gerät läuft, desto mehr Energie.
 
 Auf der Stromrechnung kostet eine Kilowattstunde rund 30 Cent.""")
 
@@ -450,7 +455,8 @@ Die Lampe wird heiß und gibt sie als **Wärme** an das Zimmer ab. Die Glühlamp
 
 > **Wirkungsgrad = Nutzen durch Aufwand:**
 > ~ η = [[E_nutz | E_zu]] = [[P_nutz | P_zu]]
-> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **nie größer als 100 %**.""")
+> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **nie größer als 100 %**.
+> **In Worten:** Je größer der Wirkungsgrad, desto weniger Energie geht ungenutzt weg.""")
 
 T('Rechenbeispiel: der Kran', """**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Motor nimmt 4 kW auf. Wie gut ist er?**
 

@@ -122,7 +122,7 @@ Die meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren
 > | E | Energie | [E] = 1 J oder 1 kWh |
 > | P | Leistung | [P] = 1 W oder 1 kW |
 > | t | Zeit | [t] = 1 s oder 1 h |
-> **In Worten:** Je größer die Leistung und je länger die Zeit, desto mehr Energie wird umgewandelt.""")
+> **In Worten:** Doppelte Leistung: doppelte Energie. Doppelte Zeit: auch doppelte Energie.""")
 T('Wofür braucht Österreich Energie?', """**Kommt der größte Teil unserer Energie aus der Steckdose?** Was glaubst du?
 
 [[Klick]]
@@ -228,7 +228,7 @@ T('Über die Rampe', """**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Büh
 
 [[Klick]]
 
-Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.
+Was fällt dir auf? [[+]] Doppelter Weg, halbe Kraft. Dreifacher Weg, ein Drittel der Kraft. Das Produkt bleibt gleich.
 
 [[Klick]]
 
@@ -237,7 +237,7 @@ Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produ
 > | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |
 > | F | Kraft in Richtung des Weges | [F] = 1 N |
 > | s | Weg | [s] = 1 m |
-> **In Worten:** Die Arbeit ist umso größer, je größer die Kraft und je länger der Weg ist.
+> **In Worten:** Doppelte Kraft: doppelte Arbeit. Doppelter Weg: auch doppelte Arbeit.
 
 **Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit.""")
 A('Übung 1', [
@@ -263,7 +263,7 @@ Sie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder
 > | E | Lageenergie | [E] = 1 J |
 > | m · g | Gewichtskraft | [F_G] = 1 N |
 > | h | Höhe | [h] = 1 m |
-> **In Worten:** Je schwerer ein Körper ist und je höher er liegt, desto mehr Lageenergie hat er.
+> **In Worten:** Doppelte Masse: doppelte Lageenergie. Doppelte Höhe: auch doppelte Lageenergie.
 
 **Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten.""")
 T('Mit dem E-Bike auf den Pöstlingberg', """**Lea fährt mit dem E-Bike vom Linzer Hauptplatz auf den Pöstlingberg, rund 270 m hinauf. Wie viel vom vollen Akku (500 Wh) kostet das, wenn nur der Motor arbeitet?** Schätz zuerst!
@@ -316,7 +316,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Gewichtskraft | F_G = m · g: doppelte Masse, doppelte Kraft; 1 kg rund 10 N |
 > | Arbeit | W = F · s: Kraft mal Weg, ohne Weg keine Arbeit |
 > | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |
-> | Lageenergie | E = m · g · h: je schwerer und je höher, desto mehr |
+> | Lageenergie | E = m · g · h: doppelte Höhe, doppelte Energie |
 > | Einheit | [W] = 1 N · m = 1 J |
 
 **Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem? [[+]] Ihre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.

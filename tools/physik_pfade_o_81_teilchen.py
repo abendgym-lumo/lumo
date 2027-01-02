@@ -218,7 +218,7 @@ Treffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wi
 > | E | Energie | [E] = 1 J |
 > | m | Masse | [m] = 1 kg |
 > | c | Lichtgeschwindigkeit | [c] = 1 m/s |
-> **In Worten:** In jeder Masse steckt Energie. Schon wenig Masse entspricht sehr viel Energie, weil c² so groß ist.
+> **In Worten:** Doppelte Masse, doppelte Energie. Schon wenig Masse entspricht sehr viel Energie, weil c² so groß ist.
 
 Das entspricht rund 50 Millionen kWh. Gefährlich? [[+]] Alle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm.""")
 T('Das größte Mikroskop der Welt', """**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?
@@ -338,7 +338,7 @@ T('Energie wird zu Masse', """**Zwei Elektronen stoßen zusammen, heraus kommt e
 
 [[Klick]]
 
-> Aus Bewegungsenergie kann Masse werden: E = m · c². **In Worten:** Je schwerer ein Teilchen, desto mehr Energie braucht man dafür. Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.
+> Aus Bewegungsenergie kann Masse werden: E = m · c². **In Worten:** Für ein doppelt so schweres Teilchen braucht man doppelt so viel Energie. Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.
 
 [[Klick]]
 
@@ -437,7 +437,7 @@ T('Messstation: Galaxien', """**Woran erkennt man, wie schnell eine Galaxie davo
 > | v | Fluchtgeschwindigkeit | [v] = 1 km/s |
 > | H | Hubble-Zahl, rund 21 | km/s je Mio. Lichtjahre |
 > | d | Entfernung | [d] = 1 Mio. Lichtjahre |
-> **In Worten:** Je weiter eine Galaxie entfernt ist, desto schneller entfernt sie sich. Doppelte Entfernung, doppelte Geschwindigkeit.
+> **In Worten:** Eine doppelt so weit entfernte Galaxie entfernt sich doppelt so schnell.
 
 [[Klick]]
 

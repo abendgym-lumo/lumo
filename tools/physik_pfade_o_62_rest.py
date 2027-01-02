@@ -36,7 +36,7 @@ Das Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.
 > | n | Brechzahl | ohne Einheit |
 > | c | Lichtgeschwindigkeit im Vakuum | [c] = 1 km/s |
 > | c_Stoff | Lichtgeschwindigkeit im Stoff | [c] = 1 km/s |
-> **In Worten:** Die Brechzahl sagt, wievielmal so schnell Licht im Vakuum ist. Je langsamer das Licht im Stoff, desto größer ist n.""")
+> **In Worten:** n = 1,5 heißt: Im Vakuum ist Licht 1,5-mal so schnell wie im Stoff. Wäre es im Stoff halb so schnell, wäre n = 2.""")
 T('Messstation: Winkel ablesen', """**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.
 
 [[Animation pobrech]]
@@ -53,7 +53,7 @@ T('Messstation: Winkel ablesen', """**Wie stark wird Licht gebrochen?** Gemessen
 
 > **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.
 
-Genau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β. [[+]] In Worten: Im Stoff mit der größeren Brechzahl ist der Winkel zum Lot kleiner.""")
+Genau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β. [[+]] In Worten: Im Stoff mit der größeren Brechzahl ist der Winkel zum Lot kleiner. Der doppelte Einfallswinkel gibt aber nicht den doppelten Brechungswinkel, das siehst du in der Tabelle bei 30° und 60°.""")
 A('Übung 1', [
  lue('lot', 'Zum Lot oder vom Lot?', 'Licht geht von Luft in Glas: Es wird {{langsamer|schneller}} und {{zum Lot hin|vom Lot weg}} gebrochen. Beim Austritt wird es wieder {{schneller|langsamer}} und {{vom Lot weg|zum Lot hin}} gebrochen. Trifft es senkrecht auf, wird es {{gar nicht|besonders stark}} gebrochen.', 'Auto und Schlamm.', 'Langsamer, zum Lot; schneller, vom Lot; senkrecht gar nicht.'),
  tab('n', 'Brechzahl', 'Rechne mit c = 300 000 km/s.', [['Stoff', 'Lichtgeschwindigkeit in km/s', 'n'], ['Glas', '200 000', '?1,5'], ['Kunststoff', '187 500', '?1,6'], ['Kristall', '?150000', '2']], '300 000 durch die Geschwindigkeit.', '300 : 200 = 1,5; 300 : 187,5 = 1,6; 300 000 : 2 = 150 000 km/s.', gen=[.02, .02, 1000]),
@@ -114,7 +114,7 @@ A('Übung 2', [
 ])
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Brechung | Richtungsänderung, weil die Geschwindigkeit anders ist |
-> | Brechzahl | n = c : c_Stoff: je langsamer das Licht, desto größer; Glas 1,5 |
+> | Brechzahl | n = c : c_Stoff; Wasser 1,33; Glas 1,5 |
 > | langsamer | zum Lot hin |
 > | Totalreflexion | nur von n groß nach n klein, ab dem Grenzwinkel |
 > | Dispersion | Blau wird stärker gebrochen als Rot |
@@ -189,7 +189,7 @@ Wie viel Energie ist das?
 > | E | gespeicherte Energie | [E] = 1 Wh |
 > | U | Spannung | [U] = 1 V |
 > | Q | Ladung („Kapazität“) | [Q] = 1 Ah |
-> **In Worten:** Ein Akku speichert umso mehr Energie, je größer seine Spannung und je größer seine Ladung ist.
+> **In Worten:** Doppelte Spannung: doppelte Energie. Doppelte Ladung: auch doppelte Energie.
 
 [[Klick]]
 
@@ -296,7 +296,7 @@ Sie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:
 > | M | Drehmoment | [M] = 1 N · m |
 > | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |
 > | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |
-> **In Worten:** Eine Kraft dreht umso stärker, je größer sie ist und je weiter weg von der Achse sie angreift.
+> **In Worten:** Doppelte Kraft: doppeltes Drehmoment. Doppelter Hebelarm: auch doppeltes Drehmoment.
 
 [[Klick]]
 
