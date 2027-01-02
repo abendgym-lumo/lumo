@@ -3,10 +3,10 @@
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 5,
+  "neu": "Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
-  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -32,8 +32,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Addieren, Subtrahieren, Änderungen",
     "aufgaben": [
-     "m1-gz1-serie",
-     "m1-gz1-konto",
+     "m1-gz1-serie-k",
      "m1-gz1-aenderung",
      "m1-gz1-luecke"
     ]
@@ -52,9 +51,8 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Mal, durch, hoch",
     "aufgaben": [
-     "m1-gz2-serie",
-     "m1-gz2-hoch",
-     "m1-gz2-abo",
+     "m1-gz2-serie-k",
+     "m1-gz2-hoch-k",
      "m1-gz2-2aus5"
     ]
    },
@@ -72,10 +70,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Reihenfolge und Einsetzen",
     "aufgaben": [
-     "m1-gz3-serie",
-     "m1-gz3-einsetzen",
+     "m1-gz3-serie-k",
      "m1-gz3-richtig",
-     "m1-gz3-param"
+     "m1-gz3-param-k"
     ]
    },
    {
@@ -87,22 +84,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-gz-st-serie",
      "m1-gz-st-rechenop",
-     "m1-gz-st-summe",
      "m1-gz-st-wetter",
      "m1-gz-st-quiz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
-  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -112,21 +108,19 @@
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = [[7 200 | 4]]\n~ = 1 800\n\nMit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Das Produkt im Zähler rechnest du nicht aus. Du dividierst zuerst 2 400 durch 4, genau wie oben:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = 3 · 600\n~ = 1 800\n\nSo bleiben die Zahlen klein. Man sagt dazu: 2 400 wird gegen 4 **gekürzt**.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = 2 · 20 = 40."
    },
    {
     "typ": "text",
     "titel": "Erweitern und Kürzen",
-    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]"
+    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]\n\n**Berechne [[3 | 8]] · 40.**\n\n[[Klick]]\n\nDie 40 kommt zum Zähler. Kürze sie gleich gegen den Nenner 8, dann erst multiplizierst du:\n\n~ [[3 | 8]] · 40 = [[3 · 40 | 8]]\n~ = 3 · 5\n~ = 15\n\n> **Zuerst kürzen, dann multiplizieren**\n> In Worten: Steht im Zähler ein Produkt, dann kürze, bevor du es ausrechnest. So bleiben die Zahlen klein."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Brüche verstehen",
     "aufgaben": [
      "m1-br1-kuerzen",
-     "m1-br1-zwoelftel",
      "m1-br1-von",
-     "m1-br1-teil",
      "m1-br1-luecke"
     ]
    },
@@ -138,7 +132,7 @@
    {
     "typ": "text",
     "titel": "Brüche multiplizieren",
-    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n**Geht das auch mit kleineren Zahlen?**\n\n[[Klick]]\n\nJa, wenn du kürzt, bevor du multiplizierst. Die 3 steht im Zähler und im Nenner, sie fällt weg. Dann kürzt du noch 2 gegen 4:\n\n~ [[2 · 3 | 3 · 4]] = [[2 | 4]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Kürze, bevor du ausrechnest. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
    },
    {
     "typ": "text",
@@ -149,9 +143,8 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Mit Brüchen rechnen",
     "aufgaben": [
-     "m1-br2-strich",
-     "m1-br2-punkt",
-     "m1-br2-torte",
+     "m1-br2-strich-k",
+     "m1-br2-punkt-k",
      "m1-br2-2aus5"
     ]
    },
@@ -169,8 +162,8 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Dezimalzahlen und Runden",
     "aufgaben": [
-     "m1-br3-um",
-     "m1-br3-rechnen",
+     "m1-br3-um-k",
+     "m1-br3-rechnen-k",
      "m1-br3-runden",
      "m1-br3-zuord"
     ]
@@ -178,28 +171,27 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 3 · 600 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten, vorher kürzen |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-br-st-serie",
      "m1-br-st-2aus5",
      "m1-br-st-kehr",
-     "m1-br-st-lohn",
-     "m1-br-st-kurs"
+     "m1-br-st-lohn"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Zahlenmengen",
-  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
+  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -221,7 +213,7 @@
     "titel": "Übung 1: Zahlen erkennen",
     "aufgaben": [
      "m1-zm1-einordnen",
-     "m1-zm1-bruch",
+     "m1-zm1-bruch-k",
      "m1-zm1-zeichen"
     ]
    },
@@ -240,7 +232,7 @@
     "titel": "Übung 2: Mengen und Zahlengerade",
     "aufgaben": [
      "m1-zm2-aussagen",
-     "m1-zm2-mitte",
+     "m1-zm2-mitte-k",
      "m1-zm2-anzahl"
     ]
    },
@@ -272,22 +264,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-zm-st-rational",
      "m1-zm-st-aussagen",
-     "m1-zm-st-ausdruck",
      "m1-zm-st-bus",
      "m1-zm-st-periode"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Prozentrechnen",
-  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -313,8 +304,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Teil, Ganzes, Prozentsatz",
     "aufgaben": [
-     "m1-pr1-um",
-     "m1-pr1-serie",
+     "m1-pr1-um-k",
      "m1-pr1-rechnung",
      "m1-pr1-gesucht",
      "m1-pr1-text"
@@ -334,10 +324,10 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Faktoren",
     "aufgaben": [
-     "m1-pr2-faktor",
+     "m1-pr2-faktor-k",
      "m1-pr2-preis",
      "m1-pr2-luecke",
-     "m1-pr2-zurueck"
+     "m1-pr2-zurueck-k"
     ]
    },
    {
@@ -370,21 +360,20 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m1-pr-st-2aus5",
-     "m1-pr-st-kleid",
-     "m1-pr-st-flug",
      "m1-pr-st-gehalt",
      "m1-pr-st-aktion"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-terme",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
   "titel": "Terme aufstellen und vereinfachen",
-  "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -410,9 +399,8 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Terme aufstellen und deuten",
     "aufgaben": [
-     "m1-te1-text",
+     "m1-te1-text-k",
      "m1-te1-taxi",
-     "m1-te1-zuord",
      "m1-te1-hotel"
     ]
    },
@@ -430,9 +418,8 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Vergleichen und zusammenfassen",
     "aufgaben": [
-     "m1-te2-serie",
+     "m1-te2-serie-k",
      "m1-te2-probe",
-     "m1-te2-luecke",
      "m1-te2-2aus5"
     ]
    },
@@ -450,8 +437,7 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Klammern auflösen",
     "aufgaben": [
-     "m1-te3-serie",
-     "m1-te3-fehler",
+     "m1-te3-serie-k",
      "m1-te3-umfang",
      "m1-te3-param"
     ]
@@ -465,22 +451,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-te-st-positiv",
-     "m1-te-st-museum",
      "m1-te-st-luecke",
      "m1-te-st-strom",
      "m1-te-st-raten"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
-  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -507,8 +492,8 @@
     "titel": "Übung 1: Schritt für Schritt lösen",
     "aufgaben": [
      "m1-gl1-loesung",
-     "m1-gl1-serie",
-     "m1-gl1-geruest",
+     "m1-gl1-serie-k",
+     "m1-gl1-geruest-k",
      "m1-gl1-kaffee"
     ]
    },
@@ -528,9 +513,7 @@
     "aufgaben": [
      "m1-gl2-seiten",
      "m1-gl2-klammer",
-     "m1-gl2-buchst",
-     "m1-gl2-minus",
-     "m1-gl2-rad"
+     "m1-gl2-buchst"
     ]
    },
    {
@@ -554,7 +537,6 @@
     "aufgaben": [
      "m1-gl3-bruch",
      "m1-gl3-faelle",
-     "m1-gl3-aequi",
      "m1-gl3-buchst"
     ]
    },
@@ -568,21 +550,20 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m1-gl-st-luecke",
-     "m1-gl-st-aequiv",
-     "m1-gl-st-koerper",
      "m1-gl-st-fahrenheit",
      "m1-gl-st-kerzen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-textaufgaben",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
+  "v": 2,
+  "neu": "Fassung 2: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
   "titel": "Textaufgaben mit Gleichungen",
-  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -603,10 +584,9 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Gleichungen aufstellen",
     "aufgaben": [
-     "m1-tx1-terme",
+     "m1-tx1-terme-k",
      "m1-tx1-kosten",
-     "m1-tx1-betrieb",
-     "m1-tx1-preis"
+     "m1-tx1-betrieb"
     ]
    },
    {
@@ -629,9 +609,8 @@
     "titel": "Übung 2: Alter und Bewegung",
     "aufgaben": [
      "m1-tx2-alter",
-     "m1-tx2-weg",
-     "m1-tx2-treffen",
-     "m1-tx2-spaeter"
+     "m1-tx2-weg-k",
+     "m1-tx2-treffen"
     ]
    },
    {
@@ -658,22 +637,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-tx-st-rad",
-     "m1-tx-st-gewinn",
-     "m1-tx-st-sport",
      "m1-tx-st-luecke",
+     "m1-tx-st-gewinn",
      "m1-tx-st-konzert"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Winkel, Dreiecke und Vierecke",
-  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
+  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -699,10 +677,9 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Punkte und Winkel",
     "aufgaben": [
-     "m1-wi1-punkte",
+     "m1-wi1-punkte-k",
      "m1-wi1-art",
-     "m1-wi1-schnitt",
-     "m1-wi1-zeichen"
+     "m1-wi1-schnitt"
     ]
    },
    {
@@ -746,8 +723,7 @@
     "aufgaben": [
      "m1-wi3-zuord",
      "m1-wi3-para",
-     "m1-wi3-aussagen",
-     "m1-wi3-ecke"
+     "m1-wi3-aussagen"
     ]
    },
    {
@@ -759,22 +735,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-wi-st-aussagen",
      "m1-wi-st-luecke",
      "m1-wi-st-verhaeltnis",
-     "m1-wi-st-leiter",
-     "m1-wi-st-koord"
+     "m1-wi-st-leiter"
     ]
    }
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Flächen berechnen mit Formeln",
-  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -805,7 +780,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Flächen berechnen",
     "aufgaben": [
-     "m1-fl1-zimmer",
+     "m1-fl1-zimmer-k",
      "m1-fl1-para",
      "m1-fl1-drei",
      "m1-fl1-trap"
@@ -826,8 +801,7 @@
     "titel": "Übung 2: Zusammensetzen und rückwärts rechnen",
     "aufgaben": [
      "m1-fl2-giebel",
-     "m1-fl2-rueck",
-     "m1-fl2-boden",
+     "m1-fl2-rueck-k",
      "m1-fl2-formel"
     ]
    },
@@ -855,22 +829,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-fl-st-aendern",
      "m1-fl-st-luecke",
-     "m1-fl-st-rahmen",
      "m1-fl-st-grund",
      "m1-fl-st-garten"
     ]
    }
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "v-m2-potenzen",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
   "titel": "Potenzen",
-  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -886,8 +859,8 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Potenzen lesen",
     "aufgaben": [
-     "m2-pt1-werte",
-     "m2-pt1-schreib",
+     "m2-pt1-werte-k",
+     "m2-pt1-schreib-k",
      "m2-pt1-minus"
     ]
    },
@@ -910,9 +883,9 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Multiplizieren und dividieren",
     "aufgaben": [
-     "m2-pt2-hoch",
-     "m2-pt2-negativ",
-     "m2-pt2-reihe",
+     "m2-pt2-hoch-k",
+     "m2-pt2-negativ-k",
+     "m2-pt2-reihe-k",
      "m2-pt2-fehler"
     ]
    },
@@ -935,11 +908,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Regeln verbinden",
     "aufgaben": [
-     "m2-pt3-vorzeichen",
-     "m2-pt3-geruest",
-     "m2-pt3-kehrwert",
-     "m2-pt3-klammer",
-     "m2-pt3-zuord",
+     "m2-pt3-vorzeichen-k",
+     "m2-pt3-geruest-k",
+     "m2-pt3-klammer-k",
      "m2-pt3-bruecke"
     ]
    },
@@ -952,22 +923,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-pt-st-regeln",
-     "m2-pt-st-luecke",
      "m2-pt-st-matura",
      "m2-pt-st-falten",
      "m2-pt-st-wuerfel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-zehner",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
-  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -988,9 +958,9 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Zahlen umschreiben",
     "aufgaben": [
-     "m2-zp1-potenz",
-     "m2-zp1-gleit",
-     "m2-zp1-zurueck",
+     "m2-zp1-potenz-k",
+     "m2-zp1-gleit-k",
+     "m2-zp1-zurueck-k",
      "m2-zp1-richtig"
     ]
    },
@@ -1008,10 +978,9 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Rechnen und Vorsilben",
     "aufgaben": [
-     "m2-zp2-rechnen",
-     "m2-zp2-vorsilben",
-     "m2-zp2-daten",
-     "m2-zp2-ordnen"
+     "m2-zp2-rechnen-k",
+     "m2-zp2-vorsilben-k",
+     "m2-zp2-daten"
     ]
    },
    {
@@ -1028,8 +997,8 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Flächen und Raum",
     "aufgaben": [
-     "m2-zp3-flaeche",
-     "m2-zp3-raum",
+     "m2-zp3-flaeche-k",
+     "m2-zp3-raum-k",
      "m2-zp3-aussagen",
      "m2-zp3-regen"
     ]
@@ -1043,22 +1012,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-zp-st-gleit",
-     "m2-zp-st-luecke",
      "m2-zp-st-wasser",
      "m2-zp-st-haar",
      "m2-zp-st-stausee"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-wurzeln",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
-  "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
+  "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1079,8 +1047,8 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Quadratwurzeln",
     "aufgaben": [
-     "m2-wu1-werte",
-     "m2-wu1-zwischen",
+     "m2-wu1-werte-k",
+     "m2-wu1-zwischen-k",
      "m2-wu1-regeln"
     ]
    },
@@ -1098,8 +1066,8 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Wurzel und Potenz",
     "aufgaben": [
-     "m2-wu2-nte",
-     "m2-wu2-hoch",
+     "m2-wu2-nte-k",
+     "m2-wu2-hoch-k",
      "m2-wu2-zuord"
     ]
    },
@@ -1112,14 +1080,13 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-wu-st-aussagen",
-     "m2-wu-st-luecke",
      "m2-wu-st-matura",
      "m2-wu-st-gold",
      "m2-wu-st-fall"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-reell",
@@ -1167,15 +1134,16 @@
      "m2-rk-st-tisch"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-binome",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
   "titel": "Klammern und binomische Formeln",
-  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 80 Minuten.",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 65 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1197,7 +1165,7 @@
     "titel": "Übung 1: Klammern ausmultiplizieren",
     "aufgaben": [
      "m2-bi1-geruest",
-     "m2-bi1-serie",
+     "m2-bi1-serie-k",
      "m2-bi1-fehler"
     ]
    },
@@ -1221,7 +1189,7 @@
     "titel": "Übung 2: Binomische Formeln",
     "aufgaben": [
      "m2-bi2-geruest",
-     "m2-bi2-serie",
+     "m2-bi2-serie-k",
      "m2-bi2-2aus5"
     ]
    },
@@ -1234,9 +1202,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Zurück zum Produkt",
     "aufgaben": [
-     "m2-bi3-heraus",
+     "m2-bi3-heraus-k",
      "m2-bi3-kuerzen",
-     "m2-bi3-dritte",
+     "m2-bi3-dritte-k",
      "m2-bi3-zuord"
     ]
    },
@@ -1250,21 +1218,20 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-bi-st-2aus5",
-     "m2-bi-st-luecke",
-     "m2-bi-st-614",
      "m2-bi-st-becken",
      "m2-bi-st-platz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-formeln",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
   "titel": "Formeln umformen und deuten",
-  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
+  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1286,7 +1253,7 @@
     "titel": "Übung 1: Nach einer Größe umformen",
     "aufgaben": [
      "m2-fo1-geruest",
-     "m2-fo1-terme",
+     "m2-fo1-terme-k",
      "m2-fo1-zuord",
      "m2-fo1-trapez"
     ]
@@ -1339,21 +1306,20 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-fo-st-umform",
-     "m2-fo-st-luecke",
      "m2-fo-st-kegel",
-     "m2-fo-st-satellit",
      "m2-fo-st-strom"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-ungleichungen",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
   "titel": "Ungleichungen und Intervalle",
-  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 90 Minuten.",
+  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1396,7 +1362,6 @@
     "aufgaben": [
      "m2-un2-geruest",
      "m2-un2-drehen",
-     "m2-un2-serie",
      "m2-un2-2aus5"
     ]
    },
@@ -1435,21 +1400,20 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-un-st-delegation",
-     "m2-un-st-luecke",
-     "m2-un-st-beide",
      "m2-un-st-gas",
      "m2-un-st-umzug"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-pythagoras",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
   "titel": "Satz des Pythagoras",
-  "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
+  "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1476,7 +1440,7 @@
     "titel": "Übung 1: Seiten berechnen",
     "aufgaben": [
      "m2-py1-geruest",
-     "m2-py1-serie",
+     "m2-py1-serie-k",
      "m2-py1-formel",
      "m2-py1-leiter"
     ]
@@ -1524,22 +1488,21 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-py-st-2aus5",
      "m2-py-st-luecke",
-     "m2-py-st-formel",
      "m2-py-st-tv",
      "m2-py-st-berg"
     ]
    }
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "v-m2-kreis",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
-  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
+  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1560,7 +1523,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Umfang und Fläche",
     "aufgaben": [
-     "m2-kk1-pi",
+     "m2-kk1-pi-k",
      "m2-kk1-welche",
      "m2-kk1-ring"
     ]
@@ -1579,7 +1542,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Volumen berechnen",
     "aufgaben": [
-     "m2-kk2-serie",
+     "m2-kk2-serie-k",
      "m2-kk2-zuord",
      "m2-kk2-silo",
      "m2-kk2-2aus5"
@@ -1599,8 +1562,8 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Umformen und deuten",
     "aufgaben": [
-     "m2-kk3-zahlen",
-     "m2-kk3-formel",
+     "m2-kk3-zahlen-k",
+     "m2-kk3-formel-k",
      "m2-kk3-luecke"
     ]
    },
@@ -1614,13 +1577,12 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-kk-st-2aus5",
-     "m2-kk-st-luecke",
-     "m2-kk-st-formel",
      "m2-kk-st-gefaess",
      "m2-kk-st-kerze"
     ]
    }
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "v-m3-qg-sonder",
@@ -1695,7 +1657,8 @@
      "m3-qg1-st-brems"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-formel",
@@ -1776,7 +1739,8 @@
      "m3-qg2-st-rahmen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-faelle",
@@ -1844,7 +1808,8 @@
      "m3-qg3-st-t2"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-beweis",
@@ -1889,7 +1854,8 @@
      "m3-qg4-beweis"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-extra",
@@ -1944,7 +1910,8 @@
      "m3-qg4-st-zahlen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-fkt-grund",
@@ -2018,7 +1985,8 @@
      "m3-fg-st-rakete"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-lf-kd",
@@ -2106,7 +2074,8 @@
      "m3-lf1-st-tank"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-lf-modelle",
@@ -2202,7 +2171,8 @@
      "m3-lf2-st-rad"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-qf-graph",
@@ -2301,7 +2271,8 @@
      "m3-qf-st2-luecke"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-qf-null",
@@ -2372,7 +2343,8 @@
      "m3-qf-st2-freistoss"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-ip",
@@ -2447,7 +2419,8 @@
      "m3-ip-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-pot",
@@ -2525,7 +2498,8 @@
      "m3-pot-st-kurve"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-tr-grund",
@@ -2609,7 +2583,8 @@
      "m3-tr-st-rolltreppe"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-anw",
@@ -2696,7 +2671,8 @@
      "m3-tr-st2-zeltdach"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-ek",
@@ -2772,7 +2748,8 @@
      "m3-tr-st3-luecke"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-extra",
@@ -2896,7 +2873,8 @@
      "m3-trx-st-regatta"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m4-tupel",
@@ -4952,7 +4930,8 @@
      "m6-ae-st-temperatur"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-differenzengleichungen",
@@ -5018,7 +4997,8 @@
      "m6-dg-st-see"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-ableitungsregeln",
@@ -5418,7 +5398,8 @@
      "m6-ar-st-drohne"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-ableitung-anwenden",
@@ -5597,7 +5578,8 @@
      "m6-aa-st-pegel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-graphisch-ableiten",
@@ -5797,7 +5779,8 @@
      "m6-ga-st-freibad"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-kurvendiskussion",
@@ -6093,7 +6076,8 @@
      "m6-kd-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "v-m6-funktionen-aufsuchen",
@@ -6440,7 +6424,8 @@
      "m6-fa-st-temperatur"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "v-m6-zufallsvariable",
@@ -6609,7 +6594,8 @@
      "m6-zv-st-tetraeder"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-erwartungswert",
@@ -6680,7 +6666,8 @@
      "m6-ew-st-versicherung"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-kombinatorik",
@@ -6751,7 +6738,8 @@
      "m6-kb-st-pruefung"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-binomialverteilung",
@@ -6929,7 +6917,8 @@
      "m6-bv-st-wuerfel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m7-stammfunktion",
@@ -7067,7 +7056,8 @@
      "m7-sf-st-sbahn"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-integrationsregeln",
@@ -7191,7 +7181,8 @@
      "m7-ir-st-punkt"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-bestimmtes-integral",
@@ -7351,7 +7342,8 @@
      "m7-bi-st-bauplatz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-flaechenberechnung",
@@ -7727,7 +7719,8 @@
      "m7-fb-st-teich"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-wegintegrale",
@@ -7928,7 +7921,8 @@
      "m7-wi-st-drohne"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-volumsintegrale",
@@ -8075,7 +8069,8 @@
      "m7-vi-st-glas"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-aenderungsraten",
@@ -8397,7 +8392,8 @@
      "m7-ra-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-numerisch",
@@ -8553,7 +8549,8 @@
      "m7-ni-st-laufband"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-stetige-zv",
@@ -8755,7 +8752,8 @@
      "m7-sz-st-akku"
     ]
    }
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "v-m7-normalverteilung",
@@ -9184,7 +9182,8 @@
      "m7-nv-st-kerze"
     ]
    }
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "v-m8-zahlen",

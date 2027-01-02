@@ -15864,13 +15864,39 @@ function lzExtraZeile(x, was) {
   const text = (x.beschr || v?.beschr || '').replace(/\s*[Ee]twa \d+ Minuten\.?/, '');
   return `<li><div><b>${esc(x.titel)}</b><br><span class="small mut">${info}</span>${text ? `<p class="small" title="${esc(text)}">${esc(text)}</p>` : ''}</div><button class="sm" data-act="lzExEin" data-v="${esc(was + '|' + (x.vorlage || '') + '|' + x.id)}" aria-label="${esc('„' + x.titel + '“ einblenden')}">Einblenden</button></li>`;
 }
+/* Themengebiete im Kurs (Johannes, 2.1.2027): Am Abendgymnasium stehen Lernpfade und Aufgabenpakete unter wenigen gemeinsamen Überschriften.
+   Die Vorlagen tragen dafür das Feld gruppe, LZ_GRUPPEN gibt je Modul die Reihenfolge an (beides aus tools/mathe_pfade_gen.py).
+   Die feinen Themen (lzThema) bleiben für Aufgabenbank, Schularbeit, Lernstand und die Themenwahl beim Anlegen eines Kurses. */
+/* Abendgymnasium: Die Kurszeile der Werkzeug-Seite kennt die Schulart nicht, aber die Stufe (Modul statt Klasse). */
+const lzGrAn = k => typeof LZ_GRUPPEN !== 'undefined' && !!k && k.stufe !== 'Klasse' && kSek(k) !== 1 && !!LZ_GRUPPEN[k.modul];
+const lzGrTh = {};   /* Modul → Thema → Gruppe: für eigene Lernpfade und Pakete und für Vorlagen ohne gruppe */
+function lzGr(x, was, k) {
+  const th = lzThema(x, was);
+  if (!lzGrAn(k)) return th;
+  const V = (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).find(v => v.id === (x.vorlage || x.id));
+  if (V?.gruppe && +V.m === +k.modul) return V.gruppe;
+  const m = lzGrTh[k.modul] || (lzGrTh[k.modul] = (() => { const o = {}; PF_VORLAGEN.forEach(v => { if (+v.m !== +k.modul || !v.gruppe) return; const t = lzThema(v, 'pf'); if (t && !o[t]) o[t] = v.gruppe; }); return o; })());
+  return m[th] || th;
+}
+function lzGrOrd(k) {
+  const T = k ? klThemen(k) : [];
+  if (!lzGrAn(k)) return T;
+  const G = LZ_GRUPPEN[k.modul];
+  return [...G, ...T.filter(t => !G.includes(t))];
+}
+lzGruppen = function (L, was) {
+  const k = klasseById(defKl()), ord = lzGrOrd(k), m = new Map();
+  L.forEach(x => { const t = lzGr(x, was, k); if (!m.has(t)) m.set(t, []); m.get(t).push(x); });
+  const r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
+  return [...m.entries()].sort((a, b) => r(a[0]) - r(b[0]));
+};
 function lzThemen() {
   const m = new Map(), g = th => m.get(th) || (m.set(th, { th, pf: [], pk: [], ex: [] }), m.get(th));
   const leg = (L, was, feld) => lzGruppen(L, was).forEach(([th, X]) => X.forEach(x => feld === 'ex' ? g(th).ex.push([x, was]) : g(th)[feld].push(x)));
   const klein = x => lzExtra(x) && x.versteckt;
   leg(st.pfade.filter(x => !klein(x)), 'pf', 'pf'); leg(st.pakete.filter(x => !klein(x)), 'pk', 'pk');
   leg([...st.pfade.filter(klein), ...pfVorlagen().filter(lzExtra)], 'pf', 'ex'); leg([...st.pakete.filter(klein), ...pkVorlagen().filter(lzExtra)], 'pk', 'ex');
-  const ord = klThemen(klasseById(defKl())), r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
+  const ord = lzGrOrd(klasseById(defKl())), r = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
   return [...m.values()].sort((a, b) => r(a.th) - r(b.th));
 }
 /* Lernpfade, darunter Aufgabenpakete. Bei höchstens zwei Kacheln je Art stehen beide am PC nebeneinander, damit die Seite kurz bleibt. */
@@ -15968,8 +15994,8 @@ function lzStud(ps) {
     return `<div class="card lzk lzt lzt-pk"><h4>${esc(p.titel)}</h4><p class="small mut lzk-i">${p.frist ? 'Abgabe bis ' + dateDe(p.frist) : 'ohne Frist'}${r?.abgegeben ? ' · <b>abgegeben</b>' : ''}</p><div class="lzt-f">${balken(ok, n)}<p class="small mut">${ok} von ${n} gelöst</p><div class="lzk-b"><button class="pri" data-act="openP" data-v="${esc(p.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + p.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtnP(p)}</div></div></div>`;
   };
   const m = new Map(), g = th => m.get(th) || (m.set(th, { pf: [], pk: [] }), m.get(th));
-  pfs.forEach(x => g(lzThema(x, 'pf')).pf.push(x)); ps.forEach(x => g(lzThema(x, 'pk')).pk.push(x));
-  const ord = klThemen(k), rg = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
+  pfs.forEach(x => g(lzGr(x, 'pf', k)).pf.push(x)); ps.forEach(x => g(lzGr(x, 'pk', k)).pk.push(x));
+  const ord = lzGrOrd(k), rg = t => { const i = ord.indexOf(t); return t === '' ? 1e9 : i < 0 ? 1e6 : i; };
   /* Offene Abgaben mit Frist zuerst, damit sie zwischen den Themengebieten nicht untergehen */
   const offen = k?.archiviert ? [] : ps.filter(p => p.frist && !st.sdoc.pakete[p.id]?.abgegeben);
   return `${offen.length ? `<div class="lzneu lzfr"><b>Abzugeben</b>${offen.map(p => `<button class="sm" data-act="openP" data-v="${esc(p.id)}">${esc(p.titel)} (${p.frist < today() ? 'Frist war ' : 'bis '}${dateDe(p.frist)})</button>`).join('')}</div>` : ''}${[...m.entries()].sort((a, b) => rg(a[0]) - rg(b[0])).map(([th, t]) => `<section class="lzth"><h3>${esc(th || 'Weitere Inhalte')}</h3><div class="lzth-i">${lzPaar(t.pf.map(pfK), t.pk.map(pkK))}</div></section>`).join('')}`;

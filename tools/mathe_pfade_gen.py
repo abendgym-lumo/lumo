@@ -2712,7 +2712,42 @@ for _kurz, _titel, _zus, _ids in [
    ['m-nv-graph', 'm7-nv-eigenschaft', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-nv-intervall', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
     PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7 + (_kurz in PKNEU2_M7), 'neu': PKNEU2_M7.get(_kurz, '') + PKNEU_M7, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
-pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m2.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+# ---------------------------------------------------------------------------
+# Themengebiete im Kurs (Johannes, 2.1.2027): Am Abendgymnasium stehen Lernpfade und Aufgabenpakete unter wenigen gemeinsamen
+# Überschriften, in der Reihenfolge des Unterrichts („müssen nicht immer drei sein ... aber inhaltlich sinnvoll zusammengefasst“).
+# M7 wie im Unterricht: Integralrechnung bis zum bestimmten Integral, dann Normalverteilung, dann die Anwendungen.
+# Die feinen Themen (th) der Aufgaben bleiben für Aufgabenbank, Schularbeit, Lernstand und die Themenwahl beim Anlegen eines Kurses.
+# Module ohne Eintrag (M4, M5, M8) zeigen wie bisher die Kursthemen. Neue Lernpfade hier eintragen; ohne Eintrag gilt die
+# Gruppe, in der die anderen Lernpfade mit demselben Thema stehen. Ausgewertet in tools/kurs.js (lzGr), eingebaut von tools/build_mathe.py.
+# ---------------------------------------------------------------------------
+GRUPPEN = {
+    1: [('Zahlen und Rechnen', ['ganz', 'bruch', 'mengen', 'prozent']),
+        ('Terme und Gleichungen', ['terme', 'gleichungen', 'textaufgaben']),
+        ('Geometrische Figuren', ['winkel', 'flaechen'])],
+    2: [('Potenzen, Wurzeln und Zahlen', ['potenzen', 'zehner', 'wurzeln', 'reell']),
+        ('Formeln und Ungleichungen', ['binome', 'formeln', 'ungleichungen']),
+        ('Pythagoras, Kreis und Körper', ['pythagoras', 'kreis'])],
+    3: [('Quadratische Gleichungen', ['qg-sonder', 'qg-formel', 'qg-faelle', 'qg-beweis', 'qg-extra']),
+        ('Lineare Funktionen', ['fkt-grund', 'lf-kd', 'lf-modelle']),
+        ('Quadratische Funktionen und Potenzfunktionen', ['qf-graph', 'qf-null', 'ip', 'pot']),
+        ('Trigonometrie', ['tr-grund', 'tr-anw', 'tr-ek', 'tr-extra'])],
+    6: [('Differentialrechnung, Grundlagen', ['aenderungsraten', 'differenzengleichungen', 'ableitungsregeln', 'ableitung-anwenden', 'graphisch-ableiten']),
+        ('Differentialrechnung, Anwendungen', ['kurvendiskussion', 'funktionen-aufsuchen']),
+        ('Zufallsvariablen und Binomialverteilung', ['zufallsvariable', 'erwartungswert', 'kombinatorik', 'binomialverteilung'])],
+    7: [('Integralrechnung, Grundlagen', ['stammfunktion', 'integrationsregeln', 'bestimmtes-integral']),
+        ('Integralrechnung, Anwendungen', ['flaechenberechnung', 'wegintegrale', 'volumsintegrale', 'aenderungsraten', 'numerisch']),
+        ('Stetige Zufallsvariablen und Normalverteilung', ['stetige-zv', 'normalverteilung'])],
+}
+_PK_ALLE = mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m2.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7
+_gr = {'m%d-%s' % (_m, _k): _name for _m, _L in GRUPPEN.items() for _name, _ks in _L for _k in _ks}
+for _x in v + _PK_ALLE:
+    _key = _x['id'].split('-', 1)[1]
+    if _key in _gr: _x['gruppe'] = _gr[_key]
+    elif _x['m'] in GRUPPEN and _x['id'].startswith('v-'): print('Hinweis: ohne Themengebiet in GRUPPEN:', _x['id'])
+_fehlt = set(_gr) - {_x['id'].split('-', 1)[1] for _x in v}
+assert not _fehlt, _fehlt
+pathlib.Path(__file__).with_name('mathe_gruppen.js').write_text('/* Themengebiete im Kurs je Modul, in der Reihenfolge der Anzeige. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */\n' + json.dumps({str(_m): [_n for _n, _ in _L] for _m, _L in GRUPPEN.items()}, ensure_ascii=False) + '\n', encoding='utf-8')
+pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(_PK_ALLE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */\n'+json.dumps(v,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print('ok', len(aenderungsraten), len(ableitungsregeln), len(ableitung_anwenden))
