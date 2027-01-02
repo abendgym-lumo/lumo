@@ -2228,7 +2228,7 @@ Gesucht ist die Fläche links von 150. Zur Dichtefunktion gibt es keine Stammfun
 Etwa 6,7 % der Äpfel werden zu Saft.
 
 **Mit Technologie:**
-• **GeoGebra:** Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner**: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke. Oder mit dem Befehl Normal(180, 20, 150).
+• **GeoGebra:** Am einfachsten geht es mit dem **Wahrscheinlich­keits­rechner**: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke. Oder mit dem Befehl Normal(180, 20, 150).
 • **TI-Nspire:** normCdf(−∞, 150, 180, 20)
 • **ClassPad II:** normCDf(−∞, 150, 20, 180). Achtung: σ steht vor μ.
 
@@ -2294,7 +2294,7 @@ Jetzt ist die Fläche bekannt und die Grenze x gesucht. Rechts von x liegen 10 %
 Äpfel ab etwa 206 g kommen in die Geschenkbox.
 
 **Mit Technologie:**
-• **GeoGebra:** Im Wahrscheinlichkeitsrechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit dem Befehl InversNormal(180, 20, 0.9).
+• **GeoGebra:** Im Wahrscheinlich­keits­rechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit dem Befehl InversNormal(180, 20, 0.9).
 • **TI-Nspire:** invNorm(0.9, 180, 20)
 • **ClassPad II:** invNormCDf(0.9, 20, 180)
 

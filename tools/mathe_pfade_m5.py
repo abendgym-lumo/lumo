@@ -897,10 +897,9 @@ In der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]
 
 **Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n. Die andere dividiert durch n − 1 (Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will.
 
-| Programm | Division durch n | Division durch n − 1 |
-| GeoGebra | Standardabweichung | Stichproben­standard­abweichung |
-| TI-Nspire | σx | sx |
-| ClassPad II | σx | sx |""")
+| gesucht | GeoGebra | TI-Nspire | ClassPad II |
+| Division durch n | Standard­abweichung | σx | σx |
+| Division durch n − 1 | Stichproben­standard­abweichung | sx | sx |""")
 
 T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**
 

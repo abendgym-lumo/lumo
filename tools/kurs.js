@@ -540,17 +540,28 @@ function lzTechText(s, an) {
   });
   return fertig.join('\n');
 }
-/* Technologie-Tabellen am Handy: Ab drei Programmen stehen die Befehle untereinander statt in vier schmalen Spalten (Klasse lztech, Regeln dazu unten) */
+/* Technologie-Tabellen mit mehreren Programmen: Haben die Spalten nebeneinander keinen Platz (Handy, halbe Folienbreite, Merkbox),
+   stehen die Befehle je Zeile untereinander, jeweils mit dem Namen des Programms davor (Klasse lzstapel, gesetzt von lzTechPass). */
 function lzTechTab(h) {
   if (h.indexOf('<table class="ptab') < 0 || !/GeoGebra|TI-Nspire|ClassPad/.test(h)) return h;
   return h.replace(/<table class="ptab([^"]*)"><tbody>([\s\S]*?)<\/tbody><\/table>/g, (ganz, kl, innen) => {
     const zeilen = innen.split('</tr>').filter(x => x.indexOf('<tr>') >= 0).map(x => x.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g) || []);
     if (zeilen.length < 2) return ganz;
-    const kopf = zeilen[0].map(c => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\u00ad/g, '').trim());
-    if (kopf.filter(c => new RegExp('^' + LZ_TECH_N).test(c)).length < 2) return ganz;
+    const kopf = zeilen[0].map(c => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[\u00ad\u2060]/g, '').trim());
+    const nProg = kopf.filter(c => new RegExp('^' + LZ_TECH_N).test(c)).length;
+    if (!nProg) return ganz;
+    /* data-l = Name des Programms an jeder Zelle (auch bei nur einem Programm: die Technologie-Merkboxen von M8 beschriften damit am Handy) */
     const neu = zeilen.map((z, r) => '<tr>' + z.map((c, j) => r && j ? c.replace(/^<(t[hd])/, '<$1 data-l="' + esc(kopf[j] || '') + '"') : c).join('') + '</tr>').join('');
-    return '<table class="ptab' + kl + ' lztech"><tbody>' + neu + '</tbody></table>';
+    return '<table class="ptab' + kl + (nProg > 1 ? ' lztech' : '') + '"><tbody>' + neu + '</tbody></table>';
   });
+}
+function lzTechPass() {
+  for (const t of document.querySelectorAll('table.lztech')) {
+    const w = t.parentElement; if (!w || !w.clientWidth) continue;
+    t.classList.remove('lzstapel');
+    const n = t.rows[0] ? t.rows[0].cells.length : 0;   /* zu eng: weniger als 190 px je Spalte, oder die Tabelle ragt hinaus */
+    if (w.clientWidth < n * 190 || w.scrollWidth > w.clientWidth + 1 || t.getBoundingClientRect().right > w.getBoundingClientRect().right + 1) t.classList.add('lzstapel');
+  }
 }
 /* Einhängen: Lernpfad-Texte (rich), alle Aufgabentexte, Hinweise und Lösungen (tplRaw), Rückmeldungen (fbHTML) und Fehlerlisten (errLabel) */
 {
@@ -559,9 +570,15 @@ function lzTechTab(h) {
   tplRaw = function (str, vals, extra) { return tpl0(lzTechText(str), vals, extra); };
   fbHTML = function (fb) { return fb0(fb && typeof fb.msg === 'string' ? { ...fb, msg: lzTechText(fb.msg) } : fb); };
   errLabel = function (t, code) { return lzTechText(err0(t, code)); };
-  const css = document.createElement('style');
-  css.textContent = '@media (max-width:640px){table.lztech,table.lztech tbody,table.lztech tr,table.lztech th,table.lztech td{display:block;width:auto}'
-    + 'table.lztech tr:first-child{display:none}table.lztech tr{padding:6px 0;border-top:1px solid var(--line,#d8dde6)}table.lztech tr:nth-child(2){border-top:0}'
-    + 'table.lztech th,table.lztech td{border:0;padding:2px 8px;text-align:left}table.lztech td[data-l]::before,table.lztech th[data-l]::before{content:attr(data-l) ": ";font-weight:600;font-size:.85em;opacity:.75;display:block}}';
+  const css = document.createElement('style'), stapel = x => x + ',' + x + ' tbody,' + x + ' tr,' + x + ' th,' + x + ' td{display:block;width:auto}'
+    + x + ' tr:first-child{display:none}' + x + ' tr{padding:6px 0;border-top:1px solid #d8dde6}' + x + ' tr:nth-child(2){border-top:0}'
+    + x + ' th,' + x + ' td{border:0;padding:2px 8px;text-align:left;background:none}'
+    + x + ' td[data-l]::before,' + x + ' th[data-l]::before{content:attr(data-l) ": ";font-weight:600;font-size:.85em;opacity:.75}';
+  css.textContent = stapel('table.lztech.lzstapel') + '@media (max-width:640px){' + stapel('table.lztech')
+    + '.merke.tech .ptab td[data-l]::before{content:attr(data-l)}}';   /* M8: die fest eingebauten Namen GeoGebra/TI-Nspire gelten nicht mehr */
   document.head.appendChild(css);
+  /* nach jedem Neuzeichnen prüfen, ob die Tabellen Platz haben (nur wenn wirklich eine Technologie-Tabelle dazugekommen ist) */
+  const neuDa = n => n.nodeType === 1 && (n.matches('table.lztech') || !!n.querySelector('table.lztech'));
+  new MutationObserver(rs => { if (rs.some(r => [...r.addedNodes].some(neuDa))) lzTechPass(); }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', lzTechPass);
 }
