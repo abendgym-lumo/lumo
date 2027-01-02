@@ -612,7 +612,7 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-tab:not(.sk-unten):has(>.sk-mc)>.sk-platz.sk-schmal{flex:1 1 28mm;min-width:28mm}
 /* Umrechnungspfeile in der Tabelle (Physik, Grundlagen) */
 #skBlatt .ptab.ptab tr:has(.tskz svg[aria-label^="Pfeil: "]){border-top:0}#skBlatt .sk-e .scroll .tskz:has(svg[aria-label^="Pfeil: "]){width:17mm;margin:0 auto}
-#skBlatt .sk-e .graph.glinks{width:calc(75mm*var(--skb,1));margin:0 0 2mm;break-inside:avoid;break-after:avoid}
+#skBlatt .sk-e .graph.glinks{width:calc(75mm*var(--skb,1));margin:0 0 2mm;break-inside:avoid;break-after:avoid}#skBlatt .sk-e .graph.glinks:has(+p){break-after:auto}
 #skBlatt .sk-e .merke.sk-schmal.sk-schmal{clear:none;display:flow-root}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
@@ -1952,6 +1952,11 @@ const BANK=[
  tab:[['Abschnitt','Weg Δs','Zeit Δt','v = Δs/Δt'],['0 m bis 20 m','20 m','2,9 s','?6,9'],['60 m bis 80 m','20 m','?1,6','?12,5'],['ganze Strecke','100 m','9,6 s','?10,4']],gen:0.15,fol:{2:'20/c1'},
  fe:{0:[['58','Du hast multipliziert. Geschwindigkeit ist Weg durch Zeit: 20 : 2,9.']],1:[['7.9','Δt ist die Zeit zwischen den beiden Marken: 7,9 s − 6,3 s.']],2:[['32','Du hast multipliziert. Teile 20 m durch 1,6 s.']],3:[['960','Du hast multipliziert. Teile 100 m durch 9,6 s.']]},
  hint:'Δt ist die Zeitdifferenz zwischen den Marken, v = Δs : Δt.',lsg:'0 bis 20 m: 20 : 2,9 ≈ 6,9 m/s (Start). 60 bis 80 m: Δt = 7,9 − 6,3 = 1,6 s, v = 20 : 1,6 = 12,5 m/s (das sind 45 km/h). Ganze Strecke: 100 : 9,6 ≈ 10,4 m/s. Die mittlere Geschwindigkeit sagt nichts über die Spitzengeschwindigkeit.'},
+{id:'ph1-bw-ampel-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Von Ampel zu Ampel',text:'Tom fährt bei Grün los und muss bei der nächsten Ampel wieder stehen bleiben. Lies aus dem Diagramm ab und berechne.',
+ graph:{x:'t in s',y:'v in m/s',xmax:25,ymax:25,xstep:5,ystep:5,kurven:[{f:'2*x',von:0,bis:10,farbe:'#1f4e9e',fuell:{farbe:'#f0a30a',deck:0.45}},{f:'20',von:10,bis:20,farbe:'#1f4e9e',strich:'',fuell:{farbe:'#1e8449',deck:0.25}},{f:'100-4*x',von:20,bis:25,farbe:'#1f4e9e',strich:'',fuell:{farbe:'#c0392b',deck:0.35}}]},
+ tab:[['Aus dem Diagramm','Wert'],['Beschleunigung beim Anfahren in m/s²','?2'],['Weg beim Anfahren in m','?100'],['Weg bei gleichbleibender Geschwindigkeit in m','?200'],['Weg beim Bremsen in m','?50'],['Abstand der beiden Ampeln in m','?350']],fol:{4:'c1+c2+c3'},
+ fe:{0:[['20','Das ist die Geschwindigkeit nach 10 s. Die Beschleunigung ist a = Δv : Δt.'],['200','Δv und Δt werden dividiert, nicht multipliziert.']],1:[['200','Das wäre das ganze Rechteck. Das Dreieck ist nur halb so groß: 10 · 20 : 2.']],2:[['400','Gleich schnell fährt Tom nur von 10 s bis 20 s, das sind 10 s.'],['100','Hier ist die Fläche ein Rechteck, kein Dreieck: 10 · 20.']],3:[['100','Das wäre das ganze Rechteck. Das Dreieck ist nur halb so groß: 5 · 20 : 2.'],['250','Tom bremst nur von 20 s bis 25 s, das sind 5 s.']],4:[['500','Die Fläche ist kein Rechteck. Zähl die drei Wege zusammen.']]},
+ hint:'Der Weg ist die Fläche unter der Linie: Dreieck, Rechteck, Dreieck.',lsg:'Anfahren: a = 20 : 10 = 2 m/s², Weg 10 · 20 : 2 = 100 m. Gleich schnell von 10 s bis 20 s: 10 · 20 = 200 m. Bremsen von 20 s bis 25 s: 5 · 20 : 2 = 50 m. Zusammen 100 + 200 + 50 = 350 m.'},
 {id:'ph1-bw-anhalte-tab',typ:'tabelle',m:1,th:'Bewegungen',ti:'Vollbremsung bei Regen',text:'70 m vor Tom liegt ein Ast auf der Straße. Das Diagramm zeigt, wie er reagiert und dann bremst. Lies die Werte ab und berechne die beiden Flächen. Geht sich das aus?',
  graph:{x:'t in s',y:'v in m/s',xmax:6,ymax:25,xstep:1,ystep:5,kurven:[{f:'20',von:0,bis:1,farbe:'#1f4e9e',fuell:{farbe:'#f0a30a',deck:0.45}},{f:'25-5*x',von:1,bis:5,farbe:'#1f4e9e',strich:'',fuell:{farbe:'#c0392b',deck:0.35}}]},
  tab:[['Aus dem Diagramm','Wert'],['Geschwindigkeit am Anfang in m/s','?20'],['Reaktionsweg (gelbes Rechteck) in m','?20'],['Bremszeit in s','?4'],['Bremsweg (rotes Dreieck) in m','?40'],['Anhalteweg in m','?60']],fol:{1:'c0',3:'c0*c2/2',4:'c1+c3'},
@@ -5737,8 +5742,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "typ": "aufgaben",
     "titel": "Übung 2: Diagramme lesen",
     "aufgaben": [
-     "b-vt-lesen",
-     "b-beschl",
+     "ph1-bw-ampel-tab",
      "b-st-klick"
     ]
    },

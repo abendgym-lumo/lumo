@@ -537,7 +537,7 @@ Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 > | **Parabel** | steigende Gerade, **Steigung = a, Fläche = Weg** |
 > Im a-t-Diagramm liegt eine waagrechte Linie, weil a gleich bleibt.""")
 
-A('Übung 2: Diagramme lesen', ['b-vt-lesen', 'b-beschl', 'b-st-klick'])
+A('Übung 2: Diagramme lesen', ['ph1-bw-ampel-tab', 'b-st-klick'])
 
 T('Bremsen: Warum Tempo so viel ausmacht', """**Landstraße, 90 km/h. Plötzlich steht 50 m vor dir ein Reh. Geht sich das aus?** Entscheide dich, dann schau zu.
 

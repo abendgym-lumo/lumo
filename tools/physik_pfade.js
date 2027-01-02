@@ -1556,8 +1556,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Diagramme lesen",
     "aufgaben": [
-     "b-vt-lesen",
-     "b-beschl",
+     "ph1-bw-ampel-tab",
      "b-st-klick"
     ]
    },
