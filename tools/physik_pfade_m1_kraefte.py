@@ -307,7 +307,7 @@ Die Masse ist aber noch immer 60 kg.
 
 **Und in der Raumstation?** Dort zeigt die Waage null. Trotzdem kann man die Masse bestimmen: Die Astronautin schwingt auf einem **Federsitz** hin und her. Je größer die Masse, desto träger ist sie, desto langsamer schwingt sie.""")
 
-T('Die Feder als Kraftmesser', """**Ein Äffchen hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?
+T('Die Feder als Kraftmesser', """**Ein Zwergseidenäffchen (100 g) hängt an einer Feder, sie wird 5 cm länger. Was passiert, wenn doppelt so viele daran hängen?** Was glaubst du?
 
 [[Animation federdia]]
 
