@@ -332,8 +332,7 @@ Das ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 1
 > ~ v = [[Δs | Δt]]
 > | Zeichen | Bedeutung |
 > | Δs | Weg zwischen zwei Zeitpunkten |
-> | Δt | Zeit dazwischen |
-> ~ 1 m/s = 3,6 km/h""")
+> | Δt | Zeit dazwischen |""")
 
 T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
@@ -341,27 +340,32 @@ T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War
 
 [[Klick]]
 
-Nein. Das zeigen auch die Zwischenzeiten von damals (gerundet):
+**Wo ist Bolt alle 2 Sekunden?** (auf Meter gerundet)
 
-| Marke in m | 0 | 20 | 40 | 60 | 80 | 100 |
-| Zeit in s | 0 | [[+]] 2,9 | [[+]] 4,6 | [[+]] 6,3 | [[+]] 7,9 | [[+]] 9,6 |
-
-[[Klick]]
-
-**Wie schnell war er zwischen 20 m und 40 m?**
-
-~ Δs = 40 m − 20 m = 20 m
-~ Δt = 4,6 s − 2,9 s = 1,7 s
-~ v = [[Δs | Δt]] = [[20 m | 1,7 s]] ≈ 11,8 m/s
+| Zeit t in s | 0 | 2 | 4 | 6 | 8 |
+| Weg s in m | 0 | [[+]] 11 | [[+]] 33 | [[+]] 56 | [[+]] 81 |
 
 [[Klick]]
 
-Auf den ersten 20 m war er viel langsamer, zwischen 60 m und 80 m noch schneller.
+**Wie schnell war er zwischen 2 s und 4 s?**
+
+[[Bild ph-bolt-dreieck]]
+
+~ Δs = 33 m − 11 m = 22 m
+~ Δt = 4 s − 2 s = 2 s
+~ v = [[Δs | Δt]] = [[22 m | 2 s]] = 11 m/s
 
 [[Klick]]
 
-| Am Start | In der Mitte | Am Ende |
-| [[+]] wird schneller (**beschleunigt**) | [[+]] läuft fast gleichmäßig | [[+]] wird ein wenig langsamer |
+**Und davor und danach?** Δt ist immer 2 s.
+
+| Zeit in s | 0–2 | 2–4 | 4–6 | 6–8 |
+| Δs in m | [[+]] 11 | 22 | [[+]] 23 | [[+]] 25 |
+| v in m/s | [[+]] 5,5 | 11 | [[+]] 11,5 | [[+]] 12,5 |
+
+[[Klick]]
+
+Bolt war also nicht immer gleich schnell. In gleichen Zeiten kommt er immer weiter: Er **beschleunigt**, am Start am stärksten. Erst kurz vor dem Ziel wird er wieder ein wenig langsamer.
 
 > **Mittlere Geschwindigkeit:** Durchschnitt über eine ganze Strecke.
 > **Momentangeschwindigkeit:** Geschwindigkeit in einem bestimmten Zeitpunkt, so wie auf dem Tacho oder am Sportradar.""")
@@ -419,9 +423,31 @@ So weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.
 > ~ s = v · t
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |
-> | Gerade durch den Ursprung, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
+> | Gerade, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |""")
 
 A('Übung 1: Geschwindigkeit', ['ph1-bw-botin-tab', 'g-kmh'])
+
+T('Ist das Diagramm realistisch?', """**Schau dir das Diagramm der Radbotin noch einmal an. Kann Mia wirklich so fahren?** Nimm Stellung: Was passiert genau bei t = 10 s und bei t = 20 s?
+
+[[Klick]]
+
+[[Bild ph-knick]]
+
+**Mögliche Antwort:** Nein. An den Knicken springt ihre Geschwindigkeit:
+
+| Knick | kurz davor | kurz danach |
+| t = 10 s | [[+]] 8 m/s | [[+]] 0 m/s |
+| t = 20 s | [[+]] 0 m/s | [[+]] 6 m/s |
+
+Mia müsste **unendlich stark bremsen** und danach **unendlich stark beschleunigen**. Das schafft niemand.
+
+In Wirklichkeit dauern Bremsen und Anfahren ein paar Sekunden. Die Linie hat dort eine Rundung statt eines Knicks.
+
+[[Klick]]
+
+**Warum zeichnen wir es trotzdem so?** Weil man damit einfach rechnen kann. Bei einer längeren Fahrt machen die paar Sekunden kaum etwas aus.
+
+> **Vereinfachen gehört zur Physik:** Wir lassen Unwichtiges weg, damit wir rechnen können. So ein vereinfachtes Bild heißt **Modell**. Man muss aber wissen, was man weggelassen hat.""")
 
 T('Beschleunigen: Tom fährt an', """**Tom steht an der Ampel, sie wird grün.** Schau zuerst nur auf die Straße: Wie viele Meter schafft er in der 1. Sekunde, wie viele in der 2., in der 3.?
 
@@ -496,12 +522,20 @@ Die Fläche ist jetzt ein **Dreieck**, genau das halbe Rechteck:
 
 [[Klick]]
 
+**Und die Beschleunigung?** Sie ist die ganze Zeit gleich groß. Das Beschleunigung-Zeit-Diagramm (kurz a-t-Diagramm) zeigt eine waagrechte Linie:
+
+[[Bild ph-at]]
+
+[[Klick]]
+
 > **Gleichmäßig beschleunigte Bewegung aus dem Stand** (a bleibt gleich):
 > ~ v = a · t
 > ~ s = [[a · t² | 2]]
+> Die zweite Formel heißt **Weg-Zeit-Gesetz**. Wir nennen sie auch **Galileo-Formel**: Galileo Galilei ließ um 1600 Kugeln eine schiefe Rinne hinunterrollen und entdeckte: doppelte Zeit, vierfacher Weg.
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st2]] | [[Skizze ph-mb-vt2]] |
-> | **Parabel:** doppelte Zeit, vierfacher Weg | steigende Gerade, **Steigung = a, Fläche = Weg** |""")
+> | **Parabel** | steigende Gerade, **Steigung = a, Fläche = Weg** |
+> Im a-t-Diagramm liegt eine waagrechte Linie, weil a gleich bleibt.""")
 
 A('Übung 2: Diagramme lesen', ['b-vt-lesen', 'b-beschl', 'b-st-klick'])
 
@@ -589,9 +623,9 @@ A('Übung 3: Bremsen im Diagramm', ['ph1-bw-anhalte-tab', 'ph1-bw-nass-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | gleichförmig | v bleibt gleich, s = v · t; s-t-Gerade, v-t waagrecht, Fläche = Weg |
-> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2; s-t-Parabel |
+> | beschleunigt | a = Δv/Δt in m/s², aus dem Stand v = a · t und s = a · t²/2 (Galileo-Formel); s-t-Parabel, a-t waagrecht |
 > | zeitfrei | v² = 2 · a · s, Bremsweg wächst mit dem Quadrat der Geschwindigkeit |
-> | Diagramme | Steigung der s-t-Linie = Geschwindigkeit, Fläche unter der v-t-Linie = Weg |
+> | Diagramme | Steigung der s-t-Linie = Geschwindigkeit, Steigung der v-t-Linie = Beschleunigung, Fläche unter der v-t-Linie = Weg |
 
 **Rückblick:** Am Anfang hast du überlegt, ob ein Sprinter die ganze Zeit gleich schnell ist, und ob sich das Bremsen vor dem Reh ausgeht. Was hast du vorher geglaubt, was weißt du jetzt? Schreib zwei Sätze ins Heft.
 
@@ -665,9 +699,9 @@ T('Halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine W
 
 [[Klick]]
 
-| Zeit t | 0,5 s | 1 s | 1,5 s | 2 s |
-| Fallweg s | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |
-| v in m/s | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |
+| Zeit t | 0 s | 0,5 s | 1 s | 1,5 s | 2 s |
+| Fallweg s | 0 m | [[+]] 1,25 m | [[+]] 5 m | [[+]] 11,25 m | [[+]] 20 m |
+| v in m/s | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 |
 
 [[Klick]]
 
@@ -675,7 +709,7 @@ Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.
 
 [[Klick]]
 
-**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Nur ist jetzt a = g:
+**Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Wir nehmen die Galileo-Formel (das Weg-Zeit-Gesetz) und setzen a = g ein:
 
 ~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] = [[10 · t² | 2]] = 5 · t²
 

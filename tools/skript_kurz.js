@@ -304,7 +304,7 @@ const SK_FOTO = {
   /* Physik M1 Bewegungen: Bewegung und Diagramm laufen gleichzeitig, gedruckt das Ende */
   affenschuss: { k: ['▶ Schuss'], neben: true, t: 'Banane und Affe fallen in derselben Zeit um dasselbe Stück (grün), darum trifft die Banane immer.' },
   kmh: { k: ['▶ Losgehen'], neben: true, t: 'Tom geht 1 m in jeder Sekunde: in einer Minute 60 m, in einer Stunde 3600 m, also 3,6 km. Jeder Balken steckt im nächsten 60-mal.' },
-  sprint: { k: ['▶ Start'], neben: true, t: 'Usain Bolt (gelb) gegen einen gedachten Läufer (grau gestrichelt), der immer gleich schnell ist. Beide brauchen 9,58 s. Bolts Linie beginnt flacher und wird dann steiler.' },
+  sprint: { k: ['▶ Start'], neben: true, t: 'Usain Bolt (gelb) gegen einen gedachten Läufer (grau gestrichelt), der immer gleich schnell ist. Beide brauchen 9,58 s. Die Punkte zeigen, wo Bolt alle 2 Sekunden ist.' },
   gleichst: { k: ['▶ Losfahren'], neben: true, t: 'Mia fährt gleichmäßig 5 m/s. Orange ist überall der Weg: Jede Sekunde kommen auf der Straße und im Diagramm 5 m dazu.' },
   gleichvt: { k: ['▶ Losfahren'], neben: true, t: 'Dieselbe Fahrt im Geschwindigkeit-Zeit-Diagramm. Jedes Kästchen ist 5 m/s hoch und 1 s breit, also 5 m Weg.' },
   anfahrtv: { k: ['▶ Losfahren'], neben: true, t: 'Tom fährt an, a = 2 m/s². Die Streifen unter der blauen Linie sind genau die Wege auf der Straße in jeder Sekunde.' },

@@ -124,24 +124,29 @@ ANIM.federdia={unter:'Zwergseidenäffchen sind die kleinsten Affen der Welt, jed
     text(t,fertig){const n=t>0?Math.min(5,Math.floor(t/1.1)+1):0;return!t?['Jedes Äffchen zieht mit 1 N','Wie lang wird die Feder, wenn doppelt so viele daran hängen?']:fertig?['Doppelte Kraft, doppelte Verlängerung','Pro Newton wird die Feder um 5 cm länger. Die Punkte liegen auf einer Geraden.']:[`${n} N: ${5*n} cm länger`,'Jedes Äffchen verlängert die Feder um gleich viel.']}})}};
 
 /* ---------- Bewegungen 1: Bolt gegen einen Läufer mit gleichbleibendem Tempo ---------- */
-ANIM.sprint={unter:'Usain Bolt (gelb) läuft gegen einen gedachten Läufer (grau), der vom Start bis ins Ziel immer gleich schnell ist. Beide brauchen 9,58 s für 100 m. Unten entsteht gleichzeitig das Weg-Zeit-Diagramm.',init(box){
-  const Q=[[0,0,0],[2.89,20,10.4],[4.64,40,11.8],[6.31,60,12.2],[7.92,80,12.3],[9.58,100,11.7]],TE=9.58,VM=100/TE;/* Zwischenzeiten Berlin 2009, dazwischen glatt ergänzt: [t, s, v] */
-  const lage=t=>{let i=0;while(i<4&&t>Q[i+1][0])i++;const[a,b]=[Q[i],Q[i+1]],d=b[0]-a[0],u=Math.min(1,(t-a[0])/d),u2=u*u,u3=u2*u;
-    return[(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*d*a[2]+(3*u2-2*u3)*b[1]+(u3-u2)*d*b[2],((6*u2-6*u)*a[1]+(3*u2-4*u+1)*d*a[2]+(6*u-6*u2)*b[1]+(3*u2-2*u)*d*b[2])/d]};
+/* Berlin 2009, Zwischenzeiten alle 10 m (Lasermessung), dazwischen glatt ergänzt: [t, s, v]. phBolt(t) → [Weg, Geschwindigkeit]; nach 2, 4, 6, 8 s gerundet 11, 33, 56, 81 m */
+const PH_BOLT=[[0,0,0],[1.89,10,9.2],[2.88,20,10.7],[3.78,30,11.4],[4.64,40,11.85],[5.47,50,12.1],[6.29,60,12.28],[7.1,70,12.3],[7.92,80,12.15],[8.75,90,12.05],[9.58,100,12]];
+function phBolt(t){const Q=PH_BOLT;let i=0;while(i<Q.length-2&&t>Q[i+1][0])i++;const[a,b]=[Q[i],Q[i+1]],d=b[0]-a[0],u=Math.min(1,(t-a[0])/d),u2=u*u,u3=u2*u;
+  return[(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*d*a[2]+(3*u2-2*u3)*b[1]+(u3-u2)*d*b[2],((6*u2-6*u)*a[1]+(3*u2-4*u+1)*d*a[2]+(6*u-6*u2)*b[1]+(3*u2-2*u)*d*b[2])/d]}
+ANIM.sprint={unter:'Usain Bolt (gelb) läuft gegen einen gedachten Läufer (grau), der vom Start bis ins Ziel immer gleich schnell ist. Beide brauchen 9,58 s für 100 m. Alle 2 Sekunden bleibt ein Bild von Bolt stehen. Unten entsteht gleichzeitig das Weg-Zeit-Diagramm.',init(box){
+  const TE=9.58,VM=100/TE,lage=phBolt;
   const XB=m=>34+m*2.96;
-  phSzene(box,{h:384,T:TE,tempo:1,start:'▶ Start',mal(t,fertig,lauf){let s=phRe(0,0,360,24,'#eaf2f8')+phRe(0,24,360,92,'#c0694a');
-      for(const y of[24,70,116])s+=svgL(0,y,360,y,'#fff',2);
-      for(let m=0;m<=100;m+=20)s+=svgL(XB(m),24,XB(m),116,m%100?'rgba(255,255,255,.45)':'#fff',m%100?1.4:3.4)+svgT(XB(m),17,m+' m',{s:12,a:'middle',c:'#444'});
+  phSzene(box,{h:402,T:TE,tempo:1,start:'▶ Start',mal(t,fertig,lauf){let s=phRe(0,0,360,24,'#eaf2f8')+phRe(0,24,360,110,'#c0694a');
+      for(const y of[24,88,134])s+=svgL(0,y,360,y,'#fff',2);
+      for(let m=0;m<=100;m+=20)s+=svgL(XB(m),24,XB(m),134,m%100?'rgba(255,255,255,.3)':'#fff',m%100?1.2:3.4)+svgT(XB(m),17,m+' m',{s:12,a:'middle',c:m%100?'#707b7c':'#333'});
       const[sb,vb]=lage(t),sg=VM*t,tz=Math.floor(t*2+1e-9)/2,vz=fertig?lage(TE)[1]:lage(tz)[1];
-      s+=phTomS(XB(sb)-4,66,0.78,{hemd:'#f4d03f',haut:'#8d5a3b',lauf:lauf||t>0&&!fertig?sb*0.9:null,arme:fertig?[[-12,-14],[12,-14]]:null})+phTomS(XB(sg)-4,112,0.78,{hemd:'#aab7b8',haar:'#99a3a4',lauf:lauf||t>0&&!fertig?sg*0.9:null,op:0.75});
+      const ZW=[2,4,6,8].filter(k=>t>=k-1e-9);/* alle 2 s ein blasses Bild von Bolt */
+      for(const k of ZW){const x=XB(lage(k)[0]);s+=phTomS(x-4,66,0.78,{hemd:'#f4d03f',haut:'#8d5a3b',lauf:0.9,op:0.5})+svgL(x,69,x,74,'#fff',2)+svgT(x,85,k+' s',{s:12.5,b:1,a:'middle',c:'#fff'})}
+      s+=phTomS(XB(sb)-4,66,0.78,{hemd:'#f4d03f',haut:'#8d5a3b',lauf:lauf||t>0&&!fertig?sb*0.9:null,arme:fertig?[[-12,-14],[12,-14]]:null})+phTomS(XB(sg)-4,130,0.78,{hemd:'#aab7b8',haar:'#99a3a4',lauf:lauf||t>0&&!fertig?sg*0.9:null,op:0.75});
       const anz=phAnz(2,74,'t',fertig?'9,58':phZ1(t),'s','#333',12.5)+phAnz(80,123,'Bolt: v',phZ1(vz+0.05),'m/s','#7d6608',12.5)+phAnz(207,127,'Grau: v',phZ1(VM),'m/s','#566573',12.5);
-      const F=lfAx({x0:0,x1:10,y0:0,y1:100,ux:28,uy:1.62,ox:46,oy:314,gx:1,gy:20,lx:2,ly:20,fs:13,xn:'Zeit t in s',yn:'Weg s in m'}),X=F.X,Y=F.Y;s+=F.s;
+      const F=lfAx({x0:0,x1:10,y0:0,y1:100,ux:28,uy:1.62,ox:46,oy:332,gx:2,gy:20,lx:2,ly:20,fs:13,xn:'Zeit t in s',yn:'Weg s in m'}),X=F.X,Y=F.Y;s+=F.s;
+      for(const k of ZW)s+=phRe(X(k)-3,Y(lage(k)[0]),6,lage(k)[0]*1.62,PH_W,' opacity=".38"');
       if(t>0){s+=svgL(X(0),Y(0),X(t),Y(sg),'#7f8c8d',2.6,'7 5');let d='';for(let u=0;u<t;u+=0.12)d+=(d?'L':'M')+f1(X(u))+' '+f1(Y(lage(u)[0]))+' ';s+=`<path d="${d}L${f1(X(t))} ${f1(Y(sb))}" fill="none" stroke="#b7950b" stroke-width="3.2" stroke-linejoin="round"/>`;
-        s+=lfP(X,Y,[t,sg],'#7f8c8d',4.6)+lfP(X,Y,[t,sb],'#b7950b',5.4)}
-      if(fertig)s+=abT(X(4.7),Y(61),'immer gleich schnell',{s:13,c:'#566573',a:'end'})+abT(X(5.4),Y(37),'Bolt',{s:15,c:'#7d6608',a:'start'});
+        for(const k of ZW)s+=lfP(X,Y,[k,lage(k)[0]],PH_W,4.4);s+=lfP(X,Y,[t,sg],'#7f8c8d',4.6)+lfP(X,Y,[t,sb],'#b7950b',5.4)}
+      if(fertig)s+=abT(X(4.7),Y(61),'immer gleich schnell',{s:13,c:'#566573',a:'end'})+abT(X(7),Y(46),'Bolt',{s:15,c:'#7d6608'});
       return[anz+phAb(28,s),`Zwei Läufer auf der 100-Meter-Bahn. ${fertig?'Beide sind nach 9,58 Sekunden im Ziel. Im Weg-Zeit-Diagramm ist der gleichmäßige Läufer eine Gerade, Bolts Linie beginnt flacher und wird dann steiler.':t?`Nach ${abZ(t,1)} Sekunden ist Bolt bei ${Math.round(sb)} Metern, der gleichmäßige Läufer bei ${Math.round(sg)} Metern.`:'Sie stehen am Start.'}`]},
     text(t,fertig){if(fertig)return['Beide nach 9,58 s im Ziel: gleiche mittlere Geschwindigkeit','Bolt startet langsamer (Linie flach) und ist dann schneller (Linie steil). Je steiler die Linie, desto schneller.'];
-      if(!t)return['Bolt gegen „immer 10,4 m/s“','Wer ist in der Mitte der Strecke vorne? Was glaubst du?'];const m=Math.floor(t+1e-9);return[m?`Nach ${m} s: Bolt ${Math.round(lage(m)[0])} m, der andere ${Math.round(VM*m)} m`:'Los!',m<3?'Bolt muss erst in Schwung kommen.':m<7?'Bolt ist jetzt schneller, aber noch hinten.':'Bolt holt auf.']}})}};
+      if(!t)return['Bolt gegen „immer 10,4 m/s“','Wer ist in der Mitte der Strecke vorne? Was glaubst du?'];const m=2*Math.floor(t/2+1e-9);return[m?`Nach ${m} s: Bolt ${Math.round(lage(m)[0])} m, der andere ${Math.round(VM*m)} m`:'Los!',m<3?'Bolt muss erst in Schwung kommen.':m<7?'Bolt ist jetzt schneller, aber noch hinten.':'Bolt holt auf.']}})}};
 
 /* ---------- Bewegungen 1: E-Scooter (gleichförmig) und Auto (anfahren), jeweils mit s-t- oder v-t-Diagramm ---------- */
 function phFahrt(box,art,dia){const G=art==='gleich',T=G?10:6,V=5,A=2,S=t=>G?V*t:A*t*t/2,U=t=>G?V:A*t,XR=m=>G?50+m*5.6:44+m*8,ux=G?28:44;
