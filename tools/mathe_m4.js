@@ -1768,7 +1768,7 @@
  text:'Gegeben sind f(t) = 1 000 + 100 · t und g(t) = 500 · 1,1ᵗ für t ≥ 0.',teile:[
  {text:'Ab welchem t ist g(t) größer als f(t)? Bestimme t mit Technologie und runde auf zwei Nachkommastellen.',f:'18.12',u:'',tol:0.0006,pkt:1,lsg:'500 · 1,1ᵗ = 1 000 + 100 · t\nTechnologie: t ≈ 18,12 (die negative Lösung t ≈ −7,57 gilt nicht, weil t ≥ 0)',err:[['-7.57','Die negative Lösung gilt hier nicht, denn t ≥ 0. Gesucht ist t ≈ 18,12.']]},
  {typ:'mc',text:'Warum kann man die Gleichung 500 · 1,1ᵗ = 1 000 + 100 · t nicht nur mit dem Logarithmus lösen?',opts:['Die Unbekannte t steht einmal in der Hochzahl und einmal als Faktor.','Der Logarithmus von 1,1 ist negativ.','Man darf ln nur bei Gleichungen ohne Anfangswert anwenden.','Die Gleichung hat keine Lösung.','1 000 + 100 · t ist keine Zahl.'],fb:['','ln(1,1) ≈ 0,095 ist positiv, und das wäre auch kein Problem.','Den Anfangswert kann man durch Dividieren entfernen. Das Problem ist das zweite t.','Die Gleichung hat sogar zwei Lösungen.','Doch, für jedes t ist das eine Zahl. Das Problem ist, dass t zweimal vorkommt.'],pkt:1,lsg:'Wendet man ln an, bleibt ln(1 000 + 100 · t) stehen: t kommt auf beiden Seiten verschieden vor. Darum: Technologie, Tabelle oder Graph.'}],
- hint:'GeoGebra: NLöse(500*1.1^t = 1000 + 100t, t). TI-Nspire: solve(500·1.1^t=1000+100·t,t).'},
+ hint:'[[Tech: NLöse(500*1.1^t = 1000 + 100t, t) || solve(500·1.1^t=1000+100·t,t) || solve(500*1.1^t=1000+100*t,t)]]'},
 {id:'m4-ex5-st-prozent',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3, FA 5.6',ti:'4 % pro Jahr',text:'Eine Größe nimmt pro Jahr um 4 % zu. Welche Aussage ist richtig?',
  opts:['Die jährliche Zunahme wird von Jahr zu Jahr größer.','Die Größe nimmt jedes Jahr um denselben Betrag zu.','Nach 25 Jahren hat sich die Größe genau verdoppelt.','Der Graph ist eine Gerade.','Nach 10 Jahren ist die Größe um genau 40 % gewachsen.'],
  fb:['','Derselbe Betrag wäre linear. 4 % von einem größeren Wert sind mehr.','1,04²⁵ ≈ 2,67: mehr als das Doppelte.','Exponentiell wachsende Größen haben einen gekrümmten Graphen.','1,04¹⁰ ≈ 1,48: um etwa 48 %.'],
@@ -1825,7 +1825,7 @@
  text:'Firma X produziert heute 10 000 Stück pro Jahr und steigert die Produktion jährlich um 800 Stück. Firma Y produziert 6 000 Stück und steigert jährlich um 9 %.',teile:[
  {text:'Nach wie vielen Jahren produziert Y laut Modell gleich viel wie X? Bestimme t mit Technologie und runde auf zwei Nachkommastellen.',f:'15.13',u:'',tol:0.0006,pkt:1,lsg:'6 000 · 1,09ᵗ = 10 000 + 800 · t\nTechnologie: t ≈ 15,13 (nur die positive Lösung ist sinnvoll)'},
  {text:'Wie viele Stück produzieren dann beide ungefähr? Runde auf Hunderter.',f:'22100',u:'',tol:0.003,pkt:1,lsg:'10 000 + 800 · 15,13 ≈ 22 100 Stück'}],
- hint:'GeoGebra: NLöse(6000*1.09^t = 10000 + 800t, t). TI-Nspire: solve(…,t).'},
+ hint:'[[Tech: NLöse(6000*1.09^t = 10000 + 800t, t) || solve(6000·1.09^t=10000+800·t,t) || solve(6000*1.09^t=10000+800*t,t)]]'},
 {id:'m4-pk-ex5-t2',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 2.2, FA 5.3, FA 5.6',ti:'Streaming-Abos (Typ 2)',
  text:'Anbieter P hat 1,5 Millionen Abos und gewinnt jährlich 120 000 dazu. Anbieter Q hat 0,8 Millionen Abos, ihre Zahl wächst jährlich um 18 % (t in Jahren, Abos in Millionen).',teile:[
  {text:'Wie viele Millionen Abos hat P laut Modell nach 5 Jahren?',f:'2.1',u:'',tol:0.001,pkt:1,lsg:'1,5 + 5 · 0,12 = 2,1 Millionen'},
@@ -1878,7 +1878,7 @@
  {text:'sin(2) = ?',f:'0.9093',u:'',tol:0.0012,pkt:1,lsg:'sin(2) ≈ 0,909',err:[['0.0349','Dein Rechner steht auf Grad: Das ist sin(2°). Stell auf Bogenmaß (RAD): sin(2) ≈ 0,909.']]},
  {text:'cos(4) = ?',f:'-0.6536',u:'',tol:0.0016,pkt:1,lsg:'cos(4) ≈ −0,654',err:[['0.9976','Das ist cos(4°). Im Bogenmaß: cos(4) ≈ −0,654.']]},
  {typ:'mc',text:'Warum ist cos(4) negativ?',opts:['4 liegt zwischen π und [[3π | 2]], P liegt dort links von der y-Achse.','Der Cosinus ist für x > 1 immer negativ.','4 ist größer als 2π.','Weil sin(4) positiv ist.','Weil 4 eine gerade Zahl ist.'],fb:['','cos(6) ≈ 0,96 ist positiv.','2π ≈ 6,28 ist größer als 4.','sin(4) ≈ −0,76 ist auch negativ.','Die Zahl ist ein Winkel im Bogenmaß, gerade oder ungerade spielt keine Rolle.'],pkt:1,lsg:'π ≈ 3,14 < 4 < [[3π | 2]] ≈ 4,71: 3. Quadrant, die x-Koordinate von P ist negativ.'}],
- hint:'Stell den Rechner auf Bogenmaß (RAD). In GeoGebra rechnet sin(2) im Bogenmaß.'},
+ hint:'Stell den Rechner auf Bogenmaß (RAD). [[GeoGebra: In GeoGebra rechnet sin(2) im Bogenmaß.]]'},
 {id:'m4-wf2-riesenrad',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.4',ti:'Riesenrad',
  text:'Am Rand eines Riesenrads mit Radius 30 m leuchtet eine Lampe. Für ihre Höhe über der Achse gilt h(x) = 30 · sin(x). Dabei ist x der Drehwinkel im Bogenmaß, die Lampe startet auf Höhe der Achse.',teile:[
  {text:'Wie hoch über der Achse ist die Lampe bei x = 1 (in m)? Runde auf zwei Nachkommastellen.',f:'25.244',u:'',tol:0.0004,pkt:1,lsg:'h(1) = 30 · sin(1) ≈ 25,24 m',err:[['0.5236','Dein Rechner steht auf Grad. Im Bogenmaß: 30 · sin(1) ≈ 25,24 m.']]},

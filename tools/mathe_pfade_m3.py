@@ -328,7 +328,12 @@ Geordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15
 
 **Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.
 
-**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}.
+• **TI-Nspire CAS:** solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3.
+• **ClassPad II:** solve(15+10*t-5*t^2=0,t) liefert {t = −1, t = 3}.
+
+Bei der 20-m-Plattform kommen die Lösungen t = 1 ± √5 heraus. Den Näherungswert t ≈ 3,24 bekommst du so: [[GeoGebra: In GeoGebra mit NLöse(…).]] [[TI-Nspire: Am TI-Nspire mit Strg + Enter.]] [[ClassPad: Am ClassPad stellst du unten in der Statusleiste von „Standard“ auf „Dezimal“ um.]]""")
 
 A('Übung 2: Gleichungen lösen', ['m3-qg2-abc', 'm3-qg2-serie1', 'm3-qg2-buchst'])
 
@@ -404,11 +409,11 @@ T('Das Wichtigste auf einen Blick', """| Schritt | Was tun? |
 
 A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
 
-PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Die p-q-Form steht nur mehr kurz da, ohne zweite Rechnung. Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Die p-q-Form steht nur mehr kurz da, ohne zweite Rechnung. Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
               'titel': 'Die Lösungsformel',
               'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
                         'Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, '
-                        'Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.',
+                        'Textaufgaben mit Deutung der Lösungen, Lösen mit Technologie (AG 2.3). Etwa 50 Minuten.',
               'schritte': _s})
 
 
@@ -935,7 +940,10 @@ Für 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hin
 > Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?
 > Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x).""")
+**Mit Technologie** speicherst du die Funktion und rechnest dann mit ihr:
+• **GeoGebra (CAS):** P(x):=3*x, dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}.
+• **TI-Nspire CAS:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)
+• **ClassPad II:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)""")
 
 A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-punkte', 'm3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-tanken'])
 
@@ -953,7 +961,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“, P(4) = 12 heißt „4 kg kosten 12 €“.""")
 
 A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-taxi', 'm3-fg-st-rakete'])
-PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
               'titel': 'Funktionen: Grundlagen',
               'beschr': 'Lena steckt mit 20\xa0m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.',
               'schritte': _s})
@@ -1121,7 +1129,10 @@ Der Schnittpunkt ist N = (4 | 0).
 > | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |
 > | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |
 
-**Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
+**Mit Technologie** bekommst du x = 4. Alle Programme verwenden den Dezimalpunkt.
+• **GeoGebra (CAS):** Löse(0.5x − 2 = 0, x)
+• **TI-Nspire CAS:** solve(0.5x − 2 = 0, x)
+• **ClassPad II:** solve(0.5x − 2 = 0, x)""")
 
 T('Funktionsgleichung aufstellen mit dem Steigungsdreieck', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
 
@@ -1191,7 +1202,10 @@ Also ist K(x) = 0,25 · x + 1, wie vorhin.
 > | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |
 > Man braucht so viele Punkte, wie Parameter gesucht sind.
 
-**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve({6k + d = 2.5, 14k + d = 4.5}, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1.""")
+**Mit Technologie** bekommst du k = 0,25 und d = 1:
+• **GeoGebra (CAS):** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d})
+• **TI-Nspire CAS:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})
+• **ClassPad II:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})""")
 
 A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-gerade1', 'm3-lf1-gerade2', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-zweigl', 'm3-lf1-punkt', 'm3-lf1-fxh'])
 
@@ -1216,7 +1230,7 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 7, 'neu': 'Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
               'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, '
                         'dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, '
@@ -1309,7 +1323,10 @@ Bei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, wei
 > Den Funktionswert erhält man durch Einsetzen in f oder g.
 > Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.
 
-**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt.""")
+**Mit Technologie** bekommst du x = 120:
+• **GeoGebra (CAS):** Löse(0.4x = 0.15x + 30, x), graphisch mit Schneide(f, g)
+• **TI-Nspire CAS:** solve(0.4x = 0.15x + 30, x), graphisch mit Graph analysieren › Schnittpunkt
+• **ClassPad II:** solve(0.4x = 0.15x + 30, x), graphisch mit Analyse › Grafische Lösung › Schnittpunkt""")
 
 A('Übung 2: Zwei Funktionen vergleichen', ['m3-lf2-strom', 'm3-lf2-tanks'])
 
@@ -1452,7 +1469,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild lf2-deuten]]
 
 A('Selbsttest', ['m3-lf2-st-deuten', 'm3-lf2-st-prop', 'm3-lf2-st-luecke', 'm3-lf2-st-rad'])
 
-PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
               'titel': 'Lineare Modelle und direkte Proportionalität',
               'beschr': 'Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), '
                         'zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), '
@@ -1513,7 +1530,10 @@ Bei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.
 > ~ f(x) = 0
 > Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x und schreibst Löse(h(x)=0). Am TI-Nspire (Calculator) schreibst du solve(-0.5x^2+2x=0,x).""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** h(x):=-0.5x^2+2x speichern, dann Löse(h(x)=0)
+• **TI-Nspire CAS:** solve(-0.5x^2+2x=0,x)
+• **ClassPad II:** solve(-0.5x^2+2x=0,x)""")
 
 T('Scheitelformel', """**Wie berechnet man den Scheitel von f(x) = a · x² + b · x + c?**
 
@@ -1555,7 +1575,10 @@ Hier ist a = 2 und b = −8:
 
 Der Scheitel ist S = (2 | −5).
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum.""")
+**Mit Technologie** findest du den Scheitel (2 | −5) so:
+• **GeoGebra (CAS):** f(x):=2x^2-8x+3 speichern, dann Extremum(f)
+• **TI-Nspire CAS:** den Graphen zeichnen, dann Menü, Graph analysieren, Minimum
+• **ClassPad II:** den Graphen zeichnen, dann Analyse › Grafische Lösung › Minimum""")
 
 A('Übung 1: Nullstellen und Scheitel', ['m3-qf4-nullst', 'm3-qf2-s', 'm3-qf4-buch'])
 
@@ -1636,7 +1659,10 @@ a = 1 in II einsetzen:
 
 Also ist f(x) = x² − 4 · x + 3.
 
-**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c}) am TI-Nspire.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c})
+• **TI-Nspire CAS:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})
+• **ClassPad II:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})""")
 
 A('Übung 3: Funktionsgleichung aufstellen', ['m3-qf1-ablesen', 'm3-qf3-zwei', 'm3-qf3-drei'])
 
@@ -1656,7 +1682,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 **Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
 
 A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-scheitel', 'm3-qf-st2-anzahl', 'm3-qf-st2-luecke'])
-PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Graph, Scheitel und Nullstellen',
               'beschr': 'Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, '
                         'Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.',
@@ -1749,7 +1775,10 @@ Die Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet 
 > ~ f(x) = g(x)
 > Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.
 
-**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(h(x)=g(x))
+• **TI-Nspire CAS:** solve(h(x)=g(x),x)
+• **ClassPad II:** solve(h(x)=g(x),x)""")
 
 A('Übung 3: Schnittpunkte', ['m3-qf5-schnittp', 'm3-qf5-hang'])
 
@@ -1768,7 +1797,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-null-ueberblick]]
 **Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln. Bei Schnittpunkten die y-Koordinate vergessen.""")
 
 A('Selbsttest', ['m3-qf-st-feuer', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Anwendungen',
               'beschr': 'Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten '
                         '(FA 1.6, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
@@ -1899,7 +1928,10 @@ Durch 0 kann man nicht dividieren. Darum gehört 0 nicht zur Definitionsmenge:
 
 Der Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.
 
-**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x.""")
+**Mit Technologie** zeichnest du den Graphen so:
+• **GeoGebra:** f(x)=6/x in die Eingabezeile tippen
+• **TI-Nspire:** in der Graphs-Applikation f1(x)=6/x eingeben
+• **ClassPad II:** im Menü Grafik & Tabelle y1=6/x eingeben""")
 
 T('Allgemein: Was bewirkt c?', """Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**
 
@@ -1952,7 +1984,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 **Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 7, 'neu': 'Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
                         'Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.',
@@ -2226,6 +2258,7 @@ Mit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingeste
 | Werkzeug | So geht es |
 | GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |
 | TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |
+| ClassPad II | Unten in der Statusleiste den Winkel auf Grad stellen und „Dezimal“ wählen. Dann sin(35) eingeben. |
 | Taschen­rechner | Modus DEG einstellen, dann sin 35. |
 
 Bekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD).""")
@@ -2295,6 +2328,7 @@ Die Leiter steht sicher.
 | Werkzeug | So geht es |
 | GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |
 | TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |
+| ClassPad II | cos⁻¹(0.3) von der Tastatur Trig, Winkel auf Grad gestellt. |
 | Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |""")
 
 T('Zusammenhänge zwischen sin, cos und tan', """Es ist sin 30° = 0,5 und auch cos 60° = 0,5. **Ist das Zufall?**
@@ -2342,7 +2376,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
 **Typische Fehler:** Ankathete und Gegenkathete vertauschen, wenn der Winkel oben liegt. Multiplizieren statt dividieren, wenn die gesuchte Seite im Nenner steht. Der Rechner steht auf RAD statt auf DEG.""")
 
 A('Selbsttest', ['m3-tr-st-zuord', 'm3-tr-st-formel', 'm3-tr-st-rolltreppe'])
-PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
+PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
               'titel': 'Trigonometrie: Sinus, Cosinus und Tangens',
               'beschr': 'Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, '
                         'Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.',
@@ -2864,7 +2898,10 @@ Lenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:
 ~ [[b | sin 60°]] = [[30 | sin 50°]] | · sin 60°
 ~ b = [[30 · sin 60° | sin 50°]] ≈ 33,9
 
-**Mit Technologie:** Stell zuerst auf Grad um. GeoGebra (CAS): Löse(b/sin(60°)=30/sin(50°), b). TI-Nspire: solve(b/sin(60)=30/sin(50),b).""")
+**Mit Technologie:** Stell zuerst auf Grad um.
+• **GeoGebra (CAS):** Löse(b/sin(60°)=30/sin(50°), b)
+• **TI-Nspire CAS:** solve(b/sin(60)=30/sin(50),b)
+• **ClassPad II:** solve(b/sin(60)=30/sin(50),b)""")
 
 T('Winkel mit dem Sinussatz', """In einem Dreieck sind a = 6 cm, b = 8 cm und α = 42°. **Wie groß ist β?**
 
@@ -3079,7 +3116,7 @@ T('Das Wichtigste auf einen Blick', """> **Formeln für jedes Dreieck**
 **Typische Fehler:** Beim Sinussatz eine Seite mit dem falschen Winkel verbinden. Die zweite Lösung 180° − β₁ nicht prüfen. Beim Cosinussatz einen Winkel einsetzen, der nicht zwischen den beiden Seiten liegt, oder am Ende die Wurzel vergessen.""")
 
 A('Selbsttest', ['m3-trx-st-2aus5', 'm3-trx-st-luecke', 'm3-trx-st-regatta'])
-PFADE.append({'id': 'v-m3-tr-extra', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.',
+PFADE.append({'id': 'v-m3-tr-extra', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.',
               'titel': 'Extra: Flächenformel, Sinussatz und Cosinussatz',
               'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: trigonometrische Flächenformel, Sinussatz und Cosinussatz mit Herleitung, '
                         'zwei Lösungen beim Sinussatz, Vergleich mit dem Satz des Pythagoras, Vermessungsaufgaben. Etwa 60 Minuten.',

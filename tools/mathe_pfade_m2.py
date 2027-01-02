@@ -676,10 +676,10 @@ T('Das Wichtigste auf einen Blick', """| Regel | Beispiel |
 
 **Typische Fehler:** √(9 + 16) = 3 + 4 rechnen; durch 2 dividieren statt die Wurzel ziehen; √25 = −5 schreiben; Zähler und Nenner der Hochzahl verwechseln.
 
-**Am Computer:** In GeoGebra und am TI-Nspire tippst du 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet.""")
+**Mit Technologie:** Du tippst 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet.""")
 
 A('Selbsttest', ['m2-wu-st-matura', 'm2-wu-st-gold', 'm2-wu-st-fall'])
-PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
+PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Der Hinweis zur Technologie gilt jetzt für alle Programme. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
               'titel': 'Wurzeln und Hochzahlen als Bruch',
               'beschr': 'Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). '
                         'Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 40 Minuten.',
