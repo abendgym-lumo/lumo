@@ -235,7 +235,7 @@ T('Vom Fotoeffekt zur Solarzelle', """**Was macht das Balkonkraftwerk mit den Ph
 
 ~ λ_max = [[1240 | 1,1]] [[+]] = 1100 nm
 
-Längeres Infrarot geht ungenutzt durch. Bei kürzeren Wellen erwärmt der Überschuss nur die Zelle. Darum schafft eine Solarzelle nur rund 20 %.
+Längeres Infrarot geht ungenutzt durch. Bei kürzeren Wellen erwärmt der Überschuss nur die Zelle. Darum kommt Silizium nie über rund 29 %, neue Dachmodule schaffen etwa 23 %. Im Labor legt man zwei oder mehr Materialien übereinander, jedes für einen anderen Teil des Lichts: 34 % (2026).
 
 [[Klick]]
 

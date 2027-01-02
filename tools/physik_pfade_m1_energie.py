@@ -467,11 +467,13 @@ Die übrigen 1000 W erwärmen Motor und Getriebe.
 **Typische Wirkungsgrade:**
 
 | Gerät | Wirkungsgrad |
-| Photovoltaik | [[+]] 20 % |
-| Muskel | [[+]] 25 % |
-| Benzinmotor | [[+]] 30 % |
-| Wasserkraftwerk | [[+]] 90 % |
-| Elektromotor | [[+]] 90 % |""")
+| Photovoltaik, neues Dachmodul | [[+]] rund 23 % |
+| Muskel | [[+]] rund 25 % |
+| Benzinmotor im Auto | [[+]] 20 bis 30 % |
+| Wasserkraftwerk | [[+]] rund 90 % |
+| Elektromotor | [[+]] rund 90 % |
+
+**Photovoltaik wird besser:** Im Labor schaffen Solarmodule aus mehreren Materialien schon 34 % (2026). Silizium allein kommt nie über rund 29 %.""")
 
 A('Übung 2: Wirkungsgrad', ['ph1-le-eta-tab', 'ph1-le-eta-mc'])
 
@@ -501,11 +503,13 @@ Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an.
 
 **Und mit dem österreichischen Strom?**
 
-| Stromerzeugung in Österreich (etwa) | Anteil |
-| Wasserkraft | [[+]] 60 % |
-| Wind und Sonne | [[+]] 20 % |
-| Erdgas und andere Wärmekraftwerke | [[+]] 15 % |
-| Biomasse und Sonstiges | [[+]] 5 % |
+| Stromerzeugung in Österreich 2025 | rund |
+| Wasserkraft | [[+]] 50 % |
+| Wind und Sonne | [[+]] 25 % |
+| Erdgas, Kohle und Öl | [[+]] 17 % |
+| Biomasse und Sonstiges | [[+]] 8 % |
+
+2025 führten die Flüsse wenig Wasser. In guten Jahren ist der Anteil der Wasserkraft größer.
 
 **Stellung nehmen:** Wie verändert das die Bilanz? Nenne auch ein Argument, das nicht in der Rechnung steckt (Herstellung, Rohstoffe, Lärm).""")
 
