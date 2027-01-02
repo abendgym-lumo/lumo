@@ -37238,6 +37238,12 @@ document.addEventListener('change', async e => { if (e.target.id !== 'infDr') re
 const LZ_MIX = 'Gemischte Themen';
 const lzKurs = x => klasseById(x?.klasse || defKl());
 const lzFertig = (x, was) => !!x.vorlage || (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).some(v => v.id === x.id);
+/* Überschriften der Kursansicht. Derzeit genau die Kursthemen; gemeinsame Überschriften für mehrere Themen setzen nur hier an:
+   lzGr = Überschrift eines fertigen Inhalts, lzGrVon = Überschrift zu einem Thema, lzGrOrd = Reihenfolge, lzZiele = wohin man verschieben kann */
+function lzGr(x, was, k) { return lzThema(x, was); }
+function lzGrVon(th, k) { return th; }
+function lzGrOrd(k) { return k ? klThemen(k) : []; }
+function lzZiele(k) { return lzGrOrd(k); }
 /* Themengebiete der enthaltenen Aufgaben, in der Reihenfolge des Kurses */
 function lzInhalte(x, was) {
   const k = lzKurs(x), ord = k ? klThemen(k) : [], ber = kursBer(k), m = new Set();
@@ -37246,21 +37252,21 @@ function lzInhalte(x, was) {
   const r = t => { const i = ord.indexOf(t); return i < 0 ? 1e6 : i; };
   return [...m].sort((a, b) => r(a) - r(b));
 }
-const lzVorlageThema = lzThema;
 function lzAuto(x, was) {
-  if (x.thema || lzFertig(x, was)) return lzVorlageThema(x, was);
-  const T = lzInhalte(x, was); return T.length > 1 ? LZ_MIX : T[0] || '';
+  if (x.thema || lzFertig(x, was)) return lzGr(x, was, lzKurs(x));
+  const T = [...new Set(lzInhalte(x, was).map(t => lzGrVon(t, lzKurs(x))))]; return T.length > 1 ? LZ_MIX : T[0] || '';
 }
 /* Gespeicherter Name → heutiges Themengebiet des Kurses, sonst null (Gebiet abgewählt oder umbenannt) */
 function lzGilt(th, k) {
   if (th === LZ_MIX) return th;
-  const ord = k ? klThemen(k) : []; return ord.includes(th) ? th : thNeu([th]).find(t => ord.includes(t)) ?? null;
+  const Z = lzZiele(k); return Z.includes(th) ? th : thNeu([th]).map(t => lzGrVon(t, k)).find(t => Z.includes(t)) ?? null;
 }
-lzThema = (x, was) => {
+/* Wo der Inhalt in der Kursansicht steht (lzThema bleibt das feine Thema) */
+const lzPlatz = (x, was) => {
   const t = st.anord?.[x.klasse]?.th?.[x.id], g = t ? lzGilt(t, lzKurs(x)) : null;
   return g ?? lzAuto(x, was);
 };
-const lzRang = k => { const ord = k ? klThemen(k) : []; return t => { const i = ord.indexOf(t); return t === '' ? 1e9 : t === LZ_MIX ? 1e8 : i < 0 ? 1e6 : i; }; };
+const lzRang = k => { const ord = lzGrOrd(k); return t => { const i = ord.indexOf(t); return t === '' ? 1e9 : t === LZ_MIX ? 1e8 : i < 0 ? 1e6 : i; }; };
 /* Reihenfolge in einem Themengebiet: wie angeordnet, Neues dahinter */
 function lzReihe(L, was, th) {
   const k = L[0]?.klasse, R = st.anord?.[k]?.reihe; if (!R) return L;
@@ -37270,7 +37276,7 @@ function lzReihe(L, was, th) {
 }
 lzGruppen = (L, was) => {
   const m = new Map(), r = lzRang(klasseById(defKl()));
-  L.forEach(x => { const t = lzThema(x, was); m.has(t) || m.set(t, []); m.get(t).push(x); });
+  L.forEach(x => { const t = lzPlatz(x, was); m.has(t) || m.set(t, []); m.get(t).push(x); });
   return [...m.entries()].sort((a, b) => r(a[0]) - r(b[0])).map(([t, X]) => [t, lzReihe(X, was, t)]);
 };
 /* Zeile auf der Kachel: was in einem gemischten Paket steckt */
@@ -37419,7 +37425,7 @@ function lzStud(ps) {
     return `<div class="card lzk lzt lzt-pk"><h4>${esc(p.titel)}</h4><p class="small mut lzk-i">${p.frist ? 'Abgabe bis ' + dateDe(p.frist) : 'ohne Frist'}${r?.abgegeben ? ' · <b>abgegeben</b>' : ''}</p>${lzThemenZeile(p, 'pk')}<div class="lzt-f">${balken(ok, n)}<p class="small mut">${ok} von ${n} gelöst</p><div class="lzk-b"><button class="pri" data-act="openP" data-v="${esc(p.id)}" aria-label="${esc((r ? 'Weiter mit „' : 'Starten: „') + p.titel + '“')}">${r ? 'Weiter' : 'Starten'}</button>${skBtnP(p)}</div></div></div>`;
   };
   const m = new Map(), g = th => m.get(th) || (m.set(th, { pf: [], pk: [] }), m.get(th));
-  pfs.forEach(x => g(lzThema(x, 'pf')).pf.push(x)); ps.forEach(x => g(lzThema(x, 'pk')).pk.push(x));
+  pfs.forEach(x => g(lzPlatz(x, 'pf')).pf.push(x)); ps.forEach(x => g(lzPlatz(x, 'pk')).pk.push(x));
   m.forEach((t, th) => { t.pf = lzReihe(t.pf, 'pf', th); t.pk = lzReihe(t.pk, 'pk', th); });
   const rg = lzRang(k);
   /* Offene Abgaben mit Frist zuerst, damit sie zwischen den Themengebieten nicht untergehen */
@@ -37433,7 +37439,7 @@ function lzStud(ps) {
 const anoL = was => was === 'pf' ? st.pfade : st.pakete;
 const anoVon = v => { const i = v.indexOf('|'), was = v.slice(0, i), id = v.slice(i + 1); return { was, id, x: anoL(was).find(y => y.id === id) }; };
 const lzZielBtn = (x, was) => `<button data-act="anoZiel" data-v="${esc(was + '|' + x.id)}">Verschieben nach …</button>`;
-const anoDarf = (x, was, th) => th === LZ_MIX || klThemen(lzKurs(x)).includes(th) || th === lzAuto(x, was);
+const anoDarf = (x, was, th) => th === LZ_MIX || lzZiele(lzKurs(x)).includes(th) || th === lzAuto(x, was);
 const anoName = th => th || 'Ohne Themengebiet';
 async function anoLaden() {
   st.anord = {};
@@ -37483,7 +37489,7 @@ function anoKachel(x, was, i, n) {
 }
 function anoHTML() {
   const k = klasseById(defKl()), T = lzThemen().filter(t => t.pf.length + t.pk.length), r = lzRang(k);
-  [...klThemen(k), LZ_MIX].forEach(th => { if (!T.some(t => t.th === th)) T.push({ th, pf: [], pk: [] }); });
+  [...lzZiele(k), LZ_MIX].forEach(th => { if (!T.some(t => t.th === th)) T.push({ th, pf: [], pk: [] }); });
   T.sort((a, b) => r(a.th) - r(b.th));
   const art = (L, was, w) => `<div class="lza-u"><h4 class="lzth-u">${w}</h4><div class="grid lzkg" data-was="${was}">${L.map((x, i) => anoKachel(x, was, i, L.length)).join('')}</div></div>`;
   return `<div class="lza-kopf" role="group" aria-label="Kacheln anordnen"><h2 tabindex="-1" id="anoH">Kacheln anordnen</h2><span class="sp"></span>
@@ -37530,12 +37536,12 @@ Object.assign(H, {
   },
   anoSchub: async (v, el) => {
     const { was, x } = anoVon(v), d = +el.dataset.d; if (!x) return;
-    const th = lzThema(x, was), L = anoSicht(was, th), i = L.findIndex(y => y.id === x.id), j = i + d; if (j < 0 || j >= L.length) return;
+    const th = lzPlatz(x, was), L = anoSicht(was, th), i = L.findIndex(y => y.id === x.id), j = i + d; if (j < 0 || j >= L.length) return;
     if (await anoLegen(was, x, th, d < 0 ? L[j].id : L[j + 1]?.id)) { anoNeu(v, d); toast(`„${x.titel}“: Stelle ${j + 1} von ${L.length}.`); }
   },
   anoZiel: v => {
     const { was, x } = anoVon(v); if (!x) return;
-    const jetzt = lzThema(x, was), auto = lzAuto(x, was), ziele = [...klThemen(lzKurs(x)), LZ_MIX]; if (!ziele.includes(auto)) ziele.push(auto);
+    const jetzt = lzPlatz(x, was), auto = lzAuto(x, was), ziele = [...lzZiele(lzKurs(x)), LZ_MIX]; if (!ziele.includes(auto)) ziele.push(auto);
     document.querySelectorAll('details.lzmehr[open]').forEach(d => d.removeAttribute('open'));
     const D = document.createElement('dialog'); D.className = 'anoD'; D.setAttribute('aria-labelledby', 'anoDH');
     D.innerHTML = `<h2 id="anoDH">„${esc(x.titel)}“ verschieben nach</h2><div class="anoZ">${ziele.map(t => `<button type="button" data-z="${esc(t)}" ${t === jetzt ? 'disabled' : ''}>${esc(anoName(t))}${t === jetzt ? ' <span class="small">(steht schon hier)</span>' : t === auto ? ' <span class="small mut">(Vorschlag von Lumo)</span>' : ''}</button>`).join('')}</div><button type="button" data-zu>Abbrechen</button>`;
@@ -37591,7 +37597,7 @@ function anoEnde(legen) {
   z.geist.remove(); z.platz.remove(); z.K.classList.remove('lza-weg'); document.body.classList.remove('lza-zieht');
   document.querySelectorAll('.lza-ziel').forEach(s => s.classList.remove('lza-ziel'));
   if (!legen || !z.ziel) return;
-  const neu = z.ziel.th !== lzThema(z.x, z.was);
+  const neu = z.ziel.th !== lzPlatz(z.x, z.was);
   anoLegen(z.was, z.x, z.ziel.th, z.ziel.vor).then(ok => { if (!ok) return; anoNeu(z.was + '|' + z.x.id); toast(neu ? `„${z.x.titel}“ steht jetzt bei „${anoName(z.ziel.th)}“.` : `„${z.x.titel}“ verschoben.`); });
 }
 document.addEventListener('pointermove', e => {
@@ -37607,7 +37613,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && anoZ) anoE
 function anoFeld(x, was) {
   const k = lzKurs(x), g = st.anord?.[x.klasse]?.th?.[x.id], w = x._th ?? (g && lzGilt(g, k) || ''), auto = lzAuto(x, was);
   const n = (was === 'pf' ? (x.schritte || []).some(s => s.aufgaben?.length) : x.aufgaben?.length) || lzFertig(x, was);
-  return `<label>Themengebiet in der Übersicht<select id="anoTh"><option value="">Automatisch${n ? ': ' + esc(anoName(auto)) : ' nach den Aufgaben'}</option>${[...klThemen(k), LZ_MIX].map(t => `<option ${t === w ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  return `<label>Themengebiet in der Übersicht<select id="anoTh"><option value="">Automatisch${n ? ': ' + esc(anoName(auto)) : ' nach den Aufgaben'}</option>${[...lzZiele(k), LZ_MIX].map(t => `<option ${t === w ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
 }
 {
   const mit = (html, id, feld) => html.replace(new RegExp(`<label>Titel<input id="${id}"[^>]*></label>`), m => m + feld);
