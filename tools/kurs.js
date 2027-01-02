@@ -9,12 +9,33 @@
 const LZ_MIX = 'Gemischte Themen';
 const lzKurs = x => klasseById(x?.klasse || defKl());
 const lzFertig = (x, was) => !!x.vorlage || (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).some(v => v.id === x.id);
-/* Überschriften der Kursansicht. Derzeit genau die Kursthemen; gemeinsame Überschriften für mehrere Themen setzen nur hier an:
-   lzGr = Überschrift eines fertigen Inhalts, lzGrVon = Überschrift zu einem Thema, lzGrOrd = Reihenfolge, lzZiele = wohin man verschieben kann */
-function lzGr(x, was, k) { return lzThema(x, was); }
-function lzGrVon(th, k) { return th; }
-function lzGrOrd(k) { return k ? klThemen(k) : []; }
-function lzZiele(k) { return lzGrOrd(k); }
+/* Themengebiete im Kurs (Johannes, 2.1.2027): Am Abendgymnasium stehen Lernpfade und Aufgabenpakete unter wenigen gemeinsamen Überschriften.
+   Die Vorlagen tragen dafür das Feld gruppe, LZ_GRUPPEN gibt je Modul die Reihenfolge an (beides aus tools/mathe_pfade_gen.py).
+   Die feinen Themen (lzThema) bleiben für Aufgabenbank, Schularbeit, Lernstand und die Themenwahl beim Anlegen eines Kurses. */
+/* Abendgymnasium: Die Kurszeile der Werkzeug-Seite kennt die Schulart nicht, aber die Stufe (Modul statt Klasse). */
+const lzGrAn = k => typeof LZ_GRUPPEN !== 'undefined' && !!k && k.stufe !== 'Klasse' && kSek(k) !== 1 && !!LZ_GRUPPEN[k.modul];
+const lzGrTh = {};   /* Modul → Thema → Gruppe: für eigene Lernpfade und Pakete und für Vorlagen ohne gruppe */
+function lzGr(x, was, k) {
+  const th = lzThema(x, was);
+  if (!lzGrAn(k)) return th;
+  const V = (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).find(v => v.id === (x.vorlage || x.id));
+  if (V?.gruppe && +V.m === +k.modul) return V.gruppe;
+  return lzGrVon(th, k);
+}
+/* Überschrift zu einem feinen Thema */
+function lzGrVon(th, k) {
+  if (!lzGrAn(k)) return th;
+  const m = lzGrTh[k.modul] || (lzGrTh[k.modul] = (() => { const o = {}; PF_VORLAGEN.forEach(v => { if (+v.m !== +k.modul || !v.gruppe) return; const t = lzThema(v, 'pf'); if (t && !o[t]) o[t] = v.gruppe; }); return o; })());
+  return m[th] || th;
+}
+function lzGrOrd(k) {
+  const T = k ? klThemen(k) : [];
+  if (!lzGrAn(k)) return T;
+  const G = LZ_GRUPPEN[k.modul];
+  return [...G, ...T.filter(t => !G.includes(t))];
+}
+/* Wohin man verschieben kann: ohne die feinen Themen, die in einer gemeinsamen Überschrift aufgehen */
+function lzZiele(k) { return lzGrOrd(k).filter(t => lzGrAn(k) && LZ_GRUPPEN[k.modul].includes(t) || lzGrVon(t, k) === t); }
 /* Themengebiete der enthaltenen Aufgaben, in der Reihenfolge des Kurses */
 function lzInhalte(x, was) {
   const k = lzKurs(x), ord = k ? klThemen(k) : [], ber = kursBer(k), m = new Set();

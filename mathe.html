@@ -1350,6 +1350,7 @@ function ev(expr,vars){
 const THEMEN={"1": ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Potenzen", "Reelle und komplexe Zahlen", "Binomische Formeln", "Formelumwandlungen", "Ungleichungen", "Satz des Pythagoras", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]};
 const TH_EXTRA={};
 const TH_ALT={};
+const LZ_GRUPPEN={"1": ["Zahlen und Rechnen", "Terme und Gleichungen", "Geometrische Figuren"], "2": ["Potenzen, Wurzeln und Zahlen", "Formeln und Ungleichungen", "Pythagoras, Kreis und Körper"], "3": ["Quadratische Gleichungen", "Lineare Funktionen", "Quadratische Funktionen und Potenzfunktionen", "Trigonometrie"], "6": ["Differentialrechnung, Grundlagen", "Differentialrechnung, Anwendungen", "Zufallsvariablen und Binomialverteilung"], "7": ["Integralrechnung, Grundlagen", "Integralrechnung, Anwendungen", "Stetige Zufallsvariablen und Normalverteilung"]};
 const thNeu=a=>[...new Set((a||[]).flatMap(th=>TH_ALT[th]||[th]))];
 /* Sterne für das Hertzsprung-Russell-Diagramm, fest erzeugt (alle sehen dieselben): [T in K, L in Sonnen-Leuchtkräften, Farbe] */
 const HRD_STERNE=(()=>{let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;const col=T=>T>20000?'#7d9bff':T>10000?'#a9bcff':T>7500?'#dfe6ff':T>6000?'#fff3cf':T>5000?'#ffd447':T>3800?'#ff9b38':'#e5512d';
@@ -1380,6 +1381,14 @@ const BANK=[
  fe:{0:[['−3','Du gehst von −6 um 9 nach rechts und kommst über die Null hinaus: 3.'],['−15','Plus 9 heißt nach rechts, nicht nach links.']],1:[['15','Minus mal minus ist plus gilt hier nicht. Von −6 geht es um 9 weiter nach links: −15.'],['3','Das wäre −6 + 9. Hier wird 9 subtrahiert.']],2:[['7','11 ist größer als 4: Du kommst unter null, −7.']],3:[['2','Eine negative Zahl subtrahieren heißt addieren: 5 + 3 = 8.']],4:[['5','Eine negative Zahl addieren heißt subtrahieren: −2 − 7 = −9.'],['9','Von −2 geht es um 7 nach links: Das Ergebnis ist negativ.']],5:[['−16','−8 − (−8) = −8 + 8 = 0. Eine Zahl minus sich selbst ist immer null.']]},
  hint:'Stehen zwei Zeichen hintereinander, schreib zuerst nur eines: + (−7) wird − 7, − (−3) wird + 3.',
  lsg:'a) −6 + 9 = 3\nb) −6 − 9 = −15\nc) 4 − 11 = −7\nd) 5 − (−3) = 5 + 3 = 8\ne) −2 + (−7) = −2 − 7 = −9\nf) −8 − (−8) = −8 + 8 = 0'},
+{id:'m1-gz1-serie-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Plus und minus',text:'Rechne im Kopf.',
+ formel:true,
+ tab:[['a) −6 + 9 =','?3'],['b) −6 − 9 =','?−15'],['c) 5 − (−3) =','?8']],
+ gen:0,
+ fb:['Start bei −6, 9 nach rechts.','Start bei −6, 9 nach links.','5 − (−3) = 5 + 3'],
+ fe:{0:[['−3','Du gehst von −6 um 9 nach rechts und kommst über die Null hinaus: 3.'],['−15','Plus 9 heißt nach rechts, nicht nach links.']],1:[['15','Minus mal minus ist plus gilt hier nicht. Von −6 geht es um 9 weiter nach links: −15.'],['3','Das wäre −6 + 9. Hier wird 9 subtrahiert.']],2:[['2','Eine negative Zahl subtrahieren heißt addieren: 5 + 3 = 8.']]},
+ hint:'Stehen zwei Zeichen hintereinander, schreib zuerst nur eines: + (−7) wird − 7, − (−3) wird + 3.',
+ lsg:'a) −6 + 9 = 3\nb) −6 − 9 = −15\nc) 5 − (−3) = 5 + 3 = 8'},
 {id:'m1-gz1-konto',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Kontostand verfolgen',text:'Am Monatsanfang steht das Konto auf −120 €. Berechne den Kontostand nach jeder Buchung (in €).',
  tab:[['Buchung','Kontostand'],['Gutschrift 350 €','?230'],['Miete, Teilzahlung 280 €','?-50'],['Handy 35 €','?-85'],['Gutschrift 200 €','?115']],gen:0,
  fol:{1:'c0-280',2:'c1-35',3:'c2+200'},
@@ -1405,12 +1414,28 @@ const BANK=[
  fe:{0:[['42','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']],1:[['−40','Minus mal minus ergibt plus.'],['−13','Hier wird multipliziert, nicht addiert.']],2:[['9','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']],3:[['−5','Gleiche Vorzeichen: Das Ergebnis ist positiv.']],4:[['6','Drei negative Zahlen: −1 · (−2) = 2 und 2 · (−3) = −6.']],5:[['−6','0 : (−6) = 0, denn 0 · (−6) = 0.']]},
  hint:'Bestimme zuerst das Vorzeichen, dann rechne ohne Vorzeichen.',
  lsg:'a) −42\nb) 40\nc) −9\nd) 5\ne) −1 · (−2) = 2, dann 2 · (−3) = −6\nf) 0'},
+{id:'m1-gz2-serie-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Mal und durch',text:'Rechne im Kopf.',
+ formel:true,
+ tab:[['a) −7 · 6 =','?−42'],['b) −8 · (−5) =','?40'],['c) 36 : (−4) =','?−9']],
+ gen:0,
+ fb:['Verschiedene Vorzeichen: negativ.','Gleiche Vorzeichen: positiv.','Verschiedene Vorzeichen: negativ.'],
+ fe:{0:[['42','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']],1:[['−40','Minus mal minus ergibt plus.'],['−13','Hier wird multipliziert, nicht addiert.']],2:[['9','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']]},
+ hint:'Bestimme zuerst das Vorzeichen, dann rechne ohne Vorzeichen.',
+ lsg:'a) −42\nb) 40\nc) −9'},
 {id:'m1-gz2-hoch',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mit oder ohne Klammer?',text:'Berechne. Achte darauf, ob die negative Zahl in Klammern steht.',
  formel:true,tab:[['a) (−5)² =','?25'],['b) −5² =','?−25'],['c) (−2)³ =','?−8'],['d) −2⁴ =','?−16'],['e) (−1)¹⁰ =','?1']],gen:0,
  fb:['(−5) · (−5)','Zuerst 5² = 25, dann das Minus.','(−2) · (−2) · (−2)','Zuerst 2⁴ = 16, dann das Minus.','Die Hochzahl 10 ist gerade.'],
  fe:{0:[['−25','Mit Klammer wird das Minus mitquadriert: (−5) · (−5) = 25.'],['−10','Hoch 2 heißt mal sich selbst, nicht mal 2.'],['10','Hoch 2 heißt mal sich selbst, nicht mal 2.']],1:[['25','Ohne Klammer gilt die Hochzahl nur für die 5: −(5 · 5) = −25.']],2:[['8','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−6','Hoch 3 heißt (−2) · (−2) · (−2), nicht −2 · 3.']],3:[['16','Ohne Klammer gilt die Hochzahl nur für die 2: −(2 · 2 · 2 · 2) = −16.'],['−8','2⁴ = 2 · 2 · 2 · 2 = 16.']],4:[['−1','Gerade Hochzahl: Das Ergebnis ist positiv.'],['−10','Hoch 10 heißt zehnmal mit sich selbst multiplizieren, nicht mal 10.'],['10','1 mal 1 bleibt 1, auch zehnmal.']]},
  hint:'Die Hochzahl gilt nur für das, was direkt vor ihr steht.',
  lsg:'a) (−5)² = (−5) · (−5) = 25\nb) −5² = −(5 · 5) = −25\nc) (−2)³ = 4 · (−2) = −8\nd) −2⁴ = −(2 · 2 · 2 · 2) = −16\ne) (−1)¹⁰ = 1, denn die Hochzahl ist gerade'},
+{id:'m1-gz2-hoch-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mit oder ohne Klammer?',text:'Berechne. Achte darauf, ob die negative Zahl in Klammern steht.',
+ formel:true,
+ tab:[['a) (−5)² =','?25'],['b) −5² =','?−25'],['c) (−2)³ =','?−8']],
+ gen:0,
+ fb:['(−5) · (−5)','Zuerst 5² = 25, dann das Minus.','(−2) · (−2) · (−2)'],
+ fe:{0:[['−25','Mit Klammer wird das Minus mitquadriert: (−5) · (−5) = 25.'],['−10','Hoch 2 heißt mal sich selbst, nicht mal 2.'],['10','Hoch 2 heißt mal sich selbst, nicht mal 2.']],1:[['25','Ohne Klammer gilt die Hochzahl nur für die 5: −(5 · 5) = −25.']],2:[['8','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−6','Hoch 3 heißt (−2) · (−2) · (−2), nicht −2 · 3.']]},
+ hint:'Die Hochzahl gilt nur für das, was direkt vor ihr steht.',
+ lsg:'a) (−5)² = (−5) · (−5) = 25\nb) −5² = −(5 · 5) = −25\nc) (−2)³ = 4 · (−2) = −8'},
 {id:'m1-gz2-abo',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Abos am Konto',
  text:'Auf einem Konto liegen 200 €. Für Abos werden jeden Monat 65 € abgebucht, sonst passiert nichts.',teile:[
  {text:'Berechne den Kontostand nach 4 Monaten (in €).',f:'-60',u:'',tol:0.001,pkt:1,lsg:'200 + 4 · (−65) = 200 − 260 = −60',err:[['60','260 ist mehr als 200: Das Konto ist im Minus.'],['540','Zuerst 4 · 65 = 260, dann 200 − 260.'],['-260','Das ist die Summe der Abbuchungen. Am Anfang lagen noch 200 € am Konto.']]},
@@ -1428,6 +1453,15 @@ const BANK=[
  fe:{1:[['8','7 − 15 ist negativ.'],['20','Mal kommt vor minus: 7 − 15.']],2:[['6','18 : (−3): verschiedene Vorzeichen, also negativ.']],3:[['2','−4 + (−6): Beide Zahlen sind negativ.']],4:[['−14','−4 + 10: von −4 um 10 nach rechts.']],5:[['2','6 : (−3): verschiedene Vorzeichen, das Ergebnis ist negativ.']],6:[['8','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−6','(−2)³ ist nicht 3 · (−2).']],7:[['−5','3 − (−8) ist 3 + 8.']],8:[['−9','Mit Klammer wird das Minus mitquadriert.']],9:[['16','Zuerst mal 2, dann minus 20.']]},
  hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
  lsg:'a) 7 − 15 = −8\nb) −4 + (−6) = −10\nc) 6 : (−3) = −2\nd) 3 − (−8) = 3 + 8 = 11\ne) 2 · 9 − 20 = 18 − 20 = −2'},
+{id:'m1-gz3-serie-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Reihenfolge beachten',text:'Berechne ohne Technologie.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 7 − 3 · 5 = 7 −','?15','=','?−8'],['b) (−4 + 10) : (−3) =','?6',': (−3) =','?−2'],['c) 3 − (−2)³ = 3 −','?−8','=','?11']],
+ gen:0,
+ fb:['Mal kommt vor minus: 3 · 5.','7 − 15','Zuerst die Klammer: −4 + 10.','6 : (−3)','(−2) · (−2) · (−2)','3 − (−8) = 3 + 8'],
+ fe:{1:[['8','7 − 15 ist negativ.'],['20','Mal kommt vor minus: 7 − 15.']],2:[['−14','−4 + 10: von −4 um 10 nach rechts.']],3:[['2','6 : (−3): verschiedene Vorzeichen, das Ergebnis ist negativ.']],4:[['8','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−6','(−2)³ ist nicht 3 · (−2).']],5:[['−5','3 − (−8) ist 3 + 8.']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
+ lsg:'a) 7 − 15 = −8\nb) 6 : (−3) = −2\nc) 3 − (−8) = 3 + 8 = 11'},
 {id:'m1-gz3-einsetzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'In eine Formel einsetzen',text:'Setz die Zahlen für x in y = x² − 2 · x ein und berechne y.',
  tab:[['x','y'],['−3','?15'],['−1','?3'],['0','?0'],['2','?0'],['5','?15']],gen:0,
  fb:['(−3)² − 2 · (−3) = 9 + 6','(−1)² − 2 · (−1) = 1 + 2','0² − 2 · 0','2² − 2 · 2 = 4 − 4','5² − 2 · 5 = 25 − 10'],
@@ -1445,6 +1479,14 @@ const BANK=[
  fe:{0:[['10','Verschiedene Vorzeichen: negativ.']],1:[['3','−2 − 5: Von −2 geht es 5 nach links.'],['7','−2 − 5: Von −2 geht es 5 nach links, unter null.']],2:[['3','5 − (−2) = 5 + 2']],3:[['−9','Setz −2 in Klammern ein: (−2)² = 4.']],4:[['−49','(−7)² = (−7) · (−7) ist positiv.'],['9','a − b = −2 − 5 = −7, dann quadrieren.']]},
  hint:'Schreib die Rechnung mit Klammern um die negative Zahl auf.',
  lsg:'a) (−2) · 5 = −10\nb) −2 − 5 = −7\nc) 5 − (−2) = 7\nd) (−2)² − 5 = 4 − 5 = −1\ne) (−7)² = 49'},
+{id:'m1-gz3-param-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Buchstaben durch Zahlen ersetzen',text:'Es ist a = −2 und b = 5. Berechne.',
+ formel:true,
+ tab:[['a) a · b =','?−10'],['b) b − a =','?7'],['c) (a − b)² =','?49']],
+ gen:0,
+ fb:['(−2) · 5','5 − (−2)','(−2 − 5)² = (−7)²'],
+ fe:{0:[['10','Verschiedene Vorzeichen: negativ.']],1:[['3','5 − (−2) = 5 + 2']],2:[['−49','(−7)² = (−7) · (−7) ist positiv.'],['9','a − b = −2 − 5 = −7, dann quadrieren.']]},
+ hint:'Schreib die Rechnung mit Klammern um die negative Zahl auf.',
+ lsg:'a) (−2) · 5 = −10\nb) 5 − (−2) = 7\nc) (−7)² = 49'},
 /* Selbsttest */
 {id:'m1-gz-st-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Ohne Technologie',text:'Berechne ohne Technologie.',
  formel:true,tab:[['a) −9 − (−4) =','?−5'],['b) −3² + (−3)² =','?0'],['c) 4 − 6 · (−2) =','?16'],['d) (3 − 5) · 4 =','?−8'],['e) −1 − (2 − 7) =','?4']],gen:0,
@@ -1604,12 +1646,12 @@ const BANK=[
  fe:{0:[['2','Der Zähler wird mitmultipliziert: 2 · 4 = 8.'],['11','Oben und unten wird multipliziert, nicht addiert.']],1:[['3','Der Zähler wird mitmultipliziert: 3 · 3 = 9.'],['11','Oben und unten wird multipliziert, nicht addiert.']],3:[['15','2 · 6 = 12, also auch 5 · 6 = 30.']]},
  hint:'Womit musst du den Nenner multiplizieren, damit 12 herauskommt? Multipliziere den Zähler mit derselben Zahl.',
  lsg:'[[2 | 3]] = [[8 | 12]]\n[[3 | 4]] = [[9 | 12]]\n[[1 | 6]] = [[2 | 12]]\n[[5 | 2]] = [[30 | 12]]'},
-{id:'m1-br1-von',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Bruch mal Zahl',text:'Schreib zuerst alles auf einen Bruchstrich, dann dividiere.',
- bruch:true,formel:true,fluss:true,tab:[['a) [[2 | 5]] · 30 =','?60/5','=','?12'],['b) [[3 | 4]] · 20 =','?60/4','=','?15'],['c) [[5 | 6]] von 12 =','?60/6','=','?10']],gen:0.0006,gn:[[0,'5'],[2,'4'],[4,'6']],
- fb:['Oben 2 · 30, unten bleibt 5.','60 : 5','Oben 3 · 20, unten bleibt 4.','60 : 4','„Von“ heißt „mal“: oben 5 · 12, unten bleibt 6.','60 : 6'],
- fe:{0:[['60/150','Nur der Zähler wird mit 30 multipliziert.'],['32/5','30 wird multipliziert, nicht addiert.']],2:[['60/80','Nur der Zähler wird mit 20 multipliziert.'],['23/4','20 wird multipliziert, nicht addiert.']],4:[['60/72','Nur der Zähler wird mit 12 multipliziert.'],['17/6','12 wird multipliziert, nicht addiert.']]},
- hint:'Die Zahl kommt zum Zähler, der Nenner bleibt gleich.',
- lsg:'a) [[2 · 30 | 5]] = [[60 | 5]] = 12\nb) [[3 · 20 | 4]] = [[60 | 4]] = 15\nc) [[5 · 12 | 6]] = [[60 | 6]] = 10'},
+{id:'m1-br1-von',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Bruch mal Zahl',text:'Kürze zuerst die Zahl gegen den Nenner, dann multipliziere.',
+ formel:true,fluss:true,tab:[['a) [[2 | 5]] · 30 = [[2 · 30 | 5]] = 2 ·','?6','=','?12'],['b) [[3 | 4]] · 20 = [[3 · 20 | 4]] = 3 ·','?5','=','?15'],['c) [[5 | 6]] von 12 = [[5 · 12 | 6]] = 5 ·','?2','=','?10']],gen:0,
+ fb:['Kürze 30 gegen 5: 30 : 5','2 · 6','Kürze 20 gegen 4: 20 : 4','3 · 5','„Von“ heißt „mal“. Kürze 12 gegen 6: 12 : 6','5 · 2'],
+ fe:{0:[['60','Rechne das Produkt nicht aus. Kürze zuerst 30 gegen 5: 30 : 5.'],['12','Das ist schon das Ergebnis. Hier steht, was nach dem Kürzen von 30 bleibt: 30 : 5.']],2:[['60','Rechne das Produkt nicht aus. Kürze zuerst 20 gegen 4: 20 : 4.'],['15','Das ist schon das Ergebnis. Hier steht, was nach dem Kürzen von 20 bleibt: 20 : 4.']],4:[['60','Rechne das Produkt nicht aus. Kürze zuerst 12 gegen 6: 12 : 6.'],['10','Das ist schon das Ergebnis. Hier steht, was nach dem Kürzen von 12 bleibt: 12 : 6.']]},
+ hint:'Die Zahl kommt zum Zähler. Kürze sie gegen den Nenner, bevor du multiplizierst.',
+ lsg:'a) [[2 · 30 | 5]] = 2 · 6 = 12\nb) [[3 · 20 | 4]] = 3 · 5 = 15\nc) [[5 · 12 | 6]] = 5 · 2 = 10'},
 {id:'m1-br1-teil',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Teile von Geldbeträgen',
  text:'Rechne im Kopf.',teile:[
  {text:'Aylin spart [[2 | 5]] einer Prämie von 1 500 €. Wie viel Euro spart sie?',f:'600',u:'',tol:0.001,pkt:1,lsg:'1 500 : 5 = 300\n300 · 2 = 600',err:[['300','Das ist erst ein Fünftel.'],['750','Das ist die Hälfte.'],['3750','Du hast durch 2 dividiert und mit 5 multipliziert. Es ist umgekehrt.'],['900','Das ist der Rest, also drei Fünftel.']]},
@@ -1626,15 +1668,36 @@ const BANK=[
  fe:{0:[['5/14','Der Nenner bleibt gleich: Siebtel plus Siebtel sind Siebtel.']],1:[['1/10','Auch der Zähler wird mit 5 multipliziert.']],2:[['1/10','Auch der Zähler wird mit 2 multipliziert.']],3:[['2/7','Nicht oben plus oben, unten plus unten.'],['7/20','Der Nenner bleibt gleich: Zehntel plus Zehntel sind Zehntel.']],4:[['3/12','Auch der Zähler wird mit 3 multipliziert.']],5:[['1/12','Auch der Zähler wird mit 2 multipliziert.']],7:[['2/5','2 Ganze sind [[10 | 5]], nicht [[2 | 5]].']],9:[['1/6','Auch der Zähler wird mit 2 multipliziert.']],10:[['1/6','Auch der Zähler wird mit 3 multipliziert.']],11:[['1/6','2 − 3 ist negativ.']]},
  hint:'Such einen gemeinsamen Nenner und erweitere beide Brüche.',
  lsg:'a) [[5 | 7]]\nb) [[5 | 10]] + [[2 | 10]] = [[7 | 10]]\nc) [[9 | 12]] − [[2 | 12]] = [[7 | 12]]\nd) [[10 | 5]] − [[3 | 5]] = [[7 | 5]]\ne) [[2 | 6]] − [[3 | 6]] = −[[1 | 6]]'},
-{id:'m1-br2-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mal und durch',text:'Berechne mit einem Zwischenschritt.',
- bruch:true,formel:true,fluss:true,tab:[['a) [[2 | 3]] · [[3 | 5]] =','?6/15','=','?2/5'],['b) [[3 | 4]] · 8 =','?24/4','=','?6'],['c) [[5 | 6]] : 5 = [[5 | 6]] ·','?1/5','=','?1/6'],['d) 2 : [[1 | 4]] = 2 ·','?4','=','?8'],['e) [[3 | 5]] : [[9 | 10]] = [[3 | 5]] ·','?10/9','=','?2/3']],gen:0.0006,
- fb:['Oben 2 · 3, unten 3 · 5.','[[6 | 15]] durch 3 kürzen.','Nur der Zähler wird mit 8 multipliziert.','24 : 4','Der Kehrwert von 5 ist [[1 | 5]].','[[5 | 30]] kürzen.','Der Kehrwert von [[1 | 4]] ist 4.','Wie oft passt ein Viertel in 2?','Der Kehrwert von [[9 | 10]].','[[30 | 45]] kürzen.'],
- fe:{0:[['10/9','Das wäre dividiert. Hier wird multipliziert.']],2:[['24/32','8 ist [[8 | 1]]: Nur der Zähler wird mit 8 multipliziert.']],4:[['5','Durch 5 heißt mal [[1 | 5]].']],5:[['25/6','Hier wird durch 5 dividiert, nicht mit 5 multipliziert.']],6:[['1/4','Beim Dividieren nimmst du den Kehrwert.']],7:[['1/2','Durch ein Viertel dividieren heißt mal 4.']],8:[['9/10','Beim Dividieren nimmst du den Kehrwert: Zähler und Nenner tauschen.']],9:[['27/50','Vom zweiten Bruch den Kehrwert nehmen: mal [[10 | 9]].'],['3/2','Den Kehrwert vom zweiten Bruch nehmen, nicht vom ersten.']]},
- hint:'Mal: oben mal oben, unten mal unten. Durch: mal Kehrwert.',
- lsg:'a) [[6 | 15]] = [[2 | 5]]\nb) [[24 | 4]] = 6\nc) [[5 | 6]] · [[1 | 5]] = [[1 | 6]]\nd) 2 · 4 = 8\ne) [[3 | 5]] · [[10 | 9]] = [[30 | 45]] = [[2 | 3]]'},
+{id:'m1-br2-strich-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Plus und minus',text:'Berechne. Erweitere zuerst auf denselben Nenner.',
+ bruch:true,
+ formel:true,
+ fluss:true,
+ tab:[['a) [[1 | 2]] + [[1 | 5]] =','?5/10','+','?2/10','=','?7/10'],['b) [[3 | 4]] − [[1 | 6]] =','?9/12','−','?2/12','=','?7/12'],['c) 2 − [[3 | 5]] =','?10/5','−','[[3 | 5]]','=','?7/5']],
+ gen:0.0006,
+ gn:[[0,1],[3,4],[6,'5']],
+ fb:['[[1 | 2]] mit 5 erweitern.','[[1 | 5]] mit 2 erweitern.','Nur die Zähler addieren: 5 + 2.','[[3 | 4]] mit 3 erweitern.','[[1 | 6]] mit 2 erweitern.','Nur die Zähler subtrahieren: 9 − 2.','Wie viele Fünftel sind 2 Ganze?','10 Fünftel minus 3 Fünftel.'],
+ fe:{0:[['1/10','Auch der Zähler wird mit 5 multipliziert.']],1:[['1/10','Auch der Zähler wird mit 2 multipliziert.']],2:[['2/7','Nicht oben plus oben, unten plus unten.'],['7/20','Der Nenner bleibt gleich: Zehntel plus Zehntel sind Zehntel.']],3:[['3/12','Auch der Zähler wird mit 3 multipliziert.']],4:[['1/12','Auch der Zähler wird mit 2 multipliziert.']],6:[['2/5','2 Ganze sind [[10 | 5]], nicht [[2 | 5]].']]},
+ hint:'Such einen gemeinsamen Nenner und erweitere beide Brüche.',
+ lsg:'a) [[5 | 10]] + [[2 | 10]] = [[7 | 10]]\nb) [[9 | 12]] − [[2 | 12]] = [[7 | 12]]\nc) [[10 | 5]] − [[3 | 5]] = [[7 | 5]]'},
+{id:'m1-br2-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mal und durch',text:'Berechne. Kürze, bevor du multiplizierst.',
+ bruch:true,formel:true,fluss:true,tab:[['a) [[2 | 3]] · [[3 | 5]] =','?2/5'],['b) [[3 | 4]] · 8 = 3 ·','?2','=','?6'],['c) [[5 | 6]] : 5 = [[5 | 6]] ·','?1/5','=','?1/6'],['d) 2 : [[1 | 4]] = 2 ·','?4','=','?8'],['e) [[3 | 5]] : [[9 | 10]] = [[3 | 5]] ·','?10/9','=','?2/3']],gen:0.0006,
+ fb:['Die 3 steht im Zähler und im Nenner: Kürze sie.','Kürze 8 gegen 4: 8 : 4','3 · 2','Der Kehrwert von 5 ist [[1 | 5]].','Kürze die 5 im Zähler gegen die 5 im Nenner.','Der Kehrwert von [[1 | 4]] ist 4.','Wie oft passt ein Viertel in 2?','Der Kehrwert von [[9 | 10]].','Kürze 3 gegen 9 und 10 gegen 5.'],
+ fe:{0:[['10/9','Das wäre dividiert. Hier wird multipliziert.']],1:[['24','Rechne 3 · 8 nicht aus. Kürze zuerst 8 gegen 4: 8 : 4.']],3:[['5','Durch 5 heißt mal [[1 | 5]].']],4:[['25/6','Hier wird durch 5 dividiert, nicht mit 5 multipliziert.']],5:[['1/4','Beim Dividieren nimmst du den Kehrwert.']],6:[['1/2','Durch ein Viertel dividieren heißt mal 4.']],7:[['9/10','Beim Dividieren nimmst du den Kehrwert: Zähler und Nenner tauschen.']],8:[['27/50','Vom zweiten Bruch den Kehrwert nehmen: mal [[10 | 9]].'],['3/2','Den Kehrwert vom zweiten Bruch nehmen, nicht vom ersten.']]},
+ hint:'Mal: oben mal oben, unten mal unten, vorher kürzen. Durch: mal Kehrwert.',
+ lsg:'a) [[2 · 3 | 3 · 5]] = [[2 | 5]] (die 3 kürzen)\nb) [[3 · 8 | 4]] = 3 · 2 = 6\nc) [[5 | 6]] · [[1 | 5]] = [[1 | 6]] (die 5 kürzen)\nd) 2 · 4 = 8\ne) [[3 | 5]] · [[10 | 9]] = [[1 · 2 | 1 · 3]] = [[2 | 3]] (3 gegen 9 und 10 gegen 5 kürzen)'},
+{id:'m1-br2-punkt-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mal und durch',text:'Berechne. Kürze, bevor du multiplizierst.',
+ bruch:true,
+ formel:true,
+ fluss:true,
+ tab:[['a) [[2 | 3]] · [[3 | 5]] =','?2/5'],['b) 2 : [[1 | 4]] = 2 ·','?4','=','?8'],['c) [[3 | 5]] : [[9 | 10]] = [[3 | 5]] ·','?10/9','=','?2/3']],
+ gen:0.0006,
+ fb:['Die 3 steht im Zähler und im Nenner: Kürze sie.','Der Kehrwert von [[1 | 4]] ist 4.','Wie oft passt ein Viertel in 2?','Der Kehrwert von [[9 | 10]].','Kürze 3 gegen 9 und 10 gegen 5.'],
+ fe:{0:[['10/9','Das wäre dividiert. Hier wird multipliziert.']],1:[['1/4','Beim Dividieren nimmst du den Kehrwert.']],2:[['1/2','Durch ein Viertel dividieren heißt mal 4.']],3:[['9/10','Beim Dividieren nimmst du den Kehrwert: Zähler und Nenner tauschen.']],4:[['27/50','Vom zweiten Bruch den Kehrwert nehmen: mal [[10 | 9]].'],['3/2','Den Kehrwert vom zweiten Bruch nehmen, nicht vom ersten.']]},
+ hint:'Mal: oben mal oben, unten mal unten, vorher kürzen. Durch: mal Kehrwert.',
+ lsg:'a) [[2 · 3 | 3 · 5]] = [[2 | 5]] (die 3 kürzen)\nb) 2 · 4 = 8\nc) [[3 | 5]] · [[10 | 9]] = [[1 · 2 | 1 · 3]] = [[2 | 3]] (3 gegen 9 und 10 gegen 5 kürzen)'},
 {id:'m1-br2-torte',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Eine angeschnittene Torte',
  text:'Von einer Torte sind noch [[3 | 4]] da. Am Nachmittag wird [[1 | 3]] davon gegessen.',teile:[
- {text:'Welcher Teil der ganzen Torte wird am Nachmittag gegessen?',bruch:true,f:'1/4',u:'',tol:0.003,pkt:1,lsg:'[[1 | 3]] · [[3 | 4]] = [[3 | 12]] = [[1 | 4]]',err:[['1/3','Ein Drittel vom Rest, nicht von der ganzen Torte: [[1 | 3]] · [[3 | 4]].'],['5/12','„Davon“ heißt mal, nicht minus.']]},
+ {text:'Welcher Teil der ganzen Torte wird am Nachmittag gegessen?',bruch:true,f:'1/4',u:'',tol:0.003,pkt:1,lsg:'[[1 | 3]] · [[3 | 4]] = [[1 · 3 | 3 · 4]] = [[1 | 4]] (die 3 kürzen)',err:[['1/3','Ein Drittel vom Rest, nicht von der ganzen Torte: [[1 | 3]] · [[3 | 4]].'],['5/12','„Davon“ heißt mal, nicht minus.']]},
  {text:'Welcher Teil der ganzen Torte ist danach noch übrig?',bruch:true,f:'1/2',u:'',tol:0.003,pkt:1,lsg:'[[3 | 4]] − [[1 | 4]] = [[2 | 4]] = [[1 | 2]]',err:[['5/12','Gegessen wurde ein Drittel vom Rest, also ein Viertel der Torte.'],['3/4','So viel war vor dem Nachmittag da.'],['2/3','Das ist der Anteil vom Rest, gefragt ist der Anteil der ganzen Torte.']]}],
  hint:'Zeichne ein Rechteck mit 4 Spalten und 3 Zeilen.'},
 {id:'m1-br2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine Zahl zwischen 0 und 1',text:'Für eine Zahl p gilt: p ist größer als 0 und kleiner als 1. Welche zwei Aussagen sind für jede solche Zahl p richtig?',
@@ -1649,12 +1712,28 @@ const BANK=[
  fe:{0:[['3.5','Der Bruchstrich heißt „durch“, nicht Komma: 3 : 5.'],['0.35','Der Bruchstrich heißt „durch“: 3 : 5 = [[6 | 10]].']],1:[['7.4','Der Bruchstrich heißt „durch“: 7 : 4.']],2:[['3.8','Der Bruchstrich heißt „durch“: 3 : 8.'],['0.38','Hier ist nicht gerundet gefragt: 3 : 8 = 0,375.']],3:[['0.9','9 Hundertstel stehen an der zweiten Stelle nach dem Komma.']],4:[['0.25','Das Minus bleibt stehen.']]},
  hint:'Erweitere auf Zehntel, Hundertstel oder Tausendstel, oder dividiere Zähler durch Nenner.',
  lsg:'a) [[6 | 10]] = 0,6\nb) 1 + [[3 | 4]] = 1,75\nc) [[375 | 1000]] = 0,375\nd) 0,09\ne) −0,25'},
+{id:'m1-br3-um-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Vom Bruch zur Dezimalzahl',text:'Schreib als Dezimalzahl.',
+ formel:true,
+ tab:[['a) [[3 | 5]] =','?0,6'],['b) [[7 | 4]] =','?1,75'],['c) [[9 | 100]] =','?0,09']],
+ gen:0,
+ fb:['[[6 | 10]]','7 : 4','9 Hundertstel'],
+ fe:{0:[['3.5','Der Bruchstrich heißt „durch“, nicht Komma: 3 : 5.'],['0.35','Der Bruchstrich heißt „durch“: 3 : 5 = [[6 | 10]].']],1:[['7.4','Der Bruchstrich heißt „durch“: 7 : 4.']],2:[['0.9','9 Hundertstel stehen an der zweiten Stelle nach dem Komma.']]},
+ hint:'Erweitere auf Zehntel, Hundertstel oder Tausendstel, oder dividiere Zähler durch Nenner.',
+ lsg:'a) [[6 | 10]] = 0,6\nb) 1 + [[3 | 4]] = 1,75\nc) 0,09'},
 {id:'m1-br3-rechnen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Rechnen mit Komma',text:'Rechne im Kopf.',
  formel:true,tab:[['a) 0,4 · 0,2 =','?0,08'],['b) 6 : 0,5 =','?12'],['c) 3,7 + 1,45 =','?5,15'],['d) 0,06 · 100 =','?6'],['e) 4,5 : 10 =','?0,45']],gen:0,
  fb:['[[4 | 10]] · [[2 | 10]]','durch ein Halb heißt mal 2','3,70 + 1,45','Komma zwei Stellen nach rechts','Komma eine Stelle nach links'],
  fe:{0:[['0.8','Zehntel mal Zehntel sind Hundertstel: 0,08.']],1:[['3','Durch 0,5 dividieren heißt mal 2.'],['1.2','Wie oft passt ein halber Liter in 6 Liter?']],2:[['4.52','Komma unter Komma: 3,70 + 1,45.'],['4.115','Komma unter Komma: 3,70 + 1,45.']],3:[['0.6','Bei mal 100 rückt das Komma zwei Stellen.']],4:[['45','Durch 10 macht die Zahl kleiner.']]},
  hint:'Schätze zuerst: Muss das Ergebnis größer oder kleiner werden?',
  lsg:'a) [[8 | 100]] = 0,08\nb) 6 · 2 = 12\nc) 5,15\nd) 6\ne) 0,45'},
+{id:'m1-br3-rechnen-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Rechnen mit Komma',text:'Rechne im Kopf.',
+ formel:true,
+ tab:[['a) 0,4 · 0,2 =','?0,08'],['b) 6 : 0,5 =','?12'],['c) 3,7 + 1,45 =','?5,15']],
+ gen:0,
+ fb:['[[4 | 10]] · [[2 | 10]]','durch ein Halb heißt mal 2','3,70 + 1,45'],
+ fe:{0:[['0.8','Zehntel mal Zehntel sind Hundertstel: 0,08.']],1:[['3','Durch 0,5 dividieren heißt mal 2.'],['1.2','Wie oft passt ein halber Liter in 6 Liter?']],2:[['4.52','Komma unter Komma: 3,70 + 1,45.'],['4.115','Komma unter Komma: 3,70 + 1,45.']]},
+ hint:'Schätze zuerst: Muss das Ergebnis größer oder kleiner werden?',
+ lsg:'a) [[8 | 100]] = 0,08\nb) 6 · 2 = 12\nc) 5,15'},
 {id:'m1-br3-runden',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Runden',text:'Runde. In der Klammer steht, wie viele Stellen nach dem Komma bleiben.',
  formel:true,tab:[['a) 2,348 ≈','?2,3','(1 Stelle)'],['b) 0,0472 ≈','?0,05','(2 Stellen)'],['c) 17,962 ≈','?18','(1 Stelle)'],['d) [[5 | 6]] ≈','?0,83','(2 Stellen)']],gen:0,
  fb:['Die nächste Ziffer ist 4.','Die nächste Ziffer ist 7.','Die nächste Ziffer ist 6.','5 : 6 = 0,833…'],
@@ -1693,7 +1772,7 @@ const BANK=[
  hint:'Der ganze Lohn ist 1. Bring die Anteile auf Zwanzigstel.'},
 {id:'m1-br-st-kurs',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ein Abendkurs',
  text:'In einem Abendkurs arbeiten [[3 | 5]] der Personen Vollzeit. Von den Vollzeitbeschäftigten haben [[2 | 3]] Kinder.',teile:[
- {text:'Welcher Anteil des ganzen Kurses arbeitet Vollzeit und hat Kinder?',bruch:true,f:'2/5',u:'',tol:0.003,pkt:1,lsg:'[[2 | 3]] · [[3 | 5]] = [[6 | 15]] = [[2 | 5]]',err:[['2/3','Das ist der Anteil unter den Vollzeitbeschäftigten, nicht im ganzen Kurs.'],['19/15','„Von“ heißt mal, nicht plus.'],['1/15','„Von“ heißt mal, nicht minus.']]},
+ {text:'Welcher Anteil des ganzen Kurses arbeitet Vollzeit und hat Kinder?',bruch:true,f:'2/5',u:'',tol:0.003,pkt:1,lsg:'[[2 | 3]] · [[3 | 5]] = [[2 · 3 | 3 · 5]] = [[2 | 5]] (die 3 kürzen)',err:[['2/3','Das ist der Anteil unter den Vollzeitbeschäftigten, nicht im ganzen Kurs.'],['19/15','„Von“ heißt mal, nicht plus.'],['1/15','„Von“ heißt mal, nicht minus.']]},
  {text:'Im Kurs sind 30 Personen. Wie viele arbeiten Vollzeit und haben keine Kinder?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Vollzeit: 30 : 5 · 3 = 18\ndavon mit Kindern: 18 : 3 · 2 = 12\nohne Kinder: 18 − 12 = 6',err:[['12','So viele Vollzeitbeschäftigte haben Kinder.'],['18','So viele arbeiten insgesamt Vollzeit.'],['10','Ein Drittel gilt nur für die 18 Vollzeitbeschäftigten.']]},
  {text:'Wie viele der 30 Personen arbeiten nicht Vollzeit?',f:'12',u:'',tol:0.0001,pkt:1,lsg:'30 − 18 = 12\nOder: [[2 | 5]] von 30 = 12',err:[['18','So viele arbeiten Vollzeit.']]}],
  hint:'„Von“ und „davon“ heißen bei Anteilen mal.'},
@@ -1710,12 +1789,12 @@ const BANK=[
  fe:{0:[['1/8','Auch der Zähler wird mit 2 multipliziert.']],1:[['1/3','Nicht oben plus oben, unten plus unten.']],2:[['5/12','Auch der Zähler wird mit 2 multipliziert.']],3:[['1/12','Auch der Zähler wird mit 3 multipliziert.']],4:[['2','Der Nenner bleibt gleich: Zwölftel.']],5:[['2/10','Auch der Zähler wird mit 2 multipliziert.']],6:[['1/3','Nicht oben plus oben, unten plus unten.']],7:[['1/8','1 Ganzes sind 8 Achtel.']],9:[['2/6','Auch der Zähler wird mit 2 multipliziert.']],10:[['1/2','1 − 4 ist negativ.']]},
  hint:'Such einen gemeinsamen Nenner.',
  lsg:'a) [[2 | 8]] + [[3 | 8]] = [[5 | 8]]\nb) [[10 | 12]] − [[3 | 12]] = [[7 | 12]]\nc) [[3 | 10]] + [[4 | 10]] = [[7 | 10]]\nd) [[8 | 8]] − [[5 | 8]] = [[3 | 8]]\ne) [[1 | 6]] − [[4 | 6]] = −[[3 | 6]] = −[[1 | 2]]'},
-{id:'m1-pk-br-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Brüche multiplizieren und dividieren',text:'Berechne mit einem Zwischenschritt.',
- bruch:true,formel:true,fluss:true,tab:[['a) [[4 | 9]] · [[3 | 8]] =','?12/72','=','?1/6'],['b) 5 · [[2 | 15]] =','?10/15','=','?2/3'],['c) [[7 | 8]] : 7 = [[7 | 8]] ·','?1/7','=','?1/8'],['d) 6 : [[3 | 4]] = 6 ·','?4/3','=','?8'],['e) (−[[1 | 2]])³ =','?−1/8']],gen:0.0006,
- fb:['Oben 4 · 3, unten 9 · 8.','[[12 | 72]] durch 12 kürzen.','Nur der Zähler wird mit 5 multipliziert.','[[10 | 15]] durch 5 kürzen.','Der Kehrwert von 7 ist [[1 | 7]].','7 Achtel auf 7 aufteilen.','Der Kehrwert von [[3 | 4]].','6 · 4 : 3','drei negative Faktoren'],
- fe:{2:[['10/75','Nur der Zähler wird mit 5 multipliziert.']],4:[['7','Durch 7 heißt mal [[1 | 7]].']],5:[['49/8','Hier wird dividiert, nicht multipliziert.']],6:[['3/4','Beim Dividieren nimmst du den Kehrwert.']],7:[['4.5','Durch [[3 | 4]] heißt mal [[4 | 3]].']],8:[['1/8','Ungerade Hochzahl: Das Ergebnis ist negativ.'],['−1/6','2³ = 8, nicht 6.']]},
- hint:'Mal: oben mal oben, unten mal unten. Durch: mal Kehrwert.',
- lsg:'a) [[12 | 72]] = [[1 | 6]]\nb) [[10 | 15]] = [[2 | 3]]\nc) [[7 | 8]] · [[1 | 7]] = [[1 | 8]]\nd) 6 · [[4 | 3]] = [[24 | 3]] = 8\ne) −[[1 | 8]]'},
+{id:'m1-pk-br-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Brüche multiplizieren und dividieren',text:'Berechne. Kürze, bevor du multiplizierst.',
+ bruch:true,formel:true,fluss:true,tab:[['a) [[4 | 9]] · [[3 | 8]] =','?1/6'],['b) 5 · [[2 | 15]] =','?2/3'],['c) [[7 | 8]] : 7 = [[7 | 8]] ·','?1/7','=','?1/8'],['d) 6 : [[3 | 4]] = 6 ·','?4/3','=','?8'],['e) (−[[1 | 2]])³ =','?−1/8']],gen:0.0006,
+ fb:['Kürze 4 gegen 8 und 3 gegen 9, dann multipliziere.','Kürze 5 gegen 15.','Der Kehrwert von 7 ist [[1 | 7]].','7 Achtel auf 7 aufteilen.','Der Kehrwert von [[3 | 4]].','Kürze 6 gegen 3, dann bleibt 2 · 4.','drei negative Faktoren'],
+ fe:{1:[['10/75','Nur der Zähler wird mit 5 multipliziert.'],['2/15','Nur der Zähler wird mit 5 multipliziert.']],2:[['7','Durch 7 heißt mal [[1 | 7]].']],3:[['49/8','Hier wird dividiert, nicht multipliziert.']],4:[['3/4','Beim Dividieren nimmst du den Kehrwert.']],5:[['4.5','Durch [[3 | 4]] heißt mal [[4 | 3]].']],6:[['1/8','Ungerade Hochzahl: Das Ergebnis ist negativ.'],['−1/6','2³ = 8, nicht 6.']]},
+ hint:'Mal: oben mal oben, unten mal unten, vorher kürzen. Durch: mal Kehrwert.',
+ lsg:'a) [[4 · 3 | 9 · 8]] = [[1 · 1 | 3 · 2]] = [[1 | 6]] (4 gegen 8 und 3 gegen 9 kürzen)\nb) [[5 · 2 | 15]] = [[2 | 3]] (5 gegen 15 kürzen)\nc) [[7 | 8]] · [[1 | 7]] = [[1 | 8]]\nd) 6 · [[4 | 3]] = 2 · 4 = 8 (6 gegen 3 kürzen)\ne) −[[1 | 8]]'},
 {id:'m1-pk-br-dezimal',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Dezimalzahlen',text:'Berechne im Kopf. Bei d) und e) ist die Dezimalzahl gefragt.',
  formel:true,tab:[['a) 0,3 · 0,3 =','?0,09'],['b) 1,2 : 0,4 =','?3'],['c) 5 − 0,08 =','?4,92'],['d) [[5 | 8]] =','?0,625'],['e) [[7 | 1000]] =','?0,007']],gen:0,
  fb:['[[9 | 100]]','12 Zehntel : 4 Zehntel','5,00 − 0,08','5 : 8','7 Tausendstel'],
@@ -1724,7 +1803,7 @@ const BANK=[
  lsg:'a) 0,09\nb) 3, denn 3 · 0,4 = 1,2\nc) 4,92\nd) 0,625\ne) 0,007'},
 {id:'m1-pk-br-kochen',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Kochen für Gäste',
  text:'Ein Rezept für 4 Personen braucht [[3 | 4]] kg Kartoffeln.',teile:[
- {text:'Wie viel kg Kartoffeln brauchst du für 6 Personen?',f:'9/8',u:'',tol:0.005,pkt:1,lsg:'Eine Person: [[3 | 4]] : 4 = [[3 | 16]] kg\n6 Personen: 6 · [[3 | 16]] = [[18 | 16]] = [[9 | 8]] = 1,125 kg',err:[['3/16','So viel braucht eine Person.'],['4.5','6 · [[3 | 4]] kg wäre die Menge für 24 Personen.'],['2.75','2 Personen mehr heißt nicht 2 kg mehr.']]},
+ {text:'Wie viel kg Kartoffeln brauchst du für 6 Personen?',f:'9/8',u:'',tol:0.005,pkt:1,lsg:'Eine Person: [[3 | 4]] : 4 = [[3 | 16]] kg\n6 Personen: 6 · [[3 | 16]] = [[3 · 3 | 8]] = [[9 | 8]] = 1,125 kg (6 gegen 16 kürzen)',err:[['3/16','So viel braucht eine Person.'],['4.5','6 · [[3 | 4]] kg wäre die Menge für 24 Personen.'],['2.75','2 Personen mehr heißt nicht 2 kg mehr.']]},
  {text:'Du hast 3 kg Kartoffeln. Für wie viele Personen reicht das?',f:'16',u:'',tol:0.001,pkt:1,lsg:'3 : [[3 | 4]] = 4: Das Rezept geht sich viermal aus.\n4 · 4 = 16 Personen',err:[['4','So oft geht sich das Rezept aus. Jedes Mal reicht es für 4 Personen.'],['12','Dividiere 3 kg durch [[3 | 4]] kg, dann mal 4 Personen.'],['9','3 : [[3 | 4]] ist 4, nicht [[9 | 4]].']]}],
  hint:'Berechne zuerst die Menge für eine Person.'},
 {id:'m1-pk-br-stunden',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Arbeitszeit',
@@ -1767,6 +1846,14 @@ const BANK=[
  fe:{1:[['3','Das Minus gehört dazu: −3 : 1 = −3.'],['1','1 : 1 wäre 1, gesucht ist −3.']],2:[['25','[[25 | 100]] stimmt, aber hier ist der Nenner 4.']],3:[['15','[[15 | 10]] stimmt, aber hier ist der Nenner 2.'],['1','[[1 | 2]] ist 0,5.']],4:[['7','7 : 7 wäre 1.']]},
  hint:'Der Zähler ist Zahl mal Nenner.',
  lsg:'0,9 = [[9 | 10]]\n−3 = [[−3 | 1]]\n0,25 = [[1 | 4]]\n1,5 = [[3 | 2]]\n0 = [[0 | 7]]'},
+{id:'m1-zm1-bruch-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Als Bruch schreiben',text:'Rationale Zahlen kann man als Bruch schreiben. Ergänze den Zähler.',
+ formel:true,
+ tab:[['a) 0,9 =','?9','/','10'],['b) −3 =','?−3','/','1'],['c) 0,25 =','?1','/','4']],
+ gen:0,
+ fb:['9 Zehntel','−3 : 1','ein Viertel'],
+ fe:{1:[['3','Das Minus gehört dazu: −3 : 1 = −3.'],['1','1 : 1 wäre 1, gesucht ist −3.']],2:[['25','[[25 | 100]] stimmt, aber hier ist der Nenner 4.']]},
+ hint:'Der Zähler ist Zahl mal Nenner.',
+ lsg:'0,9 = [[9 | 10]]\n−3 = [[−3 | 1]]\n0,25 = [[1 | 4]]'},
 {id:'m1-zm1-zeichen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Element oder nicht?',text:'Welche zwei Aussagen sind richtig?',
  opts:['−4 ∈ ℤ','[[12 | 3]] ∈ ℕ','0 ∉ ℕ','2,5 ∈ ℤ','7 ∉ ℚ'],
  fb:['','','0 gehört zu ℕ.','2,5 liegt zwischen 2 und 3, ist also nicht ganz.','7 = [[7 | 1]] ist rational.'],
@@ -1784,6 +1871,16 @@ const BANK=[
  fe:{2:[['−5','−4 + 1: von −4 um 1 nach rechts.'],['5','−4 + 1: von −4 um 1 nach rechts.'],['3','−4 + 1 liegt links von 0.']],3:[['1.5','Die Hälfte einer negativen Zahl ist negativ.']],4:[['0.13','6 Zehntel plus 7 Zehntel sind 13 Zehntel.']],6:[['3/6','Nicht oben plus oben, unten plus unten.']],9:[['1','Durch 2 dividieren, nicht mal 2.']]},
  hint:'Beide Zahlen addieren, dann durch 2.',
  lsg:'a) 5 : 2 = 2,5\nb) −3 : 2 = −1,5\nc) 1,3 : 2 = 0,65\nd) 1 : 2 = [[1 | 2]]\ne) [[1 | 2]] : 2 = [[1 | 4]]'},
+{id:'m1-zm2-mitte-k',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Genau in der Mitte',text:'Welche Zahl liegt genau in der Mitte der beiden Zahlen in der Klammer?',
+ bruch:true,
+ formel:true,
+ fluss:true,
+ tab:[['a) (2 + 3) : 2 =','?5',': 2 =','?2,5'],['b) (−4 + 1) : 2 =','?−3',': 2 =','?−1,5'],['c) ([[1 | 3]] + [[2 | 3]]) : 2 =','?1',': 2 =','?1/2']],
+ gen:0.0006,
+ fb:['2 + 3','5 : 2','−4 + 1','−3 : 2','[[1 | 3]] + [[2 | 3]] = [[3 | 3]]','die Hälfte von 1'],
+ fe:{2:[['−5','−4 + 1: von −4 um 1 nach rechts.'],['5','−4 + 1: von −4 um 1 nach rechts.'],['3','−4 + 1 liegt links von 0.']],3:[['1.5','Die Hälfte einer negativen Zahl ist negativ.']],4:[['3/6','Nicht oben plus oben, unten plus unten.']]},
+ hint:'Beide Zahlen addieren, dann durch 2.',
+ lsg:'a) 5 : 2 = 2,5\nb) −3 : 2 = −1,5\nc) 1 : 2 = [[1 | 2]]'},
 {id:'m1-zm2-anzahl',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Wie viele sind es?',text:'Eine Zahl x liegt zwischen −3,5 und 4,2. Zähle, wie viele Möglichkeiten es gibt.',
  tab:[['x ist …','Anzahl'],['eine natürliche Zahl','?5'],['eine ganze Zahl','?8'],['eine negative ganze Zahl','?3']],gen:0,
  fb:['0, 1, 2, 3, 4','−3 bis 4','−3, −2, −1'],
@@ -1900,6 +1997,14 @@ const BANK=[
  fe:{0:[['3.7','Durch 100, nicht durch 10.']],1:[['0.5','0,5 sind 50 %.']],2:[['8','0,8 sind 80 Hundertstel.']],3:[['125','Mal 100, das Komma rückt zwei Stellen.'],['1.25','Mal 100, das Komma rückt zwei Stellen.']],4:[['0.15','0,15 sind 15 %.'],['15','Durch 100, nicht durch 10.']]},
  hint:'Prozent heißt Hundertstel: durch 100 oder mal 100. Gib Prozentzahlen ohne das Zeichen % ein.',
  lsg:'a) 37 % = 0,37\nb) 5 % = 0,05\nc) 0,8 = 80 %\nd) 0,125 = 12,5 %\ne) 150 % = 1,5'},
+{id:'m1-pr1-um-k',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Prozent und Dezimalzahl',text:'Ergänze die fehlende Zahl.',
+ formel:true,
+ tab:[['a) 37 % =','?0,37'],['b) 0,8 =','?80','%'],['c) 150 % =','?1,5']],
+ gen:0,
+ fb:['37 : 100','0,8 · 100','150 : 100'],
+ fe:{0:[['3.7','Durch 100, nicht durch 10.']],1:[['8','0,8 sind 80 Hundertstel.']],2:[['0.15','0,15 sind 15 %.'],['15','Durch 100, nicht durch 10.']]},
+ hint:'Prozent heißt Hundertstel: durch 100 oder mal 100. Gib Prozentzahlen ohne das Zeichen % ein.',
+ lsg:'a) 37 % = 0,37\nb) 0,8 = 80 %\nc) 150 % = 1,5'},
 {id:'m1-pr1-serie',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Im Kopf',text:'Rechne im Kopf.',
  formel:true,tab:[['a) 10 % von 350 =','?35'],['b) 5 % von 350 =','?17,5'],['c) 25 % von 80 =','?20'],['d) 75 % von 200 =','?150'],['e) 1 % von 45 =','?0,45']],gen:0,
  fb:['350 : 10','die Hälfte von 10 %','ein Viertel','drei Viertel','45 : 100'],
@@ -1928,6 +2033,13 @@ const BANK=[
  fe:{0:[['0.3','Das ist nur die Änderung. Der alte Wert (1) kommt dazu.']],1:[['0.3','Um 30 % weniger heißt: 70 % bleiben.'],['−0.3','Der Faktor sagt, wie viel bleibt: 100 % − 30 %.'],['1.3','Der Preis sinkt, der Faktor muss kleiner als 1 sein.']],2:[['1.4','4 % sind 0,04, nicht 0,4.']],3:[['0.85','1,5 % sind 0,015, nicht 0,15.'],['1.015','Der Wert sinkt, der Faktor muss kleiner als 1 sein.']],4:[['0.6','„Auf 40 %“ heißt: 40 % bleiben. Um 60 % sinkt der Wert.']]},
  hint:'Wie viel Prozent vom alten Wert sind es nachher?',
  lsg:'+ 30 %: 1,3\n− 30 %: 0,7\n+ 4 %: 1,04\n− 1,5 %: 0,985\nauf 40 %: 0,4'},
+{id:'m1-pr2-faktor-k',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Faktoren finden',text:'Schreib zu jeder Änderung den Faktor.',
+ tab:[['Änderung','Faktor'],['+ 30 %','?1,3'],['− 30 %','?0,7'],['sinkt auf 40 %','?0,4']],
+ gen:0,
+ fb:['100 % + 30 %','100 % − 30 %','auf 40 %: Es bleiben 40 %'],
+ fe:{0:[['0.3','Das ist nur die Änderung. Der alte Wert (1) kommt dazu.']],1:[['0.3','Um 30 % weniger heißt: 70 % bleiben.'],['−0.3','Der Faktor sagt, wie viel bleibt: 100 % − 30 %.'],['1.3','Der Preis sinkt, der Faktor muss kleiner als 1 sein.']],2:[['0.6','„Auf 40 %“ heißt: 40 % bleiben. Um 60 % sinkt der Wert.']]},
+ hint:'Wie viel Prozent vom alten Wert sind es nachher?',
+ lsg:'+ 30 %: 1,3\n− 30 %: 0,7\nauf 40 %: 0,4'},
 {id:'m1-pr2-preis',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Vom Einkauf zum Verkauf',
  text:'Ein Elektrogeschäft kauft einen Fernseher um 500 € ein. Für Kosten und Gewinn schlägt es 30 % auf. Dann kommen noch 20 % Umsatzsteuer dazu.',teile:[
  {text:'Wie viel Euro kostet der Fernseher nach dem Aufschlag von 30 %, noch ohne Steuer?',f:'650',u:'',tol:0.0001,pkt:1,lsg:'500 · 1,3 = 650 €',err:[['150','Das ist nur der Aufschlag.'],['530','30 % sind nicht 30 €.']]},
@@ -1943,6 +2055,13 @@ const BANK=[
  fe:{0:[['9','Das ist nur der Abzug.'],['45','15 % sind nicht 15 €.']],1:[['297','Zurück heißt: durch 1,1 dividieren. 10 % von 330 sind zu viel.'],['363','Gesucht ist der alte Wert, er muss kleiner sein.']],2:[['75','Zurück heißt: durch 0,75 dividieren. Die 25 % beziehen sich auf den alten Wert.'],['45','Gesucht ist der alte Wert, er muss größer sein.']],3:[['48','Zurück heißt: durch 1,2 dividieren. Die 20 % beziehen sich auf den alten Wert.'],['72','Gesucht ist der alte Wert, er muss kleiner sein.']]},
  hint:'Vorwärts: mal Faktor. Zurück: durch Faktor.',
  lsg:'60 · 0,85 = 51 €\n330 : 1,1 = 300 €\n60 : 0,75 = 80 €\n60 : 1,2 = 50 €'},
+{id:'m1-pr2-zurueck-k',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Alter und neuer Wert',text:'Ergänze die fehlenden Werte.',
+ tab:[['alt','Änderung','neu'],['60 €','− 15 %','?51'],['?300','+ 10 %','330 €'],['?80','− 25 %','60 €']],
+ gen:0,
+ fb:['60 · 0,85','330 : 1,1','60 : 0,75'],
+ fe:{0:[['9','Das ist nur der Abzug.'],['45','15 % sind nicht 15 €.']],1:[['297','Zurück heißt: durch 1,1 dividieren. 10 % von 330 sind zu viel.'],['363','Gesucht ist der alte Wert, er muss kleiner sein.']],2:[['75','Zurück heißt: durch 0,75 dividieren. Die 25 % beziehen sich auf den alten Wert.'],['45','Gesucht ist der alte Wert, er muss größer sein.']]},
+ hint:'Vorwärts: mal Faktor. Zurück: durch Faktor.',
+ lsg:'60 · 0,85 = 51 €\n330 : 1,1 = 300 €\n60 : 0,75 = 80 €'},
 /* Übung 3 */
 {id:'m1-pr3-relativ',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AN 1.1',ti:'Absolut und relativ',text:'Berechne beide Änderungen. Sinkt der Wert, ist die Änderung negativ.',
  tab:[['von … auf','absolut (€)','relativ (%)'],['50 auf 60','?10','?20'],['60 auf 45','?−15','?−25'],['200 auf 500','?300','?150']],gen:0,
@@ -2059,6 +2178,12 @@ const BANK=[
  fe:{0:[['7*x','„Um 7 mehr“ heißt plus 7, nicht mal 7.']],1:[['4-x','Die Reihenfolge ist wichtig: Von x wird 4 abgezogen.']],2:[['x+5','Fünffach heißt mal 5, nicht plus 5.']],3:[['3*x','Das ist das Dreifache.'],['x-3','Ein Drittel heißt: durch 3.']],4:[['2*(x-1)','Hier wird erst nach dem Verdoppeln 1 abgezogen, ohne Klammer.'],['1-2*x','Vom Doppelten wird 1 abgezogen.']]},
  hint:'Überleg zuerst mit x = 12. Einen Bruch tippst du mit /, zum Beispiel x/2.',
  lsg:'x + 7\nx − 4\n5x\n[[x | 3]]\n2x − 1'},
+{id:'m1-te1-text-k',typ:'tabelle',m:1,th:'Termrechnen',stufe:'basis',gk:'AG 1.2, AG 2.1',ti:'Vom Text zum Term',text:'Schreib als Term. Die Zahl heißt x.',
+ tab:[['Text','Term'],['um 7 mehr als x','?T:x:x+7'],['das Fünffache von x','?T:x:5*x'],['das Doppelte von x, vermindert um 1','?T:x:2*x-1']],
+ fb:['„Mehr als“ heißt addieren.','Fünffach heißt mal 5.','Zuerst verdoppeln, dann 1 abziehen.'],
+ fe:{0:[['7*x','„Um 7 mehr“ heißt plus 7, nicht mal 7.']],1:[['x+5','Fünffach heißt mal 5, nicht plus 5.']],2:[['2*(x-1)','Hier wird erst nach dem Verdoppeln 1 abgezogen, ohne Klammer.'],['1-2*x','Vom Doppelten wird 1 abgezogen.']]},
+ hint:'Überleg zuerst mit x = 12. Einen Bruch tippst du mit /, zum Beispiel x/2.',
+ lsg:'x + 7\n5x\n2x − 1'},
 {id:'m1-te1-taxi',typ:'teile',m:1,th:'Termrechnen',stufe:'basis',gk:'AG 2.1',ti:'Taxifahrt',
  text:'Eine Taxifahrt kostet 4 € Grundgebühr und dazu 2 € für jeden Kilometer.',teile:[
  {text:'Wie viel kosten 12 km (in €)? Schreib die ganze Zeile an: Rechnung = Ergebnis.',rech:['4+2*12','2*12+4','4+12*2','12*2+4'],rechM:'Schreib auch die ganze Rechnung mit den Zahlen aus der Angabe an.',f:'28',u:'',tol:0.0001,pkt:1,lsg:'4 + 2 · 12 = 28 €',err:[['24','Die Grundgebühr fehlt noch.'],['72','Die Grundgebühr zahlst du nur einmal. Mal kommt vor plus.']]},
@@ -2081,6 +2206,13 @@ const BANK=[
  fe:{0:[['7*x^2','x + x ist 2x, nicht x². Das x bleibt, wie es ist.'],['12*x','Zusammenzählen, nicht multiplizieren.']],1:[['9','Von 9x wird 1x abgezogen, es bleiben 8x.']],2:[['8*x+8','Vor 3x steht ein Minus.'],['2*x-4','Vor der 6 steht ein Plus.'],['10*x','2x und 8 sind nicht gleichartig.']],3:[['-5*x-4','−4x + x: Vor dem letzten x steht ein Plus.'],['-3*x+10','3 − 7 ist −4.'],['-3*x+4','3 − 7 ist −4, nicht 4.'],['3*x-4','−4 + 1 ist −3.']],4:[['3*x^2','x und x² sind verschiedene Arten. Zusammenfassen kannst du nur x + x.'],['x^4','Hier wird addiert, nicht multipliziert.'],['2*x^2','x + x = 2x, und x² bleibt extra.']]},
  hint:'Ordne zuerst: alle Teile mit x zusammen, alle Zahlen zusammen. Das Zeichen davor wandert mit.',
  lsg:'a) 7x\nb) 8x\nc) 5x − 3x + 2 + 6 = 2x + 8\nd) −4x + x + 3 − 7 = −3x − 4\ne) x² + 2x'},
+{id:'m1-te2-serie-k',typ:'tabelle',kurz:true,m:1,th:'Termrechnen',stufe:'basis',gk:'AG 2.1',ti:'Zusammenfassen',text:'Fasse so weit wie möglich zusammen. Hochzahlen tippst du mit ^, zum Beispiel x^2 für x².',
+ formel:true,
+ tab:[['a) 4x + 3x =','?T:x:7*x'],['b) 5x + 2 − 3x + 6 =','?T:x:2*x+8'],['c) x + x² + x =','?T:x:x^2+2*x']],
+ fb:['4 + 3 = 7, das x bleibt.','Zuerst die Teile mit x: 5x − 3x. Dann die Zahlen: 2 + 6.','x und x² sind verschiedene Arten.'],
+ fe:{0:[['7*x^2','x + x ist 2x, nicht x². Das x bleibt, wie es ist.'],['12*x','Zusammenzählen, nicht multiplizieren.']],1:[['8*x+8','Vor 3x steht ein Minus.'],['2*x-4','Vor der 6 steht ein Plus.'],['10*x','2x und 8 sind nicht gleichartig.']],2:[['3*x^2','x und x² sind verschiedene Arten. Zusammenfassen kannst du nur x + x.'],['x^4','Hier wird addiert, nicht multipliziert.'],['2*x^2','x + x = 2x, und x² bleibt extra.']]},
+ hint:'Ordne zuerst: alle Teile mit x zusammen, alle Zahlen zusammen. Das Zeichen davor wandert mit.',
+ lsg:'a) 7x\nb) 5x − 3x + 2 + 6 = 2x + 8\nc) x² + 2x'},
 {id:'m1-te2-probe',typ:'tabelle',m:1,th:'Termrechnen',stufe:'basis',gk:'AG 1.2',ti:'Probe durch Einsetzen',text:'Jemand schreibt 2x + 3 = 5x und hat mit x = 1 geprüft. Berechne beide Werte.',
  tab:[['x','2x + 3','5x'],['1','?5','?5'],['2','?7','?10'],['0','?3','?0']],gen:0,
  fb:['2 · 1 + 3','5 · 1','2 · 2 + 3','5 · 2','2 · 0 + 3','5 · 0'],
@@ -2103,6 +2235,13 @@ const BANK=[
  fe:{0:[['4*x+5','Auch die 5 wird mit 4 multipliziert.'],['24*x','4x und 20 sind nicht gleichartig.']],1:[['6*x-1','Auch die 1 wird mit 3 multipliziert.'],['5*x-3','3 · 2x = 6x: multiplizieren, nicht addieren.']],2:[['14-x','Auch die 4 wird abgezogen: 10 − x − 4.'],['6+x','x wird abgezogen.']],3:[['3*x-3','Das Minus dreht auch das zweite Zeichen um: −(−3) = +3.'],['7*x-3','2x wird abgezogen.']],4:[['-x-6','−2 · (−3) = +6.'],['-x-3','Auch die 3 wird multipliziert, und das Zeichen dreht sich um.'],['3*x-6','2x wird abgezogen.']]},
  hint:'Mach es in zwei Schritten: zuerst die Klammer auflösen, dann zusammenfassen.',
  lsg:'a) 4x + 20\nb) 6x − 3\nc) 10 − x − 4 = 6 − x\nd) 5x − 2x + 3 = 3x + 3\ne) x − 2x + 6 = 6 − x'},
+{id:'m1-te3-serie-k',typ:'tabelle',kurz:true,m:1,th:'Termrechnen',stufe:'basis',gk:'AG 2.1',ti:'Klammern auflösen',text:'Löse die Klammern auf und fasse zusammen.',
+ formel:true,
+ tab:[['a) 4 · (x + 5) =','?T:x:4*x+20'],['b) 10 − (x + 4) =','?T:x:6-x'],['c) x − 2 · (x − 3) =','?T:x:6-x']],
+ fb:['4 mal x und 4 mal 5','x und 4 werden abgezogen.','Zuerst 2 · (x − 3) = 2x − 6, dann abziehen.'],
+ fe:{0:[['4*x+5','Auch die 5 wird mit 4 multipliziert.'],['24*x','4x und 20 sind nicht gleichartig.']],1:[['14-x','Auch die 4 wird abgezogen: 10 − x − 4.'],['6+x','x wird abgezogen.']],2:[['-x-6','−2 · (−3) = +6.'],['-x-3','Auch die 3 wird multipliziert, und das Zeichen dreht sich um.'],['3*x-6','2x wird abgezogen.']]},
+ hint:'Mach es in zwei Schritten: zuerst die Klammer auflösen, dann zusammenfassen.',
+ lsg:'a) 4x + 20\nb) 10 − x − 4 = 6 − x\nc) x − 2x + 6 = 6 − x'},
 {id:'m1-te3-fehler',typ:'mc',m:1,th:'Termrechnen',stufe:'training',gk:'AG 2.1',ti:'Fünf Ergebnisse',text:'Fünf Personen haben den Term 20 − 2 · (x − 3) vereinfacht. Welches Ergebnis ist richtig?',
  opts:['26 − 2x','14 − 2x','18x − 54','23 − 2x','26 + 2x'],
  fb:['','−2 · (−3) ist +6, nicht −6.','20 − 2 wurde zuerst gerechnet. Mal kommt aber vor minus.','Auch die 3 wird mit 2 multipliziert.','−2 · x ist −2x.'],
@@ -2220,12 +2359,29 @@ const BANK=[
  fe:{0:[['19','Das Gegenteil von plus 7 ist minus 7.']],1:[['-8','Das Gegenteil von minus 6 ist plus 6: −2 + 6.'],['8','Rechts steht −2, nicht 2.']],2:[['36','6x heißt 6 mal x. Das Gegenteil ist durch 6.']],3:[['2','Das Gegenteil von durch 3 ist mal 3.'],['5/3','Das Gegenteil von durch 3 ist mal 3.']],4:[['8','Mach die Probe: −8 ist nicht 8.']]},
  hint:'Setz dein Ergebnis zur Probe in die Gleichung ein.',
  lsg:'a) x = 12 − 7 = 5\nb) x = −2 + 6 = 4\nc) x = 42 : 6 = 7\nd) x = 5 · 3 = 15\ne) x = −8'},
+{id:'m1-gl1-serie-k',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Ein Schritt genügt',text:'Löse die Gleichungen. Mach immer das Gegenteil von dem, was bei x steht.',
+ formel:true,
+ tab:[['a) x + 7 = 12','also x =','?5'],['b) [[x | 3]] = 5','also x =','?15'],['c) −x = 8','also x =','?−8']],
+ gen:0,
+ fb:['Auf beiden Seiten 7 subtrahieren.','Mit 3 multiplizieren.','−x = 8 heißt: Die Gegenzahl von x ist 8.'],
+ fe:{0:[['19','Das Gegenteil von plus 7 ist minus 7.']],1:[['2','Das Gegenteil von durch 3 ist mal 3.'],['5/3','Das Gegenteil von durch 3 ist mal 3.']],2:[['8','Mach die Probe: −8 ist nicht 8.']]},
+ hint:'Setz dein Ergebnis zur Probe in die Gleichung ein.',
+ lsg:'a) x = 12 − 7 = 5\nb) x = 5 · 3 = 15\nc) x = −8'},
 {id:'m1-gl1-geruest',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Lösen mit dem Strich',text:'Fülle die Lücken aus. Hinter dem Strich steht, was du auf beiden Seiten machst.',
  formel:true,fluss:true,tab:[['a) 4x + 3 = 31','| −','?3'],['4x =','?28','| :','?4'],['x =','?7'],['b) 5x − 8 = 2','| +','?8'],['5x =','?10','| :','?5'],['x =','?2']],gen:0,
  fb:['Bei 4x steht noch + 3.','31 − 3','Vor x steht 4.','28 : 4','Bei 5x steht noch − 8.','2 + 8','Vor x steht 5.','10 : 5'],
  fe:{0:[['31','Weg soll die 3, dann bleibt 4x allein.']],1:[['34','Auf beiden Seiten wird 3 subtrahiert: 31 − 3.']],3:[['24','4x heißt 4 mal x: Du musst dividieren.']],5:[['-6','Auf beiden Seiten wird 8 addiert: 2 + 8.']],7:[['5','5x heißt 5 mal x: 10 : 5.']]},
  hint:'Was steht bei x noch dabei? Mach das Gegenteil.',
  lsg:'4x + 3 = 31 | − 3\n4x = 28 | : 4\nx = 7\nProbe: 4 · 7 + 3 = 31 ✓\n5x − 8 = 2 | + 8\n5x = 10 | : 5\nx = 2\nProbe: 5 · 2 − 8 = 2 ✓'},
+{id:'m1-gl1-geruest-k',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Lösen mit dem Strich',text:'Fülle die Lücken aus. Hinter dem Strich steht, was du auf beiden Seiten machst.',
+ formel:true,
+ fluss:true,
+ tab:[['4x + 3 = 31','| −','?3'],['4x =','?28','| :','?4'],['x =','?7']],
+ gen:0,
+ fb:['Bei 4x steht noch + 3.','31 − 3','Vor x steht 4.','28 : 4'],
+ fe:{0:[['31','Weg soll die 3, dann bleibt 4x allein.']],1:[['34','Auf beiden Seiten wird 3 subtrahiert: 31 − 3.']],3:[['24','4x heißt 4 mal x: Du musst dividieren.']]},
+ hint:'Was steht bei x noch dabei? Mach das Gegenteil.',
+ lsg:'4x + 3 = 31 | − 3\n4x = 28 | : 4\nx = 7\nProbe: 4 · 7 + 3 = 31 ✓'},
 {id:'m1-gl1-kaffee',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Kaffee und Tasse',
  text:'Du kaufst 5 gleiche Packungen Kaffee und eine Tasse um 8 €. Zusammen zahlst du 43 €. Eine Packung Kaffee kostet x Euro.',teile:[
  {typ:'mc',text:'Welche Gleichung passt?',opts:['5x + 8 = 43','8x + 5 = 43','13x = 43','5 · (x + 8) = 43'],fb:['','Fünf Packungen, eine Tasse: Die 5 gehört zu x.','Die Tasse kostet nicht x Euro.','Du kaufst nur eine Tasse, nicht fünf.'],pkt:1,lsg:'5 Packungen kosten 5x, dazu kommen 8 €: 5x + 8 = 43'},
@@ -2383,6 +2539,12 @@ const BANK=[
  fe:{0:[['6-x','Von x wird 6 abgezogen, nicht umgekehrt.'],['x+6','Weniger heißt minus.']],1:[['x+3','Dreimal so viel heißt mal 3, nicht plus 3.'],['x/3','Die Lampe kostet mehr als das Buch.']],2:[['2*x','Das wäre doppelt so viel.'],['x-2','Halb so viel heißt durch 2.']],3:[['x+10','10 % sind nicht 10 €.'],['0.1*x','Das sind nur die 10 %, das Ganze fehlt.'],['x+0.1','10 % vom Preis sind 0,1x.']]},
  hint:'Überleg zuerst mit einem Buch um 20 €.',
  lsg:'Heft: x − 6\nLampe: 3x\nSpiel: [[x | 2]]\nTasche: 1,1x'},
+{id:'m1-tx1-terme-k',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 2.1, AG 2.2',ti:'Alles mit x ausdrücken',text:'Ein Buch kostet x Euro. Schreib die anderen Preise als Term mit x.',
+ tab:[['Preis in €','Term'],['Heft: um 6 € weniger als das Buch','?T:x:x-6'],['Lampe: dreimal so viel wie das Buch','?T:x:3*x'],['Tasche: um 10 % mehr als das Buch','?T:x:1.1*x§1,1x']],
+ fb:['Von x werden 6 abgezogen.','Dreimal so viel heißt mal 3.','Um 10 % mehr heißt mal 1,1.'],
+ fe:{0:[['6-x','Von x wird 6 abgezogen, nicht umgekehrt.'],['x+6','Weniger heißt minus.']],1:[['x+3','Dreimal so viel heißt mal 3, nicht plus 3.'],['x/3','Die Lampe kostet mehr als das Buch.']],2:[['x+10','10 % sind nicht 10 €.'],['0.1*x','Das sind nur die 10 %, das Ganze fehlt.'],['x+0.1','10 % vom Preis sind 0,1x.']]},
+ hint:'Überleg zuerst mit einem Buch um 20 €.',
+ lsg:'Heft: x − 6\nLampe: 3x\nTasche: 1,1x'},
 {id:'m1-tx1-kosten',typ:'tabelle',kurz:true,m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 2.2',ti:'Kosten aufteilen',text:'Mia, Paul und Zoe teilen sich 260 €. Paul zahlt doppelt so viel wie Mia. Zoe zahlt um 20 € mehr als Mia. Mia zahlt x Euro.',
  formel:true,fluss:true,tab:[['Paul:','?T:x:2*x','€'],['Zoe:','?T:x:x+20','€'],['Alle zusammen:','?T:x:4*x+20','= 260'],['4x =','?240'],['Mia: x =','?60','€'],['Paul:','?120','€'],['Zoe:','?80','€']],gen:0,
  fb:['doppelt so viel wie x','um 20 mehr als x','x + 2x + x + 20','260 − 20','240 : 4','2 · 60','60 + 20'],
@@ -2414,6 +2576,13 @@ const BANK=[
  fe:{0:[['20','Weg ist Geschwindigkeit mal Zeit.']],1:[['0.4','Zeit ist Weg durch Geschwindigkeit: 50 : 20.'],['1000','Hier musst du dividieren.']],2:[['320','Geschwindigkeit ist Weg durch Zeit.']],3:[['24','In einer halben Stunde schaffst du nur die Hälfte von 12 km.']]},
  hint:'60 km/h heißt: 60 km in jeder Stunde.',
  lsg:'60 · 3 = 180 km\n50 : 20 = 2,5 h\n160 : 2 = 80 km/h\n12 · 0,5 = 6 km'},
+{id:'m1-tx2-weg-k',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 2.1, AG 2.2',ti:'Weg, Zeit, Geschwindigkeit',text:'Berechne, was fehlt. Der Weg ist s = v · t.',
+ tab:[['v in km/h','t in h','s in km'],['60','3','?180'],['20','?2,5','50'],['?80','2','160']],
+ gen:0,
+ fb:['60 · 3','50 : 20','160 : 2'],
+ fe:{0:[['20','Weg ist Geschwindigkeit mal Zeit.']],1:[['0.4','Zeit ist Weg durch Geschwindigkeit: 50 : 20.'],['1000','Hier musst du dividieren.']],2:[['320','Geschwindigkeit ist Weg durch Zeit.']]},
+ hint:'60 km/h heißt: 60 km in jeder Stunde.',
+ lsg:'60 · 3 = 180 km\n50 : 20 = 2,5 h\n160 : 2 = 80 km/h'},
 {id:'m1-tx2-treffen',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'training',gk:'AG 2.2',ti:'Zwei Autos',text:'Zwei Städte sind 300 km voneinander entfernt. Zwei Autos starten gleichzeitig und fahren einander entgegen, eines mit 80 km/h, das andere mit 70 km/h. Sie treffen sich nach x Stunden.',
  formel:true,fluss:true,tab:[['Weg von Auto 1 in km:','?T:x:80*x'],['Weg von Auto 2 in km:','?T:x:70*x'],['Beide Wege zusammen:','?T:x:150*x','=','?300'],['x =','?2','h'],['Auto 1 ist dann','?160','km gefahren.']],gen:0,
  fb:['Geschwindigkeit mal Zeit','Geschwindigkeit mal Zeit','80x + 70x','die ganze Strecke in km','300 : 150','80 · 2'],
@@ -2549,6 +2718,14 @@ const BANK=[
  fe:{0:[['3','Zuerst kommt x, also wie weit nach rechts.']],1:[['1','Das ist x. y sagt, wie weit nach oben.']],2:[['2','Q liegt links von der y-Achse, x ist negativ.']],4:[['3','R liegt links von der y-Achse, x ist negativ.'],['-1','Das ist y.']],5:[['1','R liegt unter der x-Achse, y ist negativ.'],['-3','Das ist x.']],7:[['2','S liegt unter der x-Achse, y ist negativ.']]},
  hint:'Geh vom Ursprung aus zuerst nach rechts oder links, dann nach oben oder unten.',
  lsg:'P = (1 | 3)\nQ = (−2 | 2)\nR = (−3 | −1)\nS = (2 | −2)'},
+{id:'m1-wi1-punkte-k',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Punkte ablesen',text:'Lies die Koordinaten der Punkte ab.',
+ bild:'gm-koord2',
+ tab:[['Punkt','x','y'],['P','?1','?3'],['Q','?−2','?2'],['R','?−3','?−1']],
+ gen:0,
+ fb:['nach rechts: positiv','nach oben: positiv','nach links: negativ','nach oben: positiv','nach links: negativ','nach unten: negativ'],
+ fe:{0:[['3','Zuerst kommt x, also wie weit nach rechts.']],1:[['1','Das ist x. y sagt, wie weit nach oben.']],2:[['2','Q liegt links von der y-Achse, x ist negativ.']],4:[['3','R liegt links von der y-Achse, x ist negativ.'],['-1','Das ist y.']],5:[['1','R liegt unter der x-Achse, y ist negativ.'],['-3','Das ist x.']]},
+ hint:'Geh vom Ursprung aus zuerst nach rechts oder links, dann nach oben oder unten.',
+ lsg:'P = (1 | 3)\nQ = (−2 | 2)\nR = (−3 | −1)'},
 {id:'m1-wi1-art',typ:'zuord',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Spitz oder stumpf?',text:'Ordne den beiden Winkeln die passende Bezeichnung zu.',
  paare:[['85°','spitzer Winkel'],['150°','stumpfer Winkel']],extra:['rechter Winkel','gestreckter Winkel'],
  hint:'Vergleiche mit einem rechten Winkel, also 90°.',
@@ -2687,6 +2864,13 @@ const BANK=[
  fe:{0:[['7','Das sind erst zwei Seiten.'],['12','Das ist die Fläche.']],1:[['14','Das ist der Umfang.'],['7','Fläche ist Länge mal Breite.']],2:[['9','Das sind erst zwei Seiten.'],['14','Das ist die Fläche.']],3:[['18','Das ist der Umfang.']],4:[['25','Das ist die Fläche.'],['10','Das sind erst zwei Seiten.']],5:[['20','Das ist der Umfang.'],['10','5 · 5, nicht 5 + 5.']]},
  hint:'Umfang: einmal um das Rechteck herum. Fläche: Länge mal Breite.',
  lsg:'U = 14 m, A = 12 m²\nU = 18 m, A = 14 m²\nU = 20 m, A = 25 m²'},
+{id:'m1-fl1-zimmer-k',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Umfang und Fläche',text:'Berechne Umfang und Fläche der Rechtecke.',
+ tab:[['a','b','U in m','A in m²'],['4 m','3 m','?14','?12'],['5 m','5 m','?20','?25']],
+ gen:0,
+ fb:['4 + 3 + 4 + 3','4 · 3','4 · 5','5 · 5'],
+ fe:{0:[['7','Das sind erst zwei Seiten.'],['12','Das ist die Fläche.']],1:[['14','Das ist der Umfang.'],['7','Fläche ist Länge mal Breite.']],2:[['25','Das ist die Fläche.'],['10','Das sind erst zwei Seiten.']],3:[['20','Das ist der Umfang.'],['10','5 · 5, nicht 5 + 5.']]},
+ hint:'Umfang: einmal um das Rechteck herum. Fläche: Länge mal Breite.',
+ lsg:'U = 14 m, A = 12 m²\nU = 20 m, A = 25 m²'},
 {id:'m1-fl1-para',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Parallelogramm',text:'Berechne die Fläche des Parallelogramms (in cm²). Schreib die ganze Zeile an: Rechnung = Ergebnis.',bild:'fl-para',
  rech:['9*4','4*9'],rechM:'Schreib auch die Rechnung an: Seite mal Höhe.',f:'36',u:'',tol:0.0001,
  hint:'Welche Strecke steht normal auf der unteren Seite?',
@@ -2716,6 +2900,13 @@ const BANK=[
  fe:{0:[['245','Hier musst du dividieren.'],['28','Fläche ist Länge mal Breite, nicht plus.']],1:[['12','Halbieren musst du nur beim Dreieck.']],2:[['2','Beim Dreieck zuerst mal 2: 24 = 6 · h.']],3:[['20.25','a mal a ist 81, nicht 4 mal a.'],['40.5','a mal a ist 81, nicht 2 mal a.']]},
  hint:'Schreib die Formel an, setz ein und löse die Gleichung.',
  lsg:'35 = 7 · b, b = 5 m\n48 = 8 · h, h = 6 cm\n12 = [[6 · h | 2]], also 24 = 6 · h und h = 4 cm\n81 = a · a, a = 9 m'},
+{id:'m1-fl2-rueck-k',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1, AG 2.2',ti:'Seite oder Höhe gesucht',text:'Setz in die Formel ein und berechne, was fehlt.',
+ tab:[['Angabe','Wert'],['Rechteck: A = 35 m², a = 7 m, b in m','?5'],['Dreieck: A = 12 cm², c = 6 cm, h in cm','?4'],['Quadrat: A = 81 m², a in m','?9']],
+ gen:0,
+ fb:['35 : 7','12 · 2 = 24, dann durch 6','Welche Zahl mal sich selbst ist 81?'],
+ fe:{0:[['245','Hier musst du dividieren.'],['28','Fläche ist Länge mal Breite, nicht plus.']],1:[['2','Beim Dreieck zuerst mal 2: 24 = 6 · h.']],2:[['20.25','a mal a ist 81, nicht 4 mal a.'],['40.5','a mal a ist 81, nicht 2 mal a.']]},
+ hint:'Schreib die Formel an, setz ein und löse die Gleichung.',
+ lsg:'35 = 7 · b, b = 5 m\n12 = [[6 · h | 2]], also 24 = 6 · h und h = 4 cm\n81 = a · a, a = 9 m'},
 {id:'m1-fl2-boden',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1',ti:'Neuer Boden',
  text:'Ein Raum in L-Form bekommt einen neuen Boden. Alle Ecken sind rechte Winkel.',bild:'fl-l2',teile:[
  {text:'Wie groß ist der Raum (in m²)?',f:'34',u:'',tol:0.0001,pkt:1,lsg:'3 · 6 + 4 · 4 = 34 m²\noder 7 · 6 − 4 · 2 = 34 m²',err:[['42','Das ist das ganze Rechteck mit der fehlenden Ecke.'],['18','Es fehlt noch der rechte Teil.'],['26','Das ist der Umfang.']]},
@@ -2838,12 +3029,29 @@ const BANK=[
  fe:{0:[['6','Die Hochzahl ist nicht „mal 2“, sondern 3 · 3.']],1:[['8','2 · 2 · 2 · 2, nicht 2 · 4.']],2:[['15','5 · 5 · 5, nicht 5 · 3.']],3:[['40','10 · 10 · 10 · 10, nicht 10 · 4.'],['1000','Es sind vier Nullen.']],4:[['7','1 mal 1 bleibt immer 1.']]},
  hint:'Schreib die Potenz zuerst als Produkt an.',
  lsg:'3 · 3 = 9\n2 · 2 · 2 · 2 = 16\n5 · 5 · 5 = 125\n10 · 10 · 10 · 10 = 10 000\n1'},
+{id:'m2-pt1-werte-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Potenzen ausrechnen',text:'Berechne im Kopf.',
+ formel:true,
+ tab:[['a) 3² =','?9'],['b) 5³ =','?125'],['c) 10⁴ =','?10000']],
+ gen:0,
+ fb:['3 · 3','5 · 5 · 5','10 · 10 · 10 · 10'],
+ fe:{0:[['6','Die Hochzahl ist nicht „mal 2“, sondern 3 · 3.']],1:[['15','5 · 5 · 5, nicht 5 · 3.']],2:[['40','10 · 10 · 10 · 10, nicht 10 · 4.'],['1000','Es sind vier Nullen.']]},
+ hint:'Schreib die Potenz zuerst als Produkt an.',
+ lsg:'3 · 3 = 9\n5 · 5 · 5 = 125\n10 · 10 · 10 · 10 = 10 000'},
 {id:'m2-pt1-schreib',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Kurz anschreiben',text:'Welche Hochzahl fehlt?',
  formel:true,fluss:true,tab:[['a) 7 · 7 · 7 · 7 =','7','^','?4'],['b) x · x · x =','x','^','?3'],['c) 100 000 =','10','^','?5'],['d) 32 =','2','^','?5']],gen:0,
  fb:['vier Faktoren','drei Faktoren','fünf Nullen','2 · 2 · 2 · 2 · 2'],
  fe:{2:[['6','Zähl die Nullen, nicht die Ziffern.']],3:[['16','2 mal 16 ist 32. Gefragt ist aber, wie oft 2 als Faktor vorkommt.'],['4','2⁴ = 16']]},
  hint:'Zähl, wie oft der Faktor vorkommt.',
  lsg:'7⁴\nx³\n10⁵\n2⁵'},
+{id:'m2-pt1-schreib-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Kurz anschreiben',text:'Welche Hochzahl fehlt?',
+ formel:true,
+ fluss:true,
+ tab:[['a) 7 · 7 · 7 · 7 =','7','^','?4'],['b) x · x · x =','x','^','?3'],['c) 100 000 =','10','^','?5']],
+ gen:0,
+ fb:['vier Faktoren','drei Faktoren','fünf Nullen'],
+ fe:{2:[['6','Zähl die Nullen, nicht die Ziffern.']]},
+ hint:'Zähl, wie oft der Faktor vorkommt.',
+ lsg:'7⁴\nx³\n10⁵'},
 {id:'m2-pt1-minus',typ:'mc',n:2,m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Positiv oder negativ?',text:'Welche zwei Zahlen sind positiv?',
  opts:['(−3)²','(−1)¹⁰','−5²','(−2)³','−1⁴'],
  fb:['','','Ohne Klammer gehört das Minus nicht zur Basis: −(5 · 5) = −25.','Drei Minus: Eines bleibt übrig, (−2)³ = −8.','Ohne Klammer: −(1 · 1 · 1 · 1) = −1.'],
@@ -2856,18 +3064,44 @@ const BANK=[
  fe:{0:[['12','Beim Multiplizieren werden die Hochzahlen addiert.']],1:[['5','a allein ist a¹. Es kommt ein Faktor dazu.']],2:[['4','Beim Dividieren werden die Hochzahlen subtrahiert, nicht dividiert.'],['10','Beim Dividieren wird subtrahiert.']],3:[['7','Beim Dividieren wird subtrahiert.']],4:[['24','Beim Multiplizieren werden die Hochzahlen addiert.']]},
  hint:'Mal: Hochzahlen addieren. Durch: Hochzahlen subtrahieren.',
  lsg:'2⁷\na⁶\n5⁶\nx¹ = x\nb⁹'},
+{id:'m2-pt2-hoch-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Als eine Potenz schreiben',text:'Welche Hochzahl kommt heraus?',
+ formel:true,
+ fluss:true,
+ tab:[['a) 2³ · 2⁴ =','2','^','?7'],['b) a⁵ · a =','a','^','?6'],['c) [[x⁴ | x³]] =','x','^','?1']],
+ gen:0,
+ fb:['3 + 4','a ist a¹, also 5 + 1','4 − 3'],
+ fe:{0:[['12','Beim Multiplizieren werden die Hochzahlen addiert.']],1:[['5','a allein ist a¹. Es kommt ein Faktor dazu.']],2:[['7','Beim Dividieren wird subtrahiert.']]},
+ hint:'Mal: Hochzahlen addieren. Durch: Hochzahlen subtrahieren.',
+ lsg:'2⁷\na⁶\nx¹ = x'},
 {id:'m2-pt2-negativ',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Negative Hochzahlen als Bruch',text:'Schreib als Bruch oder als Zahl.',
  formel:true,tab:[['a) 2⁻² =','1','/','?4'],['b) 5⁻¹ =','1','/','?5'],['c) 3⁻² =','1','/','?9'],['d) 7⁰ =','?1'],['e) ([[1 | 2]])⁻¹ =','?2']],gen:0,
  fb:['2² = 4','5¹ = 5','3² = 9','hoch 0 ist immer 1','der Kehrwert von [[1 | 2]]'],
  fe:{0:[['-4','Das Minus in der Hochzahl macht die Zahl nicht negativ.'],['2','Im Nenner steht 2².']],2:[['6','3² = 3 · 3'],['-9','Das Minus in der Hochzahl macht die Zahl nicht negativ.']],3:[['0','Hoch 0 ist 1, nicht 0.'],['7','7¹ wäre 7.']],4:[['0.5','Hoch −1 heißt Kehrwert, also Zähler und Nenner tauschen.'],['-0.5','Das Minus in der Hochzahl macht die Zahl nicht negativ.']]},
  hint:'Das Minus in der Hochzahl heißt „1 durch“.',
  lsg:'2⁻² = [[1 | 2²]] = [[1 | 4]]\n5⁻¹ = [[1 | 5]]\n3⁻² = [[1 | 9]]\n7⁰ = 1\n([[1 | 2]])⁻¹ = [[2 | 1]] = 2'},
+{id:'m2-pt2-negativ-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Negative Hochzahlen als Bruch',text:'Schreib als Bruch oder als Zahl.',
+ formel:true,
+ tab:[['a) 2⁻² =','1','/','?4'],['b) 7⁰ =','?1'],['c) ([[1 | 2]])⁻¹ =','?2']],
+ gen:0,
+ fb:['2² = 4','hoch 0 ist immer 1','der Kehrwert von [[1 | 2]]'],
+ fe:{0:[['-4','Das Minus in der Hochzahl macht die Zahl nicht negativ.'],['2','Im Nenner steht 2².']],1:[['0','Hoch 0 ist 1, nicht 0.'],['7','7¹ wäre 7.']],2:[['0.5','Hoch −1 heißt Kehrwert, also Zähler und Nenner tauschen.'],['-0.5','Das Minus in der Hochzahl macht die Zahl nicht negativ.']]},
+ hint:'Das Minus in der Hochzahl heißt „1 durch“.',
+ lsg:'2⁻² = [[1 | 2²]] = [[1 | 4]]\n7⁰ = 1\n([[1 | 2]])⁻¹ = [[2 | 1]] = 2'},
 {id:'m2-pt2-reihe',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Unter null weiterrechnen',text:'Welche Hochzahl kommt heraus? Hier sind auch negative Hochzahlen dabei.',
  formel:true,fluss:true,tab:[['a) 2² : 2⁵ =','2','^','?−3'],['b) a³ · a⁻¹ =','a','^','?2'],['c) [[1 | x⁴]] =','x','^','?−4'],['d) 10⁻² · 10⁻³ =','10','^','?−5'],['e) [[y² | y⁻³]] =','y','^','?5']],gen:0,
  fb:['2 − 5','3 + (−1)','1 durch x⁴','−2 + (−3)','2 − (−3) = 2 + 3'],
  fe:{0:[['3','2 − 5 ist negativ.'],['7','Beim Dividieren wird subtrahiert.']],1:[['-3','Hochzahlen addieren: 3 + (−1).'],['4','3 + (−1) = 2']],2:[['4','x⁴ steht im Nenner. Oben geschrieben wird die Hochzahl negativ.']],3:[['6','Hochzahlen addieren: −2 + (−3).'],['-1','−2 + (−3) = −5'],['5','Beide Hochzahlen sind negativ.']],4:[['-1','2 − (−3) = 2 + 3']]},
  hint:'Die Regeln gelten auch für negative Hochzahlen.',
  lsg:'2 − 5 = −3\n3 − 1 = 2\nx⁻⁴\n−2 − 3 = −5\n2 − (−3) = 5'},
+{id:'m2-pt2-reihe-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Unter null weiterrechnen',text:'Welche Hochzahl kommt heraus? Hier sind auch negative Hochzahlen dabei.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 2² : 2⁵ =','2','^','?−3'],['b) [[1 | x⁴]] =','x','^','?−4'],['c) [[y² | y⁻³]] =','y','^','?5']],
+ gen:0,
+ fb:['2 − 5','1 durch x⁴','2 − (−3) = 2 + 3'],
+ fe:{0:[['3','2 − 5 ist negativ.'],['7','Beim Dividieren wird subtrahiert.']],1:[['4','x⁴ steht im Nenner. Oben geschrieben wird die Hochzahl negativ.']],2:[['-1','2 − (−3) = 2 + 3']]},
+ hint:'Die Regeln gelten auch für negative Hochzahlen.',
+ lsg:'2 − 5 = −3\nx⁻⁴\n2 − (−3) = 5'},
 {id:'m2-pt2-fehler',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Wer hat recht?',text:'Fünf Leute vereinfachen. Wer hat recht?',
  opts:['Eva: x³ · x³ = x⁶','Ali: x³ · x³ = x⁹','Mia: x³ + x³ = x⁶','Tom: x³ · x³ = 2x³','Ben: x³ + x² = x⁵'],
  fb:['','Hochzahlen addieren: 3 + 3 = 6.','x³ + x³ sind zwei gleiche Dinge, also 2x³.','2x³ ist x³ + x³, nicht x³ · x³.','Bei plus gibt es keine Regel für die Hochzahlen. Mit x = 2: 8 + 4 = 12, aber 2⁵ = 32.'],
@@ -2880,12 +3114,30 @@ const BANK=[
  fe:{0:[['-12','Minus mal minus ist plus.'],['-7','Potenz einer Potenz: Hochzahlen multiplizieren.']],1:[['10','Plus mal minus ist minus.'],['3','Potenz einer Potenz: Hochzahlen multiplizieren.']],2:[['8','Minus mal plus ist minus.'],['2','Potenz einer Potenz: Hochzahlen multiplizieren.']],3:[['-3','Minus mal minus ist plus.'],['-4','Potenz einer Potenz: Hochzahlen multiplizieren.']]},
  hint:'Multipliziere die beiden Hochzahlen. Minus mal minus ist plus.',
  lsg:'(−4) · (−3) = 12, also a¹²\n5 · (−2) = −10, also x⁻¹⁰\n(−2) · 4 = −8, also b⁻⁸\n(−1) · (−3) = 3, also 2³ = 8'},
+{id:'m2-pt3-vorzeichen-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Potenz einer Potenz mit Minus',text:'Welche Hochzahl kommt heraus? Achte auf das Vorzeichen.',
+ formel:true,
+ fluss:true,
+ tab:[['a) (a⁻⁴)⁻³ =','a','^','?12'],['b) (x⁵)⁻² =','x','^','?−10'],['c) (2⁻¹)⁻³ =','2','^','?3']],
+ gen:0,
+ fb:['(−4) · (−3)','5 · (−2)','(−1) · (−3)'],
+ fe:{0:[['-12','Minus mal minus ist plus.'],['-7','Potenz einer Potenz: Hochzahlen multiplizieren.']],1:[['10','Plus mal minus ist minus.'],['3','Potenz einer Potenz: Hochzahlen multiplizieren.']],2:[['-3','Minus mal minus ist plus.'],['-4','Potenz einer Potenz: Hochzahlen multiplizieren.']]},
+ hint:'Multipliziere die beiden Hochzahlen. Minus mal minus ist plus.',
+ lsg:'(−4) · (−3) = 12, also a¹²\n5 · (−2) = −10, also x⁻¹⁰\n(−1) · (−3) = 3, also 2³ = 8'},
 {id:'m2-pt3-geruest',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Zwei Schritte',text:'Rechne Schritt für Schritt.',
  formel:true,fluss:true,tab:[['a) [[a⁶ · a² | a⁵]] =','a','^','?8',': a⁵','=','a','^','?3'],['b) (x³)² · x =','x','^','?6','· x','=','x','^','?7'],['c) (2⁴)² : 2⁵ =','2','^','?8',': 2⁵','=','2','^','?3']],gen:0,
  fb:['6 + 2','8 − 5','3 · 2','6 + 1','4 · 2','8 − 5'],
  fe:{0:[['12','Beim Multiplizieren werden die Hochzahlen addiert.']],1:[['13','Beim Dividieren wird subtrahiert.']],2:[['5','Potenz einer Potenz: Hochzahlen multiplizieren.'],['9','3 · 2, nicht 3².']],3:[['6','x allein ist x¹.']],4:[['6','Potenz einer Potenz: Hochzahlen multiplizieren.'],['16','4 · 2, nicht 4².']],5:[['13','Beim Dividieren wird subtrahiert.']]},
  hint:'Zuerst oben oder in der Klammer zusammenfassen.',
  lsg:'a⁸ : a⁵ = a³\nx⁶ · x = x⁷\n2⁸ : 2⁵ = 2³'},
+{id:'m2-pt3-geruest-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Zwei Schritte',text:'Rechne Schritt für Schritt.',
+ formel:true,
+ fluss:true,
+ tab:[['a) [[a⁶ · a² | a⁵]] =','a','^','?8',': a⁵','=','a','^','?3'],['b) (x³)² · x =','x','^','?6','· x','=','x','^','?7']],
+ gen:0,
+ fb:['6 + 2','8 − 5','3 · 2','6 + 1'],
+ fe:{0:[['12','Beim Multiplizieren werden die Hochzahlen addiert.']],1:[['13','Beim Dividieren wird subtrahiert.']],2:[['5','Potenz einer Potenz: Hochzahlen multiplizieren.'],['9','3 · 2, nicht 3².']],3:[['6','x allein ist x¹.']]},
+ hint:'Zuerst oben oder in der Klammer zusammenfassen.',
+ lsg:'a⁸ : a⁵ = a³\nx⁶ · x = x⁷'},
 {id:'m2-pt3-kehrwert',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Bruch mit negativer Hochzahl',text:'Bilde zuerst den Kehrwert, dann rechne aus.',
  formel:true,fluss:true,tab:[['a) ([[2 | 5]])⁻² = (','?5','/','?2',')² =','?25','/','?4'],['b) ([[1 | 3]])⁻² =','?3','² =','?9'],['c) ([[3 | x]])⁻² = (','x','/','?3',')² =','x²','/','?9']],gen:0,
  fb:['Zähler und Nenner tauschen','Zähler und Nenner tauschen','5² = 25','2² = 4','der Kehrwert von [[1 | 3]] ist 3','3² = 9','Zähler und Nenner tauschen','3² = 9'],
@@ -2897,6 +3149,14 @@ const BANK=[
  fb:['5x · 5x','2x · 2x · 2x','(−3x) · (−3x)','2³ = 8 und (x²)³ = x⁶'],
  hint:'Schreib die Klammer so oft als Faktor an, wie die Hochzahl sagt.',
  lsg:'25x²\n8x³\n9x²\n8x⁶'},
+{id:'m2-pt3-klammer-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Klammern auflösen',text:'Löse die Klammer auf. Tippe zum Beispiel 4x^2 für 4x².',
+ formel:true,
+ kurz:true,
+ tab:[['a) (5x)² =','?T:x:25*x^2§25x²'],['b) (2x)³ =','?T:x:8*x^3§8x³'],['c) (2x²)³ =','?T:x:8*x^6§8x⁶']],
+ gen:0,
+ fb:['5x · 5x','2x · 2x · 2x','2³ = 8 und (x²)³ = x⁶'],
+ hint:'Schreib die Klammer so oft als Faktor an, wie die Hochzahl sagt.',
+ lsg:'25x²\n8x³\n8x⁶'},
 {id:'m2-pt3-zuord',typ:'zuord',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Gleichwertige Terme',text:'Ordne den beiden Termen einen gleichwertigen Term zu.',
  paare:[['(a²)⁻³','[[1 | a⁶]]'],['a² · a⁻³','[[1 | a]]']],extra:['−a⁶','a⁵'],
  hint:'Bestimm zuerst die Hochzahl.',
@@ -2992,18 +3252,44 @@ const BANK=[
  fe:{0:[['5','Zähl nur die Nullen.']],1:[['5','1 000 000 hat sechs Nullen.'],['9','10⁹ ist eine Milliarde.']],2:[['12','10¹² ist eine Billion.'],['6','10⁶ ist eine Million.']],3:[['2','10² = 100. Bei Zahlen unter 1 ist die Hochzahl negativ.'],['-1','10⁻¹ = 0,1']],4:[['-4','Die 1 steht an der fünften Stelle nach dem Komma.'],['5','Bei Zahlen unter 1 ist die Hochzahl negativ.']]},
  hint:'Große Zahlen: Nullen zählen. Kleine Zahlen: Stelle nach dem Komma zählen.',
  lsg:'10⁴\n10⁶\n10⁹\n10⁻²\n10⁻⁵'},
+{id:'m2-zp1-potenz-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Als Zehnerpotenz',text:'Welche Hochzahl fehlt?',
+ formel:true,
+ fluss:true,
+ tab:[['a) 10 000 =','10','^','?4'],['b) eine Milliarde =','10','^','?9'],['c) 0,01 =','10','^','?−2']],
+ gen:0,
+ fb:['vier Nullen','neun Nullen','zweite Stelle nach dem Komma'],
+ fe:{0:[['5','Zähl nur die Nullen.']],1:[['12','10¹² ist eine Billion.'],['6','10⁶ ist eine Million.']],2:[['2','10² = 100. Bei Zahlen unter 1 ist die Hochzahl negativ.'],['-1','10⁻¹ = 0,1']]},
+ hint:'Große Zahlen: Nullen zählen. Kleine Zahlen: Stelle nach dem Komma zählen.',
+ lsg:'10⁴\n10⁹\n10⁻²'},
 {id:'m2-zp1-gleit',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Gleitkommadarstellung',text:'Schreib in normalisierter Gleitkommadarstellung. Vor dem Komma steht genau eine Ziffer.',
  formel:true,fluss:true,tab:[['a) 52 000 =','?5,2','· 10','^','?4'],['b) 700 000 =','?7','· 10','^','?5'],['c) 0,0036 =','?3,6','· 10','^','?−3'],['d) 0,00008 =','?8','· 10','^','?−5']],gen:0,
  fb:['eine Ziffer vor dem Komma','Komma 4 Stellen','eine Ziffer vor dem Komma','Komma 5 Stellen','eine Ziffer vor dem Komma','Komma 3 Stellen nach rechts','eine Ziffer vor dem Komma','Komma 5 Stellen nach rechts'],
  fe:{0:[['52','Vor dem Komma darf nur eine Ziffer stehen.']],1:[['3','Zähl, wie viele Stellen das Komma wandert, nicht nur die Nullen.']],2:[['70','Vor dem Komma darf nur eine Ziffer stehen.']],3:[['4','Zähl die Stellen noch einmal.']],4:[['36','Vor dem Komma darf nur eine Ziffer stehen.'],['0.36','Vor dem Komma darf nicht 0 stehen.']],5:[['3','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-2','Das Komma wandert bis hinter die 3.'],['-4','Das Komma wandert nur bis hinter die 3.']],7:[['5','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-4','Zähl bis hinter die 8.']]},
  hint:'Schieb das Komma, bis genau eine Ziffer davor steht. Zähl die Stellen.',
  lsg:'5,2 · 10⁴\n7 · 10⁵\n3,6 · 10⁻³\n8 · 10⁻⁵'},
+{id:'m2-zp1-gleit-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Gleitkommadarstellung',text:'Schreib in normalisierter Gleitkommadarstellung. Vor dem Komma steht genau eine Ziffer.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 52 000 =','?5,2','· 10','^','?4'],['b) 0,0036 =','?3,6','· 10','^','?−3'],['c) 0,00008 =','?8','· 10','^','?−5']],
+ gen:0,
+ fb:['eine Ziffer vor dem Komma','Komma 4 Stellen','eine Ziffer vor dem Komma','Komma 3 Stellen nach rechts','eine Ziffer vor dem Komma','Komma 5 Stellen nach rechts'],
+ fe:{0:[['52','Vor dem Komma darf nur eine Ziffer stehen.']],1:[['3','Zähl, wie viele Stellen das Komma wandert, nicht nur die Nullen.']],2:[['36','Vor dem Komma darf nur eine Ziffer stehen.'],['0.36','Vor dem Komma darf nicht 0 stehen.']],3:[['3','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-2','Das Komma wandert bis hinter die 3.'],['-4','Das Komma wandert nur bis hinter die 3.']],5:[['5','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-4','Zähl bis hinter die 8.']]},
+ hint:'Schieb das Komma, bis genau eine Ziffer davor steht. Zähl die Stellen.',
+ lsg:'5,2 · 10⁴\n3,6 · 10⁻³\n8 · 10⁻⁵'},
 {id:'m2-zp1-zurueck',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wieder ausschreiben',text:'Schreib ohne Zehnerpotenz.',
  formel:true,tab:[['a) 3 · 10⁴ =','?30000'],['b) 2,5 · 10³ =','?2500'],['c) 6 · 10⁻² =','?0,06'],['d) 1,4 · 10⁻³ =','?0,0014']],gen:0,
  fb:['3 · 10 000','Komma 3 Stellen nach rechts','6 · 0,01','Komma 3 Stellen nach links'],
  fe:{0:[['3000','10⁴ hat vier Nullen.'],['300000','10⁴ hat vier Nullen.']],1:[['25000','Das Komma wandert 3 Stellen, nicht die Nullen anhängen.'],['250','Das Komma wandert 3 Stellen.']],2:[['0.006','10⁻² = 0,01'],['600','Negative Hochzahl: Die Zahl wird klein.'],['-600','Negative Hochzahl heißt nicht negative Zahl.']],3:[['0.014','Das Komma wandert 3 Stellen.'],['0.00014','Das Komma wandert 3 Stellen.'],['1400','Negative Hochzahl: Die Zahl wird klein.']]},
  hint:'Positive Hochzahl: Komma nach rechts. Negative Hochzahl: Komma nach links.',
  lsg:'30 000\n2 500\n0,06\n0,0014'},
+{id:'m2-zp1-zurueck-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wieder ausschreiben',text:'Schreib ohne Zehnerpotenz.',
+ formel:true,
+ tab:[['a) 3 · 10⁴ =','?30000'],['b) 2,5 · 10³ =','?2500'],['c) 1,4 · 10⁻³ =','?0,0014']],
+ gen:0,
+ fb:['3 · 10 000','Komma 3 Stellen nach rechts','Komma 3 Stellen nach links'],
+ fe:{0:[['3000','10⁴ hat vier Nullen.'],['300000','10⁴ hat vier Nullen.']],1:[['25000','Das Komma wandert 3 Stellen, nicht die Nullen anhängen.'],['250','Das Komma wandert 3 Stellen.']],2:[['0.014','Das Komma wandert 3 Stellen.'],['0.00014','Das Komma wandert 3 Stellen.'],['1400','Negative Hochzahl: Die Zahl wird klein.']]},
+ hint:'Positive Hochzahl: Komma nach rechts. Negative Hochzahl: Komma nach links.',
+ lsg:'30 000\n2 500\n0,0014'},
 {id:'m2-zp1-richtig',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Welche ist normalisiert?',text:'Welche Schreibweise ist die normalisierte Gleitkommadarstellung von 0,000 27?',
  opts:['2,7 · 10⁻⁴','27 · 10⁻⁵','0,27 · 10⁻³','2,7 · 10⁴','2,7 · 10⁻³'],
  fb:['','Der Wert stimmt, aber vor dem Komma stehen zwei Ziffern.','Der Wert stimmt, aber vor dem Komma steht 0.','Das ist 27 000.','Das ist 0,0027.'],
@@ -3016,12 +3302,29 @@ const BANK=[
  fe:{0:[['6','Die Zahlen werden multipliziert.']],1:[['15','Hochzahlen addieren.']],3:[['4','Beim Dividieren werden die Hochzahlen subtrahiert, nicht dividiert.'],['10','Beim Dividieren wird subtrahiert.']],5:[['10','−4 + 6 = 2'],['-10','−4 + 6 = 2']],6:[['30','Vor dem Komma darf nur eine Ziffer stehen.']],7:[['6','Aus 30 wird 3 · 10¹, also kommt noch 1 dazu.'],['8','Hochzahlen addieren.']]},
  hint:'Zahlen und Zehnerpotenzen getrennt rechnen.',
  lsg:'8 · 10⁸\n3 · 10⁶\n6 · 10²\n30 · 10⁶ = 3 · 10⁷'},
+{id:'m2-zp2-rechnen-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Rechnen ohne Nullen',text:'Rechne im Kopf und gib das Ergebnis in normalisierter Gleitkommadarstellung an.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 2 · 10³ · 4 · 10⁵ =','?8','· 10','^','?8'],['b) [[9 · 10⁸ | 3 · 10²]] =','?3','· 10','^','?6'],['c) 5 · 10⁴ · 6 · 10² =','?3','· 10','^','?7']],
+ gen:0,
+ fb:['2 · 4','3 + 5','9 : 3','8 − 2','30 = 3 · 10¹','4 + 2 + 1'],
+ fe:{0:[['6','Die Zahlen werden multipliziert.']],1:[['15','Hochzahlen addieren.']],3:[['4','Beim Dividieren werden die Hochzahlen subtrahiert, nicht dividiert.'],['10','Beim Dividieren wird subtrahiert.']],4:[['30','Vor dem Komma darf nur eine Ziffer stehen.']],5:[['6','Aus 30 wird 3 · 10¹, also kommt noch 1 dazu.'],['8','Hochzahlen addieren.']]},
+ hint:'Zahlen und Zehnerpotenzen getrennt rechnen.',
+ lsg:'8 · 10⁸\n3 · 10⁶\n30 · 10⁶ = 3 · 10⁷'},
 {id:'m2-zp2-vorsilben',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Vorsilben umrechnen',text:'Rechne um.',
  formel:true,tab:[['a) 4 km =','?4000','m'],['b) 2,5 kg =','?2500','g'],['c) 7 mm =','?0,007','m'],['d) 3 MW =','?3000','kW'],['e) 500 μm =','?0,5','mm'],['f) x km =','?T:x:1000*x','m']],gen:0,
  fb:['Kilo heißt 10³','Kilo heißt 10³','Milli heißt 10⁻³','Mega ist 1 000-mal Kilo','1 mm = 1 000 μm','Rechne wie bei 4 km, nur mit x statt 4.'],
  fe:{0:[['400','Kilo heißt tausend.']],1:[['250','Kilo heißt tausend.'],['25000','Kilo heißt tausend.']],2:[['0.07','Milli heißt Tausendstel.'],['7000','Milli heißt Tausendstel, die Zahl wird kleiner.']],3:[['3000000','Das sind Watt. Gefragt sind Kilowatt.'],['0.003','1 MW ist mehr als 1 kW.']],4:[['500000','Mikro ist kleiner als Milli: 1 mm = 1 000 μm.'],['5','1 mm = 1 000 μm']],5:[['1000','Das x fehlt noch: 4 km sind 4 · 1 000 m, also sind x km …'],['x/1000','Ein Kilometer ist länger als ein Meter, es werden mehr Meter.']]},
  hint:'Von Mega zu Kilo, von Kilo zur Grundeinheit, von dort zu Milli und Mikro ist es jeweils der Faktor 1 000.',
  lsg:'4 000 m\n2 500 g\n0,007 m\n3 000 kW\n0,5 mm\n1 000 · x m, denn 4 km sind 4 · 1 000 m'},
+{id:'m2-zp2-vorsilben-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Vorsilben umrechnen',text:'Rechne um.',
+ formel:true,
+ tab:[['a) 4 km =','?4000','m'],['b) 7 mm =','?0,007','m'],['c) 500 μm =','?0,5','mm'],['d) x km =','?T:x:1000*x','m']],
+ gen:0,
+ fb:['Kilo heißt 10³','Milli heißt 10⁻³','1 mm = 1 000 μm','Rechne wie bei 4 km, nur mit x statt 4.'],
+ fe:{0:[['400','Kilo heißt tausend.']],1:[['0.07','Milli heißt Tausendstel.'],['7000','Milli heißt Tausendstel, die Zahl wird kleiner.']],2:[['500000','Mikro ist kleiner als Milli: 1 mm = 1 000 μm.'],['5','1 mm = 1 000 μm']],3:[['1000','Das x fehlt noch: 4 km sind 4 · 1 000 m, also sind x km …'],['x/1000','Ein Kilometer ist länger als ein Meter, es werden mehr Meter.']]},
+ hint:'Von Mega zu Kilo, von Kilo zur Grundeinheit, von dort zu Milli und Mikro ist es jeweils der Faktor 1 000.',
+ lsg:'4 000 m\n0,007 m\n0,5 mm\n1 000 · x m, denn 4 km sind 4 · 1 000 m'},
 {id:'m2-zp2-daten',typ:'teile',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Datenvolumen',
  text:'Ein Handytarif enthält 20 GB Daten im Monat. Eine Stunde Musik hören braucht 50 MB. (1 GB = 10⁹ Byte, 1 MB = 10⁶ Byte)',teile:[
  {typ:'mc',text:'Wie viel sind 20 GB in Byte?',opts:['2 · 10¹⁰','2 · 10⁹','20 · 10⁶','2 · 10⁸'],fb:['','20 = 2 · 10¹, also kommt bei der Hochzahl 1 dazu.','10⁶ gehört zu Mega.','20 = 2 · 10¹, die Hochzahl wird größer.'],pkt:1,lsg:'20 · 10⁹ = 2 · 10¹⁰'},
@@ -3039,12 +3342,28 @@ const BANK=[
  fe:{0:[['30','Bei Flächen ist der Faktor 100, nicht 10.']],1:[['200','1 m² = 100 cm · 100 cm'],['2000','1 m² = 100 cm · 100 cm']],2:[['45','Bei Flächen ist der Faktor 100, nicht 10.'],['45000','m² ist größer als dm², also wird die Zahl kleiner.']],3:[['500','500 wären 5 Ar.'],['5000','1 Hektar = 100 m · 100 m']],4:[['20','1 km² = 100 Hektar'],['2000','1 km² = 100 Hektar']]},
  hint:'Bei Flächen ist jeder Schritt der Faktor 100.',
  lsg:'300 dm²\n20 000 cm²\n4,5 m²\n50 000 m²\n200 Hektar'},
+{id:'m2-zp3-flaeche-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Flächen umrechnen',text:'Rechne um.',
+ formel:true,
+ tab:[['a) 3 m² =','?300','dm²'],['b) 450 dm² =','?4,5','m²'],['c) 5 Hektar =','?50000','m²']],
+ gen:0,
+ fb:['3 · 100','450 : 100','5 · 10 000'],
+ fe:{0:[['30','Bei Flächen ist der Faktor 100, nicht 10.']],1:[['45','Bei Flächen ist der Faktor 100, nicht 10.'],['45000','m² ist größer als dm², also wird die Zahl kleiner.']],2:[['500','500 wären 5 Ar.'],['5000','1 Hektar = 100 m · 100 m']]},
+ hint:'Bei Flächen ist jeder Schritt der Faktor 100.',
+ lsg:'300 dm²\n4,5 m²\n50 000 m²'},
 {id:'m2-zp3-raum',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Rauminhalte umrechnen',text:'Rechne um.',
  formel:true,tab:[['a) 2 m³ =','?2000','dm³'],['b) 0,5 m³ =','?500','Liter'],['c) 330 ml =','?0,33','Liter'],['d) 4 dm³ =','?4000','cm³'],['e) 7 500 Liter =','?7,5','m³']],gen:0,
  fb:['2 · 1 000','1 m³ = 1 000 Liter','330 : 1 000','4 · 1 000','7 500 : 1 000'],
  fe:{0:[['200','Bei Rauminhalten ist der Faktor 1 000.'],['20','Bei Rauminhalten ist der Faktor 1 000.']],1:[['50','1 m³ = 1 000 Liter'],['5','1 m³ = 1 000 Liter']],2:[['3.3','1 Liter = 1 000 ml']],3:[['400','Bei Rauminhalten ist der Faktor 1 000.'],['40','Bei Rauminhalten ist der Faktor 1 000.']],4:[['75','1 m³ = 1 000 Liter']]},
  hint:'1 Liter = 1 dm³ und 1 ml = 1 cm³',
  lsg:'2 000 dm³\n500 Liter\n0,33 Liter\n4 000 cm³\n7,5 m³'},
+{id:'m2-zp3-raum-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Rauminhalte umrechnen',text:'Rechne um.',
+ formel:true,
+ tab:[['a) 2 m³ =','?2000','dm³'],['b) 0,5 m³ =','?500','Liter'],['c) 330 ml =','?0,33','Liter']],
+ gen:0,
+ fb:['2 · 1 000','1 m³ = 1 000 Liter','330 : 1 000'],
+ fe:{0:[['200','Bei Rauminhalten ist der Faktor 1 000.'],['20','Bei Rauminhalten ist der Faktor 1 000.']],1:[['50','1 m³ = 1 000 Liter'],['5','1 m³ = 1 000 Liter']],2:[['3.3','1 Liter = 1 000 ml']]},
+ hint:'1 Liter = 1 dm³ und 1 ml = 1 cm³',
+ lsg:'2 000 dm³\n500 Liter\n0,33 Liter'},
 {id:'m2-zp3-aussagen',typ:'mc',n:2,m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Welche Umrechnungen stimmen?',text:'Welche zwei Umrechnungen sind richtig?',
  opts:['1 cm² = 10⁻⁴ m²','1 Liter = 10⁻³ m³','1 m² = 10² cm²','1 cm³ = 10⁻² m³','1 km² = 10³ m²'],
  fb:['','','1 m² = 100 cm · 100 cm = 10⁴ cm²','1 cm³ = (10⁻² m)³ = 10⁻⁶ m³','1 km² = (10³ m)² = 10⁶ m²'],
@@ -3135,11 +3454,27 @@ const BANK=[
  fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']],6:[['x^4','x⁴ · x⁴ = x⁸, das ist zu viel.'],['x^2','x² · x² = x⁴, das ist zu wenig.'],['x^6','Die Wurzel fehlt noch.']]},
  hint:'Such die Zahl oder den Term, der mit sich selbst multipliziert das Gegebene ergibt.',
  lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²\nx³, denn x³ · x³ = x⁶'},
+{id:'m2-wu1-werte-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei d) ist x positiv.',
+ formel:true,
+ tab:[['a) √49 =','?7'],['b) √0,09 =','?0,3'],['c) √([[16 | 25]]) =','?0,8'],['d) √(x⁶) =','?T:x:x^3']],
+ gen:0,
+ fb:['7 · 7 = 49','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','x³ · x³ = x⁶, denn beim Multiplizieren addiert man die Hochzahlen: 3 + 3 = 6.'],
+ fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],2:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],3:[['x^4','x⁴ · x⁴ = x⁸, das ist zu viel.'],['x^2','x² · x² = x⁴, das ist zu wenig.'],['x^6','Die Wurzel fehlt noch.']]},
+ hint:'Such die Zahl oder den Term, der mit sich selbst multipliziert das Gegebene ergibt.',
+ lsg:'7\n0,3\n[[4 | 5]] = 0,8\nx³, denn x³ · x³ = x⁶'},
 {id:'m2-wu1-zwischen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dazwischen',text:'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?',
  formel:true,fluss:true,tab:[['a)','?3','< √10 <','?4'],['b)','?5','< √30 <','?6'],['c)','?9','< √90 <','?10']],gen:0,
  fb:['3 · 3 = 9','4 · 4 = 16','5 · 5 = 25','6 · 6 = 36','9 · 9 = 81','10 · 10 = 100'],
  hint:'Such die Quadratzahlen links und rechts von der Zahl unter der Wurzel.',
  lsg:'9 < 10 < 16, also 3 < √10 < 4\n25 < 30 < 36, also 5 < √30 < 6\n81 < 90 < 100, also 9 < √90 < 10'},
+{id:'m2-wu1-zwischen-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dazwischen',text:'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?',
+ formel:true,
+ fluss:true,
+ tab:[['a)','?3','< √10 <','?4'],['b)','?9','< √90 <','?10']],
+ gen:0,
+ fb:['3 · 3 = 9','4 · 4 = 16','9 · 9 = 81','10 · 10 = 100'],
+ hint:'Such die Quadratzahlen links und rechts von der Zahl unter der Wurzel.',
+ lsg:'9 < 10 < 16, also 3 < √10 < 4\n81 < 90 < 100, also 9 < √90 < 10'},
 {id:'m2-wu1-regeln',typ:'mc',n:2,m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Richtig gerechnet?',text:'Welche zwei Rechnungen sind richtig?',
  opts:['√2 · √8 = 4','[[√50 | √2]] = 5','√(9 + 16) = 7','√36 = 18','√5 + √5 = √10'],
  fb:['','','√(9 + 16) = √25 = 5','6 · 6 = 36, also √36 = 6. Halbieren ist etwas anderes.','√5 + √5 = 2 · √5 ≈ 4,5, aber √10 ≈ 3,2.'],
@@ -3152,12 +3487,29 @@ const BANK=[
  fe:{0:[['8','8 · 8 = 64 ist die Quadratwurzel. Gesucht ist die dritte Wurzel.']],2:[['9','9 · 9 = 81 ist die Quadratwurzel.']],3:[['6.4','32 : 5 ist etwas anderes.']]},
  hint:'Probier kleine Zahlen: 2 · 2 · 2 = 8, 3 · 3 · 3 = 27 und so weiter.',
  lsg:'4\n5\n3\n2\n1'},
+{id:'m2-wu2-nte-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dritte und vierte Wurzel',text:'Berechne im Kopf.',
+ formel:true,
+ tab:[['a) ³√64 =','?4'],['b) ⁴√81 =','?3'],['c) ⁵√32 =','?2']],
+ gen:0,
+ fb:['4 · 4 · 4 = 64','3 · 3 · 3 · 3 = 81','2 · 2 · 2 · 2 · 2 = 32'],
+ fe:{0:[['8','8 · 8 = 64 ist die Quadratwurzel. Gesucht ist die dritte Wurzel.']],1:[['9','9 · 9 = 81 ist die Quadratwurzel.']],2:[['6.4','32 : 5 ist etwas anderes.']]},
+ hint:'Probier kleine Zahlen: 2 · 2 · 2 = 8, 3 · 3 · 3 = 27 und so weiter.',
+ lsg:'4\n3\n2'},
 {id:'m2-wu2-hoch',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Zuerst die Wurzel, dann die Hochzahl',text:'Schreib zuerst als Wurzel und rechne dann aus. Bei der Quadratwurzel kommt links oben 2 hin.',
  formel:true,fluss:true,tab:[['a) 16[[^1/2]] =','?2','√','?16','=','?4'],['b) 27[[^2/3]] = (','?3','√','?27',')','^','?2','=','?9'],['c) 4[[^3/2]] = (','?2','√','?4',')','^','?3','=','?8'],['d) 25[[^−1/2]] =','1','/','?2','√','?25','=','1','/','?5']],gen:0,
  fb:['Der Nenner 2 heißt zweite Wurzel, also Quadratwurzel.','Die Basis 16 steht unter der Wurzel.','4 · 4 = 16','Der Nenner 3 heißt dritte Wurzel.','Die Basis 27 steht unter der Wurzel.','Der Zähler 2 ist die Hochzahl.','³√27 = 3 und 3² = 9','Der Nenner 2 heißt Quadratwurzel.','Die Basis 4 steht unter der Wurzel.','Der Zähler 3 ist die Hochzahl.','√4 = 2 und 2³ = 8','Der Nenner 2 heißt Quadratwurzel.','Minus heißt „1 durch“. Unter der Wurzel steht die Basis 25.','√25 = 5'],
  fe:{0:[['1','Die Wurzel steht im Nenner, nicht im Zähler.']],2:[['8','Hoch [[1 | 2]] heißt Wurzel, nicht die Hälfte.']],3:[['2','Der Zähler 2 ist die Hochzahl. Welche Wurzel es ist, sagt der Nenner.']],5:[['3','Der Nenner 3 sagt, welche Wurzel. Die Hochzahl ist der Zähler.']],6:[['3','Das ist erst die dritte Wurzel. Jetzt noch hoch 2.'],['6','3² = 3 · 3'],['18','Hoch [[2 | 3]] ist etwas anderes als mal [[2 | 3]].']],7:[['3','Der Zähler 3 ist die Hochzahl. Welche Wurzel es ist, sagt der Nenner.']],9:[['2','Der Nenner 2 sagt, welche Wurzel. Die Hochzahl ist der Zähler.']],10:[['2','Das ist erst die Wurzel. Jetzt noch hoch 3.'],['6','2³ = 2 · 2 · 2, und hoch [[3 | 2]] ist nicht mal [[3 | 2]].']],13:[['-5','Das Minus in der Hochzahl macht die Zahl nicht negativ.'],['25','Die Wurzel fehlt noch.']]},
  hint:'Nenner: welche Wurzel. Zähler: welche Hochzahl.',
  lsg:'16[[^1/2]] = √16 = 4\n27[[^2/3]] = (³√27)² = 3² = 9\n4[[^3/2]] = (√4)³ = 2³ = 8\n25[[^−1/2]] = [[1 | √25]] = [[1 | 5]]'},
+{id:'m2-wu2-hoch-k',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Zuerst die Wurzel, dann die Hochzahl',text:'Schreib zuerst als Wurzel und rechne dann aus. Bei der Quadratwurzel kommt links oben 2 hin.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 16[[^1/2]] =','?2','√','?16','=','?4'],['b) 27[[^2/3]] = (','?3','√','?27',')','^','?2','=','?9'],['c) 25[[^−1/2]] =','1','/','?2','√','?25','=','1','/','?5']],
+ gen:0,
+ fb:['Der Nenner 2 heißt zweite Wurzel, also Quadratwurzel.','Die Basis 16 steht unter der Wurzel.','4 · 4 = 16','Der Nenner 3 heißt dritte Wurzel.','Die Basis 27 steht unter der Wurzel.','Der Zähler 2 ist die Hochzahl.','³√27 = 3 und 3² = 9','Der Nenner 2 heißt Quadratwurzel.','Minus heißt „1 durch“. Unter der Wurzel steht die Basis 25.','√25 = 5'],
+ fe:{0:[['1','Die Wurzel steht im Nenner, nicht im Zähler.']],2:[['8','Hoch [[1 | 2]] heißt Wurzel, nicht die Hälfte.']],3:[['2','Der Zähler 2 ist die Hochzahl. Welche Wurzel es ist, sagt der Nenner.']],5:[['3','Der Nenner 3 sagt, welche Wurzel. Die Hochzahl ist der Zähler.']],6:[['3','Das ist erst die dritte Wurzel. Jetzt noch hoch 2.'],['6','3² = 3 · 3'],['18','Hoch [[2 | 3]] ist etwas anderes als mal [[2 | 3]].']],9:[['-5','Das Minus in der Hochzahl macht die Zahl nicht negativ.'],['25','Die Wurzel fehlt noch.']]},
+ hint:'Nenner: welche Wurzel. Zähler: welche Hochzahl.',
+ lsg:'16[[^1/2]] = √16 = 4\n27[[^2/3]] = (³√27)² = 3² = 9\n25[[^−1/2]] = [[1 | √25]] = [[1 | 5]]'},
 {id:'m2-wu2-zuord',typ:'zuord',m:2,th:'Potenzen',stufe:'training',gk:'AG 1.2',ti:'Wurzel oder Potenz',text:'Ordne den beiden Wurzeln die passende Potenz zu (x > 0).',
  paare:[['³√(x²)','x[[^2/3]]'],['√(x³)','x[[^3/2]]']],extra:['x⁶','x[[^1/6]]'],
  hint:'Welche Wurzel? Das ist der Nenner.',
@@ -3344,6 +3696,14 @@ const BANK=[
  fe:{0:[['x^2+6','Es fehlen 6x und 1x.']],1:[['x^2-15','Es fehlen 5x und −3x.'],['x^2+8*x-15','5x − 3x, nicht 5x + 3x']],2:[['x^2-6*x-8','Minus mal minus ist plus: −2 · (−4) = +8'],['x^2+8','Es fehlen −4x und −2x.']],3:[['2*x^2+3','Es fehlen 6x und 1x.'],['2*x^2+4*x+3','2x · 3 = 6x']]},
  hint:'Schreib zuerst alle vier Teile auf, dann fass zusammen.',
  lsg:'a) x² + 7x + 6\nb) x² + 2x − 15\nc) x² − 6x + 8\nd) 2x² + 7x + 3'},
+{id:'m2-bi1-serie-k',typ:'tabelle',kurz:true,auf:true,m:2,th:'Binomische Formeln',stufe:'basis',gk:'AG 2.1',ti:'Klammer mal Klammer',text:'Löse die Klammern auf und fasse zusammen. x² schreibst du als x^2.',
+ formel:true,
+ tab:[['a) (x + 1) · (x + 6) =','?T:x:x^2+7*x+6§x² + 7x + 6'],['b) (x − 2) · (x − 4) =','?T:x:x^2-6*x+8§x² − 6x + 8'],['c) (2x + 1) · (x + 3) =','?T:x:2*x^2+7*x+3§2x² + 7x + 3']],
+ gen:0,
+ fb:['x² + 6x + 1x + 6','x² − 4x − 2x + 8','2x² + 6x + 1x + 3'],
+ fe:{0:[['x^2+6','Es fehlen 6x und 1x.']],1:[['x^2-6*x-8','Minus mal minus ist plus: −2 · (−4) = +8'],['x^2+8','Es fehlen −4x und −2x.']],2:[['2*x^2+3','Es fehlen 6x und 1x.'],['2*x^2+4*x+3','2x · 3 = 6x']]},
+ hint:'Schreib zuerst alle vier Teile auf, dann fass zusammen.',
+ lsg:'a) x² + 7x + 6\nb) x² − 6x + 8\nc) 2x² + 7x + 3'},
 {id:'m2-bi1-fehler',typ:'mc',m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 1.2',ti:'Wer hat recht?',text:'Fünf Personen multiplizieren (a + 3) · (b − 2) aus. Welches Ergebnis ist richtig?',
  opts:['ab − 2a + 3b − 6','ab − 6','ab + 3b − 2a + 6','ab + a − 6','a + b + 1'],
  fb:['','Es fehlen zwei der vier Teile.','3 · (−2) = −6','−2a und 3b sind nicht gleichartig.','Die Klammern werden multipliziert, nicht addiert.'],
@@ -3362,6 +3722,14 @@ const BANK=[
  fe:{0:[['x^2+9','Die Mitte 2 · x · 3 fehlt.'],['x^2+3*x+9','Die Mitte wird verdoppelt.'],['x^2+6*x+6','3² = 9']],1:[['x^2-25','Das wäre (x + 5) · (x − 5).'],['x^2+25','Die Mitte fehlt.'],['x^2-10*x-25','(−5)² ist positiv.']],2:[['x^2+16','4 · (−4) = −16'],['x^2-8*x+16','Das wäre (x − 4)².']],3:[['2*x^2+12*x+9','Auch die 2 wird quadriert: (2x)² = 4x²'],['4*x^2+9','Die Mitte 2 · 2x · 3 fehlt.'],['4*x^2+6*x+9','Die Mitte wird verdoppelt: 2 · 2x · 3']]},
  hint:'Schreib zuerst auf, was a und was b ist.',
  lsg:'a) x² + 6x + 9\nb) x² − 10x + 25\nc) x² − 16\nd) 4x² + 12x + 9'},
+{id:'m2-bi2-serie-k',typ:'tabelle',kurz:true,auf:true,m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Alle drei Formeln',text:'Löse die Klammern auf. x² schreibst du als x^2.',
+ formel:true,
+ tab:[['a) (x − 5)² =','?T:x:x^2-10*x+25§x² − 10x + 25'],['b) (x + 4) · (x − 4) =','?T:x:x^2-16§x² − 16'],['c) (2x + 3)² =','?T:x:4*x^2+12*x+9§4x² + 12x + 9']],
+ gen:0,
+ fb:['a = x, b = 5','Dritte Formel: a² − b²','a = 2x, b = 3, also (2x)² = 4x²'],
+ fe:{0:[['x^2-25','Das wäre (x + 5) · (x − 5).'],['x^2+25','Die Mitte fehlt.'],['x^2-10*x-25','(−5)² ist positiv.']],1:[['x^2+16','4 · (−4) = −16'],['x^2-8*x+16','Das wäre (x − 4)².']],2:[['2*x^2+12*x+9','Auch die 2 wird quadriert: (2x)² = 4x²'],['4*x^2+9','Die Mitte 2 · 2x · 3 fehlt.'],['4*x^2+6*x+9','Die Mitte wird verdoppelt: 2 · 2x · 3']]},
+ hint:'Schreib zuerst auf, was a und was b ist.',
+ lsg:'a) x² − 10x + 25\nb) x² − 16\nc) 4x² + 12x + 9'},
 {id:'m2-bi2-kopf',typ:'tabelle',m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Ohne Taschenrechner',text:'Rechne mit den binomischen Formeln im Kopf.',
  formel:true,fluss:true,tab:[['a) 41² = (40 + 1)² = 1 600 +','?80','+ 1 =','?1681'],['b) 19² = (20 − 1)² = 400 −','?40','+ 1 =','?361'],['c) 48 · 52 =','?50','² −','?2','² =','?2496']],gen:0,
  fb:['2 · 40 · 1','1 600 + 80 + 1','2 · 20 · 1','400 − 40 + 1','Welche Zahl liegt genau zwischen 48 und 52?','Wie weit sind 48 und 52 von 50 entfernt?','2 500 − 4'],
@@ -3380,12 +3748,30 @@ const BANK=[
  fe:{0:[['21','Auch 21 wird durch 7 dividiert.'],['14','21 : 7, nicht 21 − 7']],2:[['15','Auch 15 wird durch 5 dividiert.'],['10','15 : 5, nicht 15 − 5']],5:[['0','3x : 3x ist 1, nicht 0.'],['3','3x : 3x = 1']]},
  hint:'Dividiere jeden Teil durch das, was vor der Klammer steht.',
  lsg:'7 · (x + 3)\n5 · (2x − 3)\nx · (x + 9)\n3x · (2x + 1)'},
+{id:'m2-bi3-heraus-k',typ:'tabelle',m:2,th:'Binomische Formeln',stufe:'basis',gk:'AG 2.1',ti:'Herausheben',text:'Heb die Zahl oder die Variable heraus, die vor der Klammer steht.',
+ formel:true,
+ fluss:true,
+ tab:[['a) 7x + 21 = 7 · (x +','?3',')'],['b) x² + 9x = x · (x +','?9',')'],['c) 6x² + 3x = 3x · (','?2','x +','?1',')']],
+ gen:0,
+ fb:['21 : 7','9x : x','6x² : 3x = 2x','3x : 3x'],
+ fe:{0:[['21','Auch 21 wird durch 7 dividiert.'],['14','21 : 7, nicht 21 − 7']],3:[['0','3x : 3x ist 1, nicht 0.'],['3','3x : 3x = 1']]},
+ hint:'Dividiere jeden Teil durch das, was vor der Klammer steht.',
+ lsg:'7 · (x + 3)\nx · (x + 9)\n3x · (2x + 1)'},
 {id:'m2-bi3-dritte',typ:'tabelle',kurz:true,prod:true,m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Dritte Formel rückwärts',text:'Schreib den Zähler als Produkt, dann den ganzen Bruch mit diesem Produkt. Danach kannst du kürzen.',
  formel:true,fluss:true,tab:[['a) x² − 64 = (x +','?8',')·(x −','?8',')'],['[[x² − 64 | x + 8]] =','?T:x:(x+8)*(x-8)§(x + 8) · (x − 8)','/','?T:x:x+8§x + 8','=','?T:x:x-8§x − 8'],['b) x² − 81 = (x +','?9',')·(x −','?9',')'],['[[x² − 81 | x − 9]] =','?T:x:(x+9)*(x-9)§(x + 9) · (x − 9)','/','?T:x:x-9§x − 9','=','?T:x:x+9§x + 9']],gen:0,
  fb:['8 · 8 = 64','8 · 8 = 64','Schreib hier das Produkt aus der Zeile darüber.','Der Nenner bleibt gleich: x + 8','(x + 8) kommt oben und unten vor und wird gekürzt.','9 · 9 = 81','9 · 9 = 81','Schreib hier das Produkt aus der Zeile darüber.','Der Nenner bleibt gleich: x − 9','(x − 9) kommt oben und unten vor und wird gekürzt.'],
  fe:{0:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],1:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],4:[['x+8','(x + 8) wird gekürzt. Was bleibt oben stehen?']],5:[['81','Zieh die Wurzel aus 81.']],6:[['81','Zieh die Wurzel aus 81.']],9:[['x-9','(x − 9) wird gekürzt. Was bleibt oben stehen?']]},
  hint:'a² − b² = (a + b) · (a − b)',
  lsg:'a) [[(x + 8) · (x − 8) | x + 8]] = x − 8\nb) [[(x + 9) · (x − 9) | x − 9]] = x + 9'},
+{id:'m2-bi3-dritte-k',typ:'tabelle',kurz:true,prod:true,m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Dritte Formel rückwärts',text:'Schreib den Zähler als Produkt, dann den ganzen Bruch mit diesem Produkt. Danach kannst du kürzen.',
+ formel:true,
+ fluss:true,
+ tab:[['x² − 64 = (x +','?8',')·(x −','?8',')'],['[[x² − 64 | x + 8]] =','?T:x:(x+8)*(x-8)§(x + 8) · (x − 8)','/','?T:x:x+8§x + 8','=','?T:x:x-8§x − 8']],
+ gen:0,
+ fb:['8 · 8 = 64','8 · 8 = 64','Schreib hier das Produkt aus der Zeile darüber.','Der Nenner bleibt gleich: x + 8','(x + 8) kommt oben und unten vor und wird gekürzt.'],
+ fe:{0:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],1:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],4:[['x+8','(x + 8) wird gekürzt. Was bleibt oben stehen?']]},
+ hint:'a² − b² = (a + b) · (a − b)',
+ lsg:'[[(x + 8) · (x − 8) | x + 8]] = x − 8'},
 {id:'m2-bi3-kuerzen',typ:'mc',m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Richtig kürzen',text:'Welcher Term ist gleich [[8x + 4 | 4]]?',
  opts:['2x + 1','2x + 4','8x','2x','8x + 1'],
  fb:['','Auch die 4 wird durch 4 dividiert.','Aus einer Summe darf man nicht kürzen.','4 : 4 = 1. Die 1 bleibt stehen.','Auch 8x wird durch 4 dividiert.'],
@@ -3482,6 +3868,14 @@ const BANK=[
  fe:{0:[['4*u','Dividieren, nicht multiplizieren.'],['u-4','4a heißt 4 mal a, nicht 4 plus a.']],1:[['k/3-12','Setz eine Klammer: Der ganze Unterschied k − 12 wird dividiert.'],['(k+12)/3','12 wird abgezogen.'],['k-12/3','Der ganze Unterschied wird dividiert: [[k − 12 | 3]]']],2:[['5*y+2','Setz eine Klammer: Auch die 2 wird multipliziert.'],['(y-2)*5','Das Gegenteil von − 2 ist + 2.']],3:[['(p-100)/2','Prüf das Vorzeichen: Für p = 80 muss q = 10 herauskommen.'],['100-p/2','Der ganze Unterschied wird dividiert: [[100 − p | 2]]']]},
  hint:'Welche Rechnung passiert zuletzt? Die hebst du zuerst auf. Vergiss die Klammern nicht.',
  lsg:'a) a = [[u | 4]]\nb) k − 12 = 3n, n = [[k − 12 | 3]]\nc) y + 2 = [[x | 5]], x = 5 · (y + 2)\nd) 2q = 100 − p, q = [[100 − p | 2]]'},
+{id:'m2-fo1-terme-k',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die Formel umdrehen',text:'Forme um.',
+ formel:true,
+ tab:[['a) u = 4a, also a =','?T:u:u/4§[[u | 4]]'],['b) k = 3n + 12, also n =','?T:k:(k-12)/3§[[k − 12 | 3]]'],['c) y = [[x | 5]] − 2, also x =','?T:y:(y+2)*5§5 · (y + 2)']],
+ gen:0,
+ fb:['a wird mit 4 multipliziert. Was hebt das auf?','Zuerst − 12, dann alles : 3','Zuerst + 2, dann alles · 5'],
+ fe:{0:[['4*u','Dividieren, nicht multiplizieren.'],['u-4','4a heißt 4 mal a, nicht 4 plus a.']],1:[['k/3-12','Setz eine Klammer: Der ganze Unterschied k − 12 wird dividiert.'],['(k+12)/3','12 wird abgezogen.'],['k-12/3','Der ganze Unterschied wird dividiert: [[k − 12 | 3]]']],2:[['5*y+2','Setz eine Klammer: Auch die 2 wird multipliziert.'],['(y-2)*5','Das Gegenteil von − 2 ist + 2.']]},
+ hint:'Welche Rechnung passiert zuletzt? Die hebst du zuerst auf. Vergiss die Klammern nicht.',
+ lsg:'a) a = [[u | 4]]\nb) k − 12 = 3n, n = [[k − 12 | 3]]\nc) y + 2 = [[x | 5]], x = 5 · (y + 2)'},
 {id:'m2-fo1-zuord',typ:'zuord',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Welche Umformung passt?',text:'Ordne den beiden Formeln die richtige Umformung nach b zu.',
  paare:[['a = b · c','b = [[a | c]]'],['a = b + c','b = a − c']],extra:['b = a · c','b = [[c | a]]'],
  hint:'Setz für b und c Zahlen ein und rechne a aus.',
@@ -3746,6 +4140,14 @@ const BANK=[
  fe:{0:[['25','Die Wurzel fehlt noch.'],['7','Die Seiten darf man nicht einfach addieren.']],1:[['225','Die Wurzel fehlt noch.'],['21','Die Seiten darf man nicht einfach addieren.']],2:[['36','Die Wurzel fehlt noch.'],['2','Zuerst quadrieren, dann subtrahieren.'],['12.8','b ist eine Kathete: subtrahieren.']],3:[['64','Die Wurzel fehlt noch.'],['2','Zuerst quadrieren, dann subtrahieren.']]},
  hint:'Ist die gesuchte Seite die Hypotenuse?',
  lsg:'√25 = 5\n√225 = 15\n√36 = 6\n√64 = 8'},
+{id:'m2-py1-serie-k',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'basis',gk:'AG 4.1 (Basis)',ti:'Die dritte Seite',text:'a und b sind die Katheten, c ist die Hypotenuse. Berechne die fehlende Seite.',
+ formel:true,
+ tab:[['a) a = 3, b = 4: c =','?5'],['b) a = 8, c = 10: b =','?6'],['c) b = 15, c = 17: a =','?8']],
+ gen:0,
+ fb:['√(9 + 16)','√(100 − 64)','√(289 − 225) = √64'],
+ fe:{0:[['25','Die Wurzel fehlt noch.'],['7','Die Seiten darf man nicht einfach addieren.']],1:[['36','Die Wurzel fehlt noch.'],['2','Zuerst quadrieren, dann subtrahieren.'],['12.8','b ist eine Kathete: subtrahieren.']],2:[['64','Die Wurzel fehlt noch.'],['2','Zuerst quadrieren, dann subtrahieren.']]},
+ hint:'Ist die gesuchte Seite die Hypotenuse?',
+ lsg:'√25 = 5\n√36 = 6\n√64 = 8'},
 {id:'m2-py1-formel',typ:'mc',n:2,m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 2.1',ti:'Andere Buchstaben',text:'In einem rechtwinkeligen Dreieck sind x und y die Katheten und z die Hypotenuse. Welche zwei Gleichungen gelten?',
  opts:['z² − x² = y²','z = √(x² + y²)','x² + z² = y²','z = x + y','y = √(z² + x²)'],
  fb:['','','z ist die Hypotenuse, also x² + y² = z².','Aus einer Summe kann man die Wurzel nicht einzeln ziehen.','y ist eine Kathete: minus statt plus.'],
@@ -3860,6 +4262,15 @@ const BANK=[
  fe:{0:[['5','u = 2 · r · π'],['31.4','Hier steht nur die Zahl vor π.']],1:[['10','Jetzt noch mal π rechnen.']],2:[['10','5² = 5 · 5']],3:[['25','Jetzt noch mal π rechnen.']],4:[['16','8 m ist schon der Durchmesser.']],6:[['64','Nimm den Radius, nicht den Durchmesser.'],['8','4² = 4 · 4']],7:[['201.1','Nimm den Radius, nicht den Durchmesser.']]},
  hint:'Ist r oder d gegeben? Dann: u = 2 · r · π und A = r² · π',
  lsg:'a) u = 10 · π ≈ 31,4 cm, A = 25 · π ≈ 78,5 cm²\nb) r = 4 m, u = 8 · π ≈ 25,1 m, A = 16 · π ≈ 50,3 m²'},
+{id:'m2-kk1-pi-k',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Zuerst genau, dann gerundet',text:'Berechne Umfang u und Fläche A für einen Kreis mit r = 5 cm, zuerst genau mit π, dann auf eine Nachkommastelle gerundet.',
+ formel:true,
+ fluss:true,
+ tab:[['u =','?10','· π ≈','?31,4','cm'],['A =','?25','· π ≈','?78,5','cm²']],
+ gen:0.002,
+ fb:['2 · 5','10 mal π','5 · 5','25 mal π'],
+ fe:{0:[['5','u = 2 · r · π'],['31.4','Hier steht nur die Zahl vor π.']],1:[['10','Jetzt noch mal π rechnen.']],2:[['10','5² = 5 · 5']],3:[['25','Jetzt noch mal π rechnen.']]},
+ hint:'Ist r oder d gegeben? Dann: u = 2 · r · π und A = r² · π',
+ lsg:'u = 10 · π ≈ 31,4 cm, A = 25 · π ≈ 78,5 cm²'},
 {id:'m2-kk1-welche',typ:'zuord',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Welche Formel brauchst du?',text:'Ein runder Teich hat den Radius r. Ordne den beiden Fragen den passenden Term zu.',
  paare:[['Wie viel Zaun braucht man rundherum?','2 · r · π'],['Wie groß ist die Wasseroberfläche?','r² · π']],extra:['2 · r² · π','r · π'],
  hint:'Zaun: Meter. Oberfläche: Quadratmeter.',
@@ -3876,6 +4287,15 @@ const BANK=[
  fe:{0:[['10','r² = 2 · 2'],['100','Nur r wird quadriert.']],1:[['36','Beim Kegel wird noch durch 3 dividiert.'],['8','r² = 3 · 3']],2:[['108','Noch durch 3 dividieren.'],['12','r³ = 3 · 3 · 3']],3:[['360','6 ist der Durchmesser.'],['60','r² = 3 · 3 = 9']]},
  hint:'Zuerst r² oder r³ ausrechnen.',
  lsg:'20 · π\n12 · π\n36 · π\n90 · π'},
+{id:'m2-kk2-serie-k',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Volumen mit π',text:'Berechne das Volumen. Lass π stehen, runden ist hier nicht nötig.',
+ formel:true,
+ fluss:true,
+ tab:[['a) Zylinder, r = 2, h = 5: V =','?20','· π'],['b) Kegel, r = 3, h = 4: V =','?12','· π'],['c) Kugel, r = 3: V =','?36','· π']],
+ gen:0,
+ fb:['2² · 5','[[3² · 4 | 3]]','[[4 · 3³ | 3]]'],
+ fe:{0:[['10','r² = 2 · 2'],['100','Nur r wird quadriert.']],1:[['36','Beim Kegel wird noch durch 3 dividiert.'],['8','r² = 3 · 3']],2:[['108','Noch durch 3 dividieren.'],['12','r³ = 3 · 3 · 3']]},
+ hint:'Zuerst r² oder r³ ausrechnen.',
+ lsg:'20 · π\n12 · π\n36 · π'},
 {id:'m2-kk2-zuord',typ:'zuord',m:2,th:'Kugel',stufe:'training',gk:'AG 2.1',ti:'Körper und Formel',text:'Ordne den beiden Körpern die Formel für das Volumen zu.',
  paare:[['Kegel mit Radius r und Höhe h','[[r² · π · h | 3]]'],['Kugel mit Radius r','[[4 · r³ · π | 3]]']],extra:['4 · r² · π','r² · π · h'],
  hint:'Bei einem Volumen werden drei Längen multipliziert.',
@@ -3897,12 +4317,29 @@ const BANK=[
  fe:{0:[['18','Das ist der Durchmesser.'],['36','Dividieren, nicht multiplizieren.']],1:[['49','Die Wurzel fehlt noch.'],['24.5','Wurzel, nicht die Hälfte.']],2:[['20','r² = 4 · 4 = 16'],['10','r² = 4 · 4 = 16']],3:[['9','Die Wurzel fehlt noch.']],4:[['10','Beim Kegel steht noch durch 3.']]},
  hint:'π kürzt sich auf beiden Seiten weg.',
  lsg:'[[18 | 2]] = 9\n√49 = 7\n[[80 | 16]] = 5\n√9 = 3\n10 · 3 = 30'},
+{id:'m2-kk3-zahlen-k',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Rückwärts rechnen',text:'Berechne die gesuchte Länge.',
+ formel:true,
+ tab:[['a) u = 18 · π, r =','?9'],['b) A = 49 · π, r =','?7'],['c) Zylinder: V = 80 · π, r = 4, h =','?5']],
+ gen:0,
+ fb:['2 · r = 18','r² = 49','16 · h = 80'],
+ fe:{0:[['18','Das ist der Durchmesser.'],['36','Dividieren, nicht multiplizieren.']],1:[['49','Die Wurzel fehlt noch.'],['24.5','Wurzel, nicht die Hälfte.']],2:[['20','r² = 4 · 4 = 16'],['10','r² = 4 · 4 = 16']]},
+ hint:'π kürzt sich auf beiden Seiten weg.',
+ lsg:'[[18 | 2]] = 9\n√49 = 7\n[[80 | 16]] = 5'},
 {id:'m2-kk3-formel',typ:'tabelle',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Formeln umformen',text:'Forme jede Formel nach der gesuchten Größe um. Alle Größen sind positiv.',
  formel:true,fluss:true,tab:[['a) Umfang: u = 2 · r · π, also r =','?T:u:u/(2*pi)§[[u | 2 · π]]'],['b) Kreis: A = r² · π, also r =','?T:a:(a/pi)^0.5§√([[A | π]])'],['c) Zylinder: V = r² · π · h, also h =','?T:vr:v/(r^2*pi)§[[V | r² · π]]'],['d) Kegel: V = [[r² · π · h | 3]], also h =','?T:vr:3*v/(r^2*pi)§[[3 · V | r² · π]]']],gen:0,
  fb:['Dividiere durch alles, was bei r steht.','Zuerst durch π, dann die Wurzel.','Dividiere durch alles, was bei h steht.','Zuerst beide Seiten mal 3.'],
  fe:{0:[['u/2*pi','Auch π gehört in den Nenner: Klammer setzen, u/(2 · π).'],['u/pi','Das ist der Durchmesser.']],1:[['a/pi','Das ist r². Die Wurzel fehlt noch.'],['a^0.5/pi','Zuerst durch π dividieren, dann die Wurzel aus dem ganzen Bruch.']],2:[['v-r^2*pi','r² · π ist ein Faktor, da wird dividiert.']],3:[['v/(r^2*pi)','Beim Kegel steht noch „durch 3“.'],['v/(3*r^2*pi)','„Durch 3“ hebt man mit mal 3 auf.']]},
  hint:'Welche Rechnungen stehen bei der gesuchten Größe? Heb sie der Reihe nach auf.',
  lsg:'a) | : (2 · π)\nb) | : π, dann √\nc) | : (r² · π)\nd) | · 3, dann | : (r² · π)'},
+{id:'m2-kk3-formel-k',typ:'tabelle',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Formeln umformen',text:'Forme jede Formel nach der gesuchten Größe um. Alle Größen sind positiv.',
+ formel:true,
+ fluss:true,
+ tab:[['a) Umfang: u = 2 · r · π, also r =','?T:u:u/(2*pi)§[[u | 2 · π]]'],['b) Kreis: A = r² · π, also r =','?T:a:(a/pi)^0.5§√([[A | π]])'],['c) Kegel: V = [[r² · π · h | 3]], also h =','?T:vr:3*v/(r^2*pi)§[[3 · V | r² · π]]']],
+ gen:0,
+ fb:['Dividiere durch alles, was bei r steht.','Zuerst durch π, dann die Wurzel.','Zuerst beide Seiten mal 3.'],
+ fe:{0:[['u/2*pi','Auch π gehört in den Nenner: Klammer setzen, u/(2 · π).'],['u/pi','Das ist der Durchmesser.']],1:[['a/pi','Das ist r². Die Wurzel fehlt noch.'],['a^0.5/pi','Zuerst durch π dividieren, dann die Wurzel aus dem ganzen Bruch.']],2:[['v/(r^2*pi)','Beim Kegel steht noch „durch 3“.'],['v/(3*r^2*pi)','„Durch 3“ hebt man mit mal 3 auf.']]},
+ hint:'Welche Rechnungen stehen bei der gesuchten Größe? Heb sie der Reihe nach auf.',
+ lsg:'a) | : (2 · π)\nb) | : π, dann √\nc) | · 3, dann | : (r² · π)'},
 {id:'m2-kk3-luecke',typ:'luecke',m:2,th:'Kugel',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Umfang und Fläche ändern',text:'Der Radius eines Kreises wird um 10 % größer. Dann wird der Umfang um {{10 %|20 %|21 %}} größer und die Fläche um {{21 %|10 %|100 %}} größer.',
  fb:['r steht im Umfang als Faktor.','r steht im Quadrat: 1,1²'],
  hint:'Um 10 % größer heißt mal 1,1.',
@@ -13246,10 +13683,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 5,
+  "neu": "Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
-  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13275,8 +13712,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Addieren, Subtrahieren, Änderungen",
     "aufgaben": [
-     "m1-gz1-serie",
-     "m1-gz1-konto",
+     "m1-gz1-serie-k",
      "m1-gz1-aenderung",
      "m1-gz1-luecke"
     ]
@@ -13295,9 +13731,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Mal, durch, hoch",
     "aufgaben": [
-     "m1-gz2-serie",
-     "m1-gz2-hoch",
-     "m1-gz2-abo",
+     "m1-gz2-serie-k",
+     "m1-gz2-hoch-k",
      "m1-gz2-2aus5"
     ]
    },
@@ -13315,10 +13750,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Reihenfolge und Einsetzen",
     "aufgaben": [
-     "m1-gz3-serie",
-     "m1-gz3-einsetzen",
+     "m1-gz3-serie-k",
      "m1-gz3-richtig",
-     "m1-gz3-param"
+     "m1-gz3-param-k"
     ]
    },
    {
@@ -13330,22 +13764,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-gz-st-serie",
      "m1-gz-st-rechenop",
-     "m1-gz-st-summe",
      "m1-gz-st-wetter",
      "m1-gz-st-quiz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
-  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13355,21 +13788,19 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = [[7 200 | 4]]\n~ = 1 800\n\nMit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Das Produkt im Zähler rechnest du nicht aus. Du dividierst zuerst 2 400 durch 4, genau wie oben:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = 3 · 600\n~ = 1 800\n\nSo bleiben die Zahlen klein. Man sagt dazu: 2 400 wird gegen 4 **gekürzt**.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = 2 · 20 = 40."
    },
    {
     "typ": "text",
     "titel": "Erweitern und Kürzen",
-    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]"
+    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]\n\n**Berechne [[3 | 8]] · 40.**\n\n[[Klick]]\n\nDie 40 kommt zum Zähler. Kürze sie gleich gegen den Nenner 8, dann erst multiplizierst du:\n\n~ [[3 | 8]] · 40 = [[3 · 40 | 8]]\n~ = 3 · 5\n~ = 15\n\n> **Zuerst kürzen, dann multiplizieren**\n> In Worten: Steht im Zähler ein Produkt, dann kürze, bevor du es ausrechnest. So bleiben die Zahlen klein."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Brüche verstehen",
     "aufgaben": [
      "m1-br1-kuerzen",
-     "m1-br1-zwoelftel",
      "m1-br1-von",
-     "m1-br1-teil",
      "m1-br1-luecke"
     ]
    },
@@ -13381,7 +13812,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Brüche multiplizieren",
-    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n**Geht das auch mit kleineren Zahlen?**\n\n[[Klick]]\n\nJa, wenn du kürzt, bevor du multiplizierst. Die 3 steht im Zähler und im Nenner, sie fällt weg. Dann kürzt du noch 2 gegen 4:\n\n~ [[2 · 3 | 3 · 4]] = [[2 | 4]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Kürze, bevor du ausrechnest. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
    },
    {
     "typ": "text",
@@ -13392,9 +13823,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Mit Brüchen rechnen",
     "aufgaben": [
-     "m1-br2-strich",
-     "m1-br2-punkt",
-     "m1-br2-torte",
+     "m1-br2-strich-k",
+     "m1-br2-punkt-k",
      "m1-br2-2aus5"
     ]
    },
@@ -13412,8 +13842,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Dezimalzahlen und Runden",
     "aufgaben": [
-     "m1-br3-um",
-     "m1-br3-rechnen",
+     "m1-br3-um-k",
+     "m1-br3-rechnen-k",
      "m1-br3-runden",
      "m1-br3-zuord"
     ]
@@ -13421,28 +13851,27 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 3 · 600 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten, vorher kürzen |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-br-st-serie",
      "m1-br-st-2aus5",
      "m1-br-st-kehr",
-     "m1-br-st-lohn",
-     "m1-br-st-kurs"
+     "m1-br-st-lohn"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Zahlenmengen",
-  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
+  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13464,7 +13893,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1: Zahlen erkennen",
     "aufgaben": [
      "m1-zm1-einordnen",
-     "m1-zm1-bruch",
+     "m1-zm1-bruch-k",
      "m1-zm1-zeichen"
     ]
    },
@@ -13483,7 +13912,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Mengen und Zahlengerade",
     "aufgaben": [
      "m1-zm2-aussagen",
-     "m1-zm2-mitte",
+     "m1-zm2-mitte-k",
      "m1-zm2-anzahl"
     ]
    },
@@ -13515,22 +13944,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-zm-st-rational",
      "m1-zm-st-aussagen",
-     "m1-zm-st-ausdruck",
      "m1-zm-st-bus",
      "m1-zm-st-periode"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
+  "v": 6,
+  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Prozentrechnen",
-  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13556,8 +13984,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Teil, Ganzes, Prozentsatz",
     "aufgaben": [
-     "m1-pr1-um",
-     "m1-pr1-serie",
+     "m1-pr1-um-k",
      "m1-pr1-rechnung",
      "m1-pr1-gesucht",
      "m1-pr1-text"
@@ -13577,10 +14004,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Faktoren",
     "aufgaben": [
-     "m1-pr2-faktor",
+     "m1-pr2-faktor-k",
      "m1-pr2-preis",
      "m1-pr2-luecke",
-     "m1-pr2-zurueck"
+     "m1-pr2-zurueck-k"
     ]
    },
    {
@@ -13613,21 +14040,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m1-pr-st-2aus5",
-     "m1-pr-st-kleid",
-     "m1-pr-st-flug",
      "m1-pr-st-gehalt",
      "m1-pr-st-aktion"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "v-m1-terme",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
   "titel": "Terme aufstellen und vereinfachen",
-  "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13653,9 +14079,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Terme aufstellen und deuten",
     "aufgaben": [
-     "m1-te1-text",
+     "m1-te1-text-k",
      "m1-te1-taxi",
-     "m1-te1-zuord",
      "m1-te1-hotel"
     ]
    },
@@ -13673,9 +14098,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Vergleichen und zusammenfassen",
     "aufgaben": [
-     "m1-te2-serie",
+     "m1-te2-serie-k",
      "m1-te2-probe",
-     "m1-te2-luecke",
      "m1-te2-2aus5"
     ]
    },
@@ -13693,8 +14117,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Klammern auflösen",
     "aufgaben": [
-     "m1-te3-serie",
-     "m1-te3-fehler",
+     "m1-te3-serie-k",
      "m1-te3-umfang",
      "m1-te3-param"
     ]
@@ -13708,22 +14131,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-te-st-positiv",
-     "m1-te-st-museum",
      "m1-te-st-luecke",
      "m1-te-st-strom",
      "m1-te-st-raten"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
-  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13750,8 +14172,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1: Schritt für Schritt lösen",
     "aufgaben": [
      "m1-gl1-loesung",
-     "m1-gl1-serie",
-     "m1-gl1-geruest",
+     "m1-gl1-serie-k",
+     "m1-gl1-geruest-k",
      "m1-gl1-kaffee"
     ]
    },
@@ -13771,9 +14193,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-gl2-seiten",
      "m1-gl2-klammer",
-     "m1-gl2-buchst",
-     "m1-gl2-minus",
-     "m1-gl2-rad"
+     "m1-gl2-buchst"
     ]
    },
    {
@@ -13797,7 +14217,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-gl3-bruch",
      "m1-gl3-faelle",
-     "m1-gl3-aequi",
      "m1-gl3-buchst"
     ]
    },
@@ -13811,21 +14230,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m1-gl-st-luecke",
-     "m1-gl-st-aequiv",
-     "m1-gl-st-koerper",
      "m1-gl-st-fahrenheit",
      "m1-gl-st-kerzen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-textaufgaben",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
+  "v": 2,
+  "neu": "Fassung 2: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
   "titel": "Textaufgaben mit Gleichungen",
-  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13846,10 +14264,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Gleichungen aufstellen",
     "aufgaben": [
-     "m1-tx1-terme",
+     "m1-tx1-terme-k",
      "m1-tx1-kosten",
-     "m1-tx1-betrieb",
-     "m1-tx1-preis"
+     "m1-tx1-betrieb"
     ]
    },
    {
@@ -13872,9 +14289,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Alter und Bewegung",
     "aufgaben": [
      "m1-tx2-alter",
-     "m1-tx2-weg",
-     "m1-tx2-treffen",
-     "m1-tx2-spaeter"
+     "m1-tx2-weg-k",
+     "m1-tx2-treffen"
     ]
    },
    {
@@ -13901,22 +14317,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-tx-st-rad",
-     "m1-tx-st-gewinn",
-     "m1-tx-st-sport",
      "m1-tx-st-luecke",
+     "m1-tx-st-gewinn",
      "m1-tx-st-konzert"
     ]
    }
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Winkel, Dreiecke und Vierecke",
-  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
+  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -13942,10 +14357,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Punkte und Winkel",
     "aufgaben": [
-     "m1-wi1-punkte",
+     "m1-wi1-punkte-k",
      "m1-wi1-art",
-     "m1-wi1-schnitt",
-     "m1-wi1-zeichen"
+     "m1-wi1-schnitt"
     ]
    },
    {
@@ -13989,8 +14403,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-wi3-zuord",
      "m1-wi3-para",
-     "m1-wi3-aussagen",
-     "m1-wi3-ecke"
+     "m1-wi3-aussagen"
     ]
    },
    {
@@ -14002,22 +14415,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-wi-st-aussagen",
      "m1-wi-st-luecke",
      "m1-wi-st-verhaeltnis",
-     "m1-wi-st-leiter",
-     "m1-wi-st-koord"
+     "m1-wi-st-leiter"
     ]
    }
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Flächen berechnen mit Formeln",
-  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14048,7 +14460,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Flächen berechnen",
     "aufgaben": [
-     "m1-fl1-zimmer",
+     "m1-fl1-zimmer-k",
      "m1-fl1-para",
      "m1-fl1-drei",
      "m1-fl1-trap"
@@ -14069,8 +14481,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Zusammensetzen und rückwärts rechnen",
     "aufgaben": [
      "m1-fl2-giebel",
-     "m1-fl2-rueck",
-     "m1-fl2-boden",
+     "m1-fl2-rueck-k",
      "m1-fl2-formel"
     ]
    },
@@ -14098,22 +14509,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m1-fl-st-aendern",
      "m1-fl-st-luecke",
-     "m1-fl-st-rahmen",
      "m1-fl-st-grund",
      "m1-fl-st-garten"
     ]
    }
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "v-m2-potenzen",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
   "titel": "Potenzen",
-  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14129,8 +14539,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Potenzen lesen",
     "aufgaben": [
-     "m2-pt1-werte",
-     "m2-pt1-schreib",
+     "m2-pt1-werte-k",
+     "m2-pt1-schreib-k",
      "m2-pt1-minus"
     ]
    },
@@ -14153,9 +14563,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Multiplizieren und dividieren",
     "aufgaben": [
-     "m2-pt2-hoch",
-     "m2-pt2-negativ",
-     "m2-pt2-reihe",
+     "m2-pt2-hoch-k",
+     "m2-pt2-negativ-k",
+     "m2-pt2-reihe-k",
      "m2-pt2-fehler"
     ]
    },
@@ -14178,11 +14588,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Regeln verbinden",
     "aufgaben": [
-     "m2-pt3-vorzeichen",
-     "m2-pt3-geruest",
-     "m2-pt3-kehrwert",
-     "m2-pt3-klammer",
-     "m2-pt3-zuord",
+     "m2-pt3-vorzeichen-k",
+     "m2-pt3-geruest-k",
+     "m2-pt3-klammer-k",
      "m2-pt3-bruecke"
     ]
    },
@@ -14195,22 +14603,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-pt-st-regeln",
-     "m2-pt-st-luecke",
      "m2-pt-st-matura",
      "m2-pt-st-falten",
      "m2-pt-st-wuerfel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-zehner",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
-  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14231,9 +14638,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Zahlen umschreiben",
     "aufgaben": [
-     "m2-zp1-potenz",
-     "m2-zp1-gleit",
-     "m2-zp1-zurueck",
+     "m2-zp1-potenz-k",
+     "m2-zp1-gleit-k",
+     "m2-zp1-zurueck-k",
      "m2-zp1-richtig"
     ]
    },
@@ -14251,10 +14658,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Rechnen und Vorsilben",
     "aufgaben": [
-     "m2-zp2-rechnen",
-     "m2-zp2-vorsilben",
-     "m2-zp2-daten",
-     "m2-zp2-ordnen"
+     "m2-zp2-rechnen-k",
+     "m2-zp2-vorsilben-k",
+     "m2-zp2-daten"
     ]
    },
    {
@@ -14271,8 +14677,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Flächen und Raum",
     "aufgaben": [
-     "m2-zp3-flaeche",
-     "m2-zp3-raum",
+     "m2-zp3-flaeche-k",
+     "m2-zp3-raum-k",
      "m2-zp3-aussagen",
      "m2-zp3-regen"
     ]
@@ -14286,22 +14692,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-zp-st-gleit",
-     "m2-zp-st-luecke",
      "m2-zp-st-wasser",
      "m2-zp-st-haar",
      "m2-zp-st-stausee"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-wurzeln",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
-  "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
+  "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14322,8 +14727,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Quadratwurzeln",
     "aufgaben": [
-     "m2-wu1-werte",
-     "m2-wu1-zwischen",
+     "m2-wu1-werte-k",
+     "m2-wu1-zwischen-k",
      "m2-wu1-regeln"
     ]
    },
@@ -14341,8 +14746,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Wurzel und Potenz",
     "aufgaben": [
-     "m2-wu2-nte",
-     "m2-wu2-hoch",
+     "m2-wu2-nte-k",
+     "m2-wu2-hoch-k",
      "m2-wu2-zuord"
     ]
    },
@@ -14355,14 +14760,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-wu-st-aussagen",
-     "m2-wu-st-luecke",
      "m2-wu-st-matura",
      "m2-wu-st-gold",
      "m2-wu-st-fall"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-reell",
@@ -14410,15 +14814,16 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m2-rk-st-tisch"
     ]
    }
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "v-m2-binome",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
   "titel": "Klammern und binomische Formeln",
-  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 80 Minuten.",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 65 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14440,7 +14845,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1: Klammern ausmultiplizieren",
     "aufgaben": [
      "m2-bi1-geruest",
-     "m2-bi1-serie",
+     "m2-bi1-serie-k",
      "m2-bi1-fehler"
     ]
    },
@@ -14464,7 +14869,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Binomische Formeln",
     "aufgaben": [
      "m2-bi2-geruest",
-     "m2-bi2-serie",
+     "m2-bi2-serie-k",
      "m2-bi2-2aus5"
     ]
    },
@@ -14477,9 +14882,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Zurück zum Produkt",
     "aufgaben": [
-     "m2-bi3-heraus",
+     "m2-bi3-heraus-k",
      "m2-bi3-kuerzen",
-     "m2-bi3-dritte",
+     "m2-bi3-dritte-k",
      "m2-bi3-zuord"
     ]
    },
@@ -14493,21 +14898,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-bi-st-2aus5",
-     "m2-bi-st-luecke",
-     "m2-bi-st-614",
      "m2-bi-st-becken",
      "m2-bi-st-platz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-formeln",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
   "titel": "Formeln umformen und deuten",
-  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
+  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14529,7 +14933,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1: Nach einer Größe umformen",
     "aufgaben": [
      "m2-fo1-geruest",
-     "m2-fo1-terme",
+     "m2-fo1-terme-k",
      "m2-fo1-zuord",
      "m2-fo1-trapez"
     ]
@@ -14582,21 +14986,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-fo-st-umform",
-     "m2-fo-st-luecke",
      "m2-fo-st-kegel",
-     "m2-fo-st-satellit",
      "m2-fo-st-strom"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-ungleichungen",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
+  "v": 3,
+  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
   "titel": "Ungleichungen und Intervalle",
-  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 90 Minuten.",
+  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14639,7 +15042,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m2-un2-geruest",
      "m2-un2-drehen",
-     "m2-un2-serie",
      "m2-un2-2aus5"
     ]
    },
@@ -14678,21 +15080,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-un-st-delegation",
-     "m2-un-st-luecke",
-     "m2-un-st-beide",
      "m2-un-st-gas",
      "m2-un-st-umzug"
     ]
    }
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "v-m2-pythagoras",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
   "titel": "Satz des Pythagoras",
-  "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
+  "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14719,7 +15120,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 1: Seiten berechnen",
     "aufgaben": [
      "m2-py1-geruest",
-     "m2-py1-serie",
+     "m2-py1-serie-k",
      "m2-py1-formel",
      "m2-py1-leiter"
     ]
@@ -14767,22 +15168,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-py-st-2aus5",
      "m2-py-st-luecke",
-     "m2-py-st-formel",
      "m2-py-st-tv",
      "m2-py-st-berg"
     ]
    }
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "v-m2-kreis",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "v": 4,
+  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
-  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
+  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14803,7 +15203,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Umfang und Fläche",
     "aufgaben": [
-     "m2-kk1-pi",
+     "m2-kk1-pi-k",
      "m2-kk1-welche",
      "m2-kk1-ring"
     ]
@@ -14822,7 +15222,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Volumen berechnen",
     "aufgaben": [
-     "m2-kk2-serie",
+     "m2-kk2-serie-k",
      "m2-kk2-zuord",
      "m2-kk2-silo",
      "m2-kk2-2aus5"
@@ -14842,8 +15242,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: Umformen und deuten",
     "aufgaben": [
-     "m2-kk3-zahlen",
-     "m2-kk3-formel",
+     "m2-kk3-zahlen-k",
+     "m2-kk3-formel-k",
      "m2-kk3-luecke"
     ]
    },
@@ -14857,13 +15257,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-kk-st-2aus5",
-     "m2-kk-st-luecke",
-     "m2-kk-st-formel",
      "m2-kk-st-gefaess",
      "m2-kk-st-kerze"
     ]
    }
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "v-m3-qg-sonder",
@@ -14938,7 +15337,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg1-st-brems"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-formel",
@@ -15019,7 +15419,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg2-st-rahmen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-faelle",
@@ -15087,7 +15488,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg3-st-t2"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-beweis",
@@ -15132,7 +15534,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg4-beweis"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-qg-extra",
@@ -15187,7 +15590,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg4-st-zahlen"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "v-m3-fkt-grund",
@@ -15261,7 +15665,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-fg-st-rakete"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-lf-kd",
@@ -15349,7 +15754,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-lf1-st-tank"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-lf-modelle",
@@ -15445,7 +15851,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-lf2-st-rad"
     ]
    }
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "v-m3-qf-graph",
@@ -15544,7 +15951,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qf-st2-luecke"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-qf-null",
@@ -15615,7 +16023,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qf-st2-freistoss"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-ip",
@@ -15690,7 +16099,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-ip-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-pot",
@@ -15768,7 +16178,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-pot-st-kurve"
     ]
    }
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "v-m3-tr-grund",
@@ -15852,7 +16263,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr-st-rolltreppe"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-anw",
@@ -15939,7 +16351,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr-st2-zeltdach"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-ek",
@@ -16015,7 +16428,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr-st3-luecke"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m3-tr-extra",
@@ -16139,7 +16553,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-trx-st-regatta"
     ]
    }
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "v-m4-tupel",
@@ -18195,7 +18610,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ae-st-temperatur"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-differenzengleichungen",
@@ -18261,7 +18677,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-dg-st-see"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-ableitungsregeln",
@@ -18661,7 +19078,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ar-st-drohne"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-ableitung-anwenden",
@@ -18840,7 +19258,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-aa-st-pegel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-graphisch-ableiten",
@@ -19040,7 +19459,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ga-st-freibad"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "v-m6-kurvendiskussion",
@@ -19336,7 +19756,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-kd-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "v-m6-funktionen-aufsuchen",
@@ -19683,7 +20104,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-fa-st-temperatur"
     ]
    }
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "v-m6-zufallsvariable",
@@ -19852,7 +20274,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-zv-st-tetraeder"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-erwartungswert",
@@ -19923,7 +20346,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ew-st-versicherung"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-kombinatorik",
@@ -19994,7 +20418,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-kb-st-pruefung"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m6-binomialverteilung",
@@ -20172,7 +20597,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-bv-st-wuerfel"
     ]
    }
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "v-m7-stammfunktion",
@@ -20310,7 +20736,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-sf-st-sbahn"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-integrationsregeln",
@@ -20434,7 +20861,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-ir-st-punkt"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-bestimmtes-integral",
@@ -20594,7 +21022,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-bi-st-bauplatz"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "v-m7-flaechenberechnung",
@@ -20970,7 +21399,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-fb-st-teich"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-wegintegrale",
@@ -21171,7 +21601,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-wi-st-drohne"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-volumsintegrale",
@@ -21318,7 +21749,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-vi-st-glas"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-aenderungsraten",
@@ -21640,7 +22072,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-ra-st-becken"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-numerisch",
@@ -21796,7 +22229,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-ni-st-laufband"
     ]
    }
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "v-m7-stetige-zv",
@@ -21998,7 +22432,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-sz-st-akku"
     ]
    }
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "v-m7-normalverteilung",
@@ -22427,7 +22862,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-nv-st-kerze"
     ]
    }
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "v-m8-zahlen",
@@ -23954,10 +24390,10 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m1-ganz",
   "m": 1,
-  "v": 3,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 4,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Rechnen mit ganzen Zahlen",
-  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-gz-strich",
    "m1-pk-gz-punkt",
@@ -23965,18 +24401,24 @@ const PK_VORLAGEN=[
    "m1-pk-gz-lift",
    "m1-pk-gz-einsetzen",
    "m1-pk-gz-zuord",
+   "m1-gz1-konto",
+   "m1-gz2-abo",
+   "m1-gz3-einsetzen",
+   "m1-gz-st-serie",
    "m1-pk-gz-2aus5",
    "m1-pk-gz-differenz",
+   "m1-gz-st-summe",
    "m1-pk-gz-t2"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-bruch",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.",
   "titel": "Übung: Brüche und Dezimalzahlen",
-  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-br-kuerzen",
    "m1-pk-br-strich",
@@ -23985,18 +24427,24 @@ const PK_VORLAGEN=[
    "m1-pk-br-kochen",
    "m1-pk-br-stunden",
    "m1-pk-br-zuord",
+   "m1-br1-zwoelftel",
+   "m1-br1-teil",
+   "m1-br2-torte",
+   "m1-br-st-serie",
    "m1-pk-br-2aus5",
    "m1-pk-br-rest",
-   "m1-pk-br-tank"
-  ]
+   "m1-pk-br-tank",
+   "m1-br-st-kurs"
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-mengen",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Zahlenmengen",
-  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-zm-einordnen",
    "m1-pk-zm-ordnen",
@@ -24005,17 +24453,20 @@ const PK_VORLAGEN=[
    "m1-pk-zm-zuord",
    "m1-pk-zm-mengen",
    "m1-pk-zm-liegt",
+   "m1-zm-st-rational",
+   "m1-zm-st-ausdruck",
    "m1-pk-zm-fliesen",
    "m1-pk-zm-ungerade"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-prozent",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Prozentrechnen",
-  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).",
+  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-pr-serie",
    "m1-pk-pr-tabelle",
@@ -24023,19 +24474,23 @@ const PK_VORLAGEN=[
    "m1-pk-pr-erde",
    "m1-pk-pr-benzin",
    "m1-pk-pr-steuer",
+   "m1-pr1-serie",
    "m1-pk-pr-zuord",
    "m1-pk-pr-2aus5",
+   "m1-pr-st-kleid",
+   "m1-pr-st-flug",
    "m1-pk-pr-miete",
    "m1-pk-pr-verein"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-terme",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Terme aufstellen und vereinfachen",
-  "beschr": "Passt zum Lernpfad „Terme aufstellen und vereinfachen“. Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).",
+  "beschr": "Passt zum Lernpfad „Terme aufstellen und vereinfachen“. Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-te-serie",
    "m1-pk-te-klammer",
@@ -24043,19 +24498,25 @@ const PK_VORLAGEN=[
    "m1-pk-te-einsetzen",
    "m1-pk-te-rad",
    "m1-pk-te-zaun",
+   "m1-te1-zuord",
+   "m1-te3-fehler",
    "m1-pk-te-zuord",
    "m1-pk-te-2aus5",
+   "m1-te2-luecke",
+   "m1-te-st-positiv",
+   "m1-te-st-museum",
    "m1-pk-te-fest",
    "m1-pk-te-kalender"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-gleichungen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Lineare Gleichungen lösen",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-gl-serie",
    "m1-pk-gl-zwei",
@@ -24063,19 +24524,25 @@ const PK_VORLAGEN=[
    "m1-pk-gl-klammer",
    "m1-pk-gl-bruch",
    "m1-pk-gl-rechteck",
+   "m1-gl2-minus",
+   "m1-gl2-rad",
    "m1-pk-gl-zuord",
    "m1-pk-gl-ohne",
+   "m1-gl3-aequi",
+   "m1-gl-st-aequiv",
+   "m1-gl-st-koerper",
    "m1-pk-gl-tonnen",
    "m1-pk-gl-jobs"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-textaufgaben",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Textaufgaben mit Gleichungen",
-  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).",
+  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-tx-raetsel",
    "m1-pk-tx-terme",
@@ -24083,19 +24550,24 @@ const PK_VORLAGEN=[
    "m1-pk-tx-alter",
    "m1-pk-tx-weg",
    "m1-pk-tx-einholen",
+   "m1-tx1-preis",
    "m1-pk-tx-zuord",
    "m1-pk-tx-2aus5",
+   "m1-tx2-spaeter",
+   "m1-tx-st-rad",
+   "m1-tx-st-sport",
    "m1-pk-tx-ausflug",
    "m1-pk-tx-wandern"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-winkel",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Winkel, Dreiecke und Vierecke",
-  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).",
+  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-wi-punkte",
    "m1-pk-wi-dreieck",
@@ -24103,35 +24575,44 @@ const PK_VORLAGEN=[
    "m1-pk-wi-uhr",
    "m1-pk-wi-gleichung",
    "m1-pk-wi-zuord",
+   "m1-wi1-zeichen",
+   "m1-wi3-ecke",
    "m1-pk-wi-2aus5",
+   "m1-wi-st-aussagen",
+   "m1-wi-st-koord",
    "m1-pk-wi-koord"
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "pk-m1-flaechen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Flächen berechnen mit Formeln",
-  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).",
+  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-fl-serie",
    "m1-pk-fl-rueck",
    "m1-pk-fl-wand",
    "m1-pk-fl-hoehe",
    "m1-pk-fl-hof",
+   "m1-fl2-boden",
    "m1-pk-fl-zuord",
    "m1-pk-fl-2aus5",
+   "m1-fl-st-aendern",
+   "m1-fl-st-rahmen",
    "m1-pk-fl-acker"
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "pk-m2-potenzen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Potenzen",
-  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier).",
+  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-pt-serie",
    "m2-pk-pt-regeln",
@@ -24139,18 +24620,23 @@ const PK_VORLAGEN=[
    "m2-pk-pt-klammer",
    "m2-pk-pt-vergleich",
    "m2-pk-pt-bakterien",
+   "m2-pt3-kehrwert",
+   "m2-pt3-zuord",
    "m2-pk-pt-zuord",
    "m2-pk-pt-2aus5",
+   "m2-pt-st-regeln",
+   "m2-pt-st-luecke",
    "m2-pk-pt-turnier"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-zehner",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Zehnerpotenzen und Einheiten",
-  "beschr": "Passt zum Lernpfad „Zehnerpotenzen und Einheiten“. Hausübung für etwa eine Woche: drei Serien, Licht von der Sonne, Pool füllen, Größen schätzen, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Blutkörperchen).",
+  "beschr": "Passt zum Lernpfad „Zehnerpotenzen und Einheiten“. Hausübung für etwa eine Woche: drei Serien, Licht von der Sonne, Pool füllen, Größen schätzen, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Blutkörperchen). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-zp-gleit",
    "m2-pk-zp-rechnen",
@@ -24158,17 +24644,21 @@ const PK_VORLAGEN=[
    "m2-pk-zp-licht",
    "m2-pk-zp-pool",
    "m2-pk-zp-zuord",
+   "m2-zp2-ordnen",
    "m2-pk-zp-2aus5",
+   "m2-zp-st-gleit",
+   "m2-zp-st-luecke",
    "m2-pk-zp-blut"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-wurzeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Wurzeln und Hochzahlen als Bruch",
-  "beschr": "Passt zum Lernpfad „Wurzeln und Hochzahlen als Bruch“. Hausübung für etwa eine Woche: zwei Serien, Würfel und Quadrat, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Bremsweg).",
+  "beschr": "Passt zum Lernpfad „Wurzeln und Hochzahlen als Bruch“. Hausübung für etwa eine Woche: zwei Serien, Würfel und Quadrat, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Bremsweg). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-wu-serie",
    "m2-pk-wu-hoch",
@@ -24176,8 +24666,11 @@ const PK_VORLAGEN=[
    "m2-pk-wu-regeln",
    "m2-pk-wu-garten",
    "m2-pk-wu-2aus5",
+   "m2-wu-st-aussagen",
+   "m2-wu-st-luecke",
    "m2-pk-wu-brems"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-reell",
@@ -24194,15 +24687,16 @@ const PK_VORLAGEN=[
    "m2-pk-rk-2aus5",
    "m2-pk-rk-luecke",
    "m2-pk-rk-fliesen"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-binome",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Klammern und binomische Formeln",
-  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).",
+  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-bi-klammer",
    "m2-pk-bi-formeln",
@@ -24210,16 +24704,19 @@ const PK_VORLAGEN=[
    "m2-pk-bi-zuord",
    "m2-pk-bi-2aus5",
    "m2-pk-bi-foto",
+   "m2-bi-st-luecke",
+   "m2-bi-st-614",
    "m2-pk-bi-raum"
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-formeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Formeln umformen und deuten",
-  "beschr": "Passt zum Lernpfad „Formeln umformen und deuten“. Hausübung für etwa eine Woche: zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad).",
+  "beschr": "Passt zum Lernpfad „Formeln umformen und deuten“. Hausübung für etwa eine Woche: zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-fo-terme",
    "m2-pk-fo-zahlen",
@@ -24228,16 +24725,19 @@ const PK_VORLAGEN=[
    "m2-pk-fo-fahrenheit",
    "m2-pk-fo-pendel",
    "m2-pk-fo-2aus5",
-   "m2-pk-fo-wind"
-  ]
+   "m2-fo-st-luecke",
+   "m2-pk-fo-wind",
+   "m2-fo-st-satellit"
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-ungleichungen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Ungleichungen und Intervalle",
-  "beschr": "Passt zum Lernpfad „Ungleichungen und Intervalle“. Hausübung für etwa eine Woche: eine Serie, ganze Zahlen im Intervall, Kinocard, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Handytarife).",
+  "beschr": "Passt zum Lernpfad „Ungleichungen und Intervalle“. Hausübung für etwa eine Woche: eine Serie, ganze Zahlen im Intervall, Kinocard, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Handytarife). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-un-loesen",
    "m2-pk-un-zeichen",
@@ -24245,17 +24745,21 @@ const PK_VORLAGEN=[
    "m2-pk-un-ganz",
    "m2-pk-un-zuord",
    "m2-pk-un-kino",
+   "m2-un2-serie",
    "m2-pk-un-param",
+   "m2-un-st-luecke",
+   "m2-un-st-beide",
    "m2-pk-un-handy"
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-pythagoras",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Satz des Pythagoras",
-  "beschr": "Passt zum Lernpfad „Satz des Pythagoras“. Hausübung für etwa eine Woche: eine Serie, Radtouren, Raute, Formel und Figur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Zelt).",
+  "beschr": "Passt zum Lernpfad „Satz des Pythagoras“. Hausübung für etwa eine Woche: eine Serie, Radtouren, Raute, Formel und Figur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Zelt). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-py-serie",
    "m2-pk-py-weg",
@@ -24263,16 +24767,19 @@ const PK_VORLAGEN=[
    "m2-pk-py-zuord",
    "m2-pk-py-punkte",
    "m2-pk-py-2aus5",
+   "m2-py-st-2aus5",
+   "m2-py-st-formel",
    "m2-pk-py-pyramide"
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "pk-m2-kreis",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Kreis und Körper",
-  "beschr": "Passt zum Lernpfad „Kreis und Körper“. Hausübung für etwa eine Woche: zwei Serien, Tisch und Tischdecke, Fläche aus dem Umfang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Regentonne).",
+  "beschr": "Passt zum Lernpfad „Kreis und Körper“. Hausübung für etwa eine Woche: zwei Serien, Tisch und Tischdecke, Fläche aus dem Umfang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Regentonne). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-kk-kreis",
    "m2-pk-kk-koerper",
@@ -24280,8 +24787,11 @@ const PK_VORLAGEN=[
    "m2-pk-kk-formel",
    "m2-pk-kk-zuord",
    "m2-pk-kk-2aus5",
+   "m2-kk-st-luecke",
+   "m2-kk-st-formel",
    "m2-pk-kk-dose"
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "pk-m3-qg-sonder",
@@ -24299,7 +24809,8 @@ const PK_VORLAGEN=[
    "m3-pk-qg1-2aus5",
    "m3-pk-qg1-param",
    "m3-pk-qg1-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-formel",
@@ -24317,7 +24828,8 @@ const PK_VORLAGEN=[
    "m3-pk-qg2-2aus5",
    "m3-pk-qg2-luecke",
    "m3-pk-qg2-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-faelle",
@@ -24335,7 +24847,8 @@ const PK_VORLAGEN=[
    "m3-pk-qg3-2aus5",
    "m3-pk-qg3-luecke",
    "m3-pk-qg3-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-extra",
@@ -24352,7 +24865,8 @@ const PK_VORLAGEN=[
    "m3-pk-qg4-mc",
    "m3-pk-qg4-luecke",
    "m3-pk-qg4-beet"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-fkt-grund",
@@ -24370,7 +24884,8 @@ const PK_VORLAGEN=[
    "m3-pk-fg-werte",
    "m3-pk-fg-stellen",
    "m3-pk-fg-t2"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-lf-kd",
@@ -24388,7 +24903,8 @@ const PK_VORLAGEN=[
    "m3-pk-lf1-2aus5",
    "m3-pk-lf1-zuord",
    "m3-pk-lf1-pool"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-lf-modelle",
@@ -24406,7 +24922,8 @@ const PK_VORLAGEN=[
    "m3-pk-lf2-2aus5",
    "m3-pk-lf2-zuord",
    "m3-pk-lf2-kerzen"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-qf-graph",
@@ -24424,7 +24941,8 @@ const PK_VORLAGEN=[
    "m3-pk-qf1-zuord",
    "m3-pk-qf2-zuord",
    "m3-pk-qf1-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-qf-null",
@@ -24442,7 +24960,8 @@ const PK_VORLAGEN=[
    "m3-pk-qf1-2aus5",
    "m3-pk-qf2-2aus5",
    "m3-pk-qf2-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-ip",
@@ -24460,7 +24979,8 @@ const PK_VORLAGEN=[
    "m3-pk-ip-2aus5",
    "m3-pk-ip-luecke",
    "m3-pk-ip-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-pot",
@@ -24480,7 +25000,8 @@ const PK_VORLAGEN=[
    "m3-pk-pot-2aus5",
    "m3-pk-pot-luecke",
    "m3-pk-pot-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-tr-grund",
@@ -24498,7 +25019,8 @@ const PK_VORLAGEN=[
    "m3-pk-tr1-zuord",
    "m3-pk-tr1-2aus5",
    "m3-pk-tr1-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-anw",
@@ -24516,7 +25038,8 @@ const PK_VORLAGEN=[
    "m3-pk-tr2-zuord",
    "m3-pk-tr2-2aus5",
    "m3-pk-tr2-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-ek",
@@ -24533,7 +25056,8 @@ const PK_VORLAGEN=[
    "m3-pk-tr3-zuord",
    "m3-pk-tr3-2aus5",
    "m3-pk-tr3-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-extra",
@@ -24551,7 +25075,8 @@ const PK_VORLAGEN=[
    "m3-tr4-parallelogramm",
    "m3-pk-trx-2aus5",
    "m3-pk-trx-park"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m4-tupel",
@@ -25037,7 +25562,8 @@ const PK_VORLAGEN=[
    "m6-pk-ae-param",
    "m6-pk-ae-woelfe",
    "m6-pk-ae-param-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-differenzengleichungen",
@@ -25054,7 +25580,8 @@ const PK_VORLAGEN=[
    "m6-pk-dg-tee",
    "m6-pk-dg-hirsche",
    "m6-pk-dg-kredit"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-ableitungsregeln",
@@ -25073,7 +25600,8 @@ const PK_VORLAGEN=[
    "m6-pk-ar-bruch",
    "m6-pk-ar-ski",
    "m6-pk-ar-efkt"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-ableitung-anwenden",
@@ -25092,7 +25620,8 @@ const PK_VORLAGEN=[
    "m6-pk-aa-k",
    "m6-pk-aa-getraenk",
    "m6-pk-aa-param"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-graphisch-ableiten",
@@ -25111,7 +25640,8 @@ const PK_VORLAGEN=[
    "m6-pk-ga-wende",
    "m6-pk-ga-gleich",
    "m6-pk-ga-stausee"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-kurvendiskussion",
@@ -25131,7 +25661,8 @@ const PK_VORLAGEN=[
    "m6-pk-kd-kosten",
    "m6-pk-kd-skipiste",
    "m6-pk-kd-param-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "pk-m6-funktionen-aufsuchen",
@@ -25150,7 +25681,8 @@ const PK_VORLAGEN=[
    "m6-pk-af-erloes",
    "m6-pk-af-radweg",
    "m6-pk-af-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "pk-m6-zufallsvariable",
@@ -25169,7 +25701,8 @@ const PK_VORLAGEN=[
    "m6-pk-zv-werte",
    "m6-pk-zv-wuerfeln",
    "m6-pk-zv-rad"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-erwartungswert",
@@ -25188,7 +25721,8 @@ const PK_VORLAGEN=[
    "m6-pk-ew-fair",
    "m6-pk-ew-quiz",
    "m6-pk-ew-lotterie"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-kombinatorik",
@@ -25207,7 +25741,8 @@ const PK_VORLAGEN=[
    "m6-pk-kb-fuenf",
    "m6-pk-kb-antwort",
    "m6-pk-kb-pizza"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-binomialverteilung",
@@ -25226,7 +25761,8 @@ const PK_VORLAGEN=[
    "m6-pk-bv-retour",
    "m6-pk-bv-kino",
    "m6-pk-bv-param"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m7-stammfunktion",
@@ -25247,7 +25783,8 @@ const PK_VORLAGEN=[
    "m7-pk-sf-bedingung",
    "m7-sf-st-speicher",
    "m7-pk-sf-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-integrationsregeln",
@@ -25269,7 +25806,8 @@ const PK_VORLAGEN=[
    "m7-pk-ir-umformen",
    "m7-pk-ir-tunnel",
    "m7-pk-ir-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-bestimmtes-integral",
@@ -25289,7 +25827,8 @@ const PK_VORLAGEN=[
    "m7-pk-bi-param",
    "m7-pk-bi-keller",
    "m7-pk-bi-param-t2"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-flaechenberechnung",
@@ -25312,7 +25851,8 @@ const PK_VORLAGEN=[
    "m7-pk-fb-zwei",
    "m7-pk-fb-logo",
    "m7-pk-fb-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-wegintegrale",
@@ -25333,7 +25873,8 @@ const PK_VORLAGEN=[
    "m7-pk-wi-anfahren",
    "m7-pk-wi-skikurs",
    "m7-pk-wi-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-volumsintegrale",
@@ -25355,7 +25896,8 @@ const PK_VORLAGEN=[
    "m7-pk-vi-param",
    "m7-pk-vi-vase",
    "m7-pk-vi-param-t2"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-aenderungsraten",
@@ -25377,7 +25919,8 @@ const PK_VORLAGEN=[
    "m7-pk-ra-seilzug",
    "m7-pk-ra-herz",
    "m7-pk-ra-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-numerisch",
@@ -25397,7 +25940,8 @@ const PK_VORLAGEN=[
    "m7-pk-ni-zisterne",
    "m7-pk-ni-regen",
    "m7-pk-ni-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-stetige-zv",
@@ -25415,7 +25959,8 @@ const PK_VORLAGEN=[
    "m7-pk-sz-2aus5",
    "m7-pk-sz-param",
    "m7-pk-sz-t2"
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "pk-m7-normalverteilung",
@@ -25437,7 +25982,8 @@ const PK_VORLAGEN=[
    "m7-nv-intervall",
    "m7-pk-nv-reaktion",
    "m7-pk-nv-param"
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  }
 ];
 const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
@@ -37238,12 +37784,33 @@ document.addEventListener('change', async e => { if (e.target.id !== 'infDr') re
 const LZ_MIX = 'Gemischte Themen';
 const lzKurs = x => klasseById(x?.klasse || defKl());
 const lzFertig = (x, was) => !!x.vorlage || (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).some(v => v.id === x.id);
-/* Überschriften der Kursansicht. Derzeit genau die Kursthemen; gemeinsame Überschriften für mehrere Themen setzen nur hier an:
-   lzGr = Überschrift eines fertigen Inhalts, lzGrVon = Überschrift zu einem Thema, lzGrOrd = Reihenfolge, lzZiele = wohin man verschieben kann */
-function lzGr(x, was, k) { return lzThema(x, was); }
-function lzGrVon(th, k) { return th; }
-function lzGrOrd(k) { return k ? klThemen(k) : []; }
-function lzZiele(k) { return lzGrOrd(k); }
+/* Themengebiete im Kurs (Johannes, 2.1.2027): Am Abendgymnasium stehen Lernpfade und Aufgabenpakete unter wenigen gemeinsamen Überschriften.
+   Die Vorlagen tragen dafür das Feld gruppe, LZ_GRUPPEN gibt je Modul die Reihenfolge an (beides aus tools/mathe_pfade_gen.py).
+   Die feinen Themen (lzThema) bleiben für Aufgabenbank, Schularbeit, Lernstand und die Themenwahl beim Anlegen eines Kurses. */
+/* Abendgymnasium: Die Kurszeile der Werkzeug-Seite kennt die Schulart nicht, aber die Stufe (Modul statt Klasse). */
+const lzGrAn = k => typeof LZ_GRUPPEN !== 'undefined' && !!k && k.stufe !== 'Klasse' && kSek(k) !== 1 && !!LZ_GRUPPEN[k.modul];
+const lzGrTh = {};   /* Modul → Thema → Gruppe: für eigene Lernpfade und Pakete und für Vorlagen ohne gruppe */
+function lzGr(x, was, k) {
+  const th = lzThema(x, was);
+  if (!lzGrAn(k)) return th;
+  const V = (was === 'pf' ? PF_VORLAGEN : PK_VORLAGEN).find(v => v.id === (x.vorlage || x.id));
+  if (V?.gruppe && +V.m === +k.modul) return V.gruppe;
+  return lzGrVon(th, k);
+}
+/* Überschrift zu einem feinen Thema */
+function lzGrVon(th, k) {
+  if (!lzGrAn(k)) return th;
+  const m = lzGrTh[k.modul] || (lzGrTh[k.modul] = (() => { const o = {}; PF_VORLAGEN.forEach(v => { if (+v.m !== +k.modul || !v.gruppe) return; const t = lzThema(v, 'pf'); if (t && !o[t]) o[t] = v.gruppe; }); return o; })());
+  return m[th] || th;
+}
+function lzGrOrd(k) {
+  const T = k ? klThemen(k) : [];
+  if (!lzGrAn(k)) return T;
+  const G = LZ_GRUPPEN[k.modul];
+  return [...G, ...T.filter(t => !G.includes(t))];
+}
+/* Wohin man verschieben kann: ohne die feinen Themen, die in einer gemeinsamen Überschrift aufgehen */
+function lzZiele(k) { return lzGrOrd(k).filter(t => lzGrAn(k) && LZ_GRUPPEN[k.modul].includes(t) || lzGrVon(t, k) === t); }
 /* Themengebiete der enthaltenen Aufgaben, in der Reihenfolge des Kurses */
 function lzInhalte(x, was) {
   const k = lzKurs(x), ord = k ? klThemen(k) : [], ber = kursBer(k), m = new Set();
