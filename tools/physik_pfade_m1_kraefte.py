@@ -176,7 +176,7 @@ Im rechten Winkel hilft der Satz des Pythagoras.
 > **Resultierende Kraft:** die Summe aller Kräfte auf **einen** Körper. Ziehen zwei Kräfte schräg, ist sie die Diagonale im Parallelogramm.
 > [[Skizze ph-mb-resultierend]]""")
 
-T('Mia am Fahrrad', """**Mia tritt kräftig in die Pedale, immer gleich fest. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?
+T('Mia am Fahrrad', """**Mia tritt im höchsten Gang immer gleich fest. Warum wird sie nicht immer schneller?** Was glaubst du?
 
 [[Klick]]
 
@@ -188,6 +188,14 @@ T('Mia am Fahrrad', """**Mia tritt kräftig in die Pedale, immer gleich fest. Wa
 | Ausrollen | [[+]] nur noch Widerstand | [[+]] wird langsamer |
 
 Der Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.
+
+[[Klick]]
+
+**Und bei Gegenwind?** Was ändert sich?
+
+[[Klick]]
+
+Dann gleicht der Luftwiderstand den Antrieb schon bei kleinerem Tempo aus.
 
 [[Klick]]
 
