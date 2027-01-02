@@ -1,6 +1,6 @@
 """Physik Modul 1, Themengebiet Impuls und Drehbewegungen: Lernpfade „Impuls und Stöße“ und „Kreisbewegung und Drehimpuls“.
 Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
-Aufgaben: ph1-im-*, ph1-ro-*. Animationen autodrom, kreisen, kettereisst, sesseldreh, zylinderrennen (ph500v.js)."""
+Aufgaben: ph1-im-*, ph1-ro-*. Animationen airhockey, skatewurf, kreisen, kettereisst, sesseldreh, zylinderrennen (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -31,6 +31,7 @@ Der leichtere, schnellere Spieler trifft härter.
 [[Klick]]
 
 > **Impuls = Masse mal Geschwindigkeit:**
+> [[Skizze ph-mb-impuls]]
 > ~ p = m · v
 > | Zeichen | Bedeutung | Einheit |
 > | p | Impuls | [p] = 1 kg·m/s |
@@ -38,34 +39,37 @@ Der leichtere, schnellere Spieler trifft härter.
 > | v | Geschwindigkeit | [v] = 1 m/s |
 > Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus.""")
 
-T('Im Autodrom', """**Tom (mit Wagen 200 kg) fährt mit 3 m/s auf Mias stehenden Wagen (100 kg) auf. Die Wagen verhaken sich. Wie schnell sind beide danach?** Was glaubst du?
+T('Stoß am Airhockeytisch', """**Scheibe 1 (200 g) gleitet mit 3 m/s auf die ruhende Scheibe 2 (100 g). Wie schnell sind beide nach dem Stoß?** Was glaubst du?
 
-[[Animation autodrom]]
-
-[[Klick]]
-
-**Impuls von Tom plus Impuls von Mia:**
-
-~ vorher: 200 · 3 + 100 · 0 = 600
-~ verhakt: 200 · 2 + 100 · 2 = 600
-~ abgeprallt: 200 · 1 + 100 · 4 = 600
-
-Der Impuls wandert von Tom zu Mia. Die **Summe** bleibt gleich.
+[[Animation airhockey]]
 
 [[Klick]]
 
-> **Impulserhaltungssatz:** Wirkt keine Kraft von außen, dann bleibt der Gesamtimpuls gleich:
+**Impuls von Scheibe 1 plus Impuls von Scheibe 2** (200 g = 0,2 kg, 100 g = 0,1 kg):
+
+~ vorher: 0,2 · 3 + 0,1 · 0 = 0,6
+~ abgeprallt: 0,2 · 1 + 0,1 · 4 = 0,6
+~ haften: 0,2 · 2 + 0,1 · 2 = 0,6
+
+Impuls wandert von Scheibe 1 zu Scheibe 2. Die **Summe** bleibt gleich: 0,6 kg·m/s.
+
+[[Klick]]
+
+> **Impulserhaltungssatz:** Ohne resultierende Kraft von außen bleibt der Gesamtimpuls gleich:
+> [[Skizze ph-mb-stoss]]
 > ~ vorher = nachher
 > ~ m₁ · v₁ + m₂ · v₂ = m₁ · v₁′ + m₂ · v₂′
 > Der Strich ′ bedeutet „nach dem Stoß“.
 
 [[Klick]]
 
-**Warum ist das so?** Beide Wagen spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Tom an Impuls verliert, bekommt Mia dazu.""")
+**Warum ist das so?** Beide Scheiben spüren gleich große, entgegengesetzte Kräfte (3. Newtonsches Gesetz), und das gleich lang. Was Scheibe 1 an Impuls verliert, bekommt Scheibe 2 dazu.
+
+**Warum Airhockey?** Die Scheiben schweben auf Luft. Es gibt fast keine Reibung, die den Impuls ändert.""")
 
 T('Rückstoß', """**Mia steht auf dem Skateboard und wirft einen Medizinball nach vorne. Wie schnell rollt sie zurück?**
 
-[[Bild ph-skate]]
+[[Animation skatewurf]]
 
 | | Medizinball | Mia mit Board |
 | Masse | [[+]] 3 kg | [[+]] 60 kg |
@@ -90,7 +94,7 @@ Vorher steht alles still, der Gesamtimpuls ist **null**. Er muss auch nachher nu
 
 A('Übung 1: Impuls und Rückstoß', ['ph1-im-bodycheck-mc', 'ph1-im-luecke'])
 
-T('Elastisch oder unelastisch?', """**Zurück ins Autodrom: Der Impuls war immer 600. Bleibt auch die Bewegungsenergie gleich?**
+T('Elastisch oder unelastisch?', """**Zurück zum Airhockey: Der Impuls war immer 0,6. Bleibt auch die Bewegungsenergie gleich?**
 
 Bewegungsenergie (mehr dazu im Lernpfad über die Energie):
 
@@ -98,28 +102,28 @@ Bewegungsenergie (mehr dazu im Lernpfad über die Energie):
 
 [[Klick]]
 
-| | Tom | Mia | Summe |
-| vorher | [[+]] [[200 · 3² | 2]] = 900 J | [[+]] 0 J | [[+]] **900 J** |
-| prallen ab | [[+]] [[200 · 1² | 2]] = 100 J | [[+]] [[100 · 4² | 2]] = 800 J | [[+]] **900 J** |
-| verhaken sich | [[+]] [[200 · 2² | 2]] = 400 J | [[+]] [[100 · 2² | 2]] = 200 J | [[+]] **600 J** |
+| | Scheibe 1 | Scheibe 2 | Summe |
+| vorher | [[+]] [[0,2 · 3² | 2]] = 0,9 J | [[+]] 0 J | [[+]] **0,9 J** |
+| prallen ab | [[+]] [[0,2 · 1² | 2]] = 0,1 J | [[+]] [[0,1 · 4² | 2]] = 0,8 J | [[+]] **0,9 J** |
+| haften | [[+]] [[0,2 · 2² | 2]] = 0,4 J | [[+]] [[0,1 · 2² | 2]] = 0,2 J | [[+]] **0,6 J** |
 
-Beim Verhaken fehlen 300 J. Sie sind **innere Energie** geworden: Die Stoßstangen bleiben verbogen und sind ein wenig wärmer.
+Beim Haften fehlen 0,3 J. Sie sind **innere Energie** geworden: Das Klettband hat sich verformt und ist ein wenig wärmer.
 
 [[Klick]]
 
 > | | elastischer Stoß | unelastischer Stoß |
 > | Impuls | bleibt gleich | bleibt gleich |
 > | Bewegungsenergie | bleibt gleich | wird kleiner |
-> | Beispiele | Billardkugeln, Curlingsteine | Knete, Fangen, Ankuppeln |
+> | Beispiele | fast: Billardkugeln, Airhockey | Knete, Fangen, Ankuppeln |
 
 [[Klick]]
 
-**Elastische Stöße gegen einen ruhenden Körper:**
+**Elastischer, genau zentraler Stoß gegen einen ruhenden Körper:**
 
 | Wer stößt? | Was passiert? |
-| beide gleich schwer | [[+]] Der Stoßende bleibt stehen, der andere fährt mit seinem Tempo weiter. |
-| schwer gegen leicht (Golfschläger gegen Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |
-| leicht gegen schwer (Tennisball gegen Wand) | [[+]] Der Leichte prallt zurück. |
+| beide gleich schwer (Billard) | [[+]] Der Stoßende bleibt stehen, der andere übernimmt sein Tempo. |
+| schwer gegen leicht (Golfschläger, Ball) | [[+]] Der Leichte wird fast doppelt so schnell wie der Schwere. |
+| leicht gegen schwer (Tennisball, Wand) | [[+]] Der Leichte prallt zurück. |
 
 [[Klick]]
 
@@ -184,7 +188,7 @@ A('Übung 2: Stöße im Diagramm', ['ph1-im-vt-tab', 'ph1-im-curling-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Impuls | p = m · v, Vektor, Einheit kg·m/s |
-> | Impulserhaltung | Gesamtimpuls vorher = nachher (ohne Kraft von außen) |
+> | Impulserhaltung | Gesamtimpuls vorher = nachher (ohne resultierende Kraft von außen) |
 > | Rückstoß | aus der Ruhe: gleich große Impulse in Gegenrichtung |
 > | elastischer Stoß | Bewegungsenergie bleibt gleich; gleich schwere Körper tauschen die Geschwindigkeit |
 > | unelastischer Stoß | ein Teil der Bewegungsenergie wird innere Energie (bleibende Verformung, Erwärmung); bleiben sie zusammen: m₁ · v₁ = (m₁ + m₂) · v′ |
@@ -199,7 +203,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-im-ft-tab', 'ph1-im-st-stoss-mc', 'ph1-im-st-stellung-mc'])
 
 PF('impuls', 'Impuls und Stöße',
-   'Bodycheck und Autodrom: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag.',
+   'Bodycheck und Airhockey: Impuls, Impulserhaltung und Rückstoß, elastische und unelastische Stöße, Kraftstoß und Airbag.',
    'Impuls und Drehbewegungen')
 PK('impuls', 'Impuls und Stöße', ['ph1-im-astro', 'ph1-im-autodrom-tab', 'ph1-im-airbag', 'ph1-im-st-tormann', 'ph1-pk-im-boot', 'ph1-pk-im-kugel-tab', 'ph1-pk-im-luecke', 'ph1-pk-im-rakete-mc', 'ph1-pk-im-klick', 'ph1-pk-im-elast', 'ph1-pk-im-stellung-mc'], 'Impuls und Drehbewegungen')
 
@@ -229,6 +233,7 @@ Doppelter Radius, doppelte Geschwindigkeit.
 [[Klick]]
 
 > **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.
+> [[Skizze ph-mb-bahn]]
 > ~ v = [[2 · r · π | T]]
 > | Zeichen | Bedeutung | Einheit |
 > | v | Bahngeschwindigkeit | [v] = 1 m/s |
@@ -339,6 +344,7 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 [[Klick]]
 
 > **Drehimpuls:**
+> [[Skizze ph-mb-dreh]]
 > ~ L = J · ω
 > **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:
 > ~ J · ω = J′ · ω′
@@ -398,7 +404,7 @@ T('Das Wichtigste auf einen Blick', """Geradlinige Bewegung und Drehung gehorche
 > | Masse m | Trägheitsmoment J |
 > | Impuls p = m · v | Drehimpuls L = J · ω |
 > | E_kin = [[m · v² | 2]] | E_rot = [[J · ω² | 2]] |
-> | Impulserhaltung (Autodrom) | Drehimpulserhaltung (Drehsessel, Pulsar) |
+> | Impulserhaltung (Airhockey) | Drehimpulserhaltung (Drehsessel, Pulsar) |
 
 > **Zentripetalkraft:** F_Z = [[m · v² | r]], zeigt zur Mitte. Kette, Reibung oder Gravitation liefern sie.
 > **Zentrifugalkraft:** Scheinkraft, nur für Mitfahrende.
