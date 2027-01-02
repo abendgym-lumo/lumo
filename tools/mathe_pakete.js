@@ -913,6 +913,24 @@
   ]
  },
  {
+  "id": "pk-m3-tr-extra",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Extra: Flächenformel, Sinussatz und Cosinussatz",
+  "beschr": "Passt zum Lernpfad „Extra: Flächenformel, Sinussatz und Cosinussatz“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Flächeninhalt, Dreiecke auflösen, zwei mögliche Dreiecke, Fahnenmast am Hang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Park).",
+  "aufgaben": [
+   "m3-pk-tr3-flaeche",
+   "m3-pk-trx-wsw",
+   "m3-pk-trx-ssw",
+   "m3-pk-trx-sss",
+   "m3-pk-trx-mast",
+   "m3-tr4-parallelogramm",
+   "m3-pk-trx-2aus5",
+   "m3-pk-trx-park"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 3,
