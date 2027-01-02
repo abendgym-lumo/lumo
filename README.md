@@ -25,3 +25,6 @@ Alles entsteht beim Drucken aus dem aktuellen Text des Lernpfads. Wird ein Lernp
 
 ## Start & Infos
 `tools/infos.js` und `tools/infos.css`: Einstieg für Studierende, Vorwort und Beurteilung (von der Lehrkraft bearbeitbar), Empfehlung „Papier oder online“ und eine Kurzanleitung, die nur Lehrkräfte sehen.
+
+## Auf Angabe und Zeichnungen schreiben
+`tools/stift.js` und `tools/stift.css`: Stift, Leuchtstift, Lineal, Rechteck und Radierer direkt auf Text und Zeichnungen, beim Präsentieren auf der ganzen Folie, sonst bei den Übungsaufgaben (auch für Studierende). Striche im Text hängen am nächsten Wort und wandern beim Umbruch mit, Striche auf Zeichnungen wachsen beim Vergrößern mit. Gespeichert wird wie bei der Schreibfläche.

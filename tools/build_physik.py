@@ -198,7 +198,7 @@ rep("""  const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','
 rep('<h2 style="margin:0">Auswertung</h2>', '<h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2>')
 rep('<h2 style="margin:0">Diagnose</h2>', '<h2 class="sr-only">Lernstand je Thema</h2>')
 rep("  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n}",
-    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoFuellen();\n  await lumoKopie();\n  await lumoTitel();\n  lumoFilter();\n  await infLaden();\n}")
+    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoFuellen();\n  await lumoKopie();\n  await lumoPakete();\n  await lumoTitel();\n  lumoFilter();\n  await infLaden();\n}")
 
 # Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
 rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
@@ -226,10 +226,10 @@ rep("/* ---------- Kurszuordnung ---------- */", """/* ---------- Kurse in Lumo 
 async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')return;for(const p of [...st.pakete,...(st.pkZ||[])]){if(!p.vorlage||!/^Hausübung: /.test(p.titel||''))continue;const v=PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!v||!/^Übung: /.test(v.titel)||p.titel!=='Hausübung: '+v.titel.slice(7))continue;p.titel=v.titel;try{await dset('pakete/'+p.id,p)}catch(e){}}}
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
-  const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[];
-  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o)}
-   for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o)}
-   await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length})}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
+  const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[],ids={};
+  try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:'',versteckt:true});await dset('pakete/'+o.id,o);neuP.push(o);ids[p.id]=o.id}
+   for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o);ids[p.id]=o.id}
+   await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length});await anoKopie(von,k.id,ids)}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
   if(k.id===window.LUMO_KURS){const q=klasseById(von);const n1=neuP.length,n2=neuPf.length;
    setTimeout(()=>toast(n1||n2?`Aus „${q.name.replace(' (archiviert)','')}“ übernommen: ${n1} ${n1===1?'Aufgabenpaket':'Aufgabenpakete'} (noch ausgeblendet) und ${n2} ${n2===1?'Lernpfad':'Lernpfade'}.`:`„${q.name.replace(' (archiviert)','')}“ hat noch keine Aufgabenpakete oder Lernpfade.`),400)}}}
@@ -338,10 +338,13 @@ rep("Lernpfad eingeblendet: Studierende sehen ihn wieder.", "Lernpfad eingeblend
 rep(" Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.", "")
 rep("</style>", "\n" + pathlib.Path("tools/kurs.css").read_text(encoding="utf-8") + "</style>")
 
+# Mit Stift und Leuchtstift auf Angabe und Zeichnungen schreiben (2.1.2027). Siehe tools/stift.js.
+rep("</style>", "\n" + pathlib.Path("tools/stift.css").read_text(encoding="utf-8") + "</style>")
+
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/fassungen.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript_kurz.js").read_text(encoding="utf-8") + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/kurs.js").read_text(encoding="utf-8") + pathlib.Path("tools/stift.js").read_text(encoding="utf-8") + pathlib.Path("tools/fassungen.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 # Zwei Fassungen (normal und leichter) und Zuteilung an einzelne Schüler:innen (01.01.2027). Siehe tools/fassungen.js.
 rep("&&st.role==='schueler');", "&&st.role==='schueler')&&fasSicht(p);")
@@ -350,8 +353,8 @@ rep("function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl);", "function p
 rep("forEach(p=>{o[p.id]=++mx});return o}", "forEach(p=>{o[p.id]=++mx});l.forEach(p=>{o[p.id+'-l']=o[p.id]});return o}")
 rep("st.pfade.filter(p=>p.klasse===kl&&!p.nr).forEach(p=>{p.nr=o[p.id];neu.push(p)})", "st.pfade.filter(p=>p.klasse===kl&&!p.nr&&!fasL(p)).forEach(p=>{p.nr=o[p.id];neu.push(p)})")
 rep("const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von)", "const ps=fasN(st.pakete).filter(p=>p.klasse===von),pfs=fasN(st.pfade).filter(p=>p.klasse===von)")
-rep("await dset('pakete/'+o.id,o);neuP.push(o)}", "await dset('pakete/'+o.id,o);await fasMitKopie(p,o,'pakete/');neuP.push(o)}")
-rep("await dset('pfade/'+o.id,o);neuPf.push(o)}", "await dset('pfade/'+o.id,o);await fasMitKopie(p,o,'pfade/');neuPf.push(o)}")
+rep("await dset('pakete/'+o.id,o);neuP.push(o);", "await dset('pakete/'+o.id,o);await fasMitKopie(p,o,'pakete/');neuP.push(o);")
+rep("await dset('pfade/'+o.id,o);neuPf.push(o);", "await dset('pfade/'+o.id,o);await fasMitKopie(p,o,'pfade/');neuPf.push(o);")
 rep("lzGruppen(st.pakete,'pk').map(", "lzGruppen(fasN(st.pakete),'pk').map(")
 rep("lzGruppen(st.pfade,'pf').map(", "lzGruppen(fasN(st.pfade),'pf').map(")
 rep("const pk=st.pakete.filter(p=>p.klasse===kl),pf=st.pfade.filter(p=>p.klasse===kl),ts=", "const pk=fasN(st.pakete).filter(p=>p.klasse===kl),pf=fasN(st.pfade).filter(p=>p.klasse===kl),ts=")

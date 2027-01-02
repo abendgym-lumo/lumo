@@ -65,7 +65,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(skTipp, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(skTipp, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?I:/.test(c) || /^\?[ST]:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
@@ -352,6 +352,30 @@ function skFest(b) {
     const f = document.createElement('span'); f.className = 'sk-fest'; f.textContent = m[0]; v.data = v.data.slice(0, m.index); e.before(f); f.append(e);
   });
 }
+/* Teilaufgabe zum Ankreuzen neben einem Bild: Stehen lange Antworten in der schmalen Spalte, wird sie sehr hoch und unter dem Bild
+   bleibt es leer. Dann beginnt der Teil erst unter dem Bild und bekommt die ganze Breite, wenn die Aufgabe dadurch kürzer wird
+   (Johannes, 30.12.: „Platzaufteilung problematisch“). */
+function skUnter(b) {
+  b.querySelectorAll('.sk-q.sk-lang:has(>.graph)>.sk-teil:has(.sk-mc)').forEach(e => {
+    const q = e.parentElement, f = q.querySelector(':scope>.graph'), h = q.offsetHeight;
+    if (getComputedStyle(f).float !== 'right' || e.getBoundingClientRect().top >= f.getBoundingClientRect().bottom) return;
+    e.classList.add('sk-unterm'); if (q.offsetHeight > h - 3 * SK_MM) e.classList.remove('sk-unterm');
+  });
+}
+/* Zeichen, die es in der fetten Bildschrift nicht gibt (∈, ∥, ℝ …), verstärkt der Browser künstlich. Manche PDF-Betrachter füllen sie dann ganz aus (Johannes, 01.01.2027, 20:40). In Zeichnungen daher normal statt fett. */
+function skSymbole(b) {
+  const Z = /([⁰⁺⁻₊ₙₛℂℕℚℝℤ⇆⇒∈∉∛∥∪∩⊂⊥⋅⋮⋯✓✕✗]+)/, w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => Z.test(n.data) && n.parentElement.closest('svg text') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT }), T = [];
+  while (w.nextNode()) T.push(w.currentNode);
+  T.forEach(n => {
+    if (+getComputedStyle(n.parentElement).fontWeight < 600) return;
+    n.replaceWith(...n.data.split(Z).filter(x => x).map(x => { if (!Z.test(x)) return x; const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); t.setAttribute('font-weight', '400'); t.textContent = x; return t; }));
+  });
+}
+/* Zeichnungen, die sich in Lumo beim Anklicken bewegen, bekommen ein ▶ in der Ecke (erklärt unter dem Titel); ohne eigene Zeile, damit sich die Seiten nicht verschieben */
+function skKlick(b) {
+  if (typeof KLICK === 'undefined') return;
+  b.querySelectorAll('.graph.bild[data-bild],.graph[data-klg]').forEach(e => { const n = e.dataset.klg || BILDER[e.dataset.bild]?.kl; if (n && KLICK[n] && !e.querySelector('.sk-kl')) e.insertAdjacentHTML('beforeend', '<span class="sk-kl">▶</span>'); });
+}
 /* Etwas kleinere Bilder und Abstände, aber nur, wenn dadurch eine ganze Seite wegfällt */
 const SK_ENG = ['', 'sk-eng1', 'sk-eng2', 'sk-eng3'];
 function skPasst(b) {
@@ -439,7 +463,7 @@ async function skZeig(leiste) {
   const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
   await Promise.all([skBilder(b), skQr()]);
   await Promise.all([...b.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-  if (SK?.lauf === lauf) { skQuer(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
+  if (SK?.lauf === lauf) { skSymbole(b); skKlick(b); skQuer(b); skUnter(b); skPasst(b); skAusgleich(b); d.disabled = false; skZaehle(); }
 }
 const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {

@@ -38,10 +38,6 @@ const SK_KURZ = {
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
   ],
-  'v-m8-trigonometrie': [
-    '**Schieb an α.** ',
-    ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
-  ],
   'v-m6-ableitungsregeln': [
     ' Zieh den Punkt P entlang der Kurve und lies sie am Steigungsdreieck ab.',
     '¶Zieh P an verschiedene Stellen und vergleiche',
@@ -95,46 +91,34 @@ const SK_KURZ = {
     '¶Wer schnell ist, probiert',
     ' Probier es mit den Reglern aus.',
     ['In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.', 'Im Bild oben der Graph von f(x) = x² − 4, unten der Graph einer Stammfunktion F.'],
-    ' Probier in der Animation auch f(x) = x aus.',
+    '¶Den NEW-Trick kennst du aus dem',
+    '¶**Wohin rückt es beim Integrieren?**',
     '¶Bei x² hast du durch Probieren',
     ['Deine Ergebnisse aus dem Probierfeld im Überblick:', 'Stammfunktionen von Potenzen, jeweils mit der Probe F′(x) = f(x):']
   ],
   'v-m7-integrationsregeln': [
     ' Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.'
   ],
-  'v-m7-bestimmtes-integral': [
-    ['In der Animation zur Flächenfunktion war', 'Bei der Flächenfunktion war'],
-    ['Prüfe es in der Animation auch bei f(x) = x², wo der Rand krumm ist:', 'Das gilt auch bei f(x) = x², wo der Rand krumm ist:'],
-    ' Probier zuerst mit dem Regler.'
-  ],
   'v-m7-flaechenberechnung': [
-    ['Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen.', 'Schiebt man beide Graphen nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen, ändert sich die Fläche dazwischen nicht.']
+    ' Schieb beide Graphen mit dem Regler nach oben, bis sie zwischen den Schnittstellen über der x-Achse liegen.', ['Die Form des Logos ändert sich beim Verschieben nicht. Jetzt siehst du:', 'Verschiebt man beide Graphen nach oben, ändert sich die Form des Logos nicht. Dann siehst du:']
   ],
   'v-m7-wegintegrale': [
-    ['Spiel die Fahrt ab. **', '**'],
-    ['In der Animation zeigt der Knopf „Rechteck mit gleicher Fläche“ das Rechteck 6 · 60 = 360. Es ist so groß', 'Das Rechteck 6 · 60 = 360 ist so groß']
+    ' Spiel die Fahrt ab.'
+  ],
+  'v-m7-aenderungsraten': [
+    ' Schalt noch einmal ein und dreh dabei am Regler.',
+    ' Fahr noch einmal los und verändere dabei den Wind.'
   ],
   'v-m7-volumsintegrale': [
-    ' aus der Animation',
-    ['Spiel das Füllen ab. **', '**'],
-    'Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus. ',
-    ' In der Animation zum Drehkörper findest du es unter „Glas“.'
+    '¶Füll zuerst das zylindrische Glas',
+    '¶Dreh den Graphen ganz herum'
   ],
   'v-m7-normalverteilung': [
-    ' Verändere γ:',
-    ['Wähle einen Bereich und verändere σ: Der Anteil bleibt gleich.', 'Der Anteil bleibt bei jedem σ gleich:'],
-    [', in der Animation sind es die roten Punkte', ', im Bild sind es die roten Punkte'],
-    ['Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:', 'Drei Fälle, wie im Wahrscheinlichkeitsrechner:']
+    ['Verändere σ: Der Anteil bleibt', 'Der Anteil bleibt'],
+    '¶Probier alle drei Fälle aus'
   ],
-  'v-m8-kurvendiskussion': [
-    ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
-  ],
-  'v-m8-quadratisch': [
-    '**Schieb an a.** ',
-    ['**Schieb an c.** Was ändert sich?', 'Was ändert sich, wenn man c verändert?'],
-    ['**Setz b = 0.** Was fällt dir auf?', 'Was gilt für b = 0?'],
-    ' Achte beim Schieben auf das farbige Feld.',
-    ['Kontrolle mit den Reglern auf der Folie davor: a = 1', 'Hier ist a = 1']
+  'v-m8-wahrscheinlichkeit': [
+    'Simuliere viele Tests und vergleiche die Säulen mit der Formel.'
   ],
   'v-ph2-bindung': [
     [' Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.', ' Die vier Teilchen kommen auf eine Waage und werden dann verbunden.']
@@ -164,6 +148,8 @@ const SK_FOTO = {
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
   trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
+  trxflaeche: { k: [], ms: 600, neben: true, t: 'Bei α = 70° ist A ≈ 11,28 cm².' },
+  trxkos: { k: [], ms: 600, neben: true, t: 'Bei α = 60° ist a² = 52, also kleiner als b² + c² = 100.' },
   trkran: { k: [], ms: 600, neben: true, t: 'Bei α = 150° ist die Spitze 5 m über und 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, neben: true, t: 'Die Gerade y = 0,5 schneidet den Einheitskreis bei 30° und bei 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
@@ -240,17 +226,16 @@ const SK_FOTO = {
   ableitungsgraph: { neben: true, k: 'Ganzen Graphen', sl: [5], t: 'Oben h mit der Tangente in P, unten h′. Die Höhe von Q ist die Steigung in P.' },
   nvform: { neben: true, k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { nurHinweis: true, k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
+  'm8-lgs': { neben: true, sl: [4, 2], t: 'a = 4 und b = 2: Die Normalvektoren sind parallel, die Geraden sind parallel und verschieden.' },
+  'm8-hyperbel': { neben: true, t: 'Die Ecken aller Rechtecke mit dem Flächeninhalt 12 liegen auf dem Graphen.' },
+  'm8-rechteck': { k: 'Ganzer Graph', ms: 4200, t: 'Bei x = 3 m ist das Rechteck 7 m hoch und 21 m² groß. Grün die Definitionsmenge D, violett die Wertemenge W.' },
   lgsparam: { neben: true, k: 'parallel und verschieden', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel und verschieden.' },
   ausreisser: { neben: true, k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { neben: true, k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
-  'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
-  'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
-  'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },
-  'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
+  'nv8-rechner': { neben: true, k: 'links von a', sl: [498], t: 'Mehlpackungen mit μ = 500 g und σ = 4 g. Grün: die Fläche links von a = 498 g.' },
   'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
-  'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { neben: true, sl: [15], t: 'Wo die Gerade y = 15 den Graphen von h′ schneidet, hat h die Steigung 15.' },
   linearisierung: { neben: true, sl: [2], t: 'Blau das Modell, lila die Tangente in P. Rot der Unterschied nach dem Schritt Δt = 2.' },
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
@@ -276,21 +261,30 @@ const SK_FOTO = {
   'basketball-sigma': { neben: true, k: '1 000 Serien', t: '1000 Serien: Das violette Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
   /* M7 */
   stammprobe: { weg: true },
-  stammgraph2: { k: 'Ganzen Graphen', sl: [3] },
-  stammregeln: { k: 'Ganzen Graphen', sl: [2] },
-  flaechenfkt: { k: 'x', sl: [2] },
-  drehkoerper: { k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
-  vasefuellen: {},
-  trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
-  dichte: { k: ['½ h', 'Dichtefunktion'] },
-  glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
-  sigmaregeln: { t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
-  nvrechner: { t: 'Masse der Äpfel mit μ = 180 g und σ = 20 g. Grün: die Fläche links von a = 150 g.' },
-  quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
-  nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
+  stammfamilie: { neben: true, vor: 1 },
+  stammgraph2: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [3] },
+  stammregeln: { neben: true, vor: 1, k: 'Ganzen Graphen', sl: [2] },
+  bimfahrt: { neben: true, vor: 1, sl: [40], t: 'Oben fährt die Bim von A nach B, unten der Graph ihrer Geschwindigkeit. Die grüne Fläche ist so groß wie der Weg.' },
+  zwischenflaeche: { neben: true, vor: 1, sl: [2.5], t: 'Das Logo, um 2,5 nach oben verschoben. Grün: die Fläche zwischen f und g. Grau: die Fläche unter g.' },
+  drehkoerper: { nurHinweis: true, /* das Bild drehquerschnitt zeigt dasselbe */ k: 'Kegel', sl: [300, 4], t: 'Der Graph von f(x) = 0,5x dreht sich um die x-Achse, dabei entsteht ein Kegel.' },
+  weinglas: { neben: true, vor: 1, t: 'Das Koordinatensystem ist hier gedreht: Die x-Achse zeigt nach oben, die f(x)-Achse nach links. Dreh das Blatt nach rechts, dann liegt es wie gewohnt.' },
+  vasefuellen: { neben: true, vor: 1, k: 'Bauchige Vase', sl: [7], t: 'Links steigt das Wasser, rechts entsteht der Graph der Querschnittsflächenfunktion A. Die blaue Fläche ist so groß wie die Wassermenge V(x).' },
+  heizluefter: { neben: true, vor: 1, t: 'Der Heizlüfter mit 2 kW nach 3 Stunden. Blau: die Leistung P. Grün: die Fläche ist so groß wie die Energie W.' },
+  radwind: { neben: true, vor: 1, t: 'Gleichbleibender Wind auf 100 m. Rot: die Kraft F. Blau: ihr Graph. Grün: die Fläche ist so groß wie die Arbeit W.' },
+  zuabfluss: { neben: true, vor: 1, sl: [15], t: 'Links der Tank, rechts die Änderungsrate r(t) von 0 bis 15 Minuten. Grün: Wasser, das dazukommt. Rot: Wasser, das weniger wird.' },
+  streifen: { neben: true, vor: 1, t: 'Grün die Untersumme. Violett der Teil, um den die Obersumme größer ist.' },
+  dichte: { neben: true, vor: 1, k: ['½ h', 'Dichtefunktion'], t: 'Zustellzeiten: Die Fläche jeder Säule ist der Anteil der Pakete.' },
+  glocke: { neben: true, vor: 1, sl: [180, 20], t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
+  sigmaregeln: { neben: true, t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
+  nvrechner: { weg: true },
+  quantil: { weg: true },
+  nvintervall: { neben: true, t: 'In der Mitte liegen 90 %, links und rechts je 5 %.' },
   /* M8 */
   einheitskreis: { neben: true, ohne: '2. Quadrant' },
-  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-parabel': { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  'm8-steigung': { neben: true, t: 'Steigung k = 0,5: Der Steigungswinkel ist tan⁻¹(0,5) ≈ 26,6°.' },
+  'm8-einheitskreis': { neben: true, ohne: '2. Quadrant' },
+  'm8-anzahl': { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },

@@ -27,6 +27,9 @@ if n != 1: sys.exit("THEMEN nicht gefunden")
 for name, leer in (("TH_EXTRA", "{}"), ("TH_ALT", "{}")):
     out, n = re.subn(r"const " + name + r"=[\[{].*?[\]}];\n", lambda m: "const " + name + "=" + leer + ";\n", out, count=1)
     if n != 1: sys.exit(name + " nicht gefunden")
+# Themengebiete im Kurs: Überschriften am Abendgymnasium (Reihenfolge je Modul), erzeugt von tools/mathe_pfade_gen.py, ausgewertet in tools/kurs.js
+_gr = pathlib.Path("tools/mathe_gruppen.js").read_text(encoding="utf-8")
+rep("const TH_ALT={};\n", "const TH_ALT={};\nconst LZ_GRUPPEN=" + _gr[_gr.index("{"):].strip() + ";\n")
 
 # M8 (Matura-Wiederholung): Lernstand nur nach den vier Bereichen des Grundkompetenzkatalogs.
 # Aufgaben aus M1–M7 zählen nach ihrer Grundkompetenz (gk) zum Bereich, sonst nach ihrem Kapitel:

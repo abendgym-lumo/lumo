@@ -328,7 +328,12 @@ Geordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15
 
 **Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.
 
-**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}.
+• **TI-Nspire CAS:** solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3.
+• **ClassPad II:** solve(15+10*t-5*t^2=0,t) liefert {t = −1, t = 3}.
+
+Bei der 20-m-Plattform kommen die Lösungen t = 1 ± √5 heraus. Den Näherungswert t ≈ 3,24 bekommst du so: [[GeoGebra: In GeoGebra mit NLöse(…).]] [[TI-Nspire: Am TI-Nspire mit Strg + Enter.]] [[ClassPad: Am ClassPad stellst du unten in der Statusleiste von „Standard“ auf „Dezimal“ um.]]""")
 
 A('Übung 2: Gleichungen lösen', ['m3-qg2-abc', 'm3-qg2-serie1', 'm3-qg2-buchst'])
 
@@ -339,16 +344,7 @@ T('Die p-q-Form', """In vielen Büchern steht noch eine zweite Formel. Dividiert
 
 **Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.
 
-**Löse t² − 2t − 3 = 0.** Das ist Mias Gleichung, durch −5 dividiert.
-
-[[Klick]]
-
-~ t₁,₂ = [[2 ± √((−2)² − 4 · 1 · (−3)) | 2 · 1]]
-~ t₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± √16 | 2]] = [[2 ± 4 | 2]]
-~ t₁ = [[2 − 4 | 2]] = −1
-~ t₂ = [[2 + 4 | 2]] = 3
-
-Die Lösungen sind dieselben wie vorhin. Die p-q-Form kommt beim Satz von Vieta wieder vor.
+Die p-q-Form kommt beim Satz von Vieta wieder vor.
 
 [[Lernpfad: Extra: Vieta und komplexe Lösungen]]""")
 
@@ -413,11 +409,11 @@ T('Das Wichtigste auf einen Blick', """| Schritt | Was tun? |
 
 A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
 
-PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Die p-q-Form steht nur mehr kurz da, ohne zweite Rechnung. Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
               'titel': 'Die Lösungsformel',
               'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
                         'Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, '
-                        'Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.',
+                        'Textaufgaben mit Deutung der Lösungen, Lösen mit Technologie (AG 2.3). Etwa 50 Minuten.',
               'schritte': _s})
 
 
@@ -944,7 +940,10 @@ Für 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hin
 > Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?
 > Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x).""")
+**Mit Technologie** speicherst du die Funktion und rechnest dann mit ihr:
+• **GeoGebra (CAS):** P(x):=3*x, dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}.
+• **TI-Nspire CAS:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)
+• **ClassPad II:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)""")
 
 A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-punkte', 'm3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-tanken'])
 
@@ -962,7 +961,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“, P(4) = 12 heißt „4 kg kosten 12 €“.""")
 
 A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-taxi', 'm3-fg-st-rakete'])
-PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
               'titel': 'Funktionen: Grundlagen',
               'beschr': 'Lena steckt mit 20\xa0m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.',
               'schritte': _s})
@@ -1130,7 +1129,10 @@ Der Schnittpunkt ist N = (4 | 0).
 > | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |
 > | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |
 
-**Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
+**Mit Technologie** bekommst du x = 4. Alle Programme verwenden den Dezimalpunkt.
+• **GeoGebra (CAS):** Löse(0.5x − 2 = 0, x)
+• **TI-Nspire CAS:** solve(0.5x − 2 = 0, x)
+• **ClassPad II:** solve(0.5x − 2 = 0, x)""")
 
 T('Funktionsgleichung aufstellen mit dem Steigungsdreieck', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
 
@@ -1144,7 +1146,7 @@ Die Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k**
 
 **Dann d:** P = (6 | 2,5) einsetzen.
 
-~ 0,25 · 6 + d = 2,5
+~ K(6) = 0,25 · 6 + d = 2,5
 ~ 1,5 + d = 2,5 | − 1,5
 ~ d = 1
 
@@ -1165,7 +1167,7 @@ Also ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓
 
 P = (−2 | 7) einsetzen:
 
-~ −1,5 · (−2) + d = 7
+~ f(−2) = −1,5 · (−2) + d = 7
 ~ 3 + d = 7 | − 3
 ~ d = 4
 
@@ -1177,8 +1179,8 @@ T('Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen', """Dieser Weg geht a
 
 Jeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:
 
-~ I: k · 6 + d = 2,5
-~ II: k · 14 + d = 4,5
+~ I: K(6) = k · 6 + d = 2,5
+~ II: K(14) = k · 14 + d = 4,5
 
 Zieht man I von II ab, fällt d weg:
 
@@ -1196,11 +1198,14 @@ Also ist K(x) = 0,25 · x + 1, wie vorhin.
 > **Parameter einer Funktion bestimmen**
 > | Schritt | Was ist zu tun? |
 > | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |
-> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |
+> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |
 > | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |
 > Man braucht so viele Punkte, wie Parameter gesucht sind.
 
-**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1.""")
+**Mit Technologie** bekommst du k = 0,25 und d = 1:
+• **GeoGebra (CAS):** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d})
+• **TI-Nspire CAS:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})
+• **ClassPad II:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})""")
 
 A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-gerade1', 'm3-lf1-gerade2', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-zweigl', 'm3-lf1-punkt', 'm3-lf1-fxh'])
 
@@ -1225,7 +1230,7 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 7, 'neu': 'Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
               'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, '
                         'dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, '
@@ -1318,7 +1323,10 @@ Bei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, wei
 > Den Funktionswert erhält man durch Einsetzen in f oder g.
 > Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.
 
-**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt.""")
+**Mit Technologie** bekommst du x = 120:
+• **GeoGebra (CAS):** Löse(0.4x = 0.15x + 30, x), graphisch mit Schneide(f, g)
+• **TI-Nspire CAS:** solve(0.4x = 0.15x + 30, x), graphisch mit Graph analysieren › Schnittpunkt
+• **ClassPad II:** solve(0.4x = 0.15x + 30, x), graphisch mit Analyse › Grafische Lösung › Schnittpunkt""")
 
 A('Übung 2: Zwei Funktionen vergleichen', ['m3-lf2-strom', 'm3-lf2-tanks'])
 
@@ -1366,7 +1374,7 @@ Ansatz für eine direkte Proportionalität:
 
 Bekannt ist V(75) = 6. Einsetzen ergibt k:
 
-~ k · 75 = 6 | : 75
+~ V(75) = k · 75 = 6 | : 75
 ~ k = 0,08
 
 Die Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.
@@ -1461,7 +1469,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild lf2-deuten]]
 
 A('Selbsttest', ['m3-lf2-st-deuten', 'm3-lf2-st-prop', 'm3-lf2-st-luecke', 'm3-lf2-st-rad'])
 
-PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
               'titel': 'Lineare Modelle und direkte Proportionalität',
               'beschr': 'Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), '
                         'zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), '
@@ -1522,7 +1530,10 @@ Bei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.
 > ~ f(x) = 0
 > Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x und schreibst Löse(h(x)=0). Am TI-Nspire (Calculator) schreibst du solve(-0.5x^2+2x=0,x).""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** h(x):=-0.5x^2+2x speichern, dann Löse(h(x)=0)
+• **TI-Nspire CAS:** solve(-0.5x^2+2x=0,x)
+• **ClassPad II:** solve(-0.5x^2+2x=0,x)""")
 
 T('Scheitelformel', """**Wie berechnet man den Scheitel von f(x) = a · x² + b · x + c?**
 
@@ -1564,7 +1575,10 @@ Hier ist a = 2 und b = −8:
 
 Der Scheitel ist S = (2 | −5).
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum.""")
+**Mit Technologie** findest du den Scheitel (2 | −5) so:
+• **GeoGebra (CAS):** f(x):=2x^2-8x+3 speichern, dann Extremum(f)
+• **TI-Nspire CAS:** den Graphen zeichnen, dann Menü, Graph analysieren, Minimum
+• **ClassPad II:** den Graphen zeichnen, dann Analyse › Grafische Lösung › Minimum""")
 
 A('Übung 1: Nullstellen und Scheitel', ['m3-qf4-nullst', 'm3-qf2-s', 'm3-qf4-buch'])
 
@@ -1624,9 +1638,9 @@ T('Funktionsgleichung aus Punkten', """**Eine Parabel geht durch (0 | 3), (1 | 0
 
 Der Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:
 
-~ I: c = 3
-~ II: a + b + c = 0
-~ III: 16a + 4b + c = 3
+~ I: f(0) = c = 3
+~ II: f(1) = a + b + c = 0
+~ III: f(4) = 16a + 4b + c = 3
 
 c = 3 in II und III einsetzen:
 
@@ -1645,7 +1659,10 @@ a = 1 in II einsetzen:
 
 Also ist f(x) = x² − 4 · x + 3.
 
-**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c})
+• **TI-Nspire CAS:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})
+• **ClassPad II:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})""")
 
 A('Übung 3: Funktionsgleichung aufstellen', ['m3-qf1-ablesen', 'm3-qf3-zwei', 'm3-qf3-drei'])
 
@@ -1665,7 +1682,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 **Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
 
 A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-scheitel', 'm3-qf-st2-anzahl', 'm3-qf-st2-luecke'])
-PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Graph, Scheitel und Nullstellen',
               'beschr': 'Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, '
                         'Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.',
@@ -1721,8 +1738,8 @@ Der Scheitel liegt auf der y-Achse, also ist b = 0:
 
 Bekannt sind die Punkte (0 | 10) und (20 | 0):
 
-~ I: a · 0² + c = 10
-~ II: a · 20² + c = 0
+~ I: f(0) = a · 0² + c = 10
+~ II: f(20) = a · 20² + c = 0
 
 Aus I folgt c = 10. In II einsetzen:
 
@@ -1758,7 +1775,10 @@ Die Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet 
 > ~ f(x) = g(x)
 > Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.
 
-**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire.""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(h(x)=g(x))
+• **TI-Nspire CAS:** solve(h(x)=g(x),x)
+• **ClassPad II:** solve(h(x)=g(x),x)""")
 
 A('Übung 3: Schnittpunkte', ['m3-qf5-schnittp', 'm3-qf5-hang'])
 
@@ -1777,10 +1797,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-null-ueberblick]]
 **Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln. Bei Schnittpunkten die y-Koordinate vergessen.""")
 
 A('Selbsttest', ['m3-qf-st-feuer', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Anwendungen',
               'beschr': 'Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten '
-                        '(FA 1.5, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
+                        '(FA 1.6, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1848,7 +1868,7 @@ Je schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkei
 
 Bekannt ist t(20) = 3. Einsetzen ergibt c:
 
-~ [[c | 20]] = 3 | · 20
+~ t(20) = [[c | 20]] = 3 | · 20
 ~ c = 60
 
 Die Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.
@@ -1908,7 +1928,10 @@ Durch 0 kann man nicht dividieren. Darum gehört 0 nicht zur Definitionsmenge:
 
 Der Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.
 
-**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x.""")
+**Mit Technologie** zeichnest du den Graphen so:
+• **GeoGebra:** f(x)=6/x in die Eingabezeile tippen
+• **TI-Nspire:** in der Graphs-Applikation f1(x)=6/x eingeben
+• **ClassPad II:** im Menü Grafik & Tabelle y1=6/x eingeben""")
 
 T('Allgemein: Was bewirkt c?', """Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**
 
@@ -1961,7 +1984,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 **Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 7, 'neu': 'Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
                         'Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.',
@@ -2062,22 +2085,22 @@ T('a und b aus zwei Punkten', """Eine Pizzeria berechnet den Preis P(d) (in €)
 
 Beide Wertepaare einsetzen:
 
-~ P(20) = 6
-~ a · 20² + b = 6
-~ 400 · a + b = 6
+~ I: P(20) = a · 20² + b = 6
+~ II: P(40) = a · 40² + b = 18
 
-~ P(40) = 18
-~ a · 40² + b = 18
-~ 1 600 · a + b = 18
+Die Quadrate ausrechnen:
+
+~ I: 400 · a + b = 6
+~ II: 1 600 · a + b = 18
 
 [[Klick]]
 
-Die erste Gleichung von der zweiten subtrahieren, dann fällt b weg:
+Zieht man I von II ab, fällt b weg:
 
-~ 1 200 · a = 12 | : 1 200
+~ II − I: 1 200 · a = 12 | : 1 200
 ~ a = 0,01
 
-a in die erste Gleichung einsetzen:
+a in I einsetzen:
 
 ~ 400 · 0,01 + b = 6
 ~ 4 + b = 6 | − 4
@@ -2143,7 +2166,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 **Typische Fehler:** Mit k statt mit kᶻ multiplizieren (doppelter Radius ist nicht doppeltes Volumen). Bei 2 · x³ zuerst mit 2 multiplizieren statt zuerst zu potenzieren. Bei d² = 25 das Wurzelziehen vergessen.""")
 
 A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-kurve'])
-PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
               'titel': 'Potenzfunktionen',
               'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren '
                         '(FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
@@ -2235,6 +2258,7 @@ Mit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingeste
 | Werkzeug | So geht es |
 | GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |
 | TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |
+| ClassPad II | Unten in der Statusleiste den Winkel auf Grad stellen und „Dezimal“ wählen. Dann sin(35) eingeben. |
 | Taschen­rechner | Modus DEG einstellen, dann sin 35. |
 
 Bekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD).""")
@@ -2304,6 +2328,7 @@ Die Leiter steht sicher.
 | Werkzeug | So geht es |
 | GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |
 | TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |
+| ClassPad II | cos⁻¹(0.3) von der Tastatur Trig, Winkel auf Grad gestellt. |
 | Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |""")
 
 T('Zusammenhänge zwischen sin, cos und tan', """Es ist sin 30° = 0,5 und auch cos 60° = 0,5. **Ist das Zufall?**
@@ -2351,7 +2376,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
 **Typische Fehler:** Ankathete und Gegenkathete vertauschen, wenn der Winkel oben liegt. Multiplizieren statt dividieren, wenn die gesuchte Seite im Nenner steht. Der Rechner steht auf RAD statt auf DEG.""")
 
 A('Selbsttest', ['m3-tr-st-zuord', 'm3-tr-st-formel', 'm3-tr-st-rolltreppe'])
-PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
+PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
               'titel': 'Trigonometrie: Sinus, Cosinus und Tangens',
               'beschr': 'Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, '
                         'Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.',
@@ -2360,7 +2385,7 @@ PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer,
 # ---------------------------------------------------------------------------
 # 8  Trigonometrie 2: Anwendungen in Ebene und Raum (AG 4.1), Johannes 27.12.2026, 11:31
 #    (Katalog: einfache Kontexte in der Ebene und im Raum, kein Sinus-/Cosinussatz). Ideen aus seiner Stoffliste M3
-#    (Berechnungen in rechtwinkeligen Dreiecken: ebene Figuren, Körper, Vermessung; trigonometrische Flächenformel) und
+#    (Berechnungen in rechtwinkeligen Dreiecken: ebene Figuren, Körper, Vermessung; trigonometrische Flächenformel, seit 2.1.2027 im Extra-Lernpfad 10) und
 #    seinen Schularbeiten (Winkel zwischen Rechteck-Diagonalen, Quader- und Würfeldiagonalen). Eigene Kontexte, Bilder und Zahlen.
 #    Roter Faden: Kirchturm anpeilen (Animation trturm), Körper zum Drehen (Animation trraum). Farben wie in Lernpfad 7.
 # ---------------------------------------------------------------------------
@@ -2483,43 +2508,7 @@ Das Dreieck ABM ist gleichschenkelig, also liegt auch bei B der Winkel α. Der W
 
 ~ φ = 180° − 134,76° = 45,24°""")
 
-T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**
-
-[[Klick]]
-
-[[Bild tr2-grund]]
-
-Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:
-
-~ sin 52° = [[h | 40]] | · 40
-~ h = 40 · sin 52° ≈ 31,52
-
-[[Klick]]
-
-~ A = [[65 · 31,52 | 2]] ≈ 1024
-
-Das Grundstück ist etwa 1024 m² groß.""")
-
-T('Allgemein: Flächeninhalt eines Dreiecks', """**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**
-
-[[Klick]]
-
-[[Bild tr2-hoehe]]
-
-~ sin α = [[h | b]] | · b
-~ h = b · sin α
-
-Das setzt du in die Flächenformel ein:
-
-~ A = [[c · h | 2]] = [[c · b · sin α | 2]]
-
-[[Klick]]
-
-> **Trigonometrische Flächenformel**
-> ~ A = [[b · c · sin α | 2]]
-> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2.""")
-
-A('Übung 2: Ebene Figuren', ['m3-tr4-giebel', 'm3-tr4-tv', 'm3-tr4-flaeche', 'm3-tr4-buch', 'm3-tr4-parallelogramm'])
+A('Übung 2: Ebene Figuren', ['m3-tr4-giebel', 'm3-tr4-tv', 'm3-tr4-formel'])
 
 T('Rechtwinkelige Dreiecke im Quader', """Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**
 
@@ -2573,17 +2562,16 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr2-ueberblick]]
 | Rechteck | zwei Seiten und die Diagonale |
 | Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |
 
-> **Formeln**
+> **Steigung**
 > ~ k = tan α
-> ~ A = [[b · c · sin α | 2]]
 
 **Typische Fehler:** Den Tiefenwinkel ins Dreieck einzeichnen. Er liegt zwischen der Waagrechten und der Blickrichtung, also außerhalb. Beim gleichschenkeligen Dreieck mit der ganzen Basis statt mit der halben rechnen. Die Höhe des Messgeräts vergessen.""")
 
 A('Selbsttest', ['m3-tr-st2-ballon', 'm3-tr-st2-formel', 'm3-tr-st2-zeltdach'])
-PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
+PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Die trigonometrische Flächenformel steht jetzt im Extra-Lernpfad „Flächenformel, Sinussatz und Cosinussatz“. Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
               'titel': 'Trigonometrie: Anwendungen in Ebene und Raum',
               'beschr': 'Ein Kirchturm wird angepeilt: Höhen- und Tiefenwinkel, Steigung in Prozent und Steigungswinkel, gleichschenkelige Dreiecke und Rechteck-Diagonalen, '
-                        'Höhe und Flächeninhalt A = ½ · b · c · sin α, Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 50 Minuten.',
+                        'Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2772,6 +2760,369 @@ PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, we
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 10  Extra: Flächenformel, Sinussatz und Cosinussatz, Johannes 2.1.2027, 13:17 („wird ein Abendgym Extra Lernpfad oder? So wie Kreis.“)
+#     Zusatzstoff am Abendgymnasium, nicht im Maturakatalog. Die Flächenformel stand bis dahin in Lernpfad 8.
+#     Roter Faden: Slackline über eine Schlucht (Sinussatz), Hütte, See und Parkplatz (Cosinussatz), zwei Inseln. Eigene Kontexte, Bilder und Zahlen.
+#     Farben: Seite und gegenüberliegender Winkel gleich (a rot, b blau, c violett). Bilder und Animationen: patch700.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lena will eine Slackline über eine Schlucht spannen, vom Baum A zum Baum C auf der anderen Seite. Direkt messen kann sie diese Strecke nicht. Auf ihrer Seite misst sie 30 m von A bis zu einem Punkt B, dazu die Winkel 70° bei A und 60° bei B. **Reicht ihr 35 m langes Band von A bis C?**
+
+[[Bild trx-schlucht]]
+
+[[Klick]]
+
+Das Dreieck ABC hat keinen rechten Winkel. Ankathete, Gegenkathete und Hypotenuse gibt es hier also nicht.
+
+Du lernst jetzt drei Formeln, die in **jedem** Dreieck gelten: die trigonometrische Flächenformel, den Sinussatz und den Cosinussatz. Alle drei entstehen mit demselben Trick: Eine Höhe teilt das Dreieck in zwei rechtwinkelige Dreiecke.
+
+[[Klick]]
+
+> **Bezeichnungen im Dreieck**
+> [[Bild mb-trx-namen]]
+> Jede Seite liegt dem Winkel mit dem passenden Buchstaben gegenüber: a gegenüber von α, b gegenüber von β, c gegenüber von γ.""")
+
+T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 65°. Die beiden Seiten, die von A ausgehen, sind 50 m und 70 m lang. **Wie groß ist das Grundstück?**
+
+[[Klick]]
+
+[[Bild tr2-grund]]
+
+Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 65°:
+
+~ sin 65° = [[h | 50]] | · 50
+~ h = 50 · sin 65° ≈ 45,32
+
+[[Klick]]
+
+~ A = [[70 · 45,32 | 2]] ≈ 1586
+
+Das Grundstück ist etwa 1586 m² groß.""")
+
+T('Allgemein: Flächeninhalt eines Dreiecks', """**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**
+
+[[Klick]]
+
+[[Bild tr2-hoehe]]
+
+~ sin α = [[h | b]] | · b
+~ h = b · sin α
+
+Das setzt du in die Flächenformel ein:
+
+~ A = [[c · h | 2]] = [[c · b · sin α | 2]]
+
+[[Klick]]
+
+> **Trigonometrische Flächenformel**
+> ~ A = [[b · c · sin α | 2]]
+> ~ A = [[a · c · sin β | 2]]
+> ~ A = [[a · b · sin γ | 2]]
+> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2.""")
+
+T('Stumpfer Winkel', """Zwei Seiten eines Dreiecks sind 6 cm und 4 cm lang. **Bei welchem Winkel dazwischen ist der Flächeninhalt am größten?**
+
+[[Klick]]
+
+[[Animation trxflaeche]]
+
+Am größten ist er bei 90°, denn sin 90° = 1:
+
+~ A = [[6 · 4 · 1 | 2]] = 12
+
+[[Klick]]
+
+**Gilt die Formel auch bei einem stumpfen Winkel?** Die Höhe liegt dann außerhalb des Dreiecks:
+
+[[Klick]]
+
+[[Bild tr3-stumpf]]
+
+~ h = b · sin(180° − γ)
+~ h = b · sin γ
+
+Denn sin(180° − γ) = sin γ, das kennst du vom Einheitskreis. Die Flächenformel gilt also für jeden Winkel im Dreieck.""")
+
+A('Übung 1: Flächeninhalt', ['m3-tr4-flaeche', 'm3-tr4-buch', 'm3-tr7-flaeche'])
+
+T('Zurück zur Schlucht', """Lena kennt c = 30 m, α = 70° und β = 60°. **Wie lang ist die Strecke b von A nach C?**
+
+[[Klick]]
+
+Der dritte Winkel ergibt sich aus der Winkelsumme:
+
+~ γ = 180° − 70° − 60° = 50°
+
+[[Klick]]
+
+[[Bild trx-sinhoehe]]
+
+Die Höhe h von A auf die Seite BC teilt das Dreieck. Im Dreieck ABF ist h die Gegenkathete von 60°:
+
+~ sin 60° = [[h | 30]] | · 30
+~ h = 30 · sin 60° ≈ 25,98
+
+[[Klick]]
+
+Im Dreieck AFC ist h die Gegenkathete von 50°:
+
+~ sin 50° = [[25,98 | b]] | · b
+~ b · sin 50° = 25,98 | : sin 50°
+~ b = [[25,98 | sin 50°]] ≈ 33,9
+
+Die Strecke ist etwa 33,9 m lang. Das 35 m lange Band reicht.""")
+
+T('Allgemein: Der Sinussatz', """Den Flächeninhalt eines Dreiecks kannst du mit α oder mit β berechnen. **Was folgt, wenn du beide Formeln gleichsetzt?**
+
+[[Klick]]
+
+~ [[b · c · sin α | 2]] = [[a · c · sin β | 2]] | · 2
+~ b · c · sin α = a · c · sin β | : c
+~ b · sin α = a · sin β | : sin α
+~ b = [[a · sin β | sin α]] | : sin β
+~ [[b | sin β]] = [[a | sin α]]
+
+Mit γ geht es genauso.
+
+[[Klick]]
+
+> **Sinussatz**
+> [[Bild mb-trx-namen]]
+> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]
+> In Worten: Dividierst du eine Seite durch den Sinus des Winkels gegenüber, kommt bei allen drei Seiten dasselbe heraus.
+
+[[Klick]]
+
+Lenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:
+
+~ [[b | sin 60°]] = [[30 | sin 50°]] | · sin 60°
+~ b = [[30 · sin 60° | sin 50°]] ≈ 33,9
+
+**Mit Technologie:** Stell zuerst auf Grad um.
+• **GeoGebra (CAS):** Löse(b/sin(60°)=30/sin(50°), b)
+• **TI-Nspire CAS:** solve(b/sin(60)=30/sin(50),b)
+• **ClassPad II:** solve(b/sin(60)=30/sin(50),b)""")
+
+T('Winkel mit dem Sinussatz', """In einem Dreieck sind a = 6 cm, b = 8 cm und α = 42°. **Wie groß ist β?**
+
+[[Klick]]
+
+Steht der gesuchte Winkel im Zähler, ist das Umformen leichter. Du darfst auf beiden Seiten den Kehrwert nehmen:
+
+~ [[sin β | 8]] = [[sin 42° | 6]] | · 8
+~ sin β = [[8 · sin 42° | 6]] ≈ 0,892
+~ β₁ = sin⁻¹(0,892) ≈ 63,1°
+
+[[Klick]]
+
+Der Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:
+
+~ β₂ = 180° − 63,1° = 116,9°
+
+**Passt β₂ auch in das Dreieck?**
+
+[[Klick]]
+
+[[Bild trx-zwei]]
+
+Ja, denn 42° + 116,9° = 158,9° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.
+
+[[Klick]]
+
+> **Winkel mit dem Sinussatz**
+> Der Rechner liefert nur den spitzen Winkel β₁. Prüfe auch β₂ = 180° − β₁.
+> Ist α + β₂ kleiner als 180°, gibt es zwei Dreiecke, sonst nur eines.
+> Liegt der bekannte Winkel der **längeren** der beiden Seiten gegenüber, gibt es immer nur ein Dreieck.""")
+
+A('Übung 2: Sinussatz', ['m3-trx1-seite', 'm3-trx1-buch', 'm3-trx1-winkel'])
+
+T('Zwei Seiten und der Winkel dazwischen', """Von einer Hütte A führen zwei gerade Forststraßen weg: eine 6 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**
+
+[[Bild trx-huette]]
+
+[[Klick]]
+
+Der Sinussatz hilft hier nicht: Zu keiner bekannten Seite kennst du den Winkel gegenüber. Wieder teilt eine Höhe das Dreieck:
+
+[[Bild trx-koshoehe]]
+
+**Links**, im Dreieck AFC, berechnest du x und h²:
+
+~ cos 60° = [[x | 6]] | · 6
+~ x = 6 · cos 60° = 3
+
+~ h² = 6² − 3² = 27
+
+[[Klick]]
+
+**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 3 = 5:
+
+~ a² = 27 + 5²
+~ a² = 52 | √
+~ a ≈ 7,2
+
+Vom Parkplatz zum See sind es etwa 7,2 km.""")
+
+T('Allgemein: Der Cosinussatz', """**Wie berechnest du a allgemein aus b, c und α?**
+
+[[Klick]]
+
+[[Bild trx-kosallg]]
+
+~ links: x = b · cos α
+~ links: h² = b² − x²
+~ rechts: a² = h² + (c − x)²
+
+[[Klick]]
+
+Setz h² ein und löse die Klammer auf:
+
+~ a² = b² − x² + (c − x)²
+~ a² = b² − x² + c² − 2 · c · x + x²
+~ a² = b² + c² − 2 · c · x
+
+[[Klick]]
+
+Jetzt noch x = b · cos α einsetzen:
+
+~ a² = b² + c² − 2 · b · c · cos α
+
+[[Klick]]
+
+> **Cosinussatz**
+> [[Bild mb-trx-kos]]
+> ~ a² = b² + c² − 2 · b · c · cos α
+> ~ b² = a² + c² − 2 · a · c · cos β
+> ~ c² = a² + b² − 2 · a · b · cos γ
+> In Worten: Addiere die Quadrate von zwei Seiten und subtrahiere ihr doppeltes Produkt mal dem Cosinus des Winkels dazwischen. Das ergibt das Quadrat der dritten Seite.
+
+[[Klick]]
+
+Bei der Hütte:
+
+~ a² = 6² + 8² − 2 · 6 · 8 · cos 60°
+~ a² = 36 + 64 − 48 = 52""")
+
+T('Cosinussatz und Satz des Pythagoras', """**Was wird aus dem Cosinussatz, wenn α = 90° ist?**
+
+[[Klick]]
+
+[[Animation trxkos]]
+
+Wegen cos 90° = 0 fällt der letzte Teil weg. Übrig bleibt der Satz des Pythagoras:
+
+~ a² = b² + c²
+
+[[Klick]]
+
+| Winkel α | [[+]] cos α | [[++]] Vergleich |
+| spitz | positiv | a² < b² + c² |
+| 90° | 0 | a² = b² + c² |
+| stumpf | negativ | a² > b² + c² |
+
+[[Klick]]
+
+Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks, und x = b · cos α ist negativ. Die Formel gilt auch dann.""")
+
+T('Winkel aus drei Seiten', """Ein Dreieck hat die Seiten 3 cm, 5 cm und 7 cm. **Wie groß ist der größte Winkel?**
+
+[[Klick]]
+
+[[Bild trx-drei]]
+
+Der größte Winkel liegt der längsten Seite gegenüber. Also ist a = 7, und α liegt zwischen 3 und 5:
+
+~ 7² = 3² + 5² − 2 · 3 · 5 · cos α
+~ 49 = 34 − 30 · cos α | − 34
+~ 15 = −30 · cos α | : (−30)
+~ cos α = −0,5
+~ α = cos⁻¹(−0,5) = 120°
+
+[[Klick]]
+
+Zwischen 0° und 180° gehört zu jedem Cosinuswert genau ein Winkel. Anders als beim Sinussatz gibt es hier also keine zweite Lösung.
+
+[[Klick]]
+
+> **Winkel mit dem Cosinussatz**
+> ~ cos α = [[b² + c² − a² | 2 · b · c]]""")
+
+A('Übung 3: Cosinussatz', ['m3-trx2-seite', 'm3-trx2-buch', 'm3-trx2-winkel'])
+
+T('Welcher Satz passt?', """**Woran erkennst du, ob du mit dem Sinussatz oder mit dem Cosinussatz beginnst?**
+
+[[Klick]]
+
+[[Bild trx-faelle]]
+
+| gegeben | [[+]] Ansatz |
+| eine Seite und zwei Winkel | dritten Winkel berechnen, dann Sinussatz |
+| zwei Seiten und der Winkel gegenüber von einer der beiden | Sinussatz, auf zwei Lösungen achten |
+| zwei Seiten und der Winkel dazwischen | Cosinussatz |
+| drei Seiten | Cosinussatz, nach dem Winkel auflösen |
+
+[[Klick]]
+
+> **Sinussatz oder Cosinussatz?**
+> Kennst du zwei Winkel, berechne zuerst den dritten.
+> Kennst du eine Seite **und** den Winkel gegenüber, nimm den Sinussatz. Sonst nimm den Cosinussatz.""")
+
+T('Entfernung zweier Inseln', """In einem See liegen zwei kleine Inseln P und Q. Vom Ufer aus wird vermessen: A und B sind 100 m voneinander entfernt, die Winkel stehen in der Skizze. **Wie weit sind die Inseln voneinander entfernt?**
+
+[[Bild trx-inseln]]
+
+[[Klick]]
+
+Im Dreieck APQ liegt bei A der Winkel 35°. Kennst du AP und AQ, hilft der Cosinussatz.
+
+[[Klick]]
+
+**1. Sinussatz im Dreieck ABP:** Bei A liegen 45° + 35° = 80°, bei B 40°. Für P bleiben 60°.
+
+~ [[AP | sin 40°]] = [[100 | sin 60°]] | · sin 40°
+~ AP = [[100 · sin 40° | sin 60°]] ≈ 74,2
+
+[[Klick]]
+
+**2. Sinussatz im Dreieck ABQ:** Bei A liegen 45°, bei B 40° + 35° = 75°. Für Q bleiben 60°.
+
+~ [[AQ | sin 75°]] = [[100 | sin 60°]] | · sin 75°
+~ AQ = [[100 · sin 75° | sin 60°]] ≈ 111,5
+
+[[Klick]]
+
+**3. Cosinussatz im Dreieck APQ:**
+
+~ PQ² = 74,2² + 111,5²
+~ [[leer PQ² =]] − 2 · 74,2 · 111,5 · cos 35°
+~ PQ² ≈ 4383,7 | √
+~ PQ ≈ 66,2
+
+Die Inseln sind etwa 66 m voneinander entfernt.""")
+
+A('Übung 4: Vermessung', ['m3-trx3-zuord', 'm3-trx3-ballon'])
+
+T('Das Wichtigste auf einen Blick', """> **Formeln für jedes Dreieck**
+> [[Bild mb-trx-namen]]
+> ~ A = [[b · c · sin α | 2]]
+> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]
+> ~ a² = b² + c² − 2 · b · c · cos α
+
+| Formel | Idee der Herleitung |
+| Flächenformel | h = b · sin α in A = [[c · h | 2]] einsetzen |
+| Sinussatz | zwei Flächenformeln gleichsetzen |
+| Cosinussatz | Höhe einzeichnen, zweimal Satz des Pythagoras |
+
+**Typische Fehler:** Beim Sinussatz eine Seite mit dem falschen Winkel verbinden. Die zweite Lösung 180° − β₁ nicht prüfen. Beim Cosinussatz einen Winkel einsetzen, der nicht zwischen den beiden Seiten liegt, oder am Ende die Wurzel vergessen.""")
+
+A('Selbsttest', ['m3-trx-st-2aus5', 'm3-trx-st-luecke', 'm3-trx-st-regatta'])
+PFADE.append({'id': 'v-m3-tr-extra', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.',
+              'titel': 'Extra: Flächenformel, Sinussatz und Cosinussatz',
+              'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: trigonometrische Flächenformel, Sinussatz und Cosinussatz mit Herleitung, '
+                        'zwei Lösungen beim Sinussatz, Vergleich mit dem Satz des Pythagoras, Vermessungsaufgaben. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -2806,7 +3157,7 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: Delfinsprung, Hängebrücke, Schnittpunkte mit einer Geraden, Symmetrie nutzen, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
    ['m3-pk-qf2-delfin', 'm3-pk-qf2-seil', 'm3-pk-qf2-schnitt', 'm3-pk-qf1-symm', 'm3-pk-qf1-luecke', 'm3-pk-qf1-2aus5', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
   ('ip', 'Indirekte Proportionalität',
-   'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
+   'Hausübung für etwa eine Woche: Wertetabelle, c aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
   ('pot', 'Potenzfunktionen',
    'Hausübung für etwa eine Woche: Wertetabelle mit Wurzel, a und b bestimmen, Würfeloberfläche, vier Typ-1-Aufgaben zu Symmetrie, Funktionstypen und Faktoren und eine Typ-2-Aufgabe (Bremsweg).',
@@ -2820,6 +3171,9 @@ _PK_LISTE = [
   ('tr-ek', 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
    'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
+  ('tr-extra', 'Extra: Flächenformel, Sinussatz und Cosinussatz',
+   'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Flächeninhalt, Dreiecke auflösen, zwei mögliche Dreiecke, Fahnenmast am Hang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Park).',
+   ['m3-pk-tr3-flaeche', 'm3-pk-trx-wsw', 'm3-pk-trx-ssw', 'm3-pk-trx-sss', 'm3-pk-trx-mast', 'm3-tr4-parallelogramm', 'm3-pk-trx-2aus5', 'm3-pk-trx-park']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
 _PK_FASSUNG = {'qg-extra': (2, 'Fassung 2: Neue Aufgabe „Gleichung aufstellen“ statt Raten, sonst zum neuen Lernpfad passend. ' + PKNEU_M3),
