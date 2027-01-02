@@ -172,10 +172,19 @@ Zehnmal so viel Zeit, nur ein Zehntel der Kraft.
 
 [[Klick]]
 
+**Woher kommt das?** Aus F = m · a. Die Beschleunigung ist Δv durch Δt:
+
+~ F = m · ⟦a⟧ [[+]] = m · ⟦[[Δv | Δt]]⟧ | · Δt
+~ F · Δt = m · Δv
+
+Die Masse bleibt gleich. Darum ist m · Δv genau die Änderung von p = m · v, also **Δp**.
+
+[[Klick]]
+
 > **Kraftstoß = Impulsänderung:**
 > ~ F · Δt = Δp
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | [F] = 1 N |
+> | F | mittlere Kraft | [F] = 1 N |
 > | Δt | Dauer des Stoßes | [Δt] = 1 s |
 > | Δp | Impulsänderung | [Δp] = 1 N · s = 1 kg · m/s |
 > Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.
