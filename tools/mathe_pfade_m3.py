@@ -339,16 +339,7 @@ T('Die p-q-Form', """In vielen Büchern steht noch eine zweite Formel. Dividiert
 
 **Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.
 
-**Löse t² − 2t − 3 = 0.** Das ist Mias Gleichung, durch −5 dividiert.
-
-[[Klick]]
-
-~ t₁,₂ = [[2 ± √((−2)² − 4 · 1 · (−3)) | 2 · 1]]
-~ t₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± √16 | 2]] = [[2 ± 4 | 2]]
-~ t₁ = [[2 − 4 | 2]] = −1
-~ t₂ = [[2 + 4 | 2]] = 3
-
-Die Lösungen sind dieselben wie vorhin. Die p-q-Form kommt beim Satz von Vieta wieder vor.
+Die p-q-Form kommt beim Satz von Vieta wieder vor.
 
 [[Lernpfad: Extra: Vieta und komplexe Lösungen]]""")
 
@@ -413,7 +404,7 @@ T('Das Wichtigste auf einen Blick', """| Schritt | Was tun? |
 
 A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
 
-PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Die p-q-Form steht nur mehr kurz da, ohne zweite Rechnung. Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
               'titel': 'Die Lösungsformel',
               'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
                         'Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, '
@@ -1144,7 +1135,7 @@ Die Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k**
 
 **Dann d:** P = (6 | 2,5) einsetzen.
 
-~ 0,25 · 6 + d = 2,5
+~ K(6) = 0,25 · 6 + d = 2,5
 ~ 1,5 + d = 2,5 | − 1,5
 ~ d = 1
 
@@ -1165,7 +1156,7 @@ Also ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓
 
 P = (−2 | 7) einsetzen:
 
-~ −1,5 · (−2) + d = 7
+~ f(−2) = −1,5 · (−2) + d = 7
 ~ 3 + d = 7 | − 3
 ~ d = 4
 
@@ -1177,8 +1168,8 @@ T('Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen', """Dieser Weg geht a
 
 Jeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:
 
-~ I: k · 6 + d = 2,5
-~ II: k · 14 + d = 4,5
+~ I: K(6) = k · 6 + d = 2,5
+~ II: K(14) = k · 14 + d = 4,5
 
 Zieht man I von II ab, fällt d weg:
 
@@ -1196,11 +1187,11 @@ Also ist K(x) = 0,25 · x + 1, wie vorhin.
 > **Parameter einer Funktion bestimmen**
 > | Schritt | Was ist zu tun? |
 > | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |
-> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |
+> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |
 > | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |
 > Man braucht so viele Punkte, wie Parameter gesucht sind.
 
-**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1.""")
+**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve({6k + d = 2.5, 14k + d = 4.5}, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1.""")
 
 A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-gerade1', 'm3-lf1-gerade2', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-zweigl', 'm3-lf1-punkt', 'm3-lf1-fxh'])
 
@@ -1225,7 +1216,7 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
               'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, '
                         'dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, '
@@ -1366,7 +1357,7 @@ Ansatz für eine direkte Proportionalität:
 
 Bekannt ist V(75) = 6. Einsetzen ergibt k:
 
-~ k · 75 = 6 | : 75
+~ V(75) = k · 75 = 6 | : 75
 ~ k = 0,08
 
 Die Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.
@@ -1461,7 +1452,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild lf2-deuten]]
 
 A('Selbsttest', ['m3-lf2-st-deuten', 'm3-lf2-st-prop', 'm3-lf2-st-luecke', 'm3-lf2-st-rad'])
 
-PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
               'titel': 'Lineare Modelle und direkte Proportionalität',
               'beschr': 'Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), '
                         'zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), '
@@ -1624,9 +1615,9 @@ T('Funktionsgleichung aus Punkten', """**Eine Parabel geht durch (0 | 3), (1 | 0
 
 Der Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:
 
-~ I: c = 3
-~ II: a + b + c = 0
-~ III: 16a + 4b + c = 3
+~ I: f(0) = c = 3
+~ II: f(1) = a + b + c = 0
+~ III: f(4) = 16a + 4b + c = 3
 
 c = 3 in II und III einsetzen:
 
@@ -1645,7 +1636,7 @@ a = 1 in II einsetzen:
 
 Also ist f(x) = x² − 4 · x + 3.
 
-**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire.""")
+**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c}) am TI-Nspire.""")
 
 A('Übung 3: Funktionsgleichung aufstellen', ['m3-qf1-ablesen', 'm3-qf3-zwei', 'm3-qf3-drei'])
 
@@ -1665,7 +1656,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 **Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
 
 A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-scheitel', 'm3-qf-st2-anzahl', 'm3-qf-st2-luecke'])
-PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Graph, Scheitel und Nullstellen',
               'beschr': 'Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, '
                         'Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.',
@@ -1721,8 +1712,8 @@ Der Scheitel liegt auf der y-Achse, also ist b = 0:
 
 Bekannt sind die Punkte (0 | 10) und (20 | 0):
 
-~ I: a · 0² + c = 10
-~ II: a · 20² + c = 0
+~ I: f(0) = a · 0² + c = 10
+~ II: f(20) = a · 20² + c = 0
 
 Aus I folgt c = 10. In II einsetzen:
 
@@ -1777,10 +1768,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-null-ueberblick]]
 **Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln. Bei Schnittpunkten die y-Koordinate vergessen.""")
 
 A('Selbsttest', ['m3-qf-st-feuer', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
               'titel': 'Quadratische Funktionen: Anwendungen',
               'beschr': 'Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten '
-                        '(FA 1.5, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
+                        '(FA 1.6, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1848,7 +1839,7 @@ Je schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkei
 
 Bekannt ist t(20) = 3. Einsetzen ergibt c:
 
-~ [[c | 20]] = 3 | · 20
+~ t(20) = [[c | 20]] = 3 | · 20
 ~ c = 60
 
 Die Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.
@@ -1961,7 +1952,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 **Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
                         'Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.',
@@ -2062,22 +2053,22 @@ T('a und b aus zwei Punkten', """Eine Pizzeria berechnet den Preis P(d) (in €)
 
 Beide Wertepaare einsetzen:
 
-~ P(20) = 6
-~ a · 20² + b = 6
-~ 400 · a + b = 6
+~ I: P(20) = a · 20² + b = 6
+~ II: P(40) = a · 40² + b = 18
 
-~ P(40) = 18
-~ a · 40² + b = 18
-~ 1 600 · a + b = 18
+Die Quadrate ausrechnen:
+
+~ I: 400 · a + b = 6
+~ II: 1 600 · a + b = 18
 
 [[Klick]]
 
-Die erste Gleichung von der zweiten subtrahieren, dann fällt b weg:
+Zieht man I von II ab, fällt b weg:
 
-~ 1 200 · a = 12 | : 1 200
+~ II − I: 1 200 · a = 12 | : 1 200
 ~ a = 0,01
 
-a in die erste Gleichung einsetzen:
+a in I einsetzen:
 
 ~ 400 · 0,01 + b = 6
 ~ 4 + b = 6 | − 4
@@ -2143,7 +2134,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 **Typische Fehler:** Mit k statt mit kᶻ multiplizieren (doppelter Radius ist nicht doppeltes Volumen). Bei 2 · x³ zuerst mit 2 multiplizieren statt zuerst zu potenzieren. Bei d² = 25 das Wurzelziehen vergessen.""")
 
 A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-kurve'])
-PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 6, 'neu': 'Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
               'titel': 'Potenzfunktionen',
               'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren '
                         '(FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
@@ -3129,7 +3120,7 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: Delfinsprung, Hängebrücke, Schnittpunkte mit einer Geraden, Symmetrie nutzen, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
    ['m3-pk-qf2-delfin', 'm3-pk-qf2-seil', 'm3-pk-qf2-schnitt', 'm3-pk-qf1-symm', 'm3-pk-qf1-luecke', 'm3-pk-qf1-2aus5', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
   ('ip', 'Indirekte Proportionalität',
-   'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
+   'Hausübung für etwa eine Woche: Wertetabelle, c aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
   ('pot', 'Potenzfunktionen',
    'Hausübung für etwa eine Woche: Wertetabelle mit Wurzel, a und b bestimmen, Würfeloberfläche, vier Typ-1-Aufgaben zu Symmetrie, Funktionstypen und Faktoren und eine Typ-2-Aufgabe (Bremsweg).',

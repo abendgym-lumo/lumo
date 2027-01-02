@@ -2051,23 +2051,6 @@ Ja. Beim Sessellift kommt alle 0,5 Minuten ein Sessel. Die Wartezeit ist gleichv
 
 Nur die Flächen sind Wahrscheinlichkeiten, nicht die Höhen.""")
 
-T('Parameter bestimmen', """**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**
-
-[[Grafik 1]]
-
-[[Klick]]
-
-Die ganze Fläche muss 1 sein:
-
-~ [[∫ 0 bis 3]] c · x² dx = 1
-~ 9c = 1 | : 9
-~ c = [[1 | 9]]
-
-> **Parameter einer Dichtefunktion**
-> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.""", [g_param9])
-
-A('Übung 3', ['m7-sz-param'])
-
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | stetig | jeder Wert eines Intervalls ist möglich |
 | P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |
@@ -2076,14 +2059,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | gleichverteilt | Dichte = [[1 | b − a]] |
 | f(x) | Höhe, keine Wahrscheinlichkeit |
 
-**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.
+**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet.
 
 Die wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad.""")
 
-A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-akku'])
+A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-akku2'])
 
-PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
+PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: Ohne den Schritt „Parameter bestimmen“, im Selbsttest ist die Dichtefunktion ganz gegeben. Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
               'titel': 'Stetige Zufallsvariablen',
               'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
               'schritte': _s})
@@ -2091,7 +2074,7 @@ PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
 # ---------------------------------------------------------------------------
 # 10  Normalverteilung und Arbeiten mit der Normalverteilung (WS 3.4, WS 3.5)
 #     Johannes 25.12., 23:02: Quantile, symmetrische Intervalle um μ mit Technologie, σ-Regeln laut Formelsammlung.
-#     Roter Faden: Masse von Äpfeln, X ~ N(μ = 180, σ = 20). Ideen aus Mathefern7\Skriptum2026\Normalverteilung.docx, nicht übernommen.
+#     Roter Faden: Masse von Äpfeln, X ~ N(μ = 180; σ = 20). Ideen aus Mathefern7\Skriptum2026\Normalverteilung.docx, nicht übernommen.
 # ---------------------------------------------------------------------------
 _s = []
 _hp = [[110, 0]]
@@ -2116,8 +2099,8 @@ g_schale = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep
             'unter': 'Gesucht: Fläche zwischen 170 g und 200 g'}
 g_geschenk = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xticks': [180], 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005, 'neben': True,
               'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 37, 'fuell': {'von': 205.6, 'bis': 260, 'farbe': GRUEN, 'deck': 0.5}}],
-              'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'k', 'pos': 'o'}],
-              'unter': 'Gesucht: die Grenze k'}
+              'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'x', 'pos': 'o'}],
+              'unter': 'Gesucht: die Grenze x'}
 
 g_brot = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 960, 'xmax': 1100, 'xticks': [1000], 'ymin': 0, 'ymax': 0.03, 'ystep': 0.01, 'neben': True,
           'kurven': [{'name': 'f', 'f': 'normD(1030.8,15,x)', 'von': 960, 'bis': 1100, 'at': 140, 'fuell': {'von': 960, 'bis': 1000, 'farbe': GRUEN, 'deck': 0.6}}],
@@ -2147,7 +2130,7 @@ Viele kleine Zufälle wirken zusammen, beim Apfel zum Beispiel Sonne, Regen und 
 
 T('Erwartungswert und Standardabweichung', """Zwei Zahlen legen jede Glockenkurve fest: der **Erwartungswert μ** („mü“) und die **Standardabweichung σ** („sigma“).
 
-Bei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180, σ = 20).
+Bei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180; σ = 20).
 
 [[Animation glocke]]
 
@@ -2272,10 +2255,10 @@ T('Grenze gesucht: Quantil', """Die schwersten 10 % der Äpfel kommen in eine Ge
 
 [[Klick]]
 
-Jetzt ist die Fläche bekannt und die Grenze k gesucht. Rechts von k liegen 10 %, also links davon 90 %:
+Jetzt ist die Fläche bekannt und die Grenze x gesucht. Rechts von x liegen 10 %, also links davon 90 %:
 
-~ P(X ≤ k) = 0,9
-~ k ≈ 205,6
+~ P(X ≤ x) = 0,9
+~ x ≈ 205,6
 
 Äpfel ab etwa 206 g kommen in die Geschenkbox.
 
@@ -2286,9 +2269,9 @@ Jetzt ist die Fläche bekannt und die Grenze k gesucht. Rechts von k liegen 10 %
 [[Animation quantil]]
 
 > **Quantil**
-> Die Grenze k mit P(X ≤ k) = p heißt **p-Quantil**.
-> ~ k = InversNormal(μ, σ, p)
-> Es zählt immer die Fläche **links** von k.""", [g_geschenk])
+> Die Grenze x mit P(X ≤ x) = p heißt **p-Quantil**.
+> ~ x = InversNormal(μ, σ, p)
+> Es zählt immer die Fläche **links** von x.""", [g_geschenk])
 
 T('Symmetrischer Bereich um μ', """**In welchem Bereich um 180 g liegen die mittleren 90 % der Äpfel?**
 
@@ -2312,7 +2295,11 @@ Die mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.
 > ~ untere Grenze = InversNormal(μ, σ, [[1 − γ | 2]])
 > Die obere Grenze liegt gleich weit über μ.""")
 
-T('μ oder σ gesucht', """Die Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**
+A('Übung 3', ['m7-nv-quantil'])
+
+T('Für Interessierte: μ gesucht', """Dieser Schritt ist freiwillig. Für die Matura genügt es, Wahrscheinlichkeiten und Grenzen zu berechnen.
+
+Die Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**
 
 [[Grafik 1]]
 
@@ -2321,29 +2308,13 @@ T('μ oder σ gesucht', """Die Masse der Brote einer Bäckerei streut mit σ = 1
 Schreib die Bedingung als Gleichung auf und löse sie mit Technologie:
 
 ~ P(X ≤ 1000) = 0,02
-~ Normal(μ, 15, 1000) = 0,02
 ~ μ ≈ 1030,8
 
 Die Maschine muss auf etwa 1 031 g eingestellt werden.
 
 **Mit Technologie:** GeoGebra-CAS NLöse(Normal(m, 15, 1000) = 0.02, m = 1000), TI-Nspire nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m). Dabei steht m für μ, und m = 1000 ist der Startwert für die Suche.
 
-**Eine andere Maschine ist fix auf μ = 1 000 g eingestellt. Nur 5 % der Brote sollen weniger als 980 g wiegen. Wie groß darf σ sein?**
-
-[[Klick]]
-
-~ P(X ≤ 980) = 0,05
-~ Normal(1000, σ, 980) = 0,05
-~ σ ≈ 12,2
-
-σ darf höchstens etwa 12,2 g sein. Ein kleineres σ macht die Glocke schmäler, dann liegen noch weniger Brote unter 980 g.
-
-> **μ oder σ gesucht**
-> 1. Bedingung als Gleichung aufschreiben: P(X ≤ a) = p
-> 2. Mit NLöse oder nSolve lösen
-> 3. Mit einer Skizze kontrollieren""", [g_brot])
-
-A('Übung 3', ['m7-nv-quantil', 'm7-nv-param'])
+Genauso findet man σ, wenn μ gegeben ist.""", [g_brot])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |
@@ -2353,18 +2324,17 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | zwischen a und b | Normal(μ, σ, b) − Normal(μ, σ, a) |
 | Quantil | InversNormal(μ, σ, p) mit p = Fläche links |
 | symmetrisch um μ | links und rechts bleibt je [[1 − γ | 2]] |
-| μ oder σ gesucht | Gleichung mit NLöse lösen |
 
-**TI-Nspire:** normCdf(a, b, μ, σ), invNorm(p, μ, σ), nSolve.
+**TI-Nspire:** normCdf(a, b, μ, σ), invNorm(p, μ, σ).
 
 **Typische Fehler:** bei „mehr als“ das 1 − vergessen, bei InversNormal die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.
 
 **Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist.""")
 
-A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-kerze'])
+A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-kerze2'])
 
-PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
+PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: „μ gesucht“ ist nur mehr ein kurzer Schritt für Interessierte und kommt im Selbsttest nicht mehr vor. Grenzen heißen x statt k. Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
               'titel': 'Normalverteilung',
-              'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).',
+              'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ (WS 3.4, WS 3.5).',
               'schritte': _s})

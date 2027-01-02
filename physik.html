@@ -6430,9 +6430,9 @@ function nvBox(box,art,c){
         q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ');
         if(modus!=='zw')q+=strich(a,'a');else{q+=strich(a,'a');q+=strich(b,'b')}
         pf.textContent='μ = '+abZ(C.mu,C.dez)+' g, σ = '+abZ(C.s,C.dez)+' g';ps.textContent=modus==='links'?'Fläche links von a':modus==='rechts'?'Fläche rechts von a':'Fläche zwischen a und b';}
-      if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'k');
-        pf.textContent='Fläche links von k: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze k mit P(X ≤ k) = '+abZ(p,2);
-        txt='k ≈ '+abZ(hi,1)+' g';lo=x0}
+      if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'x');
+        pf.textContent='Fläche links von x: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze x mit P(X ≤ x) = '+abZ(p,2);
+        txt='x ≈ '+abZ(hi,1)+' g';lo=x0}
       if(art==='nvintervall'){lo=normQ(mu,s,(1-g)/2);hi=2*mu-lo;q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ')+strich(lo,'μ − k')+strich(hi,'μ + k');
         pf.textContent='mittlere '+abZ(100*g,0)+' %: links und rechts bleiben je '+abZ(50*(1-g),1)+' %';ps.textContent='untere Grenze: Fläche links = '+abZ((1-g)/2,3);
         txt=abZ(lo,1)+' g bis '+abZ(hi,1)+' g, also '+abZ(mu,C.dez)+' ± '+abZ(mu-lo,1)+' g'}
@@ -6442,7 +6442,7 @@ function nvBox(box,art,c){
 ANIM.glocke={unter:'Masse von Äpfeln: Verändere μ und σ. Rot: die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.',init(box){nvBox(box,'glocke')}};
 ANIM.sigmaregeln={unter:'Wähle den Bereich und verändere σ. Der Anteil der Fläche im Bereich bleibt gleich.',init(box){nvBox(box,'sigmaregeln')}};
 ANIM.nvrechner={unter:'Masse der Äpfel mit μ = 180 g und σ = 20 g: Wähle die Fläche und verschiebe die Grenzen.',init(box){nvBox(box,'nvrechner')}};
-ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze k wandert mit.',init(box){nvBox(box,'quantil')}};
+ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze x wandert mit.',init(box){nvBox(box,'quantil')}};
 ANIM.nvintervall={unter:'Gib die Wahrscheinlichkeit γ des Bereichs um μ vor. Links und rechts bleibt jeweils die Hälfte des Rests.',init(box){nvBox(box,'nvintervall')}};
 
 /* ---------- patch115: M6 Differenzengleichungen (AN 1.4, Johannes 26.12., 07:38) ----------
@@ -11508,7 +11508,7 @@ function gmBild(a){
   if(a==='hoehe2')return svgL(170,112,262,112,'#90a4ae',2,'4 4')+gmP([[30,112],[170,112],[245,30]],{s:['c','','']})+svgL(245,30,245,112,QF_R,2.4,'6 4')+gmRecht([245,112],[262,112],[245,30])+trTx(258,76,'h',{s:16,c:QF_R});
   if(a==='hoehe3')return gmP([[40,118],[262,118],[100,24]],{t:['A','B','C']})+svgL(100,24,100,118,QF_B,2.6)+gmRecht([100,118],[40,118],[100,24])+svgL(100,24,151,118,QF_O,2.6)+svgL(100,24,200,118,QF_G,2.6)+trTx(112,100,'p',{s:16,c:QF_B})+trTx(152,96,'q',{s:16,c:QF_O})+trTx(196,96,'r',{s:16,c:QF_G});
   if(a==='vierecke'){const T=(x,y,t)=>trTx(x,y,t,{s:12.5});return gmP([[32,74],[84,74],[84,22],[32,22]],{r:[0,1,2,3],k:[1,1,1,1]})+T(58,94,'Quadrat')+gmP([[122,74],[202,74],[202,32],[122,32]],{r:[0,1,2,3],k:[1,2,1,2]})+T(162,94,'Rechteck')+gmP([[236,48],[270,74],[304,48],[270,22]],{k:[1,1,1,1]})+T(270,94,'Raute')+
-    gmP([[14,176],[74,176],[98,134],[38,134]],{k:[1,2,1,2]})+T(65,196,'Parallelogramm')+gmP([[120,176],[204,176],[180,134],[140,134]],{})+T(162,196,'Trapez')+gmP([[270,184],[298,142],[270,120],[242,142]],{k:[2,1,1,2]})+T(270,202,'Deltoid')}
+    gmP([[56,176],[116,176],[140,134],[80,134]],{k:[1,2,1,2]})+T(107,196,'Parallelogramm')+gmP([[180,176],[264,176],[240,134],[200,134]],{})+T(222,196,'Trapez')}
   if(a==='para')return gmP([[40,104],[220,104],[250,24],[70,24]],{w:['70°','β','γ','δ'],wc:[QF_B,QF_O,QF_B,QF_O],wr:26});
   if(a==='recht')return gmP([[40,76],[250,76],[250,14],[40,14]],{r:[0,1,2,3],s:['a','b','','']});
   if(a==='fpara')return gmP([[30,80],[220,80],[264,10],[74,10]],{s:['a','b','','']})+svgL(74,10,74,80,QF_R,2.4,'6 4')+gmRecht([74,80],[220,80],[74,10])+trTx(88,44,'h',{s:16,c:QF_R});
@@ -12356,7 +12356,7 @@ const BILDER={
  'gm-hoehe2':{w:290,h:136,alt:'Stumpfwinkeliges Dreieck. Die Höhe h trifft die Verlängerung der Seite c außerhalb des Dreiecks.',svg:()=>gmBild('hoehe2')},
  'gm-hoehe3':{w:300,h:138,alt:'Dreieck A B C mit drei Strecken von C zur Seite AB. Die Strecke p steht im rechten Winkel auf AB. Die Strecke q geht zur Mitte von AB, die Strecke r liegt weiter rechts.',svg:()=>gmBild('hoehe3')},
  'mb-paraw':{w:240,h:92,mw:250,alt:'Parallelogramm: Die beiden gegenüberliegenden spitzen Winkel heißen α, die beiden gegenüberliegenden stumpfen Winkel heißen β.',svg:()=>gmBild('paraw')},
- 'mb-vierecke':{w:320,h:208,mw:330,alt:'Sechs Vierecke: Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Deltoid. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
+ 'mb-vierecke':{w:320,h:208,mw:330,alt:'Fünf Vierecke: Quadrat, Rechteck, Raute, Parallelogramm und Trapez. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
  'gm-para':{w:290,h:124,alt:'Parallelogramm mit den Winkeln 70 Grad, β, γ und δ, gegen den Uhrzeigersinn beschriftet.',svg:()=>gmBild('para')},
  'mb-recht':{w:290,h:98,mw:290,alt:'Rechteck mit den Seiten a und b.',svg:()=>gmBild('recht')},
  'mb-fpara':{w:290,h:100,mw:290,alt:'Parallelogramm mit den Seiten a und b. Die Höhe h steht im rechten Winkel auf a.',svg:()=>gmBild('fpara')},

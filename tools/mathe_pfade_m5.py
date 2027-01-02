@@ -1336,7 +1336,7 @@ Kontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i sc
 
 Hier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.
 
-**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.
+**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.
 
 > **Schnittpunkt zweier Geraden im Raum**
 > Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).
@@ -1399,7 +1399,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 A('Selbsttest', ['m5-g3-st-2aus5', 'm5-g3-st-param', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 7, 'neu': 'Fassung 7: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
                         'Lage zweier Geraden (ident, parallel und verschieden, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.',
@@ -1409,7 +1409,7 @@ PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Punkte 
 PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'daten': (3, 'Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (5, 'Fassung 5: Mittelpunkt als Bruch geschrieben. Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+PKV_EIGEN = {'daten': (4, 'Fassung 4: Die Textaufgabe „Notenspiegel“ hat einen neuen Zusammenhang (Bibliothek), weil es schon eine zweite Aufgabe mit fast denselben Zahlen gibt. „Winkel mit Parametern“ steht nur mehr in der Aufgabenbank. Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. ' + PKNEU_M5), 'vektoren3d': (5, 'Fassung 5: Mittelpunkt als Bruch geschrieben. Fassung 4: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (4, 'Fassung 4: „Bus und Zug“ hat neue Zahlen. Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
              'geraden3d': (3, 'Fassung 3: Vektoren gibst du in mathematischer Schreibweise ein. Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (4, 'Fassung 4: Flaschendeckel statt Reißnagel. Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Wurfversuch). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
@@ -1418,10 +1418,10 @@ _PK_LISTE = [
    ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-k1', 'm5-pk-gb-k2', 'm5-pk-gb-k3', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2']),
   ('mehrstufig', 'Mehrstufige Zufallsexperimente',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-k1', 'm5-pk-mz-k2', 'm5-pk-mz-k3', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
+   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-k1', 'm5-pk-mz-k2', 'm5-pk-mz-k3b', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
   ('daten', 'Daten darstellen',
    'Hausübung für etwa eine Woche: drei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-st-kreis', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
+   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-st-kreis', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3b', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-t2']),
   ('zentral', 'Mittelwert, Median und Modus',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians und zum gewichteten Mittel und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-k1', 'm5-pk-zm-k2', 'm5-pk-zm-k3', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),

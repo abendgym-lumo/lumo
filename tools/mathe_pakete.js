@@ -2,8 +2,8 @@
  {
   "id": "pk-m8-zahlen",
   "m": 8,
-  "v": 3,
-  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
+  "v": 4,
+  "neu": "Fassung 4: „Volumen eines Kegels“ hat im ersten Teil andere Prozentsätze als die Aufgabe im Lernpfad. Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Zahlen, Terme und Formeln",
   "beschr": "Passt zum Lernpfad „Zahlen, Terme und Formeln“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -15,15 +15,15 @@
    "m8-ag-term-prozent",
    "m8-ag-zahlen-tr-bmi",
    "m8-ag-pk-batterien",
-   "m8-ag-pk-kegel",
+   "m8-ag-pk-kegel2",
    "m8-ag-zahlen-tr-anhalteweg"
   ]
  },
  {
   "id": "pk-m8-gleichungen",
   "m": 8,
-  "v": 3,
-  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
+  "v": 4,
+  "neu": "Fassung 4: „Wann gibt es keine Lösung?“ hat andere Zahlen als das Gleichungssystem im Lernpfad. Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Lineare Gleichungen, Ungleichungen und Gleichungssysteme",
   "beschr": "Passt zum Lernpfad „Lineare Gleichungen, Ungleichungen und Gleichungssysteme“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -34,7 +34,7 @@
    "m8-ag-lgs-theater",
    "m8-ag-hue-lgs-zuord",
    "m8-ag-lgs-tr-tarife",
-   "m8-ag-lgs-param",
+   "m8-ag-lgs-param2",
    "m8-ag-pk-ungl-param",
    "m8-ag-pk-lgs-param",
    "m8-ag-pk-pizza",
@@ -66,14 +66,14 @@
  {
   "id": "pk-m8-quadratisch",
   "m": 8,
-  "v": 4,
-  "neu": "Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
+  "v": 5,
+  "neu": "Fassung 5: „Gleichung zu zwei Lösungen“ hat andere Lösungen als das Beispiel zum Satz von Vieta im Lernpfad. Neu zusammengestellt: zum Einstieg ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau. Dazugekommen sind Aufgaben, die vorher im Lernpfad waren.",
   "titel": "Übung: Quadratische Gleichungen und Funktionen",
   "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m-qg-diskr",
    "m8-ag-hue-qg-text",
-   "m8-ag-qg-nullst",
+   "m8-ag-qg-nullst2",
    "m8-ag-hue-qg-vieta",
    "m8-ag-qg-faelle-2aus5",
    "m8-fa-qf-zuord-m",
@@ -454,10 +454,10 @@
  {
   "id": "pk-m1-gleichungen",
   "m": 1,
-  "v": 2,
-  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
+  "v": 3,
+  "neu": "Fassung 3: „Keine Lösung“ mit x² und x³ steht jetzt im Paket „Potenzen“ von M2. Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Lineare Gleichungen lösen",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-gl-serie",
    "m1-pk-gl-zwei",
@@ -468,7 +468,6 @@
    "m1-gl2-minus",
    "m1-gl2-rad",
    "m1-pk-gl-zuord",
-   "m1-pk-gl-ohne",
    "m1-gl3-aequi",
    "m1-gl-st-aequiv",
    "m1-gl-st-koerper",
@@ -550,10 +549,10 @@
  {
   "id": "pk-m2-potenzen",
   "m": 2,
-  "v": 2,
-  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
+  "v": 3,
+  "neu": "Fassung 3: Neu dabei ist „Keine Lösung“ (Gleichungen mit x² und x³) aus M1. Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Potenzen",
-  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
+  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-pt-serie",
    "m2-pk-pt-regeln",
@@ -563,6 +562,7 @@
    "m2-pk-pt-bakterien",
    "m2-pt3-kehrwert",
    "m2-pt3-zuord",
+   "m1-pk-gl-ohne",
    "m2-pk-pt-zuord",
    "m2-pk-pt-2aus5",
    "m2-pt-st-regeln",
@@ -910,7 +910,7 @@
   "v": 1,
   "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Indirekte Proportionalität",
-  "beschr": "Passt zum Lernpfad „Indirekte Proportionalität“. Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).",
+  "beschr": "Passt zum Lernpfad „Indirekte Proportionalität“. Hausübung für etwa eine Woche: Wertetabelle, c aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).",
   "aufgaben": [
    "m3-pk-ip-tabelle",
    "m3-pk-ip-punkt",
@@ -1362,8 +1362,8 @@
  {
   "id": "pk-m5-mehrstufig",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: „Bus und Zug“ hat neue Zahlen. Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Mehrstufige Zufallsexperimente",
   "beschr": "Passt zum Lernpfad „Mehrstufige Zufallsexperimente“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -1371,7 +1371,7 @@
    "m5-pk-mz-urne",
    "m5-pk-mz-k1",
    "m5-pk-mz-k2",
-   "m5-pk-mz-k3",
+   "m5-pk-mz-k3b",
    "m5-pk-mz-zuord",
    "m5-pk-mz-2aus5",
    "m5-pk-mz-luecke",
@@ -1383,8 +1383,8 @@
  {
   "id": "pk-m5-daten",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Die Textaufgabe „Notenspiegel“ hat einen neuen Zusammenhang (Bibliothek), weil es schon eine zweite Aufgabe mit fast denselben Zahlen gibt. „Winkel mit Parametern“ steht nur mehr in der Aufgabenbank. Fassung 3: Aufgabe „Vom Winkel zur Anzahl“ dazu. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Daten darstellen",
   "beschr": "Passt zum Lernpfad „Daten darstellen“. Hausübung für etwa eine Woche: drei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -1393,12 +1393,11 @@
    "m5-st-kreis",
    "m5-pk-st-k1",
    "m5-pk-st-k2",
-   "m5-pk-st-k3",
+   "m5-pk-st-k3b",
    "m5-pk-st-zuord",
    "m5-pk-st-2aus5",
    "m5-pk-st-luecke",
    "m5-pk-st-hoehe",
-   "m5-pk-st-param",
    "m5-pk-st-t2"
   ]
  },
@@ -1608,12 +1607,13 @@
  {
   "id": "pk-m6-funktionen-aufsuchen",
   "m": 6,
-  "v": 2,
-  "neu": "Fassung 2: Gleichungssysteme werden mit Technologie gelöst. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Aufgabe „Busfahrt“ (bisher eine Folie im Lernpfad). Fassung 2: Gleichungssysteme werden mit Technologie gelöst. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Aufsuchen von Funktionen",
   "beschr": "Passt zum Lernpfad „Aufsuchen von Funktionen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m6-pk-af-prop",
+   "m6-pk-af-bus",
    "m6-pk-af-handwerker",
    "m6-pk-af-gewitter",
    "m6-pk-af-bakterien",
@@ -1688,8 +1688,8 @@
  {
   "id": "pk-m6-binomialverteilung",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: „Kinogutscheine“ fragt im letzten Teil nach 90 % statt 95 %, damit die Zahlen nicht dieselben sind wie im Lernpfad. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
   "titel": "Übung: Binomialverteilung",
   "beschr": "Passt zum Lernpfad „Binomialverteilung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -1700,7 +1700,7 @@
    "m6-pk-bv-zuord",
    "m6-pk-bv-luecke",
    "m6-pk-bv-retour",
-   "m6-pk-bv-kino",
+   "m6-pk-bv-kino2",
    "m6-pk-bv-param"
   ],
   "gruppe": "Zufallsvariablen und Binomialverteilung"
@@ -1730,10 +1730,10 @@
  {
   "id": "pk-m7-integrationsregeln",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: „Richtig integriert?“ hat neue falsche Antworten. Die zwei Typ-2-Aufgaben mit bestimmtem Integral stehen jetzt in den Paketen „Bestimmtes Integral“ und „Wegintegrale“, dafür gibt es eine Typ-2-Aufgabe nur mit Stammfunktionen. Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Integrationsregeln",
-  "beschr": "Passt zum Lernpfad „Integrationsregeln“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "beschr": "Passt zum Lernpfad „Integrationsregeln“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch mit reduziertem Kontext.",
   "aufgaben": [
    "m7-pk-ir-finden",
    "m7-ir-summen",
@@ -1745,16 +1745,15 @@
    "m7-pk-ir-zuord",
    "m7-pk-ir-luecke",
    "m7-pk-ir-umformen",
-   "m7-pk-ir-tunnel",
-   "m7-pk-ir-param"
+   "m7-pk-ir-param2"
   ],
   "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-bestimmtes-integral",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: „Parabel mit Parameter“ fragt im zweiten Teil nach einem Wert, den man nicht aus der Symmetrie abliest. Neu dabei ist „Exponentialfunktion mit Parameter“. Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Bestimmtes Integral",
   "beschr": "Passt zum Lernpfad „Bestimmtes Integral“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
@@ -1767,7 +1766,8 @@
    "m7-pk-bi-luecke",
    "m7-pk-bi-param",
    "m7-pk-bi-keller",
-   "m7-pk-bi-param-t2"
+   "m7-pk-ir-param",
+   "m7-pk-bi-param-t2b"
   ],
   "gruppe": "Integralrechnung, Grundlagen"
  },
@@ -1798,8 +1798,8 @@
  {
   "id": "pk-m7-wegintegrale",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Neu dabei ist die Typ-2-Aufgabe „Tunnelbohrmaschine“. Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Wegintegrale",
   "beschr": "Passt zum Lernpfad „Wegintegrale“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
   "aufgaben": [
@@ -1813,6 +1813,7 @@
    "m7-pk-wi-luecke",
    "m7-pk-wi-anfahren",
    "m7-pk-wi-skikurs",
+   "m7-pk-ir-tunnel",
    "m7-pk-wi-param"
   ],
   "gruppe": "Integralrechnung, Anwendungen"
@@ -1887,8 +1888,8 @@
  {
   "id": "pk-m7-stetige-zv",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Ohne die Aufgaben mit gesuchtem Parameter, dafür eine Typ-2-Aufgabe mit gegebener Dichtefunktion. Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Stetige Zufallsvariablen",
   "beschr": "Passt zum Lernpfad „Stetige Zufallsvariablen“. Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.",
   "aufgaben": [
@@ -1898,18 +1899,17 @@
    "m7-pk-sz-bus",
    "m7-pk-sz-1aus5",
    "m7-pk-sz-2aus5",
-   "m7-pk-sz-param",
-   "m7-pk-sz-t2"
+   "m7-pk-sz-dichte-t2"
   ],
   "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "pk-m7-normalverteilung",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Ohne die Aufgabe mit gesuchtem μ oder σ. Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Normalverteilung",
-  "beschr": "Passt zum Lernpfad „Normalverteilung“. Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.",
+  "beschr": "Passt zum Lernpfad „Normalverteilung“. Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen und symmetrischen Bereichen.",
   "aufgaben": [
    "m-nv-graph",
    "m7-nv-eigenschaft",
@@ -1921,8 +1921,7 @@
    "m7-pk-nv-technik",
    "m7-pk-nv-quantil",
    "m7-nv-intervall",
-   "m7-pk-nv-reaktion",
-   "m7-pk-nv-param"
+   "m7-pk-nv-reaktion"
   ],
   "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  }

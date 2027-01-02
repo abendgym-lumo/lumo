@@ -457,11 +457,7 @@ T('Drei Kräfte', """Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein 
 ~ [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]
 ~ = [[vek 100 + 400 + 100; 300 + 100 − 300]] = [[vek 600; 100]]
 
-Beides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben.
-
-> **Mehrere Vektoren addieren**
-> [[Bild mb-mehrere]]
-> Zeichnerisch: alle Vektoren aneinanderhängen, die Summe führt vom Schaft des ersten zur Spitze des letzten. Rechnerisch: Koordinate für Koordinate addieren.""")
+Beides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben.""")
 
 T('Mehrere Rechenarten kombinieren', """Gegeben sind [[→a]] = [[vek 4; 1]], [[→b]] = [[vek 1; −2]] und [[→c]] = [[vek −2; −1]]. **Wie bestimmt man [[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch und rechnerisch?**
 
@@ -510,7 +506,17 @@ T('Der Mittelpunkt einer Strecke', """Zurück zur ersten Fahrt mit [[vek 2; 3]] 
 
 [[Klick]]
 
-Nach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M der Strecke AB. Zuerst allgemein. Von A aus geht man den halben Vektor [[→AB]]:
+Nach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M der Strecke AB. Von A aus geht man den halben Vektor [[→AB]]:
+
+~ [[→AB]] = B − A = [[vek 100 − 20; 120 − 0]] = [[vek 80; 120]]
+~ M = A + [[1 | 2]] · [[→AB]]
+~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]
+
+Nach 20 Sekunden ist die Fähre in M = (60 | 60).
+
+[[Klick]]
+
+**Allgemein** gilt für jede Strecke AB:
 
 ~ M = A + [[1 | 2]] · [[→AB]] = A + [[1 | 2]] · (B − A)
 ~ = A + [[1 | 2]] · B − [[1 | 2]] · A
@@ -522,20 +528,10 @@ Nach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M 
 > ~ M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B)
 > In Worten: Man addiert die beiden Punkte und halbiert. Jede Koordinate von M ist der Mittelwert der Koordinaten von A und B.
 
-Jetzt mit Zahlen, auf beide Arten.
-
-**Variante 1, mit dem halben Vektor:**
-
-~ [[→AB]] = B − A = [[vek 100 − 20; 120 − 0]] = [[vek 80; 120]]
-~ M = A + [[1 | 2]] · [[→AB]]
-~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]
-
-**Variante 2, mit der Mittelpunktsformel:**
+**Probe mit der Mittelpunktsformel:**
 
 ~ M = [[1 | 2]] · (A + B) = [[1 | 2]] · [[vek 20 + 100; 0 + 120]]
-~ = [[1 | 2]] · [[vek 120; 120]] = [[vek 60; 60]]
-
-Beide Male kommt M = (60 | 60) heraus. Dort ist die Fähre nach 20 Sekunden.""")
+~ = [[1 | 2]] · [[vek 120; 120]] = [[vek 60; 60]] ✓""")
 
 T('Teilungspunkte', """Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**
 
@@ -575,7 +571,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 
 A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-faehre'])
 
-PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 10, 'neu': 'Fassung 10: Mittelpunkt im Überblicksbild als ½ · (A + B). Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
+PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 11, 'neu': 'Fassung 11: Beim Mittelpunkt steht zuerst das Beispiel mit der Fähre, dann die allgemeine Formel. Die Merkbox „Mehrere Vektoren addieren“ ist in der Merkbox „Vektoren kombinieren“ aufgegangen. Fassung 10: Mittelpunkt im Überblicksbild als ½ · (A + B). Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.',
               'titel': 'Rechnen mit Vektoren',
               'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, '
                         'a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation (AG 3.3). Etwa 50 Minuten.',
@@ -976,7 +972,7 @@ Probe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Ein
 > **Schnittpunkt zweier Geraden**
 > Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.
 
-**Mit Technologie:** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s}) im CAS von GeoGebra oder solve(2+3t=6+2s and 1+4t=13-4s,{t,s}) am TI-Nspire liefert t = 2 und s = 1. Gibt es keinen Schnittpunkt, zeigt GeoGebra { } und der TI-Nspire „false“.""")
+**Mit Technologie:** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s}) im CAS von GeoGebra oder solve({2+3t=6+2s, 1+4t=13-4s},{t,s}) am TI-Nspire liefert t = 2 und s = 1. Gibt es keinen Schnittpunkt, zeigt GeoGebra { } und der TI-Nspire „false“.""")
 
 T('Kreuzen oder zusammenstoßen?', """Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**
 
@@ -1020,7 +1016,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lg-buchst', 'm4-lg-st-schiffe'])
 
-PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
               'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
@@ -1377,7 +1373,7 @@ Man kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x
 
 > **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).
 
-**Mit Technologie:** Löse({x - y = 1, 2x + y = 11}, {x, y}) im CAS von GeoGebra oder solve(x-y=1 and 2x+y=11,{x,y}) am TI-Nspire liefert x = 4 und y = 3.""")
+**Mit Technologie:** Löse({x - y = 1, 2x + y = 11}, {x, y}) im CAS von GeoGebra oder solve({x-y=1, 2x+y=11},{x,y}) am TI-Nspire liefert x = 4 und y = 3.""")
 
 A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-einsetzen'])
 
@@ -1470,7 +1466,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lb-buchst', 'm4-lb-st-2aus5', 'm4-lb-st-laser'])
 
-PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 7, 'neu': 'Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 8, 'neu': 'Fassung 8: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
                         'Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.',
@@ -1738,7 +1734,7 @@ a in II einsetzen:
 
 Also ist f(x) = 3 · 0,5ˣ.
 
-**Mit Technologie:** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a}) im CAS von GeoGebra oder solve(c*a^2=5202 and c*a^4=5412.16,{c,a}) am TI-Nspire. Beide zeigen auch die negative Lösung für a.""")
+**Mit Technologie:** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a}) im CAS von GeoGebra oder solve({c*a^2=5202, c*a^4=5412.16},{c,a}) am TI-Nspire. Beide zeigen auch die negative Lösung für a.""")
 
 A('Übung 2: Erkennen, ablesen, aufstellen', ['m4-ex1-pruefen', 'm4-ex1-ablesen', 'm4-ex1-start', 'm4-ex1-zweipunkte'])
 
@@ -1763,7 +1759,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex-allg]]
 
 A('Selbsttest', ['m4-ex1-st-deuten', 'm4-ex1-st-2aus5', 'm4-ex1-st-luecke', 'm4-ex1-st-ebike', 'm4-ex1-st-medikament'])
 
-PFADE.append({'id': 'v-m4-ex-grundlagen', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.',
+PFADE.append({'id': 'v-m4-ex-grundlagen', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.',
               'titel': 'Exponentialfunktionen: Grundlegende Eigenschaften',
               'beschr': 'Lenas Sparbuch (10 000 €, 5 % p. a.): zuerst Anfangswert und Faktor in Tabelle und Graph, vor und zurück rechnen, '
                         'dann allgemein f(x) = c · aˣ mit f(x + 1) = f(x) · a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Wirkung von c und a mit Reglern, '
@@ -2114,14 +2110,6 @@ Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes J
 > ~ x · ln(a) = ln(b)
 > ~ x = [[ln(b) | ln(a)]]
 
-**Und mit dem Zehnerlogarithmus?**
-
-[[Klick]]
-
-Weil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:
-
-~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2
-
 **Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.
 
 **Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire.""")
@@ -2182,11 +2170,11 @@ T('Das Wichtigste auf einen Blick', """[[Bild lg-strahl]]
 
 A('Selbsttest', ['m4-ex3-st-lg', 'm4-ex3-st-2aus5', 'm4-ex3-st-luecke', 'm4-ex3-st-oldtimer'])
 
-PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.',
+PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Alle Gleichungen werden mit ln gelöst, der zweite Weg mit dem Zehnerlogarithmus entfällt. Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.',
               'titel': 'Exponentialfunktionen: Logarithmus und Exponentialgleichungen',
               'beschr': 'Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, '
                         'Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), '
-                        'GeoGebra und TI-Nspire. Etwa 30 Minuten.',
+                        'GeoGebra und TI-Nspire. Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2290,7 +2278,7 @@ T('Für Interessierte: Woher kommt die Zahl e?', """Ein Traumkonto bringt 100 %
 
 [[Klick]]
 
-Nein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.
+Nein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl. Am TI-Nspire tippt man sie mit der Taste eˣ ein, nicht mit dem Buchstaben e.
 
 [[Bild portraet-euler]]""")
 
@@ -2372,7 +2360,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ex4-ehalb]]
 
 A('Selbsttest', ['m4-ex4-st-tau', 'm4-ex4-st-jod'])
 
-PFADE.append({'id': 'v-m4-ex-zeit', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.',
+PFADE.append({'id': 'v-m4-ex-zeit', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Der Tipp zur Taste eˣ am TI-Nspire steht jetzt dort, wo e zum ersten Mal vorkommt. Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.',
               'titel': 'Exponentialfunktionen: Zeiten berechnen und die Basis e',
               'beschr': 'Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), '
                         'eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, '

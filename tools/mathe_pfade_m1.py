@@ -896,14 +896,7 @@ Schneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45
 
 > **Hin und zurück**
 > ~ W = G · [[p | 100]]
-> ~ G = W : [[p | 100]]
-
-[[Klick]]
-
-| Gesucht | [[+]] Rechnung |
-| Teil | 0,45 · 200 = 90 |
-| Prozentsatz | 90 : 200 = 0,45 |
-| Ganzes | 90 : 0,45 = 200 |""")
+> ~ G = W : [[p | 100]]""")
 
 A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um-k', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
 
@@ -1021,7 +1014,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 7, 'neu': 'Fassung 7: „Vom Teil zum Ganzen“ endet mit der Merkbox, die Tabelle danach hat dasselbe noch einmal gezeigt. Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -1974,7 +1967,6 @@ T('Vierecke', """> **Besondere Vierecke**
 > | Raute | alle Seiten gleich lang |
 > | Parallelogramm | zwei Paare paralleler Seiten |
 > | Trapez | mindestens zwei Seiten parallel |
-> | Deltoid | je zwei Seiten nebeneinander gleich lang |
 
 **Wie groß sind alle vier Winkel zusammen?**
 
@@ -2012,7 +2004,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Die Merkbox „Besondere Vierecke“ zeigt fünf Vierecke, das Deltoid wird später nicht gebraucht. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 50 Minuten.',
@@ -2132,9 +2124,7 @@ Das ist sogar der genaue Wert.
 
 [[Klick]]
 
-Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓
-
-Das Trapez kommt später wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
+Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓""")
 
 A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer-k', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
 
@@ -2228,7 +2218,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-luecke', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Ein veralteter Hinweis beim Trapez ist gestrichen. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -2254,8 +2244,8 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
    ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-te1-zuord', 'm1-te3-fehler', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-te2-luecke', 'm1-te-st-positiv', 'm1-te-st-museum', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
   ('gleichungen', 'Lineare Gleichungen lösen',
-   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
-   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-gl2-minus', 'm1-gl2-rad', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-gl3-aequi', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
+   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-gl2-minus', 'm1-gl2-rad', 'm1-pk-gl-zuord', 'm1-gl3-aequi', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
   ('textaufgaben', 'Textaufgaben mit Gleichungen',
    'Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.',
    ['m1-pk-tx-raetsel', 'm1-pk-tx-terme', 'm1-pk-tx-teilen', 'm1-pk-tx-alter', 'm1-pk-tx-weg', 'm1-pk-tx-einholen', 'm1-tx1-preis', 'm1-pk-tx-zuord', 'm1-pk-tx-2aus5', 'm1-tx2-spaeter', 'm1-tx-st-rad', 'm1-tx-st-sport', 'm1-pk-tx-ausflug', 'm1-pk-tx-wandern']),
@@ -2270,5 +2260,5 @@ PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 4, 'terme': 2, 'gleichungen': 2, 'textaufgaben': 2, 'winkel': 2, 'flaechen': 2}.get(_kurz, 3), 'neu': 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.' + (' Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.' if _kurz == 'bruch' else ''), 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 4, 'terme': 2, 'gleichungen': 3, 'textaufgaben': 2, 'winkel': 2, 'flaechen': 2}.get(_kurz, 3), 'neu': ('Fassung 3: „Keine Lösung“ mit x² und x³ steht jetzt im Paket „Potenzen“ von M2. ' if _kurz == 'gleichungen' else '') + 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.' + (' Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.' if _kurz == 'bruch' else ''), 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

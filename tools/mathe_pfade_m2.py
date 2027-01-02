@@ -306,7 +306,7 @@ A('Selbsttest', ['m2-pt-st-matura', 'm2-pt-st-falten', 'm2-pt-st-wuerfel'])
 PFADE.append({'id': 'v-m2-potenzen', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.',
               'titel': 'Potenzen',
               'beschr': 'Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen '
-                        '(AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.',
+                        '(AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 55 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -333,15 +333,10 @@ Man dividiert zuerst die Zahlen, dann die Zehnerpotenzen: 4 : 9 ≈ 0,44 und 10
 T('Zehnerpotenzen lesen', """**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.
 
 | Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |
-| 1 mit 12 Nullen | Billion | 10¹² | Tera (T) |
 | 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |
 | 1 000 000 | Million | 10⁶ | Mega (M) |
 | 1 000 | tausend | 10³ | Kilo (k) |
-| 100 | hundert | 10² | Hekto (h) |
-| 10 | zehn | 10¹ | Deka (da) |
 | 1 | eins | 10⁰ | |
-| 0,1 | Zehntel | 10⁻¹ | Dezi (d) |
-| 0,01 | Hundertstel | 10⁻² | Zenti (c) |
 | 0,001 | Tausendstel | 10⁻³ | Milli (m) |
 | 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |
 | 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |
@@ -352,7 +347,7 @@ T('Zehnerpotenzen lesen', """**Wie lauten die Hochzahlen?** Die Vorsilben kennst
 
 Bei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.
 
-Die Vorsilben stehen bei der Matura in der Formelsammlung (Abschnitt 2).
+Diese und weitere Vorsilben, etwa Zenti oder Hekto, stehen bei der Matura in der Formelsammlung (Abschnitt 2).
 
 **Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion.""")
 
@@ -522,10 +517,10 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 **Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴.""")
 
 A('Selbsttest', ['m2-zp-st-wasser', 'm2-zp-st-haar', 'm2-zp-st-stausee'])
-PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
+PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Die Tabelle der Vorsilben zeigt nur mehr die sechs, die in den Aufgaben vorkommen (Giga bis Nano). Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
               'titel': 'Zehnerpotenzen und Einheiten',
               'beschr': 'Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten '
-                        '(AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.',
+                        '(AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -977,7 +972,7 @@ A('Selbsttest', ['m2-bi-st-2aus5', 'm2-bi-st-becken', 'm2-bi-st-platz'])
 PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.',
               'titel': 'Klammern und binomische Formeln',
               'beschr': 'Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). '
-                        'Selbsttest auf Maturaniveau. Etwa 65 Minuten.',
+                        'Selbsttest auf Maturaniveau. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1172,7 +1167,7 @@ A('Selbsttest', ['m2-fo-st-umform', 'm2-fo-st-kegel', 'm2-fo-st-strom'])
 PFADE.append({'id': 'v-m2-formeln', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).',
               'titel': 'Formeln umformen und deuten',
               'beschr': 'Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). '
-                        'Selbsttest auf Maturaniveau. Etwa 75 Minuten.',
+                        'Selbsttest auf Maturaniveau. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1285,6 +1280,31 @@ Bei einer negativen Zahl tauschen die beiden die Plätze: −2 > −5.
 
 **Probe mit x = 0:** 5 ≤ 17 stimmt, und 0 ≥ −4 stimmt auch. ✓""")
 
+T('Tarife vergleichen', """Ein Fitnessstudio bietet zwei Tarife an:
+
+| | Beitrag im Monat | pro Besuch |
+| Tarif A | 20 € | 5 € |
+| Tarif B | 44 € | 2 € |
+
+**Ab wie vielen Besuchen ist B günstiger?** Stell eine Ungleichung für x Besuche auf.
+
+[[Klick]]
+
+B ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.
+
+~ 44 + 2x < 20 + 5x | − 2x
+~ 44 < 20 + 3x | − 20
+~ 24 < 3x | : 3
+~ 8 < x
+
+[[Klick]]
+
+8 < x heißt dasselbe wie x > 8. **Schreib eine Antwort in Worten:**
+
+[[Klick]]
+
+„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €.""")
+
 A('Übung 2: Ungleichungen lösen', ['m2-un2-geruest', 'm2-un2-drehen', 'm2-un2-2aus5'])
 
 T('Zahlengerade und Intervall', """**Wie zeichnet man x > 2 und x ≤ 3?**
@@ -1335,31 +1355,6 @@ Keine. Die beiden Bereiche haben nichts gemeinsam.""")
 
 A('Übung 3: Intervalle', ['m2-un3-lesen', 'm2-un3-zuord', 'm2-un3-beide', 'm2-un3-luecke'])
 
-T('Tarife vergleichen', """Ein Fitnessstudio bietet zwei Tarife an:
-
-| | Beitrag im Monat | pro Besuch |
-| Tarif A | 20 € | 5 € |
-| Tarif B | 44 € | 2 € |
-
-**Ab wie vielen Besuchen ist B günstiger?** Stell eine Ungleichung für x Besuche auf.
-
-[[Klick]]
-
-B ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.
-
-~ 44 + 2x < 20 + 5x | − 2x
-~ 44 < 20 + 3x | − 20
-~ 24 < 3x | : 3
-~ 8 < x
-
-[[Klick]]
-
-8 < x heißt dasselbe wie x > 8. **Schreib eine Antwort in Worten:**
-
-[[Klick]]
-
-„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €.""")
-
 T('Das Wichtigste auf einen Blick', """[[Bild mb-intervall]]
 
 | Wort | Zeichen |
@@ -1375,10 +1370,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-intervall]]
 **Typische Fehler:** „mindestens“ mit ≤ übersetzen; das Zeichen nicht umdrehen; das Zeichen wegen einer negativen Zahl auf der anderen Seite umdrehen; [ und ( verwechseln; die Antwort im Kontext vergessen.""")
 
 A('Selbsttest', ['m2-un-st-delegation', 'm2-un-st-gas', 'm2-un-st-umzug'])
-PFADE.append({'id': 'v-m2-ungleichungen', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.',
+PFADE.append({'id': 'v-m2-ungleichungen', 'm': 2, 'v': 4, 'neu': 'Fassung 4: „Tarife vergleichen“ steht jetzt vor der Übung 2, damit nach der letzten Übung gleich die Zusammenfassung kommt. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.',
               'titel': 'Ungleichungen und Intervalle',
               'beschr': 'Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). '
-                        'Selbsttest mit Aufgaben der Matura. Etwa 75 Minuten.',
+                        'Selbsttest mit Aufgaben der Matura. Etwa 55 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1760,13 +1755,7 @@ T('Was passiert, wenn …?', """[[Bild kk-dosen]]
 
 [[Klick]]
 
-Setz 2r statt r in die Formel ein:
-
-~ V = (2r)² · π · h = 4 · r² · π · h
-
-Es passt **viermal** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.
-
-[[Klick]]
+Nein, es passt **viermal** so viel hinein: (2r)² = 4 · r². Der Radius zählt im Quadrat, die Höhe nur einfach. Das kennst du vom Verdoppeln bei den Formeln.
 
 | Änderung | [[+]] Folge |
 | Zylinder: r verdoppelt | V mal 4 |
@@ -1791,10 +1780,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-koerper]]
 **Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen.""")
 
 A('Selbsttest', ['m2-kk-st-2aus5', 'm2-kk-st-gefaess', 'm2-kk-st-kerze'])
-PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
+PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 5, 'neu': 'Fassung 5: „Was passiert, wenn …?“ ist auf die Frage und die Tabelle gekürzt. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
               'titel': 'Kreis und Körper',
               'beschr': 'Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). '
-                        'Selbsttest auf Maturaniveau. Etwa 60 Minuten.',
+                        'Selbsttest auf Maturaniveau. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1802,7 +1791,7 @@ PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Weniger Auf
 # ---------------------------------------------------------------------------
 _PK_LISTE = [('potenzen',
   'Potenzen',
-  'drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier '
+  'drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier '
   'Aufgaben, die bisher im Lernpfad standen.',
   ['m2-pk-pt-serie',
    'm2-pk-pt-regeln',
@@ -1812,6 +1801,7 @@ _PK_LISTE = [('potenzen',
    'm2-pk-pt-bakterien',
    'm2-pt3-kehrwert',
    'm2-pt3-zuord',
+   'm1-pk-gl-ohne',
    'm2-pk-pt-zuord',
    'm2-pk-pt-2aus5',
    'm2-pt-st-regeln',
@@ -1917,5 +1907,5 @@ _PK_LISTE = [('potenzen',
    'm2-kk-st-formel',
    'm2-pk-kk-dose'])]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m2-' + _kurz, 'm': 2, 'v': 1 if _kurz == 'reell' else 2, 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz == 'reell' else 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m2-' + _kurz, 'm': 2, 'v': {'reell': 1, 'potenzen': 3}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz == 'reell' else ('Fassung 3: Neu dabei ist „Keine Lösung“ (Gleichungen mit x² und x³) aus M1. ' if _kurz == 'potenzen' else '') + 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.', 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: ' + _zus, 'aufgaben': _ids})

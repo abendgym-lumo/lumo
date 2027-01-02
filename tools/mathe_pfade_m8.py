@@ -164,7 +164,8 @@ A(MT, ['m8-ag-mt-kegel-prozent', 'm8-ag-mt-t2-flyer'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, äquivalente Gleichungen, Terme deuten, Formeln umformen (AG 1.1, AG 1.2, AG 2.1).',
      ['m-pot-regeln', 'm8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-term-prozent',
-      'm8-ag-zahlen-tr-bmi', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel', 'm8-ag-zahlen-tr-anhalteweg'], v=8, pkv=3)
+      'm8-ag-zahlen-tr-bmi', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel2', 'm8-ag-zahlen-tr-anhalteweg'], v=8, pkv=4,
+     pkneu='Fassung 4: „Volumen eines Kegels“ hat im ersten Teil andere Prozentsätze als die Aufgabe im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen, Ungleichungen und Gleichungssysteme
 T('Lineare Gleichungen: drei Fälle', """**Wie viele Lösungen hat jede Gleichung?**
@@ -296,7 +297,8 @@ A(MT, ['m8-ag-mt-ungl-param', 'm8-ag-mt-lgs-2aus5', 'm8-ag-mt-t2-konzert'])
 PFAD('gleichungen', 'Lineare Gleichungen, Ungleichungen und Gleichungssysteme',
      'Gleichungen und Ungleichungen aufstellen und lösen, Gleichungssysteme, Lösungsfälle, Schnittpunkte (AG 2.2, AG 2.4, AG 2.5, FA 1.6).',
      ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-lgs-theater', 'm8-ag-hue-lgs-zuord',
-      'm8-ag-lgs-tr-tarife', 'm8-ag-lgs-param', 'm8-ag-pk-ungl-param', 'm8-ag-pk-lgs-param', 'm8-ag-pk-pizza', 'm8-ag-pk-weinhandel'], v=11, pkv=3)
+      'm8-ag-lgs-tr-tarife', 'm8-ag-lgs-param2', 'm8-ag-pk-ungl-param', 'm8-ag-pk-lgs-param', 'm8-ag-pk-pizza', 'm8-ag-pk-weinhandel'], v=11, pkv=4,
+     pkneu='Fassung 4: „Wann gibt es keine Lösung?“ hat andere Zahlen als das Gleichungssystem im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 T('Funktionen', """**Ein Rechteck hat den Umfang 20 m. Welche Fläche hat es, wenn es x Meter breit ist?**
@@ -534,8 +536,9 @@ A('Anwenden: Parabeln', ['m8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 A(MT, ['m8-ag-mt-qg-keine', 'm8-fa-mt-t2-brunnen'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Lösungswege, Diskriminante, Satz von Vieta, Parabel mit a, b, c und Scheitel (AG 2.3, FA 4.3).',
-     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-qg-nullst', 'm8-ag-hue-qg-vieta', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-zuord-m',
-      'm8-fa-pk-wurf-modell', 'm8-ag-pk-qg-param', 'm8-fa-kontext-blobbing', 'm8-fa-pk-steinwurf', 'm8-fa-qf-tr-eis'], v=10, pkv=4)
+     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-qg-nullst2', 'm8-ag-hue-qg-vieta', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-zuord-m',
+      'm8-fa-pk-wurf-modell', 'm8-ag-pk-qg-param', 'm8-fa-kontext-blobbing', 'm8-fa-pk-steinwurf', 'm8-fa-qf-tr-eis'], v=10, pkv=5,
+     pkneu='Fassung 5: „Gleichung zu zwei Lösungen“ hat andere Lösungen als das Beispiel zum Satz von Vieta im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 5 Potenz- und Polynomfunktionen
 T('Potenzfunktionen', """[[Bild pot-typen]]
@@ -1366,11 +1369,13 @@ T('Eigenschaften in Gleichungen übersetzen', """> **Eigenschaften und Gleichung
 
 [[Klick]]
 
-~ I: f(0) = 1 ⇒ c = 1
-~ II: f(2) = 5 ⇒ 4a + 2b + 1 = 5
-~ III: f′(2) = 0 ⇒ 4a + b = 0
+~ I: f(0) = c = 1
+~ II: f(2) = 4a + 2b + c = 5
+~ III: f′(2) = 4a + b = 0
 
 [[Klick]]
+
+c = 1 in II einsetzen:
 
 ~ II: 4a + 2b = 4
 ~ III: 4a + b = 0
@@ -1390,7 +1395,8 @@ A(MT, ['m8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Krümmung, Extrem- und Wendepunkte, Graph von f und f′, Funktionen aus Eigenschaften (AN 3.2, AN 3.3).',
      ['m8-an-max-2aus5', 'm-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm8-an-vzw-luecke', 'm8-an-stamm-graph', 'm8-an-pk-kd-param',
-      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=10, pkv=4)
+      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=11, pkv=4,
+     neu='Fassung 11: Beim Aufstellen der Gleichungen steht die Gleichungskette wie in den früheren Modulen, zum Beispiel II: f(2) = 4a + 2b + c = 5. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Integral
 T('Stammfunktion', """> **Stammfunktion**
