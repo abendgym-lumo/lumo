@@ -331,10 +331,10 @@
  {
   "id": "pk-m1-ganz",
   "m": 1,
-  "v": 3,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 4,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Rechnen mit ganzen Zahlen",
-  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-gz-strich",
    "m1-pk-gz-punkt",
@@ -342,18 +342,24 @@
    "m1-pk-gz-lift",
    "m1-pk-gz-einsetzen",
    "m1-pk-gz-zuord",
+   "m1-gz1-konto",
+   "m1-gz2-abo",
+   "m1-gz3-einsetzen",
+   "m1-gz-st-serie",
    "m1-pk-gz-2aus5",
    "m1-pk-gz-differenz",
+   "m1-gz-st-summe",
    "m1-pk-gz-t2"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-bruch",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.",
   "titel": "Übung: Brüche und Dezimalzahlen",
-  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-br-kuerzen",
    "m1-pk-br-strich",
@@ -362,18 +368,24 @@
    "m1-pk-br-kochen",
    "m1-pk-br-stunden",
    "m1-pk-br-zuord",
+   "m1-br1-zwoelftel",
+   "m1-br1-teil",
+   "m1-br2-torte",
+   "m1-br-st-serie",
    "m1-pk-br-2aus5",
    "m1-pk-br-rest",
-   "m1-pk-br-tank"
-  ]
+   "m1-pk-br-tank",
+   "m1-br-st-kurs"
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-mengen",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Zahlenmengen",
-  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-zm-einordnen",
    "m1-pk-zm-ordnen",
@@ -382,17 +394,20 @@
    "m1-pk-zm-zuord",
    "m1-pk-zm-mengen",
    "m1-pk-zm-liegt",
+   "m1-zm-st-rational",
+   "m1-zm-st-ausdruck",
    "m1-pk-zm-fliesen",
    "m1-pk-zm-ungerade"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-prozent",
   "m": 1,
-  "v": 2,
-  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
+  "v": 3,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Prozentrechnen",
-  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).",
+  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-pr-serie",
    "m1-pk-pr-tabelle",
@@ -400,19 +415,23 @@
    "m1-pk-pr-erde",
    "m1-pk-pr-benzin",
    "m1-pk-pr-steuer",
+   "m1-pr1-serie",
    "m1-pk-pr-zuord",
    "m1-pk-pr-2aus5",
+   "m1-pr-st-kleid",
+   "m1-pr-st-flug",
    "m1-pk-pr-miete",
    "m1-pk-pr-verein"
-  ]
+  ],
+  "gruppe": "Zahlen und Rechnen"
  },
  {
   "id": "pk-m1-terme",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Terme aufstellen und vereinfachen",
-  "beschr": "Passt zum Lernpfad „Terme aufstellen und vereinfachen“. Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).",
+  "beschr": "Passt zum Lernpfad „Terme aufstellen und vereinfachen“. Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-te-serie",
    "m1-pk-te-klammer",
@@ -420,19 +439,25 @@
    "m1-pk-te-einsetzen",
    "m1-pk-te-rad",
    "m1-pk-te-zaun",
+   "m1-te1-zuord",
+   "m1-te3-fehler",
    "m1-pk-te-zuord",
    "m1-pk-te-2aus5",
+   "m1-te2-luecke",
+   "m1-te-st-positiv",
+   "m1-te-st-museum",
    "m1-pk-te-fest",
    "m1-pk-te-kalender"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-gleichungen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Lineare Gleichungen lösen",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-gl-serie",
    "m1-pk-gl-zwei",
@@ -440,19 +465,25 @@
    "m1-pk-gl-klammer",
    "m1-pk-gl-bruch",
    "m1-pk-gl-rechteck",
+   "m1-gl2-minus",
+   "m1-gl2-rad",
    "m1-pk-gl-zuord",
    "m1-pk-gl-ohne",
+   "m1-gl3-aequi",
+   "m1-gl-st-aequiv",
+   "m1-gl-st-koerper",
    "m1-pk-gl-tonnen",
    "m1-pk-gl-jobs"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-textaufgaben",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Textaufgaben mit Gleichungen",
-  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).",
+  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-tx-raetsel",
    "m1-pk-tx-terme",
@@ -460,19 +491,24 @@
    "m1-pk-tx-alter",
    "m1-pk-tx-weg",
    "m1-pk-tx-einholen",
+   "m1-tx1-preis",
    "m1-pk-tx-zuord",
    "m1-pk-tx-2aus5",
+   "m1-tx2-spaeter",
+   "m1-tx-st-rad",
+   "m1-tx-st-sport",
    "m1-pk-tx-ausflug",
    "m1-pk-tx-wandern"
-  ]
+  ],
+  "gruppe": "Terme und Gleichungen"
  },
  {
   "id": "pk-m1-winkel",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Winkel, Dreiecke und Vierecke",
-  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).",
+  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-wi-punkte",
    "m1-pk-wi-dreieck",
@@ -480,35 +516,44 @@
    "m1-pk-wi-uhr",
    "m1-pk-wi-gleichung",
    "m1-pk-wi-zuord",
+   "m1-wi1-zeichen",
+   "m1-wi3-ecke",
    "m1-pk-wi-2aus5",
+   "m1-wi-st-aussagen",
+   "m1-wi-st-koord",
    "m1-pk-wi-koord"
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "pk-m1-flaechen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Flächen berechnen mit Formeln",
-  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).",
+  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m1-pk-fl-serie",
    "m1-pk-fl-rueck",
    "m1-pk-fl-wand",
    "m1-pk-fl-hoehe",
    "m1-pk-fl-hof",
+   "m1-fl2-boden",
    "m1-pk-fl-zuord",
    "m1-pk-fl-2aus5",
+   "m1-fl-st-aendern",
+   "m1-fl-st-rahmen",
    "m1-pk-fl-acker"
-  ]
+  ],
+  "gruppe": "Geometrische Figuren"
  },
  {
   "id": "pk-m2-potenzen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Potenzen",
-  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier).",
+  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-pt-serie",
    "m2-pk-pt-regeln",
@@ -516,18 +561,23 @@
    "m2-pk-pt-klammer",
    "m2-pk-pt-vergleich",
    "m2-pk-pt-bakterien",
+   "m2-pt3-kehrwert",
+   "m2-pt3-zuord",
    "m2-pk-pt-zuord",
    "m2-pk-pt-2aus5",
+   "m2-pt-st-regeln",
+   "m2-pt-st-luecke",
    "m2-pk-pt-turnier"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-zehner",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Zehnerpotenzen und Einheiten",
-  "beschr": "Passt zum Lernpfad „Zehnerpotenzen und Einheiten“. Hausübung für etwa eine Woche: drei Serien, Licht von der Sonne, Pool füllen, Größen schätzen, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Blutkörperchen).",
+  "beschr": "Passt zum Lernpfad „Zehnerpotenzen und Einheiten“. Hausübung für etwa eine Woche: drei Serien, Licht von der Sonne, Pool füllen, Größen schätzen, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Blutkörperchen). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-zp-gleit",
    "m2-pk-zp-rechnen",
@@ -535,17 +585,21 @@
    "m2-pk-zp-licht",
    "m2-pk-zp-pool",
    "m2-pk-zp-zuord",
+   "m2-zp2-ordnen",
    "m2-pk-zp-2aus5",
+   "m2-zp-st-gleit",
+   "m2-zp-st-luecke",
    "m2-pk-zp-blut"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-wurzeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Wurzeln und Hochzahlen als Bruch",
-  "beschr": "Passt zum Lernpfad „Wurzeln und Hochzahlen als Bruch“. Hausübung für etwa eine Woche: zwei Serien, Würfel und Quadrat, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Bremsweg).",
+  "beschr": "Passt zum Lernpfad „Wurzeln und Hochzahlen als Bruch“. Hausübung für etwa eine Woche: zwei Serien, Würfel und Quadrat, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Bremsweg). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-wu-serie",
    "m2-pk-wu-hoch",
@@ -553,8 +607,11 @@
    "m2-pk-wu-regeln",
    "m2-pk-wu-garten",
    "m2-pk-wu-2aus5",
+   "m2-wu-st-aussagen",
+   "m2-wu-st-luecke",
    "m2-pk-wu-brems"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-reell",
@@ -571,15 +628,16 @@
    "m2-pk-rk-2aus5",
    "m2-pk-rk-luecke",
    "m2-pk-rk-fliesen"
-  ]
+  ],
+  "gruppe": "Potenzen, Wurzeln und Zahlen"
  },
  {
   "id": "pk-m2-binome",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Klammern und binomische Formeln",
-  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).",
+  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-bi-klammer",
    "m2-pk-bi-formeln",
@@ -587,16 +645,19 @@
    "m2-pk-bi-zuord",
    "m2-pk-bi-2aus5",
    "m2-pk-bi-foto",
+   "m2-bi-st-luecke",
+   "m2-bi-st-614",
    "m2-pk-bi-raum"
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-formeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Formeln umformen und deuten",
-  "beschr": "Passt zum Lernpfad „Formeln umformen und deuten“. Hausübung für etwa eine Woche: zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad).",
+  "beschr": "Passt zum Lernpfad „Formeln umformen und deuten“. Hausübung für etwa eine Woche: zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-fo-terme",
    "m2-pk-fo-zahlen",
@@ -605,16 +666,19 @@
    "m2-pk-fo-fahrenheit",
    "m2-pk-fo-pendel",
    "m2-pk-fo-2aus5",
-   "m2-pk-fo-wind"
-  ]
+   "m2-fo-st-luecke",
+   "m2-pk-fo-wind",
+   "m2-fo-st-satellit"
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-ungleichungen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Ungleichungen und Intervalle",
-  "beschr": "Passt zum Lernpfad „Ungleichungen und Intervalle“. Hausübung für etwa eine Woche: eine Serie, ganze Zahlen im Intervall, Kinocard, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Handytarife).",
+  "beschr": "Passt zum Lernpfad „Ungleichungen und Intervalle“. Hausübung für etwa eine Woche: eine Serie, ganze Zahlen im Intervall, Kinocard, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Handytarife). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-un-loesen",
    "m2-pk-un-zeichen",
@@ -622,17 +686,21 @@
    "m2-pk-un-ganz",
    "m2-pk-un-zuord",
    "m2-pk-un-kino",
+   "m2-un2-serie",
    "m2-pk-un-param",
+   "m2-un-st-luecke",
+   "m2-un-st-beide",
    "m2-pk-un-handy"
-  ]
+  ],
+  "gruppe": "Formeln und Ungleichungen"
  },
  {
   "id": "pk-m2-pythagoras",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Satz des Pythagoras",
-  "beschr": "Passt zum Lernpfad „Satz des Pythagoras“. Hausübung für etwa eine Woche: eine Serie, Radtouren, Raute, Formel und Figur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Zelt).",
+  "beschr": "Passt zum Lernpfad „Satz des Pythagoras“. Hausübung für etwa eine Woche: eine Serie, Radtouren, Raute, Formel und Figur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Zelt). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-py-serie",
    "m2-pk-py-weg",
@@ -640,16 +708,19 @@
    "m2-pk-py-zuord",
    "m2-pk-py-punkte",
    "m2-pk-py-2aus5",
+   "m2-py-st-2aus5",
+   "m2-py-st-formel",
    "m2-pk-py-pyramide"
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "pk-m2-kreis",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Neu dabei: Aufgaben, die bisher im Lernpfad standen.",
   "titel": "Übung: Kreis und Körper",
-  "beschr": "Passt zum Lernpfad „Kreis und Körper“. Hausübung für etwa eine Woche: zwei Serien, Tisch und Tischdecke, Fläche aus dem Umfang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Regentonne).",
+  "beschr": "Passt zum Lernpfad „Kreis und Körper“. Hausübung für etwa eine Woche: zwei Serien, Tisch und Tischdecke, Fläche aus dem Umfang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Regentonne). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.",
   "aufgaben": [
    "m2-pk-kk-kreis",
    "m2-pk-kk-koerper",
@@ -657,8 +728,11 @@
    "m2-pk-kk-formel",
    "m2-pk-kk-zuord",
    "m2-pk-kk-2aus5",
+   "m2-kk-st-luecke",
+   "m2-kk-st-formel",
    "m2-pk-kk-dose"
-  ]
+  ],
+  "gruppe": "Pythagoras, Kreis und Körper"
  },
  {
   "id": "pk-m3-qg-sonder",
@@ -676,7 +750,8 @@
    "m3-pk-qg1-2aus5",
    "m3-pk-qg1-param",
    "m3-pk-qg1-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-formel",
@@ -694,7 +769,8 @@
    "m3-pk-qg2-2aus5",
    "m3-pk-qg2-luecke",
    "m3-pk-qg2-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-faelle",
@@ -712,7 +788,8 @@
    "m3-pk-qg3-2aus5",
    "m3-pk-qg3-luecke",
    "m3-pk-qg3-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-qg-extra",
@@ -729,7 +806,8 @@
    "m3-pk-qg4-mc",
    "m3-pk-qg4-luecke",
    "m3-pk-qg4-beet"
-  ]
+  ],
+  "gruppe": "Quadratische Gleichungen"
  },
  {
   "id": "pk-m3-fkt-grund",
@@ -747,7 +825,8 @@
    "m3-pk-fg-werte",
    "m3-pk-fg-stellen",
    "m3-pk-fg-t2"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-lf-kd",
@@ -765,7 +844,8 @@
    "m3-pk-lf1-2aus5",
    "m3-pk-lf1-zuord",
    "m3-pk-lf1-pool"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-lf-modelle",
@@ -783,7 +863,8 @@
    "m3-pk-lf2-2aus5",
    "m3-pk-lf2-zuord",
    "m3-pk-lf2-kerzen"
-  ]
+  ],
+  "gruppe": "Lineare Funktionen"
  },
  {
   "id": "pk-m3-qf-graph",
@@ -801,7 +882,8 @@
    "m3-pk-qf1-zuord",
    "m3-pk-qf2-zuord",
    "m3-pk-qf1-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-qf-null",
@@ -819,7 +901,8 @@
    "m3-pk-qf1-2aus5",
    "m3-pk-qf2-2aus5",
    "m3-pk-qf2-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-ip",
@@ -837,7 +920,8 @@
    "m3-pk-ip-2aus5",
    "m3-pk-ip-luecke",
    "m3-pk-ip-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-pot",
@@ -857,7 +941,8 @@
    "m3-pk-pot-2aus5",
    "m3-pk-pot-luecke",
    "m3-pk-pot-t2"
-  ]
+  ],
+  "gruppe": "Quadratische Funktionen und Potenzfunktionen"
  },
  {
   "id": "pk-m3-tr-grund",
@@ -875,7 +960,8 @@
    "m3-pk-tr1-zuord",
    "m3-pk-tr1-2aus5",
    "m3-pk-tr1-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-anw",
@@ -893,7 +979,8 @@
    "m3-pk-tr2-zuord",
    "m3-pk-tr2-2aus5",
    "m3-pk-tr2-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-ek",
@@ -910,7 +997,8 @@
    "m3-pk-tr3-zuord",
    "m3-pk-tr3-2aus5",
    "m3-pk-tr3-t2"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m3-tr-extra",
@@ -928,7 +1016,8 @@
    "m3-tr4-parallelogramm",
    "m3-pk-trx-2aus5",
    "m3-pk-trx-park"
-  ]
+  ],
+  "gruppe": "Trigonometrie"
  },
  {
   "id": "pk-m4-tupel",
@@ -1414,7 +1503,8 @@
    "m6-pk-ae-param",
    "m6-pk-ae-woelfe",
    "m6-pk-ae-param-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-differenzengleichungen",
@@ -1431,7 +1521,8 @@
    "m6-pk-dg-tee",
    "m6-pk-dg-hirsche",
    "m6-pk-dg-kredit"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-ableitungsregeln",
@@ -1450,7 +1541,8 @@
    "m6-pk-ar-bruch",
    "m6-pk-ar-ski",
    "m6-pk-ar-efkt"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-ableitung-anwenden",
@@ -1469,7 +1561,8 @@
    "m6-pk-aa-k",
    "m6-pk-aa-getraenk",
    "m6-pk-aa-param"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-graphisch-ableiten",
@@ -1488,7 +1581,8 @@
    "m6-pk-ga-wende",
    "m6-pk-ga-gleich",
    "m6-pk-ga-stausee"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Grundlagen"
  },
  {
   "id": "pk-m6-kurvendiskussion",
@@ -1508,7 +1602,8 @@
    "m6-pk-kd-kosten",
    "m6-pk-kd-skipiste",
    "m6-pk-kd-param-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "pk-m6-funktionen-aufsuchen",
@@ -1527,7 +1622,8 @@
    "m6-pk-af-erloes",
    "m6-pk-af-radweg",
    "m6-pk-af-t2"
-  ]
+  ],
+  "gruppe": "Differentialrechnung, Anwendungen"
  },
  {
   "id": "pk-m6-zufallsvariable",
@@ -1546,7 +1642,8 @@
    "m6-pk-zv-werte",
    "m6-pk-zv-wuerfeln",
    "m6-pk-zv-rad"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-erwartungswert",
@@ -1565,7 +1662,8 @@
    "m6-pk-ew-fair",
    "m6-pk-ew-quiz",
    "m6-pk-ew-lotterie"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-kombinatorik",
@@ -1584,7 +1682,8 @@
    "m6-pk-kb-fuenf",
    "m6-pk-kb-antwort",
    "m6-pk-kb-pizza"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m6-binomialverteilung",
@@ -1603,7 +1702,8 @@
    "m6-pk-bv-retour",
    "m6-pk-bv-kino",
    "m6-pk-bv-param"
-  ]
+  ],
+  "gruppe": "Zufallsvariablen und Binomialverteilung"
  },
  {
   "id": "pk-m7-stammfunktion",
@@ -1624,7 +1724,8 @@
    "m7-pk-sf-bedingung",
    "m7-sf-st-speicher",
    "m7-pk-sf-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-integrationsregeln",
@@ -1646,7 +1747,8 @@
    "m7-pk-ir-umformen",
    "m7-pk-ir-tunnel",
    "m7-pk-ir-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-bestimmtes-integral",
@@ -1666,7 +1768,8 @@
    "m7-pk-bi-param",
    "m7-pk-bi-keller",
    "m7-pk-bi-param-t2"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Grundlagen"
  },
  {
   "id": "pk-m7-flaechenberechnung",
@@ -1689,7 +1792,8 @@
    "m7-pk-fb-zwei",
    "m7-pk-fb-logo",
    "m7-pk-fb-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-wegintegrale",
@@ -1710,7 +1814,8 @@
    "m7-pk-wi-anfahren",
    "m7-pk-wi-skikurs",
    "m7-pk-wi-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-volumsintegrale",
@@ -1732,7 +1837,8 @@
    "m7-pk-vi-param",
    "m7-pk-vi-vase",
    "m7-pk-vi-param-t2"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-aenderungsraten",
@@ -1754,7 +1860,8 @@
    "m7-pk-ra-seilzug",
    "m7-pk-ra-herz",
    "m7-pk-ra-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-numerisch",
@@ -1774,7 +1881,8 @@
    "m7-pk-ni-zisterne",
    "m7-pk-ni-regen",
    "m7-pk-ni-param"
-  ]
+  ],
+  "gruppe": "Integralrechnung, Anwendungen"
  },
  {
   "id": "pk-m7-stetige-zv",
@@ -1792,7 +1900,8 @@
    "m7-pk-sz-2aus5",
    "m7-pk-sz-param",
    "m7-pk-sz-t2"
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  },
  {
   "id": "pk-m7-normalverteilung",
@@ -1814,6 +1923,7 @@
    "m7-nv-intervall",
    "m7-pk-nv-reaktion",
    "m7-pk-nv-param"
-  ]
+  ],
+  "gruppe": "Stetige Zufallsvariablen und Normalverteilung"
  }
 ]

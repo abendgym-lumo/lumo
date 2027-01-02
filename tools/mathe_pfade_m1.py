@@ -160,7 +160,7 @@ Die Temperatur ist um 7 °C gesunken.
 
 **Bei der Matura** heißt das „absolute Änderung“ (Grundkompetenz AN 1.1). Du rechnest dort genauso: neu minus alt. Die Reihenfolge ist wichtig, sonst stimmt das Vorzeichen nicht.""")
 
-A('Übung 1: Addieren, Subtrahieren, Änderungen', ['m1-gz1-serie', 'm1-gz1-konto', 'm1-gz1-aenderung', 'm1-gz1-luecke'])
+A('Übung 1: Addieren, Subtrahieren, Änderungen', ['m1-gz1-serie-k', 'm1-gz1-aenderung', 'm1-gz1-luecke'])
 
 T('Multiplizieren und Dividieren', """Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**
 
@@ -223,7 +223,7 @@ Nein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird
 
 **Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet.""")
 
-A('Übung 2: Mal, durch, hoch', ['m1-gz2-serie', 'm1-gz2-hoch', 'm1-gz2-abo', 'm1-gz2-2aus5'])
+A('Übung 2: Mal, durch, hoch', ['m1-gz2-serie-k', 'm1-gz2-hoch-k', 'm1-gz2-2aus5'])
 
 T('Was kommt zuerst?', """Zwei Personen berechnen 2 + 3 · (−4). Eine bekommt −20, die andere −10. **Wer hat recht?**
 
@@ -270,7 +270,7 @@ Mit gerundeten Zahlen prüfst du ein Ergebnis im Kopf. Der Rechner zeigt für 19
 
 Nein, denn 20 · (−30) = −600. Das Ergebnis muss negativ sein und in der Nähe von −600 liegen. Richtig ist −589.""")
 
-A('Übung 3: Reihenfolge und Einsetzen', ['m1-gz3-serie', 'm1-gz3-einsetzen', 'm1-gz3-richtig', 'm1-gz3-param'])
+A('Übung 3: Reihenfolge und Einsetzen', ['m1-gz3-serie-k', 'm1-gz3-richtig', 'm1-gz3-param-k'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Vergleichen | Weiter links ist kleiner: −8 < −3 [[Skizze gz-sk-klein]] |
@@ -283,11 +283,11 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
-A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+A('Selbsttest', ['m1-gz-st-rechenop', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
-                        'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
+                        'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 40 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -360,17 +360,17 @@ Zuerst teilen, dann vervielfachen:
 
 [[Klick]]
 
-Die Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:
+Die Zahl kommt zum Zähler, der Nenner bleibt gleich. Das Produkt im Zähler rechnest du nicht aus. Du dividierst zuerst 2 400 durch 4, genau wie oben:
 
 ~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]
-~ = [[7 200 | 4]]
+~ = 3 · 600
 ~ = 1 800
 
-Mit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.
+So bleiben die Zahlen klein. Man sagt dazu: 2 400 wird gegen 4 **gekürzt**.
 
 > **„von“ heißt „mal“**
 > ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]
-> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40.""")
+> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = 2 · 20 = 40.""")
 
 T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
 
@@ -395,9 +395,22 @@ Es ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Er
 Du darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.
 
 ~ [[30 | 45]] = [[6 | 9]]
-~ = [[2 | 3]]""")
+~ = [[2 | 3]]
 
-A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-von', 'm1-br1-teil', 'm1-br1-luecke'])
+**Berechne [[3 | 8]] · 40.**
+
+[[Klick]]
+
+Die 40 kommt zum Zähler. Kürze sie gleich gegen den Nenner 8, dann erst multiplizierst du:
+
+~ [[3 | 8]] · 40 = [[3 · 40 | 8]]
+~ = 3 · 5
+~ = 15
+
+> **Zuerst kürzen, dann multiplizieren**
+> In Worten: Steht im Zähler ein Produkt, dann kürze, bevor du es ausrechnest. So bleiben die Zahlen klein.""")
+
+A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-von', 'm1-br1-luecke'])
 
 T('Brüche addieren und subtrahieren', """Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**
 
@@ -461,9 +474,18 @@ Gesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 |
 ~ = [[6 | 12]]
 ~ = [[1 | 2]]
 
+**Geht das auch mit kleineren Zahlen?**
+
+[[Klick]]
+
+Ja, wenn du kürzt, bevor du multiplizierst. Die 3 steht im Zähler und im Nenner, sie fällt weg. Dann kürzt du noch 2 gegen 4:
+
+~ [[2 · 3 | 3 · 4]] = [[2 | 4]]
+~ = [[1 | 2]]
+
 > **Multiplizieren**
 > ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]
-> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.
+> In Worten: Zähler mal Zähler, Nenner mal Nenner. Kürze, bevor du ausrechnest. Einen gemeinsamen Nenner brauchst du dafür nicht.
 
 **Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation.""")
 
@@ -507,7 +529,7 @@ Nein, das ist ein weit verbreiteter Irrtum. Es kommt auf die zweite Zahl an:
 
 Bei positiven Zahlen gilt: Multiplizierst du mit einer Zahl **unter 1**, wird es kleiner. Dividierst du durch eine Zahl **unter 1**, wird es größer.""")
 
-A('Übung 2: Mit Brüchen rechnen', ['m1-br2-strich', 'm1-br2-punkt', 'm1-br2-torte', 'm1-br2-2aus5'])
+A('Übung 2: Mit Brüchen rechnen', ['m1-br2-strich-k', 'm1-br2-punkt-k', 'm1-br2-2aus5'])
 
 T('Bruch und Dezimalzahl', """**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**
 
@@ -566,25 +588,25 @@ Die nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 �
 
 **Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl.""")
 
-A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-runden', 'm1-br3-zuord'])
+A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um-k', 'm1-br3-rechnen-k', 'm1-br3-runden', 'm1-br3-zuord'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
-| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |
+| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 3 · 600 = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
 | verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |
-| mal | oben mal oben, unten mal unten |
+| mal | oben mal oben, unten mal unten, vorher kürzen |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
 
 **Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
-A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+A('Selbsttest', ['m1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn'])
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
-                        'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -667,7 +689,7 @@ Alle vier, denn jede lässt sich als Bruch schreiben:
 
 Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus.""")
 
-A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch', 'm1-zm1-zeichen'])
+A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch-k', 'm1-zm1-zeichen'])
 
 T('Eine Menge liegt in der anderen', """Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]]?**
 
@@ -707,7 +729,7 @@ Die Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen
 > In Worten: beide Zahlen addieren, dann durch 2 dividieren.
 > Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere.""")
 
-A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl'])
+A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte-k', 'm1-zm2-anzahl'])
 
 T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**
 
@@ -780,11 +802,11 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
-A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Kleine Verbesserungen in den Texten.',
+A('Selbsttest', ['m1-zm-st-aussagen', 'm1-zm-st-bus', 'm1-zm-st-periode'])
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
-                        'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
+                        'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -883,7 +905,7 @@ Schneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45
 | Prozentsatz | 90 : 200 = 0,45 |
 | Ganzes | 90 : 0,45 = 200 |""")
 
-A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
+A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um-k', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
 
 T('Teurer und billiger mit einem Faktor', """Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**
 
@@ -932,7 +954,7 @@ Die Probe zeigt: 792 € · 0,9 = 712,80 €. Das stimmt also nicht. Die 10 
 
 240 € sind 120 % des Betrags ohne Steuer: 240 € : 1,2 = 200 €. Die Steuer beträgt 40 €.""")
 
-A('Übung 2: Faktoren', ['m1-pr2-faktor', 'm1-pr2-preis', 'm1-pr2-luecke', 'm1-pr2-zurueck'])
+A('Übung 2: Faktoren', ['m1-pr2-faktor-k', 'm1-pr2-preis', 'm1-pr2-luecke', 'm1-pr2-zurueck-k'])
 
 T('Mehrere Änderungen hintereinander', """**Um wie viel Prozent ist die Jacke nach − 20 % und + 20 % insgesamt billiger?**
 
@@ -998,11 +1020,11 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
-A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Kleine Verbesserungen in den Texten.',
+A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
-                        'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1114,7 +1136,7 @@ Das kann man rechnen, es ergibt aber keinen Sinn: Personen und Euro darf man nic
 
 **Bei der Matura** musst du solche Terme aufstellen oder in Worten erklären. Dort sind oft auch Angaben dabei, die du nicht brauchst.""")
 
-A('Übung 1: Terme aufstellen und deuten', ['m1-te1-text', 'm1-te1-taxi', 'm1-te1-zuord', 'm1-te1-hotel'])
+A('Übung 1: Terme aufstellen und deuten', ['m1-te1-text-k', 'm1-te1-taxi', 'm1-te1-hotel'])
 
 T('Zwei Terme, derselbe Wert?', """**Ist 3x + 2 dasselbe wie 5x?** Jemand macht die Probe mit x = 1 und bekommt beide Male 5.
 
@@ -1171,7 +1193,7 @@ Das Rechenzeichen vor einem Teil gehört zu diesem Teil und wandert mit:
 
 Verwechsle die letzten beiden nicht: Für x = 5 ist x · x = 25, aber x + x = 10.""")
 
-A('Übung 2: Vergleichen und zusammenfassen', ['m1-te2-serie', 'm1-te2-probe', 'm1-te2-luecke', 'm1-te2-2aus5'])
+A('Übung 2: Vergleichen und zusammenfassen', ['m1-te2-serie-k', 'm1-te2-probe', 'm1-te2-2aus5'])
 
 T('Klammern ausmultiplizieren', """Drei Personen kaufen je eine Karte um x Euro und ein Getränk um 4 Euro. **Schreib die Kosten auf zwei Arten.**
 
@@ -1232,7 +1254,7 @@ Ziehst du den vollen Preis x ab, hast du um 5 € zu viel abgezogen. Darum komm
 
 **Mit Technologie:** In GeoGebra (CAS) vereinfacht die Eingabe Vereinfache(5x - 2(x - 3)) den Term. Beim TI-Nspire CAS heißt der Befehl expand(5x-2(x-3)). So kannst du dein Ergebnis kontrollieren.""")
 
-A('Übung 3: Klammern auflösen', ['m1-te3-serie', 'm1-te3-fehler', 'm1-te3-umfang', 'm1-te3-param'])
+A('Übung 3: Klammern auflösen', ['m1-te3-serie-k', 'm1-te3-umfang', 'm1-te3-param'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Variable | steht für eine Zahl, zum Beispiel für den Preis in Euro |
@@ -1247,11 +1269,11 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 
 **So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin.""")
 
-A('Selbsttest', ['m1-te-st-positiv', 'm1-te-st-museum', 'm1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
-PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.',
+A('Selbsttest', ['m1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
+PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.',
               'titel': 'Terme aufstellen und vereinfachen',
               'beschr': 'Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen '
-                        '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1369,7 +1391,7 @@ T('Lösen mit dem Strich', """Rechts neben die Gleichung kommt ein Strich. Dahin
 
 Das Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓""")
 
-A('Übung 1: Schritt für Schritt lösen', ['m1-gl1-loesung', 'm1-gl1-serie', 'm1-gl1-geruest', 'm1-gl1-kaffee'])
+A('Übung 1: Schritt für Schritt lösen', ['m1-gl1-loesung', 'm1-gl1-serie-k', 'm1-gl1-geruest-k', 'm1-gl1-kaffee'])
 
 T('x auf beiden Seiten', """Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**
 
@@ -1428,7 +1450,7 @@ Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die lin
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
 
-A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-buchst', 'm1-gl2-minus', 'm1-gl2-rad'])
+A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-buchst'])
 
 T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**
 
@@ -1524,7 +1546,7 @@ Nein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch 
 
 **Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist.""")
 
-A('Übung 3: Brüche, Lösungsfälle und Buchstaben', ['m1-gl3-bruch', 'm1-gl3-faelle', 'm1-gl3-aequi', 'm1-gl3-buchst'])
+A('Übung 3: Brüche, Lösungsfälle und Buchstaben', ['m1-gl3-bruch', 'm1-gl3-faelle', 'm1-gl3-buchst'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Lösung | Zahl, die beide Seiten gleich macht |
@@ -1540,11 +1562,11 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
-A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
-                        '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1640,7 +1662,7 @@ Das Dreifache gehört zur **kleineren** Zahl, damit beide Seiten gleich werden.
 
 Den Faktor 0,7 kennst du vom Prozentrechnen.""")
 
-A('Übung 1: Gleichungen aufstellen', ['m1-tx1-terme', 'm1-tx1-kosten', 'm1-tx1-betrieb', 'm1-tx1-preis'])
+A('Übung 1: Gleichungen aufstellen', ['m1-tx1-terme-k', 'm1-tx1-kosten', 'm1-tx1-betrieb'])
 
 T('Alter: heute und später', """Ein Vater ist 40 Jahre alt, seine Tochter ist 10. **In wie vielen Jahren ist er doppelt so alt wie sie?**
 
@@ -1725,7 +1747,7 @@ Sie treffen sich nach 1 Stunde, 18 km von A entfernt.
 
 Alex ist 1,2 Stunden unterwegs, Bea 0,7 Stunden.""")
 
-A('Übung 2: Alter und Bewegung', ['m1-tx2-alter', 'm1-tx2-weg', 'm1-tx2-treffen', 'm1-tx2-spaeter'])
+A('Übung 2: Alter und Bewegung', ['m1-tx2-alter', 'm1-tx2-weg-k', 'm1-tx2-treffen'])
 
 T('Gleichungen lesen und deuten', """Sechs Personen teilen sich die Miete für einen Raum, jede zahlt 40 €. Einige steigen aus, danach zahlt jede übrige Person 60 €. **Was bedeutet hier 6 · 40 = (6 − x) · 60?**
 
@@ -1769,11 +1791,11 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 
 **So prüfst du dich selbst:** Lies den Text noch einmal und setz dein Ergebnis in jeden Satz ein.""")
 
-A('Selbsttest', ['m1-tx-st-rad', 'm1-tx-st-gewinn', 'm1-tx-st-sport', 'm1-tx-st-luecke', 'm1-tx-st-konzert'])
-PFADE.append({'id': 'v-m1-textaufgaben', 'm': 1, 'v': 1, 'neu': 'Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.',
+A('Selbsttest', ['m1-tx-st-luecke', 'm1-tx-st-gewinn', 'm1-tx-st-konzert'])
+PFADE.append({'id': 'v-m1-textaufgaben', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.',
               'titel': 'Textaufgaben mit Gleichungen',
               'beschr': 'Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung '
-                        '(AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        '(AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1862,7 +1884,7 @@ In Skizzen bekommen parallele Geraden zwei kurze Schrägstriche. „Normal“ he
 > ~ α + β = 180°
 > In Worten: Sind g und h parallel (g ∥ h), dann entstehen an beiden Geraden dieselben Winkel α und β.""")
 
-A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte', 'm1-wi1-art', 'm1-wi1-schnitt', 'm1-wi1-zeichen'])
+A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte-k', 'm1-wi1-art', 'm1-wi1-schnitt'])
 
 T('Die Winkelsumme im Dreieck', """**Kann ein Dreieck zwei rechte Winkel haben?**
 
@@ -1974,7 +1996,7 @@ Ja. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. U
 
 ~ α + β = 180°""")
 
-A('Übung 3: Vierecke', ['m1-wi3-zuord', 'm1-wi3-para', 'm1-wi3-aussagen', 'm1-wi3-ecke'])
+A('Übung 3: Vierecke', ['m1-wi3-zuord', 'm1-wi3-para', 'm1-wi3-aussagen'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 | Punkt | zuerst x (nach rechts), dann y (nach oben) |
@@ -1989,11 +2011,11 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
-A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Kleine Verbesserungen in den Texten.',
+A('Selbsttest', ['m1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter'])
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
-                        '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',
+                        '(Basis für AG 3 und AG 4). Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2114,7 +2136,7 @@ Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓
 
 Das Trapez kommt später wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
 
-A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
+A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer-k', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
 
 T('Zusammengesetzte Flächen', """**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.
 
@@ -2169,7 +2191,7 @@ Die Höhe ist 5 cm. Probe: 8 · 5 : 2 = 20 ✓
 
 So eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. Später übst du das genauer.""")
 
-A('Übung 2: Zusammensetzen und rückwärts rechnen', ['m1-fl2-giebel', 'm1-fl2-rueck', 'm1-fl2-boden', 'm1-fl2-formel'])
+A('Übung 2: Zusammensetzen und rückwärts rechnen', ['m1-fl2-giebel', 'm1-fl2-rueck-k', 'm1-fl2-formel'])
 
 T('Was passiert, wenn …?', """Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**
 
@@ -2205,11 +2227,11 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
-A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Kleine Verbesserungen in den Texten.',
+A('Selbsttest', ['m1-fl-st-luecke', 'm1-fl-st-grund', 'm1-fl-st-garten'])
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
-                        '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+                        '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2217,36 +2239,36 @@ PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Kleine V
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
   ('ganz', 'Rechnen mit ganzen Zahlen',
-   'Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).',
-   ['m1-pk-gz-strich', 'm1-pk-gz-punkt', 'm1-pk-gz-reihe', 'm1-pk-gz-lift', 'm1-pk-gz-einsetzen', 'm1-pk-gz-zuord', 'm1-pk-gz-2aus5', 'm1-pk-gz-differenz', 'm1-pk-gz-t2']),
+   'Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-gz-strich', 'm1-pk-gz-punkt', 'm1-pk-gz-reihe', 'm1-pk-gz-lift', 'm1-pk-gz-einsetzen', 'm1-pk-gz-zuord', 'm1-gz1-konto', 'm1-gz2-abo', 'm1-gz3-einsetzen', 'm1-gz-st-serie', 'm1-pk-gz-2aus5', 'm1-pk-gz-differenz', 'm1-gz-st-summe', 'm1-pk-gz-t2']),
   ('bruch', 'Brüche und Dezimalzahlen',
-   'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).',
-   ['m1-pk-br-kuerzen', 'm1-pk-br-strich', 'm1-pk-br-punkt', 'm1-pk-br-dezimal', 'm1-pk-br-kochen', 'm1-pk-br-stunden', 'm1-pk-br-zuord', 'm1-pk-br-2aus5', 'm1-pk-br-rest', 'm1-pk-br-tank']),
+   'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-br-kuerzen', 'm1-pk-br-strich', 'm1-pk-br-punkt', 'm1-pk-br-dezimal', 'm1-pk-br-kochen', 'm1-pk-br-stunden', 'm1-pk-br-zuord', 'm1-br1-zwoelftel', 'm1-br1-teil', 'm1-br2-torte', 'm1-br-st-serie', 'm1-pk-br-2aus5', 'm1-pk-br-rest', 'm1-pk-br-tank', 'm1-br-st-kurs']),
   ('mengen', 'Zahlenmengen',
-   'Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).',
-   ['m1-pk-zm-einordnen', 'm1-pk-zm-ordnen', 'm1-pk-zm-mitte', 'm1-pk-zm-zaehlen', 'm1-pk-zm-zuord', 'm1-pk-zm-mengen', 'm1-pk-zm-liegt', 'm1-pk-zm-fliesen', 'm1-pk-zm-ungerade']),
+   'Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander). Dazu kommen zwei Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-zm-einordnen', 'm1-pk-zm-ordnen', 'm1-pk-zm-mitte', 'm1-pk-zm-zaehlen', 'm1-pk-zm-zuord', 'm1-pk-zm-mengen', 'm1-pk-zm-liegt', 'm1-zm-st-rational', 'm1-zm-st-ausdruck', 'm1-pk-zm-fliesen', 'm1-pk-zm-ungerade']),
   ('prozent', 'Prozentrechnen',
-   'Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).',
-   ['m1-pk-pr-serie', 'm1-pk-pr-tabelle', 'm1-pk-pr-faktor', 'm1-pk-pr-erde', 'm1-pk-pr-benzin', 'm1-pk-pr-steuer', 'm1-pk-pr-zuord', 'm1-pk-pr-2aus5', 'm1-pk-pr-miete', 'm1-pk-pr-verein']),
+   'Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-pr-serie', 'm1-pk-pr-tabelle', 'm1-pk-pr-faktor', 'm1-pk-pr-erde', 'm1-pk-pr-benzin', 'm1-pk-pr-steuer', 'm1-pr1-serie', 'm1-pk-pr-zuord', 'm1-pk-pr-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pk-pr-miete', 'm1-pk-pr-verein']),
   ('terme', 'Terme aufstellen und vereinfachen',
-   'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).',
-   ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
+   'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-te1-zuord', 'm1-te3-fehler', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-te2-luecke', 'm1-te-st-positiv', 'm1-te-st-museum', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
   ('gleichungen', 'Lineare Gleichungen lösen',
-   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).',
-   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
+   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-gl2-minus', 'm1-gl2-rad', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-gl3-aequi', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
   ('textaufgaben', 'Textaufgaben mit Gleichungen',
-   'Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).',
-   ['m1-pk-tx-raetsel', 'm1-pk-tx-terme', 'm1-pk-tx-teilen', 'm1-pk-tx-alter', 'm1-pk-tx-weg', 'm1-pk-tx-einholen', 'm1-pk-tx-zuord', 'm1-pk-tx-2aus5', 'm1-pk-tx-ausflug', 'm1-pk-tx-wandern']),
+   'Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-tx-raetsel', 'm1-pk-tx-terme', 'm1-pk-tx-teilen', 'm1-pk-tx-alter', 'm1-pk-tx-weg', 'm1-pk-tx-einholen', 'm1-tx1-preis', 'm1-pk-tx-zuord', 'm1-pk-tx-2aus5', 'm1-tx2-spaeter', 'm1-tx-st-rad', 'm1-tx-st-sport', 'm1-pk-tx-ausflug', 'm1-pk-tx-wandern']),
   ('winkel', 'Winkel, Dreiecke und Vierecke',
-   'Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).',
-   ['m1-pk-wi-punkte', 'm1-pk-wi-dreieck', 'm1-pk-wi-viereck', 'm1-pk-wi-uhr', 'm1-pk-wi-gleichung', 'm1-pk-wi-zuord', 'm1-pk-wi-2aus5', 'm1-pk-wi-koord']),
+   'Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-wi-punkte', 'm1-pk-wi-dreieck', 'm1-pk-wi-viereck', 'm1-pk-wi-uhr', 'm1-pk-wi-gleichung', 'm1-pk-wi-zuord', 'm1-wi1-zeichen', 'm1-wi3-ecke', 'm1-pk-wi-2aus5', 'm1-wi-st-aussagen', 'm1-wi-st-koord', 'm1-pk-wi-koord']),
   ('flaechen', 'Flächen berechnen mit Formeln',
-   'Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).',
-   ['m1-pk-fl-serie', 'm1-pk-fl-rueck', 'm1-pk-fl-wand', 'm1-pk-fl-hoehe', 'm1-pk-fl-hof', 'm1-pk-fl-zuord', 'm1-pk-fl-2aus5', 'm1-pk-fl-acker']),
+   'Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen). Dazu kommen drei Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-fl-serie', 'm1-pk-fl-rueck', 'm1-pk-fl-wand', 'm1-pk-fl-hoehe', 'm1-pk-fl-hof', 'm1-fl2-boden', 'm1-pk-fl-zuord', 'm1-pk-fl-2aus5', 'm1-fl-st-aendern', 'm1-fl-st-rahmen', 'm1-pk-fl-acker']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1, 'gleichungen': 1, 'textaufgaben': 1, 'winkel': 1, 'flaechen': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz in ('terme', 'gleichungen', 'textaufgaben', 'winkel', 'flaechen') else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 4, 'terme': 2, 'gleichungen': 2, 'textaufgaben': 2, 'winkel': 2, 'flaechen': 2}.get(_kurz, 3), 'neu': 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.' + (' Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.' if _kurz == 'bruch' else ''), 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
