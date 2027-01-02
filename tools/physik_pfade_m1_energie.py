@@ -29,10 +29,9 @@ Tragen ist anstrengend, aber keine Arbeit am Koffer. Arbeit gibt es nur, wenn di
 > **Arbeit = Kraft mal Weg:**
 > ~ W = F · s
 > | Zeichen | Bedeutung | Einheit |
-> | W | Arbeit | J (Joule) |
+> | W | Arbeit | 1 N · m = 1 J (Joule) |
 > | F | Kraft in Wegrichtung | N |
 > | s | Weg | m |
-> ~ 1 J = 1 N · 1 m
 
 Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.""")
 
@@ -74,7 +73,7 @@ Ohne Reibung **genau gleich hoch**. Rechnen wir mit (Tom und Board: 50 kg):
 
 [[Klick]]
 
-> **Energie** ist gespeicherte Arbeit. Einheit Joule.
+> **Energie** ist gespeicherte Arbeit. Einheit wie bei der Arbeit: 1 J (Joule).
 > | Energieform | Formel |
 > | Lageenergie (potenzielle Energie) | E_pot = m · g · h |
 > | Bewegungsenergie (kinetische Energie) | E_kin = [[m · v² | 2]] |
@@ -272,10 +271,9 @@ Im Diagramm ist das die **Steigung** der Linie.
 > **Leistung = Arbeit durch Zeit:**
 > ~ P = [[W | t]]
 > | Zeichen | Bedeutung | Einheit |
-> | P | Leistung | W (Watt) |
+> | P | Leistung | 1 J/s = 1 W (Watt) |
 > | W | Arbeit oder umgewandelte Energie | J |
-> | t | Zeit | s |
-> ~ 1 W = 1 J/s""")
+> | t | Zeit | s |""")
 
 T('Wie viel ist ein Watt?', """**Ordne zuerst selbst: Mensch, Auto, Föhn, Donaukraftwerk, Pferd. Wer leistet am wenigsten?**
 
@@ -319,6 +317,10 @@ Gleich viel! Die Energie ist die **Fläche** unter der P-t-Linie.
 
 > **Energie = Leistung mal Zeit:**
 > ~ E = P · t
+> | Zeichen | Bedeutung | Einheit |
+> | E | Energie | 1 W · s = 1 J, im Haushalt kWh |
+> | P | Leistung | W oder kW |
+> | t | Zeit | s oder h |
 > **1 Kilowattstunde (kWh)** ist die Energie, die ein Gerät mit 1 kW in einer Stunde umwandelt.
 > ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J
 

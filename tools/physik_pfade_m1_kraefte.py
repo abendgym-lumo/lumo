@@ -38,7 +38,7 @@ Der Puck wird nur deshalb langsamer, weil ihn die **Reibung** bremst.
 | Das Auto bremst. | [[+]] Du bewegst dich weiter, der Gurt hält dich. |
 | Man klopft den Hammerstiel auf den Boden. | [[+]] Der schwere Kopf rutscht weiter und sitzt fest. |""")
 
-T('Kraft, Masse und Beschleunigung', """**Tom und Mia schieben zwei leere Einkaufswagen an. Mia schiebt doppelt so fest. Um wie viel schneller wird ihr Wagen?** Was glaubst du? Probiere dann auch den vollen Wagen.
+T('Kraft, Masse und Beschleunigung', """**Tom und Mia schieben zwei leere Einkaufswagen an. Mia schiebt doppelt so fest. Um wie viel schneller wird ihr Wagen?** Was glaubst du? Gib dann Waren in Mias Wagen: Was ändert sich mit der Masse?
 
 [[Animation schieben]]
 
@@ -50,10 +50,11 @@ T('Kraft, Masse und Beschleunigung', """**Tom und Mia schieben zwei leere Einkau
 | 20 N | 20 kg | [[+]] 1 m/s² |
 | 40 N | 20 kg | [[+]] 2 m/s² |
 | 20 N | 40 kg | [[+]] 0,5 m/s² |
+| 40 N | 40 kg | [[+]] 1 m/s² |
 
 [[Klick]]
 
-Doppelte Kraft, doppelte Beschleunigung. Doppelte Masse, halbe Beschleunigung.
+Doppelte Kraft, doppelte Beschleunigung. Doppelte Masse, halbe Beschleunigung. Beides doppelt: gleich schnell.
 
 [[Klick]]
 
@@ -70,10 +71,9 @@ Das ist jedes Mal genau die Kraft.
 > **2. Newtonsches Gesetz (dynamisches Grundgesetz):**
 > ~ F = m · a
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | N (Newton) |
+> | F | Kraft | 1 kg · m/s² = 1 N (Newton) |
 > | m | Masse | kg |
 > | a | Beschleunigung | m/s² |
-> ~ 1 N = 1 kg · m/s²
 
 1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).""")
 
@@ -85,20 +85,20 @@ T('Rechenbeispiel: die Bim', """**Eine Bim beschleunigt nach der Kurve von 18 km
 | Masse | [[+]] 40 t = 40 000 kg |
 | Geschwindigkeit vorher | [[+]] 18 km/h = 5 m/s |
 | Geschwindigkeit nachher | [[+]] 54 km/h = 15 m/s |
-| Zeit | [[+]] 10 s |
+| Zeit | [[+]] 20 s |
 
 [[Klick]]
 
 ~ Δv = 15 − 5 = 10 m/s
-~ Δt = 10 s
-~ a = [[Δv | Δt]] = [[10 | 10]] = 1 m/s²
-~ F = m · a = 40 000 · 1 = 40 000 N
+~ Δt = 20 s
+~ a = [[Δv | Δt]] = [[10 | 20]] = 0,5 m/s²
+~ F = m · a = 40 000 · 0,5 = 20 000 N
 
 [[Klick]]
 
 **Und ein Auto mit 1200 kg bei derselben Beschleunigung?**
 
-~ F = 1200 · 1 = 1200 N""")
+~ F = 1200 · 0,5 = 600 N""")
 
 A('Übung 1: Trägheit und Kraft', ['ph1-nw-puck-mc', 'ph1-nw-scooter-tab'])
 
@@ -112,12 +112,13 @@ Nein, Tom gleitet rückwärts. Beide spüren eine **gleich große** Kraft, auch 
 
 [[Klick]]
 
-**Wie schnell werden sie?** Probiere alle drei aus:
+**Wer nimmt den Rucksack (30 kg)?** Stell es ein und sag vorher, wer schneller wird:
 
-| Tom (60 kg) stößt weg | v von Tom | v vom anderen |
-| Mia, 60 kg | 2 m/s | [[+]] 2 m/s |
-| Mia mit Rucksack, 90 kg | 2 m/s | [[+]] 1,3 m/s |
-| Schwester, 30 kg | 2 m/s | [[+]] 4 m/s |
+| Wer? | v von Tom | v vom anderen |
+| Tom und Mia, je 60 kg | [[+]] 2 m/s | [[+]] 2 m/s |
+| Mia mit Rucksack, 90 kg | [[+]] 2 m/s | [[+]] 1,3 m/s |
+| Tom mit Rucksack, 90 kg | [[+]] 1,3 m/s | [[+]] 2 m/s |
+| Schwester statt Mia, 30 kg | [[+]] 2 m/s | [[+]] 4 m/s |
 
 [[Klick]]
 
@@ -155,35 +156,31 @@ Weil sie an zwei verschiedenen Körpern angreifen: Auf Mia wirkt nur Toms Kraft,
 
 A('Übung 2: Wechselwirkung', ['ph1-nw-boote-mc', 'ph1-nw-apfel-mc'])
 
-T('Kräfte addieren', """**Zwei ziehen an einem Schlitten, einer mit 3 N, einer mit 4 N. Wie groß ist die Kraft zusammen?** Das hängt von der Richtung ab, denn Kraft ist ein **Vektor**.
+T('Kräfte addieren', """**Zwei ziehen an einem Schlitten, einer mit 3 N, einer mit 4 N. Wie groß ist die Kraft zusammen?** Was glaubst du?
+
+[[Klick]]
+
+Das hängt von der Richtung ab, denn Kraft ist ein **Vektor**.
 
 [[Bild ph-kraftaddition]]
 
-| Richtung | resultierende Kraft |
-| gleich | [[+]] addieren |
-| entgegengesetzt | [[+]] subtrahieren |
-| schräg | [[+]] Diagonale im Parallelogramm |
+| Richtung | Rechnung | zusammen |
+| gleich | [[+]] 3 + 4 | [[+]] 7 N |
+| entgegengesetzt | [[+]] 4 − 3 | [[+]] 1 N |
+| rechter Winkel | [[+]] √(3² + 4²) | [[+]] 5 N |
+
+Im rechten Winkel hilft der Satz des Pythagoras.
 
 [[Klick]]
 
-> **Gleichgewicht:** Die resultierende Kraft ist null, also ist auch a = 0.
-> | statisches Gleichgewicht | dynamisches Gleichgewicht |
-> | Der Körper bleibt in Ruhe. | Der Körper bewegt sich gleichförmig weiter. |
-> | Buch auf dem Tisch | Fallschirmspringer mit Endgeschwindigkeit |
+> **Resultierende Kraft:** die Summe aller Kräfte auf **einen** Körper. Ziehen zwei Kräfte schräg, ist sie die Diagonale im Parallelogramm.
+> [[Skizze ph-mb-resultierend]]""")
+
+T('Mia am Fahrrad', """**Mia tritt kräftig in die Pedale, immer gleich fest. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?
 
 [[Klick]]
 
-**Nicht verwechseln:**
-
-| | Kräfte wirken auf | Beispiel Buch auf dem Tisch |
-| Gleichgewicht | denselben Körper | [[+]] Gewichtskraft und Stützkraft, beide am Buch |
-| Kraft und Gegenkraft | zwei Körper | [[+]] Buch drückt Tisch, Tisch drückt Buch |""")
-
-T('Mia am E-Scooter', """**Mia gibt Vollgas. Warum wird sie trotzdem nicht immer schneller?** Was glaubst du?
-
-[[Klick]]
-
-[[Bild ph-scooter-kraft]]
+[[Bild ph-rad-kraft]]
 
 | Phase | Kräfte | Bewegung |
 | Anfahren | [[+]] Antrieb größer als Widerstand | [[+]] wird schneller |
@@ -194,7 +191,22 @@ Der Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.
 
 [[Klick]]
 
-**Stellung nehmen:** „Bei Tempo 30 brauche ich keinen Gurt.“ Was antwortest du? Welches Newtonsche Gesetz steckt dahinter?
+> **Gleichgewicht:** Die resultierende Kraft auf einen Körper ist null, also ist auch a = 0.
+> | | statisch | dynamisch |
+> | Bewegung | Der Körper bleibt in Ruhe. | Der Körper bewegt sich geradlinig gleichförmig weiter. |
+> | Beispiel | Mia wartet an der Ampel. | Mia fährt auf ebener Straße konstant 30 km/h. |
+
+[[Klick]]
+
+**Nicht verwechseln:**
+
+| | Kräfte wirken auf | Beispiel Buch auf dem Tisch |
+| Gleichgewicht | denselben Körper | [[+]] Gewichtskraft und Stützkraft, beide am Buch |
+| Kraft und Gegenkraft | zwei Körper | [[+]] Buch drückt Tisch, Tisch drückt Buch |""")
+
+A('Übung 3: Kräfte im Gleichgewicht', ['ph1-nw-vtkraft-mc', 'ph1-nw-gleichgewicht-luecke'])
+
+T('Tempo 30 ohne Gurt?', """**„Bei Tempo 30 brauche ich keinen Gurt.“** Was antwortest du? Welches Newtonsche Gesetz steckt dahinter?
 
 [[Klick]]
 
@@ -204,8 +216,6 @@ Der Luftwiderstand wächst mit dem Tempo, bis er den Antrieb ausgleicht.
 ~ h = [[v² | 2 · g]] = [[8,3² | 2 · 10]] ≈ 3,5 m
 
 Das ist ein Sturz aus dem ersten Stock.""")
-
-A('Übung 3: Kräfte im Gleichgewicht', ['ph1-nw-vtkraft-mc', 'ph1-nw-gleichgewicht-luecke'])
 
 T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 > | 1. Trägheit | ohne resultierende Kraft: Ruhe oder gleichförmig geradlinig weiter; Maß ist die Masse |
@@ -220,7 +230,7 @@ T('Das Wichtigste auf einen Blick', """> | Gesetz | Das Wichtigste |
 A('Selbsttest', ['ph1-nw-st-tischtuch-mc', 'ph1-nw-st-zug-tab', 'ph1-nw-st-gurt-mc'])
 
 PF('newton', 'Newtons Gesetze',
-   'Trägheit, F = m · a und Wechselwirkung: Einkaufswagen anschieben, Abstoßen auf dem Eis, Bim, Kraftmesser und E-Scooter.',
+   'Trägheit, F = m · a und Wechselwirkung: Einkaufswagen anschieben, Abstoßen auf dem Eis, Bim, Kraftmesser und Fahrrad.',
    'Kräfte')
 PK('newton', 'Newtons Gesetze', ['k-traegheit', 'k-newton', 'ph1-pk-nw-rad', 'ph1-pk-nw-luecke', 'ph1-pk-nw-rakete-mc', 'ph1-pk-nw-lift-klick', 'ph1-pk-nw-tab', 'ph1-pk-nw-stellung-mc'], 'Kräfte')
 
@@ -295,10 +305,10 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 > **Federkraft (Hookesches Gesetz):**
 > [[Skizze ph-mb-feder]]
 > ~ F = k · x
-> | Zeichen | Bedeutung |
-> | F | Kraft in N |
-> | k | Federkonstante in N/m: große Zahl, harte Feder |
-> | x | Verlängerung in m |
+> | Zeichen | Bedeutung | Einheit |
+> | F | Kraft | N |
+> | k | Federkonstante: große Zahl, harte Feder | N/m |
+> | x | Verlängerung | m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
@@ -403,7 +413,10 @@ Nicht die Kraft allein zählt, sondern **Kraft mal Abstand**.
 > **Drehmoment:**
 > [[Skizze ph-mb-hebel]]
 > ~ M = F · r
-> r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.
+> | Zeichen | Bedeutung | Einheit |
+> | M | Drehmoment | N · m |
+> | F | Kraft | N |
+> | r | Hebelarm: Abstand der Kraft vom Drehpunkt | m |
 > **Hebelgesetz (Gleichgewicht):**
 > ~ F₁ · r₁ = F₂ · r₂
 

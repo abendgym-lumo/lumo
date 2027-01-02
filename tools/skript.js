@@ -292,8 +292,8 @@ function skLinks(b) {
   if (b.dataset.links || !b.querySelector('[data-bild^="ph-"]')) return; b.dataset.links = '1';
   const kurz = (e, an, aus) => { const s = e.parentElement, h = () => s.getBoundingClientRect().height, h0 = h(); an(e.classList); if (h() > h0 - 6 * SK_MM) aus(e.classList); };
   b.querySelectorAll('section.sk-e>.sk-foto.neben~.graph.gneben').forEach(g => kurz(g, c => c.replace('gneben', 'glinks'), c => c.replace('glinks', 'gneben')));
-  /* kurze Merkboxen ohne Tabelle neben das Bild statt darunter */
-  b.querySelectorAll('section.sk-e>:is(.sk-foto.neben,.graph.gneben)~.merke:not(:has(table,svg))').forEach(m => kurz(m, c => c.add('sk-schmal'), c => c.remove('sk-schmal')));
+  /* kurze Merkboxen neben das Bild statt darunter, mit Tabelle nur, wenn sie dort ganz Platz hat */
+  b.querySelectorAll('section.sk-e>:is(.sk-foto.neben,.graph.gneben)~.merke:not(:has(svg))').forEach(m => { kurz(m, c => c.add('sk-schmal'), c => c.remove('sk-schmal')); if ([...m.querySelectorAll('.scroll')].some(x => x.scrollWidth > x.clientWidth + 1)) m.classList.remove('sk-schmal'); });
 }
 /* Ein Bild am rechten Rand und der Text links daneben bleiben auf einer Seite, aber nur, wo der Umbruch sie sonst trennt.
    Ganze Schritte werden nicht zusammengehalten: das ließ halbe Seiten leer (Johannes, 29.12.: Druckpapier sparen). */

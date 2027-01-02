@@ -170,6 +170,10 @@ Zehnmal so viel Zeit, nur ein Zehntel der Kraft.
 
 > **Kraftstoß = Impulsänderung:**
 > ~ F · Δt = Δp
+> | Zeichen | Bedeutung | Einheit |
+> | F | Kraft | N |
+> | Δt | Dauer des Stoßes | s |
+> | Δp | Impulsänderung | 1 N · s = 1 kg · m/s |
 > Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.
 
 [[Klick]]
@@ -227,6 +231,7 @@ Doppelter Radius, doppelte Geschwindigkeit.
 > **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.
 > ~ v = [[2 · r · π | T]]
 > | Zeichen | Bedeutung | Einheit |
+> | v | Bahngeschwindigkeit | m/s |
 > | r | Radius | m |
 > | T | Umlaufdauer: Zeit für eine Runde | s |""")
 
@@ -250,10 +255,10 @@ Das ist genau die Geschwindigkeit von vorhin.
 
 [[Klick]]
 
-> | Größe | Bedeutung | Formel |
-> | Frequenz f | Runden pro Sekunde, Einheit Hertz (Hz) | [[1 | T]] |
-> | Winkelgeschwindigkeit ω | Winkel pro Sekunde, Einheit rad/s | [[2π | T]] = 2π · f |
-> | Bahngeschwindigkeit v | Weg pro Sekunde, Einheit m/s | r · ω |
+> | Größe | Formel | Einheit |
+> | Frequenz f: Runden pro Sekunde | [[1 | T]] | 1/s = 1 Hz (Hertz) |
+> | Winkelgeschwindigkeit ω: Winkel pro Sekunde | [[2π | T]] = 2π · f | rad/s |
+> | Bahngeschwindigkeit v: Weg pro Sekunde | r · ω | m/s |
 > **Winkelgeschwindigkeit:** überall gleich. **Bahngeschwindigkeit:** außen größer.""")
 
 T('Die Kette reißt', """**Du sitzt im Kettenkarussell und die Kette reißt. Fliegst du gerade nach außen oder geradeaus weiter?** Was glaubst du?
@@ -318,7 +323,11 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 
 > **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.
 > ~ J = m₁ · r₁² + m₂ · r₂² + …
-> Einheit kg·m². Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.
+> | Zeichen | Bedeutung | Einheit |
+> | J | Trägheitsmoment | kg · m² |
+> | m₁, m₂ | Massen der Teile | kg |
+> | r₁, r₂ | Abstände von der Achse | m |
+> Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.
 
 [[Klick]]
 

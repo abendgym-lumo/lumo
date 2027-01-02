@@ -53,7 +53,9 @@ In jeder Sekunde schafft sie ein Viertel Hin und Her.
 
 > **Frequenz:**
 > ~ f = [[1 | T]]
-> Die Einheit ist **Hertz**: 1 Hz bedeutet eine Schwingung pro Sekunde.
+> | Zeichen | Bedeutung | Einheit |
+> | f | Frequenz: Schwingungen pro Sekunde | 1/s = 1 Hz (Hertz) |
+> | T | Schwingungsdauer | s |
 
 [[Klick]]
 

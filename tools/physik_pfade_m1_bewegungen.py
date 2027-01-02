@@ -330,9 +330,10 @@ Das ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 1
 
 > **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.
 > ~ v = [[Δs | Δt]]
-> | Zeichen | Bedeutung |
-> | Δs | Weg zwischen zwei Zeitpunkten |
-> | Δt | Zeit dazwischen |""")
+> | Zeichen | Bedeutung | Einheit |
+> | v | Geschwindigkeit | m/s |
+> | Δs | gelaufener Weg | m |
+> | Δt | Zeit dafür | s |""")
 
 T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
@@ -483,7 +484,10 @@ In jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**
 
 > **Beschleunigung:** Änderung der Geschwindigkeit pro Zeit.
 > ~ a = [[Δv | Δt]]
-> Einheit: (m/s) pro s, geschrieben **m/s²**.
+> | Zeichen | Bedeutung | Einheit |
+> | a | Beschleunigung | m/s pro s = m/s² |
+> | Δv | Änderung von v | m/s |
+> | Δt | Zeit dafür | s |
 > Beim Bremsen ist Δv negativ, man spricht von Verzögerung.""")
 
 T('Wie weit kommt Tom?', """**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?

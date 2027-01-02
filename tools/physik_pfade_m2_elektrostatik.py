@@ -41,9 +41,10 @@ Hundert Milliarden, und trotzdem nur ein winziger Teil aller Elektronen im Linea
 
 [[Klick]]
 
-> **Elektrische Ladung:** Einheit 1 Coulomb (C).
+> **Elektrische Ladung:**
 > ~ Q = n · e
 > | Begriff | Bedeutung |
+> | Einheit | 1 A · s = 1 C (Coulomb) |
 > | Elementarladung | e = 1,6 · 10⁻¹⁹ C, die kleinste freie Ladung |
 > | Ladungserhaltung | Ladung kann man trennen und ausgleichen, nie erzeugen |
 > | gleiche Vorzeichen | stoßen einander ab |
@@ -127,7 +128,12 @@ Doppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**. Das ken
 > **Coulombsches Gesetz:**
 > [[Skizze ph-mb-coulomb]]
 > ~ F = k · [[Q₁ · Q₂ | r²]]
-> k = 9 · 10⁹ N · m²/C²; beide Körper spüren die gleiche Kraft.""")
+> | Zeichen | Bedeutung | Einheit |
+> | F | Kraft | N |
+> | Q₁, Q₂ | die beiden Ladungen | C |
+> | r | Abstand der Mittelpunkte | m |
+> | k | Konstante, 9 · 10⁹ | N · m²/C² |
+> Beide Körper spüren die gleiche Kraft.""")
 
 T('Coulomb gegen Newton', """**Zwei Elektronen stoßen einander elektrisch ab, und sie ziehen einander durch ihre Masse an. Wer gewinnt?** Was glaubst du?
 
@@ -214,6 +220,10 @@ T('Wie stark ist das Feld?', """**Ein Staubkorn mit 2 nC spürt im Feld eine Kra
 > **Elektrische Feldstärke:** Kraft pro Coulomb.
 > ~ E = [[F | Q]]
 > ~ F = Q · E
+> | Zeichen | Bedeutung | Einheit |
+> | E | elektrische Feldstärke | N/C |
+> | F | Kraft | N |
+> | Q | Ladung | C |
 
 Dasselbe kennst du von der Schwerkraft: Rund 10 N/kg ist die Kraft pro Kilogramm.
 
@@ -251,10 +261,15 @@ Der Teil E · d heißt **Spannung** U. Dann bleibt:
 
 [[Klick]]
 
-> **Spannung:** Arbeit pro Ladung, 1 V = 1 J/C.
+> **Spannung:** Arbeit pro Ladung.
 > ~ U = [[W | Q]]
 > Im homogenen Feld:
 > ~ U = E · d
+> | Zeichen | Bedeutung | Einheit |
+> | U | Spannung | 1 J/C = 1 V (Volt) |
+> | W | Arbeit | J |
+> | E | Feldstärke | 1 V/m = 1 N/C |
+> | d | Abstand der Platten | m |
 > Alle Punkte mit gleicher Spannung bilden eine **Äquipotentialfläche**, wie eine Höhenschichtlinie im Gebirge.
 
 [[Klick]]
@@ -329,7 +344,10 @@ T('Der Kondensator', """**Ein Blitzgerät lädt sekundenlang auf und gibt alles 
 
 > **Kondensator:** zwei Metallflächen mit einem Isolator dazwischen. Er speichert Ladung.
 > ~ Q = C · U
-> C ist die **Kapazität** in Farad (F).
+> | Zeichen | Bedeutung | Einheit |
+> | C | Kapazität | 1 C/V = 1 F (Farad) |
+> | Q | Ladung | C (Coulomb) |
+> | U | Spannung | V |
 
 [[Klick]]
 

@@ -92,10 +92,10 @@ T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die
 > **Wellengleichung:**
 > [[Skizze ph-welle]]
 > ~ c = λ · f
-> | Zeichen | Bedeutung |
-> | λ | Wellenlänge: Abstand von Berg zu Berg in m |
-> | f | Frequenz in Hz |
-> | c | Ausbreitungsgeschwindigkeit in m/s |
+> | Zeichen | Bedeutung | Einheit |
+> | λ | Wellenlänge: Abstand von Berg zu Berg | m |
+> | f | Frequenz | 1/s = 1 Hz |
+> | c | Ausbreitungsgeschwindigkeit | m/s |
 > c hängt nur vom **Medium** ab. Doppelte Frequenz heißt also halbe Wellenlänge.
 
 [[Klick]]
