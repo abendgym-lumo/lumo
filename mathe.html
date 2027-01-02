@@ -16101,8 +16101,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Höhe einer Felswand",
-    "text": "Zum Fuß einer Felswand kommt man nicht hin, davor liegt ein Bach. Vom Punkt A aus sieht man die Kante T unter dem Höhenwinkel 50°, vom Punkt B, 40 m weiter hinten, unter 30°. **Wie hoch ist die Felswand?**\n\n[[Bild trx-fels]]\n\n[[Klick]]\n\n**1. Winkel im Dreieck BAT:** Bei A liegt der Nebenwinkel von 50°.\n\n~ bei A: 180° − 50° = 130°\n~ bei T: 180° − 130° − 30° = 20°\n\n[[Klick]]\n\n**2. Sinussatz im Dreieck BAT:** Der Strecke AT liegen 30° gegenüber, den 40 m liegen 20° gegenüber.\n\n~ [[AT | sin 30°]] = [[40 | sin 20°]] | · sin 30°\n~ AT = [[40 · sin 30° | sin 20°]] ≈ 58,48\n\n[[Klick]]\n\n**3. Rechtwinkeliges Dreieck:** AT ist die Hypotenuse, h die Gegenkathete von 50°.\n\n~ sin 50° = [[h | 58,48]] | · 58,48\n~ h = 58,48 · sin 50° ≈ 44,8\n\nDie Felswand ist etwa 44,8 m hoch."
+    "titel": "Entfernung zweier Inseln",
+    "text": "In einem See liegen zwei kleine Inseln P und Q. Vom Ufer aus wird vermessen: A und B sind 100 m voneinander entfernt, die Winkel stehen in der Skizze. **Wie weit sind die Inseln voneinander entfernt?**\n\n[[Bild trx-inseln]]\n\n[[Klick]]\n\nIm Dreieck APQ liegt bei A der Winkel 35°. Kennst du AP und AQ, hilft der Cosinussatz.\n\n[[Klick]]\n\n**1. Sinussatz im Dreieck ABP:** Bei A liegen 45° + 35° = 80°, bei B 40°. Für P bleiben 60°.\n\n~ [[AP | sin 40°]] = [[100 | sin 60°]] | · sin 40°\n~ AP = [[100 · sin 40° | sin 60°]] ≈ 74,2\n\n[[Klick]]\n\n**2. Sinussatz im Dreieck ABQ:** Bei A liegen 45°, bei B 40° + 35° = 75°. Für Q bleiben 60°.\n\n~ [[AQ | sin 75°]] = [[100 | sin 60°]] | · sin 75°\n~ AQ = [[100 · sin 75° | sin 60°]] ≈ 111,5\n\n[[Klick]]\n\n**3. Cosinussatz im Dreieck APQ:**\n\n~ PQ² = 74,2² + 111,5²\n~ [[leer PQ² =]] − 2 · 74,2 · 111,5 · cos 35°\n~ PQ² ≈ 4383,7 | √\n~ PQ ≈ 66,2\n\nDie Inseln sind etwa 66 m voneinander entfernt."
    },
    {
     "typ": "aufgaben",
@@ -31538,12 +31538,12 @@ function trxBild(art){let s='';const NB='\u00a0';
     s+=svgL(A[0],A[1]+34,B[0],A[1]+34,'#7f8c8d',1.3)+svgL(A[0],A[1]+29,A[0],A[1]+39,'#7f8c8d',1.3)+svgL(B[0],A[1]+29,B[0],A[1]+39,'#7f8c8d',1.3)+trTx((A[0]+B[0])/2,A[1]+53,al?'c':'8',{s:16,c:TXE_G});return s}
   if(art==='mb-kos')return trxD([[36,140],[264,140],[150,30]],{s:['a','b','c'],w:['α',null,null],cs:[TXE_A,TXE_G,TXE_G],cw:[TXE_A,TXE_G,TXE_G],r:[36]});
   if(art==='drei'){const u=34,A=[126,150];return trxD([A,txeP(A,u,5,0),txeP(A,u,-1.5,2.598)],{s:['7'+NB+'cm','3'+NB+'cm','5'+NB+'cm'],w:['α',null,null],cs:[TXE_A,TXE_G,TXE_G],cw:[TXE_A,TXE_G,TXE_G],r:[28]})}
-  if(art==='fels'){const u=3.25,B=[22,222],A=txeP(B,u,40,0),F=txeP(A,u,37.59,0),T=txeP(A,u,37.59,44.8);
-    s+=`<rect x="0" y="222" width="350" height="44" fill="#e8f0e0"/><path d="M${f1(F[0])} 222 L${f1(F[0]+3)} 180 L${f1(F[0]+1)} 130 L${f1(F[0]+4)} 100 L${f1(T[0])} ${f1(T[1])} L350 ${f1(T[1]-8)} V222 Z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="1.5"/>`+svgL(0,222,350,222,'#7f8c8d',2);
-    s+=`<polygon points="${[B,A,T].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(125,60,152,.1)"/>`;
-    s+=wBogen(B,A,T,{t:'30°',r:44,s:14,tr:20})+wBogen(A,F,T,{t:'50°',r:32,s:14,tr:20});
-    s+=svgL(B[0],B[1],A[0],A[1],TXE_C,3.4)+svgL(B[0],B[1],T[0],T[1],'#7f8c8d',2.4)+svgL(A[0],A[1],T[0],T[1],TR_HY,3.4)+svgL(A[0],A[1],F[0],F[1],TR_AK,2.6,'6 5')+svgL(F[0],F[1],T[0],T[1],TR_GK,3.6)+wRecht(F,A,T,{s:10});
-    s+=trTx((A[0]+B[0])/2,244,'40'+NB+'m',{s:15,c:TXE_C})+trTx(F[0]+12,150,'h = ?',{s:15,c:TR_GK,a:'start',h:0})+trTx(B[0],246,'B',{s:14,c:'#333'})+trTx(A[0],246,'A',{s:14,c:'#333'})+trTx(T[0]-4,T[1]-10,'T',{s:14,c:'#333'});return s}
+  if(art==='inseln'){const u=2.3,A=[60,222],B=txeP(A,u,100,0),P=txeP(A,u,12.89,73.1),Q=txeP(A,u,78.87,78.87),W={r:42,s:14,tr:18};
+    s+=`<rect x="0" y="0" width="350" height="222" fill="#dceaf5"/><rect x="0" y="222" width="350" height="44" fill="#e8f0e0"/>`+svgL(0,222,350,222,'#7f8c8d',2);
+    [P,Q].forEach(p=>{s+=`<ellipse cx="${f1(p[0])}" cy="${f1(p[1]-7)}" rx="24" ry="13" fill="#dcebc9" stroke="#8d9b6a" stroke-width="1.5"/>`});
+    s+=wBogen(A,B,Q,{...W,t:'45°'})+wBogen(A,Q,P,{...W,r:50,t:'35°'})+wBogen(B,P,A,{...W,t:'40°'})+wBogen(B,Q,P,{...W,r:50,t:'35°'});
+    s+=svgL(B[0],B[1],P[0],P[1],TXE_G,2)+svgL(B[0],B[1],Q[0],Q[1],TXE_G,2)+svgL(A[0],A[1],P[0],P[1],TXE_B,3.2)+svgL(A[0],A[1],Q[0],Q[1],'#1e8449',3.2)+svgL(A[0],A[1],B[0],B[1],TXE_C,3.4)+svgL(P[0],P[1],Q[0],Q[1],TXE_A,3.4,'7 5');
+    s+=trTx((A[0]+B[0])/2,244,'100'+NB+'m',{s:15,c:TXE_C})+trTx((P[0]+Q[0])/2,(P[1]+Q[1])/2-9,'PQ = ?',{s:15,c:TXE_A})+trTx(A[0],244,'A',{s:14,c:'#333'})+trTx(B[0],244,'B',{s:14,c:'#333'})+trTx(P[0]-4,P[1]-8,'P',{s:14,c:'#333'})+trTx(Q[0]+4,Q[1]-8,'Q',{s:14,c:'#333'});return s}
   if(art==='faelle'){const t=[[0,70],[104,70],[74,8]],G='#c3cbd3',K=TXE_A;
     [['1 Seite, 2 Winkel','Sinussatz',[G,G,K],[1,1,0]],['Winkel gegenüber','Sinussatz',[K,K,G],[1,0,0]],['Winkel dazwischen','Cosinussatz',[G,K,K],[1,0,0]],['3 Seiten','Cosinussatz',[K,K,K],[0,0,0]]].forEach(([n,z,cs,w],i)=>{
       const ox=36+(i%2)*174,oy=20+Math.floor(i/2)*142,P=t.map(p=>[p[0]+ox,p[1]+oy]);
@@ -33537,7 +33537,7 @@ const BILDER={
 'trx-kosallg':{w:350,h:250,neben:true,zeig:true,alt:'Dreieck ABC mit der Höhe h von C auf c, Fußpunkt F. Links das rechtwinkelige Dreieck AFC mit der Hypotenuse b und der Kathete x, rechts das rechtwinkelige Dreieck FBC mit der Hypotenuse a und der Kathete c − x.',svg:()=>trxBild('kosallg')},
 'mb-trx-kos':{w:300,h:166,mw:300,neben:true,alt:'Dreieck ABC: Der Winkel α liegt zwischen den Seiten b und c, die Seite a liegt ihm gegenüber (rot).',svg:()=>trxBild('mb-kos')},
 'trx-drei':{w:350,h:182,neben:true,zeig:true,alt:'Stumpfwinkeliges Dreieck mit den Seiten 3 cm, 5 cm und 7 cm. Der gesuchte Winkel α liegt der 7 cm langen Seite gegenüber.',svg:()=>trxBild('drei')},
-'trx-fels':{w:350,h:266,neben:true,zeig:true,alt:'Felswand mit der Kante T. Vom Punkt A aus sieht man T unter 50 Grad, vom Punkt B, 40 m weiter hinten, unter 30 Grad. Gesucht ist die Höhe h der Felswand.',svg:()=>trxBild('fels')},
+'trx-inseln':{w:350,h:266,neben:true,zeig:true,alt:'Zwei Inseln P und Q in einem See, am Ufer die Messpunkte A und B, 100 m voneinander entfernt. Bei A liegen 45 Grad zwischen AB und AQ und 35 Grad zwischen AQ und AP. Bei B liegen 40 Grad zwischen BA und BP und 35 Grad zwischen BP und BQ. Gesucht ist die Entfernung PQ.',svg:()=>trxBild('inseln')},
 'trx-faelle':{w:350,h:278,neben:true,alt:'Vier Dreiecke, die bekannten Stücke sind rot. Eine Seite und zwei Winkel: Sinussatz. Zwei Seiten und der Winkel gegenüber von einer der beiden: Sinussatz. Zwei Seiten und der Winkel dazwischen: Cosinussatz. Drei Seiten: Cosinussatz.',svg:()=>trxBild('faelle')},
 /*p700e*/
  'tr2-grund':{w:350,h:256,neben:true,alt:'Dreieckiges Grundstück ABC mit 52 Grad bei A. Die Seite von A nach C ist 40 m lang, die Seite von A nach B 65 m. Die Höhe h von C steht im Punkt F normal auf der Seite AB.',svg:()=>trBild2('grund')},

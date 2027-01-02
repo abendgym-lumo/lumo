@@ -2737,7 +2737,7 @@ PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, we
 # ---------------------------------------------------------------------------
 # 10  Extra: Flächenformel, Sinussatz und Cosinussatz, Johannes 2.1.2027, 13:17 („wird ein Abendgym Extra Lernpfad oder? So wie Kreis.“)
 #     Zusatzstoff am Abendgymnasium, nicht im Maturakatalog. Die Flächenformel stand bis dahin in Lernpfad 8.
-#     Roter Faden: Slackline über eine Schlucht (Sinussatz), Hütte, See und Parkplatz (Cosinussatz), Felswand. Eigene Kontexte, Bilder und Zahlen.
+#     Roter Faden: Slackline über eine Schlucht (Sinussatz), Hütte, See und Parkplatz (Cosinussatz), zwei Inseln. Eigene Kontexte, Bilder und Zahlen.
 #     Farben: Seite und gegenüberliegender Winkel gleich (a rot, b blau, c violett). Bilder und Animationen: patch700.
 # ---------------------------------------------------------------------------
 _s = []
@@ -3039,32 +3039,38 @@ T('Welcher Satz passt?', """**Woran erkennst du, ob du mit dem Sinussatz oder mi
 > Kennst du zwei Winkel, berechne zuerst den dritten.
 > Kennst du eine Seite **und** den Winkel gegenüber, nimm den Sinussatz. Sonst nimm den Cosinussatz.""")
 
-T('Höhe einer Felswand', """Zum Fuß einer Felswand kommt man nicht hin, davor liegt ein Bach. Vom Punkt A aus sieht man die Kante T unter dem Höhenwinkel 50°, vom Punkt B, 40 m weiter hinten, unter 30°. **Wie hoch ist die Felswand?**
+T('Entfernung zweier Inseln', """In einem See liegen zwei kleine Inseln P und Q. Vom Ufer aus wird vermessen: A und B sind 100 m voneinander entfernt, die Winkel stehen in der Skizze. **Wie weit sind die Inseln voneinander entfernt?**
 
-[[Bild trx-fels]]
-
-[[Klick]]
-
-**1. Winkel im Dreieck BAT:** Bei A liegt der Nebenwinkel von 50°.
-
-~ bei A: 180° − 50° = 130°
-~ bei T: 180° − 130° − 30° = 20°
+[[Bild trx-inseln]]
 
 [[Klick]]
 
-**2. Sinussatz im Dreieck BAT:** Der Strecke AT liegen 30° gegenüber, den 40 m liegen 20° gegenüber.
-
-~ [[AT | sin 30°]] = [[40 | sin 20°]] | · sin 30°
-~ AT = [[40 · sin 30° | sin 20°]] ≈ 58,48
+Im Dreieck APQ liegt bei A der Winkel 35°. Kennst du AP und AQ, hilft der Cosinussatz.
 
 [[Klick]]
 
-**3. Rechtwinkeliges Dreieck:** AT ist die Hypotenuse, h die Gegenkathete von 50°.
+**1. Sinussatz im Dreieck ABP:** Bei A liegen 45° + 35° = 80°, bei B 40°. Für P bleiben 60°.
 
-~ sin 50° = [[h | 58,48]] | · 58,48
-~ h = 58,48 · sin 50° ≈ 44,8
+~ [[AP | sin 40°]] = [[100 | sin 60°]] | · sin 40°
+~ AP = [[100 · sin 40° | sin 60°]] ≈ 74,2
 
-Die Felswand ist etwa 44,8 m hoch.""")
+[[Klick]]
+
+**2. Sinussatz im Dreieck ABQ:** Bei A liegen 45°, bei B 40° + 35° = 75°. Für Q bleiben 60°.
+
+~ [[AQ | sin 75°]] = [[100 | sin 60°]] | · sin 75°
+~ AQ = [[100 · sin 75° | sin 60°]] ≈ 111,5
+
+[[Klick]]
+
+**3. Cosinussatz im Dreieck APQ:**
+
+~ PQ² = 74,2² + 111,5²
+~ [[leer PQ² =]] − 2 · 74,2 · 111,5 · cos 35°
+~ PQ² ≈ 4383,7 | √
+~ PQ ≈ 66,2
+
+Die Inseln sind etwa 66 m voneinander entfernt.""")
 
 A('Übung 4: Vermessung', ['m3-trx3-zuord', 'm3-trx3-ballon'])
 
