@@ -258,30 +258,50 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 
 [[Klick]]
 
-**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit 9,81 N angezogen, gerundet 10 N, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.
+**Wie groß ist die Gewichtskraft auf 60 kg?** Der **Ortsfaktor g** sagt, mit wie viel Newton 1 kg angezogen wird:
 
-~ Erde: F_G ≈ 70 · 10 = 700 N
-~ Mond: F_G = 70 · 1,6 = 112 N
+| Ort | g gemessen | zum Kopfrechnen |
+| Erde | 9,81 N/kg | [[+]] rund 10 N/kg |
+| Mond | 1,62 N/kg | [[+]] rund ein Sechstel davon |
+
+~ Erde: F_G ≈ 60 · 10 = 600 N
+~ Mond: F_G ≈ 600 : 6 = 100 N
 
 [[Klick]]
 
 > **Gewichtskraft:**
 > ~ F_G = m · g
-> | Ort | Ortsfaktor g |
-> | Erde | 9,81 N/kg ≈ 10 N/kg |
-> | Mond | 1,6 N/kg |
-> Es ist dieselbe Zahl wie die Fallbeschleunigung in m/s².""")
+> | Zeichen | Bedeutung | Einheit |
+> | F_G | Gewichtskraft | N |
+> | m | Masse | kg |
+> | g | Ortsfaktor | N/kg = m/s² |
+> g ist dieselbe Zahl wie die Fallbeschleunigung.""")
 
-T('Was misst eine Waage?', """**Die Astronautin (70 kg) stellt sich auf dem Mond auf ihre Badezimmerwaage. Was zeigt die Waage an?** Was glaubst du?
+T('Ist g überall auf der Erde gleich?', """**Am Nordpol oder am Äquator: Wo ist 1 kg ein bisschen schwerer?** Was glaubst du?
+
+[[Klick]]
+
+[[Bild ph-erdform]]
+
+| Ort | g gemessen |
+| Nordpol | [[+]] 9,83 N/kg |
+| Österreich | [[+]] 9,81 N/kg |
+| Äquator | [[+]] 9,78 N/kg |
+
+Je weiter weg vom Erdmittelpunkt, desto kleiner ist g. Am Äquator ist man 21 km weiter weg als am Pol.
+
+Außerdem dreht sich die Erde. Auch das macht g am Äquator etwas kleiner.""")
+
+T('Was misst eine Waage?', """**Die Astronautin (60 kg) stellt sich auf dem Mond auf ihre Badezimmerwaage. Was zeigt die Waage an?** Was glaubst du?
 
 [[Klick]]
 
 Die Waage misst eine **Kraft** und rechnet so um, als wäre sie auf der Erde:
 
-~ F_G = 70 · 1,6 = 112 N
-~ Anzeige: 112 : 10 ≈ 11 kg
+~ F_G ≈ 600 : 6 = 100 N
+~ Anzeige: 100 : 10 = 10 kg
 
-Die Masse ist aber noch immer 70 kg.
+Die Masse ist aber noch immer 60 kg.
 
 [[Klick]]
 
@@ -296,7 +316,7 @@ T('Die Feder als Kraftmesser', """**Ein Äffchen hängt an einer Feder, sie wird
 | F in N | 0 | 1 | 2 | 3 | 4 | 5 |
 | x in cm | 0 | [[+]] 5 | [[+]] 10 | [[+]] 15 | [[+]] 20 | [[+]] 25 |
 
-Doppelte Kraft, doppelte Verlängerung: eine **Gerade** durch den Ursprung.
+Doppelte Kraft, doppelte Verlängerung: Der Graph ist eine **Gerade**.
 
 [[Klick]]
 
@@ -380,7 +400,11 @@ Mit 200 N rutscht die Kiste gleichförmig weiter.
 
 > **Reibungskraft:**
 > ~ F_R = μ · F_N
-> μ hängt von den beiden Oberflächen ab.
+> | Zeichen | Bedeutung | Einheit |
+> | F_R | Reibungskraft | N |
+> | μ | Reibungszahl, je nach Oberflächen | ohne Einheit |
+> | F_N | Normalkraft: wie fest es aufdrückt | N |
+> **Drei Arten:**
 > | Haftreibung | Gleitreibung | Rollreibung |
 > | nichts rutscht | es rutscht | es rollt |
 > | am größten | kleiner | viel kleiner |
@@ -470,7 +494,7 @@ A('Übung 3: Hebel und Grundkräfte', ['d-wippe', 'ph1-kr-grundkraefte-zuord'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Masse | kg, überall gleich, Maß für Trägheit und Schwere |
-> | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, Mond 1,6 N/kg) |
+> | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |
 > | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |
 > | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normalkraft F_N = F_G · cos α |
 > | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |

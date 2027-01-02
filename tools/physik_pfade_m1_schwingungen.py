@@ -198,7 +198,7 @@ Bei der Feder zählt die Masse: Die Feder zieht am schweren Affen nicht stärker
 [[Klick]]
 
 > **Federpendel:**
-> [[Skizze ph-mb-feder]]
+> [[Skizze ph-mb-federpendel]]
 > ~ T = 2π · √([[m | k]])
 > Größere Masse: langsamer. Härtere Feder (größeres k): schneller. Die Amplitude ist egal.
 
