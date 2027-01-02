@@ -6486,7 +6486,67 @@ const BANK=[
 {"id": "po-drehmoment-pk-rad-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Fahrradpedal", "text": "In welcher Stellung der Kurbel wirkt beim Treten nach unten das größte Drehmoment?", "hint": "Kraft nach unten, Hebelarm senkrecht dazu.", "lsg": "Waagrechte Kurbel: voller Hebelarm. Oben und unten kann man nur mit dem Schwung des anderen Beins weiter.", "typ": "mc", "opts": ["wenn die Kurbel waagrecht steht", "wenn das Pedal ganz oben ist", "wenn das Pedal ganz unten ist", "immer gleich"], "fb": ["", "Dann zeigt die Kraft zur Achse, der Hebelarm ist null.", "Auch dann ist der Hebelarm null.", "Der wirksame Abstand ändert sich dauernd."]},
 {"id": "po-drehmoment-pk-vogel-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Flamingo", "text": "Ein Flamingo steht auf einem Bein. Wo muss sein Schwerpunkt liegen?", "hint": "Standfläche.", "lsg": "Die Standfläche ist klein, der Schwerpunkt muss genau darüber sein.", "typ": "mc", "opts": ["genau über dem Fuß", "über dem gehobenen Bein", "im Schnabel", "egal wo"], "fb": ["", "Dann würde er kippen.", "Der Schnabel ist leicht und weit vorne.", "Sonst fällt er um."]},
 {"id": "po-drehmoment-pk-tuer-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Schubkarre", "text": "Eine Schubkarre wird beladen. Wo legst du die schweren Steine hin, damit du wenig heben musst?", "hint": "Die Drehachse ist das Rad.", "lsg": "Kurzer Hebelarm der Last, kleines Drehmoment, wenig Kraft an den Griffen.", "typ": "mc", "opts": ["möglichst nahe zum Rad", "möglichst nahe zu den Griffen", "genau in die Mitte", "das ist egal"], "fb": ["", "Dann trägst du fast alles selbst.", "Besser als hinten, aber nicht am besten.", "Der Abstand zur Achse entscheidet."]},
-{"id": "po-drehmoment-pk-teile-zuord", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Hebel im Alltag", "text": "Wo ist die Drehachse?", "hint": "Was bewegt sich nicht?", "lsg": "Gelenk, Schraube, Rad, Ellbogen.", "typ": "zuord", "paare": [["Nussknacker", "am Ende, beim Gelenk"], ["Schere", "in der Mitte, bei der Schraube"], ["Schubkarre", "am Rad"], ["Unterarm", "im Ellbogen"]]}
+{"id": "po-drehmoment-pk-teile-zuord", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Hebel im Alltag", "text": "Wo ist die Drehachse?", "hint": "Was bewegt sich nicht?", "lsg": "Gelenk, Schraube, Rad, Ellbogen.", "typ": "zuord", "paare": [["Nussknacker", "am Ende, beim Gelenk"], ["Schere", "in der Mitte, bei der Schraube"], ["Schubkarre", "am Rad"], ["Unterarm", "im Ellbogen"]]},
+{"id": "po-medizin-halb-tab", "m": 2, "th": "Strahlung in der Medizin", "ti": "Wie viel bleibt übrig?", "text": "Gewebe halbiert die Strahlung alle 3 cm.", "hint": "Immer wieder halbieren.", "lsg": "50 %; 25 %; 12,5 % nach 9 cm; 6,25 % nach 12 cm.", "typ": "tabelle", "tab": [["Dicke", "Rest in %"], ["3 cm", "?50"], ["6 cm", "?25"], ["12 cm", "?6,25"]], "gen": [0.5, 0.5, 0.3], "fol": {}, "fe": {}},
+{"id": "po-medizin-blei-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Ring am Finger", "text": "Warum soll man beim Röntgen der Hand den Ring abnehmen?", "hint": "Was macht Blei mit der Strahlung?", "lsg": "Am Bild sähe man nur einen weißen Ring und nichts dahinter.", "typ": "mc", "opts": ["Metall hält die Strahlung fast ganz auf und verdeckt den Knochen dahinter.", "Der Ring wird radioaktiv.", "Der Ring schmilzt.", "Der Ring verstärkt die Strahlung."], "fb": ["", "Röntgenstrahlung macht Dinge nicht radioaktiv.", "Dafür ist die Energie viel zu klein.", "Er schwächt sie."]},
+{"id": "po-medizin-ion-ein", "m": 2, "th": "Strahlung in der Medizin", "ti": "Ionisierend oder nicht?", "text": "Ordne die Verfahren zu.", "hint": "Magnet und Schall ionisieren nicht.", "lsg": "Röntgen, CT und PET: ionisierend. MRT und Ultraschall: nicht.", "typ": "einordnen", "felder": [{"t": "mit ionisierender Strahlung"}, {"t": "ohne"}], "karten": [["Röntgen", "mit ionisierender Strahlung"], ["CT", "mit ionisierender Strahlung"], ["MRT", "ohne"], ["Ultraschall", "ohne"], ["PET", "mit ionisierender Strahlung"]]},
+{"id": "po-medizin-wahl-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Was verordnest du?", "text": "Eine 20-Jährige hat nach einem Skisturz Knieschmerzen. Am Röntgenbild ist kein Bruch. Man vermutet einen Bänderriss. Was ist sinnvoll?", "hint": "Was zeigt Weichteile?", "lsg": "MRT zeigt Wasser und damit Weichteile sehr gut.", "typ": "mc", "opts": ["ein MRT, es zeigt Bänder gut und braucht keine ionisierende Strahlung", "ein CT vom ganzen Körper", "noch fünf Röntgenbilder", "eine PET mit Zucker"], "fb": ["", "Viel Dosis und für Bänder nicht ideal.", "Bänder sieht man am Röntgenbild kaum.", "Die zeigt Stoffwechsel, nicht Bänder."]},
+{"id": "po-medizin-st-zuord", "m": 2, "th": "Strahlung in der Medizin", "ti": "Verfahren", "text": "Ordne zu.", "hint": "Womit arbeitet das Verfahren?", "lsg": "Röntgen: Schatten. PET: Stoffwechsel. MRT: Magnet. Ultraschall: Echo.", "typ": "zuord", "paare": [["Röntgen", "Schatten der Knochen"], ["PET", "zeigt, wo viel Zucker verbraucht wird"], ["MRT", "Magnetfeld und Radiowellen"], ["Ultraschall", "Echo"]]},
+{"id": "po-medizin-st-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Nachher strahlen?", "text": "Nach einem Lungenröntgen fragt ein Patient, ob er jetzt strahlt und Abstand von Kindern halten soll. Was ist richtig?", "hint": "Ist der Raum nach dem Ausschalten der Lampe noch hell?", "lsg": "Röntgenstrahlung ist wie Licht: Sie macht Dinge nicht radioaktiv. Nach einer PET trägt man für einige Stunden wirklich einen Strahler in sich.", "typ": "mc", "opts": ["Nein, nach dem Ausschalten ist die Strahlung weg, er ist nicht radioaktiv.", "Ja, eine Woche lang.", "Ja, aber nur nachts.", "Nur, wenn er einen Ring trug."], "fb": ["", "Das wäre nur bei Strahlern im Körper ein Thema, zum Beispiel nach einer PET für einige Stunden.", "Röntgenstrahlung kennt keine Tageszeit.", "Auch der Ring wird nicht radioaktiv."]},
+{"id": "po-medizin-pk-tc-tab", "m": 2, "th": "Strahlung in der Medizin", "ti": "Technetium", "text": "Technetium-99m hat eine Halbwertszeit von 6 Stunden. Am Morgen sind es 800 MBq.", "hint": "Alle 6 Stunden halbieren.", "lsg": "400, 200, 100 (18 h), 50 MBq.", "typ": "tabelle", "tab": [["nach", "noch da in MBq"], ["6 h", "?400"], ["12 h", "?200"], ["24 h", "?50"]], "gen": [8.0, 4.0, 1.0], "fol": {}, "fe": {}},
+{"id": "po-medizin-pk-kontrast-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Der weiße Brei", "text": "Vor dem Röntgen des Magens trinkt man einen Brei mit Barium. Wozu?", "hint": "Muskel und Magen schwächen fast gleich.", "lsg": "Ohne Kontrastmittel sieht man zwischen Magen und Umgebung kaum einen Unterschied.", "typ": "mc", "opts": ["Barium schwächt Röntgenstrahlung stark, so wird der Magen sichtbar.", "Er schmeckt gut.", "Er schützt vor Strahlung im ganzen Körper.", "Er macht den Magen radioaktiv."], "fb": ["", "Meistens nicht.", "Nur der Schatten des Magens wird dichter.", "Barium ist hier kein Strahler."]},
+{"id": "po-medizin-pk-dosis-tab", "m": 2, "th": "Strahlung in der Medizin", "ti": "Dosis vergleichen", "text": "Ein Lungenröntgen hat 0,02 mSv.", "hint": "Durch 0,02 heißt mal 50.", "lsg": "0,05 · 50 = 2,5; 4,3 · 50 = 215; 10 · 50 = 500.", "typ": "tabelle", "tab": [["", "so viele Lungenröntgen"], ["Flug nach New York, 0,05 mSv", "?2,5"], ["ein Jahr natürliche Strahlung, 4,3 mSv", "?215"], ["Bauch-CT, 10 mSv", "?500"]], "gen": [0.05, 4.3, 10.0], "fol": {}, "fe": {}},
+{"id": "po-medizin-pk-pet-luecke", "m": 2, "th": "Strahlung in der Medizin", "ti": "PET der Reihe nach", "text": "Der Tumor nimmt viel {{Zucker|Eisen|Luft}} auf. Das Fluor-18 sendet ein {{Positron|Proton|Neutron}} aus. Es trifft ein {{Elektron|Neutrino|Atom}}, und beide werden zu zwei {{Gammaquanten|Alphateilchen|Radiowellen}}, die {{entgegengesetzt|parallel|im Kreis}} fliegen.", "hint": "Materie und Antimaterie.", "lsg": "Zucker, Positron, Elektron, Gammaquanten, entgegengesetzt.", "typ": "luecke"},
+{"id": "po-medizin-pk-mrt-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Schlüssel vor der Tür", "text": "Warum muss man vor dem MRT Schlüssel und Uhr ablegen?", "hint": "Es hat bis zu 3 Tesla.", "lsg": "3 Tesla sind rund 60 000-mal so stark wie das Magnetfeld der Erde.", "typ": "mc", "opts": ["Das Magnetfeld ist so stark, dass Eisen wie ein Geschoß hineingezogen wird.", "Metall wird radioaktiv.", "Das Gerät stiehlt Uhren.", "Schlüssel stören den Schall."], "fb": ["", "MRT arbeitet ohne Radioaktivität.", "Sie würde stehen bleiben.", "Es geht um das Magnetfeld."]},
+{"id": "po-medizin-pk-portion-mc", "m": 2, "th": "Strahlung in der Medizin", "ti": "Warum 30-mal?", "text": "Eine Strahlentherapie wird oft auf 30 Tage verteilt statt auf einmal gegeben. Warum?", "hint": "Was unterscheidet gesunde Zellen vom Tumor?", "lsg": "So trifft die Therapie den Tumor stärker als das gesunde Gewebe.", "typ": "mc", "opts": ["Gesunde Zellen reparieren Schäden zwischen den Terminen besser als Tumorzellen.", "Damit das Gerät abkühlt.", "Weil die Strahlung sonst ausgeht.", "Weil Tumore nur tagsüber wachsen."], "fb": ["", "Das Gerät behandelt dazwischen viele andere.", "Sie wird jedes Mal neu erzeugt.", "Sie wachsen Tag und Nacht."]},
+{"id": "po-teilchen-ladung-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Ladungen zusammenzählen", "text": "u hat +2/3, d hat −1/3. Welche Ladung ergibt sich?", "hint": "Dreimal 2/3 ist 2.", "lsg": "4/3 − 1/3 = 1; 2/3 − 2/3 = 0; 6/3 = 2; −3/3 = −1.", "typ": "tabelle", "tab": [["Teilchen", "Ladung"], ["uud (Proton)", "?1"], ["udd (Neutron)", "?0"], ["uuu", "?2"], ["ddd", "?-1"]], "gen": [0.01, 0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-teilchen-beta-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Was passiert beim Betazerfall?", "text": "Beim β⁻-Zerfall wird ein Neutron zu einem Proton. Was geschieht mit den Quarks?", "hint": "udd wird zu uud.", "lsg": "Dabei entstehen ein Elektron und ein Antineutrino. Die Ladung stimmt: 0 = +1 − 1.", "typ": "mc", "opts": ["Ein d-Quark wird zu einem u-Quark.", "Ein u-Quark wird zu einem d-Quark.", "Ein Quark verschwindet.", "Alle drei Quarks fliegen heraus."], "fb": ["", "Das wäre ein Proton, das zum Neutron wird (β⁺).", "Es bleiben immer drei.", "Einzelne Quarks gibt es nicht."]},
+{"id": "po-teilchen-wer-zuord", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Was ist was?", "text": "Ordne zu.", "hint": "Drei Quarks oder einzelnes Teilchen?", "lsg": "uud, udd, Anti-Elektron, Neutrino.", "typ": "zuord", "paare": [["Proton", "uud"], ["Neutron", "udd"], ["Positron", "Antiteilchen des Elektrons"], ["Neutrino", "fast ohne Masse, durchdringt die Erde"]]},
+{"id": "po-teilchen-neutrino-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Geisterteilchen", "text": "Durch deinen Daumennagel (1 cm²) fliegen in jeder Sekunde rund 60 Milliarden Neutrinos von der Sonne.", "hint": "Mal 10, mal 60.", "lsg": "60 · 10 = 600 Milliarden; 60 · 60 = 3600 Milliarden. Fast alle fliegen spurlos hindurch.", "typ": "tabelle", "tab": [["Zeit", "Milliarden Neutrinos"], ["10 s", "?600"], ["1 min", "?3600"]], "gen": [12.0, 72.0], "fol": {}, "fe": {}},
+{"id": "po-teilchen-st-luecke", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Bausteine", "text": "Alles, was wir angreifen können, besteht aus {{u- und d-Quarks|Neutrinos|Positronen}} und {{Elektronen|Antiprotonen|Photonen}}. Ein Proton enthält {{drei|zwei|sechs}} Quarks. Ein einzelnes Quark {{gibt es nie frei|kann man kaufen|ist ein Atom}}.", "hint": "Proton, Neutron, Elektron.", "lsg": "u und d, Elektronen, drei, nie frei.", "typ": "luecke"},
+{"id": "po-teilchen-st-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Anti-Wasserstoff", "text": "Woraus besteht ein Atom Anti-Wasserstoff?", "hint": "Alles wird durch das Antiteilchen ersetzt.", "lsg": "Am CERN hat man wirklich Anti-Wasserstoff hergestellt und gezeigt, dass er nach unten fällt (2023).", "typ": "mc", "opts": ["Antiproton und Positron", "Proton und Positron", "Antiproton und Elektron", "zwei Neutronen"], "fb": ["", "Beide positiv, sie würden sich abstoßen.", "Beide negativ.", "Das wäre kein Atom."]},
+{"id": "po-teilchen-pk-bau-ein", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Elementar oder zusammengesetzt?", "text": "Was ist nach heutigem Wissen unteilbar?", "hint": "Besteht es aus Quarks?", "lsg": "Elektron, Quark, Neutrino: elementar. Proton, Neutron, Kern: zusammengesetzt.", "typ": "einordnen", "felder": [{"t": "elementar"}, {"t": "zusammengesetzt"}], "karten": [["Elektron", "elementar"], ["Proton", "zusammengesetzt"], ["Quark", "elementar"], ["Neutron", "zusammengesetzt"], ["Neutrino", "elementar"], ["Atomkern", "zusammengesetzt"]]},
+{"id": "po-teilchen-pk-zaehl-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Quarks zählen", "text": "Wie viele u- und d-Quarks stecken im Kern?", "hint": "p = uud, n = udd.", "lsg": "1 p: 2 u, 1 d. 2 p + 2 n: 4 + 2 = 6 u, 2 + 4 = 6 d. 3 p + 4 n: 6 + 4 = 10 u, 3 + 8 = 11 d.", "typ": "tabelle", "tab": [["Kern", "u-Quarks", "d-Quarks"], ["Wasserstoff (1 p)", "?2", "?1"], ["Helium-4 (2 p, 2 n)", "?6", "?6"], ["Lithium-7 (3 p, 4 n)", "?10", "?11"]], "gen": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-teilchen-pk-rund-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Immer schneller?", "text": "Ein Proton im LHC hat schon 99,999 % der Lichtgeschwindigkeit. Man führt ihm noch viel Energie zu. Was passiert?", "hint": "Denk an Einstein.", "lsg": "Nahe an c steckt neue Energie kaum mehr im Tempo. Darum spricht man von Energie, nicht von Geschwindigkeit.", "typ": "mc", "opts": ["Es wird kaum schneller, aber seine Energie wächst weiter.", "Es wird doppelt so schnell.", "Es wird langsamer.", "Es nimmt keine Energie mehr auf."], "fb": ["", "c ist die Grenze.", "Zugeführte Energie bremst nicht.", "Doch, sonst könnte man keine schweren Teilchen erzeugen."]},
+{"id": "po-teilchen-pk-spur-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Spur im Magnetfeld", "text": "Im Detektor krümmt sich die Spur eines Elektrons im Magnetfeld nach links. Was macht ein Positron mit gleicher Geschwindigkeit?", "hint": "Lorentzkraft und Ladung.", "lsg": "So hat Carl Anderson 1932 das Positron entdeckt.", "typ": "mc", "opts": ["Es krümmt sich gleich stark nach rechts.", "Es krümmt sich nach links.", "Es fliegt geradeaus.", "Es bleibt stehen."], "fb": ["", "Die Ladung ist entgegengesetzt.", "Nur neutrale Teilchen fliegen gerade.", "Das Feld ändert nur die Richtung."]},
+{"id": "po-teilchen-pk-welt-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Angst vor dem Schwarzen Loch", "text": "Vor dem Start des LHC fürchteten manche, er könnte ein Schwarzes Loch erzeugen, das die Erde verschluckt. Was ist ein gutes Argument dagegen?", "hint": "Gibt es den Versuch schon in der Natur?", "lsg": "Die Natur macht das Experiment dauernd, in der oberen Atmosphäre.", "typ": "mc", "opts": ["Kosmische Strahlung trifft die Erde seit Milliarden Jahren mit noch höheren Energien, und nichts ist passiert.", "Die Forscher haben versprochen aufzupassen.", "Schwarze Löcher gibt es nicht.", "Der LHC ist dafür zu teuer."], "fb": ["", "Ein Versprechen ist kein Beweis.", "Doch, man hat sogar Bilder davon.", "Der Preis sagt nichts über die Gefahr."]},
+{"id": "po-teilchen-pk-groesse-zuord", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Von groß nach klein", "text": "Ordne die Größen zu.", "hint": "Immer kleiner.", "lsg": "Atom 10⁻¹⁰, Kern 10⁻¹⁴, Proton 10⁻¹⁵, Quark unter 10⁻¹⁸ m.", "typ": "zuord", "paare": [["Atom", "10⁻¹⁰ m"], ["Atomkern", "10⁻¹⁴ m"], ["Proton", "10⁻¹⁵ m"], ["Quark", "kleiner als 10⁻¹⁸ m"]]},
+{"id": "po-standardmodell-kraft-zuord", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Welche Kraft ist zuständig?", "text": "Ordne zu.", "hint": "Vier Kräfte, vier Beispiele.", "lsg": "Magnet: elektromagnetisch. Betazerfall: schwach. Kern: stark. Mond: Gravitation.", "typ": "zuord", "paare": [["Kühlschrankmagnet", "elektromagnetisch"], ["Kern zerfällt unter Aussendung eines Elektrons", "schwach"], ["Protonen halten im Kern zusammen", "stark"], ["Mond bleibt auf der Bahn", "Gravitation"]]},
+{"id": "po-standardmodell-art-ein", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Quark, Lepton oder Kraftteilchen?", "text": "Ordne zu.", "hint": "Schau in die Tabelle.", "lsg": "Top, strange: Quarks. Myon, Neutrino: Leptonen. Photon, Gluon: Kraftteilchen.", "typ": "einordnen", "felder": [{"t": "Quark"}, {"t": "Lepton"}, {"t": "Kraftteilchen"}], "karten": [["top", "Quark"], ["Myon", "Lepton"], ["Photon", "Kraftteilchen"], ["Neutrino", "Lepton"], ["strange", "Quark"], ["Gluon", "Kraftteilchen"]]},
+{"id": "po-standardmodell-masse-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Reicht die Energie?", "text": "Für ein Paar braucht man die doppelte Masse.", "hint": "Teilchen und Antiteilchen.", "lsg": "2 GeV, 160 GeV, 346 GeV.", "typ": "tabelle", "tab": [["Teilchen", "Masse in GeV", "nötig für ein Paar in GeV"], ["Proton", "1", "?2"], ["W", "80", "?160"], ["top", "173", "?346"]], "gen": [0.04, 3.2, 6.92], "fol": {}, "fe": {}},
+{"id": "po-standardmodell-erhalt-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Was ist verboten?", "text": "Welche Reaktion kann es nicht geben?", "hint": "Zähl die Ladungen.", "lsg": "Vorher 0, nachher −1: Die Ladung bleibt nicht erhalten.", "typ": "mc", "opts": ["Elektron + Positron → Elektron + Photon", "Elektron + Positron → zwei Photonen", "Elektron + Positron → Myon + Antimyon", "Elektron + Positron → Quark + Antiquark"], "fb": ["", "Ladung 0 auf beiden Seiten, möglich.", "−1 + 1 = 0, möglich.", "Ladung bleibt 0, möglich."]},
+{"id": "po-standardmodell-st-luecke", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Standardmodell", "text": "Es gibt {{sechs|drei|hundert}} Quarks und sechs {{Leptonen|Protonen|Gluonen}}. Licht besteht aus {{Photonen|Myonen|Gluonen}}. Das 2012 entdeckte {{Higgs-Teilchen|Graviton|Positron}} gehört zum Feld, das anderen Teilchen ihre {{Masse|Ladung|Farbe}} gibt.", "hint": "Baukasten.", "lsg": "Sechs, Leptonen, Photonen, Higgs, Masse.", "typ": "luecke"},
+{"id": "po-standardmodell-st-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Myonen am Boden", "text": "Myonen leben nur 2 Millionstel Sekunden und entstehen in 10 km Höhe. Trotzdem kommen viele am Boden an. Warum?", "hint": "Relativitätstheorie.", "lsg": "Ohne Zeitdilatation kämen sie nur rund 600 m weit.", "typ": "mc", "opts": ["Sie sind fast so schnell wie Licht, ihre Uhr geht für uns langsamer.", "Sie sind schneller als Licht.", "Am Boden entstehen sie neu.", "Sie zerfallen nicht."], "fb": ["", "Nichts mit Masse ist schneller als Licht.", "Man kann messen, dass sie von oben kommen.", "Im Labor misst man den Zerfall."]},
+{"id": "po-standardmodell-pk-ladung-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Ladung prüfen", "text": "Welche Ladung fehlt, damit die Bilanz stimmt?", "hint": "Summe vorher = Summe nachher.", "lsg": "−1 (Elektron); −1 (Elektron); +1 (Positron).", "typ": "tabelle", "tab": [["vorher", "nachher", "Ladung von X"], ["Neutron (0)", "Proton (+1) + X + Antineutrino (0)", "?-1"], ["Myon (−1)", "X + zwei Neutrinos (0)", "?-1"], ["Photon (0)", "Elektron (−1) + X", "?1"]], "gen": [0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-standardmodell-pk-alltag-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Nicht alltäglich", "text": "Warum finden wir in der Natur kaum Teilchen der zweiten und dritten Familie?", "hint": "Ein Stein rollt den Berg hinunter.", "lsg": "Schwere Teilchen gehen von selbst in leichtere über, wenn die Erhaltungssätze es erlauben.", "typ": "mc", "opts": ["Sie sind schwerer und zerfallen schnell in leichtere.", "Sie sind unsichtbar klein.", "Sie kommen nur am CERN vor.", "Sie sind verboten."], "fb": ["", "Das sind die der ersten Familie auch.", "Myonen regnen dauernd vom Himmel.", "Die Natur erlaubt sie, nur nicht lange."]},
+{"id": "po-standardmodell-pk-hist-zuord", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Wann entdeckt?", "text": "Ordne zu.", "hint": "Je schwerer, desto später.", "lsg": "Für schwerere Teilchen braucht man mehr Energie und größere Maschinen.", "typ": "zuord", "paare": [["1897", "Elektron"], ["1932", "Neutron und Positron"], ["1995", "top-Quark"], ["2012", "Higgs-Teilchen"]]},
+{"id": "po-standardmodell-pk-schnee-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Das Schneefeld", "text": "Das Higgs-Feld wird oft mit Schnee verglichen. Wo hinkt der Vergleich?", "hint": "Was macht ein Körper ohne Kraft?", "lsg": "Nach Newton bewegt sich ein Körper ohne Kraft gleichförmig weiter. Masse heißt Trägheit, nicht Reibung.", "typ": "mc", "opts": ["Schnee bremst jede Bewegung, das Higgs-Feld bremst gleichförmige Bewegung nicht.", "Das Higgs-Feld ist kalt.", "Schnee ist weiß.", "Der Vergleich ist perfekt."], "fb": ["", "Ein Feld hat keine Temperatur wie Schnee.", "Die Farbe ist für den Vergleich unwichtig.", "Kein Bild ist perfekt."]},
+{"id": "po-standardmodell-pk-gev-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Wie schwer ist das?", "text": "Ein Proton hat rund 1 GeV.", "hint": "1 Proton, 1 GeV.", "lsg": "Das Higgs ist so schwer wie ein mittelgroßer Atomkern, aber ein einzelnes Teilchen.", "typ": "tabelle", "tab": [["Teilchen", "Masse in GeV", "so viele Protonen"], ["Higgs", "125", "?125"], ["Goldkern (197 Nukleonen)", "?197", "197"]], "gen": [1, 3], "fol": {}, "fe": {}},
+{"id": "po-standardmodell-pk-funde-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Fünf Sigma", "text": "Physikerinnen sprechen erst von einer „Entdeckung“, wenn die Wahrscheinlichkeit für einen Zufall unter 1 zu 3 Millionen liegt. Warum so streng?", "hint": "Wer oft würfelt, würfelt auch einmal fünf Sechser.", "lsg": "Mehrmals sind auffällige Signale mit mehr Daten wieder verschwunden.", "typ": "mc", "opts": ["Bei Milliarden Messungen kommen auffällige Zufälle vor, man will keinen Fehlalarm.", "Weil sie ungern etwas entdecken.", "Weil Computer so langsam sind.", "Das ist gesetzlich vorgeschrieben."], "fb": ["", "Entdeckungen sind der Lohn der Arbeit.", "Die Rechner sind sehr schnell.", "Es ist eine Vereinbarung in der Forschung."]},
+{"id": "po-urknall-hub-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Wie schnell, wie weit?", "text": "v = H · d mit H = 20 km/s je Million Lichtjahre, gerundet.", "hint": "Mal 20 oder durch 20.", "lsg": "50 · 20 = 1000; 300 · 20 = 6000; 14 000 : 20 = 700.", "typ": "tabelle", "tab": [["Entfernung in Mio. Lichtjahren", "v in km/s"], ["50", "?1000"], ["300", "?6000"], ["?700", "14 000"]], "gen": [20.0, 120.0, 14.0], "fol": {}, "fe": {}},
+{"id": "po-urknall-mitte-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Wir in der Mitte?", "text": "Alle fernen Galaxien entfernen sich von uns. Sind wir also in der Mitte des Weltalls?", "hint": "Setz dich auf eine andere Rosine.", "lsg": "Dehnt sich der Raum überall gleich, sieht jeder Beobachter dasselbe.", "typ": "mc", "opts": ["Nein, von jeder Galaxie aus sieht es genauso aus.", "Ja, das ist der Beweis.", "Ja, aber nur ungefähr.", "Nein, denn wir bewegen uns selbst am schnellsten."], "fb": ["", "Denk an die Rosinen.", "Es gibt keine Mitte.", "Dafür gibt es keinen Hinweis."]},
+{"id": "po-urknall-kalender-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Das Jahr des Weltalls", "text": "Stell dir vor, 13,8 Milliarden Jahre dauern genau ein Jahr. Ein Monat sind dann rund 1,15 Milliarden Jahre.", "hint": "Durch 1,15.", "lsg": "4,6 : 1,15 = 4 Monate, also Anfang September. 6,9 : 1,15 = 6. Die Menschen kommen erst in den letzten Minuten des 31. Dezember.", "typ": "tabelle", "tab": [["Ereignis", "vor Mrd. Jahren", "vor … Monaten"], ["Entstehung der Erde", "4,6", "?4"], ["halbes Weltalter", "6,9", "?6"]], "gen": [0.08, 0.12], "fol": {}, "fe": {}},
+{"id": "po-urknall-blick-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Blick in die Vergangenheit", "text": "Ein Teleskop sieht eine Galaxie, deren Licht 10 Milliarden Jahre unterwegs war. Was sieht man?", "hint": "Wie alt ist das Licht, das ankommt?", "lsg": "Teleskope sind Zeitmaschinen: Je weiter, desto früher.", "typ": "mc", "opts": ["die Galaxie, wie sie vor 10 Milliarden Jahren war", "die Galaxie, wie sie heute ist", "die Galaxie in 10 Milliarden Jahren", "nur ein Spiegelbild der Milchstraße"], "fb": ["", "Das heutige Licht ist noch unterwegs.", "In die Zukunft sehen kann man nicht.", "Es ist eine andere Galaxie."]},
+{"id": "po-urknall-st-zuord", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Belege", "text": "Was belegt was?", "hint": "Vier Spuren.", "lsg": "Rotverschiebung: Ausdehnung. Mikrowellen: heißer Anfang. Helium: erste Minuten. Drehung: dunkle Materie.", "typ": "zuord", "paare": [["Rotverschiebung", "Der Raum dehnt sich."], ["Mikrowellen aus allen Richtungen", "Früher war alles heiß und dicht."], ["25 % Helium", "Kernfusion in den ersten Minuten"], ["schnelle Drehung der Galaxien", "dunkle Materie"]]},
+{"id": "po-urknall-st-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Dehnst du dich mit?", "text": "Wird auch der Abstand zwischen Erde und Sonne durch die Ausdehnung des Raums größer?", "hint": "Rosinen dehnen sich auch nicht.", "lsg": "Nur über sehr große Entfernungen, zwischen Galaxienhaufen, setzt sich die Ausdehnung durch.", "typ": "mc", "opts": ["Praktisch nicht, die Gravitation hält das Sonnensystem zusammen.", "Ja, jedes Jahr um 1000 km.", "Ja, darum wird es kälter.", "Nein, weil sich nur leere Stellen mit Farbe dehnen."], "fb": ["", "Gemessen wird nichts dergleichen.", "Die Temperatur der Erde hat andere Gründe.", "Farbe hat damit nichts zu tun."]},
+{"id": "po-urknall-pk-v", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Fluchtgeschwindigkeit", "text": "Eine Galaxie ist {d} Millionen Lichtjahre entfernt. Wie schnell entfernt sie sich? (H = 20 km/s je Million Lichtjahre)", "hint": "v = H · d", "lsg": "20 · {d} = {=ERG} km/s.", "vars": {"d": {"w": [40, 150, 500]}}, "f": "d*20", "u": "km/s", "err": [["d/20", "Weiter weg heißt schneller: multiplizieren."]]},
+{"id": "po-urknall-pk-rot-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Warum rot?", "text": "Warum ist das Licht ferner Galaxien zu größeren Wellenlängen verschoben?", "hint": "Zeichne eine Welle auf ein Gummiband und zieh.", "lsg": "Mit dem Raum wird auch die Welle länger.", "typ": "mc", "opts": ["Der Raum hat sich gedehnt, während das Licht unterwegs war.", "Ferne Galaxien bestehen aus rotem Gas.", "Das Teleskop hat ein rotes Glas.", "Licht wird beim Fliegen müde."], "fb": ["", "Alle Linien sind gleich verschoben, egal welches Element.", "Es passiert mit jedem Teleskop.", "Diese Idee wurde geprüft und widerlegt."]},
+{"id": "po-urknall-pk-zeit-luecke", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Der Reihe nach", "text": "Nach 3 Minuten gab es {{Heliumkerne|Sterne|Planeten}}. Nach 380 000 Jahren entstanden {{Atome|Quarks|Galaxien}}, und das Licht konnte {{frei fliegen|entstehen|stehen bleiben}}. Die ersten Sterne leuchteten nach rund {{200 Millionen Jahren|3 Minuten|13 Milliarden Jahren}}.", "hint": "Erst Kerne, dann Atome, dann Sterne.", "lsg": "Heliumkerne, Atome, frei fliegen, 200 Millionen Jahre.", "typ": "luecke"},
+{"id": "po-urknall-pk-tv-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Rauschen im Fernseher", "text": "Alte Röhrenfernseher zeigten ohne Sender ein Schneegestöber. Ein kleiner Teil davon kam vom Urknall. Wie ist das möglich?", "hint": "2,7 K entspricht Mikrowellen.", "lsg": "In jedem Kubikzentimeter des Weltalls sind rund 400 dieser Photonen.", "typ": "mc", "opts": ["Die Antenne empfängt auch die Hintergrundstrahlung, sie ist überall.", "Im Fernseher fand ein Urknall statt.", "Die Strahlung kommt aus der Steckdose.", "Das ist ein Märchen."], "fb": ["", "Gemeint ist der Rest der Strahlung von damals.", "Dort kommen nur 50 Hz an.", "Rund 1 % des Rauschens kam wirklich daher."]},
+{"id": "po-urknall-pk-teile-tab", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Von 100 Anteilen", "text": "Woraus besteht das Weltall?", "hint": "Alles zusammen ist 100 %.", "lsg": "100 − 5 − 27 = 68 %. Unbekannt: 27 + 68 = 95 %.", "typ": "tabelle", "tab": [["", "Prozent"], ["normale Materie", "5"], ["dunkle Materie", "27"], ["dunkle Energie", "?68"], ["davon unbekannt zusammen", "?95"]], "gen": [1.36, 1.9], "fol": {}, "fe": {}},
+{"id": "po-urknall-pk-theorie-mc", "m": 2, "th": "Teilchenphysik und Kosmologie", "ti": "Nur eine Theorie?", "text": "„Der Urknall ist ja nur eine Theorie.“ Was bedeutet „Theorie“ in der Naturwissenschaft?", "hint": "Auch die Gravitation beschreibt man mit einer Theorie.", "lsg": "Die Hintergrundstrahlung wurde vorhergesagt, bevor man sie fand.", "typ": "mc", "opts": ["ein Erklärungsgebäude, das durch viele Messungen gestützt ist und Vorhersagen erlaubt", "eine bloße Vermutung", "etwas, das man auswendig lernt", "eine Meinung, über die man abstimmt"], "fb": ["", "Das heißt Hypothese.", "Lernen macht etwas nicht richtig.", "Messungen entscheiden, nicht Stimmen."]},
+{"id": "po-forschung-transit-tab", "m": 2, "th": "Physik heute", "ti": "Wie groß ist der Planet?", "text": "Der Stern wird um den Anteil (Durchmesser Planet : Durchmesser Stern)² dunkler.", "hint": "0,1 · 0,1 = 0,01 = 1 %.", "lsg": "0,1² = 1 %; 0,2² = 0,04 = 4 %; 0,05² = 0,0025 = 0,25 %.", "typ": "tabelle", "tab": [["Durchmesser im Vergleich zum Stern", "dunkler um in %"], ["0,1", "?1"], ["0,2", "?4"], ["?0,05", "0,25"]], "gen": [0.05, 0.1, 0.002], "fol": {}, "fe": {}},
+{"id": "po-forschung-dreimal-mc", "m": 2, "th": "Physik heute", "ti": "Ein einziges Mal dunkler", "text": "Ein Stern wird einmal kurz dunkler. Warum sagt man noch nicht „Planet entdeckt“?", "hint": "Flecken, Messfehler, zweiter Stern …", "lsg": "Wiederholbarkeit ist ein Grundprinzip der Naturwissenschaft.", "typ": "mc", "opts": ["Es könnte eine andere Ursache haben. Erst wenn es sich regelmäßig wiederholt, spricht viel für einen Planeten.", "Weil ein Planet immer heller macht.", "Weil man zuerst hinfliegen muss.", "Weil Planeten nur nachts vorbeiziehen."], "fb": ["", "Er deckt Licht ab.", "Dafür ist es viel zu weit.", "Am Stern gibt es keine Nacht."]},
+{"id": "po-forschung-stand-ein", "m": 2, "th": "Physik heute", "ti": "Gesichert oder offen?", "text": "Was ist heute gut belegt, was ist offen?", "hint": "Wurde es gemessen, mehrfach und unabhängig?", "lsg": "Belegt: Exoplaneten, Gravitationswellen, Verschränkung. Offen: Leben, dunkle Materie, Zeitplan der Fusion.", "typ": "einordnen", "felder": [{"t": "gut belegt"}, {"t": "offen"}], "karten": [["Es gibt Planeten bei anderen Sternen.", "gut belegt"], ["Es gibt Leben auf anderen Planeten.", "offen"], ["Gravitationswellen existieren.", "gut belegt"], ["Woraus die dunkle Materie besteht.", "offen"], ["Verschränkte Teilchen gibt es.", "gut belegt"], ["Fusionskraftwerke liefern 2040 Strom.", "offen"]]},
+{"id": "po-forschung-werbung-mc", "m": 2, "th": "Physik heute", "ti": "Quanten im Supermarkt", "text": "Im Internet gibt es „Quanten-Armbänder“, die die Gesundheit stärken sollen. Was ist die beste erste Frage?", "hint": "PLURV, Belege, Quellen.", "lsg": "Das Wort „Quanten“ klingt nach Wissenschaft, ist hier aber nur Werbung.", "typ": "mc", "opts": ["Gibt es unabhängige Studien, die eine Wirkung zeigen?", "Gibt es sie auch in Blau?", "Wie viele Sterne hat der Händler?", "Trägt sie ein Filmstar?"], "fb": ["", "Die Farbe ändert die Wirkung nicht.", "Bewertungen können gekauft sein.", "Berühmt heißt nicht fachkundig."]},
+{"id": "po-forschung-st-zuord", "m": 2, "th": "Physik heute", "ti": "Methode und Entdeckung", "text": "Ordne zu.", "hint": "Was wird gemessen?", "lsg": "Lichtkurve, Laserarme, Photonenpaare, Laserfusion.", "typ": "zuord", "paare": [["Lichtkurve eines Sterns", "Exoplanet"], ["4 km lange Laserarme", "Gravitationswelle"], ["zwei zusammengehörige Photonen", "Verschränkung"], ["Laser auf eine winzige Kapsel", "Kernfusion"]]},
+{"id": "po-forschung-st-mc", "m": 2, "th": "Physik heute", "ti": "Mehr heraus als hinein?", "text": "„Die Fusion lieferte mehr Energie, als hineingesteckt wurde.“ Welche Nachfrage ist am wichtigsten?", "hint": "Wo zieht man die Grenze?", "lsg": "Je nachdem, was man mitzählt, kommt 150 % oder 1 % heraus.", "typ": "mc", "opts": ["Hinein in was: nur das Laserlicht oder der ganze Strom für die Anlage?", "Welche Farbe hatte der Laser?", "Wie hieß der Chef?", "War das Wetter gut?"], "fb": ["", "Das ändert die Bilanz nicht.", "Der Name sagt nichts über die Energie.", "Das Experiment steht in einer Halle."]},
+{"id": "po-forschung-pk-bilanz-tab", "m": 2, "th": "Physik heute", "ti": "Zwei Bilanzen", "text": "Fusion 2022: Laser 2 MJ, Fusion 3 MJ, Strom für die Anlage 300 MJ.", "hint": "3 : 2 und 3 : 300.", "lsg": "150 % und 1 %. Beides steht in Zeitungen, je nachdem, was man erzählen will.", "typ": "tabelle", "tab": [["verglichen mit", "heraus in %"], ["dem Laserlicht", "?150"], ["dem ganzen Strom", "?1"]], "gen": [2, 0.05], "fol": {}, "fe": {}},
+{"id": "po-forschung-pk-signal-mc", "m": 2, "th": "Physik heute", "ti": "Schneller als Licht?", "text": "Warum kann man mit verschränkten Teilchen keine Nachricht schneller als Licht schicken?", "hint": "Kannst du mit einem Würfel, der zufällig fällt, etwas mitteilen?", "lsg": "Erst der Vergleich über ein normales Signal zeigt den Zusammenhang.", "typ": "mc", "opts": ["Man kann nicht bestimmen, welches Ergebnis herauskommt, jede Seite sieht nur Zufall.", "Weil die Teilchen zu langsam fliegen.", "Weil es verboten ist.", "Weil Verschränkung nur im Labor von Zeilinger geht."], "fb": ["", "Photonen fliegen mit Lichtgeschwindigkeit.", "Gesetze der Menschen spielen keine Rolle.", "Sie wurde auf der ganzen Welt nachgewiesen, sogar mit Satelliten."]},
+{"id": "po-forschung-pk-laufzeit-tab", "m": 2, "th": "Physik heute", "ti": "Zwei Detektoren", "text": "Die Detektoren sind 3000 km voneinander entfernt. Gravitationswellen laufen mit 300 000 km/s.", "hint": "t = s : v, in Millisekunden.", "lsg": "3000 : 300 000 = 0,01 s = 10 ms. Aus dem gemessenen Unterschied (7 ms) schließt man auf die Richtung.", "typ": "tabelle", "tab": [["", ""], ["größter Zeitunterschied in ms", "?10"]], "gen": [0.2], "fol": {}, "fe": {}},
+{"id": "po-forschung-pk-zone-mc", "m": 2, "th": "Physik heute", "ti": "Bewohnbar?", "text": "Ein Planet liegt in der „bewohnbaren Zone“ seines Sterns. Was heißt das?", "hint": "Nicht zu heiß, nicht zu kalt.", "lsg": "Auch Venus und Mars liegen am Rand der Zone der Sonne und sind unbewohnbar.", "typ": "mc", "opts": ["Dort könnte es flüssiges Wasser geben, mehr nicht.", "Dort wohnt jemand.", "Dort ist die Luft atembar.", "Man kann in einem Jahr hinfliegen."], "fb": ["", "Ob es Leben gibt, weiß man nicht.", "Über die Luft sagt der Abstand nichts.", "Zum nächsten Stern braucht Licht 4 Jahre, eine Sonde Zehntausende."]},
+{"id": "po-forschung-pk-meldung-luecke", "m": 2, "th": "Physik heute", "ti": "Eine gute Meldung", "text": "Seriöse Berichte nennen {{die Quelle|nur Gefühle|geheime Experten}}, erklären, {{wie gemessen wurde|wer reich wird}}, und geben {{Unsicherheiten|Garantien|Rabatte}} an. Ergebnisse sind verlässlicher, wenn {{andere Gruppen|dieselben Leute|Influencer}} sie bestätigt haben.", "hint": "Wer, wie, wie sicher?", "lsg": "Quelle, Messung, Unsicherheiten, andere Gruppen.", "typ": "luecke"},
+{"id": "po-forschung-pk-geld-mc", "m": 2, "th": "Physik heute", "ti": "Grundlagenforschung", "text": "Welches Beispiel zeigt am besten, dass man den Nutzen von Forschung oft nicht vorhersehen kann?", "hint": "Wo kam der Nutzen viel später?", "lsg": "Ohne Korrektur nach Einstein wäre GPS nach einem Tag um Kilometer falsch.", "typ": "mc", "opts": ["Die Relativitätstheorie galt als nutzlos, heute braucht sie jedes Navi.", "Ein Toaster toastet Brot.", "Ein Auto wurde gebaut, um zu fahren.", "Regenschirme schützen vor Regen."], "fb": ["", "Dort war der Nutzen von Anfang an klar.", "Auch das war geplant.", "Auch hier kannte man den Zweck."]}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -17696,7 +17756,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Der Kran darf nicht kippen",
-    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t."
+    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t. Ein breiter Fuß und die Gewichte am Boden gleichen einen Unterschied aus, aber nur bis zu einer Grenze."
    },
    {
     "typ": "aufgaben",
@@ -17735,6 +17795,361 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     "aufgaben": [
      "po-drehmoment-st-tab",
      "po-drehmoment-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-medizin",
+  "m": 8,
+  "v": 1,
+  "titel": "Strahlung in der Medizin",
+  "beschr": "Röntgen, CT, PET und Strahlentherapie verstehen, mit MRT und Ultraschall vergleichen, Nutzen und Risiko abwägen. Etwa 50 Minuten.",
+  "thema": "Strahlung in der Medizin",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Hinter der Bleiwand",
+    "text": "**Beim Röntgen geht die Assistentin jedes Mal hinter eine Wand. Du bleibst liegen. Ist das nicht ungerecht?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Für dich ist die Strahlung ungefährlich, für sie nicht. |\n| B | Du bekommst eine kleine Dosis und hast einen Nutzen. Sie hätte jeden Tag viele Dosen ohne Nutzen. |\n| C | Die Wand schützt das Gerät. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten der Knochen",
+    "text": "**Warum sind Knochen am Röntgenbild weiß?** Verstell die Spannung der Röntgenröhre.\n\n[[Animation poroent]]\n\n[[Klick]]\n\nRöntgenstrahlung wird in jedem Stoff geschwächt. Nach einer bestimmten Dicke ist nur mehr die Hälfte da:\n\n| Stoff | halbiert nach rund |\n| Muskel, Wasser | 3 cm |\n| Knochen | [[+]] 1 cm |\n| Blei | [[+]] 0,1 mm |\n\n[[Klick]]\n\nWie viel kommt durch 9 cm Gewebe?\n\n~ 9 cm = 3 · 3 cm\n~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]] [[+]] ≈ 13 %\n\n[[Klick]]\n\n> Ein **Röntgenbild** ist ein Schattenbild: Wo viel Strahlung ankommt, wird es dunkel. Wo Knochen sie aufhält, bleibt es hell.\n\n| Spannung | Kontrast | Dosis |\n| niedrig | [[+]] groß | [[+]] groß, wenig kommt durch |\n| hoch | [[+]] kleiner | [[+]] kleiner |"
+   },
+   {
+    "typ": "text",
+    "titel": "Scheibe für Scheibe",
+    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\n~ [[10 | 0,02]] [[+]] = 500\n\nEin Bauch-CT hat also so viel Dosis wie\n\n[[Klick]]\n\n500 Lungenröntgen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-medizin-halb-tab",
+     "po-medizin-blei-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Strahler im Körper",
+    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| PET (Positronen-Emissions-Tomografie) | |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Heilen mit Strahlung",
+    "text": "**Strahlung schädigt Zellen. Wie kann man damit heilen?** Vergleiche die Strahlen.\n\n[[Animation puprot]]\n\n[[Klick]]\n\n| Methode | Besonderheit |\n| Bestrahlung aus vielen Richtungen | [[+]] Im Tumor addiert sich die Dosis, daneben bleibt sie klein. |\n| Protonen und Ionen | [[+]] geben die meiste Energie am Ende ab, in Österreich in Wiener Neustadt (MedAustron) |\n| Strahler im Körper | [[+]] Jod-131 sammelt sich in der Schilddrüse |\n\n[[Klick]]\n\n> Tumorzellen teilen sich oft und reparieren Schäden schlechter als gesunde Zellen. Darum bestrahlt man in **vielen kleinen Portionen**: Gesundes Gewebe kann sich dazwischen erholen."
+   },
+   {
+    "typ": "text",
+    "titel": "Bilder ohne ionisierende Strahlung",
+    "text": "**Babys im Bauch röntgt man nicht. Was macht man stattdessen?**\n\n| Methode | arbeitet mit | gut für |\n| Ultra­schall | [[+]] Echo von Schallwellen | [[+]] Schwangerschaft, Herz, Organe |\n| MRT | [[+]] starkes Magnet­feld und Radio­wellen | [[+]] Gehirn, Gelenke, Weichteile |\n\n[[Klick]]\n\nBeim **MRT** richten sich Wasserstoffkerne im Magnetfeld aus. Radiowellen stoßen sie an, und sie senden ein Signal zurück.\n\n[[Klick]]\n\nKeine ionisierende Strahlung. Dafür muss alles Eisen draußen bleiben, und es ist laut."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-medizin-ion-ein",
+     "po-medizin-wahl-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Abwägen",
+    "text": "**„Ich will ein Ganzkörper-CT, zur Sicherheit, obwohl mir nichts fehlt.“** Was würdest du antworten?\n\n| | |\n| Nutzen | [[+]] Vielleicht findet man früh etwas. |\n| Risiko | [[+]] 10 mSv oder mehr; Zufallsbefunde, die harmlos sind, aber Angst und Eingriffe auslösen. |\n| Regel | [[+]] Jede Anwendung braucht einen Nutzen, der größer ist als das Risiko. Und die Dosis soll so klein wie möglich sein. |\n\n[[Klick]]\n\nSchreib eine kurze Antwort, die den Wunsch ernst nimmt und trotzdem ehrlich ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Röntgen­bild | Schattenbild, Knochen schwächen mehr |\n> | CT | viele Aufnahmen, Computer rechnet Schnitte, höhere Dosis |\n> | PET | β⁺-Strahler im Körper, zwei Gammaquanten entgegen­gesetzt |\n> | Strahlen­therapie | Dosis im Tumor groß, daneben klein |\n> | MRT, Ultra­schall | ohne ionisierende Strahlung |\n> | Regel | Nutzen größer als Risiko, Dosis so klein wie möglich |\n\n**Rückblick:** B ist richtig. Bei 20 Aufnahmen am Tag kämen für die Assistentin im Jahr Tausende kleine Dosen zusammen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-medizin-st-zuord",
+     "po-medizin-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-teilchen",
+  "m": 8,
+  "v": 1,
+  "titel": "Quarks, Antimaterie und das CERN",
+  "beschr": "Protonen aus Quarks bauen, Antimaterie verstehen, den größten Beschleuniger der Welt besuchen und fragen, was das bringt. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was ist wirklich unteilbar?",
+    "text": "**Atom heißt „unteilbar“. Dann fand man den Kern, dann Protonen und Neutronen. Geht es noch weiter?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Protonen sind die kleinsten Teilchen. |\n| B | Protonen bestehen aus noch kleineren Teilchen. |\n| C | Man kann immer weiter teilen, ohne Ende. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau ein Proton",
+    "text": "**Aus zwei Sorten Quarks besteht alles, was du angreifen kannst.** Setz drei zusammen.\n\n[[Animation poquark]]\n\n[[Klick]]\n\n| Quark | Ladung |\n| up (u) | +[[2 | 3]] |\n| down (d) | −[[1 | 3]] |\n\n[[Klick]]\n\nWelche drei ergeben die Ladung +1?\n\n~ u + u + d = [[2 | 3]] + [[2 | 3]] − [[1 | 3]] [[+]] = 1\n\nUnd die Ladung 0?\n\n~ u + d + d = [[2 | 3]] − [[1 | 3]] − [[1 | 3]] [[+]] = 0\n\n[[Klick]]\n\n> **Proton** = uud, **Neutron** = udd. Mit dem **Elektron** dazu hat man alle Bausteine der Atome."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum sieht man nie ein einzelnes Quark?",
+    "text": "**Zieht man zwei Magnete auseinander, wird die Kraft kleiner. Bei Quarks ist es anders.**\n\n[[Klick]]\n\nDie **starke Kraft** hält sie zusammen wie ein Gummiband: Sie lässt beim Ziehen nicht nach.\n\n[[Klick]]\n\nZieht man stärker, steckt irgendwann so viel Energie im „Band“, dass\n\n[[Klick]]\n\ndaraus neue Quarks entstehen (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.\n\n[[Klick]]\n\nÜberraschend: Die drei Quarks haben zusammen nur rund 1 % der Masse des Protons. Woher kommt der Rest?\n\n[[Klick]]\n\nAus der Bewegungs- und Bindungsenergie im Inneren. Deine Masse ist also fast nur Energie!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-teilchen-ladung-tab",
+     "po-teilchen-beta-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Jedes Teilchen hat ein Spiegelbild",
+    "text": "**Antimaterie klingt nach Film. In der Klinik verwendet man sie jeden Tag.**\n\n| Teilchen | Anti­teilchen |\n| Elektron, −1 | [[+]] Positron, +1 |\n| Proton, +1 | [[+]] Antiproton, −1 |\n\n[[Klick]]\n\nTreffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wird Energie.\n\n[[Klick]]\n\n1 g Antimaterie und 1 g Materie:\n\n~ m = 0,002 kg\n~ E = m · c² [[+]] = 0,002 · 9 · 10¹⁶ J [[+]] = 1,8 · 10¹⁴ J\n\nDas entspricht rund 50 Millionen kWh. Gefährlich?\n\n[[Klick]]\n\nAlle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm."
+   },
+   {
+    "typ": "text",
+    "titel": "Das größte Mikroskop der Welt",
+    "text": "**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?\n\n[[Animation puring]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Magnete halten Protonen im Kreis, elektrische Felder beschleu­nigen sie. |\n| 2 | [[+]] Zwei Strahlen stoßen fast mit Licht­geschwin­digkeit zusammen. |\n| 3 | [[+]] Aus der Energie entstehen neue Teilchen. |\n| 4 | [[+]] Detektoren, groß wie Häuser, messen die Spuren. |\n\n[[Klick]]\n\nWarum ein so großer Ring?\n\n[[Klick]]\n\nJe größer der Ring, desto sanfter die Kurve. Mehr Energie heißt außerdem kleinere Wellenlänge, und damit sieht man feinere Strukturen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-teilchen-wer-zuord",
+     "po-teilchen-neutrino-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was bringt das?",
+    "text": "**Österreich zahlt jedes Jahr Millionen Euro an das CERN. 2009 wollte der Wissenschaftsminister aussteigen, nach Protesten blieb Österreich doch dabei.** War das richtig?\n\n| dafür | dagegen |\n| [[+]] Wissen, woraus die Welt besteht | [[+]] kein direkter Nutzen im Alltag |\n| [[+]] das World Wide Web wurde 1989 am CERN erfunden | [[+]] Geld fehlt anderswo, etwa in der Medizin |\n| [[+]] Beschleu­niger und Detektoren für die Krebstherapie | [[+]] hoher Stromverbrauch |\n| [[+]] Ausbildung junger Forscherinnen und Forscher | |\n\n[[Klick]]\n\nSchreib als Abgeordnete oder Abgeordneter ein Statement von vier Sätzen. Verwende mindestens ein Gegenargument und entkräfte es."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Quarks | u (+2/3) und d (−1/3) |\n> | Proton, Neutron | uud, udd |\n> | starke Kraft | hält Quarks zusammen, lässt beim Ziehen nicht nach |\n> | Anti­teilchen | gleiche Masse, entgegengesetzte Ladung |\n> | Zerstrahlung | Masse wird Energie, E = m · c² |\n> | Beschleu­niger | Energie wird zu neuen Teilchen |\n\n**Rückblick:** Nach heutigem Wissen ist B richtig. Ob Quarks selbst aus etwas bestehen?\n\n[[Klick]]\n\nMan hat bisher nichts gefunden. Ausschließen kann man es nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-teilchen-st-luecke",
+     "po-teilchen-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-standardmodell",
+  "m": 8,
+  "v": 1,
+  "titel": "Das Standardmodell der Teilchenphysik",
+  "beschr": "Zwölf Bausteine in drei Familien, Kräfte durch Austausch, Higgs, und was noch niemand erklären kann. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Baukasten der Welt",
+    "text": "**Die Chemie hat über hundert Elemente. Wie viele Arten von Bausteinen kennt die Teilchenphysik?** Schätz!\n\n| | |\n| A | drei |\n| B | zwölf, dazu einige Kraftteilchen |\n| C | mehrere Hundert |\n\n[[Klick]]\n\n[[Bild po-standard]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Familien",
+    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| | 1. Familie | 2. Familie | 3. Familie |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| geladenes Lepton | Elektron | Myon | Tau |\n| Neutrino | [[+]] Elektron-Neutrino | [[+]] Myon-Neutrino | [[+]] Tau-Neutrino |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte durch Austausch",
+    "text": "**Zwei Kinder auf Skateboards werfen einander einen schweren Ball zu. Was passiert?**\n\n[[Klick]]\n\nSie rollen auseinander. Der Ball überträgt eine Kraft.\n\n[[Klick]]\n\nIn der Teilchenphysik übertragen **Austauschteilchen** die Kräfte:\n\n| Wechsel­wirkung | Austauschteilchen | Beispiel |\n| stark | Gluon | [[+]] hält Quarks und Kerne zusammen |\n| elektro­magnetisch | Photon | [[+]] Atome, Licht, Chemie |\n| schwach | W und Z | [[+]] Betazerfall, Fusion in der Sonne |\n| Gravi­tation | (Graviton, nie gefunden) | [[+]] Planeten, Galaxien |\n\n[[Klick]]\n\nDer Ballvergleich erklärt Abstoßung. Was erklärt er schlecht?\n\n[[Klick]]\n\nDie Anziehung. Jedes Bild hat Grenzen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-standardmodell-kraft-zuord",
+     "po-standardmodell-art-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Energie wird zu Masse",
+    "text": "**Zwei Elektronen stoßen zusammen, heraus kommt etwas 200-mal so Schweres. Wie geht das?** Erhöhe die Energie.\n\n[[Animation pocrash]]\n\n[[Klick]]\n\n| Energie | kann entstehen |\n| 0,3 GeV | [[+]] Myon und Antimyon |\n| 92 GeV | [[+]] Z-Teilchen |\n| 250 GeV | [[+]] Higgs-Teilchen (zusammen mit einem Z) |\n| 350 GeV | [[+]] top und Antitop |\n\n[[Klick]]\n\n> Aus Bewegungsenergie kann Masse werden: E = m · c². Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.\n\n[[Klick]]\n\nWarum entsteht nie ein einzelnes Myon, sondern immer ein Paar?\n\n[[Klick]]\n\nDie Ladung muss erhalten bleiben. Vorher war sie −1 + 1 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Higgs-Teilchen",
+    "text": "**1964 vorhergesagt, 2012 gefunden. Warum war es so wichtig?**\n\n[[Klick]]\n\nDas **Higgs-Feld** erfüllt den ganzen Raum. Teilchen, die es spüren, haben Masse.\n\n[[Klick]]\n\nWie jemand, der durch tiefen Schnee geht: Wer stark einsinkt, ist träge. Das Photon spürt es nicht und hat keine Masse.\n\n[[Klick]]\n\n| | |\n| 1964 | Peter Higgs, François Englert und andere sagen es voraus. |\n| 2012 | [[+]] Am LHC wird ein Teilchen mit 125 GeV entdeckt. |\n| 2013 | [[+]] Nobelpreis für Higgs und Englert |\n\nWie lange lebt es?\n\n[[Klick]]\n\nRund 10⁻²² Sekunden. Man sieht nur, was von ihm übrig bleibt, und erkennt es an der Summe der Energien."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-standardmodell-masse-tab",
+     "po-standardmodell-erhalt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was das Modell nicht kann",
+    "text": "**Das Standardmodell hat jeden Test bestanden. Trotzdem ist es nicht fertig.**\n\n| offene Frage | |\n| Gravi­tation | [[+]] kommt im Modell gar nicht vor |\n| dunkle Materie | [[+]] kein bekanntes Teilchen passt |\n| Warum gibt es mehr Materie als Antimaterie? | [[+]] bisher nicht erklärt |\n| Masse der Neutrinos | [[+]] im ursprünglichen Modell null, gemessen nicht null |\n| Warum genau drei Familien? | [[+]] unbekannt |\n\n[[Klick]]\n\n**Zum Diskutieren:** Ist eine Theorie, die nicht alles erklärt, falsch? Vergleiche mit Newtons Gesetzen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Bausteine | 6 Quarks, 6 Leptonen, in 3 Familien |\n> | normale Materie | nur u, d, Elektron |\n> | Kräfte | stark (Gluon), elektro­magnetisch (Photon), schwach (W, Z) |\n> | Higgs | gibt Teilchen Masse, entdeckt 2012 |\n> | E = m · c² | aus Energie entstehen Paare von Teilchen |\n> | offen | Gravi­tation, dunkle Materie, Antimaterie |\n\n**Rückblick:** B ist richtig, dazu kommen zu jedem Baustein das Antiteilchen und das Higgs."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-standardmodell-st-luecke",
+     "po-standardmodell-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-urknall",
+  "m": 8,
+  "v": 1,
+  "titel": "Der Urknall und die Geschichte des Weltalls",
+  "beschr": "Galaxien vermessen, das Alter des Weltalls selbst berechnen, drei Belege für den Urknall und was noch unbekannt ist. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wo war der Urknall?",
+    "text": "**„Der Urknall war eine Explosion irgendwo im leeren Weltall.“ Stimmt das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Ja, und man kann den Ort noch finden. |\n| B | Nein, der Raum selbst hat sich ausgedehnt. Es war überall. |\n| C | Ja, aber der Ort ist von uns zu weit weg. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Teig geht auf",
+    "text": "**Jede Rosine sieht alle anderen davonlaufen. Welche ist die Mitte?**\n\n[[Animation hefeteig]]\n\n[[Klick]]\n\n| | |\n| Welche Rosine entfernt sich schneller? | [[+]] die weiter entfernte |\n| Bewegen sich die Rosinen durch den Teig? | [[+]] nein, der Teig dehnt sich |\n| Gibt es eine Mitte? | [[+]] Jede Rosine sieht dasselbe. |\n\nWo hinkt der Vergleich?\n\n[[Klick]]\n\nDer Teig hat einen Rand und dehnt sich in die Küche aus. Das Weltall dehnt sich nicht in etwas hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Galaxien",
+    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | km/s |\n> | H | rund 21 km/s je Million Lichtjahre | |\n> | d | Entfer­nung | Mio. Lichtjahre |\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-urknall-hub-tab",
+     "po-urknall-mitte-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Den Film zurückspulen",
+    "text": "**Wenn heute alles auseinanderläuft, war früher alles näher beisammen. Wann war der Anfang?**\n\n[[Klick]]\n\nEine Galaxie ist 1 Million Lichtjahre entfernt und läuft mit 21 km/s davon. Licht braucht für diese Strecke 1 Million Jahre, es ist aber viel schneller:\n\n~ [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000\n\nDie Galaxie brauchte also 14 000-mal so lang wie das Licht:\n\n~ t ≈ 14 000 · 1 Mio. Jahre [[+]] = 14 Milliarden Jahre\n\n[[Klick]]\n\nGenaue Messungen ergeben **13,8 Milliarden Jahre**. So einfach gerechnet passt es erstaunlich gut.\n\n[[Klick]]\n\nDie Ausdehnung war nicht immer gleich schnell, die Effekte gleichen sich zufällig fast aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Beweisstücke",
+    "text": "**Niemand war dabei. Warum sind sich die Forschenden trotzdem so sicher?**\n\n| Spur | |\n| Galaxien­flucht | [[+]] Der Raum dehnt sich aus. |\n| Hinter­grund­strahlung | [[+]] Aus allen Richtungen kommt Mikrowellenstrahlung mit 2,7 K, das „Nachglühen“ aus der Zeit 380 000 Jahre nach dem Anfang. |\n| Wasser­stoff und Helium | [[+]] Überall rund 75 % Wasser­stoff und 25 % Helium, genau wie für die ersten Minuten berechnet. |\n\n[[Klick]]\n\nDie Hintergrundstrahlung wurde 1965 durch **Zufall** entdeckt: Penzias und Wilson hielten das Rauschen in ihrer Antenne zuerst für die Folge von Taubendreck."
+   },
+   {
+    "typ": "text",
+    "titel": "13,8 Milliarden Jahre in einer Minute",
+    "text": "**Was kam zuerst: Atome, Sterne oder Licht, das frei fliegen kann?** Reise durch die Zeit.\n\n[[Animation pozeit]]\n\n[[Klick]]\n\n| Zeit | Was geschah |\n| rund 1 Hunderttausendstel Sekunde | [[+]] Quarks verbinden sich zu Protonen und Neutronen |\n| 3 Minuten | [[+]] die ersten Heliumkerne |\n| 380 000 Jahre | [[+]] Atome entstehen, das Weltall wird durchsichtig |\n| rund 200 Mio. Jahre | [[+]] die ersten Sterne |\n| 9,2 Mrd. Jahre | [[+]] Sonne und Erde |\n| 13,8 Mrd. Jahre | [[+]] heute |\n\n[[Klick]]\n\nKohlenstoff, Sauerstoff und Eisen entstanden erst später im Inneren von Sternen.\n\n[[Klick]]\n\nDu bestehst also zum Teil aus Sternenstaub."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-urknall-kalender-tab",
+     "po-urknall-blick-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was wir nicht wissen",
+    "text": "**95 % des Weltalls sind unbekannt.**\n\n[[Bild po-inhalt]]\n\n| | Warum glaubt man daran? |\n| dunkle Materie | [[+]] Galaxien drehen sich so schnell, dass sie ohne zusätzliche Masse auseinanderfliegen würden. |\n| dunkle Energie | [[+]] Die Ausdehnung wird schneller statt langsamer. |\n\n[[Klick]]\n\n**Was war vor dem Urknall?**\n\n[[Klick]]\n\nEhrliche Antwort: Das weiß niemand. Vielleicht hat die Frage keinen Sinn, weil auch die Zeit damals begann.\n\n**Diskutiert:** Kann jemand an einen Schöpfer glauben und den Urknall für richtig halten? Georges Lemaître, der die Idee hatte, war katholischer Priester und Physiker."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Ausdehnung | Der Raum dehnt sich, es gibt keine Mitte. |\n> | Hubble-Lemaître | v = H · d |\n> | Alter | 13,8 Milliarden Jahre |\n> | Belege | Galaxien­flucht, Hinter­grund­strahlung (2,7 K), 75 % H und 25 % He |\n> | Inhalt | 5 % normale Materie, 27 % dunkle Materie, 68 % dunkle Energie |\n\n**Rückblick:** B ist richtig. Auch dort, wo du gerade sitzt, war der Urknall."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-urknall-st-zuord",
+     "po-urknall-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-forschung",
+  "m": 8,
+  "v": 1,
+  "titel": "Physik heute: aktuelle Forschung",
+  "beschr": "Fremde Planeten, zitternder Raum, Quanten aus Österreich und Fusion, und wie man Forschungsmeldungen prüft. Etwa 50 Minuten.",
+  "thema": "Physik heute",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Alles schon entdeckt?",
+    "text": "**1874 fragte ein Schüler namens Max Planck einen Professor, ob er Physik studieren soll. Der riet ab: Es sei fast alles erforscht.** Was wäre heute der richtige Rat?\n\n| | |\n| A | Der Professor hätte heute recht. |\n| B | Es gibt mehr offene Fragen denn je. |\n| C | Nur die Technik macht noch Fortschritte. |\n\n[[Klick]]\n\nPlanck studierte trotzdem.\n\n[[Klick]]\n\n26 Jahre später begründete er die Quantenphysik."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: fremde Planeten",
+    "text": "**Einen Planeten bei einem anderen Stern sieht man nicht. Wie findet man ihn trotzdem?** Lass Planeten verschiedener Größe vorbeiziehen.\n\n[[Animation potransit]]\n\n[[Klick]]\n\n| Planet | Stern wird dunkler um |\n| wie Jupiter (1/10 des Sterns) | [[+]] 1 % |\n| halb so groß | [[+]] 0,25 % |\n| wie die Erde (1/100 des Sterns) | [[+]] 0,01 % |\n\nWarum nur ein Viertel bei halbem Durchmesser?\n\n[[Klick]]\n\nEs kommt auf die verdeckte **Fläche** an: 0,5 · 0,5 = 0,25.\n\n[[Klick]]\n\n> **Transitmethode:** Zieht ein Planet vor seinem Stern vorbei, wird der Stern regelmäßig ein wenig dunkler.\n\nDer erste Planet bei einem sonnenähnlichen Stern wurde 1995 gefunden. Heute kennt man über **6000**. Auf einigen sucht das James-Webb-Teleskop nach Wasserdampf und anderen Gasen in der Atmosphäre."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-forschung-transit-tab",
+     "po-forschung-dreimal-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wellen im Raum",
+    "text": "**2015 zitterten zwei Detektoren in den USA für eine Fünftelsekunde. Was war geschehen?**\n\n[[Bild po-ligo]]\n\n[[Klick]]\n\n| | |\n| Ursache | [[+]] Vor 1,3 Milliarden Jahren verschmolzen zwei Schwarze Löcher. |\n| Wirkung | [[+]] Gravita­tions­wellen: Der Raum selbst wird gestreckt und gestaucht. |\n| gemessen | [[+]] 4 km lange Arme änderten ihre Länge um weniger als ein Hundertstel eines Protons. |\n| vorhergesagt | [[+]] von Albert Einstein, rund 100 Jahre vorher |\n\n[[Klick]]\n\nWarum zwei Detektoren, 3000 km voneinander entfernt?\n\n[[Klick]]\n\nEin Lastwagen erschüttert nur einen. Eine Welle aus dem All trifft beide, mit wenigen Millisekunden Abstand."
+   },
+   {
+    "typ": "text",
+    "titel": "Quanten aus Österreich",
+    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Anwendung | Idee | Stand |\n| Quantenkryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| Quanten­computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, noch fehleranfällig |\n| Quantensensoren | [[+]] extrem genaue Uhren und Magnetfeldmesser | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sonne auf die Erde holen",
+    "text": "**Dezember 2022, Kalifornien: Erstmals lieferte eine Kernfusion mehr Energie, als die Laser hineingesteckt hatten. Problem gelöst?**\n\n| | Energie |\n| Laserlicht auf die Kapsel | 2 MJ |\n| durch Fusion frei geworden | [[+]] 3 MJ |\n| Strom für die Laser | [[+]] rund 300 MJ |\n\n[[Klick]]\n\nWie viel Prozent des Stroms kamen zurück?\n\n~ [[3 | 300]] [[+]] = 0,01 = 1 %\n\n[[Klick]]\n\nBeide Aussagen sind richtig: „Durchbruch!“ und „Noch weit vom Kraftwerk entfernt.“ Welche würdest du als Schlagzeile nehmen, und warum?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-forschung-stand-ein",
+     "po-forschung-werbung-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung oder Unsinn?",
+    "text": "**Jeden Tag gibt es neue Meldungen. Welche kannst du ernst nehmen?**\n\n[[Animation pumeldung]]\n\n[[Klick]]\n\n**Euer Auftrag:** Sucht zu zweit eine aktuelle Meldung aus der Physik (ORF Science, Universität Linz, CERN, ESA). Macht einen Steckbrief:\n\n| | |\n| Was ist neu? | in zwei Sätzen |\n| Wer hat es herausgefunden, und wo steht es? | Fachzeitschrift, Institut |\n| Wie wurde gemessen? | |\n| Was ist noch unsicher? | |\n| Wofür könnte es gut sein? | |\n\nStellt ihn in zwei Minuten vor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Gebiet | Idee |\n> | Exoplaneten | Stern wird beim Vorbeiziehen etwas dunkler |\n> | Gravita­tions­wellen | Raum wird gestreckt und gestaucht, seit 2015 messbar |\n> | Quantentechnik | Verschränkung und Überlagerung nutzen |\n> | Kernfusion | 2022 erstmals mehr als Laserenergie, noch kein Kraftwerk |\n> | gute Quelle | sagt, wer, wie und wie unsicher |\n\n**Rückblick:** B ist richtig. Welche offene Frage würdest **du** gerne beantworten?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-forschung-st-zuord",
+     "po-forschung-st-mc"
     ]
    }
   ]
@@ -20049,6 +20464,86 @@ const PK_VORLAGEN=/*PAKETE*/[
    "po-drehmoment-pk-vogel-mc",
    "po-drehmoment-pk-tuer-mc",
    "po-drehmoment-pk-teile-zuord"
+  ]
+ },
+ {
+  "id": "pk-po-medizin",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Strahlung in der Medizin",
+  "thema": "Strahlung in der Medizin",
+  "beschr": "Passt zum Lernpfad „Strahlung in der Medizin“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-medizin-pk-tc-tab",
+   "po-medizin-pk-kontrast-mc",
+   "po-medizin-pk-dosis-tab",
+   "po-medizin-pk-pet-luecke",
+   "po-medizin-pk-mrt-mc",
+   "po-medizin-pk-portion-mc"
+  ]
+ },
+ {
+  "id": "pk-po-teilchen",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Quarks, Antimaterie und das CERN",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Quarks, Antimaterie und das CERN“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-teilchen-pk-bau-ein",
+   "po-teilchen-pk-zaehl-tab",
+   "po-teilchen-pk-rund-mc",
+   "po-teilchen-pk-spur-mc",
+   "po-teilchen-pk-welt-mc",
+   "po-teilchen-pk-groesse-zuord"
+  ]
+ },
+ {
+  "id": "pk-po-standardmodell",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Das Standardmodell der Teilchenphysik",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Das Standardmodell der Teilchenphysik“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-standardmodell-pk-ladung-tab",
+   "po-standardmodell-pk-alltag-mc",
+   "po-standardmodell-pk-hist-zuord",
+   "po-standardmodell-pk-schnee-mc",
+   "po-standardmodell-pk-gev-tab",
+   "po-standardmodell-pk-funde-mc"
+  ]
+ },
+ {
+  "id": "pk-po-urknall",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Der Urknall und die Geschichte des Weltalls",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Der Urknall und die Geschichte des Weltalls“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-urknall-pk-v",
+   "po-urknall-pk-rot-mc",
+   "po-urknall-pk-zeit-luecke",
+   "po-urknall-pk-tv-mc",
+   "po-urknall-pk-teile-tab",
+   "po-urknall-pk-theorie-mc"
+  ]
+ },
+ {
+  "id": "pk-po-forschung",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Physik heute: aktuelle Forschung",
+  "thema": "Physik heute",
+  "beschr": "Passt zum Lernpfad „Physik heute: aktuelle Forschung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-forschung-pk-bilanz-tab",
+   "po-forschung-pk-signal-mc",
+   "po-forschung-pk-laufzeit-tab",
+   "po-forschung-pk-zone-mc",
+   "po-forschung-pk-meldung-luecke",
+   "po-forschung-pk-geld-mc"
   ]
  }
 ]/*PAKETE*/;
@@ -33281,12 +33776,12 @@ ANIM.pozelle={unter:'Zwei Metalle in einer leitenden Lösung. Blau: Elektronen i
   const N=[['Magnesium',2.7,'#dfe3e6'],['Zink',1.1,'#a9b4bd'],['Eisen',.8,'#7f8c8d'],['Kupfer',0,'#ca6f1e']];
   puWerk(box,{h:250,S:{a:1,t:0},start:'▶ Verbinden',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.t=0}]),akt:1,tick(S,dt){S.t+=dt},mal(S){const n=N[S.a],an=S.t>0,I=n[1]>0&&an,f=Math.min(1,S.t/25);let s=phRe(60,122,200,112,'#d4efdf')+puPa('M58 92 V236 H262 V92',0,'#333',4);const d=22-(I?10*f*(n[1]>2?1:.6):0);s+=phRe(110-d/2,84,d,128,n[2],' stroke="#333" stroke-width="1.6"')+phRe(210-11-(I?3*f:0),84,22+(I?6*f:0),128,'#ca6f1e',' stroke="#333" stroke-width="1.6"');
       s+=poL([110,84],[110,46],[138,46])+poL([182,46],[210,46],[210,84])+puSzM(160,46,'V',PU_U);if(I){const P=[[110,84],[110,46],[210,46],[210,84]],D=[38,100,38],L=176;for(let k=0;k<9;k++){let a=((k/9+S.t*.07*Math.sqrt(n[1]))%1)*L,i=0;while(a>D[i]){a-=D[i];i++}const q=a/D[i],x=P[i][0]+(P[i+1][0]-P[i][0])*q,y=P[i][1]+(P[i+1][1]-P[i][1])*q;if(Math.abs(x-160)>23||y>46)s+=puKr(x,y,4.4,PU_I,'#fff',1)}for(let k=0;k<4;k++){const z=(S.t*.13+k/4)%1;s+=puKr(122+z*26,140+k*18,6,'#e57368','#7b241c',1)+puTx(122+z*26,144+k*18,'+',{s:11,c:'#fff'})}for(let k=0;k<3;k++){const z=(S.t*.13+k/3)%1;s+=puKr(168+z*26,150+k*20,6,'#e59866','#6e2c00',1)+puTx(168+z*26,154+k*20,'+',{s:11,c:'#fff'})}}
-      s+=puTx(54,106,n[0],{s:14,a:'end'}).replace('x="54.0"','x="92.0"')+puTx(230,106,'Kupfer',{s:14,a:'start'})+(n[1]>0?puTx(92,76,'−',{s:22,c:PU_I})+puTx(228,76,'+',{s:20,c:PU_Q}):'')+puTx(300,170,abZ(n[1],1)+' V',{s:22,c:PU_U})+puTx(300,190,'Spannung',{s:13,b:0});return[s,`${n[0]} und Kupfer: ${abZ(n[1],1)} Volt`]},
+      s+=puTx(94,86,n[0],{s:14,a:'end'})+puTx(226,86,'Kupfer',{s:14,a:'start'})+(n[1]>0?puTx(88,66,'−',{s:22,c:PU_I})+puTx(232,66,'+',{s:20,c:PU_Q}):'')+puTx(300,170,abZ(n[1],1)+' V',{s:22,c:PU_U})+puTx(300,190,'Spannung',{s:13,b:0});return[s,`${n[0]} und Kupfer: ${abZ(n[1],1)} Volt`]},
     text(S){const n=N[S.a];return n[1]===0?['Zweimal dasselbe Metall: keine Spannung','Man braucht zwei verschiedene.']:!S.t?[`${n[0]} und Kupfer: ${abZ(n[1],1)} V`,'Verbinde sie und beobachte das linke Metall.']:[`${n[0]} löst sich auf und gibt Elektronen ab`,'Ist es verbraucht, ist die Batterie leer.']}})}};
 BILDER['po-dichte']={alt:'Balken Energie je Kilogramm: Blei-Akku 35, Lithium-Ionen-Akku 250, Müsliriegel 4700, Benzin 12000 Wattstunden.',w:420,h:150,mw:460,svg(){return[['Blei-Akku',35,'#7f8c8d'],['Lithium-Akku',250,'#2e86c1'],['Müsliriegel',4700,'#c8965a'],['Benzin',12000,'#b9770e']].map(([t,p,c],i)=>puTx(112,24+i*34,t,{s:13.5,a:'end',b:0})+phRe(118,9+i*34,Math.max(1.5,p*.0175),21,c,' rx="2"')+puTx(124+p*.0175,24+i*34,String(p).replace(/(\d)(\d{3})$/,'$1 $2')+' Wh',{s:14,a:'start'})).join('')}};
 BILDER['po-schluessel']={alt:'Schraubenschlüssel mit Kraft 200 N in 0,2 m Abstand, darunter mit Rohr verlängert, Kraft 200 N in 0,6 m Abstand.',w:420,h:210,mw:460,dneben:true,svg(){const Z=(y,L,t,rohr)=>{const x=46;return puPa(`M${x-22} ${y-14} L${x-6} ${y-24} H${x+12} L${x+22} ${y-8} H${x+(rohr?130:L)} V${y+8} H${x+22} L${x+12} ${y+24} H${x-6} L${x-22} ${y+14} L${x-10} ${y+12} H${x+6} V${y-12} H${x-10} Z`,'#aab7b8','#333',2)+puPo([0,1,2,3,4,5].map(i=>[x-3+12*Math.cos(i*Math.PI/3),y+12*Math.sin(i*Math.PI/3)]),'#7f8c8d','#333',2)+(rohr?phRe(x+84,y-11,L-84,22,'#d68910',' rx="3" stroke="#6e4b00" stroke-width="2"'):'')+phPf(x+L-10,y-54,x+L-10,y-12,PU_G,5)+puTx(x+L-(rohr?20:0),y-38,'200 N',{s:14.5,a:rohr?'end':'start',c:PU_G})+phPf(x+40,y+34,x+L-10,y+34,PU_U,2.4)+phPf(x+40,y+34,x-3,y+34,PU_U,2.4)+puTx(x+(L-10)/2,y+50,t,{s:14.5,c:PU_U})};return Z(54,116,'0,2 m',0)+Z(152,336,'0,6 m',1)}};
-ANIM.pokran={unter:'1 t hat eine Gewichtskraft von rund 10 kN. Das Gegengewicht hängt 10 m links vom Turm. Der breite Fuß gleicht höchstens 200 kN·m Unterschied aus.',foto:{sl:[.14,.9],neben:true,t:'Dieselbe Last außen hat ein viel größeres Drehmoment als innen.'},init(box){
-  puWerk(box,{h:262,S:{m:2,r:10,g:6},reg:[['m','Last',1,8,1,v=>v+' t'],['r','Abstand',5,40,5,v=>v+' m'],['g','Gegengewicht',2,10,1,v=>v+' t']],mal(S){const a=S.g*10*10,b=S.m*10*S.r,d=b-a,ok=Math.abs(d)<=200,w=ok?d/200*1.2:Math.sign(d)*11,x=112,yb=222,k=5.4;S.d=d;S.ok=ok;let g=phRe(x-6,70,12,yb-78,'#f4d03f',' stroke="#7d6608" stroke-width="1.8"')+Array.from({length:9},(_,i)=>svgL(x-6,76+i*15,x+6,90+i*15,'#7d6608',1.6)).join('')+phRe(x-22,yb-10,44,10,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x-10*k-10,70,x+41*k,70,'#d4ac0d',7)+svgL(x-10*k-10,70,x+41*k,70,'#7d6608',1)+svgL(x,44,x-10*k,68,'#555',1.8)+svgL(x,44,x+26*k,68,'#555',1.8)+svgL(x,44,x,70,'#7d6608',5)+phRe(x-10*k-13,70,26,10+S.g*3.2,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x+S.r*k,72,x+S.r*k,132,'#333',1.8)+phRe(x+S.r*k-9-S.m,132,18+2*S.m,12+S.m*2.4,'#c0392b',' stroke="#333" stroke-width="1.6"');
+ANIM.pokran={unter:'1 t hat eine Gewichtskraft von rund 10 kN. Das Gegengewicht hängt 10 m links vom Turm. Der breite Fuß gleicht höchstens 400 kN·m Unterschied aus.',foto:{sl:[.14,.9],neben:true,t:'Dieselbe Last außen hat ein viel größeres Drehmoment als innen.'},init(box){
+  puWerk(box,{h:262,S:{m:2,r:20,g:4},reg:[['m','Last',1,8,1,v=>v+' t'],['r','Abstand',5,40,5,v=>v+' m'],['g','Gegengewicht',2,10,1,v=>v+' t']],mal(S){const a=S.g*10*10,b=S.m*10*S.r,d=b-a,ok=Math.abs(d)<=400,w=ok?d/400*1.2:Math.sign(d)*11,x=112,yb=222,k=5.4;S.d=d;S.ok=ok;let g=phRe(x-6,70,12,yb-78,'#f4d03f',' stroke="#7d6608" stroke-width="1.8"')+Array.from({length:9},(_,i)=>svgL(x-6,76+i*15,x+6,90+i*15,'#7d6608',1.6)).join('')+phRe(x-22,yb-10,44,10,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x-10*k-10,70,x+41*k,70,'#d4ac0d',7)+svgL(x-10*k-10,70,x+41*k,70,'#7d6608',1)+svgL(x,44,x-10*k,68,'#555',1.8)+svgL(x,44,x+26*k,68,'#555',1.8)+svgL(x,44,x,70,'#7d6608',5)+phRe(x-10*k-13,70,26,10+S.g*3.2,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x+S.r*k,72,x+S.r*k,132,'#333',1.8)+phRe(x+S.r*k-9-S.m,132,18+2*S.m,12+S.m*2.4,'#c0392b',' stroke="#333" stroke-width="1.6"');
       let s=phRe(0,yb,360,12,'#a1887f')+`<g transform="rotate(${f1(w)} ${ok?x:x+Math.sign(w)*22} ${yb})">${g}</g>`;s+=puTx(8,252,`links ${a} kN·m`,{s:14.5,a:'start',c:PU_I})+puTx(352,252,`rechts ${b} kN·m`,{s:14.5,a:'end',c:PU_Q});return[s,`Drehmoment links ${a}, rechts ${b} Kilonewtonmeter. ${ok?'Der Kran steht.':'Der Kran kippt!'}`]},
     text(S){return S.ok?S.d===0?['Genau im Gleichgewicht','Beide Drehmomente sind gleich groß.']:['Der Kran steht','Wie weit außen darf die Last höchstens hängen?']:[S.d>0?'Der Kran kippt zur Last!':'Der Kran kippt zum Gegengewicht!',S.d>0?'Last weiter nach innen, kleiner machen oder mehr Gegengewicht.':'Weniger Gegengewicht oder mehr Last.']}})}};
 ANIM.pokipp={unter:'Bus von hinten auf einer Kipp-Prüfbank. Roter Punkt: Schwerpunkt. Strichliert: das Lot.',foto:{k:['alle oben'],sl:[.6],neben:true,t:'Trifft das Lot die Standfläche nicht mehr, kippt der Bus.'},init(box){
@@ -33296,6 +33791,41 @@ ANIM.pokipp={unter:'Bus von hinten auf einer Kipp-Prüfbank. Roter Punkt: Schwer
       const mx=px,ux=Math.cos(w),uy=-Math.sin(w),cx=mx+b*ux,cy=py+b*uy;const sx=cx-h*Math.sin(w),sy=cy-h*Math.cos(w);let s=puPo([[px-22,py+3],[px+250*Math.cos(w)*.8,py+3],[px+200*Math.cos(w),py+3-200*Math.sin(w)]],'#d5dbe2','#7f8c8d',1.6)+phRe(0,py+3,360,8,'#a1887f');
       s+=um?`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(-S.w-26)}) translate(${b} 0)">${g}</g>`:`<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(-S.w)})">${g}</g>`+svgL(sx,sy,sx,py+6,PU_Q,2.4,'6 5')+puKr(sx,py+4,4,PU_Q);s=phAnz(212,140,'Neigung',S.w+'°','',PU_I)+s;return[s,`${H[S.a][0]}, ${S.w} Grad: ${um?'kippt':'steht'}`]},
     text(S){return S.um?['Umgekippt!','Das Lot traf die Standfläche nicht mehr.']:S.w===0?['Das Lot trifft die Mitte','Neige den Bus.']:['Er steht noch','Wie weit ist das Lot vom unteren Rad entfernt?']}})}};
+
+/* ---------- AHS-Oberstufe, 8. Klasse: Medizin, Teilchen, Weltall, Forschung ---------- */
+ANIM.poroent={unter:'Röntgenbild einer Hand: Strahlen gehen durch rund 3 cm Gewebe, in der Mitte dazu 1,5 cm Knochen. Vereinfachtes Modell.',foto:{sl:[.35],neben:true,t:'Durch den Knochen kommt weniger Strahlung, dort bleibt das Bild hell.'},init(box){
+  puWerk(box,{h:246,S:{u:70,t:0},start:'▶ Strahlen',reg:[['u','Spannung',40,120,10,v=>v+' kV']],tick(S,dt){S.t+=dt},mal(S){const f=Math.pow((120-S.u)/80,1.5),mw=.17+.13*f,mb=.4+.75*f,W=Math.exp(-3*mw),K=Math.exp(-1.5*mw-1.5*mb);S.W=W;S.K=K;let s=phRe(70,28,60,20,'#566573',' rx="6" stroke="#333" stroke-width="1.6"')+puTx(100,43,'Röhre',{s:13,c:'#fff'});
+      s+=phRe(24,104,152,44,'#f5cba7',' rx="20" stroke="#a04000" stroke-width="1.6"')+phRe(71,113,58,26,'#fdfefe',' rx="9" stroke="#7f8c8d" stroke-width="1.6"')+puTx(100,131,'Knochen',{s:12})+puTx(47.5,131,'Gewebe',{s:12,b:0});for(let i=0;i<7;i++){const x=34+i*22,k=x>70&&x<130,T=k?K:W;s+=svgL(100+(x-100)*.3,50,x,104,'#8e44ad',2.6)+`<g opacity="${f1(.12+T*.88)}">${phPf(x,150,x,192,'#8e44ad',2.6)}</g>`;if(S.t){const z=(S.t*.9+i*.13)%1;s+=z<.55?puKr(100+(x-100)*(.3+.7*z/.55),50+54*z/.55,3.4,'#8e44ad'):phRn(i+Math.floor(S.t*.9+i*.13)*7)<T?puKr(x,150+42*(z-.55)/.45,3.4,'#8e44ad'):''}}
+      const g=T=>{const v=Math.round(250-T*260);return`rgb(${Math.max(10,v)},${Math.max(10,v)},${Math.max(14,v)})`};s+=phRe(24,196,152,22,g(W),' stroke="#333" stroke-width="1.6"')+phRe(71,196,58,22,g(K))+puTx(100,236,'Bild: viel Strahlung = dunkel',{s:12.5,b:0});
+      const B=(y,t,T,c)=>puTx(204,y,t,{s:14,a:'start'})+phRe(204,y+7,140,16,'#eef1f4')+phRe(204,y+7,140*T,16,c)+puTx(344,y,Math.round(T*100)+' %',{s:14,a:'end',c});s+=puTx(204,62,'Es kommen durch:',{s:13.5,a:'start',b:0})+B(88,'Gewebe',W,'#8e44ad')+B(132,'mit Knochen',K,'#5b2c6f')+puTx(204,184,'Kontrast: '+(W-K>.3?'groß':W-K>.25?'mittel':'kleiner'),{s:14.5,a:'start'})+puTx(204,206,'Dosis: '+(S.u<60?'groß':S.u<90?'mittel':'klein'),{s:14.5,a:'start',c:PU_Q});return[s,`${S.u} Kilovolt: Gewebe ${Math.round(W*100)} Prozent, mit Knochen ${Math.round(K*100)} Prozent`]},
+    text(S){return S.u<60?['Weiche Strahlung: viel Kontrast, aber viel bleibt im Körper','']:S.u<90?['Ein guter Kompromiss','So ähnlich stellt man es für Hände und Füße ein.']:['Harte Strahlung: Es kommt viel durch, der Kontrast wird kleiner','So röntgt man dicke Körperteile wie den Brustkorb.']}})}};
+ANIM.popet={unter:'Querschnitt durch den Körper im Ring der Detektoren. Jede Linie verbindet zwei Detektoren, die im selben Moment ein Gammaquant gemessen haben.',foto:{knopf:1,zeit:3,neben:true,t:'Wo sich viele Linien kreuzen, sitzt der Tumor.'},init(box){
+  const H=[[158,112],[212,150]];puWerk(box,{h:252,S:{t:0,L:[],z:0},start:'▶ Messen',knopf:[['Herde zeigen',S=>{S.z=!S.z}],['↺',S=>{S.t=0;S.L=[];S.z=0}]],tick(S,dt){S.t+=dt;while(S.L.length<Math.min(70,S.t*9)){const i=S.L.length,r=phRn(i+5),h=r<.5?H[0]:r<.82?H[1]:[120+phRn(i+300)*120,90+phRn(i+400)*80];S.L.push([h[0]+(phRn(i+50)-.5)*8,h[1]+(phRn(i+90)-.5)*8,phRn(i+130)*Math.PI])}if(S.L.length>=70&&S.t>9)return false},mal(S){const cx=180,cy=132,R=106;let s=puKr(cx,cy,R+6,0,'#cfd8dc',12);for(let i=0;i<36;i++){const a=i*Math.PI/18;s+=svgL(cx+(R+1)*Math.cos(a),cy+(R+1)*Math.sin(a),cx+(R+11)*Math.cos(a),cy+(R+11)*Math.sin(a),'#7f8c8d',1.4)}s+=puEl(cx,cy,82,58,'#fdebd0','#a04000',2)+puEl(cx-36,cy-4,20,28,'#fadbd8')+puEl(cx+36,cy-4,20,28,'#fadbd8')+puKr(cx,cy+40,9,'#fdfefe','#aaa',1.4);
+      S.L.forEach((l,i)=>{const ux=Math.cos(l[2]),uy=Math.sin(l[2]),dx=l[0]-cx,dy=l[1]-cy,b=dx*ux+dy*uy,c=dx*dx+dy*dy-R*R,w=Math.sqrt(b*b-c),n=i===S.L.length-1;const A=[l[0]+ux*(-b+w),l[1]+uy*(-b+w)],C=[l[0]+ux*(-b-w),l[1]+uy*(-b-w)];s+=svgL(A[0],A[1],C[0],C[1],n?'#c0392b':'#8e44ad',n?2.4:1).replace('<line',`<line opacity="${n?1:.42}"`)+(n?puKr(A[0],A[1],5,'#c0392b')+puKr(C[0],C[1],5,'#c0392b')+puKr(l[0],l[1],4,'#f1c40f','#7d6608',1):'')});if(S.z)s+=H.map(h=>puKr(h[0],h[1],13,0,'#c0392b',3.4)).join('');s=phAnz(4,104,'Linien',S.L.length,'',PU_M)+s;return[s,`${S.L.length} Linien gemessen`]},
+    text(S){const n=S.L.length;return!n?['Wo sitzt der Tumor?','Starte die Messung.']:S.z?['Zwei Herde','Hast du beide gefunden?']:n<20?['Zwei Gammaquanten fliegen genau entgegengesetzt davon','Eine Linie allein verrät den Ort noch nicht.']:['Die Linien kreuzen sich an zwei Stellen','Tippe auf „Herde zeigen“ und vergleiche.']}})}};
+ANIM.poquark={unter:'u-Quark: Ladung +2/3, d-Quark: Ladung −1/3. Die Farben sind nur zur Unterscheidung.',foto:{k:['+ u','+ u','+ d'],neben:true,t:'Zwei u und ein d ergeben ein Proton.'},init(box){
+  const add=q=>S=>{if(S.q.length>=3)S.q=[];S.q.push(q)};puWerk(box,{h:226,S:{q:[],t:0},knopf:[['+ u',add('u')],['+ d',add('d')],['↺',S=>{S.q=[]}]],start:'▶ Bewegen',tick(S,dt){S.t+=dt},mal(S){const n=S.q.length,P=[[0,-46],[-42,30],[42,30]],w=S.t?1:0,Q=S.q.map((q,i)=>[130+P[i][0]+w*6*Math.sin(S.t*5+i*2),122+P[i][1]+w*6*Math.cos(S.t*4.4+i*3)]);let s=puKr(130,120,86,n===3?'#fdf2e0':'#f8fafc',n===3?'#b9770e':'#c5ccd6',2.4);for(let i=0;i<3;i++)if(i>=n)s+=puKr(130+P[i][0],122+P[i][1],24,'none','#b2bac2',2,' stroke-dasharray="5 5"');for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const a=Q[i],b=Q[j],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;let d=`M${f1(a[0])} ${f1(a[1])}`;for(let k=1;k<10;k++){const o=k%2?5:-5;d+=` L${f1(a[0]+ux*L*k/10-uy*o)} ${f1(a[1]+uy*L*k/10+ux*o)}`}s+=puPa(d+` L${f1(b[0])} ${f1(b[1])}`,0,'#8a94a0',2)}
+      s+=Q.map((p,i)=>puKr(p[0],p[1],24,S.q[i]==='u'?'#d9534f':'#3f7fbf','#333',2)+puTx(p[0],p[1]+7,S.q[i],{s:21,c:'#fff'})).join('');const u=S.q.filter(q=>q==='u').length,d=n-u,z=2*u-d,N=n<3?'':['ddd (Delta)','Neutron','Proton','uuu (Delta)'][u];S.N=N;S.z=z;s+=puTx(292,74,'Ladung',{s:14,b:0})+puTx(292,104,z===0?'0':(z>0?'+':'−')+(z%3===0?Math.abs(z)/3:Math.abs(z)+'/3'),{s:27,c:z>0?PU_Q:z<0?PU_I:'#333'})+(N?puTx(292,150,N,{s:N.length>8?15:20}):'');return[s,`Quarks ${S.q.join(' ')||'keine'}, Ladung ${z} Drittel ${N}`]},
+    text(S){const n=S.q.length;return n<3?[n?`Noch ${3-n}`:'Setz drei Quarks zusammen','Ziel: die Ladung +1, danach die Ladung 0.']:S.N==='Proton'?['Ein Proton: u u d','Jetzt das Neutron. Welches Quark tauschst du?']:S.N==='Neutron'?['Ein Neutron: u d d','Aus u, d und Elektronen besteht alles, was du angreifen kannst.']:['Auch das gibt es, aber nur ganz kurz','Es zerfällt in einem winzigen Bruchteil einer Sekunde.']}})}};
+BILDER['po-standard']={alt:'Tabelle des Standardmodells: sechs Quarks, sechs Leptonen in drei Familien, daneben die Kraftteilchen Gluon, Photon, W und Z und das Higgs.',w:420,h:250,mw:480,svg(){const K=(x,y,z,n,c)=>phRe(x,y,70,44,c,' rx="7" stroke="#333" stroke-width="1.3"')+puTx(x+35,y+22,z,{s:18,c:'#fff'})+puTx(x+35,y+38,n,{s:12,c:'#fff',b:0}),q='#a93226',l='#1e7d46',g='#9c640c';return['u|up','c|charm','t|top'].map((t,i)=>K(44+i*76,30,...t.split('|'),q)).join('')+['d|down','s|strange','b|bottom'].map((t,i)=>K(44+i*76,80,...t.split('|'),q)).join('')+['e|Elektron','μ|Myon','τ|Tau'].map((t,i)=>K(44+i*76,138,...t.split('|'),l)).join('')+['ν|e-Neutrino','ν|μ-Neutrino','ν|τ-Neutrino'].map((t,i)=>K(44+i*76,188,...t.split('|'),l)).join('')+K(294,30,'g','Gluon',g)+K(294,80,'γ','Photon',g)+K(294,138,'Z','Z',g)+K(294,188,'W','W⁺, W⁻',g)+phRe(372,30,44,44,'#6c3483',' rx="7" stroke="#333" stroke-width="1.3"')+puTx(394,52,'H',{s:18,c:'#fff'})+puTx(394,68,'Higgs',{s:12,c:'#fff',b:0})+[1,2,3].map(i=>puTx(3+i*76,20,i+'. Fam.',{s:13})).join('')+puTx(329,20,'Kräfte',{s:13})+`<g transform="rotate(-90 26 77)">${puTx(26,82,'Quarks',{s:14,c:q})}</g><g transform="rotate(-90 26 185)">${puTx(26,190,'Leptonen',{s:14,c:l})}</g>`}};
+ANIM.pocrash={unter:'Elektron und Positron stoßen zusammen. Die Energie beider Teilchen zusammen steht rechts oben. Gezeigt ist jeweils das schwerste, das entstehen kann.',foto:{sl:[.62],knopf:1,zeit:1.7,neben:true,t:'Aus der Energie des Zusammenstoßes entstehen neue Teilchen.'},init(box){
+  const E=[.0005,.3,3.2,10.6,92,165,250,350],Z=[['nur zwei Photonen','γ','γ','zu wenig Energie für neue Teilchen'],['Myon und Antimyon','μ⁻','μ⁺','je 0,106 GeV'],['charm und Anticharm','c','c̄','zusammen 3,1 GeV'],['bottom und Antibottom','b','b̄','zusammen rund 10 GeV'],['Z-Teilchen','Z','','91 GeV'],['W⁺ und W⁻','W⁺','W⁻','je 80 GeV'],['Higgs und Z','H','Z','125 und 91 GeV'],['top und Antitop','t','t̄','je 173 GeV']];
+  puWerk(box,{h:226,S:{i:1,t:0},start:'▶ Zusammenstoß',reg:[['i','Energie',0,7,1,v=>v?String(E[v]).replace('.',',')+' GeV':'sehr klein']],tick(S,dt){if(S.t>=2.6)S.t=0;S.t+=dt;if(S.t>=2.6)return false},mal(S){if(S.a!==S.i){S.a=S.i;if(S.t>=2.6)S.t=0}const t=S.t,z=Z[S.i],cx=180,cy=122;let s=phRe(0,26,360,196,'#0f1b33',' rx="8"')+[0,1,2].map(k=>puEl(cx,cy,60+k*48,38+k*26,0,'#22365f',1.4)).join('');if(t<1){const d=150*(1-t);s+=svgL(cx-166,cy,cx-d,cy,'#3f7fbf',1.6)+svgL(cx+166,cy,cx+d,cy,'#d9534f',1.6)+puKr(cx-d,cy,13,'#3f7fbf','#fff',1.4)+puTx(cx-d,cy+5,'e⁻',{s:13.5,c:'#fff'})+puKr(cx+d,cy,13,'#d9534f','#fff',1.4)+puTx(cx+d,cy+5,'e⁺',{s:13.5,c:'#fff'})}else{const u=t-1,r=Math.min(1,u/1.3);if(u<.45)s+=puKr(cx,cy,14+70*u,'#f7dc6f',0,0,` opacity="${f1(1-u*2)}"`);const R=14+S.i*1.7,D=z[2]?104*r:0,g=(x,y,n)=>puKr(x,y,R,'#f5b041','#fff',1.6)+puTx(x,y+6,n,{s:16,c:'#1b2631'});s+=z[2]?svgL(cx,cy,cx-D,cy-D*.5,'#f7dc6f',1.8)+svgL(cx,cy,cx+D,cy+D*.5,'#f7dc6f',1.8)+g(cx-D,cy-D*.5,z[1])+g(cx+D,cy+D*.5,z[2]):g(cx,cy,z[1])}s=phAnz(196,160,'Energie',S.i?String(E[S.i]).replace('.',','):'0,001','GeV',PU_U)+s;return[s,t<1?'Elektron und Positron fliegen aufeinander zu':z[0]]},
+    text(S){const z=Z[S.i];return S.t<1?['Elektron und Positron fliegen aufeinander zu','Was entsteht aus der Energie?']:[z[0],z[3]]}})}};
+ANIM.pohubble={unter:'Oben: das Spektrum der Galaxie mit einer dunklen Linie, die nach Rot verschoben ist (Verschiebung vergrößert gezeichnet). Unten: deine Messpunkte.',foto:{sl:[.5],k:['Eintragen'],neben:true,t:'Die Messpunkte liegen auf einer Geraden durch den Nullpunkt.'},init(box){
+  puWerk(box,{h:284,S:{d:300,P:[]},reg:[['d','Entfernung',100,1000,100,v=>v+' Mio. Lj']],knopf:[['Eintragen',S=>{if(!S.P.some(p=>p[0]===S.d))S.P.push([S.d,S.d*21*(1+(phRn(S.d)-.5)*.14)])}],['↺',S=>{S.P=[]}]],mal(S){const v=S.d*21*(1+(phRn(S.d)-.5)*.14);S.v=v;const F=['#6c3483','#2e5cb8','#2e9bd6','#27ae60','#a8c93a','#f4d03f','#e67e22','#c0392b'];let s='';for(let i=0;i<F.length;i++)s+=phRe(104+i*30.5,30,31,24,F[i]);const x0=150,x=x0+v*.0088;s+=svgL(x0,26,x0,58,'#fff',2,'3 3')+svgL(x0,58,x0,64,'#555',1.5)+phRe(x-2,30,4,24,'#111')+phPf(x0,68,Math.max(x,x0+6),68,PU_Q,2.4)+puTx(x0-4,76,'hier',{s:12,a:'end',b:0})+phRe(8,28,84,46,'#0b1330',' rx="5"');const r=17-S.d*.0125;s+=`<g transform="rotate(-24 50 51)">${puEl(50,51,r*1.7,r*.6,'#aeb6e8')}${puEl(50,51,r*.5,r*.4,'#fdebd0')}</g>`;
+      const X=d=>52+d*.285,Y=q=>238-q*.0062;s+=poAch(52,352,238,92,'Entfernung in Mio. Lichtjahren','v in km/s')+[5000,10000,15000,20000].map(q=>svgL(52,Y(q),348,Y(q),'#e3e8ee',1)+puTx(47,Y(q)+4,String(q/1000)+' 000',{s:12,a:'end',b:0})).join('')+[500,1000].map(d=>puTx(X(d),253,d,{s:12.5,b:0})).join('')+(S.P.length>=4?svgL(X(0),Y(0),X(1000),Y(21000),PU_I,2,'7 5'):'')+S.P.map(p=>puKr(X(p[0]),Y(p[1]),5,PU_Q,'#fff',1.2)).join('');return[s,`${S.d} Millionen Lichtjahre, ${Math.round(v)} Kilometer je Sekunde`]},
+    text(S){const v=Math.round(S.v/100)*100;return S.P.length>=4?['Die Punkte liegen auf einer Geraden durch null','Doppelte Entfernung, doppelte Geschwindigkeit.']:[`${S.d} Mio. Lichtjahre: rund ${v>=10000?String(v).replace(/(\d{3})$/,' $1'):v} km/s`,'Trag mindestens vier Galaxien ein.']}})}};
+ANIM.pozeit={unter:'Die Zeitskala ist stark verzerrt: Am Anfang geschah in Sekunden mehr als später in Jahrmillionen. Bilder schematisch.',foto:{sl:[.6],neben:true,t:'Nach 380 000 Jahren wird das Weltall durchsichtig.'},init(box){
+  const st=(n,f,w)=>Array.from({length:n},(_,i)=>f(20+phRn(i+3)*320,34+phRn(i+77)*126,i)).join(''),K=(x,y,c,r)=>puKr(x,y,r||5,c,'#333',.8),H=(x,y)=>K(x-4,y,'#e74c3c')+K(x+4,y,'#bbb')+K(x,y-5,'#bbb')+K(x,y+5,'#e74c3c');
+  const D=[['weniger als 1 Millionstel Sekunde','Suppe aus Quarks und Elektronen','über 1 Billion °C','#f9e79f',()=>st(46,(x,y,i)=>puKr(x,y,3.4,['#e74c3c','#2e86c1','#8e44ad'][i%3]))],['rund 1 Hunderttausendstel Sekunde','Protonen und Neutronen entstehen','1 Billion °C','#f8c471',()=>st(26,(x,y,i)=>puKr(x,y,9,'#fdf2e0','#7e5109',1.2)+[[0,-3.6],[-3.6,2.6],[3.6,2.6]].map((a,k)=>puKr(x+a[0],y+a[1],2.4,(i+k)%3?'#e74c3c':'#2e86c1')).join(''))],['3 Minuten','Die ersten Heliumkerne','1 Milliarde °C','#eb984e',()=>st(39,(x,y,i)=>i%13?K(x,y,'#e74c3c'):H(x,y))],['380 000 Jahre','Atome entstehen, Licht fliegt frei','3000 °C','#b9532a',()=>st(20,(x,y,i)=>i%5===4?phPf(x-16,y,x+16,y-6,'#f9e79f',2.4):puKr(x,y,10,'none','#fdebd0',1.4)+puKr(x,y,3,'#e74c3c'))],['200 Millionen Jahre','Die ersten Sterne','fast überall eiskalt','#0b1330',()=>st(8,(x,y)=>puKr(x,y,11,'#aed6f1',0,0,' opacity=".35"')+puKr(x,y,5,'#fdfefe'))],['1 Milliarde Jahre','Galaxien','','#0b1330',()=>st(9,(x,y,i)=>`<g transform="rotate(${i*47} ${f1(x)} ${f1(y)})">${puEl(x,y,17,6,'#aeb6e8')}${puEl(x,y,5,3.6,'#fdebd0')}</g>`)],['9,2 Milliarden Jahre','Sonne und Erde entstehen','','#0b1330',()=>phSte(40,320,130,20,32)+puEl(180,98,110,24,0,'#b9770e',7,' opacity=".6"')+puKr(180,98,20,'#f7c600')+puKr(270,110,5,'#3498db')],['13,8 Milliarden Jahre: heute','Du denkst darüber nach','−270 °C zwischen den Galaxien','#0b1330',()=>phSte(50,320,130,20,32)+puKr(180,330,186,'#3b7a3e')+phTomS(180,150,1.25)]];
+  puWerk(box,{h:226,S:{i:0},reg:[['i','Station',0,7,1,v=>['Quarks','Protonen','Helium','Atome','Sterne','Galaxien','Sonne','heute'][v]]],mal(S){const d=D[S.i];let s=phRe(10,28,340,140,d[3],' rx="8"')+d[4]();s=s+phRe(0,168,360,60,'#fff')+svgL(24,186,336,186,'#8a94a0',3)+D.map((_,i)=>puKr(24+i*44.6,186,i===S.i?8:4,i===S.i?PU_Q:'#8a94a0','#fff',1.4)).join('')+puTx(180,214,d[0],{s:15.5,c:PU_I});return[s,d[0]+': '+d[1]]},text(S){const d=D[S.i];return[d[1],d[2]?'Temperatur: '+d[2]:'']}})}};
+BILDER['po-inhalt']={alt:'Balken: 5 Prozent normale Materie, 27 Prozent dunkle Materie, 68 Prozent dunkle Energie.',w:420,h:110,mw:460,svg(){let x=10,s='';for(const[p,c,t]of[[5,'#f5b041',''],[27,'#5b2c6f','dunkle Materie'],[68,'#1b2631','dunkle Energie']]){s+=phRe(x,40,p*4,38,c);if(t)s+=puTx(x+p*2,57,t,{s:13,c:'#fff'})+puTx(x+p*2,73,p+' %',{s:13,c:'#fff'});x+=p*4}return s+svgL(20,38,20,28,'#555',1.5)+puTx(12,22,'5 % normale Materie: Sterne, Planeten, du',{s:13.5,a:'start'})+puTx(210,100,'das ganze Weltall: 100 %',{s:13,b:0})}};
+ANIM.potransit={unter:'Oben der Stern mit dem Planeten, unten die gemessene Helligkeit. Die Messwerte streuen ein wenig.',foto:{sl:[1],knopf:1,zeit:3,neben:true,t:'Solange der Planet vor dem Stern steht, fehlt etwas Licht.'},init(box){
+  puWerk(box,{h:262,S:{r:10,t:0,P:[]},start:'▶ Vorbeiziehen',reg:[['r','Planet',1,15,1,v=>v===1?'wie Erde':v===10?'wie Jupiter':v+' % des Sterns']],tick(S,dt){if(S.t>=6||S.a!==S.r){S.t=0;S.P=[];S.a=S.r}const n=Math.floor(S.t/.06);S.t=Math.min(6,S.t+dt);for(let i=n+1;i<=Math.floor(S.t/.06);i++)S.P.push([i*.06,S.h(i*.06)+(phRn(i*3+S.r)+phRn(i*5+1)-1)*.05]);if(S.t>=6)return false},mal(S){const R=52,rp=R*S.r/100,cx=180,cy=86,X=t=>cx-118+t*39.3,hell=t=>{const d=Math.abs(X(t)-cx),T=S.r*S.r/100;if(d>=R+rp)return 100;if(d<=R-rp)return 100-T;return 100-T*(R+rp-d)/(2*rp)};S.h=hell;const t=S.a===S.r?S.t:0;let s=phRe(0,28,360,116,'#0b1330',' rx="6"')+puKr(cx,cy,R+5,'#f7c600',0,0,' opacity=".25"')+puKr(cx,cy,R,'#f7d354')+puKr(X(t),cy+8,Math.max(.8,rp),'#1b2631',S.r<4?'#fff':0,.6);
+      const Y=h=>168+(100.2-h)*26,XX=q=>52+q*49;s+=poAch(52,352,242,154,'Zeit','').replace(/$/,'')+puTx(62,163,'Helligkeit in %',{s:13,a:'start'})+[100,99,98].map(h=>svgL(52,Y(h),348,Y(h),'#e3e8ee',1)+puTx(47,Y(h)+4,h,{s:12.5,a:'end',b:0})).join('')+(S.a===S.r?S.P.map(p=>puKr(XX(p[0]),Y(p[1]),1.9,PU_I)).join(''):'');s=phAnz(200,154,'Helligkeit',abZ(hell(t),2),'%',PU_I)+s.replace('y="272.0"','y="258.0"');return[s,`Planet mit ${S.r} Prozent des Sterndurchmessers, Helligkeit ${abZ(hell(t),2)} Prozent`]},
+    text(S){const T=S.r*S.r/100;return!S.t||S.a!==S.r?['Um wie viel wird der Stern dunkler?','Lass den Planeten vorbeiziehen.']:S.t<6?['Der Planet zieht vorbei','']:T<.05?['In den Messwerten ist nichts zu erkennen','Für Erden braucht man Teleskope im Weltraum.']:[`Der Stern wurde um ${abZ(T,2)} % dunkler`,'Das ist der Anteil der verdeckten Fläche.']}})}};
+BILDER['po-ligo']={alt:'Detektor für Gravitationswellen: Laser, Strahlteiler und zwei je 4 km lange Arme im rechten Winkel mit Spiegeln am Ende.',w:420,h:210,mw:460,dneben:true,svg(){return phRe(0,0,420,210,'#eef5ea')+phRe(96,148,280,14,'#cfd8dc',' stroke="#7f8c8d" stroke-width="1.2"')+phRe(141,16,14,146,'#cfd8dc',' stroke="#7f8c8d" stroke-width="1.2"')+svgL(64,155,366,155,'#e74c3c',3)+svgL(148,155,148,24,'#e74c3c',3)+svgL(148,155,148,186,'#e74c3c',3)+phRe(18,143,48,24,'#566573',' rx="4"')+puTx(42,160,'Laser',{s:13,c:'#fff'})+phRe(364,142,8,26,'#1f4e79')+phRe(135,18,26,8,'#1f4e79')+svgL(138,165,158,145,'#1f4e79',4)+phRe(130,184,36,16,'#34495e',' rx="4"')+puTx(174,198,'Messgerät',{s:13.5,a:'start'})+puTx(256,138,'4 km',{s:15,c:PU_U})+puTx(166,84,'4 km',{s:15,c:PU_U,a:'start'})+puTx(228,40,'Eine Welle streckt einen Arm',{s:14,a:'start'}).replace('x="228.0"','x="206.0"')+puTx(206,58,'und staucht den anderen.',{s:14,a:'start'})+puTx(356,186,'Spiegel',{s:13.5})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};

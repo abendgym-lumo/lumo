@@ -10649,7 +10649,7 @@
    {
     "typ": "text",
     "titel": "Der Kran darf nicht kippen",
-    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t."
+    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t. Ein breiter Fuß und die Gewichte am Boden gleichen einen Unterschied aus, aber nur bis zu einer Grenze."
    },
    {
     "typ": "aufgaben",
@@ -10688,6 +10688,361 @@
     "aufgaben": [
      "po-drehmoment-st-tab",
      "po-drehmoment-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-medizin",
+  "m": 8,
+  "v": 1,
+  "titel": "Strahlung in der Medizin",
+  "beschr": "Röntgen, CT, PET und Strahlentherapie verstehen, mit MRT und Ultraschall vergleichen, Nutzen und Risiko abwägen. Etwa 50 Minuten.",
+  "thema": "Strahlung in der Medizin",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Hinter der Bleiwand",
+    "text": "**Beim Röntgen geht die Assistentin jedes Mal hinter eine Wand. Du bleibst liegen. Ist das nicht ungerecht?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Für dich ist die Strahlung ungefährlich, für sie nicht. |\n| B | Du bekommst eine kleine Dosis und hast einen Nutzen. Sie hätte jeden Tag viele Dosen ohne Nutzen. |\n| C | Die Wand schützt das Gerät. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Schatten der Knochen",
+    "text": "**Warum sind Knochen am Röntgenbild weiß?** Verstell die Spannung der Röntgenröhre.\n\n[[Animation poroent]]\n\n[[Klick]]\n\nRöntgenstrahlung wird in jedem Stoff geschwächt. Nach einer bestimmten Dicke ist nur mehr die Hälfte da:\n\n| Stoff | halbiert nach rund |\n| Muskel, Wasser | 3 cm |\n| Knochen | [[+]] 1 cm |\n| Blei | [[+]] 0,1 mm |\n\n[[Klick]]\n\nWie viel kommt durch 9 cm Gewebe?\n\n~ 9 cm = 3 · 3 cm\n~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]] [[+]] ≈ 13 %\n\n[[Klick]]\n\n> Ein **Röntgenbild** ist ein Schattenbild: Wo viel Strahlung ankommt, wird es dunkel. Wo Knochen sie aufhält, bleibt es hell.\n\n| Spannung | Kontrast | Dosis |\n| niedrig | [[+]] groß | [[+]] groß, wenig kommt durch |\n| hoch | [[+]] kleiner | [[+]] kleiner |"
+   },
+   {
+    "typ": "text",
+    "titel": "Scheibe für Scheibe",
+    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\n~ [[10 | 0,02]] [[+]] = 500\n\nEin Bauch-CT hat also so viel Dosis wie\n\n[[Klick]]\n\n500 Lungenröntgen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-medizin-halb-tab",
+     "po-medizin-blei-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Strahler im Körper",
+    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| PET (Positronen-Emissions-Tomografie) | |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Heilen mit Strahlung",
+    "text": "**Strahlung schädigt Zellen. Wie kann man damit heilen?** Vergleiche die Strahlen.\n\n[[Animation puprot]]\n\n[[Klick]]\n\n| Methode | Besonderheit |\n| Bestrahlung aus vielen Richtungen | [[+]] Im Tumor addiert sich die Dosis, daneben bleibt sie klein. |\n| Protonen und Ionen | [[+]] geben die meiste Energie am Ende ab, in Österreich in Wiener Neustadt (MedAustron) |\n| Strahler im Körper | [[+]] Jod-131 sammelt sich in der Schilddrüse |\n\n[[Klick]]\n\n> Tumorzellen teilen sich oft und reparieren Schäden schlechter als gesunde Zellen. Darum bestrahlt man in **vielen kleinen Portionen**: Gesundes Gewebe kann sich dazwischen erholen."
+   },
+   {
+    "typ": "text",
+    "titel": "Bilder ohne ionisierende Strahlung",
+    "text": "**Babys im Bauch röntgt man nicht. Was macht man stattdessen?**\n\n| Methode | arbeitet mit | gut für |\n| Ultra­schall | [[+]] Echo von Schallwellen | [[+]] Schwangerschaft, Herz, Organe |\n| MRT | [[+]] starkes Magnet­feld und Radio­wellen | [[+]] Gehirn, Gelenke, Weichteile |\n\n[[Klick]]\n\nBeim **MRT** richten sich Wasserstoffkerne im Magnetfeld aus. Radiowellen stoßen sie an, und sie senden ein Signal zurück.\n\n[[Klick]]\n\nKeine ionisierende Strahlung. Dafür muss alles Eisen draußen bleiben, und es ist laut."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-medizin-ion-ein",
+     "po-medizin-wahl-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Abwägen",
+    "text": "**„Ich will ein Ganzkörper-CT, zur Sicherheit, obwohl mir nichts fehlt.“** Was würdest du antworten?\n\n| | |\n| Nutzen | [[+]] Vielleicht findet man früh etwas. |\n| Risiko | [[+]] 10 mSv oder mehr; Zufallsbefunde, die harmlos sind, aber Angst und Eingriffe auslösen. |\n| Regel | [[+]] Jede Anwendung braucht einen Nutzen, der größer ist als das Risiko. Und die Dosis soll so klein wie möglich sein. |\n\n[[Klick]]\n\nSchreib eine kurze Antwort, die den Wunsch ernst nimmt und trotzdem ehrlich ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Röntgen­bild | Schattenbild, Knochen schwächen mehr |\n> | CT | viele Aufnahmen, Computer rechnet Schnitte, höhere Dosis |\n> | PET | β⁺-Strahler im Körper, zwei Gammaquanten entgegen­gesetzt |\n> | Strahlen­therapie | Dosis im Tumor groß, daneben klein |\n> | MRT, Ultra­schall | ohne ionisierende Strahlung |\n> | Regel | Nutzen größer als Risiko, Dosis so klein wie möglich |\n\n**Rückblick:** B ist richtig. Bei 20 Aufnahmen am Tag kämen für die Assistentin im Jahr Tausende kleine Dosen zusammen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-medizin-st-zuord",
+     "po-medizin-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-teilchen",
+  "m": 8,
+  "v": 1,
+  "titel": "Quarks, Antimaterie und das CERN",
+  "beschr": "Protonen aus Quarks bauen, Antimaterie verstehen, den größten Beschleuniger der Welt besuchen und fragen, was das bringt. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was ist wirklich unteilbar?",
+    "text": "**Atom heißt „unteilbar“. Dann fand man den Kern, dann Protonen und Neutronen. Geht es noch weiter?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Protonen sind die kleinsten Teilchen. |\n| B | Protonen bestehen aus noch kleineren Teilchen. |\n| C | Man kann immer weiter teilen, ohne Ende. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Bau ein Proton",
+    "text": "**Aus zwei Sorten Quarks besteht alles, was du angreifen kannst.** Setz drei zusammen.\n\n[[Animation poquark]]\n\n[[Klick]]\n\n| Quark | Ladung |\n| up (u) | +[[2 | 3]] |\n| down (d) | −[[1 | 3]] |\n\n[[Klick]]\n\nWelche drei ergeben die Ladung +1?\n\n~ u + u + d = [[2 | 3]] + [[2 | 3]] − [[1 | 3]] [[+]] = 1\n\nUnd die Ladung 0?\n\n~ u + d + d = [[2 | 3]] − [[1 | 3]] − [[1 | 3]] [[+]] = 0\n\n[[Klick]]\n\n> **Proton** = uud, **Neutron** = udd. Mit dem **Elektron** dazu hat man alle Bausteine der Atome."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum sieht man nie ein einzelnes Quark?",
+    "text": "**Zieht man zwei Magnete auseinander, wird die Kraft kleiner. Bei Quarks ist es anders.**\n\n[[Klick]]\n\nDie **starke Kraft** hält sie zusammen wie ein Gummiband: Sie lässt beim Ziehen nicht nach.\n\n[[Klick]]\n\nZieht man stärker, steckt irgendwann so viel Energie im „Band“, dass\n\n[[Klick]]\n\ndaraus neue Quarks entstehen (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.\n\n[[Klick]]\n\nÜberraschend: Die drei Quarks haben zusammen nur rund 1 % der Masse des Protons. Woher kommt der Rest?\n\n[[Klick]]\n\nAus der Bewegungs- und Bindungsenergie im Inneren. Deine Masse ist also fast nur Energie!"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-teilchen-ladung-tab",
+     "po-teilchen-beta-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Jedes Teilchen hat ein Spiegelbild",
+    "text": "**Antimaterie klingt nach Film. In der Klinik verwendet man sie jeden Tag.**\n\n| Teilchen | Anti­teilchen |\n| Elektron, −1 | [[+]] Positron, +1 |\n| Proton, +1 | [[+]] Antiproton, −1 |\n\n[[Klick]]\n\nTreffen sich Teilchen und Antiteilchen, **zerstrahlen** sie: Ihre ganze Masse wird Energie.\n\n[[Klick]]\n\n1 g Antimaterie und 1 g Materie:\n\n~ m = 0,002 kg\n~ E = m · c² [[+]] = 0,002 · 9 · 10¹⁶ J [[+]] = 1,8 · 10¹⁴ J\n\nDas entspricht rund 50 Millionen kWh. Gefährlich?\n\n[[Klick]]\n\nAlle Antimaterie, die das CERN je erzeugt hat, wiegt zusammen nur Milliardstel Gramm."
+   },
+   {
+    "typ": "text",
+    "titel": "Das größte Mikroskop der Welt",
+    "text": "**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?\n\n[[Animation puring]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Magnete halten Protonen im Kreis, elektrische Felder beschleu­nigen sie. |\n| 2 | [[+]] Zwei Strahlen stoßen fast mit Licht­geschwin­digkeit zusammen. |\n| 3 | [[+]] Aus der Energie entstehen neue Teilchen. |\n| 4 | [[+]] Detektoren, groß wie Häuser, messen die Spuren. |\n\n[[Klick]]\n\nWarum ein so großer Ring?\n\n[[Klick]]\n\nJe größer der Ring, desto sanfter die Kurve. Mehr Energie heißt außerdem kleinere Wellenlänge, und damit sieht man feinere Strukturen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-teilchen-wer-zuord",
+     "po-teilchen-neutrino-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was bringt das?",
+    "text": "**Österreich zahlt jedes Jahr Millionen Euro an das CERN. 2009 wollte der Wissenschaftsminister aussteigen, nach Protesten blieb Österreich doch dabei.** War das richtig?\n\n| dafür | dagegen |\n| [[+]] Wissen, woraus die Welt besteht | [[+]] kein direkter Nutzen im Alltag |\n| [[+]] das World Wide Web wurde 1989 am CERN erfunden | [[+]] Geld fehlt anderswo, etwa in der Medizin |\n| [[+]] Beschleu­niger und Detektoren für die Krebstherapie | [[+]] hoher Stromverbrauch |\n| [[+]] Ausbildung junger Forscherinnen und Forscher | |\n\n[[Klick]]\n\nSchreib als Abgeordnete oder Abgeordneter ein Statement von vier Sätzen. Verwende mindestens ein Gegenargument und entkräfte es."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Quarks | u (+2/3) und d (−1/3) |\n> | Proton, Neutron | uud, udd |\n> | starke Kraft | hält Quarks zusammen, lässt beim Ziehen nicht nach |\n> | Anti­teilchen | gleiche Masse, entgegengesetzte Ladung |\n> | Zerstrahlung | Masse wird Energie, E = m · c² |\n> | Beschleu­niger | Energie wird zu neuen Teilchen |\n\n**Rückblick:** Nach heutigem Wissen ist B richtig. Ob Quarks selbst aus etwas bestehen?\n\n[[Klick]]\n\nMan hat bisher nichts gefunden. Ausschließen kann man es nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-teilchen-st-luecke",
+     "po-teilchen-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-standardmodell",
+  "m": 8,
+  "v": 1,
+  "titel": "Das Standardmodell der Teilchenphysik",
+  "beschr": "Zwölf Bausteine in drei Familien, Kräfte durch Austausch, Higgs, und was noch niemand erklären kann. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Baukasten der Welt",
+    "text": "**Die Chemie hat über hundert Elemente. Wie viele Arten von Bausteinen kennt die Teilchenphysik?** Schätz!\n\n| | |\n| A | drei |\n| B | zwölf, dazu einige Kraftteilchen |\n| C | mehrere Hundert |\n\n[[Klick]]\n\n[[Bild po-standard]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Familien",
+    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| | 1. Familie | 2. Familie | 3. Familie |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| geladenes Lepton | Elektron | Myon | Tau |\n| Neutrino | [[+]] Elektron-Neutrino | [[+]] Myon-Neutrino | [[+]] Tau-Neutrino |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
+   },
+   {
+    "typ": "text",
+    "titel": "Kräfte durch Austausch",
+    "text": "**Zwei Kinder auf Skateboards werfen einander einen schweren Ball zu. Was passiert?**\n\n[[Klick]]\n\nSie rollen auseinander. Der Ball überträgt eine Kraft.\n\n[[Klick]]\n\nIn der Teilchenphysik übertragen **Austauschteilchen** die Kräfte:\n\n| Wechsel­wirkung | Austauschteilchen | Beispiel |\n| stark | Gluon | [[+]] hält Quarks und Kerne zusammen |\n| elektro­magnetisch | Photon | [[+]] Atome, Licht, Chemie |\n| schwach | W und Z | [[+]] Betazerfall, Fusion in der Sonne |\n| Gravi­tation | (Graviton, nie gefunden) | [[+]] Planeten, Galaxien |\n\n[[Klick]]\n\nDer Ballvergleich erklärt Abstoßung. Was erklärt er schlecht?\n\n[[Klick]]\n\nDie Anziehung. Jedes Bild hat Grenzen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-standardmodell-kraft-zuord",
+     "po-standardmodell-art-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Energie wird zu Masse",
+    "text": "**Zwei Elektronen stoßen zusammen, heraus kommt etwas 200-mal so Schweres. Wie geht das?** Erhöhe die Energie.\n\n[[Animation pocrash]]\n\n[[Klick]]\n\n| Energie | kann entstehen |\n| 0,3 GeV | [[+]] Myon und Antimyon |\n| 92 GeV | [[+]] Z-Teilchen |\n| 250 GeV | [[+]] Higgs-Teilchen (zusammen mit einem Z) |\n| 350 GeV | [[+]] top und Antitop |\n\n[[Klick]]\n\n> Aus Bewegungsenergie kann Masse werden: E = m · c². Darum gibt man die Masse von Teilchen in **GeV** an. Ein Proton hat rund 1 GeV.\n\n[[Klick]]\n\nWarum entsteht nie ein einzelnes Myon, sondern immer ein Paar?\n\n[[Klick]]\n\nDie Ladung muss erhalten bleiben. Vorher war sie −1 + 1 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Higgs-Teilchen",
+    "text": "**1964 vorhergesagt, 2012 gefunden. Warum war es so wichtig?**\n\n[[Klick]]\n\nDas **Higgs-Feld** erfüllt den ganzen Raum. Teilchen, die es spüren, haben Masse.\n\n[[Klick]]\n\nWie jemand, der durch tiefen Schnee geht: Wer stark einsinkt, ist träge. Das Photon spürt es nicht und hat keine Masse.\n\n[[Klick]]\n\n| | |\n| 1964 | Peter Higgs, François Englert und andere sagen es voraus. |\n| 2012 | [[+]] Am LHC wird ein Teilchen mit 125 GeV entdeckt. |\n| 2013 | [[+]] Nobelpreis für Higgs und Englert |\n\nWie lange lebt es?\n\n[[Klick]]\n\nRund 10⁻²² Sekunden. Man sieht nur, was von ihm übrig bleibt, und erkennt es an der Summe der Energien."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-standardmodell-masse-tab",
+     "po-standardmodell-erhalt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was das Modell nicht kann",
+    "text": "**Das Standardmodell hat jeden Test bestanden. Trotzdem ist es nicht fertig.**\n\n| offene Frage | |\n| Gravi­tation | [[+]] kommt im Modell gar nicht vor |\n| dunkle Materie | [[+]] kein bekanntes Teilchen passt |\n| Warum gibt es mehr Materie als Antimaterie? | [[+]] bisher nicht erklärt |\n| Masse der Neutrinos | [[+]] im ursprünglichen Modell null, gemessen nicht null |\n| Warum genau drei Familien? | [[+]] unbekannt |\n\n[[Klick]]\n\n**Zum Diskutieren:** Ist eine Theorie, die nicht alles erklärt, falsch? Vergleiche mit Newtons Gesetzen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Bausteine | 6 Quarks, 6 Leptonen, in 3 Familien |\n> | normale Materie | nur u, d, Elektron |\n> | Kräfte | stark (Gluon), elektro­magnetisch (Photon), schwach (W, Z) |\n> | Higgs | gibt Teilchen Masse, entdeckt 2012 |\n> | E = m · c² | aus Energie entstehen Paare von Teilchen |\n> | offen | Gravi­tation, dunkle Materie, Antimaterie |\n\n**Rückblick:** B ist richtig, dazu kommen zu jedem Baustein das Antiteilchen und das Higgs."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-standardmodell-st-luecke",
+     "po-standardmodell-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-urknall",
+  "m": 8,
+  "v": 1,
+  "titel": "Der Urknall und die Geschichte des Weltalls",
+  "beschr": "Galaxien vermessen, das Alter des Weltalls selbst berechnen, drei Belege für den Urknall und was noch unbekannt ist. Etwa 50 Minuten.",
+  "thema": "Teilchenphysik und Kosmologie",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wo war der Urknall?",
+    "text": "**„Der Urknall war eine Explosion irgendwo im leeren Weltall.“ Stimmt das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Ja, und man kann den Ort noch finden. |\n| B | Nein, der Raum selbst hat sich ausgedehnt. Es war überall. |\n| C | Ja, aber der Ort ist von uns zu weit weg. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Teig geht auf",
+    "text": "**Jede Rosine sieht alle anderen davonlaufen. Welche ist die Mitte?**\n\n[[Animation hefeteig]]\n\n[[Klick]]\n\n| | |\n| Welche Rosine entfernt sich schneller? | [[+]] die weiter entfernte |\n| Bewegen sich die Rosinen durch den Teig? | [[+]] nein, der Teig dehnt sich |\n| Gibt es eine Mitte? | [[+]] Jede Rosine sieht dasselbe. |\n\nWo hinkt der Vergleich?\n\n[[Klick]]\n\nDer Teig hat einen Rand und dehnt sich in die Küche aus. Das Weltall dehnt sich nicht in etwas hinein."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Galaxien",
+    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | km/s |\n> | H | rund 21 km/s je Million Lichtjahre | |\n> | d | Entfer­nung | Mio. Lichtjahre |\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-urknall-hub-tab",
+     "po-urknall-mitte-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Den Film zurückspulen",
+    "text": "**Wenn heute alles auseinanderläuft, war früher alles näher beisammen. Wann war der Anfang?**\n\n[[Klick]]\n\nEine Galaxie ist 1 Million Lichtjahre entfernt und läuft mit 21 km/s davon. Licht braucht für diese Strecke 1 Million Jahre, es ist aber viel schneller:\n\n~ [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000\n\nDie Galaxie brauchte also 14 000-mal so lang wie das Licht:\n\n~ t ≈ 14 000 · 1 Mio. Jahre [[+]] = 14 Milliarden Jahre\n\n[[Klick]]\n\nGenaue Messungen ergeben **13,8 Milliarden Jahre**. So einfach gerechnet passt es erstaunlich gut.\n\n[[Klick]]\n\nDie Ausdehnung war nicht immer gleich schnell, die Effekte gleichen sich zufällig fast aus."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Beweisstücke",
+    "text": "**Niemand war dabei. Warum sind sich die Forschenden trotzdem so sicher?**\n\n| Spur | |\n| Galaxien­flucht | [[+]] Der Raum dehnt sich aus. |\n| Hinter­grund­strahlung | [[+]] Aus allen Richtungen kommt Mikrowellenstrahlung mit 2,7 K, das „Nachglühen“ aus der Zeit 380 000 Jahre nach dem Anfang. |\n| Wasser­stoff und Helium | [[+]] Überall rund 75 % Wasser­stoff und 25 % Helium, genau wie für die ersten Minuten berechnet. |\n\n[[Klick]]\n\nDie Hintergrundstrahlung wurde 1965 durch **Zufall** entdeckt: Penzias und Wilson hielten das Rauschen in ihrer Antenne zuerst für die Folge von Taubendreck."
+   },
+   {
+    "typ": "text",
+    "titel": "13,8 Milliarden Jahre in einer Minute",
+    "text": "**Was kam zuerst: Atome, Sterne oder Licht, das frei fliegen kann?** Reise durch die Zeit.\n\n[[Animation pozeit]]\n\n[[Klick]]\n\n| Zeit | Was geschah |\n| rund 1 Hunderttausendstel Sekunde | [[+]] Quarks verbinden sich zu Protonen und Neutronen |\n| 3 Minuten | [[+]] die ersten Heliumkerne |\n| 380 000 Jahre | [[+]] Atome entstehen, das Weltall wird durchsichtig |\n| rund 200 Mio. Jahre | [[+]] die ersten Sterne |\n| 9,2 Mrd. Jahre | [[+]] Sonne und Erde |\n| 13,8 Mrd. Jahre | [[+]] heute |\n\n[[Klick]]\n\nKohlenstoff, Sauerstoff und Eisen entstanden erst später im Inneren von Sternen.\n\n[[Klick]]\n\nDu bestehst also zum Teil aus Sternenstaub."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-urknall-kalender-tab",
+     "po-urknall-blick-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was wir nicht wissen",
+    "text": "**95 % des Weltalls sind unbekannt.**\n\n[[Bild po-inhalt]]\n\n| | Warum glaubt man daran? |\n| dunkle Materie | [[+]] Galaxien drehen sich so schnell, dass sie ohne zusätzliche Masse auseinanderfliegen würden. |\n| dunkle Energie | [[+]] Die Ausdehnung wird schneller statt langsamer. |\n\n[[Klick]]\n\n**Was war vor dem Urknall?**\n\n[[Klick]]\n\nEhrliche Antwort: Das weiß niemand. Vielleicht hat die Frage keinen Sinn, weil auch die Zeit damals begann.\n\n**Diskutiert:** Kann jemand an einen Schöpfer glauben und den Urknall für richtig halten? Georges Lemaître, der die Idee hatte, war katholischer Priester und Physiker."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Ausdehnung | Der Raum dehnt sich, es gibt keine Mitte. |\n> | Hubble-Lemaître | v = H · d |\n> | Alter | 13,8 Milliarden Jahre |\n> | Belege | Galaxien­flucht, Hinter­grund­strahlung (2,7 K), 75 % H und 25 % He |\n> | Inhalt | 5 % normale Materie, 27 % dunkle Materie, 68 % dunkle Energie |\n\n**Rückblick:** B ist richtig. Auch dort, wo du gerade sitzt, war der Urknall."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-urknall-st-zuord",
+     "po-urknall-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-forschung",
+  "m": 8,
+  "v": 1,
+  "titel": "Physik heute: aktuelle Forschung",
+  "beschr": "Fremde Planeten, zitternder Raum, Quanten aus Österreich und Fusion, und wie man Forschungsmeldungen prüft. Etwa 50 Minuten.",
+  "thema": "Physik heute",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Alles schon entdeckt?",
+    "text": "**1874 fragte ein Schüler namens Max Planck einen Professor, ob er Physik studieren soll. Der riet ab: Es sei fast alles erforscht.** Was wäre heute der richtige Rat?\n\n| | |\n| A | Der Professor hätte heute recht. |\n| B | Es gibt mehr offene Fragen denn je. |\n| C | Nur die Technik macht noch Fortschritte. |\n\n[[Klick]]\n\nPlanck studierte trotzdem.\n\n[[Klick]]\n\n26 Jahre später begründete er die Quantenphysik."
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: fremde Planeten",
+    "text": "**Einen Planeten bei einem anderen Stern sieht man nicht. Wie findet man ihn trotzdem?** Lass Planeten verschiedener Größe vorbeiziehen.\n\n[[Animation potransit]]\n\n[[Klick]]\n\n| Planet | Stern wird dunkler um |\n| wie Jupiter (1/10 des Sterns) | [[+]] 1 % |\n| halb so groß | [[+]] 0,25 % |\n| wie die Erde (1/100 des Sterns) | [[+]] 0,01 % |\n\nWarum nur ein Viertel bei halbem Durchmesser?\n\n[[Klick]]\n\nEs kommt auf die verdeckte **Fläche** an: 0,5 · 0,5 = 0,25.\n\n[[Klick]]\n\n> **Transitmethode:** Zieht ein Planet vor seinem Stern vorbei, wird der Stern regelmäßig ein wenig dunkler.\n\nDer erste Planet bei einem sonnenähnlichen Stern wurde 1995 gefunden. Heute kennt man über **6000**. Auf einigen sucht das James-Webb-Teleskop nach Wasserdampf und anderen Gasen in der Atmosphäre."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-forschung-transit-tab",
+     "po-forschung-dreimal-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wellen im Raum",
+    "text": "**2015 zitterten zwei Detektoren in den USA für eine Fünftelsekunde. Was war geschehen?**\n\n[[Bild po-ligo]]\n\n[[Klick]]\n\n| | |\n| Ursache | [[+]] Vor 1,3 Milliarden Jahren verschmolzen zwei Schwarze Löcher. |\n| Wirkung | [[+]] Gravita­tions­wellen: Der Raum selbst wird gestreckt und gestaucht. |\n| gemessen | [[+]] 4 km lange Arme änderten ihre Länge um weniger als ein Hundertstel eines Protons. |\n| vorhergesagt | [[+]] von Albert Einstein, rund 100 Jahre vorher |\n\n[[Klick]]\n\nWarum zwei Detektoren, 3000 km voneinander entfernt?\n\n[[Klick]]\n\nEin Lastwagen erschüttert nur einen. Eine Welle aus dem All trifft beide, mit wenigen Millisekunden Abstand."
+   },
+   {
+    "typ": "text",
+    "titel": "Quanten aus Österreich",
+    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Anwendung | Idee | Stand |\n| Quantenkryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| Quanten­computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, noch fehleranfällig |\n| Quantensensoren | [[+]] extrem genaue Uhren und Magnetfeldmesser | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Sonne auf die Erde holen",
+    "text": "**Dezember 2022, Kalifornien: Erstmals lieferte eine Kernfusion mehr Energie, als die Laser hineingesteckt hatten. Problem gelöst?**\n\n| | Energie |\n| Laserlicht auf die Kapsel | 2 MJ |\n| durch Fusion frei geworden | [[+]] 3 MJ |\n| Strom für die Laser | [[+]] rund 300 MJ |\n\n[[Klick]]\n\nWie viel Prozent des Stroms kamen zurück?\n\n~ [[3 | 300]] [[+]] = 0,01 = 1 %\n\n[[Klick]]\n\nBeide Aussagen sind richtig: „Durchbruch!“ und „Noch weit vom Kraftwerk entfernt.“ Welche würdest du als Schlagzeile nehmen, und warum?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-forschung-stand-ein",
+     "po-forschung-werbung-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Forschung oder Unsinn?",
+    "text": "**Jeden Tag gibt es neue Meldungen. Welche kannst du ernst nehmen?**\n\n[[Animation pumeldung]]\n\n[[Klick]]\n\n**Euer Auftrag:** Sucht zu zweit eine aktuelle Meldung aus der Physik (ORF Science, Universität Linz, CERN, ESA). Macht einen Steckbrief:\n\n| | |\n| Was ist neu? | in zwei Sätzen |\n| Wer hat es herausgefunden, und wo steht es? | Fachzeitschrift, Institut |\n| Wie wurde gemessen? | |\n| Was ist noch unsicher? | |\n| Wofür könnte es gut sein? | |\n\nStellt ihn in zwei Minuten vor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Gebiet | Idee |\n> | Exoplaneten | Stern wird beim Vorbeiziehen etwas dunkler |\n> | Gravita­tions­wellen | Raum wird gestreckt und gestaucht, seit 2015 messbar |\n> | Quantentechnik | Verschränkung und Überlagerung nutzen |\n> | Kernfusion | 2022 erstmals mehr als Laserenergie, noch kein Kraftwerk |\n> | gute Quelle | sagt, wer, wie und wie unsicher |\n\n**Rückblick:** B ist richtig. Welche offene Frage würdest **du** gerne beantworten?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-forschung-st-zuord",
+     "po-forschung-st-mc"
     ]
    }
   ]

@@ -2307,5 +2307,85 @@
    "po-drehmoment-pk-tuer-mc",
    "po-drehmoment-pk-teile-zuord"
   ]
+ },
+ {
+  "id": "pk-po-medizin",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Strahlung in der Medizin",
+  "thema": "Strahlung in der Medizin",
+  "beschr": "Passt zum Lernpfad „Strahlung in der Medizin“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-medizin-pk-tc-tab",
+   "po-medizin-pk-kontrast-mc",
+   "po-medizin-pk-dosis-tab",
+   "po-medizin-pk-pet-luecke",
+   "po-medizin-pk-mrt-mc",
+   "po-medizin-pk-portion-mc"
+  ]
+ },
+ {
+  "id": "pk-po-teilchen",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Quarks, Antimaterie und das CERN",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Quarks, Antimaterie und das CERN“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-teilchen-pk-bau-ein",
+   "po-teilchen-pk-zaehl-tab",
+   "po-teilchen-pk-rund-mc",
+   "po-teilchen-pk-spur-mc",
+   "po-teilchen-pk-welt-mc",
+   "po-teilchen-pk-groesse-zuord"
+  ]
+ },
+ {
+  "id": "pk-po-standardmodell",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Das Standardmodell der Teilchenphysik",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Das Standardmodell der Teilchenphysik“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-standardmodell-pk-ladung-tab",
+   "po-standardmodell-pk-alltag-mc",
+   "po-standardmodell-pk-hist-zuord",
+   "po-standardmodell-pk-schnee-mc",
+   "po-standardmodell-pk-gev-tab",
+   "po-standardmodell-pk-funde-mc"
+  ]
+ },
+ {
+  "id": "pk-po-urknall",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Der Urknall und die Geschichte des Weltalls",
+  "thema": "Teilchenphysik und Kosmologie",
+  "beschr": "Passt zum Lernpfad „Der Urknall und die Geschichte des Weltalls“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-urknall-pk-v",
+   "po-urknall-pk-rot-mc",
+   "po-urknall-pk-zeit-luecke",
+   "po-urknall-pk-tv-mc",
+   "po-urknall-pk-teile-tab",
+   "po-urknall-pk-theorie-mc"
+  ]
+ },
+ {
+  "id": "pk-po-forschung",
+  "m": 8,
+  "v": 1,
+  "titel": "Übung: Physik heute: aktuelle Forschung",
+  "thema": "Physik heute",
+  "beschr": "Passt zum Lernpfad „Physik heute: aktuelle Forschung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-forschung-pk-bilanz-tab",
+   "po-forschung-pk-signal-mc",
+   "po-forschung-pk-laufzeit-tab",
+   "po-forschung-pk-zone-mc",
+   "po-forschung-pk-meldung-luecke",
+   "po-forschung-pk-geld-mc"
+  ]
  }
 ]
