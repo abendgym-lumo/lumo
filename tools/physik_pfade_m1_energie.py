@@ -450,7 +450,7 @@ Die Lampe wird heiß und gibt sie als **Wärme** an das Zimmer ab. Die Glühlamp
 
 > **Wirkungsgrad = Nutzen durch Aufwand:**
 > ~ η = [[E_nutz | E_zu]] = [[P_nutz | P_zu]]
-> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **immer kleiner als 100 %**.""")
+> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **nie größer als 100 %**.""")
 
 T('Rechenbeispiel: der Kran', """**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Motor nimmt 4 kW auf. Wie gut ist er?**
 
@@ -477,7 +477,9 @@ Die übrigen 1000 W erwärmen Motor und Getriebe.
 
 A('Übung 2: Wirkungsgrad', ['ph1-le-eta-tab', 'ph1-le-eta-mc'])
 
-T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das? Rechnen wir mit 100 kWh Brennstoff.
+T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das?
+
+Beide Autos bekommen **gleich viel Energie**, 100 kWh: das eine als Erdgas fürs Kraftwerk, das andere als Benzin in den Tank. Bei wem kommt mehr am Rad an?
 
 [[Bild ph-ekette]]
 
@@ -493,7 +495,9 @@ T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom a
 
 [[Klick]]
 
-Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an.
+Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an. Ein Auto, das direkt mit Erdgas fährt, hat ebenfalls einen Verbrennungsmotor und schafft kaum mehr als der Benziner.
+
+Förderung und Transport von Gas und Benzin haben wir bei beiden weggelassen.
 
 [[Klick]]
 
@@ -528,6 +532,14 @@ Nein. Sie **pumpt** Wärme von draußen herein, so wie ein Kühlschrank Wärme v
 
 [[Klick]]
 
+**Wirkungsgrad 400 %?** So liest man es oft. Da wird nur der Strom gezählt:
+
+~ [[Wärme im Haus | Strom]] = [[4 kWh | 1 kWh]] = 4
+
+Diese Zahl heißt **Leistungszahl**. Ein Wirkungsgrad ist sie nicht, denn auch die 3 kWh aus der Luft gehen hinein. Zusammen sind es 4 kWh hinein und 4 kWh heraus, nie mehr als 100 %.
+
+[[Klick]]
+
 **Energie sparen, obwohl sie erhalten bleibt?** Es heißt: weniger wertvolle Energie in lauwarme Umgebung verwandeln.
 
 | Was hilft? | Beispiel |
@@ -540,9 +552,9 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Leistung | P = [[W | t]] in Watt, 1 W = 1 J/s, Steigung im W-t-Diagramm |
 > | Energie aus Leistung | E = P · t, Fläche im P-t-Diagramm |
 > | Kilowattstunde | 1 kWh = 3 600 000 J |
-> | Wirkungsgrad | η = [[E_nutz | E_zu]], immer unter 100 %, der Rest erwärmt Gerät und Umgebung |
+> | Wirkungsgrad | η = [[E_nutz | E_zu]], nie über 100 %, der Rest erwärmt Gerät und Umgebung |
 > | mehrere Stufen | Wirkungsgrade multiplizieren |
-> | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |
+> | Wärmepumpe | Leistungszahl 3 bis 4: 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |
 
 **Rückblick:** Arbeit und Leistung: Erkläre den Unterschied in einem Satz mit Toms und Mias Kisten.""")
 
