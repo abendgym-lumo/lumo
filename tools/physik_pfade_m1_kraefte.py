@@ -415,16 +415,20 @@ Mit 200 N rutscht die Kiste gleichförmig weiter.
 
 [[Klick]]
 
-**Reifen auf der Straße:**
+**Ein Auto bremst. Haftet der Reifen auf der Straße, rutscht er oder rollt er nur?** Was glaubst du?
+
+[[Klick]]
+
+Er **haftet**: Die Stelle, die gerade den Boden berührt, steht für einen Moment still. Die Rollreibung ist viel kleiner, rund 0,01.
 
 | Straße | trocken | nass | Schnee | Eis |
-| μ | [[+]] 0,8 | [[+]] 0,5 | [[+]] 0,2 | [[+]] 0,1 |
+| μ (Haftreibung) | [[+]] 0,8 | [[+]] 0,5 | [[+]] 0,2 | [[+]] 0,1 |
 
 [[Klick]]
 
 **Reibung ist nicht nur lästig.** Ohne sie könntest du nicht gehen, nicht bremsen und keinen Knoten binden.
 
-**Und ABS?** Es verhindert, dass die Räder blockieren. Rollende Reifen haften, blockierte rutschen nur, und Haften bremst besser.""")
+**Und ABS?** Es verhindert, dass die Räder blockieren. Blockierte Reifen rutschen nur, und Haften bremst besser als Gleiten.""")
 
 A('Übung 2: Hang und Reibung', ['ph1-kr-hang-mc', 'ph1-kr-haft-tab'])
 
