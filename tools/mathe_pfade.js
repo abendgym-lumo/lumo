@@ -3,8 +3,8 @@
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 5,
-  "neu": "Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 6,
+  "neu": "Fassung 6: Der Hinweis zur Technologie gilt jetzt für alle Programme. Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 40 Minuten.",
   "schritte": [
@@ -45,7 +45,7 @@
    {
     "typ": "text",
     "titel": "Hochzahlen und Vorzeichen",
-    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\n[[Klick]]\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3. **Welche Vorzeichen haben diese Ergebnisse?**\n\n| Rechnung | [[+]] Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n[[Klick]]\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
+    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\n[[Klick]]\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3. **Welche Vorzeichen haben diese Ergebnisse?**\n\n| Rechnung | [[+]] Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n[[Klick]]\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** Computer und Rechner rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
    },
    {
     "typ": "aufgaben",
@@ -95,8 +95,8 @@
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 6,
-  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 7,
+  "neu": "Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -156,7 +156,7 @@
    {
     "typ": "text",
     "titel": "Mit Dezimalzahlen rechnen und runden",
-    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | [[+]] Ergebnis | [[++]] im Kopf |\n| 3,45 · 10 | 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 | 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 | 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 | 1,55 | Komma unter Komma |\n\n[[Klick]]\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
+    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | [[+]] Ergebnis | [[++]] im Kopf |\n| 3,45 · 10 | 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 | 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 | 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 | 1,55 | Komma unter Komma |\n\n[[Klick]]\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** Die Eingabe 1/3 + 1/4 liefert den Bruch [[7 | 12]].\n• **GeoGebra (CAS):** Das Symbol ≈ zeigt die Dezimalzahl.\n• **TI-Nspire CAS:** Mit enter kommt der Bruch, mit ctrl und enter die Dezimalzahl.\n• **ClassPad II:** Unten in der Statusleiste stellst du von „Standard“ (Bruch) auf „Dezimal“ um."
    },
    {
     "typ": "aufgaben",
@@ -275,8 +275,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 6,
-  "neu": "Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
+  "v": 7,
+  "neu": "Fassung 7: „Vom Teil zum Ganzen“ endet mit der Merkbox, die Tabelle danach hat dasselbe noch einmal gezeigt. Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -298,7 +298,7 @@
    {
     "typ": "text",
     "titel": "Vom Teil zum Ganzen",
-    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:\n\n[[Bild prz-pfeil]]\n\n~ 90 € : 0,45 = 200 €\n\n> **Hin und zurück**\n> ~ W = G · [[p | 100]]\n> ~ G = W : [[p | 100]]\n\n[[Klick]]\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
+    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:\n\n[[Bild prz-pfeil]]\n\n~ 90 € : 0,45 = 200 €\n\n> **Hin und zurück**\n> ~ W = G · [[p | 100]]\n> ~ G = W : [[p | 100]]"
    },
    {
     "typ": "aufgaben",
@@ -370,8 +370,8 @@
  {
   "id": "v-m1-terme",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
   "titel": "Terme aufstellen und vereinfachen",
   "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -431,7 +431,7 @@
    {
     "typ": "text",
     "titel": "Ein Minus vor der Klammer",
-    "text": "Du zahlst mit einem 50-€-Schein. Die Ware kostet x Euro, dazu kommen 5 € Lieferung. **Wie viel bekommst du zurück?**\n\n[[Klick]]\n\nBeides wird abgezogen, die Ware und die Lieferung:\n\n~ 50 − (x + 5) = 50 − x − 5\n~ = 45 − x\n\nBeim nächsten Mal holst du die Ware selbst ab, die Lieferung fällt also weg. Außerdem hast du einen Gutschein über 5 € und zahlst nur x − 5 Euro. **Wie viel bekommst du jetzt auf 50 € zurück?**\n\n[[Klick]]\n\n~ 50 − (x − 5) = 50 − x + 5\n~ = 55 − x\n\nZiehst du den vollen Preis x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.\n\n> **Minus vor der Klammer**\n> ~ a − (b + c) = a − b − c\n> ~ a − (b − c) = a − b + c\n> In Worten: Lässt du die Klammer weg, dreht sich in der Klammer jedes Rechenzeichen um. Steht ein Plus vor der Klammer, bleibt alles gleich.\n\n**Vereinfache 5x − 2 · (x − 3).**\n\n[[Klick]]\n\n~ 5x − 2 · (x − 3) = 5x − (2x − 6)\n~ = 5x − 2x + 6\n~ = 3x + 6\n\n**Mit Technologie:** In GeoGebra (CAS) vereinfacht die Eingabe Vereinfache(5x - 2(x - 3)) den Term. Beim TI-Nspire CAS heißt der Befehl expand(5x-2(x-3)). So kannst du dein Ergebnis kontrollieren."
+    "text": "Du zahlst mit einem 50-€-Schein. Die Ware kostet x Euro, dazu kommen 5 € Lieferung. **Wie viel bekommst du zurück?**\n\n[[Klick]]\n\nBeides wird abgezogen, die Ware und die Lieferung:\n\n~ 50 − (x + 5) = 50 − x − 5\n~ = 45 − x\n\nBeim nächsten Mal holst du die Ware selbst ab, die Lieferung fällt also weg. Außerdem hast du einen Gutschein über 5 € und zahlst nur x − 5 Euro. **Wie viel bekommst du jetzt auf 50 € zurück?**\n\n[[Klick]]\n\n~ 50 − (x − 5) = 50 − x + 5\n~ = 55 − x\n\nZiehst du den vollen Preis x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.\n\n> **Minus vor der Klammer**\n> ~ a − (b + c) = a − b − c\n> ~ a − (b − c) = a − b + c\n> In Worten: Lässt du die Klammer weg, dreht sich in der Klammer jedes Rechenzeichen um. Steht ein Plus vor der Klammer, bleibt alles gleich.\n\n**Vereinfache 5x − 2 · (x − 3).**\n\n[[Klick]]\n\n~ 5x − 2 · (x − 3) = 5x − (2x − 6)\n~ = 5x − 2x + 6\n~ = 3x + 6\n\n**Mit Technologie** kannst du dein Ergebnis kontrollieren:\n• **GeoGebra (CAS):** Vereinfache(5x - 2(x - 3))\n• **TI-Nspire CAS:** expand(5x-2(x-3))\n• **ClassPad II:** simplify(5x-2(x-3))"
    },
    {
     "typ": "aufgaben",
@@ -462,8 +462,8 @@
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -505,7 +505,7 @@
    {
     "typ": "text",
     "titel": "Gleichungen mit Klammern",
-    "text": "**Löse 3 · (x − 2) = x + 8.**\n\n[[Klick]]\n\nZuerst löst du die Klammer auf, dann geht es weiter wie vorhin:\n\n~ 3 · (x − 2) = x + 8\n~ 3x − 6 = x + 8 | − x\n~ 2x − 6 = 8 | + 6\n~ 2x = 14 | : 2\n~ x = 7\n\n[[Klick]]\n\nBeim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.\n\n> **So löst du eine lineare Gleichung**\n> | Schritt | Was? |\n> | 1 | Klammern auflösen und jede Seite zusammenfassen |\n> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |\n> | 3 | durch die Zahl vor x dividieren |\n> | 4 | Probe in der ersten Gleichung |\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x)."
+    "text": "**Löse 3 · (x − 2) = x + 8.**\n\n[[Klick]]\n\nZuerst löst du die Klammer auf, dann geht es weiter wie vorhin:\n\n~ 3 · (x − 2) = x + 8\n~ 3x − 6 = x + 8 | − x\n~ 2x − 6 = 8 | + 6\n~ 2x = 14 | : 2\n~ x = 7\n\n[[Klick]]\n\nBeim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.\n\n> **So löst du eine lineare Gleichung**\n> | Schritt | Was? |\n> | 1 | Klammern auflösen und jede Seite zusammenfassen |\n> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |\n> | 3 | durch die Zahl vor x dividieren |\n> | 4 | Probe in der ersten Gleichung |\n\n**Mit Technologie** bekommst du die Lösung x = 7:\n• **GeoGebra (CAS):** Löse(3(x - 2) = x + 8)\n• **TI-Nspire CAS:** solve(3(x-2)=x+8,x)\n• **ClassPad II:** solve(3(x-2)=x+8,x)"
    },
    {
     "typ": "aufgaben",
@@ -648,8 +648,8 @@
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 5,
+  "neu": "Fassung 5: Die Merkbox „Besondere Vierecke“ zeigt fünf Vierecke, das Deltoid wird später nicht gebraucht. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 50 Minuten.",
   "schritte": [
@@ -715,7 +715,7 @@
    {
     "typ": "text",
     "titel": "Vierecke",
-    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.\n\n[[Bild mb-paraw]]\n\n~ α + β = 180°"
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.\n\n[[Bild mb-paraw]]\n\n~ α + β = 180°"
    },
    {
     "typ": "aufgaben",
@@ -746,8 +746,8 @@
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
+  "v": 5,
+  "neu": "Fassung 5: Ein veralteter Hinweis beim Trapez ist gestrichen. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -774,7 +774,7 @@
    {
     "typ": "text",
     "titel": "Trapez",
-    "text": "Ein Grundstück hat zwei parallele Seiten mit 20 m und 30 m. Ihr Abstand ist 10 m. **Wie groß ist es ungefähr?** Ein Rechteck mit 20 m Länge ist zu klein, eines mit 30 m zu groß.\n\n[[Klick]]\n\nNimm die Mitte zwischen 20 und 30, also 25 m:\n\n~ 25 · 10 = 250 m²\n\nDas ist sogar der genaue Wert.\n\n> **Fläche des Trapezes**\n> [[Bild mb-ftrap]]\n> ~ A = [[(a + c) · h | 2]]\n> In Worten: Mittelwert der beiden parallelen Seiten mal Abstand.\n\n[[Klick]]\n\nMit der Formel: (30 + 20) · 10 : 2 = 250 ✓\n\nDas Trapez kommt später wieder, wenn du Flächen unter Kurven näherungsweise berechnest."
+    "text": "Ein Grundstück hat zwei parallele Seiten mit 20 m und 30 m. Ihr Abstand ist 10 m. **Wie groß ist es ungefähr?** Ein Rechteck mit 20 m Länge ist zu klein, eines mit 30 m zu groß.\n\n[[Klick]]\n\nNimm die Mitte zwischen 20 und 30, also 25 m:\n\n~ 25 · 10 = 250 m²\n\nDas ist sogar der genaue Wert.\n\n> **Fläche des Trapezes**\n> [[Bild mb-ftrap]]\n> ~ A = [[(a + c) · h | 2]]\n> In Worten: Mittelwert der beiden parallelen Seiten mal Abstand.\n\n[[Klick]]\n\nMit der Formel: (30 + 20) · 10 : 2 = 250 ✓"
    },
    {
     "typ": "aufgaben",
@@ -843,7 +843,7 @@
   "v": 3,
   "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
   "titel": "Potenzen",
-  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
+  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 55 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -934,10 +934,10 @@
  {
   "id": "v-m2-zehner",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "v": 4,
+  "neu": "Fassung 4: Die Tabelle der Vorsilben zeigt nur mehr die sechs, die in den Aufgaben vorkommen (Giga bis Nano). Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
-  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 60 Minuten.",
+  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -947,7 +947,7 @@
    {
     "typ": "text",
     "titel": "Zehnerpotenzen lesen",
-    "text": "**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.\n\n| Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |\n| 1 mit 12 Nullen | Billion | 10¹² | Tera (T) |\n| 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |\n| 1 000 000 | Million | 10⁶ | Mega (M) |\n| 1 000 | tausend | 10³ | Kilo (k) |\n| 100 | hundert | 10² | Hekto (h) |\n| 10 | zehn | 10¹ | Deka (da) |\n| 1 | eins | 10⁰ | |\n| 0,1 | Zehntel | 10⁻¹ | Dezi (d) |\n| 0,01 | Hundertstel | 10⁻² | Zenti (c) |\n| 0,001 | Tausendstel | 10⁻³ | Milli (m) |\n| 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |\n| 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nBei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.\n\nDie Vorsilben stehen bei der Matura in der Formelsammlung (Abschnitt 2).\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
+    "text": "**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.\n\n| Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |\n| 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |\n| 1 000 000 | Million | 10⁶ | Mega (M) |\n| 1 000 | tausend | 10³ | Kilo (k) |\n| 1 | eins | 10⁰ | |\n| 0,001 | Tausendstel | 10⁻³ | Milli (m) |\n| 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |\n| 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nBei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.\n\nDiese und weitere Vorsilben, etwa Zenti oder Hekto, stehen bei der Matura in der Formelsammlung (Abschnitt 2).\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
    },
    {
     "typ": "text",
@@ -1023,8 +1023,8 @@
  {
   "id": "v-m2-wurzeln",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "v": 4,
+  "neu": "Fassung 4: Der Hinweis zur Technologie gilt jetzt für alle Programme. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
   "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 40 Minuten.",
   "schritte": [
@@ -1074,7 +1074,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Regel | Beispiel |\n| √a · √a = a | √81 = 9 |\n| √a · √b = √(a · b) | √4 · √9 = √36 |\n| ³√a | ³√27 = 3 |\n| a[[^1/n]] = ⁿ√a | 9[[^1/2]] = 3 |\n| a[[^m/n]] = ⁿ√(aᵐ) | 8[[^2/3]] = 4 |\n\n**Typische Fehler:** √(9 + 16) = 3 + 4 rechnen; durch 2 dividieren statt die Wurzel ziehen; √25 = −5 schreiben; Zähler und Nenner der Hochzahl verwechseln.\n\n**Am Computer:** In GeoGebra und am TI-Nspire tippst du 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet."
+    "text": "| Regel | Beispiel |\n| √a · √a = a | √81 = 9 |\n| √a · √b = √(a · b) | √4 · √9 = √36 |\n| ³√a | ³√27 = 3 |\n| a[[^1/n]] = ⁿ√a | 9[[^1/2]] = 3 |\n| a[[^m/n]] = ⁿ√(aᵐ) | 8[[^2/3]] = 4 |\n\n**Typische Fehler:** √(9 + 16) = 3 + 4 rechnen; durch 2 dividieren statt die Wurzel ziehen; √25 = −5 schreiben; Zähler und Nenner der Hochzahl verwechseln.\n\n**Mit Technologie:** Du tippst 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet."
    },
    {
     "typ": "aufgaben",
@@ -1143,7 +1143,7 @@
   "v": 3,
   "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
   "titel": "Klammern und binomische Formeln",
-  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 65 Minuten.",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1231,7 +1231,7 @@
   "v": 3,
   "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
   "titel": "Formeln umformen und deuten",
-  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
+  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1316,10 +1316,10 @@
  {
   "id": "v-m2-ungleichungen",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
+  "v": 4,
+  "neu": "Fassung 4: „Tarife vergleichen“ steht jetzt vor der Übung 2, damit nach der letzten Übung gleich die Zusammenfassung kommt. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
   "titel": "Ungleichungen und Intervalle",
-  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 75 Minuten.",
+  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 55 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1357,6 +1357,11 @@
     "text": "2 < 5 stimmt. **Bleibt das Zeichen richtig, wenn man auf beiden Seiten dasselbe rechnet?** Überleg zuerst und probier dann alle Knöpfe.\n\n[[Klick]]\n\n[[Animation unglmal]]\n\n[[Klick]]\n\nBei einer negativen Zahl tauschen die beiden die Plätze: −2 > −5.\n\n> **Das Zeichen umdrehen**\n> Multipliziert oder dividiert man eine Ungleichung mit einer **negativen** Zahl, dreht sich das Zeichen um. Aus < wird >, aus ≤ wird ≥.\n> Beim Addieren und Subtrahieren bleibt es immer gleich.\n\n**Löse −3x + 5 ≤ 17.**\n\n[[Klick]]\n\n~ −3x + 5 ≤ 17 | − 5\n~ −3x ≤ 12 | : (−3)\n~ x ≥ −4\n\n**Probe mit x = 0:** 5 ≤ 17 stimmt, und 0 ≥ −4 stimmt auch. ✓"
    },
    {
+    "typ": "text",
+    "titel": "Tarife vergleichen",
+    "text": "Ein Fitnessstudio bietet zwei Tarife an:\n\n| | Beitrag im Monat | pro Besuch |\n| Tarif A | 20 € | 5 € |\n| Tarif B | 44 € | 2 € |\n\n**Ab wie vielen Besuchen ist B günstiger?** Stell eine Ungleichung für x Besuche auf.\n\n[[Klick]]\n\nB ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.\n\n~ 44 + 2x < 20 + 5x | − 2x\n~ 44 < 20 + 3x | − 20\n~ 24 < 3x | : 3\n~ 8 < x\n\n[[Klick]]\n\n8 < x heißt dasselbe wie x > 8. **Schreib eine Antwort in Worten:**\n\n[[Klick]]\n\n„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €."
+   },
+   {
     "typ": "aufgaben",
     "titel": "Übung 2: Ungleichungen lösen",
     "aufgaben": [
@@ -1384,11 +1389,6 @@
      "m2-un3-beide",
      "m2-un3-luecke"
     ]
-   },
-   {
-    "typ": "text",
-    "titel": "Tarife vergleichen",
-    "text": "Ein Fitnessstudio bietet zwei Tarife an:\n\n| | Beitrag im Monat | pro Besuch |\n| Tarif A | 20 € | 5 € |\n| Tarif B | 44 € | 2 € |\n\n**Ab wie vielen Besuchen ist B günstiger?** Stell eine Ungleichung für x Besuche auf.\n\n[[Klick]]\n\nB ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.\n\n~ 44 + 2x < 20 + 5x | − 2x\n~ 44 < 20 + 3x | − 20\n~ 24 < 3x | : 3\n~ 8 < x\n\n[[Klick]]\n\n8 < x heißt dasselbe wie x > 8. **Schreib eine Antwort in Worten:**\n\n[[Klick]]\n\n„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €."
    },
    {
     "typ": "text",
@@ -1499,10 +1499,10 @@
  {
   "id": "v-m2-kreis",
   "m": 2,
-  "v": 4,
-  "neu": "Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "v": 5,
+  "neu": "Fassung 5: „Was passiert, wenn …?“ ist auf die Frage und die Tabelle gekürzt. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
-  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
+  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1556,7 +1556,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "[[Bild kk-dosen]]\n\n**Eine Dose wird doppelt so breit, aber nicht höher. Passt doppelt so viel hinein?**\n\n[[Klick]]\n\nSetz 2r statt r in die Formel ein:\n\n~ V = (2r)² · π · h = 4 · r² · π · h\n\nEs passt **viermal** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
+    "text": "[[Bild kk-dosen]]\n\n**Eine Dose wird doppelt so breit, aber nicht höher. Passt doppelt so viel hinein?**\n\n[[Klick]]\n\nNein, es passt **viermal** so viel hinein: (2r)² = 4 · r². Der Radius zählt im Quadrat, die Höhe nur einfach. Das kennst du vom Verdoppeln bei den Formeln.\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
    },
    {
     "typ": "aufgaben",
@@ -1663,10 +1663,10 @@
  {
   "id": "v-m3-qg-formel",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Die p-q-Form steht nur mehr kurz da, ohne zweite Rechnung. Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.",
   "titel": "Die Lösungsformel",
-  "beschr": "Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.",
+  "beschr": "Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, Textaufgaben mit Deutung der Lösungen, Lösen mit Technologie (AG 2.3). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1689,7 +1689,7 @@
    {
     "typ": "text",
     "titel": "In die Formel einsetzen",
-    "text": "**Löse Mias Gleichung 15 + 10t − 5t² = 0 mit der großen Lösungsformel.**\n\n[[Klick]]\n\nGeordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15:\n\n~ t₁,₂ = [[−10 ± √(10² − 4 · (−5) · 15) | 2 · (−5)]]\n~ t₁,₂ = [[−10 ± √(100 + 300) | −10]]\n~ t₁,₂ = [[−10 ± √400 | −10]] = [[−10 ± 20 | −10]]\n~ t₁ = [[−10 + 20 | −10]] = [[10 | −10]] = −1\n~ t₂ = [[−10 − 20 | −10]] = [[−30 | −10]] = 3\n~ L = {−1; 3}\n\n**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.\n\n**Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.\n\n**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24."
+    "text": "**Löse Mias Gleichung 15 + 10t − 5t² = 0 mit der großen Lösungsformel.**\n\n[[Klick]]\n\nGeordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15:\n\n~ t₁,₂ = [[−10 ± √(10² − 4 · (−5) · 15) | 2 · (−5)]]\n~ t₁,₂ = [[−10 ± √(100 + 300) | −10]]\n~ t₁,₂ = [[−10 ± √400 | −10]] = [[−10 ± 20 | −10]]\n~ t₁ = [[−10 + 20 | −10]] = [[10 | −10]] = −1\n~ t₂ = [[−10 − 20 | −10]] = [[−30 | −10]] = 3\n~ L = {−1; 3}\n\n**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.\n\n**Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}.\n• **TI-Nspire CAS:** solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3.\n• **ClassPad II:** solve(15+10*t-5*t^2=0,t) liefert {t = −1, t = 3}.\n\nBei der 20-m-Plattform kommen die Lösungen t = 1 ± √5 heraus. Den Näherungswert t ≈ 3,24 bekommst du so: [[GeoGebra: In GeoGebra mit NLöse(…).]] [[TI-Nspire: Am TI-Nspire mit Strg + Enter.]] [[ClassPad: Am ClassPad stellst du unten in der Statusleiste von „Standard“ auf „Dezimal“ um.]]"
    },
    {
     "typ": "aufgaben",
@@ -1703,7 +1703,7 @@
    {
     "typ": "text",
     "titel": "Die p-q-Form",
-    "text": "In vielen Büchern steht noch eine zweite Formel. Dividiert man die Gleichung durch a, steht vor x² eine 1. Das ist die **p-q-Form** (Normalform), und dazu gehört die **kleine Lösungsformel**:\n\n~ x² + p · x + q = 0\n~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n\n**Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.\n\n**Löse t² − 2t − 3 = 0.** Das ist Mias Gleichung, durch −5 dividiert.\n\n[[Klick]]\n\n~ t₁,₂ = [[2 ± √((−2)² − 4 · 1 · (−3)) | 2 · 1]]\n~ t₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± √16 | 2]] = [[2 ± 4 | 2]]\n~ t₁ = [[2 − 4 | 2]] = −1\n~ t₂ = [[2 + 4 | 2]] = 3\n\nDie Lösungen sind dieselben wie vorhin. Die p-q-Form kommt beim Satz von Vieta wieder vor.\n\n[[Lernpfad: Extra: Vieta und komplexe Lösungen]]"
+    "text": "In vielen Büchern steht noch eine zweite Formel. Dividiert man die Gleichung durch a, steht vor x² eine 1. Das ist die **p-q-Form** (Normalform), und dazu gehört die **kleine Lösungsformel**:\n\n~ x² + p · x + q = 0\n~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n\n**Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.\n\nDie p-q-Form kommt beim Satz von Vieta wieder vor.\n\n[[Lernpfad: Extra: Vieta und komplexe Lösungen]]"
    },
    {
     "typ": "text",
@@ -1916,8 +1916,8 @@
  {
   "id": "v-m3-fkt-grund",
   "m": 3,
-  "v": 5,
-  "neu": "Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
   "titel": "Funktionen: Grundlagen",
   "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.",
   "schritte": [
@@ -1958,7 +1958,7 @@
    {
     "typ": "text",
     "titel": "Werte ablesen und deuten",
-    "text": "Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**\n\n[[Klick]]\n\n| Masse | [[+]] Preis |\n| 1 kg | 3 · 1 = 3 € |\n| 2 kg | 3 · 2 = 6 € |\n| x kg | 3 · x € |\n\n[[Klick]]\n\nFür jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also\n\n~ P(x) = 3 · x\n\nDabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**\n\n[[Klick]]\n\n[[Bild fk-preis]]\n\n**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:\n\n~ P(4) = 3 · 4 = 12\n\n4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.\n\n[[Klick]]\n\n**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:\n\n~ 3 · x = 18 | : 3\n~ x = 6\n\nFür 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.\n\n> **Funktionswert und Stelle**\n> [[Bild fk-ablesen-allg]]\n> | gesucht | rechnerisch |\n> | Funktions­wert f(a) | a in die Formel einsetzen |\n> | Stelle x mit f(x) = b | die Gleichung lösen |\n> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?\n> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)."
+    "text": "Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**\n\n[[Klick]]\n\n| Masse | [[+]] Preis |\n| 1 kg | 3 · 1 = 3 € |\n| 2 kg | 3 · 2 = 6 € |\n| x kg | 3 · x € |\n\n[[Klick]]\n\nFür jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also\n\n~ P(x) = 3 · x\n\nDabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**\n\n[[Klick]]\n\n[[Bild fk-preis]]\n\n**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:\n\n~ P(4) = 3 · 4 = 12\n\n4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.\n\n[[Klick]]\n\n**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:\n\n~ 3 · x = 18 | : 3\n~ x = 6\n\nFür 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.\n\n> **Funktionswert und Stelle**\n> [[Bild fk-ablesen-allg]]\n> | gesucht | rechnerisch |\n> | Funktions­wert f(a) | a in die Formel einsetzen |\n> | Stelle x mit f(x) = b | die Gleichung lösen |\n> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?\n> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.\n\n**Mit Technologie** speicherst du die Funktion und rechnest dann mit ihr:\n• **GeoGebra (CAS):** P(x):=3*x, dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}.\n• **TI-Nspire CAS:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)\n• **ClassPad II:** Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)"
    },
    {
     "typ": "aufgaben",
@@ -1991,8 +1991,8 @@
  {
   "id": "v-m3-lf-kd",
   "m": 3,
-  "v": 5,
-  "neu": "Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
+  "v": 7,
+  "neu": "Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 5: Tabelle bei „Linear oder nicht?“ mit Δx und Δf. Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
   "titel": "Lineare Funktionen: k und d",
   "beschr": "Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.",
   "schritte": [
@@ -2034,17 +2034,17 @@
    {
     "typ": "text",
     "titel": "Graphen zeichnen und Schnittpunkte mit den Achsen",
-    "text": "**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 4 ohne Wertetabelle?**\n\n[[Klick]]\n\n[[Bild lf-zeichnen]]\n\n**Startpunkt:** d = 4, also (0 | 4).\n\n**Steigungsdreieck:** k = −0,75 = −[[3 | 4]]. Das Minus heißt: nach unten.\n\n~ 1 nach rechts → [[3 | 4]] nach unten | · 4\n~ 4 nach rechts → 3 nach unten\n\nSo kommt man vom Startpunkt zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.\n\n**Wo schneidet der Graph von g(x) = 0,5 · x − 2 die beiden Achsen?**\n\n[[Klick]]\n\n[[Bild lf-achsen]]\n\n**Senkrechte Achse:** Dort ist x = 0.\n\n~ g(0) = 0,5 · 0 − 2 = −2\n\nDer Schnittpunkt ist (0 | −2).\n\n**Waagrechte Achse:** Dort ist g(x) = 0. Diese Stelle heißt **Nullstelle**.\n\n~ 0,5 · x − 2 = 0 | + 2\n~ 0,5 · x = 2 | : 0,5\n~ x = 4\n\nDer Schnittpunkt ist N = (4 | 0).\n\n> **Schnittpunkte mit den Achsen**\n> | Achse | Rechnung |\n> | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |\n> | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |\n\n**Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt."
+    "text": "**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 4 ohne Wertetabelle?**\n\n[[Klick]]\n\n[[Bild lf-zeichnen]]\n\n**Startpunkt:** d = 4, also (0 | 4).\n\n**Steigungsdreieck:** k = −0,75 = −[[3 | 4]]. Das Minus heißt: nach unten.\n\n~ 1 nach rechts → [[3 | 4]] nach unten | · 4\n~ 4 nach rechts → 3 nach unten\n\nSo kommt man vom Startpunkt zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.\n\n**Wo schneidet der Graph von g(x) = 0,5 · x − 2 die beiden Achsen?**\n\n[[Klick]]\n\n[[Bild lf-achsen]]\n\n**Senkrechte Achse:** Dort ist x = 0.\n\n~ g(0) = 0,5 · 0 − 2 = −2\n\nDer Schnittpunkt ist (0 | −2).\n\n**Waagrechte Achse:** Dort ist g(x) = 0. Diese Stelle heißt **Nullstelle**.\n\n~ 0,5 · x − 2 = 0 | + 2\n~ 0,5 · x = 2 | : 0,5\n~ x = 4\n\nDer Schnittpunkt ist N = (4 | 0).\n\n> **Schnittpunkte mit den Achsen**\n> | Achse | Rechnung |\n> | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |\n> | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |\n\n**Mit Technologie** bekommst du x = 4. Alle Programme verwenden den Dezimalpunkt.\n• **GeoGebra (CAS):** Löse(0.5x − 2 = 0, x)\n• **TI-Nspire CAS:** solve(0.5x − 2 = 0, x)\n• **ClassPad II:** solve(0.5x − 2 = 0, x)"
    },
    {
     "typ": "text",
     "titel": "Funktionsgleichung aufstellen mit dem Steigungsdreieck",
-    "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\n[[Bild lf-zwei]]\n\nDie Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\n**Dann d:** P = (6 | 2,5) einsetzen.\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]\n> Für d einen der Punkte in f(x) = k · x + d einsetzen.\n\n**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nAlso ist f(x) = −1,5 · x + 4."
+    "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\n[[Bild lf-zwei]]\n\nDie Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\n**Dann d:** P = (6 | 2,5) einsetzen.\n\n~ K(6) = 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]\n> Für d einen der Punkte in f(x) = k · x + d einsetzen.\n\n**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ f(−2) = −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nAlso ist f(x) = −1,5 · x + 4."
    },
    {
     "typ": "text",
     "titel": "Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen",
-    "text": "Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**\n\n[[Klick]]\n\nJeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:\n\n~ I: k · 6 + d = 2,5\n~ II: k · 14 + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, wie vorhin.\n\n> **Parameter einer Funktion bestimmen**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |\n> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |\n> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |\n> Man braucht so viele Punkte, wie Parameter gesucht sind.\n\n**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1."
+    "text": "Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**\n\n[[Klick]]\n\nJeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:\n\n~ I: K(6) = k · 6 + d = 2,5\n~ II: K(14) = k · 14 + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, wie vorhin.\n\n> **Parameter einer Funktion bestimmen**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |\n> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |\n> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |\n> Man braucht so viele Punkte, wie Parameter gesucht sind.\n\n**Mit Technologie** bekommst du k = 0,25 und d = 1:\n• **GeoGebra (CAS):** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d})\n• **TI-Nspire CAS:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})\n• **ClassPad II:** solve({6k + d = 2.5, 14k + d = 4.5}, {k, d})"
    },
    {
     "typ": "aufgaben",
@@ -2080,8 +2080,8 @@
  {
   "id": "v-m3-lf-modelle",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
   "titel": "Lineare Modelle und direkte Proportionalität",
   "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiel) (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
   "schritte": [
@@ -2108,7 +2108,7 @@
    {
     "typ": "text",
     "titel": "Zwei lineare Funktionen vergleichen",
-    "text": "Die beiden Leihauto-Tarife sind A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\n[[Bild lf2-tarife]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden:\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nDie Kosten bei 120 km:\n\n~ A(120) = 0,4 · 120 = 48\n\nBei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.\n\n> **Zwei lineare Funktionen vergleichen**\n> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.\n> ~ f(x) = g(x)\n> Den Funktionswert erhält man durch Einsetzen in f oder g.\n> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.\n\n**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt."
+    "text": "Die beiden Leihauto-Tarife sind A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\n[[Bild lf2-tarife]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden:\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nDie Kosten bei 120 km:\n\n~ A(120) = 0,4 · 120 = 48\n\nBei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.\n\n> **Zwei lineare Funktionen vergleichen**\n> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.\n> ~ f(x) = g(x)\n> Den Funktionswert erhält man durch Einsetzen in f oder g.\n> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.\n\n**Mit Technologie** bekommst du x = 120:\n• **GeoGebra (CAS):** Löse(0.4x = 0.15x + 30, x), graphisch mit Schneide(f, g)\n• **TI-Nspire CAS:** solve(0.4x = 0.15x + 30, x), graphisch mit Graph analysieren › Schnittpunkt\n• **ClassPad II:** solve(0.4x = 0.15x + 30, x), graphisch mit Analyse › Grafische Lösung › Schnittpunkt"
    },
    {
     "typ": "aufgaben",
@@ -2126,7 +2126,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit direkter Proportionalität",
-    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\nAnsatz für eine direkte Proportionalität:\n\n~ V(x) = k · x\n\nBekannt ist V(75) = 6. Einsetzen ergibt k:\n\n~ k · 75 = 6 | : 75\n~ k = 0,08\n\nDie Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.\n\n[[Klick]]\n\n~ V(200) = 0,08 · 200 = 16\n\nFür 200 km braucht es 16 L.\n\n[[Klick]]\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nMit 30 L kommt es 375 km weit.\n\n**Was bedeutet der Kehrwert von k?**\n\n[[Klick]]\n\n~ [[1 | k]] = [[1 | 0,08]] = 12,5\n\nDie Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit."
+    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\nAnsatz für eine direkte Proportionalität:\n\n~ V(x) = k · x\n\nBekannt ist V(75) = 6. Einsetzen ergibt k:\n\n~ V(75) = k · 75 = 6 | : 75\n~ k = 0,08\n\nDie Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.\n\n[[Klick]]\n\n~ V(200) = 0,08 · 200 = 16\n\nFür 200 km braucht es 16 L.\n\n[[Klick]]\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nMit 30 L kommt es 375 km weit.\n\n**Was bedeutet der Kehrwert von k?**\n\n[[Klick]]\n\n~ [[1 | k]] = [[1 | 0,08]] = 12,5\n\nDie Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit."
    },
    {
     "typ": "aufgaben",
@@ -2177,8 +2177,8 @@
  {
   "id": "v-m3-qf-graph",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Quadratische Funktionen: Graph, Scheitel und Nullstellen",
   "beschr": "Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.",
   "schritte": [
@@ -2195,7 +2195,7 @@
    {
     "typ": "text",
     "titel": "Nullstellen berechnen",
-    "text": "**Wie berechnet man, wo das Wasser landet?** Dort ist die Höhe 0, also h(x) = 0.\n\n[[Klick]]\n\nDas ist eine quadratische Gleichung mit a = −0,5, b = 2 und c = 0:\n\n~ −0,5 · x² + 2 · x = 0\n~ x₁,₂ = [[−2 ± √(2² − 4 · (−0,5) · 0) | 2 · (−0,5)]]\n~ x₁,₂ = [[−2 ± √4 | −1]] = [[−2 ± 2 | −1]]\n~ x₁ = [[−2 + 2 | −1]] = 0\n~ x₂ = [[−2 − 2 | −1]] = 4\n\nBei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.\n\n> **Nullstellen**\n> ~ f(x) = 0\n> Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x und schreibst Löse(h(x)=0). Am TI-Nspire (Calculator) schreibst du solve(-0.5x^2+2x=0,x)."
+    "text": "**Wie berechnet man, wo das Wasser landet?** Dort ist die Höhe 0, also h(x) = 0.\n\n[[Klick]]\n\nDas ist eine quadratische Gleichung mit a = −0,5, b = 2 und c = 0:\n\n~ −0,5 · x² + 2 · x = 0\n~ x₁,₂ = [[−2 ± √(2² − 4 · (−0,5) · 0) | 2 · (−0,5)]]\n~ x₁,₂ = [[−2 ± √4 | −1]] = [[−2 ± 2 | −1]]\n~ x₁ = [[−2 + 2 | −1]] = 0\n~ x₂ = [[−2 − 2 | −1]] = 4\n\nBei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.\n\n> **Nullstellen**\n> ~ f(x) = 0\n> Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** h(x):=-0.5x^2+2x speichern, dann Löse(h(x)=0)\n• **TI-Nspire CAS:** solve(-0.5x^2+2x=0,x)\n• **ClassPad II:** solve(-0.5x^2+2x=0,x)"
    },
    {
     "typ": "text",
@@ -2205,7 +2205,7 @@
    {
     "typ": "text",
     "titel": "Den Scheitel berechnen",
-    "text": "**Wo ist der höchste Punkt des Springbrunnens h(x) = −0,5 · x² + 2 · x?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nHier ist a = −0,5 und b = 2:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2).\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 8 · x + 3?**\n\n[[Klick]]\n\nHier ist a = 2 und b = −8:\n\n~ xₛ = −[[−8 | 2 · 2]] = [[8 | 4]] = 2\n~ yₛ = f(2) = 2 · 2² − 8 · 2 + 3 = 8 − 16 + 3 = −5\n\nDer Scheitel ist S = (2 | −5).\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum."
+    "text": "**Wo ist der höchste Punkt des Springbrunnens h(x) = −0,5 · x² + 2 · x?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nHier ist a = −0,5 und b = 2:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2).\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 8 · x + 3?**\n\n[[Klick]]\n\nHier ist a = 2 und b = −8:\n\n~ xₛ = −[[−8 | 2 · 2]] = [[8 | 4]] = 2\n~ yₛ = f(2) = 2 · 2² − 8 · 2 + 3 = 8 − 16 + 3 = −5\n\nDer Scheitel ist S = (2 | −5).\n\n**Mit Technologie** findest du den Scheitel (2 | −5) so:\n• **GeoGebra (CAS):** f(x):=2x^2-8x+3 speichern, dann Extremum(f)\n• **TI-Nspire CAS:** den Graphen zeichnen, dann Menü, Graph analysieren, Minimum\n• **ClassPad II:** den Graphen zeichnen, dann Analyse › Grafische Lösung › Minimum"
    },
    {
     "typ": "aufgaben",
@@ -2245,7 +2245,7 @@
    {
     "typ": "text",
     "titel": "Funktionsgleichung aus Punkten",
-    "text": "**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nDer Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:\n\n~ I: c = 3\n~ II: a + b + c = 0\n~ III: 16a + 4b + c = 3\n\nc = 3 in II und III einsetzen:\n\n~ II: a + b = −3\n~ III: 16a + 4b = 0 | : 4\n\nDie dritte Gleichung heißt jetzt 4a + b = 0. Zieht man II davon ab, fällt b weg:\n\n~ 3a = 3 | : 3\n~ a = 1\n\na = 1 in II einsetzen:\n\n~ 1 + b = −3 | − 1\n~ b = −4\n\nAlso ist f(x) = x² − 4 · x + 3.\n\n**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire."
+    "text": "**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nDer Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:\n\n~ I: f(0) = c = 3\n~ II: f(1) = a + b + c = 0\n~ III: f(4) = 16a + 4b + c = 3\n\nc = 3 in II und III einsetzen:\n\n~ II: a + b = −3\n~ III: 16a + 4b = 0 | : 4\n\nDie dritte Gleichung heißt jetzt 4a + b = 0. Zieht man II davon ab, fällt b weg:\n\n~ 3a = 3 | : 3\n~ a = 1\n\na = 1 in II einsetzen:\n\n~ 1 + b = −3 | − 1\n~ b = −4\n\nAlso ist f(x) = x² − 4 · x + 3.\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c})\n• **TI-Nspire CAS:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})\n• **ClassPad II:** solve({c=3, a+b+c=0, 16a+4b+c=3}, {a,b,c})"
    },
    {
     "typ": "aufgaben",
@@ -2277,10 +2277,10 @@
  {
   "id": "v-m3-qf-null",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Quadratische Funktionen: Anwendungen",
-  "beschr": "Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten (FA 1.5, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.",
+  "beschr": "Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten (FA 1.6, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2298,7 +2298,7 @@
    {
     "typ": "text",
     "titel": "Der Torbogen",
-    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild qf-bogen]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0:\n\n~ f(x) = a · x² + c\n\nBekannt sind die Punkte (0 | 10) und (20 | 0):\n\n~ I: a · 0² + c = 10\n~ II: a · 20² + c = 0\n\nAus I folgt c = 10. In II einsetzen:\n\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDie Funktionsgleichung ist f(x) = −0,025 · x² + 10."
+    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild qf-bogen]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0:\n\n~ f(x) = a · x² + c\n\nBekannt sind die Punkte (0 | 10) und (20 | 0):\n\n~ I: f(0) = a · 0² + c = 10\n~ II: f(20) = a · 20² + c = 0\n\nAus I folgt c = 10. In II einsetzen:\n\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDie Funktionsgleichung ist f(x) = −0,025 · x² + 10."
    },
    {
     "typ": "aufgaben",
@@ -2310,7 +2310,7 @@
    {
     "typ": "text",
     "titel": "Der Golfball am Hang",
-    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2).\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.\n\n**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire."
+    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2).\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Löse(h(x)=g(x))\n• **TI-Nspire CAS:** solve(h(x)=g(x),x)\n• **ClassPad II:** solve(h(x)=g(x),x)"
    },
    {
     "typ": "aufgaben",
@@ -2349,8 +2349,8 @@
  {
   "id": "v-m3-ip",
   "m": 3,
-  "v": 5,
-  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
+  "v": 7,
+  "neu": "Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
   "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
@@ -2367,7 +2367,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit indirekter Proportionalität",
-    "text": "Für eine Radtour brauchst du 3 Stunden, wenn du durchschnittlich 20 km/h fährst. **Wie lange brauchst du mit 15 km/h? Wie schnell musst du fahren, damit du nur 2 Stunden brauchst?**\n\n[[Klick]]\n\n[[Bild ip-radtour]]\n\nJe schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. Die Zeit t ist indirekt proportional zur Geschwindigkeit v:\n\n~ t(v) = [[c | v]]\n\nBekannt ist t(20) = 3. Einsetzen ergibt c:\n\n~ [[c | 20]] = 3 | · 20\n~ c = 60\n\nDie Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.\n\n[[Klick]]\n\n~ t(15) = [[60 | 15]] = 4\n\nMit 15 km/h brauchst du 4 Stunden.\n\n[[Klick]]\n\n~ [[60 | v]] = 2 | · v\n~ 60 = 2 · v | : 2\n~ v = 30\n\nFür 2 Stunden musst du 30 km/h fahren."
+    "text": "Für eine Radtour brauchst du 3 Stunden, wenn du durchschnittlich 20 km/h fährst. **Wie lange brauchst du mit 15 km/h? Wie schnell musst du fahren, damit du nur 2 Stunden brauchst?**\n\n[[Klick]]\n\n[[Bild ip-radtour]]\n\nJe schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. Die Zeit t ist indirekt proportional zur Geschwindigkeit v:\n\n~ t(v) = [[c | v]]\n\nBekannt ist t(20) = 3. Einsetzen ergibt c:\n\n~ t(20) = [[c | 20]] = 3 | · 20\n~ c = 60\n\nDie Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.\n\n[[Klick]]\n\n~ t(15) = [[60 | 15]] = 4\n\nMit 15 km/h brauchst du 4 Stunden.\n\n[[Klick]]\n\n~ [[60 | v]] = 2 | · v\n~ 60 = 2 · v | : 2\n~ v = 30\n\nFür 2 Stunden musst du 30 km/h fahren."
    },
    {
     "typ": "text",
@@ -2386,7 +2386,7 @@
    {
     "typ": "text",
     "titel": "Der Graph: eine Hyperbel",
-    "text": "**Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn x auch negativ sein darf?**\n\n[[Klick]]\n\n[[Bild ip-sechs]]\n\n| x | f(x) |\n| −6 | [[+]] −1 |\n| −3 | [[+]] −2 |\n| −2 | [[+]] −3 |\n| −1 | [[+]] −6 |\n| 0 | [[+]] nicht definiert |\n| 1 | [[+]] 6 |\n| 2 | [[+]] 3 |\n| 3 | [[+]] 2 |\n| 6 | [[+]] 1 |\n\n[[Klick]]\n\nDurch 0 kann man nicht dividieren. Darum gehört 0 nicht zur Definitionsmenge:\n\n~ D = ℝ ∖ {0}\n\nDer Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.\n\n**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x."
+    "text": "**Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn x auch negativ sein darf?**\n\n[[Klick]]\n\n[[Bild ip-sechs]]\n\n| x | f(x) |\n| −6 | [[+]] −1 |\n| −3 | [[+]] −2 |\n| −2 | [[+]] −3 |\n| −1 | [[+]] −6 |\n| 0 | [[+]] nicht definiert |\n| 1 | [[+]] 6 |\n| 2 | [[+]] 3 |\n| 3 | [[+]] 2 |\n| 6 | [[+]] 1 |\n\n[[Klick]]\n\nDurch 0 kann man nicht dividieren. Darum gehört 0 nicht zur Definitionsmenge:\n\n~ D = ℝ ∖ {0}\n\nDer Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.\n\n**Mit Technologie** zeichnest du den Graphen so:\n• **GeoGebra:** f(x)=6/x in die Eingabezeile tippen\n• **TI-Nspire:** in der Graphs-Applikation f1(x)=6/x eingeben\n• **ClassPad II:** im Menü Grafik & Tabelle y1=6/x eingeben"
    },
    {
     "typ": "text",
@@ -2425,8 +2425,8 @@
  {
   "id": "v-m3-pot",
   "m": 3,
-  "v": 5,
-  "neu": "Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "v": 6,
+  "neu": "Fassung 6: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -2462,7 +2462,7 @@
    {
     "typ": "text",
     "titel": "a und b aus zwei Punkten",
-    "text": "Eine Pizzeria berechnet den Preis P(d) (in €) aus dem Durchmesser d (in cm) mit P(d) = a · d² + b. Eine Pizza mit 20 cm kostet 6 €, eine mit 40 cm kostet 18 €. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\nBeide Wertepaare einsetzen:\n\n~ P(20) = 6\n~ a · 20² + b = 6\n~ 400 · a + b = 6\n\n~ P(40) = 18\n~ a · 40² + b = 18\n~ 1 600 · a + b = 18\n\n[[Klick]]\n\nDie erste Gleichung von der zweiten subtrahieren, dann fällt b weg:\n\n~ 1 200 · a = 12 | : 1 200\n~ a = 0,01\n\na in die erste Gleichung einsetzen:\n\n~ 400 · 0,01 + b = 6\n~ 4 + b = 6 | − 4\n~ b = 2\n\nDie Funktionsgleichung ist P(d) = 0,01 · d² + 2.\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\n**Bedeutung:** b = 2 ist der Grundpreis in €, der bei jeder Pizza gleich ist. Der Teil 0,01 · d² wächst mit der Fläche der Pizza: Doppelter Durchmesser, vierfacher Wert.\n\n> **a und b bestimmen**\n> Zwei Punkte in f(x) = a · xᶻ + b einsetzen und das Gleichungssystem lösen.\n> Ist der Punkt (0 | b) bekannt, dann hast du b sofort."
+    "text": "Eine Pizzeria berechnet den Preis P(d) (in €) aus dem Durchmesser d (in cm) mit P(d) = a · d² + b. Eine Pizza mit 20 cm kostet 6 €, eine mit 40 cm kostet 18 €. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\nBeide Wertepaare einsetzen:\n\n~ I: P(20) = a · 20² + b = 6\n~ II: P(40) = a · 40² + b = 18\n\nDie Quadrate ausrechnen:\n\n~ I: 400 · a + b = 6\n~ II: 1 600 · a + b = 18\n\n[[Klick]]\n\nZieht man I von II ab, fällt b weg:\n\n~ II − I: 1 200 · a = 12 | : 1 200\n~ a = 0,01\n\na in I einsetzen:\n\n~ 400 · 0,01 + b = 6\n~ 4 + b = 6 | − 4\n~ b = 2\n\nDie Funktionsgleichung ist P(d) = 0,01 · d² + 2.\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\n**Bedeutung:** b = 2 ist der Grundpreis in €, der bei jeder Pizza gleich ist. Der Teil 0,01 · d² wächst mit der Fläche der Pizza: Doppelter Durchmesser, vierfacher Wert.\n\n> **a und b bestimmen**\n> Zwei Punkte in f(x) = a · xᶻ + b einsetzen und das Gleichungssystem lösen.\n> Ist der Punkt (0 | b) bekannt, dann hast du b sofort."
    },
    {
     "typ": "aufgaben",
@@ -2504,8 +2504,8 @@
  {
   "id": "v-m3-tr-grund",
   "m": 3,
-  "v": 5,
-  "neu": "Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
   "titel": "Trigonometrie: Sinus, Cosinus und Tangens",
   "beschr": "Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.",
   "schritte": [
@@ -2527,7 +2527,7 @@
    {
     "typ": "text",
     "titel": "Werte mit Technologie",
-    "text": "**Wie bekommst du sin 35°?**\n\n[[Klick]]\n\nMit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingestellt sein.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\nBekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD)."
+    "text": "**Wie bekommst du sin 35°?**\n\n[[Klick]]\n\nMit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingestellt sein.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| ClassPad II | Unten in der Statusleiste den Winkel auf Grad stellen und „Dezimal“ wählen. Dann sin(35) eingeben. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\nBekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD)."
    },
    {
     "typ": "text",
@@ -2552,7 +2552,7 @@
    {
     "typ": "text",
     "titel": "Winkel berechnen",
-    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Sie steht sicher, wenn der Winkel mit dem Boden zwischen 65° und 75° liegt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n[[Klick]]\n\n> **Winkel berechnen**\n> Mit sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Seitenverhältnis den Winkel.\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |"
+    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Sie steht sicher, wenn der Winkel mit dem Boden zwischen 65° und 75° liegt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n[[Klick]]\n\n> **Winkel berechnen**\n> Mit sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Seitenverhältnis den Winkel.\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| ClassPad II | cos⁻¹(0.3) von der Tastatur Trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |"
    },
    {
     "typ": "text",
@@ -2754,8 +2754,8 @@
  {
   "id": "v-m3-tr-extra",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.",
+  "v": 2,
+  "neu": "Fassung 2: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.",
   "titel": "Extra: Flächenformel, Sinussatz und Cosinussatz",
   "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: trigonometrische Flächenformel, Sinussatz und Cosinussatz mit Herleitung, zwei Lösungen beim Sinussatz, Vergleich mit dem Satz des Pythagoras, Vermessungsaufgaben. Etwa 60 Minuten.",
   "schritte": [
@@ -2796,7 +2796,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Der Sinussatz",
-    "text": "Den Flächeninhalt eines Dreiecks kannst du mit α oder mit β berechnen. **Was folgt, wenn du beide Formeln gleichsetzt?**\n\n[[Klick]]\n\n~ [[b · c · sin α | 2]] = [[a · c · sin β | 2]] | · 2\n~ b · c · sin α = a · c · sin β | : c\n~ b · sin α = a · sin β | : sin α\n~ b = [[a · sin β | sin α]] | : sin β\n~ [[b | sin β]] = [[a | sin α]]\n\nMit γ geht es genauso.\n\n[[Klick]]\n\n> **Sinussatz**\n> [[Bild mb-trx-namen]]\n> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]\n> In Worten: Dividierst du eine Seite durch den Sinus des Winkels gegenüber, kommt bei allen drei Seiten dasselbe heraus.\n\n[[Klick]]\n\nLenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:\n\n~ [[b | sin 60°]] = [[30 | sin 50°]] | · sin 60°\n~ b = [[30 · sin 60° | sin 50°]] ≈ 33,9\n\n**Mit Technologie:** Stell zuerst auf Grad um. GeoGebra (CAS): Löse(b/sin(60°)=30/sin(50°), b). TI-Nspire: solve(b/sin(60)=30/sin(50),b)."
+    "text": "Den Flächeninhalt eines Dreiecks kannst du mit α oder mit β berechnen. **Was folgt, wenn du beide Formeln gleichsetzt?**\n\n[[Klick]]\n\n~ [[b · c · sin α | 2]] = [[a · c · sin β | 2]] | · 2\n~ b · c · sin α = a · c · sin β | : c\n~ b · sin α = a · sin β | : sin α\n~ b = [[a · sin β | sin α]] | : sin β\n~ [[b | sin β]] = [[a | sin α]]\n\nMit γ geht es genauso.\n\n[[Klick]]\n\n> **Sinussatz**\n> [[Bild mb-trx-namen]]\n> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]\n> In Worten: Dividierst du eine Seite durch den Sinus des Winkels gegenüber, kommt bei allen drei Seiten dasselbe heraus.\n\n[[Klick]]\n\nLenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:\n\n~ [[b | sin 60°]] = [[30 | sin 50°]] | · sin 60°\n~ b = [[30 · sin 60° | sin 50°]] ≈ 33,9\n\n**Mit Technologie:** Stell zuerst auf Grad um.\n• **GeoGebra (CAS):** Löse(b/sin(60°)=30/sin(50°), b)\n• **TI-Nspire CAS:** solve(b/sin(60)=30/sin(50),b)\n• **ClassPad II:** solve(b/sin(60)=30/sin(50),b)"
    },
    {
     "typ": "text",
@@ -3026,8 +3026,8 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 10,
-  "neu": "Fassung 10: Mittelpunkt im Überblicksbild als ½ · (A + B). Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
+  "v": 11,
+  "neu": "Fassung 11: Beim Mittelpunkt steht zuerst das Beispiel mit der Fähre, dann die allgemeine Formel. Die Merkbox „Mehrere Vektoren addieren“ ist in der Merkbox „Vektoren kombinieren“ aufgegangen. Fassung 10: Mittelpunkt im Überblicksbild als ½ · (A + B). Fassung 9: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 8: Neue Reihenfolge (zuerst alles zur Fähre, dann Tanker und Kräfte), neue Aufgabe zu Wegen im Parkettmuster mit Gegenvektoren, ohne „Punkt gegeben, Zahl gesucht“ (kommt bei den Geraden), Bilder neben dem Text, Summe überall grün und Differenz rot, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“. Fassung 7: Merkboxen mit allgemeiner Skizze. Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
   "titel": "Rechnen mit Vektoren",
   "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation (AG 3.3). Etwa 50 Minuten.",
   "schritte": [
@@ -3063,7 +3063,7 @@
    {
     "typ": "text",
     "titel": "Drei Kräfte",
-    "text": "Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein Kästchen 100 N, also [[→F₁]] = [[vek 100; 300]], [[→F₂]] = [[vek 400; 100]] und [[→F₃]] = [[vek 100; −300]] (in N). **Wie bestimmt man die Gesamtkraft zeichnerisch und rechnerisch?**\n\n[[Klick]]\n\n[[Bild kraefte3]]\n\n**Zeichnerisch:** Man hängt alle drei Vektoren aneinander. Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Vektors.\n\n**Rechnerisch:** Man addiert Koordinate für Koordinate:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]\n~ = [[vek 100 + 400 + 100; 300 + 100 − 300]] = [[vek 600; 100]]\n\nBeides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben.\n\n> **Mehrere Vektoren addieren**\n> [[Bild mb-mehrere]]\n> Zeichnerisch: alle Vektoren aneinanderhängen, die Summe führt vom Schaft des ersten zur Spitze des letzten. Rechnerisch: Koordinate für Koordinate addieren."
+    "text": "Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein Kästchen 100 N, also [[→F₁]] = [[vek 100; 300]], [[→F₂]] = [[vek 400; 100]] und [[→F₃]] = [[vek 100; −300]] (in N). **Wie bestimmt man die Gesamtkraft zeichnerisch und rechnerisch?**\n\n[[Klick]]\n\n[[Bild kraefte3]]\n\n**Zeichnerisch:** Man hängt alle drei Vektoren aneinander. Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Vektors.\n\n**Rechnerisch:** Man addiert Koordinate für Koordinate:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]\n~ = [[vek 100 + 400 + 100; 300 + 100 − 300]] = [[vek 600; 100]]\n\nBeides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben."
    },
    {
     "typ": "text",
@@ -3088,7 +3088,7 @@
    {
     "typ": "text",
     "titel": "Der Mittelpunkt einer Strecke",
-    "text": "Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**\n\n[[Klick]]\n\nNach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M der Strecke AB. Zuerst allgemein. Von A aus geht man den halben Vektor [[→AB]]:\n\n~ M = A + [[1 | 2]] · [[→AB]] = A + [[1 | 2]] · (B − A)\n~ = A + [[1 | 2]] · B − [[1 | 2]] · A\n~ = [[1 | 2]] · A + [[1 | 2]] · B\n~ = [[1 | 2]] · (A + B)\n\n> **Mittelpunktsformel**\n> [[Bild mb-mitte]]\n> ~ M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B)\n> In Worten: Man addiert die beiden Punkte und halbiert. Jede Koordinate von M ist der Mittelwert der Koordinaten von A und B.\n\nJetzt mit Zahlen, auf beide Arten.\n\n**Variante 1, mit dem halben Vektor:**\n\n~ [[→AB]] = B − A = [[vek 100 − 20; 120 − 0]] = [[vek 80; 120]]\n~ M = A + [[1 | 2]] · [[→AB]]\n~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]\n\n**Variante 2, mit der Mittelpunktsformel:**\n\n~ M = [[1 | 2]] · (A + B) = [[1 | 2]] · [[vek 20 + 100; 0 + 120]]\n~ = [[1 | 2]] · [[vek 120; 120]] = [[vek 60; 60]]\n\nBeide Male kommt M = (60 | 60) heraus. Dort ist die Fähre nach 20 Sekunden."
+    "text": "Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**\n\n[[Klick]]\n\nNach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M der Strecke AB. Von A aus geht man den halben Vektor [[→AB]]:\n\n~ [[→AB]] = B − A = [[vek 100 − 20; 120 − 0]] = [[vek 80; 120]]\n~ M = A + [[1 | 2]] · [[→AB]]\n~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]\n\nNach 20 Sekunden ist die Fähre in M = (60 | 60).\n\n[[Klick]]\n\n**Allgemein** gilt für jede Strecke AB:\n\n~ M = A + [[1 | 2]] · [[→AB]] = A + [[1 | 2]] · (B − A)\n~ = A + [[1 | 2]] · B − [[1 | 2]] · A\n~ = [[1 | 2]] · A + [[1 | 2]] · B\n~ = [[1 | 2]] · (A + B)\n\n> **Mittelpunktsformel**\n> [[Bild mb-mitte]]\n> ~ M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B)\n> In Worten: Man addiert die beiden Punkte und halbiert. Jede Koordinate von M ist der Mittelwert der Koordinaten von A und B.\n\n**Probe mit der Mittelpunktsformel:**\n\n~ M = [[1 | 2]] · (A + B) = [[1 | 2]] · [[vek 20 + 100; 0 + 120]]\n~ = [[1 | 2]] · [[vek 120; 120]] = [[vek 60; 60]] ✓"
    },
    {
     "typ": "text",
@@ -3265,8 +3265,8 @@
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 7,
-  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
+  "v": 9,
+  "neu": "Fassung 9: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 8: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Bilder neben dem Text, zweite Gerade violett statt orange, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel und verschieden oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -3296,7 +3296,7 @@
    {
     "typ": "text",
     "titel": "Den Schnittpunkt berechnen",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], das Motorboot auf h: X = [[vek 6; 13]] + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ [[vek 2; 1]] + t · [[vek 3; 4]] = [[vek 6; 13]] + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Man schreibt beide so untereinander, wie sie dastehen:\n\n~ I: 2 + 3t = 6 + 2s | · 2\n~ II: 1 + 4t = 13 − 4s\n\nNach · 2 steht in I +4s und in II −4s. Addiert man die beiden Gleichungen, fällt s weg:\n\n~ I: 4 + [[leer 1]]6t = 12 + 4s\n~ II: 1 + [[leer 1]]4t = 13 − 4s\n~ I + II: 5 + 10t = 25 | − 5\n~ 10t = 20 | : 10\n~ t = 2\n\nt = 2 in g einsetzen:\n\n~ S = [[vek 2; 1]] + 2 · [[vek 3; 4]] = [[vek 8; 9]]\n\nProbe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Eingesetzt in h: [[vek 6; 13]] + 1 · [[vek 2; −4]] = [[vek 8; 9]] ✓\n\n> **Schnittpunkt zweier Geraden**\n> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.\n\n**Mit Technologie:** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s}) im CAS von GeoGebra oder solve(2+3t=6+2s and 1+4t=13-4s,{t,s}) am TI-Nspire liefert t = 2 und s = 1. Gibt es keinen Schnittpunkt, zeigt GeoGebra { } und der TI-Nspire „false“."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], das Motorboot auf h: X = [[vek 6; 13]] + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ [[vek 2; 1]] + t · [[vek 3; 4]] = [[vek 6; 13]] + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Man schreibt beide so untereinander, wie sie dastehen:\n\n~ I: 2 + 3t = 6 + 2s | · 2\n~ II: 1 + 4t = 13 − 4s\n\nNach · 2 steht in I +4s und in II −4s. Addiert man die beiden Gleichungen, fällt s weg:\n\n~ I: 4 + [[leer 1]]6t = 12 + 4s\n~ II: 1 + [[leer 1]]4t = 13 − 4s\n~ I + II: 5 + 10t = 25 | − 5\n~ 10t = 20 | : 10\n~ t = 2\n\nt = 2 in g einsetzen:\n\n~ S = [[vek 2; 1]] + 2 · [[vek 3; 4]] = [[vek 8; 9]]\n\nProbe: s aus I berechnen. 2 + 3 · 2 = 6 + 2s ergibt 8 = 6 + 2s, also s = 1. Eingesetzt in h: [[vek 6; 13]] + 1 · [[vek 2; −4]] = [[vek 8; 9]] ✓\n\n> **Schnittpunkt zweier Geraden**\n> Man setzt die Parameterdarstellungen gleich. Jede Koordinate liefert eine Gleichung, I und II. Man multipliziert so, dass beim Addieren ein Parameter wegfällt, und berechnet den anderen. Diesen setzt man in seine Gerade ein: t in g, s in h.\n\n**Mit Technologie** bekommst du t = 2 und s = 1:\n• **GeoGebra (CAS):** Löse({2 + 3t = 6 + 2s, 1 + 4t = 13 - 4s}, {t, s})\n• **TI-Nspire CAS:** solve({2+3t=6+2s, 1+4t=13-4s},{t,s})\n• **ClassPad II:** solve({2+3t=6+2s, 1+4t=13-4s},{t,s})\n\nGibt es keinen Schnittpunkt, hat das System keine Lösung: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt „false“.]] [[ClassPad: Der ClassPad zeigt „No Solution“.]]"
    },
    {
     "typ": "text",
@@ -3482,8 +3482,8 @@
  {
   "id": "v-m4-lgs",
   "m": 4,
-  "v": 7,
-  "neu": "Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
+  "v": 9,
+  "neu": "Fassung 9: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 8: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 7: Punkte, Vektoren und Gleichungen gibst du in mathematischer Schreibweise ein. Fassung 6: Gleichungen genau untereinander, die drei Lösungsfälle gezeichnet, mehr Aufgaben mit Parametern (parallel, ident, normal), ohne „Parameterform trifft Gleichung“, Bilder neben dem Text, neue Aufgabe „Von Zahlen zu Buchstaben“, weniger Aufgaben. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
   "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Parameter so bestimmen, dass die Geraden parallel und verschieden sind, ident sind oder normal aufeinander stehen (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
@@ -3495,7 +3495,7 @@
    {
     "typ": "text",
     "titel": "Das Gleichungssystem lösen",
-    "text": "Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nMan schreibt die beiden Gleichungen genau untereinander und addiert sie. Dabei fällt y weg:\n\n~ I: x − y = [[leer 1]]1\n~ II: 2x + y = 11\n~ I + II: 3x[[leer  + y]] = 12 | : 3\n~ x[[leer  + y]] = [[leer 1]]4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).\n\n**Mit Technologie:** Löse({x - y = 1, 2x + y = 11}, {x, y}) im CAS von GeoGebra oder solve(x-y=1 and 2x+y=11,{x,y}) am TI-Nspire liefert x = 4 und y = 3."
+    "text": "Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nMan schreibt die beiden Gleichungen genau untereinander und addiert sie. Dabei fällt y weg:\n\n~ I: x − y = [[leer 1]]1\n~ II: 2x + y = 11\n~ I + II: 3x[[leer  + y]] = 12 | : 3\n~ x[[leer  + y]] = [[leer 1]]4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).\n\n**Mit Technologie** bekommst du x = 4 und y = 3:\n• **GeoGebra (CAS):** Löse({x - y = 1, 2x + y = 11}, {x, y})\n• **TI-Nspire CAS:** solve({x-y=1, 2x+y=11},{x,y})\n• **ClassPad II:** solve({x-y=1, 2x+y=11},{x,y})"
    },
    {
     "typ": "aufgaben",
@@ -3545,8 +3545,8 @@
  {
   "id": "v-m4-ex-grundlagen",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 3: Zuerst nur Lenas Sparbuch mit der Bedeutung von 10 000 und 1,05, danach allgemein f(x) = c · aˣ mit Tabelle und Skizze; neu: Gleichung aus zwei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
   "titel": "Exponentialfunktionen: Grundlegende Eigenschaften",
   "beschr": "Lenas Sparbuch (10 000 €, 5 % p. a.): zuerst Anfangswert und Faktor in Tabelle und Graph, vor und zurück rechnen, dann allgemein f(x) = c · aˣ mit f(x + 1) = f(x) · a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Wirkung von c und a mit Reglern, Asymptote, exponentiell oder linear, Gleichung aus zwei Punkten (FA 5.1–5.4). Etwa 50 Minuten.",
   "schritte": [
@@ -3599,7 +3599,7 @@
    {
     "typ": "text",
     "titel": "Funktionsgleichung aufstellen: zwei Gleichungen",
-    "text": "Lenas Opa hat auch ein Sparbuch mit festem Zinssatz. Nach 2 Jahren sind 5 202 € darauf, nach 4 Jahren 5 412,16 €. **Wie viel hat er eingezahlt, und wie viel Prozent Zinsen bekommt er pro Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-opa]]\n\nDer Ansatz ist K(t) = c · aᵗ. Man kennt K(2) = 5 202 und K(4) = 5 412,16. Einsetzen ergibt zwei Gleichungen:\n\n~ I: K(2) = c · a² = 5 202\n~ II: K(4) = c · a⁴ = 5 412,16\n\nAnders als bei der linearen Funktion wird hier nicht subtrahiert, sondern dividiert. Dann fällt c weg:\n\n~ II : I: a² = [[5 412,16 | 5 202]] = 1,0404 | √\n~ a = 1,02\n\nDie negative Lösung a = −1,02 passt nicht, denn a > 0. Jetzt a in I einsetzen:\n\n~ c · 1,02² = 5 202 | : 1,02²\n~ c = 5 000\n\nAlso ist K(t) = 5 000 · 1,02ᵗ. Der Opa hat 5 000 € eingezahlt und bekommt 2 % Zinsen pro Jahr.\n\n> **Exponentialfunktion durch zwei Punkte**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | f(x) = c · aˣ anschreiben |\n> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |\n> | 3. Dividieren | II durch I dividieren, dann fällt c weg |\n> | 4. Lösen | a mit einer Wurzel berechnen, a in I einsetzen, c berechnen |\n\n**Der Graph einer Exponentialfunktion geht durch P = (−1 | 6) und Q = (2 | 0,75). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild ex-zwei-b]]\n\nP liegt auf dem Graphen, also ist f(−1) = 6. Ebenso ist f(2) = 0,75.\n\n~ I: f(−1) = c · a⁻¹ = 6\n~ II: f(2) = c · a² = 0,75\n\nVon −1 bis 2 sind es 3 Schritte:\n\n~ II : I: a³ = [[0,75 | 6]] = 0,125 | ³√\n~ a = 0,5\n\na in II einsetzen:\n\n~ c · 0,5² = 0,75 | : 0,25\n~ c = 3\n\nAlso ist f(x) = 3 · 0,5ˣ.\n\n**Mit Technologie:** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a}) im CAS von GeoGebra oder solve(c*a^2=5202 and c*a^4=5412.16,{c,a}) am TI-Nspire. Beide zeigen auch die negative Lösung für a."
+    "text": "Lenas Opa hat auch ein Sparbuch mit festem Zinssatz. Nach 2 Jahren sind 5 202 € darauf, nach 4 Jahren 5 412,16 €. **Wie viel hat er eingezahlt, und wie viel Prozent Zinsen bekommt er pro Jahr?**\n\n[[Klick]]\n\n[[Bild ex-tab-opa]]\n\nDer Ansatz ist K(t) = c · aᵗ. Man kennt K(2) = 5 202 und K(4) = 5 412,16. Einsetzen ergibt zwei Gleichungen:\n\n~ I: K(2) = c · a² = 5 202\n~ II: K(4) = c · a⁴ = 5 412,16\n\nAnders als bei der linearen Funktion wird hier nicht subtrahiert, sondern dividiert. Dann fällt c weg:\n\n~ II : I: a² = [[5 412,16 | 5 202]] = 1,0404 | √\n~ a = 1,02\n\nDie negative Lösung a = −1,02 passt nicht, denn a > 0. Jetzt a in I einsetzen:\n\n~ c · 1,02² = 5 202 | : 1,02²\n~ c = 5 000\n\nAlso ist K(t) = 5 000 · 1,02ᵗ. Der Opa hat 5 000 € eingezahlt und bekommt 2 % Zinsen pro Jahr.\n\n> **Exponentialfunktion durch zwei Punkte**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | f(x) = c · aˣ anschreiben |\n> | 2. Einsetzen | Für jeden Punkt f(x₁) = y₁ anschreiben, das ergibt je eine Gleichung |\n> | 3. Dividieren | II durch I dividieren, dann fällt c weg |\n> | 4. Lösen | a mit einer Wurzel berechnen, a in I einsetzen, c berechnen |\n\n**Der Graph einer Exponentialfunktion geht durch P = (−1 | 6) und Q = (2 | 0,75). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild ex-zwei-b]]\n\nP liegt auf dem Graphen, also ist f(−1) = 6. Ebenso ist f(2) = 0,75.\n\n~ I: f(−1) = c · a⁻¹ = 6\n~ II: f(2) = c · a² = 0,75\n\nVon −1 bis 2 sind es 3 Schritte:\n\n~ II : I: a³ = [[0,75 | 6]] = 0,125 | ³√\n~ a = 0,5\n\na in II einsetzen:\n\n~ c · 0,5² = 0,75 | : 0,25\n~ c = 3\n\nAlso ist f(x) = 3 · 0,5ˣ.\n\n**Mit Technologie:** Die Programme zeigen auch die negative Lösung für a.\n• **GeoGebra (CAS):** Löse({c*a^2 = 5202, c*a^4 = 5412.16}, {c, a})\n• **TI-Nspire CAS:** solve({c*a^2=5202, c*a^4=5412.16},{c,a})\n• **ClassPad II:** solve({c*a^2=5202, c*a^4=5412.16},{c,a})"
    },
    {
     "typ": "aufgaben",
@@ -3632,8 +3632,8 @@
  {
   "id": "v-m4-ex-halbwert",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Tabellen mit Pfeilen, zuerst das Zahlenbeispiel und dann allgemein, mehr Aufgaben ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Tabellen mit Pfeilen, zuerst das Zahlenbeispiel und dann allgemein, mehr Aufgaben ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
   "titel": "Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen",
   "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien) in Tabelle und Graph, Faktor a aus τ, zuerst mit Zahlen und dann allgemein, Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ ohne Anfangswert (FA 5.3, 5.5). Etwa 40 Minuten.",
   "schritte": [
@@ -3660,7 +3660,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Faktor aus τ",
-    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\n[[Bild ex2-tau-allg]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\n[[Bild ex2-tau-allg]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Direkt geht es mit 0.5^(1/5). Oder du löst die Gleichung:\n• **GeoGebra (CAS):** Löse(a^5 = 0.5, a)\n• **TI-Nspire CAS:** solve(a^5=0.5,a)\n• **ClassPad II:** solve(a^5=0.5,a)\n\nBei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
@@ -3712,10 +3712,10 @@
  {
   "id": "v-m4-ex-log",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Alle Gleichungen werden mit ln gelöst, der zweite Weg mit dem Zehnerlogarithmus entfällt. Fassung 3: Neue Reihenfolge: Zehnerlogarithmus, Logarithmen zu anderen Basen mit Kurzcheck, natürlicher Logarithmus, eine Regel für alle Logarithmen, dann Gleichungen mit ln. Mit Gleichungsketten und einer Aufgabe ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit log₁₀, Anfangswert, ln und Technologie.",
   "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
-  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), log₁₀(b) zwischen zwei ganzen Zahlen, Logarithmen zu anderen Basen (log₂), natürlicher Logarithmus ln, Regel ln(aˣ) = x · ln(a) für alle Basen, Exponentialgleichungen aˣ = b und c · aˣ = b mit ln lösen (Lenas 20 000 €, Koffein), Lösen mit Technologie. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3761,7 +3761,7 @@
    {
     "typ": "text",
     "titel": "Exponentialgleichungen lösen",
-    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten ln an. Dabei kommt die Hochzahl herunter:\n\n~ 1,05ᵗ = 2 | ln\n~ t · ln(1,05) = ln(2) | : ln(1,05)\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Auf beiden Seiten ln anwenden, die Hochzahl kommt herunter:\n> ~ x · ln(a) = ln(b)\n> ~ x = [[ln(b) | ln(a)]]\n\n**Und mit dem Zehnerlogarithmus?**\n\n[[Klick]]\n\nWeil die Regel für alle Logarithmen gilt, kommt dasselbe heraus:\n\n~ t = [[log₁₀(2) | log₁₀(1,05)]] ≈ 14,2\n\n**Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.\n\n**Mit Technologie:** NLöse(1.05^t = 2, t) im CAS von GeoGebra oder solve(1.05^t=2,t) am TI-Nspire."
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten ln an. Dabei kommt die Hochzahl herunter:\n\n~ 1,05ᵗ = 2 | ln\n~ t · ln(1,05) = ln(2) | : ln(1,05)\n~ t = [[ln(2) | ln(1,05)]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €.\n\n[[Klick]]\n\n> **Exponentialgleichung aˣ = b**\n> Auf beiden Seiten ln anwenden, die Hochzahl kommt herunter:\n> ~ x · ln(a) = ln(b)\n> ~ x = [[ln(b) | ln(a)]]\n\n**Typische Fehler:** [[ln(2) | ln(1,05)]] ist nicht ln(2 : 1,05). Und ln und log₁₀ darf man in einer Rechnung nicht mischen.\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** NLöse(1.05^t = 2, t)\n• **TI-Nspire CAS:** solve(1.05^t=2,t)\n• **ClassPad II:** solve(1.05^t=2,t)"
    },
    {
     "typ": "aufgaben",
@@ -3805,8 +3805,8 @@
  {
   "id": "v-m4-ex-zeit",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Der Tipp zur Taste eˣ am TI-Nspire steht jetzt dort, wo e zum ersten Mal vorkommt. Fassung 3: Kompakter, Lösen mit ln wird aus dem vorigen Lernpfad vorausgesetzt. Zuerst Zahlenbeispiele, dann eigene Schritte „Allgemein“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mann aus dem Eis (C-14), Halbwertszeit und Verdopplungszeit berechnen, Traumkonto (Animation) zur eulerschen Zahl e, Basis e, Zeiten in der e-Form.",
   "titel": "Exponentialfunktionen: Zeiten berechnen und die Basis e",
   "beschr": "Halbwertszeit und Verdopplungszeit aus dem Faktor a berechnen, Anzahl der Halbwertszeiten und Alter bestimmen (C-14, Mann aus dem Eis), eulersche Zahl e mit dem Traumkonto (Animation), f(t) = c · e^(λ · t), Umrechnen a = e^λ und λ = ln(a), Halbwertszeit in der e-Form, (FA 5.1, 5.3, 5.5). Etwa 35 Minuten.",
   "schritte": [
@@ -3842,7 +3842,7 @@
    {
     "typ": "text",
     "titel": "Für Interessierte: Woher kommt die Zahl e?",
-    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\n**Halbjährlich:** Nach 6 Monaten kommen 50 % dazu, das ist der Faktor 1,5. Nach 12 Monaten kommen wieder 50 % dazu, jetzt auch von den Zinsen:\n\n~ nach 6 Monaten: 1 € · 1,5 = 1,50 €\n~ nach 12 Monaten: 1,50 € · 1,5 = 1 € · 1,5² = 2,25 €\n\n[[Klick]]\n\n**Monatlich:** 100 % : 12 ≈ 8,33 % pro Monat, also zwölfmal der Faktor 1,0833:\n\n~ 1 € · 1,0833¹² ≈ 2,61 €\n\n[[Klick]]\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nNein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl.\n\n[[Bild portraet-euler]]"
+    "text": "Ein Traumkonto bringt 100 % Zinsen pro Jahr: Aus 1 € werden nach einem Jahr 2 €. Was passiert, wenn die Bank die Zinsen öfter gutschreibt, zum Beispiel halbjährlich je 50 %? **Wird man so beliebig reich?**\n\n[[Klick]]\n\n[[Animation exeuler]]\n\n**Halbjährlich:** Nach 6 Monaten kommen 50 % dazu, das ist der Faktor 1,5. Nach 12 Monaten kommen wieder 50 % dazu, jetzt auch von den Zinsen:\n\n~ nach 6 Monaten: 1 € · 1,5 = 1,50 €\n~ nach 12 Monaten: 1,50 € · 1,5 = 1 € · 1,5² = 2,25 €\n\n[[Klick]]\n\n**Monatlich:** 100 % : 12 ≈ 8,33 % pro Monat, also zwölfmal der Faktor 1,0833:\n\n~ 1 € · 1,0833¹² ≈ 2,61 €\n\n[[Klick]]\n\n| wie oft pro Jahr verzinst | Kontostand nach 1 Jahr |\n| 1-mal | 2 € |\n| 2-mal | 2,25 € |\n| 12-mal | 2,6130 € |\n| 365-mal | [[+]] 2,7146 € |\n| 1 000 000-mal | [[+]] 2,7183 € |\n\n[[Klick]]\n\nNein, beliebig reich wird man nicht: Die Werte nähern sich der **eulerschen Zahl** e ≈ 2,71828. Sie ist wie π eine irrationale Zahl. [[TI-Nspire: Am TI-Nspire tippt man sie mit der Taste eˣ ein, nicht mit dem Buchstaben e.]] [[ClassPad: Am ClassPad nimmt man die Taste für eˣ auf der Mathematik-Tastatur, nicht den Buchstaben e.]]\n\n[[Bild portraet-euler]]"
    },
    {
     "typ": "text",
@@ -3870,7 +3870,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Abnahme pro Zeiteinheit in Prozent | a = 0,8861: 88,6 % bleiben, also 11,4 % weniger |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. Am TI-Nspire den Buchstaben e statt der Taste eˣ verwenden."
+    "text": "[[Bild ex4-ehalb]]\n\n| gesucht | Rechnung |\n| Halbwertszeit bei c · aˣ | τ = [[ln(0,5) | ln(a)]] |\n| Verdopplungszeit bei c · aˣ | τ = [[ln(2) | ln(a)]] |\n| Abnahme pro Zeiteinheit in Prozent | a = 0,8861: 88,6 % bleiben, also 11,4 % weniger |\n| Zeit, bis der Anteil p übrig ist | zuerst a aus a[[^τ]] = 0,5, dann aᵗ = p nach t lösen |\n| Halbwertszeit bei c · e[[^λ · t]] | τ = [[ln(0,5) | λ]] |\n| Verdopplungszeit bei c · e[[^λ · t]] | τ = [[ln(2) | λ]] |\n\n| Begriff | Bedeutung |\n| e | eulersche Zahl, e ≈ 2,71828, irrational |\n| f(t) = c · e[[^λ · t]] | Exponentialfunktion mit der Basis e |\n| a ↔ λ | a = e[[^λ]], λ = ln(a) |\n| λ > 0, λ < 0 | Wachstum, Abnahme |\n\n**Typische Fehler:** Glauben, die Halbwertszeit hänge vom Anfangswert ab. λ mit dem Prozentsatz verwechseln. [[TI-Nspire, ClassPad: Am Rechner den Buchstaben e statt der Taste eˣ verwenden.]]"
    },
    {
     "typ": "aufgaben",
@@ -3885,10 +3885,10 @@
  {
   "id": "v-m4-ex-linexp",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Tabellen mit Pfeilen, eigener Schritt „Allgemein“, Änderungen Δf und Quotienten vergleichen. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Tabellen mit Pfeilen, eigener Schritt „Allgemein“, Änderungen Δf und Quotienten vergleichen. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.",
   "titel": "Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen",
-  "beschr": "Taschengeld-Wette (Animation: jeden Tag 10 € mehr gegen jeden Tag doppelt), gleicher Betrag oder gleicher Prozentsatz, „10 % des Neupreises“ gegen „10 % des aktuellen Werts“, Signalwörter, Tabellen prüfen, wann exponentielles Wachstum lineares überholt (GeoGebra, TI-Nspire), Angemessenheit eines Modells bewerten (FA 5.6, FA 2.6). Etwa 40 Minuten.",
+  "beschr": "Taschengeld-Wette (Animation: jeden Tag 10 € mehr gegen jeden Tag doppelt), gleicher Betrag oder gleicher Prozentsatz, „10 % des Neupreises“ gegen „10 % des aktuellen Werts“, Signalwörter, Tabellen prüfen, wann exponentielles Wachstum lineares überholt (mit Technologie), Angemessenheit eines Modells bewerten (FA 5.6, FA 2.6). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -3923,7 +3923,7 @@
    {
     "typ": "text",
     "titel": "Wer überholt wen?",
-    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\n~ A(t) = 50 000 + 1 500 · t\n~ B(t) = 40 000 · 1,04ᵗ\n\nA hat am Anfang 10 000 Einwohner Vorsprung. Bei B wird aber der jährliche Zuwachs immer größer, weil 4 % von immer mehr genommen werden.\n\n| Jahre | [[+]] A | [[++]] B |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\nNach 16 Jahren hat B zum ersten Mal mehr Einwohner als A.\n\n**Kann man den Zeitpunkt auch berechnen?**\n\n[[Klick]]\n\n~ A(t) = B(t)\n~ 50 000 + 1 500 · t = 40 000 · 1,04ᵗ\n\nHier hilft der Logarithmus nicht, weil t auch außerhalb der Hochzahl vorkommt. Man braucht Technologie: t ≈ 15,3.\n\n**Mit Technologie:** NLöse(50000 + 1500t = 40000*1.04^t, t) im CAS von GeoGebra oder solve(50000+1500·t=40000·1.04^t,t) am TI-Nspire. Die negative Lösung t ≈ −22,1 liegt vor dem Beobachtungsbeginn.\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum."
+    "text": "Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**\n\n[[Klick]]\n\n[[Bild ex5-staedte]]\n\n~ A(t) = 50 000 + 1 500 · t\n~ B(t) = 40 000 · 1,04ᵗ\n\nA hat am Anfang 10 000 Einwohner Vorsprung. Bei B wird aber der jährliche Zuwachs immer größer, weil 4 % von immer mehr genommen werden.\n\n| Jahre | [[+]] A | [[++]] B |\n| 10 | 65 000 | 59 210 |\n| 15 | 72 500 | 72 038 |\n| 16 | 74 000 | 74 919 |\n\n[[Klick]]\n\nNach 16 Jahren hat B zum ersten Mal mehr Einwohner als A.\n\n**Kann man den Zeitpunkt auch berechnen?**\n\n[[Klick]]\n\n~ A(t) = B(t)\n~ 50 000 + 1 500 · t = 40 000 · 1,04ᵗ\n\nHier hilft der Logarithmus nicht, weil t auch außerhalb der Hochzahl vorkommt. Man braucht Technologie: t ≈ 15,3.\n\n**Mit Technologie:** Die negative Lösung t ≈ −22,1 liegt vor dem Beobachtungsbeginn.\n• **GeoGebra (CAS):** NLöse(50000 + 1500t = 40000*1.04^t, t)\n• **TI-Nspire CAS:** solve(50000+1500·t=40000·1.04^t,t)\n• **ClassPad II:** solve(50000+1500*t=40000*1.04^t,t)\n\n> **Exponentiell überholt linear**\n> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum."
    },
    {
     "typ": "text",
@@ -3959,10 +3959,10 @@
  {
   "id": "v-m4-wf-grund",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Zahlenbeispiel am Riesenrad zuerst, dann allgemein, Bogenmaß und Umrechnen mit Pfeilbild, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
   "titel": "Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
-  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Bogenlänge durch Radius, Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
+  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Bogenlänge durch Radius, Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit Technologie (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -4006,7 +4006,7 @@
    {
     "typ": "text",
     "titel": "Die Periode 2π",
-    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Lampe?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Lampe beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein."
+    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Lampe?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Lampe beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden.\n• **GeoGebra:** rechnet ohne Gradzeichen von selbst im Bogenmaß\n• **TI-Nspire:** den Winkel in den Dokument­einstellungen auf Bogenmaß stellen\n• **ClassPad II:** unten in der Statusleiste den Winkel auf Bogenmaß (Rad) stellen\n• **Taschenrechner:** den Modus RAD einstellen"
    },
    {
     "typ": "aufgaben",
@@ -4435,8 +4435,8 @@
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 5,
-  "neu": "Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Bilder neben dem Text, n und n − 1 am Rechner kürzer erklärt, neue Aufgabe „Von Zahlen zu Buchstaben“ und neue Aufgabe zum Boxplot im Selbsttest. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
@@ -4477,7 +4477,7 @@
    {
     "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel dieser **Abweichungsquadrate** heißt **empirische Varianz** s²:\n\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n\nIn der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².\n\n**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n (TI-Nspire: σx, GeoGebra: Standardabweichung). Die andere dividiert durch n − 1 (TI-Nspire: sx, GeoGebra: Stichproben­standard­abweichung, Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\n[[Klick]]\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel dieser **Abweichungsquadrate** heißt **empirische Varianz** s²:\n\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n\nIn der Formelsammlung steht die Summe kurz mit dem Summenzeichen: s² = [[1 | n]] · Σ (xᵢ − x̄)².\n\n**Mit Technologie:** Rechner zeigen zwei Standardabweichungen. Wir verwenden die mit Division durch n. Die andere dividiert durch n − 1 (Formelsammlung: sₙ₋₁). Man nimmt sie, wenn man aus einer Stichprobe auf eine größere Gruppe schließen will.\n\n| gesucht | GeoGebra | TI-Nspire | ClassPad II |\n| Division durch n | Standard­abweichung | σx | σx |\n| Division durch n − 1 | Stichproben­standard­abweichung | sx | sx |"
    },
    {
     "typ": "text",
@@ -4591,8 +4591,8 @@
  {
   "id": "v-m5-geraden3d",
   "m": 5,
-  "v": 6,
-  "neu": "Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "v": 8,
+  "neu": "Fassung 8: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 7: Der TI-Nspire-Befehl für das Gleichungssystem steht mit geschwungenen Klammern. Fassung 6: Punkte und Vektoren gibst du in mathematischer Schreibweise ein. Gleichungen genau untereinander, neuer Schritt „Parameter bestimmen“ mit Aufgaben dazu, Bilder neben dem Text, „Von Zahlen zu Buchstaben“. Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
   "titel": "Geraden im Raum",
   "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel und verschieden, schneidend, windschief), Schnittpunkt und Parameter bestimmen (AG 3.4). Etwa 50 Minuten.",
   "schritte": [
@@ -4639,7 +4639,7 @@
    {
     "typ": "text",
     "titel": "Schneiden oder windschief?",
-    "text": "Drohne A fliegt auf der Geraden g. Gleichzeitig starten zwei weitere Drohnen, B vom Dach einer Lagerhalle (Gerade h), C von einem Feld (Gerade i):\n\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n~ h: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]\n~ i: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]\n\nKeine zwei Richtungsvektoren sind parallel. **Schneiden h und i die Gerade g?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\n**g und h:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ III: 3t = 20\n\nDrei Gleichungen, aber nur zwei Unbekannte: Aus I und II berechnet man t und s, III dient zur Kontrolle.\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ I + II: 10 + 8t = 50 | − 10\n~ 8t = 40 | : 8\n~ t = 5\n\nt = 5 in II einsetzen:\n\n~ 6 · 5 = 45 − 3s | − 45\n~ −15 = −3s | : (−3)\n~ 5 = s\n\nKontrolle, t = 5 und s = 5 in III einsetzen:\n\n~ III: 3 · 5 = 15 ≠ 20\n\nDie dritte Gleichung stimmt nicht. g und h haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist g aber 15 m hoch und h 20 m.\n\n[[Klick]]\n\n**g und i:**\n\n~ I: 10 + 2t = 50 − 3s\n~ II: 6t = 24 + 3s\n~ III: 3t = 3s\n\nWieder berechnet man t und s aus I und II:\n\n~ I + II: 10 + 8t = 74, also t = 8\n~ II: 6 · 8 = 24 + 3s, also s = 8\n\nKontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i schneiden einander:\n\n~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]\n\nHier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).\n> Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief."
+    "text": "Drohne A fliegt auf der Geraden g. Gleichzeitig starten zwei weitere Drohnen, B vom Dach einer Lagerhalle (Gerade h), C von einem Feld (Gerade i):\n\n~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]\n~ h: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]\n~ i: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]\n\nKeine zwei Richtungsvektoren sind parallel. **Schneiden h und i die Gerade g?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\n**g und h:** Man setzt die beiden Geraden gleich. Dabei bekommt die zweite einen eigenen Parameter s:\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ III: 3t = 20\n\nDrei Gleichungen, aber nur zwei Unbekannte: Aus I und II berechnet man t und s, III dient zur Kontrolle.\n\n~ I: 10 + 2t = 5 + 3s\n~ II: 6t = 45 − 3s\n~ I + II: 10 + 8t = 50 | − 10\n~ 8t = 40 | : 8\n~ t = 5\n\nt = 5 in II einsetzen:\n\n~ 6 · 5 = 45 − 3s | − 45\n~ −15 = −3s | : (−3)\n~ 5 = s\n\nKontrolle, t = 5 und s = 5 in III einsetzen:\n\n~ III: 3 · 5 = 15 ≠ 20\n\nDie dritte Gleichung stimmt nicht. g und h haben keinen gemeinsamen Punkt, sie sind **windschief**. Aus der **Vogelperspektive** (genau von oben) sieht es aus, als würden sie sich kreuzen: Dort ist g aber 15 m hoch und h 20 m.\n\n[[Klick]]\n\n**g und i:**\n\n~ I: 10 + 2t = 50 − 3s\n~ II: 6t = 24 + 3s\n~ III: 3t = 3s\n\nWieder berechnet man t und s aus I und II:\n\n~ I + II: 10 + 8t = 74, also t = 8\n~ II: 6 · 8 = 24 + 3s, also s = 8\n\nKontrolle in III: 3 · 8 = 3 · 8 ✓. Alle drei Gleichungen stimmen, g und i schneiden einander:\n\n~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]\n\nHier messen t und s dieselbe Zeit, und es ist t = s: Beide Drohnen sind nach 8 Sekunden in S und stoßen zusammen! Bei t ≠ s kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie** bekommst du t = 8 und s = 8:\n• **GeoGebra (CAS):** Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s})\n• **TI-Nspire CAS:** solve({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s})\n• **ClassPad II:** solve({10 + 2t = 50 − 3s, 6t = 24 + 3s}, {t, s}), dann die dritte Gleichung prüfen\n\nBei windschiefen Geraden gibt es keine Lösung: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt „false“.]] [[ClassPad: Am ClassPad passt die Lösung nicht in die dritte Gleichung.]]\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern t und s gleichsetzen. Aus zwei Gleichungen t und s berechnen, dann beide in die dritte einsetzen (Kontrolle).\n> Stimmt die dritte Gleichung, setzt man t in die erste Gerade ein und erhält den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief."
    },
    {
     "typ": "text",
@@ -4675,8 +4675,8 @@
  {
   "id": "v-m6-aenderungsraten",
   "m": 6,
-  "v": 12,
-  "neu": "Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
+  "v": 13,
+  "neu": "Fassung 13: Der Tipp für die Matura am Ende ist kürzer. Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
   "titel": "Änderungsraten",
   "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.",
   "schritte": [
@@ -4919,7 +4919,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Formel | Frage | Am Graphen |\n> | absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n> | momentane Änderungsrate (Differenzialquotient) | f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]] | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde oder m pro s.\n\n**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate.\n\n**Wie geht es weiter?** Wie man f′(a) schnell berechnet, zeigt der [[Lernpfad: Ableitungsregeln]]."
+    "text": "> | Begriff | Formel | Frage | Am Graphen |\n> | absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n> | momentane Änderungsrate (Differenzialquotient) | f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]] | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde oder m pro s.\n\n**Tipp für die Matura:** „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ relative Änderung, „pro Stunde“ oder „pro Jahr“ Änderungsrate, „zum Zeitpunkt“ momentane Änderungsrate.\n\n**Wie geht es weiter?** Wie man f′(a) schnell berechnet, zeigt der [[Lernpfad: Ableitungsregeln]]."
    },
    {
     "typ": "aufgaben",
@@ -4936,8 +4936,8 @@
  {
   "id": "v-m6-differenzengleichungen",
   "m": 6,
-  "v": 2,
-  "neu": "Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
+  "v": 3,
+  "neu": "Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
   "titel": "Differenzengleichungen",
   "beschr": "Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.",
   "schritte": [
@@ -4973,7 +4973,7 @@
    {
     "typ": "text",
     "titel": "Aus dem Text aufstellen",
-    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000.\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Zunahme um p %: Faktor a = 1 + [[p | 100]]. Abnahme um p %: Faktor a = 1 − [[p | 100]].\n> Feste Mengen kommen als + b oder − b dazu. Dabei auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten."
+    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000.\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Zunahme um p %: Faktor a = 1 + [[p | 100]]. Abnahme um p %: Faktor a = 1 − [[p | 100]].\n> Feste Mengen kommen als + b oder − b dazu. Dabei auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie** bekommst du die Werte x₀ bis x₁₂ so:\n• **GeoGebra:** Iterationsliste(1.1x - 150, 1000, 12)\n• **TI-Nspire:** 1000 und Enter tippen, dann 1.1·ans − 150 und mehrmals Enter drücken\n• **ClassPad II:** im Menü Zahlenfolgen rekursiv aₙ₊₁ = 1.1aₙ − 150 und a₀ = 1000 eingeben, dann die Tabelle anzeigen\n• **Tabellenkalkulation:** die Formel =1,1*A1-150 nach unten ziehen"
    },
    {
     "typ": "aufgaben",
@@ -4987,7 +4987,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.\n\n**Typische Fehler:**\n• Mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8)\n• Die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b)\n• Den festen Summanden vergessen\n• Beim zweiten Schritt wieder mit x₀ rechnen"
+    "text": "| Begriff | Bedeutung |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: [[GeoGebra: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl).]] [[TI-Nspire: TI-Nspire mit ans.]] [[ClassPad: ClassPad im Menü Zahlenfolgen.]] Oder eine Tabellenkalkulation.\n\n**Typische Fehler:**\n• Mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8)\n• Die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b)\n• Den festen Summanden vergessen\n• Beim zweiten Schritt wieder mit x₀ rechnen"
    },
    {
     "typ": "aufgaben",
@@ -5003,8 +5003,8 @@
  {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
-  "v": 12,
-  "neu": "Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Neuer Schritt zu höheren Ableitungen mit der Beschleunigung. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
+  "v": 14,
+  "neu": "Fassung 14: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 13: Der Ausblick am Ende zeigt auf den nächsten Lernpfad „Mit der Ableitung arbeiten“. Der Tipp für die Matura am Ende ist kürzer. Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Neuer Schritt zu höheren Ableitungen mit der Beschleunigung. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
   "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
   "schritte": [
@@ -5241,7 +5241,7 @@
    {
     "typ": "text",
     "titel": "Ableiten mit Technologie",
-    "text": "Bei der Matura darfst du Technologie verwenden. Die Regeln brauchst du trotzdem, zum Kontrollieren und um das Ergebnis zu verstehen.\n\n**Beispiel:** Wie steil ist der Graph von f(x) = [[4 | x]] + √x an der Stelle x = 4?\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Funktion | f(x) := 4/x + sqrt(x) | f(x):=4/x+√(x) |\n| Ableitung | f'(x) | d(f(x),x) |\n| Steigung bei 4 | f'(4) | d(f(x),x)∣x=4 |\n\n[[Klick]]\n\n~ f′(x) = −[[4 | x²]] + [[1 | 2√x]]\n\nJetzt 4 statt x einsetzen und erst danach ausrechnen:\n\n~ f′(4) = −[[4 | 4²]] + [[1 | 2√4]]\n~ = −[[4 | 16]] + [[1 | 4]] = 0\n\nAn der Stelle 4 ist die Tangente waagrecht. Schreib bei der Matura dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise."
+    "text": "Bei der Matura darfst du Technologie verwenden. Die Regeln brauchst du trotzdem, zum Kontrollieren und um das Ergebnis zu verstehen.\n\n**Beispiel:** Wie steil ist der Graph von f(x) = [[4 | x]] + √x an der Stelle x = 4?\n\n| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |\n| Funktion | f(x) := 4/x + sqrt(x) | f(x):=4/x+√(x) | Define f(x)=4/x+√(x) |\n| Ableitung | f'(x) | d(f(x),x) | diff(f(x),x) |\n| Steigung bei 4 | f'(4) | d(f(x),x)∣x=4 | diff(f(x),x,1,4) |\n\n[[Klick]]\n\n~ f′(x) = −[[4 | x²]] + [[1 | 2√x]]\n\nJetzt 4 statt x einsetzen und erst danach ausrechnen:\n\n~ f′(4) = −[[4 | 4²]] + [[1 | 2√4]]\n~ = −[[4 | 16]] + [[1 | 4]] = 0\n\nAn der Stelle 4 ist die Tangente waagrecht. Schreib bei der Matura dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise."
    },
    {
     "typ": "aufgaben",
@@ -5387,7 +5387,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Zweite Ableitung | f′(x) | f″(x) | (5 + 2t)′ = 2 |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n> | Exponentialfunktion | eˣ, aˣ | eˣ, ln(a) · aˣ | (2ˣ)′ = ln(2) · 2ˣ |\n> | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |\n> | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit und s″(t) = a(t) die Beschleunigung.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Zweite Ableitung | f′(x) | f″(x) | (5 + 2t)′ = 2 |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n> | Exponentialfunktion | eˣ, aˣ | eˣ, ln(a) · aˣ | (2ˣ)′ = ln(2) · 2ˣ |\n> | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |\n> | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit und s″(t) = a(t) die Beschleunigung.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel dort mit q statt n. Mit Technologie: [[GeoGebra: Ableitung(…) in GeoGebra.]] [[TI-Nspire: d(…, x) am TI-Nspire.]] [[ClassPad: diff(…, x) am ClassPad.]]\n\n**Wie geht es weiter?** Im [[Lernpfad: Mit der Ableitung arbeiten]] berechnest du mit der Ableitung momentane Änderungsraten, Tangenten und Näherungswerte."
    },
    {
     "typ": "aufgaben",
@@ -5404,8 +5404,8 @@
  {
   "id": "v-m6-ableitung-anwenden",
   "m": 6,
-  "v": 4,
-  "neu": "Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.",
   "titel": "Mit der Ableitung arbeiten",
   "beschr": "Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.",
   "schritte": [
@@ -5476,7 +5476,7 @@
    {
     "typ": "text",
     "titel": "Stellen mit vorgegebener Steigung",
-    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 15 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 15.**\n\n[[Klick]]\n\nSetze h′(t) = 15:\n\n~ 18t − 3t² = 15 | − 15\n~ −3t² + 18t − 15 = 0 | : (−3)\n~ t² − 6t + 5 = 0\n~ t = 3 ± √(9 − 5)\n~ t = 3 ± 2\n\nEs gibt zwei Zeitpunkte: t₁ = 1 und t₂ = 5. Beide liegen im Bereich 0 ≤ t ≤ 6 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht. Es kann ein Hochpunkt, ein Tiefpunkt oder ein Sattelpunkt sein, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 15, t), am TI-Nspire solve(d(h(t),t)=15,t)."
+    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 15 cm pro Woche?**\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 15.**\n\n[[Klick]]\n\nSetze h′(t) = 15:\n\n~ 18t − 3t² = 15 | − 15\n~ −3t² + 18t − 15 = 0 | : (−3)\n~ t² − 6t + 5 = 0\n~ t = 3 ± √(9 − 5)\n~ t = 3 ± 2\n\nEs gibt zwei Zeitpunkte: t₁ = 1 und t₂ = 5. Beide liegen im Bereich 0 ≤ t ≤ 6 des Modells.\n\n> **Stelle mit vorgegebener Steigung k**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen.\n> 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).\n> Sonderfall k = 0: Dort ist die Tangente waagrecht. Es kann ein Hochpunkt, ein Tiefpunkt oder ein Sattelpunkt sein, mehr dazu im [[Lernpfad: Kurvendiskussion]].\n\n**Mit Technologie:** h(t) definieren, dann:\n• **GeoGebra (CAS):** Löse(h'(t) = 15, t)\n• **TI-Nspire CAS:** solve(d(h(t),t)=15,t)\n• **ClassPad II:** solve(diff(h(t),t)=15,t)"
    },
    {
     "typ": "aufgaben",
@@ -5549,7 +5549,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Die Tangente",
-    "text": "Die Tangente ist eine Gerade, von der man die Steigung und einen Punkt kennt. Solche Geraden stellst du schon seit M3 auf (siehe [[Lernpfad: Lineare Funktionen: k und d]]). Neu ist nur, dass die Steigung von der Ableitung kommt.\n\nDie Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> 1. Steigung k = f′(a) berechnen.\n> 2. Punkt P(a | f(a)) berechnen.\n> 3. k und P in y = k · x + d einsetzen und d ausrechnen.\n\n**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(1, h), am TI-Nspire tangentLine(h(t),t,1)."
+    "text": "Die Tangente ist eine Gerade, von der man die Steigung und einen Punkt kennt. Solche Geraden stellst du schon seit M3 auf (siehe [[Lernpfad: Lineare Funktionen: k und d]]). Neu ist nur, dass die Steigung von der Ableitung kommt.\n\nDie Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Variable der Geraden.\n\n> **Tangente an f an der Stelle a**\n> ~ y = k · x + d\n> 1. Steigung k = f′(a) berechnen.\n> 2. Punkt P(a | f(a)) berechnen.\n> 3. k und P in y = k · x + d einsetzen und d ausrechnen.\n\n**Mit Technologie:** h(t) definieren, dann:\n• **GeoGebra (CAS):** Tangente(1, h)\n• **TI-Nspire CAS:** tangentLine(h(t),t,1)\n• **ClassPad II:** tanLine(h(t),t,1)"
    },
    {
     "typ": "text",
@@ -5584,8 +5584,8 @@
  {
   "id": "v-m6-graphisch-ableiten",
   "m": 6,
-  "v": 2,
-  "neu": "Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Die typischen Fehler stehen jetzt in der Zusammenfassung. Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.",
   "titel": "Graphisch ableiten",
   "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
   "schritte": [
@@ -5686,7 +5686,7 @@
    {
     "typ": "text",
     "titel": "Jetzt zeichnest du",
-    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]\n\n**Kontrolle mit Technologie:** in GeoGebra mit Ableitung(f), am TI-Nspire mit f2(x) = d/dx(f1(x)).",
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So ein Punkt heißt **Sattelpunkt** (auch Terrassenpunkt).\n\n[[Grafik 1]]\n\n**Kontrolle mit Technologie:** Zeichne den Graphen der Ableitung dazu.\n• **GeoGebra:** Ableitung(f)\n• **TI-Nspire:** f2(x) = d/dx(f1(x))\n• **ClassPad II:** y2 = diff(y1(x),x)",
     "graphs": [
      {
       "x": "x",
@@ -5734,7 +5734,7 @@
    {
     "typ": "text",
     "titel": "Vom Graphen von f′ zurück zu f",
-    "text": "Für eine zweite Wanderung zeigt die App nur den Graphen der Steigung h′:\n\n[[Grafik 1]]\n\n**Wo ist der höchste Punkt der Wanderung? Und wie hoch liegt er?**\n\n[[Klick]]\n\n1. **Grad überlegen:** Der Graph von h′ ist eine Parabel (Grad 2), also hat h den Grad 3.\n2. **Nullstellen von h′ suchen:** Bei km 1 wechselt h′ von − nach +, dort ist das Tal. Bei km 5 wechselt h′ von + nach −, dort ist der Gipfel.\n3. **Steigen und Fallen:** Zwischen km 1 und km 5 ist h′ > 0, dort geht es bergauf. Davor und danach geht es bergab.\n4. **Extreme Steigung:** Im Hochpunkt von h′ bei km 3 geht es am steilsten bergauf.\n\n**Wie hoch** der Gipfel liegt, verrät h′ nicht: Die Steigung sagt nur, wie es weitergeht, nicht, wo man startet. Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]\n\nBei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte Höhe, zum Beispiel am Start, legt das Profil fest.\n\n> **Vom Graphen von f′ zum Graphen von f**\n> • Der Grad wird um 1 größer: Hat f′ den Grad n, dann hat f den Grad n + 1.\n> • f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.\n> • Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).\n> • Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).\n> • Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).\n> • Hoch- oder Tiefpunkt von f′: extreme Steigung von f (Wendestelle).\n> • Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.\n\n**Typische Fehler bei der Matura:**\n• Den Hochpunkt von f′ für einen Hochpunkt von f halten\n• Nullstellen von f für Nullstellen von f′ halten\n• Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)\n• Den Vorzeichenwechsel nicht prüfen",
+    "text": "Für eine zweite Wanderung zeigt die App nur den Graphen der Steigung h′:\n\n[[Grafik 1]]\n\n**Wo ist der höchste Punkt der Wanderung? Und wie hoch liegt er?**\n\n[[Klick]]\n\n1. **Grad überlegen:** Der Graph von h′ ist eine Parabel (Grad 2), also hat h den Grad 3.\n2. **Nullstellen von h′ suchen:** Bei km 1 wechselt h′ von − nach +, dort ist das Tal. Bei km 5 wechselt h′ von + nach −, dort ist der Gipfel.\n3. **Steigen und Fallen:** Zwischen km 1 und km 5 ist h′ > 0, dort geht es bergauf. Davor und danach geht es bergab.\n4. **Extreme Steigung:** Im Hochpunkt von h′ bei km 3 geht es am steilsten bergauf.\n\n**Wie hoch** der Gipfel liegt, verrät h′ nicht: Die Steigung sagt nur, wie es weitergeht, nicht, wo man startet. Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]\n\nBei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte Höhe, zum Beispiel am Start, legt das Profil fest.\n\n> **Vom Graphen von f′ zum Graphen von f**\n> • Der Grad wird um 1 größer: Hat f′ den Grad n, dann hat f den Grad n + 1.\n> • f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.\n> • Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).\n> • Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).\n> • Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).\n> • Hoch- oder Tiefpunkt von f′: extreme Steigung von f (Wendestelle).\n> • Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.",
     "graphs": [
      {
       "x": "x in km",
@@ -5769,7 +5769,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Graph von f | Graph von f′ |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| extreme Steigung (Wendestelle) | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
+    "text": "| Graph von f | Graph von f′ |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| extreme Steigung (Wendestelle) | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Typische Fehler bei der Matura:**\n• Den Hochpunkt von f′ für einen Hochpunkt von f halten\n• Nullstellen von f für Nullstellen von f′ halten\n• Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)\n• Den Vorzeichenwechsel nicht prüfen\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
    },
    {
     "typ": "aufgaben",
@@ -5785,8 +5785,8 @@
  {
   "id": "v-m6-kurvendiskussion",
   "m": 6,
-  "v": 11,
-  "neu": "Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, neue Aufgaben Straßenbahn und Rückhaltebecken statt zweier Kostenaufgaben, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "v": 12,
+  "neu": "Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, neue Aufgaben Straßenbahn und Rückhaltebecken statt zweier Kostenaufgaben, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -5949,7 +5949,7 @@
    {
     "typ": "text",
     "titel": "Mit Technologie",
-    "text": "Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 |\n| Nullstellen | Löse(f(t)=0, t) | solve(f(t)=0,t) |\n| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) |\n| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |\n| Koordinaten | f(10), f(5) | f(10), f(5) |\n\nDie Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle. Zum Kontrollieren zeigt GeoGebra die Punkte auch mit Extremum(f) und Wendepunkt(f)."
+    "text": "Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:\n\n| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |\n| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 | Define f(t)=-2t^3+30t^2 |\n| Nullstellen | Löse(f(t)=0, t) | solve(f(t)=0,t) | solve(f(t)=0,t) |\n| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) | solve(diff(f(t),t)=0,t) |\n| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) | solve(diff(f(t),t,2)=0,t) |\n| Koordinaten | f(10), f(5) | f(10), f(5) | f(10), f(5) |\n\nDie Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle. [[GeoGebra: Zum Kontrollieren zeigt GeoGebra die Punkte auch mit Extremum(f) und Wendepunkt(f).]] [[TI-Nspire: Zum Kontrollieren zeichnest du am TI-Nspire den Graphen und wählst Menü, Graph analysieren.]] [[ClassPad: Zum Kontrollieren zeichnest du am ClassPad den Graphen und wählst Analyse › Grafische Lösung.]]"
    },
    {
     "typ": "text",
@@ -6082,15 +6082,15 @@
  {
   "id": "v-m6-funktionen-aufsuchen",
   "m": 6,
-  "v": 3,
+  "v": 5,
   "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Aufsuchen von Funktionen",
-  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
+  "beschr": "Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit Technologie, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.\n\n**Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDirekt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Aus „8 kg kosten 10 €“ folgt P(8) = 10:\n\n~ k · 8 = 10 | : 8\n~ k = 1,25\n\nAlso ist P(x) = 1,25 · x. Ein Kilogramm kostet 1,25 €.\n\nDas ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter sind gesucht. Jede Information wird zu einer Gleichung.",
+    "text": "Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.\n\n**Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDirekt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Aus „8 kg kosten 10 €“ folgt P(8) = 10:\n\n~ P(8) = k · 8 = 10 | : 8\n~ k = 1,25\n\nAlso ist P(x) = 1,25 · x. Ein Kilogramm kostet 1,25 €.\n\nDas ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter sind gesucht. Jede Information wird zu einer Gleichung.",
     "graphs": [
      {
       "x": "x in kg",
@@ -6130,7 +6130,7 @@
    {
     "typ": "text",
     "titel": "Ein Parameter: Wurzelfunktion",
-    "text": "Durch Experimente wurde entdeckt: Die Schwingungsdauer T eines Pendels ist direkt proportional zur Wurzel aus seiner Länge l (l in m, T in s). Das Funktionsmodell ist also:\n\n~ T(l) = k · √l\n\nEin 2,25 m langes Pendel braucht für eine Schwingung 3 s. **Wie lang ist ein Pendel, das 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.\n\n[[Klick]]\n\n**Dasselbe Modell in der Physik:** T = 2π · √([[l | g]]), also k = [[2π | √g]] ≈ 2 (mit g = 9,81 m/s²).",
+    "text": "Durch Experimente wurde entdeckt: Die Schwingungsdauer T eines Pendels ist direkt proportional zur Wurzel aus seiner Länge l (l in m, T in s). Das Funktionsmodell ist also:\n\n~ T(l) = k · √l\n\nEin 2,25 m langes Pendel braucht für eine Schwingung 3 s. **Wie lang ist ein Pendel, das 1 s braucht?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst k aus T(2,25) = 3:\n\n~ T(2,25) = k · √2,25 = 3\n~ k · 1,5 = 3 | : 1,5\n~ k = 2\n\nDann T(l) = 1 setzen:\n\n~ 2 · √l = 1 | : 2\n~ √l = 0,5 | quadrieren\n~ l = 0,25\n\nDas Pendel muss 25 cm lang sein.\n\n[[Klick]]\n\n**Dasselbe Modell in der Physik:** T = 2π · √([[l | g]]), also k = [[2π | √g]] ≈ 2 (mit g = 9,81 m/s²).",
     "graphs": [
      {
       "x": "l in m",
@@ -6169,47 +6169,6 @@
     ]
    },
    {
-    "typ": "text",
-    "titel": "Ein Parameter: indirekt proportional",
-    "text": "Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].\n\n**Wie lange dauert die Fahrt mit 120 km/h?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst c aus t(90) = 2:\n\n~ [[c | 90]] = 2 | · 90\n~ c = 180\n\nDann v = 120 einsetzen:\n\n~ t(120) = [[180 | 120]] = 1,5\n\nDie Fahrt dauert 1,5 Stunden.",
-    "graphs": [
-     {
-      "x": "v in km/h",
-      "y": "t(v) in h",
-      "xmin": 0,
-      "xmax": 150,
-      "xstep": 30,
-      "ymin": 0,
-      "ymax": 6,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "t",
-        "f": "180/x",
-        "von": 25,
-        "bis": 150
-       }
-      ],
-      "marken": [
-       {
-        "x": 90,
-        "y": 2,
-        "t": "(90 | 2)",
-        "pos": "o"
-       },
-       {
-        "x": 120,
-        "y": 1.5,
-        "t": "(120 | 1,5)",
-        "pos": "o"
-       }
-      ],
-      "neben": true,
-      "unter": "Doppelt so schnell heißt halb so lang."
-     }
-    ]
-   },
-   {
     "typ": "aufgaben",
     "titel": "Übung 1: Ein Parameter",
     "aufgaben": [
@@ -6221,7 +6180,7 @@
    {
     "typ": "text",
     "titel": "Zwei Parameter: lineare Funktion",
-    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:\n\n~ I: 4k + d = 11\n~ II: 10k + d = 20\n~ II − I: 6k[[leer  + d]] = 9\n~ k = 1,5\n\nIn I eingesetzt ergibt sich:\n\n~ 4 · 1,5 + d = 11\n~ 6 + d = 11 | − 6\n~ d = 5\n\nDie Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.",
+    "text": "Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.\n\n**Wie hoch sind die Grundgebühr und der Preis pro km?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen. 4 km kosten 11 €, also ist P(4) = 11. Ebenso ist P(10) = 20:\n\n~ I: P(4) = k · 4 + d = 11\n~ II: P(10) = k · 10 + d = 20\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 6k = 9 | : 6\n~ k = 1,5\n\nIn I eingesetzt ergibt sich:\n\n~ 4 · 1,5 + d = 11\n~ 6 + d = 11 | − 6\n~ d = 5\n\nDie Grundgebühr ist 5 €, jeder Kilometer kostet 1,50 €.",
     "graphs": [
      {
       "x": "x in km",
@@ -6268,7 +6227,7 @@
    {
     "typ": "text",
     "titel": "Zwei Parameter: Exponentialfunktion",
-    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n~ I: c · a = 600\n~ II: c · a³ = 2400\n~ II : I: a² = 4\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktion | Gleichungen I und II |\n> | k · x + d | subtrahieren, d fällt weg |\n> | c · aˣ | dividieren, c fällt weg |",
+    "text": "Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.\n\n**Wie viele waren es am Anfang, und wie groß ist der Wachstumsfaktor pro Stunde?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nNach 1 Stunde sind es 600, also ist N(1) = 600. Ebenso ist N(3) = 2400:\n\n~ I: N(1) = c · a¹ = 600\n~ II: N(3) = c · a³ = 2400\n\nDividiert man II durch I, fällt c weg:\n\n~ II : I: a² = 4 | √\n~ a = 2\n\nIn I eingesetzt ergibt sich:\n\n~ c · 2 = 600 | : 2\n~ c = 300\n\nAm Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde.\n\n> **Zwei Parameter: zwei Gleichungen**\n> | Funktion | Gleichungen I und II |\n> | k · x + d | subtrahieren, d fällt weg |\n> | c · aˣ | dividieren, c fällt weg |",
     "graphs": [
      {
       "x": "t in h",
@@ -6315,7 +6274,7 @@
    {
     "typ": "text",
     "titel": "Symmetrie ausnutzen",
-    "text": "Ein Gewächshaus aus Folie (Folientunnel) hat im Querschnitt die Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch.\n\n[[Bild folientunnel]]\n\n**Kann man 1 m neben dem Rand noch aufrecht stehen?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tunnels. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 3,2) liefert sofort c = 3,2.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Rand (4 | 0) liefert a:\n\n~ a · 4² + 3,2 = 0\n~ 16a + 3,2 = 0 | − 3,2\n~ 16a = −3,2 | : 16\n~ a = −0,2\n\n1 m neben dem Rand ist x = 3:\n\n~ f(3) = −0,2 · 3² + 3,2\n~ f(3) = −1,8 + 3,2\n~ f(3) = 1,4\n\nDort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehen.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
+    "text": "Ein Gewächshaus aus Folie (Folientunnel) hat im Querschnitt die Form einer Parabel: am Boden 8 m breit, in der Mitte 3,2 m hoch.\n\n[[Bild folientunnel]]\n\n**Kann man 1 m neben dem Rand noch aufrecht stehen?**\n\n[[Klick]]\n\nMan legt die y-Achse in die Symmetrieachse des Tunnels. Dann kommen nur gerade Hochzahlen vor, und statt drei Parametern bleiben zwei:\n\n~ f(x) = a · x² + c\n\nDer Scheitel S(0 | 3,2) liefert sofort c = 3,2.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDer rechte Rand (4 | 0) liefert a:\n\n~ f(4) = a · 4² + 3,2 = 0\n~ 16a + 3,2 = 0 | − 3,2\n~ 16a = −3,2 | : 16\n~ a = −0,2\n\n1 m neben dem Rand ist x = 3:\n\n~ f(3) = −0,2 · 3² + 3,2\n~ f(3) = −1,8 + 3,2\n~ f(3) = 1,4\n\nDort ist der Tunnel nur 1,4 m hoch. Erwachsene können dort nicht aufrecht stehen.\n\n> **Symmetrie ausnutzen**\n> | [[=]] symmetrisch zur y-Achse | symmetrisch zum Ursprung |\n> | [[Skizze sy-g]] | [[Skizze sy-u]] |\n> | nur gerade Hochzahlen | nur ungerade Hochzahlen |\n> | a · x⁴ + b · x² + c | a · x³ + c · x |",
     "graphs": [
      {
       "x": "x in m",
@@ -6390,12 +6349,12 @@
    {
     "typ": "text",
     "titel": "Bedingungen mit der Ableitung",
-    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen. Das Profil soll mit einer **Polynomfunktion 3. Grades** modelliert werden:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n\n[[Bild skaterampe]]\n\nVier Parameter brauchen vier Gleichungen. **Welche stecken in der Beschreibung?**\n\n[[Klick]]\n\nMan legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung |\n| Start am Boden | f(0) = 0 |\n| unten waagrecht | f′(0) = 0 |\n| oben 2 m hoch | f(4) = 2 |\n| oben waagrecht | f′(4) = 0 |\n\n[[Klick]]\n\nAus f(0) = 0 folgt d = 0. Aus f′(x) = 3a · x² + 2b · x + c und f′(0) = 0 folgt c = 0. Es bleiben nur zwei Gleichungen für a und b:\n\n~ I: a · 4³ + b · 4² = 2\n~ II: 3a · 4² + 2b · 4 = 0"
+    "text": "Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen. Das Profil soll mit einer **Polynomfunktion 3. Grades** modelliert werden:\n\n~ f(x) = a · x³ + b · x² + c · x + d\n\n[[Bild skaterampe]]\n\nVier Parameter brauchen vier Gleichungen. **Welche stecken in der Beschreibung?**\n\n[[Klick]]\n\nMan legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.\n\n| Information | [[+]] Gleichung |\n| Start am Boden | f(0) = 0 |\n| unten waagrecht | f′(0) = 0 |\n| oben 2 m hoch | f(4) = 2 |\n| oben waagrecht | f′(4) = 0 |\n\n[[Klick]]\n\nAus f(0) = 0 folgt d = 0. Aus f′(x) = 3a · x² + 2b · x + c und f′(0) = 0 folgt c = 0. Es bleiben nur zwei Gleichungen für a und b:\n\n~ I: f(4) = a · 4³ + b · 4² = 2\n~ II: f′(4) = 3a · 4² + 2b · 4 = 0"
    },
    {
     "typ": "text",
     "titel": "Gleichungssystem mit Technologie lösen",
-    "text": "Die Gleichungen I und II der Skaterampe tippt man ein, das Lösen übernimmt die Technologie:\n\n• **GeoGebra (CAS):** Löse({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0}, {a, b})\n• **TI-Nspire CAS:** solve(a*4^3+b*4^2=2 and 3*a*4^2+2*b*4=0,{a,b})\n\nAm TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).\n\n[[Klick]]\n\nBeide liefern a = −[[1 | 16]] und b = [[3 | 8]]. Das Profil der Rampe ist also:\n\n~ f(x) = −[[1 | 16]] · x³ + [[3 | 8]] · x²\n\n[[Klick]]\n\n**Bemerkung:** Man kann auch alle vier Bedingungen direkt eintippen, ohne vorher zu vereinfachen. Zuerst definiert man f(x):=a*x^3+b*x^2+c*x+d, am TI-Nspire auch f1(x):=d(f(x),x) für f′. Dann löst man:\n• **GeoGebra (CAS):** Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n• **TI-Nspire CAS:** solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})"
+    "text": "Die Gleichungen I und II der Skaterampe tippt man ein, das Lösen übernimmt die Technologie:\n\n• **GeoGebra (CAS):** Löse({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0}, {a, b})\n• **TI-Nspire CAS:** solve({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0},{a,b})\n• **ClassPad II:** solve({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0},{a,b})\n\n[[TI-Nspire: Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).]] [[ClassPad: Am ClassPad vorher alte Werte löschen (Menü Edit, alle Variablen löschen).]]\n\n[[Klick]]\n\nBeide liefern a = −[[1 | 16]] und b = [[3 | 8]]. Das Profil der Rampe ist also:\n\n~ f(x) = −[[1 | 16]] · x³ + [[3 | 8]] · x²\n\n[[Klick]]\n\n**Bemerkung:** Man kann auch alle vier Bedingungen direkt eintippen, ohne vorher zu vereinfachen. Zuerst definiert man f(x):=a*x^3+b*x^2+c*x+d[[TI-Nspire: , am TI-Nspire auch f1(x):=d(f(x),x) für f′]][[ClassPad: , am ClassPad mit Define f(x)=a*x^3+b*x^2+c*x+d und Define g(x)=diff(f(x),x) für f′]]. Dann löst man:\n• **GeoGebra (CAS):** Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})\n• **TI-Nspire CAS:** solve({f(0)=0, f1(0)=0, f(4)=2, f1(4)=0},{a,b,c,d})\n• **ClassPad II:** solve({f(0)=0, g(0)=0, f(4)=2, g(4)=0},{a,b,c,d})"
    },
    {
     "typ": "text",
@@ -6433,7 +6392,7 @@
   "v": 6,
   "neu": "Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
   "titel": "Zufallsvariable und Wahrscheinlichkeitsfunktion",
-  "beschr": "Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.",
+  "beschr": "Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad mit Tabelle und Stabdiagramm. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6600,10 +6559,10 @@
  {
   "id": "v-m6-erwartungswert",
   "m": 6,
-  "v": 5,
-  "neu": "Fassung 5: Erwartungswert und Mittelwert klar getrennt, erwartete Anzahlen neben einer echten Simulation, Reingewinn = Auszahlung minus Einsatz, Varianz direkt mit der Formel, Glücksrad A und B in zwei Spalten, Technologie in einem eigenen Schritt, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Erwartungswert und Mittelwert klar getrennt, erwartete Anzahlen neben einer echten Simulation, Reingewinn = Auszahlung minus Einsatz, Varianz direkt mit der Formel, Glücksrad A und B in zwei Spalten, Technologie in einem eigenen Schritt, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.",
   "titel": "Erwartungswert, Varianz und Standardabweichung",
-  "beschr": "Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.",
+  "beschr": "Glücksrad am Schulfest: Erwartungswert aus den erwarteten Anzahlen bei 600 Drehungen, seine Bedeutung auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Technologie. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6642,7 +6601,7 @@
    {
     "typ": "text",
     "titel": "Mit Technologie",
-    "text": "Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:\n\n| | GeoGebra (CAS) | TI-Nspire CAS |\n| Werte | w := {0, 3, 6} | w:={0,3,6} |\n| Wahrschein­lich­keiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |\n| Erwartungs­wert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) |\n| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) |\n\nMan erhält E(X) = m = 2 und V(X) = 5."
+    "text": "Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:\n\n| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |\n| Werte | w := {0, 3, 6} | w:={0,3,6} | {0,3,6}⇒w |\n| Wahrschein­lich­keiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} | {1/2,1/3,1/6}⇒p |\n| Erwartungs­wert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) | sum(w*p)⇒m |\n| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) | sum((w-m)^2*p) |\n\nMan erhält E(X) = m = 2 und V(X) = 5."
    },
    {
     "typ": "aufgaben",
@@ -6672,10 +6631,10 @@
  {
   "id": "v-m6-kombinatorik",
   "m": 6,
-  "v": 3,
-  "neu": "Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.",
   "titel": "Kombinatorik: Fakultät und Binomialkoeffizient",
-  "beschr": "Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.",
+  "beschr": "Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr am Rechner. Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6685,12 +6644,12 @@
    {
     "typ": "text",
     "titel": "Reihenfolgen: die Fakultät",
-    "text": "Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**\n\n[[Klick]]\n\nFür den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:\n\n~ 4 · 3 · 2 · 1 = 24\n\n> **Fakultät**\n> ~ n! = n · (n − 1) · … · 2 · 1\n> gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)\n> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.\n\nDie Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.\n\n**Nur die ersten Plätze:** 8 Personen laufen um Gold, Silber und Bronze. Weil nur 3 Plätze vergeben werden, hört man nach 3 Faktoren auf:\n\n~ 8 · 7 · 6 = 336"
+    "text": "Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**\n\n[[Klick]]\n\nFür den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:\n\n~ 4 · 3 · 2 · 1 = 24\n\n> **Fakultät**\n> ~ n! = n · (n − 1) · … · 2 · 1\n> gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)\n> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.\n\nDie Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. Mit Technologie tippst du einfach 10! ein.\n\n**Nur die ersten Plätze:** 8 Personen laufen um Gold, Silber und Bronze. Weil nur 3 Plätze vergeben werden, hört man nach 3 Faktoren auf:\n\n~ 8 · 7 · 6 = 336"
    },
    {
     "typ": "text",
     "titel": "Auswählen: der Binomialkoeffizient",
-    "text": "Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**\n\nZieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.\n\n**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?\n\n[[Animation auswahl]]\n\n[[Klick]]\n\nJedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.\n\n~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10\n\nWeil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:\n\n> **Binomialkoeffizient**\n> ~ [[n über k]] = [[n! | k! · (n − k)!]]\n> gelesen „n über k“\n> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.\n\n**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3)."
+    "text": "Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**\n\nZieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.\n\n**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?\n\n[[Animation auswahl]]\n\n[[Klick]]\n\nJedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.\n\n~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10\n\nWeil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:\n\n> **Binomialkoeffizient**\n> ~ [[n über k]] = [[n! | k! · (n − k)!]]\n> gelesen „n über k“\n> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.\n\n**Mit Technologie:** nCr(5, 3)[[GeoGebra: , in GeoGebra auch BinomialKoeffizient(5, 3)]]."
    },
    {
     "typ": "text",
@@ -6744,10 +6703,10 @@
  {
   "id": "v-m6-binomialverteilung",
   "m": 6,
-  "v": 5,
-  "neu": "Fassung 5: Baumdiagramme mit grünen und roten Ästen, Wahrscheinlichkeitsrechner von GeoGebra, bei „Wie oft“-Aufgaben die Rechnung von Hand und mit Technologie nebeneinander, Merkboxen allgemein ohne Beispielzahlen, Bilder und Simulationen neben dem Text, kürzer. Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Baumdiagramme mit grünen und roten Ästen, Wahrscheinlichkeitsrechner von GeoGebra, bei „Wie oft“-Aufgaben die Rechnung von Hand und mit Technologie nebeneinander, Merkboxen allgemein ohne Beispielzahlen, Bilder und Simulationen neben dem Text, kürzer. Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
   "titel": "Binomialverteilung",
-  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
+  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit den Befehlen für GeoGebra, TI-Nspire und ClassPad. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6867,12 +6826,12 @@
    {
     "typ": "text",
     "titel": "Höchstens und mindestens",
-    "text": "**Wie wahrscheinlich trifft Ben höchstens 8-mal?**\n\n[[Klick]]\n\n„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:\n\n~ P(X ≤ 8) = 1 − P(X ≥ 9)\n~  = 1 − (P(X = 9) + P(X = 10))\n~  ≈ 1 − (0,0403 + 0,0060)\n~  ≈ 0,954\n\n**Und wie wahrscheinlich trifft er mindestens einmal?**\n\n[[Klick]]\n\n~ P(X ≥ 1) = 1 − P(X = 0)\n~ = 1 − 0,4[[^10]] ≈ 0,9999\n\n> **Mindestens ein Erfolg**\n> ~ P(X ≥ 1) = 1 − P(X = 0)\n> ~ = 1 − (1 − p)[[^n]]\n\n**Mit Technologie** musst du nichts addieren. Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.\n\nOder mit Befehlen:\n\n| gesucht | GeoGebra | TI-Nspire |\n| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) |\n| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |\n| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |\n\n„true“ heißt in GeoGebra: alle Werte bis k zusammen. Achtung: Dezimalpunkt statt Komma.\n\nBeim TI-Nspire steht **P** für „probability“ (Wahrscheinlichkeit für genau einen Wert) und **C** für „cumulative“ (aufsummiert, vom ersten bis zum letzten Wert)."
+    "text": "**Wie wahrscheinlich trifft Ben höchstens 8-mal?**\n\n[[Klick]]\n\n„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:\n\n~ P(X ≤ 8) = 1 − P(X ≥ 9)\n~  = 1 − (P(X = 9) + P(X = 10))\n~  ≈ 1 − (0,0403 + 0,0060)\n~  ≈ 0,954\n\n**Und wie wahrscheinlich trifft er mindestens einmal?**\n\n[[Klick]]\n\n~ P(X ≥ 1) = 1 − P(X = 0)\n~ = 1 − 0,4[[^10]] ≈ 0,9999\n\n> **Mindestens ein Erfolg**\n> ~ P(X ≥ 1) = 1 − P(X = 0)\n> ~ = 1 − (1 − p)[[^n]]\n\n**Mit Technologie** musst du nichts addieren. [[GeoGebra: Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.]]\n\n[[GeoGebra: Oder mit Befehlen:]]\n\n| gesucht | GeoGebra | TI-Nspire | ClassPad II |\n| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) | binomialPDf(9, 10, 0.6) |\n| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) | binomialCDf(0, 8, 10, 0.6) |\n| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) | binomialCDf(9, 10, 10, 0.6) |\n\n[[GeoGebra: „true“ heißt in GeoGebra: alle Werte bis k zusammen.]] Achtung: Dezimalpunkt statt Komma.\n\n[[TI-Nspire: Beim TI-Nspire steht **P** für „probability“ (Wahrscheinlichkeit für genau einen Wert) und **C** für „cumulative“ (aufsummiert, vom ersten bis zum letzten Wert).]] [[ClassPad: Am ClassPad kommen zuerst die Anzahlen, dann n und p. **P** steht für genau einen Wert, **C** für aufsummiert von der kleinsten bis zur größten Anzahl.]]"
    },
    {
     "typ": "text",
     "titel": "Wie oft muss Ben werfen?",
-    "text": "Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**\n\n[[Klick]]\n\n„Wenigstens einmal treffen“ heißt X ≥ 1. Das Gegenereignis ist „kein Treffer“, also X = 0:\n\n~ P(X ≥ 1) = 1 − P(X = 0)\n~ = 1 − 0,4[[^n]]\n\nDiese Wahrscheinlichkeit soll mindestens 0,99 sein:\n\n[[Spalten Linie]]\n\n**Von Hand**\n\n~ 1 − 0,4[[^n]] ≥ 0,99 | − 1\n~ −0,4[[^n]] ≥ −0,01 | · (−1)\n~ 0,4[[^n]] ≤ 0,01 | ln\n~ n · ln 0,4 ≤ ln 0,01 | : ln 0,4\n~ n ≥ [[ln 0,01 | ln 0,4]] ≈ 5,03\n\n[[Spalte]]\n\n**Mit Technologie**\n\nGleichung statt Ungleichung lösen:\n\nGeoGebra CAS: Löse(1 - 0.4^n = 0.99, n)\n\nTI-Nspire: solve(1-0.4^n=0.99,n)\n\n~ n ≈ 5,03\n\n[[/Spalten]]\n\nAchtung: ln 0,4 ist negativ. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.\n\nDie Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht mindestens 6 Würfe.** Die Kontrolle zeigt, warum 5 nicht reicht:\n\n| n | P(X ≥ 1) = 1 − 0,4[[^n]] |\n| 5 | 0,9898, also zu wenig |\n| 6 | 0,9959, das reicht |\n\n> **„Wie oft“-Aufgaben**\n> Wie oft muss man einen Versuch mindestens wiederholen, damit mit einer Wahrscheinlichkeit von mindestens q wenigstens ein Erfolg eintritt?\n> ~ 1 − (1 − p)[[^n]] ≥ q\n> Nach n auflösen (mit dem Logarithmus oder mit Technologie) und auf die nächste ganze Zahl **aufrunden**."
+    "text": "Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**\n\n[[Klick]]\n\n„Wenigstens einmal treffen“ heißt X ≥ 1. Das Gegenereignis ist „kein Treffer“, also X = 0:\n\n~ P(X ≥ 1) = 1 − P(X = 0)\n~ = 1 − 0,4[[^n]]\n\nDiese Wahrscheinlichkeit soll mindestens 0,99 sein:\n\n[[Spalten Linie]]\n\n**Von Hand**\n\n~ 1 − 0,4[[^n]] ≥ 0,99 | − 1\n~ −0,4[[^n]] ≥ −0,01 | · (−1)\n~ 0,4[[^n]] ≤ 0,01 | ln\n~ n · ln 0,4 ≤ ln 0,01 | : ln 0,4\n~ n ≥ [[ln 0,01 | ln 0,4]] ≈ 5,03\n\n[[Spalte]]\n\n**Mit Technologie**\n\nGleichung statt Ungleichung lösen:\n\nGeoGebra CAS: Löse(1 - 0.4^n = 0.99, n)\n\nTI-Nspire: solve(1-0.4^n=0.99,n)\n\nClassPad II: solve(1-0.4^n=0.99,n)\n\n~ n ≈ 5,03\n\n[[/Spalten]]\n\nAchtung: ln 0,4 ist negativ. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.\n\nDie Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht mindestens 6 Würfe.** Die Kontrolle zeigt, warum 5 nicht reicht:\n\n| n | P(X ≥ 1) = 1 − 0,4[[^n]] |\n| 5 | 0,9898, also zu wenig |\n| 6 | 0,9959, das reicht |\n\n> **„Wie oft“-Aufgaben**\n> Wie oft muss man einen Versuch mindestens wiederholen, damit mit einer Wahrscheinlichkeit von mindestens q wenigstens ein Erfolg eintritt?\n> ~ 1 − (1 − p)[[^n]] ≥ q\n> Nach n auflösen (mit dem Logarithmus oder mit Technologie) und auf die nächste ganze Zahl **aufrunden**."
    },
    {
     "typ": "aufgaben",
@@ -6906,7 +6865,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Multiplikations­regel | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:**\n• Den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad)\n• „Höchstens“ und „weniger als“ verwechseln\n• Bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen\n• Bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen\n• Varianz und Standardabweichung verwechseln\n• Ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen"
+    "text": "| Was? | Formel oder Regel |\n| Multiplikations­regel | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: [[GeoGebra: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k).]] [[TI-Nspire: TI-Nspire binomPdf(n, p, k) und binomCdf(n, p, 0, k).]] [[ClassPad: ClassPad binomialPDf(k, n, p) und binomialCDf(0, k, n, p).]]\n\n**Typische Fehler:**\n• Den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad)\n• „Höchstens“ und „weniger als“ verwechseln\n• Bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen\n• Bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen\n• Varianz und Standardabweichung verwechseln\n• Ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen"
    },
    {
     "typ": "aufgaben",
@@ -6923,8 +6882,8 @@
  {
   "id": "v-m7-stammfunktion",
   "m": 7,
-  "v": 9,
-  "neu": "Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Brüche und Wurzeln kommen jetzt im Lernpfad „Integrationsregeln“. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
+  "v": 10,
+  "neu": "Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Brüche und Wurzeln kommen jetzt im Lernpfad „Integrationsregeln“. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
   "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
@@ -6968,7 +6927,7 @@
    {
     "typ": "text",
     "titel": "Faktoren und Summen",
-    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** Du integrierst jeden Summanden einzeln.\n\n~> ∫ (6x² + 4x − 5) dx = 6 · [[x³ | 3]] + 4 · [[x² | 2]] − 5x + C\n~ = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
+    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** Du integrierst jeden Summanden einzeln.\n\n~> ∫ (6x² + 4x − 5) dx = 6 · [[x³ | 3]] + 4 · [[x² | 2]] − 5x + C\n~ = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** Rechne zuerst selbst und kontrolliere dann.\n• **GeoGebra (CAS):** Integral(6x^2+4x-5) liefert 2x³ + 2x² − 5x + c₁.\n• **TI-Nspire CAS:** Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C.\n• **ClassPad II:** Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C."
    },
    {
     "typ": "aufgaben",
@@ -7046,7 +7005,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n| NEW-Trick | bei F rückt NEW um einen Platz nach links |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
+    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n| NEW-Trick | bei F rückt NEW um einen Platz nach links |\n\n**Technologie:** [[GeoGebra: GeoGebra Integral(f), im CAS mit c₁.]] [[TI-Nspire: TI-Nspire ∫(f(x),x), ohne + C.]] [[ClassPad: ClassPad ∫(f(x),x), ohne + C.]]\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
    },
    {
     "typ": "aufgaben",
@@ -7062,8 +7021,8 @@
  {
   "id": "v-m7-integrationsregeln",
   "m": 7,
-  "v": 5,
-  "neu": "Fassung 5: Kürzer und klarer: nur noch die Regeln, Brüche und Wurzeln kommen jetzt hier (bisher im Lernpfad „Stammfunktion und unbestimmtes Integral“), die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "v": 6,
+  "neu": "Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Kürzer und klarer: nur noch die Regeln, Brüche und Wurzeln kommen jetzt hier (bisher im Lernpfad „Stammfunktion und unbestimmtes Integral“), die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
@@ -7158,7 +7117,7 @@
    {
     "typ": "text",
     "titel": "Zuerst umformen",
-    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).\n\nSieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den uns bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel.\n\n**Wie integrierst du ∫ (x + 1)² dx und ∫ [[x³ + 2x | x]] dx?**\n\n[[Klick]]\n\nForme zuerst so um, dass eine Summe von Potenzen dasteht:\n\n~> ∫ (x + 1)² dx = ∫ (x² + 2x + 1) dx\n~ = [[x³ | 3]] + x² + x + C\n~~\n~> ∫ [[x³ + 2x | x]] dx = ∫ (x² + 2) dx\n~ = [[x³ | 3]] + 2x + C\n\n**Typischer Fehler:** ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]]. Richtig ist ∫ x² dx = [[x³ | 3]] + C.\n\n[[Klick]]\n\n**Tipp:** Wenn du unsicher bist, verwende Technologie:\n• **GeoGebra (CAS):** Integral((x + 1)^2, x)\n• **TI-Nspire CAS:** ∫((x+1)^2,x)\n• **ClassPad II:** ∫((x+1)^2,x)\n\nSieht das Ergebnis anders aus als deines, mach die Probe und leite es ab: [[GeoGebra: Ableitung(x^3/3 + x^2 + x, x) in GeoGebra.]] [[TI-Nspire: d(x^3/3+x^2+x,x) am TI-Nspire.]] [[ClassPad: diff(x^3/3+x^2+x,x) am ClassPad.]] Kommt die Funktion im Integral heraus, hast du richtig gerechnet.\n\n[[Klick]]\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den uns bekannten Funktionen hinschreiben. Wie man solche Integrale trotzdem berechnet, lernst du im [[Lernpfad: Numerisches Integrieren]]."
    },
    {
     "typ": "aufgaben",
@@ -7187,15 +7146,15 @@
  {
   "id": "v-m7-bestimmtes-integral",
   "m": 7,
-  "v": 4,
-  "neu": "Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
   "titel": "Bestimmtes Integral",
   "beschr": "Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Das bestimmte Integral",
-    "text": "Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.\n\n> **Bestimmtes Integral**\n> F ist eine Stammfunktion von f:\n> ~ [[∫ a bis b]] f(x) dx = [[Strich]] F(x) [[Strich a bis b]] = F(b) − F(a)\n> a heißt untere Grenze, b obere Grenze.\n\n**Berechne [[∫ 1 bis 3]] 2x dx.**\n\n[[Klick]]\n\nSchreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:\n\n~> [[∫ 1 bis 3]] 2x dx = [[Strich]] x² [[Strich 1 bis 3]]\n~ = 3² − 1²\n~ = 8\n\n**Warum brauchst du hier kein + C?**\n\n[[Klick]]\n\nC fällt beim Subtrahieren weg:\n\n~ (3² + C) − (1² + C) = 3² − 1²\n\n**Berechne [[∫ −1 bis 2]] 3x² dx.**\n\n[[Klick]]\n\nSetz negative Zahlen immer in Klammern ein:\n\n~> [[∫ −1 bis 2]] 3x² dx = [[Strich]] x³ [[Strich −1 bis 2]]\n~ = 2³ − (−1)³\n~ = 8 − (−1)\n~ = 9\n\n**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2)."
+    "text": "Beim unbestimmten Integral kommt eine Funktion mit + C heraus. Beim **bestimmten Integral** gibt es zusätzlich zwei Grenzen a und b. Heraus kommt eine **Zahl**.\n\n> **Bestimmtes Integral**\n> F ist eine Stammfunktion von f:\n> ~ [[∫ a bis b]] f(x) dx = [[Strich]] F(x) [[Strich a bis b]] = F(b) − F(a)\n> a heißt untere Grenze, b obere Grenze.\n\n**Berechne [[∫ 1 bis 3]] 2x dx.**\n\n[[Klick]]\n\nSchreib zuerst die Stammfunktion mit den Grenzen an. Setz dann die obere und die untere Grenze ein:\n\n~> [[∫ 1 bis 3]] 2x dx = [[Strich]] x² [[Strich 1 bis 3]]\n~ = 3² − 1²\n~ = 8\n\n**Warum brauchst du hier kein + C?**\n\n[[Klick]]\n\nC fällt beim Subtrahieren weg:\n\n~ (3² + C) − (1² + C) = 3² − 1²\n\n**Berechne [[∫ −1 bis 2]] 3x² dx.**\n\n[[Klick]]\n\nSetz negative Zahlen immer in Klammern ein:\n\n~> [[∫ −1 bis 2]] 3x² dx = [[Strich]] x³ [[Strich −1 bis 2]]\n~ = 2³ − (−1)³\n~ = 8 − (−1)\n~ = 9\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Integral(3x^2, -1, 2)\n• **TI-Nspire CAS:** ∫(3x^2,x,-1,2)\n• **ClassPad II:** ∫(3x^2,x,-1,2)"
    },
    {
     "typ": "text",
@@ -7314,12 +7273,12 @@
    {
     "typ": "text",
     "titel": "Eine Grenze ist gesucht",
-    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Bild bi-grenze]]\n\n[[Klick]]\n\nRechne mit b wie mit einer Zahl:\n\n~ [[∫ 0 bis b]] x² dx = 72\n~ [[Strich]] [[x³ | 3]] [[Strich 0 bis b]] = 72\n~ [[b³ | 3]] − 0 = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
+    "text": "**Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] x² dx = 72?**\n\n[[Bild bi-grenze]]\n\n[[Klick]]\n\nRechne mit b wie mit einer Zahl:\n\n~ [[∫ 0 bis b]] x² dx = 72\n~ [[Strich]] [[x³ | 3]] [[Strich 0 bis b]] = 72\n~ [[b³ | 3]] − 0 = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Löse(Integral(x^2, 0, b) = 72, b)\n• **TI-Nspire CAS:** solve(∫(x^2,x,0,b)=72,b)\n• **ClassPad II:** solve(∫(x^2,x,0,b)=72,b)"
    },
    {
     "typ": "text",
     "titel": "Ein Parameter ist gesucht",
-    "text": "Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.\n\n**Wie groß ist c?**\n\n[[Bild bi-param]]\n\n[[Klick]]\n\nAuch c wird integriert, daraus wird c · x:\n\n~ [[∫ 0 bis 3]] (x² + c) dx = 15\n~ [[Strich]] [[x³ | 3]] + c · x [[Strich 0 bis 3]] = 15\n~ (9 + 3c) − 0 = 15 | − 9\n~ 3c = 6 | : 3\n~ c = 2\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).\n\n> **Grenze oder Parameter gesucht**\n> 1. Integral gleich dem vorgegebenen Wert setzen\n> 2. Stammfunktion bilden und Grenzen einsetzen\n> 3. Gleichung nach der gesuchten Größe lösen"
+    "text": "Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.\n\n**Wie groß ist c?**\n\n[[Bild bi-param]]\n\n[[Klick]]\n\nAuch c wird integriert, daraus wird c · x:\n\n~ [[∫ 0 bis 3]] (x² + c) dx = 15\n~ [[Strich]] [[x³ | 3]] + c · x [[Strich 0 bis 3]] = 15\n~ (9 + 3c) − 0 = 15 | − 9\n~ 3c = 6 | : 3\n~ c = 2\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Löse(Integral(x^2 + c, x, 0, 3) = 15, c)\n• **TI-Nspire CAS:** solve(∫(x^2+c,x,0,3)=15,c)\n• **ClassPad II:** solve(∫(x^2+c,x,0,3)=15,c)\n\n> **Grenze oder Parameter gesucht**\n> 1. Integral gleich dem vorgegebenen Wert setzen\n> 2. Stammfunktion bilden und Grenzen einsetzen\n> 3. Gleichung nach der gesuchten Größe lösen"
    },
    {
     "typ": "aufgaben",
@@ -7332,7 +7291,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |\n| Graph über der x-Achse | Integral = Flächeninhalt |\n| Faktor, Summe | gliedweise integrieren, auch Konstanten |\n| Intervall teilen | Integrale addieren |\n| Grenze oder Parameter gesucht | Integral gleich dem Wert setzen, Gleichung lösen |\n\n**Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).\n\n**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1)."
+    "text": "| Was? | Formel oder Regel |\n| bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |\n| Graph über der x-Achse | Integral = Flächeninhalt |\n| Faktor, Summe | gliedweise integrieren, auch Konstanten |\n| Intervall teilen | Integrale addieren |\n| Grenze oder Parameter gesucht | Integral gleich dem Wert setzen, Gleichung lösen |\n\n**Technologie:** [[GeoGebra: GeoGebra Integral(f, a, b).]] [[TI-Nspire: TI-Nspire ∫(f(x),x,a,b).]] [[ClassPad: ClassPad ∫(f(x),x,a,b).]]\n\n**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1)."
    },
    {
     "typ": "aufgaben",
@@ -7348,15 +7307,15 @@
  {
   "id": "v-m7-flaechenberechnung",
   "m": 7,
-  "v": 4,
-  "neu": "Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
   "titel": "Flächenberechnung",
   "beschr": "Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Fläche unter der x-Achse",
-    "text": "Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.\n\nIn diesem Kapitel berechnest du alle Integrale mit **Technologie**. Zwischenschritte schreibst du nicht mehr an.\n\n[[Grafik 1]]\n\n**Von wo bis wo reicht die Fläche?**\n\n[[Klick]]\n\nVon Nullstelle zu Nullstelle:\n\n~ x² − 4x = 0\n~ x · (x − 4) = 0\n~ x₁ = 0, x₂ = 4\n\n[[Zeig]]\n\n**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**\n\n[[Klick]]\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = −[[32 | 3]] ≈ −10,67\n\n**Mit Technologie:** GeoGebra Integral(x^2 - 4x, 0, 4), TI-Nspire ∫(x^2-4x,x,0,4).\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist das Integral negativ. Der Flächeninhalt A ist dann der **Betrag** des Integrals.\n> ~~\n> ~ A = [[Betrag]] [[∫ a bis b]] f(x) dx [[/Betrag]]\n> ~~\n> [[Skizze fb-unter]]",
+    "text": "Bisher lag der Graph immer über der x-Achse. Der Graph von f(x) = x² − 4x schließt mit der x-Achse eine Fläche **darunter** ein.\n\nIn diesem Kapitel berechnest du alle Integrale mit **Technologie**. Zwischenschritte schreibst du nicht mehr an.\n\n[[Grafik 1]]\n\n**Von wo bis wo reicht die Fläche?**\n\n[[Klick]]\n\nVon Nullstelle zu Nullstelle:\n\n~ x² − 4x = 0\n~ x · (x − 4) = 0\n~ x₁ = 0, x₂ = 4\n\n[[Zeig]]\n\n**Berechne das Integral mit diesen Grenzen. Was fällt dir auf?**\n\n[[Klick]]\n\n~ [[∫ 0 bis 4]] (x² − 4x) dx = −[[32 | 3]] ≈ −10,67\n\n**Mit Technologie:**\n• **GeoGebra (CAS):** Integral(x^2 - 4x, 0, 4)\n• **TI-Nspire CAS:** ∫(x^2-4x,x,0,4)\n• **ClassPad II:** ∫(x^2-4x,x,0,4)\n\nDas Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist das Integral negativ. Der Flächeninhalt A ist dann der **Betrag** des Integrals.\n> ~~\n> ~ A = [[Betrag]] [[∫ a bis b]] f(x) dx [[/Betrag]]\n> ~~\n> [[Skizze fb-unter]]",
     "graphs": [
      {
       "x": "x",
@@ -7410,7 +7369,7 @@
    {
     "typ": "text",
     "titel": "Fläche über Nullstellen hinweg",
-    "text": "GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.\n\n[[Grafik 1]]\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.\n\n> **Fläche über Nullstellen hinweg**\n> Integriere nie über eine Nullstelle hinweg.\n> 1. Nullstellen berechnen\n> 2. dort teilen und jedes Teilintegral einzeln berechnen\n> 3. Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Zeig]]\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[Betrag]] −[[4 | 3]] [[/Betrag]] + [[Betrag]] [[4 | 3]] [[/Betrag]] = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral. GeoGebra: abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3)), TI-Nspire: abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3)).",
+    "text": "Technologie liefert für das Integral [[∫ 0 bis 3]] (x² − 2x) dx den Wert 0.\n\n[[Grafik 1]]\n\n**Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gleich groß, also heben sie sich im Integral auf.\n\n> **Fläche über Nullstellen hinweg**\n> Integriere nie über eine Nullstelle hinweg.\n> 1. Nullstellen berechnen\n> 2. dort teilen und jedes Teilintegral einzeln berechnen\n> 3. Beträge der Teilintegrale addieren\n\n**Nullstellen:**\n\n~ x² − 2x = 0\n~ x · (x − 2) = 0\n~ x₁ = 0, x₂ = 2\n\n[[Zeig]]\n\n[[Klick]]\n\n**Teilintegrale:**\n\n~ [[∫ 0 bis 2]] (x² − 2x) dx = −[[4 | 3]]\n~~\n~ [[∫ 2 bis 3]] (x² − 2x) dx = [[4 | 3]]\n\n[[Klick]]\n\n**Flächeninhalt:**\n\n~ A = [[Betrag]] −[[4 | 3]] [[/Betrag]] + [[Betrag]] [[4 | 3]] [[/Betrag]] = [[8 | 3]] ≈ 2,67\n\n**Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral.\n• **GeoGebra (CAS):** abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3))\n• **TI-Nspire CAS:** abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3))\n• **ClassPad II:** abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3))",
     "graphs": [
      {
       "x": "x",
@@ -7495,7 +7454,7 @@
    {
     "typ": "text",
     "titel": "Das Logo berechnen",
-    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Zeig]]\n\n[[Klick]]\n\n**Flächeninhalt:** f ist die Oberfunktion, denn f(0) = 4 und g(0) = −2.\n\n~ A = [[∫ −2 bis 2]] (f(x) − g(x)) dx = 16\n\nEin Logo braucht 16 cm² Blech.\n\n[[Klick]]\n\n**Mit Technologie:** Speichere zuerst f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2. GeoGebra-CAS: Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).\n\n**Typischer Fehler:** Du tippst die Terme direkt ein und vergisst die Klammer um g(x). Richtig ist 4 - x^2 - (0.5x^2 - 2).",
+    "text": "[[Grafik 1]]\n\n**Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x² | √\n~ x₁ = −2, x₂ = 2\n\n[[Zeig]]\n\n[[Klick]]\n\n**Flächeninhalt:** f ist die Oberfunktion, denn f(0) = 4 und g(0) = −2.\n\n~ A = [[∫ −2 bis 2]] (f(x) − g(x)) dx = 16\n\nEin Logo braucht 16 cm² Blech.\n\n[[Klick]]\n\n**Mit Technologie:** Speichere zuerst f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2[[ClassPad: , am ClassPad mit Define f(x)=4-x^2 und Define g(x)=0.5x^2-2]].\n• **GeoGebra (CAS):** Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2)\n• **TI-Nspire CAS:** solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2)\n• **ClassPad II:** solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2)\n\n**Typischer Fehler:** Du tippst die Terme direkt ein und vergisst die Klammer um g(x). Richtig ist 4 - x^2 - (0.5x^2 - 2).",
     "graphs": [
      {
       "x": "x in cm",
@@ -7709,7 +7668,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag des Integrals |\n| Fläche über Nullstellen hinweg | nie über eine Nullstelle integrieren: dort teilen, Beträge der Teilintegrale addieren |\n| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, Oberfunktion − Unterfunktion, dazwischen keine Schnittstelle |\n| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |\n| mehr als zwei Schnittstellen | nie über eine Schnittstelle integrieren: dort teilen, Beträge addieren |\n| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |\n\n**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und abs(Integral(f(x) - g(x), a, b)), TI-Nspire solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)). Der Betrag kommt außen um das Integral.\n\n**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet."
+    "text": "| Was? | Formel oder Regel |\n| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag des Integrals |\n| Fläche über Nullstellen hinweg | nie über eine Nullstelle integrieren: dort teilen, Beträge der Teilintegrale addieren |\n| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, Oberfunktion − Unterfunktion, dazwischen keine Schnittstelle |\n| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |\n| mehr als zwei Schnittstellen | nie über eine Schnittstelle integrieren: dort teilen, Beträge addieren |\n| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |\n\n**Technologie:** [[GeoGebra: GeoGebra-CAS Löse(f(x) = g(x), x) und abs(Integral(f(x) - g(x), a, b)).]] [[TI-Nspire: TI-Nspire solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)).]] [[ClassPad: ClassPad solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)).]] Der Betrag kommt außen um das Integral.\n\n**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet."
    },
    {
     "typ": "aufgaben",
@@ -7927,8 +7886,8 @@
  {
   "id": "v-m7-volumsintegrale",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "v": 3,
+  "neu": "Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
   "titel": "Volumsintegrale",
   "beschr": "Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
   "schritte": [
@@ -8046,7 +8005,7 @@
    {
     "typ": "text",
     "titel": "Wie hoch steht der Wein?",
-    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8. **Freu dich über eine Wurzel in f(x):** Beim Quadrieren fällt sie weg.\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = π · [[∫ 0 bis 8]] 2x dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] 2x dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n**Mit Technologie:** GeoGebra-CAS Löse(π*Integral(2x, 0, b) = 32π, b), TI-Nspire solve(π*∫(2x,x,0,b)=32*π,b). Es kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x), 0 ≤ x ≤ 8, um die x-Achse (x und f(x) in cm).\n\n[[Animation weinglas]]\n\n**Wie viel Wein passt in das volle Glas?**\n\n[[Klick]]\n\nDu integrierst von 0 bis 8. **Freu dich über eine Wurzel in f(x):** Beim Quadrieren fällt sie weg.\n\n~ V = π · [[∫ 0 bis 8]] (√(2x))² dx = π · [[∫ 0 bis 8]] 2x dx = 64π ≈ 201 cm³\n\n[[Klick]]\n\n[[Bild weinglas]]\n\n**Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nDie Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss 32π ergeben:\n\n~ π · [[∫ 0 bis b]] 2x dx = 32π\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66 cm\n\n**Mit Technologie** kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.\n• **GeoGebra (CAS):** Löse(π*Integral(2x, 0, b) = 32π, b)\n• **TI-Nspire CAS:** solve(π*∫(2x,x,0,b)=32*π,b)\n• **ClassPad II:** solve(π*∫(2x,x,0,b)=32*π,b)\n\n[[Klick]]\n\nDer Wein steht höher als bei der halben Glashöhe 4 cm: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n> **Füllhöhe b gesucht**\n> Integriere von 0 bis b, setz das Volumen gleich dem gegebenen Wert und löse nach b:\n> ~ π · [[∫ 0 bis b]] f(x)² dx = V"
    },
    {
     "typ": "aufgaben",
@@ -8398,8 +8357,8 @@
  {
   "id": "v-m7-numerisch",
   "m": 7,
-  "v": 3,
-  "neu": "Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.",
   "titel": "Numerisches Integrieren",
   "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Näherungswerte aus Messwerten (AN 4.1).",
   "schritte": [
@@ -8508,7 +8467,7 @@
    {
     "typ": "text",
     "titel": "Immer mehr Streifen",
-    "text": "Je mehr Streifen, desto kleiner wird der Unterschied zwischen U und O. Mit Technologie geht das auch für sehr viele Streifen:\n\n| n | Δx | [[+]] U | [[++]] O |\n| 4 | 0,25 | 0,664 | 0,822 |\n| 10 | 0,1 | 0,715 | 0,778 |\n| 100 | 0,01 | 0,744 | 0,750 |\n| 1000 | 0,001 | 0,7465 | 0,7471 |\n\n[[Klick]]\n\n**Gegen welchen Wert gehen U und O?**\n\n[[Klick]]\n\nBeide gehen gegen dieselbe Zahl, das Integral:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx ≈ 0,7468\n\n> **Das Integral als Grenzwert**\n> Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.\n\n**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10)."
+    "text": "Je mehr Streifen, desto kleiner wird der Unterschied zwischen U und O. Mit Technologie geht das auch für sehr viele Streifen:\n\n| n | Δx | [[+]] U | [[++]] O |\n| 4 | 0,25 | 0,664 | 0,822 |\n| 10 | 0,1 | 0,715 | 0,778 |\n| 100 | 0,01 | 0,744 | 0,750 |\n| 1000 | 0,001 | 0,7465 | 0,7471 |\n\n[[Klick]]\n\n**Gegen welchen Wert gehen U und O?**\n\n[[Klick]]\n\nBeide gehen gegen dieselbe Zahl, das Integral:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx ≈ 0,7468\n\n> **Das Integral als Grenzwert**\n> Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.\n\n**Mit Technologie:**\n• **GeoGebra:** Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10)\n• **TI-Nspire:** f(x) speichern, dann mit dem Summenzeichen ∑(f(0.1*i)*0.1, i, 1, 10) für die Untersumme und ∑(f(0.1*i)*0.1, i, 0, 9) für die Obersumme\n• **ClassPad II:** f(x) mit Define speichern, dann mit dem Summenzeichen Σ(f(0.1*i)*0.1, i, 1, 10) für die Untersumme und Σ(f(0.1*i)*0.1, i, 0, 9) für die Obersumme"
    },
    {
     "typ": "aufgaben",
@@ -8538,7 +8497,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n\n**Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen."
+    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n\n**Die Schreibweise:** Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite Δx.\n\n~ [[Σ i bis n]] f(xᵢ) · Δx [[Pfeil n → ∞]] [[∫ a bis b]] f(x) dx\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.\n\n**Technologie:** [[GeoGebra: GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).]] [[TI-Nspire: TI-Nspire mit dem Summenzeichen ∑, zum Beispiel ∑(f(0.25*i)*0.25, i, 1, 4).]] [[ClassPad: ClassPad mit dem Summenzeichen Σ, zum Beispiel Σ(f(0.25*i)*0.25, i, 1, 4).]]\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen."
    },
    {
     "typ": "aufgaben",
@@ -8555,8 +8514,8 @@
  {
   "id": "v-m7-stetige-zv",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
+  "v": 3,
+  "neu": "Fassung 3: Ohne den Schritt „Parameter bestimmen“, im Selbsttest ist die Dichtefunktion ganz gegeben. Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
   "titel": "Stetige Zufallsvariablen",
   "beschr": "Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.",
   "schritte": [
@@ -8692,64 +8651,15 @@
    },
    {
     "typ": "text",
-    "titel": "Parameter bestimmen",
-    "text": "**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie ganze Fläche muss 1 sein:\n\n~ [[∫ 0 bis 3]] c · x² dx = 1\n~ 9c = 1 | : 9\n~ c = [[1 | 9]]\n\n> **Parameter einer Dichtefunktion**\n> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": 0,
-      "xmax": 4,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 1.2,
-      "ystep": 0.5,
-      "yticks": [],
-      "neben": true,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^2/9",
-        "von": 0,
-        "bis": 3,
-        "fuell": {
-         "von": 0,
-         "bis": 3,
-         "farbe": "#2ecc71",
-         "deck": 0.45
-        }
-       }
-      ],
-      "marken": [
-       {
-        "x": 2.3,
-        "y": 0.2,
-        "t": "1",
-        "punkt": false
-       }
-      ],
-      "unter": "Die ganze Fläche muss 1 sein."
-     }
-    ]
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3",
-    "aufgaben": [
-     "m7-sz-param"
-    ]
-   },
-   {
-    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
+    "text": "| Was? | Regel |\n| stetig | jeder Wert eines Intervalls ist möglich |\n| P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |\n| P(X = a) | 0 |\n| ganze Fläche | 1 |\n| gleichverteilt | Dichte = [[1 | b − a]] |\n| f(x) | Höhe, keine Wahrscheinlichkeit |\n\n**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet.\n\nDie wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-sz-st-2aus5",
-     "m7-sz-st-akku"
+     "m7-sz-st-akku2"
     ]
    }
   ],
@@ -8758,10 +8668,10 @@
  {
   "id": "v-m7-normalverteilung",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.",
+  "v": 4,
+  "neu": "Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: „μ gesucht“ ist nur mehr ein kurzer Schritt für Interessierte und kommt im Selbsttest nicht mehr vor. Grenzen heißen x statt k. Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.",
   "titel": "Normalverteilung",
-  "beschr": "Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).",
+  "beschr": "Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ (WS 3.4, WS 3.5).",
   "schritte": [
    {
     "typ": "text",
@@ -8923,7 +8833,7 @@
    {
     "typ": "text",
     "titel": "Erwartungswert und Standardabweichung",
-    "text": "Zwei Zahlen legen jede Glockenkurve fest: der **Erwartungswert μ** („mü“) und die **Standardabweichung σ** („sigma“).\n\nBei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180, σ = 20).\n\n[[Animation glocke]]\n\n**Was passiert, wenn du μ veränderst?**\n\n[[Klick]]\n\nDie Glocke verschiebt sich nach links oder rechts, ihre Form bleibt gleich.\n\n**Und wenn du σ vergrößerst?**\n\n[[Klick]]\n\nSie wird breiter und zugleich flacher, denn die Fläche darunter bleibt immer 1.\n\n> **Glockenkurve**\n> ~~\n> Sie ist symmetrisch zur Geraden x = μ.\n> Maximum: x = μ\n> Wendestellen: x = μ − σ und x = μ + σ\n> ~~\n> [[Skizze nv-allg]]"
+    "text": "Zwei Zahlen legen jede Glockenkurve fest: der **Erwartungswert μ** („mü“) und die **Standardabweichung σ** („sigma“).\n\nBei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180; σ = 20).\n\n[[Animation glocke]]\n\n**Was passiert, wenn du μ veränderst?**\n\n[[Klick]]\n\nDie Glocke verschiebt sich nach links oder rechts, ihre Form bleibt gleich.\n\n**Und wenn du σ vergrößerst?**\n\n[[Klick]]\n\nSie wird breiter und zugleich flacher, denn die Fläche darunter bleibt immer 1.\n\n> **Glockenkurve**\n> ~~\n> Sie ist symmetrisch zur Geraden x = μ.\n> Maximum: x = μ\n> Wendestellen: x = μ − σ und x = μ + σ\n> ~~\n> [[Skizze nv-allg]]"
    },
    {
     "typ": "text",
@@ -8941,7 +8851,7 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten mit Technologie",
-    "text": "Äpfel unter 150 g werden zu Saft gepresst. **Wie viel Prozent der Ernte sind das?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nGesucht ist die Fläche links von 150. Zur Dichtefunktion gibt es keine Stammfunktion zum Hinschreiben, darum rechnet die Technologie:\n\n~ P(X ≤ 150) ≈ 0,0668\n\nEtwa 6,7 % der Äpfel werden zu Saft.\n\n**Mit Technologie** geht es am einfachsten mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke.\n\nOder mit einem Befehl: GeoGebra Normal(180, 20, 150), TI-Nspire normCdf(−∞, 150, 180, 20).\n\n> **So gehst du vor**\n> 1. Verteilung mit μ und σ angeben\n> 2. Skizze zeichnen, gesuchte Fläche färben\n> 3. Wahrscheinlichkeit aufschreiben, zum Beispiel P(X ≤ a)\n> 4. Mit Technologie berechnen\n> 5. Antwortsatz schreiben",
+    "text": "Äpfel unter 150 g werden zu Saft gepresst. **Wie viel Prozent der Ernte sind das?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nGesucht ist die Fläche links von 150. Zur Dichtefunktion gibt es keine Stammfunktion zum Hinschreiben, darum rechnet die Technologie:\n\n~ P(X ≤ 150) ≈ 0,0668\n\nEtwa 6,7 % der Äpfel werden zu Saft.\n\n**Mit Technologie:**\n• **GeoGebra:** Am einfachsten geht es mit dem **Wahrscheinlich­keits­rechner**: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke. Oder mit dem Befehl Normal(180, 20, 150).\n• **TI-Nspire:** normCdf(−∞, 150, 180, 20)\n• **ClassPad II:** normCDf(−∞, 150, 20, 180). Achtung: σ steht vor μ.\n\n> **So gehst du vor**\n> 1. Verteilung mit μ und σ angeben\n> 2. Skizze zeichnen, gesuchte Fläche färben\n> 3. Wahrscheinlichkeit aufschreiben, zum Beispiel P(X ≤ a)\n> 4. Mit Technologie berechnen\n> 5. Antwortsatz schreiben",
     "graphs": [
      {
       "x": "Masse x in g",
@@ -8983,7 +8893,7 @@
    {
     "typ": "text",
     "titel": "Rechts von a und zwischen a und b",
-    "text": "Äpfel über 210 g sind Premium-Äpfel. **Wie viel Prozent sind das?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDer Befehl Normal liefert die Fläche **links** von 210. Die ganze Fläche ist 1, also bleibt rechts der Rest:\n\n~> P(X ≥ 210) = 1 − P(X ≤ 210)\n~ ≈ 1 − 0,9332\n~ = 0,0668\n\nDas ist gleich viel wie unter 150 g, denn 150 und 210 liegen gleich weit von μ = 180 entfernt.\n\n**Wie viel Prozent der Äpfel wiegen zwischen 170 g und 200 g?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nVon der Fläche links von 200 ziehst du die Fläche links von 170 ab:\n\n~> P(170 ≤ X ≤ 200) = P(X ≤ 200) − P(X ≤ 170)\n~ ≈ 0,8413 − 0,3085\n~ = 0,5328\n\nProbier alle drei Fälle aus:\n\n[[Animation nvrechner]]\n\n> **Flächen unter der Glockenkurve**\n> [[Skizze nv-flaechen]]\n> | gesucht | GeoGebra |\n> | P(X ≤ a) | Normal(μ, σ, a) |\n> | P(X ≥ a) | 1 − Normal(μ, σ, a) |\n> | P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) |\n\n**TI-Nspire:** normCdf(untere Grenze, obere Grenze, μ, σ), zum Beispiel normCdf(210, ∞, 180, 20).",
+    "text": "Äpfel über 210 g sind Premium-Äpfel. **Wie viel Prozent sind das?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDer Befehl Normal liefert die Fläche **links** von 210. Die ganze Fläche ist 1, also bleibt rechts der Rest:\n\n~> P(X ≥ 210) = 1 − P(X ≤ 210)\n~ ≈ 1 − 0,9332\n~ = 0,0668\n\nDas ist gleich viel wie unter 150 g, denn 150 und 210 liegen gleich weit von μ = 180 entfernt.\n\n**Wie viel Prozent der Äpfel wiegen zwischen 170 g und 200 g?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nVon der Fläche links von 200 ziehst du die Fläche links von 170 ab:\n\n~> P(170 ≤ X ≤ 200) = P(X ≤ 200) − P(X ≤ 170)\n~ ≈ 0,8413 − 0,3085\n~ = 0,5328\n\nProbier alle drei Fälle aus:\n\n[[Animation nvrechner]]\n\n> **Flächen unter der Glockenkurve**\n> [[Skizze nv-flaechen]]\n> | gesucht | GeoGebra | TI-Nspire | ClassPad II |\n> | P(X ≤ a) | Normal(μ, σ, a) | normCdf(−∞, a, μ, σ) | normCDf(−∞, a, σ, μ) |\n> | P(X ≥ a) | 1 − Normal(μ, σ, a) | normCdf(a, ∞, μ, σ) | normCDf(a, ∞, σ, μ) |\n> | P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) | normCdf(a, b, μ, σ) | normCDf(a, b, σ, μ) |\n\n[[TI-Nspire: **TI-Nspire:** zuerst die untere, dann die obere Grenze, zum Beispiel normCdf(210, ∞, 180, 20).]] [[ClassPad: **ClassPad II:** zuerst die beiden Grenzen, dann σ und erst dann μ, zum Beispiel normCDf(210, ∞, 20, 180).]]",
     "graphs": [
      {
       "x": "Masse x in g",
@@ -9059,7 +8969,7 @@
    {
     "typ": "text",
     "titel": "Grenze gesucht: Quantil",
-    "text": "Die schwersten 10 % der Äpfel kommen in eine Geschenkbox. **Ab welcher Masse ist ein Apfel dabei?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nJetzt ist die Fläche bekannt und die Grenze k gesucht. Rechts von k liegen 10 %, also links davon 90 %:\n\n~ P(X ≤ k) = 0,9\n~ k ≈ 205,6\n\nÄpfel ab etwa 206 g kommen in die Geschenkbox.\n\n**Mit Technologie:** Im Wahrscheinlichkeitsrechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit einem Befehl: GeoGebra InversNormal(180, 20, 0.9), TI-Nspire invNorm(0.9, 180, 20).\n\n**Typischer Fehler:** InversNormal(180, 20, 0.1) ≈ 154,4 ist die Grenze der **leichtesten** 10 %.\n\n[[Animation quantil]]\n\n> **Quantil**\n> Die Grenze k mit P(X ≤ k) = p heißt **p-Quantil**.\n> ~ k = InversNormal(μ, σ, p)\n> Es zählt immer die Fläche **links** von k.",
+    "text": "Die schwersten 10 % der Äpfel kommen in eine Geschenkbox. **Ab welcher Masse ist ein Apfel dabei?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nJetzt ist die Fläche bekannt und die Grenze x gesucht. Rechts von x liegen 10 %, also links davon 90 %:\n\n~ P(X ≤ x) = 0,9\n~ x ≈ 205,6\n\nÄpfel ab etwa 206 g kommen in die Geschenkbox.\n\n**Mit Technologie:**\n• **GeoGebra:** Im Wahrscheinlich­keits­rechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit dem Befehl InversNormal(180, 20, 0.9).\n• **TI-Nspire:** invNorm(0.9, 180, 20)\n• **ClassPad II:** invNormCDf(0.9, 20, 180)\n\n**Typischer Fehler:** Mit der Fläche 0,1 statt 0,9 bekommst du x ≈ 154,4. Das ist die Grenze der **leichtesten** 10 %.\n\n[[Animation quantil]]\n\n> **Quantil**\n> Die Grenze x mit P(X ≤ x) = p heißt **p-Quantil**.\n> Es zählt immer die Fläche **links** von x.\n> | gesucht | GeoGebra | TI-Nspire | ClassPad II |\n> | Quantil x | InversNormal(μ, σ, p) | invNorm(p, μ, σ) | invNormCDf(p, σ, μ) |",
     "graphs": [
      {
       "x": "Masse x in g",
@@ -9104,23 +9014,30 @@
        {
         "x": 205.6,
         "y": 0,
-        "t": "k",
+        "t": "x",
         "pos": "o"
        }
       ],
-      "unter": "Gesucht: die Grenze k"
+      "unter": "Gesucht: die Grenze x"
      }
     ]
    },
    {
     "typ": "text",
     "titel": "Symmetrischer Bereich um μ",
-    "text": "**In welchem Bereich um 180 g liegen die mittleren 90 % der Äpfel?**\n\n[[Klick]]\n\n[[Animation nvintervall]]\n\nAußerhalb bleiben 10 %, wegen der Symmetrie links 5 % und rechts 5 %.\n\nLinks der unteren Grenze liegen also 5 %, links der oberen Grenze 95 %:\n\n~ InversNormal(180, 20, 0.05) ≈ 147,1\n~ InversNormal(180, 20, 0.95) ≈ 212,9\n\nDie mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.\n\n**Kontrolle:** Beide Grenzen sind 32,9 g von μ = 180 g entfernt.\n\n> **Symmetrischer Bereich um μ**\n> Der Bereich hat die Wahrscheinlichkeit γ („gamma“). Links und rechts bleibt je [[1 − γ | 2]].\n> ~ untere Grenze = InversNormal(μ, σ, [[1 − γ | 2]])\n> Die obere Grenze liegt gleich weit über μ."
+    "text": "**In welchem Bereich um 180 g liegen die mittleren 90 % der Äpfel?**\n\n[[Klick]]\n\n[[Animation nvintervall]]\n\nAußerhalb bleiben 10 %, wegen der Symmetrie links 5 % und rechts 5 %.\n\nLinks der unteren Grenze liegen also 5 %, links der oberen Grenze 95 %:\n\n~ P(X ≤ x₁) = 0,05\n~ x₁ ≈ 147,1\n~ P(X ≤ x₂) = 0,95\n~ x₂ ≈ 212,9\n\n**Mit Technologie:**\n• **GeoGebra:** InversNormal(180, 20, 0.05) und InversNormal(180, 20, 0.95)\n• **TI-Nspire:** invNorm(0.05, 180, 20) und invNorm(0.95, 180, 20)\n• **ClassPad II:** invNormCDf(0.05, 20, 180) und invNormCDf(0.95, 20, 180)\n\nDie mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.\n\n**Kontrolle:** Beide Grenzen sind 32,9 g von μ = 180 g entfernt.\n\n> **Symmetrischer Bereich um μ**\n> Der Bereich hat die Wahrscheinlichkeit γ („gamma“). Links und rechts bleibt je [[1 − γ | 2]].\n> Für die untere Grenze x₁ gilt:\n> ~ P(X ≤ x₁) = [[1 − γ | 2]]\n> Die obere Grenze x₂ liegt gleich weit über μ."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-nv-quantil"
+    ]
    },
    {
     "typ": "text",
-    "titel": "μ oder σ gesucht",
-    "text": "Die Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nSchreib die Bedingung als Gleichung auf und löse sie mit Technologie:\n\n~ P(X ≤ 1000) = 0,02\n~ Normal(μ, 15, 1000) = 0,02\n~ μ ≈ 1030,8\n\nDie Maschine muss auf etwa 1 031 g eingestellt werden.\n\n**Mit Technologie:** GeoGebra-CAS NLöse(Normal(m, 15, 1000) = 0.02, m = 1000), TI-Nspire nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m). Dabei steht m für μ, und m = 1000 ist der Startwert für die Suche.\n\n**Eine andere Maschine ist fix auf μ = 1 000 g eingestellt. Nur 5 % der Brote sollen weniger als 980 g wiegen. Wie groß darf σ sein?**\n\n[[Klick]]\n\n~ P(X ≤ 980) = 0,05\n~ Normal(1000, σ, 980) = 0,05\n~ σ ≈ 12,2\n\nσ darf höchstens etwa 12,2 g sein. Ein kleineres σ macht die Glocke schmäler, dann liegen noch weniger Brote unter 980 g.\n\n> **μ oder σ gesucht**\n> 1. Bedingung als Gleichung aufschreiben: P(X ≤ a) = p\n> 2. Mit NLöse oder nSolve lösen\n> 3. Mit einer Skizze kontrollieren",
+    "titel": "Für Interessierte: μ gesucht",
+    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt es, Wahrscheinlichkeiten und Grenzen zu berechnen.\n\nDie Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nSchreib die Bedingung als Gleichung auf und löse sie mit Technologie:\n\n~ P(X ≤ 1000) = 0,02\n~ μ ≈ 1030,8\n\nDie Maschine muss auf etwa 1 031 g eingestellt werden.\n\n**Mit Technologie:** Dabei steht m für μ, und 1000 ist der Startwert für die Suche.\n• **GeoGebra (CAS):** NLöse(Normal(m, 15, 1000) = 0.02, m = 1000)\n• **TI-Nspire CAS:** nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m = 1000)\n• **ClassPad II:** solve(normCDf(−∞, 1000, 15, m) = 0.02, m, 1000)\n\nGenauso findet man σ, wenn μ gegeben ist.",
     "graphs": [
      {
       "x": "Masse x in g",
@@ -9162,24 +9079,16 @@
     ]
    },
    {
-    "typ": "aufgaben",
-    "titel": "Übung 3",
-    "aufgaben": [
-     "m7-nv-quantil",
-     "m7-nv-param"
-    ]
-   },
-   {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Regel |\n| Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |\n| σ-Regeln | μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 % |\n| links von a | Normal(μ, σ, a) |\n| rechts von a | 1 − Normal(μ, σ, a) |\n| zwischen a und b | Normal(μ, σ, b) − Normal(μ, σ, a) |\n| Quantil | InversNormal(μ, σ, p) mit p = Fläche links |\n| symmetrisch um μ | links und rechts bleibt je [[1 − γ | 2]] |\n| μ oder σ gesucht | Gleichung mit NLöse lösen |\n\n**TI-Nspire:** normCdf(a, b, μ, σ), invNorm(p, μ, σ), nSolve.\n\n**Typische Fehler:** bei „mehr als“ das 1 − vergessen, bei InversNormal die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.\n\n**Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist."
+    "text": "| Was? | Regel |\n| Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |\n| σ-Regeln | μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 % |\n| links von a | P(X ≤ a) |\n| rechts von a | P(X ≥ a) = 1 − P(X ≤ a) |\n| zwischen a und b | P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a) |\n| Quantil | Grenze x mit P(X ≤ x) = p, also p = Fläche links |\n| symmetrisch um μ | links und rechts bleibt je [[1 − γ | 2]] |\n\n| gesucht | GeoGebra | TI-Nspire | ClassPad II |\n| P(X ≤ a) | Normal(μ, σ, a) | normCdf(−∞, a, μ, σ) | normCDf(−∞, a, σ, μ) |\n| P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) | normCdf(a, b, μ, σ) | normCDf(a, b, σ, μ) |\n| x mit P(X ≤ x) = p | InversNormal(μ, σ, p) | invNorm(p, μ, σ) | invNormCDf(p, σ, μ) |\n\n**Typische Fehler:** bei „mehr als“ das 1 − vergessen, beim Quantil die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.\n\n**Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m7-nv-st-2aus5",
-     "m7-nv-st-kerze"
+     "m7-nv-st-kerze2"
     ]
    }
   ],
@@ -9188,8 +9097,8 @@
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 8,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 9,
+  "neu": "Fassung 9: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, äquivalente Gleichungen, Terme deuten, Formeln umformen (AG 1.1, AG 1.2, AG 2.1).",
   "schritte": [
@@ -9219,7 +9128,7 @@
    {
     "typ": "text",
     "titel": "Formeln umformen",
-    "text": "Eine Formel formt man um wie eine Gleichung.\n\n[[Spalten Linie]]\n\n**Trapezfläche: Wie lautet die Formel für c?**\n\n~ A = [[(a + c) · h | 2]] | · 2\n~ 2 · A = (a + c) · h | : h\n~ [[2 · A | h]] = a + c | − a\n~ [[2 · A | h]] − a = c\n\n[[Spalte]]\n\n**Kreisfläche: Der Radius wird um 10 % größer. Wie ändert sich die Fläche?**\n\n~> neu = (1,1 · r)² · π\n~  = 1,1² · r² · π\n~  = 1,21 · A\n\nDie Fläche wird um 21 % größer.\n\n[[/Spalten]]\n\n> **Prozent in Formeln**\n> Eine Größe, die sich um p % ändert, ersetzt man durch ihr Vielfaches:\n> ~ p % mehr: neu = alt · (1 + [[p | 100]])\n> ~ p % weniger: neu = alt · (1 − [[p | 100]])\n> Dann den Faktor vor der alten Formel ablesen.\n\n[[Klick]]\n\n> **Technologie: Formel umformen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) |\n> Zwischen zwei Variablen immer ein Malzeichen tippen.\n> Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f."
+    "text": "Eine Formel formt man um wie eine Gleichung.\n\n[[Spalten Linie]]\n\n**Trapezfläche: Wie lautet die Formel für c?**\n\n~ A = [[(a + c) · h | 2]] | · 2\n~ 2 · A = (a + c) · h | : h\n~ [[2 · A | h]] = a + c | − a\n~ [[2 · A | h]] − a = c\n\n[[Spalte]]\n\n**Kreisfläche: Der Radius wird um 10 % größer. Wie ändert sich die Fläche?**\n\n~> neu = (1,1 · r)² · π\n~  = 1,1² · r² · π\n~  = 1,21 · A\n\nDie Fläche wird um 21 % größer.\n\n[[/Spalten]]\n\n> **Prozent in Formeln**\n> Eine Größe, die sich um p % ändert, ersetzt man durch ihr Vielfaches:\n> ~ p % mehr: neu = alt · (1 + [[p | 100]])\n> ~ p % weniger: neu = alt · (1 − [[p | 100]])\n> Dann den Faktor vor der alten Formel ablesen.\n\n[[Klick]]\n\n> **Technologie: Formel umformen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) | solve(A=(a+c)*h/2,c) |\n> Zwischen zwei Variablen immer ein Malzeichen tippen.\n> [[TI-Nspire: Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f.]]"
    },
    {
     "typ": "aufgaben",
@@ -9242,8 +9151,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 11,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 12,
+  "neu": "Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Lineare Gleichungen, Ungleichungen und Gleichungssysteme",
   "beschr": "Gleichungen und Ungleichungen aufstellen und lösen, Gleichungssysteme, Lösungsfälle, Schnittpunkte (AG 2.2, AG 2.4, AG 2.5, FA 1.6).",
   "schritte": [
@@ -9255,7 +9164,7 @@
    {
     "typ": "text",
     "titel": "Gleichungen und Ungleichungen aufstellen",
-    "text": "Ein Fotobuch kostet bei Anbieter A 9 € und dazu 0,60 € pro Seite, bei Anbieter B 0,90 € pro Seite. **Ab wie vielen Seiten ist A günstiger?**\n\n[[Klick]]\n\nx ist die Anzahl der Seiten.\n\n~ 9 + 0,6x < 0,9x | − 0,6x\n~ 9 < 0,3x | : 0,3\n~ 30 < x\n\nBei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.\n\n[[Klick]]\n\n**Und wenn man durch eine negative Zahl dividiert?**\n\n~ 7 − 4x ≤ 15 | − 7\n~ −4x ≤ 8 | : (−4)\n~ x ≥ −2\n~ L = [−2; ∞)\n\n> **Ungleichungen**\n> Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Zeichen um.\n> | Lösung | Intervall |\n> | x > a | (a; ∞), a gehört nicht dazu |\n> | x ≤ a | (−∞; a], a gehört dazu |\n\n[[Klick]]\n\n> **Technologie: Ungleichung lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) |"
+    "text": "Ein Fotobuch kostet bei Anbieter A 9 € und dazu 0,60 € pro Seite, bei Anbieter B 0,90 € pro Seite. **Ab wie vielen Seiten ist A günstiger?**\n\n[[Klick]]\n\nx ist die Anzahl der Seiten.\n\n~ 9 + 0,6x < 0,9x | − 0,6x\n~ 9 < 0,3x | : 0,3\n~ 30 < x\n\nBei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.\n\n[[Klick]]\n\n**Und wenn man durch eine negative Zahl dividiert?**\n\n~ 7 − 4x ≤ 15 | − 7\n~ −4x ≤ 8 | : (−4)\n~ x ≥ −2\n~ L = [−2; ∞)\n\n> **Ungleichungen**\n> Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Zeichen um.\n> | Lösung | Intervall |\n> | x > a | (a; ∞), a gehört nicht dazu |\n> | x ≤ a | (−∞; a], a gehört dazu |\n\n[[Klick]]\n\n> **Technologie: Ungleichung lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) | solve(7-4x≤15,x) |"
    },
    {
     "typ": "aufgaben",
@@ -9268,7 +9177,7 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme",
-    "text": "**Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk ist der Preis eines Kaffees, u der Preis eines Kuchens, beide in Euro.\n\n~ I: 2k + u = 11\n~ II: k + 2u = 13\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Einsetzen:** u = 11 − 2k in II\n\n~ k + 2 · (11 − 2k) = 13\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Spalte]]\n\n**Eliminieren:** I mal (−2), addieren\n\n~ −2 · I: −4k − 2u = −22\n~ II: k + 2u = 13\n~ I + II: −3k = −9 | : (−3)\n~ k = 3\n\n[[/Spalten]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n[[Klick]]\n\n> **Technologie: Gleichungssystem lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve({2k+u=11,k+2u=13},{k,u}) |\n> Keine Lösung: GeoGebra zeigt { }, der TI-Nspire false."
+    "text": "**Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk ist der Preis eines Kaffees, u der Preis eines Kuchens, beide in Euro.\n\n~ I: 2k + u = 11\n~ II: k + 2u = 13\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Einsetzen:** u = 11 − 2k in II\n\n~ k + 2 · (11 − 2k) = 13\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Spalte]]\n\n**Eliminieren:** I mal (−2), addieren\n\n~ −2 · I: −4k − 2u = −22\n~ II: k + 2u = 13\n~ I + II: −3k = −9 | : (−3)\n~ k = 3\n\n[[/Spalten]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n[[Klick]]\n\n> **Technologie: Gleichungssystem lösen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve({2k+u=11,k+2u=13},{k,u}) | solve({2k+u=11,k+2u=13},{k,u}) |\n> Keine Lösung: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt false.]] [[ClassPad: Der ClassPad zeigt „No Solution“.]]"
    },
    {
     "typ": "text",
@@ -9296,8 +9205,8 @@
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 9,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 10,
+  "neu": "Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, Funktionstypen im Überblick (FA 1, FA 2).",
   "schritte": [
@@ -9357,7 +9266,7 @@
    {
     "typ": "text",
     "titel": "Lineare Funktionen",
-    "text": "**Wofür stehen k und d?**\n\n[[Bild lf-m8]]\n\n[[Klick]]\n\n> **Lineare Funktion**\n> ~ f(x) = k · x + d\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert am Anfang, Schnitt mit der y-Achse |\n> | k | Änderung, wenn x um 1 größer wird |\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n> k ist die **mittlere Änderungsrate** in [x₁; x₂].\n> φ ist der **Steigungswinkel**.\n> ~ k = tan φ\n> ~ φ = tan⁻¹(k)\n> Bei d = 0 ist f(x) = k · x **direkt proportional**.\n\n[[Klick]]\n\nAus einem Tank fließt Wasser: V(t) = −4t + 50 (t in Minuten, V(t) in Litern). **Was bedeuten −4 und 50?**\n\n[[Klick]]\n\nAm Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.\n\n[[Klick]]\n\n**Wo kommt k noch vor?**\n\n| Querverbindung | [[+]] Zusammenhang mit k |\n| Änderungsmaße | mittlere Änderungsrate in jedem Intervall gleich k |\n| Ableitung | f′(x) = k für jedes x |\n| Trigonometrie | tan φ = k, denn Δf ist die Gegenkathete und Δx die Ankathete von φ |\n\n[[Klick]]\n\n**Welche lineare Funktion geht durch die Punkte (2 | 3) und (6 | 5)? Wie groß ist φ?**\n\n[[Klick]]\n\n> **Technologie: Gerade durch zwei Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := k*x + d | f(x):=k*x+d |\n> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve({f(2)=3,f(6)=5},{k,d}) |\n> | φ in Grad | atand(0.5) | tan⁻¹(0.5) |\n> Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°."
+    "text": "**Wofür stehen k und d?**\n\n[[Bild lf-m8]]\n\n[[Klick]]\n\n> **Lineare Funktion**\n> ~ f(x) = k · x + d\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert am Anfang, Schnitt mit der y-Achse |\n> | k | Änderung, wenn x um 1 größer wird |\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n> k ist die **mittlere Änderungsrate** in [x₁; x₂].\n> φ ist der **Steigungswinkel**.\n> ~ k = tan φ\n> ~ φ = tan⁻¹(k)\n> Bei d = 0 ist f(x) = k · x **direkt proportional**.\n\n[[Klick]]\n\nAus einem Tank fließt Wasser: V(t) = −4t + 50 (t in Minuten, V(t) in Litern). **Was bedeuten −4 und 50?**\n\n[[Klick]]\n\nAm Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.\n\n[[Klick]]\n\n**Wo kommt k noch vor?**\n\n| Querverbindung | [[+]] Zusammenhang mit k |\n| Änderungsmaße | mittlere Änderungsrate in jedem Intervall gleich k |\n| Ableitung | f′(x) = k für jedes x |\n| Trigonometrie | tan φ = k, denn Δf ist die Gegenkathete und Δx die Ankathete von φ |\n\n[[Klick]]\n\n**Welche lineare Funktion geht durch die Punkte (2 | 3) und (6 | 5)? Wie groß ist φ?**\n\n[[Klick]]\n\n> **Technologie: Gerade durch zwei Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Ansatz | f(x) := k*x + d | f(x):=k*x+d | Define f(x)=k*x+d |\n> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve({f(2)=3,f(6)=5},{k,d}) | solve({f(2)=3,f(6)=5},{k,d}) |\n> | φ in Grad | atand(0.5) | tan⁻¹(0.5) | tan⁻¹(0.5) |\n> Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°."
    },
    {
     "typ": "aufgaben",
@@ -9393,15 +9302,15 @@
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 10,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 11,
+  "neu": "Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Lösungswege, Diskriminante, Satz von Vieta, Parabel mit a, b, c und Scheitel (AG 2.3, FA 4.3).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Quadratische Gleichungen lösen",
-    "text": "**Wie kommt man jeweils am schnellsten zur Lösung?**\n\n| Gleichung | [[+]] schnellster Weg |\n| 2x² − 18 = 0 | Wurzel ziehen: x² = 9, also x = ±3 |\n| x² + 5x = 0 | herausheben: x · (x + 5) = 0, also 0 und −5 |\n| x² − 2x − 8 = 0 | Lösungsformel: x = [[2 ± √(4 + 32) | 2]], also 4 und −2 |\n\n[[Klick]]\n\n> **Lösungsformel**\n> Die Gleichung a · x² + b · x + c = 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n> Bei x² + p · x + q = 0 ist a = 1, b = p und c = q.\n> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus.\n\n[[Klick]]\n\n> **Technologie: quadratische Gleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) |"
+    "text": "**Wie kommt man jeweils am schnellsten zur Lösung?**\n\n| Gleichung | [[+]] schnellster Weg |\n| 2x² − 18 = 0 | Wurzel ziehen: x² = 9, also x = ±3 |\n| x² + 5x = 0 | herausheben: x · (x + 5) = 0, also 0 und −5 |\n| x² − 2x − 8 = 0 | Lösungsformel: x = [[2 ± √(4 + 32) | 2]], also 4 und −2 |\n\n[[Klick]]\n\n> **Lösungsformel**\n> Die Gleichung a · x² + b · x + c = 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n> Bei x² + p · x + q = 0 ist a = 1, b = p und c = q.\n> Fehlt b, zieht man die Wurzel. Fehlt c, hebt man x heraus.\n\n[[Klick]]\n\n> **Technologie: quadratische Gleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) | solve(x^2-2x-8=0,x) |"
    },
    {
     "typ": "text",
@@ -9429,7 +9338,7 @@
    {
     "typ": "text",
     "titel": "Der Scheitel",
-    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).\n\n[[Klick]]\n\n> **Technologie: Scheitel**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 |\n> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | y-Wert | f(3) | f(3) |"
+    "text": "**Wo liegt der Scheitel von f(x) = x² − 6x + 5?**\n\n| Weg | [[+]] Rechnung |\n| Mitte der Nullstellen | Nullstellen 1 und 5, Mitte bei x = 3 |\n| Scheitelformel | x = −[[b | 2a]] = [[6 | 2]] = 3 |\n| Ableitung | f′(x) = 2x − 6 = 0, also x = 3 |\n\n[[Klick]]\n\nDie zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Scheitel ist S = (3 | −4).\n\n[[Klick]]\n\n> **Technologie: Scheitel**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 | Define f(x)=x^2-6x+5 |\n> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) | solve(diff(f(x),x)=0,x) |\n> | y-Wert | f(3) | f(3) | f(3) |"
    },
    {
     "typ": "aufgaben",
@@ -9452,8 +9361,8 @@
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 9,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 10,
+  "neu": "Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen: Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4).",
   "schritte": [
@@ -9478,7 +9387,7 @@
    {
     "typ": "text",
     "titel": "Polynomfunktionen",
-    "text": "**Was verrät der Term f(x) = 0,5 · x · (x − 2) · (x + 2)?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Grad | 3, denn ausmultipliziert beginnt der Term mit 0,5x³ |\n| Nullstellen | 0, 2 und −2 |\n| Extremstellen | zwei |\n| Wendestellen | eine |\n\n[[Klick]]\n\n> **Polynomfunktion vom Grad n**\n> | Stellen | Anzahl |\n> | Nullstellen | höchstens n |\n> | Extremstellen | höchstens n − 1 |\n> | Wendestellen | höchstens n − 2 |\n> Ungerader Grad: mindestens eine Nullstelle.\n> **Produktform** mit den Nullstellen x₁, x₂, …:\n> ~ f(x) = a · (x − x₁) · (x − x₂) · …\n> a bekommt man aus einem weiteren Punkt.\n\n**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.\n\n[[Klick]]\n\n> **Technologie: Polynomfunktion**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) |\n> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) |",
+    "text": "**Was verrät der Term f(x) = 0,5 · x · (x − 2) · (x + 2)?**\n\n[[Grafik 1]]\n\n| Eigenschaft | [[+]] hier |\n| Grad | 3, denn ausmultipliziert beginnt der Term mit 0,5x³ |\n| Nullstellen | 0, 2 und −2 |\n| Extremstellen | zwei |\n| Wendestellen | eine |\n\n[[Klick]]\n\n> **Polynomfunktion vom Grad n**\n> | Stellen | Anzahl |\n> | Nullstellen | höchstens n |\n> | Extremstellen | höchstens n − 1 |\n> | Wendestellen | höchstens n − 2 |\n> Ungerader Grad: mindestens eine Nullstelle.\n> **Produktform** mit den Nullstellen x₁, x₂, …:\n> ~ f(x) = a · (x − x₁) · (x − x₂) · …\n> a bekommt man aus einem weiteren Punkt.\n\n**Querverbindung:** Beim Ableiten wird der Grad um 1 kleiner. f′ hat also höchstens n − 1 Nullstellen, darum hat f höchstens n − 1 Extremstellen.\n\n[[Klick]]\n\n> **Technologie: Polynomfunktion**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) | expand(0.5x*(x-2)*(x+2)) |\n> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) | solve(0.5x^3-2x=0,x) |",
     "graphs": [
      {
       "x": "x",
@@ -9522,8 +9431,8 @@
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 9,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 10,
+  "neu": "Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Faktor und Prozent, Basis e, Halbwerts- und Verdopplungszeit, Differenzengleichungen (FA 5, AN 1.4).",
   "schritte": [
@@ -9548,7 +9457,7 @@
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdopplungszeit",
-    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n[[Klick]]\n\n**Oder die Gleichung gleich mit Technologie lösen:**\n\n> **Technologie: Faktor und Zeitpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |\n> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |\n> Für den Faktor zählt nur die positive Lösung.\n\n[[Klick]]\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]",
+    "text": "Ein Handy kostet 800 €. Sein Wert halbiert sich alle 2 Jahre. **Wie viel ist es nach 6 Jahren wert? Wann ist es nur noch 150 € wert?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n6 Jahre sind drei Halbwertszeiten: 800 · 0,5³ = 100. Nach 6 Jahren ist das Handy 100 € wert.\n\n[[Klick]]\n\nFür 150 € braucht man den Faktor pro Jahr:\n\n~ a² = 0,5 | √\n~ a = √0,5 ≈ 0,7071\n~~\n~ 800 · aᵗ = 150 | : 800\n~ aᵗ = 0,1875 | ln\n~ t = [[ln(0,1875) | ln(a)]] ≈ 4,83\n\nNach knapp 5 Jahren ist das Handy nur noch 150 € wert.\n\n[[Klick]]\n\n**Oder die Gleichung gleich mit Technologie lösen:**\n\n> **Technologie: Faktor und Zeitpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) | solve(a^2=0.5,a) |\n> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) | solve(800*0.5^(t/2)=150,t) |\n> Für den Faktor zählt nur die positive Lösung.\n\n[[Klick]]\n\n> **Halbwertszeit und Verdopplungszeit τ**\n> ~ Halbwertszeit: a[[^τ]] = 0,5\n> ~ Verdopplungszeit: a[[^τ]] = 2\n> Beide hängen nicht vom Startzeitpunkt ab.\n> Einen Zeitpunkt berechnet man mit dem Logarithmus:\n> ~ aᵗ = q ⇒ t = [[ln(q) | ln(a)]]",
     "graphs": [
      {
       "kl": "halbwert",
@@ -9602,7 +9511,7 @@
    {
     "typ": "text",
     "titel": "Differenzengleichungen",
-    "text": "Eine Bücherei hat 500 Hörbücher. Jedes Jahr werden 40 % ausgemustert und 300 neue gekauft. **Wie viele Hörbücher sind es nach drei Jahren?**\n\n[[Klick]]\n\nxₙ ist die Anzahl nach n Jahren. 60 % bleiben, 300 kommen dazu:\n\n~ xₙ₊₁ = 0,6 · xₙ + 300\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 500 | [[+]] 600 | [[+]] 660 | [[+]] 696 |\n\n[[Klick]]\n\n> **Differenzengleichung**\n> gibt an, wie man aus einem Wert den nächsten berechnet.\n> | Gleichung | Wachstum |\n> | xₙ₊₁ = xₙ + k | linear |\n> | xₙ₊₁ = a · xₙ | exponentiell |\n> | xₙ₊₁ = a · xₙ + b | gemischt |\n> Im Gleichgewicht ändert sich nichts mehr:\n> ~ x = a · x + b\n\n[[Klick]]\n\n**Wie viele Hörbücher sind es auf lange Sicht?**\n\n[[Klick]]\n\n~ x = 0,6 · x + 300 | − 0,6 · x\n~ 0,4 · x = 300 | : 0,4\n~ x = 750\n\nDie Anzahl nähert sich 750.\n\n[[Klick]]\n\n> **Technologie: Differenzengleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … |"
+    "text": "Eine Bücherei hat 500 Hörbücher. Jedes Jahr werden 40 % ausgemustert und 300 neue gekauft. **Wie viele Hörbücher sind es nach drei Jahren?**\n\n[[Klick]]\n\nxₙ ist die Anzahl nach n Jahren. 60 % bleiben, 300 kommen dazu:\n\n~ xₙ₊₁ = 0,6 · xₙ + 300\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 500 | [[+]] 600 | [[+]] 660 | [[+]] 696 |\n\n[[Klick]]\n\n> **Differenzengleichung**\n> gibt an, wie man aus einem Wert den nächsten berechnet.\n> | Gleichung | Wachstum |\n> | xₙ₊₁ = xₙ + k | linear |\n> | xₙ₊₁ = a · xₙ | exponentiell |\n> | xₙ₊₁ = a · xₙ + b | gemischt |\n> Im Gleichgewicht ändert sich nichts mehr:\n> ~ x = a · x + b\n\n[[Klick]]\n\n**Wie viele Hörbücher sind es auf lange Sicht?**\n\n[[Klick]]\n\n~ x = 0,6 · x + 300 | − 0,6 · x\n~ 0,4 · x = 300 | : 0,4\n~ x = 750\n\nDie Anzahl nähert sich 750.\n\n[[Klick]]\n\n> **Technologie: Differenzengleichung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … | Menü Zahlenfolgen, rekursiv: aₙ₊₁ = 0.6aₙ + 300, a₀ = 500 |"
    },
    {
     "typ": "aufgaben",
@@ -9624,15 +9533,15 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 16,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 17,
+  "neu": "Fassung 17: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Vektoren",
   "beschr": "Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?** In der Ebene rechnet man gleich, nur mit zwei Koordinaten.\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |\n> | Länge | Länge(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |"
+    "text": "**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?** In der Ebene rechnet man gleich, nur mit zwei Koordinaten.\n\n| gesucht | [[+]] Ergebnis |\n| [[→a]] + 2 · [[→b]] | [[vek 2 + 2; −1 + 8; 2 + 2]] = [[vek 4; 7; 4]] |\n| Länge von [[→a]] | √(2² + (−1)² + 2²) = √9 = 3 |\n| [[→a]] · [[→b]] | 2 · 1 + (−1) · 4 + 2 · 1 = 0 |\n\n[[Klick]]\n\nDas Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.\n\n> **Rechnen mit Vektoren**\n> ~~\n> **Länge:**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> **Skalarprodukt:**\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃\n> ~~\n> | Lage | Formel | Zeichnung |\n> | normal | [[→a]] · [[→b]] = 0 | [[Skizze m8-fo-normal]] |\n> | parallel | [[→b]] = r · [[→a]] | [[Skizze m8-fo-parallel]] |\n\n[[Klick]]\n\n> **Technologie: Vektoren**\n> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS | ClassPad II |\n> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] | [2,-1,2]⇒a, [1,4,1]⇒b |\n> | Länge | Länge(a) | norm(a) | norm(a) |\n> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) | dotP(a,b) |"
    },
    {
     "typ": "text",
@@ -9672,8 +9581,8 @@
  {
   "id": "v-m8-geraden",
   "m": 8,
-  "v": 2,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 3,
+  "neu": "Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Geraden in Ebene und Raum",
   "beschr": "Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).",
   "schritte": [
@@ -9708,7 +9617,7 @@
    {
     "typ": "text",
     "titel": "Lage zweier Geraden im Raum (3D)",
-    "text": "**Was ist im Raum anders?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden im Raum (3D)**\n> | Richtungen und Probe | Lage |\n> | nicht parallel, III stimmt | schneidend |\n> | nicht parallel, III stimmt nicht | windschief |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel und verschieden |\n> Windschiefe Geraden gibt es nur im Raum, weil dort eine dritte Gleichung stimmen muss.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]\n\nDie Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:\n\n[[Klick]]\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ III: 4 − t = 1 + s\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Aus I und II: t und s berechnen**\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ I + II: 1 + 3t = 7 | − 1\n~ 3t = 6 | : 3\n~ t = 2\n\nt = 2 in I einsetzen:\n\n~ 1 + 2 = 2 + s | − 2\n~ 1 = s\n\n[[Spalte]]\n\n**Mit III: kontrollieren**\n\n~ III: 4 − t = 1 + s\n~ 4 − 2 = 1 + 1\n~ 2 = 2 ✓\n\nAlle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:\n\n~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]\n\nStimmt III nicht, sind g und h windschief.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |\n> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false."
+    "text": "**Was ist im Raum anders?**\n\n[[Bild m8-lagen3d]]\n\n[[Klick]]\n\n> **Lage zweier Geraden im Raum (3D)**\n> | Richtungen und Probe | Lage |\n> | nicht parallel, III stimmt | schneidend |\n> | nicht parallel, III stimmt nicht | windschief |\n> | parallel, gemeinsamer Punkt | ident |\n> | parallel, kein gemeinsamer Punkt | parallel und verschieden |\n> Windschiefe Geraden gibt es nur im Raum, weil dort eine dritte Gleichung stimmen muss.\n\n[[Klick]]\n\n**Schneiden die Geraden einander, oder sind sie windschief?**\n\n~ g: X = [[vek 1; 0; 4]] + t · [[vek 1; 2; −1]]\n~~\n~ h: X = [[vek 2; 5; 1]] + s · [[vek 1; −1; 1]]\n\nDie Richtungsvektoren sind nicht parallel. Gleichsetzen ergibt drei Gleichungen für t und s:\n\n[[Klick]]\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ III: 4 − t = 1 + s\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Aus I und II: t und s berechnen**\n\n~ I: 1 + t = 2 + s\n~ II: 2t = 5 − s\n~ I + II: 1 + 3t = 7 | − 1\n~ 3t = 6 | : 3\n~ t = 2\n\nt = 2 in I einsetzen:\n\n~ 1 + 2 = 2 + s | − 2\n~ 1 = s\n\n[[Spalte]]\n\n**Mit III: kontrollieren**\n\n~ III: 4 − t = 1 + s\n~ 4 − 2 = 1 + 1\n~ 2 = 2 ✓\n\nAlle drei Gleichungen stimmen, also schneiden g und h einander. t = 2 in g einsetzen:\n\n~ S = [[vek 1; 0; 4]] + 2 · [[vek 1; 2; −1]] = [[vek 3; 4; 2]]\n\nStimmt III nicht, sind g und h windschief.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Schnittpunkt**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) | solve({1+t=2+s,2t=5-s},{t,s}), dann die dritte Gleichung prüfen |\n> Kein gemeinsamer Punkt: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt false.]] [[ClassPad: Am ClassPad passt die Lösung nicht in die dritte Gleichung.]]"
    },
    {
     "typ": "aufgaben",
@@ -9731,8 +9640,8 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 12,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 13,
+  "neu": "Fassung 13: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).",
   "schritte": [
@@ -9744,7 +9653,7 @@
    {
     "typ": "text",
     "titel": "Steigung und Steigungswinkel",
-    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation m8-steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).\n\n[[Klick]]\n\n> **Technologie: Winkelfunktionen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |\n> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |\n> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß."
+    "text": "**Wie hängen Steigung und Steigungswinkel zusammen?**\n\n[[Animation m8-steigung]]\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> ~ k = [[Δy | Δx]] = tan φ\n> ~ φ = tan⁻¹(k)\n> Eine Steigung von p % bedeutet k = [[p | 100]].\n\n[[Klick]]\n\n**Wie groß ist der Steigungswinkel einer Straße mit 12 % Steigung?**\n\n[[Klick]]\n\n~ φ = tan⁻¹(0,12) ≈ 6,8°\n\n**Querverbindung:** Die Ableitung ist die Steigung der Tangente. Für ihren Steigungswinkel gilt tan φ = f′(x).\n\n[[Klick]]\n\n> **Technologie: Winkelfunktionen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) | 2.5*cos(40) |\n> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) | tan⁻¹(0.12) |\n> [[TI-Nspire, ClassPad: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß.]] [[ClassPad: Am ClassPad tippst du dazu unten in der Statusleiste auf die Winkeleinstellung.]]"
    },
    {
     "typ": "aufgaben",
@@ -9793,8 +9702,8 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 11,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 12,
+  "neu": "Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).",
   "schritte": [
@@ -9898,7 +9807,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |\n> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Die momentane Änderungsrate ist also direkt proportional zum Bestand."
+    "text": "> **Ableitungsregeln**\n> | f(x) | f′(x) |\n> | a · xⁿ | a · n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^1/2]] | [[1 | 2]] · x[[^−1/2]] = [[1 | 2√x]] |\n> | sin(k · x) | k · cos(k · x) |\n> | cos(k · x) | −k · sin(k · x) |\n> | e[[^k · x]] | k · e[[^k · x]] |\n> Summen leitet man gliedweise ab.\n> Ein Faktor bleibt stehen, eine Konstante allein fällt weg.\n\n[[Klick]]\n\n**Wie lautet die Ableitung von f(x) = 4x³ + 2 · sin(3x) + 7?**\n\n[[Klick]]\n\nf′(x) = 12x² + 6 · cos(3x)\n\n[[Klick]]\n\n> **Technologie: Ableitung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 | Define f(x)=4x^3+2sin(3x)+7 |\n> | Ableitung | f'(x) | d(f(x),x) | diff(f(x),x) |\n> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 | diff(f(x),x,1,2) |\n> Winkel im Bogenmaß: [[GeoGebra: GeoGebra rechnet ohne Gradzeichen von selbst so.]] [[TI-Nspire: TI-Nspire auf RAD stellen.]] [[ClassPad: Am ClassPad unten in der Statusleiste Rad einstellen.]]\n\n[[Klick]]\n\n**Querverbindung:** Bei f(x) = c · e[[^λ · x]] ist f′(x) = λ · f(x). Die momentane Änderungsrate ist also direkt proportional zum Bestand."
    },
    {
     "typ": "aufgaben",
@@ -9921,8 +9830,8 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 10,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 12,
+  "neu": "Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 11: Beim Aufstellen der Gleichungen steht die Gleichungskette wie in den früheren Modulen, zum Beispiel II: f(2) = 4a + 2b + c = 5. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Krümmung, Extrem- und Wendepunkte, Graph von f und f′, Funktionen aus Eigenschaften (AN 3.2, AN 3.3).",
   "schritte": [
@@ -9934,7 +9843,7 @@
    {
     "typ": "text",
     "titel": "Besondere Punkte berechnen",
-    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung | Zeichnung |\n> | Hochpunkt | f′(x) = 0, f″(x) < 0 | [[Skizze m8-fo-hoch]] |\n> | Tiefpunkt | f′(x) = 0, f″(x) > 0 | [[Skizze m8-fo-tief]] |\n> | Wende­punkt | f″(x) = 0, f″ wechselt das Vorzeichen | [[Skizze m8-fo-wende]] |\n> | Sattel­punkt | Wendepunkt mit f′(x) = 0 | [[Skizze m8-fo-sattel]] |\n> Ist f″(x) = 0 und f‴(x) ≠ 0, wechselt f″ dort sicher das Vorzeichen.\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: besondere Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |\n> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |\n> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |\n> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |"
+    "text": "> **Besondere Punkte**\n> | Punkt | Bedingung | Zeichnung |\n> | Hochpunkt | f′(x) = 0, f″(x) < 0 | [[Skizze m8-fo-hoch]] |\n> | Tiefpunkt | f′(x) = 0, f″(x) > 0 | [[Skizze m8-fo-tief]] |\n> | Wende­punkt | f″(x) = 0, f″ wechselt das Vorzeichen | [[Skizze m8-fo-wende]] |\n> | Sattel­punkt | Wendepunkt mit f′(x) = 0 | [[Skizze m8-fo-sattel]] |\n> Ist f″(x) = 0 und f‴(x) ≠ 0, wechselt f″ dort sicher das Vorzeichen.\n> Die zweite Koordinate berechnet man immer mit f.\n\n[[Klick]]\n\n**Wo sind der Gipfel und die steilste Stelle des Wegs f(x) = −25x³ + 150x²?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Gipfel:**\n\n~ f′(x) = −75x² + 300x = 0\n~ x · (−75x + 300) = 0\n~ x = 0 oder x = 4\n\nf″(4) = −300 < 0, also ist bei x = 4 der Hochpunkt H = (4 | 800).\n\n[[Spalte]]\n\n**Steilste Stelle:**\n\n~ f″(x) = −150x + 300 = 0\n~ x = 2\n\nDort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: besondere Punkte**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 | Define f(x)=-25x^3+150x^2 |\n> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) | solve(diff(f(x),x)=0,x) |\n> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) | solve(diff(f(x),x,2)=0,x) |\n> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) | diff(f(x),x,2,4), f(4) |"
    },
    {
     "typ": "aufgaben",
@@ -9958,7 +9867,7 @@
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "> **Eigenschaften und Gleichungen**\n> | Eigenschaft von f | Gleichung |\n> | Der Graph geht durch P = (a | b). | f(a) = b |\n> | a ist eine Nullstelle. | f(a) = 0 |\n> | a ist eine Extremstelle. | f′(a) = 0 |\n> | a ist eine Wendestelle. | f″(a) = 0 |\n> | Die Tangente bei a hat die Steigung k. | f′(a) = k |\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten. So viele Gleichungen braucht man.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = 1 ⇒ c = 1\n~ II: f(2) = 5 ⇒ 4a + 2b + 1 = 5\n~ III: f′(2) = 0 ⇒ 4a + b = 0\n\n[[Klick]]\n\n~ II: 4a + 2b = 4\n~ III: 4a + b = 0\n~ II − III: b = 4\n\nb = 4 in III ergibt a = −1, also f(x) = −x² + 4x + 1.\n\n[[Klick]]\n\n> **Technologie: Funktion aus Eigenschaften**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |\n> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |"
+    "text": "> **Eigenschaften und Gleichungen**\n> | Eigenschaft von f | Gleichung |\n> | Der Graph geht durch P = (a | b). | f(a) = b |\n> | a ist eine Nullstelle. | f(a) = 0 |\n> | a ist eine Extremstelle. | f′(a) = 0 |\n> | a ist eine Wendestelle. | f″(a) = 0 |\n> | Die Tangente bei a hat die Steigung k. | f′(a) = k |\n> Ein Polynom vom Grad n hat n + 1 Koeffizienten. So viele Gleichungen braucht man.\n\n[[Klick]]\n\n**Wie lautet f(x) = a · x² + b · x + c mit f(0) = 1 und dem Hochpunkt H = (2 | 5)?**\n\n[[Klick]]\n\n~ I: f(0) = c = 1\n~ II: f(2) = 4a + 2b + c = 5\n~ III: f′(2) = 4a + b = 0\n\n[[Klick]]\n\nc = 1 in II einsetzen:\n\n~ II: 4a + 2b = 4\n~ III: 4a + b = 0\n~ II − III: b = 4\n\nb = 4 in III ergibt a = −1, also f(x) = −x² + 4x + 1.\n\n[[Klick]]\n\n> **Technologie: Funktion aus Eigenschaften**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) | Define f(x)=a*x^2+b*x+c, Define g(x)=diff(f(x),x) |\n> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |"
    },
    {
     "typ": "aufgaben",
@@ -9982,8 +9891,8 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 10,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 11,
+  "neu": "Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Integral",
   "beschr": "Stammfunktion, bestimmtes Integral, Flächen, Integral als verallgemeinertes Produkt (AN 3.1, AN 4.1 bis 4.3).",
   "schritte": [
@@ -10007,7 +9916,7 @@
    {
     "typ": "text",
     "titel": "Fläche oder Integral?",
-    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n**Integral:**\n\n~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n\n**Flächeninhalt:** Zuerst die Nullstelle berechnen.\n\n~ f(x) = 0 ⇒ x² − 1 = 0 ⇒ x₁ = −1, x₂ = 1\n\nZwischen 0 und 2 liegt nur x = 1. Dort wird geteilt:\n\n~> A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx\n~ = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> Beim Integrieren zählen Flächen unter der x-Achse **negativ**. Deshalb der Betrag.\n> ~~\n> **Mit der x-Achse:** f(x) = 0 lösen, an der Nullstelle n teilen\n> ~ A = [[Betrag]] [[∫ a bis n]] f(x) dx [[/Betrag]] + [[∫ n bis b]] f(x) dx\n> [[Skizze m8-fl-achse]]\n> ~~\n> **Zwischen zwei Graphen:** Oberfunktion − Unterfunktion\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> [[Skizze fb-zwischen]]\n\n[[Klick]]\n\n> **Technologie: Integral und Fläche**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |\n> | Nullstelle | Löse(x^2 - 1 = 0, x) | solve(x^2-1=0,x) |\n> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |",
+    "text": "**Ist der Flächeninhalt der gefärbten Flächen gleich dem Integral von f(x) = x² − 1 von 0 bis 2?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nNein. Mit Technologie:\n\n**Integral:**\n\n~ [[∫ 0 bis 2]] (x² − 1) dx = [[2 | 3]]\n\n**Flächeninhalt:** Zuerst die Nullstelle berechnen.\n\n~ f(x) = 0 ⇒ x² − 1 = 0 ⇒ x₁ = −1, x₂ = 1\n\nZwischen 0 und 2 liegt nur x = 1. Dort wird geteilt:\n\n~> A = [[Betrag]] [[∫ 0 bis 1]] (x² − 1) dx [[/Betrag]] + [[∫ 1 bis 2]] (x² − 1) dx\n~ = [[2 | 3]] + [[4 | 3]] = 2\n\nBeim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie dazu.\n\n> **Flächeninhalt**\n> Beim Integrieren zählen Flächen unter der x-Achse **negativ**. Deshalb der Betrag.\n> ~~\n> **Mit der x-Achse:** f(x) = 0 lösen, an der Nullstelle n teilen\n> ~ A = [[Betrag]] [[∫ a bis n]] f(x) dx [[/Betrag]] + [[∫ n bis b]] f(x) dx\n> [[Skizze m8-fl-achse]]\n> ~~\n> **Zwischen zwei Graphen:** Oberfunktion − Unterfunktion\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> [[Skizze fb-zwischen]]\n\n[[Klick]]\n\n> **Technologie: Integral und Fläche**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) | ∫(x^2-1,x,0,2) |\n> | Nullstelle | Löse(x^2 - 1 = 0, x) | solve(x^2-1=0,x) | solve(x^2-1=0,x) |\n> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |",
     "graphs": [
      {
       "kl": "intfl",
@@ -10057,7 +9966,7 @@
    {
     "typ": "text",
     "titel": "Integral im Kontext",
-    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n[[Klick]]\n\n> **Das Integral als verallgemeinertes Produkt**\n> Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.\n> | Größe | konstant | veränderlich |\n> | Weg | s = v · t | s = [[∫ a bis b]] v(t) dt |\n> | Energie | E = P · t | E = [[∫ a bis b]] P(t) dt |\n> | Arbeit | W = F · s | W = [[∫ a bis b]] F(s) ds |\n> | Volumen | V = A · h | V = [[∫ a bis b]] A(x) dx |\n> | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |\n\n> **Mittelwert von f im Intervall [a; b]**\n> ~~\n> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.\n> ~~\n> [[Skizze m8-mittel]]\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
+    "text": "Ein Rad beschleunigt aus dem Stand: v(t) = 2t. **Was bedeutet die Fläche unter dem Graphen von 0 bis 5 Sekunden?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Schau auf die Einheit:** Meter pro Sekunde mal Sekunden ergibt Meter. Die Fläche ist der Weg:\n\n~ [[∫ 0 bis 5]] 2t dt = 25\n\nDas Rad fährt in den ersten 5 Sekunden 25 m weit.\n\n[[Klick]]\n\n> **Das Integral als verallgemeinertes Produkt**\n> Ändert sich ein Faktor laufend, wird aus dem Produkt ein Integral.\n> | Größe | konstant | veränderlich |\n> | Weg | s = v · t | s = [[∫ a bis b]] v(t) dt |\n> | Energie | E = P · t | E = [[∫ a bis b]] P(t) dt |\n> | Arbeit | W = F · s | W = [[∫ a bis b]] F(s) ds |\n> | Volumen | V = A · h | V = [[∫ a bis b]] A(x) dx |\n> | Zufluss (Rate R) | V = R · t | V = [[∫ a bis b]] R(t) dt |\n\n> **Mittelwert von f im Intervall [a; b]**\n> ~~\n> ~ m = [[1 | b − a]] · [[∫ a bis b]] f(x) dx\n> Das Rechteck mit der Höhe m ist gleich groß wie die Fläche unter dem Graphen.\n> ~~\n> [[Skizze m8-mittel]]\n\n[[Klick]]\n\n**Nach wie vielen Sekunden ist das Rad 36 m weit gefahren?**\n\n[[Klick]]\n\n~ [[∫ 0 bis b]] 2t dt = 36 ⇒ b = 6\n\nNach 6 Sekunden.\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) | solve(∫(2t,t,0,b)=36,b) |\n> Hier zählt nur die positive Lösung.",
     "graphs": [
      {
       "kl": "radweg",
@@ -10121,8 +10030,8 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 11,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 12,
+  "neu": "Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Beschreibende Statistik",
   "beschr": "Häufigkeiten und Histogramm, Mittelwert und Median, Standardabweichung, Boxplot (WS 1.1 bis 1.4).",
   "schritte": [
@@ -10223,7 +10132,7 @@
    {
     "typ": "text",
     "titel": "Streuung",
-    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Beide brauchen im Mittel 20 Minuten. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nDie Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei Max und s = 8 min bei Sara.\n\n> **Varianz und Standardabweichung**\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n> s² ist das Mittel der Abweichungsquadrate. s hat dieselbe Einheit wie die Werte.\n\n[[Klick]]\n\n**Was passiert mit den Kennzahlen, wenn man alle Werte verändert?**\n\n| alle Werte | [[+]] x̄ und Median | [[++]] s |\n| + c | + c | bleibt gleich |\n| · k (k > 0) | · k | · k |\n\n[[Klick]]\n\n> **Technologie: Kennzahlen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} |\n> | x̄ | Mittelwert(w) | mean(w) |\n> | Median | Median(w) | median(w) |\n> | s | Standardabweichung(w) | stDevPop(w) |\n> Ergebnis: x̄ = 20, Median 20, s ≈ 1,41"
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Beide brauchen im Mittel 20 Minuten. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nDie Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei Max und s = 8 min bei Sara.\n\n> **Varianz und Standardabweichung**\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √(s²)\n> s² ist das Mittel der Abweichungsquadrate. s hat dieselbe Einheit wie die Werte.\n\n[[Klick]]\n\n**Was passiert mit den Kennzahlen, wenn man alle Werte verändert?**\n\n| alle Werte | [[+]] x̄ und Median | [[++]] s |\n| + c | + c | bleibt gleich |\n| · k (k > 0) | · k | · k |\n\n[[Klick]]\n\n> **Technologie: Kennzahlen**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} | {18,19,20,21,22}⇒w |\n> | x̄ | Mittelwert(w) | mean(w) | mean(w) |\n> | Median | Median(w) | median(w) | median(w) |\n> | s | Standardabweichung(w) | stDevPop(w) | Menü Statistik: Calc, Statistik mit einer Variablen, Wert σx |\n> Ergebnis: x̄ = 20, Median 20, s ≈ 1,41"
    },
    {
     "typ": "aufgaben",
@@ -10258,8 +10167,8 @@
  {
   "id": "v-m8-wahrscheinlichkeit",
   "m": 8,
-  "v": 4,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 5,
+  "neu": "Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert, Bernoulli-Formel (WS 2, WS 3.1 bis 3.3).",
   "schritte": [
@@ -10296,7 +10205,7 @@
    {
     "typ": "text",
     "titel": "Höchstens, mindestens, wie oft?",
-    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze m8-fo-hoechst]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze m8-fo-mindest]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze m8-fo-vonbis]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\nX … Anzahl der Gutscheine beim Kauf von 8 Packungen\nX ~ Bin(n = 8; p = 0,3)\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |\n> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\nJetzt ist n gesucht: X ~ Bin(n; p = 0,3)\n\n~ P(X ≥ 1) ≥ 0,99\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |"
+    "text": "> **Höchstens und mindestens**\n> | gesucht | Rechnung | Zeichnung |\n> | höchstens a | P(X ≤ a) | [[Skizze m8-fo-hoechst]] |\n> | mindestens a | 1 − P(X ≤ a − 1) | [[Skizze m8-fo-mindest]] |\n> | von a bis b | P(X ≤ b) − P(X ≤ a − 1) | [[Skizze m8-fo-vonbis]] |\n> ~ P(X ≥ 1) = 1 − (1 − p)ⁿ\n\n[[Klick]]\n\nIn jeder Müslipackung steckt mit der Wahrscheinlichkeit 0,3 ein Gutschein. Eva kauft 8 Packungen. **Wie wahrscheinlich sind höchstens 2, mindestens 3 und mindestens 1 Gutschein?**\n\n[[Klick]]\n\nX … Anzahl der Gutscheine beim Kauf von 8 Packungen\nX ~ Bin(n = 8; p = 0,3)\n\n~ P(X ≤ 2) ≈ 0,552\n~ P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0,448\n~ P(X ≥ 1) = 1 − 0,7⁸ ≈ 0,942\n\n[[Klick]]\n\n> **Technologie: Binomialverteilung**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) | binomialPDf(2,8,0.3) |\n> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) | binomialCDf(0,2,8,0.3) |\n> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) | binomialCDf(3,8,8,0.3) |\n> [[GeoGebra: Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.]] [[ClassPad: Am ClassPad kommt zuerst der Wert k, dann n und p. Du findest die Befehle unter Aktion › Verteilungsfunktion › Diskret.]]\n\n[[Klick]]\n\n**Wie viele Packungen muss man kaufen, damit man mit mindestens 99 % Wahrscheinlichkeit wenigstens einen Gutschein bekommt?**\n\n[[Klick]]\n\nJetzt ist n gesucht: X ~ Bin(n; p = 0,3)\n\n~ P(X ≥ 1) ≥ 0,99\n~ 1 − 0,7ⁿ ≥ 0,99 | − 1\n~ −0,7ⁿ ≥ −0,01 | · (−1)\n~ 0,7ⁿ ≤ 0,01 | ln\n~ n · ln(0,7) ≤ ln(0,01) | : ln(0,7)\n~ n ≥ 12,9\n\nln(0,7) ist negativ, darum dreht sich beim Dividieren das Zeichen um.\n\nBei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 Packungen sein.\n\n[[Klick]]\n\n> **Technologie: n gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) | solve(1-0.7^n=0.99,n) |"
    },
    {
     "typ": "aufgaben",
@@ -10319,8 +10228,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 10,
-  "neu": "Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
+  "v": 11,
+  "neu": "Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Neu geschrieben nach den Durchsichten von M1 bis M7: Der Stoff wird nur kurz in Erinnerung gerufen, danach kommen gleich die Aufgaben. Fünf bis sieben Aufgaben auf Maturaniveau, die übrigen stehen im Übungspaket oder in der Aufgabenbank.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Glockenkurve, μ und σ, σ-Regeln, Wahrscheinlichkeiten und Grenzen mit Technologie (WS 3.4, WS 3.5).",
   "schritte": [
@@ -10352,12 +10261,12 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeit gesucht",
-    "text": "> **Wahrscheinlichkeit gesucht**\n> | gesucht | Rechnung | Zeichnung |\n> | links von a | P(X ≤ a) | [[Skizze m8-fo-nvl]] |\n> | rechts von a | 1 − P(X ≤ a) | [[Skizze m8-fo-nvr]] |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) | [[Skizze m8-fo-nvz]] |\n\n[[Klick]]\n\nX … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n[[Klick]]\n\n> **Technologie: Wahrscheinlichkeit gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |\n> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |\n> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen."
+    "text": "> **Wahrscheinlichkeit gesucht**\n> | gesucht | Rechnung | Zeichnung |\n> | links von a | P(X ≤ a) | [[Skizze m8-fo-nvl]] |\n> | rechts von a | 1 − P(X ≤ a) | [[Skizze m8-fo-nvr]] |\n> | zwischen a und b | P(X ≤ b) − P(X ≤ a) | [[Skizze m8-fo-nvz]] |\n\n[[Klick]]\n\nX … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Wie wahrscheinlich wiegt eine Packung weniger als 498 g?**\n\n[[Animation nv8-rechner]]\n\n[[Klick]]\n\n~ P(X ≤ 498) ≈ 0,309\n\n[[Klick]]\n\n> **Technologie: Wahrscheinlichkeit gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) | normCDf(−∞,498,4,500) |\n> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) | normCDf(498,∞,4,500) |\n> [[GeoGebra: Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.]] [[ClassPad: Achtung am ClassPad: σ steht vor μ.]]"
    },
    {
     "typ": "text",
     "titel": "Grenze gesucht",
-    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ x) = 0,9\n~ x ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ x₁) = 0,05 ⇒ x₁ ≈ 493,4\n~ P(X ≤ x₂) = 0,95 ⇒ x₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS |\n> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |\n> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |\n> Immer die Fläche **links** von der Grenze eingeben."
+    "text": "X … Masse einer Mehlpackung in g\nX ~ N(μ = 500; σ = 4)\n\n**Über welcher Masse liegen nur 10 % der Packungen? In welchem symmetrischen Bereich um μ liegen 90 %?**\n\n[[Klick]]\n\n[[Spalten Linie]]\n\n**Die schwersten 10 %**\n\n[[Skizze m8-nv-k]]\n\n~ P(X ≤ x) = 0,9\n~ x ≈ 505,1\n\nNur 10 % der Packungen wiegen mehr als 505,1 g.\n\n[[Spalte]]\n\n**Der mittlere Bereich mit 90 %**\n\n[[Skizze m8-nv-sym]]\n\n~ P(X ≤ x₁) = 0,05 ⇒ x₁ ≈ 493,4\n~ P(X ≤ x₂) = 0,95 ⇒ x₂ ≈ 506,6\n\n90 % der Packungen wiegen zwischen 493,4 g und 506,6 g.\n\n[[/Spalten]]\n\n[[Klick]]\n\n> **Technologie: Grenze gesucht**\n> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |\n> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) | invNormCDf(0.9,4,500) |\n> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) | invNormCDf(0.05,4,500) |\n> Immer die Fläche **links** von der Grenze eingeben. [[ClassPad: Am ClassPad steht auch hier σ vor μ.]]"
    },
    {
     "typ": "aufgaben",

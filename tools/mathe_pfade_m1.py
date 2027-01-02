@@ -221,7 +221,7 @@ Nein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird
 > Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.
 > Eine negative Zahl steht beim Potenzieren immer in Klammern.
 
-**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet.""")
+**Mit Technologie:** Computer und Rechner rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet.""")
 
 A('Übung 2: Mal, durch, hoch', ['m1-gz2-serie-k', 'm1-gz2-hoch-k', 'm1-gz2-2aus5'])
 
@@ -284,7 +284,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
 A('Selbsttest', ['m1-gz-st-rechenop', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Der Hinweis zur Technologie gilt jetzt für alle Programme. Fassung 5: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
                         'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 40 Minuten.',
@@ -586,7 +586,10 @@ Die nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 �
 > Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.
 > Runde erst das Endergebnis, nicht die Zwischenergebnisse.
 
-**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl.""")
+**Mit Technologie:** Die Eingabe 1/3 + 1/4 liefert den Bruch [[7 | 12]].
+• **GeoGebra (CAS):** Das Symbol ≈ zeigt die Dezimalzahl.
+• **TI-Nspire CAS:** Mit enter kommt der Bruch, mit ctrl und enter die Dezimalzahl.
+• **ClassPad II:** Unten in der Statusleiste stellst du von „Standard“ (Bruch) auf „Dezimal“ um.""")
 
 A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um-k', 'm1-br3-rechnen-k', 'm1-br3-runden', 'm1-br3-zuord'])
 
@@ -603,7 +606,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 7, 'neu': 'Fassung 7: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt. Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -896,14 +899,7 @@ Schneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45
 
 > **Hin und zurück**
 > ~ W = G · [[p | 100]]
-> ~ G = W : [[p | 100]]
-
-[[Klick]]
-
-| Gesucht | [[+]] Rechnung |
-| Teil | 0,45 · 200 = 90 |
-| Prozentsatz | 90 : 200 = 0,45 |
-| Ganzes | 90 : 0,45 = 200 |""")
+> ~ G = W : [[p | 100]]""")
 
 A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um-k', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
 
@@ -1021,7 +1017,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 6, 'neu': 'Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 7, 'neu': 'Fassung 7: „Vom Teil zum Ganzen“ endet mit der Merkbox, die Tabelle danach hat dasselbe noch einmal gezeigt. Fassung 6: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -1252,7 +1248,10 @@ Ziehst du den vollen Preis x ab, hast du um 5 € zu viel abgezogen. Darum komm
 ~ = 5x − 2x + 6
 ~ = 3x + 6
 
-**Mit Technologie:** In GeoGebra (CAS) vereinfacht die Eingabe Vereinfache(5x - 2(x - 3)) den Term. Beim TI-Nspire CAS heißt der Befehl expand(5x-2(x-3)). So kannst du dein Ergebnis kontrollieren.""")
+**Mit Technologie** kannst du dein Ergebnis kontrollieren:
+• **GeoGebra (CAS):** Vereinfache(5x - 2(x - 3))
+• **TI-Nspire CAS:** expand(5x-2(x-3))
+• **ClassPad II:** simplify(5x-2(x-3))""")
 
 A('Übung 3: Klammern auflösen', ['m1-te3-serie-k', 'm1-te3-umfang', 'm1-te3-param'])
 
@@ -1270,7 +1269,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin.""")
 
 A('Selbsttest', ['m1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
-PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.',
+PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.',
               'titel': 'Terme aufstellen und vereinfachen',
               'beschr': 'Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen '
                         '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -1448,7 +1447,10 @@ Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die lin
 > | 3 | durch die Zahl vor x dividieren |
 > | 4 | Probe in der ersten Gleichung |
 
-**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
+**Mit Technologie** bekommst du die Lösung x = 7:
+• **GeoGebra (CAS):** Löse(3(x - 2) = x + 8)
+• **TI-Nspire CAS:** solve(3(x-2)=x+8,x)
+• **ClassPad II:** solve(3(x-2)=x+8,x)""")
 
 A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-buchst'])
 
@@ -1563,7 +1565,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
 A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
                         '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -1974,7 +1976,6 @@ T('Vierecke', """> **Besondere Vierecke**
 > | Raute | alle Seiten gleich lang |
 > | Parallelogramm | zwei Paare paralleler Seiten |
 > | Trapez | mindestens zwei Seiten parallel |
-> | Deltoid | je zwei Seiten nebeneinander gleich lang |
 
 **Wie groß sind alle vier Winkel zusammen?**
 
@@ -2012,7 +2013,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Die Merkbox „Besondere Vierecke“ zeigt fünf Vierecke, das Deltoid wird später nicht gebraucht. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 50 Minuten.',
@@ -2132,9 +2133,7 @@ Das ist sogar der genaue Wert.
 
 [[Klick]]
 
-Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓
-
-Das Trapez kommt später wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
+Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓""")
 
 A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer-k', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
 
@@ -2228,7 +2227,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-luecke', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Ein veralteter Hinweis beim Trapez ist gestrichen. Fassung 4: Weniger Aufgaben im Lernpfad: Jede Übung hat jetzt eine kleine Auswahl, der Selbsttest drei Aufgaben. Die übrigen Aufgaben stehen im Aufgabenpaket oder in der Aufgabenbank. Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -2254,8 +2253,8 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
    ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-te1-zuord', 'm1-te3-fehler', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-te2-luecke', 'm1-te-st-positiv', 'm1-te-st-museum', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
   ('gleichungen', 'Lineare Gleichungen lösen',
-   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
-   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-gl2-minus', 'm1-gl2-rad', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-gl3-aequi', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
+   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs). Dazu kommen fünf Aufgaben, die bisher im Lernpfad standen.',
+   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-gl2-minus', 'm1-gl2-rad', 'm1-pk-gl-zuord', 'm1-gl3-aequi', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
   ('textaufgaben', 'Textaufgaben mit Gleichungen',
    'Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern). Dazu kommen vier Aufgaben, die bisher im Lernpfad standen.',
    ['m1-pk-tx-raetsel', 'm1-pk-tx-terme', 'm1-pk-tx-teilen', 'm1-pk-tx-alter', 'm1-pk-tx-weg', 'm1-pk-tx-einholen', 'm1-tx1-preis', 'm1-pk-tx-zuord', 'm1-pk-tx-2aus5', 'm1-tx2-spaeter', 'm1-tx-st-rad', 'm1-tx-st-sport', 'm1-pk-tx-ausflug', 'm1-pk-tx-wandern']),
@@ -2270,5 +2269,5 @@ PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 4, 'terme': 2, 'gleichungen': 2, 'textaufgaben': 2, 'winkel': 2, 'flaechen': 2}.get(_kurz, 3), 'neu': 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.' + (' Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.' if _kurz == 'bruch' else ''), 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 4, 'terme': 2, 'gleichungen': 3, 'textaufgaben': 2, 'winkel': 2, 'flaechen': 2}.get(_kurz, 3), 'neu': ('Fassung 3: „Keine Lösung“ mit x² und x³ steht jetzt im Paket „Potenzen“ von M2. ' if _kurz == 'gleichungen' else '') + 'Neu dabei: Aufgaben, die bisher im Lernpfad standen.' + (' Bei Bruch mal Zahl und Bruch mal Bruch wird jetzt zuerst gekürzt.' if _kurz == 'bruch' else ''), 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

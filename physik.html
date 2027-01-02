@@ -6430,9 +6430,9 @@ function nvBox(box,art,c){
         q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ');
         if(modus!=='zw')q+=strich(a,'a');else{q+=strich(a,'a');q+=strich(b,'b')}
         pf.textContent='μ = '+abZ(C.mu,C.dez)+' g, σ = '+abZ(C.s,C.dez)+' g';ps.textContent=modus==='links'?'Fläche links von a':modus==='rechts'?'Fläche rechts von a':'Fläche zwischen a und b';}
-      if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'k');
-        pf.textContent='Fläche links von k: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze k mit P(X ≤ k) = '+abZ(p,2);
-        txt='k ≈ '+abZ(hi,1)+' g';lo=x0}
+      if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'x');
+        pf.textContent='Fläche links von x: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze x mit P(X ≤ x) = '+abZ(p,2);
+        txt='x ≈ '+abZ(hi,1)+' g';lo=x0}
       if(art==='nvintervall'){lo=normQ(mu,s,(1-g)/2);hi=2*mu-lo;q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ')+strich(lo,'μ − k')+strich(hi,'μ + k');
         pf.textContent='mittlere '+abZ(100*g,0)+' %: links und rechts bleiben je '+abZ(50*(1-g),1)+' %';ps.textContent='untere Grenze: Fläche links = '+abZ((1-g)/2,3);
         txt=abZ(lo,1)+' g bis '+abZ(hi,1)+' g, also '+abZ(mu,C.dez)+' ± '+abZ(mu-lo,1)+' g'}
@@ -6442,7 +6442,7 @@ function nvBox(box,art,c){
 ANIM.glocke={unter:'Masse von Äpfeln: Verändere μ und σ. Rot: die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.',init(box){nvBox(box,'glocke')}};
 ANIM.sigmaregeln={unter:'Wähle den Bereich und verändere σ. Der Anteil der Fläche im Bereich bleibt gleich.',init(box){nvBox(box,'sigmaregeln')}};
 ANIM.nvrechner={unter:'Masse der Äpfel mit μ = 180 g und σ = 20 g: Wähle die Fläche und verschiebe die Grenzen.',init(box){nvBox(box,'nvrechner')}};
-ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze k wandert mit.',init(box){nvBox(box,'quantil')}};
+ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze x wandert mit.',init(box){nvBox(box,'quantil')}};
 ANIM.nvintervall={unter:'Gib die Wahrscheinlichkeit γ des Bereichs um μ vor. Links und rechts bleibt jeweils die Hälfte des Rests.',init(box){nvBox(box,'nvintervall')}};
 
 /* ---------- patch115: M6 Differenzengleichungen (AN 1.4, Johannes 26.12., 07:38) ----------
@@ -11508,7 +11508,7 @@ function gmBild(a){
   if(a==='hoehe2')return svgL(170,112,262,112,'#90a4ae',2,'4 4')+gmP([[30,112],[170,112],[245,30]],{s:['c','','']})+svgL(245,30,245,112,QF_R,2.4,'6 4')+gmRecht([245,112],[262,112],[245,30])+trTx(258,76,'h',{s:16,c:QF_R});
   if(a==='hoehe3')return gmP([[40,118],[262,118],[100,24]],{t:['A','B','C']})+svgL(100,24,100,118,QF_B,2.6)+gmRecht([100,118],[40,118],[100,24])+svgL(100,24,151,118,QF_O,2.6)+svgL(100,24,200,118,QF_G,2.6)+trTx(112,100,'p',{s:16,c:QF_B})+trTx(152,96,'q',{s:16,c:QF_O})+trTx(196,96,'r',{s:16,c:QF_G});
   if(a==='vierecke'){const T=(x,y,t)=>trTx(x,y,t,{s:12.5});return gmP([[32,74],[84,74],[84,22],[32,22]],{r:[0,1,2,3],k:[1,1,1,1]})+T(58,94,'Quadrat')+gmP([[122,74],[202,74],[202,32],[122,32]],{r:[0,1,2,3],k:[1,2,1,2]})+T(162,94,'Rechteck')+gmP([[236,48],[270,74],[304,48],[270,22]],{k:[1,1,1,1]})+T(270,94,'Raute')+
-    gmP([[14,176],[74,176],[98,134],[38,134]],{k:[1,2,1,2]})+T(65,196,'Parallelogramm')+gmP([[120,176],[204,176],[180,134],[140,134]],{})+T(162,196,'Trapez')+gmP([[270,184],[298,142],[270,120],[242,142]],{k:[2,1,1,2]})+T(270,202,'Deltoid')}
+    gmP([[56,176],[116,176],[140,134],[80,134]],{k:[1,2,1,2]})+T(107,196,'Parallelogramm')+gmP([[180,176],[264,176],[240,134],[200,134]],{})+T(222,196,'Trapez')}
   if(a==='para')return gmP([[40,104],[220,104],[250,24],[70,24]],{w:['70°','β','γ','δ'],wc:[QF_B,QF_O,QF_B,QF_O],wr:26});
   if(a==='recht')return gmP([[40,76],[250,76],[250,14],[40,14]],{r:[0,1,2,3],s:['a','b','','']});
   if(a==='fpara')return gmP([[30,80],[220,80],[264,10],[74,10]],{s:['a','b','','']})+svgL(74,10,74,80,QF_R,2.4,'6 4')+gmRecht([74,80],[220,80],[74,10])+trTx(88,44,'h',{s:16,c:QF_R});
@@ -12356,7 +12356,7 @@ const BILDER={
  'gm-hoehe2':{w:290,h:136,alt:'Stumpfwinkeliges Dreieck. Die Höhe h trifft die Verlängerung der Seite c außerhalb des Dreiecks.',svg:()=>gmBild('hoehe2')},
  'gm-hoehe3':{w:300,h:138,alt:'Dreieck A B C mit drei Strecken von C zur Seite AB. Die Strecke p steht im rechten Winkel auf AB. Die Strecke q geht zur Mitte von AB, die Strecke r liegt weiter rechts.',svg:()=>gmBild('hoehe3')},
  'mb-paraw':{w:240,h:92,mw:250,alt:'Parallelogramm: Die beiden gegenüberliegenden spitzen Winkel heißen α, die beiden gegenüberliegenden stumpfen Winkel heißen β.',svg:()=>gmBild('paraw')},
- 'mb-vierecke':{w:320,h:208,mw:330,alt:'Sechs Vierecke: Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Deltoid. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
+ 'mb-vierecke':{w:320,h:208,mw:330,alt:'Fünf Vierecke: Quadrat, Rechteck, Raute, Parallelogramm und Trapez. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
  'gm-para':{w:290,h:124,alt:'Parallelogramm mit den Winkeln 70 Grad, β, γ und δ, gegen den Uhrzeigersinn beschriftet.',svg:()=>gmBild('para')},
  'mb-recht':{w:290,h:98,mw:290,alt:'Rechteck mit den Seiten a und b.',svg:()=>gmBild('recht')},
  'mb-fpara':{w:290,h:100,mw:290,alt:'Parallelogramm mit den Seiten a und b. Die Höhe h steht im rechten Winkel auf a.',svg:()=>gmBild('fpara')},
@@ -16319,6 +16319,130 @@ function anoFeld(x, was) {
       if (await anoSetzen(a)) render();
     };
   }
+}
+
+/* ---------- Technologie je Kurs ----------
+   In den Kurseinstellungen wählt die Lehrkraft, welche Programme der Kurs verwendet (GeoGebra, TI-Nspire, Casio ClassPad II; Kursfeld tech,
+   fehlt es, gelten alle). Texte von Lernpfaden, Aufgaben und Lösungen zeigen dann nur die Befehle dieser Programme. Vier Schreibweisen:
+   1. Spanne im Satz:      [[GeoGebra: Löse(…) liefert x = 7.]] [[TI-Nspire, ClassPad: solve(…,x)]]   bleibt oder fällt weg
+   2. Zeile je Programm:   • **GeoGebra (CAS):** Löse(…)      (beginnt mit dem Namen, kein anderes Programm in der Zeile)
+   3. Tabelle:             Spalten mit dem Namen in der Kopfzeile (| gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |)
+                           oder Zeilen mit dem Namen in der ersten Zelle
+   4. Befehl in einer Rechenzeile: [[Tech: Normal(60, 6, 73) || normCdf(−∞, 73, 60, 6) || normCDf(−∞, 73, 6, 60)]]
+                           zeigt genau eine Fassung: die des ersten gewählten Programms (Reihenfolge GeoGebra, TI-Nspire, ClassPad). */
+const LZ_TECH_KZ = { GeoGebra: 'gg', 'TI-Nspire': 'ti', ClassPad: 'cp' };
+const LZ_TECH_N = '(?:GeoGebra|TI-Nspire|(?:Casio )?ClassPad)';
+const LZ_TECH_ZUS = '(?:[ \\-](?:\\(CAS\\)|CAS|II|\\(Algebra\\)|\\(Calculator\\)))*';
+const LZ_TECH_SPAN = new RegExp('\\[\\[(Tech|' + LZ_TECH_N + '(?:, ' + LZ_TECH_N + ')*): ', 'g');
+const LZ_TECH_ZEILE = new RegExp('^(\\s*(?:>\\s?)?)((?:[•\\-–]\\s+|~\\s?)?)(?:\\*\\*)?(' + LZ_TECH_N + ')' + LZ_TECH_ZUS + '(?:\\*\\*)?:');
+const LZ_TECH_ZELLE = new RegExp('^(?:\\[\\[\\+\\+?\\]\\]\\s*)?(?:\\*\\*)?(' + LZ_TECH_N + ')' + LZ_TECH_ZUS + '(?:\\*\\*)?$');
+const LZ_TECH_ALLE = new RegExp(LZ_TECH_N, 'g');
+const lzTechKz = n => LZ_TECH_KZ[String(n).replace(/^Casio /, '')];
+/* Programme des Kurses, der gerade offen ist (null = alle) */
+function lzTechSet() {
+  let t = null;
+  try {
+    const id = (st.role === 'schueler' && st.stud?.klasse) || defKl();
+    t = ((window.LUMO_SITZUNG?.kurse || []).find(k => k && String(k.id) === String(id)) || {}).tech;
+  } catch (e) { }
+  return Array.isArray(t) && t.length && t.length < 3 ? new Set(t) : null;
+}
+function lzTechText(s, an) {
+  if (typeof s !== 'string' || !/GeoGebra|TI-Nspire|ClassPad|\[\[Tech: /.test(s)) return s;
+  if (an === undefined) an = lzTechSet();
+  const ok = n => !an || an.has(lzTechKz(n)), erstes = !an ? 0 : an.has('gg') ? 0 : an.has('ti') ? 1 : 2;
+  /* Spannen: Inhalt bleibt oder fällt weg, [[a | b]] im Inneren wird mitgezählt */
+  const span = z => {
+    if (z.indexOf('[[') < 0) return [z, false];
+    let out = '', i = 0, weg = false, m; LZ_TECH_SPAN.lastIndex = 0;
+    while ((m = LZ_TECH_SPAN.exec(z))) {
+      let d = 1, j = LZ_TECH_SPAN.lastIndex;
+      while (j < z.length && d) { if (z.startsWith('[[', j)) { d++; j += 2; } else if (z.startsWith(']]', j)) { d--; j += 2; } else j++; }
+      if (d) break;
+      const innen = z.slice(LZ_TECH_SPAN.lastIndex, j - 2);
+      out += z.slice(i, m.index);
+      if (m[1] === 'Tech') { const f = innen.split(' || '); out += f[erstes] ?? f[0]; }
+      else if (m[1].split(', ').some(ok)) out += innen;
+      else { weg = true; if ((!out || /\s$/.test(out)) && /^[ \t]/.test(z.slice(j))) j++; }
+      i = j; LZ_TECH_SPAN.lastIndex = j;
+    }
+    return [out + z.slice(i), weg];
+  };
+  /* Tabellenzeile in Zellen teilen wie rich(): Striche in [[…]], in Punkten (2 | 3) und Betragsstriche trennen nicht */
+  const zellen = l => absS(l.trim()).replace(/\u0002/g, '\u0001').replace(/\[\[[^\]]*\]\]/g, m => m.replace(/\|/g, '\u0001'))
+    .replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g, m => m.replace(/\|/g, '\u0001')).replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const istTab = l => /^\s*(?:>\s?)?\|/.test(l);
+  const out = []; let tab = [];
+  const tabEnde = () => {
+    if (!tab.length) return;
+    const vor = (tab[0].match(/^\s*(?:>\s?)?/) || [''])[0], Z = tab.map(l => zellen(l.replace(/^\s*(?:>\s?)?/, '')));
+    const sp = Z[0].map(c => (c.match(LZ_TECH_ZELLE) || [])[1]);
+    const R = sp.some(Boolean) ? Z.map(r => r.filter((c, j) => !sp[j] || ok(sp[j]))) : Z.filter(r => { const n = ((r[0] || '').match(LZ_TECH_ZELLE) || [])[1]; return !n || ok(n); });
+    if (R.length === Z.length && R.every((r, i) => r.length === Z[i].length)) out.push(...tab);
+    else R.forEach(r => out.push(vor + '| ' + r.join(' | ').replace(/\u0001/g, '|') + ' |'));
+    tab = [];
+  };
+  const weg = () => { if (out.length && out[out.length - 1].trim() === '') out.push('\u0004'); };   /* Merker: Zeile entfallen */
+  for (const l0 of s.split('\n')) {
+    let [l, fehlt] = span(l0);
+    if (fehlt) { if (!l.replace(/^\s*(?:>\s?)?(?:[•\-–~]\s*)?/, '').replace(/\*\*/g, '').trim()) { tabEnde(); weg(); continue; } l = l.replace(/[ \t]+$/, ''); }
+    if (istTab(l)) { tab.push(l); continue; }
+    tabEnde();
+    const m = l.match(LZ_TECH_ZEILE);
+    if (m && !ok(m[3]) && new Set((l.match(LZ_TECH_ALLE) || []).map(lzTechKz)).size === 1) { weg(); continue; }
+    out.push(l);
+  }
+  tabEnde();
+  /* Leerzeile nach einer entfallenen Zeile nicht doppelt; einzelne Programmzeile ohne Aufzählungspunkt */
+  const fertig = [];
+  out.forEach((l, i) => { if (l === '\u0004') return; if (l.trim() === '' && out[i - 1] === '\u0004') return; fertig.push(l); });
+  if (an) fertig.forEach((l, i) => {
+    const m = l.match(LZ_TECH_ZEILE), punkt = x => /^\s*(?:>\s?)?•\s/.test(x || '');
+    if (m && /^•/.test(m[2]) && !punkt(fertig[i - 1]) && !punkt(fertig[i + 1])) fertig[i] = m[1] + l.slice(m[1].length + m[2].length);
+  });
+  return fertig.join('\n');
+}
+/* Technologie-Tabellen mit mehreren Programmen: Haben die Spalten nebeneinander keinen Platz (Handy, halbe Folienbreite, Merkbox),
+   stehen die Befehle je Zeile untereinander, jeweils mit dem Namen des Programms davor (Klasse lzstapel, gesetzt von lzTechPass). */
+function lzTechTab(h) {
+  if (h.indexOf('<table class="ptab') < 0 || !/GeoGebra|TI-Nspire|ClassPad/.test(h)) return h;
+  return h.replace(/<table class="ptab([^"]*)"><tbody>([\s\S]*?)<\/tbody><\/table>/g, (ganz, kl, innen) => {
+    const zeilen = innen.split('</tr>').filter(x => x.indexOf('<tr>') >= 0).map(x => x.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g) || []);
+    if (zeilen.length < 2) return ganz;
+    const kopf = zeilen[0].map(c => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[\u00ad\u2060]/g, '').trim());
+    const nProg = kopf.filter(c => new RegExp('^' + LZ_TECH_N).test(c)).length;
+    if (!nProg) return ganz;
+    /* data-l = Name des Programms an jeder Zelle (auch bei nur einem Programm: die Technologie-Merkboxen von M8 beschriften damit am Handy) */
+    const neu = zeilen.map((z, r) => '<tr>' + z.map((c, j) => r && j ? c.replace(/^<(t[hd])/, '<$1 data-l="' + esc(kopf[j] || '') + '"') : c).join('') + '</tr>').join('');
+    return '<table class="ptab' + kl + (nProg > 1 ? ' lztech' : '') + '"><tbody>' + neu + '</tbody></table>';
+  });
+}
+function lzTechPass() {
+  for (const t of document.querySelectorAll('table.lztech')) {
+    const w = t.parentElement; if (!w || !w.clientWidth) continue;
+    t.classList.remove('lzstapel');
+    const n = t.rows[0] ? t.rows[0].cells.length : 0;   /* zu eng: weniger als 190 px je Spalte, oder die Tabelle ragt hinaus */
+    if (w.clientWidth < n * 190 || w.scrollWidth > w.clientWidth + 1 || t.getBoundingClientRect().right > w.getBoundingClientRect().right + 1) t.classList.add('lzstapel');
+  }
+}
+/* Einhängen: Lernpfad-Texte (rich), alle Aufgabentexte, Hinweise und Lösungen (tplRaw), Rückmeldungen (fbHTML) und Fehlerlisten (errLabel) */
+{
+  const rich0 = rich, tpl0 = tplRaw, fb0 = fbHTML, err0 = errLabel;
+  rich = function (s, graphs) { return lzTechTab(rich0(lzTechText(s), graphs)); };
+  tplRaw = function (str, vals, extra) { return tpl0(lzTechText(str), vals, extra); };
+  fbHTML = function (fb) { return fb0(fb && typeof fb.msg === 'string' ? { ...fb, msg: lzTechText(fb.msg) } : fb); };
+  errLabel = function (t, code) { return lzTechText(err0(t, code)); };
+  const css = document.createElement('style'), stapel = x => x + ',' + x + ' tbody,' + x + ' tr,' + x + ' th,' + x + ' td{display:block;width:auto}'
+    + x + ' tr:first-child{display:none}' + x + ' tr{padding:6px 0;border-top:1px solid #d8dde6}' + x + ' tr:nth-child(2){border-top:0}'
+    + x + ' th,' + x + ' td{border:0;padding:2px 8px;text-align:left;background:none}'
+    + x + ' td[data-l]::before,' + x + ' th[data-l]::before{content:attr(data-l) ": ";font-weight:600;font-size:.85em;opacity:.75}';
+  css.textContent = stapel('table.lztech.lzstapel') + '@media (max-width:640px){' + stapel('table.lztech')
+    + '.merke.tech .ptab td[data-l]::before{content:attr(data-l)}}';   /* M8: die fest eingebauten Namen GeoGebra/TI-Nspire gelten nicht mehr */
+  document.head.appendChild(css);
+  /* nach jedem Neuzeichnen prüfen, ob die Tabellen Platz haben (nur wenn wirklich eine Technologie-Tabelle dazugekommen ist) */
+  const neuDa = n => n.nodeType === 1 && (n.matches('table.lztech') || !!n.querySelector('table.lztech'));
+  new MutationObserver(rs => { if (rs.some(r => [...r.addedNodes].some(neuDa))) lzTechPass(); }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', lzTechPass);
 }
 /* ---------- Schreiben auf Angabe und Zeichnungen (Johannes 2.1.2027) ----------
    Einmal einschalten, dann überall schreiben: in der Präsentation auf der ganzen Folie (Knopf oben in der Leiste), bei den Übungsaufgaben und

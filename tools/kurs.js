@@ -458,3 +458,127 @@ function anoFeld(x, was) {
     };
   }
 }
+
+/* ---------- Technologie je Kurs ----------
+   In den Kurseinstellungen wählt die Lehrkraft, welche Programme der Kurs verwendet (GeoGebra, TI-Nspire, Casio ClassPad II; Kursfeld tech,
+   fehlt es, gelten alle). Texte von Lernpfaden, Aufgaben und Lösungen zeigen dann nur die Befehle dieser Programme. Vier Schreibweisen:
+   1. Spanne im Satz:      [[GeoGebra: Löse(…) liefert x = 7.]] [[TI-Nspire, ClassPad: solve(…,x)]]   bleibt oder fällt weg
+   2. Zeile je Programm:   • **GeoGebra (CAS):** Löse(…)      (beginnt mit dem Namen, kein anderes Programm in der Zeile)
+   3. Tabelle:             Spalten mit dem Namen in der Kopfzeile (| gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |)
+                           oder Zeilen mit dem Namen in der ersten Zelle
+   4. Befehl in einer Rechenzeile: [[Tech: Normal(60, 6, 73) || normCdf(−∞, 73, 60, 6) || normCDf(−∞, 73, 6, 60)]]
+                           zeigt genau eine Fassung: die des ersten gewählten Programms (Reihenfolge GeoGebra, TI-Nspire, ClassPad). */
+const LZ_TECH_KZ = { GeoGebra: 'gg', 'TI-Nspire': 'ti', ClassPad: 'cp' };
+const LZ_TECH_N = '(?:GeoGebra|TI-Nspire|(?:Casio )?ClassPad)';
+const LZ_TECH_ZUS = '(?:[ \\-](?:\\(CAS\\)|CAS|II|\\(Algebra\\)|\\(Calculator\\)))*';
+const LZ_TECH_SPAN = new RegExp('\\[\\[(Tech|' + LZ_TECH_N + '(?:, ' + LZ_TECH_N + ')*): ', 'g');
+const LZ_TECH_ZEILE = new RegExp('^(\\s*(?:>\\s?)?)((?:[•\\-–]\\s+|~\\s?)?)(?:\\*\\*)?(' + LZ_TECH_N + ')' + LZ_TECH_ZUS + '(?:\\*\\*)?:');
+const LZ_TECH_ZELLE = new RegExp('^(?:\\[\\[\\+\\+?\\]\\]\\s*)?(?:\\*\\*)?(' + LZ_TECH_N + ')' + LZ_TECH_ZUS + '(?:\\*\\*)?$');
+const LZ_TECH_ALLE = new RegExp(LZ_TECH_N, 'g');
+const lzTechKz = n => LZ_TECH_KZ[String(n).replace(/^Casio /, '')];
+/* Programme des Kurses, der gerade offen ist (null = alle) */
+function lzTechSet() {
+  let t = null;
+  try {
+    const id = (st.role === 'schueler' && st.stud?.klasse) || defKl();
+    t = ((window.LUMO_SITZUNG?.kurse || []).find(k => k && String(k.id) === String(id)) || {}).tech;
+  } catch (e) { }
+  return Array.isArray(t) && t.length && t.length < 3 ? new Set(t) : null;
+}
+function lzTechText(s, an) {
+  if (typeof s !== 'string' || !/GeoGebra|TI-Nspire|ClassPad|\[\[Tech: /.test(s)) return s;
+  if (an === undefined) an = lzTechSet();
+  const ok = n => !an || an.has(lzTechKz(n)), erstes = !an ? 0 : an.has('gg') ? 0 : an.has('ti') ? 1 : 2;
+  /* Spannen: Inhalt bleibt oder fällt weg, [[a | b]] im Inneren wird mitgezählt */
+  const span = z => {
+    if (z.indexOf('[[') < 0) return [z, false];
+    let out = '', i = 0, weg = false, m; LZ_TECH_SPAN.lastIndex = 0;
+    while ((m = LZ_TECH_SPAN.exec(z))) {
+      let d = 1, j = LZ_TECH_SPAN.lastIndex;
+      while (j < z.length && d) { if (z.startsWith('[[', j)) { d++; j += 2; } else if (z.startsWith(']]', j)) { d--; j += 2; } else j++; }
+      if (d) break;
+      const innen = z.slice(LZ_TECH_SPAN.lastIndex, j - 2);
+      out += z.slice(i, m.index);
+      if (m[1] === 'Tech') { const f = innen.split(' || '); out += f[erstes] ?? f[0]; }
+      else if (m[1].split(', ').some(ok)) out += innen;
+      else { weg = true; if ((!out || /\s$/.test(out)) && /^[ \t]/.test(z.slice(j))) j++; }
+      i = j; LZ_TECH_SPAN.lastIndex = j;
+    }
+    return [out + z.slice(i), weg];
+  };
+  /* Tabellenzeile in Zellen teilen wie rich(): Striche in [[…]], in Punkten (2 | 3) und Betragsstriche trennen nicht */
+  const zellen = l => absS(l.trim()).replace(/\u0002/g, '\u0001').replace(/\[\[[^\]]*\]\]/g, m => m.replace(/\|/g, '\u0001'))
+    .replace(/\((?:[^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+|[a-z] \| [a-z])\)/g, m => m.replace(/\|/g, '\u0001')).replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const istTab = l => /^\s*(?:>\s?)?\|/.test(l);
+  const out = []; let tab = [];
+  const tabEnde = () => {
+    if (!tab.length) return;
+    const vor = (tab[0].match(/^\s*(?:>\s?)?/) || [''])[0], Z = tab.map(l => zellen(l.replace(/^\s*(?:>\s?)?/, '')));
+    const sp = Z[0].map(c => (c.match(LZ_TECH_ZELLE) || [])[1]);
+    const R = sp.some(Boolean) ? Z.map(r => r.filter((c, j) => !sp[j] || ok(sp[j]))) : Z.filter(r => { const n = ((r[0] || '').match(LZ_TECH_ZELLE) || [])[1]; return !n || ok(n); });
+    if (R.length === Z.length && R.every((r, i) => r.length === Z[i].length)) out.push(...tab);
+    else R.forEach(r => out.push(vor + '| ' + r.join(' | ').replace(/\u0001/g, '|') + ' |'));
+    tab = [];
+  };
+  const weg = () => { if (out.length && out[out.length - 1].trim() === '') out.push('\u0004'); };   /* Merker: Zeile entfallen */
+  for (const l0 of s.split('\n')) {
+    let [l, fehlt] = span(l0);
+    if (fehlt) { if (!l.replace(/^\s*(?:>\s?)?(?:[•\-–~]\s*)?/, '').replace(/\*\*/g, '').trim()) { tabEnde(); weg(); continue; } l = l.replace(/[ \t]+$/, ''); }
+    if (istTab(l)) { tab.push(l); continue; }
+    tabEnde();
+    const m = l.match(LZ_TECH_ZEILE);
+    if (m && !ok(m[3]) && new Set((l.match(LZ_TECH_ALLE) || []).map(lzTechKz)).size === 1) { weg(); continue; }
+    out.push(l);
+  }
+  tabEnde();
+  /* Leerzeile nach einer entfallenen Zeile nicht doppelt; einzelne Programmzeile ohne Aufzählungspunkt */
+  const fertig = [];
+  out.forEach((l, i) => { if (l === '\u0004') return; if (l.trim() === '' && out[i - 1] === '\u0004') return; fertig.push(l); });
+  if (an) fertig.forEach((l, i) => {
+    const m = l.match(LZ_TECH_ZEILE), punkt = x => /^\s*(?:>\s?)?•\s/.test(x || '');
+    if (m && /^•/.test(m[2]) && !punkt(fertig[i - 1]) && !punkt(fertig[i + 1])) fertig[i] = m[1] + l.slice(m[1].length + m[2].length);
+  });
+  return fertig.join('\n');
+}
+/* Technologie-Tabellen mit mehreren Programmen: Haben die Spalten nebeneinander keinen Platz (Handy, halbe Folienbreite, Merkbox),
+   stehen die Befehle je Zeile untereinander, jeweils mit dem Namen des Programms davor (Klasse lzstapel, gesetzt von lzTechPass). */
+function lzTechTab(h) {
+  if (h.indexOf('<table class="ptab') < 0 || !/GeoGebra|TI-Nspire|ClassPad/.test(h)) return h;
+  return h.replace(/<table class="ptab([^"]*)"><tbody>([\s\S]*?)<\/tbody><\/table>/g, (ganz, kl, innen) => {
+    const zeilen = innen.split('</tr>').filter(x => x.indexOf('<tr>') >= 0).map(x => x.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g) || []);
+    if (zeilen.length < 2) return ganz;
+    const kopf = zeilen[0].map(c => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[\u00ad\u2060]/g, '').trim());
+    const nProg = kopf.filter(c => new RegExp('^' + LZ_TECH_N).test(c)).length;
+    if (!nProg) return ganz;
+    /* data-l = Name des Programms an jeder Zelle (auch bei nur einem Programm: die Technologie-Merkboxen von M8 beschriften damit am Handy) */
+    const neu = zeilen.map((z, r) => '<tr>' + z.map((c, j) => r && j ? c.replace(/^<(t[hd])/, '<$1 data-l="' + esc(kopf[j] || '') + '"') : c).join('') + '</tr>').join('');
+    return '<table class="ptab' + kl + (nProg > 1 ? ' lztech' : '') + '"><tbody>' + neu + '</tbody></table>';
+  });
+}
+function lzTechPass() {
+  for (const t of document.querySelectorAll('table.lztech')) {
+    const w = t.parentElement; if (!w || !w.clientWidth) continue;
+    t.classList.remove('lzstapel');
+    const n = t.rows[0] ? t.rows[0].cells.length : 0;   /* zu eng: weniger als 190 px je Spalte, oder die Tabelle ragt hinaus */
+    if (w.clientWidth < n * 190 || w.scrollWidth > w.clientWidth + 1 || t.getBoundingClientRect().right > w.getBoundingClientRect().right + 1) t.classList.add('lzstapel');
+  }
+}
+/* Einhängen: Lernpfad-Texte (rich), alle Aufgabentexte, Hinweise und Lösungen (tplRaw), Rückmeldungen (fbHTML) und Fehlerlisten (errLabel) */
+{
+  const rich0 = rich, tpl0 = tplRaw, fb0 = fbHTML, err0 = errLabel;
+  rich = function (s, graphs) { return lzTechTab(rich0(lzTechText(s), graphs)); };
+  tplRaw = function (str, vals, extra) { return tpl0(lzTechText(str), vals, extra); };
+  fbHTML = function (fb) { return fb0(fb && typeof fb.msg === 'string' ? { ...fb, msg: lzTechText(fb.msg) } : fb); };
+  errLabel = function (t, code) { return lzTechText(err0(t, code)); };
+  const css = document.createElement('style'), stapel = x => x + ',' + x + ' tbody,' + x + ' tr,' + x + ' th,' + x + ' td{display:block;width:auto}'
+    + x + ' tr:first-child{display:none}' + x + ' tr{padding:6px 0;border-top:1px solid #d8dde6}' + x + ' tr:nth-child(2){border-top:0}'
+    + x + ' th,' + x + ' td{border:0;padding:2px 8px;text-align:left;background:none}'
+    + x + ' td[data-l]::before,' + x + ' th[data-l]::before{content:attr(data-l) ": ";font-weight:600;font-size:.85em;opacity:.75}';
+  css.textContent = stapel('table.lztech.lzstapel') + '@media (max-width:640px){' + stapel('table.lztech')
+    + '.merke.tech .ptab td[data-l]::before{content:attr(data-l)}}';   /* M8: die fest eingebauten Namen GeoGebra/TI-Nspire gelten nicht mehr */
+  document.head.appendChild(css);
+  /* nach jedem Neuzeichnen prüfen, ob die Tabellen Platz haben (nur wenn wirklich eine Technologie-Tabelle dazugekommen ist) */
+  const neuDa = n => n.nodeType === 1 && (n.matches('table.lztech') || !!n.querySelector('table.lztech'));
+  new MutationObserver(rs => { if (rs.some(r => [...r.addedNodes].some(neuDa))) lzTechPass(); }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', lzTechPass);
+}

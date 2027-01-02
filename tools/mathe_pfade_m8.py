@@ -154,17 +154,19 @@ Die Fläche wird um 21 % größer.
 [[Klick]]
 
 > **Technologie: Formel umformen**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) |
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | c in der Trapezformel | Löse(A = (a + c) * h / 2, c) | solve(f=(a+c)*h/2,c) | solve(A=(a+c)*h/2,c) |
 > Zwischen zwei Variablen immer ein Malzeichen tippen.
-> Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f.""")
+> [[TI-Nspire: Der TI-Nspire unterscheidet A und a nicht. Darum heißt die Fläche dort f.]]""")
 
 A('Anwenden: Terme und Formeln', ['m8-ag-term-verein', 'm8-ag-formel-wurzel'])
 A(MT, ['m8-ag-mt-kegel-prozent', 'm8-ag-mt-t2-flyer'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, äquivalente Gleichungen, Terme deuten, Formeln umformen (AG 1.1, AG 1.2, AG 2.1).',
      ['m-pot-regeln', 'm8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-term-prozent',
-      'm8-ag-zahlen-tr-bmi', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel', 'm8-ag-zahlen-tr-anhalteweg'], v=8, pkv=3)
+      'm8-ag-zahlen-tr-bmi', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel2', 'm8-ag-zahlen-tr-anhalteweg'], v=9, pkv=4,
+     neu='Fassung 9: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU,
+     pkneu='Fassung 4: „Volumen eines Kegels“ hat im ersten Teil andere Prozentsätze als die Aufgabe im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen, Ungleichungen und Gleichungssysteme
 T('Lineare Gleichungen: drei Fälle', """**Wie viele Lösungen hat jede Gleichung?**
@@ -204,8 +206,8 @@ Bei 30 Seiten kosten beide gleich viel. Ab 31 Seiten ist A günstiger.
 [[Klick]]
 
 > **Technologie: Ungleichung lösen**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | 7 − 4x ≤ 15 | Löse(7 - 4x <= 15, x) | solve(7-4x≤15,x) | solve(7-4x≤15,x) |""")
 
 A('Anwenden: Gleichungen und Ungleichungen', ['m8-ag-gl-mischung', 'm8-ag-ungl-ganz'])
 
@@ -247,9 +249,9 @@ Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 [[Klick]]
 
 > **Technologie: Gleichungssystem lösen**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve({2k+u=11,k+2u=13},{k,u}) |
-> Keine Lösung: GeoGebra zeigt { }, der TI-Nspire false.""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | k und u | Löse({2k + u = 11, k + 2u = 13}, {k, u}) | solve({2k+u=11,k+2u=13},{k,u}) | solve({2k+u=11,k+2u=13},{k,u}) |
+> Keine Lösung: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt false.]] [[ClassPad: Der ClassPad zeigt „No Solution“.]]""")
 
 T('Lösungsfälle bei Gleichungssystemen', """**Querverbindung:** Jede Gleichung mit x und y beschreibt eine Gerade. Die Zahlen vor x und y sind die Koordinaten ihres Normalvektors. Die Lösung des Systems ist der gemeinsame Punkt der Geraden.
 
@@ -296,7 +298,9 @@ A(MT, ['m8-ag-mt-ungl-param', 'm8-ag-mt-lgs-2aus5', 'm8-ag-mt-t2-konzert'])
 PFAD('gleichungen', 'Lineare Gleichungen, Ungleichungen und Gleichungssysteme',
      'Gleichungen und Ungleichungen aufstellen und lösen, Gleichungssysteme, Lösungsfälle, Schnittpunkte (AG 2.2, AG 2.4, AG 2.5, FA 1.6).',
      ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-lgs-theater', 'm8-ag-hue-lgs-zuord',
-      'm8-ag-lgs-tr-tarife', 'm8-ag-lgs-param', 'm8-ag-pk-ungl-param', 'm8-ag-pk-lgs-param', 'm8-ag-pk-pizza', 'm8-ag-pk-weinhandel'], v=11, pkv=3)
+      'm8-ag-lgs-tr-tarife', 'm8-ag-lgs-param2', 'm8-ag-pk-ungl-param', 'm8-ag-pk-lgs-param', 'm8-ag-pk-pizza', 'm8-ag-pk-weinhandel'], v=12, pkv=4,
+     neu='Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU,
+     pkneu='Fassung 4: „Wann gibt es keine Lösung?“ hat andere Zahlen als das Gleichungssystem im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 T('Funktionen', """**Ein Rechteck hat den Umfang 20 m. Welche Fläche hat es, wenn es x Meter breit ist?**
@@ -382,10 +386,10 @@ Am Anfang sind 50 Liter im Tank. Pro Minute werden es um 4 Liter weniger.
 [[Klick]]
 
 > **Technologie: Gerade durch zwei Punkte**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Ansatz | f(x) := k*x + d | f(x):=k*x+d |
-> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve({f(2)=3,f(6)=5},{k,d}) |
-> | φ in Grad | atand(0.5) | tan⁻¹(0.5) |
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Ansatz | f(x) := k*x + d | f(x):=k*x+d | Define f(x)=k*x+d |
+> | k und d | Löse({f(2) = 3, f(6) = 5}, {k, d}) | solve({f(2)=3,f(6)=5},{k,d}) | solve({f(2)=3,f(6)=5},{k,d}) |
+> | φ in Grad | atand(0.5) | tan⁻¹(0.5) | tan⁻¹(0.5) |
 > Ergebnis: k = 0,5 und d = 2, also f(x) = 0,5 · x + 2 und φ ≈ 26,6°.""")
 
 A('Anwenden: Lineare Funktionen', ['m8-fa-temp-hoehe', 'm8-fa-lin-param-punkte'])
@@ -416,7 +420,8 @@ A(MT, ['m8-fa-lin-param-aufstellen', 'm8-fa-mt-typen-2aus5', 'm8-fa-mt-t2-gletsc
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, Funktionstypen im Überblick (FA 1, FA 2).',
      ['m-lf-graph', 'm8-fa-funktion-2aus5', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-zuord',
-      'm8-fa-pk-typ-verdopplung', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param', 'm8-fa-fkt-tr-temperatur'], v=9, pkv=5)
+      'm8-fa-pk-typ-verdopplung', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param', 'm8-fa-fkt-tr-temperatur'], v=10, pkv=5,
+     neu='Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 4 Quadratische Gleichungen und Funktionen
 T('Quadratische Gleichungen lösen', """**Wie kommt man jeweils am schnellsten zur Lösung?**
@@ -437,8 +442,8 @@ T('Quadratische Gleichungen lösen', """**Wie kommt man jeweils am schnellsten z
 [[Klick]]
 
 > **Technologie: quadratische Gleichung**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | x² − 2x − 8 = 0 | Löse(x^2 - 2x - 8 = 0, x) | solve(x^2-2x-8=0,x) | solve(x^2-2x-8=0,x) |""")
 
 T('Satz von Vieta', """**Welche Gleichung x² + p · x + q = 0 hat die Lösungen −2 und 5?**
 
@@ -525,17 +530,19 @@ Die zweite Koordinate berechnet man mit f: f(3) = 9 − 18 + 5 = −4. Der Schei
 [[Klick]]
 
 > **Technologie: Scheitel**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 |
-> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |
-> | y-Wert | f(3) | f(3) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Funktion | f(x) := x^2 - 6x + 5 | f(x):=x^2-6x+5 | Define f(x)=x^2-6x+5 |
+> | x-Wert | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) | solve(diff(f(x),x)=0,x) |
+> | y-Wert | f(3) | f(3) | f(3) |""")
 
 A('Anwenden: Parabeln', ['m8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 A(MT, ['m8-ag-mt-qg-keine', 'm8-fa-mt-t2-brunnen'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Lösungswege, Diskriminante, Satz von Vieta, Parabel mit a, b, c und Scheitel (AG 2.3, FA 4.3).',
-     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-qg-nullst', 'm8-ag-hue-qg-vieta', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-zuord-m',
-      'm8-fa-pk-wurf-modell', 'm8-ag-pk-qg-param', 'm8-fa-kontext-blobbing', 'm8-fa-pk-steinwurf', 'm8-fa-qf-tr-eis'], v=10, pkv=4)
+     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-qg-nullst2', 'm8-ag-hue-qg-vieta', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-zuord-m',
+      'm8-fa-pk-wurf-modell', 'm8-ag-pk-qg-param', 'm8-fa-kontext-blobbing', 'm8-fa-pk-steinwurf', 'm8-fa-qf-tr-eis'], v=11, pkv=5,
+     neu='Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU,
+     pkneu='Fassung 5: „Gleichung zu zwei Lösungen“ hat andere Lösungen als das Beispiel zum Satz von Vieta im Lernpfad. ' + PKNEU)
 
 # ---------------------------------------------------------------- 5 Potenz- und Polynomfunktionen
 T('Potenzfunktionen', """[[Bild pot-typen]]
@@ -613,16 +620,17 @@ T('Polynomfunktionen', """**Was verrät der Term f(x) = 0,5 · x · (x − 2) ·
 [[Klick]]
 
 > **Technologie: Polynomfunktion**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) |
-> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) |""", [g_poly])
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | ausmulti­plizieren | Multipliziere(0.5x * (x - 2) * (x + 2)) | expand(0.5x*(x-2)*(x+2)) | expand(0.5x*(x-2)*(x+2)) |
+> | Nullstellen | Löse(0.5x^3 - 2x = 0, x) | solve(0.5x^3-2x=0,x) | solve(0.5x^3-2x=0,x) |""", [g_poly])
 
 A('Anwenden: Polynomfunktionen', ['m8-fa-poly-graph4', 'm8-fa-poly-2aus5'])
 A(MT, ['m8-fa-mt-poly-term', 'm8-fa-mt-t2-gewinn'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen: Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4).',
      ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pot-ab', 'm8-fa-pot-zuord-m', 'm8-fa-pk-poly-tabelle',
-      'm8-fa-pk-poly-graph-werte', 'm8-fa-pk-poly-param', 'm8-fa-pk-schaukelstuhl', 'm8-fa-kontext-bus'], v=9, pkv=4)
+      'm8-fa-pk-poly-graph-werte', 'm8-fa-pk-poly-param', 'm8-fa-pk-schaukelstuhl', 'm8-fa-kontext-bus'], v=10, pkv=4,
+     neu='Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 6 Exponentialfunktionen, Wachstum und Zerfall
 T('Linear oder exponentiell?', """**Was passiert mit dem Funktionswert, wenn x um 1 oder um 7 größer wird?**
@@ -701,9 +709,9 @@ Nach knapp 5 Jahren ist das Handy nur noch 150 € wert.
 **Oder die Gleichung gleich mit Technologie lösen:**
 
 > **Technologie: Faktor und Zeitpunkt**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) |
-> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) |
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Faktor a | Löse(a^2 = 0.5, a) | solve(a^2=0.5,a) | solve(a^2=0.5,a) |
+> | Zeitpunkt t | NLöse(800 * 0.5^(t/2) = 150, t) | solve(800*0.5^(t/2)=150,t) | solve(800*0.5^(t/2)=150,t) |
 > Für den Faktor zählt nur die positive Lösung.
 
 [[Klick]]
@@ -754,15 +762,16 @@ Die Anzahl nähert sich 750.
 [[Klick]]
 
 > **Technologie: Differenzengleichung**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | x₀ bis x₁₀ | Iterationsliste(0.6x + 300, 500, 10) | 500 enter, 0.6*ans+300 enter, enter, … | Menü Zahlenfolgen, rekursiv: aₙ₊₁ = 0.6aₙ + 300, a₀ = 500 |""")
 
 A('Anwenden: Differenzengleichungen', ['m8-an-dg-2aus5'])
 A(MT, ['m8-fa-mt-exp-2aus5', 'm8-fa-mt-t2-koffein'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Faktor und Prozent, Basis e, Halbwerts- und Verdopplungszeit, Differenzengleichungen (FA 5, AN 1.4).',
      ['m-exp-graph', 'm8-fa-exp-erkennen', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-exp-eform', 'm8-fa-exp-verdopplung', 'm8-fa-exp-eig-2aus5', 'm8-fa-pk-tee-modell',
-      'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin'], v=9, pkv=5)
+      'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin'], v=10, pkv=5,
+     neu='Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Vektoren und Geraden (2D und 3D gemeinsam)
 T('Rechnen mit Vektoren', """**Was ergibt sich für [[→a]] = [[vek 2; −1; 2]] und [[→b]] = [[vek 1; 4; 1]]?** In der Ebene rechnet man gleich, nur mit zwei Koordinaten.
@@ -790,10 +799,10 @@ Das Skalarprodukt ist 0, also stehen [[→a]] und [[→b]] normal aufeinander.
 [[Klick]]
 
 > **Technologie: Vektoren**
-> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS |
-> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] |
-> | Länge | Länge(a) | norm(a) |
-> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) |""")
+> | gesucht | GeoGebra (Algebra) | TI-Nspire CAS | ClassPad II |
+> | Vektoren | a = (2, -1, 2), b = (1, 4, 1) | a:=[2,-1,2], b:=[1,4,1] | [2,-1,2]⇒a, [1,4,1]⇒b |
+> | Länge | Länge(a) | norm(a) | norm(a) |
+> | Skalarprodukt | Skalarprodukt(a, b) | dotP(a,b) | dotP(a,b) |""")
 
 T('Punkte und Vektoren', """> **Punkte und Vektoren**
 > | gesucht | Formel | Zeichnung |
@@ -868,7 +877,8 @@ if TEILEN:
     A(MT, ['m8-ag-mt-para', 'm8-ag-mt-quadrat'])
     PFAD('vektoren', 'Vektoren',
          'Vektoren in Ebene und Raum gemeinsam: Länge, Skalarprodukt, Punkte, Parallelogramm, Quadrat und Parkettmuster (AG 3.1 bis 3.3, 3.5).',
-         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=16, pkv=7)
+         ['m8-ag-hue-vek-laenge', 'm8-ag-vek-normal-a', 'm8-ag-vek-normal3d', 'm8-ag-vek-parallelogramm', 'm8-ag-hue-vek-zuord', 'm8-ag-mt-vek-dreieck', 'm8-ag-pk-pyramide'], v=17, pkv=7,
+     neu='Fassung 17: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 else:
     A('Anwenden: Vektoren', ['m8-ag-vek-foodtruck', 'm8-ag-vek-quadrat', 'm8-ag-vek-muster'])
 
@@ -1026,16 +1036,17 @@ Stimmt III nicht, sind g und h windschief.
 [[Klick]]
 
 > **Technologie: Schnittpunkt**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) |
-> Kein gemeinsamer Punkt: GeoGebra zeigt { }, der TI-Nspire false.""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | t und s | Löse({1 + t = 2 + s, 2t = 5 - s, 4 - t = 1 + s}, {t, s}) | solve({1+t=2+s,2t=5-s,4-t=1+s},{t,s}) | solve({1+t=2+s,2t=5-s},{t,s}), dann die dritte Gleichung prüfen |
+> Kein gemeinsamer Punkt: [[GeoGebra: GeoGebra zeigt { }.]] [[TI-Nspire: Der TI-Nspire zeigt false.]] [[ClassPad: Am ClassPad passt die Lösung nicht in die dritte Gleichung.]]""")
 
 A('Anwenden: Geraden im Raum (3D)', ['m8-ag-ger3d-punkt', 'm8-ag-ger3d-lage'])
 A(MT, ['m8-ag-mt-ger-punkt', 'm8-ag-mt-t2-schiffe'] if TEILEN else ['m8-ag-mt-quadrat', 'm8-ag-mt-ger-punkt', 'm8-ag-mt-t2-schiffe'])
 if TEILEN:
     PFAD('geraden', 'Geraden in Ebene und Raum',
          'Parameterform in 2D und 3D, Darstellungen einer Geraden in der Ebene, Punkt und Gerade, Lage zweier Geraden zuerst in der Ebene, dann im Raum (AG 3.4, 3.5).',
-         ['m-ger-param', 'm8-ag-ger-lage', 'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-kontext-billard'], v=2, pkv=1)
+         ['m-ger-param', 'm8-ag-ger-lage', 'm8-ag-hue-ger-normalform', 'm8-ag-vek-tr-kurse', 'm8-ag-pk-ger-param', 'm8-ag-ger-tr-faehre', 'm8-ag-kontext-billard'], v=3, pkv=1,
+     neu='Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 else:
     PFAD('vektoren', 'Vektoren und Geraden',
          'Vektoren in Ebene und Raum, fehlende Eckpunkte, Geraden in der Ebene und im Raum, Lage zweier Geraden (AG 3).',
@@ -1094,10 +1105,10 @@ T('Steigung und Steigungswinkel', """**Wie hängen Steigung und Steigungswinkel 
 [[Klick]]
 
 > **Technologie: Winkelfunktionen**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) |
-> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) |
-> TI-Nspire: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß.""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | 2,5 · cos 40° | 2.5 * cos(40°) | 2.5*cos(40) | 2.5*cos(40) |
+> | tan⁻¹(0,12) in Grad | atand(0.12) | tan⁻¹(0.12) | tan⁻¹(0.12) |
+> [[TI-Nspire, ClassPad: Winkel auf Grad stellen, für Sinusfunktionen auf Bogenmaß.]] [[ClassPad: Am ClassPad tippst du dazu unten in der Statusleiste auf die Winkeleinstellung.]]""")
 
 A('Anwenden: Dreieck und Steigung', ['m8-ag-trig-turm', 'm8-ag-steig-param'])
 
@@ -1160,7 +1171,8 @@ A(MT, ['m8-ag-mt-trig-skizze', 'm8-fa-mt-sin-ableitung', 'm8-ag-mt-t2-seilbahn']
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Rechtwinkeliges Dreieck, Steigungswinkel, Einheitskreis, allgemeine Sinusfunktion und ihre Ableitung (AG 4, FA 6).',
      ['m-trig-tan', 'm8-ag-trig-damm', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-fa-pk-sin-tangente', 'm8-ag-pk-warte',
-      'm8-fa-pk-sin-param'], v=12, pkv=5)
+      'm8-fa-pk-sin-param'], v=13, pkv=5,
+     neu='Fassung 13: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 9 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
@@ -1254,11 +1266,11 @@ f′(x) = 12x² + 6 · cos(3x)
 [[Klick]]
 
 > **Technologie: Ableitung**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 |
-> | Ableitung | f'(x) | d(f(x),x) |
-> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 |
-> Winkel im Bogenmaß: TI-Nspire auf RAD stellen.
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Funktion | f(x) := 4x^3 + 2sin(3x) + 7 | f(x):=4x^3+2*sin(3*x)+7 | Define f(x)=4x^3+2sin(3x)+7 |
+> | Ableitung | f'(x) | d(f(x),x) | diff(f(x),x) |
+> | Steigung bei 2 | f'(2) | d(f(x),x)∣x=2 | diff(f(x),x,1,2) |
+> Winkel im Bogenmaß: [[GeoGebra: GeoGebra rechnet ohne Gradzeichen von selbst so.]] [[TI-Nspire: TI-Nspire auf RAD stellen.]] [[ClassPad: Am ClassPad unten in der Statusleiste Rad einstellen.]]
 
 [[Klick]]
 
@@ -1269,7 +1281,8 @@ A(MT, ['m8-an-mt-dq-grenze', 'm8-an-mt-t2-oel'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute und relative Änderung, Differenzen- und Differenzialquotient, Ableitung deuten, Ableitungsregeln (AN 1.1 bis 1.3, AN 2.1).',
      ['m8-an-relativ', 'm8-an-dq-temp', 'm8-an-mt-speicher-2aus5', 'm6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-dq-param',
-      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=11, pkv=5)
+      'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt'], v=12, pkv=5,
+     neu='Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Kurvendiskussion
 T('Monotonie und Krümmung', """**Was verraten f′ und f″ über den Wanderweg f(x) = −25x³ + 150x²?**
@@ -1324,11 +1337,11 @@ Dort liegt der Wendepunkt W = (2 | 400). Die Steigung ist f′(2) = 300.
 [[Klick]]
 
 > **Technologie: besondere Punkte**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 |
-> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) |
-> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) |
-> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Funktion | f(x) := -25x^3 + 150x^2 | f(x):=-25x^3+150x^2 | Define f(x)=-25x^3+150x^2 |
+> | Extremstellen | Löse(f'(x) = 0, x) | solve(d(f(x),x)=0,x) | solve(diff(f(x),x)=0,x) |
+> | Wendestellen | Löse(f''(x) = 0, x) | solve(d(f(x),x,2)=0,x) | solve(diff(f(x),x,2)=0,x) |
+> | Hochpunkt bei 4? | f''(4), f(4) | d(f(x),x,2)∣x=4, f(4) | diff(f(x),x,2,4), f(4) |""")
 
 A('Anwenden: Bedingungen lesen', ['m8-an-poly3-punkte'])
 
@@ -1366,11 +1379,13 @@ T('Eigenschaften in Gleichungen übersetzen', """> **Eigenschaften und Gleichung
 
 [[Klick]]
 
-~ I: f(0) = 1 ⇒ c = 1
-~ II: f(2) = 5 ⇒ 4a + 2b + 1 = 5
-~ III: f′(2) = 0 ⇒ 4a + b = 0
+~ I: f(0) = c = 1
+~ II: f(2) = 4a + 2b + c = 5
+~ III: f′(2) = 4a + b = 0
 
 [[Klick]]
+
+c = 1 in II einsetzen:
 
 ~ II: 4a + 2b = 4
 ~ III: 4a + b = 0
@@ -1381,16 +1396,17 @@ b = 4 in III ergibt a = −1, also f(x) = −x² + 4x + 1.
 [[Klick]]
 
 > **Technologie: Funktion aus Eigenschaften**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) |
-> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Ansatz | f(x) := a*x^2 + b*x + c | f(x):=a*x^2+b*x+c, g(x):=d(f(x),x) | Define f(x)=a*x^2+b*x+c, Define g(x)=diff(f(x),x) |
+> | a, b und c | Löse({f(0) = 1, f(2) = 5, f'(2) = 0}, {a, b, c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) | solve({f(0)=1,f(2)=5,g(2)=0},{a,b,c}) |""")
 
 A('Anwenden: Bedingungen aufstellen', ['m8-an-bed-zuord', 'm8-an-wp-aufstellen'])
 A(MT, ['m8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Krümmung, Extrem- und Wendepunkte, Graph von f und f′, Funktionen aus Eigenschaften (AN 3.2, AN 3.3).',
      ['m8-an-max-2aus5', 'm-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm8-an-vzw-luecke', 'm8-an-stamm-graph', 'm8-an-pk-kd-param',
-      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=10, pkv=4)
+      'm8-an-kd-tr-medikament', 'm6-t2-rad', 'm8-an-pk-skatepark'], v=12, pkv=4,
+     neu='Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 11: Beim Aufstellen der Gleichungen steht die Gleichungskette wie in den früheren Modulen, zum Beispiel II: f(2) = 4a + 2b + c = 5. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Integral
 T('Stammfunktion', """> **Stammfunktion**
@@ -1480,10 +1496,10 @@ Beim Integral wird die rote Fläche abgezogen, beim Flächeninhalt kommt sie daz
 [[Klick]]
 
 > **Technologie: Integral und Fläche**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) |
-> | Nullstelle | Löse(x^2 - 1 = 0, x) | solve(x^2-1=0,x) |
-> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |""", [g_fl])
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Integral | Integral(x^2 - 1, 0, 2) | ∫(x^2-1,x,0,2) | ∫(x^2-1,x,0,2) |
+> | Nullstelle | Löse(x^2 - 1 = 0, x) | solve(x^2-1=0,x) | solve(x^2-1=0,x) |
+> | Fläche | abs(Integral(x^2 - 1, 0, 1)) + Integral(x^2 - 1, 1, 2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) | abs(∫(x^2-1,x,0,1))+∫(x^2-1,x,1,2) |""", [g_fl])
 
 A('Anwenden: Integral und Fläche', ['m8-an-int-ftab', 'm8-an-int-naeherung', 'm8-an-int-flaechen'])
 
@@ -1531,8 +1547,8 @@ Das Rad fährt in den ersten 5 Sekunden 25 m weit.
 Nach 6 Sekunden.
 
 > **Technologie: Grenze gesucht**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) |
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | b | Löse(Integral(2t, t, 0, b) = 36, b) | solve(∫(2t,t,0,b)=36,b) | solve(∫(2t,t,0,b)=36,b) |
 > Hier zählt nur die positive Lösung.""", [g_rad])
 
 A('Anwenden: Integral deuten', ['m8-an-int-schnee'])
@@ -1540,7 +1556,8 @@ A(MT, ['m8-an-mt-int-2aus5', 'm8-an-mt-t2-solar'])
 PFAD('integral', 'Integral',
      'Stammfunktion, bestimmtes Integral, Flächen, Integral als verallgemeinertes Produkt (AN 3.1, AN 4.1 bis 4.3).',
      ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-int-param', 'm8-an-pk-int-param',
-      'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=10, pkv=4)
+      'm8-an-hue-int-t2', 'm8-an-pk-silo'], v=11, pkv=4,
+     neu='Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Beschreibende Statistik
 g_hi = {'x': 'Fahrzeit in Minuten', 'y': 'Personen pro Minute', 'xmin': 0, 'xmax': 60, 'ymin': 0, 'ymax': 1, 'xstep': 10, 'ystep': 0.1, 'neben': True,
@@ -1620,11 +1637,11 @@ Die Fahrzeiten von Max liegen näher beim Mittel. Mit Technologie: s = 2 min bei
 [[Klick]]
 
 > **Technologie: Kennzahlen**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} |
-> | x̄ | Mittelwert(w) | mean(w) |
-> | Median | Median(w) | median(w) |
-> | s | Standardabweichung(w) | stDevPop(w) |
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | Liste | w := {18, 19, 20, 21, 22} | w:={18,19,20,21,22} | {18,19,20,21,22}⇒w |
+> | x̄ | Mittelwert(w) | mean(w) | mean(w) |
+> | Median | Median(w) | median(w) | median(w) |
+> | s | Standardabweichung(w) | stDevPop(w) | Menü Statistik: Calc, Statistik mit einer Variablen, Wert σx |
 > Ergebnis: x̄ = 20, Median 20, s ≈ 1,41""")
 
 A('Anwenden: Kennzahlen', ['m8-ws-mt-mittel-neu', 'm8-ws-median-t', 'm8-ws-stb'])
@@ -1654,7 +1671,8 @@ A(MT, ['m8-ws-mt-t2-akkus'])
 PFAD('statistik', 'Beschreibende Statistik',
      'Häufigkeiten und Histogramm, Mittelwert und Median, Standardabweichung, Boxplot (WS 1.1 bis 1.4).',
      ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm-stat-median', 'm8-ws-mittel-median', 'm8-ws-hue-boxplot-luecke', 'm8-ws-tr-lauf', 'm8-ws-pk-fehlend', 'm8-ws-pk-streuung', 'm8-ws-tr-verspaetung',
-      'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=11, pkv=5)
+      'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=12, pkv=5,
+     neu='Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 13 Wahrscheinlichkeit und Binomialverteilung
 T('Baumdiagramm und Gegenereignis', """> **Wahrscheinlichkeit**
@@ -1775,11 +1793,11 @@ X ~ Bin(n = 8; p = 0,3)
 [[Klick]]
 
 > **Technologie: Binomialverteilung**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) |
-> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) |
-> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) |
-> Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | P(X = 2) | Binomial(8, 0.3, 2, false) | binomPdf(8,0.3,2) | binomialPDf(2,8,0.3) |
+> | P(X ≤ 2) | Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,0,2) | binomialCDf(0,2,8,0.3) |
+> | P(X ≥ 3) | 1 - Binomial(8, 0.3, 2, true) | binomCdf(8,0.3,3,8) | binomialCDf(3,8,8,0.3) |
+> [[GeoGebra: Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n und p eintippen.]] [[ClassPad: Am ClassPad kommt zuerst der Wert k, dann n und p. Du findest die Befehle unter Aktion › Verteilungsfunktion › Diskret.]]
 
 [[Klick]]
 
@@ -1803,15 +1821,16 @@ Bei „Wie viele mindestens?“ rundet man immer auf: Es müssen mindestens 13 P
 [[Klick]]
 
 > **Technologie: n gesucht**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) |""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | n für 99 % | NLöse(1 - 0.7^n = 0.99, n) | solve(1-0.7^n=0.99,n) | solve(1-0.7^n=0.99,n) |""")
 
 A('Anwenden: Binomialverteilung', ['m6-b-term', 'm8-ws-binom-erw'])
 A(MT, ['m8-ws-binom-diagramm', 'm8-ws-mt-t2-kontrolle'])
 PFAD('wahrscheinlichkeit', 'Wahrscheinlichkeit und Binomialverteilung',
      'Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert, Bernoulli-Formel (WS 2, WS 3.1 bis 3.3).',
      ['m8-ws-gegen', 'm8-ws-binom-param', 'm8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-kc-erw', 'm6-kb-st-folgen', 'm6-b-hoechstens', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens', 'm8-ws-tr-ampeln',
-      'm8-ws-kontext-heuschnupfen', 'm8-ws-tr-flug'], v=4, pkv=3)
+      'm8-ws-kontext-heuschnupfen', 'm8-ws-tr-flug'], v=5, pkv=3,
+     neu='Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 T('Die Glockenkurve', """> **Normalverteilung X ~ N(μ; σ)**
@@ -1887,10 +1906,10 @@ X ~ N(μ = 500; σ = 4)
 [[Klick]]
 
 > **Technologie: Wahrscheinlichkeit gesucht**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) |
-> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) |
-> Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | P(X ≤ 498) | Normal(500, 4, 498) | normCdf(−∞,498,500,4) | normCDf(−∞,498,4,500) |
+> | P(X ≥ 498) | 1 - Normal(500, 4, 498) | normCdf(498,∞,500,4) | normCDf(498,∞,4,500) |
+> [[GeoGebra: Oder im **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ und σ eintippen.]] [[ClassPad: Achtung am ClassPad: σ steht vor μ.]]""")
 
 T('Grenze gesucht', """X … Masse einer Mehlpackung in g
 X ~ N(μ = 500; σ = 4)
@@ -1926,14 +1945,15 @@ Nur 10 % der Packungen wiegen mehr als 505,1 g.
 [[Klick]]
 
 > **Technologie: Grenze gesucht**
-> | gesucht | GeoGebra CAS | TI-Nspire CAS |
-> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) |
-> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) |
-> Immer die Fläche **links** von der Grenze eingeben.""")
+> | gesucht | GeoGebra CAS | TI-Nspire CAS | ClassPad II |
+> | x | InversNormal(500, 4, 0.9) | invNorm(0.9,500,4) | invNormCDf(0.9,4,500) |
+> | x₁ | InversNormal(500, 4, 0.05) | invNorm(0.05,500,4) | invNormCDf(0.05,4,500) |
+> Immer die Fläche **links** von der Grenze eingeben. [[ClassPad: Am ClassPad steht auch hier σ vor μ.]]""")
 
 A('Anwenden: Technologie', ['m8-ws-nv-ausschuss'])
 A(MT, ['m8-ws-mt-t2-eier'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Glockenkurve, μ und σ, σ-Regeln, Wahrscheinlichkeiten und Grenzen mit Technologie (WS 3.4, WS 3.5).',
      ['m-nv-sigma', 'm8-ws-nv-param-zuord', 'm8-ws-nv-regeln', 'm8-ws-nv-technik', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-nv-2aus5', 'm8-ws-pk-nv-param', 'm8-ws-nv-tr-becher',
-      'm8-ws-kontext-led', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen'], v=10, pkv=4)
+      'm8-ws-kontext-led', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen'], v=11, pkv=4,
+     neu='Fassung 11: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. ' + NEU)

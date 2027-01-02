@@ -184,7 +184,10 @@ T('Faktoren und Summen', """Beim Ableiten bleiben konstante Faktoren stehen, und
 
 Probe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓
 
-**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie.""")
+**Mit Technologie:** Rechne zuerst selbst und kontrolliere dann.
+• **GeoGebra (CAS):** Integral(6x^2+4x-5) liefert 2x³ + 2x² − 5x + c₁.
+• **TI-Nspire CAS:** Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C.
+• **ClassPad II:** Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C.""")
 
 A('Übung 2', ['m7-sf-integrale'])
 
@@ -318,14 +321,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Extremstelle von f | Wendestelle von F |
 | NEW-Trick | bei F rückt NEW um einen Platz nach links |
 
-**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.
+**Technologie:** [[GeoGebra: GeoGebra Integral(f), im CAS mit c₁.]] [[TI-Nspire: TI-Nspire ∫(f(x),x), ohne + C.]] [[ClassPad: ClassPad ∫(f(x),x), ohne + C.]]
 
 **Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet.""")
 
 A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 9,
-              'neu': 'Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Brüche und Wurzeln kommen jetzt im Lernpfad „Integrationsregeln“. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 10,
+              'neu': 'Fassung 10: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 9: Beispiel mit dem Auto jetzt mit Anfangsgeschwindigkeit 5 m/s, damit die Konstante wirklich gebraucht wird, Einsetzen und Ausrechnen getrennt, NEW-Trick in einem eigenen Schritt mit Bild, weniger Aufgaben, Bilder neben dem Text, kürzer. Brüche und Wurzeln kommen jetzt im Lernpfad „Integrationsregeln“. Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
@@ -500,9 +503,12 @@ Forme zuerst so um, dass eine Summe von Potenzen dasteht:
 
 [[Klick]]
 
-**Tipp:** Wenn du unsicher bist, verwende Technologie: GeoGebra-CAS Integral((x + 1)^2, x), TI-Nspire ∫((x+1)^2,x).
+**Tipp:** Wenn du unsicher bist, verwende Technologie:
+• **GeoGebra (CAS):** Integral((x + 1)^2, x)
+• **TI-Nspire CAS:** ∫((x+1)^2,x)
+• **ClassPad II:** ∫((x+1)^2,x)
 
-Sieht das Ergebnis anders aus als deines, mach die Probe: Ableitung(x^3/3 + x^2 + x, x), am TI-Nspire d(x^3/3+x^2+x,x). Kommt die Funktion im Integral heraus, hast du richtig gerechnet.
+Sieht das Ergebnis anders aus als deines, mach die Probe und leite es ab: [[GeoGebra: Ableitung(x^3/3 + x^2 + x, x) in GeoGebra.]] [[TI-Nspire: d(x^3/3+x^2+x,x) am TI-Nspire.]] [[ClassPad: diff(x^3/3+x^2+x,x) am ClassPad.]] Kommt die Funktion im Integral heraus, hast du richtig gerechnet.
 
 [[Klick]]
 
@@ -528,8 +534,8 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-punkt'])
 
-PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 5,
-              'neu': 'Fassung 5: Kürzer und klarer: nur noch die Regeln, Brüche und Wurzeln kommen jetzt hier (bisher im Lernpfad „Stammfunktion und unbestimmtes Integral“), die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 6,
+              'neu': 'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Kürzer und klarer: nur noch die Regeln, Brüche und Wurzeln kommen jetzt hier (bisher im Lernpfad „Stammfunktion und unbestimmtes Integral“), die Anwendungen kommen im Lernpfad „Weitere Anwendungen des Integrals“. Rechnungen Zeile für Zeile, Tipp zum Kontrollieren mit Technologie, weniger Aufgaben, neue Aufgabe mit Punkt im Selbsttest, bei „Zuerst umformen“ eine falsche Lösung ausgebessert. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
@@ -588,7 +594,10 @@ Setz negative Zahlen immer in Klammern ein:
 ~ = 8 − (−1)
 ~ = 9
 
-**Mit Technologie:** GeoGebra Integral(3x^2, -1, 2), TI-Nspire ∫(3x^2,x,-1,2).""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Integral(3x^2, -1, 2)
+• **TI-Nspire CAS:** ∫(3x^2,x,-1,2)
+• **ClassPad II:** ∫(3x^2,x,-1,2)""")
 
 T('Das Integral ist eine Fläche', """**Wie groß ist die grüne Fläche? Berechne sie ohne Integral.**
 
@@ -690,7 +699,10 @@ Rechne mit b wie mit einer Zahl:
 ~ b³ = 216 | ∛
 ~ b = 6
 
-**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b).""")
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(Integral(x^2, 0, b) = 72, b)
+• **TI-Nspire CAS:** solve(∫(x^2,x,0,b)=72,b)
+• **ClassPad II:** solve(∫(x^2,x,0,b)=72,b)""")
 
 T('Ein Parameter ist gesucht', """Der Graph von f(x) = x² + c begrenzt mit der x-Achse zwischen 0 und 3 eine Fläche mit dem Inhalt 15.
 
@@ -708,7 +720,10 @@ Auch c wird integriert, daraus wird c · x:
 ~ 3c = 6 | : 3
 ~ c = 2
 
-**Mit Technologie:** GeoGebra Löse(Integral(x^2 + c, x, 0, 3) = 15, c), TI-Nspire solve(∫(x^2+c,x,0,3)=15,c).
+**Mit Technologie:**
+• **GeoGebra (CAS):** Löse(Integral(x^2 + c, x, 0, 3) = 15, c)
+• **TI-Nspire CAS:** solve(∫(x^2+c,x,0,3)=15,c)
+• **ClassPad II:** solve(∫(x^2+c,x,0,3)=15,c)
 
 > **Grenze oder Parameter gesucht**
 > 1. Integral gleich dem vorgegebenen Wert setzen
@@ -724,14 +739,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | Intervall teilen | Integrale addieren |
 | Grenze oder Parameter gesucht | Integral gleich dem Wert setzen, Gleichung lösen |
 
-**Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).
+**Technologie:** [[GeoGebra: GeoGebra Integral(f, a, b).]] [[TI-Nspire: TI-Nspire ∫(f(x),x,a,b).]] [[ClassPad: ClassPad ∫(f(x),x,a,b).]]
 
 **Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1).""")
 
 A('Selbsttest', ['m7-bi-st-flaechen', 'm7-bi-st-bauplatz'])
 
-PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
+PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 5,
+              'neu': 'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Neuer Aufbau: zuerst die Definition mit Beispiel, dann die Bedeutung als Fläche mit Skizze, nur Graphen über der x-Achse, weniger Aufgaben, Grenze oder Parameter gesucht. Flächen unter der x-Achse und Nullstellen kommen jetzt in „Flächenberechnung“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
               'titel': 'Bestimmtes Integral',
               'beschr': 'Bestimmtes Integral berechnen, Bedeutung als Fläche zwischen Graph und x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
@@ -797,7 +812,10 @@ Von Nullstelle zu Nullstelle:
 
 ~ [[∫ 0 bis 4]] (x² − 4x) dx = −[[32 | 3]] ≈ −10,67
 
-**Mit Technologie:** GeoGebra Integral(x^2 - 4x, 0, 4), TI-Nspire ∫(x^2-4x,x,0,4).
+**Mit Technologie:**
+• **GeoGebra (CAS):** Integral(x^2 - 4x, 0, 4)
+• **TI-Nspire CAS:** ∫(x^2-4x,x,0,4)
+• **ClassPad II:** ∫(x^2-4x,x,0,4)
 
 Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind. Der Flächeninhalt ist A = [[32 | 3]] ≈ 10,67.
 
@@ -810,7 +828,7 @@ Das Integral ist negativ, weil alle Funktionswerte zwischen 0 und 4 negativ sind
 
 A('Übung 1', ['m7-bi-nullstellen'])
 
-T('Fläche über Nullstellen hinweg', """GeoGebra liefert für Integral(x^2 - 2x, 0, 3) den Wert 0.
+T('Fläche über Nullstellen hinweg', """Technologie liefert für das Integral [[∫ 0 bis 3]] (x² − 2x) dx den Wert 0.
 
 [[Grafik 1]]
 
@@ -848,7 +866,10 @@ Nein. Das Integral zählt A₁ negativ und A₂ positiv. Beide Flächen sind gle
 
 ~ A = [[Betrag]] −[[4 | 3]] [[/Betrag]] + [[Betrag]] [[4 | 3]] [[/Betrag]] = [[8 | 3]] ≈ 2,67
 
-**Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral. GeoGebra: abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3)), TI-Nspire: abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3)).""", [g_hook])
+**Mit Technologie:** abs steht für den Betrag und kommt immer außen um das fertige Integral.
+• **GeoGebra (CAS):** abs(Integral(x^2 - 2x, 0, 2)) + abs(Integral(x^2 - 2x, 2, 3))
+• **TI-Nspire CAS:** abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3))
+• **ClassPad II:** abs(∫(x^2-2x,x,0,2))+abs(∫(x^2-2x,x,2,3))""", [g_hook])
 
 A('Übung 2', ['m7-fb-teil'])
 
@@ -897,7 +918,10 @@ Ein Logo braucht 16 cm² Blech.
 
 [[Klick]]
 
-**Mit Technologie:** Speichere zuerst f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2. GeoGebra-CAS: Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).
+**Mit Technologie:** Speichere zuerst f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2[[ClassPad: , am ClassPad mit Define f(x)=4-x^2 und Define g(x)=0.5x^2-2]].
+• **GeoGebra (CAS):** Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2)
+• **TI-Nspire CAS:** solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2)
+• **ClassPad II:** solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2)
 
 **Typischer Fehler:** Du tippst die Terme direkt ein und vergisst die Klammer um g(x). Richtig ist 4 - x^2 - (0.5x^2 - 2).""", [g_logo])
 
@@ -996,14 +1020,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | mehr als zwei Schnittstellen | nie über eine Schnittstelle integrieren: dort teilen, Beträge addieren |
 | zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
 
-**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und abs(Integral(f(x) - g(x), a, b)), TI-Nspire solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)). Der Betrag kommt außen um das Integral.
+**Technologie:** [[GeoGebra: GeoGebra-CAS Löse(f(x) = g(x), x) und abs(Integral(f(x) - g(x), a, b)).]] [[TI-Nspire: TI-Nspire solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)).]] [[ClassPad: ClassPad solve(f(x)=g(x),x) und abs(∫(f(x)-g(x),x,a,b)).]] Der Betrag kommt außen um das Integral.
 
 **Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, Unterfunktion − Oberfunktion gerechnet und den Betrag vergessen, bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-st-teich'])
 
-PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 5,
+              'neu': 'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beginnt mit der Fläche unter der x-Achse, Nullstellen als Grenzen (bisher in „Bestimmtes Integral“), Integrale mit Technologie ohne Zwischenschritte, Betrag immer außen um das Integral, weniger Aufgaben. Fassung 3: Zuerst die Regel, dann das Beispiel, Rechnungen Zeile für Zeile, Teilflächen im Bild beschriftet, Bilder neben dem Text, Parameteraufgabe jetzt im Selbsttest. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen unter der x-Achse und über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
@@ -1377,7 +1401,10 @@ Die Füllhöhe b ist unbekannt. Du integrierst von 0 bis b, und das Volumen muss
 ~ b² = 32
 ~ b = √32 ≈ 5,66 cm
 
-**Mit Technologie:** GeoGebra-CAS Löse(π*Integral(2x, 0, b) = 32π, b), TI-Nspire solve(π*∫(2x,x,0,b)=32*π,b). Es kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.
+**Mit Technologie** kommt auch b ≈ −5,66 heraus. Eine Höhe ist aber positiv.
+• **GeoGebra (CAS):** Löse(π*Integral(2x, 0, b) = 32π, b)
+• **TI-Nspire CAS:** solve(π*∫(2x,x,0,b)=32*π,b)
+• **ClassPad II:** solve(π*∫(2x,x,0,b)=32*π,b)
 
 [[Klick]]
 
@@ -1406,8 +1433,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-vi-st-2aus5', 'm7-vi-st-glas'])
 
-PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
+PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Drehkörper zuerst mit gegebenen Funktionen, dann die Kegelformel mit r und h, Weinglas zum Kippen und Cocktailglas mit Skizze, verschiedene Gefäße zum Füllen, Bilder neben dem Text, weniger Aufgaben. Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.',
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Integral der Querschnittsflächenfunktion: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})
@@ -1796,7 +1823,10 @@ Beide gehen gegen dieselbe Zahl, das Integral:
 > **Das Integral als Grenzwert**
 > Für n → ∞ gehen Untersumme und Obersumme gegen das Integral [[∫ a bis b]] f(x) dx.
 
-**Mit Technologie:** GeoGebra Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10).""")
+**Mit Technologie:**
+• **GeoGebra:** Untersumme(e^(-x^2), 0, 1, 10) und Obersumme(e^(-x^2), 0, 1, 10)
+• **TI-Nspire:** f(x) speichern, dann mit dem Summenzeichen ∑(f(0.1*i)*0.1, i, 1, 10) für die Untersumme und ∑(f(0.1*i)*0.1, i, 0, 9) für die Obersumme
+• **ClassPad II:** f(x) mit Define speichern, dann mit dem Summenzeichen Σ(f(0.1*i)*0.1, i, 1, 10) für die Untersumme und Σ(f(0.1*i)*0.1, i, 0, 9) für die Obersumme""")
 
 A('Übung 1', ['m7-ni-summen'])
 
@@ -1880,14 +1910,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 **Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs, z · Δt), dann alles addieren.
 
-**Technologie:** GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).
+**Technologie:** [[GeoGebra: GeoGebra Untersumme(f, 0, 1, 4) und Obersumme(f, 0, 1, 4).]] [[TI-Nspire: TI-Nspire mit dem Summenzeichen ∑, zum Beispiel ∑(f(0.25*i)*0.25, i, 1, 4).]] [[ClassPad: ClassPad mit dem Summenzeichen Σ, zum Beispiel Σ(f(0.25*i)*0.25, i, 1, 4).]]
 
 **Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, die falsche Anzahl an Streifen genommen.""")
 
 A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-param', 'm7-ni-st-laufband'])
 
-PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.',
+PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Mit Summenzeichen und Zeichnung, ohne Trapezsumme, kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, weniger Aufgaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Selbsttest mit Speicherteich.',
               'titel': 'Numerisches Integrieren',
               'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Näherungswerte aus Messwerten (AN 4.1).',
               'schritte': _s})
@@ -2051,23 +2081,6 @@ Ja. Beim Sessellift kommt alle 0,5 Minuten ein Sessel. Die Wartezeit ist gleichv
 
 Nur die Flächen sind Wahrscheinlichkeiten, nicht die Höhen.""")
 
-T('Parameter bestimmen', """**Für welches c ist f(x) = c · x² für 0 ≤ x ≤ 3 eine Dichtefunktion?**
-
-[[Grafik 1]]
-
-[[Klick]]
-
-Die ganze Fläche muss 1 sein:
-
-~ [[∫ 0 bis 3]] c · x² dx = 1
-~ 9c = 1 | : 9
-~ c = [[1 | 9]]
-
-> **Parameter einer Dichtefunktion**
-> Setze das Integral über den ganzen Bereich gleich 1 und löse nach dem Parameter auf.""", [g_param9])
-
-A('Übung 3', ['m7-sz-param'])
-
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | stetig | jeder Wert eines Intervalls ist möglich |
 | P(a ≤ X ≤ b) | [[∫ a bis b]] f(x) dx |
@@ -2076,14 +2089,14 @@ T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | gleichverteilt | Dichte = [[1 | b − a]] |
 | f(x) | Höhe, keine Wahrscheinlichkeit |
 
-**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet, bei Parametern die ganze Fläche nicht gleich 1 gesetzt.
+**Typische Fehler:** den Funktionswert f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt des Integrals gerechnet.
 
 Die wichtigste stetige Verteilung ist die Normalverteilung. Sie kommt im nächsten Lernpfad.""")
 
-A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-akku'])
+A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-akku2'])
 
-PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
+PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: Ohne den Schritt „Parameter bestimmen“, im Selbsttest ist die Dichtefunktion ganz gegeben. Fassung 2: Kürzer, Integrale mit Technologie ohne Zwischenschritte, Bilder neben dem Text, eigener Schritt zum Parameter, weniger Aufgaben. Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
               'titel': 'Stetige Zufallsvariablen',
               'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
               'schritte': _s})
@@ -2091,7 +2104,7 @@ PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 2,
 # ---------------------------------------------------------------------------
 # 10  Normalverteilung und Arbeiten mit der Normalverteilung (WS 3.4, WS 3.5)
 #     Johannes 25.12., 23:02: Quantile, symmetrische Intervalle um μ mit Technologie, σ-Regeln laut Formelsammlung.
-#     Roter Faden: Masse von Äpfeln, X ~ N(μ = 180, σ = 20). Ideen aus Mathefern7\Skriptum2026\Normalverteilung.docx, nicht übernommen.
+#     Roter Faden: Masse von Äpfeln, X ~ N(μ = 180; σ = 20). Ideen aus Mathefern7\Skriptum2026\Normalverteilung.docx, nicht übernommen.
 # ---------------------------------------------------------------------------
 _s = []
 _hp = [[110, 0]]
@@ -2116,8 +2129,8 @@ g_schale = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep
             'unter': 'Gesucht: Fläche zwischen 170 g und 200 g'}
 g_geschenk = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xticks': [180], 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005, 'neben': True,
               'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 37, 'fuell': {'von': 205.6, 'bis': 260, 'farbe': GRUEN, 'deck': 0.5}}],
-              'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'k', 'pos': 'o'}],
-              'unter': 'Gesucht: die Grenze k'}
+              'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'x', 'pos': 'o'}],
+              'unter': 'Gesucht: die Grenze x'}
 
 g_brot = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 960, 'xmax': 1100, 'xticks': [1000], 'ymin': 0, 'ymax': 0.03, 'ystep': 0.01, 'neben': True,
           'kurven': [{'name': 'f', 'f': 'normD(1030.8,15,x)', 'von': 960, 'bis': 1100, 'at': 140, 'fuell': {'von': 960, 'bis': 1000, 'farbe': GRUEN, 'deck': 0.6}}],
@@ -2147,7 +2160,7 @@ Viele kleine Zufälle wirken zusammen, beim Apfel zum Beispiel Sonne, Regen und 
 
 T('Erwartungswert und Standardabweichung', """Zwei Zahlen legen jede Glockenkurve fest: der **Erwartungswert μ** („mü“) und die **Standardabweichung σ** („sigma“).
 
-Bei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180, σ = 20).
+Bei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180; σ = 20).
 
 [[Animation glocke]]
 
@@ -2214,9 +2227,10 @@ Gesucht ist die Fläche links von 150. Zur Dichtefunktion gibt es keine Stammfun
 
 Etwa 6,7 % der Äpfel werden zu Saft.
 
-**Mit Technologie** geht es am einfachsten mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke.
-
-Oder mit einem Befehl: GeoGebra Normal(180, 20, 150), TI-Nspire normCdf(−∞, 150, 180, 20).
+**Mit Technologie:**
+• **GeoGebra:** Am einfachsten geht es mit dem **Wahrscheinlich­keits­rechner**: „Normal“ wählen, μ = 180 und σ = 20 eintippen, dann einstellen, was gesucht ist. Du siehst dabei auch die Glocke. Oder mit dem Befehl Normal(180, 20, 150).
+• **TI-Nspire:** normCdf(−∞, 150, 180, 20)
+• **ClassPad II:** normCDf(−∞, 150, 20, 180). Achtung: σ steht vor μ.
 
 > **So gehst du vor**
 > 1. Verteilung mit μ und σ angeben
@@ -2257,12 +2271,12 @@ Probier alle drei Fälle aus:
 
 > **Flächen unter der Glockenkurve**
 > [[Skizze nv-flaechen]]
-> | gesucht | GeoGebra |
-> | P(X ≤ a) | Normal(μ, σ, a) |
-> | P(X ≥ a) | 1 − Normal(μ, σ, a) |
-> | P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) |
+> | gesucht | GeoGebra | TI-Nspire | ClassPad II |
+> | P(X ≤ a) | Normal(μ, σ, a) | normCdf(−∞, a, μ, σ) | normCDf(−∞, a, σ, μ) |
+> | P(X ≥ a) | 1 − Normal(μ, σ, a) | normCdf(a, ∞, μ, σ) | normCDf(a, ∞, σ, μ) |
+> | P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) | normCdf(a, b, μ, σ) | normCDf(a, b, σ, μ) |
 
-**TI-Nspire:** normCdf(untere Grenze, obere Grenze, μ, σ), zum Beispiel normCdf(210, ∞, 180, 20).""", [g_premium, g_schale])
+[[TI-Nspire: **TI-Nspire:** zuerst die untere, dann die obere Grenze, zum Beispiel normCdf(210, ∞, 180, 20).]] [[ClassPad: **ClassPad II:** zuerst die beiden Grenzen, dann σ und erst dann μ, zum Beispiel normCDf(210, ∞, 20, 180).]]""", [g_premium, g_schale])
 
 A('Übung 2', ['m7-nv-eier'])
 
@@ -2272,23 +2286,27 @@ T('Grenze gesucht: Quantil', """Die schwersten 10 % der Äpfel kommen in eine Ge
 
 [[Klick]]
 
-Jetzt ist die Fläche bekannt und die Grenze k gesucht. Rechts von k liegen 10 %, also links davon 90 %:
+Jetzt ist die Fläche bekannt und die Grenze x gesucht. Rechts von x liegen 10 %, also links davon 90 %:
 
-~ P(X ≤ k) = 0,9
-~ k ≈ 205,6
+~ P(X ≤ x) = 0,9
+~ x ≈ 205,6
 
 Äpfel ab etwa 206 g kommen in die Geschenkbox.
 
-**Mit Technologie:** Im Wahrscheinlichkeitsrechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit einem Befehl: GeoGebra InversNormal(180, 20, 0.9), TI-Nspire invNorm(0.9, 180, 20).
+**Mit Technologie:**
+• **GeoGebra:** Im Wahrscheinlich­keits­rechner tippst du statt der Grenze die Wahrscheinlichkeit 0.9 ein. Oder mit dem Befehl InversNormal(180, 20, 0.9).
+• **TI-Nspire:** invNorm(0.9, 180, 20)
+• **ClassPad II:** invNormCDf(0.9, 20, 180)
 
-**Typischer Fehler:** InversNormal(180, 20, 0.1) ≈ 154,4 ist die Grenze der **leichtesten** 10 %.
+**Typischer Fehler:** Mit der Fläche 0,1 statt 0,9 bekommst du x ≈ 154,4. Das ist die Grenze der **leichtesten** 10 %.
 
 [[Animation quantil]]
 
 > **Quantil**
-> Die Grenze k mit P(X ≤ k) = p heißt **p-Quantil**.
-> ~ k = InversNormal(μ, σ, p)
-> Es zählt immer die Fläche **links** von k.""", [g_geschenk])
+> Die Grenze x mit P(X ≤ x) = p heißt **p-Quantil**.
+> Es zählt immer die Fläche **links** von x.
+> | gesucht | GeoGebra | TI-Nspire | ClassPad II |
+> | Quantil x | InversNormal(μ, σ, p) | invNorm(p, μ, σ) | invNormCDf(p, σ, μ) |""", [g_geschenk])
 
 T('Symmetrischer Bereich um μ', """**In welchem Bereich um 180 g liegen die mittleren 90 % der Äpfel?**
 
@@ -2300,8 +2318,15 @@ Außerhalb bleiben 10 %, wegen der Symmetrie links 5 % und rechts 5 %.
 
 Links der unteren Grenze liegen also 5 %, links der oberen Grenze 95 %:
 
-~ InversNormal(180, 20, 0.05) ≈ 147,1
-~ InversNormal(180, 20, 0.95) ≈ 212,9
+~ P(X ≤ x₁) = 0,05
+~ x₁ ≈ 147,1
+~ P(X ≤ x₂) = 0,95
+~ x₂ ≈ 212,9
+
+**Mit Technologie:**
+• **GeoGebra:** InversNormal(180, 20, 0.05) und InversNormal(180, 20, 0.95)
+• **TI-Nspire:** invNorm(0.05, 180, 20) und invNorm(0.95, 180, 20)
+• **ClassPad II:** invNormCDf(0.05, 20, 180) und invNormCDf(0.95, 20, 180)
 
 Die mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.
 
@@ -2309,10 +2334,15 @@ Die mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.
 
 > **Symmetrischer Bereich um μ**
 > Der Bereich hat die Wahrscheinlichkeit γ („gamma“). Links und rechts bleibt je [[1 − γ | 2]].
-> ~ untere Grenze = InversNormal(μ, σ, [[1 − γ | 2]])
-> Die obere Grenze liegt gleich weit über μ.""")
+> Für die untere Grenze x₁ gilt:
+> ~ P(X ≤ x₁) = [[1 − γ | 2]]
+> Die obere Grenze x₂ liegt gleich weit über μ.""")
 
-T('μ oder σ gesucht', """Die Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**
+A('Übung 3', ['m7-nv-quantil'])
+
+T('Für Interessierte: μ gesucht', """Dieser Schritt ist freiwillig. Für die Matura genügt es, Wahrscheinlichkeiten und Grenzen zu berechnen.
+
+Die Masse der Brote einer Bäckerei streut mit σ = 15 g. Nur 2 % der Brote sollen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss die Maschine eingestellt werden?**
 
 [[Grafik 1]]
 
@@ -2321,50 +2351,39 @@ T('μ oder σ gesucht', """Die Masse der Brote einer Bäckerei streut mit σ = 1
 Schreib die Bedingung als Gleichung auf und löse sie mit Technologie:
 
 ~ P(X ≤ 1000) = 0,02
-~ Normal(μ, 15, 1000) = 0,02
 ~ μ ≈ 1030,8
 
 Die Maschine muss auf etwa 1 031 g eingestellt werden.
 
-**Mit Technologie:** GeoGebra-CAS NLöse(Normal(m, 15, 1000) = 0.02, m = 1000), TI-Nspire nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m). Dabei steht m für μ, und m = 1000 ist der Startwert für die Suche.
+**Mit Technologie:** Dabei steht m für μ, und 1000 ist der Startwert für die Suche.
+• **GeoGebra (CAS):** NLöse(Normal(m, 15, 1000) = 0.02, m = 1000)
+• **TI-Nspire CAS:** nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m = 1000)
+• **ClassPad II:** solve(normCDf(−∞, 1000, 15, m) = 0.02, m, 1000)
 
-**Eine andere Maschine ist fix auf μ = 1 000 g eingestellt. Nur 5 % der Brote sollen weniger als 980 g wiegen. Wie groß darf σ sein?**
-
-[[Klick]]
-
-~ P(X ≤ 980) = 0,05
-~ Normal(1000, σ, 980) = 0,05
-~ σ ≈ 12,2
-
-σ darf höchstens etwa 12,2 g sein. Ein kleineres σ macht die Glocke schmäler, dann liegen noch weniger Brote unter 980 g.
-
-> **μ oder σ gesucht**
-> 1. Bedingung als Gleichung aufschreiben: P(X ≤ a) = p
-> 2. Mit NLöse oder nSolve lösen
-> 3. Mit einer Skizze kontrollieren""", [g_brot])
-
-A('Übung 3', ['m7-nv-quantil', 'm7-nv-param'])
+Genauso findet man σ, wenn μ gegeben ist.""", [g_brot])
 
 T('Das Wichtigste auf einen Blick', """| Was? | Regel |
 | Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |
 | σ-Regeln | μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 % |
-| links von a | Normal(μ, σ, a) |
-| rechts von a | 1 − Normal(μ, σ, a) |
-| zwischen a und b | Normal(μ, σ, b) − Normal(μ, σ, a) |
-| Quantil | InversNormal(μ, σ, p) mit p = Fläche links |
+| links von a | P(X ≤ a) |
+| rechts von a | P(X ≥ a) = 1 − P(X ≤ a) |
+| zwischen a und b | P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a) |
+| Quantil | Grenze x mit P(X ≤ x) = p, also p = Fläche links |
 | symmetrisch um μ | links und rechts bleibt je [[1 − γ | 2]] |
-| μ oder σ gesucht | Gleichung mit NLöse lösen |
 
-**TI-Nspire:** normCdf(a, b, μ, σ), invNorm(p, μ, σ), nSolve.
+| gesucht | GeoGebra | TI-Nspire | ClassPad II |
+| P(X ≤ a) | Normal(μ, σ, a) | normCdf(−∞, a, μ, σ) | normCDf(−∞, a, σ, μ) |
+| P(a ≤ X ≤ b) | Normal(μ, σ, b) − Normal(μ, σ, a) | normCdf(a, b, μ, σ) | normCDf(a, b, σ, μ) |
+| x mit P(X ≤ x) = p | InversNormal(μ, σ, p) | invNorm(p, μ, σ) | invNormCDf(p, σ, μ) |
 
-**Typische Fehler:** bei „mehr als“ das 1 − vergessen, bei InversNormal die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.
+**Typische Fehler:** bei „mehr als“ das 1 − vergessen, beim Quantil die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.
 
 **Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist.""")
 
-A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-kerze'])
+A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-kerze2'])
 
-PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
+PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: „μ gesucht“ ist nur mehr ein kurzer Schritt für Interessierte und kommt im Selbsttest nicht mehr vor. Grenzen heißen x statt k. Fassung 2: Kürzer, Rechnungen Zeile für Zeile, Bilder neben dem Text, Merkboxen mit Skizze, Wahrscheinlichkeitsrechner von GeoGebra zuerst, weniger Aufgaben. Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
               'titel': 'Normalverteilung',
-              'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).',
+              'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ (WS 3.4, WS 3.5).',
               'schritte': _s})

@@ -221,7 +221,7 @@ T('Das Wichtigste auf einen Blick',"""> | Begriff | Formel | Frage | Am Graphen 
 
 Die absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde oder m pro s.
 
-**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate.
+**Tipp für die Matura:** „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ relative Änderung, „pro Stunde“ oder „pro Jahr“ Änderungsrate, „zum Zeitpunkt“ momentane Änderungsrate.
 
 **Wie geht es weiter?** Wie man f′(a) schnell berechnet, zeigt der [[Lernpfad: Ableitungsregeln]].""")
 
@@ -462,10 +462,10 @@ T('Ableiten mit Technologie',"""Bei der Matura darfst du Technologie verwenden. 
 
 **Beispiel:** Wie steil ist der Graph von f(x) = [[4 | x]] + √x an der Stelle x = 4?
 
-| | GeoGebra (CAS) | TI-Nspire CAS |
-| Funktion | f(x) := 4/x + sqrt(x) | f(x):=4/x+√(x) |
-| Ableitung | f'(x) | d(f(x),x) |
-| Steigung bei 4 | f'(4) | d(f(x),x)∣x=4 |
+| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |
+| Funktion | f(x) := 4/x + sqrt(x) | f(x):=4/x+√(x) | Define f(x)=4/x+√(x) |
+| Ableitung | f'(x) | d(f(x),x) | diff(f(x),x) |
+| Steigung bei 4 | f'(4) | d(f(x),x)∣x=4 | diff(f(x),x,1,4) |
 
 [[Klick]]
 
@@ -568,9 +568,9 @@ T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispie
 
 Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit und s″(t) = a(t) die Beschleunigung.
 
-**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.
+**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel dort mit q statt n. Mit Technologie: [[GeoGebra: Ableitung(…) in GeoGebra.]] [[TI-Nspire: d(…, x) am TI-Nspire.]] [[ClassPad: diff(…, x) am ClassPad.]]
 
-**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat.""")
+**Wie geht es weiter?** Im [[Lernpfad: Mit der Ableitung arbeiten]] berechnest du mit der Ableitung momentane Änderungsraten, Tangenten und Näherungswerte.""")
 
 A('Selbsttest',['m6-ar-st-2aus5','m6-ar-st-wurf','m6-ar-st-drohne'])
 ableitungsregeln=schritte
@@ -708,7 +708,10 @@ Es gibt zwei Zeitpunkte: t₁ = 1 und t₂ = 5. Beide liegen im Bereich 0 ≤ t 
 > 3. Den Punkt mit f(x) berechnen, nicht mit f′(x).
 > Sonderfall k = 0: Dort ist die Tangente waagrecht. Es kann ein Hochpunkt, ein Tiefpunkt oder ein Sattelpunkt sein, mehr dazu im [[Lernpfad: Kurvendiskussion]].
 
-**Mit Technologie:** h(t) definieren, dann in GeoGebra (CAS) Löse(h'(t) = 15, t), am TI-Nspire solve(d(h(t),t)=15,t).""")
+**Mit Technologie:** h(t) definieren, dann:
+• **GeoGebra (CAS):** Löse(h'(t) = 15, t)
+• **TI-Nspire CAS:** solve(d(h(t),t)=15,t)
+• **ClassPad II:** solve(diff(h(t),t)=15,t)""")
 
 A('Übung 2: Stellen mit vorgegebener Steigung',['m6-aa-steigung-minus2','m6-aa-strasse','m6-aa-param-stelle'])
 
@@ -747,7 +750,10 @@ Die Stelle, an der die Tangente berührt, heißt hier a, denn x ist schon die Va
 > 2. Punkt P(a | f(a)) berechnen.
 > 3. k und P in y = k · x + d einsetzen und d ausrechnen.
 
-**Mit Technologie:** h(t) definieren, dann in GeoGebra Tangente(1, h), am TI-Nspire tangentLine(h(t),t,1).""")
+**Mit Technologie:** h(t) definieren, dann:
+• **GeoGebra (CAS):** Tangente(1, h)
+• **TI-Nspire CAS:** tangentLine(h(t),t,1)
+• **ClassPad II:** tanLine(h(t),t,1)""")
 
 T('Wie gut ist die lineare Näherung?',"""Mit der Tangente kann man Funktionswerte in der Nähe von P schätzen. **Wovon hängt es ab, wie gut die Schätzung ist?**
 
@@ -884,7 +890,10 @@ Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph lin
 
 [[Grafik 1]]
 
-**Kontrolle mit Technologie:** in GeoGebra mit Ableitung(f), am TI-Nspire mit f2(x) = d/dx(f1(x)).""",[g_x3])
+**Kontrolle mit Technologie:** Zeichne den Graphen der Ableitung dazu.
+• **GeoGebra:** Ableitung(f)
+• **TI-Nspire:** f2(x) = d/dx(f1(x))
+• **ClassPad II:** y2 = diff(y1(x),x)""",[g_x3])
 
 A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-param','m6-ga-zuord-f','m6-ga-zuord-wurzel'])
 
@@ -917,13 +926,7 @@ Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte 
 > • Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).
 > • Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).
 > • Hoch- oder Tiefpunkt von f′: extreme Steigung von f (Wendestelle).
-> • Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.
-
-**Typische Fehler bei der Matura:**
-• Den Hochpunkt von f′ für einen Hochpunkt von f halten
-• Nullstellen von f für Nullstellen von f′ halten
-• Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)
-• Den Vorzeichenwechsel nicht prüfen""",[g_hstrich])
+> • Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.""",[g_hstrich])
 
 A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-wer'])
 
@@ -938,6 +941,12 @@ T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
 | nach oben oder unten verschoben | bleibt gleich |
 
 **So gehst du vor:** zuerst den Grad überlegen, dann die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).
+
+**Typische Fehler bei der Matura:**
+• Den Hochpunkt von f′ für einen Hochpunkt von f halten
+• Nullstellen von f für Nullstellen von f′ halten
+• Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3)
+• Den Vorzeichenwechsel nicht prüfen
 
 **Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″.""")
 
@@ -1172,14 +1181,14 @@ A('Übung 2: Krümmung und Wendepunkte',['m6-kd-wende','m6-kd-kruemmung','m6-kd-
 
 T('Mit Technologie',"""Mit CAS löst du dieselben Gleichungen, zum Beispiel für die Grippewelle:
 
-| | GeoGebra (CAS) | TI-Nspire CAS |
-| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 |
-| Nullstellen | Löse(f(t)=0, t) | solve(f(t)=0,t) |
-| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) |
-| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) |
-| Koordinaten | f(10), f(5) | f(10), f(5) |
+| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |
+| Funktion | f(t) := -2t^3+30t^2 | f(t):=-2t^3+30t^2 | Define f(t)=-2t^3+30t^2 |
+| Nullstellen | Löse(f(t)=0, t) | solve(f(t)=0,t) | solve(f(t)=0,t) |
+| Extremstellen | Löse(f'(t)=0, t) | solve(d(f(t),t)=0,t) | solve(diff(f(t),t)=0,t) |
+| Wendestellen | Löse(f''(t)=0, t) | solve(d(f(t),t,2)=0,t) | solve(diff(f(t),t,2)=0,t) |
+| Koordinaten | f(10), f(5) | f(10), f(5) | f(10), f(5) |
 
-Die Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle. Zum Kontrollieren zeigt GeoGebra die Punkte auch mit Extremum(f) und Wendepunkt(f).""")
+Die Nullstellen 0 und 15 sind Anfang und Ende der Grippewelle. [[GeoGebra: Zum Kontrollieren zeigt GeoGebra die Punkte auch mit Extremum(f) und Wendepunkt(f).]] [[TI-Nspire: Zum Kontrollieren zeichnest du am TI-Nspire den Graphen und wählst Menü, Graph analysieren.]] [[ClassPad: Zum Kontrollieren zeichnest du am ClassPad den Graphen und wählst Analyse › Grafische Lösung.]]""")
 
 T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.
 
@@ -1318,7 +1327,7 @@ T('Worum geht es?',"""Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist di
 
 Direkt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Aus „8 kg kosten 10 €“ folgt P(8) = 10:
 
-~ k · 8 = 10 | : 8
+~ P(8) = k · 8 = 10 | : 8
 ~ k = 1,25
 
 Also ist P(x) = 1,25 · x. Ein Kilogramm kostet 1,25 €.
@@ -1361,7 +1370,7 @@ Ein 2,25 m langes Pendel braucht für eine Schwingung 3 s. **Wie lang ist ein Pe
 
 Zuerst k aus T(2,25) = 3:
 
-~ k · √2,25 = 3
+~ T(2,25) = k · √2,25 = 3
 ~ k · 1,5 = 3 | : 1,5
 ~ k = 2
 
@@ -1376,25 +1385,6 @@ Das Pendel muss 25 cm lang sein.
 [[Klick]]
 
 **Dasselbe Modell in der Physik:** T = 2π · √([[l | g]]), also k = [[2π | √g]] ≈ 2 (mit g = 9,81 m/s²).""",[g_pendel])
-
-T('Ein Parameter: indirekt proportional',"""Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit ist indirekt proportional zur Geschwindigkeit: t(v) = [[c | v]].
-
-**Wie lange dauert die Fahrt mit 120 km/h?**
-
-[[Klick]]
-
-[[Grafik 1]]
-
-Zuerst c aus t(90) = 2:
-
-~ [[c | 90]] = 2 | · 90
-~ c = 180
-
-Dann v = 120 einsetzen:
-
-~ t(120) = [[180 | 120]] = 1,5
-
-Die Fahrt dauert 1,5 Stunden.""",[g_fahrt])
 
 A('Übung 1: Ein Parameter',['m6-fa-sicht','m6-fa-pumpen','m6-fa-param-k'])
 
@@ -1414,11 +1404,14 @@ T('Zwei Parameter: lineare Funktion',"""Eine Taxifahrt kostet eine Grundgebühr 
 
 [[Grafik 1]]
 
-Der Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:
+Der Ansatz ist P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen. 4 km kosten 11 €, also ist P(4) = 11. Ebenso ist P(10) = 20:
 
-~ I: 4k + d = 11
-~ II: 10k + d = 20
-~ II − I: 6k[[leer  + d]] = 9
+~ I: P(4) = k · 4 + d = 11
+~ II: P(10) = k · 10 + d = 20
+
+Zieht man I von II ab, fällt d weg:
+
+~ II − I: 6k = 9 | : 6
 ~ k = 1,5
 
 In I eingesetzt ergibt sich:
@@ -1437,9 +1430,14 @@ T('Zwei Parameter: Exponentialfunktion',"""Eine Bakterienkultur wächst exponent
 
 [[Grafik 1]]
 
-~ I: c · a = 600
-~ II: c · a³ = 2400
-~ II : I: a² = 4
+Nach 1 Stunde sind es 600, also ist N(1) = 600. Ebenso ist N(3) = 2400:
+
+~ I: N(1) = c · a¹ = 600
+~ II: N(3) = c · a³ = 2400
+
+Dividiert man II durch I, fällt c weg:
+
+~ II : I: a² = 4 | √
 ~ a = 2
 
 In I eingesetzt ergibt sich:
@@ -1479,7 +1477,7 @@ Der Scheitel S(0 | 3,2) liefert sofort c = 3,2.
 
 Der rechte Rand (4 | 0) liefert a:
 
-~ a · 4² + 3,2 = 0
+~ f(4) = a · 4² + 3,2 = 0
 ~ 16a + 3,2 = 0 | − 3,2
 ~ 16a = −3,2 | : 16
 ~ a = −0,2
@@ -1522,16 +1520,17 @@ Man legt den Start in den Ursprung. „Ohne Knick“ heißt: Die Tangente ist do
 
 Aus f(0) = 0 folgt d = 0. Aus f′(x) = 3a · x² + 2b · x + c und f′(0) = 0 folgt c = 0. Es bleiben nur zwei Gleichungen für a und b:
 
-~ I: a · 4³ + b · 4² = 2
-~ II: 3a · 4² + 2b · 4 = 0""")
+~ I: f(4) = a · 4³ + b · 4² = 2
+~ II: f′(4) = 3a · 4² + 2b · 4 = 0""")
 
 # Johannes 30.12., 10:30: „Nicht durchrechnen -> Mit Technologie lösen in M6!“ 10:37: „hybride Version“ (c = 0, d = 0 nutzen, nur I und II eintippen), der direkte CAS-Weg als Bemerkung.
 T('Gleichungssystem mit Technologie lösen',"""Die Gleichungen I und II der Skaterampe tippt man ein, das Lösen übernimmt die Technologie:
 
 • **GeoGebra (CAS):** Löse({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0}, {a, b})
-• **TI-Nspire CAS:** solve(a*4^3+b*4^2=2 and 3*a*4^2+2*b*4=0,{a,b})
+• **TI-Nspire CAS:** solve({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0},{a,b})
+• **ClassPad II:** solve({a*4^3+b*4^2=2, 3*a*4^2+2*b*4=0},{a,b})
 
-Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).
+[[TI-Nspire: Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“).]] [[ClassPad: Am ClassPad vorher alte Werte löschen (Menü Edit, alle Variablen löschen).]]
 
 [[Klick]]
 
@@ -1541,9 +1540,10 @@ Beide liefern a = −[[1 | 16]] und b = [[3 | 8]]. Das Profil der Rampe ist also
 
 [[Klick]]
 
-**Bemerkung:** Man kann auch alle vier Bedingungen direkt eintippen, ohne vorher zu vereinfachen. Zuerst definiert man f(x):=a*x^3+b*x^2+c*x+d, am TI-Nspire auch f1(x):=d(f(x),x) für f′. Dann löst man:
+**Bemerkung:** Man kann auch alle vier Bedingungen direkt eintippen, ohne vorher zu vereinfachen. Zuerst definiert man f(x):=a*x^3+b*x^2+c*x+d[[TI-Nspire: , am TI-Nspire auch f1(x):=d(f(x),x) für f′]][[ClassPad: , am ClassPad mit Define f(x)=a*x^3+b*x^2+c*x+d und Define g(x)=diff(f(x),x) für f′]]. Dann löst man:
 • **GeoGebra (CAS):** Löse({f(0)=0, f'(0)=0, f(4)=2, f'(4)=0}, {a, b, c, d})
-• **TI-Nspire CAS:** solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})""")
+• **TI-Nspire CAS:** solve({f(0)=0, f1(0)=0, f(4)=2, f1(4)=0},{a,b,c,d})
+• **ClassPad II:** solve({f(0)=0, g(0)=0, f(4)=2, g(4)=0},{a,b,c,d})""")
 
 T('Allgemein: Eigenschaften als Gleichungen',"""> **Eigenschaften in Gleichungen übersetzen**
 > | Eigenschaft des Graphen | Gleichung |
@@ -2004,11 +2004,11 @@ Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 
 
 T('Mit Technologie',"""Erwartungswert und Varianz sind Skalarprodukte aus der Liste der Werte und der Liste der Wahrscheinlichkeiten, hier für Glücksrad A:
 
-| | GeoGebra (CAS) | TI-Nspire CAS |
-| Werte | w := {0, 3, 6} | w:={0,3,6} |
-| Wahrschein­lich­keiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} |
-| Erwartungs­wert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) |
-| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) |
+| | GeoGebra (CAS) | TI-Nspire CAS | ClassPad II |
+| Werte | w := {0, 3, 6} | w:={0,3,6} | {0,3,6}⇒w |
+| Wahrschein­lich­keiten | p := {1/2, 1/3, 1/6} | p:={1/2,1/3,1/6} | {1/2,1/3,1/6}⇒p |
+| Erwartungs­wert m | m := Skalarprodukt(w, p) | m:=dotP(w,p) | sum(w*p)⇒m |
+| Varianz | Skalarprodukt((w-m)^2, p) | dotP((w-m)^2,p) | sum((w-m)^2*p) |
 
 Man erhält E(X) = m = 2 und V(X) = 5.""")
 
@@ -2054,7 +2054,7 @@ Für den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2,
 > gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)
 > So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.
 
-Die Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.
+Die Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. Mit Technologie tippst du einfach 10! ein.
 
 **Nur die ersten Plätze:** 8 Personen laufen um Gold, Silber und Bronze. Weil nur 3 Plätze vergeben werden, hört man nach 3 Faktoren auf:
 
@@ -2081,7 +2081,7 @@ Weil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. S
 > gelesen „n über k“
 > So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.
 
-**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3).""")
+**Mit Technologie:** nCr(5, 3)[[GeoGebra: , in GeoGebra auch BinomialKoeffizient(5, 3)]].""")
 
 T('Auswählen heißt auch weglassen',"""**Gibt es aus den 5 Personen mehr 3er-Teams oder mehr 2er-Teams?** Stell in der Simulation k = 2 ein.
 
@@ -2329,18 +2329,18 @@ TB('Höchstens und mindestens',"""**Wie wahrscheinlich trifft Ben höchstens 8-m
 > ~ P(X ≥ 1) = 1 − P(X = 0)
 > ~ = 1 − (1 − p)[[^n]]
 
-**Mit Technologie** musst du nichts addieren. Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.
+**Mit Technologie** musst du nichts addieren. [[GeoGebra: Am einfachsten geht es mit dem **Wahrscheinlichkeitsrechner** von GeoGebra: „Binomial“ wählen, n = 10 und p = 0.6 eintippen, dann einstellen, was gesucht ist, zum Beispiel P(X ≤ 8). Du siehst dabei auch das Stabdiagramm.]]
 
-Oder mit Befehlen:
+[[GeoGebra: Oder mit Befehlen:]]
 
-| gesucht | GeoGebra | TI-Nspire |
-| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) |
-| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |
-| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |
+| gesucht | GeoGebra | TI-Nspire | ClassPad II |
+| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) | binomialPDf(9, 10, 0.6) |
+| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) | binomialCDf(0, 8, 10, 0.6) |
+| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) | binomialCDf(9, 10, 10, 0.6) |
 
-„true“ heißt in GeoGebra: alle Werte bis k zusammen. Achtung: Dezimalpunkt statt Komma.
+[[GeoGebra: „true“ heißt in GeoGebra: alle Werte bis k zusammen.]] Achtung: Dezimalpunkt statt Komma.
 
-Beim TI-Nspire steht **P** für „probability“ (Wahrscheinlichkeit für genau einen Wert) und **C** für „cumulative“ (aufsummiert, vom ersten bis zum letzten Wert).""")
+[[TI-Nspire: Beim TI-Nspire steht **P** für „probability“ (Wahrscheinlichkeit für genau einen Wert) und **C** für „cumulative“ (aufsummiert, vom ersten bis zum letzten Wert).]] [[ClassPad: Am ClassPad kommen zuerst die Anzahlen, dann n und p. **P** steht für genau einen Wert, **C** für aufsummiert von der kleinsten bis zur größten Anzahl.]]""")
 
 TB('Wie oft muss Ben werfen?',"""Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**
 
@@ -2372,6 +2372,8 @@ Gleichung statt Ungleichung lösen:
 GeoGebra CAS: Löse(1 - 0.4^n = 0.99, n)
 
 TI-Nspire: solve(1-0.4^n=0.99,n)
+
+ClassPad II: solve(1-0.4^n=0.99,n)
 
 ~ n ≈ 5,03
 
@@ -2471,7 +2473,7 @@ TB('Das Wichtigste auf einen Blick',"""| Was? | Formel oder Regel |
 | binomial\u00adverteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |
 | Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |
 
-Technologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.
+Technologie: [[GeoGebra: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k).]] [[TI-Nspire: TI-Nspire binomPdf(n, p, k) und binomCdf(n, p, 0, k).]] [[ClassPad: ClassPad binomialPDf(k, n, p) und binomialCDf(0, k, n, p).]]
 
 **Typische Fehler:**
 • Den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad)
@@ -2595,7 +2597,11 @@ Der Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1\u00a0
 
 Höchstens so viele, wie dazukommen: 10 % von 1\u00a0000, also 100 Fische pro Jahr.
 
-**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten.""")
+**Mit Technologie** bekommst du die Werte x₀ bis x₁₂ so:
+• **GeoGebra:** Iterationsliste(1.1x - 150, 1000, 12)
+• **TI-Nspire:** 1000 und Enter tippen, dann 1.1·ans − 150 und mehrmals Enter drücken
+• **ClassPad II:** im Menü Zahlenfolgen rekursiv aₙ₊₁ = 1.1aₙ − 150 und a₀ = 1000 eingeben, dann die Tabelle anzeigen
+• **Tabellenkalkulation:** die Formel =1,1*A1-150 nach unten ziehen""")
 
 A('Übung 2',['m6-dg-kredit','m6-dg-aenderung','m6-dg-param'])
 
@@ -2609,7 +2615,7 @@ TB('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |
 | aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |
 
-Technologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.
+Technologie: [[GeoGebra: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl).]] [[TI-Nspire: TI-Nspire mit ans.]] [[ClassPad: ClassPad im Menü Zahlenfolgen.]] Oder eine Tabellenkalkulation.
 
 **Typische Fehler:**
 • Mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8)
@@ -2621,29 +2627,29 @@ A('Selbsttest',['m6-dg-st-2aus5','m6-dg-st-see'])
 differenzengleichungen=schritte
 
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':13,'neu':'Fassung 13: Der Tipp für die Matura am Ende ist kürzer. Fassung 12: Zuerst das Zahlenbeispiel, dann ein eigener Schritt „Allgemein“ mit Skizze. Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“, Grenzwert auch durch Kürzen berechnet. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 60 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-differenzengleichungen','m':6,'v':2,'neu':'Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
+  {'id':'v-m6-differenzengleichungen','m':6,'v':3,'neu':'Fassung 3: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 2: Werte als Rechnung x₁, x₂, x₃ angeschrieben, Merkboxen allgemein, Bild zu linear, exponentiell und gemischt, kürzere Texte. Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.',
    'titel':'Differenzengleichungen','beschr':'Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.','schritte':differenzengleichungen},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':12,'neu':'Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Neuer Schritt zu höheren Ableitungen mit der Beschleunigung. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':14,'neu':'Fassung 14: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 13: Der Ausblick am Ende zeigt auf den nächsten Lernpfad „Mit der Ableitung arbeiten“. Der Tipp für die Matura am Ende ist kürzer. Fassung 12: Kürzer und klarer gegliedert, zuerst das Zahlenbeispiel, dann die allgemeine Regel, Bilder neben dem Text, weniger Aufgaben. Die Regel für f(k · x) steht kurz nach eˣ, sin und cos, die Begründung mit dem Video ist für Interessierte. Neuer Schritt zu höheren Ableitungen mit der Beschleunigung. Fassung 11: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 10: Porträt von Leonhard Euler bei eˣ. Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln},
-  {'id':'v-m6-ableitung-anwenden','m':6,'v':4,'neu':'Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
+  {'id':'v-m6-ableitung-anwenden','m':6,'v':5,'neu':'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Kürzer und klarer gegliedert, Tangente zuerst als Zahlenbeispiel, dann allgemein, Bilder neben dem Text, weniger Aufgaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
-  {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.',
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':4,'neu':'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Die typischen Fehler stehen jetzt in der Zusammenfassung. Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, neue Aufgaben Straßenbahn und Rückhaltebecken statt zweier Kostenaufgaben, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':12,'neu':'Fassung 12: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, neue Aufgaben Straßenbahn und Rückhaltebecken statt zweier Kostenaufgaben, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
-  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, jedes Beispiel in einem eigenen Schritt, Einsetzen und Ausrechnen in getrennten Schritten, Bildtabelle zur Symmetrie, Bilder neben dem Text, weniger Aufgaben.',
+  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':5,'neu':'Fassung 5: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 4: Beim Einsetzen von Punkten steht jetzt überall dieselbe Gleichungskette, zum Beispiel I: K(6) = k · 6 + d = 2,5. Das Beispiel mit dem Bus (indirekt proportional) ist jetzt eine Aufgabe im Übungspaket, der Lernpfad hat 14 Schritte. TI-Nspire-Befehle mit geschwungenen Klammern. Fassung 3: Klarer gegliedert, jedes Beispiel in einem eigenen Schritt, Einsetzen und Ausrechnen in getrennten Schritten, Bildtabelle zur Symmetrie, Bilder neben dem Text, weniger Aufgaben.',
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
-   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
+   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Folientunnel) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit Technologie, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
   {'id':'v-m6-zufallsvariable','m':6,'v':6,'neu':'Fassung 6: Wahrscheinlichkeitsfunktion als allgemeine Tabelle und Stabdiagramm in der Merkbox, Glücksrad als Bild, Bilder neben dem Text, kürzer. Fassung 5: Allgemeine Regeln in eigenen Schritten, Gleichungssysteme genau untereinander, Bilder neben dem Text, kürzer. Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
-   'titel':'Zufallsvariable und Wahrscheinlichkeitsfunktion','beschr':'Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.','schritte':zufallsvariable},
-  {'id':'v-m6-erwartungswert','m':6,'v':5,'neu':'Fassung 5: Erwartungswert und Mittelwert klar getrennt, erwartete Anzahlen neben einer echten Simulation, Reingewinn = Auszahlung minus Einsatz, Varianz direkt mit der Formel, Glücksrad A und B in zwei Spalten, Technologie in einem eigenen Schritt, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
-   'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
-  {'id':'v-m6-kombinatorik','m':6,'v':3,'neu':'Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
-   'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik},
-  {'id':'v-m6-binomialverteilung','m':6,'v':5,'neu':'Fassung 5: Baumdiagramme mit grünen und roten Ästen, Wahrscheinlichkeitsrechner von GeoGebra, bei „Wie oft“-Aufgaben die Rechnung von Hand und mit Technologie nebeneinander, Merkboxen allgemein ohne Beispielzahlen, Bilder und Simulationen neben dem Text, kürzer. Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
-   'titel':'Binomialverteilung','beschr':'Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.','schritte':binomialverteilung}]
+   'titel':'Zufallsvariable und Wahrscheinlichkeitsfunktion','beschr':'Vom Würfeln zur Wahrscheinlichkeitsfunktion, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsfunktion am Glücksrad mit Tabelle und Stabdiagramm. Dann die Augensumme zweier Würfel, mehrere Werte addieren und das Gegenereignis, auch in Worten. Etwa 60 Minuten.','schritte':zufallsvariable},
+  {'id':'v-m6-erwartungswert','m':6,'v':6,'neu':'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Erwartungswert und Mittelwert klar getrennt, erwartete Anzahlen neben einer echten Simulation, Reingewinn = Auszahlung minus Einsatz, Varianz direkt mit der Formel, Glücksrad A und B in zwei Spalten, Technologie in einem eigenen Schritt, kürzer. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
+   'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert aus den erwarteten Anzahlen bei 600 Drehungen, seine Bedeutung auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Technologie. Etwa 45 Minuten.','schritte':erwartungswert},
+  {'id':'v-m6-kombinatorik','m':6,'v':4,'neu':'Fassung 4: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 3: Kürzere Texte, Bilder und Simulationen neben dem Text. Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
+   'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr am Rechner. Etwa 40 Minuten.','schritte':kombinatorik},
+  {'id':'v-m6-binomialverteilung','m':6,'v':6,'neu':'Fassung 6: Mit Technologie: Die Befehle stehen jetzt je Programm (GeoGebra, TI-Nspire und neu Casio ClassPad II). Im Kurs erscheinen nur die Programme, die in den Kurseinstellungen gewählt sind. Fassung 5: Baumdiagramme mit grünen und roten Ästen, Wahrscheinlichkeitsrechner von GeoGebra, bei „Wie oft“-Aufgaben die Rechnung von Hand und mit Technologie nebeneinander, Merkboxen allgemein ohne Beispielzahlen, Bilder und Simulationen neben dem Text, kürzer. Fassung 4: Porträt von Jakob Bernoulli. Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
+   'titel':'Binomialverteilung','beschr':'Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit den Befehlen für GeoGebra, TI-Nspire und ClassPad. Etwa 50 Minuten.','schritte':binomialverteilung}]
 import pathlib
 import mathe_pfade_m5  # M5: Elementare Wahrscheinlichkeitsrechnung (26.12.2026)
 v = mathe_pfade_m5.PFADE + v
@@ -2670,12 +2676,12 @@ for _kurz, _titel, _ids in [
   ('ableitung-anwenden', 'Mit der Ableitung arbeiten', ['m6-d-tangente', 'm6-w-deuten', 'm6-pk-aa-teich', 'm6-pk-aa-stelle', 'm6-pk-aa-tangente', 'm6-pk-aa-naeherung', 'm6-pk-aa-k', 'm6-pk-aa-getraenk', 'm6-pk-aa-param']),
   ('graphisch-ableiten', 'Graphisch ableiten', ['m6-pk-ga-luecke', 'm6-pk-ga-ablesen', 'm6-d-fstrich-graph', 'm6-pk-ga-zuord', 'm6-pk-ga-zuord-exp', 'm6-pk-ga-2aus5', 'm6-pk-ga-wende', 'm6-pk-ga-gleich', 'm6-pk-ga-stausee']),
   ('kurvendiskussion', 'Kurvendiskussion', ['m6-d-kruemmung', 'm6-d-hochpunkt', 'm6-pk-kd-2aus5', 'm6-pk-kd-zuord', 'm6-pk-kd-param', 'm6-pk-kd-x4', 'm6-pk-kd-blutzucker', 'm6-pk-kd-kosten', 'm6-pk-kd-skipiste', 'm6-pk-kd-param-t2']),
-  ('funktionen-aufsuchen', 'Aufsuchen von Funktionen', ['m6-pk-af-prop', 'm6-pk-af-handwerker', 'm6-pk-af-gewitter', 'm6-pk-af-bakterien', 'm6-pk-af-symm', 'm6-pk-af-zuord', 'm6-pk-af-erloes', 'm6-pk-af-radweg', 'm6-pk-af-t2']),
+  ('funktionen-aufsuchen', 'Aufsuchen von Funktionen', ['m6-pk-af-prop', 'm6-pk-af-bus', 'm6-pk-af-handwerker', 'm6-pk-af-gewitter', 'm6-pk-af-bakterien', 'm6-pk-af-symm', 'm6-pk-af-zuord', 'm6-pk-af-erloes', 'm6-pk-af-radweg', 'm6-pk-af-t2']),
   ('zufallsvariable', 'Zufallsvariable und Wahrscheinlichkeitsfunktion', ['m6-pk-zv-muenzen', 'm6-v-stab', 'm6-pk-zv-wuerfel123', 'm6-pk-zv-2aus5', 'm6-pk-zv-zuord', 'm6-pk-zv-luecke', 'm6-pk-zv-werte', 'm6-pk-zv-wuerfeln', 'm6-pk-zv-rad']),
   ('erwartungswert', 'Erwartungswert, Varianz und Standardabweichung', ['m6-v-fair', 'm6-v-erwartung', 'm6-v-wuerfel-2aus5', 'm6-pk-ew-spielwuerfel', 'm6-pk-ew-transform', 'm6-pk-ew-sigma', 'm6-pk-ew-fair', 'm6-pk-ew-quiz', 'm6-pk-ew-lotterie']),
   ('kombinatorik', 'Kombinatorik: Fakultät und Binomialkoeffizient', ['m6-f-kuerzen', 'm6-f-auswahl', 'm6-f-team', 'm6-pk-kb-zuord', 'm6-pk-kb-2aus5', 'm6-pk-kb-lotto', 'm6-pk-kb-fuenf', 'm6-pk-kb-antwort', 'm6-pk-kb-pizza']),
-  ('binomialverteilung', 'Binomialverteilung', ['m6-b-genau', 'm6-b-mindestens', 'm6-pk-bv-1aus5', 'm6-pk-bv-2aus5', 'm6-pk-bv-zuord', 'm6-pk-bv-luecke', 'm6-pk-bv-retour', 'm6-pk-bv-kino', 'm6-pk-bv-param'])]:
-    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6 + (_kurz in ('graphisch-ableiten', 'funktionen-aufsuchen')), 'neu': {'graphisch-ableiten': 'Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. ', 'funktionen-aufsuchen': 'Fassung 2: Gleichungssysteme werden mit Technologie gelöst. '}.get(_kurz, '') + PKNEU_M6, 'titel': 'Übung: ' + _titel,
+  ('binomialverteilung', 'Binomialverteilung', ['m6-b-genau', 'm6-b-mindestens', 'm6-pk-bv-1aus5', 'm6-pk-bv-2aus5', 'm6-pk-bv-zuord', 'm6-pk-bv-luecke', 'm6-pk-bv-retour', 'm6-pk-bv-kino2', 'm6-pk-bv-param'])]:
+    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6 + (_kurz in ('graphisch-ableiten', 'funktionen-aufsuchen', 'binomialverteilung')) + (_kurz == 'funktionen-aufsuchen'), 'neu': {'graphisch-ableiten': 'Fassung 2: Neue Zuordnungsaufgabe zu Exponentialfunktionen. ', 'funktionen-aufsuchen': 'Fassung 3: Neue Aufgabe „Busfahrt“ (bisher eine Folie im Lernpfad). Fassung 2: Gleichungssysteme werden mit Technologie gelöst. ', 'binomialverteilung': 'Fassung 2: „Kinogutscheine“ fragt im letzten Teil nach 90 % statt 95 %, damit die Zahlen nicht dieselben sind wie im Lernpfad. '}.get(_kurz, '') + PKNEU_M6, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, '
                                 'dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.', 'aufgaben': _ids})
 # M7: Aufgabenpakete zu jedem Lernpfad, Johannes 25.12.2026, 23:03 („jeder von uns erstellte Lernpfad ein passendes Übungspaket“),
@@ -2688,18 +2694,25 @@ PKNEU2_M7 = {'aenderungsraten': 'Fassung 2: Neuer Name, vier Aufgaben aus dem Le
               **{k: 'Fassung 2: Zwei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('bestimmtes-integral', 'numerisch', 'stetige-zv', 'normalverteilung')},
               **{k: 'Fassung 2: Drei Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('stammfunktion', 'wegintegrale')},
               **{k: 'Fassung 2: Vier Aufgaben aus dem Lernpfad kommen dazu. ' for k in ('integrationsregeln', 'flaechenberechnung', 'volumsintegrale')}}
+# Johannes 2.1.2027: gesuchte Parameter einer Dichtefunktion und gesuchtes μ oder σ stehen nicht im Katalog, die Aufgaben bleiben nur in der Aufgabenbank
+PKNEU3_M7 = {'stetige-zv': 'Fassung 3: Ohne die Aufgaben mit gesuchtem Parameter, dafür eine Typ-2-Aufgabe mit gegebener Dichtefunktion. ',
+              'normalverteilung': 'Fassung 3: Ohne die Aufgabe mit gesuchtem μ oder σ. '}
+# Kleine Punkte aus der Durchsicht vom 2.1.2027
+PKNEU4_M7 = {'integrationsregeln': 'Fassung 3: „Richtig integriert?“ hat neue falsche Antworten. Die zwei Typ-2-Aufgaben mit bestimmtem Integral stehen jetzt in den Paketen „Bestimmtes Integral“ und „Wegintegrale“, dafür gibt es eine Typ-2-Aufgabe nur mit Stammfunktionen. ',
+              'bestimmtes-integral': 'Fassung 3: „Parabel mit Parameter“ fragt im zweiten Teil nach einem Wert, den man nicht aus der Symmetrie abliest. Neu dabei ist „Exponentialfunktion mit Parameter“. ',
+              'wegintegrale': 'Fassung 3: Neu dabei ist die Typ-2-Aufgabe „Tunnelbohrmaschine“. '}
 PAKETE_M7 = []
 for _kurz, _titel, _zus, _ids in [
   ('stammfunktion', 'Stammfunktion und unbestimmtes Integral', _STD + ', auch mit Anfangsbedingung und reduziertem Kontext.',
    ['m7-pk-sf-finden', 'm7-sf-erkennen', 'm7-sf-param2', 'm7-sf-st-zuord', 'm7-pk-sf-1aus5', 'm7-pk-sf-2aus5', 'm7-pk-sf-zuord', 'm7-pk-sf-luecke', 'm7-pk-sf-bedingung', 'm7-sf-st-speicher', 'm7-pk-sf-param']),
-  ('integrationsregeln', 'Integrationsregeln', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-ir-finden', 'm7-ir-summen', 'm7-ir-2aus5', 'm7-ir-sinpunkt', 'm7-ir-kx-param', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-tunnel', 'm7-pk-ir-param']),
+  ('integrationsregeln', 'Integrationsregeln', _STD + ', auch mit reduziertem Kontext.',
+   ['m7-pk-ir-finden', 'm7-ir-summen', 'm7-ir-2aus5', 'm7-ir-sinpunkt', 'm7-ir-kx-param', 'm7-pk-ir-1aus5', 'm7-pk-ir-2aus5', 'm7-pk-ir-zuord', 'm7-pk-ir-luecke', 'm7-pk-ir-umformen', 'm7-pk-ir-param2']),
   ('bestimmtes-integral', 'Bestimmtes Integral', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m-i-berechnen', 'm7-bi-regeln', 'm7-bi-st-param', 'm7-pk-bi-rechnen', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-bi-param-t2']),
+   ['m-i-berechnen', 'm7-bi-regeln', 'm7-bi-st-param', 'm7-pk-bi-rechnen', 'm7-pk-bi-2aus5', 'm7-pk-bi-zuord', 'm7-pk-bi-luecke', 'm7-pk-bi-param', 'm7-pk-bi-keller', 'm7-pk-ir-param', 'm7-pk-bi-param-t2b']),
   ('flaechenberechnung', 'Flächenberechnung', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-fb-leicht', 'm7-bi-negativ', 'm7-bi-st-2aus5', 'm7-bi-param2', 'm7-fb-drei', 'm7-pk-bi-1aus5', 'm7-pk-fb-1aus5', 'm7-pk-fb-2aus5', 'm7-pk-fb-zuord', 'm7-pk-fb-luecke', 'm7-pk-fb-zwei', 'm7-pk-fb-logo', 'm7-pk-fb-param']),
   ('wegintegrale', 'Wegintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
-   ['m7-pk-wi-leicht', 'm7-wi-ausdruck', 'm7-wi-bedeutung', 'm7-wi-aufzug', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-wi-param']),
+   ['m7-pk-wi-leicht', 'm7-wi-ausdruck', 'm7-wi-bedeutung', 'm7-wi-aufzug', 'm7-pk-wi-1aus5', 'm7-pk-wi-2aus5', 'm7-pk-wi-zuord', 'm7-pk-wi-luecke', 'm7-pk-wi-anfahren', 'm7-pk-wi-skikurs', 'm7-pk-ir-tunnel', 'm7-pk-wi-param']),
   ('volumsintegrale', 'Volumsintegrale', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
    ['m7-pk-vi-leicht', 'm7-vi-trog', 'm7-vi-ausdruck', 'm7-vi-nullst', 'm7-vi-fass', 'm7-pk-vi-1aus5', 'm7-pk-vi-2aus5', 'm7-pk-vi-zuord', 'm7-pk-vi-luecke', 'm7-pk-vi-param', 'm7-pk-vi-vase', 'm7-pk-vi-param-t2']),
   ('aenderungsraten', 'Weitere Anwendungen des Integrals', _STD + ', auch nach einer Kompensationsprüfung und mit reduziertem Kontext.',
@@ -2707,15 +2720,15 @@ for _kurz, _titel, _zus, _ids in [
   ('numerisch', 'Numerisches Integrieren', _STD + ', mit Messwerten und reduziertem Kontext.',
    ['m7-pk-ni-leicht', 'm7-ni-aussage', 'm7-ni-schreibweise', 'm7-pk-ni-1aus5', 'm7-pk-ni-2aus5', 'm7-ni-st-zuord', 'm7-pk-ni-luecke', 'm7-pk-ni-zisterne', 'm7-pk-ni-regen', 'm7-pk-ni-param']),
   ('stetige-zv', 'Stetige Zufallsvariablen', 'Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.',
-   ['m-sz-luecke', 'm7-sz-stetig', 'm7-sz-dichte', 'm7-pk-sz-bus', 'm7-pk-sz-1aus5', 'm7-pk-sz-2aus5', 'm7-pk-sz-param', 'm7-pk-sz-t2']),
-  ('normalverteilung', 'Normalverteilung', 'Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.',
-   ['m-nv-graph', 'm7-nv-eigenschaft', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-nv-intervall', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
-    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7 + (_kurz in PKNEU2_M7), 'neu': PKNEU2_M7.get(_kurz, '') + PKNEU_M7, 'titel': 'Übung: ' + _titel,
+   ['m-sz-luecke', 'm7-sz-stetig', 'm7-sz-dichte', 'm7-pk-sz-bus', 'm7-pk-sz-1aus5', 'm7-pk-sz-2aus5', 'm7-pk-sz-dichte-t2']),
+  ('normalverteilung', 'Normalverteilung', 'Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen und symmetrischen Bereichen.',
+   ['m-nv-graph', 'm7-nv-eigenschaft', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-nv-intervall', 'm7-pk-nv-reaktion'])]:
+    PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7 + (_kurz in PKNEU2_M7) + (_kurz in PKNEU3_M7) + (_kurz in PKNEU4_M7), 'neu': PKNEU4_M7.get(_kurz, '') + PKNEU3_M7.get(_kurz, '') + PKNEU2_M7.get(_kurz, '') + PKNEU_M7, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
 # ---------------------------------------------------------------------------
 # Themengebiete im Kurs (Johannes, 2.1.2027): Am Abendgymnasium stehen Lernpfade und Aufgabenpakete unter wenigen gemeinsamen
 # Überschriften, in der Reihenfolge des Unterrichts („müssen nicht immer drei sein ... aber inhaltlich sinnvoll zusammengefasst“).
-# M7 wie im Unterricht: Integralrechnung bis zum bestimmten Integral, dann Normalverteilung, dann die Anwendungen.
+# M7: Integralrechnung hintereinander (Grundlagen, dann Anwendungen), die Normalverteilung zuletzt (Johannes 13:54).
 # Die feinen Themen (th) der Aufgaben bleiben für Aufgabenbank, Schularbeit, Lernstand und die Themenwahl beim Anlegen eines Kurses.
 # Module ohne Eintrag (M4, M5, M8) zeigen wie bisher die Kursthemen. Neue Lernpfade hier eintragen; ohne Eintrag gilt die
 # Gruppe, in der die anderen Lernpfade mit demselben Thema stehen. Ausgewertet in tools/kurs.js (lzGr), eingebaut von tools/build_mathe.py.
