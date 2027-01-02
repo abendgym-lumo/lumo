@@ -334,13 +334,17 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 
 [[Klick]]
 
+Steiler, denn für jeden Meter braucht man mehr Kraft. **Die Steigung der Geraden ist k.**
+
+[[Klick]]
+
 > **Federkraft (Hookesches Gesetz):**
 > [[Skizze ph-mb-feder]]
 > ~ F = k · x
 > | Zeichen | Bedeutung | Einheit |
 > | F | Kraft | N |
-> | k | Federkonstante: große Zahl, harte Feder | N/m |
-> | x | Verlängerung | m |
+> | k | Federkonstante = Steigung der Geraden | N/m |
+> | x | Verlängerung (Dehnung) | m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
