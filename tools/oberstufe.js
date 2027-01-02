@@ -26,7 +26,8 @@ const AHS_TH = { 'ph1-grundlagen': 'Grundlagen' };
 const ahsNr = k => LZFACH === 'Physik' && k && k.stufe === 'Klasse' && kSek(k) === 2 ? String(k.nr) : '';
 function ahsPlan(k) { const n = ahsNr(k); return n ? AHS_PLAN[n] || AHS_PLAN[n + (k.zweig === 'r' ? 'r' : 'g')] || null : null; }
 const ahsB = x => String(x?.vorlage || x?.id || '').replace(/^(v|pk)-/, '');
-const ahsK = x => klasseById(x?.klasse || defKl());
+/* Beim ersten Füllen eines neuen Kurses kennt defKl() den offenen Kurs noch nicht */
+const ahsK = x => klasseById(x?.klasse || window.LUMO_KURS || defKl());
 /* Platz im Plan: 0, 1, 2 … oder -1 */
 function ahsPos(x, k) { const p = ahsPlan(k); if (!p) return -1; const b = ahsB(x), i = p.n.indexOf(b); if (i >= 0) return i; const j = p.x.indexOf(b); return j < 0 ? -1 : 1000 + j; }
 function ahsTh(x) { return ahsPlan(ahsK(x)) ? AHS_TH[ahsB(x)] || '' : ''; }

@@ -66,7 +66,7 @@ T('Ein Ball verliert nichts', """**Ein Ball springt immer niedriger. Wohin geht 
 
 [[Klick]]
 
-| | Lageenergie ganz oben | Wärme | Summe |
+| | Lageenergie oben | Wärme | Summe |
 | am Anfang | 10 J | 0 J | 10 J |
 | nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |
 | nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |
@@ -142,7 +142,7 @@ Nur gut ein Fünftel ist Strom. Wer über die Energiewende redet, muss also auch
 
 Quelle: Statistik Austria, energetischer Endverbrauch 2024, gerundet.""")
 A('Übung 2', [
- tab('geraete', 'Ein Abend zu Hause', 'Berechne die Energie in kWh.', [['Gerät', 'Leistung', 'Zeit', 'Energie in kWh'], ['Backrohr', '2 kW', '1 h', '?2'], ['Fernseher', '0,1 kW', '3 h', '?0,3'], ['LED-Lampe', '0,01 kW', '5 h', '?0,05']], 'E = P · t, Leistung in kW, Zeit in h.', 'Backrohr 2 · 1 = 2 kWh, Fernseher 0,1 · 3 = 0,3 kWh, Lampe 0,01 · 5 = 0,05 kWh. Eine Stunde backen braucht so viel wie die Lampe in 200 Stunden.'),
+ tab('geraete', 'Ein Abend zu Hause', 'Berechne die Energie in kWh.', [['Gerät', 'Leistung', 'Zeit', 'E in kWh'], ['Backrohr', '2 kW', '1 h', '?2'], ['Fernseher', '0,1 kW', '3 h', '?0,3'], ['LED-Lampe', '0,01 kW', '5 h', '?0,05']], 'E = P · t, Leistung in kW, Zeit in h.', 'Backrohr 2 · 1 = 2 kWh, Fernseher 0,1 · 3 = 0,3 kWh, Lampe 0,01 · 5 = 0,05 kWh. Eine Stunde backen braucht so viel wie die Lampe in 200 Stunden.'),
  mc('wert', 'Gleich viel Energie, gleich viel wert?', 'Eine Badewanne mit lauwarmem Wasser enthält mehr Energie gegenüber kaltem Wasser als ein voller Laptopakku. Warum kann man damit trotzdem keinen Laptop betreiben?', ['Die Energie ist auf ungeordnete Bewegung vieler Teilchen verteilt und lässt sich nur zu einem winzigen Teil in elektrische umwandeln.', 'Wasser leitet den Strom zu schlecht.', 'Lauwarmes Wasser enthält in Wirklichkeit gar keine Energie.', 'Man müsste nur ein Ladekabel für Wasser erfinden.'], ['Um Leitfähigkeit geht es hier nicht, sondern um die Art der Energie.', 'Doch: Um es zu erwärmen, war sehr viel Energie nötig.', 'Die Grenze setzt die Physik, nicht die Technik: Wärme bei kleinem Temperaturunterschied ist entwertete Energie.'], 'Denk an geordnete und ungeordnete Bewegung.', 'Die Energie ist da, aber entwertet. Der Temperaturunterschied zur Umgebung ist klein, darum lässt sich fast nichts davon in elektrische Energie umwandeln.'),
 ])
 T('Stellung nehmen', """**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**
@@ -238,7 +238,7 @@ Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produ
 
 **Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit.""")
 A('Übung 1', [
- tab('arbeit', 'Kraft mal Weg', 'Ergänze die Tabelle.', [['', 'Kraft in N', 'Weg in m', 'Arbeit in J'], ['Regal schieben', '200', '2', '?400'], ['gegen die Wand drücken', '500', '0', '?0'], ['Schublade öffnen', '10', '?0,5', '5']], 'W = F · s', '200 · 2 = 400 J. Ohne Weg: 0 J. 5 : 10 = 0,5 m.', gen=[1, .01, .01]),
+ tab('arbeit', 'Kraft mal Weg', 'Ergänze die Tabelle.', [['', 'F in N', 's in m', 'W in J'], ['Regal schieben', '200', '2', '?400'], ['gegen die Wand drücken', '500', '0', '?0'], ['Schublade öffnen', '10', '?0,5', '5']], 'W = F · s', '200 · 2 = 400 J. Ohne Weg: 0 J. 5 : 10 = 0,5 m.', gen=[1, .01, .01]),
  mc('serpentine', 'Serpentinen', 'Warum führen Bergstraßen in Kehren hinauf und nicht gerade?', ['Der Weg ist länger, dafür braucht man weniger Kraft.', 'Man braucht insgesamt viel weniger Energie.', 'In den Kurven wird man schneller.', 'Kehren sind kürzer.'], ['Die Höhe ist dieselbe, also ist die Arbeit gegen die Schwerkraft gleich groß.', 'In Kurven muss man eher bremsen.', 'Sie sind viel länger.'], 'Denk an die Rampe.', 'Gleiche Höhe, gleiche Arbeit, aber kleinere Kraft auf längerem Weg.'),
 ])
 T('Gespeicherte Arbeit', """**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**
@@ -273,7 +273,7 @@ T('Ein Riegel für den Pöstlingberg', """**Lea (60 kg) geht von der Donau auf d
 
 Muskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.
 
-~ 4 · 39 kcal [[+]] ≈ 160 kcal
+~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal
 
 [[Klick]]
 
@@ -390,7 +390,7 @@ T('Wie gut ist ein Kraftwerk?', """**Ein Gaskraftwerk bekommt 100 J aus dem Gas.
 
 Ist die Solarzelle also schlecht? [[+]] Sonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂.""")
 A('Übung 1', [
- tab('eta', 'Kraftwerke vergleichen', 'Ergänze die Tabelle.', [['Kraftwerk', 'hinein', 'heraus', 'Wirkungsgrad in %'], ['Gas', '500 MJ', '300 MJ', '?60'], ['Wasser', '200 MJ', '180 MJ', '?90'], ['Kohle, Werte in MJ', '1000', '?400', '40']], 'Wirkungsgrad = heraus : hinein.', '300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.'),
+ tab('eta', 'Kraftwerke vergleichen', 'Ergänze die Tabelle.', [['Kraftwerk', 'hinein', 'heraus', 'η in %'], ['Gas', '500 MJ', '300 MJ', '?60'], ['Wasser', '200 MJ', '180 MJ', '?90'], ['Kohle, Werte in MJ', '1000', '?400', '40']], 'Wirkungsgrad = heraus : hinein.', '300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.'),
  mc('dreh', 'Der Außenseiter', 'Welches Kraftwerk kommt ohne Generator aus?', ['Photovoltaikanlage', 'Windpark', 'Gaskraftwerk', 'Gezeitenkraftwerk'], ['Im Windrad sitzt der Generator in der Gondel.', 'Dort treibt heißes Gas eine Turbine mit Generator.', 'Dort dreht strömendes Meerwasser eine Turbine.'], 'Wo dreht sich nichts?', 'In der Solarzelle setzt Licht direkt Elektronen in Bewegung.'),
 ])
 T('Ein Tag im Netz', """**Strom muss genau dann erzeugt werden, wenn ihn jemand braucht.** Deine Aufgabe: ein Sommertag ohne Gas. Stell Solarfläche, Wind und Pumpspeicher ein.
@@ -435,12 +435,12 @@ T('Strom auf Vorrat', """**Wie speichert man Strom für ein ganzes Dorf?**
 | Wasserstoff | [[+]] Monate, aber nur etwa ein Drittel kommt zurück |""")
 T('Fünf Fragen an jedes Kraftwerk', """**Welches Kraftwerk ist das beste?** So einfach geht es nicht. Man muss Kriterien abwägen.
 
-| | Klima | planbar? | Eingriff in die Natur |
-| Laufwasser | [[+]] gut | [[+]] ziemlich | [[+]] Fluss, Fische |
-| Wind | [[+]] gut | [[+]] nein | [[+]] Landschaft, Vögel |
+| | Klima | planbar? | Eingriff |
+| Laufwasser | [[+]] gut | [[+]] fast | [[+]] Fluss, Fische |
+| Wind | [[+]] gut | [[+]] nein | [[+]] Aussicht, Vögel |
 | Photovoltaik | [[+]] gut | [[+]] nein | [[+]] gering am Dach |
-| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Förderung, Lecks |
-| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfallrisiko |
+| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Bohren, Lecks |
+| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfälle |
 
 [[Klick]]
 
@@ -450,7 +450,7 @@ Dazu kommen **Kosten** und **Abhängigkeit**: Woher kommt der Brennstoff?
 
 **CO₂ je kWh, mit Bau und Brennstoff** (Weltklimarat, mittlere Werte): Kohle 820 g, Gas 490 g, Photovoltaik rund 45 g, Wasser 24 g, Kernkraft 12 g, Wind 11 g.""")
 A('Übung 2', [
- tab('netz', 'Mittag und Abend', 'In einer Gemeinde wird gemessen. Was muss der Speicher leisten? Laden positiv, Entladen negativ.', [['Uhrzeit', 'Erzeugung in MW', 'Bedarf in MW', 'Speicher in MW'], ['12 Uhr', '9', '5', '?4'], ['16 Uhr', '6', '6', '?0'], ['20 Uhr', '2', '7', '?-5']], 'Speicher = Erzeugung − Bedarf.', '9 − 5 = 4 MW laden, um 16 Uhr nichts, 2 − 7 = −5 MW: entladen.', gen=[.1, .1, .1], fe={2: [['5', 'Der Betrag stimmt, aber der Speicher gibt ab: Vorzeichen minus.']]}),
+ tab('netz', 'Mittag und Abend', 'In einer Gemeinde wird gemessen. Was muss der Speicher leisten? Laden positiv, Entladen negativ.', [['Zeit', 'erzeugt (MW)', 'Bedarf (MW)', 'Speicher (MW)'], ['12 Uhr', '9', '5', '?4'], ['16 Uhr', '6', '6', '?0'], ['20 Uhr', '2', '7', '?-5']], 'Speicher = Erzeugung − Bedarf.', '9 − 5 = 4 MW laden, um 16 Uhr nichts, 2 − 7 = −5 MW: entladen.', gen=[.1, .1, .1], fe={2: [['5', 'Der Betrag stimmt, aber der Speicher gibt ab: Vorzeichen minus.']]}),
  ein('krit', 'Pro oder kontra Windpark?', 'In deiner Gemeinde ist ein Windpark geplant. Sortiere die Sätze.', ['spricht dafür', 'spricht dagegen', 'kein Sachargument'], [['Er liefert Strom ohne CO₂ im Betrieb.', 'spricht dafür'], ['Er liefert auch im Winter, wenn die Sonne schwach ist.', 'spricht dafür'], ['Die Räder stören seltene Vögel.', 'spricht dagegen'], ['Bei Flaute braucht es Ersatz.', 'spricht dagegen'], ['Mein Onkel mag den Bürgermeister nicht.', 'kein Sachargument'], ['Alle vernünftigen Leute sind dafür.', 'kein Sachargument']], 'Ein Sachargument kann man überprüfen.', 'Dafür: kein CO₂, Winterstrom. Dagegen: Vögel, Flaute. Die anderen zwei sagen nichts über den Windpark.'),
 ])
 T('Stellung nehmen', """**Gemeinderatssitzung:** Am Fluss soll ein neues Kraftwerk gebaut werden. Es würde 3000 Haushalte versorgen. Dafür verschwindet ein Stück freie Fließstrecke.
@@ -480,7 +480,7 @@ PF('Kraftwerke und Stromversorgung', 'Woher Österreichs Strom kommt, warum Erze
 PK([
  zu('pk-kraft', 'Was treibt an?', 'Ordne jedem Kraftwerk seinen Antrieb zu.', [['Laufkraftwerk', 'Fluss'], ['Speicherkraftwerk', 'Wasser aus großer Höhe'], ['Biomassekraftwerk', 'Dampf aus der Holzfeuerung'], ['Geothermiekraftwerk', 'Dampf oder heißes Wasser aus der Erde']], 'Lies die Namen genau.', 'Laufkraftwerk: Fluss. Speicher: großer Höhenunterschied. Biomasse: Holzfeuer. Geothermie: Erdwärme.'),
  mc('pk-wind', 'Doppelter Wind', 'Die Leistung des Windes wächst mit der dritten Potenz der Geschwindigkeit. Wie viel mehr Leistung steckt in Wind mit 10 m/s als in Wind mit 5 m/s?', ['8-mal so viel', '2-mal so viel', '4-mal so viel', 'gleich viel'], ['So wäre es, wenn die Leistung mit v wachsen würde.', 'So wäre es bei v².', 'Mehr Wind bringt immer mehr Leistung, bis das Rad abschaltet.'], 'Zweimal so schnell: 2 · 2 · 2.', '2³ = 8. Darum sucht man windige Standorte und baut hohe Türme.'),
- tab('pk-dorf', 'Versorgung eines Dorfs', 'Ein Haushalt braucht im Jahr 4000 kWh.', [['', 'Strom im Jahr', 'versorgt Haushalte'], ['Kleinwasserkraftwerk', '2 000 000 kWh', '?500'], ['Windrad', '12 000 000 kWh', '?3000'], ['PV-Anlage am Dach', '8000 kWh', '?2']], 'Durch 4000 kWh teilen.', '500, 3000 und 2 Haushalte. Beim Dach kommt der Strom aber vor allem im Sommer.'),
+ tab('pk-dorf', 'Versorgung eines Dorfs', 'Ein Haushalt braucht im Jahr 4000 kWh.', [['', 'kWh im Jahr', 'Haushalte'], ['Kleinwasserkraftwerk', '2 Mio.', '?500'], ['Windrad', '12 Mio.', '?3000'], ['PV-Anlage am Dach', '8000', '?2']], 'Durch 4000 kWh teilen.', '500, 3000 und 2 Haushalte. Beim Dach kommt der Strom aber vor allem im Sommer.'),
  re('pk-pump', 'Pumpspeicher', 'Ein Pumpspeicher hat einen Wirkungsgrad von 80 %. Mittags werden {E} kWh hineingesteckt. Wie viel kommt abends zurück?', {'E': [500, 2000, 5000]}, 'E*0.8*3.6e6', 'J', '80 % von {E} kWh.', '0,8 · {E} kWh = {=ERG} kWh. Der Rest ist Wärme in Pumpe, Rohr und Turbine.', [['E*0.2*3.6e6', 'Das ist der Anteil, der verloren geht.'], ['E/0.8*3.6e6', 'Es kann nicht mehr herauskommen, als man hineinsteckt.']], ziel='kWh'),
  mc('pk-dunkel', 'Dunkelflaute', 'Im Jänner scheint eine Woche lang keine Sonne, und es ist windstill. Welche Lösung hilft am ehesten die ganze Woche?', ['Wasser aus großen Speicherseen, Gas oder Strom aus Nachbarländern', 'die Akkus der Haushalte', 'zusätzliche Solaranlagen', 'den Strom in den Hochspannungsleitungen verwenden'], ['Hausakkus reichen für einen Tag, nicht für eine Woche.', 'Ohne Sonne helfen auch viele Anlagen wenig.', 'Leitungen speichern keine Energie.'], 'Wie viele Stunden hat eine Woche, und welcher Speicher reicht so lang?', 'Große Speicherseen, regelbare Kraftwerke und der europäische Verbund überbrücken längere Flauten.'),
  mc('pk-kriterien', 'Was sagt die Zahl?', '„Solarzellen haben nur 22 % Wirkungsgrad, Kohlekraftwerke 40 %. Also ist Kohle besser.“ Was ist an dem Argument faul?', ['Wirkungsgrade sagen nichts über CO₂ und Brennstoff: Sonnenlicht ist gratis und geht nicht aus.', 'Die Zahlen stimmen nicht, Solarzellen schaffen 90 %.', 'Wirkungsgrade darf man nie vergleichen.', 'Nichts, das Argument ist vollständig.'], ['22 % ist ein realistischer Wert für heutige Module.', 'Man darf schon, aber man muss wissen, was verglichen wird.', 'Es lässt Klima, Brennstoff und Kosten weg.'], 'Was kostet das, was nicht genutzt wird?', 'Bei der Kohle bedeutet jeder ungenutzte Teil verbrannte Kohle und CO₂. Ungenutztes Sonnenlicht schadet niemandem.'),

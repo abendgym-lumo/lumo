@@ -21,11 +21,11 @@ T('Licht wird langsamer', """**Ein Auto fährt schräg von der Straße in den Sc
 
 [[Klick]]
 
-| Stoff | Lichtgeschwindigkeit | Brechzahl n |
-| Vakuum, Luft | 300 000 km/s | 1 |
-| Wasser | [[+]] 225 000 km/s | [[+]] 1,33 |
-| Glas | [[+]] 200 000 km/s | [[+]] 1,5 |
-| Diamant | [[+]] 125 000 km/s | [[+]] 2,4 |
+| Stoff | c in km/s | Brechzahl n |
+| Vakuum, Luft | 300 000 | 1 |
+| Wasser | [[+]] 225 000 | [[+]] 1,33 |
+| Glas | [[+]] 200 000 | [[+]] 1,5 |
+| Diamant | [[+]] 125 000 | [[+]] 2,4 |
 
 [[Klick]]
 

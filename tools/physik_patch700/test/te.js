@@ -4,10 +4,11 @@
 const { chromium } = require('playwright');
 const U='http://localhost:8765/';const RX=new RegExp(process.argv[2]||'^pu3-');const SHOT=process.argv[3]==='shot';
 const sess=JSON.stringify({name:'J L',email:'j.l@ahs.at',lehrkraft:true,kurse:[2,3,4].map(m=>({id:'KPU'+m,name:'Ph '+m+'A',fach:'Physik',modul:m,stufe:'Klasse',nr:String(m),sek:1,schulart:'ahs',label:'Klasse '+m+'A',l:'Schüler:innen',e:'Schüler:in',themen:[],archiviert:false,n:0})),ts:Date.now()});
+const OB=/po-/.test(process.argv[2]||'');const sessO=JSON.stringify({name:'J L',email:'j.l@ahs.at',lehrkraft:true,kurse:[{id:'KPO',name:'Ph 5A',fach:'Physik',modul:1,stufe:'Klasse',nr:'5',sek:2,schulart:'ahs',zweig:'r',label:'Klasse 5A',l:'Schüler:innen',e:'Schüler:in',themen:['Energie'],archiviert:false,n:0}],ts:Date.now()});
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1400,height:1000},deviceScaleFactor:1});await ctx.route('https://**',r=>r.abort());const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED/.test(m.text()))errs.push('console: '+m.text())});
- await p.addInitScript(s=>{localStorage.setItem('lumo.sitzung',s)},sess);
- await p.goto(U+'t_physik.html?kurs=KPU'+((process.argv[2]||'').match(/pu(\d)/)?.[1]||3)+'&tab=bank&v=999999999999');await w(1200);
+ await p.addInitScript(s=>{localStorage.setItem('lumo.sitzung',s)},OB?sessO:sess);
+ await p.goto(U+'t_physik.html?kurs='+(OB?'KPO':'KPU'+((process.argv[2]||'').match(/pu(\d)/)?.[1]||3))+'&tab=bank&v=999999999999');await w(1200);
  await p.evaluate(()=>{window.tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};window.tbSoll=(c,I)=>{c=String(c);const m=c.match(/^\?T:(\w{1,3}):(.*)$/);return m?(/{/.test(m[2])?tplRaw(m[2].split('§')[0],I?.vals||{},{}):m[2].split('§')[0]):tplRaw(c.slice(1).split('§')[0],I?.vals||{},{})}});
  const ids=await p.evaluate(rx=>BANK.filter(t=>new RegExp(rx).test(t.id)).map(t=>t.id),RX.source);
  console.log('Aufgaben:',ids.length);

@@ -56,7 +56,7 @@ Ein Mensch mit feuchten Händen hat rund 1000 Ω. Er berührt 230 V.
 
 > Gefährlich ist der **Strom** durch den Körper. Er ist umso größer, je höher die **Spannung** und je kleiner der **Widerstand** ist. Nässe macht den Widerstand klein.""")
 A('Übung 1', [
- tab('koerper', 'Trocken oder nass', 'Jemand berührt eine Spannungsquelle. Ergänze den Strom.', [['Spannung', 'Widerstand', 'Strom in mA'], ['5 V', '5000 Ω', '?1'], ['230 V', '10 000 Ω', '?23'], ['230 V', '1000 Ω', '?230']], 'I = U : R, dann mal 1000 für mA.', '5 : 5000 = 0,001 A = 1 mA. 230 : 10 000 = 23 mA. 230 : 1000 = 230 mA.', fe={0: [['0,001', 'Das sind Ampere. 1 A = 1000 mA.']]}),
+ tab('koerper', 'Trocken oder nass', 'Jemand berührt eine Spannungsquelle. Ergänze den Strom.', [['Spannung', 'Widerstand', 'Strom in mA'], ['5 V', '5000 Ω', '?1'], ['230 V', '10 000 Ω', '?23'], ['230 V', '1000 Ω', '?230']], 'I = U : R, dann mal 1000 für mA.', '5 : 5000 = 0,001 A = 1 mA. 230 : 10 000 = 23 mA. 230 : 1000 = 230 mA.'),
  mc('badezimmer', 'Im Badezimmer', 'Warum sind elektrische Geräte neben der Badewanne besonders gefährlich?', ['Nasse Haut hat einen kleinen Widerstand, und das Wasser verbindet den Körper gut mit der Erde.', 'Im Bad ist die Spannung höher.', 'Wasser lädt sich von selbst auf.', 'Warme Luft leitet den Strom.'], ['Auch im Bad sind es 230 V.', 'Wasser ist keine Spannungsquelle.', 'Luft ist ein sehr guter Isolator.'], 'Was ändert sich am Widerstand?', 'Kleiner Widerstand heißt großer Strom. Darum gibt es im Bad strenge Abstände für Steckdosen.'),
 ])
 T('Drei Schutzengel', """**Was passiert, wenn in der Waschmaschine ein Draht das Gehäuse berührt?**
@@ -67,12 +67,12 @@ T('Drei Schutzengel', """**Was passiert, wenn in der Waschmaschine ein Draht das
 
 | Schutz | reagiert auf | schützt |
 | Schutzleiter | [[+]] Draht berührt das Gehäuse | [[+]] Strom fließt durch den Draht, nicht durch dich |
-| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet in Sekundenbruchteilen ab |
-| Leitungsschutzschalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Überhitzen |
+| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet blitzschnell ab |
+| LS-Schalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Überhitzen |
 
 [[Klick]]
 
-> Der **Leitungsschutzschalter** schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI.""")
+> Der **LS-Schalter** (Leitungsschutzschalter) schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI.""")
 T('Zu viel auf einmal', """**Wasserkocher, Heizstrahler und Föhn an einem Verteiler. Was passiert?**
 
 [[Animation pusicher]]
@@ -263,7 +263,7 @@ A('Selbsttest', [
 PF('Induktionsherd, kabelloses Laden und RFID', 'Wie Energie ohne Draht durch ein Magnetfeld geht: im Topfboden, im Handy und in der Bankomatkarte.')
 PK([
  mc('pk-magnet', 'Test im Geschäft', 'Wie prüfst du im Geschäft am schnellsten, ob ein Topf für Induktion geeignet ist?', ['Ich halte einen kleinen Magneten an den Boden.', 'Ich schaue, ob er glänzt.', 'Ich klopfe darauf.', 'Ich wiege ihn.'], ['Auch Aluminium glänzt.', 'Der Klang verrät das nicht zuverlässig.', 'Das Gewicht sagt nichts über Magnetismus.'], 'Eisen ist magnetisch.', 'Hält der Magnet, ist genug Eisen im Boden.'),
- tab('pk-kochen', 'Ein Liter Wasser', 'Zum Kochen braucht 1 Liter Wasser rund 0,1 kWh im Wasser. Ergänze, was der Herd aufnimmt.', [['Herd', 'Wirkungsgrad', 'nimmt auf in kWh'], ['Gasherd', '40 %', '?0,25'], ['Induktionsherd', '80 %', '?0,125']], '0,1 : 0,4 und 0,1 : 0,8.', '0,25 kWh und 0,125 kWh. Induktion braucht hier nur halb so viel.', gen=[.005, .003]),
+ tab('pk-kochen', 'Ein Liter Wasser', 'Zum Kochen braucht 1 Liter Wasser rund 0,1 kWh im Wasser. Ergänze, was der Herd aufnimmt.', [['Herd', 'Wirkungsgrad', 'braucht in kWh'], ['Gasherd', '40 %', '?0,25'], ['Induktionsherd', '80 %', '?0,125']], '0,1 : 0,4 und 0,1 : 0,8.', '0,25 kWh und 0,125 kWh. Induktion braucht hier nur halb so viel.', gen=[.005, .003]),
  mc('pk-dreh', 'Schneller wechseln', 'Ein Induktionsherd arbeitet mit rund 20 000 bis 50 000 Hz statt mit 50 Hz. Welchen Vorteil hat das?', ['Das Feld ändert sich viel schneller, die induzierte Spannung im Topf wird größer.', 'Man spart die Spule.', 'Der Topf wird leichter.', 'Man hört dann Musik.'], ['Ohne Spule kein Feld.', 'Die Masse ändert sich nicht.', 'Über 20 000 Hz hört man nichts, das ist ein weiterer Vorteil.'], 'Je schneller die Änderung …', 'Schnellere Änderung, größere Spannung, stärkere Wirbelströme. Außerdem hört man das Brummen nicht.'),
  lue('pk-rfid', 'Die Karte an der Kassa', 'Das Lesegerät erzeugt ein {{wechselndes Magnetfeld|Licht|Geräusch}}. In der Spule der Karte entsteht eine {{Spannung|Batterie|Bremskraft}}. Damit arbeitet der {{Chip|Magnetstreifen|Kassazettel}}. Eine Batterie braucht die Karte {{nicht|dringend|nur im Winter}}.', 'Induktion.', 'Magnetfeld, Spannung, Chip, keine Batterie.'),
  mc('pk-reich', 'Absichtlich kurz', 'Warum ist es gut, dass NFC nur wenige Zentimeter weit reicht?', ['So kann kaum jemand unbemerkt aus der Ferne meine Karte auslesen.', 'Weil das Feld sonst giftig wäre.', 'Weil die Karte sonst schmilzt.', 'Weil Funk weiter als 4 cm unmöglich ist.'], ['Die Felder sind sehr schwach.', 'Dafür ist die Energie viel zu klein.', 'WLAN reicht viel weiter.'], 'Denk an Sicherheit beim Bezahlen.', 'Die kurze Reichweite ist ein einfacher Schutz. Zusätzlich sind die Daten verschlüsselt.'),

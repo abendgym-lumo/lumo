@@ -57,7 +57,7 @@ Beim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunde
 | natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |
 | CT vom Bauch | [[+]] 10 mSv |
 
-~ [[10 | 0,02]] [[+]] = 500
+~ Anzahl = [[10 | 0,02]] [[+]] = 500
 
 Ein Bauch-CT hat also so viel Dosis wie [[+]] 500 Lungenröntgen.""")
 A('Übung 1', [
@@ -80,7 +80,7 @@ T('Strahler im Körper', """**Ein Tumor braucht viel Zucker. Wie kann man ihn da
 
 Fluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?
 
-~ [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]
+~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]
 
 Warum nimmt man keinen Stoff mit 30 Jahren? [[+]] Er würde noch strahlen, wenn die Untersuchung längst vorbei ist.""")
 T('Heilen mit Strahlung', """**Strahlung schädigt Zellen. Wie kann man damit heilen?** Vergleiche die Strahlen.
@@ -256,7 +256,7 @@ A('Selbsttest', [
 ])
 PF('Quarks, Antimaterie und das CERN', 'Protonen aus Quarks bauen, Antimaterie verstehen, den größten Beschleuniger der Welt besuchen und fragen, was das bringt.')
 PK([
- ein('pk-bau', 'Elementar oder zusammengesetzt?', 'Was ist nach heutigem Wissen unteilbar?', ['elementar', 'zusammengesetzt'], [['Elektron', 'elementar'], ['Proton', 'zusammengesetzt'], ['Quark', 'elementar'], ['Neutron', 'zusammengesetzt'], ['Neutrino', 'elementar'], ['Atomkern', 'zusammengesetzt']], 'Besteht es aus Quarks?', 'Elektron, Quark, Neutrino: elementar. Proton, Neutron, Kern: zusammengesetzt.'),
+ ein('pk-bau', 'Elementar oder zusammengesetzt?', 'Was ist nach heutigem Wissen unteilbar?', ['elementar', 'aus Quarks'], [['Elektron', 'elementar'], ['Proton', 'aus Quarks'], ['Quark', 'elementar'], ['Neutron', 'aus Quarks'], ['Neutrino', 'elementar'], ['Atomkern', 'aus Quarks']], 'Besteht es aus Quarks?', 'Elektron, Quark, Neutrino: elementar. Proton, Neutron, Kern: aus Quarks.'),
  tab('pk-zaehl', 'Quarks zählen', 'Wie viele u- und d-Quarks stecken im Kern?', [['Kern', 'u-Quarks', 'd-Quarks'], ['Wasserstoff (1 p)', '?2', '?1'], ['Helium-4 (2 p, 2 n)', '?6', '?6'], ['Lithium-7 (3 p, 4 n)', '?10', '?11']], 'p = uud, n = udd.', '1 p: 2 u, 1 d. 2 p + 2 n: 4 + 2 = 6 u, 2 + 4 = 6 d. 3 p + 4 n: 6 + 4 = 10 u, 3 + 8 = 11 d.', gen=[.01] * 6),
  mc('pk-rund', 'Immer schneller?', 'Ein Proton im LHC hat schon 99,999 % der Lichtgeschwindigkeit. Man führt ihm noch viel Energie zu. Was passiert?', ['Es wird kaum schneller, aber seine Energie wächst weiter.', 'Es wird doppelt so schnell.', 'Es wird langsamer.', 'Es nimmt keine Energie mehr auf.'], ['c ist die Grenze.', 'Zugeführte Energie bremst nicht.', 'Doch, sonst könnte man keine schweren Teilchen erzeugen.'], 'Denk an Einstein.', 'Nahe an c steckt neue Energie kaum mehr im Tempo. Darum spricht man von Energie, nicht von Geschwindigkeit.'),
  mc('pk-spur', 'Spur im Magnetfeld', 'Im Detektor krümmt sich die Spur eines Elektrons im Magnetfeld nach links. Was macht ein Positron mit gleicher Geschwindigkeit?', ['Es krümmt sich gleich stark nach rechts.', 'Es krümmt sich nach links.', 'Es fliegt geradeaus.', 'Es bleibt stehen.'], ['Die Ladung ist entgegengesetzt.', 'Nur neutrale Teilchen fliegen gerade.', 'Das Feld ändert nur die Richtung.'], 'Lorentzkraft und Ladung.', 'So hat Carl Anderson 1932 das Positron entdeckt.'),
@@ -280,11 +280,11 @@ T('Drei Familien', """**Was ist das Muster in der Tabelle?**
 
 [[Klick]]
 
-| | 1. Familie | 2. Familie | 3. Familie |
+| Familie | 1. | 2. | 3. |
 | Quark, +2/3 | up | charm | top |
 | Quark, −1/3 | down | strange | bottom |
-| geladenes Lepton | Elektron | Myon | Tau |
-| Neutrino | [[+]] Elektron-Neutrino | [[+]] Myon-Neutrino | [[+]] Tau-Neutrino |
+| Lepton, −1 | Elektron | Myon | Tau |
+| Neutrino, 0 | [[+]] ν_e | [[+]] ν_μ | [[+]] ν_τ |
 
 [[Klick]]
 
@@ -301,7 +301,7 @@ T('Kräfte durch Austausch', """**Zwei Kinder auf Skateboards werfen einander ei
 
 In der Teilchenphysik übertragen **Austauschteilchen** die Kräfte:
 
-| Wechselwirkung | Austauschteilchen | Beispiel |
+| Kraft | Teilchen | Beispiel |
 | stark | Gluon | [[+]] hält Quarks und Kerne zusammen |
 | elektromagnetisch | Photon | [[+]] Atome, Licht, Chemie |
 | schwach | W und Z | [[+]] Betazerfall, Fusion in der Sonne |
@@ -441,7 +441,7 @@ T('Den Film zurückspulen', """**Wenn heute alles auseinanderläuft, war früher
 
 Eine Galaxie ist 1 Million Lichtjahre entfernt und läuft mit 21 km/s davon. Licht braucht für diese Strecke 1 Million Jahre, es ist aber viel schneller:
 
-~ [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000
+~ Verhältnis = [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000
 
 Die Galaxie brauchte also 14 000-mal so lang wie das Licht:
 
@@ -573,10 +573,10 @@ Für Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusamme
 
 [[Klick]]
 
-| Anwendung | Idee | Stand |
-| Quantenkryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |
-| Quantencomputer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, noch fehleranfällig |
-| Quantensensoren | [[+]] extrem genaue Uhren und Magnetfeldmesser | [[+]] teils schon im Einsatz |
+| Quanten- | Idee | Stand |
+| -kryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |
+| -computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |
+| -sensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |
 
 [[Klick]]
 
@@ -592,7 +592,7 @@ T('Die Sonne auf die Erde holen', """**Dezember 2022, Kalifornien: Erstmals lief
 
 Wie viel Prozent des Stroms kamen zurück?
 
-~ [[3 | 300]] [[+]] = 0,01 = 1 %
+~ Anteil = [[3 | 300]] [[+]] = 0,01 [[+]] = 1 %
 
 [[Klick]]
 

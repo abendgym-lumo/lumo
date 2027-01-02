@@ -19,7 +19,7 @@ T('Zahlen mit vielen Nullen', """**Die Erde ist 150 000 000 000 m von der Sonne 
 
 [[Klick]]
 
-~ 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m
+~ s = 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m
 
 Man verschiebt das Komma um 11 Stellen.
 
@@ -99,7 +99,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 
 **Rückblick:** Ein Haar hat 10⁻⁴ m, ein Atom 10⁻¹⁰ m.
 
-~ 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶
+~ Anzahl = 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶
 
 C ist richtig: rund eine Million Atome.""")
 A('Selbsttest', [
@@ -175,7 +175,7 @@ Wie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?
 > | m | Masse | kg |
 > | ΔT | Temperaturänderung | °C oder K |""")
 A('Übung 1', [
- tab('waermen', 'Wie viel Energie?', 'Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.', [['', 'm in kg', 'ΔT in °C', 'Q in J'], ['Teewasser', '1', '80', '?320000'], ['Babybad', '20', '25', '?2000000'], ['Wärmflasche', '2', '?40', '320 000']], 'Q = c · m · ΔT', '4000 · 1 · 80 = 320 000 J; 4000 · 20 · 25 = 2 000 000 J; 320 000 : 8000 = 40 °C.'),
+ tab('waermen', 'Wie viel Energie?', 'Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.', [['', 'm in kg', 'ΔT in °C', 'Q in kJ'], ['Teewasser', '1', '80', '?320'], ['Babybad', '20', '25', '?2000'], ['Wärmflasche', '2', '?40', '320']], 'Q = c · m · ΔT', '4000 · 1 · 80 = 320 000 J = 320 kJ; 4000 · 20 · 25 = 2 000 000 J = 2000 kJ; 320 000 : 8000 = 40 °C.'),
  mc('see', 'Milder Herbst', 'Am Attersee ist der Herbst milder als im Umland. Warum?', ['Der See hat im Sommer viel Energie gespeichert und gibt sie langsam ab.', 'Im See ist es immer 20 °C.', 'Wasser erzeugt Wärme, wenn es kalt wird.', 'Am See scheint die Sonne länger.'], ['Er kühlt auch ab, nur sehr langsam.', 'Energie entsteht nicht, sie war gespeichert.', 'Die Sonnenscheindauer ist fast gleich.'], 'Wasser hat eine große Wärmekapazität.', 'Große Masse, große Wärmekapazität: ein riesiger Wärmespeicher.'),
 ])
 T('Wenn Wärme nicht wärmer macht', """**Der Herd läuft auf voller Stufe, das Eiswasser bleibt bei 0 °C. Wohin geht die Energie?**
@@ -202,7 +202,7 @@ T('Zwei Wege, ein Gas zu erwärmen', """**Beim Aufpumpen wird die Fahrradpumpe h
 
 [[Klick]]
 
-| | Wärme Q | Arbeit W | innere Energie U |
+| | Wärme | Arbeit | innere Energie |
 | heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |
 | schnell zusammendrücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |
 | heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |

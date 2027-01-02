@@ -12,7 +12,9 @@ Schein|experten Logik|fehler Verschwörungs|mythen Unerfüll|bare Rosinen|picken
 Halb|leiter Durch|lass|richtung Sperr|richtung Basis|strom Kollek|torstrom Mikro|controller Beleuch|tung Bewegungs|melder Feuchtig|keits|sensor Größen|ordnung Milch|straße Atom|kern Sonnen|system Wärme|kapazität Volumens|arbeit
 Kühl|schrank Wärme|pumpe Wärme|kraft|maschine Total|reflexion Brech|zahl Brechungs|winkel Einfalls|winkel Glas|faser Schwer|punkt Hebel|arm Dreh|achse Kraft|arm Last|arm
 Röntgen|bild Compu|ter|tomo|grafie Szinti|gramm Strahlen|therapie Ultra|schall Magnet|resonanz Kontrast|mittel Halbwerts|zeit Teil|chen Anti|teilchen Neu|trino Elektro|magne|tische Gravi|tation Wechsel|wirkung Hinter|grund|strahlung Galaxien|flucht
-Entfer|nung Flucht|geschwin|dig|keit Gravitations|welle Quanten|computer Exo|planet Supra|leitung Ionen|strahlen Linear|beschleu|niger"""
+Entfer|nung Flucht|geschwin|dig|keit Gravitations|welle Quanten|computer Exo|planet Supra|leitung Ionen|strahlen Linear|beschleu|niger
+Lage|energie Auf|prall Stark|regen Foto|voltaik Photo|voltaik Einfluss Landschaft Austausch|teilchen Wechsel|wirkung Quanten|krypto|grafie Quanten|sensoren Kleinwasser|kraftwerk Erzeu|gung Licht|geschwin|dig|keit Arbeits|weise Wirkungs|grad
+Leitungs|schutz|schalter Schutz|leiter Temperatur|änderung Auto|batterie Schwanger|schaft Magnet|feld elektro|magne|tisch Elektron-Neutrino zusammen|drücken ausdehnen Durch|messer Induktions|herd Batterie Wider|stand Gleich|strom Ein|schalten Schwell|spannung Gleich|richter Vor|wider|stand ge|trennten Über|hitzen Lauf|wasser"""
 for w in _TR.split():
     _TW.setdefault(w.replace('|', ''), w.replace('|', '\u00ad'))
 
@@ -61,7 +63,7 @@ class BauO:
     def tab(self, k, ti, text, rows, hint, lsg, gen=None, fe=None, **d):
         """rows wie tab; '?5' = Feld. gen: Toleranzen, sonst 2 % des Werts"""
         z = [float(c[1:].replace(',', '.').replace('−', '-')) for r in rows for c in r if str(c).startswith('?')]
-        return self._a(k + '-tab', ti, text, hint, lsg, typ='tabelle', tab=[[c if str(c).startswith('?') else _einh(str(c)) for c in r] for r in rows],
+        return self._a(k + '-tab', ti, text, hint, lsg, typ='tabelle', tab=[[c if str(c).startswith('?') else re.sub(r'[A-Za-zÄÖÜäöüß]{9,}', lambda m: _TW.get(m.group(0), m.group(0)), _einh(str(c))) for c in r] for r in rows],
                        gen=gen or [max(round(abs(x) * .02, 6), 1e-6) for x in z], fol={}, fe={str(a): b for a, b in (fe or {}).items()}, **d)
 
     def zu(self, k, ti, text, paare, hint, lsg, **d):

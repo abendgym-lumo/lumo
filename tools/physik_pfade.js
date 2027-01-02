@@ -9305,7 +9305,7 @@
    {
     "typ": "text",
     "titel": "Wo steckt Energie?",
-    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lageenergie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Wärme) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
+    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lage­energie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Wärme) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
    },
    {
     "typ": "text",
@@ -9315,7 +9315,7 @@
    {
     "typ": "text",
     "titel": "Ein Ball verliert nichts",
-    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lageenergie ganz oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
+    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lage­energie oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
    },
    {
     "typ": "aufgaben",
@@ -9403,12 +9403,12 @@
    {
     "typ": "text",
     "titel": "Gespeicherte Arbeit",
-    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lageenergie | J |\n> | m · g | Gewichts­kraft | N |\n> | h | Höhe | m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
+    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lage­energie | J |\n> | m · g | Gewichts­kraft | N |\n> | h | Höhe | m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
    },
    {
     "typ": "text",
     "titel": "Ein Riegel für den Pöstlingberg",
-    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.\n\n~ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
+    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.\n\n~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
    },
    {
     "typ": "aufgaben",
@@ -9426,7 +9426,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lageenergie | E = m · g · h |\n> | Einheit | 1 N · 1 m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
+    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lage­energie | E = m · g · h |\n> | Einheit | 1 N · 1 m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",
@@ -9477,12 +9477,12 @@
    {
     "typ": "text",
     "titel": "Strom auf Vorrat",
-    "text": "**Wie speichert man Strom für ein ganzes Dorf?**\n\n[[Klick]]\n\n[[Bild po-pumpspeicher]]\n\n**Pumpspeicherkraftwerk:** Bei Überschuss pumpt man Wasser hinauf. Bei Bedarf lässt man es durch die Turbine hinunter.\n\n[[Klick]]\n\n**Zahlenbeispiel:** 100 kWh gehen in die Pumpe.\n\n| | kWh |\n| hinein | 100 |\n| Wasser oben (Lageenergie) | [[+]] 90 |\n| zurück ins Netz | [[+]] 80 |\n\n~ η = [[80 kWh | 100 kWh]] [[+]] = 80 %\n\n[[Klick]]\n\n| Speicher | gut für |\n| Akku | [[+]] Sekunden bis Stunden |\n| Pump­speicher | [[+]] Stunden bis Tage |\n| Speicher­see in den Alpen | [[+]] Monate (Schmelzwasser für den Winter) |\n| Wasser­stoff | [[+]] Monate, aber nur etwa ein Drittel kommt zurück |"
+    "text": "**Wie speichert man Strom für ein ganzes Dorf?**\n\n[[Klick]]\n\n[[Bild po-pumpspeicher]]\n\n**Pumpspeicherkraftwerk:** Bei Überschuss pumpt man Wasser hinauf. Bei Bedarf lässt man es durch die Turbine hinunter.\n\n[[Klick]]\n\n**Zahlenbeispiel:** 100 kWh gehen in die Pumpe.\n\n| | kWh |\n| hinein | 100 |\n| Wasser oben (Lage­energie) | [[+]] 90 |\n| zurück ins Netz | [[+]] 80 |\n\n~ η = [[80 kWh | 100 kWh]] [[+]] = 80 %\n\n[[Klick]]\n\n| Speicher | gut für |\n| Akku | [[+]] Sekunden bis Stunden |\n| Pump­speicher | [[+]] Stunden bis Tage |\n| Speicher­see in den Alpen | [[+]] Monate (Schmelzwasser für den Winter) |\n| Wasser­stoff | [[+]] Monate, aber nur etwa ein Drittel kommt zurück |"
    },
    {
     "typ": "text",
     "titel": "Fünf Fragen an jedes Kraftwerk",
-    "text": "**Welches Kraftwerk ist das beste?** So einfach geht es nicht. Man muss Kriterien abwägen.\n\n| | Klima | planbar? | Eingriff in die Natur |\n| Laufwasser | [[+]] gut | [[+]] ziemlich | [[+]] Fluss, Fische |\n| Wind | [[+]] gut | [[+]] nein | [[+]] Landschaft, Vögel |\n| Photo­voltaik | [[+]] gut | [[+]] nein | [[+]] gering am Dach |\n| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Förderung, Lecks |\n| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfallrisiko |\n\n[[Klick]]\n\nDazu kommen **Kosten** und **Abhängigkeit**: Woher kommt der Brennstoff?\n\n[[Klick]]\n\n**CO₂ je kWh, mit Bau und Brennstoff** (Weltklimarat, mittlere Werte): Kohle 820 g, Gas 490 g, Photovoltaik rund 45 g, Wasser 24 g, Kernkraft 12 g, Wind 11 g."
+    "text": "**Welches Kraftwerk ist das beste?** So einfach geht es nicht. Man muss Kriterien abwägen.\n\n| | Klima | planbar? | Eingriff |\n| Lauf­wasser | [[+]] gut | [[+]] fast | [[+]] Fluss, Fische |\n| Wind | [[+]] gut | [[+]] nein | [[+]] Aussicht, Vögel |\n| Photo­voltaik | [[+]] gut | [[+]] nein | [[+]] gering am Dach |\n| Erdgas | [[+]] schlecht | [[+]] ja | [[+]] Bohren, Lecks |\n| Kernkraft | [[+]] gut | [[+]] ja | [[+]] Atommüll, Unfälle |\n\n[[Klick]]\n\nDazu kommen **Kosten** und **Abhängigkeit**: Woher kommt der Brennstoff?\n\n[[Klick]]\n\n**CO₂ je kWh, mit Bau und Brennstoff** (Weltklimarat, mittlere Werte): Kohle 820 g, Gas 490 g, Photovoltaik rund 45 g, Wasser 24 g, Kernkraft 12 g, Wind 11 g."
    },
    {
     "typ": "aufgaben",
@@ -9528,7 +9528,7 @@
    {
     "typ": "text",
     "titel": "Was das Modul macht",
-    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleichstrom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
+    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleich­strom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
    },
    {
     "typ": "text",
@@ -9575,7 +9575,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Solarzelle | Licht macht Elektronen frei, Gleichstrom |\n> | bester Winkel | Licht trifft senkrecht auf |\n> | messen | mehrmals, Mittel­wert ± größte Abweichung |\n> | Modell | vereinfacht, wird an Messungen geprüft |\n> | Daumenregel | 1 kW bringt rund 1000 kWh im Jahr |\n\n**Rückblick:** B gewinnt im ganzen Jahr. Wann wäre C besser?\n\n[[Klick]]\n\nIm Winter: Die Sonne steht tief, und Schnee bleibt nicht liegen."
+    "text": "> | | Merke |\n> | Solarzelle | Licht macht Elektronen frei, Gleich­strom |\n> | bester Winkel | Licht trifft senkrecht auf |\n> | messen | mehrmals, Mittel­wert ± größte Abweichung |\n> | Modell | vereinfacht, wird an Messungen geprüft |\n> | Daumenregel | 1 kW bringt rund 1000 kWh im Jahr |\n\n**Rückblick:** B gewinnt im ganzen Jahr. Wann wäre C besser?\n\n[[Klick]]\n\nIm Winter: Die Sonne steht tief, und Schnee bleibt nicht liegen."
    },
    {
     "typ": "aufgaben",
@@ -9816,7 +9816,7 @@
    {
     "typ": "text",
     "titel": "Löschen oder ausweichen?",
-    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Starkregen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
+    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Stark­regen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
    },
    {
     "typ": "text",
@@ -9913,7 +9913,7 @@
    {
     "typ": "text",
     "titel": "Drei Schutzengel",
-    "text": "**Was passiert, wenn in der Waschmaschine ein Draht das Gehäuse berührt?**\n\n[[Animation pufi]]\n\n[[Klick]]\n\n| Schutz | reagiert auf | schützt |\n| Schutz­leiter | [[+]] Draht berührt das Gehäuse | [[+]] Strom fließt durch den Draht, nicht durch dich |\n| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet in Sekundenbruchteilen ab |\n| Leitungs­schutz­schalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Überhitzen |\n\n[[Klick]]\n\n> Der **Leitungsschutzschalter** schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI."
+    "text": "**Was passiert, wenn in der Waschmaschine ein Draht das Gehäuse berührt?**\n\n[[Animation pufi]]\n\n[[Klick]]\n\n| Schutz | reagiert auf | schützt |\n| Schutz­leiter | [[+]] Draht berührt das Gehäuse | [[+]] Strom fließt durch den Draht, nicht durch dich |\n| FI-Schalter | [[+]] mehr als 30 mA fehlen beim Rückweg | [[+]] Menschen, schaltet blitzschnell ab |\n| LS-Schalter | [[+]] mehr als 13 A oder 16 A | [[+]] die Leitung vor dem Über­hitzen |\n\n[[Klick]]\n\n> Der **LS-Schalter** (Leitungsschutzschalter) schützt das **Haus**, der **FI** schützt den **Menschen**. Drück zweimal im Jahr die Prüftaste am FI."
    },
    {
     "typ": "text",
@@ -10038,7 +10038,7 @@
    {
     "typ": "text",
     "titel": "Zwei Platten speichern",
-    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| | |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleichstrom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
+    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| | |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleich­strom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
    },
    {
     "typ": "text",
@@ -10074,7 +10074,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleichstrom | sperrt auf Dauer | lässt ihn durch |\n> | Einschalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | Farad (F) | Henry (H) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
+    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleich­strom | sperrt auf Dauer | lässt ihn durch |\n> | Ein­schalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | Farad (F) | Henry (H) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
    },
    {
     "typ": "aufgaben",
@@ -10102,7 +10102,7 @@
    {
     "typ": "text",
     "titel": "Die Einbahnstraße",
-    "text": "**Ab welcher Spannung leuchtet die LED?** Dreh die Spannung langsam auf, dann dreh die Batterie um.\n\n[[Animation podiode]]\n\n[[Klick]]\n\n| | fließt Strom? |\n| Batterie falsch herum | [[+]] nein |\n| richtig herum, 1 V | [[+]] nein |\n| richtig herum, 3 V (rote LED) | [[+]] ja, sie leuchtet |\n\n[[Klick]]\n\n> Eine **Diode** lässt Strom nur in **einer** Richtung durch, und erst ab einer **Schwellspannung**. Im Schaltzeichen zeigt das Dreieck die erlaubte Richtung.\n\n[[Klick]]\n\n| Bauteil | Schwellspannung |\n| Silizium-Diode | rund 0,7 V |\n| rote LED | rund 1,8 V |\n| blaue, weiße LED | rund 3 V |"
+    "text": "**Ab welcher Spannung leuchtet die LED?** Dreh die Spannung langsam auf, dann dreh die Batterie um.\n\n[[Animation podiode]]\n\n[[Klick]]\n\n| | fließt Strom? |\n| Batterie falsch herum | [[+]] nein |\n| richtig herum, 1 V | [[+]] nein |\n| richtig herum, 3 V (rote LED) | [[+]] ja, sie leuchtet |\n\n[[Klick]]\n\n> Eine **Diode** lässt Strom nur in **einer** Richtung durch, und erst ab einer **Schwellspannung**. Im Schaltzeichen zeigt das Dreieck die erlaubte Richtung.\n\n[[Klick]]\n\n| Bauteil | Schwell­spannung |\n| Silizium-Diode | rund 0,7 V |\n| rote LED | rund 1,8 V |\n| blaue, weiße LED | rund 3 V |"
    },
    {
     "typ": "text",
@@ -10143,7 +10143,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Diode | Strom nur in eine Richtung |\n> | Schwellspannung | Silizium 0,7 V, rote LED rund 1,8 V, blaue rund 3 V |\n> | LED | Diode, die Licht abgibt |\n> | Vorwiderstand | begrenzt den Strom |\n> | Gleichrichter | macht aus Wechselspannung Gleichspannung |\n\n**Rückblick:** B ist richtig. Warum ist C bei einer Taschenlampe fast immer falsch?\n\n[[Klick]]\n\nKleine Spannungen in Sperrrichtung hält die LED aus. Erst bei hohen Spannungen wird sie zerstört."
+    "text": "> | | Merke |\n> | Diode | Strom nur in eine Richtung |\n> | Schwell­spannung | Silizium 0,7 V, rote LED rund 1,8 V, blaue rund 3 V |\n> | LED | Diode, die Licht abgibt |\n> | Vor­wider­stand | begrenzt den Strom |\n> | Gleich­richter | macht aus Wechselspannung Gleichspannung |\n\n**Rückblick:** B ist richtig. Warum ist C bei einer Taschenlampe fast immer falsch?\n\n[[Klick]]\n\nKleine Spannungen in Sperrrichtung hält die LED aus. Erst bei hohen Spannungen wird sie zerstört."
    },
    {
     "typ": "aufgaben",
@@ -10309,7 +10309,7 @@
    {
     "typ": "text",
     "titel": "Zahlen mit vielen Nullen",
-    "text": "**Die Erde ist 150 000 000 000 m von der Sonne entfernt. Wie schreibt man das so, dass man sich nicht verzählt?**\n\n[[Klick]]\n\n~ 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m\n\nMan verschiebt das Komma um 11 Stellen.\n\n[[Klick]]\n\n| Zahl | als Zehnerpotenz | Vorsilbe |\n| 1 000 000 | 10⁶ | [[+]] Mega |\n| 1000 | 10³ | [[+]] Kilo |\n| 0,001 | [[+]] 10⁻³ | [[+]] Milli |\n| 0,000 001 | [[+]] 10⁻⁶ | [[+]] Mikro |\n| 0,000 000 001 | [[+]] 10⁻⁹ | [[+]] Nano |\n\n[[Klick]]\n\n> Die **Größenordnung** ist die nächstliegende Zehnerpotenz. Zwei Dinge unterscheiden sich um **eine** Größenordnung, wenn das eine rund **zehnmal** so groß ist."
+    "text": "**Die Erde ist 150 000 000 000 m von der Sonne entfernt. Wie schreibt man das so, dass man sich nicht verzählt?**\n\n[[Klick]]\n\n~ s = 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m\n\nMan verschiebt das Komma um 11 Stellen.\n\n[[Klick]]\n\n| Zahl | als Zehnerpotenz | Vorsilbe |\n| 1 000 000 | 10⁶ | [[+]] Mega |\n| 1000 | 10³ | [[+]] Kilo |\n| 0,001 | [[+]] 10⁻³ | [[+]] Milli |\n| 0,000 001 | [[+]] 10⁻⁶ | [[+]] Mikro |\n| 0,000 000 001 | [[+]] 10⁻⁹ | [[+]] Nano |\n\n[[Klick]]\n\n> Die **Größenordnung** ist die nächstliegende Zehnerpotenz. Zwei Dinge unterscheiden sich um **eine** Größenordnung, wenn das eine rund **zehnmal** so groß ist."
    },
    {
     "typ": "text",
@@ -10345,7 +10345,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Größen­ordnung | die nächstliegende Zehnerpotenz |\n> | Atom | 10⁻¹⁰ m |\n> | Atomkern | rund 10⁻¹⁵ bis 10⁻¹⁴ m, zehntausendmal kleiner oder mehr |\n> | Erde, Sonne | 10⁷ m, 10⁹ m |\n> | Fermi-Frage | zerlegen, schätzen, multiplizieren |\n\n**Rückblick:** Ein Haar hat 10⁻⁴ m, ein Atom 10⁻¹⁰ m.\n\n~ 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶\n\nC ist richtig: rund eine Million Atome."
+    "text": "> | | Merke |\n> | Größen­ordnung | die nächstliegende Zehnerpotenz |\n> | Atom | 10⁻¹⁰ m |\n> | Atomkern | rund 10⁻¹⁵ bis 10⁻¹⁴ m, zehntausendmal kleiner oder mehr |\n> | Erde, Sonne | 10⁷ m, 10⁹ m |\n> | Fermi-Frage | zerlegen, schätzen, multiplizieren |\n\n**Rückblick:** Ein Haar hat 10⁻⁴ m, ein Atom 10⁻¹⁰ m.\n\n~ Anzahl = 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶\n\nC ist richtig: rund eine Million Atome."
    },
    {
     "typ": "aufgaben",
@@ -10378,7 +10378,7 @@
    {
     "typ": "text",
     "titel": "Wasser ist träge",
-    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | J |\n> | c | spezifische Wärme­kapazität | J/(kg · °C) |\n> | m | Masse | kg |\n> | ΔT | Temperaturänderung | °C oder K |"
+    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | J |\n> | c | spezifische Wärme­kapazität | J/(kg · °C) |\n> | m | Masse | kg |\n> | ΔT | Temperatur­änderung | °C oder K |"
    },
    {
     "typ": "aufgaben",
@@ -10396,7 +10396,7 @@
    {
     "typ": "text",
     "titel": "Zwei Wege, ein Gas zu erwärmen",
-    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme Q | Arbeit W | innere Energie U |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammendrücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.\n> ~ ΔU = Q + W\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
+    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme | Arbeit | innere Energie |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammen­drücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.\n> ~ ΔU = Q + W\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
    },
    {
     "typ": "aufgaben",
@@ -10506,7 +10506,7 @@
    {
     "typ": "text",
     "titel": "Licht wird langsamer",
-    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n[[Klick]]\n\n| Stoff | Licht­geschwin­digkeit | Brechzahl n |\n| Vakuum, Luft | 300 000 km/s | 1 |\n| Wasser | [[+]] 225 000 km/s | [[+]] 1,33 |\n| Glas | [[+]] 200 000 km/s | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 km/s | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n[[Klick]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
    },
    {
     "typ": "text",
@@ -10713,7 +10713,7 @@
    {
     "typ": "text",
     "titel": "Scheibe für Scheibe",
-    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\n~ [[10 | 0,02]] [[+]] = 500\n\nEin Bauch-CT hat also so viel Dosis wie\n\n[[Klick]]\n\n500 Lungenröntgen."
+    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\n~ Anzahl = [[10 | 0,02]] [[+]] = 500\n\nEin Bauch-CT hat also so viel Dosis wie\n\n[[Klick]]\n\n500 Lungenröntgen."
    },
    {
     "typ": "aufgaben",
@@ -10726,7 +10726,7 @@
    {
     "typ": "text",
     "titel": "Strahler im Körper",
-    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| PET (Positronen-Emissions-Tomografie) | |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
+    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| PET (Positronen-Emissions-Tomografie) | |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
    },
    {
     "typ": "text",
@@ -10736,7 +10736,7 @@
    {
     "typ": "text",
     "titel": "Bilder ohne ionisierende Strahlung",
-    "text": "**Babys im Bauch röntgt man nicht. Was macht man stattdessen?**\n\n| Methode | arbeitet mit | gut für |\n| Ultra­schall | [[+]] Echo von Schallwellen | [[+]] Schwangerschaft, Herz, Organe |\n| MRT | [[+]] starkes Magnet­feld und Radio­wellen | [[+]] Gehirn, Gelenke, Weichteile |\n\n[[Klick]]\n\nBeim **MRT** richten sich Wasserstoffkerne im Magnetfeld aus. Radiowellen stoßen sie an, und sie senden ein Signal zurück.\n\n[[Klick]]\n\nKeine ionisierende Strahlung. Dafür muss alles Eisen draußen bleiben, und es ist laut."
+    "text": "**Babys im Bauch röntgt man nicht. Was macht man stattdessen?**\n\n| Methode | arbeitet mit | gut für |\n| Ultra­schall | [[+]] Echo von Schallwellen | [[+]] Schwanger­schaft, Herz, Organe |\n| MRT | [[+]] starkes Magnet­feld und Radio­wellen | [[+]] Gehirn, Gelenke, Weichteile |\n\n[[Klick]]\n\nBeim **MRT** richten sich Wasserstoffkerne im Magnetfeld aus. Radiowellen stoßen sie an, und sie senden ein Signal zurück.\n\n[[Klick]]\n\nKeine ionisierende Strahlung. Dafür muss alles Eisen draußen bleiben, und es ist laut."
    },
    {
     "typ": "aufgaben",
@@ -10851,12 +10851,12 @@
    {
     "typ": "text",
     "titel": "Drei Familien",
-    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| | 1. Familie | 2. Familie | 3. Familie |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| geladenes Lepton | Elektron | Myon | Tau |\n| Neutrino | [[+]] Elektron-Neutrino | [[+]] Myon-Neutrino | [[+]] Tau-Neutrino |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
+    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| Familie | 1. | 2. | 3. |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| Lepton, −1 | Elektron | Myon | Tau |\n| Neutrino, 0 | [[+]] ν_e | [[+]] ν_μ | [[+]] ν_τ |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
    },
    {
     "typ": "text",
     "titel": "Kräfte durch Austausch",
-    "text": "**Zwei Kinder auf Skateboards werfen einander einen schweren Ball zu. Was passiert?**\n\n[[Klick]]\n\nSie rollen auseinander. Der Ball überträgt eine Kraft.\n\n[[Klick]]\n\nIn der Teilchenphysik übertragen **Austauschteilchen** die Kräfte:\n\n| Wechsel­wirkung | Austauschteilchen | Beispiel |\n| stark | Gluon | [[+]] hält Quarks und Kerne zusammen |\n| elektro­magnetisch | Photon | [[+]] Atome, Licht, Chemie |\n| schwach | W und Z | [[+]] Betazerfall, Fusion in der Sonne |\n| Gravi­tation | (Graviton, nie gefunden) | [[+]] Planeten, Galaxien |\n\n[[Klick]]\n\nDer Ballvergleich erklärt Abstoßung. Was erklärt er schlecht?\n\n[[Klick]]\n\nDie Anziehung. Jedes Bild hat Grenzen."
+    "text": "**Zwei Kinder auf Skateboards werfen einander einen schweren Ball zu. Was passiert?**\n\n[[Klick]]\n\nSie rollen auseinander. Der Ball überträgt eine Kraft.\n\n[[Klick]]\n\nIn der Teilchenphysik übertragen **Austauschteilchen** die Kräfte:\n\n| Kraft | Teilchen | Beispiel |\n| stark | Gluon | [[+]] hält Quarks und Kerne zusammen |\n| elektro­magnetisch | Photon | [[+]] Atome, Licht, Chemie |\n| schwach | W und Z | [[+]] Betazerfall, Fusion in der Sonne |\n| Gravi­tation | (Graviton, nie gefunden) | [[+]] Planeten, Galaxien |\n\n[[Klick]]\n\nDer Ballvergleich erklärt Abstoßung. Was erklärt er schlecht?\n\n[[Klick]]\n\nDie Anziehung. Jedes Bild hat Grenzen."
    },
    {
     "typ": "aufgaben",
@@ -10938,7 +10938,7 @@
    {
     "typ": "text",
     "titel": "Den Film zurückspulen",
-    "text": "**Wenn heute alles auseinanderläuft, war früher alles näher beisammen. Wann war der Anfang?**\n\n[[Klick]]\n\nEine Galaxie ist 1 Million Lichtjahre entfernt und läuft mit 21 km/s davon. Licht braucht für diese Strecke 1 Million Jahre, es ist aber viel schneller:\n\n~ [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000\n\nDie Galaxie brauchte also 14 000-mal so lang wie das Licht:\n\n~ t ≈ 14 000 · 1 Mio. Jahre [[+]] = 14 Milliarden Jahre\n\n[[Klick]]\n\nGenaue Messungen ergeben **13,8 Milliarden Jahre**. So einfach gerechnet passt es erstaunlich gut.\n\n[[Klick]]\n\nDie Ausdehnung war nicht immer gleich schnell, die Effekte gleichen sich zufällig fast aus."
+    "text": "**Wenn heute alles auseinanderläuft, war früher alles näher beisammen. Wann war der Anfang?**\n\n[[Klick]]\n\nEine Galaxie ist 1 Million Lichtjahre entfernt und läuft mit 21 km/s davon. Licht braucht für diese Strecke 1 Million Jahre, es ist aber viel schneller:\n\n~ Verhältnis = [[300 000 km/s | 21 km/s]] [[+]] ≈ 14 000\n\nDie Galaxie brauchte also 14 000-mal so lang wie das Licht:\n\n~ t ≈ 14 000 · 1 Mio. Jahre [[+]] = 14 Milliarden Jahre\n\n[[Klick]]\n\nGenaue Messungen ergeben **13,8 Milliarden Jahre**. So einfach gerechnet passt es erstaunlich gut.\n\n[[Klick]]\n\nDie Ausdehnung war nicht immer gleich schnell, die Effekte gleichen sich zufällig fast aus."
    },
    {
     "typ": "text",
@@ -11012,12 +11012,12 @@
    {
     "typ": "text",
     "titel": "Quanten aus Österreich",
-    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Anwendung | Idee | Stand |\n| Quantenkryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| Quanten­computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, noch fehleranfällig |\n| Quantensensoren | [[+]] extrem genaue Uhren und Magnetfeldmesser | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
+    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Quanten- | Idee | Stand |\n| -kryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| -computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |\n| -sensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
    },
    {
     "typ": "text",
     "titel": "Die Sonne auf die Erde holen",
-    "text": "**Dezember 2022, Kalifornien: Erstmals lieferte eine Kernfusion mehr Energie, als die Laser hineingesteckt hatten. Problem gelöst?**\n\n| | Energie |\n| Laserlicht auf die Kapsel | 2 MJ |\n| durch Fusion frei geworden | [[+]] 3 MJ |\n| Strom für die Laser | [[+]] rund 300 MJ |\n\n[[Klick]]\n\nWie viel Prozent des Stroms kamen zurück?\n\n~ [[3 | 300]] [[+]] = 0,01 = 1 %\n\n[[Klick]]\n\nBeide Aussagen sind richtig: „Durchbruch!“ und „Noch weit vom Kraftwerk entfernt.“ Welche würdest du als Schlagzeile nehmen, und warum?"
+    "text": "**Dezember 2022, Kalifornien: Erstmals lieferte eine Kernfusion mehr Energie, als die Laser hineingesteckt hatten. Problem gelöst?**\n\n| | Energie |\n| Laserlicht auf die Kapsel | 2 MJ |\n| durch Fusion frei geworden | [[+]] 3 MJ |\n| Strom für die Laser | [[+]] rund 300 MJ |\n\n[[Klick]]\n\nWie viel Prozent des Stroms kamen zurück?\n\n~ Anteil = [[3 | 300]] [[+]] = 0,01 [[+]] = 1 %\n\n[[Klick]]\n\nBeide Aussagen sind richtig: „Durchbruch!“ und „Noch weit vom Kraftwerk entfernt.“ Welche würdest du als Schlagzeile nehmen, und warum?"
    },
    {
     "typ": "aufgaben",

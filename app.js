@@ -141,7 +141,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202701021555";   // Version gegen den Seiten-Cache
+  var WV = "202701021830";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -775,7 +775,7 @@
         h("label", { class: "block" }, h("span", { text: "Zweig" }), auswahl(ZWEIGE, s.zweig, function (v) {
           s.zweig = v; s.themen = standardThemen(s.fach, s.modul, sa, s.zweig); themenZeichnen();
         }, "Zweig")),
-        h("p", { class: "muted small", style: "margin:4px 0 0", text: "Im Realgymnasium gibt es mehr Physikstunden und mehr Lehrstoff. Die zusätzlichen Lernpfade sind dort von Anfang an dabei, im Gymnasium stehen sie zum Einblenden bereit." }));
+        h("p", { class: "muted small", style: "margin:4px 0 14px", text: "Im Realgymnasium gibt es mehr Physikstunden und mehr Lehrstoff. Die zusätzlichen Lernpfade sind dort von Anfang an dabei, im Gymnasium stehen sie zum Einblenden bereit." }));
     }
     var modulSel = h("span"), varSel = h("span");
     function varZeichnen() {
