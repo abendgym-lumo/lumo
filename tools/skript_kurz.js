@@ -148,6 +148,8 @@ const SK_FOTO = {
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
   trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
+  trxflaeche: { k: [], ms: 600, neben: true, t: 'Bei α = 40° ist A ≈ 7,71 cm².' },
+  trxkos: { k: [], ms: 600, neben: true, t: 'Bei α = 60° ist a² = 49, also kleiner als b² + c² = 89.' },
   trkran: { k: [], ms: 600, neben: true, t: 'Bei α = 150° ist die Spitze 5 m über und 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, neben: true, t: 'Die Gerade y = 0,5 schneidet den Einheitskreis bei 30° und bei 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },

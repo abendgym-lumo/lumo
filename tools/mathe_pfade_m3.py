@@ -2360,7 +2360,7 @@ PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer,
 # ---------------------------------------------------------------------------
 # 8  Trigonometrie 2: Anwendungen in Ebene und Raum (AG 4.1), Johannes 27.12.2026, 11:31
 #    (Katalog: einfache Kontexte in der Ebene und im Raum, kein Sinus-/Cosinussatz). Ideen aus seiner Stoffliste M3
-#    (Berechnungen in rechtwinkeligen Dreiecken: ebene Figuren, Körper, Vermessung; trigonometrische Flächenformel) und
+#    (Berechnungen in rechtwinkeligen Dreiecken: ebene Figuren, Körper, Vermessung; trigonometrische Flächenformel, seit 2.1.2027 im Extra-Lernpfad 10) und
 #    seinen Schularbeiten (Winkel zwischen Rechteck-Diagonalen, Quader- und Würfeldiagonalen). Eigene Kontexte, Bilder und Zahlen.
 #    Roter Faden: Kirchturm anpeilen (Animation trturm), Körper zum Drehen (Animation trraum). Farben wie in Lernpfad 7.
 # ---------------------------------------------------------------------------
@@ -2483,43 +2483,7 @@ Das Dreieck ABM ist gleichschenkelig, also liegt auch bei B der Winkel α. Der W
 
 ~ φ = 180° − 134,76° = 45,24°""")
 
-T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**
-
-[[Klick]]
-
-[[Bild tr2-grund]]
-
-Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:
-
-~ sin 52° = [[h | 40]] | · 40
-~ h = 40 · sin 52° ≈ 31,52
-
-[[Klick]]
-
-~ A = [[65 · 31,52 | 2]] ≈ 1024
-
-Das Grundstück ist etwa 1024 m² groß.""")
-
-T('Allgemein: Flächeninhalt eines Dreiecks', """**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**
-
-[[Klick]]
-
-[[Bild tr2-hoehe]]
-
-~ sin α = [[h | b]] | · b
-~ h = b · sin α
-
-Das setzt du in die Flächenformel ein:
-
-~ A = [[c · h | 2]] = [[c · b · sin α | 2]]
-
-[[Klick]]
-
-> **Trigonometrische Flächenformel**
-> ~ A = [[b · c · sin α | 2]]
-> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2.""")
-
-A('Übung 2: Ebene Figuren', ['m3-tr4-giebel', 'm3-tr4-tv', 'm3-tr4-flaeche', 'm3-tr4-buch', 'm3-tr4-parallelogramm'])
+A('Übung 2: Ebene Figuren', ['m3-tr4-giebel', 'm3-tr4-tv', 'm3-tr4-formel'])
 
 T('Rechtwinkelige Dreiecke im Quader', """Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**
 
@@ -2573,17 +2537,16 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr2-ueberblick]]
 | Rechteck | zwei Seiten und die Diagonale |
 | Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |
 
-> **Formeln**
+> **Steigung**
 > ~ k = tan α
-> ~ A = [[b · c · sin α | 2]]
 
 **Typische Fehler:** Den Tiefenwinkel ins Dreieck einzeichnen. Er liegt zwischen der Waagrechten und der Blickrichtung, also außerhalb. Beim gleichschenkeligen Dreieck mit der ganzen Basis statt mit der halben rechnen. Die Höhe des Messgeräts vergessen.""")
 
 A('Selbsttest', ['m3-tr-st2-ballon', 'm3-tr-st2-formel', 'm3-tr-st2-zeltdach'])
-PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
+PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Die trigonometrische Flächenformel steht jetzt im Extra-Lernpfad „Flächenformel, Sinussatz und Cosinussatz“. Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
               'titel': 'Trigonometrie: Anwendungen in Ebene und Raum',
               'beschr': 'Ein Kirchturm wird angepeilt: Höhen- und Tiefenwinkel, Steigung in Prozent und Steigungswinkel, gleichschenkelige Dreiecke und Rechteck-Diagonalen, '
-                        'Höhe und Flächeninhalt A = ½ · b · c · sin α, Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 50 Minuten.',
+                        'Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2772,6 +2735,360 @@ PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, we
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 10  Extra: Flächenformel, Sinussatz und Cosinussatz, Johannes 2.1.2027, 13:17 („wird ein Abendgym Extra Lernpfad oder? So wie Kreis.“)
+#     Zusatzstoff am Abendgymnasium, nicht im Maturakatalog. Die Flächenformel stand bis dahin in Lernpfad 8.
+#     Roter Faden: Slackline über eine Schlucht (Sinussatz), Hütte, See und Parkplatz (Cosinussatz), Felswand. Eigene Kontexte, Bilder und Zahlen.
+#     Farben: Seite und gegenüberliegender Winkel gleich (a rot, b blau, c violett). Bilder und Animationen: patch700.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lena will eine Slackline über eine Schlucht spannen, vom Baum A zum Baum C auf der anderen Seite. Direkt messen kann sie diese Strecke nicht. Auf ihrer Seite misst sie 30 m von A bis zu einem Punkt B, dazu die Winkel 70° bei A und 60° bei B. **Reicht ihr 35 m langes Band von A bis C?**
+
+[[Bild trx-schlucht]]
+
+[[Klick]]
+
+Das Dreieck ABC hat keinen rechten Winkel. Ankathete, Gegenkathete und Hypotenuse gibt es hier also nicht.
+
+Du lernst jetzt drei Formeln, die in **jedem** Dreieck gelten: die trigonometrische Flächenformel, den Sinussatz und den Cosinussatz. Alle drei entstehen mit demselben Trick: Eine Höhe teilt das Dreieck in zwei rechtwinkelige Dreiecke.
+
+[[Klick]]
+
+> **Bezeichnungen im Dreieck**
+> [[Bild mb-trx-namen]]
+> Jede Seite liegt dem Winkel mit dem passenden Buchstaben gegenüber: a gegenüber von α, b gegenüber von β, c gegenüber von γ.""")
+
+T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**
+
+[[Klick]]
+
+[[Bild tr2-grund]]
+
+Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:
+
+~ sin 52° = [[h | 40]] | · 40
+~ h = 40 · sin 52° ≈ 31,52
+
+[[Klick]]
+
+~ A = [[65 · 31,52 | 2]] ≈ 1024
+
+Das Grundstück ist etwa 1024 m² groß.""")
+
+T('Allgemein: Flächeninhalt eines Dreiecks', """**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**
+
+[[Klick]]
+
+[[Bild tr2-hoehe]]
+
+~ sin α = [[h | b]] | · b
+~ h = b · sin α
+
+Das setzt du in die Flächenformel ein:
+
+~ A = [[c · h | 2]] = [[c · b · sin α | 2]]
+
+[[Klick]]
+
+> **Trigonometrische Flächenformel**
+> ~ A = [[b · c · sin α | 2]]
+> ~ A = [[a · c · sin β | 2]]
+> ~ A = [[a · b · sin γ | 2]]
+> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2.""")
+
+T('Stumpfer Winkel', """Zwei Seiten eines Dreiecks sind 6 cm und 4 cm lang. **Bei welchem Winkel dazwischen ist der Flächeninhalt am größten?**
+
+[[Klick]]
+
+[[Animation trxflaeche]]
+
+Am größten ist er bei 90°, denn sin 90° = 1:
+
+~ A = [[6 · 4 · 1 | 2]] = 12
+
+[[Klick]]
+
+**Gilt die Formel auch bei einem stumpfen Winkel?** Die Höhe liegt dann außerhalb des Dreiecks:
+
+[[Klick]]
+
+[[Bild tr3-stumpf]]
+
+~ h = b · sin(180° − γ)
+~ h = b · sin γ
+
+Denn sin(180° − γ) = sin γ, das kennst du vom Einheitskreis. Die Flächenformel gilt also für jeden Winkel im Dreieck.""")
+
+A('Übung 1: Flächeninhalt', ['m3-tr4-flaeche', 'm3-tr4-buch', 'm3-tr7-flaeche'])
+
+T('Zurück zur Schlucht', """Lena kennt c = 30 m, α = 70° und β = 60°. **Wie lang ist die Strecke b von A nach C?**
+
+[[Klick]]
+
+Der dritte Winkel ergibt sich aus der Winkelsumme:
+
+~ γ = 180° − 70° − 60° = 50°
+
+[[Klick]]
+
+[[Bild trx-sinhoehe]]
+
+Die Höhe h von A auf die Seite BC teilt das Dreieck. Im Dreieck ABF ist h die Gegenkathete von 60°:
+
+~ sin 60° = [[h | 30]] | · 30
+~ h = 30 · sin 60° ≈ 25,98
+
+[[Klick]]
+
+Im Dreieck AFC ist h die Gegenkathete von 50°:
+
+~ sin 50° = [[25,98 | b]] | · b
+~ b · sin 50° = 25,98 | : sin 50°
+~ b = [[25,98 | sin 50°]] ≈ 33,9
+
+Die Strecke ist etwa 33,9 m lang. Das 35 m lange Band reicht.""")
+
+T('Allgemein: Der Sinussatz', """Den Flächeninhalt eines Dreiecks kannst du mit α oder mit β berechnen. **Was folgt, wenn du beide Formeln gleichsetzt?**
+
+[[Klick]]
+
+~ [[b · c · sin α | 2]] = [[a · c · sin β | 2]] | · 2
+~ b · c · sin α = a · c · sin β | : c
+~ b · sin α = a · sin β | : sin α
+~ b = [[a · sin β | sin α]] | : sin β
+~ [[b | sin β]] = [[a | sin α]]
+
+Mit γ geht es genauso.
+
+[[Klick]]
+
+> **Sinussatz**
+> [[Bild mb-trx-namen]]
+> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]
+> In Worten: Dividierst du eine Seite durch den Sinus des Winkels gegenüber, kommt bei allen drei Seiten dasselbe heraus.
+
+[[Klick]]
+
+Lenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:
+
+~ [[b | sin 60°]] = [[30 | sin 50°]] | · sin 60°
+~ b = [[30 · sin 60° | sin 50°]] ≈ 33,9
+
+**Mit Technologie:** Stell zuerst auf Grad um. GeoGebra (CAS): Löse(b/sin(60°)=30/sin(50°), b). TI-Nspire: solve(b/sin(60)=30/sin(50),b).""")
+
+T('Winkel mit dem Sinussatz', """In einem Dreieck sind a = 6 cm, b = 8 cm und α = 40°. **Wie groß ist β?**
+
+[[Klick]]
+
+Steht der gesuchte Winkel im Zähler, ist das Umformen leichter. Du darfst auf beiden Seiten den Kehrwert nehmen:
+
+~ [[sin β | 8]] = [[sin 40° | 6]] | · 8
+~ sin β = [[8 · sin 40° | 6]] ≈ 0,857
+~ β₁ = sin⁻¹(0,857) ≈ 59,0°
+
+[[Klick]]
+
+Der Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:
+
+~ β₂ = 180° − 59,0° = 121,0°
+
+**Passt β₂ auch in das Dreieck?**
+
+[[Klick]]
+
+[[Bild trx-zwei]]
+
+Ja, denn 40° + 121° = 161° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.
+
+[[Klick]]
+
+> **Winkel mit dem Sinussatz**
+> Der Rechner liefert nur den spitzen Winkel β₁. Prüfe auch β₂ = 180° − β₁.
+> Ist α + β₂ kleiner als 180°, gibt es zwei Dreiecke, sonst nur eines.
+> Liegt der bekannte Winkel der **längeren** der beiden Seiten gegenüber, gibt es immer nur ein Dreieck.""")
+
+A('Übung 2: Sinussatz', ['m3-trx1-seite', 'm3-trx1-buch', 'm3-trx1-winkel'])
+
+T('Zwei Seiten und der Winkel dazwischen', """Von einer Hütte A führen zwei gerade Forststraßen weg: eine 5 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**
+
+[[Bild trx-huette]]
+
+[[Klick]]
+
+Der Sinussatz hilft hier nicht: Zu keiner bekannten Seite kennst du den Winkel gegenüber. Wieder teilt eine Höhe das Dreieck:
+
+[[Bild trx-koshoehe]]
+
+**Links**, im Dreieck AFC, berechnest du x und h²:
+
+~ cos 60° = [[x | 5]] | · 5
+~ x = 5 · cos 60° = 2,5
+
+~ h² = 5² − 2,5² = 18,75
+
+[[Klick]]
+
+**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 2,5 = 5,5:
+
+~ a² = 18,75 + 5,5²
+~ a² = 49 | √
+~ a = 7
+
+Vom Parkplatz zum See sind es 7 km.""")
+
+T('Allgemein: Der Cosinussatz', """**Wie berechnest du a allgemein aus b, c und α?**
+
+[[Klick]]
+
+[[Bild trx-kosallg]]
+
+~ links: x = b · cos α
+~ links: h² = b² − x²
+~ rechts: a² = h² + (c − x)²
+
+[[Klick]]
+
+Setz h² ein und löse die Klammer auf:
+
+~ a² = b² − x² + (c − x)²
+~ a² = b² − x² + c² − 2 · c · x + x²
+~ a² = b² + c² − 2 · c · x
+
+[[Klick]]
+
+Jetzt noch x = b · cos α einsetzen:
+
+~ a² = b² + c² − 2 · b · c · cos α
+
+[[Klick]]
+
+> **Cosinussatz**
+> [[Bild mb-trx-kos]]
+> ~ a² = b² + c² − 2 · b · c · cos α
+> ~ b² = a² + c² − 2 · a · c · cos β
+> ~ c² = a² + b² − 2 · a · b · cos γ
+> In Worten: Addiere die Quadrate von zwei Seiten und subtrahiere ihr doppeltes Produkt mal dem Cosinus des Winkels dazwischen. Das ergibt das Quadrat der dritten Seite.
+
+[[Klick]]
+
+Bei der Hütte:
+
+~ a² = 5² + 8² − 2 · 5 · 8 · cos 60°
+~ a² = 25 + 64 − 40 = 49""")
+
+T('Cosinussatz und Satz des Pythagoras', """**Was wird aus dem Cosinussatz, wenn α = 90° ist?**
+
+[[Klick]]
+
+[[Animation trxkos]]
+
+Wegen cos 90° = 0 fällt der letzte Teil weg. Übrig bleibt der Satz des Pythagoras:
+
+~ a² = b² + c²
+
+[[Klick]]
+
+| Winkel α | [[+]] cos α | [[++]] Vergleich |
+| spitz | positiv | a² < b² + c² |
+| 90° | 0 | a² = b² + c² |
+| stumpf | negativ | a² > b² + c² |
+
+[[Klick]]
+
+Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks, und x = b · cos α ist negativ. Die Formel gilt auch dann.""")
+
+T('Winkel aus drei Seiten', """Ein Dreieck hat die Seiten 3 cm, 5 cm und 7 cm. **Wie groß ist der größte Winkel?**
+
+[[Klick]]
+
+[[Bild trx-drei]]
+
+Der größte Winkel liegt der längsten Seite gegenüber. Also ist a = 7, und α liegt zwischen 3 und 5:
+
+~ 7² = 3² + 5² − 2 · 3 · 5 · cos α
+~ 49 = 34 − 30 · cos α | − 34
+~ 15 = −30 · cos α | : (−30)
+~ cos α = −0,5
+~ α = cos⁻¹(−0,5) = 120°
+
+[[Klick]]
+
+Zwischen 0° und 180° gehört zu jedem Cosinuswert genau ein Winkel. Anders als beim Sinussatz gibt es hier also keine zweite Lösung.
+
+[[Klick]]
+
+> **Winkel mit dem Cosinussatz**
+> ~ cos α = [[b² + c² − a² | 2 · b · c]]""")
+
+A('Übung 3: Cosinussatz', ['m3-trx2-seite', 'm3-trx2-buch', 'm3-trx2-winkel'])
+
+T('Welcher Satz passt?', """**Woran erkennst du, ob du mit dem Sinussatz oder mit dem Cosinussatz beginnst?**
+
+[[Klick]]
+
+[[Bild trx-faelle]]
+
+| gegeben | [[+]] Ansatz |
+| eine Seite und zwei Winkel | dritten Winkel berechnen, dann Sinussatz |
+| zwei Seiten und der Winkel gegenüber von einer der beiden | Sinussatz, auf zwei Lösungen achten |
+| zwei Seiten und der Winkel dazwischen | Cosinussatz |
+| drei Seiten | Cosinussatz, nach dem Winkel auflösen |
+
+[[Klick]]
+
+> **Sinussatz oder Cosinussatz?**
+> Kennst du zwei Winkel, berechne zuerst den dritten.
+> Kennst du eine Seite **und** den Winkel gegenüber, nimm den Sinussatz. Sonst nimm den Cosinussatz.""")
+
+T('Höhe einer Felswand', """Zum Fuß einer Felswand kommt man nicht hin, davor liegt ein Bach. Vom Punkt A aus sieht man die Kante T unter dem Höhenwinkel 50°, vom Punkt B, 40 m weiter hinten, unter 30°. **Wie hoch ist die Felswand?**
+
+[[Bild trx-fels]]
+
+[[Klick]]
+
+**1. Winkel im Dreieck BAT:** Bei A liegt der Nebenwinkel von 50°.
+
+~ bei A: 180° − 50° = 130°
+~ bei T: 180° − 130° − 30° = 20°
+
+[[Klick]]
+
+**2. Sinussatz im Dreieck BAT:** Der Strecke AT liegen 30° gegenüber, den 40 m liegen 20° gegenüber.
+
+~ [[AT | sin 30°]] = [[40 | sin 20°]] | · sin 30°
+~ AT = [[40 · sin 30° | sin 20°]] ≈ 58,48
+
+[[Klick]]
+
+**3. Rechtwinkeliges Dreieck:** AT ist die Hypotenuse, h die Gegenkathete von 50°.
+
+~ sin 50° = [[h | 58,48]] | · 58,48
+~ h = 58,48 · sin 50° ≈ 44,8
+
+Die Felswand ist etwa 44,8 m hoch.""")
+
+A('Übung 4: Vermessung', ['m3-trx3-zuord', 'm3-trx3-ballon'])
+
+T('Das Wichtigste auf einen Blick', """> **Formeln für jedes Dreieck**
+> [[Bild mb-trx-namen]]
+> ~ A = [[b · c · sin α | 2]]
+> ~ [[a | sin α]] = [[b | sin β]] = [[c | sin γ]]
+> ~ a² = b² + c² − 2 · b · c · cos α
+
+| Formel | Idee der Herleitung |
+| Flächenformel | h = b · sin α in A = [[c · h | 2]] einsetzen |
+| Sinussatz | zwei Flächenformeln gleichsetzen |
+| Cosinussatz | Höhe einzeichnen, zweimal Satz des Pythagoras |
+
+**Typische Fehler:** Beim Sinussatz eine Seite mit dem falschen Winkel verbinden. Die zweite Lösung 180° − β₁ nicht prüfen. Beim Cosinussatz einen Winkel einsetzen, der nicht zwischen den beiden Seiten liegt, oder am Ende die Wurzel vergessen.""")
+
+A('Selbsttest', ['m3-trx-st-2aus5', 'm3-trx-st-luecke', 'm3-trx-st-regatta'])
+PFADE.append({'id': 'v-m3-tr-extra', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra fürs Abendgymnasium mit trigonometrischer Flächenformel (bisher in „Anwendungen in Ebene und Raum“), Sinussatz und Cosinussatz, jeweils zuerst als Zahlenbeispiel, dann mit Herleitung.',
+              'titel': 'Extra: Flächenformel, Sinussatz und Cosinussatz',
+              'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: trigonometrische Flächenformel, Sinussatz und Cosinussatz mit Herleitung, '
+                        'zwei Lösungen beim Sinussatz, Vergleich mit dem Satz des Pythagoras, Vermessungsaufgaben. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -2820,6 +3137,9 @@ _PK_LISTE = [
   ('tr-ek', 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
    'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
+  ('tr-extra', 'Extra: Flächenformel, Sinussatz und Cosinussatz',
+   'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Flächeninhalt, Dreiecke auflösen, zwei mögliche Dreiecke, Fahnenmast am Hang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Park).',
+   ['m3-pk-tr3-flaeche', 'm3-pk-trx-wsw', 'm3-pk-trx-ssw', 'm3-pk-trx-sss', 'm3-pk-trx-mast', 'm3-tr4-parallelogramm', 'm3-pk-trx-2aus5', 'm3-pk-trx-park']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
 _PK_FASSUNG = {'qg-extra': (2, 'Fassung 2: Neue Aufgabe „Gleichung aufstellen“ statt Raten, sonst zum neuen Lernpfad passend. ' + PKNEU_M3),
