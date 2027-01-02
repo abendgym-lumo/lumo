@@ -35,7 +35,41 @@ Sieben **Basiseinheiten** reichen für die ganze Physik. Die wichtigsten für un
 
 [[Klick]]
 
-Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s². Sie kommen dran, sobald wir sie brauchen.""")
+Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s².""")
+
+T('Temperatur: Grad Celsius und Kelvin', """**Heißer geht immer. Geht es auch immer kälter?** Was glaubst du?
+
+[[Klick]]
+
+Nein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.
+
+[[Klick]]
+
+[[Bild ph-temperatur]]
+
+**Grad Celsius** ist mit Wasser festgelegt: Bei 0 °C schmilzt Eis, bei 100 °C siedet Wasser. Dazwischen liegen 100 gleiche Teile.
+
+**Kelvin** beginnt beim absoluten Nullpunkt. Die Schritte sind gleich groß wie bei Grad Celsius.
+
+| | in °C | in K |
+| absoluter Nullpunkt | −273 | [[+]] 0 |
+| Eis schmilzt | 0 | [[+]] 273 |
+| Wasser siedet | 100 | [[+]] 373 |
+
+[[Klick]]
+
+**Im Klassenzimmer hat es 20 °C. Wie viel Kelvin sind das?**
+
+~ T = 20 + 273 [[+]] = 293 K
+
+**Es wird wärmer, von 20 °C auf 25 °C.** Der Unterschied ist in beiden Skalen gleich:
+
+~ ΔT = 5 °C [[+]] = 5 K
+
+[[Klick]]
+
+> **Absoluter Nullpunkt:** die tiefste mögliche Temperatur, 0 K = −273 °C (genau −273,15 °C).
+> **Umrechnen:** von °C auf K plus 273, von K auf °C minus 273.""")
 
 T('Vorsilben und Umrechnen', """**Ein Kraftwerk leistet 1 000 000 000 Watt, ein Haar ist 0,000 1 m dick.** Wer will so viele Nullen schreiben? Dafür gibt es **Vorsilben**:
 
@@ -261,6 +295,7 @@ A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-boot-tab', 'ph1-gl-bezug-mc',
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |
 > | Basiseinheiten | m, s, kg, A, K; alle anderen daraus zusammengesetzt |
+> | Temperatur | 0 K = −273 °C ist der absolute Nullpunkt; von °C auf K plus 273 |
 > | Vorsilben | G 10⁹, M 10⁶, k 10³, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
 > | Tempo umrechnen | 1 m/s = 3,6 km/h: auf km/h mal 3,6, auf m/s durch 3,6 |
 > | Messen | halbe Teilung schätzen; mehrmals messen, Mittelwert nehmen |
@@ -278,7 +313,7 @@ A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'g-runden'])
 PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
    'Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.', 'Bewegungen')
 
-PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
+PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-pk-gl-kelvin-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
 
 # =====================================================================================================================
 # BEWEGUNGEN 1: Gleichförmig und beschleunigt (Bezugssysteme, Skalar/Vektor, Massenpunkt, Translation, Diagramme)

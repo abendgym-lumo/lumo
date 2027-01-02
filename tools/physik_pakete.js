@@ -96,6 +96,7 @@
    "ph1-pk-gl-vorsilben-luecke",
    "ph1-gl-umrechnen-tab",
    "ph1-gl-kmh-tab",
+   "ph1-pk-gl-kelvin-tab",
    "ph1-gl-messen-mc",
    "ph1-gl-mittelwert-tab",
    "ph1-gl-skalar-zuord",
