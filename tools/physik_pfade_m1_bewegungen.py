@@ -141,11 +141,11 @@ In einer Stunde schafft er 3600 m, das sind 3,6 km. Also:
 
 **Diese Paare begegnen dir oft.** Rechne im Kopf:
 
-| | in m/s | in km/h |
-| Rad | 5 | [[+]] 18 |
-| Auto in der Siedlung | 10 | [[+]] 36 |
-| Auto auf der Landstraße | [[+]] 20 | 72 |
-| Auto auf der Autobahn | [[+]] 30 | 108 |""")
+| | in m/s | umrechnen | in km/h |
+| Rad | 5 | [[Skizze ph-pf-mal]] | [[+]] 18 |
+| Auto in der Siedlung | 10 | [[Skizze ph-pf-mal]] | [[+]] 36 |
+| Auto auf der Landstraße | [[+]] 20 | [[Skizze ph-pf-durch]] | 72 |
+| Auto auf der Autobahn | [[+]] 30 | [[Skizze ph-pf-durch]] | 108 |""")
 
 A('Übung 1: Einheiten umrechnen', ['g-vorsilben', 'ph1-gl-kmh-linie-tab', 'ph1-gl-kmh-mc'])
 
