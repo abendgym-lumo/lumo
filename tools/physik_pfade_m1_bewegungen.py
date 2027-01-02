@@ -68,6 +68,8 @@ T('Temperatur: Grad Celsius und Kelvin', """**Heißer geht immer. Geht es auch i
 
 Nein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.
 
+**Stehen sie dann ganz still?** Fast. Laut Quantenphysik bleibt auch am kältesten Punkt eine winzige Restbewegung. Mehr dazu in Modul 2.
+
 [[Klick]]
 
 [[Bild ph-temperatur]]
