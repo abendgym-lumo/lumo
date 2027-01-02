@@ -68,7 +68,7 @@ T('Temperatur: Grad Celsius und Kelvin', """**Heißer geht immer. Geht es auch i
 
 Nein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto ruhiger werden sie. Irgendwann geht es nicht mehr ruhiger.
 
-**Stehen sie dann ganz still?** Fast. Laut Quantenphysik bleibt auch am kältesten Punkt eine winzige Restbewegung. Mehr dazu in Modul 2.
+**Stehen sie dann ganz still?** Fast. Laut Quantenphysik bleibt auch am kältesten Punkt eine winzige Restbewegung. Mehr dazu später in der Quantenphysik.
 
 [[Klick]]
 
@@ -333,7 +333,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-gl-st-einheit-luecke', 'ph1-gl-st-kurve-mc', 'g-runden'])
 
 PF('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren',
-   'Vorspann für Modul 1: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.', 'Bewegungen')
+   'Vorspann: Größen und Einheiten, Vorsilben, von m/s zu km/h, wie genau eine Messung ist, Skalar und Vektor, Bezugssystem und Massenpunkt. Etwa 45 Minuten.', 'Bewegungen')
 
 PK('grundlagen', 'Grundlagen: Größen, Einheiten und Vektoren', ['ph1-pk-gl-einheiten-zuord', 'ph1-pk-gl-vorsilben-luecke', 'ph1-gl-umrechnen-tab', 'ph1-gl-kmh-tab', 'ph1-pk-gl-kelvin-tab', 'ph1-gl-messen-mc', 'ph1-gl-mittelwert-tab', 'ph1-gl-skalar-zuord', 'ph1-pk-gl-messung-mc'], 'Bewegungen')
 
