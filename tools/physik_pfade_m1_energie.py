@@ -53,7 +53,7 @@ T('Arbeit ist eine Fläche', """**Tom schiebt eine Kiste mit 200 N 5 m weit. Mia
 **Die wichtigsten Formen der Arbeit:**
 
 | Arbeit | Formel | Beispiel |
-| Heben | m · g · h | [[+]] 70 kg um 3 m: 70 · 10 · 3 = 2100 J |
+| Heben | m · g · h | [[+]] 70 kg um 3 m, g ≈ 10 m/s²: 70 · 10 · 3 = 2100 J |
 | Beschleunigen | [[m · v² | 2]] | [[+]] 80 kg auf 5 m/s: [[80 · 25 | 2]] = 1000 J |
 | Feder spannen | [[k · x² | 2]] | [[+]] 500 N/m um 0,4 m: [[500 · 0,16 | 2]] = 40 J |
 | gegen Reibung schieben | F_R · s | [[+]] 200 N über 5 m: 1000 J |""")
@@ -93,7 +93,7 @@ T('Wie schnell ist Tom unten?', """**Oben ist alles Lageenergie, unten alles Bew
 
 **Mit h = 3,2 m:**
 
-~ v = √(2 · 10 · 3,2) [[+]] = √64 [[+]] = 8 m/s
+~ v ≈ √(2 · 10 · 3,2) [[+]] = √64 [[+]] = 8 m/s
 
 [[Klick]]
 
@@ -143,7 +143,7 @@ Nein. Für die Hubarbeit zählt der **Körperschwerpunkt** (roter Punkt).
 [[Klick]]
 
 ~ W = m · g · h
-~ W = 70 · 10 · 0,5 = 350 J
+~ W ≈ 70 · 10 · 0,5 = 350 J
 
 Mit 1 m wären es 700 J. Wer die Beine anzieht, spart die Hälfte.""")
 
@@ -194,7 +194,7 @@ T('Wie viele Liegestütze hat ein Krapfen?', """**Ein Faschingskrapfen hat rund 
 **Ein Liegestütz:** Tom hebt etwa 40 kg um 30 cm.
 
 ~ W = m · g · h
-~ W = 40 · 10 · 0,3 = 120 J
+~ W ≈ 40 · 10 · 0,3 = 120 J
 
 [[Klick]]
 
@@ -253,7 +253,7 @@ T('Wer leistet mehr?', """**Tom und Mia ziehen beim Umzug gleich schwere Kisten 
 | | Tom | Mia |
 | Masse | [[+]] 20 kg | [[+]] 20 kg |
 | Höhe | [[+]] 6 m | [[+]] 6 m |
-| Arbeit m · g · h | [[+]] 1200 J | [[+]] 1200 J |
+| Arbeit m · g · h (mit g ≈ 10) | [[+]] 1200 J | [[+]] 1200 J |
 | Zeit | [[+]] 4 s | [[+]] 8 s |
 
 Beide verrichten **gleich viel** Arbeit. Tom schafft sie aber in der halben Zeit.
@@ -297,7 +297,7 @@ T('Wie viel ist ein Watt?', """**Ordne zuerst selbst: Mensch, Auto, Föhn, Donau
 
 **Beispiel mit 70 kg und 15 s:**
 
-~ W = 10 · 70 · 10 · 0,5 = 3500 J
+~ W ≈ 10 · 70 · 10 · 0,5 = 3500 J
 ~ P = [[3500 | 15]] ≈ 230 W
 
 Wer von euch schafft mehr?""")
@@ -351,7 +351,7 @@ T('Rechenbeispiel: der Kran', """**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Mo
 
 [[Bild ph-kran]]
 
-~ W = m · g · h = 500 · 10 · 12 = 60 000 J
+~ W = m · g · h ≈ 500 · 10 · 12 = 60 000 J
 ~ P_nutz = [[60 000 | 20]] = 3000 W
 ~ η = [[P_nutz | P_zu]] = [[3000 | 4000]] = 75 %
 

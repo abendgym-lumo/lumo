@@ -271,8 +271,8 @@ Vorher hat dich die Kette ständig zur Mitte gezogen. Das Tempo bleibt gleich, a
 [[Klick]]
 
 > **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zur Mitte.
-> ~ F_Z = [[m · v² | r]] = m · r · ω²
 > [[Skizze ph-mb-kreis]]
+> ~ F_Z = [[m · v² | r]] = m · r · ω²
 
 [[Klick]]
 

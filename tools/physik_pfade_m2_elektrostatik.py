@@ -215,7 +215,7 @@ T('Wie stark ist das Feld?', """**Ein Staubkorn mit 2 nC spürt im Feld eine Kra
 > ~ E = [[F | Q]]
 > ~ F = Q · E
 
-Dasselbe kennst du von der Schwerkraft: 10 N/kg ist die Kraft pro Kilogramm.
+Dasselbe kennst du von der Schwerkraft: Rund 10 N/kg ist die Kraft pro Kilogramm.
 
 [[Klick]]
 

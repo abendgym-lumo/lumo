@@ -90,8 +90,8 @@ T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die
 [[Klick]]
 
 > **Wellengleichung:**
-> ~ c = λ · f
 > [[Skizze ph-welle]]
+> ~ c = λ · f
 > | Zeichen | Bedeutung |
 > | λ | Wellenlänge: Abstand von Berg zu Berg in m |
 > | f | Frequenz in Hz |

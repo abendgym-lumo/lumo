@@ -137,7 +137,7 @@ Gleiche Kraft, aber wer weniger Masse hat, wird schneller.
 | Gehen | den Boden | [[+]] dem Boden |
 | Schwimmen | das Wasser | [[+]] dem Wasser |""")
 
-T('Was zeigt der Kraftmesser?', """**An jeder Schnur hängt 1 kg, das zieht mit 10 N. Zeigt die linke Federwaage 0 N, 10 N oder 20 N?** Alle tippen, dann erst weiter.
+T('Was zeigt der Kraftmesser?', """**An jeder Schnur hängt 1 kg, das zieht mit rund 10 N. Zeigt die linke Federwaage 0 N, 10 N oder 20 N?** Alle tippen, dann erst weiter.
 
 [[Bild ph-waage]]
 
@@ -240,9 +240,9 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 
 [[Klick]]
 
-**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit rund 10 N angezogen, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.
+**Wie groß ist die Gewichtskraft?** 1 kg wird auf der Erde mit 9,81 N angezogen, gerundet 10 N, auf dem Mond nur mit 1,6 N. Diese Zahl heißt **Ortsfaktor g**.
 
-~ Erde: F_G = 70 · 10 = 700 N
+~ Erde: F_G ≈ 70 · 10 = 700 N
 ~ Mond: F_G = 70 · 1,6 = 112 N
 
 [[Klick]]
@@ -293,13 +293,13 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 [[Klick]]
 
 > **Federkraft (Hookesches Gesetz):**
+> [[Skizze ph-mb-feder]]
 > ~ F = k · x
 > | Zeichen | Bedeutung |
 > | F | Kraft in N |
 > | k | Federkonstante in N/m: große Zahl, harte Feder |
 > | x | Verlängerung in m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
-> [[Skizze ph-mb-feder]]
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
 
@@ -352,7 +352,7 @@ T('Reibung', """**Tom zieht eine Kiste (50 kg) über den Boden. Muss er gleich f
 
 Nein, viel weniger. Wie viel, sagt die **Reibungszahl μ** („mü“). Holz auf Holz hat etwa μ = 0,4:
 
-~ F_G = 50 · 10 = 500 N
+~ F_G ≈ 50 · 10 = 500 N
 ~ F_N = 500 N
 ~ F_R = 0,4 · 500 = 200 N
 
@@ -401,11 +401,11 @@ Nicht die Kraft allein zählt, sondern **Kraft mal Abstand**.
 [[Klick]]
 
 > **Drehmoment:**
+> [[Skizze ph-mb-hebel]]
 > ~ M = F · r
 > r heißt Hebelarm: Abstand der Kraft vom Drehpunkt. Einheit N·m.
 > **Hebelgesetz (Gleichgewicht):**
 > ~ F₁ · r₁ = F₂ · r₂
-> [[Skizze ph-mb-hebel]]
 
 [[Klick]]
 
@@ -449,7 +449,7 @@ A('Übung 3: Hebel und Grundkräfte', ['d-wippe', 'ph1-kr-grundkraefte-zuord'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Masse | kg, überall gleich, Maß für Trägheit und Schwere |
-> | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde 10 N/kg, Mond 1,6 N/kg) |
+> | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, Mond 1,6 N/kg) |
 > | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |
 > | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normalkraft F_N = F_G · cos α |
 > | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |

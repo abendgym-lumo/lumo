@@ -567,10 +567,10 @@ Das setzen wir für t ein:
 [[Klick]]
 
 > **Zeitfreie Gleichung und Bremsweg:**
+> [[Skizze ph-mb-brems]]
 > ~ v² = 2 · a · s
 > ~ s = [[v² | 2 · a]]
 > Der Bremsweg wächst mit dem **Quadrat** der Geschwindigkeit: doppeltes Tempo, vierfacher Bremsweg.
-> [[Skizze ph-mb-brems]]
 > **Anhalteweg = Reaktionsweg + Bremsweg**""""")
 
 T('Geht es sich mit dem Reh aus?', """**Bleibt Tom vor dem Reh stehen?** Berechne seinen Anhalteweg.
@@ -670,28 +670,28 @@ T('Die Erdbeschleunigung g', """**Ein Stein fällt in eine tiefe Schlucht. Wie s
 
 [[Klick]]
 
-Messungen zeigen: **In jeder Sekunde wird der Stein um 10 m/s schneller.**
+Messungen zeigen: **In jeder Sekunde wird der Stein um rund 10 m/s schneller.**
 
 | Zeit t | 0 s | 1 s | 2 s | 3 s |
-| Geschwindigkeit v | [[+]] 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |
+| v gemessen | 0 m/s | [[+]] 9,81 m/s | [[+]] 19,62 m/s | [[+]] 29,43 m/s |
+| v gerundet | 0 m/s | [[+]] 10 m/s | [[+]] 20 m/s | [[+]] 30 m/s |
 
 [[Klick]]
 
 [[Bild ph-fall-v]]
 
-**Wie groß ist seine Beschleunigung?** Wir nehmen die Werte bei 1 s und bei 3 s:
+**Wie groß ist seine Beschleunigung?** Wir nehmen die gerundeten Werte bei 1 s und bei 3 s:
 
 ~ Δv = 30 m/s − 10 m/s = 20 m/s
 ~ Δt = 3 s − 1 s = 2 s
-~ a = [[Δv | Δt]] = [[20 m/s | 2 s]] = 10 m/s²
+~ a = [[Δv | Δt]] ≈ [[20 m/s | 2 s]] = 10 m/s²
 
 [[Klick]]
 
 > **Erdbeschleunigung g:** Beschleunigung beim freien Fall auf der Erde.
-> ~ g ≈ 9,81 m/s²
-> Zum Kopfrechnen nehmen wir:
-> ~ g ≈ 10 m/s²
-> In jeder Sekunde wird ein frei fallender Körper um 10 m/s schneller.""")
+> ~ g = 9,81 m/s² (bei uns in Österreich)
+> Zum Kopfrechnen runden wir, der Fehler ist nur 2 %:
+> ~ g ≈ 10 m/s²""")
 
 T('Halbe Zeit, halber Weg?', """**Tom lässt von einer 20 m hohen Brücke eine Wasserbombe in den Fluss fallen. Nach 2 s klatscht sie auf. Wo ist sie nach 1 s?** Auf halber Höhe? Was glaubst du?
 
@@ -711,22 +711,22 @@ Nach der halben Zeit ist erst ein **Viertel** des Weges geschafft: 5 m von 20 m.
 
 **Woher kommen diese Zahlen?** Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus dem Stand, so wie Toms Auto an der Ampel. Wir nehmen die Galileo-Formel (das Weg-Zeit-Gesetz) und setzen a = g ein:
 
-~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] = [[10 · t² | 2]] = 5 · t²
+~ s = [[⟦a⟧ · t² | 2]] [[+]] = [[⟦g⟧ · t² | 2]] [[+]] ≈ [[10 · t² | 2]] = 5 · t²
 
 [[Klick]]
 
 **Wir prüfen es für t = 2 s:**
 
-~ v = g · t = 10 · 2 = 20 m/s
-~ s = 5 · t² = 5 · 2² = 20 m
+~ v = g · t ≈ 10 · 2 = 20 m/s
+~ s ≈ 5 · t² = 5 · 2² = 20 m
 
 [[Klick]]
 
 > **Freier Fall aus der Ruhe:**
+> [[Skizze ph-mb-fall]]
 > ~ v = g · t
 > ~ s = [[g · t² | 2]]
-> | doppelte Zeit, vierfacher Fallweg |
-> | [[Skizze ph-mb-fall]] |""")
+> Doppelte Zeit, vierfacher Fallweg.""")
 
 T('Und auf dem Mond?', """**Auf dem Mond fällt ein Stein in der 1. Sekunde nur 0,8 m. Wie weit ist er nach 2 s gefallen?** Schätze ohne Formel.
 
@@ -748,9 +748,15 @@ Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgesc
 
 [[Klick]]
 
-**Warum?** Je schneller er fällt, desto größer wird der **Luftwiderstand**. Irgendwann ist er genau so groß wie die Gewichtskraft.
+**Warum?** Auf Tom wirken zwei **Kräfte**. Zur Erinnerung aus der Unterstufe: Eine Kraft zieht oder drückt in eine bestimmte Richtung. Man zeichnet sie als Pfeil und misst sie in Newton (N).
+
+| Kraft | Was tut sie? |
+| Gewichtskraft F_G | [[+]] Die Erde zieht Tom nach unten, immer gleich stark. |
+| Luftwiderstand F_Luft | [[+]] Die Luft bremst ihn, sie drückt nach oben. Je schneller er fällt, desto stärker. |
 
 [[Klick]]
+
+Irgendwann ist der Luftwiderstand genau so groß wie die Gewichtskraft.
 
 [[Bild ph-luftkraft]]
 
@@ -768,7 +774,9 @@ Nein. Nach etwa 10 s bleibt seine Geschwindigkeit gleich. Er hat seine **Endgesc
 
 [[Klick]]
 
-**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.""")
+**Und die Feder?** Ihre Gewichtskraft ist winzig. Der Luftwiderstand gleicht sie schon bei kleiner Geschwindigkeit aus.
+
+Mehr über Kräfte kommt im [[Lernpfad: Newtons Gesetze]].""")
 
 A('Übung 1: Freier Fall', ['ph1-fa-diagramm-tab', 'ph1-fa-tab', 'ph1-fa-luft-luecke'])
 
@@ -850,7 +858,7 @@ Am weitesten fliegt der Ball bei **45°**. Mit 30° und 60° fliegt er gleich we
 
 [[Bild ph-wurf-schief]]
 
-> **Schiefer Wurf:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
+> **Schiefer Wurf** (auch: schräger Wurf)**:** Der Körper fliegt gleichförmig in Abwurfrichtung und fällt gleichzeitig frei.
 > Die Bahn ist eine **Parabel**.
 > Ohne Luftwiderstand ist die Wurfweite bei **45°** am größten.
 
@@ -891,7 +899,7 @@ A('Übung 2: Würfe', ['ph1-fa-unabh-mc', 'b-waagrecht', 'ph1-fa-schief-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | freier Fall | Fall ohne Luftwiderstand, alle Körper gleich schnell, a = g ≈ 10 m/s² |
-> | Fallformeln | v = g · t, s = g · t²/2 = 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |
+> | Fallformeln | v = g · t, s = g · t²/2 ≈ 5 · t²; nach 1, 2, 3 s: 5, 20, 45 m und 10, 20, 30 m/s |
 > | Luftwiderstand | wächst mit v; Endgeschwindigkeit, wenn Luftwiderstand = Gewichtskraft (Fallschirm) |
 > | Unabhängigkeitsprinzip | waagrechte und senkrechte Bewegung stören einander nicht; Wurfbahn = Parabel |
 > | waagrechter Wurf | Fallzeit aus der Höhe, Weite = v₀ · t |

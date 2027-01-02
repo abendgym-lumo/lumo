@@ -191,8 +191,8 @@ Doppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, a
 [[Klick]]
 
 > **Gravitationsgesetz (Newton 1687):** Je zwei Körper ziehen einander an.
-> ~ F = G · [[M · m | r²]]
 > [[Skizze ph-gravi]]
+> ~ F = G · [[M · m | r²]]
 > | Zeichen | Bedeutung |
 > | M, m | die beiden Massen in kg |
 > | r | Abstand der Mittelpunkte in m |
