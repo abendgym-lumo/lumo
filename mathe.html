@@ -31812,16 +31812,16 @@ ANIM.trturm={unter:'Ein Messgerät in 1,6 m Höhe zielt auf die Spitze eines Kir
   mal()}};
 /* ---------- Animation: rechtwinkelige Dreiecke in Körpern (zum Drehen) ---------- */
 const TR_RAUM={
-  quader:{n:'Quader 4 × 3 × 2',pts:[[0,0,0],[4,0,0],[4,3,0],[0,3,0],[0,0,2],[4,0,2],[4,3,2],[0,3,2]],W:[4,0,0],F:[0,3,0],T:[0,3,2],ak:'e = 5',gk:'c = 2',hy:'d',wt:'φ',
+  quader:{n:'Quader 4 × 3 × 2',pts:[[0,0,0],[4,0,0],[4,3,0],[0,3,0],[0,0,2],[4,0,2],[4,3,2],[0,3,2]],W:[4,3,0],F:[0,0,0],T:[0,0,2],az:60,ak:'e = 5',gk:'c = 2',hy:'d',wt:'φ',
     txt:'Grundflächendiagonale e = √(4² + 3²) = 5, Höhe c = 2. tan φ = 2 : 5 = 0,4, also φ ≈ 21,8°. Das ist der Winkel zwischen Raumdiagonale und Grundfläche.'},
-  wuerfel:{n:'Würfel mit a = 3',pts:[[0,0,0],[3,0,0],[3,3,0],[0,3,0],[0,0,3],[3,0,3],[3,3,3],[0,3,3]],W:[3,0,0],F:[0,3,0],T:[0,3,3],ak:'e = 3·√2',gk:'a = 3',hy:'d',wt:'φ',
+  wuerfel:{n:'Würfel mit a = 3',pts:[[0,0,0],[3,0,0],[3,3,0],[0,3,0],[0,0,3],[3,0,3],[3,3,3],[0,3,3]],W:[3,3,0],F:[0,0,0],T:[0,0,3],az:70,ak:'e = 3·√2',gk:'a = 3',hy:'d',wt:'φ',
     txt:'Flächendiagonale e = 3 · √2 ≈ 4,24, Kante a = 3. tan φ = 3 : 4,24 ≈ 0,71, also φ ≈ 35,3°. Bei jedem Würfel ist der Winkel gleich groß.'},
   kante:{n:'Pyramide: Seitenkante',pyr:true,W:[4,0,0],F:[2,2,0],T:[2,2,3],ak:'2·√2',gk:'h = 3',hy:'s',wt:'φ',
     txt:'Quadratische Pyramide mit a = 4 und h = 3. Vom Eckpunkt zur Mitte der Grundfläche: halbe Diagonale 2 · √2 ≈ 2,83. tan φ = 3 : 2,83 ≈ 1,06, also φ ≈ 46,7°. Das ist der Neigungswinkel der Seitenkante.'},
   flaeche:{n:'Pyramide: Seitenfläche',pyr:true,W:[2,0,0],F:[2,2,0],T:[2,2,3],ak:'2',gk:'h = 3',hy:'hₐ',wt:'ψ',
     txt:'Von der Mitte einer Grundkante zur Mitte der Grundfläche: a : 2 = 2. tan ψ = 3 : 2 = 1,5, also ψ ≈ 56,3°. Das ist der Neigungswinkel der Seitenfläche, gemessen mit der Höhe hₐ der Seitenfläche.'}};
 ANIM.trraum={unter:'Rechtwinkelige Dreiecke in Körpern. Zieh am Bild, um den Körper zu drehen. Blau: Ankathete in der Grundfläche, rot: Höhe, grün: Hypotenuse. Der rechte Winkel liegt immer unten in der Grundfläche.',init(box){
-  box.classList.add('par');const W=350,H=290;let az=28,el=22,art='quader',lauf=false;
+  box.classList.add('par');const W=350,H=290;let az=60,el=22,art='quader',lauf=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
@@ -31850,9 +31850,9 @@ ANIM.trraum={unter:'Rechtwinkelige Dreiecke in Körpern. Zieh am Bild, um den K�
     pf.textContent=D.n;pd.textContent=D.txt}
   r3Dreh(gd,()=>[az,el],(a,e)=>{lauf=false;az=a;el=e;mal()});
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Körper:';d2.appendChild(bs);
-  [['Quader','quader'],['Würfel','wuerfel'],['Pyramide: Kante','kante'],['Pyramide: Fläche','flaeche']].forEach(([t,k])=>animBtn(d2,t,()=>{art=k;mal()}).setAttribute('aria-label','Körper '+t));
+  [['Quader','quader'],['Würfel','wuerfel'],['Pyramide: Kante','kante'],['Pyramide: Fläche','flaeche']].forEach(([t,k])=>animBtn(d2,t,()=>{art=k;lauf=false;az=TR_RAUM[k].az||28;el=22;mal()}).setAttribute('aria-label','Körper '+t));
   function los(){if(lauf){lauf=false;return}
-    if(qgRuhig()){az=28;mal();return}
+    if(qgRuhig()){az=TR_RAUM[art].az||28;mal();return}
     lauf=true;const a0=az,t0=performance.now(),Dd=7000;
     const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/Dd);az=a0+360*k;mal();if(k<1)requestAnimationFrame(f);else{lauf=false;az=a0;mal()}};requestAnimationFrame(f)}
   const d3=animCtl(box);const bt=animBtn(d3,'▶ Drehen',los);bt.classList.add('pri');
@@ -31921,15 +31921,15 @@ function trBild2(art){let s='';const NB='\u00a0';
     s+=svgL(P[0],P[1],T[0],T[1],NC,2.2,'7 5')+svgL(T[0],T[1],F[0],F[1],NC,2.6)+wRecht(F,P,T,{s:10})+wBogen(P,F,T,{t:'α',r:56,s:16});
     s+=trTx(T[0]-10,128,'h',{s:17,c:NC,a:'end'})+trTx(170,234,'e',{s:17,c:NC})+trTx(P[0],P[1]+22,'P',{s:14,c:'#333'})+trTx(150,112,'s',{s:17,c:NC,a:'end'});
     return s}
-  if(art==='t-quader'||art==='ueberblick'){const ue=art==='ueberblick',a=ue?4:6,b=ue?3:4,c=ue?2:3,az=28,el=22;
+  if(art==='t-quader'||art==='ueberblick'){const ue=art==='ueberblick',a=ue?4:6,b=ue?3:4,c=ue?2:3,az=70,el=20;
     const pts=[[0,0,0],[a,0,0],[a,b,0],[0,b,0],[0,0,c],[a,0,c],[a,b,c],[0,b,c]];
     const P=r3Fit(pts,az,el,ue?[70,292,280,420]:[44,24,306,218]);
     s+=r3Poly(P,pts.slice(0,4),'#eef2f6','#aab7c4',1)+r3Spat(P,[0,0,0],[a,0,0],[0,b,0],[0,0,c],'#566573',1.8);
-    const W=[a,0,0],Fp=[0,b,0],Tp=[0,b,c],sw=P(W),sf=P(Fp),st=P(Tp);
+    const W=[a,b,0],Fp=[0,0,0],Tp=[0,0,c],sw=P(W),sf=P(Fp),st=P(Tp);
     if(ue){s+=`<polygon points="${[sw,sf,st].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.13)"/>`+svgL(sw[0],sw[1],sf[0],sf[1],TR_AK,3.2)+svgL(sf[0],sf[1],st[0],st[1],TR_GK,3.2)+svgL(sw[0],sw[1],st[0],st[1],TR_HY,3.2)+wBogen(sw,sf,st,{t:'',r:30,s:13})}
     else{s+=svgL(sw[0],sw[1],sf[0],sf[1],'#7f8c8d',1.6,'5 4')+svgL(sw[0],sw[1],st[0],st[1],NC,2.8)+wBogen(sw,sf,st,{t:'φ',r:46,s:16});
-      const q1=P([a,b,0]),q2=P([a,b,c]),q3=P([0,b,0]),q0=P([a,0,0]);
-      s+=trTx((q0[0]+q1[0])/2-4,(q0[1]+q1[1])/2+22,'b',{s:16,c:NC})+trTx((q1[0]+q3[0])/2+8,(q1[1]+q3[1])/2+22,'a',{s:16,c:NC})+trTx(sf[0]+10,(sf[1]+st[1])/2+6,'c',{s:16,c:NC,a:'start'});
+      const q1=P([a,b,0]),q3=P([0,b,0]),q2=P([0,b,c]),q0=P([a,0,0]);
+      s+=trTx((q0[0]+q1[0])/2-10,(q0[1]+q1[1])/2+14,'b',{s:16,c:NC,a:'end'})+trTx((q1[0]+q3[0])/2,(q1[1]+q3[1])/2+22,'a',{s:16,c:NC})+trTx(q3[0]+10,(q3[1]+q2[1])/2+6,'c',{s:16,c:NC,a:'start'});
       const mid=[sw[0]+0.78*(st[0]-sw[0]),sw[1]+0.78*(st[1]-sw[1])];s+=trTx(mid[0]-6,mid[1]-10,'d',{s:16,c:NC,a:'end'})}
     if(ue)s+=trTx(175,280,'Im Raum: rechter Winkel in der Grundfläche',{s:13,c:'#222'})+trTx(175,442,'Katheten: Diagonale (Pythagoras) und Höhe',{s:13,c:'#555',b:false});
     if(!ue)return s}
@@ -33672,9 +33672,9 @@ function pyBild(a){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'});
   if(a==='park')return biFl(40,20,200,120,QF_G,.16)+svgL(40,140,240,140,QF_B,4)+svgL(240,140,240,20,QF_B,4)+svgL(40,140,240,20,QF_R,3.4,'8 5')+L(140,164,'40 m',QF_B)+L(268,86,'30 m',QF_B)+trTx(104,58,'Abkürzung',{s:15,c:QF_R})+`<circle cx="40" cy="140" r="5" fill="#333"/><circle cx="240" cy="20" r="5" fill="#333"/>`;
   if(a==='diag')return gmP([[40,110],[170,110],[170,30],[40,30]],{r:[0],s:['a','','','']})+svgL(40,110,170,30,QF_R,2.6)+L(98,62,'d',QF_R)+L(186,75,'b')+gmP([[226,110],[306,110],[306,30],[226,30]],{r:[0],s:['a','','','']})+svgL(226,110,306,30,QF_R,2.6)+L(258,64,'d',QF_R)+L(320,75,'a');
   if(a==='gleich')return gmP([[40,132],[200,132],[120,24]],{})+svgL(120,24,120,132,QF_R,2.6,'6 4')+gmRecht([120,132],[200,132],[120,24])+L(108,92,'h',QF_R)+L(172,72,'b')+L(68,72,'b')+[80,160].map(x=>L(x,150,'c',QF_O)+svgL(x-9,156,x+9,156,QF_O,1.8)+L(x,172,'2',QF_O)).join('');
-  if(a==='quader'||a==='quader2'){const x=50,y=150,w=150,h=78,d=[58,-38],P=(i,j,k)=>[x+i*w+j*d[0],y+j*d[1]-k*h],l=(p,q,c,b,z)=>svgL(p[0],p[1],q[0],q[1],c,b,z);const O=P(0,0,0),A=P(1,0,0),B=P(1,1,0),D=P(0,1,0),E=P(0,0,1),F=P(1,0,1),G=P(1,1,1),H=P(0,1,1);
+  if(a==='quader'||a==='quader2'){const x=60,y=150,w=150,h=78,d=[36,-46],P=(i,j,k)=>[x+i*w+j*d[0],y+j*d[1]-k*h],l=(p,q,c,b,z)=>svgL(p[0],p[1],q[0],q[1],c,b,z);const O=P(0,0,0),A=P(1,0,0),B=P(1,1,0),D=P(0,1,0),E=P(0,0,1),F=P(1,0,1),G=P(1,1,1),H=P(0,1,1);
     s+=pyTri([O,B,G],QF_O,.16)+l(O,A,'#333',2)+l(A,B,'#333',2)+l(A,F,'#333',2)+l(B,G,'#333',2)+l(E,F,'#333',2)+l(F,G,'#333',2)+l(G,H,'#333',2)+l(H,E,'#333',2)+l(O,E,'#333',2)+l(O,D,'#7f8fb0',1.6,'5 4')+l(D,B,'#7f8fb0',1.6,'5 4')+l(D,H,'#7f8fb0',1.6,'5 4')+l(O,B,QF_O,2.6)+l(O,G,QF_R,3);
-    const t=a==='quader'?['a','b','c']:['4 m','3 m','h'];return s+L(x+w/2,y+21,t[0])+L(x+w+d[0]/2+22,y+d[1]/2+14,t[1])+L(x+w+d[0]+20,y+d[1]-h/2+6,t[2])+L(152,143,'e',QF_O)+L(106,106,'d',QF_R)}
+    const t=a==='quader'?['a','b','c']:['4 m','3 m','h'];return s+L(x+w/2,y+21,t[0])+L(x+w+d[0]/2+22,y+d[1]/2+14,t[1])+L(x+w+d[0]+20,y+d[1]-h/2+6,t[2])+L(162,141,'e',QF_O)+L(122,97,'d',QF_R)}
   if(a==='punkte'){const u=26,X=x=>40+x*u,Y=y=>160-y*u;for(let i=0;i<=7;i++)s+=svgL(X(i),Y(0),X(i),Y(5.4),'#dfe5ea',1);for(let j=0;j<=5;j++)s+=svgL(X(0),Y(j),X(7.4),Y(j),'#dfe5ea',1);s+=svgL(X(-.4),Y(0),X(7.7),Y(0),'#333',2)+svgL(X(0),Y(-.4),X(0),Y(5.6),'#333',2);for(let i=1;i<=7;i++)s+=trTx(X(i),Y(0)+17,String(i),{s:12,b:false});for(let j=1;j<=5;j++)s+=trTx(X(0)-11,Y(j)+4,String(j),{s:12,b:false});
     return s+svgL(X(2),Y(1),X(6),Y(1),QF_B,2.6)+svgL(X(6),Y(1),X(6),Y(4),QF_O,2.6)+svgL(X(2),Y(1),X(6),Y(4),QF_R,3)+gmRecht([X(6),Y(1)],[X(2),Y(1)],[X(6),Y(4)])+`<circle cx="${X(2)}" cy="${Y(1)}" r="5" fill="#333"/><circle cx="${X(6)}" cy="${Y(4)}" r="5" fill="#333"/>`+L(X(2)-13,Y(1)+5,'P')+L(X(6)+13,Y(4)-4,'Q')+L(X(4),Y(1)+19,'4',QF_B)+L(X(6)+14,Y(2.5)+6,'3',QF_O)+L(X(3.7),Y(2.8),'?',QF_R)}
   if(a==='seil')return gmP([[40,122],[200,122],[200,26]],{r:[1]})+L(120,144,'4')+L(216,80,'3')+L(108,68,'5')+[1,2,3].map(i=>`<circle cx="${40+i*40}" cy="122" r="3.5" fill="${QF_R}"/>`).join('')+[1,2].map(i=>`<circle cx="200" cy="${122-i*32}" r="3.5" fill="${QF_R}"/>`).join('')+[1,2,3,4].map(i=>`<circle cx="${40+i*32}" cy="${f1(122-i*19.2)}" r="3.5" fill="${QF_R}"/>`).join('')+[[40,122],[200,122],[200,26]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${QF_R}"/>`).join('');
