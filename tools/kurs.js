@@ -121,10 +121,12 @@ function lzThemen() {
   const r = lzRang(klasseById(defKl()));
   return [...m.values()].sort((a, b) => r(a.th) - r(b.th));
 }
+/* Überschriften im Themengebiet (Johannes 02.01.2027). Das einzelne Stück heißt weiter Lernpfad bzw. Aufgabenpaket. */
+const LZ_VERST = 'Verstehen', LZ_UEB = 'Üben';
 /* Lernpfade, darunter Aufgabenpakete. Bei höchstens zwei Kacheln je Art stehen beide am PC nebeneinander, damit die Seite kurz bleibt. */
 function lzPaar(A, B) {
   const t = (L, w) => L.length ? `<div><h4 class="lzth-u">${w}</h4><div class="grid lzkg">${L.join('')}</div></div>` : '';
-  return A.length + B.length ? `<div class="lzpaar${A.length && B.length && A.length < 3 && B.length < 3 ? ' neben' : ''}">${t(A, 'Lernpfade')}${t(B, 'Aufgabenpakete')}</div>` : '';
+  return A.length + B.length ? `<div class="lzpaar${A.length && B.length && A.length < 3 && B.length < 3 ? ' neben' : ''}">${t(A, LZ_VERST)}${t(B, LZ_UEB)}</div>` : '';
 }
 function lzThemaHTML(t, i) {
   const zu = lzZu().has(lzZuK('k', t.th)), id = 'lzth-' + i;
@@ -173,6 +175,35 @@ async function lumoFuellen() {
   } catch (e) { setTimeout(() => toast('Nicht alle Inhalte konnten gespeichert werden. Der Rest steht unter „Noch nicht im Kurs“.'), 400); }
   lzOrdne();
 }
+
+/* Zu jedem fertigen Lernpfad im Kurs gehört sein Übungspaket (Johannes 02.01.2027): Fehlt es, kommt es ausgeblendet dazu.
+   Jedes Paket nur einmal je Kurs (paketedazu/<Kurs-ID>), damit Gelöschtes nicht wiederkommt. Vorhandenes und Zurückgelegtes bleibt, wie es ist. */
+const pkZuPf = v => PK_VORLAGEN.find(p => +p.m === +v.m && p.titel === 'Übung: ' + v.titel);
+async function lumoPakete() {
+  const k = klasseById(window.LUMO_KURS);
+  if (!S.canTeach || !k || k.archiviert || kSek(k) !== 2) return 0;
+  const da = L => (L || []).filter(x => x.klasse === k.id && x.vorlage).map(x => x.vorlage);
+  const pfs = new Set(da(st.pfade)), pks = new Set([...da(st.pakete), ...da(st.pkZ)]);
+  const passend = PF_VORLAGEN.filter(v => +v.m === +k.modul && pfs.has(v.id) && !lzExtra(v)).map(pkZuPf).filter(Boolean);
+  let war, n = 0;
+  try {
+    war = await dget('paketedazu/' + k.id) || k.kopieVon && await dget('paketedazu/' + k.kopieVon);
+    /* Kurse seit 29.12. hatten von Beginn an alle Pakete: Was dort fehlt, hat die Lehrkraft gelöscht */
+    if (!war && await dget('startinhalt/' + k.id)) war = { ids: passend.map(p => p.id) };
+  } catch (e) { return 0; }
+  const ids = new Set(war?.ids || []), vor = ids.size, now = Date.now(); [...pks].forEach(id => ids.add(id));
+  try {
+    for (const t of passend) {
+      if (ids.has(t.id)) continue;
+      const o = { ...pkAusVorlage(t, k.id, now + n), versteckt: true }; await dset('pakete/' + o.id, o); st.pakete.push(o); ids.add(t.id); n++;
+    }
+  } catch (e) { /* der Rest kommt beim nächsten Öffnen */ }
+  if (n || ids.size !== vor || !war) try { await dset('paketedazu/' + k.id, { ids: [...ids], ts: now }); } catch (e) { /* beim nächsten Öffnen noch einmal */ }
+  if (n) { lzOrdne(); setTimeout(() => toast(`${lzWort(n, 'pk')} zu den Lernpfaden ${n === 1 ? 'ist' : 'sind'} dazugekommen, noch ausgeblendet. Blende ein, was dran ist.`), 400); }
+  return n;
+}
+/* Auch wenn ein Lernpfad später dazukommt */
+for (const name of ['pfVorlage', 'pfVorlageAlle']) { const alt = H[name]; H[name] = async v => { await alt(v); if (await lumoPakete()) render(); }; }
 
 const lzFokus = (act, v) => document.querySelector(`[data-act="${act}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 Object.assign(H, {
@@ -287,7 +318,7 @@ function anoHTML() {
   return `<div class="lza-kopf" role="group" aria-label="Kacheln anordnen"><h2 tabindex="-1" id="anoH">Kacheln anordnen</h2><span class="sp"></span>
    <button data-act="anoZur" ${st.anoZ?.some(a => a.klasse === k.id) ? '' : 'disabled'}>Rückgängig</button><button data-act="anoStd" ${anoLeer(st.anord?.[k.id]) ? 'disabled' : ''}>Standardordnung</button><button class="pri" data-act="anoAus">Fertig</button></div>
   <p class="small mut lza-info">Zieh eine Kachel an eine andere Stelle oder in ein anderes Themengebiet. Am Tablet und am Handy ziehst du am Griff ⠿. Alles wird gleich gespeichert, und Studierende sehen dieselbe Anordnung. Die Nummern der Lernpfade bleiben gleich.</p>
-  ${T.map(t => `<section class="lzth" data-th="${esc(t.th)}"><h3>${esc(anoName(t.th))}</h3><div class="lzth-i">${art(t.pf, 'pf', 'Lernpfade')}${art(t.pk, 'pk', 'Aufgabenpakete')}${t.pf.length + t.pk.length ? '' : '<p class="small mut lza-leer">Noch leer. Zieh eine Kachel hierher.</p>'}</div></section>`).join('')}`;
+  ${T.map(t => `<section class="lzth" data-th="${esc(t.th)}"><h3>${esc(anoName(t.th))}</h3><div class="lzth-i">${art(t.pf, 'pf', LZ_VERST)}${art(t.pk, 'pk', LZ_UEB)}${t.pf.length + t.pk.length ? '' : '<p class="small mut lza-leer">Noch leer. Zieh eine Kachel hierher.</p>'}</div></section>`).join('')}`;
 }
 /* Neu zeichnen, ohne dass die Seite springt */
 function anoNeu(v, d) {

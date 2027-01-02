@@ -1,0 +1,20 @@
+/* Schreiben auf Angabe und Zeichnungen (tools/stift.js) */
+.zs-w{position:relative}
+.praes-main.zs-w{z-index:0}
+canvas.zs-cv{position:absolute;left:0;top:0;pointer-events:none;z-index:1;mix-blend-mode:multiply;background:none}
+.zs-pal{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;background:#fff;border:1px solid #d5dbe8;border-radius:8px}
+.zs-pal button{min-height:32px;min-width:34px;padding:2px 7px;font-size:16px;line-height:1;border-radius:6px;background:#fff;color:#1d2b53;border:1px solid transparent}
+.zs-pal button[aria-pressed=true]{border-color:#1d2b53;box-shadow:inset 0 0 0 1px #1d2b53}
+.zs-pal svg{display:block;margin:auto;pointer-events:none}
+.zs-pal .zs-hell{width:16px;height:16px;border-radius:4px;border:1px solid #7a7f8f}
+.zs-pal.zs-fest{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;box-shadow:0 3px 14px rgba(29,43,83,.28);width:max-content;max-width:calc(100vw - 16px);justify-content:center;padding:4px}
+.zs-pal.zs-fest button{min-height:44px;min-width:42px;font-size:18px}
+.praes .anim-gross>.zs-pal,.praes .bild-gross>.zs-pal{position:fixed;left:16px;bottom:14px;z-index:3;max-width:calc(100vw - 210px)}
+.praes .anim-gross.anim-gross:has(>.zs-pal){padding-bottom:64px}
+@media(max-width:600px){.zs-pal.zs-fest button{min-width:36px;padding:2px 5px}}
+.zs-btn[aria-pressed=true]{border-color:#1d2b53;box-shadow:inset 0 0 0 1px #1d2b53}
+.inkbtn.zs-btn svg{display:block}
+.praes-bar .zs-btn svg{display:block}
+.zs-an.praes-main,.zs-an .zs-zone,.zs-an.bild-gross,.zs-an.anim-gross{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:var(--zscur,crosshair)}
+.zs-an .zs-zone{outline:2px dashed #aab3ca;outline-offset:4px;border-radius:4px}
+.zs-an.praes-main :is(.task,.graph,.skizze,.anim,svg,label),.zs-an .zs-zone :is(svg,label,canvas),.zs-an.bild-gross svg,.zs-an.anim-gross :is(svg,canvas){cursor:inherit!important;touch-action:none!important}
