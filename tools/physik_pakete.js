@@ -2211,5 +2211,101 @@
    "po-mini-pk-wahl-mc",
    "po-mini-pk-co2-tab"
   ]
+ },
+ {
+  "id": "pk-po-groessen",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Größenordnungen: vom Atom zum Weltall",
+  "thema": "Grundlagen",
+  "beschr": "Passt zum Lernpfad „Größenordnungen: vom Atom zum Weltall“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-groessen-pk-vor-tab",
+   "po-groessen-pk-zeit-zuord",
+   "po-groessen-pk-blatt-mc",
+   "po-groessen-pk-wasser-mc",
+   "po-groessen-pk-licht-tab",
+   "po-groessen-pk-genau-mc"
+  ]
+ },
+ {
+  "id": "pk-po-waerme",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Wärme, Temperatur und der erste Hauptsatz",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Wärme, Temperatur und der erste Hauptsatz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-waerme-pk-tee",
+   "po-waerme-pk-metall-mc",
+   "po-waerme-pk-misch-tab",
+   "po-waerme-pk-foehn-mc",
+   "po-waerme-pk-teilchen-luecke",
+   "po-waerme-pk-eis-mc"
+  ]
+ },
+ {
+  "id": "pk-po-entropie",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Entropie und der zweite Hauptsatz",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Entropie und der zweite Hauptsatz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-entropie-pk-teil-zuord",
+   "po-entropie-pk-pumpe-tab",
+   "po-entropie-pk-kelvin-mc",
+   "po-entropie-pk-abwaerme-mc",
+   "po-entropie-pk-zimmer-mc",
+   "po-entropie-pk-umkehr-ein"
+  ]
+ },
+ {
+  "id": "pk-po-brechung",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Brechung, Totalreflexion und Beugung",
+  "thema": "Optik",
+  "beschr": "Passt zum Lernpfad „Brechung, Totalreflexion und Beugung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-brechung-pk-zeit-tab",
+   "po-brechung-pk-loeffel-mc",
+   "po-brechung-pk-senk-mc",
+   "po-brechung-pk-fern-mc",
+   "po-brechung-pk-farbe-zuord",
+   "po-brechung-pk-wlan-mc"
+  ]
+ },
+ {
+  "id": "pk-po-batterie",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Energie aus Batterien",
+  "thema": "Elektrizität",
+  "beschr": "Passt zum Lernpfad „Energie aus Batterien“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-batterie-pk-dauer",
+   "po-batterie-pk-zellen-tab",
+   "po-batterie-pk-gleich-mc",
+   "po-batterie-pk-rekord-mc",
+   "po-batterie-pk-muell-ein",
+   "po-batterie-pk-auto-tab"
+  ]
+ },
+ {
+  "id": "pk-po-drehmoment",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Drehmoment, Hebel und Schwerpunkt",
+  "thema": "Impuls und Drehbewegungen",
+  "beschr": "Passt zum Lernpfad „Drehmoment, Hebel und Schwerpunkt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-drehmoment-pk-moment",
+   "po-drehmoment-pk-mobile-tab",
+   "po-drehmoment-pk-rad-mc",
+   "po-drehmoment-pk-vogel-mc",
+   "po-drehmoment-pk-tuer-mc",
+   "po-drehmoment-pk-teile-zuord"
+  ]
  }
 ]

@@ -10292,5 +10292,404 @@
     ]
    }
   ]
+ },
+ {
+  "id": "v-po-groessen",
+  "m": 6,
+  "v": 1,
+  "titel": "Größenordnungen: vom Atom zum Weltall",
+  "beschr": "Mit Zehnerpotenzen durch die Welt reisen, in Größenordnungen denken und Fermi-Fragen lösen. Etwa 45 Minuten.",
+  "thema": "Grundlagen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Haar voller Atome",
+    "text": "**Leg Atome nebeneinander, bis sie so breit sind wie ein Haar. Wie viele brauchst du ungefähr?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | hundert |\n| B | zehntausend |\n| C | eine Million |\n| D | eine Billion |\n\nNotiere deine Schätzung. Am Ende rechnen wir nach."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen mit vielen Nullen",
+    "text": "**Die Erde ist 150 000 000 000 m von der Sonne entfernt. Wie schreibt man das so, dass man sich nicht verzählt?**\n\n[[Klick]]\n\n~ 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m\n\nMan verschiebt das Komma um 11 Stellen.\n\n[[Klick]]\n\n| Zahl | als Zehnerpotenz | Vorsilbe |\n| 1 000 000 | 10⁶ | [[+]] Mega |\n| 1000 | 10³ | [[+]] Kilo |\n| 0,001 | [[+]] 10⁻³ | [[+]] Milli |\n| 0,000 001 | [[+]] 10⁻⁶ | [[+]] Mikro |\n| 0,000 000 001 | [[+]] 10⁻⁹ | [[+]] Nano |\n\n[[Klick]]\n\n> Die **Größenordnung** ist die nächstliegende Zehnerpotenz. Zwei Dinge unterscheiden sich um **eine** Größenordnung, wenn das eine rund **zehnmal** so groß ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Reise durch die Welt",
+    "text": "**Was liegt in der Mitte zwischen einem Atom und der Sonne?** Reise Schritt für Schritt, jeder Schritt ist zehnmal so groß.\n\n[[Animation pozehner]]\n\n[[Klick]]\n\n| | Größe |\n| Atomkern | [[+]] 10⁻¹⁵ bis 10⁻¹⁴ m |\n| Atom | [[+]] 10⁻¹⁰ m |\n| Haar (Dicke) | [[+]] 10⁻⁴ m |\n| Mensch | [[+]] 10⁰ m |\n| Erde | [[+]] 10⁷ m |\n| Sonne | [[+]] 10⁹ m |\n| Milch­straße | [[+]] 10²¹ m |\n\n[[Klick]]\n\nDie Mitte zwischen 10⁻¹⁰ m und 10⁹ m:\n\n[[Klick]]\n\nungefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-groessen-dinge-zuord",
+     "po-groessen-unterschied-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zeit in Zehnerschritten",
+    "text": "**Was ist länger: eine Million Sekunden oder eine Milliarde Sekunden? Um wie viel?** Schätz in Tagen und Jahren!\n\n[[Klick]]\n\n| Dauer | Beispiel |\n| 10⁻³ s | [[+]] Flügelschlag einer Mücke |\n| 1 s | [[+]] ein Herzschlag |\n| 10⁶ s | [[+]] rund 12 Tage |\n| 10⁹ s | [[+]] rund 32 Jahre |\n| 10¹⁷ s | [[+]] Alter der Erde |\n\n[[Klick]]\n\n> Zwischen Million und Milliarde liegt der Faktor 1000. Das ist der Unterschied zwischen **zwei Wochen** und **deinem halben Arbeitsleben**."
+   },
+   {
+    "typ": "text",
+    "titel": "Schätzen wie ein Physiker",
+    "text": "**Wie viele Haare hat ein Mensch am Kopf?** Niemand zählt sie. Man zerlegt die Frage.\n\n[[Klick]]\n\n| Teilfrage | Schätzung |\n| Wie groß ist die behaarte Fläche? | [[+]] rund 25 cm · 25 cm ≈ 600 cm² |\n| Wie viele Haare sind auf 1 cm²? | [[+]] rund 200 |\n\n~ N ≈ 600 · 200 [[+]] = 120 000 [[+]] ≈ 10⁵\n\n[[Klick]]\n\nSolche Fragen heißen **Fermi-Fragen**, nach dem Physiker Enrico Fermi. Es geht nicht um die genaue Zahl, sondern um die richtige Größenordnung.\n\n**Jetzt ihr:** Wie viele Semmeln werden in Oberösterreich an einem Tag gegessen?\n\n[[Klick]]\n\nZum Beispiel: 1,5 Millionen Menschen, jeder dritte isst eine, also rund 500 000. Andere Annahmen sind erlaubt, wenn du sie begründest."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-groessen-fermi-mc",
+     "po-groessen-modell-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Größen­ordnung | die nächstliegende Zehnerpotenz |\n> | Atom | 10⁻¹⁰ m |\n> | Atomkern | rund 10⁻¹⁵ bis 10⁻¹⁴ m, zehntausendmal kleiner oder mehr |\n> | Erde, Sonne | 10⁷ m, 10⁹ m |\n> | Fermi-Frage | zerlegen, schätzen, multiplizieren |\n\n**Rückblick:** Ein Haar hat 10⁻⁴ m, ein Atom 10⁻¹⁰ m.\n\n~ 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶\n\nC ist richtig: rund eine Million Atome."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-groessen-st-mc",
+     "po-groessen-st-ein"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-waerme",
+  "m": 6,
+  "v": 1,
+  "titel": "Wärme, Temperatur und der erste Hauptsatz",
+  "beschr": "Teilchenbewegung, Wärmekapazität, Schmelzen und Verdampfen, und warum die Fahrradpumpe heiß wird. Etwa 45 Minuten.",
+  "thema": "Wärmelehre",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Die heiße Füllung",
+    "text": "**Die Käsekrainer außen ist schon essbar, der Käse innen verbrennt die Zunge. Beide kommen vom selben Grill. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Der Käse wird heißer als der Grill. |\n| B | Der Käse hat viel mehr Energie gespeichert und gibt sie an die Zunge ab. |\n| C | Käse erzeugt selbst Wärme. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur ist Bewegung",
+    "text": "**Was ist in heißer Luft anders als in kalter?** Verstell die Temperatur und beobachte die Teilchen.\n\n[[Animation puteilchen]]\n\n[[Klick]]\n\n| | kalt | heiß |\n| Teilchen | [[+]] langsam | [[+]] schnell |\n| Stöße an die Wand | [[+]] selten und schwach | [[+]] oft und stark: mehr Druck |\n\n[[Klick]]\n\n> **Temperatur** ist ein Maß für die mittlere Bewegungsenergie der Teilchen.\n> **Innere Energie** U ist die gesamte Energie aller Teilchen eines Körpers.\n> **Wärme** Q ist Energie, die von selbst vom heißeren zum kälteren Körper übergeht.\n\n[[Klick]]\n\nWas hat mehr innere Energie: eine Tasse Tee mit 80 °C oder ein Schwimmbecken mit 25 °C?\n\n[[Klick]]\n\nDas Becken. Es hat viel, viel mehr Teilchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wasser ist träge",
+    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | J |\n> | c | spezifische Wärme­kapazität | J/(kg · °C) |\n> | m | Masse | kg |\n> | ΔT | Temperaturänderung | °C oder K |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-waerme-waermen-tab",
+     "po-waerme-see-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn Wärme nicht wärmer macht",
+    "text": "**Der Herd läuft auf voller Stufe, das Eiswasser bleibt bei 0 °C. Wohin geht die Energie?**\n\n[[Animation puschmelz]]\n\n[[Klick]]\n\n| 1 kg Wasser | Energie |\n| Eis schmelzen (0 °C bleibt 0 °C) | [[+]] 334 kJ |\n| von 0 °C auf 100 °C erwärmen | [[+]] 420 kJ |\n| verdampfen (100 °C bleibt 100 °C) | [[+]] 2260 kJ |\n\n[[Klick]]\n\nBeim Schmelzen und Verdampfen löst die Energie die **Bindungen** zwischen den Teilchen. Die Temperatur steigt dabei nicht.\n\n[[Klick]]\n\nWarum kühlt Schwitzen so gut?\n\n[[Klick]]\n\nJedes Gramm Schweiß nimmt beim Verdunsten rund 2400 J von der Haut mit."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Wege, ein Gas zu erwärmen",
+    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme Q | Arbeit W | innere Energie U |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammendrücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.\n> ~ ΔU = Q + W\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-waerme-haupt-tab",
+     "po-waerme-spray-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Temperatur | mittlere Bewegungs­energie der Teilchen |\n> | innere Energie U | Energie aller Teilchen zusammen |\n> | Wärme Q | geht von selbst von heiß nach kalt |\n> | erwärmen | Q = c · m · ΔT, Wasser: c = 4200 J/(kg · °C) |\n> | schmelzen, verdampfen | viel Energie, gleiche Temperatur |\n> | erster Hauptsatz | ΔU = Q + W |\n\n**Rückblick:** B ist richtig. Käse enthält viel Wasser und Fett, also viel gespeicherte Energie. Er klebt außerdem an der Zunge und leitet die Wärme gut weiter. Heißer als der Grill kann er nicht werden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-waerme-st-ein",
+     "po-waerme-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-entropie",
+  "m": 6,
+  "v": 1,
+  "titel": "Entropie und der zweite Hauptsatz",
+  "beschr": "Warum sich Kaffee und Milch nie wieder trennen, warum Motoren nie 100 % schaffen und wie eine Wärmepumpe arbeitet. Etwa 50 Minuten.",
+  "thema": "Wärmelehre",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Film läuft rückwärts",
+    "text": "**Ein Ei fällt zu Boden und zerbricht. Spielt man den Film rückwärts ab, merkt es jeder sofort. Woran eigentlich?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Rückwärts würde die Energie­erhaltung verletzt. |\n| B | Rückwärts wäre nicht verboten, aber unvorstellbar unwahrscheinlich. |\n| C | Eier können grundsätzlich nicht fliegen. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum mischt sich alles?",
+    "text": "**Links blaues Gas, rechts nichts. Man zieht die Wand heraus. Kommen alle Teilchen wieder von selbst nach links?** Probiere es mit wenigen und mit vielen.\n\n[[Animation pomisch]]\n\n[[Klick]]\n\n| Anzahl der Teilchen | Wie wahrscheinlich sind alle links? |\n| 1 | 1 von 2 |\n| 2 | [[+]] 1 von 4 |\n| 4 | [[+]] 1 von 16 |\n| 10 | [[+]] 1 von 1024 |\n| 100 | [[+]] 1 zu einer Zahl mit 30 Nullen |\n\n[[Klick]]\n\nIn einem Zimmer sind rund 10²⁷ Teilchen.\n\n[[Klick]]\n\nDass alle Luft in eine Ecke wandert, ist nicht verboten, aber es geschieht nie."
+   },
+   {
+    "typ": "text",
+    "titel": "Entropie",
+    "text": "**Wie nennt man das, was dabei immer zunimmt?**\n\n[[Klick]]\n\n> **Entropie** ist ein Maß dafür, auf wie viele Arten die Teilchen angeordnet sein können. Viele Möglichkeiten heißt hohe Entropie.\n> **Zweiter Hauptsatz:** In einem abgeschlossenen System nimmt die Entropie von selbst nie ab.\n\n[[Klick]]\n\n| niedrige Entropie | hohe Entropie |\n| heiß und kalt getrennt | [[+]] alles lauwarm |\n| Milch und Kaffee getrennt | [[+]] Milchkaffee |\n| Energie im Benzin | [[+]] Wärme auf der Straße |\n\n[[Klick]]\n\nDaraus folgt: **Wärme geht von selbst nur von heiß nach kalt.** Und wir wissen, in welche Richtung die Zeit läuft.\n\n[[Klick]]\n\nAber ein Kühlschrank macht doch etwas kälter?\n\n[[Klick]]\n\nJa, er ist nicht abgeschlossen: Er braucht Strom und heizt die Küche stärker, als er innen kühlt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-entropie-richtung-ein",
+     "po-entropie-wurf-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Motoren brauchen Kälte",
+    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | höchstmöglicher Wirkungs­grad | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | K |\n> | T_heiß | Temperatur der heißen Seite | K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
+   },
+   {
+    "typ": "text",
+    "titel": "Andersherum: Wärme hinaufpumpen",
+    "text": "**Ein Kühlschrank und eine Wärmepumpe sind dasselbe Gerät. Was ist der Unterschied?**\n\n[[Bild ph-waermepumpe]]\n\n[[Klick]]\n\n| | pumpt Wärme von … | nach … |\n| Kühl­schrank | [[+]] innen | [[+]] in die Küche |\n| Wärme­pumpe | [[+]] Luft oder Boden draußen | [[+]] ins Haus |\n\n[[Klick]]\n\nAus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung?\n\n[[Klick]]\n\nNein, 2 bis 3 kWh kommen aus der Umgebung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-entropie-carnot-tab",
+     "po-entropie-meer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Entropie | Maß für die Zahl der möglichen Anordnungen |\n> | zweiter Hauptsatz | Entropie nimmt von selbst nie ab |\n> | Wärme | geht von selbst nur von heiß nach kalt |\n> | Wärme­kraft­maschine | braucht heiß und kalt, nie 100 % |\n> | höchster Wirkungs­grad | η = 1 − T_kalt : T_heiß, in Kelvin |\n> | Wärme­pumpe | pumpt Wärme mit Strom von kalt nach warm |\n\n**Rückblick:** B ist richtig. Die Energie würde auch rückwärts stimmen. Aber alle Teilchen des Bodens müssten sich im selben Moment genau passend bewegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-entropie-st-luecke",
+     "po-entropie-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-brechung",
+  "m": 6,
+  "v": 1,
+  "titel": "Brechung, Totalreflexion und Beugung",
+  "beschr": "Warum der Pool flacher aussieht, wie Glasfaser Licht gefangen hält und warum Schall um die Ecke kommt. Etwa 50 Minuten.",
+  "thema": "Optik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der tiefe Pool",
+    "text": "**Ein Schwimmbecken sieht flacher aus, als es ist. Woran liegt das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Wasser vergrößert alles. |\n| B | Das Licht ändert an der Wasseroberfläche seine Richtung. |\n| C | Das Auge wird vom Blau getäuscht. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Licht wird langsamer",
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n[[Klick]]\n\n| Stoff | Licht­geschwin­digkeit | Brechzahl n |\n| Vakuum, Luft | 300 000 km/s | 1 |\n| Wasser | [[+]] 225 000 km/s | [[+]] 1,33 |\n| Glas | [[+]] 200 000 km/s | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 km/s | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Winkel ablesen",
+    "text": "**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| von Luft in Wasser: Einfalls­winkel | Brechungs­winkel |\n| 0° | 0° |\n| 30° | [[+]] 22° |\n| 45° | [[+]] 32° |\n| 60° | [[+]] 41° |\n\n[[Klick]]\n\n> **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.\n\nGenau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-brechung-lot-luecke",
+     "po-brechung-n-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gefangenes Licht",
+    "text": "**Tauch unter und schau schräg nach oben: Ab einem gewissen Winkel ist die Wasseroberfläche ein Spiegel.** Finde den Winkel. Wähle „Wasser → Luft“.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| | Grenzwinkel |\n| Wasser | [[+]] rund 49° |\n| Glas | [[+]] rund 42° |\n| Diamant | [[+]] rund 24° |\n\n[[Klick]]\n\n> **Totalreflexion:** Will Licht aus einem Stoff mit größerer in einen mit kleinerer Brechzahl und ist der Winkel zu flach, wird es **vollständig** reflektiert.\n\n[[Klick]]\n\n| Anwendung | |\n| Glasfaser | [[+]] Licht läuft im Zickzack kilometerweit, trägt das Internet |\n| Endoskop | [[+]] Blick in den Magen |\n| Diamant | [[+]] funkelt, weil Licht oft hin und her geworfen wird |\n| Rückstrahler am Rad | [[+]] kleine Prismen werfen Licht zurück |"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum der Regenbogen Farben hat",
+    "text": "**Weißes Licht geht durch ein Prisma, heraus kommen Farben. Hat das Glas sie gemacht?**\n\n[[Bild po-prisma]]\n\n[[Klick]]\n\nNein. Blaues Licht ist in Glas und Wasser etwas **langsamer** als rotes.\n\n[[Klick]]\n\nDarum wird es stärker gebrochen, und die Farben trennen sich (**Dispersion**).\n\n[[Klick]]\n\n**Regenbogen:** Das Licht wird beim Eintritt in den Tropfen gebrochen, hinten reflektiert und beim Austritt wieder gebrochen. Wo muss die Sonne stehen?\n\n[[Klick]]\n\nImmer hinter dir."
+   },
+   {
+    "typ": "text",
+    "titel": "Um die Ecke",
+    "text": "**Du hörst jemanden um die Ecke reden, siehst ihn aber nicht. Warum kommt der Schall herum und das Licht nicht?** Verändere die Breite der Öffnung.\n\n[[Animation pobeug]]\n\n[[Klick]]\n\n| Öffnung | dahinter |\n| viel breiter als die Wellen­länge | [[+]] Welle geht gerade weiter, scharfer Schatten |\n| ungefähr so breit wie die Wellen­länge | [[+]] Welle breitet sich in alle Richtungen aus |\n\n[[Klick]]\n\n> **Beugung:** Wellen laufen um Hindernisse herum. Das merkt man stark, wenn die Öffnung **nicht viel größer als die Wellenlänge** ist.\n\n| | Wellen­länge | Türöffnung 1 m |\n| Stimme | rund 1 m | [[+]] starke Beugung |\n| Licht | rund 0,0005 mm | [[+]] keine merkliche Beugung |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-brechung-speer-mc",
+     "po-brechung-beug-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Brechung | Richtungsänderung, weil die Geschwin­digkeit anders ist |\n> | Brechzahl | n = c : c_Stoff; Wasser 1,33; Glas 1,5 |\n> | langsamer | zum Lot hin |\n> | Total­reflexion | nur von n groß nach n klein, ab dem Grenzwinkel |\n> | Dispersion | Blau wird stärker gebrochen als Rot |\n> | Beugung | deutlich, wenn die Öffnung etwa so groß wie λ ist |\n\n**Rückblick:** B ist richtig. Ein Pool mit 2 m Tiefe sieht von oben nur rund 1,5 m tief aus. Warum ist das gefährlich?\n\n[[Klick]]\n\nNichtschwimmer unterschätzen die Tiefe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-brechung-st-mc",
+     "po-brechung-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-batterie",
+  "m": 6,
+  "v": 1,
+  "titel": "Energie aus Batterien",
+  "beschr": "Warum zwei Metalle eine Spannung ergeben, was 4 Ah bedeuten, Serie und parallel, und was Akkus der Umwelt kosten. Etwa 50 Minuten.",
+  "thema": "Elektrizität",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Strom aus der Zitrone",
+    "text": "**Steckt man einen Zinknagel und eine Kupfermünze in eine Zitrone, misst man rund 1 V. Woher kommt die Energie?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | aus der Säure der Zitrone, sie ist voller Strom |\n| B | aus dem Zink, das sich langsam auflöst |\n| C | aus der Hand, die die Zitrone hält |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei verschiedene Metalle",
+    "text": "**Was passiert mit zwei gleichen Metallen?** Probiere die Paare durch.\n\n[[Animation pozelle]]\n\n[[Klick]]\n\n| Paar mit Kupfer | Spannung im Idealfall |\n| Magnesium | [[+]] 2,7 V |\n| Zink | [[+]] 1,1 V |\n| Eisen | [[+]] 0,8 V |\n| Kupfer | [[+]] 0 V |\n\n[[Klick]]\n\n| | |\n| Zink ist unedel | [[+]] gibt leicht Elektronen ab, geht in Lösung: **Minuspol** |\n| Kupfer ist edel | [[+]] nimmt Elektronen auf: **Pluspol** |\n| außen im Draht | [[+]] fließen Elektronen vom Zink zum Kupfer |\n| innen in der Lösung | [[+]] wandern Ionen und schließen den Kreis |\n\n[[Klick]]\n\n> Eine **Batterie** wandelt **chemische** in **elektrische** Energie um. Die Spannung hängt von den beiden Stoffen ab, **nicht** von ihrer Größe."
+   },
+   {
+    "typ": "text",
+    "titel": "Was steht auf dem Akku?",
+    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang, oder 1 A vier Stunden lang, oder …\n\n[[Klick]]\n\n0,4 A zehn Stunden lang.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | Wh |\n> | U | Spannung | V |\n> | Q | Ladung („Kapazität“) | Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-batterie-akku-tab",
+     "po-batterie-gross-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Hintereinander oder nebeneinander",
+    "text": "**Die Fernbedienung braucht 3 V, die Batterie liefert 1,5 V. Was tun?**\n\n[[Klick]]\n\n| Schaltung | Spannung | hält |\n| 2 Batterien in Serie (Plus an Minus) | [[+]] 3 V | [[+]] gleich lang |\n| 2 Batterien parallel (Plus an Plus) | [[+]] 1,5 V | [[+]] doppelt so lang |\n\n[[Klick]]\n\nEin E-Auto hat zum Beispiel 100 Zellen mit 3,7 V in Serie. Welche Spannung ist das?\n\n~ U = 100 · 3,7 V [[+]] = 370 V\n\n[[Klick]]\n\nWarum leuchtet die Taschenlampe mit alten Batterien schwach, obwohl das Messgerät noch 1,4 V zeigt?\n\n[[Klick]]\n\nDer **Innenwiderstand** ist gewachsen. Sobald Strom fließt, bleibt ein Teil der Spannung in der Batterie."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel passt in ein Kilogramm?",
+    "text": "**Warum fliegen große Flugzeuge noch nicht mit Akkus?**\n\n[[Bild po-dichte]]\n\n[[Klick]]\n\n| | Energie je kg |\n| Blei-Akku | [[+]] rund 35 Wh |\n| Lithium-Ionen-Akku | [[+]] rund 250 Wh |\n| Müsliriegel | [[+]] rund 4700 Wh |\n| Benzin | [[+]] rund 12 000 Wh |\n\n[[Klick]]\n\nBenzin enthält rund 50-mal so viel Energie je Kilogramm wie ein guter Akku. Warum fahren E-Autos trotzdem gut?\n\n[[Klick]]\n\nDer E-Motor nutzt rund 80 bis 90 %, der Benzinmotor nur rund 25 %. Und beim Bremsen lädt der Akku wieder auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-batterie-serie-tab",
+     "po-batterie-alt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die andere Seite",
+    "text": "**Akkus machen die Energiewende möglich. Was ist der Preis?** Sammelt zu zweit, dann deckt auf.\n\n| Frage | |\n| Woher kommen Lithium, Kobalt, Nickel? | [[+]] vor allem Australien, Chile, Kongo, Indonesien; teils unter schlechten Arbeitsbedingungen |\n| Wie viel CO₂ steckt im Bau eines Autoakkus? | [[+]] einige Tonnen, je nach Strommix im Werk |\n| Was passiert danach? | [[+]] zweites Leben als Hausspeicher, dann Recycling |\n| Was kann ich tun? | [[+]] Akku länger nutzen, tauschen statt neues Gerät, nie in den Restmüll (Brandgefahr) |\n\n[[Klick]]\n\n**Stellung nehmen:** Soll jedes Handy so gebaut sein, dass man den Akku selbst tauschen kann? Die EU verlangt ab Februar 2027 leicht austauschbare Akkus in tragbaren Geräten. Nenn ein Argument der Hersteller dagegen und deine Antwort darauf."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Batterie | chemische Energie wird elektrische |\n> | Spannung | hängt von den Stoffen ab |\n> | Ladung in Ah | hängt von der Größe ab |\n> | Energie | E = U · Q |\n> | Serie | Spannungen addieren |\n> | parallel | Ladungen addieren |\n\n**Rückblick:** B ist richtig. Woran merkt man es?\n\n[[Klick]]\n\nDer Zinknagel wird mit der Zeit dünner. Die Zitrone dient nur als Lösung, in der Ionen wandern."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-batterie-st-luecke",
+     "po-batterie-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-drehmoment",
+  "m": 6,
+  "v": 1,
+  "titel": "Drehmoment, Hebel und Schwerpunkt",
+  "beschr": "Warum lange Hebel helfen, wann ein Kran kippt und was einen Doppeldeckerbus auf den Rädern hält. Etwa 45 Minuten.",
+  "thema": "Impuls und Drehbewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Die festsitzende Schraube",
+    "text": "**Die Radmutter lässt sich nicht lösen. Die Mechanikerin steckt ein langes Rohr auf den Schraubenschlüssel, und es geht. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Durch das Rohr wird ihre Kraft größer. |\n| B | Dieselbe Kraft dreht stärker, weil sie weiter außen angreift. |\n| C | Das Rohr macht den Schlüssel schwerer. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Kraft mal Hebelarm",
+    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | N·m |\n> | F | Kraft, senkrecht zum Hebelarm | N |\n> | r | Hebelarm, Abstand zur Drehachse | m |\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kran darf nicht kippen",
+    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-drehmoment-hebel-tab",
+     "po-drehmoment-schere-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ist der Schwerpunkt?",
+    "text": "**Warum kippt ein Doppeldeckerbus nicht, obwohl er so hoch ist?** Neige den Bus. Wo sitzen die Fahrgäste am besten?\n\n[[Animation pokipp]]\n\n[[Klick]]\n\n| | kippt ab ungefähr |\n| leer | [[+]] 37° |\n| alle oben | [[+]] 30° |\n| alle unten | [[+]] 39° |\n\n[[Klick]]\n\n> Im **Schwerpunkt** kann man sich die ganze Masse vereint denken. Ein Körper steht, solange die **senkrechte Linie** durch den Schwerpunkt die **Standfläche** trifft.\n\n[[Klick]]\n\nWas macht etwas standfest?\n\n[[Klick]]\n\nEin tiefer Schwerpunkt und eine breite Standfläche.\n\n**Mini-Experiment:** Stell dich mit dem Rücken und den Fersen an eine Wand. Heb eine Münze vor deinen Füßen auf, ohne die Knie zu beugen.\n\n[[Klick]]\n\nEs geht nicht: Das Gesäß kann nicht nach hinten ausweichen, der Schwerpunkt wandert vor die Zehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-drehmoment-stand-ein",
+     "po-drehmoment-ruck-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drehen braucht Drehmoment",
+    "text": "**Ein Drehmoment macht für Drehungen, was eine Kraft für geradlinige Bewegungen macht.**\n\n| geradeaus | Drehung |\n| Kraft ändert die Geschwin­digkeit | [[+]] Dreh­moment ändert die Drehgeschwindigkeit |\n| große Masse ist träge | [[+]] Masse weit außen ist besonders träge |\n| Impuls bleibt ohne Kraft erhalten | [[+]] Drehimpuls bleibt ohne Dreh­moment erhalten |\n\n[[Klick]]\n\nWarum trägt eine Seiltänzerin eine lange Stange?\n\n[[Klick]]\n\nDie Masse weit außen macht sie träge gegen das Kippen. Sie gewinnt Zeit, um auszugleichen. Hängen die Enden nach unten, liegt auch der Schwerpunkt tiefer.\n\nMehr dazu: [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Dreh­moment | M = F · r, Einheit N·m |\n> | Hebelgesetz | F₁ · r₁ = F₂ · r₂ |\n> | langer Hebel | weniger Kraft, mehr Weg |\n> | Schwer­punkt | dort denkt man sich die ganze Masse |\n> | steht sicher | Linie durch den Schwer­punkt trifft die Standfläche |\n\n**Rückblick:** B ist richtig. Ihre Kraft bleibt gleich, nur der Hebelarm wird länger.\n\n**Achtung:** N·m ist hier keine Energie, obwohl 1 J auch 1 N·m ist. Beim Drehmoment stehen Kraft und Hebelarm **senkrecht** aufeinander, bei der Arbeit wirkt die Kraft **entlang** des Wegs."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-drehmoment-st-tab",
+     "po-drehmoment-st-mc"
+    ]
+   }
+  ]
  }
 ]

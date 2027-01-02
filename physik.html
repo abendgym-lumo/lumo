@@ -6414,7 +6414,79 @@ const BANK=[
 {"id": "po-mini-pk-kal-tab", "m": 2, "th": "Elektronik", "ti": "Kalibrieren", "text": "Ein Sensor zeigt bei 0 °C die Zahl 100 und bei 50 °C die Zahl 600. Dazwischen gleichmäßig.", "hint": "Je Grad wächst die Zahl um 10.", "lsg": "500 : 50 = 10 je Grad. 100 + 100 = 200; 100 + 250 = 350; (500 − 100) : 10 = 40 °C.", "typ": "tabelle", "tab": [["Temperatur in °C", "Zahl"], ["0", "100"], ["10", "?200"], ["25", "?350"], ["?40", "500"]], "gen": [4.0, 7.0, 0.8], "fol": {}, "fe": {}},
 {"id": "po-mini-pk-oft-mc", "m": 2, "th": "Elektronik", "ti": "Wie oft messen?", "text": "Ein Sensor mit Batterie soll ein Jahr lang die Temperatur im Wald messen. Was spart am meisten Energie?", "hint": "Wie schnell ändert sich die Messgröße?", "lsg": "Mikrocontroller können schlafen und brauchen dann fast keinen Strom.", "typ": "mc", "opts": ["alle 30 Minuten kurz messen und dazwischen schlafen", "jede Sekunde messen", "das Display dauernd eingeschaltet lassen", "die Messwerte laut ansagen"], "fb": ["", "So schnell ändert sich die Temperatur nicht.", "Im Wald schaut niemand hin.", "Lautsprecher brauchen viel Energie."]},
 {"id": "po-mini-pk-wahl-mc", "m": 2, "th": "Elektronik", "ti": "Messen oder überwachen?", "text": "Eine Schule will mit CO₂-Sensoren lüften. Jemand schlägt vor, zusätzlich Kameras einzubauen, um die Personen zu zählen. Was ist ein gutes Argument dagegen?", "hint": "Datenschutz.", "lsg": "Datensparsamkeit: So wenig Daten wie möglich, so viele wie nötig.", "typ": "mc", "opts": ["Für das Lüften genügt der CO₂-Wert. Man soll nur messen, was man wirklich braucht.", "Kameras sind zu klein.", "CO₂ kann man nicht messen.", "Kameras brauchen keinen Strom."], "fb": ["", "Die Größe ist kein Argument.", "Doch, mit günstigen Sensoren.", "Doch, und das wäre kein Nachteil."]},
-{"id": "po-mini-pk-co2-tab", "m": 2, "th": "Elektronik", "ti": "Die Lüftungs-Ampel", "text": "Im Klassenzimmer steigt der CO₂-Wert in 10 Minuten um 200 ppm. Nach dem Lüften sind es 500 ppm.", "hint": "Je Minute 20 ppm.", "lsg": "500 + 20 · 20 = 900 ppm. 1400 − 500 = 900, 900 : 20 = 45 Minuten.", "typ": "tabelle", "tab": [["Minuten", "ppm"], ["0", "500"], ["20", "?900"], ["?45", "1400"]], "gen": [18.0, 0.9], "fol": {}, "fe": {}}
+{"id": "po-mini-pk-co2-tab", "m": 2, "th": "Elektronik", "ti": "Die Lüftungs-Ampel", "text": "Im Klassenzimmer steigt der CO₂-Wert in 10 Minuten um 200 ppm. Nach dem Lüften sind es 500 ppm.", "hint": "Je Minute 20 ppm.", "lsg": "500 + 20 · 20 = 900 ppm. 1400 − 500 = 900, 900 : 20 = 45 Minuten.", "typ": "tabelle", "tab": [["Minuten", "ppm"], ["0", "500"], ["20", "?900"], ["?45", "1400"]], "gen": [18.0, 0.9], "fol": {}, "fe": {}},
+{"id": "po-groessen-dinge-zuord", "m": 1, "th": "Grundlagen", "ti": "Wie groß ist das?", "text": "Ordne zu.", "hint": "Ameise: rund 1 cm.", "lsg": "Virus 0,1 µm = 10⁻⁷ m, Ameise 1 cm = 10⁻² m, Berg rund 1000 m, Österreich knapp 600 km, also rund 10⁶ m.", "typ": "zuord", "paare": [["Virus", "10⁻⁷ m"], ["Ameise", "10⁻² m"], ["Traunstein (Höhe)", "10³ m"], ["Österreich (Länge)", "10⁶ m"]]},
+{"id": "po-groessen-unterschied-tab", "m": 1, "th": "Grundlagen", "ti": "Um wie viel größer?", "text": "Wie oft passt das Kleine in das Große? Trag die Hochzahl ein.", "hint": "Hochzahlen abziehen: −4 − (−10).", "lsg": "−4 + 10 = 6; 7 − 0 = 7; −10 + 15 = 5.", "typ": "tabelle", "tab": [["klein", "groß", "10 hoch …"], ["Atom, 10⁻¹⁰ m", "Haar, 10⁻⁴ m", "?6"], ["Mensch, 10⁰ m", "Erde, 10⁷ m", "?7"], ["Atomkern, 10⁻¹⁵ m", "Atom, 10⁻¹⁰ m", "?5"]], "gen": [0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-groessen-fermi-mc", "m": 1, "th": "Grundlagen", "ti": "Realistisch?", "text": "Jemand behauptet: „Alle Menschen der Erde passen nebeneinander auf die Fläche von Oberösterreich.“ Rund 8 Milliarden Menschen, 12 000 km², je Person 1 m². Stimmt das?", "hint": "1 km² = 10⁶ m².", "lsg": "8 · 10⁹ m² : 10⁶ = 8 · 10³ km² = 8000 km². Sie hätten Platz, wenn auch ungemütlich.", "typ": "mc", "opts": ["Ja, man braucht nur 8000 km².", "Nein, man braucht 8 Millionen km².", "Nein, das wären nur 8 km².", "Das kann man nicht abschätzen."], "fb": ["", "1 km² sind 1 Million m². 8 Milliarden durch 1 Million ist 8000.", "8 Milliarden : 1 Million = 8000.", "Mit drei Zahlen geht es ganz gut."]},
+{"id": "po-groessen-modell-tab", "m": 1, "th": "Grundlagen", "ti": "Sonnensystem im Maßstab", "text": "Die Sonne ist im Modell ein Ball mit 1,4 m Durchmesser. In Wirklichkeit sind es 1,4 Millionen km.", "hint": "1 Million km entspricht 1 m.", "lsg": "13 000 km = 0,013 Mio. km: 1,3 cm. Abstand 150 m. Der Mond ist 38 cm von der Erde entfernt.", "typ": "tabelle", "tab": [["", "wirklich in km", "im Modell in m"], ["Erde, Durchmesser", "13 000", "?0,013"], ["Abstand Sonne bis Erde", "150 000 000", "?150"], ["Abstand Erde bis Mond", "380 000", "?0,38"]], "gen": [0.001, 1, 0.02], "fol": {}, "fe": {}},
+{"id": "po-groessen-st-mc", "m": 1, "th": "Grundlagen", "ti": "Leeres Atom", "text": "Ein Atomkern wäre so groß wie eine Erbse (1 cm). Wie groß wäre das ganze Atom ungefähr?", "hint": "1 cm · 10⁵.", "lsg": "10⁻² m · 10⁵ = 10³ m. Ein Atom ist fast leer.", "typ": "mc", "opts": ["rund 1 km", "rund 10 cm", "rund 1 m", "so groß wie die Erde"], "fb": ["", "Der Unterschied sind rund 5 Größenordnungen.", "1 m wären nur 2 Größenordnungen.", "Das wären 9 Größenordnungen."]},
+{"id": "po-groessen-st-ein", "m": 1, "th": "Grundlagen", "ti": "Größer oder kleiner als ein Meter?", "text": "Ordne zu.", "hint": "In Metern angeben.", "lsg": "10 km = 10⁴ m, 1 Lichtjahr rund 10¹⁶ m. Nanometer, Millimeter und Bakterium sind kleiner als 1 m.", "typ": "einordnen", "felder": [{"t": "positive Hochzahl"}, {"t": "negative Hochzahl"}], "karten": [["10 km", "positive Hochzahl"], ["1 Nanometer", "negative Hochzahl"], ["3 mm", "negative Hochzahl"], ["1 Lichtjahr", "positive Hochzahl"], ["Bakterium", "negative Hochzahl"]]},
+{"id": "po-groessen-pk-vor-tab", "m": 1, "th": "Grundlagen", "ti": "Umrechnen", "text": "Gib die Hochzahl an.", "hint": "Kilo, Milli, Mikro, Nano.", "lsg": "10³, 10⁻³, 10⁻⁶, 10⁻⁹.", "typ": "tabelle", "tab": [["", "in m: 10 hoch …"], ["1 km", "?3"], ["1 mm", "?-3"], ["1 µm", "?-6"], ["1 nm", "?-9"]], "gen": [0.01, 0.01, 0.01, 0.01], "fol": {}, "fe": {}},
+{"id": "po-groessen-pk-zeit-zuord", "m": 1, "th": "Grundlagen", "ti": "Wie lange?", "text": "Ordne zu.", "hint": "Ein Tag hat 86 400 s.", "lsg": "100 s; 100 000 s sind 28 Stunden; 10⁷ s sind 116 Tage; 10⁹ s sind 32 Jahre.", "typ": "zuord", "paare": [["10² s", "ein halbes Lied, knapp 2 Minuten"], ["10⁵ s", "rund ein Tag"], ["10⁷ s", "rund vier Monate"], ["10⁹ s", "rund 32 Jahre"]]},
+{"id": "po-groessen-pk-blatt-mc", "m": 1, "th": "Grundlagen", "ti": "Papier falten", "text": "Ein Blatt ist 0,1 mm dick. Könnte man es 10-mal falten, wäre der Stapel 1024 Blätter hoch. Wie hoch ungefähr?", "hint": "1000 · 0,1 mm.", "lsg": "Rund 100 mm = 10 cm. Jedes weitere Falten verdoppelt, nach 20-mal wären es 100 m.", "typ": "mc", "opts": ["10 cm", "1 mm", "1 m", "10 m"], "fb": ["", "Das wären nur 10 Blätter.", "1000 · 0,1 mm = 100 mm.", "Rechne in mm und dann um."]},
+{"id": "po-groessen-pk-wasser-mc", "m": 1, "th": "Grundlagen", "ti": "Wassertropfen", "text": "Ein Tropfen Wasser hat rund 10²¹ Moleküle. Auf der Erde leben rund 10¹⁰ Menschen. Wie viele Moleküle bekäme jeder Mensch von einem Tropfen?", "hint": "10²¹ : 10¹⁰.", "lsg": "100 Milliarden Moleküle für jeden. So winzig sind Moleküle.", "typ": "mc", "opts": ["rund 10¹¹", "rund 2", "rund 10³¹", "rund 10²"], "fb": ["", "Man zieht die Hochzahlen ab, man dividiert sie nicht.", "Aufteilen heißt dividieren, nicht multiplizieren.", "21 − 10 = 11."]},
+{"id": "po-groessen-pk-licht-tab", "m": 1, "th": "Grundlagen", "ti": "So weit kommt das Licht", "text": "Licht legt rund 3 · 10⁸ m in einer Sekunde zurück.", "hint": "Weg durch Geschwindigkeit.", "lsg": "3,9 : 3 = 1,3 s. 1,5 · 10¹¹ : 3 · 10⁸ = 500 s, gut 8 Minuten.", "typ": "tabelle", "tab": [["Ziel", "Entfernung", "Zeit in s"], ["Mond", "3,9 · 10⁸ m", "?1,3"], ["Sonne", "1,5 · 10¹¹ m", "?500"]], "gen": [0.026, 10.0], "fol": {}, "fe": {}},
+{"id": "po-groessen-pk-genau-mc", "m": 1, "th": "Grundlagen", "ti": "Zu genau", "text": "Im Museum sagt der Aufseher: „Der Knochen ist 2 000 003 Jahre alt. Als ich vor drei Jahren anfing, war er 2 Millionen Jahre alt.“ Was ist daran komisch?", "hint": "Wie genau ist die Angabe „2 Millionen“?", "lsg": "Messwerte haben eine Unsicherheit. Man gibt nur so viele Stellen an, wie man wirklich kennt.", "typ": "mc", "opts": ["„2 Millionen“ war gerundet. Drei Jahre ändern daran nichts.", "Knochen werden nicht alt.", "Er hätte 6 Jahre dazuzählen müssen.", "Nichts, das ist richtig gerechnet."], "fb": ["", "Fossilien gibt es sehr wohl.", "Auch das wäre scheinbare Genauigkeit.", "Die Unsicherheit beträgt viele Tausend Jahre."]},
+{"id": "po-waerme-waermen-tab", "m": 1, "th": "Wärmelehre", "ti": "Wie viel Energie?", "text": "Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.", "hint": "Q = c · m · ΔT", "lsg": "4000 · 1 · 80 = 320 000 J; 4000 · 20 · 25 = 2 000 000 J; 320 000 : 8000 = 40 °C.", "typ": "tabelle", "tab": [["", "m in kg", "ΔT in °C", "Q in J"], ["Teewasser", "1", "80", "?320000"], ["Babybad", "20", "25", "?2000000"], ["Wärmflasche", "2", "?40", "320 000"]], "gen": [6400.0, 40000.0, 0.8], "fol": {}, "fe": {}},
+{"id": "po-waerme-see-mc", "m": 1, "th": "Wärmelehre", "ti": "Milder Herbst", "text": "Am Attersee ist der Herbst milder als im Umland. Warum?", "hint": "Wasser hat eine große Wärmekapazität.", "lsg": "Große Masse, große Wärmekapazität: ein riesiger Wärmespeicher.", "typ": "mc", "opts": ["Der See hat im Sommer viel Energie gespeichert und gibt sie langsam ab.", "Im See ist es immer 20 °C.", "Wasser erzeugt Wärme, wenn es kalt wird.", "Am See scheint die Sonne länger."], "fb": ["", "Er kühlt auch ab, nur sehr langsam.", "Energie entsteht nicht, sie war gespeichert.", "Die Sonnenscheindauer ist fast gleich."]},
+{"id": "po-waerme-haupt-tab", "m": 1, "th": "Wärmelehre", "ti": "Bilanz ziehen", "text": "ΔU = Q + W. Was hineingeht, ist positiv.", "hint": "Vorzeichen beachten.", "lsg": "50 + 30 = 80; 0 − 20 = −20; 65 − 100 = −35.", "typ": "tabelle", "tab": [["", "Q in J", "W in J", "ΔU in J"], ["Gas heizen und drücken", "50", "30", "?80"], ["Gas arbeitet, ohne Heizung", "0", "-20", "?-20"], ["Motor: heizen und arbeiten", "100", "?-35", "65"]], "gen": [1.6, 0.4, 0.7], "fol": {}, "fe": {}},
+{"id": "po-waerme-spray-mc", "m": 1, "th": "Wärmelehre", "ti": "Kalte Spraydose", "text": "Nach langem Sprühen wird die Spraydose eiskalt. Warum?", "hint": "Verdampfen und Ausdehnen brauchen Energie.", "lsg": "Die innere Energie sinkt. Darum wird die Dose kalt und beschlägt.", "typ": "mc", "opts": ["Der flüssige Inhalt verdampft und dehnt sich aus. Die Energie dafür kommt aus der Dose.", "In der Dose ist ein Kühlschrank.", "Kälte strömt aus der Umgebung hinein.", "Das Gas war schon vorher eiskalt."], "fb": ["", "Ohne Technik geht es auch.", "Kälte ist kein Stoff, es fließt immer Wärme.", "Die Dose hatte Zimmertemperatur."]},
+{"id": "po-waerme-st-ein", "m": 1, "th": "Wärmelehre", "ti": "Wärme oder Arbeit?", "text": "Wodurch steigt hier die innere Energie?", "hint": "Wirkt eine Kraft entlang eines Wegs?", "lsg": "Reiben, Hämmern, Drücken: Arbeit. Herd und Sonne: Wärme.", "typ": "einordnen", "felder": [{"t": "durch Wärme"}, {"t": "durch Arbeit"}], "karten": [["Hände reiben", "durch Arbeit"], ["Suppe auf dem Herd", "durch Wärme"], ["Nagel mit dem Hammer schlagen", "durch Arbeit"], ["Stein in der Sonne", "durch Wärme"], ["Luft in der Pumpe zusammendrücken", "durch Arbeit"]]},
+{"id": "po-waerme-st-mc", "m": 1, "th": "Wärmelehre", "ti": "Nudeln", "text": "Das Nudelwasser kocht. Werden die Nudeln schneller fertig, wenn man den Herd ganz aufdreht?", "hint": "Was macht die Temperatur beim Sieden?", "lsg": "Zurückdrehen spart Energie. Im Druckkochtopf werden es wirklich bis zu 120 °C.", "typ": "mc", "opts": ["Nein, das Wasser bleibt bei 100 °C, es verdampft nur schneller.", "Ja, das Wasser wird 120 °C heiß.", "Ja, weil es lauter blubbert.", "Nein, weil Nudeln keine Wärme aufnehmen."], "fb": ["", "In einem offenen Topf nicht.", "Blubbern ändert die Temperatur nicht.", "Doch, sonst würden sie nicht weich."]},
+{"id": "po-waerme-pk-tee", "m": 1, "th": "Wärmelehre", "ti": "Wasser erwärmen", "text": "{m} kg Wasser werden um 10 °C wärmer. Wie viel Energie ist das? (c ≈ 4200 J je kg und °C)", "hint": "c · m · ΔT", "lsg": "4200 · {m} · 10 = {=ERG} J.", "vars": {"m": {"w": [1, 2, 5]}}, "f": "m*42000", "u": "J", "err": [["m*4200", "Die 10 °C fehlen."]]},
+{"id": "po-waerme-pk-metall-mc", "m": 1, "th": "Wärmelehre", "ti": "Löffel aus Metall, Löffel aus Holz", "text": "Beide Löffel liegen seit Stunden in der Lade. Der aus Metall fühlt sich kälter an. Welche Temperatur haben sie?", "hint": "Was spürt die Haut eigentlich?", "lsg": "Nach Stunden haben beide Zimmertemperatur. Metall leitet die Wärme schnell weg, darum fühlt es sich kalt an.", "typ": "mc", "opts": ["beide dieselbe", "der Metalllöffel ist kälter", "der Holzlöffel ist kälter", "das hängt von der Farbe ab"], "fb": ["", "Er leitet nur die Wärme der Hand schneller ab.", "Er fühlt sich wärmer an, hat aber Zimmertemperatur.", "Die Farbe spielt hier keine Rolle."]},
+{"id": "po-waerme-pk-misch-tab", "m": 1, "th": "Wärmelehre", "ti": "Mischen", "text": "1 kg Wasser mit 80 °C wird mit kaltem Wasser von 20 °C gemischt.", "hint": "Das warme Wasser gibt so viel ab, wie das kalte aufnimmt.", "lsg": "(80 + 20) : 2 = 50 °C; (80 + 40) : 3 = 40 °C; (80 + 100) : 6 = 30 °C.", "typ": "tabelle", "tab": [["kaltes Wasser", "Mischtemperatur in °C"], ["1 kg", "?50"], ["2 kg", "?40"], ["5 kg", "?30"]], "gen": [1.0, 0.8, 0.6], "fol": {}, "fe": {}},
+{"id": "po-waerme-pk-foehn-mc", "m": 1, "th": "Wärmelehre", "ti": "Föhnwind", "text": "Luft sinkt auf der Alpennordseite schnell ins Tal und wird dabei zusammengedrückt. Was passiert mit ihrer Temperatur?", "hint": "Fahrradpumpe!", "lsg": "Rund 1 °C je 100 m. Darum ist Föhn warm und trocken.", "typ": "mc", "opts": ["Sie steigt, weil Arbeit am Gas verrichtet wird.", "Sie sinkt, weil oben Schnee liegt.", "Sie bleibt gleich, weil niemand heizt.", "Sie steigt, weil die Sonne näher ist."], "fb": ["", "Die Luft kommt zwar kalt an den Gipfel, erwärmt sich aber beim Sinken.", "Auch ohne Wärme kann U steigen.", "Im Tal ist man sogar weiter weg."]},
+{"id": "po-waerme-pk-teilchen-luecke", "m": 1, "th": "Wärmelehre", "ti": "Teilchenbild", "text": "Beim Erwärmen werden die Teilchen {{schneller|größer|schwerer}}. Beim Schmelzen lösen sich {{Bindungen|Atome|Elektronen}}, die Temperatur {{bleibt gleich|steigt|sinkt}}. Verdunstet Schweiß, verlassen die {{schnellsten|langsamsten}} Teilchen die Haut, und zurück bleibt es {{kühler|wärmer}}.", "hint": "Denk an die Bewegung.", "lsg": "Schneller; Bindungen; bleibt gleich; schnellste; kühler.", "typ": "luecke"},
+{"id": "po-waerme-pk-eis-mc", "m": 1, "th": "Wärmelehre", "ti": "Der Eiswürfel", "text": "Was kühlt ein Getränk besser: 50 g Eis mit 0 °C oder 50 g Wasser mit 0 °C?", "hint": "Schmelzen braucht 334 J je Gramm.", "lsg": "50 g Eis nehmen beim Schmelzen rund 17 000 J auf, das Wasser hat diesen Vorteil nicht.", "typ": "mc", "opts": ["Das Eis, weil es zum Schmelzen zusätzlich viel Energie aufnimmt.", "Beide gleich, sie haben dieselbe Temperatur.", "Das Wasser, weil es sich besser mischt.", "Keines, beide sind zu klein."], "fb": ["", "Die Temperatur allein entscheidet nicht.", "Mischen geht schnell, aber es nimmt weniger Energie auf.", "Man merkt es deutlich."]},
+{"id": "po-entropie-richtung-ein", "m": 1, "th": "Wärmelehre", "ti": "Von selbst?", "text": "Was geschieht von selbst, was nur mit Antrieb?", "hint": "Nimmt die Entropie zu?", "lsg": "Verteilen, Abkühlen, Liegenbleiben: von selbst. Trennen und Wärme hinaufpumpen: nur mit Antrieb.", "typ": "einordnen", "felder": [{"t": "von selbst"}, {"t": "nur mit Antrieb"}], "karten": [["Parfum verteilt sich im Zimmer.", "von selbst"], ["Salz und Wasser trennen sich wieder.", "nur mit Antrieb"], ["Kaffee kühlt auf Zimmertemperatur ab.", "von selbst"], ["Wärme geht vom kalten Keller in die warme Stube.", "nur mit Antrieb"], ["Ein rollender Ball bleibt liegen.", "von selbst"]]},
+{"id": "po-entropie-wurf-tab", "m": 1, "th": "Wärmelehre", "ti": "Alle Kopf", "text": "Wie viele Möglichkeiten gibt es beim Werfen von Münzen?", "hint": "Jede Münze verdoppelt.", "lsg": "2 · 2 = 4; 2 · 2 · 2 = 8; 2⁵ = 32. „Alle Kopf“ wird schnell sehr selten, genau wie „alle links“.", "typ": "tabelle", "tab": [["Münzen", "Möglichkeiten", "davon „alle Kopf“"], ["2", "?4", "1"], ["3", "?8", "1"], ["5", "?32", "1"]], "gen": [0.08, 0.16, 0.64], "fol": {}, "fe": {}},
+{"id": "po-entropie-carnot-tab", "m": 1, "th": "Wärmelehre", "ti": "Was ist höchstens möglich?", "text": "Die kalte Seite hat immer 300 K.", "hint": "1 − 300 : 400.", "lsg": "1 − 0,75 = 25 %; 1 − 0,5 = 50 %; 1 − 0,25 = 75 %.", "typ": "tabelle", "tab": [["heiße Seite", "höchster Wirkungsgrad in %"], ["400 K", "?25"], ["600 K", "?50"], ["1200 K", "?75"]], "gen": [0.5, 1.0, 1.5], "fol": {}, "fe": {}},
+{"id": "po-entropie-meer-mc", "m": 1, "th": "Wärmelehre", "ti": "Das Schiff ohne Treibstoff", "text": "Ein Erfinder will Wärme aus dem Meer (15 °C) nehmen und damit ein Schiff antreiben. Übrig bliebe etwas kälteres Wasser. Was spricht dagegen?", "hint": "Gibt es einen Temperaturunterschied?", "lsg": "So eine Maschine heißt Perpetuum mobile zweiter Art. Es verletzt nicht die Energieerhaltung, sondern den zweiten Hauptsatz.", "typ": "mc", "opts": ["der zweite Hauptsatz: Ohne kältere Seite kann man aus Wärme keine Arbeit gewinnen", "der erste Hauptsatz: Im Meer steckt keine Energie", "Salzwasser ist ungeeignet", "Schiffe sind zu schwer"], "fb": ["", "Doch, sehr viel sogar. Die Energie wäre da.", "Mit Süßwasser ginge es auch nicht.", "Auch ein Modellboot würde nicht fahren."]},
+{"id": "po-entropie-st-luecke", "m": 1, "th": "Wärmelehre", "ti": "Zwei Hauptsätze", "text": "Der erste Hauptsatz sagt: Energie bleibt {{erhalten|nicht erhalten}}. Der zweite sagt: Die {{Entropie|Energie|Masse}} nimmt von selbst nie {{ab|zu}}. Darum geht Wärme von selbst nur von {{heiß nach kalt|kalt nach heiß}}.", "hint": "Erhaltung und Richtung.", "lsg": "Erhalten; Entropie; ab; heiß nach kalt.", "typ": "luecke"},
+{"id": "po-entropie-st-mc", "m": 1, "th": "Wärmelehre", "ti": "Kühlschranktür offen", "text": "Es ist heiß. Kann man die Küche kühlen, indem man den Kühlschrank offen lässt?", "hint": "Wohin geht der Strom?", "lsg": "Die elektrische Energie kommt als Wärme dazu. Eine Klimaanlage muss die Wärme ins Freie bringen.", "typ": "mc", "opts": ["Nein, sie wird insgesamt sogar wärmer, weil hinten mehr Wärme herauskommt, als vorne aufgenommen wird.", "Ja, kalte Luft strömt heraus.", "Ja, aber nur nachts.", "Nein, weil der Kühlschrank dann abschaltet."], "fb": ["", "Vorne kühl, aber hinten heizt er.", "Die Tageszeit ändert nichts.", "Er läuft dann sogar dauernd."]},
+{"id": "po-entropie-pk-teil-zuord", "m": 1, "th": "Wärmelehre", "ti": "Was passt zusammen?", "text": "Ordne zu.", "hint": "In welche Richtung geht die Wärme?", "lsg": "Maschine: von heiß nach kalt. Pumpe: umgekehrt.", "typ": "zuord", "paare": [["Wärmekraftmaschine", "heiß nach kalt, gibt Arbeit ab"], ["Wärmepumpe", "kalt nach heiß, braucht Arbeit"], ["Entropie", "Zahl der Möglichkeiten"], ["Gleichgewicht", "überall gleiche Temperatur"]]},
+{"id": "po-entropie-pk-pumpe-tab", "m": 1, "th": "Wärmelehre", "ti": "Heizen mit Umgebungswärme", "text": "Eine Wärmepumpe macht aus 1 kWh Strom 4 kWh Wärme.", "hint": "Durch 4.", "lsg": "4 − 1 = 3 kWh. 12 000 : 4 = 3000 kWh Strom, 9000 kWh aus der Umgebung.", "typ": "tabelle", "tab": [["Wärme für das Haus", "Strom in kWh", "aus der Umgebung in kWh"], ["4 kWh", "1", "?3"], ["12 000 kWh", "?3000", "?9000"]], "gen": [0.06, 60.0, 180.0], "fol": {}, "fe": {}},
+{"id": "po-entropie-pk-kelvin-mc", "m": 1, "th": "Wärmelehre", "ti": "Falsch gerechnet", "text": "Jemand rechnet für eine Maschine mit 100 °C und 20 °C: η = 1 − 20 : 100 = 80 %. Was ist der Fehler?", "hint": "Wo liegt der absolute Nullpunkt?", "lsg": "Die Formel gilt nur für Temperaturen ab dem absoluten Nullpunkt, also in Kelvin.", "typ": "mc", "opts": ["Man muss in Kelvin rechnen: 1 − 293 : 373, das sind nur rund 21 %.", "Man muss 100 : 20 rechnen.", "Es gibt keinen Fehler.", "Man muss die Temperaturen addieren."], "fb": ["", "Ein Wirkungsgrad von 5 ist unmöglich.", "80 % wären bei so kleinem Unterschied viel zu schön.", "Der Unterschied zählt, nicht die Summe."]},
+{"id": "po-entropie-pk-abwaerme-mc", "m": 1, "th": "Wärmelehre", "ti": "Fernwärme", "text": "Ein Kraftwerk mit 40 % Wirkungsgrad gibt 60 % als Abwärme ab. Was ist sinnvoll?", "hint": "Wofür reichen 80 bis 100 °C?", "lsg": "Mit Fernwärme nutzt man bis zu 90 % der Energie des Brennstoffs.", "typ": "mc", "opts": ["mit der Abwärme Häuser heizen", "das Kraftwerk kälter betreiben, damit weniger Abwärme entsteht", "die Abwärme noch einmal in denselben Ofen leiten", "nichts, Abwärme ist wertlos"], "fb": ["", "Eine kältere heiße Seite senkt den Wirkungsgrad.", "Sie ist nicht heiß genug, um den Dampf zu erzeugen.", "Für 70 °C warmes Heizwasser reicht sie gut."]},
+{"id": "po-entropie-pk-zimmer-mc", "m": 1, "th": "Wärmelehre", "ti": "Das Zimmer", "text": "„Mein Zimmer wird von selbst immer unordentlicher, das ist der zweite Hauptsatz.“ Was passt an diesem Vergleich?", "hint": "Zähl die Möglichkeiten.", "lsg": "Ein Bild für die Statistik. Aufräumen geht, kostet aber Arbeit und erhöht die Entropie anderswo.", "typ": "mc", "opts": ["Es gibt viel mehr unordentliche als ordentliche Möglichkeiten, die Dinge zu verteilen.", "Die Möbel bewegen sich von selbst.", "Das Zimmer verliert Energie.", "Aufräumen ist physikalisch verboten."], "fb": ["", "Anders als Gasteilchen bewegen sie sich nicht von selbst, da hinkt der Vergleich.", "Mit Energieverlust hat das nichts zu tun.", "Mit Arbeit (und Essen) kann man Ordnung schaffen."]},
+{"id": "po-entropie-pk-umkehr-ein", "m": 1, "th": "Wärmelehre", "ti": "Umkehrbar oder nicht?", "text": "Würde man im rückwärts laufenden Film etwas merken?", "hint": "Nimmt die Entropie deutlich zu?", "lsg": "Ohne Reibung sieht ein Film vorwärts wie rückwärts richtig aus. Sobald sich Energie verteilt, nicht mehr.", "typ": "einordnen", "felder": [{"t": "fällt auf"}, {"t": "fällt kaum auf"}], "karten": [["Feuerwerk", "fällt auf"], ["Pendel, das ohne Reibung schwingt", "fällt kaum auf"], ["Milch im Kaffee verrühren", "fällt auf"], ["Mond umkreist die Erde", "fällt kaum auf"], ["Glas zerbricht", "fällt auf"]]},
+{"id": "po-brechung-lot-luecke", "m": 2, "th": "Optik", "ti": "Zum Lot oder vom Lot?", "text": "Licht geht von Luft in Glas: Es wird {{langsamer|schneller}} und {{zum Lot hin|vom Lot weg}} gebrochen. Beim Austritt wird es wieder {{schneller|langsamer}} und {{vom Lot weg|zum Lot hin}} gebrochen. Trifft es senkrecht auf, wird es {{gar nicht|besonders stark}} gebrochen.", "hint": "Auto und Schlamm.", "lsg": "Langsamer, zum Lot; schneller, vom Lot; senkrecht gar nicht.", "typ": "luecke"},
+{"id": "po-brechung-n-tab", "m": 2, "th": "Optik", "ti": "Brechzahl", "text": "Rechne mit c = 300 000 km/s.", "hint": "300 000 durch die Geschwindigkeit.", "lsg": "300 : 200 = 1,5; 300 : 187,5 = 1,6; 300 000 : 2 = 150 000 km/s.", "typ": "tabelle", "tab": [["Stoff", "Lichtgeschwindigkeit in km/s", "n"], ["Glas", "200 000", "?1,5"], ["Kunststoff", "187 500", "?1,6"], ["Kristall", "?150000", "2"]], "gen": [0.02, 0.02, 1000], "fol": {}, "fe": {}},
+{"id": "po-brechung-speer-mc", "m": 2, "th": "Optik", "ti": "Der Reiher", "text": "Ein Reiher steht am Ufer und sieht schräg einen Fisch im Wasser. Wohin muss er stoßen?", "hint": "Auch der Pool sieht flacher aus.", "lsg": "Der Lichtstrahl knickt an der Oberfläche. Das Gehirn denkt ihn gerade weiter, darum scheint der Fisch höher.", "typ": "mc", "opts": ["tiefer, als er den Fisch sieht", "höher, als er den Fisch sieht", "genau dorthin, wo er ihn sieht", "das ist Zufall"], "fb": ["", "Der Fisch scheint höher zu sein, als er ist.", "Dann stößt er darüber vorbei.", "Die Brechung ist berechenbar, Reiher lernen sie."]},
+{"id": "po-brechung-beug-ein", "m": 2, "th": "Optik", "ti": "Brechung, Totalreflexion oder Beugung?", "text": "Was steckt dahinter?", "hint": "Knick, Spiegel oder Herumlaufen?", "lsg": "Brille, Prisma: Brechung. Glasfaser, Endoskop: Totalreflexion. Schall und Radiowellen: Beugung.", "typ": "einordnen", "felder": [{"t": "Brechung"}, {"t": "Totalreflexion"}, {"t": "Beugung"}], "karten": [["Brille", "Brechung"], ["Glasfaserkabel", "Totalreflexion"], ["Schall kommt um die Hausecke", "Beugung"], ["Regenbogenfarben im Prisma", "Brechung"], ["Radioempfang hinter einem Hügel", "Beugung"], ["Endoskop", "Totalreflexion"]]},
+{"id": "po-brechung-st-mc", "m": 2, "th": "Optik", "ti": "Glasstab im Öl", "text": "Ein Glasstab verschwindet in einem bestimmten Öl, man sieht ihn nicht mehr. Warum?", "hint": "Warum sieht man Glas überhaupt?", "lsg": "Man erkennt durchsichtige Dinge nur an Brechung und Spiegelung an der Grenze. Gleiche Brechzahl: keine Grenze für das Licht.", "typ": "mc", "opts": ["Öl und Glas haben dieselbe Brechzahl, das Licht wird nicht gebrochen.", "Das Öl löst das Glas auf.", "Das Öl ist undurchsichtig.", "Das Glas wird unendlich dünn."], "fb": ["", "Beim Herausziehen ist er wieder da.", "Man sieht ja hindurch.", "Die Form ändert sich nicht."]},
+{"id": "po-brechung-st-luecke", "m": 2, "th": "Optik", "ti": "Glasfaser", "text": "In der Glasfaser läuft Licht durch {{Totalreflexion|Beugung|Dispersion}}. Der Kern muss eine {{größere|kleinere}} Brechzahl haben als der Mantel. Biegt man die Faser zu stark, wird der Winkel zum Lot {{zu klein|zu groß}}, und Licht {{tritt aus|wird schneller}}.", "hint": "Grenzwinkel.", "lsg": "Totalreflexion, größere Brechzahl innen, Winkel zu klein, Licht tritt aus.", "typ": "luecke"},
+{"id": "po-brechung-pk-zeit-tab", "m": 2, "th": "Optik", "ti": "Internet durch Glas", "text": "In der Glasfaser läuft Licht mit 200 000 km/s.", "hint": "200 km in einer Millisekunde.", "lsg": "200 : 200 000 s = 0,001 s = 1 ms; 7000 : 200 = 35 ms.", "typ": "tabelle", "tab": [["Strecke", "km", "Zeit in ms"], ["Linz bis Wien", "200", "?1"], ["Linz bis New York", "7000", "?35"]], "gen": [0.02, 0.7], "fol": {}, "fe": {}},
+{"id": "po-brechung-pk-loeffel-mc", "m": 2, "th": "Optik", "ti": "Löffel im Glas", "text": "Ein Löffel im Wasserglas sieht geknickt aus. Was zeigt das?", "hint": "Was macht das Licht an der Oberfläche?", "lsg": "Das Gehirn nimmt an, dass Licht gerade läuft. Darum sehen wir den Löffel an der falschen Stelle.", "typ": "mc", "opts": ["Das Licht vom unteren Teil wird beim Austritt gebrochen.", "Der Löffel ist wirklich verbogen.", "Wasser ist magnetisch.", "Das Glas ist schmutzig."], "fb": ["", "Herausgenommen ist er gerade.", "Mit Magnetismus hat das nichts zu tun.", "Es geht auch mit sauberem Glas."]},
+{"id": "po-brechung-pk-senk-mc", "m": 2, "th": "Optik", "ti": "Genau von oben", "text": "Du schaust senkrecht auf eine Münze im Wasser. Ist sie seitlich verschoben?", "hint": "Einfallswinkel 0°.", "lsg": "Bei 0° geht Licht gerade durch. Der Abstand wirkt trotzdem kleiner.", "typ": "mc", "opts": ["Nein, senkrecht wird nichts zur Seite gebrochen. Sie scheint nur näher.", "Ja, nach links.", "Ja, um 49°.", "Sie ist unsichtbar."], "fb": ["", "Bei 0° gibt es keinen Knick.", "49° ist der Grenzwinkel der Totalreflexion.", "Man sieht sie gut."]},
+{"id": "po-brechung-pk-fern-mc", "m": 2, "th": "Optik", "ti": "Fata Morgana", "text": "Über heißem Asphalt sieht man manchmal „Wasserpfützen“, die verschwinden, wenn man näher kommt. Was ist das?", "hint": "Heiße Luft hat eine etwas kleinere Brechzahl.", "lsg": "Bei sehr flachem Winkel wirkt das wie eine Totalreflexion. Man sieht ein Stück Himmel auf der Straße.", "typ": "mc", "opts": ["Licht vom Himmel wird in der heißen, dünneren Luft über der Straße so gebogen, dass es wie gespiegelt aussieht.", "Es ist wirklich Wasser, das schnell verdunstet.", "Der Asphalt schmilzt.", "Die Augen sind überhitzt."], "fb": ["", "Hingehen zeigt: Es ist trocken.", "Dafür ist es nicht heiß genug.", "Auch eine Kamera sieht es."]},
+{"id": "po-brechung-pk-farbe-zuord", "m": 2, "th": "Optik", "ti": "Reihenfolge der Farben", "text": "Ordne nach der Stärke der Brechung.", "hint": "Kurze Wellenlänge, starke Brechung.", "lsg": "Rot, Grün, Violett.", "typ": "zuord", "paare": [["am wenigsten gebrochen", "Rot"], ["mittel", "Grün"], ["am stärksten gebrochen", "Violett"]]},
+{"id": "po-brechung-pk-wlan-mc", "m": 2, "th": "Optik", "ti": "WLAN durch die Tür", "text": "WLAN hat eine Wellenlänge von rund 12 cm. Warum kommt es um Ecken besser herum als Licht?", "hint": "Vergleiche λ mit der Öffnung.", "lsg": "Dazu kommen Reflexionen an Wänden. Licht mit 0,0005 mm Wellenlänge wird an der Tür praktisch nicht gebeugt.", "typ": "mc", "opts": ["Die Wellenlänge ist ähnlich groß wie Spalten und Kanten im Haus, darum ist die Beugung deutlich.", "WLAN ist schneller als Licht.", "WLAN ist heller.", "WLAN braucht Luft zum Ausbreiten."], "fb": ["", "Beide sind gleich schnell.", "Es ist unsichtbar.", "Auch im Vakuum kommt es voran."]},
+{"id": "po-batterie-akku-tab", "m": 2, "th": "Elektrizität", "ti": "Akkus vergleichen", "text": "E = U · Q", "hint": "Volt mal Amperestunden ist Wattstunden.", "lsg": "36 · 15 = 540 Wh; 12 · 5 = 60 Wh; 600 : 12 = 50 Ah.", "typ": "tabelle", "tab": [["", "U in V", "Q in Ah", "E in Wh"], ["E-Bike", "36", "15", "?540"], ["Laptop", "12", "5", "?60"], ["Autobatterie", "12", "?50", "600"]], "gen": [10.8, 1.2, 1.0], "fol": {}, "fe": {}},
+{"id": "po-batterie-gross-mc", "m": 2, "th": "Elektrizität", "ti": "AA oder D?", "text": "Eine kleine AA-Batterie und eine dicke D-Batterie haben beide 1,5 V. Was ist bei der dicken anders?", "hint": "Was hängt von der Größe ab?", "lsg": "Gleiche Stoffe, gleiche Spannung. Mehr Stoff heißt mehr Amperestunden.", "typ": "mc", "opts": ["Sie enthält mehr Stoff, also mehr Energie, und hält länger.", "Sie hat heimlich mehr Spannung.", "Nichts, sie ist nur größer verpackt.", "Sie hat weniger Energie."], "fb": ["", "Die Spannung hängt nur von den Stoffen ab.", "Man merkt den Unterschied bei der Laufzeit.", "Umgekehrt."]},
+{"id": "po-batterie-serie-tab", "m": 2, "th": "Elektrizität", "ti": "Schaltungen", "text": "Jede Zelle: 1,5 V und 2 Ah.", "hint": "Serie: Spannungen addieren. Parallel: Ladungen addieren.", "lsg": "4 · 1,5 = 6 V; 3 · 2 = 6 Ah; 3 V und 2 Ah.", "typ": "tabelle", "tab": [["Schaltung", "U in V", "Q in Ah"], ["4 in Serie", "?6", "2"], ["3 parallel", "1,5", "?6"], ["2 in Serie", "?3", "?2"]], "gen": [0.12, 0.12, 0.06, 0.04], "fol": {}, "fe": {}},
+{"id": "po-batterie-alt-mc", "m": 2, "th": "Elektrizität", "ti": "Alt und neu gemischt", "text": "Warum soll man alte und neue Batterien nicht mischen?", "hint": "In Serie fließt durch alle derselbe Strom.", "lsg": "Die leere Zelle wird weiter „durchgedrückt“, bis sie beschädigt ist.", "typ": "mc", "opts": ["Die alte bremst die neue und kann auslaufen, weil sie zu weit entladen wird.", "Die neue wird dann alt angesteckt.", "Die Spannung wird zu hoch.", "Es ist egal."], "fb": ["", "Batterien haben keine Krankheiten.", "Sie wird eher zu klein.", "Auslaufende Batterien zerstören Geräte."]},
+{"id": "po-batterie-st-luecke", "m": 2, "th": "Elektrizität", "ti": "In der Batterie", "text": "Das unedle Metall gibt {{Elektronen|Protonen|Wärme}} ab und ist der {{Minuspol|Pluspol}}. Außen fließen die Elektronen durch den {{Draht|Becher}}, innen wandern {{Ionen|Elektronen|Neutronen}}. Ist das Zink verbraucht, ist die Batterie {{leer|voll}}.", "hint": "Zink und Kupfer.", "lsg": "Elektronen, Minuspol, Draht, Ionen, leer.", "typ": "luecke"},
+{"id": "po-batterie-st-mc", "m": 2, "th": "Elektrizität", "ti": "Länger spielen", "text": "Dein Controller braucht 2 Zellen in Serie (3 V). Wie spielst du doppelt so lange, ohne ihn zu beschädigen?", "hint": "Die Spannung muss gleich bleiben.", "lsg": "Gleiche Spannung, mehr Ladung.", "typ": "mc", "opts": ["mit Zellen, die doppelt so viele Amperestunden haben", "mit 4 Zellen in Serie", "mit einer Zelle", "mit umgedrehten Zellen"], "fb": ["", "6 V wären zu viel für das Gerät.", "1,5 V sind zu wenig.", "Dann läuft er gar nicht."]},
+{"id": "po-batterie-pk-dauer", "m": 2, "th": "Elektrizität", "ti": "Wie lange hält sie?", "text": "Ein Akku hat {q} Ah. Die Lampe braucht 0,5 A. Wie viele Stunden leuchtet sie?", "hint": "Ladung durch Strom.", "lsg": "{q} Ah : 0,5 A = {=ERG} h.", "vars": {"q": {"w": [2, 3, 5]}}, "f": "q/0.5", "u": "h", "err": [["q*0.5", "Dividieren."]]},
+{"id": "po-batterie-pk-zellen-tab", "m": 2, "th": "Elektrizität", "ti": "Wie viele Zellen?", "text": "Eine Lithium-Zelle hat 3,6 V.", "hint": "Durch 3,6.", "lsg": "18 : 3,6 = 5; 36 : 3,6 = 10; 360 : 3,6 = 100.", "typ": "tabelle", "tab": [["Gerät", "Spannung", "Zellen in Serie"], ["Akkuschrauber", "18 V", "?5"], ["E-Bike", "36 V", "?10"], ["E-Auto", "360 V", "?100"]], "gen": [0.1, 0.2, 2.0], "fol": {}, "fe": {}},
+{"id": "po-batterie-pk-gleich-mc", "m": 2, "th": "Elektrizität", "ti": "Zwei Kupfernägel", "text": "Jemand steckt zwei Kupfernägel in die Zitrone und misst 0 V. Was hat er falsch gemacht?", "hint": "Wovon hängt die Spannung ab?", "lsg": "Ohne Unterschied gibt keiner leichter Elektronen ab als der andere.", "typ": "mc", "opts": ["Er braucht zwei verschiedene Metalle.", "Die Zitrone ist zu klein.", "Er muss die Zitrone schütteln.", "Kupfer leitet nicht."], "fb": ["", "Auch eine riesige Zitrone hilft nicht.", "Schütteln ändert die Stoffe nicht.", "Kupfer leitet sehr gut."]},
+{"id": "po-batterie-pk-rekord-mc", "m": 2, "th": "Elektrizität", "ti": "Rekord-Zitronen", "text": "Mit 10 Zitronen in Serie (je 0,9 V) leuchtet eine LED nur schwach, obwohl 9 V reichen würden. Warum?", "hint": "Was passiert mit der Spannung, wenn Strom fließt?", "lsg": "Sobald Strom fließt, bleibt fast die ganze Spannung in den Zitronen.", "typ": "mc", "opts": ["Die Zitronen haben einen großen Innenwiderstand und liefern nur sehr wenig Strom.", "LEDs mögen keine Säure.", "9 V sind zu wenig für eine LED.", "Der Strom ist sauer."], "fb": ["", "Die LED hängt nur an den Drähten.", "2 bis 3 V genügen.", "Strom hat keinen Geschmack."]},
+{"id": "po-batterie-pk-muell-ein", "m": 2, "th": "Elektrizität", "ti": "Wohin damit?", "text": "Wohin gehört das?", "hint": "Was enthält wertvolle oder gefährliche Stoffe?", "lsg": "Alle Batterien und Akkus kann man in jedem Geschäft abgeben, das sie verkauft. Aufgeblähte Akkus nicht mehr laden und die Pole abkleben.", "typ": "einordnen", "felder": [{"t": "Sammelbox im Geschäft"}, {"t": "Restmüll"}], "karten": [["leere AA-Batterie", "Sammelbox im Geschäft"], ["aufgeblähter Handyakku", "Sammelbox im Geschäft"], ["zerbrochene Keramiktasse", "Restmüll"], ["Knopfzelle", "Sammelbox im Geschäft"], ["schmutziges Backpapier", "Restmüll"]]},
+{"id": "po-batterie-pk-auto-tab", "m": 2, "th": "Elektrizität", "ti": "Reichweite", "text": "Ein E-Auto braucht 18 kWh auf 100 km.", "hint": "Wie oft geht 18 hinein?", "lsg": "36 : 18 = 2, also 200 km; 300 km; 5 · 18 = 90 kWh.", "typ": "tabelle", "tab": [["Akku in kWh", "Reichweite in km"], ["36", "?200"], ["54", "?300"], ["?90", "500"]], "gen": [4.0, 6.0, 1.8], "fol": {}, "fe": {}},
+{"id": "po-drehmoment-hebel-tab", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Gleichgewicht", "text": "Ergänze so, dass nichts kippt.", "hint": "Kraft mal Abstand muss gleich sein.", "lsg": "600 : 600 = 1 m; 200 : 2 = 100 N; 60 : 1 = 60 N.", "typ": "tabelle", "tab": [["links: Kraft in N", "Abstand in m", "rechts: Kraft in N", "Abstand in m"], ["300", "2", "600", "?1"], ["50", "4", "?100", "2"], ["20", "3", "?60", "1"]], "gen": [0.02, 2.0, 1.2], "fol": {}, "fe": {}},
+{"id": "po-drehmoment-schere-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Die Astschere", "text": "Warum hat eine Astschere lange Griffe und kurze Schneiden?", "hint": "F₁ · r₁ = F₂ · r₂.", "lsg": "Zehnmal längerer Arm, zehnmal so große Kraft, aber nur ein Zehntel des Wegs.", "typ": "mc", "opts": ["Die Hand hat einen langen Hebelarm, der Ast einen kurzen. So wirkt am Ast eine viel größere Kraft.", "Damit man weiter vom Baum entfernt ist.", "Weil lange Griffe leichter sind.", "Damit die Schere schneller zugeht."], "fb": ["", "Das ist ein Nebeneffekt.", "Sie sind schwerer.", "Die Schneiden gehen sogar langsamer zu."]},
+{"id": "po-drehmoment-stand-ein", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Standfest?", "text": "Macht das einen Gegenstand standfester oder wackeliger?", "hint": "Schwerpunkt tief, Fläche breit.", "lsg": "Gewicht unten und breite Beine: standfester. Gewicht oben: wackeliger.", "typ": "einordnen", "felder": [{"t": "standfester"}, {"t": "wackeliger"}], "karten": [["Gewichte im Fuß des Sonnenschirms", "standfester"], ["Dachbox voll beladen", "wackeliger"], ["Beine beim Ringen weit auseinander", "standfester"], ["schwere Bücher ganz oben im Regal", "wackeliger"], ["Kiel aus Blei am Segelboot", "standfester"]]},
+{"id": "po-drehmoment-ruck-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Schwerer Rucksack", "text": "Warum beugst du dich mit einem schweren Rucksack nach vorne?", "hint": "Wo liegt der Schwerpunkt von dir und dem Rucksack?", "lsg": "Der Rucksack verschiebt den Schwerpunkt nach hinten. Vorbeugen gleicht das aus.", "typ": "mc", "opts": ["damit der gemeinsame Schwerpunkt wieder über den Füßen liegt", "damit der Rucksack leichter wird", "damit der Wind weniger bremst", "aus Gewohnheit"], "fb": ["", "Die Gewichtskraft bleibt gleich.", "Beim Gehen spielt der Wind kaum eine Rolle.", "Aufrecht würdest du nach hinten kippen."]},
+{"id": "po-drehmoment-st-tab", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Der Nagel im Brett", "text": "Ein Kuhfuß hebt einen Nagel. Man drückt mit 100 N am Ende des 0,6 m langen Arms. Der kurze Arm hat 0,03 m.", "hint": "Beide Drehmomente sind gleich.", "lsg": "100 · 0,6 = 60 N·m; 60 : 0,03 = 2000 N, das Zwanzigfache.", "typ": "tabelle", "tab": [["", ""], ["Drehmoment der Hand in N·m", "?60"], ["Kraft am Nagel in N", "?2000"]], "gen": [1.2, 40.0], "fol": {}, "fe": {}},
+{"id": "po-drehmoment-st-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Der schiefe Turm", "text": "Der Schiefe Turm von Pisa steht seit 800 Jahren schief. Warum fällt er nicht um?", "hint": "Wo ist die senkrechte Linie?", "lsg": "Erst wenn das Lot über den Rand der Grundfläche hinauswandert, kippt er.", "typ": "mc", "opts": ["Das Lot durch seinen Schwerpunkt trifft noch die Grundfläche.", "Weil er sehr leicht ist.", "Weil er sich dreht.", "Weil Marmor klebt."], "fb": ["", "Er wiegt rund 14 500 t.", "Er steht still.", "Kleben hält keinen Turm."]},
+{"id": "po-drehmoment-pk-moment", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Schraubenschlüssel", "text": "Jemand zieht mit {f} N an einem 0,5 m langen Schlüssel. Wie groß ist das Drehmoment?", "hint": "M = F · r", "lsg": "{f} N · 0,5 m = {=ERG} N·m.", "vars": {"f": {"w": [60, 100, 240]}}, "f": "f*0.5", "u": "Nm", "err": [["f/0.5", "Kraft mal Hebelarm."]]},
+{"id": "po-drehmoment-pk-mobile-tab", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Das Mobile", "text": "An einem Stab hängt links ein Fisch mit 30 g, 20 cm vom Faden entfernt.", "hint": "30 · 20 = 600.", "lsg": "600 : 20 = 30 cm; 600 : 60 = 10 cm; 600 : 40 = 15 cm.", "typ": "tabelle", "tab": [["rechts hängt", "Abstand in cm"], ["ein Stern mit 20 g", "?30"], ["ein Mond mit 60 g", "?10"], ["ein Vogel mit 40 g", "?15"]], "gen": [0.6, 0.2, 0.3], "fol": {}, "fe": {}},
+{"id": "po-drehmoment-pk-rad-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Fahrradpedal", "text": "In welcher Stellung der Kurbel wirkt beim Treten nach unten das größte Drehmoment?", "hint": "Kraft nach unten, Hebelarm senkrecht dazu.", "lsg": "Waagrechte Kurbel: voller Hebelarm. Oben und unten kann man nur mit dem Schwung des anderen Beins weiter.", "typ": "mc", "opts": ["wenn die Kurbel waagrecht steht", "wenn das Pedal ganz oben ist", "wenn das Pedal ganz unten ist", "immer gleich"], "fb": ["", "Dann zeigt die Kraft zur Achse, der Hebelarm ist null.", "Auch dann ist der Hebelarm null.", "Der wirksame Abstand ändert sich dauernd."]},
+{"id": "po-drehmoment-pk-vogel-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Flamingo", "text": "Ein Flamingo steht auf einem Bein. Wo muss sein Schwerpunkt liegen?", "hint": "Standfläche.", "lsg": "Die Standfläche ist klein, der Schwerpunkt muss genau darüber sein.", "typ": "mc", "opts": ["genau über dem Fuß", "über dem gehobenen Bein", "im Schnabel", "egal wo"], "fb": ["", "Dann würde er kippen.", "Der Schnabel ist leicht und weit vorne.", "Sonst fällt er um."]},
+{"id": "po-drehmoment-pk-tuer-mc", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Schubkarre", "text": "Eine Schubkarre wird beladen. Wo legst du die schweren Steine hin, damit du wenig heben musst?", "hint": "Die Drehachse ist das Rad.", "lsg": "Kurzer Hebelarm der Last, kleines Drehmoment, wenig Kraft an den Griffen.", "typ": "mc", "opts": ["möglichst nahe zum Rad", "möglichst nahe zu den Griffen", "genau in die Mitte", "das ist egal"], "fb": ["", "Dann trägst du fast alles selbst.", "Besser als hinten, aber nicht am besten.", "Der Abstand zur Achse entscheidet."]},
+{"id": "po-drehmoment-pk-teile-zuord", "m": 2, "th": "Impuls und Drehbewegungen", "ti": "Hebel im Alltag", "text": "Wo ist die Drehachse?", "hint": "Was bewegt sich nicht?", "lsg": "Gelenk, Schraube, Rad, Ellbogen.", "typ": "zuord", "paare": [["Nussknacker", "am Ende, beim Gelenk"], ["Schere", "in der Mitte, bei der Schraube"], ["Schubkarre", "am Rad"], ["Unterarm", "im Ellbogen"]]}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -17267,6 +17339,405 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
     ]
    }
   ]
+ },
+ {
+  "id": "v-po-groessen",
+  "m": 6,
+  "v": 1,
+  "titel": "Größenordnungen: vom Atom zum Weltall",
+  "beschr": "Mit Zehnerpotenzen durch die Welt reisen, in Größenordnungen denken und Fermi-Fragen lösen. Etwa 45 Minuten.",
+  "thema": "Grundlagen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Haar voller Atome",
+    "text": "**Leg Atome nebeneinander, bis sie so breit sind wie ein Haar. Wie viele brauchst du ungefähr?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | hundert |\n| B | zehntausend |\n| C | eine Million |\n| D | eine Billion |\n\nNotiere deine Schätzung. Am Ende rechnen wir nach."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen mit vielen Nullen",
+    "text": "**Die Erde ist 150 000 000 000 m von der Sonne entfernt. Wie schreibt man das so, dass man sich nicht verzählt?**\n\n[[Klick]]\n\n~ 150 000 000 000 m [[+]] = 1,5 · 10¹¹ m\n\nMan verschiebt das Komma um 11 Stellen.\n\n[[Klick]]\n\n| Zahl | als Zehnerpotenz | Vorsilbe |\n| 1 000 000 | 10⁶ | [[+]] Mega |\n| 1000 | 10³ | [[+]] Kilo |\n| 0,001 | [[+]] 10⁻³ | [[+]] Milli |\n| 0,000 001 | [[+]] 10⁻⁶ | [[+]] Mikro |\n| 0,000 000 001 | [[+]] 10⁻⁹ | [[+]] Nano |\n\n[[Klick]]\n\n> Die **Größenordnung** ist die nächstliegende Zehnerpotenz. Zwei Dinge unterscheiden sich um **eine** Größenordnung, wenn das eine rund **zehnmal** so groß ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Reise durch die Welt",
+    "text": "**Was liegt in der Mitte zwischen einem Atom und der Sonne?** Reise Schritt für Schritt, jeder Schritt ist zehnmal so groß.\n\n[[Animation pozehner]]\n\n[[Klick]]\n\n| | Größe |\n| Atomkern | [[+]] 10⁻¹⁵ bis 10⁻¹⁴ m |\n| Atom | [[+]] 10⁻¹⁰ m |\n| Haar (Dicke) | [[+]] 10⁻⁴ m |\n| Mensch | [[+]] 10⁰ m |\n| Erde | [[+]] 10⁷ m |\n| Sonne | [[+]] 10⁹ m |\n| Milch­straße | [[+]] 10²¹ m |\n\n[[Klick]]\n\nDie Mitte zwischen 10⁻¹⁰ m und 10⁹ m:\n\n[[Klick]]\n\nungefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-groessen-dinge-zuord",
+     "po-groessen-unterschied-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zeit in Zehnerschritten",
+    "text": "**Was ist länger: eine Million Sekunden oder eine Milliarde Sekunden? Um wie viel?** Schätz in Tagen und Jahren!\n\n[[Klick]]\n\n| Dauer | Beispiel |\n| 10⁻³ s | [[+]] Flügelschlag einer Mücke |\n| 1 s | [[+]] ein Herzschlag |\n| 10⁶ s | [[+]] rund 12 Tage |\n| 10⁹ s | [[+]] rund 32 Jahre |\n| 10¹⁷ s | [[+]] Alter der Erde |\n\n[[Klick]]\n\n> Zwischen Million und Milliarde liegt der Faktor 1000. Das ist der Unterschied zwischen **zwei Wochen** und **deinem halben Arbeitsleben**."
+   },
+   {
+    "typ": "text",
+    "titel": "Schätzen wie ein Physiker",
+    "text": "**Wie viele Haare hat ein Mensch am Kopf?** Niemand zählt sie. Man zerlegt die Frage.\n\n[[Klick]]\n\n| Teilfrage | Schätzung |\n| Wie groß ist die behaarte Fläche? | [[+]] rund 25 cm · 25 cm ≈ 600 cm² |\n| Wie viele Haare sind auf 1 cm²? | [[+]] rund 200 |\n\n~ N ≈ 600 · 200 [[+]] = 120 000 [[+]] ≈ 10⁵\n\n[[Klick]]\n\nSolche Fragen heißen **Fermi-Fragen**, nach dem Physiker Enrico Fermi. Es geht nicht um die genaue Zahl, sondern um die richtige Größenordnung.\n\n**Jetzt ihr:** Wie viele Semmeln werden in Oberösterreich an einem Tag gegessen?\n\n[[Klick]]\n\nZum Beispiel: 1,5 Millionen Menschen, jeder dritte isst eine, also rund 500 000. Andere Annahmen sind erlaubt, wenn du sie begründest."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-groessen-fermi-mc",
+     "po-groessen-modell-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Größen­ordnung | die nächstliegende Zehnerpotenz |\n> | Atom | 10⁻¹⁰ m |\n> | Atomkern | rund 10⁻¹⁵ bis 10⁻¹⁴ m, zehntausendmal kleiner oder mehr |\n> | Erde, Sonne | 10⁷ m, 10⁹ m |\n> | Fermi-Frage | zerlegen, schätzen, multiplizieren |\n\n**Rückblick:** Ein Haar hat 10⁻⁴ m, ein Atom 10⁻¹⁰ m.\n\n~ 10⁻⁴ : 10⁻¹⁰ [[+]] = 10⁶\n\nC ist richtig: rund eine Million Atome."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-groessen-st-mc",
+     "po-groessen-st-ein"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-waerme",
+  "m": 6,
+  "v": 1,
+  "titel": "Wärme, Temperatur und der erste Hauptsatz",
+  "beschr": "Teilchenbewegung, Wärmekapazität, Schmelzen und Verdampfen, und warum die Fahrradpumpe heiß wird. Etwa 45 Minuten.",
+  "thema": "Wärmelehre",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Die heiße Füllung",
+    "text": "**Die Käsekrainer außen ist schon essbar, der Käse innen verbrennt die Zunge. Beide kommen vom selben Grill. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Der Käse wird heißer als der Grill. |\n| B | Der Käse hat viel mehr Energie gespeichert und gibt sie an die Zunge ab. |\n| C | Käse erzeugt selbst Wärme. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Temperatur ist Bewegung",
+    "text": "**Was ist in heißer Luft anders als in kalter?** Verstell die Temperatur und beobachte die Teilchen.\n\n[[Animation puteilchen]]\n\n[[Klick]]\n\n| | kalt | heiß |\n| Teilchen | [[+]] langsam | [[+]] schnell |\n| Stöße an die Wand | [[+]] selten und schwach | [[+]] oft und stark: mehr Druck |\n\n[[Klick]]\n\n> **Temperatur** ist ein Maß für die mittlere Bewegungsenergie der Teilchen.\n> **Innere Energie** U ist die gesamte Energie aller Teilchen eines Körpers.\n> **Wärme** Q ist Energie, die von selbst vom heißeren zum kälteren Körper übergeht.\n\n[[Klick]]\n\nWas hat mehr innere Energie: eine Tasse Tee mit 80 °C oder ein Schwimmbecken mit 25 °C?\n\n[[Klick]]\n\nDas Becken. Es hat viel, viel mehr Teilchen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wasser ist träge",
+    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | J |\n> | c | spezifische Wärme­kapazität | J/(kg · °C) |\n> | m | Masse | kg |\n> | ΔT | Temperaturänderung | °C oder K |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-waerme-waermen-tab",
+     "po-waerme-see-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn Wärme nicht wärmer macht",
+    "text": "**Der Herd läuft auf voller Stufe, das Eiswasser bleibt bei 0 °C. Wohin geht die Energie?**\n\n[[Animation puschmelz]]\n\n[[Klick]]\n\n| 1 kg Wasser | Energie |\n| Eis schmelzen (0 °C bleibt 0 °C) | [[+]] 334 kJ |\n| von 0 °C auf 100 °C erwärmen | [[+]] 420 kJ |\n| verdampfen (100 °C bleibt 100 °C) | [[+]] 2260 kJ |\n\n[[Klick]]\n\nBeim Schmelzen und Verdampfen löst die Energie die **Bindungen** zwischen den Teilchen. Die Temperatur steigt dabei nicht.\n\n[[Klick]]\n\nWarum kühlt Schwitzen so gut?\n\n[[Klick]]\n\nJedes Gramm Schweiß nimmt beim Verdunsten rund 2400 J von der Haut mit."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Wege, ein Gas zu erwärmen",
+    "text": "**Beim Aufpumpen wird die Fahrradpumpe heiß, obwohl niemand sie heizt. Warum?**\n\n[[Animation poersth]]\n\n[[Klick]]\n\n| | Wärme Q | Arbeit W | innere Energie U |\n| heizen, Kolben fest | [[+]] +100 J | [[+]] 0 J | [[+]] +100 J |\n| schnell zusammendrücken | [[+]] 0 J | [[+]] +100 J | [[+]] +100 J |\n| heizen, Kolben beweglich | [[+]] +100 J | [[+]] −40 J | [[+]] +60 J |\n| schnell ausdehnen lassen | [[+]] 0 J | [[+]] −100 J | [[+]] −100 J |\n\n[[Klick]]\n\n> **Erster Hauptsatz:** Die innere Energie ändert sich durch **Wärme** und durch **Arbeit**.\n> ~ ΔU = Q + W\n\nDas ist der Satz von der Energieerhaltung, angewendet auf Wärme."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-waerme-haupt-tab",
+     "po-waerme-spray-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Temperatur | mittlere Bewegungs­energie der Teilchen |\n> | innere Energie U | Energie aller Teilchen zusammen |\n> | Wärme Q | geht von selbst von heiß nach kalt |\n> | erwärmen | Q = c · m · ΔT, Wasser: c = 4200 J/(kg · °C) |\n> | schmelzen, verdampfen | viel Energie, gleiche Temperatur |\n> | erster Hauptsatz | ΔU = Q + W |\n\n**Rückblick:** B ist richtig. Käse enthält viel Wasser und Fett, also viel gespeicherte Energie. Er klebt außerdem an der Zunge und leitet die Wärme gut weiter. Heißer als der Grill kann er nicht werden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-waerme-st-ein",
+     "po-waerme-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-entropie",
+  "m": 6,
+  "v": 1,
+  "titel": "Entropie und der zweite Hauptsatz",
+  "beschr": "Warum sich Kaffee und Milch nie wieder trennen, warum Motoren nie 100 % schaffen und wie eine Wärmepumpe arbeitet. Etwa 50 Minuten.",
+  "thema": "Wärmelehre",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der Film läuft rückwärts",
+    "text": "**Ein Ei fällt zu Boden und zerbricht. Spielt man den Film rückwärts ab, merkt es jeder sofort. Woran eigentlich?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Rückwärts würde die Energie­erhaltung verletzt. |\n| B | Rückwärts wäre nicht verboten, aber unvorstellbar unwahrscheinlich. |\n| C | Eier können grundsätzlich nicht fliegen. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum mischt sich alles?",
+    "text": "**Links blaues Gas, rechts nichts. Man zieht die Wand heraus. Kommen alle Teilchen wieder von selbst nach links?** Probiere es mit wenigen und mit vielen.\n\n[[Animation pomisch]]\n\n[[Klick]]\n\n| Anzahl der Teilchen | Wie wahrscheinlich sind alle links? |\n| 1 | 1 von 2 |\n| 2 | [[+]] 1 von 4 |\n| 4 | [[+]] 1 von 16 |\n| 10 | [[+]] 1 von 1024 |\n| 100 | [[+]] 1 zu einer Zahl mit 30 Nullen |\n\n[[Klick]]\n\nIn einem Zimmer sind rund 10²⁷ Teilchen.\n\n[[Klick]]\n\nDass alle Luft in eine Ecke wandert, ist nicht verboten, aber es geschieht nie."
+   },
+   {
+    "typ": "text",
+    "titel": "Entropie",
+    "text": "**Wie nennt man das, was dabei immer zunimmt?**\n\n[[Klick]]\n\n> **Entropie** ist ein Maß dafür, auf wie viele Arten die Teilchen angeordnet sein können. Viele Möglichkeiten heißt hohe Entropie.\n> **Zweiter Hauptsatz:** In einem abgeschlossenen System nimmt die Entropie von selbst nie ab.\n\n[[Klick]]\n\n| niedrige Entropie | hohe Entropie |\n| heiß und kalt getrennt | [[+]] alles lauwarm |\n| Milch und Kaffee getrennt | [[+]] Milchkaffee |\n| Energie im Benzin | [[+]] Wärme auf der Straße |\n\n[[Klick]]\n\nDaraus folgt: **Wärme geht von selbst nur von heiß nach kalt.** Und wir wissen, in welche Richtung die Zeit läuft.\n\n[[Klick]]\n\nAber ein Kühlschrank macht doch etwas kälter?\n\n[[Klick]]\n\nJa, er ist nicht abgeschlossen: Er braucht Strom und heizt die Küche stärker, als er innen kühlt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-entropie-richtung-ein",
+     "po-entropie-wurf-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Motoren brauchen Kälte",
+    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | höchstmöglicher Wirkungs­grad | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | K |\n> | T_heiß | Temperatur der heißen Seite | K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
+   },
+   {
+    "typ": "text",
+    "titel": "Andersherum: Wärme hinaufpumpen",
+    "text": "**Ein Kühlschrank und eine Wärmepumpe sind dasselbe Gerät. Was ist der Unterschied?**\n\n[[Bild ph-waermepumpe]]\n\n[[Klick]]\n\n| | pumpt Wärme von … | nach … |\n| Kühl­schrank | [[+]] innen | [[+]] in die Küche |\n| Wärme­pumpe | [[+]] Luft oder Boden draußen | [[+]] ins Haus |\n\n[[Klick]]\n\nAus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung?\n\n[[Klick]]\n\nNein, 2 bis 3 kWh kommen aus der Umgebung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-entropie-carnot-tab",
+     "po-entropie-meer-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Stellung nehmen",
+    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Entropie | Maß für die Zahl der möglichen Anordnungen |\n> | zweiter Hauptsatz | Entropie nimmt von selbst nie ab |\n> | Wärme | geht von selbst nur von heiß nach kalt |\n> | Wärme­kraft­maschine | braucht heiß und kalt, nie 100 % |\n> | höchster Wirkungs­grad | η = 1 − T_kalt : T_heiß, in Kelvin |\n> | Wärme­pumpe | pumpt Wärme mit Strom von kalt nach warm |\n\n**Rückblick:** B ist richtig. Die Energie würde auch rückwärts stimmen. Aber alle Teilchen des Bodens müssten sich im selben Moment genau passend bewegen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-entropie-st-luecke",
+     "po-entropie-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-brechung",
+  "m": 6,
+  "v": 1,
+  "titel": "Brechung, Totalreflexion und Beugung",
+  "beschr": "Warum der Pool flacher aussieht, wie Glasfaser Licht gefangen hält und warum Schall um die Ecke kommt. Etwa 50 Minuten.",
+  "thema": "Optik",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Der tiefe Pool",
+    "text": "**Ein Schwimmbecken sieht flacher aus, als es ist. Woran liegt das?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Wasser vergrößert alles. |\n| B | Das Licht ändert an der Wasseroberfläche seine Richtung. |\n| C | Das Auge wird vom Blau getäuscht. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Licht wird langsamer",
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n[[Klick]]\n\n| Stoff | Licht­geschwin­digkeit | Brechzahl n |\n| Vakuum, Luft | 300 000 km/s | 1 |\n| Wasser | [[+]] 225 000 km/s | [[+]] 1,33 |\n| Glas | [[+]] 200 000 km/s | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 km/s | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
+   },
+   {
+    "typ": "text",
+    "titel": "Messstation: Winkel ablesen",
+    "text": "**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| von Luft in Wasser: Einfalls­winkel | Brechungs­winkel |\n| 0° | 0° |\n| 30° | [[+]] 22° |\n| 45° | [[+]] 32° |\n| 60° | [[+]] 41° |\n\n[[Klick]]\n\n> **Brechung:** In einen Stoff, in dem Licht langsamer ist, wird es **zum Lot hin** gebrochen. Hinaus wird es **vom Lot weg** gebrochen.\n\nGenau rechnet man mit dem Sinus: n₁ · sin α = n₂ · sin β."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-brechung-lot-luecke",
+     "po-brechung-n-tab"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gefangenes Licht",
+    "text": "**Tauch unter und schau schräg nach oben: Ab einem gewissen Winkel ist die Wasseroberfläche ein Spiegel.** Finde den Winkel. Wähle „Wasser → Luft“.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| | Grenzwinkel |\n| Wasser | [[+]] rund 49° |\n| Glas | [[+]] rund 42° |\n| Diamant | [[+]] rund 24° |\n\n[[Klick]]\n\n> **Totalreflexion:** Will Licht aus einem Stoff mit größerer in einen mit kleinerer Brechzahl und ist der Winkel zu flach, wird es **vollständig** reflektiert.\n\n[[Klick]]\n\n| Anwendung | |\n| Glasfaser | [[+]] Licht läuft im Zickzack kilometerweit, trägt das Internet |\n| Endoskop | [[+]] Blick in den Magen |\n| Diamant | [[+]] funkelt, weil Licht oft hin und her geworfen wird |\n| Rückstrahler am Rad | [[+]] kleine Prismen werfen Licht zurück |"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum der Regenbogen Farben hat",
+    "text": "**Weißes Licht geht durch ein Prisma, heraus kommen Farben. Hat das Glas sie gemacht?**\n\n[[Bild po-prisma]]\n\n[[Klick]]\n\nNein. Blaues Licht ist in Glas und Wasser etwas **langsamer** als rotes.\n\n[[Klick]]\n\nDarum wird es stärker gebrochen, und die Farben trennen sich (**Dispersion**).\n\n[[Klick]]\n\n**Regenbogen:** Das Licht wird beim Eintritt in den Tropfen gebrochen, hinten reflektiert und beim Austritt wieder gebrochen. Wo muss die Sonne stehen?\n\n[[Klick]]\n\nImmer hinter dir."
+   },
+   {
+    "typ": "text",
+    "titel": "Um die Ecke",
+    "text": "**Du hörst jemanden um die Ecke reden, siehst ihn aber nicht. Warum kommt der Schall herum und das Licht nicht?** Verändere die Breite der Öffnung.\n\n[[Animation pobeug]]\n\n[[Klick]]\n\n| Öffnung | dahinter |\n| viel breiter als die Wellen­länge | [[+]] Welle geht gerade weiter, scharfer Schatten |\n| ungefähr so breit wie die Wellen­länge | [[+]] Welle breitet sich in alle Richtungen aus |\n\n[[Klick]]\n\n> **Beugung:** Wellen laufen um Hindernisse herum. Das merkt man stark, wenn die Öffnung **nicht viel größer als die Wellenlänge** ist.\n\n| | Wellen­länge | Türöffnung 1 m |\n| Stimme | rund 1 m | [[+]] starke Beugung |\n| Licht | rund 0,0005 mm | [[+]] keine merkliche Beugung |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-brechung-speer-mc",
+     "po-brechung-beug-ein"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Brechung | Richtungsänderung, weil die Geschwin­digkeit anders ist |\n> | Brechzahl | n = c : c_Stoff; Wasser 1,33; Glas 1,5 |\n> | langsamer | zum Lot hin |\n> | Total­reflexion | nur von n groß nach n klein, ab dem Grenzwinkel |\n> | Dispersion | Blau wird stärker gebrochen als Rot |\n> | Beugung | deutlich, wenn die Öffnung etwa so groß wie λ ist |\n\n**Rückblick:** B ist richtig. Ein Pool mit 2 m Tiefe sieht von oben nur rund 1,5 m tief aus. Warum ist das gefährlich?\n\n[[Klick]]\n\nNichtschwimmer unterschätzen die Tiefe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-brechung-st-mc",
+     "po-brechung-st-luecke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-batterie",
+  "m": 6,
+  "v": 1,
+  "titel": "Energie aus Batterien",
+  "beschr": "Warum zwei Metalle eine Spannung ergeben, was 4 Ah bedeuten, Serie und parallel, und was Akkus der Umwelt kosten. Etwa 50 Minuten.",
+  "thema": "Elektrizität",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Strom aus der Zitrone",
+    "text": "**Steckt man einen Zinknagel und eine Kupfermünze in eine Zitrone, misst man rund 1 V. Woher kommt die Energie?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | aus der Säure der Zitrone, sie ist voller Strom |\n| B | aus dem Zink, das sich langsam auflöst |\n| C | aus der Hand, die die Zitrone hält |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei verschiedene Metalle",
+    "text": "**Was passiert mit zwei gleichen Metallen?** Probiere die Paare durch.\n\n[[Animation pozelle]]\n\n[[Klick]]\n\n| Paar mit Kupfer | Spannung im Idealfall |\n| Magnesium | [[+]] 2,7 V |\n| Zink | [[+]] 1,1 V |\n| Eisen | [[+]] 0,8 V |\n| Kupfer | [[+]] 0 V |\n\n[[Klick]]\n\n| | |\n| Zink ist unedel | [[+]] gibt leicht Elektronen ab, geht in Lösung: **Minuspol** |\n| Kupfer ist edel | [[+]] nimmt Elektronen auf: **Pluspol** |\n| außen im Draht | [[+]] fließen Elektronen vom Zink zum Kupfer |\n| innen in der Lösung | [[+]] wandern Ionen und schließen den Kreis |\n\n[[Klick]]\n\n> Eine **Batterie** wandelt **chemische** in **elektrische** Energie um. Die Spannung hängt von den beiden Stoffen ab, **nicht** von ihrer Größe."
+   },
+   {
+    "typ": "text",
+    "titel": "Was steht auf dem Akku?",
+    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang, oder 1 A vier Stunden lang, oder …\n\n[[Klick]]\n\n0,4 A zehn Stunden lang.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | Wh |\n> | U | Spannung | V |\n> | Q | Ladung („Kapazität“) | Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-batterie-akku-tab",
+     "po-batterie-gross-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Hintereinander oder nebeneinander",
+    "text": "**Die Fernbedienung braucht 3 V, die Batterie liefert 1,5 V. Was tun?**\n\n[[Klick]]\n\n| Schaltung | Spannung | hält |\n| 2 Batterien in Serie (Plus an Minus) | [[+]] 3 V | [[+]] gleich lang |\n| 2 Batterien parallel (Plus an Plus) | [[+]] 1,5 V | [[+]] doppelt so lang |\n\n[[Klick]]\n\nEin E-Auto hat zum Beispiel 100 Zellen mit 3,7 V in Serie. Welche Spannung ist das?\n\n~ U = 100 · 3,7 V [[+]] = 370 V\n\n[[Klick]]\n\nWarum leuchtet die Taschenlampe mit alten Batterien schwach, obwohl das Messgerät noch 1,4 V zeigt?\n\n[[Klick]]\n\nDer **Innenwiderstand** ist gewachsen. Sobald Strom fließt, bleibt ein Teil der Spannung in der Batterie."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel passt in ein Kilogramm?",
+    "text": "**Warum fliegen große Flugzeuge noch nicht mit Akkus?**\n\n[[Bild po-dichte]]\n\n[[Klick]]\n\n| | Energie je kg |\n| Blei-Akku | [[+]] rund 35 Wh |\n| Lithium-Ionen-Akku | [[+]] rund 250 Wh |\n| Müsliriegel | [[+]] rund 4700 Wh |\n| Benzin | [[+]] rund 12 000 Wh |\n\n[[Klick]]\n\nBenzin enthält rund 50-mal so viel Energie je Kilogramm wie ein guter Akku. Warum fahren E-Autos trotzdem gut?\n\n[[Klick]]\n\nDer E-Motor nutzt rund 80 bis 90 %, der Benzinmotor nur rund 25 %. Und beim Bremsen lädt der Akku wieder auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-batterie-serie-tab",
+     "po-batterie-alt-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die andere Seite",
+    "text": "**Akkus machen die Energiewende möglich. Was ist der Preis?** Sammelt zu zweit, dann deckt auf.\n\n| Frage | |\n| Woher kommen Lithium, Kobalt, Nickel? | [[+]] vor allem Australien, Chile, Kongo, Indonesien; teils unter schlechten Arbeitsbedingungen |\n| Wie viel CO₂ steckt im Bau eines Autoakkus? | [[+]] einige Tonnen, je nach Strommix im Werk |\n| Was passiert danach? | [[+]] zweites Leben als Hausspeicher, dann Recycling |\n| Was kann ich tun? | [[+]] Akku länger nutzen, tauschen statt neues Gerät, nie in den Restmüll (Brandgefahr) |\n\n[[Klick]]\n\n**Stellung nehmen:** Soll jedes Handy so gebaut sein, dass man den Akku selbst tauschen kann? Die EU verlangt ab Februar 2027 leicht austauschbare Akkus in tragbaren Geräten. Nenn ein Argument der Hersteller dagegen und deine Antwort darauf."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Batterie | chemische Energie wird elektrische |\n> | Spannung | hängt von den Stoffen ab |\n> | Ladung in Ah | hängt von der Größe ab |\n> | Energie | E = U · Q |\n> | Serie | Spannungen addieren |\n> | parallel | Ladungen addieren |\n\n**Rückblick:** B ist richtig. Woran merkt man es?\n\n[[Klick]]\n\nDer Zinknagel wird mit der Zeit dünner. Die Zitrone dient nur als Lösung, in der Ionen wandern."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-batterie-st-luecke",
+     "po-batterie-st-mc"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-po-drehmoment",
+  "m": 6,
+  "v": 1,
+  "titel": "Drehmoment, Hebel und Schwerpunkt",
+  "beschr": "Warum lange Hebel helfen, wann ein Kran kippt und was einen Doppeldeckerbus auf den Rädern hält. Etwa 45 Minuten.",
+  "thema": "Impuls und Drehbewegungen",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Die festsitzende Schraube",
+    "text": "**Die Radmutter lässt sich nicht lösen. Die Mechanikerin steckt ein langes Rohr auf den Schraubenschlüssel, und es geht. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Durch das Rohr wird ihre Kraft größer. |\n| B | Dieselbe Kraft dreht stärker, weil sie weiter außen angreift. |\n| C | Das Rohr macht den Schlüssel schwerer. |\n\nBegründe in einem Satz."
+   },
+   {
+    "typ": "text",
+    "titel": "Kraft mal Hebelarm",
+    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | N·m |\n> | F | Kraft, senkrecht zum Hebelarm | N |\n> | r | Hebelarm, Abstand zur Drehachse | m |\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kran darf nicht kippen",
+    "text": "**Warum kann ein Kran außen weniger heben als innen?** Hebe Lasten und halte ihn im Gleichgewicht.\n\n[[Animation pokran]]\n\n[[Klick]]\n\n| Last | Abstand | Dreh­moment der Last |\n| 2 t (20 kN) | 10 m | [[+]] 200 kN·m |\n| 2 t (20 kN) | 40 m | [[+]] 800 kN·m |\n| 8 t (80 kN) | 10 m | [[+]] 800 kN·m |\n\n[[Klick]]\n\n> **Hebelgesetz:** Im Gleichgewicht sind die Drehmomente links und rechts gleich groß.\n> ~ F₁ · r₁ = F₂ · r₂\n\nDarum hängt am Kran ein Schild: außen 2 t, innen 8 t."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "po-drehmoment-hebel-tab",
+     "po-drehmoment-schere-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wo ist der Schwerpunkt?",
+    "text": "**Warum kippt ein Doppeldeckerbus nicht, obwohl er so hoch ist?** Neige den Bus. Wo sitzen die Fahrgäste am besten?\n\n[[Animation pokipp]]\n\n[[Klick]]\n\n| | kippt ab ungefähr |\n| leer | [[+]] 37° |\n| alle oben | [[+]] 30° |\n| alle unten | [[+]] 39° |\n\n[[Klick]]\n\n> Im **Schwerpunkt** kann man sich die ganze Masse vereint denken. Ein Körper steht, solange die **senkrechte Linie** durch den Schwerpunkt die **Standfläche** trifft.\n\n[[Klick]]\n\nWas macht etwas standfest?\n\n[[Klick]]\n\nEin tiefer Schwerpunkt und eine breite Standfläche.\n\n**Mini-Experiment:** Stell dich mit dem Rücken und den Fersen an eine Wand. Heb eine Münze vor deinen Füßen auf, ohne die Knie zu beugen.\n\n[[Klick]]\n\nEs geht nicht: Das Gesäß kann nicht nach hinten ausweichen, der Schwerpunkt wandert vor die Zehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "po-drehmoment-stand-ein",
+     "po-drehmoment-ruck-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drehen braucht Drehmoment",
+    "text": "**Ein Drehmoment macht für Drehungen, was eine Kraft für geradlinige Bewegungen macht.**\n\n| geradeaus | Drehung |\n| Kraft ändert die Geschwin­digkeit | [[+]] Dreh­moment ändert die Drehgeschwindigkeit |\n| große Masse ist träge | [[+]] Masse weit außen ist besonders träge |\n| Impuls bleibt ohne Kraft erhalten | [[+]] Drehimpuls bleibt ohne Dreh­moment erhalten |\n\n[[Klick]]\n\nWarum trägt eine Seiltänzerin eine lange Stange?\n\n[[Klick]]\n\nDie Masse weit außen macht sie träge gegen das Kippen. Sie gewinnt Zeit, um auszugleichen. Hängen die Enden nach unten, liegt auch der Schwerpunkt tiefer.\n\nMehr dazu: [[Lernpfad: Kreisbewegung und Drehimpuls]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | | Merke |\n> | Dreh­moment | M = F · r, Einheit N·m |\n> | Hebelgesetz | F₁ · r₁ = F₂ · r₂ |\n> | langer Hebel | weniger Kraft, mehr Weg |\n> | Schwer­punkt | dort denkt man sich die ganze Masse |\n> | steht sicher | Linie durch den Schwer­punkt trifft die Standfläche |\n\n**Rückblick:** B ist richtig. Ihre Kraft bleibt gleich, nur der Hebelarm wird länger.\n\n**Achtung:** N·m ist hier keine Energie, obwohl 1 J auch 1 N·m ist. Beim Drehmoment stehen Kraft und Hebelarm **senkrecht** aufeinander, bei der Arbeit wirkt die Kraft **entlang** des Wegs."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "po-drehmoment-st-tab",
+     "po-drehmoment-st-mc"
+    ]
+   }
+  ]
  }
 ]/*VORLAGEN*/;
 /* Fertige Aufgabenpakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
@@ -19482,6 +19953,102 @@ const PK_VORLAGEN=/*PAKETE*/[
    "po-mini-pk-oft-mc",
    "po-mini-pk-wahl-mc",
    "po-mini-pk-co2-tab"
+  ]
+ },
+ {
+  "id": "pk-po-groessen",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Größenordnungen: vom Atom zum Weltall",
+  "thema": "Grundlagen",
+  "beschr": "Passt zum Lernpfad „Größenordnungen: vom Atom zum Weltall“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-groessen-pk-vor-tab",
+   "po-groessen-pk-zeit-zuord",
+   "po-groessen-pk-blatt-mc",
+   "po-groessen-pk-wasser-mc",
+   "po-groessen-pk-licht-tab",
+   "po-groessen-pk-genau-mc"
+  ]
+ },
+ {
+  "id": "pk-po-waerme",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Wärme, Temperatur und der erste Hauptsatz",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Wärme, Temperatur und der erste Hauptsatz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-waerme-pk-tee",
+   "po-waerme-pk-metall-mc",
+   "po-waerme-pk-misch-tab",
+   "po-waerme-pk-foehn-mc",
+   "po-waerme-pk-teilchen-luecke",
+   "po-waerme-pk-eis-mc"
+  ]
+ },
+ {
+  "id": "pk-po-entropie",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Entropie und der zweite Hauptsatz",
+  "thema": "Wärmelehre",
+  "beschr": "Passt zum Lernpfad „Entropie und der zweite Hauptsatz“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-entropie-pk-teil-zuord",
+   "po-entropie-pk-pumpe-tab",
+   "po-entropie-pk-kelvin-mc",
+   "po-entropie-pk-abwaerme-mc",
+   "po-entropie-pk-zimmer-mc",
+   "po-entropie-pk-umkehr-ein"
+  ]
+ },
+ {
+  "id": "pk-po-brechung",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Brechung, Totalreflexion und Beugung",
+  "thema": "Optik",
+  "beschr": "Passt zum Lernpfad „Brechung, Totalreflexion und Beugung“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-brechung-pk-zeit-tab",
+   "po-brechung-pk-loeffel-mc",
+   "po-brechung-pk-senk-mc",
+   "po-brechung-pk-fern-mc",
+   "po-brechung-pk-farbe-zuord",
+   "po-brechung-pk-wlan-mc"
+  ]
+ },
+ {
+  "id": "pk-po-batterie",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Energie aus Batterien",
+  "thema": "Elektrizität",
+  "beschr": "Passt zum Lernpfad „Energie aus Batterien“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-batterie-pk-dauer",
+   "po-batterie-pk-zellen-tab",
+   "po-batterie-pk-gleich-mc",
+   "po-batterie-pk-rekord-mc",
+   "po-batterie-pk-muell-ein",
+   "po-batterie-pk-auto-tab"
+  ]
+ },
+ {
+  "id": "pk-po-drehmoment",
+  "m": 6,
+  "v": 1,
+  "titel": "Übung: Drehmoment, Hebel und Schwerpunkt",
+  "thema": "Impuls und Drehbewegungen",
+  "beschr": "Passt zum Lernpfad „Drehmoment, Hebel und Schwerpunkt“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen, Anwenden und Stellung nehmen.",
+  "aufgaben": [
+   "po-drehmoment-pk-moment",
+   "po-drehmoment-pk-mobile-tab",
+   "po-drehmoment-pk-rad-mc",
+   "po-drehmoment-pk-vogel-mc",
+   "po-drehmoment-pk-tuer-mc",
+   "po-drehmoment-pk-teile-zuord"
   ]
  }
 ]/*PAKETE*/;
@@ -32556,14 +33123,14 @@ BILDER['po-pvtag']={alt:'Leistung über den Tag: Süddach mit hohem Gipfel zu Mi
 BILDER['po-motoren']={alt:'Von 100 Joule kommen beim Benzinmotor 25 an die Räder und 75 werden Wärme, beim Elektromotor 80 an die Räder und 20 Wärme.',w:420,h:190,mw:460,svg(){const Z=(y,t,n,c)=>puTx(6,y-8,t,{s:15,a:'start'})+phRe(6,y,n*3.9,42,c)+phRe(6+n*3.9,y,(100-n)*3.9,42,'#f5b7b1')+puTx(6+n*1.95,y+27,n+' J Räder',{s:14.5,c:'#fff'})+puTx(6+n*3.9+(100-n)*1.95,y+27,(100-n)+' J'+(n<50?' Wärme':''),{s:14.5,c:'#7b241c'});return Z(30,'Benzinmotor: 100 J aus dem Tank',25,'#b9770e')+Z(124,'Elektromotor: 100 J aus der Steckdose',80,'#1e8449')}};
 ANIM.pokal={unter:'Ausgangspunkt sind 20 °C. Ohne Verluste gerechnet: 1 kcal erwärmt 1 Liter Wasser um 1 °C, 860 kcal sind 1 kWh.',foto:{k:['Müsliriegel','▶ Umwandeln'],zeit:1,neben:true,t:'Ein Riegel mit 120 kcal steckt voller Energie.'},init(box){
   const N=[['Apfel',80],['Müsliriegel',120],['Schokolade',540]],Z=(x,y,a)=>a===0?puKr(x,y,20,'#c0392b','#7b241c',2)+svgL(x,y-20,x+4,y-30,'#6e2c00',3)+puEl(x+11,y-27,8,4,'#58a55c'):a===1?phRe(x-32,y-12,64,24,'#c8965a',' rx="5" stroke="#6e2c00" stroke-width="2"')+[0,1,2,3,4,5].map(i=>puKr(x-24+i*10,y-4+(i%2)*8,3,i%2?'#6e2c00':'#f4d03f')).join(''):phRe(x-34,y-24,68,48,'#6e2c00',' rx="3" stroke="#3e1800" stroke-width="2"')+[1,2,3].map(i=>svgL(x-34+i*17,y-24,x-34+i*17,y+24,'#3e1800',1.6)).join('')+svgL(x-34,y,x+34,y,'#3e1800',1.6);
-  puWerk(box,{h:238,S:{a:1,q:0},start:'▶ Umwandeln',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.q=0}]),akt:1,tick(S,dt){if(S.q>=1)return false;S.q=Math.min(1,S.q+dt*.5)},mal(S){const k=N[S.a][1],q=S.q,L=6,d=k*q/L;let s=puTx(56,44,N[S.a][0],{s:14.5})+Z(56,92,S.a)+puTx(56,146,k+' kcal',{s:17,c:PU_U})+puTx(56,166,abZ(k/860,2)+' kWh',{s:14,b:0})+phPf(104,82,136,62,'#8a94a0',3)+phPf(104,104,136,150,'#8a94a0',3);
+  puWerk(box,{h:238,S:{a:1,q:0},start:'▶ Umwandeln',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.q=0}]),akt:1,tick(S,dt){if(S.q>=1)return false;S.q=Math.min(1,S.q+dt*.5)},mal(S){const k=N[S.a][1],q=S.q,L=6,d=k*q/L;let s=puTx(56,44,N[S.a][0],{s:14.5})+Z(56,92,S.a)+puTx(56,146,k+' kcal',{s:17,c:PU_U})+puTx(56,166,abZ(k/860,2)+' kWh',{s:14,b:0})+phPf(104,82,136,62,'#8a94a0',3)+phPf(104,104,140,164,'#8a94a0',3);
       s+=puTx(150,24,'6 Liter Wasser erwärmen',{s:14,a:'start'})+phRe(150,34,90,72,'#fff',' rx="6" stroke="#333" stroke-width="2.4"')+phRe(153,48,84,55,puH('#8ec6ea','#e57368',Math.min(1,d/80)))+puThm(262,32,76,(20+Math.min(d,80))/100,PU_Q)+puTx(284,66,Math.round(20+Math.min(d,80))+' °C',{s:16,a:'start',c:PU_Q})+(20+d>=100?puTx(284,86,'kocht!',{s:14,a:'start'}):puTx(284,86,'+'+Math.round(d)+' °C',{s:14,a:'start',b:0}));
-      const h=k/860*100*q;s+=puTx(150,138,'oder: LED-Lampe (10 W)',{s:14,a:'start'})+puGl(172,212,q>0?.9:0,.9)+puTx(204,178,abZ(h,h<10?1:0)+' Stunden',{s:17,a:'start',c:PU_G})+phRe(204,190,Math.max(1,h*2.2),12,'#58b368',' rx="3"');return[s,`${N[S.a][0]}: ${k} kcal erwärmen 6 Liter Wasser um ${Math.round(k/L)} Grad oder lassen eine LED ${Math.round(k/8.6)} Stunden leuchten.`]},
+      const h=k/860*100*q;s+=puTx(150,138,'oder: LED-Lampe (10 W)',{s:14,a:'start'})+puGl(172,214,q>0?.5:0,.62)+puTx(204,178,abZ(h,h<10?1:0)+' Stunden',{s:17,a:'start',c:PU_G})+phRe(204,190,Math.max(1,h*2.2),12,'#58b368',' rx="3"');return[s,`${N[S.a][0]}: ${k} kcal erwärmen 6 Liter Wasser um ${Math.round(k/L)} Grad oder lassen eine LED ${Math.round(k/8.6)} Stunden leuchten.`]},
     text(S){const k=N[S.a][1];return!S.q?['Wie lange leuchtet die Lampe damit?','Schätz zuerst, dann „Umwandeln“.']:S.q<1?['Die Energie wird umgewandelt …','']:[`${k} kcal reichen für ${Math.round(k/8.6)} Stunden Licht`,'In Wirklichkeit ginge bei der Umwandlung in Strom über die Hälfte als Wärme weg.']}})}};
 ANIM.porampe={unter:'Ein Hocker (30 kg, Gewichtskraft 300 N) kommt 1 m höher. Ohne Reibung. Die orange Fläche ist die Arbeit: Kraft mal Weg.',foto:{sl:[.5],zeit:1,knopf:1,neben:true,t:'Längerer Weg, kleinere Kraft. Die Fläche bleibt gleich groß.'},init(box){
-  puWerk(box,{h:262,S:{l:1,q:0},start:'▶ Hinauf',reg:[['l','Länge',1,5,.5,v=>String(v).replace('.',',')+' m']],tick(S,dt){if(S.q>=1){S.q=0}S.q=Math.min(1,S.q+dt*.45);if(S.q>=1)return false},mal(S){const l=S.l,F=300/l,k=50,b=Math.sqrt(Math.max(0,l*l-1))*k,x1=284,x0=x1-b,yb=124,a=Math.atan2(k,b||.001);let s=phRe(0,yb,360,8,'#a1887f')+phRe(x1,yb-k,76,k,'#c8965a',' stroke="#6e2c00" stroke-width="1.6"')+puTx(x1+38,yb-20,'Bühne',{s:14});if(l>1)s+=puPo([[x0,yb],[x1,yb],[x1,yb-k]],'#e8d3b5','#6e2c00',1.8);
-      const q=S.q,px=l>1?x0+b*q:x1-24,py=yb-k*q,g=l>1?-a*180/Math.PI:0;s+=`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(g)})">${phRe(-20,-24,40,8,'#922b21',' rx="3" stroke="#333" stroke-width="1.4"')+svgL(-14,-16,-14,0,'#333',3)+svgL(14,-16,14,0,'#333',3)+svgL(-14,-6,14,-6,'#333',1.6)}</g>`;const w=F*.2,ux=l>1?Math.cos(a):0,uy=l>1?-Math.sin(a):-1,nx=px+(l>1?-Math.sin(a)*20:0),ny=py-(l>1?Math.cos(a)*20:22);s+=phPf(nx,ny,nx+ux*w,ny+uy*w,PU_G,4.5);
-      const X=v=>46+v*56,Y=v=>232-v*.25;s+=poAch(46,352,232,150,'Weg in m','').replace('','')+puTx(54,158,'Kraft in N',{s:13,a:'start'})+phRe(46,Y(F),l*56*q,F*.25,'#f0b27a')+phRe(46,Y(F),l*56,F*.25,'none',' stroke="#c05a00" stroke-width="2"')+[1,2,3,4,5].map(v=>puTx(X(v),247,v,{s:12.5,b:0})).join('')+[100,200,300].map(v=>puTx(41,Y(v)+4,v,{s:12,a:'end',b:0})).join('');
+  puWerk(box,{h:282,S:{l:1,q:0},start:'▶ Hinauf',reg:[['l','Länge',1,5,.5,v=>String(v).replace('.',',')+' m']],tick(S,dt){if(S.q>=1){S.q=0}S.q=Math.min(1,S.q+dt*.45);if(S.q>=1)return false},mal(S){const l=S.l,F=300/l,k=50,b=Math.sqrt(Math.max(0,l*l-1))*k,x1=284,x0=x1-b,yb=124,a=Math.atan2(k,b||.001);let s=phRe(0,yb,360,8,'#a1887f')+phRe(x1,yb-k,76,k,'#c8965a',' stroke="#6e2c00" stroke-width="1.6"')+puTx(x1+38,yb-20,'Bühne',{s:14});if(l>1)s+=puPo([[x0,yb],[x1,yb],[x1,yb-k]],'#e8d3b5','#6e2c00',1.8);
+      const q=S.q,px=l>1?x0+b*q:x1-24,py=yb-k*q,g=l>1?-a*180/Math.PI:0;s+=`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(g)})">${phRe(-20,-24,40,8,'#922b21',' rx="3" stroke="#333" stroke-width="1.4"')+svgL(-14,-16,-14,0,'#333',3)+svgL(14,-16,14,0,'#333',3)+svgL(-14,-6,14,-6,'#333',1.6)}</g>`;const w=F*.2,ux=l>1?Math.cos(a):0,uy=l>1?-Math.sin(a):-1,nx=px+(l>1?-Math.sin(a)*10+Math.cos(a)*24:0),ny=py-(l>1?Math.cos(a)*10+Math.sin(a)*24:26);s+=phPf(nx,ny,nx+ux*w,ny+uy*w,PU_G,4.5);
+      const X=v=>46+v*56,Y=v=>232-v*.25;s+=poAch(46,352,232,142,'Weg in m','')+puTx(54,150,'Kraft in N',{s:13,a:'start'})+phRe(46,Y(F),l*56*q,F*.25,'#f0b27a')+phRe(46,Y(F),l*56,F*.25,'none',' stroke="#c05a00" stroke-width="2"')+[1,2,3,4,5].map(v=>puTx(X(v),247,v,{s:12.5,b:0})).join('')+[100,200,300].map(v=>puTx(41,Y(v)+4,v,{s:12,a:'end',b:0})).join('');
       s=phAnz(4,104,'F',Math.round(F),'N',PU_G)+phAnz(114,100,'s',String(l).replace('.',','),'m',PU_U)+phAnz(220,132,'F · s',300,'J',PU_K)+s;return[s,`Rampe ${l} m, Kraft ${Math.round(F)} N, Arbeit 300 J`]},
     text(S){return S.l===1?['Senkrecht heben: 300 N, 1 m','Verlängere die Rampe. Was wird kleiner, was größer?']:[`${Math.round(300/S.l)} N auf ${String(S.l).replace('.',',')} m`,'Die orange Fläche bleibt immer gleich groß: 300 J.']}})}};
 
@@ -32668,6 +33235,67 @@ ANIM.posens={unter:'Ein Sonnentag im Glashaus. Rot: Temperatur drinnen, grau: dr
   puWerk(box,{h:250,S:{g:25,h:0},reg:[['g','Fenster auf ab',20,32,1,v=>v+' °C'],['h','Abstand bis zu',0,6,1,v=>v+' °C']],mal(S){const o=R(S),X=h=>40+h*12.9,Y=t=>206-(t-8)*5.2;let s='';for(const q of o)if(q[3])s+=phRe(X(q[0]),40,1.2,166,'#d4e8fa');s+=poAch(40,356,206,38,'Uhrzeit','°C')+[10,20,30].map(t=>svgL(40,Y(t),350,Y(t),'#dfe5ea',1)+puTx(34,Y(t)+5,t,{s:13,a:'end',b:0})).join('')+[0,6,12,18,24].map(h=>puTx(X(h)-(h===24?4:0),222,h,{s:13,b:0})).join('')+svgL(40,Y(S.g),350,Y(S.g),PU_U,1.8,'6 4')+(S.h?svgL(40,Y(S.g-S.h),350,Y(S.g-S.h),PU_I,1.8,'6 4'):'')+puTx(44,Y(S.g)-5,'auf',{s:13,a:'start',c:PU_U})+(S.h?puTx(44,Y(S.g-S.h)+14,'zu',{s:13,a:'start',c:PU_I}):'');
       s+=poLin(o.map(q=>[X(q[0]),Y(q[2])]),'#8a94a0',2.2)+poLin(o.map(q=>[X(q[0]),Y(q[1])]),PU_Q,2.4);const M=Math.max(...o.map(q=>q[1]));S.n=o.n;S.M=M;s=phAnz(84,142,'höchstens',Math.round(M),'°C',PU_Q)+phAnz(232,124,'Motor',o.n+'-','mal',o.n>20?PU_Q:PU_G).replace('- mal','-mal')+s;return[s,`Motor schaltet ${o.n}-mal, höchstens ${Math.round(M)} Grad.`]},
     text(S){return S.h===0?['Der Motor schaltet fast dauernd','Gib ihm einen Abstand zwischen Auf und Zu.']:S.n>14?['Schon besser, aber noch oft','']:S.M>31?['Der Motor hat Ruhe, aber es wird sehr heiß','Tomaten mögen es bis rund 28 °C.']:['Gut geregelt','Wenig Schalten und nie zu heiß.']}})}};
+
+/* ---------- AHS-Oberstufe, 6. Klasse: Größenordnungen, Wärmelehre ---------- */
+const poHoch=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+ANIM.pozehner={unter:'Jeder Schritt ist zehnmal so groß wie der vorige. Die Bilder sind nicht maßstäblich.',foto:{sl:[.35],neben:true,t:'10⁰ m ist die Größenordnung eines Menschen.'},init(box){
+  const E='#1f4e9e',K=(f,st)=>()=>puKr(180,92,46,f,st||'#333',2),D=[[-15,'Proton','Baustein des Atomkerns',()=>puKr(180,92,46,'#e74c3c','#7b241c',2)+puTx(180,101,'+',{s:30,c:'#fff'})],[-14,'Atomkern (Blei)','208 Protonen und Neutronen',()=>Array.from({length:22},(_,i)=>{const a=i*2.4,r=9.5*Math.sqrt(i);return puKr(180+r*Math.cos(a),92+r*Math.sin(a),11,i%2?'#e74c3c':'#aab7b8','#555',1)}).join('')],[-10,'Atom','Kern mit Elektronenhülle',()=>puKr(180,92,50,'#d6eaf8')+puKr(180,92,32,'#aed6f1')+puKr(180,92,2.5,'#c0392b')],[-9,'Molekül','zum Beispiel Zucker',()=>[[-30,0,'#444'],[-10,-16,'#444'],[14,-14,'#c0392b'],[32,2,'#444'],[12,18,'#444'],[-14,18,'#c0392b'],[-46,-14,'#eee'],[48,-12,'#eee']].map(a=>puKr(180+a[0],92+a[1],12,a[2],'#333',1.4)).join('')],[-7,'Virus','nur im Elektronenmikroskop zu sehen',()=>Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return svgL(180+34*Math.cos(a),92+34*Math.sin(a),180+50*Math.cos(a),92+50*Math.sin(a),'#a04000',3)+puKr(180+51*Math.cos(a),92+51*Math.sin(a),4.5,'#d35400')}).join('')+puKr(180,92,35,'#e59866','#a04000',2)],[-6,'Bakterium','rund ein Tausendstel Millimeter',()=>phRe(136,74,88,36,'#7dcea0',' rx="18" stroke="#1e8449" stroke-width="2"')+puPa('M224 92 q12 -12 22 0 t22 0',0,'#1e8449',2.4)],[-5,'Zelle','Blutkörperchen, Hautzelle',()=>puEl(180,92,56,40,'#fadbd8','#c0392b',2)+puKr(190,92,14,'#c39bd3','#6c3483',1.6)],[-4,'Haar','Dicke eines Haars',()=>puPa('M160 40 Q176 92 156 146 M182 40 Q198 92 178 146',0,'#6e2c00',8)],[-3,'Salzkorn','rund 1 Millimeter',()=>puPo([[150,70],[190,60],[216,78],[212,116],[170,128],[146,108]],'#fdfefe','#7f8c8d',2)],[-2,'Ameise','rund 1 Zentimeter',()=>puEl(150,96,20,14,'#333')+puEl(180,92,12,10,'#333')+puKr(204,88,11,'#333')+[-10,0,10].map(d=>svgL(180+d*.6,98,180+d*2.6,122,'#333',2.4)).join('')],[-1,'Maus','rund 10 Zentimeter',()=>puEl(178,98,38,22,'#a6acaf','#555',2)+puKr(216,90,14,'#a6acaf','#555',2)+puKr(210,76,8,'#f5b7b1','#555',1.6)+puKr(222,88,2,'#111')+puPa('M140 102 q-22 4 -30 -14',0,'#555',2.4)],[0,'Mensch','1 bis 2 Meter',()=>phTomS(180,148,1.9)],[1,'Haus, Blauwal','rund 10 Meter',()=>puHaus(180,146,3)],[2,'Kirchturm, Donaubrücke','der Linzer Dom ist 135 m hoch',()=>phRe(164,90,32,56,'#d5d8dc',' stroke="#333" stroke-width="2"')+puPo([[160,90],[180,30],[200,90]],'#5d6d7e','#333',2)+phRe(174,106,12,18,'#34495e')],[3,'Berg','der Traunstein ist 1691 m hoch',()=>puPo([[110,146],[160,64],[186,84],[206,50],[256,146]],'#95a5a6','#555',2)+puPo([[192,72],[206,50],[219,76],[206,82]],'#fff')],[4,'Mount Everest, Kleinstadt','rund 10 Kilometer',()=>[[120,1.3],[150,1.7],[184,2],[218,1.5],[246,1.2]].map(a=>puHaus(a[0],146,a[1],a[0]%4?'#c0392b':'#a04000')).join('')],[5,'Oberösterreich','rund 100 Kilometer',()=>puPa('M130 70 L160 54 L196 60 L232 56 L238 84 L216 104 L206 134 L178 128 L150 116 L134 96 Z','#7dcea0','#1e8449',2.4)+puKr(206,84,4,'#c0392b')+puTx(206,76,'Linz',{s:13})],[6,'Mond, Österreich','der Mond misst 3500 Kilometer',K('#d5d8dc','#7f8c8d')],[7,'Erde','rund 13 000 Kilometer',()=>K('#4aa3df','#1f4e79')()+puPa('M150 70 q16 -12 30 0 q-2 18 -18 20 q-16 -4 -12 -20 Z M184 84 q22 -6 26 12 q-6 24 -20 26 q-10 -16 -6 -38 Z','#7cb342')],[8,'Jupiter','140 000 Kilometer',()=>K('#e8c39e','#8d5a2b')()+[-22,-6,12,26].map(d=>svgL(180-Math.sqrt(46*46-d*d),92+d,180+Math.sqrt(46*46-d*d),92+d,'#b9770e',5)).join('')],[9,'Sonne','1,4 Millionen Kilometer',()=>puSo(180,92,38)],[11,'Erde bis Sonne','150 Millionen Kilometer',()=>puSo(110,92,18)+puKr(260,92,5,'#2e86c1')+svgL(140,92,250,92,'#888',1.6,'5 4')],[13,'Sonnensystem','bis hinter den Neptun',()=>[18,32,46,58].map(r=>puEl(180,92,r*1.5,r*.62,0,'#7f8c8d',1.4)).join('')+puKr(180,92,6,'#f7c600')],[16,'ein Lichtjahr','der nächste Stern ist 4 Lichtjahre entfernt',()=>phSte(26,200,104,80,40)],[21,'Milchstraße','100 000 Lichtjahre',()=>phRe(80,40,200,106,'#0b1330',' rx="8"')+[0,1].map(k=>puPa('M'+Array.from({length:40},(_,i)=>{const a=i*.16+k*Math.PI,r=4+i*1.7;return f1(180+r*Math.cos(a))+' '+f1(92+r*.62*Math.sin(a))}).join(' L'),0,'#d6eaf8',7,' opacity=".8"')).join('')+puEl(180,92,14,9,'#fdebd0')],[27,'sichtbares Weltall','93 Milliarden Lichtjahre',()=>phSte(70,200,106,80,40)+[[110,70],[150,118],[200,64],[244,110],[180,92]].map(a=>puEl(a[0],a[1],8,4,'#f5cba7')).join('')]];
+  puWerk(box,{h:226,S:{i:11},reg:[['i','Größe',0,D.length-1,1,v=>'10'+poHoch(D[v][0])+' m']],mal(S){const d=D[S.i],X=n=>20+(n+15)*7.6;let s=puTx(180,22,'10'+poHoch(d[0])+' m',{s:19,c:E})+d[3]()+puTx(180,176,d[1],{s:16});s+=svgL(20,200,340,200,'#8a94a0',3)+D.map(q=>puKr(X(q[0]),200,2.6,'#8a94a0')).join('')+puKr(X(d[0]),200,7,PU_Q,'#fff',1.6)+[[-15,'Kern'],[0,'Mensch'],[9,'Sonne'],[21,'Galaxie']].map(a=>puTx(X(a[0])+(a[0]===-15?6:0),220,a[1],{s:12,b:0})).join('');return[s,`10 hoch ${d[0]} Meter: ${d[1]}`]},
+    text(S){const d=D[S.i];return[d[1],d[2]]}})}};
+ANIM.poersth={unter:'Gas in einem Zylinder mit Kolben. Rot: Wärme Q, grün: Arbeit W. Der Balken zeigt die innere Energie U.',foto:{k:['drücken','▶ Los'],zeit:1,neben:true,t:'Beim schnellen Zusammendrücken wird das Gas heiß, ganz ohne Heizung.'},init(box){
+  const N=[['heizen, fest',100,0],['heizen, beweglich',100,-40],['drücken',0,100],['ausdehnen',0,-100]],TT=Array.from({length:26},(_,i)=>[phRn(i+1),phRn(i+40),phRn(i+80)*6.28]);
+  puWerk(box,{h:246,S:{a:0,q:0,t:0},start:'▶ Los',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.q=0}]),tick(S,dt){S.t+=dt;if(S.q<1)S.q=Math.min(1,S.q+dt*.55)},mal(S){const n=N[S.a],q=S.q,Q=n[1]*q,W=n[2]*q,U=200+Q+W,h=Math.max(44,S.a===0?100:S.a===1?84+30*q:S.a===2?118-52*q:66+52*q),T=U/200,yb=198,x0=54,w=116;let s=phRe(x0,yb-h,w,h,puH('#dbe9f6','#f5b7b1',(U-100)/200));
+      for(const p of TT){const v=26*Math.sqrt(T),a=p[0]*(w-12)+S.t*v*Math.cos(p[2])+1e4,b=p[1]*(h-12)+S.t*v*Math.sin(p[2])+1e4,f=(z,L)=>{const m=z%(2*L);return m<L?m:2*L-m};s+=puKr(x0+6+f(a,w-12),yb-6-f(b,h-12),3.6,puH('#1f4e9e','#c0392b',(U-100)/200))}
+      s+=phRe(x0,yb-h-12,w,12,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+phRe(x0+w/2-5,yb-h-34,10,22,'#7f8c8d',' stroke="#333" stroke-width="1.4"')+puPa(`M${x0-2} 58 V${yb+2} H${x0+w+2} V58`,0,'#333',4);if(S.a===0)s+=svgL(x0-8,yb-h-15,x0+18,yb-h-15,'#c0392b',5)+svgL(x0+w-18,yb-h-15,x0+w+8,yb-h-15,'#c0392b',5);
+      if(Q>0&&q<1)s+=[-32,0,32].map(d=>phPf(x0+w/2+d,232,x0+w/2+d,206,PU_Q,4)).join('');if(Q>0)s+=puTx(x0+w/2,244,'heizen',{s:13,c:PU_Q});if(W>0&&q<1)s+=phPf(x0+w/2+24,30,x0+w/2+24,yb-h-16,PU_G,5);if(W<0&&q<1)s+=phPf(x0+w/2+24,yb-h-16,x0+w/2+24,yb-h-46,PU_G,5);
+      const B=(y,t,v,c)=>puTx(206,y+15,t,{s:14.5,a:'start',c})+phRe(v<0?286+v*.26:286,y,Math.max(1,Math.abs(v)*.26),20,c)+puTx(v<0?292:291+v*.26,y+15,(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v))+' J',{s:13.5,a:'start',c});s+=svgL(286,52,286,136,'#bbb',1.4)+B(56,'Q',Q,PU_Q)+B(84,'W',W,PU_G)+B(112,'ΔU',Q+W,PU_K)+puTx(206,168,'Temperatur',{s:13.5,a:'start'})+puTx(206,192,U>203?'steigt':U<197?'sinkt':'Start: 20 °C',{s:17,a:'start',c:U>203?PU_Q:U<197?PU_I:'#555'});return[s,`${n[0]}: Q ${Math.round(Q)} J, W ${Math.round(W)} J, innere Energie ändert sich um ${Math.round(Q+W)} J.`]},
+    text(S){return S.q===0?['Was macht die Temperatur?','Überlege, dann „Los“.']:[['Die Wärme bleibt ganz im Gas','Der Kolben ist fest, es wird keine Arbeit verrichtet.'],['Ein Teil der Wärme hebt den Kolben','Darum wird das Gas weniger heiß als bei festem Kolben.'],['Die Arbeit wird zu innerer Energie','So heiß wird auch die Fahrradpumpe.'],['Das Gas verrichtet Arbeit und kühlt ab','So entsteht Kälte in der Spraydose.']][S.a]}})}};
+ANIM.pomisch={unter:'Gasteilchen in einem Kasten. Blau: Teilchen links, grau: rechts. Gezählt wird laufend.',foto:{sl:[1],k:['▶ Wand weg'],zeit:1.4,neben:true,t:'Viele Teilchen verteilen sich und kommen nicht mehr alle zurück.'},init(box){
+  const R=i=>[phRn(i+3),phRn(i+71),phRn(i+139)*6.283,.7+phRn(i+207)*.6],f=(z,L)=>{const m=((z%(2*L))+2*L)%(2*L);return m<L?m:2*L-m};
+  puWerk(box,{h:238,S:{n:4,t:0,z:0,m:0,P:[]},start:'▶ Wand weg',reg:[['n','Teilchen',1,60,1,v=>v]],knopf:[['↺',S=>{S.t=0;S.z=0;S.m=0;S.P=[]}]],tick(S,dt){if(S.nn!==S.n){S.nn=S.n;S.t=0;S.P=[];S.m=0}S.t+=dt},mal(S){const W=320,H=112,x0=20,y0=30;let L=0,s=phRe(x0,y0,W,H,'#f7fafc',' stroke="#333" stroke-width="2.6"');const t=S.nn===S.n?S.t:0;for(let i=0;i<S.n;i++){const r=R(i),v=72*r[3],x=x0+7+f(r[0]*(W/2-14)+t*v*Math.cos(r[2]),t?W-14:W/2-14),y=y0+7+f(r[1]*(H-14)+t*v*Math.sin(r[2]),H-14),l=x<x0+W/2;if(l)L++;s+=puKr(x,y,5,l?PU_I:'#95a5a6','#fff',1)}
+      s+=t?svgL(x0+W/2,y0,x0+W/2,y0+H,'#b2bac2',1.4,'5 5'):svgL(x0+W/2,y0,x0+W/2,y0+H,'#333',5);if(t){if(!S.P.length||t-S.P[S.P.length-1][0]>.12)S.P.push([t,L/S.n]);if(S.P.length>150)S.P.shift();if(L===S.n&&t>1.5&&!S.all){S.m++}S.all=L===S.n}
+      const T0=S.P.length?S.P[0][0]:0;s+=poLin([[20,222],[340,222]],'#333',1.5)+svgL(20,192,340,192,'#dfe5ea',1.4,'4 4')+puTx(22,158,'Anteil links',{s:13,a:'start'})+puTx(338,189,'halb, halb',{s:12.5,a:'end',b:0})+poLin(S.P.map(p=>[20+(p[0]-T0)*17.5,222-p[1]*58]),PU_I,2.4);S.L=L;s=phAnz(120,112,'links',L,'',PU_I)+phAnz(238,106,'rechts',S.n-L,'','#616a6b')+s;return[s,`${L} von ${S.n} Teilchen links.`]},
+    text(S){return!S.t||S.nn!==S.n?['Alle Teilchen sind links','Kommen sie nach dem Öffnen wieder alle zurück? Probiere 2, 5 und 40.']:S.n<=5?[S.m?`Schon ${S.m}-mal waren wieder alle links`:'Warte ein wenig …','Bei wenigen Teilchen kommt das oft vor.']:S.n<=10?[S.m?`${S.m}-mal waren alle links`:'Alle links? Das dauert schon sehr lange','']:['Ungefähr halb, halb','Dass alle zurückkommen, ist fast unmöglich.']}})}};
+ANIM.pomotor={unter:'Wärmekraftmaschine im besten Fall (ohne Reibung). 100 J Wärme kommen von der heißen Seite. Rot: Wärme, grün: Arbeit.',foto:{sl:[.5,0],neben:true,t:'Von 900 K auf 300 K: höchstens 67 J von 100 J werden Arbeit.'},init(box){
+  puWerk(box,{h:244,S:{h:600,k:300,t:0},start:'▶ Laufen lassen',reg:[['h','heiß',300,1500,100,v=>v+' K'],['k','kalt',300,600,50,v=>v+' K']],tick(S,dt){S.t+=dt*S.e*5},mal(S){const e=Math.max(0,1-S.k/S.h),W=S.h>S.k?100*e:0,K=S.h>S.k?100-W:0,lauf=S.h>S.k;S.e=e;let s=phRe(20,30,200,42,puH('#f5b7b1','#c0392b',(S.h-300)/1200),' rx="6" stroke="#333" stroke-width="1.6"')+puTx(120,57,`heiß: ${S.h} K`,{s:16,c:S.h>800?'#fff':'#333'})+phRe(20,196,200,42,puH('#aed6f1','#f0b27a',(S.k-300)/500),' rx="6" stroke="#333" stroke-width="1.6"')+puTx(120,223,`kalt: ${S.k} K`,{s:16});
+      if(lauf)s+=phRe(100,72,40,32,'#e57368')+phRe(120-20*(K/100),164,40*(K/100),32,'#e57368')+puTx(150,94,'100 J',{s:14,a:'start',c:PU_Q})+puTx(150,186,Math.round(K)+' J Abwärme',{s:14,a:'start',c:PU_Q});s+=puKr(120,134,31,'#fdfefe','#333',2.6);for(let i=0;i<5;i++){const a=S.t+i*1.2566;s+=svgL(120,134,120+27*Math.cos(a),134+27*Math.sin(a),'#555',3)}s+=puKr(120,134,5,'#333');
+      if(W>1)s+=phRe(151,134-20*(W/100),66,40*(W/100),'#58b368')+puPo([[217,134-20*(W/100)-9],[240,134],[217,134+20*(W/100)+9]],'#58b368')+puTx(290,130,Math.round(W)+' J',{s:19,c:PU_G})+puTx(290,150,'Arbeit',{s:14,c:PU_G});return[s,`Heiß ${S.h} Kelvin, kalt ${S.k} Kelvin: höchstens ${Math.round(W)} von 100 Joule werden Arbeit.`]},
+    text(S){return S.h<=S.k?['Kein Temperaturunterschied in der richtigen Richtung, keine Arbeit','Mach die heiße Seite heißer.']:[`Höchstens ${Math.round(S.e*100)} % werden Arbeit`,'Der Rest muss an die kalte Seite gehen.']}})}};
+
+/* ---------- AHS-Oberstufe, 6. Klasse: Brechung und Beugung, Batterie, Drehmoment ---------- */
+ANIM.pobrech={unter:'Messstation: Winkel immer zum Lot (gestrichelt). Dünn: der reflektierte Teil des Lichts.',foto:{k:['Luft → Wasser'],sl:[.53],neben:true,t:'45° in Luft werden im Wasser zu 32°.'},init(box){
+  const N=[['Luft → Wasser',1,1.33],['Luft → Glas',1,1.5],['Wasser → Luft',1.33,1],['Glas → Luft',1.5,1]];
+  puWerk(box,{h:250,S:{a:30,i:0},reg:[['a','Winkel',0,85,1,v=>v+'°']],wahl:N.map((n,i)=>[n[0],S=>{S.i=i}]),mal(S){const n=N[S.i],un=S.i>1,stoff=S.i%2?'#cfe8dc':'#a9d6f2',al=S.a*Math.PI/180,q=n[1]*Math.sin(al)/n[2],tot=q>=1,be=tot?0:Math.asin(q),cx=180,cy=134,R=100,y=un?1:-1;S.tot=tot;S.b=Math.round(be*180/Math.PI);let s=phRe(0,28,360,106,'#fbfdff')+phRe(0,cy,360,112,stoff)+svgL(0,cy,360,cy,'#34495e',2)+svgL(cx,34,cx,240,'#555',1.5,'6 5')+puTx(10,46,'Luft',{s:14,a:'start'})+puTx(10,238,S.i%2?'Glas':'Wasser',{s:14,a:'start'});
+      const X=-Math.sin(al)*R,Y=y*Math.cos(al)*R,p=(x1,y1,x2,y2,w,o)=>`<g opacity="${o||1}">${svgL(x1,y1,x2,y2,'#e67e22',w)}${phPf(x1,y1,x1+(x2-x1)*.58,y1+(y2-y1)*.58,'#e67e22',w)}</g>`;s+=p(cx+X,cy+Y,cx,cy,4.5)+p(cx,cy,cx-X,cy+Y,tot?4.5:2,tot?1:.45);if(!tot)s+=p(cx,cy,cx+Math.sin(be)*R,cy-y*Math.cos(be)*R,4.2);
+      const bo=(w,yy,sg,c,r)=>{if(w<.05)return'';const x=cx+sg*Math.sin(w)*r,z=cy+yy*Math.cos(w)*r;return puPa(`M${cx} ${f1(cy+yy*r)} A${r} ${r} 0 0 ${(sg>0)===(yy<0)?1:0} ${f1(x)} ${f1(z)}`,0,c,2.4)};s+=bo(al,y,-1,PU_I,34);if(!tot)s+=bo(be,-y,1,PU_Q,44);
+      s=phAnz(68,130,'Einfall',S.a+'°','',PU_I)+phAnz(210,142,'Brechung',tot?'keine':S.b+'°','',PU_Q)+s;return[s,tot?`Totalreflexion bei ${S.a} Grad`:`Einfallswinkel ${S.a} Grad, Brechungswinkel ${S.b} Grad`]},
+    text(S){const un=S.i>1;return S.tot?['Totalreflexion: Alles Licht bleibt innen','Such den kleinsten Winkel, bei dem das passiert.']:S.a===0?['Senkrecht: Das Licht geht gerade weiter','']:un?['Hinaus: vom Lot weg gebrochen','Vergrößere den Winkel. Was passiert irgendwann?']:['Hinein: zum Lot hin gebrochen','']}})}};
+BILDER['po-fronten']={alt:'Lichtwellen treffen schräg auf Wasser. Im Wasser liegen die Wellenfronten enger beisammen, und die Richtung knickt zum Lot hin.',w:420,h:210,mw:460,dneben:true,svg(){const al=45*Math.PI/180,be=Math.asin(Math.sin(al)/1.33),cy=100,cx=210;let s=phRe(0,cy,420,110,'#a9d6f2')+svgL(0,cy,420,cy,'#34495e',2)+svgL(cx,8,cx,202,'#555',1.5,'6 5');const d=20;for(let k=-4;k<=4;k++){const x0=cx+k*d/Math.sin(al);if(x0<8||x0>412)continue;const L=Math.min(74,(cy-6)/Math.sin(al)),M=70;s+=svgL(x0,cy,x0+L*Math.cos(al),cy-L*Math.sin(al),PU_I,2.4)+svgL(x0,cy,x0-M*Math.cos(be),cy+M*Math.sin(be),PU_I,2.4)}s+=phPf(cx-84,cy-84,cx-4,cy-4,'#e67e22',5)+phPf(cx,cy,cx+98*Math.sin(be),cy+98*Math.cos(be),'#e67e22',5);return s+puTx(12,22,'Luft: schnell',{s:14,a:'start',bg:'#fff'})+puTx(12,200,'Wasser: langsam',{s:14,a:'start',bg:'#a9d6f2'})+puTx(cx+6,20,'Lot',{s:13,a:'start',b:0})}};
+BILDER['po-prisma']={alt:'Weißes Licht trifft auf ein Prisma und wird in Farben zerlegt: Rot wird am wenigsten, Violett am stärksten abgelenkt.',w:420,h:200,mw:460,dneben:true,svg(){const F=['#e74c3c','#e67e22','#f4d03f','#27ae60','#2e86c1','#7d3c98'];let s=puPo([[190,24],[270,164],[110,164]],'#e3f1f8','#34495e',2.4)+svgL(14,136,148,98,'#bbb',7)+svgL(14,136,148,98,'#fff',4);F.forEach((c,i)=>{const y=92+i*3.4;s+=svgL(148,98,231+i*1.6,y+4+i*.8,c,2.4)+svgL(231+i*1.6,y+4+i*.8,404,104+i*15,c,4.4)});return s+puTx(20,118,'weiß',{s:14.5,a:'start'})+puTx(400,92,'Rot',{s:14,a:'end',c:'#c0392b'})+puTx(400,198,'Violett',{s:14,a:'end',c:'#6c3483'})}};
+ANIM.pobeug={unter:'Wellen laufen von links auf eine Öffnung zu, von oben gesehen. Je kräftiger die Linie, desto stärker die Welle.',foto:{sl:[0],neben:true,t:'Ist die Öffnung so schmal wie eine Wellenlänge, läuft die Welle in alle Richtungen.'},init(box){
+  const l=18;puWerk(box,{h:246,S:{b:6,t:0},start:'▶ Wellen',reg:[['b','Öffnung',1,8,1,v=>v+(v===1?' Wellenlänge':' Wellenlängen')]],tick(S,dt){S.t+=dt},mal(S){const W=S.b*l,cy=134,x0=110,ph=(S.t*22)%l;let s=phRe(0,26,360,216,'#eaf5fc');for(let x=x0-l+ph;x>0;x-=l)s+=svgL(x,30,x,238,PU_I,2.6);
+      const sinc=q=>Math.abs(q)<1e-6?1:Math.abs(Math.sin(q)/q);for(let r=ph||l;r<260;r+=l){for(let g=-84;g<84;g+=6){const a=(g+3)*Math.PI/180,o=sinc(Math.PI*S.b*Math.sin(a)),y=W/2;const nah=r<W*W/(l*3);if(nah)continue;if(o>.06){const p=z=>{const b=z*Math.PI/180;return[x0+r*Math.cos(b),cy+r*Math.sin(b)]},A=p(g),C=p(g+6);if(A[0]<360&&A[1]>26&&A[1]<242)s+=svgL(A[0],A[1],C[0],C[1],PU_I,2.8,'').replace('<line','<line opacity="'+f1(Math.min(1,o*1.1))+'"')}}if(r<W*W/(l*3)&&x0+r<360)s+=svgL(x0+r,cy-W/2,x0+r,cy+W/2,PU_I,2.8)}
+      s+=phRe(x0-5,26,10,cy-W/2-26,'#34495e')+phRe(x0-5,cy+W/2,10,242-cy-W/2,'#34495e');return[s,`Öffnung ${S.b} Wellenlängen breit`]},
+    text(S){return S.b===1?['Starke Beugung: Die Welle geht überall hin','So kommt Schall durch die Tür und um die Ecke.']:S.b<=3?['Die Welle fächert sich auf','']:['Fast gerade weiter, daneben ist Schatten','So verhält sich Licht an einer Tür.']}})}};
+ANIM.pozelle={unter:'Zwei Metalle in einer leitenden Lösung. Blau: Elektronen im Draht, rot: Metall-Ionen, die in Lösung gehen. Spannungen im Idealfall.',foto:{k:['Zink','▶ Verbinden'],zeit:.5,neben:true,t:'Zink gibt Elektronen ab. Sie fließen durch den Draht zum Kupfer.'},init(box){
+  const N=[['Magnesium',2.7,'#dfe3e6'],['Zink',1.1,'#a9b4bd'],['Eisen',.8,'#7f8c8d'],['Kupfer',0,'#ca6f1e']];
+  puWerk(box,{h:250,S:{a:1,t:0},start:'▶ Verbinden',wahl:N.map((n,i)=>[n[0],S=>{S.a=i;S.t=0}]),akt:1,tick(S,dt){S.t+=dt},mal(S){const n=N[S.a],an=S.t>0,I=n[1]>0&&an,f=Math.min(1,S.t/25);let s=phRe(60,122,200,112,'#d4efdf')+puPa('M58 92 V236 H262 V92',0,'#333',4);const d=22-(I?10*f*(n[1]>2?1:.6):0);s+=phRe(110-d/2,84,d,128,n[2],' stroke="#333" stroke-width="1.6"')+phRe(210-11-(I?3*f:0),84,22+(I?6*f:0),128,'#ca6f1e',' stroke="#333" stroke-width="1.6"');
+      s+=poL([110,84],[110,46],[138,46])+poL([182,46],[210,46],[210,84])+puSzM(160,46,'V',PU_U);if(I){const P=[[110,84],[110,46],[210,46],[210,84]],D=[38,100,38],L=176;for(let k=0;k<9;k++){let a=((k/9+S.t*.07*Math.sqrt(n[1]))%1)*L,i=0;while(a>D[i]){a-=D[i];i++}const q=a/D[i],x=P[i][0]+(P[i+1][0]-P[i][0])*q,y=P[i][1]+(P[i+1][1]-P[i][1])*q;if(Math.abs(x-160)>23||y>46)s+=puKr(x,y,4.4,PU_I,'#fff',1)}for(let k=0;k<4;k++){const z=(S.t*.13+k/4)%1;s+=puKr(122+z*26,140+k*18,6,'#e57368','#7b241c',1)+puTx(122+z*26,144+k*18,'+',{s:11,c:'#fff'})}for(let k=0;k<3;k++){const z=(S.t*.13+k/3)%1;s+=puKr(168+z*26,150+k*20,6,'#e59866','#6e2c00',1)+puTx(168+z*26,154+k*20,'+',{s:11,c:'#fff'})}}
+      s+=puTx(54,106,n[0],{s:14,a:'end'}).replace('x="54.0"','x="92.0"')+puTx(230,106,'Kupfer',{s:14,a:'start'})+(n[1]>0?puTx(92,76,'−',{s:22,c:PU_I})+puTx(228,76,'+',{s:20,c:PU_Q}):'')+puTx(300,170,abZ(n[1],1)+' V',{s:22,c:PU_U})+puTx(300,190,'Spannung',{s:13,b:0});return[s,`${n[0]} und Kupfer: ${abZ(n[1],1)} Volt`]},
+    text(S){const n=N[S.a];return n[1]===0?['Zweimal dasselbe Metall: keine Spannung','Man braucht zwei verschiedene.']:!S.t?[`${n[0]} und Kupfer: ${abZ(n[1],1)} V`,'Verbinde sie und beobachte das linke Metall.']:[`${n[0]} löst sich auf und gibt Elektronen ab`,'Ist es verbraucht, ist die Batterie leer.']}})}};
+BILDER['po-dichte']={alt:'Balken Energie je Kilogramm: Blei-Akku 35, Lithium-Ionen-Akku 250, Müsliriegel 4700, Benzin 12000 Wattstunden.',w:420,h:150,mw:460,svg(){return[['Blei-Akku',35,'#7f8c8d'],['Lithium-Akku',250,'#2e86c1'],['Müsliriegel',4700,'#c8965a'],['Benzin',12000,'#b9770e']].map(([t,p,c],i)=>puTx(112,24+i*34,t,{s:13.5,a:'end',b:0})+phRe(118,9+i*34,Math.max(1.5,p*.0175),21,c,' rx="2"')+puTx(124+p*.0175,24+i*34,String(p).replace(/(\d)(\d{3})$/,'$1 $2')+' Wh',{s:14,a:'start'})).join('')}};
+BILDER['po-schluessel']={alt:'Schraubenschlüssel mit Kraft 200 N in 0,2 m Abstand, darunter mit Rohr verlängert, Kraft 200 N in 0,6 m Abstand.',w:420,h:210,mw:460,dneben:true,svg(){const Z=(y,L,t,rohr)=>{const x=46;return puPa(`M${x-22} ${y-14} L${x-6} ${y-24} H${x+12} L${x+22} ${y-8} H${x+(rohr?130:L)} V${y+8} H${x+22} L${x+12} ${y+24} H${x-6} L${x-22} ${y+14} L${x-10} ${y+12} H${x+6} V${y-12} H${x-10} Z`,'#aab7b8','#333',2)+puPo([0,1,2,3,4,5].map(i=>[x-3+12*Math.cos(i*Math.PI/3),y+12*Math.sin(i*Math.PI/3)]),'#7f8c8d','#333',2)+(rohr?phRe(x+84,y-11,L-84,22,'#d68910',' rx="3" stroke="#6e4b00" stroke-width="2"'):'')+phPf(x+L-10,y-54,x+L-10,y-12,PU_G,5)+puTx(x+L-(rohr?20:0),y-38,'200 N',{s:14.5,a:rohr?'end':'start',c:PU_G})+phPf(x+40,y+34,x+L-10,y+34,PU_U,2.4)+phPf(x+40,y+34,x-3,y+34,PU_U,2.4)+puTx(x+(L-10)/2,y+50,t,{s:14.5,c:PU_U})};return Z(54,116,'0,2 m',0)+Z(152,336,'0,6 m',1)}};
+ANIM.pokran={unter:'1 t hat eine Gewichtskraft von rund 10 kN. Das Gegengewicht hängt 10 m links vom Turm. Der breite Fuß gleicht höchstens 200 kN·m Unterschied aus.',foto:{sl:[.14,.9],neben:true,t:'Dieselbe Last außen hat ein viel größeres Drehmoment als innen.'},init(box){
+  puWerk(box,{h:262,S:{m:2,r:10,g:6},reg:[['m','Last',1,8,1,v=>v+' t'],['r','Abstand',5,40,5,v=>v+' m'],['g','Gegengewicht',2,10,1,v=>v+' t']],mal(S){const a=S.g*10*10,b=S.m*10*S.r,d=b-a,ok=Math.abs(d)<=200,w=ok?d/200*1.2:Math.sign(d)*11,x=112,yb=222,k=5.4;S.d=d;S.ok=ok;let g=phRe(x-6,70,12,yb-78,'#f4d03f',' stroke="#7d6608" stroke-width="1.8"')+Array.from({length:9},(_,i)=>svgL(x-6,76+i*15,x+6,90+i*15,'#7d6608',1.6)).join('')+phRe(x-22,yb-10,44,10,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x-10*k-10,70,x+41*k,70,'#d4ac0d',7)+svgL(x-10*k-10,70,x+41*k,70,'#7d6608',1)+svgL(x,44,x-10*k,68,'#555',1.8)+svgL(x,44,x+26*k,68,'#555',1.8)+svgL(x,44,x,70,'#7d6608',5)+phRe(x-10*k-13,70,26,10+S.g*3.2,'#7f8c8d',' stroke="#333" stroke-width="1.6"')+svgL(x+S.r*k,72,x+S.r*k,132,'#333',1.8)+phRe(x+S.r*k-9-S.m,132,18+2*S.m,12+S.m*2.4,'#c0392b',' stroke="#333" stroke-width="1.6"');
+      let s=phRe(0,yb,360,12,'#a1887f')+`<g transform="rotate(${f1(w)} ${ok?x:x+Math.sign(w)*22} ${yb})">${g}</g>`;s+=puTx(8,252,`links ${a} kN·m`,{s:14.5,a:'start',c:PU_I})+puTx(352,252,`rechts ${b} kN·m`,{s:14.5,a:'end',c:PU_Q});return[s,`Drehmoment links ${a}, rechts ${b} Kilonewtonmeter. ${ok?'Der Kran steht.':'Der Kran kippt!'}`]},
+    text(S){return S.ok?S.d===0?['Genau im Gleichgewicht','Beide Drehmomente sind gleich groß.']:['Der Kran steht','Wie weit außen darf die Last höchstens hängen?']:[S.d>0?'Der Kran kippt zur Last!':'Der Kran kippt zum Gegengewicht!',S.d>0?'Last weiter nach innen, kleiner machen oder mehr Gegengewicht.':'Weniger Gegengewicht oder mehr Last.']}})}};
+ANIM.pokipp={unter:'Bus von hinten auf einer Kipp-Prüfbank. Roter Punkt: Schwerpunkt. Strichliert: das Lot.',foto:{k:['alle oben'],sl:[.6],neben:true,t:'Trifft das Lot die Standfläche nicht mehr, kippt der Bus.'},init(box){
+  const H=[['leer',1.6],['alle oben',2.08],['alle unten',1.48]];
+  puWerk(box,{h:262,S:{w:0,a:0},reg:[['w','Neigung',0,45,1,v=>v+'°']],wahl:H.map((h,i)=>[h[0],S=>{S.a=i}]),mal(S){const k=38,b=1.2*k,h=H[S.a][1]*k,gr=Math.atan(1.2/H[S.a][1])*180/Math.PI,um=S.w>gr;S.um=um;const px=128,py=222,w=S.w*Math.PI/180;
+      let g=phRe(-b,-4.2*k,2*b,3.75*k,'#c0392b',' rx="8" stroke="#5b1a13" stroke-width="2.4"')+phRe(-b+8,-3.9*k,2*b-16,42,'#d6ecfa',' stroke="#5b1a13" stroke-width="1.6"')+phRe(-b+8,-2.25*k,2*b-16,42,'#d6ecfa',' stroke="#5b1a13" stroke-width="1.6"')+[-b+3,b-17].map(x=>phRe(x,-18,14,18,'#222',' rx="3"')).join('');const K=(y)=>[-26,-9,9,26].map(x=>puKr(x,y,6.5,'#f5cba7','#333',1.3)).join('');if(S.a===1)g+=K(-3.9*k+32);if(S.a===2)g+=K(-2.25*k+32);g+=puKr(0,-h,7,'#e74c3c','#fff',2);
+      const mx=px,ux=Math.cos(w),uy=-Math.sin(w),cx=mx+b*ux,cy=py+b*uy;const sx=cx-h*Math.sin(w),sy=cy-h*Math.cos(w);let s=puPo([[px-22,py+3],[px+250*Math.cos(w)*.8,py+3],[px+200*Math.cos(w),py+3-200*Math.sin(w)]],'#d5dbe2','#7f8c8d',1.6)+phRe(0,py+3,360,8,'#a1887f');
+      s+=um?`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(-S.w-26)}) translate(${b} 0)">${g}</g>`:`<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(-S.w)})">${g}</g>`+svgL(sx,sy,sx,py+6,PU_Q,2.4,'6 5')+puKr(sx,py+4,4,PU_Q);s=phAnz(212,140,'Neigung',S.w+'°','',PU_I)+s;return[s,`${H[S.a][0]}, ${S.w} Grad: ${um?'kippt':'steht'}`]},
+    text(S){return S.um?['Umgekippt!','Das Lot traf die Standfläche nicht mehr.']:S.w===0?['Das Lot trifft die Mitte','Neige den Bus.']:['Er steht noch','Wie weit ist das Lot vom unteren Rad entfernt?']}})}};
 /* ---------- Ende Physik Unterstufe (patch700) ---------- */
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 /* patch700 hilfen */const hilfA=t=>[t.hint,...(t.hilf||[])].filter(Boolean),hilfK=(t,n)=>{const A=hilfA(t);return A.length<2?null:n>=A.length?'':n?`Noch eine Hilfe (${n+1} von ${A.length})`:`Hilfe (1 von ${A.length})`},hilfH=(t,I,n)=>{const A=hilfA(t);return A.length<2?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:`<div class="fb warn">${A.slice(0,n).map((h,i)=>`<div class="hilf"><b>Hilfe ${i+1}</b>${tpl(h,I.vals||{},{})}</div>`).join('')}</div>`};
