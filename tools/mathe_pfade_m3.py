@@ -2757,22 +2757,22 @@ Du lernst jetzt drei Formeln, die in **jedem** Dreieck gelten: die trigonometris
 > [[Bild mb-trx-namen]]
 > Jede Seite liegt dem Winkel mit dem passenden Buchstaben gegenüber: a gegenüber von α, b gegenüber von β, c gegenüber von γ.""")
 
-T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**
+T('Flächeninhalt mit dem Sinus', """Ein dreieckiges Grundstück hat bei A einen Winkel von 65°. Die beiden Seiten, die von A ausgehen, sind 50 m und 70 m lang. **Wie groß ist das Grundstück?**
 
 [[Klick]]
 
 [[Bild tr2-grund]]
 
-Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:
+Für den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 65°:
 
-~ sin 52° = [[h | 40]] | · 40
-~ h = 40 · sin 52° ≈ 31,52
+~ sin 65° = [[h | 50]] | · 50
+~ h = 50 · sin 65° ≈ 45,32
 
 [[Klick]]
 
-~ A = [[65 · 31,52 | 2]] ≈ 1024
+~ A = [[70 · 45,32 | 2]] ≈ 1586
 
-Das Grundstück ist etwa 1024 m² groß.""")
+Das Grundstück ist etwa 1586 m² groß.""")
 
 T('Allgemein: Flächeninhalt eines Dreiecks', """**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**
 
@@ -2875,21 +2875,21 @@ Lenas Rechnung wird damit kürzer. Bekannt ist das Paar c = 30 und γ = 50°:
 
 **Mit Technologie:** Stell zuerst auf Grad um. GeoGebra (CAS): Löse(b/sin(60°)=30/sin(50°), b). TI-Nspire: solve(b/sin(60)=30/sin(50),b).""")
 
-T('Winkel mit dem Sinussatz', """In einem Dreieck sind a = 6 cm, b = 8 cm und α = 40°. **Wie groß ist β?**
+T('Winkel mit dem Sinussatz', """In einem Dreieck sind a = 6 cm, b = 8 cm und α = 42°. **Wie groß ist β?**
 
 [[Klick]]
 
 Steht der gesuchte Winkel im Zähler, ist das Umformen leichter. Du darfst auf beiden Seiten den Kehrwert nehmen:
 
-~ [[sin β | 8]] = [[sin 40° | 6]] | · 8
-~ sin β = [[8 · sin 40° | 6]] ≈ 0,857
-~ β₁ = sin⁻¹(0,857) ≈ 59,0°
+~ [[sin β | 8]] = [[sin 42° | 6]] | · 8
+~ sin β = [[8 · sin 42° | 6]] ≈ 0,892
+~ β₁ = sin⁻¹(0,892) ≈ 63,1°
 
 [[Klick]]
 
 Der Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:
 
-~ β₂ = 180° − 59,0° = 121,0°
+~ β₂ = 180° − 63,1° = 116,9°
 
 **Passt β₂ auch in das Dreieck?**
 
@@ -2897,7 +2897,7 @@ Der Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:
 
 [[Bild trx-zwei]]
 
-Ja, denn 40° + 121° = 161° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.
+Ja, denn 42° + 116,9° = 158,9° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.
 
 [[Klick]]
 
@@ -2908,7 +2908,7 @@ Ja, denn 40° + 121° = 161° ist kleiner als 180°. Es gibt zwei verschiedene D
 
 A('Übung 2: Sinussatz', ['m3-trx1-seite', 'm3-trx1-buch', 'm3-trx1-winkel'])
 
-T('Zwei Seiten und der Winkel dazwischen', """Von einer Hütte A führen zwei gerade Forststraßen weg: eine 5 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**
+T('Zwei Seiten und der Winkel dazwischen', """Von einer Hütte A führen zwei gerade Forststraßen weg: eine 6 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**
 
 [[Bild trx-huette]]
 
@@ -2920,20 +2920,20 @@ Der Sinussatz hilft hier nicht: Zu keiner bekannten Seite kennst du den Winkel g
 
 **Links**, im Dreieck AFC, berechnest du x und h²:
 
-~ cos 60° = [[x | 5]] | · 5
-~ x = 5 · cos 60° = 2,5
+~ cos 60° = [[x | 6]] | · 6
+~ x = 6 · cos 60° = 3
 
-~ h² = 5² − 2,5² = 18,75
+~ h² = 6² − 3² = 27
 
 [[Klick]]
 
-**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 2,5 = 5,5:
+**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 3 = 5:
 
-~ a² = 18,75 + 5,5²
-~ a² = 49 | √
-~ a = 7
+~ a² = 27 + 5²
+~ a² = 52 | √
+~ a ≈ 7,2
 
-Vom Parkplatz zum See sind es 7 km.""")
+Vom Parkplatz zum See sind es etwa 7,2 km.""")
 
 T('Allgemein: Der Cosinussatz', """**Wie berechnest du a allgemein aus b, c und α?**
 
@@ -2972,8 +2972,8 @@ Jetzt noch x = b · cos α einsetzen:
 
 Bei der Hütte:
 
-~ a² = 5² + 8² − 2 · 5 · 8 · cos 60°
-~ a² = 25 + 64 − 40 = 49""")
+~ a² = 6² + 8² − 2 · 6 · 8 · cos 60°
+~ a² = 36 + 64 − 48 = 52""")
 
 T('Cosinussatz und Satz des Pythagoras', """**Was wird aus dem Cosinussatz, wenn α = 90° ist?**
 

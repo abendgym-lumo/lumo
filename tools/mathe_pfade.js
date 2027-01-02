@@ -2790,7 +2790,7 @@
    {
     "typ": "text",
     "titel": "Flächeninhalt mit dem Sinus",
-    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-grund]]\n\nFür den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:\n\n~ sin 52° = [[h | 40]] | · 40\n~ h = 40 · sin 52° ≈ 31,52\n\n[[Klick]]\n\n~ A = [[65 · 31,52 | 2]] ≈ 1024\n\nDas Grundstück ist etwa 1024 m² groß."
+    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 65°. Die beiden Seiten, die von A ausgehen, sind 50 m und 70 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-grund]]\n\nFür den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 65°:\n\n~ sin 65° = [[h | 50]] | · 50\n~ h = 50 · sin 65° ≈ 45,32\n\n[[Klick]]\n\n~ A = [[70 · 45,32 | 2]] ≈ 1586\n\nDas Grundstück ist etwa 1586 m² groß."
    },
    {
     "typ": "text",
@@ -2824,7 +2824,7 @@
    {
     "typ": "text",
     "titel": "Winkel mit dem Sinussatz",
-    "text": "In einem Dreieck sind a = 6 cm, b = 8 cm und α = 40°. **Wie groß ist β?**\n\n[[Klick]]\n\nSteht der gesuchte Winkel im Zähler, ist das Umformen leichter. Du darfst auf beiden Seiten den Kehrwert nehmen:\n\n~ [[sin β | 8]] = [[sin 40° | 6]] | · 8\n~ sin β = [[8 · sin 40° | 6]] ≈ 0,857\n~ β₁ = sin⁻¹(0,857) ≈ 59,0°\n\n[[Klick]]\n\nDer Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:\n\n~ β₂ = 180° − 59,0° = 121,0°\n\n**Passt β₂ auch in das Dreieck?**\n\n[[Klick]]\n\n[[Bild trx-zwei]]\n\nJa, denn 40° + 121° = 161° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.\n\n[[Klick]]\n\n> **Winkel mit dem Sinussatz**\n> Der Rechner liefert nur den spitzen Winkel β₁. Prüfe auch β₂ = 180° − β₁.\n> Ist α + β₂ kleiner als 180°, gibt es zwei Dreiecke, sonst nur eines.\n> Liegt der bekannte Winkel der **längeren** der beiden Seiten gegenüber, gibt es immer nur ein Dreieck."
+    "text": "In einem Dreieck sind a = 6 cm, b = 8 cm und α = 42°. **Wie groß ist β?**\n\n[[Klick]]\n\nSteht der gesuchte Winkel im Zähler, ist das Umformen leichter. Du darfst auf beiden Seiten den Kehrwert nehmen:\n\n~ [[sin β | 8]] = [[sin 42° | 6]] | · 8\n~ sin β = [[8 · sin 42° | 6]] ≈ 0,892\n~ β₁ = sin⁻¹(0,892) ≈ 63,1°\n\n[[Klick]]\n\nDer Sinus hat zwischen 0° und 180° aber **zwei** Lösungen:\n\n~ β₂ = 180° − 63,1° = 116,9°\n\n**Passt β₂ auch in das Dreieck?**\n\n[[Klick]]\n\n[[Bild trx-zwei]]\n\nJa, denn 42° + 116,9° = 158,9° ist kleiner als 180°. Es gibt zwei verschiedene Dreiecke mit diesen Angaben.\n\n[[Klick]]\n\n> **Winkel mit dem Sinussatz**\n> Der Rechner liefert nur den spitzen Winkel β₁. Prüfe auch β₂ = 180° − β₁.\n> Ist α + β₂ kleiner als 180°, gibt es zwei Dreiecke, sonst nur eines.\n> Liegt der bekannte Winkel der **längeren** der beiden Seiten gegenüber, gibt es immer nur ein Dreieck."
    },
    {
     "typ": "aufgaben",
@@ -2838,12 +2838,12 @@
    {
     "typ": "text",
     "titel": "Zwei Seiten und der Winkel dazwischen",
-    "text": "Von einer Hütte A führen zwei gerade Forststraßen weg: eine 5 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**\n\n[[Bild trx-huette]]\n\n[[Klick]]\n\nDer Sinussatz hilft hier nicht: Zu keiner bekannten Seite kennst du den Winkel gegenüber. Wieder teilt eine Höhe das Dreieck:\n\n[[Bild trx-koshoehe]]\n\n**Links**, im Dreieck AFC, berechnest du x und h²:\n\n~ cos 60° = [[x | 5]] | · 5\n~ x = 5 · cos 60° = 2,5\n\n~ h² = 5² − 2,5² = 18,75\n\n[[Klick]]\n\n**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 2,5 = 5,5:\n\n~ a² = 18,75 + 5,5²\n~ a² = 49 | √\n~ a = 7\n\nVom Parkplatz zum See sind es 7 km."
+    "text": "Von einer Hütte A führen zwei gerade Forststraßen weg: eine 6 km zum See C, die andere 8 km zum Parkplatz B. Dazwischen liegt ein Winkel von 60°. **Wie weit ist es in der Luftlinie vom Parkplatz zum See?**\n\n[[Bild trx-huette]]\n\n[[Klick]]\n\nDer Sinussatz hilft hier nicht: Zu keiner bekannten Seite kennst du den Winkel gegenüber. Wieder teilt eine Höhe das Dreieck:\n\n[[Bild trx-koshoehe]]\n\n**Links**, im Dreieck AFC, berechnest du x und h²:\n\n~ cos 60° = [[x | 6]] | · 6\n~ x = 6 · cos 60° = 3\n\n~ h² = 6² − 3² = 27\n\n[[Klick]]\n\n**Rechts**, im Dreieck FBC, ist die waagrechte Kathete 8 − 3 = 5:\n\n~ a² = 27 + 5²\n~ a² = 52 | √\n~ a ≈ 7,2\n\nVom Parkplatz zum See sind es etwa 7,2 km."
    },
    {
     "typ": "text",
     "titel": "Allgemein: Der Cosinussatz",
-    "text": "**Wie berechnest du a allgemein aus b, c und α?**\n\n[[Klick]]\n\n[[Bild trx-kosallg]]\n\n~ links: x = b · cos α\n~ links: h² = b² − x²\n~ rechts: a² = h² + (c − x)²\n\n[[Klick]]\n\nSetz h² ein und löse die Klammer auf:\n\n~ a² = b² − x² + (c − x)²\n~ a² = b² − x² + c² − 2 · c · x + x²\n~ a² = b² + c² − 2 · c · x\n\n[[Klick]]\n\nJetzt noch x = b · cos α einsetzen:\n\n~ a² = b² + c² − 2 · b · c · cos α\n\n[[Klick]]\n\n> **Cosinussatz**\n> [[Bild mb-trx-kos]]\n> ~ a² = b² + c² − 2 · b · c · cos α\n> ~ b² = a² + c² − 2 · a · c · cos β\n> ~ c² = a² + b² − 2 · a · b · cos γ\n> In Worten: Addiere die Quadrate von zwei Seiten und subtrahiere ihr doppeltes Produkt mal dem Cosinus des Winkels dazwischen. Das ergibt das Quadrat der dritten Seite.\n\n[[Klick]]\n\nBei der Hütte:\n\n~ a² = 5² + 8² − 2 · 5 · 8 · cos 60°\n~ a² = 25 + 64 − 40 = 49"
+    "text": "**Wie berechnest du a allgemein aus b, c und α?**\n\n[[Klick]]\n\n[[Bild trx-kosallg]]\n\n~ links: x = b · cos α\n~ links: h² = b² − x²\n~ rechts: a² = h² + (c − x)²\n\n[[Klick]]\n\nSetz h² ein und löse die Klammer auf:\n\n~ a² = b² − x² + (c − x)²\n~ a² = b² − x² + c² − 2 · c · x + x²\n~ a² = b² + c² − 2 · c · x\n\n[[Klick]]\n\nJetzt noch x = b · cos α einsetzen:\n\n~ a² = b² + c² − 2 · b · c · cos α\n\n[[Klick]]\n\n> **Cosinussatz**\n> [[Bild mb-trx-kos]]\n> ~ a² = b² + c² − 2 · b · c · cos α\n> ~ b² = a² + c² − 2 · a · c · cos β\n> ~ c² = a² + b² − 2 · a · b · cos γ\n> In Worten: Addiere die Quadrate von zwei Seiten und subtrahiere ihr doppeltes Produkt mal dem Cosinus des Winkels dazwischen. Das ergibt das Quadrat der dritten Seite.\n\n[[Klick]]\n\nBei der Hütte:\n\n~ a² = 6² + 8² − 2 · 6 · 8 · cos 60°\n~ a² = 36 + 64 − 48 = 52"
    },
    {
     "typ": "text",
