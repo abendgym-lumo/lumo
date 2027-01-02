@@ -62,9 +62,9 @@ Nein. Temperatur heißt: So stark bewegen sich die Teilchen. Je kälter, desto r
 
 ~ T = 20 + 273 [[+]] = 293 K
 
-**Es wird wärmer, von 20 °C auf 25 °C.** Der Unterschied ist in beiden Skalen gleich:
+**Und wenn es um 5 °C wärmer wird?** Dann sind es auch 5 K mehr:
 
-~ ΔT = 5 °C [[+]] = 5 K
+~ T = 293 + 5 [[+]] = 298 K
 
 [[Klick]]
 
@@ -121,27 +121,21 @@ In einer Stunde schafft er 3600 m, das sind 3,6 km. Also:
 
 [[Klick]]
 
-**Und 10 m/s?** Zehnmal so schnell, zehnmal so weit in jeder Stunde:
-
-~ 10 m/s = 10 · 3,6 km/h [[+]] = 36 km/h
-
-[[Klick]]
-
-**Umgekehrt: 72 km/h in m/s.** Wie weit kommt das Auto in einer Sekunde?
-
-~ Δs = 72 km [[+]] = 72 000 m
-~ Δt = 1 h [[+]] = 3600 s
-~ v = [[Δs | Δt]] [[+]] = [[72 000 m | 3600 s]] [[+]] = 20 m/s
-
-Kürzer geht es mit 3,6:
-
-~ 72 : 3,6 = 20
-
-[[Klick]]
-
 > **1 m/s = 3,6 km/h**
 > [[Skizze ph-mb-kmh]]
 > **Kontrolle:** Die Zahl bei km/h ist immer die größere.
+
+[[Klick]]
+
+**10 m/s in km/h:** mal 3,6
+
+~ v = 10 · 3,6 [[+]] = 36 km/h
+
+[[Klick]]
+
+**72 km/h in m/s:** durch 3,6
+
+~ v = 72 : 3,6 [[+]] = 20 m/s
 
 [[Klick]]
 
@@ -255,8 +249,8 @@ T('Vektoren addieren: im Boot über den Fluss', """**Tom rudert mit 3 m/s genau 
 
 **Und wie weit neben dem Steg landet Tom?** Der Fluss ist 60 m breit. Quer schafft das Boot 3 m in jeder Sekunde, der Fluss trägt es 4 m in jeder Sekunde mit:
 
-~ Δt = [[60 m | 3 m/s]] [[+]] = 20 s
-~ Δs = 4 m/s · 20 s [[+]] = 80 m""")
+~ Zeit für die Überfahrt: t = 60 : 3 [[+]] = 20 s
+~ Weg mit dem Fluss: s = 4 · 20 [[+]] = 80 m""")
 
 T('Bezugssystem und Massenpunkt', """**Mia sitzt im Zug, vor ihr steht ein Kaffeebecher. Bewegt sich der Becher?** Schau zuerst mit Tom vom Bahnsteig, dann mit Mia aus dem Zug.
 
