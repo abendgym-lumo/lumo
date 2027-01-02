@@ -330,6 +330,10 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 
 [[Klick]]
 
+**Jetzt zeichnen wir F nach oben und x nach rechts.** Ist die Gerade bei einer härteren Feder steiler oder flacher?
+
+[[Klick]]
+
 > **Federkraft (Hookesches Gesetz):**
 > [[Skizze ph-mb-feder]]
 > ~ F = k · x
