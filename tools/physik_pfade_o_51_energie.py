@@ -313,7 +313,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 Mehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]].""")
 A('Selbsttest', [
  lue('st', 'Arbeit', 'Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Wärme|Strom}} im Körper.', 'Reibung weglassen.', 'Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.'),
- tab('st', 'Kran', 'Ein Kran hebt 500 kg Ziegel 20 m hoch.', [['', ''], ['Gewichtskraft in N', '?5000'], ['Arbeit in J', '?100000']], 'F_G = m · g, dann W = F · s.', '500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.'),
+ tab('st', 'Kran', 'Ein Kran hebt 500 kg Ziegel 20 m hoch.', [['', 'Ergebnis'], ['Gewichtskraft in N', '?5000'], ['Arbeit in J', '?100000']], 'F_G = m · g, dann W = F · s.', '500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.'),
 ])
 PF('Kraft und Arbeit', 'Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet.')
 PK([
@@ -321,7 +321,7 @@ PK([
  tab('pk-rampe', 'Immer 600 J', 'Ein Fass soll auf einen Anhänger, dafür sind 600 J nötig (ohne Reibung).', [['Rampe in m', 'Kraft in N'], ['1', '600'], ['2', '?300'], ['3', '?200'], ['?6', '100']], 'Kraft mal Weg ist immer 600.', '600 : 2 = 300 N; 600 : 3 = 200 N; 600 : 100 = 6 m.'),
  ein('pk-weg', 'Arbeit oder keine Arbeit?', 'Wird physikalische Arbeit verrichtet?', ['Arbeit', 'keine Arbeit'], [['Koffer in das Gepäcksnetz heben', 'Arbeit'], ['Hantel ruhig über dem Kopf halten', 'keine Arbeit'], ['Schlitten einen Hang hinaufziehen', 'Arbeit'], ['an einem festgewachsenen Baum ziehen', 'keine Arbeit'], ['Bogen spannen', 'Arbeit']], 'Gibt es einen Weg in Richtung der Kraft?', 'Ohne Weg keine Arbeit: Hantel halten, am Baum ziehen.'),
  mc('pk-flasche', 'Der Flaschenzug', 'Mit einem Flaschenzug braucht man nur ein Viertel der Kraft. Was ist der Preis dafür?', ['Man muss viermal so viel Seil ziehen.', 'Die Last wird viermal so schwer.', 'Man braucht viermal so viel Energie.', 'Es gibt keinen Preis.'], ['Die Last ändert sich nicht.', 'Ohne Reibung bleibt die Arbeit gleich.', 'Energie bekommt man nie geschenkt.'], 'Kraft mal Weg bleibt gleich.', 'Ein Viertel der Kraft, vierfacher Weg: gleiche Arbeit.'),
- tab('pk-stiege', 'Stiegen statt Lift', 'Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.', [['', ''], ['Lageenergie je Tag in J', '?10000'], ['in 42 Tagen in J', '?420000'], ['das sind in kcal (1 kcal = 4200 J)', '?100']], 'm · g · h, dann mal 42.', '50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.'),
+ tab('pk-stiege', 'Stiegen statt Lift', 'Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.', [['', 'Ergebnis'], ['Lageenergie je Tag in J', '?10000'], ['in 42 Tagen in J', '?420000'], ['das sind in kcal (1 kcal = 4200 J)', '?100']], 'm · g · h, dann mal 42.', '50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.'),
  mc('pk-joule', 'Joules Rührrad', 'Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?', ['Die Lageenergie des Gewichts wird durch Reibung zu Wärme.', 'Das Gewicht ist heiß.', 'Die Luft im Raum heizt.', 'Wasser erwärmt sich von selbst.'], ['Es hat Zimmertemperatur.', 'Joule hat das Gefäß gut isoliert.', 'Ohne Energie wird nichts wärmer.'], 'Energieerhaltung.', 'Arbeit und Wärme sind zwei Formen derselben Größe. Darum heißt die Einheit Joule.'),
 ])
 
@@ -349,9 +349,7 @@ T('Reicht das Wasser?', """**Österreich ist ein Wasserkraftland. Woher kam 2025
 [[Klick]]
 
 **B** passt. Die Anteile hängen vom **Wetter** ab. Das macht die Planung spannend.""")
-T('Fast überall dreht sich etwas', """**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?**
-
-[[Klick]]
+T('Fast überall dreht sich etwas', """**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?** Probiere alle durch.
 
 [[Animation pukwkette]]
 
@@ -390,7 +388,7 @@ T('Wie gut ist ein Kraftwerk?', """**Ein Gaskraftwerk bekommt 100 J aus dem Gas.
 
 Ist die Solarzelle also schlecht? [[+]] Sonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂.""")
 A('Übung 1', [
- tab('eta', 'Kraftwerke vergleichen', 'Ergänze die Tabelle.', [['Kraftwerk', 'hinein', 'heraus', 'η in %'], ['Gas', '500 MJ', '300 MJ', '?60'], ['Wasser', '200 MJ', '180 MJ', '?90'], ['Kohle, Werte in MJ', '1000', '?400', '40']], 'Wirkungsgrad = heraus : hinein.', '300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.'),
+ tab('eta', 'Kraftwerke vergleichen', 'Ergänze die Tabelle.', [['Kraftwerk', 'hinein (MJ)', 'heraus (MJ)', 'η in %'], ['Gas', '500', '300', '?60'], ['Wasser', '200', '180', '?90'], ['Kohle', '1000', '?400', '40']], 'Wirkungsgrad = heraus : hinein.', '300 : 500 = 60 %, 180 : 200 = 90 %, 40 % von 1000 MJ sind 400 MJ.'),
  mc('dreh', 'Der Außenseiter', 'Welches Kraftwerk kommt ohne Generator aus?', ['Photovoltaikanlage', 'Windpark', 'Gaskraftwerk', 'Gezeitenkraftwerk'], ['Im Windrad sitzt der Generator in der Gondel.', 'Dort treibt heißes Gas eine Turbine mit Generator.', 'Dort dreht strömendes Meerwasser eine Turbine.'], 'Wo dreht sich nichts?', 'In der Solarzelle setzt Licht direkt Elektronen in Bewegung.'),
 ])
 T('Ein Tag im Netz', """**Strom muss genau dann erzeugt werden, wenn ihn jemand braucht.** Deine Aufgabe: ein Sommertag ohne Gas. Stell Solarfläche, Wind und Pumpspeicher ein.
@@ -505,7 +503,7 @@ T('Was das Modul macht', """**Licht hinein, Strom heraus. Was geschieht dazwisch
 
 [[Bild po-solarzelle]]
 
-| | |
+| | In der Solarzelle |
 | 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |
 | 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |
 | 3 | [[+]] Verbindet man beide Seiten, fließt Gleichstrom. |
@@ -602,7 +600,7 @@ A('Übung 2', [
 ])
 T('Selbst messen', """**Ihr braucht:** ein kleines Solarmodul, ein Multimeter, eine Lampe oder die Sonne, ein Geodreieck.
 
-| | |
+| | So geht ihr vor |
 | 1 | Modul an das Multimeter anschließen, Kurzschlussstrom messen (Bereich A oder mA). |
 | 2 | Winkel 0°, 30°, 60°, 90° einstellen, jeweils **fünfmal** messen. |
 | 3 | Mittelwert und größte Abweichung berechnen. |
@@ -637,7 +635,7 @@ PK([
 B.neu('mobil')
 T('Was bewegt uns?', """**Ein Auto wiegt 1500 kg, der Mensch darin 75 kg. Welcher Teil der Energie im Benzin bewegt wirklich den Menschen?** Was glaubst du?
 
-| | |
+| | Meine Schätzung |
 | A | rund 90 % |
 | B | rund 50 % |
 | C | rund 10 % |
@@ -731,7 +729,7 @@ A('Übung 2', [
 ])
 T('Stellung nehmen', """**Deine Gemeinde hat 100 000 € für bessere Mobilität.** Was bringt am meisten?
 
-| Vorschlag | |
+| | Vorschlag |
 | A | fünf Ladestationen für E-Autos |
 | B | ein Abendbus zum Bahnhof, ein Jahr lang |
 | C | ein sicherer Radweg zur Schule |

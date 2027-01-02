@@ -52,7 +52,7 @@ T('Die Reise durch die Welt', """**Was liegt in der Mitte zwischen einem Atom un
 
 [[Klick]]
 
-Die Mitte zwischen 10⁻¹⁰ m und 10⁹ m: [[+]] ungefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne.""")
+Was liegt in der Mitte zwischen 10⁻¹⁰ m und 10⁹ m? [[+]] Ungefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne.""")
 A('Übung 1', [
  zu('dinge', 'Wie groß ist das?', 'Ordne zu.', [['Virus', '10⁻⁷ m'], ['Ameise', '10⁻² m'], ['Traunstein (Höhe)', '10³ m'], ['Österreich (Länge)', '10⁶ m']], 'Ameise: rund 1 cm.', 'Virus 0,1 µm = 10⁻⁷ m, Ameise 1 cm = 10⁻² m, Berg rund 1000 m, Österreich knapp 600 km, also rund 10⁶ m.'),
  tab('unterschied', 'Um wie viel größer?', 'Wie oft passt das Kleine in das Große? Trag die Hochzahl ein.', [['klein', 'groß', '10 hoch …'], ['Atom, 10⁻¹⁰ m', 'Haar, 10⁻⁴ m', '?6'], ['Mensch, 10⁰ m', 'Erde, 10⁷ m', '?7'], ['Atomkern, 10⁻¹⁵ m', 'Atom, 10⁻¹⁰ m', '?5']], 'Hochzahlen abziehen: −4 − (−10).', '−4 + 10 = 6; 7 − 0 = 7; −10 + 15 = 5.', gen=[.01, .01, .01]),
@@ -71,7 +71,7 @@ T('Zeit in Zehnerschritten', """**Was ist länger: eine Million Sekunden oder ei
 [[Klick]]
 
 > Zwischen Million und Milliarde liegt der Faktor 1000. Das ist der Unterschied zwischen **zwei Wochen** und **deinem halben Arbeitsleben**.""")
-T('Schätzen wie ein Physiker', """**Wie viele Haare hat ein Mensch am Kopf?** Niemand zählt sie. Man zerlegt die Frage.
+T('Schätzen wie in der Physik', """**Wie viele Haare hat ein Mensch am Kopf?** Niemand zählt sie. Man zerlegt die Frage.
 
 [[Klick]]
 
@@ -215,7 +215,7 @@ T('Zwei Wege, ein Gas zu erwärmen', """**Beim Aufpumpen wird die Fahrradpumpe h
 
 Das ist der Satz von der Energieerhaltung, angewendet auf Wärme.""")
 A('Übung 2', [
- tab('haupt', 'Bilanz ziehen', 'ΔU = Q + W. Was hineingeht, ist positiv.', [['', 'Q in J', 'W in J', 'ΔU in J'], ['Gas heizen und drücken', '50', '30', '?80'], ['Gas arbeitet, ohne Heizung', '0', '-20', '?-20'], ['Motor: heizen und arbeiten', '100', '?-35', '65']], 'Vorzeichen beachten.', '50 + 30 = 80; 0 − 20 = −20; 65 − 100 = −35.'),
+ tab('haupt', 'Bilanz ziehen', 'ΔU = Q + W. Was hineingeht, ist positiv.', [['', 'Q in J', 'W in J', 'ΔU in J'], ['Gas heizen und drücken', '50', '30', '?80'], ['Gas arbeitet, ohne Heizung', '0', '−20', '?-20'], ['Motor: heizen und arbeiten', '100', '?-35', '65']], 'Vorzeichen beachten.', '50 + 30 = 80; 0 − 20 = −20; 65 − 100 = −35.'),
  mc('spray', 'Kalte Spraydose', 'Nach langem Sprühen wird die Spraydose eiskalt. Warum?', ['Der flüssige Inhalt verdampft und dehnt sich aus. Die Energie dafür kommt aus der Dose.', 'In der Dose ist ein Kühlschrank.', 'Kälte strömt aus der Umgebung hinein.', 'Das Gas war schon vorher eiskalt.'], ['Ohne Technik geht es auch.', 'Kälte ist kein Stoff, es fließt immer Wärme.', 'Die Dose hatte Zimmertemperatur.'], 'Verdampfen und Ausdehnen brauchen Energie.', 'Die innere Energie sinkt. Darum wird die Dose kalt und beschlägt.'),
 ])
 T('Das Wichtigste auf einen Blick', """> | | Merke |
@@ -311,7 +311,7 @@ Ohne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an di
 
 > ~ η = 1 − [[T_kalt | T_heiß]]
 > | Zeichen | Bedeutung | Einheit |
-> | η | höchstmöglicher Wirkungsgrad | ohne Einheit |
+> | η | Wirkungsgrad im besten Fall | ohne Einheit |
 > | T_kalt | Temperatur der kalten Seite | K |
 > | T_heiß | Temperatur der heißen Seite | K |
 
@@ -341,7 +341,7 @@ T('Stellung nehmen', """**„Das Leben widerspricht dem zweiten Hauptsatz. Aus C
 
 Hilfen:
 
-| | |
+| | Frage |
 | 1 | [[+]] Ist die Erde ein abgeschlossenes System? |
 | 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |
 | 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |

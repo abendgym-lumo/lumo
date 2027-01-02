@@ -31,9 +31,7 @@ Jeder Körper sendet Strahlung aus, auch du. Je heißer er ist, desto **mehr** u
 [[Klick]]
 
 > Die Energie kommt als **sichtbares Licht** zur Erde und verlässt sie als **Infrarot**. Dieser Unterschied ist der Schlüssel zum Treibhauseffekt.""")
-T('Gleich viel herein wie hinaus', """**Eine Herdplatte heizt einen Topf. Warum wird er nicht unendlich heiß?** [[+]] Je wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.
-
-Bei der Erde ist es genauso. Nimm zuerst alle Treibhausgase weg.
+T('Gleich viel herein wie hinaus', """**Die Sonne heizt die Erde seit Milliarden Jahren. Warum wird es nicht immer heißer?** Nimm zuerst alle Treibhausgase weg.
 
 [[Animation pobilanz]]
 
@@ -46,6 +44,8 @@ Bei der Erde ist es genauso. Nimm zuerst alle Treibhausgase weg.
 | mehr helles Eis (mehr Licht zurück) | [[+]] niedriger |
 
 [[Klick]]
+
+Das ist wie bei einem Topf auf der Herdplatte: Je wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.
 
 > **Strahlungsgleichgewicht:** Ist die Zustrahlung größer als die Abstrahlung, wird die Erde wärmer. Sie strahlt dann mehr ab, bis beides wieder gleich groß ist.""")
 A('Übung 1', [
@@ -88,7 +88,9 @@ T('Natürlich und verstärkt', """**Ist der Treibhauseffekt etwas Schlechtes?**
 
 ppm heißt: Teilchen je Million Luftteilchen.
 
-~ [[424 | 280]] ≈ 1,5 [[+]] = 50 % mehr als früher
+~ Verhältnis = [[424 | 280]] [[+]] ≈ 1,5
+
+Es ist also rund die Hälfte mehr als früher.
 
 Quellen: NOAA, WMO. Die Temperatur 2025 lag 1,43 °C über dem Mittel von 1850 bis 1900.""")
 T('Woher weiß man, dass es der Mensch ist?', """**Könnte nicht die Sonne schuld sein?** So prüfen Forschende das:
@@ -149,7 +151,7 @@ Das Mikrofon nimmt einen Ton auf, der Lautsprecher verstärkt ihn, das Mikrofon 
 
 [[Klick]]
 
-| | |
+| | Was meinst du? |
 | A | Nein, das Klima gleicht alles von selbst aus. |
 | B | Ja, und dann wird es unendlich heiß. |
 | C | Ja, manche Vorgänge verstärken die Erwärmung, andere bremsen sie. |""")
@@ -159,7 +161,7 @@ T('Kreise, die verstärken', """**Das Eis am Meer schmilzt. Was folgt daraus, un
 
 [[Bild po-eiskreis]]
 
-| | |
+| | Der Kreis |
 | 1 | Es wird wärmer. |
 | 2 | [[+]] Helles Eis schmilzt. |
 | 3 | [[+]] Dunkles Meer nimmt mehr Sonnenlicht auf. |
@@ -206,7 +208,7 @@ T('Was ist ein Klimamodell?', """**Niemand kann die Zukunft messen. Wie kommt ma
 
 [[Bild po-gitter]]
 
-| | |
+| | So rechnet man |
 | 1 | [[+]] Man teilt Luft und Meer in Millionen Kästchen. |
 | 2 | [[+]] In jedem gelten die Gesetze der Physik: Energieerhaltung, Strömung, Strahlung. |
 | 3 | [[+]] Der Computer rechnet Schritt für Schritt weiter, für jedes Kästchen. |
@@ -253,7 +255,7 @@ T('Stellung nehmen', """**„Solange die Modelle unsicher sind, brauchen wir nic
 
 Zwei Gedanken zum Abwägen:
 
-| | |
+| | Gedanke |
 | 1 | Die Unsicherheit geht in beide Richtungen: Es kann auch schlimmer kommen. |
 | 2 | Im Alltag handeln wir ständig unter Unsicherheit: Gurt, Versicherung, Impfung. |
 
@@ -290,7 +292,7 @@ T('Löschen oder ausweichen?', """**Im Haus brennt es in der Küche. Löscht du 
 
 | | Englisch | heißt |
 | Klimaschutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treibhausgase. |
-| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Starkregen, Trockenheit. |
+| Anpassung | Adaptation | [[+]] Mit den Folgen umgehen: Hitze, Starkregen, Trockenheit. |
 
 [[Klick]]
 
@@ -360,7 +362,7 @@ T('Was Wissenschaft kann und was nicht', """**„Die Wissenschaft war sich schon
 
 [[Klick]]
 
-| Naturwissenschaft … | |
+| Naturwissenschaft … | Was heißt das? |
 | prüft Aussagen an Messungen | [[+]] Darum ändern sich Ergebnisse, wenn bessere Daten kommen. |
 | lässt andere kontrollieren | [[+]] Fachleute begutachten jede Arbeit vor der Veröffentlichung. |
 | gibt Unsicherheiten an | [[+]] Das ist eine Stärke, keine Schwäche. |
@@ -386,7 +388,7 @@ T('Euer Plan', """**Eure Schule bekommt 20 000 € für Klima-Maßnahmen.** Plan
 
 Wählt zwei bis drei Ideen. Schreibt zu jeder:
 
-| | |
+| Frage | Das gehört dazu |
 | Wirkung | Was wird besser, und wie könnte man es messen? |
 | Kosten | geschätzt, mit Quelle |
 | Gegenargument | und eure Antwort darauf |
@@ -394,7 +396,7 @@ Wählt zwei bis drei Ideen. Schreibt zu jeder:
 Stellt euren Plan in zwei Minuten vor.""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Klimaschutz (Mitigation) | Ursachen verringern, bis netto null |
-> | Anpassung (Adaption) | mit den Folgen leben lernen |
+> | Anpassung (Adaptation) | mit den Folgen leben lernen |
 > | Österreich | rund 7 t je Person und Jahr im Inland |
 > | PLURV | fünf Tricks, mit denen Forschung bestritten wird |
 > | Wissenschaft | beantwortet, was ist, nicht, was sein soll |

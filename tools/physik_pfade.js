@@ -9454,7 +9454,7 @@
    {
     "typ": "text",
     "titel": "Fast überall dreht sich etwas",
-    "text": "**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?**\n\n[[Klick]]\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n| Kraftwerk | treibt die Turbine an | CO₂ beim Betrieb |\n| Laufkraftwerk an der Donau | [[+]] fließendes Wasser | [[+]] keines |\n| Windrad | [[+]] bewegte Luft | [[+]] keines |\n| Kohle, Gas, Biomasse | [[+]] heißer Dampf oder heißes Gas | [[+]] viel (bei Holz wächst es wieder nach) |\n| Kern­kraftwerk | [[+]] Dampf, erhitzt durch Kernspaltung | [[+]] keines |\n| Photo­voltaik | [[+]] nichts, es gibt keine Turbine | [[+]] keines |\n\n[[Klick]]\n\n> Eine **Turbine** dreht einen **Generator**. Der wandelt Bewegungsenergie in elektrische Energie um. Nur die Solarzelle macht es ohne Drehen."
+    "text": "**Was haben Kohlekraftwerk, Kernkraftwerk, Windrad und Donaukraftwerk gemeinsam?** Probiere alle durch.\n\n[[Animation pukwkette]]\n\n[[Klick]]\n\n| Kraftwerk | treibt die Turbine an | CO₂ beim Betrieb |\n| Laufkraftwerk an der Donau | [[+]] fließendes Wasser | [[+]] keines |\n| Windrad | [[+]] bewegte Luft | [[+]] keines |\n| Kohle, Gas, Biomasse | [[+]] heißer Dampf oder heißes Gas | [[+]] viel (bei Holz wächst es wieder nach) |\n| Kern­kraftwerk | [[+]] Dampf, erhitzt durch Kernspaltung | [[+]] keines |\n| Photo­voltaik | [[+]] nichts, es gibt keine Turbine | [[+]] keines |\n\n[[Klick]]\n\n> Eine **Turbine** dreht einen **Generator**. Der wandelt Bewegungsenergie in elektrische Energie um. Nur die Solarzelle macht es ohne Drehen."
    },
    {
     "typ": "text",
@@ -9528,7 +9528,7 @@
    {
     "typ": "text",
     "titel": "Was das Modul macht",
-    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleich­strom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
+    "text": "**Licht hinein, Strom heraus. Was geschieht dazwischen?**\n\n[[Klick]]\n\n[[Bild po-solarzelle]]\n\n| | In der Solarzelle |\n| 1 | [[+]] Licht trifft auf Silizium und macht Elektronen frei. |\n| 2 | [[+]] An der Grenze zweier verschieden behandelter Schichten werden sie nach einer Seite getrieben. |\n| 3 | [[+]] Verbindet man beide Seiten, fließt Gleich­strom. |\n| 4 | [[+]] Ein Wechselrichter macht daraus 230 V Wechselspannung. |\n\n[[Klick]]\n\nEine Zelle liefert nur etwa **0,6 V**. Darum schaltet man viele hintereinander."
    },
    {
     "typ": "text",
@@ -9570,7 +9570,7 @@
    {
     "typ": "text",
     "titel": "Selbst messen",
-    "text": "**Ihr braucht:** ein kleines Solarmodul, ein Multimeter, eine Lampe oder die Sonne, ein Geodreieck.\n\n| | |\n| 1 | Modul an das Multimeter anschließen, Kurzschlussstrom messen (Bereich A oder mA). |\n| 2 | Winkel 0°, 30°, 60°, 90° einstellen, jeweils **fünfmal** messen. |\n| 3 | Mittel­wert und größte Abweichung berechnen. |\n| 4 | Mit dem Modell vergleichen: bei 60° die Hälfte von 0°. |\n\n[[Klick]]\n\nWarum darf die Lampe dabei nicht näher rücken?\n\n[[Klick]]\n\nSonst ändern sich zwei Dinge gleichzeitig: Winkel und Helligkeit. Dann weiß man nicht, woran es liegt."
+    "text": "**Ihr braucht:** ein kleines Solarmodul, ein Multimeter, eine Lampe oder die Sonne, ein Geodreieck.\n\n| | So geht ihr vor |\n| 1 | Modul an das Multimeter anschließen, Kurzschlussstrom messen (Bereich A oder mA). |\n| 2 | Winkel 0°, 30°, 60°, 90° einstellen, jeweils **fünfmal** messen. |\n| 3 | Mittel­wert und größte Abweichung berechnen. |\n| 4 | Mit dem Modell vergleichen: bei 60° die Hälfte von 0°. |\n\n[[Klick]]\n\nWarum darf die Lampe dabei nicht näher rücken?\n\n[[Klick]]\n\nSonst ändern sich zwei Dinge gleichzeitig: Winkel und Helligkeit. Dann weiß man nicht, woran es liegt."
    },
    {
     "typ": "text",
@@ -9598,7 +9598,7 @@
    {
     "typ": "text",
     "titel": "Was bewegt uns?",
-    "text": "**Ein Auto wiegt 1500 kg, der Mensch darin 75 kg. Welcher Teil der Energie im Benzin bewegt wirklich den Menschen?** Was glaubst du?\n\n| | |\n| A | rund 90 % |\n| B | rund 50 % |\n| C | rund 10 % |\n| D | rund 1 % |\n\n[[Klick]]\n\nVon 100 J im Benzin kommen rund 25 J an den Rädern an. Davon entfällt auf den Menschen nur ein Zwanzigstel: **rund 1 J**. Antwort D."
+    "text": "**Ein Auto wiegt 1500 kg, der Mensch darin 75 kg. Welcher Teil der Energie im Benzin bewegt wirklich den Menschen?** Was glaubst du?\n\n| | Meine Schätzung |\n| A | rund 90 % |\n| B | rund 50 % |\n| C | rund 10 % |\n| D | rund 1 % |\n\n[[Klick]]\n\nVon 100 J im Benzin kommen rund 25 J an den Rädern an. Davon entfällt auf den Menschen nur ein Zwanzigstel: **rund 1 J**. Antwort D."
    },
    {
     "typ": "text",
@@ -9639,7 +9639,7 @@
    {
     "typ": "text",
     "titel": "Stellung nehmen",
-    "text": "**Deine Gemeinde hat 100 000 € für bessere Mobilität.** Was bringt am meisten?\n\n| Vorschlag | |\n| A | fünf Ladestationen für E-Autos |\n| B | ein Abendbus zum Bahnhof, ein Jahr lang |\n| C | ein sicherer Radweg zur Schule |\n| D | Zuschuss für neue, sparsame Autos |\n\n[[Klick]]\n\nReihe die Vorschläge. Begründe Platz 1 mit einer **Zahl** aus diesem Lernpfad und antworte auf das stärkste **Gegenargument**. Bedenke auch: Wer kann sich was leisten, wer hat kein Auto?"
+    "text": "**Deine Gemeinde hat 100 000 € für bessere Mobilität.** Was bringt am meisten?\n\n| | Vorschlag |\n| A | fünf Ladestationen für E-Autos |\n| B | ein Abendbus zum Bahnhof, ein Jahr lang |\n| C | ein sicherer Radweg zur Schule |\n| D | Zuschuss für neue, sparsame Autos |\n\n[[Klick]]\n\nReihe die Vorschläge. Begründe Platz 1 mit einer **Zahl** aus diesem Lernpfad und antworte auf das stärkste **Gegenargument**. Bedenke auch: Wer kann sich was leisten, wer hat kein Auto?"
    },
    {
     "typ": "text",
@@ -9677,7 +9677,7 @@
    {
     "typ": "text",
     "titel": "Gleich viel herein wie hinaus",
-    "text": "**Eine Herdplatte heizt einen Topf. Warum wird er nicht unendlich heiß?**\n\n[[Klick]]\n\nJe wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.\n\nBei der Erde ist es genauso. Nimm zuerst alle Treibhausgase weg.\n\n[[Animation pobilanz]]\n\n[[Klick]]\n\n| Einstellung | Temperatur |\n| ohne Treib­haus­gase | [[+]] −18 °C |\n| wie heute | [[+]] rund 15 °C |\n| mehr Treib­haus­gase | [[+]] höher |\n| mehr helles Eis (mehr Licht zurück) | [[+]] niedriger |\n\n[[Klick]]\n\n> **Strahlungsgleichgewicht:** Ist die Zustrahlung größer als die Abstrahlung, wird die Erde wärmer. Sie strahlt dann mehr ab, bis beides wieder gleich groß ist."
+    "text": "**Die Sonne heizt die Erde seit Milliarden Jahren. Warum wird es nicht immer heißer?** Nimm zuerst alle Treibhausgase weg.\n\n[[Animation pobilanz]]\n\n[[Klick]]\n\n| Einstellung | Temperatur |\n| ohne Treib­haus­gase | [[+]] −18 °C |\n| wie heute | [[+]] rund 15 °C |\n| mehr Treib­haus­gase | [[+]] höher |\n| mehr helles Eis (mehr Licht zurück) | [[+]] niedriger |\n\n[[Klick]]\n\nDas ist wie bei einem Topf auf der Herdplatte: Je wärmer er wird, desto mehr gibt er ab. Irgendwann gibt er genauso viel ab, wie er bekommt.\n\n> **Strahlungsgleichgewicht:** Ist die Zustrahlung größer als die Abstrahlung, wird die Erde wärmer. Sie strahlt dann mehr ab, bis beides wieder gleich groß ist."
    },
    {
     "typ": "aufgaben",
@@ -9695,7 +9695,7 @@
    {
     "typ": "text",
     "titel": "Natürlich und verstärkt",
-    "text": "**Ist der Treibhauseffekt etwas Schlechtes?**\n\n[[Klick]]\n\n| | natürlich | vom Menschen verstärkt |\n| Ursache | [[+]] Wasser­dampf, CO₂ von Natur aus | [[+]] zusätzliches CO₂, Methan, Lachgas |\n| Wirkung | [[+]] +33 °C, macht Leben möglich | [[+]] bisher rund +1,4 °C dazu |\n\n[[Klick]]\n\n[[Bild po-co2kurve]]\n\n| Jahr | CO₂ in der Luft |\n| vor 1850 | 280 ppm |\n| 1960 | [[+]] 317 ppm |\n| 2024 | [[+]] 424 ppm |\n\nppm heißt: Teilchen je Million Luftteilchen.\n\n~ [[424 | 280]] ≈ 1,5 [[+]] = 50 % mehr als früher\n\nQuellen: NOAA, WMO. Die Temperatur 2025 lag 1,43 °C über dem Mittel von 1850 bis 1900."
+    "text": "**Ist der Treibhauseffekt etwas Schlechtes?**\n\n[[Klick]]\n\n| | natürlich | vom Menschen verstärkt |\n| Ursache | [[+]] Wasser­dampf, CO₂ von Natur aus | [[+]] zusätzliches CO₂, Methan, Lachgas |\n| Wirkung | [[+]] +33 °C, macht Leben möglich | [[+]] bisher rund +1,4 °C dazu |\n\n[[Klick]]\n\n[[Bild po-co2kurve]]\n\n| Jahr | CO₂ in der Luft |\n| vor 1850 | 280 ppm |\n| 1960 | [[+]] 317 ppm |\n| 2024 | [[+]] 424 ppm |\n\nppm heißt: Teilchen je Million Luftteilchen.\n\n~ Verhältnis = [[424 | 280]] [[+]] ≈ 1,5\n\nEs ist also rund die Hälfte mehr als früher.\n\nQuellen: NOAA, WMO. Die Temperatur 2025 lag 1,43 °C über dem Mittel von 1850 bis 1900."
    },
    {
     "typ": "text",
@@ -9742,12 +9742,12 @@
    {
     "typ": "text",
     "titel": "Der Mikrofon-Effekt",
-    "text": "**Hält man ein Mikrofon vor den Lautsprecher, pfeift es immer lauter. Kann so etwas auch beim Klima passieren?** Was glaubst du?\n\n[[Klick]]\n\nDas Mikrofon nimmt einen Ton auf, der Lautsprecher verstärkt ihn, das Mikrofon nimmt ihn wieder auf: Die Wirkung verstärkt ihre eigene Ursache. Das nennt man **Rückkopplung**.\n\n[[Klick]]\n\n| | |\n| A | Nein, das Klima gleicht alles von selbst aus. |\n| B | Ja, und dann wird es unendlich heiß. |\n| C | Ja, manche Vorgänge verstärken die Erwärmung, andere bremsen sie. |"
+    "text": "**Hält man ein Mikrofon vor den Lautsprecher, pfeift es immer lauter. Kann so etwas auch beim Klima passieren?** Was glaubst du?\n\n[[Klick]]\n\nDas Mikrofon nimmt einen Ton auf, der Lautsprecher verstärkt ihn, das Mikrofon nimmt ihn wieder auf: Die Wirkung verstärkt ihre eigene Ursache. Das nennt man **Rückkopplung**.\n\n[[Klick]]\n\n| | Was meinst du? |\n| A | Nein, das Klima gleicht alles von selbst aus. |\n| B | Ja, und dann wird es unendlich heiß. |\n| C | Ja, manche Vorgänge verstärken die Erwärmung, andere bremsen sie. |"
    },
    {
     "typ": "text",
     "titel": "Kreise, die verstärken",
-    "text": "**Das Eis am Meer schmilzt. Was folgt daraus, und was folgt daraus wieder?**\n\n[[Klick]]\n\n[[Bild po-eiskreis]]\n\n| | |\n| 1 | Es wird wärmer. |\n| 2 | [[+]] Helles Eis schmilzt. |\n| 3 | [[+]] Dunkles Meer nimmt mehr Sonnenlicht auf. |\n| 4 | [[+]] Es wird noch wärmer. |\n\n[[Klick]]\n\n| Rück­kopplung | verstärkt oder bremst? |\n| wärmere Luft enthält mehr Wasser­dampf | [[+]] verstärkt |\n| Eis schmilzt, Meer wird dunkel | [[+]] verstärkt |\n| Permafrost taut, Methan entweicht | [[+]] verstärkt |\n| wärmere Erde strahlt mehr ab | [[+]] bremst (sehr stark) |\n| Pflanzen wachsen mit mehr CO₂ schneller | [[+]] bremst ein wenig |\n\n[[Klick]]\n\n> **Positive Rückkopplung** verstärkt eine Änderung, **negative** bremst sie. „Positiv“ heißt hier nicht „gut“."
+    "text": "**Das Eis am Meer schmilzt. Was folgt daraus, und was folgt daraus wieder?**\n\n[[Klick]]\n\n[[Bild po-eiskreis]]\n\n| | Der Kreis |\n| 1 | Es wird wärmer. |\n| 2 | [[+]] Helles Eis schmilzt. |\n| 3 | [[+]] Dunkles Meer nimmt mehr Sonnenlicht auf. |\n| 4 | [[+]] Es wird noch wärmer. |\n\n[[Klick]]\n\n| Rück­kopplung | verstärkt oder bremst? |\n| wärmere Luft enthält mehr Wasser­dampf | [[+]] verstärkt |\n| Eis schmilzt, Meer wird dunkel | [[+]] verstärkt |\n| Permafrost taut, Methan entweicht | [[+]] verstärkt |\n| wärmere Erde strahlt mehr ab | [[+]] bremst (sehr stark) |\n| Pflanzen wachsen mit mehr CO₂ schneller | [[+]] bremst ein wenig |\n\n[[Klick]]\n\n> **Positive Rückkopplung** verstärkt eine Änderung, **negative** bremst sie. „Positiv“ heißt hier nicht „gut“."
    },
    {
     "typ": "text",
@@ -9765,7 +9765,7 @@
    {
     "typ": "text",
     "titel": "Was ist ein Klimamodell?",
-    "text": "**Niemand kann die Zukunft messen. Wie kommt man dann auf Zahlen für 2100?**\n\n[[Klick]]\n\n[[Bild po-gitter]]\n\n| | |\n| 1 | [[+]] Man teilt Luft und Meer in Millionen Kästchen. |\n| 2 | [[+]] In jedem gelten die Gesetze der Physik: Energie­erhaltung, Strömung, Strahlung. |\n| 3 | [[+]] Der Computer rechnet Schritt für Schritt weiter, für jedes Kästchen. |\n| 4 | [[+]] Man prüft das Modell an der Vergangenheit. |\n\n[[Klick]]\n\n**Wetter oder Klima?** Das Wetter in drei Wochen kann niemand vorhersagen. Warum dann das Klima in 50 Jahren?\n\n[[Klick]]\n\nEin Würfelwurf ist Zufall. Der Mittelwert von 1000 Würfen ist gut vorhersagbar. Klima ist das Mittel über mindestens 30 Jahre."
+    "text": "**Niemand kann die Zukunft messen. Wie kommt man dann auf Zahlen für 2100?**\n\n[[Klick]]\n\n[[Bild po-gitter]]\n\n| | So rechnet man |\n| 1 | [[+]] Man teilt Luft und Meer in Millionen Kästchen. |\n| 2 | [[+]] In jedem gelten die Gesetze der Physik: Energie­erhaltung, Strömung, Strahlung. |\n| 3 | [[+]] Der Computer rechnet Schritt für Schritt weiter, für jedes Kästchen. |\n| 4 | [[+]] Man prüft das Modell an der Vergangenheit. |\n\n[[Klick]]\n\n**Wetter oder Klima?** Das Wetter in drei Wochen kann niemand vorhersagen. Warum dann das Klima in 50 Jahren?\n\n[[Klick]]\n\nEin Würfelwurf ist Zufall. Der Mittelwert von 1000 Würfen ist gut vorhersagbar. Klima ist das Mittel über mindestens 30 Jahre."
    },
    {
     "typ": "text",
@@ -9788,7 +9788,7 @@
    {
     "typ": "text",
     "titel": "Stellung nehmen",
-    "text": "**„Solange die Modelle unsicher sind, brauchen wir nichts zu tun.“** Was hältst du davon?\n\nZwei Gedanken zum Abwägen:\n\n| | |\n| 1 | Die Unsicherheit geht in beide Richtungen: Es kann auch schlimmer kommen. |\n| 2 | Im Alltag handeln wir ständig unter Unsicherheit: Gurt, Versicherung, Impfung. |\n\n[[Klick]]\n\nSchreib eine Antwort in drei Sätzen. Verwende die Wörter **Szenario**, **Unsicherheit** und **Folgen**."
+    "text": "**„Solange die Modelle unsicher sind, brauchen wir nichts zu tun.“** Was hältst du davon?\n\nZwei Gedanken zum Abwägen:\n\n| | Gedanke |\n| 1 | Die Unsicherheit geht in beide Richtungen: Es kann auch schlimmer kommen. |\n| 2 | Im Alltag handeln wir ständig unter Unsicherheit: Gurt, Versicherung, Impfung. |\n\n[[Klick]]\n\nSchreib eine Antwort in drei Sätzen. Verwende die Wörter **Szenario**, **Unsicherheit** und **Folgen**."
    },
    {
     "typ": "text",
@@ -9816,7 +9816,7 @@
    {
     "typ": "text",
     "titel": "Löschen oder ausweichen?",
-    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaption | [[+]] Mit den Folgen umgehen: Hitze, Stark­regen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
+    "text": "**Im Haus brennt es in der Küche. Löscht du zuerst, oder bringst du alle in Sicherheit?** Beim Klima stellt sich dieselbe Frage.\n\n[[Klick]]\n\n| | Englisch | heißt |\n| Klima­schutz | Mitigation | [[+]] Die Ursache bekämpfen: weniger Treib­haus­gase. |\n| Anpassung | Adaptation | [[+]] Mit den Folgen umgehen: Hitze, Stark­regen, Trockenheit. |\n\n[[Klick]]\n\nWas brauchen wir?\n\n[[Klick]]\n\nBeides. Ohne Klimaschutz wird die Anpassung immer teurer. Ohne Anpassung leiden wir unter dem, was schon da ist."
    },
    {
     "typ": "text",
@@ -9849,7 +9849,7 @@
    {
     "typ": "text",
     "titel": "Was Wissenschaft kann und was nicht",
-    "text": "**„Die Wissenschaft war sich schon oft uneinig.“ Ist das ein Argument gegen sie?**\n\n[[Klick]]\n\n| Naturwissenschaft … | |\n| prüft Aussagen an Messungen | [[+]] Darum ändern sich Ergebnisse, wenn bessere Daten kommen. |\n| lässt andere kontrollieren | [[+]] Fachleute begutachten jede Arbeit vor der Veröffentlichung. |\n| gibt Unsicherheiten an | [[+]] Das ist eine Stärke, keine Schwäche. |\n| entscheidet nicht, was wir tun sollen | [[+]] Das müssen wir politisch und persönlich aushandeln. |\n\n[[Klick]]\n\nBeispiel: Physik kann sagen, wie viel CO₂ ein Tempolimit spart. Ob es kommen **soll**, ist eine Frage von Werten."
+    "text": "**„Die Wissenschaft war sich schon oft uneinig.“ Ist das ein Argument gegen sie?**\n\n[[Klick]]\n\n| Naturwissenschaft … | Was heißt das? |\n| prüft Aussagen an Messungen | [[+]] Darum ändern sich Ergebnisse, wenn bessere Daten kommen. |\n| lässt andere kontrollieren | [[+]] Fachleute begutachten jede Arbeit vor der Veröffentlichung. |\n| gibt Unsicherheiten an | [[+]] Das ist eine Stärke, keine Schwäche. |\n| entscheidet nicht, was wir tun sollen | [[+]] Das müssen wir politisch und persönlich aushandeln. |\n\n[[Klick]]\n\nBeispiel: Physik kann sagen, wie viel CO₂ ein Tempolimit spart. Ob es kommen **soll**, ist eine Frage von Werten."
    },
    {
     "typ": "aufgaben",
@@ -9862,12 +9862,12 @@
    {
     "typ": "text",
     "titel": "Euer Plan",
-    "text": "**Eure Schule bekommt 20 000 € für Klima-Maßnahmen.** Plant in Gruppen.\n\n| Idee | Klima­schutz oder Anpassung? |\n| Bäume im Schulhof | |\n| Solarmodule am Dach | |\n| Trinkbrunnen | |\n| Außenjalousien | |\n| LED statt Leuchtstoffröhren | |\n\n[[Klick]]\n\nWählt zwei bis drei Ideen. Schreibt zu jeder:\n\n| | |\n| Wirkung | Was wird besser, und wie könnte man es messen? |\n| Kosten | geschätzt, mit Quelle |\n| Gegenargument | und eure Antwort darauf |\n\nStellt euren Plan in zwei Minuten vor."
+    "text": "**Eure Schule bekommt 20 000 € für Klima-Maßnahmen.** Plant in Gruppen.\n\n| Idee | Klima­schutz oder Anpassung? |\n| Bäume im Schulhof | |\n| Solarmodule am Dach | |\n| Trinkbrunnen | |\n| Außenjalousien | |\n| LED statt Leuchtstoffröhren | |\n\n[[Klick]]\n\nWählt zwei bis drei Ideen. Schreibt zu jeder:\n\n| Frage | Das gehört dazu |\n| Wirkung | Was wird besser, und wie könnte man es messen? |\n| Kosten | geschätzt, mit Quelle |\n| Gegenargument | und eure Antwort darauf |\n\nStellt euren Plan in zwei Minuten vor."
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Klima­schutz (Mitigation) | Ursachen verringern, bis netto null |\n> | Anpassung (Adaption) | mit den Folgen leben lernen |\n> | Österreich | rund 7 t je Person und Jahr im Inland |\n> | PLURV | fünf Tricks, mit denen Forschung bestritten wird |\n> | Wissenschaft | beantwortet, was ist, nicht, was sein soll |\n\n**Rückblick:** Löschen oder ausweichen?\n\n[[Klick]]\n\nBeides gleichzeitig, aber ohne Löschen hilft das Ausweichen nicht lange."
+    "text": "> | | Merke |\n> | Klima­schutz (Mitigation) | Ursachen verringern, bis netto null |\n> | Anpassung (Adaptation) | mit den Folgen leben lernen |\n> | Österreich | rund 7 t je Person und Jahr im Inland |\n> | PLURV | fünf Tricks, mit denen Forschung bestritten wird |\n> | Wissenschaft | beantwortet, was ist, nicht, was sein soll |\n\n**Rückblick:** Löschen oder ausweichen?\n\n[[Klick]]\n\nBeides gleichzeitig, aber ohne Löschen hilft das Ausweichen nicht lange."
    },
    {
     "typ": "aufgaben",
@@ -9936,7 +9936,7 @@
    {
     "typ": "text",
     "titel": "Sicherheits-Check",
-    "text": "**Findest du alle sechs Gefahren?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\n**Was tun, wenn jemand am Strom hängt?**\n\n| | |\n| 1 | [[+]] Nicht anfassen! Zuerst Strom abschalten (Sicherung, Stecker). |\n| 2 | [[+]] Rettung rufen: 144. |\n| 3 | [[+]] Atmung prüfen, wenn nötig Herzdruckmassage und Defibrillator. |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Freund will den kaputten Toaster selbst aufschrauben, um Müll zu vermeiden. Reparieren ist gut für die Umwelt. Was rätst du ihm? Nenn ein Argument für das Reparieren und eine Bedingung."
+    "text": "**Findest du alle sechs Gefahren?**\n\n[[Animation pugefahr]]\n\n[[Klick]]\n\n**Was tun, wenn jemand am Strom hängt?**\n\n| | Erste Hilfe |\n| 1 | [[+]] Nicht anfassen! Zuerst Strom abschalten (Sicherung, Stecker). |\n| 2 | [[+]] Rettung rufen: 144. |\n| 3 | [[+]] Atmung prüfen, wenn nötig Herzdruckmassage und Defibrillator. |\n\n[[Klick]]\n\n**Stellung nehmen:** Ein Freund will den kaputten Toaster selbst aufschrauben, um Müll zu vermeiden. Reparieren ist gut für die Umwelt. Was rätst du ihm? Nenn ein Argument für das Reparieren und eine Bedingung."
    },
    {
     "typ": "text",
@@ -9969,7 +9969,7 @@
    {
     "typ": "text",
     "titel": "Ohne Berührung",
-    "text": "**Zur Erinnerung: Bewegt man einen Magneten in eine Spule, entsteht eine Spannung.** Das nennt man Induktion. Geht es auch ohne Bewegung?\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Strom in einer Spule macht ein Magnet­feld. |\n| 2 | [[+]] Wechsel­strom macht ein Magnet­feld, das sich dauernd **ändert**. |\n| 3 | [[+]] Ein sich änderndes Magnet­feld erzeugt in einem Leiter daneben eine Spannung. |\n\n[[Klick]]\n\n> **Induktion:** Ändert sich das Magnetfeld in einer Leiterschleife, entsteht dort eine Spannung. Je **schneller** die Änderung, desto größer die Spannung."
+    "text": "**Zur Erinnerung: Bewegt man einen Magneten in eine Spule, entsteht eine Spannung.** Das nennt man Induktion. Geht es auch ohne Bewegung?\n\n[[Klick]]\n\n| | Schritt für Schritt |\n| 1 | [[+]] Strom in einer Spule macht ein Magnet­feld. |\n| 2 | [[+]] Wechsel­strom macht ein Magnet­feld, das sich dauernd **ändert**. |\n| 3 | [[+]] Ein sich änderndes Magnet­feld erzeugt in einem Leiter daneben eine Spannung. |\n\n[[Klick]]\n\n> **Induktion:** Ändert sich das Magnetfeld in einer Leiterschleife, entsteht dort eine Spannung. Je **schneller** die Änderung, desto größer die Spannung."
    },
    {
     "typ": "text",
@@ -9992,7 +9992,7 @@
    {
     "typ": "text",
     "titel": "Die Karte ohne Batterie",
-    "text": "**In deiner Bankomatkarte steckt ein Chip, aber keine Batterie. Woher nimmt er die Energie?**\n\n[[Bild po-rfid]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Das Lesegerät sendet ein wechselndes Magnet­feld (13,56 MHz). |\n| 2 | [[+]] In der Spule der Karte entsteht eine Spannung. Der Chip startet. |\n| 3 | [[+]] Der Chip antwortet: Er belastet das Feld im Takt seiner Nachricht. |\n\n[[Klick]]\n\n> **RFID** heißt „Erkennen mit Radiowellen“. **NFC** am Handy ist eine Variante davon mit wenigen Zentimetern Reichweite.\n\n| Anwendung | |\n| bezahlen | [[+]] Reichweite nur rund 4 cm, das ist Absicht |\n| Haustier-Chip | [[+]] Nummer unter der Haut, ohne Batterie |\n| Buch in der Bibliothek, Kleidung | [[+]] Diebstahlschutz und Inventur |\n| Schikarte | [[+]] Drehkreuz erkennt die Karte in der Tasche |"
+    "text": "**In deiner Bankomatkarte steckt ein Chip, aber keine Batterie. Woher nimmt er die Energie?**\n\n[[Bild po-rfid]]\n\n[[Klick]]\n\n| | So antwortet der Chip |\n| 1 | [[+]] Das Lesegerät sendet ein wechselndes Magnet­feld (13,56 MHz). |\n| 2 | [[+]] In der Spule der Karte entsteht eine Spannung. Der Chip startet. |\n| 3 | [[+]] Der Chip antwortet: Er belastet das Feld im Takt seiner Nachricht. |\n\n[[Klick]]\n\n> **RFID** heißt „Erkennen mit Radiowellen“. **NFC** am Handy ist eine Variante davon mit wenigen Zentimetern Reichweite.\n\n| Anwendung | Besonderheit |\n| bezahlen | [[+]] Reichweite nur rund 4 cm, das ist Absicht |\n| Haustier-Chip | [[+]] Nummer unter der Haut, ohne Batterie |\n| Buch in der Bibliothek, Kleidung | [[+]] Diebstahlschutz und Inventur |\n| Schikarte | [[+]] Drehkreuz erkennt die Karte in der Tasche |"
    },
    {
     "typ": "aufgaben",
@@ -10005,7 +10005,7 @@
    {
     "typ": "text",
     "titel": "Bequem oder bedenklich?",
-    "text": "**Ein Geschäft will RFID-Etiketten in alle Kleidungsstücke einnähen.** Sammelt Argumente.\n\n| | |\n| für das Geschäft | [[+]] schnelle Kassa, genaue Lagerliste, weniger Diebstahl |\n| für die Kundschaft | [[+]] kürzeres Anstellen, Umtausch ohne Rechnung |\n| dagegen | [[+]] Etikett könnte nach dem Kauf weiter auslesbar sein, Datenschutz, Elektronik im Müll |\n\n[[Klick]]\n\nFormuliere eine Regel, mit der du einverstanden wärst."
+    "text": "**Ein Geschäft will RFID-Etiketten in alle Kleidungsstücke einnähen.** Sammelt Argumente.\n\n| | Argumente |\n| für das Geschäft | [[+]] schnelle Kassa, genaue Lagerliste, weniger Diebstahl |\n| für die Kundschaft | [[+]] kürzeres Anstellen, Umtausch ohne Rechnung |\n| dagegen | [[+]] Etikett könnte nach dem Kauf weiter auslesbar sein, Datenschutz, Elektronik im Müll |\n\n[[Klick]]\n\nFormuliere eine Regel, mit der du einverstanden wärst."
    },
    {
     "typ": "text",
@@ -10038,7 +10038,7 @@
    {
     "typ": "text",
     "titel": "Zwei Platten speichern",
-    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| | |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleich­strom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
+    "text": "**Was ist in einem Kondensator?** Zwei Metallflächen, die einander nicht berühren.\n\n[[Bild po-kondbau]]\n\n[[Klick]]\n\n| Zustand | Was ist los? |\n| geladen | [[+]] eine Platte positiv, die andere negativ |\n| dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |\n| Gleich­strom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |\n\n[[Klick]]\n\n> Ein **Kondensator** speichert elektrische Ladung. Seine **Kapazität** C sagt, wie viel Ladung je Volt Platz hat. Einheit: **Farad** (F)."
    },
    {
     "typ": "text",
@@ -10120,12 +10120,12 @@
    {
     "typ": "text",
     "titel": "Nie ohne Widerstand",
-    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Bild po-led]]\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom."
+    "text": "**Warum sitzt vor jeder LED ein kleiner Widerstand?**\n\n[[Bild po-led]]\n\n[[Klick]]\n\nÜber der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.\n\n[[Klick]]\n\nEine rote LED (2 V, 20 mA) soll an 5 V. Welcher Widerstand passt?\n\n~ U_R = 5 V − 2 V [[+]] = 3 V\n~ I = 20 mA = 0,02 A\n~ R = [[U_R | I]] [[+]] = [[3 V | 0,02 A]] [[+]] = 150 Ω\n\n[[Klick]]\n\n> Der **Vorwiderstand** übernimmt den Rest der Spannung und begrenzt den Strom."
    },
    {
     "typ": "text",
     "titel": "Aus Wechsel mach Gleich",
-    "text": "**Aus der Steckdose kommt Wechselspannung. Das Handy braucht Gleichspannung.** Wie hilft eine Diode?\n\n[[Bild po-gleich]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Ein Trafo verkleinert die Spannung. |\n| 2 | [[+]] Dioden lassen nur eine Richtung durch. |\n| 3 | [[+]] Ein Konden­sator füllt die Lücken: Die Spannung wird glatt. |\n\n[[Klick]]\n\n> Diese Schaltung heißt **Gleichrichter**. Sie steckt in jedem Ladegerät."
+    "text": "**Aus der Steckdose kommt Wechselspannung. Das Handy braucht Gleichspannung.** Wie hilft eine Diode?\n\n[[Bild po-gleich]]\n\n[[Klick]]\n\n| | Im Netzteil |\n| 1 | [[+]] Ein Trafo verkleinert die Spannung. |\n| 2 | [[+]] Dioden lassen nur eine Richtung durch. |\n| 3 | [[+]] Ein Konden­sator füllt die Lücken: Die Spannung wird glatt. |\n\n[[Klick]]\n\n> Diese Schaltung heißt **Gleichrichter**. Sie steckt in jedem Ladegerät."
    },
    {
     "typ": "aufgaben",
@@ -10189,7 +10189,7 @@
    {
     "typ": "text",
     "titel": "Die Pflanze meldet sich",
-    "text": "**Eine LED soll leuchten, solange die Erde feucht ist.** So eine Schaltung kann man in der Schule bauen.\n\n[[Bild po-feucht]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Zwei Nägel stecken in der Erde. |\n| 2 | [[+]] Ist sie feucht, fließt ein winziger Strom zur Basis. |\n| 3 | [[+]] Der Transis­tor schaltet ein, die LED leuchtet. |\n| 4 | [[+]] Ist die Erde trocken, fließt nichts, und die LED ist aus. |\n\n[[Klick]]\n\nWarum hängt man die LED nicht direkt an die Nägel?\n\n[[Klick]]\n\nDurch feuchte Erde fließt viel zu wenig Strom für die LED.\n\n**Erfinde selbst:** Was kann statt der Nägel vor der Basis sitzen?\n\n[[Klick]]\n\nZum Beispiel ein Lichtsensor (Dämmerungslicht), ein Temperatursensor (Frostwarner), ein Mikrofon (Klatschschalter)."
+    "text": "**Eine LED soll leuchten, solange die Erde feucht ist.** So eine Schaltung kann man in der Schule bauen.\n\n[[Bild po-feucht]]\n\n[[Klick]]\n\n| | So misst der Sensor |\n| 1 | [[+]] Zwei Nägel stecken in der Erde. |\n| 2 | [[+]] Ist sie feucht, fließt ein winziger Strom zur Basis. |\n| 3 | [[+]] Der Transis­tor schaltet ein, die LED leuchtet. |\n| 4 | [[+]] Ist die Erde trocken, fließt nichts, und die LED ist aus. |\n\n[[Klick]]\n\nWarum hängt man die LED nicht direkt an die Nägel?\n\n[[Klick]]\n\nDurch feuchte Erde fließt viel zu wenig Strom für die LED.\n\n**Erfinde selbst:** Was kann statt der Nägel vor der Basis sitzen?\n\n[[Klick]]\n\nZum Beispiel ein Lichtsensor (Dämmerungslicht), ein Temperatursensor (Frostwarner), ein Mikrofon (Klatschschalter)."
    },
    {
     "typ": "text",
@@ -10235,12 +10235,12 @@
    {
     "typ": "text",
     "titel": "Wer gießt die Tomaten?",
-    "text": "**In den Ferien ist niemand zu Hause. Wie könnte ein Gerät die Tomaten nur dann gießen, wenn sie es brauchen?** Was muss es können?\n\n| | |\n| A | Es muss nur pünktlich einschalten. |\n| B | Es muss etwas messen, entscheiden und handeln. |\n| C | Es muss ein Roboter mit Armen sein. |\n\nBegründe deine Wahl in einem Satz."
+    "text": "**In den Ferien ist niemand zu Hause. Wie könnte ein Gerät die Tomaten nur dann gießen, wenn sie es brauchen?** Was muss es können?\n\n| | Meine Vermu­tung |\n| A | Es muss nur pünktlich einschalten. |\n| B | Es muss etwas messen, entscheiden und handeln. |\n| C | Es muss ein Roboter mit Armen sein. |\n\nBegründe deine Wahl in einem Satz."
    },
    {
     "typ": "text",
     "titel": "Messen, entscheiden, handeln",
-    "text": "**Jedes automatische Gerät hat drei Teile.**\n\n[[Bild po-eva]]\n\n[[Klick]]\n\n| | heißt | bei den Tomaten |\n| Eingabe | Sensor | [[+]] Feuchtig­keits­sensor |\n| Verarbeitung | Mikro­controller | [[+]] vergleicht mit einem Grenzwert |\n| Ausgabe | Aktor | [[+]] kleine Pumpe |\n\n[[Klick]]\n\n> **EVA:** **E**ingabe, **V**erarbeitung, **A**usgabe. Ein **Mikrocontroller** ist ein winziger Computer auf einem Chip, zum Beispiel auf dem micro:bit oder am Arduino.\n\n[[Klick]]\n\nSo sieht das Programm in Worten aus:\n\n| Zeile | |\n| 1 | wiederhole immer: |\n| 2 | [[+]] miss die Feuchtigkeit |\n| 3 | [[+]] wenn sie kleiner als 30 % ist: Pumpe 5 Sekunden ein |\n| 4 | [[+]] warte 10 Minuten |"
+    "text": "**Jedes automatische Gerät hat drei Teile.**\n\n[[Bild po-eva]]\n\n[[Klick]]\n\n| | heißt | bei den Tomaten |\n| Eingabe | Sensor | [[+]] Feuchtig­keits­sensor |\n| Verarbeitung | Mikro­controller | [[+]] vergleicht mit einem Grenzwert |\n| Ausgabe | Aktor | [[+]] kleine Pumpe |\n\n[[Klick]]\n\n> **EVA:** **E**ingabe, **V**erarbeitung, **A**usgabe. Ein **Mikrocontroller** ist ein winziger Computer auf einem Chip, zum Beispiel auf dem micro:bit oder am Arduino.\n\n[[Klick]]\n\nSo sieht das Programm in Worten aus:\n\n| Zeile | Anweisung |\n| 1 | wiederhole immer: |\n| 2 | [[+]] miss die Feuchtigkeit |\n| 3 | [[+]] wenn sie kleiner als 30 % ist: Pumpe 5 Sekunden ein |\n| 4 | [[+]] warte 10 Minuten |"
    },
    {
     "typ": "text",
@@ -10314,7 +10314,7 @@
    {
     "typ": "text",
     "titel": "Die Reise durch die Welt",
-    "text": "**Was liegt in der Mitte zwischen einem Atom und der Sonne?** Reise Schritt für Schritt, jeder Schritt ist zehnmal so groß.\n\n[[Animation pozehner]]\n\n[[Klick]]\n\n| | Größe |\n| Atomkern | [[+]] 10⁻¹⁵ bis 10⁻¹⁴ m |\n| Atom | [[+]] 10⁻¹⁰ m |\n| Haar (Dicke) | [[+]] 10⁻⁴ m |\n| Mensch | [[+]] 10⁰ m |\n| Erde | [[+]] 10⁷ m |\n| Sonne | [[+]] 10⁹ m |\n| Milch­straße | [[+]] 10²¹ m |\n\n[[Klick]]\n\nDie Mitte zwischen 10⁻¹⁰ m und 10⁹ m:\n\n[[Klick]]\n\nungefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne."
+    "text": "**Was liegt in der Mitte zwischen einem Atom und der Sonne?** Reise Schritt für Schritt, jeder Schritt ist zehnmal so groß.\n\n[[Animation pozehner]]\n\n[[Klick]]\n\n| | Größe |\n| Atomkern | [[+]] 10⁻¹⁵ bis 10⁻¹⁴ m |\n| Atom | [[+]] 10⁻¹⁰ m |\n| Haar (Dicke) | [[+]] 10⁻⁴ m |\n| Mensch | [[+]] 10⁰ m |\n| Erde | [[+]] 10⁷ m |\n| Sonne | [[+]] 10⁹ m |\n| Milch­straße | [[+]] 10²¹ m |\n\n[[Klick]]\n\nWas liegt in der Mitte zwischen 10⁻¹⁰ m und 10⁹ m?\n\n[[Klick]]\n\nUngefähr 10⁰ m. Der Mensch liegt also etwa in der Mitte zwischen Atom und Sonne."
    },
    {
     "typ": "aufgaben",
@@ -10331,7 +10331,7 @@
    },
    {
     "typ": "text",
-    "titel": "Schätzen wie ein Physiker",
+    "titel": "Schätzen wie in der Physik",
     "text": "**Wie viele Haare hat ein Mensch am Kopf?** Niemand zählt sie. Man zerlegt die Frage.\n\n[[Klick]]\n\n| Teilfrage | Schätzung |\n| Wie groß ist die behaarte Fläche? | [[+]] rund 25 cm · 25 cm ≈ 600 cm² |\n| Wie viele Haare sind auf 1 cm²? | [[+]] rund 200 |\n\n~ N ≈ 600 · 200 [[+]] = 120 000 [[+]] ≈ 10⁵\n\n[[Klick]]\n\nSolche Fragen heißen **Fermi-Fragen**, nach dem Physiker Enrico Fermi. Es geht nicht um die genaue Zahl, sondern um die richtige Größenordnung.\n\n**Jetzt ihr:** Wie viele Semmeln werden in Oberösterreich an einem Tag gegessen?\n\n[[Klick]]\n\nZum Beispiel: 1,5 Millionen Menschen, jeder dritte isst eine, also rund 500 000. Andere Annahmen sind erlaubt, wenn du sie begründest."
    },
    {
@@ -10455,7 +10455,7 @@
    {
     "typ": "text",
     "titel": "Motoren brauchen Kälte",
-    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | höchstmöglicher Wirkungs­grad | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | K |\n> | T_heiß | Temperatur der heißen Seite | K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
+    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad im besten Fall | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | K |\n> | T_heiß | Temperatur der heißen Seite | K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
    },
    {
     "typ": "text",
@@ -10473,7 +10473,7 @@
    {
     "typ": "text",
     "titel": "Stellung nehmen",
-    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem."
+    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | Frage |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem."
    },
    {
     "typ": "text",
@@ -10506,7 +10506,7 @@
    {
     "typ": "text",
     "titel": "Licht wird langsamer",
-    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n[[Klick]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
    },
    {
     "typ": "text",
@@ -10524,7 +10524,7 @@
    {
     "typ": "text",
     "titel": "Gefangenes Licht",
-    "text": "**Tauch unter und schau schräg nach oben: Ab einem gewissen Winkel ist die Wasseroberfläche ein Spiegel.** Finde den Winkel. Wähle „Wasser → Luft“.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| | Grenzwinkel |\n| Wasser | [[+]] rund 49° |\n| Glas | [[+]] rund 42° |\n| Diamant | [[+]] rund 24° |\n\n[[Klick]]\n\n> **Totalreflexion:** Will Licht aus einem Stoff mit größerer in einen mit kleinerer Brechzahl und ist der Winkel zu flach, wird es **vollständig** reflektiert.\n\n[[Klick]]\n\n| Anwendung | |\n| Glasfaser | [[+]] Licht läuft im Zickzack kilometerweit, trägt das Internet |\n| Endoskop | [[+]] Blick in den Magen |\n| Diamant | [[+]] funkelt, weil Licht oft hin und her geworfen wird |\n| Rückstrahler am Rad | [[+]] kleine Prismen werfen Licht zurück |"
+    "text": "**Tauch unter und schau schräg nach oben: Ab einem gewissen Winkel ist die Wasseroberfläche ein Spiegel.** Finde den Winkel. Wähle „Wasser → Luft“.\n\n[[Animation pobrech]]\n\n[[Klick]]\n\n| | Grenzwinkel |\n| Wasser | [[+]] rund 49° |\n| Glas | [[+]] rund 42° |\n| Diamant | [[+]] rund 24° |\n\n[[Klick]]\n\n> **Totalreflexion:** Will Licht aus einem Stoff mit größerer in einen mit kleinerer Brechzahl und ist der Winkel zu flach, wird es **vollständig** reflektiert.\n\n[[Klick]]\n\n| Anwendung | Nutzen |\n| Glasfaser | [[+]] Licht läuft im Zickzack kilometerweit, trägt das Internet |\n| Endoskop | [[+]] Blick in den Magen |\n| Diamant | [[+]] funkelt, weil Licht oft hin und her geworfen wird |\n| Rückstrahler am Rad | [[+]] kleine Prismen werfen Licht zurück |"
    },
    {
     "typ": "text",
@@ -10575,12 +10575,12 @@
    {
     "typ": "text",
     "titel": "Zwei verschiedene Metalle",
-    "text": "**Was passiert mit zwei gleichen Metallen?** Probiere die Paare durch.\n\n[[Animation pozelle]]\n\n[[Klick]]\n\n| Paar mit Kupfer | Spannung im Idealfall |\n| Magnesium | [[+]] 2,7 V |\n| Zink | [[+]] 1,1 V |\n| Eisen | [[+]] 0,8 V |\n| Kupfer | [[+]] 0 V |\n\n[[Klick]]\n\n| | |\n| Zink ist unedel | [[+]] gibt leicht Elektronen ab, geht in Lösung: **Minuspol** |\n| Kupfer ist edel | [[+]] nimmt Elektronen auf: **Pluspol** |\n| außen im Draht | [[+]] fließen Elektronen vom Zink zum Kupfer |\n| innen in der Lösung | [[+]] wandern Ionen und schließen den Kreis |\n\n[[Klick]]\n\n> Eine **Batterie** wandelt **chemische** in **elektrische** Energie um. Die Spannung hängt von den beiden Stoffen ab, **nicht** von ihrer Größe."
+    "text": "**Was passiert mit zwei gleichen Metallen?** Probiere die Paare durch.\n\n[[Animation pozelle]]\n\n[[Klick]]\n\n| Paar mit Kupfer | Spannung im Idealfall |\n| Magnesium | [[+]] 2,7 V |\n| Zink | [[+]] 1,1 V |\n| Eisen | [[+]] 0,8 V |\n| Kupfer | [[+]] 0 V |\n\n[[Klick]]\n\n| Wo? | Was passiert? |\n| Zink ist unedel | [[+]] gibt leicht Elektronen ab, geht in Lösung: **Minuspol** |\n| Kupfer ist edel | [[+]] nimmt Elektronen auf: **Pluspol** |\n| außen im Draht | [[+]] fließen Elektronen vom Zink zum Kupfer |\n| innen in der Lösung | [[+]] wandern Ionen und schließen den Kreis |\n\n[[Klick]]\n\n> Eine **Batterie** wandelt **chemische** in **elektrische** Energie um. Die Spannung hängt von den beiden Stoffen ab, **nicht** von ihrer Größe."
    },
    {
     "typ": "text",
     "titel": "Was steht auf dem Akku?",
-    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang, oder 1 A vier Stunden lang, oder …\n\n[[Klick]]\n\n0,4 A zehn Stunden lang.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | Wh |\n> | U | Spannung | V |\n> | Q | Ladung („Kapazität“) | Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
+    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A?\n\n[[Klick]]\n\nZehn Stunden.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | Wh |\n> | U | Spannung | V |\n> | Q | Ladung („Kapazität“) | Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
    },
    {
     "typ": "aufgaben",
@@ -10611,7 +10611,7 @@
    {
     "typ": "text",
     "titel": "Die andere Seite",
-    "text": "**Akkus machen die Energiewende möglich. Was ist der Preis?** Sammelt zu zweit, dann deckt auf.\n\n| Frage | |\n| Woher kommen Lithium, Kobalt, Nickel? | [[+]] vor allem Australien, Chile, Kongo, Indonesien; teils unter schlechten Arbeitsbedingungen |\n| Wie viel CO₂ steckt im Bau eines Autoakkus? | [[+]] einige Tonnen, je nach Strommix im Werk |\n| Was passiert danach? | [[+]] zweites Leben als Hausspeicher, dann Recycling |\n| Was kann ich tun? | [[+]] Akku länger nutzen, tauschen statt neues Gerät, nie in den Restmüll (Brandgefahr) |\n\n[[Klick]]\n\n**Stellung nehmen:** Soll jedes Handy so gebaut sein, dass man den Akku selbst tauschen kann? Die EU verlangt ab Februar 2027 leicht austauschbare Akkus in tragbaren Geräten. Nenn ein Argument der Hersteller dagegen und deine Antwort darauf."
+    "text": "**Akkus machen die Energiewende möglich. Was ist der Preis?** Sammelt zu zweit, dann deckt auf.\n\n| Frage | Antwort |\n| Woher kommen Lithium, Kobalt, Nickel? | [[+]] vor allem Australien, Chile, Kongo, Indonesien; teils unter schlechten Arbeitsbedingungen |\n| Wie viel CO₂ steckt im Bau eines Autoakkus? | [[+]] einige Tonnen, je nach Strommix im Werk |\n| Was passiert danach? | [[+]] zweites Leben als Hausspeicher, dann Recycling |\n| Was kann ich tun? | [[+]] Akku länger nutzen, tauschen statt neues Gerät, nie in den Restmüll (Brandgefahr) |\n\n[[Klick]]\n\n**Stellung nehmen:** Soll jedes Handy so gebaut sein, dass man den Akku selbst tauschen kann? Die EU verlangt ab Februar 2027 leicht austauschbare Akkus in tragbaren Geräten. Nenn ein Argument der Hersteller dagegen und deine Antwort darauf."
    },
    {
     "typ": "text",
@@ -10713,7 +10713,7 @@
    {
     "typ": "text",
     "titel": "Scheibe für Scheibe",
-    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\n~ Anzahl = [[10 | 0,02]] [[+]] = 500\n\nEin Bauch-CT hat also so viel Dosis wie\n\n[[Klick]]\n\n500 Lungenröntgen."
+    "text": "**Auf einem Röntgenbild liegen alle Organe übereinander. Wie sieht man ein einzelnes?**\n\n[[Klick]]\n\nBeim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunderten Aufnahmen **berechnet** der Computer Schnittbilder.\n\n[[Klick]]\n\n| Untersuchung | Dosis |\n| Lungenröntgen | 0,02 mSv |\n| Flug nach New York | [[+]] 0,05 mSv |\n| natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |\n| CT vom Bauch | [[+]] 10 mSv |\n\nWie viele Lungenröntgen ergeben so viel Dosis wie ein Bauch-CT?\n\n~ Anzahl = [[10 | 0,02]] [[+]] = 500"
    },
    {
     "typ": "aufgaben",
@@ -10726,7 +10726,7 @@
    {
     "typ": "text",
     "titel": "Strahler im Körper",
-    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| PET (Positronen-Emissions-Tomografie) | |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
+    "text": "**Ein Tumor braucht viel Zucker. Wie kann man ihn damit finden?** Starte die Messung und suche die Herde.\n\n[[Animation popet]]\n\n[[Klick]]\n\n| | PET (Positronen-Emissions-Tomografie) |\n| 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |\n| 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |\n| 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegen­gesetzt** davon. |\n| 4 | [[+]] Viele solche Linien kreuzen sich im Tumor. |\n\n[[Klick]]\n\nFluor-18 hat eine Halbwertszeit von rund 2 Stunden. Wie viel ist nach 6 Stunden noch da?\n\n~ Rest = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] [[+]] = [[1 | 8]]\n\nWarum nimmt man keinen Stoff mit 30 Jahren?\n\n[[Klick]]\n\nEr würde noch strahlen, wenn die Untersuchung längst vorbei ist."
    },
    {
     "typ": "text",
@@ -10749,7 +10749,7 @@
    {
     "typ": "text",
     "titel": "Abwägen",
-    "text": "**„Ich will ein Ganzkörper-CT, zur Sicherheit, obwohl mir nichts fehlt.“** Was würdest du antworten?\n\n| | |\n| Nutzen | [[+]] Vielleicht findet man früh etwas. |\n| Risiko | [[+]] 10 mSv oder mehr; Zufallsbefunde, die harmlos sind, aber Angst und Eingriffe auslösen. |\n| Regel | [[+]] Jede Anwendung braucht einen Nutzen, der größer ist als das Risiko. Und die Dosis soll so klein wie möglich sein. |\n\n[[Klick]]\n\nSchreib eine kurze Antwort, die den Wunsch ernst nimmt und trotzdem ehrlich ist."
+    "text": "**„Ich will ein Ganzkörper-CT, zur Sicherheit, obwohl mir nichts fehlt.“** Was würdest du antworten?\n\n| | Zum Abwägen |\n| Nutzen | [[+]] Vielleicht findet man früh etwas. |\n| Risiko | [[+]] 10 mSv oder mehr; Zufallsbefunde, die harmlos sind, aber Angst und Eingriffe auslösen. |\n| Regel | [[+]] Jede Anwendung braucht einen Nutzen, der größer ist als das Risiko. Und die Dosis soll so klein wie möglich sein. |\n\n[[Klick]]\n\nSchreib eine kurze Antwort, die den Wunsch ernst nimmt und trotzdem ehrlich ist."
    },
    {
     "typ": "text",
@@ -10787,7 +10787,7 @@
    {
     "typ": "text",
     "titel": "Warum sieht man nie ein einzelnes Quark?",
-    "text": "**Zieht man zwei Magnete auseinander, wird die Kraft kleiner. Bei Quarks ist es anders.**\n\n[[Klick]]\n\nDie **starke Kraft** hält sie zusammen wie ein Gummiband: Sie lässt beim Ziehen nicht nach.\n\n[[Klick]]\n\nZieht man stärker, steckt irgendwann so viel Energie im „Band“, dass\n\n[[Klick]]\n\ndaraus neue Quarks entstehen (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.\n\n[[Klick]]\n\nÜberraschend: Die drei Quarks haben zusammen nur rund 1 % der Masse des Protons. Woher kommt der Rest?\n\n[[Klick]]\n\nAus der Bewegungs- und Bindungsenergie im Inneren. Deine Masse ist also fast nur Energie!"
+    "text": "**Zieht man zwei Magnete auseinander, wird die Kraft kleiner. Bei Quarks ist es anders.**\n\n[[Klick]]\n\nDie **starke Kraft** hält sie zusammen wie ein Gummiband: Sie lässt beim Ziehen nicht nach.\n\n[[Klick]]\n\nZieht man stärker, steckt irgendwann sehr viel Energie im „Band“.\n\n[[Klick]]\n\nDann entstehen daraus neue Quarks (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.\n\n[[Klick]]\n\nÜberraschend: Die drei Quarks haben zusammen nur rund 1 % der Masse des Protons. Woher kommt der Rest?\n\n[[Klick]]\n\nAus der Bewegungs- und Bindungsenergie im Inneren. Deine Masse ist also fast nur Energie!"
    },
    {
     "typ": "aufgaben",
@@ -10805,7 +10805,7 @@
    {
     "typ": "text",
     "titel": "Das größte Mikroskop der Welt",
-    "text": "**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?\n\n[[Animation puring]]\n\n[[Klick]]\n\n| | |\n| 1 | [[+]] Magnete halten Protonen im Kreis, elektrische Felder beschleu­nigen sie. |\n| 2 | [[+]] Zwei Strahlen stoßen fast mit Licht­geschwin­digkeit zusammen. |\n| 3 | [[+]] Aus der Energie entstehen neue Teilchen. |\n| 4 | [[+]] Detektoren, groß wie Häuser, messen die Spuren. |\n\n[[Klick]]\n\nWarum ein so großer Ring?\n\n[[Klick]]\n\nJe größer der Ring, desto sanfter die Kurve. Mehr Energie heißt außerdem kleinere Wellenlänge, und damit sieht man feinere Strukturen."
+    "text": "**Um Kleines zu sehen, braucht man Großes.** Warum baut man einen Ring mit 27 km?\n\n[[Animation puring]]\n\n[[Klick]]\n\n| | Im Beschleu­niger |\n| 1 | [[+]] Magnete halten Protonen im Kreis, elektrische Felder beschleu­nigen sie. |\n| 2 | [[+]] Zwei Strahlen stoßen fast mit Licht­geschwin­digkeit zusammen. |\n| 3 | [[+]] Aus der Energie entstehen neue Teilchen. |\n| 4 | [[+]] Detektoren, groß wie Häuser, messen die Spuren. |\n\n[[Klick]]\n\nWarum ein so großer Ring?\n\n[[Klick]]\n\nJe größer der Ring, desto sanfter die Kurve. Mehr Energie heißt außerdem kleinere Wellenlänge, und damit sieht man feinere Strukturen."
    },
    {
     "typ": "aufgaben",
@@ -10846,12 +10846,12 @@
    {
     "typ": "text",
     "titel": "Der Baukasten der Welt",
-    "text": "**Die Chemie hat über hundert Elemente. Wie viele Arten von Bausteinen kennt die Teilchenphysik?** Schätz!\n\n| | |\n| A | drei |\n| B | zwölf, dazu einige Kraftteilchen |\n| C | mehrere Hundert |\n\n[[Klick]]\n\n[[Bild po-standard]]"
+    "text": "**Die Chemie hat über hundert Elemente. Wie viele Arten von Bausteinen kennt die Teilchenphysik?** Schätz!\n\n| | Meine Schätzung |\n| A | drei |\n| B | zwölf, dazu einige Kraftteilchen |\n| C | mehrere Hundert |\n\n[[Klick]]\n\n[[Bild po-standard]]"
    },
    {
     "typ": "text",
     "titel": "Drei Familien",
-    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| Familie | 1. | 2. | 3. |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| Lepton, −1 | Elektron | Myon | Tau |\n| Neutrino, 0 | [[+]] ν_e | [[+]] ν_μ | [[+]] ν_τ |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
+    "text": "**Was ist das Muster in der Tabelle?**\n\n[[Klick]]\n\n| Familie | 1. | 2. | 3. |\n| Quark, +2/3 | up | charm | top |\n| Quark, −1/3 | down | strange | bottom |\n| Lepton, −1 | Elektron | Myon | Tau |\n| Neutrino, 0 | [[+]] ν (e) | [[+]] ν (μ) | [[+]] ν (τ) |\n\n[[Klick]]\n\nWoraus besteht die normale Materie?\n\n[[Klick]]\n\nNur aus der ersten Familie: u, d und Elektron.\n\nUnd die anderen?\n\n[[Klick]]\n\nSie sind schwerer und zerfallen in Sekundenbruchteilen. Myonen entstehen zum Beispiel, wenn kosmische Strahlung auf die Atmosphäre trifft. Rund eines fliegt jede Sekunde durch deine Hand.\n\n[[Klick]]\n\n> **Leptonen** („leichte“) spüren die starke Kraft nicht. **Quarks** spüren alle Kräfte."
    },
    {
     "typ": "text",
@@ -10874,7 +10874,7 @@
    {
     "typ": "text",
     "titel": "Das Higgs-Teilchen",
-    "text": "**1964 vorhergesagt, 2012 gefunden. Warum war es so wichtig?**\n\n[[Klick]]\n\nDas **Higgs-Feld** erfüllt den ganzen Raum. Teilchen, die es spüren, haben Masse.\n\n[[Klick]]\n\nWie jemand, der durch tiefen Schnee geht: Wer stark einsinkt, ist träge. Das Photon spürt es nicht und hat keine Masse.\n\n[[Klick]]\n\n| | |\n| 1964 | Peter Higgs, François Englert und andere sagen es voraus. |\n| 2012 | [[+]] Am LHC wird ein Teilchen mit 125 GeV entdeckt. |\n| 2013 | [[+]] Nobelpreis für Higgs und Englert |\n\nWie lange lebt es?\n\n[[Klick]]\n\nRund 10⁻²² Sekunden. Man sieht nur, was von ihm übrig bleibt, und erkennt es an der Summe der Energien."
+    "text": "**1964 vorhergesagt, 2012 gefunden. Warum war es so wichtig?**\n\n[[Klick]]\n\nDas **Higgs-Feld** erfüllt den ganzen Raum. Teilchen, die es spüren, haben Masse.\n\n[[Klick]]\n\nWie jemand, der durch tiefen Schnee geht: Wer stark einsinkt, ist träge. Das Photon spürt es nicht und hat keine Masse.\n\n[[Klick]]\n\n| Jahr | Was geschah? |\n| 1964 | Peter Higgs, François Englert und andere sagen es voraus. |\n| 2012 | [[+]] Am LHC wird ein Teilchen mit 125 GeV entdeckt. |\n| 2013 | [[+]] Nobelpreis für Higgs und Englert |\n\nWie lange lebt es?\n\n[[Klick]]\n\nRund 10⁻²² Sekunden. Man sieht nur, was von ihm übrig bleibt, und erkennt es an der Summe der Energien."
    },
    {
     "typ": "aufgaben",
@@ -10887,7 +10887,7 @@
    {
     "typ": "text",
     "titel": "Was das Modell nicht kann",
-    "text": "**Das Standardmodell hat jeden Test bestanden. Trotzdem ist es nicht fertig.**\n\n| offene Frage | |\n| Gravi­tation | [[+]] kommt im Modell gar nicht vor |\n| dunkle Materie | [[+]] kein bekanntes Teilchen passt |\n| Warum gibt es mehr Materie als Antimaterie? | [[+]] bisher nicht erklärt |\n| Masse der Neutrinos | [[+]] im ursprünglichen Modell null, gemessen nicht null |\n| Warum genau drei Familien? | [[+]] unbekannt |\n\n[[Klick]]\n\n**Zum Diskutieren:** Ist eine Theorie, die nicht alles erklärt, falsch? Vergleiche mit Newtons Gesetzen."
+    "text": "**Das Standardmodell hat jeden Test bestanden. Trotzdem ist es nicht fertig.**\n\n| offene Frage | Stand |\n| Gravi­tation | [[+]] kommt im Modell gar nicht vor |\n| dunkle Materie | [[+]] kein bekanntes Teilchen passt |\n| Warum gibt es mehr Materie als Antimaterie? | [[+]] bisher nicht erklärt |\n| Masse der Neutrinos | [[+]] im ursprünglichen Modell null, gemessen nicht null |\n| Warum genau drei Familien? | [[+]] unbekannt |\n\n[[Klick]]\n\n**Zum Diskutieren:** Ist eine Theorie, die nicht alles erklärt, falsch? Vergleiche mit Newtons Gesetzen."
    },
    {
     "typ": "text",
@@ -10920,7 +10920,7 @@
    {
     "typ": "text",
     "titel": "Der Teig geht auf",
-    "text": "**Jede Rosine sieht alle anderen davonlaufen. Welche ist die Mitte?**\n\n[[Animation hefeteig]]\n\n[[Klick]]\n\n| | |\n| Welche Rosine entfernt sich schneller? | [[+]] die weiter entfernte |\n| Bewegen sich die Rosinen durch den Teig? | [[+]] nein, der Teig dehnt sich |\n| Gibt es eine Mitte? | [[+]] Jede Rosine sieht dasselbe. |\n\nWo hinkt der Vergleich?\n\n[[Klick]]\n\nDer Teig hat einen Rand und dehnt sich in die Küche aus. Das Weltall dehnt sich nicht in etwas hinein."
+    "text": "**Jede Rosine sieht alle anderen davonlaufen. Welche ist die Mitte?**\n\n[[Animation hefeteig]]\n\n[[Klick]]\n\n| Frage | Beobach­tung |\n| Welche Rosine entfernt sich schneller? | [[+]] die weiter entfernte |\n| Bewegen sich die Rosinen durch den Teig? | [[+]] nein, der Teig dehnt sich |\n| Gibt es eine Mitte? | [[+]] Jede Rosine sieht dasselbe. |\n\nWo hinkt der Vergleich?\n\n[[Klick]]\n\nDer Teig hat einen Rand und dehnt sich in die Küche aus. Das Weltall dehnt sich nicht in etwas hinein."
    },
    {
     "typ": "text",
@@ -10943,7 +10943,7 @@
    {
     "typ": "text",
     "titel": "Drei Beweisstücke",
-    "text": "**Niemand war dabei. Warum sind sich die Forschenden trotzdem so sicher?**\n\n| Spur | |\n| Galaxien­flucht | [[+]] Der Raum dehnt sich aus. |\n| Hinter­grund­strahlung | [[+]] Aus allen Richtungen kommt Mikrowellenstrahlung mit 2,7 K, das „Nachglühen“ aus der Zeit 380 000 Jahre nach dem Anfang. |\n| Wasser­stoff und Helium | [[+]] Überall rund 75 % Wasser­stoff und 25 % Helium, genau wie für die ersten Minuten berechnet. |\n\n[[Klick]]\n\nDie Hintergrundstrahlung wurde 1965 durch **Zufall** entdeckt: Penzias und Wilson hielten das Rauschen in ihrer Antenne zuerst für die Folge von Taubendreck."
+    "text": "**Niemand war dabei. Warum sind sich die Forschenden trotzdem so sicher?**\n\n| Spur | Was sie zeigt |\n| Galaxien­flucht | [[+]] Der Raum dehnt sich aus. |\n| Hinter­grund­strahlung | [[+]] Aus allen Richtungen kommt Mikrowellenstrahlung mit 2,7 K, das „Nachglühen“ aus der Zeit 380 000 Jahre nach dem Anfang. |\n| Wasser­stoff und Helium | [[+]] Überall rund 75 % Wasser­stoff und 25 % Helium, genau wie für die ersten Minuten berechnet. |\n\n[[Klick]]\n\nDie Hintergrundstrahlung wurde 1965 durch **Zufall** entdeckt: Penzias und Wilson hielten das Rauschen in ihrer Antenne zuerst für die Folge von Taubendreck."
    },
    {
     "typ": "text",
@@ -10989,7 +10989,7 @@
    {
     "typ": "text",
     "titel": "Alles schon entdeckt?",
-    "text": "**1874 fragte ein Schüler namens Max Planck einen Professor, ob er Physik studieren soll. Der riet ab: Es sei fast alles erforscht.** Was wäre heute der richtige Rat?\n\n| | |\n| A | Der Professor hätte heute recht. |\n| B | Es gibt mehr offene Fragen denn je. |\n| C | Nur die Technik macht noch Fortschritte. |\n\n[[Klick]]\n\nPlanck studierte trotzdem.\n\n[[Klick]]\n\n26 Jahre später begründete er die Quantenphysik."
+    "text": "**1874 fragte ein Schüler namens Max Planck einen Professor, ob er Physik studieren soll. Der riet ab: Es sei fast alles erforscht.** Was wäre heute der richtige Rat?\n\n| | Meine Meinung |\n| A | Der Professor hätte heute recht. |\n| B | Es gibt mehr offene Fragen denn je. |\n| C | Nur die Technik macht noch Fortschritte. |\n\n[[Klick]]\n\nPlanck studierte trotzdem.\n\n[[Klick]]\n\n26 Jahre später begründete er die Quantenphysik."
    },
    {
     "typ": "text",
@@ -11007,12 +11007,12 @@
    {
     "typ": "text",
     "titel": "Wellen im Raum",
-    "text": "**2015 zitterten zwei Detektoren in den USA für eine Fünftelsekunde. Was war geschehen?**\n\n[[Bild po-ligo]]\n\n[[Klick]]\n\n| | |\n| Ursache | [[+]] Vor 1,3 Milliarden Jahren verschmolzen zwei Schwarze Löcher. |\n| Wirkung | [[+]] Gravita­tions­wellen: Der Raum selbst wird gestreckt und gestaucht. |\n| gemessen | [[+]] 4 km lange Arme änderten ihre Länge um weniger als ein Hundertstel eines Protons. |\n| vorhergesagt | [[+]] von Albert Einstein, rund 100 Jahre vorher |\n\n[[Klick]]\n\nWarum zwei Detektoren, 3000 km voneinander entfernt?\n\n[[Klick]]\n\nEin Lastwagen erschüttert nur einen. Eine Welle aus dem All trifft beide, mit wenigen Millisekunden Abstand."
+    "text": "**2015 zitterten zwei Detektoren in den USA für eine Fünftelsekunde. Was war geschehen?**\n\n[[Bild po-ligo]]\n\n[[Klick]]\n\n| | Was steckt dahinter? |\n| Ursache | [[+]] Vor 1,3 Milliarden Jahren verschmolzen zwei Schwarze Löcher. |\n| Wirkung | [[+]] Gravita­tions­wellen: Der Raum selbst wird gestreckt und gestaucht. |\n| gemessen | [[+]] 4 km lange Arme änderten ihre Länge um weniger als ein Hundertstel eines Protons. |\n| vorhergesagt | [[+]] von Albert Einstein, rund 100 Jahre vorher |\n\n[[Klick]]\n\nWarum zwei Detektoren, 3000 km voneinander entfernt?\n\n[[Klick]]\n\nEin Lastwagen erschüttert nur einen. Eine Welle aus dem All trifft beide, mit wenigen Millisekunden Abstand."
    },
    {
     "typ": "text",
     "titel": "Quanten aus Österreich",
-    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Quanten- | Idee | Stand |\n| -kryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| -computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |\n| -sensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
+    "text": "**2022 bekam Anton Zeilinger aus Ried im Innkreis den Nobelpreis für Physik. Wofür?**\n\n[[Klick]]\n\nFür Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusammen, auch wenn sie weit voneinander entfernt sind. Misst man das eine, steht fest, was man beim anderen finden wird.\n\n[[Klick]]\n\n| Technik | Idee | Stand |\n| Quanten­krypto­grafie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |\n| Quanten­computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |\n| Quanten­sensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |\n\n[[Klick]]\n\nKann man mit Verschränkung schneller als Licht telefonieren?\n\n[[Klick]]\n\nNein. Jede Seite sieht für sich nur Zufall. Erst beim Vergleich, und der braucht ein normales Signal, erkennt man den Zusammenhang."
    },
    {
     "typ": "text",
@@ -11030,7 +11030,7 @@
    {
     "typ": "text",
     "titel": "Forschung oder Unsinn?",
-    "text": "**Jeden Tag gibt es neue Meldungen. Welche kannst du ernst nehmen?**\n\n[[Animation pumeldung]]\n\n[[Klick]]\n\n**Euer Auftrag:** Sucht zu zweit eine aktuelle Meldung aus der Physik (ORF Science, Universität Linz, CERN, ESA). Macht einen Steckbrief:\n\n| | |\n| Was ist neu? | in zwei Sätzen |\n| Wer hat es herausgefunden, und wo steht es? | Fachzeitschrift, Institut |\n| Wie wurde gemessen? | |\n| Was ist noch unsicher? | |\n| Wofür könnte es gut sein? | |\n\nStellt ihn in zwei Minuten vor."
+    "text": "**Jeden Tag gibt es neue Meldungen. Welche kannst du ernst nehmen?**\n\n[[Animation pumeldung]]\n\n[[Klick]]\n\n**Euer Auftrag:** Sucht zu zweit eine aktuelle Meldung aus der Physik (ORF Science, Universität Linz, CERN, ESA). Macht einen Steckbrief:\n\n| Frage | Eure Antwort |\n| Was ist neu? | in zwei Sätzen |\n| Wer hat es herausgefunden, und wo steht es? | Fachzeitschrift, Institut |\n| Wie wurde gemessen? | |\n| Was ist noch unsicher? | |\n| Wofür könnte es gut sein? | |\n\nStellt ihn in zwei Minuten vor."
    },
    {
     "typ": "text",

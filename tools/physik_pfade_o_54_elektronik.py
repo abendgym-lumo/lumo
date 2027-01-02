@@ -21,7 +21,7 @@ T('Zwei Platten speichern', """**Was ist in einem Kondensator?** Zwei Metallflä
 
 [[Klick]]
 
-| | |
+| Zustand | Was ist los? |
 | geladen | [[+]] eine Platte positiv, die andere negativ |
 | dazwischen | [[+]] ein elektrisches Feld, darin steckt die Energie |
 | Gleichstrom | [[+]] geht nicht durch, nur beim Laden fließt kurz Strom |
@@ -162,11 +162,11 @@ A('Übung 1', [
 ])
 T('Nie ohne Widerstand', """**Warum sitzt vor jeder LED ein kleiner Widerstand?**
 
+[[Bild po-led]]
+
 [[Klick]]
 
 Über der Schwelle steigt der Strom sehr steil. Ohne Widerstand brennt die LED durch.
-
-[[Bild po-led]]
 
 [[Klick]]
 
@@ -185,7 +185,7 @@ T('Aus Wechsel mach Gleich', """**Aus der Steckdose kommt Wechselspannung. Das H
 
 [[Klick]]
 
-| | |
+| | Im Netzteil |
 | 1 | [[+]] Ein Trafo verkleinert die Spannung. |
 | 2 | [[+]] Dioden lassen nur eine Richtung durch. |
 | 3 | [[+]] Ein Kondensator füllt die Lücken: Die Spannung wird glatt. |
@@ -285,7 +285,7 @@ T('Die Pflanze meldet sich', """**Eine LED soll leuchten, solange die Erde feuch
 
 [[Klick]]
 
-| | |
+| | So misst der Sensor |
 | 1 | [[+]] Zwei Nägel stecken in der Erde. |
 | 2 | [[+]] Ist sie feucht, fließt ein winziger Strom zur Basis. |
 | 3 | [[+]] Der Transistor schaltet ein, die LED leuchtet. |
@@ -361,7 +361,7 @@ PK([
 B.neu('mini')
 T('Wer gießt die Tomaten?', """**In den Ferien ist niemand zu Hause. Wie könnte ein Gerät die Tomaten nur dann gießen, wenn sie es brauchen?** Was muss es können?
 
-| | |
+| | Meine Vermutung |
 | A | Es muss nur pünktlich einschalten. |
 | B | Es muss etwas messen, entscheiden und handeln. |
 | C | Es muss ein Roboter mit Armen sein. |
@@ -386,7 +386,7 @@ T('Messen, entscheiden, handeln', """**Jedes automatische Gerät hat drei Teile.
 
 So sieht das Programm in Worten aus:
 
-| Zeile | |
+| Zeile | Anweisung |
 | 1 | wiederhole immer: |
 | 2 | [[+]] miss die Feuchtigkeit |
 | 3 | [[+]] wenn sie kleiner als 30 % ist: Pumpe 5 Sekunden ein |

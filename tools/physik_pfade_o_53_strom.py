@@ -121,7 +121,7 @@ T('Sicherheits-Check', """**Findest du alle sechs Gefahren?**
 
 **Was tun, wenn jemand am Strom hängt?**
 
-| | |
+| | Erste Hilfe |
 | 1 | [[+]] Nicht anfassen! Zuerst Strom abschalten (Sicherung, Stecker). |
 | 2 | [[+]] Rettung rufen: 144. |
 | 3 | [[+]] Atmung prüfen, wenn nötig Herzdruckmassage und Defibrillator. |
@@ -166,7 +166,7 @@ T('Ohne Berührung', """**Zur Erinnerung: Bewegt man einen Magneten in eine Spul
 
 [[Klick]]
 
-| | |
+| | Schritt für Schritt |
 | 1 | [[+]] Strom in einer Spule macht ein Magnetfeld. |
 | 2 | [[+]] Wechselstrom macht ein Magnetfeld, das sich dauernd **ändert**. |
 | 3 | [[+]] Ein sich änderndes Magnetfeld erzeugt in einem Leiter daneben eine Spannung. |
@@ -220,7 +220,7 @@ T('Die Karte ohne Batterie', """**In deiner Bankomatkarte steckt ein Chip, aber 
 
 [[Klick]]
 
-| | |
+| | So antwortet der Chip |
 | 1 | [[+]] Das Lesegerät sendet ein wechselndes Magnetfeld (13,56 MHz). |
 | 2 | [[+]] In der Spule der Karte entsteht eine Spannung. Der Chip startet. |
 | 3 | [[+]] Der Chip antwortet: Er belastet das Feld im Takt seiner Nachricht. |
@@ -229,7 +229,7 @@ T('Die Karte ohne Batterie', """**In deiner Bankomatkarte steckt ein Chip, aber 
 
 > **RFID** heißt „Erkennen mit Radiowellen“. **NFC** am Handy ist eine Variante davon mit wenigen Zentimetern Reichweite.
 
-| Anwendung | |
+| Anwendung | Besonderheit |
 | bezahlen | [[+]] Reichweite nur rund 4 cm, das ist Absicht |
 | Haustier-Chip | [[+]] Nummer unter der Haut, ohne Batterie |
 | Buch in der Bibliothek, Kleidung | [[+]] Diebstahlschutz und Inventur |
@@ -240,7 +240,7 @@ A('Übung 2', [
 ])
 T('Bequem oder bedenklich?', """**Ein Geschäft will RFID-Etiketten in alle Kleidungsstücke einnähen.** Sammelt Argumente.
 
-| | |
+| | Argumente |
 | für das Geschäft | [[+]] schnelle Kassa, genaue Lagerliste, weniger Diebstahl |
 | für die Kundschaft | [[+]] kürzeres Anstellen, Umtausch ohne Rechnung |
 | dagegen | [[+]] Etikett könnte nach dem Kauf weiter auslesbar sein, Datenschutz, Elektronik im Müll |

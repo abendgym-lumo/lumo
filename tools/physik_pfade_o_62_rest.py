@@ -15,11 +15,13 @@ T('Der tiefe Pool', """**Ein Schwimmbecken sieht flacher aus, als es ist. Woran 
 | C | Das Auge wird vom Blau getäuscht. |
 
 Begründe in einem Satz.""")
-T('Licht wird langsamer', """**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?** [[+]] Das Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.
-
-[[Bild po-fronten]]
+T('Licht wird langsamer', """**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**
 
 [[Klick]]
+
+Das Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.
+
+[[Bild po-fronten]]
 
 | Stoff | c in km/s | Brechzahl n |
 | Vakuum, Luft | 300 000 | 1 |
@@ -72,7 +74,7 @@ T('Gefangenes Licht', """**Tauch unter und schau schräg nach oben: Ab einem gew
 
 [[Klick]]
 
-| Anwendung | |
+| Anwendung | Nutzen |
 | Glasfaser | [[+]] Licht läuft im Zickzack kilometerweit, trägt das Internet |
 | Endoskop | [[+]] Blick in den Magen |
 | Diamant | [[+]] funkelt, weil Licht oft hin und her geworfen wird |
@@ -156,7 +158,7 @@ T('Zwei verschiedene Metalle', """**Was passiert mit zwei gleichen Metallen?** P
 
 [[Klick]]
 
-| | |
+| Wo? | Was passiert? |
 | Zink ist unedel | [[+]] gibt leicht Elektronen ab, geht in Lösung: **Minuspol** |
 | Kupfer ist edel | [[+]] nimmt Elektronen auf: **Pluspol** |
 | außen im Draht | [[+]] fließen Elektronen vom Zink zum Kupfer |
@@ -169,7 +171,7 @@ T('Was steht auf dem Akku?', """**Auf einem Handyakku steht 3,8 V und 4 Ah. Was 
 
 [[Klick]]
 
-**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang, oder 1 A vier Stunden lang, oder … [[+]] 0,4 A zehn Stunden lang.
+**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A? [[+]] Zehn Stunden.
 
 [[Klick]]
 
@@ -232,7 +234,7 @@ A('Übung 2', [
 ])
 T('Die andere Seite', """**Akkus machen die Energiewende möglich. Was ist der Preis?** Sammelt zu zweit, dann deckt auf.
 
-| Frage | |
+| Frage | Antwort |
 | Woher kommen Lithium, Kobalt, Nickel? | [[+]] vor allem Australien, Chile, Kongo, Indonesien; teils unter schlechten Arbeitsbedingungen |
 | Wie viel CO₂ steckt im Bau eines Autoakkus? | [[+]] einige Tonnen, je nach Strommix im Werk |
 | Was passiert danach? | [[+]] zweites Leben als Hausspeicher, dann Recycling |
@@ -364,7 +366,7 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 
 **Achtung:** N·m ist hier keine Energie, obwohl 1 J auch 1 N·m ist. Beim Drehmoment stehen Kraft und Hebelarm **senkrecht** aufeinander, bei der Arbeit wirkt die Kraft **entlang** des Wegs.""")
 A('Selbsttest', [
- tab('st', 'Der Nagel im Brett', 'Ein Kuhfuß hebt einen Nagel. Man drückt mit 100 N am Ende des 0,6 m langen Arms. Der kurze Arm hat 0,03 m.', [['', ''], ['Drehmoment der Hand in N·m', '?60'], ['Kraft am Nagel in N', '?2000']], 'Beide Drehmomente sind gleich.', '100 · 0,6 = 60 N·m; 60 : 0,03 = 2000 N, das Zwanzigfache.'),
+ tab('st', 'Der Nagel im Brett', 'Ein Kuhfuß hebt einen Nagel. Man drückt mit 100 N am Ende des 0,6 m langen Arms. Der kurze Arm hat 0,03 m.', [['', 'Ergebnis'], ['Drehmoment der Hand in N·m', '?60'], ['Kraft am Nagel in N', '?2000']], 'Beide Drehmomente sind gleich.', '100 · 0,6 = 60 N·m; 60 : 0,03 = 2000 N, das Zwanzigfache.'),
  mc('st', 'Der schiefe Turm', 'Der Schiefe Turm von Pisa steht seit 800 Jahren schief. Warum fällt er nicht um?', ['Das Lot durch seinen Schwerpunkt trifft noch die Grundfläche.', 'Weil er sehr leicht ist.', 'Weil er sich dreht.', 'Weil Marmor klebt.'], ['Er wiegt rund 14 500 t.', 'Er steht still.', 'Kleben hält keinen Turm.'], 'Wo ist die senkrechte Linie?', 'Erst wenn das Lot über den Rand der Grundfläche hinauswandert, kippt er.'),
 ])
 PF('Drehmoment, Hebel und Schwerpunkt', 'Warum lange Hebel helfen, wann ein Kran kippt und was einen Doppeldeckerbus auf den Rädern hält.')

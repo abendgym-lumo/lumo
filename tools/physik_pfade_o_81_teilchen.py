@@ -57,9 +57,9 @@ Beim **CT** (Computertomografie) dreht sich die Röhre um den Körper. Aus Hunde
 | natürliche Strahlung in einem Jahr | [[+]] 4,3 mSv |
 | CT vom Bauch | [[+]] 10 mSv |
 
-~ Anzahl = [[10 | 0,02]] [[+]] = 500
+Wie viele Lungenröntgen ergeben so viel Dosis wie ein Bauch-CT?
 
-Ein Bauch-CT hat also so viel Dosis wie [[+]] 500 Lungenröntgen.""")
+~ Anzahl = [[10 | 0,02]] [[+]] = 500""")
 A('Übung 1', [
  tab('halb', 'Wie viel bleibt übrig?', 'Gewebe halbiert die Strahlung alle 3 cm.', [['Dicke', 'Rest in %'], ['3 cm', '?50'], ['6 cm', '?25'], ['12 cm', '?6,25']], 'Immer wieder halbieren.', '50 %; 25 %; 12,5 % nach 9 cm; 6,25 % nach 12 cm.', gen=[.5, .5, .3]),
  mc('blei', 'Ring am Finger', 'Warum soll man beim Röntgen der Hand den Ring abnehmen?', ['Metall hält die Strahlung fast ganz auf und verdeckt den Knochen dahinter.', 'Der Ring wird radioaktiv.', 'Der Ring schmilzt.', 'Der Ring verstärkt die Strahlung.'], ['Röntgenstrahlung macht Dinge nicht radioaktiv.', 'Dafür ist die Energie viel zu klein.', 'Er schwächt sie.'], 'Was macht Blei mit der Strahlung?', 'Am Bild sähe man nur einen weißen Ring und nichts dahinter.'),
@@ -70,7 +70,7 @@ T('Strahler im Körper', """**Ein Tumor braucht viel Zucker. Wie kann man ihn da
 
 [[Klick]]
 
-| PET (Positronen-Emissions-Tomografie) | |
+| | PET (Positronen-Emissions-Tomografie) |
 | 1 | [[+]] Man spritzt Zucker mit Fluor-18, einem **β⁺-Strahler**. |
 | 2 | [[+]] Das Positron trifft sofort ein Elektron, beide **zerstrahlen**. |
 | 3 | [[+]] Zwei Gammaquanten fliegen **genau entgegengesetzt** davon. |
@@ -112,7 +112,7 @@ A('Übung 2', [
 ])
 T('Abwägen', """**„Ich will ein Ganzkörper-CT, zur Sicherheit, obwohl mir nichts fehlt.“** Was würdest du antworten?
 
-| | |
+| | Zum Abwägen |
 | Nutzen | [[+]] Vielleicht findet man früh etwas. |
 | Risiko | [[+]] 10 mSv oder mehr; Zufallsbefunde, die harmlos sind, aber Angst und Eingriffe auslösen. |
 | Regel | [[+]] Jede Anwendung braucht einen Nutzen, der größer ist als das Risiko. Und die Dosis soll so klein wie möglich sein. |
@@ -184,7 +184,7 @@ Die **starke Kraft** hält sie zusammen wie ein Gummiband: Sie lässt beim Ziehe
 
 [[Klick]]
 
-Zieht man stärker, steckt irgendwann so viel Energie im „Band“, dass [[+]] daraus neue Quarks entstehen (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.
+Zieht man stärker, steckt irgendwann sehr viel Energie im „Band“. [[+]] Dann entstehen daraus neue Quarks (E = m · c²). Am Ende hat man wieder nur Paare und Dreiergruppen.
 
 [[Klick]]
 
@@ -217,7 +217,7 @@ T('Das größte Mikroskop der Welt', """**Um Kleines zu sehen, braucht man Groß
 
 [[Klick]]
 
-| | |
+| | Im Beschleuniger |
 | 1 | [[+]] Magnete halten Protonen im Kreis, elektrische Felder beschleunigen sie. |
 | 2 | [[+]] Zwei Strahlen stoßen fast mit Lichtgeschwindigkeit zusammen. |
 | 3 | [[+]] Aus der Energie entstehen neue Teilchen. |
@@ -268,7 +268,7 @@ PK([
 B.neu('standardmodell', 'Teilchenphysik und Kosmologie')
 T('Der Baukasten der Welt', """**Die Chemie hat über hundert Elemente. Wie viele Arten von Bausteinen kennt die Teilchenphysik?** Schätz!
 
-| | |
+| | Meine Schätzung |
 | A | drei |
 | B | zwölf, dazu einige Kraftteilchen |
 | C | mehrere Hundert |
@@ -284,7 +284,7 @@ T('Drei Familien', """**Was ist das Muster in der Tabelle?**
 | Quark, +2/3 | up | charm | top |
 | Quark, −1/3 | down | strange | bottom |
 | Lepton, −1 | Elektron | Myon | Tau |
-| Neutrino, 0 | [[+]] ν_e | [[+]] ν_μ | [[+]] ν_τ |
+| Neutrino, 0 | [[+]] ν (e) | [[+]] ν (μ) | [[+]] ν (τ) |
 
 [[Klick]]
 
@@ -341,7 +341,7 @@ Das **Higgs-Feld** erfüllt den ganzen Raum. Teilchen, die es spüren, haben Mas
 
 [[Klick]]
 
-| | |
+| Jahr | Was geschah? |
 | 1964 | Peter Higgs, François Englert und andere sagen es voraus. |
 | 2012 | [[+]] Am LHC wird ein Teilchen mit 125 GeV entdeckt. |
 | 2013 | [[+]] Nobelpreis für Higgs und Englert |
@@ -353,7 +353,7 @@ A('Übung 2', [
 ])
 T('Was das Modell nicht kann', """**Das Standardmodell hat jeden Test bestanden. Trotzdem ist es nicht fertig.**
 
-| offene Frage | |
+| offene Frage | Stand |
 | Gravitation | [[+]] kommt im Modell gar nicht vor |
 | dunkle Materie | [[+]] kein bekanntes Teilchen passt |
 | Warum gibt es mehr Materie als Antimaterie? | [[+]] bisher nicht erklärt |
@@ -402,7 +402,7 @@ T('Der Teig geht auf', """**Jede Rosine sieht alle anderen davonlaufen. Welche i
 
 [[Klick]]
 
-| | |
+| Frage | Beobachtung |
 | Welche Rosine entfernt sich schneller? | [[+]] die weiter entfernte |
 | Bewegen sich die Rosinen durch den Teig? | [[+]] nein, der Teig dehnt sich |
 | Gibt es eine Mitte? | [[+]] Jede Rosine sieht dasselbe. |
@@ -452,7 +452,7 @@ Die Galaxie brauchte also 14 000-mal so lang wie das Licht:
 Genaue Messungen ergeben **13,8 Milliarden Jahre**. So einfach gerechnet passt es erstaunlich gut. [[+]] Die Ausdehnung war nicht immer gleich schnell, die Effekte gleichen sich zufällig fast aus.""")
 T('Drei Beweisstücke', """**Niemand war dabei. Warum sind sich die Forschenden trotzdem so sicher?**
 
-| Spur | |
+| Spur | Was sie zeigt |
 | Galaxienflucht | [[+]] Der Raum dehnt sich aus. |
 | Hintergrundstrahlung | [[+]] Aus allen Richtungen kommt Mikrowellenstrahlung mit 2,7 K, das „Nachglühen“ aus der Zeit 380 000 Jahre nach dem Anfang. |
 | Wasserstoff und Helium | [[+]] Überall rund 75 % Wasserstoff und 25 % Helium, genau wie für die ersten Minuten berechnet. |
@@ -520,7 +520,7 @@ PK([
 B.neu('forschung', 'Physik heute')
 T('Alles schon entdeckt?', """**1874 fragte ein Schüler namens Max Planck einen Professor, ob er Physik studieren soll. Der riet ab: Es sei fast alles erforscht.** Was wäre heute der richtige Rat?
 
-| | |
+| | Meine Meinung |
 | A | Der Professor hätte heute recht. |
 | B | Es gibt mehr offene Fragen denn je. |
 | C | Nur die Technik macht noch Fortschritte. |
@@ -556,7 +556,7 @@ T('Wellen im Raum', """**2015 zitterten zwei Detektoren in den USA für eine Fü
 
 [[Klick]]
 
-| | |
+| | Was steckt dahinter? |
 | Ursache | [[+]] Vor 1,3 Milliarden Jahren verschmolzen zwei Schwarze Löcher. |
 | Wirkung | [[+]] Gravitationswellen: Der Raum selbst wird gestreckt und gestaucht. |
 | gemessen | [[+]] 4 km lange Arme änderten ihre Länge um weniger als ein Hundertstel eines Protons. |
@@ -573,10 +573,10 @@ Für Experimente mit **verschränkten** Teilchen: Zwei Photonen gehören zusamme
 
 [[Klick]]
 
-| Quanten- | Idee | Stand |
-| -kryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |
-| -computer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |
-| -sensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |
+| Technik | Idee | Stand |
+| Quantenkryptografie | [[+]] Abhören verändert die Teilchen und fällt auf | [[+]] erste Strecken in Betrieb |
+| Quantencomputer | [[+]] Qubits können 0 und 1 überlagern | [[+]] kleine Rechner, auch aus Innsbruck, mit vielen Fehlern |
+| Quantensensoren | [[+]] extrem genaue Uhren und Messgeräte | [[+]] teils schon im Einsatz |
 
 [[Klick]]
 
@@ -609,7 +609,7 @@ T('Forschung oder Unsinn?', """**Jeden Tag gibt es neue Meldungen. Welche kannst
 
 **Euer Auftrag:** Sucht zu zweit eine aktuelle Meldung aus der Physik (ORF Science, Universität Linz, CERN, ESA). Macht einen Steckbrief:
 
-| | |
+| Frage | Eure Antwort |
 | Was ist neu? | in zwei Sätzen |
 | Wer hat es herausgefunden, und wo steht es? | Fachzeitschrift, Institut |
 | Wie wurde gemessen? | |
@@ -633,7 +633,7 @@ PF('Physik heute: aktuelle Forschung', 'Fremde Planeten, zitternder Raum, Quante
 PK([
  tab('pk-bilanz', 'Zwei Bilanzen', 'Fusion 2022: Laser 2 MJ, Fusion 3 MJ, Strom für die Anlage 300 MJ.', [['verglichen mit', 'heraus in %'], ['dem Laserlicht', '?150'], ['dem ganzen Strom', '?1']], '3 : 2 und 3 : 300.', '150 % und 1 %. Beides steht in Zeitungen, je nachdem, was man erzählen will.', gen=[2, .05]),
  mc('pk-signal', 'Schneller als Licht?', 'Warum kann man mit verschränkten Teilchen keine Nachricht schneller als Licht schicken?', ['Man kann nicht bestimmen, welches Ergebnis herauskommt, jede Seite sieht nur Zufall.', 'Weil die Teilchen zu langsam fliegen.', 'Weil es verboten ist.', 'Weil Verschränkung nur im Labor von Zeilinger geht.'], ['Photonen fliegen mit Lichtgeschwindigkeit.', 'Gesetze der Menschen spielen keine Rolle.', 'Sie wurde auf der ganzen Welt nachgewiesen, sogar mit Satelliten.'], 'Kannst du mit einem Würfel, der zufällig fällt, etwas mitteilen?', 'Erst der Vergleich über ein normales Signal zeigt den Zusammenhang.'),
- tab('pk-laufzeit', 'Zwei Detektoren', 'Die Detektoren sind 3000 km voneinander entfernt. Gravitationswellen laufen mit 300 000 km/s.', [['', ''], ['größter Zeitunterschied in ms', '?10']], 't = s : v, in Millisekunden.', '3000 : 300 000 = 0,01 s = 10 ms. Aus dem gemessenen Unterschied (7 ms) schließt man auf die Richtung.'),
+ tab('pk-laufzeit', 'Zwei Detektoren', 'Die Detektoren sind 3000 km voneinander entfernt. Gravitationswellen laufen mit 300 000 km/s.', [['', 'Ergebnis'], ['größter Zeitunterschied in ms', '?10']], 't = s : v, in Millisekunden.', '3000 : 300 000 = 0,01 s = 10 ms. Aus dem gemessenen Unterschied (7 ms) schließt man auf die Richtung.'),
  mc('pk-zone', 'Bewohnbar?', 'Ein Planet liegt in der „bewohnbaren Zone“ seines Sterns. Was heißt das?', ['Dort könnte es flüssiges Wasser geben, mehr nicht.', 'Dort wohnt jemand.', 'Dort ist die Luft atembar.', 'Man kann in einem Jahr hinfliegen.'], ['Ob es Leben gibt, weiß man nicht.', 'Über die Luft sagt der Abstand nichts.', 'Zum nächsten Stern braucht Licht 4 Jahre, eine Sonde Zehntausende.'], 'Nicht zu heiß, nicht zu kalt.', 'Auch Venus und Mars liegen am Rand der Zone der Sonne und sind unbewohnbar.'),
  lue('pk-meldung', 'Eine gute Meldung', 'Seriöse Berichte nennen {{die Quelle|nur Gefühle|geheime Experten}}, erklären, {{wie gemessen wurde|wer reich wird}}, und geben {{Unsicherheiten|Garantien|Rabatte}} an. Ergebnisse sind verlässlicher, wenn {{andere Gruppen|dieselben Leute|Influencer}} sie bestätigt haben.', 'Wer, wie, wie sicher?', 'Quelle, Messung, Unsicherheiten, andere Gruppen.'),
  mc('pk-geld', 'Grundlagenforschung', 'Welches Beispiel zeigt am besten, dass man den Nutzen von Forschung oft nicht vorhersehen kann?', ['Die Relativitätstheorie galt als nutzlos, heute braucht sie jedes Navi.', 'Ein Toaster toastet Brot.', 'Ein Auto wurde gebaut, um zu fahren.', 'Regenschirme schützen vor Regen.'], ['Dort war der Nutzen von Anfang an klar.', 'Auch das war geplant.', 'Auch hier kannte man den Zweck.'], 'Wo kam der Nutzen viel später?', 'Ohne Korrektur nach Einstein wäre GPS nach einem Tag um Kilometer falsch.'),
