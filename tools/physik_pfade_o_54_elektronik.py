@@ -89,7 +89,7 @@ T('Das Wichtigste auf einen Blick', """> | | Kondensator | Spule |
 > | speichert Energie | im elektrischen Feld | im Magnetfeld |
 > | Gleichstrom | sperrt auf Dauer | lässt ihn durch |
 > | Einschalten | zuerst großer Strom | Strom wächst langsam |
-> | Einheit | Farad (F) | Henry (H) |
+> | Einheit | [C] = 1 F (Farad) | [L] = 1 H (Henry) |
 
 **Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen? [[+]] Mit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren.""")
 A('Selbsttest', [
@@ -226,7 +226,7 @@ PK([
  mc('pk-multimeter', 'Diode testen', 'Ein Messgerät zeigt in einer Richtung fast keinen Widerstand, in der anderen einen riesigen. Was heißt das?', ['Die Diode ist in Ordnung.', 'Die Diode ist kaputt.', 'Es ist ein normaler Draht.', 'Das Messgerät ist kaputt.'], ['Genau so soll sie sich verhalten.', 'Ein Draht leitet in beiden Richtungen.', 'Zwei verschiedene Werte sind hier richtig.'], 'Einbahnstraße.', 'In Durchlassrichtung leitet sie, in Sperrrichtung nicht.'),
  mc('pk-blau', 'Warum kam Blau so spät?', 'Rote LEDs gibt es seit den 1960er-Jahren, helle blaue erst seit den 1990ern. 2014 gab es dafür den Nobelpreis. Warum war Blau so wichtig?', ['Aus blauem Licht und einer gelben Leuchtschicht entsteht weißes Licht für Lampen.', 'Blau ist die schönste Farbe.', 'Blaues Licht braucht keine Energie.', 'Rote LEDs sind verboten.'], ['Um Geschmack ging es nicht.', 'Blaue LEDs brauchen sogar mehr Spannung.', 'Sie sind weiter in Gebrauch.'], 'Wie macht man Weiß?', 'Ohne blaue LED gäbe es keine weißen LED-Lampen und keine heutigen Bildschirme.'),
  ein('pk-richtung', 'Leitet oder sperrt?', 'Ein Dreieck im Schaltzeichen zeigt nach rechts zum Strich. Wann leitet die Diode?', ['leitet', 'sperrt'], [['Plus links, Minus rechts, 5 V', 'leitet'], ['Minus links, Plus rechts, 5 V', 'sperrt'], ['Plus links, Minus rechts, 0,2 V', 'sperrt'], ['Plus links, Minus rechts, 1,5 V', 'leitet']], 'Siliziumdiode: Schwelle 0,7 V.', 'Plus muss links sein und die Spannung über 0,7 V.'),
- mc('pk-warm', 'Auch LEDs werden warm', 'Eine LED macht rund 40 % des Stroms zu Licht. Was ist mit dem Rest?', ['Er wird Wärme, darum haben starke LEDs Kühlrippen.', 'Er verschwindet.', 'Er fließt in die Steckdose zurück.', 'Er wird zu Schall.'], ['Energie geht nicht verloren.', 'Bezahlt wird alles.', 'Man hört nichts.'], 'Energieerhaltung.', '60 % werden Wärme. Bei der Glühlampe sind es rund 95 %.'),
+ mc('pk-warm', 'Auch LEDs werden warm', 'Eine LED macht rund 40 % des Stroms zu Licht. Was ist mit dem Rest?', ['Er macht die LED heiß, darum haben starke LEDs Kühlrippen.', 'Er verschwindet.', 'Er fließt in die Steckdose zurück.', 'Er wird zu Schall.'], ['Energie geht nicht verloren.', 'Bezahlt wird alles.', 'Man hört nichts.'], 'Energieerhaltung.', '60 % werden innere Energie. Bei der Glühlampe sind es rund 95 %.'),
 ])
 
 # ===================================================================================================================== transistor

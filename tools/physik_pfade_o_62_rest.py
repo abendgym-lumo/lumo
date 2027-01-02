@@ -34,8 +34,8 @@ Das Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.
 > ~ n = [[c | c_Stoff]]
 > | Zeichen | Bedeutung | Einheit |
 > | n | Brechzahl | ohne Einheit |
-> | c | Lichtgeschwindigkeit im Vakuum | km/s |
-> | c_Stoff | Lichtgeschwindigkeit im Stoff | km/s |""")
+> | c | Lichtgeschwindigkeit im Vakuum | [c] = 1 km/s |
+> | c_Stoff | Lichtgeschwindigkeit im Stoff | [c] = 1 km/s |""")
 T('Messstation: Winkel ablesen', """**Wie stark wird Licht gebrochen?** Gemessen wird immer vom **Lot**, der gestrichelten Linie senkrecht zur Oberfläche.
 
 [[Animation pobrech]]
@@ -185,9 +185,9 @@ Wie viel Energie ist das?
 
 > ~ E = U · Q
 > | Zeichen | Bedeutung | Einheit |
-> | E | gespeicherte Energie | Wh |
-> | U | Spannung | V |
-> | Q | Ladung („Kapazität“) | Ah |
+> | E | gespeicherte Energie | [E] = 1 Wh |
+> | U | Spannung | [U] = 1 V |
+> | Q | Ladung („Kapazität“) | [Q] = 1 Ah |
 
 [[Klick]]
 
@@ -291,9 +291,9 @@ Sie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:
 
 > ~ M = F · r
 > | Zeichen | Bedeutung | Einheit |
-> | M | Drehmoment | N·m |
-> | F | Kraft, senkrecht zum Hebelarm | N |
-> | r | Hebelarm, Abstand zur Drehachse | m |
+> | M | Drehmoment | [M] = 1 N · m |
+> | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |
+> | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |
 
 [[Klick]]
 

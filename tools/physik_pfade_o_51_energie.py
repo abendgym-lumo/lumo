@@ -31,13 +31,13 @@ In allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwä
 | Spannenergie | [[+]] gespannter Bogen |
 | chemische Energie | [[+]] Müsliriegel, Benzin, Akku |
 | elektrische Energie | [[+]] kommt aus der Steckdose |
-| innere Energie (Wärme) | [[+]] heißer Tee |
+| innere Energie (Energie der Teilchen) | [[+]] heißer Tee |
 | Strahlungsenergie | [[+]] Sonnenlicht |
 | Kernenergie | [[+]] Uran, Sonne |
 
 [[Klick]]
 
-Die Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben.""")
+Die Einheit ist das **Joule**. Kurz schreibt man **[E] = 1 J**, die eckigen Klammern heißen „Einheit von“. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben.""")
 T('Kalorien und Kilowattstunden', """**Auf dem Müsliriegel stehen Kalorien, auf der Stromrechnung Kilowattstunden. Kann man beides vergleichen?** Was schafft ein Riegel, wenn man ihn verheizt oder in Strom verwandelt?
 
 [[Animation pokal]]
@@ -66,7 +66,7 @@ T('Ein Ball verliert nichts', """**Ein Ball springt immer niedriger. Wohin geht 
 
 [[Klick]]
 
-| | Lageenergie oben | Wärme | Summe |
+| | Lageenergie oben | innere Energie | Summe |
 | am Anfang | 10 J | 0 J | 10 J |
 | nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |
 | nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |
@@ -77,10 +77,10 @@ T('Ein Ball verliert nichts', """**Ein Ball springt immer niedriger. Wohin geht 
 > **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**.""")
 A('Übung 1', [
  tab('kcal', 'Auf der Packung', 'Auf Lebensmitteln stehen kcal und kJ. 1 kcal sind rund 4,2 kJ.', [['', 'kcal', 'kJ'], ['Joghurt', '100', '?420'], ['Käsesemmel', '300', '?1260'], ['Tafel Schokolade', '?500', '2100']], 'Mal 4,2 oder durch 4,2.', '100 · 4,2 = 420 kJ; 300 · 4,2 = 1260 kJ; 2100 : 4,2 = 500 kcal.'),
- zu('kette', 'Woher, wohin?', 'Welche Energie wird hier vor allem in welche umgewandelt?', [['Elektromotor', 'elektrisch → Bewegung'], ['Solarzelle', 'Strahlung → elektrisch'], ['Bremsen beim Fahrrad', 'Bewegung → Wärme'], ['Akku laden', 'elektrisch → chemisch']], 'Was geht hinein, was kommt heraus?', 'Motor: elektrisch zu Bewegung. Solarzelle: Strahlung zu elektrisch. Bremse: Bewegung zu Wärme. Laden: elektrisch zu chemisch.'),
- tab('schaukel', 'Auf der Schaukel', 'Lea schaukelt. Ganz oben hat sie 300 J Lageenergie. Unten hat sie 270 J Bewegungsenergie. Auf der anderen Seite kommt sie nur mehr auf 240 J Lageenergie.', [['Stelle', 'mechanisch', 'Wärme bis hierher'], ['links oben', '300 J', '?0'], ['unten', '270 J', '?30'], ['rechts oben', '240 J', '?60']], 'Die Summe ist immer 300 J.', '300 J − 270 J = 30 J und 300 J − 240 J = 60 J sind in Wärme übergegangen.', gen=[.1, .5, .5], fe={2: [['30', 'Zähle alles seit dem Start: 300 J − 240 J.']]}),
+ zu('kette', 'Woher, wohin?', 'Welche Energie wird hier vor allem in welche umgewandelt?', [['Elektromotor', 'elektrisch → Bewegung'], ['Solarzelle', 'Strahlung → elektrisch'], ['Bremsen beim Fahrrad', 'Bewegung → innere Energie'], ['Akku laden', 'elektrisch → chemisch']], 'Was geht hinein, was kommt heraus?', 'Motor: elektrisch zu Bewegung. Solarzelle: Strahlung zu elektrisch. Bremse: Bewegung zu innerer Energie, Felge und Belag werden heiß. Laden: elektrisch zu chemisch.'),
+ tab('schaukel', 'Auf der Schaukel', 'Lea schaukelt. Ganz oben hat sie 300 J Lageenergie. Unten hat sie 270 J Bewegungsenergie. Auf der anderen Seite kommt sie nur mehr auf 240 J Lageenergie.', [['Stelle', 'mechanisch', 'innere Energie'], ['links oben', '300 J', '?0'], ['unten', '270 J', '?30'], ['rechts oben', '240 J', '?60']], 'Die Summe ist immer 300 J.', '300 J − 270 J = 30 J und 300 J − 240 J = 60 J sind innere Energie geworden.', gen=[.1, .5, .5], fe={2: [['30', 'Zähle alles seit dem Start: 300 J − 240 J.']]}),
 ])
-T('Warum man sie nicht zurückbekommt', """**Die 10 J des Balls stecken jetzt als Wärme im Boden. Kann der Boden den Ball damit wieder hochwerfen?**
+T('Warum man sie nicht zurückbekommt', """**Die 10 J des Balls stecken jetzt als innere Energie in Ball, Boden und Luft. Kann der Ball damit wieder hochspringen?**
 
 [[Klick]]
 
@@ -95,7 +95,7 @@ Nein. Beim Ball haben sich alle Teilchen **gemeinsam** bewegt. Jetzt zappeln unz
 
 [[Klick]]
 
-> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil der Energie zu Wärme, die sich in der Umgebung verteilt. Diese Energie ist noch da, aber kaum mehr nutzbar.
+> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil zu innerer Energie und verteilt sich in der Umgebung. Diese Energie ist noch da, aber kaum mehr nutzbar.
 
 „Energie sparen“ heißt also genau genommen: **weniger Energie entwerten**.""")
 T('Wie viel ist viel?', """**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.
@@ -119,9 +119,9 @@ Die meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren
 
 > ~ E = P · t
 > | Zeichen | Bedeutung | Einheit |
-> | E | Energie | J oder kWh |
-> | P | Leistung | W oder kW |
-> | t | Zeit | s oder h |""")
+> | E | Energie | [E] = 1 J oder 1 kWh |
+> | P | Leistung | [P] = 1 W oder 1 kW |
+> | t | Zeit | [t] = 1 s oder 1 h |""")
 T('Wofür braucht Österreich Energie?', """**Kommt der größte Teil unserer Energie aus der Steckdose?** Was glaubst du?
 
 [[Klick]]
@@ -143,12 +143,12 @@ Nur gut ein Fünftel ist Strom. Wer über die Energiewende redet, muss also auch
 Quelle: Statistik Austria, energetischer Endverbrauch 2024, gerundet.""")
 A('Übung 2', [
  tab('geraete', 'Ein Abend zu Hause', 'Berechne die Energie in kWh.', [['Gerät', 'Leistung', 'Zeit', 'E in kWh'], ['Backrohr', '2 kW', '1 h', '?2'], ['Fernseher', '0,1 kW', '3 h', '?0,3'], ['LED-Lampe', '0,01 kW', '5 h', '?0,05']], 'E = P · t, Leistung in kW, Zeit in h.', 'Backrohr 2 · 1 = 2 kWh, Fernseher 0,1 · 3 = 0,3 kWh, Lampe 0,01 · 5 = 0,05 kWh. Eine Stunde backen braucht so viel wie die Lampe in 200 Stunden.'),
- mc('wert', 'Gleich viel Energie, gleich viel wert?', 'Eine Badewanne mit lauwarmem Wasser enthält mehr Energie gegenüber kaltem Wasser als ein voller Laptopakku. Warum kann man damit trotzdem keinen Laptop betreiben?', ['Die Energie ist auf ungeordnete Bewegung vieler Teilchen verteilt und lässt sich nur zu einem winzigen Teil in elektrische umwandeln.', 'Wasser leitet den Strom zu schlecht.', 'Lauwarmes Wasser enthält in Wirklichkeit gar keine Energie.', 'Man müsste nur ein Ladekabel für Wasser erfinden.'], ['Um Leitfähigkeit geht es hier nicht, sondern um die Art der Energie.', 'Doch: Um es zu erwärmen, war sehr viel Energie nötig.', 'Die Grenze setzt die Physik, nicht die Technik: Wärme bei kleinem Temperaturunterschied ist entwertete Energie.'], 'Denk an geordnete und ungeordnete Bewegung.', 'Die Energie ist da, aber entwertet. Der Temperaturunterschied zur Umgebung ist klein, darum lässt sich fast nichts davon in elektrische Energie umwandeln.'),
+ mc('wert', 'Gleich viel Energie, gleich viel wert?', 'Eine Badewanne mit lauwarmem Wasser enthält mehr Energie gegenüber kaltem Wasser als ein voller Laptopakku. Warum kann man damit trotzdem keinen Laptop betreiben?', ['Die Energie ist auf ungeordnete Bewegung vieler Teilchen verteilt und lässt sich nur zu einem winzigen Teil in elektrische umwandeln.', 'Wasser leitet den Strom zu schlecht.', 'Lauwarmes Wasser enthält in Wirklichkeit gar keine Energie.', 'Man müsste nur ein Ladekabel für Wasser erfinden.'], ['Um Leitfähigkeit geht es hier nicht, sondern um die Art der Energie.', 'Doch: Um es zu erwärmen, war sehr viel Energie nötig.', 'Die Grenze setzt die Physik, nicht die Technik: Innere Energie bei kleinem Temperaturunterschied ist entwertete Energie.'], 'Denk an geordnete und ungeordnete Bewegung.', 'Die Energie ist da, aber entwertet. Der Temperaturunterschied zur Umgebung ist klein, darum lässt sich fast nichts davon in elektrische Energie umwandeln.'),
 ])
 T('Stellung nehmen', """**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**
 
 | Aussage | Physikalisch genauer |
-| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in Wärme. |
+| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in innere Energie der Umgebung. |
 | „Die Heizung verbraucht 12 000 kWh.“ | [[+]] Sie wandelt 12 000 kWh um. Die Wärme geht durch Wände und Fenster ins Freie. |
 | „Windräder erzeugen Energie.“ | [[+]] Sie wandeln Bewegungsenergie der Luft in elektrische Energie um. |
 
@@ -158,19 +158,19 @@ T('Stellung nehmen', """**Drei Sätze aus dem Alltag. Was ist physikalisch falsc
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |
 > | Erhaltung | Die Summe bleibt immer gleich. |
-> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |
+> | Entwertung | Am Ende ist alles innere Energie der Umgebung, kaum mehr nutzbar. |
 > | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |
 > | sparen | weniger Energie entwerten |
 
 **Rückblick:** Welche Antwort vom Anfang passt am besten? [[+]] C. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt.""")
 A('Selbsttest', [
- mc('st', 'Der Rest', 'Ein Mixer nimmt 300 J elektrische Energie auf und rührt damit Teig. Eine halbe Stunde später ist alles still. Wo sind die 300 J?', ['in der Umgebung, als etwas wärmerer Teig, Mixer und Luft', 'Sie sind verbraucht, es gibt sie nicht mehr.', 'im Stromnetz, sie fließen zurück', 'im Mixer, für das nächste Mal gespeichert'], ['Energie verschwindet nie.', 'Zurück fließt nur die Ladung, nicht die umgewandelte Energie.', 'Ein Mixer hat keinen Speicher.'], 'Was passiert durch das Reiben im Teig?', 'Alles ist durch Reibung zu Wärme geworden und hat sich verteilt.'),
- lue('st', 'Kurz gesagt', 'Energie bleibt {{erhalten|nur kurz da|nie gleich}}. Bei jeder Umwandlung wird ein Teil {{entwertet|vernichtet|erzeugt}}: Er verteilt sich als {{Wärme|Strom|Lageenergie}} in der Umgebung. Eine Kilowattstunde ist eine Einheit für {{Energie|Leistung|Zeit}}.', 'Erhaltung und Entwertung gelten gleichzeitig.', 'Energie bleibt erhalten, wird aber entwertet, meist zu Wärme. kWh ist eine Energieeinheit, kW eine Leistungseinheit.'),
+ mc('st', 'Der Rest', 'Ein Mixer nimmt 300 J elektrische Energie auf und rührt damit Teig. Eine halbe Stunde später ist alles still. Wo sind die 300 J?', ['in der Umgebung, als etwas wärmerer Teig, Mixer und Luft', 'Sie sind verbraucht, es gibt sie nicht mehr.', 'im Stromnetz, sie fließen zurück', 'im Mixer, für das nächste Mal gespeichert'], ['Energie verschwindet nie.', 'Zurück fließt nur die Ladung, nicht die umgewandelte Energie.', 'Ein Mixer hat keinen Speicher.'], 'Was passiert durch das Reiben im Teig?', 'Alles ist durch Reibung innere Energie geworden und hat sich verteilt.'),
+ lue('st', 'Kurz gesagt', 'Energie bleibt {{erhalten|nur kurz da|nie gleich}}. Bei jeder Umwandlung wird ein Teil {{entwertet|vernichtet|erzeugt}}: Er verteilt sich als {{innere Energie|Strom|Lageenergie}} in der Umgebung. Eine Kilowattstunde ist eine Einheit für {{Energie|Leistung|Zeit}}.', 'Erhaltung und Entwertung gelten gleichzeitig.', 'Energie bleibt erhalten, wird aber entwertet: Am Ende ist sie innere Energie der Umgebung. kWh ist eine Energieeinheit, kW eine Leistungseinheit.'),
 ])
 PF('Energie im Alltag und in der Physik', 'Energieformen, Kalorien und Kilowattstunden, Erhaltung und Entwertung, und woher Österreichs Energie kommt.')
 PK([
  ein('pk-formen', 'Gespeichert oder unterwegs?', 'Welche Energieform steckt dahinter?', ['chemische Energie', 'Lageenergie', 'Bewegungsenergie'], [['Holzscheit', 'chemische Energie'], ['Schnee oben am Hang', 'Lageenergie'], ['Wind', 'Bewegungsenergie'], ['voller Akku', 'chemische Energie'], ['Radfahrerin am Gipfel', 'Lageenergie'], ['rollende Kugel', 'Bewegungsenergie']], 'Was müsste passieren, damit die Energie frei wird?', 'Chemisch: Holz, Akku. Lage: Schnee, Radfahrerin am Gipfel. Bewegung: Wind, Kugel.'),
- tab('pk-trampolin', 'Flummi', 'Ein Flummi hat vor dem Fallen 2 J Lageenergie. Bei jedem Aufprall geht die Hälfte der mechanischen Energie in Wärme über.', [['nach Aufprall Nr.', 'mechanisch in J', 'Wärme in J'], ['1', '?1', '?1'], ['2', '?0,5', '?1,5'], ['3', '?0,25', '?1,75']], 'Immer halbieren. Die Summe bleibt 2 J.', 'Mechanisch 1 J; 0,5 J; 0,25 J. Wärme: der Rest auf 2 J.'),
+ tab('pk-trampolin', 'Flummi', 'Ein Flummi hat vor dem Fallen 2 J Lageenergie. Bei jedem Aufprall geht die Hälfte der mechanischen Energie in innere Energie über.', [['nach Aufprall Nr.', 'mechanisch in J', 'innere Energie in J'], ['1', '?1', '?1'], ['2', '?0,5', '?1,5'], ['3', '?0,25', '?1,75']], 'Immer halbieren. Die Summe bleibt 2 J.', 'Mechanisch 1 J; 0,5 J; 0,25 J. Innere Energie: der Rest auf 2 J.'),
  re('pk-kosten', 'Der alte Kühlschrank', 'Ein alter Kühlschrank braucht im Mittel {P} W, ein neuer 10 W. Wie viele kWh spart der neue in einem Jahr (rund 8800 Stunden)?', {'P': [30, 35, 40, 50]}, '(P-10)*8800*3600', 'J', 'Unterschied der Leistungen mal Zeit.', 'ΔP = {P} W − 10 W = {=P-10} W. {=P-10} W · 8800 h = {=(P-10)*8800} Wh = {=ERG} kWh.', [['P*8800*3600', 'Das ist der ganze Bedarf des alten. Gesucht ist der Unterschied.']], ziel='kWh'),
  mc('pk-waage', 'Wer braucht mehr?', 'Was entwertet in einer Woche am meisten Energie?', ['jeden Tag 10 Minuten heiß duschen', 'eine LED-Lampe (10 W), die die ganze Woche brennt', 'jeden Tag das Handy laden', 'jeden Tag 4 Stunden Laptop (30 W)'], ['10 W · 168 h sind nur 1,7 kWh.', 'Ein Handyakku fasst etwa 0,015 kWh.', '30 W · 28 h sind nicht einmal 1 kWh.'], 'Wasser erwärmen braucht sehr viel Energie.', '10 Minuten duschen sind rund 3 kWh, in der Woche rund 20 kWh. Lampe 1,7 kWh, Laptop 0,8 kWh, Handy 0,1 kWh.'),
  tab('pk-uh', 'Ein Haushalt im Jahr', 'Eine Familie braucht im Jahr 20 000 kWh. Ergänze.', [['wofür', 'kWh', 'Anteil in %'], ['Heizung und Warmwasser', '11000', '?55'], ['Auto', '?6000', '30'], ['Strom für Geräte und Licht', '?3000', '15']], '1 % sind 200 kWh.', '11 000 : 200 = 55 %. 30 % sind 6000 kWh, 15 % sind 3000 kWh. Am meisten bringt es, beim Heizen und Fahren anzusetzen.'),
@@ -210,9 +210,9 @@ Die Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund
 
 > ~ F_G = m · g
 > | Zeichen | Bedeutung | Einheit |
-> | F_G | Gewichtskraft | N |
-> | m | Masse | kg |
-> | g | Ortsfaktor, g ≈ 10 N/kg | N/kg |""")
+> | F_G | Gewichtskraft | [F_G] = 1 N |
+> | m | Masse | [m] = 1 kg |
+> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |""")
 T('Über die Rampe', """**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.
 
 [[Animation porampe]]
@@ -232,9 +232,9 @@ Was fällt dir auf? [[+]] Je länger der Weg, desto kleiner die Kraft. Das Produ
 
 > ~ W = F · s
 > | Zeichen | Bedeutung | Einheit |
-> | W | Arbeit | 1 N · 1 m = 1 J |
-> | F | Kraft in Richtung des Weges | N |
-> | s | Weg | m |
+> | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |
+> | F | Kraft in Richtung des Weges | [F] = 1 N |
+> | s | Weg | [s] = 1 m |
 
 **Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit.""")
 A('Übung 1', [
@@ -257,9 +257,9 @@ Sie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder
 
 > ~ E = m · g · h
 > | Zeichen | Bedeutung | Einheit |
-> | E | Lageenergie | J |
-> | m · g | Gewichtskraft | N |
-> | h | Höhe | m |
+> | E | Lageenergie | [E] = 1 J |
+> | m · g | Gewichtskraft | [F_G] = 1 N |
+> | h | Höhe | [h] = 1 m |
 
 **Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten.""")
 T('Ein Riegel für den Pöstlingberg', """**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!
@@ -271,7 +271,7 @@ T('Ein Riegel für den Pöstlingberg', """**Lea (60 kg) geht von der Donau auf d
 
 [[Klick]]
 
-Muskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.
+Muskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird innere Energie. Dir wird heiß, du schwitzt.
 
 ~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal
 
@@ -306,13 +306,13 @@ T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Arbeit | W = F · s, ohne Weg keine Arbeit |
 > | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |
 > | Lageenergie | E = m · g · h |
-> | Einheit | 1 N · 1 m = 1 J |
+> | Einheit | [W] = 1 N · m = 1 J |
 
-**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem? [[+]] Ihre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.
+**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem? [[+]] Ihre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.
 
 Mehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]].""")
 A('Selbsttest', [
- lue('st', 'Arbeit', 'Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Wärme|Strom}} im Körper.', 'Reibung weglassen.', 'Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.'),
+ lue('st', 'Arbeit', 'Arbeit ist Kraft mal {{Weg|Zeit|Masse}}. Auf einer doppelt so langen Rampe braucht man {{halb so viel|doppelt so viel|gleich viel}} Kraft, aber {{gleich viel|halb so viel|doppelt so viel}} Arbeit. Oben steckt sie als {{Lageenergie|Schall|Strom}} im Körper.', 'Reibung weglassen.', 'Weg; halb so viel Kraft; gleich viel Arbeit; Lageenergie.'),
  tab('st', 'Kran', 'Ein Kran hebt 500 kg Ziegel 20 m hoch.', [['', 'Ergebnis'], ['Gewichtskraft in N', '?5000'], ['Arbeit in J', '?100000']], 'F_G = m · g, dann W = F · s.', '500 · 10 = 5000 N; 5000 · 20 = 100 000 J. Das sind nur rund 0,03 kWh.'),
 ])
 PF('Kraft und Arbeit', 'Der klassische Weg zur Energie: Kraft mal Weg, die Rampe, m · g · h, und wie viele Müsliriegel der Pöstlingberg kostet.')
@@ -322,7 +322,7 @@ PK([
  ein('pk-weg', 'Arbeit oder keine Arbeit?', 'Wird physikalische Arbeit verrichtet?', ['Arbeit', 'keine Arbeit'], [['Koffer in das Gepäcksnetz heben', 'Arbeit'], ['Hantel ruhig über dem Kopf halten', 'keine Arbeit'], ['Schlitten einen Hang hinaufziehen', 'Arbeit'], ['an einem festgewachsenen Baum ziehen', 'keine Arbeit'], ['Bogen spannen', 'Arbeit']], 'Gibt es einen Weg in Richtung der Kraft?', 'Ohne Weg keine Arbeit: Hantel halten, am Baum ziehen.'),
  mc('pk-flasche', 'Der Flaschenzug', 'Mit einem Flaschenzug braucht man nur ein Viertel der Kraft. Was ist der Preis dafür?', ['Man muss viermal so viel Seil ziehen.', 'Die Last wird viermal so schwer.', 'Man braucht viermal so viel Energie.', 'Es gibt keinen Preis.'], ['Die Last ändert sich nicht.', 'Ohne Reibung bleibt die Arbeit gleich.', 'Energie bekommt man nie geschenkt.'], 'Kraft mal Weg bleibt gleich.', 'Ein Viertel der Kraft, vierfacher Weg: gleiche Arbeit.'),
  tab('pk-stiege', 'Stiegen statt Lift', 'Mia (50 kg) geht jeden Tag 20 m hoch. Rechne mit g ≈ 10 N/kg.', [['', 'Ergebnis'], ['Lageenergie je Tag in J', '?10000'], ['in 42 Tagen in J', '?420000'], ['das sind in kcal (1 kcal = 4200 J)', '?100']], 'm · g · h, dann mal 42.', '50 · 10 · 20 = 10 000 J; mal 42 = 420 000 J; durch 4200 = 100 kcal. Die Muskeln brauchen rund viermal so viel.'),
- mc('pk-joule', 'Joules Rührrad', 'Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?', ['Die Lageenergie des Gewichts wird durch Reibung zu Wärme.', 'Das Gewicht ist heiß.', 'Die Luft im Raum heizt.', 'Wasser erwärmt sich von selbst.'], ['Es hat Zimmertemperatur.', 'Joule hat das Gefäß gut isoliert.', 'Ohne Energie wird nichts wärmer.'], 'Energieerhaltung.', 'Arbeit und Wärme sind zwei Formen derselben Größe. Darum heißt die Einheit Joule.'),
+ mc('pk-joule', 'Joules Rührrad', 'Ein Gewicht sinkt und dreht ein Rührrad im Wasser. Warum wird das Wasser wärmer?', ['Die Lageenergie des Gewichts wird durch Reibung zu innerer Energie des Wassers.', 'Das Gewicht ist heiß.', 'Die Luft im Raum heizt.', 'Wasser erwärmt sich von selbst.'], ['Es hat Zimmertemperatur.', 'Joule hat das Gefäß gut isoliert.', 'Ohne Energie wird nichts wärmer.'], 'Energieerhaltung.', 'Joule zeigte: Arbeit erwärmt das Wasser genauso wie eine Flamme. Darum trägt die Einheit der Energie seinen Namen.'),
 ])
 
 # ===================================================================================================================== kraftwerke
@@ -373,16 +373,16 @@ T('Wie gut ist ein Kraftwerk?', """**Ein Gaskraftwerk bekommt 100 J aus dem Gas.
 | altes Kohlekraftwerk | [[+]] rund 40 J |
 | modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |
 | Wasserkraftwerk | [[+]] rund 90 J |
-| Solarzelle | [[+]] rund 22 J |
+| neues Solarmodul | [[+]] rund 23 J |
 
 [[Klick]]
 
 > **Wirkungsgrad:**
 > ~ η = [[E_nutz | E_zu]]
 > | Zeichen | Bedeutung | Einheit |
-> | η | Wirkungsgrad (Eta) | keine, oft in % |
-> | E_nutz | genutzte Energie | J |
-> | E_zu | zugeführte Energie | J |
+> | η | Wirkungsgrad (Eta) | ohne Einheit, oft in % |
+> | E_nutz | genutzte Energie | [E] = 1 J |
+> | E_zu | zugeführte Energie | [E] = 1 J |
 
 [[Klick]]
 
@@ -479,9 +479,9 @@ PK([
  zu('pk-kraft', 'Was treibt an?', 'Ordne jedem Kraftwerk seinen Antrieb zu.', [['Laufkraftwerk', 'Fluss'], ['Speicherkraftwerk', 'Wasser aus großer Höhe'], ['Biomassekraftwerk', 'Dampf aus der Holzfeuerung'], ['Geothermiekraftwerk', 'Dampf oder heißes Wasser aus der Erde']], 'Lies die Namen genau.', 'Laufkraftwerk: Fluss. Speicher: großer Höhenunterschied. Biomasse: Holzfeuer. Geothermie: Erdwärme.'),
  mc('pk-wind', 'Doppelter Wind', 'Die Leistung des Windes wächst mit der dritten Potenz der Geschwindigkeit. Wie viel mehr Leistung steckt in Wind mit 10 m/s als in Wind mit 5 m/s?', ['8-mal so viel', '2-mal so viel', '4-mal so viel', 'gleich viel'], ['So wäre es, wenn die Leistung mit v wachsen würde.', 'So wäre es bei v².', 'Mehr Wind bringt immer mehr Leistung, bis das Rad abschaltet.'], 'Zweimal so schnell: 2 · 2 · 2.', '2³ = 8. Darum sucht man windige Standorte und baut hohe Türme.'),
  tab('pk-dorf', 'Versorgung eines Dorfs', 'Ein Haushalt braucht im Jahr 4000 kWh.', [['', 'kWh im Jahr', 'Haushalte'], ['Kleinwasserkraftwerk', '2 Mio.', '?500'], ['Windrad', '12 Mio.', '?3000'], ['PV-Anlage am Dach', '8000', '?2']], 'Durch 4000 kWh teilen.', '500, 3000 und 2 Haushalte. Beim Dach kommt der Strom aber vor allem im Sommer.'),
- re('pk-pump', 'Pumpspeicher', 'Ein Pumpspeicher hat einen Wirkungsgrad von 80 %. Mittags werden {E} kWh hineingesteckt. Wie viel kommt abends zurück?', {'E': [500, 2000, 5000]}, 'E*0.8*3.6e6', 'J', '80 % von {E} kWh.', '0,8 · {E} kWh = {=ERG} kWh. Der Rest ist Wärme in Pumpe, Rohr und Turbine.', [['E*0.2*3.6e6', 'Das ist der Anteil, der verloren geht.'], ['E/0.8*3.6e6', 'Es kann nicht mehr herauskommen, als man hineinsteckt.']], ziel='kWh'),
+ re('pk-pump', 'Pumpspeicher', 'Ein Pumpspeicher hat einen Wirkungsgrad von 80 %. Mittags werden {E} kWh hineingesteckt. Wie viel kommt abends zurück?', {'E': [500, 2000, 5000]}, 'E*0.8*3.6e6', 'J', '80 % von {E} kWh.', '0,8 · {E} kWh = {=ERG} kWh. Der Rest erwärmt Pumpe, Rohr und Turbine.', [['E*0.2*3.6e6', 'Das ist der Anteil, der verloren geht.'], ['E/0.8*3.6e6', 'Es kann nicht mehr herauskommen, als man hineinsteckt.']], ziel='kWh'),
  mc('pk-dunkel', 'Dunkelflaute', 'Im Jänner scheint eine Woche lang keine Sonne, und es ist windstill. Welche Lösung hilft am ehesten die ganze Woche?', ['Wasser aus großen Speicherseen, Gas oder Strom aus Nachbarländern', 'die Akkus der Haushalte', 'zusätzliche Solaranlagen', 'den Strom in den Hochspannungsleitungen verwenden'], ['Hausakkus reichen für einen Tag, nicht für eine Woche.', 'Ohne Sonne helfen auch viele Anlagen wenig.', 'Leitungen speichern keine Energie.'], 'Wie viele Stunden hat eine Woche, und welcher Speicher reicht so lang?', 'Große Speicherseen, regelbare Kraftwerke und der europäische Verbund überbrücken längere Flauten.'),
- mc('pk-kriterien', 'Was sagt die Zahl?', '„Solarzellen haben nur 22 % Wirkungsgrad, Kohlekraftwerke 40 %. Also ist Kohle besser.“ Was ist an dem Argument faul?', ['Wirkungsgrade sagen nichts über CO₂ und Brennstoff: Sonnenlicht ist gratis und geht nicht aus.', 'Die Zahlen stimmen nicht, Solarzellen schaffen 90 %.', 'Wirkungsgrade darf man nie vergleichen.', 'Nichts, das Argument ist vollständig.'], ['22 % ist ein realistischer Wert für heutige Module.', 'Man darf schon, aber man muss wissen, was verglichen wird.', 'Es lässt Klima, Brennstoff und Kosten weg.'], 'Was kostet das, was nicht genutzt wird?', 'Bei der Kohle bedeutet jeder ungenutzte Teil verbrannte Kohle und CO₂. Ungenutztes Sonnenlicht schadet niemandem.'),
+ mc('pk-kriterien', 'Was sagt die Zahl?', '„Solarzellen haben nur 23 % Wirkungsgrad, Kohlekraftwerke 40 %. Also ist Kohle besser.“ Was ist an dem Argument faul?', ['Wirkungsgrade sagen nichts über CO₂ und Brennstoff: Sonnenlicht ist gratis und geht nicht aus.', 'Die Zahlen stimmen nicht, Solarzellen schaffen 90 %.', 'Wirkungsgrade darf man nie vergleichen.', 'Nichts, das Argument ist vollständig.'], ['23 % ist ein realistischer Wert für heutige Module.', 'Man darf schon, aber man muss wissen, was verglichen wird.', 'Es lässt Klima, Brennstoff und Kosten weg.'], 'Was kostet das, was nicht genutzt wird?', 'Bei der Kohle bedeutet jeder ungenutzte Teil verbrannte Kohle und CO₂. Ungenutztes Sonnenlicht schadet niemandem.'),
 ])
 
 # ===================================================================================================================== pv
@@ -668,7 +668,7 @@ T('Zwei Motoren im Vergleich', """**Gleich viel Energie an den Rädern. Wie viel
 
 | | Benzinmotor | Elektromotor |
 | von 100 J an die Räder | [[+]] rund 25 J | [[+]] rund 80 J |
-| Rest | [[+]] Wärme im Abgas und Kühler | [[+]] Laden, Akku, Motor |
+| Rest | [[+]] heißes Abgas, heißer Kühler | [[+]] Laden, Akku, Motor |
 | beim Bremsen | [[+]] Bremsen werden heiß | [[+]] Motor lädt den Akku |
 
 [[Klick]]
@@ -681,7 +681,7 @@ T('Zwei Motoren im Vergleich', """**Gleich viel Energie an den Rädern. Wie viel
 60 kWh stecken in rund 7 Litern Benzin.""")
 A('Übung 1', [
  tab('luft', 'Auf der Autobahn', 'Die Luft kostet bei 50 km/h rund 2 kWh auf 100 km.', [['Tempo', 'Faktor', 'Luft in kWh je 100 km'], ['50 km/h', '1', '2'], ['100 km/h', '?4', '?8'], ['150 km/h', '?9', '?18']], 'Doppeltes Tempo: 2 · 2. Dreifaches: 3 · 3.', 'Faktor 4 und 9, also 8 kWh und 18 kWh.', fe={0: [['2', 'Das Tempo verdoppelt sich, die Kraft vervierfacht sich.']], 2: [['3', 'Quadratisch: 3 · 3.']]}),
- mc('stau', 'Stop and go', 'In der Stadt braucht ein Benzinauto oft mehr als am Land bei 80 km/h, ein E-Auto weniger. Warum?', ['Das E-Auto gewinnt beim Bremsen einen Teil der Bewegungsenergie zurück, das Benzinauto macht daraus Wärme.', 'E-Autos sind leichter.', 'In der Stadt ist die Luft dicker.', 'Benzin verbrennt in der Stadt schlechter.'], ['Sie sind durch den Akku meist schwerer.', 'Die Luftdichte ist praktisch gleich.', 'Entscheidend ist, was beim Bremsen geschieht.'], 'Was passiert bei jeder roten Ampel?', 'Rückgewinnung (Rekuperation): Der Motor arbeitet beim Bremsen als Generator.'),
+ mc('stau', 'Stop and go', 'In der Stadt braucht ein Benzinauto oft mehr als am Land bei 80 km/h, ein E-Auto weniger. Warum?', ['Das E-Auto gewinnt beim Bremsen einen Teil der Bewegungsenergie zurück, beim Benzinauto werden nur die Bremsen heiß.', 'E-Autos sind leichter.', 'In der Stadt ist die Luft dicker.', 'Benzin verbrennt in der Stadt schlechter.'], ['Sie sind durch den Akku meist schwerer.', 'Die Luftdichte ist praktisch gleich.', 'Entscheidend ist, was beim Bremsen geschieht.'], 'Was passiert bei jeder roten Ampel?', 'Rückgewinnung (Rekuperation): Der Motor arbeitet beim Bremsen als Generator.'),
 ])
 T('Was kommt hinten heraus?', """**Wie viel Treibhausgas verursacht eine Person auf 1 km?** Schätz die Reihenfolge.
 

@@ -123,7 +123,7 @@ T('Die heiße Füllung', """**Die Käsekrainer außen ist schon essbar, der Käs
 | | Meine Vermutung |
 | A | Der Käse wird heißer als der Grill. |
 | B | Der Käse hat viel mehr Energie gespeichert und gibt sie an die Zunge ab. |
-| C | Käse erzeugt selbst Wärme. |
+| C | Der Käse heizt sich selbst weiter auf. |
 
 Begründe in einem Satz.""")
 T('Temperatur ist Bewegung', """**Was ist in heißer Luft anders als in kalter?** Verstell die Temperatur und beobachte die Teilchen.
@@ -170,10 +170,10 @@ Wie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?
 
 > ~ Q = c · m · ΔT
 > | Zeichen | Bedeutung | Einheit |
-> | Q | Wärme | J |
-> | c | spezifische Wärmekapazität | J/(kg · °C) |
-> | m | Masse | kg |
-> | ΔT | Temperaturänderung | °C oder K |""")
+> | Q | Wärme | [Q] = 1 J |
+> | c | spezifische Wärmekapazität | [c] = 1 J/(kg · °C) |
+> | m | Masse | [m] = 1 kg |
+> | ΔT | Temperaturänderung | [ΔT] = 1 °C oder 1 K |""")
 A('Übung 1', [
  tab('waermen', 'Wie viel Energie?', 'Wasser: c ≈ 4000 J/(kg · °C), gerundet zum Kopfrechnen.', [['', 'm in kg', 'ΔT in °C', 'Q in kJ'], ['Teewasser', '1', '80', '?320'], ['Babybad', '20', '25', '?2000'], ['Wärmflasche', '2', '?40', '320']], 'Q = c · m · ΔT', '4000 · 1 · 80 = 320 000 J = 320 kJ; 4000 · 20 · 25 = 2 000 000 J = 2000 kJ; 320 000 : 8000 = 40 °C.'),
  mc('see', 'Milder Herbst', 'Am Attersee ist der Herbst milder als im Umland. Warum?', ['Der See hat im Sommer viel Energie gespeichert und gibt sie langsam ab.', 'Im See ist es immer 20 °C.', 'Wasser erzeugt Wärme, wenn es kalt wird.', 'Am See scheint die Sonne länger.'], ['Er kühlt auch ab, nur sehr langsam.', 'Energie entsteht nicht, sie war gespeichert.', 'Die Sonnenscheindauer ist fast gleich.'], 'Wasser hat eine große Wärmekapazität.', 'Große Masse, große Wärmekapazität: ein riesiger Wärmespeicher.'),
@@ -279,7 +279,7 @@ T('Entropie', """**Wie nennt man das, was dabei immer zunimmt?**
 | niedrige Entropie | hohe Entropie |
 | heiß und kalt getrennt | [[+]] alles lauwarm |
 | Milch und Kaffee getrennt | [[+]] Milchkaffee |
-| Energie im Benzin | [[+]] Wärme auf der Straße |
+| Energie im Benzin | [[+]] innere Energie von Straße und Luft |
 
 [[Klick]]
 
@@ -312,8 +312,8 @@ Ohne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an di
 > ~ η = 1 − [[T_kalt | T_heiß]]
 > | Zeichen | Bedeutung | Einheit |
 > | η | Wirkungsgrad im besten Fall | ohne Einheit |
-> | T_kalt | Temperatur der kalten Seite | K |
-> | T_heiß | Temperatur der heißen Seite | K |
+> | T_kalt | Temperatur der kalten Seite | [T] = 1 K |
+> | T_heiß | Temperatur der heißen Seite | [T] = 1 K |
 
 Beispiel Dampfkraftwerk mit 900 K und 300 K:
 
@@ -332,7 +332,7 @@ T('Andersherum: Wärme hinaufpumpen', """**Ein Kühlschrank und eine Wärmepumpe
 
 [[Klick]]
 
-Aus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung? [[+]] Nein, 2 bis 3 kWh kommen aus der Umgebung.""")
+Aus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung? [[+]] Nein, 2 bis 3 kWh kommen aus der Umgebung. Man sagt: Die **Leistungszahl** (Wärme : Strom) ist 3 bis 4. Ein Wirkungsgrad ist das nicht, der ist nie größer als 100 %.""")
 A('Übung 2', [
  tab('carnot', 'Was ist höchstens möglich?', 'Die kalte Seite hat immer 300 K.', [['heiße Seite', 'höchster Wirkungsgrad in %'], ['400 K', '?25'], ['600 K', '?50'], ['1200 K', '?75']], '1 − 300 : 400.', '1 − 0,75 = 25 %; 1 − 0,5 = 50 %; 1 − 0,25 = 75 %.'),
  mc('meer', 'Das Schiff ohne Treibstoff', 'Ein Erfinder will Wärme aus dem Meer (15 °C) nehmen und damit ein Schiff antreiben. Übrig bliebe etwas kälteres Wasser. Was spricht dagegen?', ['der zweite Hauptsatz: Ohne kältere Seite kann man aus Wärme keine Arbeit gewinnen', 'der erste Hauptsatz: Im Meer steckt keine Energie', 'Salzwasser ist ungeeignet', 'Schiffe sind zu schwer'], ['Doch, sehr viel sogar. Die Energie wäre da.', 'Mit Süßwasser ginge es auch nicht.', 'Auch ein Modellboot würde nicht fahren.'], 'Gibt es einen Temperaturunterschied?', 'So eine Maschine heißt Perpetuum mobile zweiter Art. Es verletzt nicht die Energieerhaltung, sondern den zweiten Hauptsatz.'),
@@ -348,7 +348,7 @@ Hilfen:
 
 [[Klick]]
 
-Schreib drei Sätze. [[+]] Ein Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem.""")
+Schreib drei Sätze. [[+]] Ein Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) an die Umgebung abgeben. Die Gesamtentropie wächst trotzdem.""")
 T('Das Wichtigste auf einen Blick', """> | | Merke |
 > | Entropie | Maß für die Zahl der möglichen Anordnungen |
 > | zweiter Hauptsatz | Entropie nimmt von selbst nie ab |

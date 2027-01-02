@@ -424,9 +424,9 @@ T('Messstation: Galaxien', """**Woran erkennt man, wie schnell eine Galaxie davo
 > **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.
 > ~ v = H · d
 > | Zeichen | Bedeutung | Einheit |
-> | v | Fluchtgeschwindigkeit | km/s |
-> | H | rund 21 km/s je Million Lichtjahre | |
-> | d | Entfernung | Mio. Lichtjahre |
+> | v | Fluchtgeschwindigkeit | [v] = 1 km/s |
+> | H | Hubble-Konstante, rund 21 | km/s je Mio. Lichtjahre |
+> | d | Entfernung | [d] = 1 Mio. Lichtjahre |
 
 [[Klick]]
 

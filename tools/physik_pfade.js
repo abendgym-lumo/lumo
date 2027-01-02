@@ -9321,7 +9321,7 @@
    {
     "typ": "text",
     "titel": "Wo steckt Energie?",
-    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lage­energie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Wärme) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
+    "text": "**Was haben ein Müsliriegel, ein gespannter Bogen und ein Stausee gemeinsam?**\n\n[[Klick]]\n\nIn allen dreien ist Energie **gespeichert**. Man kann damit etwas bewegen, erwärmen oder zum Leuchten bringen.\n\n[[Klick]]\n\n| Energie­form | Beispiel |\n| Bewegungs­energie | [[+]] fahrender Zug |\n| Lage­energie | [[+]] Wasser im Stausee |\n| Spann­energie | [[+]] gespannter Bogen |\n| chemische Energie | [[+]] Müsliriegel, Benzin, Akku |\n| elektrische Energie | [[+]] kommt aus der Steckdose |\n| innere Energie (Energie der Teilchen) | [[+]] heißer Tee |\n| Strahlungsenergie | [[+]] Sonnenlicht |\n| Kernenergie | [[+]] Uran, Sonne |\n\n[[Klick]]\n\nDie Einheit ist das **Joule**. Kurz schreibt man **[E] = 1 J**, die eckigen Klammern heißen „Einheit von“. 1 J braucht man ungefähr, um eine Tafel Schokolade 1 m hoch zu heben."
    },
    {
     "typ": "text",
@@ -9331,7 +9331,7 @@
    {
     "typ": "text",
     "titel": "Ein Ball verliert nichts",
-    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lage­energie oben | Wärme | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
+    "text": "**Ein Ball springt immer niedriger. Wohin geht seine Energie?** Beobachte die Balken.\n\n[[Animation poball]]\n\n[[Klick]]\n\n| | Lage­energie oben | innere Energie | Summe |\n| am Anfang | 10 J | 0 J | 10 J |\n| nach dem 1. Aufprall | [[+]] 7 J | [[+]] 3 J | [[+]] 10 J |\n| nach dem 2. Aufprall | [[+]] 4,9 J | [[+]] 5,1 J | [[+]] 10 J |\n| am Ende | [[+]] 0 J | [[+]] 10 J | [[+]] 10 J |\n\n[[Klick]]\n\n> **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Sie wird nur **umgewandelt** oder **weitergegeben**."
    },
    {
     "typ": "aufgaben",
@@ -9345,12 +9345,12 @@
    {
     "typ": "text",
     "titel": "Warum man sie nicht zurückbekommt",
-    "text": "**Die 10 J des Balls stecken jetzt als Wärme im Boden. Kann der Boden den Ball damit wieder hochwerfen?**\n\n[[Klick]]\n\nNein. Beim Ball haben sich alle Teilchen **gemeinsam** bewegt. Jetzt zappeln unzählige Teilchen von Ball, Boden und Luft **durcheinander**.\n\n[[Klick]]\n\n| hochwertig: fast alles ist damit möglich | entwertet: fast nichts mehr |\n| elektrische Energie | [[+]] lauwarme Zimmerluft |\n| Benzin | [[+]] Abgas und warmer Motor |\n| Wasser im Stausee | [[+]] Wasser im Tal |\n\n[[Klick]]\n\n> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil der Energie zu Wärme, die sich in der Umgebung verteilt. Diese Energie ist noch da, aber kaum mehr nutzbar.\n\n„Energie sparen“ heißt also genau genommen: **weniger Energie entwerten**."
+    "text": "**Die 10 J des Balls stecken jetzt als innere Energie in Ball, Boden und Luft. Kann der Ball damit wieder hochspringen?**\n\n[[Klick]]\n\nNein. Beim Ball haben sich alle Teilchen **gemeinsam** bewegt. Jetzt zappeln unzählige Teilchen von Ball, Boden und Luft **durcheinander**.\n\n[[Klick]]\n\n| hochwertig: fast alles ist damit möglich | entwertet: fast nichts mehr |\n| elektrische Energie | [[+]] lauwarme Zimmerluft |\n| Benzin | [[+]] Abgas und warmer Motor |\n| Wasser im Stausee | [[+]] Wasser im Tal |\n\n[[Klick]]\n\n> **Energieentwertung:** Bei jeder Umwandlung wird ein Teil zu innerer Energie und verteilt sich in der Umgebung. Diese Energie ist noch da, aber kaum mehr nutzbar.\n\n„Energie sparen“ heißt also genau genommen: **weniger Energie entwerten**."
    },
    {
     "typ": "text",
     "titel": "Wie viel ist viel?",
-    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | J oder kWh |\n> | P | Leistung | W oder kW |\n> | t | Zeit | s oder h |"
+    "text": "**Mit 1 kWh kannst du …** Schätz zuerst, dann deck auf.\n\n| | wie lange / wie weit |\n| LED-Lampe (10 W) | [[+]] 100 Stunden leuchten |\n| Handy | [[+]] rund 60-mal laden |\n| warm duschen | [[+]] 3 bis 4 Minuten |\n| E-Auto | [[+]] 5 bis 6 km fahren |\n| Benzinauto | [[+]] rund 1,5 km fahren |\n\n[[Klick]]\n\nDie meisten verschätzen sich beim Licht und beim Wasser: **Erwärmen und Fahren brauchen viel, Licht und Elektronik wenig.**\n\n[[Klick]]\n\n**Woher kommt die Einheit?** 1 kWh ist die Energie, die ein Gerät mit 1000 W in einer Stunde umwandelt.\n\n~ 1 kWh = 1000 W · 3600 s [[+]] = 3 600 000 J\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | Energie | [E] = 1 J oder 1 kWh |\n> | P | Leistung | [P] = 1 W oder 1 kW |\n> | t | Zeit | [t] = 1 s oder 1 h |"
    },
    {
     "typ": "text",
@@ -9368,12 +9368,12 @@
    {
     "typ": "text",
     "titel": "Stellung nehmen",
-    "text": "**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**\n\n| Aussage | Physikalisch genauer |\n| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in Wärme. |\n| „Die Heizung verbraucht 12 000 kWh.“ | [[+]] Sie wandelt 12 000 kWh um. Die Wärme geht durch Wände und Fenster ins Freie. |\n| „Windräder erzeugen Energie.“ | [[+]] Sie wandeln Bewegungs­energie der Luft in elektrische Energie um. |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man im Alltag „Energie verbrauchen“ sagen dürfen? Nenn ein Argument dafür und eines dagegen."
+    "text": "**Drei Sätze aus dem Alltag. Was ist physikalisch falsch, und was ist trotzdem gemeint?**\n\n| Aussage | Physikalisch genauer |\n| „Das Handy hat keine Energie mehr.“ | [[+]] Die chemische Energie des Akkus wurde umgewandelt, am Ende in innere Energie der Umgebung. |\n| „Die Heizung verbraucht 12 000 kWh.“ | [[+]] Sie wandelt 12 000 kWh um. Die Wärme geht durch Wände und Fenster ins Freie. |\n| „Windräder erzeugen Energie.“ | [[+]] Sie wandeln Bewegungs­energie der Luft in elektrische Energie um. |\n\n[[Klick]]\n\n**Deine Meinung:** Soll man im Alltag „Energie verbrauchen“ sagen dürfen? Nenn ein Argument dafür und eines dagegen."
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles Wärme der Umgebung, kaum mehr nutzbar. |\n> | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
+    "text": "> | | Merke |\n> | Energie | nötig, um etwas zu bewegen, zu erwärmen, zu beleuchten |\n> | Erhaltung | Die Summe bleibt immer gleich. |\n> | Entwertung | Am Ende ist alles innere Energie der Umgebung, kaum mehr nutzbar. |\n> | Einheiten | 1 kWh = 3,6 Millionen J, rund 860 kcal |\n> | sparen | weniger Energie entwerten |\n\n**Rückblick:** Welche Antwort vom Anfang passt am besten?\n\n[[Klick]]\n\nC. Auch A hat einen wahren Kern: Im Alltag meint „verbrauchen“, was die Physik „entwerten“ nennt."
    },
    {
     "typ": "aufgaben",
@@ -9401,12 +9401,12 @@
    {
     "typ": "text",
     "titel": "Zur Erinnerung: Was ist eine Kraft?",
-    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | N |\n> | m | Masse | kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | N/kg |"
+    "text": "**Woran erkennst du, dass eine Kraft wirkt?** Man sieht nie die Kraft selbst, nur ihre Wirkung.\n\n[[Klick]]\n\n| Eine Kraft kann … | Beispiel |\n| einen Körper schneller oder langsamer machen | [[+]] Ball werfen, Ball fangen |\n| seine Richtung ändern | [[+]] Ball mit dem Kopf ablenken |\n| ihn verformen | [[+]] Schwamm drücken |\n\n[[Klick]]\n\nDie Einheit ist das **Newton** (N). Eine Tafel Schokolade (100 g) zieht mit rund 1 N nach unten.\n\n| Masse | Gewichts­kraft |\n| 100 g | 1 N |\n| 1 kg | [[+]] rund 10 N |\n| 30 kg | [[+]] rund 300 N |\n\n[[Klick]]\n\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | [F_G] = 1 N |\n> | m | Masse | [m] = 1 kg |\n> | g | Ortsfaktor, g ≈ 10 N/kg | [g] = 1 N/kg |"
    },
    {
     "typ": "text",
     "titel": "Über die Rampe",
-    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit | 1 N · 1 m = 1 J |\n> | F | Kraft in Richtung des Weges | N |\n> | s | Weg | m |\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
+    "text": "**Ein Klavierhocker mit 30 kg muss 1 m hoch auf die Bühne. Heben oder über eine Rampe ziehen: Was kostet mehr Energie?** Verlängere die Rampe. Die Reibung lassen wir weg.\n\n[[Animation porampe]]\n\n[[Klick]]\n\n| | Kraft | Weg | Kraft · Weg |\n| senkrecht heben | 300 N | 1 m | [[+]] 300 J |\n| Rampe 2 m | [[+]] 150 N | 2 m | [[+]] 300 J |\n| Rampe 3 m | [[+]] 100 N | 3 m | [[+]] 300 J |\n\n[[Klick]]\n\nWas fällt dir auf?\n\n[[Klick]]\n\nJe länger der Weg, desto kleiner die Kraft. Das Produkt bleibt gleich.\n\n[[Klick]]\n\n> ~ W = F · s\n> | Zeichen | Bedeutung | Einheit |\n> | W | Arbeit: 1 J = 1 N · m | [W] = 1 J |\n> | F | Kraft in Richtung des Weges | [F] = 1 N |\n> | s | Weg | [s] = 1 m |\n\n**Arbeit** heißt: Energie wird mit einer Kraft übertragen. Ohne Weg keine Arbeit."
    },
    {
     "typ": "aufgaben",
@@ -9419,12 +9419,12 @@
    {
     "typ": "text",
     "titel": "Gespeicherte Arbeit",
-    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lage­energie | J |\n> | m · g | Gewichts­kraft | N |\n> | h | Höhe | m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
+    "text": "**Der Hocker steht jetzt oben. Wo sind die 300 J geblieben?**\n\n[[Klick]]\n\nSie stecken als **Lageenergie** im Hocker. Fällt er herunter, kommen sie wieder heraus.\n\n[[Klick]]\n\n~ m = 30 kg\n~ h = 1 m\n~ E = m · g · h [[+]] ≈ 30 · 10 · 1 J [[+]] = 300 J\n\n[[Klick]]\n\n> ~ E = m · g · h\n> | Zeichen | Bedeutung | Einheit |\n> | E | Lage­energie | [E] = 1 J |\n> | m · g | Gewichts­kraft | [F_G] = 1 N |\n> | h | Höhe | [h] = 1 m |\n\n**Energie ist gespeicherte Arbeit**, so sagt man beim klassischen Weg. Und mit Energie kann man wieder Arbeit verrichten."
    },
    {
     "typ": "text",
     "titel": "Ein Riegel für den Pöstlingberg",
-    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird Wärme. Darum schwitzt man.\n\n~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
+    "text": "**Lea (60 kg) geht von der Donau auf den Pöstlingberg, rund 270 m hinauf. Wie viele Müsliriegel zu 120 kcal braucht sie dafür?** Schätz zuerst!\n\n[[Klick]]\n\n~ E = m · g · h [[+]] ≈ 60 · 10 · 270 J [[+]] = 162 000 J\n~ E = [[162 000 | 4200]] kcal [[+]] ≈ 39 kcal\n\n[[Klick]]\n\nMuskeln machen nur rund ein Viertel der Nahrungsenergie zu Arbeit, der Rest wird innere Energie. Dir wird heiß, du schwitzt.\n\n~ E ≈ 4 · 39 kcal [[+]] ≈ 160 kcal\n\n[[Klick]]\n\nDas ist gut **ein Riegel**.\n\n[[Klick]]\n\nDazu kommt, was der Körper ohnehin braucht, um zu leben: rund 70 kcal in der Stunde.\n\n[[Klick]]\n\nAls Strom gerechnet: 162 000 J sind nur 0,045 kWh, also gut 1 Cent. Arbeit mit Muskeln ist anstrengend, aber in Kilowattstunden erstaunlich wenig."
    },
    {
     "typ": "aufgaben",
@@ -9442,7 +9442,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lage­energie | E = m · g · h |\n> | Einheit | 1 N · 1 m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in Wärme um. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
+    "text": "> | | Merke |\n> | Kraft | ändert Bewegung oder Form, Einheit N |\n> | Gewichts­kraft | F_G = m · g, 1 kg rund 10 N |\n> | Arbeit | W = F · s, ohne Weg keine Arbeit |\n> | Rampe | weniger Kraft, mehr Weg, gleiche Arbeit |\n> | Lage­energie | E = m · g · h |\n> | Einheit | [W] = 1 N · m = 1 J |\n\n**Rückblick:** B ist richtig. Warum schwitzt Mia trotzdem?\n\n[[Klick]]\n\nIhre Muskeln wandeln chemische Energie in innere Energie um, ihr wird heiß. Die Wand bekommt davon keine Energie.\n\nMehr dazu, auch mit Bewegungsenergie und Federn: [[Lernpfad: Arbeit und Energie]]."
    },
    {
     "typ": "aufgaben",
@@ -9475,7 +9475,7 @@
    {
     "typ": "text",
     "titel": "Wie gut ist ein Kraftwerk?",
-    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| Solarzelle | [[+]] rund 22 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | keine, oft in % |\n> | E_nutz | genutzte Energie | J |\n> | E_zu | zugeführte Energie | J |\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
+    "text": "**Ein Gaskraftwerk bekommt 100 J aus dem Gas. Wie viel kommt als Strom heraus?**\n\n[[Klick]]\n\n| Kraftwerk | von 100 J werden zu Strom |\n| altes Kohlekraftwerk | [[+]] rund 40 J |\n| modernes Gas- und Dampfkraftwerk | [[+]] rund 60 J |\n| Wasser­kraftwerk | [[+]] rund 90 J |\n| neues Solarmodul | [[+]] rund 23 J |\n\n[[Klick]]\n\n> **Wirkungsgrad:**\n> ~ η = [[E_nutz | E_zu]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad (Eta) | ohne Einheit, oft in % |\n> | E_nutz | genutzte Energie | [E] = 1 J |\n> | E_zu | zugeführte Energie | [E] = 1 J |\n\n[[Klick]]\n\nIst die Solarzelle also schlecht?\n\n[[Klick]]\n\nSonnenlicht kostet nichts und wird nicht weniger. Ein kleiner Wirkungsgrad heißt hier nur: Man braucht mehr Fläche. Beim Gas heißt er: mehr Brennstoff, mehr CO₂."
    },
    {
     "typ": "aufgaben",
@@ -9624,7 +9624,7 @@
    {
     "typ": "text",
     "titel": "Zwei Motoren im Vergleich",
-    "text": "**Gleich viel Energie an den Rädern. Wie viel muss man tanken oder laden?**\n\n[[Klick]]\n\n[[Bild po-motoren]]\n\n| | Benzinmotor | Elektro­motor |\n| von 100 J an die Räder | [[+]] rund 25 J | [[+]] rund 80 J |\n| Rest | [[+]] Wärme im Abgas und Kühler | [[+]] Laden, Akku, Motor |\n| beim Bremsen | [[+]] Bremsen werden heiß | [[+]] Motor lädt den Akku |\n\n[[Klick]]\n\n**Zahlenbeispiel:** An die Räder sollen 15 kWh.\n\n~ E_Benzin = [[15 kWh | 0,25]] [[+]] = 60 kWh\n~ E_Strom = [[15 kWh | 0,8]] [[+]] ≈ 19 kWh\n\n60 kWh stecken in rund 7 Litern Benzin."
+    "text": "**Gleich viel Energie an den Rädern. Wie viel muss man tanken oder laden?**\n\n[[Klick]]\n\n[[Bild po-motoren]]\n\n| | Benzinmotor | Elektro­motor |\n| von 100 J an die Räder | [[+]] rund 25 J | [[+]] rund 80 J |\n| Rest | [[+]] heißes Abgas, heißer Kühler | [[+]] Laden, Akku, Motor |\n| beim Bremsen | [[+]] Bremsen werden heiß | [[+]] Motor lädt den Akku |\n\n[[Klick]]\n\n**Zahlenbeispiel:** An die Räder sollen 15 kWh.\n\n~ E_Benzin = [[15 kWh | 0,25]] [[+]] = 60 kWh\n~ E_Strom = [[15 kWh | 0,8]] [[+]] ≈ 19 kWh\n\n60 kWh stecken in rund 7 Litern Benzin."
    },
    {
     "typ": "aufgaben",
@@ -9939,7 +9939,7 @@
    {
     "typ": "text",
     "titel": "Was kostet das?",
-    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | kWh |\n> | P | Leistung | kW |\n> | t | Zeit | h |\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
+    "text": "**Auf der Stromrechnung stehen Kilowattstunden. Was hast du bezahlt, wenn du 10 Stunden lang mit einer 100-W-Konsole spielst?**\n\n[[Klick]]\n\n~ P = 0,1 kW\n~ t = 10 h\n~ E = P · t [[+]] = 0,1 kW · 10 h [[+]] = 1 kWh\n\nBei 30 Cent je kWh sind das 30 Cent.\n\n[[Klick]]\n\n> ~ E = P · t\n> | Zeichen | Bedeutung | Einheit |\n> | E | elektrische Energie | [E] = 1 kWh |\n> | P | Leistung | [P] = 1 kW |\n> | t | Zeit | [t] = 1 h |\n\n[[Klick]]\n\nWas kostet mehr: ein Föhn mit 2 kW, 6 Minuten am Tag, oder ein Router mit 10 W, der immer läuft?\n\n[[Klick]]\n\nFöhn: 2 kW · 0,1 h = 0,2 kWh am Tag. Router: 0,01 kW · 24 h = 0,24 kWh am Tag. Der Router!"
    },
    {
     "typ": "aufgaben",
@@ -9980,7 +9980,7 @@
    {
     "typ": "text",
     "titel": "Heiß, aber nicht die Platte",
-    "text": "**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Wo entsteht die Wärme?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | in der Glasplatte |\n| B | direkt im Boden des Topfs |\n| C | im Wasser, wie in der Mikrowelle |\n\nBegründe in einem Satz."
+    "text": "**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Was wird heiß?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | in der Glasplatte |\n| B | direkt im Boden des Topfs |\n| C | im Wasser, wie in der Mikrowelle |\n\nBegründe in einem Satz."
    },
    {
     "typ": "text",
@@ -9990,7 +9990,7 @@
    {
     "typ": "text",
     "titel": "Der Induktionsherd",
-    "text": "**Warum funktioniert nicht jeder Topf?** Probiere drei Töpfe.\n\n[[Animation poherd]]\n\n[[Klick]]\n\n| Topf | wird heiß? | Warum? |\n| Eisen, Stahl (magnetisch) | [[+]] ja | [[+]] starkes Feld, Wirbel­ströme im Boden |\n| Glas | [[+]] nein | [[+]] kein Leiter, kein Strom |\n| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, also wenig Wärme |\n\n[[Klick]]\n\n> **Wirbelströme** sind im Kreis fließende Ströme, die ein wechselndes Magnetfeld in einem Stück Metall erzeugt. Sie machen den Topfboden heiß.\n\n[[Klick]]\n\nWie findest du heraus, ob dein Topf geeignet ist?\n\n[[Klick]]\n\nMit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf."
+    "text": "**Warum funktioniert nicht jeder Topf?** Probiere drei Töpfe.\n\n[[Animation poherd]]\n\n[[Klick]]\n\n| Topf | wird heiß? | Warum? |\n| Eisen, Stahl (magnetisch) | [[+]] ja | [[+]] starkes Feld, Wirbel­ströme im Boden |\n| Glas | [[+]] nein | [[+]] kein Leiter, kein Strom |\n| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, erwärmt sich also wenig |\n\n[[Klick]]\n\n> **Wirbelströme** sind im Kreis fließende Ströme, die ein wechselndes Magnetfeld in einem Stück Metall erzeugt. Sie machen den Topfboden heiß.\n\n[[Klick]]\n\nWie findest du heraus, ob dein Topf geeignet ist?\n\n[[Klick]]\n\nMit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf."
    },
    {
     "typ": "aufgaben",
@@ -10090,7 +10090,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleich­strom | sperrt auf Dauer | lässt ihn durch |\n> | Ein­schalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | Farad (F) | Henry (H) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
+    "text": "> | | Konden­sator | Spule |\n> | Bau | zwei getrennte Flächen | gewickelter Draht |\n> | speichert Energie | im elektrischen Feld | im Magnet­feld |\n> | Gleich­strom | sperrt auf Dauer | lässt ihn durch |\n> | Ein­schalten | zuerst großer Strom | Strom wächst langsam |\n> | Einheit | [C] = 1 F (Farad) | [L] = 1 H (Henry) |\n\n**Rückblick:** B ist richtig. Womit könnte man den Kondensator beim Blitz vergleichen?\n\n[[Klick]]\n\nMit dem Spülkasten am WC: langsam füllen, in kurzer Zeit leeren."
    },
    {
     "typ": "aufgaben",
@@ -10384,7 +10384,7 @@
    {
     "typ": "text",
     "titel": "Die heiße Füllung",
-    "text": "**Die Käsekrainer außen ist schon essbar, der Käse innen verbrennt die Zunge. Beide kommen vom selben Grill. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Der Käse wird heißer als der Grill. |\n| B | Der Käse hat viel mehr Energie gespeichert und gibt sie an die Zunge ab. |\n| C | Käse erzeugt selbst Wärme. |\n\nBegründe in einem Satz."
+    "text": "**Die Käsekrainer außen ist schon essbar, der Käse innen verbrennt die Zunge. Beide kommen vom selben Grill. Warum?** Was glaubst du?\n\n| | Meine Vermu­tung |\n| A | Der Käse wird heißer als der Grill. |\n| B | Der Käse hat viel mehr Energie gespeichert und gibt sie an die Zunge ab. |\n| C | Der Käse heizt sich selbst weiter auf. |\n\nBegründe in einem Satz."
    },
    {
     "typ": "text",
@@ -10394,7 +10394,7 @@
    {
     "typ": "text",
     "titel": "Wasser ist träge",
-    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | J |\n> | c | spezifische Wärme­kapazität | J/(kg · °C) |\n> | m | Masse | kg |\n> | ΔT | Temperatur­änderung | °C oder K |"
+    "text": "**Im Juli am Strand: Der Sand ist glühend heiß, das Meer angenehm kühl. Beide bekommen gleich viel Sonne. Warum?**\n\n[[Klick]]\n\nMan misst, wie viel Energie 1 kg eines Stoffs braucht, um 1 °C wärmer zu werden:\n\n| Stoff | Energie für 1 kg und 1 °C |\n| Wasser | 4200 J |\n| Öl | [[+]] rund 2000 J |\n| Luft | [[+]] rund 1000 J |\n| Sand | [[+]] rund 800 J |\n| Kupfer | [[+]] rund 400 J |\n\n[[Klick]]\n\nWie viel Energie braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen?\n\n~ m = 2 kg\n~ ΔT = 50 °C\n~ Q = 4200 · 2 · 50 J [[+]] = 420 000 J\n\n[[Klick]]\n\n> ~ Q = c · m · ΔT\n> | Zeichen | Bedeutung | Einheit |\n> | Q | Wärme | [Q] = 1 J |\n> | c | spezifische Wärme­kapazität | [c] = 1 J/(kg · °C) |\n> | m | Masse | [m] = 1 kg |\n> | ΔT | Temperatur­änderung | [ΔT] = 1 °C oder 1 K |"
    },
    {
     "typ": "aufgaben",
@@ -10458,7 +10458,7 @@
    {
     "typ": "text",
     "titel": "Entropie",
-    "text": "**Wie nennt man das, was dabei immer zunimmt?**\n\n[[Klick]]\n\n> **Entropie** ist ein Maß dafür, auf wie viele Arten die Teilchen angeordnet sein können. Viele Möglichkeiten heißt hohe Entropie.\n> **Zweiter Hauptsatz:** In einem abgeschlossenen System nimmt die Entropie von selbst nie ab.\n\n[[Klick]]\n\n| niedrige Entropie | hohe Entropie |\n| heiß und kalt getrennt | [[+]] alles lauwarm |\n| Milch und Kaffee getrennt | [[+]] Milchkaffee |\n| Energie im Benzin | [[+]] Wärme auf der Straße |\n\n[[Klick]]\n\nDaraus folgt: **Wärme geht von selbst nur von heiß nach kalt.** Und wir wissen, in welche Richtung die Zeit läuft.\n\n[[Klick]]\n\nAber ein Kühlschrank macht doch etwas kälter?\n\n[[Klick]]\n\nJa, er ist nicht abgeschlossen: Er braucht Strom und heizt die Küche stärker, als er innen kühlt."
+    "text": "**Wie nennt man das, was dabei immer zunimmt?**\n\n[[Klick]]\n\n> **Entropie** ist ein Maß dafür, auf wie viele Arten die Teilchen angeordnet sein können. Viele Möglichkeiten heißt hohe Entropie.\n> **Zweiter Hauptsatz:** In einem abgeschlossenen System nimmt die Entropie von selbst nie ab.\n\n[[Klick]]\n\n| niedrige Entropie | hohe Entropie |\n| heiß und kalt getrennt | [[+]] alles lauwarm |\n| Milch und Kaffee getrennt | [[+]] Milchkaffee |\n| Energie im Benzin | [[+]] innere Energie von Straße und Luft |\n\n[[Klick]]\n\nDaraus folgt: **Wärme geht von selbst nur von heiß nach kalt.** Und wir wissen, in welche Richtung die Zeit läuft.\n\n[[Klick]]\n\nAber ein Kühlschrank macht doch etwas kälter?\n\n[[Klick]]\n\nJa, er ist nicht abgeschlossen: Er braucht Strom und heizt die Küche stärker, als er innen kühlt."
    },
    {
     "typ": "aufgaben",
@@ -10471,12 +10471,12 @@
    {
     "typ": "text",
     "titel": "Motoren brauchen Kälte",
-    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad im besten Fall | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | K |\n> | T_heiß | Temperatur der heißen Seite | K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
+    "text": "**Ein Motor macht aus Wärme Bewegung. Warum geht das nie zu 100 %?** Verändere die Temperaturen.\n\n[[Animation pomotor]]\n\n[[Klick]]\n\n| heiß | kalt | höchstens nutzbar |\n| 300 K (27 °C) | 300 K | [[+]] 0 % |\n| 600 K | 300 K | [[+]] 50 % |\n| 900 K | 300 K | [[+]] 67 % |\n\n[[Klick]]\n\nOhne Temperaturunterschied geht gar nichts. Ein Teil der Wärme muss immer an die kalte Seite abgegeben werden.\n\n[[Klick]]\n\n> ~ η = 1 − [[T_kalt | T_heiß]]\n> | Zeichen | Bedeutung | Einheit |\n> | η | Wirkungs­grad im besten Fall | ohne Einheit |\n> | T_kalt | Temperatur der kalten Seite | [T] = 1 K |\n> | T_heiß | Temperatur der heißen Seite | [T] = 1 K |\n\nBeispiel Dampfkraftwerk mit 900 K und 300 K:\n\n~ η = 1 − [[300 | 900]] [[+]] ≈ 0,67\n\nWirklich erreicht werden rund 45 %, weil es noch Reibung und andere Verluste gibt."
    },
    {
     "typ": "text",
     "titel": "Andersherum: Wärme hinaufpumpen",
-    "text": "**Ein Kühlschrank und eine Wärmepumpe sind dasselbe Gerät. Was ist der Unterschied?**\n\n[[Bild ph-waermepumpe]]\n\n[[Klick]]\n\n| | pumpt Wärme von … | nach … |\n| Kühl­schrank | [[+]] innen | [[+]] in die Küche |\n| Wärme­pumpe | [[+]] Luft oder Boden draußen | [[+]] ins Haus |\n\n[[Klick]]\n\nAus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung?\n\n[[Klick]]\n\nNein, 2 bis 3 kWh kommen aus der Umgebung."
+    "text": "**Ein Kühlschrank und eine Wärmepumpe sind dasselbe Gerät. Was ist der Unterschied?**\n\n[[Bild ph-waermepumpe]]\n\n[[Klick]]\n\n| | pumpt Wärme von … | nach … |\n| Kühl­schrank | [[+]] innen | [[+]] in die Küche |\n| Wärme­pumpe | [[+]] Luft oder Boden draußen | [[+]] ins Haus |\n\n[[Klick]]\n\nAus 1 kWh Strom macht eine gute Wärmepumpe 3 bis 4 kWh Wärme. Verletzt das die Energieerhaltung?\n\n[[Klick]]\n\nNein, 2 bis 3 kWh kommen aus der Umgebung. Man sagt: Die **Leistungszahl** (Wärme : Strom) ist 3 bis 4. Ein Wirkungsgrad ist das nicht, der ist nie größer als 100 %."
    },
    {
     "typ": "aufgaben",
@@ -10489,7 +10489,7 @@
    {
     "typ": "text",
     "titel": "Stellung nehmen",
-    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | Frage |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) abgeben. Die Gesamtentropie wächst trotzdem."
+    "text": "**„Das Leben widerspricht dem zweiten Hauptsatz. Aus Chaos entsteht Ordnung: Pflanzen wachsen, Menschen bauen Städte.“** Was sagst du?\n\nHilfen:\n\n| | Frage |\n| 1 | [[+]] Ist die Erde ein abgeschlossenes System? |\n| 2 | [[+]] Was kommt von der Sonne, was strahlt die Erde ab? |\n| 3 | [[+]] Was passiert mit der Entropie der Umgebung, wenn du isst und atmest? |\n\n[[Klick]]\n\nSchreib drei Sätze.\n\n[[Klick]]\n\nEin Gedanke: Lebewesen schaffen Ordnung, indem sie geordnete Energie (Licht, Nahrung) aufnehmen und ungeordnete (Wärme) an die Umgebung abgeben. Die Gesamtentropie wächst trotzdem."
    },
    {
     "typ": "text",
@@ -10522,7 +10522,7 @@
    {
     "typ": "text",
     "titel": "Licht wird langsamer",
-    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | km/s |"
+    "text": "**Ein Auto fährt schräg von der Straße in den Schlamm. Ein Vorderrad bremst zuerst. Was passiert mit der Richtung?**\n\n[[Klick]]\n\nDas Auto dreht sich zum Schlamm hin. Genauso macht es eine Lichtwelle.\n\n[[Bild po-fronten]]\n\n| Stoff | c in km/s | Brechzahl n |\n| Vakuum, Luft | 300 000 | 1 |\n| Wasser | [[+]] 225 000 | [[+]] 1,33 |\n| Glas | [[+]] 200 000 | [[+]] 1,5 |\n| Diamant | [[+]] 125 000 | [[+]] 2,4 |\n\n[[Klick]]\n\n> ~ n = [[c | c_Stoff]]\n> | Zeichen | Bedeutung | Einheit |\n> | n | Brechzahl | ohne Einheit |\n> | c | Licht­geschwin­digkeit im Vakuum | [c] = 1 km/s |\n> | c_Stoff | Licht­geschwin­digkeit im Stoff | [c] = 1 km/s |"
    },
    {
     "typ": "text",
@@ -10596,7 +10596,7 @@
    {
     "typ": "text",
     "titel": "Was steht auf dem Akku?",
-    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A?\n\n[[Klick]]\n\nZehn Stunden.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | Wh |\n> | U | Spannung | V |\n> | Q | Ladung („Kapazität“) | Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
+    "text": "**Auf einem Handyakku steht 3,8 V und 4 Ah. Was bedeutet das?**\n\n[[Klick]]\n\n**Ah** heißt Amperestunden: 4 Ah liefern 4 A eine Stunde lang oder 1 A vier Stunden lang. Wie lange reicht der Akku bei 0,4 A?\n\n[[Klick]]\n\nZehn Stunden.\n\n[[Klick]]\n\nWie viel Energie ist das?\n\n~ U = 3,8 V\n~ Q = 4 Ah\n~ E = U · Q [[+]] ≈ 15 Wh [[+]] = 0,015 kWh\n\n[[Klick]]\n\n> ~ E = U · Q\n> | Zeichen | Bedeutung | Einheit |\n> | E | gespeicherte Energie | [E] = 1 Wh |\n> | U | Spannung | [U] = 1 V |\n> | Q | Ladung („Kapazität“) | [Q] = 1 Ah |\n\n[[Klick]]\n\nHandy laden kostet also:\n\n[[Klick]]\n\n0,015 kWh · 30 Cent, das ist rund ein halber Cent."
    },
    {
     "typ": "aufgaben",
@@ -10660,7 +10660,7 @@
    {
     "typ": "text",
     "titel": "Kraft mal Hebelarm",
-    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | N·m |\n> | F | Kraft, senkrecht zum Hebelarm | N |\n> | r | Hebelarm, Abstand zur Drehachse | m |\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
+    "text": "**Wie stark eine Kraft dreht, hängt von zwei Dingen ab.**\n\n[[Bild po-schluessel]]\n\n[[Klick]]\n\nSie zieht mit 200 N, einmal 0,2 m und einmal 0,6 m von der Schraube entfernt:\n\n~ M₁ = 200 N · 0,2 m [[+]] = 40 N·m\n~ M₂ = 200 N · 0,6 m [[+]] = 120 N·m\n\n[[Klick]]\n\n> ~ M = F · r\n> | Zeichen | Bedeutung | Einheit |\n> | M | Dreh­moment | [M] = 1 N · m |\n> | F | Kraft, senkrecht zum Hebelarm | [F] = 1 N |\n> | r | Hebelarm, Abstand zur Drehachse | [r] = 1 m |\n\n[[Klick]]\n\nAuf der Mutter steht „110 N·m“. Was heißt das?\n\n[[Klick]]\n\nSo fest soll man sie anziehen, zum Beispiel mit 275 N in 0,4 m Abstand."
    },
    {
     "typ": "text",
@@ -10941,7 +10941,7 @@
    {
     "typ": "text",
     "titel": "Messstation: Galaxien",
-    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | km/s |\n> | H | rund 21 km/s je Million Lichtjahre | |\n> | d | Entfer­nung | Mio. Lichtjahre |\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
+    "text": "**Woran erkennt man, wie schnell eine Galaxie davonläuft?** Wähle Galaxien und trage sie ins Diagramm ein.\n\n[[Animation pohubble]]\n\n[[Klick]]\n\n| Entfer­nung | Flucht­geschwin­dig­keit |\n| 100 Mio. Lichtjahre | 2100 km/s |\n| 200 Mio. Lichtjahre | [[+]] 4200 km/s |\n| 1000 Mio. Lichtjahre | [[+]] 21 000 km/s |\n\n[[Klick]]\n\n> **Hubble-Lemaître-Gesetz:** doppelte Entfernung, doppelte Geschwindigkeit.\n> ~ v = H · d\n> | Zeichen | Bedeutung | Einheit |\n> | v | Flucht­geschwin­dig­keit | [v] = 1 km/s |\n> | H | Hubble-Konstante, rund 21 | km/s je Mio. Lichtjahre |\n> | d | Entfer­nung | [d] = 1 Mio. Lichtjahre |\n\n[[Klick]]\n\nDie Linien im Licht ferner Galaxien sind nach Rot verschoben: Das Licht wurde unterwegs **mit dem Raum gedehnt**."
    },
    {
     "typ": "aufgaben",

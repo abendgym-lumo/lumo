@@ -102,9 +102,9 @@ Bei 30 Cent je kWh sind das 30 Cent.
 
 > ~ E = P · t
 > | Zeichen | Bedeutung | Einheit |
-> | E | elektrische Energie | kWh |
-> | P | Leistung | kW |
-> | t | Zeit | h |
+> | E | elektrische Energie | [E] = 1 kWh |
+> | P | Leistung | [P] = 1 kW |
+> | t | Zeit | [t] = 1 h |
 
 [[Klick]]
 
@@ -154,7 +154,7 @@ PK([
 
 # ===================================================================================================================== feldalltag
 B.neu('feldalltag')
-T('Heiß, aber nicht die Platte', """**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Wo entsteht die Wärme?** Was glaubst du?
+T('Heiß, aber nicht die Platte', """**Auf dem Induktionsherd kocht Wasser. Legt man ein Blatt Papier unter den Topf, brennt es nicht. Was wird heiß?** Was glaubst du?
 
 | | Meine Vermutung |
 | A | in der Glasplatte |
@@ -183,7 +183,7 @@ T('Der Induktionsherd', """**Warum funktioniert nicht jeder Topf?** Probiere dre
 | Topf | wird heiß? | Warum? |
 | Eisen, Stahl (magnetisch) | [[+]] ja | [[+]] starkes Feld, Wirbelströme im Boden |
 | Glas | [[+]] nein | [[+]] kein Leiter, kein Strom |
-| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, also wenig Wärme |
+| Aluminium | [[+]] kaum | [[+]] leitet sehr gut, erwärmt sich also wenig |
 
 [[Klick]]
 
@@ -193,7 +193,7 @@ T('Der Induktionsherd', """**Warum funktioniert nicht jeder Topf?** Probiere dre
 
 Wie findest du heraus, ob dein Topf geeignet ist? [[+]] Mit einem Kühlschrankmagneten: Hält er am Boden, passt der Topf.""")
 A('Übung 1', [
- lue('herd', 'Vom Strom zur Wärme', 'In der Spule fließt {{Wechselstrom|Gleichstrom|kein Strom}}. Er erzeugt ein {{sich änderndes|gleichbleibendes|elektrisches}} Magnetfeld. Im Topfboden entstehen dadurch {{Wirbelströme|Funken|Schallwellen}}, und der Boden wird {{heiß|kalt|durchsichtig}}.', 'Nur ein sich änderndes Feld erzeugt Spannung.', 'Wechselstrom, sich änderndes Magnetfeld, Wirbelströme, heiß.'),
+ lue('herd', 'Vom Strom zum heißen Topf', 'In der Spule fließt {{Wechselstrom|Gleichstrom|kein Strom}}. Er erzeugt ein {{sich änderndes|gleichbleibendes|elektrisches}} Magnetfeld. Im Topfboden entstehen dadurch {{Wirbelströme|Funken|Schallwellen}}, und der Boden wird {{heiß|kalt|durchsichtig}}.', 'Nur ein sich änderndes Feld erzeugt Spannung.', 'Wechselstrom, sich änderndes Magnetfeld, Wirbelströme, heiß.'),
  mc('platte', 'Trotzdem warm', 'Nach dem Kochen ist die Glasplatte des Induktionsherds doch heiß. Warum?', ['Der heiße Topf hat sie erwärmt.', 'Im Glas fließen Wirbelströme.', 'Die Spule glüht.', 'Das Glas speichert das Magnetfeld.'], ['Glas ist ein Isolator.', 'Die Spule wird gekühlt und glüht nicht.', 'Nach dem Ausschalten ist das Feld sofort weg.'], 'In welche Richtung fließt Wärme?', 'Wärme geht vom heißen Topf ins Glas. Darum gibt es auch hier eine Restwärme-Anzeige.'),
 ])
 T('Laden ohne Kabel', """**Handy auf die Ladeschale, und es lädt. Worauf muss man achten?** Verändere Abstand und Lage.
