@@ -60,7 +60,7 @@ Halber Winkel, doppelte Entfernung.
 > | Zeichen | Bedeutung | Einheit |
 > | L | Entfernung | [L] = 1 pc (Parsec) |
 > | α | Parallaxe | [α] = 1″ (Bogensekunde) |
-> **In Worten:** Je kleiner der Sprung am Himmel, desto weiter weg ist der Stern.
+> **In Worten:** Halber Winkel: doppelte Entfernung.
 
 [[Klick]]
 
@@ -129,7 +129,7 @@ T('Das Weltall geht auf wie ein Hefeteig', """**Edwin Hubble** fand in den 1920e
 > ~ v = H · R
 > H ≈ 70 km/s pro Megaparsec
 > Nicht die Galaxien fliegen, der **Raum selbst** dehnt sich aus.
-> **In Worten:** Je weiter weg eine Galaxie ist, desto schneller entfernt sie sich.
+> **In Worten:** Doppelte Entfernung: Die Galaxie entfernt sich doppelt so schnell.
 
 Das ist der andere Trick: Aus der Rotverschiebung bekommt man v und daraus die Entfernung.
 
@@ -173,7 +173,7 @@ Darum leuchtet sie bläulich weiß.
 > **Wien’sches Verschiebungsgesetz**
 > ~ λ_max · T = 2,9 · 10⁻³ K·m
 > ~ T = [[2,9 · 10⁻³ K·m | λ_max]]
-> **In Worten:** Je heißer der Stern, desto kürzer die Wellenlänge, bei der er am stärksten strahlt.
+> **In Worten:** Doppelte Temperatur: Das Maximum liegt bei der halben Wellenlänge.
 
 [[Klick]]
 
@@ -216,7 +216,7 @@ In einer Sekunde ist das mehr Energie, als die ganze Menschheit in 500 000 Jahre
 > | L | Leuchtkraft: gesamte Leistung des Sterns | [L] = 1 W |
 > | E | Beleuchtungsstärke: kommt bei uns auf 1 m² an | [E] = 1 W/m² |
 > | R | Abstand vom Stern | [R] = 1 m |
-> **In Worten:** Leuchten zwei Sterne am Himmel gleich hell, dann strahlt der weiter entfernte in Wirklichkeit mehr ab.""")
+> **In Worten:** Gleich hell am Himmel, aber doppelt so weit weg: Der Stern strahlt in Wirklichkeit **viermal** so viel ab.""")
 
 T('Sirius vermessen, ohne vom Sessel aufzustehen', """**Sirius ist der hellste Stern am Nachthimmel.** Drei Dinge hat man gemessen:
 
@@ -244,7 +244,7 @@ T('Sirius vermessen, ohne vom Sessel aufzustehen', """**Sirius ist der hellste S
 > **Stefan-Boltzmann-Gesetz**
 > ~ L = σ · 4 · r² · π · T⁴
 > σ = 5,67 · 10⁻⁸ W/(m²·K⁴)
-> **In Worten:** Je größer und je heißer der Stern, desto mehr strahlt er ab. Doppelter Radius: 4-mal so viel. Doppelt so heiß: **16-mal** so viel.
+> **In Worten:** Doppelter Radius: **viermal** so viel Leuchtkraft. Doppelte Temperatur: **16-mal** so viel.
 
 ~ r² = [[L | 4 · π · σ · T⁴]] [[+]] = [[9,7 · 10²⁷ | 4 · π · 5,67 · 10⁻⁸ · 9900⁴]] [[+]] = 1,42 · 10¹⁸ m²
 ~ r = √(1,42 · 10¹⁸) [[+]] = 1,2 · 10⁹ m
@@ -264,7 +264,7 @@ A('Übung 3: Sterne vermessen', ['ph2-as-abstand-tab', 'as-farbe'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Einheiten | 1 AE = 1,5 · 10¹¹ m; 1 Lj = 9,5 · 10¹⁵ m (Strecke!); 1 pc = 3,26 Lj |
-> | Parallaxe | L = 1/α; je kleiner der Winkel, desto weiter der Stern |
+> | Parallaxe | L = 1/α; halber Winkel, doppelte Entfernung |
 > | Dunkle Linien | Fingerabdruck der Elemente in der Sternatmosphäre |
 > | Doppler | nach Rot: entfernt sich; nach Blau: kommt näher |
 > | Hubble | v = H · R; der Raum dehnt sich aus; Urknall vor 13,8 Mrd. Jahren |

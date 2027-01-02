@@ -52,7 +52,7 @@ Doppelte Frequenz, halbe Wellenlänge. Das Produkt bleibt immer gleich.
 > ~ c = λ · f
 > Im Vakuum sind **alle** elektromagnetischen Wellen gleich schnell:
 > ~ c = 3 · 10⁸ m/s
-> **In Worten:** Je höher die Frequenz, desto kürzer die Welle.
+> **In Worten:** Doppelte Frequenz: halbe Wellenlänge.
 
 **In Glas und Wasser ist Licht langsamer:**
 
@@ -103,7 +103,7 @@ Nein. Ein Elektron nimmt immer nur **ein** Photon auf. Es zählt nicht, wie viel
 > | E | Energie des Photons | [E] = 1 J, oft 1 eV = 1,6 · 10⁻¹⁹ J |
 > | h | Planck’sche Konstante, 6,63 · 10⁻³⁴ | [h] = 1 J · s |
 > | f | Frequenz | [f] = 1 Hz |
-> **In Worten:** Je höher die Frequenz und je kürzer die Wellenlänge, desto mehr Energie hat ein Photon.""")
+> **In Worten:** Doppelte Frequenz: doppelte Energie. Doppelte Wellenlänge: halbe Energie.""")
 
 T('Was Strahlung im Körper macht', """**Drei Stufen der Wirkung.** Wo auf der Skala liegt dein Handy?
 
@@ -141,7 +141,7 @@ Das ist genau das Gelb der alten Straßenlampen.
 > [[Skizze ph-sprung]]
 > ~ ΔE = h · f
 > Umgekehrt kann ein Atom nur Photonen mit genau passender Energie **schlucken** (Absorption).
-> **In Worten:** Je größer der Sprung im Atom, desto höher die Frequenz des Lichts.""")
+> **In Worten:** Doppelter Energieunterschied im Atom: doppelte Frequenz des Lichts.""")
 
 T('Ein Element aus dem Himmel', """**Jedes Element hat sein eigenes Linienmuster.** Wo die hellen Linien des Gases sind, fehlen die Farben, wenn weißes Licht hindurchgeht.
 
@@ -249,7 +249,7 @@ Bei kleinen Winkeln sind sin α und tan α fast gleich:
 > **Doppelspalt und Gitter** (erste helle Stelle neben der Mitte)
 > ~ λ = [[a · b | L]]
 > a Abstand der Spalte, b Abstand von der Mitte, L Abstand zum Schirm. **Alles in Meter!**
-> **In Worten:** Je länger die Welle, desto weiter außen liegt die helle Stelle.
+> **In Worten:** Doppelte Wellenlänge: Die helle Stelle liegt doppelt so weit von der Mitte weg.
 
 [[Klick]]
 
@@ -314,7 +314,7 @@ Doppelte Temperatur, halbe Wellenlänge. Das Produkt ist immer gleich.
 > [[Skizze ph-mb-wien]]
 > ~ λ_max = [[b | T]]
 > mit b = 2,9 · 10⁻³ K·m.
-> **In Worten:** Je heißer der Körper, desto kurzwelliger strahlt er.
+> **In Worten:** Doppelte Temperatur (in Kelvin): Das Maximum liegt bei der halben Wellenlänge.
 
 [[Klick]]
 
@@ -333,7 +333,7 @@ T('Doppelt so heiß, wie viel mehr?', """**Was glaubst du?** Ein Körper wird vo
 > [[Skizze ph-mal16]]
 > ~ P = σ · A · T⁴
 > mit σ = 5,67 · 10⁻⁸ W/(m²·K⁴), A Oberfläche, **T in Kelvin**.
-> **In Worten:** Je größer die Oberfläche und je heißer der Körper, desto mehr strahlt er ab. Die Temperatur zählt dabei am meisten.
+> **In Worten:** Doppelte Oberfläche: doppelte Leistung. Mit der Temperatur wächst die Leistung hoch 4.
 
 2⁴ = 16, also sechzehnmal so stark.
 
@@ -400,7 +400,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Interferenz | kohärentes Licht: Gangunterschied λ hell, ½ λ dunkel |
 > | Gitter | λ = a · b / L, rot weiter außen als blau |
 > | Polarisation | nur bei Transversalwellen, gekreuzte Filter dunkel, LCD |
-> | Wien | λ_max = b / T: je heißer, desto kurzwelliger |
+> | Wien | λ_max = b / T: doppelte Temperatur, halbe Wellenlänge |
 > | Stefan-Boltzmann | P = σ · A · T⁴: doppelte Temperatur, 16-fache Leistung |
 > | Treibhaus | Sonnenlicht hinein, Infrarot teilweise zurück: +15 °C statt −18 °C |
 

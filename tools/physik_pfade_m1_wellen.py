@@ -97,7 +97,7 @@ T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die
 > | f | Frequenz | [f] = 1/s = 1 Hz |
 > | c | Ausbreitungsgeschwindigkeit | [c] = 1 m/s |
 > c hängt nur vom **Medium** ab.
-> **In Worten:** Je höher die Frequenz, desto kürzer die Wellenlänge (im selben Medium).
+> **In Worten:** Doppelte Frequenz: halbe Wellenlänge (im selben Medium).
 
 [[Klick]]
 
@@ -202,7 +202,7 @@ T('Eigenfrequenzen einer Saite', """**Welche Töne kann eine Saite spielen?** Nu
 > **Saite, an beiden Enden fest:**
 > ~ f = n · [[c | 2 · L]]
 > n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.
-> **In Worten:** Je kürzer die Saite und je schneller die Welle darauf läuft, desto höher der Ton.
+> **In Worten:** Halbe Länge: doppelte Frequenz. Doppelte Geschwindigkeit der Welle: auch doppelte Frequenz.
 
 [[Klick]]
 
@@ -402,7 +402,7 @@ Die 400 Berge haben also nur 340 m − 40 m = 300 m Platz.
 > | kommt näher | f = f₀ · [[c | c − v]] |
 > | entfernt sich | f = f₀ · [[c | c + v]] |
 > f₀ ist die Frequenz der Hupe, c die Schallgeschwindigkeit, v die Geschwindigkeit der Quelle.
-> **In Worten:** Kommt die Quelle näher, klingt der Ton höher. Entfernt sie sich, klingt er tiefer. Je schneller, desto deutlicher.
+> **In Worten:** Kommt die Quelle näher, klingt der Ton höher. Entfernt sie sich, klingt er tiefer.
 
 [[Klick]]
 

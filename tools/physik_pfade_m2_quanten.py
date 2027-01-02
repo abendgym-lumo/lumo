@@ -68,7 +68,7 @@ Das ist die violette Linie.
 > **Energie des Photons beim Quantensprung**
 > ~ ΔE = h · f = [[h · c | λ]]
 > h = 6,63 · 10⁻³⁴ J·s ist das **Planck’sche Wirkungsquantum**.
-> **In Worten:** Je größer der Sprung, desto kürzer die Wellenlänge. Große Sprünge geben blaues Licht und UV, kleine rotes Licht und Infrarot.
+> **In Worten:** Doppelter Energiesprung: halbe Wellenlänge. Große Sprünge geben blaues Licht und UV, kleine rotes Licht und Infrarot.
 
 [[Klick]]
 
@@ -354,7 +354,7 @@ Das ist ungefähr so groß wie ein Atom. Als Gitter taugt also ein Kristall!
 > **De-Broglie-Wellenlänge**
 > [[Skizze ph-broglie]]
 > ~ λ = [[h | p]] = [[h | m · v]]
-> **In Worten:** Je schwerer und je schneller ein Teilchen, desto **kürzer** seine Wellenlänge.
+> **In Worten:** Doppelte Masse oder doppelte Geschwindigkeit: **halbe** Wellenlänge.
 
 [[Klick]]
 
@@ -408,7 +408,7 @@ Halber Platz, doppelte Unruhe.
 
 > **Unbestimmtheitsrelation (Heisenberg 1927)**
 > ~ Δx · Δp ≥ [[h | 4 · π]]
-> **In Worten:** Je genauer der **Ort** festliegt, desto unbestimmter ist der **Impuls**.
+> **In Worten:** Liegt der **Ort** doppelt so genau fest, dann verdoppelt sich die kleinste mögliche Unbestimmtheit des **Impulses**.
 > Das liegt nicht am Messgerät, sondern an der Natur.
 
 [[Klick]]

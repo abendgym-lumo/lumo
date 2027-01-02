@@ -38,7 +38,7 @@ Der leichtere, schnellere Spieler trifft härter.
 > | m | Masse | [m] = 1 kg |
 > | v | Geschwindigkeit | [v] = 1 m/s |
 > Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus.
-> **In Worten:** Je schwerer und je schneller ein Körper ist, desto größer sein Impuls.""")
+> **In Worten:** Doppelte Masse oder doppelte Geschwindigkeit: doppelter Impuls.""")
 
 T('Stoß am Airhockeytisch', """**Scheibe 1 (200 g) gleitet mit 3 m/s auf die ruhende Scheibe 2 (100 g). Wie schnell sind beide nach dem Stoß?** Was glaubst du?
 
@@ -190,7 +190,7 @@ Die Masse bleibt gleich. Darum ist m · Δv genau die Änderung von p = m · v, 
 > | Δt | Dauer des Stoßes | [Δt] = 1 s |
 > | Δp | Impulsänderung | [Δp] = 1 N · s = 1 kg · m/s |
 > Im F-t-Diagramm ist das die Fläche unter der Linie. Ist Δp vorgegeben wie beim Airbag: längere Zeit, kleinere Kraft.
-> **In Worten:** Je größer die Kraft und je länger sie wirkt, desto stärker ändert sich der Impuls.
+> **In Worten:** Doppelte Kraft oder doppelt so lange Wirkung: doppelte Impulsänderung.
 
 [[Klick]]
 
@@ -258,7 +258,7 @@ Doppelter Radius, doppelte Geschwindigkeit.
 > | 2 · r · π | Kreisumfang: Weg einer Runde | [U] = 1 m |
 > | r | Radius | [r] = 1 m |
 > | T | Umlaufdauer (eine Runde) | [T] = 1 s |
-> **In Worten:** Je größer der Kreis und je kürzer die Umlaufdauer, desto größer die Geschwindigkeit.""")
+> **In Worten:** Doppelter Radius: doppelte Geschwindigkeit. Halbe Umlaufdauer: auch doppelte Geschwindigkeit.""")
 
 T('Wie schnell dreht es sich?', """**Beide sitzen auf demselben Karussell. Was ist bei Tom und Mia gleich?**
 
@@ -318,7 +318,7 @@ Auch eine Richtungsänderung ist eine Beschleunigung, und dafür braucht es eine
 > **Zentripetalkraft:** Jede Kreisbewegung braucht eine Kraft zur Mitte.
 > [[Skizze ph-mb-kreis]]
 > ~ F_Z = [[m · v² | r]] = m · r · ω²
-> **In Worten:** Je schwerer, je schneller und je enger die Kurve, desto mehr Kraft braucht es zur Mitte.
+> **In Worten:** Doppelte Masse oder halber Radius: doppelte Kraft. Mit der Geschwindigkeit wächst die Kraft **quadratisch**.
 
 [[Klick]]
 
@@ -362,13 +362,14 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 
 [[Klick]]
 
-> **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.
+> **Trägheitsmoment J:** Es zählt, wie viel Masse wie weit außen sitzt.
 > ~ J = m₁ · r₁² + m₂ · r₂² + …
 > | Zeichen | Bedeutung | Einheit |
 > | J | Trägheitsmoment | [J] = 1 kg · m² |
 > | m₁, m₂ | Massen der Teile | [m] = 1 kg |
 > | r₁, r₂ | Abstände von der Achse | [r] = 1 m |
 > Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.
+> **In Worten:** Doppelte Masse: doppeltes J. Doppelter Abstand von der Achse: **vierfaches** J.
 
 [[Klick]]
 
@@ -385,7 +386,7 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 > **Drehimpulserhaltung:** Dreht niemand von außen an, dann bleibt L gleich:
 > ~ J · ω = J′ · ω′
 > Kleineres Trägheitsmoment, schnellere Drehung.
-> **In Worten:** Je größer das Trägheitsmoment und je schneller die Drehung, desto größer der Drehimpuls.
+> **In Worten:** Doppeltes Trägheitsmoment oder doppeltes ω: doppelter Drehimpuls.
 
 [[Klick]]
 
@@ -430,7 +431,7 @@ Der **Vollzylinder** gewinnt.
 > **Rotationsenergie:**
 > ~ E_rot = [[J · ω² | 2]]
 > Wie E_kin = [[m · v² | 2]], nur mit J statt m und ω statt v.
-> **In Worten:** Je größer das Trägheitsmoment und je schneller die Drehung, desto mehr Energie. Doppeltes ω: vierfache Energie.""")
+> **In Worten:** Doppeltes Trägheitsmoment: doppelte Energie. Doppeltes ω: **vierfache** Energie.""")
 
 A('Übung 2: Drehimpuls', ['ph1-ro-hantel-mc', 'ph1-ro-sessel-tab'])
 

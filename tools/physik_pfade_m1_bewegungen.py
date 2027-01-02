@@ -426,7 +426,7 @@ Das ist genau Mias Geschwindigkeit.
 
 > **Im Weg-Zeit-Diagramm ist die Steigung die Geschwindigkeit.**
 > ~ v = [[Δs | Δt]]
-> **In Worten:** Je steiler die Linie, desto größer die Geschwindigkeit.""")
+> **In Worten:** Doppelte Steigung: doppelte Geschwindigkeit.""")
 
 T('Was zeigt Mias Tacho?', """**Mia fährt noch einmal, immer mit 5 m/s.** Wie sieht jetzt das Geschwindigkeit-Zeit-Diagramm aus? Achte auf die Fläche unter der blauen Linie.
 
@@ -454,7 +454,7 @@ So weit ist Mia in 10 s gefahren: Die Fläche unter der Linie ist der **Weg**.
 > | Weg-Zeit-Diagramm | Geschwindigkeit-Zeit-Diagramm |
 > | [[Skizze ph-mb-st1]] | [[Skizze ph-mb-vt1]] |
 > | Gerade, **Steigung = Geschwindigkeit** | waagrechte Linie, **Fläche = Weg** |
-> **In Worten:** Je schneller und je länger du unterwegs bist, desto weiter kommst du.""")
+> **In Worten:** Doppelte Zeit oder doppelte Geschwindigkeit: doppelter Weg.""")
 
 A('Übung 1: Geschwindigkeit', ['ph1-bw-botin-tab', 'g-kmh'])
 
@@ -519,7 +519,7 @@ In jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**
 > | Δv | Änderung von v | [Δv] = 1 m/s |
 > | Δt | Zeit dafür | [Δt] = 1 s |
 > Beim Bremsen ist Δv negativ (Verzögerung).
-> **In Worten:** Je rascher sich v ändert, desto größer ist a.""")
+> **In Worten:** Gleiche Änderung von v in der halben Zeit: doppelte Beschleunigung.""")
 
 T('Wie weit kommt Tom?', """**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?
 

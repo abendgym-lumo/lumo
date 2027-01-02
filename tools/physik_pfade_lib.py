@@ -6,7 +6,7 @@ import re
 
 # Weiche Trennstellen für lange Wörter in Tabellen (sonst sind die Tabellen am Handy breiter als der Bildschirm)
 _TRENN = """
-Stern|schnuppe Knautsch|zone Dreh|moment Strom|stärke Träg|heits|moment Gegen|über Schwingungs|dauer Impuls|änderung Feder|konstante Bogen|sekunden Gravita|tions|konstante Ablenk|magnete Alltags|kräfte Alpha|zerfall Anfangs|masse Anregungs|frequenz Astro|nomische Auslen|kungen Bahn|geschwin|digkeit Beleuch|tungs|stärke
+Fall|beschleu|nigung Stern|schnuppe Knautsch|zone Dreh|moment Strom|stärke Träg|heits|moment Gegen|über Schwingungs|dauer Impuls|änderung Feder|konstante Bogen|sekunden Gravita|tions|konstante Ablenk|magnete Alltags|kräfte Alpha|zerfall Anfangs|masse Anregungs|frequenz Astro|nomische Auslen|kungen Bahn|geschwin|digkeit Beleuch|tungs|stärke
 Anziehungs|kraft Beschleu|niger Beschleu|nigung Bewegungs|energie Bezugs|system Blitz|ableiter Coulomb|kraft Dauer|magneten Dielek|trikum Donau|kraftwerk Doppel|sterne
 Dreh|impuls|erhaltung Druck|unterschied Dämme|rungs|schalter Eigen|frequenz Elektro|motor Elektron|volt Elementar|ladung Elementar|magnete
 End|geschwin|digkeit Energie|differenz Energie|erhaltung Energie|formen Energie|lücke Energie|niveau Ereignis|horizont Fern|bedienung Finger|abdruck

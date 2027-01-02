@@ -49,7 +49,7 @@ Hundert Milliarden, und trotzdem nur ein winziger Teil aller Elektronen im Linea
 > | Ladungserhaltung | Ladung kann man trennen und ausgleichen, nie erzeugen |
 > | gleiche Vorzeichen | stoßen einander ab |
 > | verschiedene Vorzeichen | ziehen einander an |
-> **In Worten:** Je mehr Elektronen zu viel oder zu wenig, desto größer die Ladung.
+> **In Worten:** Ladung gibt es nur in ganzen Portionen e. Doppelt so viele Portionen: doppelte Ladung.
 
 [[Klick]]
 
@@ -135,7 +135,7 @@ Doppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**. Das ken
 > | r | Abstand der Mittelpunkte | [r] = 1 m |
 > | k | Konstante, 9 · 10⁹ | [k] = 1 N · m²/C² |
 > Beide Körper spüren die gleiche Kraft.
-> **In Worten:** Je größer die Ladungen und je kleiner der Abstand, desto stärker die Kraft. Doppelter Abstand: nur ein Viertel.""")
+> **In Worten:** Doppelte Ladung: doppelte Kraft. Doppelter Abstand: nur ein **Viertel** der Kraft.""")
 
 T('Coulomb gegen Newton', """**Zwei Elektronen stoßen einander elektrisch ab, und sie ziehen einander durch ihre Masse an. Wer gewinnt?** Was glaubst du?
 
@@ -226,7 +226,7 @@ T('Wie stark ist das Feld?', """**Ein Staubkorn mit 2 nC spürt im Feld eine Kra
 > | E | elektrische Feldstärke | [E] = 1 N/C |
 > | F | Kraft | [F] = 1 N |
 > | Q | Ladung | [Q] = 1 C |
-> **In Worten:** Je stärker das Feld und je größer die Ladung, desto größer die Kraft.
+> **In Worten:** Doppeltes Feld oder doppelte Ladung: doppelte Kraft.
 
 Dasselbe kennst du von der Schwerkraft: Rund 10 N/kg ist die Kraft pro Kilogramm.
 
@@ -273,7 +273,7 @@ Der Teil E · d heißt **Spannung** U. Dann bleibt:
 > | W | Arbeit | [W] = 1 J |
 > | E | Feldstärke | [E] = 1 V/m = 1 N/C |
 > | d | Abstand der Platten | [d] = 1 m |
-> **In Worten:** Je stärker das Feld und je länger der Weg entlang der Feldlinien, desto größer die Spannung.
+> **In Worten:** Doppeltes Feld oder doppelter Weg entlang der Feldlinien: doppelte Spannung.
 > Alle Punkte mit gleicher Spannung bilden eine **Äquipotentialfläche**, wie eine Höhenschichtlinie im Gebirge.
 
 [[Klick]]
@@ -297,7 +297,7 @@ Beide haben gleich viel, denn beide tragen eine Elementarladung.
 
 > **Elektronvolt:** Energie, die ein Teilchen mit einer Elementarladung bei 1 V gewinnt.
 > ~ 1 eV = 1,6 · 10⁻¹⁹ J
-> **In Worten:** Je größer die Spannung, desto mehr Energie bekommt das Teilchen: 1000 V geben einem Elektron 1000 eV.
+> **In Worten:** Doppelte Spannung: doppelte Energie. 1000 V geben einem Elektron 1000 eV.
 
 [[Klick]]
 
@@ -353,7 +353,7 @@ T('Der Kondensator', """**Ein Blitzgerät lädt sekundenlang auf und gibt alles 
 > | C | Kapazität | [C] = 1 C/V = 1 F (Farad) |
 > | Q | Ladung | [Q] = 1 C (Coulomb) |
 > | U | Spannung | [U] = 1 V |
-> **In Worten:** Je größer die Kapazität und je höher die Spannung, desto mehr Ladung.
+> **In Worten:** Doppelte Kapazität oder doppelte Spannung: doppelte Ladung.
 
 [[Klick]]
 

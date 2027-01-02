@@ -127,7 +127,7 @@ Doppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.
 > | I | Stromstärke | [I] = 1 A |
 > | r | Abstand vom Draht | [r] = 1 m |
 > [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A
-> **In Worten:** Je stärker der Strom und je näher am Draht, desto stärker das Feld.
+> **In Worten:** Doppelter Strom: doppeltes Feld. Doppelter Abstand: halbes Feld.
 
 [[Klick]]
 
@@ -162,7 +162,7 @@ T('Der Kran am Schrottplatz', """**Eine Spule mit 1000 Windungen, 20 cm lang, 2 
 > **Magnetfeld einer langen Spule:**
 > ~ B = μᵣ · μ₀ · I · [[N | l]]
 > μᵣ sagt, wievielmal so stark der Kern das Feld macht: Luft 1, Eisen ab 100. Bei etwa 2 T sind alle Elementarmagnete ausgerichtet, mehr geht kaum.
-> **In Worten:** Je stärker der Strom und je dichter die Windungen liegen, desto stärker das Feld.
+> **In Worten:** Doppelter Strom oder doppelt so viele Windungen auf gleicher Länge: doppeltes Feld.
 
 [[Klick]]
 
@@ -207,7 +207,7 @@ Mit vielen Windungen reicht das für den Berg.
 > | I | Stromstärke | [I] = 1 A |
 > | l | Länge des Drahts im Feld | [l] = 1 m |
 > Sie steht quer zum Strom **und** quer zum Feld. Läuft der Draht entlang der Feldlinien, ist sie null.
-> **In Worten:** Je stärker das Feld, je größer der Strom und je länger der Draht im Feld, desto größer die Kraft.
+> **In Worten:** Doppeltes Feld, doppelter Strom oder doppelte Länge im Feld: jedes Mal die doppelte Kraft.
 
 [[Klick]]
 
@@ -245,7 +245,7 @@ Die Lorentzkraft ist hier die Zentripetalkraft:
 > **Lorentzkraft auf ein Teilchen** quer zum Feld:
 > ~ F = Q · v · B
 > ~ r = [[m · v | Q · B]]
-> **In Worten:** Je schneller das Teilchen, desto größer die Kraft und desto weiter der Kreis. Je stärker das Feld, desto enger der Kreis.
+> **In Worten:** Doppelte Geschwindigkeit: doppelte Kraft und doppelter Radius. Doppeltes Feld: halber Radius.
 
 [[Klick]]
 
@@ -362,7 +362,7 @@ Die Lorentzkraft schiebt die Elektronen an ein Ende. Dort ist Minus, am anderen 
 
 > **Bewegter Leiter** quer zum Feld:
 > ~ U = B · l · v
-> **In Worten:** Je stärker das Feld, je länger der Leiter und je schneller er sich bewegt, desto größer die Spannung.
+> **In Worten:** Doppeltes Feld, doppelte Länge oder doppelte Geschwindigkeit: jedes Mal die doppelte Spannung.
 
 [[Klick]]
 
@@ -403,7 +403,7 @@ Zähle die Feldlinien, die durch die Spule gehen. Diese Zahl nennt man den **mag
 > | ΔΦ | Änderung des magnetischen Flusses | [ΔΦ] = 1 V · s = 1 Wb (Weber) |
 > | Δt | dafür gebrauchte Zeit | [Δt] = 1 s |
 > Das Minus steht für die Richtung. Mehr dazu im nächsten Schritt.
-> **In Worten:** Je schneller sich der Fluss ändert und je mehr Windungen, desto größer die Spannung.""")
+> **In Worten:** Gleiche Änderung des Flusses in der halben Zeit: doppelte Spannung. Doppelt so viele Windungen: auch doppelte Spannung.""")
 
 T('Bremsen ohne Berührung', """**Ein Magnet fällt durch ein Plastikrohr und einer durch ein Kupferrohr. Kupfer ist nicht magnetisch. Welcher ist zuerst unten?** Was glaubst du?
 

@@ -79,7 +79,7 @@ Langsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort
 > | Q | Ladung | [Q] = 1 C (Coulomb) |
 > | t | Zeit | [t] = 1 s |
 > Bei 1 A fließen in jeder Sekunde rund 6 · 10¹⁸ Elektronen vorbei.
-> **In Worten:** Je mehr Ladung in einer Sekunde vorbeifließt, desto größer die Stromstärke.
+> **In Worten:** Doppelte Ladung in derselben Zeit: doppelte Stromstärke.
 
 [[Klick]]
 
@@ -120,7 +120,7 @@ Es kommt immer dasselbe heraus: der **Widerstand**.
 > | U | Spannung | [U] = 1 V (Volt) |
 > | I | Stromstärke | [I] = 1 A |
 > Es gilt für viele Leiter, solange sich die Temperatur nicht ändert.
-> **In Worten:** Je größer die Spannung, desto mehr Strom fließt. Je größer der Widerstand, desto weniger.""")
+> **In Worten:** Doppelte Spannung: doppelter Strom. Doppelter Widerstand: halber Strom.""")
 
 T('Kennlinien', """**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**
 
@@ -188,7 +188,7 @@ Langer Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.
 > | l | Länge | [l] = 1 m |
 > | A | Querschnitt | [A] = 1 mm² |
 > | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | [ρ] = 1 Ω · mm²/m |
-> **In Worten:** Je länger und je dünner der Draht, desto größer sein Widerstand.
+> **In Worten:** Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.
 
 [[Klick]]
 
@@ -361,7 +361,7 @@ Bei 30 Cent pro kWh:
 > ~ E = P · t
 > Im Diagramm ist sie die Fläche. Im Haushalt misst man sie in **Kilowattstunden**:
 > ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J
-> **In Worten:** Je größer die Leistung und je länger das Gerät läuft, desto mehr Energie.
+> **In Worten:** Doppelte Leistung oder doppelte Zeit: doppelte Energie.
 
 [[Klick]]
 
@@ -379,7 +379,7 @@ Jedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Lei
 > | P | Leistung | [P] = 1 V · A = 1 W (Watt) |
 > | U | Spannung | [U] = 1 V |
 > | I | Stromstärke | [I] = 1 A |
-> **In Worten:** Je größer Spannung und Stromstärke, desto größer die Leistung.
+> **In Worten:** Doppelter Strom bei gleicher Spannung: doppelte Leistung.
 
 [[Klick]]
 

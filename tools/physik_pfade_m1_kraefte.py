@@ -74,7 +74,7 @@ Das ist jedes Mal genau die Kraft.
 > | F | Kraft | [F] = 1 kg · m/s² = 1 N (Newton) |
 > | m | Masse | [m] = 1 kg |
 > | a | Beschleunigung | [a] = 1 m/s² |
-> **In Worten:** Je mehr Kraft, desto mehr Beschleunigung. Je mehr Masse, desto weniger.
+> **In Worten:** Doppelte Kraft: doppelte Beschleunigung. Doppelte Masse: halbe Beschleunigung.
 
 1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).""")
 
@@ -276,7 +276,7 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 > | m | Masse | [m] = 1 kg |
 > | g | Ortsfaktor | [g] = 1 N/kg = 1 m/s² |
 > g ist dieselbe Zahl wie die Fallbeschleunigung.
-> **In Worten:** Je mehr Masse und je größer der Ortsfaktor, desto größer die Gewichtskraft.""")
+> **In Worten:** Doppelte Masse oder doppelter Ortsfaktor: doppelte Gewichtskraft.""")
 
 T('Ist g überall auf der Erde gleich?', """**Am Nordpol oder am Äquator: Wo ist 1 kg ein bisschen schwerer?** Was glaubst du?
 
@@ -347,7 +347,7 @@ Steiler, denn für jeden Meter braucht man mehr Kraft. **Die Steigung der Gerade
 > | k | Federkonstante = Steigung der Geraden | [k] = 1 N/m |
 > | x | Verlängerung (Dehnung) | [x] = 1 m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
-> **In Worten:** Je härter die Feder und je weiter sie gedehnt ist, desto größer die Kraft.
+> **In Worten:** Doppelte Dehnung: doppelte Kraft. Doppelte Federkonstante: auch doppelte Kraft.
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
 
@@ -414,7 +414,7 @@ Mit 200 N rutscht die Kiste gleichförmig weiter.
 > | F_R | Reibungskraft | [F_R] = 1 N |
 > | μ | Reibungszahl, je nach Oberflächen | ohne Einheit |
 > | F_N | Normalkraft: wie fest es aufdrückt | [F_N] = 1 N |
-> **In Worten:** Je größer die Reibungszahl und je fester es aufdrückt, desto größer die Reibung.
+> **In Worten:** Doppelte Reibungszahl oder doppelte Normalkraft: doppelte Reibungskraft.
 > **Drei Arten:**
 > | Haftreibung | Gleitreibung | Rollreibung |
 > | nichts rutscht | es rutscht | es rollt |
