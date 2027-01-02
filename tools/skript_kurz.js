@@ -327,6 +327,7 @@ const SK_FOTO = {
   halfpipe: { k: ['▶ Losrollen'], neben: true, t: 'Ohne Reibung: Tom ist wieder genau 3,2 m hoch. Im Diagramm wechseln Lageenergie (grün) und Bewegungsenergie (blau), die Summe ist immer 1600 J.' },
   halfpipereib: { k: ['▶ Losrollen'], neben: true, t: 'Mit Reibung: Tom kommt nur noch 1,7 m hoch. Die Wärme (rot) wird immer mehr, die Summe bleibt 1600 J.' },
   trampolinhupf: { k: ['▶ Springen'], neben: true, t: 'Ganz oben hat Mia nur Lageenergie. In der App siehst du, wie daraus Bewegung und dann Spannung im Tuch wird.' },
+  arbeitflaeche: { k: ['▶ Los'], neben: true, t: 'Gleiche F-Achse, verschiedene s-Achsen (5 m und 0,4 m). Die grüne Fläche ist die Arbeit: links ein Rechteck, rechts ein halbes, weil die Federkraft bei 0 beginnt.' },
   kistenzug: { k: ['▶ Hinaufziehen'], neben: true, t: 'Beide haben 1200 J Arbeit verrichtet. Tom war nach 4 s fertig, Mia nach 8 s: Toms Linie ist doppelt so steil.' },
   marsschleife: { k: ['▶ Losfliegen'], neben: true, t: 'Zwischen 2 und 4 überholt die Erde innen. Genau da läuft der Mars am Himmel (oben) scheinbar zurück.' },
   keplerflaechen: { k: ['▶ Losfliegen'], neben: true, t: 'Acht halbe Jahre, acht gleich große Flächen: nah an der Sonne kurz und breit, weit weg lang und schmal.' },

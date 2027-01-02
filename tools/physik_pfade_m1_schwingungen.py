@@ -54,8 +54,8 @@ In jeder Sekunde schafft sie ein Viertel Hin und Her.
 > **Frequenz:**
 > ~ f = [[1 | T]]
 > | Zeichen | Bedeutung | Einheit |
-> | f | Frequenz: Schwingungen pro Sekunde | 1/s = 1 Hz (Hertz) |
-> | T | Schwingungsdauer | s |
+> | f | Frequenz: Schwingungen pro Sekunde | [f] = 1/s = 1 Hz (Hertz) |
+> | T | Schwingungsdauer | [T] = 1 s |
 
 [[Klick]]
 

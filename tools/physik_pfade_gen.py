@@ -128,10 +128,38 @@ Sobald sich die grünen Bereiche nicht mehr überschneiden (ab etwa 2 · 10⁻¹
 > | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |
 > | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |
 > | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |
-> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |
-> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |
+""")
 
-Die schwache Wechselwirkung lernst du im [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen.""")
+T('Die vier Grundkräfte', """**Seilziehen, Kühlschrankmagnet, Fahrradbremse, Sprungfeder, Regentropfen: Wie viele verschiedene Kräfte gibt es in der Natur?** Was glaubst du?
+
+[[Klick]]
+
+Nur **vier**. Zwei kennst du aus dem Alltag, zwei wirken nur auf winzigen Entfernungen im Atomkern.
+
+> **Die vier Grundkräfte:**
+> | Grundkraft | Reichweite | zuständig für |
+> | Gravitation | [[+]] unbegrenzt | [[+]] Gewicht, Planeten, Gezeiten |
+> | elektromagnetische Kraft | [[+]] unbegrenzt | [[+]] Atome, Chemie, Licht, Magnete |
+> | starke Kraft (Kernkraft) | [[+]] nur bis zum Nachbarn im Kern | [[+]] Zusammenhalt des Atomkerns |
+> | schwache Kraft | [[+]] noch kürzer | [[+]] β-Zerfall, Fusion in der Sonne |
+
+[[Klick]]
+
+**Wohin gehören Seilziehen, Bremse und Sprungfeder?**
+
+[[Klick]]
+
+Zur **elektromagnetischen Kraft**. Wenn du etwas berührst, ziehst oder drückst, wirken Kräfte zwischen den Elektronenhüllen der Atome. Vom Regentropfen bleibt nur sein Gewicht: Gravitation.
+
+[[Klick]]
+
+**Zwei Protonen stoßen einander elektrisch rund 10³⁶-mal so stark ab, wie sie einander durch die Gravitation anziehen. Warum spüren wir trotzdem vor allem die Gravitation?**
+
+[[Klick]]
+
+Weil sich Plus und Minus fast überall ausgleichen. Massen gleichen sich nie aus, und die Erde hat sehr viel davon.
+
+Die schwache Kraft (auch: schwache Wechselwirkung) lernst du im [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen.""")
 
 T('Welche Kerne sind stabil?', """[[Grafik 1]]
 
@@ -150,7 +178,7 @@ Je mehr Protonen ein Kern hat, desto stärker stoßen sie einander ab. Neutronen
 > Ab 83 Protonen ist **kein Kern mehr stabil**, alle sind radioaktiv (zum Beispiel Uran).
 > Kerne mit zu vielen oder zu wenigen Neutronen sind radioaktiv.""", [g_nuklid])
 
-A('Übung 2: Kräfte und stabile Kerne', ['kp-kraefte-zuord', 'kp-kernkraft-mc', 'kp-neutronen-mc', 'kp-stabil-luecke'])
+A('Übung 2: Kräfte und stabile Kerne', ['ph2-kp-grundkraefte-zuord', 'kp-kernkraft-mc', 'kp-neutronen-mc', 'kp-stabil-luecke'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Rutherford | Streuversuch mit α-Teilchen und Goldfolie: Das Atom ist fast leer, in der Mitte sitzt ein winziger Kern. |
@@ -158,6 +186,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Z, N, A | Protonenzahl, Neutronenzahl, Massenzahl A = Z + N |
 > | Isotope | gleiches Element (gleich viele Protonen), verschieden viele Neutronen |
 > | Kernkraft | sehr stark, aber nur bis zum Nachbarn; hält den Kern gegen die Abstoßung der Protonen zusammen |
+> | vier Grundkräfte | Gravitation, elektromagnetische, starke und schwache Kraft |
 > | stabile Kerne | nur rund 250; schwere Kerne brauchen mehr Neutronen; ab 83 Protonen alle radioaktiv |
 
 **Wie geht es weiter?** Ein Atomkern wiegt weniger als seine einzelnen Teile. Wohin die Masse verschwindet und warum man damit Energie gewinnen kann, erfährst du im [[Lernpfad: Bindungsenergie und Massendefekt]].""")
@@ -691,8 +720,8 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 **Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre.""")
 
 v = [
- {'id': 'v-ph2-atomkern', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
-  'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
+ {'id': 'v-ph2-atomkern', 'm': 2, 'v': 5, 'neu': 'Fassung 5: Neuer Schritt „Die vier Grundkräfte“ (bisher in Modul 1). Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
+  'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft, die vier Grundkräfte und welche Kerne stabil sind. Mit drei Animationen. Etwa 40 Minuten.',
   'schritte': atomkern},
  {'id': 'v-ph2-bindung', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',

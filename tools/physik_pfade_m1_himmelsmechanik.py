@@ -194,10 +194,10 @@ Doppelter Abstand: 2² = 4, also ein **Viertel**. Dreifacher Abstand: 3² = 9, a
 > [[Skizze ph-gravi]]
 > ~ F = G · [[M · m | r²]]
 > | Zeichen | Bedeutung | Einheit |
-> | F | Anziehungskraft | N |
-> | M, m | die beiden Massen | kg |
-> | r | Abstand der Mittelpunkte | m |
-> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ | N · m²/kg² |
+> | F | Anziehungskraft | [F] = 1 N |
+> | M, m | die beiden Massen | [m] = 1 kg |
+> | r | Abstand der Mittelpunkte | [r] = 1 m |
+> | G | Gravitationskonstante, 6,67 · 10⁻¹¹ | [G] = 1 N · m²/kg² |
 > Beide Körper spüren **gleich viel** Kraft. Auch der Apfel zieht an der Erde.""")
 
 T('Cavendish wiegt die Erde', """**G ist winzig. Zwei Personen in 1 m Abstand ziehen einander nur mit 0,000 000 3 N an. Wie kann man so etwas messen?**

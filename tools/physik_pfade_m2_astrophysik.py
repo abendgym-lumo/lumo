@@ -58,8 +58,8 @@ Halber Winkel, doppelte Entfernung.
 > [[Skizze ph-parallaxe]]
 > ~ L = [[1 | α]]
 > | Zeichen | Bedeutung | Einheit |
-> | L | Entfernung | pc (Parsec) |
-> | α | Parallaxe | ″ (Bogensekunden) |
+> | L | Entfernung | [L] = 1 pc (Parsec) |
+> | α | Parallaxe | [α] = 1″ (Bogensekunde) |
 
 [[Klick]]
 
@@ -210,9 +210,9 @@ In einer Sekunde ist das mehr Energie, als die ganze Menschheit in 500 000 Jahre
 > [[Skizze ph-leuchtkraft]]
 > ~ L = 4 · R² · π · E
 > | Zeichen | Bedeutung | Einheit |
-> | L | Leuchtkraft: gesamte Leistung des Sterns | W |
-> | E | Beleuchtungsstärke: kommt bei uns auf 1 m² an | W/m² |
-> | R | Abstand vom Stern | m |""")
+> | L | Leuchtkraft: gesamte Leistung des Sterns | [L] = 1 W |
+> | E | Beleuchtungsstärke: kommt bei uns auf 1 m² an | [E] = 1 W/m² |
+> | R | Abstand vom Stern | [R] = 1 m |""")
 
 T('Sirius vermessen, ohne vom Sessel aufzustehen', """**Sirius ist der hellste Stern am Nachthimmel.** Drei Dinge hat man gemessen:
 

@@ -88,6 +88,9 @@
  fb:['','Niedrig ist gut, aber liegend überbrückt man einen großen Spannungsunterschied im Boden.','Einzelne hohe Bäume sind Einschlagspunkte (Spitzenwirkung), daneben ist die Schrittspannung am größten.','In Österreich sterben jedes Jahr Menschen durch Blitzschlag, meist im Freien.'],
  hint:'Schrittspannung.',lsg:'Hocke mit geschlossenen Füßen: klein und kaum Spannung zwischen den Füßen. Auto oder Gebäude sind besser (Faraday-Käfig, Blitzableiter).'},
 /* Paket Feld */
+{id:'ph2-pk-es-klammer-zuord',typ:'zuord',m:2,th:'Elektrostatik',ti:'Formelzeichen oder Einheit?',text:'Eckige Klammern heißen „Einheit von“. Ordne zu. C ist die Kapazität, F die Kraft, Q die Ladung, W die Arbeit.',
+ paare:[['[C]','1 F (Farad)'],['[F]','1 N (Newton)'],['[Q]','1 C (Coulomb)'],['[W]','1 J (Joule)']],extra:['1 W (Watt)'],
+ hint:'In der Klammer steht das Formelzeichen, nicht die Einheit.',lsg:'[C] = 1 F, [F] = 1 N, [Q] = 1 C, [W] = 1 J. Derselbe Buchstabe kann Formelzeichen und Einheit sein: C ist die Kapazität oder das Coulomb, F die Kraft oder das Farad.'},
 {id:'ph2-pk-es-feldstaerke',m:2,th:'Elektrostatik',ti:'Feldstärke bestimmen',text:'Auf eine Probeladung von {Q} nC wirkt die Kraft {F} µN. Wie groß ist die Feldstärke?',vars:{Q:{w:[2,4]},F:{w:[60,20]}},f:'F*10^(-6)/(Q*10^(-9))',u:'V/m',tol:0.02,
  hint:'E = F / Q; µN = 10⁻⁶ N, nC = 10⁻⁹ C.',lsg:'E = {F} · 10⁻⁶ : ({Q} · 10⁻⁹) = {=ERG} V/m.',err:[['F/Q','Vorsilben: µN = 10⁻⁶ N, nC = 10⁻⁹ C, Faktor 1000.'],['Q*10^(-9)/(F*10^(-6))','E = F / Q, nicht Q / F.']]},
 {id:'ph2-pk-es-platten-tab',typ:'tabelle',m:2,th:'Elektrostatik',ti:'Plattenkondensator',text:'Zwei Platten im Abstand d = 2 cm liegen an U = 1000 V.',
@@ -728,3 +731,7 @@
  opts:['Physik im Wortsinn: Kohlenstoff, Sauerstoff, Calcium und Eisen in unserem Körper entstanden durch Fusion in Sternen und wurden bei Supernovae ins All verteilt. Nur Wasserstoff stammt direkt aus dem Urknall.','Nur Poesie: Alle Elemente entstanden auf der Erde.','Nur das Gold stammt aus Sternen, der Rest aus dem Urknall.','Alle Elemente entstanden beim Urknall in heutiger Menge.'],
  fb:['','Auf der Erde entstehen keine neuen Elemente (außer in Reaktoren und Beschleunigern).','Alles schwerer als Helium stammt aus Sternen; Gold und Uran aus Supernovae und Neutronenstern-Kollisionen.','Der Urknall lieferte fast nur Wasserstoff und Helium.'],
  hint:'Woher kommt der Kohlenstoff?',lsg:'Physik: Die Atome unseres Körpers waren einmal in einem Stern, der vor der Sonne gelebt hat und gestorben ist.'},
+/* ---------- Kernphysik: Lernpfad „Der Atomkern“ (Grundkräfte, 2.1.2027 aus Modul 1 hierher) ---------- */
+{id:'ph2-kp-grundkraefte-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Die vier Grundkräfte',text:'Ordne jedem Phänomen die zuständige Grundkraft zu.',
+ paare:[['Ebbe und Flut','Gravitation'],['Zusammenhalt des Atomkerns','starke Wechselwirkung'],['β-Zerfall','schwache Wechselwirkung'],['Reibung und Federkraft','elektromagnetische Wechselwirkung']],
+ hint:'Alltagskräfte außer dem Gewicht sind Kräfte zwischen Atomhüllen.',lsg:'Gezeiten: Gravitation von Mond und Sonne. Kernzusammenhalt: starke Kraft. β-Zerfall: schwache Kraft. Reibung, Federkraft, Stützkraft: elektromagnetisch (Elektronenhüllen).'},

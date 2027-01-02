@@ -415,6 +415,29 @@ ANIM.kistenzug={unter:'Umzug: Tom und Mia ziehen je eine Kiste mit 20 kg in 6 m 
       const a=Math.min(t,4);s+=svgL(X(0),Q(0),X(a),Q(300*a),'#2874a6',4)+(t>4?svgL(X(4),Q(1200),X(t),Q(1200),'#2874a6',2,'4 4'):'')+svgL(X(0),Q(0),X(t),Q(150*t),'#8e44ad',4)+`<circle cx="${f1(X(a))}" cy="${f1(Q(300*a))}" r="4.6" fill="#2874a6"/><circle cx="${f1(X(t))}" cy="${f1(Q(150*t))}" r="4.6" fill="#8e44ad"/>`+(t>=4?svgT(X(4)-8,Q(1200)+5,'Tom',{s:13.5,b:1,a:'end',c:'#2874a6',bg:'#fff'}):'')+(fertig?svgT(X(6)+4,Q(700),'Mia',{s:13.5,b:1,c:'#8e44ad',bg:'#fff'}):'');
       return[phAnz(2,74,'t',phZ1(t),'s','#333')+phAnz(82,116,'Tom',String(Math.round(Wt(t)/10)*10),'J','#2874a6')+phAnz(204,116,'Mia',String(Math.round(Wm(t)/10)*10),'J','#6c3483')+phAb(26,s),`Tom und Mia ziehen je eine Kiste 6 Meter hoch. Nach ${abZ(t,1)} Sekunden hat Tom ${Math.round(Wt(t))} Joule und Mia ${Math.round(Wm(t))} Joule Arbeit verrichtet.`]},
     text(t,fertig){return!t?['Gleiche Kiste, gleiche Höhe','Tom braucht 4 s, Mia 8 s. Wer verrichtet mehr Arbeit?']:t<4?['In jeder Sekunde: Tom 300 J, Mia 150 J','Toms Linie ist doppelt so steil.']:fertig?['Beide haben 1200 J geschafft','Gleiche Arbeit. Tom war doppelt so schnell fertig, er hat die doppelte Leistung.']:['Tom ist fertig und schaut zu','Mia braucht noch, sie zieht weiter mit 150 J pro Sekunde.']}})}};
+/* ---------- Arbeit ist eine Fläche (Johannes 2.1.2027, 16:23: 200 N auf gleicher Höhe, animieren): Kiste und Feder laufen gleichzeitig, beide Diagramme haben dieselbe F-Achse ---------- */
+ANIM.arbeitflaeche={unter:'Die Feder ist vergrößert gezeichnet. Achtung bei den Diagrammen: Die F-Achse ist bei beiden gleich, die s-Achse nicht (links 5 m, rechts 0,4 m).',init(box){
+  const G=PH_G,Y0=270,Y2=172,L=[24,124],R=[206,306],D='#145a32',xz=v=>v.toFixed(2).replace('.',',');
+  phSzene(box,{h:318,T:5,tempo:1,start:'▶ Los',mal(t,fertig,lauf){const u=t/5,F=200*u;let s='';
+      /* Szenen */
+      s+=phRe(0,0,172,86,'#eaf2f8')+phRe(0,86,172,7,'#aab7b8')+phRe(188,0,172,86,'#fdf2e9')+phRe(188,86,172,7,'#aab7b8');
+      const kx=46+84*u;s+=phTomS(kx-29,86,.95,{lauf:lauf?t*7:null,arme:[[17,1],[17,7]]})+phRe(kx-13,54,32,32,'#d7a86e',' stroke="#8d6e63" stroke-width="2"')+svgL(kx-13,70,kx+19,70,'#8d6e63',1.6);
+      s+=phPf(kx-10,24,kx+36,24,G,3.6)+svgT(kx+13,16,'F',{s:15,b:1,a:'middle',c:G});
+      const fx=248+62*u,n=9;let p=`M196 54 L204 54`;for(let i=0;i<n;i++)p+=` L${f1(204+(fx-212)*(i+.5)/n)} ${i%2?62:46}`;
+      s+=phRe(188,22,8,64,'#85929e')+`<path d="${p} L${f1(fx-8)} 54 L${f1(fx)} 54" fill="none" stroke="#566573" stroke-width="2.4" stroke-linejoin="round"/>`+`<g transform="translate(${f1(2*(fx+19))} 0) scale(-1 1)">`+phTomS(fx+19,86,.95,{hemd:'#8e44ad',haar:'#6e2c00',arme:[[19,1],[19,2]]})+'</g>';
+      if(u>.04)s+=phPf(fx-2,24,fx-2+46*u,24,G,3.6);if(u>.2)s+=svgT(fx-2+23*u,16,'F',{s:15,b:1,a:'middle',c:G});
+      /* Diagramme */
+      const ax=x=>phPf(x,Y0,x+146,Y0,'#222',1.7)+phPf(x,Y0,x,112,'#222',1.7)+svgT(x+8,122,'F',{s:15,b:1,c:G})+svgT(x+146,Y0+17,'s',{s:15,b:1,a:'end',c:'#a04000'});
+      const xl=L[0]+(L[1]-L[0])*u,xr=R[0]+(R[1]-R[0])*u,yr=Y0-(Y0-Y2)*u;
+      s+=phRe(L[0],Y2,xl-L[0],Y0-Y2,G,' fill-opacity=".3"');if(u>0)s+=`<path d="M${R[0]} ${Y0} L${f1(xr)} ${f1(yr)} V${Y0} Z" fill="${G}" fill-opacity=".3"/>`;
+      s+=svgL(L[0],Y2,352,Y2,'#777',1.3,'4 4');if(fertig)s+=svgL(R[0],Y0,R[0],Y2,'#777',1.3,'4 4');
+      s+=ax(L[0])+ax(R[0])+svgT(L[0]+8,Y2-8,'200 N',{s:14,b:1,c:G})+svgT(R[0]+8,Y2-8,'200 N',{s:14,b:1,c:G});
+      s+=svgL(L[1],Y0-4,L[1],Y0+4,'#222',1.6)+svgL(R[1],Y0-4,R[1],Y0+4,'#222',1.6)+svgT(L[1]-4,Y0+17,'5 m',{s:14,b:1,a:'middle',c:'#a04000'})+svgT(R[1]-4,Y0+17,'0,4 m',{s:14,b:1,a:'middle',c:'#a04000'});
+      if(u>0)s+=svgL(L[0],Y2,xl,Y2,G,4)+svgL(xl,Y2,xl,Y0,'#1b5e38',1.8)+svgL(R[0],Y0,xr,yr,G,4)+svgL(xr,yr,xr,Y0,'#1b5e38',1.8);
+      s+=`<circle cx="${f1(xl)}" cy="${Y2}" r="4.8" fill="${G}" stroke="#fff" stroke-width="1.4"/><circle cx="${f1(xr)}" cy="${f1(yr)}" r="4.8" fill="${G}" stroke="#fff" stroke-width="1.4"/>`;
+      if(fertig)s+=svgT((L[0]+L[1])/2,226,'Rechteck',{s:14,b:1,a:'middle',c:D})+svgT(R[1]-4,243,'halbes',{s:14,b:1,a:'end',c:D})+svgT(R[1]-4,260,'Rechteck',{s:14,b:1,a:'end',c:D});
+      return[phAnz(0,76,'F','200','N',G,12.5)+phAnz(79,79,'s',phZ1(t),'m',PH_W,12.5)+phAnz(186,76,'F',String(Math.round(F)),'N',G,12.5)+phAnz(265,79,'s',xz(.4*u),'m',PH_W,12.5)+phAb(27,s),`Links schiebt Tom eine Kiste, die Kraft bleibt bei 200 Newton, der Weg ist ${phZ1(t)} von 5 Metern. Rechts spannt Mia eine Feder, die Kraft ist auf ${Math.round(F)} Newton gewachsen, der Weg ist ${xz(.4*u)} von 0,4 Metern. Darunter wächst jeweils die Fläche unter der Linie im Kraft-Weg-Diagramm.`]},
+    text(t,fertig){return!t?['Beide kommen auf 200 N','Achte auf die Kraftpfeile: Bei wem ist die Kraft von Anfang an da?']:fertig?['Die grüne Fläche ist die Arbeit','Tom: ganzes Rechteck. Mia: nur ein halbes, weil ihre Kraft bei 0 beginnt.']:['Die Fläche wächst mit dem Weg','Toms Kraft bleibt gleich. Mia braucht immer mehr Kraft.']}})}};
 /* ---------- Himmelsmechanik (31.12.2026) ---------- */
 const phSt=(n,w,h,sd)=>{let s='',z=sd||7;for(let i=0;i<n;i++){z=(z*9301+49297)%233280;const x=z/233280*w;z=(z*9301+49297)%233280;const y=z/233280*h;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${i%4?0.8:1.3}" fill="#fff" opacity="${i%3?.55:.9}"/>`}return s};
 const phSo=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="#f9e79f" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="#f7c600"/>`;

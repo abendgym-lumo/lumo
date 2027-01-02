@@ -99,9 +99,9 @@ Nein. Ein Elektron nimmt immer nur **ein** Photon auf. Es zählt nicht, wie viel
 > **Energie eines Photons**
 > ~ E = h · f        E = [[h · c | λ]]
 > | Zeichen | Bedeutung | Einheit |
-> | E | Energie des Photons | J, oft 1 eV = 1,6 · 10⁻¹⁹ J |
-> | h | Planck’sche Konstante, 6,63 · 10⁻³⁴ | J · s |
-> | f | Frequenz | Hz |
+> | E | Energie des Photons | [E] = 1 J, oft 1 eV = 1,6 · 10⁻¹⁹ J |
+> | h | Planck’sche Konstante, 6,63 · 10⁻³⁴ | [h] = 1 J · s |
+> | f | Frequenz | [f] = 1 Hz |
 > Hohe Frequenz, kurze Wellenlänge, starke Photonen.""")
 
 T('Was Strahlung im Körper macht', """**Drei Stufen der Wirkung.** Wo auf der Skala liegt dein Handy?

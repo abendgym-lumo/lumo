@@ -129,10 +129,10 @@ Doppelter Abstand: ein **Viertel**. Dreifacher Abstand: ein **Neuntel**. Das ken
 > [[Skizze ph-mb-coulomb]]
 > ~ F = k · [[Q₁ · Q₂ | r²]]
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | N |
-> | Q₁, Q₂ | die beiden Ladungen | C |
-> | r | Abstand der Mittelpunkte | m |
-> | k | Konstante, 9 · 10⁹ | N · m²/C² |
+> | F | Kraft | [F] = 1 N |
+> | Q₁, Q₂ | die beiden Ladungen | [Q] = 1 C |
+> | r | Abstand der Mittelpunkte | [r] = 1 m |
+> | k | Konstante, 9 · 10⁹ | [k] = 1 N · m²/C² |
 > Beide Körper spüren die gleiche Kraft.""")
 
 T('Coulomb gegen Newton', """**Zwei Elektronen stoßen einander elektrisch ab, und sie ziehen einander durch ihre Masse an. Wer gewinnt?** Was glaubst du?
@@ -221,9 +221,9 @@ T('Wie stark ist das Feld?', """**Ein Staubkorn mit 2 nC spürt im Feld eine Kra
 > ~ E = [[F | Q]]
 > ~ F = Q · E
 > | Zeichen | Bedeutung | Einheit |
-> | E | elektrische Feldstärke | N/C |
-> | F | Kraft | N |
-> | Q | Ladung | C |
+> | E | elektrische Feldstärke | [E] = 1 N/C |
+> | F | Kraft | [F] = 1 N |
+> | Q | Ladung | [Q] = 1 C |
 
 Dasselbe kennst du von der Schwerkraft: Rund 10 N/kg ist die Kraft pro Kilogramm.
 
@@ -266,10 +266,10 @@ Der Teil E · d heißt **Spannung** U. Dann bleibt:
 > Im homogenen Feld:
 > ~ U = E · d
 > | Zeichen | Bedeutung | Einheit |
-> | U | Spannung | 1 J/C = 1 V (Volt) |
-> | W | Arbeit | J |
-> | E | Feldstärke | 1 V/m = 1 N/C |
-> | d | Abstand der Platten | m |
+> | U | Spannung | [U] = 1 J/C = 1 V (Volt) |
+> | W | Arbeit | [W] = 1 J |
+> | E | Feldstärke | [E] = 1 V/m = 1 N/C |
+> | d | Abstand der Platten | [d] = 1 m |
 > Alle Punkte mit gleicher Spannung bilden eine **Äquipotentialfläche**, wie eine Höhenschichtlinie im Gebirge.
 
 [[Klick]]
@@ -345,9 +345,9 @@ T('Der Kondensator', """**Ein Blitzgerät lädt sekundenlang auf und gibt alles 
 > **Kondensator:** zwei Metallflächen mit einem Isolator dazwischen. Er speichert Ladung.
 > ~ Q = C · U
 > | Zeichen | Bedeutung | Einheit |
-> | C | Kapazität | 1 C/V = 1 F (Farad) |
-> | Q | Ladung | C (Coulomb) |
-> | U | Spannung | V |
+> | C | Kapazität | [C] = 1 C/V = 1 F (Farad) |
+> | Q | Ladung | [Q] = 1 C (Coulomb) |
+> | U | Spannung | [U] = 1 V |
 
 [[Klick]]
 
@@ -425,6 +425,6 @@ A('Selbsttest', ['ph2-es-millikan-mc', 'ph2-es-st-luecke2', 'ph2-es-st-stellung2
 PF('feld', 'Elektrisches Feld und Kondensator',
    'Feldlinien, Feldstärke und Spannung, Elektronvolt und Ionentriebwerk, Millikan-Versuch, Kondensator, Faraday-Käfig, Spitzenwirkung und Schrittspannung.',
    'Elektrostatik')
-PK('feld', 'Elektrisches Feld und Kondensator', ['es-feldlinien', 'ph2-es-st-feld', 'ph2-pk-es-feldstaerke', 'ph2-pk-es-platten-tab', 'ph2-es-ionen', 'ph2-pk-es-proton', 'es-kondensator', 'ph2-pk-es-kondensator-mc', 'ph2-pk-es-klick', 'ph2-pk-es-stellung2-mc'], 'Elektrostatik')
+PK('feld', 'Elektrisches Feld und Kondensator', ['es-feldlinien', 'ph2-es-st-feld', 'ph2-pk-es-feldstaerke', 'ph2-pk-es-platten-tab', 'ph2-es-ionen', 'ph2-pk-es-proton', 'es-kondensator', 'ph2-pk-es-kondensator-mc', 'ph2-pk-es-klammer-zuord', 'ph2-pk-es-klick', 'ph2-pk-es-stellung2-mc'], 'Elektrostatik')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

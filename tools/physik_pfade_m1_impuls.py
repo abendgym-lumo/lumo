@@ -33,9 +33,9 @@ Der leichtere, schnellere Spieler trifft härter.
 > **Impuls = Masse mal Geschwindigkeit:**
 > ~ p = m · v
 > | Zeichen | Bedeutung | Einheit |
-> | p | Impuls | kg·m/s |
-> | m | Masse | kg |
-> | v | Geschwindigkeit | m/s |
+> | p | Impuls | [p] = 1 kg·m/s |
+> | m | Masse | [m] = 1 kg |
+> | v | Geschwindigkeit | [v] = 1 m/s |
 > Der Impuls ist ein **Vektor**, er zeigt in Bewegungsrichtung. Nach rechts rechnen wir plus, nach links minus.""")
 
 T('Im Autodrom', """**Tom (mit Wagen 200 kg) fährt mit 3 m/s auf Mias stehenden Wagen (100 kg) auf. Die Wagen verhaken sich. Wie schnell sind beide danach?** Was glaubst du?
@@ -171,9 +171,9 @@ Zehnmal so viel Zeit, nur ein Zehntel der Kraft.
 > **Kraftstoß = Impulsänderung:**
 > ~ F · Δt = Δp
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | N |
-> | Δt | Dauer des Stoßes | s |
-> | Δp | Impulsänderung | 1 N · s = 1 kg · m/s |
+> | F | Kraft | [F] = 1 N |
+> | Δt | Dauer des Stoßes | [Δt] = 1 s |
+> | Δp | Impulsänderung | [Δp] = 1 N · s = 1 kg · m/s |
 > Im F-t-Diagramm ist das die Fläche unter der Linie. Längere Zeit, kleinere Kraft.
 
 [[Klick]]
@@ -231,9 +231,9 @@ Doppelter Radius, doppelte Geschwindigkeit.
 > **Bahngeschwindigkeit:** Weg einer Runde durch Zeit einer Runde.
 > ~ v = [[2 · r · π | T]]
 > | Zeichen | Bedeutung | Einheit |
-> | v | Bahngeschwindigkeit | m/s |
-> | r | Radius | m |
-> | T | Umlaufdauer: Zeit für eine Runde | s |""")
+> | v | Bahngeschwindigkeit | [v] = 1 m/s |
+> | r | Radius | [r] = 1 m |
+> | T | Umlaufdauer: Zeit für eine Runde | [T] = 1 s |""")
 
 T('Wie schnell dreht es sich?', """**Beide sitzen auf demselben Karussell. Was ist bei Tom und Mia gleich?**
 
@@ -256,9 +256,9 @@ Das ist genau die Geschwindigkeit von vorhin.
 [[Klick]]
 
 > | Größe | Formel | Einheit |
-> | Frequenz f: Runden pro Sekunde | [[1 | T]] | 1/s = 1 Hz (Hertz) |
-> | Winkelgeschwindigkeit ω: Winkel pro Sekunde | [[2π | T]] = 2π · f | rad/s |
-> | Bahngeschwindigkeit v: Weg pro Sekunde | r · ω | m/s |
+> | Frequenz f: Runden pro Sekunde | [[1 | T]] | [f] = 1/s = 1 Hz (Hertz) |
+> | Winkelgeschwindigkeit ω: Winkel pro Sekunde | [[2π | T]] = 2π · f | [ω] = 1 rad/s |
+> | Bahngeschwindigkeit v: Weg pro Sekunde | r · ω | [v] = 1 m/s |
 > **Winkelgeschwindigkeit:** überall gleich. **Bahngeschwindigkeit:** außen größer.""")
 
 T('Die Kette reißt', """**Du sitzt im Kettenkarussell und die Kette reißt. Fliegst du gerade nach außen oder geradeaus weiter?** Was glaubst du?
@@ -324,9 +324,9 @@ Sie dreht sich **schneller**, obwohl niemand mehr anschiebt. Bei Drehungen zähl
 > **Trägheitsmoment J:** Je mehr Masse und je weiter außen, desto größer.
 > ~ J = m₁ · r₁² + m₂ · r₂² + …
 > | Zeichen | Bedeutung | Einheit |
-> | J | Trägheitsmoment | kg · m² |
-> | m₁, m₂ | Massen der Teile | kg |
-> | r₁, r₂ | Abstände von der Achse | m |
+> | J | Trägheitsmoment | [J] = 1 kg · m² |
+> | m₁, m₂ | Massen der Teile | [m] = 1 kg |
+> | r₁, r₂ | Abstände von der Achse | [r] = 1 m |
 > Großes J heißt: schwer in Drehung zu versetzen und schwer zu bremsen.
 
 [[Klick]]

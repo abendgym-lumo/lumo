@@ -35,7 +35,32 @@ Sieben **Basiseinheiten** reichen für die ganze Physik. Die wichtigsten für un
 
 [[Klick]]
 
-Alle anderen Einheiten sind daraus zusammengesetzt, zum Beispiel m/s oder m/s².""")
+**Kurz geschrieben:** Eckige Klammern heißen „Einheit von“.
+
+~ [t] = 1 s
+
+Gelesen: „Die Einheit von t ist eine Sekunde.“
+
+[[Klick]]
+
+**Was ist [m]: ein Meter oder ein Kilogramm?** Was glaubst du?
+
+[[Klick]]
+
+~ [m] = 1 kg
+
+In der Klammer steht immer das **Formelzeichen**, hier die Masse m. Der Meter gehört zum Weg: [s] = 1 m.
+
+[[Klick]]
+
+> **[t] = 1 s** heißt: Die Einheit von t ist eine Sekunde.
+> In den Klammern steht das Formelzeichen, nie die Einheit.
+
+[[Klick]]
+
+Alle anderen Einheiten sind aus den Basiseinheiten zusammengesetzt. Geschwindigkeit ist Weg durch Zeit:
+
+~ [v] = [[1 m | 1 s]] [[+]] = 1 m/s""")
 
 T('Temperatur: Grad Celsius und Kelvin', """**Heißer geht immer. Geht es auch immer kälter?** Was glaubst du?
 
@@ -289,6 +314,7 @@ A('Übung 2: Vektoren und Bezugssysteme', ['ph1-gl-boot-tab', 'ph1-gl-bezug-mc',
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Größe | Zahlenwert · Einheit, zum Beispiel m = 70 kg |
 > | Basiseinheiten | m, s, kg, A, K; alle anderen daraus zusammengesetzt |
+> | Eckige Klammern | „Einheit von“: [t] = 1 s, [m] = 1 kg |
 > | Temperatur | 0 K = −273 °C ist der absolute Nullpunkt; von °C auf K plus 273 |
 > | Vorsilben | G 10⁹, M 10⁶, k 10³, m 10⁻³, µ 10⁻⁶, n 10⁻⁹ |
 > | Tempo umrechnen | 1 m/s = 3,6 km/h: auf km/h mal 3,6, auf m/s durch 3,6 |
@@ -331,9 +357,9 @@ Das ist seine **mittlere Geschwindigkeit**: In jeder Sekunde kam er im Schnitt 1
 > **Mittlere Geschwindigkeit:** zurückgelegter Weg durch die dafür gebrauchte Zeit.
 > ~ v = [[Δs | Δt]]
 > | Zeichen | Bedeutung | Einheit |
-> | v | Geschwindigkeit | m/s |
-> | Δs | gelaufener Weg | m |
-> | Δt | Zeit dafür | s |""")
+> | v | Geschwindigkeit | [v] = 1 m/s |
+> | Δs | gelaufener Weg | [Δs] = 1 m |
+> | Δt | Zeit dafür | [Δt] = 1 s |""")
 
 T('War Bolt immer gleich schnell?', """**Im Durchschnitt lief Bolt 10,4 m/s. War er am Start, in der Mitte und am Ende gleich schnell?** Entscheide dich zuerst allein, dann besprich es mit deinem Nachbarn.
 
@@ -485,9 +511,9 @@ In jeder Sekunde wird Tom um 2 m/s schneller. Das ist seine **Beschleunigung a**
 > **Beschleunigung:** Änderung der Geschwindigkeit pro Zeit.
 > ~ a = [[Δv | Δt]]
 > | Zeichen | Bedeutung | Einheit |
-> | a | Beschleunigung | m/s pro s = m/s² |
-> | Δv | Änderung von v | m/s |
-> | Δt | Zeit dafür | s |
+> | a | Beschleunigung | [a] = 1 m/s pro s = 1 m/s² |
+> | Δv | Änderung von v | [Δv] = 1 m/s |
+> | Δt | Zeit dafür | [Δt] = 1 s |
 > Beim Bremsen ist Δv negativ, man spricht von Verzögerung.""")
 
 T('Wie weit kommt Tom?', """**Tom fährt aus dem Stand an, a = 2 m/s². Wie weit kommt er in 6 s?** Der Weg ist wieder die Fläche unter der blauen Linie. Welche Form hat sie jetzt?
