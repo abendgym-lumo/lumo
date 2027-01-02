@@ -54,8 +54,8 @@ In jeder Sekunde schafft sie ein Viertel Hin und Her.
 > **Frequenz:**
 > ~ f = [[1 | T]]
 > | Zeichen | Bedeutung | Einheit |
-> | f | Frequenz: Schwingungen pro Sekunde | 1/s = 1 Hz (Hertz) |
-> | T | Schwingungsdauer | s |
+> | f | Frequenz: Schwingungen pro Sekunde | [f] = 1/s = 1 Hz (Hertz) |
+> | T | Schwingungsdauer | [T] = 1 s |
 
 [[Klick]]
 
@@ -301,7 +301,7 @@ T('Dämpfung', """**Niemand schubst mehr. Was passiert mit der Schaukel?**
 | | mit der Zeit |
 | Amplitude | [[+]] wird kleiner |
 | Schwingungsdauer | [[+]] bleibt gleich |
-| Energie | [[+]] wird durch Reibung zu Wärme |
+| Energie | [[+]] wird durch Reibung zu innerer Energie |
 
 [[Klick]]
 

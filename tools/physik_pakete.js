@@ -177,7 +177,6 @@
    "ph1-pk-kr-mars",
    "ph1-kr-reibung",
    "ph1-pk-kr-reibung-mc",
-   "ph1-pk-kr-vergleich-zuord",
    "ph1-pk-kr-klick"
   ]
  },
@@ -481,6 +480,7 @@
    "ph2-pk-es-proton",
    "es-kondensator",
    "ph2-pk-es-kondensator-mc",
+   "ph2-pk-es-klammer-zuord",
    "ph2-pk-es-klick",
    "ph2-pk-es-stellung2-mc"
   ]

@@ -29,23 +29,31 @@ Tragen ist anstrengend, aber keine Arbeit am Koffer. Arbeit gibt es nur, wenn di
 > **Arbeit = Kraft mal Weg:**
 > ~ W = F · s
 > | Zeichen | Bedeutung | Einheit |
-> | W | Arbeit | 1 N · m = 1 J (Joule) |
-> | F | Kraft in Wegrichtung | N |
-> | s | Weg | m |
+> | W | Arbeit | [W] = 1 N · m = 1 J (Joule) |
+> | F | Kraft in Wegrichtung | [F] = 1 N |
+> | s | Weg | [s] = 1 m |
 
 Ein Joule ist wenig: eine Tafel Schokolade (1 N) um 1 m heben.""")
 
-T('Arbeit ist eine Fläche', """**Tom schiebt eine Kiste mit 200 N 5 m weit. Mia spannt eine Feder 0,4 m weit, am Ende braucht sie auch 200 N. Wer verrichtet wie viel Arbeit?**
+T('Arbeit ist eine Fläche', """**Tom schiebt eine Kiste mit 200 N 5 m weit. Mia spannt eine Feder 0,4 m weit, am Ende braucht sie auch 200 N. Wer verrichtet mehr Arbeit?** Was glaubst du?
 
-[[Bild ph-fs]]
+[[Animation arbeitflaeche]]
+
+[[Klick]]
 
 **Kiste:** Die Kraft ist immer gleich, das ergibt ein Rechteck.
 
-~ W = 200 · 5 = 1000 J
+~ W = F · s [[+]] = 200 · 5 [[+]] = 1000 J
+
+[[Klick]]
 
 **Feder:** Die Kraft wächst von 0 bis 200 N, das ergibt ein halbes Rechteck.
 
-~ W = [[200 · 0,4 | 2]] = 40 J
+~ W = [[F · s | 2]] [[+]] = [[200 · 0,4 | 2]] [[+]] = 40 J
+
+[[Klick]]
+
+> **Arbeit = Fläche im F-s-Diagramm**
 
 [[Klick]]
 
@@ -73,14 +81,16 @@ Ohne Reibung **genau gleich hoch**. Rechnen wir mit (Tom und Board: 50 kg):
 
 [[Klick]]
 
-> **Energie** ist gespeicherte Arbeit. Einheit wie bei der Arbeit: 1 J (Joule).
+> **Energie** ist gespeicherte Arbeit, darum dieselbe Einheit: [E] = 1 J
 > | Energieform | Formel |
 > | Lageenergie (potenzielle Energie) | E_pot = m · g · h |
 > | Bewegungsenergie (kinetische Energie) | E_kin = [[m · v² | 2]] |
 > | Spannenergie (elastische Energie) | E_el = [[k · x² | 2]] |
-> **Energieerhaltungssatz:** Energie wird nur umgewandelt, nie erzeugt oder vernichtet. Die Summe bleibt gleich.""")
+> **Ohne Reibung** und Luftwiderstand bleibt die Summe dieser drei gleich.""")
 
 T('Wie schnell ist Tom unten?', """**Oben ist alles Lageenergie, unten alles Bewegungsenergie. Daraus können wir die Geschwindigkeit berechnen.**
+
+[[Bild ph-halfpipe-v]]
 
 ~ E_kin = E_pot
 ~ [[m · v² | 2]] = m · g · h | : m
@@ -100,11 +110,77 @@ Die Masse hat sich weggekürzt. Ein schwerer Skater ist unten genauso schnell wi
 
 [[Klick]]
 
-> **Aus der Höhe h ohne Reibung:**
+> **Start aus der Ruhe in der Höhe h, ohne Reibung:**
 > ~ v = √(2 · g · h)
 > Das gilt für jede Form der Bahn: Halfpipe, Rutsche, freier Fall.""")
 
-A('Übung 1: Arbeit und Energie', ['ph1-en-fs-tab', 'ph1-en-turm-tab'])
+T('Innere Energie', """**Mia radelt mit 25 km/h und bremst bis zum Stillstand. Wo ist ihre Bewegungsenergie hin?** Was glaubst du?
+
+[[Klick]]
+
+[[Bild ph-innere]]
+
+Vor allem in den Bremsen: Sie sind wärmer geworden. Die Energie steckt jetzt bei den **Teilchen** im Metall, sie schwingen stärker.
+
+[[Klick]]
+
+> **Innere Energie** = Energie der Teilchen in einem Körper
+> | Was gehört dazu? | Wann nimmt sie zu? |
+> | ungeordnete Bewegung der Teilchen | Der Körper wird wärmer. |
+> | Kräfte zwischen den Teilchen | Eis schmilzt, Blech verbiegt sich bleibend. |
+
+[[Klick]]
+
+**Gehört jede Verformung zur inneren Energie?**
+
+| | elastisch | plastisch |
+| Beispiel | Feder, Trampolin | Knautschzone, verbogener Löffel |
+| Form danach | [[+]] wie vorher | [[+]] bleibt verbogen |
+| Energie | [[+]] Spannenergie: Man bekommt sie zurück. | [[+]] wird innere Energie: Man bekommt sie nicht zurück. |
+
+**Mini-Experiment:** Biege eine Büroklammer zehnmal schnell hin und her und greif sofort auf die Knickstelle. Was spürst du?
+
+[[Klick]]
+
+**Und „Wärme“?** Im Alltag meint man damit oft die innere Energie. In der Physik ist **Wärme** nur die Energie, die von einem heißeren auf einen kälteren Körper übergeht, zum Beispiel von der Bremse in die kühle Luft.
+
+Auch die **chemische Energie** (Essen, Holz, Akku) gehört genau genommen zur inneren Energie. Wir schreiben sie wie üblich extra an.""")
+
+T('Der Energieerhaltungssatz', """**Und woher hatte Mia die Bewegungsenergie?** Was glaubst du?
+
+[[Klick]]
+
+[[Bild ph-sonnenkette]]
+
+Aus dem Frühstück, und das Getreide dafür ist in der Sonne gewachsen. Auch Mia selbst wird beim Radeln warm: Ein Teil wird unterwegs zu innerer Energie.
+
+[[Klick]]
+
+> **Energieerhaltungssatz:**
+> Energie wird nur von einer Form in eine andere **umgewandelt**, nie erzeugt und nie vernichtet.
+> In einem abgeschlossenen System bleibt die **Summe aller Energien gleich**.
+
+Abgeschlossen heißt: Es kommt keine Energie herein und keine geht hinaus.
+
+[[Klick]]
+
+**Der Energiesatz ist überall.** Was wird da umgewandelt?
+
+| | vorher | nachher |
+| Wasserkraftwerk | [[+]] Lageenergie | [[+]] elektrische Energie |
+| Wasserkocher | [[+]] elektrische Energie | [[+]] innere Energie |
+| Handy | [[+]] chemische Energie (Akku) | [[+]] Licht, Schall, innere Energie |
+| Lagerfeuer | [[+]] chemische Energie (Holz) | [[+]] Licht, innere Energie |
+| E-Auto bremst | [[+]] Bewegungsenergie | [[+]] chemische Energie, innere Energie |
+| Sternschnuppe | [[+]] Bewegungsenergie | [[+]] Licht, innere Energie |
+
+Fast immer entsteht nebenbei auch innere Energie, sogar im Wasserkraftwerk.
+
+[[Klick]]
+
+**Rekuperation:** E-Autos, Hybridautos und viele Züge bremsen mit dem Motor. Er wird dabei zum Generator und liefert Strom zurück. In einem ADAC-Test bekamen E-Autos in der Stadt so rund ein Drittel der Energie zurück.""")
+
+A('Übung 1: Arbeit und Energie', ['ph1-en-fs-tab', 'ph1-en-kette-zuord', 'ph1-en-turm-tab'])
 
 T('Am Trampolin', """**Mia springt am Trampolin. Unten im Tuch steht sie kurz still. Wo ist ihre Energie geblieben?** Was glaubst du?
 
@@ -120,7 +196,7 @@ T('Am Trampolin', """**Mia springt am Trampolin. Unten im Tuch steht sie kurz st
 
 [[Klick]]
 
-**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger.** Tuch und Federn machen aus einem Teil der Energie Wärme.
+**Bleibt Mia steif wie ein Brett, wird jeder Sprung ein bisschen niedriger.** Ein Teil der Energie wird in Tuch und Federn zu innerer Energie.
 
 [[Klick]]
 
@@ -159,9 +235,31 @@ T('Doppelt so schnell, vierfache Energie', """**Eine Radfahrerin (mit Rad 80 kg)
 
 > **Bewegungsenergie wächst mit v²:**
 > Doppelte Geschwindigkeit, **vierfache** Energie. Dreifache Geschwindigkeit, **neunfache** Energie.
-> Genauso wächst der Bremsweg, denn die Bremsen müssen die ganze Energie in Wärme umwandeln.""")
+> Genauso wachsen der **Bremsweg** (bei gleicher Bremskraft) und die **Energie beim Autounfall**.""")
 
-A('Übung 2: Energie im Sport', ['ph1-en-ski-mc', 'ph1-en-seil-mc'])
+T('Energie beim Autounfall', """**Ein Auto prallt mit 36, 72 oder 108 km/h gegen eine Mauer. Aus welcher Höhe müsste es fallen, um gleich schnell aufzuschlagen?** Schätze zuerst.
+
+[[Bild ph-unfall]]
+
+~ E_pot = E_kin
+~ m · g · h = [[m · v² | 2]] | : m
+~ g · h = [[v² | 2]] | : g
+~ h = [[v² | 2 · g]] ≈ [[v² | 20]]
+
+[[Klick]]
+
+**Ein Kleinwagen mit 1000 kg:**
+
+| v | E_kin | Fallhöhe h | so hoch wie |
+| 36 km/h = 10 m/s | [[+]] 50 000 J | [[+]] [[100 | 20]] = 5 m | [[+]] knapp 2. Stock |
+| 72 km/h = 20 m/s | [[+]] 200 000 J | [[+]] [[400 | 20]] = 20 m | [[+]] knapp 7. Stock |
+| 108 km/h = 30 m/s | [[+]] 450 000 J | [[+]] [[900 | 20]] = 45 m | [[+]] 15. Stock |
+
+[[Klick]]
+
+**Wo ist die Energie nach dem Unfall?** Sie ist innere Energie geworden: Die Knautschzone ist bleibend verformt, das Blech ist wärmer als vorher.
+
+Schon **doppeltes** Tempo heißt **viermal** so viel Energie. Die soll die Knautschzone aufnehmen, nicht die Insassen.""")
 
 T('Wohin verschwindet die Energie?', """**In Wirklichkeit kommt Tom in der Halfpipe jedes Mal weniger hoch. Verschwindet da Energie?** Was glaubst du?
 
@@ -169,11 +267,11 @@ T('Wohin verschwindet die Energie?', """**In Wirklichkeit kommt Tom in der Halfp
 
 [[Klick]]
 
-Nein. Durch Reibung und Luftwiderstand wird sie zu **Wärme**: Rollen, Bahn und Luft werden ein wenig wärmer. Die Summe bleibt 1600 J.
+Nein. Durch Reibung und Luftwiderstand wird sie zu **innerer Energie**: Rollen, Bahn und Luft werden ein wenig wärmer. Die Summe bleibt 1600 J.
 
 [[Klick]]
 
-Diese Wärme bekommt man praktisch nicht mehr zurück. Im Alltag heißt das „Energie verbrauchen“, physikalisch wird sie **entwertet**.
+Diese innere Energie bekommt man praktisch nicht mehr zurück. Im Alltag heißt das „Energie verbrauchen“, physikalisch wird sie **entwertet**.
 
 [[Klick]]
 
@@ -182,11 +280,13 @@ Diese Wärme bekommt man praktisch nicht mehr zurück. Im Alltag heißt das „E
 > | umgewandelt | Lage wird Bewegung |
 > | erhalten | die Summe bleibt gleich |
 > | transportiert | Stromleitung, Sonnenlicht, Tankwagen |
-> | entwertet | am Ende wird alles zu Wärme |
+> | entwertet | am Ende wird fast alles zu innerer Energie |
 
 [[Klick]]
 
 **Perpetuum mobile:** Eine Maschine, die ewig läuft und dabei Arbeit abgibt, müsste Energie aus dem Nichts erzeugen. Das geht nicht. Die Pariser Akademie prüft seit 1775 keine solchen Vorschläge mehr.""")
+
+A('Übung 2: Energie im Sport', ['ph1-en-ski-mc', 'ph1-en-seil-mc'])
 
 T('Wie viele Liegestütze hat ein Krapfen?', """**Ein Faschingskrapfen hat rund 1200 kJ. Wie viele Liegestütze sind das?** Schätze zuerst.
 
@@ -204,7 +304,7 @@ T('Wie viele Liegestütze hat ein Krapfen?', """**Ein Faschingskrapfen hat rund 
 
 [[Klick]]
 
-Muskeln machen aber nur rund ein Viertel der Energie zu Bewegung. Der Rest wird Wärme, darum schwitzt du. Also „nur“ **2500 Liegestütze**.
+Muskeln machen aber nur rund ein Viertel der Energie zu Bewegung. Der Rest wird innere Energie: Dir wird heiß, du schwitzt. Also „nur“ **2500 Liegestütze**.
 
 [[Klick]]
 
@@ -212,7 +312,7 @@ Muskeln machen aber nur rund ein Viertel der Energie zu Bewegung. Der Rest wird 
 
 [[Klick]]
 
-**Mögliche Antwort:** Dein Körper wandelt auch im Sitzen rund 100 J pro Sekunde um (Herz, Atmung, Gehirn, Körperwärme).
+**Mögliche Antwort:** Dein Körper wandelt auch im Sitzen rund 100 J pro Sekunde um (Herz, Atmung, Gehirn, Körpertemperatur). Das ist etwas mehr als der **Grundumsatz**: So heißt der Bedarf in völliger Ruhe, liegend und nüchtern, rund 70 bis 80 J pro Sekunde.
 
 ~ t = [[1 200 000 | 100]] = 12 000 s
 
@@ -225,8 +325,11 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Lageenergie | E_pot = m · g · h |
 > | Bewegungsenergie | E_kin = [[m · v² | 2]], doppeltes v, vierfache Energie |
 > | Spannenergie | E_el = [[k · x² | 2]] |
-> | Energiesatz | die Summe bleibt gleich; ohne Reibung v = √(2 · g · h) |
-> | Reibung | macht mechanische Energie zu Wärme: entwertet, nicht vernichtet |
+> | innere Energie | Energie der Teilchen in einem Körper; nimmt beim Erwärmen und beim bleibenden Verformen zu |
+> | Wärme | Energie, die vom heißeren auf den kälteren Körper übergeht |
+> | Energiesatz | Energie wird nur umgewandelt, die Summe bleibt gleich |
+> | ohne Reibung | Lage wird Bewegung: v = √(2 · g · h) |
+> | Reibung | macht daraus innere Energie: entwertet, nicht vernichtet |
 > | Perpetuum mobile | unmöglich, weil es den Energiesatz verletzt |
 
 **Rückblick:** Hast du bisher „Energie verbrauchen“ gesagt? Was passiert wirklich?
@@ -236,7 +339,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 A('Selbsttest', ['ph1-en-arbeit-mc', 'ph1-en-st-springteufel-zuord', 'ph1-en-st-stellung-mc'])
 
 PF('energie', 'Arbeit und Energie',
-   'Arbeit als Fläche, Energieformen und Energiesatz in der Halfpipe, Trampolin und Box-Jump, Krapfen und Liegestütze, Perpetuum mobile.',
+   'Arbeit als Fläche, Energieformen in der Halfpipe, Energieerhaltungssatz im Alltag, innere Energie, Trampolin und Box-Jump, Energie beim Autounfall, Krapfen und Liegestütze, Perpetuum mobile.',
    'Energie')
 PK('energie', 'Arbeit und Energie', ['e-kin', 'e-achterbahn', 'e-pendel', 'ph1-en-trampolin-tab', 'ph1-en-riegel-tab', 'ph1-en-st-fontaene', 'e-energie-graph', 'ph1-pk-en-bogen', 'ph1-pk-en-rad', 'ph1-pk-en-luecke', 'ph1-pk-en-klick', 'ph1-pk-en-wurf', 'ph1-pk-en-stellung-mc'], 'Energie')
 
@@ -271,16 +374,16 @@ Im Diagramm ist das die **Steigung** der Linie.
 > **Leistung = Arbeit durch Zeit:**
 > ~ P = [[W | t]]
 > | Zeichen | Bedeutung | Einheit |
-> | P | Leistung | 1 J/s = 1 W (Watt) |
-> | W | Arbeit oder umgewandelte Energie | J |
-> | t | Zeit | s |""")
+> | P | Leistung | [P] = 1 J/s = 1 W (Watt) |
+> | W | Arbeit oder umgewandelte Energie | [W] = 1 J |
+> | t | Zeit | [t] = 1 s |""")
 
 T('Wie viel ist ein Watt?', """**Ordne zuerst selbst: Mensch, Auto, Föhn, Donaukraftwerk, Pferd. Wer leistet am wenigsten?**
 
 [[Klick]]
 
 | | Leistung |
-| Mensch auf Dauer | [[+]] 100 W |
+| Mensch beim gemütlichen Radeln | [[+]] 100 W |
 | Pferd (1 PS) | [[+]] 735 W |
 | Mensch im Sprint, ganz kurz | [[+]] 1000 W |
 | Föhn | [[+]] 2000 W = 2 kW |
@@ -318,9 +421,9 @@ Gleich viel! Die Energie ist die **Fläche** unter der P-t-Linie.
 > **Energie = Leistung mal Zeit:**
 > ~ E = P · t
 > | Zeichen | Bedeutung | Einheit |
-> | E | Energie | 1 W · s = 1 J, im Haushalt kWh |
-> | P | Leistung | W oder kW |
-> | t | Zeit | s oder h |
+> | E | Energie | [E] = 1 W · s = 1 J, im Haushalt 1 kWh |
+> | P | Leistung | [P] = 1 W oder 1 kW |
+> | t | Zeit | [t] = 1 s oder 1 h |
 > **1 Kilowattstunde (kWh)** ist die Energie, die ein Gerät mit 1 kW in einer Stunde umwandelt.
 > ~ 1 kWh = 1000 W · 3600 s = 3 600 000 J
 
@@ -334,7 +437,7 @@ T('Wirkungsgrad: Was kommt an?', """**Eine Glühlampe mit 60 W und eine LED mit 
 
 [[Klick]]
 
-Sie werden zu **Wärme**. Die Glühlampe ist eigentlich ein Heizgerät, das nebenbei ein wenig leuchtet.
+Die Lampe wird heiß und gibt sie als **Wärme** an das Zimmer ab. Die Glühlampe ist eigentlich ein Heizgerät, das nebenbei ein wenig leuchtet.
 
 [[Klick]]
 
@@ -347,7 +450,7 @@ Sie werden zu **Wärme**. Die Glühlampe ist eigentlich ein Heizgerät, das nebe
 
 > **Wirkungsgrad = Nutzen durch Aufwand:**
 > ~ η = [[E_nutz | E_zu]] = [[P_nutz | P_zu]]
-> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **immer kleiner als 100 %**.""")
+> η („eta“) gibt man meist in Prozent an. Wegen des Energiesatzes ist er **nie größer als 100 %**.""")
 
 T('Rechenbeispiel: der Kran', """**Ein Kran hebt 500 kg in 20 s um 12 m. Sein Motor nimmt 4 kW auf. Wie gut ist er?**
 
@@ -364,15 +467,19 @@ Die übrigen 1000 W erwärmen Motor und Getriebe.
 **Typische Wirkungsgrade:**
 
 | Gerät | Wirkungsgrad |
-| Photovoltaik | [[+]] 20 % |
-| Muskel | [[+]] 25 % |
-| Benzinmotor | [[+]] 30 % |
-| Wasserkraftwerk | [[+]] 90 % |
-| Elektromotor | [[+]] 90 % |""")
+| Photovoltaik, neues Dachmodul | [[+]] rund 23 % |
+| Muskel | [[+]] rund 25 % |
+| Benzinmotor im Auto | [[+]] 20 bis 30 % |
+| Wasserkraftwerk | [[+]] rund 90 % |
+| Elektromotor | [[+]] rund 90 % |
+
+**Photovoltaik wird besser:** Im Labor schaffen Solarmodule aus mehreren Materialien schon 34 % (2026). Silizium allein kommt nie über rund 29 %.""")
 
 A('Übung 2: Wirkungsgrad', ['ph1-le-eta-tab', 'ph1-le-eta-mc'])
 
-T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das? Rechnen wir mit 100 kWh Brennstoff.
+T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom aus Gaskraftwerken kommt.“** Stimmt das?
+
+Beide Autos bekommen **gleich viel Energie**, 100 kWh: das eine als Erdgas fürs Kraftwerk, das andere als Benzin in den Tank. Bei wem kommt mehr am Rad an?
 
 [[Bild ph-ekette]]
 
@@ -388,7 +495,9 @@ T('E-Auto oder Benzinauto?', """**„Ein E-Auto ist sinnlos, solange der Strom a
 
 [[Klick]]
 
-Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an.
+Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an. Ein Auto, das direkt mit Erdgas fährt, hat ebenfalls einen Verbrennungsmotor und schafft kaum mehr als der Benziner.
+
+Förderung und Transport von Gas und Benzin haben wir bei beiden weggelassen.
 
 [[Klick]]
 
@@ -398,15 +507,17 @@ Selbst mit Gasstrom kommt beim E-Auto mehr am Rad an.
 
 **Und mit dem österreichischen Strom?**
 
-| Stromerzeugung in Österreich (etwa) | Anteil |
-| Wasserkraft | [[+]] 60 % |
-| Wind und Sonne | [[+]] 20 % |
-| Erdgas und andere Wärmekraftwerke | [[+]] 15 % |
-| Biomasse und Sonstiges | [[+]] 5 % |
+| Stromerzeugung in Österreich 2025 | rund |
+| Wasserkraft | [[+]] 50 % |
+| Wind und Sonne | [[+]] 25 % |
+| Erdgas, Kohle und Öl | [[+]] 17 % |
+| Biomasse und Sonstiges | [[+]] 8 % |
+
+2025 führten die Flüsse wenig Wasser. In guten Jahren ist der Anteil der Wasserkraft größer.
 
 **Stellung nehmen:** Wie verändert das die Bilanz? Nenne auch ein Argument, das nicht in der Rechnung steckt (Herstellung, Rohstoffe, Lärm).""")
 
-T('Die Wärmepumpe', """**Eine Wärmepumpe macht aus 1 kWh Strom 4 kWh Wärme. Verstößt das gegen den Energiesatz?** Was glaubst du?
+T('Die Wärmepumpe', """**Eine Wärmepumpe liefert mit 1 kWh Strom 4 kWh Wärme. Verstößt das gegen den Energiesatz?** Was glaubst du?
 
 [[Klick]]
 
@@ -418,6 +529,14 @@ T('Die Wärmepumpe', """**Eine Wärmepumpe macht aus 1 kWh Strom 4 kWh Wärme. V
 | Wärme im Haus | [[+]] 4 kWh |
 
 Nein. Sie **pumpt** Wärme von draußen herein, so wie ein Kühlschrank Wärme von innen nach außen schafft.
+
+[[Klick]]
+
+**Wirkungsgrad 400 %?** So liest man es oft. Da wird nur der Strom gezählt:
+
+~ [[Wärme im Haus | Strom]] = [[4 kWh | 1 kWh]] = 4
+
+Diese Zahl heißt **Leistungszahl**. Ein Wirkungsgrad ist sie nicht, denn auch die 3 kWh aus der Luft gehen hinein. Zusammen sind es 4 kWh hinein und 4 kWh heraus, nie mehr als 100 %.
 
 [[Klick]]
 
@@ -433,9 +552,9 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Leistung | P = [[W | t]] in Watt, 1 W = 1 J/s, Steigung im W-t-Diagramm |
 > | Energie aus Leistung | E = P · t, Fläche im P-t-Diagramm |
 > | Kilowattstunde | 1 kWh = 3 600 000 J |
-> | Wirkungsgrad | η = [[E_nutz | E_zu]], immer unter 100 %, der Rest wird Wärme |
+> | Wirkungsgrad | η = [[E_nutz | E_zu]], nie über 100 %, der Rest erwärmt Gerät und Umgebung |
 > | mehrere Stufen | Wirkungsgrade multiplizieren |
-> | Wärmepumpe | 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |
+> | Wärmepumpe | Leistungszahl 3 bis 4: 1 kWh Strom bringt 3 bis 4 kWh Wärme, weil sie Wärme aus der Umgebung holt |
 
 **Rückblick:** Arbeit und Leistung: Erkläre den Unterschied in einem Satz mit Toms und Mias Kisten.""")
 

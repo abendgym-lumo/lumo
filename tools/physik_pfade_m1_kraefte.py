@@ -71,9 +71,9 @@ Das ist jedes Mal genau die Kraft.
 > **2. Newtonsches Gesetz (dynamisches Grundgesetz):**
 > ~ F = m · a
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | 1 kg · m/s² = 1 N (Newton) |
-> | m | Masse | kg |
-> | a | Beschleunigung | m/s² |
+> | F | Kraft | [F] = 1 kg · m/s² = 1 N (Newton) |
+> | m | Masse | [m] = 1 kg |
+> | a | Beschleunigung | [a] = 1 m/s² |
 
 1 N ist ungefähr die Gewichtskraft einer Tafel Schokolade (100 g).""")
 
@@ -243,7 +243,7 @@ PF('newton', 'Newtons Gesetze',
 PK('newton', 'Newtons Gesetze', ['k-traegheit', 'k-newton', 'ph1-pk-nw-rad', 'ph1-pk-nw-luecke', 'ph1-pk-nw-rakete-mc', 'ph1-pk-nw-lift-klick', 'ph1-pk-nw-tab', 'ph1-pk-nw-stellung-mc'], 'Kräfte')
 
 # =====================================================================================================================
-# KRÄFTE 2: Kräfte im Alltag (Gewichtskraft, Federkraft, Zerlegung, Reibung, Grundkräfte)
+# KRÄFTE 2: Kräfte im Alltag (Gewichtskraft, Federkraft, Zerlegung, Reibung)
 # =====================================================================================================================
 T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?
 
@@ -253,7 +253,7 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 
 | | Masse m | Gewichtskraft F_G |
 | Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmelskörper an ihm zieht |
-| Einheit | kg | N |
+| Einheit | [m] = 1 kg | [F_G] = 1 N |
 | auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |
 
 [[Klick]]
@@ -272,9 +272,9 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 > **Gewichtskraft:**
 > ~ F_G = m · g
 > | Zeichen | Bedeutung | Einheit |
-> | F_G | Gewichtskraft | N |
-> | m | Masse | kg |
-> | g | Ortsfaktor | N/kg = m/s² |
+> | F_G | Gewichtskraft | [F_G] = 1 N |
+> | m | Masse | [m] = 1 kg |
+> | g | Ortsfaktor | [g] = 1 N/kg = 1 m/s² |
 > g ist dieselbe Zahl wie die Fallbeschleunigung.""")
 
 T('Ist g überall auf der Erde gleich?', """**Am Nordpol oder am Äquator: Wo ist 1 kg ein bisschen schwerer?** Was glaubst du?
@@ -334,13 +334,17 @@ Bei jedem anderen Punkt kommt dasselbe heraus. Diese Zahl heißt **Federkonstant
 
 [[Klick]]
 
+Steiler, denn für jeden Meter braucht man mehr Kraft. **Die Steigung der Geraden ist k.**
+
+[[Klick]]
+
 > **Federkraft (Hookesches Gesetz):**
 > [[Skizze ph-mb-feder]]
 > ~ F = k · x
 > | Zeichen | Bedeutung | Einheit |
-> | F | Kraft | N |
-> | k | Federkonstante: große Zahl, harte Feder | N/m |
-> | x | Verlängerung | m |
+> | F | Kraft | [F] = 1 N |
+> | k | Federkonstante = Steigung der Geraden | [k] = 1 N/m |
+> | x | Verlängerung (Dehnung) | [x] = 1 m |
 > Gilt nur, solange die Feder nicht überdehnt wird. Die Feder zieht zurück, darum schreibt man auch F = −k · x.
 
 Beschriftet man die Feder in Newton statt in Zentimetern, hat man einen **Kraftmesser**. So arbeitet auch die Küchenwaage.""")
@@ -405,9 +409,9 @@ Mit 200 N rutscht die Kiste gleichförmig weiter.
 > **Reibungskraft:**
 > ~ F_R = μ · F_N
 > | Zeichen | Bedeutung | Einheit |
-> | F_R | Reibungskraft | N |
+> | F_R | Reibungskraft | [F_R] = 1 N |
 > | μ | Reibungszahl, je nach Oberflächen | ohne Einheit |
-> | F_N | Normalkraft: wie fest es aufdrückt | N |
+> | F_N | Normalkraft: wie fest es aufdrückt | [F_N] = 1 N |
 > **Drei Arten:**
 > | Haftreibung | Gleitreibung | Rollreibung |
 > | nichts rutscht | es rutscht | es rollt |
@@ -432,51 +436,20 @@ Er **haftet**: Die Stelle, die gerade den Boden berührt, steht für einen Momen
 
 A('Übung 2: Hang und Reibung', ['ph1-kr-hang-mc', 'ph1-kr-haft-tab'])
 
-T('Die vier Grundkräfte', """**Zwei Kräfte haben fast dieselbe Formel:**
-
-| | Gravitation | elektrische Kraft (Coulomb) |
-| Formel | [[G · m₁ · m₂ | r²]] | [[k · q₁ · q₂ | r²]] |
-| zwischen | [[+]] Massen | [[+]] Ladungen |
-| Richtung | [[+]] nur anziehend | [[+]] anziehend oder abstoßend |
-| Stärke | [[+]] extrem schwach | [[+]] extrem stark |
-| abschirmen | [[+]] unmöglich | [[+]] möglich (Metallkäfig) |
-
-[[Klick]]
-
-**Warum spüren wir dann die schwache Gravitation und nicht die starke elektrische Kraft?** Was glaubst du?
-
-[[Klick]]
-
-Weil es gleich viel Plus und Minus gibt, das hebt sich auf. Massen heben sich nie auf, und die Erde hat sehr viel davon. Mehr dazu im [[Lernpfad: Gravitation und Satelliten]].
-
-[[Klick]]
-
-> **Die vier Grundkräfte:**
-> | Grundkraft | zuständig für |
-> | Gravitation | Fall, Planeten, Gezeiten |
-> | elektromagnetische Kraft | Atome, Chemie, Licht, Reibung, Feder |
-> | starke Kraft (nur im Atomkern) | Zusammenhalt des Atomkerns |
-> | schwache Kraft (nur im Atomkern) | Betazerfall, Fusion in der Sonne |
-
-[[Klick]]
-
-Alle Alltagskräfte außer dem Gewicht sind **elektromagnetisch**: Es sind Kräfte zwischen den Elektronenhüllen der Atome.""")
-
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Masse | kg, überall gleich, Maß für Trägheit und Schwere |
 > | Gewichtskraft | F_G = m · g, hängt vom Ort ab (Erde rund 10 N/kg, am Pol etwas mehr als am Äquator; Mond rund ein Sechstel davon) |
 > | Federkraft | F = k · x, Gerade im F-x-Diagramm, Kraftmesser |
 > | Zerlegen | schiefe Ebene: Hangabtrieb F_H = F_G · sin α, Normalkraft F_N = F_G · cos α |
 > | Reibung | F_R = μ · F_N; Haften größer als Gleiten, Rollen am kleinsten |
-> | Grundkräfte | Gravitation, elektromagnetisch, stark, schwach; Alltagskräfte sind elektromagnetisch |
 
 **Rückblick:** Masse oder Gewicht: Welches Wort hast du bisher im Alltag verwendet, wenn du eigentlich das andere gemeint hast? Nenne eine Situation, in der der Unterschied wichtig ist.""")
 
-A('Selbsttest', ['ph1-kr-st-waage-mc', 'ph1-kr-grundkraefte-zuord', 'ph1-kr-st-stellung-mc'])
+A('Selbsttest', ['ph1-kr-st-waage-mc', 'ph1-kr-reibung-luecke', 'ph1-kr-st-stellung-mc'])
 
 PF('kraefte', 'Kräfte im Alltag',
-   'Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen, Reibung und die vier Grundkräfte.',
+   'Gewicht und Masse, Feder als Kraftmesser (Hooke), Kräfte zerlegen und Reibung.',
    'Kräfte')
-PK('kraefte', 'Kräfte im Alltag', ['k-feder-graph', 'ph1-pk-kr-hooke', 'k-mond', 'ph1-pk-kr-mars', 'ph1-kr-reibung', 'ph1-pk-kr-reibung-mc', 'ph1-pk-kr-vergleich-zuord', 'ph1-pk-kr-klick'], 'Kräfte')
+PK('kraefte', 'Kräfte im Alltag', ['k-feder-graph', 'ph1-pk-kr-hooke', 'k-mond', 'ph1-pk-kr-mars', 'ph1-kr-reibung', 'ph1-pk-kr-reibung-mc', 'ph1-pk-kr-klick'], 'Kräfte')
 
 PFADE, PAKETE = B.PFADE, B.PAKETE

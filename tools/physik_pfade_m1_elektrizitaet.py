@@ -21,7 +21,7 @@ T('Wird der Strom verbraucht?', """**Eine Lampe hängt an einer Batterie, mit zw
 
 [[Klick]]
 
-Nein, es fließt genauso viel zurück. Die Lampe verbraucht keinen Strom. Sie wandelt **Energie** in Licht und Wärme um.
+Nein, es fließt genauso viel zurück. Die Lampe verbraucht keinen Strom. Sie gibt **Energie** als Licht und Wärme ab.
 
 [[Klick]]
 
@@ -75,9 +75,9 @@ Langsam heißt: weniger als 1 mm pro Sekunde. Die Lampe leuchtet trotzdem sofort
 > **Stromstärke:**
 > ~ I = [[Q | t]]
 > | Zeichen | Bedeutung | Einheit |
-> | I | Stromstärke | 1 C/s = 1 A (Ampere) |
-> | Q | Ladung | C (Coulomb) |
-> | t | Zeit | s |
+> | I | Stromstärke | [I] = 1 C/s = 1 A (Ampere) |
+> | Q | Ladung | [Q] = 1 C (Coulomb) |
+> | t | Zeit | [t] = 1 s |
 > Bei 1 A fließen in jeder Sekunde rund 6 · 10¹⁸ Elektronen vorbei.
 
 [[Klick]]
@@ -115,9 +115,9 @@ Es kommt immer dasselbe heraus: der **Widerstand**.
 > ~ R = [[U | I]]
 > ~ U = R · I
 > | Zeichen | Bedeutung | Einheit |
-> | R | Widerstand | 1 V/A = 1 Ω (Ohm) |
-> | U | Spannung | V (Volt) |
-> | I | Stromstärke | A |
+> | R | Widerstand | [R] = 1 V/A = 1 Ω (Ohm) |
+> | U | Spannung | [U] = 1 V (Volt) |
+> | I | Stromstärke | [I] = 1 A |
 > Es gilt für viele Leiter, solange sich die Temperatur nicht ändert.""")
 
 T('Kennlinien', """**Drei Bauteile, drei Linien. Welches hat den größten Widerstand?**
@@ -182,10 +182,10 @@ Langer Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.
 > **Widerstand eines Drahts:**
 > ~ R = ρ · [[l | A]]
 > | Zeichen | Bedeutung | Einheit |
-> | R | Widerstand | Ω |
-> | l | Länge | m |
-> | A | Querschnitt | mm² |
-> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | Ω · mm²/m |
+> | R | Widerstand | [R] = 1 Ω |
+> | l | Länge | [l] = 1 m |
+> | A | Querschnitt | [A] = 1 mm² |
+> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | [ρ] = 1 Ω · mm²/m |
 
 [[Klick]]
 
@@ -370,9 +370,9 @@ Jedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Lei
 > **Elektrische Leistung:**
 > ~ P = U · I
 > | Zeichen | Bedeutung | Einheit |
-> | P | Leistung | 1 V · A = 1 W (Watt) |
-> | U | Spannung | V |
-> | I | Stromstärke | A |
+> | P | Leistung | [P] = 1 V · A = 1 W (Watt) |
+> | U | Spannung | [U] = 1 V |
+> | I | Stromstärke | [I] = 1 A |
 
 [[Klick]]
 
@@ -387,7 +387,7 @@ Jedes Coulomb, das durch 230 V getrieben wird, liefert 230 J. Das führt zur Lei
 
 ~ P = ⟦U⟧ · I [[+]] = ⟦R · I⟧ · I [[+]] = R · I²
 
-Doppelter Strom heißt also **vierfache** Wärme.""")
+Doppelter Strom heißt also **vierfache** Leistung, der Draht heizt viermal so stark.""")
 
 T('Mit dem Wasserkocher in die USA', """**Dein Wasserkocher hat zu Hause 2300 W. In den USA liefert die Steckdose nur halb so viel Spannung. Kocht das Wasser dann halb so schnell?** Was glaubst du?
 
@@ -426,7 +426,7 @@ mAh heißt Milliampere mal Stunden. Das ist eine **Ladung**: Q = I · t. Beim Vi
 | + Raclette-Grill (1150 W) | [[+]] 3450 W | [[+]] hält gerade noch |
 | + Föhn (2000 W) | [[+]] 5450 W | [[+]] fällt |
 
-Dünne Verlängerungskabel werden schon vorher heiß: Wärme = R · I².""")
+Dünne Verlängerungskabel werden schon vorher heiß, denn P = R · I².""")
 
 A('Übung 2: Leistung und Energie', ['ph1-el-abend-tab', 'ph1-el-kurz-mc'])
 
