@@ -132,10 +132,10 @@ Doppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.
 [[Klick]]
 
 | Feld | Stärke |
-| Erde | 50 µT |
-| Kühlschrankmagnet | 5 mT |
-| stärkster Dauermagnet | 1 T |
-| MRT im Krankenhaus | 1,5 T bis 3 T |""")
+| Erde | [[+]] 50 µT |
+| Kühlschrankmagnet | [[+]] 5 mT |
+| stärkster Dauermagnet | [[+]] 1 T |
+| MRT im Krankenhaus | [[+]] 1,5 T bis 3 T |""")
 
 A('Übung 1: Magnete und gerader Draht', ['ph2-em-erdfeld-mc', 'ph2-em-kabel-tab'])
 

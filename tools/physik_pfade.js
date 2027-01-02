@@ -1788,7 +1788,7 @@
    {
     "typ": "text",
     "titel": "Masse und Gewicht",
-    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-gewicht]]\n\n| | Masse m | Gewichts­kraft F_G |\n| Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmels­körper an ihm zieht |\n| Einheit | [m] = 1 kg | [F_G] = 1 N |\n| auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |\n\n[[Klick]]\n\n**Wie groß ist die Gewichtskraft auf 60 kg?** Der **Ortsfaktor g** sagt, mit wie viel Newton 1 kg angezogen wird:\n\n| Ort | g gemessen | zum Kopfrechnen |\n| Erde | 9,81 N/kg | [[+]] rund 10 N/kg |\n| Mond | 1,62 N/kg | [[+]] rund ein Sechstel davon |\n\n~ Erde: F_G ≈ 60 · 10 = 600 N\n~ Mond: F_G ≈ 600 : 6 = 100 N\n\n[[Klick]]\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | [F_G] = 1 N |\n> | m | Masse | [m] = 1 kg |\n> | g | Ortsfaktor | [g] = 1 N/kg = 1 m/s² |\n> g ist dieselbe Zahl wie die Fallbeschleunigung.\n> **In Worten:** Doppelte Masse oder doppelter Ortsfaktor: doppelte Gewichtskraft."
+    "text": "**Auf dem Mond „wiegt“ eine Astronautin nur ein Sechstel. Hat sie dort auch nur ein Sechstel ihrer Masse?** Was glaubst du?\n\n[[Klick]]\n\n[[Bild ph-gewicht]]\n\n| | Masse m | Gewichts­kraft F_G |\n| Was ist das? | [[+]] wie träge und wie schwer ein Körper ist | [[+]] Kraft, mit der ein Himmels­körper an ihm zieht |\n| Einheit | [[+]] [m] = 1 kg | [[+]] [F_G] = 1 N |\n| auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |\n\n[[Klick]]\n\n**Wie groß ist die Gewichtskraft auf 60 kg?** Der **Ortsfaktor g** sagt, mit wie viel Newton 1 kg angezogen wird:\n\n| Ort | g gemessen | zum Kopfrechnen |\n| Erde | 9,81 N/kg | [[+]] rund 10 N/kg |\n| Mond | 1,62 N/kg | [[+]] rund ein Sechstel davon |\n\n~ Erde: F_G ≈ 60 · 10 = 600 N\n~ Mond: F_G ≈ 600 : 6 = 100 N\n\n[[Klick]]\n\n> **Gewichtskraft:**\n> ~ F_G = m · g\n> | Zeichen | Bedeutung | Einheit |\n> | F_G | Gewichts­kraft | [F_G] = 1 N |\n> | m | Masse | [m] = 1 kg |\n> | g | Ortsfaktor | [g] = 1 N/kg = 1 m/s² |\n> g ist dieselbe Zahl wie die Fallbeschleunigung.\n> **In Worten:** Doppelte Masse oder doppelter Ortsfaktor: doppelte Gewichtskraft."
    },
    {
     "typ": "text",
@@ -2337,7 +2337,7 @@
   "v": 1,
   "neu": "Fassung 1 (30.12.2026): Einstieg mit Konzeptfrage, Messstation zum Mitmessen, Stellung nehmen, Selbsttest.",
   "titel": "Wellen",
-  "beschr": "Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite. Etwa 55 Minuten.",
+  "beschr": "Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, Schwebung, stehende Wellen auf Seil und Geigensaite. Etwa 70 Minuten.",
   "thema": "Wellen",
   "schritte": [
    {
@@ -2358,7 +2358,7 @@
    {
     "typ": "text",
     "titel": "Die Wellengleichung",
-    "text": "**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**\n\n[[Klick]]\n\n~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧\n\n[[Klick]]\n\n> **Wellengleichung:**\n> [[Skizze ph-welle]]\n> ~ c = λ · f\n> | Zeichen | Bedeutung | Einheit |\n> | λ | Wellen­länge: Abstand von Berg zu Berg | [λ] = 1 m |\n> | f | Frequenz | [f] = 1/s = 1 Hz |\n> | c | Ausbrei­tungs­geschwin­digkeit | [c] = 1 m/s |\n> c hängt nur vom **Medium** ab.\n> **In Worten:** Doppelte Frequenz: halbe Wellenlänge (im selben Medium).\n\n[[Klick]]\n\n| Welle | c |\n| Schall in Luft | [[+]] 340 m/s |\n| Schall in Wasser | [[+]] 1400 m/s |\n| Licht und Funk | [[+]] 300 000 000 m/s |\n\n[[Klick]]\n\n**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?\n\n~ c = 3 · 10⁸ m/s\n~ f = 2,4 · 10⁹ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m\n\nDas sind 12,5 cm, etwa so lang wie dein Handy."
+    "text": "**Statt T kennt man oft die Frequenz. Wie heißt die Formel dann?**\n\n[[Klick]]\n\n~ c = [[λ | T]] [[+]] = λ · ⟦[[1 | T]]⟧ [[+]] = λ · ⟦f⟧\n\n[[Klick]]\n\n> **Wellengleichung:**\n> [[Skizze ph-welle]]\n> ~ c = λ · f\n> | Zeichen | Bedeutung | Einheit |\n> | λ | Wellen­länge: Abstand von Berg zu Berg | [λ] = 1 m |\n> | f | Frequenz | [f] = 1/s = 1 Hz |\n> | c | Ausbrei­tungs­geschwin­digkeit | [c] = 1 m/s |\n> Auf einem Seil und beim Schall hängt c nur vom **Medium** ab, nicht von der Frequenz.\n> **In Worten:** Doppelte Frequenz: halbe Wellenlänge (im selben Medium).\n\n[[Klick]]\n\n| Welle | c |\n| Schall in Luft | [[+]] 340 m/s |\n| Schall in Wasser | [[+]] 1400 m/s |\n| Licht und Funk | [[+]] 300 000 000 m/s |\n| Schiffswelle, 10 m lang | [[+]] 4 m/s |\n| Tsunami, über 100 km lang | [[+]] 200 m/s |\n\nAuf Wasser laufen lange Wellen schneller als kurze.\n\n[[Klick]]\n\n**Rechenbeispiel:** Dein WLAN funkt mit 2,4 GHz. Wie lang sind seine Wellen?\n\n~ c = 3 · 10⁸ m/s\n~ f = 2,4 · 10⁹ Hz\n~ λ = [[c | f]] [[+]] = [[3 · 10⁸ | 2,4 · 10⁹]] [[+]] = 0,125 m\n\nDas sind 12,5 cm, etwa so lang wie dein Handy."
    },
    {
     "typ": "aufgaben",
@@ -2376,37 +2376,51 @@
    {
     "typ": "text",
     "titel": "Zwei Arten von Interferenz",
-    "text": "**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**\n\n[[Klick]]\n\n[[Bild ph-interferenz]]\n\n| Welle 2 ist verschoben um | Es trifft |\n| 0 | [[+]] Berg auf Berg |\n| [[λ | 2]] | [[+]] Berg auf Tal |\n| λ | [[+]] Berg auf Berg |\n\nDiese Verschiebung heißt **Gangunterschied**.\n\n[[Klick]]\n\n> | Interfe­renz | Gang­unterschied | Ergebnis |\n> | **konstruk­tiv** | 0, λ, 2λ, … | Verstär­kung |\n> | **destruk­tiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |\n\n[[Klick]]\n\n**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet."
+    "text": "**Wie weit musst du die zweite Welle verschieben, damit es still wird?** Probiere es mit dem Regler.\n\n[[Animation wellenschieben]]\n\n[[Klick]]\n\n| Welle 2 ist verschoben um | Es trifft |\n| 0 | [[+]] Berg auf Berg |\n| [[λ | 2]] | [[+]] Berg auf Tal |\n| λ | [[+]] Berg auf Berg |\n\nDiese Verschiebung heißt **Gangunterschied**.\n\n[[Klick]]\n\n**Und wenn die Wellen verschieden hoch sind?** Stell die Amplitude von Welle 2 um.\n\n| Welle 1 | Welle 2 | Berg auf Berg | Berg auf Tal |\n| 2 cm | 2 cm | [[+]] 4 cm | [[+]] 0 |\n| 2 cm | 3 cm | [[+]] 5 cm | [[+]] 1 cm |\n\n[[Klick]]\n\n> **Interferenz:** Wellen mit gleicher Wellenlänge überlagern sich.\n> [[Skizze ph-interferenz]]\n> | | Gang­unterschied | Amplitude |\n> | **konstruk­tiv** | 0, λ, 2λ, … | r₁ + r₂ |\n> | **destruk­tiv** | [[λ | 2]], [[3λ | 2]], … | r₁ − r₂ |\n> r₁ ist die größere der beiden Amplituden. Ganz **ausgelöscht** wird nur, wenn beide Wellen gleich hoch sind."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Saiten, fast gleich gestimmt",
+    "text": "**Mia stimmt die Gitarre. Eine Saite klingt mit 440 Hz, die andere mit 444 Hz. Was hört sie, wenn beide gleichzeitig klingen?** Was glaubst du?\n\n[[Animation schwebung]]\n\n[[Klick]]\n\n| Saite 1 | Saite 2 | laut und leise |\n| 440 Hz | 444 Hz | [[+]] 4-mal pro Sekunde |\n| 440 Hz | 442 Hz | [[+]] 2-mal pro Sekunde |\n| 440 Hz | 441 Hz | [[+]] 1-mal pro Sekunde |\n| 440 Hz | 440 Hz | [[+]] immer gleich laut |\n\n[[Klick]]\n\nJede Saite allein klingt gleichmäßig. Zusammen verschieben sich die Wellen ständig gegeneinander: Berg auf Berg ist **laut**, Berg auf Tal ist **leise**. Beim Stimmen dreht man so lange, bis das aufhört.\n\n[[Klick]]\n\n> **Schwebung:** Zwei Töne mit fast gleicher Frequenz werden zusammen abwechselnd laut und leise.\n> ~ f_S = f₂ − f₁\n> f_S ist die Zahl der Schwebungen pro Sekunde, f₂ die höhere Frequenz.\n> **In Worten:** 3 Hz Unterschied: 3-mal pro Sekunde laut und leise."
+   },
+   {
+    "typ": "text",
+    "titel": "Wann bleibt die Welle stehen?",
+    "text": "**Ein Seil ist rechts fest. Links bewegt ein Motor das andere Ende ein kleines Stück auf und ab. Bei welchen Frequenzen schwingt das Seil stark?** Was glaubst du?\n\n[[Animation seilerreger]]\n\n[[Klick]]\n\n| Frequenz | Bäuche | Wellen­länge |\n| 1 Hz | [[+]] 1 | [[+]] 4 m |\n| 2 Hz | [[+]] 2 | [[+]] 2 m |\n| 3 Hz | [[+]] 3 | [[+]] [[4 | 3]] m |\n| 4 Hz | [[+]] 4 | [[+]] 1 m |\n| 2,5 Hz | [[+]] keine | [[+]] passt nicht |\n\n[[Klick]]\n\nDie Welle läuft zum festen Ende, wird dort **reflektiert** und überlagert sich mit den Wellen, die nachkommen. Passt die Frequenz, verstärken sie einander und das Seil schaukelt sich auf: **Resonanz**.\n\n[[Klick]]\n\n> **Stehende Welle:** Hinlaufende und reflektierte Welle überlagern sich. Das Muster läuft nicht weiter.\n> [[Skizze ph-mb-stehend]]\n> **Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten.\n> Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.\n> Stark wird sie nur, wenn halbe Wellenlängen genau auf das Seil passen."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Drittel der Wellenlänge, dreifache Frequenz",
+    "text": "**3 Bäuche statt 1 Bauch: Die Wellenlänge ist nur mehr ein Drittel. Warum ist die Frequenz dann genau dreimal so groß?**\n\n[[Bild ph-drittel]]\n\nAuf demselben Seil ist jede Welle gleich schnell, hier 4 m/s. In 1 s laufen also immer 4 m Welle vorbei. Wie viele Wellen sind das?\n\n| Wellen­länge | Wellen in 1 s | Frequenz |\n| 4 m | [[+]] 1 | [[+]] 1 Hz |\n| 2 m | [[+]] 2 | [[+]] 2 Hz |\n| [[4 | 3]] m | [[+]] 3 | [[+]] 3 Hz |\n\n[[Klick]]\n\nEin Drittel so lang, also passen dreimal so viele hinein. Mit der Wellengleichung für die dritte Welle:\n\n~ λ₃ = [[λ₁ | 3]]\n~ f₃ = [[c | λ₃]] [[+]] = 3 · [[c | λ₁]] [[+]] = 3 · f₁\n\n[[Klick]]\n\n> **Gleiches Seil, gleiches c:** Halbe Wellenlänge: doppelte Frequenz. Ein Drittel der Wellenlänge: dreifache Frequenz."
    },
    {
     "typ": "text",
     "titel": "Die Geigensaite",
-    "text": "**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**\n\n[[Animation geigensaite]]\n\n[[Klick]]\n\nDie Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.\n\n| Bild | Knoten | Wellen­länge | Frequenz |\n| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |\n| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |\n| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |\n\n[[Klick]]\n\n**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.\n\n[[Klick]]\n\n**Zahlenbeispiel:** die ganze Saite, ein Bauch.\n\n~ L = 0,33 m\n~ λ = 2 · L [[+]] = 0,66 m\n~ c = 290 m/s\n~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz\n\nDas ist der Kammerton a, nach dem sich das ganze Orchester stimmt."
+    "text": "**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?** Streiche die Saite an und hör zu.\n\n[[Animation geigensaite]]\n\n[[Klick]]\n\nBeide Enden sind fest, dort sind immer Knoten. Der Bogen regt alle Schwingungen an, die auf die Saite passen.\n\n| Bäuche | Wellen­länge | Frequenz | Intervall |\n| 1 | [[+]] 2 · L | [[+]] f₁ | [[+]] Grundton |\n| 2 | [[+]] L | [[+]] 2 · f₁ | [[+]] Oktave |\n| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ | [[+]] Oktave + Quinte |\n| 4 | [[+]] [[L | 2]] | [[+]] 4 · f₁ | [[+]] 2 Oktaven |\n| 5 | [[+]] [[2 · L | 5]] | [[+]] 5 · f₁ | [[+]] 2 Oktaven + Terz |\n\n[[Klick]]\n\nJede **Oktave** verdoppelt die Frequenz. Eine Quinte ist das 1,5-Fache, eine große Terz das 1,25-Fache."
    },
    {
     "typ": "text",
-    "titel": "Eigenfrequenzen einer Saite",
-    "text": "**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.\n\n[[Klick]]\n\n[[Bild ph-saiten]]\n\n| Bäuche n | Wellen­länge | Frequenz |\n| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |\n| 2 | [[+]] L | [[+]] 2 · f₁ |\n| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |\n| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |\n\n[[Klick]]\n\n> **Saite, an beiden Enden fest:**\n> ~ f = n · [[c | 2 · L]]\n> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.\n> **In Worten:** Halbe Länge: doppelte Frequenz. Doppelte Geschwindigkeit der Welle: auch doppelte Frequenz.\n\n[[Klick]]\n\n| So wird der Ton höher | Warum |\n| Finger auf die Saite | [[+]] L wird kleiner |\n| Saite stärker spannen | [[+]] c wird größer |\n| dünnere Saite | [[+]] c wird größer |\n\n[[Klick]]\n\nDasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht."
+    "titel": "So wird der Ton höher",
+    "text": "**Die Saite ist 33 cm lang. Welchen Ton spielt sie mit einem Bauch?**\n\n[[Bild ph-saiten]]\n\n~ L = 0,33 m\n~ λ₁ = 2 · L [[+]] = 0,66 m\n~ c = 290 m/s\n~ f₁ = [[c | λ₁]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz\n\nDas ist der Kammerton a, nach dem sich das ganze Orchester stimmt.\n\n[[Klick]]\n\n> **Saite, an beiden Enden fest:**\n> ~ f₁ = [[c | 2 · L]]\n> f₁ ist der **Grundton**. Die **Obertöne** haben die doppelte, dreifache, vierfache Frequenz und so weiter.\n> **In Worten:** Halbe Länge: doppelte Frequenz. Doppelte Geschwindigkeit der Welle: auch doppelte Frequenz.\n\n[[Klick]]\n\nEin Ton wird höher, wenn λ kleiner oder c größer wird. Was ändert sich hier?\n\n| | c | λ₁ = 2 · L | f₁ |\n| Finger auf die Saite | [[+]] gleich | [[+]] kleiner | [[+]] höher |\n| Saite stärker spannen | [[+]] größer | [[+]] gleich | [[+]] höher |\n| dünnere Saite | [[+]] größer | [[+]] gleich | [[+]] höher |\n\n[[Klick]]\n\nDasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Interferenz und Saite",
+    "titel": "Übung 2: Stehende Wellen",
     "aufgaben": [
-     "ph1-wl-summe-tab",
+     "ph1-wl-seil-tab",
      "ph1-wl-knoten-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |\n> | transversal | Teilchen schwingen quer (Seil, Licht) |\n> | longitu­dinal | Teilchen schwingen längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; c hängt nur vom Medium ab |\n> | Interfe­renz | Auslen­kungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |\n> | stehende Welle | Knoten in Ruhe; Knoten­abstand ist eine halbe Wellen­länge |\n> | Saite | f = n · [[c | 2 · L]] |\n\n**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |\n> | transversal | Teilchen schwingen quer (Seil, Licht) |\n> | longitu­dinal | Teilchen schwingen längs (Schall, Feder) |\n> | Wellen­gleichung | c = λ · f; auf dem Seil und beim Schall hängt c nur vom Medium ab |\n> | Interfe­renz | Auslen­kungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |\n> | stehende Welle | hinlaufende und reflektierte Welle überlagert; Knoten in Ruhe, von Knoten zu Knoten λ/2 |\n> | Saite | Grundton f₁ = [[c | 2 · L]]; Obertöne 2 · f₁, 3 · f₁, … |\n\n**Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.\n\n**Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]]."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "ph1-wl-st-luecke",
-     "ph1-wl-interferenz-mc",
      "ph1-wl-st-stellung-mc"
     ]
    }
@@ -2551,7 +2565,7 @@
    {
     "typ": "text",
     "titel": "Der Widerstand eines Drahts",
-    "text": "**Der Heizdraht im Toaster glüht, das Kabel zur Steckdose bleibt kühl. Durch beide fließt derselbe Strom. Warum?**\n\n[[Klick]]\n\n[[Bild ph-draehte]]\n\n| Draht | Widerstand |\n| Draht 1 | R |\n| doppelt so lang | [[+]] 2 · R |\n| doppelter Querschnitt | [[+]] [[R | 2]] |\n\n[[Klick]]\n\nLanger Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.\n\n[[Klick]]\n\n> **Widerstand eines Drahts:**\n> ~ R = ρ · [[l | A]]\n> | Zeichen | Bedeutung | Einheit |\n> | R | Widerstand | [R] = 1 Ω |\n> | l | Länge | [l] = 1 m |\n> | A | Querschnitt | [A] = 1 mm² |\n> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | [ρ] = 1 Ω · mm²/m |\n> **In Worten:** Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.\n\n[[Klick]]\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | 0,017 |\n| Aluminium | 0,027 |\n| Eisen | 0,10 |\n| Konstantan | 0,50 |\n\nDer Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.\n\n[[Klick]]\n\n**Rechenbeispiel:** 2 m Konstantandraht mit 0,2 mm² Querschnitt.\n\n~ l = 2 m\n~ A = 0,2 mm²\n~ ρ = 0,5 Ω · mm²/m\n~ R = ρ · [[l | A]] [[+]] = 0,5 · [[2 | 0,2]] [[+]] = 5 Ω"
+    "text": "**Der Heizdraht im Toaster glüht, das Kabel zur Steckdose bleibt kühl. Durch beide fließt derselbe Strom. Warum?**\n\n[[Klick]]\n\n[[Bild ph-draehte]]\n\n| Draht | Widerstand |\n| Draht 1 | R |\n| doppelt so lang | [[+]] 2 · R |\n| doppelter Querschnitt | [[+]] [[R | 2]] |\n\n[[Klick]]\n\nLanger Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.\n\n[[Klick]]\n\n> **Widerstand eines Drahts:**\n> ~ R = ρ · [[l | A]]\n> | Zeichen | Bedeutung | Einheit |\n> | R | Widerstand | [R] = 1 Ω |\n> | l | Länge | [l] = 1 m |\n> | A | Querschnitt | [A] = 1 mm² |\n> | ρ („rho“) | spezifischer Widerstand, hängt vom Material ab | [ρ] = 1 Ω · mm²/m |\n> **In Worten:** Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.\n\n[[Klick]]\n\n| Material | ρ in Ω · mm²/m |\n| Kupfer | [[+]] 0,017 |\n| Aluminium | [[+]] 0,027 |\n| Eisen | [[+]] 0,10 |\n| Konstantan | [[+]] 0,50 |\n\nDer Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.\n\n[[Klick]]\n\n**Rechenbeispiel:** 2 m Konstantandraht mit 0,2 mm² Querschnitt.\n\n~ l = 2 m\n~ A = 0,2 mm²\n~ ρ = 0,5 Ω · mm²/m\n~ R = ρ · [[l | A]] [[+]] = 0,5 · [[2 | 0,2]] [[+]] = 5 Ω"
    },
    {
     "typ": "text",
@@ -2989,7 +3003,7 @@
    {
     "typ": "text",
     "titel": "Wie stark ist das Feld?",
-    "text": "**Beim Starthilfegeben fließen 200 A durch das rote Kabel. Ein Handy misst das Magnetfeld.**\n\n[[Animation starthilfe]]\n\n[[Klick]]\n\n| Abstand | Feld B |\n| 10 cm | [[+]] 400 µT |\n| 20 cm | [[+]] 200 µT |\n| 40 cm | [[+]] 100 µT |\n| 80 cm | [[+]] 50 µT |\n\n[[Klick]]\n\nDoppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.\n\n[[Klick]]\n\n**So rechnet man das aus:** 10 cm neben dem Kabel.\n\n~ I = 200 A\n~ r = 0,1 m\n~ B = 2 · 10⁻⁷ · [[I | r]] [[+]] = 2 · 10⁻⁷ · [[200 | 0,1]] [[+]] = 4 · 10⁻⁴ T [[+]] = 400 µT\n\n[[Klick]]\n\n> **Feld eines geraden Drahts:**\n> ~ B = [[μ₀ | 2π]] · [[I | r]]\n> | Zeichen | Bedeutung | Einheit |\n> | B | magnetische Flussdichte | [B] = 1 T (Tesla) |\n> | I | Strom­stärke | [I] = 1 A |\n> | r | Abstand vom Draht | [r] = 1 m |\n> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A\n> **In Worten:** Doppelter Strom: doppeltes Feld. Doppelter Abstand: halbes Feld.\n\n[[Klick]]\n\n| Feld | Stärke |\n| Erde | 50 µT |\n| Kühlschrank­magnet | 5 mT |\n| stärkster Dauermagnet | 1 T |\n| MRT im Krankenhaus | 1,5 T bis 3 T |"
+    "text": "**Beim Starthilfegeben fließen 200 A durch das rote Kabel. Ein Handy misst das Magnetfeld.**\n\n[[Animation starthilfe]]\n\n[[Klick]]\n\n| Abstand | Feld B |\n| 10 cm | [[+]] 400 µT |\n| 20 cm | [[+]] 200 µT |\n| 40 cm | [[+]] 100 µT |\n| 80 cm | [[+]] 50 µT |\n\n[[Klick]]\n\nDoppelter Abstand: **halbes** Feld. Bei der Coulombkraft war es ein Viertel.\n\n[[Klick]]\n\n**So rechnet man das aus:** 10 cm neben dem Kabel.\n\n~ I = 200 A\n~ r = 0,1 m\n~ B = 2 · 10⁻⁷ · [[I | r]] [[+]] = 2 · 10⁻⁷ · [[200 | 0,1]] [[+]] = 4 · 10⁻⁴ T [[+]] = 400 µT\n\n[[Klick]]\n\n> **Feld eines geraden Drahts:**\n> ~ B = [[μ₀ | 2π]] · [[I | r]]\n> | Zeichen | Bedeutung | Einheit |\n> | B | magnetische Flussdichte | [B] = 1 T (Tesla) |\n> | I | Strom­stärke | [I] = 1 A |\n> | r | Abstand vom Draht | [r] = 1 m |\n> [[μ₀ | 2π]] = 2 · 10⁻⁷ T·m/A\n> **In Worten:** Doppelter Strom: doppeltes Feld. Doppelter Abstand: halbes Feld.\n\n[[Klick]]\n\n| Feld | Stärke |\n| Erde | [[+]] 50 µT |\n| Kühlschrank­magnet | [[+]] 5 mT |\n| stärkster Dauermagnet | [[+]] 1 T |\n| MRT im Krankenhaus | [[+]] 1,5 T bis 3 T |"
    },
    {
     "typ": "aufgaben",

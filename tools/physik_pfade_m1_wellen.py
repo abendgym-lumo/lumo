@@ -1,7 +1,7 @@
 """Physik Modul 1, Themengebiet Wellen: Lernpfade „Wellen“ und „Schall und Doppler-Effekt“.
 Fassung vom 31.12.2026: Animation → Zahlen → Formel, Werte und Rechnungen Zeile für Zeile, Zeichnungen, Übungen mit Diagrammen.
 Quelle: Skriptum Wellen_2026. Aufgaben ph1-wl-*, ph1-sc-*.
-Animationen ententeich, querlaengs, seilwelle, antischall, geigensaite, lautsprecher, froschteich, zughupe (ph500v.js)."""
+Animationen ententeich, querlaengs, seilwelle, antischall, wellenschieben, schwebung, seilerreger, geigensaite, lautsprecher, froschteich, zughupe (ph500v.js)."""
 from physik_pfade_lib import Bau
 B = Bau(1)
 T, A, PF, PK = B.T, B.A, B.PF, B.PK
@@ -96,7 +96,7 @@ T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die
 > | λ | Wellenlänge: Abstand von Berg zu Berg | [λ] = 1 m |
 > | f | Frequenz | [f] = 1/s = 1 Hz |
 > | c | Ausbreitungsgeschwindigkeit | [c] = 1 m/s |
-> c hängt nur vom **Medium** ab.
+> Auf einem Seil und beim Schall hängt c nur vom **Medium** ab, nicht von der Frequenz.
 > **In Worten:** Doppelte Frequenz: halbe Wellenlänge (im selben Medium).
 
 [[Klick]]
@@ -105,6 +105,10 @@ T('Die Wellengleichung', """**Statt T kennt man oft die Frequenz. Wie heißt die
 | Schall in Luft | [[+]] 340 m/s |
 | Schall in Wasser | [[+]] 1400 m/s |
 | Licht und Funk | [[+]] 300 000 000 m/s |
+| Schiffswelle, 10 m lang | [[+]] 4 m/s |
+| Tsunami, über 100 km lang | [[+]] 200 m/s |
+
+Auf Wasser laufen lange Wellen schneller als kurze.
 
 [[Klick]]
 
@@ -134,11 +138,11 @@ Treffen sich zwei Wellen, **addieren** sich ihre Auslenkungen. Das heißt **Inte
 
 Bei tiefen, gleichmäßigen Geräuschen (Motor, Flugzeug) klappt das gut. Stimmen ändern sich zu schnell.""")
 
-T('Zwei Arten von Interferenz', """**Wie weit muss die zweite Welle verschoben sein, damit es still wird?**
+T('Zwei Arten von Interferenz', """**Wie weit musst du die zweite Welle verschieben, damit es still wird?** Probiere es mit dem Regler.
+
+[[Animation wellenschieben]]
 
 [[Klick]]
-
-[[Bild ph-interferenz]]
 
 | Welle 2 ist verschoben um | Es trifft |
 | 0 | [[+]] Berg auf Berg |
@@ -149,93 +153,162 @@ Diese Verschiebung heißt **Gangunterschied**.
 
 [[Klick]]
 
-> | Interferenz | Gangunterschied | Ergebnis |
-> | **konstruktiv** | 0, λ, 2λ, … | Verstärkung |
-> | **destruktiv** | [[λ | 2]], [[3λ | 2]], … | Auslöschung |
+**Und wenn die Wellen verschieden hoch sind?** Stell die Amplitude von Welle 2 um.
+
+| Welle 1 | Welle 2 | Berg auf Berg | Berg auf Tal |
+| 2 cm | 2 cm | [[+]] 4 cm | [[+]] 0 |
+| 2 cm | 3 cm | [[+]] 5 cm | [[+]] 1 cm |
 
 [[Klick]]
 
-**Zum Hören:** Zwei Gitarrensaiten mit fast gleicher Frequenz klingen abwechselnd laut und leise. Das heißt **Schwebung**. Beim Stimmen dreht man so lange, bis sie verschwindet.""")
+> **Interferenz:** Wellen mit gleicher Wellenlänge überlagern sich.
+> [[Skizze ph-interferenz]]
+> | | Gangunterschied | Amplitude |
+> | **konstruktiv** | 0, λ, 2λ, … | r₁ + r₂ |
+> | **destruktiv** | [[λ | 2]], [[3λ | 2]], … | r₁ − r₂ |
+> r₁ ist die größere der beiden Amplituden. Ganz **ausgelöscht** wird nur, wenn beide Wellen gleich hoch sind.""")
 
-T('Die Geigensaite', """**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?**
+T('Zwei Saiten, fast gleich gestimmt', """**Mia stimmt die Gitarre. Eine Saite klingt mit 440 Hz, die andere mit 444 Hz. Was hört sie, wenn beide gleichzeitig klingen?** Was glaubst du?
+
+[[Animation schwebung]]
+
+[[Klick]]
+
+| Saite 1 | Saite 2 | laut und leise |
+| 440 Hz | 444 Hz | [[+]] 4-mal pro Sekunde |
+| 440 Hz | 442 Hz | [[+]] 2-mal pro Sekunde |
+| 440 Hz | 441 Hz | [[+]] 1-mal pro Sekunde |
+| 440 Hz | 440 Hz | [[+]] immer gleich laut |
+
+[[Klick]]
+
+Jede Saite allein klingt gleichmäßig. Zusammen verschieben sich die Wellen ständig gegeneinander: Berg auf Berg ist **laut**, Berg auf Tal ist **leise**. Beim Stimmen dreht man so lange, bis das aufhört.
+
+[[Klick]]
+
+> **Schwebung:** Zwei Töne mit fast gleicher Frequenz werden zusammen abwechselnd laut und leise.
+> ~ f_S = f₂ − f₁
+> f_S ist die Zahl der Schwebungen pro Sekunde, f₂ die höhere Frequenz.
+> **In Worten:** 3 Hz Unterschied: 3-mal pro Sekunde laut und leise.""")
+
+T('Wann bleibt die Welle stehen?', """**Ein Seil ist rechts fest. Links bewegt ein Motor das andere Ende ein kleines Stück auf und ab. Bei welchen Frequenzen schwingt das Seil stark?** Was glaubst du?
+
+[[Animation seilerreger]]
+
+[[Klick]]
+
+| Frequenz | Bäuche | Wellenlänge |
+| 1 Hz | [[+]] 1 | [[+]] 4 m |
+| 2 Hz | [[+]] 2 | [[+]] 2 m |
+| 3 Hz | [[+]] 3 | [[+]] [[4 | 3]] m |
+| 4 Hz | [[+]] 4 | [[+]] 1 m |
+| 2,5 Hz | [[+]] keine | [[+]] passt nicht |
+
+[[Klick]]
+
+Die Welle läuft zum festen Ende, wird dort **reflektiert** und überlagert sich mit den Wellen, die nachkommen. Passt die Frequenz, verstärken sie einander und das Seil schaukelt sich auf: **Resonanz**.
+
+[[Klick]]
+
+> **Stehende Welle:** Hinlaufende und reflektierte Welle überlagern sich. Das Muster läuft nicht weiter.
+> [[Skizze ph-mb-stehend]]
+> **Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten.
+> Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.
+> Stark wird sie nur, wenn halbe Wellenlängen genau auf das Seil passen.""")
+
+T('Ein Drittel der Wellenlänge, dreifache Frequenz', """**3 Bäuche statt 1 Bauch: Die Wellenlänge ist nur mehr ein Drittel. Warum ist die Frequenz dann genau dreimal so groß?**
+
+[[Bild ph-drittel]]
+
+Auf demselben Seil ist jede Welle gleich schnell, hier 4 m/s. In 1 s laufen also immer 4 m Welle vorbei. Wie viele Wellen sind das?
+
+| Wellenlänge | Wellen in 1 s | Frequenz |
+| 4 m | [[+]] 1 | [[+]] 1 Hz |
+| 2 m | [[+]] 2 | [[+]] 2 Hz |
+| [[4 | 3]] m | [[+]] 3 | [[+]] 3 Hz |
+
+[[Klick]]
+
+Ein Drittel so lang, also passen dreimal so viele hinein. Mit der Wellengleichung für die dritte Welle:
+
+~ λ₃ = [[λ₁ | 3]]
+~ f₃ = [[c | λ₃]] [[+]] = 3 · [[c | λ₁]] [[+]] = 3 · f₁
+
+[[Klick]]
+
+> **Gleiches Seil, gleiches c:** Halbe Wellenlänge: doppelte Frequenz. Ein Drittel der Wellenlänge: dreifache Frequenz.""")
+
+T('Die Geigensaite', """**Eine Geige hat nur vier Saiten. Wie spielt man darauf Dutzende Töne?** Streiche die Saite an und hör zu.
 
 [[Animation geigensaite]]
 
 [[Klick]]
 
-Die Welle läuft zum Ende, wird **reflektiert** und überlagert sich mit sich selbst. Es entsteht eine **stehende Welle**.
+Beide Enden sind fest, dort sind immer Knoten. Der Bogen regt alle Schwingungen an, die auf die Saite passen.
 
-| Bild | Knoten | Wellenlänge | Frequenz |
-| 1 Bauch | [[+]] 2 | [[+]] 66 cm | [[+]] 440 Hz |
-| 2 Bäuche | [[+]] 3 | [[+]] 33 cm | [[+]] 880 Hz |
-| 3 Bäuche | [[+]] 4 | [[+]] 22 cm | [[+]] 1320 Hz |
-
-[[Klick]]
-
-**Knoten** bleiben in Ruhe, **Bäuche** schwingen am stärksten. Von Knoten zu Knoten ist es eine **halbe** Wellenlänge.
+| Bäuche | Wellenlänge | Frequenz | Intervall |
+| 1 | [[+]] 2 · L | [[+]] f₁ | [[+]] Grundton |
+| 2 | [[+]] L | [[+]] 2 · f₁ | [[+]] Oktave |
+| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ | [[+]] Oktave + Quinte |
+| 4 | [[+]] [[L | 2]] | [[+]] 4 · f₁ | [[+]] 2 Oktaven |
+| 5 | [[+]] [[2 · L | 5]] | [[+]] 5 · f₁ | [[+]] 2 Oktaven + Terz |
 
 [[Klick]]
 
-**Zahlenbeispiel:** die ganze Saite, ein Bauch.
+Jede **Oktave** verdoppelt die Frequenz. Eine Quinte ist das 1,5-Fache, eine große Terz das 1,25-Fache.""")
 
-~ L = 0,33 m
-~ λ = 2 · L [[+]] = 0,66 m
-~ c = 290 m/s
-~ f = [[c | λ]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz
-
-Das ist der Kammerton a, nach dem sich das ganze Orchester stimmt.""")
-
-T('Eigenfrequenzen einer Saite', """**Welche Töne kann eine Saite spielen?** Nur solche, bei denen halbe Wellenlängen genau auf die Saite passen.
-
-[[Klick]]
+T('So wird der Ton höher', """**Die Saite ist 33 cm lang. Welchen Ton spielt sie mit einem Bauch?**
 
 [[Bild ph-saiten]]
 
-| Bäuche n | Wellenlänge | Frequenz |
-| 1 | [[+]] 2 · L | [[+]] f₁ (Grundton) |
-| 2 | [[+]] L | [[+]] 2 · f₁ |
-| 3 | [[+]] [[2 · L | 3]] | [[+]] 3 · f₁ |
-| n | [[+]] [[2 · L | n]] | [[+]] n · f₁ |
+~ L = 0,33 m
+~ λ₁ = 2 · L [[+]] = 0,66 m
+~ c = 290 m/s
+~ f₁ = [[c | λ₁]] [[+]] = [[290 | 0,66]] [[+]] ≈ 440 Hz
+
+Das ist der Kammerton a, nach dem sich das ganze Orchester stimmt.
 
 [[Klick]]
 
 > **Saite, an beiden Enden fest:**
-> ~ f = n · [[c | 2 · L]]
-> n = 1 ist der **Grundton**, n = 2, 3, … sind die **Obertöne**.
+> ~ f₁ = [[c | 2 · L]]
+> f₁ ist der **Grundton**. Die **Obertöne** haben die doppelte, dreifache, vierfache Frequenz und so weiter.
 > **In Worten:** Halbe Länge: doppelte Frequenz. Doppelte Geschwindigkeit der Welle: auch doppelte Frequenz.
 
 [[Klick]]
 
-| So wird der Ton höher | Warum |
-| Finger auf die Saite | [[+]] L wird kleiner |
-| Saite stärker spannen | [[+]] c wird größer |
-| dünnere Saite | [[+]] c wird größer |
+Ein Ton wird höher, wenn λ kleiner oder c größer wird. Was ändert sich hier?
+
+| | c | λ₁ = 2 · L | f₁ |
+| Finger auf die Saite | [[+]] gleich | [[+]] kleiner | [[+]] höher |
+| Saite stärker spannen | [[+]] größer | [[+]] gleich | [[+]] höher |
+| dünnere Saite | [[+]] größer | [[+]] gleich | [[+]] höher |
 
 [[Klick]]
 
 Dasselbe passiert mit der Luft in Flöten und Orgelpfeifen und mit den Mikrowellen im Herd. Der Drehteller sorgt dafür, dass nichts dauernd in einem kalten Knoten steht.""")
 
-A('Übung 2: Interferenz und Saite', ['ph1-wl-summe-tab', 'ph1-wl-knoten-mc'])
+A('Übung 2: Stehende Wellen', ['ph1-wl-seil-tab', 'ph1-wl-knoten-mc'])
 
 T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Welle | Schwingung, die sich ausbreitet: Energie ja, Materie nein |
 > | transversal | Teilchen schwingen quer (Seil, Licht) |
 > | longitudinal | Teilchen schwingen längs (Schall, Feder) |
-> | Wellengleichung | c = λ · f; c hängt nur vom Medium ab |
+> | Wellengleichung | c = λ · f; auf dem Seil und beim Schall hängt c nur vom Medium ab |
 > | Interferenz | Auslenkungen addieren sich: Berg auf Berg verstärkt, Berg auf Tal löscht aus |
-> | stehende Welle | Knoten in Ruhe; Knotenabstand ist eine halbe Wellenlänge |
-> | Saite | f = n · [[c | 2 · L]] |
+> | stehende Welle | hinlaufende und reflektierte Welle überlagert; Knoten in Ruhe, von Knoten zu Knoten λ/2 |
+> | Saite | Grundton f₁ = [[c | 2 · L]]; Obertöne 2 · f₁, 3 · f₁, … |
 
 **Rückblick:** Die Ente am Teich: Was hast du am Anfang vermutet? Erkläre in einem Satz, was eine Welle transportiert und was nicht.
 
 **Weiter:** Wie laut ist laut, und warum klingt die Hupe eines vorbeifahrenden Zugs plötzlich tiefer? [[Lernpfad: Schall und Doppler-Effekt]].""")
 
-A('Selbsttest', ['ph1-wl-st-luecke', 'ph1-wl-interferenz-mc', 'ph1-wl-st-stellung-mc'])
+A('Selbsttest', ['ph1-wl-st-luecke', 'ph1-wl-st-stellung-mc'])
 
 PF('wellen', 'Wellen',
-   'Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, stehende Wellen auf der Geigensaite.',
+   'Ente am Teich, Quer- und Längswellen, Wellengleichung am Seil, Interferenz und Antischall, Schwebung, stehende Wellen auf Seil und Geigensaite.',
    'Wellen')
-PK('wellen', 'Wellen', ['wl-lambda-graph', 'wl-schall', 'ph1-wl-fledermaus', 'ph1-wl-st-wasser', 'ph1-pk-wl-handy', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-harfe', 'ph1-wl-bass-tab', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
+PK('wellen', 'Wellen', ['wl-lambda-graph', 'wl-schall', 'ph1-wl-interferenz-mc', 'ph1-wl-fledermaus', 'ph1-wl-st-wasser', 'ph1-pk-wl-handy', 'ph1-pk-wl-seil-tab', 'ph1-pk-wl-zuord', 'ph1-pk-wl-harfe', 'ph1-wl-bass-tab', 'ph1-pk-wl-klick', 'ph1-pk-wl-stellung-mc'], 'Wellen')
 
 # =====================================================================================================================
 # WELLEN 2: Schall und Doppler-Effekt

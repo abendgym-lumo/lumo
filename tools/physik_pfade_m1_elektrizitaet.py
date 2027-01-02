@@ -193,10 +193,10 @@ Langer Draht: mehr Stöße. Dicker Draht: mehr Platz für die Elektronen.
 [[Klick]]
 
 | Material | ρ in Ω · mm²/m |
-| Kupfer | 0,017 |
-| Aluminium | 0,027 |
-| Eisen | 0,10 |
-| Konstantan | 0,50 |
+| Kupfer | [[+]] 0,017 |
+| Aluminium | [[+]] 0,027 |
+| Eisen | [[+]] 0,10 |
+| Konstantan | [[+]] 0,50 |
 
 Der Heizdraht im Toaster ist **dünn** und aus einem schlechten Leiter, das Kabel ist **dick** und aus Kupfer. Darum wird nur der Heizdraht heiß.
 

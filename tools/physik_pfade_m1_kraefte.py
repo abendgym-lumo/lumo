@@ -252,8 +252,8 @@ T('Masse und Gewicht', """**Auf dem Mond „wiegt“ eine Astronautin nur ein Se
 [[Bild ph-gewicht]]
 
 | | Masse m | Gewichtskraft F_G |
-| Was ist das? | wie träge und wie schwer ein Körper ist | Kraft, mit der ein Himmelskörper an ihm zieht |
-| Einheit | [m] = 1 kg | [F_G] = 1 N |
+| Was ist das? | [[+]] wie träge und wie schwer ein Körper ist | [[+]] Kraft, mit der ein Himmelskörper an ihm zieht |
+| Einheit | [[+]] [m] = 1 kg | [[+]] [F_G] = 1 N |
 | auf dem Mond | [[+]] gleich wie auf der Erde | [[+]] nur ein Sechstel |
 
 [[Klick]]

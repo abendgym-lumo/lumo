@@ -326,6 +326,7 @@
   "aufgaben": [
    "wl-lambda-graph",
    "wl-schall",
+   "ph1-wl-interferenz-mc",
    "ph1-wl-fledermaus",
    "ph1-wl-st-wasser",
    "ph1-pk-wl-handy",
